@@ -33,13 +33,10 @@ import { ConfirmDialog } from './primitives/Dialog.jsx';
 import Button from './primitives/Button.jsx';
 import { ChangeModeBar } from './generate/ChangeModeBar.jsx';
 import { ModeSelector } from './generate/ModeSelector.jsx';
-import { SaveToLibraryButton } from './generate/SaveToLibraryButton.jsx';
-import BuyThisDossier from './BuyThisDossier.jsx';
 import { WizardEmptyState } from './generate/WizardEmptyState.jsx';
 import FoundingWorlds from './generate/FoundingWorlds.jsx';
 import { WizardLoadedBanners } from './generate/WizardLoadedBanners.jsx';
 import { WizardOutputToolbar } from './generate/WizardOutputToolbar.jsx';
-import ExportDraftButton from './generate/ExportDraftButton.jsx';
 import { ClerkNote, ClerkNoteStrong } from './generate/ClerkNote.jsx';
 import { readDraft, clearDraft } from '../lib/pendingSaveDraft.js';
 
@@ -578,28 +575,13 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
                 box) and on mobile (the auto-hiding bar keeps its reserved space). */}
             {/* No will-change here: it would frame every fixed layer the dossier opens (organic.css, THE ARRIVAL). */}
             <div className="oc-arrival" style={{ maxWidth: PAGE_MAX, margin: '0 auto', marginTop: -16, width: '100%' }}>
-              <OutputContainer hideHeader />
+              <OutputContainer hideHeader draft={{ settlement, canSave, isMobile, saveId: activeSaveId, onSignIn, onNavigate }} />
             </div>
           </Suspense>
 
-          {/* Save to library — the primary post-generate action. Export PDF sits
-              beside it for export-capable tiers (Cartographer / Founder /
-              elevated), who can export the unsaved draft directly; it self-hides
-              for free + anon (who save first, or take the hero Buy CTA). */}
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-start', gap: SP.sm, flexWrap: 'wrap', paddingTop: SP.xs }}>
-            <SaveToLibraryButton
-              settlement={settlement}
-              canSave={canSave}
-              isMobile={isMobile}
-              onSignIn={onSignIn}
-            />
-            {/* Buy this dossier — the anonymous/free one-time purchase CTA,
-                mirrored from master's Save row (B4a). Self-gates by tier/config
-                (hidden for export-capable tiers), so it never competes with the
-                Save/Export primaries when they apply. */}
-            <BuyThisDossier settlement={settlement} saveId={activeSaveId} onSignIn={onSignIn} onNavigate={onNavigate} size="lg" />
-            <ExportDraftButton />
-          </div>
+          {/* THE SAVE ROW IS GONE (the owner's word of 2026-12-15, T-35 point 2 (c)): the save, the one-time purchase and the
+              export are the dossier's bookmarks' actions (organic/DraftActions.jsx), handed what the row was (`draft` above);
+              nothing stands under the dossier's card. */}
 
           {/* Post-generate "what's next" guidance now lives in the app-level
               PostGenCoach (the guidance registry's wizard-postgen host, mounted

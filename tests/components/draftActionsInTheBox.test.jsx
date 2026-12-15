@@ -1,0 +1,201 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * draftActionsInTheBox.test.jsx: A MADE DRAFT'S ACTIONS ARE THE ROW'S THREE CONTROLS, IN THE DOSSIER'S BOOKMARKS (DRAFT ACTIONS 1;
+ * the twentieth chair's T-35 point 2 (c), the owner's word of 2026-12-15: "remove the save to draft and the export button
+ * (because we can add those to hte action options"). On a made draft's page (Create hands `draft`) the box's actions hold the
+ * same three components the row under the card held (generate/SaveToLibraryButton.jsx, BuyThisDossier.jsx,
+ * generate/ExportDraftButton.jsx), EACH BY ITS OWN LOGIC AND CONDITIONS: in every state below, the box shows exactly the controls
+ * the row showed, in the row's order, each with the row's own words, title, inert state and launch mark; the save first and the
+ * one filled control (the look's primary), every other action a plain line by the kit's verb, its launch mark the kit's note.
+ * The save's busy and saved states and the visitor's door to an account act as in the row. THE LEAD (generate/draftActionsLead.js):
+ * with the box hidden, the card of next steps' lead opens it and puts the focus on the control. RED FIRST: red on the bookmarks'
+ * lane at 8a07cbfb, where a made draft's box holds no action.
+ */
+import React, { act } from 'react';
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { cleanup, render, fireEvent } from '@testing-library/react';
+vi.mock('../../src/lib/supabase.js', async () => (await import('../ui/lookPatternGuard.js')).supabaseStub());
+const SAVE = vi.hoisted(() => ({ pending: null }));
+vi.mock('../../src/lib/saves.js', () => ({
+  saves: { save: vi.fn(() => new Promise((resolve) => { SAVE.pending = resolve; })) },
+}));
+import { useStore } from '../../src/store/index.js';
+import { GOLD } from '../../src/components/theme.js';
+import { SIGNIN_ADDRESS_MODE } from '../../src/lib/routes.js';
+import { SaveToLibraryButton } from '../../src/components/generate/SaveToLibraryButton.jsx';
+import BuyThisDossier from '../../src/components/BuyThisDossier.jsx';
+import ExportDraftButton from '../../src/components/generate/ExportDraftButton.jsx';
+import DossierRail from '../../src/components/organic/DossierRail.jsx';
+import { SectionHead } from '../../src/components/organic/Devices.jsx';
+// The lead's module is imported by the arms that use it, so that on a tree without it every other arm runs and reds alone.
+const LEAD_PATH = 'src/components/generate/draftActionsLead.js';
+const leadOf = async () => (await import(/* @vite-ignore */ `../../${LEAD_PATH}`)).leadToDraftAction;
+
+const TOWN = { name: 'Dunham', tier: 'town', population: 2400, config: {} };
+const AT_LAUNCH = 'Available at launch';
+
+beforeAll(() => {
+  if (!window.matchMedia) window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  if (!window.requestAnimationFrame) window.requestAnimationFrame = (f) => setTimeout(() => f(Date.now()), 0);
+  window.HTMLElement.prototype.scrollIntoView = function () {};
+});
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); SAVE.pending = null; });
+
+/** THE STATES OF UNIT 2 (the reader, the save, the launch gate), each set as the live store holds it. */
+const KINDS = [
+  ['a visitor, purchases closed', { tier: 'anon', canSave: false }],
+  ['a visitor, purchases open', { tier: 'anon', canSave: false, purchases: true }],
+  ['a signed-in free maker, the draft unsaved', { tier: 'free', canSave: true }],
+  ['a signed-in free maker, the draft saved, purchases closed', { tier: 'free', canSave: true, saveId: 'save-1' }],
+  ['a signed-in free maker, the draft saved, purchases open', { tier: 'free', canSave: true, saveId: 'save-1', purchases: true }],
+  ['a free maker at the save limit', { tier: 'free', canSave: false }],
+  ['a tier that can export, purchases closed (the launch teaser)', { tier: 'premium', canSave: true, exportRight: true }],
+  ['a tier that can export, purchases open', { tier: 'premium', canSave: true, exportRight: true, purchases: true }],
+  ['a staff account', { tier: 'premium', canSave: true, exportRight: true, staff: true }],
+];
+function setStore(k) {
+  useStore.setState({
+    settlement: TOWN, activeSaveId: k.saveId ?? null,
+    auth: { ...(useStore.getState().auth || {}), tier: k.tier },
+    canSave: () => k.canSave, isElevated: () => !!k.staff, canExport: () => !!k.exportRight,
+    dossierEntitlements: {}, savedSettlements: [], maxSaves: () => Infinity,
+    refreshDossierEntitlement: vi.fn(), setAuthModalOpen: vi.fn(), setActiveSaveId: vi.fn(),
+  });
+  vi.stubEnv('VITE_PURCHASES_OPEN', k.purchases ? 'true' : 'false');
+}
+const draftOf = (k, o = {}) => ({ settlement: TOWN, canSave: k.canSave, isMobile: false, saveId: k.saveId ?? null, onSignIn: vi.fn(), onNavigate: vi.fn(), ...o });
+const Heads = ({ n }) => <div className="lk-page">{Array.from({ length: n }, (_, i) => <section key={i}><SectionHead id={`draft-head-${i}`}>{`Head ${'abcdefgh'[i]}`}</SectionHead></section>)}</div>;
+async function mount(el) { let v; await act(async () => { v = render(el); }); return v; }
+
+const textOf = (el) => { const out = []; const w = el.ownerDocument.createTreeWalker(el, 4); for (let n = w.nextNode(); n; n = w.nextNode()) out.push(n.nodeValue); return out.join(' ').replace(/\s+/g, ' ').trim(); };
+/** The row as Create mounted it (GenerateWizard.jsx at 8a07cbfb): the three, each as a person reads its button. */
+async function rowControls(k) {
+  setStore(k);
+  const d = draftOf(k);
+  const { container } = await mount(
+    <div>
+      <SaveToLibraryButton settlement={d.settlement} canSave={d.canSave} isMobile={d.isMobile} onSignIn={d.onSignIn} />
+      <BuyThisDossier settlement={d.settlement} saveId={d.saveId} onSignIn={d.onSignIn} onNavigate={d.onNavigate} size="lg" />
+      <ExportDraftButton />
+    </div>,
+  );
+  const out = [...container.querySelectorAll('button')].map((b) => ({
+    words: textOf(b).replace(AT_LAUNCH, '').trim(), title: b.getAttribute('title'), disabled: b.disabled,
+    launch: b.getAttribute('data-skin') === 'launch',
+  }));
+  cleanup();
+  return out;
+}
+/** The box's actions on a made draft's page, each as a person reads it. */
+const boxControls = (c) => [...c.querySelectorAll('.lk-dr__actions button')].map((b) => {
+  const verbline = b.closest('.lk-verbline');
+  const note = verbline?.querySelector('.lk-verb__note');
+  return {
+    words: textOf(b.querySelector('.lk-verb__text') || b), title: b.getAttribute('title'), disabled: b.disabled,
+    launch: !!note && note.textContent === AT_LAUNCH && (b.getAttribute('aria-describedby') || '').split(' ').includes(note.id),
+    filled: !b.classList.contains('lk-verb') && b.style.getPropertyValue('--sf-btn-bg') === GOLD,
+    verb: b.classList.contains('lk-verb') && b.classList.contains('lk-verb--act') && !b.style.getPropertyValue('--sf-btn-bg'),
+  };
+});
+const railOf = (k, draft, heads = 5) => (
+  <DossierRail name="Overview" names={null} settlement={TOWN} draft={draft}><Heads n={heads} /></DossierRail>
+);
+
+describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', () => {
+  for (const [label, k] of KINDS) {
+    test(`${label}: the box shows what the row showed, in its order, words, titles, inert states and launch marks`, async () => {
+      const row = await rowControls(k);
+      expect(row.length, 'positive control: the row shows the save at least').toBeGreaterThan(0);
+      setStore(k);
+      const { container } = await mount(railOf(k, draftOf(k)));
+      const box = boxControls(container);
+      expect(box.map(({ words, title, disabled, launch }) => ({ words, title, disabled, launch }))).toEqual(row);
+      // THE SAVE FIRST AND THE ONE FILLED CONTROL; every other action a plain line by the kit's verb.
+      expect(box[0].filled, 'the save is filled').toBe(true);
+      expect(box[0].words).toMatch(/^Save/);
+      for (const b of box.slice(1)) expect(b.verb, `${b.words}: a plain line`).toBe(true);
+      expect(box.filter((b) => b.filled)).toHaveLength(1);
+    });
+  }
+
+  test('a tab with no list: the box stands for the actions alone, its head line "Actions"', async () => {
+    const k = KINDS[0][1];
+    setStore(k);
+    const { container } = await mount(railOf(k, draftOf(k), 2));
+    expect(container.querySelector('aside.lk-dr')).toBeTruthy();
+    expect(container.querySelector('.lk-dr summary .lk-dr__label').textContent).toBe('Actions');
+    expect(boxControls(container)[0].words).toBe('Save with a free account');
+  });
+
+  test('mounted once: the docked row\'s menu holds no second copy while the box stands', async () => {
+    const k = KINDS[2][1];
+    setStore(k);
+    const { container } = await mount(railOf(k, draftOf(k)));
+    expect(container.querySelectorAll('.lk-dr__actions button').length).toBeGreaterThan(0);
+    expect(container.querySelectorAll('.lk-dr-row__menu button')).toHaveLength(0);
+  });
+});
+
+describe('THE SAVE ACTS AS IN THE ROW', () => {
+  test('a signed-in maker: pressed, it is busy ("Saving..."), then saved ("✓ Saved to Library"), and the active save is bound', async () => {
+    const k = { tier: 'free', canSave: true };
+    setStore(k);
+    const { container } = await mount(railOf(k, draftOf(k)));
+    const save = () => container.querySelector('.lk-dr__actions button');
+    expect(save().textContent).toBe('Save to Library');
+    await act(async () => { fireEvent.click(save()); });
+    await vi.waitFor(() => expect(save().textContent).toBe('Saving...'));
+    expect(save().disabled).toBe(true);
+    await vi.waitFor(() => expect(typeof SAVE.pending).toBe('function'));
+    await act(async () => { SAVE.pending('save-9'); });
+    await vi.waitFor(() => expect(save().textContent).toBe('✓ Saved to Library'));
+    expect(save().disabled).toBe(true);
+    expect(useStore.getState().setActiveSaveId).toHaveBeenCalledWith('save-9');
+  });
+
+  test('a visitor: the door to a free account opens the sign-in asking to create an account', async () => {
+    const k = { tier: 'anon', canSave: false };
+    setStore(k);
+    const draft = draftOf(k);
+    const { container } = await mount(railOf(k, draft));
+    const door = container.querySelector('.lk-dr__actions button');
+    expect(door.textContent).toBe('Save with a free account');
+    expect(door.getAttribute('title')).toBe('Saves once you sign in.');
+    await act(async () => { fireEvent.click(door); });
+    await vi.waitFor(() => expect(draft.onSignIn).toHaveBeenCalledTimes(1));
+    expect(useStore.getState().setAuthModalOpen).toHaveBeenCalledWith(true, SIGNIN_ADDRESS_MODE.register);
+  });
+});
+
+describe('THE LEAD FROM THE CARD OF NEXT STEPS', () => {
+  test('with the box hidden, a lead to the save opens the box and puts the focus on the save', async () => {
+    const k = { tier: 'free', canSave: true };
+    setStore(k);
+    const { container } = await mount(railOf(k, draftOf(k)));
+    const details = container.querySelector('.lk-dr > details');
+    await act(async () => { fireEvent.click(details.querySelector('summary')); });
+    expect(details.open, 'hidden by "Hide"').toBe(false);
+    const leadToDraftAction = await leadOf();
+    let led;
+    await act(async () => { led = leadToDraftAction('save'); });
+    expect(led).toBe(true);
+    expect(details.open, 'the lead opens the box').toBe(true);
+    const save = container.querySelector('.lk-dr__actions [data-draft-action="save"] button');
+    await vi.waitFor(() => expect(document.activeElement).toBe(save));
+  });
+
+  test('a lead to a control that does not show leads nowhere, and no box leads once the page is gone', async () => {
+    const k = { tier: 'free', canSave: true };
+    setStore(k);
+    const { unmount } = await mount(railOf(k, draftOf(k)));
+    const leadToDraftAction = await leadOf();
+    let led;
+    await act(async () => { led = leadToDraftAction('export'); });
+    expect(led, 'a free maker has no export').toBe(false);
+    await act(async () => { led = leadToDraftAction('save'); });
+    expect(led, 'positive control').toBe(true);
+    unmount();
+    expect(leadToDraftAction('save')).toBe(false);
+  });
+});

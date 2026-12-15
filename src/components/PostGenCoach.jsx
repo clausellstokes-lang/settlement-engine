@@ -103,6 +103,7 @@ import Button from './primitives/Button.jsx';
 import DialogClose from './primitives/DialogClose.jsx';
 import { useDialogDismiss } from './primitives/useDialogFocusTrap.js';
 import { buildNextSteps } from './generate/nextSteps.js';
+import { leadToDraftAction, useDraftActionsHosted } from './generate/draftActionsLead.js';
 import { exportsOpenFor, selectCanExportFreely, selectExportStaff } from './primitives/exportLaunchGate.js';
 import { activeSaveCount, isSaveActive } from '../lib/saveAccess.js';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
@@ -156,6 +157,9 @@ export default function PostGenCoach() {
   // readable end, so `false` means "the reveal has finished" and never "no reveal ran"
   // mid-forge. GenerateWizard reads the same field to decide the dossier is visible.
   const pipelineRevealActive = useStore(s => s.pipelineRevealActive);
+  // THE DRAFT'S ACTIONS stand in the dossier's bookmarks (organic/DraftActions.jsx; T-35 point 2 (c)): while a box holds them,
+  // the save and export steps lead there, opening the box or the row's menu where it is folded.
+  const draftActionsHosted = useDraftActionsHosted();
 
   // The ACTIVE PAGE. The coach asks which route it is on rather than assuming the
   // whole product is its page — the §934.29 cure. `useRoute` is the same
@@ -243,8 +247,12 @@ export default function PostGenCoach() {
     ? savedSettlements.find(e => String(e?.id) === String(activeSaveId)) : null;
   const canShareNow = signedIn && !!activeSave && isSaveActive(activeSave);
   const guide = buildNextSteps({ settlement, canSave, signedIn, libraryFull, saved, canExportNow, canRefineNow, canShareNow });
-  // A step with an action bears it on its own label: the share step opens the save's own page, where the sharing is.
-  const actions = { share: () => navigate('settlements', { params: { id: activeSaveId } }) };
+  // A step with an action bears it on its own label: the share step opens the save's own page, where the sharing is; the save
+  // and export steps lead to the draft's own controls among the bookmarks' actions, while a box holds them.
+  const actions = {
+    share: () => navigate('settlements', { params: { id: activeSaveId } }),
+    ...(draftActionsHosted ? { save: () => leadToDraftAction('save'), export: () => leadToDraftAction('export') } : null),
+  };
   const panels = guide.steps.map((s2, i) => ({ label: s2.label, hint: s2.hint, primary: i === 0, action: actions[s2.id] }));
   const total = panels.length;
   const safeStep = Math.min(step, total - 1);
