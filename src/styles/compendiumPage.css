@@ -66,7 +66,7 @@
   .sg .cx-hub-groups .cx-nohead { padding-top: 0; }
 }
 @media (max-width: 600px) {
-  .sg .cx-group { font-size: 12px; }
+  .sg .cx-group { font-size: 14px; } /* the floor of writing (the roadmap's item 5): 14 px at every width */
   .sg .cx-tile-name { font-size: 16px; }
   .sg .cx-tile-line { flex-direction: column; gap: 0; }
 }
@@ -104,7 +104,7 @@
 .sg .cx-facts dd { margin: 0; font-size: 16px; color: var(--oc-ink-body); }
 @media (max-width: 600px) {
   .sg .cx-facts > div { grid-template-columns: 1fr; }
-  .sg .cx-facts dt { font-size: 12px; } /* PHONE_CHROME_FLOOR */
+  .sg .cx-facts dt { font-size: 14px; } /* the floor of writing: 14 px at every width */
   .sg .cx-body { padding-left: 0; }
 }
 

@@ -1000,3 +1000,17 @@ describe('the index under a search: kept where it narrows, every link to a shown
     }
   });
 });
+
+// ======================================== UNIT 6: THE FLOOR OF WRITING (SITE-PAGE COMPENDIUM 14) ====
+// The roadmap's decided item 5: no writing a visitor reads stands under 14 px, at 1,440 or at 390. Measured in the
+// browser at `119f80b6d`: the page's own sheet set two runs under it, both at 390 (a fact's label, 12 px; the front
+// page's group heads, 12 px). Every size the page's own sheet sets, at every width, is 14 px or more. (A size a shared
+// part sets, the grammar's field labels and the house's small button among them, is listed in the lane's STATE.)
+describe('unit 6: the floor of writing on the Compendium\'s own sheet', () => {
+  it('every font size the page\'s own sheet sets is 14 px or more, at every width', () => {
+    const css = readFileSync('src/styles/compendiumPage.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const sizes = [...css.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));
+    expect(sizes.length).toBeGreaterThan(5);
+    expect(sizes.filter((px) => px < 14)).toEqual([]);
+  });
+});

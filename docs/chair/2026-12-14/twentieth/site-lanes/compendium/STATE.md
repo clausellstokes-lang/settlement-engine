@@ -523,6 +523,35 @@ stays and is not kept. PLANT (the filter's skip aimed at another attribute): RED
 Gates by name (the same 60 files): red only the join's own 15, none naming a Compendium file (the same as unit 5's).
 eslint on the changed files: exit 0. No line under the security folder changed.
 
+## UNIT 6: THE FLOOR OF WRITING (SITE-PAGE COMPENDIUM 14): BUILT
+
+MEASURED FIRST in the browser (the container's Chromium against the dev server, a scratch script outside the
+repository; the faces awaited; every fold opened; thirteen pages: the front page, the eleven sections and the entry
+page `/compendium/tier-village`; at 1,440 and at 390): every text run's computed size.
+| Size | Width | Runs on the page | What | Set by |
+|---|---|---|---|---|
+| 12 px | 390 | 978 | an institution's fact labels (`.cx-facts dt`) | the page's own sheet: RAISED to 14 |
+| 12 px | 390 | 2 | the front page's group heads (`h2.cx-group`) | the page's own sheet: RAISED to 14 |
+| 12 px | 390 | 44 | the tiers' field labels (`.sg-fields dt`, on the Tiers page and the tier entry) | the shared grammar sheet (`siteGrammar.css`, its phone rule): LISTED, not opened |
+| 11 px / 12 px | 1,440 / 390 | 28 / 28 | Back and the filter buttons | the house's small button (`primitives/Button.jsx`): LISTED, not opened |
+| 10 to 12 px | both | | the site's header, footer and the phone's bottom bar | shared parts: LISTED, not opened |
+Every run of the entries' own text (a fold's paragraphs, a fact's value) stands at 16 px already; the labels, the path
+line, the index and the marks at 14. AFTER: the page's runs under 14 px 1,080 to 100, every one set by a shared part.
+At 390, checked in the browser on the front page, Institutions, Tiers and the tier entry: no sideways scroll; no fact
+label or group head breaks onto a second line.
+THE CHANGE: two lines of `compendiumPage.css` (12 px to 14 px at 600 px and under). NO WORD MOVED.
+RED FIRST: one case in `compendiumGrammar.test.jsx` ("unit 6: ...", every size the page's own sheet sets is 14 px or
+more): RED at `119f80b6d` ([12, 12]); GREEN after. PLANT (the group head back to 12 px): RED; restored, sha256 equal
+(`c45d8955...0a7a`).
+Gates by name (every test that reads the page's sheet or the phone floors: `compendiumGrammar`, `compendiumPanel.smoke`,
+`compendiumInstitutionsPage`, `compendiumHubPhone`, `siteGrammarSheet`, `contrast`, `publicChromeFloor.census`,
+`phoneChromeFloor.census`, `dossierPhoneProse`, `dossierPhoneFloorAllViews`): red only the join's own:
+`phoneChromeFloor.census` 2 (its `/compendium` row unmoved: the census walks the code's sizes, not the sheet's) and
+`dossierPhoneFloorAllViews` 2 (red the same at `119f80b6d` in a scratch worktree; it walks the dossier). No line under
+the security folder changed.
+FOR THE JOINER: `lane/type-floor-2026-12-08` (not fetched) holds a first slice of the floor on this page's files; this
+unit raised the page's own two runs by its own hand and did not merge it.
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
@@ -572,7 +601,8 @@ COMPENDIUM 13 changed, beside the files above: `CatalogTabs.jsx` (Neighbours), `
 `REBUILT_SECTIONS`), `CompendiumPanel.jsx` (the two hubs given the section's search), and the tests
 `compendiumGrammar`, `phoneChromeFloor.census` (the `/compendium` row) and `rawColorLiteral` (the budget).
 SITE-PAGE COMPENDIUM 14 changed: `CompendiumPanel.jsx` (the filter passes a kept index by), `CompendiumDashboard.jsx`
-(the A to Z's index `whole`), `CompendiumRoll.jsx` (`NamedEntry`, `NamedList`, the index's keep), `CatalogTabs.jsx` (the
+(the A to Z's index `whole`), `CompendiumRoll.jsx` (`NamedEntry`, `NamedList`, the index's keep), `compendiumPage.css` (two
+sizes, 12 px to 14 px), `CatalogTabs.jsx` (the
 institutions' services), `CatalogHubs.jsx` (the terrain's flavour), `RegistryHubs.jsx` (the "lit in" line), the tests
 `compendiumGrammar` and the prose numerics' baseline (one line re-aimed).
 
@@ -584,8 +614,8 @@ Neighbours (`f68361028`, SITE-PAGE COMPENDIUM 13); Operations (`0a2d443bd`); Liv
 (`f8ceb5d55`, COMPENDIUM 13). UNIT 4 IS WHOLE: every section of the Compendium but the custom
 content's (not this lane's) stands in the Institutions page's form. SITE-PAGE COMPENDIUM 12 CLOSED at its line;
 SITE-PAGE COMPENDIUM 13 held the lane from `c93a5b022` and CLOSED at its line at `f8ceb5d55`. SITE-PAGE
-COMPENDIUM 14 holds it from there: UNIT 5 BUILT (`ef589e803`); THE INDEX UNDER A SEARCH BUILT (the commit carrying
-this line; its section above). The lane's tip is read from `git ls-remote origin
+COMPENDIUM 14 holds it from there: UNIT 5 BUILT (`ef589e803`); THE INDEX UNDER A SEARCH BUILT (`119f80b6d`); UNIT 6
+BUILT (the commit carrying this line; its section above). The lane's tip is read from `git ls-remote origin
 lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
 (1) THE PLAIN PASS IS WITHDRAWN: no table of words, no word moved; the look first, then the strict pass (unit E,
@@ -627,7 +657,7 @@ NEXT, in order:
    `phoneChromeFloor.census` (its `/compendium` row moves by the floored sizes you remove: bank it) and
    `rawColorLiteral` (bank every hex you remove), with the section's own tests.
 3. THE ORDER THE CHAIR GAVE COMPENDIUM 14 (its seating message, point 5): UNIT 5 (BUILT), then THE INDEX UNDER A
-   SEARCH (BUILT on eight sections; the A to Z left and said so), then UNIT 6 (the floor of writing: SITE-LANES-COMMON F, a table of the
+   SEARCH (BUILT on eight sections; the A to Z left and said so), then UNIT 6 (BUILT) (the floor of writing: SITE-LANES-COMMON F, a table of the
    sizes under 14 px on the merged page first, the page's own runs raised, a shared part's runs listed and not
    opened), then UNIT 7 (at most four pictures of the new form at 1,440 and 390 in the site's faces; OLD-NEW.md in
    words: what the page did on the join's tip that it does not do now, and every word changed old beside new; THE
