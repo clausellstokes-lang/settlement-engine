@@ -194,11 +194,9 @@ export default function PricingMomentCard() {
           variant="primary"
           onClick={handleClick}
           disabled={launchLocked}
-          // While launch-locked the pill may wrap below the label on a narrow card.
-          style={{
-            background: accent, color: swatch.white, border: `1px solid ${accent}`,
-            ...(launchLocked ? { flexWrap: 'wrap' } : null),
-          }}
+          // While launch-locked the pill may wrap below the label on a narrow card. THE INK BLOTS (U7): the main
+          // action is the shared gold blot (the launch skin while locked); the card's accent stays on its rule.
+          style={launchLocked ? { flexWrap: 'wrap' } : undefined}
         >
           {isUpgrade ? 'See Cartographer' : 'Sign in to unlock'}
           {/* The opaque soft-gold ground keeps the pill's gold ink legible on the

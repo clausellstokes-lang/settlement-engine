@@ -229,6 +229,23 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
     map's (`map/*`: the Realm's, left), `compendium/CustomContent.jsx:523`, `compendium/CustomContentEditor.jsx:112,176`.
   - LEFT AS THEY STAND BY THE CHAIR'S WORD: the sign-in pop-up and its handler, the share panel and what it mounts, the
     Realm map's boxed icon buttons.
+- U7 CONTINUED BY LOOK BUTTONS 2 (seated 22:49 UTC; the chair's X-7 fast track; tip read at ab76e757):
+  DRAWN: `pricing/PricingMomentCard.jsx:193` (its accent fill, line and white words taken out of `style`: the shared
+  gold blot, or the launch skin's blot while locked); `compendium/CustomContentEditor.jsx` ChoicePills and
+  BooleanToggle (their accent border, tint and words taken out of `style`: the shared pick rule draws them, the chosen
+  one a black blot, the others plain words); `primitives/ActionRail.jsx` ActionRow (every rail action not the launch
+  teaser: `sf-blot sf-blot--full`, its tone's ink through `--blot-fill` and `--blot-line`; the launch teaser left as it
+  stands); `primitives/AiOverlayViolations.jsx` the dismiss mark (an oxblood blot).
+  READ AND LEFT (rows, cards, tabs, links): `InstitutionalGrid.jsx:67` (a dashed fold row), `account/AccountTickets.jsx:236`
+  and `account/AccountMessagesSection.jsx:100` (list rows), `compendium/CustomContent.jsx:523` (the seed list's rows),
+  `PurchaseModal.jsx:230` and `account/AccountSubscriptionSection.jsx:252` (pack tiles, cards), `PurchaseModal.jsx:328`
+  (a text link), `primitives/ActionRail.jsx:77` (text), `primitives/RegenerationDeltaCard.jsx:119,132` (underlined
+  verbs), `primitives/AiOverlayViolations.jsx:118` ("Show"/"Hide", text).
+- CHOICES MADE, FOR STRIKING (the fast track), LOOK BUTTONS 2: the moment card's main action loses the card's accent
+  (slate on an upgrade) and is the main gold in both moments; the accent stays on the card's rule and eyebrow. The
+  custom-content toggles lose their field's accent (success, magic, danger) for the shared black-and-plain pick rule.
+  The rail's secondary tone moves from the card fill with the hairline to the sepia ink and its words; its primary keeps
+  GOLD_DEEP with CARD words. The violations notice's ✕ is an oxblood blot with the oxblood's words (was a red hairline).
 - CHOICES MADE, FOR STRIKING (the fast track): Continue in the stale narrative dialog takes the sepia's words (ink-900)
   where it had SECOND (ink-800); its line was the hairline BORDER and is now the sepia. The locked destination's slate
   keeps its white words (5.27:1 on slate-500) rather than the paper's. CategorySelect's "Add" (was gold words and line)
