@@ -58,13 +58,20 @@ LOOKED AT 1,440, a made draft: the rail's "How it was made" inked, bolder, under
   look, so it carries its own colour); (3) the header's painted menu (excluded by ruling); (4) any link on a dark ground not named above (it inks dark);
   (5) links inside the sign-in sheet (excluded by ruling). No look test run for the rule beyond the by-name set.
 
+- THE RULE'S WEIGHT OVER A PRESSED STATE: the rule's selector weighs (0,4,0) and more (the `:not()`s count), so on hover or
+  focus it wins over a pressed or chosen control's own colour, e.g. `.lk-db__choice .lk-verb[aria-pressed='true']` (gold) and
+  `.lk-verb[aria-pressed='true'] .lk-verb__text`: under the pointer they take the link's ink instead. Not measured, not cured.
+  A cure to try: `:not([aria-pressed='true']):not([aria-current])` on the rule's colour lines alone, the stroke kept.
+
 ### RESUME PLAN (DOSSIER GROUND 10; a successor on another account starts here alone)
 
 1. Fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the chair's file X-1 onward (X-7: the fast
    track), then this file.
 2. UNIT 3 (word controls) PUSHED with this file. C3 is PUSHED (`bfffa504`, DOSSIER GROUND 9; `C3-WIP.patch` beside this file is already in the tree: do not apply it). THE
    LINK'S SIGN is PUSHED.
-3. Next: TO FIX AFTERWARDS above, in order, as the chair names.
+3. Lane CLOSED by the chair at `068eb941` (23:33 UTC; it goes into the second merge). Next, for a successor on any account:
+   TO FIX AFTERWARDS above, as the chair names: the links the rule does not reach, the rule's weight over a pressed state,
+   C3's one red (the right box in the dark's foot band on a long list) and C3's unrun checks (b) to (f).
 
 ## DOSSIER GROUND 9
 
