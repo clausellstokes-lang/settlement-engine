@@ -112,6 +112,18 @@ THE CURES, as ruled:
   printed. Its two choices, named: the corner and the mark leave as part of that control's quiet form. The six corpus
   cases red first as they stood, green after; the eight files naming the roll: the same three reds as the base, by name
   and by message; no seventh case changed its reading. FOR THE JOINER: the People tab's lane meets these two files.
+- THE CLOSE'S WHOLE RUN of `tests/lint` and `tests/design` at `0621403cf`: 72 failed of 3,904 in 36 files. The one more
+  than the predecessor's 71: `deepCraftKillList` borderRadius 77 over 76, caused by the roll's `borderRadius: undefined`
+  key. CURED by the guard's own rule (a zero radius is no corner): `borderRadius: 0`; the kill list 4 of 4 green; the
+  roll's eight files and the kill list again: the same three reds as the base, by name. `organicSamples`
+  (dossier-desk.html stale) is red at `8bfe623eb` too: the base's own. NOT MADE: the whole run again after the cure.
+
+### LOOK PANELS 4 STOPPED AT THE LINE (the chair's message of about 11:35 UTC on 2026-12-15)
+
+THE CHAIR'S WORDS BY MESSAGE ALONE, for a successor: the table's ruling (10:07 UTC) and the stop's ruling (10:48 UTC)
+are written whole in P4-1 above (the cure; the words; the settlement's page takes the look; the walk; the capture
+taken once; no let-off row, the roll's clear prints "Clear", the roll's file granted for that one control alone; the
+fault at 390 listed, not a stop). Nothing came by message about a case under the security folder.
 
 
 ## LOOK PANELS 3 (the successor, seated at 07:12 UTC on 2026-12-15)
@@ -540,7 +552,11 @@ NEXT, IN THIS ORDER, each a commit of its own pushed alone with one line to the 
    the site's faces asserted by the names `src/index.css` gives them; none for the owner). Owed for P3-2 and P3-3.
 DONE AT LOOK PANELS 3's CLOSE: units 1 and 2 above, and the close's reads (above). Start at 3.
 LOOK PANELS 4 (T-50 point 3 (b) is the order): step 3, THE ICON BUTTON, DONE (P4-1 above, its stop ruled and cured,
-pushed). Owed for a successor from P4-1: the campaign folder's head at 390 (listed above); the kinds not walked. NEXT:
-step 4, the regeneration card, then step 5's parts in order. Step 6 (the plain pass) is NOT in the order
+pushed; the kill list's cure is the last commit of the lane). Owed for a successor from P4-1: the campaign folder's
+head at 390 (listed above); the kinds not walked; the whole run of lint and design once after the cure (beside 71).
+NEXT, in order (T-50 point 3 (b)): step 4, the regeneration card; step 5, the badge, the pill, the disclosure, the empty
+state, the bottom sheet, the stat; step 7, the share's panel; the pictures. The first paint's cure is not tried again.
+A settlement's page is outside the word pass. The chair's newest entry when this seat stopped: T-51 on
+`lane/chair-2026-11-08` at `7e20d8e7658b9563a484264dae0eacdcda343573`. Step 6 (the plain pass) is NOT in the order
 of T-50 point 3 (b): the word pass waits for the look joined (T-49 point 12 (b)).
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
