@@ -241,8 +241,27 @@ does, else STOP")
 2. BUILT AND PUSHED: S0 (FRAME WORDS 1 at `f93b55df`), (a) "Top", S3 (the lines, `organic/ActionLine.jsx`), (c) (Mark Canon and
    Reset in the box; the chip in the bar in both modes); S3 as ruled at 20:17 UTC (no cut words; the box up to 13.5rem; the quiet
    word's second line as the last resort; the save-limit line "Export"). OPEN WITH THE CHAIR: S4's STOP above.
-3. NEXT, IN ORDER, each pushed alone with one line to the chair:
-   (i) S4 (`generate/WizardOutputToolbar.jsx`, `organic/DraftActions.jsx`, its hosts) AS THE CHAIR RULES "Change settings": "Back" not
+3. NEXT, IN ORDER, each pushed alone with one line to the chair. THE CHAIR'S MESSAGE OF 20:46 UTC (read after this seat's close; its
+   substance here, the chair's file holds it as written) GOVERNS THIS ORDER:
+   (0) FIRST, THE ACTION LINE'S FORM AS A SECTION LINK, ITS OWN COMMIT, RED FIRST: no underline at rest; under the pointer and on the
+       keyboard's focus the links' own underline (hairline colour, 0.16em offset); a quiet, unavailable or disabled line never
+       underlined, in the quiet ink. The underline at rest was this seat's choice and goes from `actionLine.css`, `ActionLine.jsx`'s head
+       comment and every case that names it (`e2e/box-action-lines.spec.js`'s "no underline" fault; `tests/ui/dossierRailLive.test.jsx`'s
+       S3 arm, about line 576). A browser case in `e2e/box-action-lines.spec.js`: the computed decoration line of an acting line at rest
+       (none) and under the pointer (underline), of a quiet line and a disabled one under the pointer (none), each equal to a section
+       link's own at rest and under the pointer; then the sheet; a plant reddening it, out, sha256 equal. (The cut pair of rules the
+       chair measured at 2573d6ee is already gone at e339d201: the sheet was rewritten whole; no sheet of this lane holds a selector
+       ending in `.sf-btn:hover:not(:disabled)` after a space, searched at the close.) The chair names this lane to the frame's
+       joiner only after (0) is pushed.
+   (i) S4, "Change settings" RULED (A): drawn only where a mode is set (the draft made from a form), in the box and the phone's menu;
+       on a draft made by the landing's instant forge it is not drawn, "Start over" the one way back there, unchanged. Words, place,
+       press, confirm and hint as ordered (hint behind the "?"). Red first: a case on each path (the form path: the line stands; after
+       the confirm the form stands with the settings kept and the draft gone; the instant path: no such line); a plant. The rest of S4
+       as below.
+   (ii-a) ONE WORD, ITS OWN COMMIT AFTER S4: "Export Dossier" -> "Export dossier" wherever this control and its sheet print their name
+       (`organic/editModeVerbs.jsx`, `settlementDetail/SettlementDetailActions.jsx`, `copy/en.js` `primaryCta` and `sheetTitle`); every
+       pin of the old string moves in that commit, red first, none deleted; no other word.
+   (i, the rest) S4 (`generate/WizardOutputToolbar.jsx`, `organic/DraftActions.jsx`, its hosts) AS THE CHAIR RULES "Change settings": "Back" not
        drawn; the made draft's name first on the dark, its left edge by the same rule S1 used on this tree (the bar's left padding the
        search row's inset, 0.5rem), proved by a case as `e2e/saved-bar-name-first.spec.js` proves the saved page's (the name's left
        on the search input's within 1 px at 1,440 and 1,920, where the made draft draws a search line; else say what it aligns to);
