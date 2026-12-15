@@ -3,7 +3,8 @@
 Seat: LOOK PANELS 1, a builder (security class, by guarantee) of the twentieth chair. Branch
 `lane/look-panels-2026-12-14`, made at the fifth join's tip `f6977b10a6c54f15faf19f79d9c02c151ca69727` (the join
 lane's tip read equal at seating). Start file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-PANELS-1.txt` on the
-chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15.
+chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15; CLOSED at 04:45 UTC on
+2026-12-15 at the seat's line, parts 1 to 3 pushed, part 4 not begun (it could not close whole inside the line).
 
 ## THE BASE (step 1)
 
@@ -66,6 +67,20 @@ Toast (`primitives/Toast.jsx`) has no importer: not built. `SettlementDossierHer
   green but two registers (re-pinned, below). No reader's page mounts it. The export stands behind the launch's gate in
   this release, so no picture is taken of it on the page.
 
+## THE CLOSE: `tests/lint` AND `tests/design` WHOLE
+
+Run whole at the base (a worktree outside the checkout at `f6977b10`) and at part 3's tip, each by a JSON report, the
+failing cases compared by name. BASE: 73 failed of 3,904 in 36 files. TIP: the same 73 cases by name but for two
+files, cured in the close's commit:
+- `tests/lint/dialogExit.walker.test.js` ("every pop-up has a door"): red at part 3's tip, since the walker did not hear
+  the export sheet's verb as a close. CURED BY THE WALKER'S OWN RULE (it reads `aria-label`): the verb carries
+  `aria-label="Close"`, the word it prints; nothing of the walker changed.
+- `tests/design/deepCraftKillList.test.js`: at the base two ceilings are red (borderRadius 78 over 77, boxShadow 60
+  over 59: the join's); at the tip those two stand at their ceilings (parts 1 and 3 took out one corner and one shadow)
+  and two shrinks asked to be banked: rgbaLiterals 155 to 151, tintedCallouts 158 to 156 (banked, signed below).
+After the close's commit the two files are green (17 of 17 with part 3's guard). The other 34 files' reds are the
+base's own, the same by name (for the joiner; among them `tests/lint/proseNumerics.test.js`'s 3).
+
 ## FOR THE OWNER
 
 Each part's words and pictures: `OLD-NEW.md`. No visible word changed, added or cut so far.
@@ -82,6 +97,7 @@ Each part's words and pictures: `OLD-NEW.md`. No visible word changed, added or 
 | `src/components/settlement/ExportSheet.jsx` | part 3: the sheet's rules, the icons and the icon button out, the close a verb |
 | `tests/components/lookPanelsExportSheet.test.jsx` | new: part 3's guard |
 | `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the row of `ExportSheet.jsx` deleted (the guard's own honesty arm asks it) |
+| `tests/design/deepCraftKillList.test.js` | CEILINGS: rgbaLiterals 155 to 151, tintedCallouts 158 to 156, each with a dated note (LOOK SITE 1's lane also edits this file) |
 | `tests/lint/rawColorLiteral.test.js` | line 127: BUDGET 1121 to 1107 to 1101 to 1099 (every lane of the look edits this line; the joiner measures the joined tree) |
 
 Other lanes' files met: none changed. `tests/lint/proseNumerics.test.js` is red at the base (3 cases), the join's.
@@ -99,6 +115,9 @@ What each part reads on a reader's page: parts 1 to 3 are mounted on no reader's
 | `tests/lint/rawColorLiteral.test.js` BUDGET | 1107 | 1101 | part 2 took out the 6 hex literals of PhaseBadge's two phases |
 | `tests/lint/rawColorLiteral.test.js` BUDGET | 1101 | 1099 | part 3 took out the 2 hex literals of the export's cards (their white ground and tan edge) |
 | `tests/lint/lucideTotality.test.js` FROZEN_DIRECT_IMPORTERS | 'src/components/settlement/ExportSheet.jsx' | (row deleted) | part 3 took out the file's every icon; the arm "every frozen offender still offends" asks the row out |
+| `tests/design/deepCraftKillList.test.js` rgbaLiterals | 155 | 151 | parts 1 and 3: the two translucent kinds' rows of StateBadge, the export sheet's shadow and picked wash |
+| `tests/design/deepCraftKillList.test.js` tintedCallouts | 158 | 156 | part 2: PhaseBadge's GOLD_BG, its use and its import |
+| part 3's close, its spoken name | the text "Close" | the text and `aria-label="Close"` | the dialog walker's own rule, met; the name is the same word |
 | part 3's close | an X glyph, spoken "Close" | the visible verb "Close" | a choice between honest readings (no icon; the verb form the kit draws); a visible word added, for the owner's veto |
 | part 1's inks by kind | | | a choice between honest readings: each kind takes the nearest of the page's inks (draft and pre-play the entry's brown, canon the deepest ink, a pending event the rubric, narrated the strong ink, raw the secondary ink); the label stays in sentence case, as the label ladder of 2026-09-18 set it |
 
@@ -113,7 +132,20 @@ Parts 4 to 9 of the table, in that order. Toast (no importer).
 
 ## RESUME PLAN
 
-A successor on another account starts alone from here.
+A successor on another account starts alone from here. THE CHAIR'S SPLIT (T-40 and after on the record) GOVERNS
+THE ORDER: LOOK PANELS 2 on this lane takes the dialog and its close, the shared small parts (with the shared icon
+button), the share's panel and the successor's prompt; LOOK PANELS B 1 (`lane/look-panels-b-2026-12-15`, made at part
+3's tip `42b4666f`, before this close's commit) takes the Edit face's stack and the edit shell. NOTE FOR BOTH: the
+close's commit cures on this lane a red of `tests/lint/dialogExit.walker.test.js` that part 3 brought (the export
+sheet's close named by `aria-label`), which the B lane's base still carries. In the table's own order THE NEXT PART IS 4, the share's panel: the box in
+`SettlementDetail.jsx` revealed by "Share to Gallery" (its edge, ground, `Share2` icon and uppercase head "Share to
+Gallery" / "Edit Gallery Listing") and `src/components/ShareToGallery.jsx` inside it. Two security cases name
+`ShareToGallery` (`tests/security/gallery_privacy.contract.test.js`, `tests/security/playerFilesAtRest.test.js`): run
+both by name at the base and after, never re-aimed; 23 other test files name it (`grep -rlE ShareToGallery tests`).
+Then part 5, Dialog and DialogClose (three map files mount them: `map/WorldMapOverlays.jsx`, `MapOverlay.jsx`,
+`map/AutoplacementConsent.jsx`, `map/GatheredAdjudication.jsx`; the map keeps its look, by `useIconsOn()` from
+`primitives/IconsContext.js` as LOOK SITE 1 did for the button; DialogClose's `×` glyph is a text character, and
+`tests/lint/dialogExit.walker.test.js` names DialogClose as the door), then the table's order.
 1. Read COMMON-TWENTIETH, the start file, LOOK-ALL-COMMON and the chair's entries naming LOOK PANELS 1 (T-38, T-39 and
    after) on `lane/chair-2026-11-08`.
 2. Fetch this branch; `npm ci`. Base figures above stand for this tip (N-96 (d)).
