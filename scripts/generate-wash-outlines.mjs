@@ -74,6 +74,16 @@ export const SETTINGS = Object.freeze({
   // half-strength line where it was: the one profile in its 30 px band fails the box's own case of an organic edge
   // (e2e/dossier-box-outline.spec.js), brought to the chair (DOSSIER GROUND 4's STATE).
   'dossier-box': Object.freeze({ ...FINAL, slope: 1.7, amp: 1.25, f: 0.035, oct: 3, side: [28, 32], head: [24, 32], foot: [28, 36], paper: semantic.pageBg, of: 'dossier' }),
+  // THE DARK BARS' FADE (DOSSIER GROUND 5; the twentieth chair's T-46 point 3 (f) and T-49 point 9 (a)): the dark at a
+  // settlement's head (a saved or shared page's bar and a made draft's) is drawn behind the bar as its own layer, past
+  // its box, through this mask (`--wash-bar`, written into the dossier's file by `of`). The one profile's slope and ease;
+  // its noise gentler and finer (amplitude 0.6, frequency 0.014), found by trial: at the profile's own 0.9 a band this
+  // short draws a torn edge, and the head must wander at a phone's width too (e2e/dossier-bar-fade.spec.js). ITS ENDS: a
+  // band of 28 px wholly past the box, so the dark is full at the box's edge and gone 28 px out, inside the paper's band
+  // and short of its half-strength line (33 px out at its innermost). ITS HEAD: 34 px upward, its dissolve about 28 deep
+  // and its half-strength line wandering. ITS FOOT: a melt of 14 px into the paper, `fo` of them past the box (the rest
+  // inside its padding, under no word or control).
+  'dossier-bar': Object.freeze({ ...FINAL, amp: 0.6, f: 0.014, side: [28, 28], head: [34, 34], foot: [14, 14], fo: 6, bar: true, of: 'dossier' }),
 });
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.
@@ -158,6 +168,11 @@ export function outline(name) {
   // the outlines of the rows written into this page's file (`of`): a box's bands and its two images, the near side bare
   const boxes = Object.entries(SETTINGS).filter(([, c]) => c.of === name).map(([n, c]) => {
     const b = params(n);
+    // a dark bar's mask: its bands past the bar's box (the foot's `fo` alone), the mask itself
+    if (c.bar) {
+      return `\n  --wash-bar-dl: ${b.dl}px; --wash-bar-dr: ${b.dr}px; --wash-bar-dt: ${b.dt}px; --wash-bar-fo: ${c.fo}px;`
+        + `\n  --wash-bar: url("data:image/svg+xml,${encodeURIComponent(svg(b))}");`;
+    }
     const img = (q) => `url("data:image/svg+xml,${encodeURIComponent(svg(q, c.paper))}")`;
     return `\n  --wash-box-dl: ${b.dl}px; --wash-box-dr: ${b.dr}px; --wash-box-dt: ${b.dt}px; --wash-box-db: ${b.db}px;`
       + `\n  --wash-box-l: ${img({ ...b, dr: 0 })};\n  --wash-box-r: ${img({ ...b, dl: 0 })};`;

@@ -7,6 +7,8 @@
    the bar's ink, their underline in its quiet ink; the choice of view at the bar's right on the name's line, the view shown
    in the gold and not underlined; the five steps on a line of their own under a rule of the quiet ink, the current one in
    the gold. No new colour.
+   THE GROUND FADES ON A SETTLEMENT'S PAGE (DOSSIER GROUND 5; T-49 point 9 (a)): the ground is `--dark-bar-ground`, painted here
+   unless the page's sheet lays it aside (`--dark-bar-paint`) and draws it past the bar's box, faded (styles/siteWash.css, 6).
    THE PENCIL (LOOK FRAME 6, unit P, 2026-12-12; E-81 point 4 (i)): the rename primitive's pencil is not drawn in the bar, in no
    state, and its box takes no room in the name's line; one plain rule inside the name, the primitive not edited. */
 
@@ -20,7 +22,7 @@
   --_sans: 'Nunito', system-ui, sans-serif;
   --_serif: 'Lora', 'Crimson Text', Georgia, serif;
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; padding: 0.8rem clamp(1rem, 3vw, 1.25rem);
-  background-color: var(--lk-db-ground); color: var(--lk-db-ink);
+  --dark-bar-ground: var(--lk-db-ground); background-color: var(--dark-bar-paint, var(--lk-db-ground)); color: var(--lk-db-ink);
 }
 .lk-db__seal { display: inline-flex; flex: none; line-height: 0; }
 .lk-db__id { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
