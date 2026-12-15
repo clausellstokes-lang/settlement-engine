@@ -51,7 +51,7 @@ import { faithPanelModel } from '../settlement/faithPanelModel.js';
 import { faithReadingOf } from '../../domain/dossier/faithReading.js';
 import { shownTraditionsOf, motifChipOf } from '../../domain/traditions/shownTraditions.js';
 import { CATEGORY_BY_KEY } from '../compendium/customCategoryDefs.js';
-import { Rating, SectionHead, SheetHead, Verb } from '../organic/Devices.jsx';
+import { Entry, Rating, SectionHead, SheetHead, Verb } from '../organic/Devices.jsx';
 import EditVerb from '../settlement/EditVerb.jsx';
 import '../../styles/organicDevices.css';
 import '../../styles/organicEditStack.css';
@@ -372,22 +372,19 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
 
           {dmRites.length > 0 && (
             <section id="sf-session-traditions" aria-label={dmRitesTitle}>
-              <SectionTitle>{dmRitesTitle}</SectionTitle>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                {dmRites.map((rec) => (
-                  <Card key={String(rec.id)}>
-                    <div data-testid="session-dm-rite">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                        <span data-testid="session-dm-rite-name" style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: INK }}>{rec.name}</span>
-                        <span style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: MUTED, flexShrink: 0 }}>{motifChipOf(rec)}</span>
-                      </div>
-                      {rec.expression?.epithet && (
-                        <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.45, fontStyle: 'italic' }}>{rec.expression.epithet}</div>
-                      )}
-                    </div>
-                  </Card>
-                ))}
-              </div>
+              {/* THE NEW LOOK (part 5.5): each rite an entry of the kit, its name the lead, its chip run in, its epithet
+                  under it in italic; the test ids kept. */}
+              <SectionHead headCase="today">{dmRitesTitle}</SectionHead>
+              {dmRites.map((rec) => (
+                <Entry
+                  key={String(rec.id)}
+                  testId="session-dm-rite"
+                  name={<span data-testid="session-dm-rite-name">{rec.name}</span>}
+                  particulars={motifChipOf(rec)}
+                >
+                  {rec.expression?.epithet ? <span className="lk-i">{rec.expression.epithet}</span> : null}
+                </Entry>
+              ))}
             </section>
           )}
 

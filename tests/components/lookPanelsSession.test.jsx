@@ -26,6 +26,13 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore, default: useStore };
 });
 
+// The DM's rites are listed only where the dossier's own helper shows them; a town marked `__rites` hands the helper's
+// answer straight (the helper itself is pinned by tests/components/sessionModeCustomRites.test.jsx).
+vi.mock('../../src/domain/traditions/shownTraditions.js', async (importOriginal) => {
+  const real = await importOriginal();
+  return { ...real, shownTraditionsOf: (s, c) => (s && s.__rites ? { preview: true, recs: s.__rites } : real.shownTraditionsOf(s, c)) };
+});
+
 import { useStore } from '../../src/store/index.js';
 import SessionMode from '../../src/components/session/SessionMode.jsx';
 
@@ -160,6 +167,25 @@ describe('the session screen\'s war block in the new look', () => {
     expect(label.textContent).toBe('Occupied.');
     expect(label.classList.contains('is-grave'), 'a grave row in the rubric ink').toBe(true);
     expect(section.textContent).toContain('Held by Ironhold.');
+    expect(boxedInline(section).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    const styles = [section, ...section.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
+    expect(RAW_HEX.test(styles), 'no raw colour').toBe(false);
+  });
+});
+
+describe('the session screen\'s list of the DM\'s rites in the new look', () => {
+  test('a section head the list reads; each rite an entry of the kit with its name, chip and epithet; no box', () => {
+    const rites = [
+      { id: 't1', custom: true, name: 'The Salt Vigil', expression: { epithet: 'kept since the first tide turned' } },
+      { id: 't2', custom: true, name: 'Lantern Night' },
+    ];
+    const { container } = render(<SessionMode settlement={town({ __rites: rites })} saveId="11" onClose={() => {}} />);
+    const section = container.querySelector('#sf-session-traditions');
+    expect(section.querySelector('h2.lk-sechead__text').textContent).toBe(section.getAttribute('aria-label'));
+    const items = [...section.querySelectorAll('[data-testid="session-dm-rite"]')];
+    expect(items.every((n) => n.classList.contains('lk-entry')), 'entries of the kit').toBe(true);
+    expect(items.map((n) => n.querySelector('[data-testid="session-dm-rite-name"]').textContent)).toEqual(['The Salt Vigil', 'Lantern Night']);
+    expect(items[0].textContent).toContain('kept since the first tide turned');
     expect(boxedInline(section).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
     const styles = [section, ...section.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
     expect(RAW_HEX.test(styles), 'no raw colour').toBe(false);
