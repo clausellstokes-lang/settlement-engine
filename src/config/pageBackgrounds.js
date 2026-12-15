@@ -175,7 +175,7 @@ export const SCRIM_PROFILES = Object.freeze({
  * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
  * A page lane adds its own name here with its page, then runs the generator.
  */
-export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'dossier']);
+export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'dossier', 'pricing']);
 
 /** The widths of a sheet: the grammar's reading 666 px box and working 1040 px box, and `dossier`, a settlement's page,
  *  whose paper is the dossier's own and whose box is its host's (styles/siteWash.css, section 6). */
@@ -202,10 +202,12 @@ export const VIEW_GROUNDS = Object.freeze({
   'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }),
   roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }),
   'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }),
-  // Create's two forms, BY THEIR PAGES (site-ground STATE, "HOW A VIEW LISTS ITS PAGES" item 7): `first` (the first
-  // screen) and `settlement` (the wait and a made settlement) keep today's ground; the painting under a form stays the
-  // mode's scene.
+  // Create's pages, BY THEIR PAGES (site-ground STATE, "HOW A VIEW LISTS ITS PAGES" item 7): the two forms, `basic`
+  // and `advanced`, stand on the wash; and `first`, the first screen (no mode, no settlement), takes the paper ground
+  // like the forms (the owner's ruling of 2026-12-09 on the pictures, SITE-PAGE CREATE FIRST 4). `settlement` (the
+  // wait and a made settlement) keeps today's ground; the painting under a form stays the mode's scene.
   generate: Object.freeze({ pages: Object.freeze({
+    first: Object.freeze({ wash: 'create', width: 'working' }),
     basic: Object.freeze({ wash: 'create', width: 'working' }),
     advanced: Object.freeze({ wash: 'create', width: 'working' }),
     settlement: DOSSIER,
@@ -214,6 +216,7 @@ export const VIEW_GROUNDS = Object.freeze({
   // settlement above, a saved one, and the public frame (a shared page and the players' link).
   settlements: Object.freeze({ pages: Object.freeze({ settlement: DOSSIER }) }),
   gallery: Object.freeze({ pages: Object.freeze({ frame: DOSSIER }) }),
+  pricing: Object.freeze({ wash: 'pricing', width: 'working' }),
 });
 
 const DEFAULT_BG = 'create';

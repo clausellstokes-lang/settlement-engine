@@ -163,7 +163,9 @@ const EXEMPTIONS = {
   // hook's row below covers it, and this census demanded the dead row go
   // ("delete their EXEMPTIONS rows so the census cannot rot into a permissive
   // allowlist"). One fewer raw premium comparison in `src/`.
-  'src/components/pricing/PricingTierCards.jsx': 'sell-to-the-tier',
+  // ⬇ SITE-PAGE PRICING 4 (2026-12-08, the plan table) STRUCK the PricingTierCards row: its one
+  // raw comparison, `tier.key === 'founder'` (the Founder card's badge and seat meter), left with
+  // the cards (the Founder is not a column: the sample's ruling 1). The census shrinks by one.
   'src/components/session/SessionMode.jsx': 'content-visibility',
   'src/components/settlement/FaithSection.jsx': 'content-visibility',
   // ⬇ TIER-PARITY-FIX V3 (2026-11-09) STRUCK the VersionsTab row: version history is at parity

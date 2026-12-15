@@ -164,7 +164,10 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     const section = container.querySelector('section[aria-labelledby="comparison-heading"]');
     expect(section, 'the comparison section did not render').toBeTruthy();
     /** Every value cell in the ladder, with its rendered words. */
-    const cells = [...section.querySelectorAll('td')];
+    // RE-POINTED (SITE-PAGE PRICING 3, layout L): the ladder now shares one table with the plans' head rows (names
+    // and prices, the buttons, the kept lines) and the service note; those are not ladder cells (the price slot's
+    // lock is the price-slot census's), so the scan reads the ladder's own rows only.
+    const cells = [...section.querySelectorAll('tr:not(.pr-price-row):not(.pr-act-row):not(.pr-lines):not(.pr-note) td')];
     expect(cells.length, 'the ladder rendered no cells: the scan broke').toBeGreaterThanOrEqual(12);
 
     const priced = cells.filter((td) => /[$£€]/.test(td.textContent || ''));
@@ -197,7 +200,13 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
    */
   test("the tier cards' priced lines wear the mark and only their priced lines", () => {
     const { container } = render(<PricingPage onNavigate={() => {}} />);
-    const lines = [...container.querySelectorAll('article[aria-labelledby^="tier-"] li')];
+    // RE-AIMED (SITE-PAGE PRICING 9, at the merge of the join, on T-25 point 2's four conditions): the lane's page
+    // has no tier cards; a card's lines stand in its plan's column of the plan table, either as a kept line
+    // (`.pr-also li`) or as the ladder row that now states it (the free card's "$2.99" line is the export row's
+    // cell). The scan reads both; every assertion below is the join's, unchanged.
+    const lines = [...container.querySelectorAll(
+      'table.pr-plans .pr-also li, table.pr-plans tr:not(.pr-price-row):not(.pr-act-row):not(.pr-lines):not(.pr-note) td',
+    )];
     expect(lines.length, 'the tier cards rendered no lines: the scan broke').toBeGreaterThanOrEqual(8);
     const priced = lines.filter((li) => /[$£€]/.test(li.textContent || ''));
     expect(priced.length, 'no card line quotes a figure, so the arm below is vacuous').toBeGreaterThanOrEqual(1);

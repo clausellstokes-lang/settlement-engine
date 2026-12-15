@@ -258,6 +258,23 @@ describe('src/styles/aboutPage.css: the About page\'s own rule (SITE-PAGE ABOUT)
   });
 });
 
+describe('src/styles/foundingWorldsCards.css: the sample towns\' cards\' own rules (SITE-PAGE CREATE FIRST), under .sg and the same law', () => {
+  const css = readFileSync(join(ROOT, 'src', 'styles', 'foundingWorldsCards.css'), 'utf8');
+  it('carries its rules, and every one is under .sg with no breach', () => {
+    expect(css).toMatch(/\.sg\.sg-fw\s*\{/);
+    expect(css).toMatch(/\.sg \.sg-fw-card \.sg-plate\s*\{/);
+    expect(breaches(css, '.sg')).toEqual([]);
+  });
+});
+
+describe('src/styles/interruptedSaveNote.css: the note of an interrupted save\'s own rules (SITE-PAGE CREATE FIRST), under .sg and the same law', () => {
+  const css = readFileSync(join(ROOT, 'src', 'styles', 'interruptedSaveNote.css'), 'utf8');
+  it('carries its rules, and every one is under .sg with no breach', () => {
+    expect(css).toMatch(/\.sg \.sg-save-rubric\s*\{/);
+    expect(breaches(css, '.sg')).toEqual([]);
+  });
+});
+
 describe('the render-blocking sheet of a build carries neither the grammar nor the wash', () => {
   const dist = join(ROOT, 'dist');
   const html = join(dist, 'index.html');
@@ -284,5 +301,29 @@ describe('src/styles/guidePage.css: the Guide\'s own rules, under the grammar\'s
     const css = readFileSync(join(ROOT, 'src/styles/guidePage.css'), 'utf8');
     expect(css.length, 'the Guide\'s stylesheet read empty').toBeGreaterThan(500);
     expect(breaches(css, '.sg')).toEqual([]);
+  });
+});
+
+// ── pricing (SITE-PAGE PRICING, seventeenth chair): the Pricing page's own stylesheet, carried from sample 2's
+// extra.css under the recipe's step 6, is under `.sg` and under the same law.
+describe('pricing: the page\'s own stylesheet (src/styles/pricingPage.css)', () => {
+  const PRICING_CSS = join(ROOT, 'src/styles/pricingPage.css');
+  it.runIf(existsSync(PRICING_CSS))('every rule is under .sg and breaks none of the grammar\'s laws', () => {
+    expect(breaches(readFileSync(PRICING_CSS, 'utf8'), '.sg')).toEqual([]);
+  });
+  // SITE-PAGE PRICING 5 (the chair's 22:52 ruling): at 390 every door mark in the plan table stands whole inside its
+  // column. The mark is nowrap, so in a narrow column it must take the next line whole: the phone block makes it an
+  // inline box wherever the plan table prints one (a tagline, a kept line, a row's label). jsdom lays nothing out, so
+  // this reads the sheet; the page itself is measured by site-pages/pricing/tools/markclip.mjs (0 marks past a cell).
+  it.runIf(existsSync(PRICING_CSS))('at 390 every door mark in the plan table stands whole inside its column', () => {
+    const css = readFileSync(PRICING_CSS, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const phone = css.slice(css.indexOf('@media (max-width: 600px)'));
+    expect(phone.length, 'the phone block is present').toBeGreaterThan(30);
+    const whole = [...phone.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+      .filter(([, , body]) => /display\s*:\s*inline-block/.test(body))
+      .flatMap(([, sel]) => sel.split(',').map((x) => x.trim().replace(/\s+/g, ' ')));
+    for (const host of ['.pr-standing', '.pr-also', 'tbody th']) {
+      expect(whole, `a mark in the plan table's ${host} is not set whole`).toContain(`.sg .pr-plans ${host} [data-under-development-mark]`);
+    }
   });
 });

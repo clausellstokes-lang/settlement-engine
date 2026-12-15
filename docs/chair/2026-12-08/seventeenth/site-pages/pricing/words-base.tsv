@@ -1,0 +1,204 @@
+S	SAME	Pricing
+S	?	Forge a settlement in seconds. Run it for years.
+S	SAME	Settlements are simulated from constraints. Every optional AI feature reads and proposes; only the deterministic engine writes canon.
+S	SAME	What each plan includes
+S	?	Every tier runs the same simulation. The engine itself is never tier-gated.
+S	SAME	Included
+S	SAME	Capability
+S	SAME	Wanderer
+S	SAME	Cartographer
+S	SAME	Price
+S	?	Free forever
+S	SAME	$5.99 per month
+S	SAME	Start free
+S	SAME	Subscribe
+S	SAME	Available at launch
+S	?	Billed monthly. Cancel at any time; access continues to the end of the period paid for.
+S	?	World generation
+S	SAME	Every settlement size
+S	SAME	Library saves
+S	SAME	3
+S	SAME	Unlimited
+S	SAME	Custom gods, guilds, and goods
+S	SAME	Not included
+S	SAME	Import settlements from the Gallery
+S	SAME	Not included
+S	SAME	Share your settlements to the community Gallery
+S	SAME	Gallery viewing
+S	?	Simulation
+S	SAME	Set a realm to living, and when you come back after a week or a season the time has passed: wars resolved, prices moved, chronicles written.
+S	SAME	The living Realm (advance time, neighbours)
+S	SAME	Not included
+S	?	Campaigns + a chronicle that writes itself
+S	SAME	Not included
+S	SAME	The self-ending war layer: sieges, coalitions, conquest
+S	SAME	Not included
+S	SAME	The living pantheon: deities contest converts and rise
+S	SAME	Not included
+S	SAME	Map chains
+S	SAME	Not included
+S	?	Exports
+S	SAME	The settlement export bundle
+S	SAME	$2.99 per settlement
+S	SAME	AI
+S	?	Narrative credits every month
+S	SAME	Not included
+S	SAME	30
+S	SAME	Credit packs
+S	SAME	The Surveyor AI stages
+S	SAME	Not included
+S	?	Per task
+S	?	The price on this page is the price at checkout, before tax. No setup fees, no seat math, no surprise renewals. Prices are in US dollars.
+S	SAME	The Founder Charter
+S	?	Everything Cartographer runs, for as long as SettlementForge runs. 30 chairs, all by invitation. Chairs held are counted in the Hall.
+S	SAME	Request a chair
+S	SAME	Visit the Founders' Hall
+S	SAME	One-time purchases, no subscription required
+S	SAME	The settlement bundle
+S	?	$2.99 buys one settlement's complete export bundle. The artifact is yours: it downloads, it prints, and it survives cancellation. No account required.
+S	?	The buy lives on the settlement itself. Forge a town, and the bundle is one click on its dossier.
+S	SAME	Forge a settlement
+S	SAME	Credit packs
+S	?	A credit refines one settlement's data into narrated prose. Buy in bulk for a deeper discount. Purchased credits never expire.
+S	?	Pack
+S	SAME	Each
+S	?	25 credits
+S	SAME	$0.20
+S	SAME	$4.99
+S	SAME	Available at launch
+S	?	60 credits
+S	SAME	$0.17
+S	SAME	$9.99
+S	SAME	Available at launch
+S	?	150 credits
+S	SAME	$0.13
+S	SAME	$19.99
+S	SAME	Available at launch
+S	?	A one-time purchase.
+S	SAME	Surveyor
+S	?	AI · early access
+S	SAME	The AI workshop, with Cartographer. Each task has its own price.
+S	SAME	Bring your own key: connect your own Anthropic or OpenAI key and pay your provider directly for inference. Tasks then run without touching your credit balance.
+S	SAME	The task menu
+S	SAME	Every AI task has a flat price. The engine may take one pass or ten underneath.
+S	SAME	Task
+S	SAME	Credits
+S	?	Estimate
+S	SAME	Ask the analyst
+S	SAME	3
+S	SAME	≈ $0.60
+S	SAME	Compose a prose brief
+S	SAME	4
+S	SAME	≈ $0.80
+S	SAME	Interpret a session
+S	SAME	5
+S	SAME	≈ $1.00
+S	SAME	Parley in character
+S	SAME	3
+S	SAME	≈ $0.60
+S	SAME	Compile homebrew content
+S	SAME	6
+S	SAME	≈ $1.20
+S	SAME	Construct a settlement from intent
+S	SAME	6
+S	SAME	≈ $1.20
+S	SAME	Construct a realm from intent
+S	SAME	8
+S	SAME	≈ $1.60
+S	SAME	Compose an autonomous run
+S	SAME	4
+S	SAME	≈ $0.80
+S	SAME	Narrate a settlement
+S	SAME	5
+S	SAME	≈ $1.00
+S	SAME	Narrate daily life
+S	SAME	4
+S	SAME	≈ $0.80
+S	SAME	Narrate a progression
+S	SAME	6
+S	SAME	≈ $1.20
+S	SAME	Dollar figures are estimates at the starter-pack rate. Task prices in credits are flat and do not vary.
+S	SAME	What a month actually costs
+S	SAME	A weekly-table DM: Interpret a session ×4 + Compose a prose brief ×2 = 28 credits ≈ $5.59.
+S	SAME	A worldbuilder between campaigns: Construct a settlement from intent ×2 + Ask the analyst ×4 = 24 credits ≈ $4.79.
+S	?	You are never charged for a failed task. A run that produces nothing refunds its credits automatically.
+S	?	The questions that matter
+S	SAME	What happens to my worlds if I cancel?
+S	?	Exports you bought are yours. Downloaded artifacts survive anything we do. Your Library keeps the free tier's 3 saves active; settlements beyond that stay retrievable for 3 months after downgrade (export them or re-subscribe), then they are removed. Canceling stops the living simulation service, never your ownership of what you exported.
+S	SAME	Do credits expire?
+S	?	Monthly Cartographer credits arrive with each cycle.
+S	SAME	Can I buy a Founder chair?
+S	?	No. The 30 chairs of the Founders' Hall are given by invitation and have never been for sale. A chair is a place in the credits for as long as SettlementForge runs; you can ask for one by letter in the Hall.
+S	SAME	What if an AI task fails?
+S	?	A run that produces nothing refunds its credits automatically. If the core generation succeeds but an optional polish step fails, you keep the result you paid for.
+S	SAME	Do I need a card to try it?
+S	?	No. Forging is free without an account, and a free account adds saves and every settlement size. A card enters the story only when you buy something.
+P	GONE?	PLANS
+P	GONE?	Generate a town in seconds. Then run the region for years. Under development
+P	GONE?	The price on this page is the price at checkout, before tax. Prices are in US dollars.
+P	GONE?	Generate any size from hamlet to metropolis, free. See if a campaign takes root.
+P	GONE?	Generate any size, from hamlet to metropolis, free
+P	GONE?	3 saved settlements
+P	GONE?	Keep any dossier's PDF for $2.99, yours to re-download
+P	GONE?	Pay-per-use narrative refinement (credit packs)
+P	GONE?	MOST POPULAR
+P	GONE?	Generate a town in seconds, then run the region for years. Under development
+P	GONE?	Advance time and the region runs for years Under development
+P	GONE?	The self-ending war layer: sieges, coalitions, conquest Under development
+P	GONE?	The living pantheon: deities contest converts and rise Under development
+P	GONE?	A chronicle that writes itself Under development
+P	GONE?	Custom content Under development
+P	GONE?	Unlimited saves
+P	GONE?	Unlimited PDF and JSON export of every settlement
+P	GONE?	30 narrative credits every month, then pay-per-use packs
+P	GONE?	An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a flat price below. It proposes; only the engine writes canon.
+P	GONE?	See the task menu
+P	GONE?	Set a realm to living, and when you come back after a week or a season the time has passed: wars resolved, prices moved, chronicles written. Under development
+P	GONE?	FOUNDER
+P	GONE?	The paid Cartographer tier's features, with no renewal. 30 chairs, given by invitation.
+P	GONE?	The Hall is a place in the credits, not a revenue lane.
+P	GONE?	The chairs are not for sale. A seated chair carries 30 credits.
+P	GONE?	Visit the Founders' Hall →
+P	GONE?	$2.99 buys one settlement's dossier as a PDF. Pay for the thing, own the thing.
+P	GONE?	No account is needed. If you buy it with an account, you can download it again for as long as the settlement stays in your Library, on any plan.
+P	GONE?	You buy it from the settlement's dossier.
+P	GONE?	A credit refines one settlement's data into narrated prose. Buy in bulk for a deeper discount. Credits bought in a pack do not expire.
+P	GONE?	$0.20/ea
+P	GONE?	25 CREDITS
+P	GONE?	$0.17/ea
+P	GONE?	17% OFF
+P	GONE?	60 CREDITS
+P	GONE?	$0.13/ea
+P	GONE?	34% OFF
+P	GONE?	150 CREDITS
+P	GONE?	Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.
+P	GONE?	Every AI task has a flat price. The engine may take one pass or ten underneath. The price is the price.
+P	GONE?	Ask the analyst 3 credits · ≈ $0.60
+P	GONE?	Compose a prose brief 4 credits · ≈ $0.80
+P	GONE?	Interpret a session 5 credits · ≈ $1.00
+P	GONE?	Parley in character 3 credits · ≈ $0.60
+P	GONE?	Compile homebrew content Under development 6 credits · ≈ $1.20
+P	GONE?	Construct a settlement from intent 6 credits · ≈ $1.20
+P	GONE?	Construct a realm from intent Under development 8 credits · ≈ $1.60
+P	GONE?	Compose an autonomous run 4 credits · ≈ $0.80
+P	GONE?	Narrate a settlement 5 credits · ≈ $1.00
+P	GONE?	Narrate daily life 4 credits · ≈ $0.80
+P	GONE?	Narrate a progression 6 credits · ≈ $1.20
+P	GONE?	Credits are $0.20 each in the starter pack; larger packs cost less per credit.
+P	GONE?	A task that fails refunds its credits automatically.
+P	GONE?	Payments are not available in local mode. Configure Supabase + Stripe to enable purchases.
+P	GONE?	Capability Free Cartographer
+P	GONE?	WORLD GENERATION
+P	GONE?	Every settlement size Included Included
+P	GONE?	Library saves 3 saves unlimited
+P	GONE?	Custom gods, guilds, and goods Under development Not included Included
+P	GONE?	Gallery viewing Included Included
+P	GONE?	SIMULATION
+P	GONE?	The full deterministic engine Included Included
+P	GONE?	The living Realm (advance time, neighbours) Under development Not included Included
+P	GONE?	Map chains Under development Not included Included
+P	GONE?	EXPORTS
+P	GONE?	The settlement export bundle $2.99 per settlement Available at launch included
+P	GONE?	The Surveyor AI stages Not included per task
+P	GONE?	Surveyor has no column here because it comes with Cartographer: its AI tasks are priced per task.
+P	GONE?	Questions

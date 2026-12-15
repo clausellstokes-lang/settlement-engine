@@ -34,7 +34,8 @@ import Button from './primitives/Button.jsx';
 import { ChangeModeBar } from './generate/ChangeModeBar.jsx';
 import { ModeSelector } from './generate/ModeSelector.jsx';
 import { WizardEmptyState } from './generate/WizardEmptyState.jsx';
-import FoundingWorlds from './generate/FoundingWorlds.jsx';
+import FoundingWorldsCards from './generate/FoundingWorldsCards.jsx';
+import InterruptedSaveNote from './generate/InterruptedSaveNote.jsx';
 import { WizardLoadedBanners } from './generate/WizardLoadedBanners.jsx';
 import { WizardOutputToolbar } from './generate/WizardOutputToolbar.jsx';
 import { ClerkNote, ClerkNoteStrong } from './generate/ClerkNote.jsx';
@@ -342,38 +343,30 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
 
   if (!wizardMode && !settlement) {
     return (
-      <>
-        {restorableDraft && (
-          <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%', padding: `${SP.md}px 0 0` }}>
-            {/* The interrupted-save recovery, as a rubric-headed clerk's note
-                (Deep Craft cluster 1 — no tinted wash; the rubric speaks). */}
-            <ClerkNote
-              rubric="A save was interrupted"
-              actions={
-                <>
-                  <Button variant="primary" size="sm" onClick={handleRestoreDraft}>Restore</Button>
-                  <Button variant="ghost" size="sm" onClick={handleDismissDraft}>Discard</Button>
-                </>
-              }
-            >
-              Your unsaved {restorableDraft.tier && restorableDraft.tier !== 'unknown' ? `${restorableDraft.tier} ` : ''}
-              {restorableDraft.name && restorableDraft.name !== 'Untitled Settlement'
-                ? `"${restorableDraft.name}"` : 'settlement'} is still here.
-            </ClerkNote>
-          </div>
-        )}
-        <WizardEmptyState
-          showHomeHero={showHomeHero}
-          showModePicker={showModePicker}
-          setWizardMode={setWizardMode}
-          onSignIn={onSignIn}
-          onNavigate={onNavigate}
-          isMobile={isMobile}
-        />
-        {/* R-2 CURATED FIRST SEEDS — offered on the create landing (forges a real
-            world whose opening years tell a story; claims-parity-proven). */}
-        <FoundingWorlds onNavigate={onNavigate} />
-      </>
+      // THE FIRST SCREEN ON THE PAPER (the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4): the ground lists
+      // the page `first` on the wash (src/config/pageBackgrounds.js VIEW_GROUNDS.generate), so the screen is ONE root
+      // of the grammar with its working sheet (site-ground STATE, "HOW A PAGE TAKES THE GROUND"), and its three parts
+      // stand inside it with no box of their own (`onPaper`): the note, the hero with the two modes, the sample towns.
+      // @enforced-by tests/components/createFirstScreen.guards.test.jsx
+      <div className="sg">
+        <div className="sg-sheet">
+          {/* The interrupted-save recovery, in the site grammar; "Restore" in the plain face (one gold action on the
+              first screen). generate/InterruptedSaveNote.jsx. */}
+          <InterruptedSaveNote draft={restorableDraft} onRestore={handleRestoreDraft} onDiscard={handleDismissDraft} onPaper />
+          <WizardEmptyState
+            showHomeHero={showHomeHero}
+            showModePicker={showModePicker}
+            setWizardMode={setWizardMode}
+            onSignIn={onSignIn}
+            onNavigate={onNavigate}
+            isMobile={isMobile}
+            onPaper
+          />
+          {/* R-2 CURATED FIRST SEEDS — offered on the create landing (forges a real
+              world whose opening years tell a story; claims-parity-proven). */}
+          <FoundingWorldsCards onNavigate={onNavigate} onPaper />
+        </div>
+      </div>
     );
   }
 

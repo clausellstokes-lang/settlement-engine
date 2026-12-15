@@ -138,7 +138,8 @@ describe('GenerateWizard — Back returns to the entry origin', () => {
 
     await renderWizard();
     expect(await screen.findByText('home-hero-instant')).toBeTruthy();
-    expect(screen.getByText('Basic')).toBeTruthy();
+    // The first screen's one way to the form (SITE-PAGE CREATE FIRST 6, the owner's word of 2026-12-09).
+    expect(screen.getByText('Designer mode')).toBeTruthy();
   });
 
   it('"advanced" origin renders the advanced config surface, NOT the instant hero', async () => {

@@ -617,9 +617,10 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
     expect(container.textContent.includes('body')).toBe(false);
   });
 
-  // A made settlement left today's ground for the dossier's own wash (the owner's word of 2026-12-14; T-30 point 3 (a)).
-  test('the first screen keeps today\'s ground, and a made settlement stands on the dossier\'s wash', () => {
-    expect(resolveViewBackground({ view: 'generate', wizardMode: null }).ground).toBe('today');
+  // The first screen takes the wash like the forms (the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4); a made
+  // settlement left today's ground for the dossier's own wash (the owner's word of 2026-12-14; T-30 point 3 (a)).
+  test('the first screen stands on the wash, and a made settlement stands on the dossier\'s wash', () => {
+    expect(resolveViewBackground({ view: 'generate', wizardMode: null }).ground).toBe('wash');
     const made = resolveViewBackground({ view: 'generate', wizardMode: 'basic', settlement: { name: 'x' } });
     expect([made.ground, made.washName, made.width]).toEqual(['wash', 'dossier', 'dossier']);
   });
