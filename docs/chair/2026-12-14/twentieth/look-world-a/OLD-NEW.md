@@ -1,20 +1,24 @@
-# LOOK WORLD A 1: the pictures, old beside new
+# LOOK WORLD A: the pictures, and what the old surfaces did that the new ones do not
 
-Each picture is one pair: OLD at the left (the join's tip `374158f6fd`, the base), NEW at the right (this lane's tip).
-One born town in every pair: Aryapeta, a hamlet (the survey fixture `C:dp-hamlet-26`, born by the pipeline). Taken
-through each tree's own dev server and the repository's own config, the real dossier page (`OutputContainer`) and the
-real store; the maker's page, and a reader's page (the player view: `readOnly` and `playerView`, as the shared page
-mounts it). The first screen of the tab, the whole page long; 1366 and 390 wide at scale 2. The one console error on
-every page, old and new alike, is a missing resource of the harness's own (a 404), not of the tab.
+THE PICTURES ARE THE LANE'S PROOF ALONE (the chair's T-32 point 3: no old design in any picture, no pairs; the owner's
+pictures are the chair's, from its joined preview). Four a surface, of the new page only, on this lane's own tree, in
+the site's own faces: the harness serves the tree's `public/`, and before each shot the page loads Lora and Nunito, waits
+for `document.fonts.ready` and checks both by name; a shot whose check fails is not saved (every shot passed). One born
+town in every picture: Aryapeta, a hamlet (the survey fixture `C:dp-hamlet-26`, born by the pipeline), through the
+tree's own dev server and the repository's own config, the real dossier page (`OutputContainer`) and the real store; the
+maker's page, and a reader's page (the player view: `readOnly` and `playerView`). The whole page long; 1366 and 390
+wide at scale 2. The frame around the tab (its index of tabs, the search) is this lane's tree's, not yet the rebuilt
+chrome. History's first pictures (pairs, pushed by LOOK WORLD A 1) were drawn in the browser's fallback type and have
+left the lane (T-32 point 3 (f)); so have Daily Life's first pairs.
 
 ## History
 
 | Picture | What it shows |
 |---|---|
-| `pictures/01-history-maker-1366.png` | Your History tab on a desk, as the town's maker |
-| `pictures/02-history-maker-390.png` | Your History tab on a phone, as the town's maker |
-| `pictures/03-history-players-1366.png` | The History tab your players see, on a desk |
-| `pictures/04-history-players-390.png` | The History tab your players see, on a phone |
+| `pictures/history-maker-1366.png` | Your History tab on a desk, as the town's maker |
+| `pictures/history-maker-390.png` | Your History tab on a phone, as the town's maker |
+| `pictures/history-players-1366.png` | The History tab your players see, on a desk |
+| `pictures/history-players-390.png` | The History tab your players see, on a phone |
 
 What changes for a person: the History tab is set as a page of the book, like the rebuilt tabs. The town's name, its
 age and its remembered line stand at the head; the tensions, the founding and the events are three sections under
@@ -46,25 +50,23 @@ Every word the old tab printed, the new one prints. What moved, old beside new:
 
 ## Daily Life (LOOK WORLD A 2, 2026-12-15)
 
-OLD at the left is this lane's tip `6713ed0294` (the Daily Life tab there is the join's, untouched); NEW at the right is
-the commit that carries these pictures. The same town, the same harness, now serving the tree's own `public/`: before
-each shot the page waited for its fonts and checked that Lora and Nunito had loaded (every shot passed). The old tab
-set its own lines in Georgia; the new one reads in the site's Lora.
+The old tab read from this lane's tip `6713ed0294` (the join's Daily Life, untouched) and the new one at this lane's
+tip, by their markup and by one mounted walk of each: every printed character compared on 24 born towns, the maker's page,
+the player view and both shared faces, with and without a saved account (192 pages).
 
 | Picture | What it shows |
 |---|---|
-| `pictures/05-daily-life-maker-1366.png` | Your Daily Life tab on a desk, as the town's maker |
-| `pictures/06-daily-life-maker-390.png` | Your Daily Life tab on a phone, as the town's maker |
-| `pictures/07-daily-life-players-1366.png` | The Daily Life tab your players see, on a desk |
-| `pictures/08-daily-life-players-390.png` | The Daily Life tab your players see, on a phone |
+| `pictures/daily-life-maker-1366.png` | Your Daily Life tab on a desk, as the town's maker |
+| `pictures/daily-life-maker-390.png` | Your Daily Life tab on a phone, as the town's maker |
+| `pictures/daily-life-players-1366.png` | The Daily Life tab your players see, on a desk |
+| `pictures/daily-life-players-390.png` | The Daily Life tab your players see, on a phone |
 
 What changes for a person: the Daily Life tab is set as a page of the book, like History. The four facts (Food,
 Access, Culture, Active stress) are a list of labels and words instead of four coloured tiles; the town's lines read
 as plain paragraphs on the page, at the reading size, instead of inside a bordered box. The page is longer on a desk,
 since the lines now read at the book's own size and measure.
 
-Every word the old tab printed, the new one prints, in the same order (measured on 24 born towns, the maker's page,
-the player view and both shared faces, with and without a saved account). What moved, old beside new:
+Every word the old tab printed, the new one prints, in the same order. What moved, in words, old beside new:
 
 | Old | New | Why |
 |---|---|---|

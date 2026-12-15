@@ -12,9 +12,9 @@ each a commit of its own with its pictures.
 
 | Surface | State | Commit |
 |---|---|---|
-| History (`src/components/new/tabs/HistoryTab.jsx`) | BUILT by LOOK WORLD A 1, pictures pushed (SEE THE FIND BELOW: its pictures were drawn in fallback type) | `d09b37a12f`; its close's cures `6713ed0294` |
+| History (`src/components/new/tabs/HistoryTab.jsx`) | BUILT by LOOK WORLD A 1; its four pictures retaken in the site's faces by LOOK WORLD A 2 (T-31 point 6, T-32 point 3) | `d09b37a12f`; its close's cures `6713ed0294`; the pictures in the commit that carries this line |
 | History's one red found at this seat's base | CURED (a test re-aimed, History's source untouched) | the commit before Daily Life's |
-| Daily Life (`DailyLifeTab.jsx`) | BUILT, pictures pushed | the commit that carries this line |
+| Daily Life (`DailyLifeTab.jsx`) | BUILT, pushed | `d494c78bd`; its four new-only pictures in the commit that carries this line |
 | Traditions (`TraditionsTab.jsx`) | NOT BEGUN (next) | |
 | Relationships (`RelationshipsTab.jsx`) | NOT BEGUN | |
 
@@ -68,17 +68,34 @@ the tabs (`dailyLifeReadsThePage`, `campaignPartsReadThePage`, `cardFocusReadsTh
 `organicVars`: green. Eslint clean on every changed file. Two lint reds of this rebuild: `rawColorLiteral` (banked, 1153
 to 1143) and `sourceCitationIntegrity.walker` ARM 2 (see FOR THE ONE SIGNING).
 
-THE PICTURES: `pictures/05` to `08`, named in `OLD-NEW.md`; every one read by this seat before the push. On this town the
+THE PICTURES: first pushed as four pairs at `d494c78bd`; replaced by four of the new page alone (T-32 point 3 (c), read after that push), `pictures/daily-life-*.png`, named in `OLD-NEW.md`; every one read by this seat before its push. On this town the
 maker's page carries no owner-only line (its crime does not reach it); that line's form is held by the guard and by
 `dailyLifePageEight`.
 
-## A FIND: HISTORY'S PICTURES ARE IN FALLBACK TYPE
+## A FIND: HISTORY'S PICTURES WERE IN FALLBACK TYPE (CURED)
 
-The harness LOOK WORLD A 1 described served no `public/`, so its pages loaded no face: `pictures/01` to `04` show
-History's new page in a Times-like fallback serif, not Lora (seen by this seat against a shot of the same page with the
-faces loaded). This seat's harness serves the tree's `public/`, waits for `document.fonts.ready` and checks Lora and
-Nunito before each shot; a shot whose check fails is not saved. History's four pairs are retaken by this seat after
-Daily Life's push (pictures only; History's source is not touched), and the chair is told.
+The harness LOOK WORLD A 1 described served no `public/`, so its pages loaded no face: its four History pairs showed the
+new page in a Times-like fallback serif, not Lora (seen by this seat against a shot of the same page with the faces
+loaded; found by the chair too, T-31 point 6). By T-31 point 6 (b) and T-32 point 3 (f) they leave the lane in the
+commit that adds History's four new pictures in the site's faces (`pictures/history-*.png`), taken by this seat's harness
+at the lane's tip (History's source untouched).
+
+SEEN IN HISTORY'S NEW PICTURES, NOT CURED (the kit's own sheet, not this lane's): the kit's timeline sets its "Founded"
+end word out past the page's left text edge (at 390 wide, a few pixels from the paper's edge). Named for the kit's
+owner.
+
+## HISTORY BESIDE ITS MOCK (T-32 point 4 (f)): EACH DIFFERENCE NAMED TO THE CHAIR, NOTHING CHANGED
+
+Against `samples/look/LookHistory.jsx` (its F1 page, the one with the timeline): (1) the three heads are the kit's section
+folds with the fold's mark drawn beside each, where the mock sets plain section heads; (2) an event with lasting effects
+is a small fold (a mark at its lead's end, its effects when opened), where the mock draws no fold; (3) an event still
+relevant today wears the kit's rubric rule above it and its age is set heavier on the line of years, where the mock marks
+nothing; (4) the head carries the "Regenerate" verb on a page that may roll, which the mock's head has not; (5) a
+tension's one severity word prints beside its name where the town's tension holds one, which the mock's town never did;
+(6) the tension's quote is the live card's own part (`CardVoice`), where the mock draws the kit's quotation and speaker;
+(7) the narrative note stands above the head where one exists; (8) the two sentences under the founding and under the
+annals are each their own italic paragraph 0.7rem apart, where the mock spaces lines of one block 0.4em apart. Words,
+order and type are otherwise the mock's.
 
 ## FOR THE OWNER (each line his to strike)
 
@@ -154,7 +171,7 @@ owner-only line keeps its `data-layer="dm"` mark and prints on the owner's own r
 | `tests/components/dailyLifeFoodTileBand.test.jsx` (LOOK WORLD A 2) | the Food tile: a `div` reading "Food" and its next sibling | a `dt` reading "Food:" and its `dd` | the same fact in the new form |
 | (a choice, N-96 (b)) | a still-relevant card's coloured ground | the kit's one rubric rule (`Entry`'s `crisis`) | the cheapest honest mark the kit has for a state with no word |
 | (a choice, N-96 (b), LOOK WORLD A 2) | the owner-only line's box and caption | the caption as the rebuilt Power tab sets its own, unboxed, in its mark | the nearest form the kit's tabs already have |
-| (a choice, N-96 (b), LOOK WORLD A 2) | History's pictures in fallback type | retaken with the faces loaded, by this seat | a picture not in the site's faces is not a picture (the seating message, point 5) |
+| (T-31 point 6 (b), T-32 point 3 (f)) | History's four pairs in fallback type; Daily Life's four pairs | out; four pictures of each new page alone, in the site's faces | ordered by the chair |
 
 ## FOR THE ONE SIGNING (nothing re-recorded here)
 
@@ -191,8 +208,7 @@ citations above (the chair's to rule).
    chair's file from T-21 on (the record, `lane/chair-2026-11-08`). Fetch this branch; `git rev-parse HEAD` must equal its
    remote tip.
 2. The base figures above are the lane's (N-96 (d)): run only the files the next surface touches, and compare by name.
-3. If History's retaken pictures are not on the branch (see THE FIND), retake them first: old at the join's tip
-   `374158f6fd` (a clean worktree), new at the lane's tip, the same four names.
+3. Pictures (T-32 point 3): four a surface, the new page alone, on the lane's own tree, in the site's faces; no pairs.
 4. Next surface: TRADITIONS (`src/components/new/tabs/TraditionsTab.jsx`; its exported `TraditionRow` is mounted by the
    dossier search: keep the export and its props), then RELATIONSHIPS (its four ties' rows that print a person's office:
    rebuilt as they print today, their new lines named FOR THE JOINER). Each: its view file beside it (derivations
@@ -208,7 +224,7 @@ citations above (the chair's to rule).
    `server.fs.strict` false; `node_modules` a link to the repository's. One server per tree. A Playwright script
    (`executablePath: '/opt/pw-browsers/chromium'`) clicks `#sf-group-world` then `#sf-tab-<tab>`, loads Lora and Nunito
    through `document.fonts.load`, waits for `document.fonts.ready`, and saves a shot only where `document.fonts.check`
-   holds for both and both are among the loaded faces; hides fixed bars; shoots the whole page at 1366 and 390, scale 2;
-   the pair is old left, new right, quantised to 256 colours.
+   holds for both and both are among the loaded faces; hides fixed bars; shoots the whole page at 1366 and 390, scale 2,
+   on the maker's page and the player view; each picture quantised to 256 colours. No old side (T-32 point 3).
 6. At the close: `tests/lint` and `tests/design` whole, compared by name with the base; STATE whole; the close line to the
    chair (`LOOK WORLD A 2 BUILT <sha>` or `LOOK WORLD A 2 STOP <where>`).
