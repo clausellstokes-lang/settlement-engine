@@ -7,10 +7,11 @@ at seating). It binds `START-FIRST-SCREEN-2.txt` by pointer (its words on pictur
 point 3, T-31 point 5, T-32 points 3, 4, 7 and 8 and T-33 point 3. FIRST SCREEN 1 and 2 are CLOSED; FIRST SCREEN 2's STATE
 stands below, whole, as this seat's record goes on.
 
-## FIRST SCREEN 3: WHERE THE LANE STANDS (01:30 UTC on 2026-12-15): CLOSED AT THE SEAT'S LINE
+## FIRST SCREEN 3: WHERE THE LANE STANDS (01:41 UTC on 2026-12-15): CLOSED AT THE SEAT'S LINE
 - UNIT 1, THE BASE: DONE, pushed at `b9839c9c6`.
 - UNIT 1b, STEP 3'S FIRST PAINT: MEASURED, pushed at `e8ba12863` (below). BOTH COMPRESSED FIGURES RISE (gzip +23, Brotli +40):
-  A STOP sent at 00:57 UTC; nothing changed for it; the chair's ruling NOT YET RECEIVED at the close.
+  A STOP sent at 00:57 UTC; RULED SIGNED by the chair's message of 01:01 UTC (the one key's own bytes; the pins not re-pinned
+  here; the figure listed for the one signing with this file's table as its record).
 - UNIT 2, THE MEETING WITH THE GROUND: DONE, pushed at `04114e316` (below).
 - THE OWNER STRUCK STEP 1'S FORM (the chair's message of 00:57 UTC; its next entry, T-34 or later, is to carry it; not on the
   record at 01:30 UTC): "this is wrong: rather the dossier should have its full with and then a box is attached to it from the
@@ -19,7 +20,13 @@ stands below, whole, as this seat's record goes on.
   the chair in one line. OWED (the RESUME PLAN): the frame's struck cases out or re-aimed (fourteen jsdom cases, one browser case);
   the plants; the right side's browser case on the box form; the table of what the old form did that the new does not; the
   mock's differences; the first paint of the box form; a picture of the right side and one scrolled.
-- UNIT 4, THE PICTURES: two of four made (arrival, 1,440 and 1,920). UNIT 5, THE CLOSE: this file.
+- THE SECOND MEETING: the ground's new tip `fd61a40503b7` (read and signed by the chair, its message of 01:29 UTC, T-34 point 2)
+  merged without a conflict (`97fd25215`); the box's paper then put in the page's own tone (`5ae428444`, `--sem-page-bg`, one
+  colour with the ground's paper past the sheet). Read after it: `e2e/dossier-bookmarks-box.spec.js` and
+  `e2e/dossier-ground.spec.js`, 9 of 9 green. The pictures in `pictures-3/` were taken before it (the box then #fffbf5).
+- UNIT 4, THE PICTURES: two made (arrival, 1,440 and 1,920, open), before the second meeting. UNIT 5, THE CLOSE: this file.
+- MESSAGES OF THE CHAIR RECEIVED AFTER THIS SEAT'S CLOSE LINE (01:01, 01:03, 01:29 and 01:32 UTC), NOT BUILT, carried whole into
+  the RESUME PLAN below (its step 0).
 
 ## FIRST SCREEN 3: UNIT 3, THE BOX FORM (01:08 to 01:30 UTC)
 THE FORM, as built (`src/components/organic/dossierRail.css`, `src/components/organic/DossierRail.jsx`):
@@ -131,6 +138,36 @@ box outside); NOTE: "THE RAIL ASKS ITS OWN CONTAINER, NEVER THE WINDOW" is now p
 stands by the window, 80rem); re-aim it to "its container AND the window" and list it for the chair.
 
 ## FIRST SCREEN 3: RESUME PLAN (a successor on another account starts here alone)
+0. THE CHAIR'S NEWER WORDS, IN ITS ORDER (T-34 and T-35 of its file carry them; read them there first, they bind over this list):
+   (a) THE BOX'S THREE FREE SIDES ORGANIC, NEVER STRAIGHT (the owner: "yes like this but make sure the border is organic and not
+       straight"): A SECOND NAMED OUTLINE in `scripts/generate-wash-outlines.mjs` (signed to this lane for that one addition, T-34
+       point 2; a commit of its own; the table of settings not reordered), bands and frequency sized to the box (about 13rem wide,
+       a few hundred px tall) so even its short top and foot visibly wander; no edge where it meets the sheet. TODAY the box
+       borrows the dossier's own outline (`--wash-paper`, frequency about 0.003 per px): ON A BOX THIS SMALL ITS SIDES READ NEARLY
+       STRAIGHT. If the generator cannot give a small box a wandering edge on three sides and none on the fourth, say so in three
+       lines and build a mask of the same kind in this lane's own sheet.
+   (b) THE RIBBON STANDS (built): the first pictures show both states, open and hidden, at 1,440 and 1,920 (four), in the site's
+       faces, after (a).
+   (c) HIDDEN, THE DOSSIER RE-CENTRED (the owner; strikes "the sheet does not move when hidden"): the sheet's place follows the
+       window and whether the box stands OPEN; hidden or no box, centred; open where the margin cannot hold it, aside; its width at
+       1,440 the same in both states (where it narrowed beside the open box, hidden it takes back its cap or the window's room);
+       a slide of about a fifth of a second, one easing, instant under reduced motion, no reflow inside; the stored key read before
+       first paint so a hidden reader does not see it slide on arrival; proved at 1,440 (aside, centred, aside) and 1,920 (centred
+       both, the left edge equal to the pixel), the tab's text measure equal in both states. THIS LANE'S BOX SPEC CASE (6) ASSERTS
+       THE OPPOSITE (hidden, the sheet does not move): re-aim it to the ruling.
+   (d) THE SAVE ROW UNDER A MADE DRAFT LEAVES; ITS CONTROLS BECOME THE BOX'S ACTIONS (a unit of its own, pushed when its own tests
+       are read): `GenerateWizard.jsx`'s row (`SaveToLibraryButton`, `BuyThisDossier`, `ExportDraftButton`) removed whole (that one
+       change signed to this lane); the same three components, logic, conditions and words, mounted as the box's actions on a made
+       draft's page; Save first and the one filled control (the look's primary); the phone's row "Actions" holds them, Save first
+       (state the presses to Save, old beside new); the card of next steps' `save` and `export` steps (`generate/nextSteps.js`)
+       still lead to them with the box hidden; ANY CHANGE OF SIGN-IN, GRANT, PURCHASE GATE OR WHAT A PAGE WITHHOLDS IS A STOP; the
+       security folder's files that mount Create's made page and the save controls by name before and after; every test that
+       finds the controls under the sheet re-aimed by T-25 point 2's four conditions, listed for the chair.
+   (e) A FIND OF THE CHAIR'S (its joined preview): a strip about 1 px tall between the site's header and the pinned dark bar shows
+       passing text (the bar's pin at 40.8 against the header's foot). NOT MEASURABLE ON THIS TREE: the dark bar here is not pinned
+       (it is pinned by the index's lane, `lane/look-chrome-2026-12-14`, not merged here). This lane's pin stands at
+       `--lk-bm-top`, the bar's own top plus its height, below the bar, so the strip is the bar's pin against the header, the index
+       lane's; confirm on a tree that holds both before saying so as a finding.
 1. Read `COMMON-TWENTIETH.md`, `prompts/START-FIRST-SCREEN-3.txt` (and by its pointer `START-FIRST-SCREEN-2.txt`) on the chair's
    record (`lane/chair-2026-11-08`), then every entry of `CHAIR-HANDOFF-TWENTIETH.md` newer than T-33 naming FIRST SCREEN: above all
    the entry carrying the owner's box form (the chair's message of 00:57 UTC, nine points, summarised in UNIT 3 above) and the
