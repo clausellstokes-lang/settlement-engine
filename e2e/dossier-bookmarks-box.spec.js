@@ -76,15 +76,30 @@ async function ribbonFaults(page, w, side = 'left') {
   if (r.first !== Infinity && r.first - r.right < 12) out.push(`${w}: the ribbon's near end ${Math.round(r.right)} within 12 of the column's first letter ${Math.round(r.first)}`);
   return out;
 }
+/** THE EQUAL BANDS (the owner's word, the chair's message of 04:15 UTC on 2026-12-15, in place of T-35 point 2 (b) and T-36 point
+ * 1's standing aside): wherever the box stands the sheet is centred in the window in both states, its left margin equal to its
+ * right within one pixel, and it neither moves nor changes width at a press; the tab's measure with it. */
 async function placeFaults(page, w, open, shut) {
-  const mid = await page.evaluate(() => document.documentElement.clientWidth / 2);
-  const centred = (c) => Math.abs(c.left + c.width / 2 - mid) <= 1;
+  const inner = await page.evaluate(() => document.documentElement.clientWidth);
   const out = [];
-  if (!centred(shut.card)) out.push(`${w}: hidden, the sheet is not centred (${Math.round(shut.card.left)}+${Math.round(shut.card.width)})`);
-  if (w <= 1440 && centred(open.card)) out.push(`${w}: open, the sheet stands centred where the margin cannot hold the box`);
+  for (const [state, c] of [['open', open.card], ['hidden', shut.card]]) {
+    if (Math.abs(c.left - (inner - c.right)) > 1) out.push(`${w}: ${state}, the sheet's margins ${Math.round(c.left)} and ${Math.round(inner - c.right)}`);
+  }
   if (Math.abs(open.card.width - shut.card.width) > 0.5) out.push(`${w}: the sheet ${Math.round(open.card.width)} wide open, ${Math.round(shut.card.width)} hidden`);
   if (open.column && shut.column && Math.abs(open.column.width - shut.column.width) > 0.5) out.push(`${w}: the tab's measure ${Math.round(open.column.width)} open, ${Math.round(shut.column.width)} hidden`);
-  if (w >= 1920 && Math.abs(open.card.left - shut.card.left) > 0.5) out.push(`${w}: the sheet's left ${Math.round(open.card.left)} open, ${Math.round(shut.card.left)} hidden`);
+  if (Math.abs(open.card.left - shut.card.left) > 0.5) out.push(`${w}: the sheet's left ${Math.round(open.card.left)} open, ${Math.round(shut.card.left)} hidden`);
+  return out;
+}
+/** THE BOX IN ITS BAND (the same ruling): whole inside the window and inside the band on its own side of the sheet; and the page
+ * scrolls no way but down. */
+async function bandFaults(page, w, m, side) {
+  const r = await page.evaluate(() => ({ inner: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+  const out = [];
+  if (!m.aside || m.aside.width === 0) return [`${w}: the box does not stand`];
+  if (side === 'right') {
+    if (m.aside.left < m.card.right - 1 || m.aside.right > r.inner) out.push(`${w}: the box ${Math.round(m.aside.left)}..${Math.round(m.aside.right)} not in its band ${Math.round(m.card.right)}..${r.inner}`);
+  } else if (m.aside.left < 0 || m.aside.right > m.card.left + 1) out.push(`${w}: the box ${Math.round(m.aside.left)}..${Math.round(m.aside.right)} not in its band 0..${Math.round(m.card.left)}`);
+  if (r.scroll > r.inner) out.push(`${w}: the page scrolls sideways (${r.scroll} in ${r.inner})`);
   return out;
 }
 
@@ -199,14 +214,19 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
     expect(faults).toEqual([]);
   });
 
-  // FIVE WIDTHS, BOTH FACES (T-36 point 1 (c)): wherever the box stands, the sheet's width the same open and hidden; open aside where
-  // the margin cannot hold the box, hidden centred; the ribbon's box as ruled.
-  for (const face of ['saved', 'made']) {
-    test(`the sheet's width open and hidden, and the ribbon, at five widths: ${face}`, async ({ page }) => {
+  // FIVE WIDTHS, BOTH FACES, BOTH SIDES (T-36 point 1 (c); THE EQUAL BANDS, the chair's message of 04:15 UTC): the box stands at every
+  // width from 80rem; the sheet centred, its width and place the same open and hidden; the box whole in its band; no sideways
+  // scroll; the ribbon's box as ruled; at the right, the mirror.
+  for (const [face, side] of [['saved', 'left'], ['made', 'left'], ['saved', 'right'], ['made', 'right']]) {
+    test(`the sheet's width open and hidden, and the ribbon, at five widths: ${face}${side === 'right' ? ', the right side' : ''}`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
-      if (face === 'saved') await makerPage(page);
-      else {
+      const toRight = async () => { await page.goto('/account?section=preferences'); await page.getByRole('radio', { name: 'Right side' }).check(); };
+      if (face === 'saved') {
+        await makerPage(page);
+        if (side === 'right') { const town = page.url(); await toRight(); await page.goto(town); await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 }); }
+      } else {
         await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
+        if (side === 'right') await toRight();
         await page.goto('/create');
         await page.getByRole('button', { name: /^Forge a town/ }).click();
         await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
@@ -220,11 +240,14 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
         await page.setViewportSize({ width: w, height: 900 });
         await scrollTo(page, 0);
         const open = await page.evaluate(measure);
+        const band = await bandFaults(page, w, open, side);
+        faults.push(...band);
+        if (band.some((f) => f.endsWith('the box does not stand'))) continue;
         await page.locator('aside.lk-dr summary').click();
         await page.evaluate(() => document.activeElement?.blur());
         await page.waitForTimeout(400);
         const shut = await page.evaluate(measure);
-        faults.push(...await placeFaults(page, w, open, shut), ...await ribbonFaults(page, w));
+        faults.push(...await placeFaults(page, w, open, shut), ...await ribbonFaults(page, w, side));
         await page.locator('aside.lk-dr summary').click();
         await page.evaluate(() => document.activeElement?.blur());
         await page.waitForTimeout(400);

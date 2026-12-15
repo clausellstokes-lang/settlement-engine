@@ -224,13 +224,11 @@ export default function DossierRail({ name, names = null, children, settlement, 
     window.addEventListener('resize', soon);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', soon); window.removeEventListener('resize', soon); railEl.current?.style.removeProperty('--lk-dr-top'); };
   }, [right, box]);
-  // THE SLIDE (FIRST SCREEN 4, unit 3): the sheet moves on a press alone, never on arrival.
-  const [slid, setSlid] = useState(false);
+  // A PRESS: the head line shut or opened; the sheet does not move (THE EQUAL BANDS).
   const onPress = (e) => {
     e.preventDefault();
     const next = !open;
     setOpen(next);
-    setSlid(true);
     if (!remembers || !standsAsRail(railEl.current)) return;
     try { if (next) window.localStorage.removeItem(KEY); else window.localStorage.setItem(KEY, SHUT); } catch { /* the store refused: nothing a user sees changes */ }
   };
@@ -266,7 +264,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   ) : null;
 
   return (
-    <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}${slid ? ' lk-dr-frame--slide' : ''}`} ref={frameEl}>
+    <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
       <SectionList name={name} names={names} rail={rail} more={more}>{children}</SectionList>
       {owner && (
         <ConfirmDialog

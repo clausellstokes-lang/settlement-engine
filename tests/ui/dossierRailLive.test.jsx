@@ -365,8 +365,8 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
   }, 120000);
 
   // RE-AIMED BY FIRST SCREEN 5 to the box form: shut, nothing of the box but the ribbon (no paper, no edge), the sheet keeps its one
-  // width and is centred (the aside rule reads the open head line alone, T-35 point 2 (b)); the ribbon's box 108 by 48, its top 10 px
-  // below the box's, its near end 24 px inside the sheet's edge (T-36 point 1).
+  // width and is centred, as it is open (THE EQUAL BANDS, the chair's message of 04:15 UTC: no rule reads the head line for the
+  // sheet's place); the ribbon's box 108 by 48, its top 10 px below the box's, its near end 24 px inside the sheet's edge (T-36 point 1).
   test('THE SHUT FORM IN THE SHEET: nothing but the ribbon (no word drawn, the name hidden but spoken), the sheet centred at its one width (FIRST SCREEN 4), the ribbon\'s box and place as ruled, the lift, reduced motion', () => {
     const at = rules.indexOf('@container lkdr (min-width: 60rem)');
     const desk = rules.slice(at);
@@ -374,7 +374,8 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
     expect(rules.slice(0, at)).toMatch(/\.lk-dr__ribbon \{[^}]*display: none;/); // the ribbon drawn only while shut
     expect(rules.slice(0, at)).toMatch(/\.lk-dr__spoken \{[^}]*display: none;/);
     expect(desk).toMatch(/\.lk-dr:has\(> details:not\(\[open\]\)\) \{ right: -23px; width: 108px; max-height: none; padding: 0; overflow: visible; background: none; border-image: none; \}/);
-    expect(desk).toMatch(/\.lk-dossier-card:where\(:has\(\.lk-dr-frame--box \.lk-dr > details\[open\]\)\),\s*\.lk-sheet-place:where\(:has\(\.lk-dr-frame--box \.lk-dr > details\[open\]\)\) \{\s*margin-left:/);
+    expect(desk).toMatch(/\.lk-dossier-card:where\(:has\(\.lk-dr-frame--box\)\), \.lk-sheet-place:where\(:has\(\.lk-dr-frame--box\)\) \{\s*--_lk-w: min\(100%, var\(--lk-sheet-cap, 100%\), 100vw - 2 \* var\(--lk-bm-room\)\);/);
+    expect(desk).not.toMatch(/details\[open\]\)\)[^{]*\{\s*margin-left/);
     expect(desk).toMatch(/details:not\(\[open\]\) > summary \{[^}]*width: 108px;[^}]*height: 48px;[^}]*margin: 10px 0 0;/);
     expect(desk).toMatch(/details:not\(\[open\]\) \.lk-dr__label, \.lk-dr > details:not\(\[open\]\) \.lk-dr__hide \{ display: none; \}/);
     expect(desk).toMatch(/details:not\(\[open\]\) \.lk-dr__spoken \{[^}]*position: absolute; width: 1px; height: 1px;[^}]*clip: rect\(0 0 0 0\);/);

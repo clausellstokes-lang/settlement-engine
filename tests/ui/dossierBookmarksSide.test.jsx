@@ -72,15 +72,17 @@ describe('THE ONE BLOCK IN "Preferences"', () => {
 describe('MIRRORED AT THE RIGHT', () => {
   // RE-AIMED BY FIRST SCREEN 5 to the box form, mirrored (T-34 point 2 (g)): the pin at the sheet's right edge and the box hanging
   // beyond it; hidden, the ribbon alone, its near end 24 px inside the sheet at the right; the ribbon flipped; the box's free sides
-  // mirrored (its outline drawn from the right); open, the sheet stands aside to the left; the box ends short of the corner.
-  test('the sheet: the column whole, the pin and the box at the right; the hidden form, the ribbon and the box\'s edge mirrored; the sheet aside the other way; the box ends short of the corner', () => {
+  // mirrored (its outline drawn from the right); the box ends short of the corner. RE-AIMED BY FIRST SCREEN 5 to THE EQUAL BANDS
+  // (the chair's message of 04:15 UTC): the sheet stands aside on neither side; one width rule, a band of the box's room on each side.
+  test('the sheet: the column whole, the pin and the box at the right; the hidden form, the ribbon and the box\'s edge mirrored; the sheet centred between equal bands; the box ends short of the corner', () => {
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr-pin \{ justify-self: end; \}/);
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{\s*right: auto; left: 1px;/);
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*max-height: calc\(100vh - max\(var\(--lk-bm-top, var\(--lk-sl-dock\)\), var\(--lk-dr-top, 0px\)\) - 11\.5rem\);/);
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr:has\(> details:not\(\[open\]\)\) \{ left: -23px; right: auto; border-image: none; \}/);
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr__ribbon \{ transform: scaleX\(-1\); \}/);
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*border-image: var\(--wash-box-r\) 0 fill \/ 0 \/ var\(--wash-box-dt\) var\(--wash-box-dr\) var\(--wash-box-db\) 0;/);
-    expect(RAIL_CSS).toMatch(/\.lk-sheet-place:where\(:has\(\.lk-dr-frame--box\.lk-dr-frame--right \.lk-dr > details\[open\]\)\) \{\s*margin-left: calc\(100vw - max\(var\(--lk-bm-room\), \(100vw - var\(--_lk-w\)\) \/ 2\) - var\(--_lk-w\) - \(100vw - 100%\) \/ 2\);/);
+    expect(RAIL_CSS).toMatch(/\.lk-sheet-place:where\(:has\(\.lk-dr-frame--box\)\) \{\s*--_lk-w: min\(100%, var\(--lk-sheet-cap, 100%\), 100vw - 2 \* var\(--lk-bm-room\)\);/);
+    expect(RAIL_CSS).not.toMatch(/details\[open\]\)\)[^{]*\{\s*margin-left/);
   });
   // RE-AIMED BY FIRST SCREEN 5: the box hangs from its pin, so no margin's width is handed to the card; what the part hands at the
   // right is the box's own top, so that the box ends short of the window's lower right corner wherever it stands (`--lk-dr-top`).

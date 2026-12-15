@@ -25,7 +25,9 @@ const LIST_CSS = css('src/components/organic/sectionList.css');
 const RAIL_CSS = css('src/components/organic/dossierRail.css');
 const CARD_SRC = readFileSync(resolve(ROOT, 'src/components/OutputContainer.jsx'), 'utf-8');
 const KEY = 'sf:dossier:rail';
-const AT = RAIL_CSS.indexOf('@container lkdr (min-width: 60rem)');
+// THE BOX'S BLOCK (THE EQUAL BANDS, the chair's message of 04:15 UTC on 2026-12-15, point (d)): the box asks a frame of 51rem at a
+// window of 80rem, so its desk form stands in a block of its own (re-aimed by FIRST SCREEN 5 from the list's 60rem block)
+const AT = RAIL_CSS.indexOf('@container lkdr (min-width: 51rem)');
 const DESK = RAIL_CSS.slice(AT, RAIL_CSS.indexOf('\n}\n', AT));
 
 beforeAll(() => {
