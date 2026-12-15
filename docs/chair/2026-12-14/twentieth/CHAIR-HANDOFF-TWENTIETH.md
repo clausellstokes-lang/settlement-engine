@@ -3686,3 +3686,153 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
   - 8. THE ORDER OF PLACES NOW: LOOK NOTES C 1; LOOK PANELS 2; LOOK PANELS B 1; DRAFT ACTIONS 2 at its predecessor's
     close; FIRST SCREEN 5; a successor for Guidance and for the versions' comparison panel if their builders close
     before them; then the rest as T-39 point 7 has it, the rumors' lane first.
+- **T-42 FOUR SEATED, FOUR CLOSED; THE WALKER OF THE LAUNCH PILL'S HOSTS RULED; THE SITE'S ICON-ALONE CONTROLS RULED;
+  THE JOIN'S BATCH TWO HELD; WAR BRIEFED (written 03:52 UTC on 2026-12-15).**
+  - 1. SEATED, each by the seating's own stamp.
+    - (a) LOOK NOTES C 1 at 03:37 UTC, a NEW lane `lane/look-notes-c-2026-12-15` made at the join's pushed tip
+      `f6977b10a6c54f15faf19f79d9c02c151ca69727`, by `prompts/START-LOOK-NOTES-C-1.txt` (T-40 point 7). The held lane
+      was read by name at the seating: not on the remote.
+    - (b) DRAFT ACTIONS 2 at 03:41 UTC on `lane/draft-actions-2026-12-15` at
+      `3f494d58b9dfe959c6b691adc76b54222eff1423`, by `prompts/START-DRAFT-ACTIONS-2.txt`; its seating carries point 3,
+      and a message of the chair's point 5 (c).
+    - (c) FIRST SCREEN 5 at 03:47 UTC on `lane/first-screen-2026-12-14` at `0b3bda427d7f257f169cf3cd02b86f977704f6b9`,
+      by `prompts/START-FIRST-SCREEN-5.txt`.
+    - (d) LOOK PANELS B 1 at 03:48 UTC, a NEW lane `lane/look-panels-b-2026-12-15` made at
+      `42b4666f83ed1871f565b7b14bc7d5fa2dcdba4f` (the panels' lane's tip: its first three parts and its STATE's table
+      of nine), by `prompts/START-LOOK-PANELS-B-1.txt`. ITS SEATING SAYS THE VERSIONS' COMPARISON PANEL IS ITS (point
+      2 (a)).
+  - 2. CLOSED, each at its line.
+    - (a) LOOK NOTES B 1 at `0320b66a48c1cc6e7e2a0cb3ea340caa4fd679a2`: the Chronicle and Versions built, pictured and
+      tabled. NOT BUILT: the versions' comparison panel. RULED: NO SEAT FOR ONE PANEL. It goes to LOOK PANELS B 1,
+      straight after the card it mounts, in its own file; the chair read that the tab's lane changed no line of the
+      panel's file or of the card's, so the two lanes meet in no file. This replaces T-41 point 8's successor for that
+      panel. At its close it read the lint and design folders whole: two reds named its files and it cured both by the
+      guards' own rules, no guard touched (the census of frozen reads finds Versions' rows again, the timeline's
+      builder standing in the tab's own file with its code unchanged; the receipt's findings are carried as a line).
+      Thirty-five other red files name none of its files and were not classed against the base in that sitting: FOR
+      THE JOINER, not claimed as the base's own. FOR THE ONE SIGNING: four device ceilings fell; the raw colours'
+      count 1121 to 1117 on that lane; two rows of the name lists' walker. No line under the security folder changed
+      at any push.
+    - (b) DRAFT ACTIONS 1 at `3f494d58b9dfe959c6b691adc76b54222eff1423`: units 2, 3 and 4 and the phone's proof
+      pushed; by its account the security folder's files that find its controls are 75 of 75 before and after, and the
+      lint and design folders read whole beside the base show every base red still red and none newly green. LEFT:
+      three reds of its own lane (point 3), the first paint, the merge of the bookmarks' tip, the four pictures.
+    - (c) LOOK SUMMARY 3 at `14f78d970ac88345bb6a0d6ef945574add07555a`: THE CRISIS AND GUIDANCE ARE BUILT. Guidance on
+      the ruling of T-40 point 2, rebuilt in place, by its account: its guard covers both faces (the maker's page; the
+      opted-in shared page, mounted as the shared page's own file mounts it), red three of four with the base's file
+      put back and green after; the walk old against new on twelve pages (six records, two faces): text, test ids,
+      buttons and anchors equal character for character, no word more on the shared face; seventeen files of the
+      security folder by name before and after, the base's one red alone both times; NO LINE UNDER THE SECURITY FOLDER
+      CHANGED; no line of the frame's registration changed. NOT TAKEN: Guidance's pictures and its table; the close's
+      whole read of the lint and design folders. By T-41 point 4 the chair's pictures stand in, its walk is the table,
+      and NO SUCCESSOR IS SEATED; the whole read is the joiner's. THE LANE'S TABS ARE ALL BUILT. For the one signing:
+      the raw colours' count 1151 to 1143 on that lane; one row of the name lists' walker out by the guard's own rule.
+      THE CHAIR'S OWN READ of the Crisis and of Guidance is owed before either is named to a joiner.
+    - (d) LOOK WORLD B 1 at `9b1f297e32734ef1caadc6590eb8690db23cc405`: FAITH WHOLE
+      (`caea2478facceb8b67a4a102cff6bf41a2c54318`), its panel's own file rebuilt in the kit in place on the conditions
+      of T-41 point 2 (b), by its account: the gate unchanged in the part's own export; the walk old against new on
+      both mounts (two tiers, three towns, the tab's four faces and the session screen, the fold shut and open): sixty
+      of sixty print the same letters in the same order; no reader's face has the session screen; fifty-nine files
+      (1,349 cases) by name before and after, two of the security folder among them, green both times, every red after
+      being the base's own case for case; the part's rows in the ledger of numerals in prose from eight to four (four
+      re-keyed one for one; four fell with the old meter, whose figure the kit's register now prints), that ledger
+      from 183 rows to 179 and the base's red ceilings case green; the roster's file the base's again byte for byte.
+      Also signed by the seat under N-96: the part's rows left two walkers; two cases of the upsells re-aimed to find
+      the kit's verb by its name, disabled, with the launch words as its description. THE CHAIR'S OWN READ OF FAITH IS
+      OWED before it is named to a joiner. WAR IS NOT BEGUN (it could not close whole inside the line): point 6.
+  - 3. DRAFT ACTIONS 1'S THREE REDS, RULED, and carried by its successor's seating.
+    - (a) THE WALKER OF THE LAUNCH PILL'S HOSTS, its two cases of exact sets. THE CAUSE: the purchase control now
+      draws with the control it is handed (the house button by default), and the walker, which knows a host by its
+      element's name, no longer sees its two hosts as buttons. A row added to the set of other hosts, or one taken
+      from the set of the exempt, would let a file off a guard (kept stop 5). RULED: NO ROW MOVES. THE WALKER'S SIGHT
+      WIDENS BY ONE THING: where a component takes the control it draws with as a prop whose default is the house
+      button, an element of that local name is a button host and is judged as one. FOUR CONDITIONS: a plant (a pill
+      hosted by such an element in a file the sets do not name turns the walker red; out; the file's sha256 equal);
+      the purchase control's row stays among the exempt with its count, its reason's words kept and one clause added
+      that says what the host now is; no other row of any set moves; THE GEOMETRY IS MEASURED WHERE THE HOST IS NEW
+      (in the box at 1,280 and 1,440 and in the phone's docked row at 390, purchases closed: the line and its pill
+      inside the line's own box at both ends). That walker was written for a launch-locked control wider than the
+      place it stands in, and the box is a narrower place than any it knew: point 5 (c) (i) is that defect found.
+    - (b) THE CITATIONS' GUARD, one citation past the end of Create's page file, which lost eighteen lines with the
+      save row: re-aimed by N-96 (a), old beside new for the one signing.
+  - 4. LOOK SITE 2: THE WALK OF THE SIGNED-IN PAGES IS READ AND ITS STOP RULED.
+    - (a) THE TABLE (the account's pages, the Library with one save and with six, the sign-in in its three modes, the
+      purchase's sheet, the profile in its edit state; at a desk's width and a phone's): the account's section card,
+      the four consent switches, the Library's toolbar strip and its two boxes take the look's form, states and words
+      unchanged.
+    - (b) RULED: A ROW IT MARKED TO LEAVE IS NOT LEFT WHERE THE MARK IS AN ICON THAT IS NOT A LOGO (the owner's
+      standing word). Where a word already says what the icon says, the icon leaves and the word stands alone; a dot
+      that is a second channel of a state the word already names leaves too. No word, figure, price, condition or
+      order moves.
+    - (c) THE STOP, RULED: AN ICON-ALONE CONTROL PRINTS A WORD, AND THE WORD IS THE SHORTEST PLAIN WORD ITS SPOKEN
+      NAME BEGINS WITH; THE SPOKEN NAME IS NOT CHANGED BY ONE LETTER, so the visible word is always held in it. By
+      name: the profile's name: "Edit", "Save", "Cancel"; the password field of the sign-in and of the sign-up: "Show"
+      and "Hide", inside the field at its far end, the field's typed width measured before and after at a phone's
+      width so that no typed character is covered; a Library row: "More"; the close of the sign-in's sheet and of the
+      purchase's: "Close". Each in the shared button's quiet form, its pressed area no smaller than the look's floor;
+      handler, condition, place and order in the tab sequence unchanged. SHOWN TO THE OWNER in chat at about 03:42
+      UTC, HIS TO STRIKE, with the export sheet's "Close" of T-41 point 5; the builder lists each old beside new in
+      its STATE.
+    - (d) WHOSE FILES: a close drawn by the shared dialog part is LOOK PANELS 2's (one rebuild, every sheet takes it);
+      a sheet's own close is the site's lane's, matched to the form the export's sheet took; the shared icon button's
+      own file is LOOK PANELS 2's.
+    - (e) ON THE SIGN-IN'S SHEET THIS IS FORM AND ONE VISIBLE WORD A CONTROL: no message a visitor is shown, no
+      condition, no call and no order of steps changes; the security folder's cases that mount the sign-in or the
+      purchase are run by name before and after.
+    - (f) THE AVATAR STAYS (a portrait's own round shape; its ring is a ring, not a lift). Two fills seen and listed,
+      not built: the subscription card's tinted head band; the packs' filled discount tag.
+  - 5. THE CHAIR'S OWN JOINED PREVIEW (never pushed, T-32 point 3) now holds, upon what T-39 point 6 and T-40 point 4
+    (e) name: the fade's hold, Relationships, the Chronicle, Versions, the Crisis, Guidance, Faith, the panels' three
+    parts and the draft's actions at their close. It builds whole, and the generator's check stands (nine outlines).
+    - (a) MEETINGS FOUND THERE, FOR THE JOINER: three files of ceilings meet between the look's lanes (the raw
+      colours' count; the name lists' walker; the icons' register). THE RULE AT SUCH A MEETING: the joiner takes
+      neither side's figure on trust; it measures the merged tree and writes the figure the tree gives, which can
+      stand above neither side's; a row either lane took out stays out. A CEILING NEVER RISES AT A MERGE.
+    - (b) PICTURES TAKEN THERE AND LOOKED AT (a made draft at 1,440, a signed-in free maker): Relationships, Faith,
+      War's teaser, the Chronicle's empty state, and the page after a save. Relationships stands in the new form (its
+      two heads, its filters as verbs, its rows): no drawn icon, no rounded corner and no shadow counted inside the
+      tab's panel. By T-41 point 4 these stand for the proof pictures LOOK WORLD A 3 and LOOK WORLD B 1 did not take.
+      FOUR PICTURES WENT TO THE OWNER at about 03:46 UTC: Relationships on the joined page; the Crisis, the Chronicle
+      and Versions as their builders' own proof pictures of the tab alone, said to him so.
+    - (c) THREE FINDS OF THE CHAIR'S, sent to DRAFT ACTIONS 2 by message and carried here. (i) AFTER THE SAVE THE
+      BOX'S PURCHASE LINE RUNS OUT OF THE BOX on one line, about seventy pixels past the box's own column and about
+      fifty onto the sheet: THE LINE WRAPS INSIDE THE BOX, red first by a browser case at 1,280, 1,440, 1,920 and 390,
+      saved and unsaved; no word of it changes. (ii) THE SAVE'S SAVED STATE reads in the box with a tick mark before
+      its words and breaks onto two lines: THE MARK LEAVES (no icon that is not a logo), the words stand on one line,
+      the state and its spoken name unchanged; the string old beside new FOR THE OWNER'S VETO; where the same string
+      draws the saved state outside the box it loses the mark there too. (iii) AFTER THE FIRST SAVE TWO CARDS STAND IN
+      ONE CORNER, the pricing moment's card drawn over the card of next steps. RULED: ONE CARD AT THAT CORNER AT A
+      TIME. While the moment's card shows, the card of next steps is not drawn; when the moment's card is dismissed or
+      leaves, the card of next steps returns as it was (its step, its count, its dismissed state). No word, price or
+      gate of either moves. It is DRAFT ACTIONS 2's last unit, or its successor's first. All three were said to the
+      owner with the pictures.
+    - (d) SEEN, NAMED TO LOOK PANELS 2 AT ITS SEATING: the card of next steps closes by a drawn cross alone. It takes
+      the word "Close" with the shared icon button's rebuild if that card draws with it; if it draws its own, the
+      panels' builder gives it the word in the same form, the card's place and size unchanged (the owner's standing
+      word on that card).
+  - 6. LOOK WORLD B 2 IS BRIEFED FOR WAR (`prompts/START-LOOK-WORLD-B-2.txt`, in this entry's commit, by pointer to
+    its predecessor's start file and to the RESUME PLAN in its STATE): War rebuilt in place by the method Faith took;
+    THE FAITH RULING ITS RULE (a part the tab mounts is rebuilt in place in its own file, its gate unchanged; no row
+    is added to a ledger for a copy); the paid door's teaser keeps its launch words and its launch skin; the section
+    heads' addresses; the rule of thirty-six; Rumors and News not begun.
+  - 7. FIFTH JOIN 12 STOPPED AND IS HELD. It made merge 57 (People and Resources), merge 58 (the tab strip's cure of
+    the scroll) and its STATE in its container, and read the security folder whole on the merged tree as T-36 point 6
+    rules it: beyond the join's own two, THE ONE CASE OF THAT POINT was red at the whole read, green alone three times
+    of three, and red again at the second whole read. By N-141 point 1 (b) and T-36 point 6 NOTHING OF IT IS PUSHED.
+    THE CHAIR'S ORDER: measure which is true, the lone green or the whole folder's red, and answer in one message by
+    one of three findings: the red is true; another file's state reaches the case; neither. Its particulars come BY
+    MESSAGE ALONE and go into no file. If the red is true, batch one's pushed tip carries it too, and the cure is a
+    builder's on the lane that brought it, never a joiner's.
+  - 8. TABS SWITCH C 4: SIX OF ECONOMICS' EIGHT RED FILES ARE CURED by `78325712b21786b61d2e33f42fd160f4391a091f`,
+    each a re-aim of form with its plant, test files and STATE alone; two are left. THE CHAIR'S READ OF ONE RE-AIM IS
+    OWED before Economics is named: the label ladder's reader now passes over one ledger entry's own name; by the
+    builder's account the arm reads a body the old arm never opened and holds the need groups' heads as it never did,
+    planted red.
+  - 9. THE TALLY: TWENTY-TWO OF THE TWENTY-FOUR TABS ARE BUILT on their lanes (Faith and Guidance since T-41). IN HAND
+    AGAIN: the notes' own tab (LOOK NOTES C 1; the first build still held in its container). LEFT: War (briefed) and
+    Rumors and News.
+  - 10. THE ORDER OF PLACES NOW: LOOK PANELS 2 at its predecessor's close; RUMORS REDESIGN 5 NEXT, AHEAD OF WAR,
+    because the Rumors tab's new look waits on a chain of three (the rumors' lane, the players' gain's lane upon its
+    close, then the tab's own builder) and that chain is the longest road left before the join; then LOOK WORLD B 2
+    (War); then NAMES ROWS B 7, NAME FORMS MEET 3 and NAMES PAIR 7, the players' gain's successor at the rumors'
+    close, and the rest as T-39 point 7 has it. THE JOINERS AFTER THEM (T-38).
