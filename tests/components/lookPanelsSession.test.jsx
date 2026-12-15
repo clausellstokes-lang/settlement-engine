@@ -35,6 +35,7 @@ vi.mock('../../src/domain/traditions/shownTraditions.js', async (importOriginal)
 
 import { useStore } from '../../src/store/index.js';
 import SessionMode from '../../src/components/session/SessionMode.jsx';
+import TonightSheet from '../../src/components/TonightSheet.jsx';
 
 beforeEach(() => useStore.__reset());
 afterEach(cleanup);
@@ -235,5 +236,61 @@ describe('the session screen\'s threads to pull in the new look', () => {
     expect(boxedInline(section).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
     const styles = [section, ...section.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
     expect(RAW_HEX.test(styles), 'no raw colour').toBe(false);
+  });
+});
+
+// THE ONE TONIGHT SHEET'S OWN FORM (5.8, the chair's ruling T-52 point 2 (w)): the form is handed by the mount. The
+// session's screen hands the kit's form (no edged box, no stripe: the kit's eyebrow and hairline); the sheet's default
+// is today's form, which the Table View carries and which does not move.
+const SHEET = {
+  opening: 'The granaries are watched day and night.', crisis: true,
+  people: [{ name: 'Serah Voss', role: 'Captain of the Watch', why: 'seat', line: 'hold the wall at any cost' }],
+  facts: [{ id: 'f1', label: 'Food.', text: 'Stores for a month.' }],
+  hooks: [{ text: 'The caravans have stopped.', source: 'Trade route' }],
+};
+const NIGHT = { ink: '#f4e4bc', body: '#d8c8a0', faint: '#9c8068', rule: '#3a2f18', card: '#1b1408', alarm: '#d04020', accent: '#d08020' };
+
+describe('the one Tonight sheet\'s own form, handed by the mount', () => {
+  test('the session\'s screen hands the kit\'s form: no edged box, no stripe, the kit\'s eyebrows; the words as before', () => {
+    const { container } = render(<SessionMode settlement={town({ pressureSentence: 'The granaries are watched day and night.' })}
+      saveId="11" onClose={() => {}} />);
+    const sheet = container.querySelector('#sf-session-tonight [data-tonight-sheet]');
+    expect(sheet.textContent).toContain('The granaries are watched day and night.');
+    expect(boxedInline(sheet).map((n) => n.outerHTML.slice(0, 80)), 'no edged box, no stripe').toEqual([]);
+    // jsdom drops a shorthand whose colour is a var(), so the style attributes are read as written too.
+    const styles = [sheet, ...sheet.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
+    expect(/border|box-shadow|background: (?!transparent)/.test(styles), 'no edge, no stripe, no ground').toBe(false);
+    const eyebrows = [...sheet.querySelectorAll('.oc-eyebrow')];
+    expect(eyebrows.length, 'the kit\'s eyebrow').toBeGreaterThan(0);
+  });
+
+  test('the kit\'s form draws every block (the crisis, the people, the facts, the hooks) with no box, edge or stripe', () => {
+    const { container } = render(<TonightSheet sheet={SHEET} palette={NIGHT} form="kit" />);
+    const sheet = container.querySelector('[data-tonight-sheet]');
+    expect(sheet.textContent).toContain('The caravans have stopped.');
+    expect(boxedInline(sheet).map((n) => n.outerHTML.slice(0, 80)), 'no edged box, no stripe').toEqual([]);
+    const styles = [sheet, ...sheet.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
+    expect(/border|box-shadow|background/.test(styles), 'no edge, no stripe, no ground').toBe(false);
+    expect(sheet.querySelectorAll('.lk-tonight__ruled').length, 'each block ruled by the kit\'s hairline').toBe(3);
+    expect(sheet.querySelectorAll('.oc-eyebrow').length, 'the kit\'s eyebrow over each block').toBe(4);
+  });
+
+  test('the kit\'s form keeps every word, part for part, of today\'s form', () => {
+    const kit = render(<TonightSheet sheet={SHEET} palette={NIGHT} form="kit" />).container.textContent;
+    cleanup();
+    const today = render(<TonightSheet sheet={SHEET} palette={NIGHT} />).container.textContent;
+    expect(kit).toBe(today);
+    expect(today).toContain('Serah Voss');
+  });
+
+  test('the default is today\'s form, which the Table View carries: its edged boxes and stripe as before', () => {
+    const { container } = render(<TonightSheet sheet={SHEET} palette={NIGHT} />);
+    const sheet = container.querySelector('[data-tonight-sheet]');
+    expect(sheet.querySelector('.oc-eyebrow'), 'no eyebrow of the kit in today\'s form').toBeNull();
+    const styles = [...sheet.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
+    expect(styles).toContain('border-style: solid; border-color: rgb(58, 47, 24) rgb(58, 47, 24) rgb(58, 47, 24) rgb(208, 64, 32)');
+    expect(styles).toContain('border-left: 2px solid rgb(58, 47, 24)');
+    expect(styles).toContain('border: 1px solid rgb(58, 47, 24)');
+    expect(styles).toContain('background: rgb(27, 20, 8)');
   });
 });

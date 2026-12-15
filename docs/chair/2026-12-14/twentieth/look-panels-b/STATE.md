@@ -293,6 +293,26 @@ session screen but its faith block. 6. The close.
     596 cases): the base's 15 reds case for case (`dossierLabelCase`'s hook heading case green); `finalGatesHeld` 7 of
     7 before and after; `proseNumerics`' row by line alone (403 to 361); the census's /settlements `floored` 756 to 754
     (the hook's two sized sites left).
+  - 5.8 the one Tonight sheet's own form, HANDED BY THE MOUNT (LOOK PANELS B 5; the chair's ruling, T-52 point 2 (w)):
+    `components/TonightSheet.jsx` takes one prop of form, `form`, "today" by default; the session's screen hands "kit"
+    (its one line in `SessionMode.jsx`, no line moved). In the kit's form the crisis's edged box and stripe, the
+    people's left rule and the hooks' edged boxes leave: each block is ruled off by the kit's hairline
+    (`lk-tonight__ruled`) and carries the kit's eyebrow (`oc-eyebrow`, its colour the palette's role as handed, its
+    capitals the style's); the words are the same, part for part. THE TABLE VIEW IS NOT OPENED and does not move: the
+    default carries today's form, and the Table View's rendered markup over 12 generated towns was byte-equal before and
+    after (sha256 `61425408c94e1283e560541851fce8dcf233191bb437cdd5129ae1fb023358bc` both; a scratch measure, not
+    committed). The printed and exported forms and the sheet's composer are not touched. Guard: four cases in one
+    describe of `lookPanelsSession.test.jsx` (the session's sheet without a box; every block of the kit's form without
+    a box; the words equal in both forms; the default's edged boxes and stripe as before): red 2 of 4 on the base's
+    sheet (the two kit cases); green after; one plant (an edge put back on a hook in the kit's form) reddened 1 and is
+    out, sha256 equal (`58ab943ee57cc4a0ae1945e321979f1970b56d03c44883a45216e3a0503d6b33`). A first plant (the stripe
+    put back on the crisis) also reddened 1 at an earlier cure. `dossierLabelCase`'s eyebrow case caught the kit's
+    eyebrow taking its capitals from the class alone: cured in the source (the capitals set on the eyebrow's own style,
+    as the case reads), the case untouched. Named: the 29 files, the guard, and every test that names the sheet or
+    mounts the Table View (58 files, 822 cases): the base's 15 reds case for case, and three more that are red at
+    5.7's tip as well and that no file of this unit reaches (measured in a worktree at `f3a0388ee`):
+    `tailCrisisBatch2` 1, `tonightOwnGoal` 1, `restoredSubsections` 1, each new to the run because it names the
+    sheet; `crisisHookPrintGate` and `finalGatesHeld` (7 of 7, before and after) green; the census unmoved at 754.
 
 ## THE CLOSE (LOOK PANELS B 3)
 
@@ -444,6 +464,8 @@ no importer under `src`; it reads what it read (its two props).
 | `tests/lint/.prose-numerics-baseline.json` | `SessionMode.jsx` row at line 444 | at 414, then 416 at 5.2, 407 at 5.3, 409 at 5.4, 406 at 5.5, 403 at 5.6, 361 at 5.7 (B 5) | a line number re-aimed, the line read unchanged (B 4, 5.1) |
 | the session's state words | each band in its own colour (green, amber, red) | the page's strong ink | a choice, as 2.1: the kit's rating word sets no colour of its own (B 4, 5.3) |
 | the session's people's labels | "Wants" bold, "SECRET" capitals, no colon | the kit's label (capitals by the sheet), NO COLON | a choice: the seating message's "no word moves" over the kit's colon (`labelWords`), which the People roll prints (B 4, 5.6) |
+| the Tonight sheet's form prop | (none) | `form`, "today" by default, "kit" handed by the session's screen | the chair's ruling (T-52 point 2 (w)); the name `form` a choice between honest readings (B 5, 5.8) |
+| the kit's Tonight eyebrow | | `oc-eyebrow` with the capitals also set on its own style | a choice: `dossierLabelCase` reads the capitals from the element's style, so the style carries them as today's eyebrow does (B 5, 5.8) |
 | the session's close | the house's IconButton "×" | `settlement/EditVerb.jsx`, the house's Button | a choice: the lane's verb with its own spoken name, already in the saved page's chunk, the screen's parent (B 4) |
 | the session's particulars | three runs inside one line | one run of the kit's sheet head, the same words | a choice: the kit's head draws its own interpunct between parts, so one part keeps every mark as printed (B 4) |
 | the page of decrees' controls | the house Button, secondary, small | the house Button with the kit's verb class, its box unset (B 3) | a choice between two equal cures: the lane's `EditVerb` would take the five controls out of the keyboard walker's sight (it reads a control by the tag `Button`), so the Button stays and the verb's form is put on it |
@@ -486,15 +508,17 @@ taken; a fall.
   line moves"); `tests/security/finalGatesHeld.test.jsx` mounts it. Its faith block (`FaithSection.jsx`) is LOOK WORLD
   B's and is not opened.
 
-- THE ONE TONIGHT SHEET'S OWN BOXES (`components/TonightSheet.jsx`: the crisis card's edge and rubric stripe, the hooks'
-  edged cards, the people's left rule): RULED THIS LANE'S as unit 5.8 (the RESUME PLAN's step 5); not built at the stop.
+- THE ONE TONIGHT SHEET'S OWN BOXES (`components/TonightSheet.jsx`): BUILT as 5.8 by LOOK PANELS B 5 for the session's
+  screen. NOT BUILT, by the ruling: the Table View's own form (its lantern look, a plate of its own), which the chair
+  looks at on its joined build before anything moves there.
 
 ## RESUME PLAN
 
 LOOK PANELS B 5 (seated 15:10 UTC on 2026-12-15 at `3b62b6eeac6bb95f5585dfe4880960f995a07c54`): 5.7 THE HOOKS IS BUILT
-(this file's commit; its sha in the chair's line, read by name). NEXT, in order: 5.8 (step 5 below, the chair's ruling
-whole), then the close (step 4). Steps 2 and 3 below are history for 5.7; step 3's run stands for each block, with the
-`proseNumerics` row at 361 and the census at 754 as of 5.7.
+at `f3a0388eee95e74580ab69d050885379f2339f55` (read by name); 5.8 THE TONIGHT SHEET'S FORM IS BUILT (this file's
+commit; its sha in the chair's line, read by name). PART 5 IS WHOLE but its faith block (not this lane's). NEXT: the
+close (step 4 below). Steps 2, 3 and 5 below are history; step 3's run stands, with the `proseNumerics` row at 361, the
+census at 754, and the three reds of 5.8's entry above.
 
 LOOK PANELS B 4 STOPPED AT THE CHAIR'S LINE at 11:32 UTC on 2026-12-15 (the chair's message: stop, push what passes,
 STATE for a successor on another account). Nothing lies local or unpushed. BUILT AND PUSHED, each alone, on

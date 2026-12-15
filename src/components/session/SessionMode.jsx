@@ -267,7 +267,7 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
           {/* THE ONE TONIGHT SHEET (X-51): the crisis, the people to voice, the two facts the
               players test first, and the hooks. */}
           <div id="sf-session-tonight">
-            <TonightSheet sheet={sheet} palette={DAY_PALETTE} />
+            <TonightSheet sheet={sheet} palette={DAY_PALETTE} form="kit" />
             {/* ECONOMY FRESHNESS (Wave R-4) — JUDGMENT, vetoable: this surface IS wired rather
                 than frozen-deferred, as the Table View is. The sheet's food fact reads the
                 generation-time economicState.foodSecurity record, which is not re-derived when

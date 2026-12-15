@@ -170,3 +170,7 @@
 .lk-session-people > .lk-entry { border-top: 1px solid var(--_hairline); }
 /* The session's threads to pull (5.7): entries of the kit, each ruled off by a hairline. */
 .lk-session-hook { border-top: 1px solid var(--_hairline); }
+/* The one Tonight sheet in the kit's form (5.8, handed by the session's screen alone): no edged box, no stripe; each
+   block ruled off by a hairline, the kit's eyebrow over it. */
+.lk-tonight__eyebrow { margin-bottom: 0.35rem; }
+.lk-tonight__ruled { padding-top: 0.45rem; border-top: 1px solid var(--_hairline); }
