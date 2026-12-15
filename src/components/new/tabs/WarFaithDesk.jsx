@@ -58,10 +58,14 @@ import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.j
 import { tierNounFor } from '../../../domain/display/stateProse/weaveBlock.js';
 import { publicProseOf } from '../../../domain/display/publicProse.js';
 import { FALL_SENTENCE, faithPanelModel } from '../../settlement/faithPanelModel.js';
-import { BODY, BORDER, CARD, FS, MUTED, sans } from '../../theme.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
-import useIsMobile from '../../../hooks/useIsMobile.js'; import { pickKeyOf } from '../../../domain/display/pickKey.js';
-import ProseBlock from '../ProseBlock.jsx'; // the shared one-paragraph renderer (see DeskLines)
+import { pickKeyOf } from '../../../domain/display/pickKey.js';
+// THE KIT'S PROSE (LOOK WORLD B 1, 2026-12-15): ProseBlock's own weave and mentions, each link in the look's form, as
+// the rebuilt ledgers draw a desk position (ResourcesLedger.jsx :: LedgerLines).
+import { weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
+import { linkMentions } from '../../../domain/dossier/linkMentions.js';
+import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import EntityLink from '../../primitives/EntityLink.jsx';
+import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 
 /** The war tab's three positions. Bound once so the reachability arm counts one literal. */
 const STANDING_MOUNT = 'war.standing';
@@ -159,6 +163,19 @@ export function faithDeskReadings(settlement, model = faithPanelModel(settlement
 }
 
 /**
+ * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (E-28 point 6), as the rebuilt tabs mirror it:
+ * the same `linkMentions`, each link in the look's form.
+ * @param {{ text: unknown }} props
+ */
+function DeskMentions({ text }) {
+  const { index, scope } = useDossierEntities();
+  if (typeof text !== 'string' || !text) return text ?? null;
+  const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
+  if (segments.length === 1 && segments[0].type === 'text') return text;
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+}
+
+/**
  * One mounted position drawn as prose: every lens the desk built for it, in order, each
  * routed through the registry. Renders NOTHING when the registry says glance, when the
  * corpus was silent, or when the desk was not called — which is R-DST-K, and is why there
@@ -172,7 +189,6 @@ export function faithDeskReadings(settlement, model = faithPanelModel(settlement
  *   is stood down, so a call site that has not caught up cannot break.
  */
 export function DeskLines({ mount, rungs, testId, settlementName, tier, lead = [] }) {
-  const mobile = useIsMobile();
   // `lead`: already-composed sentences that open the paragraph before the drawn lenses (the
   // faith line at `faith.teaser`, lane FAITH). Woven exactly as the print desk weaves them.
   const lines = [
@@ -198,12 +214,11 @@ export function DeskLines({ mount, rungs, testId, settlementName, tier, lead = [
   // join and no stand-down rather than an error. The WRAPPERS have no such caller: every one
   // of them is mounted by a host tab that is holding the settlement, so there a missing prop
   // is always a mistake, and `requireSettlement` below says so out loud in a dev build.
+  // THE KIT'S ITALIC PROSE (LOOK WORLD B 1): ProseBlock's weave and its mentions, unchanged, in the look's type.
+  const { paragraph } = weaveBlock(lines, { settlementName, tierNoun: tierNounFor(tier) });
   return (
-    <div data-testid={testId} style={{ margin: '0 0 12px' }}>
-      <ProseBlock lines={lines} settlementName={settlementName} tier={tier} style={{
-        color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.6,
-        margin: '0 0 6px', fontStyle: 'italic',
-      }}/>
+    <div data-testid={testId} className="lk-warfaith-desk">
+      {paragraph && <p className="lk-i lk-warfaith-prose"><DeskMentions text={paragraph} /></p>}
     </div>
   );
 }
@@ -289,12 +304,11 @@ export function WarDormantNote({ desk, fallback }) {
   // With no corpus line and no fallback (the War tab's launch teaser stands above it, X-7b),
   // the position prints nothing rather than an empty box.
   if (!drawn?.sentence && !fallback) return null;
+  // THE KIT'S ITALIC PROSE (LOOK WORLD B 2): the note's words, unchanged, with no box of their own, as the desk's other
+  // positions draw.
   return (
-    <div data-testid="war-dormant" style={{
-      padding: 24, textAlign: 'center', color: MUTED, fontFamily: sans,
-      fontSize: FS.sm, lineHeight: 1.6,
-    }}>
-      {drawn?.sentence || fallback}
+    <div data-testid="war-dormant" className="lk-warfaith-desk lk-war-dormant">
+      <p className="lk-i lk-warfaith-prose">{drawn?.sentence || fallback}</p>
     </div>
   );
 }
@@ -379,16 +393,13 @@ export function FaithTeaserLines({ desk, settlement, lead = [] }) {
  * @param {{desk: Record<string, any>}} props
  */
 export function FaithNicheGlance({ desk }) {
-  const mobile = useIsMobile();
   const drawn = drawnAtMount(NICHE_ROW_MOUNT, desk.nicheRow);
   if (!drawn?.glance) return null;
+  // THE KIT'S DETAIL LINE (LOOK WORLD B 1): the glance's words, unchanged, with no box of their own.
   return (
-    <div data-testid="faith-desk-niche-glance" style={{
-      border: `1px solid ${BORDER}`, background: CARD, padding: '6px 10px', marginBottom: 6,
-      color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 700,
-    }}>
+    <p data-testid="faith-desk-niche-glance" className="lk-warfaith-glance">
       {`The patron's standing · ${drawn.glance}`}
-      {drawn.sentence && <span style={{ color: BODY, fontWeight: 400, textTransform: 'none' }}>{`: ${drawn.sentence}`}</span>}
-    </div>
+      {drawn.sentence && <span className="lk-warfaith-glance__sentence">{`: ${drawn.sentence}`}</span>}
+    </p>
   );
 }

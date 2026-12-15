@@ -30,6 +30,29 @@ estate's file count 4,373 against its pin of 3,996; the each-family park debt). 
 |---|---|---|---|---|---|---|
 | 51 | TABS SWITCH B 1's, THE SERVICES TAB'S SWITCH, `lane/switch-tabs-b-2026-12-14` (named by the chair's message; T-27 point 1, T-31 point 1) | `81e41083ca9b8ffe66e6b8750df315b6b0a7067b` (read by name at 00:18 UTC: the named sha; the lane's tip moved past it, not taken) | `a7d4d6e298827e975414904fa923d942d9d6e8b9`, with `b31559aa80ba` upon it (the raw colour count, below) | NONE; merge base `374158f6fdf0`; 6 ahead, 21 files; NO FILE BOTH SIDES CHANGE; the tree equals git's own merge (`39c556783915`); the lock file equal. Five files under `tests/security` change, one `norm` line each (the framework's newer generated-id form, T-21 point 6 (b) (i)), each blob-equal to the Overview lane's at `eb813a0fb974` | A FIRST MERGE AT THE EARLIER NAMED SHA `973edf457961` WAS MADE LOCALLY AND NEVER PUSHED: the security folder by name on it was red beyond the join's own two (a find sent to the chair by message alone); RULED (the chair's message after 23:47 UTC): the lane's builder made the id form's one line, and the merge was made again at this sha. The files that name the Services tab, the page's walkers and registers, the edge guard, the app's own voice and T-4 point 2 (d)'s five files, by name on that first merge's tree (66 files; its source and every file outside `tests/security` equal to this tree's but `rawColorLiteral`): 14 red, 26 cases, each run at the first parent `6328c32ba4c1` in a scratch worktree outside the repository. THE MERGE'S OWN: `rawColorLiteral` alone (the exact count 1,168 to 1,156, a shrink; SET to the joined tree's measure in `b31559aa80ba` by the chair's ruling, T-29 point 5; green after). THE BASE'S, A FIGURE MOVED BY THE SWITCH (each a fall): `dossierDeviceCeilings` (the Services cells FELL, the lane's four listed; the five ROSE rows equal at the base, NONE BROUGHT BY THE MERGE); `styleShorthandLonghand.walker` liveness 174 to 170 (floor 186); `phoneChromeFloor.census` liveness 1,919 to 1,913 (floor 2,000). THE BASE'S, MESSAGES EQUAL: `bar2ServicesRows` 1, `crisisStoppedRows` 2, `organicHousesTowns` 2, `upkeepVocation` 1, `dossierWordsHold` 1, `deepCraftKillList` 2, `mutationCoverageManifest` 1, `negativeAssertionAnchor.walker` 1, `organicSamples` 1, `proseWiringCensus.walker` 9. THE EDGE GUARD GREEN: NO EDGE ADDED. THE APP'S OWN VOICE GREEN: IT REFUSES NO LINE. The five files of T-4 point 2 (d) GREEN. EVERY TEST FILE UNDER `tests/security` BY NAME on this tree (234 files; run once more after a restart of the container, 00:39 to 01:02 UTC): 231 green, 1 skipped, 2 red, 2,894 of 2,897 cases green: THE JOIN'S OWN TWO ALONE. NO SECURITY CASE GREEN IN THE JOIN IS RED ON THIS TREE. NO RED OF FORM FOR THE JOIN'S CURES. NO BIRTH MOVES: a tab's view, no generator touched | at the push of this commit |
 
+### BATCH ONE (T-32 point 6; T-33 point 1 (c)): merges 52 to 56, made 01:08 to 01:09 UTC upon `8499a78d9955`, the security folder read once at the batch's tip
+
+| n | lane | sha merged | merge commit | conflicts, and how each was met |
+|---|---|---|---|---|
+| 52 | Services' pictures and STATE, `lane/switch-tabs-b-2026-12-14` | `7ee6a3e4216f23f4ac198525df2cc88fe1f3d691` | `789daff6e8a1` | NONE; docs alone beyond `81e41083` |
+| 53 | INSTITUTIONS, TABS SWITCH D 1 and 2, `lane/switch-tabs-d-2026-12-14` | `e5408949e22ad8ef7d5f82f8f9724b9f0d406ed4` | `7b7ad4c98951` | THREE, each lane's own lines kept: `dossierFlush` (both lanes' cases out, both imports out); `houseNamesProvingBatch` (the Institutions tab from its lane, `rowOf` from `tabs/servicesView.js`); `housesLabelColon` (`TWINS`: both switched tabs at their tab paths, Power's twin as it stands) |
+| 54 | THE INDEX OF TABS AND THE SEARCH, LOOK CHROME 1, `lane/look-chrome-2026-12-14` (CLOSED, no foot) | `5990f46a26c0208fca9a3690a0f296c2503b270a` | `9248c9d12885` | ONE: `rawColorLiteral`, set to the joined tree's measure 1,156 to 1,151 |
+| 55 | THE OVERVIEW, LOOK SUMMARY 1, `lane/look-summary-2026-12-14` | `eb813a0fb9745ed25af458538fbfb09b05abae45` | `e83fcb12f4fc` | THREE: `dossierFlush` (the Overview's case and import out, as its lane made it; the two tabs' out as before); `noClampOnDossierText.walker` (both rows out: the Overview's and the old tab strip's, each by its own lane); `rawColorLiteral` 1,151 to 1,136. The five security files' `norm` line: already equal, no conflict |
+| 56 | HISTORY, LOOK WORLD A 1, `lane/look-world-a-2026-12-14` | `6713ed029404df3b959cecb63dd13e4d5313d653` | `405f2dd96d93` | TWO: `nameListColumns.walker` (both sides' rows stay: Services' `b.catOrder` and History's three); `rawColorLiteral` 1,136 to 1,121 |
+
+THE SECURITY FOLDER BY NAME AT THE BATCH'S TIP `405f2dd96d93`, 234 files: FIRST READ (01:09 to 01:33 UTC) 2,893 of
+2,897 green, the join's own two and ONE MORE, `sessionNoticesReadThePage` 1 case: sent to the chair, its particulars by
+message alone. That file ALONE is green 3 of 3 at every merge commit of the batch (52 to 56) and three times more at the
+tip. SECOND READ of the whole folder at the same tip (01:37 to 02:01 UTC): 231 green, 1 skipped, 2 red, 2,894 of 2,897:
+THE JOIN'S OWN TWO ALONE. The batch pushed whole on that read (T-32 point 6 (b); the chair's ruling (a) after 01:49
+UTC). A FIND FOR THE NEXT JOINER: `sessionNoticesReadThePage`, reddened once under the folder's whole load and green
+alone at every merge of the batch; this seat's reading, a timing of a part's mount under load, not a print of a withheld thing. NOT RUN ON THE BATCH, owed by the successor at its base: the files that name each merged surface, the
+edge guard, the app's own voice and the five of T-4 point 2 (d) (the files each conflict touched were run green).
+Each colour count was measured by the walk on the joined tree at that merge and the file green after. THE LANE'S OWN, for
+its successor (TABS SWITCH D 2): `nameListColumns.walker` 2 cases red, three sites of the rebuilt Institutions tab not in
+the register (`InstitutionsTab.jsx :: backs`, `:: segments`, `:: services`), red alike on that lane's own tip
+`e5408949e22a` and at merge 53; no row added by this seat.
+
 ## HELD FOR THE ONE SIGNING (FIFTH JOIN 11), none taken
 
 FIFTH JOIN 10's list below stands whole. Rows of the switch and of the look are added here as each merge brings them.
@@ -37,6 +60,8 @@ FIFTH JOIN 10's list below stands whole. Rows of the switch and of the look are 
 | File | Old | New | Brought by |
 |---|---|---|---|
 | `tests/lint/rawColorLiteral.test.js`, the exact count of raw colours | 1,168 | 1,156, SET by this seat to the joined tree's own measure (T-29 point 5; a shrink, never raised) | merge 51 (the Services tab's old code left) |
+| the same count, batch one | 1,156 | 1,151 (merge 54), 1,136 (merge 55), 1,121 (merge 56), each the joined tree's own measure | the index and the search; the Overview; History (each lane banked 1,168 to 1,163 or 1,153 on its own base) |
+| the falls each lane of batch one lists in its STATE (the device record's cells of Institutions, the Overview and History; the index's button ceiling 35 to 32 and its `rgba` count 156 to 155; the Overview's two citation rows and the chart census widened, signed T-29 point 3) | as recorded | merged as each lane made them | merges 53 to 56 |
 | `tests/design/dossierDeviceCeilings.base.json`, four Services cells (look-city owner, look-city players at rest, look-thorp owner, look-thorp players) | as recorded | FELL (boxes, stripes, colours, pills to 0; sizes to 1), as the lane's STATE lists them | merge 51 |
 | `tests/lint/styleShorthandLonghand.walker.test.js`, the walk's liveness floor | 174 found (186 asked; red before) | 170 | merge 51 |
 | `tests/components/phoneChromeFloor.census.test.js`, the walk's liveness floor | 1,919 judged (2,000 asked; red before) | 1,913 | merge 51 |
@@ -55,20 +80,22 @@ are kept at the merge.
 
 1. A full clone (`git fetch --unshallow origin`), `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08`
    (read, never written), `npm ci`. This tip's figures are the successor's base (COMMON point 16 (d)): STEP 1 above.
-2. MADE AND PUSHED: the base; merge 51 (Services at `81e41083ca9b`, with the raw colour count set to 1,156).
-3. NEXT, each by the chair's message alone at the sha it names, never a lane's tip, each pushed alone with one line to
-   the chair (the merge's number, the lane, the sha merged, the new tip, the reds by file as FORM or the join's own).
-   THE MERGES ARE NUMBERED IN THE ORDER MADE (T-28 point 2); A TAB OF THE SIX GOES AHEAD OF ANY MERGE NOT BEGUN. As the
-   chair's messages stand after merge 51: INSTITUTIONS (`lane/switch-tabs-d-2026-12-14`) HELD FOR A NEW SHA; PEOPLE
-   (`lane/switch-tabs-a-2026-12-14` at `e3b62bf38f91`, named; its `cardFocusReadsThePage` find of the scratch measure is
-   with the chair, so ASK BEFORE MERGING IT); then the look's lanes as named: the index of tabs with the search
-   (`lane/look-chrome-2026-12-14` at `5990f46a26c0`, CLOSED, no foot), History (`lane/look-world-a-2026-12-14` at
-   `6713ed029404`), the Outlook with Magic (`lane/look-systems-2026-12-14` at `63a5b851216d`), the Overview
-   (`lane/look-summary-2026-12-14` at `eb813a0fb974`). NOT NAMED: Economics, Power, Resources; the first screen's lane
-   (withdrawn, T-26) and `lane/dossier-ground-2026-12-14` (to be met as one with it). THE RAW COLOUR COUNT, `rgba`
-   count and every exact count two look lanes move: the joined tree's own measure, set by this seat at the merge,
-   listed old and new for the one signing, never raised. A lane that adds rows to a walker another lane adds to
-   (`nameListColumns`, `.source-citation-baseline.json`, `npcRowLockToggle`): both sides' rows stay.
+2. MADE AND PUSHED: the base; merge 51 (Services at `81e41083ca9b`, with the raw colour count set to 1,156); BATCH ONE,
+   merges 52 to 56 (above), pushed whole once the security folder at its tip read the join's own two alone.
+3. NEXT, each by the chair's message alone at the sha it names, never a lane's tip, IN BATCHES (T-32 point 6): the named
+   merges made in the chair's order, each a merge commit numbered in the order made; THE SECURITY FOLDER BY NAME ONCE AT
+   THE BATCH'S TIP; the batch pushed whole if it shows the join's own two alone; else the reddening merge found by that
+   one file at each merge commit, the batch cut back before it, the folder read at the cut tip, that pushed, and the
+   lane a stop by message alone. A TAB OF THE SIX GOES AHEAD OF ANY MERGE NOT BEGUN. NOT YET NAMED (as the record stood at
+   01:00 UTC, through T-33): PEOPLE (`lane/switch-tabs-a-2026-12-14`; its find in `cardFocusReadsThePage` is with TABS
+   SWITCH A 2, T-33 point 1 (a)); Economics, Resources, Power (`lane/switch-tabs-f-2026-12-14` at `e3f6f14b58df`, read by
+   the chair in T-33 point 2: take only at the sha a message names); the Outlook with Magic (a new sha follows its
+   hairline's cure); the bookmarks (`lane/first-screen-2026-12-14`) met as one with `lane/dossier-ground-2026-12-14`.
+   THE CHAIR'S JOINED PREVIEW (T-33 point 5) lists where the lanes meet, as data. THE RAW COLOUR COUNT, the `rgba` count
+   and every exact count two lanes move: the joined tree's own measure, set by this seat at the merge, listed old and new
+   for the one signing, never raised. A walker two lanes add rows to (`nameListColumns`, `.source-citation-baseline.json`,
+   `npcRowLockToggle`): both sides' rows stay. A row two lanes each take out (`noClampOnDossierText`, `dossierFlush`'s
+   cases): out on both.
 4. WHERE THE LANES MEET (T-21 point 8; T-22 point 1 (c); T-23 point 3): the samples' registry and the walkers and
    registers naming the six pairs, every lane's rows kept; THE ONE SECURITY ARM SHARED BY TWO TABS, changed by each lane
    in the id's form alone, kept once, the Economics' cure TABS SWITCH C 1's (any other difference: STOP BY MESSAGE
@@ -87,6 +114,10 @@ are kept at the merge.
    lanes, the veil's lane.
 7. THE CHAIR MAY STOP EVERY SEAT at the week's line: push what passes the gates, say the tip in one line; a merge half
    made is abandoned, never pushed. A successor on another account starts from this STATE alone.
+
+FIFTH JOIN 11 MERGED at the tip that carries this line: merges 51 to 56 made and pushed (51 Services; batch one, 52 to 56:
+Services' docs, Institutions, the index and the search, the Overview, History). CLOSED AT ITS LINE (about 297,000 of 300,000
+by its estimate). The successor (FIFTH JOIN 12) starts from the RESUME PLAN above.
 
 # FIFTH JOIN 10: STATE (kept current at every push; FIFTH JOIN 9's and earlier sections below are left as they were)
 

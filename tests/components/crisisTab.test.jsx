@@ -56,7 +56,7 @@ describe('the Crisis tab is present only in a crisis', () => {
     const OutputContainer = await loadOutput();
     const { container, unmount } = render(<OutputContainer settlement={crisisTown()} />);
     const tab = await screen.findByRole('tab', { name: /Crisis/ });
-    expect(tab.getAttribute('data-tone')).toBe('crisis');
+    expect(tab.classList.contains('is-crisis')).toBe(true); // the kit's crisis mark (the index of tabs, LOOK CHROME 1)
     const ids = [...container.querySelectorAll('[role="tab"]')].map((t) => t.id);
     expect(ids.indexOf('sf-tab-crisis')).toBe(ids.indexOf('sf-tab-overview') + 1);
     unmount();

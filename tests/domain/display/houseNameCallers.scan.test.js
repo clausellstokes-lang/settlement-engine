@@ -52,7 +52,7 @@ const NAMED = Object.freeze({
   // for a file that prints no house's name): the new look's two views that only ORDER. Their pages print through the door
   // (held by `tests/components/houseNamesProvingBatch.test.jsx`). JOIN CURES 11, unit 2: `powerView.js` left this list; every
   // sort key of it reads the door, as its register prints (held by `tests/ui/powerRegisterProves.test.jsx` (l)).
-  'src/components/organic/proving/institutionsView.js': 'prints no house\'s name: the seam is the sort key of a house\'s services (A to Z); the roll prints each service through the door',
+  'src/components/new/tabs/institutionsView.js': 'prints no house\'s name: the seam is the sort key of a house\'s services (A to Z); the roll prints each service through the door',
 });
 
 /** The print sites not yet moved to the door; this list only shrinks. */

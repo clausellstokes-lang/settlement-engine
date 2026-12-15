@@ -40,7 +40,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
-import InstitutionsRoll from '../../src/components/organic/proving/InstitutionsRoll.jsx';
+import InstitutionsRoll from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
 import ServicesBill from '../../src/components/new/tabs/ServicesTab.jsx';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';

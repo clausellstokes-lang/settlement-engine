@@ -117,29 +117,15 @@ const EDITOR_SURFACES = Object.freeze([
  * EXACT: a new nowrap in one of these files reds, and so does one that leaves.
  */
 const NOWRAP_REGISTRY = Object.freeze([
-  {
-    path: 'src/components/new/tabs/WarTab.jsx', nowrap: 1,
-    holds: 'the unit-staleness band word',
-    proof: 'A closed vocabulary from STALENESS_TONE, longest member "stale" — the kicker is'
-      + ' `marginLeft: auto` beside a flexible label, so it is the element that takes what it needs.',
-  },
+  // (WarTab.jsx's one row, the unit-staleness band word, LEFT with its inline kicker: LOOK WORLD B 2, 2026-12-15. The
+  // band word is the kit's clerk's word now, which draws no inline style.)
+  // (RumorsTab.jsx's one row, the freshness kicker, LEFT with it: LOOK WORLD B 3, 2026-12-15. The freshness and distance
+  // run in after the rumor's headline in the kit's entry now, which draws no inline style.)
   {
     path: 'src/components/new/tabs/EconomicsTab.jsx', nowrap: 1,
     holds: 'the revenue percentage printed INSIDE the share run',
     proof: 'An integer percent plus a sign: at most four characters ("100%"), and it is drawn'
       + ' only when the run is at least 8% wide, so the glyphs always have room.',
-  },
-  {
-    path: 'src/components/new/tabs/RumorsTab.jsx', nowrap: 1,
-    holds: 'the rumor-age kicker',
-    proof: 'A formatted relative age from a closed grammar ("3d ago"), bounded by the formatter'
-      + ' rather than by the width of the card.',
-  },
-  {
-    path: 'src/components/dossier/DossierTabStrip.jsx', nowrap: 1,
-    holds: 'a tab label',
-    proof: 'The tab vocabulary is a fixed, authored list and the strip SCROLLS horizontally'
-      + ' (`flexShrink: 0` on each tab), so a long label widens the strip instead of losing letters.',
   },
   {
     path: 'src/components/dossier/DossierNarrativeButtons.jsx', nowrap: 1,
@@ -254,7 +240,11 @@ describe('no clamp on dossier text (ODQ §934.23) — the product prints what it
   });
 
   it('ARM 2b — a registry row without a real proof is not a registry row', () => {
-    expect(NOWRAP_REGISTRY.length).toBeGreaterThanOrEqual(5);
+    // 5 -> 4 by exactly the one row that left (WarTab.jsx's, LOOK WORLD B 2, 2026-12-15); 4 -> 3 by exactly the one row
+    // that left (RumorsTab.jsx's, LOOK WORLD B 3, 2026-12-15); 3 -> 2 by exactly the one row that left on the other side
+    // of the merge (TraditionsTab.jsx's, LOOK WORLD A 2, taken in at group B merge 3), both sides' removals composed at
+    // FIFTH JOIN B 2 group B merge 7 (for the one signing); the two that stand are real.
+    expect(NOWRAP_REGISTRY.length).toBeGreaterThanOrEqual(2);
     for (const row of NOWRAP_REGISTRY) {
       expect(typeof row.holds, row.path).toBe('string');
       expect(row.holds.length, `${row.path}: say what the line holds`).toBeGreaterThan(10);

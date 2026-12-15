@@ -3,6 +3,12 @@
  * old WarFaithTab, split out; the owner's layout landed in one act, content
  * deepening as the W-FAITH / W-LIVES trains land).
  *
+ * SET IN THE KIT'S DEVICES (LOOK WORLD B 1, 2026-12-15; the owner's order of 2026-12-14, "new look please"). Rebuilt in
+ * place: its props, its default export and its callers are unchanged; its one reading moved unchanged into faithView.js;
+ * it prints the words it printed. THE FORMS: the page the kit's page; the faith's panel FaithSection.jsx, itself in the
+ * kit (the chair's ruling of the lane's stop gave that part to the lane); the divine influence a section of its own
+ * (`faith-influence`), its channels in columns; the desk's paragraphs the kit's italic prose.
+ *
  * The §805 layout, glance → sentence → table. CONSOLIDATED 2026-10-30 (chair rulings
  * F1, F3 + F6): the patron seat (its legitimacy band and the contested marker) now rides
  * FaithSection's patron line, and the niche rows merged with FaithSection's pantheon
@@ -21,6 +27,10 @@
  */
 
 import { Suspense, lazy, useMemo } from 'react';
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicWarFaith.css';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { SectionHead } from '../../organic/Devices.jsx';
 import FaithSection from '../../settlement/FaithSection.jsx';
 import { faithPanelModel, trimFaithDeskToPanel } from '../../settlement/faithPanelModel.js';
 import { hasPantheon } from '../../map/PantheonPanel.jsx';
@@ -32,10 +42,8 @@ import {
   FaithCreedLines, FaithGroundLines, FaithNicheGlance, FaithSeatLines, faithDeskReadings, warFaithDeskRungs,
 } from './WarFaithDesk.jsx';
 import { useStore } from '../../../store/index.js';
-import { BORDER, CARD, FS, GREEN, INK, MUTED, RED, SECOND, BODY, sans } from '../../theme.js';
-import { chromeFontSize } from '../../../design/proseScale.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
 import NameColumns from '../../primitives/NameColumns.jsx';
+import { realmPantheonCampaign } from './faithView.js';
 
 const PantheonPanel = lazy(() => import('../../map/PantheonPanel.jsx'));
 
@@ -45,12 +53,9 @@ const PantheonPanel = lazy(() => import('../../map/PantheonPanel.jsx'));
  *  surface (see faithDeepening.fieldEffectRows). Dark world, no authored
  *  boon/bane, or a magic-dead dial ⇒ no projection ⇒ this block is absent. */
 function FieldBlock({ rows }) {
-  const mobile = useIsMobile();
   return (
-    <div data-testid="faith-field-block" style={{ marginBottom: 14 }}>
-      <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: SECOND, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 8 }}>
-        Divine influence
-      </div>
+    <section data-testid="faith-field-block" className="lk-faith-field">
+      <SectionHead id="faith-influence">Divine influence</SectionHead>
       {/* ⭐ THE CHANNELS RUN IN COLUMNS (owner order 2026-09-19 — "sections like these
           … in two or three columns to conserve space"). A row is a channel word and
           two band words; the pantheon moves up to nine of them, and nine full-width
@@ -58,19 +63,13 @@ function FieldBlock({ rows }) {
           primitive renders the single column this block rendered before. */}
       <NameColumns count={rows.length}>
         {rows.map((r) => (
-          <div key={r.channel} data-testid="faith-field-row" style={{ border: `1px solid ${BORDER}`, background: CARD, padding: '8px 10px', marginBottom: 6 }}>
-            <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, textTransform: 'capitalize' }}>
-              {r.channelWord}
-            </span>
-            <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile) }}>
-              {' · '}
-              <span style={{ color: r.direction === 'blessed' ? GREEN : RED, fontWeight: 700 }}>{r.direction}</span>
-              {' · '}{r.band}
-            </span>
+          <div key={r.channel} data-testid="faith-field-row" className="lk-faith-channel">
+            <span className="lk-faith-strong lk-faith-cap">{r.channelWord}</span>
+            {' · '}<span>{r.direction}</span>{' · '}{r.band}
           </div>
         ))}
       </NameColumns>
-    </div>
+    </section>
   );
 }
 
@@ -78,7 +77,6 @@ function FieldBlock({ rows }) {
  * @param {{ settlement: any, saveId?: string|null, playerView?: boolean, publicDossier?: boolean }} props
  */
 export default function FaithTab({ settlement, saveId = null, playerView = false, publicDossier = false }) {
-  const mobile = useIsMobile();
   const sid = saveId != null ? String(saveId)
     : (settlement?.id != null ? String(settlement.id) : null);
 
@@ -100,11 +98,10 @@ export default function FaithTab({ settlement, saveId = null, playerView = false
   // it rides the map surface's own wall — premium/elevated (the P9 Cartographer
   // gate's spelling), never a player view or a public dossier.
   const dmRealmView = isPremium && !playerView && !publicDossier;
-  const pantheonCampaign = useMemo(() => {
-    if (!dmRealmView || !sid || !Array.isArray(campaigns)) return null;
-    const campaign = campaigns.find(c => (c.settlementIds || []).map(String).includes(sid));
-    return campaign && hasPantheon(campaign) ? campaign : null;
-  }, [dmRealmView, sid, campaigns]);
+  const pantheonCampaign = useMemo(
+    () => (dmRealmView ? realmPantheonCampaign(campaigns, sid, hasPantheon) : null),
+    [dmRealmView, sid, campaigns],
+  );
 
   // (TIER-PARITY-FIX V2, 2026-11-09: the honest-absence branch that mirrored FaithSection's
   // HIDDEN mode is gone with that mode — FaithSection now prints the faith line for every
@@ -135,14 +132,14 @@ export default function FaithTab({ settlement, saveId = null, playerView = false
   const panelDesk = trimFaithDeskToPanel(deskProse, model);
 
   return (
-    <div data-testid="faith-tab" style={{ padding: '12px 14px', fontFamily: sans }}>
+    <Surface as="article" className="lk-page lk-faith-page" data-testid="faith-tab">
       {/* THE BLOCK LAW (X-16; BUILD-W2-BLOCKLAW U5): the panel's datum rows (the patron line
           is the page's answer), the glance row and the field rows first; the desk passages
           that couple them after. Every block moved verbatim. */}
       {/* The gated faith surface — the constitutional seam, unchanged. */}
       <FaithSection settlement={settlement} publicDossier={publicDossier} playerView={playerView} />
       {/* ── faith.nicheRow (DS-FTH-3, GLANCE) — the leaf's one glance position. The creed
-          rows themselves are FaithSection's one ranked list now (F3 + F6). ── */}
+          rows themselves are the panel's one ranked list now (F3 + F6). ── */}
       {active && model.ranks.length > 0 && <FaithNicheGlance desk={deskProse} />}
       {/* W-FAITH F7c — the cumulative field, band words only; absent when the
           projection is (dark world, nothing authored, or a dead-magic dial). */}
@@ -156,15 +153,15 @@ export default function FaithTab({ settlement, saveId = null, playerView = false
           birth-time stress flags; it speaks with or without a patron (W4 PEOPLE, 2026-11-07) ── */}
       <FaithGroundLines desk={panelDesk} settlement={settlement} />
       {pantheonCampaign && (
-        <div data-testid="faith-realm-pantheon" style={{ marginTop: 16 }}>
+        <div data-testid="faith-realm-pantheon" className="lk-faith-realm">
           {/* The wait is WITNESSED, not confessed (the witnessed-wait ratchet's
               own instruction: narrate it in the world's voice). "Opening the …"
               is this estate's landed idiom for a door being opened for you. */}
-          <Suspense fallback={<div role="status" style={{ padding: 12, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>Opening the realm pantheon…</div>}>
+          <Suspense fallback={<p role="status" className="lk-faith-note">Opening the realm pantheon…</p>}>
             <PantheonPanel campaign={pantheonCampaign} />
           </Suspense>
         </div>
       )}
-    </div>
+    </Surface>
   );
 }
