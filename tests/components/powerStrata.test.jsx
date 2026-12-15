@@ -198,28 +198,9 @@ describe('powerStrata — a faction row counts its members by their own affiliat
   });
 });
 
-describe('powerStrata — flush stratum (born flush: 1px seams, one frame)', () => {
-  it('THE POWERS cards sit in one bordered container with a single 1px seam between them', () => {
-    const s = craftedSettlement();
-    render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
-
-    const rulerCard = document.getElementById(`power-card-${factionIdFromName('Town Council')}`);
-    const contenderCard = document.getElementById(`power-card-${factionIdFromName('Merchant Guilds')}`);
-    expect(rulerCard).toBeTruthy();
-    expect(contenderCard).toBeTruthy();
-
-    // Both cards are siblings in ONE flush container.
-    expect(rulerCard.parentElement).toBe(contenderCard.parentElement);
-    const frame = rulerCard.parentElement;
-    expect(frame.style.border).toMatch(/1px solid/);
-    expect(frame.style.borderRadius === '' || frame.style.borderRadius === '0px').toBe(true);
-
-    // 1px seam between cards; none on the last (the frame closes it).
-    expect(rulerCard.style.borderBottomStyle).toBe('solid');
-    expect(rulerCard.style.borderBottomWidth).toBe('1px');
-    expect(contenderCard.style.borderBottomStyle).toBe('none');
-  });
-});
+// THE OLD LAYOUT'S CASE LEFT WITH THE OLD POWER TAB (TABS SWITCH F 1, T-19 point 2 (c), for the chair's signing): "THE
+// POWERS cards sit in one bordered container with a single 1px seam between them" held the old cards' inline borders; the
+// rebuilt tab draws its cards as the kit's entries, no box or seam of its own (E-66 point 4).
 
 describe('V-9 (13)-c: the ruler\'s coup chip says the page\'s own band, the word the succession prose reads', () => {
   // the chair's ruling of 16:52 UTC 2026-11-29: the chip read `contenderCount` and called every contested-by-anyone seat
