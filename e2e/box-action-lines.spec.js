@@ -6,8 +6,11 @@
  *   (2) no line passes the box's own line on either side;
  *   (3) the save is a line like every other, first; once saved it reads "Saved to Library", inert, and stays so past 3 s;
  *   (4) no hint line stands under any action at rest; an explanation shows under the pointer on its help mark.
- * Where a line's words give way (an ellipsis) to hold the line inside the box, the case records it as an annotation, so the
- * measure is read from the run.
+ * THE CHAIR'S RULING OF 20:17 UTC ON S3 (the ellipsis struck), proved below: (R2) the box takes up to 13.5rem wherever the margin
+ * beside the sheet holds it, covering nothing of the sheet, at 1,280, 1,440 and 1,920; (R3) where a line still does not fit, only its
+ * quiet word goes to a second line under the words, at the links' pitch, the words and the mark whole on the first; (R4) at the save
+ * limit the line is "Export", unavailable, with "Save first", the save-limit sentence whole behind its "?". No action's words are cut,
+ * and every acting line's words carry the underline.
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`). Where the open tab prints fewer
  * than four heads, four are laid into its column as e2e/dossier-bookmarks-box.spec.js lays them, so the links stand to be measured.
  */
@@ -44,6 +47,7 @@ function readLines() {
       words: line.querySelector('.lk-act__words').textContent, state: line.querySelector('.lk-act__state')?.textContent ?? null,
       mark: !!line.querySelector('.lk-act__help'), left: r.left, right: r.right, height: r.height, li: li.getBoundingClientRect().height,
       gives: press.scrollWidth > press.clientWidth + 0.5, under: li.children.length,
+      underline: press.disabled || line.matches('.lk-act--quiet, .lk-act--unavailable') ? null : getComputedStyle(line.querySelector('.lk-act__words')).textDecorationLine,
       hint: [...li.querySelectorAll('.lk-pill__tip')].some((t) => getComputedStyle(t).display !== 'none'),
     };
   });
@@ -59,6 +63,8 @@ function faultsOf(m, label) {
     if (m.link !== null && Math.abs(l.li - m.link) > 1) faults.push(`${at}: its pitch ${l.li.toFixed(1)}, the links' ${m.link.toFixed(1)}`);
     if (l.under !== 1) faults.push(`${at}: ${l.under} things under its line's item`);
     if (l.hint) faults.push(`${at}: an explanation shows at rest`);
+    if (l.gives) faults.push(`${at}: its words are cut`);
+    if (l.underline !== null && l.underline !== 'underline') faults.push(`${at}: no underline (${l.underline})`);
   }
   return faults;
 }
@@ -111,9 +117,77 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       await page.mouse.move(0, 0);
       const saved = await read('its saved page');
       expect(saved.lines.length, 'positive control: the saved page draws its actions').toBeGreaterThan(2);
-      if (given.length) testInfo.annotations.push({ type: 'words give way', description: given.join('; ') });
-      console.log(`AT ${width} WORDS GIVE WAY: ${given.length ? given.join('; ') : 'none'}`);
+      expect(given, 'no action\'s words are cut').toEqual([]);
       expect(faults).toEqual([]);
     });
   }
+
+  test('(R2) the box takes up to 13.5rem where the margin beside the sheet holds it, covering nothing of the sheet; the four named lines whole on one line', async ({ page }) => {
+    await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/create');
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+    // THE FOUR REAL LINES THE SEAT NAMED, each as the part draws it (words, quiet word, mark), set into a line of the box: each must be
+    // whole on one line in the box's line at every width
+    const FOUR = [['Narrate again', '5 credits', true], ['Buy this dossier', 'At launch', false], ['Apply your first event', null, true], ['Export', 'Save first', true]];
+    for (const width of [1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(800);
+      const m = await page.evaluate((four) => {
+        const box = document.querySelector('aside.lk-dr'); const sheet = document.querySelector('.lk-sheet-place') || document.querySelector('.lk-dossier-card');
+        const b = box.getBoundingClientRect(); const s = sheet.getBoundingClientRect();
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const src = [...box.querySelectorAll('.lk-act')].find((l) => l.querySelector('.lk-act__help'));
+        const ul = src.closest('ul');
+        const fits = four.map(([w, st, mk]) => {
+          const li = document.createElement('li'); li.className = 'lk-dr__act'; const line = src.cloneNode(true); li.appendChild(line); ul.appendChild(li);
+          line.removeAttribute('data-two'); line.querySelector('.lk-act__words').textContent = w; line.querySelector('.lk-act__state')?.remove();
+          if (st) { const e = document.createElement('span'); e.className = 'lk-act__state'; e.textContent = st; line.querySelector('.lk-act__press').after(e); }
+          if (!mk) line.querySelector('.lk-act__help')?.remove();
+          const one = line.scrollWidth <= line.clientWidth + 0.5; li.remove();
+          return `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: ${one ? 'one line' : 'does not fit'}`;
+        });
+        return { margin: s.left, box: [b.left, b.right, b.width], sheetLeft: s.left, rem, fits };
+      }, FOUR);
+      const want = Math.min(13.5 * m.rem, Math.max(12 * m.rem, m.margin));
+      expect(Math.abs(m.box[2] - want), `at ${width}: the box ${m.box[2]}, the ruled ${want}`).toBeLessThanOrEqual(1);
+      expect(m.box[1], `at ${width}: the box covers nothing of the sheet`).toBeLessThanOrEqual(m.sheetLeft + 0.5);
+      expect(m.box[0], `at ${width}: the box inside the window`).toBeGreaterThanOrEqual(-0.5);
+      expect(m.fits, `at ${width}`).toEqual(FOUR.map(([w, st, mk]) => `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: one line`));
+    }
+  });
+
+  test('(R3) where a line still does not fit, only its quiet word takes a second line under the words, at the links\' pitch; the words and the mark whole on the first', async ({ page }) => {
+    await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/create');
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+    await page.locator('.lk-dr__verbs--draft .lk-act__press', { hasText: /^Save to Library$/ }).click();
+    await expect(page.locator('.lk-dr__verbs--draft [data-draft-action="save"] .lk-act__press')).toHaveText('Saved to Library', { timeout: 10_000 });
+    const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
+    await page.goto(`/settlements/${encodeURIComponent(id)}`);
+    await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
+    await layHeads(page);
+    // the box held narrow by a sheet of the case's own (the part re-hands its width as the box changes size), so that the real
+    // lines that carry a quiet word cannot hold it
+    await page.addStyleTag({ content: 'aside.lk-dr { width: 9rem !important; }' });
+    await page.waitForTimeout(400);
+    const m = await page.evaluate(() => {
+      const link = Math.max(...[...document.querySelectorAll('aside.lk-dr nav.lk-sl-list li:not(.lk-sl-list__top) a')].map((a) => a.getBoundingClientRect().height));
+      return { link, lines: [...document.querySelectorAll('aside.lk-dr .lk-dr__actions .lk-act')].filter((l) => l.querySelector('.lk-act__state')).map((l) => {
+        const p = l.querySelector('.lk-act__press').getBoundingClientRect(); const st = l.querySelector('.lk-act__state').getBoundingClientRect();
+        const mark = l.querySelector('.lk-act__help')?.getBoundingClientRect() ?? null; const press = l.querySelector('.lk-act__press');
+        return { words: l.querySelector('.lk-act__words').textContent, two: l.hasAttribute('data-two'), cut: press.scrollWidth > press.clientWidth + 0.5,
+          under: st.top >= p.bottom - 1, pitch: st.height, left: Math.abs(st.left - p.left), markOnFirst: mark ? mark.top < p.bottom : true };
+      }) };
+    });
+    expect(m.lines.length, 'positive control: lines with a quiet word').toBeGreaterThan(0);
+    for (const l of m.lines) {
+      expect(l, l.words).toMatchObject({ two: true, cut: false, under: true, markOnFirst: true });
+      expect(Math.abs(l.pitch - m.link), `${l.words}: the second line at the links' pitch`).toBeLessThanOrEqual(1);
+      expect(l.left, `${l.words}: under the words`).toBeLessThanOrEqual(1);
+    }
+  });
 });

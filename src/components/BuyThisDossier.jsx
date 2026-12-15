@@ -268,6 +268,19 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
     // chair's T-39 point 5 (b)): where a save is possible this line is not drawn, since the save beside it is the same act. At
     // the save limit the line and its warning stand. Everywhere else the line is drawn as below.
     if (besideTheSave && canSave) return null;
+    // IN THE BOX AT THE SAVE LIMIT (the chair's ruling of 20:17 UTC on 2026-12-15, DRAFT ACTIONS 7): a line that is a sentence is not a
+    // line. The line is "Export" in the unavailable look with the state word "Save first"; the save-limit sentence stands whole, word
+    // for word, behind its "?". Its press is the same (`runSaveFirst`). Every other host draws the control below.
+    if (besideTheSave) {
+      return (
+        <div style={wrapStyle}>
+          <Control type="button" busy={busy} onClick={runSaveFirst} unavailable state="Save first" title={t('dossierExport.saveFirst.atCap')}>
+            Export
+          </Control>
+          {error && <span style={errStyle(mobile)}>{error}</span>}
+        </div>
+      );
+    }
     // Owner order (2026-07-22, order-6 extension): the save-first EXPORT-pitch
     // explainer no longer renders as a static caption. The button label already
     // states the action ("Save this settlement to unlock its exports"), so the

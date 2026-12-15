@@ -76,7 +76,8 @@
        (or a pinned bar's, --lk-bm-top) and the footer strip's top, never above its own card, which clips it (--lk-bm-card); where
        even that does not fit, its list (else its body) scrolls inside it. THE SPOT AT THE BAR'S FOOT (the owner's words of 2026-12-15,
        X-2 point 3 (b); DRAFT ACTIONS 6, S2): the spot's top is the dark bar's foot as it stands at scroll 0 (--lk-bm-at, with the part's
-       one named offset); the pin still sticks at its own place, and the box is drawn that far above it. */
+       one named offset); the pin still sticks at its own place, and the box is drawn that far above it. THE BOX'S WIDTH (the chair's
+   ruling of 20:17 UTC on S3): the width the part hands (--lk-bm-w: up to 13.5rem where the margin holds it), else its least. */
     .lk-dr-pin {
       display: block; grid-area: 1 / 1; justify-self: start; align-self: start; width: 0; height: 0;
       --_bm-rest: var(--lk-bm-rest, var(--lk-bm-top, var(--lk-sl-dock))); --_bm-floor: var(--sf-footer-inset, 0px);
@@ -85,7 +86,7 @@
     }
     .lk-dr[data-scrolls] > .lk-dr__body { overflow-y: auto; }
     .lk-dr {
-      display: flex; flex-direction: column; position: absolute; top: calc(var(--_bm-spot) - var(--_bm-rest)); right: 1px; width: var(--lk-bm-box); box-sizing: border-box;
+      display: flex; flex-direction: column; position: absolute; top: calc(var(--_bm-spot) - var(--_bm-rest)); right: 1px; width: var(--lk-bm-w, var(--lk-bm-box)); box-sizing: border-box;
       max-height: calc(100vh - var(--_bm-floor) - var(--_bm-spot)); padding: 0 var(--lk-sl-gutter) 0.25rem;
       background-color: var(--sem-page-bg);
       border-image: var(--wash-box-l) 0 fill / 0 / var(--wash-box-dt) 0 var(--wash-box-db) var(--wash-box-dl);

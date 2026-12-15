@@ -113,6 +113,8 @@ const boxControls = (c) => [...c.querySelectorAll('.lk-dr__actions :is([data-dra
  * Library", inert).
  */
 const asLine = (k) => (c, i) => {
+  // the save-limit line (the chair's ruling of 20:17 UTC, rule 4): "Export" with its sentence behind the "?"
+  if (c.words === WAITING) return { words: 'Export', help: AT_CAP, disabled: c.disabled, launch: false };
   const save = i === 0;
   const words = save && !k.canSave ? 'Save to Library' : save && k.saveId ? 'Saved to Library' : c.words;
   return { words, help: c.launch || c.title === c.words ? null : c.title, disabled: save && k.canSave && k.saveId ? true : c.disabled, launch: c.launch };
@@ -213,13 +215,19 @@ describe('THE PURCHASE CONTROL\'S WAITING LINE IN THE BOX (the chair\'s T-39 poi
     expect(box.map((b) => b.words)).toEqual(['Save to Library']);
     expect(textOf(container.querySelector('.lk-dr__actions'))).not.toContain(WAITING);
   });
-  test('at the save limit the line stands in the box with its warning', async () => {
+  // REPLACED BY THE CHAIR'S RULING OF 20:17 UTC (rule 4: a line that is a sentence is not a line): the line "Export", unavailable, with
+  // the state word "Save first"; the save-limit sentence whole, word for word, behind its "?" (it stood as a caption under the line)
+  test('at the save limit the line is "Export", unavailable, with "Save first"; the save-limit sentence whole behind its "?"', async () => {
     const k = { tier: 'free', canSave: false };
     setStore(k);
     const { container } = await mount(railOf(k, draftOf(k)));
-    const actions = container.querySelector('.lk-dr__actions');
-    expect(boxControls(container).map((b) => b.words)).toContain(WAITING);
-    expect(textOf(actions)).toContain(AT_CAP);
+    const line = container.querySelector('[data-draft-action="buy"] .lk-act');
+    expect(line.classList.contains('lk-act--unavailable')).toBe(true);
+    expect(line.querySelector('.lk-act__words').textContent).toBe('Export');
+    expect(line.querySelector(':scope > .lk-act__state').textContent).toBe('Save first');
+    expect(line.querySelector('.lk-pill__tip').textContent).toBe(AT_CAP);
+    expect(line.querySelector('.lk-act__press').disabled, 'its press is the same act').toBe(false);
+    expect(textOf(container.querySelector('.lk-dr__actions'))).not.toContain(WAITING);
   });
 });
 

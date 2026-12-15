@@ -85,6 +85,12 @@ function barsOver(frame) {
 }
 /** THE SPOT'S OFFSET BELOW THE DARK BAR'S FOOT, in px (X-2 point 3 (b) (iii)): ONE NAMED VALUE, changed by a later order in this line. */
 export const BM_SPOT_OFFSET = 0;
+/**
+ * THE BOX'S WIDTH (the chair's ruling of 20:17 UTC on 2026-12-15 on S3): the width its lines need, up to this many rem, wherever the
+ * margin beside the dossier's sheet holds it, so that it covers nothing of the sheet; where the margin cannot, the box keeps its least
+ * width (dossierRail.css `--lk-bm-box`, 12rem). The sheet's own place and width do not change.
+ */
+export const BM_BOX_MOST_REM = 13.5;
 
 function placeUnderBar(frame, rail) {
   if (!frame) return;
@@ -100,7 +106,7 @@ function placeUnderBar(frame, rail) {
   // height are handed to the sheet, which holds the box there from the first pixel of scroll (dossierRail.css). Where it does not fit
   // and holds no list to scroll, its body scrolls inside it.
   const column = frame.querySelector('.lk-sl-column');
-  if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at']) frame.style.removeProperty(p); return; }
+  if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w']) frame.style.removeProperty(p); return; }
   const rest = column.getBoundingClientRect().top + window.scrollY;
   const card = frame.closest('.lk-dossier-card'); // the card clips the box: it never stands above the card's own top
   const cardTop = card ? card.getBoundingClientRect().top + window.scrollY : 0;
@@ -120,6 +126,16 @@ function placeUnderBar(frame, rail) {
   });
   if (feet.length) frame.style.setProperty('--lk-bm-at', `${Math.max(...feet) + BM_SPOT_OFFSET}px`);
   else frame.style.removeProperty('--lk-bm-at');
+  // THE BOX'S WIDTH, before its height is read: the margin on the box's own side of the sheet, between the least width and the most.
+  const sheet = frame.closest('.lk-sheet-place') ?? frame.closest('.lk-dossier-card');
+  if (sheet) {
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const given = getComputedStyle(rail).getPropertyValue('--lk-bm-box').trim();
+    const least = (parseFloat(given) || 12) * (given.endsWith('px') ? 1 : rem);
+    const s = sheet.getBoundingClientRect();
+    const margin = frame.classList.contains('lk-dr-frame--right') ? document.documentElement.clientWidth - s.right : s.left;
+    frame.style.setProperty('--lk-bm-w', `${Math.min(BM_BOX_MOST_REM * rem, Math.max(least, margin))}px`);
+  }
   rail.style.maxHeight = 'none';
   const whole = rail.offsetHeight;
   rail.style.maxHeight = '';
@@ -270,7 +286,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     window.addEventListener('resize', measure);
     document.addEventListener('animationend', measure, true); // an arrival's lay-down moves the tab by transform, which no size shows
     const frame = frameEl.current;
-    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at']) frame?.style.removeProperty(p); };
+    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w']) frame?.style.removeProperty(p); };
   }, [measure]);
   // THE RIGHT SIDE'S ROOM (line (j)): the panel ends short of the window's lower right corner (the scroll buttons, the card of
   // next steps) wherever its top stands, so the part hands the sheet that top as the page scrolls.

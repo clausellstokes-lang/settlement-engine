@@ -15,7 +15,10 @@ import './actionLine.css';
  * action has an explanation, THE PAGE'S OWN HELP MARK (the "?" the section heads draw, organic/Devices.jsx `InfoPill`'s drawing):
  * under the pointer, on the keyboard's focus and on a press it shows the explanation, the same words as before; it has a spoken
  * name of its own ("About" and the action's words). NO SECOND LINE AT REST (the owner's word: the mark is there so that the lines
- * do not crowd the box): the line never wraps; where it cannot hold all of itself, the words give way, never the box.
+ * do not crowd the box): one line at rest is the rule. THE ACTION'S OWN WORDS ARE NEVER CUT (the chair's ruling of 20:17 UTC on
+ * 2026-12-15, X-2 point 3 (c) (iv) as the last resort): where the line cannot hold all of itself, ONLY ITS QUIET WORD (the price or the
+ * state) goes to a second line under the words, in the quiet ink, at the links' pitch; the words and the mark stay on the first line.
+ * An UNAVAILABLE line (an act that cannot be done yet) is drawn in the quiet ink with no underline, its mark kept.
  * A LINE THAT WAITS FOR LAUNCH prints "At launch" and carries no mark (its explanation stays in its data). A QUIET LINE (a state
  * that is not an act, such as a saved draft's "Saved to Library") is the line inert in the quiet ink with no underline.
  */
@@ -130,17 +133,34 @@ export function HelpMark({ text, name }) {
  *   [key: string]: any }} props
  *   words: what the line says; hint: its explanation (a leading price is printed on the line, the rest behind the mark);
  *   state: a price or state printed on the line in the quiet ink (a running action's progress words); launch: the line waits
- *   for launch ("At launch", no mark); quiet: an inert state, not an act; every other prop is the line's own button's.
+ *   for launch ("At launch", no mark); quiet: an inert state, not an act; running: the action runs (its state the progress words);
+ *   unavailable: an act that cannot be done yet, drawn quiet with its mark; every other prop is the line's own button's.
  */
-export function ActionLine({ words, hint = null, state = null, launch = false, quiet = false, running = false, className = '',
-  'aria-describedby': described, ...button }) {
+export function ActionLine({ words, hint = null, state = null, launch = false, quiet = false, running = false, unavailable = false,
+  className = '', 'aria-describedby': described, ...button }) {
   const stateId = `lk-act-state${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
+  const lineRef = useRef(/** @type {HTMLSpanElement | null} */ (null));
   const split = priceOf(hint);
   const said = launch ? AT_LAUNCH : (state ?? split.price);
   const mark = launch || quiet ? null : split.hint;
   const by = [described, said ? stateId : null].filter(Boolean).join(' ') || undefined;
+  // THE QUIET WORD'S SECOND LINE, the last resort: measured as the line's room changes; a mark of the part's own (`data-two`), so a
+  // render of the line does not take it away.
+  useLayoutEffect(() => {
+    const el = lineRef.current;
+    if (!el) return undefined;
+    const fit = () => {
+      el.removeAttribute('data-two');
+      if (said && el.scrollWidth > el.clientWidth + 0.5) el.setAttribute('data-two', '');
+    };
+    fit();
+    const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null;
+    watch?.observe(el.parentElement ?? el);
+    return () => watch?.disconnect();
+  });
   return (
-    <span className={cx('lk-act', launch && 'lk-act--launch', quiet && 'lk-act--quiet', (running || button.busy) && 'lk-act--busy', className)}>
+    <span ref={lineRef} className={cx('lk-act', launch && 'lk-act--launch', quiet && 'lk-act--quiet', unavailable && 'lk-act--unavailable',
+      (running || button.busy) && 'lk-act--busy', className)}>
       <Button {...button} className="lk-act__press" style={AS_DRAWN} aria-describedby={by}>
         <span className="lk-act__words">{words}</span>
       </Button>

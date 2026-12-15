@@ -18,10 +18,40 @@ corner card is NEXT STEPS 2's; BOX FOLDS 1 folds the box and removes "Hide"; S3'
   18:09 UTC, read on the record at 19:05 UTC, X-4 point 3 (h)): git's own merge, no meeting. RUN: the six unit files it touched
   (`actionsPanelRelocation`, `doorsGuideHowToUse`, `draftActionsInTheBox`, `dossierRailLive`, `editModeVerbsInTheBox`,
   `wizardOutputToolbar`) 70 of 70; browser `edit-mode-verbs-in-the-box` and `draft-verbs-box` 11 of 11.
-- (a) "Top": BUILT (below). S3: BUILT (below). (c) 2b in S3's form with the grant: BUILT (below). S4: STOPPED AT ITS PROOF (below),
+- (a) "Top": BUILT (below). S3: BUILT (below), and AS RULED AT 20:17 UTC (below). (c) 2b in S3's form with the grant: BUILT (below). S4: STOPPED AT ITS PROOF (below),
   nothing of it built. The two reds: NOT YET BUILT. THE RESUME PLAN stands at the end of this seat's record, above DRAFT ACTIONS 6's.
 
-## S4, STOPPED AT ITS PROOF (20:31 UTC): "Change settings" (the seating's (f): "PROVE FIRST from the code that this is what that handler
+## S3 AS THE CHAIR RULED AT 20:17 UTC (the ellipsis struck; read at 20:31 UTC with its messages of 18:10 and 18:41)
+- BUILT. (1) ONE LINE AT REST stands. THE ACTION'S WORDS ARE NEVER CUT (`actionLine.css`: the press no longer shrinks or ellipsizes).
+  (2) THE BOX'S WIDTH: `organic/DossierRail.jsx` hands `--lk-bm-w`, the margin on the box's own side of the sheet between the least
+  width (12rem) and `BM_BOX_MOST_REM` (13.5rem, one named value); `dossierRail.css` draws the box at it. MEASURED: the margin is 224 px
+  at 1,280 and 1,440, 360 at 1,920, so the box is 216 px (13.5rem) at all three, its far edge on the sheet's edge to the pixel; the
+  sheet's place and width do not move; the box's line 183 / 176 / 168 px (was 159 / 152 / 144). (3) THE LAST RESORT: where a line
+  still cannot hold itself, `ActionLine` marks it `data-two` (measured as its room changes) and only its quiet word takes a second
+  line under the words, at the links' pitch; the words and the mark stay on the first. (4) AT THE SAVE LIMIT (`BuyThisDossier.jsx`,
+  the box's host alone, `besideTheSave`): the line "Export", unavailable (quiet ink, no underline, its press the same `runSaveFirst`),
+  with the state word "Save first", and the save-limit sentence ("Your free account is at its save limit. Free a slot, or move to
+  Cartographer for unlimited exports.") whole behind its "?"; the caption that stood under the line is not drawn there. A CORRECTION
+  SENT TO THE CHAIR: the line I had named ("Save this settlement to unlock its exports") is a code comment's words; the control's
+  real words were "Save this settlement first" with that sentence as a caption under it, and the ruling is applied to what stands.
+- A SLIP OF S3, NAMED AND CURED: S3's pushed `actionLine.css` carried a replace that hit every match: it set the words' underline to
+  none for every line and left two malformed hover rules. The jsdom arm read the longhand and passed; THE NEW BROWSER FAULT (every
+  acting line's words carry the underline) caught it (red on `33008548` at every acting line) and the sheet is rewritten whole.
+- PROOF: `e2e/box-action-lines.spec.js` (R2) at 1,280, 1,440 and 1,920: the box's width the ruled one within 1 px, its far edge not
+  past the sheet's, inside the window, and the four named lines ("Narrate again" + "5 credits" + mark; "Buy this dossier" + "At
+  launch"; "Apply your first event" + mark; "Export" + "Save first" + mark) each whole on one line in the box's line; (R3) a saved
+  page with the box held at 9rem: every line with a quiet word marked two, its quiet word under its words at the links' pitch, the
+  words whole, the mark on the first line; the first two cases now fault on cut words and on a missing underline. RED on `33008548`:
+  4 of 4; GREEN: 4 of 4. THE PLANT (the part never marks a line two): R3 red; out, `ActionLine.jsx` sha256 equal. (R4) in the DOM:
+  `tests/components/draftActionsInTheBox.test.jsx` "at the save limit the line is 'Export' ..." (replacing "the line stands in the
+  box with its warning") and the save-limit kind compared through `asLine` ("Save this settlement first" -> "Export", its title the
+  "?"'s words): 20 of 20. Box browser suite 54 of 54; unit `dossierRailLive`, `editModeVerbsInTheBox`, `dossierBookmarks` green.
+- WORDS A READER NOW SEES (the chair's ruling; old beside new): at the save limit in the box, "Save this settlement first" with the
+  save-limit sentence under it -> "Export" (quiet) "Save first", the sentence behind "?".
+- CHOICE (N-96 (b)): no far band beyond the sheet's edge is kept (the ruling's test is the sheet; at 1,280 and 1,440 the box's near
+  edge stands 8 px inside the window).
+
+## S4, STOPPED AT ITS PROOF (20:27 UTC): "Change settings" (the seating's (f): "PROVE FIRST from the code that this is what that handler
 does, else STOP")
 - PROVED for a draft made from the form: the bar's "Back" is `GenerateWizard.jsx` `handleBack` -> `requestExit('back')` (the confirm
   "Leave this draft?" / "Discard and go back" for a signed-in maker's unsaved draft) -> `doExit('back')`: the draft cleared, the output
@@ -207,8 +237,8 @@ does, else STOP")
    `lane/chair-2026-11-08`; `prompts/START-SUCCESSOR.txt`; then this file whole. Setup as DRAFT ACTIONS 6's plan point 2 below; the
    scratch Playwright config may boot the repository's second and third servers (case 735 of `signin-one-container` needs :5174).
 2. BUILT AND PUSHED: S0 (FRAME WORDS 1 at `f93b55df`), (a) "Top", S3 (the lines, `organic/ActionLine.jsx`), (c) (Mark Canon and
-   Reset in the box; the chip in the bar in both modes). OPEN WITH THE CHAIR: S3's meeting of the two rules (words give way where a
-   line cannot hold all of itself; the alternatives: a wider box, or (iv)'s second line); S4's STOP above.
+   Reset in the box; the chip in the bar in both modes); S3 as ruled at 20:17 UTC (no cut words; the box up to 13.5rem; the quiet
+   word's second line as the last resort; the save-limit line "Export"). OPEN WITH THE CHAIR: S4's STOP above.
 3. NEXT, IN ORDER, each pushed alone with one line to the chair:
    (i) S4 (`generate/WizardOutputToolbar.jsx`, `organic/DraftActions.jsx`, its hosts) AS THE CHAIR RULES "Change settings": "Back" not
        drawn; the made draft's name first on the dark, its left edge by the same rule S1 used on this tree (the bar's left padding the
