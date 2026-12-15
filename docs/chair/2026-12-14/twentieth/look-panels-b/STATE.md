@@ -112,6 +112,21 @@ session screen but its faith block. 6. The close.
     equal (`f88775bb6456e1be1b5cb7f15fa9cb732ee5bc90d6b4233f328d85fe588434b1`). Named, green: the panel's own test,
     `guidanceRegistry.walker`, `lookPanelsEditFace`, `settlementdetail.smoke`, `lucideTotality` (its row out),
     `rawColorLiteral` (1092 to 1091), `organicInk`, `organicMaterial`; `observedShapeReaders.walker` the base's 6.
+    Pushed `700bc4d81`.
+  - 2.10 the network's effects (`SettlementDetailNetworkEffectsPanel.jsx`; faces: `SettlementDetail.jsx` inside
+    `editMode` alone; no security case names it): a page of the kit, its role "group", its name and its description
+    kept on the same ids; its section head with the dominant figure beside it; the advisory before the numbers; each
+    category a ruled line with the kit's rating (the figure, then its graduated rule, the kit's own order); "Sources"
+    the kit's group label; each source a ruled line, its relationship the clerk's word, its causal line and its tooltip
+    kept, its figure. Every figure in the ink of its direction by class. Red 1 of 1; green after; one plant (the
+    source's dot put back) reddened 1 and is out, sha256 equal
+    (`1ed248f519dcc458dfd438927ad41160ea4f67584b4a92d8ef6e716ae1501c51`). Named, green: `networkEffectsAdvisoryPin`,
+    `relationshipGraphImplicitNeutral`, `chronicleEditGate`, `lookPanelsEditFace`, `settlementdetail.smoke`,
+    `guidanceRegistry.walker` (the tooltip kept), `organicInk`, `organicMaterial`, `rawColorLiteral` (1091 to 1083);
+    `proseNumerics` the base's same three reds, its four rows of this file re-aimed by line alone (129 to 113, 131 to
+    115, the lines read unchanged); `observedShapeReaders.walker` the base's 6. The panel no longer reads the
+    `relColors` it is handed (the dot and the chip's hue leave); `SettlementDetail.jsx` still hands it and is not
+    touched for it.
 
 ## FOR THE OWNER
 
@@ -130,6 +145,8 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
   its hint "since the world last moved" unchanged.
 - The narrative archive: its "▲"/"▼" glyph is no longer printed in the fold's words (drawn by the sheet, as the edit of
   names); the book icon leaves. Every word kept.
+- The network's effects: its head "Network Effects" (drawn in capitals) becomes "Network effects", the kit's case;
+  "Sources" the kit's group label (capitals, as before). Every other word and figure kept.
 - The edit of names: its "▲"/"▼" glyph is no longer printed in the control's words; the open and shut marker is drawn
   by the sheet (as the kit's section fold draws its own).
 
@@ -152,6 +169,8 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 | `tests/components/lookPanelsEditStack.test.jsx` | new: part 2's guard |
 | `src/components/settlement/WhatChangedPanel.jsx` | 2.8: a page of the kit; theme, mobile and ink imports out, the kit's in |
 | `src/components/settlement/NarrativeArchivePanel.jsx` | 2.9: a page of the kit; the icon, Button, EmptyState, theme and mobile imports out |
+| `src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx` | 2.10: a page of the kit; theme and mobile imports out, the kit's in; the `relColors` prop no longer read |
+| `tests/lint/.prose-numerics-baseline.json` | four rows of the network's effects re-aimed by line (129 to 113, 131 to 115); a line-keyed register: the joiner regenerates nothing for it |
 | `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the rows of `AIInlineCard.jsx`, `CoherencePanel.jsx`, `PendingIntentions.jsx` deleted (the honesty arm asks it) |
 
 ## FOR THE READER
@@ -174,6 +193,9 @@ no importer under `src`; it reads what it read (its two props).
 | `tests/lint/rawColorLiteral.test.js` BUDGET | 1094 | 1092 | 2.6 took out the two severity inks |
 | `tests/lint/rawColorLiteral.test.js` BUDGET | 1092 | 1091 | 2.9 (B 2) took out the archive's open header's tint |
 | `tests/lint/lucideTotality.test.js` FROZEN_DIRECT_IMPORTERS | `NarrativeArchivePanel.jsx` | (row out, a dated note) | 2.9 (B 2) took out the file's one icon |
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1091 | 1083 | 2.10 (B 2) took out the network's effects' tint, bar fills and figure inks |
+| `tests/lint/.prose-numerics-baseline.json` | the network's effects' four rows at lines 129 and 131 | at 113 and 115 | a line number re-aimed, the line read unchanged (N-96 (a)) |
+| the network's effects' head | "Network Effects" | "Network effects" | the kit's sentence case, as 2.1 |
 | the archive's empty state | the shared `EmptyState` (a card) | the kit's words in the panel, role "note" and name kept | a choice: the shared part is LOOK PANELS 2's and is not touched |
 | `tests/lint/lucideTotality.test.js` FROZEN_DIRECT_IMPORTERS | `CoherencePanel.jsx`, `PendingIntentions.jsx` | (rows deleted) | 2.6 and 2.7 took out each file's every icon |
 | the network's head | "Neighbour Network (n)" | "Neighbour network (n)" | the kit's sentence case, as 2.1 |
@@ -191,7 +213,7 @@ base and after 2.8); not taken by this seat.
 
 ## NOT BUILT, BY NAME
 
-Part 2 from its tenth panel on: the network's effects, the slip of a
+Part 2's last panel: the slip of a
 printed file's error; part 3 (the card of a regeneration's changes and the versions' comparison panel); part 4 (the
 edit shell); part 5 (the session screen but its faith block); part 6 (the close: `tests/lint` and `tests/design`
 whole, and the first paint's three figures, which this lane has not measured).
@@ -199,13 +221,12 @@ whole, and the first paint's three figures, which this lane has not measured).
 ## RESUME PLAN
 
 A successor on another account starts alone from here. LOOK PANELS B 1 closed at its line with part 2's first seven
-panels pushed (2.1 to 2.7). LOOK PANELS B 2 goes on: 2.8 and 2.9 pushed (the last at this file's commit).
+panels pushed (2.1 to 2.7). LOOK PANELS B 2 goes on: 2.8 to 2.10 pushed (the last at this file's commit).
 1. Read on `lane/chair-2026-11-08`: COMMON-TWENTIETH.md, `prompts/START-LOOK-PANELS-B-1.txt`, the start file it points
    to (`START-LOOK-PANELS-1.txt`), LOOK-ALL-COMMON.txt, and the chair's entries naming LOOK PANELS B 1 (T-41 and after).
-2. Fetch this branch; `npm ci`. The base figures above stand for this tip (N-96 (d)); raw colours 1091; the kill
+2. Fetch this branch; `npm ci`. The base figures above stand for this tip (N-96 (d)); raw colours 1083; the kill
    list's two fallen ceilings red as listed.
 3. THE NEXT UNITS, in order, each a commit of its own pushed alone:
-   - 2.10 the network's effects (`settlementDetail/SettlementDetailNetworkEffectsPanel.jsx`, handed `REL_HEX`).
    - 2.11 the slip of a printed file's error: the two identical inline slips in `SettlementDetail.jsx` (the edit face's
      and the read face's, after each `ExportSheet`): a line in the rubric ink on a page of the kit, no box.
    - then part 3 (the card of a regeneration's changes, which both the versions' comparison and the session's notices

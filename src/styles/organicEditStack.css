@@ -93,3 +93,13 @@
 .lk-edit-stamp__thesis { margin-top: 0.3rem; font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-strong); }
 .lk-edit-empty { padding: 0.4rem 0; }
 .lk-edit-empty__head { font-weight: 700; color: var(--_ink-strong); }
+
+/* The network's effects (settlementDetail/SettlementDetailNetworkEffectsPanel.jsx): each category a ruled line with the
+   kit's rating; each source a ruled line, its relationship the clerk's word; the figures in tabular digits. */
+.lk-edit-figure { font-family: var(--_sans); font-variant-numeric: tabular-nums; }
+.lk-edit-effect, .lk-edit-source { padding: 0.3rem 0; align-items: center; }
+.lk-edit-effect__label { flex: 0 0 8rem; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
+.lk-edit-effect .lk-edit-figure { flex: 1 1 auto; }
+.lk-edit-source { font-size: var(--lk-t4); }
+.lk-edit-source__why { font-size: var(--lk-t5); color: var(--_ink-body); }
+.lk-edit-effects { margin-bottom: 0.8rem; }

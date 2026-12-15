@@ -294,3 +294,31 @@ describe("the narrative archive's panel (NarrativeArchivePanel.jsx) in the new l
     expect(boxedInline(note), 'the empty state in words, no box').toEqual([]);
   });
 });
+
+describe("the network's effects (SettlementDetailNetworkEffectsPanel.jsx) in the new look", () => {
+  const save = (id, name, neighbours = []) => ({ id, name, settlement: { name, neighbourNetwork: neighbours, tier: 'town' }, config: {}, tier: 'town' });
+  const PAIR = [
+    save('a', 'Aford', [{ id: 'b', neighbourName: 'Bton', relationshipType: 'hostile' }]),
+    save('b', 'Bton', [{ id: 'a', neighbourName: 'Aford', relationshipType: 'hostile' }]),
+  ];
+
+  test("a page of the kit: its section head names the group, the advisory describes it, each category and source a ruled line; no box, no dot", async () => {
+    Object.assign(storeState, { campaigns: [] });
+    const { default: NetworkEffectsPanel, NETWORK_EFFECTS_ADVISORY } =
+      await import('../../src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx');
+    const { container } = render(<NetworkEffectsPanel settlementId="a" saves={PAIR} relColors={{ hostile: '#8b1a1a' }} />);
+    const page = container.firstChild;
+    expect(page.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    expect(page.getAttribute('role')).toBe('group');
+    const head = page.querySelector('h2.lk-sechead__text');
+    expect(head.textContent).toBe('Network effects');
+    expect(page.getAttribute('aria-labelledby')).toBe(head.id);
+    expect(page.querySelector(`#${page.getAttribute('aria-describedby')}`).textContent).toBe(NETWORK_EFFECTS_ADVISORY);
+    const rows = [...page.querySelectorAll('.lk-edit-rows')];
+    expect(rows.length, 'the categories and the sources, each a list of ruled lines').toBe(2);
+    expect(rows[1].textContent).toContain('Bton');
+    expect(rows[1].querySelector('.lk-word'), "the relationship the clerk's word").not.toBeNull();
+    expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box, no dot, no tinted chip').toEqual([]);
+    expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
+  });
+});
