@@ -325,45 +325,15 @@
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 246,
+    "line": 230,
     "category": "floatInterpolation",
     "snippet": "{incomeEntry.percentage}"
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 439,
-    "category": "floatInterpolation",
-    "snippet": "{src.percentage}"
-  },
-  {
-    "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 439,
+    "line": 230,
     "category": "percentToken",
-    "snippet": "{src.percentage}"
-  },
-  {
-    "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 441,
-    "category": "floatInterpolation",
-    "snippet": "{src.percentage}"
-  },
-  {
-    "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 441,
-    "category": "percentToken",
-    "snippet": "{src.percentage}"
-  },
-  {
-    "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 664,
-    "category": "percentToken",
-    "snippet": "`Shadow Economy: ${bmc}% of trade unrecorded`"
-  },
-  {
-    "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 672,
-    "category": "percentToken",
-    "snippet": "{bmc}"
+    "snippet": "{incomeEntry.percentage}"
   },
   {
     "path": "src/components/new/tabs/PowerTab.jsx",
@@ -418,18 +388,6 @@
     "line": 355,
     "category": "floatInterpolation",
     "snippet": "{r.power}"
-  },
-  {
-    "path": "src/components/organic/proving/EconomicsLedger.jsx",
-    "line": 213,
-    "category": "floatInterpolation",
-    "snippet": "{incomeEntry.percentage}"
-  },
-  {
-    "path": "src/components/organic/proving/EconomicsLedger.jsx",
-    "line": 213,
-    "category": "percentToken",
-    "snippet": "{incomeEntry.percentage}"
   },
   {
     "path": "src/components/organic/proving/PowerRegister.jsx",

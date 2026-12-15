@@ -30,6 +30,12 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
      foodGenerator, spatialGenerator, stapleOf) and no file of the Economics tab; the tab's view reads exactly its banked
      rows.
   9. `tests/lint/noClampOnDossierText.walker.test.js` 7 of 7 (a row of a nowrap no longer set).
+  10. `tests/lint/presumedThings.walker.test.js` 47 of 47 (rows moved; the MIRROR ROWS arm out, FOR THE CHAIR'S SIGNING).
+  11. `tests/lint/resourceLabelSeam.census.test.js` 17 of 17 (form).
+  12. `tests/lint/proseNumerics.test.js` 27 of 29, the two red THE BASE'S ("exactly matches the committed baseline", whose
+      difference names npcComponents, Devices and LookPeople alone; "a regenerated exact baseline cannot make an executed
+      +1 leak green"); the base's third red ("the reviewed post-sweep total and per-category ceilings can only move down")
+      is green here, the debt having fallen by seven rows.
 - NO FILE UNDER `tests/security` IS CHANGED BY C 3. No file under `src` is changed by C 3.
 
 ## C 3: SIGNED BY THE SEAT (N-96) AND RULED RE-AIMS
@@ -83,6 +89,30 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
   switch lanes and the joiners).
 - `tests/lint/noClampOnDossierText.walker.test.js`: the NOWRAP_REGISTRY row of `EconomicsTab.jsx` (the revenue percentage
   inside the share run) out: the switched tab draws no run and sets no nowrap (the registry's floor of five rows holds).
+
+- `tests/lint/presumedThings.widened.register.json` (its own commit): arm1 rows OLD the old tab's three `famineToCome`
+  rows under `family` (`src/components/new/tabs/EconomicsTab.jsx`, its code gone) and the twin's three under `after-base:
+  look-twin` (`src/components/organic/proving/economicsView.js`), NEW the same three lines and hashes under
+  `src/components/new/tabs/economicsView.js` with the live tab's own reason `family`; strips OLD
+  `[EconomicsTab.jsx, revenuesOffTheLists(s), not-a-draw]` (stale) and `[proving/EconomicsLedger.jsx, orderByName(revenuesOffTheLists(s), (r) => r.text), not-a-draw]`,
+  NEW the second at `EconomicsTab.jsx` (the same receiver, the same reason). The register falls by three rows and one strip.
+- `tests/lint/resourceLabelSeam.census.test.js` (form): THREADED's direct row for `EconomicsTab.jsx` out (the switched tab
+  reaches the seam through the pill's leaf alone; its THREADED_VIA_PILL row stands, and the leaf's THREADED row asserts the
+  seam); the split's source checks OLD `"tradeLabelOwnership(eco,'imports',imp)"`, `"const impLabel=tradePillWord(imp,'imports');"`,
+  not `"tradeLabelOwnership(eco,'imports',impLabel)"`, NEW `"const ownership = tradeLabelOwnership(eco, list, raw);"`,
+  `"tradeItem(eco, 'imports', imp, tradePillWord(imp, 'imports'),"`, not `"tradeItem(eco, 'imports', tradePillWord("`: the
+  ownership still read off the raw value, the seam on the printed word alone.
+- `tests/lint/.prose-numerics-baseline.json`: the debt fell. OUT the old tab's seven rows (`EconomicsTab.jsx` 246, 439 x2,
+  441 x2, 664, 672) and the proving ledger's two (`EconomicsLedger.jsx` 213, floatInterpolation and percentToken, the
+  snippet `{incomeEntry.percentage}`); IN the same two at `EconomicsTab.jsx` 230 (the ledger's line, moved with it).
+  183 rows to 176.
+
+## C 3: FOR THE CHAIR'S SIGNING
+
+- `tests/lint/presumedThings.walker.test.js`, commit of its own: the "MIRROR ROWS" arm (every look-twin row has its live
+  tab's row beside it; at most four; its plants) LEFT, its whole subject the Economics twin, now the live tab; in its
+  place one line holding the look-twin mark's count at none. The form T-34 point 8 (b) signed for the layer walker's twin
+  arm, taken here for the same twin (COMMON point 16 (b), the cheaper honest reading); overruled at the chair's word.
 
 ## C 3: RESUME PLAN (for a successor on another account, alone)
 
