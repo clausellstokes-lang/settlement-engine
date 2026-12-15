@@ -389,6 +389,16 @@ both states); the hub's wrapper carries `data-wash="gallery"` and `data-sheet="w
 WORDS: none changed. "More collections" is drawn in capitals by the grammar's label voice as the old inline style drew
 it.
 
+### UNIT (c), PICTURES AND OLD-NEW.md (17:12 to 17:16 UTC)
+
+Four pictures of the hub's new form (`pictures/hub-listed-1440.png`, `hub-listed-390.png`, `hub-empty-1440.png`,
+`hub-empty-390.png`), taken on the configured dev server (mock backend; an empty hub answered with no rows), the site's
+faces (Nunito, Lora) asserted loaded before each shot, each looked at. Seen and named: on the first capture the empty
+hub drew two hairlines (the notice's and the rule's), CURED in unit (b) before its push; the footer and the phone's bar
+laid over the page are the full-page capture's artifact; the mock answers every hub with the same six listings. None
+goes to the owner. `OLD-NEW.md`: the hub's rows (what changes for a person, part by part; what the old hub did that the
+new one does not: the date and the second count on each card, the list's own cut). No word moved.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -433,5 +443,5 @@ it.
 10. SITE-PAGE GALLERY 10 (seated 2026-12-15 at 4676aabe3bd4) HOLDS THE HUBS' FORM, its units in this order: (a) THE
    BASE: DONE (above). (b) THE HUBS' FORM, as the seating message orders it (the accepted form, old STATE lines 67 to
    85, accepted at 270): DONE (above). (c) at most four pictures of the hub's new form and the hub's rows in
-   OLD-NEW.md: NOT YET. (d) the close (`tests/lint` and `tests/design` whole beside 65 and 8; the first paint; the list
+   OLD-NEW.md: DONE (above). (d) the close (`tests/lint` and `tests/design` whole beside 65 and 8; the first paint; the list
    for the joiner, point 6, read again at the day's tips): NOT YET. A successor starts at the first unit not DONE.

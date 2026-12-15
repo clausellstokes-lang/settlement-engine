@@ -1,7 +1,8 @@
 # The Gallery (`/gallery`): old beside new, FOR THE OWNER'S VETO
 
 The old: the Gallery's list as it stands at the join's tip `997fec6966c6`. The new: this lane's tip. The hubs
-(`/gallery/<terrain or size>`, `/gallery/at-war`, `/gallery/most-alive`) keep their form; only their links' words move (P2).
+(`/gallery/<terrain or size>`, `/gallery/at-war`, `/gallery/most-alive`) take the list's form (SITE-PAGE GALLERY 10,
+below); their words do not move but for their links under "More collections" (P2).
 
 ## Words a visitor reads, old beside new
 
@@ -24,6 +25,27 @@ The old: the Gallery's list as it stands at the join's tip `997fec6966c6`. The n
 - Nothing else: every control, state and notice of the old list stands (the search, the sort, the three views, the
   error with "Try again", the empty and the filtered-nothing notices with their actions, Load more, the vote, Share).
 
+## A hub (SITE-PAGE GALLERY 10, the hubs' form): what changes for a person
+
+| part of a hub | old | new |
+|---|---|---|
+| the ground | the old ground (the painting under the page), in a box of the hub's own width (`PAGE_MAX`) | the Gallery's own outline and working sheet, as the list stands |
+| the way back | a ghost button "Back to gallery" over the title | the same words as a plain underlined link above the title |
+| the head | the title (28 px) and its line (14 px) set by the hub | the site's head: the title, its line in the italic serif under it |
+| the count | "N settlements" under 14 px | the same words at 14 px, as the list's count |
+| a listing | the old card: a gold vote badge over the picture, a date, the count twice, writing of 10 to 12 px | the list's own card, printing of a listing exactly what the list prints |
+| "More collections" | a small capitals label over links in a run | the rubric head over a ruled list of links, one a line |
+| loading, failed, empty, not found | lines of 14 px; the not-found's gold button small | the same words in the site's notice; the gold button at its own size |
+| Load more | centred | centred, the same button |
+
+No word a visitor reads changed on a hub in this unit.
+
+## What the old hub did that the new one does not
+
+- A date on each card and the vote count twice (the list's card prints no date and the count once, as on the list).
+- Nothing else: the link back, the title, the line under it, the count, the cards' vote, Share and opening, the
+  sign-in notice on a vote, Load more, the fourteen links and the not-found's way onward all stand and do what they did.
+
 ## The pictures (the new form only; for the seat's own eye, none goes to the owner)
 
 - `pictures/new-empty-1440.png`: the empty gallery at 1,440: the line, "Dismiss" beside it, "Forge your own".
@@ -32,3 +54,11 @@ The old: the Gallery's list as it stands at the join's tip `997fec6966c6`. The n
 - `pictures/new-applied-390.png`: a phone at 390 with "Thorpe" applied: the Filters fold open, Size open on its
   applied value, the other five closed, "Filters: Thorpe" and "Clear all" above the count. The "flags" button is the
   development build's own, not the product's.
+- `pictures/hub-listed-1440.png`: a hub (`/gallery/tier/town`) with six listings at 1,440: the link back, the head,
+  "6 settlements", the list's cards in two columns, the rule, "More collections" over its ruled links. Seen: the mock
+  backend answers every hub with the same six, so the cards' sizes differ from the hub's; the footer laid over the
+  middle is the full-page capture's artifact.
+- `pictures/hub-listed-390.png`: the same hub at 390: one column, nothing sideways.
+- `pictures/hub-empty-1440.png` and `pictures/hub-empty-390.png`: a hub with no listings (`/gallery/tier/city`): the
+  empty line in the notice, its one hairline standing for the rule over "More collections" (seen doubled in the first
+  capture and cured before the push).
