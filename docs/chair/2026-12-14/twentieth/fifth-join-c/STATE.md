@@ -114,6 +114,50 @@ them outside the repository; 8 files; gzip 9, Brotli 11), each tree by a fresh `
 The rise is the two lanes' own (the bookmarks', the ground's and the draft actions' first paint, each listed in its own
 STATE for the one signing); LISTED, NOT TAKEN.
 
+### BATCH THREE: MADE, NOT PUSHED (STOPPED AT THE LINE). The chair's order of 09:12 UTC, "wait for nothing": both lanes read by name after batch two's push, each past the sha batch two merged, a plain descendant with a change under `src`; made 10:59 to 11:04 UTC upon `a8f05cf88a76`
+
+NOT ON THE REMOTE. Its merge commits stand only in this seat's checkout (a local ref, never pushed); a successor REMAKES
+THEM from the pushed tip by the table and the settlements below, in minutes. THE SECURITY FOLDER AT ITS TIP `985885c80d7e`
+(begun 11:05 UTC) showed, by 11:34 UTC, the join's own two AND ONE MORE CASE, `sessionNoticesReadThePage` (1 case), the
+case of the same shape FIFTH JOIN 11 and 12 met under the folder's whole load; its second and third reads of the start
+file's (c) could not end before the line: THE RUN WAS STOPPED UNFINISHED AT THE CHAIR'S STOP (11:34 UTC) AND THE BATCH IS
+NOT PUSHED. Its particulars beyond the label: none in this file.
+
+Neither lane changes a file under `tests/security` or `supabase`. Order as batch two's (N-96 (b)).
+
+| n | lane | sha merged | merge commit | collisions, each settled |
+|---|---|---|---|---|
+| 5 | the draft's actions, `lane/draft-actions-2026-12-15` (DRAFT ACTIONS 4 unit 3: the saved page's head strip leaves in read mode, its two states in the bar; its close) | `a3673553d4cdf7a0ccd0eb989510d205d0d09b85` | `83260f139226` | NONE: git's own merge (the tree equal to `git merge-tree`'s, `1fd139ef9348`) |
+| 6 | the ground, `lane/dossier-ground-2026-12-14` (DOSSIER GROUND 6 unit A: the dark bar no longer sticks or floats, the owner's word of T-51; and DOSSIER GROUND 5's late STATE) | `f1cbf44d8a931d481c356cdd1defe74afc8b585f` | `985885c80d7e` | FOUR, below. Of the merge's 8 files the rest are the ground's blobs, but `e2e/dossier-bookmarks-box.spec.js`, git's own merge of both lanes' lines |
+
+THE SETTLEMENTS, OLD BESIDE NEW (the start file's (d) and (e)):
+- `src/components/generate/WizardOutputToolbar.jsx` (the made draft's dark bar; the draft actions' form). The draft
+  actions made no change to it after batch two; the ground's unit A was written upon the ground's older form of the bar.
+  OLD (batch two): `position: 'sticky', top: calc(HEADER_H - HEADER_SEAM_PX px), zIndex: 40`, the phone's hide on scroll
+  (a flag, a scroll effect, the transform, visibility and transition) and its focus reveal. NEW: the ground's unit A made
+  again upon the draft actions' form: `position: 'relative', zIndex: 40` with the ground's comment; no hide, no reveal.
+  Left with them, as nothing else reads them: the seam constant `HEADER_SEAM_PX` and its comment, the `HEADER_H` import,
+  the React hooks import, and the `isMobile` prop (the caller's prop is harmless; its read would have been a new lint
+  warning). The ground's doc lines, merged by git, stand.
+- `tests/ui/wizardOutputToolbar.test.jsx` (two hunks) and `tests/components/arrowHeader.test.jsx` (one hunk): THE GROUND'S
+  RE-AIMS to the bar in flow, taken hunk by hunk; the draft actions' own lines (its `ForgeAgain` and `NewDraft` import
+  and cases) kept.
+- `tests/components/publicChromeFloor.census.test.js`, the bar's row, A CENSUS'S FIGURE: the label the ground's ("at the
+  dossier's head" for "pinned above the dossier"); the figure THE MERGED TREE'S OWN MEASURE, `chrome: 0` (the ground's
+  side said 1 for its older form of the bar; the draft actions' form holds no floored line). Green after.
+
+READ ON THE MERGED TREE (10 files by name, 11:03 UTC): the bar's, the arrow header's, the census, the saved strip's, the
+draft's actions and row, the bookmarks (both), the floating panel, the rail: 116 of 120, then the census green after its
+measure. THE OTHER RED, A MEETING'S RED OF FORM, NOT SECURITY, ON THE REMOTE SINCE BATCH ONE (no `tests/ui` file was in
+batch one's runs): `tests/ui/frameFloatingPanel.test.jsx`, 3 cases ("THE MAKER'S PLAYER VIEW", "A SHARED PAGE", "A
+SIGNED-OUT VISITOR'S DRAFT": a tab that prints no list and a page that hands no action draw no panel; the column alone in
+the sheet): the sheet also holds `lk-dr-pin` and `lk-sl-jump`. GREEN at each lane's own tip (`1f09049d98e5`,
+`f1cbf44d8a93`, `a3673553d4cd`); absent at the base; RED at merge 1 `ea4ed5e0e24b` and at batch two's tip: BROUGHT BY
+MERGE 1, the bookmarks' frame meeting the join's index of tabs (LOOK CHROME). Listed for the frame's builder or the join's
+cures; named to the chair; not cured. A BROWSER CASE THAT WILL RED, named for the bar's builder, not run here:
+`e2e/draft-bar-pin.spec.js` (the draft actions' own) finds the bar by its sticky position at z 40, which the owner's word
+of T-51 took away (the ground's `e2e/dossier-bar-scrolls.spec.js` reads the bar in flow).
+
 ## FOR THE OWNER'S SIGNING (none taken; the join's lists stand whole)
 
 | File | Old (the base) | New (this tip) | Brought by |
@@ -131,21 +175,44 @@ STATE for the one signing); LISTED, NOT TAKEN.
 - Batch two's order (N-96 (b), the order of work): the draft actions' newer tip first (it meets this branch with no
   conflict), then the ground's, so that the one collision is met once, in merge 4. Either order meets the same file.
 
-## RESUME PLAN (kept current; a successor on another account starts here alone)
+## RESUME PLAN (FIFTH JOIN C 1 STOPPED AT THE LINE, 11:34 UTC on 2026-12-15, by the chair's message; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Read COMMON-TWENTIETH.md and `prompts/START-JOIN-LOOK-FIRST.txt` on the chair's record (`lane/chair-2026-11-08`)
-   whole, then T-49 points 12 and 13 of `CHAIR-HANDOFF-TWENTIETH.md` and every newer entry naming FIFTH JOIN C or this
-   lane. A full clone (`git fetch --unshallow origin`), `npm ci`.
-2. Fetch `lane/fifth-join-c-2026-12-15` by name; its pushed tip is this STATE's commit. BATCH ONE IS PUSHED (merges 1
-   and 2 above). The batch tip's figures above are the successor's base (COMMON point 16 (d)): the security folder the
-   join's own two alone; the 76 red titles of `tests/lint` and `tests/design` equal to the base's; the first paint as
-   tabled. A red file of a later batch is classed by running it at this tip in a scratch worktree outside the repository.
-3. BATCH TWO IS PUSHED (merges 3 and 4 above, the ground at its close `955cb83e0642`, the draft actions at
-   `b1ac4bc75ecd`). NEXT, as the chair names each push of the two lanes by message (the bar's rework on the ground's
-   lane under its successor; the box and the ribbon held at one spot on the draft actions' lane): read both lanes BY
-   NAME, take whatever newer tip stands on each (a plain descendant with a change under `src`) in ONE batch (the chair's
-   amendment of 09:12 UTC: a batch may hold every merge left), one security run at its tip, push, say the tip. A
-   collision in `WizardOutputToolbar.jsx` again: the draft actions' form, the ground's fade lines kept upon it.
-4. THE OWNER'S WORD: the bookmarks' box and the ribbon float under the header at every depth of scroll and fade at the
-   page's foot, built and measured true on the chair's preview. A settlement that would change it is a STOP.
-5. At the chair's stop: push what passes the gates, say the tip in one line; a merge half made is abandoned.
+   whole, then T-49 points 12 and 13, T-50 and T-51 of `CHAIR-HANDOFF-TWENTIETH.md` (T-51 the newest at this stop), and
+   every newer entry naming FIFTH JOIN C or this lane. A full clone (`git fetch --unshallow origin`), `npm ci`.
+2. PUSHED, on `lane/fifth-join-c-2026-12-15` (tip: this STATE's commit, upon `a8f05cf88a76`): the base `997fec6966c6`;
+   BATCH ONE, merge 1 the ground `lane/dossier-ground-2026-12-14` at `1f09049d98e5ec855934db4eeebee7218cd6f7de` (merge
+   commit `ea4ed5e0e24b`) and merge 2 the draft actions `lane/draft-actions-2026-12-15` at
+   `95470754361c18e2f705ec1cf2387ac4c27536ab` (`03dd532c67a7`), pushed at `318f9a060b2a`; BATCH TWO, merge 3 the draft
+   actions at `b1ac4bc75ecd49ea2b106a2cfa7dd9a473813e25` (`ed5bc6eea624`) and merge 4 the ground at
+   `955cb83e064270c2bbebf769178205150ad4f20a` (`83a680d0584d`, one collision settled, above), pushed at `0808aa11e4f1`.
+   Each batch's tip read: the security folder the join's own two alone; lint and design the base's 76 red titles.
+3. MADE AND NOT PUSHED: BATCH THREE (above). TO REMAKE IT from the pushed tip: `git merge --no-ff
+   a3673553d4cdf7a0ccd0eb989510d205d0d09b85` (merge 5, git's own, no conflict); then `git merge --no-ff
+   f1cbf44d8a931d481c356cdd1defe74afc8b585f` (merge 6) and settle its four conflicts as the settlements above say:
+   `WizardOutputToolbar.jsx` the draft actions' side with the ground's unit A upon it (in its three hunks: the theme
+   import `{ INK, INK_DEEP, MUTED, PARCH, sans, serif_, SP }` and no React import; no hook lines; the ground's `position:
+   'relative', zIndex: 40` lines; then delete the `HEADER_SEAM_PX` constant with its three comment lines and the `isMobile,`
+   line of the props, and the blank line left after `}) {`); the three test files the ground's side in each conflicted
+   hunk only; then the census row's `chrome: 1` set to `chrome: 0` (the merged tree's measure). Then the outline check,
+   the ten files of "READ ON THE MERGED TREE" above, and THE SECURITY FOLDER WHOLE BY NAME AT ITS TIP. If
+   `sessionNoticesReadThePage` reds again: the start file's (c), its file alone three times and the folder whole with one
+   worker; green in both, push and name the case to the chair by its label; red in either, N-141 point 1 (b).
+4. NAMED TO THIS SEAT AND NOT MERGED: none beyond batch three's two shas. Each further push of the two lanes is named by
+   the chair as it lands (the bar's rework on the ground's lane; the box and the ribbon held at one spot on the draft
+   actions' lane): read both lanes by name and take the newer tips in ONE batch (point 5 (a)).
+5. THE CHAIR'S WORDS THAT REACHED THIS SEAT BY MESSAGE ALONE (as far as the record through T-51 does not carry them):
+   (a) 09:12 UTC: a batch may hold every merge a joiner has left (T-51 (b) carries it); push batch one the moment its run
+   reads and say its tip (FIFTH JOIN 13 takes this branch at that tip); then wait for nothing: read both lanes by name,
+   and where either has moved past the sha merged as a plain descendant with a change under `src`, take both lanes'
+   newer tips in ONE batch, one security run at its tip, push, say the tip; where neither has, say so in one line and end
+   the turn. (b) 09:23 UTC: `lane/draft-actions-2026-12-15` at `b1ac4bc75ecd` named (ten files, none under the security
+   folder, `supabase`, the composers, generation or economy); two more pushes to come, each named; take in ONE batch
+   whatever stands on the two lanes at that moment, read by name. (c) 09:28 UTC: `lane/dossier-ground-2026-12-14` at
+   `269aae9f2323` (the dark bars' first fade) named; its collision with the draft actions in two files under `src` and
+   the chair's preview settling (T-51 (l) carries it), to be checked, not taken on trust. (d) About 11:34 UTC: THE LINE,
+   STOP: a merge half made abandoned; a batch whose security run is not read not pushed; push what passed; STATE with its
+   RESUME PLAN; one line to the chair.
+6. FOR A BUILDER, NOT CURED HERE: `tests/ui/frameFloatingPanel.test.jsx` 3 cases (a meeting's red of form brought by
+   merge 1, on the remote since batch one); `e2e/draft-bar-pin.spec.js` (the bar's pin the owner's word took away); the
+   lanes' own moved figures in the signing list above.
