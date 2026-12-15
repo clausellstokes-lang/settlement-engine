@@ -10,3 +10,14 @@ rounded.
 WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Read from the old and the new markup: the one style value
 `border-radius` moves from 4px to 0px on the shared button outside the map's subtree and the launch skin; no
 attribute, word, handler or other style moves.
+
+## Unit 2: the Library's sample card
+
+What changes for a person: on the Library's three sample cards the word "Sample" is printed in small spaced capitals
+beside the town's name instead of inside a pale gold pill, and the gold stripe down the card's left side is gone; the
+card keeps its thin outline. The picture, the name, the line about the town, its tags and the "Visit" button are as
+before.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Read from the old and the new markup: the mark's span loses its
+fill, border, padding and rounded corner and its ink goes from gold to the secondary ink; the card loses its left
+border of 3px gold; no word, control or handler moves.

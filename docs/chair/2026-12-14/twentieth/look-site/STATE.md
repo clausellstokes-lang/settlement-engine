@@ -9,8 +9,8 @@ rule is T-32 point 3. Written 02:28 UTC on 2026-12-15.
 
 | unit | what | state |
 |---|---|---|
-| 1 | the shared button's corners squared (`src/components/primitives/Button.jsx`) | BUILT, this commit |
-| 2 | the Library: a sample's mark as a word, the stripe gone | not begun |
+| 1 | the shared button's corners squared (`src/components/primitives/Button.jsx`) | PUSHED `a2ec65e181b1` |
+| 2 | the Library: a sample's mark as a word, the stripe gone (`src/components/settlements/SampleCard.jsx`) | BUILT, this commit |
 | 3 | the Gallery: the control of segments, the filter's chips, the strip | not begun |
 | 4 | Home: the pills as words, the demonstrations square and without shadow | not begun |
 | 5 | the walk of the pages the chair could not open signed out: a table by message first | not begun |
@@ -32,20 +32,38 @@ rule is T-32 point 3. Written 02:28 UTC on 2026-12-15.
 - Named runs after: the 22 files that name the button or a corner, the three files above and four design files: the
   only reds are the base's own (FOR THE JOINER).
 
+## UNIT 2, THE LIBRARY'S SAMPLE CARD
+
+- The "Sample" mark keeps its word and is set as the kit's capitals label (the form of `.lk-entry__label`: sans, 700,
+  0.06em spaced capitals, the secondary ink `SECOND`), inline, with no fill, border, padding or rounded corner. No
+  sheet is added and the kit's sheet is not pulled into the Library's chunk.
+- The card's 3px gold stripe at its left is gone; its 1px hairline all round stays.
+- SEEN, NOT CURED (not a unit of the start file; the release bar): each sample card's tags are small boxes with a pale
+  fill (`swatch['#FAF6EE']`) and a hairline, square. Named here for the chair.
+- Tests: `tests/components/lookSiteLibrarySample.test.jsx` (new, one case a sample, 3): red on the base (the fill),
+  green after; a plant putting the stripe back reddens all three; restored, sha256 equal. Named runs after: the nine
+  files that name the card or its dashboard and the kill list: the only red is the base's boxShadow count.
+
 ## SIGNED BY THE SEAT (N-96) AND BY THE CHAIR
 
 | file | old | new | cause |
 |---|---|---|---|
 | `tests/components/helpPopoverName.test.jsx` | compares `BASE[topic]` | compares `BASE_NOW(topic)`, the base with the shared button's corner read as `0px`; header paragraph and one positive case added | signed by the twentieth chair, 02:27 UTC 2026-12-15 |
 | `tests/components/primitives/editorHalo.test.jsx` | header "ONE TOKEN IS NORMALIZED, AND ONLY ONE"; A2a, A2b compare `CAPTURE.sheet*.*` | header "TWO TOKENS ARE NORMALIZED, AND ONLY TWO, EACH NAMED"; A2a, A2b compare `squareButtonCorner(CAPTURE.sheet*.*)`; positive arm A2c added | signed by the twentieth chair, 02:27 UTC 2026-12-15 |
+| `tests/design/deepCraftKillList.test.js` | `rgbaLiterals: 156` | `rgbaLiterals: 154` | unit 2 takes out the sample pill's two rgba literals (its wash and its border); a ceiling that falls |
+| `src/components/settlements/SampleCard.jsx` | the mark's colour gold ink `#7A5A1A`, weight 800 | `SECOND`, weight 700 | (choice) the kit's capitals label is drawn in the secondary ink at 700 |
 | `src/components/primitives/Button.jsx` | the map and the launch skin kept rounded | (choice between two readings) the map's look read as the icons-on subtree; the launch skin read as keeping its rounded edge | the cheaper reading that moves neither |
 
 ## FOR THE JOINER
 
 - Files outside docs: `src/components/primitives/Button.jsx`; `tests/components/lookSiteButtonCorner.test.jsx` (new);
-  `tests/components/helpPopoverName.test.jsx`; `tests/components/primitives/editorHalo.test.jsx`.
+  `tests/components/helpPopoverName.test.jsx`; `tests/components/primitives/editorHalo.test.jsx` (unit 1);
+  `src/components/settlements/SampleCard.jsx`; `tests/components/lookSiteLibrarySample.test.jsx` (new);
+  `tests/design/deepCraftKillList.test.js` (unit 2: the rgba ceiling 156 to 154; after unit 1 and 2 the borderRadius
+  count is at its ceiling of 77, so that base red is gone; the boxShadow red, 60 over 59, stays the base's).
 - RED ON THE BASE, THE SAME BEFORE AND AFTER THIS LANE, NOT CURED HERE (the chair's ruling): 
-  `tests/design/deepCraftKillList.test.js` (borderRadius 78 over 77, boxShadow 60 over 59);
+  `tests/design/deepCraftKillList.test.js` (borderRadius 78 over 77 on the base, now cured by unit 2's own count;
+  boxShadow 60 over 59, still red);
   `tests/components/phoneChromeFloor.census.test.js` (2 cases); `tests/ui/peopleRollProves.test.jsx` (1 case, the
   live card's store fields); `tests/components/createFormFrame.test.jsx` (1 case, a 20 s timeout under a 22-file run).
 
@@ -60,16 +78,17 @@ Nothing yet: no size, pin or first-paint figure moved in unit 1 (one style value
 
 ## NOT BUILT, BY NAME
 
-Units 2 to 5.
+Units 3 to 5. Proof pictures of units 1 and 2 (owed by T-32 point 3 (c), taken after the push).
 
 ## RESUME PLAN
 
 1. Fetch `lane/look-site-2026-12-14` and the chair's record; read COMMON-TWENTIETH, LOOK-ALL-COMMON, the start file,
    T-21 to T-25, T-31 point 6, T-32 points 3 and 4, and every entry that names LOOK SITE.
 2. `npm ci`. The base's figures are those above (COMMON point 16 (d)).
-3. Unit 2, the Library: find the sample's card (the pill "SAMPLE" and the stripe) under `src/components/library/`;
-   the mark becomes a word in the kit's small capitals, the stripe goes, the hairline stays. Red first in a test file
-   of this lane's own; run by name the tests that name the card. Then units 3, 4, 5 in order.
+3. Unit 3, the Gallery: `src/components/primitives/Segmented.jsx` (the control of segments, one change every page
+   takes, the map's look kept as unit 1 keeps it), the filter's chips in the form of Create's own controls (square,
+   hairline, the chosen one marked by ink and rule), the strip without radius and shadow. Red first in a test file of
+   this lane's own; run by name the tests that name each part. Then units 4, 5 in order.
 4. Pictures: at most four a unit, of the new form only, in the site's own faces (wait for the faces and assert them by
    the names `src/index.css` gives them); `OLD-NEW.md` in words.
 5. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair

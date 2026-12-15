@@ -302,7 +302,9 @@ const CEILINGS = Object.freeze({
   boxShadow: 59,        // print has no z-axis — depth is ink, never elevation
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
-  rgbaLiterals: 156,    // off-palette translucent washes; ink tones come from the ramp
+  rgbaLiterals: 154,    // off-palette translucent washes; ink tones come from the ramp
+                        // (156->154, LOOK SITE 1 unit 2, 2026-12-15: the Library sample card's "Sample" pill
+                        // left its gold wash and gold border for the kit's capitals label; win locked)
                         // (157->156, SITE-PAGE CREATE H (b), 2026-12-09: Fine-tune's random-pool resource chip
                         // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
