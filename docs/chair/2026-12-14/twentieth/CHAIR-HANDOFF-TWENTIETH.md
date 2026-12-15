@@ -5194,3 +5194,85 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
       THEM, told to him as not yet checked; measured before group D closes.
     - (e) THE HEADER'S WORD: the trial of point 8 shown to him old beside new, with its one fault named (the new word
       a shade lighter and thinner than its neighbour); thickened before it is built, if he takes it.
+- **T-50 THE TEN PLACES FILLED; THREE CLOSES RULED; THE OLDER SITE LANES MEASURED; ONE START FILE FOR ANY SUCCESSOR
+  (written 08:55 UTC on 2026-12-15).**
+  - 1. THE OWNER'S WORD after T-49 was pushed (about 08:34 UTC), verbatim: "remember, the bookmark is floating and
+    scrolls down the side of the dossier as teh user scrolls the dossier as well (same with the ribbon)". ANSWERED: it
+    is built so, and he was shown two pictures of the new page in mid scroll.
+    - (a) MEASURED on the chair's preview of the joined frame, a made draft at 1,440 wide: the box's top stands at 336
+      at the page's head and at 103 at a scroll of 1,400; the ribbon, with the box hidden, stands at the same two
+      figures, and at 103 at the page's very foot, where it has faded out; the sheet's edges stand at 224 and 1,216
+      with the box open and with it hidden; the ribbon lies from 140 to 248, so 24 of it upon the paper.
+    - (b) IT BINDS EVERY SEAT OF THE FRAME: the box and its ribbon travel with the scroll beside the sheet, never over
+      it, and nothing built changes that.
+  - 2. SEATED upon the record at `53523cc8438c3bcf369261a88e228600e7b16d0b`, each at the tip T-49 names: FIFTH JOIN 13
+    (08:39 UTC), FIFTH JOIN B 2, FIFTH JOIN C 1 and FIFTH JOIN D 1 (08:40), DOSSIER GROUND 5 and LOOK WORLD B 3
+    (08:41), DRAFT ACTIONS 4 and LOOK SITE 5 (08:47). WITH SITE-PAGE GALLERY 8 AND SITE-PAGE COMPENDIUM 11 TEN RAN
+    from 08:47 UTC: four joiners and six builders, every one on the look. Each of the eight said its base by message:
+    the tip read by name and equal, the start file's sha256 matched. FIFTH JOIN C 1 made its batch one by git's own
+    merges with no conflict.
+  - 3. CLOSES, AND WHAT IS RULED ON EACH.
+    - (a) SITE-PAGE PRICING 9 closed at its line at `271e702582177067f5a49847e9417da919f9d723`: its units 1 to 3
+      pushed (its merge of the join met six files); its table of words sent, NOTHING OF IT BUILT. ITS THREE ROWS FOR
+      THE CHAIR ARE HELD (T-47 point 2 (i), a promise about money) and go to the strict pass's unit B, where the chair
+      rules each line: the line on billing and cancelling stands as it is printed; no mail link for a billing question
+      is added (the mail's sender is a closed matter of the owner's); the words on speed are unit B's. FOR THE OWNER'S
+      CHECKLIST, shown to him and not asked: the printed line promises that access lasts to the end of the period paid
+      for after a cancel, and that is true only as the payment account's own page for customers is set, which is in
+      his hands and in no file.
+    - (b) LOOK PANELS 3 closed at its line at `df5c4f810fe541c1b2b034c682eac35625644bf3`, named to FIFTH JOIN B 2 by
+      message as its batch three's second lane. BUILT: the first paint's cure tried (to the one signing), the
+      quotation's part, the shared card's lettering with its guard. ITS RUNS: lint and design 71 red of 3,904, its
+      predecessor's count; no line of the security folder changed. NOT BUILT, for a successor: the icon button's
+      table, the regeneration card, badge, pill, disclosure, empty state, bottom sheet, stat, the share's panel, the
+      pictures.
+    - (c) SITE-PAGE COMPENDIUM 11 closed at its line at `2c5ca30d03d31f7caab1483459861bb1fe742634`. BUILT: the join
+      taken in (the merge at `f9f4f967f`, its gates and cures at `1a72dfb648faa1bebd463a5f76dbdbe6e652e59f`; six files
+      met, the lane's form and the join's words; no security case green on the join and red there); Economy's section
+      in the new form (its five ladders and its exports as classes; no word changed; census 476 equal to 476; red
+      first, then green, a plant red). ONE SPOKEN LABEL ADDED, "Economy by class", FOR THE OWNER'S VETO. ITS SIGNED
+      FIGURES, both falls and banked: raw colours 1121 to 1093; the phone census's row for the page 193 to 192. NOT
+      BUILT, by name: powers, magic and religion, stress, calamity, neighbours, operations, living world, the A to Z;
+      its units 5 to 7; the strict pass's unit E.
+    - (d) RULED FOR THAT LANE (given to the closed seat by message, repeated here for its successor): (i) THE PLAIN
+      PASS IS WITHDRAWN: no table of words; the strict pass's unit E comes after the page's look stands joined. (ii)
+      THE SECTIONS LEFT ARE THE LANE'S, AND SO ARE THE THREE FILES THAT DRAW THEM, `CatalogHubs.jsx`,
+      `RegistryHubs.jsx` and `compendium/primitives.jsx`: the form is the lane's, no word moves, no entry's text is
+      touched; MEASURE FIRST who else imports each; where a file also draws another page, that page takes the new form
+      with it, its own tests are run, and the page and what changed on it are named in the close; a change there that
+      would move a word or touch what a page withholds is a stop. (iii) ITS CHOICE STANDS: the grammar test's inline
+      arm lets off the door's mark in the place of the launch pill it replaced, one for one; more than that one mark
+      is a stop; to the one signing. (iv) FIRST PAINT at its merge (raw 272, gzip 43 and Brotli 139 over) is listed to
+      the one signing; it holds no merge; no ceiling is raised.
+    - (e) SITE-PAGE LANDING 9's three rows, by its close's message, go to the strict pass's unit A: the signed-in
+      face's line on what is forged without an account; the member's two buttons of one wording; the mark "Under
+      development" at 12.
+  - 4. THE OLDER SITE LANES, MEASURED by the repository's own comparison against the join's tip
+    `997fec6966c65266c34c8b2279fd423162f2f9c0` (it closes T-49 point 13 (d)).
+    - (a) WHOLE WITHIN THE JOIN, nothing of their own left: `lane/site-page-about-2026-12-08`,
+      `lane/site-page-founders-2026-12-08`, `lane/site-page-signin-2026-12-08`, `lane/site-page-create-2026-12-08`,
+      `lane/site-page-create-advanced-2026-12-08`, `lane/switch-frame-2026-12-14`, `lane/switch-tabs-b-2026-12-14`.
+    - (b) NOT IN THE JOIN, EACH SMALL AND UNFINISHED, IN NO GROUP: `lane/site-ground-2026-12-08` at
+      `6f8c55ce58ffacd76a1b4137afc01a96b61ab80f` (46 commits of its own; six code files: the wash's stylesheet, the
+      app's shell, the page grounds, one browser spec, two tests; the wash itself already stands in the join; its
+      STATE holds a stop row); `lane/type-floor-2026-12-08` at `a955a87ccf1cb7ab626c99e9ad1350df767cc9ea` (12 commits;
+      seven code files: the smallest letter size built as a sample on the Compendium's entry and hub, the button, the
+      pill, the page's head; ITS STATE: nothing more until the owner has signed the sizes; it meets the Compendium's
+      lane in one file); `lane/site-page-guide-2026-12-08` at `6992d475b0dca5854d75ea2b499f5a8d6ea55291` (8 commits;
+      three code files and one browser spec: the Guide's hover and its standing guard, stopped part run).
+    - (c) RULED: none of the three is named to a joiner now. After group D's branch stands in the join the chair rules
+      each: merged as it is, or its few lines built again upon the join. `lane/first-paint-2026-12-14` holds its STATE
+      alone.
+    - (d) THE CHAIR CORRECTS ITSELF BY NAME: it told the owner at about 08:30 UTC that two older branches stood "built
+      and unjoined". Measured, they are three, and each is a small unfinished piece, not a built page.
+  - 5. ONE START FILE FOR ANY SUCCESSOR, `prompts/START-SUCCESSOR.txt`, in this entry's commit: a successor reads its
+    predecessor's start file as its own, T-49 points 12 and 13, its lane's STATE, and starts at the RESUME PLAN's
+    first unbuilt step; the seating message's point 5 names the seat it succeeds and repeats what the chair ruled by
+    message. So a place that frees is filled in minutes, with no new start file.
+  - 6. THE PLACES AS THEY FREE, in this order: a joiner's successor, always first; SITE-PAGE COMPENDIUM 12 (point 3
+    (c) and (d)); LOOK PANELS B 3; a successor for LOOK PANELS 3's list; a successor for any builder of the look that
+    closes with a surface unbuilt. No seat of names, of rumors, of cultures or of the veil before the look stands
+    joined (T-49 point 12 (h)).
+  - 7. THE LINE THE OWNER NAMED IS NEAR, sooner than the chair forecast: the chair told him so by name. AT THE LINE
+    EVERY SEAT IS STOPPED, each pushes what passes its gates and says its tip, and the next entry is the stop's: every
+    lane's tip read by name, what stands joined and where, and the order of work for a chair on another account.

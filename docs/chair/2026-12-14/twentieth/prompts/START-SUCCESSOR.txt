@@ -1,0 +1,34 @@
+A SUCCESSOR'S START FILE, FOR ANY LANE OF THE TWENTIETH CHAIR (a seat that takes up a closed seat's lane at its tip;
+BY POINTER; written 08:55 UTC on 2026-12-15)
+
+You are a seat of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. Your seating message names your seat, your lane, its tip, and in its point 5 THE SEAT YOU SUCCEED AND
+THAT SEAT'S START FILE. Your predecessor is closed and you are the lane's one writer now.
+
+1. WHAT YOU READ, IN THIS ORDER. (a) `COMMON-TWENTIETH.md`, whole: it binds you. (b) YOUR PREDECESSOR'S START FILE,
+   named in your seating message's point 5, whole, and every start file it points to: IT IS YOUR START FILE TOO,
+   except where your seating message or a newer entry of the chair's file says otherwise. (c) T-49 of the chair's
+   file, its points 12 and 13 first, and every entry newer than T-49. (d) Your lane's STATE and the RESUME PLAN at its
+   foot.
+
+2. WHERE YOU START. At the RESUME PLAN's first unbuilt step. Your predecessor's base figures are taken by name from
+   its STATE (COMMON point 16 (d)); you run only what your units touch before you change it, and you measure before
+   you build.
+
+3. THE RULINGS THE CHAIR GAVE YOUR PREDECESSOR BY MESSAGE are repeated in your seating message's point 5 or stand in
+   the chair's file. A ruling you can find in neither place is not a ruling: ask, and end your turn.
+
+4. THE OWNER'S ORDER (T-49 point 12 (b)): FIRST the new look built and merged whole; THEN the strict pass; THEN
+   everything else. A SEAT OF THE LOOK MOVES NO WORD. No seat builds a table of words before its page's look stands
+   joined. A joiner's successor merges by `START-JOIN-LOOK-FIRST.txt` as its predecessor did, from the first merge its
+   predecessor's STATE lists as not made.
+
+5. THE KEPT STOPS of COMMON point 16 are yours as they were your predecessor's. A seat marked SECURITY CLASS in its
+   seating message works BY GUARANTEE: its rows are on the record by a label and a word, and nothing of where.
+
+6. PUSH AFTER EACH UNIT. Keep the RESUME PLAN current at every push, written so that a successor ON ANOTHER ACCOUNT,
+   which holds none of this account's sessions or messages, starts from it alone.
+
+7. YOUR CLOSE is one line, `<YOUR SEAT> CLOSED <full sha>`, with a table of what is built and what is not, each by
+   name, and every choice you took for the chair to strike.
