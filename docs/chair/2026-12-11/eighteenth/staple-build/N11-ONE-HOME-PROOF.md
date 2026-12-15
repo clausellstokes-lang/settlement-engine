@@ -1,0 +1,909 @@
+# THE ONE HOME OF THE FOOD SHARE, CURED (N-11 point 7 (b) and (c)): THE PROOF
+
+STAPLE BUILD 4. Old: this lane's tip `6befb08410` (a base worktree outside the repository). New: the cure. Tools:
+`tools/n11-share-moves.mjs` (dump and compare, every figure and line the cure can move) and the predecessor's
+`tools/n10-food-shares.mjs`. The places: the 720 (`censusPlan('r2')`) and the golden corpus (525), 1245 in all.
+
+## THE RULING'S TEST
+
+- The predecessor's tool over the 1245 on the cure: **places read: 1245; the three shares disagree in: 0** (87 before).
+- THE POUNDS ADD UP: of the 1245, 919 grow less than they need; in all 919 the writer's published need equals its
+  production, imports, magic and uncovered pounds, and its raw deficit is the need less the production.
+- THE BAND: moved in NONE (`foodRecord.band` and the label, over the 1245). No stop.
+- THE PROSPERITY: moved in none.
+- THE STORED GAP moved in 46, every one 0 to 1: the floor, where a whole pound is uncovered (below by name). No stored
+  gap moved by rounding: the uncovered pounds are the writer's true gap rounded, as before.
+- THE SUMMARY'S FORM moved in 5: 4 places from the support form to the self-sufficient form (their few pounds of
+  provision were rounding: the remainder goes into the largest source, their field, which then grows the need) and
+  `r2s-indebted-thorp-0` from the support form to the strain form (its record is 1 lb, 4%, short; the page printed 0).
+- FOUND BESIDE IT, named, not cured: the support form prints "cover 0% of daily food need" in 2 places before and
+  after (`r2r-town-21`, 4 lb of 2362; `r2s-wartime-village-2`, 2 lb of 740): the support form still divides its own
+  raw deficit, a different fact from the uncovered share, and its share rounds to nothing.
+
+## WHAT MOVED, BY FIELD (places)
+
+| field | places moved |
+|---|---|
+| view.uncovered | 189 |
+| writer.rawDeficit | 149 |
+| view.rawDeficit | 149 |
+| writer.production | 146 |
+| view.production | 146 |
+| writer.importPct | 80 |
+| record.normalImportPct | 80 |
+| record.grownPct | 69 |
+| summary | 65 |
+| writer.import | 57 |
+| view.import | 57 |
+| writer.deficitPct | 46 |
+| record.gapPct | 46 |
+| view.share | 41 |
+| view.hooks | 14 |
+| view.issues | 14 |
+| summary.form | 5 |
+| writer.magic | 2 |
+| view.magic | 2 |
+
+
+## OLD BESIDE NEW, BY NAME
+
+### THE STORED GAP (record.gapPct and the writer`s deficitPct, one figure): 46
+
+- r2r-village-5: 0 -> 1 (1 lb of 234)
+- r2r-village-17: 0 -> 1 (1 lb of 312)
+- r2r-village-45: 0 -> 1 (1 lb of 540)
+- r2r-village-51: 0 -> 1 (2 lb of 718)
+- r2r-town-1: 0 -> 1 (4 lb of 3180)
+- r2r-town-3: 0 -> 1 (9 lb of 2336)
+- r2r-town-18: 0 -> 1 (7 lb of 2190)
+- r2r-town-36: 0 -> 1 (1 lb of 1012)
+- r2r-town-52: 0 -> 1 (18 lb of 4562)
+- r2r-town-56: 0 -> 1 (12 lb of 2598)
+- r2r-city-5: 0 -> 1 (52 lb of 28266)
+- r2r-city-12: 0 -> 1 (70 lb of 25004)
+- r2r-city-38: 0 -> 1 (5 lb of 5706)
+- r2r-city-46: 0 -> 1 (8 lb of 5156)
+- r2r-city-51: 0 -> 1 (9 lb of 4828)
+- r2r-metropolis-5: 0 -> 1 (134 lb of 59558)
+- r2r-metropolis-12: 0 -> 1 (247 lb of 285520)
+- r2r-metropolis-18: 0 -> 1 (279 lb of 63842)
+- r2r-metropolis-44: 0 -> 1 (40 lb of 65944)
+- r2r-metropolis-49: 0 -> 1 (387 lb of 83176)
+- r2r-metropolis-52: 0 -> 1 (498 lb of 156086)
+- r2r-metropolis-54: 0 -> 1 (532 lb of 110530)
+- r2r-metropolis-55: 0 -> 1 (311 lb of 83726)
+- r2s-occupied-town-2: 0 -> 1 (2 lb of 744)
+- r2s-politically_fractured-town-1: 0 -> 1 (5 lb of 2046)
+- r2s-indebted-town-3: 0 -> 1 (1 lb of 3092)
+- r2s-infiltrated-village-1: 0 -> 1 (1 lb of 234)
+- r2s-succession_void-city-3: 0 -> 1 (36 lb of 19074)
+- r2s-succession_void-metropolis-3: 0 -> 1 (2034 lb of 591500)
+- r2s-monster_pressure-town-1: 0 -> 1 (12 lb of 2590)
+- r2s-religious_conversion-town-3: 0 -> 1 (5 lb of 2838)
+- r2s-religious_conversion-metropolis-2: 0 -> 1 (250 lb of 88370)
+- r2s-slave_revolt-village-0: 0 -> 1 (3 lb of 772)
+- golden:village|germanic|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:village|latin|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:village|celtic|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:village|arabic|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:village|norse|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:village|slavic|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:village|east_asian|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:village|mesoamerican|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:village|south_asian|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:village|steppe|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:village|greek|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:village|mediterranean|coastal|port|civilized|golden-master-v3: 0 -> 1 (2 lb of 428)
+- golden:town|germanic|mountain|random_trade|civilized|gm-seed-a: 0 -> 1 (15 lb of 3216)
+
+### THE BAND (record.band, the label): 0
+
+
+
+### THE PAGE`S POUNDS AND SHARE (the food view: uncovered lb, share %): 189
+
+- r2r-thorp-32: 1 lb, 6% -> 2 lb, 13% (of 16)
+- r2r-hamlet-12: 3 lb, 6% -> 2 lb, 4% (of 54)
+- r2r-hamlet-14: 1 lb, 2% -> 2 lb, 3% (of 62)
+- r2r-hamlet-16: 9 lb, 23% -> 10 lb, 25% (of 40)
+- r2r-hamlet-28: 4 lb, 9% -> 5 lb, 11% (of 46)
+- r2r-hamlet-43: 15 lb, 8% -> 14 lb, 8% (of 184)
+- r2r-hamlet-49: 7 lb, 6% -> 6 lb, 5% (of 110)
+- r2r-hamlet-53: 3 lb, 2% -> 2 lb, 1% (of 190)
+- r2r-village-58: 52 lb, 33% -> 53 lb, 34% (of 156)
+- r2r-town-3: 10 lb, 1% -> 9 lb, 1% (of 2336)
+- r2r-town-5: 73 lb, 3% -> 72 lb, 3% (of 2628)
+- r2r-town-12: 136 lb, 6% -> 137 lb, 6% (of 2198)
+- r2r-town-37: 146 lb, 6% -> 147 lb, 6% (of 2544)
+- r2r-town-41: 14 lb, 1% -> 13 lb, 1% (of 1490)
+- r2r-town-44: 51 lb, 3% -> 52 lb, 3% (of 1552)
+- r2r-town-52: 19 lb, 1% -> 18 lb, 1% (of 4562)
+- r2r-city-3: 345 lb, 2% -> 346 lb, 2% (of 19253)
+- r2r-city-12: 71 lb, 1% -> 70 lb, 1% (of 25004)
+- r2r-city-16: 269 lb, 1% -> 268 lb, 1% (of 28064)
+- r2r-city-38: 4 lb, 1% -> 5 lb, 1% (of 5706)
+- r2r-city-39: 185 lb, 3% -> 186 lb, 3% (of 5732)
+- r2r-city-43: 898 lb, 6% -> 897 lb, 6% (of 14496)
+- r2r-city-48: 305 lb, 1% -> 304 lb, 1% (of 21120)
+- r2r-city-51: 10 lb, 1% -> 9 lb, 1% (of 4828)
+- r2r-metropolis-25: 3039 lb, 3% -> 3040 lb, 3% (of 100411)
+- r2r-metropolis-31: 3355 lb, 4% -> 3354 lb, 4% (of 86991)
+- r2r-metropolis-49: 388 lb, 1% -> 387 lb, 1% (of 83176)
+- r2r-metropolis-52: 499 lb, 1% -> 498 lb, 1% (of 156086)
+- r2r-metropolis-54: 531 lb, 1% -> 532 lb, 1% (of 110530)
+- r2r-metropolis-56: 4129 lb, 2% -> 4128 lb, 2% (of 219308)
+- r2s-under_siege-town-1: 1253 lb, 47% -> 1254 lb, 47% (of 2678)
+- r2s-under_siege-metropolis-2: 20006 lb, 30% -> 20005 lb, 30% (of 67468)
+- r2s-under_siege-metropolis-3: 37176 lb, 40% -> 37175 lb, 40% (of 93460)
+- r2s-famine-thorp-0: 11 lb, 29% -> 10 lb, 26% (of 38)
+- r2s-famine-thorp-1: 14 lb, 35% -> 15 lb, 38% (of 40)
+- r2s-famine-thorp-2: 18 lb, 32% -> 17 lb, 30% (of 56)
+- r2s-famine-hamlet-0: 13 lb, 19% -> 14 lb, 20% (of 70)
+- r2s-famine-hamlet-2: 22 lb, 12% -> 21 lb, 11% (of 184)
+- r2s-famine-city-1: 1317 lb, 19% -> 1316 lb, 19% (of 6804)
+- r2s-occupied-village-0: 6 lb, 3% -> 7 lb, 3% (of 204)
+- r2s-occupied-town-0: 245 lb, 6% -> 246 lb, 6% (of 3792)
+- r2s-occupied-city-1: 442 lb, 2% -> 441 lb, 2% (of 24862)
+- r2s-occupied-metropolis-3: 6273 lb, 1% -> 6274 lb, 1% (of 630074)
+- r2s-indebted-thorp-0: 0 lb, 0% -> 1 lb, 4% (of 24)
+- r2s-indebted-town-1: 4 lb, 1% -> 5 lb, 1% (of 714)
+- r2s-indebted-metropolis-0: 803 lb, 2% -> 802 lb, 2% (of 47824)
+- r2s-infiltrated-town-2: 9 lb, 1% -> 10 lb, 1% (of 1320)
+- r2s-plague_onset-village-2: 71 lb, 25% -> 70 lb, 25% (of 282)
+- r2s-plague_onset-village-3: 36 lb, 9% -> 37 lb, 9% (of 394)
+- r2s-plague_onset-metropolis-2: 3326 lb, 10% -> 3327 lb, 10% (of 34506)
+- r2s-succession_void-town-0: 16 lb, 1% -> 17 lb, 1% (of 2178)
+- r2s-succession_void-city-3: 35 lb, 1% -> 36 lb, 1% (of 19074)
+- r2s-succession_void-metropolis-3: 2035 lb, 1% -> 2034 lb, 1% (of 591500)
+- r2s-monster_pressure-town-0: 8 lb, 1% -> 9 lb, 1% (of 1506)
+- r2s-monster_pressure-town-1: 11 lb, 1% -> 12 lb, 1% (of 2590)
+- r2s-monster_pressure-city-1: 111 lb, 1% -> 112 lb, 1% (of 11950)
+- r2s-monster_pressure-city-2: 161 lb, 1% -> 162 lb, 1% (of 14554)
+- r2s-monster_pressure-metropolis-3: 732 lb, 1% -> 733 lb, 1% (of 74188)
+- r2s-religious_conversion-thorp-2: 1 lb, 2% -> 2 lb, 5% (of 42)
+- r2s-religious_conversion-city-2: 236 lb, 1% -> 237 lb, 1% (of 22238)
+- r2s-slave_revolt-hamlet-1: 5 lb, 7% -> 6 lb, 8% (of 72)
+- r2s-slave_revolt-village-2: 8 lb, 4% -> 7 lb, 3% (of 212)
+- r2s-slave_revolt-town-0: 26 lb, 1% -> 27 lb, 1% (of 2486)
+- r2s-slave_revolt-town-3: 77 lb, 3% -> 78 lb, 3% (of 2542)
+- r2s-slave_revolt-city-0: 289 lb, 2% -> 288 lb, 2% (of 13884)
+- r2s-slave_revolt-city-1: 395 lb, 2% -> 396 lb, 2% (of 21510)
+- r2s-slave_revolt-city-3: 285 lb, 3% -> 284 lb, 3% (of 9104)
+- r2s-slave_revolt-metropolis-0: 4165 lb, 2% -> 4166 lb, 2% (of 172328)
+- r2s-slave_revolt-metropolis-1: 3023 lb, 3% -> 3022 lb, 3% (of 91884)
+- r2s-slave_revolt-metropolis-3: 6987 lb, 4% -> 6986 lb, 4% (of 177932)
+- r2s-wartime-village-1: 47 lb, 8% -> 46 lb, 8% (of 574)
+- r2s-wartime-town-1: 182 lb, 5% -> 183 lb, 5% (of 3832)
+- r2s-wartime-metropolis-0: 1017 lb, 1% -> 1018 lb, 1% (of 98310)
+- r2s-wartime-metropolis-1: 1994 lb, 4% -> 1993 lb, 4% (of 51636)
+- r2s-wartime-metropolis-3: 494 lb, 1% -> 495 lb, 1% (of 87100)
+- r2s-mass_migration-hamlet-3: 10 lb, 5% -> 9 lb, 5% (of 189)
+- r2s-mass_migration-town-3: 82 lb, 3% -> 81 lb, 3% (of 2666)
+- r2s-mass_migration-city-1: 345 lb, 2% -> 346 lb, 2% (of 14531)
+- r2s-mass_migration-city-2: 392 lb, 2% -> 391 lb, 2% (of 16390)
+- golden:thorp|germanic|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:thorp|latin|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:thorp|celtic|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:thorp|arabic|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:thorp|norse|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:thorp|slavic|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:thorp|east_asian|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:thorp|mesoamerican|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:thorp|south_asian|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:thorp|steppe|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:thorp|greek|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:thorp|mediterranean|desert|road|civilized|golden-master-v3: 2 lb, 6% -> 3 lb, 9% (of 32)
+- golden:hamlet|germanic|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:hamlet|latin|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:hamlet|celtic|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:hamlet|arabic|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:hamlet|norse|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:hamlet|slavic|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:hamlet|east_asian|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:hamlet|mesoamerican|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:hamlet|south_asian|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:hamlet|steppe|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:hamlet|greek|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:hamlet|mediterranean|mountain|road|civilized|golden-master-v3: 7 lb, 6% -> 8 lb, 7% (of 108)
+- golden:village|germanic|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:village|latin|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:village|celtic|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:village|arabic|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:village|norse|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:village|slavic|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:village|east_asian|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:village|mesoamerican|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:village|south_asian|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:village|steppe|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:village|greek|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:village|mediterranean|coastal|port|civilized|golden-master-v3: 3 lb, 1% -> 2 lb, 1% (of 428)
+- golden:town|germanic|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|latin|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|celtic|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|arabic|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|norse|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|slavic|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|east_asian|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|mesoamerican|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|south_asian|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|steppe|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|greek|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|mediterranean|hills|road|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:city|germanic|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:city|latin|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:city|celtic|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:city|arabic|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:city|norse|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:city|slavic|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:city|east_asian|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:city|mesoamerican|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:city|south_asian|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:city|steppe|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:city|greek|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:city|mediterranean|desert|road|civilized|golden-master-v3: 702 lb, 5% -> 701 lb, 5% (of 15128)
+- golden:metropolis|germanic|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|germanic|forest|isolated|civilized|golden-master-v3: 10727 lb, 25% -> 10728 lb, 25% (of 42800)
+- golden:metropolis|germanic|mountain|road|civilized|golden-master-v3: 1623 lb, 4% -> 1622 lb, 4% (of 42800)
+- golden:metropolis|germanic|desert|road|civilized|golden-master-v3: 1805 lb, 4% -> 1804 lb, 4% (of 42800)
+- golden:metropolis|latin|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|latin|forest|isolated|civilized|golden-master-v3: 10727 lb, 25% -> 10728 lb, 25% (of 42800)
+- golden:metropolis|latin|mountain|road|civilized|golden-master-v3: 1623 lb, 4% -> 1622 lb, 4% (of 42800)
+- golden:metropolis|latin|desert|road|civilized|golden-master-v3: 2578 lb, 6% -> 2577 lb, 6% (of 42800)
+- golden:metropolis|celtic|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|celtic|forest|isolated|civilized|golden-master-v3: 10727 lb, 25% -> 10728 lb, 25% (of 42800)
+- golden:metropolis|celtic|mountain|road|civilized|golden-master-v3: 1623 lb, 4% -> 1622 lb, 4% (of 42800)
+- golden:metropolis|celtic|desert|road|civilized|golden-master-v3: 2578 lb, 6% -> 2577 lb, 6% (of 42800)
+- golden:metropolis|arabic|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|arabic|forest|isolated|civilized|golden-master-v3: 10727 lb, 25% -> 10728 lb, 25% (of 42800)
+- golden:metropolis|arabic|mountain|road|civilized|golden-master-v3: 812 lb, 2% -> 811 lb, 2% (of 42800)
+- golden:metropolis|arabic|desert|road|civilized|golden-master-v3: 2578 lb, 6% -> 2577 lb, 6% (of 42800)
+- golden:metropolis|norse|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|norse|forest|isolated|civilized|golden-master-v3: 10727 lb, 25% -> 10728 lb, 25% (of 42800)
+- golden:metropolis|norse|mountain|road|civilized|golden-master-v3: 1623 lb, 4% -> 1622 lb, 4% (of 42800)
+- golden:metropolis|norse|desert|road|civilized|golden-master-v3: 2578 lb, 6% -> 2577 lb, 6% (of 42800)
+- golden:metropolis|slavic|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|slavic|forest|isolated|civilized|golden-master-v3: 10727 lb, 25% -> 10728 lb, 25% (of 42800)
+- golden:metropolis|slavic|mountain|road|civilized|golden-master-v3: 1623 lb, 4% -> 1622 lb, 4% (of 42800)
+- golden:metropolis|slavic|desert|road|civilized|golden-master-v3: 2578 lb, 6% -> 2577 lb, 6% (of 42800)
+- golden:metropolis|east_asian|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|east_asian|forest|isolated|civilized|golden-master-v3: 10727 lb, 25% -> 10728 lb, 25% (of 42800)
+- golden:metropolis|east_asian|mountain|road|civilized|golden-master-v3: 1623 lb, 4% -> 1622 lb, 4% (of 42800)
+- golden:metropolis|east_asian|desert|road|civilized|golden-master-v3: 1805 lb, 4% -> 1804 lb, 4% (of 42800)
+- golden:metropolis|mesoamerican|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|mesoamerican|forest|isolated|civilized|golden-master-v3: 10727 lb, 25% -> 10728 lb, 25% (of 42800)
+- golden:metropolis|mesoamerican|mountain|road|civilized|golden-master-v3: 812 lb, 2% -> 811 lb, 2% (of 42800)
+- golden:metropolis|mesoamerican|desert|road|civilized|golden-master-v3: 2578 lb, 6% -> 2577 lb, 6% (of 42800)
+- golden:metropolis|south_asian|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|south_asian|mountain|road|civilized|golden-master-v3: 812 lb, 2% -> 811 lb, 2% (of 42800)
+- golden:metropolis|south_asian|desert|road|civilized|golden-master-v3: 1805 lb, 4% -> 1804 lb, 4% (of 42800)
+- golden:metropolis|steppe|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|steppe|forest|isolated|civilized|golden-master-v3: 10727 lb, 25% -> 10728 lb, 25% (of 42800)
+- golden:metropolis|steppe|mountain|road|civilized|golden-master-v3: 1623 lb, 4% -> 1622 lb, 4% (of 42800)
+- golden:metropolis|steppe|desert|road|civilized|golden-master-v3: 2578 lb, 6% -> 2577 lb, 6% (of 42800)
+- golden:metropolis|greek|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|greek|forest|isolated|civilized|golden-master-v3: 10727 lb, 25% -> 10728 lb, 25% (of 42800)
+- golden:metropolis|greek|mountain|road|civilized|golden-master-v3: 1623 lb, 4% -> 1622 lb, 4% (of 42800)
+- golden:metropolis|greek|desert|road|civilized|golden-master-v3: 2578 lb, 6% -> 2577 lb, 6% (of 42800)
+- golden:metropolis|mediterranean|hills|road|civilized|golden-master-v3: 357 lb, 1% -> 356 lb, 1% (of 42800)
+- golden:metropolis|mediterranean|forest|isolated|civilized|golden-master-v3: 10727 lb, 25% -> 10728 lb, 25% (of 42800)
+- golden:metropolis|mediterranean|mountain|road|civilized|golden-master-v3: 1623 lb, 4% -> 1622 lb, 4% (of 42800)
+- golden:metropolis|mediterranean|desert|road|civilized|golden-master-v3: 2578 lb, 6% -> 2577 lb, 6% (of 42800)
+- golden:town|germanic|plains|isolated|civilized|golden-master-v3: 30 lb, 1% -> 29 lb, 1% (of 2484)
+- golden:town|germanic|auto|random_trade|civilized|golden-master-v3: 32 lb, 1% -> 33 lb, 1% (of 2484)
+- golden:town|germanic|mountain|random_trade|civilized|gm-seed-a: 16 lb, 1% -> 15 lb, 1% (of 3216)
+
+### THE PAGE`S OTHER POUNDS (production, imports, magic, raw gap; the remainder into the largest source): 210
+
+- r2r-thorp-32: grown 13 -> 12; bought 2 -> 2; magic 0 -> 0; raw gap 3 -> 4
+- r2r-thorp-42: grown 35 -> 36; bought 0 -> 0; magic 0 -> 0; raw gap 1 -> null
+- r2r-hamlet-12: grown 50 -> 51; bought 1 -> 1; magic 0 -> 0; raw gap 4 -> 3
+- r2r-hamlet-14: grown 57 -> 56; bought 3 -> 3; magic 1 -> 1; raw gap 5 -> 6
+- r2r-hamlet-16: grown 16 -> 15; bought 15 -> 15; magic 0 -> 0; raw gap 24 -> 25
+- r2r-hamlet-28: grown 17 -> 17; bought 21 -> 20; magic 4 -> 4; raw gap 29 -> 29
+- r2r-hamlet-43: grown 160 -> 161; bought 0 -> 0; magic 9 -> 9; raw gap 24 -> 23
+- r2r-hamlet-46: grown 65 -> 66; bought 0 -> 0; magic 0 -> 0; raw gap 1 -> null
+- r2r-hamlet-49: grown 97 -> 98; bought 6 -> 6; magic 0 -> 0; raw gap 13 -> 12
+- r2r-hamlet-53: grown 183 -> 184; bought 3 -> 3; magic 1 -> 1; raw gap 7 -> 6
+- r2r-village-58: grown 48 -> 48; bought 56 -> 55; magic 0 -> 0; raw gap 108 -> 108
+- r2r-town-3: grown 1878 -> 1879; bought 448 -> 448; magic 0 -> 0; raw gap 458 -> 457
+- r2r-town-5: grown 2009 -> 2010; bought 546 -> 546; magic 0 -> 0; raw gap 619 -> 618
+- r2r-town-12: grown 1514 -> 1513; bought 489 -> 489; magic 59 -> 59; raw gap 684 -> 685
+- r2r-town-37: grown 1666 -> 1665; bought 732 -> 732; magic 0 -> 0; raw gap 878 -> 879
+- r2r-town-41: grown 1173 -> 1174; bought 303 -> 303; magic 0 -> 0; raw gap 317 -> 316
+- r2r-town-44: grown 1134 -> 1133; bought 333 -> 333; magic 34 -> 34; raw gap 418 -> 419
+- r2r-town-52: grown 3615 -> 3616; bought 916 -> 916; magic 12 -> 12; raw gap 947 -> 946
+- r2r-city-3: grown 11518 -> 11517; bought 7159 -> 7159; magic 231 -> 231; raw gap 7735 -> 7736
+- r2r-city-12: grown 15647 -> 15648; bought 9239 -> 9239; magic 47 -> 47; raw gap 9357 -> 9356
+- r2r-city-16: grown 17273 -> 17274; bought 10522 -> 10522; magic 0 -> 0; raw gap 10791 -> 10790
+- r2r-city-38: grown 3600 -> 3599; bought 2093 -> 2093; magic 9 -> 9; raw gap 2106 -> 2107
+- r2r-city-39: grown 3052 -> 3051; bought 2371 -> 2371; magic 124 -> 124; raw gap 2680 -> 2681
+- r2r-city-43: grown 7581 -> 7582; bought 6017 -> 6017; magic 0 -> 0; raw gap 6915 -> 6914
+- r2r-city-48: grown 12979 -> 12980; bought 7634 -> 7634; magic 202 -> 202; raw gap 8141 -> 8140
+- r2r-city-51: grown 3060 -> 3061; bought 1754 -> 1754; magic 4 -> 4; raw gap 1768 -> 1767
+- r2r-metropolis-25: grown 37854 -> 37854; bought 53873 -> 53872; magic 5645 -> 5645; raw gap 62557 -> 62557
+- r2r-metropolis-31: grown 38334 -> 38334; bought 45302 -> 45303; magic 0 -> 0; raw gap 48657 -> 48657
+- r2r-metropolis-49: grown 39492 -> 39492; bought 42577 -> 42578; magic 719 -> 719; raw gap 43684 -> 43684
+- r2r-metropolis-52: grown 76725 -> 76725; bought 78862 -> 78863; magic 0 -> 0; raw gap 79361 -> 79361
+- r2r-metropolis-54: grown 51741 -> 51741; bought 57270 -> 57269; magic 988 -> 988; raw gap 58789 -> 58789
+- r2r-metropolis-56: grown 97692 -> 97692; bought 115718 -> 115719; magic 1769 -> 1769; raw gap 121616 -> 121616
+- r2s-under_siege-town-1: grown 589 -> 589; bought 0 -> 0; magic 836 -> 835; raw gap 2089 -> 2089
+- r2s-under_siege-metropolis-2: grown 10309 -> 10309; bought 0 -> 0; magic 37153 -> 37154; raw gap 57159 -> 57159
+- r2s-under_siege-metropolis-3: grown 17592 -> 17592; bought 22760 -> 22761; magic 15932 -> 15932; raw gap 75868 -> 75868
+- r2s-famine-thorp-0: grown 17 -> 18; bought 10 -> 10; magic 0 -> 0; raw gap 21 -> 20
+- r2s-famine-thorp-1: grown 18 -> 17; bought 8 -> 8; magic 0 -> 0; raw gap 22 -> 23
+- r2s-famine-thorp-2: grown 21 -> 22; bought 17 -> 17; magic 0 -> 0; raw gap 35 -> 34
+- r2s-famine-hamlet-0: grown 25 -> 25; bought 32 -> 31; magic 0 -> 0; raw gap 45 -> 45
+- r2s-famine-hamlet-2: grown 65 -> 65; bought 83 -> 84; magic 14 -> 14; raw gap 119 -> 119
+- r2s-famine-city-1: grown 1255 -> 1255; bought 3668 -> 3669; magic 564 -> 564; raw gap 5549 -> 5549
+- r2s-occupied-village-0: grown 183 -> 182; bought 10 -> 10; magic 5 -> 5; raw gap 21 -> 22
+- r2s-occupied-town-0: grown 2677 -> 2676; bought 870 -> 870; magic 0 -> 0; raw gap 1115 -> 1116
+- r2s-occupied-town-1: grown 3884 -> 3884; bought 854 -> 854; magic 0 -> 0; raw gap 901 -> 902
+- r2s-occupied-city-1: grown 15889 -> 15890; bought 8531 -> 8531; magic 0 -> 0; raw gap 8973 -> 8972
+- r2s-occupied-city-3: grown 5671 -> 5671; bought 4628 -> 4628; magic 273 -> 273; raw gap 5540 -> 5539
+- r2s-occupied-metropolis-1: grown 109037 -> 109037; bought 130504 -> 130504; magic 0 -> 0; raw gap 144082 -> 144081
+- r2s-occupied-metropolis-3: grown 291161 -> 291161; bought 320989 -> 320988; magic 11651 -> 11651; raw gap 338914 -> 338913
+- r2s-indebted-thorp-0: grown 23 -> 22; bought 1 -> 1; magic 0 -> 0; raw gap 1 -> 2
+- r2s-indebted-thorp-2: grown 15 -> 16; bought 0 -> 0; magic 0 -> 0; raw gap 1 -> null
+- r2s-indebted-town-1: grown 572 -> 571; bought 138 -> 138; magic 0 -> 0; raw gap 142 -> 143
+- r2s-indebted-metropolis-0: grown 19710 -> 19710; bought 25821 -> 25822; magic 1490 -> 1490; raw gap 28114 -> 28114
+- r2s-infiltrated-town-2: grown 1020 -> 1019; bought 291 -> 291; magic 0 -> 0; raw gap 300 -> 301
+- r2s-plague_onset-thorp-3: grown 29 -> 30; bought 0 -> 0; magic 0 -> 0; raw gap 1 -> null
+- r2s-plague_onset-village-2: grown 198 -> 199; bought 13 -> 13; magic 0 -> 0; raw gap 84 -> 83
+- r2s-plague_onset-village-3: grown 306 -> 305; bought 52 -> 52; magic 0 -> 0; raw gap 88 -> 89
+- r2s-plague_onset-metropolis-2: grown 11582 -> 11582; bought 18172 -> 18171; magic 1426 -> 1426; raw gap 22924 -> 22924
+- r2s-succession_void-town-0: grown 1713 -> 1712; bought 449 -> 449; magic 0 -> 0; raw gap 465 -> 466
+- r2s-succession_void-city-3: grown 11264 -> 11263; bought 7709 -> 7709; magic 66 -> 66; raw gap 7810 -> 7811
+- r2s-succession_void-metropolis-3: grown 268630 -> 268630; bought 317058 -> 317059; magic 3777 -> 3777; raw gap 322870 -> 322870
+- r2s-monster_pressure-town-0: grown 1192 -> 1191; bought 306 -> 306; magic 0 -> 0; raw gap 314 -> 315
+- r2s-monster_pressure-town-1: grown 2069 -> 2068; bought 502 -> 502; magic 8 -> 8; raw gap 521 -> 522
+- r2s-monster_pressure-city-1: grown 7427 -> 7426; bought 4412 -> 4412; magic 0 -> 0; raw gap 4523 -> 4524
+- r2s-monster_pressure-city-2: grown 8466 -> 8465; bought 5819 -> 5819; magic 108 -> 108; raw gap 6088 -> 6089
+- r2s-monster_pressure-metropolis-3: grown 32429 -> 32429; bought 39666 -> 39665; magic 1361 -> 1361; raw gap 41759 -> 41759
+- r2s-religious_conversion-thorp-2: grown 37 -> 36; bought 3 -> 3; magic 1 -> 1; raw gap 5 -> 6
+- r2s-religious_conversion-city-2: grown 13637 -> 13636; bought 8365 -> 8365; magic 0 -> 0; raw gap 8601 -> 8602
+- r2s-slave_revolt-hamlet-1: grown 61 -> 60; bought 6 -> 6; magic 0 -> 0; raw gap 11 -> 12
+- r2s-slave_revolt-village-2: grown 185 -> 186; bought 19 -> 19; magic 0 -> 0; raw gap 27 -> 26
+- r2s-slave_revolt-town-0: grown 1986 -> 1985; bought 456 -> 456; magic 18 -> 18; raw gap 500 -> 501
+- r2s-slave_revolt-town-3: grown 1900 -> 1899; bought 513 -> 513; magic 52 -> 52; raw gap 642 -> 643
+- r2s-slave_revolt-city-0: grown 8571 -> 8572; bought 4832 -> 4832; magic 192 -> 192; raw gap 5313 -> 5312
+- r2s-slave_revolt-city-1: grown 12758 -> 12757; bought 7622 -> 7622; magic 735 -> 735; raw gap 8752 -> 8753
+- r2s-slave_revolt-city-3: grown 5708 -> 5709; bought 3111 -> 3111; magic 0 -> 0; raw gap 3396 -> 3395
+- r2s-slave_revolt-metropolis-0: grown 82124 -> 82123; bought 78302 -> 78302; magic 7737 -> 7737; raw gap 90204 -> 90205
+- r2s-slave_revolt-metropolis-1: grown 37120 -> 37120; bought 46129 -> 46130; magic 5612 -> 5612; raw gap 54764 -> 54764
+- r2s-slave_revolt-metropolis-3: grown 76834 -> 76834; bought 94111 -> 94112; magic 0 -> 0; raw gap 101098 -> 101098
+- r2s-wartime-village-1: grown 396 -> 397; bought 100 -> 100; magic 31 -> 31; raw gap 178 -> 177
+- r2s-wartime-town-1: grown 2613 -> 2612; bought 915 -> 915; magic 122 -> 122; raw gap 1219 -> 1220
+- r2s-wartime-metropolis-0: grown 45292 -> 45292; bought 50111 -> 50110; magic 1890 -> 1890; raw gap 53018 -> 53018
+- r2s-wartime-metropolis-1: grown 25113 -> 25114; bought 24529 -> 24529; magic 0 -> 0; raw gap 26523 -> 26522
+- r2s-wartime-metropolis-3: grown 40935 -> 40935; bought 44752 -> 44751; magic 919 -> 919; raw gap 46165 -> 46165
+- r2s-mass_migration-hamlet-3: grown 170 -> 171; bought 9 -> 9; magic 0 -> 0; raw gap 19 -> 18
+- r2s-mass_migration-village-0: grown 279 -> 279; bought 44 -> 44; magic 5 -> 5; raw gap 56 -> 57
+- r2s-mass_migration-town-3: grown 1787 -> 1788; bought 743 -> 743; magic 54 -> 54; raw gap 878 -> 878
+- r2s-mass_migration-city-1: grown 8506 -> 8505; bought 5680 -> 5680; magic 0 -> 0; raw gap 6026 -> 6026
+- r2s-mass_migration-city-2: grown 9931 -> 9932; bought 6067 -> 6067; magic 0 -> 0; raw gap 6458 -> 6458
+- r2s-mass_migration-city-3: grown 10930 -> 10930; bought 7863 -> 7863; magic 446 -> 446; raw gap 8548 -> 8549
+- golden:thorp|germanic|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:thorp|latin|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:thorp|celtic|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:thorp|arabic|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:thorp|norse|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:thorp|slavic|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:thorp|east_asian|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:thorp|mesoamerican|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:thorp|south_asian|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:thorp|steppe|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:thorp|greek|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:thorp|mediterranean|desert|road|civilized|golden-master-v3: grown 27 -> 26; bought 3 -> 3; magic 0 -> 0; raw gap 5 -> 6
+- golden:hamlet|germanic|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|germanic|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:hamlet|latin|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|latin|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:hamlet|celtic|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|celtic|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:hamlet|arabic|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|arabic|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:hamlet|norse|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|norse|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:hamlet|slavic|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|slavic|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:hamlet|east_asian|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|east_asian|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:hamlet|mesoamerican|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|mesoamerican|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:hamlet|south_asian|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|south_asian|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:hamlet|steppe|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|steppe|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:hamlet|greek|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|greek|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:hamlet|mediterranean|coastal|port|civilized|golden-master-v3: grown 106 -> 107; bought 1 -> 1; magic 0 -> 0; raw gap 2 -> 1
+- golden:hamlet|mediterranean|mountain|road|civilized|golden-master-v3: grown 93 -> 92; bought 8 -> 8; magic 0 -> 0; raw gap 15 -> 16
+- golden:village|germanic|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:village|latin|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:village|celtic|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:village|arabic|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:village|norse|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:village|slavic|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:village|east_asian|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:village|mesoamerican|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:village|south_asian|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:village|steppe|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:village|greek|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:village|mediterranean|coastal|port|civilized|golden-master-v3: grown 400 -> 401; bought 25 -> 25; magic 0 -> 0; raw gap 28 -> 27
+- golden:town|germanic|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|latin|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|celtic|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|arabic|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|norse|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|slavic|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|east_asian|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|mesoamerican|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|south_asian|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|steppe|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|greek|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|mediterranean|hills|road|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:city|germanic|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:city|latin|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:city|celtic|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:city|arabic|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:city|norse|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:city|slavic|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:city|east_asian|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:city|mesoamerican|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:city|south_asian|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:city|steppe|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:city|greek|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:city|mediterranean|desert|road|civilized|golden-master-v3: grown 7834 -> 7835; bought 6292 -> 6292; magic 300 -> 300; raw gap 7294 -> 7293
+- golden:metropolis|germanic|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|germanic|forest|isolated|civilized|golden-master-v3: grown 18720 -> 18719; bought 8755 -> 8755; magic 4598 -> 4598; raw gap 24080 -> 24081
+- golden:metropolis|germanic|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 695 -> 695; raw gap 25120 -> 25120
+- golden:metropolis|germanic|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 773 -> 773; raw gap 25640 -> 25640
+- golden:metropolis|latin|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|latin|forest|isolated|civilized|golden-master-v3: grown 18720 -> 18719; bought 8755 -> 8755; magic 4598 -> 4598; raw gap 24080 -> 24081
+- golden:metropolis|latin|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 695 -> 695; raw gap 25120 -> 25120
+- golden:metropolis|latin|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 0 -> 0; raw gap 25640 -> 25640
+- golden:metropolis|celtic|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|celtic|forest|isolated|civilized|golden-master-v3: grown 18720 -> 18719; bought 8755 -> 8755; magic 4598 -> 4598; raw gap 24080 -> 24081
+- golden:metropolis|celtic|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 695 -> 695; raw gap 25120 -> 25120
+- golden:metropolis|celtic|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 0 -> 0; raw gap 25640 -> 25640
+- golden:metropolis|arabic|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|arabic|forest|isolated|civilized|golden-master-v3: grown 18720 -> 18719; bought 8755 -> 8755; magic 4598 -> 4598; raw gap 24080 -> 24081
+- golden:metropolis|arabic|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 1506 -> 1506; raw gap 25120 -> 25120
+- golden:metropolis|arabic|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 0 -> 0; raw gap 25640 -> 25640
+- golden:metropolis|norse|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|norse|forest|isolated|civilized|golden-master-v3: grown 18720 -> 18719; bought 8755 -> 8755; magic 4598 -> 4598; raw gap 24080 -> 24081
+- golden:metropolis|norse|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 695 -> 695; raw gap 25120 -> 25120
+- golden:metropolis|norse|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 0 -> 0; raw gap 25640 -> 25640
+- golden:metropolis|slavic|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|slavic|forest|isolated|civilized|golden-master-v3: grown 18720 -> 18719; bought 8755 -> 8755; magic 4598 -> 4598; raw gap 24080 -> 24081
+- golden:metropolis|slavic|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 695 -> 695; raw gap 25120 -> 25120
+- golden:metropolis|slavic|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 0 -> 0; raw gap 25640 -> 25640
+- golden:metropolis|east_asian|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|east_asian|forest|isolated|civilized|golden-master-v3: grown 18720 -> 18719; bought 8755 -> 8755; magic 4598 -> 4598; raw gap 24080 -> 24081
+- golden:metropolis|east_asian|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 695 -> 695; raw gap 25120 -> 25120
+- golden:metropolis|east_asian|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 773 -> 773; raw gap 25640 -> 25640
+- golden:metropolis|mesoamerican|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|mesoamerican|forest|isolated|civilized|golden-master-v3: grown 18720 -> 18719; bought 8755 -> 8755; magic 4598 -> 4598; raw gap 24080 -> 24081
+- golden:metropolis|mesoamerican|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 1506 -> 1506; raw gap 25120 -> 25120
+- golden:metropolis|mesoamerican|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 0 -> 0; raw gap 25640 -> 25640
+- golden:metropolis|south_asian|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|south_asian|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 1506 -> 1506; raw gap 25120 -> 25120
+- golden:metropolis|south_asian|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 773 -> 773; raw gap 25640 -> 25640
+- golden:metropolis|steppe|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|steppe|forest|isolated|civilized|golden-master-v3: grown 18720 -> 18719; bought 8755 -> 8755; magic 4598 -> 4598; raw gap 24080 -> 24081
+- golden:metropolis|steppe|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 695 -> 695; raw gap 25120 -> 25120
+- golden:metropolis|steppe|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 0 -> 0; raw gap 25640 -> 25640
+- golden:metropolis|greek|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|greek|forest|isolated|civilized|golden-master-v3: grown 18720 -> 18719; bought 8755 -> 8755; magic 4598 -> 4598; raw gap 24080 -> 24081
+- golden:metropolis|greek|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 695 -> 695; raw gap 25120 -> 25120
+- golden:metropolis|greek|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 0 -> 0; raw gap 25640 -> 25640
+- golden:metropolis|mediterranean|hills|road|civilized|golden-master-v3: grown 20280 -> 20280; bought 21502 -> 21503; magic 661 -> 661; raw gap 22520 -> 22520
+- golden:metropolis|mediterranean|forest|isolated|civilized|golden-master-v3: grown 18720 -> 18719; bought 8755 -> 8755; magic 4598 -> 4598; raw gap 24080 -> 24081
+- golden:metropolis|mediterranean|mountain|road|civilized|golden-master-v3: grown 17680 -> 17680; bought 22802 -> 22803; magic 695 -> 695; raw gap 25120 -> 25120
+- golden:metropolis|mediterranean|desert|road|civilized|golden-master-v3: grown 17160 -> 17160; bought 23062 -> 23063; magic 0 -> 0; raw gap 25640 -> 25640
+- golden:town|germanic|plains|isolated|civilized|golden-master-v3: grown 2263 -> 2264; bought 191 -> 191; magic 0 -> 0; raw gap 221 -> 220
+- golden:town|germanic|auto|random_trade|civilized|golden-master-v3: grown 1962 -> 1961; bought 490 -> 490; magic 0 -> 0; raw gap 522 -> 523
+- golden:town|germanic|mountain|random_trade|civilized|gm-seed-a: grown 2513 -> 2514; bought 687 -> 687; magic 0 -> 0; raw gap 703 -> 702
+
+### THE RECORD`S OTHER STORED SHARES (grown, bought, magic %): 126
+
+- r2r-thorp-7: grown 89 -> 89; bought 5 -> 6; magic 0 -> 0
+- r2r-thorp-10: grown 90 -> 90; bought 6 -> 5; magic 0 -> 0
+- r2r-thorp-15: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- r2r-thorp-22: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- r2r-thorp-24: grown 88 -> 88; bought 9 -> 8; magic 0 -> 0
+- r2r-thorp-32: grown 81 -> 75; bought 9 -> 13; magic 0 -> 0
+- r2r-thorp-41: grown 75 -> 75; bought 13 -> 14; magic 5 -> 5
+- r2r-thorp-42: grown 97 -> 100; bought 1 -> 0; magic 0 -> 0
+- r2r-thorp-47: grown 90 -> 90; bought 5 -> 3; magic 3 -> 3
+- r2r-thorp-51: grown 95 -> 95; bought 3 -> 5; magic 0 -> 0
+- r2r-hamlet-12: grown 93 -> 94; bought 2 -> 2; magic 0 -> 0
+- r2r-hamlet-14: grown 92 -> 90; bought 4 -> 5; magic 2 -> 2
+- r2r-hamlet-16: grown 40 -> 38; bought 36 -> 38; magic 0 -> 0
+- r2r-hamlet-28: grown 37 -> 37; bought 45 -> 43; magic 9 -> 9
+- r2r-hamlet-33: grown 97 -> 97; bought 1 -> 2; magic 0 -> 0
+- r2r-hamlet-43: grown 87 -> 88; bought 0 -> 0; magic 5 -> 5
+- r2r-hamlet-46: grown 98 -> 100; bought 0 -> 0; magic 0 -> 0
+- r2r-hamlet-49: grown 88 -> 89; bought 6 -> 5; magic 0 -> 0
+- r2r-hamlet-53: grown 96 -> 97; bought 2 -> 2; magic 1 -> 1
+- r2r-village-58: grown 31 -> 31; bought 36 -> 35; magic 0 -> 0
+- r2s-famine-thorp-0: grown 45 -> 47; bought 28 -> 26; magic 0 -> 0
+- r2s-famine-thorp-1: grown 45 -> 43; bought 20 -> 20; magic 0 -> 0
+- r2s-famine-thorp-2: grown 38 -> 39; bought 31 -> 30; magic 0 -> 0
+- r2s-famine-hamlet-0: grown 36 -> 36; bought 45 -> 44; magic 0 -> 0
+- r2s-famine-hamlet-2: grown 35 -> 35; bought 45 -> 46; magic 8 -> 8
+- r2s-occupied-thorp-0: grown 97 -> 97; bought 2 -> 3; magic 0 -> 0
+- r2s-occupied-thorp-3: grown 95 -> 95; bought 1 -> 2; magic 0 -> 0
+- r2s-occupied-village-0: grown 90 -> 89; bought 5 -> 5; magic 2 -> 2
+- r2s-indebted-thorp-0: grown 96 -> 92; bought 3 -> 4; magic 0 -> 0
+- r2s-indebted-thorp-2: grown 94 -> 100; bought 3 -> 0; magic 0 -> 0
+- r2s-indebted-thorp-3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- r2s-recently_betrayed-thorp-2: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- r2s-infiltrated-thorp-2: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- r2s-infiltrated-thorp-3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- r2s-plague_onset-thorp-0: grown 71 -> 71; bought 10 -> 11; magic 0 -> 0
+- r2s-plague_onset-thorp-1: grown 82 -> 82; bought 13 -> 12; magic 0 -> 0
+- r2s-plague_onset-thorp-2: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- r2s-plague_onset-thorp-3: grown 97 -> 100; bought 1 -> 0; magic 0 -> 0
+- r2s-plague_onset-village-2: grown 70 -> 71; bought 5 -> 5; magic 0 -> 0
+- r2s-plague_onset-village-3: grown 78 -> 77; bought 13 -> 13; magic 0 -> 0
+- r2s-insurgency-thorp-2: grown 94 -> 94; bought 3 -> 6; magic 0 -> 0
+- r2s-religious_conversion-thorp-2: grown 88 -> 86; bought 6 -> 7; magic 2 -> 2
+- r2s-religious_conversion-thorp-3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- r2s-slave_revolt-hamlet-1: grown 85 -> 83; bought 8 -> 8; magic 0 -> 0
+- r2s-slave_revolt-village-2: grown 87 -> 88; bought 9 -> 9; magic 0 -> 0
+- r2s-mass_migration-thorp-0: grown 94 -> 94; bought 5 -> 4; magic 0 -> 0
+- r2s-mass_migration-hamlet-1: grown 98 -> 98; bought 2 -> 1; magic 0 -> 0
+- golden:thorp|germanic|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|germanic|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|germanic|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:thorp|latin|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|latin|coastal|port|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|latin|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|latin|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:thorp|celtic|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|celtic|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|celtic|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:thorp|arabic|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|arabic|coastal|port|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|arabic|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|arabic|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:thorp|norse|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|norse|coastal|port|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|norse|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|norse|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:thorp|slavic|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|slavic|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|slavic|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:thorp|east_asian|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|east_asian|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|east_asian|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:thorp|mesoamerican|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|mesoamerican|coastal|port|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|mesoamerican|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|mesoamerican|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:thorp|south_asian|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|south_asian|coastal|port|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|south_asian|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|south_asian|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:thorp|steppe|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|steppe|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|steppe|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:thorp|greek|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|greek|coastal|port|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|greek|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|greek|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:thorp|mediterranean|hills|road|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|mediterranean|coastal|port|civilized|golden-master-v3: grown 100 -> 100; bought 1 -> 0; magic 0 -> 0
+- golden:thorp|mediterranean|mountain|road|civilized|golden-master-v3: grown 88 -> 88; bought 7 -> 6; magic 0 -> 0
+- golden:thorp|mediterranean|desert|road|civilized|golden-master-v3: grown 84 -> 81; bought 8 -> 9; magic 0 -> 0
+- golden:hamlet|germanic|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|germanic|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:hamlet|latin|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|latin|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:hamlet|celtic|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|celtic|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:hamlet|arabic|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|arabic|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:hamlet|norse|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|norse|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:hamlet|slavic|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|slavic|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:hamlet|east_asian|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|east_asian|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:hamlet|mesoamerican|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|mesoamerican|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:hamlet|south_asian|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|south_asian|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:hamlet|steppe|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|steppe|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:hamlet|greek|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|greek|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:hamlet|mediterranean|coastal|port|civilized|golden-master-v3: grown 98 -> 99; bought 1 -> 1; magic 0 -> 0
+- golden:hamlet|mediterranean|mountain|road|civilized|golden-master-v3: grown 86 -> 85; bought 7 -> 7; magic 0 -> 0
+- golden:village|germanic|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+- golden:village|latin|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+- golden:village|celtic|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+- golden:village|arabic|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+- golden:village|norse|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+- golden:village|slavic|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+- golden:village|east_asian|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+- golden:village|mesoamerican|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+- golden:village|south_asian|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+- golden:village|steppe|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+- golden:village|greek|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+- golden:village|mediterranean|coastal|port|civilized|golden-master-v3: grown 93 -> 94; bought 6 -> 6; magic 0 -> 0
+
+### THE PAGE`S ISSUES AND WARNINGS (food rows): 14
+
+- r2s-under_siege-town-1:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~1253 lbs of food per day (47% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~1254 lbs of food per day (47% of needs) and has no dependable trade route.
+- r2s-under_siege-metropolis-2:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~20006 lbs of food per day (30% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~20005 lbs of food per day (30% of needs) and has no dependable trade route.
+- r2s-plague_onset-village-2:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~71 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~70 lbs of food per day (25% of needs) and has no dependable trade route.
+- golden:metropolis|germanic|forest|isolated|civilized|golden-master-v3:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10728 lbs of food per day (25% of needs) and has no dependable trade route.
+- golden:metropolis|latin|forest|isolated|civilized|golden-master-v3:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10728 lbs of food per day (25% of needs) and has no dependable trade route.
+- golden:metropolis|celtic|forest|isolated|civilized|golden-master-v3:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10728 lbs of food per day (25% of needs) and has no dependable trade route.
+- golden:metropolis|arabic|forest|isolated|civilized|golden-master-v3:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10728 lbs of food per day (25% of needs) and has no dependable trade route.
+- golden:metropolis|norse|forest|isolated|civilized|golden-master-v3:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10728 lbs of food per day (25% of needs) and has no dependable trade route.
+- golden:metropolis|slavic|forest|isolated|civilized|golden-master-v3:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10728 lbs of food per day (25% of needs) and has no dependable trade route.
+- golden:metropolis|east_asian|forest|isolated|civilized|golden-master-v3:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10728 lbs of food per day (25% of needs) and has no dependable trade route.
+- golden:metropolis|mesoamerican|forest|isolated|civilized|golden-master-v3:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10728 lbs of food per day (25% of needs) and has no dependable trade route.
+- golden:metropolis|steppe|forest|isolated|civilized|golden-master-v3:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10728 lbs of food per day (25% of needs) and has no dependable trade route.
+- golden:metropolis|greek|forest|isolated|civilized|golden-master-v3:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10728 lbs of food per day (25% of needs) and has no dependable trade route.
+- golden:metropolis|mediterranean|forest|isolated|civilized|golden-master-v3:
+  - old: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+  - new: critical|Uncovered Local Food Deficit|Settlement cannot cover ~10728 lbs of food per day (25% of needs) and has no dependable trade route.
+
+### THE PAGE`S HOOKS: 14
+
+- r2r-town-1: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2r-town-36: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2r-town-56: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2r-city-5: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2r-city-46: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2r-metropolis-5: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2r-metropolis-12: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2r-metropolis-18: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2s-occupied-town-2: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2s-succession_void-city-3: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2s-succession_void-metropolis-3: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2s-monster_pressure-town-1: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2s-religious_conversion-town-3: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+- r2s-slave_revolt-village-0: added ["The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin."]; gone []
+
+### THE SUMMARY (its line; the form where it moves): 65
+
+- r2r-thorp-32:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 13% of daily food need remains uncovered.
+- r2r-thorp-42 [FORM support -> self-sufficient]:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 3% of daily food need.
+  - new: ✓ VIABLE: Settlement is economically self-sufficient and historically plausible.
+- r2r-hamlet-12:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 4% of daily food need remains uncovered.
+- r2r-hamlet-14:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 2% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 3% of daily food need remains uncovered.
+- r2r-hamlet-46 [FORM support -> self-sufficient]:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE: Settlement is economically self-sufficient and historically plausible.
+- r2r-hamlet-49:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 5% of daily food need remains uncovered.
+- r2r-hamlet-53:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 2% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 1% of daily food need remains uncovered.
+- r2r-village-5:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 0% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 1% of daily food need remains uncovered.
+- r2r-village-51:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 0% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 1% of daily food need remains uncovered.
+- r2r-town-1:
+  - old: ✓ VIABLE: Settlement can survive but has 2 operational dependencies that require active management. 1 plot hooks available.
+  - new: ✓ VIABLE: Settlement can survive but has 2 operational dependencies that require active management. 2 plot hooks available.
+- r2r-town-36:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 0% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 1% of daily food need remains uncovered.
+- r2r-town-56:
+  - old: ✓ VIABLE: Settlement can survive but has 1 operational dependency that require active management. 0 plot hooks available.
+  - new: ✓ VIABLE: Settlement can survive but has 1 operational dependency that require active management. 1 plot hooks available.
+- r2r-city-5:
+  - old: ✓ VIABLE: Settlement can survive but has 2 operational dependencies that require active management. 0 plot hooks available.
+  - new: ✓ VIABLE: Settlement can survive but has 2 operational dependencies that require active management. 1 plot hooks available.
+- r2r-city-46:
+  - old: ✓ VIABLE: Settlement can survive but has 2 operational dependencies that require active management. 0 plot hooks available.
+  - new: ✓ VIABLE: Settlement can survive but has 2 operational dependencies that require active management. 1 plot hooks available.
+- r2r-metropolis-5:
+  - old: ✓ VIABLE: Settlement can survive but has 3 operational dependencies that require active management. 0 plot hooks available.
+  - new: ✓ VIABLE: Settlement can survive but has 3 operational dependencies that require active management. 1 plot hooks available.
+- r2r-metropolis-12:
+  - old: ✓ VIABLE: Settlement can survive but has 4 operational dependencies that require active management. 0 plot hooks available.
+  - new: ✓ VIABLE: Settlement can survive but has 4 operational dependencies that require active management. 1 plot hooks available.
+- r2r-metropolis-18:
+  - old: ✓ VIABLE: Settlement can survive but has 3 operational dependencies that require active management. 0 plot hooks available.
+  - new: ✓ VIABLE: Settlement can survive but has 3 operational dependencies that require active management. 1 plot hooks available.
+- r2s-occupied-town-2:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 0% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 1% of daily food need remains uncovered.
+- r2s-indebted-thorp-0 [FORM support -> strain]:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 4% of daily food need.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 4% of daily food need remains uncovered.
+- r2s-indebted-thorp-2 [FORM support -> self-sufficient]:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 6% of daily food need.
+  - new: ✓ VIABLE: Settlement is economically self-sufficient and historically plausible.
+- r2s-plague_onset-thorp-3 [FORM support -> self-sufficient]:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 3% of daily food need.
+  - new: ✓ VIABLE: Settlement is economically self-sufficient and historically plausible.
+- r2s-succession_void-city-3:
+  - old: ✓ VIABLE: Settlement can survive but has 3 operational dependencies that require active management. 1 plot hooks available.
+  - new: ✓ VIABLE: Settlement can survive but has 3 operational dependencies that require active management. 2 plot hooks available.
+- r2s-succession_void-metropolis-3:
+  - old: ✓ VIABLE: Settlement can survive but has 3 operational dependencies that require active management. 0 plot hooks available.
+  - new: ✓ VIABLE: Settlement can survive but has 3 operational dependencies that require active management. 1 plot hooks available.
+- r2s-monster_pressure-town-1:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 0% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 1% of daily food need remains uncovered.
+- r2s-religious_conversion-thorp-2:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 2% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 5% of daily food need remains uncovered.
+- r2s-religious_conversion-town-3:
+  - old: ✓ VIABLE: Settlement can survive but has 2 operational dependencies that require active management. 1 plot hooks available.
+  - new: ✓ VIABLE: Settlement can survive but has 2 operational dependencies that require active management. 2 plot hooks available.
+- r2s-slave_revolt-hamlet-1:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 8% of daily food need remains uncovered.
+- r2s-slave_revolt-village-0:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 0% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 1% of daily food need remains uncovered.
+- r2s-slave_revolt-village-2:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 4% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 3% of daily food need remains uncovered.
+- golden:thorp|germanic|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:thorp|latin|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:thorp|celtic|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:thorp|arabic|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:thorp|norse|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:thorp|slavic|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:thorp|east_asian|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:thorp|mesoamerican|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:thorp|south_asian|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:thorp|steppe|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:thorp|greek|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:thorp|mediterranean|desert|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 9% of daily food need remains uncovered.
+- golden:hamlet|germanic|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|germanic|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+- golden:hamlet|latin|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|latin|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+- golden:hamlet|celtic|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|celtic|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+- golden:hamlet|arabic|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|arabic|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+- golden:hamlet|norse|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|norse|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+- golden:hamlet|slavic|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|slavic|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+- golden:hamlet|east_asian|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|east_asian|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+- golden:hamlet|mesoamerican|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|mesoamerican|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+- golden:hamlet|south_asian|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|south_asian|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+- golden:hamlet|steppe|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|steppe|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+- golden:hamlet|greek|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|greek|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+- golden:hamlet|mediterranean|coastal|port|civilized|golden-master-v3:
+  - old: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 2% of daily food need.
+  - new: ✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 1% of daily food need.
+- golden:hamlet|mediterranean|mountain|road|civilized|golden-master-v3:
+  - old: △ VIABLE WITH PROVISIONING STRAIN: 6% of daily food need remains uncovered.
+  - new: △ VIABLE WITH PROVISIONING STRAIN: 7% of daily food need remains uncovered.
+
+### THE PROSPERITY: 0
+
+
+
+## N-14: A SHARE OF NOTHING IS NO SUPPORT (the chair's amendment of N-13 point 3 (f))
+
+The summary stays the support share's one maker (it divides the record's whole pounds it is handed); where that share
+rounds to nothing it takes the self-sufficient form. One condition in `viabilitySummary.js`; no key added. Over the
+1245, against unit 1's tree (`n11-share-moves.mjs compare`): places moved 2, the summary's line and form alone:
+- r2r-town-21: "✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 0% of daily food
+  need." -> "✓ VIABLE: Settlement is economically self-sufficient and historically plausible."
+- r2s-wartime-village-2: the same old line -> the same new line.
+No band, no stored figure, no other line. The pounds add up in all 919 places that grow less than they need.

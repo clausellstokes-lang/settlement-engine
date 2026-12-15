@@ -44,8 +44,8 @@ import { deriveSystemState } from '../domain/state/deriveSystemState.js';
 import { reconcileSettlementChange } from '../domain/settlementReconciliation.js';
 import { anonAtCap, incrementAnonFull, incrementAnonReroll } from '../lib/anonGenCounter.js';
 import { REFUSAL_REASONS, refusalOf } from '../lib/refusalReasons.js';
-import { engineRefusalOf } from '../lib/engineRefusal.js';
-import { GENERATION_INTENT_SAMPLE_FORK, intentOf } from '../lib/generationIntent.js';
+import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
+import { GENERATION_INTENT_SAMPLE_FORK, forkPrioritiesRolled, intentOf } from '../lib/generationIntent.js';
 import { isChunkLoadError } from '../lib/staleDeploy.js';
 import { DEFAULT_CONFIG } from './configSlice.js';
 import { anonDraftExpired } from './persistMerge.js';
@@ -201,7 +201,7 @@ async function inThreadGeneration(request, onStep) {
  * @param {(fn: (draft: any) => void) => void} set
  * @param {() => any} get
  * @param {string} [seedOverride]
- * @param {{ intent?: string, at?: string, promote?: string|number }} [options] `promote`
+ * @param {{ intent?: string, at?: string, promote?: string|number, forkPriorities?: string }} [options] `promote`
  *   names a SAVED ROW this forge lands on instead of a fresh draft — the phantom
  *   promotion of design §2.8, resolved and gated below. `intent` names WHO is asking
  *   (lib/generationIntent.js); only the anonymous daily cap reads it, and only to
@@ -209,7 +209,9 @@ async function inThreadGeneration(request, onStep) {
  *   lib/refusalReasons.js): it changes nothing about the generation and is stamped on
  *   any refusal this call records, so one page's two controls stop announcing one
  *   refusal twice. Omitting it leaves the record unkeyed and said by every surface,
- *   which is the behaviour every caller had before the field existed.
+ *   which is the behaviour every caller had before the field existed. `forkPriorities`
+ *   is read only under the sample fork's intent: `FORK_PRIORITIES_ROLLED` says the fork's
+ *   frozen birth rolled its priorities, so they are rolled again (lib/generationIntent.js).
  * @returns {Promise<any>} the activated settlement, or null when a gate refused
  */
 export async function generateSettlementAction(set, get, seedOverride, options) {
@@ -532,7 +534,13 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     // randomSliderMode true). Scoped by the same fail-closed `isSampleFork` as the
     // allowance exemption and the curated tier floor; the visitor's mode is not written.
     // tests/store/sampleForkPriorities.test.js.
-    ...(state.randomSliderMode === true && !isSampleFork ? { _randomizePriorities: true } : {}),
+    // ⛔ N5b IS NARROWED BY NAME (the chair's ruling of 2026-12-14): it stands letter for letter
+    // for every fork that states its priorities (the Founding Worlds, the Library's samples: they
+    // pass nothing). A SAMPLE FORK ROLLS ONLY WHERE ITS CALLER SAYS ITS FROZEN BIRTH ROLLED
+    // (`forkPrioritiesRolled`, an argument that fails closed): the exact replay of the landing's
+    // fixture, born with its priorities rolled, so that it forges the town the page shows.
+    // tests/ui/homeLanding.test.jsx.
+    ...((isSampleFork ? forkPrioritiesRolled(options) : state.randomSliderMode === true) ? { _randomizePriorities: true } : {}),
     ...(neighbor ? { _importedNeighbor: neighbor } : {}),
   });
 
@@ -614,6 +622,12 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     // "try once more" is false advice for a limit. `engineRefusalOf` maps the named codes.
     // A request the service cannot make yet (a neighbour, homebrew, a campaign) names what was
     // asked for (FU-3): `engineRefusalOf` builds the record's `{what}` from the refusal's inputs.
+    // A SESSION ANOTHER DEVICE HAS CLAIMED is the store's eviction to say (ENGINE-CURE 5, B1):
+    // its banner says why, and the lane records nothing of its own (its words advise a retry).
+    if (engineSessionSuperseded(genErr)) {
+      get().evictSession?.();
+      throw genErr;
+    }
     const engineSaid = engineRefusalOf(genErr);
     set(s => {
       s.lastRefusal = engineSaid

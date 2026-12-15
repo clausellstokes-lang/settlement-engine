@@ -17,7 +17,9 @@
  *      who has already spoken on the page (ONE QUOTE A PERSON A PAGE); the card's earlier tier first, then within it a temper
  *      not yet heard on the tab before one that has (ruling 9 as amended by V-8 (7)), then the rendezvous rank on the town's key.
  *      The speaker is spent the moment the card wins: a speaker is spent only where the card won its quote.
- *   3. WHAT IS SAID? The card's pools (`data/voices/saidLines.js`), less an INELIGIBLE line (a needs word with no atom),
+ *   3. WHAT IS SAID? (A person's card first picks one ground: the place, then the hearth on a draw, then, on THE LEAN's draw
+ *      (`lean.ownFirst`, PEOPLE VOICES 4), a ground whose line names what is the town's own, else the grounds by rank.)
+ *      The card's pools (`data/voices/saidLines.js`), less an INELIGIBLE line (a needs word with no atom),
  *      a line whose speaker rule does not take this speaker, and a version whose slot the card cannot fill; ASKED OF THE
  *      RECORD THROUGH THE ONE DOOR (`facts/drawDeclared.js`, the ranked mode: a line's `needs` and its version's), skipping a
  *      line already printed on the page. The version is the speaker's stored disposition (none reads transactional).
@@ -81,6 +83,8 @@ import { fnv1a32, mix32, rankRendezvous } from '../../kernel/proseHash.js';
 export const TEMPERS = Object.freeze(['welcoming', 'transactional', 'cautious', 'dismissive']);
 /** A person with no stored disposition speaks this version (`npcData.js :: dealingLineFor`'s own fallback). */
 export const DEFAULT_TEMPER = 'transactional';
+/** Missing home: one voice a page at most (N-95 point 2 (e)). */
+export const MISSING_HOME_POOL = 'person.roots-missing-home';
 /** The one audience that hears quotes (ruling 12). */
 export const OWNER_AUDIENCE = 'owner';
 
@@ -146,8 +150,8 @@ export function temperOf(npc) {
   return TEMPERS.includes(d) ? d : DEFAULT_TEMPER;
 }
 
-/** @param {Record<string, unknown>} npc @returns {{ id: string, name: string, role: string, temper: string }} */
-const speakerOf = (npc) => ({ id: str(npc.id), name: str(npc.name), role: str(npc.title) || str(officeAsHeld(npc)), temper: temperOf(npc) });
+/** @param {Record<string, unknown>} npc @param {unknown} [s] the town (U1b (3)) @returns {{ id: string, name: string, role: string, temper: string }} */
+const speakerOf = (npc, s) => ({ id: str(npc.id), name: str(npc.name), role: str(titleShownIn(str(npc.title) || str(officeAsHeld(npc)), /** @type {never} */ (s), npc.gender)), temper: temperOf(npc) }); // SOUTH ASIAN BUILD 2, U1b (3): the byline's role word in a town of the five
 
 /**
  * Whether a line's speaker rule takes this person on this card (the writer's `speaker` column; an unknown mouth takes no
@@ -372,18 +376,32 @@ function composePlan(s, options) {
    */
   const domainOf = (card, npc, tier0) => {
     const temper = temperOf(npc);
-    const lines = /** @type {VoiceLine[]} */ (card.pools.flatMap((p) => /** @type {Record<string, unknown>} */ (SAID_LINES)[p] || []));
-    return lines.flatMap((l) => {
+    // PEOPLE VOICES 1: a person's card reads its GROUNDS, each a pool with its own fill (its trade's pools the first); every
+    // other card its pools, as before
+    const sources = card.grounds ? card.grounds.map((g) => ({ pool: g.pool, ground: g.ground, tie: g.tie, fill: { ...card.fill, ...g.fill }, note: /** @type {{ note?: string | null }} */ (g).note || null }))
+      : card.pools.map((p) => ({ pool: p, ground: '', tie: null, fill: card.fill, note: null }));
+    return sources.flatMap((src) => /** @type {VoiceLine[]} */ (/** @type {Record<string, unknown>} */ (SAID_LINES)[src.pool] || []).flatMap((l) => {
       if (!speakerAdmits(l.speaker || [], npc, card, ctx, tier0)) return [];
       const v = l.versions[temper];
       // a version answered nowhere is out; a card-level word must hold for this card (ruling G1-1 (2)); a speaker never
       // speaks out of temper: another LINE is taken
       if (l.ineligible || v.ineligible || !cardAdmits(v, card)) return [];
-      const text = filled(v.text, card.fill);
-      if (text === null) return [];
-      return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [] }];
-    });
+      const raw = filled(v.text, src.fill);
+      if (raw === null) return [];
+      // a person ground's line may open on a power's slot, which prints its article in lower case: the head takes a capital
+      const text = card.grounds ? raw.charAt(0).toUpperCase() + raw.slice(1) : raw;
+      // PEOPLE VOICES 4 (THE LEAN): a version NAMES what is the town's own where it carries a slot the town fills
+      return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [], ground: src.ground, tie: src.tie, pool: src.pool, note: src.note, names: /\{\w+\}/.test(v.text) }];
+    }));
   };
+  // THE PAGE'S GROUNDS (N-78 point 1 (d), N-82 point 1 (d)): the grounds the person cards have spoken on, the ties spoken of
+  // (ONE SIDE OF A TIE SPEAKS OF IT ON A PAGE: N-77 point 3 (f)), and whether missing home has been said (one voice a page
+  // at most: N-95 point 2 (e))
+  /** @type {Set<string>} */ const pageGrounds = new Set();
+  /** @type {Set<string>} */ const pageTies = new Set();
+  let homeSaid = false;
+  /** @param {{ tie: string | null, pool: string }} d @returns {boolean} the entry may not be said on this page at all */
+  const barred = (d) => (!!d.tie && pageTies.has(d.tie)) || (d.pool === MISSING_HOME_POOL && homeSaid);
   /** @type {FactsLike | undefined} */ let factsNow;
   /**
    * THE CHAIR'S RULING V-6 (19:59 UTC): whether the card holds at least one line this person could say, the record's needs,
@@ -393,7 +411,7 @@ function composePlan(s, options) {
    * @param {VoiceCard} card @param {Record<string, unknown>} npc @param {boolean} tier0
    */
   const couldSay = (card, npc, tier0) => {
-    const domain = domainOf(card, npc, tier0).filter((d) => !taken.has(d.id));
+    const domain = domainOf(card, npc, tier0).filter((d) => !taken.has(d.id) && !barred(d));
     if (!domain.length) return false;
     // the door's own reading of the facts object (`drawDeclared.js` casts it so): factsOf's record is the FactsLike it asks
     if (factsNow === undefined) factsNow = /** @type {FactsLike} */ (/** @type {unknown} */ (facts()));
@@ -403,18 +421,48 @@ function composePlan(s, options) {
 
   /** @param {VoiceCard} card @param {Record<string, unknown>} npc @param {boolean} tier0 @returns {Quote | null} */
   const chooseLine = (card, npc, tier0) => {
-    const domain = domainOf(card, npc, tier0);
+    let domain = domainOf(card, npc, tier0).filter((d) => !barred(d));
     if (!domain.length) return null;
+    if (card.grounds) {
+      // A PERSON'S CARD PICKS ONE GROUND: of the grounds holding a free line the door admits, first those no card of the page
+      // has spoken on, ranked on the town's key and the card's id; then the line is drawn from that ground alone
+      if (factsNow === undefined) factsNow = /** @type {FactsLike} */ (/** @type {unknown} */ (facts()));
+      const now = factsNow;
+      const open = domain.filter((d) => !taken.has(d.id) && declarationAdmits(declarationOf(d), now).admitted);
+      const grounds = [...new Set(open.map((d) => d.ground))];
+      const fresh = grounds.filter((g) => !pageGrounds.has(g));
+      // PEOPLE VOICES 2: one who holds what they like or cannot stand of the place speaks on it first, where no card of the
+      // page has yet spoken on that side (so a page bears one of each at most, by the rule above)
+      // and, rarer, one who holds the hearth speaks of it first on a keyed draw (`hearth.first`) where it is fresh and no place is
+      const place = fresh.find((g) => g === 'likes' || g === 'dislikes')
+        || (fresh.includes('hearth') && drawOf(identity, `voices.hearth.first::${card.kind}:${card.id}`) < T.hearth.first ? 'hearth' : undefined);
+      // PEOPLE VOICES 4, THE LEAN (N-115 point 8 (c)): where the grounds to rank hold a line that names what is the town's own
+      // beside one that names nothing, a keyed draw (`lean.ownFirst`) ranks only the grounds that name, and the line is drawn
+      // from those that name; else the grounds rank as before. No ground is taken from a card: one that holds no ground that
+      // names speaks on what it holds
+      const toRank = fresh.length ? fresh : grounds;
+      const naming = new Set(open.filter((d) => d.names).map((d) => d.ground));
+      const own = toRank.filter((g) => naming.has(g));
+      const lean = !place && own.length > 0 && own.length < toRank.length && drawOf(identity, `voices.lean::${card.kind}:${card.id}`) < T.lean.ownFirst;
+      const ranked = place ? [place] : rankRendezvous(lean ? own : toRank, `${identity}::voices.ground::${card.kind}:${card.id}`, (g) => g);
+      if (ranked.length) domain = domain.filter((d) => d.ground === ranked[0] && (!lean || d.names));
+    }
     const drawn = drawDeclared(domain, { rankKey: `${identity}::voices.line::${card.kind}:${card.id}`, key: `${identity}::voices.line::${card.kind}:${card.id}`, taken, facts, poolId: 'voices.said', surface: 'voices' });
     if (!drawn.line) return null;
-    return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: /** @type {string} */ (drawn.text), speaker: speakerOf(npc), liar: null };
+    if (card.grounds) {
+      const d = /** @type {{ ground: string, tie: string | null, pool: string }} */ (/** @type {unknown} */ (drawn.line));
+      pageGrounds.add(d.ground);
+      if (d.tie) pageTies.add(d.tie);
+      if (d.pool === MISSING_HOME_POOL) homeSaid = true;
+    }
+    const note = /** @type {{ note?: string | null }} */ (/** @type {unknown} */ (drawn.line)).note; /* RUMORS 1: a whisper's suspicion carries the maker's note (N-107 point 2 (f)) */ return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: /** @type {string} */ (drawn.text), speaker: speakerOf(npc, s), liar: note ? { inTruth: note } : null };
   };
 
   /** @param {VoiceCard} card @param {Set<string>} tempers @returns {boolean} the card won a speaker (the cap counts it) */
   const speak = (card, tempers) => {
     if (liarCard && card === liarCard && liar) {
       const temper = temperOf(liar.npc);
-      quotes.set(ck(card), { kind: card.kind, id: card.id, tab: card.tab, lineId: str(liar.line.id), text: liar.text, speaker: speakerOf(liar.npc), liar: { inTruth: str(liar.line.inTruth) } });
+      quotes.set(ck(card), { kind: card.kind, id: card.id, tab: card.tab, lineId: str(liar.line.id), text: liar.text, speaker: speakerOf(liar.npc, s), liar: { inTruth: str(liar.line.inTruth) } });
       tempers.add(temper);
       outcome.set(ck(card), 'quote');
       speakers.set(ck(card), str(liar.npc.id));
@@ -476,4 +524,6 @@ function composePlan(s, options) {
   }
   return { quotes, outcome, speakers, order, cards };
 }
-import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { officeAsHeld } from '../../data/officeHolderForms.js'; import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3); CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+export { rootsLineOf } from './roots.js'; // PEOPLE VOICES 1 (N-96 point 2): the card's roots line rides the quote's own lazy import; at the end of the file, so no cited line moves
+export { bondLineOf } from './bonds.js'; // PEOPLE VOICES 2 (N-108 point 1 (b)): the card's bond line rides the same lazy import

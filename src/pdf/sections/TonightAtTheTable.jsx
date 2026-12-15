@@ -16,7 +16,7 @@ import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, GoldRule, HairRule } from '../primitives/Dense.jsx';
 import { NotesField } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
-import { composeTonightSheet, printsAsWant, secretLeadOf, TONIGHT_COPY } from '../../domain/summary/tonightSheet.js';
+import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, TONIGHT_COPY } from '../../domain/summary/tonightSheet.js';
 import { CrisisSections } from './CrisisSections.jsx';
 
 /** @param {{ children: string, color: string }} props */
@@ -30,7 +30,6 @@ function Eyebrow({ children, color }) {
 
 export function TonightAtTheTable({ settlement, narrativeMode }) {
   const sheet = composeTonightSheet(settlement);
-  const why = { seat: TONIGHT_COPY.seat, secret: TONIGHT_COPY.secret, cleric: TONIGHT_COPY.cleric };
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
@@ -61,7 +60,7 @@ export function TonightAtTheTable({ settlement, narrativeMode }) {
             <View key={p.name} style={{ marginBottom: 5, paddingLeft: 6, borderLeft: `1.5pt solid ${palette.border}` }} wrap={false}>
               <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10.5'] }}>{p.name}</Text>
               <Text style={{ ...type.italic, color: palette.muted, fontSize: pt['8.5'] }}>
-                {[p.role, p.castLabel || why[p.why]].filter(Boolean).join(' · ')}
+                {personTagOf(p)}
               </Text>
               {p.line ? (
                 <Text style={{ ...type.body, color: palette.second, fontSize: pt['9'], lineHeight: 1.3 }}>

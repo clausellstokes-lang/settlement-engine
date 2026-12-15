@@ -98,8 +98,8 @@ describe('K26: a stake row names its power by the one leaf, on the tab, the PDF 
       expect(reformed, `${seed}: the town holds the stake row the table names`).toBeDefined();
       const word = CRISIS_PAGE_COPY.stake[reformed.stake];
       const said = powerSentenceName(reformed.factionId);
-      // the tab: "<name> <word> · <reason>"
-      expectAbsentWithAnchor(tab, `${reformed.factionId} ${word} · ${reformed.reason}`, `${said} ${word} · ${reformed.reason}`, `${seed} tab`);
+      // the tab: "<name> <word>: <reason>" (sort 4, N-105 point 5: the middle dot gives way where its halves are one sentence)
+      expectAbsentWithAnchor(tab, `${reformed.factionId} ${word}: ${reformed.reason}`, `${said} ${word}: ${reformed.reason}`, `${seed} tab`);
       // the PDF: one Line per row, "<name> <word> · <reason>"
       const pdf = strings(CrisisSections({ settlement: s }));
       expectAbsentWithAnchor(pdf, `${reformed.factionId} ${word} · ${reformed.reason}`, `${said} ${word} · ${reformed.reason}`, `${seed} pdf`);
@@ -109,7 +109,7 @@ describe('K26: a stake row names its power by the one leaf, on the tab, the PDF 
       // KEEP: where the same town prints a power already named, it prints under its own name on all three
       if (plain) {
         const keep = `${plain.factionId} ${CRISIS_PAGE_COPY.stake[plain.stake]} · ${plain.reason}`;
-        expect(tab, `${seed} tab keeps ${plain.factionId}`).toContain(keep);
+        expect(tab, `${seed} tab keeps ${plain.factionId}`).toContain(`${plain.factionId} ${CRISIS_PAGE_COPY.stake[plain.stake]}: ${plain.reason}`);
         expect(pdf, `${seed} pdf keeps ${plain.factionId}`).toContain(keep);
         expect(journal, `${seed} journal keeps ${plain.factionId}`).toContain(`- **${plain.factionId}** ${CRISIS_PAGE_COPY.stake[plain.stake]}: ${plain.reason}.`);
       }

@@ -25,9 +25,12 @@
   "after-base: lastclose-true": "a line written after the instrument's base by the faults round or the last small round (FAULTS-DESKS point 64, FAULTS-ROWS point 65, LAST-VARIETY point 70) that is TRUE BY CONSTRUCTION wherever it prints, by a guarantee quoted here (CL21's proof (iii): every flagged thing guaranteed where the line prints, by its pool's key or by a declaration): (1) \"court or gaol\" in defense.generated.js is the ATOM'S OWN NAME in a line's `marks` (a declaration, not a printed sentence: the lines that carry it print only where a court or a gaol stands); (2) DS-DEF-3 Moderate v10 \"With no gaol at {settlement}, ...\" and (3) DS-DEF-3 Unsafe v4 \"{settlement} has no court and no gaol. ...\": each names the gaol only to deny it, and each declares `no court or gaol` in its own marks, so it prints only where neither stands; (4) to (6) the village Fish market's three cards (institutionDescVariants.js, FAULTS-ROWS FR20 (2): the catalogue line re-stated as the table's key, institutionalCatalog.js:178, and its twin \"... where salted and dried fish is sold ...\"; the pool #0's twin \"An open stall or small roofed market for salted and dried fish ...\") name the market their own house IS: BY THE POOL'S KEY (the card is the Fish market's own description). Banked BY HAND at the last close by the seat LASTCLOSE-DOORS under the chair's brief BRIEF-LASTCLOSE.md (the ruled ones) and the owner's word of 2026-11-18 ~19:07 UTC \"Yes to both\" (the refresh of the stored reference files), against the letter of the door's base rule, as record 405's rows, PT1's and the owner's four; owed after the release: each line declares through a door what guarantees it, and the row leaves",
   "after-base: owner-129-s14": "the same paragraph and slot as its shrunk row, re-keyed by identity: the owner's sentence in it changed on his deferral to the chair (ruling 129-S14, 2026-12-02: \"Generation seeds and private configuration are not shown on shared or gallery pages.\"); the word the row names ('market', in the paragraph's research sentence) and its line are unchanged. Banked through the door at the commit that changed the sentence (216d3ba94), against the letter of the door's base rule, as the precedents above were, under that ruling's grant that a register pinning legal text moves by its own door with the reason.",
   "after-base: culture-true-127": "this lane's truer rewording of three lines the line had banked (same file, same slot): the faith reading's words for a parish church and a cathedral are 'house(s) of worship' and 'great/grand temple' (CULTURE-TRUE 127, the owner's 'setting agnostic'), true wherever they print by the faith reading's own branches no draw door reads; banked BY HAND under the thirteenth chair's ruling 127-4 of 2026-11-30, against the letter of the door's base rule, as r3-code-c's were. THE MAPPING (4 stale rows out, 3 in, by the door's --shrink in the same commit): (a) siege 1913bc012cd632cc and temple 1913bc012cd632cc (one literal, the siege's access line) -> siege on its re-worded literal: the house of worship it names is the next village's, which the walker reads as no house here, so the temple claim has no successor and nothing is lost; (b) temple 5c535d42a6180dcb (the calm access line) and temple e4c16acab4725ffd ('No church building stands in ') leave with no successor: their re-worded lines name the neighbour's house and deny a house here, and the walker reads both clean; (c) religiousHouses 'house of worship' and 'houses of worship': the KIND_WORDS slot's re-worded words, under the hand-cure word religiousHouses (registered after the widening), where the old 'parish church(es)' read no row. (d) temple 'Temple Tithes & Rents' (src/domain/display/incomeDisplayName.js, banked under the chair's ruling 127-6): the income seam's label of the economy's key \"Church Tithes & Rents\", which the first register banks as [\"temple\", \"after-release\", \"Church Tithes & Rents\", \"2c676036d6df72e9\"] (economicState.js keeps the key, so that row stands): the same line under its new words, true wherever it prints because it prints only where the record carries that income row, held by tests/components/templeTithesWhereRowStands127.test.jsx. (e) BANKED ON THEIR PROOF, NOT ON A PRECEDENT ROW (the thirteenth chair's ruling 127-10 of 2026-11-30): three of U3's mint forms in src/data/holderTitleForms.js, clergy 'the senior priest' (the dean's form; its ground the parish churches, \"Parish churches (2-5)\", \"(10-30)\", \"(50-100+)\": 900 cards on C+V), clergy 'the chief priest' (the bishop's; the cathedral, \"Cathedral (10,000+ only)\" or \"Great cathedral\": 308 cards) and granary 'the granary keeper' (the granary reeve's; the granary, \"Town granary\": 300 cards). The old titles (\"the dean\", \"the bishop\", \"the granary reeve\") presumed the same things but stood under the walker's three-word floor, so no row was banked for them and none leaves. THE GROUND: every card that bears one of 127's forms is a card of the form's face and the face's house stands in its town, and the form prints only where the town holds a card bearing it: C 900 + V 900, 1,620 cards, 0 exceptions (docs/chair/2026-11-30/culture-titles/tools/forms-ground.mjs); held by tests/generators/cultureTrueFormsGround127.test.js (its mutant: a form on a card of another face reds). (f) BANKED ON ITS PROOF (the thirteenth chair's ruling 127-12 of 2026-11-30): temple 'High Temple Council' in src/data/governmentNameAliases.js, src/generators/power/rulingStructure.js and src/domain/seat/seatTable.js, U6b's birth name for the city's religious seat (the Ecclesiastical Council's, which stood under the walker's three-word floor, so no row maps out). THE GROUND: on C 900 + V 900 eight towns print it, all V cities, and every one holds a church (the faith reading's hasChurch: 8 of 8); held by tests/generators/highTempleCouncilGround127.test.js (its mutant: the church fact broken reds the law). THE CAVEAT, NAMED: the name is also the religious row's ALTERNATE form, so a transfer (a DM's event) could install it where no church stands, exactly as \"Ecclesiastical Council\" could below the walker's floor; the births never do. Held true by tests/components/faithTabChurch.test.jsx (54 views), tests/domain/faithAccessUnderSiege.test.js and tests/domain/tailCrisisBatch1.test.js; the rows leave by --shrink when the faith reading's words declare through a draw door. (g) THE CLERGY WORD WIDENED TO THE WOMAN'S FORMS 127 MINTS (the fourteenth chair's ruling 127-26 of 2026-12-01: \"127 may not shrink what a walker sees\"; registeredWords.js :: clergy reads \\bpriestess(?:es)?\\b), four NEW lines in BY HAND on their proof, each under this reason: clergy 'the senior priestess' and 'the chief priestess' (src/data/holderTitleForms.js): the dean's and the bishop's women's forms, ON 127-10's PROOF (item (e)): on C 900 + V 900 at 1ef21e695 every card bearing them is of its face and its house stands (496 of 496 the parish churches; 177 of 177 the cathedral), held by tests/generators/cultureTrueFormsGround127.test.js, whose banked-form reader already reads both women's forms; clergy 'the elder priestess' (src/data/holderTitleForms.js): the elder priest's woman's form, THE SAME CLAIM AS ITS BANKED ROW clergy 'the elder priest' (family; 127-6's form): the Priestly Guidance's minted face (mintTitles.js), 0 cards on C + V; clergy 'Étaín Sullivan, the priestess' (src/components/home/landingFixture.js, lf-033 re-made by its own script under 127-22): the line whose old words ('Étaín Sullivan, the priest', family 615bfcf163b21376) left by --shrink at 9cf6db08f, in its mint form (127-4's form, one to one); the fixture's own hook names her house of worship. Three lines that stood at the line 08bbea4e7 and the widened word newly sees ('the high priestess', registryProse.js, EventComposer.jsx) went in by the door, --bank family --base 08bbea4e7 --thing clergy, in the same commit.",
+  "after-base: look-twin": "the twin's mirror of a row the live Economics tab holds banked, the same literal under `family`, the same strip receiver under `not-a-draw`; banked by hand under the sixteenth chair's ruling of 2026-12-06 on DOSSIER-LOOK 3's STOP, against the letter of the door's base rule, as record 405's rows; it stands only while the twin and the live tab both stand; at the switch the live tab's row leaves in the switch's own commit and this row carries the same debt; owed: the line declares through a door when the family's atom has its getter",
   "after-base: words-2026-12": "the same paragraph and slot as its shrunk row, re-keyed by identity: a ruled rewording of the site's words (the words rulings RULED-1 to RULED-10; the seventeenth chair's ruling T-31, 2026-12-08). The thing it names is the thing its shrunk row named; no row under this reason names a thing its old line did not.",
   "after-base: site-library-2026-12": "a line written or reworded after the instrument's base that names the site's own Library page (where a person's saved settlements are kept), not a house of a town: it prints in the site's chrome and in no town's text (the seventeenth chair's ruling T-31, 2026-12-08).",
-  "after-base: site-verb-2026-12": "a line written or reworded after the instrument's base that uses the site's own verb, to forge a settlement (to make one on this site: the one verb of the words ruling RULED-10), not a smithy of a town: it prints in the site's chrome and in no town's text (the seventeenth chair's ruling T-31, 2026-12-08)."
+  "after-base: site-verb-2026-12": "a line written or reworded after the instrument's base that uses the site's own verb, to forge a settlement (to make one on this site: the one verb of the words ruling RULED-10), not a smithy of a town: it prints in the site's chrome and in no town's text (the seventeenth chair's ruling T-31, 2026-12-08).",
+  "after-base: guide-label-forge": "the Guide's Quick start names the printed label of the app's own control, \"Forge a draft\", letter for letter where the Guide must name it: to forge is the app's own verb for making a settlement (N-105 point 6), and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone).",
+  "after-base: guide-label-library": "the Guide's Quick start names the printed label of the app's own control, \"Save to Library\", letter for letter where the Guide must name it: the Library is the app's own page of saved settlements, and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone)."
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -58,32 +61,12 @@
     "a6ec01d45b3125d9"
    ]
   ],
-  "src/components/ConfigurationPanel.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "A random compatible subset is selected each time you forge.",
-    "59758a94a32237cd"
-   ]
-  ],
   "src/components/GenerateWizard.jsx": [
    [
     "smith",
     "after-base: site-verb-2026-12",
     "Forge a draft",
     "476fc65f72a0e16b"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again.",
-    "e74149a73c8d79e7"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Pick a mode to forge another.",
-    "8287b3d60cb2c327"
    ]
   ],
   "src/components/HomeHero.jsx": [
@@ -96,28 +79,22 @@
   ],
   "src/components/HowToUse.jsx": [
    [
+    "smith",
+    "after-base: guide-label-forge",
+    "Forge a draft",
+    "476fc65f72a0e16b"
+   ],
+   [
+    "house: library",
+    "after-base: guide-label-library",
+    "Save to Library",
+    "d8e0a9cad5af7690"
+   ],
+   [
     "garrison",
     "root",
     "Walls, garrison, threat response, fortification profile.",
     "d96bffe21fb8c51c"
-   ],
-   [
-    "house: library",
-    "family",
-    "Sliders, stress conditions, neighbour links, and the campaign library.",
-    "c640a3d4dd500da4"
-   ],
-   [
-    "house: library",
-    "family",
-    "tab is your campaign library. Your saves live here; campaigns, linking, and map placement come with Cartographer.",
-    "af29aa421228097d"
-   ],
-   [
-    "house: library",
-    "family",
-    "after generating to store a settlement in your library.",
-    "cbba1b85b2bee3f1"
    ],
    [
     "smith",
@@ -126,40 +103,10 @@
     "01485d154b7642d3"
    ],
    [
-    "temple",
-    "after-base: words-2026-12",
-    "step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excl",
-    "0a1a9d0df2ec99d6"
-   ],
-   [
-    "famine",
-    "after-base: words-2026-12",
-    ". Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each ac",
-    "38cc7ef051d547a9"
-   ],
-   [
-    "market",
-    "after-base: words-2026-12",
-    "A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers",
-    "fdc97ae8fe6ae993"
-   ],
-   [
-    "armedForce",
-    "after-base: words-2026-12",
-    "A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers",
-    "fdc97ae8fe6ae993"
-   ],
-   [
     "house: library",
     "after-base: site-library-2026-12",
     "In the Library",
     "55c9c6bf72db67ce"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Forge settlements that know about each other. The relationship type modifies the economic engine, power weights, and ins",
-    "66fc19ceef29e8d7"
    ],
    [
     "smith",
@@ -193,12 +140,6 @@
    ]
   ],
   "src/components/account/AccountDataPrivacySection.jsx": [
-   [
-    "house: library",
-    "family",
-    "Sign in or upgrade to import settlements into your library.",
-    "cac80ba9deeb6049"
-   ],
    [
     "house: library",
     "family",
@@ -414,14 +355,6 @@
     "833a8ac46f4adcac"
    ]
   ],
-  "src/components/dossier/WorkbenchFactionRename.jsx": [
-   [
-    "docks",
-    "root",
-    "Queued for review. Commit it from the Change Dock.",
-    "0e2a4c146663d5e7"
-   ]
-  ],
   "src/components/founders/FirstHundredPage.jsx": [
    [
     "smith",
@@ -462,18 +395,6 @@
     "family",
     "Clone the public-safe version into your library",
     "d648fdfb4431425e"
-   ],
-   [
-    "house: library",
-    "family",
-    "Importing a settlement into your library is a Cartographer feature",
-    "b47b2e0661690d55"
-   ],
-   [
-    "smith",
-    "family",
-    "Forge a settlement of your own",
-    "5dbbf1ab912a3912"
    ]
   ],
   "src/components/gallery/MapShareEditor.jsx": [
@@ -520,26 +441,12 @@
     "4b089af875d12f18"
    ]
   ],
-  "src/components/generate/WizardOutputToolbar.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Forge a new draft from the same configuration. The current draft is discarded.",
-    "4e94cd7d772246a1"
-   ]
-  ],
   "src/components/generate/characterPresets.js": [
    [
     "garrison",
     "root",
     "Heavily garrisoned; spartan",
     "d83f4516868c1a74"
-   ],
-   [
-    "temple",
-    "root",
-    "Church controls civic life",
-    "998aa473ab88a1ca"
    ],
    [
     "house: hunter's lodge",
@@ -551,27 +458,15 @@
   "src/components/generate/nextSteps.js": [
    [
     "house: library",
-    "family",
-    "Save it to your library",
-    "6a0b2020e608c7c2"
+    "after-base: site-library-2026-12",
+    "Save to Library",
+    "d8e0a9cad5af7690"
    ],
    [
     "house: library",
-    "family",
-    "You've reached your library's save cap.",
-    "bd27180fc66cc163"
-   ],
-   [
-    "house: library",
-    "family",
-    "Drag it from your library onto the map to link trade and neighbours.",
-    "8cf3b6cdd8c39050"
-   ],
-   [
-    "house: library",
-    "family",
-    "Save it first, then drag it from your library to link trade and neighbours.",
-    "ca731a16f5646fbd"
+    "after-base: site-library-2026-12",
+    "Your library is full. Free a slot or upgrade.",
+    "7671c54548e747fa"
    ]
   ],
   "src/components/home/LandingArtifacts.jsx": [
@@ -639,43 +534,43 @@
     "granary",
     "root",
     "Ask a table what happened after they burned the granary. In most worlds, nothing: the fire was a scene, and the scene is",
-    "db7ef10eaedf3974"
+    "9014c8c9849cc31a"
    ],
    [
     "garrison",
     "root",
     "Ask a table what happened after they burned the granary. In most worlds, nothing: the fire was a scene, and the scene is",
-    "db7ef10eaedf3974"
+    "9014c8c9849cc31a"
    ],
    [
     "mill",
     "root",
     "Ask a table what happened after they burned the granary. In most worlds, nothing: the fire was a scene, and the scene is",
-    "db7ef10eaedf3974"
+    "9014c8c9849cc31a"
    ],
    [
     "watch",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working houses, the mill, the forge, the church, the",
-    "d364bb226304c7a7"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
+    "0e30b95f37b5c937"
    ],
    [
     "mill",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working houses, the mill, the forge, the church, the",
-    "d364bb226304c7a7"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
+    "0e30b95f37b5c937"
    ],
    [
     "temple",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working houses, the mill, the forge, the church, the",
-    "d364bb226304c7a7"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
+    "0e30b95f37b5c937"
    ],
    [
     "smith",
     "family",
-    "It is also somewhere to go. A city here is quarter after quarter of working houses, the mill, the forge, the church, the",
-    "d364bb226304c7a7"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
+    "0e30b95f37b5c937"
    ],
    [
     "temple",
@@ -693,13 +588,13 @@
     "house: tannery",
     "after-base: words-2026-12",
     "The five priority sliders don&rsquo;t guarantee institutions. They shift their probability and interact, so a high-Relig",
-    "169ced54dd79f279"
+    "c8f7f95d39251cf7"
    ],
    [
     "famine",
     "after-base: words-2026-12",
-    "Two stresses together make a third, named thing. Famine in a politically fractured town becomes food distribution contes",
-    "ea5aa72ba93b3a35"
+    "Two stresses together make a third, named thing. Famine in a politically fractured settlement becomes food distribution ",
+    "ac2a0333ed2d2c2d"
    ],
    [
     "famine",
@@ -712,12 +607,6 @@
     "after-base: words-2026-12",
     "pressures: the directional strain on the settlement, each carrying its own reasons, so &ldquo;high external threat&rdquo",
     "3bfbfa7eb437493b"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    ", is forged from a fixed seed, and a test fails the build if it comes out different. You can forge it yourself at the bo",
-    "0e26e6f7ddeae69f"
    ]
   ],
   "src/components/howto/ForgeExactDemo.jsx": [
@@ -730,8 +619,8 @@
    [
     "smith",
     "family",
-    "Forge this exact town",
-    "cf55a2f111ede667"
+    "Forge this exact settlement",
+    "38a9451135e612ee"
    ]
   ],
   "src/components/howto/LivingWorldTab.jsx": [
@@ -760,12 +649,6 @@
     "family",
     "Forge a settlement",
     "4b089af875d12f18"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "The best way to see where this is going is to forge one.",
-    "ec04efc5b5599505"
    ]
   ],
   "src/components/instant/InstantWorldEntry.jsx": [
@@ -1016,8 +899,8 @@
    [
     "famine",
     "word",
-    "Each bar shows how ready the settlement is for that threat, as judged at the first survey; Disasters & Famine is re-judg",
-    "bb49c513afbb2c39"
+    "; Disasters & Famine is re-judged as your campaign goes on",
+    "f0249adf0ea978bb"
    ]
   ],
   "src/components/new/tabs/EconomicsTab.jsx": [
@@ -1046,6 +929,22 @@
     "word",
     "This place leans on its spellcasters: some of what it eats or makes, or some of the trouble it keeps at bay, depends on ",
     "e2581ae22f168324"
+   ]
+  ],
+  "src/components/new/tabs/ServicesTab.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a settlement to see available services.",
+    "bffce3c33dfc5808"
+   ]
+  ],
+  "src/components/new/tabs/ViabilityTab.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "No coherence data available. Forge a settlement first.",
+    "a84e75cc65a62eb7"
    ]
   ],
   "src/components/new/tabs/WarTab.jsx": [
@@ -1078,6 +977,26 @@
     "family",
     "An army is abroad, besieging",
     "13cc788f04e62473"
+   ]
+  ],
+  "src/components/organic/proving/economicsView.js": [
+   [
+    "famineToCome",
+    "after-base: look-twin",
+    "A few households still go short, and a bad season would leave more of them hungry.",
+    "cfea0dc4b97b3d2c"
+   ],
+   [
+    "famineToCome",
+    "after-base: look-twin",
+    "Some households still go short, and a bad season would leave more of them hungry.",
+    "0472acdb359dd1ea"
+   ],
+   [
+    "famineToCome",
+    "after-base: look-twin",
+    "Many households go short, and a bad season would bring real hunger.",
+    "00b8c0b243849636"
    ]
   ],
   "src/components/organic/samples/PricingSample.jsx": [
@@ -1204,6 +1123,14 @@
     "e3a2a283b896c272"
    ]
   ],
+  "src/components/organic/samples/look/LookRail.jsx": [
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "Save to Library",
+    "d8e0a9cad5af7690"
+   ]
+  ],
   "src/components/organic/samples/registry.jsx": [
    [
     "house: library",
@@ -1224,8 +1151,8 @@
    [
     "house: library",
     "after-base: site-library-2026-12",
-    "Open a settlement from the Library to show it here.",
-    "6b4073c49958532e"
+    "Open a settlement from the Library.",
+    "07912b09d91c0faf"
    ]
   ],
   "src/components/session/SessionMode.jsx": [
@@ -1318,20 +1245,6 @@
     "after-base: site-library-2026-12",
     " in your Library, unassigned. The rest of the campaign is deleted with it",
     "fe1ffd9e6115b12f"
-   ]
-  ],
-  "src/components/settlements/CampaignImportPanel.jsx": [
-   [
-    "granary",
-    "root",
-    "One event per line works best. For example:\nThe famine struck Ashford in the third winter.\nThe party bought grain and sa",
-    "da5a086b1afccc76"
-   ],
-   [
-    "famine",
-    "word",
-    "One event per line works best. For example:\nThe famine struck Ashford in the third winter.\nThe party bought grain and sa",
-    "da5a086b1afccc76"
    ]
   ],
   "src/components/settlements/DestroySettlementControl.jsx": [
@@ -11273,6 +11186,60 @@
     "family",
     "Merchant Hunters Lodge",
     "8317f176423f6514"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a settlement",
+    "4b089af875d12f18"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forges a new settlement from the current settings.",
+    "a08dbf77832d9c15"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Changes the forge's settings, such as size, sliders, and options.",
+    "708da49c3b841028"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Turns one institution on or off in the forge's settings.",
+    "4c89cc196e6cb7ad"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Turns a whole institution category on or off in the forge's settings.",
+    "7a258cc120c2b2b9"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Turns one trade good on or off in the forge's settings.",
+    "1c067424e51dce49"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Turns one service on or off in the forge's settings.",
+    "74548dddae9d6a0e"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Restores all of the forge's choices to their defaults.",
+    "5c93cebb6e5348dd"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "Saves one imported campaign whole, and adds it to the library only after the save is confirmed.",
+    "1cbd0c030a268c49"
    ]
   ],
   "src/domain/compendium/searchIndex.js": [
@@ -16909,12 +16876,6 @@
     "6a9c55083574a78f"
    ],
    [
-    "mill",
-    "root",
-    "A commercial powered mill cutting planks and beams for the building trade at regional scale, with a permanent crew.",
-    "8b3660f9f1606306"
-   ],
-   [
     "watch",
     "root",
     "A hidden trade in contraband and forbidden goods, meeting where the watch does not look.",
@@ -21287,6 +21248,14 @@
     "family",
     "the character's title is faction-token prose (\"Thieves' Guild Master\"); leaving it stale renders a member chip that stil",
     "80c1d724586bc2a7"
+   ]
+  ],
+  "src/domain/factions/clergyLines.js": [
+   [
+    "clergy",
+    "after-base: close-true",
+    "Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage ",
+    "0b709a73d26a9ccb"
    ]
   ],
   "src/domain/facts/beneathTheWalls.js": [
@@ -27011,12 +26980,6 @@
   ],
   "src/generators/power/claimStanding.js": [
    [
-    "clergy",
-    "after-base: close-true",
-    "Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage ",
-    "0b709a73d26a9ccb"
-   ],
-   [
     "practitioner",
     "after-base: close-false",
     "Magical practitioners are consulted but not formally empowered. Their influence is advisory, transactional, and quietly ",
@@ -28800,6 +28763,11 @@
   [
    "src/components/new/tabs/EconomicsTab.jsx",
    "revenuesOffTheLists(s)",
+   "not-a-draw"
+  ],
+  [
+   "src/components/organic/proving/EconomicsLedger.jsx",
+   "orderByName(revenuesOffTheLists(s), (r) => r.text)",
    "not-a-draw"
   ],
   [

@@ -477,9 +477,9 @@ export async function handleAuthRecovery(
                 "",
                 `  ${actionLink}`,
                 "",
-                "If this wasn't you, ignore this email — your password is unchanged.",
+                "If this wasn't you, ignore this email. Your password is unchanged.",
                 "",
-                "— SettlementForge",
+                "SettlementForge",
               ].join("\n"),
             );
           }

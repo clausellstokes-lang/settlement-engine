@@ -67,8 +67,8 @@ describe('FORCED-A (2) in the configuration: what a required house\'s settings d
     expect(town.institutions.some((/** @type {any} */ i) => i.name === WIZ), 'anti-vacuity: the require kept the excluded house').toBe(true);
     for (const publicDossier of [false, true]) {
       const r = render(<InstitutionsTab settlement={town} publicDossier={publicDossier} />);
-      expect(r.getByTestId('institutions-stack'), 'anti-vacuity: the tab rendered its houses').toBeTruthy();
-      expect(/Not placed:|Kept although excluded:/.test(r.container.textContent)).toBe(false); // anchored: the stack above is the same render
+      expect(r.getAllByTestId('institution-card').length, 'anti-vacuity: the tab rendered its houses').toBeGreaterThan(0); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's houses
+      expect(/Not placed:|Kept although excluded:/.test(r.container.textContent)).toBe(false); // anchored: the houses above are the same render
       cleanup();
     }
   }, 120000);

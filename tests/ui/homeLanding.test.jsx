@@ -773,3 +773,54 @@ describe("HomeLanding: the phone link's tap target (ruling 4, site-page landing,
     expect(link.style.paddingTop).toBe('0px');
   });
 });
+
+// ── THE EXACT FORGE, ON THE LANDING AND ON THE GUIDE (the chair's ruling of 10:24 UTC on 2026-12-14) ──
+// The promise under the frozen sample, "Forge this exact settlement": FOR A VISITOR WITH NO ACCOUNT AND FOR A
+// SIGNED-IN READER ALIKE, THE BUTTON'S OUTPUT EQUALS THE FROZEN ARTIFACT, OR THE BUTTON SAYS WHY NOT; THE
+// GUIDE'S DEMO (howto/ForgeExactDemo.jsx) ALIKE. Both replay `fixture.forge` whole as a curated fork, and
+// say from the fixture's own recorded mode that its frozen birth rolled its priorities (lib/generationIntent.js),
+// since a fork that says nothing keeps its stated priorities (N5b, narrowed by the same ruling). The landing
+// carries ONE sample with the button (MiniDossierCard, the frozen fixture), within a visitor's reach, so it must
+// forge: no sample of the landing meets the ceiling's refusal today. Run on the real store and the real lane.
+describe('the exact forge, on the landing and on the Guide: the frozen artifact for every reader', () => {
+  /** The frozen artifact as the page prints it: the town's name, tier and population, and its people with their goals. */
+  const frozen = () => ({
+    name: fixture.town.name, tier: fixture.town.tier, population: fixture.town.population,
+    people: fixture.town.hooks.filter((h) => h.kind === 'NPC').map((h) => `${h.lead.split(', ')[0]}${h.rest}`),
+  });
+  /** The same of the forged town, its people read by the names the artifact prints. */
+  const forgedAs = (town, names) => ({
+    name: town?.name, tier: town?.tier, population: town?.population,
+    people: names.map((n) => {
+      const npc = (town?.npcs || []).find((p) => p?.name === n);
+      return npc ? `${n} · goal: ${npc.goal.short.replace(/\.$/, '').toLowerCase()}.` : `${n}: not among the forged town's people`;
+    }),
+  });
+  const SURFACES = [
+    ['the landing\'s button', async () => (await import('../../src/components/home/LandingArtifacts.jsx')).MiniDossierCard],
+    ['the Guide\'s demo', async () => (await import('../../src/components/howto/ForgeExactDemo.jsx')).default],
+  ];
+  for (const [surface, load] of SURFACES) {
+    test(`${surface}: a visitor with no account and a signed-in reader each forge the frozen artifact`, async () => {
+      const { fireEvent, waitFor } = await import('@testing-library/react');
+      const { useStore } = await import('../../src/store/index.js');
+      const Surface = await load();
+      const want = frozen();
+      expect(want.people.length, 'the artifact names no one').toBeGreaterThan(0);
+      expect(['hamlet', 'village', 'town'], 'the sample is within a visitor\'s reach').toContain(want.tier);
+      const names = fixture.town.hooks.filter((h) => h.kind === 'NPC').map((h) => h.lead.split(', ')[0]);
+      for (const tier of ['anon', 'free']) {
+        window.localStorage.clear(); // a fresh day: the daily count is not under test here
+        useStore.setState((s) => { s.auth.tier = tier; s.settlement = null; s.lastRefusal = null; });
+        expect(useStore.getState().auth.user).toBeNull();
+        render(<Surface onNavigate={() => {}} />);
+        fireEvent.click(screen.getByRole('button', { name: new RegExp(landing.brief.forgeExact) }));
+        await waitFor(() => expect(useStore.getState().settlement).toBeTruthy(), { timeout: 80_000, interval: 250 });
+        expect(useStore.getState().lastRefusal, `${tier}: the button refused a sample within reach`).toBeNull();
+        expect(forgedAs(useStore.getState().settlement, names), `${surface}, ${tier}: another town than the frozen artifact`).toEqual(want);
+        cleanup();
+      }
+      useStore.setState((s) => { s.auth.tier = 'anon'; });
+    }, 180_000);
+  }
+});

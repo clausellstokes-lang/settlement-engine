@@ -13,7 +13,7 @@
  *      a pending preview no longer bypasses canSubmit.
  *   3. A successful apply on a NARRATED save raises StaleNarrativeModal
  *      (the prose was written against the previous state). Raw saves get
- *      no modal. "Continue with raw simulation" closes without any AI
+ *      no modal. "Continue without narrative" closes without any AI
  *      call and without un-applying; "Regenerate narrative" calls
  *      requestNarrative(activeSaveId). A batch apply fires the modal
  *      ONCE for the whole batch, labelled "N changes".
@@ -255,7 +255,7 @@ describe('EventComposer — post-apply staleness modal', () => {
     // dialog — "Add NPC" also exists as an <option> in the Event dropdown.)
     expect(within(dialog).getByText('Add NPC')).toBeTruthy();
 
-    fireEvent.click(screen.getByText('Continue with raw simulation'));
+    fireEvent.click(screen.getByText('Continue without narrative'));
     expect(screen.queryByRole('dialog')).toBeNull();
     // No AI call, and the event stays applied (no further store calls).
     expect(state.requestNarrative).not.toHaveBeenCalled();

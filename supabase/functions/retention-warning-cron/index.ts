@@ -20,12 +20,12 @@
  * when the claim is new, and RELEASES the claim if the send fails, so an account is
  * warned at most once per expiry date and a transient failure retries next night.
  *
- * THE MAIL SEAM (fold coordination). The send goes through send-email with template
- * 'retention_warning', registered by the Wave E adapter on a PARALLEL branch — NOT
- * folded here. Until Wave E lands (and admits 'retention_warning' to send-email's
- * ANON_OK_TEMPLATES so a JWT-less cron may supply the recipient), every send returns
- * unknown_template and the sweep records it as a failure (claim released), inert by
- * construction. Code against the template NAME; the transport is Wave E's to finish.
+ * THE MAIL SEAM. The send goes through send-email with template 'retention_warning',
+ * which send-email admits for this sweep alone: the request carries this function's
+ * own RETENTION_WARNING_CRON_SECRET in the x-cron-secret header (never a bearer), and
+ * its payload is exactly the one placeholder the template reads, `retentionUntil`, the
+ * expiry date as YYYY-MM-DD. A warning counts as sent only where send-email answers
+ * `ok: true`; any other answer is a failure and the claim is released.
  *
  * The handler is exported with an injectable `deps` seam (adminClient / now /
  * envSecret / resolveEmail / sendWarning) so index.test.ts can drive it without real
@@ -76,28 +76,27 @@ async function defaultResolveEmail(adminClient: any, userId: string): Promise<st
 }
 
 /**
- * Default send seam — POST send-email with template 'retention_warning'. INERT
- * until the Wave E adapter registers that template (returns unknown_template today).
+ * Default send seam: POST send-email with template 'retention_warning', proving the
+ * sweep's own secret. Sent only where the answer's body says `ok: true`.
  */
 async function defaultSendWarning(
   recipient: string,
   payload: Record<string, unknown>,
 ): Promise<{ ok: boolean; reason?: string }> {
   const base = Deno.env.get("SUPABASE_URL") ?? "";
-  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const secret = (Deno.env.get("RETENTION_WARNING_CRON_SECRET") ?? "").trim();
   try {
     const res = await fetch(`${base}/functions/v1/send-email`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${key}`,
-        "apikey": key,
+        "x-cron-secret": secret,
       },
       body: JSON.stringify({ template: "retention_warning", recipient, payload }),
       signal: AbortSignal.timeout(10_000),
     });
     const body = await res.json().catch(() => ({}));
-    return { ok: res.ok && body?.ok !== false, reason: body?.reason };
+    return { ok: res.ok && body?.ok === true, reason: body?.reason };
   } catch (e) {
     return { ok: false, reason: e instanceof Error ? e.message : String(e) };
   }
@@ -315,7 +314,7 @@ async function sweepAndWarn(
       failed += 1;
       continue;
     }
-    const res = await sendWarning(email, { expiresOn: g.warnForDate, count: g.count });
+    const res = await sendWarning(email, { retentionUntil: g.warnForDate });
     if (res.ok) {
       sent += 1;
     } else {

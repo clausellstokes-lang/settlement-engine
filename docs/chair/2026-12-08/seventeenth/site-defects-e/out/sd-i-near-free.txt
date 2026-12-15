@@ -1,0 +1,10 @@
+== 390x844 (families blocking, 2px steps)
+  44-44: [2] made settlement, saved settlement
+  46-48: [3] gallery sub-pages, made settlement, saved settlement
+== 430x932 (families blocking, 2px steps)
+  44-46: [0] 
+  48-48: [1] made settlement
+  50-50: [2] made settlement, saved settlement
+  52-54: [3] gallery sub-pages, made settlement, saved settlement
+== 360x640 (families blocking, 2px steps)
+  44-44: [3] gallery sub-pages, made settlement, saved settlement

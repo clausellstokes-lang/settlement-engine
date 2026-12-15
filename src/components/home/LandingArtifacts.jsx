@@ -12,10 +12,14 @@
  *
  * ONE interactive artifact control (owner addition W-L2/5): the §02 "Forge this
  * exact town" button replays the fixture's recorded { seed, config } through the
- * SAME store forge action as every other generation — generateSettlement() owns
- * the anon cap guard and the counting, so there is no special path and no cap
- * bypass. At-cap anons route to the create surface, where the existing at-cap
- * treatment lives. All other chips remain decorative spans (§3.8).
+ * SAME store forge action as every other generation, AS A CURATED FORK (the
+ * chair's ruling of 2026-12-14), as its sister on the Guide does
+ * (howto/ForgeExactDemo.jsx): it asks the sample fork's intent and says, from the
+ * fixture's own recorded mode, that the frozen birth rolled its priorities, so
+ * every reader, with an account or without, is handed the town the page shows.
+ * Like every sample fork it is exempt from the daily count and passes the floor,
+ * never the ceiling; a refusal is said under the button. All other chips remain
+ * decorative spans (§3.8).
  *
  * Lives in the SAME lazy chunk as LandingBelowFold (its only importer) — the
  * store/gallery/fixture imports here never touch first paint.
@@ -44,6 +48,7 @@ import {
 import { useStore } from '../../store/index.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import { raisedHere, REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../lib/refusalReasons.js';
+import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../lib/generationIntent.js';
 import { trackLandingFixtureForge } from '../../lib/landingFunnelAnalytics.js';
 import { tl } from '../../copy/landing.js';
 import { fixture } from './landingFixture.js';
@@ -138,10 +143,10 @@ export function Chip({ tone, children, style }) {
 
 // ── The one interactive artifact control: Forge this exact town ─────────────
 // Replays fixture.forge.config + fixture.seed through the store's ONE forge
-// entry point. generateSettlement() enforces the anon daily cap and owns the
-// counting (a slot is consumed only when generation actually runs); an at-cap
-// anon is routed to the create surface where the existing at-cap/unlock
-// treatment renders — identical to the hero path, no special case.
+// entry point, as a curated fork (the chair's ruling of 2026-12-14): the lane's
+// sample fork exemptions apply (no daily count, the floor passed, the ceiling
+// held), and the frozen birth's rolled priorities are rolled again, so the
+// output is the frozen artifact or the lane's refusal, said under the button.
 function ForgeExactButton({ onNavigate }) {
   const generate = useStore(s => s.generateSettlement);
   const updateConfig = useStore(s => s.updateConfig);
@@ -176,7 +181,13 @@ function ForgeExactButton({ onNavigate }) {
       // `at` names WHERE the reader clicked (REVIEW-P F12): one store record was
       // painted by every mount on the page, so one refusal was announced twice. The
       // gate stamps this key; only this surface says what it raised.
-      const forged = await generate(fixture.seed, { at: REFUSAL_SURFACES.LANDING_ARTIFACTS });
+      // A CURATED FORK (the chair's ruling of 2026-12-14): the sample fork's intent, and the
+      // frozen birth's own recorded mode, so the replay rolls what the birth rolled.
+      const forged = await generate(fixture.seed, {
+        intent: GENERATION_INTENT_SAMPLE_FORK,
+        ...(fixture.forge.randomSliderMode === true ? { forkPriorities: FORK_PRIORITIES_ROLLED } : {}),
+        at: REFUSAL_SURFACES.LANDING_ARTIFACTS,
+      });
       // ⛔ A REFUSAL NEVER NAVIGATES. The old `finally` navigated on EVERY path, so a
       // refused or failed forge still threw the reader at /create with no settlement
       // and no reason — which is indistinguishable, from the chair, from nothing
@@ -272,9 +283,6 @@ export function MiniDossierCard({ onNavigate }) {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginTop: SP.md, flexWrap: 'wrap' }}>
           <ForgeExactButton onNavigate={onNavigate} />
-          <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>
-            {tl('brief.deterministic')}
-          </span>
         </div>
       </div>
     </div>

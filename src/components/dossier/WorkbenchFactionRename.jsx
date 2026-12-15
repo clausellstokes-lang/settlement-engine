@@ -84,7 +84,7 @@ export default function WorkbenchFactionRename({ entry }) {
     const intent = await queueEdit('rename-faction', { factionIndex, newName: draft });
     if (intent) {
       setOpen(false);
-      setNote({ tone: 'ok', text: 'Queued for review. Commit it from the Change Dock.' });
+      setNote({ tone: 'ok', text: 'Queued for review.' });
     } else {
       setNote({
         tone: 'warn',

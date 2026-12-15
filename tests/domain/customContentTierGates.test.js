@@ -139,6 +139,11 @@ describe('PIN 3 — nothing but the Event Composer reads the factions bucket', (
     // Destructuring, narrowed to a customContent right-hand side so an unrelated
     // `const { factions } = powerStructure` in the same file cannot false-red.
     /\{[^}]*\bfactions\b[^}]*\}\s*=\s*[\w?.]*customContent/,
+    // The Event Composer's own spelling since a74e3ffee (DOORS-DRAW): it reads the
+    // blob through `const library = customContentMayDraw() ? customContent : null`,
+    // so its read of the bucket is `library?.factions`. Re-pointed (JOIN-REDS 3,
+    // 2026-12-08) so the census still sees the one reader it names.
+    /\blibrary\s*\??\.\s*factions\b/,
   ];
 
   // The ONE legitimate reader: a user-action surface, not a generation path.
@@ -167,6 +172,7 @@ describe('PIN 3 — nothing but the Event Composer reads the factions bucket', (
       'const b = customContent.factions;',
       "const c = customContent['factions'];",
       'const { factions } = customContent;',
+      'const e = library?.factions || [];',
     ];
     READ_PATTERNS.forEach((pattern, i) => {
       expect(pattern.test(synthetic[i]), `pattern ${i} no longer matches its own example`).toBe(true);

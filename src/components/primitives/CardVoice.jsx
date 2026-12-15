@@ -59,12 +59,14 @@ const DM_INK = swatch['#4A1A4A'];
 const DM_LINE = Object.freeze({ borderLeft: `3px solid ${DM_INK}`, paddingLeft: 6, marginTop: 2, fontStyle: 'normal' });
 
 /**
- * @param {{ settlement?: any, kind: string, id: string | null | undefined, dm?: boolean, inset?: number | string }} props
+ * @param {{ settlement?: any, kind: string, id: string | null | undefined, dm?: boolean, inset?: number | string, byline?: boolean }} props
  *   `settlement`: the record (else the provider's: the dossier gives its record once); `dm`: whether this surface may
  *   show the DM's mark (the owner's screen: yes), without it the liar's card is silent; `inset`: the card's own left
- *   indent, so the line aligns with the card's text (placement only; the style is this component's)
+ *   indent, so the line aligns with the card's text (placement only; the style is this component's); `byline`: whether
+ *   the byline line is printed, true where it is not handed (E-83 ruling 1: false only where the speaker is the card's
+ *   own person, so the name is not said twice); everything else prints the same either way
  */
-export default function CardVoice({ settlement: own = null, kind, id, dm = true, inset = 0 }) {
+export default function CardVoice({ settlement: own = null, kind, id, dm = true, inset = 0, byline = true }) {
   const { audience, customTraditions, settlement: given = null } = useContext(VoicesAudienceContext);
   const settlement = own || given;
   const owner = audience === 'owner' && !!settlement && !!id;
@@ -80,12 +82,40 @@ export default function CardVoice({ settlement: own = null, kind, id, dm = true,
       <span style={{ fontStyle: 'italic' }}>{`“${quote.text}”`}</span>
       {/* R3-8 (the chair's ruling at 2d243dac6): the attribution is a BYLINE on its own line, `Name, role`, no dash; the
           print twin says the same words (`pdf/primitives/CardVoice.jsx`) */}
-      <div data-testid="card-voice-by" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{role ? `${name}, ${role}` : name}</div>
+      {byline && <div data-testid="card-voice-by" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{role ? `${name}, ${role}` : name}</div>}
       {quote.liar && (
         <div data-testid="card-voice-dm" data-layer="dm" style={{ ...DM_LINE, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>
           <span style={{ fontWeight: 800, color: DM_INK, letterSpacing: '0.04em' }}>DM</span>{` In truth, ${quote.liar.inTruth}.`}
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * A PERSON'S ROOTS, ONE SHORT LINE ON THE CARD'S FACE (N-96 point 2; PEOPLE VOICES 1): the page's plain voice, not a quote,
+ * from the one fact the voices read (`domain/voices/roots.js :: rootsLineOf`), so the line and a quote never tell two
+ * stories. ON THE OWNER'S PAGE ALONE, by the same audience as the quote: a reader's page prints nothing (ruling 12; N-96
+ * point 2 (e)), and the line rides the quote's own lazy import, so the first paint carries nothing more.
+ * THE BOND BESIDE IT (N-108 point 1 (b); PEOPLE VOICES 2): one short line more, under the roots line, from the bonds' one
+ * door (`domain/voices/bonds.js :: bondLineOf`), on the same terms: the owner's page alone; none for one who holds no bond.
+ * @param {{ settlement?: any, npc: Record<string, unknown> | null | undefined, inset?: number | string }} props
+ */
+export function CardRoots({ settlement: own = null, npc, inset = 0 }) {
+  const { audience, settlement: given = null } = useContext(VoicesAudienceContext);
+  const settlement = own || given;
+  const owner = audience === 'owner' && !!settlement && !!npc;
+  const mod = useVoicesModule(owner);
+  const mobile = useIsMobile();
+  if (!owner || !mod) return null;
+  const line = mod.rootsLineOf(settlement, npc);
+  const bond = mod.bondLineOf(settlement, npc);
+  if (!line && !bond) return null;
+  const style = { marginTop: 4, paddingLeft: inset, fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, lineHeight: 1.4 };
+  return (
+    <>
+      {line && <div data-testid="card-roots" style={style}>{line}</div>}
+      {bond && <div data-testid="card-bond" style={line ? { ...style, marginTop: 0 } : style}>{bond}</div>}
+    </>
   );
 }

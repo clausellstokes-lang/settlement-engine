@@ -1,0 +1,98 @@
+/*
+ * signinSheet.css: THE SIGN-IN FAMILY'S RULES OF ITS OWN (SITE-PAGE SIGNIN 2; the seventeenth chair's plate, ruled
+ * 2026-12-08). Every selector under `.sg`, under the grammar's law (no corner, no shadow, no colour literal, no text
+ * under the floors); held by tests/design/siteGrammarSheet.test.js. Imported by SignInSheet.jsx and by AuthModal.jsx
+ * (the pop-up's panel), each after siteGrammar.css, so it arrives with the family's own chunks. A rule that overrides a device names the device's own
+ * class too (one class more), because in a build the grammar's sheet may load after this one.
+ *
+ * What no device of the grammar serves, and so stands here:
+ *   - the plate narrowed to the form's column: 460 px (layout.form, the grammar's `.sg-field`) in a box of
+ *     460 + 2 x 56 = 572 px at the desk, centred; edge to edge on a phone (the grammar's own phone sheet);
+ *   - the name line: the kicker's place and ink, the brand never respelled (no capitals);
+ *   - a text field the full column, 16 px, 44 px tall (the grammar draws `select` only);
+ *   - the checkbox's row, the reveal button's place in the password field;
+ *   - an error in rubric ink;
+ *   - the "OR" divider: the label voice between two hairlines;
+ *   - the closing line, as prose.
+ */
+
+/* the plate: the form's column; no padding above the name line (the painting's band above the sheet is the
+   grammar's and stays), so every control whole on today's first screen stays whole (SITE-PAGE SIGNIN 3, unit (1)) */
+.sg .sg-sheet.sg-signin-sheet { max-width: 35.75rem; padding-top: 0; }   /* 572 px: 460 + 2 x 56 */
+@media (max-width: 600px) { .sg .sg-sheet.sg-signin-sheet { max-width: none; } }
+
+/* the head: the name line, then the title; the deck follows where the form prints it */
+.sg .sg-head.sg-signin-head { margin: 0 0 var(--space-2); }
+.sg .sg-kicker.sg-signin-name { text-transform: none; letter-spacing: 0; }   /* the brand is not respelled */
+
+/* the form's column: one device under another */
+/* the column's rhythm: 8 px between its devices, 4 px from a field's label to its field (the label binds to its
+   field; a 44 px control carries its own air) */
+.sg .sg-signin-form { display: flex; flex-direction: column; gap: var(--space-2); max-width: 28.75rem; }
+.sg .sg-signin-form .sg-deck { margin: 0; }
+.sg .sg-signin-form .sg-notice { margin: 0; }
+.sg .sg-signin-sheet > .sg-notice { margin: var(--space-2) 0 var(--space-2); }
+
+/* the field: the full column, 16 px, 44 px tall */
+.sg .sg-field.sg-signin-field { max-width: none; }
+.sg .sg-field.sg-signin-field .sg-field-label { margin-bottom: var(--space-1); }
+.sg .sg-signin-input {
+  display: block; width: 100%; min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px;   /* index.css: inputs at 16 px */
+  color: var(--oc-ink-strong);
+  background: var(--sem-page-bg);
+  border: 1px solid var(--oc-btn-border);   /* BORDER_STRONG: the interactive boundary, 3:1 */
+  border-radius: 0;
+}
+.sg .sg-signin-input--secret { padding-right: 3.5rem; }   /* room for the reveal button */
+.sg .sg-signin-secret { position: relative; }
+.sg .sg-signin-reveal { position: absolute; top: 50%; right: var(--space-1); transform: translateY(-50%); }
+
+/* the checkbox's row */
+.sg .sg-signin-check {
+  display: flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer;
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong);
+}
+.sg .sg-signin-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--color-gold-500); cursor: pointer; }
+
+/* a plain action at its own width, at the column's start */
+.sg .sg-signin-aside { display: flex; justify-content: flex-start; }
+
+/* the notices: an error in rubric ink; the refusal's rubric in rubric ink */
+.sg .sg-notice.sg-signin-note--error { color: var(--oc-rubric); }
+.sg .sg-label.sg-signin-rubric { color: var(--oc-rubric); }
+
+/* "OR": the label voice between two hairlines */
+.sg .sg-signin-or { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--oc-ink-secondary); }
+.sg .sg-signin-or-line { flex: 1; height: 0; border-top: 1px solid var(--oc-ink-hairline); }
+
+/* a line of the form's own prose (Reset's lookup and question lines): the body's reading voice, 16 px; the question
+   itself in the weight it has today */
+.sg .sg-signin-form .sg-signin-prose { margin: 0; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
+.sg .sg-signin-form .sg-signin-prose.sg-signin-question { font-weight: 600; }
+
+/* the local-mode line (a build with no sign-in service) */
+.sg .sg-signin-form .sg-help-line { margin: 0; }
+
+/* the closing line, as prose */
+.sg .sg-signin-foot { margin: var(--space-4) 0 0; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
+
+/* THE SHORT PAGES' LINES STAND IN THE MIDDLE (SITE-PAGE SIGNIN 17; the owner's answer, the chair's E-48 point 8 (b), the
+   fourth). The sheet (`.sg-signin-sheet`) is drawn by SignInSheet alone, which the three pages a mail leads to use (New
+   password, Verify email, Email confirmed) and no form of the pop-up does: on them the head (the name line, the heading,
+   the line under it), the lines of words, a notice's words and the closing line are set to the centre, at the desk and on
+   a phone. A field, its own words, a button and a notice's box keep their place. */
+.sg .sg-signin-sheet .sg-signin-head,
+.sg .sg-signin-sheet .sg-signin-prose,
+.sg .sg-signin-sheet .sg-help-line,
+.sg .sg-signin-sheet .sg-notice,
+.sg .sg-signin-sheet .sg-signin-foot { text-align: center; }
+
+/* the other ways in, stacked, the full column */
+.sg .sg-signin-ways { display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* the pop-up (SITE-PAGE SIGNIN 7): the sign-in dialog's panel stands in a `.sg` wrapper of its own; the dialog's body
+   already sets the panel's margins (it is the dialog's frame), so the root's page padding is zeroed there, at the
+   desk and on a phone */
+.sg.sg-signin-modal { padding: 0; }

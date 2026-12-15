@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { mentionScopeFor } from '../../domain/dossier/linkMentions.js';
@@ -24,10 +24,13 @@ import { mentionScopeFor } from '../../domain/dossier/linkMentions.js';
  *        tabs it builds the mention scope (X-20 (d)): a link renders only for an object the
  *        viewer may open (its tab is present and, in a player or public view, it survives the
  *        public projection); otherwise EntityLink and the mention linker print plain text.
- * @returns {{ index: object, navigateToEntity: (id: string) => void, scope: object }}
+ * @returns {{ index: object, navigateToEntity: (id: string) => void, scope: object, focusHeld: { target: object|null }|null }}
+ *        `focusHeld`, on a reader's page alone: the focus target the app's own store held when the page opened, which the
+ *        page does not open (useEntityFocus.js :: usePageFocusTarget); null on the maker's own page.
  */
 export function useDossierEntityNav(settlement, setActiveTab, tabs = [], viewer = {}) {
   const focusEntity = useStore(s => s.focusEntity);
+  const [focusHeld] = useState(() => (viewer.playerView || viewer.publicDossier ? { target: useStore.getState().focusedEntity ?? null } : null)); // N-17 point 4
   const index = useMemo(() => buildDossierEntityIndex(settlement || {}), [settlement]);
 
   // Both `setActiveTab` and `tabs` arrive fresh-every-render from
@@ -85,5 +88,5 @@ export function useDossierEntityNav(settlement, setActiveTab, tabs = [], viewer 
     [settlement, tabIdSignature, playerView, publicDossier],
   );
 
-  return useMemo(() => ({ index, navigateToEntity, scope }), [index, navigateToEntity, scope]);
+  return useMemo(() => ({ index, navigateToEntity, scope, focusHeld }), [index, navigateToEntity, scope, focusHeld]);
 }

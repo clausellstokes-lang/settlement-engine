@@ -433,7 +433,8 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     if (!target || target.currentName !== oldName) return;
     if (powerNameHeldInState(state, oldName, trimmed)) return; // 124e-10 (3), 124e-19 (1), re-read inside the producer
     // POINT 124b K3 (A2): the DM's rename, and only it, writes down the power's kind beside the new name (`storeKind`)
-    const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed, { storeKind: true });
+    // SERVER-VEIL 18 (FORMER): the DM's rename keeps the power's earlier name in its own write (`keepFormer`)
+    const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed, { storeKind: true, keepFormer: true });
     if (!result.changed) return;
     touched = result.touched;
     hostName = String(state.settlement?.name || '');

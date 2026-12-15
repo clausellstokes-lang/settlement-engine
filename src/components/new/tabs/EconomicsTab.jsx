@@ -1,4 +1,4 @@
-import { SECTION_HELP } from '../../../copy/sectionHelp.js';
+import { SECTION_HELP } from '../../../copy/sectionHelp.js'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { tokenCase } from '../labelLadder.js';
 import React, { useState, useMemo } from 'react';
 import { FS, swatch, MUTED, GOLD_TINT, GOLD_DEEP } from '../../theme.js';
@@ -10,7 +10,7 @@ import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
 import { useStore } from '../../../store/index.js';
 
 import {NarrativeNote} from '../NarrativeNote';
-import { chainFlowFacts } from '../SupplyChainsPanel';
+import { chainFlowFacts } from '../SupplyChainsPanel'; import { supplyLineWord } from '../../../domain/display/supplyLineWord.js'; // W2 (LOOK LEDGER 7): a line's state in the owner's word, by cause
 import { displayLabel, humanizeToken } from '../../../domain/display/humanizeEngineTokens.js';
 import { deriveFoodBalance, deriveGranaryOutlook, deriveTreasuryGlance, foodBarSegments } from '../../../domain/display/dossierViewModel.js';
 import { economicsDeskArgs, flowDriftOf } from '../deskHostArgs.js';
@@ -24,7 +24,8 @@ import { economyDeskRead } from '../economyDeskRead.js'; // the desk's ONE calle
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
 import { generalDeskLines } from '../generalDeskRead.js'; // DS-GEN-18 · the general desk's ONE caller
 import Button from '../../primitives/Button.jsx';
-import { institutionDisplayName, institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
+// NAMES BUILD 2, unit 2 (CN-4): the two "Via" lines name each house through the door, handed the tab's settlement.
+import { institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 import { tradeListsAsPrinted, tradeMarksOnPage, revenuesOffTheLists, plainGoodName, foodCarriersShown, importsEmptyLineShown } from '../../../domain/display/tradeListDisplay.js'; // CENSUS-3b unit 3 — the trade lists' one display reader (kind A, filterDeclared)
 import { resourceDisplayName } from '../../../domain/display/resourceDisplayName.js'; // §934.22 item 2 — the native-resource label seam (the Imports pills)
 import { edged } from '../../../design/edgedBox.js';
@@ -69,9 +70,6 @@ function LiveTradeFlowSection({ drift, rung = null }) {
           <span><span style={{color:MUTED,marginRight:4}}>Inbound:</span><strong style={{textTransform:'capitalize',color:swatch.inkMag}}>{drift.inbound}</strong></span>
           <span><span style={{color:MUTED,marginRight:4}}>Outbound:</span><strong style={{textTransform:'capitalize',color:swatch.inkMag}}>{drift.outbound}</strong></span>
         </div>
-        <p style={{fontSize:proseFontSize(FS.xxs, mobile),color:MUTED,fontStyle:'italic',margin:'8px 0 0',lineHeight:1.4}}>
-          Live movement on the trade roads: a drift on top of the settlement's founding trade profile, not a replacement for it.
-        </p>
       </div>
     </Section>
   );
@@ -82,8 +80,8 @@ function LiveTradeFlowSection({ drift, rung = null }) {
 // re-allocating per render of EconomicFlowsSection).
 // Exported for the cross-surface magic-colour contract test.
 export const FLOW_STATUS = {
-  impaired:            {label:'Impaired',             color:'#8b1a1a', bg:'#fdf4f4', border:'#e8c0c0'},
-  vulnerable:          {label:'Vulnerable',           color:'#8a4010', bg:'#fdf8f0', border:'#e0c090'},
+  impaired:            {label:'Supply disrupted',           color:'#8b1a1a', bg:'#fdf4f4', border:'#e8c0c0'},
+  vulnerable:          {color:'#8a4010', bg:'#fdf8f0', border:'#e0c090'}, // W2 (the owner's word, 2026-12-12): its chip's word is the line's cause (supplyLineWord.js)
   running:             {label:'✓ Running',           color:'#1a5a28', bg:'#f0faf4', border:'#a8d8b0'},
   entrepot:            {label:'Entrepôt',           color:'#a0762a', bg:'#faf6ec', border:'#d8c090'},
   magically_sustained: {label:'✦ Magically Sustained', color: swatch.info, bg: swatch.infoBg, border:'#a0b0d8'}, // info-blue, matches the magic tag + SupplyChainsPanel chip (ported master fix)
@@ -153,7 +151,7 @@ function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = []
       {/* Chain cards */}
       <div style={{display:'flex',flexDirection:'column',gap:6}}>
         {filtered.map((chain, i) => {
-          const st = FLOW_STATUS[chain.status] || FLOW_STATUS.operational;
+          const st = FLOW_STATUS[chain.status] || FLOW_STATUS.operational; const stWord = supplyLineWord(chain, town, { [chain.status]: st.label }).word; // W2: the one function; every other state keeps its chip's word
           // A chain may lack a label; default to '' so .split(' ')[0] is always
           // a defined string before .toLowerCase() (matches a malformed entry).
           // BAR7-ECON item 1 (8f.chain, 2026-11-17): the share this card says it feeds
@@ -186,7 +184,7 @@ function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = []
                     retired Supply Chains diagram's need header read it (T2-6 fold). */}
                 {chain.needIcon && <span data-testid="flow-need-icon" style={{fontSize: FS['14']}}>{chain.needIcon}</span>}
                 <span style={{fontSize:chromeFontSize(FS.micro, mobile),color:chain.needColor,background:`${chain.needColor}15`,padding:'0 5px',fontWeight:700}}>{tokenCase(chain.needLabel)}</span>
-                {chain.status!==''&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:st.color,background:`${st.color}15`,padding:'0 5px',marginLeft:'auto'}}>{st.label}</span>}
+                {chain.status!==''&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:st.color,background:`${st.color}15`,padding:'0 5px',marginLeft:'auto'}}>{stWord}</span>}
               </div>
 
               {/* Resource + upstream imports + institutions + outputs */}
@@ -197,10 +195,10 @@ function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = []
                     {[facts.resource&&`${facts.resource}${facts.resourceDepleted?' (depleted)':''}`, ...facts.importedUpstream.map(imp=>`Import: ${imp}`)].filter(Boolean).join(' · ')}
                   </div>
                 </div>}
-                <div style={{flex:'1 1 140px'}}>
+                {facts.institutions.length > 0 && <div style={{flex:'1 1 140px'}}>{/* STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line */}
                   <div style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:700,color:MUTED,marginBottom:2}}>Via</div>
-                  <div data-sf-chrome="" style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag2,lineHeight:1.3}}>{facts.institutions.map(inst=>`${institutionDisplayName(inst.name)}${inst.present?'':' (missing)'}`).join(' · ')}</div>
-                </div>
+                  <div data-sf-chrome="" style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag2,lineHeight:1.3}}>{facts.institutions.map(inst=>`${institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town))}${inst.present?'':' (missing)'}`).join(' · ')}</div>
+                </div>}
                 {outs.length > 0 && <div style={{flex:'1 1 140px'}}>
                   <div style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:700,color:MUTED,marginBottom:2}}>{chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs'}</div>
                   <div style={{display:'flex',flexWrap:'wrap',gap:2}}>
@@ -270,7 +268,7 @@ function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = []
                   {((svcImpaired) => <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:svcImpaired?FLOW_STATUS.impaired.color:swatch.inkMag3,background:svcImpaired?`${FLOW_STATUS.impaired.color}15`:swatch['#EDE3CC'],padding:'0 5px',marginLeft:'auto'}}>{svcImpaired?FLOW_STATUS.impaired.label:'○ Operational'}</span>)(card.state === 'impaired')}</>)(serviceCardShown(town, svc, serviceStateShown(svc.institutions, impairedHouses)))}
                 </div>
                 <div style={{fontSize:proseFontSize(FS.xs, mobile),color:swatch.inkMag2}}>
-                  <span style={{color:MUTED,marginRight:4}}>Via:</span>{svc.institutions.map(institutionHouseLabel).join(' · ')}
+                  <span style={{color:MUTED,marginRight:4}}>Via:</span>{svc.institutions.map((h) => institutionHouseLabelShownIn(h, /** @type {never} */ (town))).join(' · ')}
                 </div>
                 <div style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3,marginTop:1}}>{svc.output}</div>
               </div>
@@ -299,7 +297,7 @@ export function EconomicsTab({economicState, settlement, narrativeNote, saveId =
   // campaign's worldState from the store and project the arrivals tally through the
   // marker-gated selector. Absent flow (marker off / opt-in off / isolated / decayed) ⇒
   // null ⇒ NO live-flow section ⇒ the generation baseline below renders byte-identically.
-  const campaigns = useStore(st => st.campaigns);
+  const campaigns = useStore(st => (publicDossier || playerView ? null : st.campaigns)); // N-16: a reader's page reads no campaign of the store's
   const eco = economicState || s?.economicState;
   const storesLine = eco?.foodSecurity?.foodRecord ? foodStoresWords(eco.foodSecurity.foodRecord, s ? factsOf(s).crisis : null) : ''; // TAIL-DISPLAY-ECON-3 (X21, K7 · 18671's kin): the crisis handed in, the Tonight sheet's own call: one home
   // FOOD-4: the foodways line is the food record's, read through the one reader; never composed here.
@@ -442,7 +440,7 @@ export function EconomicsTab({economicState, settlement, narrativeNote, saveId =
               </div>
               <div style={{fontSize:proseFontSize(FS.xs, mobile),color:MUTED,lineHeight:1.45}}>
                 {isCrim&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:swatch['#4A1A4A'],background:swatch['#F0E0F0'],padding:'0 4px',marginRight:4}}>Criminal</span>}
-                <strong style={{fontWeight:700,color:isCrim?'#4a1a4a':'#1c1409'}}>{incomeDisplayName(src)}</strong>{shownDesc?` ${shownDesc}`:''}
+                <strong style={{fontWeight:700,color:isCrim?'#4a1a4a':'#1c1409'}}>{churchLineShown(incomeDisplayName(src), s)}</strong>{shownDesc?` ${shownDesc}`:''}
               </div>
             </div>
             );
@@ -563,7 +561,7 @@ export function EconomicsTab({economicState, settlement, narrativeNote, saveId =
           <div style={{display:'flex',justifyContent:'space-between',fontSize:proseFontSize(FS.xs, mobile),color:swatch.inkMag3,marginBottom:4}}>
             <span>Production: {formatCount(fb.dailyProduction)} lbs/day</span>
             {fb.importCoverage>0&&<span style={{color:swatch['#2A5A8A']}}>+ {formatCount(fb.importCoverage)} imported</span>}
-            {fb.magicFoodOffset>0&&<span style={{color:swatch.info}}>+ {formatCount(fb.magicFoodOffset)} by {foodBar.magicChannel} provision</span>}
+            {fb.magicFoodOffset>0&&<span style={{color:swatch.info}}>+ {formatCount(fb.magicFoodOffset)} by {churchLineShown(foodBar.magicChannel, s)} provision</span>}
             <span>Need: {formatCount(fb.dailyNeed)} lbs/day</span>{fb.deficit>0&&<span style={{color:swatch.danger}}>Short: {formatCount(fb.deficit)} lbs/day</span>}
           </div>
           <div style={{height:10,background:swatch['#E8DCC8'],overflow:'hidden',position:'relative'}}>
@@ -781,9 +779,9 @@ const shortWords = (pct, famine = false, band = null) => (pct <= 0 ? 'Between th
  * noun. No figure prints: the stat line above carries every number.
  */
 function foodSentence(s, eco, fb, fbal, foodBar, foodDeficit, foodSurplus) {
-  const name = s?.name || 'This place';
+  const name = s?.name || 'This settlement';
   const carriers = foodCarriersShown(carriersOf(s, eco), s?.economicViability?.metrics?.foodBalance?.importChannel); // W2-C-LEAVES-4 item 3(b): the route's own home and the wharf on the roster; BAR6-ECON (9c.carts): the record's channel where no cart carries it
-  const magic = fb.magicFoodOffset > 0 ? ` ${foodBar.magicChannel.charAt(0).toUpperCase()}${foodBar.magicChannel.slice(1)} provision makes up ${shareWords(fb.magicFoodOffset / Math.max(1, fb.dailyNeed), GROWN_BANDS, 'nearly all')} of what it needs.` : ''; // X12: a share of the need, said so
+  const channel = String(churchLineShown(foodBar.magicChannel, s)); const magic = fb.magicFoodOffset > 0 ? ` ${channel.charAt(0).toUpperCase()}${channel.slice(1)} provision makes up ${shareWords(fb.magicFoodOffset / Math.max(1, fb.dailyNeed), GROWN_BANDS, 'nearly all')} of what it needs.` : ''; // X12: a share of the need, said so
   if (!foodDeficit) {
     if (!foodSurplus) return `What is grown here${fb.importCoverage > 0 && carriers ? ' and brought in' : ''} covers each day's food${Math.round(Number(eco?.foodSecurity?.foodRecord?.storageMonths)) >= 3 ? '.' : ', with nothing to spare against a bad year.'}`;
     const over = fb.surplus / Math.max(1, fb.dailyNeed);
@@ -878,7 +876,7 @@ function flowHeaderCount(chains, services, impairedHouses, town = null) {
   const svcImpaired = services.filter((v) => serviceCardShown(town, /** @type {any} */ (v), serviceStateShown(/** @type {any} */ (v)?.institutions, impairedHouses)).state === 'impaired').length; // BAR6-ECON: the service card's own reading
   const impaired = chains.filter((c) => c.status === 'impaired').length + svcImpaired;
   const active = chains.filter((c) => c.status !== 'impaired' && c.status !== '').length + services.length - svcImpaired;
-  const words = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} impaired` : ''})` : impaired > 0 ? ` (${impaired} impaired)` : '';
+  const words = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} disrupted` : ''})` : impaired > 0 ? ` (${impaired} disrupted)` : '';
   return { active, impaired, words };
 }
 

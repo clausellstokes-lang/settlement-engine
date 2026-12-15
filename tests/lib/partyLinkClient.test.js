@@ -129,8 +129,8 @@ describe('the owner bit travels to the client (row (f))', () => {
 // FAILS CLOSED ON THE LINK. Only the gallery export writes the `$veil` marker, so a town shared by link
 // alone carried no veil at all. With no marker the party link projects the DEFAULT veil — the same one
 // the export writes (galleryVeil.js :: writeShareVeil with no deltas), from that one builder. The
-// gallery read keeps an unmarked listed page as it is (pinned below) until the owner rules on the
-// already-listed pre-veil pages (the lane's STOP of 2026-11-10).
+// gallery read gives an unmarked listed page the same default veil (pinned below; UNMARKED,
+// SERVER-VEIL 18, the chair's E-69 point 2 (d)).
 describe('R4: the party link fails closed to the default veil', () => {
   const WITH_HOUSEKEEPING = { ...SETTLEMENT, coherenceNotes: ['housekeeping-note-text'] };
   it('a link-only town that was never exported hides what the default hides', async () => {
@@ -149,13 +149,15 @@ describe('R4: the party link fails closed to the default veil', () => {
     } });
     expect((await fetchPublicDossier('u'.repeat(42))).settlement).toEqual(linked.settlement);
   });
-  it('an unmarked LISTED gallery page is unchanged (the owner rules on the pre-veil pages)', async () => {
-    serve({ galleryRow: {
+  it('an unmarked LISTED gallery page is shown as the same page marked with the default set (E-69 point 2 (d))', async () => {
+    const row = (overrides) => ({
       id: 'set-1', public_slug: 'highkeep01', name: 'Highkeep', tier: 'city', data: WITH_HOUSEKEEPING,
-      gallery_share_dm: false, gallery_member_overrides: {},
-    } });
+      gallery_share_dm: false, gallery_member_overrides: overrides,
+    });
+    serve({ galleryRow: row({}) });
     const listed = await fetchPublicDossier('highkeep01');
-    expect(JSON.stringify(listed.settlement)).toContain('housekeeping-note-text');
+    serve({ galleryRow: row(writeShareVeil({}, [])) });
+    expect(listed.settlement).toEqual((await fetchPublicDossier('highkeep01')).settlement);
   });
 });
 

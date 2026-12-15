@@ -51,7 +51,7 @@ describe('G5 first-survey framing — PDF ViabilityAssessment twin', () => {
   // once, the same words as the Outlook tab, and the section headers drop their suffix.
   test('the chapter says the vintage ONCE, in the screen twin\'s words', () => {
     const src = read(VIABILITY_PDF);
-    expect(src).toMatch(/Judged at the first survey; not re-run since\./);
+    expect(src).toMatch(/Judged at the first survey\./);
     expect(src.match(/first survey/gi) || [], 'the vintage is said once in this file').toHaveLength(1);
   });
 
@@ -68,7 +68,7 @@ describe('G5 first-survey framing — PDF Overview twin', () => {
     const copy = read('src/copy/sectionHelp.js');
     expect(copy).toContain(SYSTEMS_HEALTH_CAPTION);
     expect(read(OVERVIEW_PDF)).toMatch(/\{SYSTEMS_HEALTH_VINTAGE\}/);
-    expect(read(OVERVIEW_TAB)).toMatch(/help=\{SECTION_HELP\.systemsHealth\}/);
+    expect(read(OVERVIEW_TAB)).toMatch(/pill=\{SECTION_HELP\.systemsHealth\}/); // re-aimed (LOOK SUMMARY 1): the kit's section fold carries its "?" as `pill`
     expect(copy).toMatch(/systemsHealth: `[^`]*\$\{SYSTEMS_HEALTH_VINTAGE\}`/);
   });
 

@@ -58,8 +58,8 @@ describe('AnalystReply — the two-voices registers (§3b)', () => {
 
   it('no musings ⇒ no musing block (the register is absent, not empty chrome)', () => {
     render(<AnalystReply result={{
-      answer: 'The engine does not record this. (the engine does not record this)',
-      claims: [{ text: 'The engine does not record this.', source: null, sourced: false, label: 'the engine does not record this' }],
+      answer: 'Nothing on record answers this. (not on record)',
+      claims: [{ text: 'Nothing on record answers this.', source: null, sourced: false, label: 'not on record' }],
       musings: [],
       audience: 'dm',
       byok: false,

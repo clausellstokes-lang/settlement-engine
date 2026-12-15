@@ -99,6 +99,7 @@ import { edgeEndsOf, goalKeyedTo, personBareNameRewrite, personHoldsNameAlone, p
 import { bareNameOf, laterMentionWords, qualifiedPossessiveOf, secondMentions, SENTENCE_BREAK } from '../data/people/personMention.js'; // K12-S3: the generator's later mention
 import { deepClone } from './clone.js';
 import { factionIdFromName } from '../lib/entities.js';
+import { factionDisplayNameOf } from './factionRefs.js'; // SERVER-VEIL 18: an earlier name read by the one rule
 // 124e-12 (2): THE ONE MATCHER of a power's name in text, shared with the rename's door (`powerNameHeld.js`)
 import { substitutePowerName, powerNameHits, WORD_STARTS, WORD_ENDS, escapeForRegex } from './powerNameMatch.js';
 import { governingFactionOf, nameOf } from './rulingPower.js';
@@ -1078,6 +1079,28 @@ function kindOfRecordBefore(record, label, oldName, governing) {
 }
 
 /**
+ * A POWER'S EARLIER NAMES (SERVER-VEIL 18; the chair's E-60 point 5 and E-69 point 2 (f)): the row's `formerNames` after a
+ * rename from `oldName` to `newName`: the names it carried before, each read as a name is (the one rule,
+ * factionDisplayNameOf), each once, in the order carried, the old name last; never the name it carries now, so a rename
+ * back to an earlier name takes that name out. Bookkeeping of the veil's (217 (13)): no page prints it, no road serves it.
+ * Written only by the maker's two renames, the store's and the library's (`opts.keepFormer`); never by the birth's own
+ * rename at close, a neighbour's links or the narrated copy.
+ * @param {Record<string, unknown>} record @param {string} oldName @param {string} newName
+ */
+function keepFormerName(record, oldName, newName) {
+  const read = (/** @type {unknown} */ n) => factionDisplayNameOf({ faction: n });
+  const now = read(newName);
+  /** @type {string[]} */
+  const kept = [];
+  for (const n of [...(Array.isArray(record.formerNames) ? record.formerNames : []), oldName]) {
+    const name = read(n);
+    if (name && name !== now && !kept.includes(name)) kept.push(name);
+  }
+  if (kept.length) record.formerNames = kept;
+  else delete record.formerNames;
+}
+
+/**
  * Apply a faction rename across every in-settlement surface in
  * FACTION_RENAME_SURFACES.
  *
@@ -1095,7 +1118,8 @@ function kindOfRecordBefore(record, label, oldName, governing) {
  * @param {unknown} settlement  the settlement draft to rewrite
  * @param {string} oldName  the faction's current display name
  * @param {string} newName  the new display name (already trimmed by the caller)
- * @param {{ storeKind?: boolean }} [opts]
+ * @param {{ storeKind?: boolean, keepFormer?: boolean }} [opts] `keepFormer`: the maker's rename keeps the old name in the
+ *   row's `formerNames` (`keepFormerName`), not a surface of `touched`
  * @returns {{ changed: boolean, touched: string[] }} `touched` names the
  *   surfaces that actually moved, for receipts and for the cascade pin.
  */
@@ -1155,6 +1179,9 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     mark(`${ROSTER}.faction`, rewriteOwn(record, 'faction', newName));
     mark(`${ROSTER}.name`, rewriteOwn(record, 'name', newName));
     if (kind) record.kind = kind;
+    // FORMER (SERVER-VEIL 18; the chair's E-60 point 5): the maker's rename keeps the name the power carried before, in its
+    // own write (`opts.keepFormer`); the served veil hides each with the power and serves the field on no road
+    if (opts.keepFormer) keepFormerName(record, oldName, newName);
   }
 
   // 3-4. The governing seat and the government TYPE. governingName must always
@@ -1330,7 +1357,8 @@ export function factionRenameChanges(settlement, oldName, newName) {
     if (settlement[bucket] === undefined) continue;
     draft[bucket] = deepClone(settlement[bucket]);
   }
-  const { changed, touched } = applyFactionRenameToSettlement(draft, oldName, newName);
+  // FORMER (SERVER-VEIL 18): the library's rename is the maker's, so it keeps the earlier name (`keepFormerName`)
+  const { changed, touched } = applyFactionRenameToSettlement(draft, oldName, newName, { keepFormer: true });
   if (!changed) return { changed: false, touched: [], changes: {} };
   return { changed: true, touched, changes: draft };
 }

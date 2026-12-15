@@ -90,7 +90,7 @@ describe('Entity Inspector', () => {
     renderWorkbench(npc);
 
     expect(screen.getByRole('heading', { name: 'Mara' })).toBeTruthy();
-    expect(screen.getByText(/No recorded cause is attached/i)).toBeTruthy();
+    expect(screen.getByText('No recorded cause.')).toBeTruthy();
     expect(screen.getByText('River Guild')).toBeTruthy();
   });
 
@@ -275,7 +275,7 @@ describe('Change Dock', () => {
         domainReceipt: { reason: 'name_taken', collision: { name: 'Fang Sun', held: false, holder: 'Fang Sun (the stable keeper)', kind: 'person' } },
       }],
     });
-    expect(screen.getByText('Fang Sun is already how this town names Fang Sun (the stable keeper), so the name is unchanged.')).toBeTruthy();
+    expect(screen.getByText('Fang Sun is already how this settlement names Fang Sun (the stable keeper), so the name is unchanged.')).toBeTruthy();
     expect(screen.queryByText(/Name taken/)).toBeNull();
   });
 

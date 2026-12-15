@@ -129,7 +129,7 @@ export default function NotesTab({ saveId, notes, section }) {
               style={textareaStyle}
             />
             <p style={{ margin: '8px 0 0', fontSize: proseFontSize(FS.xs, mobile), color: SECOND, lineHeight: 1.5 }}>
-              Woven into AI narration as established campaign flavor. Settlement facts still win where they conflict. It may therefore appear in generated prose, including shared narration if you publish it; otherwise it stays DM-private. You confirm it before each AI run, and DM Notes are never included.
+              Woven into AI narration as campaign flavor; settlement facts win where they conflict. It may appear in generated prose, including shared narration if you publish it; otherwise it stays DM-private. You confirm it before each AI run, and DM Notes are never included.
             </p>
           </section>
         )}
@@ -154,7 +154,7 @@ export default function NotesTab({ saveId, notes, section }) {
           </div>
         ) : (
           <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: SECOND, fontStyle: 'italic', lineHeight: 1.5 }}>
-            Type freely. Save this settlement to keep your notes with it.
+            Notes are kept when the settlement is saved.
           </p>
         )}
       </div>

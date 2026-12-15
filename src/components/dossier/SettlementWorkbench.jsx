@@ -101,7 +101,7 @@ function recordedWhy(entry) {
   }
   return {
     available: false,
-    text: 'No recorded cause is attached to this dossier record. SettlementForge will not infer one from correlation.',
+    text: 'No recorded cause.',
   };
 }
 
@@ -430,9 +430,7 @@ function EntityInspector({ readOnly = false }) {
               role="note"
               style={{ margin: `${SP.sm}px 0 0`, color: MUTED, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}
             >
-              A character&rsquo;s secret can be hand-written on their card. Goal,
-              personality, and role stay engine-managed for now. The NPC
-              controls rewrite them, which would silently overwrite your text.
+              Only the secret can be edited here.
             </p>
           )}
         </section>

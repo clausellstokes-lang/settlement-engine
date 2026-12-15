@@ -11,6 +11,9 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
+import { shownOperations } from '../../src/lib/underDevelopmentOperations.js';
+// The count a person reads: a shut door's operations are not counted (N-122 point 5 (b); PLAIN LAST 1).
+const OPS_SHOWN = shownOperations(CD.operations.entries).length;
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(cleanup);
@@ -40,8 +43,8 @@ describe('Compendium — dashboard + registry hubs', () => {
     // The sample-world line left the landing (the owner, 2026-11-10: "remove the everything
     // here is rednedered by the deteremistic.... all the way to the sample world cnocby...");
     // re-keyed BY IDENTITY to an anchored negative. The operations count still renders.
-    expectAbsentWithAnchor(text, `The sample world is ${CD.meta.demoWorld.name}`, String(CD.operations.count), 'the landing text');
-    expect(text).toContain(String(CD.operations.count));
+    expectAbsentWithAnchor(text, `The sample world is ${CD.meta.demoWorld.name}`, String(OPS_SHOWN), 'the landing text');
+    expect(text).toContain(String(OPS_SHOWN));
     expect(CD.deities).toBeUndefined();
   });
 
@@ -60,7 +63,7 @@ describe('Compendium — dashboard + registry hubs', () => {
     expect(text.toLowerCase()).toContain('reads');    // the S-stage story
     expect(text.toLowerCase()).toContain('proposes');
     expect(text.toLowerCase()).toContain('writes');
-    expect(text).toContain(String(CD.operations.count));
+    expect(text).toContain(String(OPS_SHOWN));
     // The by-class tally is present.
     for (const k of Object.keys(CD.operations.byKlass)) expect(text).toContain(k);
   });

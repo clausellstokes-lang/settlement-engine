@@ -2314,7 +2314,8 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     'Keeps the night roster short and draws pay for names that never walk it': Object.freeze({ needs: Object.freeze(['paid watch']) }),
     'Buys fish from boats that fished where they are forbidden to, and never asks where the catch came from': Object.freeze({ needs: Object.freeze(['navigable']) }),
     "Has been buying stolen ship's stores at night and selling them in the shop the next morning": Object.freeze({ needs: Object.freeze(['coast']) }),
-    "Has been taking timber from the river's driftwood that belongs to the mill upstream": Object.freeze({ needs: Object.freeze(['river']) }),
+    // STAPLE BUILD 1 U3 (the chair's ruling of 00:34 UTC, 2026-12-13): the miller who counts the logs is this village's miller, so the pair needs the mill
+    "Has been taking timber from the river's driftwood that belongs to the mill upstream": Object.freeze({ needs: Object.freeze(['river', 'institution: mill']) }),
     // LAST-DECLARE (item 2, 2026-11-18; vetoable by the owner): the sawyer's green planks warp in "the buildings made from them",
     // so the secret presumes building at work (`trade at work: building`, tradeAtWork.js); bar0-village-calm-rand-36 printed it
     // beside "nothing new goes up". Where nothing is built the sawyer's next admitted secret prints (no new text).
@@ -2382,9 +2383,18 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
  * no draw (`people/poolMap.js :: settleTitleLines`). The master fishmonger's welcoming row talks of the boats and the catch;
  * where no catch is landed in the town (the fish is bought in, or none comes: `trade at work: fish taken here` false, the
  * fish story's own fact, answered at the settling step from the roster and the grounds), it talks of what fish can be had.
- * @type {Readonly<{ presentation: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], behaviour: string }>>> }>}
+ * STAPLE BUILD 10, K8 (N-41 point 3 (f); the chair's signing, the owner's to strike): the miller's flour secret names the
+ * bakers in its stakes; where the town holds no house of the bakers' trade, whatever the cause (N-73 point 5, reading
+ * (A)), the secret keeps its slot and prints the twin's `stakes` in place of its own, text only, the draw unmoved.
+ * @type {Readonly<{ presentation: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], behaviour: string }>>>, secret: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], stakes: string }>>> }>}
  */
 export const TITLE_LINE_TWINS = Object.freeze({
+  secret: Object.freeze({
+    'Mixes ground chalk and bean meal into the flour in the lean months to make it go further': Object.freeze({
+      needs: Object.freeze(['institution: bakery']),
+      stakes: 'The households who buy the flour would turn on the miller at once, and none of them would forgive it',
+    }),
+  }),
   presentation: Object.freeze({
     'Cheerful in the cold and the stink of the market. Knows every regular by name and by order.': Object.freeze({
       needs: Object.freeze(['trade at work: fish taken here']),

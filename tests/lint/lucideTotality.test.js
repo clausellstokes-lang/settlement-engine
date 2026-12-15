@@ -219,7 +219,6 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/HomeHero.jsx',
   'src/components/HomeLanding.jsx',
   'src/components/InterviewPanel.jsx',
-  'src/components/OutputContainer.jsx',
   'src/components/PostGenCoach.jsx',
   'src/components/PublicDossierView.jsx',
   'src/components/PurchaseModal.jsx',
@@ -235,7 +234,8 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/new/npcComponents.jsx',
   'src/components/new/tabs/NPCsTab.jsx',
   'src/components/new/tabs/NotesTab.jsx',
-  'src/components/new/tabs/ServicesTab.jsx',
+  // src/components/new/tabs/ServicesTab.jsx LEFT (2026-12-14, TABS SWITCH B 1): the bill switched in place clears its search
+  // through the kit's Button, so its lucide import is gone; the instrument's CLEARED, banked.
   'src/components/settlement/AIInlineCard.jsx',
   'src/components/settlement/CatalogPicker.jsx',
   'src/components/settlement/CoherencePanel.jsx',
@@ -256,7 +256,7 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/settlements/CampaignFolder.jsx',
   'src/components/settlements/CampaignImportPanel.jsx',
   'src/components/settlements/LivingWorldGates.jsx',
-  'src/components/settlements/SampleDashboard.jsx',
+  // src/components/settlements/SampleDashboard.jsx LEFT (2026-12-14, FIRST SCREENS WORDS 1 unit 3): the note's dismiss control, its one `X`, left with the note.
   'src/components/settlements/SettlementCard.jsx',
   'src/components/settlements/StructuredCampaignReconciliation.jsx',
 ]);

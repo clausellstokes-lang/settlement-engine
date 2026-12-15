@@ -1,0 +1,36 @@
+diff --git a/src/data/people/titleSecretsPresentations.js b/src/data/people/titleSecretsPresentations.js
+index 01bb2adf0..3ef32dac7 100644
+--- a/src/data/people/titleSecretsPresentations.js
++++ b/src/data/people/titleSecretsPresentations.js
+@@ -2383,9 +2383,18 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
+  * no draw (`people/poolMap.js :: settleTitleLines`). The master fishmonger's welcoming row talks of the boats and the catch;
+  * where no catch is landed in the town (the fish is bought in, or none comes: `trade at work: fish taken here` false, the
+  * fish story's own fact, answered at the settling step from the roster and the grounds), it talks of what fish can be had.
+- * @type {Readonly<{ presentation: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], behaviour: string }>>> }>}
++ * STAPLE BUILD 10, K8 (N-41 point 3 (f); the chair's signing, the owner's to strike): the miller's flour secret names the
++ * bakers in its stakes; where the town holds no Bakers (a place whose staple withheld them), the secret keeps its slot and
++ * prints the twin's `stakes` in place of its own, text only, the draw unmoved.
++ * @type {Readonly<{ presentation: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], behaviour: string }>>>, secret: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], stakes: string }>>> }>}
+  */
+ export const TITLE_LINE_TWINS = Object.freeze({
++  secret: Object.freeze({
++    'Mixes ground chalk and bean meal into the flour in the lean months to make it go further': Object.freeze({
++      needs: Object.freeze(['institution: bakery']),
++      stakes: 'The households who buy the flour would turn on the miller at once, and none of them would forgive it',
++    }),
++  }),
+   presentation: Object.freeze({
+     'Cheerful in the cold and the stink of the market. Knows every regular by name and by order.': Object.freeze({
+       needs: Object.freeze(['trade at work: fish taken here']),
+diff --git a/src/generators/people/poolMap.js b/src/generators/people/poolMap.js
+index fcf2e0ce9..ae967e2c6 100644
+--- a/src/generators/people/poolMap.js
++++ b/src/generators/people/poolMap.js
+@@ -411,5 +411,7 @@ export function settleTitleLines(card, title, town) {
+   const tAt = lines.presentations.findIndex((r) => r.impression === card.presentation?.impression);
+   const twin = tAt >= 0 ? TITLE_LINE_TWINS.presentation[lines.presentations[tAt].impression] : undefined;
+   if (twin && card.presentation?.behaviour === lines.presentations[tAt].behaviour && !admits(twin)) card.presentation = { ...card.presentation, behaviour: twin.behaviour };
++  const wAt = lines.secrets.findIndex((r) => r.secret === card.secret?.what); const sTwin = wAt >= 0 ? TITLE_LINE_TWINS.secret[lines.secrets[wAt].secret] : undefined; // STAPLE BUILD 10, K8 (N-41 point 3 (f)): a secret's twin, the same way
++  if (sTwin && card.secret?.stakes === lines.secrets[wAt].stakes && !admits(sTwin)) card.secret = { ...card.secret, stakes: sTwin.stakes };
+   return card;
+ }

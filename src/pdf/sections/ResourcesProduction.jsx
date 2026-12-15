@@ -196,7 +196,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
           {r.availableCommodities?.length > 0 && (
             <ResourceRow
               kicker="Commodities available"
-              hint="processed/refined in this settlement"
+              hint="processed or refined in this settlement"
               tone="muted"
               items={r.availableCommodities}
             />

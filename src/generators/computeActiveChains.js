@@ -9,6 +9,7 @@ import {RESOURCE_CHAINS} from '../data/goods/chains.js';
 import {institutionHasAnyTag} from '../lib/entities.js';
 import {TERRAIN_DATA} from '../data/geographyData.js';
 import {applyMagicSubstitution} from './chainMagicSubstitution.js';
+import { CHAIN_DEPS, NOT_CARRIED_NEEDS, UPSTREAM_IMPORT_LABELS } from '../data/supplyLineTables.js'; // LOOK LEDGER 6, W1 (E-87 point 3): two tables moved whole, and the things that cannot be carried
 import { MAGIC_TRADITION_HOUSES } from '../data/magicTraditionHouses.js'; // W2-A-LEAVES: one tradition table, read by the leaf that names magic's source
 import { chainNeedsMagic } from '../domain/magicReliance.js';
 import {RESOURCE_DATA} from '../data/goods/identity.js';
@@ -55,51 +56,10 @@ function chainLabelFor(chain, resourceInputKey, facts) {
   return label;
 }
 
-// ── Id-first processor matching (Cohesion Wave 8 — structural prevention) ────
-// chain.processingInstitutions patterns are static data written for the fuzzy
-// 12-char-prefix matcher below. Each pattern is resolved ONCE (memoized) to
-// the SET of catalog ids whose names the fuzzy matcher accepts; thereafter
-// stamped institutions (inst.catalogId, assembleInstitutions) compare by id —
-// exact and rename-proof. Because the id-set is BUILT from the fuzzy matcher,
-// the id path selects EXACTLY the institutions the fuzzy path selected for
-// generated rosters (pinned in tests/joins/institutionIdentity.test.js); the
-// known false matches ('Mill' pattern → 'Access to external mill') are frozen
-// as-is, not silently changed. Institutions WITHOUT a catalogId (legacy saves,
-// custom/DM content, cascade additions) keep the original fuzzy name match.
-
-const fuzzyProcessorMatch = (lowerName, pattern) =>
-  lowerName.includes(String(pattern || '').toLowerCase().slice(0, 12));
-
-const _patternIdSets = new Map();
-
-/** Catalog-id set a processor pattern resolves to under the legacy fuzzy matcher. */
-export function processorPatternIdSet(pattern) {
-  const key = String(pattern || '');
-  let set = _patternIdSets.get(key);
-  if (!set) {
-    set = new Set();
-    for (const name of ALL_CATALOG_NAMES) {
-      if (fuzzyProcessorMatch(name.toLowerCase(), key)) {
-        const id = catalogIdForName(name);
-        if (id) set.add(id);
-      }
-    }
-    _patternIdSets.set(key, set);
-  }
-  return set;
-}
-
-/**
- * Does this settlement institution process this chain pattern?
- * Id-first when the institution is stamped; legacy fuzzy name match otherwise.
- * The shared join for every chain-processor site (institutionLifecycle's
- * PROCESSOR_MATCH included) — new joins must use this, not name.includes().
- */
-export function institutionMatchesProcessor(inst, pattern) {
-  if (inst?.catalogId) return processorPatternIdSet(pattern).has(inst.catalogId);
-  if (isMaterializedCustomContent(inst)) return false;
-  return fuzzyProcessorMatch(String(inst?.name || '').toLowerCase(), pattern);
-}
+// ── Id-first processor matching (Cohesion Wave 8): moved WHOLE AND UNCHANGED to `domain/institutions/processorMatch.js`
+// (ENGINE STEP 11, the chair's ruling of 12:37 UTC on 2026-12-13), re-exported here so that every import keeps its path.
+import { processorPatternIdSet, institutionMatchesProcessor } from '../domain/institutions/processorMatch.js';
+export { processorPatternIdSet, institutionMatchesProcessor };
 
 // ── Keyword (substring) id-set and `institutionMatchesKeyword` (A+ generators.4) moved to
 // `domain/institutions/institutionCategory.js` with the one guild reader (CENSUS-4c, the chair's
@@ -170,7 +130,7 @@ const _INCOME_TO_CHAINS = {
   'Guild Fees':           ['manufacturing.weapons_armor', 'manufacturing.textiles', 'manufacturing.leather'],
 };
 
-export function computeActiveChains(institutions = [], resources = [], tier = 'village', tradeRoute = 'road', tradeDependencies = [], depletedResources = [], magicPriority = 50) {
+export function computeActiveChains(institutions = [], resources = [], tier = 'village', tradeRoute = 'road', tradeDependencies = [], depletedResources = [], magicPriority = 50, grainWithheld = []) { // STAPLE BUILD 9, K3 (N-41 point 3 (b)): `grainWithheld`, the rows the staple withheld in a place that lives on a grain it works at home
   const insts = institutions.filter(Boolean);
   /** @type {Readonly<Record<string, unknown>> | null} */
   let facts = null;
@@ -298,7 +258,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
           && !(druidsIdle && druidicFaithRole(nativeSemanticName(institution), false))
         ))
       );
-      if (matchedInsts.length === 0) return;
+      if (matchedInsts.length === 0 && !(chain.id === 'grain' && processingPatterns.some((pattern) => (grainWithheld || []).some((row) => institutionMatchesProcessor(row, pattern))))) return; // STAPLE BUILD 9, K3: THE GRAIN'S CHAIN STANDS, WORKED AT HOME, where every house it names is withheld (houses none)
 
       // Entrepôt boost: crossroads/port settlements can run entrepôt chains
       // even without local resource, as long as they have the logistics institutions.
@@ -367,7 +327,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
         || chain.outputs
       ).filter((output) => !heldOnly || Object.entries(heldOnly).every(([processor, tied]) => (
         !tied.includes(output) || matchedInsts.includes(processor)
-      ))).filter((output) => !FINE_ARMS.includes(output) || fineArmsMadeHere(insts)); // BAR6-RECORD (a): what a house can make
+      ))).filter((output) => !FINE_ARMS.includes(output) || fineArmsMadeHere(insts)).filter((output) => !(GOOD_WORKING_HOUSES[output] || []).some((kw) => (grainWithheld || []).some((row) => institutionMatchesGate(row, kw))) || goodWorkedHere(output, insts.filter((i) => !isFabricInstitution(i)))); // BAR6-RECORD (a): what a house can make; STAPLE BUILD 10, K4 (N-50 point 2): an output whose working house is a withheld row goes, where no standing house of the town works it
       const label = chainLabelFor(chain, resourceInputKey, factsOnce);
 
       activeChains.push({
@@ -469,22 +429,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
   // textile_finishing ← textiles | ceramics_brick ← fuel | weapons_armor ← smelting
   const chainById = Object.fromEntries(activeChains.map(c => [c.chainId, c]));
 
-  const CHAIN_DEPS = {
-    brewing:          ['grain'],
-    food_processing:  ['grain'],
-    animal_husbandry: ['livestock','forage'],
-    smelting:         ['fuel','timber'],
-    weapons_armor:    ['iron','smelting'],
-    ceramics_brick:   ['fuel','reed_marsh'],
-    textile_finishing:['textiles'],
-    leather_goods:    ['leather','livestock','hunting'],
-    bowyer_fletcher:  ['timber'],
-    shipbuilding:     ['timber'],
-    coastal_shipbuilding: ['timber'],
-    beekeeping_wax:   ['forage'],
-    precious_metals_mining: ['fuel'],
-    caravan_trade:    ['animal_husbandry','grain'],
-  };
+  // CHAIN_DEPS: the code's own table of feeders, moved whole to `data/supplyLineTables.js` (LOOK LEDGER 6, W1; E-87 point 3).
 
   Object.entries(CHAIN_DEPS).forEach(([downstreamId, upstreamIds]) => {
     const downstream = chainById[downstreamId];
@@ -950,21 +895,7 @@ export function deriveImportsFromChains(activeChains, nearbyResources, tier, rou
 
   // 3. Upstream dependency imports — chains running without their upstream chain
   // These represent intermediate goods that must be imported to sustain the chain
-  const UPSTREAM_IMPORT_LABELS = {
-    'iron':              'Iron ore',
-    'fuel':              'Charcoal and fuel',
-    'grain':             'Grain and malt',
-    'livestock':         'Raw hides and animal products',
-    'textiles':          'Raw cloth',
-    'clay':              'Clay and raw materials',
-    'food_processing':   'Preserved provisions',
-    'smelting':          'Refined iron and metalwork',
-    'warehouse_logistics': 'Warehousing and logistics services',
-    'cartography':       'Route maps and intelligence',
-    'hunting':           'Raw furs and pelts',
-    'precious_metals_mining': 'Precious metals and bullion',
-    'stone':             'Cut stone and masonry',
-  };
+  // UPSTREAM_IMPORT_LABELS: moved whole to `data/supplyLineTables.js` (LOOK LEDGER 6, W1; E-87 point 3).
   activeChains.forEach(chain => {
     if (!chain.upstreamMissing || chain.upstreamMissing.length === 0) return;
     if (['isolated', 'none'].includes(route) && !hasMagicTrade) return;
@@ -989,8 +920,7 @@ export function deriveImportsFromChains(activeChains, nearbyResources, tier, rou
   // Remove anything already in exports (avoid import=export duplicates)
   // Also filter abstract/internal labels that aren't real tradeable goods
   const ABSTRACT_IMPORTS = new Set([
-    'Magical ley lines', 'Trade access', 'Ley line access', 'Arcane energy',
-    'Planar energy', 'Divine favor', 'Spiritual energy',
+    ...NOT_CARRIED_NEEDS, 'Trade access', // the things that cannot be carried (`data/supplyLineTables.js`, LOOK LEDGER 6, W1)
     'Trade access + grain', 'Trade access + commodities',
     'Trade access + harbour', 'Trade route access',
   ]);

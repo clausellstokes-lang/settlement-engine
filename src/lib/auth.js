@@ -451,7 +451,11 @@ async function supabaseUpdateProfilePreferences(prefs = {}) {
 
 function supabaseOnAuthChange(callback) {
   const { data: { subscription } } = supabase.auth.onAuthStateChange(
-    async (event, session) => {
+    async function relay(event, session, outsideLock = false) {
+      // USER_UPDATED is announced from inside the client's lock (updateUser awaits its listeners there), and the profile
+      // read below asks for that same lock: awaited there, neither ever ends (the set-new-password page rested on
+      // "Working..."). Relay it once the lock is free (SITE-PAGE SIGNIN 9, 2026-12-09). Every other event as before.
+      if (event === 'USER_UPDATED' && !outsideLock) { setTimeout(() => { relay(event, session, true); }, 0); return; }
       if (session?.user) {
         const profile = await fetchProfileAuth(session.user);
         callback(

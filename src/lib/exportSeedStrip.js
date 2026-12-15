@@ -164,14 +164,17 @@ export function campaignWithoutSeed(campaign) {
   const nextRealm = without(instantWorld, ['seed']);
   if (nextRealm !== instantWorld) next = { ...next, instantWorld: nextRealm };
   if (isPlainRecord(worldState)) {
-    const { pausedAdvance } = /** @type {Record<string, any>} */ (worldState);
+    /** @type {Record<string, any>} */
+    let nextWorld = /** @type {Record<string, any>} */ (without(worldState, ['rngSeed']));
+    const { pausedAdvance } = nextWorld;
     if (isPlainRecord(pausedAdvance)) {
       const { preIntervalUndo } = /** @type {Record<string, any>} */ (pausedAdvance);
       const nextUndo = snapshotWithoutSeed(preIntervalUndo);
       if (nextUndo !== preIntervalUndo) {
-        next = { ...next, worldState: { ...worldState, pausedAdvance: { ...pausedAdvance, preIntervalUndo: nextUndo } } };
+        nextWorld = { ...nextWorld, pausedAdvance: { ...pausedAdvance, preIntervalUndo: nextUndo } };
       }
     }
+    if (nextWorld !== worldState) next = { ...next, worldState: nextWorld };
   }
   return next;
 }

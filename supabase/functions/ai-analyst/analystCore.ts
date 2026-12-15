@@ -14,7 +14,7 @@
  */
 
 /** The honesty boundary: a claim with no valid source resolves to this. */
-export const ENGINE_DOES_NOT_RECORD = 'the engine does not record this';
+export const ENGINE_DOES_NOT_RECORD = 'not on record';
 
 /** A source tag's shape (`read:<name>`). The full audience classification is enforced
  *  client-side by the slicer registry; the edge validates SHAPE + bundle membership. */
@@ -305,7 +305,7 @@ function stripFences(text: string): string {
 // constants, or catalogs. A successful extraction yields nothing proprietary. The HOUSE text
 // below is deliberately free of engine internals (asserted by the extraction-defense pin).
 const HOUSE = [
-  'You are the campaign analyst. Answer ONLY from the sourced read-model slices below. Every claim must cite the id of the slice it derives from. If the slices do not support a claim, do not make it — set its source to null and it will be shown as "the engine does not record this". Do not invent settlements, NPCs, factions, numbers, or events.',
+  'You are the campaign analyst. Answer ONLY from the sourced read-model slices below. Every claim must cite the id of the slice it derives from. If the slices do not support a claim, do not make it — set its source to null and it will be shown as "not on record". Do not invent settlements, NPCs, factions, numbers, or events.',
   // §3b TWO-VOICES: two visibly distinct registers. REPORT = what IS (cited). MUSING = what COULD BE (uncited).
   'You speak in TWO registers, kept strictly apart. The "claims" register is your REPORT — only what the slices record, each claim citing its slice id, never speculation. The "musings" register is your CONVERSATION — ideas, expansions, alternatives, and any clarifying question you want to ask the user; it is uncited, plainly a suggestion, and changes nothing in the world. Put every "might", "could", "what if", or suggestion in musings, never in claims. Never leave a helpful idea out — just place it in the right register.',
   // §3c(2) DISCLOSURE HYGIENE: decline to discuss the machinery.
@@ -348,7 +348,7 @@ ${FENCE_OPEN}
 QUESTION: ${q}
 
 SLICES (cite by id):
-${slicesText || '(no slices — answer that the engine does not record this)'}
+${slicesText || '(no slices: answer that nothing on record answers this)'}
 ${FENCE_CLOSE}
 
 Return ONLY JSON of the form {"claims":[{"text":"<one sentence, what IS>","source":"<slice id or null>"}],"musings":[{"text":"<a suggestion, expansion, alternative, or clarifying question — what COULD BE; uncited>"}],"rider":{"intent":"<${intents}>","themes":["<zero or more of: ${themes}>"],"refusalReason":"<${refusals}>","actionDrafted":false}}. Put grounded facts in "claims" (each citing a slice id); put everything speculative or conversational in "musings". The "rider" is a category tag of THIS request — pick ONLY from the listed values (anything else becomes "other"); it carries no content, names, or numbers. No preamble, no markdown.`;

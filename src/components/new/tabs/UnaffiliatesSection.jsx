@@ -110,7 +110,7 @@ export default function UnaffiliatesSection({ saveId = null, settlement = null, 
   const seesSecrets = canAuthor && seesCovert;
 
   const view = useMemo(() => {
-    if (!sid || !Array.isArray(campaigns)) return null;
+    if (!seesCovert || !sid || !Array.isArray(campaigns)) return null; // N-16: on a reader's page the section draws nothing the record does not carry
     const campaign = campaigns.find(c => (c.settlementIds || []).map(String).includes(sid));
     if (!campaign || !wanderersDoorOpen(campaign)) return null;
     const rows = unaffiliateRows({ campaign, settlementId: sid, saves: savedSettlements, seesSecrets: seesCovert });
@@ -132,7 +132,7 @@ export default function UnaffiliatesSection({ saveId = null, settlement = null, 
       {seesSecrets && campaignId && <WandererUndoControl campaignId={campaignId} />}
       {rows.total === 0 ? (
         <div style={{ border: `1px dashed ${BORDER}`, padding: 12, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: BODY, background: CARD_ALT }}>
-          Everyone here belongs to one house or another.
+          Everyone here belongs to one institution or another.
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>

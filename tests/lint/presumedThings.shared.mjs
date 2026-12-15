@@ -36,9 +36,11 @@ import { createRequire } from 'node:module';
 
 import { timeBandOf } from '../../src/domain/display/heraldCausalGrammar.js';
 import {
-  THINGS, declarationImplies, newWordsDeniedIn, newWordsNamedIn, sentencesOf, thingsNamedIn, thingsDeniedIn, presentForDenial,
+  REGISTERED_WORDS, THINGS, declarationImplies, newWordsDeniedIn, newWordsNamedIn, sentencesOf, thingsNamedIn, thingsDeniedIn, presentForDenial,
 } from '../../src/domain/facts/registeredWords.js';
 import { CRISIS_KIND_ALIASES, declarationOfMarks, declarationOfTags } from '../../src/domain/facts/factVocabulary.js';
+import { populationBandOf } from '../../src/domain/facts/populationBand.js';
+import { bandOfHouses, housesOfLiteral, thingsStandingWith } from './houseNameBinding.shared.mjs';
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
@@ -392,6 +394,8 @@ export const ARM1_INSTRUMENTS = Object.freeze({
   'src/domain/facts/factLayers.js': Object.freeze({ hits: 3, strips: 0, reason: 'the layer table (W2-A-LEAVES): its leaves\' doc strings, read by its walker and no printing file' }),
   // the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2)
   'src/data/people/goalSecretRefusals.js': Object.freeze({ hits: 21, strips: 0, reason: 'the closed list of venal secrets (GOALS-1/2): a matcher, never printed; its texts are copies of live pool lines, pinned by the parity arm "(i) PARITY: every text of the closed list is a live secret line of its source pool; a text no pool holds reds" (tests/data/goalSecretRefusals.test.js); the chair\'s ruling of 2026-11-20 16:04 UTC' }),
+  // the eighteenth chair's ruling, E-100 (SUPPLY 2, unit W, 2026-12-12): the supply program's closed table of goods
+  'src/data/supplyGoods.js': Object.freeze({ hits: 11, strips: 0, reason: 'the closed table of goods (the supply program): its names are join keys to names today\'s tables already hold, read by the supply account and by no printing file' }),
 });
 
 /** Is this literal one of ARM1_NOT_PRINTED's sites? @param {string} rel @param {any} node */
@@ -503,11 +507,15 @@ export function scanSource(rel, src, keyed, drawn = drawnRanges([[rel, src]])) {
     const text = jsx ?? n.text;
     if (isText && text.trim().split(/\s+/).length >= 3 && !isKeyOrTwinOf(n) && !isNotPrintedSite(rel, n)) {
       /** @type {{ needs: string[], excludes: string[], crisis: string[] } | null} */ let declared = null;
+      /** @type {Set<string>} */ let bound = new Set();
       for (const sentence of sentencesOf(text)) {
         const named = [...thingsNamedIn(sentence), ...newWordsNamedIn(sentence)].map((id) => [id, 'names']);
         const denied = [...thingsDeniedIn(sentence), ...newWordsDeniedIn(sentence)].map((id) => [id, 'denies']);
         for (const [thing, side] of [...named, ...denied]) {
-          if (!declared) { declared = declarationAround(n, rel, drawn, builders); const k = keyed.get(text); if (k) addDecl(declared, k); }
+          if (!declared) { declared = declarationAround(n, rel, drawn, builders); const k = keyed.get(text); if (k) addDecl(declared, k); bound = boundTo(rel, src, n, declared); }
+          // N-27 point 6: a line of the names' three files is bound to its house: the thing its house's stored name names
+          // is answered where the line prints; never a size (met by the band its house's shelves add) nor a state
+          if (side === 'names' && bound.has(thing)) continue;
           if (declarationImplies(thing, declared, side)) continue;
           if (!hits.some((h) => h.thing === thing && h.text === text)) hits.push({ file: rel, thing, text });
         }
@@ -517,6 +525,22 @@ export function scanSource(rel, src, keyed, drawn = drawnRanges([[rel, src]])) {
   };
   visit(sf);
   return hits;
+}
+
+/**
+ * N-27 point 6: the house a line of the names' three files is bound to (`houseNameBinding.shared.mjs`). Adds the band of
+ * its shelves to the declaration (`tier: ≥ <lowest shelf>`, and its population band) with the atoms of the things its
+ * stored name names, and returns those things (a thing, never a size, a state or a count). Nothing for any other file.
+ * @param {string} rel @param {string} src @param {any} node @param {{ needs: string[] }} declared @returns {Set<string>}
+ */
+function boundTo(rel, src, node, declared) {
+  const houses = housesOfLiteral(rel, src, node.getStart());
+  const band = bandOfHouses(houses);
+  if (!band) return new Set();
+  const own = houses.flatMap((h) => [...thingsNamedIn(h), ...newWordsNamedIn(h).filter((id) => REGISTERED_WORDS[id]?.kind === 'thing')]);
+  declared.needs.push(`tier: ≥ ${band.lowest}`, `population: ≥ ${populationBandOf({ tier: band.lowest })}`, ...own.flatMap((id) => REGISTERED_WORDS[id]?.atoms || []));
+  // N-41 point 4 (d): and the things the facts' own home says stand where its house stands (`thingsStandingWith`)
+  return new Set([...own, ...thingsStandingWith(rel, houses)]);
 }
 
 /** @param {string} root the repository root @returns {string[]} the files arm 1 reads */
