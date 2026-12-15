@@ -11,8 +11,9 @@
  *      calm "best on a larger screen" note. Desktop renders all three actions
  *      and no note (byte-identical behaviour).
  *   2. DefenseTab: the Threat Assessment row WRAPS and the threat label flexes on
- *      mobile (no fixed 130px slot that clips at 375px); on desktop the row stays
- *      a single non-wrapping line with the fixed-width label.
+ *      mobile (no fixed 130px slot that clips at 375px). (The desktop case, which
+ *      held the old row's fixed 130px label, left with that layout: LOOK SYSTEMS 3,
+ *      the Defense tab rebuilt in the new look, whose rows carry no inline width.)
  *
  * jsdom has no matchMedia, so we install a controllable fake (mobile vs desktop)
  * and reset module state per case so the per-breakpoint useIsMobile store does
@@ -146,17 +147,5 @@ describe('DefenseTab — mobile threat-row reflow', () => {
     expect(label, 'the threat label span must be present').toBeTruthy();
     expect(label.style.width).toBe('');
     expect(label.style.flex).toContain('1 1 auto');
-  });
-
-  test('desktop: the threat row stays single-line with a fixed-width label', async () => {
-    installMatchMedia(false);
-    const DefenseTab = await loadDefenseTab();
-    const { container } = render(<DefenseTab settlement={settlement} />);
-    const row = threatRow(container);
-    expect(row).toBeTruthy();
-    expect(row.style.flexWrap).toBe('');
-    const label = threatLabel(row);
-    expect(label, 'the threat label span must be present').toBeTruthy();
-    expect(label.style.width).toBe('130px');
   });
 });
