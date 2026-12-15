@@ -11,34 +11,45 @@
  * fields is present on `aiSettlement`. Individual sections render only if
  * their field has content, so a partial narrative (e.g. a pass skipped
  * because the settlement has no factions) degrades gracefully.
+ *
+ * GUIDANCE IN THE NEW LOOK (LOOK SUMMARY 3, 2026-12-15; the owner's order "get rid of the old look now in favor for the
+ * new look on all surfaces", T-21 point 3). Rebuilt IN PLACE in the kit's devices (organic/Devices.jsx, its sheet
+ * organicDevices.css, and this tab's own organicGuidance.css), in the forms the rebuilt tabs already have (no mock, T-32
+ * point 4 (c)): the page is the kit's page; each panel is a block whose title is a section head the floating list reads
+ * (an `h2.lk-sechead__text` with an address, T-34 point 3 (e)), spelled as the live page spells it; the compass's three
+ * groups stand under group labels; each line is a line of the page; a friction point is an entry (who, then what); an
+ * edge of the map is one line of its parts. The accent dashes and the panels' colours leave (no icon, no new colour).
+ * Its faces (the chair's ruling of 03:09 UTC on 2026-12-15): the maker's page, and the shared page whose owner opted to
+ * show the maker's content; on both it reads the same four fields of the record as handed and prints the same words.
  */
 
-import { FS, swatch, MUTED } from '../../theme.js';
-import { Section } from '../Primitives';
-import { chromeFontSize } from '../../../design/proseScale.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicGuidance.css';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { SectionHead, GroupLabel, Entry } from '../../organic/Devices.jsx';
 
 // ── Small helpers ────────────────────────────────────────────────────────────
 
 const has = (x) => x != null && (Array.isArray(x) ? x.length > 0 : typeof x === 'object' ? Object.keys(x).length > 0 : String(x).length > 0);
 
-// A compass/identity-marker row: an accent-led prose line. The leading rule
-// carries the group's accent colour so the rows still read as a set.
-function BulletRow({ color, children }) {
+/** A panel: a block of the kit's page, its title a section head with its address, spelled as the live page spells it. */
+function Panel({ id, title, children }) {
   return (
-    <div style={{ display: 'flex', gap: 9, alignItems: 'flex-start', padding: '6px 0' }}>
-      <span aria-hidden="true" style={{ flexShrink: 0, marginTop: 6, width: 8, height: 2, background: color }} />
-      <div style={{ flex: 1, fontSize: FS['12.5'], color: swatch.inkMag, lineHeight: 1.55, fontFamily: 'Georgia, serif' }}>
-        {children}
-      </div>
-    </div>
+    <section className="lk-block lk-guidance-panel">
+      <SectionHead id={id} headCase="today">{title}</SectionHead>
+      {children}
+    </section>
   );
+}
+
+/** A compass or marker row: one line of the page (the old row's accent dash was a mark with no word, and leaves). */
+function Line({ children }) {
+  return <p className="lk-guidance-line">{children}</p>;
 }
 
 // ── Sub-panels ───────────────────────────────────────────────────────────────
 
 function CompassPanel({ compass }) {
-  const mobile = useIsMobile();
   const hooks    = Array.isArray(compass?.hooks)    ? compass.hooks    : [];
   const redFlags = Array.isArray(compass?.redFlags) ? compass.redFlags : [];
   const twist    = typeof  compass?.twist === 'string' ? compass.twist : '';
@@ -46,93 +57,76 @@ function CompassPanel({ compass }) {
 
   return (
     // The section takes the tab's own label (chair ruling, RULINGS-T1 DM Compass; R6): one name.
-    <Section title="Guidance" accent="#6a2a9a">
+    <Panel id="guidance-compass" title="Guidance">
       {hooks.length > 0 && (
-        <div style={{ marginBottom: 12 }}>
-          <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: swatch.ai, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>
-            Adventure hooks
-          </div>
+        <div className="lk-guidance-group">
+          <GroupLabel>Adventure hooks</GroupLabel>
           {hooks.map((h, i) => (
-            <BulletRow key={i} color="#6a2a9a">{h}</BulletRow>
+            <Line key={i}>{h}</Line>
           ))}
         </div>
       )}
 
       {redFlags.length > 0 && (
-        <div style={{ marginBottom: twist ? 12 : 0 }}>
-          <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: swatch.danger, marginBottom: 4 }}>
-            Red flags
-          </div>
+        <div className="lk-guidance-group">
+          <GroupLabel>Red flags</GroupLabel>
           {redFlags.map((r, i) => (
-            <BulletRow key={i} color="#8b1a1a">{r}</BulletRow>
+            <Line key={i}>{r}</Line>
           ))}
         </div>
       )}
 
       {twist && (
-        <div>
-          <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: swatch['#A0762A'], marginBottom: 4 }}>
-            If the session is dragging
-          </div>
-          <BulletRow color="#a0762a">{twist}</BulletRow>
+        <div className="lk-guidance-group">
+          <GroupLabel>If the session is dragging</GroupLabel>
+          <Line>{twist}</Line>
         </div>
       )}
-    </Section>
+    </Panel>
   );
 }
 
 function IdentityMarkersPanel({ markers }) {
   if (!Array.isArray(markers) || !markers.length) return null;
   return (
-    <Section title="Identity Markers" accent="#1a5a28">
+    <Panel id="guidance-identity-markers" title="Identity Markers">
       {markers.map((m, i) => (
-        <BulletRow key={i} color="#1a5a28">{m}</BulletRow>
+        <Line key={i}>{m}</Line>
       ))}
-    </Section>
+    </Panel>
   );
 }
 
 function FrictionPointsPanel({ points }) {
-  const mobile = useIsMobile();
   if (!Array.isArray(points) || !points.length) return null;
   return (
-    <Section title="Friction Points" accent="#a0762a">
+    <Panel id="guidance-friction-points" title="Friction Points">
       {points.map((p, i) => (
-        <div key={i} style={{ display: 'flex', gap: 10, padding: '7px 10px', marginBottom: 5, background: swatch['#FAF8F4'], border: '1px solid #d8c090'}}>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: swatch.inkMag, fontFamily: 'Nunito, sans-serif', marginBottom: 2 }}>
-              {p.who}
-            </div>
-            <div style={{ fontSize: FS.sm, color: swatch.inkMag2, lineHeight: 1.5, fontFamily: 'Georgia, serif' }}>
-              {p.what}
-            </div>
-          </div>
-        </div>
+        <Entry key={i} name={p.who}><p>{p.what}</p></Entry>
       ))}
-    </Section>
+    </Panel>
   );
 }
 
 function ConnectionsMapPanel({ edges }) {
-  const mobile = useIsMobile();
   if (!Array.isArray(edges) || !edges.length) return null;
   return (
-    <Section title="Connections Map" accent="#2a3a7a">
+    <Panel id="guidance-connections-map" title="Connections Map">
       {edges.map((e, i) => (
-        <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '5px 10px', borderBottom: i < edges.length - 1 ? '1px solid #e0d0b0' : 'none', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: chromeFontSize(FS['11.5'], mobile), fontWeight: 700, color: swatch.inkMag, fontFamily: 'Nunito, sans-serif' }}>{e.from}</span>
-          <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: swatch.inkMag3, fontStyle: 'italic', padding: '0 4px', fontFamily: 'Georgia, serif' }}>{e.nature}</span>
+        <p key={i} className="lk-guidance-edge">
+          <span className="lk-strong">{e.from}</span>
+          <span className="lk-i">{e.nature}</span>
           {e.via && (
             <>
-              <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>via</span>
-              <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: swatch.inkMag2, fontFamily: 'Nunito, sans-serif' }}>{e.via}</span>
+              <span className="lk-secondary">via</span>
+              <span>{e.via}</span>
             </>
           )}
-          <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: swatch.inkMag3 }}>&rarr;</span>
-          <span style={{ fontSize: chromeFontSize(FS['11.5'], mobile), fontWeight: 700, color: swatch.inkMag, fontFamily: 'Nunito, sans-serif' }}>{e.to}</span>
-        </div>
+          <span className="lk-secondary">&rarr;</span>
+          <span className="lk-strong">{e.to}</span>
+        </p>
       ))}
-    </Section>
+    </Panel>
   );
 }
 
@@ -151,18 +145,18 @@ export default function DMCompassTab({ settlement: s }) {
     // Defensive — OutputContainer already gates visibility, but render a
     // gentle empty state just in case.
     return (
-      <div style={{ padding: 24, textAlign: 'center', color: MUTED, fontSize: FS.sm, fontFamily: 'Nunito, sans-serif' }}>
-        No guidance yet. Run the Narrative Layer to draw it out.
-      </div>
+      <Surface as="article" className="lk-page lk-guidance-page" data-testid="dm-compass-tab">
+        <p className="lk-guidance-none">No guidance yet. Run the Narrative Layer to draw it out.</p>
+      </Surface>
     );
   }
 
   return (
-    <div style={{ padding: '14px 18px' }}>
+    <Surface as="article" className="lk-page lk-guidance-page" data-testid="dm-compass-tab">
       <CompassPanel           compass={compass} />
       <IdentityMarkersPanel   markers={markers} />
       <FrictionPointsPanel    points={points} />
       <ConnectionsMapPanel    edges={edges} />
-    </div>
+    </Surface>
   );
 }

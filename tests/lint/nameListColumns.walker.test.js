@@ -118,8 +118,6 @@ const RULED = Object.freeze({
     'prose — a BulletRow holding the red flag as a sentence, same row component as the hooks.',
   'src/components/new/tabs/DMCompassTab.jsx :: markers':
     'prose — a BulletRow holding a concrete scene detail to read aloud at the table.',
-  'src/components/new/tabs/DMCompassTab.jsx :: points':
-    'prose — a friction point is a name and then the grievance, which is a sentence.',
   'src/components/new/tabs/WarTab.jsx :: beliefs':
     'prose — what this town believes of one neighbour, as a clause with two band words and a '
     + 'heard-how-long-ago tail.',

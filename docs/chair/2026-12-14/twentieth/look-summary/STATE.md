@@ -19,7 +19,7 @@ A builder of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe). Start file
 | 2 Plot Hooks (`PlotHooksTab.jsx`) | BUILT by LOOK SUMMARY 2 at `c75d0a5b`; its three pictures (new form only) in the next commit |
 | 3 Foundations (`SubstrateTab.jsx`) | BUILT by LOOK SUMMARY 2 at `ba086fe0`; its three pictures (new form only) in the next commit |
 | 4 The Crisis (`CrisisTab.jsx`) | BUILT by LOOK SUMMARY 3 at `ff65c387`; its four pictures, its table and one cure found at the pictures in the next commit |
-| 5 Guidance (`DMCompassTab.jsx`) | LOOK SUMMARY 3's next unit |
+| 5 Guidance (`DMCompassTab.jsx`) | BUILT by LOOK SUMMARY 3 (this commit), on the chair's ruling of 03:09 UTC; its pictures NOT YET TAKEN |
 
 ## STEP 1, THE BASE (22:07 to 22:24 UTC)
 
@@ -182,6 +182,36 @@ the inline-box guard cannot see a box drawn by a sheet). The tab's own sheet now
 the kit undoes it for its own verb (`.lk-verb--act`), and the word-style also unsets the radius and the shadow. The
 Crisis' four test files by name after the cure: 47 of 47. Its four pictures and its table are in `OLD-NEW.md`.
 
+## SURFACE 5, GUIDANCE (LOOK SUMMARY 3)
+
+THE MEASURE, AND A STOP RULED. My start file said no reader's face mounts Guidance; a scratch mount showed one does, by
+design and by the owner's opt-in (the measure was sent to the chair by message). THE CHAIR RULED (a) at 03:09 UTC, its
+next entry carrying it: (a) no players' page and no shared page without the owner's opt-in mounts Guidance, before or
+after; (b) on the opted-in shared page the rebuilt tab prints the same words as the old and not one more, and reads the
+same four fields of the record as handed and no other; (c) nothing of the registration, of the source's choice or of the
+opt-in moves (no line of `OutputContainer.jsx` that registers the tab or chooses its source; `PublicDossierView.jsx` not
+opened). Faces therefore: the maker's page, and the opted-in shared page. No mock: paragraph D. Blocks and devices: the
+page, the kit's page (`data-testid="dm-compass-tab"` added on it: a hook, no word); each of the four panels a block whose
+title is a section head with an address (`guidance-compass`, `guidance-identity-markers`, `guidance-friction-points`,
+`guidance-connections-map`; T-34 point 3 (e); four heads, so the frame's list stands) spelled as the live page spells it
+(`headCase` 'today': no word re-cased); the compass's three captions group labels; each hook, flag, twist and marker a
+line; a friction point an entry (who, then what); an edge of the map one line of its parts, set apart as the live row
+set them. Tests that name the path: 4 files and `dossier.smoke`; the security folder: 17 files (every one that mounts the
+shared page, `houseChosenClausesOnPlayersPage`, `gallery_privacy.contract`, `veilMarksOnPlayersPage`).
+
+RED FIRST AND BEFORE: with the base file swapped in, `tests/ui/guidanceLook.test.jsx` (4 cases: the maker's page, the
+opted-in shared page mounted as `PublicDossierView` mounts it, the empty state, ONE PLANT) red 3 of 4, and the 17
+security files green but `playerFilesAtRest` (f), the join's own; the new file back, its sha256
+`fdc8ea7fe91a7accbca57745fb3353cf27d75171a0f159242fbc27c8d3bd0093` before and after. The base file's own sha256:
+`beb5c2c3007512a1fbbd557c9e258661219e713fa4602b70a5f1f99e1f93a780`.
+
+AFTER: the guard 4 of 4; the 17 security files the same as before (`playerFilesAtRest` (f) alone), none touched;
+`houseChosenClausesOnPlayersPage` green, not touched; `tabSentencesOnce`, `tierViewerRender`, `tabs.smoke`,
+`dossier.smoke` green; `nameListColumns` one stale row out (below); `rawColorLiteral` 1151 to 1143, banked;
+`organicVars` green. THE WALK, OLD AGAINST NEW ON BOTH FACES (a scratch case, removed; the base file swapped in for the
+old run): six records (the four fields whole, and five partial mixes), each on the maker's page and on the opted-in
+shared page, twelve pages: the tab's text, test ids, buttons and anchors equal, character for character.
+
 ## FOR THE OWNER
 
 The pictures and what changes: `OLD-NEW.md` and `pictures/`. THE WORDS, old beside new (no word added, cut or changed;
@@ -196,6 +226,11 @@ these are the devices' own marks, each the owner's to strike):
 
 | THE CRISIS' six small heads (LOOK SUMMARY 3) | Who it touches; Stakes; Levers; What the players see first; If nothing is done; Hook (bold, red) | the same words, set in the kit's small capitals between hairlines (the group label) |
 | THE CRISIS' row labels (LOOK SUMMARY 3) | "Exploiter: " in bold red | the same characters, in the entry's label capitals |
+
+GUIDANCE (LOOK SUMMARY 3): no word changed and none re-cased; the four titles stand as spelled ("Identity Markers"). What
+left: the panels' coloured accents (purple, green, gold, blue), the short coloured dash before each hook, flag and marker,
+the friction points' tinted cards with their edges, and the purple, red and gold of the three captions (now the kit's
+group label in its rubric). Each the owner's to strike.
 
 THE CRISIS' COLOURS THAT LEFT (LOOK SUMMARY 3): the ink-black ground of the page and of each crisis, and its red left
 stripe (no filled box, no stripe); the event line and the small heads keep the kit's rubric. The black and red stay on the
@@ -237,6 +272,12 @@ that is not a logo). COLOURS THAT LEFT: the status words', the bars', the chips'
 | `tests/components/crisisTab.test.jsx` | LOOK SUMMARY 3, re-aimed in form: OLD the page's inline ground equals the crisis mark's ground; NEW the page is the kit's page and every crisis stands under the kit's rubric rule; the palette import and its colour helper left with their one caller |
 | `tests/lint/nameListColumns.walker.test.js` | LOOK SUMMARY 3: one row of its own (`CrisisTab.jsx :: CRISIS_ROLES`) |
 
+| `src/components/new/tabs/DMCompassTab.jsx` | LOOK SUMMARY 3: rebuilt in place; default export kept; the same four fields read; a test id on the page |
+| `src/styles/organicGuidance.css` | LOOK SUMMARY 3: NEW, the tab's own sheet, prefix `.lk-guidance-` |
+| `tests/ui/guidanceLook.test.jsx` | LOOK SUMMARY 3: NEW, the guard of both faces and of the heads' addresses |
+| `tests/lint/nameListColumns.walker.test.js` | LOOK SUMMARY 3: the stale row `DMCompassTab.jsx :: points` out (a friction point is the kit's entry, which the scan does not count) |
+| `tests/lint/rawColorLiteral.test.js` | LOOK SUMMARY 3: BUDGET 1151 to 1143, banked (the Guidance shrink) |
+
 OTHER LANES' FILES MET: the section list's jump control (FIRST SCREEN 1's) now stands on the Overview, which has four
 heads or more on every face; its framework id is what the five security cases strip. The shared parts the Overview
 mounts and does not change: `NarrativeNote`, `EntityLink`, the kit (`Devices.jsx`, `Manuscript.jsx`,
@@ -244,6 +285,12 @@ mounts and does not change: `NarrativeNote`, `EntityLink`, the kit (`Devices.jsx
 rebuilt tabs call it); the file stands for its other callers.
 
 ## FOR THE READER
+
+GUIDANCE (LOOK SUMMARY 3), by the chair's ruling of 03:09 UTC: mounted on the maker's page and on the shared page whose
+owner opted to show the maker's content; no players' page, no shared page without the opt-in and no player view mounts it
+(OutputContainer's registration and source, and `PublicDossierView.jsx`, not touched). On both faces it reads the four
+fields of the record as handed (`dmCompass`, `identityMarkers`, `frictionPoints`, `connectionsMap`) and nothing else, as
+before; the walk on both faces: the same words, character for character, and not one more.
 
 THE CRISIS (LOOK SUMMARY 3): NO READER'S PAGE MOUNTS IT, before or after: OutputContainer's `hasCrisisTab` (not a player
 view, not a public dossier) is not touched, and `houseChosenClausesOnPlayersPage` (which lists `crisis` among the tabs no
@@ -294,6 +341,9 @@ the dossier's entity index, drawn in the look's link form. Security cases run by
 | `tests/lint/nameListColumns.walker.test.js` RULED (LOOK SUMMARY 3) | no row for `CrisisTab.jsx :: CRISIS_ROLES` | `inline-run`, the options of the editor's role select, as the `roster` row beside it | a list site the scan finds in my rebuild (red until ruled) |
 | `tests/components/crisisTab.test.jsx`, the page's ground (LOOK SUMMARY 3) | the inline ground equals `TAB_CRISIS_MARK.ground` | `lk-page`, and the rubric rule on every crisis | 16 (a): form, the crisis mark in the kit's own rule |
 | the Crisis' derivations stay in `CrisisTab.jsx` (LOOK SUMMARY 3) | | | 16 (b): the composer is already one call; the Overview's reading |
+| `tests/lint/nameListColumns.walker.test.js` (LOOK SUMMARY 3) | `DMCompassTab.jsx :: points` 'prose' | no row | the guard's own rule for a site that left the scan: the friction point is now the kit's entry |
+| `tests/lint/rawColorLiteral.test.js` BUDGET (LOOK SUMMARY 3) | 1151 | 1143 | Guidance's raw colours left (measured by the walk) |
+| Guidance's heads spelled 'today' (LOOK SUMMARY 3) | | | 16 (b): the cheaper reading; on the shared face the ruling binds the same words, and `tabs.smoke` holds the titles as spelled |
 | the Crisis' event line handed to the head as an element (LOOK SUMMARY 3) | | | 16 (b): the line carries the crisis' own label, which the kit's sentence case would re-case; the cheaper reading that changes no word |
 
 ## FOR THE ONE SIGNING
@@ -336,12 +386,18 @@ its own estimate), the Crisis not begun: it could not close whole inside the lin
 
 ## NOT BUILT, BY NAME
 
-The Crisis: BUILT by LOOK SUMMARY 3, with its four pictures and its table. Guidance: LOOK SUMMARY 3's next unit. Foundations' pictures: pushed (three, the new form only). Plot Hooks' pictures: pushed (three, the new form only).
+The Crisis: BUILT by LOOK SUMMARY 3, with its four pictures and its table. Guidance: BUILT by LOOK SUMMARY 3; ITS PICTURES (at most four, one of them the opted-in shared page) AND ITS `OLD-NEW.md` TABLE NOT YET MADE unless a later commit says so. The close's `tests/lint` and `tests/design` whole: not yet run by LOOK SUMMARY 3. Foundations' pictures: pushed (three, the new form only). Plot Hooks' pictures: pushed (three, the new form only).
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
-0. LOOK SUMMARY 3 (newest first): the Crisis is BUILT and pushed with its four pictures and its `OLD-NEW.md` table. NEXT:
-   GUIDANCE by the same
+0. LOOK SUMMARY 3 (newest first): the Crisis is BUILT and pushed with its pictures and table; GUIDANCE IS BUILT and pushed
+   on the chair's ruling of 03:09 UTC (SURFACE 5 above: its points (a) to (c) bind every later change of the tab). LEFT,
+   in order: Guidance's pictures (at most four, the new form only, one of them the opted-in shared page: the harness's
+   `main.jsx` mounts `PublicDossierView dossier={{ settlement: {...town, ...fields}, shareDm: true }}`, the maker's face sets
+   the store's `aiSettlement` to the town with the four fields; the tab is `#sf-tab-dm_compass`, its panel
+   `[id$="-panel-dm_compass"]`, the page `[data-testid="dm-compass-tab"]`) and its `OLD-NEW.md` table (the old did: the
+   colours and dashes listed under FOR THE OWNER; nothing else, by the walk); then the close (`tests/lint` and
+   `tests/design` whole against the lists here). EARLIER: GUIDANCE by the same
    order (measure; red first in a guard of its own; the rebuild; the security folder's files by name before and after,
    `houseChosenClausesOnPlayersPage` above all, never re-aimed; the push; its pictures and table), then the close (`tests/lint`
    and `tests/design` whole against the lists here). The Crisis' guard `tests/ui/crisisLook.test.jsx` is the model.
