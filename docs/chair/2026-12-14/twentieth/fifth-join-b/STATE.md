@@ -83,17 +83,41 @@ THE EDGE GUARD by name (`tests/architecture/engineCoreLazyEdge.test.js`): 3 of 3
 
 None.
 
-## RESUME PLAN (kept current)
+## THE CLOSE (02:43 UTC on 2026-12-15), BY T-38 POINT 3
+
+T-38 point 3 (written 02:35 UTC): each joiner finishes the batch or the group it holds, pushes what is green, sends one
+line and closes; neither begins another. Group one, as this seat made and held it (the three lanes at the shas of
+T-34 point 4 (f)), is pushed and read. T-36 point 9 (written 02:18 UTC, while group one's push was in its hook) named
+the same three lanes at their CLOSING TIPS; those later commits were not begun here, by T-38 point 3's own measure for
+the other joiner (what it had merged or begun). They are the first thing for the joiner after the building (RESUME
+PLAN point 3). The join's tip moved to `f6977b10a6c54f15faf19f79d9c02c151ca69727` (batch one); by T-36 point 9 this
+branch does not merge it, and FIFTH JOIN 12 or its successor takes this branch into the join in one merge.
+
+Close line: `FIFTH JOIN B 1 GROUP 1 PUSHED c264bf7052` (the group's tip; this branch's tip is that plus two STATE
+commits, `5bf5761c56` and this close's).
+
+## RESUME PLAN (kept current; a successor on another account starts here alone)
 
 1. A full clone (`git fetch --unshallow origin`), `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08`
-   (read, never written), `npm ci`. Read COMMON, the start file and T-34 point 4 on the record.
-2. MADE AND PUSHED: the base; group one, merges 1 to 3 (above), its one security run read before the push. The
-   group's tip `c264bf7052` is named to the chair by message, for the first joiner's one merge. Scratch worktrees
-   for classing live outside the repository and are lost with the container: make them again where needed.
-3. NEXT: each later lane by the chair's message at the sha it names: the ground after its cures; the index's lane
-   after the scroll's cure; Power; Resources; People; Economics; the bookmarks in their new form. WHEN THE JOIN'S TIP
-   MOVES (the chair says so): merge that tip INTO this branch first (a merge commit), settle by class, read the
-   security folder whole there.
-4. A collision is settled by its class (T-34 point 4 (b)); anything else, and any collision under `src` or under the
-   security folder, is a STOP by message with both sides old beside new.
-5. Push only by `git push origin HEAD:refs/heads/lane/fifth-join-b-2026-12-15`; never to the join; no pull request.
+   (read, never written), `npm ci`. Read COMMON, your own start file, T-34 point 4, T-36 point 9 and T-38 on the
+   record (`lane/chair-2026-11-08`), and every newer entry naming this lane.
+2. MADE AND PUSHED: the base; group one, merges 1 to 3 (above), its one security run read before the push; `tests/lint`
+   whole, first paint and the edge guard read after it. The group's tip `c264bf7052` waits to be taken into the join
+   in ONE merge; a merge commit inside it is no one's base.
+3. NOT BEGUN, NAMED BY T-36 POINT 9 (the three lanes at their closing tips, T-36 point 4): the systems lane at
+   `1c066d3a552022b18ab623dd40a47d6f9f2668c3` (Defense, T-35 point 5 (a), and the Outlook's verdict mark out, T-36
+   point 5 (c)); the summary lane at `dade32813854ebe6e3d81122ecf3f1210c133d79` (Foundations, T-35 point 5 (b)); the
+   world lane at `ff7a9265101dfd5aa2bcf91855914719f13a7b30` (History's two forms and four citation rows, T-36 point 5
+   (e)). Each is a fast-forward of the lane past the sha merged here; take each at the sha the chair names then, never
+   a lane's tip (LOOK SUMMARY 3 and LOOK WORLD A 3 build on those lanes now). T-35 point 5 (b): a security file's arm
+   once seen red by timing on the summary lane: run that one file three times and at the join's pushed tip before
+   treating a red there as a lane's doing.
+4. WHEN THE JOIN'S TIP MOVES and a group follows on this branch: merge that tip INTO this branch first (a merge commit,
+   never a rebase), settle by class, read the security folder whole there (T-34 point 4 (f) of the start file), unless
+   an entry of the chair's says otherwise (T-36 point 9 said this branch does not rebase upon the join's new tip).
+5. A collision is settled by its class (T-34 point 4 (b)): a ratchet's stored figure (the raw colour count, 1,096 at
+   `c264bf7052`) to the merged tree's own measure; a walker's or census's rows, both sides'; the id form's one line, its
+   ruled bytes (T-38 point 4: with Power in, the line with BOTH forms stands in all five files); a pin or ceiling, not
+   taken, listed. Anything else, and any collision under `src` or under the security folder, is a STOP by message.
+6. Push only by `git push origin HEAD:refs/heads/lane/fifth-join-b-2026-12-15`; never to the join; never forced; no
+   pull request. Compare `git ls-remote` with `git rev-parse HEAD` first.
