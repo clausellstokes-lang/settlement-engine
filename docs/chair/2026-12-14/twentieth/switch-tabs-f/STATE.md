@@ -76,6 +76,24 @@ CHANGES; the list's entries are the heads' own words.
   (`docs/samples/organic-craft/look-houses-power-{city,thorp}.html` and `look-houses-power-players-{city,thorp}.html`) gain the
   addresses when next minted (the drift guard of the samples is red at the base already).
 
+### THE SECURITY FOLDER ON THE TIP WITH THE ADDRESSES, AND THE ID FORM'S LINE (CONFIRMED, 01:59 to 02:27 UTC)
+- By name in eight batches on `70094d2e3b`: 9 cases red beyond the join's own two, in three of the five files T-31 point 1
+  (b) names (`campaignPartsReadThePage` 3, `cardFocusReadsThePage` 3, `dailyLifeReadsThePage` 3), each an arm that compares
+  two prints of a reader's page. THE CAUSE: with its heads addressed, Power's page now stands the frame's list of sections,
+  whose markup carries the framework's generated ids in their newer form (`_r_..._`), which those arms did not strip.
+- TAKEN UNDER T-31 POINT 1 (e), NO STOP: the line of T-31 point 1 (c) in ALL FIVE files, the same bytes as the Economics
+  lane's (`8861d9b43e`, `c72e64dce7`). The five by name with it: 25 of 25 green, so the two prints are equal once the id is
+  stripped. PLANT, one in each file (the comparison handed a true difference, each print carrying its own count): 14 cases
+  red, every file red; taken out, the five files' sha256 shown equal. The rest of the folder as run on `70094d2e3b`: every
+  other file green but the join's own two (`houseDescReadCensus` 20 against 19, `playerFilesAtRest` (f)). So on this commit
+  the folder stands at the join's own count: 2,894 of 2,897 green, 1 skipped, the join's own two red alone.
+
+### FOR THE CHAIR'S READ, F 2: every line changed under `tests/security` (T-31 point 1 (c) and (e))
+| File | Old | New |
+|---|---|---|
+| `campaignPartsReadThePage`, `cardFocusReadsThePage`, `dailyLifeReadsThePage`, `sessionNoticesReadThePage`, `openingPanelsReadThePage` (one line each, its `norm`) | ``h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·')`` | ``h.replace(/[:«»]r[0-9a-z]+[:«»]\|_r_[0-9a-z]+_/g, '·id·')`` |
+(The pipe in the new cell is the regex's own alternation; the file holds it bare.)
+
 ### SIGNED BY THE SEAT (N-96), F 2
 - `tests/lint/rawColorLiteral.test.js` `BUDGET`: 1,168 to 1,148, with its dated note. The cause: the twenty raw colour literals
   of the old Power tab's own code (its cards', chips' and bands' tints), all twenty in `src/components/new/tabs/PowerTab.jsx`
@@ -90,9 +108,17 @@ is kept.
 ### RESUME PLAN OF F 2 (a successor on another account starts here alone; it replaces F 1's below)
 1. Read COMMON-TWENTIETH.md, `prompts/START-TABS-SWITCH-F-2.txt` and its pointer `START-TABS-SWITCH-A-1.txt`, and every entry
    of the chair's file from T-33 on that names this seat or lane. `git fetch origin lane/switch-tabs-f-2026-12-14`; the tip is
-   the commit that carries this STATE. Units 1 to 3 and T-34 point 3 (e) above are done. NEXT: the security folder by name
-   again, on the tip that carries the addresses (in batches; 234 files, the join's own two red alone), said in STATE.
-2. UNIT 4: at most four pictures of the new Power tab alone (T-32 point 3), in the site's own faces (Nunito and Lora,
+   the commit that carries this STATE. Units 1 to 3, T-34 point 3 (e) and the security folder on the addresses (with the id
+   form's line) above are done. TABS SWITCH F 2 CLOSED AT ITS LINE HERE: unit 4 was not begun on the record (its scratch
+   harness and script, described below, were in a container that is gone). The joiner may take Power at this commit once
+   the chair has read the five lines above.
+2. UNIT 4 (NOT BUILT; F 2's script and harness were scratch): open every power card's fold and MEASURE each list of houses
+   behind a power in the browser (its rows; how many column lefts its items stand at; any item whose `getClientRects()`
+   holds more than one box, which is a row cut across two columns), at 1366 and at 390, and say it in words. The kit's
+   `Roll` (`organic/Devices.jsx`, `organicDevices.css`) sets two columns from 36rem of page width and three from 56rem with
+   `break-inside: avoid` and nothing that keeps a short list in one column: a short list spread across columns is a red only
+   a change of the kit or the tab cures, so it is ONE MESSAGE to the chair, not a change of yours. Then the pictures:
+   at most four pictures of the new Power tab alone (T-32 point 3), in the site's own faces (Nunito and Lora,
    self-hosted, `document.fonts.check` asserted after `document.fonts.ready`), on this lane's tree, each looked at and said,
    under `pictures/` here. The maker's page from the real app (`npm run dev -- --mode e2e`, a stand-in sign-in as
    `e2e/frame-ribbon-shut.spec.js` makes it, a born city made through the wizard and saved; the page at
