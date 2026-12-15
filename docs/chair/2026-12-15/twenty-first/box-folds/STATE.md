@@ -104,10 +104,25 @@ the jsdom arms (F1, F5 visitor). The chair takes the owner's pictures on its own
   look's lane's to rename or retire; their guards stay green.
 - NEXT STEPS 2 removes the corner card: the lead case of `draftActionsInTheBox.test.jsx` re-aimed here may go with it.
 
+## THE CLOSE (e), 2026-12-15 18:33 UTC, on the tip `0daadd81356605ebc9151697d4c6b31e97ad1c9b`
+
+- THE FILES TOUCHED: `src/components/organic/DossierRail.jsx`, `src/components/organic/dossierRail.css`,
+  `tests/ui/dossierRailLive.test.jsx`, `tests/ui/dossierBookmarks.test.jsx`, `tests/ui/dossierBookmarksSide.test.jsx`,
+  `tests/ui/frameFloatingPanel.test.jsx`, `tests/components/draftActionsInTheBox.test.jsx`, `e2e/dossier-bookmarks-box.spec.js`,
+  `e2e/frame-ribbon-shut.spec.js`, and this folder's `STATE.md` and `OLD-NEW.md`.
+- `tests/lint` WHOLE: 57 red cases in 25 files, 3,417 green, 16 skipped. The same 25 files run on a clean worktree at the base:
+  the same 57 red cases, name for name. None is this unit's.
+- `tests/design` WHOLE: 8 red cases in 5 files (`deepCraftKillList` borderRadius 79 over 77 and boxShadow 62 over 59;
+  `dossierDeviceCeilings`; `organicHousesTowns` two; `organicPeopleTowns` two; `organicSamples` the drift guard), 406 green. The
+  same 5 files on the base: the same 8, name for name; the two kill-list figures equal; the device ceilings' 21 cells (ROSE and
+  FELL) equal line for line. None is this unit's.
+- THE FIRST PAINT, a fresh `npm run build` of the base and of the tip, the entry's static closure read as
+  `tests/build/vendorPdfLazy.test.js` reads it (8 files each): raw 1,308,367 and 1,308,367 (equal); gzip -9 411,582 and 411,567
+  (falls 15); Brotli q11 344,579 and 344,525 (falls 54). `index.html` 8,060 both; the render-blocking stylesheet 19,991 both.
+
 ## RESUME PLAN
 
 A successor on another account starts here alone. (1) `git fetch origin lane/box-folds-2026-12-15` and stand at its tip; `npm ci`.
 (2) Read this file, `OLD-NEW.md`, the seating message (in `seats/` on the chair's record) and COMMON. (3) The unit is BUILT at
-the tip this file is pushed in; what remains is the close (e): `tests/lint` and `tests/design` whole beside the join's own reds
-(the drift guard above is one), the first paint, and the line `BOX FOLDS 1 BUILT <full sha>` to the chair. (4) Read the chair's
+the tip this file is pushed in, and CLOSED (the section above). Nothing remains of the unit; a further unit comes from the chair. (4) Read the chair's
 file `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` for entries naming BOX FOLDS before any further work.
