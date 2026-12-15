@@ -9,8 +9,42 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
 ## WHERE THE LANE STANDS (DRAFT ACTIONS 8)
 - (0) THE ACTION LINE DRAWN AS A SECTION LINK: BUILT, pushed at `b3480b578814d3dd5f456e622a939ae7da0e468a` (below). (i) S4 "Change
   settings": BUILT, pushed at `85ed87a0d106795074b8185d890a6f1c8fcd7af5`, mended at `bea3f6e1dbf10577b8bc8780f4eee6a40f4189e4`
-  (below). (ii-a) "Export dossier": BUILT (below). The rest of S4, (ii) the two reds, (iii) the close: NOT YET BUILT. The RESUME
-  PLAN is DRAFT ACTIONS 7's point 3 below, from its "(i, the rest)".
+  (below). (ii-a) "Export dossier": BUILT, pushed at `8f64109c376acc3ab8912c303c21257189ebffa8` (below). (ii) THE TWO REDS:
+  `draft-bar-pin` RETIRED, `frameFloatingPanel` A STOP NAMING ITS FILE (below). THE REST OF S4: TRIED, NOT GREEN, LEFT OUT OF EVERY
+  PUSH (below, with what a successor needs). (iii) the close: see the RESUME PLAN (DRAFT ACTIONS 8's) at the end of this seat's record.
+
+## (ii) THE TWO REDS (DRAFT ACTIONS 6's plan point 3 (d); X-1 point 3 (e); 21:57 to 22:05 UTC)
+- `tests/ui/frameFloatingPanel.test.jsx`: MEASURED FIRST. Here (`8f64109c`): 8 of 8. On a scratch merge of `8f64109c` into
+  `lane/fifth-join-c-2026-12-15` at `ee4c3f110338b9d0ae430f5c2822ec1edf6cb8a1` (a worktree outside the tree, git's own merge, no
+  meeting, never pushed): 3 red of 8, "ON EVERY FACE" for the maker's player view, a shared page and a signed-out visitor's draft:
+  "a tab that prints no list and a page that hands no action draw no panel", the sheet's children `['lk-dr-pin', 'lk-sl-jump',
+  'lk-sl-column']` where `['lk-sl-column']` is asserted. THE SAME 3 RED ON THE JOINER'S OWN TIP `ee4c3f11` WITHOUT THIS LANE. The
+  cause stands in code this lane does not hold: `src/components/organic/DossierRail.jsx` as the joiner's tree has it (BOX FOLDS 1's
+  folds, merged there; this lane's copy still has the shut form and passes). NOTHING CURED HERE: A STOP NAMING THE FILE, sent to the
+  chair (the joiner's record names the same three as not cured, X-5 point 5 (b)).
+- `e2e/draft-bar-pin.spec.js`: RETIRED (X-1 point 3 (e), signed for this lane: "a case that asserts the pin itself and nothing else
+  is retired, since the ground's lane holds the case of the new form"). Its one case, at three widths, asserts the pin alone (the
+  header above the bar; nothing of the page between them); no case of the bar's parts, words or controls stands in it, so none is
+  re-aimed. Green here before retiring (3 of 3). OLD: the file (50 lines). NEW: none. `tests/ui/wizardOutputToolbar.test.jsx` line 86
+  named the file in a comment: re-aimed to name the ground's lane (8 of 8).
+
+## THE REST OF S4, TRIED AND LEFT OUT (21:53 to 21:56 UTC; nothing of it pushed)
+- THE BUILD TRIED: `generate/WizardOutputToolbar.jsx` without the "Back" button and its two style constants (`QUIET_VERB`,
+  `QUIET_WORD`; `MUTED` and `PARCH` then unused in the import), the prop `handleBack` out of its signature, and one line
+  `paddingLeft: '0.5rem'` set after `maxWidth, marginLeft: 'auto', ...` (kept away from the bar's `background` line, where the
+  ground's builder holds its one declaration); `GenerateWizard.jsx` no longer hands `handleBack` to the bar. MEASURED BEFORE IT: the
+  made draft's search line at 233 / 369 px (1,440 / 1,920), the bar's left at 224 / 360 with 16 px padding, the name at 296 / 432;
+  with 0.5rem the name stands at 232 / 368, within 1 px of the search line.
+- WHY IT IS LEFT OUT: the readers that pin "Back" in the bar go red and must be RE-AIMED BY BEHAVIOUR, not by a word:
+  `tests/ui/wizardBackOrigin.test.jsx` (2: Back from the instant and the advanced origin; the output's actions are stubbed there,
+  so "Change settings" is not mounted: its harness must mount the box's part or call the draft's `handleBack`),
+  `tests/ui/createModeAsksBeforeDiscard.test.jsx` (3: it presses the bar's Back to reach "Start a new settlement"),
+  `tests/ui/wizardOutputToolbar.test.jsx` (2: "all controls keep accessible names", "the bar keeps Back and the name alone"),
+  `tests/components/createWorkflowRail.test.jsx` (1: "toolbar -> dossier"); browser: `e2e/draft-verbs-box.spec.js` (3) "the bar keeps
+  'Back' alone", `e2e/arrow-header.spec.js` 258 to 282, `e2e/dossier-bookmarks-box.spec.js` 390 (finds the bar by Back's title). The
+  new case (`e2e/draft-bar-name-first.spec.js`, as `saved-bar-name-first` proves the saved page's) was red at 1,440 on "the search
+  line stands" (the input not yet laid when read: wait for it to be visible before the measure). Base reds met on the way, none of
+  this lane's: `tests/components/phoneChromeFloor.census.test.js` 3 (red the same on `8f64109c`).
 
 ## (ii-a) ONE WORD: "Export Dossier" -> "Export dossier" (the chair's message of 20:46 UTC, point (3); 21:40 to 21:49 UTC)
 - BUILT. The four places the order names, nothing else of the product: `organic/editModeVerbs.jsx` (the edit-mode verb's words, and

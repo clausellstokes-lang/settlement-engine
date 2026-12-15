@@ -83,7 +83,7 @@ describe('WizardOutputToolbar layering + controls', () => {
     // (HEADER_H, the --sf-header-h var ArrowHeader writes): the toolbar pins flush
     // beneath the shaft at every width instead of needing this line edited. THE PAINTED FOOT (the twentieth chair's T-41 point 7):
     // the band's last pixels are painted soft, so the pin stands 2 px up under the header's length, the header above it, and the
-    // page never shows through that seam (e2e/draft-bar-pin.spec.js measures it).
+    // page never shows through that seam (the browser case of that seam is the ground's lane's, for the new form: X-1 point 3 (e)).
     expect(bar.style.top).toBe(`calc(${HEADER_H} - 2px)`);
     // Lower than the header's z-index (50) so the header wins the overlap, and above
     // the feather's hang layer (35) so the pinned bar covers the feather.
