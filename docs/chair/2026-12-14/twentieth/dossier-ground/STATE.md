@@ -79,18 +79,36 @@ LOOKED AT BY THIS SEAT, never pushed: the saved city at 1440 (mid page, the foot
 no seam at the place the case reads; the paper whole beside the dark bar from the box's top; the foot dissolving above
 the site's foot bar; the phone's paper edge to edge.
 
-### RESUME PLAN (DOSSIER GROUND 3; a successor on another account starts here alone)
+### UNIT 3: THE PROOF PICTURES (POINTER'S UNIT 6) AND THE CLOSE (05:21 UTC on 2026-12-15)
 
-1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start file
-   above, T-43 points 1 and 2 of the chair's file, then this file. Base figures are this file's (COMMON point 16 (d)).
-2. Unit 2 is pushed (its sha in the chair's line). Left: unit 3, the proof pictures by T-32 point 3 (at most four, the
-   new page alone, the site's faces asserted by their names in `src/index.css`; say beside each which tabs on it are
-   not yet the new ones), with `OLD-NEW.md`'s table of what the old did that the new does not, in words; then the
-   close (STATE whole; the line `DOSSIER GROUND 3 BUILT <sha>`).
+Four pictures under `pictures-3/`, the new form alone, on this lane's tree (a production build in e2e mode, device
+scale 2), the site's faces Lora and Nunito asserted loaded by name before each shot, each looked at: a made page's
+head at 1,440 with both of the dark bar's ends; a saved born city's side at mid page on its Services, where the
+repeated slice meets itself; its Outlook, a short tab, at the page's end; a made page at 390. `pictures-3/OLD-NEW.md`
+names beside each which tab it shows (none is the new tab: this tree holds the tabs of the join's tip `6328c32b`) and
+gives in words what the old did that the new does not. No old design in any picture; no pair; no scratch tree.
+
+THE CLOSE: every unit of the start file is built. `DOSSIER GROUND 3 BUILT` at the commit that carries this STATE.
+
+### RESUME PLAN (DOSSIER GROUND 3's close; a successor on another account starts here alone)
+
+1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the chair's
+   entries newer than T-43 that name the ground, then this file. Base figures are this file's (COMMON point 16 (d)).
+2. Nothing of this lane's start files is left unbuilt. A successor builds only what a newer ruling of the chair names.
 3. The scratch, never committed: a Playwright config outside the tree (the repository's with `executablePath`
    `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the repository, traces, video and
-   screenshots off); the frames script as the table above words it (the city put in the saved page's store by
-   `e2e/support/pageProof.js :: prepare` with `{ who: 'free', seed: ['save'] }`); the closure measure as above.
+   screenshots off); the frames script as unit 2's table words it (the city put in the saved page's store by
+   `e2e/support/pageProof.js :: prepare` with `{ who: 'free', seed: ['save'] }`, served by `vite preview` of a
+   `vite build --mode e2e`); the first paint as unit 2 words it.
+
+### FOR THE JOINER (DOSSIER GROUND 3)
+
+Files outside docs: `scripts/generate-wash-outlines.mjs` (the `dossier` row's `cells`; `svg()` takes a box; `ring()`
+takes the head band), `src/styles/wash/wash-dossier.css` (generated), `src/styles/siteWash.css` (section 6: `round`),
+`tests/build/washOutlines.test.js` (one block added), `e2e/dossier-ground.spec.js` (one case added). MEETS THE
+BOOKMARKS' LANE in the generator: that lane adds the `dossier-box` row and writes it into `wash-dossier.css`; its row
+gives no `cells` and so calls `svg()` without a box, its output unchanged by this lane. Take both rows, then run the
+generator and its `--check` on the joined tree: the box's images must come out as that lane wrote them.
 
 ### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 3
 
@@ -107,9 +125,11 @@ the site's foot bar; the phone's paper edge to edge.
 - The first paint, old beside new: raw 1,308,188 -> 1,308,188, gzip 411,494 -> 411,506, Brotli 344,650 -> 344,512
   (the masked closures equal).
 
-### NOT BUILT, BY NAME (DOSSIER GROUND 3, so far)
+### NOT BUILT, BY NAME (DOSSIER GROUND 3)
 
-- Unit 3 (the proof pictures and `OLD-NEW.md`'s table); the close. Words: none changed by this seat.
+- None of the start file's units. Words: none changed by this seat. NAMED, NOT BUILT (an optional follow-up, not
+  ordered): the seam case reads the sides; the foot's repeat across the width is held by the same stitching and by
+  the structural guard, not by a painted-pixel case of its own.
 
 ## DOSSIER GROUND 2
 
