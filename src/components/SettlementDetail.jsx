@@ -1,7 +1,7 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 // Drama (the theatre masks) is already in the first-paint icon set via the
 // Plot Hooks tab — reusing it for Session Mode adds no vendor-icons bytes.
-import {Link2, ChevronLeft, X, RotateCcw, Edit3, Share2} from 'lucide-react';
+import {Link2, X, Share2} from 'lucide-react';
 import ShareToGallery from './ShareToGallery.jsx';
 import Button from './primitives/Button.jsx';
 import IconButton from './primitives/IconButton.jsx';
@@ -61,7 +61,6 @@ import ExportSheet      from './settlement/ExportSheet.jsx';
 // uses; the saved-view Export button gates on it and hands non-entitled tiers the
 // purchase rung instead of a free export.
 import { resolveExportAccess } from './BuyThisDossier.jsx';
-import SettlementDetailActions from './settlementDetail/SettlementDetailActions.jsx';
 // Modal that fires after pillar-tier KILL_NPC commits. Reads
 // pendingSuccession off the slice, shows ranked successors, and
 // pre-fills the EventComposer with ASSIGN_NPC_TO_ROLE on selection.
@@ -70,11 +69,6 @@ import RegionalImpactInbox from './region/RegionalImpactInbox.jsx';
 import { triggerPricingMoment } from '../lib/pricingMoments.js';
 import { downloadShareCard, settlementToShareSummary } from '../lib/shareImage.js';
 import { t } from '../copy/index.js';
-// Tier 7.15 — phased UI redesign rollout: the Narrated/Raw chip below
-// migrates from an inline ad-hoc <span> to the StateBadge primitive,
-// which centralizes the visual styling and the role="status" a11y
-// announcement under one shared component.
-import StateBadge        from './primitives/StateBadge.jsx';
 import { ConfirmDialog } from './primitives/Dialog.jsx';
 import NetworkEffectsPanel from './settlementDetail/SettlementDetailNetworkEffectsPanel.jsx';
 import LinkNeighbourCard from './settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
@@ -484,89 +478,11 @@ export default function SettlementDetail({
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
       <style>{'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}</style>
-      {/* THE HEAD STRIP IN EDIT MODE ALONE (the twentieth chair's T-49 point 9 (g); DRAFT ACTIONS 4, unit 3): in read mode the strip
-          repeated the dossier's bar and is not drawn; the bar holds the way back, the name, the steps, and the two states it
-          alone held (handed below). Edit mode's verbs have no home in the bar or the box yet: there it stands as it stood. */}
-      {editMode && (
-      <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:16,padding:'12px 14px',background:swatch['#F5EDE0'],border:`1px solid ${BORDER}`}}>
-        <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-          <Button variant="secondary" size="sm" icon={<ChevronLeft size={13}/>} onClick={()=>{setDetail(null);setLinking(false);}}>
-            Back to list
-          </Button>
-          <span style={{fontFamily:serif_,fontSize:FS.lg,fontWeight:600,color:INK}}>{currentSettlement?.name || detail.name}</span>
-          {/* chipOnly in read mode: the Mark Canon action moved to the Actions
-              panel (owner order 2026-07-22); the header keeps only the status chip. */}
-          <PhaseBadge chipOnly={!editMode} />
-          <span style={{flex:1}} />
-          {/* Narrated/Raw — Tier 7.15 phased rollout: migrated to StateBadge primitive. */}
-          <StateBadge
-            kind={narrated ? 'narrated' : 'raw'}
-            size="sm"
-            tooltip={narrated
-              ? 'Narrative added'
-              : 'No narrative'}
-          />
-          {editMode && narrated && (
-            <Button
-              variant="ai"
-              size="sm"
-              icon={<RotateCcw size={12}/>}
-              onClick={handleRevertToRaw}
-              title="Removes the narrative."
-            >
-              Revert to Raw
-            </Button>
-          )}
-
-          {/* Tier 5.4 — Edited badge surfaces when ANY field on this
-              settlement has been hand-authored. Tooltip SCOPES the guarantee:
-              NPC edits survive a reroll; other sections have no such tail. */}
-          {editedCount > 0 && (
-            <span
-              title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written."
-              style={{
-                display:'inline-flex',alignItems:'center',gap:4,
-                padding:'3px 9px',fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:800,
-                fontFamily:sans,letterSpacing:'0.07em',textTransform:'uppercase',
-                background:'transparent',
-                color:swatch.ai,
-                border:'1px solid #5A6E82',
-              }}
-            >
-              <Edit3 size={10}/> Edited · {editedCount}
-            </span>
-          )}
-
-          {/* Owner order (2026-07-22): the settlement's verbs (Edit, Session Mode,
-              Export, Export Image, Share) live in the Actions panel (NextActionRail)
-              in READ mode; retained in the toolbar ONLY in EDIT mode (no rail there),
-              so a premium editor still reaches them and can Stop Editing. Extracted
-              to SettlementDetailActions to keep this surface under the 600-line
-              ratchet. (JUDGMENT, vetoable: the alternative renders the rail in edit
-              mode too and deletes these entirely.) */}
-          {editMode && (
-            <SettlementDetailActions
-              settlement={currentSettlement}
-              saveId={saveId}
-              canEdit={canEdit}
-              editMode={editMode}
-              toggleEditMode={toggleEditMode}
-              setPurchaseModalOpen={setPurchaseModalOpen}
-              sessionModeEnabled={flag('sessionMode')}
-              onOpenSession={() => setSessionOpen(true)}
-              exportAllowed={exportAccess.allowed}
-              exporting={exporting}
-              onOpenExportSheet={() => setExportSheetOpen(true)}
-              imageExporting={imageExporting}
-              onExportImage={handleExportImage}
-              shareOpen={shareOpen}
-              onToggleShare={() => setShareOpen(v => !v)}
-              galleryPublished={liveSaveEntry?.is_public}
-            />
-          )}
-        </div>
-      </div>
-      )}
+      {/* THE HEAD STRIP IS DRAWN IN NEITHER MODE (the twentieth chair's T-49 point 9 (g), T-51 point 1 (i); DRAFT ACTIONS 4 and 6): the bar
+          holds the way back, the name, the steps and the strip's two states; edit mode's verbs stand in the bookmarks' box
+          (organic/editModeVerbs.jsx, handed below as `editVerbs`). Mark Canon and Reset live inside the phase badge with their own
+          confirms and cannot reach the box without a change to that file: in edit mode the badge stands whole on this one line. */}
+      {editMode && <div style={{marginBottom:16}}><PhaseBadge /></div>}
 
       {/* W-Session — the run-of-play takeover. Mounted once (outside the
           editMode fork) following the TableView doctrine: flag-gated, lazy,
@@ -818,6 +734,10 @@ export default function SettlementDetail({
         openShare={saveId ? () => setShareOpen(v => !v) : undefined}
         galleryPublished={!!liveSaveEntry?.is_public}
         exportAllowed={exportAccess.allowed}
+        editVerbs={{ settlement: currentSettlement, saveId, canEdit, toggleEditMode, setPurchaseModalOpen, narrated,
+          onRevertToRaw: handleRevertToRaw, sessionModeEnabled: flag('sessionMode'), onOpenSession: () => setSessionOpen(true),
+          exportAllowed: exportAccess.allowed, exporting, onOpenExportSheet: () => setExportSheetOpen(true),
+          shareOpen, onToggleShare: () => setShareOpen(v => !v), galleryPublished: liveSaveEntry?.is_public }}
       />
 
       <ConfirmDialog

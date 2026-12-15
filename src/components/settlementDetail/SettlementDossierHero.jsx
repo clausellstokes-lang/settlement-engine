@@ -30,7 +30,7 @@ export default function SettlementDossierHero({
   canAuthorNpc = false,
   toggleEditMode, openExportSheet, onRenameSettlement,
   // Owner order (2026-07-22) — the header verbs relocate into the Actions rail:
-  openSessionMode, exportImage, openShare, galleryPublished = false, exportAllowed = false,
+  openSessionMode, exportImage, openShare, galleryPublished = false, exportAllowed = false, editVerbs = null,
 }) {
   // NextActionRail inputs — reuse existing selectors; no new store fields.
   const canonize = useStore(s => s.canonize);
@@ -65,6 +65,7 @@ export default function SettlementDossierHero({
   // edit mode, by the handlers this hero hands it; no panel stands beside the dossier.
   const rail = saveId ? {
     save: detail.saveData || detail, handlers: railHandlers, simulated, canEdit, galleryPublished, editMode,
+    editVerbs: editMode ? editVerbs : null, // the head strip's verbs in edit mode (organic/editModeVerbs.jsx)
   } : null;
   const body = (
     <div style={{ marginBottom: 12 }}>

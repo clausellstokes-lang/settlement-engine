@@ -10,6 +10,7 @@ import { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
 import { Verb } from './Devices.jsx';
 import SectionList from './SectionList.jsx';
 import DraftActions from './DraftActions.jsx';
+import { editModeActs } from './editModeVerbs.jsx';
 import './dossierRail.css';
 
 /**
@@ -97,9 +98,15 @@ function placeUnderBar(frame, rail) {
   // and holds no list to scroll, its body scrolls inside it.
   const column = frame.querySelector('.lk-sl-column');
   if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h']) frame.style.removeProperty(p); return; }
-  frame.style.setProperty('--lk-bm-rest', `${column.getBoundingClientRect().top + window.scrollY}px`);
+  const rest = column.getBoundingClientRect().top + window.scrollY;
   const card = frame.closest('.lk-dossier-card'); // the card clips the box: it never stands above the card's own top
-  frame.style.setProperty('--lk-bm-card', `${card ? card.getBoundingClientRect().top + window.scrollY : 0}px`);
+  const cardTop = card ? card.getBoundingClientRect().top + window.scrollY : 0;
+  // A CARD THAT BEGINS BELOW THE FIRST SCREEN (edit mode's panels above it; DRAFT ACTIONS 6) sets no floor and no rest deeper than the
+  // window: no spot under it is on the first screen, so the pin sticks at the window's foot and the box takes the spot where it fits
+  // whole, coming into view with its card.
+  const deep = cardTop >= window.innerHeight;
+  frame.style.setProperty('--lk-bm-rest', `${deep ? Math.min(rest, window.innerHeight) : rest}px`);
+  frame.style.setProperty('--lk-bm-card', `${deep ? 0 : cardTop}px`);
   rail.style.maxHeight = 'none';
   const whole = rail.offsetHeight;
   rail.style.maxHeight = '';
@@ -128,10 +135,10 @@ function Verbs({ acts, place }) {
   return (
     <ul className="lk-dr__verbs">
       {acts.map((a) => {
-        const verb = { id: place === 'rail' ? a.id : `${a.id}-${place}`, onAction: a.onAction, main: a.main, hint: a.hint, disabled: a.disabled, busy: a.busy, children: a.words };
+        const verb = { id: place === 'rail' ? a.id : `${a.id}-${place}`, onAction: a.onAction, main: a.main, hint: a.hint, disabled: a.disabled, busy: a.busy, pressed: a.pressed, launch: a.launch, note: a.launch ? AVAILABLE_AT_LAUNCH : null, children: a.words };
         return (
           <li key={a.id} className={a.busy ? 'lk-dr__act lk-dr__act--busy' : 'lk-dr__act'}>
-            {a.gate ? <LaunchGatedExport block><GatedVerb {...verb} /></LaunchGatedExport> : <Verb {...verb} />}
+            {a.node ?? (a.gate ? <LaunchGatedExport block><GatedVerb {...verb} /></LaunchGatedExport> : <Verb {...verb} />)}
           </li>
         );
       })}
@@ -144,9 +151,10 @@ function Verbs({ acts, place }) {
  * Props: the list's own three (`name`, `names`, `children`); what the hero hands the live panel (`settlement`, `save`,
  * `handlers`, `simulated`, `canEdit`, `galleryPublished`); `editMode`; the narration's three the hero holds (`aiLoading`,
  * `aiRegenerating`, `displayProgress`); in edit mode, what edit mode's paid verbs are handed (`narrativeEnabled`,
- * `isConfigured`, `getCost`); on a made draft's page, what Create hands its draft's controls (`draft`).
+ * `isConfigured`, `getCost`) and what the host handed the head strip's verbs (`editVerbs`, organic/editModeVerbs.jsx); on a made
+ * draft's page, what Create hands its draft's controls (`draft`).
  */
-export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, draft = null }) {
+export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, draft = null }) {
   // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
   const phase      = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
@@ -173,7 +181,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
     : handlers;
 
-  /** @type {{ id: string, words: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean }[]} */
+  /** @type {{ id: string, words?: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean, pressed?: boolean, launch?: boolean, node?: any }[]} */
   let acts = [];
   if (owner && editMode) {
     // EDIT MODE's two paid verbs, by its own states and words (DossierNarrativeButtons.jsx): no narrative and none running,
@@ -186,6 +194,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
         ? { id: 'edit-generate', words: `Generate Narrative${costLabel}`, onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Weaving…') : null }
         : { id: 'edit-regenerate', words: `Regenerate${costLabel}`, onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Regenerating…') : null }];
     }
+    // THE HEAD STRIP'S VERBS (T-51 point 1 (i)): Stop Editing first, then the narrative's verb above, then the rest in the ruled order.
+    if (editVerbs) acts = editModeActs({ ...editVerbs, purchasesAreOpen }, acts);
   } else if (owner) {
     const items = computeItems({
       phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,

@@ -1,3 +1,106 @@
+# DRAFT ACTIONS 6 (the successor on this lane; its record first, DRAFT ACTIONS 5's, 4's, 3's, 2's and 1's kept below as history)
+
+Seat: DRAFT ACTIONS 6, a builder of the twentieth chair's program under the TWENTY-FIRST chair (session
+`session_019yED1Q88q87QZZumdG6rAK`; its entries X-1 and after in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`
+on the record). Seated on 2026-12-15 at `dfe03b2a4c6bf8b65539a57a6ad0dddbc9ea4c6c` (read by name, equal; 15:14 UTC). Start file
+`prompts/START-SUCCESSOR.txt` on the record at `d599d11fc46a4d2ba466676059eb0fac784fee0f` (sha256 `53f5e946...47f2`, matched), and by it
+DRAFT ACTIONS 4's start file and its chain. Its seating message stands in `docs/chair/2026-12-15/twenty-first/seats/SEAT-DRAFT-ACTIONS-6.txt`.
+Order: the files unit 2a did not run and the first paint; UNIT 2b (edit mode); then the two reds FIFTH JOIN C 1 named (T-52 point 2
+(as); X-1 point 3 (e)): (i) `tests/ui/frameFloatingPanel.test.jsx` on a scratch merge into `lane/fifth-join-c-2026-12-15`; (ii)
+`e2e/draft-bar-pin.spec.js`, re-aimed or retired (N-96, signed).
+
+## WHERE THE LANE STANDS (DRAFT ACTIONS 6)
+- BASE: `npm ci` 0; base figures DRAFT ACTIONS 5's (COMMON point 16 (d)).
+- 2a's WIDER READERS, RUN (on the cure, 16:06 UTC): the 113 files outside the security folder that find `SettlementDetail`,
+  `SettlementDossierHero`, `OutputContainer` or `DossierBar`, with the readers of `DossierRail`, `PhaseBadge`, `SettlementDetailActions`
+  and three lint walkers (117 files): 20 red in 10 files, THE SAME FILES AND COUNTS AS DRAFT ACTIONS 4's 20 BASE REDS (its unit 3), and
+  two more, both this unit's own and cured (below). THE SECURITY FOLDER: the 11 files that find those parts: 101 of 102; the one red,
+  `playerFilesAtRest.test.js` (f) (the census names `src/domain/briefs/composers.js`), is red with the same assertion on a clean
+  worktree of the base: the base's own.
+- UNIT 2b: BUILT (below), but for the phase badge's two verbs, which stay on one plain line (the chair's rule for a verb that cannot
+  reach the box).
+
+## UNIT 2b, EDIT MODE'S VERBS IN THE BOX (T-51 point 1 (i); 15:30 to 16:15 UTC)
+- BUILT. `organic/editModeVerbs.jsx` (new): the strip's edit-mode verbs (`settlementDetail/SettlementDetailActions.jsx`'s, and Revert to
+  Raw) as the box's actions, each with the strip's words, condition, gate and handler, its title the kit's hint. ORDER: Stop Editing
+  (first, the one heavy verb; for a maker with no right to edit, "Edit (Cartographer)" with its launch lock, as the strip drew it); the
+  narrative's verb the box held already; Revert to Raw on a narrated page (its handler opens the host's own confirm); Session Mode by its
+  flag; Export Dossier (the launch teaser's gate, busy as "Building PDF…") or, where export is not allowed, `BuyThisDossier` by its own
+  component drawn as the kit's verb; the Gallery's verb by its state ("Share to Gallery" / "Edit Gallery Listing" / "Close Gallery",
+  pressed while open). Export Image stays withheld. `organic/DossierRail.jsx`: takes `editVerbs` and draws them in edit mode; its
+  `Verbs` carry a verb's pressed state, its launch note, and a whole node. `SettlementDossierHero.jsx`: hands `editVerbs` to the rail
+  in edit mode. `SettlementDetail.jsx`: the strip is drawn in NEITHER mode; it hands `editVerbs`; the imports the strip alone used leave.
+  NO WORD MOVES: every verb's words are the strip's; the strip's titles are the kit's hints, word for word.
+- NOT MOVED, BY THE CHAIR'S RULE (said to the chair): MARK CANON AND RESET live only inside `settlement/PhaseBadge.jsx` with their own
+  confirms and the first_canonize moment, and cannot reach the box without a change to that file (not this lane's). In edit mode the
+  badge stands whole on one plain line in the strip's place (`{editMode && <div style={{marginBottom:16}}><PhaseBadge /></div>}`). So the
+  phase chip stands on that line in edit mode and in the bar in read mode only (the bar's `chip={editMode ? null : ...}` unchanged):
+  printing it in the bar too would print it twice. A prop of form on PhaseBadge (its verbs alone) would let both move: the chair's to grant.
+- A FAULT OF UNIT 1 MET AND CURED (this lane's own files): in edit mode the dossier's card begins below edit mode's own panels (at
+  1,440 by 900 the card's top at 932, the tab's first line at 1,187; with the Gallery's panel open about 1,987). The one spot's floor
+  (`--lk-bm-card`, a document figure) then lay below the window, the box's cap computed 0 and the box stood off the screen at every
+  depth; with the rest deeper than the sheet could hold the zero-size pin, the box rode off the top. CURE (`DossierRail.jsx`'s measuring
+  function alone): where the card begins below the first screen it sets no floor, and the rest handed is at most the window's height,
+  so the pin sticks at the window's foot and the box takes the spot where it fits whole, coming into view with its card. Read mode and
+  every window where the card begins on the first screen are unchanged (the one-spot cases green, below).
+- WHAT A READER MEETS: in edit mode no strip; the way back, the name, the narrative's state and the edited count stand in the bar as in
+  read mode; one line with the phase chip and Mark Canon (or Reset); the box (on a phone the row's "Actions") holds the verbs above.
+  MEASURED, FOR THE CHAIR: edit mode's panels stand above the dossier, so at 1,440 by 900 the bar and the box come into view only after
+  about 930 px of scroll; at the first screen of edit mode no verb of the old strip is in view (Mark Canon's line is).
+- RED FIRST: `e2e/edit-mode-verbs-in-the-box.spec.js` (new, 1,440 and 390; a paid maker's saved town by the `settlement_mock_auth`
+  seam): no "Back to list", no strip verb outside the box, the box's verbs exactly in the ruled order, each visible by role and name,
+  Export Image absent, Mark Canon reached, the phase chip once on the page, the Gallery's verb pressed when open, Stop Editing pressed
+  from the box leaves edit mode. RED on a clean base worktree at both widths ("Back to list" found); GREEN on the cure, 2 of 2.
+  THE PLANT (the deep-card cure taken out, `const deep = false`): red at 1,440 (the Gallery's verb unreachable); out,
+  `DossierRail.jsx` sha256 equal. `tests/ui/editModeVerbsInTheBox.test.jsx` (new, 7 cases): the order and hints word for word; each
+  arm's condition; the Gallery's states; the busy export and its gate; export not allowed (BuyThisDossier as the kit's verb); the edit
+  toggle's launch lock; mounted, each press reaching its handler; the host's source (no strip, the badge's line, `editVerbs` handed).
+- UNCHANGED, PROVED AGAIN (browser, on the cure): `bookmarks-one-spot` 3, `saved-head-strip` 2, `dossier-bookmarks-box` 9,
+  `dossier-bookmarks` 3, `dossier-box-outline` 2, `frame-floating-panel` 2, `frame-ribbon-shut` 2: 23 of 23.
+- FIRST PAINT (`vite build --manifest`, the entry's static closure with its sheet and the page, 10 files; gzip 9, Brotli 11; base
+  `dfe03b2a` and cure built alike): raw 1,335,666 -> 1,335,630; gzip 419,496 -> 419,475; Brotli 351,202 -> 351,299 (+97). Masked
+  hashed names: 1,335,666 / 415,972 / 348,916 -> 1,335,630 / 415,960 / 348,992. THE ENTRY'S CODE DOES NOT MOVE: its masked diff is the
+  lazy parts' preload map alone (`StateBadge`'s chunk leaves the saved page's list; the map's indices renumber). LISTED FOR THE ONE
+  SIGNING (below); no ceiling raised.
+- GATES: lint 0 on the changed files; the push's hook runs lint and both typechecks. No line under the security folder.
+- A SLIP, NAMED: `npm run test:ratchet` was started to read a register of test files; it runs the whole suite (COMMON point 5 leaves
+  that to the joiner). It was stopped by its own process within minutes; nothing was read from it and nothing changed.
+
+## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 6
+- `tests/ui/dossierRailLive.test.jsx` (1): the rail's signature list gains `'editVerbs'` before `'draft'` (the one prop this unit adds).
+- `tests/components/renameConsolidation.test.jsx`, "the persistent header name is plain text in edit mode": `expect(screen.getAllByText(
+  'Stoneford').length).toBeGreaterThan(0)` -> `expect((await screen.findAllByText('Stoneford', {}, { timeout: 15000 })).length)
+  .toBeGreaterThan(0)`: the name stood in the strip; it now prints only in the bar, which the dossier's lazy part draws (re-aimed by
+  place; the assertion kept and reached). NOTED, NOT CHANGED: once the lazy part is drawn the bar offers its own "Edit settlement name"
+  in edit mode, which that case's comment says no header does; the case's own "no rename" check reads before the lazy part, as on the base.
+- CHOICES (N-96 (b)), the chair's to strike: (1) Mark Canon and Reset on the badge's whole line, the chip with them in edit mode, not
+  also in the bar; (2) the strip's titles as the kit's hints; (3) the browser case scrolls the card's head into view before each press
+  in edit mode (a reader must, the card being below edit mode's panels); (4) `SettlementDetailActions.jsx` is left in place, mounted by
+  no page now, since three tests mount it alone (`exportLaunchTeaser`, `launchLock.dossier`, the launch pill walker).
+
+## FOR THE ONE SIGNING (DRAFT ACTIONS 6)
+- First paint, Brotli 351,202 -> 351,299 (masked 348,916 -> 348,992): the entry's preload map alone, as above.
+
+## RESUME PLAN (DRAFT ACTIONS 6's; it supersedes DRAFT ACTIONS 5's below; a successor on another account starts here alone)
+1. Read COMMON-TWENTIETH.md, `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`, the seating message in
+   `docs/chair/2026-12-15/twenty-first/seats/SEAT-DRAFT-ACTIONS-6.txt` (all on `lane/chair-2026-11-08`), `prompts/START-SUCCESSOR.txt`
+   and the chain; T-51 point 1 (i), T-52 point 2 (as), X-1 point 3 (e) and every later X entry naming DRAFT ACTIONS; then this file whole.
+2. Setup as DRAFT ACTIONS 5's plan point 2 (a scratch Playwright config importing the repository's, the container's chromium, one
+   worker; `node_modules` linked beside any scratch spec folder). NEVER `--no-verify`.
+3. UNIT 2b IS BUILT (above) but for the phase badge's verbs, held for the chair's grant. NEXT, each a unit pushed alone:
+   (a) `tests/ui/frameFloatingPanel.test.jsx`, three cases red on the frame's group branch: MEASURE FIRST on a scratch merge of this
+       lane into `lane/fifth-join-c-2026-12-15` at its pushed tip (a worktree outside the tree, never pushed). A true fault whose cure
+       is in this lane's files: cure it here, red first on the scratch merge. The case's own aim: re-aim by form on T-25 point 2's four
+       conditions. A cure in a file not this lane's: STOP and name it.
+   (b) `e2e/draft-bar-pin.spec.js`: a case asserting the bar's parts, words or controls re-aimed to find the bar wherever it stands; a
+       case asserting the pin alone retired; each old beside new here; green on this tree and on the scratch merge. Let no case depend
+       on where the bar stands; do not merge the ground's lane.
+   (c) If the chair grants a prop of form on `PhaseBadge.jsx`: Mark Canon and Reset into the box after Revert to Raw, the badge's line
+       leaves, and `chip` goes to the bar in both modes (`SettlementDetail.jsx`: `chip={<PhaseBadge chipOnly />}`).
+4. THE CLOSE: `OLD-NEW.md` row 13 and the one-spot row brought to what stands; `DRAFT ACTIONS <n> BUILT <sha>`. NO WORD MOVES.
+
+# DRAFT ACTIONS 5's RECORD (closed; history)
+
 # DRAFT ACTIONS 5 (the successor on this lane; its record first, DRAFT ACTIONS 4's, 3's, 2's and 1's kept below as history)
 
 Seat: DRAFT ACTIONS 5, a builder of the twentieth chair. Seated on 2026-12-15 at `cf871be6cb60369d32da928efc26091bb86822be` (read
