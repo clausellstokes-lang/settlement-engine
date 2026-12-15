@@ -120,8 +120,36 @@ None.
    the start file's (c) (`sessionNoticesReadThePage` needed it at batch two and passed); `tests/lint` and `tests/design`
    against the 72 titles red at `68f6e728ad`'s tree; push at once by `git push origin
    HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull request.
-7. WORDS OF THE CHAIR THAT REACHED THIS SEAT BY MESSAGE ALONE: the ruling on merge 65's meeting (it is on the record,
-   T-51 point 1 (r), in the same words); the stop at the line (point 1 of this plan's heading). Nothing else.
+7. WORDS OF THE CHAIR THAT REACHED THIS SEAT BY MESSAGE ALONE (queued to this session between 09:12 and 11:08 UTC and
+   read only after the stop; a successor checks each against the record, newer than T-51, before acting on it):
+   (a) 09:12 UTC, THE METHOD AMENDED: a batch may hold every merge left; nothing else of the method changes (one
+   security run at the batch's tip before its push; a case newly red there traced by its file at each merge; no test
+   changed, skipped or given more time; no tree with a newly red security case pushed anywhere).
+   (b) 09:54 UTC, THE STOP AT MERGE 65 RULED, yes to both (as T-51 point 1 (r)): one case under the security folder,
+   settled both sides kept at merge 65, each lane's own two lines and the id form's line as git merged it, nothing
+   else of the file moved; the conditions: the file differs from each side by the other's two lines alone (MEASURED
+   BY THIS SEAT on a scratch merge: two lines each way, and the both-forms line the same bytes in all five files);
+   Power's two lines must FIND their element (cite a plant red from Power's STATE, or make one: each aimed at a thing
+   not there, the case red, restored, the sha equal); the file alone three times green at the merge commit; then the
+   batch's one run; red anywhere: N-141 point 1 (b), Power abandoned, said by message by label. Batch three may go as
+   Economics alone if Power waits.
+   (c) 10:08 to 11:08 UTC, NAMED FOR THE NEXT BATCH, in order after Economics and Power: `lane/fifth-join-b-2026-12-15`
+   at `95071c31f9cbac59448d6d63b3d913352f9c9172`; `lane/fifth-join-c-2026-12-15` at
+   `0808aa11e4f1ae46a2e8f7d1a6f08b02b1afd9b1` (it replaces `318f9a060b2a`; a commit of its STATE alone above it,
+   `a8f05cf88a7601a5f6fed00e0c73de8618081f95`, was named too); `lane/fifth-join-d-2026-12-15` at
+   `1002e7df6d82050294cd98de7db8f55ae27f3a18`; then LAST, `lane/look-panels-2026-12-14` at
+   `0621403cf229dee3e28a5de8f778e7ed4299410b` (signed by the chair; it replaces `df5c4f810fe5` and the two STATE
+   commits above it), merged ONLY AFTER Economics, Power and group B's branch stand in the join, UNDER THE COUNTER'S
+   RULE: read the devices' counter at that merge against the join just before it; if any line rises, hold the merge
+   local and STOP to the chair with the lines and their figures; no ceiling, pin or row moved to pass.
+   (d) 10:32 UTC, A MEETING TOLD AHEAD, NOT A STOP: when the panels' lane first meets the draft's actions' lane (group
+   C's later batch), three files under `src` collide; THE FORM RULED: `DossierBar.jsx` and its caller in
+   `OutputContainer.jsx`, the draft's actions' handing stands (its props `narrated` and `editedCount`), the panels'
+   `edited` prop and its own store read of that count leave: one "Edited" mark alone; `SettlementDetail.jsx`, both
+   gate the head line on edit mode, the line's body keeps the panels' new look (one hairline, no box, no fill);
+   `tests/ui/dossierBarLive.test.jsx` keeps the draft's actions' prop list (signed), a panels' case reading the losing
+   name re-aimed by the name alone and listed; no case dropped or weakened; no word moves.
+   (e) The stop at the line (this plan's heading). NONE OF (c) IS MERGED by this seat.
 
 FIFTH JOIN 13 STOPPED at the line: batches one and two pushed; merge 64 local and unpushed; merge 65 abandoned.
 
