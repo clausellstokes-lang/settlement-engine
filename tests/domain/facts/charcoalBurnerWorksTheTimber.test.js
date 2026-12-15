@@ -33,6 +33,9 @@ describe('a charcoal burner works the timber of the town\'s own forest', () => {
   test('the unit: the burner on a live forest works the timber; bought wood, a spent forest, a road to elsewhere, another good do not', () => {
     expect(chainWorksResource(town(['Charcoal burner']), ['managed_forest'], 'timber')).toBe(true);
     expect(chainWorksResource(town(['Charcoal burner'], { imports: ['Timber'] }), ['managed_forest'], 'timber'), 'timber bought').toBe(false);
+    // firewood is wood to the burner (the chair, 20:15 UTC, E-136 point 4 (a)): the good's written name, "Firewood", is bought wood as today's "Fuel wood" is
+    expect(chainWorksResource(town(['Charcoal burner'], { imports: ['Firewood'] }), ['managed_forest'], 'timber'), 'firewood bought, by its written name').toBe(false);
+    expect(chainWorksResource(town(['Charcoal burner'], { imports: ['Fuel wood'] }), ['managed_forest'], 'timber'), 'firewood bought, by today\'s label').toBe(false);
     expect(chainWorksResource(town(['Charcoal burner'], { depleted: ['managed_forest'] }), ['managed_forest'], 'timber'), 'a spent forest').toBe(false);
     expect(chainWorksResource(town(['Access to charcoal burner']), ['managed_forest'], 'timber'), 'a road to elsewhere').toBe(false);
     expect(chainWorksResource(town(['Charcoal burner']), ['managed_forest'], 'game meat'), 'another good').toBe(false);

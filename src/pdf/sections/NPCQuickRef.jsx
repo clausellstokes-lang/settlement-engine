@@ -9,7 +9,7 @@
  * Editable: nothing — this page is a stable index. Edits live on the detailed
  * sheets in chapter 13.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View, Text } from '@react-pdf/renderer'; import { titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { Pill } from '../primitives/Pill.jsx';
@@ -82,7 +82,7 @@ function NPCRow({ npc, index }) {
 }
 
 export function NPCQuickRef({ settlement, narrativeMode, vm }) {
-  const all = vm?.npcs?.sorted || [];
+  const all = (vm?.npcs?.sorted || []).map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); return t === n?.title ? n : { ...n, title: t }; }); // SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm?.entityIndex; // Phase-D id»card resolver
   // Two columns side-by-side, balanced
   const half = Math.ceil(all.length / 2);
@@ -99,7 +99,7 @@ export function NPCQuickRef({ settlement, narrativeMode, vm }) {
       />
 
       <ChapterHeadline tone="gold">
-        Everyone named in the dossier, on one page; the number beside each name is how much power they hold, and the warmer its colour, the more. Full sheets in chapter 13.
+        Number: power held. Warmer colour: more power. Full sheets: chapter 13.
       </ChapterHeadline>
 
       {all.length === 0 && (
@@ -125,7 +125,7 @@ export function NPCQuickRef({ settlement, narrativeMode, vm }) {
             <Text style={{ ...type.label, color: palette.gold, fontSize: pt['7'] }}>MEMBER OF · NOTES</Text>
           </View>
           <View style={{ width: 38, alignItems: 'flex-end' }}>
-            <Text style={{ ...type.label, color: palette.gold, fontSize: pt['7'] }}>PWR</Text>
+            <Text style={{ ...type.label, color: palette.gold, fontSize: pt['7'] }}>POWER</Text>
           </View>
         </View>
       )}

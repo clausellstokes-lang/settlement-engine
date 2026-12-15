@@ -18,7 +18,7 @@
  */
 import { institutionDescShown } from './institutionDescShown.js';
 import { storedHookGate } from '../dossier/storedHookShown.js';
-import { plotHookText } from '../../lib/proseSeams.js';
+import { plotHookText } from '../../lib/proseSeams.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 
 /** @type {WeakMap<object, Map<string, object>>} the record → its print copy, per audience */
 const MEMO = new WeakMap();
@@ -71,8 +71,12 @@ export function printRecordOf(settlement, options = {}) {
       return own && shown !== own ? { ...row, desc: shown } : row;
     })
     : rows])) : null;
+  // SOUTH ASIAN BUILD 1, U1 (E-150): the governance conflict the tonight sheet and the PDF print, in the culture's words
+  const ps = /** @type {{ recentConflict?: unknown } | null | undefined} */ (s.powerStructure);
+  const conflictShown = ps && typeof ps === 'object' ? churchLineShown(ps.recentConflict, /** @type {never} */ (s)) : undefined;
   const out = {
     ...s,
+    ...(ps && typeof ps === 'object' && conflictShown !== ps.recentConflict ? { powerStructure: { ...ps, recentConflict: conflictShown } } : {}),
     ...(kinds ? { defenseProfile: { ...dp, institutions: defenceCopies } } : {}),
     ...(Array.isArray(s.institutions) ? { institutions } : {}),
     ...(Array.isArray(s.npcs) ? { npcs } : {}),

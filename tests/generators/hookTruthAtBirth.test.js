@@ -122,13 +122,25 @@ describe('the record stores only hooks true of it', () => {
 
   // V-SUMMARY-HOOKS (LANDING-6, record 28): the golden corpus's coastal-port village stored 1 viability hook
   // under a summary saying "2 plot hooks available" (the filter dropped one and left the count; TRUTH 7eb0bf0ba).
-  it('village|germanic|coastal|port: the viability summary states the stored hook count', () => {
-    const row = goldenCorpus().find((each) => keyOf(each) === 'village|germanic|coastal|port|civilized|golden-master-v3');
-    const { _seed: grain, ...cfg } = row;
-    const settlement = generateSettlementPipeline(cfg, null, { seed: grain, customContent: {} });
-    const stated = Number(/(\d+)\s+plot hooks? available/.exec(settlement.economicViability.summary)?.[1]);
-    expect(stated).toBe(settlement.economicViability.plotHooks.length);
-    expect(recordInvariants(settlement).map((each) => each.id)).not.toContain('V-SUMMARY-HOOKS'); // anchored: the line above proves the summary states the stored hook count, the very thing V-SUMMARY-HOOKS checks
+  // MOVED 2026-12-13 (STAPLE BUILD 4; signed by the nineteenth chair, N-13 point 3, under N-10 point 7 (c)): the village's
+  // true summary form is now the provisioning strain's, which states no count of hooks (old: "✓ VIABLE: ... 1 operational
+  // dependency ... 0 plot hooks available."; new: its own line below, its record 2 lb of 428 uncovered). The case asserts
+  // the stored count where the form states one and pins the village's line where it states none; the count is still
+  // proved on `village|germanic|mountain|road`, whose dependency form states "1 plot hook available" beside 1 stored hook.
+  it('village|germanic|coastal|port: the viability summary states the stored hook count where its form states one', () => {
+    const born = (/** @type {string} */ key) => {
+      const row = goldenCorpus().find((each) => keyOf(each) === key);
+      const { _seed: grain, ...cfg } = row;
+      return generateSettlementPipeline(cfg, null, { seed: grain, customContent: {} });
+    };
+    const village = born('village|germanic|coastal|port|civilized|golden-master-v3');
+    expect(village.economicViability.summary).toBe('△ VIABLE WITH PROVISIONING STRAIN: 1% of daily food need remains uncovered.');
+    expect(village.economicViability.summary).not.toMatch(/plot hooks? available/); // anchored: the line above pins the village's form
+    const counted = born('village|germanic|mountain|road|civilized|golden-master-v3');
+    const stated = Number(/(\d+)\s+plot hooks? available/.exec(counted.economicViability.summary)?.[1]);
+    expect(counted.economicViability.plotHooks.length).toBeGreaterThan(0);
+    expect(stated).toBe(counted.economicViability.plotHooks.length);
+    for (const settlement of [village, counted]) expect(recordInvariants(settlement).map((each) => each.id)).not.toContain('V-SUMMARY-HOOKS'); // anchored: the lines above prove one summary states the stored hook count, the very thing V-SUMMARY-HOOKS checks
   });
 
   it('the receipt\'s battery no longer finds a record hook on soak1k-28', () => {

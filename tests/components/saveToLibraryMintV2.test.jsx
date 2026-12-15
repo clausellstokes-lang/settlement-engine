@@ -100,7 +100,7 @@ describe('SaveToLibraryButton — v2 default-mint', () => {
       />,
     );
 
-    const button = screen.getByRole('button', { name: /save this town/i });
+    const button = screen.getByRole('button', { name: /Save with a free account/ });
     fireEvent.click(button);
     fireEvent.click(button);
 

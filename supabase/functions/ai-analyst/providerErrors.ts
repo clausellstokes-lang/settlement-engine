@@ -107,13 +107,13 @@ export function refusalForClass(cls: RefusalClass, ctx: { window?: string } = {}
     case 'rate_limited':
       return {
         class: cls,
-        message: 'Your provider is rate-limiting requests right now, so nothing was charged. Wait a moment and retry, or switch to SettlementForge managed credits.',
+        message: 'Your provider is limiting requests, so nothing was charged. Try again later, or switch to SettlementForge managed credits.',
         doors: ['retry', 'managed'],
       };
     case 'down':
       return {
         class: cls,
-        message: 'The provider is temporarily unavailable, so nothing was charged. Please try again shortly, or switch to SettlementForge managed credits.',
+        message: 'Your provider is unavailable, so nothing was charged. Try again later, or switch to SettlementForge managed credits.',
         doors: ['retry', 'managed'],
       };
     case 'cap':

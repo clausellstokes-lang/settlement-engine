@@ -3,11 +3,13 @@
  *
  * tests/components/accountRuled8Reads.test.jsx — RULED-8 SB4 and AR6, the two lines that depend on a read.
  *   SB4: "Your first narration is free." prints only while the profile's free narration is unclaimed; a claimed one,
- *        a failed read, or no read leaves it out, and the rest of the footer stays.
+ *        a failed read, or no read leaves it out. PLAIN REST 1 (the owner's point 15): the footer's selling of
+ *        Narrate left, so the clause is the footer's one line and the footer prints only with it.
  *   AR6: a failed load of the auto-reload settings says so, and the form with its defaults is not shown.
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, screen, waitFor } from '@testing-library/react';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const profileRead = vi.fn();
 const autoReload = { settings: vi.fn(), status: vi.fn() };
@@ -51,21 +53,25 @@ describe('SB4: the credits card footer', () => {
     expect(await screen.findByText(CLAUSE)).toBeTruthy();
   });
 
-  test('the free narration claimed: the clause is cut and the rest stays', async () => {
+  test('the free narration claimed: the clause is cut, and no selling stands in its place', async () => {
     profileRead.mockResolvedValue({ data: { free_narrative_claimed_at: '2026-12-01T00:00:00Z' }, error: null });
     const { container } = renderCard();
     await waitFor(() => expect(profileRead).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
-    expect(container.textContent).toContain("Turn a settlement's data");
+    // The credits card's own label is the anchor: the card rendered, and its footer's selling did not.
+    expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Narrative credits');
+    expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Narrative credits');
     expect(screen.queryByText(CLAUSE)).toBeNull();
   });
 
-  test('a failed read: the clause is cut', async () => {
+  test('a failed read: the clause is cut, and no selling stands in its place', async () => {
     profileRead.mockResolvedValue({ data: null, error: { message: 'denied' } });
     const { container } = renderCard();
     await waitFor(() => expect(profileRead).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
-    expect(container.textContent).toContain("Turn a settlement's data");
+    // The credits card's own label is the anchor: the card rendered, and its footer's selling did not.
+    expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Narrative credits');
+    expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Narrative credits');
     expect(screen.queryByText(CLAUSE)).toBeNull();
   });
 });

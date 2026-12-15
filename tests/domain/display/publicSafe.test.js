@@ -554,7 +554,7 @@ describe('galleryVeil — the model (X-21 / X-21b, W2-VEIL-A U1)', () => {
   });
 
   it('the per-NPC overrides fold in as card-level deltas, read both ways; a pre-veil share is unmarked', () => {
-    // A share exported before the veil (no reserved key) is unmarked: projected as before.
+    // A share exported before the veil (no reserved key) reads unmarked; the page's door gives it the default set (UNMARKED, SERVER-VEIL 18).
     expect(readShareVeil({ npc_11: { revealDm: false } })).toEqual({ marked: false, deltas: [] });
     // revealDm:false reads as a card-level hide; revealDm:true stays the door, never a veil entry.
     const read = readShareVeil({ npc_11: { revealDm: false }, npc_2: { revealDm: true }, [VEIL_OVERRIDE_KEY]: { v: 1, deltas: [{ address: 'class:npc:physical', hidden: true }] } });

@@ -205,7 +205,7 @@ export default function PrivacySettings({ bare = false }) {
 
       {syncError && (
         <p role="status" style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 0`, lineHeight: 1.45, fontFamily: sans }}>
-          Saved on this device, but we could not reach your account just now, so your other
+          Saved on this device, but your account could not be reached, so your other
           devices still have the old setting. It will save next time you change it here.
         </p>
       )}

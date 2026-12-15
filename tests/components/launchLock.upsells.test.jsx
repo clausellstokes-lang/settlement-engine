@@ -103,7 +103,12 @@ describe('launch lock: the build under test is closed', () => {
 });
 
 describe('launch lock: upsell CTAs are disabled and wear the pill while purchases are closed', () => {
+  // The custom content door is shut in this build, and while it is the card wears the
+  // door's two words and no launch pill (ONE DOOR, ONE MARK, N-136 point 2 (c);
+  // tests/components/oneDoorOneMark.test.jsx). These two pins carry the card's launch lock
+  // with that door opened by the one helper, as FaithSection's does.
   it('CustomContentUpsell: "Upgrade to Premium" (signed-in free user)', () => {
+    DOORS_OPEN.names = ['custom-content'];
     setStore({ setPurchaseModalOpen: vi.fn() });
     render(<CustomContentUpsell existingCount={0} isAnon={false} />);
     expectLockedWithPill(screen.getByText('Upgrade to Premium', { selector: 'button' }));
@@ -114,6 +119,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   // account is not a purchase and stays live, while the tier door is the same
   // conversion CTA every sibling renders and closes until launch.
   it('CustomContentUpsell: the anonymous tier door is locked, its Sign in is not', () => {
+    DOORS_OPEN.names = ['custom-content'];
     setStore({ setPurchaseModalOpen: vi.fn() });
     render(<CustomContentUpsell existingCount={0} isAnon />);
     expectLockedWithPill(screen.getByText('See Cartographer', { selector: 'button' }));

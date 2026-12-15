@@ -559,7 +559,7 @@ export function progressionAffectedKeys(
 
 function withTimeout(ms: number): { signal: AbortSignal; cancel: () => void } {
   const ctrl = new AbortController();
-  const id = setTimeout(() => ctrl.abort(new DOMException(`provider fetch timed out after ${ms}ms`, 'TimeoutError')), ms);
+  const id = setTimeout(() => ctrl.abort(new DOMException('The narrative did not finish. Try again.', 'TimeoutError')), ms);
   return { signal: ctrl.signal, cancel: () => clearTimeout(id) };
 }
 
@@ -1812,7 +1812,7 @@ export async function handleGenerateNarrative(
             if (shouldRefundOnFailure('thesis')) await refund();
             const aiUsage = aggregateAiUsage(usageTelemetry);
             console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
-            send({ error: 'Thesis generation failed.', refunded: refundedFlag, aiUsage });
+            send({ error: 'The narrative could not be written. Try again.', refunded: refundedFlag, aiUsage });
             close();
             return;
           }

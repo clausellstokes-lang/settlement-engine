@@ -132,7 +132,7 @@ export function legacyCompendiumTarget(search, hash) {
 // lib/seoCompendium.js (COMPENDIUM_SECTION_META), shared with the prerender.
 const LANDING_META = Object.freeze({
   title: 'The SettlementForge Compendium',
-  desc: 'Every catalog the deterministic engine renders from its own registries: tiers, institutions, archetypes, the operation registry, calamity, and the Living World systems.',
+  desc: 'Every catalog a settlement is simulated from: tiers, institutions, archetypes, the operations, calamity, and the Living World systems.',
 });
 
 export default function CompendiumPanel({ config, standalone=false, routeEntry, routeSection }) {
@@ -346,7 +346,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       <>
         <CompendiumGlobalSearch onSelect={handleGlobalSelect} />
         <div style={{ padding:'14px', background:CARD }}>
-          <CompendiumHubGrid sections={SECTIONS} customCount={customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
+          <CompendiumHubGrid sections={SECTIONS} customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
         </div>
       </>
     );

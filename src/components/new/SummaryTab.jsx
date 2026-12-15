@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from 'react'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { FS, swatch, MUTED, EMPTY_VALUE, ANCHOR_OFFSET } from '../theme.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { TIER_LABELS, catColor } from './design';
@@ -14,7 +14,7 @@ import { collectPlotHooks, countPlotHookCategories, PLOT_HOOK_CATEGORIES } from 
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 1, unit 2 (CN-4): the seam through the door, handed this tab's settlement
 import { edged } from '../../design/edgedBox.js';
 import { governingModifierWordsOf } from '../../domain/display/governingModifierWords.js';
 
@@ -149,7 +149,7 @@ function SummaryTab({ settlement:r }) {
   const copyText=()=>{
     const lines=[
       `# ${name}`,
-      `*${tierLabel} · Pop. ${formatCount(pop)} · ${tradeAccess} · ${hist?.age||'?'} years old*`,
+      `*${tierLabel} · Population ${formatCount(pop)} · ${tradeAccess} · ${hist?.age||'?'} years old*`,
       stresses.length?'\n**Active Crisis:** '+stresses.map(v=>`${v.label} - ${crisisHookFor(r,v)}`).join(' | '):'',
       r.arrivalScene?`\n> ${r.arrivalScene}`:'',
       `\n**${characterSentence(r)}**`,
@@ -190,7 +190,7 @@ function SummaryTab({ settlement:r }) {
         <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:10,marginBottom:8}}>
           <div style={{minWidth:0,flex:1}}>
             <div style={{...serif,fontSize:isMobile?22:28,fontWeight:600,color:swatch['#C49A3C'],lineHeight:1.1,marginBottom:4}}>{name}</div>
-            <div style={{fontSize:chromeFontSize(FS.xs, isMobile),color:swatch.inkMag3,letterSpacing:'0.02em'}}>{tierLabel} · {formatCount(pop)} pop. · {tradeAccess} · est. {hist?.age?`~${hist.age} yrs ago`:'unknown'}</div>
+            <div style={{fontSize:chromeFontSize(FS.xs, isMobile),color:swatch.inkMag3,letterSpacing:'0.02em'}}>{tierLabel} · population {formatCount(pop)} · {tradeAccess} · est. {hist?.age?`~${hist.age} yrs ago`:'unknown'}</div>
           </div>
           <Button variant="gold" size="md" onClick={copyText} style={{flexShrink:0}}>
             {copied?'✓ Copied':'Copy'}
@@ -221,7 +221,7 @@ function SummaryTab({ settlement:r }) {
       {/* ── ARRIVAL SCENE ────────────────────────────────────────────────── */}
       {r.arrivalScene&&<div style={{background:swatch.inkMag,padding:'14px 18px',marginBottom:14,border:'1px solid #3a2a10'}}>
         <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:gold,textTransform:'uppercase',letterSpacing:'0.08em',marginBottom:8}}>Arrival</div>
-        <p style={{...serif,fontSize: FS['14'],color:swatch['#F0E8D8'],lineHeight:1.8,margin:0,fontStyle:'italic'}}>{r.arrivalScene}</p>
+        <p style={{...serif,fontSize: FS['14'],color:swatch['#F0E8D8'],lineHeight:1.8,margin:0,fontStyle:'italic'}}>{churchLineShown(r.arrivalScene, r)}</p>
       </div>}
 
       {/* Pressure sentence if no arrivalScene */}
@@ -253,7 +253,7 @@ function SummaryTab({ settlement:r }) {
       <div style={{background:swatch['#F4F6FD'],border:'1px solid #b8c8e8',borderLeft:'3px solid #2a3a7a',padding:'12px 14px',marginBottom:12}}>
         <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:800,color:swatch.info,textTransform:'uppercase',letterSpacing:'0.07em',marginBottom:10}}>Power & Conflict</div>
         <FactionBar powers={allFactions.slice(0,5)} governingWords={governingModifierWordsOf(r)}/>
-        {ps?.recentConflict&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),color:swatch.danger,marginTop:8,lineHeight:1.4}}>{ps.recentConflict}</p>}
+        {ps?.recentConflict&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),color:swatch.danger,marginTop:8,lineHeight:1.4}}>{churchLineShown(ps.recentConflict, r)}</p>}
         {allConflicts.length>0&&<>
           <div style={{height:1,background:swatch['#C0CCE8'],margin:'10px 0'}}/>
           <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:swatch.info,textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:6}}>Active Conflicts</div>
@@ -356,7 +356,7 @@ function SummaryTab({ settlement:r }) {
         {settingOpen&&<div style={{padding:'12px 14px',borderTop:'1px solid #c8d8b0'}}>
           {/* Layout + historical character */}
           {(spatial?.layout||hist?.historicalCharacter)&&<div style={{display:'flex',gap:16,flexWrap:'wrap',marginBottom:8}}>
-            {spatial?.layout&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),fontWeight:600,color:swatch.inkMag2,margin:0,flex:'1 1 140px'}}>{spatial.layout}</p>}
+            {spatial?.layout&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),fontWeight:600,color:swatch.inkMag2,margin:0,flex:'1 1 140px'}}>{churchLineShown(spatial.layout, r)}</p>}
             {hist?.historicalCharacter&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),color:second,fontStyle:'italic',margin:0,flex:'1 1 120px'}}>{hist.historicalCharacter}</p>}
           </div>}
           {/* All quarters listed compactly */}
@@ -365,7 +365,7 @@ function SummaryTab({ settlement:r }) {
               <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch['#1A4A2A'],flexShrink:0,minWidth:130}}>{q.name}</span>
               <span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:swatch.inkMag3}}>{q.location}</span>
               {/* The quarter's landmarks are raw catalogue keys (see OverviewTab's note). */}
-              {q.landmarks?.length>0&&<span style={{fontSize:chromeFontSize(FS.xxs, isMobile),color:MUTED}}>{q.landmarks.slice(0,2).map(institutionDisplayName).join(', ')}</span>}
+              {q.landmarks?.length>0&&<span style={{fontSize:chromeFontSize(FS.xxs, isMobile),color:MUTED}}>{q.landmarks.slice(0,2).map(l=>institutionDisplayNameShownIn(l, r)).join(', ')}</span>}
             </div>)}
           </div>}
           {spatial?.tradeAccess&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),color:second,margin:'0 0 6px',fontStyle:'italic'}}>Access: {spatial.tradeAccess}</p>}
@@ -399,10 +399,11 @@ function SummaryTab({ settlement:r }) {
               <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:catColor(cat),marginBottom:5}}>{tokenCase(cat)} ({instByCat[cat].length})</div>
               <div style={{display:'flex',flexWrap:'wrap',gap:4}}>
                 {/* §934.13 — sorted and printed through the label seam; the anchor id below
-                    keeps the RAW institution, because it is an identity, not a word. */}
-                {[...instByCat[cat]].sort((a,b)=>institutionDisplayName(a).localeCompare(institutionDisplayName(b))).map((inst,i)=>{
+                    keeps the RAW institution, because it is an identity, not a word. NAMES BUILD 1, unit 2: through the
+                    door, so the A-to-Z order reads the name as this town prints it (N-8 point 4 (b)). */}
+                {[...instByCat[cat]].sort((a,b)=>institutionDisplayNameShownIn(a, r).localeCompare(institutionDisplayNameShownIn(b, r))).map((inst,i)=>{
                   const srcColor=inst.source==='required'?gold:inst.source==='forced'?'#1a5a28':inst.source==='auto-resolved'?'#2a3a7a':'#6b5340';
-                  return <span id={entityAnchor('institution', inst)} key={i} style={{fontSize:chromeFontSize(FS.xs, isMobile),padding:'2px 8px',background:`${srcColor}10`,border:`1px solid ${srcColor}30`,color:ink,fontWeight:500,scrollMarginTop:ANCHOR_OFFSET}}>{institutionDisplayName(inst)}</span>;
+                  return <span id={entityAnchor('institution', inst)} key={i} style={{fontSize:chromeFontSize(FS.xs, isMobile),padding:'2px 8px',background:`${srcColor}10`,border:`1px solid ${srcColor}30`,color:ink,fontWeight:500,scrollMarginTop:ANCHOR_OFFSET}}>{institutionDisplayNameShownIn(inst, r)}</span>;
                 })}
               </div>
             </div>

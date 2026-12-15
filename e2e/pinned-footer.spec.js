@@ -47,6 +47,10 @@
  * is underneath, which is exactly how a covered footer once read as visible.
  *
  * Desktop Chromium only: it sets its own viewports, including the phone one.
+ *
+ * The footer's pages are links (site defects B, P13, fbb6dbad8): every locator of a page item
+ * (Pricing, Terms, Privacy) seeks `a[href]` in the Footer nav; Feedback & support alone stays a
+ * button (JOIN-REDS 4, 2026-12-08; what each case holds is unchanged).
  */
 
 import { readFileSync } from 'node:fs';
@@ -208,7 +212,7 @@ test.describe('the landing: the dark band ends where the floating links band beg
         const f = footer.getBoundingClientRect();
         const h = hero.getBoundingClientRect();
         const probe = paintedAt(Math.floor(window.innerWidth / 2), Math.floor(f.top) - 2);
-        const terms = [...footer.querySelectorAll('nav[aria-label="Footer"] button')].find((b) => b.textContent.trim() === 'Terms');
+        const terms = [...footer.querySelectorAll('nav[aria-label="Footer"] a[href]')].find((b) => b.textContent.trim() === 'Terms');
         const t = terms.getBoundingClientRect();
         const termsHit = paintedAt(t.left + t.width / 2, t.top + t.height / 2);
         return {
@@ -434,7 +438,7 @@ test('Tab to the tucked home button reveals the whole footer without scrolling, 
   // ⚠ 'About' LEFT THE FOOTER ROW (the owner, ODQ §934.26 addendum: a destination the
   // primary nav already shows is not drawn twice). Privacy is the band link this arm
   // now focuses; nothing else about the reveal it measures changes.
-  await page.locator('footer nav[aria-label="Footer"] button', { hasText: 'Privacy' }).focus();
+  await page.locator('footer nav[aria-label="Footer"] a[href]', { hasText: 'Privacy' }).focus();
   await raf(page);
   const before = await footerBox(page);
   expect(before.scrollY, 'focusing a band link does not scroll').toBe(0);
@@ -497,7 +501,7 @@ test('focusing footer controls mid-page never scrolls the document', async ({ pa
   await settleChrome(page);
   await scrollToY(page, 2000);
 
-  await page.locator('footer nav[aria-label="Footer"] button', { hasText: 'Pricing' }).evaluate((el) => el.focus());
+  await page.locator('footer nav[aria-label="Footer"] a[href]', { hasText: 'Pricing' }).evaluate((el) => el.focus());
   await raf(page);
   const seen = [];
   const record = async () => seen.push(await page.evaluate(() => ({
@@ -589,7 +593,7 @@ test('phones keep the in-flow footer, and the landing Terms link clears the bott
   const geo = await page.evaluate((paintedAtSrc) => {
     const paintedAt = new Function(`return (${paintedAtSrc})`)();
     const nav = [...document.querySelectorAll('.parchment-bg > nav')].find((d) => getComputedStyle(d).position === 'fixed');
-    const terms = [...document.querySelectorAll('footer nav[aria-label="Footer"] button')].find((b) => b.textContent.trim() === 'Terms');
+    const terms = [...document.querySelectorAll('footer nav[aria-label="Footer"] a[href]')].find((b) => b.textContent.trim() === 'Terms');
     const r = terms ? terms.getBoundingClientRect() : null;
     // What is actually PAINTED at the link's centre: the landing's film backdrop is a
     // fixed layer, so a footer that sits under it is in the right place and still
@@ -630,7 +634,7 @@ async function paintedOverRevealAtTerms(page, z) {
     reveal.setAttribute('data-probe', 'reveal-stand-in');
     Object.assign(reveal.style, { position: 'fixed', inset: '0', zIndex: String(zIndex), background: '#000' });
     document.querySelector('main#main-content').appendChild(reveal);
-    const terms = [...document.querySelectorAll('footer nav[aria-label="Footer"] button')].find((b) => b.textContent.trim() === 'Terms');
+    const terms = [...document.querySelectorAll('footer nav[aria-label="Footer"] a[href]')].find((b) => b.textContent.trim() === 'Terms');
     const r = terms.getBoundingClientRect();
     const inView = r.top >= 0 && r.bottom <= window.innerHeight;
     const hit = paintedAt(r.left + r.width / 2, r.top + r.height / 2);

@@ -143,7 +143,7 @@ function lockForLaunch(item) {
 }
 
 /** Pure derivation — testable without the store. */
-function computeItems({
+export function computeItems({
   phase, eventCount, narrated, simulated, settlement, save, handlers, canEdit = false, galleryPublished = false,
   purchasesAreOpen = true, exportIsPurchase = false,
 }) {
@@ -229,8 +229,8 @@ function computeItems({
       hint:  canEdit
         ? (phase === 'canon'
             ? 'Authorial correction outside the timeline.'
-            : 'Edit dossier prose. Edited NPCs survive a reroll.')
-        : 'Manual editing is a Cartographer feature. Click to upgrade.',
+            : 'Edit dossier prose. Edited NPCs are kept when NPCs are regenerated.')
+        : 'Cartographer',
       onClick: handlers.onEdit,
     };
     // Only the non-subscriber "Edit (Cartographer)" upsell is a purchase.

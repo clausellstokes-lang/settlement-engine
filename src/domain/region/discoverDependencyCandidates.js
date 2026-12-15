@@ -9,7 +9,9 @@
 import { deriveRegionalState, settlementFromSave } from './deriveRegionalState.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { addRegionalChannels, deriveRegionalGraphFromSaves, normalizeChannel } from './graph.js';
-import { goodCriticality, goodsIntersect } from './goodsCatalog.js';
+import { goodCriticality } from './goodsCatalog.js';
+// ENGINE STEP 7 unit 2 (a2) (i), N-12: the node's keyed goods are matched at the door, a good's own id never re-read by its label
+import { catalogueGoodsIntersect } from '../supply/listEntryGoods.js';
 import { canonicalEdgeForLink, canonicalRelationshipLabel } from '../relationships/canonicalRelationship.js';
 import { NO_TRADE_RELATIONSHIPS } from './tradeLinks.js';
 import { healingLedger } from '../healingLedger.js';
@@ -319,7 +321,7 @@ export function discoverDependencyCandidates(sourceSave, targetSave, options = {
   /** @type {Array<ChannelLike | null>} */
   const out = [];
 
-  const sourceExportsTargetImports = goodsIntersect(source.exports, target.imports);
+  const sourceExportsTargetImports = catalogueGoodsIntersect(source.exports, target.imports);
   if (!tradeBlocked && sourceExportsTargetImports.length) {
     out.push(candidate({
       type: 'trade_dependency',
@@ -349,7 +351,7 @@ export function discoverDependencyCandidates(sourceSave, targetSave, options = {
     }, options.now));
   }
 
-  const targetExportsSourceImports = goodsIntersect(target.exports, source.imports);
+  const targetExportsSourceImports = catalogueGoodsIntersect(target.exports, source.imports);
   if (!tradeBlocked && targetExportsSourceImports.length) {
     out.push(candidate({
       type: 'trade_dependency',

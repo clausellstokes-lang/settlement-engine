@@ -362,7 +362,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
         }
       }
       throw new Error(
-        `${failedIds.length} of ${ids.length} settlements could not be deleted from the server. `
+        `${failedIds.length} of ${ids.length} settlements could not be deleted. `
         + 'They remain in your library. Try again.'
       );
     });
@@ -392,7 +392,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     const failedIds = ids.filter((_, index) => results[index].status === 'rejected');
     if (failedIds.length > 0) {
       throw new Error(
-        `${failedIds.length} of ${ids.length} campaigns could not be deleted from the server. `
+        `${failedIds.length} of ${ids.length} campaigns could not be deleted. `
         + 'They remain in your account. Try again.'
       );
     }

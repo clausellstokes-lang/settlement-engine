@@ -1,0 +1,12 @@
+/* look-voice.css: THE ONE VOICE (ORDER 3, the chair, 2026-12-06; the owner's 2026-11-28 "all quotes are added to cards …
+   for aesthetic simplicity and uniformity"). The only sheet that draws a card's quote on a look page (LookPrimitives.jsx ::
+   Voice): on the card's own text column (no indent of its own), at the reading measure, Lora italic at the detail size in
+   the body ink; the byline "Name, role" upright on its own line in the quieter hand, no dash (as CardVoice prints it); the
+   liar's DM note in one owner-only form. Inlined only into the pages that print a quote. */
+.lk-voice { margin: 0.35rem 0 0; padding: 0; text-indent: 0; max-width: var(--lk-measure); font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); }
+.lk-voice__words, .lk-voice__by, .lk-voice__dm { display: block; margin: 0; }
+.lk-voice__words { font-style: italic; }
+.lk-voice__by { font-style: normal; color: var(--_ink-secondary); }
+.lk-voice__dm { font-style: normal; margin-top: 0.25rem !important; }
+.lk-voice__mark { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
+.lk-voice + .lk-comma { margin-top: 0.35rem; }

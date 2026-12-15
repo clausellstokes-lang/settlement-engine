@@ -209,7 +209,10 @@ describe('BAR3-SERVICES-2 batch 2 (SV7): a house is "Stopped" only if every row 
       const desc = String(institutionDescription(inst) || '').trim();
       if (!desc) { failures.push(`${seed}: ${name} has no description to mark`); continue; }
       const tab = await institutionsText(seed);
-      if (!tab.includes(`${CURTAILED} ${desc}`)) failures.push(`${seed}: the Institutions tab does not print "${CURTAILED} ${desc}" (${name})`);
+      // THE CHAIR'S SIGNING at NAMES ROWS BUILD 10's seating (N-138 point 5): the tab prints the house's line as the town prints it, through the
+      // door (a rung's signed twin where the culture renames the house); the PDF's and the Journal's expectations stand
+      const tabDesc = String(institutionDescription(inst, town(seed), { audience: 'owner' }) || '').trim();
+      if (!tab.includes(`${CURTAILED} ${tabDesc}`)) failures.push(`${seed}: the Institutions tab does not print "${CURTAILED} ${tabDesc}" (${name})`);
       if (!tab.includes(row) || tab.includes(`${row} (stopped)`)) failures.push(`${seed}: ${name}'s "${row}" does not print on offer`);
       const pdf = markedOnPage(town(seed), 'house', inst, desc);
       if (pdf !== `${CURTAILED} ${desc}`) failures.push(`${seed}: the PDF prints "${pdf}" (${name})`);
@@ -259,7 +262,7 @@ const KEEP_FIELD = [
   ['r2r-village-3', 'mine', null],
   ['r2s-plague_onset-village-0', 'farmland', null],
   ['r2s-famine-village-0', 'farmland', 'Scarce in the famine.'],
-  ['r2r-thorp-45', 'access_to_external_mill', SIEGE],
+  ['r2s-under_siege-thorp-1', 'access_to_external_mill', SIEGE],
   // SV8b: the record cannot tell (no chain on the water; no game on the food record): "Stopped by the siege." stands
   ['r2s-under_siege-thorp-0', 'fishing_community', SIEGE],
   ['r2s-under_siege-town-4', 'hunter_s_lodge', SIEGE], // B1(i) (CLOSE-7 BATCH; R24e (2)): re-anchored by the census family's own order: town-1 is a DESERT town with no game, whose Hunter's lodge the land now withholds (the very fault B1(i) cures); town-4 (coastal) is the family's first non-desert birth whose lodge prints the plain stop (town-0's adds "Short of game.")

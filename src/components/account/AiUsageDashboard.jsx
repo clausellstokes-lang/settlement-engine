@@ -86,7 +86,7 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
     let alive = true;
     Promise.all([getUsageEvents(30), getPriceEstimates()])
       .then(([ev, pr]) => { if (alive) { setEvents(ev); setPrices(pr); } })
-      .catch((e) => { if (alive) { setEvents([]); setError(e.message || 'Your usage did not load. The figures below are empty.'); } });
+      .catch((e) => { if (alive) { setEvents([]); setError(e.message || 'Your usage did not load. Reload the page.'); } });
     return () => { alive = false; };
   }, []);
 

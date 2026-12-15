@@ -75,10 +75,16 @@ const FROZEN_LABEL_JOINS = Object.freeze({
   // institutionMatchesProcessor by tests/security/veilProcessorJoin.test.js: it adds no new
   // join LOGIC, it mirrors the one this register already banks in computeActiveChains.js.
   'src/domain/display/veilWithheld.js': 1,
+  // MOVED 2026-12-13 (ENGINE STEP 12; the chair's signing, N-40 point 2 (c)): the chain-processor join
+  // (`fuzzyProcessorMatch` and `institutionMatchesProcessor`) moved WHOLE AND UNCHANGED from computeActiveChains.js
+  // to this domain leaf, so that the world pulse's supply kernel reads it with no edge from the domain into the
+  // generators (N-38 point 2 (i)); it is re-exported from its old home. Its one prefix-includes site moved with it:
+  // computeActiveChains 10 -> 9, processorMatch 0 -> 1, the total unchanged. No new label-join logic.
+  'src/domain/institutions/processorMatch.js': 1,
   'src/domain/worldPulse/institutionLifecycle.js': 1,
   'src/generators/aiLayer.js': 2,
   'src/generators/cascadeGenerator.js': 2,
-  'src/generators/computeActiveChains.js': 10,
+  'src/generators/computeActiveChains.js': 9,
   'src/generators/defenseGenerator.js': 2,
   // economicGenerator.js is now a re-export barrel (F31); its 58 sites moved
   // verbatim into economy/* — minus dead-code deletions, a legitimate SHRINK

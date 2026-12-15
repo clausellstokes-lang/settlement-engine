@@ -19,12 +19,17 @@
  *                 prints it, less the parenthetical; its id is the custom id; it has no band, so it reads usual.
  * A guessed good the table does not hold reads as OWN (in doubt, the label's own words).
  *
+ * SINCE N-57 (ENGINE STEP 14, (a4); 2026-12-13) THE TABLE GOVERNS ONLY AN ENTRY THAT NAMES NO GOOD BY THE GOODS' TABLE:
+ * an entry that names goods prints one row for each, read keyed (`priceListGoods`); RULING N is superseded for it, by
+ * name, save that a NO-ROW entry still prints none.
+ *
  * Pure: no rng, no clock, no store, no write. Imported ONLY by `marketPrices.js` (the lazy Economics chunk); nothing
  * in generation reads it.
  *
  * @enforced-by tests/domain/display/priceListNames.test.js
  */
 import { normalizeGood, exactGoodId, slugifyGood } from '../region/goodsCatalog.js';
+import { catalogueGoodsOfEntry, goodsOfEntryName } from '../supply/listEntryGoods.js';
 
 /** @typedef {{ cls: 'keep', id: string } | { cls: 'repoint', id: string } | { cls: 'no-row' } | { cls: 'own' }} PriceListName */
 
@@ -145,6 +150,25 @@ export function priceListKey(raw) {
 /** @param {{ id?: unknown, label?: unknown, kind?: unknown, category?: unknown }} g @returns {PriceListGood} */
 function rowOf(g) {
   return { id: String(g.id), label: String(g.label), kind: String(g.kind), category: String(g.category || 'other') };
+}
+
+/**
+ * THE ROWS A TRADE-LIST ENTRY PRINTS, READ KEYED (ENGINE STEP 14, (a4); N-7 point 4 (1) (a4)): an entry that names goods
+ * is read through the goods' door (`supply/listEntryGoods.js :: catalogueGoodsOfEntry`), one row for each good it names
+ * that is not a service, by the good's catalogue id (the catalogue's name) or, where the goods' table gives it none, by
+ * its own key (`supply.<key>`, the good's printed name; N-7 point 2: the table's none is final). The entry's label is
+ * never matched. An entry the table marks NO-ROW (not cried at an open market) prints none, as before. An entry that
+ * names no good is read as before (`priceListGood`).
+ * @param {unknown} value the entry as the list was handed it @returns {PriceListGood[]}
+ */
+export function priceListGoods(value) {
+  if (typeof value === 'string' && goodsOfEntryName(value)) {
+    const name = PRICE_LIST_NAMES[priceListKey(value)];
+    if (name && name.cls === 'no-row') return [];
+    return catalogueGoodsOfEntry(value).filter((g) => g.kind === 'good').map(rowOf);
+  }
+  const row = priceListGood(value);
+  return row ? [row] : [];
 }
 
 /**

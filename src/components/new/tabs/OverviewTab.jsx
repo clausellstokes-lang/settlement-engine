@@ -1,4 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useMemo } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicOverview.css';
 import { crisisHookFor } from '../../../domain/crisis/crisisHooks.js';
 // THE STRESSORS DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
 // composer (SW-B7b): the reader owns the public branch and the conditions read.
@@ -12,128 +14,89 @@ import { overviewStressesOf } from '../deskHostArgs.js';
 import { overviewIdentityOf } from '../overviewIdentity.js';
 import { populationTrendBand } from '../../../domain/display/trendLens.js'; // DS-POP-3 · the annex's own named reader
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
+import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
 // FREE: `stressorsCore.js` is already in the first-paint closure, so reaching its canonical
 // normalizer costs no additional bytes. Its sibling `stressorDynamics.js` is NOT — that one
 // drags 29 modules / 602 KB, which is why the synergy and counterforce lenses stay dark.
 import { normalizeStressor } from '../../../domain/worldPulse/stressorsCore.js';
-import { FS, swatch, MUTED, EMPTY_VALUE } from '../../theme.js';
-import { Ti, serif, Section } from '../Primitives';
-import { LITERARY_TITLE, literaryTitle, statusCase } from '../labelLadder.js';
+import { swatch, EMPTY_VALUE } from '../../theme.js';
+import { Ti } from '../Primitives';
+import { statusCase } from '../labelLadder.js';
 import { formatCount } from '../../../domain/formatNumber.js';
 import {PROSPERITY_COLORS} from '../tabConstants';
-import useIsMobile from '../../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
 // Wave-2 M2: safety severity delegated to the total chokepoint. deriveFoodBalance
 // is NOT re-imported — the walk-lane fold removed the Food Deficit line that used it.
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
-import { scoreBand, scoreColor } from '../../../domain/display/defenseScoreBands.js';
+import { scoreBand } from '../../../domain/display/defenseScoreBands.js';
 import { deriveMagicRelianceView, magicRowsGated } from '../../../domain/display/dossierViewModel.js';
 import { magicMeasuresApartLine } from '../../../domain/display/magicMeasuresApart.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
 import { foodWordShown } from '../../../domain/display/foodWordShown.js';
 import { sharesSentence } from '../../../domain/display/sharedSentence.js'; // BIRTH-1 D2b
+import { linkMentions } from '../../../domain/dossier/linkMentions.js';
+import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import EntityLink from '../../primitives/EntityLink.jsx';
+import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
+import { DEVICE_CHOICES } from '../../../design/organic/deviceChoices.js';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { SheetHead, SectionHead, SectionFold, SituationRegister, Entry, ClerksWord, CommaLine, Quotation, DeviceRule, Verb,
+  labelWords } from '../../organic/Devices.jsx';
 
 import {NarrativeNote} from '../NarrativeNote';
 import SteadingsSection from './SteadingsSection.jsx';
-import Button from '../../primitives/Button.jsx';
-// THE ONE PARAGRAPH RENDERER (owner finding 2026-09-18). Every position below used to map
-// its drawn sentences to one `<p>` EACH; ProseBlock weaves them into one paragraph and
-// stands the repeated opening name down to the tier noun. The DRAW is unchanged — the lines
-// handed over are the same strings `drawnAtMount` ruled on above.
-import ProseBlock from '../ProseBlock.jsx';
 import { TONIGHT_COPY } from '../../../domain/summary/tonightSheet.js'; // the trigger opens the one Tonight sheet (TRIM-2 request 4)
 // The pointer's label, inline: the crisis page's composer (crisisPage.js :: CRISIS_PAGE_COPY.pointer) is the tab's chunk.
 const CRISIS_POINTER = 'Open the Crisis tab';
-import { edged } from '../../../design/edgedBox.js';
 import { SECTION_HELP } from '../../../copy/sectionHelp.js';
-import { FLUSH, FLUSH_STACK } from '../../../design/flush.js';
 
-// The institution provenance badge and its legend moved to InstitutionsTab.jsx with the
-// roster itself (owner addendum T1-15, 2026-10-30): that tab is the roster's one home.
-
-// ── Module-scope helper components ─────────────────────────────────────
-// React Hooks plugin v7 flags components defined inside render functions
-// because each render creates a new component identity, defeating
-// memoization and breaking React Compiler's optimization assumptions.
-// Extracting these two (ScoreRow, StatusTag) to module scope resolves
-// 9 react-hooks/static-components errors. Both are purely presentational
-// and have no closure dependency on OverviewTab state beyond their
-// props, so the lift is mechanical.
-
-// R-5b item #20 (stat-bars: BANDS over raw numbers). The value beside each bar
-// was a bare 0-100 digit; it is now the score's BAND WORD, read from the shared
-// defenseScoreBands ladder — the same word DefenseTab's Threat Assessment badge
-// and the PDF readiness rows already print for that same score, so one number
-// can no longer read as two verdicts. This mirrors the Food Security row below,
-// the sanctioned precedent: label left, band right, bar carries the magnitude.
-// The colour ladder moves with it (was a local 70/45/25 twin, now the shared
-// 65/40/20 the PDF prints) so the word and the colour can never disagree.
 /**
- * ⛔ EVERY ROW HERE BANDS ITS OWN BAR, AND THERE IS NO LONGER AN EXCEPTION (review 10).
- * A `status` prop briefly let one row print a PRESENCE word instead — the Defense tab's
- * "is there an arcane institution" read — beside a bar still drawn from `scores.magical`.
- * That made the sentence above false in the worst possible way: 27 of 144 large settlements
- * printed "None" in amber against a half-full bar, which is not the word and the colour
- * disagreeing but the word and the BAR disagreeing. Two facts wearing one name is a naming
- * problem, and it was cured where it was made — the Defense row now says `Arcane Support`,
- * which is what it reads. This row keeps its name and its own grade.
- * @param {{ label: string, score: number }} props
+ * THE OVERVIEW IN THE NEW LOOK (LOOK SUMMARY 1, 2026-12-14; the owner's order "get rid of the old look now in favor for
+ * the new look on all surfaces", T-21 point 3). Rebuilt IN PLACE to the form of the look's Overview sample
+ * (samples/look/LookOverview.jsx :: OverviewPage), drawn with the kit's devices (organic/Devices.jsx) and its sheets
+ * (organicDevices.css, and this tab's own organicOverview.css). Every read below is the read the old tab made, through
+ * the same helpers, in the same order; what changed is the drawing: the identity strip is the sheet head, each section a
+ * section head the floating list reads (an `h2.lk-sechead__text` with an address), the status tags and the score bars
+ * one situation register, a card an entry, the reason a quotation, a control a verb. The words are the old tab's; the
+ * register's labels and "Governed by" take the owner's colon (Devices.jsx :: labelWords), the heads the owner's case
+ * (deviceChoices.js :: headCase). A colour the old tab drew with no word goes to an entry as `todayStripe`, so the
+ * owner's accent decides whether it is drawn.
  */
+
 /**
  * The Systems Health bars, keyed by the `defenseProfile.scores` field each one bands. A list,
  * so the magic gate (`magicRowsGated`) reads every row; the magic row's key names magic.
+ * EVERY ROW BANDS ITS OWN BAR, AND THERE IS NO EXCEPTION (review 10): the value is the score's
+ * BAND WORD from the shared defenseScoreBands ladder, the bar its magnitude (R-5b item #20).
  * @type {ReadonlyArray<{ key: string, label: string }>}
  */
 const SYSTEMS_HEALTH_ROWS = Object.freeze([
   { key: 'monster', label: 'Monster Defense' },
   { key: 'economic', label: 'Economic Resilience' },
   // ⛔ THIS ROW IS THE WORLD'S MAGIC AS THE ENGINE SCORES IT, AND THAT IS A DIFFERENT FACT
-  // FROM THE DEFENSE TAB'S ARCANE SUPPORT ROW. `scores.magical` is driven by the world magic
-  // slider over a wide presence read, so a town with no arcane institution can still score 49;
-  // the Defense row asks the narrow question "is there a wizard, mage, alchemist or arcane
-  // academy here" and answers None. For one landing the two rows shared the name `Magical
-  // Capability` and this one borrowed the other's WORD, which put "None" in amber beside a
-  // half-full bar on 27 of 144 large settlements. Two facts now carry two names, and this row
-  // grades its own bar like every sibling above it.
+  // FROM THE DEFENSE TAB'S ARCANE SUPPORT ROW (`scores.magical` is driven by the world magic
+  // slider over a wide presence read). Two facts carry two names, and this row grades its own bar.
   { key: 'magical', label: 'Magical Capability' },
 ]);
 
-function ScoreRow({ label, score }) {
-  const mobile = useIsMobile();
+/** A score row: the band word, and the bar's fill as the rating's level (the old ScoreRow's clamp, unchanged). */
+function scoreRowOf(label, score) {
   const n = Math.min(100, Math.max(0, score || 0));
-  const c = scoreColor(n);
-  return (
-    <div style={{ marginBottom: 8 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 3 }}>
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: swatch.inkMag2, fontWeight: 600 }}>{label}</span>
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: c }}>{statusCase(scoreBand(n))}</span>
-      </div>
-      <div style={{ height: 6, background: swatch['#E8DCC8'], overflow: 'hidden' }}>
-        <div style={{ height: '100%', width: `${n}%`, background: c, transition: 'width 0.4s' }} />
-      </div>
-    </div>
-  );
+  return { label, word: statusCase(scoreBand(n)), level: n };
 }
 
-function StatusTag({ label, value, _color, accent, testId, note = null, noteTestId = 'overview-prosperity-in-crisis' }) {
-  const mobile = useIsMobile();
-  return (
-    <div data-testid={testId} style={{ flex: '1 1 130px', background: accent ? `${accent}0d` : '#faf8f4', ...edged(`1px solid ${accent ? `${accent}35` : '#e0d0b0'}`, `3px solid ${accent || '#c8b89a'}`), padding: '7px 10px', minWidth: 0 }}>
-      <div style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: accent || '#6b5340', marginBottom: 3 }}>{label}</div>
-      {/* RUNG 3 CASES ITS OWN VALUE (ODQ §934.22 item 4). The ladder descended the rung-3
-        * PILL and left the frozen VOCABULARIES in the case their producers declare them —
-        * `safetyProfile.js` writes 'Very Safe', `defenseGenerator.js` writes
-        * 'Well-Defended' — so a Title-Case multiword status kept shouting in a quieter
-        * register than capitals and neither walker could see it. Cased HERE rather than at
-        * the four call sites, so the next StatusTag cannot repeat it. */}
-      <div style={{ fontSize: FS.sm, fontWeight: 700, color: swatch.inkMag, lineHeight: 1.3 }}>{statusCase(value) || EMPTY_VALUE}</div>
-      {/* The tag's own word, where a crisis in force lowered it, says what the place is in ordinary
-        * years: the one sentence (the chair's ruling 1(a), REVIEW-UPKEEP-2; prosperityInCrisis.js). The Safety tag's note is
-        * the owner's line beside the law (safetyShown.js), the reliance tag's MAGIC's (magicMeasuresApart.js), each under its own test id. */}
-      {note && <div data-testid={noteTestId} style={{ fontSize: proseFontSize(FS.sm, mobile), color: swatch.inkMag2, fontStyle: 'italic', lineHeight: 1.4, marginTop: 3 }}>{note}</div>}
-    </div>
-  );
+/**
+ * A status row (the old StatusTag): RUNG 3 CASES ITS OWN VALUE (ODQ §934.22 item 4), cased here once. Its note, where a
+ * crisis lowered the word or the owner's line stands beside it, under its own test id. `accent` is the colour the old tag
+ * drew with no word: the register draws none (the rating's word carries the band).
+ */
+function statusRowOf({ label, value, testId = null, note = null, noteTestId = 'overview-prosperity-in-crisis' }) {
+  const word = statusCase(value) || EMPTY_VALUE;
+  return {
+    label,
+    word: testId ? <span data-testid={testId}>{word}</span> : word,
+    note: note ? <span data-testid={noteTestId}>{note}</span> : null,
+  };
 }
 
 /**
@@ -163,26 +126,40 @@ function worldStressorFor(worldState, settlementId) {
   return mine ? normalizeStressor(mine) : null;
 }
 
+/**
+ * ProseParagraph.jsx :: MentionText, in the look's link form (lookLink.js :: LOOK_LINK_STYLE), as the rebuilt tabs mirror
+ * it: the same `linkMentions` segments the words; a link is drawn in the look's form, never made or unmade here.
+ */
+function OverviewMentions({ text }) {
+  const { index, scope } = useDossierEntities();
+  if (typeof text !== 'string' || !text) return text ?? null;
+  const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
+  if (segments.length === 1 && segments[0].type === 'text') return text;
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+}
+
+/**
+ * THE ONE PARAGRAPH RENDERER (owner finding 2026-09-18), as ProseBlock.jsx weaves it: the drawn sentences become one
+ * paragraph and the repeated opening name stands down to the tier noun. The DRAW is unchanged: the lines handed over are
+ * the strings `drawnAtMount` ruled on. Italic as the old block set them.
+ */
+function OverviewProse({ lines, settlementName, tier, testId }) {
+  const { paragraph } = weaveBlock(lines, { settlementName, tierNoun: tierNounFor(tier) });
+  if (!paragraph) return null;
+  return <p data-testid={testId} className="lk-overview-prose lk-i"><OverviewMentions text={paragraph} /></p>;
+}
+
 export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpenTableView, publicDossier: publicDossierPassed, playerView: playerViewPassed, worldState = null}) {
   // PAGE-4 SAFETY-MOUNT (the chair's ruling of 15:58): the Safety line's audience is read from the two props AS PASSED, so an
   // omitted prop is a reader; every other use of the two flags keeps its default of false, exactly as the signature gave it.
   const publicDossier = publicDossierPassed === undefined ? false : publicDossierPassed;
   const playerView = playerViewPassed === undefined ? false : playerViewPassed;
-  const mobile = useIsMobile(); // hook must precede the early return (rules-of-hooks)
-  // THE STRESS LIST AND THE GENERAL DESK, BOTH LIFTED ABOVE THE EARLY RETURN (rules-of-hooks,
-  // the note on `mobile` above). ⭐ WHY THE DESK IS MEMOISED (ARCH §4.1, X-F9, SEAM car 3g):
-  // this call composes eleven of the desk's blocks, and from car 3 it composes them THROUGH
-  // `composeStateProse` rather than through a single kernel read. The browser-side cost of
-  // that is unmeasured and the composed-prose manifest cannot measure it, so the memo is
-  // insurance taken before the cost exists rather than after a page feels slow.
+  // THE STRESS LIST AND THE GENERAL DESK, BOTH LIFTED ABOVE THE EARLY RETURN (rules-of-hooks).
+  // ⭐ WHY THE DESK IS MEMOISED (ARCH §4.1, X-F9, SEAM car 3g): this call composes eleven of the
+  // desk's blocks through `composeStateProse`; the memo is insurance taken before the cost exists.
   const stresses = overviewStressesOf(r); // deskHostArgs.js: shared with the public prose composer (SW-B7b)
-  // ⛔ `stresses` IS DELIBERATELY NOT A DEPENDENCY, AND DELIBERATELY NOT ITSELF A `useMemo`.
-  // It is a pure function of `r`, so `r` already covers it and the memo can never be stale.
-  // Memoising it instead was tried and MEASURED: `tests/lint/writerReach.walker.test.js`
-  // moved — `colour on stress` gained a `web-display=R` the frozen surfaceReach does not
-  // carry — because that register attributes a read differently once the expression sits
-  // inside a hook callback. Moving a frozen register is not this car's act, and the register
-  // is right to notice: the plain const keeps the reach exactly where it was.
+  // ⛔ `stresses` IS DELIBERATELY NOT A DEPENDENCY, AND DELIBERATELY NOT ITSELF A `useMemo`: it is a
+  // pure function of `r`, and the writer-reach register attributes a read differently inside a hook.
   const overviewDesk = useMemo(() => generalDeskLines(r, {
     publicDossier, playerView, publicSite: 'general:overview', stresses, populationTrend: populationTrendBand(r?.populationHistory),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -213,22 +190,17 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   // THE STRESSOR DESK, read ONCE per render through its one caller and routed by the mount
   // registry. THE PUBLIC BRANCH (STYLE-RULINGS-2 B10(a), SW-B7b): a shared page prints the rungs
   // the owner's player view drew here, shipped at the owner's save (`stressors:overview`); an
-  // unstamped record is the SILENT desk. The DATUM is untouched either way — the banner's
-  // label and summary never read the desk, and print on the owner's player view too.
+  // unstamped record is the SILENT desk.
   const stressorProse = stressorsDeskRead(r, {
     publicDossier, playerView, publicSite: 'stressors:overview', stresses, tier: r?.tier,
-    // DS-STR-2. The CALLER selects — a world stressor is keyed to the settlement by
-    // `affectedSettlementIds`, which is selection rather than classification — and
-    // normalizes through the kernel's own `normalizeStressor` so the desk sees the
-    // shape the simulation writes. Dark at birth: no generator writes worldState.
+    // DS-STR-2. The CALLER selects (a world stressor is keyed to the settlement by
+    // `affectedSettlementIds`) and normalizes through the kernel's own `normalizeStressor`.
     // Campaign-only, so the shared page never prints it (owner-only, the chair's ruling).
     worldStressor: worldStressorFor(worldState, r?.id),
   });
-  // ⛔ THE DESK'S `crisisFraming` RUNG IS NOT DRAWN HERE, and it must never be. It is the
-  // annex's "ARITY — no banner" line ("There is no crisis on the books…"), which speaks only
-  // when `stresses` is EMPTY, and this list renders only inside the ACTIVE CRISIS block below,
-  // which exists only when `stresses` is NOT empty. Drawing it here printed "no crisis" under
-  // a crisis card on every crisis town (owner order 2026-09-17, "Fix the contradiction").
+  // ⛔ THE DESK'S `crisisFraming` RUNG IS NOT DRAWN HERE, and it must never be: it speaks only
+  // when `stresses` is EMPTY, and this list renders only inside the ACTIVE CRISIS block below
+  // (owner order 2026-09-17, "Fix the contradiction").
   const crisisSectionLines = [
     drawnAtMount(CRISIS_MOUNT, stressorProse.crisisArity),
   ].map((d) => d?.sentence).filter(Boolean);
@@ -243,387 +215,213 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     drawnAtMount(CONDITIONS_MOUNT, stressorProse.conditionProvenance),
     drawnAtMount(CONDITIONS_MOUNT, stressorProse.conditionDuration),
   ].map((d) => d?.sentence).filter(Boolean);
-  // ⭐ UNDER A CRISIS THE CONDITION IS THE CRISIS (chair ruling T1-3, rubric R2). Measured on
-  // the v2 sample, conditions draw on exactly the 327 crisis towns and the severity lens
-  // restates the card's summary, so the card carries ONE condition line: the DIRECTION lens
-  // (holding, easing or deteriorating), which is the fact the card lacks. The own block below
-  // stays for a played-world condition with no banner beside it (R7).
+  // ⭐ UNDER A CRISIS THE CONDITION IS THE CRISIS (chair ruling T1-3, rubric R2): the card carries ONE
+  // condition line, the DIRECTION lens; the own block below stays for a played-world condition (R7).
   const conditionCardLine = drawnAtMount(CONDITIONS_MOUNT, stressorProse.conditionDirection)?.sentence
     || conditionLines[0] || null;
-  // THE PRESSURE SENTENCE has one home per page: under a crisis it is the card's last line
-  // (who controls the response, T1-3); with no crisis it stands alone in the dark box (T1-7),
-  // and it yields when it is the notable connection's phrasing word for word (O-10).
-  // X-50 (BOILERPLATE ONCE): it also yields when it tells the same pair's story as the
-  // phrasing — the two share a sentence word for word under different openings — so the
-  // notable connection, which names the bond, keeps the fact's words.
-  // BIRTH-1 D2b: the test lives in one home, which the pressure step's draw also reads (domain/display/sharedSentence.js); this
-  // drop stays for places born before the draw's cure
+  // THE PRESSURE SENTENCE has one home per page: under a crisis it is the card's last line (T1-3);
+  // with no crisis it stands alone (T1-7), and it yields when it is the notable connection's
+  // phrasing word for word (O-10) or tells the same pair's story (X-50; BIRTH-1 D2b's one home,
+  // domain/display/sharedSentence.js; this drop stays for places born before the draw's cure).
   const pressureShared = sharesSentence(r?.pressureSentence, r?.prominentRelationship?.phrasing);
   const pressureLine = r?.pressureSentence && !pressureShared
     && r.pressureSentence !== r?.prominentRelationship?.phrasing
     ? r.pressureSentence : null;
 
-  // THE GENERAL DESK, read ONCE per render THROUGH ITS ONE CALLER. The reader holds the
-  // §885.3 public gate and every reading the desk needs, because that leaf's blocks land on
-  // seven tabs and the registry admits one call site per desk.
-  // `healthLines` is deliberately NOT taken: its position glances (owner order 2026-09-17),
-  // so it is always empty, and the Systems Health section renders no sentence list.
-  // `conflictLines`, `warningLines` and `connectionLines` are no longer taken (chair rulings
-  // T1-6, T1-9, T1-10): their registry rows glance, so the reader draws no sentence there and
-  // the rows beside them (conflict rows, warning rows, the phrasing) are the one home.
-  // `originLines` and `situationLine` are no longer taken either (T1-8): DS-GEN-6's route
-  // line and tier overlay and DS-GEN-5's situation line glance, and "Settlement Origin"
-  // (settlementReason, DM-editable) is the one home of why the town is here.
+  // THE GENERAL DESK, read ONCE per render THROUGH ITS ONE CALLER. `healthLines`, `conflictLines`,
+  // `warningLines`, `connectionLines`, `originLines` and `situationLine` are deliberately NOT taken
+  // (owner order 2026-09-17; chair rulings T1-6, T1-8, T1-9, T1-10): their registry rows glance.
   const {
     siteLines, populationLine,
-    // DS-POP-3's band is READ HERE and handed over whole: `populationTrendBand` is the
-    // annex's own named reader and it imports out of a worldPulse module, so the cost
-    // belongs in this lazy tab chunk rather than in a leaf six tabs share.
+    // DS-POP-3's band is READ HERE and handed over whole: `populationTrendBand` is the annex's
+    // own named reader, and its cost belongs in this lazy tab chunk.
   } = overviewDesk;
 
-  // ScoreRow and StatusTag are defined at module scope above. Lifting
-  // them out of the render function (was here originally) fixed 9
-  // react-hooks/static-components errors and gives React Compiler the
-  // identity stability it expects.
+  // THE SHEET HEAD (the identity strip): the name; the kind, the population, the road, the age; the terrain where the
+  // owner's choice sets it (deviceChoices :: terrainPlace, 'particulars' moves it up into the formula line, L5). Each fact
+  // is one particular, so the line wraps between facts and never splits one (the phone fix, ODQ §934.103).
+  const terrainInHead = DEVICE_CHOICES.terrainPlace === 'particulars';
+  const particulars = [
+    <span className="lk-overview-caps">{TIER_LABELS[r.tier] || r.tier}</span>,
+    <span data-testid="overview-identity-fact">population {formatCount(r.population)}</span>,
+    r.config?.tradeRouteAccess ? <span data-testid="overview-identity-fact" className="lk-overview-caps">{r.config.tradeRouteAccess.replace(/_/g,' ')}</span> : null,
+    hist.age ? <span data-testid="overview-identity-fact">{hist.age} years old</span> : null,
+    terrainInHead && ra.terrain ? <span>{ra.terrain}</span> : null,
+  ].filter(Boolean).map((p, i) => <React.Fragment key={i}>{p}</React.Fragment>);
+  const headLines = (
+    <>
+      {/* DS-POP-3 at `overview.populationDirection`: the direction of the roll, silent until the ring carries two readings. */}
+      {populationLine&&<p className="lk-head__line lk-i">{populationLine}</p>}
+      {/* X-5 / T1-1: the culture scope phrase and who governs (governing name · stability). */}
+      {(scopeLine||governs)&&<p data-testid="overview-identity-line" className="lk-head__line">
+        {scopeLine}{scopeLine&&governs?' ':''}{governs&&<><span className="lk-head__label">{labelWords('Governed by')}</span>{governs}</>}
+      </p>}
+      {/* THE SPATIAL LAYOUT IS CUT FROM THIS PAGE (the owner, 2026-11-01, X-37); `spatialLayout` stays in the record. */}
+      {hist.historicalCharacter&&<p className="lk-head__line lk-i">"{hist.historicalCharacter}"</p>}
+      {!terrainInHead&&ra.terrain&&<CommaLine items={[ra.terrain]} />}
+    </>
+  );
+  // The Table View trigger, moved here from the removed DM Summary tab (X-5). Router-gated on the flag.
+  const headControls = typeof onOpenTableView==='function' ? <Verb onAction={onOpenTableView}>{TONIGHT_COPY.open}</Verb> : null;
+
+  // THE SYSTEMS HEALTH REGISTER: the status tags, then the score bars, then Food Security, in the old order.
+  const healthRows = [
+    statusRowOf({ label: 'Prosperity', value: eco.prosperity, accent: PROSPERITY_COLORS[eco.prosperity], note: prosperityInCrisis }),
+    statusRowOf({ label: 'Safety', value: safetyShown.band, accent: safetySeverityOf(sp.safetyLabel).color, note: safetyShown.qualifier, noteTestId: 'overview-safety-beside-law' }),
+    statusRowOf({ label: 'Viability', value: via.viable===false?'Not Viable':via.viable===true?'Viable':EMPTY_VALUE, accent: via.viable===false?swatch['#8B1A1A']:via.viable===true?swatch['#1A5A28']:undefined }),
+    statusRowOf({ label: 'Defense', value: dp.readiness?.label, accent: dp.readiness?.color }),
+    // RELIANCE ON MAGIC, THE ONE READING (lane MAGIC, chair ruling 2, 2026-11-03): the view model's one reading, in the
+    // word the Magic tab and Foundations print; the shared magic gate removes it where magic does not work. PAGE-1 MAGIC
+    // (F3c): where this word and the Magical Capability bar sit on opposite sides, its note says what each counts.
+    ...magicRowsGated(r, [{ key: 'magicReliance' }]).map(() => statusRowOf({
+      label: 'Reliance on magic', value: magicReliance.word, accent: swatch.magic, testId: 'overview-magic-reliance', note: magicApart, noteTestId: 'overview-magic-apart',
+    })),
+    // Military Might and Internal Security are CUT (owner addendum X-13, 2026-10-30; X-1, R2). ONE PREDICATE, ASKED ONCE
+    // (lane MAGIC, chair ruling 1): the bars are a LIST handed to the shared magic gate.
+    ...magicRowsGated(r, SYSTEMS_HEALTH_ROWS).map(({ label, key }) => scoreRowOf(label, scores[key])),
+    // Owner order (2026-07-22): Food Security replaces the Enforcement Ratio. THE FOOD WORD HAS ONE HOME (SURFACES-2
+    // item 1): the band the Tonight sheet, Daily Life and the PDF print; the bar keeps the resilience score's magnitude.
+    ...(foodWord ? [{ label: 'Food Security', word: statusCase(foodWord.label), level: Math.min(100,Math.max(0,eco.foodSecurity.resilienceScore||0)) }] : []),
+  ];
 
   return (
-    <div>
+    <Surface as="article" className="lk-page lk-overview-page">
       <NarrativeNote note={narrativeNote} />
 
-      {/* ── IDENTITY + KEY FACTS STRIP ───────────────────────────────────── */}
-      <div style={{background:'linear-gradient(to right,#f5ede0,#ede3cc)',border:'1px solid #c8b89a',padding:'12px 16px',...FLUSH}}>
-        <div data-testid="overview-identity-row" style={{display:'flex',alignItems:'baseline',gap:10,flexWrap:'wrap',marginBottom:6}}>
-          <span style={{...serif,fontSize:FS.xxl,fontWeight:600,color:swatch.inkMag}}>{r.name}</span>
-          <span style={{fontSize:FS.md,color:swatch.inkMag3,textTransform:'capitalize'}}>{r.tier}</span>
-          {/* THE PHONE FIX (the owner, 2026-11-01, ODQ §934.103): each fact carries its own
-              separator inside one unbreakable span, so the row wraps BETWEEN facts and never
-              leaves a dangling dot at the end of a line or a fact split across two. */}
-          <span data-testid="overview-identity-fact" style={{fontSize:FS.sm,color:swatch.inkMag3,whiteSpace:'nowrap'}}><span style={{color:MUTED}}>· </span>{formatCount(r.population)} pop.</span>
-          {r.config?.tradeRouteAccess&&<span data-testid="overview-identity-fact" style={{fontSize:FS.sm,color:swatch.inkMag3,textTransform:'capitalize',whiteSpace:'nowrap'}}><span style={{color:MUTED}}>· </span>{r.config.tradeRouteAccess.replace(/_/g,' ')}</span>}
-          {hist.age&&<span data-testid="overview-identity-fact" style={{fontSize:FS.sm,color:swatch.inkMag3,whiteSpace:'nowrap'}}><span style={{color:MUTED}}>· </span>{hist.age} years old</span>}
-        </div>
-        {/* DS-POP-3 at `overview.populationDirection` — the direction of the roll read
-            against the approach, beside the head count and the access word above. Silent
-            until the ring carries two readings, which is what the ring honestly is. */}
-        {populationLine&&<p style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag2,fontStyle:'italic',margin:'0 0 6px',lineHeight:1.5}}>{populationLine}</p>}
-        {/* X-5 / T1-1: the culture scope phrase (the strip's one identity sentence) and who
-            governs (governing name · stability), the two glance facts the removed DM
-            Summary tab alone carried. No historicalCharacter fallback for the first. */}
-        {(scopeLine||governs)&&<p data-testid="overview-identity-line" style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag2,margin:'0 0 6px',lineHeight:1.5}}>
-          {scopeLine}{scopeLine&&governs?' ':''}{governs&&<><span style={{color:MUTED}}>Governed by </span>{governs}</>}
-        </p>}
-        {/* Row 2: character + terrain. THE SPATIAL LAYOUT IS CUT FROM THIS PAGE (the owner,
-            2026-11-01, X-37): the layout line that stood beside the terrain chip, and the
-            "Spatial Layout (N quarters)" reference section below, both go. The owner's word:
-            it all comes from the plat later and "makes no sense to be there without a visual
-            spatial component". `spatialLayout` stays in the record; nothing on this page
-            reads it. */}
-        <div style={{display:'flex',gap:16,flexWrap:'wrap'}}>
-          {hist.historicalCharacter&&<p style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch['#5A3A1A'],fontStyle:'italic',margin:0,flex:'2 1 200px',lineHeight:1.5}}>"{hist.historicalCharacter}"</p>}
-          <div style={{display:'flex',gap:8,flex:'1 1 160px',alignItems:'flex-start',flexWrap:'wrap'}}>
-            {ra.terrain&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch['#1A4A2A'],background:swatch['#E8F0E8'],border:'1px solid #a8d0a8',padding:'2px 8px',fontWeight:600}}>{ra.terrain}</span>}
-          </div>
-        </div>
-        {/* The Table View trigger, moved here from the removed DM Summary tab (X-5): the
-            composer it opens stays, so a route to it must too. Router-gated on the flag. */}
-        {typeof onOpenTableView==='function'&&<div style={{marginTop:6}}><Button variant="ghost" size="sm" onClick={onOpenTableView} style={{padding:'2px 6px'}}>{TONIGHT_COPY.open}</Button></div>}
+      <div data-testid="overview-identity-row">
+        <SheetHead name={r.name} particulars={particulars} lines={headLines} controls={headControls} />
       </div>
-      {/* THE ROUTING LINE (X-18) IS CUT (the owner, 2026-11-01, X-38): "sentences that are
-          meta descriptive such as 'summary holds the glance…' … remove them. We're going to do
-          something better." The orientation a reader needs moves to the section headers' own
-          marks (the ? pills), never to a sentence about the page. */}
-      {/* ── THE PLACE (chair ruling T1-2, 2026-10-30; rubric R5) ──────────
-            ONE passage under one title: the arrival scene first (the owner's Voice
-            Program scene, §934.88, frozen at generation and printed verbatim), then
-            DS-GEN-12 ground, DS-GEN-13 market and DS-GEN-17 roster, each trimmed to
-            its first clause by the reader (generalDeskRead.js :: siteClause). This
-            block replaces "The ground and the company it keeps" and the arrival
-            paragraph of the old dark SITUATION box: two atmospheric passages on one
-            page were one too many. The desk lines stay dark on a public dossier
-            (§885.3); the arrival scene is the datum and shows for every reader.
-            The lead reads at FS.lg, one step above body prose (owner finding
-            2026-09-18). Under the block law it is the page's ANSWER, class (1), not
-            coupling prose (chair ruling X-25a): it stays directly under the identity strip
-            and the routing line, before the crisis card. */}
-      {/* THE PLACE ENDS ON THE ARRIVAL SCENE (the owner, 2026-11-09, OWNER-WORDS-DOSSIER item 2: "In
-          'the place' the second paragraph seems redundant. The first was amazing."). The woven site
-          lines moved below the Systems Health section, with no heading of their own (THE SITE LINES
-          below); the ground lens that re-introduced the place glances at its registry row. */}
+
+      {/* ── THE PLACE (chair ruling T1-2; rubric R5): the arrival scene, frozen at generation and printed verbatim; it
+            ENDS on the arrival scene (OWNER-WORDS-DOSSIER item 2). A scene opening on a one-letter word keeps a word-space
+            after the raised initial (SW-9). ── */}
       {r.arrivalScene&&(
-        <div data-testid="overview-place" style={{background:swatch['#FAF8F4'],border:'1px solid #d8c090',borderLeft:'4px solid #6b5340',padding:'10px 14px',...FLUSH}}>
-          <div style={{...literaryTitle(FS.lg),color:swatch.inkMag,marginBottom:5}}>The place</div>
-          {/* A scene opening on a one-letter word ("A merchant…") loses the space after the raised
-              initial, so it printed "Amerchant" (SW-3's diagnosis, ruled to SW-9 2026-11-09 02:18): the
-              --lone modifier gives that initial a word-space (organic.css). The words are not touched. */}
-          <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'oc-dropcap-prose oc-dropcap-prose--lone':'oc-dropcap-prose'} data-testid="overview-place-arrival" style={{...serif,fontSize:proseFontSize(FS.lg,mobile),color:swatch.inkMag2,lineHeight:1.6,margin:0,fontStyle:'italic'}}>{r.arrivalScene}</p>
-        </div>
+        <section className="lk-block" data-testid="overview-place">
+          <SectionHead id="overview-place">The settlement</SectionHead>
+          <div className="lk-prose">
+            <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival">{churchLineShown(r.arrivalScene, r)}</p>
+          </div>
+        </section>
       )}
 
-      {/* ── ACTIVE CRISIS: THE ONE-LINE POINTER (docs/DESIGN_CRISIS_TAB.md, ONE HOME) ────────
-          The crisis record's page is the Crisis tab; the Overview keeps one line that names the
-          crises and opens it. The DM-only tab is absent from a player or public view, so there
-          the record's own summary and hook stay here, as before. DS-STR-1's per-banner rung stays
-          CUT (T1-3, R2); the condition's direction and the pressure sentence close the block,
-          each once. */}
-      {stresses.length>0&&<div style={{...FLUSH_STACK,...FLUSH}}>
-        <div data-testid="overview-crisis-pointer" style={{background:swatch['#1B1408'],padding:'10px 14px',...FLUSH}}>
-          <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-            <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:swatch['#C04040']}}>Active crisis</span>
-            <span style={{...serif,fontSize:FS.lg,fontWeight:700,color:swatch['#C04040']}}>{stresses.map(v=>v.label||v.type).filter(Boolean).join(' and ')}</span>
-            {crisisDoor&&<Button variant="ghost" size="sm" onClick={()=>onNavigateTab('crisis')} style={{marginLeft:'auto',color:swatch['#C04040'],fontWeight:800}}>{CRISIS_POINTER}</Button>}
-          </div>
-        </div>
-        {/* "Hook:" prints only over a hook (STYLE-RULINGS-2 B10(a)): the public projection strips
-            the entry's crisisHook (a hook is DM content), and the label stood over an empty line. */}
-        {!crisisDoor&&stresses.map((v,i)=>{ const hook=crisisHookFor(r,v); return (
-          <div key={i} style={{border:`2px solid ${v.colour}`,padding:'10px 14px',...FLUSH}}>
-            <p style={{fontSize: proseFontSize(FS['12.5'],mobile),color:swatch.inkMag,lineHeight:1.5,margin:hook?'0 0 4px':0}}>{v.summary}</p>
-            {hook&&<p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch['#3A2A10'],fontStyle:'italic',margin:0}}><span style={{fontWeight:700,fontStyle:'normal',color:v.colour}}>Hook: </span>{hook}</p>}
-          </div>
-        );})}
-        {(conditionCardLine||pressureLine)&&<div style={{padding:'0 14px 8px',...FLUSH}}>
-          {conditionCardLine&&<p style={{fontSize: proseFontSize(FS['12.5'],mobile),color:swatch.inkMag2,lineHeight:1.55,margin:'6px 0 0',fontStyle:'italic'}}>{conditionCardLine}</p>}
-          {pressureLine&&<p data-testid="overview-crisis-pressure" style={{fontSize: proseFontSize(FS['12.5'],mobile),color:swatch.inkMag2,lineHeight:1.55,margin:'6px 0 0'}}>{pressureLine}</p>}
-        </div>}
-        {crisisSectionLines.length>0&&(
-          <div style={{borderTop:'1px solid #e0c890',paddingTop:8}}>
-            <ProseBlock lines={crisisSectionLines} settlementName={r.name} tier={r.tier}
-              style={{fontSize:FS.md,color:swatch.inkMag2,lineHeight:1.6,margin:0,fontStyle:'italic'}}/>
-          </div>
-        )}
-      </div>}
-
-      {/* ── SYSTEMS HEALTH DASHBOARD ─────────────────────────────────────── */}
-      {/* THE VINTAGE CAPTION LEFT THIS SECTION (X-38/X-42, the owner, 2026-11-02): the G5
-          framing (the five score bars and the Viability + Defense statuses are generation
-          verdicts; Food Security is the declared-live exception) is now the second sentence
-          of this header's ? pill (copy/sectionHelp.js :: SYSTEMS_HEALTH_VINTAGE), said once
-          per page as X-8 asks; the document's Overview chapter prints the same words. */}
-      <Section title="Systems Health" collapsible defaultOpen accent="#3d2b1a" help={SECTION_HELP.systemsHealth}>
-
-        {/* Status tags row */}
-        <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:14}}>
-          <StatusTag label="Prosperity" value={eco.prosperity} accent={PROSPERITY_COLORS[eco.prosperity]} note={prosperityInCrisis}/>
-          <StatusTag label="Safety" value={safetyShown.band} accent={safetySeverityOf(sp.safetyLabel).color} note={safetyShown.qualifier} noteTestId="overview-safety-beside-law"/>
-          <StatusTag label="Viability" value={via.viable===false?'Not Viable':via.viable===true?'Viable':EMPTY_VALUE} accent={via.viable===false?'#8b1a1a':via.viable===true?'#1a5a28':undefined}/>
-          <StatusTag label="Defense" value={dp.readiness?.label} accent={dp.readiness?.color}/>
-          {/* RELIANCE ON MAGIC — THE ONE READING (lane MAGIC, chair ruling 2, 2026-11-03). A
-              "Magic Dependency" badge used to print here on `defenseProfile.magicDependency`, a
-              flag the defence generator sets only during a siege, famine or plague, so a city of
-              mages read no reliance while its Magic tab read "integral". This tag prints the view
-              model's one reading, in the word the Magic tab and Foundations print, and the shared
-              magic gate removes it where magic does not work.
-              PAGE-1 MAGIC (F3c): where this word and the Magical Capability bar below sit on opposite
-              sides, the tag's note says what each counts (magicMeasuresApart.js; read only, both stay). */}
-          {magicRowsGated(r, [{ key: 'magicReliance' }]).map(({ key }) => (
-            <StatusTag key={key} testId="overview-magic-reliance" label="Reliance on magic" value={magicReliance.word} accent={swatch.magic} note={magicApart} noteTestId="overview-magic-apart"/>
-          ))}
-        </div>
-
-
-        {/* Score bars — 2-col grid */}
-        <div style={{display:'grid',gridTemplateColumns:mobile?'1fr':'1fr 1fr',gap:'0 24px'}}>
-          {/* Military Might and Internal Security are CUT (owner addendum X-13, 2026-10-30;
-              X-1, R2): Foundations carries the same reading (Defense readiness r=0.925,
-              Law & order r=0.927 against these scores over the v2 sample) and the Defense
-              tab's Threat Assessment prints both scores outright. Monster Defense has no
-              Foundations row; Economic Resilience (r=0.62 against Economic capacity),
-              Magical Capability (r=0.63 against Magical stability) and Food Security
-              (r=-0.03) read different facts, so they stay. The four status tags above are
-              the page's glance. */}
-          {/* ONE PREDICATE, ASKED ONCE (lane MAGIC, chair ruling 1): the bars are a LIST handed
-              to the shared magic gate, so the magic row steps aside where magic does not work,
-              as the generator's readiness average already does, and a row added here is asked
-              too. */}
-          {magicRowsGated(r, SYSTEMS_HEALTH_ROWS).map(({ key, label }) => <ScoreRow key={key} label={label} score={scores[key]}/>)}
-          {/* Owner order (2026-07-22): the Enforcement Ratio (a raw safetyRatio
-              float) is replaced by Food Security — a typed band from the food
-              generator (economicState.foodSecurity.label / .color), the same
-              banded-label grammar the sibling Safety / Defense StatusTags use. The
-              bar tracks the derived 0-100 resilienceScore; the VALUE shown is the
-              band label, never a bare number (FINITE-SEMANTICS). safetyRatio stays
-              a live derivation — it is only its display here that is retired. */}
-          {/* THE FOOD WORD HAS ONE HOME (SURFACES-2 item 1, the chair's ruling (r2) of 2026-11-14): the row prints
-              the food band the Tonight sheet, Daily Life and the PDF print (domain/display/foodWordShown.js), in
-              the band's colour, never the record's stored label ("Secure" beside the band's "Pressured" in 159 of
-              772 births). The bar keeps the resilience score's magnitude. */}
-          {foodWord&&<div style={{marginBottom:8}}>
-            <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',marginBottom:3}}>
-              <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag2,fontWeight:600}}>Food Security</span>
-              {/* RUNG 3 AGAIN, at the one status in this section that is NOT a StatusTag
-                  (browser pass 3). `foodGenerator` declares 'Import-Dependent' and is right
-                  to — the state-prose pools key on the declared spelling — so the case is
-                  made here, beside the three tags above that already make it. */}
-              <span style={{fontSize:chromeFontSize(FS.xs, mobile),fontWeight:700,color:foodWord.color||swatch.inkMag2}}>{statusCase(foodWord.label)}</span>
-            </div>
-            <div style={{height:6,background:swatch['#E8DCC8'],overflow:'hidden'}}>
-              <div style={{height:'100%',width:`${Math.min(100,Math.max(0,eco.foodSecurity.resilienceScore||0))}%`,background:foodWord.color||swatch.inkMag2}}/>
-            </div>
+      {/* ── ACTIVE CRISIS: THE ONE-LINE POINTER (docs/DESIGN_CRISIS_TAB.md, ONE HOME). The DM-only tab is absent from a
+            player or public view, so there the record's own summary and hook stay here. "Hook:" prints only over a hook
+            (STYLE-RULINGS-2 B10(a)). The condition's direction and the pressure sentence close the block, each once. ── */}
+      {stresses.length>0&&(
+        <section className="lk-block lk-overview-crisis">
+          <DeviceRule variant="rubric" />
+          <p className="lk-overview-crisis-line" data-testid="overview-crisis-pointer">
+            <ClerksWord>Active crisis</ClerksWord>
+            <span className="lk-overview-crisis-name">{stresses.map(v=>v.label||v.type).filter(Boolean).join(' and ')}</span>
+            {crisisDoor&&<Verb onAction={()=>onNavigateTab('crisis')}>{CRISIS_POINTER}</Verb>}
+          </p>
+          {!crisisDoor&&stresses.map((v,i)=>{ const hook=crisisHookFor(r,v); return (
+            <Entry key={i} name={null} todayStripe={v.colour} lines={hook?[{ label: 'Hook', value: hook }]:[]}>{v.summary}</Entry>
+          );})}
+          {(conditionCardLine||pressureLine)&&<div className="lk-prose lk-detail">
+            {conditionCardLine&&<p className="lk-i">{conditionCardLine}</p>}
+            {pressureLine&&<p data-testid="overview-crisis-pressure">{pressureLine}</p>}
           </div>}
-        </div>
-
-        {/* Owner order (2026-07-22): the standalone Food Deficit callout is
-            removed — Food Security (above) now carries that signal, so the deficit
-            line was a duplicate. */}
-
-        {/* ⛔ NO SENTENCE LIST UNDER THE BARS (owner order 2026-09-17). DS-GEN-3's ten
-            lenses used to stack here, one sentence per tag and bar. The owner ruled the
-            stack out; the chair ruled removal over picking one. The registry row
-            `overview.systemsHealth` now GLANCES, so the reader draws no sentence, and this
-            section renders its tags, bars and band words only. The sentences are to be
-            re-homed later, one by one, through the mount registry. Pinned in the DOM by
-            tests/ui/generalDeskTabFlow.test.js. */}
-      </Section>
-
-      {/* ── THE SITE LINES (OWNER-WORDS-DOSSIER item 2, 2026-11-09) ──────────────
-            The woven block that followed the arrival scene in THE PLACE, moved here whole: DS-GEN-13
-            market, commerce and warehouses, then DS-GEN-17 roster, cathedral and monastery, each
-            trimmed to its first clause by the reader (generalDeskRead.js :: siteClause). Its sentences
-            have no other home on the page. It carries NO heading of its own: the proposed heading
-            ("Trade and the houses", and "Trade and institutions" with it) was vetoed by the owner
-            (2026-11-09 03:5x, "No."; SW-9). It is not put inside Systems Health above, which keeps
-            no sentence list (owner order 2026-09-17). Dark on a public dossier (§885.3), as before. */}
-      {siteLines.length>0&&(
-        <div data-testid="overview-site-lines" style={{background:swatch['#FAF8F4'],border:'1px solid #d8c090',borderLeft:'4px solid #6b5340',padding:'10px 14px',...FLUSH}}>
-          <ProseBlock lines={siteLines} settlementName={r.name} tier={r.tier}
-            style={{fontSize:FS.md,color:swatch.inkMag2,lineHeight:1.6,margin:0,fontStyle:'italic'}}/>
-        </div>
+          {crisisSectionLines.length>0&&<OverviewProse lines={crisisSectionLines} settlementName={r.name} tier={r.tier}/>}
+        </section>
       )}
 
-      {/* ── CURRENT TENSIONS & CONFLICTS ─────────────────────────────────── */}
-      {(hist.currentTensions?.length>0||(r.conflicts||[]).length>0)&&<Section title="Tensions & Conflicts" collapsible defaultOpen accent="#b8860b" help={SECTION_HELP.tensions}>
-        {hist.currentTensions?.map((t,i)=>(
-          <div key={i} style={{display:'flex',gap:8,marginBottom:6,paddingBottom:6,borderBottom:i<(hist.currentTensions?.length||0)-1||(r.conflicts||[]).length>0?'1px solid #e8d080':'none'}}>
-            <span style={{fontSize:FS.sm,flexShrink:0,marginTop:1,color:swatch['#B8860B']}}>▸</span>
-            <div>
-              <p style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.45,margin:0}}>{typeof t==='object'?tensionDescriptionShown(r,t):t}</p>
-              {t.factions?.length>0&&<div style={{display:'flex',gap:4,marginTop:3,flexWrap:'wrap'}}>
-                {t.factions.map((f,j)=><span key={j} style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:600,color:swatch['#7A5010'],background:swatch['#F5E8C0'],padding:'0 5px'}}>{f}</span>)}
-              </div>}
-            </div>
-          </div>
-        ))}
-        {(r.conflicts||[]).map((c,i)=>{
-          const iHigh=c.intensity==='high';
-          return <div key={i} style={{display:'flex',gap:8,marginBottom:6}}>
-            <div>
-              <div style={{display:'flex',gap:6,alignItems:'baseline',flexWrap:'wrap'}}>
-                <span style={{fontSize:FS.sm,fontWeight:700,color:swatch.inkMag}}>{c.parties?.[0]} vs {c.parties?.[1]}</span>
-                <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:iHigh?'#8b1a1a':'#a0762a',background:iHigh?'#fdf0f0':'#faf0dc',border:`1px solid ${iHigh?'#e8c0c0':'#d8c080'}`,padding:'0 4px'}}>{iHigh?'High':'Moderate'}</span>
-              </div>
-              {c.issue&&<p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag3,margin:'2px 0 0',lineHeight:1.3}}>{c.issue}</p>}
-            </div>
-          </div>;
-        })}
-      </Section>}
+      {/* ── SYSTEMS HEALTH: the status words, the three score bands and Food Security, one register. The vintage framing
+            is the second sentence of the head's "?" (copy/sectionHelp.js :: SYSTEMS_HEALTH_VINTAGE). ⛔ NO SENTENCE LIST
+            UNDER THE BARS (owner order 2026-09-17): the row `overview.systemsHealth` glances. ── */}
+      <SectionFold head="Systems Health" pill={SECTION_HELP.systemsHealth} id="overview-health">
+        <SituationRegister rows={healthRows} />
+      </SectionFold>
 
-      {/* ── PRESSURE (no crisis; T1-7). The arrival scene moved up into THE PLACE (T1-2);
-          under a crisis the sentence closes the card (T1-3). DS-GEN-5's situation line is
-          CUT (T1-8, R2): it keyed on the same route-to-scene table as the arrival hook and
-          contradicted the origin line in 164 of 1000. Its row glances. ── */}
-      {stresses.length===0&&pressureLine&&<div style={{background:swatch.inkMag,padding:'12px 16px',border:'1px solid #3a2a10',...FLUSH}}>
-        <p style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch['#D4C4A0'],lineHeight:1.55,margin:0,fontStyle:'italic'}}>{pressureLine}</p>
-      </div>}
+      {/* ── THE SITE LINES (OWNER-WORDS-DOSSIER item 2): DS-GEN-13 and DS-GEN-17, each trimmed to its first clause by
+            the reader. NO heading of its own (the owner vetoed one, 2026-11-09); dark on a public dossier (§885.3). ── */}
+      {siteLines.length>0&&(
+        <section className="lk-block" data-testid="overview-site-lines">
+          <OverviewProse lines={siteLines} settlementName={r.name} tier={r.tier}/>
+        </section>
+      )}
 
-      {/* ── SETTLEMENT ORIGIN ─────────────────────────────────────────────── */}
-      {/* WHY IT IS HERE (T1-8): settlementReason is the one home, shown OPEN. DS-GEN-6's
-          route line and tier overlay are CUT (R2: the reason already names the route on
-          every sampled town, and the overlay restated the strip's tier and population). */}
-      {r.settlementReason&&<Section title="Settlement Origin" collapsible defaultOpen accent="#6b5340">
-        <div style={{borderLeft:'3px solid #c8b89a',paddingLeft:12}}>
-          {Array.isArray(r.settlementReason)
-            ?r.settlementReason.map((line,i)=><p key={i} style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.6,margin:'0 0 4px',fontStyle:'italic'}}>{line}</p>)
-            :<p style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.6,margin:0,fontStyle:'italic'}}>{Ti(r.settlementReason?.primary||r.settlementReason)}</p>
-          }
-        </div>
-      </Section>}
+      {/* ── CURRENT TENSIONS & CONFLICTS ── */}
+      {(hist.currentTensions?.length>0||(r.conflicts||[]).length>0)&&(
+        <SectionFold head="Tensions & Conflicts" pill={SECTION_HELP.tensions} id="overview-tensions">
+          {hist.currentTensions?.map((t,i)=>(
+            <Entry key={`t${i}`} name={<span className="lk-overview-plain">{typeof t==='object'?tensionDescriptionShown(r,t):t}</span>}>
+              {t.factions?.length>0?<CommaLine items={t.factions}/>:null}
+            </Entry>
+          ))}
+          {(r.conflicts||[]).map((c,i)=>(
+            <Entry key={`c${i}`} name={`${c.parties?.[0]} vs ${c.parties?.[1]}`} word={c.intensity==='high'?'High':'Moderate'}>
+              {c.issue?<p>{c.issue}</p>:null}
+            </Entry>
+          ))}
+        </SectionFold>
+      )}
 
-      {/* ── NOTABLE CONNECTION ────────────────────────────────────────────── */}
-      {r.prominentRelationship?.phrasing&&<div style={{background:swatch['#F7F0E4'],border:'1px solid #d8c090',borderLeft:'3px solid #6b5340',padding:'9px 13px',...FLUSH}}>
-        <div style={{...literaryTitle(FS.sm),color:swatch.inkMag,marginBottom:4}}>Notable connection</div>
-        {/* DS-REL-2's two lenses are CUT (T1-9, R4/R6): they restated the title. The row
-            `overview.notableConnection` glances; the phrasing below is the one home. */}
-        <p style={{fontSize: proseFontSize(FS['12.5'],mobile),...serif,color:swatch['#3A2A10'],lineHeight:1.6,margin:0,fontStyle:'italic'}}>{r.prominentRelationship.phrasing}</p>
-        {/* Actionable cross-tab jump — restored from the composite's static text
-            reference per THE BASE RECONCILIATION MAP SURFACE 1 (master's real
-            navigation control). Falls back to nothing when no navigator is wired. */}
-        {onNavigateTab&&<div style={{marginTop:5}}><Button variant="ghost" size="sm" onClick={()=>onNavigateTab('relationships')} style={{padding:'2px 6px'}}>Full relationship web →</Button></div>}
-      </div>}
+      {/* ── PRESSURE (no crisis; T1-7). DS-GEN-5's situation line is CUT (T1-8, R2). ── */}
+      {stresses.length===0&&pressureLine&&(
+        <section className="lk-block">
+          <p className="lk-overview-prose lk-i">{pressureLine}</p>
+        </section>
+      )}
 
-      {/* "Geography & Resources" is CUT (T1-10, R2): the strip's chip carries the terrain and
-          the Resources tab owns the strengths and the strategic value. */}
+      {/* ── SETTLEMENT ORIGIN: WHY IT IS HERE (T1-8): settlementReason is the one home, shown OPEN. ── */}
+      {r.settlementReason&&(
+        <SectionFold head="Settlement Origin" id="overview-origin">
+          <Quotation lines={Array.isArray(r.settlementReason) ? r.settlementReason : [Ti(r.settlementReason?.primary||r.settlementReason)]} />
+        </SectionFold>
+      )}
 
-      {/* ── WARNINGS & COHERENCE NOTES ────────────────────────────────────── */}
-      {/* "Structural Issues" and "Suggestions" are CUT from the DM page (READER-R1, the
-          chair's ruling 1): they printed the structural validator's rule text ("X is not
-          compatible with port access", "Consider: …") as facts about the place. Both are on
-          the Viability tab's staff panel (domain/display/validationOnPage.js ::
-          staffValidationRows), elevated viewers only. */}
-      {(r.coherenceNotes?.length||0)>0&&<div style={{...FLUSH}}>
-        {/* Coherence notes (G5): sole web render site of the generation-frozen
-            coherenceNotes record. The survey vintage is said once per page (X-8), by the
-            Systems Health label, so this header and its two siblings carry no suffix. */}
-        {r.coherenceNotes?.length>0&&<div style={{fontSize:chromeFontSize(FS.xs, mobile),fontWeight:700,color:swatch.inkMag3,marginBottom:4}}>Coherence Notes</div>}
-        {r.coherenceNotes?.filter(n=>n.severity==='contradiction').map((note,i)=>(
-          <div key={i} style={{background:swatch['#FDF4F0'],border:'1px solid #d4a090',borderLeft:'3px solid #8b3a1a',padding:'8px 13px',marginBottom:6,display:'flex',gap:8}}>
-            <span style={{fontSize: proseFontSize(FS['12.5'],mobile),color:swatch.inkMag2,lineHeight:1.5}}>{note.note||Ti(note)}</span>
-          </div>
-        ))}
-        {r.coherenceNotes?.filter(n=>n.severity!=='contradiction').map((note,i)=>(
-          <div key={i} style={{background:swatch['#F0F4FD'],border:'1px solid #a0b4d4',borderLeft:'3px solid #1a3a8b',padding:'8px 13px',marginBottom:6,display:'flex',gap:8}}>
-            <span style={{color:swatch['#1A3A8B'],flexShrink:0}}>ℹ</span>
-            <span style={{fontSize: proseFontSize(FS['12.5'],mobile),color:swatch.inkMag2,lineHeight:1.5}}>{note.note||Ti(note)}</span>
-          </div>
-        ))}
-        {/* DS-GEN-7's lines are CUT (T1-10, R2): the rows above are the record's own words,
-            and the row `overview.warnings` glances. */}
-      </div>}
+      {/* ── NOTABLE CONNECTION: the phrasing is the one home (T1-9); the cross-tab jump (THE BASE RECONCILIATION MAP
+            SURFACE 1) falls back to nothing when no navigator is wired. ── */}
+      {r.prominentRelationship?.phrasing&&(
+        <section className="lk-block">
+          <SectionHead id="overview-connection">Notable connection</SectionHead>
+          <p className="lk-overview-prose lk-i">{r.prominentRelationship.phrasing}</p>
+          {onNavigateTab&&<p className="lk-overview-verbs"><Verb onAction={()=>onNavigateTab('relationships')}>Full relationship web →</Verb></p>}
+        </section>
+      )}
 
-      {/* THE SPATIAL LAYOUT SECTION IS CUT (the owner, 2026-11-01, X-37; see Row 2 above):
-          "Spatial Layout (N quarters)" and its quarter cards leave the summary page. The plat
-          program owns the settlement's space; a text-only quarters list was its shadow. */}
+      {/* "Geography & Resources", "Structural Issues", "Suggestions", the Spatial Layout and the Institutions collapsible
+          are CUT (T1-10, READER-R1, X-37, T1-15). */}
 
-      {/* The Institutions collapsible is CUT (owner addendum T1-15, 2026-10-30; R2): the
-          Systems group's Institutions tab lists every house with its services, its
-          provenance badge and the legend. */}
+      {/* ── COHERENCE NOTES (G5): sole web render site of the generation-frozen coherenceNotes record; the contradictions
+            first. DS-GEN-7's lines are CUT (T1-10, R2). ── */}
+      {(r.coherenceNotes?.length||0)>0&&(
+        <section className="lk-block">
+          <SectionHead id="overview-coherence">Coherence Notes</SectionHead>
+          {r.coherenceNotes?.filter(n=>n.severity==='contradiction').map((note,i)=>(
+            <Entry key={`x${i}`} name={null} todayStripe={swatch['#8B3A1A']}>{note.note||Ti(note)}</Entry>
+          ))}
+          {r.coherenceNotes?.filter(n=>n.severity!=='contradiction').map((note,i)=>(
+            <Entry key={`n${i}`} name={null} todayStripe={swatch['#1A3A8B']}>{note.note||Ti(note)}</Entry>
+          ))}
+        </section>
+      )}
 
-      {/* ── W-LIFECYCLE: remnant / ancient-ruin banners + the steadings orbit
-            (renders NOTHING for a world without lifecycle state). It reads the active
-            campaign's ledger, so it sits with the campaign-only blocks at the foot of the
-            page (the block law, X-16 rung 6). ─────────── */}
-      {/* DS-GEN-8 draws inside this section, which owns the steadings ledger read.
-          The paid-surface flag is threaded to it rather than assumed there. */}
+      {/* ── W-LIFECYCLE: remnant / ancient-ruin banners + the steadings orbit (renders NOTHING for a world without
+            lifecycle state); campaign-only, at the foot of the page (X-16 rung 6). ── */}
       <SteadingsSection settlement={r} publicDossier={publicDossier} playerView={playerView} />
 
-      {/* ── THE WORLD STRESSOR (DS-STR-2) ────────────────────────────────
-          Where a regional stressor sits in its lifecycle, and what put it there.
-          Two pools of ONE block at ONE position. Dark until the world is played:
-          worldState.stressors is written by the pulse, never by generation; campaign-only,
-          so it closes the page with the played-world condition below (X-16 rung 6). */}
+      {/* ── THE WORLD STRESSOR (DS-STR-2): dark until the world is played; campaign-only. ── */}
       {stressorLines.length>0&&(
-        <div style={{background:swatch['#FAF8F4'],border:'1px solid #d8c090',borderLeft:'4px solid #8b1a1a',padding:'10px 14px',...FLUSH}}>
-          <div style={{...LITERARY_TITLE,color:swatch.inkMag,marginBottom:5}}>The pressure from outside</div>
-          <ProseBlock lines={stressorLines} settlementName={r.name} tier={r.tier}
-            style={{fontSize:FS.md,color:swatch.inkMag2,lineHeight:1.6,margin:0,fontStyle:'italic'}}/>
-        </div>
+        <section className="lk-block">
+          <SectionHead id="overview-outside">The pressure from outside</SectionHead>
+          <OverviewProse lines={stressorLines} settlementName={r.name} tier={r.tier}/>
+        </section>
       )}
 
-      {/* ── ACTIVE CONDITIONS (DS-CND-1) ──────────────────────────────────
-          Five lenses over the settlement's first active condition: how bad, which
-          way it is moving, what kind it is, whether an event put it there, and
-          whether it is running out. Five pools of ONE block at ONE position. */}
+      {/* ── ACTIVE CONDITIONS (DS-CND-1): five lenses over the first active condition, one block at one position. ── */}
       {stresses.length===0&&conditionLines.length>0&&(
-        <div style={{background:swatch['#FAF8F4'],border:'1px solid #d8c090',borderLeft:'4px solid #7a4a1a',padding:'10px 14px',...FLUSH}}>
-          <div style={{...LITERARY_TITLE,color:swatch.inkMag,marginBottom:5}}>What the town is living through</div>
-          <ProseBlock lines={conditionLines} settlementName={r.name} tier={r.tier}
-            style={{fontSize:FS.md,color:swatch.inkMag2,lineHeight:1.6,margin:0,fontStyle:'italic'}}/>
-        </div>
+        <section className="lk-block">
+          <SectionHead id="overview-conditions">What the settlement is living through</SectionHead>
+          <OverviewProse lines={conditionLines} settlementName={r.name} tier={r.tier}/>
+        </section>
       )}
-
-    </div>
+    </Surface>
   );
 }
 
 export default React.memo(OverviewTab);
 import { scoresAsShown } from '../../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tensionDescriptionShown } from '../../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
+import { TIER_LABELS } from '../design'; // N-134 point 2 (f): the size's one word ("Thorpe"), as the Summary prints it; at the end of the file, so no cited line moves

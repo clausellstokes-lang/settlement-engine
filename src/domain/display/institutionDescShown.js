@@ -23,7 +23,7 @@
  *
  * @enforced-by tests/domain/display/institutionDescShown.test.js
  */
-import { DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js';
+import { DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { factsOf } from '../facts/factsOf.js';
 import { lineOnFinal } from '../facts/lineOnFinal.js';
 import { lineText, resolveSibling } from '../facts/drawDeclared.js';
@@ -77,12 +77,12 @@ export function institutionDescShown(inst, settlement, options = {}) {
   if (!own || !audience || !settlement || typeof settlement !== 'object') return own; // S-A-4: no audience, as stored
   const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
   const set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(own);
-  if (!set) return cultureWordsOf(own, settlement, audience);
+  if (!set) return churchLineShown(cultureWordsOf(own, settlement, audience), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1
   // S-E-2 (the chair's ruling of 19:55 UTC): a READER's description is re-answered on the FLOOR (`traditionFloorOf`: the
   // record less every hideable house, each less its function eye), which no veil state moves; the owner's on the record
   const shown = lineOnFinal(own, { siblings: { [own]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) },
     () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)));
-  return cultureWordsOf(typeof shown === 'string' ? shown.trim() : own, settlement, audience);
+  return churchLineShown(cultureWordsOf(typeof shown === 'string' ? shown.trim() : own, settlement, audience), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1
 }
 
 /** @typedef {{ houses: Set<object>, byIdentity: Map<string, string>, byName: Map<string, string> }} EditedDescs */

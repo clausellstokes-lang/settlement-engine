@@ -38,3 +38,15 @@ export function exportsOpenFor({ staff = false, gallery = false, env = undefined
 export function selectExportStaff(state) {
   return typeof state?.isElevated === 'function' && state.isElevated() === true;
 }
+
+/**
+ * The store selector for the draft's own export gate: the export tiers (authSlice.canExport) and the staff roles
+ * (isElevated) export a draft in place. ONE PLACE for the question, read by the draft's export control
+ * (generate/ExportDraftButton.jsx) and by the coach that names its step (PostGenCoach.jsx, N-136 point 2 (a)).
+ * @param {{ isElevated?: unknown, canExport?: unknown }} state
+ * @returns {boolean}
+ */
+export function selectCanExportFreely(state) {
+  return (typeof state?.isElevated === 'function' && !!state.isElevated())
+    || (typeof state?.canExport === 'function' && !!state.canExport());
+}

@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { TIER_LABELS } from '../new/design.js';
 import {
   CULTURE_LABELS,
+  galleryFilterWithheld,
   CULTURE_OPTIONS,
   human,
   MAGIC_OPTIONS,
@@ -31,6 +32,12 @@ const SURFACE = [
   ['curatedOnly', 'Curated only'],
   ['featuredOnly', 'Featured only'],
 ];
+/**
+ * The Surface rows drawn now: a row whose only road is a closed door is not drawn, and a filter that is not drawn is
+ * not applied (the join's DOORS 28, U3: "Has patron deity" while the Realm and custom content are closed;
+ * galleryUtils' `galleryFilterWithheld` is the one question). Read at each render, so a door opened is drawn again.
+ */
+const surfaceRows = () => SURFACE.filter(([key]) => !galleryFilterWithheld(key));
 const YOURS = [
   ['mine', 'My settlements only'],
   ['unlistedMine', 'My unlisted only'],
@@ -98,7 +105,7 @@ function FilterGroups({ filters, onToggleArray, onToggleBool, isSignedIn }) {
         <ArrayGroup title="Magic" field="magicLevel" options={MAGIC_OPTIONS} {...arrays} />
         <ArrayGroup title="Culture" field="culture" options={CULTURE_OPTIONS} labels={CULTURE_LABELS} {...arrays} />
         <ArrayGroup title="Prosperity" field="prosperity" options={PROSPERITY_OPTIONS} {...arrays} />
-        <BoolGroup title="Surface" rows={SURFACE} filters={filters} onToggleBool={onToggleBool} />
+        <BoolGroup title="Surface" rows={surfaceRows()} filters={filters} onToggleBool={onToggleBool} />
       </>)}
     </div>
   );
@@ -122,7 +129,7 @@ export function appliedValues(filters = {}) {
   arr('magicLevel', MAGIC_OPTIONS);
   arr('culture', CULTURE_OPTIONS, CULTURE_LABELS);
   arr('prosperity', PROSPERITY_OPTIONS);
-  bools(SURFACE);
+  bools(surfaceRows());
   return out;
 }
 

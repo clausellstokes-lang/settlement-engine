@@ -28,7 +28,7 @@ import { BarMeter } from '../primitives/BarMeter.jsx';
 import { Callout } from '../primitives/Callout.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
 import {
-  cap, smart, label, noteText, hookText, finite, safePct, humanize, safe,
+  cap, foodFigure, label, noteText, hookText, finite, safePct, humanize, safe,
   prominentPair, prominentType,
 } from '../lib/format.js';
 import { statusCase } from '../../domain/display/labelCase.js';
@@ -192,7 +192,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
           )}
           {o.foodBalance && (o.foodBalance.production != null || o.foodBalance.deficit != null) && (
             <View style={{ marginBottom: 6 }}>
-              <FoodBalanceBar fb={settlement ? foodBlockShown(settlement, o.foodBalance) : o.foodBalance} />{/* TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's food row (foodCarrier.js), as the Economics chapter's block */}
+              <FoodBalanceBar fb={settlement ? foodBlockShown(settlement, o.foodBalance) : o.foodBalance} settlement={settlement} />{/* TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's food row (foodCarrier.js), as the Economics chapter's block */}
             </View>
           )}
           {o.viabilityVerdict && (
@@ -512,7 +512,7 @@ function verdictTone(v) {
   return 'muted';
 }
 
-function FoodBalanceBar({ fb }) {
+function FoodBalanceBar({ fb, settlement = null }) {
   const prod = finite(fb?.production, 0);
   const need = finite(fb?.need, 0);
   const rawKnown = prod > 0 || need > 0;
@@ -529,14 +529,14 @@ function FoodBalanceBar({ fb }) {
           <View style={{ flex: 1, height: 4, backgroundColor: swatch['#F0E8D8'], borderRadius: 1 }}>
             <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.good }} />
           </View>
-          <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{smart(prod)}</Text>
+          <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{foodFigure(prod)}</Text>
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Text style={{ ...type.caption, fontSize: pt['7.5'], width: 40 }}>Needed</Text>
           <View style={{ flex: 1, height: 4, backgroundColor: swatch['#F0E8D8'], borderRadius: 1 }}>
             <View style={{ width: `${needPct}%`, height: '100%', backgroundColor: palette.bad }} />
           </View>
-          <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{smart(need)}</Text>
+          <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{foodFigure(need)}</Text>
         </View>
       </View>
       ) : (
@@ -544,19 +544,19 @@ function FoodBalanceBar({ fb }) {
       )}
       {fb?.deficit > 0 && (
         <Text style={{ ...type.caption, color: palette.bad, fontSize: pt['8'], marginTop: 1 }}>
-          Deficit: {smart(fb.deficit)}
+          Deficit: {foodFigure(fb.deficit)}
           {fb.coveragePct != null ? ` · imports cover ${fb.coveragePct}% of gap` : ''}
           {/* ODQ §934.20 — the magical channel, on the same line as the trade one, so
               the chapter's deficit and its coverage add up. Appended as its own node:
               the coverage clause above is frozen byte-for-byte by the prose-numerics
               baseline, and this clause carries no numeral of its own — the offset
               prints through `smart`, the lb/day idiom the Deficit figure already uses. */}
-          {fb.magicOffset != null ? ` · ${fb.magicChannel} provision covers ${smart(fb.magicOffset)}` : ''}
+          {fb.magicOffset != null ? ` · ${churchLineShown(fb.magicChannel, settlement)} provision covers ${foodFigure(fb.magicOffset)}` : ''}
         </Text>
       )}
       {fb?.surplus > 0 && (
         <Text style={{ ...type.caption, color: palette.good, fontSize: pt['8'], marginTop: 1 }}>
-          Surplus: {smart(fb.surplus)}
+          Surplus: {foodFigure(fb.surplus)}
         </Text>
       )}
     </View>
@@ -586,4 +586,4 @@ export function enforcementWords(ratio, guarded = true, criminals = true) {
   return 'The criminals outmatch those who keep order.';
 }
 import { criminalsStandHere } from '../../domain/display/shadowEconomyShown.js'; // TAIL-EXPORTS-PDF batch 1
-import { foodBlockShown } from '../../domain/display/foodCarrier.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1): one home for the food row
+import { foodBlockShown } from '../../domain/display/foodCarrier.js'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the druid's channel word by culture; // TAIL-EXPORTS-PDF batch 1 (ruling E1): one home for the food row

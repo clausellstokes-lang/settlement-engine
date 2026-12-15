@@ -22,8 +22,9 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 
 afterEach(() => cleanup());
 
-/** The closed card's background (`HistoryTab.jsx :: HistoryEventCard`); an open thread's card takes its kind's colour. */
-const CLOSED = ['#faf8f4', 'rgb(250, 248, 244)'];
+/** An open thread's card wears the mark (`HistoryTab.jsx :: HistoryEventCard`, LOOK WORLD A 1: the entry's own mark of an
+ * open thread, its rubric rule; it was the card's ground in its kind's colour, the closed card's ground '#faf8f4'). */
+const OPEN = '[data-open-thread="true"]';
 const born = (plan, seed) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
   const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
@@ -31,8 +32,8 @@ const born = (plan, seed) => {
 };
 const marks = (record, props = {}) => {
   const { container, unmount } = render(<HistoryTab settlement={record} narrativeNote={null} {...props} />);
-  const cards = [...container.querySelectorAll('[role="button"]')].filter((el) => el.style.overflow === 'hidden' && el.style.cursor === 'pointer');
-  const n = cards.filter((el) => !CLOSED.includes(el.style.background.trim())).length;
+  const cards = [...container.querySelectorAll('section.lk-history-annal')];
+  const n = cards.filter((el) => el.matches(OPEN)).length;
   unmount();
   return n;
 };

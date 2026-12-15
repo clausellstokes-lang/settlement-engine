@@ -48,17 +48,15 @@ import { REFUSAL_REASONS } from '../lib/refusalReasons.js';
 import Page from './primitives/Page.jsx';
 import PageHeader from './primitives/PageHeader.jsx';
 import UnassignedLedger from './settlements/UnassignedLedger.jsx';
-import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize } from '../design/proseScale.js';
 
 // ── Main Panel ──────────────────────────────────────────────────────────────
 
 export default function SettlementsPanel({ onNavigate, routeId }) {
-  const mobile = useIsMobile();
   const updateConfig = useStore(s => s.updateConfig);
   const setInstitutionToggles = useStore(s => s.setInstitutionToggles);
   const setCategoryToggles = useStore(s => s.setCategoryToggles);
   const setGoodsToggles = useStore(s => s.setGoodsToggles);
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   const setServiceToggles = useStore(s => s.setServiceToggles);
   const setSettlement = useStore(s => s.setSettlement);
   const setLoadedFromSave = useStore(s => s.setLoadedFromSave);
@@ -258,7 +256,12 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const [reactivatingId, setReactivatingId] = useState(null);
   const [reactivationError, setReactivationError] = useState(null);
   const [persistenceError, setPersistenceError] = useState(null);
-  const resetOwnerView = useCallback(() => {
+  // Unit B3-2 (ENGINE-CURE 10): the save the eviction's give-back kept at this owner boundary
+  // (useOwnerScopedSaves passes it only for the same account, that save, that town), to reopen once
+  // the list holds it, exactly as the page held it before the eviction. Any other boundary: null.
+  const reopenGivenBackRef = useRef(null);
+  const resetOwnerView = useCallback((boundary) => {
+    reopenGivenBackRef.current = boundary?.keptSaveId ?? null;
     setDetail(null);
     setDeleteId(null);
     setPersistenceError(null);
@@ -411,6 +414,23 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pendingFocusId, savesLoading, shelfSaves]);
+
+  // Unit B3-2 (ENGINE-CURE 10): reopen the given-back save once the list holds it, ONLY while the
+  // page still holds that save's id, through the Library's own open: the detail re-reads the STORED
+  // row (another device of the same account may have changed it while this page was evicted, and
+  // nothing it wrote may be overwritten without a word); the edits staged on the page stay the
+  // save's and meet the review check at their commit. Spent once, whatever it finds.
+  useEffect(() => {
+    const keptId = reopenGivenBackRef.current;
+    // Wait for THIS boundary's own list (the render's flag can still be the previous owner's).
+    if (keptId == null || savesLoading || useStore.getState().savedSettlementsLoaded !== true) return;
+    reopenGivenBackRef.current = null;
+    const match = shelfSaves.find(s => String(s.id) === String(keptId));
+    if (!match || !isSaveActive(match) || detail) return;
+    if (String(useStore.getState().activeSaveId ?? '') !== String(keptId)) return;
+    setDetail({ ...match, saveData: match });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [savesLoading, shelfSaves]);
 
   // ── URL ↔ detail sync (path routing, /settlements/:id) ───────────────────
   // Two one-directional effects keep the address bar and the open detail
@@ -761,7 +781,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           own creation task. */}
       <PageHeader
         title="Library"
-        subtitle="Your saved settlements and campaigns."
         actions={<Button variant="primary" size="md" icon={<Plus size={16}/>} onClick={() => onNavigate?.('generate')}>New settlement</Button>}
       />
 
@@ -771,7 +790,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           Tight to the header above (one funnel cluster); the loose content
           break lives on the toolbar/list region below, not here. */}
       <SaveQuotaMeter tier={authTier} used={activeSlotsUsed} max={maxSaves}
-        onUpgrade={() => onNavigate?.('pricing')} onSignIn={() => onNavigate?.('signin')} />
+        onUpgrade={() => onNavigate?.('pricing')} onSignIn={() => setAuthModalOpen(true)} />
 
       {/* Library toolbar (search + sort + Filters▾ + Select). The loose break
           (SP.xl) lives here: the toolbar opens the GM's own content region, so
@@ -816,7 +835,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           ) : (
             <div style={{ display:'flex', flexDirection:'column', gap:2 }}>
               <Button variant="secondary" size="sm" onClick={() => setShowNewCampaign(true)} icon={<FolderPlus size={14}/>} style={{ alignSelf:'flex-start' }}>New campaign</Button>
-              <span style={{ fontSize:chromeFontSize(FS.xs, mobile), color:BODY, fontFamily:sans }}>Group settlements into one world.</span>
             </div>
           )}
         </div>
@@ -850,7 +868,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // cards so the surface itself carries the elevation difference.
         <div style={{ padding:'28px 16px', textAlign:'center', background:PARCH, display:'flex', flexDirection:'column', alignItems:'center', gap:SP.sm }}>
           <h2 style={{ margin:0, fontFamily:serif_, fontSize:FS.lg, fontWeight:600, color:INK }}>No settlements match your search or filters</h2>
-          <div style={{ maxWidth:PROSE_MAX, fontFamily:sans, fontSize:FS.sm, color:BODY }}>Try a broader term, or clear the active filters to see all {shelfSaves.length} saved settlement{shelfSaves.length === 1 ? '' : 's'}.</div>
+          <div style={{ maxWidth:PROSE_MAX, fontFamily:sans, fontSize:FS.sm, color:BODY }}>Clear filters to see all {shelfSaves.length} saved settlement{shelfSaves.length === 1 ? '' : 's'}.</div>
           <Button variant="secondary" size="sm" onClick={() => { setLibraryQuery(''); setLibraryFilters({}); }}>Clear filters</Button>
         </div>
       ) : (

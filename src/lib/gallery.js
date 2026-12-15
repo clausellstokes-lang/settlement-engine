@@ -864,8 +864,8 @@ function sanitizeChronicle(entries) {
  * 6h (LL-14 as amended): a road whose server answers NO veil mark (a shared campaign map's
  * members from get_gallery_map). Unmarked there is not a share exported before the veil, so the
  * page projects the DEFAULT veil at rest (the marked-empty veil, what a gallery share prints when
- * its DM has touched no eye) through this same door. A gallery row with no mark never comes here
- * and projects exactly as before. (THE CLOSE, 2026-12-02: on the working line the party link
+ * its DM has touched no eye) through this same door. A gallery row with no mark never comes here:
+ * the gallery read gives it the same default veil (UNMARKED, SERVER-VEIL 18, E-69 point 2 (d)). (THE CLOSE, 2026-12-02: on the working line the party link
  * does NOT come here: its server read, migration 208, returns the share's veil, and
  * sanitizeDossier's `partyLink` road (VEIL-FIX R1, R4) applies it, failing closed to this same
  * default veil when the share is unmarked.)
@@ -894,9 +894,9 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   // R4 (VEIL-FIX, 2026-11-10): THE VEIL FAILS CLOSED ON THE PARTY LINK. Only the gallery export
   // writes the veil marker, so a town shared by link alone carried none; with no marker the link
   // takes the DEFAULT veil, built by the export's own writer (writeShareVeil with no deltas, which
-  // marks the share so the one default set applies). The gallery read keeps an unmarked listed
-  // page as it was (the owner rules on the pre-veil pages: the lane's STOP).
-  const veilOverrides = partyLink && !readShareVeil(row.gallery_member_overrides).marked
+  // marks the share so the one default set applies). UNMARKED (SERVER-VEIL 18; the chair's E-69 point 2 (d)): A SHARE THAT
+  // CARRIES NO VEIL MARK IS SHOWN, ON EVERY ROAD, AS A SHARE MARKED WITH THE DEFAULT SET, the gallery read's included.
+  const veilOverrides = !readShareVeil(row.gallery_member_overrides).marked
     ? writeShareVeil(row.gallery_member_overrides, [])
     : row.gallery_member_overrides;
   const share = readShareMode(overrides);
@@ -906,7 +906,8 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   // removes: a share marked with a veil (its deltas ride the reserved key inside
   // gallery_member_overrides) is projected through the one default set plus those
   // deltas, so a hidden fact is ABSENT from what renders, the Table View included. A
-  // share exported before the veil is unmarked and projects exactly as before.
+  // share exported before the veil is unmarked and is projected as a share marked with the
+  // default set, on every road (UNMARKED, above).
   // ⚠ CLIENT MIRROR: the server twin (_gallery_apply_veil in get_gallery_dossier) is a
   // migration and the owner's hand; until it lands the stored payload still carries the
   // veiled facts, and this projection is what keeps them off the page.
@@ -1020,7 +1021,7 @@ function normalizeGalleryFilters(filters = {}) {
   if (filters.hasComments) out.hasComments = true;
   if (filters.curatedOnly) out.curatedOnly = true;
   // Patron-deity presence facet (gallery_facet_deity, migration 063).
-  if (filters.hasDeity) out.hasDeity = true;
+  if (filters.hasDeity && !galleryFilterWithheld('hasDeity')) out.hasDeity = true;
   // At-war facet (gallery_facet_at_war, migration 063). The server honored it
   // all along; forwarded since GALLERY-2 phase 2 (the /gallery/at-war hub).
   if (filters.atWar) out.atWar = true;
@@ -1405,3 +1406,7 @@ export async function updateMapGalleryMetadata(campaignId, metadata = {}) {
   if (error) throw new Error(error.message || 'Map gallery metadata update failed');
   return patch;
 }
+
+// DOORS 28 (U3, the chair's ruling E-51 point 5 (d)): a withheld filter is not sent with the listing's query; the one
+// question is the sidebar's (components/gallery/galleryUtils.js). At the END, so no cited line moves.
+import { galleryFilterWithheld } from '../components/gallery/galleryUtils.js';

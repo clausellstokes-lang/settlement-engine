@@ -1,0 +1,29 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicPowerRegister.css: THE PROVING POWER TAB'S OWN CLASSES (LOOK HOUSES 6,
+   2026-12-12): src/components/organic/proving/PowerRegister.jsx, beside the devices'
+   sheet (organicDevices.css). New selectors only, every one under the prefix .lk-power-;
+   the five sizes of writing only (--lk-t1..t5); the kit's inks only: no colour stands for a
+   power, a kind of tie or a state (E-66 point 4). Not eager: the register imports it.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.lk-power-page .lk-power-caption { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-secondary); margin: 0.2rem 0 0.5rem; }
+.lk-power-page .lk-power-desk { font-size: var(--lk-t4); line-height: 1.6; font-style: italic; color: var(--_ink-body); margin: 0.3rem 0 0.6rem; }
+.lk-power-page .lk-power-account { font-size: var(--lk-t3); line-height: 1.65; color: var(--_ink-body); margin: 0.5rem 0 0.8rem; }
+.lk-power-page .lk-i { font-style: italic; }
+/* An entry's particulars, each a run apart from the last by space alone (no mark is printed between them). */
+.lk-power-page .lk-power-part + .lk-power-part { margin-left: 0.6em; }
+.lk-power-page .lk-power-share { font-variant-numeric: tabular-nums; }
+.lk-power-page .lk-power-members { font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.15rem 0 0; }
+/* The houses behind a power: the basis said once, the names a roll beneath it. */
+.lk-power-page .lk-power-label { font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); margin: 0.2rem 0 0.3rem; }
+.lk-power-page .lk-power-why { font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.3rem 0 0.15rem; }
+/* An entry inside a fold's summary is the fold's line: the summary carries the entry's own spacing. */
+.lk-power-page .lk-fold__summary > .lk-entry { display: inline-block; vertical-align: top; width: calc(100% - 1.5em); }
+/* Each power stands in its own landing element (the link's focus): the hairline is given back between two of them. */
+.lk-power-page .lk-power-at + .lk-power-at { border-top: 1px solid var(--_hairline); }
+.lk-power-page .lk-power-at > .lk-fold { border-top: 0; }
+/* The owner's panel: its rows in the reading size, a handler's and an agent's indented beneath their guild. */
+.lk-power-page .lk-power-dm-row { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); margin: 0.15rem 0; }
+.lk-power-page .lk-power-dm-line { font-size: var(--lk-t4); line-height: 1.55; font-style: italic; color: var(--_ink-body); margin: 0.15rem 0 0.4rem 1rem; }
+.lk-power-page .lk-power-dm-in { margin-left: 1rem; }
+.lk-power-page .lk-power-churn { margin: 0 0 0.3rem; }

@@ -6,7 +6,7 @@
  *
  * The veil's floor keeps a card's `category`; the PRINT asks `display/cardCategoryShown.js :: cardCategoryShownOf`, so a
  * card that carries no role on the page prints no category: no archetype line under the name, no category colour on the
- * card or on the Summary's Key Figures stripe. A card whose role the page shows keeps its category, so the owner's page
+ * card or on the Summary's Key NPCs stripe. A card whose role the page shows keeps its category, so the owner's page
  * (every born card carries a role) reads as before.
  *
  * The page is built as the party link builds it (`lib/gallery.js`): `projectShareVeil(toPublicSafe(the saved record),

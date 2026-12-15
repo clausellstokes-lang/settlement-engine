@@ -27,9 +27,7 @@ import { useStore } from '../../src/store/index.js';
 import { t } from '../../src/copy/index.js';
 import { applyDocumentHead } from '../../src/lib/seo.js';
 import { titleForView } from '../../src/lib/routes.js';
-import SignInPage from '../../src/components/auth/SignInPage.jsx';
-import RegisterPage from '../../src/components/auth/RegisterPage.jsx';
-import ResetPasswordPage from '../../src/components/auth/ResetPasswordPage.jsx';
+import AuthModal from '../../src/components/AuthModal.jsx';
 import SetNewPasswordPage from '../../src/components/auth/SetNewPasswordPage.jsx';
 import VerifyEmailPage from '../../src/components/auth/VerifyEmailPage.jsx';
 import ConfirmEmailPage from '../../src/components/auth/ConfirmEmailPage.jsx';
@@ -45,19 +43,31 @@ function asApp(view, Page) {
   return screen.getByRole('heading', { level: 1 }).textContent;
 }
 
+// Since SITE-PAGE SIGNIN 12's step 3 /signin, /register and /reset-password open the sign-in pop-up over the landing,
+// and since SIGNIN 14's P6 their pages are gone: the address is mounted as App mounts it (its head, then the pop-up
+// given the address), and the heading read is the pop-up's own band, the one a visitor reads at that address.
+function asAppPopUp(view) {
+  function AsApp() {
+    useEffect(() => { applyDocumentHead(view, {}); }, []);
+    return <AuthModal onClose={() => {}} address={view} />;
+  }
+  render(<AsApp />);
+  return screen.getByRole('dialog').querySelector('#auth-modal-title').textContent;
+}
+
 const SIGNED_OUT = { loading: false, tier: 'anon', user: null };
 
 describe('each route of the sign-in family is titled by its own heading (P30)', () => {
   test('register, reset, set a new password and verify are each titled by their heading', () => {
     const pages = [
-      ['register', RegisterPage],
-      ['reset-password', ResetPasswordPage],
+      ['register', null],
+      ['reset-password', null],
       ['set-new-password', SetNewPasswordPage],
       ['verify-email', VerifyEmailPage],
     ];
     for (const [view, Page] of pages) {
       useStore.setState((s) => ({ auth: { ...s.auth, ...SIGNED_OUT } }));
-      const heading = asApp(view, Page);
+      const heading = Page ? asApp(view, Page) : asAppPopUp(view);
       expect(document.title, view).toBe(`${heading} · SettlementForge`);
       cleanup();
     }
@@ -67,7 +77,7 @@ describe('each route of the sign-in family is titled by its own heading (P30)', 
   // names the function instead (the chair's amend, 2026-12-06).
   test('sign in, whose heading is a greeting, is titled by its function', () => {
     useStore.setState((s) => ({ auth: { ...s.auth, ...SIGNED_OUT } }));
-    expect(asApp('signin', SignInPage)).toBe('Welcome back');
+    expect(asAppPopUp('signin')).toBe('Welcome back');
     expect(document.title).toBe('Sign in · SettlementForge');
   });
 

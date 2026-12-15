@@ -60,11 +60,26 @@ describe('deriveTradeLinks', () => {
   });
 
   it('bridges by the label’s own category when no satisfiesOf is given', () => {
+    // RE-AIMED (ENGINE STEP 6 unit 2 (a1), the chair's signing of 04:14 UTC on 2026-12-13): the old pair ("Replacement arms
+    // and basic equipment") is the good arms on both sides, keyed, so it joins by id (pinned in
+    // tests/joins/listEntryGoodsKeyed.test.js); "Leather armour" is a good of its own and still joins by the bridge alone
     const links = deriveTradeLinks(['Quality weapons and armour'], [], {
       name: 'Stonehaven', relationshipType: 'neutral',
-      primaryExports: [], primaryImports: ['Replacement arms and basic equipment'],
+      primaryExports: [], primaryImports: ['Leather armour'],
     });
     expect(links.some((l) => l.direction === 'export' && l.viaCategory)).toBe(true);
+  });
+
+  it('THE BRIDGE READS THE LABEL, never the good\'s printed name, where the two read apart (N-76, 2026-12-13)', () => {
+    // ENGINE STEP 15, (a5): the chair's ruling of 19:45 UTC on 2026-12-13 (N-76 point 4): the category bridge stays on the
+    // label; the category is the demand a list's line words, not the good's. Two entries whose label and good's printed
+    // name read apart (`data/u12-a5-category.md` on the engine's lane): "Weapon enchantment" reads military by its label,
+    // its good Magic none; "Timber (local managed woodland cleared)" reads none by its label, its good Timber maritime.
+    const nb = (/** @type {string[]} */ ex, /** @type {string[]} */ im) => ({ name: 'Stonehaven', relationshipType: 'neutral', primaryExports: ex, primaryImports: im });
+    expect(deriveTradeLinks(['Weapon enchantment'], [], nb([], ['Quality weapons and armour']))).toEqual([
+      { good: 'Weapon enchantment', goodId: 'category.military', direction: 'export', partner: 'Stonehaven', viaNeighbour: true, viaCategory: true },
+    ]);
+    expect(deriveTradeLinks([], ['Timber (local managed woodland cleared)'], nb(['Rope, oakum, and rigging supplies'], []))).toEqual([]);
   });
 
   it('does not double-count a good matched both canonically and by category', () => {

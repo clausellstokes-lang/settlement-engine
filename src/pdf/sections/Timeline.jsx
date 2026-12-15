@@ -19,13 +19,13 @@ export function Timeline({ settlement, narrativeMode, vm }) {
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="19"
+        eyebrow="20"
         title="Timeline"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub={`${log.length} event${log.length === 1 ? '' : 's'}`}
       />
       <ChapterHeadline tone="gold">
-        What has happened here since your campaign began.
+        What has happened here since the campaign began.
       </ChapterHeadline>
 
       {log.length === 0 && (

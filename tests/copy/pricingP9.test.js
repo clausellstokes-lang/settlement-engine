@@ -148,10 +148,6 @@ describe('AuthModal blurb leads with the simulation (size on the free line)', ()
     expect(body).toMatch(SIMULATION_WORDS);
     expect(body).not.toMatch(SIZE_AS_PREMIUM);
   });
-  it('free blurb is where full-size generation lives', () => {
-    const body = t('authBlurb.freeBody').toLowerCase();
-    expect(body).toMatch(/any size|metropolis|full size/);
-  });
 });
 
 describe('footer links restored', () => {

@@ -130,7 +130,7 @@ describe('closed: the workshop keeps every tab and puts the door in each closed 
     expect(imported('ConstructionPanel')).toBe(0);
   });
 
-  test('Build in its settlement scope, Apply and Corpus mount their bodies as before', async () => {
+  test('Build in its settlement scope and Apply mount their bodies as before; Corpus shows the custom-content door', async () => {
     const SurveyorWorkshop = await loadWorkshop();
     render(<SurveyorWorkshop open initialStage="construct" initialPrompt="build a town" initialScope="settlement" />);
     const built = await screen.findByTestId('stage-construct');
@@ -138,9 +138,14 @@ describe('closed: the workshop keeps every tab and puts the door in each closed 
     expect(doorOf()).toBeNull();
     fireEvent.click(tab('Apply'));
     expect(await screen.findByTestId('stage-apply')).toBeTruthy();
-    fireEvent.click(tab('Corpus'));
-    expect(await screen.findByTestId('stage-corpus')).toBeTruthy();
     expect(doorOf()).toBeNull();
+    fireEvent.click(tab('Corpus'));
+    await waitFor(() => expect(doorOf()).not.toBeNull());
+    expect(doorOf().getAttribute('data-under-development')).toBe(DOOR.CUSTOM_CONTENT);
+    expect(doorOf().textContent).toBe(WORDS);
+    expect(screen.queryByTestId('stage-corpus')).toBeNull();
+    expect(screen.queryByText('corpus control')).toBeNull();
+    expect(imported('CorpusFactoryPanel')).toBe(0);
   });
 
   test('choosing a closed tab by hand lands on its door, and its body is never imported', async () => {

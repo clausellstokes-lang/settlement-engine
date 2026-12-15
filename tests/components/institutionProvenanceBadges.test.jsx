@@ -65,11 +65,12 @@ function renderInstitutions(settlement) {
  * badge mark, and `getAttribute('title')` answers with the name's own hover title.
  */
 function pillFor(container, name) {
+  // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's entry leads with the name and its mark in the kit's lead line
   const card = [...container.querySelectorAll('[data-testid="institution-card"]')]
-    .find(el => el.firstElementChild?.firstElementChild?.textContent === name);
+    .find(el => el.querySelector('.lk-entry__name')?.firstElementChild?.textContent === name);
   if (!card) return undefined;
-  const nameSpan = card.firstElementChild.firstElementChild;
-  return { textContent: card.firstElementChild.textContent, getAttribute: (k) => nameSpan.getAttribute(k) };
+  const nameSpan = card.querySelector('.lk-entry__name').firstElementChild;
+  return { textContent: card.querySelector('.lk-entry__lead').textContent, getAttribute: (k) => nameSpan.getAttribute(k) };
 }
 
 describe('InstitutionsTab cards — the provenance badge', () => {
@@ -126,18 +127,22 @@ describe('InstitutionsTab cards — the provenance badge', () => {
     expect(pill.getAttribute('title')).toBe('Added by you');
   });
 
-  test('the key lives in the page\'s ? pill (the legend row left with X-38/X-42), and every mark it promises is a non-empty glyph with a title', () => {
+  test('the page\'s ? pill says its one generic line (the legend row left with X-38/X-42, the key with the plain surface), and every mark the badge draws is a non-empty glyph with a title', () => {
     const container = renderInstitutions(base);
     // the legend row is gone: no "mark = meaning" span renders anywhere on the page
     const legendRows = [...container.querySelectorAll('span')]
       .filter(el => / = /.test(el.textContent) && el.children.length === 1);
     expect(legendRows).toEqual([]);
-    // the key is the pill's second sentence, on the page header
-    const pillText = container.querySelector('[data-testid="institutions-header"] [data-testid="info-pill-text"]');
+    // the pill, on the page header
+    const pillText = container.querySelector('.lk-houses-head .lk-pill__tip'); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the kit's pill on the roll's head
     expect(pillText, 'the page\'s ? pill must render').toBeTruthy();
     // RE-KEYED (R2-CODE-B round 3, ruling (b)): "REQ" (history) left the roster, so the key no longer
     // promises it; the required row is unbadged (pinned below), and the key's other marks stand.
-    expect(pillText.textContent).toContain('you, the living world, or a dependency');
+    // re-aimed (JOIN CURES 4, 2026-12-14, the chair's word): the pill's sentence as the join's tree prints it, the Realm's
+    // door closed (DOORS 26 unit 2 (b), src/copy/sectionHelp.js: the help leaves the living world out while it is closed)
+    // re-aimed (JOIN CURES 7, 2026-12-14, row J): PLAIN BUILD 1 (c5a100957d, merge 19) made the pill one generic line on the
+    // owner's word (N-90: a pill never speaks of the page), so the key left it; the line as the joined tree prints it
+    expect(pillText.textContent).toContain('who it backs, what it offers');
     expect(pillText.textContent).not.toContain('history'); // anchored: the pill's text is read above
     // every mark the key promises is a glyph the badge really draws, each with its title
     const marks = [

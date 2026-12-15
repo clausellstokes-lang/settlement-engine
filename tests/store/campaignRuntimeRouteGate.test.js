@@ -130,7 +130,9 @@ describe('campaign runtime view gate', () => {
       'PricingPage.jsx',
       'about/AboutWhatThisIs.jsx',
       'legal/TermsPage.jsx',
-      'auth/SignInPage.jsx',
+      // The auth family's page that stays a page (SITE-PAGE SIGNIN 12, step 3: /signin opens the pop-up over the landing,
+      // so SignInPage left this table; set a new password is reached from the reset mail and is still a lazy route).
+      'auth/SetNewPasswordPage.jsx',
     ]) {
       // The plain spelling is a SUBSTRING of the campaignLazy one, so its presence
       // proves this route is still registered at all — the exclusion below then

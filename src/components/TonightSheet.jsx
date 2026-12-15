@@ -10,7 +10,7 @@
 import { FS } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
-import { TONIGHT_COPY, printsAsWant, secretLeadOf } from '../domain/summary/tonightSheet.js';
+import { TONIGHT_COPY, personTagOf, printsAsWant, secretLeadOf } from '../domain/summary/tonightSheet.js';
 
 const serif = '"Crimson Text", Georgia, serif';
 
@@ -43,7 +43,6 @@ function Eyebrow({ children, color }) {
  */
 export default function TonightSheet({ sheet, palette }) {
   const mobile = useIsMobile();
-  const why = { seat: TONIGHT_COPY.seat, secret: TONIGHT_COPY.secret, cleric: TONIGHT_COPY.cleric };
   return (
     <section aria-label={TONIGHT_COPY.title} data-tonight-sheet="" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       {sheet.opening && (
@@ -66,7 +65,7 @@ export default function TonightSheet({ sheet, palette }) {
               <div key={p.name} style={{ paddingLeft: 9, borderLeft: `2px solid ${palette.rule}` }}>
                 <div style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: palette.ink }}>{p.name}</div>
                 <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: palette.faint }}>
-                  {[p.role, p.castLabel || why[p.why]].filter(Boolean).join(' · ')}
+                  {personTagOf(p)}
                 </div>
                 {p.line && (
                   <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.45 }}>

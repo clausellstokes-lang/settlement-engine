@@ -756,7 +756,7 @@ describe('EP-0 · the three executed mutants', () => {
 describe('EP-0 · the closure record, re-run rather than transcribed', () => {
   // Each figure states the command that reproduces it. The volume published 68/37/TEN/31/"8";
   // the corrected, executable set is below and every one is asserted here.
-  test('`rngSeed` LINES in src = 73 across 31 files', () => {
+  test('`rngSeed` LINES in src = 74 across 32 files', () => {
     // grep -rn "rngSeed" src --include="*.js" --include="*.jsx" | wc -l
     // ⚠ LINES, not occurrences. The per-OCCURRENCE count (grep -o) is higher, and quoting
     // one number under the other's label is how this figure was reported as "grown by 12"
@@ -793,10 +793,16 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // and the LINE count move by the same one. Verified per file: no existing module's
     // count changed, so this figure and the read-site census above moved together for the
     // same single reason rather than coincidentally.
-    expect({ lines, files: hits.length }).toEqual({ lines: 73, files: 31 });
+    // RE-MEASURED 2026-12-14 BY JOIN CURES 4 (the fifth join, the doors' merge 6): 73/31 -> 74/32, and the delta
+    // decomposes exactly with nothing left over. THE CAUSE IS ONE ADDED FILE and nothing else: src/lib/exportSeedStrip.js
+    // (DOORS 27, 2e17135361: a person's own export files carry no seed) carries exactly ONE `rngSeed` line, at :168, where
+    // it STRIPS the key from a world record (`without(worldState, ['rngSeed'])`): a strip, not a read, which is why the
+    // read-site census above is unmoved. Verified per file against the fourth join's tip cdd43784ba: no other module's
+    // count changed.
+    expect({ lines, files: hits.length }).toEqual({ lines: 74, files: 32 });
   });
 
-  test('`createPRNG(` sites: 36 in src/domain, 47 whole-src; `generateSeed()` 9 hits / 6 call sites', () => {
+  test('`createPRNG(` sites: 35 in src/domain, 47 whole-src; `generateSeed()` 9 hits / 6 call sites', () => {
     const count = (pred, re) => ALL_FILES.filter(pred)
       .reduce((n, f) => n + read(f).split('\n').filter((l) => re.test(l)).length, 0);
     // ── RE-RECORDED 2026-08-30 BY TE-STRIP-4 (ODQ §725/§772): a SHRINK on both halves, TWICE,
@@ -834,7 +840,13 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // why this one may not be re-read on its own: the new site is IN src/domain, so a
     // whole-src move without a domain move would mean a second site nobody named.
     // 47 → 46 on 2026-11-30 for the SAME single site as the domain figure above (128-S3).
-    expect(count(() => true, /createPRNG\(/)).toBe(46);
+    // ⭐ RE-RECORDED 2026-12-14, SIGNED BY THE NINETEENTH CHAIR (its message of 05:18 UTC to JOIN CURES 5): 46 → 47 whole-src,
+    // src/domain UNMOVED at 35, ONE site and nothing else: src/generators/steps/assembleInstitutions.js, `stapleWithholdsRow`'s
+    // root, createPRNG of the town's seed, 'staple.keep' and the house's name: the staple's keep at the bread share, on a
+    // stream of its own, keyed by a seed the caller hands in. Not one draw of the world's sequence is consumed; the same seed
+    // and house always draw the same (STAPLE BUILD 6 under N-21 point 4; in the join by merge 15). Proven one site: the count
+    // file by file at the join before merge 15 (b595eb48f1) beside this tree differs in that one file alone, 0 → 1.
+    expect(count(() => true, /createPRNG\(/)).toBe(47);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);

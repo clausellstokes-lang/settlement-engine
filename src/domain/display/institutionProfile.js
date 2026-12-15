@@ -27,7 +27,7 @@ import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
 import { LOCALE_SERVICE_OVERRIDES } from '../../data/servicesData.js';
 import { GOODS_MODIFIERS_BY_TIER } from '../../data/goods/chains.js';
 import { houseDescriptionLine } from './houseDescriptionLine.js';
-import { institutionHouseLabel } from './institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from './institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
 // The backing relation lives in a leaf module so the generator's reader (castPowers via
 // powerSupport) does not drag this display module into the engine-shared, first-paint graph.
 import { institutionBackingFactionName } from './institutionBackingFaction.js';
@@ -164,7 +164,7 @@ function chainsProcessedBy(inst) {
     // rather than stored — the Services tab's institution card printed "oasis_water → dried
     // dates" off it (browser pass 3). Composed through the seam, so the key never leaves.
     const resource = resourceDisplayName(chain.rawResource);
-    out.push(product ? `${resource} → ${product}` : String(resource || ''));
+    out.push(product ? `${resource} into ${product}` : String(resource || ''));
   }
   return out;
 }
@@ -233,7 +233,7 @@ export function deriveInstitutionProfile(institution, settlement = {}, options =
     contributions.push({
       domain: 'economy',
       label: 'Processes',
-      detail: chains.slice(0, 3).join(', ') + (chains.length > 3 ? `, +${chains.length - 3} more` : ''),
+      detail: chains.slice(0, 3).join(', ') + (chains.length > 3 ? `, and ${moreWord(chains.length - 3)} more` : ''),
     });
   }
 
@@ -243,7 +243,7 @@ export function deriveInstitutionProfile(institution, settlement = {}, options =
     contributions.push({
       domain: 'economy',
       label: 'Gates production of',
-      detail: gated.slice(0, 4).join(', ') + (gated.length > 4 ? `, +${gated.length - 4} more` : ''),
+      detail: gated.slice(0, 4).join(', ') + (gated.length > 4 ? `, and ${moreWord(gated.length - 4)} more` : ''),
     });
   }
 
@@ -276,8 +276,15 @@ export function deriveInstitutionProfile(institution, settlement = {}, options =
   // 'Institution' fallback for an institution with no name at all.
   return {
     // ROUND THREE, ruling (a): the profile's heading is the house's label (the one display leaf).
-    name: institutionHouseLabel(inst) || name,
+    name: institutionHouseLabelShownIn(inst, settlement) || name,
     oneLiner: houseDescriptionLine(inst, settlement, { audience: options.audience, line: 'identity' }),
     contributions,
   };
 }
+
+/** Sort 16 (N-105 point 5): the count of a list's rest, one to nine in words, figures from 10.
+ *  @param {number} n @returns {string} */
+function moreWord(n) {
+  return n >= 1 && n <= 9 ? numberWord(n) : String(n);
+}
+import { numberWord } from './numberWords.js';

@@ -321,10 +321,14 @@
    ink beat per rank — no literal durations, ever). Content is fully in the DOM
    at t=0; blocks beyond rank 12 arrive together in the final rank, so the last
    block begins ≤ (ink/2)×13 = 1,170ms and settles ≤ 1,590ms — under the 2s law
-   at any block count. Reduced-motion: the document is simply present (below). */
-.oc-arrival { animation: oc-laydown var(--oc-motion-lay) var(--oc-ease-settle) both; }
+   at any block count. Reduced-motion: the document is simply present (below).
+   The fill is BACKWARDS, never `both`: once played, no transform is kept on the
+   wrapper or its blocks, so a layer the dossier opens fixed (the Tonight sheet,
+   a dialog, a drawer) is laid against the window, not carried with the page
+   (e2e/tonight-sheet-pinned.spec.js). */
+.oc-arrival { animation: oc-laydown var(--oc-motion-lay) var(--oc-ease-settle) backwards; }
 .oc-arrival > div > * {
-  animation: oc-unfold var(--oc-motion-settle) var(--oc-ease-settle) both;
+  animation: oc-unfold var(--oc-motion-settle) var(--oc-ease-settle) backwards;
   animation-delay: calc(var(--oc-motion-ink) * var(--oc-arrival-i, 13) / 2);
 }
 .oc-arrival > div > *:nth-child(1)  { --oc-arrival-i: 2; }

@@ -120,12 +120,12 @@ export function houseMarks(T, name) {
   return marks;
 }
 
-/** A milder state the page gives the house: its card's " · Vulnerable", or a Services row titled "… Vulnerable" (precision
+/** A milder state the page gives the house: its card's " · Trade dependent" or " · Strained" (W2), or a Services row so titled (precision
  * draw 1: a row so titled is not bare; where the page's worst state for it is "cannot be had", it is WEAK, counted apart). */
 export function houseMild(T, name) {
   const c = T.cards.find((x) => x.name === name);
-  if (c && /· Vulnerable\b/.test(c.head)) return { tab: 'Systems/Institutions', i: c.headIdx, line: c.head };
-  const e = T.services.find((x) => x.house === name && /\sVulnerable$/.test(x.titleRaw));
+  if (c && /· (?:Trade dependent|Strained)\b/.test(c.head)) return { tab: 'Systems/Institutions', i: c.headIdx, line: c.head };
+  const e = T.services.find((x) => x.house === name && /\s(?:Trade dependent|Strained)$/.test(x.titleRaw));
   return e ? { tab: 'Systems/Services', i: e.titleIdx, line: e.titleRaw } : null;
 }
 

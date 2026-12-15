@@ -149,7 +149,7 @@ export default function CurateMode({ payload, deltas, onDone, onCancel }) {
         <Button variant="ghost" size="sm" onClick={onCancel}>Cancel</Button>
       </div>
       <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-        Names, roles and categories always show. A criminal or clandestine house is the exception: it can be hidden whole.
+        Names, roles and categories always show. A criminal or clandestine institution and a relationship of debt or leverage start hidden; you can show either.
       </p>
       <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
         {t('gallery.hidingIsNotProtection')}

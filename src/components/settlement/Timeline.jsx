@@ -91,7 +91,7 @@ export default function Timeline() {
           fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, fontStyle: 'italic',
           padding: SP.sm, textAlign: 'center',
         }}>
-          Apply an in-world event to start the campaign timeline. Founding history lives in the History tab.
+          No events yet.
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>

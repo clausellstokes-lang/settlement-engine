@@ -30,7 +30,7 @@ import { resolve } from 'node:path';
 
 import {
   ABOUT_UNITS, ABOUT_WHAT_VIEW, ABOUT_GUIDE_VIEW, LEGACY_ABOUT_TABS,
-  anchorFor, destinationForLegacyTab, destinationForLegacySearch, unitsForView,
+  anchorFor, destinationForLegacyTab, destinationForLegacySearch, unitsForView, isPublished, publishedUnitsForView,
 } from '../../src/lib/aboutMapping.js';
 import { ROUTES, NAV, isKnownView, viewToPath, redirectForView } from '../../src/lib/routes.js';
 import { ANCHOR_OFFSET, ARROW_CLEAR, SP } from '../../src/components/theme.js';
@@ -210,7 +210,8 @@ describe('About split — pin 2: anchor survival', () => {
       const dest = destinationForLegacySearch(`?tab=${tab}`);
       const unit = ABOUT_UNITS.find((u) => u.legacyTab === tab);
       expect(dest.view, `?tab=${tab} page`).toBe(unit.view);
-      expect(dest.hash, `?tab=${tab} anchor`).toBe(`#${unit.anchor}`);
+      // PLAIN LAST 3 (the chair's ruling (iii)): a link to an anchor behind a shut door lands on its page, not the anchor.
+      expect(dest.hash, `?tab=${tab} anchor`).toBe(isPublished(unit.id) ? `#${unit.anchor}` : '');
     }
   });
 
@@ -256,6 +257,7 @@ describe('About split — pin 2: anchor survival', () => {
     const { container } = await renderGuide();
     for (const [id, [view, anchor]] of Object.entries(PUBLISHED_ANCHORS)) {
       if (view !== ABOUT_GUIDE_VIEW) continue;
+      if (!isPublished(id)) continue; // PLAIN LAST 3 (the chair's ruling (iii)): an anchor behind a shut door is not published
       expect(container.querySelector(`#${anchor}`), `${id}: missing section #${anchor}`).toBeTruthy();
     }
   });
@@ -560,7 +562,8 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
   it('the guide lists EVERY one of its sections, in reading order, and no others', async () => {
     const { container } = await renderGuide();
     const hrefs = [...container.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(unitsForView(ABOUT_GUIDE_VIEW).map((u) => `#${u.anchor}`));
+    // PLAIN LAST 3 (the chair's ruling (iii)): the list of published anchors reads the doors' record.
+    expect(hrefs).toEqual(publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => `#${u.anchor}`));
   });
 
   /**
@@ -578,7 +581,7 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
       links.length,
       'LIVENESS ANCHOR: the guide rendered no section-nav links at all, so every'
       + ' per-link assertion below would pass over an empty list.',
-    ).toBe(unitsForView(ABOUT_GUIDE_VIEW).length);
+    ).toBe(publishedUnitsForView(ABOUT_GUIDE_VIEW).length);
     return links;
   };
 
@@ -633,7 +636,7 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
     // the card (a dropped prop, a re-keyed lookup). navLinks() proves the cards exist
     // before any of this is asked of them.
     const { container } = await renderGuide();
-    const byAnchor = new Map(unitsForView(ABOUT_GUIDE_VIEW).map((u) => [u.anchor, u]));
+    const byAnchor = new Map(publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => [u.anchor, u]));
     for (const a of navLinks(container)) {
       const anchor = a.getAttribute('href').slice(1);
       const unit = byAnchor.get(anchor);
@@ -664,7 +667,7 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
     const { container } = await renderGuide();
     expect(ANCHOR_OFFSET, 'the token must stay DERIVED, not respelled')
       .toBe(`calc(${ARROW_CLEAR} + ${SP.xxl}px)`);
-    for (const u of unitsForView(ABOUT_GUIDE_VIEW)) {
+    for (const u of publishedUnitsForView(ABOUT_GUIDE_VIEW)) {
       const el = container.querySelector(`#${u.anchor}`);
       expect(el.style.scrollMarginTop, `#${u.anchor} scroll margin`).toBe(ANCHOR_OFFSET);
     }
@@ -721,7 +724,7 @@ describe('About split — the anchor landing, on the OTHER page', () => {
     // itself, so a future edit that hardcodes 84 on one side reds here even while
     // both per-page pins above stay green.
     const guide = (await renderGuide()).container;
-    const guideMargins = unitsForView(ABOUT_GUIDE_VIEW)
+    const guideMargins = publishedUnitsForView(ABOUT_GUIDE_VIEW)
       .map((u) => guide.querySelector(`#${u.anchor}`).style.scrollMarginTop);
     cleanup();
     const what = (await renderWhatThisIs()).container;
@@ -759,6 +762,9 @@ describe('About split — the trust pages the About family opens', () => {
     // naming the act that puts a settlement there. The sentence lives in the
     // section the act unlocks, so it is asserted inside THAT section, not the page.
     const living = container.querySelector(`#${anchorFor('living')}`);
+    // PLAIN LAST 3 (the chair's ruling (iii)): while the Realm is shut the section is not drawn; its canon sentence is
+    // asserted with the door opened (tests/components/doorsGuideHowToUse.test.jsx).
+    if (!isPublished('living')) { expect(living, 'the living world is drawn behind a shut door').toBeNull(); return; }
     expect(living, 'the living-world section is gone').toBeTruthy();
     expect(living.textContent).toMatch(/canon/);
     expect(living.textContent).toMatch(/Library/);

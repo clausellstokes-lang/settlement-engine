@@ -34,11 +34,11 @@
  *
  * ZERO EAGER. Lazy route (AppViews registers it via lazy()).
  */
-import { GOLD, ANCHOR_OFFSET, serif_, FS, swatch } from './theme.js';
+import { GOLD, ANCHOR_OFFSET, FS, swatch } from './theme.js';
 import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE, FOUNDER_SEATS } from '../config/tierFacts.js';
 import { useFlag } from '../lib/flags.js';
 import LivingWorldTab from './howto/LivingWorldTab.jsx';
-import { anchorFor, unitsForView, ABOUT_GUIDE_VIEW } from '../lib/aboutMapping.js';
+import { anchorFor, publishedUnitsForView, isPublished, ABOUT_GUIDE_VIEW } from '../lib/aboutMapping.js';
 import { NAV } from '../lib/routes.js';
 import { t } from '../copy/index.js';
 import useAboutHashScroll from './about/useAboutHashScroll.js';
@@ -107,8 +107,8 @@ function GuideSection({ unit, heading, children }) {
 // tests/components/aboutSplit.test.jsx binds these keys to unitsForView(
 // ABOUT_GUIDE_VIEW) in BOTH directions, which is why the table is exported at all.
 export const SECTION_BLURBS = Object.freeze({
-  quick: 'The sixty-second path to a first settlement, and the idea underneath it.',
-  power: 'Sliders, stress conditions, neighbour links, and the campaign library.',
+  quick: 'A first settlement, step by step, and the idea underneath it.',
+  power: 'Priorities, stresses, neighbour links, campaigns and names.',
   living: 'The premium layer: how a whole region keeps moving between sessions.',
   ref: 'Navigation, the detail tabs, the workflow, and deep links to the Compendium.',
   faq: 'Credits, billing, gallery privacy, and how the simulator relates to AI.',
@@ -144,7 +144,7 @@ function SectionNav() {
       {/* RULED-2 row N6 (the roadmap's 4.I2, add 1): the index's three words, the one wording this page adds. */}
       <p className="guide-index-head">In this guide</p>
       <ul className="sg-roll guide-roll">
-        {unitsForView(ABOUT_GUIDE_VIEW).map((u) => (
+        {publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => (
           <li key={u.id}>
             <a href={`#${u.anchor}`}>
               <span>{u.heading}</span>
@@ -203,42 +203,27 @@ function QuickStart() {
   // steps below are clarity-mandated and stay plain in both states.
   const voiced = useFlag('handbookVoice');
 
+  // PLAIN LAST 2, unit C (the Guide's own rewrite, 2026-12-14): the essay says what the simulator does once, in plain
+  // prose; no generator, no engine, no control the app does not hold (the first screens' row 24: no AI-prompt export).
   const conceptIntro = (
     <div style={{ padding:'12px 14px', background:'linear-gradient(135deg,#1c1409 0%,#2d1f0e 100%)',
       marginBottom:14 }}>
-      <div style={{ fontFamily:serif_, fontSize: FS['16'], fontWeight:600, color:GOLD, marginBottom:6 }}>
-        A generator that keeps a world inside your bounds.
-      </div>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
         The town is simulated, so each piece explains the others. Every institution, NPC secret, power
-        tension and export emerges from the mechanical relationships that governed real historical
-        settlements.
+        tension and export follows from the pressures that governed real historical settlements.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
-        <strong style={{ color:GOLD }}>Constraint-driven</strong> is the core principle. You constrain what's
-        possible: sliders, stress conditions, forced institutions, terrain, neighbour relationships. The
-        settlement that comes out satisfies all your constraints at once. That's meaningfully different
-        from rolling tables or selecting from a list.
+        <strong style={{ color:GOLD }}>Constraint</strong> is the method. You set what is possible (priorities,
+        stress conditions, forced institutions, terrain), and the settlement satisfies all of it at once.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
         <strong style={{ color:GOLD }}>Coherence</strong> follows from constraint. A struggling frontier town
         with high criminal priority will have a corrupt guard, underfunded walls, a black market, and NPCs
-        whose secrets reflect exactly that pressure, because all those outputs are derived from the same
-        constraint set.
-      </p>
-      <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
-        <strong style={{ color:GOLD }}>The Narrative Refinement Layer</strong> is powered by AI. You can optionally refine the simulator's output
-        into table-ready prose. Hit the purple button in any saved settlement and the layer
-        synthesizes the full settlement state into narrative. Power tensions, economic pressures,
-        historical character, and daily texture become a coherent voice grounded in what was
-        actually simulated.
+        whose secrets reflect exactly that pressure, because all of them come from the same constraints.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:0 }}>
-        <strong style={{ color:GOLD }}>Narrative AI Prompt</strong> is for deeper work. The export
-        button packages the full settlement brief (economy, power structure, NPC goals and secrets,
-        stress conditions, history) as a structured prompt for any external AI tool. Because the
-        brief is coherent, an outside assistant has the same facts each time you ask. Hand it to
-        any AI assistant and ask it anything about the settlement.
+        <strong style={{ color:GOLD }}>The Narrative Refinement Layer</strong> is powered by AI. On a saved
+        settlement, <strong>Polish with AI</strong> turns what the simulator holds into table-ready prose.
       </p>
     </div>
   );
@@ -247,14 +232,15 @@ function QuickStart() {
     <>
       <SubHead>Your first settlement</SubHead>
       <ol className="guide-steps">
-      <Step n={1}>Signed in, pick a <strong>mode</strong> on the Create tab: <strong>Basic</strong> for minimal config (size, route, threat, terrain) or <strong>Advanced</strong> for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics.</Step>
-      <Step n={2}>Pick a <strong>tier</strong>. Hamlet or Village for a small roadside settlement, Town for a proper community. Without an account you forge a {ANON_MAX_SIZE_LABEL} only; sign in free for every size.</Step>
-      <Step n={3} aside={<>To get a specific service such as <em>Remove Curse</em> or <em>Healing</em>, find the institution that provides it in the Compendium's <strong>Institutions</strong> tab, then force that institution in Advanced mode's <strong>Institutions</strong> step.</>}>Pick a <strong>trade route</strong>. Road is the safe default. Port and Crossroads produce richer economies. Pick a <strong>nearby terrain</strong>. Forests, mountains, and coastlines affect what resources appear and which supply chains are viable.</Step>
-      <Step n={4}>Hit <strong>Generate</strong>. Read the <strong>Overview</strong> tab first.</Step>
-      <Step n={5}>Browse the <strong>NPCs</strong> and <strong>Power</strong> tabs to build your session picture. Daily Life is for mid-session quick reference.</Step>
-      <Step n={6}><strong>Save</strong> to the {LIBRARY} tab to keep it for future sessions. You can also <strong>Export</strong> a print-ready PDF briefing (unlimited with Cartographer; on a free account, {SINGLE_DOSSIER_PRICE} keeps a saved settlement's PDF), or copy the Narrative AI Prompt for any AI assistant.</Step>
+      <Step n={1}>Open <strong>Create</strong> and choose <strong>Basic</strong> or <strong>Advanced</strong>.</Step>
+      <Step n={2}>Choose a <strong>Size</strong>. Without an account, every settlement is a {ANON_MAX_SIZE_LABEL}.</Step>
+      <Step n={3}>Choose a <strong>Trade Route</strong> and a <strong>Terrain</strong>.</Step>
+      <Step n={4}>Press <strong>Forge a draft</strong>.</Step>
+      <Step n={5}>Before the session, read <strong>Overview</strong>, <strong>NPCs</strong> and <strong>Power</strong>. At the table, press <strong>Open Tonight</strong>.</Step>
+      <Step n={6}>Press <strong>Save to Library</strong>.</Step>
+      <Step n={7}>In the {LIBRARY}, press <strong>Export PDF</strong> on the saved settlement (with Cartographer; on a free account, {SINGLE_DOSSIER_PRICE} keeps a saved settlement&rsquo;s PDF).</Step>
       </ol>
-      <Tip>You don't need to read every section before the session starts. The Overview and Daily Life are designed for the table. The other tabs are for prep and immersion.</Tip>
+      <Tip>For a particular service, such as <em>Remove Curse</em>, find the institution that provides it in the Compendium&rsquo;s <strong>Institutions</strong> tab and force it in Advanced&rsquo;s <strong>Institutions</strong> step.</Tip>
     </>
   );
 
@@ -269,53 +255,59 @@ function QuickStart() {
 }
 
 function PowerUser() {
+  // PLAIN LAST 2, unit C, section 2 (2026-12-14): one task a heading, one act a step, each control by its printed label.
+  // Gone: the neighbour-bias step (no control writes it since R-5b), the AI-prompt exports (the first screens' row 24),
+  // the machinery's names (row 30), what Quick start already says, and the World Map's step while the Realm is shut.
   return (
     <>
       <div className="guide-group">
-        <SubHead>Sliders, stresses and institutions</SubHead>
+        <SubHead>Priorities, stresses and institutions</SubHead>
         <p>
-          The five sliders compete for institutional probability. Raising Economy doesn't suppress Military,
-          it makes economic institutions more likely. High Religion with low Magic triggers heresy suppression.
-          High Criminal with low Military enables shadow governance. Think of sliders as describing what the
-          settlement <em>cares about</em>.
+          The five sliders compete for institutional probability: under <strong>Priorities</strong> in Advanced, Economy,
+          Military, Magic, Religion and Criminal say what the settlement <em>cares about</em>. Raising Economy doesn&rsquo;t
+          suppress Military; it makes economic institutions more likely.
+          High Religion with low Magic triggers heresy suppression.
+          High Criminal with low Military enables shadow governance.
+        </p>
+        <p>
+          Under <strong>Character</strong>, an <strong>Archetype</strong> sets the five Priorities. <strong>Random</strong> rolls
+          them fresh for each settlement; <strong>Custom</strong> leaves them to you.
+        </p>
+        <p>
+          With <strong>Random</strong> on under <strong>Nearby Resources</strong>, the resources are picked to suit the route and
+          terrain, and some may begin depleted. Turn Random off to set each one yourself.
+        </p>
+        <p>
+          An isolated town or larger is supported first by local food, its hinterland, reserves, seasonal access and
+          patronage. A gap that remains is kept and shown as part of the design; where magic exists, it may fill the gap
+          as a last resort.
         </p>
         <ol className="guide-steps">
-        <Step n={1}>In Advanced mode's <strong>Institutions</strong> step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excludes all trade infrastructure.</Step>
-        <Step n={2}>Apply <strong>Stress Conditions</strong> (Famine, Plague, Siege, Political Fracture, etc.) to shift the entire output. Stresses are not cosmetic. They modify institution probabilities, NPC goals, power tensions, and safety profiles.</Step>
-        <Step n={3}>Multiple stresses <strong>compound</strong>. Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each active stress.</Step>
+        <Step n={1}>In Advanced&rsquo;s <strong>Institutions</strong> step, force or forbid an institution.</Step>
+        <Step n={2}>Under <strong>Settlement Stress</strong>, choose one or more stresses. Each changes institution probabilities, NPC goals, power tensions and safety, and several compound.</Step>
         </ol>
         <Tip>Forces and exclusions persist through regeneration.</Tip>
+        <Tip>A forced institution is placed unless the world's rules refuse it, and one forced below its usual size keeps its own description. The settlement's other text may not mention it, and two institutions that normally exclude each other both stay.</Tip>
       </div>
 
       <div className="guide-group">
         <SubHead>Linking settlements as neighbours</SubHead>
-        <p>
-          Forge settlements that know about each other. The relationship type modifies the economic engine,
-          power weights, and institution probabilities. All linking is done from the <strong>{LIBRARY}</strong> tab.
-        </p>
         <ol className="guide-steps">
-        <Step n={1}>Open a saved settlement in the <strong>{LIBRARY} tab</strong>. In the detail view, click <strong>Link a Neighbouring Settlement</strong> and choose another saved settlement.</Step>
-        <Step n={2}>Pick a relationship type: Trade Partner, Allied, Patron, Client, Rival, Cold War, or Hostile. The relationship is bidirectional and both settlements update immediately.</Step>
-        <Step n={3}>To bias a <em>new</em> settlement against an existing neighbour: in the {LIBRARY} tab, click <strong>Set as Neighbour</strong> on a saved settlement. The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before the settlement is forged.</Step>
-        <Step n={4}>Open either settlement's <strong>Relationships</strong> tab to see the inter-settlement picture: relationship, NPC contacts, and active engagements.</Step>
-        <Step n={5}>With Cartographer, use <strong>Edit Names</strong> in the {LIBRARY} tab to rename any NPC or power. Changes cascade to all linked partner records automatically.</Step>
+        <Step n={1}>Open a saved settlement in the {LIBRARY} and press <strong>Link a Neighbouring Settlement</strong>, then choose another saved settlement.</Step>
+        <Step n={2}>Choose a relationship type: Trade Partner, Allied, Patron, Client, Rival, Cold War, or Hostile. The relationship is bidirectional and both settlements update immediately.</Step>
+        <Step n={3}>Open either settlement&rsquo;s <strong>Relationships</strong> tab for the relationship, its NPC contacts and its active engagements.</Step>
         </ol>
-        <Tip>A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers. A Patron creates dependency chains in the client's economy. A Cold War seeds clandestine intelligence powers (deep-cover operatives, commercial fronts) on both sides.</Tip>
+        {/* The chair's ruling of 11:22 UTC, 2026-12-14: what a link makes, read in SettlementsPanel's handleLink alone. */}
+        <Tip>A link adds each settlement to the other&rsquo;s neighbour network and gives both NPC contacts and conflicts that suit the relationship type.</Tip>
       </div>
 
       <div className="guide-group">
-        <SubHead>Managing Saved Settlements &amp; Campaigns</SubHead>
-        <p>
-          The {LIBRARY} tab is your campaign library. Your saves live here; campaigns, linking, and map placement come with Cartographer.
-          <UnderDevelopmentMark doors={DOOR.REALM} />
-        </p>
+        <SubHead>Campaigns and names</SubHead>
         <ol className="guide-steps">
-        <Step n={1}><strong>Save</strong> after generating to store a settlement in your library.</Step>
-        <Step n={2}><strong>Campaigns</strong> (Cartographer). Group settlements into named campaign folders directly inside the {LIBRARY} tab. Use the arrow button on any saved settlement to move it between campaigns. Export a campaign to PDF for a complete campaign dossier.</Step>
-        <Step n={3}><strong>Export PDF</strong> from the detail view header for a print-ready settlement brief, or export a full campaign PDF from the campaign folder.</Step>
-        <Step n={4}><strong>Narrative AI Prompt</strong> and <strong>Map AI Prompt</strong> exports are also available in the detail view. Use these to feed your settlement into an AI assistant for session fiction or map generation.</Step>
-        <Step n={5}><strong>Edit Names</strong> (Cartographer) lets you rename any NPC or power. Changes propagate to all linked neighbour records automatically.</Step>
-        <Step n={6}><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.<UnderDevelopmentMark doors={DOOR.REALM} /></Step>
+        <Step n={1}>With Cartographer, create a campaign in the {LIBRARY} and move saved settlements into it. A campaign exports as one PDF from its folder.</Step>
+        <Step n={2}>With Cartographer, rename any NPC or power under <strong>Edit Names</strong> on a saved settlement. The change reaches every linked neighbour&rsquo;s records.</Step>
+        {/* The World Map's step runs through the Realm (lib/underDevelopment.js): it returns with that door, its words as they were. */}
+        {!doorClosed(DOOR.REALM) && <Step n={3}><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</Step>}
         </ol>
       </div>
     </>
@@ -458,24 +450,55 @@ function Reference() {
       // had no inbound link anywhere outside lib/routes.js. It stays noindex, which
       // is a crawler posture, not a verdict on who it is for: it reads whatever
       // settlement is open, so there is nothing stable for an index to point at.
-      ['DM Screen', <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
+      // THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (b), row 1): while the Realm is closed the
+      // screen withholds the letter and the Auspice, so the row leaves both out; opened, the row is as before.
+      ['DM Screen', doorClosed(DOOR.REALM)
+        ? <>At-the-table view of whatever you have open: the dossier at a glance and the session ledger, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>
+        : <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
+      // PLAIN REST 1 (ruling n): the matter of the feedback panel's own lead line stands here instead.
+      ['Feedback & support', 'Opens from the footer and sends the team a note about something you found, or a question.'],
     ]},
     ...DOSSIER_TAB_SECTIONS,
     { heading: 'In the Library', rows: [
-      ['Campaigns',`With Cartographer, create named campaign folders in the ${LIBRARY} tab to group settlements together. Move settlements between campaigns using the arrow button. Export a whole campaign as PDF from its folder header.`],
+      // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface (the filter
+      // chips' tooltips, the Canonize tooltip, the import panel's lead and placeholder) stands here instead.
+      ['Search and filters',`Search matches the names of settlements, NPCs and powers. Under Filters, Pending edits shows settlements edited since they were canonized, Has neighbours those linked to a neighbour, and In crisis those in a vulnerable or critical health band.`],
+      ['Canonize',`Canonize a draft from its More actions menu in the ${LIBRARY}. Canon locks its NPC and power names and starts its campaign timeline.`],
+      ['Import',`In a campaign folder's Books and export menu, Import reads notes you paste or upload, an event to a line, and proposes an event for each; you confirm each one before it joins the chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each one before anything is applied.`],
       // ABOUT-CURRENT A2 (2026-11-10): sharing with the table, in the share panel's own
       // sentences (ShareToGallery.jsx, its private-state note; the button label is
       // SettlementDetailActions.jsx's). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
       ['Share to Gallery', SHARE_ENTRY],
+      // PLAIN REST 1 (ruling n): the matter of the instructions that left the share dialog and the gallery page (the
+      // owner's listing note, the cover box's drag and crop, the report notes' placeholder) stands here instead.
+      ['Gallery listing','To change a listed settlement\'s cover image, description, tags or visibility, or to remove it from the gallery, open Manage gallery from its dossier or its gallery page. A cover image is dropped on its box or chosen from a file, then cropped to a landscape cover.'],
+      ['Reports','Report, on a gallery page or beside a comment, sends a reason and any notes you add for review.'],
       ['Export PDF','Print-ready settlement briefing. Cover page, index, relationship diagram, NPC cards, and economic appendix.'],
+      // PLAIN REST 1 (ruling n): the matter of the session view's own footer hint ("Press Esc ...") stands here instead.
+      ['Session Mode',`Among a saved settlement's actions, Session Mode shows its dossier for play at the table. Esc returns to the dossier.`],
     ]},
-    { heading: 'The Realm\'s map', mark: <UnderDevelopmentMark doors={DOOR.REALM} block />, rows: [
+    // PLAIN REST 1 (ruling n): the matter of the instructions that left the Account page (the linked sign-in methods,
+    // the lost device, the recovery questions' nudge, the email preferences' lead, the redeem hint, the profile image's
+    // crop, the support section's way to a ticket) stands here instead.
+    { heading: 'On the Account page', rows: [
+      ['Login and security','Any provider linked there signs you in, and the sign-in screen can also email you a sign-in link. If you lose a device, Sign out everywhere ends every session.'],
+      ['Recovery questions','Set two questions there, and a forgotten password can be reset by answering one of them.'],
+      ['Email preferences','Choose there which of the optional emails you receive.'],
+      ['Redeem a code','Under Subscription, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.'],
+      ['Profile image','An image you upload is cropped to a circle.'],
+      ['Customer Support','A question the FAQ there does not answer goes in a new ticket.'],
+      // PLAIN REST 1, unit 8 (ruling n): the matter of the key hint's tail ("You can still save and verify it.").
+      ['AI provider and keys','A key that does not start with sk-ant- can still be saved. Save & verify checks it.'],
+    ]},
+    // PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): a group whole behind the Realm's door is drawn only while it is
+    // open, by the doors' one record, and comes back with it, its rows as they were.
+    ...(doorClosed(DOOR.REALM) ? [] : [{ heading: 'The Realm\'s map', rows: [
       ['Place a settlement','Drag a saved settlement\'s card onto the map. A new burg is made at that point, linked to your settlement.'],
       ['Open a placed settlement',`Click its burg to see its settlement and open it in the ${LIBRARY}.`],
       ['Relationships','In Layers, turn on Relationships to draw colored lines between linked settlements. A line\'s color gives the relationship type.'],
       ['Supply chains','In Layers, turn on Supply chains to draw the routes between exporters and importers among your saved settlements. Cartographer only.'],
-    ]},
+    ]}]),
   ];
   return (
     <>
@@ -483,21 +506,20 @@ function Reference() {
       <div className="guide-group">
         <SubHead>Look it up in the Compendium</SubHead>
         <p>
-          Every catalog the engine uses is in the <a href="/compendium">Compendium</a>.
-          Go straight to a section:
+          Every catalog the simulator uses is in the <a href="/compendium">Compendium</a>.
         </p>
         <ul className="sg-roll guide-links">
           {COMPENDIUM_TABS.map(([tab, label, desc]) => <CompendiumLink key={tab} tab={tab} label={label} desc={desc} />)}
         </ul>
-        <p>
-          With Cartographer, build your own institutions, resources, stressors, and presets under{' '}
-          {/* The custom content page is closed (lib/underDevelopment.js): its words stay as plain text. */}
-          {doorClosed(DOOR.CUSTOM_CONTENT)
-            ? 'My Custom Content'
-            : <a href="/compendium?mode=custom">My Custom Content</a>}.
-          <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />{' '}
-          Custom items appear in the Settlement Editor catalog and sync to your account.
-        </p>
+        {/* PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): the custom content page runs through its door
+            (lib/underDevelopment.js), so its paragraph is drawn only while that door is open, its words as they were. */}
+        {!doorClosed(DOOR.CUSTOM_CONTENT) && (
+          <p>
+            With Cartographer, build your own institutions, resources, stressors, and presets under{' '}
+            <a href="/compendium?mode=custom">My Custom Content</a>.{' '}
+            Custom items appear in the Settlement Editor catalog and sync to your account.
+          </p>
+        )}
       </div>
       {sections.map(s => <RefSection key={s.heading} heading={s.heading} rows={s.rows} mark={s.mark} />)}
     </>
@@ -532,7 +554,6 @@ function Faq() {
           </div>
         );
       })}
-      <p className="guide-aside">Customer Support is on your Account page.</p>
     </>
   );
 }
@@ -571,9 +592,10 @@ export default function HowToUse() {
           content, so de-collapsing preserves it exactly (design §3). */}
       <GuideSection unit="quick" heading="Quick start"><QuickStart /></GuideSection>
       <GuideSection unit="power" heading="Power user"><PowerUser /></GuideSection>
+      {/* PLAIN LAST 3, section 3 (the chair's ruling (iii)): the living world stands whole behind the Realm's door, so it
+          is drawn, with its index line and its anchor, only while that door is open (lib/aboutMapping.js isPublished). */}
+      {isPublished('living') && (
       <GuideSection unit="living" heading="The living world">
-        {/* The living world runs on the closed Realm (lib/underDevelopment.js). */}
-        <UnderDevelopmentMark doors={DOOR.REALM} block />
         {/* THE WORD THE GUIDE NEVER SAID (2026-09-18). Everything downstream of
             here — the Realm, the chronicle, advancing time — acts on CANON
             settlements, and the guide described all of it without once naming the
@@ -586,6 +608,7 @@ export default function HowToUse() {
         </p>
         <LivingWorldTab />
       </GuideSection>
+      )}
       <GuideSection unit="ref" heading="Reference"><Reference /></GuideSection>
       <GuideSection unit="faq" heading="Frequently asked questions"><Faq /></GuideSection>
       </div>

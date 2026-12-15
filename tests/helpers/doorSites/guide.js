@@ -19,6 +19,7 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/HowToUse.jsx', doors: ['realm'], cure: 'marked', what: 'Reference Navigation line on the world map (row 43)' },
   { file: 'src/components/HowToUse.jsx', doors: ['realm'], cure: 'marked', what: 'Reference World Map heading (row 44)' },
   { file: 'src/components/HowToUse.jsx', doors: ['realm'], cure: 'marked', what: 'The Living World heading (row 46)' },
+  { file: 'src/components/HowToUse.jsx', doors: ['realm'], cure: 'withheld', what: "the Reference's DM Screen row leaves out the letter and the auspice (the doors' table row 1, E-51 point 5 (b))" },
   { file: 'src/components/howto/AboutManifesto.jsx', doors: ['custom-content'], cure: 'marked', what: 'own institutions and gods sentence (row 48)' },
   { file: 'src/components/edit/EditModeShell.jsx', doors: ['realm'], cure: 'withheld', what: 'decree page Realm rung, both lines (row 4)' },
   { file: 'src/components/compendium/RegistryHubs.jsx', doors: ['realm'], cure: 'marked', what: 'living world runs the region sentence (row 50)' },

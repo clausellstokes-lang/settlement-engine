@@ -26,15 +26,15 @@ import '../styles/galleryPage.css';
 
 /**
  * The page's head in the site grammar (device 2, `.sg-head`; the page's own `galleryPage.css` sets the row): the
- * title and the line under it at the left (the kicker "From the community" is cut: the chair's ruling Q2), the page's one gold action at the right. The words are
- * today's (`gallery.*`); "Forge your own" goes to Create as it did.
+ * title at the left (the kicker "From the community" is cut: the chair's ruling Q2; the line under the title is cut by
+ * the join's words, plain rest 1 unit 3), the page's one gold action at the right. The words are today's
+ * (`gallery.*`); "Forge your own" goes to Create as it did.
  */
 function GalleryHead({ onNavigate }) {
   return (
     <div className="gx-headrow">
       <header className="sg-head">
         <h1>{tr('gallery.pageTitle')}</h1>
-        <p className="sg-deck">{tr('gallery.pageSubtitle')}</p>
       </header>
       <p className="sg-actions">
         <Button variant="primary" onClick={() => onNavigate?.('generate')}>

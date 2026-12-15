@@ -43,8 +43,17 @@ export function impairedListMarked(item, s) {
     return !house || !!rowMarkText(s, 'house', house);
   });
   if (!kept.length) return null;
-  if (kept.length === m[2].split(', ').length) return item;
-  return { ...item, description: `${kept.length} institution${kept.length > 1 ? 's' : ''} critically impaired by siege: ${kept.join(', ')}.` };
+  return { ...item, description: siegeListLine(kept) };
+}
+
+/**
+ * W3 (the owner's word of 2026-12-12, "impaired" gives way; E-130 point 3 (b)), in the record's own frame (W3b, the chair's ruling
+ * of 22:37 UTC on 2026-12-12): "N institutions with supply disrupted by siege: A, B." ("1 institution" for one). The record
+ * keeps its sentence; this is the printed line, and the only one.
+ * @param {ReadonlyArray<string>} kept the houses the line names, in the record's order @returns {string}
+ */
+export function siegeListLine(kept) {
+  return `${kept.length} institution${kept.length > 1 ? 's' : ''} with supply disrupted by siege: ${kept.join(', ')}.`;
 }
 
 /**

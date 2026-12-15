@@ -28,7 +28,8 @@
 import { collectPlotHooks } from '../dossier/plotHooks.js';
 import { rulingChainOf } from '../dossier/powerStrata.js';
 import { HELD_STORES_WORDS, defenseFactsOf } from '../defense/defenseFacts.js';
-import { institutionDisplayName } from '../display/institutionDisplayName.js';
+// NAMES BUILD 2, unit 2 (CN-4): the defences are named through the door, handed the sheet's record.
+import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
 import { FOOD_SECURITY_BANDS } from '../../data/bandLadders.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js'; import { heldCardLine } from '../../data/people/personMention.js'; // E8b: a crisis secret matched as drawn
 import { CRISIS_ROLE_LABEL, effectiveCastOf } from '../crisis/crisisCast.js';
@@ -549,7 +550,7 @@ function peopleOf(source) {
   const emptySeatKeeper = seatKeeperOf(source);
   const emptySeatForm = emptySeatKeeper ? keeperFormOf(source) : '';
   /** @param {TonightNpc} npc @returns {string} */
-  const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(officeAsHeld(npc) || npc.title)); // 127-33: the one print door
+  const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(String(titleShownIn(officeAsHeld(npc) || npc.title, /** @type {never} */ (source), /** @type {{ gender?: unknown }} */ (npc).gender) ?? ''))); // 127-33: the one print door; SOUTH ASIAN BUILD 2, U1b (3): the cast's role word in a town of the five
   /** @param {{ npc: TonightNpc, index: number }} row @param {'seat'|'secret'|'cleric'|'cast'} why @param {string} line @param {string} [castLabel] @param {'want'|'secret'|'temperament'} [says] @param {{ castId: string, castKind: string }} [castOf] */
   const add = (row, why, line, castLabel, says = why === 'secret' ? 'secret' : 'want', castOf = undefined) => {
     const name = clean(row.npc.name);
@@ -641,6 +642,27 @@ export function secretLeadOf(p) {
 }
 
 /**
+ * The line under a person's name: their office, then why they are voiced. ONE home for the three renderers
+ * (components/TonightSheet.jsx, pdf/sections/TonightAtTheTable.jsx, foundry/journalPages.js). ONE WORD FOR ONE THING
+ * (the nineteenth chair's N-136 point 2 (a), the first screens' reader's row 23): where the second word only says the
+ * person's role again it is not printed. "Senior cleric" says why a cleric is voiced; it is dropped only where the
+ * office itself already names a senior cleric ("the senior priest", "High Priestess", "Archbishop"), and kept beside
+ * any other office ("Priest", "temple scribe"), where it says more.
+ * @param {{ role?: string, why?: string, castLabel?: string }} p @returns {string}
+ */
+export function personTagOf(p) {
+  const why = { seat: TONIGHT_COPY.seat, secret: TONIGHT_COPY.secret, cleric: TONIGHT_COPY.cleric };
+  const second = p.castLabel || (p.why === 'cleric' && namesSeniorCleric(p.role) ? '' : /** @type {Record<string, string>} */ (why)[p.why ?? '']);
+  return [p.role, second].filter(Boolean).join(' · ');
+}
+
+/** Does an office already say "senior cleric": a word of rank beside a word of the clergy, or an arch- office? */
+function namesSeniorCleric(/** @type {string | undefined} */ role) {
+  const r = String(role || '');
+  return /\barch(bishop|priest|priestess|deacon|abbot|abbess|mandrite)/i.test(r) || (/\b(senior|high|head|chief)\b/i.test(r) && /(priest|cleric|clergy|abbot|abbess|bishop|prelate|vicar|monk|nun)/i.test(r));
+}
+
+/**
  * ONE WANT, ONE HOME (X-50, F2 REPEAT-ONCE): two people on the sheet can carry the same want
  * (two NPCs given one structural goal, npcStructure.js). The first prints it; a later one names
  * the first instead of repeating the sentence. A secret line is never folded.
@@ -726,7 +748,7 @@ function foodFact(source) {
 /** @param {TonightSource} source @returns {TonightFact} */
 function defenceFact(source) {
   const facts = defenseFactsOf(/** @type {Parameters<typeof defenseFactsOf>[0]} */ (source));
-  const names = facts.defenceNames.map((n) => institutionDisplayName(n)).filter(Boolean);
+  const names = facts.defenceNames.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (source))).filter(Boolean);
   const text = names.length ? `${names.join(', ')}.` : 'No walls and no standing force.';
   return { id: 'defence', label: TONIGHT_COPY.defence, text, sourcePath: 'defenseFactsOf' };
 }
@@ -753,3 +775,4 @@ function sentence(text) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the cast's role word; at the end, so no cited line moves
