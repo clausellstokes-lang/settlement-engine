@@ -11,7 +11,7 @@ import { lazy as _lazy, Suspense as _Suspense, useEffect, useState } from 'react
 import { getTierDisplayName, getActivePacks } from '../../config/pricing.js';
 import { isConfigured, supabase } from '../../lib/supabase.js';
 import { t } from '../../copy/index.js';
-import { GOLD, GOLD_BG, INK, MUTED, SECOND, CARD, sans, serif_, SP, FS, swatch, AMBER, launchSkin } from '../theme.js';
+import { GOLD, PARCH, INK, MUTED, SECOND, CARD, sans, serif_, SP, FS, swatch, AMBER, launchSkin } from '../theme.js';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
@@ -84,7 +84,7 @@ export default function AccountSubscriptionSection({
         {/* Tier card — P125 / AC-1 grows an "unlock" footer for free users. */}
         <div style={{
           flex: '1 1 180px',
-          background: GOLD_BG,
+          background: PARCH, // the three tiles stand on one ground, the paper's token (LOOK SITE 4, find (c))
           border: `1px solid rgba(160,118,42,0.2)`,
           overflow: 'hidden',
         }}>
@@ -119,7 +119,7 @@ export default function AccountSubscriptionSection({
         {/* Credits card: grows the free-narration footer when the balance is 0 and the free narration is unused. */}
         <div style={{
           flex: '1 1 180px',
-          background: 'rgba(124,58,237,0.06)',
+          background: PARCH,
           border: '1px solid rgba(124,58,237,0.15)',
           overflow: 'hidden',
         }}>
@@ -148,7 +148,7 @@ export default function AccountSubscriptionSection({
         {/* Saves card — grows "one save left" / "saves full" footer. */}
         <div style={{
           flex: '1 1 180px',
-          background: 'rgba(42,122,42,0.06)',
+          background: PARCH,
           border: '1px solid rgba(42,122,42,0.15)',
           overflow: 'hidden',
         }}>

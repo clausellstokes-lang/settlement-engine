@@ -309,7 +309,7 @@ const CEILINGS = Object.freeze({
                         // base stood at 60, one over its ceiling, from another lane; win locked)
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
-  rgbaLiterals: 152,    // off-palette translucent washes; ink tones come from the ramp
+  rgbaLiterals: 150,    // off-palette translucent washes; ink tones come from the ramp
                         // (154->152, LOOK SITE 1 unit 4, 2026-12-15: a stop's label on Home left its wash and border; win locked)
                         // (156->154, LOOK SITE 1 unit 2, 2026-12-15: the Library sample card's "Sample" pill
                         // left its gold wash and gold border for the kit's capitals label; win locked)
@@ -317,7 +317,7 @@ const CEILINGS = Object.freeze({
                         // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
-  tintedCallouts: 156,  // the tinted callout box: replaced by rubric-headed clerk's notes
+  tintedCallouts: 154,  // the tinted callout box: replaced by rubric-headed clerk's notes
                         // (158->156, LOOK SITE 1 unit 4, 2026-12-15: Home's gold stop mark left GOLD_BG, its import with it; win locked)
                         // (160->158, SITE-PAGE CREATE V (f), 2026-12-12: the close-out "Your settings" left its
                         // GOLD_BG fact chips for the sheet's plain row, its import with them; win locked)

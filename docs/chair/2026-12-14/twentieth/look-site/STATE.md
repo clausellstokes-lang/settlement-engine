@@ -15,8 +15,9 @@ CLASS, BY GUARANTEE. Written 06:53 UTC on 2026-12-15.
 | 1 | the base: tip equal, `npm ci` 0, the three gates 0 0 0 (06:51 UTC); LOOK SITE 3's base figures taken by name | SENT 06:51 UTC |
 | 2 | the Library's sort box on the field's own ground (T-46 point 6 (b)) | PUSHED `f7facb27f3a6` |
 | 3 (a) | the DM Screen's page: its own parts in the look; the shared parts listed | PUSHED `acae1730786d` |
-| 3 (b) | Home's first demonstration: the population as the kit's plain label | PUSHED, this commit |
-| 3 | finds (c) the Account's three tiles, (d) the sign-in's two tabs, (e) the route's error box; then the five steps' box on "What this is" (T-46 point 3 (e)) | NOT BEGUN |
+| 3 (b) | Home's first demonstration: the population as the kit's plain label | PUSHED `3758b1e2c` |
+| 3 (c) | the Account's subscription section: the three tiles on one ground | PUSHED, this commit |
+| 3 | finds (d) the sign-in's two tabs, (e) the route's error box; then the five steps' box on "What this is" (T-46 point 3 (e)) | NOT BEGUN |
 | 4 | the table of the roadmap's rows, with the plain pass's columns and the ground each page stands on, BY MESSAGE, which ends the turn; then what the chair rules | NOT BEGUN |
 | 5 | pictures, at most four a page, new form only, the site's own faces asserted | NOT BEGUN |
 | 6 | the close: `tests/lint` and `tests/design` whole beside the base; first paint old and new; STATE | NOT BEGUN |
@@ -78,22 +79,39 @@ alias of Lora) asserted loaded; at 1,440 and 390, empty and with a born village,
   register: 96 of 99, the three reds `proseNumerics`, the base's own, its output identical with the base's file in
   place. No case under the security folder mounts Home.
 
+## FIND (c), THE ACCOUNT'S THREE TILES (the chair's T-44 point 1 (c) (viii))
+
+- `src/components/account/AccountSubscriptionSection.jsx`: the tier's tile stood on the gold tint (`GOLD_BG`), the
+  credits' on a violet wash, the saves' on a green wash. All three stand on the paper's token (`PARCH`). No word and no
+  figure moves; the tiles' edges, their footers' bands (the unlock line, the free narration, the saves' warning) and
+  the figures' inks are not touched (the ruling names the grounds alone: SEEN AND LEFT, listed for the chair). The
+  import of `GOLD_BG` leaves (its last use). The file's line count is kept.
+- Tests: `tests/components/lookSiteAccountTiles.test.jsx` (new, 1 case): red on the base (the gold tint), green after;
+  one plant (the violet wash back on the credits) reddened it; restored, sha256 `0aed8fbd...6e6e` shown equal. THE
+  SECURITY FOLDER, the two cases that name the account's paths (`accountShareEnd.pglite`, `profileColumnGrants.pglite`),
+  by name before and after: 14 of 14 both times; no line under it changed. Named runs after: the 28 files that name
+  the section or the account's page and the kill list: 404 passed, 1 skipped, none red.
+
 ## SIGNED BY THE SEAT (N-96) (LOOK SITE 4)
 
 | file | old | new | cause |
 |---|---|---|---|
 | `tests/design/deepCraftKillList.test.js` | `borderRadius: 47` | `borderRadius: 46` | find (a) strikes the ledger's one corner style; a ceiling that falls |
+| `tests/design/deepCraftKillList.test.js` | `rgbaLiterals: 152`, `tintedCallouts: 156` | `150`, `154` | find (c) strikes the two washes and the gold tint with its import; ceilings that fall |
+| `AccountSubscriptionSection.jsx` | the tiles' tinted edges and footers | unchanged | (choice) the ruling names the grounds; the cheaper reading |
 
 ## FOR THE JOINER (LOOK SITE 4)
 
 Files outside docs: unit 2, `src/components/library/LibraryToolbar.jsx`, `tests/components/lookSiteLibraryFinds.test.jsx`
 (two cases); find (a), `src/components/tableLedger/TableLedgerPanel.jsx`,
 `tests/components/lookSiteDmScreen.test.jsx` (new), `tests/design/deepCraftKillList.test.js` (one ceiling); find (b), `src/components/home/LandingArtifacts.jsx`,
-`tests/ui/lookSiteHomePopulation.test.jsx` (new).
+`tests/ui/lookSiteHomePopulation.test.jsx` (new); find (c), `src/components/account/AccountSubscriptionSection.jsx`,
+`tests/components/lookSiteAccountTiles.test.jsx` (new), the kill list (two ceilings).
 
 ## FOR THE ONE SIGNING (LOOK SITE 4)
 
-Ceilings that fell: the kill list's borderRadius 47 to 46 (find (a)).
+Ceilings that fell: the kill list's borderRadius 47 to 46 (find (a)); rgbaLiterals 152 to 150 and tintedCallouts 156
+to 154 (find (c)).
 
 ## RESUME PLAN (LOOK SITE 4)
 
