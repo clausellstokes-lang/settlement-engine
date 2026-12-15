@@ -4014,3 +4014,201 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     is closed); LOOK PANELS 2, LOOK SITE 3 and LOOK PANELS B 2 each at its predecessor's close; JOIN CURES 14 after
     the joiner's push or its close; then NAMES ROWS B 7, NAME FORMS MEET 3 and NAMES PAIR 7; the players' gain's
     successor at the rumors' close; the rest as T-39 point 7 and T-42 point 10; the joiners after them.
+- **T-44 THE CHAIR WALKS EVERY OTHER PAGE OF THE SITE AT THE OWNER'S QUESTION AND RULES EIGHT FINDS; THE EQUAL BANDS
+  BUILT AND MEASURED; WAR BUILT, TWENTY-THREE OF THE TWENTY-FOUR TABS; SEVEN CLOSES; ECONOMICS' FIVE ROWS SIGNED; SIX
+  SEATED AND THREE BRIEFED (written 05:28 UTC on 2026-12-15).**
+  - 1. THE OWNER'S QUESTION, in his words: "what about the rest of the website?" THE CHAIR WALKED EVERY ADDRESS OF THE
+    ROUTES' TABLE (`src/lib/routes.js`) on its joined preview at a desk's width (1,440), signed out and signed in,
+    thirty-six addresses in two passes, and looked at every picture before it answered. Six sheets of twenty-four
+    pages went to him, the finds named first.
+    - (a) IN THE LOOK: Home down its whole road; Create's first screen; the Gallery and its collection pages; the
+      Compendium and its section pages; About; the Guide; the Roadmap; the Terms; the Privacy page; the First Hundred;
+      the Library; the Account's seven sections; the three sheets of the sign-in (sign in, register, reset); the new
+      password's page; the page that verifies a mail address; the notice of no such page.
+    - (b) KEPT, by his earlier rulings: the Realm's closed door; the launch skin's buttons; About's two diagrams;
+      three paintings over the six rungs of size (his order in the decision queue's section 934.32). LEFT BY THE
+      CHAIR, his to strike: the pale blue ground that marks the narrator's features, one mark used the same way on
+      every page. ON THE PLANS' PAGE THAT IS NOT THE SITE'S ROADMAP'S WORD: its entry for that page takes out the
+      third plan's own tint, one style for every plan. The chair read that entry after the walk; find (iv) of (c)
+      already puts every plan on the paper, and the tint is ruled with the roadmap's whole read (point 12).
+    - (c) THE EIGHT FINDS, EACH RULED, EACH HIS TO STRIKE. (i) THE DM SCREEN'S PAGE (`/screen`) is the old look whole:
+      a rounded card with a shadow, a head in the browser's own face. RULED: rebuilt in the look. (ii) THE FOUNDERS'
+      HALL stands on a hard-edged box. RULED: the dissolving paper. (iii) THE PURCHASE CHECK'S PAGE draws a warning
+      icon on a hard white box. RULED: no icon; the dissolving paper; no word of it moves. (iv) THE PLANS' PAGE prints
+      its first two plans and the founders' block straight on the picture, the third plan alone on a ground. RULED:
+      every plan and the founders' block on the paper; the repository's sample of the page is the target (T-32 point
+      4), measured first, nothing else changed unruled. (v) THE GALLERY'S INVITATION closes by an icon alone. RULED:
+      it prints "Dismiss" (T-42 point 4). (vi) THE COMPENDIUM'S SECTION PAGES draw a magnifier in the search field;
+      its first page draws none. RULED: not drawn. (vii) HOME'S FIRST DEMONSTRATION prints the population in a rounded
+      pill. RULED: the kit's plain label. (viii) THE ACCOUNT'S SUBSCRIPTION SECTION sets its three tiles on three
+      tints. RULED: one ground.
+    - (d) WHOSE: (i) and (iv) to (viii) are LOOK SITE 4's, by its start file in this entry's commit. (ii) and (iii)
+      are the ground's lane's, two grounds more by the generator's rows: named to DOSSIER GROUND 3 by message for
+      after its present unit if its line holds, else for its successor.
+    - (e) FOUND EARLIER AND ALREADY WITH A BUILDER (T-43 point 6 and this entry's point 5): the sign-out's red bar,
+      the reveal's tile, the Library's search mark and its white panels, the feedback panel's close, the profile's
+      round picture.
+    - (f) THE WALK'S LIMITS, told to him: a desk's width alone (a phone's width is the builder's walk); the preview
+      has no server, so two notices of an unreachable service are the preview's own; the Terms and the Privacy page
+      print "under review", which waits on the lawyer's reading, the owner's.
+    - (g) THE CHAIR'S OWN FAULTS IN THE WALK, by rule 18: its first pass asked for an address the routes' table does
+      not hold for the Guide and pictured the notice of no such page; the second pass took the Guide at its own
+      address (`/about/guide`) and thirteen addresses more. TWO WOULD-BE FINDS WERE DROPPED ON A CHECK OF THE CODE
+      BEFORE HE WAS TOLD: two sample towns sharing one painting is his own order ((b)); the Gallery's sort control is
+      in the site's own face (the one head in a browser's face on any walked page is the DM Screen's).
+  - 2. THE EQUAL BANDS BUILT (T-43 point 1). FIRST SCREEN 5 BUILT `011abfc9c10241dec92700b147833ea16640c641` and
+    closed: the bands at `4ba6a9393efc0c5309303d2b61414248e5ea7f45`, its STATE and its table of old beside new at
+    `9476656cdac4f0644c6f2a847d2cee6842050f38`, the struck form's two cases the chair signed to leave taken out at
+    `24dcf8b6c0b672f0d528fdf3b1fb4f06a8f3fe6f`.
+    - (a) THE CHAIR'S OWN MEASURE on its joined preview, a saved page, open, hidden and opened again, on two groups of
+      tabs. At 1,440 the sheet stood 224 to 1,216 (992 wide) in every state and the box 32 to 224; hidden, the ribbon
+      alone stood 140 to 248, its near end 24 inside the sheet's side edge. At 1,280 the sheet 224 to 1,056 (832) and
+      the box 32 to 224. At 1,920 the sheet 360 to 1,560 (its cap of 1,200) and the box 168 to 360. At 1,440 with the
+      setting at the right side the same sheet, the box 1,216 to 1,408 and the ribbon 1,192 to 1,300. The index's row
+      kept one line at every width, the Systems group's among them; no horizontal scroll at any. ALL AS T-43 POINT 1
+      RULES. Five pictures went to the owner.
+    - (b) THE BUILDER'S MEASURE, taken by name: a saved page at 1,280, 1,366, 1,440, 1,536 and 1,920 as (a) reads; the
+      box's block asks a frame of 51rem; re-aimed on T-25 point 2's conditions: the place faults' cases, the side
+      setting's mirror, the live rail's shut form, the bookmarks' desk block; six browser files 26 of 26; the frame's
+      cases 72 of 72; the base's own reds by name: `powerKindNameReads` 1, `phoneChromeFloor.census` 3,
+      `presumptionClasses.walker` 1, `playerFilesAtRest` (f) 1. It could not confirm the row of eight tabs at 1,280 on
+      its own lane, the index being another lane's; the chair's preview holds both lanes and showed one line ((a));
+      the joined tree's check stays owed.
+    - (c) THE FIRST PAINT, TAKEN AND SIGNED under T-43 point 2 (a). Raw, gzip and Brotli: the merge's first parent
+      1,308,091, 411,492, 344,628; the merge of the ground 1,308,350, 411,548, 344,623; the tip 1,308,350, 411,558,
+      344,668. From the merge to the tip the entry's closure is byte-equal once the hashed names are masked. The raw
+      rise of 259 falls at the ground's merge and is listed for the one signing as the ground's own.
+    - (d) SEEN ON THE PICTURES AND RULED, his to strike: WITH THE BOOKMARKS AT THE RIGHT, THE CARD OF NEXT STEPS
+      STANDS AT THE OPPOSITE CORNER (the left), so that it never lies under the box; named to the draft actions' lane.
+      Left as T-43 point 1 (f) left it: the card's overlap of the sheet's edge with the bookmarks at the left.
+    - (e) FOR THE JOINER, signed in advance as T-39 point 6 words `DossierRail.jsx` ("both sides kept"): where the
+      bands meet the draft actions' lane, the slide's state leaves and the draft's lead keeps its three lines (the ref
+      to the row's menu, the opening of the box, the opening of the menu); no reader of the slide's state is left. The
+      chair's preview was resolved so, and its build passed.
+  - 3. WAR BUILT. LOOK WORLD B 2 pushed War whole at `a32a9716c11b806ecfcfe832b7414b36d111cf81`, rebuilt in place in
+    the kit's devices, and its six section heads' addresses at `0543c38d5ff49402825b6d9425acaa4ab541b7c1`
+    (`war-standing`, `war-wars`, `war-muster`, `war-units`, `war-treaties`, `war-beliefs`; one guard case red first,
+    one plant).
+    - (a) ITS MEASURE, in its own words, taken by name: the tab is mounted by the tab switch alone, on four faces; a
+      reader's face reads no campaign; what the maker alone sees stays under its one condition, unchanged; the paid
+      door is not touched. No line under the security folder changed.
+    - (b) ITS RUNS: the walk 56 of 56; 38 files, 1,110 cases, 22 red and each the base's own by name; raw colours
+      1,121, unchanged. LISTED FOR THE ONE SIGNING: the no-clamp walker's row for the War tab leaves and its floor
+      falls from 5 to 4.
+    - (c) THE TALLY: TWENTY-THREE OF THE TWENTY-FOUR TABS. LEFT: Rumors and News, upon the rumors' chain (T-42 point
+      10).
+    - (d) OWED: the chair's read of `9b1f297e..0543c38d` before War is named to a joiner; its picture for the owner;
+      the rule of thirty-six, which its builder takes next.
+  - 4. CLOSED SINCE T-43, each lane's STATE and RESUME PLAN current at its tip:
+    - (a) LOOK PANELS 1 at `fbfb2a8e449e4c90dbc8affbd2102dd999dbb209`: parts 1 to 3 of its nine; the dialog-exit
+      walker's red cured on its lane. FALLEN, for the one signing: the rgba ceiling 155 to 151, the tinted callouts'
+      158 to 156. FOR THE JOINER: the prose numerals' 3 red cases are the base's.
+    - (b) LOOK NOTES C 1 at `62b15eded77e66ef121b7e2189aa33bc7b95ecd9`, its documents alone to
+      `54b84000db0fd54ca3420c778b19b055e46f1a51` (the focus ring listed as a named difference, T-43 point 4 (d)). ITS
+      STOP AT THE FIRST PAINT IS SIGNED by T-43 point 2 (a): raw 1,307,895 equal; gzip 411,429 to 411,420; Brotli
+      344,409 to 344,469; the entry byte-identical once the hashed chunk names are stripped.
+    - (c) LOOK SITE 2 at `b564d473df43ca321efbcb5cc7b3b3bdcb7c3ea9`, its STATE alone to
+      `fc77a2535df5f15a928e677142e2d40a39fd646c`: the account's cards and switches, the Library's toolbar, the
+      purchase sheet's icons, the ruled words' table, and its walk of the header's and footer's pages at 1,366 and 390
+      (the Compendium, the Guide, the Roadmap, the Terms and the Privacy page: none owed; the Realm's door, About's
+      schematics and the plans' launch skin: stay). The chair's own walk at 1,440 found more (point 1).
+    - (d) TABS SWITCH C 4 at `703f18c50b53ed21911a5897128f01f5e21e75dd`: every one of its eight files cured; lint's 28
+      files and 61 cases red are the join's table and three; the raw colour count fell 1,168 to 1,110; the first
+      paint's raw figure 1,327,920 equal. IT LEFT FIVE ROWS FOR THE CHAIR'S SIGNING, AND THE CHAIR SIGNS ALL FIVE AS
+      PROPOSED, each on T-25 point 2's conditions. (A) The food balance's bar case leaves whole, its figure held by
+      the gate's own arm. (B) The case of every channel is re-aimed to the account's rows: the track's lines leave;
+      the three labels are read as the account's rows with their figures; the two sentences and the closing sum stay.
+      (C) The case of trade alone is re-aimed: the runs' lines leave; the absence stays, anchored on a row that is
+      present. (D) The revenue's description is re-aimed: the whole text and no clamp stay; the cell is the account's
+      item, its name the title, its note the description; the one difference is named in the lane's table of old
+      beside new. (E) The name columns' walker: the one site takes `card` in the Power lane's form for the kit's roll.
+      TABS SWITCH C 5 builds the five, by its start file in this entry's commit.
+    - (e) FIRST SCREEN 5 (point 2).
+    - (f) LOOK PANELS B 1 at `e6f96ba4f053faedbe47b926327efdfefc6122b7`: the edit face's panels through its part 2.7
+      (the narrator's inline card, the provenance block, the neighbour's link and the network, the edit of names, the
+      panel of coherence, the pending intentions), then the icon-alone controls' words. WORDS FOR THE OWNER'S VETO:
+      "Dismiss" and "Remove" where an icon stood alone; the network's head in the kit's sentence case ("Neighbour
+      network", with its count). Raw colours 1,099 to 1,092. The base's reds by name: the prose numerals' 3,
+      `observedShapeReaders.walker` 6 of 47. NOT BUILT, its successor's in this order: its parts 2.8 to 2.11, the card
+      of a regeneration's changes, the versions' comparison panel, the edit shell, the session screen but its faith
+      block. ITS OWN FAULT, told by it: one push of an equal head, stopped by itself; nothing reached the remote. FOR
+      THE JOINER: `SettlementDetail.jsx` meets the first panels' lane in one import line.
+    - (g) RUMORS REDESIGN 5 at `d33a97cdd1142bc3d3151b440db750486b1f7105`. Its unit 2's measure was taken by message
+      alone and nothing of it is in any file. ITS STOP AT ITS UNIT 3 (a) WAS RULED AND IS BUILT: the hand row for the
+      rumors' lines; THE HAND CEILING RISES 83 TO 84 BY THE CHAIR'S SIGNING, for that one row and no other (a ceiling
+      that would rise is a kept stop; this is its ruling, listed for the one signing); the mark set on 48 lines of 16
+      pools as a third cell of their table; the walker 30 of 31 before and 31 of 31 after; one plant; every rumor's
+      words over 528 towns, 2,811 of them, of equal fingerprint before and after; seven files and the lazy edge's 48
+      of 48; no line under the security folder changed. LEFT to RUMORS REDESIGN 6: (c) the five test files' 33 loops;
+      (b) the holes (36, 10 and 4); the measure after; the close.
+  - 5. SEATED SINCE T-43, each by a seating message against T-43's commit: LOOK PANELS 2 at 04:44 UTC on
+    `lane/look-panels-2026-12-14` at the tip of point 4 (a); DOSSIER GROUND 3 at 04:45 on
+    `lane/dossier-ground-2026-12-14` at `31cfe5fe274371fa08c58c9320cab26ac6a2e955`; LOOK SITE 3 at 04:46 on
+    `lane/look-site-2026-12-14` at the tip of point 4 (c), with three finds more in its seating (the browser's own
+    clear mark in the Library's search; the reveal's tile; the sign-out's bar); NAMES ROWS B 7 at 04:48 on
+    `lane/names-rows-b-2026-12-14` at `c58f4c6b1712833164c80720376d19cbee0609a0`; LOOK PANELS B 2 at 05:04 on
+    `lane/look-panels-b-2026-12-15` at the tip of point 4 (f), its order its predecessor's unbuilt list; NAME FORMS
+    MEET 3 at 05:05 on `lane/name-forms-build-2026-12-13` at `a44b00713b2e5372900194357aaaa4da6378027e`, the third
+    lane read by name at `04993de898ecf1d854ab79ea859e519e43041df1`. NINE BUILD AND ONE PLACE IS FREE at this writing;
+    LOOK NOTES 1 holds idle and is not counted (T-37 point 1).
+  - 6. READ, SIGNED OR TAKEN BY THE CHAIR:
+    - (a) READ AND SIGNED: DRAFT ACTIONS 2's three pushes (`7f0b5bf737446b191aba3c95ccdcbcdf59795c5a`,
+      `c158dbe4dd1ef61f6560fdfb3443753eacf8c813`, `38ff5faa258914ce7e7f25766c1713c2cb641e20`). The third: the dark bar
+      is pinned at the header's painted foot, two higher, so that no strip of the scrolling page shows between them;
+      red first by a browser case, its plant red. FOR THE JOINER: the bar's foot stands two higher at every width, and
+      the bookmarks' pin follows it.
+    - (b) RULED by message before its close, FIRST SCREEN 5's three questions: the first paint on the one masked proof
+      (point 2 (c)); the struck form's two cases leave (the paper of a margin inside the sheet is a struck form, T-36
+      point 1); no new condition is put in `DossierRail.jsx` for the bar's pin, which is the joiner's meeting ((a)).
+    - (c) TAKEN, THE CHAIR'S READ OWED: LOOK SITE 3's unit 3 at `3f547eda31bcd0e0a263bc72f2d95f8389b956f9` (in the
+      Library's list "Open" is the kit's plain word; a saved settlement's status reads "Saved", never "Draft"; the
+      search field stands on the paper's token) and its first find at `81fe4157d7cd8e0a559e23f1b54ecbf129b6e050` (the
+      search no longer draws the browser's own clear mark, and the word "Clear" alone clears; one rule in a sheet of
+      the Library's own; no word moved), its second at `98bec589569ad74b9d089cdadfb6bdb1cd687c29` (the password
+      field's reveal stands on the field's own ground) and its third at `dcfd136d516a60710ec1d8b4da87a2da4ab9671a`
+      (the account's "Sign out" is a quiet control as wide as its words).
+    - (d) TAKEN, THE CHAIR'S READ OWED: NAMES ROWS B 7's unit 3 at `4a7482e90b327c7d004f1a2b3cbe453169746762` (the
+      Steppe-inspired Graveyard) and its unit 4 at `1fe52def885bbee77f0213515a44e5362cf8eed4` (the
+      Mesoamerican-inspired Porters' hall, T-20 point 4 (c): each line that names the porters declared and needing an
+      open route, its twin in the plainest words; red first 2 of 790; three plants; 37 files, 1,337 of 1,344, the 7
+      the base's). ITS TWINS ARE FOR THE CHAIR'S READ AND THE OWNER'S STRIKE, old beside new in its lane's file of
+      built twins; the hall's face is named and not built, having no signed word.
+  - 7. THE JOINER. FIFTH JOIN 12 built the one case's wait as T-43 point 3 rules it and reports that case five of five
+    alone and three of three under load, the security folder's read running at 05:06 UTC. AT THIS WRITING BATCH TWO IS
+    NOT PUSHED: the join's lane stands at `f6977b10a6c54f15faf19f79d9c02c151ca69727`. Its push stands on T-43 point
+    3's conditions and no other; its close and JOIN CURES 14's seating follow it.
+  - 8. THE CHAIR'S JOINED PREVIEW (never pushed). Merged since T-43: the bands' tip, the site's lane at LOOK SITE 3's
+    unit 3, and both panels' lanes at their closes; one meeting (point 2 (e)); the outlines' generator checked, nine
+    outlines; the build passed. NOT YET IN IT: War, the draft actions' later pushes, the site's finds after its unit
+    3, and every lane seated in point 5 that has not pushed. FOR THE JOINER, by name: `SettlementDetail.jsx` at the
+    two panels' lanes' meeting (point 4 (f)); the dialog-exit walker stays red on the second panels' lane until it
+    meets the first (point 4 (a)); the no-clamp walker's file meets at War's merge, where its floor is the count of
+    the rows left after every lane's row is out (point 3 (b)). AT THIS ENTRY'S WRITING War and the site's three finds
+    are merged into the preview too (one meeting, the no-clamp walker's file, outside the product's source), and its
+    build passed.
+  - 9. TOLD TO THE OWNER since T-43, in plain words: the walk and its eight rulings (point 1); the bands built, with
+    the measure and the pictures (point 2); War built and the tally (point 3); "Sign out" a plain button of the common
+    size; the reveal a plain word with no tile; the browser's own clear mark gone from the Library's search; "Open"
+    and "Saved" in the Library's list; the five rows signed; the rumors' part built. CORRECTED BY NAME, rule 18: T-43
+    point 7 said of the state bar's head in sentence case and of the provenance labels' colon that each had been told
+    to him; they had not; he is told both at this entry's writing, his to strike. OWED TO HIM: the porters' twins
+    (point 6 (d)); "Dismiss", "Remove" and the network's head (point 4 (f)); War's picture.
+  - 10. BRIEFS IN THIS ENTRY'S COMMIT, each by pointer to its predecessor's start file and RESUME PLAN:
+    `prompts/START-RUMORS-REDESIGN-6.txt` (security, by guarantee; its measure's wording by message alone after its
+    seating, with its predecessor's rulings), `prompts/START-TABS-SWITCH-C-5.txt` (the five signed rows, the pictures,
+    the close), `prompts/START-LOOK-SITE-4.txt` (the finds of point 1 (c) that are its).
+  - 11. THE ORDER OF PLACES NOW (point 12 may add to it): RUMORS REDESIGN 6 takes the free place at this entry's push;
+    TABS SWITCH C 5 the next freed; LOOK SITE 4 at LOOK SITE 3's close; JOIN CURES 14 after the joiner's push or
+    close, the People lane's own reds first after its merge (T-43 point 11); NAMES PAIR 7; the successors of the draft
+    actions', the ground's, the two panels', the names' rows' and War's lanes as each closes with units left; PLAYERS
+    GAIN BUILD 5 once the rumors' lane's close is read; the builder of Rumors and News after the rumors' chain; then
+    the veil's lens and lane, the East-Asian-inspired culture made two, and the two African-inspired cultures last,
+    their rows shown to the owner first. THE JOINERS AFTER THE BUILDING (T-38 point 2).
+  - 12. THE OWNER'S NEXT QUESTION, in his words: "um can you read the new look's roadmap in the repository and see
+    what has yet to be done?" THERE ARE TWO ROADMAPS ON THIS RECORD: the dossier's
+    (`docs/chair/2026-12-04/fifteenth/dossier-look-research/ROADMAP.md`) and the site's
+    (`docs/chair/2026-12-05/sixteenth/site-look-research/roadmap/SITE-ROADMAP-DRAFT.md`: ten waves, a page by page
+    list, thirty-eight plain defects). THE CHAIR READ THE SEQUENCE OF EACH AND SET EIGHT READERS OF ITS OWN, helpers
+    in its own container that change nothing, each on one part of a roadmap, to check every ask against the joined
+    preview's tree and its served build. Their tables are data; the chair checks them before he is told. His answer,
+    and what it adds to the order of places, come in the next entry.

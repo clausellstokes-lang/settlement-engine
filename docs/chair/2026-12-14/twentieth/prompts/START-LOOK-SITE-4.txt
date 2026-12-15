@@ -1,0 +1,74 @@
+LOOK SITE 4: the start file (a BUILDER of the twentieth chair, the successor on `lane/look-site-2026-12-14`: the
+Library's finds and the sheets' words are built; THE FINDS OF THE CHAIR'S WALK OF EVERY OTHER PAGE are yours; SECURITY
+CLASS, BY GUARANTEE; BY POINTER; written 05:28 UTC on 2026-12-15)
+
+You are LOOK SITE 4, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/look-site-2026-12-14`. Your predecessor is closed and you are the lane's one
+writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout first. Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`, never forced, never with --no-verify,
+never an equal head, only from the repository's root. NO PULL REQUEST, EVER.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-3.txt` on the record BINDS YOU WORD FOR WORD, and
+through it the start files it points to and `LOOK-ALL-COMMON.txt`, with your seat's name read for its and your close
+line `LOOK SITE 4 BUILT <sha>` or `LOOK SITE 4 STOP <where>` for its. Read in this order: COMMON-TWENTIETH.md whole;
+of the chair's file T-21 points 1 to 3, T-25 points 2 and 3, T-32 points 3 and 4, T-38, T-42 point 4, T-43 points 2
+(a), 6 and 7, and the entry that briefs you; those start files; this file; then YOUR PREDECESSOR'S STATE ON YOUR LANE,
+WHOLE, above all its RESUME PLAN, which you take up where it stops.
+
+THE GUARANTEE, as your pointer words it: on a page that sells, signs in or shows an account this is FORM AND ONE
+VISIBLE WORD A CONTROL. No message a visitor is shown, no condition, no call, no price, no gate and no order of steps
+changes. The security folder's cases that mount a page you touch are run by name before and after the unit that
+touches it. Anything of what a page withholds, of the sign-in or of a grant is a STOP.
+
+THE CHAIR WALKED EVERY ADDRESS OF THE SITE ON THE JOINED PREVIEW (the entry that briefs you tells it). THESE ARE ITS
+FINDS, AND THEY ARE YOURS, a commit each, red first with one plant, in this order:
+(a) THE DM SCREEN'S PAGE (`src/components/screen/DmScreen.jsx`, the address `/screen`; NOT the session's screen, which
+   the panels' second lane holds). Measured first, in one table by message: its blocks, the part that draws each, and
+   whether that part is the page's own or a shared small part. At the walk its empty state drew a rounded card with a
+   shadow and a head in the browser's own face. The page's own rules are brought to the look: no rounded corner, no
+   shadow, the site's own faces on every head. A FAULT THAT LIES IN A SHARED SMALL PART under
+   `src/components/primitives/` IS NOT YOURS (the panels' lane holds that folder): list it for the chair by the part's
+   name and go on.
+(b) THE PLANS' PAGE (the address `/pricing`). THE REPOSITORY'S SAMPLE OF THIS PAGE
+   (`src/components/organic/samples/PricingSample.jsx`) IS THE TARGET (T-32 point 4): measure first, in one table by
+   message, each difference between the sample and the page as built, and change nothing for a difference the chair
+   has not ruled. THE SITE'S ROADMAP'S ENTRY FOR THIS PAGE is read beside the sample
+   (`docs/chair/2026-12-05/sixteenth/site-look-research/roadmap/SITE-ROADMAP-DRAFT.md` on the record, its entry 4.G1
+   with the decided column of its section 7.1): your table says, for each line of its Add and of its Take out, built
+   or not built, and the chair rules on the rows. ONE IS RULED NOW: the first two plans and the founders' block print
+   straight on the page's picture with nothing under them, while the third plan alone stands on a ground. EVERY PLAN
+   AND THE FOUNDERS' BLOCK STAND ON THE PAPER (the one paper's token). The launch skin's buttons stay as they are, by
+   the owner's ruling.
+(c) THE GALLERY'S INVITATION: its dismiss is an icon alone. It prints "Dismiss" (T-42 point 4), its spoken name
+   unchanged by one letter.
+(d) THE COMPENDIUM'S SECTION PAGES: the search field draws a magnifier; the Compendium's own first page draws none. It
+   is not drawn.
+(e) HOME, the first demonstration: the mark that prints the population is a rounded pill. It is drawn as the kit's
+   plain label, its words unchanged.
+(f) THE ACCOUNT'S SUBSCRIPTION SECTION: the three tiles (the tier, the credits, the saves) stand on three tints. They
+   stand on one ground, the paper's token; no word and no figure moves.
+EACH FIND'S WORDS A PERSON READS ARE LISTED OLD BESIDE NEW FOR THE OWNER'S VETO; only (c) changes one.
+
+NOT YOURS, and named so you do not open them: THE FOUNDERS' HALL'S PAPER AND THE PURCHASE CHECK'S PAGE (their ground
+is the ground's lane's: T-44); the feedback's panel's close and the profile's round picture (the panels' lane's); the
+launch skin; the Realm's closed door; the map.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first message, which asks nothing: your lane's tip read by name and equal to your seating
+   message; `npm ci`; the three gates; your predecessor's base figures taken by name (COMMON point 16 (d)). Do not end
+   your turn there.
+2. WHAT YOUR PREDECESSOR'S RESUME PLAN LEAVES, in its order, a commit each.
+3. THE FINDS (a) to (f) above, in that order.
+4. PICTURES by T-32 point 3: at most four a page, of the new form only, in the site's own faces (wait for the faces
+   `src/index.css` names and assert them before each shot). The chair takes the owner's pictures itself.
+5. THE CLOSE, as the common file words it: `tests/lint` and `tests/design` whole once beside the base; the first
+   paint's figures old and new (T-25 point 3 as T-43 point 2 (a) reads it); STATE and its RESUME PLAN current; FOR THE
+   JOINER by name.
+
+WITH EACH PUSH, one line: what moved in words, the reds by name, every changed line under the security folder old
+beside new (none is expected), the sha, and your context by your own estimate. A CEILING THAT FALLS is listed for the
+one signing and is not taken again; a ceiling that would rise is a STOP.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name, your STATE's RESUME
+PLAN current at every push so that a successor on another account starts alone.
