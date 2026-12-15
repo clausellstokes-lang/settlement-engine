@@ -3,7 +3,7 @@
 The lane `lane/look-world-b-2026-12-14`. LOOK WORLD B 2, a builder of the twentieth chair, SECURITY CLASS, by guarantee,
 seated at 04:32 UTC on 2026-12-15 at `9b1f297e32734ef1caadc6590eb8690db23cc405` (LOOK WORLD B 1's close). Start file:
 `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-WORLD-B-2.txt` on the chair's record at `67c5e96adfd8`, sha256
-`d0c01468...cd1b54b`, matched. Written 05:02 UTC on 2026-12-15; made current 05:11 UTC.
+`d0c01468...cd1b54b`, matched. Written 05:02 UTC on 2026-12-15; made current 05:11 UTC and 05:18 UTC.
 
 ## LOOK WORLD B 2: WHERE IT STANDS
 
@@ -21,8 +21,15 @@ seated at 04:32 UTC on 2026-12-15 at `9b1f297e32734ef1caadc6590eb8690db23cc405` 
   guard, `dossierDepthTabs`, `treatyDossierTab`, `treatySuccessionDossier`, `doorsCuresTeasers`, `tierViewerRender`,
   `dossierHouseTwins`, `summaryTabPhase2`, the two walkers of names and nowraps, and the security file: 104 cases, the
   base's two `nameListColumns` reds alone. No word changes.
-- UNIT 4 (the rule of thirty-six), UNIT 5 (pictures, the table), UNIT 7 (the close): NOT YET. RUMORS AND NEWS: NOT
-  BEGUN (the chair's record says when).
+- UNIT 3 pushed at `0543c38d5`.
+- UNIT 4, THE RULE OF THIRTY-SIX: `e2e/war-tab-column.spec.js`, one browser case on the maker's own saved page of a
+  village (no campaign holds it, so the tab prints its teaser, the face every new maker meets): the leftmost ink of the
+  War tab stands at least 36 px inside the tab's panel's left edge at 1,280 and at 1,440. MEASURED in this container
+  (a scratch config pointing at the container's browser, traces off, never committed): 48 px at both widths at this
+  tip; the old tab stood at 39 at both (read with the case's kit-page anchor loosened in a scratch copy, since the old
+  tab is no kit page; with the anchor the case is red at the base). PLANT: the teaser moved 13 px left reads 35 at both
+  widths and reds the case (12 px reads 36 and holds, the line itself); out, the sheet's sha256 equal.
+- UNIT 5 (pictures, the table), UNIT 7 (the close): NOT YET. RUMORS AND NEWS: NOT BEGUN (the chair's record says when).
 
 ## WAR, THE MEASURE AND THE BUILD
 
@@ -81,6 +88,8 @@ FOLDER CHANGED. Raw colours: 1121 by this tree's walk (the exact budget green), 
 | `src/styles/organicWarFaith.css` | the `.lk-war-` rules added (the lane's own sheet) |
 | `tests/ui/warLookMount.test.jsx` | NEW: the mount guard |
 | `tests/lint/noClampOnDossierText.walker.test.js` | `WarTab.jsx`'s nowrap row left; the registry's floor 5 to 4 |
+| `tests/ui/warLookMount.test.jsx` (unit 3) | one case more: the six heads' addresses, listed by the frame's door |
+| `e2e/war-tab-column.spec.js` | NEW (unit 4): the rule of thirty-six, at 1,280 and 1,440 |
 
 ## LOOK WORLD B 2: FOR THE READER (what War reads on a reader's page)
 
@@ -111,8 +120,7 @@ id printed.
    and `-B-2.txt` (or your own start file), the chair's entries T-21 to T-43 that name LOOK WORLD B; then this file and
    `OLD-NEW.md`.
 2. Fetch this lane by name; `npm ci`. The base figures above are yours (COMMON 16 (d)).
-3. THE NEXT UNITS, each pushed alone (units 2 and 3 are pushed): (4) The rule of thirty-six: one browser assertion at 1,280 and 1,440 that the tab's text column
-   begins at least 36 px inside the sheet's side edge (the kit's page gives 41). (5) At most four proof pictures of the
+3. THE NEXT UNITS, each pushed alone (units 2, 3 and 4 are pushed): (5) At most four proof pictures of the
    new form, in the site's own faces; else the chair's pictures stand in (T-41 point 4) and the walk above is the table.
    (7) The close: `tests/lint` and `tests/design` whole beside the base; the first paint's three figures; STATE.
 4. A base worktree for a walk: `git worktree add --detach <scratch>/base-wt <base sha>` with a link to `node_modules`; a
