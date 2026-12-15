@@ -77,12 +77,57 @@ closure, seven of eight files byte-equal; the entry differs by THIS PAGE'S OWN t
 in `pageBackgrounds.js` (its wash and its three pages, eager config) and the name of the Compendium's stylesheet
 (`compendiumPage.css`) in the preload table, with the table's index numbers moved by one. LISTED FOR THE ONE SIGNING.
 
+## THE ORDER AFTER T-47 TO T-49 (read on the record at `53523cc84`)
+
+T-49 point 10 names the strict pass's unit E (`prompts/STRICT-E-COMPENDIUM.txt`) this lane's next unit after its
+merge; T-49 point 12 (b), the owner's correction, seats a unit of the strict pass on a surface only when that
+surface's look stands joined, the look built and merged whole first. A CHOICE TAKEN under N-96 (b), the chair's to
+strike: THE LOOK FIRST. The sections left are built in the page's form, their words unchanged (LOOK-ALL-COMMON C);
+the plain pass of T-46 and T-47 and the strict pass of T-49 come in unit E, after the look stands joined. Unit E's
+file and its read's rows stand on the record for whoever holds it.
+
+## UNIT 4: THE SECTIONS LEFT
+
+### ECONOMY (`/compendium/economy`): BUILT
+
+THE FORM, on the Institutions page's pattern (`CompendiumRoll.jsx`; no new device): the reading sheet; the section's
+line "How prosperity is produced, traded, and stressed." moved up as the deck (`REBUILT_SECTIONS.economy`), as the
+Institutions page's line was; an index of its classes (`nav.sg-index`, labelled for a screen reader "Economy by class":
+AN ADDED SPOKEN LABEL, for the owner's veto), each ladder's concept with its count of levels, then "Exports & Imports";
+one `section` a class: its h2 with its anchor (`class-<concept>`), its blurb, and its levels as rows of a ruled roll,
+each folding its reading; "Exports & Imports" a head and its paragraph. The anchor `#economy` kept. The ladders' and
+the card's coloured left stripes and accent inks gone (the roll's one ink).
+THE SEARCH: a class is shown whole when the text it printed before its rebuild holds the typed string, as the panel's
+filter kept each ladder and the card whole; its rows open; the index counts the rows shown.
+MEASURE, by execution, the join's tip `997fec6966` in its own tree beside this tree (jsdom, the panel's own filter):
+| Word | Classes shown, the join and this tree alike |
+|---|---|
+| trade | Prosperity, Chain Status, Coherence Check, Food Security, Exports & Imports |
+| food | Food Security |
+| chain | Prosperity, Chain Status, Exports & Imports |
+| surplus | Prosperity, Food Security, Exports & Imports |
+| stock | Exports & Imports |
+| import | Food Security, Exports & Imports |
+Every class whole (all its levels) on both. THE CENSUS: 476 = 476, the economy's ten entries landing on `#economy`.
+RED FIRST: `tests/ui/compendiumGrammar.test.jsx`, two new cases ("the Economy section on the Institutions page's
+pattern"): RED 2 of 2 at `1a72dfb64`; GREEN 21 of 21 after. PLANT (the search not narrowing the classes): RED 1;
+restored, sha256 equal.
+RE-CAST ON T-25 POINT 2's CONDITIONS: `tests/ui/compendiumPanel.smoke.test.jsx`, "the Economy filter shows a band
+ladder WHOLE": the title read as the class's h2 and its bands as the roll's rows (at least five), its assertions
+unchanged (under "poor" the ladder and its title shown, nothing inside hidden). Positive control: the case finds the
+title and the rows. PLANT (the rows set straight in the class without their roll): RED; restored, sha256 equal. No
+line under the security folder changed.
+Gates by name: the 57 named files with `presumedThings`, `slugifyIdiomBaseline`, `oneDoorOneMark`,
+`compendiumBandLadders`, `compendiumFoodSecurity`, `supplyDisruptedWord`: red only the join's own (doorSites 1,
+phoneChromeFloor 2 with its drift rows equal to the join's, institutionLabelSeam 2, observedShapeReaders 6,
+houseDescReadCensus 1).
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
 |---|---|---|---|
 | The first paint (the page's own rows and stylesheet name) | raw 1,307,895; gzip 411,429; Brotli 344,409 | raw 1,308,167; gzip 411,472; Brotli 344,548 | `tests/build/vendorPdfLazy.test.js` (the closure's budgets) |
-| `rawColorLiteral` budget (a shrink, banked) | 1121 | 1094 | `tests/lint/rawColorLiteral.test.js` |
+| `rawColorLiteral` budget (a shrink, banked) | 1121 | 1094 at the merge; 1093 at Economy | `tests/lint/rawColorLiteral.test.js` |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -91,6 +136,7 @@ in `pageBackgrounds.js` (its wash and its three pages, eager config) and the nam
 | `tests/ui/compendiumGrammar.test.jsx` (the deck's pin) | "Every institution the simulator can generate, and what selects it." | "Every institution a settlement can hold, and what selects it." | the join's ruled words |
 | `tests/ui/compendiumGrammar.test.jsx` (the Tiers & Routes words pin) | 2,142 chars, `e39a4a66...` | 2,149 chars, `d750cfe1...` | the join's ruled sentence on the threat, alone |
 | `tests/ui/compendiumEntryCensus.test.jsx` (the census's reading of its pin) | 556 entries | 476: less the 80 a shut door withholds; one name by id | the join's N-122 point 5 (b) and its renamed entry |
+| `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row | floored 193 | floored 192 | the Economy section's lead line left its floored chrome size (moved to the deck) |
 | `tests/ui/compendiumGrammar.test.jsx` (the inline arm's skip) | the launch pill | the launch pill and the door's mark in its place | the join's ONE DOOR, ONE MARK; a CHOICE TAKEN under N-96 (b), the chair's to strike |
 
 ## FOR THE JOINER (the meeting rule of T-45 point 2 (b))
@@ -102,25 +148,27 @@ files of the Compendium: its slice is to be met against this lane's form by file
 
 ## RESUME PLAN (a successor starts here, alone)
 
-DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates, cures in the commit carrying this STATE).
-NEXT, in order (the start file's units 4 to 7, with T-46 point 2 binding):
-1. Before each unit fetch the chair's record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`)
-   and read every entry newer than T-46 that names SITE-PAGE COMPENDIUM 11 or this lane.
-2. THE PLAIN PASS, A SECTION AT A TIME (T-46 point 2 (d)): for each section, before it is built, one table of every
-   sentence, label and line of the app's own it prints at 1,440 and 390 in every state (kind; verdict STAYS, SHORTER,
-   ONCE or GOES) goes to the chair by message, and that message ENDS THE TURN. The entries' own text is not this seat's.
-3. UNIT 4, THE SECTIONS LEFT, in the first page's order, a commit each, on the Institutions page's pattern
-   (`CompendiumRoll.jsx`: `SectionIndex`, `RollGroup`, `RollRow`, `RollFacts`; a section added to `REBUILT_SECTIONS`):
-   economy (`EconomyTab`, ten entries, all landing on `#economy`: four concept entries and the ladders), powers
-   (`PowerTab_`, 32), magic and religion (`ArcaneTab`, 8), stress (`StressTab`, 10), calamity (`CalamityHub` in
-   `CatalogHubs.jsx`, 4), neighbours (`NeighbourTab`, 12), operations (`OperationsHub` in `RegistryHubs.jsx`, 78 shown
-   while the doors are shut), living world (`SystemsHub` in `RegistryHubs.jsx`, 25), the A to Z (`AtoZIndex` in
-   `CompendiumDashboard.jsx`). Tiers and Institutions are built. `CatalogHubs.jsx`, `RegistryHubs.jsx` and
-   `primitives.jsx` are not named in the start file's list of the page's files: named to the chair at the merge's push.
-   For each: the census equal; five words' search rows equal to the join's; every address lands.
-4. UNIT 5: the section field draws no magnifier (measure first: the lane's `searchField` draws none; a case holds
-   it); an entry's name that names another entry with an address is a link (red first, one case following three).
-5. UNIT 6, the floor of writing (SITE-LANES-COMMON F); UNIT 7, pictures and OLD-NEW.md (G), the close (I).
+DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates and cures, `1a72dfb64`), unit 4's
+Economy (the commit carrying this line). The lane's tip is read from `git ls-remote origin
+lane/site-page-compendium-2026-12-08`.
+NEXT, in order:
+1. Fetch the chair's record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`)
+   and read every entry newer than T-49 that names SITE-PAGE COMPENDIUM or this lane: above all the chair's word on
+   THE ORDER (the look first, or unit E first; this seat chose the look first) and on THE FILES NOT IN THE START
+   FILE'S LIST (`CatalogHubs.jsx` for calamity, `RegistryHubs.jsx` for operations and the living world, and
+   `compendium/primitives.jsx`), asked of the chair at the merge's push.
+2. UNIT 4 GOES ON in the first page's order, a commit a section, each as Economy was built (read its section above:
+   red first by two cases in `compendiumGrammar.test.jsx`, the form and the search; the join's rows for six words read
+   by execution in a worktree of `997fec6966` with a scratch jsdom case outside the repository's tests, listing the
+   filter root's shown children; a plant; the census green; the counts it moves banked and listed): POWERS
+   (`PowerTab_` in `CatalogTabs.jsx`: 32 archetypes, its category buttons and their "Clear filter" kept and drawn as
+   the page's controls; the capture ladder; four lists of rows under heads, `Row` from `primitives.jsx`); MAGIC AND
+   RELIGION (`ArcaneTab`); STRESS (`StressTab`, its boxed lead "Stresses Compound" a class's paragraph); CALAMITY,
+   NEIGHBOURS, OPERATIONS, LIVING WORLD, THE A TO Z, as the chair rules their files. A section that will not take the
+   pattern is a STOP with its name and one proposal.
+3. Unit 5 (no magnifier: the lane's section field draws none already, a case to hold it; an entry's name with an
+   address a link, red first by one case following three), unit 6 (the floor of writing), unit 7 (pictures, OLD-NEW.md,
+   the close), and unit E of the strict pass when the chair seats it.
 HOW: gates by `sh scripts/gate-tail.sh`; the e2e spec by a scratch Playwright config outside the repository that spreads
 the repository's config with `launchOptions.executablePath: /opt/pw-browsers/chromium`, one chromium project, the first
 dev server, traces off. The first paint by the entry's static closure as `tests/build/vendorPdfLazy.test.js` reads it.

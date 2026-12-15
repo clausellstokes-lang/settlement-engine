@@ -321,3 +321,70 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     expect(phone[2]).toMatch(/grid-template-columns: 1fr;/);
   });
 });
+
+// ================================================ THE ECONOMY SECTION (SITE-PAGE COMPENDIUM 11) ====
+// On the Institutions page's own pattern (the start file's unit 4; no new device): the reading sheet, the section's
+// line as the deck; an index of its classes (each ladder's concept, then "Exports & Imports"), each counting the rows
+// a search leaves; one h2 per class with its anchor; each ladder's levels as rows of a ruled roll, each folding its
+// reading. UNDER A SEARCH the classes shown are those the page showed before its rebuild (the join `997fec6966`, read by
+// execution in its own tree: a ladder or the card kept whole when its printed text holds the word), each whole.
+describe('the Economy section on the Institutions page\'s pattern', () => {
+  afterEach(() => cleanup());
+  const page = () => render(<CompendiumPanel standalone routeSection="economy" />).container;
+  const LADDERS = CD.bandLadders.filter((l) => l.tab === 'economy');
+  const CLASSES = [...LADDERS.map((l) => l.concept), 'Exports & Imports'];
+  const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
+
+  it('stands on the reading sheet with its line as the deck, an index of its classes, a head and a roll a class', () => {
+    const c = page();
+    const sheet = c.querySelector('.sg > .sg-sheet.sg-sheet--reading');
+    expect(sheet, 'the reading sheet').toBeTruthy();
+    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent).toBe('How prosperity is produced, traded, and stressed.');
+    const root = c.querySelector('[data-compendium-filter-root]');
+    expect(root.querySelectorAll('[id="economy"]'), 'the section\'s landing anchor').toHaveLength(1);
+    const ix = root.querySelector('nav.sg-index');
+    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
+    const heads = [...root.querySelectorAll('section > h2')];
+    expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
+    expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
+    expect([...ix.querySelectorAll('.cx-count')].map((n) => n.textContent)).toEqual(LADDERS.map((l) => String(l.levels.length)));
+    LADDERS.forEach((l, i) => {
+      const sec = heads[i].parentElement;
+      expect(sec.querySelector('p')?.textContent, `${l.id} blurb`).toBe(l.blurb);
+      const rows = [...sec.querySelectorAll('ul.cx-roll > li[data-filter-entry] > details.cx-fold')];
+      expect(rows.map((d) => d.querySelector('summary .cx-name').textContent), l.id).toEqual(l.levels.map((v) => v.name));
+      expect(rows.map((d) => d.querySelector('.cx-body').textContent), l.id).toEqual(l.levels.map((v) => v.reading));
+    });
+    expect(heads[LADDERS.length].parentElement.querySelector('p')?.textContent).toMatch(/^Exports are a settlement's surplus production/);
+    expect(ownInlineBreaches(root)).toEqual([]);
+  });
+
+  it('under a search, shows the classes the page showed before its rebuild, each whole, its counts equal to its rows', () => {
+    const before = {
+      trade: ['Prosperity', 'Chain Status', 'Coherence Check', 'Food Security', 'Exports & Imports'],
+      food: ['Food Security'],
+      chain: ['Prosperity', 'Chain Status', 'Exports & Imports'],
+      surplus: ['Prosperity', 'Food Security', 'Exports & Imports'],
+      stock: ['Exports & Imports'],
+      import: ['Food Security', 'Exports & Imports'],
+    };
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    for (const [q, classes] of Object.entries(before)) {
+      fireEvent.change(field, { target: { value: q } });
+      const root = c.querySelector('[data-compendium-filter-root]');
+      const heads = [...root.querySelectorAll('section > h2')].filter(shownEl);
+      expect(heads.map((h) => h.textContent), q).toEqual(classes);
+      const ix = root.querySelector('nav.sg-index');
+      expect([...ix.querySelectorAll('a')].map((a) => a.textContent), q).toEqual(classes);
+      for (const h of heads) {
+        const l = LADDERS.find((x) => x.concept === h.textContent);
+        const rows = [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
+        expect(rows.length, `${q}: ${h.textContent}`).toBe(l ? l.levels.length : 0);
+        if (l) expect(rows.every((li) => li.querySelector('details').open), `${q}: rows open`).toBe(true);
+      }
+      expect([...ix.querySelectorAll('.cx-count')].map((n) => n.textContent), q)
+        .toEqual(classes.filter((k) => k !== 'Exports & Imports').map((k) => String(LADDERS.find((x) => x.concept === k).levels.length)));
+    }
+  });
+});

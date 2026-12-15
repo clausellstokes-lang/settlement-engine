@@ -98,24 +98,40 @@ export function TiersTab({ _search='' }) {
   </>;
 }
 
-export function EconomyTab() {
-  const mobile = useIsMobile();
+// The Economy page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 11; `CompendiumRoll.jsx`): its line is the
+// deck (`REBUILT_SECTIONS.economy`); an index of its classes, each ladder's concept and then "Exports & Imports"; one
+// head a class with its anchor; each ladder's levels (CD.bandLadders) a ruled roll, each level folding its reading. The
+// words as the page printed them. UNDER A SEARCH a class is shown, whole, when the text it printed before its rebuild
+// (the concept, the blurb, each level's name and reading, joined as the browser joined them) holds the typed string,
+// as the panel's in-place filter kept or hid each ladder and the card whole; the index counts the rows it shows.
+const EXPORTS_IMPORTS = ['Exports & Imports', "Exports are a settlement's surplus production; imports are the gaps its own chains cannot cover. Each trade dependency is graded vulnerable (it leans on open trade routes, so a siege or blockade would disrupt its supply) or critical (already under stress or effectively isolated, running on stockpiles). Import capacity follows the trade route: highest for a port, then crossroads, river, and road, and lowest when isolated."];
+const ladderPrinted = (l) => [l.concept, l.blurb, ...l.levels.map((v) => `${v.name}${v.reading}`)].join('');
+export function EconomyTab({ search = '' }) {
+  const q = String(search || '').trim().toLowerCase();
+  const keeps = (printed) => !q || printed.toLowerCase().includes(q);
+  const ladders = laddersFor('economy').filter((l) => keeps(ladderPrinted(l)));
+  const [eiHead, eiText] = EXPORTS_IMPORTS;
+  const card = keeps(`${eiHead}${eiText}`);
   return <>
     <div id="economy" />
-    {/* Italic descriptor lead-in — the per-tab one-liner that frames the section
-        before its cards. */}
-    <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:BODY, fontStyle:'italic', margin:'0 0 12px' }}>
-      How prosperity is produced, traded, and stressed.
-    </div>
-    {/* The lead concept — prosperity is an OUTPUT, not a dial — renders its full
-        ladder: every rung named with how a settlement at that rung reads (P4). */}
-    {/* Prosperity (output), Priority Bands (the slider grading), Chain Status (the
-        chain-chip vocabulary), and the Coherence Check verdicts all render as
-        ladders from CD.bandLadders. The owner's four Economy examples used to be
-        one-sentence cards that named vocabulary they never enumerated. */}
-    {laddersFor('economy').map((l) => (
-      <BandLadder key={l.id} concept={l.concept} blurb={l.blurb} levels={l.levels} accent={GOLD} />))}
-    <Card title="Exports & Imports" accent='#1a5a28'>Exports are a settlement's surplus production; imports are the gaps its own chains cannot cover. Each trade dependency is graded vulnerable (it leans on open trade routes, so a siege or blockade would disrupt its supply) or critical (already under stress or effectively isolated, running on stockpiles). Import capacity follows the trade route: highest for a port, then crossroads, river, and road, and lowest when isolated.</Card>
+    <SectionIndex label="Economy by class" items={[
+      ...ladders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
+      ...(card ? [{ id: classAnchor(eiHead), word: eiHead, count: null }] : []),
+    ]} />
+    {ladders.map((l) => (
+      <section key={l.id}>
+        <h2 id={classAnchor(l.concept)}>{l.concept}</h2>
+        <p>{l.blurb}</p>
+        <ul className="cx-roll">
+          {l.levels.map((v) => (
+            <RollRow key={v.name} name={v.name} open={!!q}>{v.reading}</RollRow>))}
+        </ul>
+      </section>))}
+    {card && (
+      <section>
+        <h2 id={classAnchor(eiHead)}>{eiHead}</h2>
+        <p>{eiText}</p>
+      </section>)}
   </>;
 }
 

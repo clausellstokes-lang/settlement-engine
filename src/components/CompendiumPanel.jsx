@@ -322,7 +322,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     const q = search.toLowerCase();
     switch(activeTab) {
       case 'tiers':        return <TiersTab search={q}/>;
-      case 'economy':      return <EconomyTab/>;
+      case 'economy':      return <EconomyTab search={search}/>;
       case 'power':        return <PowerTab_ search={q}/>;
       case 'institutions': return <InstitutionsTab config={config} search={search}/>;
       case 'operations':   return <OperationsHub/>;

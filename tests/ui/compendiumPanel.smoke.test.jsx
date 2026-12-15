@@ -232,14 +232,16 @@ describe('CompendiumPanel — decomposition smoke', () => {
 
   // The same rule on a second page measured past five children before the fix: Economy's band
   // ladders (title, blurb, seven bands). "poor" names a band of Prosperity; the ladder shows whole.
+  // In the Institutions page's pattern (SITE-PAGE COMPENDIUM 11) a ladder is a class: its head (an h2), its blurb and
+  // its roll of seven bands; the same guarantee is read of that form: the class shows whole, no band split from it.
   test('the Economy filter shows a band ladder WHOLE ("poor" keeps the Prosperity ladder with its title)', async () => {
     const CompendiumPanel = (await import('../../src/components/CompendiumPanel.jsx')).default;
     const { container } = render(<CompendiumPanel standalone routeSection="economy" />);
     const root = container.querySelector('[data-compendium-filter-root]');
-    const title = [...root.querySelectorAll('div')].find((d) => d.textContent === 'Prosperity');
+    const title = [...root.querySelectorAll('h2')].find((d) => d.textContent === 'Prosperity');
     expect(title).toBeTruthy();
     const ladder = title.parentElement;
-    expect(ladder.children.length).toBeGreaterThanOrEqual(5);
+    expect(ladder.querySelectorAll('li[data-filter-entry]').length).toBeGreaterThanOrEqual(5);
     fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: 'poor' } });
     expect(isHidden(ladder)).toBe(false);
     expect(isHidden(title)).toBe(false);
