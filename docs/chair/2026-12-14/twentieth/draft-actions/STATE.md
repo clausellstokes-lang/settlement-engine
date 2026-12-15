@@ -6,7 +6,7 @@ on the chair's record at `da101683127f2e85e99c2e92c4d000598a76f6bb` (sha256
 2, T-32 points 3 and 4, T-25 points 2 and 3, N-77, COMMON-TWENTIETH. The owner's word: "also remove the save to draft and the export
 button (because we can add those to hte action options".
 
-## WHERE THE LANE STANDS (03:08 UTC on 2026-12-15)
+## WHERE THE LANE STANDS (03:34 UTC on 2026-12-15): CLOSED AT THE SEAT'S LINE
 - MADE at `8a07cbfb382e88fd9aeaf79ddaa17ddc73ea464d` (the bookmarks' lane's tip at seating, read by name).
 - UNIT 1, THE BASE: DONE (below). Sent to the chair in one line at 02:13 UTC, with the two measures that differ and the notice
   before build.
@@ -15,7 +15,10 @@ button (because we can add those to hte action options".
 - UNIT 4: DONE, pushed at `40a1075eaeee`, sent in one line.
 - T-38 point 3 (the chair's entry of about 02:40 UTC): BOTH MEASURES ACCEPTED; the order of a made draft's actions the save, the
   purchase, the export (then the bar's three verbs, DRAFT ACTIONS 2's); ADDED PROOF: at a phone's width each control reached in
-  the frame's phone form, folded and open: BUILT (below), pushed with this file.
+  the frame's phone form, folded and open: BUILT (below), pushed at `40f3a1f2b`.
+- UNIT 5: IN PART (below): the security files equal; `tests/lint` and `tests/design` whole read against the base: THREE NEW REDS
+  OF THIS LANE'S, NOT YET CURED (the RESUME PLAN's step 3). First paint NOT YET measured.
+- UNITS 6, 7 AND 8: NOT YET; this file closes the seat at its line (DRAFT ACTIONS 2 is briefed to succeed it, T-38 point 2 (d)).
 - UNITS 5 TO 8: NOT YET (the RESUME PLAN).
 
 ## UNIT 1, THE BASE (01:56 to 02:09 UTC)
@@ -135,6 +138,24 @@ folded, each control is hidden; open, the controls in the order of the ruling (t
 centre. Green; red on the base (no "Actions" on a made draft there); THE PLANT, the export out of the draft's actions: the staff
 case red; restored, sha256 `1d9d2a6525d461eb...` equal.
 
+## UNIT 5, IN PART (03:10 to 03:34 UTC)
+- THE SECURITY FOLDER: the nine files of unit 1 by name, 75 of 75 before and after (unit 3's tree; nothing under the folder since).
+- `tests/lint` AND `tests/design` WHOLE, this tree (`40f3a1f2b`) beside a clean worktree of the base: 68 red titles here, 65 there
+  (by test, 71 lines against 68 in the runner's FAIL list); every base red title red here too; NONE GREEN HERE THAT IS RED THERE.
+  THREE RED HERE ONLY, ALL THIS LANE'S:
+  - `tests/lint/launchPillHostWrap.walker.test.js` "every launch-locked Button can wrap its pill, or is exempt by name > EXEMPT is
+    exact: ..." and "... > OTHER_HOSTS is exact: a pill in a new kind of host is looked at, not added silently". CAUSE: the
+    walker finds the "Available at launch" pill's hosts by the element's name; `BuyThisDossier.jsx`'s two pill hosts are now
+    `<Control>` (the one prop of form, `as`) where they were `<Button>`. NOT CURED: a row added to the walker's EXEMPT or
+    OTHER_HOSTS would be a row that lets a file off a guard (COMMON point 16, KEPT (5)): A STOP FOR THE CHAIR unless the cure is
+    elsewhere (for one: the walker taught that `Control` defaulting to `Button` is a Button host, which is the chair's to rule).
+  - `tests/lint/sourceCitationIntegrity.walker.test.js` "ARM 2 - ONLY-SHRINKS: no NEW past-EOF citation in a live document".
+    CAUSE (inferred, not yet read to its line): `GenerateWizard.jsx` lost 18 lines (the row), so a live document's citation of a
+    line near its end now points past the end. Its cure is a line number re-aimed where the line read is unchanged (N-96 (a)).
+- FIRST PAINT: NOT MEASURED. Expected by the build, to be measured: the three controls' imports leave `GenerateWizard.jsx` for
+  the lazy dossier's chunk (`organic/DraftActions.jsx` under `DossierRail.jsx` under `OutputContainer.jsx`); the lead's module
+  (`generate/draftActionsLead.js`, about 1 kB raw) joins the lazy card's chunk and the lazy dossier's.
+
 ## SIGNED BY THE SEAT (N-96)
 - `tests/ui/dossierRailLive.test.jsx` arm (1) FIELD BY FIELD: the part's prop list gains `'draft'` (the one prop this unit adds).
 - `tests/components/createWorkflowRail.test.jsx` "toolbar → dossier → save row, ..." -> "toolbar → dossier, ...": THE OLD ROW'S OWN
@@ -152,12 +173,25 @@ case red; restored, sha256 `1d9d2a6525d461eb...` equal.
 ## NOT BUILT (named, optional)
 - A save in flight while the window crosses 80rem remounts the controls (the save completes; its "Saving..." line is lost).
 
-## RESUME PLAN (a successor on another account starts here alone)
-1. Read COMMON-TWENTIETH.md, the start file, T-35 and every chair entry newer than 02:00 UTC naming DRAFT ACTIONS on the record.
-2. Fetch this lane by name; `npm ci`. Browser cases through a scratch config outside the repository (`/opt/pw-browsers/chromium`,
-   traces off, one worker, `outputDir` in scratch, the 5173 server).
-3. UNIT 4: done (above).
-4. UNIT 5: the security files of unit 1 again; `tests/lint` and `tests/design` whole against the base's red titles; first paint's
-   three figures (the three controls leave Create's chunk for the lazy dossier's: say which way each moves).
-5. UNIT 6: merge the bookmarks' lane's tip (a merge commit); `DossierRail.jsx` collisions where the same lines: STOP by message.
-6. UNIT 7: four proof pictures by T-32 point 3. UNIT 8: the close.
+## RESUME PLAN (a successor on another account starts here alone; DRAFT ACTIONS 2 by T-38 point 2 (d))
+1. Read COMMON-TWENTIETH.md, `prompts/START-DRAFT-ACTIONS-1.txt` and `prompts/START-DRAFT-ACTIONS-2.txt` on the chair's record,
+   then every chair entry from T-35 that names DRAFT ACTIONS (T-35 point 2 (c), T-38 points 2 and 3 above all: the bar's three
+   verbs of a made draft join the box's actions after the export, by the mock; proved at six widths, the box open and hidden).
+2. Fetch this lane by name (tip `40f3a1f2b` or this file's commit); `npm ci`. The base figures are this file's (COMMON point 16
+   (d)). Browser cases through a scratch config outside the repository: `/opt/pw-browsers/chromium`, traces off, one worker,
+   `outputDir` in scratch, the 5173 server only (`npm run dev -- --mode e2e`); a base tree on its own port (5180) where a red is
+   to be shown on the base.
+3. THE THREE NEW LINT REDS (unit 5 above), FIRST: the citation re-aimed by its line (N-96 (a)); the launch pill's walker brought to
+   the chair by message, old beside new, BEFORE any row is added to it.
+4. UNIT 5's REST: first paint's three figures on this tree beside the base (the method: FIRST SCREEN 3's STATE, "UNIT 1b"); a
+   compressed rise that is not the three controls' own bytes moved is a STOP.
+5. UNIT 6: merge the bookmarks' lane's tip as it then stands (a merge commit, never a rebase). FIRST SCREEN 4's unit 2
+   (`6157ce9b0`) changes Create's wrapper and says a made draft draws no box on its tree until these actions meet it. This lane's
+   one line in `GenerateWizard.jsx` beside the wrapper is `<OutputContainer hideHeader draft={...} />`: if both sides changed it,
+   take both. In `DossierRail.jsx` this lane touched: the `draft` prop and its doc lines, `drafted`/`has`, the box state's start
+   (null), the lead's two callbacks and the menu's ref, the two mounts of `DraftActions`: where the other side changed the same
+   lines, STOP by message with both sides. Then read `tests/components/draftActionsInTheBox.test.jsx`,
+   `tests/components/draftRowLeaves.test.jsx` and `e2e/draft-actions-box.spec.js` on the merged tree.
+6. UNIT 7: four proof pictures by T-32 point 3 (a made draft's box for a visitor and a signed-in maker at 1,440; the docked row's
+   actions open at a phone's width; the page's foot with the row gone), in the site's own faces, the new form only.
+7. UNIT 8: STATE whole; one line to the chair.
