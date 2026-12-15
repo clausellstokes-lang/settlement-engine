@@ -17,6 +17,9 @@ each a commit of its own with its pictures.
 | Daily Life (`DailyLifeTab.jsx`) | BUILT, pushed | `d494c78bd`; its four new-only pictures in the commit that carries this line |
 | Traditions (`TraditionsTab.jsx`) | BUILT, pushed with its four pictures | `51df77690` |
 | Relationships (`RelationshipsTab.jsx`) | NOT BEGUN: it could not close whole inside LOOK WORLD A 2's line (see THE CLOSE) | |
+| History beside its mock: the chair's ruling (T-34 point 7) | BUILT: the tension's quote as the kit's quotation with its speaker; two italic sentences 0.4em apart; one picture retaken | `9f255ed16` |
+| The five Daily Life citations | SIGNED by the chair (T-34 point 7): four rows of the citation baseline under a growth note | the commit that carries this line |
+| The bookmarks' addresses (T-34 point 3 (e)) | MEASURED, NOTHING TO BUILD: see below | |
 | LOOK WORLD A 2 | CLOSED at its line | the commit that carries this line |
 
 ## THE BASE OF LOOK WORLD A 2 (CONFIRMED, 2026-12-15 00:01 to 00:13 UTC)
@@ -150,6 +153,29 @@ name (`deepCraftKillList` 2, `dossierDeviceCeilings` 1, `organicHousesTowns` 2, 
 `sourceCitationIntegrity.walker` ARM 2, the five citations listed FOR THE ONE SIGNING; no other red names a file of this
 lane. Not run again in a clean worktree of the base (N-96 (d)): the comparison is by LOOK WORLD A 1's figures and by each
 red's own message.
+
+## AFTER THE CLOSE: THE CHAIR'S RULINGS OF T-34 POINT 7 (02:00 UTC on 2026-12-15)
+
+(1) HISTORY BESIDE ITS MOCK: six differences STAND; two take the mock's form, built in `9f255ed16`: a tension's quote is
+drawn in `HistoryTab.jsx :: TensionVoice` from CardVoice's own exports (`VoicesAudienceContext`, `useVoicesModule`; the
+part's file not changed): the same read, words, byline, DM mark and test hooks, set as the kit's quotation with the
+speaker beneath; and two italic sentences in a row stand 0.4em apart. Run by name: every test file that names History,
+its rows or the card voice, and every security case that walks the tabs or mounts History (69 files, 1,168 cases): 14
+red in 8 files, none of this change: the base's own by name (`phoneChromeFloor.census` 2,
+`dossierStateProseProjection.contract` 4, `dossierDeviceCeilings` 1, `organicHousesTowns` 2, `organicPeopleTowns` 2,
+`styleShorthandLonghand.walker` 1, `dossierWordsHold` 1) and `peopleRollProves` 1 (the People card's own read of the
+store; not run at the base by this seat; it names no part of History). No security case red. The retaken
+`history-maker-1366.png` shows the spacing; this town's page carries no tension quote, so the quote's form is held by
+`cardVoiceSites` and `voicesOnlyInTheSlot` (green).
+(2) THE FIVE CITATIONS: four rows (one file cites the address twice) added to `tests/lint/.source-citation-baseline.json`
+under `_growth2026-12-15-look-world-a-2`, as T-31 point 4 signed the Overview's. FOR THE JOINER: the Overview's lane adds
+two rows and a note to the same file.
+(4) THE BOOKMARKS' ADDRESSES, MEASURED: the frame's door is `organic/SectionList.jsx :: headsIn` (`h2.lk-sechead__text[id]`),
+the same on the bookmarks' lane (`lane/first-screen-2026-12-14`); the Overview and Services give their heads `id` through
+`SectionHead`/`SectionFold`, and History's three heads already carry theirs (`history-tensions`, `history-founding`,
+`history-events`; held by `historyLookMount`). History shows no list because of THE RULE OF FOUR (R9, `LIST_MIN = 4`):
+three heads. Daily Life and Traditions print no heads. NOTHING BUILT: a list on History needs the rule of four moved,
+which is the chair's to rule.
 
 ## FOR THE OWNER (each line his to strike)
 
