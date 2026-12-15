@@ -99,8 +99,10 @@ describe('GalleryPage', () => {
     // bordered box printed the heading "Filters".
     expect(screen.getByRole('complementary', { name: 'Filters' })).toBeTruthy();
     expect(screen.getByText('A wetland market town.')).toBeTruthy();
-    // The vote box says what it counts (P24, 2026-12-06): this pinned its bare "4".
-    expect(screen.getAllByText('4 votes').length).toBeGreaterThan(0);
+    // The vote box says what it counts (P24, 2026-12-06): this pinned its bare "4", then "4 votes". RE-AIMED
+    // (SITE-PAGE GALLERY 11 unit (e), X-4 point 2 (j)): the card prints the up triangle and the figure; what it counts
+    // is in its spoken name, unchanged.
+    expect(screen.getByRole('button', { name: 'Upvote (4 votes)' }).textContent).toBe('▴4');
 
     fireEvent.click(screen.getByText('Bramblefen'));
     await waitFor(() => {
@@ -161,16 +163,22 @@ describe('GalleryPage', () => {
   });
 
   // The empty-gallery whisper's dismiss control was a <Button> with neither
-  // children nor an icon. Icons are suppressed everywhere but the Realm map
-  // (IconsContext), so even an `icon` prop would have left an empty labelled
-  // box: the affordance has to be the unicode TEXT twin.
-  test('the empty-gallery whisper carries a visible dismiss mark, not an empty box', async () => {
+  // children nor an icon, then a unicode cross alone. The new look (T-42 point 4
+  // (c); T-45 point 2 (d)): an icon-alone control prints a word, the shortest
+  // plain word its spoken name begins with, and the spoken name is unchanged by
+  // one letter. So the control prints "Dismiss" and is still named
+  // "Dismiss the gallery invitation".
+  test('the empty-gallery whisper carries a visible dismiss word, not an empty box or a cross', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
 
     render(<GalleryPage onNavigate={vi.fn()} />);
 
     const dismiss = await screen.findByRole('button', { name: 'Dismiss the gallery invitation' });
-    expect(dismiss.textContent.trim()).toBe('×');
+    expect(dismiss.textContent.trim()).toBe('Dismiss');
+    // P1 (the chair's ruling, SITE-PAGE GALLERY 9, on the proof in shareToGalleryPublicWords.test.jsx): the empty
+    // Gallery's one line is the product's own "No public dossiers yet."; the sentence about what a share shows leaves.
+    expect(screen.getByText(en.gallery.emptyTitle)).toBeTruthy();
+    expect(screen.queryByText(en.gallery.emptyBody)).toBeNull();
   });
 
   test('upvotes through the gallery API when signed in', async () => {

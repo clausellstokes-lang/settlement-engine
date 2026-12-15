@@ -98,9 +98,9 @@ async function findHouseErrorLine() {
   return alert;
 }
 
-/** The empty-gallery panel, identified by its community-voice invitation. */
+/** The empty-gallery panel, identified by its one line (P1, SITE-PAGE GALLERY 9: emptyTitle in place of emptyBody). */
 async function findEmptyGalleryPanel() {
-  return screen.findByText(en.gallery.emptyBody);
+  return screen.findByText(en.gallery.emptyTitle);
 }
 
 /**
@@ -131,7 +131,7 @@ describe('the gallery list surface — a failed read is not an empty gallery', (
     expect(alert).toBeTruthy();
     // The failure must not be told as an empty gallery: the alert IS on screen
     // (above), and the invitation that stood in for it is gone.
-    expect(screen.queryByText(en.gallery.emptyBody)).toBeNull();
+    expect(screen.queryByText(en.gallery.emptyTitle)).toBeNull();
     // The raw transport string is a diagnostic (P10/P11): the console, never the page.
     expect(screen.queryByText(/ECONNREFUSED/)).toBeNull();
     expect(consoleError).toHaveBeenCalledWith('[gallery] list fetch failed', expect.any(Error));
@@ -144,7 +144,7 @@ describe('the gallery list surface — a failed read is not an empty gallery', (
 
     const alert = await findHouseErrorLine();
     expect(alert).toBeTruthy();
-    expect(screen.queryByText(en.gallery.emptyBody)).toBeNull();
+    expect(screen.queryByText(en.gallery.emptyTitle)).toBeNull();
   });
 
   test('an UNCONFIGURED client is the empty gallery, and never reaches the network', async () => {

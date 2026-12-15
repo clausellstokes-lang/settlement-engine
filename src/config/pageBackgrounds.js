@@ -217,8 +217,12 @@ export const VIEW_GROUNDS = Object.freeze({
     section: Object.freeze({ wash: 'compendium', width: 'working' }),
     entry: Object.freeze({ wash: 'compendium', width: 'working' }),
   }) }),
-  // The Gallery's list alone (SITE-PAGE GALLERY 3): a hub and a frame keep today's ground.
-  gallery: Object.freeze({ pages: Object.freeze({ list: Object.freeze({ wash: 'gallery', width: 'working' }) }) }),
+  // The Gallery's list (SITE-PAGE GALLERY 3) and its hubs (SITE-PAGE GALLERY 10, the hubs' form: the list's outline at
+  // the working width); a frame keeps today's ground.
+  gallery: Object.freeze({ pages: Object.freeze({
+    list: Object.freeze({ wash: 'gallery', width: 'working' }),
+    hub: Object.freeze({ wash: 'gallery', width: 'working' }),
+  }) }),
 });
 
 const DEFAULT_BG = 'create';
