@@ -179,8 +179,21 @@ straight line at the foot; the words of the bar and of the search line clear of 
   nearer the chair's measure by picture). Its cost: on a dark painting a band of the paper's cream shows beside the bar's
   ends, as the paper's own sides show below it.
 
+### THE CLOSE (DOSSIER GROUND 7, about 240,000 of 300,000 by its own estimate, at a clean push, 16:55 UTC)
+
+BUILT, each pushed alone: unit C fault (1) at `4a320d1c2ee7e75f15e7f44fc01a9f24877dcc4f`; unit C2 at
+`f7ed68e38b94103361aa293549c4cd555a0a3f13`. SEEN, nothing to build: fault (3) and the box's confirming look (folded by the
+chair into C3). WITHDRAWN by the chair: fault (2) as first worded. NOT BUILT, by name: C3 (THE JOINT; not yet ordered,
+waits on DRAFT ACTIONS' S2 in the frame's join); DOSSIER GROUND 5's RESUME PLAN point 3 (the walk, the frames, the first
+paint, the Founders' Hall, the purchase check's page). Words: none changed. Security folder: no line changed. FOR THE ONE
+SIGNING: nothing raised; for the joiner's first-paint read, `wash-dossier.css` 31,833 to 35,234 bytes (gzip 2,282 to
+2,495), the desk's dark image +3,221 bytes.
+
 ### FOR THE CHAIR (named, not built)
 
+- `e2e/footer-strip-fade.spec.js` saved at 390: red as the 46th of 50 in each of three long serial runs of the ground's
+  eight files (on fault (1)'s tree and on C2's), green every time alone (6 of 6): its presence control finds no point of
+  the footer under its probes. Not this lane's images (the phone's are byte-equal); named for the joiner's whole run.
 - DOSSIER GROUND 6's two items stand (the anchored scrolls' padding; `arrow-header` and `phoneChromeFloor.census` red at
   the base by their own causes).
 
@@ -189,7 +202,7 @@ straight line at the foot; the words of the bar and of the search line clear of 
 1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start files
    (SUCCESSOR, then DOSSIER GROUND 5's and 4's by pointer), T-49 points 9, 12, 13, T-50, T-51 point 1 (g), T-52 point 2 (h),
    (y), (ab), (ae) and point 4 (b), and every entry of the twenty-first chair's file naming the ground; then this file.
-2. UNIT C2 (THE DARK'S FOOT AND ENDS WANDER) IS BUILT (above), pushed alone; then C3 (THE JOINT) only when the chair
+2. UNIT C2 (THE DARK'S FOOT AND ENDS WANDER) IS BUILT (above), pushed alone at `f7ed68e3`; then C3 (THE JOINT) only when the chair
    orders it, after DRAFT ACTIONS' S2 stands in the frame's join: the bar's layer over the box (already so, (d)), the
    box's top edge left of the bar's end and after the bar has gone, the made draft's card clip, the box's first line on
    the search line's baseline. UNIT C: FAULT (1) IS BUILT (above), pushed alone at `4a320d1c`. FAULT (3) AND THE CONFIRMING LOOK AT THE BOX ARE SEEN
