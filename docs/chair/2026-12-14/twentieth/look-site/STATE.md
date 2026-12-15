@@ -14,8 +14,8 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
 | 1 | the base: tip equal, `npm ci`, the three gates green (04:50 UTC); LOOK SITE 2's base figures taken by name | SENT 04:51 UTC |
 | 2 | the ruled words | DONE by LOOK SITE 2 at `8b63a84731`, but the one left in its RESUME PLAN point 5: F4 |
 | 3 | the Library's list: "Open" the kit's word; the search field on the paper; "Saved", never "Draft" | PUSHED `3f547eda3` |
-| F1 | the Library's search: the browser's own clear mark is not drawn | THIS COMMIT |
-| F2 | the password's reveal: no tile, the field's own ground | next |
+| F1 | the Library's search: the browser's own clear mark is not drawn | PUSHED `81fe4157d` |
+| F2 | the password's reveal: no tile, the field's own ground | THIS COMMIT |
 | F3 | the account's "Sign out": a quiet control as wide as its words | next |
 | F4 | the sign-in's and the purchase's own "Close" matched to the export sheet's verb (LOOK SITE 2's point 5) | next |
 | 4 | the walk's wider half | DONE by LOOK SITE 2 (its unit 3); not made again |
@@ -56,6 +56,22 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
   walk: green but the base's own reds, each the same at the base (`phoneChromeFloor.census` 2, its output identical;
   `verbLineTarget` 1, on `look-rail.css`).
 
+## F2, THE PASSWORD FIELD'S REVEAL STANDS ON THE FIELD'S OWN GROUND (the seating's find TWO)
+
+- MEASURED FIRST, in the browser, the sign-in's sheet: at rest the reveal has no ground; under the pointer (at 1366)
+  and after a press (at 390, where a tap leaves the pointer's state on it) it stood on the shared button's hover tint,
+  `color(srgb 0.11 0.078 0.035 / 0.08)` (`.sf-btn:hover` in `src/styles/a11y.css`, an 8% ink mix): the grey tile.
+- `src/components/auth/sheetControls.jsx` and `src/components/auth/authUI.jsx`: each reveal publishes its hover ground
+  as none (`--sf-btn-hover-bg: transparent`, which that rule reads first). After, at 390 and 1366, hovered and pressed:
+  `rgba(0, 0, 0, 0)`, the word on the field's own ground. Its 44px height, word, spoken name, pressed state and
+  handler are unchanged; no message, condition, call or order of steps moves.
+- THE SECURITY FOLDER, by name before and after (the five that name the purchase's path in the store): 62 of 62 green
+  both times. No line under it changed.
+- Tests: `tests/components/lookSiteRevealGround.test.jsx` (new, 3 cases): red at the F1 tip (2 of 3, the reveals),
+  green after; one plant (the ground taken out of both) reddened both; restored, both sha256 shown equal. Named runs
+  after: the 42 files that name the sign-in's parts: green but the base's own `rawButtonBaseline` (the Services tab's
+  raw button).
+
 ## WORDS, OLD BESIDE NEW (the chair's ruling; the owner's to veto)
 
 | where | old | new |
@@ -75,7 +91,8 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
 Files outside docs: `src/components/settlements/SettlementCard.jsx`, `src/components/library/LibraryToolbar.jsx`,
 `tests/components/lookSiteLibraryFinds.test.jsx` (new), `tests/components/libraryLedgerPhone.test.jsx` (one word);
 F1: `src/styles/libraryToolbar.css` (new), `LibraryToolbar.jsx` again, `tests/components/lookSiteLibrarySearchMark.test.jsx`
-(new).
+(new); F2: `src/components/auth/sheetControls.jsx`, `src/components/auth/authUI.jsx`,
+`tests/components/lookSiteRevealGround.test.jsx` (new).
 
 ## FOR THE READER (LOOK SITE 3)
 

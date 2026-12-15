@@ -51,7 +51,9 @@ export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyD
           aria-label={reveal ? t('auth.password.hide') : t('auth.password.show')}
           aria-pressed={reveal}
           onClick={() => setReveal(r => !r)}
-          style={{ minHeight: 44 }}
+          // On the field's own ground in every state (LOOK SITE 3, the seating's find TWO): the shared button's hover
+          // rule reads this ground first, so no tile is laid under the word, under the pointer or after a tap.
+          style={{ minHeight: 44, '--sf-btn-hover-bg': 'transparent' }}
         >
           {reveal ? 'Hide' : 'Show'}
         </DSButton>
