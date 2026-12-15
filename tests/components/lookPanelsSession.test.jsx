@@ -216,3 +216,24 @@ describe('the session screen\'s people in the new look', () => {
     expect(RAW_HEX.test(styles), 'no raw colour').toBe(false);
   });
 });
+
+describe('the session screen\'s threads to pull in the new look', () => {
+  test('a section head; each hook an entry of the kit, its source the name, its category the clerk\'s word; no box', () => {
+    // The Tonight sheet takes the first hooks and this list prints the rest, so the town holds more than the sheet takes.
+    const people = ['Sita Goswami', 'Zhong Wu', 'Mara Vell', 'Oswin Hale', 'Ilse Brand', 'Tomas Reed'];
+    const npcs = people.map((name, i) => ({ name, role: 'Mayor', power: 10, plotHooks: [`Hook ${i + 1} of ${name}, who will not say why.`] }));
+    const { container } = render(<SessionMode settlement={town({ npcs })} saveId="11" onClose={() => {}} />);
+    const section = container.querySelector('#sf-session-hooks');
+    expect(section, 'the hooks rendered').not.toBeNull();
+    expect(section.querySelector('h2.lk-sechead__text').textContent).toBe('Threads to pull');
+    const entries = [...section.querySelectorAll('.lk-entry')];
+    expect(entries.length).toBeGreaterThan(0);
+    const names = entries.map((e) => e.querySelector('.lk-entry__name').textContent);
+    expect(names.every((n) => people.includes(n)), 'each hook\'s source, its own spelling').toBe(true);
+    expect(entries.every((e) => e.querySelector('.lk-word')), 'each category the clerk\'s word').toBe(true);
+    expect(entries.every((e) => /^Hook \d of /.test(e.querySelector('.lk-entry__desc').textContent)), 'the hook\'s words').toBe(true);
+    expect(boxedInline(section).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    const styles = [section, ...section.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
+    expect(RAW_HEX.test(styles), 'no raw colour').toBe(false);
+  });
+});

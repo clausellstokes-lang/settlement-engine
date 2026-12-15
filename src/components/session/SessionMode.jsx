@@ -32,12 +32,9 @@ import { useMemo } from 'react';
 import CardVoice, { VoicesAudience } from '../primitives/CardVoice.jsx';
 import { personCardId } from '../../domain/voices/cardIds.js';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
-import { FS, swatch } from '../theme.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { isFaithEventEntry } from '../../domain/display/faithEventFilter.js';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { composeTonightSheet, TONIGHT_COPY } from '../../domain/summary/tonightSheet.js';
 import TonightSheet from '../TonightSheet.jsx';
 import EconomyFreshnessNote from '../new/EconomyFreshnessNote.jsx';
@@ -56,46 +53,12 @@ import EditVerb from '../settlement/EditVerb.jsx';
 import '../../styles/organicDevices.css';
 import '../../styles/organicEditStack.css';
 
-const INK = swatch['#1B1408'];
-const BODY = swatch['#3A2F18'];
-const MUTED = swatch['#9C8068'];
-const BORDER = swatch['#E8D9B0'];
-const AMBER = swatch['#D08020'];
-
-const serif = '"Crimson Text", Georgia, serif';
-const sans = '"Nunito", system-ui, sans-serif';
-
 // The page's own inks for the one Tonight sheet (LOOK PANELS B 4, part 5.2): the shared sheet (TonightSheet.jsx, which
 // the Table View also mounts) is not this screen's file, so the screen hands it the kit's role inks and no ground.
 const DAY_PALETTE = Object.freeze({
   ink: 'var(--_ink-strong)', body: 'var(--_ink-body)', faint: 'var(--_ink-secondary)', rule: 'var(--_hairline)',
   card: 'transparent', alarm: 'var(--_rubric)', accent: 'var(--_rubric)',
 });
-
-function SectionTitle({ children }) {
-  const mobile = useIsMobile();
-  return (
-    <div style={{
-      fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, letterSpacing: '0.14em',
-      textTransform: 'uppercase', color: AMBER, marginBottom: 10,
-    }}>
-      {children}
-    </div>
-  );
-}
-
-function Card({ accent = null, children }) {
-  return (
-    <div style={{
-      padding: '10px 12px',
-      background: swatch.white,
-      border: `1px solid ${BORDER}`,
-      borderLeft: accent ? `4px solid ${accent}` : `1px solid ${BORDER}`,
-    }}>
-      {children}
-    </div>
-  );
-}
 
 /** The war panel — the WarFaithTab read-model set, rendered run-of-play terse. */
 function warModel({ saveId, settlement, campaigns, savedSettlements }) {
@@ -182,11 +145,6 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
   // Escape dismisses (stacked-aware), and focus restores to the trigger on
   // close — the shared primitive every modal here uses.
   const dialogRef = useDialogFocusTrap(true, onClose);
-  // THE PHONE PROSE FLOOR — this takeover covers the whole viewport, phone
-  // included, so its READING text takes the floor: the Tonight sheet (its own
-  // leaf), the event tail, each NPC's temperament / want / secret, and the
-  // hook bodies. Eyebrows, kind tags, band figures and PWR counts are glanced at.
-  const mobile = useIsMobile();
   // THE VOICES (S-G1): the session view is the DM's own (it prints secrets), so its person cards hear the owner's plan;
   // the liar's line is not shown here (the screen may face the table: `dm={false}`)
   // ONE PLAN ON EVERY SURFACE (V-4 (F)): the same custom traditions the dossier's plan reads
@@ -420,22 +378,17 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
 
           {hooks.length > 0 && (
             <section id="sf-session-hooks" aria-label="Plot hooks">
-              <SectionTitle>Threads to pull</SectionTitle>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                {hooks.slice(0, 12).map((hook, i) => {
-                  const cat = PLOT_HOOK_CATEGORIES[hook.category] || PLOT_HOOK_CATEGORIES.tension;
-                  return (
-                    <Card key={i} accent={cat.color}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginBottom: 2 }}>
-                        <span style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: INK, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nameOrTokenCase(hook.source)}</span>
-                        {/* The same 'NPCs' -> 'NPCS' break as PlotHooksTab's badge, on the DM-screen twin. */}
-                        <span style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: cat.color, flexShrink: 0 }}>{tokenCase(cat.label)}</span>
-                      </div>
-                      <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.5 }}>{hook.text}</div>
-                    </Card>
-                  );
-                })}
-              </div>
+              {/* THE NEW LOOK (part 5.7): each hook an entry of the kit, its source the name (a writer's own spelling
+                  kept), its category the clerk's word, its words under it; the category's colour and the card leave. */}
+              <SectionHead headCase="today">Threads to pull</SectionHead>
+              {hooks.slice(0, 12).map((hook, i) => {
+                const cat = PLOT_HOOK_CATEGORIES[hook.category] || PLOT_HOOK_CATEGORIES.tension;
+                return (
+                  <Entry key={i} className="lk-session-hook" name={nameOrTokenCase(hook.source)} word={tokenCase(cat.label)}>
+                    {hook.text}
+                  </Entry>
+                );
+              })}
             </section>
           )}
         </div>

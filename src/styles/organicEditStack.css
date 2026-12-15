@@ -168,3 +168,5 @@
 /* The session's people (5.6): entries of the kit, two abreast where the column holds them. */
 .lk-session-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); column-gap: 1.5rem; }
 .lk-session-people > .lk-entry { border-top: 1px solid var(--_hairline); }
+/* The session's threads to pull (5.7): entries of the kit, each ruled off by a hairline. */
+.lk-session-hook { border-top: 1px solid var(--_hairline); }

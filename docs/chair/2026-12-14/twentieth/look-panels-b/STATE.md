@@ -1,4 +1,12 @@
-# LOOK PANELS B 1, B 2, B 3 AND B 4: STATE (kept current at every push)
+# LOOK PANELS B 1 TO B 5: STATE (kept current at every push)
+
+LOOK PANELS B 5, the fourth successor (security class, by guarantee), seated by the twenty-first chair (session
+`session_019yED1Q88q87QZZumdG6rAK`; the chair passed to another account on 2026-12-15) on this lane at
+`3b62b6eeac6bb95f5585dfe4880960f995a07c54` (read by name, equal), by `prompts/START-SUCCESSOR.txt` (sha256 matched), which
+makes `START-LOOK-PANELS-B-3.txt` its start file; T-49 points 12 and 13, T-50, T-51 and T-52 brief it. Its order: 5.7 the
+hooks, 5.8 the Tonight sheet's form handed by the mount, then the close. Its base: `npm ci`; B 4's base figures taken by
+name (N-96 (d)); `tests/security/finalGatesHeld.test.jsx` GREEN at the base (7 of 7). Its lane goes to the join itself
+(FIFTH JOIN 14) at the tip the chair names. Written 15:20 UTC on 2026-12-15; kept current at every push.
 
 LOOK PANELS B 4, the third successor (security class, by guarantee), seated on this lane at
 `9201c8102e0269416c2b6d7487e128288973e9d8` (read by name, equal), by `prompts/START-SUCCESSOR.txt` (sha256 matched),
@@ -273,6 +281,18 @@ session screen but its faith block. 6. The close.
     reddened 1 and is out, sha256 equal (`f33db399fe0152189dfa4aa28feefc88e205402c7325f61ebc2f80752ed2964b`). Named:
     the base's 15 reds case for case (`goalPrintSites`, `finalLinesPrintGate`, `cardVoiceSession`, `officeOneWord127`
     green); `proseNumerics`' row by line alone (406 to 403); the census's /settlements `floored` 760 to 756.
+  - 5.7 the threads to pull (LOOK PANELS B 5): the section head "Threads to pull" (the kit's, in the page's spelling);
+    each hook an entry of the kit (`lk-session-hook`, ruled by a hairline), its source the name (`nameOrTokenCase`, a
+    writer's spelling kept), its category the clerk's word (`tokenCase`), its words under it; the category's colour
+    and the card's stripe leave; `hooks.slice(0, 12)` and `sheet.hooks` kept as written (the presumed-things register
+    cites both by text). The old helpers left with it (`SectionTitle`, `Card`, the five swatch constants, `serif`,
+    `sans`) and the imports that fell unused (`FS`, `swatch`, `useIsMobile`, `chromeFontSize`, `proseFontSize`; the
+    phone floor's comment with its `mobile`). Red 1 of 1 on 5.6's file (the old head); green after; one plant (a white
+    ground put back on a hook's words) reddened 1 and is out, sha256 equal
+    (`6e34295a7791cde5dbd6aedf23eee22d2b5194699ea260aeefd9bee1e3488c5f`). Named, the 29 files and the guard (30 files,
+    596 cases): the base's 15 reds case for case (`dossierLabelCase`'s hook heading case green); `finalGatesHeld` 7 of
+    7 before and after; `proseNumerics`' row by line alone (403 to 361); the census's /settlements `floored` 756 to 754
+    (the hook's two sized sites left).
 
 ## THE CLOSE (LOOK PANELS B 3)
 
@@ -421,7 +441,7 @@ no importer under `src`; it reads what it read (its two props).
 | the panels' section heads | | no address | a choice: a panel of the Edit face is not a section of a tab, so the floating list is not given rows for it |
 | `tests/components/decreeRegistryPage.test.jsx` A10 | static imports exactly the four: copy, deterministicSort, Button, theme | exactly the seven: copy, deterministicSort, Button, the kit's two sheets, `organic/Manuscript.jsx`, `organic/Devices.jsx` (B 3; eight at 4.1's push with `settlement/EditVerb.jsx`, which left at the close) | a pin that moves by exactly the rows 4.1 adds (four) and takes out (theme), each named; still none of `src/store`; the title's "four" and two comments of the page and one of the test re-aimed with it |
 | the unset style in the editor's files | (none) | a copy of the kit's `AS_DRAWN` in `DecreeRegistryPage.jsx` and in `CardEditorDialog.jsx` (exported to the shell) (B 3, the close) | a choice between two equal cures: one import from the lane's verb split that file into a lazy file of its own that the first paint's entry listed (raw +54, gzip +11); held in the editor's own files, the entry's table is unchanged |
-| `tests/lint/.prose-numerics-baseline.json` | `SessionMode.jsx` row at line 444 | at 414, then 416 at 5.2, 407 at 5.3, 409 at 5.4, 406 at 5.5, 403 at 5.6 | a line number re-aimed, the line read unchanged (B 4, 5.1) |
+| `tests/lint/.prose-numerics-baseline.json` | `SessionMode.jsx` row at line 444 | at 414, then 416 at 5.2, 407 at 5.3, 409 at 5.4, 406 at 5.5, 403 at 5.6, 361 at 5.7 (B 5) | a line number re-aimed, the line read unchanged (B 4, 5.1) |
 | the session's state words | each band in its own colour (green, amber, red) | the page's strong ink | a choice, as 2.1: the kit's rating word sets no colour of its own (B 4, 5.3) |
 | the session's people's labels | "Wants" bold, "SECRET" capitals, no colon | the kit's label (capitals by the sheet), NO COLON | a choice: the seating message's "no word moves" over the kit's colon (`labelWords`), which the People roll prints (B 4, 5.6) |
 | the session's close | the house's IconButton "×" | `settlement/EditVerb.jsx`, the house's Button | a choice: the lane's verb with its own spoken name, already in the saved page's chunk, the screen's parent (B 4) |
@@ -443,7 +463,8 @@ four more files already in the entry's table (the kit's sheets and devices it no
 moved. Not taken by this seat; it holds no merge (T-49 point 12 (e)).
 
 B 4'S CENSUS: `tests/components/phoneChromeFloor.census.test.js` (red at the base), its /settlements row `floored` 764 to
-762 at 5.1 (two sites left with the frame's inline styles), 761 at 5.3, 760 at 5.5, 756 at 5.6; not taken; a fall.
+762 at 5.1 (two sites left with the frame's inline styles), 761 at 5.3, 760 at 5.5, 756 at 5.6, 754 at 5.7 (B 5); not
+taken; a fall.
 
 ## NOT BUILT, BY NAME
 
@@ -469,6 +490,11 @@ B 4'S CENSUS: `tests/components/phoneChromeFloor.census.test.js` (red at the bas
   edged cards, the people's left rule): RULED THIS LANE'S as unit 5.8 (the RESUME PLAN's step 5); not built at the stop.
 
 ## RESUME PLAN
+
+LOOK PANELS B 5 (seated 15:10 UTC on 2026-12-15 at `3b62b6eeac6bb95f5585dfe4880960f995a07c54`): 5.7 THE HOOKS IS BUILT
+(this file's commit; its sha in the chair's line, read by name). NEXT, in order: 5.8 (step 5 below, the chair's ruling
+whole), then the close (step 4). Steps 2 and 3 below are history for 5.7; step 3's run stands for each block, with the
+`proseNumerics` row at 361 and the census at 754 as of 5.7.
 
 LOOK PANELS B 4 STOPPED AT THE CHAIR'S LINE at 11:32 UTC on 2026-12-15 (the chair's message: stop, push what passes,
 STATE for a successor on another account). Nothing lies local or unpushed. BUILT AND PUSHED, each alone, on
