@@ -1,4 +1,4 @@
-SITE-PAGE LANDING 11: UNITS 1 AND 2 BUILT (the chair's rulings X-3 point 4 (a) (i) to (vi); LANDING 9's unit 5, the one-pixel pairs and 390); NEXT: the close. A successor starts at the RESUME PLAN under LANDING 11's section. (LANDING 10's first line was: SITE-PAGE LANDING 10: THE STRICT PASS'S UNIT A BUILT (part one at 293c8e20: the forty ruled lines, 23 rewritten and 5 gone built, 9 kept, 1 held, rows 32 and 33 not built and sent to the chair; parts two and three in the next commit: the rest of the table, the member's face, the second pen, the floor of letters, two pictures). NEXT: LANDING 9's units 5 and 6 (the page's form). A successor starts at the RESUME PLAN at this file's foot. (LANDING 9's first line was: SITE-PAGE LANDING 9 STOP AT ITS LINE AFTER UNIT 4.))
+SITE-PAGE LANDING 11 CLOSED: units 1 and 2 built (the chair's rulings X-3 point 4 (a) (i) to (vi); LANDING 9's unit 5, the one-pixel pairs and 390), the close made. OPEN, each the chair's: X-3 4 (a) (vii) (held for the owner), the five places of the form, the bare address's card in `index.html`. A successor starts at the RESUME PLAN under LANDING 11's section. (LANDING 10's first line was: SITE-PAGE LANDING 10: THE STRICT PASS'S UNIT A BUILT (part one at 293c8e20: the forty ruled lines, 23 rewritten and 5 gone built, 9 kept, 1 held, rows 32 and 33 not built and sent to the chair; parts two and three in the next commit: the rest of the table, the member's face, the second pen, the floor of letters, two pictures). NEXT: LANDING 9's units 5 and 6 (the page's form). A successor starts at the RESUME PLAN at this file's foot. (LANDING 9's first line was: SITE-PAGE LANDING 9 STOP AT ITS LINE AFTER UNIT 4.))
 
 Seat: SITE-PAGE LANDING 9, a builder of the twentieth chair. Branch `lane/site-page-landing-2026-12-08`.
 Start file: `docs/chair/2026-12-14/twentieth/prompts/START-SITE-PAGE-LANDING-9.txt` on the chair's record at
@@ -351,7 +351,8 @@ and `strict/A/TABLE.md` on this lane. OPEN, in this order:
 1. Fetch the record; read the twenty-first chair's entries newer than X-3 that name this seat or lane (the held (vii),
    the five places of the form, the `index.html` card): build each ruled line first, its pins moved with it.
 2. (BUILT, unit 2.)
-3. The close: at most four pictures for the seat's own eye; `SITE-PAGE LANDING <n> CLOSED <sha>` to the chair with
+3. (MADE by LANDING 11: two pictures for its own eye, 1,440 at the Realm and 390's first screen, not pushed;
+   the record read at its close, no entry newer than X-3 naming this lane.) A successor's next close: at most four pictures for the seat's own eye; `SITE-PAGE LANDING <n> CLOSED <sha>` to the chair with
    its table.
 THE BASE'S REDS (the join's): the 7 named in unit 1 above; LANDING 10's 17 by name stand for its wider set.
 
