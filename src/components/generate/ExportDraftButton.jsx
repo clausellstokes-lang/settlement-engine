@@ -36,7 +36,11 @@ const generateSettlementPDF = (...args) =>
   import('../../utils/generateSettlementPDF.js').then(m => m.generateSettlementPDF(...args));
 const ExportSheet = lazy(() => import('../settlement/ExportSheet.jsx'));
 
-export default function ExportDraftButton() {
+/**
+ * @param {{ as?: import('react').ElementType }} [props] `as` is the control it draws with, its one prop of form (the house button by
+ *   default; the dossier's bookmarks hand their own, organic/DraftActions.jsx): what it does, gates and says is the same with either.
+ */
+export default function ExportDraftButton({ as: Control = Button } = {}) {
   const settlement = useStore(s => s.settlement);
   // OUR export-access seam: elevated roles or an export-capable tier gate. For a
   // null (unsaved) draft this is the only rung that can export in place.
@@ -90,14 +94,14 @@ export default function ExportDraftButton() {
     <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: SP.xs }}>
       {/* Before launch, the launch teaser for every non-staff account (X-53). */}
       <LaunchGatedExport>
-        <Button
+        <Control
           variant="secondary"
           size="lg"
           onClick={() => { setError(null); setOpen(true); }}
           title="PDF without saving"
         >
           Export PDF
-        </Button>
+        </Control>
       </LaunchGatedExport>
       {error && (
         // role=alert (SB5): the export failure appears after the user acts, so

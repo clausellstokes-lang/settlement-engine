@@ -58,6 +58,8 @@ describe('viewPage names the page a view shows, from the address alone', () => {
     ['/compendium/custom', 'custom'],
     ['/compendium/tier-thorpe', 'entry'],
     ['/compendium?mode=custom', 'hub'],
+    ['/settlements', 'list'],
+    ['/settlements/abc', 'settlement'],
     ['/terms', null],
     ['/pricing', null],
   ]) {
@@ -170,6 +172,8 @@ const ADDRESS_OF = Object.freeze({
     entry: '/compendium/tier-thorpe null/false', custom: '/compendium/custom null/false' },
   generate: { first: '/create null/false', basic: '/create basic/false', advanced: '/create advanced/false',
     settlement: '/create null/true' },
+  // The Library: its shelf and a saved settlement's page (DOSSIER GROUND 1; the twentieth chair's T-30).
+  settlements: { list: '/settlements null/false', settlement: '/settlements/abc null/false' },
 });
 
 describe('every entry listed by its pages names pages its view renders', () => {

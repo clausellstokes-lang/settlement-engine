@@ -1,225 +1,144 @@
 /**
- * WizardOutputToolbar.jsx — sticky back-navigation toolbar.
+ * WizardOutputToolbar.jsx: the made draft's back-navigation bar, the head of the sheet (it scrolls with the page).
+ *
+ * ON A MADE DRAFT THE BAR CARRIES BACK AND THE TOWN'S NAME (the twentieth chair's T-37 point 2 (b), START-DRAFT-ACTIONS-2 unit 2):
+ * the three quiet utilities ("How it was made", "Forge again", "New Draft") left the bar and stand among the dossier's bookmarks'
+ * actions (organic/DraftActions.jsx), after the save, the purchase and the export, in the bar's order. The two verbs this file
+ * owns are exported below (`ForgeAgain`, `NewDraft`) with their own words, titles and states, and drawn there with the control
+ * they are handed (`as`); the drawer's trigger is the drawer's own. The history below tells how the bar came to hold them.
  *
  * Extracted byte-for-byte from GenerateWizard.jsx, then grown a right-hand
- * utility cluster: the sticky toolbar above the generated dossier carries
+ * utility cluster: the toolbar above the generated dossier carries
  * Back, the settlement name + tier/pop summary, and the quiet utilities —
  * "How this was simulated" (SimulationDrawer trigger), Regenerate, and New.
  * Values and handlers arrive via props; the only local state is presentational
- * chrome — the mobile overflow-menu open flag and the hide-on-scroll flag.
+ * chrome: the mobile overflow-menu open flag.
  *
  * DESKTOP keeps the three utilities visible in a right-aligned cluster. MOBILE
  * (order W2-f) compacts to ONE row — Back + name + an "⋯" overflow menu holding
- * the same three utilities — and auto-hides the bar on scroll-down / reveals it
- * on scroll-up (and always reveals it on keyboard focus, so no control is ever
- * unreachable). The single `utilities` fragment feeds both layouts so the two
- * never drift.
+ * the same three utilities. The single `utilities` fragment feeds both layouts so
+ * the two never drift. NO PINNED STATE (the owner's word of 2026-12-15; DOSSIER
+ * GROUND 6): the bar no longer sticks or floats, and so no longer hides on scroll.
  *
  * SimulationDrawer is lazy so the drawer (and its PipelineRail import graph)
  * stays off this toolbar's synchronous path — the wizard chunk must not
  * statically re-absorb the dossier drawer.
  */
 
-import { lazy, Suspense, useState, useEffect, useRef } from 'react';
-import { GOLD, INK, INK_DEEP, MUTED, serif_, SP, FS, HEADER_H } from '../theme.js';
+import { INK, INK_DEEP, MUTED, PARCH, sans, serif_, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
-const SimulationDrawer = lazy(() => import('../dossier/SimulationDrawer.jsx'));
+// "BACK" A QUIET VERB (START-DRAFT-ACTIONS-2 unit 3): the house button's box taken away, the pressed area kept at the look's floor
+// for a pressed thing (2.75rem each way) by padding; the word in the bar's light ink, underlined in its muted ink, as the kit's verb.
+// THE LOOK'S TOKENS FOR THE NAME AND ITS LINE (the page's eager variables, styles/organicVars.css): the reading and label sizes,
+// the bar's gold and its quiet ink (the mock's `--lk-bar-gold` and `--lk-bar-quiet` carry the same two tones).
+const LOOK_READING = 'var(--oc-type-body)';
+const LOOK_LABEL = 'var(--oc-type-uiS)';
+const LOOK_BAR_GOLD = 'var(--oc-field-entry)';
+const LOOK_BAR_QUIET = 'var(--oc-field-secondary)';
+
+const QUIET_VERB = Object.freeze({ minHeight: '2.75rem', minWidth: '2.75rem', padding: '0 0.5rem', border: 0, borderRadius: 0,
+  boxShadow: 'none', color: PARCH, fontWeight: 700 });
+const QUIET_WORD = Object.freeze({ textDecorationLine: 'underline', textUnderlineOffset: '0.2em', textDecorationThickness: '1px',
+  textDecorationColor: MUTED });
+
+/**
+ * "FORGE AGAIN": re-rolls a fresh draft from the same config (the current draft is discarded). Drawn with the control it is handed
+ * (`as`, the house Button by default): among the bookmarks' actions on a made draft, a plain line by the kit's verb.
+ * @param {{ handleGenerate: () => unknown, generating?: boolean, as?: import('react').ElementType }} props
+ */
+export function ForgeAgain({ handleGenerate, generating = false, as: Control = Button }) {
+  return (
+    <Control
+      variant="secondary"
+      size="md"
+      onClick={() => { void handleGenerate(); }}
+      disabled={generating}
+      busy={generating}
+      aria-label="Forge again"
+      title="The current draft is discarded."
+    >
+      {generating ? 'Forging…' : 'Forge again'}
+    </Control>
+  );
+}
+
+/**
+ * "NEW DRAFT": restarts from the Create landing with a clean slate (Create asks first where an unsaved draft would be lost). Drawn
+ * with the control it is handed (`as`, the house Button by default).
+ * @param {{ handleNewSettlement: () => void, as?: import('react').ElementType }} props
+ */
+export function NewDraft({ handleNewSettlement, as: Control = Button }) {
+  return (
+    <Control variant="secondary" size="md" onClick={() => handleNewSettlement()} title="The current draft is cleared.">
+      New Draft
+    </Control>
+  );
+}
+
+const BAR_GROUND = `linear-gradient(to right, ${INK}, ${INK_DEEP})`;
 
 export function WizardOutputToolbar({
   settlement,
-  isMobile,
   handleBack,
-  handleGenerate,
-  generating = false,
-  handleNewSettlement,
   maxWidth,
 }) {
-  // Mobile overflow-menu open flag + the hide-on-scroll flag. Both are pure UI
-  // chrome; the actions themselves stay parent-owned.
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const menuRef = useRef(null);
-  const lastYRef = useRef(0);
-
-  // Auto-hide on scroll-down, reveal on scroll-up (mobile only, where vertical
-  // room is scarce). A small dead-zone avoids jitter; the bar never hides until
-  // the reader has scrolled past the fold. Desktop keeps the bar always present.
-  useEffect(() => {
-    if (!isMobile || typeof window === 'undefined') return undefined;
-    lastYRef.current = window.scrollY || 0;
-    const onScroll = () => {
-      const y = window.scrollY || 0;
-      const last = lastYRef.current;
-      if (y > last + 6 && y > 96) setHidden(true);
-      else if (y < last - 6) setHidden(false);
-      lastYRef.current = y;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [isMobile]);
-
-  // Escape closes the overflow menu; a click outside it closes it too.
-  useEffect(() => {
-    if (!menuOpen) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
-    const onDown = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('mousedown', onDown);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.removeEventListener('mousedown', onDown);
-    };
-  }, [menuOpen]);
-
-  // The three quiet utilities — defined once, rendered as the desktop cluster OR
-  // inside the mobile "⋯" menu (a column via the menu container's align-stretch),
-  // so the two layouts can never carry a different control set.
-  const utilities = (
-    <>
-      {/* "How this was simulated" — the metadata drawer trigger, hoisted from the
-          dossier action band so the utility controls cluster together. Lazy + null
-          fallback: the trigger simply pops in. */}
-      <Suspense fallback={null}>
-        <SimulationDrawer variant="toolbar" />
-      </Suspense>
-      {/* Regenerate — re-rolls a fresh draft from the same config (the current
-          draft is discarded). A quiet secondary; Save below stays the primary. */}
-      <Button
-        variant="secondary"
-        size="md"
-        onClick={() => {
-          setMenuOpen(false);
-          void handleGenerate();
-        }}
-        disabled={generating}
-        busy={generating}
-        aria-label="Forge again"
-        title="The current draft is discarded."
-      >
-        {!generating && <span aria-hidden="true">↻ </span>}
-        {generating ? 'Forging…' : 'Forge again'}
-      </Button>
-      {/* "New Draft" restarts from the Create landing with a clean slate — a quiet
-          outline. Save (below the dossier) is the one primary. */}
-      <Button
-        variant="secondary"
-        size="md"
-        onClick={() => { setMenuOpen(false); handleNewSettlement(); }}
-        title="The current draft is cleared."
-      >
-        New Draft
-      </Button>
-    </>
-  );
-
   return (
     <div
-      // Reveal the bar the moment a keyboard user tabs into any of its controls,
-      // so hide-on-scroll never strands focus behind a hidden bar.
-      onFocusCapture={() => setHidden(false)}
+      // THE DARK BAR'S HOOK (FIRST SCREEN 4): the dossier's bookmarks pin under the foot of a pinned bar that carries it.
+      data-dark-bar=""
       style={{
         display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap',
         padding: `${SP.md}px ${SP.lg}px`,
-        background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
-        boxShadow: '0 2px 8px rgba(0,0,0,0.25)',
+        // THE GROUND FADES ON A SETTLEMENT'S PAGE (DOSSIER GROUND 5; T-49 point 9 (a)): the bar's ground is
+        // `--dark-bar-ground`, painted here and cast with its shadow unless the page's sheet lays both aside
+        // (`--dark-bar-paint`, `--dark-bar-shadow`) and draws the ground past the box, faded (styles/siteWash.css, 6).
+        '--dark-bar-ground': BAR_GROUND,
+        background: `var(--dark-bar-paint, ${BAR_GROUND})`,
+        boxShadow: 'var(--dark-bar-shadow, 0 2px 8px rgba(0,0,0,0.25))',
         // Cap the toolbar to the dossier's column and centre it so on wide screens
         // its edges align to the PAGE_MAX dossier below instead of overhanging full
-        // <main> width. Applied to the toolbar's OWN box — it must NOT be wrapped in
-        // a height-collapsed parent, or it would lose its sticky containing block
-        // and scroll away with the dossier.
+        // <main> width. Applied to the toolbar's OWN box, with no wrapper.
         maxWidth, marginLeft: 'auto', marginRight: 'auto', width: '100%',
-        // Pin flush below the painted arrow's shaft band on BOTH breakpoints: HEADER_H is
-        // the header's own length (--sf-header-h, written by components/nav/ArrowHeader.jsx
-        // from the page width), so the bar tracks the arrow's scale. zIndex 40 keeps it
-        // above the dossier and ABOVE the feather's hang layer (35), so a pinned toolbar
-        // covers the feather and its Back button stays visible, but below the header
-        // (z:50), so the header always wins the overlap.
-        position: 'sticky', top: HEADER_H, zIndex: 40,
-        // Mobile hide-on-scroll: slide up behind the header when scrolling down;
-        // never while the overflow menu is open. Desktop is always present. The painted
-        // header is transparent around the nock and the arrowhead, so the slid-away bar
-        // also turns invisible once the slide ends (the visibility change waits out the
-        // transform, and shows at once on the way back).
-        transform: (isMobile && hidden && !menuOpen) ? 'translateY(-140%)' : 'none',
-        visibility: (isMobile && hidden && !menuOpen) ? 'hidden' : 'visible',
-        transition: (isMobile && hidden && !menuOpen) ? 'transform 0.25s ease, visibility 0s linear 0.25s' : 'transform 0.25s ease, visibility 0s',
+        // THE HEAD OF THE SHEET, IN FLOW (the owner's word of 2026-12-15; DOSSIER GROUND 6): the bar no longer sticks or
+        // floats and scrolls away with the page. zIndex 40 keeps it and its "⋯" menu above the dossier and the
+        // feather's hang layer (35), and below the header (z:50), which wins the overlap as the page scrolls under it.
+        position: 'relative', zIndex: 40,
       }}
     >
-      {/* Back is a subordinate nav/reset that discards the just-earned draft —
+      {/* "BACK" A QUIET VERB (START-DRAFT-ACTIONS-2 unit 3, the mock's bar): no box, its word underlined in the bar's light
+          ink; its pressed area held at the look's floor by padding. Its handler and its word do not change.
+          Back is a subordinate nav/reset that discards the just-earned draft —
           it must not out-shout the dossier or Save. Demoted to the same
           secondary outline as the utility cluster so Save (below) stays the
           single primary of the post-generate region; the ArrowLeft icon keeps
           the affordance. */}
       <Button
-        variant="secondary"
+        variant="ghost"
         size="md"
         onClick={handleBack}
         title="Back to configuration"
+        style={QUIET_VERB}
       >
-        Back
+        <span style={QUIET_WORD}>Back</span>
       </Button>
 
       <div style={{ flex: 1, minWidth: 0 }}>
+        {/* THE NAME AND ITS LINE IN THE MOCK'S FORM (START-DRAFT-ACTIONS-2 unit 4, DRAFT ACTIONS 4; the mock's `.lk-bar__name` and
+            `.lk-bar__sub`): the name in the look's reading size at 700 in the bar's gold; the line in the look's label size (12 px
+            at a phone, the chrome floor), capitals spaced 0.08em, in the bar's quiet ink. Both by the look's eager tokens. */}
         <div style={{
-          fontSize: FS.lg, fontWeight: 700, fontFamily: serif_,
-          color: GOLD, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+          fontSize: LOOK_READING, fontWeight: 700, fontFamily: serif_, lineHeight: 1.2,
+          color: LOOK_BAR_GOLD, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
         }}>
           {settlement.name || 'Untitled Settlement'}
         </div>
-        {/* THE TITLE STRIP'S SECOND LINE TAKES THE PHONE CHROME FLOOR (browser pass 3).
-            Tracked uppercase at FS.xxs is 10 px, and at 375 wide this was the tier and the
-            population — the two facts the strip exists to carry — under the estate's 12 px
-            floor for chrome. The name above it is FS.lg and needs no floor. */}
-        <div style={{ fontSize: chromeFontSize(FS.xxs, isMobile), color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+        <div style={{ fontFamily: sans, fontSize: LOOK_LABEL, color: LOOK_BAR_QUIET, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
           {settlement.tier || 'Settlement'} &middot; Pop. {settlement.population != null ? formatCount(settlement.population) : '?'}
         </div>
       </div>
 
-      {isMobile ? (
-        // MOBILE — one compact row: the three utilities collapse into an "⋯" menu
-        // so Back + name + trigger fit a single line instead of a full-width third
-        // row wrapping under the name.
-        <div ref={menuRef} style={{ position: 'relative', flexShrink: 0 }}>
-          <Button
-            variant="secondary"
-            size="md"
-            onClick={() => setMenuOpen(o => !o)}
-            aria-haspopup="menu"
-            aria-expanded={menuOpen}
-            aria-label="More draft actions"
-            title="More draft actions"
-          >
-            <span aria-hidden="true" style={{ fontSize: FS.lg, lineHeight: 1, letterSpacing: '0.08em' }}>⋯</span>
-          </Button>
-          {menuOpen && (
-            <div
-              role="menu"
-              aria-label="Draft actions"
-              style={{
-                // A flat gold-ruled plate (the deep-craft rule-framed idiom — a token
-                // border, no z-axis shadow); the strong rule separates it from the
-                // dark toolbar without elevation.
-                position: 'absolute', right: 0, top: 'calc(100% + 6px)', zIndex: 1,
-                display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: SP.xs,
-                padding: SP.sm, minWidth: 220,
-                background: INK_DEEP,
-                border: `1px solid ${GOLD}`,
-              }}
-            >
-              {utilities}
-            </div>
-          )}
-        </div>
-      ) : (
-        // DESKTOP — the utilities stay visible, clustered to the right of the name
-        // (unchanged from the original right-aligned layout).
-        <div style={{ display: 'flex', gap: SP.xs, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-          {utilities}
-        </div>
-      )}
     </div>
   );
 }

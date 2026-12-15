@@ -15,8 +15,9 @@
  *      main starts under the feather at scroll top;
  *   3. Tab order: the skip link, the home control, the six painted words, the account;
  *   4. a click on each painted word lands on its route and marks it aria-current;
- *   5. on a generated dossier scrolled so its toolbar pins, the toolbar's Back button is
- *      painted over the feather (the toolbar's layer is above the hang layer);
+ *   5. on a generated dossier at rest, its toolbar (the head of the sheet, in flow since DOSSIER
+ *      GROUND 6) has its Back button painted over the feather (the toolbar's layer is above the
+ *      hang layer);
  *   6. print leaves out the hang layer;
  *   7. 640 to 1023 px: the compact arrow, the six-seat bottom bar, and the footer in the flow;
  *   8. (mobile-safari, WebKit at 390 px) the compact arrow, the bottom bar, a Sign In plate of
@@ -263,7 +264,11 @@ test.describe('desktop (Chromium)', () => {
     }
   });
 
-  test('on a pinned dossier toolbar the Back button is painted over the feather', async ({ page }) => {
+  // DOSSIER GROUND 6 (the owner's word of 2026-12-15: the dark bar no longer sticks or floats): this case replaces 'on a
+  // pinned dossier toolbar the Back button is painted over the feather', which scrolled the page 600 and read the toolbar
+  // pinned flush under the band. The bar now scrolls away with the page (e2e/dossier-bar-scrolls.spec.js), so the
+  // feather is read where the bar meets it: scrolled until Back's middle passes 6 px under the band, where the feather hangs.
+  test('on a dossier toolbar scrolling under the band the Back button is painted over the feather', async ({ page }) => {
     test.setTimeout(60_000);
     await freshPage(page, { auth: MOCK_FREE_AUTH });
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -275,7 +280,12 @@ test.describe('desktop (Chromium)', () => {
     const back = page.getByRole('button', { name: /^Back$/ }).first();
     await expect(back).toBeVisible({ timeout: 30_000 });
     await settleHeader(page);
-    await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
+    await page.evaluate(() => {
+      const button = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Back');
+      const r = button.getBoundingClientRect();
+      const band = document.querySelector('.parchment-bg > header').getBoundingClientRect().bottom;
+      window.scrollTo({ top: Math.round(window.scrollY + r.top + r.height / 2 - band - 6), behavior: 'instant' });
+    });
     await raf(page);
     const m = await page.evaluate((paintedAtSrc) => {
       const paintedAt = new Function(`return (${paintedAtSrc})`)();
@@ -288,14 +298,12 @@ test.describe('desktop (Chromium)', () => {
       const hit = paintedAt(x, y);
       return {
         scrollY: window.scrollY,
-        pinnedAt: button.closest('[style*="sticky"]').getBoundingClientRect().top,
         headerBottom: header.bottom,
         underFeather: y < header.bottom + hangPx && x < 470 * (header.height / 68),
         painted: !!hit && button.contains(hit),
       };
     }, PAINTED_AT);
     expect(m.scrollY, 'presence control: the page scrolled').toBeGreaterThan(0);
-    expect(Math.abs(m.pinnedAt - m.headerBottom), 'the toolbar is pinned flush under the band').toBeLessThanOrEqual(1);
     expect(m.underFeather, 'presence control: the Back button sits where the feather hangs').toBe(true);
     expect(m.painted, 'the Back button is painted over the feather').toBe(true);
   });

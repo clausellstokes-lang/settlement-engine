@@ -760,8 +760,9 @@ export default function App() {
           // that reserve and the bar's own measured height plus its safe-area inset, so it
           // can never be smaller than the chrome it clears and never shrinks from today.
           paddingBottom: isMobile ? `max(${CHROME.mainPadMobile}px, ${BOTTOM_NAV_H})` : `${SP.lg}px`,
-          // Under the wash main has no padding of its own: styles/siteWash.css owns the room around the page.
-          paddingLeft: `${isMobile ? SP.md : SP.xxl}px`, ...(pageBg.ground === 'wash' && { paddingTop: undefined, paddingRight: undefined, paddingBottom: undefined, paddingLeft: undefined }),
+          // Under the wash main has no padding of its own: styles/siteWash.css owns the room around the page; on a
+          // settlement's page (the sheet `dossier`) main keeps its own, so the dossier's box does not move.
+          paddingLeft: `${isMobile ? SP.md : SP.xxl}px`, ...(pageBg.ground === 'wash' && pageBg.width !== 'dossier' && { paddingTop: undefined, paddingRight: undefined, paddingBottom: undefined, paddingLeft: undefined }),
         }}>
           {/* A lazy chunk-load failure (stale deploy, dropped connection) throws
               from inside Suspense. Without a boundary here that throw escapes to the
@@ -837,7 +838,9 @@ export default function App() {
             and under the sticky header (z 50). Its tuck is 0px. The band reaches
             the bottom-anchored layers through aboveFooter (useChromeInsets). */}
         <footer ref={footerRef} style={{
-          background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
+          // THE STRIP'S HEAD FADES on a page that stands on the picture (DOSSIER GROUND 5; styles/siteWash.css): the
+          // sheet draws this ground upward past the strip, dissolving, and over the line across its head.
+          '--dark-strip-ground': `linear-gradient(to right, ${INK}, ${INK_DEEP})`, background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
           borderTop: '1px solid rgba(160,118,42,0.25)',
           padding: isMobile ? `${SP.lg}px ${SP.xl}px 88px` : `${SP.lg}px ${SP.xxl}px`, position: narrow ? 'relative' : 'sticky', bottom: FOOTER_TUCKED_BOTTOM, zIndex: narrow ? 2 : 50,
         }}>

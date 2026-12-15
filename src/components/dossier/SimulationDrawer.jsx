@@ -44,7 +44,9 @@ const sans = '"Nunito", system-ui, sans-serif';
 // §807(b): a READ-ONLY shared dossier passes its own `settlement` so the rail
 // renders the settlement-derived simulation spine for a viewer whose store
 // holds no pipelineHistory (the owner mounts keep the store path, unchanged).
-export default function SimulationDrawer({ variant = 'inline', settlement = null }) {
+// `as` (a prop of form, START-DRAFT-ACTIONS-2 unit 2): the control the trigger draws with, the house Button by default; on a made
+// draft the dossier's bookmarks hand their plain line (organic/DraftActions.jsx). What it opens, says and tracks does not change.
+export default function SimulationDrawer({ variant = 'inline', settlement = null, as: Control = Button }) {
   // 'inline' = the parchment owner-action band (ghost + light border) — the
   // default, byte-identical to the pre-variant render for existing mounts.
   // 'toolbar' = the dark sticky wizard toolbar, where the trigger joins Back /
@@ -78,7 +80,7 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
 
   return (
     <>
-      <Button
+      <Control
         variant={toolbar ? 'secondary' : 'ghost'}
         size={toolbar ? 'md' : 'sm'}
         onClick={() => setOpen(true)}
@@ -90,7 +92,7 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
         }}
       >
         How it was made
-      </Button>
+      </Control>
 
       {open && (
         <>

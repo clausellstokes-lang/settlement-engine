@@ -144,7 +144,7 @@ describe('MS-1 ROUTES 3: each twin of a card reads the card\'s reader; the impor
     expect(src('src/components/dossier/PublicSimulationBand.jsx')).toMatch(/<SimulationDrawer settlement=\{settlement\} \/>/);
     expect(src('src/components/dossier/SimulationDrawer.jsx')).toMatch(/<PipelineRail compact=\{false\} settlement=\{settlement\} \/>/);
     expect(src('src/components/dossier/DossierActionBand.jsx')).toMatch(/<SimulationDrawer \/>/);
-    expect(src('src/components/generate/WizardOutputToolbar.jsx')).toMatch(/<SimulationDrawer variant="toolbar" \/>/);
+    expect(src('src/components/organic/DraftActions.jsx')).toMatch(/<SimulationDrawer variant="toolbar" as=\{BoxVerb\} \/>/);
     expect(src('src/components/PipelineRail.jsx')).toMatch(/const exportsShown = settlementProp \? exportsAsPrinted\(settlementProp\) : null;/);
     expect(src('src/pdf/sections/EconomicsTrade.jsx')).toMatch(/chainYieldRefused\(printedChains\[i\]\)/);
   });

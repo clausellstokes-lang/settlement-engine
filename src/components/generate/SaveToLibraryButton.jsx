@@ -21,7 +21,9 @@ import Button from '../primitives/Button.jsx';
 // isMobile is part of the public prop contract (callers still pass it); the
 // responsive padding it drove now lives in the Button primitive's size, so the
 // value is intentionally unused here — aliased to _isMobile to keep lint clean.
-export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, onSignIn }) {
+// `as` is the control it draws with, its one prop of form (the house button by default; the dossier's bookmarks hand their own,
+// organic/DraftActions.jsx): what it does, gates and says is the same with either.
+export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, onSignIn, as: Control = Button }) {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState(null);
@@ -133,7 +135,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
 
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.xs }}>
-        <Button
+        <Control
           variant="gold"
           size="lg"
           onClick={handleSignupSave}
@@ -145,7 +147,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
             * 633 to save a 'town'. `tierNounFor` refuses a tier this build does not know,
             * and the fallback is the product's own word rather than a guessed rung. */}
           {saving ? 'Preparing your save…' : t('save.signupButton', { tierNoun: tierNounFor(settlement?.tier) || 'settlement' })}
-        </Button>
+        </Control>
         {saveError && (
           <div role="alert" style={{ color: swatch.danger, fontSize: FS.xs, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
             {saveError}
@@ -157,14 +159,14 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.xs }}>
-      <Button
+      <Control
         variant="success"
         size="lg"
         onClick={handleSave}
         disabled={saving || saved}
       >
-        {saved ? '✓ Saved to Library' : saving ? 'Saving...' : 'Save to Library'}
-      </Button>
+        {saved ? 'Saved to Library' : saving ? 'Saving...' : 'Save to Library'}
+      </Control>
       {saveError && (
         <div role="alert" style={{ color: swatch.danger, fontSize: FS.xs, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
           {saveError}

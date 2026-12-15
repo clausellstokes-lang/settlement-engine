@@ -5,15 +5,13 @@
  *
  * Regression net for the Create-view "dark bar over the dossier" fix.
  *
- * The sticky output toolbar sits above the generated dossier. Two
+ * The output toolbar sits above the generated dossier, the head of the sheet. Two
  * properties must hold for it not to occlude or block the dossier:
  *
- *   1. It stays a sticky bar that yields to the global header — it sticks
- *      BELOW the header (a positive top offset) and carries a LOWER z-index
- *      than the header (50), so when the two meet the toolbar slides under
- *      the header rather than covering it. A regression that bumped the
- *      toolbar's z-index above the header, or zeroed its top offset, would
- *      put the dark bar back on top of the chrome.
+ *   1. It has NO PINNED STATE (the owner's word of 2026-12-15; DOSSIER GROUND 6): it
+ *      neither sticks nor floats, scrolls away with the page and never hides on
+ *      scroll, and it carries a LOWER z-index than the header (50), so as the page
+ *      scrolls it slides under the header rather than covering it.
  *   2. Every control it owns (Back, Regenerate, New Draft) keeps an
  *      accessible name and stays in the tree — the layout fix re-columns the
  *      bar but must not drop or hide any of its controls.
@@ -23,7 +21,7 @@ import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { CHROME, HEADER_H } from '../../src/components/theme.js';
+import { CHROME } from '../../src/components/theme.js';
 
 afterEach(cleanup);
 
@@ -39,7 +37,7 @@ vi.mock('../../src/lib/analytics.js', () => ({
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 
-import { WizardOutputToolbar } from '../../src/components/generate/WizardOutputToolbar.jsx';
+import { WizardOutputToolbar, ForgeAgain, NewDraft } from '../../src/components/generate/WizardOutputToolbar.jsx';
 
 const settlement = { name: 'Ashford', tier: 'Village', population: 1200 };
 
@@ -59,71 +57,54 @@ function renderToolbar(props = {}) {
 describe('WizardOutputToolbar layering + controls', () => {
   test('all controls keep accessible names and stay reachable', () => {
     renderToolbar();
-    // Back / Regenerate / New Draft are the toolbar's own controls.
+    // Back is the bar's own control. "Forge again" and "New Draft" are this file's two verbs, which stand among the dossier's
+    // bookmarks' actions on a made draft (START-DRAFT-ACTIONS-2 unit 2; found there by tests/components/draftActionsInTheBox.test.jsx
+    // and e2e/draft-verbs-box.spec.js); drawn by themselves they keep their names.
     expect(screen.getByRole('button', { name: /back/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /forge again/i }), 'the verb has left the bar').toBeNull();
+    cleanup();
+    render(<><ForgeAgain handleGenerate={() => {}} /><NewDraft handleNewSettlement={() => {}} /></>);
     expect(screen.getByRole('button', { name: /forge again/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /new draft/i })).toBeTruthy();
   });
 
-  test('sticks flush below the painted header (its own length) under a lower z-index', () => {
-    const { container } = renderToolbar();
-    const bar = container.firstChild;
-    expect(bar.style.position).toBe('sticky');
-    // Desktop: the bar must pin BELOW the whole sticky header, not merely at a
-    // positive offset. An offset short of the header (the old top:52) left the
-    // bar's top edge tucked under the chrome.
-    //
-    // The header is the owner's arrow painting (2026-09-16), whose band height scales
-    // with the page, so the contract is an EQUALITY with the header's own length
-    // (HEADER_H, the --sf-header-h var ArrowHeader writes): the toolbar pins flush
-    // beneath the shaft at every width instead of needing this line edited.
-    expect(bar.style.top).toBe(HEADER_H);
-    // Lower than the header's z-index (50) so the header wins the overlap, and above
-    // the feather's hang layer (35) so the pinned bar covers the feather.
-    expect(Number(bar.style.zIndex)).toBeLessThan(50);
-    expect(Number(bar.style.zIndex)).toBeGreaterThan(35);
+  // THE BAR NO LONGER STICKS OR FLOATS (the owner's word of 2026-12-15; DOSSIER GROUND 6, its point 1). These two cases
+  // replace three that asserted the pinned bar (it stuck flush below the header at HEADER_H, on the desk and on a phone,
+  // and on a phone hid on scroll); the browser's own read is e2e/dossier-bar-scrolls.spec.js.
+  test('the head of the sheet, in flow: it neither sticks nor floats, under a lower z-index', () => {
+    for (const isMobile of [false, true]) {
+      const { container, unmount } = renderToolbar({ isMobile });
+      const bar = container.firstChild;
+      expect(bar.style.position, `isMobile ${isMobile}`).toBe('relative');
+      expect(bar.style.top, `isMobile ${isMobile}: no offset`).toBe('');
+      // Lower than the header's z-index (50) so the header wins the overlap as the page scrolls under it, and above the
+      // feather's hang layer (35).
+      expect(Number(bar.style.zIndex)).toBeLessThan(50);
+      expect(Number(bar.style.zIndex)).toBeGreaterThan(35);
+      unmount();
+    }
   });
 
-  test('mobile pins BELOW the slim app header so the two stack (not under it)', () => {
-    // Mobile fix (Phase 5): the bar used to pin at top:0, which let it slide
-    // UNDER the sticky mobile header (top:0, z:50) and hide the dossier name and
-    // Back/Regenerate while scrolling. It now pins at the header's height so the
-    // header and toolbar stack cleanly, with the bar still below the header in
-    // z-order so the header wins any overlap.
+  test('a phone never hides or slides the bar on scroll (no pinned state)', () => {
     const { container } = renderToolbar({ isMobile: true });
     const bar = container.firstChild;
-    expect(bar.style.position).toBe('sticky');
-    expect(bar.style.top).toBe(HEADER_H);
-    expect(Number(bar.style.zIndex)).toBeLessThan(50);
-  });
-
-  test('mobile hide-on-scroll also hides the bar once its slide ends (the painted header is see-through)', () => {
-    const { container } = renderToolbar({ isMobile: true });
-    const bar = container.firstChild;
-    expect(bar.style.visibility).toBe('visible');
     Object.defineProperty(window, 'scrollY', { configurable: true, value: 400 });
     fireEvent.scroll(window);
-    expect(bar.style.transform).toBe('translateY(-140%)');
-    expect(bar.style.visibility).toBe('hidden');
-    // The visibility change waits out the 0.25 s slide.
-    expect(bar.style.transition).toContain('visibility 0s linear 0.25s');
+    expect([bar.style.transform, bar.style.visibility]).toEqual(['', '']);
     Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
     fireEvent.scroll(window);
-    expect(bar.style.visibility).toBe('visible');
+    expect([bar.style.transform, bar.style.visibility]).toEqual(['', '']);
     delete window.scrollY;
   });
 
   test('caps its OWN width to the dossier column and centres it, without a wrapper', () => {
-    // The overhang fix caps the bar to PAGE_MAX and centres it. This cap MUST
-    // live on the sticky bar's own box (maxWidth + auto side margins), not on a
-    // height-collapsed parent wrapper — a wrapper would become the sticky
-    // containing block and rob the bar of its scroll travel. So the firstChild
-    // of the render (no intervening wrapper) is the sticky bar AND carries the
-    // cap itself.
+    // The overhang fix caps the bar to PAGE_MAX and centres it. This cap lives on
+    // the bar's own box (maxWidth + auto side margins), with no wrapper: the
+    // firstChild of the render is the bar AND carries the cap itself.
     const { container } = renderToolbar({ maxWidth: 960 });
     const bar = container.firstChild;
-    // Same node is both the sticky bar and the capped box — proves no wrapper.
-    expect(bar.style.position).toBe('sticky');
+    // Same node is both the bar (its layer) and the capped box: proves no wrapper.
+    expect(bar.style.zIndex).toBe('40');
     expect(bar.style.maxWidth).toBe('960px');
     expect(bar.style.marginLeft).toBe('auto');
     expect(bar.style.marginRight).toBe('auto');
@@ -183,43 +164,15 @@ describe('Create-view sticky chrome: occlusion root-cause guards', () => {
   });
 });
 
-describe('WizardOutputToolbar mobile compaction (order W2-f)', () => {
-  // On mobile the three utilities (How it was made / Regenerate / New Draft)
-  // collapse into one "⋯" overflow menu so Back + name + trigger fit a single row,
-  // instead of a full-width third row wrapping under the name. Desktop is unchanged.
-  test('desktop shows the utilities inline, with no overflow menu', () => {
-    renderToolbar({ isMobile: false });
-    expect(screen.queryByRole('button', { name: /more draft actions/i })).toBeNull();
-    expect(screen.getByRole('button', { name: /forge again/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /new draft/i })).toBeTruthy();
-  });
-
-  test('mobile hides the utilities behind an "⋯" overflow menu that opens to reveal them', () => {
+describe('WizardOutputToolbar on a phone (order W2-f, then START-DRAFT-ACTIONS-2 unit 2)', () => {
+  // The three utilities that once collapsed into the bar's "⋯" menu on a phone stand among the dossier's bookmarks' actions, which
+  // a phone reaches through the docked row's "Actions" (e2e/draft-verbs-box.spec.js); the bar's menu left with them. Back and the name
+  // keep the bar's one row.
+  test('the bar keeps Back and the name alone, with no overflow menu', () => {
     renderToolbar({ isMobile: true });
-    // Back stays a first-class control; the utilities are behind the menu.
     expect(screen.getByRole('button', { name: /back/i })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /forge again/i })).toBeNull();
-    expect(screen.queryByRole('button', { name: /new draft/i })).toBeNull();
-
-    const trigger = screen.getByRole('button', { name: /more draft actions/i });
-    expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
-    expect(trigger.getAttribute('aria-expanded')).toBe('false');
-
-    fireEvent.click(trigger);
-    expect(trigger.getAttribute('aria-expanded')).toBe('true');
-    expect(screen.getByRole('menu', { name: /draft actions/i })).toBeTruthy();
-    // The SAME three utilities are now reachable inside the menu.
-    expect(screen.getByRole('button', { name: /forge again/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /new draft/i })).toBeTruthy();
-  });
-
-  test('Escape closes the overflow menu (keyboard dismissible)', () => {
-    renderToolbar({ isMobile: true });
-    const trigger = screen.getByRole('button', { name: /more draft actions/i });
-    fireEvent.click(trigger);
-    expect(trigger.getAttribute('aria-expanded')).toBe('true');
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(trigger.getAttribute('aria-expanded')).toBe('false');
-    expect(screen.queryByRole('button', { name: /forge again/i })).toBeNull();
+    expect(screen.getByText('Ashford')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /more draft actions/i })).toBeNull();
+    expect(screen.getAllByRole('button')).toHaveLength(1);
   });
 });

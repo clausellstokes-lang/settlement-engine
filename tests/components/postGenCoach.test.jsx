@@ -775,3 +775,46 @@ describe('PostGenCoach — the move and the memory live once (X-22 extraction)',
     expect(coach).toMatch(/storageKey: POS_KEY/);
   });
 });
+
+// ONE CARD AT THAT CORNER AT A TIME (the twentieth chair's T-42 point 5 (c) (iii); DRAFT ACTIONS 4): after the first save the
+// pricing moment's card stood over this card in the same corner. While the moment's card shows, the corner card is not drawn;
+// when the moment leaves, the card returns as it was: its step, its fold and its dismissal untouched. On a phone the card is in
+// the page's flow, at no corner, and stays.
+describe('PostGenCoach — one card at that corner at a time (T-42 point 5 (c) (iii))', () => {
+  const MOMENT = { reason: 'first_save', headline: 'A moment', body: 'Its line.' };
+  beforeEach(() => {
+    try { localStorage.clear(); } catch { /* no-op */ }
+    navigateTo('/create');
+    useStore.__set({
+      settlement: { tier: 'Village', name: 'Erdenkul' }, canSave: () => false, auth: { tier: 'anon' }, activeSaveId: null,
+      savedSettlements: [], pipelineRevealActive: false, activePricingMoment: null,
+    });
+  });
+  afterEach(() => { useStore.__set({ activePricingMoment: null }); cleanup(); navigateTo('/'); });
+
+  it('at 1440, while the moment\'s card shows the corner card is not drawn; when it leaves the card returns at its own step', () => {
+    setViewport(1440);
+    const { container, rerender } = render(<PostGenCoach />);
+    // positive control: the corner card is drawn, and walked to its second step
+    expect(container.firstChild).not.toBeNull();
+    expect(container.firstChild.style.position).toBe('fixed');
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    const at = container.firstChild.textContent;
+    useStore.__set({ activePricingMoment: MOMENT });
+    rerender(<PostGenCoach />);
+    expect(container.firstChild).toBeNull();
+    useStore.__set({ activePricingMoment: null });
+    rerender(<PostGenCoach />);
+    expect(container.firstChild).not.toBeNull();
+    expect(container.firstChild.textContent).toBe(at);
+    expect(localStorage.getItem('sf:guidance:wizard_next_steps')).toBeNull();
+  });
+
+  it('on a phone (390) the card in the page\'s flow stays while the moment\'s card shows', () => {
+    setViewport(390, 844);
+    useStore.__set({ activePricingMoment: MOMENT });
+    const { container } = render(<PostGenCoach />);
+    expect(container.firstChild).not.toBeNull();
+    expect(container.firstChild.style.position).toBe('relative');
+  });
+});

@@ -28,6 +28,18 @@ import SettlementWorkbenchMount from './dossier/SettlementWorkbenchMount.jsx';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js'; // D-10a: the preview's title homes
 // P104 / X-4 — Welcome-credit gift card. Self-gates on signed-in +
 // first-saved + ledger-unspent state; renders nothing otherwise.
+// ONE SHEET, ONE OUTLINE (DOSSIER GROUND 6): the card's paper begins where the dark bar inside it ends, so the card is handed
+// the bar's foot as its depth under the card's top (`--sheet-dark-h`; styles/siteWash.css, section 6), kept as the bar
+// grows. A ref callback with its own cleanup (React 19); a card that holds no bar is handed nothing.
+const handSheetDark = (card) => {
+  const bar = card?.querySelector(':scope > [data-dark-bar]');
+  if (!bar) return undefined;
+  const hand = () => card.style.setProperty('--sheet-dark-h', `${Math.round(bar.getBoundingClientRect().bottom - card.getBoundingClientRect().top)}px`);
+  hand();
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(hand) : null;
+  ro?.observe(bar);
+  return () => { ro?.disconnect(); card.style.removeProperty('--sheet-dark-h'); };
+};
 const WelcomeCreditCard = lazy(() => import('./dossier/WelcomeCreditCard.jsx'));
 // P106 / E-2 — Pending changes drawer (queue + cascade preview).
 // Self-gates inside on flag + pending queue presence.
@@ -66,6 +78,9 @@ import {
   ServicesTab, SubstrateTab, TraditionsTab, VersionsTab, ViabilityTab, WarTab, InstitutionsTab, CrisisTab,
 } from './dossier/dossierLazyTabs.js';
 import { CRISIS_TONE } from './new/tabs/tabPalette.js';
+// A settlement's page stands on the wash (VIEW_GROUNDS): its sheet and the dossier's own outline load with the dossier.
+import '../styles/siteWash.css';
+import '../styles/wash/wash-dossier.css';
 
 
 // P102 / D-1 — Thematic group tabs façade (spec §8: Summary / Systems / World /
@@ -208,7 +223,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
   return feed;
 }
 
-export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null }) {
+export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, editedCount = 0, chip = null }) {
   const storeSettlement = useStore(s => s.settlement);
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
@@ -820,14 +835,14 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           trigger in the action band below, not as a top-of-page rail — so the
           dossier card itself is the default landing surface and the simulation
           detail is one tap away rather than always-on chrome above the fold. */}
-      <div style={{ background: swatch['#FFFBF5'], border: '1px solid #c8b89a', overflow: 'hidden' }}>
+      <div className="dossier-ground lk-dossier-card" ref={handSheetDark} style={{ background: 'var(--sem-page-bg)', borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent' }}>{/* ONE PAPER: the card's ground is the look's page paper by its token, as the band past it and the panel's ground (T-34 point 5). No line: the edge keeps its pixel unpainted, so the box and the measure hold (longhands: the shorthand would reset the border image); on a settlement's page the paper dissolves past it into the picture (styles/siteWash.css, section 6); its clip, with its fallback, is the class's (organic/dossierRail.css) */}
         {/* THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14): the dossier's bar (organic/DossierBar.jsx) stands where the identity
             header and the lifecycle band stood, handed what they were; the hideHeader host (the wizard's draft) mounts none. */}
         {hideHeader ? null : (
           <DossierBar settlement={settlement} stressObj={stressObj} readOnly={readOnly} queueEdit={queueEdit} saveId={saveId}
             allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
             playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
-            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} />
+            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} editedCount={editedCount} chip={chip} />
         )}
         {/* §807(b) — a shared world shows its machinery proudly: the read-only
             public dossier keeps the "How this was simulated" drawer trigger.
@@ -878,7 +893,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         <DossierTabStrip visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
           tabs={tabs} selectedTab={selectedTab} setActiveTab={setActiveTab} />
         {/* Content — dimmed overlay during regenerate so the user sees "something is changing" */}
-        <div style={{ position: 'relative', minHeight: 300, background: swatch['#FAF8F4'] }}>
+        <div style={{ position: 'relative', minHeight: 300, background: 'var(--sem-page-bg)' }}>
           {/* ── Banners above tab content ────────────────────────────────────────
               Banner targeting:
                 • Thesis (identity-level prose) lives only on Summary & Overview —
@@ -930,8 +945,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               {displayProgress || 'Regenerating\u2026'}
             </div>
           )}
-          {/* THE RAIL (organic/DossierRail.jsx) round the tab's page: its sections and, on the owner's page, the actions. */}
-          <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} aiLoading={aiLoading}
+          {/* THE RAIL (organic/DossierRail.jsx) round the tab's page: its sections and, on the owner's page, the actions; on a made
+              draft's page (Create hands `draft`) the draft's own three controls (DRAFT ACTIONS 1). */}
+          <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft} aiLoading={aiLoading}
             aiRegenerating={aiRegenerating} displayProgress={displayProgress} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost}>
           <Suspense
             fallback={

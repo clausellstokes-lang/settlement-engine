@@ -26,7 +26,7 @@ const OutputContainer = lazy(() => import('../OutputContainer'));
 export default function SettlementDossierHero({
   detail,
   settlement = detail?.settlement,
-  editMode, canEdit, saveId, authTier, phase, narrated,
+  editMode, canEdit, saveId, authTier, phase, narrated, editedCount = 0, chip = null,
   canAuthorNpc = false,
   toggleEditMode, openExportSheet, onRenameSettlement,
   // Owner order (2026-07-22) — the header verbs relocate into the Actions rail:
@@ -74,7 +74,7 @@ export default function SettlementDossierHero({
             settlement={settlement} readOnly saveId={saveId}
             canAuthorNpc={canAuthorNpc}
             suppressNarrativeCta={!editMode} onRenameSettlement={onRenameSettlement}
-            mapCanEdit={canEdit} rail={rail}
+            mapCanEdit={canEdit} rail={rail} narrated={narrated} editedCount={editedCount} chip={chip}
           />
         </Suspense>
       </DetailErrorBoundary>
@@ -83,7 +83,9 @@ export default function SettlementDossierHero({
 
   return (
     <>
-      <div style={editMode ? { maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' } : { marginBottom: 24 }}>
+      {/* One dossier is one sheet wherever it is opened (the twentieth chair's ruling on the ground): the saved page's
+          card takes the made page's own cap, centred, in read mode as in edit mode. */}
+      <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%', ...(!editMode && { marginBottom: 24 }) }}>
         {body}
       </div>
 

@@ -13,7 +13,9 @@
  * siblings a closed-only wrap by VIEWPORT width missed it.
  *
  * ── THE RULE ───────────────────────────────────────────────────────────────────
- * Every `<AvailableAtLaunchPill>` whose parent JSX element is a `<Button>` is a SITE.
+ * Every `<AvailableAtLaunchPill>` whose parent JSX element is a `<Button>` is a SITE; so is
+ * one whose parent is the control a component is handed as a prop whose default is the house
+ * Button (`as: Control = Button`), which draws as a Button wherever no other control is handed.
  * A site WRAPS when the Button's own `style` attribute source names `flexWrap` (the
  * closed-only idiom: `style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}`),
  * or when the pill's own style sets `whiteSpace: 'normal'` (its words can then break,
@@ -35,6 +37,8 @@
  *     source read; BuyThisDossier is the one such host and is EXEMPT by name.
  *   - Only files that mention the pill are parsed; every one must parse and must
  *     import the pill under its own name, so an alias cannot hide a site.
+ *   - A prop's local name defaulting to the house Button is read once for the whole file, not
+ *     per component: one name in one file is one kind of host.
  *   - This pins the ABILITY to wrap, not the geometry; the geometry was measured in
  *     Chromium at 1024 and 390 wide when this walker landed (the chair's survey).
  */
@@ -82,7 +86,7 @@ const WRAPS = Object.freeze({
 const EXEMPT = Object.freeze({
   'src/components/BuyThisDossier.jsx': {
     count: 2,
-    reason: 'the host is a min-content inline grid, where a wrap would ALWAYS break the line on desktop; it wraps on phones through the lockedButtonStyle spread (tests/components/launchLock.dossier.test.jsx pins both widths)',
+    reason: 'the host is a min-content inline grid, where a wrap would ALWAYS break the line on desktop; it wraps on phones through the lockedButtonStyle spread (tests/components/launchLock.dossier.test.jsx pins both widths); the host is now the control the component is handed as its `as` prop, the house Button by default, drawn as a line of the box\'s actions on a made draft',
   },
 });
 
@@ -167,6 +171,31 @@ function attrSource(element, source, attr) {
 }
 
 /**
+ * The local names a component gives a prop whose default is the house Button: the control it
+ * draws with, handed in as a prop (`as: Control = Button`). An element of such a name is a
+ * Button host and is judged as one.
+ * @param {any} node
+ * @returns {string[]}
+ */
+function buttonDefaultedProps(node) {
+  const names = [];
+  const walk = (n) => {
+    if (!n || typeof n.type !== 'string') return;
+    if (n.type === 'Property' && n.value && n.value.type === 'AssignmentPattern'
+      && n.value.left.type === 'Identifier' && n.value.right.type === 'Identifier' && n.value.right.name === 'Button') {
+      names.push(n.value.left.name);
+    }
+    for (const key of Object.keys(n)) {
+      const value = n[key];
+      if (Array.isArray(value)) value.forEach(walk);
+      else if (value && typeof value.type === 'string') walk(value);
+    }
+  };
+  walk(node);
+  return names;
+}
+
+/**
  * Census one source text.
  * @returns {{ sites: { line: number, wraps: boolean }[], others: { line: number, parent: string }[], importsUnderOwnName: boolean }}
  */
@@ -176,10 +205,11 @@ function censusSource(source) {
   });
   const sites = [];
   const others = [];
+  const buttonHosts = new Set(['Button', ...buttonDefaultedProps(ast)]);
   visitJsx(ast, null, (element, parent) => {
     if (elementName(element) !== PILL) return;
     const parentName = parent ? elementName(parent) : '(none)';
-    if (parentName !== 'Button') {
+    if (!buttonHosts.has(parentName)) {
       others.push({ line: element.loc.start.line, parent: parentName });
       return;
     }
@@ -252,6 +282,17 @@ describe('the detector sees what it claims to (mutant arms)', () => {
   test('a wrap arriving only through a spread is invisible (why BuyThisDossier is named)', () => {
     const src = "export const A = () => <Button style={{ minHeight: 44, ...locked }}>Buy<AvailableAtLaunchPill /></Button>;";
     expect(censusSource(src).sites).toEqual([{ line: 1, wraps: false }]);
+  });
+
+  test('the control a component is handed as a prop whose default is the house Button is a Button host', () => {
+    const src = [
+      "export function A({ as: Control = Button }) { return <Control style={{ ...locked }}>Buy<AvailableAtLaunchPill /></Control>; }",
+      "export function B({ as: Control = Button }) { return <Control style={{ flexWrap: 'wrap' }}>Go<AvailableAtLaunchPill /></Control>; }",
+      "export function C({ as: Anchor = Link }) { return <Anchor>Go<AvailableAtLaunchPill /></Anchor>; }",
+    ].join('\n');
+    const result = censusSource(src);
+    expect(result.sites).toEqual([{ line: 1, wraps: false }, { line: 2, wraps: true }]);
+    expect(result.others).toEqual([{ line: 3, parent: 'Anchor' }]);
   });
 
   test('a pill inside a span inside a Button is judged by its span, and an aliased import is caught', () => {

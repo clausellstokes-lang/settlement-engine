@@ -175,10 +175,11 @@ export const SCRIM_PROFILES = Object.freeze({
  * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
  * A page lane adds its own name here with its page, then runs the generator.
  */
-export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create']);
+export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'dossier']);
 
-/** The two widths of a sheet (the grammar's reading 666 px box and working 1040 px box). */
-export const WASH_WIDTHS = Object.freeze(['reading', 'working']);
+/** The widths of a sheet: the grammar's reading 666 px box and working 1040 px box, and `dossier`, a settlement's page,
+ *  whose paper is the dossier's own and whose box is its host's (styles/siteWash.css, section 6). */
+export const WASH_WIDTHS = Object.freeze(['reading', 'working', 'dossier']);
 
 /**
  * view id -> { wash: a name in WASH_NAMES, width: 'reading' | 'working' } (the whole view), or, for a view that
@@ -187,6 +188,7 @@ export const WASH_WIDTHS = Object.freeze(['reading', 'working']);
  * TODAY'S ground, byte for byte (tests/config/viewGrounds.test.js and viewPages.test.js hold that). App.jsx gives the
  * painted wrapper of a page on the wash the class `page-wash` and the attributes `data-wash` and `data-sheet`.
  */
+const DOSSIER = Object.freeze({ wash: 'dossier', width: 'dossier' });
 export const VIEW_GROUNDS = Object.freeze({
   terms: Object.freeze({ wash: 'terms', width: 'reading' }),
   refunds: Object.freeze({ wash: 'terms', width: 'reading' }),
@@ -206,7 +208,12 @@ export const VIEW_GROUNDS = Object.freeze({
   generate: Object.freeze({ pages: Object.freeze({
     basic: Object.freeze({ wash: 'create', width: 'working' }),
     advanced: Object.freeze({ wash: 'create', width: 'working' }),
+    settlement: DOSSIER,
   }) }),
+  // A SETTLEMENT'S PAGE (DOSSIER GROUND 1, the twentieth chair's T-30): every page that shows a dossier, the made
+  // settlement above, a saved one, and the public frame (a shared page and the players' link).
+  settlements: Object.freeze({ pages: Object.freeze({ settlement: DOSSIER }) }),
+  gallery: Object.freeze({ pages: Object.freeze({ frame: DOSSIER }) }),
 });
 
 const DEFAULT_BG = 'create';
@@ -305,6 +312,7 @@ export function resolveViewBackground(
  *               moves elsewhere still shows the front page first).
  *   generate:   `settlement` (a settlement in the store: the wait and a made settlement); `basic`, `advanced` (the
  *               mode's form); `first` (no mode: the first screen). A mode the UI cannot reach (`custom`) names no page.
+ *   settlements: `settlement` (params.id: a saved settlement's page); `list` (the Library's shelf).
  * @param {{ view?: string, params?: object|null, search?: string, wizardMode?: string|null, settlement?: any }} args
  * @returns {string|null}
  */
@@ -315,6 +323,7 @@ export function viewPage({ view, params = null, search = '', wizardMode = null, 
     return wizardMode === 'basic' || wizardMode === 'advanced' ? wizardMode : null;
   }
   const p = params || {};
+  if (view === 'settlements') return p.id ? 'settlement' : 'list';
   if (view === 'gallery') {
     if (p.slug || new URLSearchParams(search || '').get('slug')) return 'frame';
     return p.hub ? 'hub' : 'list';
