@@ -36,6 +36,9 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
       difference names npcComponents, Devices and LookPeople alone; "a regenerated exact baseline cannot make an executed
       +1 leak green"); the base's third red ("the reviewed post-sweep total and per-category ceilings can only move down")
       is green here, the debt having fallen by seven rows.
+  13. `tests/pdf/screenParitySource.test.js` 4 of 4 (form).
+  14. `tests/ui/alsoEarnedOrder.test.jsx` 4 of 4 (one member of arm (3) out, FOR THE CHAIR'S SIGNING).
+  15. `tests/ui/generalDeskTabFlow.test.js` 37 of 37 (form).
 - NO FILE UNDER `tests/security` IS CHANGED BY C 3. No file under `src` is changed by C 3.
 
 ## C 3: SIGNED BY THE SEAT (N-96) AND RULED RE-AIMS
@@ -107,7 +110,20 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
   snippet `{incomeEntry.percentage}`); IN the same two at `EconomicsTab.jsx` 230 (the ledger's line, moved with it).
   183 rows to 176.
 
+- `tests/pdf/screenParitySource.test.js` (form): the Economics arm OLD reads `EconomicsTab.jsx` alone for
+  `deriveFoodBalance`, NEW reads the tab with its view `economicsView.js` (the tab's derivations moved beside it at the
+  switch, T-19 point 2 (b)); the assertion unchanged.
+- `tests/ui/generalDeskTabFlow.test.js` (form): OLD `toContain('Economic Flows')`, `not.toContain('Supply Chains')`, NEW
+  `toContain('Economic flows')`, `not.toContain('Supply chains')` (the kit's sentence case; the negative moves with its
+  positive and still cannot match "Custom supply chains").
+
 ## C 3: FOR THE CHAIR'S SIGNING
+
+- `tests/ui/alsoEarnedOrder.test.jsx` arm (3), "the live tab, the print and the journal keep the table's order": its
+  member `src/components/new/tabs/EconomicsTab.jsx` LEFT (OLD SOURCES three files, NEW the print and the journal). Its
+  subject was the old tab's table order; the switched tab is the twin, "Also earned" A to Z by the owner's word (E-71
+  point 2, E-123 point 4 (d)), which arms (1) and (2) of the same file hold. A word order a person sees that differs: in
+  `OLD-NEW.md`.
 
 - `tests/lint/presumedThings.walker.test.js`, commit of its own: the "MIRROR ROWS" arm (every look-twin row has its live
   tab's row beside it; at most four; its plants) LEFT, its whole subject the Economics twin, now the live tab; in its

@@ -76,7 +76,9 @@ describe('(2) the twin prints the line A to Z', () => {
 
 describe('(3) the live tab, the print and the journal keep the table\'s order', () => {
   test('each still spells the display function\'s own list, unordered', () => {
-    const SOURCES = ['src/components/new/tabs/EconomicsTab.jsx', 'src/pdf/sections/EconomicsTrade.jsx', 'src/foundry/journalPages.js'];
+    // THE SWITCH (T-19 point 2 (a)): the live tab IS the twin now, A to Z by arms (1) and (2); its member of this list, which
+    // held the old tab's table order, left with the old tab (FOR THE CHAIR'S SIGNING). The print and the journal stay.
+    const SOURCES = ['src/pdf/sections/EconomicsTrade.jsx', 'src/foundry/journalPages.js'];
     for (const f of SOURCES) {
       const src = readFileSync(resolve(process.cwd(), f), 'utf8');
       expect(src, f).toMatch(/revenuesOffTheLists\(/);

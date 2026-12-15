@@ -966,8 +966,9 @@ describe('DS-GEN-18 DRAWS ON THE ECONOMICS TAB — and is silent for a free view
       .not.toContain('Ingots'); // anchored: the toContain(CRAFT) on the line above proves this same render drew the corpus line
     // The DATUM survives the gate: the one chain section keeps its own heading, and the
     // retired duplicate does not come back.
-    expect(pub).toContain('Economic Flows');
-    expect(pub).not.toContain('Supply Chains'); // anchored: toContain('Economic Flows') on the line above, same render
+    // THE SWITCH (T-19 point 2 (c), FORM): the switched tab sets its heads in the kit's sentence case; both move together.
+    expect(pub).toContain('Economic flows');
+    expect(pub).not.toContain('Supply chains'); // anchored: toContain('Economic flows') on the line above, same render
   });
 
   test('a town with nothing to explain draws NOTHING — the stated silence, in the DOM', () => {
