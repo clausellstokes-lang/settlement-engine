@@ -126,6 +126,12 @@ outline's noise across 366 px). The box (saved page at 1,440) stands lower down 
 - Unit B, choices (COMMON point 16 (b)): the top slice 90 rows and the blend 10 (the stretch to a bar of 64 to 129 px
   keeps the blend clear of the words: 8 to 14 px); a phone's head wander held at 4 px, not 6 (measured 5 at 390).
 
+### THE CLOSE (DOSSIER GROUND 6, about 280,000 of 300,000 by its own estimate, at the chair's word of 11:10 UTC)
+
+BUILT: unit A (`f1cbf44d`), unit B (`f483f57e`, signed by the chair). NOT BUILT, by name: unit C (RESUME PLAN point 2),
+then DOSSIER GROUND 5's RESUME PLAN point 3. Words: none changed. Security folder: no line changed. FOR THE ONE
+SIGNING: nothing (no ceiling, golden or stored figure moved).
+
 ### FOR THE CHAIR (named, not built)
 
 - `GenerateWizard.jsx` still pads the document's anchored scrolls by the header plus the toolbar's height plus 22 px
@@ -139,9 +145,31 @@ outline's noise across 366 px). The box (saved page at 1,440) stands lower down 
    (SUCCESSOR, then DOSSIER GROUND 5's and 4's by pointer), T-49 points 9, 12, 13, T-50 and every chair entry newer
    naming the ground; then this file, with DOSSIER GROUND 5's RESUME PLAN point 2 (the chair's six points, word for
    word) below.
-2. UNITS A AND B ARE BUILT (above), each pushed. The chair looks on its preview; what it rules next is built first.
-   Open for its look: the cream band's faintness under the dark's ends on a light painting; a phone's head wander; the
-   blend's length (10 rows of the image, 8 to 14 px on the page).
+2. UNITS A AND B ARE BUILT (above), each pushed. UNIT B at `f483f57e` is READ, SIGNED by the chair and named to FIFTH
+   JOIN C 1 (its message of 11:10 UTC). The chair looked on its joined preview at 1,440 x 900, 1,920 x 1,080 and 390 x
+   844, a made draft at rest: THE PHONE READS RIGHT AS IT STANDS.
+   UNIT C, THE SUCCESSOR'S FIRST UNIT, the chair's ruling word for word in substance. No word, control or height moves;
+   the veil stays; red first:
+   (1) THE DARK HEAD READS WIDER THAN THE PAPER UNDER IT, by about 40 px on each side at 1,440 and about 30 at 1,920: on
+   a pale painting the paper's outer cloud is all but unseen and the dark's is not, so the head reads as a lid laid on the
+   sheet and not as the sheet's own top. RULED: as seen, THE DARK IS NOWHERE WIDER THAN THE PAPER BENEATH IT: the dark's
+   ends dissolve INSIDE the line where the paper's own side reads as paper (its half-strength line), at every width,
+   proved on a pale painting and on a dark one. (A note from this seat, not proved: the dark image's side columns are
+   today the paper's own outline; a dark-only side profile pulled inward, e.g. its own ease or a narrower band in the top
+   slice's corners, keeps the noise's rows continuous at the join while ending the dark inside the paper's half line;
+   `e2e/dossier-sheet-head.spec.js` (b)'s "the sheet's edge is dark" read must then be REPLACED by one asserting no dark
+   past the paper's half-strength line, signed old beside new.)
+   (2) FROM DARK TO PAPER the turn takes about 10 px: soft, and still findable. RULED: A LONGER BLEND, begun under the
+   name's second line and ended above the search line's words, about THREE TIMES today's (about 30 px), never under a
+   word or a control; no wide muddy brown: judged by picture at 1,440 and 1,920. (The blend is the generator's `blend`
+   rows of the dark image's top slice, stretched to the bar's height; `top` may need to grow with it. The paper's sides
+   begin at the bar's foot plus 4 px: a blend that runs past the bar's foot means the paper's top width and the dark's
+   layer foot in `siteWash.css` section 6 move together, so the two still meet row for row.)
+   (3) THE DARK'S LEFT END HANGS OVER THE PAINTING ABOVE THE BOX (the box begins some 200 px lower). With (1) cured it
+   should be gone; THE CORNER WHERE THE DARK, THE PAPER AND THE BOX MEET SHOWS NO STEP: confirm by picture with the box
+   open and hidden, left and right.
+   Then the close line. Also still open from DOSSIER GROUND 5's late STATE: confirm on the joined page that no straight
+   edge of any layer of the box shows.
 3. Then DOSSIER GROUND 5's RESUME PLAN point 3 (the walk, the frames, the first paint, the Founders' Hall, the purchase
    check's page).
 4. The scratch, never committed: a config outside the tree importing the repository's, `executablePath`
