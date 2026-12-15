@@ -1,6 +1,6 @@
 # TABS SWITCH B 1 (the twentieth chair; seated 21:00 UTC 2026-12-14; the lane `lane/switch-tabs-b-2026-12-14` made at 374158f6fdf0435e7119eb3b8fb4c33cf9fa9328)
 
-MY TABS, by T-22 point 1 (b): POWER and SERVICES. Institutions went to TABS SWITCH D 1 (`lane/switch-tabs-d-2026-12-14`):
+MY TAB, by T-25 point 1 (a): SERVICES, and I close after it. Power went to TABS SWITCH F 1 (T-25 point 1 (b)). Institutions went to TABS SWITCH D 1 (`lane/switch-tabs-d-2026-12-14`):
 nothing of it is mine, and this lane touches none of its files but one case of a shared test file (FOR THE JOINER).
 
 ## STEP 1, THE BASE (CONFIRMED, 21:05 to 21:52 UTC)
@@ -49,6 +49,19 @@ switch measures its own).
   9c6854eaeb, each file's one line, OLD `h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·')` NEW the same followed by
   `.replace(/_r_[0-9a-z]+_/g, '·id·')`: the four files green on the lane. No assertion moved. NOT MADE: a plant for this
   move (it is a form move of the strip, not a cure of behaviour).
+- THE CHAIR'S RULING AFTER IT (its message after 23:50 UTC): the one line in ALL FIVE files that strip the older form, byte
+  for byte as `lane/switch-tabs-c-2026-12-14` carries it. DONE in commit 81e41083ca (pushed alone), superseding 9c6854eaeb's
+  form: OLD `h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·')` NEW `h.replace(/[:«»]r[0-9a-z]+[:«»]|_r_[0-9a-z]+_/g, '·id·')` in
+  `campaignPartsReadThePage`, `cardFocusReadsThePage`, `dailyLifeReadsThePage`, `sessionNoticesReadThePage` (each equal to
+  lane C's line) and `openingPanelsReadThePage`. From the base each file moves that line alone. Before (973edf45) / after,
+  green/red: 1/3 -> 4/0; 4/3 -> 7/0; 1/3 -> 4/0; 1/2 -> 3/0; 7/0 -> 7/0. THE PLANT: a span in the dossier's tab panel
+  (`OutputContainer.jsx`) printing the names of the store's non-empty fields reddened 3, 3, 3, 2 and 3 arms; taken out, the
+  file's sha256 equal (af029da2...530d), `src` clean.
+
+## UNIT 4, THE PICTURES OF SERVICES (CONFIRMED, 23:55 to 00:05 UTC)
+12 pairs, old left and new right, under `pictures/`, with `pictures/OLD-NEW.md`: a village and a city by seed, the three faces,
+1440 and 390. Every pair read by this seat: the same words on both sides; no fault. "Jump to" names the tab's categories on the
+desk on all three faces. SEEN, NOT TRACED: one entry of the list drawn underlined at rest on the city's pages (the frame's part).
 
 ## FOR THE CHAIR'S SIGNING
 - CASE THAT LEFT (T-19 point 2 (c)), its own commit 984b6b52fd: `tests/components/dossierFlush.test.jsx` › "the Services page
@@ -103,35 +116,41 @@ file at that path is now the bill. On a reader's page the bill's rows come from 
 (the old tab's read, carried), its row focus through `useEntityFocus` (the page's own focus target), and its fold's opening
 through the store's subscription to a later focus, as the old tab's was.
 
+## THE TRIAL'S REDS ON THE TABS THAT ARE NOT MINE (T-27 point 4 asks them listed; the trial switched all three in scratch)
+- INSTITUTIONS (TABS SWITCH D 1's): `institutionsRollProves` (its comparing arms leave), `institutionProvenanceBadges` 6,
+  `institutionsInverted` 8 (its case 4 is the Services tab's, re-aimed on this lane), `people6InstitutionFaceLinks` 5,
+  `institutionsFabricGroup` one more than the base, `forcedHouseNotes` one more than the base, `dossierFlush` the
+  Institutions page's flush case (the old layout's alone), `tabs.smoke` 1, `institutionLabelSeam` 1 (the tab's raw reads 2 to 1),
+  `nameListColumns` (two stale rows), `houseNameCallers` 2 (the view's path), `houseNamesProvingBatch`, `housesLabelColon`,
+  `sectionHelp` (paths); SECURITY: `houseDescEyeClosed` 2 (the card's test id; T-25 point 2 (a)), `houseDescReadCensus` (the
+  view's row and the pinned total 19 to 20).
+- POWER (TABS SWITCH F 1's): `powerRegisterProves` (comparing arms), `powerSeatRender` 5, `powerStrata` 3, `powerTabLadder` 1,
+  `powerTabSupport` 16, `nameColumns` 6, `seatWordsOnce` 2, `powerRenameNameWhole` 2, `whoRunsThisTownPanel` 1,
+  `tabSentencesOnce` 1 (a sentence printed twice on 2 of 60 births), `chartProportionCensus` 3, `dossierEntityLink` 1,
+  `playersCardCategoryWithheld` 6 (a reader's case), the DM panel's three test files (`handlerNotCrossed`,
+  `houseNamesNewBatchA`, `peopleRowsApart`) if the panel leaves; SECURITY: `cardFocusReadsThePage` (the old tab's page-focus
+  cure, `usePageFocusTarget`, not carried by the rebuilt tab; and the row's open form), `oldRosterShapeOnPlayersPage` 2.
+- FIRST PAINT: all three switched, raw +6 bytes (engine-core's export list), gzip -29; Services alone equal.
+
 ## NOT BUILT, BY NAME
-- Power (the next unit): the reader's find (T-23 point 2 (a)) and the old tab's page-focus cure carried, red first by the
-  old tab's own security arm; the panel's three test files; one sentence printed twice on two births of sixty (a fault of the
-  rebuilt tab, read in `tabSentencesOnce`); the six raw bytes of first paint, measured for Power alone.
-- Unit 3 (the security folder by name; the page's own tests; `tests/lint` whole against the base's titles). Unit 4 (the
-  pictures). The close.
-- An optional follow-up, not built: `power/PowerStrata.jsx` keeps its `PowerStrata` component after Power's switch, which
-  nothing routed imports then (the file stays because the search results import from it).
+- Power and Institutions (other seats', above). An optional follow-up, not built: `power/PowerStrata.jsx` keeps its
+  `PowerStrata` component after Power's switch, which nothing routed imports then.
+- `tests/lint` whole against the base's titles: NOT RUN by this seat (the walkers that name the proving directory were run
+  by name, green). The page's own tests named in unit 3 of the pointer file: `dossierFrameSwitch`, `sectionListLive`,
+  `dossierPhoneFloorAllViews`: NOT RUN by name by this seat; the joiner's runs on the merged tree are the gate (T-27).
+
+## CLOSE (written 00:06 UTC 2026-12-15)
+TABS SWITCH B 1 BUILT: Services switched in place and pushed with its pictures; the security folder by name run on its tip and
+its four arms' id line made as the chair ruled. Its tip is the commit that carries this STATE.
 
 ## RESUME PLAN (a successor, on this account or another, starts here alone)
-1. Read COMMON-TWENTIETH.md, T-19 and T-21 to T-24 of the chair's file (and every entry after, naming this seat), the start
-   files START-TABS-SWITCH-B-1.txt and START-TABS-SWITCH-A-1.txt, then this STATE.
-2. `git fetch origin lane/switch-tabs-b-2026-12-14` and fast-forward; the tip must be the last commit this STATE names or its
-   own STATE commit. `npm ci`.
-3. THE SWITCH SCRIPT this seat used is not on the lane (scratch); its moves are, in commit dca6dc25c4: the twin's file to the
-   old path, its relative imports re-aimed (`../Manuscript.jsx` -> `../../organic/Manuscript.jsx`, `../Devices.jsx` ->
-   `../../organic/Devices.jsx`, `../../new/X` -> `../X`, `../../new/tabs/power/PowerStrata.jsx` -> `./power/PowerStrata.jsx`),
-   `PROVING_TWIN` out, the function renamed to the old tab's name, the view moved beside it.
-4. POWER: add `['power', 'lk-power-page']` to `SWITCHED` in `tests/ui/houseTabsSwitched.test.jsx` and show it red; switch
-   `PowerRegister.jsx` to `tabs/PowerTab.jsx` (named and default `PowerTab`) with `powerView.js` beside it; carry the old tab's
-   `usePageFocusTarget` (N-17 point 4) in place of `useStore((state) => state.focusedEntity)`, red first by
-   `tests/security/cardFocusReadsThePage.test.jsx`; take out `WhoRunsThisTownPanel.jsx` (nothing routed imports it after) and
-   handle its three test files (`handlerNotCrossed`, `houseNamesNewBatchA`, `peopleRowsApart`). The trial's Power reds, by
-   file: `powerRegisterProves` (comparing arms leave), `powerSeatRender` 5, `powerStrata` 3, `powerTabLadder` 1,
-   `powerTabSupport` 16, `nameColumns` 6, `seatWordsOnce` 2, `powerRenameNameWhole` 2, `whoRunsThisTownPanel` 1,
-   `tabSentencesOnce` 1, `chartProportionCensus` 3, `dossierEntityLink` 1, `playersCardCategoryWithheld` 6 (a reader case:
-   T-19 point 2 (d)), `cardFocusReadsThePage` 7 and `oldRosterShapeOnPlayersPage` 2 (security: T-21 point 6 (b) signs a
-   selector re-aim only with a positive control on the maker's page; every changed security line old beside new for the
-   chair), `houseNamesProvingBatch` and `housesLabelColon` (paths), `nameListColumns` (rows). Measure first paint with Power
-   alone (`VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js` on each tree's own build): a rise is a STOP.
-5. Then Unit 3, Unit 4 (pictures of Services and Power, old beside new, as START-TABS-SWITCH-A-1 unit 4 words them, under
-   `docs/chair/2026-12-14/twentieth/switch-tabs-b/pictures/`), and the close.
+1. This lane is CLOSED: Services is built and named (merge 51). Nothing of Power or Institutions is to be built here.
+2. A successor sent here by the chair: read COMMON-TWENTIETH.md, T-19 and every entry from T-21 on that names this seat, then
+   this STATE; fetch `lane/switch-tabs-b-2026-12-14`, fast-forward, `npm ci`.
+3. What stays open on this lane, each only on the chair's word: `tests/lint` whole against the base's titles; the page's own
+   tests by name (`dossierFrameSwitch`, `sectionListLive`, `dossierPhoneFloorAllViews`); the four falls of
+   `dossierDeviceCeilings` for the one signing; the underlined "Jump to" entry seen on the city's pictures (the frame's part).
+4. The pictures' way (scratch, not on the lane): each tree served by its own Vite with a config that merges the repository's
+   and resolves `lib/supabase` to a configured stand-in that reads no row; a page that births a town by seed and mounts the
+   real `SettlementDossierHero` (the maker's page) or `PublicDossierView` (`shareDm` false and true); Playwright launched with
+   `executablePath: '/opt/pw-browsers/chromium'`, the tab opened through the page's own strips, the screen taken at the tab's top.
