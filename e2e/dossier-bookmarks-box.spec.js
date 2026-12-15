@@ -20,10 +20,9 @@ const MOCK_FREE_AUTH = {
 };
 const SAVES_KEY = 'dnd_settlement_saves';
 const WINDOWS = [[1440, 900], [1920, 800]]; // 1,920 wide, short enough that the opening tab scrolls
-/** The dossier's two papers: the card's own (#FFFBF5, the ground's border image, and the box's), and the tab's sheet's ground under
- * the column (#fbf5e6); and how far a painted pixel may stand from one of them. A line of the old edge, a shadow or the picture is
- * neither. */
-const PAPERS = [[255, 251, 245], [251, 245, 230]];
+/** The dossier's one paper: the page's own tone (#fbf5e6), in which the ground draws its paper past the sheet and the box draws its
+ * own (the chair's T-34: one colour); and how far a painted pixel may stand from it. A line, a shadow or the picture is not it. */
+const PAPERS = [[251, 245, 230]];
 const NEAR = 6;
 
 async function makerPage(page) {

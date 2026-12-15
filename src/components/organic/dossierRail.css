@@ -70,7 +70,7 @@
    the sheet is cut away for the bookmarks. The pin is a grid item of no width standing at the sheet's side edge in the column's
    own cell, sticky under the dark bar's foot (--lk-bm-top, handed by organic/DossierRail.jsx from the bar's own box, else the
    site's header) to the sheet's foot; the box hangs from it outside the sheet, its near side on the sheet's edge (the card's
-   transparent pixel of border), as short as what it holds. ITS PAPER is the card's own (the panel's paper, the colour the ground's border image paints at the sheet's edge), whole under its words; its top,
+   transparent pixel of border), as short as what it holds. ITS PAPER is the page's own tone (--sem-page-bg, the colour the ground's paper is drawn in past the sheet: one colour, the chair's T-34), whole under its words; its top,
    its far side and its foot dissolve into the picture by the ground's own generated outline (`--wash-paper` and its bands,
    styles/wash/wash-dossier.css, DOSSIER GROUND 1), painted as the box's border image past its box; the near side carries
    nothing. THE BOX STANDS WHERE THE WINDOW HOLDS IT beside the sheet at the frame's floor (80rem): narrower, the frame's own
@@ -89,7 +89,7 @@
     .lk-dr {
       display: flex; flex-direction: column; position: absolute; top: 0; right: 1px; width: var(--lk-bm-box); box-sizing: border-box;
       max-height: calc(100vh - var(--lk-bm-top, var(--lk-sl-dock)) - 1rem); padding: 0 var(--lk-sl-gutter) 0.25rem;
-      background-color: var(--_panel);
+      background-color: var(--sem-page-bg);
       border-image: var(--wash-paper) 0 fill / 0 / var(--wash-dt) 0 var(--wash-db) var(--wash-dl);
     }
     /* THE HEAD LINE, a native disclosure: "Jump to" (or, with no list, "Actions") and "Hide". */
