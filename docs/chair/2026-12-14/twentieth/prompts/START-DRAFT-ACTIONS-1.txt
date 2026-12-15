@@ -1,0 +1,96 @@
+DRAFT ACTIONS 1: the start file (a BUILDER of the twentieth chair on a NEW lane made upon the bookmarks' lane,
+SECURITY CLASS BY GUARANTEE: on the owner's word of 2026-12-15, THE SAVE ROW UNDER A MADE DRAFT'S DOSSIER LEAVES AND
+ITS CONTROLS BECOME THE ACTIONS OF THE BOOKMARKS' BOX; nothing of what any of them does, gates or says changes;
+written 01:41 UTC on 2026-12-15)
+
+You are DRAFT ACTIONS 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/draft-actions-2026-12-15`, which you make at the commit your seating message
+names: the tip of the bookmarks' lane, `lane/first-screen-2026-12-14`, as it stands at your seating. You are its one
+writer. Deepen a shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/draft-actions-2026-12-15`, never forced, never with --no-verify, never an equal head, only from
+the repository's root. NO PULL REQUEST, EVER. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the
+chair's record (`lane/chair-2026-11-08`) whole: it binds you.
+
+READ THEN, in this order: T-35 of the chair's file (its points 1 and 2 (c) above all), T-34 point 2, T-32 points 3 and
+4, T-25 points 2 and 3; the bookmarks' lane's STATE (`docs/chair/2026-12-14/twentieth/first-screen/STATE.md`) for how
+the box and its actions are built; then this file.
+
+THE OWNER'S WORD, as he wrote it: "also remove the save to draft and the export button (because we can add those to
+hte action options".
+
+WHAT THE CHAIR MEASURED IN THE CODE (measure it again yourself first, and say where it differs):
+- On a made draft (Create), UNDER the dossier's card, `src/components/GenerateWizard.jsx` mounts one row of three
+  controls: `SaveToLibraryButton` (`src/components/generate/SaveToLibraryButton.jsx`: the save, which for a visitor is
+  the door to a free account), `BuyThisDossier` (`src/components/BuyThisDossier.jsx`: the one-time purchase for a
+  visitor and the free tier, behind the launch gate), and `ExportDraftButton`
+  (`src/components/generate/ExportDraftButton.jsx`: Export PDF for the tiers that can). Each shows or hides itself by
+  its own conditions.
+- The bookmarks' box (`src/components/organic/DossierRail.jsx`) draws its "Actions" from the live rungs of a SAVED
+  settlement's page; ON A PAGE WITH NO SAVE IT DRAWS NO ACTION AT ALL. So a made draft's box is the list of sections
+  alone today.
+- The card of next steps (`src/components/generate/nextSteps.js` and its host) has steps named for the save and the
+  export.
+
+RULED (T-35 point 2 (c)):
+(a) ON A MADE DRAFT'S PAGE THE BOX'S "ACTIONS" HOLD THOSE SAME THREE CONTROLS, each by its own component's own logic
+   and conditions: who sees which, the launch gate, the door to an account, the busy and the saved states, every word
+   each says. NOTHING OF WHAT EACH DOES, GATES OR SAYS CHANGES: only where it is mounted and how it is drawn. On a
+   saved settlement's page the rungs the box already draws stand exactly as they are.
+(b) THE ROW UNDER THE CARD IS REMOVED WHOLE, at every width. Nothing takes its place under the dossier.
+(c) THE SAVE IS FIRST AMONG THE ACTIONS AND IS THE ONE FILLED CONTROL IN THE BOX (the chair's decision, shown to the
+   owner, his to strike): it keeps a button's form, the look's primary (the launch skin where it carries it today);
+   every other action is a plain line by the kit's verb, as the box's rungs are. A control's own note (its state, its
+   price, "available at launch") stays with it, as the kit's note.
+(d) ON A PHONE AND WHEREVER THE BOX IS THE DOCKED ROW: "Actions" at the row's right opens them as it does today; the
+   save is first there too. Say in your table how many presses a phone's visitor needs to reach the save, old beside
+   new, in words.
+(e) WITH THE BOX HIDDEN THE ACTIONS ARE BEHIND THE RIBBON. The card of next steps must still lead to them: measure
+   what each of its steps does today (scrolls to the row, or presses the control) and make it open the box and bring
+   that action into view, or press the same control, as it did. NO STEP BECOMES A DEAD PRESS; a case walks each step
+   with the box hidden.
+(f) THE DOSSIER'S FOOT: with the row gone nothing but the ground's paper stands under the card. Do not change the
+   ground's room at the page's foot (the ground's lane's).
+
+WHAT IS YOURS, AND WHAT IS NOT. Yours: the actions' part of `DossierRail.jsx` (which actions the box holds on a made
+draft and how each is drawn) and its sheet's rules for them; the row's removal in `GenerateWizard.jsx` and what must
+be handed down for the box to mount the three controls (the chair signs that change in a file not the bookmarks' as
+yours); the next steps' leading; the tests of all of it. NOT YOURS: the box's place, pin, paper, ribbon, fade and the
+sheet's place (FIRST SCREEN 4 builds those on the bookmarks' lane at this hour); the three controls' own logic; the
+tabs; the ground.
+
+STOPS THAT STAND (COMMON point 16), and for you above all: ANYTHING OF THE SIGN-IN, AN ACCOUNT'S DOOR, A GRANT, A
+PURCHASE'S GATE OR WHAT A PAGE WITHHOLDS IS A STOP BY MESSAGE. You move mounts; you change no condition, no call, no
+stored thing. If a control cannot be mounted in the box without changing its own file beyond a prop of form (a class,
+a variant, where its note is drawn), stop and say so with the lines old beside new.
+
+YOUR UNITS, each pushed the moment its own tests are read, its sha to the chair in one line:
+1. THE BASE: your branch made at the commit named; `npm ci`; the three gates once; by name the tests that find the
+   three controls and the row (list them), the security folder's files that mount Create's made page or any of the
+   three controls (list them), each green or the base's own red. One line to the chair; it asks nothing.
+2. THE MEASURE, in a table pushed with unit 3: every state of each of the three controls (a visitor; a signed-in free
+   maker; a tier that can export; saving, saved; purchases open and closed by the launch gate) and what stands in the
+   row today, old; beside what the box's actions will show, new.
+3. THE BUILD, RED FIRST: a mounted case on a made draft that finds no row under the card and finds each control that
+   today shows, in the box's actions, with its own words and state, in each of unit 2's states; a browser case at 1440
+   and at a phone's width that saves from the box (as far as the test doubles go) and walks each next step with the
+   box open and hidden. One plant for each: the row put back; a control left out of the actions; a step left dead.
+4. EVERY TEST THAT FINDS THOSE CONTROLS UNDER THE CARD is re-aimed by T-25 point 2's four conditions (the place's or
+   the selector's re-aim alone, the assertion unchanged, one plant, listed old beside new for the chair's signing). A
+   test of the old row's own layout leaves, listed.
+5. THE RUNS: the security folder's files of unit 1 by name, before and after, equal; `tests/lint` and `tests/design`
+   whole against the base's red titles; first paint's three figures (the three controls are on Create's made page
+   today: say whether any moves from the eager part to the lazy dossier or back; a rise of a compressed figure is a
+   STOP unless it is those controls' own bytes moved, shown byte against byte).
+6. BEFORE THE CLOSE: merge the bookmarks' lane's tip as it then stands into your lane (a merge commit, never a rebase;
+   T-34 point 4 (c)); a collision in `DossierRail.jsx` or its sheet is yours to settle only where the two sides touch
+   different rules; where they touch the same lines, STOP by message with both sides old beside new. Read unit 3's
+   cases there on a made draft with the box open, hidden and at the right.
+7. FOUR PROOF PICTURES by the picture rule (T-32 point 3), the new form only, the site's own faces asserted: a made
+   draft's box with its actions for a visitor and for a signed-in maker at 1440; the docked row's actions open at a
+   phone's width; the page's foot with the row gone. Your tree holds old tabs: the pictures are proof for the chair
+   and are not shown to the owner.
+8. THE CLOSE: STATE whole (SIGNED BY THE SEAT, FOR THE CHAIR'S SIGNING, FOR THE ONE SIGNING, NOT BUILT), a RESUME
+   PLAN, one line `DRAFT ACTIONS 1 BUILT <sha>` or `DRAFT ACTIONS 1 STOP <where>`.
+
+YOUR LINE is point 7 of your seating message: close whole at it; keep your RESUME PLAN current at every push.

@@ -2942,3 +2942,103 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     Economics, Power, Magic, the Outlook, People, History), the tabs and the ground as built, the box and the one
     paper as the chair's sketch, said so to him. The black band of the criminal services stands on Services as he
     ruled it to the eighteenth chair.
+- **T-35 THE OWNER'S THREE NEW WORDS ON THE BOOKMARKS (THE RIBBON; HIDDEN, THE DOSSIER RE-CENTRED; THE SAVE ROW INTO
+  THE ACTIONS); THE BOX FORM BUILT AND ITS BUILDER CLOSED AT ITS LINE; THE CHAIR'S PREVIEW FINDS IT FAILING ON A MADE
+  DRAFT AT A LAPTOP'S WIDTH; DEFENSE AND FOUNDATIONS READ AND SIGNED; THREE SEATED, TWO BRIEFED (written 01:41 UTC on
+  2026-12-15).**
+  - 1. THE OWNER'S WORDS, as he wrote them, an interruption while T-34 was being pushed: "did you forget the ribbon
+    that shows when the bookmark is hidden? also if it is hiden the dossier should be recentered. also remove the save
+    to draft and the export button (because we can add those to hte action options".
+  - 2. RULED ON THEM.
+    - (a) THE RIBBON STANDS, as the eighteenth chair's builder made it and as T-34 point 2 (g) words it: hidden, the
+      ribbon alone sticks out from the sheet's side at the box's place, pinned as the box is; a press opens the box.
+      The chair's sketches showed the open state alone; he now has a picture of the hidden one (point 7).
+    - (b) HIDDEN, THE DOSSIER IS RE-CENTRED. This strikes one clause of T-34 point 2 (e), the chair's own ("the
+      sheet's place and width change neither when the box is hidden or shown"). THE SHEET'S PLACE FOLLOWS ONE THING
+      BESIDE THE WINDOW: WHETHER THE BOX STANDS OPEN ON THIS PAGE. Open, where the margin cannot hold the box and its
+      band: the sheet stands aside, as ruled. Hidden (the ribbon alone), or no box on this page at all: the sheet is
+      centred. On a desk wide enough the sheet is centred in both states and nothing moves. The sheet's width at a
+      desk of 1440 is the same in both states; where the window made the sheet narrow whole beside the open box,
+      hidden it takes back its cap or the window's room, whichever is less. The move is one short slide of the sheet
+      and of all that stands with it (the dark bar, the line between, the ground's paper, the ribbon), about a fifth
+      of a second; instant under reduced motion; nothing inside the sheet reflows for it. The stored choice is read
+      before first paint where the rail first stands, so that a reader who hid the box never sees the sheet start
+      aside and slide on arrival.
+    - (c) THE SAVE ROW UNDER A MADE DRAFT'S DOSSIER LEAVES, AND ITS CONTROLS BECOME THE BOX'S ACTIONS. Measured by the
+      chair in the code: under the card of a made draft, Create mounts one row of three controls (the save, which for
+      a visitor is the door to a free account; the one-time purchase, behind the launch gate; the export for the tiers
+      that can), each showing itself by its own conditions; and the box draws no action at all on a page with no save.
+      RULED: on a made draft's page the box's actions hold those same three controls, each by its own component's own
+      logic and conditions, and NOTHING OF WHAT EACH DOES, GATES OR SAYS CHANGES; the row under the card is removed
+      whole, at every width; on a saved page the rungs the box already draws stand as they are. THE CHAIR'S DECISION,
+      shown to the owner, his to strike: THE SAVE IS FIRST AMONG THE ACTIONS AND IS THE ONE FILLED CONTROL IN THE BOX,
+      every other action a plain line, because for a first-time visitor the save is the step that makes an account,
+      and a quiet line in a side box, or behind the ribbon, would be missed. The card of next steps still leads to the
+      save and the export, opening the box where it is hidden: no step becomes a dead press. A STOP stands on anything
+      of the sign-in, an account's door, a grant, a purchase's gate or what a page withholds: mounts move, no
+      condition does. With the row gone, nothing but the ground's paper stands under the card, which also clears the
+      foot's dissolve of the two buttons of T-34 point 5 (d).
+  - 3. THE BOX FORM IS BUILT, AND FIRST SCREEN 3 CLOSED AT ITS LINE within the hour of its seating: the form at
+    `2a4a4d8f76dcbd988cbb86d8616e59d4b8ce5cf9`, two proof pictures upon it, its STATE closed at
+    `81267760be9a7587efda67460c5145bb4e306b58`. As its STATE words it: the sheet whole at every state; a pin of no
+    width at the sheet's side and the box hanging from it, as short as what it holds; its top, far side and foot the
+    ground's own outline as the box's border image; the sheet's place and width by the window (centred where the
+    margin holds the box and its band, else aside, else narrowed whole); hidden, the ribbon alone, wholly outside the
+    sheet; at the page's end the box fades by a scroll timeline, never with the focus within it, a step under reduced
+    motion; proved by a browser case of its own, red first, ON A SAVED PAGE. OWED by its plan: the struck form's
+    fourteen cases out or re-aimed, that case run red again, the plants, the right side's case, the first paint, the
+    mock's differences. ITS PROOF PICTURES SHOW OLD TABS (its tree holds none of the rebuilt ones): they are proof and
+    are shown to no one as the new page. The form is NOT YET SIGNED.
+  - 4. THE CHAIR'S PREVIEW (the look's lanes, the ground at its tip and the bookmarks at their tip put together in the
+    chair's container, never pushed; no test run on it, nothing signed from it): THE FORM STANDS ON A WIDE DESK AND
+    FAILS ON A MADE DRAFT AT A LAPTOP'S WIDTH, which is the first page every visitor sees.
+    - (a) AT 1920: the sheet centred at its cap, the dark bar upon it at the same width, the box outside in the
+      margin: as ordered.
+    - (b) AT 1440, THE BAR AND THE SHEET DO NOT LINE UP: the sheet stands aside at 248 and is 1144 wide, while
+      Create's own dark bar, which stands above the card and outside it, stays centred at 120 and 1200 wide. RULED: on
+      every face the dark bar, whatever line stands between it and the card, and the card have ONE place and ONE width
+      at every state of the box; the rule of place and width is given to one wrapper a face or by one pair of custom
+      properties that each of them reads.
+    - (c) SCROLLED, THE BAR COVERS THE BOX'S HEAD: the box pins at the site's header's foot while Create's bar is
+      pinned there too and 64 high, so "Hide" cannot be pressed. The pin read a dark bar by the saved page's own
+      class, and Create's bar carries none. RULED (T-34 point 2 (d) again): the pin reads the foot of whatever dark
+      bar is pinned above the card on that face, by one hook that every such bar carries.
+    - (d) TWO PAPERS: the box's paper is still the old card's (255,251,245) while, with the ground's tip, the band and
+      the sheet are the page tone (251,245,230). RULED: the box's paper by the same token; the meeting's row of pixels
+      ONE colour.
+    - (e) THE SHEET'S WIDTH AT 1440: the box is 13rem by the old margin's figure, never measured, and for it the sheet
+      lost 56 of its cap. RULED: the box takes the least width that holds its longest common entry on one line (an
+      entry may wrap), the far side keeps 2rem, and where the window holds the box, its band and the sheet at its cap,
+      THE SHEET KEEPS ITS CAP, as the owner approved it; only below that does it narrow whole. His open choice of T-34
+      point 2 (f) stands.
+    - (f) THE SHEET'S TOP CORNERS: between the bar's foot and the box's top the sheet's side stands hard against the
+      picture: the ground's find of T-34 point 5 (b), DOSSIER GROUND 2's.
+    - (g) THE LESSON, RULED FOR THE FRAME'S LANES: A FORM IS PROVED ON BOTH FACES, a made draft on Create and a saved
+      page, or it is not proved. The bookmarks' first step, its second form and the index's tab strip each passed its
+      own tests and failed on the chair's preview on the face its builder had not opened.
+  - 5. READ AND SIGNED ON READING, each with nothing under the security folder and no line of who sees what moved;
+    named to the second joiner at these shas, which replace the earlier names of T-34 point 4 (f) for those two lanes.
+    - (a) DEFENSE, LOOK SYSTEMS 3, pushed at `7cea258170c4583ae2a5935a124a49e1e8692c63`, its pictures and table at
+      `87fa0415d996f2cdce179a5b9f0d209901476764`, the lane's tip: eleven files outside its folder. A force's
+      description keeps its one wording for a reader and for an owner; the note shown on the players' and the public
+      page alone keeps its condition. One case of the old layout alone (the phone gate's desktop case of the threat
+      row's fixed label): SIGNED OUT. The Outlook's mark before its verdict's word (T-34 point 3 (d)) is sent to that
+      builder before its close.
+    - (b) FOUNDATIONS, LOOK SUMMARY 2, pushed at `ba086fe0fde8b30b2d74898dbaf80778789ca68f`, its pictures at
+      `a68e46fe8128af9933885a7e3cb78cfb30426b0f`, the lane's tip: thirteen files outside its folder. One arm for the
+      chair's signing (the food word on every surface: the row's word is the band's, and no element of the row carries
+      a colour of its own): SIGNED, the form of the Overview's arm, T-29 point 3 (b). Its builder saw one arm of a
+      security file red by timing in a second worktree at the lane's own base and green in its checkout: passed to the
+      joiners, who run that one file three times and at the join's pushed tip before treating a red there as a lane's
+      doing.
+  - 6. THE SEATINGS. Upon T-34's push, each on its lane's tip read by name: LOOK CHROME 2 at 01:33 UTC, FIFTH JOIN B 1
+    at 01:33 UTC and TABS SWITCH C 3 at 01:33 UTC on 2026-12-15; ten places were then filled. FIRST SCREEN 3's close
+    frees one. BRIEFED BY THIS ENTRY: FIRST SCREEN 4 (`START-FIRST-SCREEN-4.txt`: the box made right on a made draft,
+    the re-centring, the least width, then the lane made green), seated upon this push in that place; DRAFT ACTIONS 1
+    (`START-DRAFT-ACTIONS-1.txt`: point 2 (c), on a new lane made upon the bookmarks' lane, security by guarantee).
+    THE NEXT PLACES, in this order as each frees: DOSSIER GROUND 2 (briefed, T-34); DRAFT ACTIONS 1; FIFTH JOIN 12 the
+    moment FIFTH JOIN 11 closes; then a successor for each tab's lane whose builder reached its line.
+  - 7. WHAT THE OWNER HAS BEFORE HIM NOW, beside the pictures of T-34 point 10: three pictures of the box AS BUILT, on
+    the chair's preview, the new page alone, in the site's own faces: a wide desk with the box open; a laptop's width
+    with the box open; a laptop's width with the box hidden and the ribbon at the sheet's side. With them, in words,
+    the faults of point 4 (b), (c) and (d) and that the re-centring is not yet built.

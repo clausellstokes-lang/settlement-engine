@@ -1,0 +1,103 @@
+FIRST SCREEN 4: the start file (the successor on the bookmarks' lane: THE BOX OUTSIDE THE DOSSIER'S SHEET made right
+on EVERY face, above all a made draft on Create, which is the first page every visitor sees and where the chair's
+preview found the form failing; then the owner's newest word, HIDDEN, THE DOSSIER IS RE-CENTRED; then the lane made
+green and whole; BY POINTER to `START-FIRST-SCREEN-3.txt`; written 01:41 UTC on 2026-12-15)
+
+You are FIRST SCREEN 4, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR LANE is `lane/first-screen-2026-12-14`, at the tip your seating message names; FIRST SCREEN 3
+closed at its line and you are the lane's one writer now. Deepen a shallow checkout first. Push only by the explicit
+refspec `git push origin HEAD:refs/heads/lane/first-screen-2026-12-14`, never forced, never with --no-verify, never an
+equal head, only from the repository's root. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it binds
+you.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-FIRST-SCREEN-3.txt` on the record (and by its pointer
+`START-FIRST-SCREEN-2.txt`) BINDS YOU for what is not touched, the stops and the method, EXCEPT what this file and
+T-34 and T-35 word otherwise: T-34 point 2 and T-35 points 2 and 4 of the chair's file ARE THE FORM, and they outrank
+every older word on the bookmarks. Read then, in this order: T-34 points 2, 3 and 5; T-35 whole; your predecessor's
+STATE on the lane (`docs/chair/2026-12-14/twentieth/first-screen/STATE.md`: its parts "UNIT 3, THE BOX FORM", "THE
+STRUCK FORM'S RED CASES" and its RESUME PLAN, which is your plan wherever this file is silent); then this file. Your
+predecessor is not to be messaged.
+
+WHAT STANDS. Your predecessor built the box form (the sheet whole; a pin of no width; the box hanging from the sheet's
+side; its three free sides the ground's own outline; hidden, the ribbon alone; the fade at the page's end by a scroll
+timeline) and proved it by its own browser case ON A SAVED PAGE. The chair then put its tip together with the look's
+lanes and the ground's tip on a preview of its own and looked at A MADE DRAFT ON CREATE at 1440 and at 1920 (T-35
+point 4). At 1920 the form stands as ordered. AT 1440 IT FAILS, and those failures are your first work.
+
+YOUR UNITS, in this order, each pushed the moment its own tests are read, its sha to the chair in one line (the chair
+takes the owner's pictures itself on its preview: say nothing to wait for):
+1. THE BASE AND THE GROUND'S TIP. `npm ci`; then merge `lane/dossier-ground-2026-12-14` at the sha your seating
+   message names (read and signed by the chair, T-34 point 5 (c): the paper drawn as a ring past the box alone, the
+   ring over the box's edge pixel, the paper past the box in the site's page tone by its token, room at the page's
+   foot). The card's line is the one meeting; the ground's own files merge whole. ONE PAPER (T-35 point 4 (d)): the
+   box's paper becomes the look's page's paper BY ITS TOKEN (the token the ground's outline now floods with), never a
+   typed colour, so that the box, the ground's band and the sheet are one colour; your browser case's row of pixels
+   across the meeting is then ONE colour within 2, no longer "either of two papers". One line to the chair; it asks
+   nothing.
+2. A MADE DRAFT ON CREATE, RED FIRST (T-35 point 4 (b), (c)). Measured by the chair on its preview at 1440 by 900: the
+   sheet stands aside at 248 and is 1144 wide, while Create's own dark bar (the made page's toolbar,
+   `src/components/generate/WizardOutputToolbar.jsx`, mounted by `src/components/GenerateWizard.jsx` ABOVE the card
+   and capped at the page's width) stays centred at 120 and 1200 wide: THE BAR AND THE SHEET DO NOT LINE UP. And
+   scrolled, the box pins at the site's header's foot while that bar is pinned there too and 64 high: THE BAR COVERS
+   THE BOX'S HEAD, and "Hide" cannot be pressed. Your predecessor's pin reads a dark bar by the saved page's own
+   class; Create's bar carries none. RULED:
+   (a) ON EVERY FACE THE DARK BAR, WHATEVER LINE STANDS BETWEEN IT AND THE CARD (Create's refusal notice), AND THE
+      CARD HAVE ONE PLACE AND ONE WIDTH, at every state of the box. Measure first every face that draws the card and
+      what stands above it at the sheet's width (a made draft on Create; a saved page with its host strip and its own
+      bar; the maker's player view; a shared page; the players' link), and list them in a table. The one rule of place
+      and width is then given to ONE wrapper a face, or by one pair of custom properties that each of those elements
+      reads: your choice by the measure, said in a line. `GenerateWizard.jsx` and `WizardOutputToolbar.jsx` are not
+      your files: the chair signs as yours the least change in each that hands them the sheet's place (COMMON point
+      16's seventh stop lifted for that alone), a commit of its own.
+   (b) THE BOX IS NEVER UNDER OR BESIDE A PINNED DARK BAR (T-34 point 2 (d)): the pin reads the foot of whatever dark
+      bar is pinned above the card on that face, by a hook the bar's own element carries on every face (one attribute,
+      the same name), never by one face's class.
+   (c) THE CASE, red on your base: your predecessor's browser case run again ON A MADE DRAFT ON CREATE at 1440 by 900
+      and 1920 by 800: the bar's left and right edges equal the card's to the pixel, open and hidden; every control of
+      the box the topmost element at its own centre at three depths; plants for (a) and (b).
+3. THE OWNER'S NEWEST WORD: HIDDEN, THE DOSSIER IS RE-CENTRED (T-35 point 2 (b), which strikes one clause of T-34
+   point 2 (e)). The sheet's place follows ONE thing beside the window: whether the box STANDS OPEN on this page.
+   Open, where the margin cannot hold the box and its band: aside. Hidden (the ribbon alone) or no box on this page:
+   centred. On a desk wide enough the sheet is centred in both states and nothing moves. The sheet's WIDTH at 1440 is
+   the same in both states. The move is one short slide of the sheet and all that stands with it (the dark bar, the
+   notice line, the ground's paper, the ribbon), about a fifth of a second; instant under reduced motion; nothing
+   inside the sheet reflows for it. The stored choice is read before first paint where the rail first stands, so a
+   reader who hid the box never sees the sheet start aside and slide on arrival. THE CASE: at 1440 open aside, hidden
+   centred with the ribbon at the sheet's side, open again aside; at 1920 the sheet's left edge equal to the pixel in
+   both states; the tab's page's text measure equal in both states at each width.
+4. THE BOX'S LEAST WIDTH, AND THE SHEET'S CAP AT 1440 (T-35 point 4 (e)). The box is 13rem by the old margin's figure,
+   never measured. Measure the least width that holds its longest common entry on one line across the tabs that list
+   and the maker's actions; an entry may wrap rather than the box widen. RULED: the box takes that least width, the
+   far side keeps 2rem, and WHERE THE WINDOW HOLDS THE BOX, ITS BAND AND THE SHEET AT ITS CAP, THE SHEET KEEPS ITS CAP
+   (the owner approved the dossier at its full width at a laptop's 1440, standing aside); only below that does the
+   sheet narrow whole. State the figures at 1280, 1366, 1440, 1536 and 1920 in a table.
+5. THE BOX'S EDGE. Its three free sides carry the ground's own outline; the owner's word is "make sure the border is
+   organic and not straight". The chair shows him your predecessor's form. If the chair then orders more wander, the
+   second named outline in the generator is yours to add (T-34 point 5 (g)); until then build nothing here.
+6. THE LANE MADE GREEN: your predecessor's RESUME PLAN points 3 to 7 (the struck form's fourteen cases out or re-aimed
+   in ONE commit of their own, listed old beside new for the chair's signing; its browser case re-run red on the
+   meeting's commit and green on yours; the plants; the right side's browser case; the first paint; the mock's
+   differences; the table of what the old form did that the new does not). Then one line: `FIRST SCREEN 4: THE LANE IS
+   GREEN BUT FOR THE BASE'S OWN <sha>`.
+7. A FIND ON THE FRAME: on the chair's preview a strip about one pixel tall between the site's header and the pinned
+   dark bar shows slivers of passing text while the page scrolls (a pin at 40.8 against a header's foot at 41). If
+   unit 2's hook cures it, say so; else cure it in a commit of its own, or say whose it is.
+8. THE CLOSE: STATE whole, a RESUME PLAN, one line `FIRST SCREEN 4 BUILT <sha>` or `FIRST SCREEN 4 STOP <where>`.
+
+NOT YOURS. THE SAVE ROW UNDER THE DOSSIER AND THE BOX'S ACTIONS ON A MADE DRAFT (T-35 point 2 (c)) are DRAFT ACTIONS
+1's, on a lane of its own made upon yours: you build the box's place, pin, paper, ribbon and fade, and you change
+nothing in which actions the box holds. Leave the actions' part of `DossierRail.jsx` as it is, so that the two lanes
+meet without a collision.
+
+THE PROOF ON BOTH FACES. From now on every case and every proof picture of this lane is taken on A MADE DRAFT ON
+CREATE as well as on a saved page: a form proved on one face alone is not proved.
+
+KNOW. Until the index's lane's cure is joined, a made page on a tree that holds that lane throws the window back when
+a reader wheels down it; your lane's tree does not hold that lane. THE PICTURE RULE (T-32 point 3): at most four proof
+pictures a surface, the new form only; your tree holds old tabs, so your pictures are proof for the chair and are
+never shown to the owner.
+
+YOUR LINE is point 7 of your seating message: close whole at it. Your predecessor reached its line within the hour:
+push each unit the moment it is read, and keep your RESUME PLAN current at every push.

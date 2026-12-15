@@ -13,7 +13,7 @@ by itself; the next chair rules on each step.
 4. Read every lane's tip by name before you rely on it, and each lane's STATE, whose RESUME PLAN stands at its foot. A
    seat of another account cannot be reached.
 
-## The seats; the newest entry of the handoff says where each stands (this table as T-34 stands)
+## The seats; the newest entry of the handoff says where each stands (this table as T-35 stands)
 
 THE OWNER'S ORDERS OF T-21 POINT 1 RULE THIS TABLE: the new look goes in on every surface first, and every other lane
 is paused until it is in the joined tree.
@@ -39,15 +39,17 @@ RUNNING ON THE SITE, or briefed and taking a place as one frees:
 | LOOK WORLD A 1 (the new look: HISTORY pushed, read and named at its closing tip, T-29 point 5; CLOSED AT ITS LINE; Daily Life, Traditions, Relationships left to its successor) | `lane/look-world-a-2026-12-14`, new at the join's tip | `START-LOOK-WORLD-A-1.txt`, by pointer to `LOOK-ALL-COMMON.txt` |
 | LOOK SYSTEMS 2 (briefed in T-29 point 4: MAGIC'S HAIRLINE CURED, the lane NAMED again, T-33 point 4; DEFENSE MEASURED AND NOT BEGUN, left to its successor, T-32 point 10; CLOSED) | `lane/look-systems-2026-12-14`, the successor on it | `START-LOOK-SYSTEMS-2.txt`, by pointer to `START-LOOK-SYSTEMS-1.txt` |
 | LOOK WORLD A 2 (SEATED, T-31 point 8; DAILY LIFE AND TRADITIONS PUSHED, READ AND NAMED to the second joiner, History's differences from its mock ruled, T-34 point 7; near its line; Relationships left; briefed in T-29 point 5: the successor on History's lane) | `lane/look-world-a-2026-12-14`, the successor on it | `START-LOOK-WORLD-A-2.txt`, by pointer to `START-LOOK-WORLD-A-1.txt` |
-| LOOK SUMMARY 2 (SEATED, T-32 point 11; PLOT HOOKS PUSHED, READ AND NAMED to the second joiner, T-34 point 7 (a); on Foundations, then the Crisis, Guidance; near its line; briefed in T-29 point 3 (f)) | `lane/look-summary-2026-12-14`, the successor on it | `START-LOOK-SUMMARY-2.txt`, by pointer to `START-LOOK-SUMMARY-1.txt` |
+| LOOK SUMMARY 2 (SEATED, T-32 point 11; PLOT HOOKS AND FOUNDATIONS PUSHED, READ, SIGNED AND NAMED to the second joiner, T-34 point 7 (a) and T-35 point 5 (b); the Crisis and Guidance left; at its line; briefed in T-29 point 3 (f)) | `lane/look-summary-2026-12-14`, the successor on it | `START-LOOK-SUMMARY-2.txt`, by pointer to `START-LOOK-SUMMARY-1.txt` |
 | TABS SWITCH F 2 (SEATED, T-34 point 9; the plant owed MADE AND PUSHED; briefed in T-33 point 2 (d): security: the successor for Power: the security folder whole, lint, first paint, four pictures) | `lane/switch-tabs-f-2026-12-14`, the successor on it | `START-TABS-SWITCH-F-2.txt`, by pointer to `START-TABS-SWITCH-A-1.txt` |
-| FIRST SCREEN 3 (SEATED, T-34 point 9; the first paint signed and THE MEETING WITH THE GROUND PUSHED; THE BOOKMARKS MADE AGAIN BY THE OWNER'S ORDER AS A BOX OUTSIDE THE SHEET, attached, its three free sides organic, T-34 point 2, which outranks its start file's unit 3 where they differ; the box's outline its own to make, T-34 point 5 (g)) | `lane/first-screen-2026-12-14`, the successor on it | `START-FIRST-SCREEN-3.txt`, by pointer to `START-FIRST-SCREEN-2.txt` |
-| LOOK SYSTEMS 3 (SEATED, T-34 point 9; on Defense; the Outlook's mark before its verdict's word to measure, T-34 point 3 (d); briefed in T-33 point 4: security, by guarantee: the successor for Defense) | `lane/look-systems-2026-12-14`, the successor on it | `START-LOOK-SYSTEMS-3.txt`, by pointer to `START-LOOK-SYSTEMS-1.txt` |
+| FIRST SCREEN 3 (THE BOX FORM BUILT AND PUSHED, NOT YET SIGNED; CLOSED AT ITS LINE, T-35 point 3; the form's failures on a made draft, the re-centring and the lane's reds left to its successor; THE BOOKMARKS AS A BOX OUTSIDE THE SHEET, T-34 point 2) | `lane/first-screen-2026-12-14`, the successor on it | `START-FIRST-SCREEN-3.txt`, by pointer to `START-FIRST-SCREEN-2.txt` |
+| LOOK SYSTEMS 3 (DEFENSE PUSHED, READ, SIGNED AND NAMED to the second joiner, T-35 point 5 (a); closing at its line; the Outlook's mark before its verdict's word sent to it, T-34 point 3 (d); briefed in T-33 point 4: security, by guarantee) | `lane/look-systems-2026-12-14`, the successor on it | `START-LOOK-SYSTEMS-3.txt`, by pointer to `START-LOOK-SYSTEMS-1.txt` |
 | FIFTH JOIN 12 (BRIEFED, NOT SEATED, T-33 point 6: the first joiner's successor, in batches, T-32 point 6, by the classes of T-34 point 4 (b); seated the moment FIFTH JOIN 11 closes; it takes the second joiner's pushed group in one merge) | `lane/fifth-join-2026-12-13`, the successor on it | `START-FIFTH-JOIN-12.txt`, by pointer to `START-FIFTH-JOIN-11.txt` |
-| LOOK CHROME 2 (BRIEFED, T-34 point 3, seated upon T-34's push: THE CURE OF THE WINDOW'S SCROLL THROWN BACK by the tab strip, red first, and the walk that wheels every tab; then the frame beside its mock in words, one find of the kit) | `lane/look-chrome-2026-12-14`, the successor on it | `START-LOOK-CHROME-2.txt`, by pointer to `START-LOOK-CHROME-1.txt` |
-| FIFTH JOIN B 1 (BRIEFED, T-34 point 4, seated upon T-34's push: security: THE SECOND JOINER, on a branch of its own made at the join's pushed tip: a group of named lanes merged and read beside the first joiner and taken into the join in one merge; it never pushes to the join) | `lane/fifth-join-b-2026-12-15`, new at the join's pushed tip | `START-FIFTH-JOIN-B-1.txt`, by pointer to `START-FIFTH-JOIN-11.txt` |
-| TABS SWITCH C 3 (BRIEFED, T-34 point 8, seated upon T-34's push: security: the successor for Economics: the reds left, by its predecessor's list and plan, then the naming, the pictures) | `lane/switch-tabs-c-2026-12-14`, the successor on it | `START-TABS-SWITCH-C-3.txt`, by pointer to `START-TABS-SWITCH-C-2.txt` |
+| LOOK CHROME 2 (SEATED, T-35 point 6; briefed in T-34 point 3: THE CURE OF THE WINDOW'S SCROLL THROWN BACK by the tab strip, red first, and the walk that wheels every tab; then the frame beside its mock in words, one find of the kit) | `lane/look-chrome-2026-12-14`, the successor on it | `START-LOOK-CHROME-2.txt`, by pointer to `START-LOOK-CHROME-1.txt` |
+| FIFTH JOIN B 1 (SEATED, T-35 point 6; its first group's lanes named at their later tips, T-35 point 5; briefed in T-34 point 4: security: THE SECOND JOINER, on a branch of its own made at the join's pushed tip: a group of named lanes merged and read beside the first joiner and taken into the join in one merge; it never pushes to the join) | `lane/fifth-join-b-2026-12-15`, new at the join's pushed tip | `START-FIFTH-JOIN-B-1.txt`, by pointer to `START-FIFTH-JOIN-11.txt` |
+| TABS SWITCH C 3 (SEATED, T-35 point 6; briefed in T-34 point 8: security: the successor for Economics: the reds left, by its predecessor's list and plan, then the naming, the pictures) | `lane/switch-tabs-c-2026-12-14`, the successor on it | `START-TABS-SWITCH-C-3.txt`, by pointer to `START-TABS-SWITCH-C-2.txt` |
 | DOSSIER GROUND 2 (BRIEFED, NOT SEATED, T-34 point 5 (e), taking the next place: the successor on the ground: one paper to the last pixel, the sides whole from the box's top, the runs, the proof pictures) | `lane/dossier-ground-2026-12-14`, the successor on it | `START-DOSSIER-GROUND-2.txt`, by pointer to `START-DOSSIER-GROUND-1.txt` |
+| FIRST SCREEN 4 (BRIEFED, T-35 point 6, seated upon T-35's push: the box made right on a made draft at a laptop's width, T-35 point 4; hidden, the dossier re-centred, T-35 point 2 (b); the box's least width; then the lane made green) | `lane/first-screen-2026-12-14`, the successor on it | `START-FIRST-SCREEN-4.txt`, by pointer to `START-FIRST-SCREEN-3.txt` |
+| DRAFT ACTIONS 1 (BRIEFED, NOT SEATED, T-35 point 2 (c), taking a place after DOSSIER GROUND 2: security, by guarantee: the save row under a made draft's dossier removed and its three controls made the box's actions, nothing of what each does, gates or says changed) | `lane/draft-actions-2026-12-15`, new upon the bookmarks' lane's tip | `START-DRAFT-ACTIONS-1.txt` |
 | LOOK NOTES 1 (the new look: the two Notes tabs, the Chronicle, Versions; SEATED AND STOPPED UNBUILT FOR THE SWITCH, T-22 point 2: seated again as a place frees) | `lane/look-notes-2026-12-14`, new at the join's tip | `START-LOOK-NOTES-1.txt`, by pointer to `LOOK-ALL-COMMON.txt` |
 | LOOK WORLD B 1 (BRIEFED, NOT SEATED, taking a place as one frees; security, the new look by guarantee: Faith, War, then Rumors and News, which waits as T-21 point 3 (c) words it) | `lane/look-world-b-2026-12-14`, new at the join's tip | `START-LOOK-WORLD-B-1.txt`, by pointer to `LOOK-ALL-COMMON.txt` |
 | LOOK PANELS 1 (BRIEFED, NOT SEATED, T-24 point 3 (b); the card's clip went to FIRST SCREEN 2, T-26 point 4: security, by guarantee: the panels, sheets and dialogs of a settlement's page outside its tabs, and the shared parts they are drawn with) | `lane/look-panels-2026-12-14`, new at the join's tip | `START-LOOK-PANELS-1.txt`, by pointer to `LOOK-ALL-COMMON.txt` |
@@ -77,14 +79,14 @@ FIRST SCREEN 1 (the floating list, T-24 point 2 and T-25 point 4; ITS FORM STRUC
 UNMADE, T-26 point 1; its lane goes on under FIRST SCREEN 2).
 
 OWED, NOT YET SEATED OR BRIEFED: on the site, as places free (T-21 points 3 (e) and 9): DOSSIER GROUND 2 in the next
-place and the first joiner's successor as it closes (both briefed); a successor for each builder near its line (LOOK
-WORLD A 2, LOOK SUMMARY 2, TABS SWITCH A 2: not yet briefed); then the places in the order of T-25 point 5; the walk
-of T-34 point 3 (c) on every lane of the look once it is pushed; each rebuilt tab's section heads given their
-addresses (T-34 point 3 (e)); TABS TWINS CHECK 2 on the joined tree once the six tabs are in it (T-23 point 2 (b)); a
-reader for each rebuilt surface before the one signing (T-21 point 3 (d)). AFTER THE SITE IS IN: the paused list
-above; the chair's reads owed by T-20 points 1 (b), 2 (d) and 5 and by T-21 points 6 (b) and 7 (a); the owner shown
-the two research lanes' rows as T-18 point 6 rules them, and the twenty rumors old beside new of T-21 point 7 (a); one
-short third sitting of the West's research for one women's list (T-18 point 6 (b)); the four voices files of one
-guard, upon the join once the players' gain's lane is in it (T-18 point 7 (b)); the name forms' strays and one people
-a town, after the last meeting; the East-Asian-inspired culture made two (it picks K12-S7's two cases again, T-16
-point 1 (d)); the two African-inspired cultures, last.
+place, then DRAFT ACTIONS 1, and the first joiner's successor as it closes (all briefed); a successor for each builder
+near its line (LOOK WORLD A 2, LOOK SUMMARY 2, TABS SWITCH A 2: not yet briefed); then the places in the order of T-25
+point 5; the walk of T-34 point 3 (c) on every lane of the look once it is pushed; each rebuilt tab's section heads
+given their addresses (T-34 point 3 (e)); TABS TWINS CHECK 2 on the joined tree once the six tabs are in it (T-23
+point 2 (b)); a reader for each rebuilt surface before the one signing (T-21 point 3 (d)). AFTER THE SITE IS IN: the
+paused list above; the chair's reads owed by T-20 points 1 (b), 2 (d) and 5 and by T-21 points 6 (b) and 7 (a); the
+owner shown the two research lanes' rows as T-18 point 6 rules them, and the twenty rumors old beside new of T-21
+point 7 (a); one short third sitting of the West's research for one women's list (T-18 point 6 (b)); the four voices
+files of one guard, upon the join once the players' gain's lane is in it (T-18 point 7 (b)); the name forms' strays
+and one people a town, after the last meeting; the East-Asian-inspired culture made two (it picks K12-S7's two cases
+again, T-16 point 1 (d)); the two African-inspired cultures, last.
