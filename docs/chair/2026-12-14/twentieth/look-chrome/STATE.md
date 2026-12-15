@@ -58,6 +58,15 @@ and reddened once on the player view's People (a page that grew after the step, 
 not a throw; the walk now reads the end the wheel met. HOW A LANE RUNS IT: as the RESUME PLAN's step 2 words it,
 `npx playwright test --config <scratch> dossier-wheel.spec.js -g "THE WALK"` (about a minute and a half).
 
+## T-36 POINT 7 (d), THE HEADS' COLUMN OF THE WALK (CONFIRMED, 02:38 to 02:42 UTC; read on the record before the close)
+The walk now reports, for each tab of each face, its section heads (`.lk-sechead__text` inside the tab's panel), those
+that carry an address (an id, as the frame's list reads `h2.lk-sechead__text[id]`), and whether the frame's list stands
+(`.lk-sl-list` or the phone's `.lk-sl-jump` drawn); a tab of four heads or more with no list is a FIND, named in the run's
+annotations ("the heads' column", "finds of the heads' column") and NOT failed, since the tab is its own lane's. ON THIS
+LANE every tab of both faces reads 0 heads, 0 with an address, no list, and no find: no live tab of this lane prints the
+kit's section heads (the rebuilt tabs are on the joined tree), so the column first speaks there. The whole spec after:
+4 of 4 green.
+
 ## UNIT 4, THE FRAME BESIDE ITS MOCK, IN WORDS (CONFIRMED, 02:16 to 02:24 UTC)
 `FRAME-BESIDE-MOCK.md` in this folder: twelve rows (built, mock), measured in the browser at 1440 by 900 on the draft
 at arrival, the mock being its committed SSR fixture `docs/samples/organic-craft/look-frame-rail-draft-city.html`
@@ -67,6 +76,27 @@ was simulated"; the name's face and size; the line under it); rows 7 to 12 the s
 gap, the clear once typed, the idle tabs' ink, the widths that are the sheet's). No picture is pushed: two screenshots
 were taken in scratch for the measure alone.
 
+## UNIT 5, THE TIMELINE'S FIRST WORD (CONFIRMED, 02:27 to 02:31 UTC): THE MOCK SETS IT AS BUILT; NOTHING CHANGED
+No picture of History's mock stands in the folders T-32 point 4 (a) names, so the mock is History's sample page itself,
+its committed fixtures served with the product's faces. The sample draws the timeline with the kit's own `Timeline` and
+sheet (re-exported by `samples/look/LookPrimitives.jsx`), so mock and build are one drawing. MEASURED on
+`look-f1-history-city.html` (the History page in the frame; `look-history-city` and `-thorp` print no timeline): at 1440
+the first word "FOUNDED" starts at x 197, the text edge at 208 (11 px past it; the paper's edge at 168); at 390 it starts
+at 18, the text edge at 28 (10 px past it, 6 px inside the paper's edge at 12). The cause, for the chair: the end word is
+centred on the track's left end (`translateX(-50%)`) and the track is set in by 1.5rem only, less than half the word.
+As the start file words it: the mock sets it as built; NO CURE.
+
+## THE CLOSE'S RUNS (CONFIRMED, 02:32 to 02:36 UTC)
+COMMON point 5 (tests by name, never a whole directory) read over LOOK-ALL-COMMON F's whole runs (SIGNED BY THE SEAT
+(b)): by name, here and in a base worktree at `5990f46a`, the fifteen guards that read the files this lane touched
+(`lint/` uiA11yContract.walker, deadCodeDisposition.walker, dossierMountRegistry.walker, negativeAssertionAnchor.walker,
+sovereigntyLightingContract.walker, samenessHideable.walker, proseDrawnAnchors.walker, rawColorLiteral, lucideTotality,
+noClampOnDossierText.walker; `design/` dossierDeviceCeilings, organicOneForm, deepCraftKillList, organicVars;
+`build/e2eNotVacuous`): 195 of 203 at both, the SAME 8 cases red at both, every body equal but one:
+`sovereigntyLightingContract.walker`'s file count, 4,375 at the base, 4,376 here, by this lane's one new test file
+(`tests/ui/indexTabsRowAlone.test.jsx`). That pin is red at the base (against 3,996, "re-measure, do not re-word") and
+is not re-pinned here: FOR THE ONE SIGNING.
+
 ## LOOK CHROME 2: FOR THE JOINER (every file outside docs, a row a file)
 | File | What |
 |---|---|
@@ -75,12 +105,21 @@ were taken in scratch for the measure alone.
 | `tests/ui/organicIndexTabs.test.jsx` | arm 8 re-aimed: the row's sideways scroll brings the tab into view, no element called into view |
 | `e2e/dossier-wheel.spec.js` | NEW: cases (ii) the wheel at 1440 by 900 and (iii) the phone's row; THE WALK of every tab on the maker's page and the player view (it imports `support/pageProof.js`, unchanged; the player view needs the configured server on 5174, as `playwright.config.js` boots it) |
 
+## LOOK CHROME 2: FOR THE READER
+The cure reads nothing of the record on any face: the device reads its own row's box and the selected tab's box and
+moves the row's own sideways scroll. No word, no field, no id printed that was not; the 14 security files 129 of 129
+before and after. The walk mounts the player view from the stubbed gallery's fixed town only.
+
 ## LOOK CHROME 2: SIGNED BY THE SEAT (N-96)
 (a) `tests/ui/organicIndexTabs.test.jsx` arm 8: it read `scrollIntoView` called with `{ inline: 'nearest', block:
 'nearest' }` on the chosen tab; it now reads the row's `scrollLeft` moved by exactly what hid the tab (100) and no
 element called into view: the same fact (the selected sub-tab brought into view in its row when the selection
 changes) in the form T-34 point 3 rules.
-(b) Readings: "a rise of a compressed figure that is the cure's own bytes and under 60" read to cover the first
+(b) Readings: COMMON point 5 (tests by name) over LOOK-ALL-COMMON F's whole runs of `tests/lint` and `tests/design` at
+the close: the guards that read this lane's files were run by name at the base and here. "The maker's player view" read
+as the dossier `PublicDossierView` mounts with `shareDm` false (the one mount that sets `playerView`), on the gallery's
+page of the town. "The mock's own picture" of History read as History's sample fixture, since no picture of it stands in
+the named folders. "a rise of a compressed figure that is the cure's own bytes and under 60" read to cover the first
 paint's gzip +1, which is no byte of the cure but the renamed hash of the chunk that carries it (every first-paint file
 equal to the base's but for hash names; raw equal; Brotli falls). Case (iii) is green at the base: it guards what
 stays (T-34 point 3 (c) as the start file's (c)), and no honest form of it is red where the function held; its red is
@@ -98,9 +137,23 @@ named, not changed).
    The scratch config needs a second webServer for the player view: `npm run dev -- --mode e2e --port 5174
    --strictPort` with `VITE_SUPABASE_URL=https://mock.supabase.co`, `VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e`,
    `VITE_E2E_LOCAL_DATA=false`.
-3. Unit 3 is DONE at this lane's tip (above).
-4. Unit 4 is DONE (`FRAME-BESIDE-MOCK.md`). Units 5 (the timeline's first word, measured on History's sample beside the
-   mock's own picture; cure in the device only if the mock sets it inside the text edge) and 6 (the close) as the start file.
+3. Unit 3 is DONE at this lane's tip (above), with the heads' column of T-36 point 7 (d). To read the column, run with
+   `PLAYWRIGHT_JSON_OUTPUT_NAME=<file> ... --reporter=list,json` and read each test's annotations.
+4. Units 4 and 5 are DONE (`FRAME-BESIDE-MOCK.md`; the timeline's word: the mock sets it as built, no cure). Unit 6, the
+   close, is DONE: LOOK CHROME 2 CLOSED. A successor waits for the chair's word on the rows of `FRAME-BESIDE-MOCK.md` and
+   builds only what the chair rules, red first, the walk (`-g "THE WALK"`) run on its own tree before it names a surface.
+
+## LOOK CHROME 2: FOR THE ONE SIGNING
+- `tests/lint/sovereigntyLightingContract.walker.test.js`, the estate's file count: 4,375 (the base) -> 4,376 (this tip),
+  by `tests/ui/indexTabsRowAlone.test.jsx`; red at the base against its pin 3,996; not re-pinned.
+- The first paint: raw equal; gzip 416,482 -> 416,483 (+1, a renamed hash); Brotli 348,955 -> 348,941.
+
+## LOOK CHROME 2: NOT BUILT, BY NAME
+- Every row of `FRAME-BESIDE-MOCK.md`: named, nothing changed, waiting on the chair.
+- The timeline's first word: the mock sets it as built (unit 5); no cure.
+- The foot: as LOOK CHROME 1 left it (no foot; T-31 point 2, T-32 point 4 (e)).
+- OTHER FILES MET, NOT CHANGED: `e2e/frame-ribbon-shut.spec.js` looks for its hero by `section[aria-label*="generator"]`,
+  which finds nothing on this tree (the hero is "Make a settlement"): named for the joiner, not this lane's.
 
 Seated 2026-12-14 (seating read about 22:00 UTC). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-CHROME-1.txt`
 on the record at `2219cf0874a7`, sha256 `6e85e70c7ea09d56f0e114df47db45a2231e547d734f2967f8bc0b38f457f6eb` (matched).

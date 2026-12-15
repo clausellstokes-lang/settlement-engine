@@ -61,3 +61,13 @@ standing ruling that a found person is the person's card; they change when their
 
 A FAULT FOUND IN THE FIRST NEW PICTURE AND CURED BEFORE THE PUSH: the "×" stood in a grey box (the browser's own button
 border, which the sheet had not undone). The sheet now undoes it, and the guard reads that rule.
+
+## THE INDEX'S ROW ALONE MOVES (LOOK CHROME 2, 2026-12-15; no picture, by the picture rule of T-32 point 3)
+
+WHAT CHANGES FOR A PERSON. A settlement's page can be wheeled down to its end again on every tab: the window is no
+longer thrown back to the tabs when the floating controls appear or the page draws again. Choosing a tab that stands
+out of sight in its row (at a phone's width) still slides the row so the tab shows; the page itself does not move for it.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT. One thing, by the chair's ruling (T-34 point 3 (a)): when the tabs had
+scrolled out of the window, choosing a tab no longer pulls the window back up to the tabs; the window stays where the
+reader left it. (Read from the old and new device and one mounted walk of each, the case `e2e/dossier-wheel.spec.js`.)

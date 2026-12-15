@@ -16,6 +16,9 @@
  *      `PublicDossierView` mounts it with `shareDm` false, the one mount that sets `playerView`: the gallery's page of the
  *      town on the configured build, its backend answered by `support/pageProof.js :: stubGalleryBackend`). A tab that
  *      reddens it and is not the index's doing stands in KNOWN below with its one sentence of why, never skipped in silence.
+ *      THE HEADS' COLUMN (T-36 point 7 (d)): for each tab, its section heads, those that carry an address, and whether the
+ *      frame's list stands, reported as the run's annotations; a tab of four heads or more with no list is a find, named
+ *      in the annotations and not failed (the tab is its own lane's).
  * A village made through the wizard and saved to the Library as a signed-in free account (the local-data seam of
  * flow-c-save-journey.spec.js and frame-ribbon-shut.spec.js).
  */
@@ -139,6 +142,8 @@ async function walkEveryTab(page, face) {
   expect(groupIds.length, 'the index shows its groups').toBeGreaterThan(0);
   const rows = [];
   const walked = [];
+  const column = [];
+  const finds = [];
   for (const gid of groupIds) {
     await page.locator(`#${gid}`).click();
     const tabIds = await page.locator('[role="tablist"][aria-label="Dossier tabs"] [role="tab"]').evaluateAll((els) => els.map((e) => e.id));
@@ -147,6 +152,16 @@ async function walkEveryTab(page, face) {
       await expect(page.locator(`#${tid}`)).toHaveAttribute('aria-selected', 'true');
       await page.evaluate(() => window.scrollTo(0, 0));
       await still(page);
+      // THE HEADS' COLUMN (T-36 point 7 (d)): the tab's section heads, those that carry an address, and whether the
+      // frame's list stands; a tab of four heads or more with no list is a find (the frame's rule R9).
+      const heads = await page.evaluate(() => {
+        const panel = document.querySelector('[role="tabpanel"]');
+        const hs = panel ? Array.from(panel.querySelectorAll('.lk-sechead__text')) : [];
+        const list = Array.from(document.querySelectorAll('.lk-sl-list, .lk-sl-jump')).some((e) => e.getClientRects().length > 0);
+        return { heads: hs.length, addressed: hs.filter((h) => h.id).length, list };
+      });
+      column.push(`${tid}: ${heads.heads} heads, ${heads.addressed} with an address, ${heads.list ? 'a list' : 'no list'}`);
+      if (heads.heads >= 4 && !heads.list) finds.push(`${face}/${tid}: ${heads.heads} heads and no list`);
       await page.mouse.move(720, 450);
       const faults = [];
       for (let k = 0; k < 200; k += 1) {
@@ -170,6 +185,9 @@ async function walkEveryTab(page, face) {
     }
   }
   test.info().annotations.push({ type: `walked (${face})`, description: walked.join(', ') });
+  test.info().annotations.push({ type: `the heads' column (${face})`, description: column.join('; ') });
+  // A find of the heads' column is named, not failed: the tab is its own lane's (T-36 point 7 (d)).
+  test.info().annotations.push({ type: `finds of the heads' column (${face})`, description: finds.length ? finds.join('; ') : 'none' });
   expect(walked.length, 'more than one group of tabs walked').toBeGreaterThan(groupIds.length);
   return rows;
 }
