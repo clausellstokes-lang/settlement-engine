@@ -17,6 +17,12 @@ import { chromeFontSize } from '../../design/proseScale.js';
 // edge box, no corner, no shadow. Each variant's title takes the nearest of the page's own inks, read from the root
 // (the suggestion's amber the entry's brown, the danger's red the rubric, the info's blue the strong ink). Pinned in
 // tests/components/lookPanelsCard.test.jsx.
+// THE SITE'S FACES (LOOK PANELS 3; the chair's message of 07:24 UTC, point 3): the kit draws an entry's name in the page's
+// reading face, bold, and a label in the site's sans (`.lk-entry__name`, `.lk-entry__label`), so the title is set in Lora and
+// the kicker in Nunito, the faces `src/index.css` registers; sizes, weights and inks unchanged. Pinned in
+// tests/components/lookPanelsCardLettering.test.jsx.
+const SERIF = "'Lora', 'Crimson Text', Georgia, serif";
+const SANS = "'Nunito', system-ui, sans-serif";
 const VARIANTS = {
   default:    { titleColor: 'var(--oc-ink-deepest)' },
   suggestion: { titleColor: 'var(--oc-entry)' },  // for AI/onboarding hooks
@@ -58,7 +64,7 @@ export default function Card({
             {kicker && (
               <div style={{
                 fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800,
-                fontFamily: 'system-ui, -apple-system, sans-serif',
+                fontFamily: SANS,
                 color: v.titleColor, opacity: 0.7,
                 letterSpacing: '0.06em', textTransform: 'uppercase',
                 marginBottom: 2,
@@ -70,7 +76,7 @@ export default function Card({
               <h3 style={{
                 margin: 0,
                 fontSize: FS.md, fontWeight: 700,
-                fontFamily: 'system-ui, -apple-system, sans-serif',
+                fontFamily: SERIF,
                 color: v.titleColor,
               }}>
                 {title}

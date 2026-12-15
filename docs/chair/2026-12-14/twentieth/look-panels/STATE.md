@@ -69,6 +69,21 @@ domain 0, lint 0. The predecessor's base figures taken by name (N-96 (d)).
   counts it as a size those old forms do not already print. No stored ceiling moved; none taken again. Two forms of one
   part are not built.
 
+### P3-3, THE SHARED CARD'S LETTERING (`primitives/Card.jsx`; the chair's message of 07:24 UTC, point 3)
+
+- The card's kicker and title named the system's faces. As the kit draws an entry's name (the page's reading face, bold)
+  and a label (the site's sans): the title in Lora, the kicker in Nunito. FACES ALONE: sizes, weights, inks, words kept.
+- Guard `tests/components/lookPanelsCardLettering.test.jsx` (4 cases, a variant each) red 4 of 4 at `bea285ef`, green
+  after; plant (the title's system face back) reddened 4, out, `Card.jsx` sha256 equal
+  (`5a6659295700e32a49d5fb5f1a1871b0d8d0b5d896cf77758bc85927c331a9b3`).
+- Named: the 41 files naming the card or its nine callers, the predecessor's card guard, and the security folder's
+  `finalGatesHeld`, `liveCardReadsItsPage`, `screenLetterFeedAtRest`: 638 cases, 6 red, all `observedShapeReaders.walker`,
+  red alike at `b42c8da2` (the base's own). No line under the security folder changed.
+- PAGES WHOSE PICTURE MOVES (the card's head and kicker only): a settlement's page in edit mode (the narrator's inline
+  card, the provenance block); the card of next steps (its kicker, through `ActionRail.jsx`; its own file untouched); the
+  DM Screen's page (the auspice panel, the table's ledger, the temperament picker); the Realm's dashboard (the world's
+  certification; the Realm's door is closed in this release); the guidance's surveyor note.
+
 ## LOOK PANELS 2 (the successor, seated on 2026-12-15 at the lane's tip `fbfb2a8e449e4c90dbc8affbd2102dd999dbb209`)
 
 Seat: LOOK PANELS 2, a builder (security class, by guarantee). Start file `prompts/START-LOOK-PANELS-2.txt` on the
@@ -191,6 +206,8 @@ predecessor's base figures taken by N-96 (d).
 | `tests/components/CardVoice.test.jsx` | P3-2: the byte-equal reference re-aimed |
 | `tests/ui/institutionsRollProves.test.jsx` | P3-2: THE TELLS re-aimed (a tabs switch lane's test; it names the slot) |
 | `tests/design/dossierDeviceCeilings.test.jsx` | P3-2: six ROSE lines on old tab forms: measure on the joined tree |
+| `src/components/primitives/Card.jsx` | P3-3: the title in Lora, the kicker in Nunito |
+| `tests/components/lookPanelsCardLettering.test.jsx` | new: P3-3's guard |
 
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 2
 
@@ -350,12 +367,11 @@ file T-46 point 7, T-47 point 2, T-48 points 2, 3 and 5 and every entry after T-
 build, then sum the entry and every `modulepreload` file of `dist/index.html` (raw, gzip level 9, Brotli quality 11).
 
 DONE: P2-1, P2-2, P2-3a (LOOK PANELS 2); P3-1, the first paint's cure, tried once, the figures to the one signing; P3-2,
-the quotation's part (its stop ruled: pushed as is, the six lines listed).
+the quotation's part (its stop ruled: pushed as is, the six lines listed); P3-3, the Card's lettering.
 NEXT, IN THIS ORDER, each a commit of its own pushed alone with one line to the chair, red first in
 `tests/components/lookPanels<Part>.test.jsx` with one plant (words: red first released, N-96 (c)):
 1. (DONE, P3-2.)
-2. THE SHARED CARD'S HEAD AND KICKER (`primitives/Card.jsx`; the chair's message of 07:24 UTC, point 3): they set the
-   system's lettering, not the site's faces. Measure first; cure in the Card alone; name every page whose picture moves.
+2. (DONE, P3-3.)
 3. THE SHARED ICON BUTTON'S TABLE by message (every caller: file, mark, spoken name, the word T-42 point 4 (c) gives):
    THAT MESSAGE ENDS THE TURN; build as the chair rules it.
 4. THE CARD OF A REGENERATION'S CHANGES `primitives/RegenerationDeltaCard.jsx`: form alone, NO WORD MOVES (a security
