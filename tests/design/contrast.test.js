@@ -488,6 +488,27 @@ describe('THE INK BLOTS: each ink carries the boundary, each word reads on its i
   });
 });
 
+// THE SIGNED TABLE (LOOK BUTTONS 1, U8; B2 (7), signed by the twenty-first chair at 20:56 UTC on 2026-12-15): the five
+// variants that keep their own hue, each now a full colour fading to the paper, its words the paper's colour.
+describe('THE INK BLOTS, the signed table: ai, aiSolid, success, warning, info (B2 (7), B3)', () => {
+  const TABLE = [
+    ['ai', INSTRUMENT.blotAi, INSTRUMENT.blotAiInk, '#5A6E82'],
+    ['aiSolid', INSTRUMENT.blotAiSolid, INSTRUMENT.blotAiSolidInk, '#435463'],
+    ['success', INSTRUMENT.blotSuccess, INSTRUMENT.blotSuccessInk, '#3F6831'],
+    ['warning', INSTRUMENT.blotWarning, INSTRUMENT.blotWarningInk, '#8A5212'],
+    ['info', INSTRUMENT.blotInfo, INSTRUMENT.blotInfoInk, '#2A3A7A'],
+  ];
+  for (const [name, ink, words, signed] of TABLE) {
+    test(`${name}: the signed ink ${signed}, against CARD and PARCH >= ${AA_UI}:1, its words >= ${AA_TEXT}:1`, () => {
+      expect(ink).toBe(signed);
+      expect(words).toBe('#FBF5E6');
+      expect(ratio(ink, CARD)).toBeGreaterThanOrEqual(AA_UI);
+      expect(ratio(ink, PARCH)).toBeGreaterThanOrEqual(AA_UI);
+      expect(ratio(words, ink)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
+  }
+});
+
 // ── THE LIVING BACKDROP wash (LB-c) — RETIRED by TE-STRIP-1 (owner ruling, ODQ §725) ──
 // The library dossier's background WAS the last-viewed town map painted as an ink wash
 // at WASH_INK_OPACITY; the whole surface (SettlementDossierBackdrop.jsx) left with the

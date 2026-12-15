@@ -158,7 +158,15 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
     repository's own servers); Create's Advanced form with every section open was not timed (first paint, scroll,
     memory). G6 (hover a step deeper, the press's give, busy's wash) stands on rules and unit cases only. The plant of
     the browser cases was not run (each case's presence control reds on the U2 tip, where no blot exists).
-- U8: next.
+- U8 DONE: the signed table (B2 (7)). Ten inks in `INSTRUMENT` (ai slate-500, aiSolid slate-700, success green-700,
+  warning amber-700, info #2A3A7A, each with the paper's words), projected eagerly (the chair's word: a button has its
+  right ink at the first paint); `Button.jsx` maps the five variants to them. No word of any button moved. Pins RED
+  FIRST: five new contrast cases and the Button case (6 red, then 127 green); PLANT (info set to #9AA8D8) reds 1,
+  sha256 equal after (1fe02c79ba926711...). Every file that renders the Button run again: only the three base reds.
+  The eager custom properties add 289 B in their minified form to the render-blocking CSS (by the generator's lines;
+  not rebuilt): about 20,223 + 289.
+- THE UNITS THE SEATING MESSAGE ORDERS ARE BUILT (U1 to U6, U3b, U8). U7 (the hand-written buttons) WAITS FOR THE
+  CHAIR'S WORD; nothing of it is touched. THE SEAT STOPS HERE.
 
 ## FINDINGS FOR THE CHAIR
 
@@ -192,7 +200,10 @@ See the census lists in `CENSUS.md` beside this file.
 1. Read the seating message (`seats/SEAT-LOOK-BUTTONS-1.txt` on the chair's record), both COMMON files, the chair's
    file from X-4, and this STATE. Fetch this branch; its tip must be the last sha this file's push line names.
 2. `npm ci`; the base figures above are yours (N-96 (d)); run only the files you touch.
-3. Next unit: the first not marked DONE above. U2: `scripts/generate-blot-outlines.mjs` (imports `svg`, `fnv`, `ease`
+3. Every ordered unit is DONE; U7 waits for the chair's word (the hand-written buttons, `CENSUS.md`). The browser
+   cases run through a scratch config pointing the runner at `/opt/pw-browsers/chromium` and a `vite preview` of a
+   fresh build (port of your choosing); never commit that config. The old plan of U2 and U3 below is history.
+   Next unit, when the chair orders one: the first not marked DONE above. U2: `scripts/generate-blot-outlines.mjs` (imports `svg`, `fnv`, `ease`
    from `scripts/generate-wash-outlines.mjs`, never edits it), writing ONE sheet into `src/styles/blot/`, with
    `--check` and `tests/build/blotOutlines.test.js` red first. U3: `Button.jsx` gains the class `sf-blot` and the ink
    by a custom property; a new sheet `src/styles/blot.css` draws the blot as a masked layer behind the words. Then U4

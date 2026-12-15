@@ -121,6 +121,12 @@ const BLOTS = {
   secondary: SEPIA,
   gold: SEPIA, // every gold is an action here; a chosen option is drawn by its aria state (U4)
   danger: { ink: 'var(--oc-btn-blotred)', words: 'var(--oc-btn-blotredink)' },
+  // the signed table (B2 (7), U8): each keeps its own hue as a full ink, the paper's colour for its words
+  ai: { ink: 'var(--oc-btn-blotai)', words: 'var(--oc-btn-blotaiink)' },
+  aiSolid: { ink: 'var(--oc-btn-blotaisolid)', words: 'var(--oc-btn-blotaisolidink)' },
+  success: { ink: 'var(--oc-btn-blotsuccess)', words: 'var(--oc-btn-blotsuccessink)' },
+  warning: { ink: 'var(--oc-btn-blotwarning)', words: 'var(--oc-btn-blotwarningink)' },
+  info: { ink: 'var(--oc-btn-blotinfo)', words: 'var(--oc-btn-blotinfoink)' },
 };
 // THE CHOSEN AND THE UNCHOSEN (B4, U4): among square buttons that are the options of one choice (aria-pressed,
 // aria-checked or aria-selected on a variant that draws a square), only the chosen one is a blot, in black; an

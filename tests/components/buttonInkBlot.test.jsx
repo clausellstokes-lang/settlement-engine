@@ -66,9 +66,13 @@ describe('what stays as it is (B1)', () => {
     // anchored: a style that touches neither keeps the blot
     expect(one(<Button style={{ flexWrap: 'wrap' }}>Wraps</Button>).classList.contains('sf-blot')).toBe(true);
   });
-  it('the variants not yet drawn (ai, aiSolid, success, warning, info) stay square until U8', () => {
-    for (const variant of ['ai', 'aiSolid', 'success', 'warning', 'info']) {
-      expect(one(<Button variant={variant}>V</Button>).classList.contains('sf-blot'), variant).toBe(false);
+  // U8: the signed table (B2 (7)): each keeps its own hue as a full ink, its words the paper's colour
+  it('the signed table: ai, aiSolid, success, warning, info, each its own ink and the paper\'s words', () => {
+    for (const [variant, key] of [['ai', 'ai'], ['aiSolid', 'aisolid'], ['success', 'success'], ['warning', 'warning'], ['info', 'info']]) {
+      const b = one(<Button variant={variant}>V</Button>);
+      expect(b.classList.contains('sf-blot'), variant).toBe(true);
+      expect(b.style.getPropertyValue('--blot-ink'), variant).toBe(`var(--oc-btn-blot${key})`);
+      expect(b.style.color, variant).toBe(asColour(`var(--oc-btn-blot${key}ink)`));
       cleanup();
     }
   });
