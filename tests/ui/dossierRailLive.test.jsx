@@ -483,6 +483,24 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     expect(writes(calls)).toEqual([['set', KEY, 'both']]);
   }, 120000);
 
+  // ADDED BY BOX FOLDS 1, unit F2's third commit (the chair's message of 18:41 UTC): a made draft's page (Create; no save, the draft's
+  // own controls in the box) is the maker's, not a visitor's: its folds are remembered on the device by the same one key.
+  test('F5: A MADE DRAFT\'S PAGE remembers its folds by the one key: one read when the box first stands, one write a press', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    const k = kind({ save: null });
+    setStore(k);
+    const draft = { settlement: TOWN, canSave: true, isMobile: false, saveId: null, onSignIn: vi.fn(), onNavigate: vi.fn() };
+    const calls = device({ stored: 'sections' });
+    const { container } = await mount(partOf(P, k, null, { draft }));
+    expect(container.querySelector('.lk-dr__actions'), 'presence control: the draft\'s actions stand in the box').not.toBeNull();
+    expect(folded(container), 'the remembered fold read').toEqual(['sections']);
+    await fold(container, 'actions');
+    expect(folded(container)).toEqual(['sections', 'actions']);
+    expect(calls.filter(([op, key]) => op === 'get' && key === KEY).length, 'one read').toBe(1);
+    expect(writes(calls), 'one write a press').toEqual([['set', KEY, 'both']]);
+  }, 120000);
+
   test('F5: A VISITOR\'S PAGE folds the same way and reads and writes no key', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();

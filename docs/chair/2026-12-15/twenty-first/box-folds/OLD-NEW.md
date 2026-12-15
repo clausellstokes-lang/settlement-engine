@@ -8,7 +8,7 @@ chair's signature for this unit (N-96, the seating message's point 5 (c)).
 | where | old | new |
 |---|---|---|
 | the box's head line, drawn | "Jump to" (or "Actions" with no list) and, at the right, "Hide" | "Jump to" over the list, with the kit's fold mark at the right; "Actions" over the actions, with the same mark at the right |
-| the fold mark, drawn | none (the shut form was a ribbon, the owner's picture) | the kit's section fold's own: the up triangle while a part stands open, the down triangle while it is folded, the same size and ink as the dossier's section heads (one shared rule) |
+| the fold mark, drawn | none (the shut form was a ribbon, the owner's picture) | the kit's section fold's own: the down-pointing small triangle while a part stands open, the up-pointing one while it is folded (unit F2, the chair's correction of 18:41 UTC), the same size and ink as the dossier's section heads, which turn with it (one shared rule) |
 | "Hide", drawn | "Hide" | cut |
 | the shut ribbon, drawn | the owner's ribbon picture where the box would stand | cut (the two files and their register rows stand, drawn by nothing) |
 | spoken names of the shut box | "Show sections and actions", "Show actions", "Show sections" | cut |
@@ -31,3 +31,6 @@ No other word of the box, the list, the actions, the docked row or the phone cha
 | `tests/components/draftActionsInTheBox.test.jsx` | the lead opens the box hidden by "Hide" | the lead opens the actions folded by their own line |
 | `e2e/dossier-bookmarks-box.spec.js` | (6) hidden, the ribbon alone (its box, its place); every "hidden" state reached by one press of the box's one head line; the stored choice `shut` under `sf:dossier:rail` | (6) folded, each part its line under the down mark, no entry or action drawn, the box as short as its lines and still outside the sheet and painted; open, the up mark; every folded state reached by a press of each part's line; the stored word under `sf:dossier:folds` names the parts folded |
 | `e2e/frame-ribbon-shut.spec.js` (name kept) | THE SHUT RIBBON COVERS NO LETTER, by `sf:dossier:rail` = `shut` | THE FOLDED BOX COVERS NO LETTER, by `sf:dossier:folds` = `both`; on the desk the folded box stands, on the phone no box |
+| `tests/ui/sectionFoldKit.test.js` (unit F2, commit 1) | the kit's mark: down folded, up open | up folded, down open |
+| `tests/ui/dossierRailLive.test.jsx` and `e2e/dossier-bookmarks-box.spec.js` (unit F2, commit 2) | the box's mark: up open, down folded | down open, up folded |
+| `tests/ui/dossierRailLive.test.jsx` (unit F2, commit 3) | (none) | ADDED: a made draft's page remembers its folds by the one key |

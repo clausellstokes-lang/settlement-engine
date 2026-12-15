@@ -21,11 +21,11 @@ Files: `src/components/organic/DossierRail.jsx`, `src/components/organic/dossier
   line alone; the part's body is the disclosure's next sibling, which the sheet folds (the list; every line after "Actions").
 - F2. The line whole is the one press target (the sections' 44 px, the kit's own; the actions' 24 px), no other control inside.
   Its state is the disclosure's own. ITS NAME IS ITS WORDS: MEASURED in Chromium's accessibility tree, a summary counts the kit's
-  drawn mark into its name ("Jump to ▴", "Actions ▴" with no label), so each line carries `aria-label` equal to its words; with
+  drawn mark into its name ("Jump to ▴", "Actions ▴" with no label, open, under the mark of that hour), so each line carries `aria-label` equal to its words; with
   it, the tree reads DisclosureTriangle "Jump to" expanded true or false, and "Actions" likewise. THE MARK IS THE KIT'S, SHARED
   AND NOT COPIED: each part carries the kit's two classes (`lk-secfold`, `lk-secfold__summary`), so
   `src/styles/organicDevices.css` (`.lk-secfold__summary::after` and `.lk-secfold[open] > .lk-secfold__summary::after`) draws it:
-  up open, down folded, 12.5 px, ink rgb(107, 83, 64), read computed in the browser. ONE PLACE TURNS BOTH OF THE BOX'S MARKS:
+  12.5 px, ink rgb(107, 83, 64), read computed in the browser; THE WAY ROUND as unit F2 turned it (below): down open, up folded. ONE PLACE TURNS BOTH OF THE BOX'S MARKS:
   that one rule, which also turns the dossier's section heads, so the two folds never contradict. The box's sheet takes off the
   kit fold's own rule and room, and places the mark at the box's right inner edge; it draws no glyph. The part imports the kit's
   sheet itself (it was loaded on every face already, by the bar and the tabs).
@@ -41,7 +41,8 @@ Files: `src/components/organic/DossierRail.jsx`, `src/components/organic/dossier
 - F5. One key, `sf:dossier:folds`, the word naming the folded parts (`sections`, `actions`, `both`) or absent; absent, any other
   value and an unreadable store read both open; `sf:dossier:rail` is read no more (a stored `shut` reads both open). One guarded
   read when the box first stands, one guarded write a press; a press keeps the remembered fold of a part the tab does not draw.
-  A visitor's page folds the same way and reads and writes no key. The draft's lead opens the actions part and writes nothing.
+  A saved page and a made draft's page remember (the made draft since unit F2's third commit, below); a visitor's page (no save and
+  no made draft) folds the same way and reads and writes no key. The draft's lead opens the actions part and writes nothing.
   THE KEY'S NAME AND WORDS ARE THIS SEAT'S CHOICE under F5 (N-96 (b)); the chair may rename them at the close.
 - F6. The phone and the docked row: no change (the rail is hidden by its own container; the key neither read nor written; at
   390 the row stands and no box).
@@ -119,6 +120,25 @@ the jsdom arms (F1, F5 visitor). The chair takes the owner's pictures on its own
 - THE FIRST PAINT, a fresh `npm run build` of the base and of the tip, the entry's static closure read as
   `tests/build/vendorPdfLazy.test.js` reads it (8 files each): raw 1,308,367 and 1,308,367 (equal); gzip -9 411,582 and 411,567
   (falls 15); Brotli q11 344,579 and 344,525 (falls 54). `index.html` 8,060 both; the render-blocking stylesheet 19,991 both.
+
+## UNIT F2, THE CHAIR'S CORRECTION OF ITS OWN ORDER (its message of 18:41 UTC), BUILT in three commits pushed together
+
+- COMMIT 1, THE KIT'S FLIP, alone for the cherry-pick: `src/styles/organicDevices.css` and `tests/ui/sectionFoldKit.test.js` only
+  (both byte-equal to `lane/look-panels-2026-12-14` before it). The two glyphs swapped in each of the two pairs: open shows the
+  down-pointing small triangle, folded the up-pointing one (`.lk-secfold` and `.lk-fold` alike); 4 bytes of the sheet differ, its
+  length equal. Red first: the kit test's two expectations moved and seen red, then the sheet.
+- COMMIT 2, THIS LANE'S PINS: `tests/ui/dossierRailLive.test.jsx` (the kit's two rules as read) and
+  `e2e/dossier-bookmarks-box.spec.js` (the computed mark at rest and folded), with `DossierRail.jsx`'s own words of the way round.
+  MEASURED: no other case of this lane reads a fold's glyph (`git grep` of the two glyphs and of the two `::after` rules over
+  tests and e2e).
+- THE SAMPLE FIXTURES inline the kit's sheet (`docs/samples/organic-craft/look-*.html`). Counted with a scratch copy of the
+  drift guard's loop (not committed): 72 of 72 fixtures stale on the base before the flip, 72 of 72 after; the guard's red is
+  the join's, and no fixture is re-recorded here.
+- COMMIT 3, A FAULT OF THE UNIT, CURED: a made draft's page read and wrote no folds' key (the part remembered only where a save
+  stood), where F5 orders each part's fold remembered and a visitor's page alone writing none. Now a saved page and a made
+  draft's page remember by the one key. Red first: the new case of `dossierRailLive.test.jsx` ("A MADE DRAFT'S PAGE remembers its
+  folds") red on the uncured part (the remembered fold not read), green with the cure; the plant (the cure taken out) red again,
+  the file's sha256 equal after (`2dd4796922c24624b33e24340f3de6c263e9e6665e6e957b6bcd1aff0dc59f18`).
 
 ## RESUME PLAN
 

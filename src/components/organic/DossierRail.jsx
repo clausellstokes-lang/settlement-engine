@@ -52,8 +52,8 @@ import './dossierRail.css';
  * Where one part stands (a visitor's page has no actions; a tab with no list), that part folds the same way. THE DEVICE'S MEMORY:
  * one key, `sf:dossier:folds`, the word naming the folded parts (`sections`, `actions` or `both`) or absent; absent, any other value
  * and an unreadable store all read both parts open (THE DEFAULT IS OPEN); one guarded read when the box first stands and one
- * guarded write a press, which keeps the remembered fold of a part this tab does not draw. A VISITOR'S PAGE (no save) folds the
- * same way and reads and writes no key. ON THE PHONE the rail is the docked row and draws no fold: the part knows it by its own
+ * guarded write a press, which keeps the remembered fold of a part this tab does not draw; on a saved page and on a made draft's
+ * page alike. A VISITOR'S PAGE (no save and no made draft) folds the same way and reads and writes no key. ON THE PHONE the rail is the docked row and draws no fold: the part knows it by its own
  * container (its sheet's container query hides the rail there; the part reads that, never the window), and then the key is
  * neither read nor written.
  */
@@ -223,7 +223,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const [folds, setFolds] = useState(NONE_FOLDED);
   // Whether the box stands: null until first measured, so that the draft's controls mount once, where they stand.
   const [box, setBox] = useState(/** @type {boolean | null} */ (null));
-  const remembers = !!save;
+  // THE MAKER'S PAGES REMEMBER: a saved page and a made draft's page (BOX FOLDS 1, F2's third commit); a visitor's page does not.
+  const remembers = !!save || drafted;
   const railEl = useRef(null);
   const read = useRef(false);
   const frameEl = useRef(null);
