@@ -1,0 +1,97 @@
+/** @vitest-environment jsdom */
+/**
+ * buttonInkBlot.test.jsx: A BUTTON IS AN INK BLOT (LOOK BUTTONS 1, U3; the owner's words of 2026-12-15; the
+ * twenty-first chair's B1, B2 and its ruling on the cost, option (d)).
+ *
+ * The shared Button draws each square variant in its INK: at first paint a plain box of the ink (the Button's inline
+ * style: its line and its fill in the ink, its words in their colour), and once the late sheet (src/styles/blot.css)
+ * has arrived a masked patch behind the words. The swap moves custom properties only: the line is drawn through
+ * `--blot-line` (falling back to the ink), so the late sheet can make it transparent without the box changing a px.
+ * Ghost draws no square and stays; a use that brings a look of its own (its own class, or a background or a border
+ * through `style`) stays exactly as it was. The late sheet is asked for by the Button's own module.
+ */
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, cleanup } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Button from '../../src/components/primitives/Button.jsx';
+import { GOLD, INK } from '../../src/components/theme.js';
+
+afterEach(() => cleanup());
+const one = (el) => render(el).container.firstElementChild;
+/** jsdom serialises a colour on its way in; read the expected one back the same way. */
+const asColour = (c) => { const d = document.createElement('div'); d.style.color = c; return d.style.color; };
+const SEPIA = ['var(--oc-btn-blotsepia)', 'var(--oc-btn-blotsepiaink)'];
+
+describe('the inks (B2)', () => {
+  const cases = [
+    ['primary, the main action: the gold it has', { variant: 'primary' }, [GOLD, INK]],
+    ['secondary, an ordinary action: sepia', { variant: 'secondary' }, SEPIA],
+    ['no variant named: secondary, sepia', {}, SEPIA],
+    ['gold as an action: sepia', { variant: 'gold' }, SEPIA],
+    ['danger: the rubric oxblood, the paper\'s words', { variant: 'danger' }, ['var(--oc-btn-blotred)', 'var(--oc-btn-blotredink)']],
+    ['disabled: the faint wash, its words readable', { variant: 'primary', disabled: true }, ['var(--oc-btn-blotwash)', 'var(--oc-btn-blotwashink)']],
+    ['busy: the faint wash', { variant: 'danger', busy: true }, ['var(--oc-btn-blotwash)', 'var(--oc-btn-blotwashink)']],
+  ];
+  for (const [name, props, [ink, words]] of cases) {
+    it(name, () => {
+      const b = one(<Button {...props}>Act</Button>);
+      expect(b.classList.contains('sf-blot')).toBe(true);
+      expect(b.style.getPropertyValue('--blot-ink')).toBe(ink);
+      expect(b.style.getPropertyValue('--sf-btn-bg'), 'the plain box\'s fill is the ink').toBe(ink);
+      expect(b.style.border, 'the plain box\'s line is the ink, through --blot-line').toBe(`1px solid var(--blot-line, ${ink})`);
+      expect(b.style.color).toBe(asColour(words));
+      expect(b.style.opacity).toBe('1');
+    });
+  }
+});
+
+describe('what stays as it is (B1)', () => {
+  it('ghost draws no square and is no blot', () => {
+    const b = one(<Button variant="ghost">Quiet</Button>);
+    expect(b.classList.contains('sf-blot')).toBe(false);
+    expect(b.style.getPropertyValue('--blot-ink')).toBe('');
+  });
+  it('a class of its own, or a background or a border through style: today\'s look exactly', () => {
+    for (const el of [
+      <Button variant="secondary" className="lk-verb">Verb</Button>,
+      <Button variant="secondary" style={{ background: 'transparent' }}>Own fill</Button>,
+      <Button variant="danger" style={{ borderColor: 'red' }}>Own line</Button>,
+    ]) {
+      const b = one(el);
+      expect(b.classList.contains('sf-blot'), b.textContent).toBe(false);
+      expect(b.style.getPropertyValue('--blot-ink'), b.textContent).toBe('');
+      cleanup();
+    }
+    // anchored: a style that touches neither keeps the blot
+    expect(one(<Button style={{ flexWrap: 'wrap' }}>Wraps</Button>).classList.contains('sf-blot')).toBe(true);
+  });
+  it('the variants not yet drawn (ai, aiSolid, success, warning, info) stay square until U8', () => {
+    for (const variant of ['ai', 'aiSolid', 'success', 'warning', 'info']) {
+      expect(one(<Button variant={variant}>V</Button>).classList.contains('sf-blot'), variant).toBe(false);
+      cleanup();
+    }
+  });
+  it('a full-width button carries the mark the phone\'s rule reads', () => {
+    expect(one(<Button fullWidth>Wide</Button>).classList.contains('sf-blot--full')).toBe(true);
+  });
+});
+
+describe('the late sheet (the chair\'s ruling on the cost, option (d))', () => {
+  const ROOT = join(__dirname, '../..');
+  const src = () => readFileSync(join(ROOT, 'src/components/primitives/Button.jsx'), 'utf8');
+  const sheet = () => readFileSync(join(ROOT, 'src/styles/blot.css'), 'utf8');
+  it('is asked for by the Button\'s own module, by a dynamic import, and nothing imports it statically', () => {
+    expect(src()).toContain("import('../../styles/blot.css')");
+    expect(src()).not.toMatch(/^import\s+['"][^'"]*blot\.css['"]/m);
+  });
+  it('pulls in the generated shapes and turns the line and the fill, never the box', () => {
+    expect(sheet()).toContain("@import './blot/blot-outlines.css';");
+    const code = sheet().replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(code).toContain('--blot-line: transparent;');
+    // nothing in the late sheet sets a size, a padding, a margin, a border width or a font: the box cannot move
+    expect(code).not.toMatch(/(^|[\s;{])(width|height|min-width|min-height|padding|margin|font-size|border-width|line-height)\s*:/);
+    // G4: only where masks are supported and colours are not forced
+    expect(code).toMatch(/@supports \(\(mask-image: none\) or \(-webkit-mask-image: none\)\)\s*\{\s*@media not \(forced-colors: active\)/);
+  });
+});

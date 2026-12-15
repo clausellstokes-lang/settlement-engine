@@ -115,6 +115,6 @@ describe('FoundingWorlds: the Visit face (site-page landing step 4, 2026-12-08)'
     installMatchMedia();
     const FoundingWorlds = await load();
     render(<FoundingWorlds onNavigate={() => {}} face="landing" />);
-    expect(faces()).toEqual(['var(--oc-btn-fill)', 'var(--oc-btn-fill)', 'var(--oc-btn-fill)']);
+    expect(faces()).toEqual(['var(--oc-btn-blotsepia)', 'var(--oc-btn-blotsepia)', 'var(--oc-btn-blotsepia)']); // THE INK BLOTS (LOOK BUTTONS 1): the plain face's ink
   });
 });

@@ -671,7 +671,7 @@ describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-
     renderLanding({ isMobile: false });
     const visits = await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
     expect(visits).toHaveLength(3);
-    for (const v of visits) expect(v.style.getPropertyValue('--sf-btn-bg')).toBe('var(--oc-btn-fill)');
+    for (const v of visits) expect(v.style.getPropertyValue('--sf-btn-bg')).toBe('var(--oc-btn-blotsepia)'); // THE INK BLOTS (LOOK BUTTONS 1): the plain face is the sepia ink
     const advance = screen.getByText(landing.realm.clockCta);
     expect(advance.tagName).toBe('SPAN');
     expect(advance.style.background).toBe('var(--oc-btn-fill)');

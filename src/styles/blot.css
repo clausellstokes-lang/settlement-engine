@@ -1,0 +1,60 @@
+/* src/styles/blot.css: A BUTTON IS AN INK BLOT (LOOK BUTTONS 1, U3; the owner's words of 2026-12-15, "ink blotches
+ * that also act as organic button throughout ... full colors that fade as they get towards the edge to match the
+ * paper"; the twenty-first chair's B1 to B6).
+ *
+ * THE LATE SHEET (the chair's ruling on the cost, option (d)). The shared Button asks for this sheet when the page's
+ * script starts (a dynamic import in primitives/Button.jsx) and the first paint never waits for it. Until it arrives,
+ * and wherever it never does, a blot-bound button is a plain box of its ink with its line (the Button's own inline
+ * style): whole, readable, today's box to the px. This sheet changes CUSTOM PROPERTIES AND ITS OWN LAYER ONLY: the
+ * line turns transparent (its width stays), the box's fill turns transparent, and the ink is painted as the button's
+ * ::before, reaching past the box and masked by a generated outline (blot/blot-outlines.css): full behind the words,
+ * fading to nothing at an uneven edge. Nothing moves at the swap, and no colour changes.
+ *
+ * G4: where masks are not supported, or in forced colours, none of this applies and the plain box stays.
+ * The focus ring is the house ring on the button's own box (a11y.css), unmasked: the patch is a layer beneath it. */
+@import './blot/blot-outlines.css';
+
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    .sf-blot {
+      position: relative;
+      isolation: isolate;
+      --blot-line: transparent;
+      --blot-ground-layer: linear-gradient(transparent, transparent);
+      --blot-rx: var(--blot-calm-rx);
+      --blot-ry: var(--blot-calm-ry);
+      --blot-shape: var(--blot-calm);
+    }
+    .sf-blot.sf-btn, .sf-blot.sf-btn:hover:not(:disabled) { background-color: transparent; }
+    .sf-blot::before {
+      content: '';
+      position: absolute;
+      inset: calc(-1px - var(--blot-ry)) calc(-1px - var(--blot-rx));
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--blot-ink);
+      -webkit-mask: var(--blot-shape) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-shape) 0 0 / 100% 100% no-repeat;
+    }
+    /* G6: hover deepens the ink a step, as the box's own rule mixes eight parts of ink in a hundred (a11y.css) */
+    .sf-blot:hover:not(:disabled)::before { background-color: color-mix(in srgb, var(--blot-ink), #1c1409 8%); }
+    /* THE LAUNCH SKIN (X-39): its glossed ground lies under the patch exactly where it lay on the box (sized to the
+       box, at the box's place), and past the box it continues in its own two end tones; the letters and their
+       shimmer stay on the button itself. Only the straight line and the square outline go. */
+    .sf-blot[data-skin='launch']::before {
+      background:
+        var(--blot-ground) 0 calc(var(--blot-ry) + 1px) / 100% calc(100% - 2 * (var(--blot-ry) + 1px)) no-repeat,
+        linear-gradient(var(--color-launch-sheen), var(--color-launch-sheen)) top / 100% 50% no-repeat,
+        linear-gradient(var(--color-launch-900), var(--color-launch-900)) bottom / 100% 50% no-repeat;
+    }
+    /* B6: tight for a blot beside a blot (a row of actions), and at a phone's width; there a button as wide as its
+       container reaches nothing past it at its sides */
+    .sf-blot:has(+ .sf-blot), .sf-blot + .sf-blot {
+      --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-tight);
+    }
+    @media (max-width: 600px) {
+      .sf-blot { --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-tight); }
+      .sf-blot--full { --blot-rx: 0px; }
+    }
+  }
+}

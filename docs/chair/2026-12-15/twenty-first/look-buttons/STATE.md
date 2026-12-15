@@ -80,8 +80,34 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
 - THE COST, MEASURED AT THE U1 TIP (`npm run build`, then the repository's own byte tests with VERIFY_DIST=1):
   render-blocking CSS 20,223 B against its budget of 19,800 (`tests/build/firstPaintNonJs.test.js`); U1's eight
   token lines are 232 B of it, so the cut stood near 19,991, already over. Closure 1,309,585 / 411,891 / 344,954.
-- U3 to U6: next, in order, after the chair's word on the cost (a STOP: the sheet cannot stand under a CSS ceiling
-  that was over at the cut). U7 and U8 wait for the chair.
+- THE CHAIR'S RULINGS (by message, 2026-12-15): 20:56 UTC, the table of B2 (7) SIGNED as proposed (U8 after U6), and
+  U3b ordered (the five golds with no aria state: each read and classed; (i) a pick or a switch gains aria-pressed, (ii)
+  a control that opens or folds a part stays an action, sepia, gaining aria-expanded only if it lacks it; the one
+  attribute, red first). 21:06 UTC, ON THE COST: OPTION (d) on conditions: the shapes and the rules load late, asked
+  for by the Button's own module; before they arrive the button is today's box in its NEW ink and words; nothing moves
+  and no colour changes at the swap; where the sheet never arrives the plain form stays; the wait measured in a real
+  browser (cold and warm, usual and slowed, landing and Create), and over a tenth of a second on the usual cold load is
+  a STOP; a browser case pins that the box does not move at the swap. The 232 B of U1 stand; U8's inks may be eager.
+  No ceiling edited; the render-blocking figure listed before and after at each unit.
+- U3 DONE: `Button.jsx` draws primary (the gold it has), secondary and gold (sepia), danger (oxblood), disabled and busy
+  (the wash, opacity 1) and launch as blots: the class `sf-blot`, the ink in `--blot-ink`, the plain box at first
+  paint by its inline line (`1px solid var(--blot-line, <ink>)`) and fill (`--sf-btn-bg`). The late sheet
+  `src/styles/blot.css` (dynamic import from the Button's module; it @imports the generated shapes) turns only
+  `--blot-line` and the fill transparent and paints the masked ::before; only under mask support and not in forced
+  colours (G4). Launch: the ground moves under the patch at the box's own place and size, continued past the box in
+  its own two end tones; the letters stay on the button. Excluded and unchanged: ghost; any use with its own class
+  or a background or border through style; ai, aiSolid, success, warning, info (U8). NEW CASE
+  `tests/components/buttonInkBlot.test.jsx`, RED FIRST in a scratch worktree at the U2 tip (11 of 13 red; the 2 that
+  pass are the stay-as-is cases), 13 green; PLANT (sepia's ink set to the old fill) reds 3, sha256 equal after
+  (095c44a8550f9d6b...). MOVED WITH THE LOOK (each the old look's pin): `buttonLaunchSkin.test.jsx` (the blot's
+  layers accepted beside today's; a look of its own still today's two layers exactly), `designPrimitives.test.jsx`
+  (disabled: opacity 1 and the wash, was 0.62), `foundingWorlds.test.jsx` and `homeLanding.test.jsx` (the plain face
+  is the sepia ink, was the old fill), `primitives/editorHalo.test.jsx` (its stored capture: the four "Filters"
+  buttons' class and inline style only, by an exact pattern; nothing else of the capture moved: FOR THE CHAIR'S
+  READING, a stored string moved by the seating message's rule).
+  Reds on the U2 tip not mine (seen while running every file that renders the Button): arrowHeader (1),
+  createFirstScreen.guards (3; its stored markup fixtures were already red), phoneChromeFloor.census (3).
+- U3b, U4, U5, U6, U8: next, in order.
 
 ## FINDINGS FOR THE CHAIR
 

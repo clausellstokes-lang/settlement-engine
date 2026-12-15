@@ -108,6 +108,31 @@ const VARIANTS = {
   },
 };
 
+// THE INK BLOTS (LOOK BUTTONS 1; the owner's words of 2026-12-15: "ink blotches that also act as organic button
+// throughout"; the twenty-first chair's B1 to B6). A variant that drew a square is drawn in its INK: at first paint a
+// plain box of the ink (today's box to the px, its words in their new colour), and once the late sheet
+// (styles/blot.css, asked for below, never blocking the paint) has arrived, a patch of that ink behind the words,
+// fading to the paper at an uneven edge. The swap moves custom properties only (`--blot-line`, the fill), so nothing
+// moves and no colour changes. The inks are the instrument palette's (design/organic/instruments.js, projected eagerly
+// to --oc-btn-* custom properties); the main action keeps the gold it has. Ghost draws no square and stays as it is.
+const SEPIA = { ink: 'var(--oc-btn-blotsepia)', words: 'var(--oc-btn-blotsepiaink)' };
+const BLOTS = {
+  primary: { ink: GOLD, words: INK },
+  secondary: SEPIA,
+  gold: SEPIA, // every gold is an action here; a chosen option is drawn by its aria state (U4)
+  danger: { ink: 'var(--oc-btn-blotred)', words: 'var(--oc-btn-blotredink)' },
+};
+// Not pressable (disabled, busy): a faint wash, the words readable on it (a price or a state stays legible).
+const WASH = { ink: 'var(--oc-btn-blotwash)', words: 'var(--oc-btn-blotwashink)' };
+// A use that brings a look of its own (a class with its own sheet, or a background or a border through `style`) keeps
+// today's look exactly: the shared part does not draw it as a blot.
+const ownLook = (className, style) => className !== ''
+  || (!!style && Object.keys(style).some((k) => /^(background|border)/.test(k)));
+// THE LATE SHEET (the chair's ruling on the cost, option (d)): the shapes and the rules that draw a blot are asked for
+// when the page's script starts, by this module itself, and never block the first paint. Where it never arrives the
+// plain box stays: the fallback, not an error.
+if (typeof document !== 'undefined') import('../../styles/blot.css').catch(() => {});
+
 /**
  * A control carrying the Available-at-launch pill as a direct child is launch-locked. The pill
  * marks itself (`AvailableAtLaunchPill.isLaunchPill`), so this reads a flag and imports nothing:
@@ -153,6 +178,8 @@ export default function Button({
   // own mark, so a locked purchase control wears the register without naming it.
   const launch = variant === 'launch' || carriesLaunchPill(children);
   const v = launch ? VARIANTS.launch : (VARIANTS[variant] || VARIANTS.secondary);
+  const kind = VARIANTS[variant] ? variant : 'secondary';
+  const blot = !ownLook(className, style) && (launch || !!BLOTS[kind]);
   const s = SIZES[size] || SIZES.md;
   // Mobile-only 44px tap floor (at-the-table reachability). Desktop density is
   // unchanged: the existing SIZES.minHeight (sm 32 / md 40 / lg 44) win there.
@@ -165,6 +192,7 @@ export default function Button({
   // lucide icons render only inside the map's Provider.
   const iconsOn = useIconsOn();
   const Icon = busy ? <Loader2 className="sf-spin" size={s.icon} /> : (iconsOn ? icon : null);
+  const ink = blot && !launch ? (inert ? WASH : BLOTS[kind]) : null;
 
   return (
     <button
@@ -177,7 +205,7 @@ export default function Button({
       // sf-btn = the interactive state floor (a11y.css): the fill rides the
       // --sf-btn-bg custom property so :hover can derive a perceivable shift
       // for EVERY variant; a caller's inline `background` override still wins.
-      className={`oc-m-press sf-btn ${className}`.trim()}
+      className={`oc-m-press sf-btn${blot ? ' sf-blot' : ''}${blot && fullWidth ? ' sf-blot--full' : ''} ${className}`.trim()}
       data-skin={launch ? 'launch' : undefined}
       style={{
         display: 'inline-flex',
@@ -199,6 +227,14 @@ export default function Button({
         boxShadow: v.shadow,
         transition: 'background 120ms ease-out, box-shadow 120ms ease-out, opacity 120ms ease-out',
         whiteSpace: 'nowrap',
+        // the blot's ink: the plain box at first paint, the patch once the late sheet has arrived
+        ...(ink ? {
+          border: `1px solid var(--blot-line, ${ink.ink})`,
+          '--sf-btn-bg': ink.ink,
+          '--blot-ink': ink.ink,
+          color: ink.words,
+          opacity: 1,
+        } : null),
         ...style,
         // THE LAUNCH SKIN, TWO BACKGROUND LAYERS ON ONE ELEMENT, AFTER THE CALLER'S STYLE
         // (a purchase button wears the register whatever look its site gave it). The first
@@ -209,14 +245,19 @@ export default function Button({
         // rounded edge stay the button's. The house shimmer moves the first layer only (the
         // ground is sized to its box). The hover rule's flat fill sits under both.
         ...(launch ? {
-          backgroundImage: `${launchSkin.shimmer.backgroundImage}, ${launchSkin.ground}`,
+          // a blot moves the ground under its patch (the late sheet empties `--blot-ground-layer`); until then, and
+          // wherever the sheet never arrives, the ground is this layer exactly
+          backgroundImage: blot
+            ? `${launchSkin.shimmer.backgroundImage}, var(--blot-ground-layer, ${launchSkin.ground})`
+            : `${launchSkin.shimmer.backgroundImage}, ${launchSkin.ground}`,
           backgroundSize: `${launchSkin.shimmer.backgroundSize}, 100% 100%`,
           backgroundRepeat: 'no-repeat, no-repeat',
           WebkitBackgroundClip: 'text, border-box',
           backgroundClip: 'text, border-box',
           color: 'transparent',
           animation: launchSkin.shimmer.animation,
-          border: `1px solid ${launchSkin.border}`,
+          border: blot ? `1px solid var(--blot-line, ${launchSkin.border})` : `1px solid ${launchSkin.border}`,
+          ...(blot ? { '--blot-ground': launchSkin.ground, '--blot-ink': launchSkin.border } : null),
           opacity: 1,
         } : null),
       }}
