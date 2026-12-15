@@ -5276,3 +5276,259 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
   - 7. THE LINE THE OWNER NAMED IS NEAR, sooner than the chair forecast: the chair told him so by name. AT THE LINE
     EVERY SEAT IS STOPPED, each pushes what passes its gates and says its tip, and the next entry is the stop's: every
     lane's tip read by name, what stands joined and where, and the order of work for a chair on another account.
+- **T-51 THE OWNER ON THE DARK BAR AND THE BOOKMARKS (THE BAR IS THE DARK TOP OF THE ONE SHEET AND NO LONGER STICKS;
+  THE BOX KEEPS ONE SPOT ON THE SCREEN); ALL 24 TABS BUILT; THE JOIN'S FIRST PUSHES; THE TEN PLACES FILLED (written
+  10:03 UTC on 2026-12-15).**
+  - 1. WHAT HAPPENED SINCE T-50, in the order it happened. T-50 POINT 1 IS CORRECTED BY (g) (viii) (rule 18), AND T-49
+    POINT 12 (d) (i) IS AMENDED BY (b).
+    - (a) THE LAST TAB IS BUILT: Rumors and News in the new look, LOOK WORLD B 3, at
+      `fd7f8bd3e5ac93c3c6cad3431e7c9ca15d166577`: no word moved (160 walks, old against new, the same letters in the
+      same order); its store read, its gate and its derivations unchanged; red first; no line of the security folder
+      changed. THE CHAIR READ IT ITSELF before naming it to the joiner (T-49 point 12 (e)): six files, none under the
+      security folder, under `supabase` or among the composers, and the tab's gate line letter for letter as before.
+      ALL 24 TABS OF A SETTLEMENT'S PAGE ARE BUILT. The owner was shown the tab on the chair's own build of the joined
+      frame, two pictures, with five faults named first: the dark bar still a hard rectangle; three tabs still in the
+      dark filled mark of before the redesign; two ruled lines to each rumor; "Under development" standing alone at
+      the foot with no word of what; the footer's top edge a straight line.
+    - (b) A CHANGE OF METHOD, T-49 point 12 (d) (i) AMENDED. MEASURED TODAY: one run of the security folder on a
+      joiner's machine takes over half an hour, so a batch of three merges cost a run each time and the four joiners'
+      first pushes came no sooner than that run. RULED, by message to the four joiners with the record following: A
+      BATCH MAY HOLD EVERY MERGE A JOINER HAS LEFT; one run of the security folder at each batch's tip before its
+      push, as before; a case newly red at a batch's tip is traced by running that one case's file at each merge of
+      the batch. NOTHING OF THE GUARANTEE MOVES: N-141 point 1 (b) and T-49 point 12 (d) (ii) as they read; no test
+      changed, skipped or given more time; no tree with a newly red security case pushed anywhere. THE JOIN'S OWN
+      JOINER was ordered to take the frame's branch and the site's pages' branch at their pushed tips into its second
+      batch with the tabs' switches, waiting for neither.
+    - (c) LOOK SITE 5: its find (f) pushed at `599c264118bab4b4a81503f750448bd035b60029` (the five steps' drawing on
+      the About page stands with no box; read by the chair, four files, none of the classes above) and named to FIFTH
+      JOIN D 1. ITS STOP ON FIND (e), RULED: the route's error box is built in the look's own form whole, every word
+      and both actions kept; its first-paint figures are listed to the one signing ((j) and (u) hold them as built);
+      it holds no merge and no ceiling is raised.
+    - (d) SITE-PAGE COMPENDIUM 12 seated at 09:00 UTC by `prompts/START-SUCCESSOR.txt` at
+      `0faba4d7d4b63013130a3d33dc7840a5102226a5`: the first seat seated by that file, eleven minutes after its
+      predecessor's close.
+    - (e) THE HEADER'S FIRST WORD (T-49 point 8): the chair thickened its trial itself (the letters' spacing laid as
+      first cut, the weight added after) and showed the owner old above new at 09:14 UTC: the word now matches its two
+      neighbours in weight; named to him: a shorter word leaves more bare wood on its plank. NOTHING OF IT IS BUILT;
+      it waits on his look.
+    - (f) THE OWNER WAS SENT his second file of decisions at 09:02 UTC: every ruling of the chair from 19:30 UTC on
+      2026-12-14 that he may wish to strike, in plain words and numbered. It is the owner's file and is in no pushed
+      folder.
+    - (g) THE OWNER ON THE DARK BAR AND THE BOOKMARKS: four messages between about 09:15 and 09:47 UTC, verbatim, and
+      where they came to rest.
+      - (i) About 09:15: "So the black box should have its own fade into the picture and the white paper below it and
+        be seamless." and "One question. I keep seeing (from the screenshots the bookmark is not staying in its
+        relative position on the page when scrolling. It should. What are your thoughts to all of this?"
+      - (ii) About 09:37: "And the black bar should also stay in its relative position as well on the page." WITHDRAWN
+        BY HIM ten minutes later, in (iv).
+      - (iii) About 09:46, with the chair's picture of the bars' first fade before him ((h) below): "The black back
+        and the paper should be considered one and the same as in the continuous transition even with the fade should
+        be continuous. Take this example, you can somewhat make out that the black bar has its own fade or box that
+        was separate from the paper, rather consider it all the same paper (fade included) where the black bar is
+        simply turned black continuous and seamless."
+      - (iv) About 09:47: "Wait I was wrong about this one: And the black bar should also stay in its relative
+        position as well on the page. Instead, the black bar should no longer be floating and sticking on the page.
+        That was the disconnect."
+      - (v) TWO ORDERS OF THE CHAIR, EACH GIVEN BY MESSAGE AND EACH WITHDRAWN BY MESSAGE WITHIN THE HALF HOUR, NEITHER
+        TO BE BUILT: on (i), the bar's own fade on every side (a smoke edge on its three free sides and a full fade at
+        its foot); on (ii), the bar held at its rest place with a band of cover above it. His words (iii) and (iv)
+        replace both.
+      - (vi) RULED, AS IT STANDS, in six points, HIS TO STRIKE. ONE: THE BAR NO LONGER STICKS OR FLOATS. It is the
+        head of the sheet and scrolls away with the page: on a made draft, a saved page and a shared page, at every
+        width. There is no pinned state. The header stays as it is. TWO: ONE SHEET, ONE OUTLINE. THE BAR HAS NO
+        OUTLINE, NO MASK AND NO FADE OF ITS OWN. The sheet's own outline (the paper's cloud) runs up both sides and
+        over the top of the bar: the bar lies inside the sheet's one mask. Where the paper would dissolve into the
+        picture, the dark dissolves by that same edge, at the same depth and with the same wander. Along the sides the
+        eye must not find where the bar's shape ends and the paper's begins: one silhouette, no notch, no step. The
+        bar's own generated mask of (h) LEAVES; the other outlines keep their bytes, and where the dossier's own
+        outline must grow to take the bar in, the old and new figures are said. THREE: THE TOP BAND OF THAT ONE SHEET
+        IS DARK. FROM DARK TO PAPER THERE IS NO LINE: one continuous blend at the bar's foot (no hairline, no shadow,
+        no step), long enough that no line can be found and short enough that it is not a wide muddy brown, and never
+        under the name, the controls or the search line, each of which keeps its measured contrast. FOUR: THE BOX
+        keeps its own outline (T-49 point 9 (e)) and joins the paper below the bar as today; at the corner where bar,
+        paper and box meet, no notch and no step. FIVE: TESTS, red first; a case that asserts the pinned bar or the
+        bar's own mask is replaced by one that asserts the new form, each named old beside new and signed by the seat
+        (N-96), none skipped: the bar moves with the page; along each side of the sheet the outline is one curve
+        across the bar's foot line; no straight edge on any side of the dark; at the foot the colour runs one way with
+        no step. SIX: no word, no control and no height of the bar moves; the veil stays; no ceiling is raised.
+      - (vii) WHAT HE GIVES UP, named to him: once the page is scrolled, the town's name and Back are off the screen;
+        the header and the box stay. THE PHONE: measured by the chair at 390 by 844, the bar there already left the
+        screen after about 200 px of scroll; told to him, with the word that the phone's form otherwise stands and is
+        shown to him before anything moves on it. THE CHAIR'S EYE ON THE JOINED PAGE BEFORE HE IS SHOWN IT: the blend
+        from dark to paper (too long turns muddy, too short reads as a line); the name and the search line clear of
+        it; the corner where bar, paper and box meet.
+      - (viii) THE BOOKMARKS: THE CHAIR WAS WRONG AND TOLD HIM SO BY NAME (rule 18). T-50 point 1 says the box holds
+        its place under the header; that is true only after the first 233 px. MEASURED BY THE CHAIR on its joined
+        preview, a made draft at 1,440 by 900, the box's top edge on the screen by depth of scroll: 0: 336; 60: 276;
+        120: 216; 180: 156; 240, 300, 520 and 1,400: 103. The box is laid at the top of a wrapper that sticks at
+        102.8, so it rides up with the page until the wrapper sticks; the ribbon, in the same wrapper, does the same.
+        RULED: THE BOX AND ITS RIBBON KEEP ONE SPOT ON THE SCREEN FROM THE FIRST PIXEL OF SCROLL TO THE LAST. The spot
+        is where the box opens today, level with the first line of the tab's content. THE TEST: the top edge equal
+        within 1 px at depths 0, 60, 120, 240, 520 and 1,400, for the open box and for the ribbon, at 1,440 by 900 and
+        at 1,920 by 1,080, on a made draft and on a saved page. ON A SHORT WINDOW it sits just high enough to fit
+        whole BETWEEN THE HEADER'S FOOT AND THE FOOTER STRIP'S TOP; where even that does not fit, its own list scrolls
+        inside it and the page gains no second scroll bar. (SEEN BY THE CHAIR on the Power tab at 1,440 by 900: the
+        box's last action lies under the footer's strip today; the rule cures it.) UNCHANGED, each proved again:
+        outside the sheet and attached to it, never over the sheet's text; the sheet's width the same with the box
+        open and hidden; the left or right setting; the fade at the page's foot; no line between box and sheet. THE
+        CHAIR'S READING of his "relative position": the same spot on the screen; HIS TO STRIKE.
+      - (ix) GIVEN BY MESSAGE, the record following: the bar to DOSSIER GROUND 5, which reached its line with the new
+        form NOT BEGUN and wrote the six points into its RESUME PLAN word for word; DOSSIER GROUND 6 was seated at
+        09:57 UTC with the six points in its seating message, to build them as two units, each pushed alone: the bar
+        no longer sticks; then one sheet, one outline. The box's one spot to DRAFT ACTIONS 4, as a unit built before
+        its strip.
+    - (h) THE DARK BARS' FIRST FADE, DOSSIER GROUND 5 at `269aae9f2323b81122bf3ec14f5187af9d706a7b`, pushed minutes
+      before the words of (g) reached it. BUILT: both bars lay their ground aside on a settlement's page and draw it
+      behind themselves through a generated mask (a new row of the outline generator; the other outlines byte-equal);
+      the ends gone 28 px out; a 34 px band at the head; at the foot the 14 px melt; the toolbar's cast shadow gone;
+      no word, control, height or place moved; six browser cases red on the base and green on the cure, a plant red.
+      Its three notes for the chair's look, each ACCEPTED: where the box stands the card clips its height alone, so
+      there, while the card holds the bar, the card's vertical overflow is let be; a gentler, finer noise for a band
+      this short; on a made draft the ends dissolve into the picture, since the bar stands above the card. THE CHAIR
+      BUILT IT INTO ITS JOINED PREVIEW AND LOOKED: right: the top and the ends wander and no straight line shows;
+      WRONG: it reads as a torn dark strip, not a fade, its dissolve far shorter than the paper's; the foot shows an
+      edge, and pinned, a heading passing under it is cut by a hard wavy line; and inside the box's cloud a lighter
+      rectangle with straight edges is plain to see. THE OWNER WAS SHOWN both pictures at 09:27 UTC, the faults named
+      first, AND SAID THE BAR READ AS A BOX APART FROM THE PAPER ((g) (iii)): THIS FORM IS REPLACED by (g) (vi), and
+      what it added leaves. The rectangle was named for the lane's next unit (the box's outline: no straight edge of
+      any layer of the box may show), and (q) holds its cure.
+    - (i) DRAFT ACTIONS 4, its unit 2 at `b1ac4bc75ecd49ea2b106a2cfa7dd9a473813e25`: on Create's bar the town's name
+      in the look's reading size and its line in the look's label size, by tokens; the saved mark on one line without
+      its glyph (FOR THE OWNER'S VETO: old "Saved to Library" with a tick before it, new the three words alone); while
+      the pricing moment's card shows, the card of next steps at the corner is not drawn and returns at its own step.
+      Each red on the base and green on the cure. ITS FIRST PAINT (raw equal; the compressed rise proved to be the
+      lazy parts' hashed names in the entry alone): LISTED TO THE ONE SIGNING; no ceiling raised. ITS STOP, RULED BY
+      MESSAGE: edit mode's verbs had no home once the saved page's head strip leaves (T-49 point 9 (g)). THE BOX IS
+      THEIR HOME, by the owner's own words on the box ("its a section list with actions for the DM use view"). IN EDIT
+      MODE THE BOX'S ACTIONS CARRY EVERY VERB THE STRIP CARRIES, AND THEN THE STRIP LEAVES IN EDIT MODE TOO. Their
+      order: Stop Editing first and heaviest; the narrative's verb the box holds today; Revert to Raw, only on a
+      narrated page, through its own confirm; the lifecycle's verbs the status chip carried inline (Mark Canon,
+      Reset), each through its own handler and confirm; Session Mode; Export Dossier; the Gallery's verb by its state.
+      Export Image stays withheld. NOTHING NEW AND NOTHING LOST: every verb keeps its handler, its gate, its confirm
+      and its words; the status chip goes into the bar, chip alone, in both modes. Red first: every verb reachable
+      from the box by role and name in edit mode, and the strip absent in both modes, at 1,440 and at 390. THE ORDER
+      OF ITS UNITS: the box's one spot ((g) (viii)) FIRST, then the strip.
+    - (j) LOOK SITE 5, find (e) at `ae4d0d7710decd90f93e541238db64d7905bd129`: the route's error box in the clerk's
+      note's form (one rubric rule at the left, no wash, no corner; every word and both actions kept). READ BY THE
+      CHAIR: three files (one style line of the shell, one new case outside the security folder, its STATE); none of
+      the classes of T-49 point 12 (e). Named to FIFTH JOIN D 1 for its one batch. Its first-paint figures against its
+      base (raw 8 under, gzip 1 under, Brotli 147 over): LISTED TO THE ONE SIGNING.
+    - (k) SITE-PAGE COMPENDIUM 12: Powers at `ba6262d927c5aa5b4a596f96ae1056db90a0f0dc`, Magic and Religion at
+      `a4bbcdef1b96ef783423092ea4154585c90a720f`, each on the Institutions page's pattern, no word moved, its rows
+      under a search equal to the base. TWO SPOKEN LABELS ADDED, FOR THE OWNER'S VETO: "Powers by class" and "Magic &
+      Religion by class". Two choices of form, NOT STRUCK: the Magic head with its five entries stands before the two
+      magic ladders; a culture that is a name with no text is a plain row, its chip's fill gone. Its signed falls,
+      both banked: raw colours 1093 to 1088 to 1083; the phone census's row for the page 192 to 186 to 184.
+    - (l) THE FRAME'S TWO LANES COLLIDE in two files under `src` (the made draft's dark bar; the box's own file), the
+      bar's fade against the draft bar's name. The chair met it in its own preview and settled it for the preview
+      alone: the draft actions' side whole, with the one constant of the bar's ground kept from the ground's lane,
+      which the bar's style reads; in the box's file a comment's place, the draft actions' side. Told to FIFTH JOIN C
+      1 as a thing to check, not to take on trust (T-49 point 12 (d) (iii)).
+    - (m) LOOK WORLD B 3 CLOSED, BUILT, at `03fda89aea5d28696f57dbb944228e343b29b16e` (two docs files above the tab's
+      commit). THE LANE IS WHOLE: Faith, War, Rumors and News. Its close read: lint and design whole 72 red of 3,904
+      in 36 files, its base's figures, none naming its files; raw colours 1121 equal; the first paint raw equal, the
+      compressed rise proved to be hashed lazy names alone: TO THE ONE SIGNING, with the rumors' falls of the device
+      ceilings not banked. Signed by the seat (N-96): the no-wrap registry's row and floor 4 to 3; four selectors of
+      the tab's faces re-aimed by form; four choices of form (derivations stay in the file; columns as group labels
+      with counts; a major rumor takes the rubric rule; the rules in the lane's own sheet). NOT BUILT: proof pictures;
+      a browser case for the rule of thirty-six on this tab. Named to FIFTH JOIN B 2 for its one batch. ALL
+      TWENTY-FOUR TABS OF A SETTLEMENT'S PAGE ARE BUILT IN THE NEW LOOK.
+    - (n) LOOK PANELS B 3 SEATED at 09:34 UTC in the place that close freed, on `prompts/START-LOOK-PANELS-B-3.txt`,
+      at `f0fb61625584743bf7acea69c1ffe1aa624a5b30`: the edit shell first, a file a commit; the session's screen not
+      begun before the line. Told at its seating: the plain pass is withdrawn and no word of its surfaces moves; its
+      predecessor's first-paint rise is listed to the one signing.
+    - (o) SITE-PAGE GALLERY 8: THE STOP HELD THROUGH THREE ROUNDS of the form T-50 point 3 (c) ruled (the folder whole
+      on the merged tree and on the join, each round): the one case red on the merged tree in two rounds of three and
+      in none at the join; alone, three of three green on each tree. RULED: ONE RULE FOR EVERY MERGED TREE: T-49 point
+      12 (d) (ii) is the Gallery's too: the folder whole once more with the runner held to one worker, on the merged
+      tree; the join's own two alone, and the merge is pushed and the case named by label; the case red, and nothing
+      is pushed (N-141 point 1 (b)): its STATE alone, and a close. No probe of the case's cause: its file is not the
+      lane's.
+    - (p) SITE-PAGE COMPENDIUM 12: Stress at `549dd1f8f6c5e842d84662a6e6f6fddd861072d1`, on the same pattern, no word
+      moved. ONE SPOKEN LABEL MORE FOR THE OWNER'S VETO: "Stress by class". One choice of form, NOT STRUCK: the boxed
+      lead's small label is the stress types' head now, and the six ladders stand under the page's own second head as
+      heads of the next rank. The phone census's row 184 to 182, banked.
+    - (q) DOSSIER GROUND 5 TO ITS CLOSE. Unit 3 at `c7a22a912c39c831bbf8e98d1475d06876e31542`: the box's far side and
+      foot, which read straight, cured in the outline's own easing (its table had run from a sixteenth to fifteen
+      sixteenths at the box's slope, which left a lighter rectangle with straight edges inside the cloud). The
+      footer's strip at `3b41b57703805478ed00d109f232db2ea7c439d9` (T-49 point 9; the owner's "no straight lines or
+      borders showing at all"): a new row of the outline generator, written into all nine washed pages' files; the
+      strip's ground is drawn upward through that mask and 1 px down over its head line, so the line is covered and
+      not struck; six browser cases red on the base and green on the cure, a plant red and out, the sha equal; one
+      case of the pinned footer's own file is red at the tip without this unit too, named and not cured; no line of
+      the security folder and no word changed. CLOSED AT ITS LINE, its last tip
+      `77794be2be1b3665d10a6c511ca1c49f04fe00f6` (its STATE alone above `955cb83e064270c2bbebf769178205150ad4f20a`),
+      the bar's new form not begun ((g) (ix)). The chair's earlier messages reached it only after its close (its turn
+      did not end between pushes); what they said of the bar is withdrawn by (g) (v), and the one point of them that
+      stands, the rectangle inside the box's cloud, is the thing unit 3 cured. Its STATE asks its successor to confirm
+      on the joined page that no straight edge of the box shows. NOT YET SEEN BY THE CHAIR ON A PICTURE: unit 3 and
+      the strip.
+    - (r) FIFTH JOIN 13. BATCH ONE PUSHED at `906c343683db4adc5563e548ea800043c65425d1`: merge 60, the tabs' group
+      branch at `fcbb5e93a9c9c8396aa07af91bd83974c536b64b`; the security folder 2,894 of 2,897, the join's own two
+      alone; two titles of lint and design newly red, the lanes' own, listed to the one signing. THE FIRST PUSH OF A
+      MERGE SINCE THE JOIN RESTARTED: nine of the twenty-four tabs stood in the join from it (Overview, History,
+      Services, Institutions, Plot Hooks, Outlook, Magic, Daily Life, Traditions). ITS STOP AT MERGE 65, one tab's
+      switch: a meeting in one case's file under the security folder (T-49 point 12 (d) (iii): the chair's to rule;
+      its particulars came by message alone and are in no file). RULED BY MESSAGE: SETTLED BOTH SIDES KEPT, each
+      lane's own re-aimed lines and nothing else of the file moved, which weakens nothing: each line asserts the same
+      thing of the same card, aimed at its tab's new form, and on the merged tree both tabs have the new form. THE
+      CONDITIONS: the file differs from each side by the other side's lines alone, said by count; the newly met lines
+      must FIND their element (a plant red, cited from the lane's STATE or made by the joiner, the file's sha equal
+      after); that file alone three times green at the merge commit, then in the batch's one run of the folder; red
+      anywhere, and N-141 point 1 (b): the merge abandoned, nothing of that lane pushed. In STATE by label only. Its
+      batch three may be pushed without that merge if it waits.
+    - (s) FIFTH JOIN C 1, THE FRAME. BATCH ONE PUSHED at `318f9a060b2a38b9774a8d19f7bd44a5c72bb397`: the dossier's
+      ground at `1f09049d98e5` and the draft actions at `95470754361c`; no meeting to settle by hand; the security
+      folder 2,894 of 2,897, the join's own two alone; types 167 of 167, strict 1,113 of 1,113, lint 0; lint and
+      design 73 cases red, the base's titles, none new and none cured; five titles red at both read moved figures, the
+      lanes' own, named and not cured, listed to the one signing with the first paint (raw 474, gzip 130 and Brotli
+      122 over its base; no ceiling touched). NAMED FOR ITS NEXT BATCH: the draft actions at
+      `b1ac4bc75ecd49ea2b106a2cfa7dd9a473813e25` and the dossier's ground at
+      `955cb83e064270c2bbebf769178205150ad4f20a`, with the word that the bar's form is since replaced and that each
+      newer push is named as it lands.
+    - (t) SITE-PAGE COMPENDIUM 12 CLOSED at its line at `c93a5b022400a7a93a0f62b91975803ec19cd2b7`: Calamity built on
+      the same pattern (a fourth spoken label for the owner's veto: "Calamity by class"). BUILT in its term: Powers,
+      Magic and Religion, Stress, Calamity. NOT BUILT: Neighbours; Operations and Living World; the A to Z; its units
+      5 to 7; the strict pass's unit E. Signed by the seat (N-96 (a)), each a fall or a re-aim: raw colours 1093 to
+      1083; the phone census's row for the page 192 to 180; one row of the prose numerics' baseline re-aimed.
+      SITE-PAGE COMPENDIUM 13 SEATED at 09:55 UTC by `prompts/START-SUCCESSOR.txt`, eleven minutes after that close,
+      to build the sections left in the same form; the lane's close named to FIFTH JOIN D 1.
+    - (u) LOOK SITE 5 CLOSED, BUILT, at `b0ea45552db56ca2529a3707268d9089de01b887`. READ BY THE CHAIR: two files under
+      docs alone above (j)'s commit; named to FIFTH JOIN D 1 in its place. Its close: lint and design whole, 65 cases
+      red in 31 files on its base and on its tip, case for case, none its own. TO THE ONE SIGNING, no ceiling raised
+      and no pin taken: find (f), raw equal, gzip 411,509 to 411,491, Brotli 344,528 to 344,635; find (e), raw
+      1,308,009 to 1,308,001, gzip 411,509 to 411,508, Brotli 344,528 to 344,675. NAMED, NOT BUILT, for a successor:
+      the tick's plate and the Guide's plate.
+    - (v) LOOK PANELS B 3: ITS PART 4 WHOLE at `d1b03b24ccd63f9f697873fc7bae953725ed4129` (the decrees' page at
+      `917ef5e5b27d9a05b974a7ac97b93f86c450a15e`, the card's dialog at `9ffd04b3945cb4d10a5472097e0fb24217522340`, the
+      edit shell): each a page of the look's kit, every control still the house's button so the keyboard's walk reads
+      it; no word moved; no line of the security folder changed; raw colours 1083 unmoved. READ BY THE CHAIR ITSELF,
+      removed lines masked (T-49 point 12 (e)): eight files, none of the classes; ONE PIN RE-AIMED AND SIGNED BY THE
+      CHAIR on that read: the decrees' page's declared static imports, four to eight, the kit's files alone and none
+      of the store's or the application's. Named to FIFTH JOIN B 2 for its one batch. Its part 5 (the session's
+      screen) is not begun.
+    - (w) THREE SEATINGS BY `prompts/START-SUCCESSOR.txt`, the ten places all filled: LOOK PANELS 4 at 09:55 UTC on
+      `lane/look-panels-2026-12-14` at `df5c4f810fe541c1b2b034c682eac35625644bf3` (LOOK PANELS 3's list of T-50 point
+      3 (b)); SITE-PAGE COMPENDIUM 13 at 09:55 UTC ((t)); DOSSIER GROUND 6 at 09:57 UTC on
+      `lane/dossier-ground-2026-12-14` at `955cb83e064270c2bbebf769178205150ad4f20a` ((g) (ix)); its predecessor's
+      last push landed after that seating, and the chair told it at once to take
+      `77794be2be1b3665d10a6c511ca1c49f04fe00f6` as its tip.
+    - (x) THE CHAIR'S PREVIEW OF EVERY TAB, built at 09:44 UTC in its own scratch clone (never pushed) from the join's
+      tip of before the restart with every tab's lane, the frame's two lanes and two of the site's lanes: 23 tabs of a
+      made draft photographed at 1,440 by 900, no page error, no rounded corner on any. IT IS THE NEW PAGE ON ALL 23.
+      SHOWN TO THE OWNER at 09:58 UTC on four sheets, seven things named first: the dark bar still the form he had
+      just replaced; on the Power tab the box's last action under the footer's strip ((g) (viii)); four sub-tabs drawn
+      as filled blocks (Rumors and News, War and Faith in purple, Crisis in dark red); the criminal services' black
+      band on Services; War printing "Under development" alone; the one heading of AI Notes in a slate blue unlike
+      every other heading; Rumors and News wearing the purple mark while it prints rumors for that town. FOUND ON THE
+      RECORD BEFORE HE WAS TOLD, so not faults and not touched: the purple mark on the three tabs is the owner's own
+      word of 2026-11-01 (the tabs that wait for launch wear a hue "just for distinction"), and the black band is an
+      earlier chair's ruling (E-29 point 2 as E-53 point 3 corrects it), a form never shown to him before today. LEFT
+      FOR A SEAT OF THE LOOK: the one heading's colour on AI Notes; and a check of whether the mark's rule or the
+      tab's body is right where Rumors and News wears the mark and prints rumors. NOT SETTLED BY THE CHAIR: the plans'
+      lane and the Compendium's lane each meet that preview in 38 files under `src` (the joiners' work); those pages
+      are shown from the site's pages' group branch.
+  - 2. NOTHING OF THE ORDER OF WORK MOVES (T-49 point 12 (b)): FIRST the new look built and merged whole; THEN the
+    strict pass; THEN everything else. A seat whose work (g) touches reads (g) (vi) and (g) (viii) here as the binding
+    words; where a message of the chair's differs from them, this entry governs. THE STOP AT THE LINE, when it comes,
+    is the next entry.
