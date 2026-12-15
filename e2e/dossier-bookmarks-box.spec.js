@@ -9,7 +9,7 @@
  * (4) NO SEAM: a row of pixels across the meeting, from the box's words to the column's, is paper all the way;
  * (5) AT THE PAGE'S END the box can be neither seen nor pressed, and it returns on the way up;
  * (6) FOLDED (BOX FOLDS 1, in place of the ribbon, which is gone): each part its one line under the kit's down mark, the box still
- *     outside the sheet, painted, and as short as its lines; open, the up mark.
+ *     outside the sheet, painted, and as short as its lines; open, the down mark (the chair's correction of 18:41 UTC).
  * RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit): "Hide", the ribbon and the key `sf:dossier:rail` are gone.
  * The real app through the repository's own browser seam, as e2e/dossier-bookmarks.spec.js reaches the maker's page.
  */
@@ -58,9 +58,9 @@ async function foldAll(page) {
   await page.evaluate(() => document.activeElement?.blur());
   await page.waitForTimeout(400);
 }
-/** THE MARKS (BOX FOLDS 1, F2): the kit's section fold's own, up while a part stands open, down while it is folded. */
+/** THE MARKS (BOX FOLDS 1, F2): the kit's section fold's own, down while a part stands open, up while it is folded. */
 const marksOf = (page) => page.evaluate(() => [...document.querySelectorAll('aside.lk-dr details[data-part]')].map((d) => [d.open, getComputedStyle(d.querySelector(':scope > summary'), '::after').content]));
-/** FOLDED (BOX FOLDS 1, F3, in place of the ribbon): every part folded to its one line, under the down mark; no entry and no action
+/** FOLDED (BOX FOLDS 1, F3, in place of the ribbon): every part folded to its one line, under the up mark; no entry and no action
  * drawn; the box as short as its lines (its two rooms, its one hairline and its own foot, within 2rem); still outside the sheet, its
  * near side on the sheet's side edge, and still painted. */
 async function foldFaults(page, w, side = 'left') {
@@ -74,7 +74,7 @@ async function foldFaults(page, w, side = 'left') {
       card: card.left, cardRight: card.right, painted: cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.borderImageSource !== 'none' };
   });
   const out = [];
-  for (const [open, mark] of await marksOf(page)) if (open || mark !== '"▾"') out.push(`${w}: folded, a part ${open ? 'open' : 'folded'} under ${mark}`);
+  for (const [open, mark] of await marksOf(page)) if (open || mark !== '"▴"') out.push(`${w}: folded, a part ${open ? 'open' : 'folded'} under ${mark}`);
   if (r.shown) out.push(`${w}: folded, ${r.shown} entries or actions still drawn`);
   if (r.height > r.lines + 32) out.push(`${w}: folded, the box ${Math.round(r.height)} tall for lines of ${Math.round(r.lines)}`);
   if (!r.painted) out.push(`${w}: folded, the box paints no paper`);
@@ -154,8 +154,8 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       await page.mouse.move(0, 0); // at rest: no pointer over a verb, whose hint shows only under it (DRAFT ACTIONS 6, S1)
       await scrollTo(page, 0);
       const rest = await page.evaluate(measure);
-      // (6) open, the up mark on each part (BOX FOLDS 1, F2)
-      for (const [open, mark] of await marksOf(page)) if (!open || mark !== '"▴"') faults.push(`${w}: at rest, a part ${open ? 'open' : 'folded'} under ${mark}`);
+      // (6) open, the down mark on each part (BOX FOLDS 1, F2)
+      for (const [open, mark] of await marksOf(page)) if (!open || mark !== '"▾"') faults.push(`${w}: at rest, a part ${open ? 'open' : 'folded'} under ${mark}`);
       // (1) the sheet whole: the bar, the frame and the column on the card's one width
       if (Math.abs(rest.column.left - rest.frame.left) > 1 || Math.abs(rest.column.right - rest.frame.right) > 1) faults.push(`${w}: the column ${Math.round(rest.column.left)}..${Math.round(rest.column.right)} is not the frame's ${Math.round(rest.frame.left)}..${Math.round(rest.frame.right)}`);
       if (Math.abs(rest.bar.width - rest.frame.width) > 2) faults.push(`${w}: the bar ${Math.round(rest.bar.width)} wide, the frame ${Math.round(rest.frame.width)}`);
@@ -203,7 +203,7 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       await page.evaluate(() => document.activeElement?.blur());
       await scrollTo(page, depths[1]);
       if (!(await page.evaluate(measure)).seen) faults.push(`${w}: on the way up the box does not return`);
-      // (6) folded: each part its one line under the down mark, the box outside the sheet; the sheet does not move
+      // (6) folded: each part its one line under the up mark, the box outside the sheet; the sheet does not move
       await scrollTo(page, 0);
       await foldAll(page);
       const shut = await page.evaluate(measure);

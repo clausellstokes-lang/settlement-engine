@@ -47,7 +47,7 @@ import './dossierRail.css';
  * and action collapsable with and upside down triangle on the right side of the bookmark"; in place of unit R2's shut form and its
  * "Hide", which are removed). Each part's head line is a native disclosure holding that line alone, its name its words, one press
  * target with no other control inside it; its mark is THE KIT'S SECTION FOLD'S OWN (styles/organicDevices.css,
- * `.lk-secfold__summary::after` and its open form: up while the part stands open, down while it is folded), drawn by the kit's two
+ * `.lk-secfold__summary::after` and its open form: down while the part stands open, up while it is folded), drawn by the kit's two
  * classes, so that one rule turns both of the box's marks and the dossier's section heads alike. Folded, a part is its one line.
  * Where one part stands (a visitor's page has no actions; a tab with no list), that part folds the same way. THE DEVICE'S MEMORY:
  * one key, `sf:dossier:folds`, the word naming the folded parts (`sections`, `actions` or `both`) or absent; absent, any other value
@@ -119,7 +119,7 @@ function placeUnderBar(frame, rail) {
 /**
  * A PART'S HEAD LINE (BOX FOLDS 1, F2): a native disclosure holding its line alone, the kit's section fold by its two classes (its
  * mark, its target); the part's body is the disclosure's next sibling, which the sheet folds. ITS NAME IS ITS WORDS: a browser
- * counts the kit's drawn mark into a line's name (measured in Chromium: "Actions ▴"), so the line names itself by its words alone;
+ * counts the kit's drawn mark into a line's name (measured in Chromium: "Actions ▴" under the mark of that hour), so the line names itself by its words alone;
  * its state is the disclosure's own.
  */
 function Head({ part, words, open, onPress }) {

@@ -398,10 +398,10 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     expect(folded(container), 'both open again').toEqual([]);
   }, 120000);
 
-  test('F2: THE MARK IS THE KIT\'S, SHARED AND NOT COPIED: the down triangle folded, the up triangle open, one rule turning both; the box\'s sheet draws no glyph of its own and only places the mark at its right inner edge', () => {
+  test('F2: THE MARK IS THE KIT\'S, SHARED AND NOT COPIED: the up triangle folded, the down triangle open (the chair\'s correction of 18:41 UTC), one rule turning both; the box\'s sheet draws no glyph of its own and only places the mark at its right inner edge', () => {
     const kit = read('src/styles/organicDevices.css').replace(/\/\*[\s\S]*?\*\//g, '');
-    expect(kit).toMatch(/\.lk-secfold__summary::after \{ content: '▾'; font-family: var\(--_sans\); font-size: var\(--lk-t5\); color: var\(--_ink-secondary\); \}/);
-    expect(kit).toMatch(/\.lk-secfold\[open\] > \.lk-secfold__summary::after \{ content: '▴'; \}/);
+    expect(kit).toMatch(/\.lk-secfold__summary::after \{ content: '▴'; font-family: var\(--_sans\); font-size: var\(--lk-t5\); color: var\(--_ink-secondary\); \}/);
+    expect(kit).toMatch(/\.lk-secfold\[open\] > \.lk-secfold__summary::after \{ content: '▾'; \}/);
     // anchored: the two lines above prove the kit's rule stands
     expect(rules).not.toMatch(/[\s;{]content:/);
     expect(rules).not.toMatch(/[▸▹►▶◂◃◄◀▾▴▼▲]/);
