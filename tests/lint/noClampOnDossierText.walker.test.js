@@ -159,12 +159,6 @@ const NOWRAP_REGISTRY = Object.freeze([
       + ' clips because the row has no fixed width and no overflow box.',
   },
   {
-    path: 'src/components/dossier/DossierTabStrip.jsx', nowrap: 1,
-    holds: 'a tab label',
-    proof: 'The tab vocabulary is a fixed, authored list and the strip SCROLLS horizontally'
-      + ' (`flexShrink: 0` on each tab), so a long label widens the strip instead of losing letters.',
-  },
-  {
     path: 'src/components/dossier/DossierNarrativeButtons.jsx', nowrap: 1,
     holds: 'a button label',
     proof: 'Fixed authored button copy in a wrapping button row; no generated string reaches it.',

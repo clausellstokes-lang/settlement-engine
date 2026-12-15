@@ -15,11 +15,16 @@
  *
  * Lazy: OutputContainer imports this file through React.lazy, so it and every renderer it
  * pulls stay off first paint until a reader types a query.
+ *
+ * THE NEW LOOK (LOOK CHROME 1, 2026-12-14): the results are a page of the kit; each group a block of the kit headed by a
+ * section head the list reads, its words the tab's name, a verb of the kit that opens the tab, as before; "N more on {tab}" a
+ * verb of the kit. The found objects stay their tabs' own components (X-19b): each is drawn as its tab draws it.
  */
 import { useMemo, useState } from 'react';
-import { FS, INK, BODY, SP, sans } from '../theme.js';
-import Button from '../primitives/Button.jsx';
-import { literaryTitle } from '../new/labelLadder.js';
+import '../../styles/organicDevices.css';
+import '../../styles/organicChrome.css';
+import { Surface } from '../organic/Manuscript.jsx';
+import { SectionHead, Verb } from '../organic/Devices.jsx';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { enumerateDossierObjects, rankDossierObjects, isSearchActive, SEARCH_RESULTS_ID, MATCH } from '../../domain/dossier/dossierSearch.js';
@@ -41,8 +46,6 @@ import { TraditionRow } from '../new/tabs/TraditionsTab.jsx';
 import { PlotHookCard } from '../new/tabs/PlotHooksTab.jsx';
 import { ResourceChainCard } from '../new/tabs/ResourcesTab.jsx';
 import { exploitationCardShown } from '../../domain/display/validationOnPage.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { proseFontSize } from '../../design/proseScale.js';
 
 /** Objects shown per group before the "more on this tab" link (the tab holds the rest). */
 const GROUP_CAP = 12;
@@ -155,9 +158,8 @@ const RENDERERS = Object.freeze({
  * @param {{ lines: string[] }} props
  */
 function ShippedProse({ lines }) {
-  const mobile = useIsMobile();
   if (!lines.length) return null;
-  return <p style={{ margin: 0, color: BODY, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.55 }}>{lines.join(' ')}</p>;
+  return <p className="lk-chrome-prose">{lines.join(' ')}</p>;
 }
 
 /**
@@ -213,35 +215,26 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
   if (!isSearchActive(query)) return children;
 
   return (
-    <div id={SEARCH_RESULTS_ID} role="region" aria-label={`Search results for ${q}`}
-      style={{ padding: `${SP.md}px ${SP.lg}px`, display: 'flex', flexDirection: 'column', gap: SP.lg, fontFamily: sans }}>
+    <Surface id={SEARCH_RESULTS_ID} role="region" aria-label={`Search results for ${q}`} className="lk-page lk-chrome-results"
+      data-look-page="">
       {result.total === 0 && (
-        <p style={{ margin: 0, color: BODY, fontSize: FS.sm }}>{`Nothing in this dossier matches "${q}".`}</p>
+        <p className="lk-chrome-none">{`Nothing in this dossier matches "${q}".`}</p>
       )}
       {result.groups.map((group) => {
         const label = labelOf(group.tab);
         const more = group.objects.length - GROUP_CAP;
         return (
-          <section key={group.tab} data-testid={`search-group-${group.tab}`} aria-label={label}>
-            <h3 style={{ margin: `0 0 ${SP.xs}px` }}>
-              <Button variant="ghost" size="sm" onClick={() => onOpenTab(group.tab)}
-                style={{ ...literaryTitle(FS.sm), color: INK, padding: 0, minHeight: 0 }}>
-                {label}
-              </Button>
-            </h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
+          <section key={group.tab} className="lk-block" data-testid={`search-group-${group.tab}`} aria-label={label}>
+            <SectionHead id={`search-${group.tab}`}><Verb onAction={() => onOpenTab(group.tab)}>{label}</Verb></SectionHead>
+            <div className="lk-chrome-found">
               {group.objects.slice(0, GROUP_CAP).map((object) => (
                 <FoundObject key={object.key} object={object} ctx={ctx} />
               ))}
             </div>
-            {more > 0 && (
-              <Button variant="ghost" size="sm" onClick={() => onOpenTab(group.tab)} style={{ marginTop: SP.xs, padding: 0, minHeight: 0 }}>
-                {`${more} more on ${label}`}
-              </Button>
-            )}
+            {more > 0 && <p className="lk-chrome-more"><Verb onAction={() => onOpenTab(group.tab)}>{`${more} more on ${label}`}</Verb></p>}
           </section>
         );
       })}
-    </div>
+    </Surface>
   );
 }

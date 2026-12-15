@@ -1,0 +1,28 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicChrome.css: THE SETTLEMENT PAGE'S FURNITURE IN THE NEW LOOK (LOOK CHROME 1,
+   2026-12-14), beside the devices' sheet (organicDevices.css): the index of tabs
+   (dossier/DossierTabStrip.jsx). New selectors only, every one under the prefix
+   .lk-chrome-; the five sizes of writing only (--lk-t1..t5). Not eager: the furniture
+   imports it.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* The index of tabs: a page of the kit that spans the dossier's width and keeps the page's side margins; the kit's tabs
+   bring their own room above, and the tab's page below brings its own. */
+.lk-page.lk-chrome-index { max-width: none; margin: 0; padding-top: 0; padding-bottom: 0; }
+
+/* The search (dossier/DossierSearchBar.jsx): the kit's ruled slip on a page of the kit that spans the dossier's width,
+   the clear control beside it, its mark drawn here and never printed (the rebuilt Services tab's own clear, LOOK HOUSES). */
+.lk-page.lk-chrome-search { display: flex; align-items: center; gap: 0.4rem; max-width: none; margin: 0; padding-top: 0.4rem; padding-bottom: 0; }
+.lk-chrome-search .lk-search { flex: 1 1 auto; min-width: 0; }
+.lk-chrome-search .lk-chrome-clear { margin: 0; padding: 0; border: 0; appearance: none; background: none; cursor: pointer; font: inherit; color: var(--_ink-secondary); min-width: 2.75rem; min-height: 2.75rem; }
+.lk-chrome-search .lk-chrome-clear.sf-btn:hover:not(:disabled) { background-color: transparent; }
+.lk-chrome-search .lk-chrome-clear::before { content: "\00D7"; font-size: var(--lk-t3); }
+
+/* The search's results (dossier/DossierSearchResults.jsx): a page of the kit in the tab's place; each found group a block
+   of the kit, its head's words the kit's verb that opens the tab, set in the head's own type. */
+.lk-page.lk-chrome-results { max-width: none; margin: 0; }
+.lk-chrome-results .lk-sechead__text .lk-verb { font: inherit; color: inherit; min-height: 0; white-space: normal; }
+.lk-chrome-results .lk-chrome-found { display: flex; flex-direction: column; gap: 0.4rem; }
+.lk-chrome-results .lk-chrome-more { margin: 0.6rem 0 0; }
+.lk-chrome-results .lk-chrome-none { color: var(--_ink-secondary); }
+.lk-chrome-results .lk-chrome-prose { color: var(--_ink-body); }
