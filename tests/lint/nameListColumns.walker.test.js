@@ -165,8 +165,6 @@ const RULED = Object.freeze({
     'card — a TensionRow: the tension kind, its severities, the description and its factions.',
   'src/components/new/tabs/HistoryTab.jsx :: sortedEvents':
     'card — a HistoryEventCard: name, type, description and age, with a lasting-effects fold.',
-  'src/components/new/tabs/InstitutionsTab.jsx :: houses':
-    'card — an InstitutionCard: the house, its badge and category, what it is, and the doors to its services beneath (X-35).',
   'src/components/new/tabs/PlotHooksTab.jsx :: groups':
     'card — a source-page section: the page caption and the hook cards that grow from it.',
   // THE TRIM (the owner, 2026-11-01, ODQ §934.103): the per-hook `hooks` site became the
@@ -198,9 +196,15 @@ const RULED = Object.freeze({
   // both arrivals of the rung-1 window, ruled at LANDING-7 (lane F, 2026-11-06).
   'src/components/new/tabs/CrisisTab.jsx :: sections':
     'card — a CrisisSection is a whole crisis: its event line, cast, stakes, levers, what is seen first and the escalation.',
-  'src/components/new/tabs/InstitutionsTab.jsx :: fabric':
-    'card — an InstitutionCard, the same card as the houses above it, gathered under "The fabric of the place".',
 
+  // THE INSTITUTIONS TAB'S SWITCH (TABS SWITCH D 2, signed by the twentieth chair, 2026-12-15): the rebuilt roll's
+  // three sites; the old stack's `houses` and `fabric` rows left with the code they named.
+  'src/components/new/tabs/InstitutionsTab.jsx :: backs':
+    'inline-run - the powers a house backs run inline after its "Backs" label on one line, a short run of names.',
+  'src/components/new/tabs/InstitutionsTab.jsx :: services':
+    'inline-run - a house\'s services run inline after its "Services" label on one line, a short run of names.',
+  'src/components/new/tabs/InstitutionsTab.jsx :: segments':
+    'inline-run - a description\'s own words and its links set in one line of prose, not a list a reader scans down.',
   // ── NOT ROWS, OR TOO FEW TO BE ─────────────────────────────────────────────
   'src/components/new/tabs/ResourcesTab.jsx :: chain.finalProducts':
     'inline-run — the chain\'s final products run inline with arrow separators, as one flow.',

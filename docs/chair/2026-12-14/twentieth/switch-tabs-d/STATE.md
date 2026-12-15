@@ -34,12 +34,18 @@ point 6, T-25 points 2 and 3, T-27 point 1, T-28.
     - `worldPulseFateTotality` T4 (the badge's source path), `institutionLabelSeam` 2 (the join key's row), and
       `economyReadModelCoverage` EXACT SET (the helpers leaf unclassified, the tab's row stale): RE-AIMED, signed below.
     - `nameListColumns` 2 (TOTALITY: three list sites of the roll with no ruling, `InstitutionsTab.jsx :: backs`,
-      `:: segments`, `:: services`; NO STALE RULINGS: `:: houses` and `:: fabric`): NOT BUILT, SENT TO THE CHAIR (a new verdict
-      lets a site off the columns rule, kept stop (5)).
+      `:: segments`, `:: services`; NO STALE RULINGS: `:: houses` and `:: fabric`): sent to the chair (a new verdict lets a site
+      off the columns rule, kept stop (5)); SIGNED BY THE CHAIR at 01:07 UTC and BUILT: the three take `inline-run`, each with
+      one sentence of why; the two stale rows out.
     - `sourceCitationIntegrity` ARM 2: four citations in two records of earlier chairs
       (`docs/chair/2026-11-17/bar8/BAR8-PDF-2-HANDBACK.md:134`; `docs/chair/2026-12-08/seventeenth/doors-cures/STATE.md:799, 906,
       1129`) cite lines of `InstitutionsTab.jsx` past its new end (373 lines): NOT BUILT, SENT TO THE CHAIR (the baseline would
-      grow; T-29 point 3 (d) is the same cause, signed for another lane).
+      grow; T-31 point 4 is the same cause, signed for another lane); SIGNED BY THE CHAIR at 01:07 UTC and BUILT: TWO ROWS
+      (the baseline's row is a document and its address, so the record citing line 407 three times is one row; four
+      findings), under a growth note of the form of T-31 point 4's.
+    - Run by name after: `nameListColumns` and `sourceCitationIntegrity` 24 of 24 green.
+  - The chair's message of 23:55 UTC (the generated-id `norm` line in five security files): NOT APPLICABLE, none of the five
+    was red on this tip; no line taken.
 
 ## STEP 1, THE BASE (CONFIRMED, 22:12 to 22:29 UTC)
 
@@ -136,7 +142,20 @@ institutionDescription`)'`. Run by name after: the rows arm green; the pinned to
   Institutions.
 - The look's sample pages: the houses' pages now render the switched tab from its new path; their stored pages not minted.
 
+## FOR THE OWNER
+
+The Institutions tab, old beside new, in `pictures/` with `pictures/OLD-NEW.md` (made before the chair's word that no further
+picture shows the old design; they stand as proof). The same houses, lines and links; the setting alone changes: the category
+once at the head of its run, the state as a small red word, "BACKS:" and "SERVICES:" in small capitals with their colon.
+Nothing the old tab did is missing.
+
 ## FOR THE JOINER
+
+- TABS SWITCH D 2's files, tests and records alone, no source: `tests/security/houseDescReadCensus.test.js` (one row's words);
+  `tests/lint/worldPulseFateTotality.walker.test.js`, `institutionLabelSeam.census.test.js`,
+  `economyReadModelCoverage.walker.test.js`, `nameListColumns.walker.test.js` (rows of this tab alone); and
+  `tests/lint/.source-citation-baseline.json`, where LOOK SUMMARY 1's lane adds two rows and a growth note of its own to the
+  same `rows` list: KEEP BOTH SIDES' rows and notes.
 
 - Files outside docs: `src/components/new/tabs/InstitutionsTab.jsx`, `institutionsView.js` (moved), `institutionsHelpers.js`
   (new), `src/components/organic/Devices.jsx` (the `testId` prop: a kit file other lanes may change; keep both sides),
@@ -155,8 +174,8 @@ card. Every description a reader's roll prints goes through the tab's own `insti
 
 ## NOT BUILT, BY NAME
 
-- (UNIT 4: RUN by TABS SWITCH D 2, see above.) OPEN: `nameListColumns` (three verdicts, two stale rows) and four rows of
-  `tests/lint/.source-citation-baseline.json`, each AWAITING THE CHAIR'S WORD.
+- (UNIT 4: RUN by TABS SWITCH D 2, see above; its two asks ruled and built.) NOTHING OF EITHER START FILE IS UNBUILT. By the
+  chair's word of 00:21 UTC no further picture of the old design is made.
 - (UNIT 5, THE PICTURES: BUILT by TABS SWITCH D 2, see above.)
 
 ## RESUME PLAN (a successor, on this account or another, starts here alone)
@@ -177,8 +196,6 @@ card. Every description a reader's roll prints goes through the tab's own `insti
 4. DONE BY TABS SWITCH D 2. Was: unit 3: in `tests/security/houseDescReadCensus.test.js` the `why` of the row keyed
    `src/components/new/tabs/institutionsView.js institutionDescription` is worded as what the file is now; its key and count
    do not move (T-28 point 1).
-5. UNIT 4 RUN by TABS SWITCH D 2. OPEN, by the chair's word alone (fetch the record; read entries naming TABS SWITCH D):
-   `tests/lint/nameListColumns.walker.test.js` verdicts for `InstitutionsTab.jsx :: backs`, `:: segments`, `:: services`,
-   and the stale `:: houses`, `:: fabric` rows; `tests/lint/.source-citation-baseline.json` four rows (the records named in
-   UNIT 4 above). Build what is ruled, run the two files by name, push.
-6. Close: this file's sections current; the close line `TABS SWITCH D 2 BUILT <sha>`.
+5. DONE BY TABS SWITCH D 2: unit 4 run; the chair's two rulings of 01:07 UTC built.
+6. CLOSED: `TABS SWITCH D 2 BUILT` at the commit that carries this line. A successor has nothing owed on this lane but what a
+   new message of the chair's names; read the chair's file for entries newer than T-33 that name TABS SWITCH D.
