@@ -73,7 +73,11 @@ test.describe('NOTHING TO SHOW, NO MARGIN; THE PANEL AT REST OVER NO LETTER, PIN
     }, MOCK_FREE_AUTH);
     await page.goto('/create');
     await page.getByRole('button', { name: /^Forge a town/ }).click();
-    const save = page.getByRole('button', { name: /^Save to Library$/ });
+    // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): in the box, or under the docked row's
+    // "Actions" where the box does not stand.
+    await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+    if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+    const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
     await expect(save).toBeVisible({ timeout: 40_000 });
     await save.click();
     await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
@@ -89,13 +93,12 @@ test.describe('NOTHING TO SHOW, NO MARGIN; THE PANEL AT REST OVER NO LETTER, PIN
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(page.locator('.lk-dr > details')).toHaveJSProperty('open', true);
+    // its spot is the dark bar's foot at scroll 0 (X-2 point 3 (b); DRAFT ACTIONS 6, S2: replaced from the pin's own top)
+    const dock = await page.evaluate(() => Math.max(...[...document.querySelectorAll('[data-dark-bar]')].map((b) => b.getBoundingClientRect().bottom)));
     await page.evaluate(() => window.scrollTo(0, 700));
     await page.waitForTimeout(400);
-    const { top, dock } = await page.evaluate(() => ({
-      top: document.querySelector('.lk-dr').getBoundingClientRect().top,
-      dock: parseFloat(getComputedStyle(document.querySelector('.lk-dr-pin')).top),
-    }));
-    if (Math.abs(top - dock) > 1) faults.push(`the panel scrolled 700: its top ${Math.round(top)}, the header's foot ${Math.round(dock)}`);
+    const top = await page.evaluate(() => document.querySelector('.lk-dr').getBoundingClientRect().top);
+    if (Math.abs(top - dock) > 1) faults.push(`the panel scrolled 700: its top ${Math.round(top)}, the bar's foot at rest ${Math.round(dock)}`);
     expect(faults).toEqual([]);
   });
 });

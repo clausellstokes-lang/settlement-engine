@@ -1,0 +1,110 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * EDIT MODE'S VERBS IN THE BOX (the twentieth chair's T-51 point 1 (i); DRAFT ACTIONS 6, unit 2b). The head strip is drawn in neither
+ * mode; the verbs it carried in edit mode stand in the bookmarks' box's actions (organic/editModeVerbs.jsx, mounted by
+ * organic/DossierRail.jsx from what SettlementDetail hands as `editVerbs`), in the ruled order, each with the strip's own words,
+ * condition, gate and handler, its title the kit's hint. The browser case (e2e/edit-mode-verbs-in-the-box.spec.js) walks a paid
+ * maker's unnarrated town at 1,440 and 390; this file holds the arms a mock town cannot reach there: a narrated page (Revert to Raw),
+ * export not allowed (the one-time purchase by its own component), the locked edit toggle before launch, Session Mode off, and the
+ * busy export.
+ */
+import React, { act } from 'react';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { cleanup, render, fireEvent } from '@testing-library/react';
+import { editModeActs } from '../../src/components/organic/editModeVerbs.jsx';
+
+const ROOT = process.cwd();
+const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+const read = (p) => strip(readFileSync(resolve(ROOT, p), 'utf-8'));
+
+const base = (o = {}) => ({
+  settlement: { name: 'Dunham' }, saveId: 'save-1', canEdit: true, purchasesAreOpen: false, toggleEditMode: vi.fn(),
+  setPurchaseModalOpen: vi.fn(), narrated: false, onRevertToRaw: vi.fn(), sessionModeEnabled: true, onOpenSession: vi.fn(),
+  exportAllowed: true, exporting: false, onOpenExportSheet: vi.fn(), shareOpen: false, onToggleShare: vi.fn(), galleryPublished: false, ...o,
+});
+const NARRATIVE = [{ id: 'edit-regenerate', words: 'Regenerate (3 credits)', onAction: () => {} }];
+const words = (acts) => acts.map((a) => a.words ?? a.id);
+
+let Rail = null;
+beforeAll(async () => {
+  if (!window.matchMedia) window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  Rail = (await import('../../src/components/organic/DossierRail.jsx')).default;
+});
+afterEach(() => cleanup());
+
+describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own words', () => {
+  test('THE RULED ORDER: Stop Editing first and heaviest; the narrative\'s verb; Revert to Raw on a narrated page; Session Mode; Export Dossier; the Gallery\'s verb', () => {
+    expect(words(editModeActs(base({ narrated: true }), NARRATIVE))).toEqual(
+      ['Stop Editing', 'Regenerate (3 credits)', 'Revert to Raw', 'Session Mode', 'Export Dossier', 'Share to Gallery']);
+    const acts = editModeActs(base({ narrated: true }), NARRATIVE);
+    expect(acts[0].main, 'Stop Editing is the heaviest').toBe(true);
+    expect(acts.filter((a) => a.main).length).toBe(1);
+    // the hints are the strip's titles, word for word
+    expect(acts.map((a) => a.hint)).toEqual([
+      'Stop editing. Fields return to read-only display.', undefined, 'Removes the narrative.',
+      'A distraction-free run-of-play view for the table: tonight\'s beats, key NPCs, hooks, and the live world state.', 'Export',
+      'Publish this dossier to the public gallery, or manage its listing.']);
+  });
+  test('EACH ARM BY ITS OWN CONDITION: no Revert unnarrated; no Session Mode with its flag off; no Gallery verb without a save; Export Image never', () => {
+    expect(words(editModeActs(base({ sessionModeEnabled: false, saveId: null }), []))).toEqual(['Stop Editing', 'Export Dossier']);
+    expect(words(editModeActs(base(), [])).some((w) => /Export Image/.test(w))).toBe(false);
+  });
+  test('THE GALLERY\'S VERB BY ITS STATE, pressed while open; THE EXPORT busy with its own words; the launch teaser\'s gate kept', () => {
+    const share = (o) => editModeActs(base(o), []).at(-1);
+    expect(share({}).words).toBe('Share to Gallery');
+    expect(share({ galleryPublished: true }).words).toBe('Edit Gallery Listing');
+    expect(share({ shareOpen: true, galleryPublished: true })).toMatchObject({ words: 'Close Gallery', pressed: true });
+    const exp = editModeActs(base({ exporting: true }), []).find((a) => a.id === 'edit-export');
+    expect(exp).toMatchObject({ words: 'Building PDF…', busy: true, gate: true });
+  });
+  test('EXPORT NOT ALLOWED: the one-time purchase by its own component (BuyThisDossier), drawn as the kit\'s verb', () => {
+    const buy = editModeActs(base({ exportAllowed: false }), []).find((a) => a.id === 'edit-buy');
+    expect(buy?.node?.type?.name).toBe('BuyThisDossier');
+    expect(buy.node.props).toMatchObject({ saveId: 'save-1', settlement: { name: 'Dunham' } });
+    expect(buy.node.props.as?.name).toBe('BoxVerb');
+  });
+  test('THE EDIT TOGGLE\'S OWN GATE: no right to edit before launch, "Edit (Cartographer)" locked with the launch note; after launch it opens the pricing', () => {
+    const locked = editModeActs(base({ canEdit: false }), [])[0];
+    expect(locked).toMatchObject({ words: 'Edit (Cartographer)', disabled: true, launch: true, hint: 'Cartographer' });
+    const v = base({ canEdit: false, purchasesAreOpen: true });
+    const open = editModeActs(v, [])[0];
+    expect(open).toMatchObject({ disabled: false, launch: false });
+    open.onAction();
+    expect(v.setPurchaseModalOpen).toHaveBeenCalledWith(true);
+    expect(v.toggleEditMode).not.toHaveBeenCalled();
+  });
+});
+
+describe('mounted in the box: each verb pressed reaches its own handler', () => {
+  test('in edit mode the box\'s actions are the strip\'s verbs; each press calls the handler the strip called', async () => {
+    const v = base({ narrated: true, galleryPublished: true });
+    let view;
+    await act(async () => {
+      view = render(<Rail name="Hand" settlement={{ name: 'Dunham' }} save={{ id: 'save-1', aiData: {} }} handlers={{}} editMode editVerbs={v}>
+        <div className="lk-page"><section><h2>Head</h2></section></div></Rail>);
+    });
+    const group = view.container.querySelector('.lk-dr__actions') || view.container.querySelector('.lk-dr-row__menu');
+    const buttons = [...group.querySelectorAll('.lk-dr__act button')];
+    expect(buttons.map((b) => b.querySelector('.lk-verb__text')?.textContent)).toEqual(
+      ['Stop Editing', 'Revert to Raw', 'Session Mode', 'Export Dossier', 'Edit Gallery Listing']);
+    const press = (w) => fireEvent.click(buttons.find((b) => b.textContent.startsWith(w)));
+    press('Stop Editing'); expect(v.toggleEditMode).toHaveBeenCalledTimes(1);
+    press('Revert to Raw'); expect(v.onRevertToRaw).toHaveBeenCalledTimes(1);
+    press('Session Mode'); expect(v.onOpenSession).toHaveBeenCalledTimes(1);
+    press('Edit Gallery Listing'); expect(v.onToggleShare).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('the host: the strip is drawn in neither mode; the phase badge stands whole on one line in edit mode', () => {
+  test('SettlementDetail draws no "Back to list" and mounts no SettlementDetailActions; it hands the strip\'s verbs to the hero as `editVerbs`', () => {
+    const host = read('src/components/SettlementDetail.jsx');
+    expect(host).not.toMatch(/Back to list/);
+    expect(host).not.toMatch(/<SettlementDetailActions\b/);
+    expect(host).toMatch(/\{editMode && <div style=\{\{marginBottom:16\}\}><PhaseBadge \/><\/div>\}/);
+    expect(host).toMatch(/editVerbs=\{\{[^}]*onRevertToRaw: handleRevertToRaw/);
+    expect(read('src/components/settlementDetail/SettlementDossierHero.jsx')).toMatch(/editVerbs: editMode \? editVerbs : null/);
+  });
+});

@@ -86,16 +86,19 @@ describe('(a), (b), (c), (g): THE SHEETS', () => {
     expect(DESK).toMatch(/\.lk-sl-sheet:has\(> \.lk-dr-pin\) \{ display: grid; grid-template-columns: minmax\(0, 1fr\); \}/);
     expect(DESK).toMatch(/\.lk-sl-sheet:has\(> \.lk-dr-pin\) > \.lk-sl-column \{ grid-area: 1 \/ 1;/);
     expect(DESK).toMatch(/\.lk-dr-pin \{\s*display: block; grid-area: 1 \/ 1; justify-self: start; align-self: start; width: 0; height: 0;/);
-    expect(DESK).toMatch(/\.lk-dr \{\s*display: flex; flex-direction: column; position: absolute; top: 0; right: 1px;/);
+    expect(DESK).toMatch(/\.lk-dr \{\s*display: flex; flex-direction: column; position: absolute; top: calc\(var\(--_bm-spot\) - var\(--_bm-rest\)\); right: 1px;/);
     // anchored: the lines above prove DESK holds the rail's desk form; nothing of it floats or stands over the column
     expect(DESK).not.toMatch(/float:|margin-left: calc\(-1|position: absolute; left|lk-dr--ground/);
     expect(RAIL_CSS).toMatch(/--lk-bm-box: 12rem;/); // the box's width, its own
   });
   // RE-AIMED BY FIRST SCREEN 5 to the box form (T-34 point 2 (b) and (d)): as short as what it holds; pinned under the dark bar's
-  // foot (`--lk-bm-top`), else the site's header, to the sheet's foot.
+  // foot (`--lk-bm-top`), else the site's header, to the sheet's foot. RE-AIMED BY DRAFT ACTIONS 5 to THE ONE SPOT (T-51 point 1
+  // (g) (viii)): the pin sticks at the box's rest top (`--lk-bm-rest`); the box stands at its spot, never above that foot or its card,
+  // and fits above the footer strip's top (e2e/bookmarks-one-spot.spec.js holds it on the page).
   test('(b) AS SHORT AS WHAT IT HOLDS, (c) FROZEN: the pin stands at the sheet\'s start, the box as tall as what it holds, pinned under the dark bar\'s foot (else the site\'s header) to the sheet\'s foot', () => {
-    expect(DESK).toMatch(/\.lk-dr-pin \{[^}]*align-self: start;[^}]*position: sticky; top: var\(--lk-bm-top, var\(--lk-sl-dock\)\);/);
-    expect(DESK).toMatch(/\.lk-dr \{[^}]*max-height: calc\(100vh - var\(--lk-bm-top, var\(--lk-sl-dock\)\) - 1rem\);/);
+    expect(DESK).toMatch(/\.lk-dr-pin \{[^}]*align-self: start;[^}]*--_bm-rest: var\(--lk-bm-rest, var\(--lk-bm-top, var\(--lk-sl-dock\)\)\); --_bm-floor: var\(--sf-footer-inset, 0px\);[^}]*position: sticky; top: var\(--_bm-rest\);/);
+    expect(DESK).toMatch(/--_bm-spot: clamp\(max\(var\(--lk-bm-top, var\(--lk-sl-dock\)\), var\(--lk-bm-card, 0px\)\), 100vh - var\(--_bm-floor\) - var\(--lk-bm-h, 0px\), var\(--lk-bm-at, var\(--_bm-rest\)\)\);/); // the spot at the bar's foot (X-2 point 3 (b); S2)
+    expect(DESK).toMatch(/\.lk-dr \{[^}]*max-height: calc\(100vh - var\(--_bm-floor\) - var\(--_bm-spot\)\);/);
     expect(DESK).not.toMatch(/\.lk-dr \{[^}]*height: 100%/);
   });
   // "(b) NOTHING ELSE PAINTS PAPER IN THE MARGIN" LEFT, SIGNED BY THE CHAIR (T-43): its subject was the struck paint; the one paper

@@ -74,7 +74,9 @@ describe('THE FRAME\'S SWITCH: a settlement\'s page mounts the frame\'s parts', 
     expect(words(c.querySelectorAll('aside.lk-dr .lk-dr__verbs .lk-verb')).length).toBeGreaterThan(0);
     // no second panel beside the dossier: every aside of the page is the rail
     expect(c.querySelectorAll('aside').length).toBe(c.querySelectorAll('aside.lk-dr').length);
-    expect(verbsOf(c.querySelector('.lk-db'))).toContain('‹ Library');
+    // the owner's face: the name is the rename; no way back is drawn (X-2 point 3 (a): the site's own "Library" is the way back)
+    expect(c.querySelector('.lk-db [aria-label="Edit settlement name"]')).not.toBeNull();
+    expect(verbsOf(c.querySelector('.lk-db')).filter((w) => /Library/.test(w))).toEqual([]);
   }, 120000);
 
   for (const [face, shareDm] of [['THE PLAYER VIEW', false], ['A SHARED PAGE', true]]) {

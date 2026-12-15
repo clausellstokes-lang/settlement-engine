@@ -55,7 +55,10 @@ test.describe('THE SHUT RIBBON COVERS NO LETTER of the live Overview', () => {
       await expect(hero).toBeVisible({ timeout: 10_000 });
       await hero.locator(`button[data-settlement-size="${size.toLowerCase()}"]`).click();
       await hero.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first().click();
-      const save = page.getByRole('button', { name: /^Save to Library$/ });
+      // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): re-aimed by its place alone.
+      await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 30_000 });
+      if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+      const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
       await expect(save).toBeVisible({ timeout: 30_000 });
       await save.click();
       await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });

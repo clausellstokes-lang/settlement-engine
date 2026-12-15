@@ -31,7 +31,11 @@ async function makerPage(page) {
   }, MOCK_FREE_AUTH);
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
-  const save = page.getByRole('button', { name: /^Save to Library$/ });
+  // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): in the box, or under the docked row's
+  // "Actions" where the box does not stand.
+  await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+  if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+  const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
   await expect(save).toBeVisible({ timeout: 40_000 });
   await save.click();
   await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
@@ -146,6 +150,7 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
     const faults = [];
     for (const [w, h] of WINDOWS) {
       await page.setViewportSize({ width: w, height: h });
+      await page.mouse.move(0, 0); // at rest: no pointer over a verb, whose hint shows only under it (DRAFT ACTIONS 6, S1)
       await scrollTo(page, 0);
       const rest = await page.evaluate(measure);
       // (1) the sheet whole: the bar, the frame and the column on the card's one width

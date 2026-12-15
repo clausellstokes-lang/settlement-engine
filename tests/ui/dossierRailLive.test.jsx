@@ -120,7 +120,11 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
       'simulated', 'canEdit', 'galleryPublished', 'editMode', 'aiLoading', 'aiRegenerating', 'displayProgress',
       // edit mode's three, as DossierNarrativeButtons is handed them (LOOK FRAME 6's STATE allowed them in one hunk, named;
       // added by LOOK FRAME 7 with the part)
-      'narrativeEnabled', 'isConfigured', 'getCost']);
+      'narrativeEnabled', 'isConfigured', 'getCost',
+      // edit mode: what the host handed the head strip's verbs (DRAFT ACTIONS 6, T-51 point 1 (i); signed by the seat, N-96)
+      'editVerbs',
+      // a made draft's page: what Create hands its draft's three controls (DRAFT ACTIONS 1, T-35 point 2 (c); signed by the seat)
+      'draft']);
     // its rungs are the live function's, imported from the live file: no ladder of its own
     expect(code).toMatch(/import \{ computeItems \} from '\.\.\/settlement\/NextActionRail\.jsx';/);
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);
@@ -292,7 +296,7 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
     expect(rules).toMatch(/@container lkdr \(min-width: 60rem\)/);
     // anchored: the two lines above prove rules holds the rail's container query
     expect([...new Set(rules.match(/@media[^{]*width[^{]*/g))].map((m) => m.trim())).toEqual(['@media (max-width: 79.99rem)', '@media (min-width: 80rem)']);
-    expect(rules).toMatch(/position: sticky; top: var\(--lk-bm-top, var\(--lk-sl-dock\)\);/); // the pin, moved from the list to the rail
+    expect(rules).toMatch(/position: sticky; top: var\(--_bm-rest\);/); // the pin, moved from the list to the rail; at the box's rest top (T-51)
     // anchored: the line above proves rules holds the rail's pin
     expect(rules).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|box-shadow|border-radius: (?!0)|url\(/i);
   });

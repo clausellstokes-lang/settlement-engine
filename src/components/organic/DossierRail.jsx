@@ -9,6 +9,8 @@ import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
 import { Verb } from './Devices.jsx';
 import SectionList from './SectionList.jsx';
+import DraftActions from './DraftActions.jsx';
+import { editModeActs } from './editModeVerbs.jsx';
 import './dossierRail.css';
 
 /**
@@ -33,6 +35,9 @@ import './dossierRail.css';
  * the live launch teaser (LaunchGatedExport), its state said by the kit's note; Regenerate through THE SAME CONFIRM IN THE SAME
  * WORDS. ON A VISITOR'S PAGE (no save, where the live hero mounts no panel) there is no action and no "Actions": the rail is the
  * list alone. THE PROGRESS (E-81 point 4 (ii)): the running verb busy, its hint line the live progress words, no glyph.
+ * A MADE DRAFT'S PAGE (Create; DRAFT ACTIONS 1, T-35 point 2 (c)): Create hands its draft (`draft`), and the actions are the
+ * draft's three controls, the save first (organic/DraftActions.jsx), mounted ONCE: in the box where it stands, else in the docked
+ * row's "Actions"; nothing of the rungs above changes.
  * EDIT MODE (E-81 point 4 (v)): the list and, under "Actions", edit mode's two paid verbs alone, in edit mode's own words and
  * with the cost edit mode computes (dossier/DossierNarrativeButtons.jsx); they act by the same two handlers the read mode's
  * rungs call.
@@ -69,7 +74,7 @@ const standsAsRail = (el) => !!el && el.isConnected && getComputedStyle(el).disp
  * bar, organic/DossierBar.jsx; Create's, generate/WizardOutputToolbar.jsx, which stands outside the card): the nearest ancestor of
  * the frame that holds one is searched, and where a bar there is sticky or fixed the pin stands at the lowest such bar's own top
  * plus its height; elsewhere the property is taken away and the pin stands under the site's header. Read from the bars' boxes as
- * they change size, never on the scroll.
+ * they change size, never on the scroll. Since T-51 point 1 (g) (viii) that foot is the highest the box may stand; it keeps its rest spot.
  */
 function barsOver(frame) {
   for (let el = frame?.parentElement; el && el !== document.body; el = el.parentElement) {
@@ -78,7 +83,10 @@ function barsOver(frame) {
   }
   return [];
 }
-function placeUnderBar(frame) {
+/** THE SPOT'S OFFSET BELOW THE DARK BAR'S FOOT, in px (X-2 point 3 (b) (iii)): ONE NAMED VALUE, changed by a later order in this line. */
+export const BM_SPOT_OFFSET = 0;
+
+function placeUnderBar(frame, rail) {
   if (!frame) return;
   let foot = null;
   for (const bar of barsOver(frame)) {
@@ -88,6 +96,35 @@ function placeUnderBar(frame) {
   }
   if (foot !== null) frame.style.setProperty('--lk-bm-top', `${foot}px`);
   else frame.style.removeProperty('--lk-bm-top');
+  // THE ONE SPOT (the twentieth chair's T-51 point 1 (g) (viii)): the box's rest top at scroll 0 (the tab's first line) and its whole
+  // height are handed to the sheet, which holds the box there from the first pixel of scroll (dossierRail.css). Where it does not fit
+  // and holds no list to scroll, its body scrolls inside it.
+  const column = frame.querySelector('.lk-sl-column');
+  if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at']) frame.style.removeProperty(p); return; }
+  const rest = column.getBoundingClientRect().top + window.scrollY;
+  const card = frame.closest('.lk-dossier-card'); // the card clips the box: it never stands above the card's own top
+  const cardTop = card ? card.getBoundingClientRect().top + window.scrollY : 0;
+  // A CARD THAT BEGINS BELOW THE FIRST SCREEN (edit mode's panels above it; DRAFT ACTIONS 6) sets no floor and no rest deeper than the
+  // window: no spot under it is on the first screen, so the pin sticks at the window's foot and the box takes the spot where it fits
+  // whole, coming into view with its card.
+  const deep = cardTop >= window.innerHeight;
+  frame.style.setProperty('--lk-bm-rest', `${deep ? Math.min(rest, window.innerHeight) : rest}px`);
+  frame.style.setProperty('--lk-bm-card', `${deep ? 0 : cardTop}px`);
+  // THE SPOT AT THE BAR'S FOOT (X-2 point 3 (b)): the dark bar's foot as it stands at scroll 0, each face by its own bar
+  // (read in its flow place, its own position set aside for the read, so a pinned bar and a bar in flow read alike)
+  const feet = barsOver(frame).map((bar) => {
+    const was = bar.style.position; bar.style.position = 'static';
+    const foot = bar.getBoundingClientRect().bottom + window.scrollY;
+    bar.style.position = was;
+    return foot;
+  });
+  if (feet.length) frame.style.setProperty('--lk-bm-at', `${Math.max(...feet) + BM_SPOT_OFFSET}px`);
+  else frame.style.removeProperty('--lk-bm-at');
+  rail.style.maxHeight = 'none';
+  const whole = rail.offsetHeight;
+  rail.style.maxHeight = '';
+  frame.style.setProperty('--lk-bm-h', `${whole}px`);
+  rail.toggleAttribute('data-scrolls', !rail.querySelector('.lk-sl-list') && whole > (parseFloat(getComputedStyle(rail).maxHeight) || Infinity) + 0.5);
 }
 
 /** THE RIBBON: two layers taken whole, the shade under the band; the lift a second copy of the shade. Never spoken. */
@@ -111,10 +148,10 @@ function Verbs({ acts, place }) {
   return (
     <ul className="lk-dr__verbs">
       {acts.map((a) => {
-        const verb = { id: place === 'rail' ? a.id : `${a.id}-${place}`, onAction: a.onAction, main: a.main, hint: a.hint, disabled: a.disabled, busy: a.busy, children: a.words };
+        const verb = { id: place === 'rail' ? a.id : `${a.id}-${place}`, onAction: a.onAction, main: a.main, hint: a.hint, disabled: a.disabled, busy: a.busy, pressed: a.pressed, launch: a.launch, note: a.launch ? AVAILABLE_AT_LAUNCH : null, children: a.words };
         return (
           <li key={a.id} className={a.busy ? 'lk-dr__act lk-dr__act--busy' : 'lk-dr__act'}>
-            {a.gate ? <LaunchGatedExport block><GatedVerb {...verb} /></LaunchGatedExport> : <Verb {...verb} />}
+            {a.node ?? (a.gate ? <LaunchGatedExport block><GatedVerb {...verb} /></LaunchGatedExport> : <Verb {...verb} />)}
           </li>
         );
       })}
@@ -127,9 +164,10 @@ function Verbs({ acts, place }) {
  * Props: the list's own three (`name`, `names`, `children`); what the hero hands the live panel (`settlement`, `save`,
  * `handlers`, `simulated`, `canEdit`, `galleryPublished`); `editMode`; the narration's three the hero holds (`aiLoading`,
  * `aiRegenerating`, `displayProgress`); in edit mode, what edit mode's paid verbs are handed (`narrativeEnabled`,
- * `isConfigured`, `getCost`).
+ * `isConfigured`, `getCost`) and what the host handed the head strip's verbs (`editVerbs`, organic/editModeVerbs.jsx); on a made
+ * draft's page, what Create hands its draft's controls (`draft`).
  */
-export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null }) {
+export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, draft = null }) {
   // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
   const phase      = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
@@ -156,7 +194,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
     : handlers;
 
-  /** @type {{ id: string, words: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean }[]} */
+  /** @type {{ id: string, words?: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean, pressed?: boolean, launch?: boolean, node?: any }[]} */
   let acts = [];
   if (owner && editMode) {
     // EDIT MODE's two paid verbs, by its own states and words (DossierNarrativeButtons.jsx): no narrative and none running,
@@ -169,6 +207,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
         ? { id: 'edit-generate', words: `Generate Narrative${costLabel}`, onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Weaving…') : null }
         : { id: 'edit-regenerate', words: `Regenerate${costLabel}`, onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Regenerating…') : null }];
     }
+    // THE HEAD STRIP'S VERBS (T-51 point 1 (i)): Stop Editing first, then the narrative's verb above, then the rest in the ruled order.
+    if (editVerbs) acts = editModeActs({ ...editVerbs, purchasesAreOpen }, acts);
   } else if (owner) {
     const items = computeItems({
       phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
@@ -183,18 +223,21 @@ export default function DossierRail({ name, names = null, children, settlement, 
     });
   }
 
-  const has = acts.length > 0;
+  // A MADE DRAFT'S PAGE: the draft's own three controls are the actions.
+  const drafted = !owner && !!draft;
+  const has = acts.length > 0 || drafted;
 
   // THE SHUT FORM AND THE DEVICE'S MEMORY: open by default; a visitor's page remembers nothing.
   const [open, setOpen] = useState(true);
-  const [box, setBox] = useState(false);
+  // Whether the box stands: null until first measured, so that the draft's controls mount once, where they stand.
+  const [box, setBox] = useState(/** @type {boolean | null} */ (null));
   const remembers = !!save;
   const railEl = useRef(null);
   const read = useRef(false);
   const frameEl = useRef(null);
   // THE SIDE (line (j)): the device's display preference, the left unless it says the right.
   const right = useStore(s => bookmarksSideOf(s.displayPrefs)) === 'right';
-  const measure = useCallback(() => { setBox(standsAsRail(railEl.current)); placeUnderBar(frameEl.current); }, []);
+  const measure = useCallback(() => { setBox(standsAsRail(railEl.current)); placeUnderBar(frameEl.current, railEl.current); }, []);
   const railRef = useCallback((el) => {
     railEl.current = el;
     measure();
@@ -207,10 +250,14 @@ export default function DossierRail({ name, names = null, children, settlement, 
   useLayoutEffect(() => {
     measure();
     const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
-    for (const bar of barsOver(frameEl.current)) watch?.observe(bar);
+    // THE REST TOP MOVES WITH WHAT STANDS ABOVE THE TAB: each ancestor of the frame and every earlier sibling of each is watched.
+    const above = [];
+    for (let el = frameEl.current; el && el !== document.body; el = el.parentElement) for (let p = el; p; p = p.previousElementSibling) above.push(p);
+    for (const el of [...barsOver(frameEl.current), railEl.current, ...above]) if (el) watch?.observe(el);
     window.addEventListener('resize', measure);
+    document.addEventListener('animationend', measure, true); // an arrival's lay-down moves the tab by transform, which no size shows
     const frame = frameEl.current;
-    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); frame?.style.removeProperty('--lk-bm-top'); };
+    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at']) frame?.style.removeProperty(p); };
   }, [measure]);
   // THE RIGHT SIDE'S ROOM (line (j)): the panel ends short of the window's lower right corner (the scroll buttons, the card of
   // next steps) wherever its top stands, so the part hands the sheet that top as the page scrolls.
@@ -224,6 +271,10 @@ export default function DossierRail({ name, names = null, children, settlement, 
     window.addEventListener('resize', soon);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', soon); window.removeEventListener('resize', soon); railEl.current?.style.removeProperty('--lk-dr-top'); };
   }, [right, box]);
+  // THE DRAFT'S LEAD opens what holds its controls: the box, or the row's menu.
+  const moreEl = useRef(/** @type {HTMLDetailsElement | null} */ (null));
+  const showBox = useCallback(() => setOpen(true), []);
+  const showMenu = useCallback(() => { if (moreEl.current) moreEl.current.open = true; }, []);
   // A PRESS: the head line shut or opened; the sheet does not move (THE EQUAL BANDS).
   const onPress = (e) => {
     e.preventDefault();
@@ -249,7 +300,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
         {has && (
           <div className="lk-dr__actions" role="group" aria-label={ACTIONS}>
             {list && <span className="lk-dr__label" aria-hidden="true">{ACTIONS}</span>}
-            <Verbs acts={acts} place="rail" />
+            {drafted ? box === true && <DraftActions draft={draft} reveal={showBox} /> : <Verbs acts={acts} place="rail" />}
           </div>
         )}
       </div>
@@ -257,9 +308,11 @@ export default function DossierRail({ name, names = null, children, settlement, 
     </div>
   );
   const more = has ? (
-    <details className="lk-dr-row__more">
+    <details className="lk-dr-row__more" ref={moreEl}>
       <summary className="lk-dr-row__ctl">{ACTIONS}</summary>
-      <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}><Verbs acts={acts} place="row" /></div>
+      <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}>
+        {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" />}
+      </div>
     </details>
   ) : null;
 

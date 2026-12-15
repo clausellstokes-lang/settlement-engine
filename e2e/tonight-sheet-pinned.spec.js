@@ -111,7 +111,11 @@ for (const [name, win] of [['desk 1440x900', DESK], ['phone 390x844', PHONE]]) {
         try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ }
       }, MOCK_FREE_AUTH);
       await forge(page);
-      const save = page.getByRole('button', { name: /^Save to Library$/ });
+      // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): in the box, or under the docked row's
+      // "Actions" where the box does not stand.
+      await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 60_000 });
+      if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+      const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
       await expect(save).toBeVisible({ timeout: 60_000 });
       await save.click();
       await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 15_000 });

@@ -109,10 +109,12 @@ const ROSTER = Object.freeze({
   // it, and its second line — the tier and the population, tracked uppercase at FS.xxs — was
   // 10 px at 375 wide. It fell between the two censuses exactly as the roster's docblock
   // predicts a file can: the dossier census governs `src/components/new` and this is not that,
-  // and this roster had only the pre-generate surfaces.
+  // and this roster had only the pre-generate surfaces. LEFT THE SURFACE (DRAFT ACTIONS 4, 2026-12-15): that second line now
+  // stands in the look's label size (`--oc-type-uiS`, 12 px at a phone by its own clamp, held by e2e/draft-bar-name.spec.js
+  // at 390), the mock's form, so no literal size is left for the floor's helper: the row falls 1 -> 0.
   'src/components/generate/WizardOutputToolbar.jsx': {
     surface: "the post-generate title strip at the dossier's head: the settlement's name, its tier and its population",
-    chrome: 1, prose: 0, ruled: 0,
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/home/WelcomeBackCard.jsx': {
     surface: "the signed-in /create card above the hero",

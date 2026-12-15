@@ -59,7 +59,11 @@ async function makerPage(page) {
   }, MOCK_FREE_AUTH);
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
-  const save = page.getByRole('button', { name: /^Save to Library$/ });
+  // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): in the box, or under the docked row's
+  // "Actions" where the box does not stand.
+  await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+  if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+  const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
   await expect(save).toBeVisible({ timeout: 40_000 });
   await save.click();
   await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
@@ -90,8 +94,10 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
       let m = await page.evaluate(measure);
       if (m.rail.right > m.column.left + 0.5) faults.push(`${at} open: the rail's right ${m.rail.right} past the column's left ${m.column.left}`);
       if (m.under.length) faults.push(`${at} open: under the bookmarks: ${m.under.join('; ')}`);
-      // (c) at the page's top the panel stands at the margin's top, where the column's words stand
-      if (Math.abs(m.rail.top - m.column.top) > 1) faults.push(`${at} top: the panel ${m.rail.top}, the column ${m.column.top}`);
+      // (c) at the page's top the panel stands at the dark bar's foot (the owner's words of 2026-12-15, X-2 point 3 (b); DRAFT ACTIONS 6,
+      // S2: replaced from the column's first line)
+      const foot = await page.evaluate(() => Math.max(...[...document.querySelectorAll('[data-dark-bar]')].map((b) => b.getBoundingClientRect().bottom)));
+      if (Math.abs(m.rail.top - foot) > 1) faults.push(`${at} top: the panel ${m.rail.top}, the bar's foot ${foot}`);
       // (c) frozen: scrolled to two depths of the dossier past where the panel meets the site's header, it stands there
       const meet = m.column.top - m.dock;
       const last = Math.min(m.column.top + m.column.height - m.rail.height - m.dock, await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight));
@@ -99,15 +105,18 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
       for (const depth of last - meet >= 200 ? [0.25, 0.75] : []) {
         await scrollTo(page, Math.round(meet + (last - meet) * depth));
         const d = await page.evaluate(measure);
-        if (Math.abs(d.rail.top - d.dock) > 1) faults.push(`${at} at ${depth}: the panel's top ${d.rail.top}, the header's foot ${d.dock}`);
+        if (Math.abs(d.rail.top - m.rail.top) > 1) faults.push(`${at} at ${depth}: the panel's top ${d.rail.top}, its spot ${m.rail.top}`);
         if (d.under.length) faults.push(`${at} at ${depth}: under the bookmarks: ${d.under.join('; ')}`);
       }
       // (b) under the panel nothing paints paper: RE-AIMED BY FIRST SCREEN 5 to the box form (T-34 point 2 (b): "as short as what it
       // holds"): below the box's foot and its dissolving edge, beside the sheet, the window is the same pixels as with the box not
-      // drawn at all
+      // drawn at all. RE-AIMED BY DRAFT ACTIONS 5 (T-51 point 1 (g) (viii)): the box keeps its spot and no longer rides up to the
+      // header's foot, so at 1,366 by 768 no room stays under it; it is read at the same width, the window made 1,000 tall for it.
+      await page.setViewportSize({ width, height: Math.max(height, 1000) });
+      await page.waitForTimeout(300);
       m = await page.evaluate(measure);
       const top = Math.ceil(m.rail.bottom) + 48;
-      const bottom = Math.floor(Math.min(m.card.bottom, height - 140)) - 4;
+      const bottom = Math.floor(Math.min(m.card.bottom, Math.max(height, 1000) - 140)) - 4;
       const x0 = Math.max(0, Math.floor(m.rail.left) - 40);
       const wide = Math.floor(m.card.left) - 2 - x0;
       if (bottom - top < 40 || wide < 40) faults.push(`${at}: no room under the box to read (${wide} wide, ${top} to ${bottom})`);
@@ -119,6 +128,7 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
         await page.evaluate(() => document.querySelectorAll('style').forEach((s) => { if (s.textContent.includes('visibility: hidden !important')) s.remove(); }));
         if (!drawn.equals(bare)) faults.push(`${at}: under the box the window is painted (${clip.width} by ${clip.height} at ${clip.x}, ${clip.y})`);
       }
+      await page.setViewportSize({ width, height });
       // (f) hidden: the column takes the room; the ribbon over no letter, control or rule
       await scrollTo(page, 0);
       await page.locator('.lk-dr > details > summary').click();
@@ -180,7 +190,9 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
     expect(faults).toEqual([]);
   });
 
-  test('a signed-out visitor\'s draft, which has nothing to show: no margin; the column the frame\'s whole width', async ({ page }) => {
+  // A MADE DRAFT'S BOX HOLDS ITS ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): the visitor's draft is no longer a page with nothing to
+  // show; the box stands for its actions (old: `expect(m.pin).toBe(false)`, for the chair's signing).
+  test('a signed-out visitor\'s draft: the box stands for its actions; the column the frame\'s whole width', async ({ page }) => {
     await page.goto('/create');
     await page.getByRole('button', { name: /^Forge a town/ }).click();
     await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
@@ -191,7 +203,7 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
         const b = (s) => document.querySelector(s)?.getBoundingClientRect();
         return { pin: !!document.querySelector('.lk-dr-pin'), frame: b('.lk-dr-frame'), column: b('.lk-sl-column') };
       });
-      expect(m.pin).toBe(false);
+      expect(m.pin).toBe(true);
       expect(Math.abs(m.column.left - m.frame.left)).toBeLessThanOrEqual(1);
       expect(Math.abs(m.column.width - m.frame.width)).toBeLessThanOrEqual(1);
     }

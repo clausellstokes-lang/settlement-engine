@@ -37,7 +37,7 @@ vi.mock('../../src/lib/analytics.js', () => ({
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 
-import { WizardOutputToolbar } from '../../src/components/generate/WizardOutputToolbar.jsx';
+import { WizardOutputToolbar, ForgeAgain, NewDraft } from '../../src/components/generate/WizardOutputToolbar.jsx';
 
 const settlement = { name: 'Ashford', tier: 'Village', population: 1200 };
 
@@ -57,8 +57,13 @@ function renderToolbar(props = {}) {
 describe('WizardOutputToolbar layering + controls', () => {
   test('all controls keep accessible names and stay reachable', () => {
     renderToolbar();
-    // Back / Regenerate / New Draft are the toolbar's own controls.
+    // Back is the bar's own control. "Forge again" and "New Draft" are this file's two verbs, which stand among the dossier's
+    // bookmarks' actions on a made draft (START-DRAFT-ACTIONS-2 unit 2; found there by tests/components/draftActionsInTheBox.test.jsx
+    // and e2e/draft-verbs-box.spec.js); drawn by themselves they keep their names.
     expect(screen.getByRole('button', { name: /back/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /forge again/i }), 'the verb has left the bar').toBeNull();
+    cleanup();
+    render(<><ForgeAgain handleGenerate={() => {}} /><NewDraft handleNewSettlement={() => {}} /></>);
     expect(screen.getByRole('button', { name: /forge again/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /new draft/i })).toBeTruthy();
   });
@@ -159,43 +164,15 @@ describe('Create-view sticky chrome: occlusion root-cause guards', () => {
   });
 });
 
-describe('WizardOutputToolbar mobile compaction (order W2-f)', () => {
-  // On mobile the three utilities (How it was made / Regenerate / New Draft)
-  // collapse into one "⋯" overflow menu so Back + name + trigger fit a single row,
-  // instead of a full-width third row wrapping under the name. Desktop is unchanged.
-  test('desktop shows the utilities inline, with no overflow menu', () => {
-    renderToolbar({ isMobile: false });
-    expect(screen.queryByRole('button', { name: /more draft actions/i })).toBeNull();
-    expect(screen.getByRole('button', { name: /forge again/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /new draft/i })).toBeTruthy();
-  });
-
-  test('mobile hides the utilities behind an "⋯" overflow menu that opens to reveal them', () => {
+describe('WizardOutputToolbar on a phone (order W2-f, then START-DRAFT-ACTIONS-2 unit 2)', () => {
+  // The three utilities that once collapsed into the bar's "⋯" menu on a phone stand among the dossier's bookmarks' actions, which
+  // a phone reaches through the docked row's "Actions" (e2e/draft-verbs-box.spec.js); the bar's menu left with them. Back and the name
+  // keep the bar's one row.
+  test('the bar keeps Back and the name alone, with no overflow menu', () => {
     renderToolbar({ isMobile: true });
-    // Back stays a first-class control; the utilities are behind the menu.
     expect(screen.getByRole('button', { name: /back/i })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /forge again/i })).toBeNull();
-    expect(screen.queryByRole('button', { name: /new draft/i })).toBeNull();
-
-    const trigger = screen.getByRole('button', { name: /more draft actions/i });
-    expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
-    expect(trigger.getAttribute('aria-expanded')).toBe('false');
-
-    fireEvent.click(trigger);
-    expect(trigger.getAttribute('aria-expanded')).toBe('true');
-    expect(screen.getByRole('menu', { name: /draft actions/i })).toBeTruthy();
-    // The SAME three utilities are now reachable inside the menu.
-    expect(screen.getByRole('button', { name: /forge again/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /new draft/i })).toBeTruthy();
-  });
-
-  test('Escape closes the overflow menu (keyboard dismissible)', () => {
-    renderToolbar({ isMobile: true });
-    const trigger = screen.getByRole('button', { name: /more draft actions/i });
-    fireEvent.click(trigger);
-    expect(trigger.getAttribute('aria-expanded')).toBe('true');
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(trigger.getAttribute('aria-expanded')).toBe('false');
-    expect(screen.queryByRole('button', { name: /forge again/i })).toBeNull();
+    expect(screen.getByText('Ashford')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /more draft actions/i })).toBeNull();
+    expect(screen.getAllByRole('button')).toHaveLength(1);
   });
 });
