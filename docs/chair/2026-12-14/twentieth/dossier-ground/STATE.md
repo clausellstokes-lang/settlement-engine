@@ -81,13 +81,46 @@ THE RULING'S CONDITION HOLDS: the change is the page's wrapper's own width rule;
 card's own content reflows to the narrower measure (19 px taller at 1366, 59 at 1920). No test pins the old width (the
 saved faces' tests by name green at DOSSIER GROUND 1's push; none red since). Nothing changed by this unit; no picture.
 
+### UNIT 5: THE RUNS (so far; the tip of unit 4, `7d7ba47423`)
+
+- THE SECURITY FOLDER'S FILES THAT MOUNT THE PAGE, BY NAME (26: every file under `tests/security` naming
+  `OutputContainer`, `SettlementDetail`, `SettlementDossierHero`, `GalleryFrame`, `PublicDossier` or `GenerateWizard`)
+  AND THE PAGE'S OWN TESTS (71 files naming the container, the saved page's hero, the wash's sheet, the dossier's
+  outline or its generator, outside `tests/security`, `tests/lint` and `tests/design`), one run: 95 files, 1,415
+  green, 4 skipped as written, 7 red in 6 files: `dossierPhoneFloorAllViews` (2), `peopleRollProves` (1),
+  `security/playerFilesAtRest` (f), the census's count pin (1), `dossierWordsHold` (1), `safetyReaderBytes` (1),
+  `governmentNameTwinPage127` (1). THE SAME SEVEN TITLES RED ON THE BASE WORKTREE at `fd61a405`: none is this lane's.
+- `tests/lint` AND `tests/design` WHOLE: 286 files, 65 red titles in 30 files on the tip and THE SAME 65 on the base
+  worktree (`comm` of the sorted titles: none only on either side). No title added.
+- THE ARROW HEADER'S MADE-SETTLEMENT CASE ("on a pinned dossier toolbar the Back button is painted over the feather"):
+  red on the tip AND on the base, before any dossier exists (Create's hero looked for as
+  `section[aria-label*="generator"]`, a label the tree no longer carries; LOOK CHROME 2 named it, T-38 point 5 (c)).
+- THE FIRST PAINT (the entry's static closure of a plain `vite build`, each file compressed alone and summed; raw /
+  gzip -9 / Brotli q11; the build deterministic, the tip built twice to the same bytes):
+
+| tree | raw | gzip | Brotli |
+|---|---|---|---|
+| the join's tip the ground began at, `6328c32b` | 1,307,929 | 411,469 | 344,588 |
+| this seat's base, `fd61a405` | 1,308,188 | 411,518 | 344,487 |
+| the tip, `7d7ba474` | 1,308,188 | 411,494 | 344,650 |
+
+  Against the base: raw equal, gzip -24, BROTLI +163; against the join's tip: raw +259 (the signed rows), gzip +25
+  (inside the signed +53), BROTLI +62. EVERY CHANGED BYTE of the closure is in `index`: lazy chunks' hashed file
+  names in its preload lists (`saveAdmission`, `settlementPendingEdits`, `pendingEditIntents` and others), the same
+  length, other characters; no code. A COMPRESSED FIGURE RISES: A KEPT STOP, sent to the chair (T-25 point 3).
+- NOT YET MEASURED: the dropped frames of a long tab (T-30 point 3 (g)).
+
 ### RESUME PLAN (DOSSIER GROUND 2; keep current at every push)
 
 A successor on another account starts here alone: fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, its start
 file and the chair's entries naming DOSSIER GROUND on `lane/chair-2026-11-08` (T-34 point 5, T-35 point 4), then this
 file. Units done: 1, 2, 3 (the chair told in three lines with the two pictures of `pictures-2/`; its word may strike
 head 12 for head 0 or another figure: a one-figure change in the generator's `dossier` row, then the generator run).
-Unit 4 measured (no change). NEXT: unit 5 (the runs, as DOSSIER GROUND 1's RESUME PLAN point 2 words them); unit 6 (at
+Unit 4 measured (no change). Unit 5 run but for the frames; STOPPED on the first paint's Brotli figure (the chair's
+word awaited; read the record for it). NEXT: the dropped frames of a long tab (the seventeenth chair's
+`site-ground/tools/scrollFrames.mjs` method: CPU slowed fourfold, 30 px a frame, three passes, a frame over 25 ms
+dropped; a made town's Services at 1440 on a production build of the tip, of `6328c32b` and a washed reading page);
+unit 6 (at
 most four proof pictures, the new page alone); unit 7 (the close). The browser case runs through a scratch config
 outside the tree: the repository's config with `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, workers 1,
 the first two web servers with `cwd` the repository, traces, video and screenshots off.
