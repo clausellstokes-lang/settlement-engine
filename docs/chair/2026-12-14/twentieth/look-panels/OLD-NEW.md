@@ -24,3 +24,27 @@ head). Seen: the word reads at both widths; nothing overlaps; no box is drawn.
 | Narrated was drawn in a violet and Raw in a brown of its own | Both in the page's inks (strong and secondary); the word tells them apart. |
 
 No word changed, added or cut.
+
+## Part 2: the saved page's head strip and the phase's chip (`SettlementDetail.jsx`, `settlement/PhaseBadge.jsx`)
+
+Where a person meets it: at the top of every saved settlement's page, above the dossier: "Back to list", the name, the
+phase ("Draft" or "Canon", with the count of events in canon, and "Clock-bound" where the world's clock holds it), the
+state ("Raw" or "Narrated"), the edited mark ("Edited · n"); on the Edit face also "Mark Canon" or "Reset", "Revert to
+Raw" and the toolbar's verbs.
+
+What changes: the strip no longer stands in a filled, edged box; it is a plain line on the page, closed by one hairline.
+The phase is a plain word in the page's ink (Draft in the entry's brown, Canon in the deepest ink), no longer a filled
+chip; "Clock-bound" and "Edited · n" are plain words too.
+
+Pictures: `pictures/p2-page-head-read-1366.png`, `pictures/p2-page-head-read-390.png` (the read face) and
+`pictures/p2-page-head-edit-1366.png` (the Edit face; its buttons are the shared button, LOOK SITE 1's, still rounded on
+this lane; the "Apply Saved Configuration" line under it is part 6). Seen: one line at a desk's width, the hairline
+under it; at a phone's width the state word stands at the right on the same line; nothing overlaps.
+
+| What the old one did | The new one |
+|---|---|
+| A filled, edged box held the strip | A plain line and one hairline |
+| An arrow drew beside "Back to list"; a turning arrow beside "Revert to Raw"; a pencil beside "Edited · n" | No icon (the look's law); the words and the controls are kept |
+| Draft and Canon were filled chips of their own colours (Canon light on dark green); Clock-bound a gold chip; Edited an edged slate mark | Plain words in the page's inks |
+
+No word changed, added or cut.

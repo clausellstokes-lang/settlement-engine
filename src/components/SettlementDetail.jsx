@@ -1,7 +1,7 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 // Drama (the theatre masks) is already in the first-paint icon set via the
 // Plot Hooks tab — reusing it for Session Mode adds no vendor-icons bytes.
-import {Link2, ChevronLeft, X, RotateCcw, Edit3, Share2} from 'lucide-react';
+import {Link2, X, Share2} from 'lucide-react';
 import ShareToGallery from './ShareToGallery.jsx';
 import Button from './primitives/Button.jsx';
 import IconButton from './primitives/IconButton.jsx';
@@ -484,9 +484,11 @@ export default function SettlementDetail({
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
       <style>{'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}</style>
-      <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:16,padding:'12px 14px',background:swatch['#F5EDE0'],border:`1px solid ${BORDER}`}}>
+      {/* THE NEW LOOK (LOOK PANELS 1, part 2): a plain line closed by one hairline, no box; pinned in
+          tests/components/lookPanelsPageHead.test.jsx. */}
+      <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:16,padding:'8px 0',borderBottom:'1px solid var(--oc-ink-hairline)'}}>
         <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-          <Button variant="secondary" size="sm" icon={<ChevronLeft size={13}/>} onClick={()=>{setDetail(null);setLinking(false);}}>
+          <Button variant="secondary" size="sm" onClick={()=>{setDetail(null);setLinking(false);}}>
             Back to list
           </Button>
           <span style={{fontFamily:serif_,fontSize:FS.lg,fontWeight:600,color:INK}}>{currentSettlement?.name || detail.name}</span>
@@ -506,7 +508,6 @@ export default function SettlementDetail({
             <Button
               variant="ai"
               size="sm"
-              icon={<RotateCcw size={12}/>}
               onClick={handleRevertToRaw}
               title="Removes the narrative."
             >
@@ -522,14 +523,12 @@ export default function SettlementDetail({
               title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written."
               style={{
                 display:'inline-flex',alignItems:'center',gap:4,
-                padding:'3px 9px',fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:800,
+                padding:'3px 0',fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:800,
                 fontFamily:sans,letterSpacing:'0.07em',textTransform:'uppercase',
-                background:'transparent',
-                color:swatch.ai,
-                border:'1px solid #5A6E82',
+                color:'var(--oc-ink-secondary)',
               }}
             >
-              <Edit3 size={10}/> Edited · {editedCount}
+              Edited · {editedCount}
             </span>
           )}
 

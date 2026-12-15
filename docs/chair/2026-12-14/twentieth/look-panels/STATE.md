@@ -47,6 +47,15 @@ Toast (`primitives/Toast.jsx`) has no importer: not built. `SettlementDossierHer
   `tests/ui/landingRealmTwins`, `tests/lint/refusalNoticeCoverage.walker`, `tests/build/landingFixtureForgeRoad`,
   `tests/ui/settlementdetail.smoke`, `tests/ui/dossierBarLive`. No reader's page mounts it (its importers are
   `SettlementDetail.jsx` and Home's `LandingArtifacts.jsx`), so no security case mounts it.
+- Part 2, the saved page's head strip and the phase's chip: `SettlementDetail.jsx`'s strip is a plain line closed by
+  one hairline (`var(--oc-ink-hairline)`), no box; the three icons it handed ("Back to list", "Revert to Raw", the
+  edited mark) are gone; the edited mark is a plain word. `PhaseBadge.jsx`'s chip and "Clock-bound" are plain words in
+  the root's inks. Guard: `tests/components/lookPanelsPageHead.test.jsx` (6 cases, on the smoke test's mount), red 4
+  of 6 at part 1's tip (the two of function green), green after; one plant (the strip's fill put back) reddened 1 and
+  is out, `SettlementDetail.jsx`'s sha256 equal (`b4e76ceb256dfbdb4753aaf03ff178fd3b4aca90b1491e57d257fda9c9677bca`).
+  Named: every test naming `SettlementDetail`, `PhaseBadge`, `Back to list` or `StateBadge` (41 files, list by
+  `grep -rlE`), 375 cases, green but the raw colour budget (re-pinned, below); 28 skipped are those files' own. No
+  reader's page mounts either file.
 
 ## FOR THE OWNER
 
@@ -58,13 +67,16 @@ Each part's words and pictures: `OLD-NEW.md`. No visible word changed, added or 
 |---|---|
 | `src/components/primitives/StateBadge.jsx` | part 1: the kinds' inks and the badge's inline rules |
 | `tests/components/lookPanelsStateBadge.test.jsx` | new: part 1's guard |
-| `tests/lint/rawColorLiteral.test.js` | line 127: BUDGET 1121 to 1107 (every lane of the look edits this line; the joiner measures the joined tree) |
+| `src/components/SettlementDetail.jsx` | part 2: the head strip's rules, three icons out of the strip (`lucide-react` import shortened) |
+| `src/components/settlement/PhaseBadge.jsx` | part 2: the phase's chip and Clock-bound as words; two theme imports out |
+| `tests/components/lookPanelsPageHead.test.jsx` | new: part 2's guard |
+| `tests/lint/rawColorLiteral.test.js` | line 127: BUDGET 1121 to 1107 to 1101 (every lane of the look edits this line; the joiner measures the joined tree) |
 
 Other lanes' files met: none changed. `tests/lint/proseNumerics.test.js` is red at the base (3 cases), the join's.
 
 ## FOR THE READER
 
-What each part reads on a reader's page: part 1 is mounted on no reader's page. It reads only its props (`kind`,
+What each part reads on a reader's page: parts 1 and 2 are mounted on no reader's page. It reads only its props (`kind`,
 `size`, `tooltip`, `suffix`) and the copy table, as before.
 
 ## SIGNED BY THE SEAT (N-96)
@@ -72,6 +84,7 @@ What each part reads on a reader's page: part 1 is mounted on no reader's page. 
 | file | old | new | cause |
 |---|---|---|---|
 | `tests/lint/rawColorLiteral.test.js` BUDGET | 1121 | 1107 | part 1 took out the 14 hex literals of StateBadge's kinds (12 in four kinds' grounds, edges and inks; 2 inks of the two translucent kinds) |
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1107 | 1101 | part 2 took out the 6 hex literals of PhaseBadge's two phases |
 | part 1's inks by kind | | | a choice between honest readings: each kind takes the nearest of the page's inks (draft and pre-play the entry's brown, canon the deepest ink, a pending event the rubric, narrated the strong ink, raw the secondary ink); the label stays in sentence case, as the label ladder of 2026-09-18 set it |
 
 ## FOR THE ONE SIGNING
@@ -81,7 +94,7 @@ colours each became one root ink); no sheet was added.
 
 ## NOT BUILT, BY NAME
 
-Parts 2 to 9 of the table, in that order. Toast (no importer).
+Parts 3 to 9 of the table, in that order. Toast (no importer).
 
 ## RESUME PLAN
 
