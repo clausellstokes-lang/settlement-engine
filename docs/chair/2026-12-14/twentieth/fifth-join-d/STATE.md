@@ -58,7 +58,7 @@ the 14 px desk type, the plain "Visit" button) git merged by itself. The `create
   the same five cases red at the base and the tip (its three budgets stand below both trees).
 - THE THREE GATES: run by the push's hook, read through its log.
 
-### BATCH TWO: merge 4, made 10:08 to 10:10 UTC upon batch one's pushed tip `1002e7df6d82`. MADE AND NOT PUSHED: its security run was not read whole when the chair's line came (below); its merge commit `0cdc67e9ddcd` lies in this seat's container alone, on no remote
+### BATCH TWO: merge 4, made 10:08 to 10:10 UTC upon batch one's pushed tip `1002e7df6d82`, AT `2b0b9a25`, A SHA THE CHAIR HAD REPLACED (VOID; the next batch is RESUME PLAN point 4). MADE AND NOT PUSHED: its security run was not read whole when the chair's line came (below); its merge commit `0cdc67e9ddcd` lies in this seat's container alone, on no remote
 
 | n | lane | sha merged | merge commit | collisions, and how each was settled |
 |---|---|---|---|---|
@@ -131,24 +131,46 @@ first paint. THEREFORE NOTHING OF BATCH TWO IS PUSHED.
 1. Read COMMON-TWENTIETH.md and `prompts/START-JOIN-LOOK-FIRST.txt` on the record whole, then T-49 points 12 and 13 of
    the chair's file and every newer entry naming FIFTH JOIN D or `lane/fifth-join-d-2026-12-15`; then this file.
 2. A full clone (`git fetch --unshallow origin`), `npm ci`. The base's figures: UNIT 1 above.
-3. BATCH ONE (merges 1 to 3) IS PUSHED: the merges at `c24a12a6ed91`, this STATE upon it. BATCH TWO (merge 4) IS
-   NOT ON THE REMOTE. REMAKE IT (minutes): upon the branch's pushed tip, `git merge --no-ff --no-commit
-   2b0b9a25c2da7c210e3ffed02516a642896f8c40`; three files conflict. `src/components/home/LandingArtifacts.jsx` (9
-   hunks) and `src/components/home/LandingBelowFold.jsx` (5 hunks): take the first parent's side (the landing's lines)
-   in every hunk, then in `LandingBelowFold.jsx` drop `R` from the theme import (`FS, SP, ELEV, sans, serif_,`);
-   eslint clean on both. `tests/design/deepCraftKillList.test.js` (4 hunks): take the first parent's side, then set
-   `borderRadius` 46, `rgbaLiterals` 144, `tintedCallouts` 151, `boxShadow` stays 49 (the file then reds exactly
-   `borderRadius` 47 over 46 and `boxShadow` 50 over 49, the join's own one each). Then the reads of point 5 whole,
-   the security folder by rule (c) for `sessionNoticesReadThePage` (its file alone three times; the folder whole with
-   one worker: allow it well over an hour), then push.
-4. NEXT: `lane/site-page-gallery-2026-12-08` and `lane/site-page-compendium-2026-12-08`, each at the sha the chair names
-   by message alone (T-50 point 3 (c) names the compendium's close at `2c5ca30d03d3`, but a lane is merged only at a
-   sha a message names to this seat).
-4b. THE CHAIR'S WORDS TO THIS SEAT BY MESSAGE ALONE (T-51 is the chair's newest entry): its message at the line
-   (11:31 UTC on 2026-12-15): STOP; a merge half made is abandoned; a batch whose security run is not read is not
-   pushed (a run that will read within ten minutes is waited for and read by the rules); push what has passed, by the
-   hook; this STATE with its RESUME PLAN; one line `FIFTH JOIN D 1 STOPPED <sha>` and what lies local; start nothing
-   new. No other message of the chair's reached this seat.
+3. BATCH ONE (merges 1 to 3) IS PUSHED: the merges at `c24a12a6ed91`, this STATE upon it. NOTHING ELSE IS ON THE
+   REMOTE. THE LOCAL MERGE 4 (`0cdc67e9ddcd`, look-site at `2b0b9a25`) WAS MADE AT A SHA THE CHAIR HAD ALREADY
+   REPLACED: the chair's messages below reached this seat only after its stop. IT IS VOID: do not remake it at
+   `2b0b9a25`.
+4. THE NEXT BATCH, AS THE CHAIR NAMED IT (one batch may hold every merge left, by the chair's change of method, 09:12
+   UTC; one security run at its tip before its push; T-49 point 12 (d) (ii) for a newly red case; NO TEST CHANGED,
+   SKIPPED OR GIVEN MORE TIME, NO TREE WITH A NEWLY RED SECURITY CASE PUSHED ANYWHERE). Merge in this order, upon the
+   branch's pushed tip, each at the sha named and at no other (read each lane by name first; take a later tip only
+   when the chair names it):
+   (a) `lane/look-site-2026-12-14` at `b0ea45552db56ca2529a3707268d9089de01b887` (LOOK SITE 5's close, read by the
+       chair: PASS; it holds `2b0b9a25`, the About page's five steps `599c2641`, the route's error box `ae4d0d77`).
+       Expect the same three conflicts this seat met at `2b0b9a25`, settled as written in the batch two section above
+       (the landing's lines whole in all 14 hunks of `home/LandingArtifacts.jsx` and `home/LandingBelowFold.jsx`; `R`
+       dropped from the latter's theme import if unused; `deepCraftKillList` each figure MEASURED on the merged tree,
+       a ceiling never rising, the join's own one over each of `borderRadius` and `boxShadow` left red); anything the
+       three later commits bring is read anew.
+   (b) `lane/site-page-compendium-2026-12-08` at `119f80b6d7821725e8afed86fcdcfc122f6b1b65` (the chair named
+       `1a72dfb6`, `0faba4d7`, `c93a5b02`, `f8ceb5d5` in turn as its builders pushed; then `ef589e80` and `119f80b6`,
+       COMPENDIUM 14's unit 5 and the index under a search, each read and SIGNED by the chair "for your next batch
+       after the one in hand"; `119f80b6` replaces `ef589e80`). Its signed falls: the phone census's row for the page
+       180 to 156, raw colours 1083 to 1074 (on its own tree; measure at the merge).
+   (c) `lane/site-page-gallery-2026-12-08` at `a840e65356f000e3faf1061753d1d4031596950c` (SITE-PAGE GALLERY 8's
+       close; read and SIGNED by the chair; its first paint figure to the one signing).
+   (d) `lane/site-page-landing-2026-12-08` at `371316b3089c5ae4701d4e9a767a07e423dc9d05` (LANDING 10, the strict
+       pass's unit A: the forty ruled lines `293c8e20`, the member's face `c1137389`, row 33 "Forge your own <name>"
+       `371316b3`; each read and SIGNED by the chair; `371316b3` replaces the two before it). ITS MEETING WITH CREATE in
+       `generate/FoundingWorlds.jsx`: keep both, the landing's face of the heading AND the ruled word, which reaches
+       /create's strip. Its STATE leaves one line pin of `proseNumerics` for the joiner.
+   The batch then read whole by point 5 and pushed the moment its security run reads green by the rules.
+4b. THE CHAIR'S WORDS TO THIS SEAT BY MESSAGE ALONE (T-51 is the chair's newest entry on the record), each in short:
+   (08:49 UTC) the compendium named at `1a72dfb6`; do not wait for the Gallery. (09:10) look-site at `599c2641` in
+   place of `2b0b9a25`; the compendium at `0faba4d7`. (09:12) A CHANGE OF METHOD: a batch may hold every merge left;
+   push batch one at once, then one batch of all the rest. (09:23) look-site at `ae4d0d77`. (09:57 and 10:08)
+   look-site at its close `b0ea4555`, NOT `2b0b9a25`; the compendium at its tip read by name. (10:47) the compendium
+   final at `f8ceb5d5`; LANDING 10 builds unit A, each push named when read. (10:49) the Gallery named at `a840e653`.
+   (11:06, 11:11, 11:19, 11:20, 11:26) for the batch after the one in hand: the landing at `293c8e20`, then
+   `c1137389`, then `371316b3`; the compendium at `ef589e80`, then `119f80b6`. (11:31) THE LINE: stop; a merge half
+   made is abandoned; a batch whose security run is not read is not pushed; push what passed by the hook; this STATE;
+   one line; start nothing new. ALL BUT THE LAST REACHED THIS SEAT ONLY AFTER IT HAD STOPPED, which is why its local
+   batch two used the replaced sha.
 5. AT EVERY BATCH'S TIP: the security folder whole by name, once (234 files, about 30 minutes, in the background with
    its exit code in its own log); a red not the join's own read by rule (c); the three gates; `tests/lint` and
    `tests/design` whole, each red file run again at the base in a scratch worktree to class it; the first paint's three
@@ -158,4 +180,4 @@ first paint. THEREFORE NOTHING OF BATCH TWO IS PUSHED.
    made is abandoned, never pushed. A successor on another account starts from this STATE alone.
 
 FIFTH JOIN D 1 STOPPED at the chair's line (11:31 UTC on 2026-12-15): batch one pushed with this STATE; batch two (merge 4)
-made and read in part, NOT PUSHED, to be remade by point 3; the gallery and the compendium never named by message.
+made and read in part, NOT PUSHED and void (the replaced sha); the next batch is point 4 of the RESUME PLAN.
