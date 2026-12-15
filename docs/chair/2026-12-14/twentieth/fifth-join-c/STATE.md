@@ -31,6 +31,35 @@ merged apart. Neither lane changes a file under `tests/security` or under `supab
 
 COLLISIONS SETTLED BY THIS SEAT UNDER THE START FILE'S (d): none in batch one.
 
+### BATCH TWO (the chair's messages of 09:12, 09:23 and 09:28 UTC: a batch may hold every merge left; both lanes' newer tips in ONE batch, whatever stands on them, read by name), made 09:57 to 09:58 UTC upon `318f9a060b2a`
+
+Both lanes read by name at 09:57 UTC, each a plain descendant of the sha batch one merged, each with a change under
+`src`, neither changing a file under `tests/security` or `supabase`. The ground's lane stood past the sha the chair's
+message named (`269aae9f2323`, the dark bars' first fade): at its close `955cb83e0642` (units 2 and 3 and the footer's
+strip, DOSSIER GROUND 5 closed at its line), taken as it stood by the chair's word "whatever stands on the two lanes".
+
+| n | lane | sha merged | merge commit | collisions, each settled |
+|---|---|---|---|---|
+| 3 | the draft's actions, `lane/draft-actions-2026-12-15` (DRAFT ACTIONS 4 unit 2: the bar's name and its line, the saved state without its mark, one card at the corner) | `b1ac4bc75ecd49ea2b106a2cfa7dd9a473813e25` | `ed5bc6eea624` | NONE: git's own merge (the tree equal to `git merge-tree`'s, `f66ac08e437b`) |
+| 4 | the ground, `lane/dossier-ground-2026-12-14` (DOSSIER GROUND 5: the dark bars fade; the box's far side and foot read straight; the footer's strip fades at its head) | `955cb83e064270c2bbebf769178205150ad4f20a` | `83a680d0584d` | ONE, UNDER `src`, SETTLED BY (d), below. Every other file the merge brings is blob-equal to the ground's tip (18 of 19). `DossierRail.jsx`: the ground made no change to it after batch one's sha, so it stands as the draft actions' side, as the chair's preview has it |
+
+THE SETTLEMENT, OLD BESIDE NEW: `src/components/generate/WizardOutputToolbar.jsx`, the made draft's dark bar, a file of
+the draft actions' lane's page (its form stands). THE DRAFT ACTIONS' SIDE: the bar's helpers (the seam's pin, "Back" as a
+quiet verb, the look's tokens for the name and its line, `ForgeAgain` and `NewDraft` exported to the box's actions); the
+lazy drawer and its imports gone with the three verbs. THE GROUND'S SIDE: `const SimulationDrawer = lazy(...)` and
+`const BAR_GROUND = linear-gradient(to right, INK, INK_DEEP)`, the bar's fade reading `BAR_GROUND` at two places
+(`--dark-bar-ground` and the painted ground's fallback, merged by git outside the conflict). SETTLED: the draft actions'
+side whole, with the ground's one `BAR_GROUND` line after it; the ground's lazy drawer line out with the drawer the other
+side took out (no reader of it remains; `lazy`, `Suspense` and `chromeFontSize` are not imported on the merged tree and
+nothing reads them). The merged file is the draft actions' tip plus the ground's fade alone. It meets the chair's own
+settling in its preview (09:28 UTC message), checked, not taken on trust. The outline generator's check: OK, 9 outlines
+(09:58 UTC).
+
+THE SECURITY FOLDER WHOLE, BY NAME, ONCE, AT BATCH TWO'S TIP `83a680d0584d` (234 files, 09:58 to 10:28 UTC): 231 green, 1
+skipped, 2 red, 2,894 of 2,897 cases green: THE JOIN'S OWN TWO ALONE. NO SECURITY CASE GREEN AT THE BASE IS RED AT THIS
+TIP. Pushed at once on that read, by the chair's order (09:12 UTC: push, say the tip); the hook runs the three gates.
+`tests/lint`, `tests/design` and the first paint at this tip follow the push, in this STATE's next push.
+
 ## THE BATCH'S TIP: THE ONE SECURITY RUN AND THE GATES
 
 THE SECURITY FOLDER WHOLE, BY NAME, ONCE, AT `03dd532c67a7` (every test file under `tests/security`, 234 files, 08:45
@@ -92,7 +121,8 @@ STATE for the one signing); LISTED, NOT TAKEN.
 
 ## SIGNED BY THE SEAT (N-96)
 
-Nothing yet.
+- Batch two's order (N-96 (b), the order of work): the draft actions' newer tip first (it meets this branch with no
+  conflict), then the ground's, so that the one collision is met once, in merge 4. Either order meets the same file.
 
 ## RESUME PLAN (kept current; a successor on another account starts here alone)
 
@@ -103,10 +133,12 @@ Nothing yet.
    and 2 above). The batch tip's figures above are the successor's base (COMMON point 16 (d)): the security folder the
    join's own two alone; the 76 red titles of `tests/lint` and `tests/design` equal to the base's; the first paint as
    tabled. A red file of a later batch is classed by running it at this tip in a scratch worktree outside the repository.
-3. NEXT, by the chair's message alone, each at the sha it names: the later pushes of the two lanes (the dark bars' fade
-   and the box's own outline, DOSSIER GROUND 5 on `lane/dossier-ground-2026-12-14`; the name and its line and the saved
-   page's head strip, DRAFT ACTIONS 4 on `lane/draft-actions-2026-12-15`), at most three merges a batch, each batch
-   pushed the moment its one security run is read, one line to the chair per batch.
+3. BATCH TWO IS PUSHED (merges 3 and 4 above, the ground at its close `955cb83e0642`, the draft actions at
+   `b1ac4bc75ecd`). NEXT, as the chair names each push of the two lanes by message (the bar's rework on the ground's
+   lane under its successor; the box and the ribbon held at one spot on the draft actions' lane): read both lanes BY
+   NAME, take whatever newer tip stands on each (a plain descendant with a change under `src`) in ONE batch (the chair's
+   amendment of 09:12 UTC: a batch may hold every merge left), one security run at its tip, push, say the tip. A
+   collision in `WizardOutputToolbar.jsx` again: the draft actions' form, the ground's fade lines kept upon it.
 4. THE OWNER'S WORD: the bookmarks' box and the ribbon float under the header at every depth of scroll and fade at the
    page's foot, built and measured true on the chair's preview. A settlement that would change it is a STOP.
 5. At the chair's stop: push what passes the gates, say the tip in one line; a merge half made is abandoned.
