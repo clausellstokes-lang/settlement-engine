@@ -156,6 +156,8 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
   tab's row beside it; at most four; its plants) LEFT, its whole subject the Economics twin, now the live tab; in its
   place one line holding the look-twin mark's count at none. The form T-34 point 8 (b) signed for the layer walker's twin
   arm, taken here for the same twin (COMMON point 16 (b), the cheaper honest reading); overruled at the chair's word.
+  SIGNED BY THE CHAIR (T-37 point 4 (b), with every move of C 3 up to `c839f1524f`, read: test files alone, nothing
+  under `src` or the security folder). The later pushes (from `2d3275971`) are not yet read.
 
 ## C 3: RESUME PLAN (for a successor on another account, alone)
 
