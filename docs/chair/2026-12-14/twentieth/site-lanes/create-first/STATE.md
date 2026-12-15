@@ -1,4 +1,52 @@
-SITE-PAGE CREATE FIRST 8 CLOSED AT ITS LINE (2026-12-15): UNITS (a) TO (g) DONE; THE CHAIR'S RULING OF 16:03 UTC (THREE UNITS) LEFT TO THE SUCCESSOR, IN THE RESUME PLAN
+SITE-PAGE CREATE FIRST 9 AT WORK (2026-12-15): UNITS (a) AND (b) DONE; (d), (e), (f) TO COME (the RESUME PLAN OF SEAT 9 below governs)
+
+# SITE-PAGE CREATE FIRST 9 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
+
+Seating message: `docs/chair/2026-12-15/twenty-first/seats/` on the record; its point 5 holds this seat's units (a) to
+(f): (a) the base; (b) the ruling's unit 1 (case 744 retired); (c) the ruling's unit 2 WITHDRAWN (case 735 is NOT
+re-aimed: the owner struck the words it would be aimed at; the signed-out save will read "Save to Library" when DRAFT
+ACTIONS' unit lands on its own lane; it stays red by name and is LISTED for DRAFT ACTIONS); (d) the money row; (e) the
+gauge's meeting at 390; (f) the close. Start file `prompts/START-SUCCESSOR.txt` (sha256 matched).
+
+## UNIT (a), THE BASE (17:26 to 17:28 UTC)
+
+- The lane's tip read by name: `fb8f98777e9e4551fa38bc114a9db181caa7e51d`, equal to the seating message; checkout
+  equal. History unshallowed. `npm ci` exit 0. Seat 8's base figures stand (N-96 (d)).
+- The chair's file read at `15b84bfc4`: no entry newer than X-3 names this lane.
+
+## UNIT (b), CASE 744 RETIRED (17:28 to 17:32 UTC)
+
+SIGNED BY THE SEAT (N-96), by the chair's ruling of 16:03 UTC (X-3 point 2 (c)):
+
+| | Old | New |
+|---|---|---|
+| The case | `e2e/signin-one-container.spec.js` line 744, "held: at the cap, each tier card's "Sign in (free)" and the footnote's "Sign in" open sign in" | RETIRED; replaced by "a visitor keeps the header's sign-in" in `e2e/create-first-screen.spec.js` (line 109, at 1,440 and 390) |
+| The describe's lead comment | names the tier cards' and the footnote's "Sign in" as held | names the wizard's refusal alone as held, and the retirement with its replacement |
+
+What the retired case held besides the footnote: each tier card's "Sign in (free)" opens sign in. No other case of
+the spec holds that opener now (`AnonTierTeaser.jsx`, not this lane's file): LISTED for the floor's own lane.
+
+THE RUNS (scratch config; the container's browser; traces off; chromium; one worker), the describe "SIGNIN 16 E-32
+point 3": BEFORE, 727 and 759 green, 735 and 744 red (seat 8's causes). AFTER, 728 and 745 green (the same cases,
+moved one line by the comment), 736 red (case 735, LISTED for DRAFT ACTIONS: its finder reads "Save this ... Free
+account", the tree prints "Save with a free account", and the words move to "Save to Library" on that lane). The
+replacement's spec `e2e/create-first-screen.spec.js`: 4 of 4 green.
+
+## RESUME PLAN OF SEAT 9 (it governs; a successor on another account starts here)
+
+1. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, this seat's seating message under
+   `docs/chair/2026-12-15/twenty-first/seats/`, the chair's `CHAIR-HANDOFF-TWENTY-FIRST.md` (entries newer than X-3
+   that name this lane), then this file.
+2. `git fetch --unshallow origin`; `npm ci`. Units (a) and (b) DONE and pushed.
+3. (d) THE MONEY ROW (seat 8's section "THE CHAIR'S RULING OF 16:03 UTC", unit 3, as written): red first, one plant,
+   pushed alone. (e) THE GAUGE'S MEETING AT 390 (the seating message's point 5 (e)): red first by a browser case,
+   at 390 and 360, every station's words 4 px or more clear of every drop line and of each other, nothing under 14 px,
+   nothing changed at a desk; STOP with the measure if a word or what the gauge shows must change. (f) the close:
+   `SITE-PAGE CREATE FIRST 9 BUILT <sha>`, the files touched by name, the joiner's list as seat 8's.
+4. NOT THIS LANE'S: case 735 (DRAFT ACTIONS), case 615 (the Guide), the strict pass's unit C, the plain pass, the
+   Button primitive's sizes, `AnonTierTeaser.jsx`, the header, the footer, the bottom bar, the made draft's page.
+
+# (seat 8 closed) SITE-PAGE CREATE FIRST 8 CLOSED AT ITS LINE (2026-12-15): UNITS (a) TO (g) DONE; THE CHAIR'S RULING OF 16:03 UTC (THREE UNITS) LEFT TO THE SUCCESSOR, IN THE RESUME PLAN
 
 # SITE-PAGE CREATE FIRST 8 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
 
