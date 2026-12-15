@@ -91,11 +91,13 @@ Pricing, the Guide, the Roadmap, Terms, Privacy, and the footer's "Feedback & su
   both; restored, sha256 shown equal. Named runs after: the eight files that import the sheet, the voice walker and
   the kill list: green.
 
-## UNIT 2d, AN ICON-ALONE CONTROL PRINTS A WORD (T-42 point 4 (c))
+## UNIT 2d, AN ICON-ALONE CONTROL PRINTS A WORD (T-42 point 4 (c)); ITS TABLE IS FOR THE OWNER'S VETO
 
 The word is the shortest plain word its spoken name begins with; each spoken name is unchanged by one letter. Each is
 the shared button (`primitives/Button.jsx`) in its quiet form (`variant="ghost"`); handler, condition, place and order
 in the tab sequence unchanged.
+
+FOR THE OWNER'S VETO (the chair's message of 03:42 UTC, point 4): the table below, every word old beside new.
 
 | where (file) | old (drawn) | new (printed) | spoken name, unchanged |
 |---|---|---|---|
@@ -166,7 +168,7 @@ lazy sheet; the account's pages, the Library and the purchase's sheet are lazy).
 
 ## NOT BUILT, BY NAME (LOOK SITE 2)
 
-Nothing of the start file's units. Named for others: the shared dialog's close on the footer's Feedback sheet (LOOK
+Nothing of the start file's units. OWED after the close: the RESUME PLAN's points 4 and 5. Named for others: the shared dialog's close on the footer's Feedback sheet (LOOK
 PANELS 2); the avatar stays (T-42 point 4 (f)); the two fills of unit 2's table (the subscription card's tinted
 head band, the purchase packs' filled discount tag), listed, not ordered.
 
@@ -186,7 +188,31 @@ head band, the purchase packs' filled discount tag), listed, not ordered.
    The measure scripts were in scratch and are lost: write one that reads each drawn element's computed corners,
    shadow and box, every svg and every lone glyph (a lone glyph is a leaf whose text is one to three characters with no
    letter or digit).
-4. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair in
+4. OWED TO THE CHAIR, received by message after this seat's close (the chair's message of 04:17 UTC on 2026-12-15),
+   written here word for word so none is lost; the chair's file carries them in its next entry:
+   "FOUR FINDS ON THAT LIST.
+   1. THE ROW'S VERB "Open" stands in a boxed, tinted button while "Delete" beside it is a plain word. The row's verbs
+   are the kit's words, the first the heavier; no tinted box.
+   2. THE CONTROL BESIDE "Open" is an icon alone: it prints "More" (T-42 point 4, already yours).
+   3. THE SEARCH FIELD'S GROUND is white on the paper. It takes the paper's token, or the kit's field form; measure
+   which the kit already has and take it.
+   4. A WORDING CURE THE CHAIR RULES (the plain surface; old beside new is shown to the owner): THE STATUS OF A SAVED
+   SETTLEMENT NOT YET CANON PRINTS "Saved", NEVER "Draft". Old: "Draft" (`src/components/settlements/SettlementCard.jsx`,
+   its two places). New: the lifecycle's own label for that stage, read from `lifecycle.labels` in `src/copy/en.js`
+   ("Saved"), as the saved page's dark bar prints it; "Canon" as now. The stored phase and its names do not change: the
+   printed word alone. A reader who has just saved must not be told his settlement is a draft. Measure first which
+   tests pin the old word and re-aim them by form on T-25 point 2's conditions; a line under the security folder is a
+   stop.
+   NOT A FIND: the small mark before a settlement's name is its own generated seal; it stays."
+   Find 2 is BUILT (unit 2d, `8b63a84731`). Finds 1, 3 and 4 are NOT BUILT: a successor's.
+5. ALSO OWED, by the chair's message of 03:42 UTC point 3: "Where a sheet draws its own close, it is yours: match the
+   form the export's sheet took on the panels' lane (`42b4666f83ed1871f565b7b14bc7d5fa2dcdba4f`)". That form is a
+   plain verb: a word in the page's ink, underlined, no box (`verbStyle` in that commit's `ExportSheet.jsx`). This
+   seat drew the two closes (`AuthModal.jsx`, `PurchaseModal.jsx`) as the shared button's quiet form in the band's
+   gold, reading point 4 (c)'s "the shared button's quiet form" for every word: NOT YET MATCHED to the export's verb.
+   A successor matches them (on the dark band the word takes the band's own gold, not the page's ink, so it reads),
+   keeps the 44px floor at a phone's width, and re-aims `lookSiteIconWords` and `lookSitePurchaseSheet` by form.
+6. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair in
    one line.
 
 # LOOK SITE 1: STATE (closed at `af5b04192c2a`; kept below as history)
