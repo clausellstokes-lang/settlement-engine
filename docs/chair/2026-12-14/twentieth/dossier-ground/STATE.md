@@ -138,8 +138,12 @@ stands; the bars' own gentler noise; a made draft's bar at rest beside no paper)
 2. FIRST, BEFORE ANYTHING BELOW: THE CHAIR'S MESSAGE TO DOSSIER GROUND 5 (received after the footer's push at
    `3b41b577`, about 09:50 UTC), NOT BEGUN BY THIS SEAT, at its line. IT REPLACES unit 2's own mask as the bars' form
    (the bar's own layer, its generated row `dossier-bar` and `--wash-bar`, its sticky toolbar's fade) and the chair's
-   points A and B of its earlier messages (THIS SEAT NEVER RECEIVED THOSE EARLIER MESSAGES: its turn did not end between
-   its pushes; read them on the record). Point C (the footer's strip) stands as it was. The owner's words, verbatim: (1)
+   points A and B of its earlier messages (queued at 09:22, 09:28 and 09:41 UTC; they reached this seat only after its
+   close, its turn not having ended between pushes). Point C (the footer's strip) stands as it was and is built. Of
+   those messages one point is not of the bar and stands: the chair's look at `269aae9f` saw INSIDE THE BOX'S CLOUD A
+   LIGHTER RECTANGLE WITH STRAIGHT EDGES (at 1,440 about x 32, and the box's top and foot). That is the cause unit 3
+   cured (the box's table at 6 and 94 in the hundred: a faint rectangle and a step at the box's edge), pushed after that
+   look: the successor confirms on the joined page that no straight edge of any layer of the box shows. The owner's words, verbatim: (1)
    "Wait I was wrong about this one: And the black bar should also stay in its relative position as well on the page.
    Instead, the black bar should no longer be floating and sticking on the page. That was the disconnect." (2) "The black
    back and the paper should be considered one and the same as in the continuous transition even with the fade should be
