@@ -1,6 +1,6 @@
 # LOOK NOTES B 1: STATE (lane `lane/look-notes-b-2026-12-15`)
 
-Written 02:41 UTC on 2026-12-15; unit 2 added 02:49 UTC (clock read by `date -u`). Seat: LOOK NOTES B 1, a builder of the twentieth chair, SECURITY
+Written 02:41 UTC on 2026-12-15; unit 2 added 02:49 UTC; unit 4 added 03:03 UTC (clock read by `date -u`). Seat: LOOK NOTES B 1, a builder of the twentieth chair, SECURITY
 CLASS BY GUARANTEE. Start file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-NOTES-B-1.txt` on the chair's record
 at `62fdf36c24518f3e22b99a3bfc8adfe0692ec205` (sha256 `08a85905...a2bf2`, matched), by pointer to
 `START-LOOK-NOTES-1.txt` (its unit 1, the notes' own tab, is NOT this lane's) and `LOOK-ALL-COMMON.txt` (its point I.3
@@ -13,7 +13,7 @@ replaced by T-32 point 3).
 | 1 | The base | DONE (this push) |
 | 2 | The Chronicle (`src/components/new/tabs/ChronicleTab.jsx`) rebuilt in place | DONE (pushed with this STATE) |
 | 3 | Its pictures (at most four, new form only, site faces) and its table in `OLD-NEW.md` | DONE (pushed with this STATE) |
-| 4 | Versions (`src/components/settlement/VersionsTab.jsx`), the maker's alone | not begun |
+| 4 | Versions (`src/components/settlement/VersionsTab.jsx`), the maker's alone | DONE, the tab's own file (pushed with this STATE); its comparison panel NOT BUILT (below) |
 | 5 | Section heads' addresses (T-34 point 3 (e) with T-36 point 7 (d)) | not begun |
 | 6 | The close | not begun |
 
@@ -94,6 +94,46 @@ and compared case by case.
 - NO WORD CHANGED, ADDED OR CUT. Every word the old tab printed, the new prints, in the old order: the day, the title, the
   source word, the summary, the chain, "Affects", "Because". The source's hover words stay on the word.
 
+## UNIT 4, VERSIONS
+
+- THE MEASURE. Versions is the maker's alone: the dossier registers it only with an owning save and never on the player
+  view (`OutputContainer.jsx`, `liveSaveEntry && !playerView`); no file under `tests/security` names its path; the case
+  that holds the guarantee is `tests/security/houseChosenClausesOnPlayersPage.test.jsx` (its router census lists
+  `versions` among the cases no players' page mounts), run by name before (15 of 15) and after (15 of 15), not touched.
+  Its states: the flag off (one line); a saved town (the head "Timeline" and its count, the errors, the snapshot lever,
+  the comparison when two are picked, the moments newest first with their kind and time, each snapshot's "Revert to
+  this snapshot" and "Compare", the confirm "Confirm? Reverting creates a new snapshot first." with "Revert" and
+  "Cancel"); an unsaved town (its line in the lever's place); no history yet (its line); and under every state the
+  generation receipt. It prints ONE section head ("Timeline"), which now carries its address (`versions-timeline`);
+  under four heads the frame makes no list (R9), so unit 5 is met for it.
+- THE FORM. A kit page; "Timeline" the kit's section head with its count beside it; each moment the kit's entry, its kind
+  and time in the margin key (the same words, "Snapshot · Mar 1, 2026, 10:00 AM"), its label the entry's name; every
+  action the kit's verb (the compare's pressed state the verb's own `pressed`); the typed name on the kit's ruled slip
+  (`.lk-search`, the search's form); errors and the confirm's words in the kit's rubric ink; the generation receipt the
+  kit's entry on a kit page of its own after the timeline, its test hook `generation-receipt` kept (T-25 point 2 (a)),
+  so the block law's case (the receipt the last block, never the first) holds untouched. Its own sheet
+  `src/styles/organicVersions.css`. Every read moved unchanged into `src/components/settlement/versionsView.js`;
+  `buildVersionTimeline` stays importable from `VersionsTab.jsx` under its name. EVERY RESTORE AND ITS CONFIRM ARE AS
+  THEY WERE: the same two steps, the same words, the same store calls (`revertToSnapshot`, `recordSnapshot`), and no
+  test of a restore touched.
+- RED FIRST. `tests/ui/versionsLookMount.test.jsx` (new): a saved town (the head with its address, six moments, every
+  action a verb, the confirm in verbs, the receipt an entry), an unsaved town with no history, the flag off. Red 3 of 3
+  on the base; green 3 of 3 after. ONE PLANT (an inline left edge put back on the moments, the old line's rule)
+  reddened 1 of 3; out, the file's sha256 equal (`7813ae63...9272` before and after).
+- THE NAMED TESTS AFTER, security first: the four security files as at the base (20, 8, 15, 8 of 9 with the base's own
+  red). NO LINE UNDER `tests/security` CHANGED. Of 33 files: every red is the base's own, case for case, but one that
+  GREENED (`deepCraftKillList` borderRadius, 78 to 77, at its ceiling: the old line's round dots left) and the raw
+  colours' exact count, banked (below). `versionsTab.test.jsx`'s compare case waits one second for the lazy comparison
+  panel: alone and cold it is red on the OLD tab as on the new (measured with the old file put back and taken out
+  again); in the named run it is green.
+- NO WORD CHANGED, ADDED OR CUT.
+- SIZES. A build of the lane's tree (exit 0): the tab's own chunks `ChronicleTab` 5,896 raw bytes and `VersionsTab`
+  13,492; a walk of the first paint's static closure from `dist/index.html` finds none of this lane's code, sheets or
+  words in it (no file of the first paint was changed). `npm run verify:dist` on that build: 19 reds, NONE naming a file
+  of this lane (the first paint's budgets, the landing fixture's freshness, two sentinels); not measured at the base in
+  this sitting, so listed here and not claimed as the base's: the joiner's measure decides. No chunk pin of these two tabs
+  exists to take again.
+
 ## FOR THE OWNER
 - The Chronicle in the new look: four pictures of the new form and the table of what the old one did that the new one
   does not, in `OLD-NEW.md` beside this file.
@@ -107,22 +147,32 @@ and compared case by case.
 | `tests/ui/chronicleLookMount.test.jsx` | new: the mount guard |
 | `tests/lint/nameListColumns.walker.test.js` | two rows of this lane's own (ChronicleTab.jsx `entries`, `chain`) |
 | `src/components/map/AddressChain.jsx` | NOT CHANGED: a shared part the map mounts; the Chronicle no longer mounts it |
+| `src/components/settlement/VersionsTab.jsx` | rebuilt in place; its default export, its named export `buildVersionTimeline` and the lazy seam to the comparison kept |
+| `src/components/settlement/versionsView.js` | new: the tab's reads, moved unchanged |
+| `src/styles/organicVersions.css` | new: the tab's own sheet, imported by the tab's lazy chunk alone |
+| `tests/ui/versionsLookMount.test.jsx` | new: the mount guard |
+| `tests/lint/rawColorLiteral.test.js` | BUDGET 1121 to 1117 on this lane, with its dated note; in the joined tree the joiner's own measure is the figure |
 
 ## FOR THE READER
 - THE CHRONICLE on a reader's page reads only the entries it is handed, the same fields as the old tab: a row's `id` (its
   anchor), `relativeLabel`, `title`, `partyCaused`, `source`, `summary`, and `address.subject`,
   `address.affectedSettlementIds`, `address.affectedSettlements`, `address.reason`; and the realm's entity web from its
   context (`useRealmEntities().web`), which the old tab read through the map's parts. No other field, no raw id printed.
+- VERSIONS has no reader's face: it is registered only for the maker with an owning save, never on the player view.
 
 ## SIGNED BY THE SEAT (N-96)
 | File | Old | New | Cause |
 |------|-----|-----|-------|
 | `tests/lint/nameListColumns.walker.test.js` | no row for `ChronicleTab.jsx :: entries`, `:: chain` | a verdict each (card; inline-run) | two list sites this unit's own rebuild draws |
+| `tests/lint/rawColorLiteral.test.js` | BUDGET 1121 | 1117 | the receipt's four raw colours left with its grounds and edges; the count set to this tree's measure as the start file orders |
 | `tests/ui/chronicleLookMount.test.jsx` | none | the guard's box check excepts the live realm link (a bare button whose own edge and ground are none), as History's guard excepts the voice | a test's form, COMMON 16 (b) |
 
 ## FOR THE ONE SIGNING
 - `tests/design/dossierDeviceCeilings.test.jsx`: four cells FELL, not taken again (T-24 point 5 (c)): look-city and
   look-thorp, owner and players stamped at rest, chronicle: sizes shifted [13] to [base].
+
+- `tests/design/deepCraftKillList.test.js` borderRadius: red at the base (78 over 77), GREEN after (77): no ceiling
+  moved.
 
 ## DIFFERENCES FROM THE MOCK (the Notes sample's annals, `samples/look/LookNotes.jsx`; T-32 point 4 (f)), nothing changed for any
 1. The mock prints the head "Chronicle" over the annals; the live tab prints none (chair ruling R6: no title under a tab
@@ -132,7 +182,11 @@ and compared case by case.
 3. One tab of the Notes group at a time (ruled before this seat began).
 
 ## NOT BUILT, BY NAME
-Units 4 to 6.
+- VERSIONS' COMPARISON PANEL (`src/components/settlement/VersionDiffView.jsx`, 272 lines), the lazy leaf a maker opens by
+  picking two snapshots: mounted by Versions alone, so it is this lane's with Versions; it mounts the shared
+  `primitives/RegenerationDeltaCard.jsx`, which the session notices also mount (not this lane's file). It still draws in
+  the old look. Built after the tab's own file only if the line holds.
+- Units 5 (beyond what units 2 and 4 already meet) and 6.
 
 ## RESUME PLAN (for a successor on another account, alone)
 1. Read on the chair's record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`):
