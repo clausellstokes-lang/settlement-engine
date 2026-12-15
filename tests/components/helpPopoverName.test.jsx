@@ -9,6 +9,12 @@
  * on the base 934b5fc4d before HelpPopover changed). With `name`, only the aria-label differs from the base, and on a
  * topic the registry does not know, the field's name in its one line (the label, not the raw key).
  * The first half (Basic's seven marks read "Help: " + the printed label) is in createBasicCensus.test.jsx.
+ *
+ * ONE TOKEN OF THE BASE IS NORMALIZED, AND ONLY ONE (2026-12-15, LOOK SITE 1 unit 1, signed by the twentieth chair):
+ * the owner's order that the new look stands on every surface squared the shared Button's corner
+ * (primitives/Button.jsx). On the BASE side only, the shared Button's `border-radius: 4px;` (the one followed by its
+ * own `--sf-btn-bg:`) is read as `0px`; the stored base stays byte for byte and no other byte of the comparison moves.
+ * The last describe asserts POSITIVELY that the drawn mark's corner is nought, so the reading hides nothing.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
@@ -34,10 +40,14 @@ function draw(props) {
 
 afterEach(() => cleanup());
 
+/** The one normalized token: the shared Button's corner, read square on the base side only. */
+const square = (html) => html.replace(/border-radius: 4px; --sf-btn-bg:/g, 'border-radius: 0px; --sf-btn-bg:');
+const BASE_NOW = (topic) => ({ closed: square(BASE[topic].closed), open: square(BASE[topic].open) });
+
 describe('HelpPopover without `name`: the markup of the base, closed and open, on every topic', () => {
   for (const topic of TOPICS) {
     test(topic, () => {
-      expect(draw({ topic })).toEqual(BASE[topic]);
+      expect(draw({ topic })).toEqual(BASE_NOW(topic));
     });
   }
 });
@@ -50,8 +60,18 @@ describe('HelpPopover with `name`: only the spoken name moves (and an unknown to
       // unit A, 2026-12-14: the Age help read "More about settlement-age").
       const swap = (html) => html.replace(/aria-label="Help: [^"]*"/, 'aria-label="Help: Printed label"')
         .replace(`More about <b>${topic}</b>`, 'More about <b>Printed label</b>');
-      expect(got).toEqual({ closed: swap(BASE[topic].closed), open: swap(BASE[topic].open) });
+      expect(got).toEqual({ closed: swap(BASE_NOW(topic).closed), open: swap(BASE_NOW(topic).open) });
       expect(got.closed).toContain('aria-label="Help: Printed label"');
     });
   }
+});
+
+describe('the mark is the shared Button, and its corner is nought, so the base\'s one normalized token hides nothing', () => {
+  test('closed and open, the drawn mark carries no rounded corner', () => {
+    const { closed, open } = draw({ topic: 'tier' });
+    for (const html of [closed, open]) {
+      expect(html).toContain('border-radius: 0px; --sf-btn-bg:');
+      expect(html).not.toContain('border-radius: 4px; --sf-btn-bg:');
+    }
+  });
 });
