@@ -159,6 +159,9 @@ export default function PostGenCoach() {
   // readable end, so `false` means "the reveal has finished" and never "no reveal ran"
   // mid-forge. GenerateWizard reads the same field to decide the dossier is visible.
   const pipelineRevealActive = useStore(s => s.pipelineRevealActive);
+  // ONE CARD AT THAT CORNER AT A TIME (the twentieth chair's T-42 point 5 (c) (iii)): while the pricing moment's card shows, the
+  // corner card is not drawn; it stays mounted, so when the moment leaves it returns as it was (its step, its fold, its place).
+  const momentShows = useStore(s => !!s.activePricingMoment);
   // THE DRAFT'S ACTIONS stand in the dossier's bookmarks (organic/DraftActions.jsx; T-35 point 2 (c)): while a box holds them,
   // the save and export steps lead there, opening the box or the row's menu where it is folded.
   const draftActionsHosted = useDraftActionsHosted();
@@ -208,7 +211,7 @@ export default function PostGenCoach() {
     })
     : null;
   const shown = !alreadyDismissed && !dismissedThisSession && !hiddenThisVisit
-    && pageWhisper?.id === WHISPER_ID;
+    && pageWhisper?.id === WHISPER_ID && !(momentShows && !phone);
   const corner = shown && !phone;
 
   // ⭐ ESCAPE AND THE WAY BACK (owner order, ODQ §934.31). The coach is NOT modal, so it

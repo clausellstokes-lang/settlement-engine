@@ -27,10 +27,9 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
-import { GOLD, INK, INK_DEEP, MUTED, PARCH, serif_, SP, FS, HEADER_H } from '../theme.js';
+import { INK, INK_DEEP, MUTED, PARCH, sans, serif_, SP, HEADER_H } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 // THE PIN AT THE HEADER'S PAINTED FOOT (the twentieth chair's T-41 point 7): the header's band is painted soft at its foot, so its
 // last pixels are not whole; pinned at the header's full length the bar left that seam over the page, which showed through as the
@@ -39,6 +38,13 @@ const HEADER_SEAM_PX = 2;
 
 // "BACK" A QUIET VERB (START-DRAFT-ACTIONS-2 unit 3): the house button's box taken away, the pressed area kept at the look's floor
 // for a pressed thing (2.75rem each way) by padding; the word in the bar's light ink, underlined in its muted ink, as the kit's verb.
+// THE LOOK'S TOKENS FOR THE NAME AND ITS LINE (the page's eager variables, styles/organicVars.css): the reading and label sizes,
+// the bar's gold and its quiet ink (the mock's `--lk-bar-gold` and `--lk-bar-quiet` carry the same two tones).
+const LOOK_READING = 'var(--oc-type-body)';
+const LOOK_LABEL = 'var(--oc-type-uiS)';
+const LOOK_BAR_GOLD = 'var(--oc-field-entry)';
+const LOOK_BAR_QUIET = 'var(--oc-field-secondary)';
+
 const QUIET_VERB = Object.freeze({ minHeight: '2.75rem', minWidth: '2.75rem', padding: '0 0.5rem', border: 0, borderRadius: 0,
   boxShadow: 'none', color: PARCH, fontWeight: 700 });
 const QUIET_WORD = Object.freeze({ textDecorationLine: 'underline', textUnderlineOffset: '0.2em', textDecorationThickness: '1px',
@@ -158,17 +164,16 @@ export function WizardOutputToolbar({
       </Button>
 
       <div style={{ flex: 1, minWidth: 0 }}>
+        {/* THE NAME AND ITS LINE IN THE MOCK'S FORM (START-DRAFT-ACTIONS-2 unit 4, DRAFT ACTIONS 4; the mock's `.lk-bar__name` and
+            `.lk-bar__sub`): the name in the look's reading size at 700 in the bar's gold; the line in the look's label size (12 px
+            at a phone, the chrome floor), capitals spaced 0.08em, in the bar's quiet ink. Both by the look's eager tokens. */}
         <div style={{
-          fontSize: FS.lg, fontWeight: 700, fontFamily: serif_,
-          color: GOLD, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+          fontSize: LOOK_READING, fontWeight: 700, fontFamily: serif_, lineHeight: 1.2,
+          color: LOOK_BAR_GOLD, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
         }}>
           {settlement.name || 'Untitled Settlement'}
         </div>
-        {/* THE TITLE STRIP'S SECOND LINE TAKES THE PHONE CHROME FLOOR (browser pass 3).
-            Tracked uppercase at FS.xxs is 10 px, and at 375 wide this was the tier and the
-            population — the two facts the strip exists to carry — under the estate's 12 px
-            floor for chrome. The name above it is FS.lg and needs no floor. */}
-        <div style={{ fontSize: chromeFontSize(FS.xxs, isMobile), color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+        <div style={{ fontFamily: sans, fontSize: LOOK_LABEL, color: LOOK_BAR_QUIET, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
           {settlement.tier || 'Settlement'} &middot; Pop. {settlement.population != null ? formatCount(settlement.population) : '?'}
         </div>
       </div>

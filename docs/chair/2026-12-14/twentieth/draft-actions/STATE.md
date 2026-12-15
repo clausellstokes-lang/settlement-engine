@@ -9,16 +9,74 @@ plain pass withdrawn: NO WORD MOVES; the saved page's head strip leaves, and its
 ## WHERE THE LANE STANDS (DRAFT ACTIONS 4)
 - UNIT 1, THE BASE (08:47 to 08:54 UTC): DONE. `npm ci` 0; typecheck:ratchet 0 (167 of 167), typecheck:domain:strict 0 (1113 of
   1113), lint 0. The base's figures and reds are DRAFT ACTIONS 3's and 2's below (COMMON point 16 (d)).
-- UNIT 2 (DRAFT ACTIONS 3's unit 4: the name and its line on both faces; the saved state's mark; one card at the corner): NEXT.
+- UNIT 2 (DRAFT ACTIONS 3's unit 4: the name and its line on both faces; the saved state's mark; one card at the corner): BUILT
+  (below), pushed in its own commit.
 - UNIT 3 (the saved page's head strip leaves, T-49 point 9 (g)): NOT BEGUN.
 - UNIT 4 (the close, `OLD-NEW.md` in words, no picture): NOT BEGUN.
+
+## UNIT 2, DRAFT ACTIONS 3's UNIT 4 (08:55 to 09:15 UTC)
+- (b) THE NAME AND ITS LINE (the mock `docs/samples/organic-craft/look-frame-rail-draft-city.html`, its `.lk-bar__name` and
+  `.lk-bar__sub`). MEASURED: the bar's serif token names a face that `src/index.css` registers to the same files as the look's
+  reading face, so the face does not change; what differed was the name's size (the old large size, 15 px at 1,440) and gold (the
+  house gold), and the line's size (10 px, floored to 12 at a phone), spacing (0.06em) and ink (the muted ink). BUILT in
+  `src/components/generate/WizardOutputToolbar.jsx` alone: the name in the look's reading size (`--oc-type-body`, 18 px at 1,440),
+  700, line height 1.2, in the bar's gold (`--oc-field-entry`, the mock's `--lk-bar-gold`); the line in the sans token, the look's
+  label size (`--oc-type-uiS`, 12.5 at 1,440, 12 at a phone by its own clamp), capitals spaced 0.08em, the bar's quiet ink
+  (`--oc-field-secondary`, the mock's `--lk-bar-quiet`). All four are the page's eager variables (`styles/organicVars.css`), since
+  the bar stands before the lazy kit's sheet. No raw colour, no face named. The name's single line and its ellipsis stay. No word
+  changes. RED FIRST: `e2e/draft-bar-name.spec.js` (new), at 1,440 and 390, each expected figure read from the token on the page
+  (at 1,440 the reading size asserted 18 px): red on the base at both (15 px); green after. THE PLANT: the old size put back:
+  red at 1,440; out, sha256 `bb9717e1c323a461f731c544a2c891317f59e59275fa09caae9e1013e3e118ad` equal.
+  BOTH FACES: a saved page's bar is another component (`organic/DossierBar.jsx` with `dossierBar.css`), already the look's own
+  promoted bar: its name in the reading face at `--lk-t3`, 700, in the bar's gold, as the mock. ITS LINE DIFFERS FROM THE MOCK'S, in
+  words, LISTED AND NOT BUILT: the mock's line is capitals spaced 0.08em ("CITY · POP. N"); the saved bar's is in sentence form, the
+  tier in bold with a capital first letter, then "population N", the route, and the threat and the stress as the clerk's words in
+  the gold; same size and quiet ink as the mock. The seal stands before the name there and not on Create's bar.
+- (c) THE SAVED STATE'S MARK (T-42 point 5 (c) (ii)). `src/components/generate/SaveToLibraryButton.jsx`, the one string:
+  OLD "✓ Saved to Library", NEW "Saved to Library" (FOR THE OWNER'S VETO). The state (pressed, inert for its three seconds) and
+  its spoken name are its words, otherwise unchanged. The string draws nowhere else (it is the save control's own, wherever the
+  control is mounted). RED FIRST: `e2e/draft-saved-state.spec.js` (new), at 1,280, 1,440, 1,920 (the box) and 390 (the docked
+  row's "Actions"): the words with no mark, inert, on one line: red on the base at all four (the mark), green after (one line at
+  every width once the mark left). For words red first is released (N-96 (c)); no plant.
+- (d) ONE CARD AT THAT CORNER AT A TIME (T-42 point 5 (c) (iii)). MEASURED: the moment's card is `pricing/PricingMomentCard.jsx`,
+  mounted by `App.jsx` on every page but the plans' page, drawn while the store's `activePricingMoment` is set (fixed at the lower
+  right, z 9500); the card of next steps is `PostGenCoach.jsx`, the corner card from 1,024 up (fixed, z 900; at the lower left with
+  the bookmarks at the right), and its own show condition decides whether it is drawn. BUILT in `PostGenCoach.jsx` alone: the show
+  condition reads the moment; while it is set, the corner card is not drawn; the component stays mounted, so when the moment
+  leaves it returns as it was (its step, its fold, its dragged place, its dismissal). No word, price or gate of either moves. RED
+  FIRST: `tests/components/postGenCoach.test.jsx`, a new block of two: at 1,440 the card walked to its second step, a moment set:
+  not drawn; cleared: drawn at the same step (red on the base, "expected ... to be null"); at 390 the card in the flow stays
+  (green before and after). Green after, the file 44 of 44. THE PLANT: the moment's condition out: red; out, sha256
+  `a8d02f4901e189399d55847a7ac55f3bcfe8e0285d0f09f79929a0fd558eaefe` equal.
+- READ: the 36 files that find the three changed sources (by name: tests/build/vendorPdfLazy, tests/components/{appShellResilience,
+  arrowHeader, createWorkflowRail, dossierRegenerateRefusal, draftActionsInTheBox, draftRowLeaves, phoneChromeFloor.census,
+  postGenCoach, publicChromeFloor.census, realmDoorPitch, routeErrorTitleContract, saveToLibraryFullLibrary,
+  saveToLibraryImportFailure, saveToLibraryMintV2, settlementsPanelLibraryLoad, wizardNextSteps}, tests/config/tierFacts.contract,
+  tests/domain/guidanceRegistry.walker, tests/lib/{importReconciliation, saves.schema}, tests/lint/{bottomAnchoredChrome.walker,
+  errorCopyBaseline, guidanceOrigin.walker, lucideTotality, uiA11yContract.walker}, tests/store/{phantomQuota,
+  publicProseAdoption, saveMoments, setActiveSaveId, settlementSlice}, tests/ui/{createModeAsksBeforeDiscard,
+  generateWizard.smoke, wizard.smoke, wizardBackOrigin, wizardOutputToolbar}): all green but `phoneChromeFloor.census` 3, RED ON
+  THE BASE TOO (run on a clean worktree of `f45f5c7b`): its walk judged 1,920 on the base and 1,919 here, and its surface
+  figures fall by the same one line on the routes that reach the bar (`/create` 620 -> 619, `/settlements` 858 -> 857, `/gallery`
+  671 -> 670): the floored line this unit gave up (below). No pin of that file moves. Beside them: presumedThings walker 47 of 47
+  (after its row's move); sovereigntyLightingContract 2 red, THE SAME TWO WITH THE SAME TEXT ON THE BASE; contrast,
+  faceRegistry, forkedColorBaseline, rawColorLiteral, rawButtonBaseline green.
+- FIRST PAINT (each tree built by `vite build --manifest` into scratch; the entry's static closure, 8 files; gzip 9, Brotli 11):
+  the base `f45f5c7b` 1,308,403 / 411,580 / 344,443 (DRAFT ACTIONS 3's last figures); this unit 1,308,403 / 411,587 / 344,715.
+  RAW EQUAL; WITH EVERY HASHED FILE NAME MASKED THE EIGHT FILES ARE BYTE-EQUAL (seven equal outright; the entry's page equal
+  masked): the compressed rise (gzip +7, Brotli +272) is the changed lazy chunks' hashed names in the entry alone, the proof of
+  T-43 point 2 (a), WRITTEN WITH THIS PROOF and sent to the chair with the push.
+- WHAT A READER MEETS (no word changes but the mark): on a made draft the town's name in the bar is larger (18 px at a desk) in
+  the brighter gold, and its line in larger, wider-spaced capitals in the quiet ink; after a save the box reads "Saved to Library"
+  on one line, no tick; while the pricing moment's card shows at a desk, the card of next steps is not drawn, and it comes back
+  as it was when that card goes.
 
 ## RESUME PLAN (DRAFT ACTIONS 4's; a successor on another account starts here alone)
 1. Read COMMON-TWENTIETH.md, `prompts/START-DRAFT-ACTIONS-4.txt` (and through it `-3`, `-2`, `-1`) on `lane/chair-2026-11-08`;
    the chair's T-25 points 2 and 3, T-42 point 5 (c), T-49 points 9, 10 (b), 12 and 13, and every later entry naming DRAFT
    ACTIONS; then this file whole.
 2. Fetch this lane by name; `npm ci`. Browser cases by a scratch config OUTSIDE the repository (DRAFT ACTIONS 3's plan, step 2).
-3. THE UNITS LEFT, IN THIS ORDER, each its own commit, pushed alone, one line to the chair: unit 2 (DRAFT ACTIONS 2's plan (b),
+3. THE UNITS LEFT, IN THIS ORDER, each its own commit, pushed alone, one line to the chair: unit 2 BUILT (DRAFT ACTIONS 2's plan (b),
    (c), (d) below); unit 3 (the head strip, red first by a browser case on a saved page at 1,440 and 390; a control with no home
    that keeps its words and reach is a STOP, the rest built); unit 4 (`OLD-NEW.md`, the close line `DRAFT ACTIONS 4 BUILT <sha>`
    or `DRAFT ACTIONS 4 STOP <where>`). NO WORD MOVES (T-49 point 10 (b)).
@@ -120,6 +178,24 @@ before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and sha
    (d) PICTURES by T-32 point 3 (at most four, the new form only, the site's faces asserted by the names `src/index.css` gives
        them); `OLD-NEW.md` in this folder in words (DRAFT ACTIONS 2's list in its plan's (g), and what this seat adds).
    (e) THE CLOSE: this file whole; one line `DRAFT ACTIONS 3 BUILT <sha>` or `DRAFT ACTIONS 3 STOP <where>`.
+
+## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 4
+- `tests/lint/presumedThings.widened.register.json`, the save control's row (house: library, family): its literal OLD "✓ Saved to
+  Library" hash `72fcd42cfe353ff8`, NEW "Saved to Library" hash `7ffd8133dae30f1b`: the row moves with the one string this unit
+  changes (the mark out); the count of rows is equal.
+- `tests/components/publicChromeFloor.census.test.js`, the bar's roster row (`WizardOutputToolbar.jsx`): chrome OLD 1, NEW 0: the
+  line under the name left the floor's helper for the look's label token, which floors itself at 12 px at a phone (held by
+  `e2e/draft-bar-name.spec.js` at 390); the census's own message asks the row lowered with the cause named, and it is.
+- `tests/components/draftActionsInTheBox.test.jsx`, the saved state's pin and its title: OLD "✓ Saved to Library", NEW "Saved to
+  Library" (the ruled string, T-42 point 5 (c) (ii)).
+- The choice of reading (N-96 (b)), (d): the moment hides the CORNER card alone (from 1,024 up, at either corner); on a phone the
+  card stands in the page's flow, at no corner, and stays.
+- The choice of form (N-96 (b)), (b): the name keeps its single line and ellipsis (the mock's rule says nothing of it); its face
+  stays the bar's serif token, the same files as the look's reading face.
+
+## FOR THE ONE SIGNING (DRAFT ACTIONS 4)
+- The string "✓ Saved to Library" -> "Saved to Library" (the owner's veto).
+- First paint, unit 2: gzip 411,580 -> 411,587, Brotli 344,443 -> 344,715, raw equal: the hashed names alone, masked byte-equal.
 
 ## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 3
 - The choice of reading (N-96 (b)), unit 3: the card takes the opposite corner BY THE SETTING, wherever it is the corner card

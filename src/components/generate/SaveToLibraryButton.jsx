@@ -165,7 +165,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         onClick={handleSave}
         disabled={saving || saved}
       >
-        {saved ? '✓ Saved to Library' : saving ? 'Saving...' : 'Save to Library'}
+        {saved ? 'Saved to Library' : saving ? 'Saving...' : 'Save to Library'}
       </Control>
       {saveError && (
         <div role="alert" style={{ color: swatch.danger, fontSize: FS.xs, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>

@@ -207,7 +207,7 @@ describe('THE PURCHASE CONTROL\'S WAITING LINE IN THE BOX (the chair\'s T-39 poi
 });
 
 describe('THE SAVE ACTS AS IN THE ROW', () => {
-  test('a signed-in maker: pressed, it is busy ("Saving..."), then saved ("✓ Saved to Library"), and the active save is bound', async () => {
+  test('a signed-in maker: pressed, it is busy ("Saving..."), then saved ("Saved to Library"), and the active save is bound', async () => {
     const k = { tier: 'free', canSave: true };
     setStore(k);
     const { container } = await mount(railOf(k, draftOf(k)));
@@ -218,7 +218,7 @@ describe('THE SAVE ACTS AS IN THE ROW', () => {
     expect(save().disabled).toBe(true);
     await vi.waitFor(() => expect(typeof SAVE.pending).toBe('function'));
     await act(async () => { SAVE.pending('save-9'); });
-    await vi.waitFor(() => expect(save().textContent).toBe('✓ Saved to Library'));
+    await vi.waitFor(() => expect(save().textContent).toBe('Saved to Library'));
     expect(save().disabled).toBe(true);
     expect(useStore.getState().setActiveSaveId).toHaveBeenCalledWith('save-9');
   });
