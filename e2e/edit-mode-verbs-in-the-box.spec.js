@@ -65,15 +65,17 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     // EVERY VERB IN THE RULED ORDER, by role and name
     // the lines' own presses (S3): a line's help mark ("?") is no action
     const said = (await box.locator('.lk-dr__act .lk-act__press').allTextContents()).map((s) => s.trim());
-    const expected = ['Stop Editing', 'Narrate with AI'];
+    // Mark Canon after the narrative's verb (no Revert to Raw on this unnarrated town): the badge's verb in the box (unit (c))
+    const expected = ['Stop Editing', 'Narrate with AI', 'Mark Canon'];
     if (said.includes('Session mode')) expected.push('Session mode');
     expected.push('Export Dossier', 'Share');
     expect(said, 'the box\'s verbs in edit mode, in the ruled order').toEqual(expected);
     for (const words of expected) await expect(box.getByRole('button', { name: words, exact: true })).toBeVisible();
     await expect(box.getByRole('button', { name: /Export Image/ }), 'Export Image stays withheld').toHaveCount(0);
 
-    // MARK CANON on its plain line, with the phase's chip printed once on the page
-    await expect(page.getByRole('button', { name: /^Mark Canon$/ })).toBeVisible();
+    // MARK CANON IN THE BOX (unit (c), replacing "on its plain line"), with the phase's chip printed once on the page, in the bar
+    await expect(box.getByRole('button', { name: /^Mark Canon$/ })).toBeVisible();
+    expect(await page.evaluate(() => [...document.querySelectorAll('.lk-db span[title^="In draft:"]')].filter((e) => e.offsetParent).length), 'the chip in the bar').toBe(1);
     const chips = await page.evaluate(() => [...document.querySelectorAll('main span[title^="In draft:"]')].filter((e) => e.offsetParent).length);
     expect(chips, 'the phase\'s chip once').toBe(1);
 

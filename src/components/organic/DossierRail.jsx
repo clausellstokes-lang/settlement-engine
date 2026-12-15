@@ -211,13 +211,14 @@ export default function DossierRail({ name, names = null, children, settlement, 
     // EDIT MODE's two paid verbs, by its own states (DossierNarrativeButtons.jsx): no narrative and none running, the first
     // narration; a first narration running, the same verb busy with the progress words; else the narration again. THE AI'S ACT
     // HAS ONE NAME (FRAME WORDS 1, W6): their words are the read mode's two rungs' own keys, with edit mode's cost.
+    // THE PRICE ON THE LINE (S3 form, DRAFT ACTIONS 7 unit (c)): edit mode's cost, "N credits", stands after the words in the quiet ink.
     if (narrativeEnabled) {
-      const costLabel = isConfigured ? ` (${getCost('narrative')} credits)` : '';
+      const price = isConfigured ? `${getCost('narrative')} credits` : null;
       const weaving = aiLoading && !aiRegenerating;
       const regenerating = aiLoading && aiRegenerating;
       acts = [(!aiSettlement && !aiLoading) || weaving
-        ? { id: 'edit-generate', words: `${t('ai.polishCta')}${costLabel}`, onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Narrating…') : null }
-        : { id: 'edit-regenerate', words: `${t('ai.regenerateCta')}${costLabel}`, onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Narrating…') : null }];
+        ? { id: 'edit-generate', words: t('ai.polishCta'), onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Narrating…') : price }
+        : { id: 'edit-regenerate', words: t('ai.regenerateCta'), onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Narrating…') : price }];
     }
     // THE HEAD STRIP'S VERBS (T-51 point 1 (i)): Stop Editing first, then the narrative's verb above, then the rest in the ruled order.
     if (editVerbs) acts = editModeActs({ ...editVerbs, purchasesAreOpen }, acts);

@@ -282,7 +282,8 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
       cleanup();
       const { container } = await mount(partOf(P, k, handlersOf(k), { narrativeEnabled: true, isConfigured: true, getCost: () => 3 }));
       expect(container.querySelectorAll('nav').length, 'the list stands').toBe(1);
-      expect(railVerbs(container).map((v) => v.words), narrated ? 'narrated' : 'not narrated').toEqual(paid);
+      // S3 form (DRAFT ACTIONS 7, unit (c)): the cost stands on the line after the words ("3 credits"), no longer in them
+      expect(railVerbs(container).map((v) => `${v.words} (${v.state})`), narrated ? 'narrated' : 'not narrated').toEqual(paid);
       cleanup();
     }
   }, 120000);

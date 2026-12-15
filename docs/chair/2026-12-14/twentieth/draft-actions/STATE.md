@@ -18,7 +18,41 @@ corner card is NEXT STEPS 2's; BOX FOLDS 1 folds the box and removes "Hide"; S3'
   18:09 UTC, read on the record at 19:05 UTC, X-4 point 3 (h)): git's own merge, no meeting. RUN: the six unit files it touched
   (`actionsPanelRelocation`, `doorsGuideHowToUse`, `draftActionsInTheBox`, `dossierRailLive`, `editModeVerbsInTheBox`,
   `wizardOutputToolbar`) 70 of 70; browser `edit-mode-verbs-in-the-box` and `draft-verbs-box` 11 of 11.
-- (a) "Top": BUILT (below). S3: BUILT (below). 2b in S3's form, S4, the two reds: NOT YET BUILT (the RESUME PLAN at this record's foot).
+- (a) "Top": BUILT (below). S3: BUILT (below). (c) 2b in S3's form with the grant: BUILT (below). S4, the two reds: NOT YET BUILT
+  (the RESUME PLAN at this record's foot).
+
+## (c), EDIT MODE'S VERBS IN S3's FORM WITH THE GRANT (X-2 point 3 (d); the seating's order (ii))
+- BUILT. `settlement/PhaseBadge.jsx`: ONE PROP OF FORM, `verbs` (a control): given one, the badge draws ITS VERBS ALONE with it, Mark
+  Canon on a draft, Reset on canon not clock-bound, each with its own confirm, handler, gate and words, and no chip; the two confirms
+  are one shared node of the file, drawn in both forms (no word, no condition moved). Nothing else of that file. `organic/editModeVerbs.jsx`:
+  `{ id: 'edit-phase', node: <PhaseBadge verbs={BoxVerb} /> }` after Revert to Raw (its place in the ruled order), so the verbs are the
+  box's lines (S3), their titles moved whole into the help mark ("Mark as canon. Start tracking in-world events on a timeline"; "Reset
+  to draft and clear the event timeline"). `SettlementDetail.jsx`: the badge's whole line in edit mode
+  (`{editMode && <div style={{marginBottom:16}}><PhaseBadge /></div>}`) and its note leave (one shorter note); `chip={<PhaseBadge
+  chipOnly />}` in both modes, so the chip prints once, in the bar (751 lines, 3 fewer). `organic/DossierRail.jsx`: edit mode's two
+  narration verbs' cost on the line ("Narrate with AI" + "3 credits") in place of in the words ("Narrate with AI (3 credits)").
+- RED FIRST: `tests/ui/editModeVerbsInTheBox.test.jsx`, a new group "MARK CANON AND RESET IN THE BOX: each confirm still asks before
+  it acts": a draft, Mark Canon in the box, its mark's words, pressed: the confirm "Mark settlement as canon?" asks and nothing is
+  canonized, its own button canonizes once; canon, Reset in the box, pressed: "Reset to draft?" with "This will discard 2 timeline
+  entries and cannot be undone.", nothing reset until its own button; canon and clock-bound: neither line. With the order's arms
+  re-aimed (below): RED on S3's tip, 6 of 10; GREEN on the cure, 10 of 10. THE PLANT (the box's Mark Canon wired to the act, skipping
+  its confirm): red; out, `PhaseBadge.jsx` sha256 equal.
+- RUNS: unit `editModeVerbsInTheBox`, `dossierRailLive` 31 of 31; the readers of the badge, the saved page and its bar
+  (`aboutCurrent`, `doorsGuideHowToUse`, `doorsGuideShareCanon`, `lucideTotality`, `savedHeadStripInTheBar`, `dossierBarLive`,
+  `dossierFrameSwitch`, `renameConsolidation`, `launchLock.dossier`, `exportLaunchTeaser`, `actionsPanelRelocation`) 111 of 111.
+  Browser `edit-mode-verbs-in-the-box` 2 of 2 (after the re-aim below), `saved-head-strip` 2 of 2. Lint 0. No line under the security
+  folder.
+
+## SIGNED BY THE SEAT, (c) (N-96, and the chair's order: a case of the old form REPLACED by the new)
+- `tests/ui/editModeVerbsInTheBox.test.jsx`: the stand-in narrative verb `'Narrate again (3 credits)'` -> `'Narrate again'` with
+  `hint: '3 credits'`; THE RULED ORDER gains `'edit-phase'` after Revert to Raw (the badge's node, its prop `verbs` the box's
+  `BoxVerb`) and the hints list its `undefined` (the stand-in's hint now `'3 credits'`); EACH ARM: `['Stop Editing', 'Export Dossier']`
+  -> `['Stop Editing', 'edit-phase', 'Export Dossier']`; mounted: the lines gain `'Mark Canon'` after Revert to Raw, and the store's
+  clock read stubbed as the live page has it loaded; THE HOST: "the badge stands whole on one line in edit mode" (its JSX matched) ->
+  no whole badge, `chip={<PhaseBadge chipOnly />}` handed.
+- `tests/ui/dossierRailLive.test.jsx` EDIT MODE: the rail's paid verbs `words` -> `words (state)` (the cost on the line).
+- `e2e/edit-mode-verbs-in-the-box.spec.js`: the ruled order gains "Mark Canon" after the narrative's verb; "MARK CANON on its plain
+  line" -> in the box, and the phase chip once, in the bar.
 
 ## S3, THE ACTIONS IN THE BOX AS LINES (X-2 point 3 (c); the chair's messages of 16:44 to 17:36 UTC as the seating's (e) to (g))
 - THE PART, USABLE BY ANOTHER HOST WITHOUT A CHANGE TO THESE FILES (seating point 5 (v)): ONE EXPORTED PART, `organic/ActionLine.jsx`
