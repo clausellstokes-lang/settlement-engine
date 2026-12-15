@@ -1,0 +1,87 @@
+SEATING MESSAGE: JOIN WAIT 1, a builder (SECURITY CLASS) seat of the TWENTY-FIRST chair of the settlement-engine
+program (repository clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (while it is not there,
+   nothing newer than this message is ruled). WHERE THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: your branch `lane/join-wait-2026-12-15` does NOT exist yet: `git ls-remote origin
+   refs/heads/lane/join-wait-2026-12-15` returned nothing, read at seating. You make it at
+   `997fec6966c65266c34c8b2279fd423162f2f9c0`, a commit of the join's own line (`lane/fifth-join-2026-12-13` holds it,
+   as do the frame's and the site's pages' group branches): your session's checkout stands at it, clean, checked
+   letter for letter. If your checkout stands anywhere else, stop and say so.
+2. YOUR BRANCH: `lane/join-wait-2026-12-15`, and no other. You are its one writer. Push only by the explicit refspec
+   `git push origin HEAD:refs/heads/lane/join-wait-2026-12-15`, from the repository's own checkout, where the hook
+   runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is newer. Never
+   master, never a forced push, never --no-verify, never an equal head. Your session's default instructions may name
+   another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `d599d11fc46a4d2ba466676059eb0fac784fee0f`. Read it whole first, with point 0 of this message
+   beside it: it binds you.
+4. YOUR START FILE IS POINT 5 OF THIS MESSAGE, WHOLE: no file on the record holds it yet. The chair writes it to its
+   record letter for letter within the hour, as `docs/chair/2026-12-15/twenty-first/prompts/START-JOIN-WAIT-1.txt`;
+   when it stands there it adds nothing to this message.
+5. NEWER THAN YOUR START FILE: YOUR WORK, WHOLE. TWO CASES OF THE SECURITY FOLDER READ RED UNDER THE WHOLE FOLDER'S
+   LOAD AND GREEN ALONE: `tests/security/sessionNoticesReadThePage.test.jsx` and
+   `tests/security/dailyLifeReadsThePage.test.jsx`, one case each. Four joiners met them on 2026-12-15, and each
+   meeting cost a batch an hour or more. The twentieth chair took the finding and ruled the cure: T-43 point 3 of its
+   file, (a) and (b), WHICH BINDS YOU AS THE RULING WORDS, with T-45 point 4 (b) (the second case, of the same shape)
+   and FIFTH JOIN 12's part of the join's STATE (`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md` on
+   `lane/fifth-join-2026-12-13`: its paragraph FOR THE CURES' BUILDER and its point 6), which say by label what the
+   race is. The cure FIFTH JOIN 12 built was lost unpushed with its container: nothing of it is on any branch. YOU
+   BUILD IT AGAIN, AS RULED. (a) MEASURE FIRST, at your base, after `npm ci`: read both files whole; run each alone
+   five times; then RED FIRST: show the red at your base by the cheapest load that shows it (the folder whole, by
+   name, in the background with its exit code appended to its log; or the case's file run again and again while the
+   machine is loaded by other files of the folder), and say what load showed it and how many reds of how many runs. If
+   twenty loaded runs of each file show no red, say so in one line and build the wait from your reading of the file:
+   the finding is taken (T-43 point 3 (a)). The join's own two of the folder (`houseDescReadCensus` 1,
+   `playerFilesAtRest` 1) are red on purpose at your base and are not yours. (b) THE CURE, in each case's own file
+   alone, a file a commit: THE CASE TAKES EACH READ AFTER THE PAGE HAS SETTLED. ITS ASSERTION AND ITS SIGHT ARE
+   UNCHANGED: every print is taken whole and compared whole, nothing is stripped, no state is dropped, NO TIMEOUT IS
+   LENGTHENED IN PLACE OF THE WAIT, no case is skipped, no retry is added, no setting of the runner moves. On T-25
+   point 2's four conditions: a positive control and a plant (a true difference planted in the held print still reds
+   the cured case; the plant out, the file's sha256 shown equal); each changed line old beside new in your STATE;
+   nothing else moves. (c) THE PROOF, at your tip: each file alone five times green and three times green under load;
+   then the security folder whole, by name, once: no red but the join's own two. (d) THE SIX OTHER FILES OF THAT
+   NAME'S FORM under the security folder (`*ReadThePage` and `*ReadsThePage`) ARE NOT YOURS TO CHANGE: one table in
+   your STATE, by file, says whether each takes its reads the same way (a label and a yes or no, nothing of how); a
+   red of any of them in your whole run is a finding sent to the chair by message, not a cure built. (e) NOTHING UNDER
+   `src` MOVES. No file changes but the two case files and your STATE,
+   `docs/chair/2026-12-15/twenty-first/join-wait/STATE.md` on your branch. If the cure cannot be made in the case's
+   own file, STOP and say why, by message alone. (f) PUSH, with one line to the chair: `JOIN WAIT 1 BUILT <full sha>`,
+   with the figures of (a) and (c). THE CHAIR READS YOUR PUSH ITSELF BEFORE ANY JOINER TAKES IT. Then your close
+   (`JOIN WAIT 1 CLOSED <full sha>`, a table of what is built and what is not). YOUR BASE is a commit all three
+   joiners' branches hold, so your commits merge into each and bring nothing else: merge no branch into yours and do
+   not move your base. You have no predecessor and no RESUME PLAN to start from; COMMON's points bind you as they
+   read.
+6. BESIDE YOU: On branches of their own, none of them yours, each seated or being seated this hour: the three joiners,
+   FIFTH JOIN 14 (`lane/fifth-join-2026-12-13`: the join itself), FIFTH JOIN C 2 (`lane/fifth-join-c-2026-12-15`: the
+   frame) and FIFTH JOIN D 2 (`lane/fifth-join-d-2026-12-15`: the site's pages); JOIN WAIT 1
+   (`lane/join-wait-2026-12-15`, new: two cases' wait); DOSSIER GROUND 7 (`lane/dossier-ground-2026-12-14`: the dark
+   bar's unit C); DRAFT ACTIONS 6 (`lane/draft-actions-2026-12-15`: edit mode's verbs in the box); LOOK PANELS B 5
+   (`lane/look-panels-b-2026-12-15`: the session's screen); LOOK PANELS 5 (`lane/look-panels-2026-12-14`: the shared
+   parts); later the Compendium's and the landing's successors. Every other lane of the program waits on the owner's
+   order (T-49 point 12 (b)). None writes to your lane. You write to none and message none but the chair.
+6b. BY GUARANTEE (SECURITY CLASS): your rows are on the record by a label and a word, and nothing of where. This
+message carries no particular of any find. A message with particulars goes into no file, and a pushed file says WHAT
+is guaranteed, never HOW a reader could see a withheld thing.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

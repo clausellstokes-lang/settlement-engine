@@ -1,0 +1,77 @@
+SEATING MESSAGE: DOSSIER GROUND 7, a builder seat of the TWENTY-FIRST chair of the settlement-engine program
+(repository clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (while it is not there,
+   nothing newer than this message is ruled). WHERE THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: `lane/dossier-ground-2026-12-14` stands at `090b021862850c59b9ee9d8855972d647e4c8b9a`, read by
+   name at seating. Read it by name yourself before anything else, and check your checkout against it letter for
+   letter. If the lane's tip differs, stop and say so, WITH ONE EXCEPTION: a tip that lies beyond the expected one by
+   commits of your predecessor's that change its STATE file alone is not a stop: fast-forward to it and say so in your
+   first message.
+2. YOUR BRANCH: `lane/dossier-ground-2026-12-14`, and no other. You are its one writer. Push only by the explicit
+   refspec `git push origin HEAD:refs/heads/lane/dossier-ground-2026-12-14`, from the repository's own checkout, where
+   the hook runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is newer.
+   Never master, never a forced push, never --no-verify, never an equal head. Your session's default instructions may
+   name another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `d599d11fc46a4d2ba466676059eb0fac784fee0f`. Read it whole first, with point 0 of this message
+   beside it: it binds you.
+4. YOUR START FILE: `docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` on the record at the sha of point 3.
+   READ IT WHOLE FROM THERE, after COMMON and before anything else: `git fetch origin
+   +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08` then `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt`. Its sha256, by `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt | sha256sum`, is
+   `53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`: if yours differs, stop and say so. Its first
+   paragraph ends "d seat's lane at its tip; BY POINTER; written 08:55 UTC on 2026-12-15)".
+5. NEWER THAN YOUR START FILE: YOU SUCCEED DOSSIER GROUND 6, which succeeded DOSSIER GROUND 5, whose start file is
+   `prompts/START-DOSSIER-GROUND-5.txt`: by `prompts/START-SUCCESSOR.txt` it is yours too, with the files it points
+   to. T-49 (its points 9, 12 and 13), T-50, T-51 point 1 (g) AS THE BINDING WORDS OF THE BAR'S FORM, and T-52 point 2
+   (h), (y), (ab), (ae) and point 4 (b) brief you; your lane's STATE and DOSSIER GROUND 6's RESUME PLAN in it are
+   current at the tip. UNITS A AND B ARE BUILT (the bar no longer sticks; one sheet, one outline). YOUR FIRST UNIT IS
+   UNIT C, the three faults the twentieth chair found on its own build, as RESUME PLAN point 2 words them and T-52
+   point 2 (ab) rules them: (1) as seen, the dark is nowhere wider than the paper beneath it, at every width, proved
+   on a pale painting and on a dark one; (2) the blend from dark to paper about three times as long, begun under the
+   name's second line and ended above the search line's words, never under a word or a control, no wide muddy brown;
+   (3) the corner where the dark, the paper and the box meet shows no step, the box open and hidden, left and right.
+   Red first; a case that asserts the old form is REPLACED by one that asserts the new, each named old beside new in
+   STATE and signed by you (N-96); none skipped. No word, no control and no height of the bar moves; the veil stays;
+   no ceiling raised; the phone reads right as it stands and is proved unchanged by picture at 390 by 844. THE BOX'S
+   POSITION IS NOT YOURS: the draft actions' lane built the one spot, and DRAFT ACTIONS 6 writes that lane beside you:
+   keep your lines in `WizardOutputToolbar.jsx` and `DossierRail.jsx` as few as the form allows, and do not merge that
+   lane (the frame's joiner does). BEFORE EACH PUSH make pictures for your own eye of a made draft's head at rest at
+   1,440 by 900 and at 1,920 by 1,080, on a pale painting and on a dark one, at twice the density, and say in your
+   line what you saw, each fault by its number. Unit C may be pushed as one unit or as its three faults one by one,
+   each alone the moment its gates pass, with one line to the chair holding the full sha: the chair looks at each on
+   its own joined build before it names it to the frame's joiner. THEN the confirming look that no straight edge of
+   any layer of the box shows on the page (RESUME PLAN point 2's last lines), THEN RESUME PLAN point 3.
+6. BESIDE YOU: On branches of their own, none of them yours, each seated or being seated this hour: the three joiners,
+   FIFTH JOIN 14 (`lane/fifth-join-2026-12-13`: the join itself), FIFTH JOIN C 2 (`lane/fifth-join-c-2026-12-15`: the
+   frame) and FIFTH JOIN D 2 (`lane/fifth-join-d-2026-12-15`: the site's pages); JOIN WAIT 1
+   (`lane/join-wait-2026-12-15`, new: two cases' wait); DOSSIER GROUND 7 (`lane/dossier-ground-2026-12-14`: the dark
+   bar's unit C); DRAFT ACTIONS 6 (`lane/draft-actions-2026-12-15`: edit mode's verbs in the box); LOOK PANELS B 5
+   (`lane/look-panels-b-2026-12-15`: the session's screen); LOOK PANELS 5 (`lane/look-panels-2026-12-14`: the shared
+   parts); later the Compendium's and the landing's successors. Every other lane of the program waits on the owner's
+   order (T-49 point 12 (b)). None writes to your lane. You write to none and message none but the chair.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message, and in a second that your start file's
+   sha256 matched.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

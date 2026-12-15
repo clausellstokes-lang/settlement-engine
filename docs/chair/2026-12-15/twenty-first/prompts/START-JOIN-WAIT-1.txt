@@ -1,0 +1,34 @@
+JOIN WAIT 1's START FILE (a builder of the twenty-first chair; SECURITY CLASS, BY GUARANTEE; the text of point 5 of
+its seating message, letter for letter; written 15:19 UTC on 2026-12-15)
+
+YOUR WORK, WHOLE. TWO CASES OF THE SECURITY FOLDER READ RED UNDER THE WHOLE FOLDER'S LOAD AND GREEN ALONE:
+`tests/security/sessionNoticesReadThePage.test.jsx` and `tests/security/dailyLifeReadsThePage.test.jsx`, one case
+each. Four joiners met them on 2026-12-15, and each meeting cost a batch an hour or more. The twentieth chair took the
+finding and ruled the cure: T-43 point 3 of its file, (a) and (b), WHICH BINDS YOU AS THE RULING WORDS, with T-45
+point 4 (b) (the second case, of the same shape) and FIFTH JOIN 12's part of the join's STATE
+(`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md` on `lane/fifth-join-2026-12-13`: its paragraph FOR THE CURES'
+BUILDER and its point 6), which say by label what the race is. The cure FIFTH JOIN 12 built was lost unpushed with its
+container: nothing of it is on any branch. YOU BUILD IT AGAIN, AS RULED. (a) MEASURE FIRST, at your base, after `npm
+ci`: read both files whole; run each alone five times; then RED FIRST: show the red at your base by the cheapest load
+that shows it (the folder whole, by name, in the background with its exit code appended to its log; or the case's file
+run again and again while the machine is loaded by other files of the folder), and say what load showed it and how
+many reds of how many runs. If twenty loaded runs of each file show no red, say so in one line and build the wait from
+your reading of the file: the finding is taken (T-43 point 3 (a)). The join's own two of the folder
+(`houseDescReadCensus` 1, `playerFilesAtRest` 1) are red on purpose at your base and are not yours. (b) THE CURE, in
+each case's own file alone, a file a commit: THE CASE TAKES EACH READ AFTER THE PAGE HAS SETTLED. ITS ASSERTION AND
+ITS SIGHT ARE UNCHANGED: every print is taken whole and compared whole, nothing is stripped, no state is dropped, NO
+TIMEOUT IS LENGTHENED IN PLACE OF THE WAIT, no case is skipped, no retry is added, no setting of the runner moves. On
+T-25 point 2's four conditions: a positive control and a plant (a true difference planted in the held print still reds
+the cured case; the plant out, the file's sha256 shown equal); each changed line old beside new in your STATE; nothing
+else moves. (c) THE PROOF, at your tip: each file alone five times green and three times green under load; then the
+security folder whole, by name, once: no red but the join's own two. (d) THE SIX OTHER FILES OF THAT NAME'S FORM under
+the security folder (`*ReadThePage` and `*ReadsThePage`) ARE NOT YOURS TO CHANGE: one table in your STATE, by file,
+says whether each takes its reads the same way (a label and a yes or no, nothing of how); a red of any of them in your
+whole run is a finding sent to the chair by message, not a cure built. (e) NOTHING UNDER `src` MOVES. No file changes
+but the two case files and your STATE, `docs/chair/2026-12-15/twenty-first/join-wait/STATE.md` on your branch. If the
+cure cannot be made in the case's own file, STOP and say why, by message alone. (f) PUSH, with one line to the chair:
+`JOIN WAIT 1 BUILT <full sha>`, with the figures of (a) and (c). THE CHAIR READS YOUR PUSH ITSELF BEFORE ANY JOINER
+TAKES IT. Then your close (`JOIN WAIT 1 CLOSED <full sha>`, a table of what is built and what is not). YOUR BASE is a
+commit all three joiners' branches hold, so your commits merge into each and bring nothing else: merge no branch into
+yours and do not move your base. You have no predecessor and no RESUME PLAN to start from; COMMON's points bind you as
+they read.
