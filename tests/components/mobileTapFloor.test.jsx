@@ -171,11 +171,9 @@ describe('IconButton mobile tap floor', () => {
     const expected = { sm: '24px', md: '28px', lg: '36px', xl: '44px' };
     for (const [name, box] of Object.entries(expected)) {
       const el = screen.getByRole('button', { name });
-      expect(el.style.width).toBe(box);
-      expect(el.style.height).toBe(box);
-      // No mobile min-* floor applied on desktop.
-      expect(el.style.minWidth).toBe('');
-      expect(el.style.minHeight).toBe('');
+      // LOOK PANELS 4, P4-1: the word's pressed area keeps the old box as its floor on desktop (no 44 floor there).
+      expect(el.style.minWidth).toBe(box);
+      expect(el.style.minHeight).toBe(box);
     }
   });
 

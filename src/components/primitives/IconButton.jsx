@@ -41,6 +41,7 @@
 
 import { useIconsOn } from './IconsContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { FS } from '../theme.js';
 
 const TONES = {
   // THE OC INSTRUMENT BASE FACE (organic craft §2): quiet machined parchment,
@@ -74,6 +75,8 @@ const SIZES = {
  * @param {string} [props.glyph]              unicode TEXT twin (× + − ‹ › ⌄ ...)
  *   rendered in place of `Icon` when icons are suppressed. Supplying it is what
  *   lets a call site drop its lucide import.
+ * @param {string} [props.word]               the printed word outside the map's gate, where the spoken name's
+ *   first word would not serve (the chair's ruling of P4-1 names each such caller)
  * @param {string} props.label                aria-label / tooltip — REQUIRED
  * @param {() => void} [props.onClick]
  * @param {keyof typeof TONES} [props.tone='default']
@@ -82,8 +85,29 @@ const SIZES = {
  * @param {boolean} [props.pressed]           for toggle buttons — sets aria-pressed
  * @param {string} [props.type='button']
  */
+/**
+ * THE NEW LOOK (LOOK PANELS 4, P4-1; the chair's ruling of the table, T-42 point 4 (c)). OUTSIDE THE MAP'S GATE an
+ * icon alone is not drawn: the control prints a word, the first word of its spoken name (a stop after it dropped), or
+ * the `word` its caller hands it where the first word would not serve; the spoken name and the tip are not changed by
+ * one letter. The quiet form, as the shared door's verb (`DialogClose.jsx`): no fill, no edge, no corner, no shadow, a
+ * verb in the page's ink, underlined; the pressed area keeps the old box as its floor (44 on a phone). INSIDE THE GATE
+ * (only the map's subtree opens it) every arm below stands as it was, byte for byte.
+ * Pinned in tests/components/lookPanelsIconButton.test.jsx.
+ */
+const WORD_INK = {
+  danger: 'var(--oc-rubric)',
+  primary: 'var(--oc-ink-deepest)',
+  active: 'var(--oc-ink-deepest)',
+  inverse: TONES.inverse.fg,
+};
+
+function firstWord(label) {
+  const w = String(label || '').trim().split(/\s+/)[0] || '';
+  return w.replace(/[.,:;!?]+$/, '');
+}
+
 export default function IconButton({
-  Icon, glyph, label, onClick,
+  Icon, glyph, word, label, onClick,
   tone = 'default', size = 'md',
   disabled, pressed, type = 'button',
   className = '',
@@ -118,6 +142,34 @@ export default function IconButton({
   // never render an empty box, even mounted inside the map's Provider). With no
   // `glyph`, this is false and the render below is the pre-LU-2 behaviour.
   const iconsOn = useIconsOn();
+  if (!iconsOn) {
+    const floor = isMobile ? Math.max(s.box, 44) : s.box;
+    return (
+      <button
+        type={type}
+        onClick={onClick}
+        disabled={disabled}
+        aria-label={label || 'button'}
+        title={label || ''}
+        aria-pressed={pressed === undefined ? undefined : !!pressed}
+        className={`oc-m-press sf-btn ${className}`.trim()}
+        style={{
+          display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+          minWidth: floor, minHeight: floor, padding: '0 4px',
+          '--sf-btn-bg': 'transparent', '--sf-btn-hover-bg': 'transparent',
+          background: 'none', border: 0,
+          fontFamily: "'Nunito', system-ui, sans-serif", fontSize: FS.md, fontWeight: 700, lineHeight: 1,
+          color: pressed ? WORD_INK.active : (WORD_INK[tone] || 'var(--oc-ink-strong)'),
+          textDecoration: 'underline', textUnderlineOffset: 3, whiteSpace: 'nowrap',
+          cursor: disabled ? 'not-allowed' : 'pointer',
+          opacity: disabled ? 0.5 : 1,
+        }}
+        {...rest}
+      >
+        {word || firstWord(label)}
+      </button>
+    );
+  }
   const useTwin = !!glyph && (!iconsOn || !Icon);
   return (
     <button

@@ -168,7 +168,8 @@ describe('GalleryPage', () => {
     render(<GalleryPage onNavigate={vi.fn()} />);
 
     const dismiss = await screen.findByRole('button', { name: 'Dismiss the gallery invitation' });
-    expect(dismiss.textContent.trim()).toBe('×');
+    // LOOK PANELS 4, P4-1: the visible mark is the word, the first of its spoken name.
+    expect(dismiss.textContent.trim()).toBe('Dismiss');
   });
 
   test('upvotes through the gallery API when signed in', async () => {

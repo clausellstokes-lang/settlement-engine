@@ -221,6 +221,7 @@ export default function RegionalGraphSummary({
               </div>
               <IconButton
                 glyph="✓"
+                word={available ? undefined : 'Delayed'}
                 label={available
                   ? 'Apply regional impact'
                   : delayTicks > 0

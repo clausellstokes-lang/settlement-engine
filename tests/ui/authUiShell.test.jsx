@@ -55,7 +55,8 @@ describe('Input — the password toggle sits at the 44px target (#7)', () => {
     // The password field renders exactly one button — the reveal toggle.
     const toggle = screen.getByRole('button');
     // IconButton size="xl" ⇒ a 44x44 desktop box (size="lg" would be 36).
-    expect(toggle.style.width).toBe('44px');
-    expect(toggle.style.height).toBe('44px');
+    // LOOK PANELS 4, P4-1: the word "Show" keeps the 44 box as its pressed area's floor.
+    expect(toggle.style.minWidth).toBe('44px');
+    expect(toggle.style.minHeight).toBe('44px');
   });
 });
