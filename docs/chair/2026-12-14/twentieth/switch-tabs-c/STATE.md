@@ -10,7 +10,7 @@ Lane `lane/switch-tabs-c-2026-12-14`, made at `374158f6fdf0435e7119eb3b8fb4c33cf
 Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-15) at the lane's tip
 `7c9c28a78a36949a62e04454ed52d52c26a5c216`, read by name and equal. Start file
 `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-4.txt` on the record (sha256 matched), by pointer to
-`START-TABS-SWITCH-C-3.txt` and through it `C-2` and `A-1`. Written 03:19 UTC on 2026-12-15, brought up to date at 04:15 UTC (`date -u`).
+`START-TABS-SWITCH-C-3.txt` and through it `C-2` and `A-1`. Written 03:19 UTC on 2026-12-15, brought up to date at 04:42 UTC (`date -u`).
 
 ## C 4: WHERE IT STANDS
 
@@ -35,6 +35,24 @@ Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-
   green on this tree before it (7 of 7) and after it (7 of 7): an alignment of bytes for the join, no red first. PLANT (T-31
   point 1 (c)): a true difference put into the held print of the comparing arm, 3 red (its three faces); out, the file's
   sha256 equal (`45fd1ea3...`). THIS IS THE ONE LINE C 4 CHANGES UNDER THE SECURITY FOLDER, FOR THE CHAIR'S READ.
+  Pushed at `deba6a8b7a`.
+- UNIT 4. `tests/lint` WHOLE (04:19 to 04:37 UTC): 241 files, 28 red, 61 cases. Against the join's table (25 files, 57
+  cases, `docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md`): every file of that table red as there and no more
+  (`proseNumerics` GREEN here, the base's 3 gone); BEYOND IT, three files, each classed: `mutationCoverageManifest` +1, its
+  guard-the-guard arm (a MUTATED_FILES row naming the deleted proving ledger): CURED, the switch's own move, below;
+  `nameListColumns.walker` 1, the switched tab's five list sites in the census's tree with no ruling: four RULED by the
+  seat, below, ONE PUT TO THE CHAIR (`v.shownLocal`, below); `rawColorLiteral` 1, the budget's count FELL 1,168 to 1,110
+  (the old tab's raw colours gone with its code): FOR THE ONE SIGNING, not taken. `tests/design` WHOLE: 45 files, 5 red, 8
+  cases: `dossierDeviceCeilings` 1 (the base's, C 2's measure), `deepCraftKillList` 2 (borderRadius 78, boxShadow 60;
+  the raw occurrences under `src` equal base to tip, 170 and 67: not this lane's), `organicSamples` 1 (a stale page, the
+  join's held set), `organicHousesTowns` 2 and `organicPeopleTowns` 2 (the meetings', by the joiner's record; not run at
+  the base by C 4).
+- FIRST PAINT (T-25 point 3), a production build of this tip, the nine files `dist/index.html` loads eagerly, gzip -9 and
+  Brotli q11: raw 1,327,920 (C 1's base 1,327,920, EQUAL); gzip 416,473 (base 416,514); Brotli 348,988 (base 349,049).
+  NOTHING RISES. The compression levels of C 1's figures are not recorded; the raw figure is equal byte for byte.
+- UNIT 5, THE PICTURES: NOT BUILT (the line). `OLD-NEW.md`: the words, the old tab's draws and the mock's differences
+  stand; the one mounted walk of the old tab is not made (the old tab's file imports two parts of `EconomicsGlance.jsx`
+  that C 2 took out, so it does not mount on this tree as it was).
 - NO FILE UNDER `src` IS CHANGED BY C 4. UNDER `tests/security`, ONE LINE (unit 3, below the eight).
 
 ## C 4: SIGNED BY THE SEAT (N-96), each re-aim of form with one plant, out, the sha256 equal
@@ -78,7 +96,21 @@ Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-
   `textContent.trim()` (the kit's span holds a leading space). PLANT: the food account's "Short" row renamed, four of the
   re-aimed arms red; out, `d1160731...` equal.
 
+- `scripts/mutation-sweep.sh`: the MUTATED_FILES row `src/components/organic/proving/EconomicsLedger.jsx` (deleted at the
+  switch) OUT, `src/components/new/tabs/EconomicsTab.jsx` already a row; its four plant lines (two plants, "a flow line never
+  names its own card" and "the twin spells no label with a colon") re-aimed to `src/components/new/tabs/EconomicsTab.jsx`,
+  where the same code moved (both patterns read there). The sweep itself not run (it is the joiner's whole run). Seen and
+  NAMED, not changed: the plant at line 701 names `EconomyFreshnessNote` in the tab, which the switched tab prints.
+- `tests/lint/nameListColumns.walker.test.js` RULED, four rows of the switched tab in the A and Power lanes' form:
+  `f.filters` inline-run, `segments` inline-run, `nodes` inline-run, `v.food.rows` short (at most five rows).
+
 ## C 4: FOR THE CHAIR'S SIGNING (put in one message; red until the chair's word)
+
+- (E) `tests/lint/nameListColumns.walker.test.js`, `EconomicsTab.jsx :: v.shownLocal` ("Produced locally"): its rows are
+  short names, handed to the kit's Roll, which lays its own one, two or three columns by the page's width. The closed
+  vocabulary's `columns` demands `NameColumns` (its own arm), so no verdict is true as worded. PROPOSED: `card` in the
+  Power lane's form for its Roll (`PowerTab.jsx :: g.edges`), the reason naming the kit's Roll and its columns; or the
+  chair's other word.
 
 `tests/ui/economicsTabFlow.test.js`, four arms whose subject was the old layout, in whole or in part. The switched tab
 draws no food balance bar (its runs already left `chartProportionCensus` for that cause, T-37 point 4 (b)) and sets an
@@ -103,9 +135,14 @@ account row's note as its own block. PROPOSED:
    and every newer entry naming TABS SWITCH C. Check out this lane at its remote tip, read by name; `npm ci`.
 1. The four arms FOR THE CHAIR'S SIGNING above: read the chair's file for its word (T-40 or later naming TABS SWITCH C);
    build them as signed (or as the chair rules), the file then 36 of 36 or fewer by the arms that leave, one push.
-2. Then the start file's units 4 to 6 (unit 3 is done, above): `tests/lint` and `tests/design` whole against the
-   base's titles; first paint's three figures; four pictures of the new tab alone and `OLD-NEW.md` finished; the close
-   line `TABS SWITCH C 4 BUILT <sha>`. ONE FILE NOT OURS: `src/components/new/tabs/ResourcesTab.jsx` (T-39 point 6 (c)).
+   READY TO APPLY on (A) to (D) as proposed: the edits are mechanical (the arms' track lines out, the labels to the
+   account's rows `Imported169`, `By divine provision31`, `Short41`, the revenue cell read as `.lk-account__item` whose
+   `.lk-account__name` is the title and `.lk-account__note` the description; the helpers `FOOD_TRACK` and `RUN_WIDTHS`
+   out with the runs). Then (E) as ruled. Run `economicsTabFlow` and `nameListColumns` by name; push.
+2. Units 3 and 4 are DONE (above). Left: UNIT 5, four pictures of the switched Economics tab alone (T-32 point 3), in the
+   site's own faces (wait for the faces named in `src/index.css`, assert them, then shoot), each looked at and said; the
+   tab's own words of `OLD-NEW.md` stand. Then the close line `TABS SWITCH C 4 BUILT <sha>` (or the successor's), with the
+   security folder's figures. ONE FILE NOT OURS: `src/components/new/tabs/ResourcesTab.jsx` (T-39 point 6 (c)).
 
 # TABS SWITCH C 3 (the successor; this STATE goes on as its own)
 
@@ -594,3 +631,10 @@ its read of the push (its message of 23:09 UTC).
 7. THE PICTURES (the pointer's unit 4) of the Economics tab, old (the base) beside new, under `pictures/` here, with
    `OLD-NEW.md`; tell the chair when pushed.
 8. Close: this STATE whole; the close line `TABS SWITCH C 1 BUILT <sha>` or `TABS SWITCH C 1 STOP <where>`.
+
+## C 4: CLOSED AT THE LINE (04:42 UTC on 2026-12-15)
+
+TABS SWITCH C 4 STOP at the chair's signing of five rows (four arms of `economicsTabFlow`, one ruling of `nameListColumns`)
+and at the pictures. The eight files are cured but those four arms; the security folder by name stands at the join's
+count with one line changed (T-38 point 4); `tests/lint` and `tests/design` are classed above; first paint does not rise.
+Nothing under `src` changed by C 4.
