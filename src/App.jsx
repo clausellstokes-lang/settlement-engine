@@ -760,8 +760,9 @@ export default function App() {
           // that reserve and the bar's own measured height plus its safe-area inset, so it
           // can never be smaller than the chrome it clears and never shrinks from today.
           paddingBottom: isMobile ? `max(${CHROME.mainPadMobile}px, ${BOTTOM_NAV_H})` : `${SP.lg}px`,
-          // Under the wash main has no padding of its own: styles/siteWash.css owns the room around the page.
-          paddingLeft: `${isMobile ? SP.md : SP.xxl}px`, ...(pageBg.ground === 'wash' && { paddingTop: undefined, paddingRight: undefined, paddingBottom: undefined, paddingLeft: undefined }),
+          // Under the wash main has no padding of its own: styles/siteWash.css owns the room around the page; on a
+          // settlement's page (the sheet `dossier`) main keeps its own, so the dossier's box does not move.
+          paddingLeft: `${isMobile ? SP.md : SP.xxl}px`, ...(pageBg.ground === 'wash' && pageBg.width !== 'dossier' && { paddingTop: undefined, paddingRight: undefined, paddingBottom: undefined, paddingLeft: undefined }),
         }}>
           {/* A lazy chunk-load failure (stale deploy, dropped connection) throws
               from inside Suspense. Without a boundary here that throw escapes to the

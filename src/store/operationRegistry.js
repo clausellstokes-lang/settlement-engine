@@ -271,6 +271,8 @@ export const OPERATIONS = Object.freeze({
   // generator on its own; the reroll it constrains only rewrites FORM state the
   // DM still confirms by generating. targetScope 'global', no inverse verb.
   setInstantKnobPin: { opType:'setInstantKnobPin', label:"Pin a realm knob against Surprise me", description:"Keeps one of the Instant World's three knobs (size, tone, map kind) held while Surprise me rerolls the rest. A preference about this browser, not about any realm.", klass:'mechanical', slice:'displayPrefsSlice', targetScope:'global', receiptRef:null, undoToken:null, undoState:'not-applicable' },
+  // FIRST SCREEN 2 (T-26 point 2 (j)): same standing as setRealmMagicChoice, a persisted device preference of display.
+  setBookmarksSide: { opType:'setBookmarksSide', label:"Choose the side of the dossier bookmarks", description:"Puts the list of sections, and your actions, at the left or the right of a settlement's page on this browser.", klass:'mechanical', slice:'displayPrefsSlice', targetScope:'global', receiptRef:null, undoToken:null, undoState:'not-applicable' },
   // Realm directive 7 (J-D7): REGISTERED, not EXEMPT, for the SAME reason as
   // setRealmMagicChoice above. It was exempt while it was session-only chrome; the
   // full auto-resolve wave made it a PERSISTED play mode (it rides the store/index.js

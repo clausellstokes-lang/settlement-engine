@@ -11,8 +11,9 @@
 // Ported from the sixteenth chair's sample generator (site-look-research/samples/grammar/ground/gen-wash.cjs) at
 // its FINAL SETTINGS (A: slope 1.7, amp 1.25, f 0.0028, 2 octaves, side 185..215, head 110..140, foot 170..210),
 // seeded as the sample seeds it: FNV-1a of "<name>:wash", then xorshift32 for the band widths and the frequency.
-// The SVG mask (desk and phone) is the sample's, character for character: tests/build/washOutlines.test.js holds
-// the sha256 of the terms and privacy masks the sample generated. What differs is only the frame around it: the
+// The SVG mask (desk and phone) was the sample's, character for character, until THE SEAMLESS FADE (2026-12-15) eased
+// it and set one profile for every row (below): tests/build/washOutlines.test.js holds the sha256 of the terms and
+// privacy masks this script now writes (the sample's moved by the chair's signing). What differs is only the frame around it: the
 // product keys an outline on the painted wrapper of its view (`.page-wash[data-wash="<name>"]`, set by App.jsx
 // from the config), where the sample set it on `main#main-content`; and the sample's phone position of the
 // painting is a custom property here (`--wash-phone-pos`, read by src/styles/siteWash.css).
@@ -23,16 +24,57 @@
 //   noise  = feTurbulence fractalNoise with the page's seed.
 //   env    = 4*field*(1-field): 0 over the core and at the outer end, 1 mid-band, so the noise can never open a
 //            hole in the core nor cut the outer edge of the box.
-//   alpha  = clamp( slope * (field - 0.5 + amp * env * (2*noise - 1)) + 0.5 )     three feComposite arithmetics.
+//   alpha  = clamp( slope * (field - 0.5 + amp * env * (2*noise - 1)) + 0.5 )     three feComposite arithmetics,
+//   then EASED (THE SEAMLESS FADE, DOSSIER GROUND 4; the twentieth chair's T-46 point 3 and its ruling on the trials):
+//   a transfer by a table on that alpha, smootherstep sampled at 33 points, so that the ramp eases in and eases out and
+//   no end of it is a corner an eye can find. ONE PROFILE FOR EVERY ROW (the ruling): slope 0.7 and amplitude 0.9, so the
+//   ramp stays wide while the noise moves the outline (at the sample's 1.7 and 1.25 the noise's own gradient was the
+//   edge, and a short band drew a crisp contour), and the noise's frequency 0.28 over the row's mean side band, so a
+//   band of any length keeps the same shape. The side band is about 95 px: the shortest that showed no seam and did
+//   not read straight, by trial with pictures (the lane's pictures-4/TRIALS.md).
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WASH_NAMES } from '../src/config/pageBackgrounds.js';
+import { semantic } from '../src/design/tokens.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_DIR = join(ROOT, 'src/styles/wash');
 
-export const FINAL = Object.freeze({ slope: 1.7, amp: 1.25, f: 0.0028, oct: 2, side: [185, 215], head: [110, 140], foot: [170, 210] });
+export const FINAL = Object.freeze({ slope: 0.7, amp: 0.9, f: 0.00295, oct: 2, side: [88, 102], head: [57, 69], foot: [86, 105] });
+/** The ease after the clamp (the transfer's table, 33 points): smootherstep over the clamp's own range at the profile's
+ *  slope, 0.5 - slope / 2 to 0.5 + slope / 2 (the field's 0 and 1), so the band's outer end is exactly nothing, the core
+ *  exactly opaque paper, and the curve flat at both ends; the half-strength line is where the clamp put it. */
+export const ease = (slope) => Array.from({ length: 33 }, (_, i) => {
+  const t = Math.min(1, Math.max(0, (i / 32 - (0.5 - slope / 2)) / slope));
+  return +(t * t * t * (t * (6 * t - 15) + 10)).toFixed(4);
+}).join(' ');
+// A NAME WITH SETTINGS OF ITS OWN (DOSSIER GROUND 1; the twentieth chair's T-30 point 3). `dossier`: a settlement's page,
+// whose paper is the dossier's own, drawn past the dossier's box as the box's border image (src/styles/siteWash.css,
+// section 6). Its side bands are sized for the dossier's own margins, which are narrower than the reading sheets';
+// its head band is the shortest softening (DOSSIER GROUND 2; T-34 point 5 (b)): the sides whole within twelve pixels
+// of the box's top, which on a made draft is the dark bar's foot, so no run of the sheet's side stands hard there. `paper`: the outline is
+// written as an image of the paper itself, in the site's page tone (the token `--sem-page-bg`, the wash's own paper,
+// which the rebuilt dossier's tabs paint inside the box), and not as a mask; on a phone its sides are flat paper reaching `reach` px past the box, to the window's edge and beyond.
+// `cells` (DOSSIER GROUND 3; T-43 point 2 (c)): THE PAPER IS DRAWN AT A FIXED SIZE WHATEVER THE PAGE'S HEIGHT. An image
+// sized 100% is rastered at the card's whole height, so its cost grew with the page. The outline is written once, for
+// a fixed box: the ring's corners hold the head and the foot, and between them one middle slice across and one down,
+// each as many of the noise's own periods as `cells` names ([across, down], desk and phone), so that the noise, stitched
+// to that slice and tiled, repeats with no seam and keeps its grain. Down, two periods make the box about one screen.
+export const SETTINGS = Object.freeze({
+  dossier: Object.freeze({ ...FINAL, side: [89, 101], head: [12, 12], foot: [114, 134], paper: semantic.pageBg, reach: 32,
+    cells: Object.freeze({ desk: [2, 2], phone: [1, 2] }) }),
+  // THE BOX'S OUTLINE (FIRST SCREEN 4, unit 5; T-34 point 2 (c) and point 5 (g); T-36 point 2): the bookmarks' box beside the
+  // dossier's sheet, about 12rem wide and as tall as what it holds. Its own bands, sized to the box (the far one inside the 2rem
+  // the box keeps), and a frequency about ten times the sheet's, so that each of its three free sides visibly wanders
+  // (e2e/dossier-box-outline.spec.js measures it). It is no page: it is written into its page's file (`of`), as two images,
+  // `--wash-box-l` for the box at the sheet's left and `--wash-box-r` at its right, each with no band on its near side, where
+  // the box meets the sheet.
+  // The box keeps its own noise (slope, amplitude, frequency, octaves) and takes the ease alone, which leaves its
+  // half-strength line where it was: the one profile in its 30 px band fails the box's own case of an organic edge
+  // (e2e/dossier-box-outline.spec.js), brought to the chair (DOSSIER GROUND 4's STATE).
+  'dossier-box': Object.freeze({ ...FINAL, slope: 1.7, amp: 1.25, f: 0.035, oct: 3, side: [28, 32], head: [24, 32], foot: [28, 36], paper: semantic.pageBg, of: 'dossier' }),
+});
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.
 export const PHONE_POS = Object.freeze({ terms: '50% 0%', pricing: '18% 0%', gallery: '64% 0%' });
@@ -40,7 +82,7 @@ export const PHONE_POS = Object.freeze({ terms: '50% 0%', pricing: '18% 0%', gal
 export function fnv(s) { let h = 0x811c9dc5; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
 function rng(seed) { let x = seed || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
 
-export function params(name, c = FINAL) {
+export function params(name, c = SETTINGS[name] || FINAL) {
   const seed = fnv(name + ':wash');
   const r = rng(seed);
   const pick = ([a, b]) => Math.round(a + (b - a) * r());
@@ -52,41 +94,81 @@ export function params(name, c = FINAL) {
   };
 }
 
-export function svg(p) {
+/** The SVG of one outline (its alpha eased after the clamp: EASE). With `box` (a paper outline drawn at a fixed size: `w`, `h`, and the repeated middle slice
+ *  `x`, `y`, `q` across, `pp` down), the image takes that size, its noise is stitched to the slice and tiled over the
+ *  image, and the core (the box but its one edge pixel) is cut out, so the image paints nothing over the box. Without
+ *  it, the sample's own frame. */
+export function svg(p, flood = '#fff', box = null) {
   const k2 = p.slope, k3 = 2 * p.amp * p.slope, k4 = p.slope * (-0.5 - p.amp) + 0.5;
   const g = (id, x1, y1, x2, y2) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs>`
+  const noise = box
+    ? `<feTurbulence type="fractalNoise" baseFrequency="${p.fx} ${p.fy}" numOctaves="${p.oct}" seed="${p.seed}" stitchTiles="stitch" x="${box.x}" y="${box.y}" width="${box.q}" height="${box.pp}" result="t"/><feTile in="t" result="n"/>`
+    : `<feTurbulence type="fractalNoise" baseFrequency="${p.fx} ${p.fy}" numOctaves="${p.oct}" seed="${p.seed}" result="n"/>`;
+  const cut = box
+    ? `<clipPath id="c"><path clip-rule="evenodd" d="M0 0H${box.w}V${box.h}H0Z M${box.x} 0H${box.x + box.q}V${box.y + box.pp}H${box.x}Z"/></clipPath>`
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${box ? box.w : '100%'}" height="${box ? box.h : '100%'}"><defs>${cut}`
     + g('l', 0, 0, p.dl, 0) + g('r', 0, 0, -p.dr, 0) + g('t', 0, 0, 0, p.dt) + g('b', 0, 0, 0, -p.db)
     + `<mask id="x" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/>`
     + `<rect width="${p.dl}" height="100%" fill="url(#l)"/><svg x="100%" overflow="visible"><rect x="-${p.dr}" width="${p.dr}" height="100%" fill="url(#r)"/></svg></mask>`
     + `<mask id="y" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/>`
     + `<rect width="100%" height="${p.dt}" fill="url(#t)"/><svg y="100%" overflow="visible"><rect y="-${p.db}" width="100%" height="${p.db}" fill="url(#b)"/></svg></mask>`
     + `<filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
-    + `<feTurbulence type="fractalNoise" baseFrequency="${p.fx} ${p.fy}" numOctaves="${p.oct}" seed="${p.seed}" result="n"/>`
+    + noise
     + `<feComposite in="SourceGraphic" in2="SourceGraphic" operator="arithmetic" k1="-4" k2="4" k3="0" k4="0" result="e"/>`
     + `<feComposite in="e" in2="n" operator="arithmetic" k1="1" k2="-0.5" k3="0" k4="0.5" result="q"/>`
-    + `<feComposite in="SourceGraphic" in2="q" operator="arithmetic" k1="0" k2="${k2.toFixed(4)}" k3="${k3.toFixed(4)}" k4="${k4.toFixed(4)}" result="m"/>`
-    + `<feFlood flood-color="#fff"/><feComposite in2="m" operator="in"/></filter></defs>`
-    + `<g filter="url(#f)"><g mask="url(#y)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g></g></svg>`;
+    + `<feComposite in="SourceGraphic" in2="q" operator="arithmetic" k1="0" k2="${k2.toFixed(4)}" k3="${k3.toFixed(4)}" k4="${k4.toFixed(4)}" result="m0"/>`
+    + `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="${ease(p.slope)}"/></feComponentTransfer>`
+    + `<feFlood flood-color="${flood}"/><feComposite in2="m" operator="in"/></filter></defs>`
+    + `<g filter="url(#f)"${box ? ' clip-path="url(#c)"' : ''}><g mask="url(#y)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g></g></svg>`;
 }
+
+/** The fixed box of a paper outline (`cells`): the ring's corners around one middle slice across (`q`, from the left
+ *  band's slice to the right's) and one down (`pp`, from the head band to the foot band's slice), each a whole number of
+ *  the noise's periods at its own frequency. `l` and `r` are the side slices' bands (on a phone, the reach). */
+function boxOf(p, l, r, [across, down]) {
+  const q = Math.round(across / p.fx), pp = Math.round(down / p.fy);
+  return { x: l + 1, y: p.dt, q, pp, w: l + 1 + q + r + 1, h: p.dt + pp + p.db + 1 };
+}
+
+/** A paper outline's ring: the image is sliced and drawn ONLY past the box (its sides and its foot; nothing above it and
+ *  nothing over it), so the box's own ground stays its own, and over the box's one edge pixel, which keeps no line
+ *  (`--wash-paper-reach`, the outset; `--wash-paper-band`, the widths, one pixel deeper; `--wash-paper-slice`, the
+ *  slice in the image's px, as deep as the widths). The head band `t` lies in the top corners (the image is drawn at a
+ *  fixed size and its middle slices repeat; the top edge between the corners is cut out of the image). */
+const ring = (l, r, b, t) => `--wash-paper-slice: ${t} ${r + 1} ${b + 1} ${l + 1}; --wash-paper-band: ${t}px ${r + 1}px ${b + 1}px ${l + 1}px; `
+  + `--wash-paper-reach: 0 ${r}px ${b}px ${l}px;`;
 
 /** The outline of one name: its parameters, both masks, and the stylesheet the product imports. */
 export function outline(name) {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new Error('wash name must be lower-case letters, digits and dashes: ' + name);
+  const own = SETTINGS[name];
   const p = params(name);
-  // the phone's outline: same seed, the head and foot bands shortened (the side bands lie beyond the screen)
-  const pp = { ...p, dt: Math.min(96, Math.round(p.dt * 0.8)), db: Math.round(p.db * 0.8) };
-  const desk = `url("data:image/svg+xml,${encodeURIComponent(svg(p))}")`;
-  const phone = `url("data:image/svg+xml,${encodeURIComponent(svg(pp))}")`;
+  // the phone's outline: same seed, the head and foot bands shortened (the side bands lie beyond the screen; a paper
+  // outline's sides are flat paper there, so its side bands are none)
+  const pp = { ...p, dt: Math.min(96, Math.round(p.dt * 0.8)), db: Math.round(p.db * 0.8), ...(own?.paper && { dl: 0, dr: 0 }) };
+  const prop = own?.paper ? '--wash-paper' : '--wash-mask';
+  const flood = own?.paper || '#fff';
+  const deskBox = own?.cells ? boxOf(p, p.dl, p.dr, own.cells.desk) : null;
+  const phoneBox = own?.cells ? boxOf(pp, own.reach, own.reach, own.cells.phone) : null;
+  const desk = `url("data:image/svg+xml,${encodeURIComponent(svg(p, flood, deskBox))}")`;
+  const phone = `url("data:image/svg+xml,${encodeURIComponent(svg(pp, flood, phoneBox))}")`;
   const pos = PHONE_POS[name];
   const sel = `.page-wash[data-wash="${name}"]`;
+  // the outlines of the rows written into this page's file (`of`): a box's bands and its two images, the near side bare
+  const boxes = Object.entries(SETTINGS).filter(([, c]) => c.of === name).map(([n, c]) => {
+    const b = params(n);
+    const img = (q) => `url("data:image/svg+xml,${encodeURIComponent(svg(q, c.paper))}")`;
+    return `\n  --wash-box-dl: ${b.dl}px; --wash-box-dr: ${b.dr}px; --wash-box-dt: ${b.dt}px; --wash-box-db: ${b.db}px;`
+      + `\n  --wash-box-l: ${img({ ...b, dr: 0 })};\n  --wash-box-r: ${img({ ...b, dl: 0 })};`;
+  }).join('');
   const css = `/* GENERATED by scripts/generate-wash-outlines.mjs from WASH_NAMES (src/config/pageBackgrounds.js). Never typed:\n`
     + `   run the script; \`--check\` fails on drift (tests/build/washOutlines.test.js). Imported by the page that stands on it.\n`
-    + `   wash-${name}: page seed ${p.seed} (FNV-1a of "${name}:wash"), sides ${p.dl}/${p.dr}, head ${p.dt}, foot ${p.db}, freq ${p.fx} ${p.fy}; final settings A */\n`
+    + `   wash-${name}: page seed ${p.seed} (FNV-1a of "${name}:wash"), sides ${p.dl}/${p.dr}, head ${p.dt}, foot ${p.db}, freq ${p.fx} ${p.fy}; ${own ? `its own settings, ${own.paper ? 'the paper itself' : 'a mask'}` : 'final settings A'} */\n`
     + `${sel} {\n  --wash-dl: ${p.dl}px; --wash-dr: ${p.dr}px; --wash-dt: ${p.dt}px; --wash-db: ${p.db}px;\n`
-    + `  --wash-mask: ${desk};\n}\n`
-    + `@media (max-width: 600px) {\n  ${sel} { --wash-dt: ${pp.dt}px; --wash-db: ${pp.db}px;\n`
-    + `    --wash-mask: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''} }\n`
+    + `  ${prop}: ${desk};${own?.paper ? `\n  ${ring(p.dl, p.dr, p.db, own.cells ? p.dt : 0)}` : ''}${boxes}\n}\n`
+    + `@media (max-width: 600px) {\n  ${sel} { ${own?.paper ? `--wash-dl: ${own.reach}px; --wash-dr: ${own.reach}px; ` : ''}--wash-dt: ${pp.dt}px; --wash-db: ${pp.db}px;\n`
+    + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''}${own?.paper ? `\n    ${ring(own.reach, own.reach, pp.db, own.cells ? pp.dt : 0)}` : ''} }\n`
     + `}\n`;
   return { name, params: p, phone: pp, desk, phoneMask: phone, css };
 }

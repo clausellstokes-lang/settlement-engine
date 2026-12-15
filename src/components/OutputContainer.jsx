@@ -66,6 +66,9 @@ import {
   ServicesTab, SubstrateTab, TraditionsTab, VersionsTab, ViabilityTab, WarTab, InstitutionsTab, CrisisTab,
 } from './dossier/dossierLazyTabs.js';
 import { CRISIS_TONE } from './new/tabs/tabPalette.js';
+// A settlement's page stands on the wash (VIEW_GROUNDS): its sheet and the dossier's own outline load with the dossier.
+import '../styles/siteWash.css';
+import '../styles/wash/wash-dossier.css';
 
 
 // P102 / D-1 — Thematic group tabs façade (spec §8: Summary / Systems / World /
@@ -820,7 +823,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           trigger in the action band below, not as a top-of-page rail — so the
           dossier card itself is the default landing surface and the simulation
           detail is one tap away rather than always-on chrome above the fold. */}
-      <div style={{ background: swatch['#FFFBF5'], border: '1px solid #c8b89a', overflow: 'hidden' }}>
+      <div className="dossier-ground lk-dossier-card" style={{ background: 'var(--sem-page-bg)', borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent' }}>{/* ONE PAPER: the card's ground is the look's page paper by its token, as the band past it and the panel's ground (T-34 point 5). No line: the edge keeps its pixel unpainted, so the box and the measure hold (longhands: the shorthand would reset the border image); on a settlement's page the paper dissolves past it into the picture (styles/siteWash.css, section 6); its clip, with its fallback, is the class's (organic/dossierRail.css) */}
         {/* THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14): the dossier's bar (organic/DossierBar.jsx) stands where the identity
             header and the lifecycle band stood, handed what they were; the hideHeader host (the wizard's draft) mounts none. */}
         {hideHeader ? null : (
@@ -878,7 +881,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         <DossierTabStrip visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
           tabs={tabs} selectedTab={selectedTab} setActiveTab={setActiveTab} />
         {/* Content — dimmed overlay during regenerate so the user sees "something is changing" */}
-        <div style={{ position: 'relative', minHeight: 300, background: swatch['#FAF8F4'] }}>
+        <div style={{ position: 'relative', minHeight: 300, background: 'var(--sem-page-bg)' }}>
           {/* ── Banners above tab content ────────────────────────────────────────
               Banner targeting:
                 • Thesis (identity-level prose) lives only on Summary & Overview —

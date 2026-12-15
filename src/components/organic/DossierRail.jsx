@@ -1,5 +1,6 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
+import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
@@ -20,7 +21,11 @@ import './dossierRail.css';
  * disclosure: "Jump to", or "Actions" where no list stands, and "Hide"); THE LIST (organic/SectionList.jsx, as it is); one
  * hairline; THE ACTIONS, one line each and no box, by the kit's verb. Narrower than its container's 60rem it is the list's
  * docked row, "Jump to" at its left and one control "Actions" at its right. THE RAIL ASKS ITS OWN CONTAINER, never the window,
- * and holds the pin (dossierRail.css).
+ * and holds the pin (dossierRail.css). THE BOOKMARKS OF THE DOSSIER (the owner's words of 2026-12-14 and 2026-12-15; FIRST SCREEN
+ * 3): on a desk wide enough the rail is A BOX OUTSIDE THE DOSSIER'S SHEET, attached to its side and sticking out, AS SHORT AS WHAT
+ * IT HOLDS, pinned under the dark bar's foot to the dossier's foot; the sheet stays whole. The frame says when the box stands
+ * (`lk-dr-frame--box`) and hands the pin the foot of the pinned bar that carries `data-dark-bar` (`--lk-bm-top`); the box fades at the page's end
+ * by its sheet alone. The sheet's own place beside it is the window's alone (dossierRail.css).
  *
  * THE ACTIONS ARE THE LIVE RUNGS: the live panel's own `computeItems` (settlement/NextActionRail.jsx) over the props the hero
  * hands that panel and over THE SAME FOUR STORE READS BY THE SAME EXPRESSIONS (the phase, the count of events, whether the town
@@ -55,16 +60,43 @@ const KEY = 'sf:dossier:rail';
 const SHUT = 'shut';
 const RIBBON_BODY = '/brand/ribbon/ribbon-body.png';
 const RIBBON_SHADOW = '/brand/ribbon/ribbon-shadow.png';
-/** The rail stands as a rail (a desk), by its own container: the sheet hides it below 60rem. */
-const standsAsRail = (el) => !!el && el.isConnected && getComputedStyle(el).display !== 'none';
+/** The rail stands as a rail (a desk), by its own container and the window: the sheet hides it, or its pin, where the box cannot stand. */
+const standsAsRail = (el) => !!el && el.isConnected && getComputedStyle(el).display !== 'none'
+  && !(el.parentElement && getComputedStyle(el.parentElement).display === 'none');
+/**
+ * THE BOX'S TOP (FIRST SCREEN 3; FIRST SCREEN 4, the chair's T-35 point 4 (c)): pinned under the foot of whatever dark bar is
+ * pinned above the card on this face, never beside or under it. Every such bar carries one hook, `data-dark-bar` (the dossier's own
+ * bar, organic/DossierBar.jsx; Create's, generate/WizardOutputToolbar.jsx, which stands outside the card): the nearest ancestor of
+ * the frame that holds one is searched, and where a bar there is sticky or fixed the pin stands at the lowest such bar's own top
+ * plus its height; elsewhere the property is taken away and the pin stands under the site's header. Read from the bars' boxes as
+ * they change size, never on the scroll.
+ */
+function barsOver(frame) {
+  for (let el = frame?.parentElement; el && el !== document.body; el = el.parentElement) {
+    const bars = el.querySelectorAll('[data-dark-bar]');
+    if (bars.length) return [...bars];
+  }
+  return [];
+}
+function placeUnderBar(frame) {
+  if (!frame) return;
+  let foot = null;
+  for (const bar of barsOver(frame)) {
+    const cs = getComputedStyle(bar);
+    if (cs.position !== 'sticky' && cs.position !== 'fixed') continue;
+    foot = Math.max(foot ?? 0, (parseFloat(cs.top) || 0) + bar.getBoundingClientRect().height);
+  }
+  if (foot !== null) frame.style.setProperty('--lk-bm-top', `${foot}px`);
+  else frame.style.removeProperty('--lk-bm-top');
+}
 
 /** THE RIBBON: two layers taken whole, the shade under the band; the lift a second copy of the shade. Never spoken. */
 function Ribbon() {
   return (
     <span className="lk-dr__ribbon" aria-hidden="true">
-      <img className="lk-dr__shade" src={RIBBON_SHADOW} alt="" width="54" height="24" />
-      <img className="lk-dr__shade lk-dr__lift" src={RIBBON_SHADOW} alt="" width="54" height="24" />
-      <img className="lk-dr__band" src={RIBBON_BODY} alt="" width="54" height="24" />
+      <img className="lk-dr__shade" src={RIBBON_SHADOW} alt="" width="108" height="48" />
+      <img className="lk-dr__shade lk-dr__lift" src={RIBBON_SHADOW} alt="" width="108" height="48" />
+      <img className="lk-dr__band" src={RIBBON_BODY} alt="" width="108" height="48" />
     </span>
   );
 }
@@ -155,16 +187,44 @@ export default function DossierRail({ name, names = null, children, settlement, 
 
   // THE SHUT FORM AND THE DEVICE'S MEMORY: open by default; a visitor's page remembers nothing.
   const [open, setOpen] = useState(true);
+  const [box, setBox] = useState(false);
   const remembers = !!save;
   const railEl = useRef(null);
   const read = useRef(false);
+  const frameEl = useRef(null);
+  // THE SIDE (line (j)): the device's display preference, the left unless it says the right.
+  const right = useStore(s => bookmarksSideOf(s.displayPrefs)) === 'right';
+  const measure = useCallback(() => { setBox(standsAsRail(railEl.current)); placeUnderBar(frameEl.current); }, []);
   const railRef = useCallback((el) => {
     railEl.current = el;
+    measure();
     if (!el || read.current || !remembers || !standsAsRail(el)) return;
     read.current = true;
     const word = (() => { try { return window.localStorage.getItem(KEY); } catch { return null; } })();
     if (word === SHUT) setOpen(false);
-  }, [remembers]);
+  }, [remembers, measure]);
+  // WHETHER THE BOX STANDS, AND ITS TOP UNDER THE BAR: measured as the window and the bar change size, and taken away at the end.
+  useLayoutEffect(() => {
+    measure();
+    const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
+    for (const bar of barsOver(frameEl.current)) watch?.observe(bar);
+    window.addEventListener('resize', measure);
+    const frame = frameEl.current;
+    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); frame?.style.removeProperty('--lk-bm-top'); };
+  }, [measure]);
+  // THE RIGHT SIDE'S ROOM (line (j)): the panel ends short of the window's lower right corner (the scroll buttons, the card of
+  // next steps) wherever its top stands, so the part hands the sheet that top as the page scrolls.
+  useLayoutEffect(() => {
+    if (!right || !box) return undefined;
+    let frame = 0;
+    const place = () => { frame = 0; const el = railEl.current; if (el) el.style.setProperty('--lk-dr-top', `${Math.max(0, el.getBoundingClientRect().top)}px`); };
+    const soon = () => { if (!frame) frame = requestAnimationFrame(place); };
+    place();
+    window.addEventListener('scroll', soon, { passive: true });
+    window.addEventListener('resize', soon);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', soon); window.removeEventListener('resize', soon); railEl.current?.style.removeProperty('--lk-dr-top'); };
+  }, [right, box]);
+  // A PRESS: the head line shut or opened; the sheet does not move (THE EQUAL BANDS).
   const onPress = (e) => {
     e.preventDefault();
     const next = !open;
@@ -174,6 +234,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   };
 
   const rail = (list) => (
+    <div className="lk-dr-pin">
     <aside className="lk-dr" aria-label={name} ref={railRef}>
       <details open={open}>
         <summary onClick={onPress}>
@@ -193,6 +254,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
         )}
       </div>
     </aside>
+    </div>
   );
   const more = has ? (
     <details className="lk-dr-row__more">
@@ -202,7 +264,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   ) : null;
 
   return (
-    <div className="lk-dr-frame">
+    <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
       <SectionList name={name} names={names} rail={rail} more={more}>{children}</SectionList>
       {owner && (
         <ConfirmDialog
