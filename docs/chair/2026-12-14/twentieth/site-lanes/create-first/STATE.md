@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 9 AT WORK (2026-12-15): UNITS (a), (b) AND (d) DONE; (e), (f) TO COME (the RESUME PLAN OF SEAT 9 below governs)
+SITE-PAGE CREATE FIRST 9 AT WORK (2026-12-15): UNITS (a), (b), (d) AND (e) DONE; (f) TO COME (the RESUME PLAN OF SEAT 9 below governs)
 
 # SITE-PAGE CREATE FIRST 9 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
 
@@ -32,7 +32,7 @@ moved one line by the comment), 736 red (case 735, LISTED for DRAFT ACTIONS: its
 account", the tree prints "Save with a free account", and the words move to "Save to Library" on that lane). The
 replacement's spec `e2e/create-first-screen.spec.js`: 4 of 4 green.
 
-## UNIT (d), THE MONEY ROW (17:34 to 17:50 UTC)
+## UNIT (d), THE MONEY ROW (17:34 to 17:45 UTC)
 
 BUILT as ruled (X-3 point 2 (c)): in `src/components/HomeHero.jsx`, inside the visitor's free line (the `<p>` that
 prints `hero.ctaSubline` and `({freeTodayLine})`), after the free-today run, one link to `/pricing` whose word is the
@@ -69,15 +69,49 @@ SIGNED BY THE SEAT (N-96 (b)): the link's form, of two honest readings (the foot
 link), the prose link, with the footer's phone floor where the phone guard asks it. `OLD-NEW.md`: the proposal row
 moved to built ("Pricing", not "Prices").
 
+## UNIT (e), THE GAUGE'S MEETING AT 390 (17:46 to 17:53 UTC)
+
+THE MEASURE (a free member, the browser, the letters' own boxes; drop lines by their boxes), before:
+
+| Width | Fault |
+|---|---|
+| 390 | City's band "2,000-15,000" crosses Metropolis's drop line (by 4.2 px) and meets the name "Metropolis" (by 3.8 px) |
+| 360 | the same two (by 10.2 and 3.8 px); and "Metropolis" ran 0.6 px past the page's clip |
+
+THE CAUSE, read from the boxes: a name or band wider than its station (the stations are 55 px at 390) overflowed to
+the RIGHT alone (a block's centred text), onto the next station; and the lower line's names began 3.8 px above the
+upper line's bands' foot. No horizontal cure alone exists at 390: City's band and Metropolis's name, each centred on
+its own mark, need 81 px of a 59 px pitch, so they must also part vertically.
+
+THE CURE, at phone width alone (every change behind the phone flag; nothing at a desk), in `src/components/HomeHero.jsx`
+`GaugeStation`: (1) the name's and the band's box is a centred flex row on a phone, so an overflowing run stands evenly
+about its own mark; (2) the lower line stands 8 px lower (the mark's foot margin 38 to 46 px), its drop line
+lengthened to match (top -36 to -44, height 30 to 38: it starts on the rule and stops short of the name as before).
+No word changes, no station or figure changes, the size stays 14 px. AFTER (px): at 390 the City band spans
+238.2 to 328.8 (13.7 clear of Metropolis's line at 342.5), the lower names begin 4.2 below the upper bands; at 360 the
+band spans 215.7 to 306.3 (8.7 clear of the lines at 207 and 315), the same 4.2; "Metropolis" ends at 377.8 of 390
+and 350.3 of 360. The gauge's height on a phone grows by 8 px.
+
+RED FIRST: `e2e/create-first-screen.spec.js`, "a member's gauge on a phone keeps every word clear" at 390 and 360
+(six stations, three drop lines, twelve runs as presence controls; every run 14 px or more; every run 4 px or more
+from every drop line and from every other station's runs; no sideways scroll). RED before at both widths (the faults
+above), GREEN after; the file 6 of 6. ONE PLANT: the band's centring taken out: red at both widths (City's band on
+Metropolis's line); taken out, sha256 shown equal (`3f408fe8...`). One picture at 390 and one at 360 for this seat's
+eye, not stored: clear.
+
+SIGNED BY THE SEAT (N-96 (b)): `tests/ui/createFirstGaugeAlternates.test.jsx`, the lower mark's margin pin, old
+`'-7px auto 38px'`, new `'-7px auto 46px'` (this unit's own 8 px); its desk control unchanged and green.
+
+THE TESTS that name `HomeHero.jsx` (33 files): red only seat 8's six, the same messages (the phone walk 1,875).
+`e2e/mobile-pointer-targets.spec.js` (the phone profile, chromium): green.
+
 ## RESUME PLAN OF SEAT 9 (it governs; a successor on another account starts here)
 
 1. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, this seat's seating message under
    `docs/chair/2026-12-15/twenty-first/seats/`, the chair's `CHAIR-HANDOFF-TWENTY-FIRST.md` (entries newer than X-3
    that name this lane), then this file.
-2. `git fetch --unshallow origin`; `npm ci`. Units (a), (b) and (d) DONE and pushed.
-3. (d) DONE. (e) THE GAUGE'S MEETING AT 390 (the seating message's point 5 (e)): red first by a browser case,
-   at 390 and 360, every station's words 4 px or more clear of every drop line and of each other, nothing under 14 px,
-   nothing changed at a desk; STOP with the measure if a word or what the gauge shows must change. (f) the close:
+2. `git fetch --unshallow origin`; `npm ci`. Units (a), (b), (d) and (e) DONE and pushed.
+3. (d) and (e) DONE. (f) the close:
    `SITE-PAGE CREATE FIRST 9 BUILT <sha>`, the files touched by name, the joiner's list as seat 8's.
 4. NOT THIS LANE'S: case 735 (DRAFT ACTIONS), case 615 (the Guide), the strict pass's unit C, the plain pass, the
    Button primitive's sizes, `AnonTierTeaser.jsx`, the header, the footer, the bottom bar, the made draft's page.

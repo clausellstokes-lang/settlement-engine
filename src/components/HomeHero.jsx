@@ -106,20 +106,25 @@ function GaugeStation({ value, label, active, onClick, onHover, lower = false })
       {/* The station marker sits ON the rule (pulled up over the strip's
           drawn border). Filled = chosen; open = available. */}
       <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" focusable="false"
-        style={{ display: 'block', margin: mobile && lower ? '-7px auto 38px' : '-7px auto 4px' }}>
+        style={{ display: 'block', margin: mobile && lower ? '-7px auto 46px' : '-7px auto 4px' }}>
         <circle cx="6.5" cy="6.5" r={active ? 5 : 3.5}
           fill={active ? INK : '#FBF5E6'}
           stroke={active ? INK : GOLD_DEEP}
           strokeWidth={active ? 1 : 1.5} />
       </svg>
+      {/* AT PHONE WIDTH EVERY WORD STANDS CLEAR (SITE-PAGE CREATE FIRST 9, unit (e)): a name or a band wider than its
+          station overflows evenly about the station's own mark (a centred flex row; a block's centred text overflowed
+          to the right alone, onto the next station's drop line), and the lower line stands 8 px lower, so its names
+          clear the upper line's bands by 4 px. Desk is unchanged. */}
       <div style={{
         fontFamily: serif_, fontSize: FS['14'], fontWeight: active ? 700 : 500,
         color: active ? INK : BODY, lineHeight: 1.2,
         position: mobile && lower ? 'relative' : undefined, whiteSpace: mobile ? 'nowrap' : undefined,
+        ...(mobile ? { display: 'flex', justifyContent: 'center' } : null),
       }}>
         {mobile && lower && (
           <span aria-hidden="true" style={{
-            position: 'absolute', left: '50%', top: -36, height: 30,
+            position: 'absolute', left: '50%', top: -44, height: 38,
             borderLeft: `1px solid ${GOLD_DEEP}`,
           }} />
         )}
@@ -132,6 +137,7 @@ function GaugeStation({ value, label, active, onClick, onHover, lower = false })
         // the station name above it.
         fontSize: FS['14'], color: BODY, marginTop: 1,
         fontVariantNumeric: 'oldstyle-nums', letterSpacing: '0.01em', whiteSpace: mobile ? 'nowrap' : undefined,
+        ...(mobile ? { display: 'flex', justifyContent: 'center' } : null),
         opacity: active ? 1 : 0.8,
       }}>
         {popFigure(value)}
