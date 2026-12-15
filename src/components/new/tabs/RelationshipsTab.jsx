@@ -1,18 +1,48 @@
 import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import React, { useState, useMemo } from 'react';
-import { FS, MUTED, swatch } from '../../theme.js';
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicRelationships.css';
 import { relColor } from '../../../domain/display/relationshipColors.js';
-import { Section } from '../Primitives';
-import useIsMobile from '../../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
-import Button from '../../primitives/Button.jsx';
-
-import {NPCRelCard2, ConflictCard} from '../npcComponents';
-import {NeighbourLinkCard} from '../neighbourComponents';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { SectionFold, SectionHead, Entry, ClerksWord, CommaLine, Fold, Verb } from '../../organic/Devices.jsx';
 import { useStore } from '../../../store/index.js';
 import { NEIGHBOUR_MIRROR_HEADING, neighbourMirrorLines } from '../../../domain/display/neighbourMirror.js';
 import { relationshipsDeskLists } from '../../../domain/display/stateProse/relationshipsDeskRead.js'; // DS-REL-1 · the two lists, assembled ONCE
-import { plainConflictNature } from '../../../generators/crossSettlementConflicts.js'; // SW-9b-A: the pill speaks the description's plain words
+import EntityLink from '../../primitives/EntityLink.jsx';
+import Button from '../../primitives/Button.jsx';
+import { MentionText } from '../../ProseParagraph.jsx';
+import { Ti } from '../Primitives';
+import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import { useEntityFocus } from '../../dossier/useEntityFocus.js';
+import { entityAnchor, neighbourIdFor, localNpcId } from '../../../domain/dossier/entityLinks.js';
+import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js';
+import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
+import {
+  REL_TYPES, relationshipsPageOf, filteredTiesOf, typeFilterCountOf, emergentWordsOf, contactWordOf, engagementWordOf,
+  neighbourWordsOf, connectionLinesOf, tieRoleLineOf, tieHasBody, conflictWordOf,
+} from './relationshipsView.js';
+
+/**
+ * tabs/RelationshipsTab.jsx: THE RELATIONSHIPS TAB, SET IN THE KIT'S DEVICES (LOOK WORLD A 3, 2026-12-15; the owner's
+ * order of 2026-12-14, "new look please"). Rebuilt in place: its props, its exports (`RelationshipsTab`,
+ * `relationshipTypeStyle`, which the dossier search reads, and the default) and its callers are unchanged; its
+ * derivations moved unchanged into relationshipsView.js; it prints the words it printed.
+ *
+ * THE FORMS: each section a section fold (open at first paint, as the live sections were) whose head carries its address
+ * for the bookmarks, the neighbours' head with its "?"; the active conflicts a section head (that section never folded).
+ * A neighbour, a contact, an engagement, a tie and a conflict are each an entry: the name the lead-in, the kind the clerk's
+ * word, where the live card printed it (a conflict's before its parties, a contact's under its sentence). A neighbour and
+ * a tie keep their own open control, a real button that says whether it is open (a tie's under its spoken name, "Toggle relationship between ..."), its body drawn only while it is open, as before; the fold's mark is
+ * drawn by the tab's sheet, never printed. The filters are the kit's verbs, one of a selection pressed. A contact's and an
+ * engagement's colour is the one palette's (relationshipColors.js), handed to the entry as the live card's colour, so the
+ * owner's accent choice decides whether it is drawn.
+ *
+ * THE THREE CARD PARTS THE SEARCH ALSO MOUNTS (npcComponents.jsx :: NPCRelCard2, ConflictCard; neighbourComponents.jsx ::
+ * NeighbourLinkCard) are not changed: each is drawn here from the kit, reading what the part read.
+ *
+ * WHAT A READER'S PAGE IS SHOWN IS NOT CHANGED: a reader's page reads no saved town (N-16), the tie's town is none there,
+ * and no campaign's ledger reaches a shared page.
+ */
 
 /** A tie's card palette by its type (the NPC relationship cards and the neighbour cards), hoisted
  *  from the tab (BUILD-W2-SEARCH U2, no behaviour change) so the dossier search styles a tie as
@@ -29,8 +59,127 @@ export const relationshipTypeStyle=(t)=>({
   family:{color:'#6a3a1a',bg:'#faf4ee',border:'#d8b898'},
 }[t]||{color:'#1a4a6a',bg:'#f0f8ff',border:'#a8c8e8'});
 
+/**
+ * The house's Button with every inline mark of its box unset, as the kit draws its "?" and its verbs (Devices.jsx ::
+ * AS_DRAWN, not exported), so that the tab's sheet alone draws an entry's open control.
+ */
+const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
+  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
+  color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
+  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
+
+/**
+ * A NEIGHBOUR (NeighbourLinkCard's reads, drawn from the kit). This entry IS the neighbour's card (its own anchor), so its
+ * lead stays the open control rather than a self-link. A link to the neighbour (its id the index's `neighbourIdFor`) opens
+ * it and brings it into view; a reader's press shuts it again. The local person of a connection links to their card.
+ */
+function NeighbourEntry({ link, settlement }) {
+  const [open, setOpen] = useState(false);
+  const { index } = useDossierEntities();
+  const { label } = neighbourWordsOf(link);
+  const neighbourId = neighbourIdFor(link);
+  const { ref: cardRef, isFocused } = useEntityFocus(neighbourId, () => setOpen(true));
+  return (
+    <section ref={cardRef} id={entityAnchor('neighbour', { id: neighbourId, name: link.neighbourName || link.name })}
+      className="lk-entry lk-relationships-neighbour" data-focused={isFocused ? 'true' : undefined}>
+      <div className="lk-entry__body">
+        <Button className="lk-relationships-press" style={AS_DRAWN} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          <span className="lk-entry__lead lk-relationships-line">
+            <span className="lk-entry__name">{link.neighbourName || link.name}</span>
+            {' '}<ClerksWord>{label}</ClerksWord>
+            {link.neighbourTier && <span className="lk-entry__parts">{link.neighbourTier}</span>}
+          </span>
+          {link.sharedHistory && <span className="lk-relationships-line lk-relationships-detail">{link.sharedHistory}</span>}
+        </Button>
+        {open && <div className="lk-entry__desc lk-relationships-fold">
+          {link.cause && <div className="lk-relationships-list">
+            <p className="lk-entry__label">Cause</p>
+            <p><MentionText text={link.cause} selfId={neighbourId}/></p>
+          </div>}
+          {link.diplomaticStatus && <div className="lk-relationships-list">
+            <p className="lk-entry__label">Diplomatic status</p>
+            <p><MentionText text={link.diplomaticStatus} selfId={neighbourId}/></p>
+          </div>}
+          {link.tensions?.length > 0 && <div className="lk-relationships-list">
+            <p className="lk-entry__label">Tensions</p>
+            {link.tensions.map((t, i) => <p key={i}><MentionText text={t} selfId={neighbourId}/></p>)}
+          </div>}
+          {link.opportunities?.length > 0 && <div className="lk-relationships-list">
+            <p className="lk-entry__label">Opportunities</p>
+            {link.opportunities.map((o, i) => <p key={i}><MentionText text={o} selfId={neighbourId}/></p>)}
+          </div>}
+          {link.npcConnections?.length > 0 && <div className="lk-relationships-list">
+            <p className="lk-entry__label">NPC connections</p>
+            {link.npcConnections.map((conn, i) => {
+              const lines = connectionLinesOf(conn, link, settlement);
+              // The primary side is a LOCAL NPC -> link to its card (rename-safe). neighbourNPCName stays plain (foreign).
+              const lid = localNpcId(index, conn.primaryNPCName);
+              return (
+                <div key={i} className="lk-relationships-connection">
+                  <p>
+                    <span className="lk-entry__name">{lid ? <EntityLink id={lid} type="npc" fallback={conn.primaryNPCName} style={LOOK_LINK_STYLE} /> : conn.primaryNPCName}</span>
+                    {' '}<span className="lk-entry__parts">{lines.primary}</span>
+                    {' ↔ '}
+                    <span className="lk-entry__name">{lines.neighbourName}</span>
+                    {' '}<span className="lk-entry__parts">{lines.neighbour}</span>
+                  </p>
+                  {conn.description && <p><MentionText text={conn.description} selfId={neighbourId}/></p>}
+                </div>
+              );
+            })}
+          </div>}
+          {link.tradeGoods?.length > 0 && <CommaLine label="Trade goods" items={link.tradeGoods} />}
+          {link.plotHooks?.length > 0 && <div className="lk-relationships-list">
+            {link.plotHooks.map((h, i) => <p key={i} className="lk-i">{Ti(typeof h === 'string' ? h : Ti(h))}</p>)}
+          </div>}
+        </div>}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * A TIE (NPCRelCard2's reads, drawn from the kit). X-20: each name is a door to that person's card, and only the name, so
+ * the names sit above the open control; the role line is the control. `data-sf-chrome` declares the role line's class to
+ * the phone floor's test, as the card does.
+ */
+function TieEntry({ rel, settlement, reader }) {
+  const [open, setOpen] = useState(false);
+  const hasBody = tieHasBody(rel);
+  const roleLine = tieRoleLineOf(rel, settlement, reader);
+  const person = (id, name) => (id ? <EntityLink id={id} type="npc" fallback={name} style={LOOK_LINK_STYLE} /> : <MentionText text={name} structural />);
+  return (
+    <Entry className="lk-relationships-tie" name={person(rel.from, rel.npc1Name)} word={rel.typeName || rel.type}
+      particulars={<>{person(rel.to, rel.npc2Name)}{rel.flagDriven && <> <ClerksWord><span className="lk-mark lk-relationships-mark">◆</span> Emergent</ClerksWord></>}</>}>
+      {hasBody
+        ? <Button className="lk-relationships-press" style={AS_DRAWN} aria-expanded={open} aria-label={`Toggle relationship between ${rel.npc1Name} and ${rel.npc2Name}`} onClick={() => setOpen((v) => !v)}>
+          <span data-sf-chrome="" className="lk-relationships-roles">{roleLine}</span>
+        </Button>
+        : <p data-sf-chrome="" className="lk-relationships-roles">{roleLine}</p>}
+      {open && hasBody && <div className="lk-relationships-fold">
+        {rel.description && <p><MentionText text={churchLineShown(rel.description, settlement)}/></p>}
+        {rel.tension && <p className="lk-i"><MentionText text={churchLineShown(rel.tension, settlement)}/></p>}
+      </div>}
+    </Entry>
+  );
+}
+
+/**
+ * A CONFLICT (ConflictCard's reads, drawn from the kit). ONE CARD, EACH FACT ONCE (chair ruling 2026-10-30): the head
+ * carries the issue; a record with no issue still shows its description. The conflict's plot hooks live on the Plot
+ * Hooks page (X-2).
+ */
+function ConflictEntry({ conflict: c }) {
+  return (
+    <Entry className="lk-relationships-conflict"
+      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> vs <MentionText text={c.parties?.[1]} structural/>{c.issue ? ` · ${c.issue}` : ''}</>}>
+      {!c.issue && (c.desc || c.description) && <p><MentionText text={c.desc || c.description}/></p>}
+      {c.stakes && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <MentionText text={c.stakes}/></p>}
+    </Entry>
+  );
+}
+
 export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, publicDossier=false }) {
-  const mobile = useIsMobile();
   const [typeFilter,setTypeFilter]=useState('all');
   const [fromFilter,setFromFilter]=useState('all');
   // ── IN-1b: THE STANDING LINE ───────────────────────────────────────────────
@@ -49,8 +198,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
   // body entirely, so the inferred dependency is this one string rather than the
   // whole settlement object that re-allocates on unrelated state changes.
   const sid = saveId != null ? String(saveId) : (r?.id != null ? String(r.id) : '');
-  // Hooks-order: this memo sits ABOVE the `!r` early return, for exactly the
-  // reason recorded in the note on the memo above it.
+  // Hooks-order: this memo sits ABOVE the `!r` early return.
   // A shared/public dossier carries no campaign world, and must never carry a
   // court's own ledger of its concealments even if one were reachable.
   const mirrorLines = useMemo(() => {
@@ -59,214 +207,112 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
     return campaign ? neighbourMirrorLines({ worldState: campaign.worldState, settlementId: sid, counterpartIds: (campaign.settlementIds || []).map(String).filter(i => i !== sid), tick: campaign.worldState?.tick, nameFor: id => byId.get(String(id)) || String(id), includeGroundTruth }) : [];
   }, [sid, campaigns, savedSettlements, includeGroundTruth, publicDossier]);
 
-  // ⭐ THE TWO LISTS THE DS-REL-1 DESK READS, NOW THROUGH THEIR ONE ASSEMBLER (ODQ §934.9).
-  // They were three memos here — the live-conflict derivation, the typed-engagement merge
-  // and the neighbour merge — and being here is precisely why the PAID PDF printed nothing
-  // at `relationships.network` on a saved world: a headless builder cannot reach into a tab.
-  // The assembly moved WHOLE to a sibling, unchanged line for line, and `printProse.js`
-  // calls the same function. The prose on the page and the cards below it therefore cannot
-  // describe two different sets — which is the property these consts were written for in the
-  // first place.
-  //
-  // ⭐ AND THE SIBLING IS NOW A DOMAIN MODULE (ODQ §934.16): the owner ruled that a
-  // domain-side reader of the relationship keys is bought with a governed register migration
-  // rather than refused, so the assembler sits at
-  // `domain/display/stateProse/relationshipsDeskRead.js` and this tab reads DOWN into the
-  // shared layer instead of the PDF's headless builder reaching UP into this one.
-  // ⚠ ONE READ LEFT WITH IT, and this list is shorter for it: the assembler no longer merges
-  // `settlement.crossSettlementConflicts`. Nothing in `src/` writes that key — the generator
-  // that mints those rows writes them into `interSettlementRelationships` — so the cards
-  // below draw the engagements the record's own writers produced, plus the live derivation.
-  // A record authored before the merge moved loses its legacy rows HERE as well as in print.
-  //
-  // STILL ABOVE THE `!r` EARLY RETURN, for the reason the SEAM car 3g note recorded: the
-  // desk read has to be a `useMemo` (ARCH §4.1, X-F9) and a hook may not sit after an early
-  // return. The assembler takes `!r` itself and answers the frozen silent lists.
-  //
-  // ⚠ ONE DEPENDENCY WHERE THERE WERE TWO SHAPES, and it is a stated one-time change: the
-  // retired live-conflict memo carried GRANULAR deps (`r?._seed`, `r?.npcs`, …) to survive
-  // `r` re-allocating on unrelated state, while both merges already depended on the whole
-  // `r`. Collapsing to `[r]` therefore costs nothing on the merges and re-runs the live
-  // derivation on an `r` re-allocation. That derivation is PURE and seeded off the pair's
-  // stable identity, so the VALUE cannot move — only the recompute, and it early-returns
-  // for free on every settlement with no live `neighborRelationship`.
+  // ⭐ THE TWO LISTS THE DS-REL-1 DESK READS, THROUGH THEIR ONE ASSEMBLER (ODQ §934.9, §934.16): the
+  // live-conflict derivation, the typed-engagement merge and the neighbour merge, in the domain module
+  // `domain/display/stateProse/relationshipsDeskRead.js`, which `printProse.js` calls too, so the prose
+  // and the cards cannot describe two different sets. STILL ABOVE THE `!r` EARLY RETURN (ARCH §4.1,
+  // X-F9): the assembler takes `!r` itself and answers the frozen silent lists. DS-REL-1
+  // (`relationships.network`) is a GLANCE row by chair ruling (2026-10-30): the desk has no sentence here.
   const relLists = useMemo(() => relationshipsDeskLists(r), [r]);
   const crossConflicts = relLists.crossEngagements;
   const neighbours = relLists.neighbours;
-  // DS-REL-1 (`relationships.network`) is a GLANCE row by chair ruling (2026-10-30): the network
-  // line paraphrased the type badge and the engagement lines were generic. The cards keep
-  // every datum; the desk has no sentence on this page.
 
   if (!r) return null;
 
-  const rels=(Array.isArray(r.relationships)?r.relationships:[]);
-  const interSettlementRels=r.interSettlementRelationships||[];
-  const conflicts=Array.isArray(r.conflicts)?r.conflicts:[];
-  const flagDriven=rels.filter(rel=>rel.flagDriven);
-
-  // Settlement names for "From" filter
-  const settlementName=r.name||'';
-  const neighbourNames=neighbours.map(n=>n.neighbourName).filter(Boolean);
-  const allSettlements=[settlementName,...neighbourNames];
-
-  const relTypes=[
-    {key:'all',label:'All'},
-    {key:'ally',label:'Allies'},
-    {key:'rival',label:'Rivals'},
-    {key:'enemy',label:'Enemies'},
-    {key:'debtor_creditor',label:'Leverage'},
-    {key:'patron_client',label:'Patronage'},
-  ];
-
-  const styleFor=relationshipTypeStyle;
-
-  // Build NPC → settlement map
-  const npcSettlement={};
-  (r.npcs||[]).forEach(n=>{npcSettlement[n.name]=settlementName;});
-  neighbours.forEach(nb=>{(nb.npcConnections||[]).forEach(c=>{
-    if(c.primaryNPCName) npcSettlement[c.primaryNPCName]=settlementName;
-    if(c.neighbourNPCName) npcSettlement[c.neighbourNPCName]=nb.neighbourName;
-  });});
-
-  const filteredRels=rels.filter(rel=>{
-    const typeOk=typeFilter==='all'||rel.type===typeFilter;
-    const fromOk=fromFilter==='all'||(npcSettlement[rel.npc1Name]===fromFilter||npcSettlement[rel.npc2Name]===fromFilter);
-    return typeOk&&fromOk;
-  });
-
-  const hasAny=neighbours.length>0||rels.length>0||conflicts.length>0;
-  // R2-CODE-B item 4 (the cold list REVIEW-W2A-3 #29 #60): the empty line denied "conflicts" beside a
-  // record that holds them in their own homes, printed on the Overview's Tensions & Conflicts —
-  // `history.currentTensions` and `powerStructure.recentConflict`. Where either holds one, the line
-  // says only what this tab lacks: neighbours and ties between people.
-  const conflictsElsewhere=(Array.isArray(r.history?.currentTensions)&&r.history.currentTensions.length>0)||!!r.powerStructure?.recentConflict;
+  const { rels, npcContacts, conflicts, flagDriven, allSettlements, npcSettlement, hasAny, conflictsElsewhere } = relationshipsPageOf(r, neighbours);
+  const filteredRels = filteredTiesOf(rels, npcSettlement, typeFilter, fromFilter);
+  const reader = playerView || publicDossier;
 
   return (
-    <div>
+    <Surface as="article" className="lk-page lk-relationships-page">
 
       {/* Neighbour Network */}
-      {neighbours.length>0&&<Section title={`Neighbour Network (${neighbours.length})`} collapsible defaultOpen help={SECTION_HELP.relationships}>
-        <div style={{display:'flex',flexDirection:'column',gap:12}}>
-          {neighbours.map((link,i)=><NeighbourLinkCard key={link.id||i} link={link} settlement={r} styleFor={styleFor}/>)}
-        </div>
-      </Section>}
+      {neighbours.length>0&&<SectionFold id="relationships-neighbours" head={`Neighbour Network (${neighbours.length})`} pill={SECTION_HELP.relationships}>
+        {neighbours.map((link,i)=><NeighbourEntry key={link.id||i} link={link} settlement={r}/>)}
+      </SectionFold>}
 
       {/* Inter-Settlement NPC Contacts */}
-      {(()=>{const npcContacts=interSettlementRels.filter(x=>!x.type);return npcContacts.length>0&&<Section title={`Cross-Settlement Contacts (${npcContacts.length})`} collapsible defaultOpen>
-        <div style={{display:'flex',flexDirection:'column',gap:8}}>
-          {npcContacts.map((isr,i)=>{
-            const c=relColor(isr.relType);
-            return <div key={i} style={{border:`1px solid ${c}30`,borderLeft:`3px solid ${c}`,padding:'10px 14px',background:`${c}08`}}>
-              <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:4,flexWrap:'wrap'}}>
-                <span style={{fontSize:FS.sm,fontWeight:700,color:swatch.inkMag}}>{isr.npcName}</span>
-                {isr.npcRole&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3}}>({copiedRoleAsHeld(r?.npcs,{id:isr.npcId,name:isr.npcName},isr.npcRole)})</span>}
-                <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED,margin:'0 2px'}}>↔</span>
-                <span style={{fontSize:FS.sm,fontWeight:700,color:c}}>{isr.partnerName}</span>
-                {isr.partnerRole&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3}}>({copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole)})</span>}
-                <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED,marginLeft:'auto',fontStyle:'italic',flexShrink:0}}>{isr.partnerSettlement}</span>
-              </div>
-              {isr.description&&<div style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag2,lineHeight:1.45,fontStyle:'italic'}}>{contactDescriptionAsHeld(isr,copiedRoleAsHeld(r?.npcs,{id:isr.npcId,name:isr.npcName},isr.npcRole),copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole))}</div>}
-              <div style={{marginTop:4}}>
-                <span style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:c,background:`${c}18`,border:`1px solid ${c}40`,padding:'1px 8px'}}>
-                  {(isr.relType||'linked').replace(/_/g,' ')}
-                </span>
-              </div>
-            </div>;
-          })}
-        </div>
-      </Section>;})()}
+      {npcContacts.length>0&&<SectionFold id="relationships-contacts" head={`Cross-Settlement Contacts (${npcContacts.length})`}>
+        {npcContacts.map((isr,i)=>(
+          <Entry key={i} className="lk-relationships-contact" todayStripe={relColor(isr.relType)}
+            name={<>
+              {isr.npcName}
+              {isr.npcRole&&<span className="lk-entry__parts">({copiedRoleAsHeld(r?.npcs,{id:isr.npcId,name:isr.npcName},isr.npcRole)})</span>}
+              {' ↔ '}
+              {isr.partnerName}
+              {isr.partnerRole&&<span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole)})</span>}
+              {' '}<span className="lk-entry__parts lk-i">{isr.partnerSettlement}</span>
+            </>}>
+            {isr.description&&<p className="lk-i">{contactDescriptionAsHeld(isr,copiedRoleAsHeld(r?.npcs,{id:isr.npcId,name:isr.npcName},isr.npcRole),copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole))}</p>}
+            <p><ClerksWord>{contactWordOf(isr)}</ClerksWord></p>
+          </Entry>
+        ))}
+      </SectionFold>}
 
       {/* Cross-Settlement Engagements */}
-      {crossConflicts.length>0&&<Section title={`Cross-Settlement Engagements (${crossConflicts.length})`} collapsible defaultOpen>
-        <div style={{display:'flex',flexDirection:'column',gap:8}}>
-          {crossConflicts.map((c,i)=>{
-            const isFaction = c.type==='faction_engagement';
-            // §67.2 / J-TC21-3: this table diverged from the one thirty lines above
-            // it IN THE SAME FILE on four values, and the compile searched for a
-            // recorded intent for the darker set and found none. It converges.
-            const col = relColor(c.relType);
-            return <div key={i} style={{border:`1px solid ${col}30`,borderLeft:`3px solid ${col}`,padding:'10px 14px',background:`${col}06`}}>
-              <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:5,flexWrap:'wrap'}}>
-                {isFaction
-                  ? <><span style={{fontSize:FS.sm,fontWeight:700,color:swatch.inkMag}}>{c.factionName}</span>
-                      <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>vs</span>
-                      <span style={{fontSize:FS.sm,fontWeight:700,color:col}}>{c.partnerFactionName}</span>
-                      <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED,fontStyle:'italic'}}>({c.partnerSettlement})</span></>
-                  : <><span style={{fontSize:FS.sm,fontWeight:700,color:swatch.inkMag}}>{c.npcName}</span>
-                      <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>({copiedRoleAsHeld(r?.npcs,{id:c.npcId,name:c.npcName},c.npcRole)})</span>
-                      <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>vs</span>
-                      <span style={{fontSize:FS.sm,fontWeight:700,color:col}}>{c.partnerName}</span>
-                      <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>({copiedRoleAsHeld(partnerPeople(c.partnerSettlement),{name:c.partnerName},c.partnerRole)}, {c.partnerSettlement})</span></>}
-                <span style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:col,background:`${col}18`,border:`1px solid ${col}40`,padding:'1px 7px',marginLeft:'auto',flexShrink:0}}>
-                  {isFaction ? 'power' : (c.conflictNature ? plainConflictNature(c.conflictNature) : 'conflict')}
-                </span>
-              </div>
-              {c.description&&<div style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag2,lineHeight:1.5}}>{c.description}</div>}
-            </div>;
-          })}
-        </div>
-      </Section>}
+      {crossConflicts.length>0&&<SectionFold id="relationships-engagements" head={`Cross-Settlement Engagements (${crossConflicts.length})`}>
+        {crossConflicts.map((c,i)=>{
+          const isFaction = c.type==='faction_engagement';
+          return (
+            <Entry key={i} className="lk-relationships-engagement" todayStripe={relColor(c.relType)} word={engagementWordOf(c)}
+              name={isFaction
+                ? <>{c.factionName} <span className="lk-entry__parts">vs</span> {c.partnerFactionName} <span className="lk-entry__parts lk-i">({c.partnerSettlement})</span></>
+                : <>{c.npcName} <span className="lk-entry__parts">({copiedRoleAsHeld(r?.npcs,{id:c.npcId,name:c.npcName},c.npcRole)})</span> <span className="lk-entry__parts">vs</span> {c.partnerName} <span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(c.partnerSettlement),{name:c.partnerName},c.partnerRole)}, {c.partnerSettlement})</span></>}>
+              {c.description&&<p>{c.description}</p>}
+            </Entry>
+          );
+        })}
+      </SectionFold>}
 
-      {/* Emergent ties: the count, once (chair ruling R5). Each such card carries its own ◆ tag. */}
-      {flagDriven.length>0&&<div style={{background:swatch['#F8F4FD'],border:'1px solid #d0b8e8',borderLeft:'3px solid #5a2a8a',padding:'8px 14px',marginBottom:16}}>
-        <div data-testid="relationships-emergent" style={{fontSize:chromeFontSize(FS.xs, mobile),fontWeight:700,color:swatch.magic,textTransform:'uppercase'}}>◆ {flagDriven.length} emergent tie{flagDriven.length>1?'s':''}</div>
-      </div>}
+      {/* Emergent ties: the count, once (chair ruling R5). Each such entry carries its own ◆ word. */}
+      {flagDriven.length>0&&<p data-testid="relationships-emergent" className="lk-relationships-emergent"><span className="lk-mark lk-relationships-mark">◆</span> {emergentWordsOf(flagDriven)}</p>}
 
       {/* NPC Relationships */}
-      {rels.length>0&&<Section title={`NPC Relationships (${rels.length})`} collapsible defaultOpen>
-        {/* Type filter */}
-        <div style={{display:'flex',gap:6,marginBottom:8,flexWrap:'wrap'}}>
-          {relTypes.map(({key,label})=>{
-            const n=key==='all'?rels.length:rels.filter(rel=>rel.type===key).length;
-            // THE TRIM (the owner, 2026-11-01, ODQ §934.103; rubric R6): a filter with nothing
-            // behind it ("Patronage (0)") is a label re-announcing nothing, so it is not offered.
-            if(key!=='all'&&n===0) return null;
-            return <Button key={key} onClick={()=>setTypeFilter(key)}
-              variant={typeFilter===key?'primary':'secondary'} size="sm"
-              aria-pressed={typeFilter===key} style={{flexShrink:0}}>
-              {label} ({n})
-            </Button>;
+      {rels.length>0&&<SectionFold id="relationships-ties" head={`NPC Relationships (${rels.length})`}>
+        <p className="lk-relationships-filters">
+          {REL_TYPES.map(({key,label})=>{
+            const n=typeFilterCountOf(rels,key);
+            if(n==null) return null;
+            return <Verb key={key} onAction={()=>setTypeFilter(key)} pressed={typeFilter===key}>{`${label} (${n})`}</Verb>;
           })}
-        </div>
+        </p>
         {/* From filter (only when neighbours exist) */}
-        {neighbours.length>0&&<div style={{display:'flex',gap:5,marginBottom:12,flexWrap:'wrap',paddingBottom:10,borderBottom:'1px solid #f0e8d8',alignItems:'center'}}>
-          <span style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:swatch.inkMag3,flexShrink:0}}>From:</span>
+        {neighbours.length>0&&<p className="lk-relationships-filters">
+          <span className="lk-entry__label">From:</span>
           {['all',...allSettlements].map(name=>(
-            <Button key={name} onClick={()=>setFromFilter(name)}
-              variant={fromFilter===name?'primary':'secondary'} size="sm"
-              aria-pressed={fromFilter===name} style={{flexShrink:0}}>
-              {name==='all'?'All settlements':name}
-            </Button>
+            <Verb key={name} onAction={()=>setFromFilter(name)} pressed={fromFilter===name}>{name==='all'?'All settlements':name}</Verb>
           ))}
-        </div>}
-
-        {/* Relationship cards */}
-        {filteredRels.map((rel,i)=><NPCRelCard2 key={`rel_${i}`} rel={rel} style={styleFor(rel.type)} settlement={r} reader={playerView||publicDossier}/>)}
-      </Section>}
+        </p>}
+        {filteredRels.map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
+      </SectionFold>}
 
       {/* GS-2 (ODQ §934.101): the "Factions" section is CUT. Its groups were tie-components
           wearing minted names; the power factions are the factions now, the NPCs tab owns
           membership, and the conflicts below name power factions directly. */}
-      {/* Active Conflicts */}
-      {conflicts.length>0&&<Section title={`Active Conflicts (${conflicts.length})`}>
-        {conflicts.map((c,i)=><ConflictCard key={i} conflict={c}/>)}
-      </Section>}
+      {/* Active Conflicts (a section that never folded) */}
+      {conflicts.length>0&&<section className="lk-relationships-section">
+        <SectionHead id="relationships-conflicts">{`Active Conflicts (${conflicts.length})`}</SectionHead>
+        {conflicts.map((c,i)=><ConflictEntry key={i} conflict={c}/>)}
+      </section>}
 
       {/* The neighbour mirror reads the campaign's own ledger, so it is campaign-only and closes
-          the page (the block law, X-16 rung 6). Moved verbatim. */}
-      {mirrorLines.length>0&&<Section title={NEIGHBOUR_MIRROR_HEADING} collapsible defaultOpen>
-        {mirrorLines.map(l=><div key={l.counterpartId} style={{fontSize:FS.sm,color:swatch.inkMag2,lineHeight:1.5,marginBottom:6}}>{l.line}{l.basis&&l.basis.length>0&&<details style={{marginTop:3}}><summary style={{cursor:'pointer',fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>DM truth</summary><div style={{fontSize:proseFontSize(FS.xxs, mobile),color:MUTED,lineHeight:1.45}}>Built from {l.basis.join('; ')}.</div></details>}</div>)}
-      </Section>}
+          the page (the block law, X-16 rung 6). */}
+      {mirrorLines.length>0&&<SectionFold id="relationships-mirror" head={NEIGHBOUR_MIRROR_HEADING}>
+        {mirrorLines.map(l=><div key={l.counterpartId} className="lk-relationships-mirror">
+          <p>{l.line}</p>
+          {l.basis&&l.basis.length>0&&<Fold summary="DM truth"><p className="lk-relationships-detail">Built from {l.basis.join('; ')}.</p></Fold>}
+        </div>)}
+      </SectionFold>}
 
       {/* The empty state says what the record holds, not an instruction to generate: it printed
           "Generate a settlement to see relationship data." on a generated thorp (STYLE-RULINGS-2
           B10(b); SW-9). `hasAny` reads exactly the three lists the line names. */}
-      {!hasAny&&<div data-testid="relationships-empty" style={{padding:'32px 16px',textAlign:'center',color:MUTED,fontSize:proseFontSize(FS.md,mobile)}}>
+      {!hasAny&&<p data-testid="relationships-empty" className="lk-i lk-relationships-empty">
         {conflictsElsewhere
           ? 'No neighbours or ties between people are recorded for this settlement.'
           : 'No neighbours, ties between people or conflicts are recorded for this settlement.'}
-      </div>}
-    </div>
+      </p>}
+    </Surface>
   );
 }
 

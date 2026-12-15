@@ -1,0 +1,59 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicRelationships.css: THE RELATIONSHIPS TAB'S OWN CLASSES (LOOK WORLD A 3, 2026-12-15):
+   src/components/new/tabs/RelationshipsTab.jsx, beside the devices' sheet (organicDevices.css).
+   New selectors only, every one under the prefix .lk-relationships-; the five sizes of writing
+   only (--lk-t1..t5); no colour of its own (the page's inks and the kit's own hues alone). Not
+   eager: the tab's own lazy chunk imports it. The forms are the kit's: entries under section folds.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* A section that never folded: the same room as a section fold's. */
+.lk-relationships-page .lk-relationships-section { margin: 0 0 1rem; }
+.lk-relationships-page .lk-secfold + .lk-secfold,
+.lk-relationships-page .lk-secfold + .lk-relationships-section,
+.lk-relationships-page .lk-relationships-section + .lk-secfold,
+.lk-relationships-page .lk-relationships-emergent + .lk-secfold { margin-top: 0.6rem; }
+
+/* An entry's open control (a neighbour's lead, a tie's role line): a real button with every mark of its own box undone,
+   its words in the entry's own type; the kit's fold's mark drawn after it, never printed. */
+.lk-relationships-page .lk-relationships-press {
+  display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit;
+  text-align: left; cursor: pointer; appearance: none; min-height: 2.75rem;
+}
+.lk-relationships-page .lk-relationships-press .lk-relationships-line { display: block; }
+.lk-relationships-page .lk-relationships-press::after {
+  content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em;
+}
+.lk-relationships-page .lk-relationships-press[aria-expanded='true']::after { content: '▴'; }
+.lk-relationships-page .lk-relationships-press .lk-relationships-roles { display: inline; }
+.lk-relationships-page .lk-relationships-detail { font-size: var(--lk-t4); color: var(--_ink-body); line-height: 1.5; }
+
+/* The role line under a tie's names: a detail line in the secondary ink. */
+.lk-relationships-page .lk-relationships-roles { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-top: 0.15rem; }
+
+/* An opened body: the entry's description type; its parts one under another. */
+.lk-relationships-page .lk-relationships-fold { margin-top: 0.3rem; }
+.lk-relationships-page .lk-relationships-fold > * + * { margin-top: 0.45rem; }
+.lk-relationships-page .lk-relationships-list > * + * { margin-top: 0.2rem; }
+.lk-relationships-page .lk-relationships-connection + .lk-relationships-connection { margin-top: 0.4rem; }
+
+/* A linked-to neighbour: the kit's rubric hue round it while the link holds it (the card's own outline). */
+.lk-relationships-page .lk-relationships-neighbour[data-focused='true'] { outline: 1px solid var(--_rubric); outline-offset: 2px; }
+
+/* The filters: the kit's verbs in a row, the label before them. */
+.lk-relationships-page .lk-relationships-filters { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; margin: 0 0 0.4rem; }
+.lk-relationships-page .lk-relationships-filters .lk-entry__label { margin-right: -0.4rem; }
+
+/* The emergent ties' count, once: a label line between the sections. */
+.lk-relationships-page .lk-relationships-emergent {
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--_ink-secondary); margin: 0.6rem 0 0;
+}
+.lk-relationships-page .lk-relationships-mark { margin-left: 0; margin-right: 0.15em; }
+
+/* The neighbour mirror's lines, and the empty state: reading lines held to the measure. */
+.lk-relationships-page .lk-relationships-mirror { max-width: var(--lk-measure); margin: 0 0 0.45rem; }
+.lk-relationships-page .lk-relationships-empty { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); margin: 0.4rem 0; }
+
+/* The house's button under the control (its box unset in the tab): its ground undone here, as the kit's verbs undo it. */
+.lk-relationships-page .lk-relationships-press.sf-btn,
+.lk-relationships-page .lk-relationships-press.sf-btn:hover:not(:disabled) { background-color: transparent; }

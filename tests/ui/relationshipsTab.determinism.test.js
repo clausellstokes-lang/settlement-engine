@@ -20,6 +20,8 @@ import { describe, test, expect, afterEach } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import { RelationshipsTab } from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// The tab's section heads print in the kit's case (LOOK WORLD A 3, 2026-12-15: deviceChoices :: headIn).
+import { headIn } from '../../src/design/organic/deviceChoices.js';
 
 const e = React.createElement;
 afterEach(() => cleanup());
@@ -57,7 +59,7 @@ describe('RelationshipsTab — live conflict determinism (F10)', () => {
     const secondText = second.container.textContent;
 
     // Real content was produced (not the trivially-equal empty case).
-    expect(firstText).toContain('Cross-Settlement Engagements');
+    expect(firstText).toContain(headIn('Cross-Settlement Engagements'));
     // Same seed identity ⇒ same rendered dossier, every mount.
     expect(secondText).toBe(firstText);
   });
@@ -133,7 +135,7 @@ describe('RelationshipsTab — the consolidated page', () => {
     // GS-2 (ODQ §934.101): the groups were tie-components wearing minted names. The power
     // factions are the factions, the NPCs tab owns membership, so this page lists none.
     const text = render(e(RelationshipsTab, { settlement: town() })).container.textContent;
-    const anchor = 'Active Conflicts (1)';
+    const anchor = headIn('Active Conflicts (1)');
     expect(text).toContain(anchor);
     expectAbsentWithAnchor(text, 'Factions (1)', anchor, 'GS-2: the Factions section');
     // The member chip the section printed ("Mugain (Clerk)") is gone with it.
@@ -151,9 +153,9 @@ describe('RelationshipsTab — the consolidated page', () => {
 
   test('one page: a mount that still passes neighboursOnly renders the whole page (X-6)', () => {
     const text = render(e(RelationshipsTab, { settlement: town(), neighboursOnly: true })).container.textContent;
-    expect(text).toContain('Neighbour Network (1)');
-    expect(text).toContain('NPC Relationships (2)');
-    expect(text).toContain('Active Conflicts (1)');
+    expect(text).toContain(headIn('Neighbour Network (1)'));
+    expect(text).toContain(headIn('NPC Relationships (2)'));
+    expect(text).toContain(headIn('Active Conflicts (1)'));
   });
 });
 

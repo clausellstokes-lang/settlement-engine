@@ -40,6 +40,9 @@ import { MIRROR_PERCEPTION_BANNED } from '../../src/domain/worldPulse/secondOrde
 import { INFORMATION_KIND_REGISTRY } from '../../src/domain/worldPulse/informationNews.js';
 import { useStore } from '../../src/store/index.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// The tab's section heads print in the kit's case (LOOK WORLD A 3, 2026-12-15: deviceChoices :: headIn); the mirror's own
+// heading is unchanged by it.
+import { headIn } from '../../src/design/organic/deviceChoices.js';
 
 const e = React.createElement;
 
@@ -51,8 +54,16 @@ const e = React.createElement;
 // RE-RECORDED 2026-11-02 (the fifth round): 2323 → 3785 bytes. The dark surface grew by the
 // section's ? pill (X-42, copy/sectionHelp.js :: relationships) and the flush rule's edges
 // (X-44); the probe confirmed both strings in the rendered HTML and nothing of the mirror line.
-const DARK_GOLDEN_BYTES = 3785;
-const DARK_GOLDEN_SHA256 = '3e57d8808596bfbf663337587ba33458093fb313d095a40fc6bb173e5ea83985';
+// RE-RECORDED 2026-12-15 (LOOK WORLD A 3, signed by the twentieth chair on the seat's stop): 3785 bytes, sha256
+// 3e57d8808596bfbf663337587ba33458093fb313d095a40fc6bb173e5ea83985 → 1144 bytes, sha256
+// ff74e3992640bffc3a7b29a3c6dcb63ca7010e4b9349480b9736c2ebf42bcb05. The new source: the Relationships tab set in the kit's
+// devices, commit c4ed8c72a473ed6ffe1ecb5eee07953c4b737947. THE PROBE, read off the rendered text: the new dark surface
+// holds nothing of the mirror's line (not its heading, not the composed line, no variant of its pool, no band word, no
+// "DM truth"). THE WORDS: on this file's fixture the dark surface prints the same words in the same order on the old tab
+// and the rebuilt one, but for the head in the kit's case, the printed fold arrows gone and a space between the
+// neighbour's name and its kind. The three dark states still render byte for byte the same; the lit state differs.
+const DARK_GOLDEN_BYTES = 1144;
+const DARK_GOLDEN_SHA256 = 'ff74e3992640bffc3a7b29a3c6dcb63ca7010e4b9349480b9736c2ebf42bcb05';
 
 const SETTLEMENT = {
   _seed: 'seed-in1b',
@@ -220,8 +231,8 @@ describe('C5 — the rendered-surface phrase scan, standing on a presence pin', 
     expect(text).toContain(line);
     // THE BLOCK LAW (X-16 rung 6, BUILD-W2-BLOCKLAW U5): the mirror reads the campaign's own
     // ledger, so it is campaign-only and follows the generated neighbour cards.
-    expect(text.indexOf('Neighbour Network')).toBeGreaterThanOrEqual(0);
-    expect(text.indexOf(NEIGHBOUR_MIRROR_HEADING)).toBeGreaterThan(text.indexOf('Neighbour Network'));
+    expect(text.indexOf(headIn('Neighbour Network'))).toBeGreaterThanOrEqual(0);
+    expect(text.indexOf(NEIGHBOUR_MIRROR_HEADING)).toBeGreaterThan(text.indexOf(headIn('Neighbour Network')));
   });
 
   test('the scanner itself CONVICTS — a mutant string carrying each banned form is flagged', () => {
@@ -269,10 +280,10 @@ describe('C6 (rendered half) — the DM expansion and the public-dossier boundar
     // The anchor is the sibling section on the very same render: it proves the tab is
     // alive and populated, so the heading's absence is a suppression and not an
     // empty component.
-    expectAbsentWithAnchor(publicText, NEIGHBOUR_MIRROR_HEADING, 'Neighbour Network', 'public dossier suppresses the whole block');
+    expectAbsentWithAnchor(publicText, NEIGHBOUR_MIRROR_HEADING, headIn('Neighbour Network'), 'public dossier suppresses the whole block');
     // ⛔ RE-POINTED AT IN-1c-a, and the re-point is the point: this absence named a sentence
     // the composer no longer writes, so it would have gone on passing forever while measuring
     // nothing at all. It now names the line the lit fixture genuinely renders.
-    expectAbsentWithAnchor(publicText, composedLine(), 'Neighbour Network', 'public dossier carries no standing line');
+    expectAbsentWithAnchor(publicText, composedLine(), headIn('Neighbour Network'), 'public dossier carries no standing line');
   });
 });
