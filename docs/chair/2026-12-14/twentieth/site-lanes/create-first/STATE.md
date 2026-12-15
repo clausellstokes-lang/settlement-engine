@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 8 SEATED (twenty-first chair, 2026-12-15): UNITS (a) AND (b) DONE; UNITS (c) TO (g) OF ITS SEATING MESSAGE IN THE RESUME PLAN
+SITE-PAGE CREATE FIRST 8 SEATED (twenty-first chair, 2026-12-15): UNITS (a) TO (c) DONE; UNITS (d) TO (g) OF ITS SEATING MESSAGE IN THE RESUME PLAN
 
 # SITE-PAGE CREATE FIRST 8 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
 
@@ -35,6 +35,23 @@ THE RE-AIM, old beside new (the case's assertions, sight and timeouts unchanged;
 `afterGeneration` (line 702): old `page.getByLabel('Anonymous settlement generator')`, new
 `page.getByLabel('Make a settlement')`. Red before (the lane's run above), green after: 727 and 759 green, 735 and 744
 red by the causes listed.
+
+## UNIT (c), `e2e/support/pageProof.js` (15:44 to 15:47 UTC)
+
+THE MEASURE: no spec under `e2e/` imports the file (searched by name and by `ACTIONS`); its users are the seventeenth
+chair's proof and census tools under `docs/chair/2026-12-08/seventeenth/` (rows `create-basic`, `create-advanced`,
+`basic-free`, `basic-paid`, `basic-free-unfolded`). So no spec is red at the lane's tip by this cause. The proof is a
+scratch case (never committed; the scratch config): a free member at `/create`, the action run, then the form's group
+"Designer mode" asserted with Basic, or Advanced, pressed. RED BEFORE: both actions time out (`getByRole('button',
+{ name: /Basic/ })` and `/Advanced/` find nothing; the member's screen draws the one button "Designer mode"). GREEN
+AFTER: 2 of 2.
+
+THE CHANGE, old beside new (nothing else of the file changes):
+- `modeBasic`: old presses `button /Basic/`; new presses `button /^Designer mode$/` (its act is `setWizardMode('basic')`,
+  the old "Basic" button's act).
+- `modeAdvanced`: old presses `button /Advanced/`; new runs `modeBasic`, then presses "Advanced" in the form's own
+  group "Designer mode" (`ChangeModeBar.jsx`), the path a member takes. Taken as the press re-aimed by N-96 (b) (the
+  member's path is two presses on this lane's form); the chair may call it a STOP.
 
 
 # SITE-PAGE CREATE FIRST 7 (twentieth chair; lane `lane/site-page-create-first-2026-12-08`)
@@ -248,8 +265,7 @@ presses the first screen's old "Basic" and "Advanced".
    then this file.
 2. `git fetch --unshallow origin`; `npm ci`. Units 1 to 3 (seat 7) and unit (a) (seat 8) are DONE.
 3. NOT this lane's: the strict pass's unit C and the plain pass (seat 7's 3b and 6b). The owner's order: the look first.
-4. (b) DONE (above). Next unbuilt: (c)
-   `e2e/support/pageProof.js`'s presses of the first screen's old "Basic" / "Advanced". (d) the rest of unit 4 (seat 7's
+4. (b) and (c) DONE (above). Next unbuilt: (d) the rest of unit 4 (seat 7's
    plan point 4, with the seating message's conditions: "Sign in" cut only after a case proves the header's own sign-in
    at 1,440 and 390; the money row a proposal only, built nothing). (e) unit 5, the floor of writing. (f) unit 6, one
    line on the three drawings. (g) unit 7, pictures for this file only, OLD-NEW.md, the close, the joiner's list
