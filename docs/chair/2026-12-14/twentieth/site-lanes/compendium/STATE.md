@@ -151,6 +151,18 @@ files of the Compendium: its slice is to be met against this lane's form by file
 DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates and cures, `1a72dfb64`), unit 4's
 Economy (the commit carrying this line). The lane's tip is read from `git ls-remote origin
 lane/site-page-compendium-2026-12-08`.
+THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
+(1) THE PLAIN PASS IS WITHDRAWN: no table of words, no word moved; the look first, then the strict pass (unit E,
+`prompts/STRICT-E-COMPENDIUM.txt`), which is the successor's after the page's look stands joined.
+(2) THE SIXTH AND LATER SECTIONS ARE THIS LANE'S, AND SO ARE `CatalogHubs.jsx`, `RegistryHubs.jsx` AND
+`compendium/primitives.jsx`, for the look of the Compendium's own sections: the form is the lane's; no word moves; no
+entry's text is touched. MEASURE FIRST by search who else imports each: a page those files also draw (the Guide's
+doors may) takes the new form with it; run that page's own tests and name the page and what changed on it at the close.
+A change there that would move a word, or touch what a page withholds, is a STOP.
+(3) THE CHOICE STANDS: the grammar test's inline arm skips the door's mark in the launch pill's place, one for one;
+if the arm lets off more than that one mark, it is a STOP. Listed to the one signing.
+(4) THE FIRST PAINT (raw +272, gzip +43, Brotli +139) is listed to the one signing; it holds no merge.
+FIFTH JOIN D 1 merges this lane at its tip as read by name: PUSH AFTER EACH SECTION.
 NEXT, in order:
 1. Fetch the chair's record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`)
    and read every entry newer than T-49 that names SITE-PAGE COMPENDIUM or this lane: above all the chair's word on
