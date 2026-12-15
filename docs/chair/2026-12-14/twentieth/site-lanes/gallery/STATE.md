@@ -445,6 +445,25 @@ new one does not: the date and the second count on each card, the list's own cut
   (ccdcb8912f2a), `site-page-landing` (371316b3089c): none of the files. `frame-words` and `next-steps` were not on
   the remote at 17:20 UTC. `fifth-join-d` does not yet hold this lane (its Gallery merge stood on a local ref, X-3).
 
+## SITE-PAGE GALLERY 11 (from 18:04 UTC on 2026-12-15; the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; SECURITY CLASS)
+
+Seating message held; it stands in `docs/chair/2026-12-15/twenty-first/seats/` on the record. Start file
+`prompts/START-SUCCESSOR.txt` on the record at `15b84bfc42d0`, sha256 53f5e946...6647f2, matched; by it
+`START-SITE-PAGE-GALLERY-8.txt`, `SITE-LANES-COMMON.txt` and `LOOK-ALL-COMMON.txt` bind this seat. THE UNITS are the
+four things the chair found on its joined build at 17:39 UTC with the owner, in this order: (a) the base; (b) the
+fold's mark; (c) the count's word for one; (d) the card's 'Share' prints 'Copy link' and stays in the foot row;
+(e) the vote on a card, one up triangle and the figure (the chair's to strike: the record is read before it);
+(f) the visitor's page of one settlement, NOT ORDERED (no file of it opened until an X entry names this seat);
+(g) the close.
+
+### UNIT (a), THE BASE (18:04 to 18:09 UTC)
+
+- The lane's tip read by name: eee66a9b97a6, equal to the seating message; checkout equal.
+- `npm ci` exit 0. The three gates of the push's hook through `scripts/gate-tail.sh`: `typecheck:ratchet` 0 (167 of
+  ceiling 167), `typecheck:domain:strict` 0 (1,113 of ceiling 1,113), `lint` 0.
+- The predecessor's base figures taken by name (N-96 (d)): GALLERY 10's unit (d) above (lint 65 and design 8, the
+  join's own; the security folder: no case names or mounts the Gallery's list or hub; the first paint's figures).
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -495,3 +514,18 @@ new one does not: the date and the second count on each card, the list's own cut
    card (not this lane's); the shared runs under 14 px (the Button primitive's sizes; the grammar's phone label rule,
    which now also sets "More collections" on a hub at 12 px), for the type floor's lane; `GalleryCard.jsx`, left with
    no caller (remove only on a ruling); then the strict pass's unit D when the page's look stands joined.
+11. SITE-PAGE GALLERY 11 (seated 2026-12-15 at eee66a9b97a6) HOLDS FOUR UNITS FOUND BY THE CHAIR AND THE OWNER ON THE
+   JOINED BUILD, in this order, each pushed alone: (a) THE BASE: DONE (above). (b) THE FOLD'S MARK: the list's folds of
+   filters (and the phone's 'Filters' fold if it draws a marker) draw ONE PAIR, the dossier's section heads' pair
+   (`src/styles/organicDevices.css`, `.lk-secfold__summary::after`): the small up triangle while open, the small down
+   triangle while folded, never a sideways one, the browser's own marker not drawn; red first by a design case; one
+   plant; no word moves. (c) THE COUNT'S WORD FOR ONE: a list's or a hub's card prints '1 comment', '1 view' (every
+   other count as today); red first; a shared helper cured with its other callers proved. (d) THE CARD'S 'Share'
+   prints 'Copy link' (after the press as today), its spoken name follows, and it stays in the card's foot row at
+   1,440 and 390; red first by a case that measures the row. Each pin moves with its string, old beside new in STATE
+   and OLD-NEW.md. (e) THE VOTE ON A CARD, LAST, THE CHAIR'S TO STRIKE (read the X entries first): the small up triangle
+   and the figure ('14') in place of '14 votes'; voted, the triangle in the page's own gold, pressed as today; its
+   spoken names, its signed-out title, handler, disabled state and touch height unchanged by one letter or one pixel.
+   (f) NOT ORDERED: the visitor's page of one settlement (`/gallery/<slug>`): no file of it opened until an X entry
+   names this seat; if reached before, go to (g). (g) THE CLOSE as GALLERY 10's: `tests/lint` and `tests/design`
+   whole beside 65 and 8, the first paint, the list for the joiner (point 6) at the day's tips, STATE and this plan.
