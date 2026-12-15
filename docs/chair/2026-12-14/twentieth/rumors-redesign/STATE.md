@@ -37,20 +37,39 @@ cures' lane's, T-18 point 2 (e)); not this lane's, not touched. ONE PLANT: `rumo
 reds the guard with its row (5 loops at 47, 69, 85, 95, 140); taken out, its sha256 `ed3c163e08a1` equal. The five files
 by name 37 of 37 green; eslint over them 0. No source file and no line under the security folder changed.
 
+## UNIT 3 (b), THE HOLES (05:55 to 06:09 UTC)
+
+WHAT IS GUARANTEED: `townRumors.js`, `rumorWords.js` AND `whisper.js` HOLD NO `any` (36, 10 and 4 before; 0 each now),
+each hole a real type, none forced, no row added to the baseline or to the ledger of declared overruns, no `@ts-` directive.
+The record and every part of it the rumors read are `Record<string, unknown>`, read through three small readers
+(`rec`: a stored object, else null; `listOf`: a stored list, else none; `recordsOf`: the objects of a stored list, an
+entry that is no object read as nothing), so every field is narrowed where it is read. `RUMOR_KINDS` carries its three
+kinds as its type (`@type {const}`; the guard asks it by `some`, as before by `includes`); a rumor is a `Rumor` where it is
+made (`RumorBody`, `RumorMatter`: what the deal holds before the id, the kind, the place and the note); `tell` takes a
+`Rumor`; the predicate reads a rumor's fields by `Object.entries`; the ruler is the strata's own `PowerEntry`. EVERY READ
+IS THE SAME ON A STORED RECORD: a field that was read through `?.` or `Array.isArray` reads nothing where it read nothing
+before; a name of a pair that is no text names no power of the seat and no member holds it (`holdsMembership` compares
+text), as before. RED FIRST: `tests/lint/domainAnyCastBaseline.test.js` by name red at `659e999ef7d0` with the three rows
+(36, 10, 4) in four cases. AFTER: no row of this lane; the four cases stay red on other lanes' files, their rows equal line
+for line to the base's. ONE PLANT: one hole put back in `whisper.js` reds it (`whisper.js: 1 any-holes`); taken out,
+sha256 `0a4b91c51017` equal. `typecheck:domain:strict`'s checker over the domain: 2,786 errors before and after, the list
+equal line for line, none in the rumors; `tsconfig.full.json`: 167 before and after, equal line for line. NO PAGE PRINTS
+OTHERWISE, PROVED: every rumor's words over the field of 528 towns (id, telling, where heard, kind, what is so, card)
+fingerprinted `6868e8ec556fed4e` before and after; the measure's every figure equal (UNIT 2). The rumors' seven files and
+`engineCoreLazyEdge` by name 48 of 48; eslint 0. Files: `townRumors.js` `43999dad6229`, `rumorWords.js` `d58fee36f687`,
+`whisper.js` `0a4b91c51017`. Under the security folder: no line changed.
+
 ## RESUME PLAN (RUMORS REDESIGN 6; kept current at every push)
 
 A successor on another account starts from this file alone:
 1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`); read
    COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-6.txt` (and through it START-RUMORS-REDESIGN-5 to 1), and every T
    entry newer than T-44 that names this seat or lane.
-2. DONE AND PUSHED: units 1 and 2 (the figures above), unit 3 (c) whole.
-3. OWED, IN THIS ORDER: unit 3 (b), `tests/lint/domainAnyCastBaseline.test.js`: `townRumors.js` 36 holes, `rumorWords.js`
-   10, `whisper.js` 4 (allowance 0 each), each a real type, none forced, no row added to the baseline or to the ledger of
-   declared overruns; a hole that cannot be typed honestly listed with its line; `typecheck:domain:strict` and the arm by
-   name; every rumor's words over the field fingerprinted equal to `6868e8ec556fed4e`. Then unit 4, the measure after on the
-   closing tip (NONE BOTH LIFTABLE AND TELLABLE; of the key's reach class RECORD 0, CHANCE 0), by message alone and by count
+2. DONE AND PUSHED: units 1 and 2 (the figures above), unit 3 (c) and unit 3 (b) whole.
+3. OWED, IN THIS ORDER: unit 4, the measure after on the closing tip (NONE BOTH LIFTABLE AND TELLABLE; of the key's reach class RECORD 0, CHANCE 0), by message alone and by count
    here; then unit 5, the close (FOR THE PLAYERS' GAIN'S BUILDER current: RUMORS REDESIGN 4's section stands, a merge keeps
-   RUMORS REDESIGN 5's `dm-only` marks and the converter's third cell, and the five files' loops through the helper).
+   RUMORS REDESIGN 5's `dm-only` marks and the converter's third cell, the five files' loops through the helper, and the
+   three files' types of UNIT 3 (b)).
 4. The measure's script: as RUMORS REDESIGN 5's point 4 below says; the classes as UNIT 2 above reads them; the key's reach
    as the chair words it by message (ask the chair).
 

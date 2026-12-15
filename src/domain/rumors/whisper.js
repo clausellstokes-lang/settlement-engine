@@ -31,9 +31,13 @@ const WHISPER_POOL = Object.freeze({ 'short-weight': 'short-weight', debt: 'debt
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
+/** @param {unknown} v @returns {Record<string, unknown> | null} a stored object (not a list), else null */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Record<string, unknown>} */ (v) : null);
+/** @param {unknown} v @returns {Record<string, unknown>[]} the stored objects of a stored list; an entry that is no object is read as nothing */
+const recordsOf = (v) => (Array.isArray(v) ? v : []).map(rec).filter((x) => x !== null);
 
 /**
- * @param {Record<string, any>} s @param {Record<string, any> | null | undefined} npc
+ * @param {Record<string, unknown>} s @param {Record<string, unknown> | null | undefined} npc
  * @returns {{ ground: 'whisper', pool: string, fill: Record<string, string>, tie: string, rumor: string, note: string | null } | null}
  */
 export function whisperGroundOf(s, npc) {
@@ -46,13 +50,13 @@ export function whisperGroundOf(s, npc) {
   const powerOf = (/** @type {unknown} */ who) => str(firstRankMembershipOf(facts.people.get(str(who)), order)?.power);
   const mine = powerOf(id);
   const house = str(cardHouseOf(/** @type {never} */ (npc)));
-  const ties = /** @type {Record<string, any>[]} */ (Array.isArray(s.relationships) ? s.relationships : []);
-  const rels = /** @type {Record<string, any>[]} */ (Array.isArray(s.powerStructure?.factionRelationships) ? s.powerStructure.factionRelationships : []);
-  const coldTie = (/** @type {string} */ other) => ties.some((t) => TIE_GROUP[str(t?.type)] === 'rival'
+  const ties = recordsOf(s.relationships);
+  const rels = recordsOf(rec(s.powerStructure)?.factionRelationships);
+  const coldTie = (/** @type {string} */ other) => ties.some((t) => TIE_GROUP[str(t.type)] === 'rival'
     && ((str(t.from) === id && str(t.to) === other) || (str(t.to) === id && str(t.from) === other)));
   const coldPower = (/** @type {string} */ other) => {
     const theirs = powerOf(other);
-    return !!mine && !!theirs && mine !== theirs && rels.some((r) => Array.isArray(r?.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.includes(mine) && r.pair.includes(theirs));
+    return !!mine && !!theirs && mine !== theirs && rels.some((r) => Array.isArray(r.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.includes(mine) && r.pair.includes(theirs));
   };
   const options = townRumorsOf(s).filter((r) => (r.kind === 'false' && Object.hasOwn(WHISPER_POOL, r.matter)) || r.matter === 'bond').filter((r) => {
     if ([r.target, r.person, r.other].map(str).includes(id)) return false;

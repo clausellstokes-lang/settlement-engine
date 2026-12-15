@@ -31,6 +31,8 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
+/** @param {unknown} v @returns {Record<string, unknown> | null} a stored object (not a list), else null */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Record<string, unknown>} */ (v) : null);
 /** @param {string} t @returns {string} */
 const capital = (t) => (t ? `${t.charAt(0).toUpperCase()}${t.slice(1)}` : t);
 /**
@@ -46,7 +48,7 @@ const put = (text, values) => {
  * A HOUSE BY ITS DOOR, WITH ITS OWN ARTICLE (the chair's caution of 04:05 UTC: no article stands before a slot a house's
  * name fills, since a name may carry its own): the sentence noun, "the" put before it only where it holds none. The noun is
  * read through the door, handed the town's record.
- * @param {string} name @param {Record<string, any>} s the town's record @returns {string}
+ * @param {string} name @param {Record<string, unknown>} s the town's record @returns {string}
  */
 const houseNamed = (name, s) => {
   const noun = institutionSentenceNoun(name, s);
@@ -85,7 +87,7 @@ const SUBJECT_FIELDS = Object.freeze(/** @type {Record<string, readonly string[]
 /**
  * THE FRAME: the pool a rumor's telling is drawn from, and the keyed place in it the draw starts at. An opened subject's
  * pool and place are drawn with no regard to the rumor's kind.
- * @param {Record<string, any> | null | undefined} settlement @param {Record<string, any> | null | undefined} r
+ * @param {Record<string, unknown> | null | undefined} settlement @param {Record<string, unknown> | null | undefined} r
  * @returns {{ pool: string, at: number } | null}
  */
 export function rumorFrameOf(settlement, r) {
@@ -110,7 +112,7 @@ export function rumorFrameOf(settlement, r) {
  * a rumor, an id, a subject or a field it does not know is refused. NOT JUDGED HERE, and
  * judged at the save by the players' page's own builder: one that names a veiled card, a hidden power or a house the page
  * withholds; one whose matter is the powers' wants. The maker's own page keeps every rumor, lifted or not.
- * @param {Record<string, any> | null | undefined} settlement
+ * @param {Record<string, unknown> | null | undefined} settlement
  * @param {string | { id?: unknown } | null | undefined} rumorId the rumor's id (a rumor of the set is read by its id alone)
  * @returns {boolean}
  * @enforced-by tests/domain/rumors/rumorLiftable.test.js
@@ -118,14 +120,14 @@ export function rumorFrameOf(settlement, r) {
 export function rumorLiftable(settlement, rumorId) {
   if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return false;
   const id = typeof rumorId === 'string' ? str(rumorId) : rumorId && typeof rumorId === 'object' ? str(rumorId.id) : '';
-  const r = /** @type {Record<string, any> | undefined} */ (id ? townRumorsOf(settlement).find((x) => x.id === id) : undefined);
+  const r = id ? townRumorsOf(settlement).find((x) => x.id === id) : undefined;
   const facts = rumorFactsOf(settlement);
   // A TOWN THAT HOLDS NO SEED LIFTS NO RUMOR (T-13 point 2 (a)): its draws do not stand on a key no reader is served; whether
   // it holds one is asked of the door
   if (!facts.seeded || !r || !rumorAdmitted(r, facts) || !OPEN_MATTERS.includes(str(r.matter))) return false;
   // A FIELD IT DOES NOT KNOW, OR ONE OF ANOTHER SUBJECT, IS REFUSED (RUMORS REDESIGN 2)
   const known = [...COMMON_FIELDS, ...(SUBJECT_FIELDS[str(r.matter)] || [])];
-  if (Object.keys(r).some((k) => !known.includes(k) && r[k] !== undefined && r[k] !== null && r[k] !== '')) return false;
+  if (Object.entries(r).some(([k, v]) => !known.includes(k) && v !== undefined && v !== null && v !== '')) return false;
   const frame = rumorFrameOf(settlement, r);
   if (!frame || !RUMOR_KINDS.every((kind) => JSON.stringify(rumorFrameOf(settlement, { ...r, kind })) === JSON.stringify(frame))) return false;
   if (POWER_MATTERS.includes(str(r.matter))) {
@@ -150,7 +152,7 @@ export function rumorLiftable(settlement, rumorId) {
 }
 
 /**
- * @param {Record<string, any> | null | undefined} settlement @returns {ReadonlyArray<RumorWords>}
+ * @param {Record<string, unknown> | null | undefined} settlement @returns {ReadonlyArray<RumorWords>}
  */
 export function townRumorWordsOf(settlement) {
   if (!settlement || typeof settlement !== 'object') return Object.freeze([]);
@@ -158,13 +160,13 @@ export function townRumorWordsOf(settlement) {
   if (held) return held;
   /** @type {Set<string>} WITHIN ONE TOWN NO SENTENCE PRINTS TWICE (N-112 point 1) */
   const said = new Set();
-  const out = Object.freeze(townRumorsOf(settlement).map((r) => tell(settlement, /** @type {any} */ (r), said)).filter((w) => w !== null));
+  const out = Object.freeze(townRumorsOf(settlement).map((r) => tell(settlement, r, said)).filter((w) => w !== null));
   MEMO.set(settlement, /** @type {ReadonlyArray<RumorWords>} */ (out));
   return /** @type {ReadonlyArray<RumorWords>} */ (out);
 }
 
 /**
- * @param {Record<string, any>} s @param {Record<string, any>} r @param {Set<string>} said the town's sentences so far
+ * @param {Record<string, unknown>} s @param {import('./townRumors.js').Rumor} r @param {Set<string>} said the town's sentences so far
  * @returns {RumorWords | null}
  */
 function tell(s, r, said) {
@@ -185,7 +187,7 @@ function tell(s, r, said) {
   };
   const person = (/** @type {unknown} */ id) => spokenNameOf(facts.people.get(str(id)));
   const power = (/** @type {unknown} */ name) => powerNameWithArticle(str(name), false);
-  const houseOf = (/** @type {unknown} */ id) => liveInstitutions(s).find((/** @type {any} */ i) => str(i?.catalogId) === str(id) || str(i?.name) === str(id));
+  const houseOf = (/** @type {unknown} */ id) => liveInstitutions(s).find((/** @type {unknown} */ i) => str(rec(i)?.catalogId) === str(id) || str(rec(i)?.name) === str(id));
   const matter = str(r.matter);
   const crime = matter.startsWith('crime.') ? matter.slice('crime.'.length) : '';
   const good = str(r.want) ? `${str(r.want).charAt(0).toLowerCase()}${str(r.want).slice(1)}` : '';
