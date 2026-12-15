@@ -23,10 +23,11 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
-import { INK, sans, serif_, FS, SP, swatch, BODY } from '../theme.js';
+import { sans, FS, SP, swatch, BODY } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 
 const SLATE = swatch['#5A6E82'];
 const SLATE_BG = swatch['#E4E9EE'];
@@ -156,23 +157,10 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
             fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, letterSpacing: '0.14em',
             textTransform: 'uppercase', color: SLATE,
           }}>
-            Welcome credit · on us
-          </div>
-          <div style={{
-            fontFamily: serif_, fontSize: FS.lg, fontWeight: 600,
-            color: INK, marginTop: 2,
-          }}>
-            Try the Narrative Layer once.
+            One free narrative
           </div>
         </div>
       </div>
-      <p style={{
-        margin: `${SP.sm}px 0 0`, fontSize: FS.sm, color: BODY,
-        lineHeight: 1.55, fontFamily: serif_, fontStyle: 'italic',
-      }}>
-        It turns this town's facts into prose your players can hear,
-        the difference between a sheet and a session.
-      </p>
       <div style={{
         marginTop: SP.lg, display: 'flex',
         alignItems: 'center', gap: SP.sm,
@@ -183,7 +171,7 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
         </div>
         {/* THE AI PASS BUTTON wears the launch skin (the owner, 2026-11-01, X-39). */}
         <Button variant="launch" size="md" onClick={onNarrate}>
-          Narrate this town
+          {`Narrate this ${tierNounFor(settlement?.tier) || 'settlement'}`}
         </Button>
         <Button variant="ghost" size="sm" onClick={onLater}>
           Maybe later

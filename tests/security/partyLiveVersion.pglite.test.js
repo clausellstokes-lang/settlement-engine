@@ -120,7 +120,8 @@ it('PRESENCE: 215 exists, re-states get_unlisted_dossier and creates the version
   expect(M215, '215 on disk').toBeTruthy();
   expect(lastDefiner('get_unlisted_dossier')).toBe(M215);
   expect(lastDefiner('get_unlisted_dossier_version')).toBe(M215);
-  expect(lastDefiner('_party_link_served')).toBe(M215);
+  // SERVER-VEIL 13 (217, (11)): 217 re-states the served object's overrides line (a maker's hide of a card named from a hidden power)
+  expect(lastDefiner('_party_link_served')).toBe(files.find((f) => f.startsWith('217_')));
 });
 
 describe('215 on the whole chain', () => {

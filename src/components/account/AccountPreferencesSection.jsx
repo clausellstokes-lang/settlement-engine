@@ -73,7 +73,6 @@ export default function AccountPreferencesSection() {
       {/* AI polish default */}
       <PrefRow
         label="Narrate new settlements by default (uses credits)"
-        desc="Pre-check the narrated prose pass on the generator."
         htmlFor="pref-ai-polish"
       >
         <input

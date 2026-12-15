@@ -22,6 +22,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { t } from '../copy/index.js';
+import { SIGNIN_ADDRESS_MODE } from '../lib/routes.js';
 import {
   anonAtCap, anonFullRemaining, anonRerollRemaining,
 } from '../lib/anonGenCounter.js';
@@ -32,7 +33,7 @@ import Button from './primitives/Button.jsx';
 import { ClerkNote } from './generate/ClerkNote.jsx';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
 import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
-import { engineRefusalOf } from '../lib/engineRefusal.js';
+import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
 import { recoverFromChunkError } from '../lib/staleDeploy.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
@@ -138,6 +139,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
   const setWizardMode = useStore(s => s.setWizardMode);
   const authTier = useStore(s => s.auth.tier);
   const displayName = useStore(s => s.auth.displayName);
+  // The cap's "Create free account" asks the pop-up for create account (E-32 point 3), at the button.
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   // P115 / X-9 — the WelcomeBackCard "Open" CTA selects a saved
   // settlement; SettlementsPanel reads selectedSettlementId on mount and
   // opens the matching save in detail view.
@@ -262,6 +265,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
       // has recorded the service's limit, its absence or its retired version before rethrowing;
       // an error here would win over that notice and tell a reader at a limit to try once more.
       if (engineRefusalOf(e)) return;
+      // A session another device has claimed is the eviction banner's to say (ENGINE-CURE 5, B1).
+      if (engineSessionSuperseded(e)) return;
       // A chunk of the previous build (this tab outlived a deploy): the recovery
       // confirms a new build is live and reloads or raises the notice; the message
       // says why a retry alone would not help. Anything else keeps forgeStart.
@@ -288,7 +293,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
         />
       )}
     <section
-      aria-label={isAnon ? 'Anonymous settlement generator' : 'Welcome back. Instant generator'}
+      aria-label="Make a settlement"
       style={{
         // Deep Craft material: a FLAT parchment plate (hairline rule, no rounded
         // corners or drop shadow) framed at LANDING_MAX (master's composition).
@@ -462,7 +467,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
                 type="button"
                 variant="primary"
                 size="lg"
-                onClick={() => onSignIn?.()}
+                onClick={() => setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register)}
                 style={{ marginTop: SP.md }}
               >
                 Create free account →
@@ -548,7 +553,6 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
               >
                 Sign in
               </Button>
-              .
             </>
           )}
         </p>

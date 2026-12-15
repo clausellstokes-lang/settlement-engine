@@ -44,7 +44,7 @@ const baseState = (overrides = {}) => ({
   composerIntent: null, stageComposerIntent: vi.fn(), isSettlementClockBound: () => false, ...overrides,
 });
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
-const B = 'Fang Sun is already how this town names Fang Sun (the dairy farmer), so the new person needs another name.';
+const B = 'Fang Sun is already how this settlement names Fang Sun (the dairy farmer), so the new person needs another name.';
 
 describe('the domain: a new person standing in the town', () => {
   test('refused: x, b, a first name, a surname, a house, a power, the town, a DEAD card\'s name (K12-S22 (1)); free: a name no one goes by', () => {
@@ -92,7 +92,7 @@ describe('the event composer refuses at authoring, in its own box; nothing reach
     fireEvent.click(screen.getByRole('button', { name: /Add to batch/ }));
     fireEvent.click(screen.getByRole('button', { name: /Apply 2 to timeline/ }));
     expect(state.applyEventBatch).not.toHaveBeenCalled();
-    expect(container.textContent).toContain('✕ Venn is already how this town names Odalric Venn, so the new person needs another name.');
+    expect(container.textContent).toContain('✕ Venn is already how this settlement names Odalric Venn, so the new person needs another name.');
     expect(container.textContent.includes('✕ ✕')).toBe(false);
   });
 });
@@ -139,7 +139,7 @@ describe('K12-S26: the composer reads the save\'s AI copy too (a name only the n
     fireEvent.change(screen.getByLabelText('Event type'), { target: { value: 'ADD_NPC' } });
     fireEvent.change(screen.getByPlaceholderText(EVENT_REGISTRY.ADD_NPC.targetPrompt), { target: { value: name } });
   };
-  const PACT = 'The Ashen Pact already appears in this town\'s text, so the new person needs another name.';
+  const PACT = 'The Ashen Pact already appears in this settlement\'s text, so the new person needs another name.';
   test('Apply and the batch cart: "The Ashen Pact", a name the copy\'s thesis uses, refused with the text line', () => {
     state = baseState({ aiSettlement: { ...TOWN(), thesis: 'The Ashen Pact still binds the valley.' } });
     expect(personNamingCollision(TOWN(), 'The Ashen Pact'), 'the premise: the record alone does not use it').toBe(null);

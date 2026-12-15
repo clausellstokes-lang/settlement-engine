@@ -55,13 +55,26 @@ export function PlanTagline({ tierKey, audienceLine, simulationVariant }) {
   return <span className="pr-standing">{tagline}<LineMark line={tagline} /></span>;
 }
 
-/** One plan's card lines that nothing else on the page states, in its column (the chair's ruling on 3(a)). */
+/** A line that quotes money, as the plan table's cells judge it (pricing/PricingBands.jsx). */
+const LINE_QUOTES_MONEY = /[$£€]/;
+
+/**
+ * One plan's card lines that nothing else on the page states, in its column (the chair's ruling on 3(a)).
+ * N-110 point 5 (c), carried from the join's tier cards at the merge (SITE-PAGE PRICING 9): a line that
+ * quotes a price wears the launch mark while purchases are closed.
+ */
 export function PlanLines({ tierKey, simulationVariant }) {
   const lines = unstatedLines(tierKey, simulationVariant);
   if (lines.length === 0) return null;
+  const purchasesAreOpen = purchasesOpen();
   return (
     <ul className="pr-also">
-      {lines.map((line) => <li key={line}>{line}<LineMark line={line} /></li>)}
+      {lines.map((line) => (
+        <li key={line}>
+          {line}<LineMark line={line} />
+          {!purchasesAreOpen && LINE_QUOTES_MONEY.test(line) && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+        </li>
+      ))}
     </ul>
   );
 }

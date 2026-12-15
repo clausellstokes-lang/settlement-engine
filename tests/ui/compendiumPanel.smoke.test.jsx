@@ -138,11 +138,13 @@ describe('CompendiumPanel — decomposition smoke', () => {
     }
     // No tile carries a description line any more (H13): the name and the count only.
     expect(links[0].textContent).toBe('The worldTiers & Routes6');
-    // H14: with purchases closed (this test build), My Custom Content wears the launch skin
-    // and the existing "Available at launch" pill; no other tile does.
-    expect(links[11].getAttribute('data-skin')).toBe('launch');
-    expect(links[11].querySelector('[data-launch-pill]')).not.toBeNull();
-    expect(links.slice(0, 11).filter((a) => a.querySelector('[data-launch-pill]'))).toEqual([]);
+    // H14, AS N-136 point 2 (c) RULES IT (ONE DOOR, ONE MARK): with purchases closed (this
+    // test build) and its door shut, My Custom Content wears the door's own two words and
+    // neither the launch skin nor the launch pill; no tile wears the launch pill
+    // (tests/components/oneDoorOneMark.test.jsx holds both states).
+    expect(links[11].getAttribute('data-skin')).toBeNull();
+    expect(links[11].querySelector('[data-under-development-mark]')?.textContent).toBe('Under development');
+    expect(links.filter((a) => a.querySelector('[data-launch-pill]'))).toEqual([]);
     // The twelfth box is My Custom Content (ruling H4); the mode toggle is gone.
     expect(links[11].textContent).toContain('My Custom Content');
     expect(screen.queryByRole('tablist')).toBeNull();

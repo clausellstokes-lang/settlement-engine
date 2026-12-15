@@ -75,6 +75,7 @@ describe('127-17 (1): the door', () => {
  */
 const EXEMPT = Object.freeze({
   'src/components/new/npcComponents.jsx': { count: 1, reason: 'NPC_ROLE_ARCHETYPES holds role KEYS ("Mayor"), never a face or a form' },
+  'src/components/organic/proving/peopleView.js': { count: 1, reason: 'the proving twin of npcComponents.jsx (the people\'s roll, JOIN CURES 4): NPC_ROLE_ARCHETYPES holds role KEYS ("Mayor"), never a face or a form' },
   'src/data/people/personMention.js': { count: 1, reason: 'inert: /^the\\s/ and role-to-role equality (every face and every form begins "the ")' },
   'src/domain/coherence/readerBattery.js': { count: 1, reason: 'inert: ENFORCEMENT_ROLE (Guard, Watch, Captain …) holds none of 127\'s words' },
   'src/domain/crisis/crisisCast.js': { count: 1, reason: 'not a title: a cast row\'s role ("brunt")' },

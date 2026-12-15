@@ -214,7 +214,7 @@ export default function PricingPage({ onNavigate }) {
       };
     }
     if (tier.key === 'founder') {
-      // ⛔ NEVER kind:'purchase' (DESIGN_FOUNDERS_HALL §1/§5, ODQ §118). A chair
+      // ⛔ NEVER kind:'purchase' (DESIGN_FOUNDERS_HALL §1/§5, OWNER_DECISION_QUEUE §118). A chair
       // is asked for by letter in the Hall, so this CTA NAVIGATES. Two things
       // follow from the kind alone and neither is decoration: pricingPrimaryKey
       // can no longer elect Founder as the page's loud conversion action, and
@@ -255,6 +255,8 @@ export default function PricingPage({ onNavigate }) {
       loading: loading === (tier.key === 'cartographer' ? 'premium' : 'wanderer'),
       // THE HYDRATION GATE, narrowed to the CHECKOUT action only.
       ctaDisabled: Boolean(authLoading) && cta.kind === 'purchase',
+      // A paid plan while payments are not configured (PlanButton in pricing/PricingBands.jsx).
+      notConfigured: !isConfigured && tier.priceCents > 0,
       audienceLine: audienceLineFor(tier.key),
     };
   });

@@ -506,16 +506,13 @@ describe('207 (second seat) — the hidden power is not public, and a veiled fac
     expect(out.powerStructure.factions[0].desc).toBe('The old families. They play an unseen interest and the Guilds against each other.');
   });
 
-  it('a veiled face\'s ties carry no title at either end; an open end keeps its role; the tie still resolves', async () => {
+  it('a veiled face\'s ties are withheld whole (217 (20), ROW T), so no tie carries its title; both people are served', async () => {
     const out = await sanitizeH(RECORD);
-    const [a, b] = out.relationships;
-    expect(a.npc1Role).toBe('the eldest');
-    expect('npc2Role' in a).toBe(false);
-    expect('npc1Role' in b).toBe(false);
-    expect(b.npc2Role).toBe('the eldest');
-    const ids = new Set(out.npcs.map((n) => n.id));
-    for (const tie of out.relationships) { expect(ids.has(tie.from)).toBe(true); expect(ids.has(tie.to)).toBe(true); }
-    // anchored: out's ties and NPCs are asserted present and joined just above
+    expect(RECORD.relationships.map((t) => t.id), 'anchored: the record holds both ties').toEqual(['tie_npc_seat', 'tie_npc_power_the_quiet_hand']);
+    expect(out.relationships).toEqual([]);
+    expect(out.npcs.map((n) => n.id)).toEqual(['npc_seat', 'npc_power_the_quiet_hand']);
+    expect(out.npcs[0].title).toBe('the eldest');
+    // anchored: the record holds the title (VEILED_MINT above); out's people are asserted present just above
     expect(JSON.stringify(out)).not.toContain('bloc\'s speaker');
   });
 

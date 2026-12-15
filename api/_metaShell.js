@@ -81,7 +81,7 @@ export function buildMetaForKind(route, data, opts = {}) {
       return {
         title: `Gallery · ${SITE_NAME}`,
         description:
-          'Browse living settlements and realms shared by the SettlementForge community.',
+          doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse living settlements and realms shared by the SettlementForge community.',
         image: galleryCardImage('', supabaseUrl), // the site-default card
         url: `${origin}/gallery`,
         type: 'website',
@@ -103,3 +103,8 @@ export function buildMetaForKind(route, data, opts = {}) {
       return null;
   }
 }
+
+// THE DOORS (src/lib/underDevelopment.js, the owner's order of 2026-12-06): the bare Gallery's sentence takes the
+// Gallery's ruled line while both share doors are closed (row 5, the chair's ruling of 00:58 UTC on 2026-12-14). The
+// registry is a leaf that imports nothing. At the END, so no cited line moves.
+import { DOOR, doorClosed } from '../src/lib/underDevelopment.js';

@@ -35,8 +35,8 @@ export const pricingPage = {
       name: 'Surveyor',
       badge: 'AI',
       lead: 'The AI workshop, with Cartographer. Each task has its own price.',
-      body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a flat price below. It proposes; only the engine writes canon.',
-      byok: 'Bring your own key: connect your own Anthropic or OpenAI key and pay your provider directly for inference. Tasks then run without touching your credit balance.',
+      body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a set price. It proposes and never writes canon.',
+      byok: 'Bring your own key: connect your own Anthropic key and the Surveyor’s tasks run on it, billed to you by Anthropic. Each task still costs its credits.',
       menuLink: 'See the task menu',
     },
     charter: {
@@ -63,7 +63,6 @@ export const pricingPage = {
       capNote: 'The chairs are not for sale.',
       chairsHeld: '{held} of {seats} chairs held.',
       chairsFallback: 'Chairs held are counted in the Hall.',
-      credits: 'A seated chair carries {credits} credits.',
       cta: 'Request a chair',
     },
   },
@@ -87,7 +86,7 @@ export const pricingPage = {
     },
     taskMenu: {
       heading: 'The task menu',
-      intro: 'Every AI task has a flat price. The engine may take one pass or ten underneath. The price is the price.',
+      intro: 'Every AI task has a set price in credits, however many passes it takes.',
       // The task menu's column heads (the sample's): each task's credits and its dollar estimate in a cell of its own.
       heads: { task: 'Task', credits: 'Credits', estimate: 'Estimate' },
       // Task display names, keyed by the config's task keys (SURVEYOR_AI_COSTS
@@ -109,11 +108,11 @@ export const pricingPage = {
         autonomy:            'Compose an autonomous run',
       },
       anchor: 'Credits are {perCredit} each in the starter pack; larger packs cost less per credit.',
-      estimate: 'Dollar figures are estimates at the starter-pack rate. Task prices in credits are flat and do not vary.',
+      estimate: 'Dollar figures are estimates at the starter-pack rate. Each task costs the credits shown; a narration costs fewer on a fast model.',
       // VERIFIED at the edges (creditFlow.ts runCreditedCall; generate-narrative
       // refundPolicy.ts): a failed task refunds automatically. Partial-success
       // nuance carried in the FAQ, not silently dropped.
-      failurePolicy: 'A task that fails refunds its credits automatically.',
+      failurePolicy: 'A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you.',
       workedHeading: 'What a month actually costs',
       worked: [
         { persona: 'A weekly-table DM', formula: 'interpret ×4 + brief ×2', tasks: [['interpret', 4], ['brief', 2]] },
@@ -126,13 +125,13 @@ export const pricingPage = {
   // ── Band 4 — the comparison table ─────────────────────────────────────────
   band4: {
     heading: 'What each plan includes',
-    engineNote: 'Every tier runs the same simulation.',
+    engineNote: 'Every tier runs the same simulator.',
     // The plan table's head: its first column's word; each plan's own head is the plan's name
     // (config/pricing.js), printed once. `action` heads the buttons' row for a screen reader only.
     columns: { feature: 'Capability', action: 'Action' },
     areas: {
-      'world-generation': 'World generation',
-      'simulation':       'Simulation',
+      'world-generation': 'Settlements',
+      'simulation':       'Simulator',
       // The group key stays 'maps-exports' (the ladder's area id); only the WORDS move.
       // Its eight settlement-map rows left at §725/§726 and the export bundle is all
       // that remains, so a heading reading 'Maps & exports' would advertise a map the
@@ -146,7 +145,7 @@ export const pricingPage = {
       'saves':            'Library saves',
       'custom-content':   'Custom gods, guilds, and goods',
       'gallery-viewing':  'Gallery viewing',
-      'same-engine':      'The full deterministic engine',
+      'same-engine':      'The full simulator',
       'living-realm':     'The living Realm (advance time, neighbours)',
       'map-chains':       'Map chains',
       'interiors':        'Building interiors',
@@ -167,7 +166,7 @@ export const pricingPage = {
     // the Cartographer column and no under the free one (config/entitlementLadder.js; the
     // owner, 2026-11-09: the Surveyor is "Premium only"). A third column would repeat the
     // Cartographer column.
-    surveyorNote: 'Surveyor has no column here because it comes with Cartographer: its AI tasks are priced per task.',
+    surveyorNote: 'Surveyor comes with Cartographer; its AI tasks are priced per task.',
   },
 
   // ── Band 5 — the objection-first FAQ ─────────────────────────────────────
@@ -178,7 +177,7 @@ export const pricingPage = {
         q: 'What happens to my worlds if I cancel?',
         // The honest data-longevity answer (migration 023's actual semantics):
         // over-cap saves get a retention window, not silent survival.
-        a: 'When a subscription ends, the free tier’s {freeSaves} saves stay active. The rest can be exported or deleted for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.',
+        a: 'When a subscription ends, every save is frozen, and you can reactivate up to {freeSaves} of them. The rest can be exported for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.',
       },
       {
         q: 'Do credits expire?',
@@ -190,7 +189,7 @@ export const pricingPage = {
       },
       {
         q: 'What if an AI task fails?',
-        a: 'A task that fails refunds its credits automatically. If the core generation succeeds but an optional polish step fails, you keep the result you paid for.',
+        a: 'A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you. If the core generation succeeds but an optional polish step fails, you keep the result you paid for.',
       },
       {
         q: 'Do I need a card to try it?',

@@ -97,7 +97,7 @@ export function WizardOutputToolbar({
         disabled={generating}
         busy={generating}
         aria-label="Forge again"
-        title="Forge a new draft from the same configuration. The current draft is discarded."
+        title="The current draft is discarded."
       >
         {!generating && <span aria-hidden="true">↻ </span>}
         {generating ? 'Forging…' : 'Forge again'}
@@ -108,7 +108,7 @@ export function WizardOutputToolbar({
         variant="secondary"
         size="md"
         onClick={() => { setMenuOpen(false); handleNewSettlement(); }}
-        title="Start a fresh draft from the Create landing. Your current draft is cleared."
+        title="The current draft is cleared."
       >
         New Draft
       </Button>

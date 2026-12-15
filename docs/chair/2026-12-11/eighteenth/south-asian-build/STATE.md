@@ -1,0 +1,479 @@
+# SOUTH ASIAN BUILD 3: STATE
+
+- **`git rev-parse HEAD` at seating:** `911bc459f6dc20cf0f9a75a54dc52d10322fdcd4` (SOUTH ASIAN BUILD 2's close, read by
+  name and checked letter for letter at 06:52 UTC on 2026-12-13).
+- **Seat:** SOUTH ASIAN BUILD 3, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
+  THE CULTURES' BUILDER of N-12 point 7 (b). Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-3.txt`
+  on the record at `a1335fbb0a25`, its sha256 `1bac0cdf...e01600` matched; COMMON-NINETEENTH; N-17 points 7 to 9.
+- **Written:** 07:19 UTC on 2026-12-13 (STEP 1; the names' seam).
+
+## STEP 1, THE BASE (06:52 to 06:56 UTC)
+
+| gate, by name through `sh scripts/gate-tail.sh` | figure at the base |
+|---|---|
+| `npm ci` | exit 0 |
+| `npm run typecheck:ratchet` | exit 0; 167, ceiling 167 |
+| `npm run typecheck:domain:strict` | exit 0; 1113, ceiling 1113 |
+| `npm run lint` | exit 0; 0 errors, 40 warnings |
+| both walkers and `tests/security/doorFormsWithheld.test.js`, by name | 3 files, 75 of 75 green (61 and 14) |
+
+## THE NAMES' SEAM (N-17 point 8 (b); built 06:57 to 07:19 UTC)
+
+1. `src/data/houseNamesByCulture.js`: the door's table `HOUSE_NAMES_BY_CULTURE`, moved whole; the door reads it there.
+2. `src/data/houseNameLinesByCulture.js`: `HOUSE_NAME_LINES_BY_CULTURE`, by culture (`plain` for a blend), each a set of
+   the leaf's `PhraseTwin`; empty. `churchLineShown` reads the town's key FIRST, in any culture, then the church's set.
+3. `src/data/houseRoleWordsByCulture.js`: `HOUSE_ROLE_WORDS_BY_CULTURE`, by culture, then the stored title in lower case,
+   each a `TitleCell` or one by sex; empty. `titleShownIn` reads it first, in any culture, else the church's titles.
+4. Those three files are NAMES BUILD 1's from this commit; the leaf (which re-exports the table) stays this lane's.
+
+PROOF. `tests/domain/display/houseNamesSeam.test.js` (new; its rows are planted by a module mock, never real): red at the
+base, 3 of 3; green at the cure, 3 of 3. Plants: the lines' set not read reds (b), 1 of 3; the role words not read reds
+(c), 1 of 3; taken out, the leaf's sha256 `b68f3023...c8a068478` before and after. Green by name: the seam's, the leaf's,
+the guarantee's, the six surfaces' (`groveCircleSixSurfaces`), `institutionLabelSeam.census` and both walkers, 7 files,
+134 of 134. THE FIELD, 120 births by `sab-render.mjs` (the plan of SOUTH ASIAN BUILD 2's point 6), base `911bc459f6`
+against the cure: 317,618 printed lines, 0 move, in 0 towns. Gates: type ratchet 167, strict domain 1113, lint 0 errors
+and 40 warnings.
+
+# SOUTH ASIAN BUILD 2: STATE
+
+- **`git rev-parse HEAD` at seating:** `201d400cd79e080af77614145f8fe5c169a2be60` (SOUTH ASIAN BUILD 1's close, read by
+  name and checked letter for letter at 03:16 UTC on 2026-12-13).
+- **Seat:** SOUTH ASIAN BUILD 2, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+  Start file: the eighteenth chair's `prompts/START-SOUTH-ASIAN-BUILD-2.txt`, by pointer to the first; COMMON-NINETEENTH.
+- **Record read:** `lane/chair-2026-11-08` at `f4d603f3fa392e6128e6e8f07cb9fdd66e039634`: COMMON-NINETEENTH, both start
+  files, E-150, E-157, E-158, N-1 (points 3 and 6).
+- **Written:** 03:34 UTC on 2026-12-13; 03:47 UTC (U1b (2)); 05:24 UTC (U1b (3)); 06:20 UTC (the door's guarantee);
+  06:30 UTC (the door's table; the close).
+
+## STEP 1, THE BASE (03:16 to 03:24 UTC)
+
+| gate, by name through `sh scripts/gate-tail.sh` | figure at the base |
+|---|---|
+| `npm run typecheck:ratchet` | exit 0; 167, ceiling 167 |
+| `npm run typecheck:domain:strict` | exit 0; 1113, ceiling 1113 |
+| `npm run lint` | exit 0; 0 errors, 40 warnings |
+| the two walkers by name | 2 files, 61 tests, green |
+| U1b (1)'s holders: `churchLinesElsewhere.test.js`, `kindClaimNotFlat.test.jsx`, `templeTithesWhereRowStands127.test.jsx`, `proseNumerics.test.js` | 55 tests, 7 red: kindClaimNotFlat 1, templeTithes 2, proseNumerics 4 (3 the base's of b76ae5b5f4, 1 U1's fallen row), exactly as SOUTH ASIAN BUILD 1's account names them |
+
+## U1b (1), THE FIGURES THE CHAIR SIGNED: PUSHED `ed92f2f6f` (hook exit 0, 03:32 UTC)
+
+Tests only. `kindClaimNotFlat`: the church power's description in the town of the five prints the culture's words as U1's
+table prints them there ("The faith holds substantial temporal power; offerings fund civic works and its opinion ...");
+the six as written. `templeTithesWhereRowStands127`: the Arabic-inspired town's tab prints "Temple Offerings & Rents"
+(control "Temple Offerings"); the seam's label and the journal's stand as written. The prose register's row
+`npcComponents.jsx:173` re-keyed by hand, its snippet `{rel.tension}` to `{churchLineShown(rel.tension, settlement)}`;
+nothing regenerated. After: the two holders green; the register's three base cases red as the base's.
+
+## THE CHAIR'S WORD, 03:40 UTC (N-6)
+
+Base accepted; U1b (1) read and accepted. THE STOP RULED (a), built thin: one function in the leaf, the house or its name
+and the record, read at the six surfaces; every other printing caller of the seam named in STATE, not built. THE TIE
+SENTENCES RULED IN, in the same commit as the role word on the tie labels.
+
+## U1b (2), THE CONFESSION TIE (built 03:41 to 03:46 UTC)
+
+`churchLinesElsewhere.js`: " hears <name>'s confession each week" prints " hears <name>'s troubles each week" in a town
+of the five. PROOF: `churchLinesElsewhere.test.js` > "U1b (2), the confession tie" red at the base (received "Asha Rao
+takes Vikram Iyer's offerings each week ..."), 1 of 18; green at the cure, 18 of 18. The plant ("troubles" to
+"worries") reds it, 1 of 18; taken out, sha256 `21384ddc...923d3921` before and after. Both walkers green.
+
+| old (stored) | U1 printed | new, in a town of the five |
+|---|---|---|
+| X hears Y's confession each week ... | X takes Y's offerings each week ... | X hears Y's troubles each week ... |
+
+## U1b (3), U1'S RESIDUE FINISHED, WITH THE CHAIR'S TWO RULINGS OF N-6 (built 03:47 to 05:20 UTC)
+
+THE CURE, each read at print through the leaf `churchLinesElsewhere.js` and its gate, in a town of the five only:
+- THE ROLE WORD through `titleShownIn` where each surface's writer prints it: the tie label (`npcComponents.jsx ::
+  NPCRelCard2`, `roleShown`), Traditions (`traditionDescription.js`, the presider's title), the Power tab's patron line
+  (`patronage.js :: faceOf`), the tonight sheet's cast (`tonightSheet.js`, `roleOf`), and the voice byline under every
+  card (`voicePlan.js :: speakerOf`, the one writer of the screen's and the print's bylines: a Traditions line, and the
+  same byline on the other tabs). THE TIE SENTENCES (ruled in, N-6): phrases for "the senior abbot", "the senior
+  abbess", "the abbot", "the abbess", "the archdruid", the first letter's case kept.
+- THE DRUID LINES: the chain notes (`magicProvisionShown.js :: magicNoteShown`) and the food record's channel word where
+  it prints (`EconomicsTab.jsx`, `magicMeasuresApart.js`, `pdf/sections/Overview.jsx`, `pdf/sections/EconomicsTrade.jsx`,
+  the look's `organic/proving/economicsView.js`). The channel word stays one word ("grove"), as its printers and two
+  page tests read it.
+- THE LAYOUT LINES (church and green): `SummaryTab.jsx` and `pdf/sections/IdentityDailyLife.jsx`.
+- THE CHIP: `governingModifierWords.js :: governingModifierWordsOf`.
+- THE SERVICE "Indulgences and dispensations" and THE MERCHANTS' GRIEVANCE: phrases of the table (their leaves already
+  read it).
+- "Druid Circle" (N-6, (a) built thin): one function, `houseNameShownIn(instOrName, record)`, the seam's own label read
+  through the gate; the seam's file and its callers are not edited. Read on the six surfaces: Institutions tab
+  (`InstitutionsTab.jsx`, its label, which the tab orders by), Services (`serviceComponents.jsx`), Power
+  (`PowerStrata.jsx`, two links), the people's card (`npcComponents.jsx`), the print's Institutions and Notable NPCs; and
+  the dossier search (`dossierSearch.js`, the printed name first among the names it matches). Ids, keys and anchors
+  stay on the stored name.
+
+PROOF.
+- Red at the base (`201d400cd7`, the base worktree): `churchLinesElsewhere.test.js` and the new
+  `tests/components/groveCircleSixSurfaces.test.jsx` 10 of 24 red (the house function absent; every new line printing
+  its church or druid word; the six surfaces print "Druid Circle"). Green at the tip: 21 of 21 and 3 of 3.
+- Plants: "Grove Circle" set back to "Druid Circle" reds 2 (the leaf's house case and the six-surface arm); the tie
+  sentence's "the senior abbot" phrase set back reds 6. Taken out, sha256 `87e101b8...2ab41` before and after (the
+  channel word's one-word change came after; the plants' file differs only on that line).
+- Both walkers green, 61. Gates: type ratchet 167, strict domain 1113, lint 0 errors and 40 warnings.
+- THE FIELD, 120 births by `sab-render.mjs`, base `201d400cd7` against the tip (towns / lines, the five; the Germanic
+  control unchanged on every row):
+
+| family | base | tip |
+|---|---|---|
+| "Druid Circle" on the six surfaces | 3 / 13 | 0 / 0 (one line stands on Systems/Magic, named below) |
+| "Grove Circle" | 0 / 0 | 3 / 13 |
+| the role word on the tie labels | 38 / 85 | 0 / 0 |
+| THE TIE SENTENCES the role word moves | 14 / 38 | 0 / 0 |
+| "druidic" / "Druidic" | 17 / 118 | 0 / 0 |
+| "church sway", "church guidance" | 12 / 24 | 0 / 0 |
+| the church-and-green layout lines | 14 / 14 | 0 / 0 |
+| "Indulgences and dispensations", the grievance | 7 / 11 | 0 / 0 |
+| every church or druid word, South Asian (66) | 37 / 255 | 20 / 38 |
+
+- THE TESTS: the 282 files that import a file this step changed, found by search, run by name in three parts (04:06 to
+  04:45 UTC); their 25 red files run again on the base worktree and compared case by case. RED AT THE BASE TOO, the same
+  cases: `printedTradeListsRoute`, `bar2ServicesRows`, `crisisStoppedRows` (2), `displayEconStoresFacetTimber` (KEEP),
+  `dossierPhoneFloorAllViews` (2), `pdfCureIncomeMixServed` (2), `publicProseEquality`, `tailDisplayCivicBatch2`,
+  `whoRunsThisTownPanel` (2), `sectionHelp`, `dossierDeviceCeilings`, `tonightOwnGoal`, `voicePlan`,
+  `bar2PeoplePowers` (3), `factLayers.walker`, `samenessCensus.walker`, `whoRunsThisTownDm`, `dossierWordsHold`,
+  `safetyReaderBytes`. Red at the tip alone and cured before the push: `cardVoicePdf`, `cardVoicePdfSample` (the
+  byline's cure moved into the plan), `economicsFoodBalanceRowOneHome`, `economicsLedgerProves` (the channel word kept
+  one word). HOLDERS THIS STEP MOVES, named and not edited, below.
+
+| old (stored) | new, in a town of the five |
+|---|---|
+| the senior abbot / the senior abbess / the abbot / the abbess / the archdruid (tie labels, tie sentences, Traditions, the patron line, the tonight cast, the voice byline) | the head monk / the head nun / the head monk / the head nun / the grove keeper |
+| Druidic cultivation supplements depleted farmland (and every chain note opening "Druidic") | The grove keepers' cultivation supplements depleted farmland (and so on) |
+| + N by druidic provision; Druidic provision makes up ...; druidic provision covers N; food (druidic provision) | + N by grove provision; Grove provision makes up ...; grove provision covers N; food (grove provision) |
+| Clustered around church and green, ... | Clustered around temple and green, ... (else: Clustered around the green, ...) |
+| Church and green above the tideline, ... | Temple and green above the tideline, ... (else: A green above the tideline, ...) |
+| A clearing settlement: church, green, and ... | A clearing settlement: temple, green, and ... (else: A clearing settlement: a green, and ...) |
+| church sway / church guidance (the chip) | temple sway / temple guidance (else: faith sway / faith guidance) |
+| Indulgences and dispensations (service) | Absolutions and grants |
+| ... tithes on one side, debts and contracts on the other. Church land exemptions and the church's rules on lending are a standing grievance with the merchants. | ... offerings on one side, debts and contracts on the other. The temples' land exemptions and their rules on lending are a standing grievance with the merchants. (else: The faith's land exemptions and its rules ...) |
+| Druid Circle (the house's name, six surfaces) | Grove Circle |
+
+FOR THE OWNER'S SIGNING (U1b (3)), the holders whose seed is a town of the five and whose expected line is the stored
+word; none is a push gate's:
+
+| holder | its town | old expected | prints now |
+|---|---|---|---|
+| `tests/components/displayEconFlowsMagicFood.test.jsx` (NOT row's anchor; TWIN row) | `r2s-famine-city-2` | "Druidic cultivation supplements the depleted ground" | "The grove keepers' cultivation supplements the depleted ground" |
+| `tests/components/displayEconStoresFacetTimber.test.jsx` (NOT row's anchor; TWIN row) | `r2s-under_siege-metropolis-2` | "Druidic tending speeds the regrowth of the depleted ground" | "The grove keepers' tending speeds the regrowth of the depleted ground" |
+| `tests/domain/tailDisplayCivic2Batch2.test.js` > "a church of the town's own still bears the chip" | `r2r-village-23` | "church guidance" or "church sway" | the temple's word |
+
+FOR THE JOIN (U1b (3)): the look's `src/components/organic/proving/economicsView.js` (the food sentence's channel word
+and the "By X provision" row). The other changed files: `churchLinesElsewhere.js`, `governingModifierWords.js`,
+`magicMeasuresApart.js`, `magicProvisionShown.js`, `dossierSearch.js`, `patronage.js`, `tonightSheet.js`,
+`traditionDescription.js`, `voicePlan.js`; `SummaryTab.jsx`, `npcComponents.jsx` (its unused import line became a
+comment, so no line moved), `serviceComponents.jsx`, `EconomicsTab.jsx`, `InstitutionsTab.jsx`, `power/PowerStrata.jsx`;
+`pdf/sections/EconomicsTrade.jsx`, `IdentityDailyLife.jsx`, `Institutions.jsx`, `NotableNPCs.jsx`, `Overview.jsx`.
+
+NAMED, NOT BUILT (N-6: every other caller of the seam that prints a house's name): the Systems/Magic supply line
+("supplied by Druid Circle"); `InstitutionLink.jsx`'s own default label and its title ("View ... profile"), wherever a
+caller hands no label; `EntityLink.jsx` and the print's `EntityRef.jsx` (no record); and, by file:
+`SupplyChainsPanel.jsx`, `DefenseTab.jsx`, `ResourcesTab.jsx`, `WhoRunsThisTownPanel.jsx`, `InteriorView.jsx`,
+`CatalogTabs.jsx` and `institutionSearchEntries.js` (the compendium, no town), `chainHouses.js`, `defenseDisplay.js`,
+`dossierViewModel.js`, `galleryVeil.js`, `impairedListShown.js`, `institutionProfile.js`, `institutionSentenceNoun.js`,
+`playersFeedAtRest.js`, `validationOnPage.js`, `entityLinks.js`, `settlementQuickGuide.js`, `crisisHooks.js`, `goals.js`,
+`viability.js`, `resourceGenerator.js`, `journalPages.js` (Foundry), and the print's `headlines.js`,
+`viewModelBodySlices.js`, `CrisisSections.jsx`, `DefenseSecurity.jsx`, `Services.jsx`, `SupplyChainFlow.jsx`,
+`ViabilityAssessment.jsx`, `WhoRunsThisTown.jsx`. FOR THE JOIN: the look's `EconomicsLedger.jsx` and
+`ResourcesLedger.jsx` call the seam too.
+
+OPTIONAL FOLLOW-UPS, NOT BUILT (seen in the five at the tip, outside the ruled residue): "the bishop" in a tie's
+sentence (a declared set by sex; not seen in the 120); the city layout line "church hill above the flood line", the
+village lines "below the church" and "its church"; the arrival scene "A cathedral dominates the skyline", "The great
+cathedral's spire"; the power descriptions "Church authority is ...", "Church institutions are well-embedded ...",
+"Clergy and church institutions ..."; "the church court"; the schism's "sacraments"; "The tithe in <town> is split two
+ways"; the service "Tithe and dues"; the constraints "Has no say over the church or its clergy" and "The church's
+roof"; the history line "a cathedral raised"; a goal's "the druid circle" in lower case; "The church is demanding veto
+power" where the governance line prints outside the leaf (Summary/Overview, Print/Tonight, 2 towns).
+
+## THE CHAIR'S WORD OF N-8 AND N-11 (two messages read at 05:27 UTC)
+
+The thin twin of N-6 point 3 is THE DOOR of N-8 point 4: a table keyed by the house's stored name and the culture, with a
+plain column for a blend (N-11 point 2). It was pushed in another shape (`b81fcc009`: one phrase through the gate); it is
+reshaped in a commit apart, after the guarantee below. U1c follows U1b; U2's East Asian line is "Pork, fowl and fish.
+Dressed on premises or nearby."; from U3 each mechanism is keyed by culture.
+
+## THE DOOR'S GUARANTEE (N-11 point 6; built 05:27 to 06:20 UTC)
+
+THE DOOR'S GUARANTEE: every form the door prints for a house stands where a withheld house's forms are listed; red first.
+Its test: `tests/security/doorFormsWithheld.test.js`, by execution in each of the five cultures and in a blend. Red first
+(the plant): 12 of 14; green: 14 of 14; the plant taken out, both files' sha256 equal. Every form the gates already print
+for a house was checked by execution (282 catalogue names, every culture and the blend): the door's alone. The 105 test
+files that hold the changed files: 10 red cases, every one red at the base too. Both walkers green; the gates at the
+base's figures.
+
+## THE DOOR RESHAPED AS ITS TABLE (N-8 point 4 (a), N-11 point 2; built 06:21 to 06:28 UTC)
+
+`churchLinesElsewhere.js :: HOUSE_NAMES_BY_CULTURE`, one table keyed by the house's STORED name and the culture, behind
+the one door `houseNameShownIn(instOrName, record)`: the cell for the town's culture, `plain` in a blend (`mixed`), else
+the seam's label as today. A record with no culture and the six print the label. Its one row: "Druid Circle", "Grove
+Circle" in the five and in the blend. Its gate is no longer `churchWordsHeld`. No visible line moves against
+`54d231543` (the blend already printed "Grove Circle"); the forms the guarantee lists now also read the table's cells.
+PROOF: red at `54d231543` (a worktree outside the repository), 2 of 23 (the table absent); green 40 of 40 over the
+leaf's, the guarantee's and the six surfaces' tests; the plant (the plain column out) reds 2, sha256 `7d0f8086...79378`
+before and after. N-8 point 4 (c) is a test: a printed name is never another catalogue house's key, label or service
+row, and two rows never print one name in one culture. Both walkers green; the gates at the base's figures. NOT
+BUILT: N-8 point 4 (d), the table whole beside every culture, waits on CULTURE NAMES MEASURE 1's rows (N-11 point 3).
+
+## RESUME PLAN (SOUTH ASIAN BUILD 2, written at its close, 06:30 UTC)
+
+The seat closed near its line (350,000 by its own estimate). Pushed: U1b (1) `ed92f2f6f`, (2) `3226c343a`, (3)
+`b81fcc009`; the door's guarantee `54d231543`; the door reshaped `e0863a107`; and, tests only, U1b (3)'s three holders
+as the chair signed them (N-13 point 2 (b)), each with a dated note: `displayEconFlowsMagicFood` and
+`displayEconStoresFacetTimber` take the grove keepers' line of their town of the five, `tailDisplayCivic2Batch2`'s
+`r2r-village-23` takes "temple sway" (the one red left in those files, the timber KEEP row, is the base's). A successor starts here
+alone:
+1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, both start files, this STATE, and on the
+   record N-6, N-8 (points 4, 6, 7, 8), N-10 point 2, N-11 (points 3 to 6) and every entry after this close that names
+   this seat or the lane.
+2. U1c (N-8 point 7 (a)): the church's writers that ASIAN MEASURE 1 marks NOT NAMED and U1 SURFACE in the table "What U1
+   leaves" of its report (`git fetch origin lane/asian-measure-2026-12-13`, then `git show
+   FETCH_HEAD:docs/chair/2026-12-13/nineteenth/asian-measure/REPORT.md`; never merged), each through the leaf
+   `churchLinesElsewhere.js` (`churchLineShown`, a declared set with a twin that presumes nothing), all five cultures.
+   The tip's field (120 births) still prints, in the five, the lines under OPTIONAL FOLLOW-UPS of U1b (3) above: check
+   each against that table first.
+3. U2, THE MEAT LINE, from `u2-draft/`, with N-8 point 7 (b): the East Asian line is "Pork, fowl and fish. Dressed on
+   premises or nearby."; the other four stand. Read in `townOffers.js :: servicesShownOf` beside `churchLineShown`.
+   Each line as a declared set through `resolveDeclared` (the walkers red on bare animal words), keyed by culture.
+4. Then U3 (keyed by culture from its first commit; only `south_asian` prints now; STATE names which keys print), U4
+   (its names to the chair, which ends the turn), U5, U6 (after STAPLE BUILD 3's U6 lands; merge its lane into this one
+   only), U7.
+5. THE DOOR: rows join only by the chair's word, each with its lines (N-11 point 3); every new form stands where a
+   withheld house's forms are listed by the guarantee's test, which must stay green.
+   READ N-12 WHOLE BEFORE U2 (the chair's message of 05:36 UTC): point 4 (the names for the six; (g) the door's units CN-1
+   to CN-4 are this lane's); point 5 (a) (U1c, U2 and U3 widened by the writers CULTURES MEASURE 2 names; the three meat
+   lines stand); 5 (e) (the honorific cells, in `faceHonorifics.js`); 5 (f) (the demand rows; `demandProfile.js` joins the
+   manifest); 5 (h) (U4's commit removes both slurs, neither word repeated; a surname list's re-sorting waits for the name
+   forms); point 7 (b) (this lane is the cultures' lane; SOUTH ASIAN BUILD 3 follows).
+6. THE PROOF RENDER: the plan of 120 births (SOUTH ASIAN BUILD 1's item 4: the measure's 66 `sa1r-<size>-<terrain>` and
+   `sa1s-<crisis>-<size>`, `sab-<culture>-<size>-<plains|coastal>` for the four, `sab-germanic-<size>` on plains); a base
+   worktree outside the repository with `node_modules` linked; `sab-render.mjs` (about three minutes) then
+   `sab-words.mjs <dir> <family>`.
+7. THE TESTS: every test file that imports a changed file, found by search, in three parts (about forty minutes); each
+   red file run again on the base worktree, compared case by case. The base's own reds are listed under U1b (3).
+
+# SOUTH ASIAN BUILD 1: STATE (the predecessor's account, kept whole)
+
+- **`git rev-parse HEAD` at seating:** `b76ae5b5f494dc3a63efa23dfe89b5daff378fc9` (SOUTH ASIAN MEASURE 1's close on
+  `lane/south-asian-measure-2026-12-12`, read by name; checked letter for letter at 00:35 UTC on 2026-12-13).
+- **Seat:** SOUTH ASIAN BUILD 1, a builder seat of the eighteenth chair (the chair is session_01FE9mEvDwhxtZM1uJx4E9Mh).
+- **Branch:** `lane/south-asian-build-2026-12-13`, made at that commit; absent on the remote at seating. Pushed only by
+  `git push origin HEAD:refs/heads/lane/south-asian-build-2026-12-13`, from the repository's own checkout.
+- **Record read:** `lane/chair-2026-11-08` at `ef6dda1517a014c7a18e9ee719f83fa331d44727`: COMMON-EIGHTEENTH, the start
+  file, E-146 point 5, E-150; the measure's REPORT and STATE on this branch.
+- **Written:** 00:46 UTC on 2026-12-13 (STEP 1); 01:31 UTC (U1). STEP 1 pushed `e2a897da3` (the hook exited 0).
+
+## STEP 1, THE BASE (00:36 to 00:46 UTC)
+
+| gate, by name through `sh scripts/gate-tail.sh` | figure at the base |
+|---|---|
+| `npm run typecheck:ratchet` | exit 0; 167 errors, ceiling 167 |
+| `npm run typecheck:domain:strict` | exit 0; 1113 errors, ceiling 1113 |
+| `npm run lint` | exit 0; 0 errors, 40 warnings |
+| `tests/lint/presumedThings.walker.test.js`, `tests/lint/presumptionClasses.walker.test.js` (the start file names the second `presumptionClasses.test.js`; the file is `.walker.test.js`) | 2 files, 61 tests, all green |
+| the held tests, 31 files (below) | 30 files green; 300 passed, 2 skipped, 1 failed |
+
+THE HELD TESTS, found by search for the files the units touch: `tests/domain/display/institutionDescShown.test.js`,
+`institutionDescChurchTwins.test.js`, `chainNeedCultureWord.test.js`, `townOffers.test.js`, `townOffersOwn.test.js`,
+`townOffersPlayers.test.jsx`; `tests/domain/institutionDisplayName.test.js`; `tests/data/faceHonorifics.test.js`,
+`faceHonorificsGender.test.js`, `faceHonorificsHolder.test.js`, `stressTypesMeta.test.js`, `namingDataCharset.test.js`,
+`cultureTrueFallbacks.test.js`; `tests/domain/crisisCast.test.js` and its five siblings (`DefenceHome`, `Edit`,
+`Findings`, `ReaderRows`, `SeatAndAccess`); `tests/generators/structuralValidatorDeterminism.test.js`,
+`servicesGeneratorTierSentinel.test.js`, `governanceNarrative.test.js`, `foodwaysCultureLineHolds.test.js`;
+`tests/domain/cultureProfiles.test.js`; `tests/build/cultureProfilesLazy.test.js`;
+`tests/pdf/pdfCureInstitutionsStrip.test.jsx`, `townOffersPdf.test.jsx`; `tests/components/cultureTrueGrid.owner.test.jsx`,
+`.players.test.jsx`, `.sex.test.js`; `tests/lint/institutionLabelSeam.census.test.js`.
+
+THE ONE RED AT THE BASE: `tests/data/faceHonorificsHolder.test.js` > "MOVE (every row) ... the line does not open on
+the old word", 1 of 7 cases: `r2r-city-3`, the foundling-mother's face, "expected undefined to be 'male'". A banked
+birth's row; no unit of this seat touches it. Named nowhere on the record at 00:46 UTC. The base's.
+
+## UNITS
+
+| unit | state |
+|---|---|
+| U1 the church words' remaining writers | built; pushed with this STATE (the commit after `e2a897da3`) |
+| U2 the meat line | |
+| U3 the estate and government words | |
+| U4 the naming list | |
+| U5 the profile's promises | |
+| U6 the food words | waits on STAPLE BUILD 1's word unit |
+| U7 the owner's pictures | |
+
+## U1, THE CHURCH WORDS' REMAINING WRITERS (built 00:50 to 01:31 UTC)
+
+THE CURE. One new leaf, `src/domain/display/churchLinesElsewhere.js`, read through the existing gate
+(`churchWordCultures.js :: churchWordsHeld`): each writer's stored phrase prints its plain word in a town of the five, at
+print; the six and a record that names no culture print as stored. Each new line that names a thing is a declared set drawn
+through the door (`drawDeclared.js :: resolveDeclared`): the culture's line with what it needs, and a twin that presumes
+nothing (the walkers' own rule). Nothing stored moves. The leaves that read it:
+
+| writer (REPORT (2)) | the leaf where it prints, now reading the culture |
+|---|---|
+| income row and label (`economicState.js:247`) | `economicsCrisisMarks.js :: incomeDescShown`; the label at `EconomicsTab.jsx`, `EconomicsLedger.jsx`, `pdf/sections/EconomicsTrade.jsx` |
+| "Tithes are collected." (`faithReading.js:487`) | `faithPanelModel.js` (the Faith tab's lines) |
+| services (`institutionServices.js:1209, 1542`; `servicesGenerator.js:262`; the grove council's "Druidic consultation") | `townOffers.js :: servicesShownOf` (every page's service rows: Services tab, Institutions tab, PDF Services and Institutions) |
+| crisis stake (`crisisCast.js:250`) and the conversion note (`stressTypes.js:157, 248`) | `crisisPage.js :: stakeShown` and `ifNothingIsDone`; the players' Defense box (`DefenseTab.jsx`) |
+| power descriptions (`rulingStructure.js:592-593`, `factionStanding.js:362`) | `powerStrata.js :: powerDescShownOf` (screen and PDF) |
+| ties (`npcData.js:2385, 1958`) | `npcComponents.jsx :: NPCRelCard2`; `pdf/sections/Relationships.jsx` |
+| hooks (`npcData.js:1226`; `safetyProfile.js:761`) | `plotHooks.js :: collectPlotHooks` (the NPC and the safety hooks) |
+| powers' relationship (`factionDynamics.js:774`) | `PowerStrata.jsx` (the relationship web) |
+| arrival scene (`structuralValidator.js:291-292`) | `OverviewTab.jsx`, `SummaryTab.jsx` |
+| crime (`safetyProfile.js:474`) | `DefenseTab.jsx` |
+| governance conflict (`governanceNarrative.js:488`) | `governanceAccount.js`, `SummaryTab.jsx`, and `printRecord.js :: printRecordOf` (the tonight sheet and the PDF) |
+| the grove houses' descriptions (the druid's words) | `institutionDescShown.js` (screen and, through `printRecordOf`, PDF) |
+| the abbot, the abbess, the archdruid, the grove elder (honorific) | `faceHonorifics.js :: FACE_HONORIFICS_BY_CULTURE`, the five cultures' overlays |
+| the printed title ("the senior abbess", "the bishop", "the archdruid") | `titleShownIn`: `pdf/sections/NotableNPCs.jsx`, `NPCQuickRef.jsx`, `npcComponents.jsx` (a card with no house link) |
+| the print's bare "Church" tag (`pdf/sections/Institutions.jsx:244`) | `churchTagsShown`: not printed in a town of the five |
+
+PROOF. Red at the base: `tests/domain/display/churchLinesElsewhere.test.js` fails on the missing module; a scratch run of
+its two leaf assertions at the base reds 2 of 2 (the services leaf prints "Every parish served."; the abbess prints
+"Abbess"). Green at the tip: 17 of 17. The plant (the pulpit phrase taken out of the table) reds 5 (one per culture);
+taken out, the file's sha256 equal; taken again on the final file at 02:2x UTC: reds 5, sha256 `f9b3510a...a02c7e` before and after. The field, by
+`tools/sab-render.mjs` and `tools/sab-words.mjs <dir> church` over the same 120 births, base `b76ae5b5f4` against the tip:
+
+| culture | births | towns printing a church or druid word, base / tip | printed lines, base / tip |
+|---|---|---|---|
+| south_asian | 66 | 64 / 37 | 738 / 255 |
+| arabic | 12 | 12 / 6 | 116 / 31 |
+| east_asian | 12 | 12 / 5 | 85 / 24 |
+| mesoamerican | 12 | 12 / 6 | 159 / 53 |
+| steppe | 12 | 10 / 9 | 108 / 50 |
+| germanic (the control) | 6 | 5 / 5 | 97 / 97 |
+
+(The tip figures are taken before the tonight sheet's conflict line was routed through `printRecordOf`; that line printed in
+2 towns.) Every row of REPORT (2)'s church table is cured where it prints, except the role word below.
+
+THE TESTS. Every test file that imports a file U1 changed (376 files, found by search) was run by name at 01:33 UTC; the run
+was STOPPED at the harness's 30-minute background limit before it finished, so it is not a whole pass. The 24 files it had
+reported red were run again on the base worktree (the 19 lighter ones) and compared case by case:
+- RED AT THE BASE TOO, the same cases (the base's): `dossierPhoneFloorAllViews`, `magicMeasuresApart`,
+  `pdfCureIncomeMixServed`, `phoneChromeFloor.census`, `tailDisplayCivicBatch2`, `deepCraftKillList`,
+  `dossierDeviceCeilings`, `voicePlan`, `bar3People2Rows`, `bar8People`, `ruinFilterRoster.walker`,
+  `samenessCensus.walker`, `sovereigntyLightingContract.walker`, `pdfCureChainVenture`, `playerFilesAtRest`, and
+  `proseNumerics` (3 of its 4 cases).
+- HOLDERS U1 MOVES (named, not edited): `tests/components/kindClaimNotFlat.test.jsx` > "the record keeps its line; every
+  other power's description is as written" (its town is of the five, and the church power's description now prints
+  "The faith holds substantial temporal power ..."); `tests/components/templeTithesWhereRowStands127.test.jsx` > "with the
+  row" and "without the row" (its town is of the five, and the label prints "Temple Offerings & Rents" or its twin);
+  `tests/lint/proseNumerics.test.js` > "the baseline itself has exact, unique, source-verifiable identities" (one debt row
+  fell: `npcComponents.jsx`'s `{rel.tension}` is now `{churchLineShown(rel.tension, settlement)}`). Each is under FOR THE
+  OWNER'S SIGNING. The third case of the temple-tithes test ("the literal stands in src only in the seam's map") was mine
+  and is cured: the label's phrase is built from `INCOME_DISPLAY_NAMES`.
+- THE FIVE HEAVY FILES (`pipelinePinnedChoosers`, `pipelinePinnedMode`, `dmLayerGoldenIsolation`, `writerReach.walker`,
+  `publicProseEquality`): red at the base on the same 16 cases (run at 02:3x UTC on the base worktree); the base's.
+- Green at the tip, by name: `churchLinesElsewhere.test.js` 17 of 17; both walkers; `institutionLabelSeam.census`;
+  `faceHonorifics.test.js`; `cultureTrueGrid.owner` and `.players`; the 31 held files of STEP 1 but the base's one red.
+
+A FINDING ON THE MEASURE'S TOOL: `sa-render.census.jsx` hands the PDF the raw record, where the product's PDF
+(`utils/generateSettlementPDF.js:316`) hands it `printRecordOf(normalizeSettlement(town), { audience: 'owner' })`. So
+REPORT's print counts include house descriptions the product already cures (CL-3). `tools/sab-render.census.jsx` is that
+tool with the one change; every figure above is through it.
+
+WHAT IS LEFT OF U1, NOT BUILT (each printed in at most a few of the 120; homes named for a successor):
+- THE ROLE WORD on secondary surfaces: "the senior abbot" and "the senior abbess" as the role in the Relationships tab's tie
+  labels, the Traditions lines, the Power tab's patron line and the tonight sheet's cast (`officeHolderForms.js ::
+  officeAsHeld` takes no culture; each surface's writer would read `titleShownIn`).
+- Seen in the five beyond REPORT's rows: the magic economy's druid lines ("druidic provision", "Druidic cultivation ...",
+  `chainMagicSubstitution.js`, `magicProvisionShown.js`), 13 towns; the house name "Druid Circle" (the label seam is
+  culture-blind), 3; the village layout lines "Clustered around church and green ...", "Church and green above the
+  tideline ..." (Print/Identity & Daily Life), 13; the governing chip "church sway", "church guidance"
+  (`governingModifierWords.js`), 12; the service's name "Indulgences and dispensations", 4; the merchants' grievance line
+  ("tithes on one side ... Church land exemptions", `factionDynamics.js:764`), 3; the arson hook "A confession was
+  extracted from a scapegoat", 2. Named for the chair, not built.
+
+## VISIBLE WORDS CHANGED (old beside new)
+
+U1, printed only in a town of the five (arabic, east_asian, mesoamerican, south_asian, steppe). Where a line names a thing,
+its twin (the right-hand line after "else") prints where the town lacks that thing. Each is the owner's to veto.
+
+| old (stored) | new, in a town of the five |
+|---|---|
+| Tithes, offerings, and fees for burial and sacramental services collected by resident clergy. | Offerings, gifts, and fees for funeral and other rites, received by the resident priests. (else: Offerings, gifts, and fees for funeral and other rites.) |
+| Mandatory tithes, and rents from land the faith owns. | Fixed offerings, and rents from land the faith owns. |
+| Temple Tithes / Temple Tithes & Rents (labels) | Temple Offerings / Temple Offerings & Rents (else: Offerings / Offerings & Rents) |
+| Tithes are collected. | Offerings are received. |
+| Every parish served. Religious observance accessible to all. | Every quarter served. Religious observance accessible to all. |
+| Funeral rites, said by the parish priest, who comes or is sent for. | Funeral rites, said by the priest, who comes or is sent for. (else: said by an officiant) |
+| Formal church forgiveness, delivered by clergy with flexible interpretations of canon. | Formal absolution, delivered by priests with flexible readings of the sacred law. (else: Formal absolution, sold with flexible readings of the sacred law.) |
+| Druidic consultation (service name) | Counsel on the land |
+| the church gains while the seat struggles | the temple gains while the seat struggles (else: the faith gains ...) |
+| Church institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical. | Temple institutions hold direct temporal power; offerings, land, and courts are all the priests'. (else: The faith holds direct temporal power; offerings and land are its own.) |
+| Church holds substantial temporal power; tithes fund civic works and the clergy's opinion ... | The temples hold substantial temporal power; offerings fund civic works and the priests' opinion ... (else: The faith holds ...; offerings fund civic works and its opinion ...) |
+| They denounce the guild from the pulpit; ... | They denounce the guild in the temples; ... (else: They denounce the guild openly; ...) |
+| X is godparent to Y's eldest child. | X stood witness at the naming of Y's eldest child. |
+| X hears Y's confession each week ... | X takes Y's offerings each week ... |
+| A parishioner confessed something to them ... | A worshipper confided something to them ... |
+| Merchants pay for churches, charities and indulgences ... | Merchants pay for temples, charities and festivals ... (else: Merchants pay for charities and festivals ...) |
+| The tithe is split, ... | The offerings are split, ... |
+| A stone cathedral anchors the high ground. | A stone temple anchors the high ground. (else: The high ground is built up in stone.) |
+| The cathedral bell tower is the first thing visible ... | The great temple's tower is the first thing visible ... (else: A tower is the first thing visible ...) |
+| The church's moral authority provides cover for sophisticated fraud. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity. | The temple's moral authority provides cover ... Fake relics, forged grants, and corrupt priests who treat their position as a commercial opportunity. (else: Religious authority provides cover for sophisticated fraud: fake relics, forged grants, and sellers of blessings who treat the faith as a commercial opportunity.) |
+| The garrison chaplain and the commander are the same person, who is authorizing ... | The garrison's priest also leads it, and is authorizing ... (else: The one who keeps the rites also gives the orders, and is authorizing ...) |
+| The settlement's chaplain also leads its armed men ... | The settlement's priest also leads its armed men ... (else: One who keeps the rites also leads the armed men ...) |
+| The church is demanding veto power over council appointments. | The temple is demanding veto power over council appointments. (else: The faith's leaders are demanding ...) |
+| druids / Druids (the grove houses' descriptions) | grove keepers / Grove keepers |
+| Abbot / Abbess, Senior Abbot / Senior Abbess (honorific) | Head Monk / Head Nun |
+| Archdruid; Elder or Grove-Warden (honorific) | Grove Keeper; Elder |
+| the abbot, the senior abbot, the abbess, the senior abbess (printed title) | the head monk / the head nun |
+| the bishop (printed title) | the chief priest / the chief priestess (else: the head of the faith) |
+| the archdruid (printed title) | the grove keeper |
+| Church (the print's tag under a house of worship) | not printed |
+
+## FOR THE JOIN
+
+The look's lanes print twins of some of these writers. U1 changed the visible lines above at these files:
+`src/domain/display/churchLinesElsewhere.js` (new), `townOffers.js`, `economicsCrisisMarks.js`, `institutionDescShown.js`,
+`printRecord.js`, `governanceAccount.js`; `src/domain/crisis/crisisPage.js`; `src/domain/dossier/powerStrata.js`,
+`plotHooks.js`; `src/data/faceHonorifics.js`; `src/components/settlement/faithPanelModel.js`;
+`src/components/new/SummaryTab.jsx`, `npcComponents.jsx`, `tabs/OverviewTab.jsx`, `tabs/DefenseTab.jsx`,
+`tabs/EconomicsTab.jsx`, `tabs/power/PowerStrata.jsx`; `src/components/organic/proving/EconomicsLedger.jsx`;
+`src/pdf/sections/EconomicsTrade.jsx`, `Institutions.jsx`, `NotableNPCs.jsx`, `NPCQuickRef.jsx`, `Relationships.jsx`. Each
+import was added on an existing line, so no line below it moved in a component file.
+
+## FOR THE OWNER'S SIGNING
+
+U1 moved three test figures, none of them a push gate's (the three push gates pass without them):
+
+| figure | old | new | the test that holds it |
+|---|---|---|---|
+| the culture table's pinned (culture, title) count, and its scope | 47; 17 titles in scope | 67; the four faith titles (the abbot, the senior abbot, the archdruid, the grove elder) added to scope, pinned in each of the five | `tests/data/faceHonorifics.test.js` |
+| the culture grid's allowances | 14 rows, ceiling 14 | 11 rows, ceiling 11 (parish-served, crisis-church-gains, parishioner-hook read no line any more and leave by the file's own law) | `tests/components/cultureTrueGrid.shared.mjs` (owner and players) |
+| the label census's reasoned rows | none for the new file | `src/domain/display/churchLinesElsewhere.js`, count 3 (the regex matchers that name the stored "parish" phrases) | `tests/lint/institutionLabelSeam.census.test.js` |
+| the two holders' expected lines in a town of the five | "Church holds substantial temporal power ..."; "Temple Tithes & Rents" | the culture's words (U1's table) | `tests/components/kindClaimNotFlat.test.jsx`; `tests/components/templeTithesWhereRowStands127.test.jsx` |
+| the prose register's exact baseline | holds the row `npcComponents.jsx` `{rel.tension}` | that row fell; a lower baseline, regenerated once and reviewed, is the owner's (the register is already red at the base on three cases) | `tests/lint/proseNumerics.test.js` |
+
+## FINDINGS SENT BY MESSAGE ONLY
+
+None.
+
+## OPTIONAL FOLLOW-UPS, NOT DONE
+
+- U1's residue, under U1 above.
+
+## RESUME PLAN
+
+U1 is pushed with this STATE. A successor starts at U2, alone, from this file:
+1. From the repository root on this branch: `npm ci`. Read COMMON-EIGHTEENTH and
+   `prompts/START-SOUTH-ASIAN-BUILD-1.txt` on the record (`lane/chair-2026-11-08`), then this file, then the record's
+   entries newer than E-150 that name this seat or the culture.
+2. U2, THE MEAT LINE, DRAFTED AND NOT BUILT: `src/domain/display/meatLineElsewhere.js` and its test (pushed as text in `u2-draft/` beside this file) were written at
+   01:40 UTC and held out of this push (the presumption walker reds on the animal words of its lines until they are
+   declared). The design: `meatLineShown(desc, record)` in the services leaf (`townOffers.js :: cultureWordsOfServices`,
+   beside `churchLineShown`), the five cultures' lines: south_asian "Goat, mutton, fowl."; arabic "Mutton, goat, fowl.";
+   east_asian "Fowl, fish and game." (the profile names fish and no pork); mesoamerican "Turkey, game and fish." (no Old
+   World herd); steppe "Mutton, horse and goat."; each with the stored tail ("Slaughtered and dressed on premises or
+   nearby." or "Dressed on premises or nearby."); the six, a record with no culture, and the hunger twin as stored. Each
+   line as a declared set through `resolveDeclared`, as U1's table does, so both walkers pass. Proof: red at the base
+   (the services leaf prints "Beef, pork, mutton"), `tools/sab-words.mjs <dir> meat` base against tip.
+3. Then U3, U4 (its names go to the chair for signing, which ends the turn), U5, U7, as the start file orders; U6 waits on
+   STAPLE BUILD 1's word unit.
+4. THE PROOF RENDER: a base worktree OUTSIDE the repository at `b76ae5b5f4` with `node_modules` linked; copy
+   `docs/chair/2026-12-11/eighteenth/south-asian-build/tools/` into it; the plan (120 births) is the measure's fresh 66
+   (`sa1r-<size>-<terrain>`, `sa1s-<crisis>-<size>`) plus `sab-<culture>-<size>-<plains|coastal>` for arabic, east_asian,
+   mesoamerican and steppe, plus `sab-germanic-<size>` on plains; `node <tools>/sab-render.mjs <plan.json> <out> 4` from the
+   base worktree and from the tip (about three minutes each), then `node <tools>/sab-words.mjs <out> <church|meat|estate>`.
+5. A whole run of the 376 files that import U1's files takes over 30 minutes: split it, and compare each red against the
+   base worktree case by case, as above.

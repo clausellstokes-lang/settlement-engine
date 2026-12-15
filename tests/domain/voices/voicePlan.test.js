@@ -537,6 +537,11 @@ describe('V-9 (4): a house of the inn family WITHOUT BEDS gives its welcoming ke
     it(`${seed} ${k}: the welcoming keeper speaks, by the family's one line naming no card word`, () => {
       const plan = voicePlanOf(generateBorn(seed, settType), { audience: OWNER_AUDIENCE });
       expect(plan.outcome.get(k), `${seed} ${k}`).toBe('quote');
+      // PEOPLE VOICES 1 (re-aimed, N-96 point 2 (a)): a PERSON's card now speaks on one of its grounds, its house's pool the
+      // first of them; where it speaks on its trade it says the family's one line, and the line stays among its own
+      const card = plan.cards.find((c) => `${c.kind}:${c.id}` === k);
+      expect(card?.pools, `${seed} ${k}`).toContain('institution.inn-ordinary');
+      if (k.startsWith('person:') && !plan.quotes.get(k)?.lineId.startsWith('SAID.inst.')) return;
       expect(plan.quotes.get(k)?.lineId, `${seed} ${k}`).toBe('SAID.inst.inn-ordinary.9');
       expect(plan.quotes.get(k)?.text).toBe('Strangers get the same welcome as anyone else here.');
     });

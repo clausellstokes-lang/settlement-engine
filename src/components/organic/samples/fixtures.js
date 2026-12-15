@@ -66,7 +66,7 @@ export const pricingFixture = Object.freeze({
   noHiddenFees: 'The price on this page is the price at checkout. No setup fees, no seat math, no surprise renewals.',
   tiers: [
     { name: 'Wanderer', price: 'Free', cadence: 'forever', tagline: 'For the curious DM trying things out.', cta: 'Start free', featured: false,
-      features: ['Generate any size, from hamlet to metropolis', 'Three saved settlements', 'Share settlements to the community Gallery', 'Keep any dossier’s PDF for $2.99, yours to re-download'] },
+      features: ['Generate any size, from thorpe to metropolis', 'Three saved settlements', 'Share settlements to the community Gallery', 'Keep any dossier’s PDF for $2.99, yours to re-download'] },
     { name: 'Cartographer', price: '$5.99', cadence: 'per month', tagline: 'For the DM running a campaign.', cta: 'Subscribe', featured: true,
       features: ['Advance time and run the region for years', 'Campaigns: link settlements into one living world', 'The self-ending war layer + the living pantheon', 'Unlimited saves, cloud sync, and export', '30 narrative credits every month, then pay-per-use'] },
     { name: 'Founder Charter', price: '$99', cadence: 'one-time', tagline: 'The first thirty supporters keep Cartographer forever.', cta: 'Claim a founder seat', featured: false,

@@ -287,13 +287,13 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       publicDossier: false, playerView: false, worldState: null,
     }));
     const text = container.textContent || '';
-    expectAbsentWithAnchor(text, 'The ground and the company it keeps', 'The place', 'the old site title is back');
+    expectAbsentWithAnchor(text, 'The ground and the company it keeps', 'The settlement', 'the old site title is back');
     // The arrival scene prints ONCE, verbatim, and before the site lines.
     expect(text.split(ARRIVAL).length - 1, 'the arrival scene prints once').toBe(1);
     const desk = generalDeskLines(town, { publicDossier: false, stresses: [] }).overview;
     const firstSite = onPage(siteClause(MARKET), desk.siteLines, town);
     expect(text.indexOf(ARRIVAL)).toBeLessThan(text.indexOf(firstSite));
-    expect(text.indexOf('The place')).toBeLessThan(text.indexOf(ARRIVAL));
+    expect(text.indexOf('The settlement')).toBeLessThan(text.indexOf(ARRIVAL));
     // Each site line is its first clause only: the aphorism after `;` or a joined clause is cut.
     expect(desk.siteLines.length, 'the site lines drew').toBe(2);
     for (const line of desk.siteLines) expect(siteClause(line), 'a site line keeps a second clause').toBe(line);
@@ -317,7 +317,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       publicDossier: false, playerView: false, worldState: null,
     }));
     const place = getByTestId('overview-place');
-    expect(place.textContent, 'The place is its title and the arrival scene alone').toBe(`The place${ARRIVAL}`);
+    expect(place.textContent, 'The place is its title and the arrival scene alone').toBe(`The settlement${ARRIVAL}`);
     const desk = generalDeskLines(town, { publicDossier: false, stresses: [] }).overview;
     const firstSite = onPage(siteClause(MARKET), desk.siteLines, town);
     const block = getByTestId('overview-site-lines');
@@ -326,7 +326,9 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
     const text = container.textContent || '';
     expect(text, 'the vetoed heading is gone').not.toContain('Trade and the houses'); // anchored: the block is asserted to open on its first site line above
     expect(text, 'its struck alternative never lands').not.toContain('Trade and institutions'); // anchored: the block is asserted to open on its first site line above
-    expect(text.indexOf('Systems Health'), 'the block follows the Systems Health section').toBeLessThan(text.indexOf(firstSite));
+    // RE-AIMED (LOOK SUMMARY 1): the head in the owner's case; anchored, so a missing head reds rather than reads as -1.
+    expect(text.indexOf('Systems health'), 'the Systems Health head is on the page').toBeGreaterThanOrEqual(0);
+    expect(text.indexOf('Systems health'), 'the block follows the Systems Health section').toBeLessThan(text.indexOf(firstSite));
     expect(text.split(firstSite).length - 1, 'the site lines print once').toBe(1);
   });
 
@@ -337,7 +339,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
     }));
     const p1 = lone.getByTestId('overview-place-arrival');
     expect(p1.textContent).toBe('A merchant argues with a carter at the gate.');
-    expect(p1.className.split(' ')).toEqual(['oc-dropcap-prose', 'oc-dropcap-prose--lone']);
+    expect(p1.className.split(' ')).toEqual(['lk-dropcap', 'lk-overview-lone', 'lk-i']); // re-aimed (LOOK SUMMARY 1): the kit's drop-cap, the Overview sheet's --lone
     lone.unmount();
     const plain = render(e(OverviewTab, {
       settlement: { ...SPEAKING, arrivalScene: 'The road narrows at the gate.' },
@@ -345,7 +347,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
     }));
     const p2 = plain.getByTestId('overview-place-arrival');
     expect(p2.textContent).toBe('The road narrows at the gate.');
-    expect(p2.className, 'a many-letter first word keeps the plain drop-cap').toBe('oc-dropcap-prose');
+    expect(p2.className, 'a many-letter first word keeps the plain drop-cap').toBe('lk-dropcap lk-i'); // re-aimed (LOOK SUMMARY 1)
   });
 
   test('the identity strip carries the culture scope phrase and who governs (X-5 / T1-1)', () => {
@@ -410,9 +412,11 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
         settlement: town, narrativeNote: null, onNavigateTab: () => {},
         publicDossier: false, playerView: false, worldState: null,
       }));
-      const header = [...container.querySelectorAll('button')].find((b) => (b.textContent || '').includes('Systems Health'));
+      // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): the section is the kit's section fold, its head the fold's summary,
+      // spelled in the owner's case (deviceChoices :: headCase); the section is the fold.
+      const header = [...container.querySelectorAll('summary')].find((b) => (b.textContent || '').includes('Systems health'));
       expect(header, `${town.name}: the Systems Health section is gone`).toBeTruthy();
-      const host = header.closest('div');
+      const host = header.closest('details');
       const text = host.textContent || '';
       // THE BARS AND THEIR LABELS STILL RENDER — the datum was never the stack.
       for (const label of BAR_LABELS.slice(0, 3)) expect(text, `${town.name}: the ${label} bar is gone`).toContain(label);
@@ -486,7 +490,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       expect(text.split(town.pressureSentence).length - 1, `${town.name}: the pressure sentence prints once`).toBe(1);
       expect(container.querySelector('[data-testid="overview-crisis-pressure"]')?.textContent).toBe(town.pressureSentence);
       // The conditions merge into the card: the standalone block is gone under a crisis.
-      expectAbsentWithAnchor(text, 'What the town is living through', 'Active crisis', `${town.name}: the conditions block stands beside the card`);
+      expectAbsentWithAnchor(text, 'What the settlement is living through', 'Active crisis', `${town.name}: the conditions block stands beside the card`);
       // DS-STR-1's per-banner rung is cut: no member of the banner's pool reaches the page.
       for (const v of stresses) {
         const poolKey = crisisBannerPoolKey(v.type);
@@ -1084,12 +1088,12 @@ describe('DS-GEN-8 DRAWS IN THE STEADINGS SECTION — and is silent for a free v
     // gets no desk line, sees the label and the ruin's own datum and neither clause.
     expectAbsentWithAnchor(pub, 'fates unresolved', 'Relic ruin', 'the fixed remnant sentence is back');
     expectAbsentWithAnchor(pub, 'interior is yours', 'Ancient ruin nearby', 'a fixed "interior is yours" line is back');
-    // The DATUM survives the gate: the banner, the ruin line and the steading card all keep
-    // their own words; only the corpus sentences go.
+    // The DATUM survives the gate: the banner and the ruin line keep their own words; a reader's
+    // page prints no steading of the store's (N-16); the corpus sentences go.
     expect(pub).toContain('Relic ruin');
     expect(pub).toContain('Ancient ruin nearby');
-    expect(pub).toContain('Brackenfold');
-    expect(pub).toContain('founded by decree');
+    expectAbsentWithAnchor(pub, 'Brackenfold', 'Ancient ruin nearby', 'N-16: a reader\'s page prints a steading of the store\'s');
+    expectAbsentWithAnchor(pub, 'founded by decree', 'Ancient ruin nearby', 'N-16: a reader\'s page prints a steading of the store\'s');
   });
 
   test('a LIVING town with no ledger draws nothing at all — dormancy, not a default', () => {
@@ -1223,7 +1227,7 @@ describe('DS-POP-3 DRAWS ON THE OVERVIEW TAB — and is silent for a free viewer
     const pub = renderPop(COUNTED, true);
     expectPresentThenAbsent(priv, pub, DIRECTION, 'DS-POP-3 (overview.populationDirection)');
     // The DATUM survives: the head count and the access word above it keep their own words.
-    expect(pub).toContain('pop.');
+    expect(pub).toContain('population ');
     expect(pub).toContain('road');
   });
 

@@ -9,7 +9,7 @@
 
 import { X, Check } from 'lucide-react';
 import { validateBatch } from '../../../domain/events/batch.js';
-import { EVENT_REGISTRY } from '../../../domain/events/registryFull.js';
+import { actionLabel } from '../../../domain/events/actionLabel.js';
 import { GOLD, INK, MUTED, sans, FS, SP, swatch } from '../../theme.js';
 import { labelOfTarget } from './helpers.js';
 import { DeltaRow } from './PreviewPanel.jsx';
@@ -38,7 +38,7 @@ export function BatchCart({ staged, settlement, phase, pendingBatchPreview, refu
           <div key={e.id || i} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: chromeFontSize(FS.xs, mobile), fontFamily: sans, color: INK }}>
             <span style={{ fontWeight: 700, minWidth: 16, color: GOLD }}>{i + 1}.</span>
             <span style={{ flex: 1 }}>
-              {EVENT_REGISTRY[e.type]?.label || e.type}{e.targetId ? `: ${labelOfTarget(e.targetId)}` : ''}
+              {actionLabel(e.type)}{e.targetId ? `: ${labelOfTarget(e.targetId)}` : ''}
             </span>
             <IconButton Icon={X} label="Remove staged change" onClick={() => onRemove(i)} tone="ghost" size="sm" />
           </div>

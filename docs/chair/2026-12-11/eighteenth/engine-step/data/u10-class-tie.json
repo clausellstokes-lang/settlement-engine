@@ -1,0 +1,1832 @@
+{
+ "madeWords": [
+  {
+   "entry": "flour",
+   "id": "mill"
+  },
+  {
+   "entry": "flour",
+   "id": "mills_2_5"
+  },
+  {
+   "entry": "glass",
+   "id": "glassblower"
+  },
+  {
+   "entry": "glass",
+   "id": "glassmakers"
+  },
+  {
+   "entry": "pottery",
+   "id": "potter"
+  },
+  {
+   "entry": "processed textiles",
+   "id": "fuller"
+  },
+  {
+   "entry": "processed textiles",
+   "id": "weavers_textile_workers"
+  },
+  {
+   "entry": "salt",
+   "id": "salt_works"
+  }
+ ],
+ "tied": [
+  {
+   "entry": "Advanced weapons and armor",
+   "id": "blacksmiths_3_10",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Advanced weapons and armor",
+   "id": "specialized_metalworkers",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Airship freight services (cargo, mooring)",
+   "id": "airship_docking_high_magic",
+   "companions": [
+    "docks_port_facilities"
+   ],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Alchemical reagents",
+   "id": "alchemist_quarter",
+   "companions": [],
+   "grounds": [
+    "foraging_areas"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Alchemical reagents",
+   "id": "alchemist_shop",
+   "companions": [],
+   "grounds": [
+    "foraging_areas"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Alchemical trade (potions, reagents)",
+   "id": "alchemist_quarter",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Alchemical trade (potions, reagents)",
+   "id": "alchemist_shop",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Arcane reagents",
+   "id": "alchemist_quarter",
+   "companions": [],
+   "grounds": [
+    "magical_node"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Arcane reagents",
+   "id": "alchemist_shop",
+   "companions": [],
+   "grounds": [
+    "magical_node"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Arcane services (identification, enchanting)",
+   "id": "academy_of_magic",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Arcane services (identification, enchanting)",
+   "id": "mages_guild",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Arrows (sheaf)",
+   "id": "bowyer_fletcher",
+   "companions": [],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Arrows (sheaf)",
+   "id": "bowyers_fletchers_guild",
+   "companions": [],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Baked goods",
+   "id": "bakers_5_15",
+   "companions": [],
+   "grounds": [
+    "grain_fields"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Barrels and containers",
+   "id": "cooper",
+   "companions": [
+    "sawmill"
+   ],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Basic metalwork",
+   "id": "blacksmith",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Basic metalwork",
+   "id": "blacksmiths_3_10",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Books and manuscripts",
+   "id": "major_monasteries_5_10",
+   "companions": [
+    "glassblower"
+   ],
+   "grounds": [],
+   "tier": "city",
+   "route": "road"
+  },
+  {
+   "entry": "Books and manuscripts",
+   "id": "monastery_or_friary",
+   "companions": [
+    "glassblower"
+   ],
+   "grounds": [],
+   "tier": "city",
+   "route": "road"
+  },
+  {
+   "entry": "Books and manuscripts",
+   "id": "multiple_monasteries",
+   "companions": [
+    "glassblower"
+   ],
+   "grounds": [],
+   "tier": "city",
+   "route": "road"
+  },
+  {
+   "entry": "Books and manuscripts",
+   "id": "printing_house",
+   "companions": [],
+   "grounds": [],
+   "tier": "city",
+   "route": "road"
+  },
+  {
+   "entry": "Books and manuscripts",
+   "id": "sage_s_quarter",
+   "companions": [],
+   "grounds": [
+    "ancient_ruins"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Books and manuscripts",
+   "id": "scroll_scribe",
+   "companions": [
+    "glassblower"
+   ],
+   "grounds": [],
+   "tier": "city",
+   "route": "road"
+  },
+  {
+   "entry": "Books and manuscripts",
+   "id": "village_scribe",
+   "companions": [
+    "glassblower"
+   ],
+   "grounds": [],
+   "tier": "city",
+   "route": "road"
+  },
+  {
+   "entry": "Boots and shoes",
+   "id": "cobbler",
+   "companions": [
+    "tannery"
+   ],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Boots and shoes",
+   "id": "cobbler_s_guild",
+   "companions": [
+    "tannery"
+   ],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Bows and crossbows",
+   "id": "bowyer_fletcher",
+   "companions": [],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Bows and crossbows",
+   "id": "bowyers_fletchers_guild",
+   "companions": [],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Camel leather",
+   "id": "tanner_established",
+   "companions": [
+    "stable_yard"
+   ],
+   "grounds": [
+    "camel_herds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Camel leather",
+   "id": "tanners",
+   "companions": [
+    "stable_yard"
+   ],
+   "grounds": [
+    "camel_herds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Camel leather",
+   "id": "tannery",
+   "companions": [
+    "stable_yard"
+   ],
+   "grounds": [
+    "camel_herds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Charcoal",
+   "id": "charcoal_burner",
+   "companions": [],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Coin minting",
+   "id": "mint",
+   "companions": [
+    "mine_open_cast"
+   ],
+   "grounds": [
+    "precious_metals"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Coin minting",
+   "id": "mint_official",
+   "companions": [
+    "mine_open_cast"
+   ],
+   "grounds": [
+    "precious_metals"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Cultural tourism revenue",
+   "id": "bardic_college",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Cultural tourism revenue",
+   "id": "colosseum_arena",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Cultural tourism revenue",
+   "id": "multiple_theaters",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Cultural tourism revenue",
+   "id": "opera_house",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Cut gemstones",
+   "id": "jeweller",
+   "companions": [],
+   "grounds": [
+    "gemstone_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Dairy products",
+   "id": "dairy_farmer",
+   "companions": [],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Dyed cloth",
+   "id": "dyer",
+   "companions": [],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Educational services (degrees, training)",
+   "id": "academy_of_magic",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Financial services (letters of credit)",
+   "id": "banking_district",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Financial services (letters of credit)",
+   "id": "banking_houses",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Financial services (letters of credit)",
+   "id": "money_changers",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Fine metalwork and jewelry",
+   "id": "specialized_metalworkers",
+   "companions": [],
+   "grounds": [],
+   "tier": "city",
+   "route": "port"
+  },
+  {
+   "entry": "Fine textiles",
+   "id": "tailor",
+   "companions": [
+    "luxury_goods_quarter"
+   ],
+   "grounds": [],
+   "tier": "city",
+   "route": "port"
+  },
+  {
+   "entry": "Fine textiles",
+   "id": "tailor_s_guild",
+   "companions": [
+    "luxury_goods_quarter"
+   ],
+   "grounds": [],
+   "tier": "city",
+   "route": "port"
+  },
+  {
+   "entry": "Fine textiles",
+   "id": "weavers_textile_workers",
+   "companions": [
+    "luxury_goods_quarter"
+   ],
+   "grounds": [],
+   "tier": "city",
+   "route": "port"
+  },
+  {
+   "entry": "Fine wool cloth",
+   "id": "fuller",
+   "companions": [],
+   "grounds": [
+    "alpine_pasture"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Fine wool cloth",
+   "id": "weavers_textile_workers",
+   "companions": [],
+   "grounds": [
+    "alpine_pasture"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Finished clothing",
+   "id": "tailor",
+   "companions": [],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Finished clothing",
+   "id": "tailor_s_guild",
+   "companions": [],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Fired brick",
+   "id": "brickmaker",
+   "companions": [],
+   "grounds": [
+    "river_clay"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Fish oil",
+   "id": "fisher_s_landing",
+   "companions": [],
+   "grounds": [
+    "fishing_grounds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Fish oil",
+   "id": "fishing_community",
+   "companions": [],
+   "grounds": [
+    "fishing_grounds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Flour and meal",
+   "id": "mill",
+   "companions": [],
+   "grounds": [
+    "river_mills"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Flour and meal",
+   "id": "mills_2_5",
+   "companions": [],
+   "grounds": [
+    "river_mills"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Freshwater catch",
+   "id": "fisher_s_landing",
+   "companions": [],
+   "grounds": [
+    "river_fish"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Freshwater catch",
+   "id": "fishing_community",
+   "companions": [],
+   "grounds": [
+    "river_fish"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Fulled cloth",
+   "id": "fuller",
+   "companions": [
+    "maltster"
+   ],
+   "grounds": [
+    "river_mills"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Furs and pelts",
+   "id": "furrier_s_district",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "port"
+  },
+  {
+   "entry": "Furs and pelts",
+   "id": "hunter_s_lodge",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "port"
+  },
+  {
+   "entry": "Game meat",
+   "id": "hunter_s_lodge",
+   "companions": [],
+   "grounds": [
+    "hunting_grounds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Game meat",
+   "id": "wildfowler",
+   "companions": [],
+   "grounds": [
+    "hunting_grounds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Glass blanks",
+   "id": "glassblower",
+   "companions": [],
+   "grounds": [
+    "glass_sand"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Glass blanks",
+   "id": "glassmakers",
+   "companions": [],
+   "grounds": [
+    "glass_sand"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Glassware",
+   "id": "glassblower",
+   "companions": [],
+   "grounds": [],
+   "tier": "city",
+   "route": "road"
+  },
+  {
+   "entry": "Glassware",
+   "id": "glassmakers",
+   "companions": [],
+   "grounds": [],
+   "tier": "city",
+   "route": "road"
+  },
+  {
+   "entry": "Hardwood beams",
+   "id": "carpenter",
+   "companions": [],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Hardwood beams",
+   "id": "carpenter_part_time",
+   "companions": [],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Hardwood beams",
+   "id": "carpenters_5_15",
+   "companions": [],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Hewn timber",
+   "id": "carpenter",
+   "companions": [],
+   "grounds": [
+    "mountain_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Hewn timber",
+   "id": "carpenter_part_time",
+   "companions": [],
+   "grounds": [
+    "mountain_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Hewn timber",
+   "id": "carpenters_5_15",
+   "companions": [],
+   "grounds": [
+    "mountain_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Hewn timber",
+   "id": "sawmill",
+   "companions": [],
+   "grounds": [
+    "mountain_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Hewn timber",
+   "id": "sawmill_commercial",
+   "companions": [],
+   "grounds": [
+    "mountain_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Hunting trophies",
+   "id": "hunter_s_lodge",
+   "companions": [],
+   "grounds": [
+    "hunting_grounds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Iron ore",
+   "id": "mine",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Iron ore",
+   "id": "mine_open_cast",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Jewellery",
+   "id": "jeweller",
+   "companions": [
+    "mine_open_cast"
+   ],
+   "grounds": [
+    "precious_metals"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Leather goods",
+   "id": "cobbler",
+   "companions": [
+    "tannery"
+   ],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Leather goods",
+   "id": "cobbler_s_guild",
+   "companions": [
+    "tannery"
+   ],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Legal services (contracts, notarial)",
+   "id": "courthouse",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Legal services (contracts, notarial)",
+   "id": "multiple_court_buildings",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Legal services (contracts, notarial)",
+   "id": "multiple_courthouses",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Luxury goods",
+   "id": "jeweller",
+   "companions": [
+    "mine_open_cast"
+   ],
+   "grounds": [
+    "gemstone_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Magical services",
+   "id": "hedge_wizard",
+   "companions": [],
+   "grounds": [
+    "magical_node"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Magical services",
+   "id": "traveling_hedge_wizard",
+   "companions": [],
+   "grounds": [
+    "magical_node"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Magical services",
+   "id": "wizard_s_tower",
+   "companions": [],
+   "grounds": [
+    "magical_node"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Maritime trade access",
+   "id": "docks_port_facilities",
+   "companions": [],
+   "grounds": [
+    "deep_harbour"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Military contract services",
+   "id": "free_company_hall",
+   "companions": [
+    "multiple_garrisons"
+   ],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Military contract services",
+   "id": "hired_blades",
+   "companions": [
+    "multiple_garrisons"
+   ],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Military contract services",
+   "id": "mercenary_quarter",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Milled flour",
+   "id": "mill",
+   "companions": [],
+   "grounds": [
+    "river_mills"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Milled flour",
+   "id": "mills_2_5",
+   "companions": [],
+   "grounds": [
+    "river_mills"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Milled lumber",
+   "id": "sawmill",
+   "companions": [],
+   "grounds": [
+    "shipbuilding_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Milled lumber",
+   "id": "sawmill_commercial",
+   "companions": [],
+   "grounds": [
+    "shipbuilding_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Milled timber",
+   "id": "sawmill",
+   "companions": [],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Milled timber",
+   "id": "sawmill_commercial",
+   "companions": [],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Ocean-going vessels",
+   "id": "shipyard",
+   "companions": [],
+   "grounds": [
+    "shipbuilding_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrim hospitality",
+   "id": "ale_house",
+   "companions": [],
+   "grounds": [
+    "hot_springs"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrim hospitality",
+   "id": "alehouse",
+   "companions": [],
+   "grounds": [
+    "hot_springs"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrim hospitality",
+   "id": "caravanserai",
+   "companions": [],
+   "grounds": [
+    "hot_springs"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrim hospitality",
+   "id": "coaching_inn",
+   "companions": [],
+   "grounds": [
+    "hot_springs"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrim hospitality",
+   "id": "inn_multiple",
+   "companions": [],
+   "grounds": [
+    "hot_springs"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrim hospitality",
+   "id": "inns_and_taverns_district",
+   "companions": [],
+   "grounds": [
+    "hot_springs"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrim hospitality",
+   "id": "taverns_5_20",
+   "companions": [],
+   "grounds": [
+    "hot_springs"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrim hospitality",
+   "id": "travelers_inn",
+   "companions": [],
+   "grounds": [
+    "hot_springs"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrim hospitality",
+   "id": "wayside_inn",
+   "companions": [],
+   "grounds": [
+    "hot_springs"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrim hospitality",
+   "id": "waystation",
+   "companions": [],
+   "grounds": [
+    "hot_springs"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrimage & religious tourism",
+   "id": "cathedral_10_000_only",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrimage & religious tourism",
+   "id": "great_cathedral",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrimage & religious tourism",
+   "id": "major_monasteries_5_10",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pilgrimage & religious tourism",
+   "id": "monastery_or_friary",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pine planks",
+   "id": "sawmill",
+   "companions": [],
+   "grounds": [
+    "mountain_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pine planks",
+   "id": "sawmill_commercial",
+   "companions": [],
+   "grounds": [
+    "mountain_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Planar trade access",
+   "id": "planar_embassy",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Planar trade access",
+   "id": "planar_traders",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Pottery and ceramics",
+   "id": "potter",
+   "companions": [],
+   "grounds": [
+    "river_clay"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Precious metals",
+   "id": "mine",
+   "companions": [],
+   "grounds": [
+    "precious_metals"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Precious metals",
+   "id": "mine_open_cast",
+   "companions": [],
+   "grounds": [
+    "precious_metals"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Precious metals",
+   "id": "smelter",
+   "companions": [],
+   "grounds": [
+    "precious_metals"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Processed grain",
+   "id": "mill",
+   "companions": [],
+   "grounds": [
+    "river_mills"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Processed grain",
+   "id": "mills_2_5",
+   "companions": [],
+   "grounds": [
+    "river_mills"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Processed textiles",
+   "id": "fuller",
+   "companions": [],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Processed textiles",
+   "id": "weavers_textile_workers",
+   "companions": [],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Quality tools and weapons",
+   "id": "blacksmith",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Quality tools and weapons",
+   "id": "blacksmiths_3_10",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Quality tools and weapons",
+   "id": "resident_smith_part_time",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Quality tools and weapons",
+   "id": "specialized_metalworkers",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Quarried stone",
+   "id": "stone_quarry",
+   "companions": [],
+   "grounds": [
+    "stone_quarry"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Rare texts",
+   "id": "sage_s_quarter",
+   "companions": [],
+   "grounds": [
+    "ancient_ruins"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Raw gemstones",
+   "id": "mine",
+   "companions": [],
+   "grounds": [
+    "gemstone_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Raw gemstones",
+   "id": "mine_open_cast",
+   "companions": [],
+   "grounds": [
+    "gemstone_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "River barges",
+   "id": "river_boatyard",
+   "companions": [],
+   "grounds": [
+    "shipbuilding_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "River barges",
+   "id": "shipyard",
+   "companions": [],
+   "grounds": [
+    "shipbuilding_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "River craft",
+   "id": "river_boatyard",
+   "companions": [],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "River craft",
+   "id": "shipyard",
+   "companions": [
+    "barge_and_river_transport_company"
+   ],
+   "grounds": [
+    "managed_forest"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "River fish",
+   "id": "fisher_s_landing",
+   "companions": [],
+   "grounds": [
+    "river_fish"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "River fish",
+   "id": "fishing_community",
+   "companions": [],
+   "grounds": [
+    "river_fish"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Roof tiles",
+   "id": "brickmaker",
+   "companions": [],
+   "grounds": [
+    "river_clay"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Saddles and harness",
+   "id": "cobbler",
+   "companions": [
+    "tannery"
+   ],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Saddles and harness",
+   "id": "cobbler_s_guild",
+   "companions": [
+    "tannery"
+   ],
+   "grounds": [
+    "grazing_land"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Salt for preservation",
+   "id": "salt_works",
+   "companions": [],
+   "grounds": [
+    "salt_flats"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Salted fish",
+   "id": "fisher_s_landing",
+   "companions": [],
+   "grounds": [
+    "fishing_grounds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Salted fish",
+   "id": "fishing_community",
+   "companions": [],
+   "grounds": [
+    "fishing_grounds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Scholarly services (research access, rare texts)",
+   "id": "great_library",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Scholarly services (research access, rare texts)",
+   "id": "sage_s_quarter",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Sea salt",
+   "id": "salt_works",
+   "companions": [],
+   "grounds": [
+    "salt_flats"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Ship construction",
+   "id": "river_boatyard",
+   "companions": [
+    "harbour_master_s_office"
+   ],
+   "grounds": [
+    "deep_harbour"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Ship construction",
+   "id": "shipyard",
+   "companions": [],
+   "grounds": [
+    "deep_harbour"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Ship passage",
+   "id": "docks_port_facilities",
+   "companions": [],
+   "grounds": [
+    "deep_harbour"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Shipbuilding timber",
+   "id": "sawmill",
+   "companions": [],
+   "grounds": [
+    "shipbuilding_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Shipbuilding timber",
+   "id": "sawmill_commercial",
+   "companions": [],
+   "grounds": [
+    "shipbuilding_timber"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Smoked seafood",
+   "id": "fisher_s_landing",
+   "companions": [],
+   "grounds": [
+    "fishing_grounds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Smoked seafood",
+   "id": "fishing_community",
+   "companions": [],
+   "grounds": [
+    "fishing_grounds"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Toll revenue",
+   "id": "city_walls_and_gates",
+   "companions": [],
+   "grounds": [
+    "crossroads_position"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Toll revenue",
+   "id": "customs_house",
+   "companions": [],
+   "grounds": [
+    "crossroads_position"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Toll revenue",
+   "id": "gates_if_walled",
+   "companions": [],
+   "grounds": [
+    "crossroads_position"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Toll revenue",
+   "id": "toll_bridge",
+   "companions": [],
+   "grounds": [
+    "crossroads_position"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Waterborne freight services (cargo, pilotage)",
+   "id": "docks_port_facilities",
+   "companions": [],
+   "grounds": [],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Weapons and armour",
+   "id": "blacksmith",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Weapons and armour",
+   "id": "blacksmiths_3_10",
+   "companions": [],
+   "grounds": [
+    "iron_deposits"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Window glass",
+   "id": "glassblower",
+   "companions": [],
+   "grounds": [
+    "glass_sand"
+   ],
+   "tier": "town",
+   "route": "road"
+  },
+  {
+   "entry": "Window glass",
+   "id": "glassmakers",
+   "companions": [],
+   "grounds": [
+    "glass_sand"
+   ],
+   "tier": "town",
+   "route": "road"
+  }
+ ],
+ "untied": [
+  {
+   "entry": "Basic metalwork",
+   "id": "resident_smith_part_time",
+   "want": "every roster that writes it with this house writes it without the house too: the house opens no gate of the entry the others leave shut"
+  },
+  {
+   "entry": "Basic metalwork",
+   "id": "specialized_metalworkers",
+   "want": "every roster that writes it with this house writes it without the house too: the house opens no gate of the entry the others leave shut"
+  },
+  {
+   "entry": "Belts and straps",
+   "id": "cobbler",
+   "want": "the writer writes the entry on no roster tried with this house (chains: manufacturing.leather_goods (output 5); grounds: grazing_land, hunting_grounds; companions: 4)"
+  },
+  {
+   "entry": "Belts and straps",
+   "id": "cobbler_s_guild",
+   "want": "the writer writes the entry on no roster tried with this house (chains: manufacturing.leather_goods (output 5); grounds: grazing_land, hunting_grounds; companions: 4)"
+  },
+  {
+   "entry": "Building materials",
+   "id": "stone_quarry",
+   "want": "the writer writes the entry on no roster tried with this house (chains: raw_extraction.stone (output 2), raw_extraction.petty_mining (output 3); grounds: stone_quarry, iron_deposits, coal_deposits; companions: 4)"
+  },
+  {
+   "entry": "Fine metalwork and jewelry",
+   "id": "jeweller",
+   "want": "every roster that writes it with this house writes it without the house too: the house opens no gate of the entry the others leave shut"
+  },
+  {
+   "entry": "Hospitality for travellers",
+   "id": "ale_house",
+   "want": "the writer writes the entry on no roster tried with this house (chains: religion_civic.pilgrimage (output 2); grounds: hot_springs; companions: 21)"
+  },
+  {
+   "entry": "Hospitality for travellers",
+   "id": "alehouse",
+   "want": "the writer writes the entry on no roster tried with this house (chains: religion_civic.pilgrimage (output 2); grounds: hot_springs; companions: 21)"
+  },
+  {
+   "entry": "Hospitality for travellers",
+   "id": "caravanserai",
+   "want": "the writer writes the entry on no roster tried with this house (chains: religion_civic.pilgrimage (output 2); grounds: hot_springs; companions: 21)"
+  },
+  {
+   "entry": "Hospitality for travellers",
+   "id": "coaching_inn",
+   "want": "the writer writes the entry on no roster tried with this house (chains: religion_civic.pilgrimage (output 2); grounds: hot_springs; companions: 21)"
+  },
+  {
+   "entry": "Hospitality for travellers",
+   "id": "inn_multiple",
+   "want": "the writer writes the entry on no roster tried with this house (chains: religion_civic.pilgrimage (output 2); grounds: hot_springs; companions: 21)"
+  },
+  {
+   "entry": "Hospitality for travellers",
+   "id": "inns_and_taverns_district",
+   "want": "the writer writes the entry on no roster tried with this house (chains: religion_civic.pilgrimage (output 2); grounds: hot_springs; companions: 21)"
+  },
+  {
+   "entry": "Hospitality for travellers",
+   "id": "taverns_5_20",
+   "want": "the writer writes the entry on no roster tried with this house (chains: religion_civic.pilgrimage (output 2); grounds: hot_springs; companions: 21)"
+  },
+  {
+   "entry": "Hospitality for travellers",
+   "id": "travelers_inn",
+   "want": "the writer writes the entry on no roster tried with this house (chains: religion_civic.pilgrimage (output 2); grounds: hot_springs; companions: 21)"
+  },
+  {
+   "entry": "Hospitality for travellers",
+   "id": "wayside_inn",
+   "want": "the writer writes the entry on no roster tried with this house (chains: religion_civic.pilgrimage (output 2); grounds: hot_springs; companions: 21)"
+  },
+  {
+   "entry": "Hospitality for travellers",
+   "id": "waystation",
+   "want": "the writer writes the entry on no roster tried with this house (chains: religion_civic.pilgrimage (output 2); grounds: hot_springs; companions: 21)"
+  },
+  {
+   "entry": "Leather armour",
+   "id": "cobbler",
+   "want": "the writer writes the entry on no roster tried with this house (chains: manufacturing.leather_goods (output 3); grounds: grazing_land, hunting_grounds; companions: 4)"
+  },
+  {
+   "entry": "Leather armour",
+   "id": "cobbler_s_guild",
+   "want": "the writer writes the entry on no roster tried with this house (chains: manufacturing.leather_goods (output 3); grounds: grazing_land, hunting_grounds; companions: 4)"
+  },
+  {
+   "entry": "Maritime services (cargo, pilotage)",
+   "id": "docks_port_facilities",
+   "want": "every roster that writes it with this house writes it without the house too: the house opens no gate of the entry the others leave shut"
+  },
+  {
+   "entry": "Master-crafted weapons",
+   "id": "blacksmiths_3_10",
+   "want": "the writer writes the entry on no roster tried with this house (chains: raw_extraction.iron (output 3), manufacturing.weapons_armor (output 3), manufacturing.luxury_goods (output 4); grounds: iron_deposits, precious_metals, gemstone_deposits; companions: 6)"
+  },
+  {
+   "entry": "Master-crafted weapons",
+   "id": "specialized_metalworkers",
+   "want": "the writer writes the entry on no roster tried with this house (chains: raw_extraction.iron (output 3), manufacturing.weapons_armor (output 3), manufacturing.luxury_goods (output 4); grounds: iron_deposits, precious_metals, gemstone_deposits; companions: 6)"
+  },
+  {
+   "entry": "Tanned leather",
+   "id": "tanner_established",
+   "want": "no ground gives it, no chain outputs it, no service writes it: the writer never writes the entry"
+  },
+  {
+   "entry": "Tanned leather",
+   "id": "tanners",
+   "want": "no ground gives it, no chain outputs it, no service writes it: the writer never writes the entry"
+  },
+  {
+   "entry": "Tanned leather",
+   "id": "tannery",
+   "want": "no ground gives it, no chain outputs it, no service writes it: the writer never writes the entry"
+  },
+  {
+   "entry": "Toll income",
+   "id": "city_walls_and_gates",
+   "want": "the writer writes the entry on no roster tried with this house (chains: trade_entrepot.crossroads_trade (output 1), trade_entrepot.mountain_pass_trade (output 1); grounds: crossroads_position, defended_pass; companions: 7)"
+  },
+  {
+   "entry": "Toll income",
+   "id": "customs_house",
+   "want": "the writer writes the entry on no roster tried with this house (chains: trade_entrepot.crossroads_trade (output 1), trade_entrepot.mountain_pass_trade (output 1); grounds: crossroads_position, defended_pass; companions: 7)"
+  },
+  {
+   "entry": "Toll income",
+   "id": "gates_if_walled",
+   "want": "the writer writes the entry on no roster tried with this house (chains: trade_entrepot.crossroads_trade (output 1), trade_entrepot.mountain_pass_trade (output 1); grounds: crossroads_position, defended_pass; companions: 7)"
+  },
+  {
+   "entry": "Toll income",
+   "id": "toll_bridge",
+   "want": "the writer writes the entry on no roster tried with this house (chains: trade_entrepot.crossroads_trade (output 1), trade_entrepot.mountain_pass_trade (output 1); grounds: crossroads_position, defended_pass; companions: 7)"
+  },
+  {
+   "entry": "Waterborne freight services (cargo, pilotage)",
+   "id": "barge_and_river_transport_company",
+   "want": "every roster that writes it with this house writes it without the house too: the house opens no gate of the entry the others leave shut"
+  },
+  {
+   "entry": "Waterborne freight services (cargo, pilotage)",
+   "id": "river_ferry",
+   "want": "every roster that writes it with this house writes it without the house too: the house opens no gate of the entry the others leave shut"
+  },
+  {
+   "entry": "Weapons and armour",
+   "id": "resident_smith_part_time",
+   "want": "every roster that writes it with this house writes it without the house too: the house opens no gate of the entry the others leave shut"
+  },
+  {
+   "entry": "Weapons and armour",
+   "id": "specialized_metalworkers",
+   "want": "every roster that writes it with this house writes it without the house too: the house opens no gate of the entry the others leave shut"
+  }
+ ]
+}

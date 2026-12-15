@@ -39,7 +39,7 @@ import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { ResourcesProduction } from '../../src/pdf/sections/ResourcesProduction.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
-import { CHAIN_STATE_WORDS } from '../../src/pdf/lib/chainStateOnPage.js';
+import { CHAIN_STATE_WORDS } from '../../src/pdf/lib/chainStateOnPage.js'; import { supplyLineWord } from '../../src/domain/display/supplyLineWord.js';
 import { humanize, label } from '../../src/pdf/lib/format.js';
 import { buildJournalPages, esc } from '../../src/foundry/journalPages.js';
 import { chainCardUnderSiege, chainOutputsOnCard, econOrdinaryTimesLine, incomeDescShown } from '../../src/domain/display/economicsCrisisMarks.js';
@@ -113,8 +113,8 @@ const tokens = (lines) => {
 };
 /** The tab's card (EconomicsTab.jsx:119): the state a crisis left, then the card's word. @param {any} t @param {any} c */
 const tabCard = (t, c) => chainCardUnderSiege(t, c, chainAsShown(c, t));
-/** The tab's chip word for a card (EconomicsTab.jsx :: FLOW_STATUS, its glyph struck). @param {any} shown */
-const tabWord = (shown) => { const k = String(shown?.status ?? ''); return k === '' ? '' : (/** @type {Record<string, string>} */ (CHAIN_STATE_WORDS)[k] ?? CHAIN_STATE_WORDS.operational); };
+/** The tab's chip word for a card (EconomicsTab.jsx :: FLOW_STATUS, its glyph struck; a line's state by cause, the one function's word: W2). @param {any} shown @param {any} town */
+const tabWord = (shown, town) => { const k = String(shown?.status ?? ''); return k === '' ? '' : k === 'vulnerable' ? String(supplyLineWord(shown, town).word) : (/** @type {Record<string, string>} */ (CHAIN_STATE_WORDS)[k] ?? CHAIN_STATE_WORDS.operational); };
 
 /** The census's 720: a siege's cards, words and a proven ground (r2s-under_siege-village-0), an outbreak's
  *  (r2s-plague_onset-city-0), a famine's (r2s-famine-town-0), the mines a spent iron card listed (r2r-town-45,
@@ -235,7 +235,7 @@ describe('PDF-2 item 6: the chain\'s state word is the tab card\'s on the PDF\'s
         const T = tabCard(x.t, rec);
         if (card.kind === 'ChainCard') {
           if (String(T?.status) === 'impaired') impaired++;
-          if (String(card.statusLabel ?? '') !== tabWord(T)) bad.push(`card ${rec.chainId}: "${card.statusLabel}" / the tab's "${tabWord(T)}"`);
+          if (String(card.statusLabel ?? '') !== tabWord(T, x.t)) bad.push(`card ${rec.chainId}: "${card.statusLabel}" / the tab's "${tabWord(T, x.t)}"`);
         } else if (String(card.chain?.status ?? '') !== String(T?.status ?? '')) bad.push(`flow ${rec.chainId}: ${card.chain?.status} / the tab's ${T?.status}`);
       }
       const recs = x.t?.economicState?.activeChains || [];
@@ -244,7 +244,7 @@ describe('PDF-2 item 6: the chain\'s state word is the tab card\'s on the PDF\'s
         const rec = recs.find((/** @type {any} */ c) => esc(chainPrintName(c, x.t).label) === m[1]);
         if (!rec) { bad.push(`journal ${m[1]}: a chain row of no chain of the record`); continue; }
         rows++;
-        if ((m[2] || '') !== tabWord(tabCard(x.t, rec)).toLowerCase()) bad.push(`journal ${m[1]}: "${m[2] || ''}" / the tab's "${tabWord(tabCard(x.t, rec))}"`);
+        if ((m[2] || '') !== tabWord(tabCard(x.t, rec), x.t).toLowerCase()) bad.push(`journal ${m[1]}: "${m[2] || ''}" / the tab's "${tabWord(tabCard(x.t, rec), x.t)}"`);
       }
       expect(bad, seed).toEqual([]);
     }), 'every card and journal row of every town');
@@ -307,9 +307,9 @@ describe('PDF-2b item 4: the journal\'s chain row reads the record of its own ro
       const base = town(seed).t;
       const chains = base.economicState.activeChains;
       const first = chains.find((/** @type {any} */ c) => chainPrintName(c, base).label);
-      const want = tabWord(tabCard(base, first));
+      const want = tabWord(tabCard(base, first), base);
       const dropped = ['impaired', 'vulnerable', 'running', 'operational'].map((status) => ({ ...first, label: '', status }))
-        .find((c) => tabWord(tabCard(base, c)) !== want);
+        .find((c) => tabWord(tabCard(base, c), base) !== want);
       expect(dropped, `${seed}: anchored: a chain of no label whose word is not the first row's`).toBeTruthy();
       const t = { ...base, economicState: { ...base.economicState, activeChains: [dropped, ...chains] } };
       expect(String(chainPrintName(dropped, t).label ?? ''), `${seed}: anchored: the chain prints no name`).toBe('');
@@ -322,7 +322,7 @@ describe('PDF-2b item 4: the journal\'s chain row reads the record of its own ro
         const m = /^- \*\*(.+?)\*\*(?: \*\(([^)]*)\)\*)?/.exec(l); if (!m) continue;
         const rec = chains.find((/** @type {any} */ c) => esc(chainPrintName(c, t).label) === m[1]);
         if (!rec) { bad.push(`${m[1]}: a row of no chain`); continue; }
-        if ((m[2] || '') !== tabWord(tabCard(t, rec)).toLowerCase()) bad.push(`${m[1]}: "${m[2] || ''}" / its own chain's "${tabWord(tabCard(t, rec))}"`);
+        if ((m[2] || '') !== tabWord(tabCard(t, rec), t).toLowerCase()) bad.push(`${m[1]}: "${m[2] || ''}" / its own chain's "${tabWord(tabCard(t, rec), t)}"`);
       }
       expect(bad, seed).toEqual([]);
     }), 'the constructed towns');

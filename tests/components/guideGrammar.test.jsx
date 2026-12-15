@@ -35,7 +35,7 @@ import HowToUse, * as GuideModule from '../../src/components/HowToUse.jsx';
 import AccountFAQ from '../../src/components/account/AccountFAQ.jsx';
 import { tx } from '../../src/copy/index.js';
 import { fireEvent } from '@testing-library/react';
-import { unitsForView, ABOUT_GUIDE_VIEW } from '../../src/lib/aboutMapping.js';
+import { unitsForView, publishedUnitsForView, ABOUT_GUIDE_VIEW } from '../../src/lib/aboutMapping.js';
 import { ANCHOR_OFFSET } from '../../src/components/theme.js';
 
 afterEach(cleanup);
@@ -75,7 +75,8 @@ describe('the Guide in the site grammar', () => {
     const { container } = render(<HowToUse />);
     const units = unitsForView(ABOUT_GUIDE_VIEW);
     expect(units.map((u) => u.anchor)).toEqual(['quick-start', 'power-user', 'the-living-world', 'reference', 'faq']);
-    for (const u of units) {
+    // PLAIN LAST 3 (the chair's ruling (iii)): the page draws the published anchors, read from the doors' record.
+    for (const u of publishedUnitsForView(ABOUT_GUIDE_VIEW)) {
       const s = container.querySelector(`#${u.anchor}`);
       expect(s?.tagName, `#${u.anchor}`).toBe('SECTION');
       expect(s.querySelector('h2')?.textContent, `#${u.anchor} heading`).toBe(u.heading);

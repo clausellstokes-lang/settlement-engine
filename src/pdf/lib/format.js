@@ -5,6 +5,7 @@
  */
 
 import { plotHookText } from '../../lib/proseSeams.js';
+import { formatCount } from '../../domain/formatNumber.js';
 
 export function cap(s) {
   if (!s || typeof s !== 'string') return s || '';
@@ -35,6 +36,16 @@ export function smart(n) {
   if (Math.abs(n) >= 100) return String(Math.round(n));
   if (Math.abs(n) >= 10) return Number(n.toFixed(1)).toString();
   return Number(n.toFixed(2)).toString();
+}
+
+/**
+ * A food figure (lb/day): `smart`'s figure, and from a thousand up grouped by the product's one formatter
+ * (`formatCount`, the Economics tab's row), so the printed dossier reads "15,128" where the tab does (PLAIN LAST 1,
+ * row E9). Below a thousand it is `smart` unchanged.
+ */
+export function foodFigure(n) {
+  if (typeof n === 'number' && Number.isFinite(n) && Math.abs(n) >= 1000) return formatCount(Math.round(n));
+  return smart(n);
 }
 
 export function plural(n, sing, plur) {

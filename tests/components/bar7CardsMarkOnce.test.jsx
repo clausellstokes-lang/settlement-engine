@@ -8,7 +8,7 @@
  *   2. THE PDF'S CARD: every person row of the view model carries the leaf's mark of its house; every full card of such
  *      a person (the PDF's only card with a house line and the person's sentences) prints it once, straight under its
  *      house line; no dealing line opens with a mark.
- *   3. THE PDF'S OUTLOOK LIST ("N institutions critically impaired by siege: …") names only the houses the leaf marks, with
+ *   3. THE PDF'S OUTLOOK LIST ("N institutions with supply disrupted by siege: …", W3b) names only the houses the leaf marks, with
  *      its count, as the Outlook tab prints it (BAR6-RECORD (d)'s reading).
  *
  * THE READING IS THE LEAF'S AND THE ROSTER'S, never the cure's own helpers (a helper gone wrong cannot certify itself): the
@@ -85,7 +85,7 @@ const leaves = (node, acc = []) => {
   return leaves(node.props?.children, acc);
 };
 
-const IMPAIRED = /^(\d+) institutions? critically impaired by siege: (.+)\.$/;
+const IMPAIRED = /^(\d+) institutions? with supply disrupted by siege: (.+)\.$/; // W3b (LOOK LEDGER 12): the printed line's words
 
 describe('BAR7-CARDS: a person\'s card says its house\'s state once; the PDF prints what the tabs print', () => {
   beforeAll(async () => {
@@ -173,6 +173,6 @@ describe('BAR7-CARDS: a person\'s card says its house\'s state once; the PDF pri
         }
       }
     }), 'the PDF\'s Outlook list is the tab\'s');
-    expect(lists, 'the sample prints an impaired list (the guard cannot go blind)').toBeGreaterThan(0);
+    expect(lists, 'the sample prints the siege\'s list (the guard cannot go blind)').toBeGreaterThan(0);
   }, 600000);
 });

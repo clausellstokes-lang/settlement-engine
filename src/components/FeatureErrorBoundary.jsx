@@ -101,7 +101,7 @@ export default class FeatureErrorBoundary extends Component {
       if (typeof fallback === 'function') return fallback(this.state.error, this.handleRetry);
       if (fallback !== undefined && fallback !== null) return fallback;
 
-      const title = this.props.fallbackTitle || 'This part of the page could not be shown.';
+      const title = this.props.fallbackTitle || 'This could not be shown.';
       return (
         <div
           role="alert"
@@ -119,10 +119,7 @@ export default class FeatureErrorBoundary extends Component {
               view fails (owner placement addendum #3). Decorative beside the title
               that follows it, so it takes alt=''. */}
           <HouseDevice size={22} alt="" style={{ display: 'block', marginBottom: SP.xs, opacity: 0.7 }} />
-          <div style={{ fontWeight: 700, marginBottom: SP.xs }}>{title}</div>
-          <div style={{ marginBottom: SP.sm, color: swatch.mutedBrown }}>
-            The rest of the page still works.
-          </div>
+          <div style={{ fontWeight: 700, marginBottom: SP.sm }}>{title}</div>
           <Button variant="danger" size="sm" onClick={this.handleRetry} style={{ minHeight: 44 }}>
             Try again
           </Button>

@@ -930,12 +930,6 @@
       "reason": "banked at the 2026-11-12 six-tier measure (POOL-GUARD): the instrument re-based by identity on the chair's ruling, not a tightening",
       "lines": 5
     },
-    "ledger:NPC_STRUCTURE.religious__economic_stress__subordinate": {
-      "top1": 1,
-      "top5": 1,
-      "reason": "banked at the 2026-11-12 six-tier measure (POOL-GUARD): the instrument re-based by identity on the chair's ruling, not a tightening",
-      "lines": 1
-    },
     "ledger:NPC_STRUCTURE.religious__governance_fractured__dominant": {
       "top1": 0.4461,
       "top5": 1,

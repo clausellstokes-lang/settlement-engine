@@ -28,7 +28,10 @@ const PAGES = [
   ['Terms', TermsPage, '18e0c1b46f904e5c47798b60c825a04ddcee18ebaac230385ed91192ccf9ba00'],
   // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
   // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
-  ['Privacy', PrivacyPage, 'bafdeb5d014eb455972a79cc970bf8ddd33852d25f8d04e1cfbeced1f250cc45'],
+  // Re-pinned (2026-12-14) for the two sentences the nineteenth chair ruled on a plan that lapses: PLAIN REST 1's
+  // (the chair's message of 04:05 UTC) and PLAIN REST 3's ("Export them during that window", N-119 point 4 (c)).
+  // Before: bafdeb5d…cc45.
+  ['Privacy', PrivacyPage, 'e341d1c25cde11b8aa93af1447c698de98e940827bbfb66bb1683fdde9ebad69'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

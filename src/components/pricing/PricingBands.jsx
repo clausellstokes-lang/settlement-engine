@@ -21,7 +21,6 @@ import {
 import { ENTITLEMENT_LADDER, RETENTION_MONTHS } from '../../config/entitlementLadder.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { FOUNDER_SEAT_CAP } from '../../lib/founderSeats.js';
-import { isConfigured } from '../../lib/supabase.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { tp } from '../../copy/pricingPage.js';
 import { t, tierPriceSlot } from '../../copy/index.js';
@@ -72,9 +71,10 @@ function Tick() {
  * One plan's button in the action row (what TierCard drew, unchanged in what it does). `gold`: the one
  * gold action of the page (Subscribe while purchases are open; Start free while they are closed).
  * `ctaDisabled` (LD-6 item 2, the hydration gate) blocks the CHECKOUT under its own label.
+ * `notConfigured` (a paid plan while payments are not configured) is computed by PricingPage, which reads
+ * `isConfigured`: this file's import of it is retired (packet MB-4).
  */
-function PlanButton({ tier, cta, gold, loading, ctaDisabled }) {
-  const notConfigured = !isConfigured && tier.priceCents > 0;
+function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
   // THE LAUNCH GATE (lib/launchGate.js), narrowed to the CHECKOUT action: only a 'purchase' CTA
   // (Cartographer's Subscribe) is closed until launch; 'manage', 'current' and 'navigate' stay live.
   const launchLocked = !purchasesOpen() && cta.kind === 'purchase';

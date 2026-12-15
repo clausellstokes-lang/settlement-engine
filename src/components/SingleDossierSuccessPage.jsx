@@ -119,7 +119,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         if (!resolved) {
           setVerification({
             status: 'failed',
-            error: 'Your payment was confirmed, but this device no longer has the dossier and the server copy could not be found.',
+            error: 'Your payment was confirmed, but the dossier could not be found.',
           });
           return;
         }
@@ -215,7 +215,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
   // THE TAB SAYS WHAT THE PAGE SAYS (P6, 2026-12-06): it read "Purchase Complete"
   // over "We couldn’t verify this dossier". Each state's own heading is its title.
   const stateTitle = {
-    failed: 'We couldn’t verify this dossier',
+    failed: 'This dossier could not be verified',
     retryable: 'Still confirming your purchase',
     checking: 'Confirming your purchase',
     verified: 'Your dossier is ready',
@@ -251,15 +251,14 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         <h1 style={{
           margin: `${SP.md}px 0 0`, fontFamily: serif_, fontSize: FS.xxl, color: INK,
         }}>
-          We couldn’t verify this dossier
+          This dossier could not be verified
         </h1>
         <p style={{
           margin: `${SP.sm}px auto 0`, maxWidth: 420,
           fontSize: FS.md, color: BODY, lineHeight: 1.55,
         }}>
           {verification.error || 'This device no longer has the original settlement checkout details.'}
-          {' '}Check your Stripe receipt for the session ID and send it to support
-          so the purchase can be recovered safely.
+          {' '}Check your payment receipt for the session ID and send it to support.
         </p>
         <a
           href={supportMailto('Single dossier recovery')}
@@ -296,8 +295,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           margin: `${SP.sm}px auto ${SP.lg}px`, maxWidth: 420,
           fontSize: FS.md, color: BODY, lineHeight: 1.55,
         }}>
-          {verification.error || 'We hit a temporary snag confirming the payment.'}
-          {' '}Your dossier is safe. This usually clears in a few seconds.
+          {verification.error || 'The payment could not be confirmed yet.'}
         </p>
         <Button variant="primary" size="lg" icon={<RefreshCw size={16} />} onClick={retryVerify}>
           Try again
@@ -319,7 +317,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         fontFamily: sans, color: INK, textAlign: 'center',
       }}>
         <h1 style={{ margin: 0, fontFamily: serif_, fontSize: FS.xxl }}>Confirming your purchase</h1>
-        <p style={{ margin: `${SP.sm}px 0 0`, color: BODY }}>Checking the paid Stripe session before preparing the PDF.</p>
+        <p style={{ margin: `${SP.sm}px 0 0`, color: BODY }}>Checking the payment.</p>
         {/* Wave-D human verification (INERT until activated). Managed/invisible;
             mints a best-effort token for the verify call and releases the M11
             initial-verify gate. This is post-payment, so the server never blocks
@@ -360,7 +358,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         fontFamily: serif_, fontStyle: 'italic',
         fontSize: FS.lg, color: BODY, lineHeight: 1.55,
       }}>
-        Thanks for backing the work. <strong style={{ fontStyle: 'normal' }}>{settlementName}</strong>{' '}
+        Thank you. <strong style={{ fontStyle: 'normal' }}>{settlementName}</strong>{' '}
         is yours. The download should begin automatically.
       </p>
 

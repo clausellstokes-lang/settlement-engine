@@ -43,6 +43,7 @@ import {
 import { PROSPERITY_LABELS } from '../../src/domain/prosperityRank.js';
 import { isMaterializedCustomContent } from '../../src/domain/content/customContentSemanticAuthority.js';
 import { createPRNG } from '../../src/kernel/prng.js';
+import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 import { setActiveRng, clearActiveRng } from '../../src/kernel/rngContext.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { legacyConfig } from '../helpers/fortuneLegacyConfig.js';
@@ -247,15 +248,35 @@ describe('(d) BORN, forced: twelve births under the law read what the functions 
     }
   }, 600000);
 
+  /**
+   * THE ROSTER AS DRAWN (2026-12-13, STAPLE BUILD 6, by the nineteenth chair's message of 09:23 UTC, N-25: the holder
+   * amended at its recompute alone). A row the staple withholds is withdrawn after every draw and the standing reads it as
+   * drawn (N-21 point 4); the town's own record holds it in its trace (`simulationTrace`, result `withheld`, a cause whose
+   * source is `staple.*`), so the recompute reads the stored roster with each such row, rebuilt from the catalogue's row
+   * for that id at the town's tier.
+   */
+  const instIdOf = (name) => `institution.${String(name).replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase()}`;
+  const drawnRoster = (town) => {
+    const ids = (town.simulationTrace || []).filter((t) => t.result === 'withheld' && (t.causes || []).some((c) => String(c.source).startsWith('staple.'))).map((t) => t.targetId);
+    const rows = [];
+    for (const id of ids) {
+      for (const [category, insts] of Object.entries(institutionalCatalog[town.tier] || {})) {
+        for (const [name, inst] of Object.entries(insts || {})) if (instIdOf(name) === id) rows.push({ category, name, ...inst, source: inst.required ? 'required' : 'generated' });
+      }
+    }
+    return rows.length ? [...town.institutions, ...rows] : town.institutions;
+  };
+
   /** What the functions compute from a town's own record, under the law its config carries. */
   const recomputed = (town) => {
     const config = town.config;
     const route = config.tradeRouteAccess;
     const income = town.economicState.incomeSources;
-    const base = computeBaseProsperity(town.tier, route, town.institutions, config, null, income, generateFoodSecurity(town.tier, town.institutions, { ...config, tradeRouteAccess: route })).label;
-    const standing = standingBaseProsperity(town.tier, route, town.institutions, config, null, income);
+    const roster = drawnRoster(town); // the roster as drawn (above)
+    const base = computeBaseProsperity(town.tier, route, roster, config, null, income, generateFoodSecurity(town.tier, roster, { ...config, tradeRouteAccess: route })).label;
+    const standing = standingBaseProsperity(town.tier, route, roster, config, null, income);
     const prev = setActiveRng(createPRNG('u2-fortune-born'));
-    try { return { base, labels: deriveProsperityLabels(base, standing, config, town.institutions) }; } finally { clearActiveRng(prev); }
+    try { return { base, labels: deriveProsperityLabels(base, standing, config, roster) }; } finally { clearActiveRng(prev); }
   };
 
   test('the forced arm carries the law into the record', () => {

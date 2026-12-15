@@ -1,0 +1,28 @@
+ERROR undefined a made settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Crisis" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Crisis" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Crisis" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Crisis" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+== 390x844: 70 page readings
+  FREE TOPS (box 116.5x44 at x 0, viewport height 844): NONE
+== 430x932: 70 page readings
+  FREE TOPS (box 116.5x44 at x 0, viewport height 932): 44 to 47
+== 360x640: 70 page readings
+  FREE TOPS (box 116.5x44 at x 0, viewport height 640): NONE

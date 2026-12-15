@@ -27,7 +27,7 @@ import { foodAmongMagicDependents, magicDependentChainsShown } from './magicProv
 import { chainPrintName } from './chainPrintName.js';
 import { magicFoodChannelWord } from './foodBalanceBar.js';
 import { foodRowShown } from './foodRowShown.js';
-import { magicOf } from '../facts/magic.js';
+import { magicOf } from '../facts/magic.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the druid's channel word by culture
 
 /** The readings that say something here depends on magic. */
 const RELIES = Object.freeze(['relied-upon', 'integral']);
@@ -60,7 +60,7 @@ export function magicRelyNames(settlement) {
     ...magicDependentChainsShown(settlement).map((c) => chainPrintName(/** @type {PrintedChain} */ (c), /** @type {PrintTown} */ (settlement)).label)
       .filter((l) => typeof l === 'string' && l !== ''),
     ...(foodAmongMagicDependents(settlement)
-      ? [`food (${magicFoodChannelWord(foodRowShown(/** @type {FoodTown} */ (settlement), false)?.fb.magicFoodNote)} provision)`]
+      ? [churchLineShown(`food (${magicFoodChannelWord(foodRowShown(/** @type {FoodTown} */ (settlement), false)?.fb.magicFoodNote)} provision)`, /** @type {never} */ (settlement))]
       : []),
   ])].map(String);
 }

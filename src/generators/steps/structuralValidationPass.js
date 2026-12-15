@@ -39,7 +39,7 @@ registerStep('structuralValidationPass', {
     priorityMagic: effectiveConfig.priorityMagic,
     _magicTradeOnly: effectiveConfig._magicTradeOnly === true,
     _isolationSupport: ctx.isolationSupport || effectiveConfig._isolationSupport,
-  });
+  }, ctx._stapleWithheld || []); // STAPLE BUILD 8, K2 (N-33 point 2 (c)): the rows the staple withheld, as the draw gave them, for the river's suggestion
 
   return { structural };
 });

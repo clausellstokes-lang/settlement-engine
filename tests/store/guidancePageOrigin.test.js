@@ -69,13 +69,18 @@ describe('a hint belongs to its page of origin (ODQ §934.29)', () => {
     expect(shownOn(HOME)).toBe(SUBJECT);
     const elsewhere = GUIDANCE_ORIGINS.filter((r) => r !== HOME);
     expect(elsewhere.length, 'the product has other pages to leave to').toBeGreaterThan(3);
+    // The Library carries no whisper at all since its note left it (the chair's N-136 point 2
+    // (f)): nothing there can anchor an absence, so it is held empty, which is stronger.
+    expect(whispersForRoute('settlements'), 'the Library carries no whisper').toEqual([]);
     for (const route of elsewhere) {
-      expectAbsentWithAnchor(
-        whispersForRoute(route).map((w) => w.id),
-        SUBJECT,
-        whispersForRoute(route)[0]?.id,
-        `the coach must not be on the ${route} page at all`,
-      );
+      if (route !== 'settlements') {
+        expectAbsentWithAnchor(
+          whispersForRoute(route).map((w) => w.id),
+          SUBJECT,
+          whispersForRoute(route)[0]?.id,
+          `the coach must not be on the ${route} page at all`,
+        );
+      }
       expect(shownOn(route), `the coach rendered on ${route}`).not.toBe(SUBJECT);
     }
   });
@@ -146,7 +151,7 @@ describe('the page budget across the lifecycle — one at a time, in order', () 
     try { localStorage.clear(); } catch { /* no-op */ }
   });
 
-  it('a signed-in newborn is shown the coach FIRST, then the preserved steps', () => {
+  it('a signed-in newborn is shown the coach FIRST, then nothing', () => {
     // The first-dossier teaching band that outranked the coach (60 to 50) is removed (site
     // defects T, 2026-12-06): a first dossier opens with no teaching card, so the coach is
     // the highest-priority unbidden whisper on /create for a signed-in newborn.
@@ -158,9 +163,8 @@ describe('the page budget across the lifecycle — one at a time, in order', () 
     };
     expect(selectPageWhisper(HOME, ctx)?.id).toBe(SUBJECT);
     markGuidanceDismissed(SUBJECT);
-    // The three preserved coach steps are next in priority — the page never goes quiet
-    // while teaching remains, and never shows two things at once.
-    const third = selectPageWhisper(HOME, ctx);
-    expect(third?.id).toBe('postgen_read_dossier');
+    // The three preserved coach steps that came next left as dead copy (the nineteenth chair's ruling (r)): once the
+    // coach is closed the page shows nothing, and it never showed two things at once.
+    expect(selectPageWhisper(HOME, ctx)).toBeNull();
   });
 });

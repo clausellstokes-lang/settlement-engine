@@ -7,16 +7,14 @@
  * store-resolution pattern) — satellite steadings are SUB-SETTLEMENT records,
  * never saves, so this is their one dossier surface. Renders NOTHING for a
  * world without lifecycle state (zero footprint for every existing dossier).
- * Display-lazy: mounted only from the lazy dossier tab chunk.
+ * Display-lazy: mounted only from the lazy dossier tab chunk (the Overview's, which imports the kit's sheets).
  */
 import { useMemo } from 'react';
 import { useStore } from '../../../store/index.js';
-import { FS, swatch, MUTED } from '../../theme.js';
+import { swatch } from '../../theme.js';
 import { formatCount } from '../../../domain/formatNumber.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
 import { generalDeskLines } from '../generalDeskRead.js'; // DS-GEN-8 · the general desk's ONE caller
-import { FLUSH } from '../../../design/flush.js';
+import { Entry, GroupLabel } from '../../organic/Devices.jsx';
 
 const GRADE_LABEL = {
   relic_ruin: 'Relic ruin',
@@ -24,9 +22,8 @@ const GRADE_LABEL = {
 };
 
 export default function SteadingsSection({ settlement, publicDossier = false, playerView = false }) {
-  const mobile = useIsMobile();
   const sid = settlement?.id != null ? String(settlement.id) : null;
-  const campaigns = useStore(s => s.campaigns);
+  const campaigns = useStore(s => (playerView || publicDossier ? null : s.campaigns)); // N-16: a reader's page reads no campaign of the store's
 
   const steadings = useMemo(() => {
     if (!sid || !Array.isArray(campaigns)) return [];
@@ -57,56 +54,43 @@ export default function SteadingsSection({ settlement, publicDossier = false, pl
   );
   if (!steadings.length && !grade && !ancient) return null;
 
+  // THE NEW LOOK (LOOK SUMMARY 1, 2026-12-14): drawn in the kit's devices on the Overview's page, every word as before.
+  // The remnant and the ruin are entries (the colour the old banner's edge drew goes as `todayStripe`, so the owner's accent
+  // decides it); the steadings a group label and an entry each, the tier the entry's kind.
   return (
-    <div style={{ ...FLUSH }}>
+    <section className="lk-block">
       {grade ? (
-        <div style={{ background: swatch['#FAF8F4'], border: `1px solid ${swatch['#E0D0B0']}`, borderLeft: `3px solid ${swatch.danger}`, padding: '8px 12px', marginBottom: 10 }}>
-          <div style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: swatch.danger }}>
-            {GRADE_LABEL[grade] || 'Remnant'}
-          </div>
+        <Entry name={GRADE_LABEL[grade] || 'Remnant'} todayStripe={swatch.danger}>
           {/* The grade label and ONE line, the desk's (chair ruling T1-11, R2/R1): the fixed
               "This settlement has died" sentence restated the label and closed by coaching. */}
-          {desk.remnantLine && <div style={{ fontSize: FS.sm, color: swatch.inkMag2, lineHeight: 1.45, fontStyle: 'italic' }}>{desk.remnantLine}</div>}
-        </div>
+          {desk.remnantLine ? <p className="lk-i">{desk.remnantLine}</p> : null}
+        </Entry>
       ) : null}
 
       {ancient ? (
-        <div style={{ background: swatch['#FAF8F4'], border: `1px solid ${swatch['#E0D0B0']}`, borderLeft: `3px solid ${swatch.inkMag3}`, padding: '8px 12px', marginBottom: 10 }}>
-          <div style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: swatch.inkMag3, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-            Ancient ruin nearby
-          </div>
-          <div style={{ fontSize: FS.sm, color: swatch.inkMag, lineHeight: 1.4 }}>
-            The ruin of {ancient.name} stands nearby, a city that fell {formatCount(ancient.yearsAgo)} years ago, and the locals have plenty of superstitions about it.
-          </div>
-          {desk.ruinLine && <div style={{ fontSize: FS.sm, color: swatch.inkMag2, lineHeight: 1.45, fontStyle: 'italic', marginTop: 4 }}>{desk.ruinLine}</div>}
-        </div>
+        <Entry name="Ancient ruin nearby" todayStripe={swatch.inkMag3}>
+          <p>The ruin of {ancient.name} stands nearby, a city that fell {formatCount(ancient.yearsAgo)} years ago, and the locals have plenty of superstitions about it.</p>
+          {desk.ruinLine ? <p className="lk-i">{desk.ruinLine}</p> : null}
+        </Entry>
       ) : null}
 
       {steadings.length ? (
-        <div>
-          <div style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: swatch.inkMag3, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>
-            Steadings ({steadings.length})
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {steadings.map((rec, i) => (
-              <div key={rec.id} style={{ flex: '1 1 180px', minWidth: 0, background: swatch['#FAF8F4'], border: `1px solid ${swatch['#E0D0B0']}`, padding: '7px 10px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 6 }}>
-                  <span style={{ fontSize: FS.sm, fontWeight: 700, color: swatch.inkMag }}>{rec.name}</span>
-                  <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{rec.tier}</span>
-                </div>
-                <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: MUTED, lineHeight: 1.5 }}>
-                  {formatCount(rec.population)} folk
-                  {rec.resourceKey ? ` · ${String(rec.resourceKey).replace(/_/g, ' ')}` : ''}
-                  {rec.provenance === 'forced' ? ' · founded by decree' : ''}
-                  {rec.charterPending ? ' · a charter awaits' : ''}
-                </div>
-                {/* INDEX-PAIRED with the desk's own list, which keeps a null in place. */}
-                {desk.steadingLines[i] && <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag2, lineHeight: 1.45, fontStyle: 'italic', marginTop: 4 }}>{desk.steadingLines[i]}</div>}
-              </div>
-            ))}
-          </div>
-        </div>
+        <>
+          <GroupLabel>Steadings ({steadings.length})</GroupLabel>
+          {steadings.map((rec, i) => (
+            <Entry key={rec.id} name={rec.name} kind={rec.tier}>
+              <p>
+                {formatCount(rec.population)} folk
+                {rec.resourceKey ? ` · ${String(rec.resourceKey).replace(/_/g, ' ')}` : ''}
+                {rec.provenance === 'forced' ? ' · founded by decree' : ''}
+                {rec.charterPending ? ' · a charter awaits' : ''}
+              </p>
+              {/* INDEX-PAIRED with the desk's own list, which keeps a null in place. */}
+              {desk.steadingLines[i] ? <p className="lk-i">{desk.steadingLines[i]}</p> : null}
+            </Entry>
+          ))}
+        </>
       ) : null}
-    </div>
+    </section>
   );
 }

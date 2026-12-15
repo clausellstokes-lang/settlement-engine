@@ -224,11 +224,12 @@ export function useGalleryPageState(routeSlug = null) {
       // to its read-only player face before declaring the slug unavailable.
       if (!next) {
         // THE DOORS (lib/underDevelopment.js): while BOTH share doors are closed the page asks the
-        // server for nothing of a share; it cannot tell a map's link from a campaign's, so it says
-        // both are under development. While either is open the share is asked for, as before.
+        // server for nothing of a share; it cannot tell a map's link from a campaign's, nor a
+        // share's link from a settlement's that is gone, so it says so conditionally (the chair's
+        // N-136 point 2 (d)). While either is open the share is asked for, as before.
         if (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN)) {
           setDossier(null);
-          setDossierError('This link is not available. Shared maps and campaigns are under development.');
+          setDossierError('This link is not available. If it led to a shared map or campaign, those are under development.');
           return;
         }
         const campaign = await fetchUnlistedCampaign(slug);
@@ -496,7 +497,7 @@ export function useGalleryPageState(routeSlug = null) {
     setActionNotice(null);
     try {
       await reportGalleryDossier(item.id, reason, body);
-      setActionNotice('Report sent to the moderation queue.');
+      setActionNotice('Report sent.');
       return true;
     } catch (err) {
       setActionError(err?.message || 'Report could not be sent.');

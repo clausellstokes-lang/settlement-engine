@@ -192,6 +192,39 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
       ).toBeNull();
     }
   });
+
+  /**
+   * THE TIER CARDS' LINES THAT QUOTE A PRICE WEAR THE MARK TOO (N-110 point 5 (c), the chair's ruling of
+   * 2026-12-14: "a price line without its launch mark takes the mark"). The free card's "$2.99" line was the
+   * one `$` in a card's list with no mark, while the ladder's same price wore it. Both directions, as above.
+   */
+  test("the tier cards' priced lines wear the mark and only their priced lines", () => {
+    const { container } = render(<PricingPage onNavigate={() => {}} />);
+    // RE-AIMED (SITE-PAGE PRICING 9, at the merge of the join, on T-25 point 2's four conditions): the lane's page
+    // has no tier cards; a card's lines stand in its plan's column of the plan table, either as a kept line
+    // (`.pr-also li`) or as the ladder row that now states it (the free card's "$2.99" line is the export row's
+    // cell). The scan reads both; every assertion below is the join's, unchanged.
+    const lines = [...container.querySelectorAll(
+      'table.pr-plans .pr-also li, table.pr-plans tr:not(.pr-price-row):not(.pr-act-row):not(.pr-lines):not(.pr-note) td',
+    )];
+    expect(lines.length, 'the tier cards rendered no lines: the scan broke').toBeGreaterThanOrEqual(8);
+    const priced = lines.filter((li) => /[$£€]/.test(li.textContent || ''));
+    expect(priced.length, 'no card line quotes a figure, so the arm below is vacuous').toBeGreaterThanOrEqual(1);
+    for (const li of priced) {
+      expect(
+        li.querySelector('[data-launch-pill]'),
+        `a tier card's line prints "${li.textContent}" with no lock mark while purchases are closed`,
+      ).toBeTruthy();
+    }
+    const unpriced = lines.filter((li) => !/[$£€]/.test(li.textContent || ''));
+    expect(unpriced.length, 'every card line quotes money: the control has no population').toBeGreaterThanOrEqual(6);
+    for (const li of unpriced) {
+      expect(
+        li.querySelector('[data-launch-pill]'),
+        `a tier card's line that quotes no figure ("${li.textContent}") wears the lock mark anyway`,
+      ).toBeNull();
+    }
+  });
 });
 
 describe('launch lock: PurchaseModal', () => {

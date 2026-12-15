@@ -52,16 +52,16 @@ afterEach(cleanup);
 describe('a chain card under a crisis in force prints the state the crisis left it in (item 4(c))', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('a famine that failed the grain: the grain card reads Impaired, not Running (rw3-thorp-famine-1, #165)', () => {
+  test('a famine that failed the grain: the grain card reads Supply disrupted, not Running (rw3-thorp-famine-1, #165)', () => {
     const town = birthApp('rw3-thorp-famine-1');
     expect(town.economicState.foodSecurity.foodRecord.failedSource, 'anchored: the famine failed the grain').toBe('grain');
     expect(chainOf(town, 'grain')?.status, 'anchored: the record keeps the calm state').toBe('running');
     const rows = cardHeaders(town, 'Grain & Bread');
     expect(rows.length).toBeGreaterThan(0);
-    expect(rows.map((r) => [r.includes('✓ Running'), r.includes('Impaired')])).toEqual(rows.map(() => [false, true]));
+    expect(rows.map((r) => [r.includes('✓ Running'), r.includes('Supply disrupted')])).toEqual(rows.map(() => [false, true]));
   }, 60000);
 
-  test('a siege: hunting on the ground outside and an entrepôt read Impaired; a house of worship keeps its state (rw3-metropolis-under_siege-1, #273 #276)', () => {
+  test('a siege: hunting on the ground outside and an entrepôt read Supply disrupted; a house of worship keeps its state (rw3-metropolis-under_siege-1, #273 #276)', () => {
     const town = birthApp('rw3-metropolis-under_siege-1');
     expect(chainOf(town, 'hunting')?.status, 'anchored: the hunt is recorded running').toBe('running');
     expect(chainOf(town, 'furs_north')?.status, 'anchored: the fur entrepôt is recorded running').toBe('running');
@@ -69,19 +69,19 @@ describe('a chain card under a crisis in force prints the state the crisis left 
       const rows = cardHeaders(town, label);
       expect(rows.length, label).toBeGreaterThan(0);
       expect(rows.some((r) => r.includes('✓ Running')), `${label} reads running under the siege`).toBe(false);
-      expect(rows.every((r) => r.includes('Impaired')), label).toBe(true);
+      expect(rows.every((r) => r.includes('Supply disrupted')), label).toBe(true);
     }
     const lawRows = cardHeaders(town, chainOf(town, 'law_governance').label);
     expect(lawRows.some((r) => r.includes('○ Operational')), 'a court keeps its state under a siege').toBe(true);
   }, 60000);
 
-  test('a service whose every house the Institutions tab marks impaired reads Impaired (rw3-town-under_siege+famine-1, #875)', () => {
+  test('a service whose every house the Institutions tab marks impaired reads Supply disrupted (rw3-town-under_siege+famine-1, #875)', () => {
     const town = birthApp('rw3-town-under_siege+famine-1');
     const port = town.economicState.institutionalServices.find((/** @type {any} */ s) => s.label === 'Port Revenue');
     expect(port?.institutions, 'anchored: the port revenue runs through the docks').toEqual(['docks/port facilities']);
     const rows = cardHeaders(town, 'Port Revenue');
     expect(rows.length).toBeGreaterThan(0);
-    expect(rows.map((r) => [r.includes('○ Operational'), r.includes('Impaired')])).toEqual(rows.map(() => [false, true]));
+    expect(rows.map((r) => [r.includes('○ Operational'), r.includes('Supply disrupted')])).toEqual(rows.map(() => [false, true]));
   }, 60000);
 
   test('a calm town keeps its running cards (rw3-hamlet-calm-1)', () => {

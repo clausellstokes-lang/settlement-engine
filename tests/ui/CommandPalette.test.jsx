@@ -79,10 +79,10 @@ describe('CommandPalette — the jump bar', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  it('shows the house-voice empty line when nothing matches', () => {
+  it('shows the empty line when nothing matches', () => {
     render(<CommandPalette onClose={() => {}} />);
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'zzzznowhere' } });
-    expect(screen.getByText(/Nothing by that name in this realm/)).toBeTruthy();
+    expect(screen.getByText(/No page, settlement or NPC by that name/)).toBeTruthy();
   });
 
   it('closes on Escape through the shared focus trap', () => {

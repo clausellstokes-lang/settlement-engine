@@ -51,7 +51,7 @@ describe('ServicesTab — the header strip', () => {
   it('carries the page\'s ? pill and no count line (X-38/X-42, the owner 2026-11-02), and the absence once', async () => {
     const { container } = await renderServices();
     // The strip's only furniture is the ? pill; the "N services across M categories" line is gone.
-    expect(container.querySelector('[data-testid="info-pill"]')).toBeTruthy();
+    expect(container.querySelector('.lk-pill')).toBeTruthy(); // the kit's pill (T-19: re-aimed at the switch from the old pill's test id)
     expect(container.textContent).not.toContain('services across'); // anchored: the pill is asserted present on this container one line above
 
     // RS-15..RS-17 (chair rulings 2026-10-30): the strip is ONE line and an absence is

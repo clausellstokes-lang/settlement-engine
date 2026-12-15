@@ -34,7 +34,7 @@ describe('the page after checkout titles itself by its state (P6)', () => {
     window.history.replaceState(null, '', '/checkout/success');
     render(<AsApp />);
     const heading = screen.getByRole('heading', { level: 1 }).textContent;
-    expect(heading).toBe('We couldn’t verify this dossier');
+    expect(heading).toBe('This dossier could not be verified');
     expect(document.title).toBe(`${heading} · SettlementForge`);
   });
 
