@@ -197,6 +197,42 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
 - STILL OWED, IN THIS ORDER, each pushed alone: 21:55 (B) the launch skin on every reachable route, with the parent
   opening the context where judged fragile; 21:40 (5) the neighbours' rule as two rules. Then stop. The branch is named
   to the copy's merger when (R3) and (B) are read.
+- THE CHAIR'S MESSAGE OF 22:38 UTC (the owner: "Speed it up ... Fast track it all and then we can fix it afterwards"):
+  the branch goes into the copy at its tip; THE FAST TRACK for look-only work (no red first, no plant, no walker per
+  unit; choices listed for striking; look reds not demanded by the hook listed, never deleted, skipped or weakened);
+  U7 GIVEN; the clock stop at 23:15 UTC.
+- 21:40 (5) DONE: the neighbours' rule in `blot.css` is two rules (`a + b`, then `a:has(+ b)`), so a browser without
+  :has() still tightens the second of two neighbours.
+- U7, THE HAND-WRITTEN BUTTONS, BEGUN (the fast way). THE MECHANISM for a raw `<button>`: the class `sf-blot`, its ink
+  in `--blot-ink`, its fill drawn through `var(--blot-fill, <ink>)` and its line through `var(--blot-line, <ink>)`; the
+  late sheet sets `--blot-fill` and `--blot-line` transparent (one line added to `blot.css`). Where the sheet never
+  arrives the button is today's box in its ink. COUNT BEFORE: 58 raw `<button>` in 43 files; 46 shared Buttons that
+  bring their own background or border (the census). Read one by one at U7: of the 58 raw, the clear square actions
+  were 3 (the rest are rows, cards and tiles pressable whole, tabs, text links, the pills, the primitives' own close
+  and fold marks, or forbidden files), DONE: `StaleNarrativeModal.jsx:118` (Regenerate, the gold),
+  `StaleNarrativeModal.jsx:141` (Continue, sepia, its words sepia's), `primitives/LockedDestination.jsx:170` (the AI
+  slate kept). COUNT AFTER: 55 raw buttons not drawn as blots, 3 drawn. LEFT, BY FOLDER (each to read and, where it is
+  a square action, to draw by the mechanism above):
+  - src/components (root): `ChroniclePanel.jsx:376`, `EntityPicker.jsx:247`, `PipelineRail.jsx:87` (rows, likely stay);
+    `PurchaseModal.jsx:230,328` (purchase: a pack tile and a text link); `PrivacySettings.jsx:46` (a switch, stays);
+    `HomeHero.jsx:83` (the gauge stations, own sheet); `TradeDynamicsPanel.jsx:69` (a head).
+  - account/: `AccountSubscriptionSection.jsx:252` (a plan tile wearing the launch ground: read with care).
+  - compendium/, gallery/, generate/, new/, settlement/, settlementDetail/: rows, cards and tabs in the census list;
+    `generate/ModeSelector.jsx:54` already wears `sg-btn sg-btn--plain` (drawn by U5) when plain.
+  - primitives/: `ActionRail.jsx:77,114`, `AiOverlayViolations.jsx:129` (a line-only small button),
+    `CategorySelect.jsx:62,63` (chips of a pick: B4 would draw the chosen black, the unchosen words),
+    `RegenerationDeltaCard.jsx:119,132` (verbs).
+  - THE 46 SHARED BUTTONS WITH A LOOK OF THEIR OWN (list in the scratch census, rebuilt by its tool): most are text-like
+    (background none, border none) and stay; the square ones to draw: `pricing/PricingMomentCard.jsx:193` (an accent
+    fill), `InstitutionalGrid.jsx:67`, `account/AccountTickets.jsx:236`, `account/AccountMessagesSection.jsx:100`, the
+    map's (`map/*`: the Realm's, left), `compendium/CustomContent.jsx:523`, `compendium/CustomContentEditor.jsx:112,176`.
+  - LEFT AS THEY STAND BY THE CHAIR'S WORD: the sign-in pop-up and its handler, the share panel and what it mounts, the
+    Realm map's boxed icon buttons.
+- CHOICES MADE, FOR STRIKING (the fast track): Continue in the stale narrative dialog takes the sepia's words (ink-900)
+  where it had SECOND (ink-800); its line was the hairline BORDER and is now the sepia. The locked destination's slate
+  keeps its white words (5.27:1 on slate-500) rather than the paper's.
+- TO FIX AFTERWARDS (look reds the hook does not demand): none new. The kill-list's three reds (boxShadow 53 > 49,
+  rgba 143 and tinted 142 under their ceilings of 148) stand identical at the cut (read at 8a78c5af).
 - THE UNITS THE SEATING MESSAGE ORDERS ARE BUILT (U1 to U6, U3b, U8). U7 (the hand-written buttons) WAITS FOR THE
   CHAIR'S WORD; nothing of it is touched. THE SEAT STOPS HERE.
 
@@ -234,7 +270,10 @@ See the census lists in `CENSUS.md` beside this file.
 1. Read the seating message (`seats/SEAT-LOOK-BUTTONS-1.txt` on the chair's record), both COMMON files, the chair's
    file from X-4, and this STATE. Fetch this branch; its tip must be the last sha this file's push line names.
 2. `npm ci`; the base figures above are yours (N-96 (d)); run only the files you touch.
-3. Every ordered unit is DONE; U7 waits for the chair's word (the hand-written buttons, `CENSUS.md`). The browser
+3. Every ordered unit is DONE but U7, which the chair GAVE at 22:38 UTC and which is BEGUN: continue it from the list
+   "U7 ... LEFT, BY FOLDER" above, by the mechanism written there, the fast way (no red first; one count before and
+   after; choices listed for striking). An AI control keeps its AI colour; no word moves; the launch skin's pixel case
+   (`e2e/look-buttons-guarantees.spec.js`) must stay green, or stop. The browser
    cases run through a scratch config pointing the runner at `/opt/pw-browsers/chromium` and a `vite preview` of a
    fresh build (port of your choosing); never commit that config. The old plan of U2 and U3 below is history.
    Next unit, when the chair orders one: the first not marked DONE above. U2: `scripts/generate-blot-outlines.mjs` (imports `svg`, `fnv`, `ease`
