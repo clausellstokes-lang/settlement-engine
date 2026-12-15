@@ -6,6 +6,12 @@ Grüngrund, which is not viable and has two critical issues). The pages are the 
 page, served by each tree's own build, at 1366 wide (scale 1) and 390 wide (scale 2). The picture shows the tab's own
 panel. This seat looked at every picture before it was pushed.
 
+RETAKEN BY LOOK SYSTEMS 2 (all eight, 2026-12-15, at this lane's tip with Magic's hairline cure): the first takes were
+drawn in the browser's fallback faces, because the picture harness served no font file (the chair's find). The
+harness now serves each tree's own fonts, and a shot is refused unless the site's serif (Lora) and sans (Nunito) are
+loaded on both sides; every one of the eight loaded both. The one console line the first takes showed on the maker's
+page at 1366 (a resource answered 404) was that missing font file; the retakes show none.
+
 ## The Outlook (the Systems group's verdict)
 
 | Picture | What it is |
@@ -38,7 +44,7 @@ WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT:
 ## Magic (pictures taken by LOOK SYSTEMS 2, 2026-12-14)
 
 The same town, the same pages and the same widths as the Outlook's pairs (the stored birth `soak1k-24`, Grüngrund, a
-thorp); OLD is the join's tip `374158f6fdf0`, NEW is this lane's tip `f1022e9b3113` (Magic rebuilt at `63a5b851216d`).
+thorp); OLD is the join's tip `374158f6fdf0`, NEW is this lane's tip (Magic rebuilt at `63a5b851216d`, its facets' hairline at `7c0c388ac`).
 
 | Picture | What it is |
 | --- | --- |
@@ -62,6 +68,6 @@ The page is longer: the heads are at the head size and the rows have more room. 
 WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT:
 - The boxes, the tinted header strips, the slate edge before the reliance paragraph and the slate colour of the facet
   words are gone: the kit has no colour of its own for them.
-- The hairline under each facet row is not drawn: the six rows stand on the paper without lines between them (the
-  predecessor's note said a hairline is drawn; the pictures show none). Named to the chair; no word or function is lost.
+- A hairline under every facet row: the new page draws the kit's hairline between rows and none above the first row of
+  a column (cured by LOOK SYSTEMS 2 on the chair's ruling; the first takes showed none).
 - "Availability Limited" reads "Availability: Limited" (the look's colon after each label).

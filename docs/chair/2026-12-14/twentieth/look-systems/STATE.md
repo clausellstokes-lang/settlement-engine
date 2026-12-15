@@ -21,7 +21,12 @@ its line); FOR THE OWNER's line on Magic below said a hairline is drawn, and the
 is lost. DEFENSE NOT BEGUN, BY LOOK-ALL-COMMON point I.2 ("a surface you cannot close whole inside your line is
 not begun"): measured at 23:55 to 00:02 UTC (section THE MEASURE OF DEFENSE below), it touches 57 test files by path, 3
 security files by source and 4 more by render, and could not close whole, with its pictures, inside this seat's line
-from where the pictures left it. CLOSED by LOOK SYSTEMS 2 at 00:05 UTC on 2026-12-15. Close line: `LOOK SYSTEMS 2 BUILT
+from where the pictures left it. CLOSED by LOOK SYSTEMS 2 at 00:05 UTC on 2026-12-15; TAKEN UP AGAIN at once on the chair's
+message of 23:58 UTC (read after that close): (1) THE PICTURES' FACES: the harness served no font file, so all eight
+pairs were set in the browser's fallback faces; the harness is cured (RESUME PLAN point 4) and ALL EIGHT ARE RETAKEN,
+each in Lora and Nunito on both sides, each looked at; the one 404 was that font file. (2) MAGIC'S HAIRLINE, RULED AND
+CURED (`7c0c388ac`): red first in `tests/ui/lookSystemsMount.test.jsx`, the plant, the sheet's sha256 equal. CLOSED
+AGAIN by the push that carries this line. Close line: `LOOK SYSTEMS 2 BUILT
 <this push's sha>` (Magic's pictures pushed; Defense measured, not begun).
 
 CLOSED at the chair's word of 23:26 UTC ("CLOSE NOW, AT YOUR LINE"), by this docs-only push. Close line: `LOOK SYSTEMS 1
@@ -164,7 +169,7 @@ line can close it; this seat, past half of its line at the pictures' push, could
 | The Outlook, the critical count | "2 critical" in a box at the verdict's right, read after the desk paragraph | "2 critical" beside the verdict word, as its clerk's word |
 | The Outlook, colour | the verdict's box green, amber or red by the verdict; each issue tinted by severity | the paper's inks alone |
 | Magic, the six facets | "Availability Limited" (label and word) | "Availability: Limited" (the look's colon after each label) |
-| Magic, its boxes | Standing, Roles, the dependence and the deity each in a box with a tinted header or a slate edge | section heads on the paper; THE PICTURES SHOW NO HAIRLINE between the facet rows (LOOK SYSTEMS 2's correction: each row is the first child of the column primitive's wrapper), named to the chair |
+| Magic, its boxes | Standing, Roles, the dependence and the deity each in a box with a tinted header or a slate edge | section heads on the paper, the kit's hairline between the facet rows and none above the first of a column (cured by LOOK SYSTEMS 2 on the chair's ruling; the first takes showed none) |
 
 No other visible line is changed, added or cut. Pictures: `pictures/`, read with `pictures/OLD-NEW.md`.
 
@@ -188,6 +193,7 @@ No other visible line is changed, added or cut. Pictures: `pictures/`, read with
 | `tests/lint/chainPrintSites.walker.test.js` | one PRINT_SITES row moved, `MagicTab.jsx` to `magicView.js` |
 | `tests/lint/economyReadModelCoverage.walker.test.js` | one row moved, `MagicTab.jsx` to `magicView.js` |
 | `tests/domain/deityTemperConsumerCensus.walker.test.js` | one caller row moved, `MagicTab.jsx` to `magicView.js` |
+| `src/components/new/tabs/MagicTab.jsx`, `src/styles/organicSystems.css`, `tests/ui/lookSystemsMount.test.jsx` | LOOK SYSTEMS 2, `7c0c388ac`: the facets wrapped in `.lk-magic-facets`; two rules drawing the kit's hairline token between the facet rows; one case of the guard |
 
 SHARED PARTS LEFT AS THEY ARE: `NarrativeNote.jsx` (mounted as before; the host hands the Outlook none),
 `ProseBlock.jsx` and `ProseParagraph.jsx :: MentionText` (drawn in the kit's type in `systemsLook.jsx` instead).
@@ -222,6 +228,7 @@ field is read. No raw id is printed (for either tab). The security case that mou
 | `tests/lint/chainPrintSites.walker.test.js`, `economyReadModelCoverage.walker.test.js`, `deityTemperConsumerCensus.walker.test.js` | a row on `MagicTab.jsx` | the same row on `magicView.js` | the read moved unchanged into the view file this unit adds |
 | THE ORDER (16 (b)) | Defense, then Magic | Magic, then Defense | Magic closes whole inside the line; Defense is named in the RESUME PLAN |
 | THE CHOICE (16 (b)) | | the heads in the kit's sentence case, not the old capitals | the cheaper and the rebuilt tabs' own form |
+| THE HAIRLINE'S FORM (LOOK SYSTEMS 2, 16 (b)) | the kit's own rule (`.lk-fields__row`, none above a first child) | two rules of the lane's own sheet, by the kit's hairline token | the kit's rule cannot reach rows the column primitive wraps one by one, and that primitive and the kit's sheet are not this lane's; no new colour |
 
 ## FOR THE ONE SIGNING
 
@@ -259,8 +266,8 @@ field is read. No raw id is printed (for either tab). The security case that mou
    (`lane/chair-2026-11-08`), the chair's entries after T-29 that name this seat, then this file. The base figures are
    yours (COMMON point 16 (d)): for the Outlook and Magic in THE BASE above and in LOOK SYSTEMS 2's paragraph at the top;
    for Defense in THE MEASURE OF DEFENSE. The Outlook is named to the joiner at `43093632dc16`, Magic at `63a5b851216d`.
-2. DONE: Magic's pictures (`pictures/05` to `08`, pushed at `e3c8af6df0b4`). One thing seen, the facet rows' missing
-   hairline, is the chair's to rule: build a cure only on its word (red first, in a commit of its own).
+2. DONE: Magic's pictures, and all eight pairs retaken in the site's own faces by the cured harness; Magic's facet
+   hairline cured on the chair's ruling (`7c0c388ac`).
 3. DEFENSE, THE NEXT SEAT'S FIRST UNIT. READ THE MEASURE OF DEFENSE ABOVE FIRST: the two security keys that must not move, the chart census's form and the tests that pin the old form. (`src/components/new/tabs/DefenseTab.jsx`, 743 lines, read whole by both seats), in the Outlook's and
    Magic's pattern: derivations moved unchanged into `defenseView.js` beside the tab (the exports `THREAT_ROW_KEY`,
    `STATUS_IS_THE_GRADE`, `sentencesNotIn`, `wholeSentencesWithin` stay in `DefenseTab.jsx`: tests import them; a
@@ -319,7 +326,7 @@ export function setSessionPersistence() {}
 export function hasActiveRecoveryFlow() { return false; }
 export function consumeRecoveryFlow() { return false; }
 ```
-   `vite.harness.mjs` (the tree's own config, merged):
+   `vite.harness.mjs` (the tree's own config, merged; `publicDir` is the TREE's `public/`, so the site's font files are served: LOOK SYSTEMS 2's cure of the chair's find that the first takes were set in fallback faces):
 ```
 import { mergeConfig } from 'vite';
 const TREE = process.env.TREE;
@@ -330,7 +337,7 @@ const stubPlugin = { name: 'harness-supabase-stub', enforce: 'pre', async resolv
   const r = await this.resolve(src, importer, { skipSelf: true });
   if (r && r.id.endsWith('/src/lib/supabase.js')) return `${HERE}supabaseStub.js`;
   return null; } };
-export default mergeConfig(base, { root: HERE, plugins: [stubPlugin], resolve: { alias: { '@tree': TREE } },
+export default mergeConfig(base, { root: HERE, publicDir: `${TREE}/public`, plugins: [stubPlugin], resolve: { alias: { '@tree': TREE } },
   server: { port: Number(process.env.PORT), strictPort: true, fs: { allow: [TREE, HERE, '/home/user/settlement-engine/node_modules'] } },
   optimizeDeps: { entries: [`${HERE}main.jsx`] } });
 ```
@@ -374,7 +381,7 @@ const noop = () => {};
   window.__ready = true;
 })().catch((e) => { document.body.textContent = 'HARNESS ERROR ' + (e?.stack || e); window.__ready = 'error'; });
 ```
-   `shoot.mjs`:
+   `shoot.mjs` (a shot is REFUSED unless `document.fonts` has Lora and Nunito loaded; every response of 400 or more is logged; `START=4` numbers a second tab's pairs from 05):
 ```
 // SCRATCH: pictures of one tab, old beside new. node shoot.mjs <tabLabel> <outDir> <oldPort> <newPort> [seed] [type]
 import { chromium } from 'playwright';
@@ -391,6 +398,7 @@ async function shot(port, face, width, scale) {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()} ${r.url()}`); });
   await page.goto(`http://localhost:${port}/?face=${face}&rec=${rec}`, { waitUntil: 'load', timeout: 180000 });
   await page.waitForFunction(() => window.__ready, null, { timeout: 180000 });
   await page.waitForSelector('[role="tabpanel"]', { timeout: 120000 });
@@ -399,13 +407,21 @@ async function shot(port, face, width, scale) {
   if (!(await tab.count())) await page.getByRole('tab', { name: 'Systems', exact: true }).first().click();
   await page.getByRole('tab', { name: tabLabel, exact: true }).first().click();
   await page.waitForTimeout(2500);
+  // THE SITE'S OWN FACES (the chair's find of 2026-12-14): wait for the fonts, load the serif and the sans by the names
+  // src/index.css gives them, and refuse the shot unless both are loaded.
+  await page.evaluate(() => document.fonts.ready);
+  const faces = await page.evaluate(async () => {
+    await Promise.allSettled(['16px Lora', 'italic 16px Lora', 'bold 16px Lora', '16px Nunito', 'bold 16px Nunito'].map((f) => document.fonts.load(f)));
+    return { lora: document.fonts.check('16px Lora'), nunito: document.fonts.check('16px Nunito') };
+  });
+  if (!faces.lora || !faces.nunito) throw new Error(`FACES NOT LOADED on ${port} ${face} ${width}: ${JSON.stringify(faces)}`);
   const panel = page.locator('[role="tabpanel"]').first();
   const shown = await panel.textContent();
   const buf = await panel.screenshot({ animations: 'disabled' });
   await ctx.close();
-  return { buf, errors, shown: (shown || '').slice(0, 160) };
+  return { buf, errors, faces, shown: (shown || '').slice(0, 160) };
 }
-let n = Number(process.env.START || 0); // LOOK SYSTEMS 2: START=4 numbers a second tab's pairs from 05
+let n = Number(process.env.START || 0);
 for (const [face, faceName] of FACES) for (const [width, scale] of WIDTHS) {
   n += 1;
   const o = await shot(oldPort, face, width, scale);
@@ -420,7 +436,7 @@ for (const [face, faceName] of FACES) for (const [width, scale] of WIDTHS) {
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${outDir}/${name}`, fullPage: true });
   await ctx.close();
-  log.push({ name, face: faceName, width, oldErrors: o.errors, newErrors: w.errors, oldShown: o.shown, newShown: w.shown });
+  log.push({ name, face: faceName, width, oldFaces: o.faces, newFaces: w.faces, oldErrors: o.errors, newErrors: w.errors, oldShown: o.shown, newShown: w.shown });
   console.log(name, 'errors old/new', o.errors.length, w.errors.length);
 }
 writeFileSync(`${outDir}/shoot-log.json`, JSON.stringify(log, null, 1));
