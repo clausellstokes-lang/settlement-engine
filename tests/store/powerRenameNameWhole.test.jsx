@@ -75,8 +75,9 @@ const notTyped = (before, after, from, to) => {
 };
 
 describe('(a) the narrated page prints the typed name', () => {
-  // each with the label line the reader rendered: dp-hamlet-66's contender line, dp-city-39's roster row (name, then category)
-  for (const [seed, from, to, line] of [['dp-hamlet-66', 'The Independent Bloc', 'Ashen Hand', 'ContenderAshen HandOther'], ['dp-city-39', "The Mages' Compact", 'Q', 'QArcane7▼']]) {
+  // each with the label line the reader rendered: dp-hamlet-66's contender line, dp-city-39's roster row (name, then category);
+  // in the rebuilt tab's form (TABS SWITCH F 1): a card reads its name then its word, and a row draws no fold marker
+  for (const [seed, from, to, line] of [['dp-hamlet-66', 'The Independent Bloc', 'Ashen Hand', 'Ashen Hand ContenderOther'], ['dp-city-39', "The Mages' Compact", 'Q', 'QArcane7']]) {
     it(`C ${seed}: "${from}" renamed "${to}"`, async () => {
       const rec = born[seed];
       const { copy, record } = await renameNarrated(rec, from, to);

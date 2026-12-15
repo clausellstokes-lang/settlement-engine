@@ -184,7 +184,7 @@
     }
    ]
   },
-  "src/components/organic/proving/PowerRegister.jsx": {
+  "src/components/new/tabs/PowerTab.jsx": {
    "crime": [
     {
      "line": "drawnAtMount('power.criminalUnderside', deskProse.operationReading), drawnAtMount('power.criminalUnderside', deskProse.gmAdvisory)].map((d) => d?.sentence).filter(Boolean);",

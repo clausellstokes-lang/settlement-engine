@@ -206,13 +206,8 @@ const CHART_CENSUS = Object.freeze([
   // collapsible) left with that block (owner addendum T1-15, 2026-10-30); the Institutions
   // tab that replaced it draws no proportion.
   // ── POWER
-  {
-    id: 'power-standing-rung',
-    path: 'src/components/new/tabs/PowerTab.jsx', dim: 'width',
-    drawn: '`${Math.round(rung.standing*100)}%`',
-    figure: 'Math.round(rung.standing*100)',
-    verdict: 'one-source', sharedOn: ['standing'],
-  },
+  // `power-standing-rung` (the ladder's rung bar and its figure) left with the old Power tab's code at its switch (TABS
+  // SWITCH F 1): the rebuilt tab draws a rung as the kit's Rating, its measure alone and no figure (E-66 point 4).
   {
     id: 'power-strata-distribution',
     path: 'src/components/new/tabs/power/PowerStrata.jsx', dim: 'flex',

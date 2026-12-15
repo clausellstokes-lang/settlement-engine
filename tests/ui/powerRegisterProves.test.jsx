@@ -62,8 +62,8 @@ import { highQuarrelPairsOf } from '../../src/components/new/tabs/power/PowerStr
 import { dmPowerViewOf } from '../../src/domain/people/patronage.js';
 import { orderByName } from '../../src/design/organic/lookOrder.js';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
-import PowerRegister from '../../src/components/organic/proving/PowerRegister.jsx';
-import { rosterShownOf, ladderShownOf, panelShownOf } from '../../src/components/organic/proving/powerView.js';
+import PowerRegister from '../../src/components/new/tabs/PowerTab.jsx'; // the register is the Power tab since TABS SWITCH F 1
+import { rosterShownOf, ladderShownOf, panelShownOf } from '../../src/components/new/tabs/powerView.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
 import {

@@ -1,6 +1,6 @@
 /**
- * proving/powerView.js: THE PROVING POWER TAB'S VIEW (LOOK HOUSES 6, 2026-12-12). What the live Power tab prints, read
- * through the same exported helpers the live tab calls, for the register beside it (PowerRegister.jsx). It computes
+ * new/tabs/powerView.js: THE POWER TAB'S VIEW (LOOK HOUSES 6, 2026-12-12; beside its tab since TABS SWITCH F 1). What the
+ * old Power tab printed, read through the same exported helpers it called, for the register (PowerTab.jsx). It computes
  * nothing new: every value is a record field, an exported helper's answer, or one of the live tab's own inline
  * derivations mirrored here UNCHANGED, less what the chair's ruling of Power's measure leaves undrawn (E-66 point 4: no
  * colour, no glyph, no bar).
@@ -8,7 +8,7 @@
  * THE DOUBLING EXISTS UNTIL THE SWITCH (the fifteenth chair's ruling on F2, 2026-12-05, item 4, with Power in Economics'
  * place). The live tab keeps its own copy of each mirrored derivation; the guard (tests/ui/powerRegisterProves.test.jsx)
  * holds the printed result equal over the module's table. The mirrored derivations, each named by the live symbol it
- * mirrors in src/components/new/tabs/PowerTab.jsx, power/PowerStrata.jsx or WhoRunsThisTownPanel.jsx:
+ * mirrors in the old PowerTab.jsx (until its switch), power/PowerStrata.jsx or WhoRunsThisTownPanel.jsx:
  *   1. PowerTab's CAPTURE table (its five labels only): CAPTURE_LABEL;
  *   2. PowerStrata's ARCHETYPE_LABEL, RELATIONSHIP_META's labels (metaFor's fallback), `seatListTitle`, `shareKnown`,
  *      `chipDirection`: ARCHETYPE_LABEL, kindLabelOf, seatListTitle, shareKnown, chipDirection;
@@ -19,9 +19,6 @@
  */
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
-
-/** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
-export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/PowerTab.jsx']);
 
 // ── 1 · PowerTab :: CAPTURE, its labels ──
 export const CAPTURE_LABEL = Object.freeze({

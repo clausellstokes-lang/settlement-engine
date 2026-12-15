@@ -65,10 +65,14 @@ const TABS = [
 
 const INLINE = new Set(['SPAN', 'STRONG', 'EM', 'B', 'I', 'A', 'SMALL', 'CODE', 'MARK', 'SUP', 'SUB', 'ABBR', 'BUTTON', 'BR']);
 
-/** Open every closed disclosure, so a sentence inside a fold is read too. */
+/**
+ * Open every closed disclosure, so a sentence inside a fold is read too. THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2
+ * (c)): a rebuilt tab's fold is a <details>, pressed open by its summary as a reader presses it, each in turn as a button
+ * is; a closed fold's body is not shown, so it is not read (textBlocks).
+ */
 function expandAll(container) {
   for (let pass = 0; pass < 4; pass += 1) {
-    const shut = [...container.querySelectorAll('[aria-expanded="false"]')];
+    const shut = [...container.querySelectorAll('[aria-expanded="false"], details:not([open]) > summary')];
     if (shut.length === 0) return;
     for (const b of shut) fireEvent.click(b);
   }
@@ -78,6 +82,7 @@ function expandAll(container) {
 function textBlocks(root) {
   const out = [];
   const walk = (el) => {
+    if (el.tagName === 'DETAILS' && !el.open) { const head = el.querySelector(':scope > summary'); if (head) walk(head); return; }
     const kids = [...el.children];
     const inlineOnly = kids.every((k) => INLINE.has(k.tagName)
       && [...k.querySelectorAll('*')].every((d) => INLINE.has(d.tagName)));

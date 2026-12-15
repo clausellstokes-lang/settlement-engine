@@ -101,6 +101,15 @@ const RULED = Object.freeze({
   'src/components/new/tabs/power/PowerStrata.jsx :: group.edges':
     'columns — THE ORDER\'S OWN LIST: the institutions behind a power, one name per row, '
     + 'under a basis caption said once for the whole group. Twenty-five of them on a real town.',
+  'src/components/new/tabs/PowerTab.jsx :: g.edges':
+    'card — the web\'s ties of one kind, each an entry; the same expression hands the institutions behind a power to the '
+    + 'kit\'s Roll, which lays its own three, two or one columns by width under a basis caption said once (the switch, T-19).',
+  'src/components/new/tabs/PowerTab.jsx :: ranked':
+    'prose — a power\'s first three members, each a link inside its members line (the switch, T-19).',
+  'src/components/new/tabs/PowerTab.jsx :: rungs':
+    'card — the ladder\'s rungs of one power, the kit\'s Schedule of rank, name and measure (the switch, T-19).',
+  'src/components/new/tabs/PowerTab.jsx :: segments':
+    'prose — the words of one desk paragraph, each mention a link inside the sentence (RegisterMentions; the switch, T-19).',
   'src/components/new/tabs/SubstrateTab.jsx :: rows':
     'columns — the sixteen settlement foundations, each a label and one band word. A glance '
     + 'table, not a passage; the band still sits at the right edge of its own column.',
