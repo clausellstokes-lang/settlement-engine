@@ -202,6 +202,43 @@ first); then the two reds.
        `a57c8eb1` at 16:12 UTC), then cured here, re-aimed by form, or a STOP naming the file; `e2e/draft-bar-pin.spec.js`: a case of
        the bar's parts re-aimed to find the bar wherever it stands, a case of the pin alone retired, each old beside new; green here
        and on the scratch merge; no case depending on where the bar stands; the ground's lane not merged.
+   THE CHAIR'S FIVE MESSAGES OF 16:44 TO 17:43 UTC, read by this seat after its close (each binding as sent; the chair's file holds
+   them as it writes them; where it does not yet, these lines are their substance):
+   (e) 16:44: the frame's joiner takes this lane's tip only after S2 stands, then S3. IN S3 a line that waits for launch carries "At
+       launch" and NO help mark (its hint stays in data). YOU CHANGE NO WORD: FRAME WORDS 1 (`lane/frame-words-2026-12-15`) owns the
+       box's actions' strings and hints; S3 draws each from where it lives; a hover title moved into the hint's place moves whole,
+       said in the push line. NEXT STEPS owns the corner card and `nextSteps.js`. The edit mode ~930 px note: the chair rules it later.
+   (f) 16:57 and 17:09, the owner's words: S3 (ii) REPLACED: the save is a LINE like every other, first, no gold button, signed in
+       or not; signed out it reads "Save to Library" (`save.signupButton` no longer printed in the box) and its press does exactly what
+       the button's press does today (pending save, the sign-in pop-up, the save on success), not one line of that handler changed;
+       its hint "Saves once you sign in." (that alone). An action needing an account keeps its words for a signed-out reader and its
+       press opens the sign-in pop-up. NEW UNIT S4 AFTER S3 (`WizardOutputToolbar.jsx`): "Back" not drawn; the name first on the dark
+       at the content's left edge; the way back becomes the box's line "Change settings" after "Forge again", before the start-over
+       line, calling what "Back" calls (same confirm and gate), hint "Back to the form, your settings kept. The current draft is
+       discarded." PROVE FIRST from the code that this is what that handler does, else STOP. Also in S4: ONE line "Share" after the
+       save's line on a just-saved draft (condition, own copy from the store: `signedIn && !!activeSave && isSaveActive(activeSave)`,
+       as `PostGenCoach.jsx` 243 to 253 at 32786caf; import nothing from the card or `nextSteps.js`), hint "List it in the Gallery, or
+       make a link for your players.", its press opening the saved page WITH THE SHARE PANEL OPEN: prove how the page takes params;
+       if no way, add one param read once into `shareOpen` in `SettlementDetail.jsx` (at its 600-line ceiling in the join: make room in
+       your own hunk or STOP); nothing of `ShareToGallery.jsx` or any shared/public/players' composer (a STOP by label). The saved
+       page's own share line (`edit-share` and S3's): one line in every state, pressed while its panel is open, a second press closes
+       it; "Public" as a quiet note once listed; its words FRAME WORDS 1's. IN S3: a saved draft is not offered its save again
+       (`SaveToLibraryButton.jsx` clears its saved state after 3,000 ms): prove first, red first, what a second press does; if a second
+       saved settlement, the line reads "Saved to Library" as a quiet word while the draft is the active saved settlement; if it
+       updates the same one, STOP and say what. AT THE CLOSE: `tests/design/deepCraftKillList.test.js` counted boxShadow 63 against
+       59 and borderRadius 78 against 77 on the merged tree; bring the frame's own counted lines (`WizardOutputToolbar.jsx`,
+       `DraftActions.jsx`) to none added over the base where the form allows, proving first how the walk counts; say both figures. No
+       ceiling raised. `draftActionsLead.js` and its hosts stay until the chair's word.
+   (g) 17:36: S1 held. In S3, case 735 of `e2e/signin-one-container.spec.js` (the signed-out save's old words) moves in the same
+       commit as the save line's string, old beside new. NEXT STEPS 2 and BOX FOLDS 1 stand on branches cut at S1: keep this lane's
+       hunks of `dossierRail.css` to the lines, the notes, the help mark and the spot; do not move the two head lines or "Hide".
+   (h) 17:43, A FAULT OF S1 ON THE JOINED TREE: there the name stands 32 px left of the search line and the tabs (1,440: bar 225,
+       name 233, search input 265; 1,920: 361, 369, 401). RULED: the name's left edge is the dossier content's left edge to the pixel
+       on any tree, by THE SAME QUANTITY the content column takes its left edge from (one shared custom property or the same rule,
+       proved from the code; say which), not a literal. Red first by a browser case that measures it (saved page at 1,440 and 1,920:
+       name's left = search input's left within 1 px; with S4 the same on a made draft; a face with no name: the seal's left). No
+       one source shared with the ground's tree: STOP with what was found. With the next unit opening the bar's files (S4 at the
+       latest); the push line says the four figures at 1,440.
 4. THE CLOSE: `OLD-NEW.md` brought to what stands; the close line. FOR THE ONE SIGNING stands above (2b's first paint).
 
 # DRAFT ACTIONS 5's RECORD (closed; history)
