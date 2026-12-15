@@ -3,6 +3,7 @@
 // one h2 per class with its anchor (`RollGroup`), and its entries as anchored rows of a ruled roll
 // (`RollRow`), each row folding the entry's own text; an entry's facts are a field list (`RollFacts`).
 // The look is `src/styles/compendiumPage.css` (rule C); no element here carries a style of its own.
+import { Fragment } from 'react';
 import { slugify } from '../../kernel/slugify.js';
 //
 // SEARCH: the panel's in-place filter (CompendiumPanel.jsx, `data-compendium-filter-root`) keeps or hides
@@ -87,6 +88,20 @@ export function RollFacts({ rows }) {
       ))}
     </dl>
   );
+}
+
+/**
+ * A name that another entry bears (the site's roadmap, 4.E Add 4: a link wherever one entry names another): a link to
+ * that entry's address on the page (`#<id>`, so landing opens its fold through the panel's hash listener); a name with
+ * no address (`to` empty) stays words. The link's text is the name the page printed.
+ */
+export function NamedEntry({ to, children }) {
+  return to ? <a href={`#${to}`}>{children}</a> : <>{children}</>;
+}
+
+/** Names joined as the page printed them (", "), each a link where `addressOf(name)` gives it an address. */
+export function NamedList({ names, addressOf }) {
+  return names.map((n, i) => <Fragment key={`${i}-${n}`}>{i ? ', ' : ''}<NamedEntry to={addressOf(n)}>{n}</NamedEntry></Fragment>);
 }
 
 /** Landing on a row's address opens its fold, so the entry's text stands under the heading it landed on. */

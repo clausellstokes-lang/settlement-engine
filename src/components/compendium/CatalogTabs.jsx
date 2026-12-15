@@ -8,7 +8,7 @@ import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../gener
 // A divergent constant fails tests/docs/compendiumDataFreshness.test.js.
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import Button from '../primitives/Button.jsx';
-import { SectionIndex, RollGroup, RollRow, RollFacts, classAnchor } from './CompendiumRoll.jsx';
+import { SectionIndex, RollGroup, RollRow, RollFacts, NamedList, classAnchor } from './CompendiumRoll.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 // The reader's word for a size (P38, 2026-12-06): the generated artifact keeps the token-cased
 // 'Thorp'; what a reader sees is SIZE_LABEL's 'Thorpe', as on Create, the Gallery and the Guide.
@@ -409,14 +409,15 @@ function printedCardText(inst) {
   ].filter(([, v]) => v).map(([label, v]) => `${label}: ${v}`);
   return [institutionDisplayName(inst), inst.required ? 'Core' : '', inst.category || '', catalogText(inst), ...lines].join('');
 }
-function InstitutionFacts({ inst }) {
+// A service that bears another institution's printed name is a link to that institution's row (`addressOf`).
+function InstitutionFacts({ inst, addressOf }) {
   const f = institutionFacts(inst);
   return <RollFacts rows={[
     ['Priority slider', f.priority && cap(f.priority)],
     // The powers named, largest share first — no figures (the owner, X-45: "just simply
     // saying which ones they back in that row is plenty enough").
     ['Backing', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
-    ['Services', f.services && f.services.join(', ')],
+    ['Services', f.services && f.services.length > 0 && <NamedList names={f.services} addressOf={(n) => addressOf(n, inst)} />],
     ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
   ]} />;
 }
@@ -439,6 +440,12 @@ export function InstitutionsTab({ _config, search }) {
       Object.entries(catData||{}).map(([name, props]) => ({ name, category:cat, ...props }))
     ).filter(i => { if(!i.name||seen.has(i.name)) return false; seen.add(i.name); return true; });
   }, [catalog]);
+  // An institution's printed name (case folded) to its anchor; an entry never links to itself.
+  const anchorByName = useMemo(() => new Map(all.map((i) => [institutionDisplayName(i).toLowerCase(), institutionAnchor(i.name)])), [all]);
+  const addressOf = (name, from) => {
+    const to = anchorByName.get(String(name).toLowerCase());
+    return to && to !== institutionAnchor(from.name) ? to : null;
+  };
   const filtered = useMemo(() => {
     // H7 (the owner, 2026-11-10: "the institution page should show ALL institutions"):
     // no first-48 cut and no cap on a search.
@@ -510,7 +517,7 @@ export function InstitutionsTab({ _config, search }) {
               open={!!search}
               fact={{ label: 'Size', value: tierLabel(institutionFacts(inst).size) }}>
               {inst.desc && <p>{inst.desc}</p>}
-              <InstitutionFacts inst={inst} />
+              <InstitutionFacts inst={inst} addressOf={addressOf} />
             </RollRow>))}
         </RollGroup>
       ))}

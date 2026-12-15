@@ -467,6 +467,40 @@ the colour, slug and presumed-things guards, `phoneChromeFloor.census`, `proseNu
 `rawColorLiteral` unmoved (no literal in the old body). eslint on the changed files: exit 0. No line under the security
 folder changed.
 
+## UNIT 5: NO MAGNIFIER; A NAMED ENTRY A LINK (SITE-PAGE COMPENDIUM 14): BUILT
+
+SITE-PAGE COMPENDIUM 14 seated 2026-12-15 at `f8ceb5d556383744bb26b524be2b3bd3d895d512` (read by name,
+equal), by `prompts/START-SUCCESSOR.txt` (sha256 read equal) succeeding COMPENDIUM 13.
+THE FIELD: every section page's field (`.cx-hubsearch`) draws no magnifier already (the grammar's field has none); a
+case holds it on all eleven sections. The embedded panel's bar (not a page of the site) is not touched.
+THE LINKS (the roadmap's 4.E Add 4): MEASURED FIRST, by execution over the registries, where an entry's own field names
+another entry by the name it prints and that entry has an address on the page: a system's "lit in" line names presets
+(75 names over 19 systems; each preset at `preset-<key>`); a terrain's row names its calamity's flavour (7 of 7; each
+flavour at `calamity-<key>`); an institution's services name an institution twice ("Weekly market" in Market square,
+"Black market bazaar" in Underground city; each at `inst-<name>`). An institution's backing (358 names, the kinds of
+power, which carry no address of their own) and its flows (888 goods, none an entry) match no address and stay words.
+84 LINKS IN ALL, each `<a href="#<address>">` whose text is the word the page printed: `NamedEntry` and `NamedList` in
+`CompendiumRoll.jsx` (a name with no address stays words; names joined ", " as printed); `RegistryHubs.jsx` (the "lit
+in" line; the dormant line stays words), `CatalogHubs.jsx` (the terrain's flavour), `CatalogTabs.jsx` (the services;
+an entry never links to itself). Landing on the address opens the row's fold by the panel's own hash listener. NO WORD
+CHANGED; the search reads the same strings as before. These three files are drawn by the Compendium alone (measured:
+no other importer under `src`).
+CHOICES TAKEN under N-96 (b), the chair's to strike: (1) a name is linked where an entry's own FIELD names another
+entry, never inside running prose (the tiers' lines and the descriptions: a match there is a guess); the old lane's
+SAMPLE-NEW ("Weekly market" in the tiers' prose as a link) is NOT built; (2) a service is linked to an institution of
+the same printed name (two); (3) the address is the row on the same page (`#<id>`), not the entry's own page.
+A LIMIT, named: under a search, a link may name a row the search hides; it lands on nothing then. Not built.
+RED FIRST: three cases in `compendiumGrammar.test.jsx` ("unit 5: ..."): RED 2 of 3 at `f8ceb5d55` (the magnifier case
+green there by design: it holds what stands); GREEN 3 of 3 after; the follow case waits for the hash event itself
+(a fixed wait failed once under the whole named run's load). PLANT (`NamedEntry` printing words alone): RED 2;
+restored, sha256 equal (`8a85a137...e40b`).
+Gates by name (60 files: every test naming `CompendiumPanel`, `CatalogTabs`, `CatalogHubs`, `RegistryHubs`,
+`CompendiumRoll`, `institutionFacts` or a section route, with the census, colour, slug, presumed-things, prose and
+door guards): red only the join's own, none naming a Compendium file: `institutionLabelSeam` 2,
+`observedShapeReaders.walker` 6, `proseNumerics` 3 (after the re-aim below), `doorSites.walker` 1,
+`phoneChromeFloor.census` 2 (its `/compendium` row unmoved; its liveness 1,832 against 2,000), `houseDescReadCensus` 1.
+`rawColorLiteral` unmoved. eslint on the changed files: exit 0. No line under the security folder changed.
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
@@ -500,6 +534,8 @@ folder changed.
 | `tests/lint/rawColorLiteral.test.js` (COMPENDIUM 13) | 1076 | 1074 | the two cards' accent inks of the Living World |
 | `RegistryHubs.jsx`, Living World's goals (COMPENDIUM 13) | "Secure office. Win or hold a seat of power." (run-in) | the row "Secure office", its fold "Win or hold a seat of power." | one full stop, for the owner's veto |
 | `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 13) | floored 157 | floored 156 | the A to Z's one floored size (an entry's kind) |
+| `tests/lint/.prose-numerics-baseline.json`, `CatalogHubs.jsx` `{b.scale}` (COMPENDIUM 14) | line 36 | line 38 | the line re-addressed by unit 5's two lines above it, the line read unchanged |
+| unit 5's links (COMPENDIUM 14) | names as words | 84 names as links: field names only, never prose; services to an institution of the same name; the address on the page | CHOICES TAKEN under N-96 (b), the chair's to strike |
 | `CompendiumDashboard.jsx`, the A to Z's index (COMPENDIUM 13) | none | an index of letters standing before `#az`, not inside it | A CHOICE TAKEN under N-96 (b), the chair's to strike |
 | `tests/ui/compendiumGrammar.test.jsx` (the inline arm's skip) | the launch pill | the launch pill and the door's mark in its place | the join's ONE DOOR, ONE MARK; a CHOICE TAKEN under N-96 (b), the chair's to strike |
 
@@ -513,15 +549,19 @@ COMPENDIUM 13 changed, beside the files above: `CatalogTabs.jsx` (Neighbours), `
 `CompendiumDashboard.jsx` (the A to Z alone; the front page untouched), `CompendiumRoll.jsx` (four rows of
 `REBUILT_SECTIONS`), `CompendiumPanel.jsx` (the two hubs given the section's search), and the tests
 `compendiumGrammar`, `phoneChromeFloor.census` (the `/compendium` row) and `rawColorLiteral` (the budget).
+SITE-PAGE COMPENDIUM 14 changed: `CompendiumRoll.jsx` (`NamedEntry`, `NamedList`), `CatalogTabs.jsx` (the
+institutions' services), `CatalogHubs.jsx` (the terrain's flavour), `RegistryHubs.jsx` (the "lit in" line), the tests
+`compendiumGrammar` and the prose numerics' baseline (one line re-aimed).
 
 ## RESUME PLAN (a successor starts here, alone)
 
 DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates and cures, `1a72dfb64`), unit 4's
 Economy (`2c5ca30d0`, COMPENDIUM 11), Powers (`ba6262d92`, COMPENDIUM 12), Magic and Religion (`a4bbcdef1`), Stress (`549dd1f8f`) and Calamity (`c93a5b022`, COMPENDIUM 12);
 Neighbours (`f68361028`, SITE-PAGE COMPENDIUM 13); Operations (`0a2d443bd`); Living World (`e5906305d`); the A to Z
-(COMPENDIUM 13, the commit carrying this line). UNIT 4 IS WHOLE: every section of the Compendium but the custom
+(`f8ceb5d55`, COMPENDIUM 13). UNIT 4 IS WHOLE: every section of the Compendium but the custom
 content's (not this lane's) stands in the Institutions page's form. SITE-PAGE COMPENDIUM 12 CLOSED at its line;
-SITE-PAGE COMPENDIUM 13 held the lane from `c93a5b022` and CLOSED at its line after this push. The lane's tip is read from `git ls-remote origin
+SITE-PAGE COMPENDIUM 13 held the lane from `c93a5b022` and CLOSED at its line at `f8ceb5d55`. SITE-PAGE
+COMPENDIUM 14 holds it from there: UNIT 5 BUILT (the commit carrying this line; its section above). The lane's tip is read from `git ls-remote origin
 lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
 (1) THE PLAIN PASS IS WITHDRAWN: no table of words, no word moved; the look first, then the strict pass (unit E,
@@ -562,9 +602,14 @@ NEXT, in order:
    name `compendiumPanel.smoke`, `proseNumerics` (red 3 at the join, its own: compare your file's rows only),
    `phoneChromeFloor.census` (its `/compendium` row moves by the floored sizes you remove: bank it) and
    `rawColorLiteral` (bank every hex you remove), with the section's own tests.
-3. Unit 5 (no magnifier: the lane's section field draws none already, a case to hold it; an entry's name with an
-   address a link, red first by one case following three), unit 6 (the floor of writing), unit 7 (pictures, OLD-NEW.md,
-   the close), and unit E of the strict pass when the chair seats it.
+3. THE ORDER THE CHAIR GAVE COMPENDIUM 14 (its seating message, point 5): UNIT 5 (BUILT), then THE INDEX UNDER A
+   SEARCH (the observation above, measured first: if its cure is of the form alone and moves no word, built as a unit
+   of its own; if not, said so and left), then UNIT 6 (the floor of writing: SITE-LANES-COMMON F, a table of the
+   sizes under 14 px on the merged page first, the page's own runs raised, a shared part's runs listed and not
+   opened), then UNIT 7 (at most four pictures of the new form at 1,440 and 390 in the site's faces; OLD-NEW.md in
+   words: what the page did on the join's tip that it does not do now, and every word changed old beside new; THE
+   CLOSE). UNIT E of the strict pass is NOT this lane's until the chair names it, when the page's look stands
+   joined. Each unit pushed alone, one line to the chair with the full sha.
 HOW: gates by `sh scripts/gate-tail.sh`; the e2e spec by a scratch Playwright config outside the repository that spreads
 the repository's config with `launchOptions.executablePath: /opt/pw-browsers/chromium`, one chromium project, the first
 dev server, traces off. The first paint by the entry's static closure as `tests/build/vendorPdfLazy.test.js` reads it.

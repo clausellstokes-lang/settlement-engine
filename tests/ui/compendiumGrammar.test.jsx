@@ -903,3 +903,68 @@ describe('the A to Z section on the Institutions page\'s pattern', () => {
     }
   });
 });
+
+// ======================================== UNIT 5: NO MAGNIFIER; A NAMED ENTRY A LINK (SITE-PAGE COMPENDIUM 14) ====
+// T-44 point 1: a section's field draws no magnifier (the front page draws none). The site's roadmap's sixth wave (4.E,
+// Add 4): where an entry names another entry that has an address, the name is a link to it; a name with no address
+// stays words. The names are linked where an entry's own field names another entry by its printed name: a system's
+// "lit in" line names presets (each at `preset-<key>`), a terrain's row names its calamity's flavour (each at
+// `calamity-<key>`), and an institution's services name an institution (each at `inst-<name>`). No word moves: each
+// link's text is the word the page printed.
+describe('unit 5: the sections\' field draws no magnifier; a named entry with an address is a link', () => {
+  afterEach(() => { cleanup(); window.location.hash = ''; });
+
+  it('no section page draws a magnifier in its field', () => {
+    for (const s of ['tiers', 'economy', 'powers', 'institutions', 'operations', 'magic-and-religion', 'living-world', 'stress', 'calamity', 'neighbours', 'a-z']) {
+      const { container } = render(<CompendiumPanel standalone routeSection={s} />);
+      const field = container.querySelector('.sg .cx-hubsearch');
+      expect(field, s).toBeTruthy();
+      expect(field.querySelector('svg'), `${s}: no magnifier`).toBeNull();
+      cleanup();
+    }
+  });
+
+  it('follows three such links, each landing on its entry with the entry\'s text open', async () => {
+    // `from` names the naming entry's row by the name it prints.
+    const follow = async (section, from, word) => {
+      const { container } = render(<CompendiumPanel standalone routeSection={section} />);
+      const row = [...container.querySelectorAll('li[data-filter-entry]')].find((li) => li.querySelector('.cx-name')?.textContent === from);
+      expect(row, `${section}: the naming entry ${from}`).toBeTruthy();
+      const link = [...row.querySelectorAll('.cx-body a')].find((a) => a.textContent === word);
+      expect(link, `${section}: "${word}" is a link in ${from}`).toBeTruthy();
+      const to = link.getAttribute('href');
+      expect(to, `${section}: "${word}" links to an address`).toMatch(/^#[a-z0-9-]+$/);
+      const target = container.querySelector(`li[id="${to.slice(1)}"]`);
+      expect(target, `${section}: ${to} is an entry on the page`).toBeTruthy();
+      expect(target.querySelector('details').open, `${section}: ${to} folded before the click`).toBe(false);
+      // The panel's own hash listener was added at mount, so it has run when this one hears the same event.
+      const landed = new Promise((r) => {
+        const on = (e) => { if (String(e.newURL).endsWith(to)) { window.removeEventListener('hashchange', on); r(); } };
+        window.addEventListener('hashchange', on);
+      });
+      fireEvent.click(link);
+      await landed;
+      expect(window.location.hash, `${section}: the address followed`).toBe(to);
+      expect(target.querySelector('details').open, `${section}: ${to} open on landing`).toBe(true);
+      cleanup();
+      window.location.hash = '';
+      return to;
+    };
+    expect(await follow('living-world', 'Momentum', 'realistic_regional')).toBe('#preset-realistic-regional');
+    expect(await follow('calamity', 'riverside', 'flood')).toBe('#calamity-flood');
+    expect(await follow('institutions', 'Market square', 'Weekly market')).toBe('#inst-weekly-market');
+  });
+
+  it('a name with no address stays words: the dormant line, the severity bands, a service no institution bears', () => {
+    const { container } = render(<CompendiumPanel standalone routeSection="institutions" />);
+    const market = container.querySelector('li[id="inst-market-square"] .cx-body');
+    const services = market.querySelector('[data-inst-fact="Services"] dd');
+    expect(services.textContent).toMatch(/Weekly market/);
+    const linked = [...services.querySelectorAll('a')].map((a) => a.textContent);
+    expect(linked).toEqual(['Weekly market']);
+    cleanup();
+    const cal = render(<CompendiumPanel standalone routeSection="calamity" />).container;
+    const sev = [...cal.querySelectorAll('section')].find((s) => s.querySelector('h2')?.textContent === 'Severity bands');
+    expect(sev.querySelectorAll('ul a')).toHaveLength(0);
+  });
+});

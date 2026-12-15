@@ -13,7 +13,7 @@
 import { useState, useMemo } from 'react';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
-import { SectionIndex, RollRow, classAnchor } from './CompendiumRoll.jsx';
+import { SectionIndex, RollRow, NamedList, classAnchor } from './CompendiumRoll.jsx';
 import Button from '../primitives/Button.jsx';
 import { DOOR } from '../../lib/underDevelopment.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
@@ -175,6 +175,8 @@ export function SystemsHub({ search = '' }) {
   const goals = CD.npcGoals.entries.filter((g) => holds(`${g.label}. ${g.reading}`));
   const showGoals = goals.length > 0 || holds(`${GOALS_HEAD}${CD.npcGoals.note}`);
   const causalId = classAnchor(causalTitle(causal.variableCount));
+  const presetKeys = new Set(presets.map((p) => p.id));
+  const presetAddress = (k) => (presetKeys.has(k) ? `preset-${slug(k)}` : null);
   return <>
     <div id="living-world" className="cx-anchor" />
     <div className="sg-prose cx-note">
@@ -224,7 +226,9 @@ export function SystemsHub({ search = '' }) {
           <ul className="cx-roll">
             {sys.map((x) => (
               <RollRow key={x.id} id={`system-${slug(x.id)}`} name={x.label} open={open}>
-                <p>{x.blurb}</p><KeyLine on={showKeys}>{x.flag}</KeyLine><p>{litLine(x)}</p>
+                <p>{x.blurb}</p><KeyLine on={showKeys}>{x.flag}</KeyLine>
+                {/* Each preset it is lit in a link to that preset's row (`litLine`'s words, the search's text). */}
+                <p>{x.dormant ? litLine(x) : <>lit in: <NamedList names={x.presets} addressOf={presetAddress} /></>}</p>
               </RollRow>))}
           </ul>)}
       </section>)}

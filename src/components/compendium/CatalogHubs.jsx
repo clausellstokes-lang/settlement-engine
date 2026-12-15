@@ -18,7 +18,7 @@
 
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
-import { SectionIndex, RollRow, classAnchor } from './CompendiumRoll.jsx';
+import { SectionIndex, RollRow, NamedEntry, classAnchor } from './CompendiumRoll.jsx';
 
 // ── CALAMITY — the one unified bucket, honestly ──────────────────────────────
 // On the Institutions page's pattern (SITE-PAGE COMPENDIUM 12; `CompendiumRoll.jsx`): the lead as the page's note; an
@@ -33,11 +33,13 @@ export function CalamityHub({ search = '' }) {
   const q = String(search || '').trim().toLowerCase();
   const holds = (text) => !q || text.toLowerCase().includes(q);
   const open = !!q;
+  // A terrain's flavour a link to that flavour's row; a type no flavour bears stays words.
+  const flavourAddress = (k) => (calamity.flavors.some((f) => f.key === k) ? `calamity-${slug(k)}` : null);
   const severity = (b) => <>scale ×{b.scale} · k-factor {b.kFactor}</>;
   const classes = [
     { head: 'Flavours', rows: calamity.flavors.filter((f) => holds(`${f.title}${f.key}`)).map((f) => ({ key: f.key, id: `calamity-${slug(f.key)}`, name: f.title, body: <code>{f.key}</code> })) },
     { head: 'Severity bands', note: SEVERITY_NOTE, rows: calamity.severityBands.filter((b) => holds([b.key, 'scale ×', b.scale, ' · k-factor ', b.kFactor].join(''))).map((b) => ({ key: b.key, name: b.key, body: severity(b) })) },
-    { head: 'Terrain chooses the flavour', rows: calamity.terrainMap.filter((t) => holds(`${t.terrain}${t.type}`)).map((t) => ({ key: t.terrain, name: t.terrain, body: t.type })) },
+    { head: 'Terrain chooses the flavour', rows: calamity.terrainMap.filter((t) => holds(`${t.terrain}${t.type}`)).map((t) => ({ key: t.terrain, name: t.terrain, body: <NamedEntry to={flavourAddress(t.type)}>{t.type}</NamedEntry> })) },
   ].map((k) => ({ ...k, id: classAnchor(k.head) })).filter((k) => k.rows.length || holds(`${k.head}${k.note || ''}`));
   return (
     <>
