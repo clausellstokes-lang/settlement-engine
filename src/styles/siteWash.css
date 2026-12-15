@@ -50,6 +50,9 @@
   overflow-x: clip;
   padding: 0;                                        /* App.jsx gives main no padding of its own under the wash */
 }
+/* THE SEAMLESS FADE (DOSSIER GROUND 4; the twentieth chair's ruling on its trials): a reading page's flat paper stops 36 px
+   outside its text column (the sheet's own padding is --space-8), so that as much of the veiled picture shows as can. */
+.page-wash[data-sheet="reading"] main#main-content { --wash-m: calc(36px - var(--space-8)); }
 .page-wash:not([data-sheet="dossier"]) main#main-content::before {
   content: '';
   position: absolute;

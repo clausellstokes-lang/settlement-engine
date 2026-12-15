@@ -92,11 +92,50 @@ message ends the turn. THE BUILD (red first) WAITS FOR THE CHAIR'S WORD.
    footer, apart. Stop at 285,000 of context. ONE message to the chair at the push of (iv) or at the stop; it ends the
    turn.
 
+### STEP (i): THE GENERATOR'S PROFILE AND THE 95 BAND FOR EVERY ROW (07:45 to 08:10 UTC)
+
+BUILT: `scripts/generate-wash-outlines.mjs`: FINAL slope 0.7, amplitude 0.9, frequency 0.00295 (0.28 over 95), sides
+[88, 102], head [57, 69], foot [86, 105]; the dossier's row sides [89, 101] (92/100), foot [114, 134] (129), head 12;
+`svg()` eases its alpha after the clamp by a transfer table (`ease(slope)`). The nine outlines written, `--check` OK.
+`src/styles/siteWash.css` section 2: a reading page's flat paper stops 36 px outside its text (`--wash-m: calc(36px -
+var(--space-8))`). RED FIRST: `tests/build/washOutlines.test.js`, a new block (every outline eased after the clamp, desk
+and phone; the one profile and band): red on the base 10 of 10; green after; the file 31 of 31 with
+`siteGrammarSheet`, `viewGrounds`, `washWrapper` (105 green, 2 skipped as written). THE PLANT (the table struck to a
+plain line): 13 red; out, the generator's sha256 equal. ON THE CURE: `e2e/dossier-ground.spec.js` and `e2e/dossier-box-outline.spec.js` 13 of 13.
+A FAULT OF THE TRIALED PROFILE, FOUND BY `e2e/dossier-ground.spec.js` (the one-paper case at the fourth height, made at
+1,440 and 390, 3 off a channel beside the box): at slope 0.7 the clamp never reaches 0 or 1, so the trials' paper stood
+at 97.3 per cent over the core and 2.7 at the band's outer end. CURED: the ease's table maps the clamp's own range at
+the slope (0.15 to 0.85) onto 0 to 1 by smootherstep: the outer end exactly nothing, the core exactly opaque, the curve
+flat at both ends, the half-strength line where the clamp put it. ITS COST, FOR THE CHAIR'S EYE: the transition is
+narrower than the trial's. On the terms mask over 160 rows: 10-to-90 per cent 27 px at the narrowest, 41 mean (the
+trials: 44 and about 60; the old 190 band: 40 and 71); the half-strength line wandering 28 to 64; the largest step
+between neighbouring px 0.063 (the old: 0.047). A lower amplitude or a gentler ease would widen it; not built.
+THE BOX: in its 30 px band the one profile fails the box's own case (`e2e/dossier-box-outline.spec.js`, the bookmarks'
+lane's: the far side 58 straight stretches of 48 px, the top and the foot one turn each): A KEPT STOP (a test that would
+have to be weakened). The box's row keeps its own noise (slope 1.7, amplitude 1.25, frequency 0.035, three octaves) and
+takes the ease alone, which leaves its half-strength line where it was.
+
+### FOR THE ONE SIGNING (DOSSIER GROUND 4)
+
+- `tests/build/washOutlines.test.js`, the pins of the terms and privacy masks (moved by the chair's signing, its ruling
+  point 3), old (the sample's) beside new: terms bands [187, 204, 121, 191] -> [89, 97, 61, 96], phone [96, 153] ->
+  [49, 77], desk `59be4e40...7251` -> `e4fb209d...169c`, phone `b6e07364...f1dd` -> `fe929aac...1c11`; privacy bands
+  [209, 190, 113, 186] -> [99, 90, 58, 93], phone [90, 149] -> [46, 74], desk `7fc8edbb...36ff` -> `dedfc1b6...e7b7`,
+  phone `8794c5f0...e6b9` -> `5135a8d3...5df3`.
+
+### NOT BUILT, BY NAME (DOSSIER GROUND 4, at its line)
+
+- (ii) the box (the stop above, for the chair); (iii) the dark bars as ruled (ends inside the paper's band gone by its
+  half-strength line; head about 28 px with a wander of 10 px at the least; foot 14; the shadow gone; the signed files);
+  (iv) the pictures into `pictures-5/`; (v) the footer's strip, apart; then units 4 to 7 of the start file (the walk,
+  the frames, the first paint, the two pages of T-45, the close). A painted-pixel case of the eased side band in a
+  browser (the start file's unit 3 form) is not built: the structural block above holds the table.
+
 ### RESUME PLAN (DOSSIER GROUND 4; a successor on another account starts here alone)
 
 1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start file
    above, T-46 point 3, the ruling above and every chair entry newer than T-47 naming the ground, then this file.
-2. Build the ruling's point 6 in order from the first step this file does not show pushed. The generator's change: in
+2. Step (i) is pushed; the chair's word on the narrower transition and on the box first, then the ruling's point 6 from (ii). The generator's change: in
    `svg()` a `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="(smootherstep, 33 values)"/>`
    after the third composite (renamed `m0`); FINAL's slope 0.7, amp 0.9; each row's frequency 0.28 over its mean side
    band; the bands: the dossier's sides about 95 (seeded within [89, 101]), its foot about 1.3 times; the reading rows'

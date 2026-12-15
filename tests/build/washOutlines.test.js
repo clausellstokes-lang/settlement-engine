@@ -24,17 +24,20 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 
-// The sample's masks (the sixteenth chair's gen-wash.cjs at its final settings), sha256 of each url("data:...").
+// The masks of the two names the sample generated, sha256 of each url("data:..."): the sample's own (the sixteenth
+// chair's gen-wash.cjs at its final settings) until THE SEAMLESS FADE (2026-12-15) eased every outline and set one
+// profile; MOVED with the generator's rule by the twentieth chair's signing (its ruling on DOSSIER GROUND 4's trials,
+// point 3), old beside new in the lane's STATE.
 const SAMPLE = {
   terms: {
-    bands: [187, 204, 121, 191], phone: [96, 153],
-    desk: '59be4e40b355d123717b2c911377ec5bc2a7ca1f7360a3d39366f3d743ef7251',
-    phoneMask: 'b6e0736476d2503159cfd75037264f456365c4a2bee8cdde1529aeccbc09f1dd',
+    bands: [89, 97, 61, 96], phone: [49, 77],
+    desk: 'e4fb209dde8a9cf435653f4c512cde7cee61d0404ea270d5c5c699ac50ee169c',
+    phoneMask: 'fe929aac8398bc351e240ec3f8626e309eb88e8425dd24b66c566ef2bbf71c11',
   },
   privacy: {
-    bands: [209, 190, 113, 186], phone: [90, 149],
-    desk: '7fc8edbbc86b86b13bdf1c316d3ee7e85eea291e5c2853dc378d3bed2f7f36ff',
-    phoneMask: '8794c5f028eb902790e6b2510eb18e2c29cf639f1f2789c4ca30dad67487e6b9',
+    bands: [99, 90, 58, 93], phone: [46, 74],
+    desk: 'dedfc1b647c054315dc332c0bfc58c45da2ee5c245b6064b3505d907411de7b7',
+    phoneMask: '5135a8d3afcd6055e00e73356d9be777c295d03952405b329747b68c0fd55df3',
   },
 };
 
@@ -62,7 +65,7 @@ describe('seeded as the sample seeds it', () => {
     expect(fnv('privacy:wash') % 100000).toBe(57608);
   });
   for (const [name, s] of Object.entries(SAMPLE)) {
-    it(`${name}: the bands and both masks equal the sample's`, () => {
+    it(`${name}: the bands and both masks equal the pinned ones`, () => {
       const o = outline(name);
       expect([o.params.dl, o.params.dr, o.params.dt, o.params.db]).toEqual(s.bands);
       expect([o.phone.dt, o.phone.db]).toEqual(s.phone);
@@ -148,3 +151,47 @@ describe('each outline keeps the stylesheet law', () => {
     });
   }
 });
+
+/* THE SEAMLESS FADE (the owner's words of 2026-12-15; the twentieth chair's T-46 point 3 and its ruling on DOSSIER
+   GROUND 4's trials). A straight ramp cut off at both ends by the clamp is what an eye finds at the paper's end. EVERY
+   outline eases its alpha after the clamp by one transfer table (smootherstep): at both ends of the band the change
+   from step to step is near nothing, and nowhere is it steeper than the eased curve's own. One profile for every row:
+   slope 0.7, noise amplitude 0.9, the noise's frequency 0.28 over the row's mean side band. */
+describe('the seamless fade: every outline eases its alpha after the clamp, by one profile', () => {
+  const body = (u) => decodeURIComponent(/data:image\/svg\+xml,([^"]*)/.exec(u)[1]);
+  const table = (s) => (/<feFuncA type="table" tableValues="([^"]+)"\/>/.exec(s)?.[1] || '').split(' ').filter(Boolean).map(Number);
+  for (const name of WASH_NAMES) {
+    it(`wash-${name}: the transfer follows the clamp, eased at both ends`, () => {
+      const o = outline(name);
+      for (const u of [o.desk, o.phoneMask]) {
+        const s = body(u);
+        expect(s).toMatch(/result="m0"\/><feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="[^"]+"\/><\/feComponentTransfer>/);
+        const t = table(s);
+        expect(t.length).toBeGreaterThanOrEqual(17);
+        const steps = t.slice(1).map((v, k) => v - t[k]);
+        // the clamp's own range at the profile's slope maps to exactly nothing and exactly opaque paper
+        const lo = Math.floor((0.5 - 0.7 / 2) * (t.length - 1)), hi = Math.ceil((0.5 + 0.7 / 2) * (t.length - 1));
+        expect(t.slice(0, lo + 1).every((v) => v === 0)).toBe(true);
+        expect(t.slice(hi).every((v) => v === 1)).toBe(true);
+        // eased: near nothing where the ramp begins and ends; never steeper than smootherstep's middle (1.875 a unit)
+        const live = steps.slice(lo, hi);
+        expect(live[0]).toBeLessThan(0.01);
+        expect(live[live.length - 1]).toBeLessThan(0.01);
+        expect(Math.max(...steps)).toBeLessThanOrEqual(1.875 / (0.7 * (t.length - 1)) + 1e-3);
+        expect(steps.every((d) => d >= 0)).toBe(true);
+      }
+    });
+  }
+  it('one profile: slope 0.7, amplitude 0.9, the frequency 0.28 over the mean side band, the side band about 95', () => {
+    for (const name of WASH_NAMES) {
+      const p = outline(name).params;
+      expect([p.slope, p.amp]).toEqual([0.7, 0.9]);
+      // (the bookmarks' box, written into the dossier's file, keeps its own noise and takes the ease alone: its STATE)
+      expect(p.dl).toBeGreaterThanOrEqual(85); expect(p.dl).toBeLessThanOrEqual(105);
+      expect(p.dr).toBeGreaterThanOrEqual(85); expect(p.dr).toBeLessThanOrEqual(105);
+      // the drawn frequency lies within the seeded spread (0.85 to 1.15) of 0.28 over 95
+      expect(p.fx).toBeGreaterThanOrEqual(0.85 * 0.28 / 95 - 1e-5); expect(p.fx).toBeLessThanOrEqual(1.15 * 0.28 / 95 + 1e-5);
+    }
+  });
+});
+
