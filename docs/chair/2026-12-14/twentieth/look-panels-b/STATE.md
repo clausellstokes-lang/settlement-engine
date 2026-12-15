@@ -471,13 +471,42 @@ B 4'S CENSUS: `tests/components/phoneChromeFloor.census.test.js` (red at the bas
 
 ## RESUME PLAN
 
-LOOK PANELS B 4 (seated on 2026-12-15 at `9201c8102`) IS BUILDING PART 5, a block a commit, each pushed
-alone: 5.1 the frame (PUSHED `a15f1f2ca`), 5.2 the Tonight block (PUSHED `7fd97c22f`), 5.3 the state block and the faith section's own head and line (PUSHED
-`8e7d293fd`), 5.4 the war (PUSHED `f02180ed2`), 5.5 the DM's rites (PUSHED `fde4b55d2`), 5.6 the people
-(PUSHED, this file's commit). NEXT, in order: 5.7 the hooks; then the close (lint and design whole;
-the first paint old and new). Each block: guard red first in `tests/components/lookPanelsSession.test.jsx`, one plant,
-the 29 named files (`SessionMode` by `grep -rl`, the colour, icon and ink guards) against the base's 15 reds, the census's
-/settlements row listed, `proseNumerics`' row re-aimed by line.
+LOOK PANELS B 4 STOPPED AT THE CHAIR'S LINE at 11:32 UTC on 2026-12-15 (the chair's message: stop, push what passes,
+STATE for a successor on another account). Nothing lies local or unpushed. BUILT AND PUSHED, each alone, on
+`lane/look-panels-b-2026-12-15` (seated at `9201c8102e0269416c2b6d7487e128288973e9d8`):
+- 5.1 the frame `a15f1f2ca7de8f9ceea3e13f2b88729fe8fb9485`
+- 5.2 the Tonight block's inks `7fd97c22f0e2eebb1d17d65d1ff9d53e28f5f1b1`
+- 5.3 the state block, with the faith section's own head and line `8e7d293fd` (the commit after 5.2)
+- 5.4 the war `f02180ed2` (after 5.3)
+- 5.5 the DM's rites `fde4b55d2` (after 5.4)
+- 5.6 the people `b6cbfe2f18ef56a4d98fd60be0d5e56c82731d2c`
+- this STATE's commit, the stop (after 5.6).
+NEXT FOR A SUCCESSOR, IN ORDER:
+1. Read on `lane/chair-2026-11-08`: COMMON-TWENTIETH.md, `prompts/START-SUCCESSOR.txt`, `prompts/START-LOOK-PANELS-B-3.txt`
+   and what it points to, and the chair's file from T-49 (points 12 and 13) to its newest entry (T-51 at this stop, and
+   the stop's entry after it). Fetch this branch; `npm ci`.
+2. 5.7 THE HOOKS (`#sf-session-hooks` in `session/SessionMode.jsx`), NOT BEGUN: the section head "Threads to pull"
+   (`SectionHead headCase="today"`); each hook a kit `Entry` with `name={nameOrTokenCase(hook.source)}` (its name a
+   `span`, which `dossierLabelCase` reads by `#sf-session-hooks span`), `word={tokenCase(cat.label)}` (the clerk's word;
+   the category's own colour and the card's stripe leave), the hook's text as its children; `hooks.slice(0, 12)` and
+   `sheet.hooks` kept as written (the presumed-things register cites both by text). In the same commit the old
+   helpers leave once nothing uses them: `SectionTitle`, `Card`, the swatch constants left (`INK`, `BODY`, `MUTED`,
+   `BORDER`, `AMBER`), `serif`, `sans`, and any import that falls unused (`FS`, `swatch`, `chromeFontSize`,
+   `proseFontSize`, `useIsMobile` and its `mobile`); read the file whole first. Guard: one more describe in
+   `tests/components/lookPanelsSession.test.jsx` (red on 5.6's file, one plant, sha256 shown equal).
+3. Each block's run: the 29 files of `$FILES` below with the guard, by name, through `sh scripts/gate-tail.sh`; the
+   base's 15 reds case for case (`phoneChromeFloor.census` 2, `economyReadModelCoverage.walker` 1, `proseNumerics` 3,
+   `writerReach.walker` 9); `tests/security/finalGatesHeld.test.jsx` GREEN (never re-aimed; a red there is a stop by
+   message alone); `proseNumerics`' one row of `SessionMode.jsx` re-aimed by line alone to the line of
+   `{n?.power || 0}` (403 at this stop); the census's /settlements `floored` row listed for the one signing (756 at this
+   stop). The 29: `grep -rl SessionMode tests` (the .js and .jsx files) with `tests/lint/rawColorLiteral.test.js`,
+   `tests/lint/lucideTotality.test.js`, `tests/design/organicInk.test.js`, `tests/design/organicMaterial.test.js`,
+   `tests/lint/presumedThings.walker.test.js`.
+4. THE CLOSE: `tests/lint` and `tests/design` whole once beside B 3's close figures (37 files, 75 cases red); the first
+   paint old and new as B 3's close measured it (the screen is a lazy child of the saved page's chunk and loads the
+   kit's sheets that chunk already loads, so no rise is expected; any rise is listed, never signed); STATE's close line.
+WORDS OF THE CHAIR'S THAT REACHED B 4 BY MESSAGE ALONE: only the stop itself (above). No ruling on 5.2's question (whose
+part `TonightSheet.jsx`'s own boxes are) reached B 4 before the stop.
 
 
 A successor on another account starts alone from here. LOOK PANELS B 3 (seated 09:30 UTC on 2026-12-15 at
