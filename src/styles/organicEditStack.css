@@ -111,3 +111,17 @@
 .lk-diff__written { margin-top: 0.8rem; }
 .lk-diff .lk-schedule__lead { width: 22%; }
 .lk-diff .lk-schedule__td { white-space: pre-wrap; }
+
+/* The page of decrees (edit/DecreeRegistryPage.jsx, LOOK PANELS B 3): each status the kit's group label; each entry a
+   ruled line, its parts one under the other in the old order, the author and the reality the clerk's word; each guard
+   a line under it, its kind in the rubric capitals; the realm's rung and the notes as lines of words. */
+.lk-edit-decrees__group { margin-top: 0.6rem; }
+.lk-edit-decree { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; padding: 0.45rem 0; }
+.lk-edit-decree__what { font-weight: 700; color: var(--_ink-strong); }
+.lk-edit-decree .lk-edit-line { margin: 0; }
+.lk-edit-decree__link { font-size: var(--lk-t4); color: var(--_ink-strong); text-decoration: underline; text-underline-offset: 0.2em; }
+.lk-edit-guards { list-style: none; margin: 0.2rem 0 0; padding: 0; align-self: stretch; }
+.lk-edit-guard { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; padding: 0.3rem 0 0.3rem 1rem; }
+.lk-edit-rung { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.3rem 0; }
+.lk-edit-rung .lk-edit-line { margin: 0; }
+.lk-edit-note { margin: 0.2rem 0 0.4rem; font-size: var(--lk-t5); font-style: italic; color: var(--_ink-secondary); }

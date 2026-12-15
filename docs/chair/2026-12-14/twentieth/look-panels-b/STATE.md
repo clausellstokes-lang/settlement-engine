@@ -1,4 +1,15 @@
-# LOOK PANELS B 1 AND B 2: STATE (kept current at every push)
+# LOOK PANELS B 1, B 2 AND B 3: STATE (kept current at every push)
+
+LOOK PANELS B 3, the second successor (security class, by guarantee), seated on this lane at
+`f0fb61625584743bf7acea69c1ffe1aa624a5b30` (read by name, equal), by
+`docs/chair/2026-12-14/twentieth/prompts/START-LOOK-PANELS-B-3.txt` (sha256 matched), by pointer to
+`START-LOOK-PANELS-B-2.txt`; T-49 points 12 and 13 and T-50 bind it before T-45. Its base: `npm ci`; type ratchet 167
+of 167, strict domain 1113 of 1113, lint 0; the predecessor's base figures below taken as its own (N-96 (d)). ALSO RED
+AT THE BASE AND NOT MINE (a worktree at `f0fb61625`): `tests/components/phoneChromeFloor.census.test.js` 2 of its
+cases (the walk's liveness floor, 1826 of 2000, and the registry's rows of other routes), the same lines at the tip. THE
+FIRST PAINT'S STOP OF B 2 IS RULED (T-49 point 12 (e)): its figures go to the one signing as below; no proof is owed.
+THE WORD PASS IS WITHDRAWN (T-49): no word of this lane moves. Written 09:42 UTC on 2026-12-15; kept current at every
+push.
 
 LOOK PANELS B 2, the successor (security class, by guarantee), seated on this lane at
 `e6f96ba4f053faedbe47b926327efdfefc6122b7` (read by name, equal), by
@@ -158,6 +169,24 @@ session screen but its faith block. 6. The close.
   with the theme's tokens), `lucideTotality`, `guidanceRegistry.walker`, `organicInk`, `organicMaterial` green;
   `proseNumerics` and `nameListColumns.walker` (2, its InstitutionsTab sites) red exactly as at the base.
 
+- Part 4, THE EDIT SHELL (LOOK PANELS B 3; faces: `App.jsx` mounts `edit/EditModeShell.jsx` lazily where the stored
+  editor word is set, and the shell alone mounts the page of decrees and the card's dialog; the shell renders behind its
+  own gate for an authorised maker; no reader's face mounts any of the three; no case under `tests/security` names one).
+  - 4.1 the page of decrees (`edit/DecreeRegistryPage.jsx`): a page of the kit (`Surface`, a `section` with its name
+    and test id kept); its head "Decrees" the kit's section head (an `h2` as before); each status ("Waiting", "Applied",
+    "Withdrawn") the kit's group label (an `h3` as before); each entry a ruled line (its summary, its reality, what it
+    requires, its author, in the old order; the author and the reality the clerk's word); each guard a line under it,
+    its kind in the rubric capitals, its offers verbs (or words where no seam is handed, as before); Move up, Move down,
+    Reopen, Withdraw verbs of the kit drawn on the house's Button (so the keyboard walker still reads each by its tag),
+    every disable, test id and request as before; the realm's rung, the rewind's sentence, the unjudged line and the
+    empty line as lines of words. Red 1 of 1 (the new describe in `lookPanelsEditStack.test.jsx`); green after; one
+    plant (a fill put back on a guard's line) reddened 1 and is out, sha256 equal
+    (`ca435d2597a130006c8ff6db2efa8d2940451bb5a8f1366b5e596da0e02e73ab`). Named, green:
+    `decreeRegistryPage` (its A10 import set re-aimed, below), `doorsGuideDecreeRung`, `editModeShell`, `registryMount`,
+    `registryRealityBadge`, `noClampOnDossierText.walker`, `uiA11yContract.walker` (the editor pages' floor of ten
+    controls held), `liveFaultsMarkAndPrice`, `lookPanelsEditFace`, `docketLapse`, `rawColorLiteral` (1083, unmoved:
+    the old page drew with the theme's tokens), `lucideTotality`; `phoneChromeFloor.census` the base's 2, line for line.
+
 ## THE CLOSE (LOOK PANELS B 2, unit 5)
 
 CLOSE LINE: `LOOK PANELS B 2 STOP at the close: the first paint's gzip figure rose by 32 with the raw figure equal, and
@@ -228,6 +257,11 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 | `src/components/settlement/VersionDiffView.jsx` | part 3: a page of the kit; Button, theme and mobile imports out, the kit's in; the card's import kept. MEETS `lane/look-notes-b-2026-12-15`, whose Versions tab in its new form mounts this panel (that lane changed no line of this file): no file in common, the tab's new form and the panel's meet on the joined page |
 | `tests/lint/.prose-numerics-baseline.json` | four rows of the network's effects re-aimed by line (129 to 113, 131 to 115); a line-keyed register: the joiner regenerates nothing for it |
 | `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the rows of `AIInlineCard.jsx`, `CoherencePanel.jsx`, `PendingIntentions.jsx` deleted (the honesty arm asks it) |
+| `src/components/edit/DecreeRegistryPage.jsx` | 4.1 (B 3): a page of the kit; the theme import out, the kit's sheets, page and devices in, and `AS_DRAWN` from the lane's verb |
+| `src/components/settlement/EditVerb.jsx` | 4.1 (B 3): its frozen unset style exported as `AS_DRAWN` (one word added; nothing else) |
+| `src/styles/organicEditStack.css` (again) | 4.1 (B 3): the page of decrees' few rules appended |
+| `tests/components/decreeRegistryPage.test.jsx` | 4.1 (B 3): A10's set of static imports re-aimed (four to eight) and its title and one comment with it |
+| `tests/components/lookPanelsEditStack.test.jsx` (again) | 4.1 (B 3): the page of decrees' describe |
 
 ## FOR THE READER
 
@@ -262,6 +296,8 @@ no importer under `src`; it reads what it read (its two props).
 | a verb with its own spoken name | the shared Button, filled, with an `aria-label` | the same Button with the kit's verb class, its box unset as the kit's `Verb` unsets it (a copy of `AS_DRAWN`, which the kit does not export), the same `aria-label` | a choice: the kit's `Verb` names a control by its words alone, so where the old control's spoken name differs from its words the button keeps that name |
 | the network's remove | a cross, spoken "Remove link" | "Remove", the spoken name kept | T-42 point 4 (c) |
 | the panels' section heads | | no address | a choice: a panel of the Edit face is not a section of a tab, so the floating list is not given rows for it |
+| `tests/components/decreeRegistryPage.test.jsx` A10 | static imports exactly the four: copy, deterministicSort, Button, theme | exactly the eight: copy, deterministicSort, Button, the kit's two sheets, `organic/Manuscript.jsx`, `organic/Devices.jsx`, `settlement/EditVerb.jsx` (B 3) | a pin that moves by exactly the rows 4.1 adds (five) and takes out (theme), each named; still none of `src/store`; the title's "four" and two comments of the page and one of the test re-aimed with it |
+| the page of decrees' controls | the house Button, secondary, small | the house Button with the kit's verb class, its box unset (B 3) | a choice between two equal cures: the lane's `EditVerb` would take the five controls out of the keyboard walker's sight (it reads a control by the tag `Button`), so the Button stays and the verb's form is put on it |
 
 ## FOR THE ONE SIGNING
 
@@ -290,7 +326,11 @@ gzip 411,455 and 411,487; Brotli 344,562 and 344,508 (the close's STOP above).
 
 ## RESUME PLAN
 
-A successor on another account starts alone from here. LOOK PANELS B 1 closed at its line with part 2's first seven
+A successor on another account starts alone from here. LOOK PANELS B 3 (seated 09:30 UTC on 2026-12-15 at
+`f0fb61625`) pushed part 4.1, the page of decrees; NEXT: 4.2 `CardEditorDialog.jsx`, then 4.3 `EditModeShell.jsx` (keep
+each control the house's `Button` with the kit's verb class and `AS_DRAWN` from `settlement/EditVerb.jsx`, so
+`uiA11yContract.walker`'s floor of ten editor controls holds); part 5 NOT TO BE BEGUN (the seating message). The first
+paint's stop is ruled (T-49 point 12 (e)): no proof is owed. LOOK PANELS B 1 closed at its line with part 2's first seven
 panels pushed (2.1 to 2.7). LOOK PANELS B 2 CLOSED at its line with a STOP at the close (above): 2.8 to 2.11 pushed: part 2 is whole; part 3's comparison panel pushed at this file's commit, its card named and not built (`primitives/`).
 1. Read on `lane/chair-2026-11-08`: COMMON-TWENTIETH.md, `prompts/START-LOOK-PANELS-B-2.txt` and through it
    `START-LOOK-PANELS-B-1.txt` and `START-LOOK-PANELS-1.txt`, LOOK-ALL-COMMON.txt, and the chair's entries naming LOOK

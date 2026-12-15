@@ -353,3 +353,40 @@ describe("the versions' comparison panel (VersionDiffView.jsx) in the new look",
     expect(RAW_HEX.test(ownHtml), 'no raw colour').toBe(false);
   });
 });
+
+describe("the page of decrees (edit/DecreeRegistryPage.jsx) in the new look", () => {
+  const entry = (id, status, orderIndex, extra = {}) => ({ id, status, orderIndex, addedBy: 'dm', op: { type: 'raise', target: { kind: 'wall', id } }, ...extra });
+  const DECREES = [
+    entry('d1', 'pending', 0),
+    entry('d2', 'pending', 1, { addedBy: 'guard', op: { type: 'build', requires: ['mason'] } }),
+    entry('d3', 'applied', 0),
+    entry('d4', 'withdrawn', 0, { withdrawnReason: { was: 'the old gate' } }),
+  ];
+  const VERDICT = { guards: [{ id: 'g1', entryId: 'd2', kind: 'prerequisite', message: 'A mason is wanted first.', offers: ['fulfil', 'self'] }], unevaluated: ['tithes'] };
+
+  test("a page of the kit: its section head, each status the kit's group label, each entry a ruled line, each control a verb; no box", async () => {
+    const DecreeRegistryPage = (await import('../../src/components/edit/DecreeRegistryPage.jsx')).default;
+    const reorder = vi.fn(); const withdraw = vi.fn(); const onReopen = vi.fn(); const onGuardOffer = vi.fn();
+    const { getByTestId } = render(
+      <DecreeRegistryPage saveId="s1" decrees={DECREES} verdict={VERDICT} actions={{ reorder, withdraw }} onReopen={onReopen}
+        onGuardOffer={onGuardOffer} chronicleHref={() => '#chronicle'} rewindLimit={3} realmRung />,
+    );
+    const page = getByTestId('decree-registry-page');
+    expect(page.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    expect(page.querySelector('h2.lk-sechead__text').textContent).toBe('Decrees');
+    expect([...page.querySelectorAll('h3.lk-group')].map((h) => h.textContent)).toEqual(['Waiting', 'Applied', 'Withdrawn']);
+    expect([...page.querySelectorAll('ol.lk-edit-rows > li[data-testid="decree-entry"]')].length, 'each entry a ruled line').toBe(4);
+    const buttons = [...page.querySelectorAll('button')];
+    expect(buttons.length).toBe(10);
+    expect(buttons.filter((b) => !b.classList.contains('lk-verb')).map((b) => b.textContent), 'each control a verb of the kit').toEqual([]);
+    expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
+    expect(page.querySelectorAll('svg').length, 'no icon').toBe(0);
+    // Every press reaches its seam as before.
+    fireEvent.click(page.querySelector('[data-testid="decree-move-down"]'));
+    expect(reorder).toHaveBeenCalledWith({ saveId: 's1', entryId: 'd1', toIndex: 1 });
+    fireEvent.click(page.querySelector('[data-testid="decree-guard-offer"][data-offer="fulfil"]'));
+    expect(onGuardOffer).toHaveBeenCalledWith(VERDICT.guards[0], 'fulfil');
+    expect(page.querySelector('[data-testid="decree-chronicle-link"]').textContent).toBe('Read its chronicle line');
+  });
+});
