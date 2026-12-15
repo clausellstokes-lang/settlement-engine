@@ -27,17 +27,58 @@ alone (a plant of the roster row's chip alone stays green on the rebuilt tab, as
 NOT BUILT (COMMON point 4): no rendered case reads the roster row's chip on a reader's face (case (i) holds it at the
 function `readerChipOf`), on the old tab or the new.
 
+### UNIT 3, WHAT F 1's LINE LEFT UNRUN (CONFIRMED, 00:49 to 01:41 UTC, on the tip `744cdeea12`)
+- THE SECURITY FOLDER BY NAME, every file, in eight batches: 234 files, 231 green, 1 skipped, 2 red; 2,894 of 2,897 cases
+  green. EQUAL TO THE JOIN'S OWN COUNT AT MERGE 50, and the two reds are the join's own: `houseDescReadCensus` (20 against its
+  pin of 19, read 20 at the join's `374158f6fd` too, run there alone) and `playerFilesAtRest` (f) (`briefs/composers.js`).
+  NO SECURITY CASE GREEN IN THE JOIN IS RED ON THIS TIP.
+- THE PAGE'S OWN TESTS by name (`dossierFrameSwitch`, `sectionListLive`, `dossierPhoneFloorAllViews`, `powerTabSwitch`, and
+  the five that read the search results' file: `historyTab`, `searchCardAudience`, `publicProseEquality`,
+  `supplyLineWordSurfaces`, `finalLinesPrintGate.walker`): 8 of 9 files green, 500 of 502 cases. The 2 red are
+  `dossierPhoneFloorAllViews`' two walks ("expected 17 to be greater than 100"), RED THE SAME AT THE BASE (run there alone):
+  THE BASE'S.
+- `tests/lint` WHOLE: 241 files, 26 red, 57 cases (16 skipped). Its red files and their failing titles run again at the base
+  (26 files, in a worktree outside the repository): every title red at the base is red here but one, and one is added:
+  - CURED (red at the base, green here): `proseNumerics` "the reviewed post-sweep total and per-category ceilings can only
+    move down" (the four rows the old tab took with it bring the live total under its ceiling).
+  - ADDED, THEN BANKED BY THE SEAT (below): `rawColorLiteral` "raw-color literals match the committed budget exactly", 1,148
+    against 1,168: the old tab's twenty literals left with its code. Banked, the file is 18 of 18 green: NO TITLE IS ADDED.
+  - MESSAGES THAT MOVE, the title red on both trees: `proseNumerics` "path + line + category + snippet debt" (184 rows against
+    183 at the base; 180 against 179 here: one row found and not listed on both, the hunks shifted by the four rows F 1 took
+    out); `proseNumerics` "a regenerated exact baseline cannot make an executed +1 leak green" (at the base the live total
+    already stood over the reviewed ceiling of 181, three crossings; here the regenerated live total plus one stands under
+    it, no crossing). The ceilings are the cures seat's (the join's table classes `proseNumerics` WALKER): not touched here.
+- FIRST PAINT (the entry's static closure, as `tests/build/vendorPdfLazy.test.js` measures it; both trees built with
+  `npm run build` in worktrees outside the repository): 8 files on both. RAW 1,307,929 AND 1,307,929, EQUAL; GZIP 411,469 TO
+  411,452 (down 17); BROTLI 344,588 TO 344,457 (down 131). Every chunk's raw bytes equal; the compressed moves are in
+  `index`, `engine-core` and `data`, whose import lists name the Power tab's lazy chunk by a new hashed name. NO RISE.
+
+### SIGNED BY THE SEAT (N-96), F 2
+- `tests/lint/rawColorLiteral.test.js` `BUDGET`: 1,168 to 1,148, with its dated note. The cause: the twenty raw colour literals
+  of the old Power tab's own code (its cards', chips' and bands' tints), all twenty in `src/components/new/tabs/PowerTab.jsx`
+  at the base, measured by the test's own counter per file on both trees; the rebuilt tab draws none; every other file
+  unmoved.
+
+### FOR THE JOINER, F 2
+`tests/lint/rawColorLiteral.test.js` (one line, `BUDGET`): every switch lane whose old tab carried raw colour moves this same
+line. At the join the figure is MEASURED on the joined tree by the test's own counter, never summed; each lane's dated note
+is kept.
+
 ### RESUME PLAN OF F 2 (a successor on another account starts here alone; it replaces F 1's below)
 1. Read COMMON-TWENTIETH.md, `prompts/START-TABS-SWITCH-F-2.txt` and its pointer `START-TABS-SWITCH-A-1.txt`, and every entry
    of the chair's file from T-33 on that names this seat or lane. `git fetch origin lane/switch-tabs-f-2026-12-14`; the tip is
-   the commit that carries this STATE. Units 1 and 2 above are done.
-2. UNIT 3 (not begun): the security folder BY NAME on the tip, every file, in batches (its count beside the join's own two:
-   `houseDescReadCensus` 20 against 19, `playerFilesAtRest` (f)); the page's own tests by name (`dossierFrameSwitch`,
-   `sectionListLive`, `dossierPhoneFloorAllViews`, the search results' tests); `tests/lint` whole against the titles red at
-   the base; FIRST PAINT, the three figures old (`374158f6fd`) and new (the tip), built in worktrees outside the repository;
-   a compressed rise is a STOP (T-25 point 3). Push, sha and results to the chair in one line.
-3. UNIT 4: at most four pictures of the new Power tab alone (T-32 point 3), and `OLD-NEW.md` here, in words.
-4. UNIT 5, the close: this STATE whole; `TABS SWITCH F 2 BUILT <sha>`.
+   the commit that carries this STATE. Units 1 to 3 above are done.
+2. UNIT 4: at most four pictures of the new Power tab alone (T-32 point 3), in the site's own faces (Nunito and Lora,
+   self-hosted, `document.fonts.check` asserted after `document.fonts.ready`), on this lane's tree, each looked at and said,
+   under `pictures/` here. The maker's page from the real app (`npm run dev -- --mode e2e`, a stand-in sign-in as
+   `e2e/frame-ribbon-shut.spec.js` makes it, a born city made through the wizard and saved; the page at
+   `/settlements/<id>`, `#sf-group-systems` then `#sf-tab-power`). The reader's page by a scratch harness never committed,
+   served by the same tree's Vite: `PartyLinkView` handed the party page of the SAME saved town, built as the party link
+   builds it (`projectShareVeil(toPublicSafe(withPublicProse(s, composePublicProse(s))), writeShareVeil({}, []))`). Above
+   all: the list of the houses behind a power (no row cut across two columns; a short list one column). And `OLD-NEW.md`
+   here: the table WHAT THE OLD TAB DID THAT THE NEW ONE DOES NOT, in words (F 1's FOR THE OWNER section below is its
+   start), from a reading of both markups and one mounted walk of each.
+3. UNIT 5, the close: this STATE whole; `TABS SWITCH F 2 BUILT <sha>`.
 
 ---
 
