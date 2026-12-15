@@ -105,7 +105,7 @@ function startFrames() {
       ],
       open: [
         ...svcHeads.filter((b) => b.getAttribute('aria-expanded') === 'true').map((b) => `S:${b.getAttribute('aria-label').replace(/, collapse$/, '')}`),
-        ...instHeads.filter((b) => b.textContent.trim().endsWith('▲')).map((b) => `I:${b.querySelector('span').textContent.trim()}`),
+        ...instHeads.filter((b) => b.textContent.trim().endsWith('▼')).map((b) => `I:${b.querySelector('span').textContent.trim()}`),
         ...tradeHeads.filter((b) => b.textContent.trim().endsWith('▲')).map((b) => `T:${b.querySelector('.cr-goods-label').textContent.trim()}`),
       ],
     };
@@ -218,7 +218,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
       await page.locator(`${SECTION} [data-section-id="${id}"] .sheet-fold-head`).click();
       await settle(page);
     }
-    const inst = page.locator(`${SECTION} [data-section-id="institutions"] button`).filter({ hasText: /▼$/ });
+    const inst = page.locator(`${SECTION} [data-section-id="institutions"] button`).filter({ hasText: /▲$/ });
     for (const k of [0, 1, 2, 3]) { await inst.nth(k).click(); await settle(page); }
     const svc = page.locator(`${SECTION} [data-section-id="services"] button[aria-label$=" services, expand"]`);
     for (const k of [0, 1, 2, 3]) { await svc.nth(k).click(); await settle(page); }

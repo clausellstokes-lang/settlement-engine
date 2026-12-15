@@ -39,6 +39,43 @@ figures taken from LOOK PANELS 7 and 6 by name (N-96 (d)): lint and design whole
   under the security folder changed; no ceiling moved.
 - THE DEVICES' COUNTER at the tip: 39 lines (11 ROSE, 28 FELL), BYTE-EQUAL to the base's 39; the 11 ROSE lines the same
   as P5-1's list.
+- PUSHED with STATE alone at `9aafd1e4` (the push of P8-2 carries it).
+
+### P8-2, CREATE'S CATEGORY HEADS TAKE THE PAIR (`InstitutionalGrid.jsx` line 319; RULED by the chair at 19:11 UTC)
+
+- BUILT: the one expression `{isCollapsed ? '▼' : '▲'}` became `{isCollapsed ? '▲' : '▼'}`: a FOLDED category head
+  under Institutions shows the large up-pointing triangle, an OPEN one the large down-pointing triangle. Nothing else of
+  the file moved; no word moved. Lines 78 and 91 (`OutOfTierSection`, never rendered) left, as P7-b listed.
+- Guard `tests/components/lookPanelsCreateFoldMark.test.jsx` (1 case, mounted on Create's Advanced form): red at
+  `9aafd1e4` ("Adventuring6 allowed▼" folded), green after; plant (the old pair put back) reddened it, out,
+  `InstitutionalGrid.jsx` sha256 equal (`f4f66f00bf36c4a9b24a619dbc644bdae3cab60eba5a94629f4f585f50e480dd`).
+- THE STORED CENSUS `tests/components/createAdvancedCensus.expected.json`, MOVED BY THE SWAPPED CHARACTERS ALONE. THE
+  PROOF: a scratch dump by the census's own helpers (`tests/helpers/createCensus.js`: both tiers, folded, opened and the
+  request walk), never committed, was BYTE-EQUAL to the stored file at the old source; the same dump after the cure is
+  the new file. Counts: "▼" 1,374 before, 766 after; "▲" 0 before, 608 after. Equal length (1,666,410 characters;
+  1,670,554 bytes); equal with every "▲" and "▼" taken out; the 608 differing places each "▼" to "▲". The 766 "▼" left
+  are the Available Services houses' heads and Trade's two lists' heads, which this ruling does not reach.
+- PINS OF THE OLD PAIR MOVED IN THE SAME COMMIT, red first (10 cases red with the cure in and the old census and pins:
+  the census 2, `createFormFrame` 2, `sectionSearch` 6), green after (91 of 91, the request walks 4 of 4 by
+  `CREATE_ADVANCED_REQUESTS=1`): `tests/components/sectionSearch.test.jsx` line 314, the institutions' open read,
+  `endsWith('▲')` to `endsWith('▼')`; `tests/components/createFormFrame.test.jsx` line 442, the open heads' mark,
+  `endsWith('▲')` to `endsWith('▼')`; `e2e/create-search-echo.spec.js` line 108, the institutions' open read,
+  `endsWith('▲')` to `endsWith('▼')`, and line 221, the shut heads pressed by hand, `/▼$/` to `/▲$/`. The normalizer at
+  `sectionSearch.test.jsx` line 238 (`/▲ pressed$/` to "▼ pressed", applied to the census's acts and the walk's alike)
+  needs no move: it unites the two marks on both sides. No guard weakened, no ceiling raised.
+- THE BROWSER CASE THAT READS THOSE HEADS' MARKS: `e2e/create-search-echo.spec.js`, run by the scratch config. With the
+  cure in and the old spec: red 4 of 4. With the spec moved: (1), (2), (3) green; (4) red ("from 0.3: the page moved"),
+  RED AT THE BASE `5188bf41` WITH THE SAME MESSAGE (the base's own; (1) to (3) green there).
+- NAMED, 52 files (473 cases): every test naming `InstitutionalGrid`, `GenerateWizard` or the census's helpers, with the
+  raw colour budget, the kill list, `lucideTotality` and the anchor walker. Red: `forcedHouseNotes` 1 and
+  `negativeAssertionAnchor.walker` 1 (each red at the base in P8-1 with the same case), `powerKindNameReads` 1 and
+  `presumptionClasses.walker` 1 (the base's own as P6-1 named them), and `createFormFrame` 1 (a 20 s timeout under the
+  batch's load; the file alone green 33 of 33 twice). No security case names the file; no line under the security
+  folder changed.
+- THE DEVICES' COUNTER: the category heads are not in its walk (Create's form is not a dossier); not run again for P8-2.
+- FOR THE CHAIR, NOT BUILT: on the same form the Available Services houses' heads (`ServicesTogglePanel.jsx` line 265)
+  and Trade's two lists' heads (`TradeDynamicsPanel.jsx` line 79) keep the old large pair (open "▲", shut "▼"); now
+  they stand beside category heads that print the reverse. Turning them moves the census by their 766 characters.
 
 ## LOOK PANELS 7 (the successor, seated at about 18:20 UTC on 2026-12-15, by the twenty-first chair)
 
@@ -1143,7 +1180,7 @@ entries newer than X-4 that name this lane before each unit). A SUCCESSOR ON ANO
 section LOOK PANELS 8 at the top of this file, then go on at the first unit below not marked DONE, each pushed alone
 with one line to the chair holding the full sha:
 (1) P7-b's wide named batch and the devices' counter: DONE (P8-1).
-(2) `InstitutionalGrid.jsx` line 319: Create's category heads take the large pair (FOLDED "▲", OPEN "▼"); its own
+(2) DONE (P8-2). `InstitutionalGrid.jsx` line 319: Create's category heads take the large pair (FOLDED "▲", OPEN "▼"); its own
 commit, red first in `tests/components/lookPanelsCreateFoldMark.test.jsx`; the census by the swapped characters alone
 (the proof: a scratch dump of the census by the census's own helpers, byte-equal to the stored file at the old source,
 taken again after the cure; counts of each character before and after; equal length; equal with both characters taken
