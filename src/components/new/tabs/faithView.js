@@ -1,15 +1,15 @@
 /**
- * tabs/faithView.js: THE FAITH TAB'S READINGS, MOVED UNCHANGED (LOOK WORLD B 1, 2026-12-15; the owner's order of
- * 2026-12-14, "new look please"). The tab is drawn in the kit's devices at its own path (FaithTab.jsx); what it reads,
- * it reads here, through the same helpers, field by field. The panel's words are FaithSection.jsx's own (its `TREND`,
- * its `nicheWords` and its meters' per-cent), copied letter for letter: that file is also mounted by the session's
- * screen, so it stays as it is and the tab draws its blocks from the kit (LOOK WORLD B 1's start file).
+ * tabs/faithView.js: THE FAITH TAB'S AND ITS PANEL'S READINGS, MOVED UNCHANGED (LOOK WORLD B 1, 2026-12-15; the owner's
+ * order of 2026-12-14, "new look please"). The tab (FaithTab.jsx) and its panel (settlement/FaithSection.jsx, which the
+ * session's screen also mounts) are drawn in the kit's devices at their own paths; what they read, they read here,
+ * through the same helpers, field by field: the panel's trend words, its niche words and its meters' per-cent, and the
+ * tab's finding of the realm's campaign.
  *
  * NO GATE IS DECIDED HERE. The panel's mode (`faithPanelModel(...).hasEmbed`), the viewer's tier, the realm's door and
- * the purchases' gate stay in FaithTab.jsx, read there by their own helpers, as FaithSection.jsx reads them.
+ * the purchases' gate stay in FaithSection.jsx, the realm's wall in FaithTab.jsx, each read there by its own helper.
  */
 
-/** FaithSection.jsx :: TREND, its words (the colours are the old tab's and stay with it). */
+/** FaithSection.jsx :: TREND, its words (its colours left with the old look). */
 export const TREND_WORD = Object.freeze({
   rising: 'rising',
   falling: 'fading',

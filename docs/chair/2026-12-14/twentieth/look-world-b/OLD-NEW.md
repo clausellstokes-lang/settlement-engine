@@ -4,12 +4,18 @@ No picture here shows an old design (T-32 point 3). The proof pictures of each s
 its push. This file holds, for each surface, the words that moved and the table of what the old one did that the new
 one does not, from this lane's own reading of the old and the new markup and one mounted walk of each.
 
-## Faith (`src/components/new/tabs/FaithTab.jsx`)
+## Faith (`src/components/new/tabs/FaithTab.jsx`, and its panel `src/components/settlement/FaithSection.jsx`)
+
+The panel is one part with two mounts, the Faith tab and the session screen (the maker's own run-of-play overlay); it
+is rebuilt once, in place, and both mounts show it in the new form (the chair's ruling of this lane's stop). A walk of
+both mounts, old against new (two tiers, three towns, the tab's four faces and the session screen, the fold shut and
+open: 60 walks), prints the same letters in the same order on every one.
 
 What changes for a person: the Faith tab is set as a page of the book, like the rebuilt tabs. The faith's panel is a
 section under the plain head "Faith"; its patron, cults, devotion and mandate are labelled lines; the creeds are
 entries under "Pantheon standings", each with its following drawn as the kit's measure; the divine influence is a
-section of its own. No boxes, stripes, coloured words or icons; every word stays.
+section of its own. No boxes, stripes, coloured words or icons; every word stays. On the session screen the faith
+section shows the same panel in the same form; the screen's other sections are unchanged.
 
 Words that moved, old beside new (each the owner's to veto):
 

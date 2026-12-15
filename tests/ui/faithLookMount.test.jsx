@@ -4,7 +4,8 @@
  * 2026-12-14, "get rid of the old look now in favor for the new look on all surfaces"). On each of its faces (the maker's
  * page, the maker's player view, a reader's public page, the players' page) the tab is a kit page: each block a section
  * head the frame's list reads (`h2.lk-sechead__text` with its address), each creed an entry, the faith's measures the
- * kit's ratings; and none of the old tab's own boxes (an inline box's edge or ground, a drawn icon).
+ * kit's ratings; and none of the old tab's own boxes (an inline box's edge or ground, a drawn icon). The faith's panel
+ * (FaithSection.jsx) is the same kit part on the session's screen, its other mount (the maker's own page).
  *   An active town (a patron with its live profile) and a town with no faith of its own (the faith line).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -18,6 +19,7 @@ vi.mock('../../src/store/index.js', () => {
     Object.assign(data, {
       auth: { tier: 'anon' }, isElevated: () => false,
       setPurchaseModalOpen: () => {}, setActivePricingMoment: () => {},
+      phase: 'draft', systemState: null, eventLog: [],
       campaigns: [], savedSettlements: [],
     });
   };
@@ -26,6 +28,7 @@ vi.mock('../../src/store/index.js', () => {
 
 import { useStore } from '../../src/store/index.js';
 import FaithTab from '../../src/components/new/tabs/FaithTab.jsx';
+import SessionMode from '../../src/components/session/SessionMode.jsx';
 import { faithPanelModel } from '../../src/components/settlement/faithPanelModel.js';
 
 const FACES = {
@@ -104,6 +107,19 @@ describe('the Faith tab in the kit\'s devices, on every face', () => {
       expect(container.querySelector('[data-testid="faith-teaser"] [data-testid="faith-line"]')).toBeTruthy();
       expect(container.querySelectorAll('svg'), 'no drawn icon').toHaveLength(0);
       expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
+    });
+  }
+
+  for (const [kind, town] of [['an active town', activeTown], ['a town with no faith of its own', quietTown]]) {
+    it(`the session screen, ${kind}: the faith's panel is the same kit part, and no box of the old panel`, () => {
+      const { container } = render(<SessionMode settlement={town()} onClose={() => {}} />);
+      const block = container.querySelector('#sf-session-faith');
+      expect(block, 'the session screen prints its faith section').toBeTruthy();
+      const panel = block.querySelector('section.lk-page.lk-faith-panel');
+      expect(panel, 'the kit\'s panel').toBeTruthy();
+      expect(panel.querySelector('h2.lk-sechead__text#faith-panel')).toBeTruthy();
+      expect(panel.querySelectorAll('svg'), 'no drawn icon').toHaveLength(0);
+      expect(ownBoxes(panel).map((el) => el.getAttribute('style')), 'no box of the old panel').toEqual([]);
     });
   }
 });
