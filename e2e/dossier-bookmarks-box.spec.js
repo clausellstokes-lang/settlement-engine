@@ -384,11 +384,10 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       });
     }
     await expect(page.locator('aside.lk-dr')).toHaveCount(1);
-    /** Create's dark bar, found by its own Back control (never by the hook the cure adds), and the card. */
+    /** Create's dark bar, found by its sticky box (it draws no "Back" since DRAFT ACTIONS 8's S4: never by the hook the cure adds), and the card. */
     const read = () => page.evaluate(() => {
       const box = (el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width }; };
-      let bar = document.querySelector('button[title="Back to configuration"]');
-      while (bar && getComputedStyle(bar).position !== 'sticky') bar = bar.parentElement;
+      const bar = [...document.querySelectorAll('.lk-sheet-place > div')].find((d) => getComputedStyle(d).position === 'sticky') ?? null;
       return { bar: bar ? box(bar) : null, card: box(document.querySelector('.lk-dossier-card')), aside: box(document.querySelector('aside.lk-dr')), column: box(document.querySelector('.lk-sl-column')) };
     });
     const faults = [];

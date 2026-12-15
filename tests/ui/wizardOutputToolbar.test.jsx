@@ -59,10 +59,11 @@ function renderToolbar(props = {}) {
 describe('WizardOutputToolbar layering + controls', () => {
   test('all controls keep accessible names and stay reachable', () => {
     renderToolbar();
-    // Back is the bar's own control. "Forge again" and "New Draft" are this file's two verbs, which stand among the dossier's
-    // bookmarks' actions on a made draft (START-DRAFT-ACTIONS-2 unit 2; found there by tests/components/draftActionsInTheBox.test.jsx
-    // and e2e/draft-verbs-box.spec.js); drawn by themselves they keep their names.
-    expect(screen.getByRole('button', { name: /back/i })).toBeTruthy();
+    // The bar draws no control since DRAFT ACTIONS 8's S4 ("Back" out; the way back to the form is the bookmarks' "Change
+    // settings"). "Forge again" and "New Draft" are this file's two verbs, which stand among the dossier's bookmarks' actions on a
+    // made draft (START-DRAFT-ACTIONS-2 unit 2; found there by tests/components/draftActionsInTheBox.test.jsx and
+    // e2e/draft-verbs-box.spec.js); drawn by themselves they keep their names.
+    expect(screen.queryByRole('button', { name: /back/i }), 'no "Back" on the dark').toBeNull();
     expect(screen.queryByRole('button', { name: /forge again/i }), 'the verb has left the bar').toBeNull();
     cleanup();
     render(<><ForgeAgain handleGenerate={() => {}} /><NewDraft handleNewSettlement={() => {}} /></>);
@@ -192,13 +193,13 @@ describe('Create-view sticky chrome: occlusion root-cause guards', () => {
 
 describe('WizardOutputToolbar on a phone (order W2-f, then START-DRAFT-ACTIONS-2 unit 2)', () => {
   // The three utilities that once collapsed into the bar's "⋯" menu on a phone stand among the dossier's bookmarks' actions, which
-  // a phone reaches through the docked row's "Actions" (e2e/draft-verbs-box.spec.js); the bar's menu left with them. Back and the name
-  // keep the bar's one row.
-  test('the bar keeps Back and the name alone, with no overflow menu', () => {
+  // a phone reaches through the docked row's "Actions" (e2e/draft-verbs-box.spec.js); the bar's menu left with them. The name keeps
+  // the bar's one row (DRAFT ACTIONS 8, S4: "Back" out).
+  test('the bar keeps the name alone, with no control and no overflow menu', () => {
     renderToolbar({ isMobile: true });
-    expect(screen.getByRole('button', { name: /back/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /back/i })).toBeNull();
     expect(screen.getByText('Ashford')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /more draft actions/i })).toBeNull();
-    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
   });
 });

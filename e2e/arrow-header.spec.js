@@ -263,41 +263,46 @@ test.describe('desktop (Chromium)', () => {
     }
   });
 
-  test('on a pinned dossier toolbar the Back button is painted over the feather', async ({ page }) => {
-    test.setTimeout(60_000);
+  // RE-AIMED (DRAFT ACTIONS 8, S4; the chair's word of 22:20 UTC, replacing "on a pinned dossier toolbar the Back button is painted
+  // over the feather"): the bar draws no "Back"; its first thing is the town's name, and the guarantee holds on it. AT THE PAGE'S TOP
+  // WITHOUT A SCROLL, so that it holds whether the bar is pinned or in the flow: the point at the middle of the name's first letters
+  // belongs to the name's own element, not to the header's painting.
+  test('on a made draft, at the page\'s top, the town\'s name on the dark bar is painted over the feather', async ({ page }, testInfo) => {
+    test.setTimeout(90_000);
     await freshPage(page, { auth: MOCK_FREE_AUTH });
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/create');
-    const hero = page.locator('section[aria-label*="generator"]').first();
-    await expect(hero).toBeVisible({ timeout: 15_000 });
-    await hero.locator('button[data-settlement-size="village"]').click();
-    await hero.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first().click();
-    const back = page.getByRole('button', { name: /^Back$/ }).first();
-    await expect(back).toBeVisible({ timeout: 30_000 });
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    await expect(page.locator('[data-dark-bar]')).toBeVisible({ timeout: 40_000 });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await settleHeader(page);
-    await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
     await raf(page);
     const m = await page.evaluate((paintedAtSrc) => {
       const paintedAt = new Function(`return (${paintedAtSrc})`)();
-      const button = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Back');
-      const r = button.getBoundingClientRect();
+      const bar = document.querySelector('[data-dark-bar]');
+      const walk = document.createTreeWalker(bar, NodeFilter.SHOW_TEXT);
+      let first = null;
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.nodeValue.trim()) { first = n; break; }
+      const range = document.createRange();
+      const at = first.nodeValue.search(/\S/);
+      range.setStart(first, at); range.setEnd(first, Math.min(first.nodeValue.length, at + 3));
+      const r = range.getBoundingClientRect();
       const header = document.querySelector('.parchment-bg > header').getBoundingClientRect();
       const hangPx = parseFloat(document.documentElement.style.getPropertyValue('--sf-arrow-hang'));
       const x = r.left + r.width / 2;
       const y = r.top + r.height / 2;
       const hit = paintedAt(x, y);
       return {
-        scrollY: window.scrollY,
-        pinnedAt: button.closest('[style*="sticky"]').getBoundingClientRect().top,
-        headerBottom: header.bottom,
-        underFeather: y < header.bottom + hangPx && x < 470 * (header.height / 68),
-        painted: !!hit && button.contains(hit),
+        scrollY: window.scrollY, name: first.nodeValue.trim(),
+        at: [Math.round(x), Math.round(y)], hangFoot: Math.round(header.bottom + hangPx), hangRight: Math.round(470 * (header.height / 68)),
+        painted: !!hit && first.parentElement.contains(hit),
       };
     }, PAINTED_AT);
-    expect(m.scrollY, 'presence control: the page scrolled').toBeGreaterThan(0);
-    expect(Math.abs(m.pinnedAt - m.headerBottom), 'the toolbar is pinned flush under the band').toBeLessThanOrEqual(1);
-    expect(m.underFeather, 'presence control: the Back button sits where the feather hangs').toBe(true);
-    expect(m.painted, 'the Back button is painted over the feather').toBe(true);
+    expect(m.scrollY, 'at the page\'s top').toBe(0);
+    expect(m.name, 'positive control: the bar\'s first thing is the town\'s name').not.toBe('');
+    testInfo.annotations.push({ type: 'measure', description: `the name's point ${m.at}, the hang's foot ${m.hangFoot}, its right ${m.hangRight}` });
+    console.log(`[arrow-header] the name's point ${m.at}; the hang's foot ${m.hangFoot}, its right ${m.hangRight}`);
+    expect(m.painted, 'the town\'s name is painted over the feather').toBe(true);
   });
 
   test('print leaves out the hang layer', async ({ page }) => {

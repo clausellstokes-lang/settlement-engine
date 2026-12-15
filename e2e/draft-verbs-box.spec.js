@@ -7,7 +7,7 @@
  *     where the box does not stand, the docked row's "Actions" holds them (folded, then one press);
  * (2) EACH DOES FROM THE BOX WHAT IT DID IN THE BAR: the drawer opens over the page; a new roll is forged; New asks before an unsaved
  *     draft is discarded, then starts afresh;
- * (3) THE BAR KEEPS "BACK" ALONE among its controls, a quiet verb (unit 3): no box, its word underlined, its pressed area at the floor.
+ * (3) THE BAR DRAWS NO CONTROL (DRAFT ACTIONS 8, S4, replacing "the bar keeps 'Back' alone", a quiet verb): the name and its line alone.
  */
 import { test, expect } from '@playwright/test';
 
@@ -38,11 +38,6 @@ async function eachReached(page, holder, label) {
     expect(await topmost(c), `${label}: "${words}" is topmost at its centre`).toBe(true);
   }
 }
-const barButtons = (page) => page.evaluate(() => {
-  const bar = [...document.querySelectorAll('div')].find((d) => d.style.position === 'sticky' && Number(d.style.zIndex) === 40);
-  return [...bar.querySelectorAll('button')].map((b) => (b.getAttribute('aria-label') || b.textContent || '').trim());
-});
-
 test.describe('THE DARK BAR\'S THREE VERBS STAND IN THE BOX\'S ACTIONS', () => {
   test.beforeEach(async ({}, testInfo) => {
     test.skip(testInfo.project.name === 'mobile-safari', 'the windows are set by the case itself');
@@ -103,19 +98,18 @@ test.describe('THE DARK BAR\'S THREE VERBS STAND IN THE BOX\'S ACTIONS', () => {
   });
 
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-    test(`(3) at ${viewport.width} the bar keeps "Back" alone among its controls`, async ({ page }) => {
+    test(`(3) at ${viewport.width} the bar draws no control: the town's name and its line alone`, async ({ page }) => {
       await madeDraft(page, viewport);
-      expect(await barButtons(page)).toEqual(['Back']);
-      // "BACK" A QUIET VERB (START-DRAFT-ACTIONS-2 unit 3): no box (no fill, no border), its word underlined in the bar's light ink,
-      // and its pressed area no smaller than the look's floor for a pressed thing (2.75rem by 2.75rem).
-      const back = page.getByRole('button', { name: 'Back', exact: true });
-      const m = await back.evaluate((el) => { const cs = getComputedStyle(el); const w = el.querySelector('span') || el; const ts = getComputedStyle(w); const b = el.getBoundingClientRect();
-        return { w: b.width, h: b.height, fill: cs.backgroundColor, border: parseFloat(cs.borderTopWidth) + parseFloat(cs.borderLeftWidth), line: ts.textDecorationLine, rem: parseFloat(getComputedStyle(document.documentElement).fontSize) }; });
-      expect(m.fill, 'no fill').toBe('rgba(0, 0, 0, 0)');
-      expect(m.border, 'no border').toBe(0);
-      expect(m.line, 'its word underlined').toContain('underline');
-      expect(m.w, 'pressed area at least the floor wide').toBeGreaterThanOrEqual(2.75 * m.rem - 0.5);
-      expect(m.h, 'pressed area at least the floor high').toBeGreaterThanOrEqual(2.75 * m.rem - 0.5);
+      // THE BAR DRAWS NO CONTROL (DRAFT ACTIONS 8, S4; the chair's re-aim of 22:20 UTC, replacing "the bar keeps 'Back' alone"): on a
+      // made draft the dark bar holds no button and no link; the way back to the form is the bookmarks' "Change settings". The bar is
+      // found by its own hook wherever it stands.
+      const m = await page.evaluate(() => {
+        const bar = document.querySelector('[data-dark-bar]');
+        return { controls: [...bar.querySelectorAll('button, a[href], [role="button"], [role="link"], input, select, textarea')].map((e) => e.outerHTML.slice(0, 80)),
+          text: bar.textContent.trim() };
+      });
+      expect(m.text, 'positive control: the bar holds the town\'s name').not.toBe('');
+      expect(m.controls, 'no control on the dark').toEqual([]);
     });
   }
 });

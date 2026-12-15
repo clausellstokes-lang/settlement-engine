@@ -541,7 +541,6 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           <WizardOutputToolbar
             settlement={settlement}
             isMobile={isMobile}
-            handleBack={handleBack}
             maxWidth={PAGE_MAX}
           />
 

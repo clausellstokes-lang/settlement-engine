@@ -1,7 +1,9 @@
 /**
  * WizardOutputToolbar.jsx — sticky back-navigation toolbar.
  *
- * ON A MADE DRAFT THE BAR CARRIES BACK AND THE TOWN'S NAME (the twentieth chair's T-37 point 2 (b), START-DRAFT-ACTIONS-2 unit 2):
+ * ON A MADE DRAFT THE BAR CARRIES THE TOWN'S NAME ALONE, FIRST ON THE DARK (DRAFT ACTIONS 8, S4): "Back" is no longer drawn; the way
+ * back to the form is the bookmarks' line "Change settings" (organic/DraftActions.jsx), drawn where a form stands to go back to.
+ * BEFORE THAT THE BAR CARRIED BACK AND THE TOWN'S NAME (the twentieth chair's T-37 point 2 (b), START-DRAFT-ACTIONS-2 unit 2):
  * the three quiet utilities ("How it was made", "Forge again", "New Draft") left the bar and stand among the dossier's bookmarks'
  * actions (organic/DraftActions.jsx), after the save, the purchase and the export, in the bar's order. The two verbs this file
  * owns are exported below (`ForgeAgain`, `NewDraft`) with their own words, titles and states, and drawn there with the control
@@ -27,7 +29,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
-import { INK, INK_DEEP, MUTED, PARCH, sans, serif_, SP, HEADER_H } from '../theme.js';
+import { INK, INK_DEEP, sans, serif_, SP, HEADER_H } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 
@@ -36,19 +38,12 @@ import { formatCount } from '../../domain/formatNumber.js';
 // page scrolled. The bar's top stands this many px up under the header's foot, and the header (z 50) paints over it.
 const HEADER_SEAM_PX = 2;
 
-// "BACK" A QUIET VERB (START-DRAFT-ACTIONS-2 unit 3): the house button's box taken away, the pressed area kept at the look's floor
-// for a pressed thing (2.75rem each way) by padding; the word in the bar's light ink, underlined in its muted ink, as the kit's verb.
 // THE LOOK'S TOKENS FOR THE NAME AND ITS LINE (the page's eager variables, styles/organicVars.css): the reading and label sizes,
 // the bar's gold and its quiet ink (the mock's `--lk-bar-gold` and `--lk-bar-quiet` carry the same two tones).
 const LOOK_READING = 'var(--oc-type-body)';
 const LOOK_LABEL = 'var(--oc-type-uiS)';
 const LOOK_BAR_GOLD = 'var(--oc-field-entry)';
 const LOOK_BAR_QUIET = 'var(--oc-field-secondary)';
-
-const QUIET_VERB = Object.freeze({ minHeight: '2.75rem', minWidth: '2.75rem', padding: '0 0.5rem', border: 0, borderRadius: 0,
-  boxShadow: 'none', color: PARCH, fontWeight: 700 });
-const QUIET_WORD = Object.freeze({ textDecorationLine: 'underline', textUnderlineOffset: '0.2em', textDecorationThickness: '1px',
-  textDecorationColor: MUTED });
 
 /**
  * "FORGE AGAIN": re-rolls a fresh draft from the same config (the current draft is discarded). Drawn with the control it is handed
@@ -87,7 +82,6 @@ export function NewDraft({ handleNewSettlement, as: Control = Button }) {
 export function WizardOutputToolbar({
   settlement,
   isMobile,
-  handleBack,
   maxWidth,
 }) {
   // The hide-on-scroll flag: pure UI chrome; Back's action stays parent-owned.
@@ -129,6 +123,9 @@ export function WizardOutputToolbar({
         // a height-collapsed parent, or it would lose its sticky containing block
         // and scroll away with the dossier.
         maxWidth, marginLeft: 'auto', marginRight: 'auto', width: '100%',
+        // THE NAME FIRST ON THE DARK (DRAFT ACTIONS 8, S4; S1's rule on this tree): no "Back" before it, its left edge on the search
+        // line's, the bar's left padding the search row's inset.
+        paddingLeft: '0.5rem',
         // Pin flush below the painted arrow's shaft band on BOTH breakpoints: HEADER_H is
         // the header's own length (--sf-header-h, written by components/nav/ArrowHeader.jsx
         // from the page width), so the bar tracks the arrow's scale. zIndex 40 keeps it
@@ -146,23 +143,6 @@ export function WizardOutputToolbar({
         transition: (isMobile && hidden) ? 'transform 0.25s ease, visibility 0s linear 0.25s' : 'transform 0.25s ease, visibility 0s',
       }}
     >
-      {/* "BACK" A QUIET VERB (START-DRAFT-ACTIONS-2 unit 3, the mock's bar): no box, its word underlined in the bar's light
-          ink; its pressed area held at the look's floor by padding. Its handler and its word do not change.
-          Back is a subordinate nav/reset that discards the just-earned draft —
-          it must not out-shout the dossier or Save. Demoted to the same
-          secondary outline as the utility cluster so Save (below) stays the
-          single primary of the post-generate region; the ArrowLeft icon keeps
-          the affordance. */}
-      <Button
-        variant="ghost"
-        size="md"
-        onClick={handleBack}
-        title="Back to configuration"
-        style={QUIET_VERB}
-      >
-        <span style={QUIET_WORD}>Back</span>
-      </Button>
-
       <div style={{ flex: 1, minWidth: 0 }}>
         {/* THE NAME AND ITS LINE IN THE MOCK'S FORM (START-DRAFT-ACTIONS-2 unit 4, DRAFT ACTIONS 4; the mock's `.lk-bar__name` and
             `.lk-bar__sub`): the name in the look's reading size at 700 in the bar's gold; the line in the look's label size (12 px

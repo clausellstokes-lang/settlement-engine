@@ -139,9 +139,11 @@ describe('the dossier lands head-first', () => {
   test('toolbar → dossier, and NO "What a new roll keeps" section (owner order 2026-09-17)', async () => {
     const { container } = render(<GenerateWizard isMobile={false} />);
     const dossier = await screen.findByTestId('dossier-body');
-    const back = screen.getByRole('button', { name: 'Back' });
+    // the toolbar found by its own hook (it draws no "Back" since DRAFT ACTIONS 8's S4)
+    const bar = container.querySelector('[data-dark-bar]');
+    expect(bar, 'the toolbar stands').not.toBeNull();
     // DOCUMENT_POSITION_FOLLOWING (4): the dossier follows the toolbar.
-    expect(back.compareDocumentPosition(dossier) & 4).toBe(4);
+    expect(bar.compareDocumentPosition(dossier) & 4).toBe(4);
     // The owner: "Remove the entire section that says what a new roll keeps and any button
     // associated with that." The render above is live (the dossier present).
     expectAbsentWithAnchor(container.textContent, 'What a new roll keeps', 'dossier',

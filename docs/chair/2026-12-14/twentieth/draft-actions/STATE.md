@@ -11,7 +11,7 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
   settings": BUILT, pushed at `85ed87a0d106795074b8185d890a6f1c8fcd7af5`, mended at `bea3f6e1dbf10577b8bc8780f4eee6a40f4189e4`
   (below). (ii-a) "Export dossier": BUILT, pushed at `8f64109c376acc3ab8912c303c21257189ebffa8` (below). (ii) THE TWO REDS:
   `draft-bar-pin` RETIRED, `frameFloatingPanel` A STOP NAMING ITS FILE (below). THE REST OF S4: TRIED, NOT GREEN, LEFT OUT OF EVERY
-  PUSH (below, with what a successor needs). (iii) the close: see the RESUME PLAN (DRAFT ACTIONS 8's) at the end of this seat's record.
+  PUSH, THEN BUILT on the chair's word of 22:20 UTC (the bar; "THE REST OF S4, THE BAR" below); "Share" STOPPED on its condition. (iii) the close: see the RESUME PLAN (DRAFT ACTIONS 8's) at the end of this seat's record.
 
 ## (ii) THE TWO REDS (DRAFT ACTIONS 6's plan point 3 (d); X-1 point 3 (e); 21:57 to 22:05 UTC)
 - `tests/ui/frameFloatingPanel.test.jsx`: MEASURED FIRST. Here (`8f64109c`): 8 of 8. On a scratch merge of `8f64109c` into
@@ -133,6 +133,46 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
   (3) "the bar keeps 'Back' alone among its controls" (Back's quiet look). A test retired is a KEPT STOP (COMMON point 16, (6)). Asked:
   retire both (old beside new), or re-aim (3) to "the bar draws no control".
 
+## THE REST OF S4, THE BAR: BUILT (the chair's word of 22:20 UTC: re-aim both, retire neither; 22:13 to 22:25 UTC)
+- BUILT, as the section "THE REST OF S4, TRIED AND LEFT OUT" above writes it: `generate/WizardOutputToolbar.jsx` draws no "Back"
+  (the button, `QUIET_VERB`, `QUIET_WORD`, `MUTED` and `PARCH` from the import, the prop `handleBack` out; the head comment says so)
+  and `paddingLeft: '0.5rem'` after the `maxWidth, marginLeft: 'auto', ...` line, away from the bar's `background` line;
+  `GenerateWizard.jsx` hands the bar no `handleBack`. The way back to the form is the bookmarks' "Change settings" (i).
+- RED FIRST: `e2e/draft-bar-name-first.spec.js` (new) at 1,440 and 1,920 on a made draft: no "Back" on the dark nor anywhere on the
+  page; the name the first and top-left thing on the dark; its left within 1 px of the search line's (the input waited for visible).
+  RED on `37d30e23` at both widths ('no "Back" on the dark': 1); GREEN 2 of 2 (the name at 232 / 368, the search line at 233 / 369).
+  THE PLANT (the 0.5rem taken out): red at both ("the name's left 240 on the search line's 233"; 376 / 369); out, sha256 equal.
+- THE KILL LIST (`tests/design/deepCraftKillList.test.js`, both figures, the ceilings unmoved and red before as after): borderRadius
+  79 -> 79 (against 77); boxShadow 62 -> 61 (against 59). `QUIET_VERB`'s `borderRadius: 0` did not count in the walk; its
+  `boxShadow: 'none'` did.
+- RUNS: unit, every test file naming `GenerateWizard` or `WizardOutputToolbar` (44 files): 405 passed, 7 red, all the base's own
+  (the kill list 2, `phoneChromeFloor.census` 3, `powerKindNameReads` 1, `presumptionClasses.walker` 1). Browser
+  `draft-bar-name-first`, `draft-verbs-box`, `dossier-bookmarks-box`, `arrow-header`: 34 of 35, the one red
+  `arrow-header` "below the band the feather is painted ... main starts clear of it" (on `/terms`: "main reserves the hang at scroll
+  top", 40.8 against 106.7), THE SAME ON A CLEAN WORKTREE OF `37d30e23`: the base's own. Lint 0.
+- WORDS A READER NOW SEES (old beside new): a made draft's dark bar: "Back" (title "Back to configuration") -> nothing; the way back
+  to the form is "Change settings" among the actions, where a form stands to go back to.
+
+## SIGNED BY THE CHAIR (its message of 22:20 UTC is the N-96 signature for the two browser re-aims) AND BY THE SEAT, THE BAR
+- `e2e/draft-verbs-box.spec.js` (3): OLD "the bar keeps 'Back' alone among its controls" (the bar's buttons `['Back']`; Back's quiet
+  look: no fill, no border, underlined, 2.75rem each way) -> NEW "the bar draws no control: the town's name and its line alone" (the
+  bar by `[data-dark-bar]`: no button, link, role button or link, or field; its text not empty), at 1,440 and 390. The bar of this
+  tree draws no sigil: its name and its line of facts are its whole (said to the chair). The helper `barButtons` left unused, out.
+- `e2e/arrow-header.spec.js`: OLD "on a pinned dossier toolbar the Back button is painted over the feather" (scrolled 600; the bar
+  pinned flush; Back under the feather; the point at Back's middle Back's own) -> NEW "on a made draft, at the page's top, the
+  town's name on the dark bar is painted over the feather" (reached by "Forge a town" as this lane's cases reach it; no scroll; the
+  point at the middle of the name's first three letters belongs to the name's own element). MEASURED: that point at (248, 145), the
+  hang's foot at 107 and its right at 282, so at the top the name stands below the feather's hang; the case logs the three figures
+  and asserts the paint alone (the presence control I first wrote, "the name sits where the feather hangs", was false and is not kept).
+- BY THE SEAT (N-96, re-aims by behaviour): `tests/ui/wizardBackOrigin.test.jsx` (the output's stand-in draws "Change settings" from
+  the `draft.handleBack` it is handed): INSTANT "pressing Back keeps wizardMode null" -> "no way back to a form is handed (no 'Back',
+  no 'Change settings')"; ADVANCED "pressing Back keeps wizardMode 'advanced'" -> "pressing 'Change settings' keeps ...", its
+  assertions kept. `tests/ui/createModeAsksBeforeDiscard.test.jsx`: the same stand-in; `reachStartNewBranch` sets `wizardMode`
+  'basic' and presses "Change settings" (was the bar's Back). `tests/components/createWorkflowRail.test.jsx`: the toolbar found by
+  `[data-dark-bar]` (was by Back). `tests/ui/wizardOutputToolbar.test.jsx`: "all controls ..." asserts no "Back" (was Back present);
+  "the bar keeps Back and the name alone" -> "the bar keeps the name alone, with no control" (buttons 1 -> 0).
+  `e2e/dossier-bookmarks-box.spec.js` 390: the bar found by its sticky box in `.lk-sheet-place` (was by Back's title).
+
 ## "SHARE", MEASURED AND STOPPED (22:06 to 22:09 UTC; nothing of it pushed): a measure that refutes the plan (COMMON 16, (8))
 - THE CHAIR'S WORD OF 21:52 UTC (read 22:06): (0) and (i) with its mend accepted; the choice (the underline on the keyboard's focus)
   KEPT; a section link's own focus sign is the links' sign builder's, not this lane's; the allowance stops builders about 23:30 UTC.
@@ -160,7 +200,8 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
    settings" as ruled (A) (`85ed87a0`, mended `bea3f6e1`); (ii-a) "Export dossier" (`8f64109c`); (ii) `draft-bar-pin` retired and
    `frameFloatingPanel` measured (`c590ad8d`).
 3. NEXT, IN ORDER, each pushed alone with one line to the chair holding the full sha:
-   (a) THE REST OF S4, as the chair answers (2). The build is written out above ("THE REST OF S4, TRIED AND LEFT OUT"): in
+   (a) THE REST OF S4: THE BAR IS BUILT (above, "THE REST OF S4, THE BAR"); what follows is kept as its record. NEXT is "Share",
+       as the chair answers question (3) below. The build is written out above ("THE REST OF S4, TRIED AND LEFT OUT"): in
        `generate/WizardOutputToolbar.jsx` take out "Back", `QUIET_VERB`, `QUIET_WORD`, `MUTED` and `PARCH` from the import, the prop
        `handleBack`; add `paddingLeft: '0.5rem'` after the `maxWidth, marginLeft: 'auto', ...` line (KEEP THE HUNK AWAY FROM THE BAR'S
        `background` LINE: the ground's builder holds that declaration; DOSSIER GROUND 9's lane is not merged here); in
