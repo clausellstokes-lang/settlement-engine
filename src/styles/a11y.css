@@ -156,3 +156,30 @@ input[type="radio"],
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+
+/* THE LINK'S SIGN (the owner, 2026-12-15: every link bolds or pops when the pointer is on it). ONE RULE for the
+ * whole site, on hover where a pointer can hover and on the keyboard's focus: the link takes the full ink of its
+ * ground (the paper's pale on a dark ground), a hair-wide stroke of that same colour (the link's width does not
+ * change, so neither it nor its neighbours move), and an underline in that ink. A short fade; none under reduced
+ * motion (the floor above). Not the header's painted menu, a button, the sign-in sheet. */
+:root { --sf-link-ink: var(--oc-ink-deepest); }
+.oc-field, .lk-db, [data-testid="legal-ribbon-row"] { --sf-link-ink: var(--sem-page-bg); }
+:where(a[href], [role="link"]):not([data-sf-arrow-header] *):not(.sg-signin-sheet *) {
+  transition: color 120ms ease-out, text-decoration-color 120ms ease-out, -webkit-text-stroke-color 120ms ease-out;
+}
+@media (hover: hover) {
+  :where(a[href], [role="link"]):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):hover {
+    color: var(--sf-link-ink);
+    -webkit-text-stroke: 0.025em var(--sf-link-ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--sf-link-ink);
+    text-underline-offset: 0.15em;
+  }
+}
+:where(a[href], [role="link"]):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):focus-visible {
+  color: var(--sf-link-ink);
+  -webkit-text-stroke: 0.025em var(--sf-link-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--sf-link-ink);
+  text-underline-offset: 0.15em;
+}

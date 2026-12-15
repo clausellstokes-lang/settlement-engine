@@ -2,6 +2,58 @@
 
 Each successor writes its part first; the earlier seats' parts stand below, unchanged, as their record.
 
+## DOSSIER GROUND 10
+
+Brief: the seating message of the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`), two units on the fast track
+(X-7, points 2 (c) to (i)): C3 (the joint), then THE LINK'S SIGN. Start file sha256 `53f5e946...6647f2`, matched; the lane's tip
+read by name `bbb8f2a4731be0354152aff9e2ed2f28825899fb`, equal to the seating message.
+
+### UNIT 1, C3: PUSHED BY DOSSIER GROUND 9 AFTER ITS CLOSE (`bfffa504`); THIS SEAT'S OWN C3 DROPPED (the chair, 23:11 UTC)
+
+This seat applied the same patch and ran the generator (its tree equal to `bfffa504` in code); its push was refused (the lane had
+moved), and by the chair's word its commit was dropped and the branch stood at `bfffa504`. Not cured tonight (the chair). LOOKED AT once, 1,440 and 390 by 844, a made draft and a saved page (scratch pictures, not
+pushed): the dark's foot is a torn cloud onto the paper on both faces, no straight line; the box (left side) stands under the
+dark's foot, clear of it; the phone faces read as before. By name: `washOutlines`, `dossierBookmarks` green.
+
+### UNIT 2, THE LINK'S SIGN: ONE RULE at the end of `src/styles/a11y.css` (the global floor, imported once from main.jsx)
+
+`:where(a[href], [role="link"])`, not inside the header's painted menu (`[data-sf-arrow-header]`) nor the sign-in sheet
+(`.sg-signin-sheet`): under `@media (hover: hover)` on `:hover`, and on `:focus-visible`: `color`, a `-webkit-text-stroke` of
+0.025em and an underline at 0.15em, all in `--sf-link-ink`; a 120 ms fade on colour (reduced motion: the floor's own 1 ms rule).
+`--sf-link-ink` is `--oc-ink-deepest`, and the paper's pale (`--sem-page-bg`) on the dark grounds `.oc-field`, `.lk-db` (the
+dossier's dark bar) and the footer ribbon (`[data-testid="legal-ribbon-row"]`). LOOKED AT 1,440 with the pointer on a link: the
+landing (footer "Terms": pale, bolder), a settlement page (the rail's "Systems health": inked, underlined), Create, the Library.
+
+### CHOICES MADE, FOR STRIKING
+
+- The rule's home is `a11y.css` (the global floor that already holds the focus ring and the links' target floor); no file
+  named "kit" exists.
+- The stroke 0.025em (a hair at 16 px); the underline offset 0.15em (the site grammar's own); fade 120 ms.
+- The dark grounds named by hand: `.oc-field`, `.lk-db`, the footer ribbon. Any other dark ground gets the dark ink.
+- The share panel (`ShareToGallery.jsx`) carries no class to exclude it by: the rule reaches its links, if any (not touched).
+
+### TO FIX AFTERWARDS
+
+- C3 (a): the saved page at 1,440, box at the RIGHT, a list too long for the spot: lifted to 208 by T-51, its first line inside
+  the dark's foot band ((ii) 75, (v) a row at 208). Not cured (the chair, 23:11 UTC: not tonight). Cure to try: the outer kill on its own
+  earlier ramp WITH a horizontal fade into the card's edge.
+- C3 steps owed, none run: (b) the 1,920 runs and the left-side runs; (c) the base red-first run of the joint case on
+  `f440710a`; (d) the first paint's three figures; (e) the pictures (both faces, 1,440 and 1,920, pale and dark, rest and 300);
+  (f) the 12 px outset at the corners above the bar, by eye. `e2e/dossier-bar-box-joint.spec.js` not run this seat.
+- LINKS THE ONE RULE DOES NOT REACH: (1) a link whose colour is set inline (`style={{ color }}`): its colour does not change,
+  the stroke and underline do; (2) controls drawn as words that are `<button>`s (`.lk-verb`, `.lk-houses-verb`, the rail's
+  "Forge again", "Start over", the bar's "Back", the mobile "Actions"), which go somewhere or open something but are buttons;
+  (3) the header's painted menu (excluded by ruling); (4) any link on a dark ground not named above (it inks dark);
+  (5) links inside the sign-in sheet (excluded by ruling). No look test run for the rule beyond the by-name set.
+
+### RESUME PLAN (DOSSIER GROUND 10; a successor on another account starts here alone)
+
+1. Fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the chair's file X-1 onward (X-7: the fast
+   track), then this file.
+2. C3 is PUSHED (`bfffa504`, DOSSIER GROUND 9; `C3-WIP.patch` beside this file is already in the tree: do not apply it). THE
+   LINK'S SIGN is PUSHED.
+3. Next: TO FIX AFTERWARDS above, in order, as the chair names.
+
 ## DOSSIER GROUND 9
 
 Brief: the seating message of the twenty-first chair (`seats/SEAT-DOSSIER-GROUND-9.txt` beside the others on the record):
