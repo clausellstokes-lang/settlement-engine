@@ -29,6 +29,19 @@ for (const stub of [
   '../../src/components/settlementDetail/SettlementDossierHero.jsx',
   '../../src/components/settlementDetail/SettlementDetailActions.jsx',
 ]) vi.doMock(stub, () => ({ default: () => null }));
+// The slip of a printed file's error (part 2.11, LOOK PANELS B 2): the export's sheet stands in as a stub that runs the
+// export once on mount where a case asks it, and the printer fails, so the page sets its own error line.
+const exportRun = vi.hoisted(() => ({ on: false }));
+vi.doMock('../../src/components/settlement/ExportSheet.jsx', async () => {
+  const { useEffect } = await import('react');
+  return { default: function ExportSheetStub({ onExport }) {
+    useEffect(() => { if (exportRun.on) onExport('full'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    return null;
+  } };
+});
+vi.doMock('../../src/utils/generateSettlementPDF.js', () => ({
+  generateSettlementPDF: () => Promise.reject(new Error('the press jammed')),
+}));
 
 const storeState = {
   hydrateAiFromSave: vi.fn(), hydrateFromSave: vi.fn(), revertCurrentToRaw: vi.fn(() => Promise.resolve()),
@@ -136,4 +149,21 @@ describe("the link's own card (SettlementDetailLinkNeighbourCard.jsx) in the new
     expect(root.textContent).toBe('No other saved settlements to link.');
     expect(boxedInline(root).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
   });
+});
+
+describe("the slip of a printed file's error on the saved page, in the new look", () => {
+  for (const editMode of [true, false]) {
+    test(`on the ${editMode ? 'edit' : 'read'} face: the error in words on a page of the kit, in the rubric ink, no box`, async () => {
+      exportRun.on = true; storeState.editMode = editMode; storeState.canExport = () => true;
+      try {
+        const { view } = await mountEditFace();
+        const line = await view.findByText(/the press jammed/);
+        const page = line.closest('.lk-page');
+        expect(page, 'a page of the kit').not.toBeNull();
+        expect(line.classList.contains('lk-edit-alert'), 'the rubric ink, by class').toBe(true);
+        expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+        expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
+      } finally { exportRun.on = false; storeState.editMode = true; delete storeState.canExport; }
+    });
+  }
 });

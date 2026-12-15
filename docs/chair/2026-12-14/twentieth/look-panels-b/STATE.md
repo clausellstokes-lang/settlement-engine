@@ -126,7 +126,16 @@ session screen but its faith block. 6. The close.
     `proseNumerics` the base's same three reds, its four rows of this file re-aimed by line alone (129 to 113, 131 to
     115, the lines read unchanged); `observedShapeReaders.walker` the base's 6. The panel no longer reads the
     `relColors` it is handed (the dot and the chip's hue leave); `SettlementDetail.jsx` still hands it and is not
-    touched for it.
+    touched for it. Pushed `29f5c95c4`.
+  - 2.11 the slip of a printed file's error (`SettlementDetail.jsx`'s two inline slips, after each `ExportSheet`;
+    faces: the maker's saved page, its edit face and its read face; no reader's page mounts `SettlementDetail.jsx`, no
+    case under `tests/security` names it): each a line in the rubric ink (`lk-edit-alert`) on a page of the kit, no
+    fill, no edge, no stripe; the words are the page's own error as before. Guard: two cases in
+    `tests/components/lookPanelsEditFace.test.jsx` (the export's sheet stubbed to run the export once, the printer
+    failing, export access granted inside the case alone), red 2 of 2, green after; one plant (a fill put back on the
+    slip) reddened 1 and is out, sha256 equal (`06bc27979512b53d4fc692bcdf38e38336a449e65bffd90f73a61dca4d3c2a2b`).
+    Named, green: the 41 files naming the saved page, the card or the error's words, with the guard and the two
+    registers: 42 files, 340 cases, 28 skipped (the files' own). Raw colours 1083, unmoved by the walk.
 
 ## FOR THE OWNER
 
@@ -170,6 +179,8 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 | `src/components/settlement/WhatChangedPanel.jsx` | 2.8: a page of the kit; theme, mobile and ink imports out, the kit's in |
 | `src/components/settlement/NarrativeArchivePanel.jsx` | 2.9: a page of the kit; the icon, Button, EmptyState, theme and mobile imports out |
 | `src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx` | 2.10: a page of the kit; theme and mobile imports out, the kit's in; the `relColors` prop no longer read |
+| `src/components/SettlementDetail.jsx` (again) | 2.11: the two slips of a printed file's error a line of the kit; `swatch` out of the theme import. MEETS any lane that edits the same two blocks after each `ExportSheet` |
+| `tests/components/lookPanelsEditFace.test.jsx` (again) | 2.11: the export's sheet and the printer stubbed for the slip's two cases |
 | `tests/lint/.prose-numerics-baseline.json` | four rows of the network's effects re-aimed by line (129 to 113, 131 to 115); a line-keyed register: the joiner regenerates nothing for it |
 | `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the rows of `AIInlineCard.jsx`, `CoherencePanel.jsx`, `PendingIntentions.jsx` deleted (the honesty arm asks it) |
 
@@ -213,22 +224,19 @@ base and after 2.8); not taken by this seat.
 
 ## NOT BUILT, BY NAME
 
-Part 2's last panel: the slip of a
-printed file's error; part 3 (the card of a regeneration's changes and the versions' comparison panel); part 4 (the
+Part 3 (the card of a regeneration's changes and the versions' comparison panel); part 4 (the
 edit shell); part 5 (the session screen but its faith block); part 6 (the close: `tests/lint` and `tests/design`
 whole, and the first paint's three figures, which this lane has not measured).
 
 ## RESUME PLAN
 
 A successor on another account starts alone from here. LOOK PANELS B 1 closed at its line with part 2's first seven
-panels pushed (2.1 to 2.7). LOOK PANELS B 2 goes on: 2.8 to 2.10 pushed (the last at this file's commit).
+panels pushed (2.1 to 2.7). LOOK PANELS B 2 goes on: 2.8 to 2.11 pushed (the last at this file's commit): part 2 is whole.
 1. Read on `lane/chair-2026-11-08`: COMMON-TWENTIETH.md, `prompts/START-LOOK-PANELS-B-1.txt`, the start file it points
    to (`START-LOOK-PANELS-1.txt`), LOOK-ALL-COMMON.txt, and the chair's entries naming LOOK PANELS B 1 (T-41 and after).
 2. Fetch this branch; `npm ci`. The base figures above stand for this tip (N-96 (d)); raw colours 1083; the kill
    list's two fallen ceilings red as listed.
 3. THE NEXT UNITS, in order, each a commit of its own pushed alone:
-   - 2.11 the slip of a printed file's error: the two identical inline slips in `SettlementDetail.jsx` (the edit face's
-     and the read face's, after each `ExportSheet`): a line in the rubric ink on a page of the kit, no box.
    - then part 3 (the card of a regeneration's changes, which both the versions' comparison and the session's notices
      mount; then `settlement/VersionDiffView.jsx`, which the seating message makes this lane's: say which faces mount
      it first; Versions' tab on `lane/look-notes-b-2026-12-15` mounts it and is not opened), part 4 (the edit shell),

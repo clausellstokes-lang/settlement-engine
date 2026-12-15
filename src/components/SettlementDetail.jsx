@@ -78,7 +78,7 @@ import { ConfirmDialog } from './primitives/Dialog.jsx';
 import NetworkEffectsPanel from './settlementDetail/SettlementDetailNetworkEffectsPanel.jsx';
 import LinkNeighbourCard from './settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
 import SettlementDetailEditNames from './settlementDetail/SettlementDetailEditNames.jsx';
-import { INK, MUTED, SECOND, BORDER, CARD, sans, serif_, FS, swatch } from './theme';
+import { INK, MUTED, SECOND, BORDER, CARD, sans, serif_, FS } from './theme';
 import { REL_HEX } from '../domain/display/relationshipColors.js';
 import '../styles/organicDevices.css';
 import '../styles/organicEditStack.css';
@@ -686,10 +686,12 @@ export default function SettlementDetail({
         onExport={handlePdfExport}
         onExportFoundry={foundryEnabled ? handleFoundryExport : undefined}
       />
+      {/* The slip of a printed file's error (LOOK PANELS B 2, part 2.11): a line in the rubric ink on a page of the kit, no
+          box; pinned in tests/components/lookPanelsEditFace.test.jsx. */}
       {pdfError && (
-        <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8b0b0',borderLeft:`3px solid ${swatch.danger}`,padding:'10px 12px',marginBottom:12,color:swatch.danger,fontSize:FS.sm,fontFamily:sans}}>
-          {pdfError}
-        </div>
+        <Surface className="lk-page lk-edit-panel">
+          <p className="lk-edit-alert">{pdfError}</p>
+        </Surface>
       )}
 
       {/* Neighbour links — moved out of the always-visible header into its own
@@ -781,10 +783,11 @@ export default function SettlementDetail({
             onExport={handlePdfExport}
             onExportFoundry={foundryEnabled ? handleFoundryExport : undefined}
           />
+          {/* The same slip on the read face (part 2.11). */}
           {pdfError && (
-            <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8b0b0',borderLeft:`3px solid ${swatch.danger}`,padding:'10px 12px',marginBottom:12,color:swatch.danger,fontSize:FS.sm,fontFamily:sans}}>
-              {pdfError}
-            </div>
+            <Surface className="lk-page lk-edit-panel">
+              <p className="lk-edit-alert">{pdfError}</p>
+            </Surface>
           )}
           {/* SystemStateBar (the raw "Settlement State" engine snapshot),
               the Provenance card (seed / timestamps / campaign link), the
