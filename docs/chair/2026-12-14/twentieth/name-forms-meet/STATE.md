@@ -284,3 +284,159 @@ this lane's tip and at the merged lane's tip, `node_modules` linked; the merged 
    East-Asian-inspired. Then `lowerhead.mjs` on the merged tree, by row and by part, to the chair (T-4 point 4 (c)'s case lives in the
    Arabic-inspired row); build nothing of it before the chair rules.
 5. Never: wiring or re-ruling a row, the strays' unit, one people a town, the culture to be made two, the meeting with the join.
+
+# NAME FORMS MEET 3
+
+A builder seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe), the successor of NAME FORMS MEET 2 by pointer, on this
+lane, its one writer: THE LAST MEETING. Seated at about 05:00 UTC on 2026-12-15. Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-NAME-FORMS-MEET-3.txt` on the record at `0b169ca0c018`, its sha256 `3a43dc7d...a1cccf`
+matched. Read: COMMON-TWENTIETH whole, the start file and its pointers (START-NAME-FORMS-MEET-2 and START-NAME-FORMS-MEET-1) whole,
+T-20 point 3, T-22 point 6 (c), T-38, T-39 point 7, the later entries naming this seat, this STATE whole, the third lane's STATE (every
+section FOR THE ONE WHO MERGES, and C 5's whole), PROBES.md.
+
+## THE BASE (first message at 05:06 UTC, asking nothing)
+
+- This lane read by name: `a44b00713b2e5372900194357aaaa4da6378027e`, equal to HEAD. Deepened.
+- The third lane read by name: `04993de898ecf1d854ab79ea859e519e43041df1`, EQUAL to the sha T-20 point 3 (c) and MEET 2's plan name.
+- `npm ci` exit 0. The base's figures and reds: MEET 2's, taken as mine (COMMON point 16 (d)).
+
+## MEETING 3, THE THIRD LANE (`lane/name-forms-c-2026-12-14` at `04993de898ecf1d854ab79ea859e519e43041df1`): MERGED AND PROVED
+
+Git's own merge (`git merge --no-ff`, conflicts shown with diff3), merge base `cf1a376991c1`: merge `dff0d36f4`, the pins `7526427a9`.
+NINE CONFLICTS, each resolved by keeping every lane's rows and hunks:
+- `src/data/people/nameFormRows.js`: both lanes' imports (ours, then the Arabic and the Steppe pools); `FormKind` the union (ours, then
+  `family`, `tribe`, `kunya`, `honorific`, `client`, `clan`); `FormColumns` ours (the third lane kept the base's); the row blocks
+  (ours: Celtic, Slavic, Greek, South-Asian, Mesoamerican; then the Arabic and the Steppe); `NAME_FORM_ROWS` all ten.
+- `src/data/people/nameForms.js`: the doc lines (`dayNames`, then `leading` and `kin`); `NameParticle` with `after?: 'father'`;
+  `NameDeclarations` with `dayNames`, `leading`, `kunya` and `kin`.
+- `src/data/people/nameParts.js` (THE SHARED READER, read whole after the merge): rule 3's and rule 5's words both lanes'; the day sets
+  beside the leads and the kin in `closedSetsOf` and its return; step 5: the third lane's kin read first (a name's whole rest a
+  declared kin), then the particles with ours' skip of a particle declared `after: 'father'`. The two lanes' "of the" stand as C 4's
+  section says: the kin only where the whole rest is "of the" and a declared clan, the Greek-inspired particle only inside a father's
+  second part.
+- `src/generators/people/nameMaker.js`: `makeName`'s four branches (`devi`, `nahua`, `arabic`, `steppe`: each row's own marker, no
+  pool holds two); `plainName`, `mesoamericanBlockOf`, `mesoamericanName`, then `arabicName`, `steppeName`.
+- Tests, each lane's own rows kept: `faceHonorificsHolder` (r2r-village-5 and r2r-town-10 the third lane's, r2r-thorp-0 twice and
+  r2r-hamlet-43 ours), `nameParts.test` (the third lane's `father` reading of "ibn" beside ours' `todays` of the declared two-word
+  given names), `holderTitleForms` KEEP (r2r-town-19 the third lane's, r2r-hamlet-11 and r2r-city-1 ours), `personRenameHeldForms`
+  (town297 the third lane's saved record, city15 ours), `personRenameAiCopyBar` (ours, then set below).
+- Auto-merged, read by the proof: `personRenameReachesSentences`, `bar2People2Trade`, `bar3People2Rows`, `bar3PeopleTies`.
+
+THE STOP (sent 05:40 UTC) AND ITS RULING. The rename bars' bracketed people fell to 20 on the merged tree (76 at the base, 122 at the
+third lane's tip), under T-20 point 3 (b)'s floor of fifty. RULED by the chair's message of 05:45 UTC (its next entry carries it),
+T-20 point 3 (b) AMENDED BY NAME for this last meeting: the exact pins to what the merged tree gives, the references at narration
+counted again, THE FLOOR TEN in the test's own form; ON ONE CONDITION, proved before the push: a table by culture showing every fall
+stands in a culture whose rows draw no whole name twice on the merged tree, and no culture's count falls for another cause.
+
+THE CONDITION, PROVED (`bracket.mjs`, the K12-S13 corpora C and V by the test's own seeds and configs, 128 towns; a bracketed person a
+name with a bracketed qualifier, as the test reads it):
+
+| culture | towns | base `a44b0071` | third lane `04993de8` | merged |
+|---|---|---|---|---|
+| arabic | 12 | 25 | 0 | 0 |
+| celtic | 6 | 0 | 11 | 0 |
+| east_asian | 11 | 20 | 20 | 20 |
+| germanic | 10 | 0 | 0 | 0 |
+| greek | 14 | 0 | 29 | 0 |
+| latin | 7 | 0 | 0 | 0 |
+| mesoamerican | 16 | 0 | 31 | 0 |
+| norse | 21 | 0 | 0 | 0 |
+| slavic | 8 | 0 | 16 | 0 |
+| south_asian | 9 | 0 | 15 | 0 |
+| steppe | 14 | 31 | 0 | 0 |
+| **all** | 128 | 76 | 122 | 20 |
+
+Every culture with a row on the merged tree holds NO bracketed person there (its rows draw no whole name twice in a town); each fall
+stands in such a culture and in no other; the one culture named by today's rule, the East-Asian-inspired, holds 20 at every tree. NO
+CULTURE FALLS FOR ANOTHER CAUSE.
+
+THE PROOF OF THE MEETING (the pointer's point 3):
+- (a) EVERY ROW'S GUARANTEE FILE BY NAME, green on the merged tree: `nameFormsGuarantee` 4/4, `nameRowsGermanic` 7/7, `nameRowsNorse`
+  10/10, `nameRowsLatin` 20/20, `nameRowsCeltic` 8/8, `nameRowsSlavic` 12/12, `nameRowsGreek` 10/10, `nameRowsSouthAsian` 17/17,
+  `nameRowsMesoamerican` 19/19, `nameRowsArabic` 24/24, `nameRowsSteppe` 18/18; and `nameParts` 38/38, `nameSeatsByBirth` 6/6,
+  `familyNameOfForms` 4/4, `namingSignedSwaps` 3/3, `security/doorFormsWithheld` 14/14, `councilSeatsOfTheKind` 4/4,
+  `personRenameReachesSentences` 37/37; `nameHoldsItsRole` 1/3, its two reds the base's and the third lane's own.
+- (b) BIRTHS, BYTE FOR BYTE (`probe.mjs`, 1,050 births a tree): Arabic 90/90 and Steppe 112/112 beside the third lane's tip; Celtic
+  91/91, East-Asian 97/97, Germanic 99/99, Greek 97/97, Latin 93/93, Mesoamerican 85/85, Norse 88/88, Slavic 94/94, South-Asian
+  104/104 beside the base. NO BIRTH MOVES BY THE MEETING.
+- (c) THE READER'S PARITY (`names.mjs` over the three trees' makers and births, `read.mjs` on each, `parity.mjs`): 106,614 names, each
+  read on the merged tree as on its own lane's tree: EQUAL, every one. Each of the ten makers gives on the merged tree exactly the names
+  it gives on its own lane. The third lane's reader adds the key `lead` to a reading (null where no leading part): a reading of a tree
+  without the key is compared with `lead: null`. 10,704 of the third lane's names read otherwise on the base's reader and 4,981 of the
+  other rows' names read otherwise on the third lane's reader (each lane's own hunk, kept). No reading breaks, so no arm is red first.
+- (d) THE EDGE GUARD by name: 2 of 3 red, the base's own. THE THREE GATES: in the push's hook.
+- THE NAMED FILES (49: every test file either lane touched since the merge base, every row's guarantee, the base's reds' files, the
+  rename bars, the edge guard; their list in the RESUME PLAN), run on the three trees: the base 63 red, the third lane's tip 61, the
+  merged tree 70 before the pins and 65 after. EVERY ONE OF THE 65 IS RED AT THE BASE OR AT THE THIRD LANE'S TIP, its own (case by case
+  by `vtcmp.mjs`), but ONE whose title joins both lanes' names (`styledTitleOnRows` r2r-town-19 with r2r-city-3, below), whose
+  failing assertion is the base's.
+
+## SIGNED BY THE SEAT (N-96) AND BY THE CHAIR'S RULING (NAME FORMS MEET 3)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `personRenameAiCopyBar` | K12-S13, the bracketed people, 76 | 20 | the chair's ruling of 05:45 UTC (T-20 point 3 (b) amended by name) |
+| `personRenameAiCopyBar` | K12-S15, the floor after the lost card, more than 70 | more than 10 (20 people) | the same ruling, the floor ten |
+| `personRenameAiCopyServerBar` | (1) the bracketed people 76 | 20 | the same ruling |
+| `personRenameAiCopyServerBar` | (4) the put-back 75 | 19 | the same ruling, the same one not back |
+| `personRenameAiCopyServerBar` | (1) the references at narration 21 | 10 | the same ruling, counted again |
+| `bar3PeopleTies` | r2r-hamlet-34, Vangchug Jadaran and Günji Barlas (the alliance's twin) | r2r-hamlet-83 (norse), "Ogmund and Ketil the Merry are allies because ..." | the same cards by id (`tie_npc_seat`) draw another line; the lowest r2r-hamlet of any culture but the East-Asian-inspired whose alliance prints the twin and nowhere the refused claim (the chair's point 4) |
+| `bar3PeopleTies` | KEEP r2r-hamlet-58, Burmaa Jalayir and Ügedei Jalayir (the vote line) | r2r-hamlet-8 (arabic), "Abu Sharif Amir and Amir ibn Harun sit on opposite sides ..." | the same cards by id (`tie_npc_peat_cutter`) draw another line; the lowest r2r-hamlet of any culture but the East-Asian-inspired where the vote line prints (the chair's point 4) |
+
+THE PLANTS (the chair's point 4; `bar3PeopleTies` stands under `tests/generators`, not the security folder): the refused claim set to a
+fragment of the twin ("Ogmund and Ketil the Merry are allies") and the kept line's two names swapped: each reddened its own case alone
+(EXCLUSION, and "expected ... to contain"); taken out, the file's sha256 `4c10864187ccce11` before and after.
+
+## LISTED FOR THE JOIN'S ONE SIGNING (never taken again by this seat)
+
+MEET 1's and MEET 2's lists stand. With them: THE RENAME BARS' FLOOR, old beside new: more than 70 (MEET 2) to MORE THAN TEN, with the
+three exact counts 20, 19 and 20 (and the references 10), signed by the chair's ruling of 05:45 UTC.
+
+## NAMED, NOT BUILT
+
+- FOR THE JOINER: `styledTitleOnRows` "r2r-town-19: Günji daughter of Belgütei is the abbess; r2r-city-3: Kleonike Kamytzes is the
+  senior abbess", red at the base by its city-3 half: the Greek-inspired row renamed the card (`npc_multiple_monasteries`, now "Kallippe
+  daughter of Akoumenos", the senior abbess still); its cure is a re-aim to the same card, not a re-pick, so by the chair's point 5 it
+  stands named. With it the base's own `styledTitleOnRows` r2r-town-15 (no woman lord there on the merged tree).
+- FOR THE JOINER: `holderTitleForms` KEEP, red at the third lane's tip, its own: r2r-village-5 "Jassim al-Farabi", the same card
+  (`npc_river_ferry`) "Adel al-Hudhali" under the Arabic-inspired row (C 3 re-pinned it in `faceHonorificsHolder` and not here).
+- FOR THE CULTURES' BUILDER (the chair's point 3): when the East-Asian-inspired rows are made again, the bars lose their last drawn
+  repeats. FROM THAT CHANGE ON THE BARS' CASES STAND ON A TOWN MADE FOR THEM, two people given one whole name by the test's own hand,
+  built with that change and red first.
+- WAITING ON THE JOIN, by name: every red of the base's and of the lanes' own listed above and in MEET 1's and MEET 2's lists; the
+  goldens and stored figures; the meeting of this lane with the join (N-117 point 7 (d)).
+
+## A LOWER-CASE OPENING PART AT A SENTENCE'S HEAD (T-4 point 4 (c)), MEASURED AFTER THE LAST MEETING, NOT BUILT (by message)
+
+`lowerhead.mjs` on the merged tree at `7526427a9`: the census's banked r2 720 and ten fresh a size of each of the ten rows, 1,320 births
+(Arabic 120, Celtic 121, East-Asian 67, Germanic 129, Greek 127, Latin 123, Mesoamerican 115, Norse 118, Slavic 124, South-Asian 134,
+Steppe 142).
+- A SENTENCE OF PROSE THAT OPENS WITH A LOWER-CASE PART OF A PERSON'S NAME: NONE, in every row. The Arabic-inspired row, where the case
+  lived (NAME FORMS C 2 measured three in eighteen births on its lane): 0 in 120 births; its parts stand inside sentences ("ibn" 4,388
+  times, "bint" 3,732, the "al-" names of belonging and trade in the thousands) and never at a head.
+- THE PROBE'S ONLY MATCHES, 80 strings in 64 births, all South-Asian-inspired, are no sentence: a whole label or key that equals the
+  trade word of a "<given> the <trade>" name ("the tailor", "the bowyer" as a role; "tailor_s_guild", "furrier_s_district",
+  "tanner_established" as keys; "bowyer & fletcher" as a name of a trade). The capitalised forms likewise ("Tailor", "Carpenter", one
+  "The weaver is near breaking ..." whose subject is the role, not the name).
+- A person of such a name opens a sentence by the given name or the whole name (the later mention's word at a head: Arabic 4,822,
+  Steppe 9,205, South-Asian 8,298, Greek 8,543, Celtic 3,852, Norse 1,606, Slavic 1,182, Latin 897).
+
+## RESUME PLAN (NAME FORMS MEET 3's, current at this push: a successor on another account starts here alone)
+
+Read COMMON-TWENTIETH, START-NAME-FORMS-MEET-3 and its pointers, this STATE whole, the chair's entries newer than T-43 naming this seat
+or lane (the entry carrying the ruling of 05:45 UTC on 2026-12-15 above all). Copy the probes from PROBES.md outside the repository.
+1. DONE AND PUSHED: every meeting of the name forms' lanes. MERGED: the second lane at `f185919a9a08` (MEET 1), the fourth at
+   `f49c45b2fea3` (MEET 2), the third at `04993de898ec` (MEET 3, merge `dff0d36f4`, pins `7526427a9`); each proved. The rename bars
+   set at the last meeting (20, 19, references 10, floor ten). `lowerhead.mjs` measured after the last meeting and sent.
+2. NOTHING OF THE POINTER'S UNITS IS LEFT. The strays' unit, one people a town, the culture to be made two and the meeting with the join
+   are NOT this lane's. THE LANE REACHES THE JOINER ONLY ON THE CHAIR'S WORD (N-117 point 7 (d)), after the chair has read this close.
+3. FOR THE CULTURES' BUILDER: when the East-Asian-inspired rows are made again, the rename bars' cases stand on a town made for them,
+   two people given one whole name by the test's own hand, built with that change and red first (the chair's ruling, point 3).
+4. THE NAMED FILES OF THIS MEETING (49, under `tests/`): architecture/engineCoreLazyEdge.test.js components/handlerNotCrossed.test.jsx data/faceHonorificsHolder.test.js data/namingSignedSwaps.test.js data/people/nameParts.test.js domain/bar4PeopleKinds.test.js domain/nameHoldsItsRole.test.js domain/personRenameReachesSentences.test.js domain/powerRenameTensionKeyed.test.js domain/storedTitleHonorific127.test.js domain/tailCrisisBatch3.test.js domain/tonightConcreteFirst.test.js domain/voices/familyNameOfForms.test.js foundry/journalPrintsTheTabsLeaf.test.js generators/bar2People2Trade.test.js generators/bar3People2Rows.test.js generators/bar3PeopleTies.test.js generators/generationForkCensus.test.js generators/people/councilSeatsOfTheKind.test.js generators/people/goalSentencesOnceInTown.test.js generators/people/handlerPoolAdmits.test.js generators/people/holderTitleForms.test.js generators/people/nameFormsGuarantee.test.js generators/people/nameRowsArabic.test.js generators/people/nameRowsCeltic.test.js generators/people/nameRowsGermanic.test.js generators/people/nameRowsGreek.test.js generators/people/nameRowsLatin.test.js generators/people/nameRowsMesoamerican.test.js generators/people/nameRowsNorse.test.js generators/people/nameRowsSlavic.test.js generators/people/nameRowsSouthAsian.test.js generators/people/nameRowsSteppe.test.js generators/people/nameSeatsByBirth.test.js generators/people/seatHolderCard.test.js generators/people/styledTitleOnRows.test.js generators/tailTies2Batch1.test.js generators/tailTies3Batch1.test.js lint/namesInSentences.walker.test.js lint/proseWiringCensus.walker.test.js property/dossierProseManifest.test.js property/generatorGoldenMaster.test.js property/generatorGoldenMasterLit.test.js security/doorFormsWithheld.test.js store/personRenameAiCopyBar.test.js store/personRenameAiCopyServerBar.test.js store/personRenameGuard.test.js store/personRenameGuardWide.test.js store/personRenameHeldForms.test.js.
+   On the merged tree 65 red, each red at the base or the third lane's tip but the `styledTitleOnRows` case named above.
+
+## THE CLOSE (NAME FORMS MEET 3)
+
+`NAME FORMS MEET 3 BUILT`: the last meeting made, the third lane merged at `04993de898ec` (merge `dff0d36f4`), proved, its pins made
+again as the chair's ruling of 05:45 UTC sets them (`7526427a9`), `lowerhead.mjs` measured and sent; this STATE at the close's commit.
+All three later lanes of the name forms are now merged on this lane. Nothing unpushed at the close.

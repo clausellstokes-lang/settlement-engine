@@ -181,3 +181,136 @@ for (const row of rows) {
 for (const r of Object.values(res.hits)) r.births = r.births.size;
 writeFileSync(out, JSON.stringify(res, null, 1)); console.log(JSON.stringify(res.births));
 ```
+
+# NAME FORMS MEET 3: THE PROBES ADDED AT THE LAST MEETING (run as above, outside the repository)
+
+`bracket.mjs <root> <out.json>`: the rename bars' bracketed people by culture, over the K12-S13 corpora (the test file's own seeds and
+plan V config, read from the tree's test file). `union.mjs` then `parity.mjs`: run in the directory of `names-{base,c,merged}.json` and
+`read-{base,c,merged}.json` (`names.mjs` and `read.mjs` above; `read.mjs` over the union); a culture's own lane is `c` for the third
+lane's cultures, else `base`. `vtcmp.mjs vt-base.json vt-c.json vt-merged.json`: the named files' reds case by case, each marked by the
+tips it is also red at (vitest's JSON reporter, `--reporter=json --outputFile=<file>`, run in each tree). `ties.mjs <root> <seed>
+<regex>` and `scan3.mjs <root> <from> <to>`: a bar3 file's ties by id, and the re-pick scan of r2r-hamlets by the file's predicates.
+
+## bracket.mjs
+
+```js
+// The rename bars' bracketed people by culture (the K12-S13 corpora C and V, the test's own seeds and configs). Usage: node bracket.mjs <root> <out.json>
+import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url'; import path from 'node:path';
+const [root, out] = process.argv.slice(2);
+const imp = (p) => import(pathToFileURL(path.join(root, p)).href);
+const { generateSettlementPipeline } = await imp('src/generators/generateSettlementPipeline.js');
+const { birthConfig, loadGenerationLawPayloads } = await imp('src/domain/density/densityCreateBoundary.js');
+await loadGenerationLawPayloads();
+const src = readFileSync(path.join(root, 'tests/store/personRenameAiCopyBar.test.js'), 'utf8');
+const SEEDS = eval('(' + /const SEEDS = (\{[\s\S]*?\n\});/.exec(src)[1] + ')');
+const PLAN_V = eval(/const PLAN_V = (\(settType\) => \(\{.*\}\));/.exec(src)[1]);
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const res = {}; const towns = {};
+for (const plan of ['C', 'V']) for (const seed of SEEDS[plan]) {
+  const settType = seed.split('-')[1];
+  const born = generateSettlementPipeline(birthConfig(plan === 'C' ? { settType } : PLAN_V(settType)), null, { seed, customContent: {} });
+  const c = born.config?.culture; towns[c] = (towns[c] || 0) + 1;
+  const r = (res[c] ||= { people: 0, list: [] });
+  for (const n of born.npcs || []) { const m = BR.exec(String(n?.name || '')); if (m) { r.people++; r.list.push(`${plan} ${seed} ${n.id} ${n.name}`); } }
+}
+writeFileSync(out, JSON.stringify({ towns, res }, null, 1));
+console.log(Object.entries(res).sort().map(([c, r]) => `${c} towns ${towns[c]} people ${r.people}`).join('\n'));
+```
+
+## union.mjs
+
+```js
+import { readFileSync, writeFileSync } from 'node:fs';
+const [b, c, m] = ['base', 'c', 'merged'].map((n) => JSON.parse(readFileSync(`names-${n}.json`, 'utf8')));
+const lane = (k) => /^(arabic|steppe)(:|$)/.test(k) ? c : b;
+let same = 0, diff = [];
+for (const [k, list] of Object.entries(m)) { if (k.includes(':')) continue; const ref = lane(k)[k] || []; (JSON.stringify(ref) === JSON.stringify(list) ? same++ : diff.push(k)); }
+console.log('makers equal to own lane:', same, 'differ:', diff.join(' ') || 'none');
+const all = {}; for (const t of [b, c, m]) for (const [k, l] of Object.entries(t)) { const s = (all[k] ||= new Set()); for (const n of l) s.add(n); }
+writeFileSync('names-all.json', JSON.stringify(Object.fromEntries(Object.entries(all).map(([k, s]) => [k, [...s].sort()]))));
+console.log('names', Object.values(all).reduce((a, s) => a + s.size, 0));
+```
+
+## parity.mjs
+
+```js
+import { readFileSync } from 'node:fs';
+const [b, c, m] = ['base', 'c', 'merged'].map((n) => JSON.parse(readFileSync(`read-${n}.json`, 'utf8')));
+// a reading compared whole; the third lane's reader adds the key `lead` (null where no leading part): a reading of a tree without it
+// is compared with `lead: null` set, and a merged reading whose lead is not null against such a tree counts as a break
+const norm = (s) => { const [p, l] = JSON.parse(s); return JSON.stringify([{ lead: null, ...p }, l]); };
+const res = {}; const breaks = [];
+let cMovesVsBase = 0, bMovesVsC = 0;
+for (const [key, mv] of Object.entries(m)) {
+  const culture = key.split('|')[0].split(':')[0];
+  const own = culture === 'arabic' || culture === 'steppe' ? c : b;
+  const r = (res[culture] ||= { n: 0, eq: 0 }); r.n++;
+  if (norm(own[key]) === norm(mv)) r.eq++; else breaks.push([key, own[key], mv]);
+  if (norm(b[key]) !== norm(c[key])) { if (own === c) cMovesVsBase++; else bMovesVsC++; }
+}
+for (const [k, r] of Object.entries(res).sort()) console.log(k, `${r.eq}/${r.n}`);
+console.log('total', Object.values(res).reduce((a, r) => a + r.eq, 0), '/', Object.keys(m).length, 'breaks', breaks.length);
+console.log('names of the third lane read otherwise on the base reader:', cMovesVsBase, '; names of other rows read otherwise on the third lane reader:', bMovesVsC);
+for (const x of breaks.slice(0, 10)) console.log(JSON.stringify(x));
+```
+
+## vtcmp.mjs
+
+```js
+// node vtcmp.mjs vt-base.json vt-c.json vt-merged.json : reds by file and case, each merged red marked by where else it is red
+import { readFileSync } from 'node:fs';
+const load = (f) => { const j = JSON.parse(readFileSync(f, 'utf8')); const m = new Map(); let pass = 0, fail = 0;
+  for (const tf of j.testResults) { const file = tf.name.replace(/^.*?\/tests\//, 'tests/'); if (!tf.assertionResults.length && tf.status === 'failed') m.set(`${file} :: (file failed) ${String(tf.message).slice(0, 120)}`, 'failed');
+    for (const a of tf.assertionResults) { const k = `${file} :: ${a.fullName}`; m.set(k, a.status); a.status === 'passed' ? pass++ : a.status === 'failed' ? fail++ : 0; } }
+  return { m, pass, fail }; };
+const [b, c, m] = process.argv.slice(2).map(load);
+console.log(`base ${b.pass} green ${b.fail} red; c ${c.pass} green ${c.fail} red; merged ${m.pass} green ${m.fail} red`);
+const byFile = {};
+for (const [k, s] of m.m) if (s === 'failed') { const where = [b.m.get(k) === 'failed' ? 'B' : '', c.m.get(k) === 'failed' ? 'C' : ''].join('') || 'MERGED-ONLY'; (byFile[k.split(' :: ')[0]] ||= []).push(`[${where}] ${k.split(' :: ')[1].slice(0, 150)}`); }
+for (const [f, l] of Object.entries(byFile)) { console.log(f, l.length); for (const x of l) console.log('   ', x); }
+const missing = [...m.m.keys()].filter((k) => !b.m.has(k) && !c.m.has(k)); console.log('cases on merged tree only (new by neither):', missing.length);
+```
+
+## ties.mjs
+
+```js
+// node ties.mjs <root> <seed> <regex> : the town's ties (id, the two ends by id and name, the line matching) as the bar3 files birth it
+import { pathToFileURL } from 'node:url'; import path from 'node:path';
+const [root, seed, re] = process.argv.slice(2);
+const imp = (p) => import(pathToFileURL(path.join(root, p)).href);
+const { generateSettlementPipeline } = await imp('src/generators/generateSettlementPipeline.js');
+const { birthConfig, loadGenerationLawPayloads } = await imp('src/domain/density/densityCreateBoundary.js');
+const { DEFAULT_CONFIG } = await imp('src/store/configSlice.js');
+await loadGenerationLawPayloads();
+const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
+const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), null, { seed, customContent: {} });
+console.log(seed, s.config?.culture, s.name);
+const rx = new RegExp(re);
+for (const r of s.relationships || []) { const j = JSON.stringify(r); if (rx.test(j)) console.log(JSON.stringify({ id: r.id, type: r.type || r.relationshipType, a: [r.npc1Id ?? r.npc1?.id, r.npc1Name], b: [r.npc2Id ?? r.npc2?.id, r.npc2Name], d: String(r.description).slice(0, 220) })); }
+```
+
+## scan3.mjs
+
+```js
+// node scan3.mjs <root> <from> <to> : r2r-hamlets whose ties print (A) the alliance's twin with the refused claim absent, (B) the vote line
+import { pathToFileURL } from 'node:url'; import path from 'node:path';
+const [root, from, to] = process.argv.slice(2);
+const imp = (p) => import(pathToFileURL(path.join(root, p)).href);
+const { generateSettlementPipeline } = await imp('src/generators/generateSettlementPipeline.js');
+const { birthConfig, loadGenerationLawPayloads } = await imp('src/domain/density/densityCreateBoundary.js');
+const { DEFAULT_CONFIG } = await imp('src/store/configSlice.js');
+await loadGenerationLawPayloads();
+const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
+for (let i = Number(from); i <= Number(to); i++) {
+  const seed = `r2r-hamlet-${i}`;
+  const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'hamlet' }), null, { seed, customContent: {} });
+  const json = JSON.stringify({ relationships: s.relationships, rumour: s.prominentRelationship ?? null });
+  const c = s.config?.culture;
+  for (const r of s.relationships || []) {
+    const d = String(r.description);
+    if (/ are allies because each has reckoned what the other would cost as an enemy\. The friendship is courteous, and it lasts only while that reckoning holds\./.test(d) && !json.includes('The friendship is warm and public')) console.log('A', seed, c, r.id, JSON.stringify(d));
+    if (/ sit on opposite sides of most questions and vote together/.test(d)) console.log('B', seed, c, r.id, JSON.stringify(d.slice(0, 120)));
+  }
+}
+```
