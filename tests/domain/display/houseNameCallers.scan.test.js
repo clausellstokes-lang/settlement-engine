@@ -40,7 +40,8 @@ const NAMED = Object.freeze({
   'src/domain/coherence/pageCensusFindings.js': 'a census finding that tests a display name for a count range; prints no house\'s name',
   'src/components/new/SupplyChainsPanel.jsx': 'its `ChainRow` is the Compendium\'s chain renderer alone (no town in view); the dossier\'s chain facts print through `chainHouses.js`',
   'src/components/organic/proving/EconomicsLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
-  'src/components/organic/proving/ResourcesLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
+  // src/components/organic/proving/ResourcesLedger.jsx LEFT (2026-12-14, TABS SWITCH A 2): the ledger took the Resources tab's path,
+  // and its "Needs" line reads the door as the old card did; the file reads the door and is classed by the scan itself.
   // NAMES BUILD 4 (batch `src/domain/display` (c); N-33 point 3 (d): a matcher is NAMED with why)
   'src/domain/display/impairedListShown.js': 'a MATCHER: finds a roster house by the name the stored siege line (`viability.js`, written at birth) carries; the names it prints are that stored sentence\'s, read at print by unit 4 (CN-5)',
   // NAMES BUILD 5 (batch `src/domain/dossier`; N-33 point 3 (d): a service's label that is no house's name is NAMED with why)

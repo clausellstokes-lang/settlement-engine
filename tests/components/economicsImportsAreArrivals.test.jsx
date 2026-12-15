@@ -106,7 +106,8 @@ describe('the Imports line prints what trade brings; a need prints as a need (it
     expectNoSeedFailures(collectSeedFailures(['r2s-wartime-thorp-1', 'r2s-occupied-hamlet-1', 'r2s-succession_void-town-1'], (seed) => {
       const town = /** @type {any} */ (birthDials(seed));
       const { container, unmount } = render(<ResourcesTab settlement={town} narrativeNote={null} />);
-      const t = container.textContent || ''; unmount();
+      // RE-AIMED AT THE SWITCH (TABS SWITCH A 2, T-19 point 2 (c)): the kit's flow line spaces its arrows; read as the old card ran them
+      const t = (container.textContent || '').replace(/ → /g, '→'); unmount();
       expect(t, `${seed}: anchored, the card's chain`).toMatch(/Gold and silver ore→gold and silver bars→/);
       // (the tab's prose fills, "No one here works the gold/silver ore …", are the next row's: economyStateProse / validationOnPage)
       // anchored: two lines above, the card's chain is found in this same Resources text

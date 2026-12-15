@@ -57,12 +57,15 @@ const floodplainOutputs = (t) => {
   const chain = (t?.economicState?.activeChains || []).find((/** @type {any} */ c) => c.chainId === 'floodplain_agriculture');
   return chain ? chainOutputsShown(chain, t) : [];
 };
-/** @param {any} t @returns {string} the Resources tab's text, as the page prints it */
+/**
+ * @param {any} t @returns {string[]} the Resources tab's worked-resource entries, each its grade's word then its name, as the
+ * old card's text ran them together (re-aimed to the kit's entry at the switch: TABS SWITCH A 2, T-19 point 2 (c))
+ */
 const resourcesText = (t) => {
   const { container, unmount } = render(<ResourcesTab settlement={t} />);
-  const text = container.textContent || '';
+  const entries = [...container.querySelectorAll('.lk-entry')].map((e) => `${e.querySelector('.lk-word')?.textContent || ''}${e.querySelector('.lk-entry__name')?.textContent || ''}`);
   unmount();
-  return text;
+  return entries;
 };
 /** @param {any} t @param {string} res @returns {any} the Full card of the resource */
 const fullCard = (t, res) => exploitationGroupsShown(t).full.find((/** @type {any} */ x) => x.card.rawResource === res)?.card;

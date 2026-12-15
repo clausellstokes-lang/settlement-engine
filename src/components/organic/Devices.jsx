@@ -366,7 +366,8 @@ export function DeviceRule({ variant = 'single' }) {
  * named as the live one, each tab a real button (the house's, its box unset) with role tab, aria-selected, the live ids
  * (`{idPrefix}-group-{id}`, `{idPrefix}-tab-{id}` with aria-controls `{idPrefix}-panel-{id}`) and a roving tabIndex; the
  * arrow keys (wrapping), Home and End select and move the focus on the next frame; the selected sub-tab is brought into
- * view in its row when the selection changes. The tones change the drawing only, as they do live.
+ * view in its row, by the row's own sideways scroll alone, at mount and when the selection changes. The tones change the
+ * drawing only, as they do live.
  */
 const TAB_KEYS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 function onTabKeys(ids, current, pick, idOf) {
@@ -390,11 +391,19 @@ export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGrou
   const subsRef = useRef(null);
   const subClass = (t) => cx('lk-tabs__sub', t.id === activeTab && 'is-on', (t.crisis || t.tone === 'crisis') && 'is-crisis',
     (launch.includes(t.id) || t.tone === 'launch') && 'is-launch');
+  // THE ROW ALONE MOVES (LOOK CHROME 2, T-34 point 3): the selected sub-tab is brought into view by the row's own sideways
+  // scroll, never by the platform's call into view (which also moves the window), and only when the selection changes and
+  // once at mount: never on a re-render that changes no selection, whatever the handler's identity.
+  const live = !!onTab;
   useLayoutEffect(() => {
-    if (!onTab || !subsRef.current) return;
-    const on = subsRef.current.querySelector('[aria-selected="true"]');
-    if (on && typeof on.scrollIntoView === 'function') on.scrollIntoView({ inline: 'nearest', block: 'nearest' });
-  }, [onTab, activeTab]);
+    const row = subsRef.current;
+    const on = live && row ? row.querySelector('[aria-selected="true"]') : null;
+    if (!on) return;
+    const r = row.getBoundingClientRect();
+    const t = on.getBoundingClientRect();
+    if (t.left < r.left) row.scrollLeft -= r.left - t.left;
+    else if (t.right > r.right) row.scrollLeft += Math.min(t.right - r.right, t.left - r.left);
+  }, [live, activeTab]);
   if (!onGroup && !onTab) {
     return (
       <nav className="lk-tabs" aria-label="Dossier sections">

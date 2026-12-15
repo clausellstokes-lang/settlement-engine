@@ -1,13 +1,13 @@
 /**
- * proving/peopleView.js: THE PROVING PEOPLE TAB'S VIEW (LOOK PEOPLE 2, 2026-12-12). What the live People tab prints, read
- * through the same exported helpers the live tab calls, for the roll beside it (PeopleRoll.jsx). It computes nothing new:
+ * peopleView.js: THE PEOPLE TAB'S VIEW (LOOK PEOPLE 2, 2026-12-12; moved beside the tab at its switch, TABS SWITCH A 1,
+ * 2026-12-14). What the old People tab printed, read through the same exported helpers the old tab called, for the rebuilt
+ * tab (NPCsTab.jsx). It computes nothing new:
  * every value is a record field, an exported helper's answer, or one of the live tab's own inline derivations mirrored
  * here UNCHANGED, but for the forms the chair ruled (E-70 point 7, as E-71 point 2, E-73 point 2, E-83 and E-86 amend it),
  * each named where it stands.
  *
- * THE DOUBLING EXISTS UNTIL THE SWITCH (the fifteenth chair's ruling on F2, item 4, with People in Economics' place). The
- * live tab keeps its own copy of each mirrored derivation; the guard (tests/ui/peopleRollProves.test.jsx) holds the printed
- * result equal on the fixture towns, the corpus and the hand-built cases. The mirrored derivations, each named by the live
+ * THE DOUBLING ENDED AT THE SWITCH (the fifteenth chair's ruling on F2, item 4, with People in Economics' place): the old
+ * tab's copy of each mirrored derivation left with it, and this file holds the one copy. The mirrored derivations, each named by the live
  * symbol it mirrors in src/components/new/npcComponents.jsx (NPCCategoryGroup, NPCInlineCard) and
  * src/components/new/tabs/NPCsTab.jsx:
  *   1. the groups (groupCardsByFirstPower, called) and the search's filter: groupsOf, matchesSearch;
@@ -47,11 +47,8 @@ import { allegianceOf, handlerNameableOf } from '../../../domain/people/allegian
 import { officeAsHeld } from '../../../data/officeHolderForms.js';
 import { roleSearchWordsOf } from '../../../data/copiedRoleAsHeld.js';
 import { NPC_GOALS, NPC_ROLE_ARCHETYPES, npcFacetOf } from '../../../domain/npc/npcBank.js';
-import { humanizeNpcFacet } from '../../new/NpcLifecycleControls.jsx';
-import { dealingShown, houseMarkShown } from '../../new/npcComponents.jsx';
-
-/** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
-export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/NPCsTab.jsx']);
+import { humanizeNpcFacet } from '../NpcLifecycleControls.jsx';
+import { dealingShown, houseMarkShown } from '../npcComponents.jsx';
 
 /** npcPinKey: `npc.id` when defined, otherwise `npc.name` (the backend's filter contract). */
 export function pinKeyOf(npc) {

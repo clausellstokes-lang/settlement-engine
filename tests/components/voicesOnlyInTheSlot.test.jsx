@@ -94,7 +94,10 @@ describe('a said line prints only inside the slot, signed', () => {
             seen += 1;
             const slot = /** @type {Element} */ (n.parentElement).closest('[data-testid="card-voice"]');
             expect(slot, `${seed}: "${t}" printed outside the quote slot`).not.toBeNull();
-            expect(slot?.querySelector('[data-testid="card-voice-by"]'), `${seed}: "${t}" printed unsigned`).not.toBeNull();
+            // TABS SWITCH A 1 (T-19 point 2 (c); E-83 ruling 1): on a person's own card in the rebuilt People tab the quote
+            // stands in its slot with no byline (the card is the speaker's own); every other slot is signed as before
+            const ownCard = !!slot?.closest('.lk-people-person');
+            if (!ownCard) expect(slot?.querySelector('[data-testid="card-voice-by"]'), `${seed}: "${t}" printed unsigned`).not.toBeNull();
           }
         } catch (e) {
           failures.push(`${seed} ${tab}: ${String(/** @type {Error} */ (e)?.message).split('\n')[0]}`);
