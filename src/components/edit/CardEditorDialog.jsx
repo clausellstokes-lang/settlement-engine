@@ -102,7 +102,6 @@ import { Surface } from '../organic/Manuscript.jsx';
 import BottomSheet from '../primitives/BottomSheet.jsx';
 import Button from '../primitives/Button.jsx';
 import PortablePopup from '../primitives/PortablePopup.jsx';
-import { AS_DRAWN } from '../settlement/EditVerb.jsx';
 import FreeField from './FreeField.jsx';
 import PoolField from './PoolField.jsx';
 
@@ -235,6 +234,17 @@ export const REFUSAL_COPY_KEYS = Object.freeze({
 
 /** The door's one act, Save or Confirm: the kit's main verb (organicDevices.css `.lk-verb--main`). */
 const MAIN_VERB = 'lk-verb lk-verb--act lk-verb--main';
+
+/**
+ * The house Button's own box, unset (a copy of the kit's `AS_DRAWN`, which the kit does not export).
+ * Held in the editor's own files and not imported from the saved page's verb, so the editor's lazy
+ * chunk shares no file with the saved page's and the first paint's table of lazy files is unchanged.
+ * EXPORTED for the shell, which already imports this door.
+ */
+export const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
+  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
+  color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
+  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
 
 /** The ONE line any other word takes, the executor's among them. */
 export const REFUSAL_FALLBACK_KEY = 'edit.dialog.refusalUnknown';

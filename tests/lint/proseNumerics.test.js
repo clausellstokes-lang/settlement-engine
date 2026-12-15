@@ -430,7 +430,7 @@ const BASELINE_PATH = join(ROOT, 'tests/lint/.prose-numerics-baseline.json');
 // ⛔ THE CONSIST TIP WAS RED ON THIS RATCHET BEFORE THIS LANE REBASED ONTO IT, and that is
 // measured rather than alleged: scanning 2ac3c9c5f's own `src/` against 2ac3c9c5f's own
 // committed baseline yields 224 live rows against 224 banked and ELEVEN STALE ADDRESSES —
-// DefenseTab.jsx:510, PowerStrata.jsx:239/:241/:282, SessionMode.jsx:442,
+// DefenseTab.jsx:510, PowerStrata.jsx:239/:241/:282, SessionMode.jsx :: the `{n?.power || 0}` line,
 // DefenseSecurity.jsx:235 and Overview.jsx :: the `fb.deficit` line (three rows; then at 566). The label-seam cars moved lines
 // above them and did not re-address. Nothing was added and nothing fell; it is the address
 // rot this file's CR-FP-2 note already names, inherited rather than authored. It is cured

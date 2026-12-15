@@ -82,6 +82,7 @@ describe('the system state bar (SystemStateBar.jsx :: SystemStateGrid) in the ne
     expect(rows[0].textContent).toContain('A walled market');
     expect(rows[0].textContent).toContain('Risks:');
     fireEvent.keyDown(rows[2], { key: 'Enter' });
+    // anchored: four lines above prove the first row printed 'Drivers:' while open, so this is a removal
     expect(rows[0].textContent).not.toContain('Drivers:');
     expect(rows[2].textContent).toContain('Raiders on the road');
   });

@@ -144,3 +144,33 @@
 .lk-edit-shell__seals { display: flex; flex-direction: column; gap: 0.1rem; padding-top: 0.3rem; border-top: 1px solid var(--_hairline); }
 .lk-edit-shell > .lk-verb--main { align-self: flex-start; margin-top: 0.6rem; }
 .lk-edit-notice--note .lk-edit-notice__line { color: var(--_ink-body); }
+
+/* THE SESSION'S SCREEN (session/SessionMode.jsx; LOOK PANELS B 4, part 5): the run-of-play screen a maker opens from a
+   saved page, a page of the kit over the whole window. Its head the kit's sheet head with the close at the line's end;
+   the rail of the kit's verbs beside a column that scrolls. */
+.lk-page.lk-session { position: fixed; inset: 0; z-index: 1100; max-width: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.lk-session__top { flex-shrink: 0; display: flex; align-items: flex-start; gap: 1rem; padding: 0.8rem clamp(1rem, 3vw, 1.6rem) 0; }
+.lk-session__top .lk-head { flex: 1 1 auto; min-width: 0; }
+.lk-session__top .lk-head__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lk-session__body { flex: 1; min-height: 0; display: flex; justify-content: center; }
+.lk-session__rail { flex-shrink: 0; width: 8.25rem; padding: 1.4rem 0 1.4rem 1.1rem; display: flex; flex-direction: column; align-items: flex-start; }
+.lk-session__column { flex: 1; min-width: 0; max-width: 51.25rem; overflow-y: auto; padding: 1.4rem 1.6rem 3.75rem; display: flex; flex-direction: column; gap: 1.6rem; scroll-padding-top: 0.75rem; }
+/* The session's state (5.3): the four dimensions abreast where the column holds them, each a ruled row; the events and
+   the faith's one line as lines of words. */
+.lk-session-state { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); column-gap: 1.5rem; margin: 0 0 0.6rem; }
+.lk-session-state__row { padding: 0.4rem 0; border-top: 1px solid var(--_hairline); }
+.lk-session-lines { display: flex; flex-direction: column; gap: 0.35rem; }
+.lk-session-line { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); }
+/* The session's war (5.4): each row a ruled line, its label bold in the ink of its class. */
+.lk-session-war { padding: 0.45rem 0 0; border-top: 1px solid var(--_hairline); }
+.lk-session-war__label { margin-right: 0.4rem; font-weight: 700; color: var(--_ink-strong); }
+.lk-session-war__label.is-grave { color: var(--_rubric); }
+/* The session's people (5.6): entries of the kit, two abreast where the column holds them. */
+.lk-session-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); column-gap: 1.5rem; }
+.lk-session-people > .lk-entry { border-top: 1px solid var(--_hairline); }
+/* The session's threads to pull (5.7): entries of the kit, each ruled off by a hairline. */
+.lk-session-hook { border-top: 1px solid var(--_hairline); }
+/* The one Tonight sheet in the kit's form (5.8, handed by the session's screen alone): no edged box, no stripe; each
+   block ruled off by a hairline, the kit's eyebrow over it. */
+.lk-tonight__eyebrow { margin-bottom: 0.35rem; }
+.lk-tonight__ruled { padding-top: 0.45rem; border-top: 1px solid var(--_hairline); }
