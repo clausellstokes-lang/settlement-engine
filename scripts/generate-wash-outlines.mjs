@@ -28,7 +28,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkSync, exists
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WASH_NAMES } from '../src/config/pageBackgrounds.js';
-import { swatch } from '../src/design/tokens.js';
+import { semantic } from '../src/design/tokens.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_DIR = join(ROOT, 'src/styles/wash');
@@ -38,10 +38,10 @@ export const FINAL = Object.freeze({ slope: 1.7, amp: 1.25, f: 0.0028, oct: 2, s
 // whose paper is the dossier's own, drawn past the dossier's box as the box's border image (src/styles/siteWash.css,
 // section 6). Its side bands are sized for the dossier's own margins, which are narrower than the reading sheets';
 // its head band softens the paper's corners beside the dark bar, inside the box's height. `paper`: the outline is
-// written as an image of the paper itself, in the dossier's own paper colour (the token the card paints), and not as
-// a mask; on a phone its sides are flat paper reaching `reach` px past the box, to the window's edge and beyond.
+// written as an image of the paper itself, in the site's page tone (the token `--sem-page-bg`, the wash's own paper,
+// which the rebuilt dossier's tabs paint inside the box), and not as a mask; on a phone its sides are flat paper reaching `reach` px past the box, to the window's edge and beyond.
 export const SETTINGS = Object.freeze({
-  dossier: Object.freeze({ ...FINAL, side: [36, 44], head: [56, 72], foot: [120, 140], paper: swatch['#FFFBF5'], reach: 32 }),
+  dossier: Object.freeze({ ...FINAL, side: [36, 44], head: [56, 72], foot: [120, 140], paper: semantic.pageBg, reach: 32 }),
 });
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.

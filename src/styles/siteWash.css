@@ -100,9 +100,9 @@
    own room (App.jsx) and draws no paper, so the dossier's box does not move. THE PAPER IS THE DOSSIER'S OWN: the card
    (`.dossier-ground`, OutputContainer.jsx) paints it as its border image, outset past its box on its sides and at its
    foot and drawn there alone (the image is sliced so that nothing of it lies over the box, whose ground stays the
-   card's own). From the generated src/styles/wash/wash-dossier.css: `--wash-paper`, the paper in the card's own colour
-   dissolving along its seeded outline; `--wash-paper-slice` and `--wash-paper-band`, the ring of its bands
-   (`--wash-dl`, `--wash-dr`, `--wash-db`). Painted with the card it is clipped by none of the card's overflow, adds no
+   card's own). From the generated src/styles/wash/wash-dossier.css: `--wash-paper`, the paper in the page tone (the
+   wash's own paper, which the rebuilt tabs paint inside the box) dissolving along its seeded outline;
+   `--wash-paper-slice` and `--wash-paper-band`, the ring of its bands (`--wash-dl`, `--wash-dr`, `--wash-db`). Painted with the card it is clipped by none of the card's overflow, adds no
    scroll width, makes no stacking context, and lies under every word and control of the page that follows the card.
    At its head it reaches no higher than the box: the dark bar stays hard. On a phone the sides are flat paper reaching
    past the window's edge (the outline's phone block). */
