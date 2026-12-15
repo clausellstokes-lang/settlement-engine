@@ -314,6 +314,33 @@ session screen but its faith block. 6. The close.
     `tailCrisisBatch2` 1, `tonightOwnGoal` 1, `restoredSubsections` 1, each new to the run because it names the
     sheet; `crisisHookPrintGate` and `finalGatesHeld` (7 of 7, before and after) green; the census unmoved at 754.
 
+## THE CLOSE (LOOK PANELS B 5)
+
+CLOSE LINE: `LOOK PANELS B 5 CLOSED <this file's commit>`: part 5 whole but its faith block (5.7 at `f3a0388ee`, 5.8 at
+`237201454`, and this close).
+
+- `tests/lint` and `tests/design` WHOLE, once, at 5.8's tip (`237201454`): 37 files red, 77 cases of 3,904 (18 skipped).
+  BESIDE IT, the same run at B 3's closing tip (`9201c8102`) IN THIS CONTAINER: 37 files, 76 cases (B 3's own container
+  read 75; the case lists below are both of this container). THE CASE LISTS DIFFER BY ONE CASE ALONE:
+  `sourceCitationIntegrity.walker` ARM 1 (a comment of `tests/lint/proseNumerics.test.js` cited `SessionMode.jsx:442`,
+  past the file's end once 5.7 shortened it). CURED in this commit (the citation addressed by its symbol, the comment's
+  own idiom; below); run by name after: ARM 1 green. So the close stands at 37 files and 76 cases, the base's own.
+- ALSO IN THIS COMMIT, this lane's guards only: `negativeAssertionAnchor.walker` (red at the base with other lanes' rows)
+  listed one un-anchored negative in `lookPanelsSession.test.jsx` (B 4's 5.1) and one in `lookPanelsEditStack.test.jsx`
+  (B 1's 2.1); each now carries its one-line `anchored:` marker (each is a removal or a whole-word pin proved on the
+  lines above); run by name after: neither row is listed. No assertion changed.
+- `sourceCitationIntegrity.walker` ARM 2 (red at the base with eleven rows of other files) gained one row through 5.7:
+  `docs/chair/2026-11-28/twelfth/rename-tail/K5.md:22` cites `SessionMode.jsx:433`. That file is the twelfth chair's
+  record and not this lane's: NAMED TO THE CHAIR, not changed.
+- THE FIRST PAINT (the entry's static closure measured as `tests/build/vendorPdfLazy.test.js` measures it, eight files
+  each side, BOTH BUILT IN THIS CONTAINER): old (`9201c8102`, B 3's close) raw 1,308,017, gzip 411,474, Brotli 344,513
+  (equal to B 3's own figures); new (`237201454`) raw 1,308,017 (0), gzip 411,475 (+1), Brotli 344,568 (+55). THE
+  MASKED PROOF: six files byte-equal; the entry equal once chunk hashes are masked; `engine-core` equal but for two
+  export aliases that traded minified names (`aE` and `Fc`, as `fH` and `fI`), a shift of the build's naming, no code
+  moved. LISTED FOR THE ONE SIGNING below; not taken; no ceiling raised.
+- Under `tests/security`: no line changed by this seat. `finalGatesHeld` 7 of 7 before and after each block;
+  `crisisHookPrintGate` green at 5.8.
+
 ## THE CLOSE (LOOK PANELS B 3)
 
 CLOSE LINE: `LOOK PANELS B 3 BUILT <this file's commit>`: part 4 whole (4.1, 4.2, 4.3 and the first paint's cure below);
@@ -464,6 +491,8 @@ no importer under `src`; it reads what it read (its two props).
 | `tests/lint/.prose-numerics-baseline.json` | `SessionMode.jsx` row at line 444 | at 414, then 416 at 5.2, 407 at 5.3, 409 at 5.4, 406 at 5.5, 403 at 5.6, 361 at 5.7 (B 5) | a line number re-aimed, the line read unchanged (B 4, 5.1) |
 | the session's state words | each band in its own colour (green, amber, red) | the page's strong ink | a choice, as 2.1: the kit's rating word sets no colour of its own (B 4, 5.3) |
 | the session's people's labels | "Wants" bold, "SECRET" capitals, no colon | the kit's label (capitals by the sheet), NO COLON | a choice: the seating message's "no word moves" over the kit's colon (`labelWords`), which the People roll prints (B 4, 5.6) |
+| `tests/lint/proseNumerics.test.js` (a comment, its line 433) | `SessionMode.jsx:442` | "SessionMode.jsx :: the" line of the power figure, by its symbol | a citation re-addressed by its symbol after 5.7 moved the line it named (the comment's own idiom; its line 254 names the same line) (B 5, the close) |
+| `tests/components/lookPanelsSession.test.jsx`, `lookPanelsEditStack.test.jsx` | an un-anchored `not.toContain` each | the same, with a one-line `anchored:` marker above it | the anchor walker's rows for this lane's guards; no assertion changed (B 5, the close) |
 | the Tonight sheet's form prop | (none) | `form`, "today" by default, "kit" handed by the session's screen | the chair's ruling (T-52 point 2 (w)); the name `form` a choice between honest readings (B 5, 5.8) |
 | the kit's Tonight eyebrow | | `oc-eyebrow` with the capitals also set on its own style | a choice: `dossierLabelCase` reads the capitals from the element's style, so the style carries them as today's eyebrow does (B 5, 5.8) |
 | the session's close | the house's IconButton "×" | `settlement/EditVerb.jsx`, the house's Button | a choice: the lane's verb with its own spoken name, already in the saved page's chunk, the screen's parent (B 4) |
@@ -483,6 +512,13 @@ B 3'S FIRST PAINT, old and new (both built in this container): raw 1,308,001 and
 411,474 (-13); Brotli 344,508 and 344,513 (+5). Cause, by the masked proof above: the editor shell's lazy import names
 four more files already in the entry's table (the kit's sheets and devices it now loads); no code of the first paint
 moved. Not taken by this seat; it holds no merge (T-49 point 12 (e)).
+
+B 5'S FIRST PAINT, old and new (both built in this container): raw 1,308,017 and 1,308,017; gzip 411,474 and 411,475
+(+1); Brotli 344,513 and 344,568 (+55). Cause, by the masked proof at THE CLOSE (LOOK PANELS B 5): chunk hashes and two
+export aliases of `engine-core` that traded minified names; no code of the first paint moved. Not taken.
+B 5'S LIVENESS FLOOR: `tests/lint/styleShorthandLonghand.walker.test.js` (red at the base: its walk's floor of 186 pairs)
+read 155 at B 3's tip and 154 at 5.8's tip in this container (the old look's shorthand and longhand pairs leaving); not
+taken; a fall.
 
 B 4'S CENSUS: `tests/components/phoneChromeFloor.census.test.js` (red at the base), its /settlements row `floored` 764 to
 762 at 5.1 (two sites left with the frame's inline styles), 761 at 5.3, 760 at 5.5, 756 at 5.6, 754 at 5.7 (B 5); not
@@ -514,11 +550,14 @@ taken; a fall.
 
 ## RESUME PLAN
 
-LOOK PANELS B 5 (seated 15:10 UTC on 2026-12-15 at `3b62b6eeac6bb95f5585dfe4880960f995a07c54`): 5.7 THE HOOKS IS BUILT
-at `f3a0388eee95e74580ab69d050885379f2339f55` (read by name); 5.8 THE TONIGHT SHEET'S FORM IS BUILT (this file's
-commit; its sha in the chair's line, read by name). PART 5 IS WHOLE but its faith block (not this lane's). NEXT: the
-close (step 4 below). Steps 2, 3 and 5 below are history; step 3's run stands, with the `proseNumerics` row at 361, the
-census at 754, and the three reds of 5.8's entry above.
+LOOK PANELS B 5 CLOSED (seated 15:10 UTC on 2026-12-15 at `3b62b6eeac6bb95f5585dfe4880960f995a07c54`): 5.7 THE HOOKS at
+`f3a0388eee95e74580ab69d050885379f2339f55`; 5.8 THE TONIGHT SHEET'S FORM at `237201454de98302d2ababd4375be3284e038163`;
+THE CLOSE (this file's commit, its sha in the chair's line, read by name). PART 5 IS WHOLE but its faith block (LOOK
+WORLD B's, not opened). NOTHING OF THIS LANE'S PLAN IS LEFT UNBUILT. What stays open, none of it this lane's to build
+without a new ruling: the Table View's own form (the chair looks first); `K5.md`'s row of the citation walker's ARM 2
+(the twelfth chair's file); the card of a regeneration's changes (`primitives/`); the figures FOR THE ONE SIGNING. A
+successor seated here starts by reading the chair's file for a new unit; the lane goes to the join itself (FIFTH JOIN
+14) at the tip the chair names. Steps 2 to 5 below are history.
 
 LOOK PANELS B 4 STOPPED AT THE CHAIR'S LINE at 11:32 UTC on 2026-12-15 (the chair's message: stop, push what passes,
 STATE for a successor on another account). Nothing lies local or unpushed. BUILT AND PUSHED, each alone, on

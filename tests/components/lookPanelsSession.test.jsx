@@ -83,6 +83,7 @@ describe('the session screen\'s frame (SessionMode.jsx: the dialog, its head, it
     const close = screen.getByRole('button', { name: 'Close session mode' });
     expect(close.textContent).toBe('Close');
     expect(close.classList.contains('lk-verb'), 'a verb of the kit').toBe(true);
+    // anchored: two lines above pin the close's whole words as 'Close', so the cross's absence is not vacuous
     expect(close.textContent).not.toContain('×');
     fireEvent.click(close);
     expect(onClose).toHaveBeenCalledTimes(1);
