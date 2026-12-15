@@ -217,8 +217,11 @@ export function CampaignFolder({
     <div style={{ background:'rgba(255,251,245,0.96)', border:`1px solid ${BORDER}` }}>
       {/* Campaign header. On mobile the row wraps (flexWrap) so the campaign name
           isn't crushed by the trailing controls (Books and export / Rename /
-          Delete): the name claims a full-width line and the control cluster
-          reflows below it. Desktop keeps the single non-wrapping row. */}
+          Delete): the fold's control, the folder's mark, the name and the count
+          stand on the first line (the name wraps within its own column, never
+          inside a word) and the control cluster reflows below it, two lines in
+          all (LOOK PANELS 8; the name's 60% least width put the count on a line
+          of its own). Desktop keeps the single non-wrapping row. */}
       <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap: isMobile ? 'wrap' : undefined, padding:'10px 12px', background:swatch['#F5EDE0'], borderBottom: collapsed ? 'none' : `1px solid ${BORDER}`, borderTopLeftRadius:8, borderTopRightRadius:8, borderBottomLeftRadius: collapsed ? 8 : 0, borderBottomRightRadius: collapsed ? 8 : 0 }}>
         <IconButton Icon={collapsed ? ChevronRight : ChevronDown} label={collapsed ? 'Expand campaign' : 'Collapse campaign'} onClick={() => toggleCollapsed(campaign.id)} tone="ghost" size="md"/>
         <FolderOpen size={14} color={GOLD}/>
@@ -232,7 +235,7 @@ export function CampaignFolder({
             <IconButton Icon={X} label="Cancel rename" onClick={() => setEditing(false)} tone="danger" size="sm"/>
           </div>
         ) : (
-          <span style={{ flex:1, minWidth: isMobile ? '60%' : undefined, fontSize:FS.md, fontWeight:700, color:INK, fontFamily:serif_ }}>{realmNameOf(campaign)}</span>
+          <span style={{ flex:1, fontSize:FS.md, fontWeight:700, color:INK, fontFamily:serif_ }}>{realmNameOf(campaign)}</span>
         )}
         <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED, fontFamily:sans }}>{settlements.length} settlement{settlements.length !== 1 ? 's' : ''}</span>
         {campaign.mapState && <MapIcon size={11} color={GOLD} title="Map saved"/>}
