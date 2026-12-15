@@ -169,8 +169,27 @@
 .page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]) { overflow-clip-margin: var(--wash-dark-clip); }
 @media (min-width: 80rem) {
   /* where the box stands the card clips its height alone (organic/dossierRail.css), and a clip on one side only takes no
-     margin: there it does not clip its height while it holds the bar */
-  .page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]):has(.lk-sl-sheet > .lk-dr-pin) { overflow-y: visible; }
+     margin: there it does not clip its height while it holds the bar, nor where the bar stands just above it (a made
+     draft), so the box's own top edge is never cut straight (unit C3) */
+  .page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]):has(.lk-sl-sheet > .lk-dr-pin),
+  .page-wash[data-sheet="dossier"] [data-dark-bar] + .oc-arrival > .dossier-ground:has(.lk-sl-sheet > .lk-dr-pin) { overflow-y: visible; }
+}
+/* THE JOINT OF THE BAR AND THE BOX (DOSSIER GROUND 8 and 9, unit C3; the owner's words of 2026-12-15, "you see how moving
+   the bookmark up (which I like) has cut into the dark bar? please fix that"; the twenty-first chair's ruling on the seam:
+   ONE LAYER PAINTS THE PAPER). At the desk the dark's image carries the dark alone (scripts/generate-wash-outlines.mjs), and
+   THE CARD PAINTS EVERY PIXEL OF PAPER, ITS SIDES FROM ITS OWN TOP (its top corners the outline's own head band, drawn once,
+   so the sides come in from the card's top as the outline's head does, and repeat below): on a saved or shared page the bar
+   stands inside the card; on a made draft, where the bar stands above the card, THE CARD BEGINS AT THE BAR'S TOP, under the
+   bar, and gives the same length back as room inside it, so its words do not move. That length (`--sheet-bar-lift`) is
+   handed by the same read as `--sheet-dark-h` (OutputContainer.jsx), kept as the bar grows, and the bar (its own layer, over
+   the card) keeps its words over the card's paper. So no two images of paper meet: no row of the joint ends straight, and
+   the box (over the card's paper, under the bar's layer) keeps its words clear of the dark. */
+@media (min-width: 601px) {
+  .page-wash[data-sheet="dossier"] .dossier-ground { border-image-width: var(--wash-paper-band); border-image-outset: 12px var(--wash-dr) var(--wash-db) var(--wash-dl); }
+  .page-wash[data-sheet="dossier"] [data-dark-bar] + .oc-arrival > .dossier-ground {
+    margin-top: calc(0px - var(--sheet-bar-lift, 0px));
+    padding-top: var(--sheet-bar-lift, 0px);
+  }
 }
 
 /* THE FOOTER'S STRIP FADES AT ITS HEAD (the owner's word of 2026-12-15, "no straight lines or borders showing at all";

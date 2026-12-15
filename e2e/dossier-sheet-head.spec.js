@@ -80,7 +80,9 @@ for (const face of FACES) {
         const px = (v) => parseFloat(v) || 0;
         const words = { l: sb.l + px(cs.borderLeftWidth) + px(cs.paddingLeft), t: sb.t + px(cs.borderTopWidth) + px(cs.paddingTop),
           r: sb.r - px(cs.borderRightWidth) - px(cs.paddingRight), b: sb.b - px(cs.borderBottomWidth) - px(cs.paddingBottom) };
-        return { bar: r(bar), card: r(card), search: sb, words, kids };
+        // where the paper's repeated sides begin under its top corners (DOSSIER GROUND 9, unit C3): the card's top and its ring's top width
+        const join = card.getBoundingClientRect().top + (parseFloat(getComputedStyle(card).borderImageWidth) || 0);
+        return { bar: r(bar), card: r(card), search: sb, words, kids, join };
       });
       expect(g, 'presence control: the bar, the card and the search line are on the page').not.toBeNull();
       const tag = `${face.id}@${width}`;
@@ -105,8 +107,10 @@ for (const face of FACES) {
       // (b) one curve along each side
       const yEnd = Math.min(H - 1, bB + 200);
       expect(yEnd - bT, 'presence control: the run from the bar\'s top to under its foot is in the window').toBeGreaterThan(bB - bT + 60);
-      // where the paper's sides begin: the dark's layer's foot (desk: its wandering foot's band; phone: 4 px)
-      const foot = bB + (phone ? 4 : BELOW);
+      // where the paper's sides join: the phone, the dark's layer's foot (4 px); the desk (RE-AIMED BY DOSSIER GROUND 9, unit C3,
+      // signed N-96; it read the dark's wandering foot's band, `bB + BELOW`): ONE LAYER PAINTS THE PAPER, its sides from the card's
+      // own top, so its one join is where its top corners (drawn once) meet its repeated sides
+      const foot = phone ? bB + 4 : Math.round(g.join);
       for (const [side, x0, dir] of [['left', L - 1, -1], ['right', R, 1]]) {
         const half = [];
         for (let y = Math.max(bT, 0); y <= yEnd; y += 1) {

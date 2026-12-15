@@ -82,16 +82,31 @@ closure, each file raw / gzip -9 / Brotli q11); (e) the pictures before the push
 top slice, stretched over the bar, shows faint one-row ridges every 1.5 px beyond the sheet (they stand on the base, C2's form; no
 paper under the dark now shows them over a few more rows); the right side's 11.5rem floor serves corner buttons NEXT STEPS 2 removed.
 
+### C3 PUSHED AS CODE BY THE CHAIR'S WORD (its messages of 22:38 and 22:49 UTC: the owner's "Fast track it all and then we can fix it afterwards"), 23:05 UTC
+
+The patch above applied whole, the generator run (its check OK, the three `svg(p)` hashes equal), committed with the code. Under
+the fast track no further plant or red-first run.
+CHOICES MADE, FOR STRIKING: the read extended in `OutputContainer.jsx` (rulings (2) and (4)); the paper's 12 px top outset; (iii) read
+only where the box fits at the spot; the case's two added rows of (v) and its made card's top; `flow-root` left out.
+TO FIX AFTERWARDS: (1) `e2e/dossier-bar-box-joint.spec.js` saved at 1,440, the box at the right with a long list (lifted by T-51
+into the dark's foot band): (ii) 75, (v) a row at 208; the cure to try is in NOT DONE (a) above. (2) The 1,920 and left-side runs
+after the last two changes not rerun. (3) The base red-first run, the first paint's three figures and the pictures not made. (4) The
+12 px outset not looked at by eye above the bar's corners. (5) `e2e/bookmarks-one-spot.spec.js` 'one spot' red first at BOX FOLDS
+1's two `summary` heads (not this lane's form). THE LINK'S SIGN (the chair's unit of 22:49 UTC): NOT BUILT, this seat's context at
+its line; it waits for a successor.
+
 ### RESUME PLAN (DOSSIER GROUND 9; a successor on another account starts here alone)
 
 1. Fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, `seats/SEAT-DOSSIER-GROUND-9.txt` (its point 5
    holds C3's ruling in full: THE SEAM, ONE LAYER PAINTS THE PAPER, conditions (1) to (8)), `prompts/START-SUCCESSOR.txt`, the
    chair's file X-1 onward, then this file.
 2. (M) PUSHED (the merge commit `7a1de8c1`). Do not merge again.
-3. C3: `git apply docs/chair/2026-12-14/twentieth/dossier-ground/C3-WIP.patch`, then `node scripts/generate-wash-outlines.mjs`
-   (the generated `wash-dossier.css` is not in the patch). The base hashes of point (8) are in (M) above: check them after each
-   generator change. Cure NOT DONE (a), then (b) to (f), then push the code with the figures in the line.
-4. Then G4, then DOSSIER GROUND 5's RESUME PLAN point 3. The scratch config is DOSSIER GROUND 7's RESUME PLAN point 4.
+3. C3 IS PUSHED AS CODE (the patch is history). Fix the list TO FIX AFTERWARDS the fast way (the chair's 22:38 UTC message: no
+   plant, no red first for look-only work; choices listed for striking). The base hashes of point (8) are in (M) above.
+4. THE LINK'S SIGN (the chair's 22:49 UTC unit, ruled: one rule in the kit's base sheet, hover-capable pointers and keyboard focus,
+   full ink of its ground, a hair-wide stroke of that colour, an underline at the links' offset, a short fade, none under reduced
+   motion; not the header's painted menu, buttons, the sign-in pop-up or the share panel; no word): unbuilt, if the chair still orders it.
+5. Then G4, then DOSSIER GROUND 5's RESUME PLAN point 3. The scratch config is DOSSIER GROUND 7's RESUME PLAN point 4.
 
 ## DOSSIER GROUND 8
 
