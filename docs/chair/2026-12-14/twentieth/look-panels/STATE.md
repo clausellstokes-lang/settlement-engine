@@ -76,6 +76,33 @@ figures taken from LOOK PANELS 7 and 6 by name (N-96 (d)): lint and design whole
 - FOR THE CHAIR, NOT BUILT: on the same form the Available Services houses' heads (`ServicesTogglePanel.jsx` line 265)
   and Trade's two lists' heads (`TradeDynamicsPanel.jsx` line 79) keep the old large pair (open "▲", shut "▼"); now
   they stand beside category heads that print the reverse. Turning them moves the census by their 766 characters.
+- PUSHED `5edf5de2dd24596ef04d3f52a486d9cd8d36169f`; sent to the chair with the question above.
+
+### P8-3, THE LIBRARY'S CAMPAIGN FOLDER HEAD ON A PHONE (`settlements/CampaignFolder.jsx`, the head alone)
+
+- MEASURED IN A BROWSER FIRST (Chromium, the scratch config; a folder holding one settlement; "The Reach" and "The
+  Grand Duchy of the Westmarch Highlands"): at 390 by 844 and at 360 by 780 the head stood on THREE lines, the fold's
+  control, the folder's mark and the name on the first (the name's least width 60 per cent of the row), the count "1
+  settlement" ALONE on the second, the actions ("Books and export", "Rename", "Delete") on the third; the head 141 px
+  tall. Every control 44 px tall (widths 48 to 131). At 1,440 by 900 one line, 53 px.
+- BUILT, THE SMALLEST CURE: the name's phone-only least width (`minWidth: isMobile ? '60%' : undefined`) is gone, so the
+  name keeps its own least width (its longest word) and the count stays on the first line beside it; the actions wrap to
+  the second. Nothing else of the head moved (no button's box, fill or edge; no word; the comment above the head says
+  the new order). After: two lines at 390 and 360, short and long name; the head 117 px (short) and 124 px (long, the
+  name wrapping inside its own column, no word broken); every control as before (60, 131, 57 and 48 wide, 44 tall). AT
+  1,440 NOTHING MOVED: the head's measure and its picture BYTE-EQUAL before and after, both names.
+- Guard `e2e/library-folder-head.spec.js` (5 cases, Chromium): red 4 of 5 at `5edf5de2` (three lines at each phone
+  case; 1,440 green), green 5 of 5 after; plant (the 60 per cent put back) reddened 4, out, `CampaignFolder.jsx` sha256
+  equal (`bd3bf271877d2df599b0bef2e4280f63223540795378ef4a5089f174d7751fb4`).
+- NAMED, 18 files (391 cases): every test naming `CampaignFolder` (two security cases among them,
+  `playerBookWithholdsMakersWords` and `playerFilesAtRest`), with the anchor walker, the raw colour budget and the kill
+  list: red `negativeAssertionAnchor.walker` 1 (the same five offenders, none of this lane's new files) and
+  `playerFilesAtRest` (f) 1, each the base's own (P8-1). The browser case `e2e/library-phone-controls.spec.js` green 2
+  of 2. No line under the security folder changed; no ceiling moved.
+- FOR THE CHAIR, NOT BUILT (outside the head): with the long folder name the page's scroll width reads 455 px at 390 and
+  at 360 (the short name: none); what stands past the edge is the folder table's hidden column heads ("Health",
+  "Actions", drawn for screen readers alone) and their cells. Named here, not cured.
+- THE DEVICES' COUNTER: the Library is not in its walk; not run again for P8-3.
 
 ## LOOK PANELS 7 (the successor, seated at about 18:20 UTC on 2026-12-15, by the twenty-first chair)
 
@@ -1187,7 +1214,7 @@ taken again after the cure; counts of each character before and after; equal len
 out); the pins `sectionSearch.test.jsx` (the institutions' open read), `createFormFrame.test.jsx` (the open heads'
 mark), `e2e/create-search-echo.spec.js` (the institutions' open and shut reads) moved in the same commit, old beside
 new. The services' and the trade lists' heads keep their pair (not ruled).
-(3) THE FAULT AT 390 on `settlements/CampaignFolder.jsx`'s head: measure at 390 by 844 and 360 with a short and a long
+(3) DONE (P8-3). THE FAULT AT 390 on `settlements/CampaignFolder.jsx`'s head: measure at 390 by 844 and 360 with a short and a long
 folder name in a browser first; the smallest cure in that head alone (at most two lines, no control under 44 px, no word
 cut, 1,440 unmoved, measured before and after), red first.
 (4) THE PICTURES (the new form only, for the seat's own eye; this STATE's table in words).
