@@ -1,4 +1,4 @@
-SITE-PAGE GALLERY 9 SEATED (the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated 2026-12-15 at the tip a840e65356f000e3faf1061753d1d4031596950c). Its predecessor: SITE-PAGE GALLERY 8 CLOSED AFTER UNIT 3 (the base, the merge of the join at 997fec6966c6, its gates; the merge pushed on the chair's ruling). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
+SITE-PAGE GALLERY 9 BUILT (units (a) to (e); the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated 2026-12-15 at a840e65356f000e3faf1061753d1d4031596950c). Its predecessor: SITE-PAGE GALLERY 8 CLOSED AFTER UNIT 3 (the base, the merge of the join at 997fec6966c6, its gates; the merge pushed on the chair's ruling). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
 
 The lane's old STATE, read as SITE-LANES-COMMON section B says and not rewritten:
 `docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md` (SITE-PAGE GALLERY 2 to 7, seventeenth chair).
@@ -107,10 +107,16 @@ RED with the door's question taken off the applied line alone (1 failed, 41 pass
 
 ## FOR THE OWNER'S SIGNING
 
+- THE FIRST PAINT AT GALLERY 9's close (unit (e)): gzip 411,438 -> 411,442 (+4), Brotli 344,369 -> 344,604 (+235), raw
+  equal; cause: the lazy chunks' hashed names in the entry, the entry masked for them equal.
+
 - THE FIRST PAINT (unit 3 (v)): gzip 411,429 -> 411,438, raw 1,307,895 -> 1,308,038, Brotli 344,409 -> 344,369; cause:
   the Gallery list's ground row and its sheets' preload entry.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- GALLERY 9: `tests/components/galleryPage.test.jsx`, the dismiss case: old `toBe('×')`, new `toBe('Dismiss')`,
+  its title and comment with it; cause: the ruled word (T-45 point 2 (d)).
 
 - `tests/components/doorsCuresGalleryFilters.test.jsx`: the two helpers re-aimed to the lane's form (above); the
   chair's read is owed (T-25 point 2 (b) (3)).
@@ -202,6 +208,40 @@ does not (the Button primitive's sizes; listed, not opened). No rule, band or bo
 paper's edge. `OLD-NEW.md` beside this STATE: the words old beside new (its first row the line under the title, cut
 at the merge by the join's words) and what the old page did that the new one does not. None goes to the owner.
 
+### UNIT (e), THE CLOSE
+
+- `tests/lint` WHOLE at this tip: 3,490 cases in 241 files, RED 65, the join's own figure. None is the Gallery's: the
+  raw-button and the economy readers' rows that move are `src/components/new/tabs/institutionsHelpers.js` (the join's);
+  `sourceCitationIntegrity` reads 11 rows, the join's own (GALLERY 8 cured the lane's nine); `styleShorthandLonghand`
+  159, GALLERY 8's merged figure; `sovereigntyLightingContract` as GALLERY 8 named it. The rest the join's own, not
+  chased.
+- `tests/design` WHOLE: 457 cases, RED 8, the same five files GALLERY 8 named as the join's own (the kill list, the
+  dossier's devices, the houses' and the people's towns, the samples' drift guard).
+- THE FIRST PAINT, `tests/build/vendorPdfLazy.test.js`'s own method (`VERIFY_DIST=1`), at this tip and at a840e65356f0
+  built in a worktree of its own: raw 1,308,038 -> 1,308,038 (equal); gzip 411,438 -> 411,442 (+4); Brotli 344,369 ->
+  344,604 (+235). CAUSE, MEASURED: the eight files of the closure are byte-equal but the entry (`index-*.js`), and the
+  entry MASKED FOR THE LAZY CHUNKS' HASHED NAMES IS EQUAL (the same 495,411 bytes); the lazy chunks' names moved with
+  this lane's change and their new random letters compress differently. No content of the first paint moved. FOR THE
+  ONE SIGNING (below).
+- `tests/security`: no line changed by this seat; the one case that mounts the page, by name, 3 of 3 before and after
+  unit (b).
+
+### FOR THE JOINER (the meeting rule of T-45; the page's eight files)
+
+What each other lane of the look changed in this lane's eight files, from where it meets the join's tip 997fec6966c6
+(or its own merge base with it), read at the tips fetched between 15:48 and 16:12 UTC:
+
+| lane (tip) | file | what it did | at the join |
+|---|---|---|---|
+| `lane/look-site-2026-12-14` (b0ea45552db5) | `GallerySidebar.jsx` | the old form's filter chips: no gold fill when pressed, `galleryChipFace` | THIS LANE'S FORM HAS NO CHIPS (tick boxes in folds): nothing to build again; `GalleryFilterShell.jsx` is not this lane's |
+| `lane/look-site-2026-12-14` | `GalleryTopbar.jsx` | the default `GalleryTopbar`'s count strip square and flat (`borderRadius: 0`, `boxShadow: 'none'`) | BUILD AGAIN: this lane keeps the default export (the Maps and Campaigns tabs mount it); the four lines go into it as they are |
+| `lane/fifth-join-c-2026-12-15`, `lane/dossier-ground-2026-12-14`, `lane/draft-actions-2026-12-15` | `pageBackgrounds.js` | the settlement's page on the wash (the dossier's ground) | BOTH SIDES: every outline and row kept beside the Gallery's `list` row |
+| `lane/fifth-join-d-2026-12-15`, `lane/site-page-create-first-2026-12-08`, `lane/site-page-pricing-2026-12-08`, `lane/site-page-compendium-2026-12-08` | `pageBackgrounds.js` | Create's first screen, the plans' page and the Compendium's pages on the wash (names and rows) | BOTH SIDES, as GALLERY 8's merge did at nine outlines; the generator's check run after |
+| `lane/look-panels-2026-12-14`, `lane/look-panels-b-2026-12-15`, `lane/fifth-join-2026-12-13`, `lane/site-page-landing-2026-12-08` | none of the eight | | |
+
+The shared `IconButton.jsx` (LOOK PANELS 4, P4-1) prints a word outside the map; this lane's dismiss no longer uses it,
+so the two meet in no file.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -224,14 +264,19 @@ at the merge by the join's words) and what the old page did that the new one doe
        shared part's run listed and not opened.
    (d) DONE (two pictures, OLD-NEW.md). WAS: At most four pictures of the new form for the seat's own eye and STATE (none goes to the owner), and
        OLD-NEW.md, whose first row is the line under the title, cut at the merge by the join's words.
-   (e) THE CLOSE: `tests/lint` and `tests/design` whole beside the join's own reds, the first paint, and THE LIST FOR
+   (e) DONE (above). WAS: THE CLOSE: `tests/lint` and `tests/design` whole beside the join's own reds, the first paint, and THE LIST FOR
        THE JOINER (point 6); `SITE-PAGE GALLERY 9 BUILT <full sha>` or `... STOP <where>`.
 5. THE FADE IS NOT THIS LANE'S (the chair's message of 06:15 UTC, point 4): leave `wash-gallery.css` as the generator
    writes it; a rule, band or box of the page that runs to the paper's edge is listed for the chair with its measure.
 6. FOR THE JOINER, THE MEETING RULE OF T-45: on the files this lane changed, the lane's side is kept whole; what another
-   lane of the look changed in those same files since the join's tip 997fec6966c6 is NOT YET LISTED (it is the close's
-   list): `git log 997fec6966c6..<each look lane's tip> -- <the page's eight files: GalleryPage.jsx, GalleryList.jsx,
+   lane of the look changed in those same files since the join's tip 997fec6966c6 IS LISTED (FOR THE JOINER, above;
+   to be read again at the tips of the day the joiner merges): `git log 997fec6966c6..<each look lane's tip> -- <the page's eight files: GalleryPage.jsx, GalleryList.jsx,
    GalleryListCard.jsx, GallerySidebar.jsx, GalleryTopbar.jsx, galleryPage.css, wash-gallery.css, pageBackgrounds.js>`.
 7. NOT THIS LANE'S: the page that shows one town to a visitor, the party's link, the voting, the listing's rules, the
    publishing, the comments. Under `tests/security` no line is expected to change; one that must is a STOP by
    message, by a label alone.
+8. WHAT IS LEFT, NOT BUILT, each the chair's to rule: the two proposals of unit (b) (P1, the empty gallery's line;
+   P2, the hubs' links), the hubs' rebuild (Take out 2, with their writing under 14 px), the founding worlds as plates
+   (a function, Create's), the maker on the card (not this lane's); the shared runs under 14 px (the Button primitive,
+   `siteGrammar.css`'s phone label), listed for their owners. Then the strict pass's unit D, seated by the chair when
+   the page's look stands joined.
