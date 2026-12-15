@@ -3309,3 +3309,71 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     ACTIONS 2 the moment DRAFT ACTIONS 1 closes; LOOK WORLD B 1 (Faith, War, then Rumors and News as T-21 point 3 (c)
     words it); LOOK PANELS 1; a successor for any builder that closes with a surface unbuilt; TABS TWINS CHECK 2 once
     the six tabs are in the joined tree.
+- **T-38 THE OWNER'S ORDER: "build everything so that hte only thing missing is joining."; BUILDING FIRST AND THE JOIN
+  AFTER; THE PAUSE LIFTED FOR BUILDING; TWO BUILDERS SEATED AND TWO CLOSED (written 02:35 UTC on 2026-12-15).**
+  - 1. THE OWNER'S WORDS, in order, each answered in chat first.
+    - (a) At about 02:30 UTC: "is everything already built? i'm not asking what hte bottleneck is. i'm asking what is
+      built". ANSWERED: no, and by name what is built and what is not. Of a settlement's page's twenty-four tabs
+      SIXTEEN ARE BUILT in the new look: the fourteen of T-36 point 12, Economics (its tests still being brought to
+      it) and the notes' tab (held unpushed, T-37 point 1). EIGHT ARE NOT: Relationships, the Crisis and Guidance, all
+      three begun within the half hour; Faith, War, Rumors and News, the Chronicle, Versions. Around the tabs, built:
+      the frame, the index and the search, the scroll's cure, the ground in one paper, the box in its first form with
+      its ribbon and its side's setting. Not built: the box's corrections of T-35 and T-36, the bar in its mock's
+      form, the site's other pages, the panels. Of his order of eight outside the look, built: the one switch, the
+      printed dossier's lines and chapter, the step to share, the frozen save's Delete. Not built: the rumors for
+      players, the veil's limits, the house names through one door, the cultures.
+    - (b) At about 02:31 UTC: "build everything so that hte only thing missing is joining."
+  - 2. THE CHAIR'S READING OF (b), TOLD TO HIM IN CHAT, HIS TO STRIKE.
+    - (a) EVERYTHING is every unbuilt thing of both lists of point 1 (a): the site's surfaces, and his order of eight.
+    - (b) BUILDING FIRST: every place of the ten goes to a builder. A PLACE GOES TO A JOINER ONLY WHEN NO BUILDING
+      UNIT IS READY TO SEAT.
+    - (c) THE PAUSE OF T-21 POINT 1 (c) IS LIFTED FOR BUILDING. The paused lanes' successors are seated as places
+      free, AFTER the site's own unbuilt surfaces, which keep the first claim on a place by his orders of T-21.
+    - (d) THE JOIN IS NOT STRUCK AND NOT SKIPPED. It comes after the building, whole, with its reads: N-141 point 1
+      (b) and every rule of the join stand, and nothing is released that the join has not read.
+    - (e) A builder still makes a new lane at the join's pushed tip; a lane meets the others at the join and not
+      before.
+  - 3. THE TWO JOINERS, by message: each finishes the batch or the group it holds, pushes what is green, sends one
+    line and closes; neither begins another. FIFTH JOIN 12's batch two is what it had merged or begun (People and
+    Resources; the scroll's cure; the Institutions lane's closing rows). Power, named in point 4, waits for the joiner
+    that comes after the building unless that batch already holds it.
+  - 4. READ AND SIGNED: TABS SWITCH F 2's close at `26628fa4e43d53efb3f404be6f0e421e28820856`. Outside docs: the Power
+    tab's section heads given their addresses by the frame's own door (eleven, nothing else of the tab); one case of
+    its own; and ONE LINE IN EACH OF THE FIVE FILES OF T-31 POINT 1, the same bytes in all five: the line that makes
+    two prints comparable gains a second form of the framework's generated id. Its plant, a true difference between
+    the prints, reddened fourteen cases across the five and is out with the five sha256 equal; the five by name
+    twenty-five of twenty-five; the folder on that tip at the join's count, the join's own two alone. SIGNED under
+    T-31 point 1 (e). Where it meets the Economics lane, which carries the line in four of the five, THE LINE WITH
+    BOTH FORMS STANDS IN ALL FIVE. POWER IS NAMED at that sha. It CLOSED at its line. NOT BUILT on that lane, for a
+    successor: its four pictures and its table, and one measure it names (whether a short list of houses spreads
+    across the roll's columns).
+  - 5. LOOK CHROME 2 CLOSED at `bd0349d683462a2949d6af521449ff906a866f94`, its six units pushed; nothing under `src`
+    and nothing under the security folder since the scroll's cure.
+    - (a) THE KIT'S TIMELINE'S FIRST WORD (T-34 point 7 (d)): MEASURED, NO CURE. History's sample draws its timeline
+      with the kit's own device and sheet, so the mock and the build are one drawing: the word stands eleven past the
+      text's edge at a desk's width and ten at a phone's, inside the paper's edge. RULED: IT STANDS AS THE MOCK SETS
+      IT.
+    - (b) THE WALK'S COLUMN of T-36 point 7 (d) is built: for each tab its section heads, those with an address, and
+      whether the list stands; a tab of four heads or more with no list is named in the run and is not failed. RULED:
+      NAMED AND NOT FAILED stands until the tabs are in the joined tree, where the column first speaks.
+    - (c) For the one signing: one count of a file census moved by its one new test file, red at the base already and
+      not taken again. Named by it and no lane's yet: one browser spec looks for Create's hero by a label the tree no
+      longer carries.
+  - 6. PUSHED AND NOT YET READ BY THE CHAIR, each read before it is named or shown: FIRST SCREEN 4's unit 2 at
+    `6157ce9b0f0d4d3beffc3c01fcadca3687446f00` (the four faults: on Create one wrapper takes the sheet's place; by its
+    line a made draft draws no box on that lane's own tree until the draft's actions meet it, and a shared page's card
+    stands where a box would run off the window, named and not its); DRAFT ACTIONS 1's units 2 and 3 at
+    `33d2c42b59ccfd526edc6be86650b72d0803491f` (the row under a made draft's card gone; the save, the purchase and the
+    export the box's actions, the save first and the one filled).
+  - 7. SEATED: LOOK SUMMARY 3 at 02:30 UTC upon `lane/look-summary-2026-12-14` at
+    `dade32813854ebe6e3d81122ecf3f1210c133d79`, in the place TABS SWITCH F 2's close left; LOOK NOTES B 1 at 02:33 UTC
+    on the new lane `lane/look-notes-b-2026-12-15`, made at the join's pushed tip
+    `f6977b10a6c54f15faf19f79d9c02c151ca69727`, in the place LOOK CHROME 2's close left. TEN RUN, two of them the
+    joiners that are closing.
+  - 8. THE PLACES AS THEY FREE (it supersedes T-37 point 8): LOOK WORLD B 1 (Faith, War; Rumors and News as T-21 point
+    3 (c) words it); LOOK PANELS 1; DRAFT ACTIONS 2 the moment DRAFT ACTIONS 1 closes; a successor for any builder of
+    the site that closes with a surface unbuilt, the notes' tab among them (T-37 point 1 (c)); THEN THE PAUSED LANES'
+    SUCCESSORS, each by a start file of its own on this record before it is seated: the rumors' redesign; the players'
+    gain; the names' rows, the name forms' last meeting and the names' pair; the veil's lens and the veil's lane; the
+    East-Asian-inspired culture made two; the two African-inspired cultures last, their rows shown to the owner first
+    (N-145). THE JOINERS AFTER THEM.
