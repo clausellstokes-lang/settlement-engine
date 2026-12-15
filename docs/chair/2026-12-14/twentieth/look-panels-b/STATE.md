@@ -158,6 +158,26 @@ session screen but its faith block. 6. The close.
   with the theme's tokens), `lucideTotality`, `guidanceRegistry.walker`, `organicInk`, `organicMaterial` green;
   `proseNumerics` and `nameListColumns.walker` (2, its InstitutionsTab sites) red exactly as at the base.
 
+## THE CLOSE (LOOK PANELS B 2, unit 5)
+
+CLOSE LINE: `LOOK PANELS B 2 STOP at the close: the first paint's gzip figure rose by 32 with the raw figure equal, and
+the masked proof of T-43 point 2 (a) is not equal (kept stop 4); everything built is pushed.`
+
+- `tests/lint` and `tests/design` WHOLE, once each side, the base a worktree at `e6f96ba4f`: base 37 files red, 74
+  cases (77 FAIL lines); tip 37 files red, 75 cases. The same 37 files; every case red at the base is red at the tip;
+  ONE CASE NEW AT THE TIP: `tests/design/deepCraftKillList.test.js` "borderRadius: count <= 77", A CEILING THAT FELL
+  (77 to 76, 2.10 took out the source's round dot), listed for the one signing below and not taken. No base red turned
+  green.
+- THE FIRST PAINT (the entry's static closure, measured as `tests/build/vendorPdfLazy.test.js` measures it; eight
+  files each side): base raw 1,308,001, gzip 411,455, Brotli 344,562; tip raw 1,308,001 (equal), gzip 411,487 (+32),
+  Brotli 344,508 (-54). THE MASKED PROOF (every hashed file name masked to one token): seven files EQUAL, the entry
+  NOT EQUAL. What differs, read byte by byte: only the entry's preload table of lazy parts, where one shared lazy
+  CSS chunk is named `organicEditStack` at the tip and `SettlementsPanel` at the base (names of equal length; the
+  chunk holds this lane's sheet, which three lazy parts now import, the Versions tab's comparison among them), and the
+  index lists that point into that table, in another order. No code of the first paint moved. By T-43 point 2 (a) a
+  compressed rise is signed only on an EQUAL masked proof, so THIS IS A STOP (kept stop 4), sent to the chair by
+  message with one proposal; nothing is signed by this seat.
+
 ## FOR THE OWNER
 
 Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the new does not):
@@ -211,6 +231,9 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 
 ## FOR THE READER
 
+LOOK PANELS B 2's parts (2.8 to 2.11, the comparison panel): no reader's page mounts any of them (the Edit face; the
+maker's read face for 2.11; the Versions tab, never on the player view); no case under `tests/security` names one.
+
 Every panel of part 2 is mounted on the maker's Edit face alone. `ReadSystemStateBar.jsx` (the grid's other caller) has
 no importer under `src`; it reads what it read (its two props).
 
@@ -245,27 +268,45 @@ no importer under `src`; it reads what it read (its two props).
 The guard ceilings of the device record (`tests/design/dossierDeviceCeilings`) were not touched by part 2 (its panels
 are not tabs). Nothing else moved. `tests/design/deepCraftKillList.test.js`: two ceilings that fell before this lane's
 B 2 seat and stand red at its base, old beside new: rgbaLiterals 155 to 151, tintedCallouts 158 to 155 (equal at the
-base and after 2.8); not taken by this seat.
+base and after 2.8); not taken by this seat. AT THE CLOSE: `deepCraftKillList` borderRadius 77 to 76 (2.10 took out
+the network's effects' round dot), the ceiling not taken. THE FIRST PAINT, old and new: raw 1,308,001 and 1,308,001;
+gzip 411,455 and 411,487; Brotli 344,562 and 344,508 (the close's STOP above).
 
 ## NOT BUILT, BY NAME
 
-The card of a regeneration's changes (named, not this lane's: `primitives/`); part 4 (the
-edit shell); part 5 (the session screen but its faith block); part 6 (the close: `tests/lint` and `tests/design`
-whole, and the first paint's three figures, which this lane has not measured).
+- The card of a regeneration's changes (`primitives/RegenerationDeltaCard.jsx`): named to the chair, not this lane's
+  (the shared parts' folder is LOOK PANELS 2's).
+- Part 4, THE EDIT SHELL, NOT BEGUN by LOOK PANELS B 2 (it could not close whole inside the line once the close was
+  held back): `edit/EditModeShell.jsx` (835 lines, 25 inline styles), `edit/CardEditorDialog.jsx` (513, 1),
+  `edit/DecreeRegistryPage.jsx` (514, 28); mounted by `App.jsx` lazily where `userPrefs.editorMode` is set (the
+  editor's door); 21 test files name them (`grep -rlnE "EditModeShell|CardEditorDialog|DecreeRegistryPage" tests`), none
+  under `tests/security`.
+- THE PROOF PICTURES of LOOK PANELS B 2's parts (unit 4 of its start file): not taken; by T-41 point 4 the chair's own
+  pictures on its joined preview stand in, and `OLD-NEW.md` holds the table in words.
+- Part 5, THE SESSION SCREEN BUT ITS FAITH BLOCK, NOT BEGUN, for the same reason: `session/SessionMode.jsx` (494 lines,
+  41 inline styles; several lines are cited by line-keyed registers, which its own end-of-file imports say "so no cited
+  line moves"); `tests/security/finalGatesHeld.test.jsx` mounts it. Its faith block (`FaithSection.jsx`) is LOOK WORLD
+  B's and is not opened.
 
 ## RESUME PLAN
 
 A successor on another account starts alone from here. LOOK PANELS B 1 closed at its line with part 2's first seven
-panels pushed (2.1 to 2.7). LOOK PANELS B 2 goes on: 2.8 to 2.11 pushed: part 2 is whole; part 3's comparison panel pushed at this file's commit, its card named and not built (`primitives/`).
+panels pushed (2.1 to 2.7). LOOK PANELS B 2 CLOSED at its line with a STOP at the close (above): 2.8 to 2.11 pushed: part 2 is whole; part 3's comparison panel pushed at this file's commit, its card named and not built (`primitives/`).
 1. Read on `lane/chair-2026-11-08`: COMMON-TWENTIETH.md, `prompts/START-LOOK-PANELS-B-2.txt` and through it
    `START-LOOK-PANELS-B-1.txt` and `START-LOOK-PANELS-1.txt`, LOOK-ALL-COMMON.txt, and the chair's entries naming LOOK
    PANELS B 1 or B 2 (T-41 and after; T-43 points 7 and 9).
 2. Fetch this branch; `npm ci`. The base figures above stand for this tip (N-96 (d)); raw colours 1083; the kill
    list's two fallen ceilings red as listed; also red at the base: `versionDiffView` 1 case, `nameListColumns.walker` 2.
-3. THE NEXT UNITS, in order, each a commit of its own pushed alone:
-   - part 4 (the edit shell),
-     part 5 (the session screen but its faith block; `tests/security/finalGatesHeld.test.jsx` mounts `SessionMode.jsx`
-     and is run by name before and after), part 6 (the close).
+3. FIRST, the chair's ruling on the close's STOP (the first paint's gzip figure, THE CLOSE above), read on the record;
+   build what it rules before any lower unit. THEN THE NEXT UNITS, in order, each a commit of its own pushed alone:
+   - part 4, the edit shell, its three files a commit each (`DecreeRegistryPage.jsx`, `CardEditorDialog.jsx`,
+     `EditModeShell.jsx`), measured first as `START-LOOK-PANELS-1.txt` asks; mind `App.jsx`'s eager fallback line,
+     which `editModeShell.test.jsx` pins byte-equal and which is not part of the shell's file.
+   - part 5, the session screen but its faith block: measured first in one table BY MESSAGE (its blocks, the device
+     each takes, which faces mount it, the tests that mount or name it), then a block a commit; read every register
+     that cites `SessionMode.jsx` by line before moving a line (re-aim by line alone, N-96 (a));
+     `tests/security/finalGatesHeld.test.jsx` run by name before and after; `FaithSection.jsx` not opened.
+   - then the close again for what those two parts add.
 4. THE METHOD THIS LANE USES (each panel): read the file whole; list its faces (`grep -rn` its importers); write the
    guard red first, as a `describe` in `tests/components/lookPanelsEditStack.test.jsx` for a component mounted alone
    (the store mocked at the file's head) or in `tests/components/lookPanelsEditFace.test.jsx` for a block drawn by
