@@ -36,7 +36,6 @@ import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
 import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
 import { recoverFromChunkError } from '../lib/staleDeploy.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 import { GOLD, INK, BODY, BORDER, sans, serif_, SP, FS, GOLD_DEEP, LANDING_MAX } from './theme.js';
 import {
   ANON_SIZES, SIZE_LADDER, SINGLE_DOSSIER_PRICE, signInUnlocksClause,
@@ -114,7 +113,7 @@ function GaugeStation({ value, label, active, onClick, onHover, lower = false })
           strokeWidth={active ? 1 : 1.5} />
       </svg>
       <div style={{
-        fontFamily: serif_, fontSize: FS.md, fontWeight: active ? 700 : 500,
+        fontFamily: serif_, fontSize: FS['14'], fontWeight: active ? 700 : 500,
         color: active ? INK : BODY, lineHeight: 1.2,
         position: mobile && lower ? 'relative' : undefined, whiteSpace: mobile ? 'nowrap' : undefined,
       }}>
@@ -131,7 +130,7 @@ function GaugeStation({ value, label, active, onClick, onHover, lower = false })
         // the sizes BY, and it drew at 10px on a phone. Chrome, not prose: it is a
         // figure under a label, and raising it to the prose step would flatten it into
         // the station name above it.
-        fontSize: chromeFontSize(FS.xxs, mobile), color: BODY, marginTop: 1,
+        fontSize: FS['14'], color: BODY, marginTop: 1,
         fontVariantNumeric: 'oldstyle-nums', letterSpacing: '0.01em', whiteSpace: mobile ? 'nowrap' : undefined,
         opacity: active ? 1 : 0.8,
       }}>
@@ -351,7 +350,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
           <p style={{
             margin: `${SP.sm}px auto 0`, maxWidth: 480,
             fontFamily: serif_, fontStyle: 'italic',
-            fontSize: FS.md, color: BODY, lineHeight: 1.55,
+            fontSize: FS['14'], color: BODY, lineHeight: 1.55,
           }}>
             Pick a size and forge a settlement, from thorpe to metropolis.
           </p>
@@ -451,7 +450,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
           // (TIER_FACTS/SINGLE_DOSSIER_PRICE) so they can never drift from the cap.
           <>
             <div style={{ maxWidth: 460, margin: '0 auto', textAlign: 'center' }}>
-              <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, marginBottom: SP.sm }}>
+              <div style={{ fontSize: FS['14'], color: BODY, marginBottom: SP.sm }}>
                 {t('hero.anonCap.spent')}
               </div>
               <div style={{
@@ -525,7 +524,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
             )}
             {isAnon && (
               <p style={{
-                margin: `${SP.sm}px auto 0`, fontSize: proseFontSize(FS.xs, mobile), color: BODY,
+                margin: `${SP.sm}px auto 0`, fontSize: FS['14'], color: BODY,
                 fontStyle: 'italic',
               }}>
                 {t('hero.ctaSubline')}
@@ -543,7 +542,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
       {isAnon && (
         <p style={{
           margin: `${SP.lg}px auto 0`, maxWidth: 480,
-          fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5,
+          fontSize: FS['14'], color: BODY, lineHeight: 1.5,
         }}>
           {t('hero.note')}
         </p>

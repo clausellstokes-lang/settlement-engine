@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 8 SEATED (twenty-first chair, 2026-12-15): UNITS (a) TO (d) DONE; UNITS (e) TO (g) OF ITS SEATING MESSAGE IN THE RESUME PLAN
+SITE-PAGE CREATE FIRST 8 SEATED (twenty-first chair, 2026-12-15): UNITS (a) TO (e) DONE; UNITS (f) AND (g) OF ITS SEATING MESSAGE IN THE RESUME PLAN
 
 # SITE-PAGE CREATE FIRST 8 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
 
@@ -90,6 +90,42 @@ THE ROADMAP'S ROWS (4.B1), on the merged screen:
 | Words, cut | the trailing "Sign in" | cut (seat 7's merge), the header's sign-in proved by a case |
 | Words, once | "No account needed" twice | once on this screen; the other printings listed |
 | Words | "Create a settlement" under "FORGE A SETTLEMENT" to one heading | neither prints; the heading is the tagline |
+
+## UNIT (e), THE FLOOR OF WRITING (15:53 to 15:59 UTC)
+
+MEASURED FIRST on the built screen (a scratch walk; every visible text run under 14 px), at 1,440 and 390, three
+states (a visitor idle, a visitor at the cap, a free member). In `main`, before:
+
+| Size (1,440 / 390) | Runs | What | Set by |
+|---|---|---|---|
+| 13 / 13 | 1 to 7 | the size stations' names ("Town"; a member's seven) | `HomeHero.jsx` (this page) |
+| 10 / 12 | 1 to 7 | the stations' population bands ("300-2,500") | `HomeHero.jsx` (this page) |
+| 11 / 14 | 2 | "No account needed. ..." with "(1 free settlement today, ...)"; "Without an account, ..." | `HomeHero.jsx` (this page) |
+| 11 / 14 | 1 | at the cap, "You've forged today's free towns." | `HomeHero.jsx` (this page) |
+| 13 / 13 | 1 | a member's "Pick a size and forge a settlement, ..." | `HomeHero.jsx` (this page) |
+| 12 / 12 | 1 | a member's "Set the details yourself." | `WizardEmptyState.jsx` (this page) |
+| 13 / 13 | 1 or 2 | "Forge a town", "Create free account", "Designer mode" | the Button primitive: LISTED |
+| 11 / 12 | 3 | "Visit Cnocby", "Visit Mossgate", "Visit Black Crag" | the Button primitive (`size="sm"`): LISTED |
+| 11 / 12 | 13 | at the cap, the tier cards ("What a free account unlocks", their lines, "per month", "Under development", "Sign in (free)") | `src/components/AnonTierTeaser.jsx`, not in this page's manifest: LISTED |
+
+Outside `main`, LISTED and not opened: the header (the slip "Sign In" 12 / 10, the station names' hidden text, the
+member's name 12 / 8.5), the footer (its links and lines at 12), the phone's bottom bar (12), the development
+build's "flags" control.
+
+BUILT: the seven runs set by this page's own files take `FS['14']` at every width (the phone helpers `chromeFontSize`
+and `proseFontSize` no longer used in `HomeHero.jsx`; their import cut): `HomeHero.jsx` lines 117, 134, 354, 454,
+528, 546; `WizardEmptyState.jsx` line 54. RED FIRST: `tests/components/createFirstFloor.test.js` (new; every size the
+two files set is an FS token of at least 14): red 2 of 2 on the base (WizardEmptyState's `FS.sm`; HomeHero's six),
+green 2 of 2 after. ONE PLANT: `WizardEmptyState.jsx` line 54 back to `FS.md`: red 1; taken out, sha256 shown equal.
+AFTER, in `main`: only the Button primitive's and the tier teaser's runs stay under 14 (as listed). AT 390: no
+sideways scroll in any state (scroll width 390 = client width); no line breaks anew. ONE FIND, LISTED: a member at
+390, the City station's band "2,000-15,000" now meets the Metropolis station's drop line (the gauge's alternate
+row); at 12 px it ended short of it. Not cured (it would mean the gauge's layout, beyond the floor).
+
+THE TESTS that name the page's files (29) and the new guard: red only `phoneChromeFloor.census` 2,
+`deepCraftKillList` 2, `presumptionClasses.walker` 1, `rawButtonBaseline` 1, the same six red at the base
+(`0f987efc1`, a worktree of its own; the phone census's walk counts 1,879 there and 1,875 here, under its 2,000 at
+both), and `publicChromeFloor.census`'s roster, cured below. No security case mounts this screen (searched).
 
 
 # SITE-PAGE CREATE FIRST 7 (twentieth chair; lane `lane/site-page-create-first-2026-12-08`)
@@ -214,6 +250,12 @@ own switch.
 - `tests/architecture/powerKindNameReads.test.js`: the register row's file, old `src/components/GenerateWizard.jsx`,
   new `src/components/generate/InterruptedSaveNote.jsx` (count 1 both); the cause: this lane moved the read.
 - The two citations of unit 3 above, `FoundingWorlds.jsx:168` to `:97`.
+- SEAT 8: `tests/components/publicChromeFloor.census.test.js`, the row `src/components/HomeHero.jsx`: old chrome 1,
+  prose 3; new chrome 0, prose 0; the cause: the four helper sites (the stations' band; the cap's spent line, the
+  free line, the footnote) now set a fixed 14 at every width (unit (e)). The file stays in the census.
+- SEAT 8: `e2e/signin-one-container.spec.js` lines 695 and 702, the hero's finder re-aimed (unit (b)).
+- SEAT 8: `e2e/support/pageProof.js`, `modeBasic` and `modeAdvanced` re-aimed (unit (c)); `modeAdvanced` is two
+  presses (N-96 (b)).
 - The three re-aims above of `createFirstOneControl`, `createModeAsksBeforeDiscard` and `wizardBackOrigin`: a
   selector re-aimed to the merged page's form of the same control, the assertion unchanged (N-96 (b), the cheaper
   of two honest readings: re-aim rather than stop).
@@ -303,6 +345,6 @@ presses the first screen's old "Basic" and "Advanced".
    then this file.
 2. `git fetch --unshallow origin`; `npm ci`. Units 1 to 3 (seat 7) and unit (a) (seat 8) are DONE.
 3. NOT this lane's: the strict pass's unit C and the plain pass (seat 7's 3b and 6b). The owner's order: the look first.
-4. (b), (c) and (d) DONE (above; the money row's proposal waits on the chair's ruling, nothing built). Next unbuilt: (e) unit 5, the floor of writing. (f) unit 6, one
+4. (b), (c) and (d) DONE (above; the money row's proposal waits on the chair's ruling, nothing built). (e) DONE. Next unbuilt: (f) unit 6, one
    line on the three drawings. (g) unit 7, pictures for this file only, OLD-NEW.md, the close, the joiner's list
    (`FoundingWorlds.jsx` first).
