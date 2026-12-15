@@ -1,4 +1,96 @@
-# LOOK SITE 1: STATE
+# LOOK SITE 2: STATE
+
+Lane `lane/look-site-2026-12-14`, taken up at `af5b04192c2a6b12ef91a37c60e2d4f2a20c6b99` (LOOK SITE 1's close, read by
+name at 03:25 UTC on 2026-12-15). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-2.txt` on the
+chair's record (sha256 `991adabc...f935a3`), by pointer to `START-LOOK-SITE-1.txt` and `LOOK-ALL-COMMON.txt`, under
+`COMMON-TWENTIETH.md`; the picture rule is T-32 point 3. Written 03:43 UTC on 2026-12-15.
+
+## UNITS
+
+| unit | what | state |
+|---|---|---|
+| 1 | the base: tip equal, `npm ci`, the three gates green; LOOK SITE 1's base figures taken (below) | SENT 03:30 UTC |
+| 2 | the walk of the signed-in pages: the table by message, then the cures | TABLE SENT 03:40 UTC; cures below |
+| 2a | the account's pages: the section card and the four consent switches square | BUILT, this commit |
+| 2b | the Library's saved list: the toolbar's boxes square; the clock and the health dot leave | not begun |
+| 2c | the purchase's sheet: its three decorative icons leave | not begun |
+| 2-STOP | icon-alone controls (Profile's edit glyphs, the password's reveal, a row's "More actions", the sheets' close) | SENT TO THE CHAIR, one proposal; waiting |
+| 3 | the walk of the header's and footer's other pages, a desk's and a phone's width: table, then cures | not begun |
+
+## THE WALK'S TABLE (unit 2, as sent)
+
+Signed in by the e2e mode's mock key (free tier), at 1366 and 390; the Library with one save and with six; the
+sign-in's sheet in its three modes; Profile in its edit state. Measured by a script that reads each drawn element's
+computed corners, shadow and box, and lists every svg and every lone glyph.
+
+| page | part (file) | breaks | form |
+|---|---|---|---|
+| Account, every section | section card (`account/AccountSection.jsx`) | 12px corner | square, hairline kept |
+| Account, Data | four consent switches (`PrivacySettings.jsx`) | pill track, round knob | square track and knob |
+| Library | toolbar strip, search box, sort box (`library/LibraryToolbar.jsx`) | 4px corners | square |
+| Library row | clock by the saved date; dot by the health word | icon, round dot; the word says it | leave |
+| Purchase sheet | icon by the packs' head, one on each pack, one by the error | icons beside words or saying nothing | leave |
+| Account Profile | avatar (`primitives/PublicAvatar`) | round, ring shadow | LOOK PANELS 1's: listed |
+| Profile edit; sign-in password; Library row; both sheets' close | glyphs and icons alone on `IconButton` | an icon alone says it | STOP, sent |
+| kept | launch pills and buttons; the scroll button; the phone bar's shadow; the quota bar's at-cap inset rule; each town's drawn emblem | none | stay |
+
+Seen, not in this brief (fills, not corners): the Subscription card's tinted head band; the purchase packs' filled
+discount tag. The skip link (drawn only under the keyboard's focus) keeps a 4px corner in `src/index.css`, a file of
+the first paint: named, not cured.
+
+## UNIT 2a, THE ACCOUNT'S PAGES
+
+- `src/components/account/AccountSection.jsx`: the one card every account section sits on loses its rounded corner
+  (`R.xl`); its opaque paper, its hairline and the feature section's head band stay.
+- `src/components/PrivacySettings.jsx`: each consent switch's track and knob stand square; role, name, state, press
+  and colours unchanged.
+- Tests: `tests/components/lookSiteAccount.test.jsx` (new, 3 cases): red on the base (3 of 3), green after; two plants
+  (the card's corner back, the knob's round back) reddened all three; restored, both files' sha256 shown equal.
+  Re-aimed, form: `tests/components/accountSectionCard.test.jsx` ("rounded card" to "square card"). Named runs after:
+  the twenty files that name the account's page, its sections or the switches, and the kill list: green.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/accountSectionCard.test.jsx` | "sits on an opaque, bordered, rounded card"; `borderRadius` not empty | "square card"; `borderRadius` empty | a re-aim of form: the same card, its corner now none |
+| `tests/design/deepCraftKillList.test.js` | `borderRadius: 58` | `borderRadius: 55` | unit 2a strikes the card's corner and the switch's two; a ceiling that falls |
+
+## FOR THE JOINER (LOOK SITE 2)
+
+Files outside docs: `src/components/account/AccountSection.jsx`, `src/components/PrivacySettings.jsx`,
+`tests/components/lookSiteAccount.test.jsx` (new), `tests/components/accountSectionCard.test.jsx`,
+`tests/design/deepCraftKillList.test.js` (one ceiling). The base's reds are LOOK SITE 1's, listed below.
+
+## FOR THE READER (LOOK SITE 2)
+
+No surface of these units prints a reader's face of a dossier; the account's pages are the signed-in maker's own.
+
+## FOR THE ONE SIGNING (LOOK SITE 2)
+
+The kill list's borderRadius ceiling falls, 58 to 55. No size, pin or first-paint figure moved.
+
+## NOT BUILT, BY NAME (LOOK SITE 2)
+
+Units 2b, 2c, the STOP's cure (on the chair's word), unit 3, the pictures.
+
+## RESUME PLAN (LOOK SITE 2)
+
+1. Fetch `lane/look-site-2026-12-14` and the chair's record; read COMMON-TWENTIETH, LOOK-ALL-COMMON, both start files
+   of this lane, T-21 to T-25, T-31 point 6, T-32 points 3 and 4, T-37 point 5, T-38 to the newest entry, and every
+   entry that names LOOK SITE.
+2. `npm ci`. Start the e2e server: `npm run dev -- --mode e2e --port 5173 --strictPort`. A signed-in page is reached
+   by the localStorage key `settlement_mock_auth` (the shape is `MOCK_FREE_AUTH` in
+   `e2e/flow-c-save-journey.spec.js`); the sheets open from the dev store, `window.__store.getState()
+   .setAuthModalOpen(true)` (signed out) and `.setPurchaseModalOpen(true)`. A saved town: drive /create as that spec
+   does, press "Save to Library", and copy `dnd_settlement_saves`; six copies with new ids show the full toolbar. Use
+   `/opt/pw-browsers/chromium` with `--headless=new --no-sandbox`.
+3. Go on at the first row of UNITS not marked BUILT or SENT. Read the chair's record for a ruling of the STOP before
+   building its cure.
+4. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair in
+   one line.
+
+# LOOK SITE 1: STATE (closed at `af5b04192c2a`; kept below as history)
 
 Lane `lane/look-site-2026-12-14`, made at `8499a78d995504c3325956cc105f87f9efa68ce4` (the fifth join's tip, read by
 name at 02:01 UTC on 2026-12-15). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-1.txt` on the

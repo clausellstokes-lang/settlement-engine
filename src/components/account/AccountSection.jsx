@@ -19,7 +19,7 @@
  *                so the page still reads as page header → feature card → quiet
  *                utility cards rather than six co-equal boxes.
  */
-import { INK, BORDER, CARD, CARD_HDR, serif_, SP, R, FS } from '../theme.js';
+import { INK, BORDER, CARD, CARD_HDR, serif_, SP, FS } from '../theme.js';
 
 // Icons are suppressed on every surface but the Realm map (P7). The legacy
 // `icon` prop is still accepted so callers don't have to be edited in lockstep,
@@ -33,7 +33,8 @@ export default function Section({ title, icon: _icon, tone = 'default', as = 'h2
   // by the header treatment, not box-vs-no-box: the feature (conversion) section
   // keeps a tinted, ruled header strip + heavier title; default utility sections
   // get a plain header on the same card.
-  const containerStyle = { border: `1px solid ${BORDER}`, borderRadius: R.xl, overflow: 'hidden', background: CARD };
+  // Square, by the look's laws (LOOK SITE 2): no rounded corner; the paper and its hairline stay.
+  const containerStyle = { border: `1px solid ${BORDER}`, overflow: 'hidden', background: CARD };
   return (
     <div style={containerStyle}>
       <div style={{
