@@ -173,6 +173,25 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
   "the bar keeps Back and the name alone" -> "the bar keeps the name alone, with no control" (buttons 1 -> 0).
   `e2e/dossier-bookmarks-box.spec.js` 390: the bar found by its sticky box in `.lk-sheet-place` (was by Back's title).
 
+## THE OWNER'S FAST TRACK (the chair's message of 22:38 UTC: "Speed it up. Do one merge for all of it"; look-only work without
+## red first, plant or walker run; every look choice listed for striking)
+- THE BAR at `30c54bc1` goes into the one merge as it stands (the chair's word). "Share" (not fast-tracked) was already built as
+  ruled, at `d102d281`.
+- THE SIGIL RIGHT OF THE NAME (its point 4): BUILT, fast track. `generate/WizardOutputToolbar.jsx`: the saved bar's own seal
+  (`organic/DossierBar.jsx`'s `emblem(name, { mode: 'field', size: 38 })`, imported from `design/organic/ornament/compose.js`), drawn
+  from the name the bar already holds, in a row with the name (`data-draft-seal`, `aria-hidden`). MEASURED (a made draft): at 1,440
+  the name 232 to 329, the seal at 341 (38 by 38), both centred on 153.8; at 390 the name 20 to 105, the seal at 117, centred on
+  104.1. RUN: `wizardOutputToolbar`, `createWorkflowRail` unit green; browser `draft-bar-name-first`, `draft-verbs-box` 11 of 11.
+
+## CHOICES MADE, FOR STRIKING (fast track)
+- The sigil 0.75rem after the name (the saved bar's measure), 38 px, centred on the name's line; the name alone gives way (ellipsis)
+  where the line is short, the sigil never. The 38 px sigil makes the name's row taller than the name alone (the bar grows by the
+  difference), as the saved bar's does.
+- The emblem module is now imported by the bar's file (the wizard's chunk); first paint is not measured (fast track).
+
+## TO FIX AFTERWARDS
+- None from the sigil.
+
 ## "SHARE" AS RULED AT 22:17 UTC: BUILT (22:28 to 22:36 UTC)
 - THE CHAIR'S RULING (its message of 22:17, its label): the line is drawn where (a) signed in, (b) `activeSaveId` set, (c) the store's
   row of that id, IF THE LIST HOLDS ONE, active by `isSaveActive`; an unlisted row does not keep it away; nothing added to the store
