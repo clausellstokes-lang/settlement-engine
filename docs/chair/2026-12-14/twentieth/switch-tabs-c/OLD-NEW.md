@@ -1,0 +1,28 @@
+# Economics: what the old tab did that the new one does not (BEGUN by TABS SWITCH C 3; owed whole by its successor)
+
+The table of T-32 point 3 (d), in words. Its start is the chair's ruling T-34 point 8 (d): the five wordings a person
+sees that differ STAND as the earlier chairs' rebuilt ledger set them, and the owner has the rebuilt Economics page
+before him on the chair's preview. The successor completes it from its own reading of the old markup (the join's base
+`374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`) and the new, and one mounted walk of each.
+
+## The words a person sees that differ (old beside new)
+
+| where | the old tab | the new tab |
+| --- | --- | --- |
+| "Produced locally" items | as the record has them ("iron", "fish", "Salted fish") | first letter in capitals ("Iron", "Fish", "Salted fish") |
+| a transit export | "Rare spices and exotic dyes (transit)" in blue | the same words and a "†", keyed "† re-exported transit goods" |
+| a flow card's state | "✓ Running", "○ Operational" | "Running", "Operational" |
+| the food line | one line, "Production: N lbs/day + N imported ... · Need: N lbs/day" | an account, a row a label and its figure, "lbs/day" once in its head; "by divine provision" reads "By divine provision" |
+| a flow card's income line | "Contributes to X - N% of income" | "Contributes to X, N% of income"; on the card whose income is its own name, "Contributes N% of income" |
+| "Also earned" in the income account | the table's order | A to Z (the owner's word, E-71 point 2) |
+| section heads | title case ("Economic Flows", "Food Security", "Shadow Economy") | the kit's sentence case ("Economic flows", "Food security", "Shadow economy") |
+
+## What the old tab did that the new one does not (as far as C 3 read it)
+
+| the old tab | the new tab |
+| --- | --- |
+| drew a food balance bar (production, imports, magic) beside the figures | prints the figures as an account; no bar |
+| drew a bar under each income source with its share inside it | prints the shares as an account; no bar |
+| printed the shadow economy's share twice (the head and an "Off-book" figure) | prints it once, in the head (a level stated once, the chair's choice) |
+
+Not yet read whole: the mounted walk of each, owed by the successor.

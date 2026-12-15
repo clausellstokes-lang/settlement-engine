@@ -39,6 +39,29 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
   13. `tests/pdf/screenParitySource.test.js` 4 of 4 (form).
   14. `tests/ui/alsoEarnedOrder.test.jsx` 4 of 4 (one member of arm (3) out, FOR THE CHAIR'S SIGNING).
   15. `tests/ui/generalDeskTabFlow.test.js` 37 of 37 (form).
+  16. `tests/ui/mountFirstPaint.test.jsx` 5 of 5 (form).
+- THE REDS LEFT AT C 3's CLOSE, measured at 02:29 UTC on this tree, 8 files, 26 cases, none touched by C 3 (the class is
+  read from the first failure line only; FORM unless named): `tests/ui/economicsTabFlow.test.js` 13 of 36 (heads in the
+  old case: "Live Trade Flow", "Economic Flows", "Shadow Economy: 20% ..."; the food line read as one string "Short: N
+  lbs/day", "+ 80 by magical provision", now the food account's rows; the need icon read with its leading space "
+  ⚙"; a source check of `mount="economics.exportPosture"` spelled by the old tab's DeskLines, now `LedgerLines`;
+  THREE TO WEIGH as possibly THE OLD LAYOUT ALONE, for the chair's signing if so: "the food balance bar is drawn from the
+  same arithmetic", "the bar draws every channel ...", "a gap carried by trade alone draws no magic run" (the switched tab
+  draws no bar; chartProportionCensus's rows already left for that cause), and "the revenue description renders WHOLE ...
+  one running line" (the account sets the note as its own block)); `tests/pdf/tradeListsThreeSurfaces.test.jsx` 5 of 5
+  (the tab's pills read by the old markup; the kit's Roll, `.lk-roll__label` and `.lk-roll__item`, as C 2's pattern);
+  `tests/pdf/foodFiguresEverySurface.test.jsx` 1 of 3 (the tab's food row read by the old stat line; the account's rows);
+  `tests/pdf/labelLadderParity.test.jsx` 1 of 10 (the screen's status words read from the tab pick "Entertainment &
+  Culture", a flow's name, as a status word: the reader must take the entry's clerk's word, `.lk-entry__lead` after the
+  name, not the name); `tests/domain/economyStateProseDesk.test.js` 1 of 69 (a source check that EconomicsTab carries a
+  canonical sentence: look for it in `economicsView.js` and read the tab with its view, as `screenParitySource`);
+  `tests/domain/viabilityRenderedPage.test.jsx` 1 of 8 (the pounds brought in read from the old food line; the account's
+  "Imported" row); `tests/ui/supplyDisruptedWord.test.jsx` 1 of 7 and `tests/ui/supplyLineWordSurfaces.test.jsx` 3 of 10
+  (the tab's chips and "the twin's words": the twin is the tab now, so the two readers read the one entry's clerk's word;
+  an arm whose whole subject is the twin beside the tab leaves for the chair's signing).
+- THE BASE'S REDS, by the same titles (C 2's measure): `observedShapeReaders` 6, `phoneChromeFloor.census` 2,
+  `pdfCureIncomeMixServed` 2, `factLayers` 1, `proseNumerics` 2 (the base holds 3: one went green here),
+  `displayEconShortWords` 1, `dossierWordsHold` 1, `dossierDeviceCeilings` 1.
 - NO FILE UNDER `tests/security` IS CHANGED BY C 3. No file under `src` is changed by C 3.
 
 ## C 3: SIGNED BY THE SEAT (N-96) AND RULED RE-AIMS
@@ -113,6 +136,10 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
 - `tests/pdf/screenParitySource.test.js` (form): the Economics arm OLD reads `EconomicsTab.jsx` alone for
   `deriveFoodBalance`, NEW reads the tab with its view `economicsView.js` (the tab's derivations moved beside it at the
   switch, T-19 point 2 (b)); the assertion unchanged.
+- `tests/ui/mountFirstPaint.test.jsx` (form): `foldOf` OLD a button whose text holds the title (`aria-expanded`), NEW the
+  same, or else the kit's fold, a `details` whose own `summary` holds the head (its host the `details`, its state
+  `open`); the Economics titles OLD 'Food Security' and 'Shadow Economy', NEW 'Food security' and 'Shadow economy'. Every
+  assertion unchanged (the position drawn on first paint, the fold still present, the position outside it).
 - `tests/ui/generalDeskTabFlow.test.js` (form): OLD `toContain('Economic Flows')`, `not.toContain('Supply Chains')`, NEW
   `toContain('Economic flows')`, `not.toContain('Supply chains')` (the kit's sentence case; the negative moves with its
   positive and still cannot match "Custom supply chains").
@@ -132,12 +159,29 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
 
 ## C 3: RESUME PLAN (for a successor on another account, alone)
 
-0. Read COMMON-TWENTIETH.md, `START-TABS-SWITCH-C-3.txt` and its pointers, T-34 and every newer entry naming TABS SWITCH
-   C. Check out this lane at its remote tip; `npm ci`.
-1. Go on with C 2's list of reds left (below), in its order, after the files cured above; push at every third file
-   cured, with this STATE current. A probe of the rendered tab goes in a git-excluded folder (`.git/info/exclude`),
-   never committed.
-2. When the reds are the base's alone: one line to the chair (start file unit 3). Then units 4 to 7 of the start file.
+0. Read COMMON-TWENTIETH.md, `START-TABS-SWITCH-C-3.txt` and its pointers (`START-TABS-SWITCH-C-2.txt`,
+   `START-TABS-SWITCH-A-1.txt`), T-34 point 8, T-32 points 3 and 4, and every newer entry naming TABS SWITCH C. Check out
+   this lane at its remote tip, read by name; `npm ci`. The base's figures are C 2's (COMMON point 16 (d)); C 3's lines
+   above were executed by C 3.
+1. THE REDS LEFT above, a file at a time, in the order listed there (the cheapest first: `economyStateProseDesk`,
+   `viabilityRenderedPage`, `foodFiguresEverySurface`, `labelLadderParity`, `tradeListsThreeSurfaces`, the two supply-word
+   files, `economicsTabFlow` last), by the patterns that worked: the account's rows (`.lk-account__row`, `__name`, `__fig`,
+   `__note`), the Roll (`.lk-roll__label`, `.lk-roll__item`), the entry (`section.lk-ledger-flow`, `.lk-entry__name`,
+   `__lead`, `__line`, `__label`), the fold (`details` whose `summary` holds the head), heads through the kit's `headIn`
+   (`src/design/organic/deviceChoices.js`), the tab read with its view for source checks. A negative only with its
+   positive in the same file. A case of the old layout alone leaves in a commit of its own, FOR THE CHAIR'S SIGNING. Push
+   at every third file cured. A probe of the rendered tab goes in a git-excluded folder under `tests/` and is DELETED
+   before every push (the hook's lint reads the folder).
+2. When the reds are the base's alone: one line to the chair (start file unit 3: the sha; the reds by name beside the
+   base's; the changed lines under the security folder: none by C 3). Then the start file's units 4 to 7: the security
+   folder by name; `tests/lint` whole against the base's titles; first paint; four pictures of the new tab alone (T-32
+   point 3); `OLD-NEW.md` whole (begun by C 3); the merge of the join's tip; the close.
+
+## C 3: CLOSED AT THE LINE (02:30 UTC on 2026-12-15)
+
+TABS SWITCH C 3 STOP at the reds: sixteen files cured by C 3 and pushed with this STATE; eight files left, by name above;
+`OLD-NEW.md` begun with the chair's five wordings and the one order that differs. Nothing under `src` or `tests/security`
+changed by C 3.
 
 # TABS SWITCH C 2 (the successor; this STATE goes on as its own)
 
