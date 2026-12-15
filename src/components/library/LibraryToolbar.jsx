@@ -20,18 +20,19 @@
  */
 
 import { useState } from 'react';
-import { sans, FS, SP, R, swatch, BORDER, PARCH, INK, MUTED, BODY } from '../theme.js';
+import { sans, FS, SP, BORDER, PARCH, INK, MUTED, BODY } from '../theme.js';
 import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
 import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { settlementSignals, needsAttention, healthPip } from '../settlements/livingWorldSignals.js';
 import { isDestroyedRow } from '../map/heraldRegister.js';
 import Button from '../primitives/Button.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import Segmented from '../primitives/Segmented.jsx';
 import BottomSheet from '../primitives/BottomSheet.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+// The search field draws no clear mark of the browser's own: the word "Clear" alone clears (LOOK SITE 3).
+import '../../styles/libraryToolbar.css';
 
 /**
  * THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (d)): a filter that can match
@@ -261,6 +262,10 @@ export default function LibraryToolbar({
     </>
   );
 
+  // THE SEARCH FIELD STANDS ON THE PAPER'S TOKEN (LOOK SITE 3; the chair's T-43 point 6 (a)), as the sign-in's own
+  // fields do, on all three faces below; its hairline is kept. THE SORT BOX BESIDE IT takes the same ground on its two
+  // faces (LOOK SITE 4; the chair's T-46 point 6 (b)).
+
   // ── Minimal face ──────────────────────────────────────────────────────────
   // Below 5 saves the full six-control face is overkill for finding one town, so
   // the parent renders Search alone (minimal). Sort / phase / Filters / Select
@@ -277,10 +282,11 @@ export default function LibraryToolbar({
         <div style={{
           flex: 1, minWidth: 0, minHeight: 44, boxSizing: 'border-box',
           display: 'flex', alignItems: 'center', gap: SP.xs, padding: '8px',
-          background: swatch.white, border: `1px solid ${BORDER}`, borderRadius: R.sm,
+          background: PARCH, border: `1px solid ${BORDER}`,
         }}>
           <input
             type="search"
+            className="sf-library-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search settlements, NPCs, and powers"
@@ -288,7 +294,7 @@ export default function LibraryToolbar({
             style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
           />
           {query && (
-            <IconButton glyph="×" label="Clear search" tone="ghost" size="sm" onClick={() => setQuery('')} />
+            <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
           )}
         </div>
       </div>
@@ -308,7 +314,6 @@ export default function LibraryToolbar({
       <div style={{
         padding: SP.sm,
         background: PARCH,
-        borderRadius: R.sm,
         display: 'flex', flexDirection: 'column', gap: SP.sm,
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
       }}>
@@ -317,12 +322,12 @@ export default function LibraryToolbar({
           minHeight: 44, boxSizing: 'border-box',
           display: 'flex', alignItems: 'center', gap: SP.xs,
           padding: '8px',
-          background: swatch.white,
+          background: PARCH,
           border: `1px solid ${BORDER}`,
-          borderRadius: R.sm,
         }}>
           <input
             type="search"
+            className="sf-library-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search settlements, NPCs, and powers"
@@ -330,7 +335,7 @@ export default function LibraryToolbar({
             style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
           />
           {query && (
-            <IconButton glyph="×" label="Clear search" tone="ghost" size="sm" onClick={() => setQuery('')} />
+            <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
           )}
         </div>
 
@@ -341,9 +346,8 @@ export default function LibraryToolbar({
             display: 'inline-flex', alignItems: 'center', gap: SP.xs,
             minHeight: 44, boxSizing: 'border-box',
             padding: '8px',
-            background: swatch.white,
+            background: PARCH,
             border: `1px solid ${BORDER}`,
-            borderRadius: R.sm,
             cursor: 'pointer',
           }}>
             <span style={{ color: MUTED, fontWeight: 700 }}>Sort:</span>
@@ -415,7 +419,6 @@ export default function LibraryToolbar({
       // below survive as the focal layer. The inner inputs carry their own borders.
       padding: SP.sm,
       background: PARCH,
-      borderRadius: R.sm,
       display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap',
       fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
     }}>
@@ -424,12 +427,12 @@ export default function LibraryToolbar({
         flex: 1, minWidth: 180, minHeight: 44, boxSizing: 'border-box',
         display: 'flex', alignItems: 'center', gap: SP.xs,
         padding: '8px',
-        background: swatch.white,
+        background: PARCH,
         border: `1px solid ${BORDER}`,
-        borderRadius: R.sm,
       }}>
         <input
           type="search"
+          className="sf-library-search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label="Search settlements, NPCs, and powers"
@@ -441,13 +444,7 @@ export default function LibraryToolbar({
           }}
         />
         {query && (
-          <IconButton
-            glyph="×"
-            label="Clear search"
-            tone="ghost"
-            size="sm"
-            onClick={() => setQuery('')}
-          />
+          <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
         )}
       </div>
 
@@ -456,9 +453,8 @@ export default function LibraryToolbar({
         display: 'inline-flex', alignItems: 'center', gap: SP.xs,
         minHeight: 44, boxSizing: 'border-box',
         padding: '8px',
-        background: swatch.white,
+        background: PARCH,
         border: `1px solid ${BORDER}`,
-        borderRadius: R.sm,
         cursor: 'pointer',
       }}>
         <span style={{ color: MUTED, fontWeight: 700 }}>Sort:</span>

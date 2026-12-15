@@ -47,7 +47,7 @@ describe('the six-station gauge at phone width: the names alternate on two lines
     stations.forEach((s, i) => {
       const lower = i % 2 === 1;
       expect(s.querySelector('svg').style.margin, `${s.dataset.settlementSize}: the mark's distance to its name`)
-        .toBe(lower ? '-7px auto 38px' : '-7px auto 4px');
+        .toBe(lower ? '-7px auto 46px' : '-7px auto 4px');
       const leader = leaderOf(s);
       if (lower) {
         expect(leader, `${s.dataset.settlementSize} has no leader`).toBeTruthy();

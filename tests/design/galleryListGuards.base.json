@@ -1,0 +1,187 @@
+{
+  "none": {
+    "calls": [
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "relevant",
+          "search_query": "",
+          "filters": {},
+          "exclude_curated": false
+        }
+      ]
+    ],
+    "address": "/gallery",
+    "navigated": []
+  },
+  "sizeTown": {
+    "calls": [
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "relevant",
+          "search_query": "",
+          "filters": {},
+          "exclude_curated": false
+        }
+      ],
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "relevant",
+          "search_query": "",
+          "filters": {
+            "tier": [
+              "town"
+            ]
+          },
+          "exclude_curated": false
+        }
+      ]
+    ],
+    "address": "/gallery",
+    "navigated": []
+  },
+  "sizeTownRiverValley": {
+    "calls": [
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "relevant",
+          "search_query": "",
+          "filters": {},
+          "exclude_curated": false
+        }
+      ],
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "relevant",
+          "search_query": "",
+          "filters": {
+            "tier": [
+              "town"
+            ]
+          },
+          "exclude_curated": false
+        }
+      ],
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "relevant",
+          "search_query": "",
+          "filters": {
+            "tier": [
+              "town"
+            ],
+            "terrain": [
+              "riverside"
+            ]
+          },
+          "exclude_curated": false
+        }
+      ]
+    ],
+    "address": "/gallery",
+    "navigated": []
+  },
+  "hasImage": {
+    "calls": [
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "relevant",
+          "search_query": "",
+          "filters": {},
+          "exclude_curated": false
+        }
+      ],
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "relevant",
+          "search_query": "",
+          "filters": {
+            "hasImage": true
+          },
+          "exclude_curated": false
+        }
+      ]
+    ],
+    "address": "/gallery",
+    "navigated": []
+  },
+  "searchMoss": {
+    "calls": [
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "relevant",
+          "search_query": "",
+          "filters": {},
+          "exclude_curated": false
+        }
+      ],
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "relevant",
+          "search_query": "moss",
+          "filters": {},
+          "exclude_curated": false
+        }
+      ]
+    ],
+    "address": "/gallery",
+    "navigated": []
+  },
+  "sortNewest": {
+    "calls": [
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "relevant",
+          "search_query": "",
+          "filters": {},
+          "exclude_curated": false
+        }
+      ],
+      [
+        "list_gallery_dossiers",
+        {
+          "page_number": 0,
+          "page_size": 24,
+          "sort_key": "newest",
+          "search_query": "",
+          "filters": {},
+          "exclude_curated": false
+        }
+      ]
+    ],
+    "address": "/gallery",
+    "navigated": []
+  }
+}

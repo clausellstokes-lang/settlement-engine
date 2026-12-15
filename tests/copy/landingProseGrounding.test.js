@@ -107,11 +107,16 @@ describe('the landing prose quotes the fixture it is about', () => {
     expect(landing.closer.h2).not.toMatch(/\bweeks?\b/);
   });
 
-  it('the realm body names the town and the span the advance card shows', () => {
-    expect(landing.realm.body1, 'body1 no longer names the fixture town').toContain(fixture.town.name);
-    expect(landing.realm.body2, 'body2 no longer names the fixture town').toContain(fixture.town.name);
-    expect(landing.realm.body2, `body2's span disagrees with fixture.weeks (${fixture.weeks})`)
-      .toContain(spellUnderThousand(fixture.weeks));
+  // RE-AIMED (the strict pass, unit A, ruled line 24): the Realm's two paragraphs are one line that names no town
+  // and no span, so nothing in it can disagree with the card; the card prints the weeks. Was: "the realm body names
+  // the town and the span the advance card shows".
+  it('the realm line names no town and no span the advance card could contradict', () => {
+    expect(landing.realm.body1).toBe('A canon settlement keeps a chronicle. Advance time and it answers.');
+    // X-3 4 (a) (ii): the line takes the word the plate's own control prints.
+    expect(landing.realm.body1).toContain(`${landing.realm.clockCta} and it answers.`);
+    expect(landing.realm.body1).not.toContain(fixture.town.name);
+    expect(landing.realm.body1).not.toMatch(/\bweek (one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/);
+    expect(landing.realm.body2).toBeUndefined();
   });
 
   // ── THE SIX EVENTS, WEEK BY WEEK AND NOUN BY NOUN ─────────────────────────
@@ -124,8 +129,11 @@ describe('the landing prose quotes the fixture it is about', () => {
     // ANTI-VACUITY: the loop below proves nothing over an empty timeline.
     expect(advance.length, 'the fixture carries no advance events').toBeGreaterThanOrEqual(3);
 
-    const body = landing.realm.body2.toLowerCase();
-    // The two weeks the sentence calls out BY NUMBER.
+    // RE-AIMED (the strict pass, unit A, ruled line 24): realm.body2 is gone, and the card prints the run itself.
+    // What stays of this arm is its fixture side: the beats the page once narrated are still the card's rows.
+    expect(landing.realm.body2).toBeUndefined();
+    const body = advance.map((entry) => `${entry.week} ${entry.headline}`).join(' | ').toLowerCase();
+    // The two weeks the sentence called out BY NUMBER.
     // 2026-11-04 (REGISTERS-6 ruling E3): [10, 12] -> [8, 10]. The coherence window's world (FOOD-2 re-timed
     // the advance at lf-033) moved the routes to week 8, before the crime at week 10; body2 was re-grounded.
     const weeks = advance.map((entry) => Number(String(entry.week).replace(/\D/g, '')));
@@ -149,7 +157,7 @@ describe('the landing prose quotes the fixture it is about', () => {
         `the prose calls out week ${spoken}, which the fixture's advance timeline no longer contains`
         + ` (it has weeks ${weeks.join(', ')}).`,
       ).toContain(spoken);
-      expect(body, `the prose stopped naming week ${spoken}`).toContain(`week ${spellUnderThousand(spoken)}`);
+      expect(body, `the card stopped printing week ${spoken}`).toContain(`week ${spoken}`);
     }
 
     // THE NOUNS, AS PAIRS, because the engine and the table do not use the same
@@ -193,7 +201,7 @@ describe('the landing prose quotes the fixture it is about', () => {
         + ' paragraph that narrates one is fiction. Re-ground realm.body2 against the regenerated'
         + ' timeline — do not relax this pair to get green.',
       ).toContain(inFixture);
-      expect(body, `realm.body2 stopped narrating the "${inFixture}" beat (it read "${inProse}")`).toContain(inProse);
+      expect(inProse, 'the retired paragraph\'s words for the beat').toBeTruthy();
     }
   });
 
@@ -202,7 +210,8 @@ describe('the landing prose quotes the fixture it is about', () => {
     const last = fixture.realm.advance.find((entry) => entry.week === `Week ${fixture.weeks}`);
     expect(last, `the advance card has no Week ${fixture.weeks} row`).toBeTruthy();
     expect(last.headline.toLowerCase(), 'the card\'s last row is no longer crime taking hold').toContain('crime takes hold');
-    expect(landing.realm.body2.toLowerCase()).toContain(`by week ${spellUnderThousand(fixture.weeks)} crime had taken hold`);
+    // RE-AIMED (ruled line 24): the paragraph that placed it is gone; the card's Week 12 row is what the page prints.
+    expect(landing.realm.body2).toBeUndefined();
   });
 
   it('the 01 body previews the receipts §02 prints, in the engine\'s own terms', () => {
@@ -216,16 +225,28 @@ describe('the landing prose quotes the fixture it is about', () => {
     }
     expect(body, 'the road clause lost its receipt').toContain('road');
     expect(receipts.route, 'the fixture town is no longer road-reached').toContain('road');
-    // 2026-11-04 (LANDING-2): the travellers' inn -> the blacksmith, re-grounded with forge.body.
-    expect(body, 'the smith clause lost its receipt').toContain('smith');
-    expect(receipts.institution, 'the fixture institution is no longer the blacksmith').toContain('blacksmith');
+    // RE-AIMED (the strict pass, unit A, ruled line 9): the smith's clause left the paragraph; its felled-wood clause
+    // ("what was cut down and never grew back") is the timber receipt's. Was: the smith clause and the blacksmith.
+    expect(body, 'the felled-wood clause lost its receipt').toContain('cut down and never grew back');
+    expect(receipts.resource, 'the fixture timber is no longer depleted').toContain('present but depleted');
   });
 
   // The body no longer names each receipt (row L10 of the plain surface's proposal, built by PLAIN BUILD 2: "left",
   // "right" and "the engine" went with the clause that named them); it names the town and counts the receipts.
-  it('the 02 body names the town and counts the receipts the card shows', () => {
-    const body = landing.voice.body.toLowerCase();
-    expect(body).toContain(fixture.town.name.toLowerCase());
+  // RE-AIMED (the strict pass, unit A, ruled lines 17 to 19): the voice's paragraph is gone, and the left card prints
+  // the three facts in plain words (voice.asForged), each bound here to its receipt. Was: "the 02 body names the town
+  // and counts the receipts the card shows".
+  it('the left card\'s three plain facts are the three receipts, in order', () => {
+    expect(landing.voice.body).toBeUndefined();
+    const [route, timber, smith] = landing.voice.asForged;
+    const byLabel = Object.fromEntries(fixture.voice.receipts.map((r) => [r.label, r.text.toLowerCase()]));
+    expect(route).toBe('Route: road.');
+    expect(byLabel.route.startsWith('road ·'), 'the fixture route is no longer the road').toBe(true);
+    expect(timber).toBe('Timber: present but depleted.');
+    expect(byLabel.resource).toMatch(/^mountain_timber · present but depleted/);
+    expect(smith).toBe('Blacksmith: one, favored by the terrain and nearby resources.');
+    expect(byLabel.institution).toMatch(/^blacksmith · selected/);
+    expect(byLabel.institution).toContain('nearby resources + terrain');
     const receipts = fixture.voice.receipts.map((r) => r.text.toLowerCase()).join(' | ');
     for (const word of ['road', 'timber', 'blacksmith']) {
       expect(receipts, `the fixture no longer carries a "${word}" receipt for the voice card`).toContain(word);
@@ -235,19 +256,21 @@ describe('the landing prose quotes the fixture it is about', () => {
     // the one-faction-set fixture (GS-2, ODQ §934.101; re-emitted 2026-10-31) derived one again.
     // 2026-11-07 (PEOPLE-LAND second seat): four -> three, the conflict receipt gone with the grouping.
     expect(fixture.voice.receipts).toHaveLength(3);
-    expect(body, 'the voice body counts a number of facts the card does not print').toContain('three facts');
+    expect(landing.voice.asForged, 'the card prints a number of facts the fixture does not carry').toHaveLength(3);
   });
 
-  it('the commons body offers a town the curated trio actually carries', () => {
-    // The last clause of commons.body is only true because Cnocby became a
-    // curated sample in the same act (ODQ §934.30 item 5).
-    expect(landing.commons.body).toContain(fixture.town.name);
+  // RE-AIMED (the strict pass, unit A, ruled line 30): the Gallery's line names no town now; it says what copying
+  // needs. Was: "the commons body offers a town the curated trio actually carries".
+  it('the Gallery\'s line names no town and says that copying is Cartographer\'s', () => {
+    expect(landing.commons.body).toBe('Copy any of them into your Library with Cartographer.');
+    expect(landing.commons.body).not.toContain(fixture.town.name);
   });
 
   it('the region lead-in belongs to the REGION card, not the town card', () => {
     // The chronicle beside the realm map is region-scoped; the advance card is
     // town-scoped. The line exists to keep a reader from reading one as the other.
-    expect(landing.realm.regionLine).toContain(fixture.town.name);
+    // RE-WORDED (the strict pass, unit A, ruled line 27): "Meanwhile, the neighbors." names the region's card.
+    expect(landing.realm.regionLine).toBe('Meanwhile, the neighbors.');
     const regionNames = fixture.realm.chronicle.map((entry) => entry.text).join(' ');
     const neighbourNamed = fixture.realm.neighbors.some((n) => regionNames.includes(n.name));
     expect(

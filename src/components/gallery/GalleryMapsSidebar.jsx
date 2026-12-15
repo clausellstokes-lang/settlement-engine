@@ -16,7 +16,7 @@ import { FS, INK, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { activeMapFilterCount, BACKDROP_OPTIONS } from './galleryMapsFilters.js';
 import { human } from './galleryUtils.js';
-import GalleryFilterShell, { SidebarSection } from './GalleryFilterShell.jsx';
+import GalleryFilterShell, { SidebarSection, galleryChipFace } from './GalleryFilterShell.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -31,10 +31,11 @@ function PairChips({ options, value = [], onToggle }) {
         return (
           <Button
             key={id}
-            variant={isOn ? 'gold' : 'secondary'}
+            variant="secondary"
             size="sm"
             onClick={() => onToggle(id)}
             aria-pressed={isOn}
+            style={galleryChipFace(isOn)}
           >
             {label}
           </Button>
@@ -54,11 +55,11 @@ function TagChips({ options, value = [], onToggle }) {
         return (
           <Button
             key={tag}
-            variant={isOn ? 'gold' : 'secondary'}
+            variant="secondary"
             size="sm"
             onClick={() => onToggle(tag)}
             aria-pressed={isOn}
-            style={{ textTransform: 'capitalize' }}
+            style={{ ...galleryChipFace(isOn), textTransform: 'capitalize' }}
           >
             {human(tag)}
           </Button>

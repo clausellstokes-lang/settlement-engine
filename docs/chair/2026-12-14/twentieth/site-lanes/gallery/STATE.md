@@ -1,0 +1,148 @@
+SITE-PAGE GALLERY 8 CLOSED AFTER UNIT 3 (the base, the merge of the join at 997fec6966c6, its gates; the merge pushed on the chair's ruling). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
+
+The lane's old STATE, read as SITE-LANES-COMMON section B says and not rewritten:
+`docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md` (SITE-PAGE GALLERY 2 to 7, seventeenth chair).
+Start file: `docs/chair/2026-12-14/twentieth/prompts/START-SITE-PAGE-GALLERY-8.txt` on the record at
+`04efce86ff2fcb81518988f9de332864520a0360`, sha256 9cc878fa...443ec, matched. The chair: session_01ACmDYYYmz4JBoaSY4q4gBe.
+
+## UNIT 1, THE BASE (06:05 to 06:16 UTC)
+
+- The lane's tip read by name: ebcc1c7f68f6, equal to the seating message; checkout equal.
+- The join read by name: `lane/fifth-join-2026-12-13` at 997fec6966c65266c34c8b2279fd423162f2f9c0 (unmoved).
+- History deepened to the merge base c9d474ebd5e6 (the fourth join's JOINER 13, 2026-12-08). The lane held 35
+  commits the join lacked; the join 1,628 the lane lacked.
+- `npm ci` exit 0; the build exit 0.
+- THE LANE'S NAMED FILES (the eleven its old STATE names and its commits touch), 153 of 153:
+  `tests/design/galleryListGuards.test.jsx` 41, `tests/design/siteGrammarSheet.test.js` 19,
+  `tests/components/aboutSplit.test.jsx` 38, `tests/components/galleryListErrorSurface.test.jsx` 10,
+  `tests/components/galleryPage.test.jsx` 6, `tests/components/galleryFilterParity.test.jsx` 4,
+  `tests/design/galleryFocusOrder.test.jsx` 4, `tests/design/galleryFilterNames.census.test.jsx` 2,
+  `tests/ui/gallerySidebarRestore.test.jsx` 2, `tests/lint/economyReadModelCoverage.walker.test.js` 15,
+  `tests/lint/lucideTotality.test.js` 12.
+- The three gates of the push's hook: `typecheck:ratchet` 0, `typecheck:domain:strict` 0, `lint` 0.
+
+## UNIT 2, THE MERGE
+
+`git merge` of the join's tip 997fec6966c6 into the lane: git's own merge, no rebase, no squash. Three conflicts; every
+other file took git's own merge, and the merged tree differs from the join's only in the lane's own files and in the
+one re-aimed case below (measured: `git diff --name-only` join..merge minus base..lane = that one file).
+
+### THE TABLE OF CONFLICTS
+
+| file | what met | side kept |
+|---|---|---|
+| `src/components/GalleryPage.jsx` | the lane's head in the grammar (h1, the line under it, one gold "Forge your own") against the join's PageHeader with its line under the title cut (plain rest 1, unit 3) | THE LANE'S FORM (D (i)); THE JOIN'S WORDS (D (ii)): the line under the title leaves, as the join cut it; the lane did not rule on that line |
+| `src/components/gallery/GallerySidebar.jsx` | the lane's folds of tick boxes against the join's door (DOORS 28, U3: "Has patron deity" neither drawn, counted nor sent while the Realm and custom content are closed) | THE LANE'S FORM; THE JOIN'S DOOR CARRIED (D (iii)): the Surface rows drawn and the applied line both ask `galleryFilterWithheld`, read at each render |
+| `src/config/pageBackgrounds.js` | the lane's `gallery` outline and the list's ground against the join's `signin` and `create` outlines and their grounds | BOTH: the nine outlines; the generator's check OK at nine |
+
+### THE MEETING'S RED, CURED IN THE LANE'S FORM
+
+`tests/components/doorsCuresGalleryFilters.test.jsx` (the join's, not under the security folder) read the join's
+sidebar form: a heading "Filters", a button "Clear" inside the sidebar, every checkbox of the sidebar. On the merged
+tree its four cases were red by form, none by a leak. Re-aimed on T-25 point 2 (b)'s four conditions:
+1. THE POSITIVE CONTROL in the same file: the two arms that open a door (custom content; the Realm) find "Has patron
+   deity" drawn and the clear offered; green.
+2. THE PLANT: the Surface rows drawn without the door's question (the withheld row put back): the closed-door case
+   "the sidebar does not draw it" reds (1 failed, 3 passed); the plant taken out, `GallerySidebar.jsx` sha256
+   34aa38af...8686769 equal.
+3. EVERY LINE CHANGED, old beside new (the file is not under the security folder):
+   - `import { cleanup, render, screen }` -> `import { cleanup, render, screen, within }`; one import of `GalleryList`
+     added beside the sidebar's.
+   - `offersClear`: rendered the sidebar and read `heading "Filters"` and `button "Clear"` -> renders the list
+     (`GalleryList`, empty, every handler a no-op) and reads `complementary "Filters"` (the lane's `aside`) and
+     `button "Clear all"` (the applied line's, drawn only when a filter is counted); its anchor message unchanged.
+   - `toggles`: every checkbox of the sidebar -> the checkboxes inside the fold whose summary is "Surface" (in the
+     join's form the only checkboxes were those rows; in the lane's every group is tick boxes).
+   - A comment of three lines and the list's props (`LIST`) added.
+4. NOTHING ELSE MOVED: the doors, the states (`NAMING`, `DEITY_ONLY`), the four cases and every `expect` are as they
+   were.
+
+AND ONE ARM OF THE LANE'S OWN (`tests/design/galleryListGuards.test.jsx`, arm 7): while both doors stand closed (the real
+doors, no seam), `appliedValues` for a state naming "Has patron deity" and "Has image" prints "Has image" alone. Green;
+RED with the door's question taken off the applied line alone (1 failed, 41 passed); taken out, sha256 equal.
+
+## UNIT 3, THE GATES ON THE MERGE
+
+- (i) The build: exit 0 on the merged tree and at the join's tip (a worktree of its own outside the tree).
+- (ii) The lane's named files and every file that names the Gallery's files (36 files): on the merged tree 983 cases,
+  red only the meeting's (cured above) and the join's own two (below); at the join's tip the same two.
+- (iii) `tests/lint` WHOLE: 3,490 cases in 861 files on each tree; red 65 on the merged tree and 65 at the join's tip,
+  THE SAME CASES BY NAME, every message equal but three figures:
+  - THE LANE'S OWN, CURED: `sourceCitationIntegrity.walker` ARM 2 read 20 new rows on the merged tree against the
+    join's 11: nine line citations in the lane's own part 0 records (`part0/SOURCE.md`, `part0/WORDS-F.md`, and
+    `tools/wordsTable.mjs` that writes the latter) addressed lines of `GalleryList.jsx` and `AlivenessBadge.jsx` that
+    the lane's rebuild took away. Each now reads "at the base, line N" (the same fact): 11, the join's own. (A
+    HISTORICAL banner was tried first and reddened the walker's archival-set arm: taken out, not kept.)
+  - THE JOIN'S OWN, ITS FIGURE MOVED BY THE LANE'S FILES, NOT A CEILING: `sovereigntyLightingContract.walker`, the
+    estate's file count 4,379 at the join, 4,380 merged, against 3,996 (red on both, as the lane's old STATE named it
+    standing); `styleShorthandLonghand.walker`, a FLOOR of pairs found, 158 at the join, 159 merged, against 186.
+  - The rest, the join's own, not chased: the 65 by name are in this seat's scratch log; one of them,
+    `ledgerCitationIntegrity`, fails in any cloud checkout for want of the read-only ledger branch.
+- (iii) `tests/design` WHOLE: 457 cases merged (the lane adds files), 414 at the join; red 8 on each, the same
+  cases, every message equal (the kill list's radius and shadow, the dossier's devices, the houses' and the people's
+  towns, the samples' drift guard): THE JOIN'S OWN.
+- (iv) THE SECURITY FOLDER WHOLE (07:03 to 07:51 UTC), 2,897 cases in 863 files on each tree: at the join's tip red 2,
+  the join's own two; ON THE MERGED TREE RED 3: the same two AND ONE MORE, green at the join's tip in its whole run.
+  That one case alone, three times on each tree: green 3 of 3 on both. By N-141 point 1 (b) IT IS A STOP: THE MERGE IS
+  NOT PUSHED. Sent to the chair by a label and a word; its particulars by message alone. Nothing of the case is in
+  the lane's files: the merged tree differs from the join's only in the Gallery's own files and the one re-aimed case
+  of unit 2.
+  THE CHAIR'S WORD ON THE STOP (by message, about 08:03 UTC): the folder whole twice more on each tree, turn about;
+  push only if the merged runs show the join's two alone, or the case red on both trees in a whole run. RUN (08:03 to
+  09:30 UTC), merged then join each round: ROUND 2, merged red 3 (the two and the case), join red 2; ROUND 3, merged
+  red 2, join red 2. IN ALL: the case red in the merged tree's whole run 2 of 3, at the join's 0 of 3; alone 3 of 3
+  green on each. ROUND 2 IS RED ON THE MERGED TREE AND GREEN AT THE JOIN: THE STOP STANDS, nothing pushed, sent to the
+  chair by a label and a word.
+  THE CHAIR'S RULING (by message, about 09:34 UTC; T-49 point 12 (d) (ii), the joiners' rule, one rule for every merged
+  tree): such a case is read twice more before it stops a push, its file alone three times (done: 3 of 3 green on each
+  tree) and THE FOLDER WHOLE ONCE WITH THE RUNNER HELD TO ONE WORKER (`--maxWorkers=1`, nothing else changed, nothing
+  skipped, no time given), on the merged tree with the machine otherwise idle. RUN 09:34 to 10:42 UTC at be32f04d846b:
+  2,897 cases, RED 2, THE JOIN'S OWN TWO ALONE. The case's red is its own wait under load: THE MERGE IS PUSHED.
+- (v) THE FIRST PAINT, the entry's static closure by `tests/build/vendorPdfLazy.test.js`'s own method, eight files on
+  each tree: raw 1,307,895 -> 1,308,038 (+143); gzip 411,429 -> 411,438 (+9); Brotli 344,409 -> 344,369 (-40). The
+  masked bytes DIFFER, in the entry chunk alone, in two places, BOTH THE LANE'S PAGE'S OWN: (1) the Gallery list's row
+  of `VIEW_GROUNDS` (`gallery: { pages: { list: { wash: 'gallery', width: 'working' } } }`, the lane's line in
+  `src/config/pageBackgrounds.js`); (2) one more entry of the lazy preload map (the Gallery's own sheets beside its lazy
+  chunk), every later index moved by one. FOR THE ONE SIGNING (the gzip figure rises by 9).
+
+## FOR THE OWNER'S SIGNING
+
+- THE FIRST PAINT (unit 3 (v)): gzip 411,429 -> 411,438, raw 1,307,895 -> 1,308,038, Brotli 344,409 -> 344,369; cause:
+  the Gallery list's ground row and its sheets' preload entry.
+
+## SIGNED BY THE SEAT (N-96)
+
+- `tests/components/doorsCuresGalleryFilters.test.jsx`: the two helpers re-aimed to the lane's form (above); the
+  chair's read is owed (T-25 point 2 (b) (3)).
+- The nine citations of the lane's part 0 records (above): old "`GalleryList.jsx:217`", new "`GalleryList.jsx` at
+  the base, line 217", and so for each; the cause, the gate's own remedy.
+
+## WORDS A VISITOR READS, CHANGED BY THE MERGE (for OLD-NEW.md at unit 6)
+
+- Under the Gallery's title: "Settlements other DMs have shared. Click a tile to read its dossier." -> (gone), the
+  join's own cut (plain rest 1, unit 3), carried into the lane's head.
+
+## RESUME PLAN (a successor on another account starts here, by this STATE alone)
+
+1. Read COMMON-TWENTIETH.md, SITE-LANES-COMMON.txt and the start file on the record; fetch the record and read the
+   chair's entries newer than T-45 that name this seat or this lane.
+2. UNITS 1 TO 3 ARE DONE AND PUSHED: the lane's tip is the commit that carries this STATE, upon the merge of the join
+   at 997fec6966c6. This seat closed after the push by the chair's word (the line the owner named was near); it began
+   no unit of the page.
+3. BINDING, NEWER THAN THE START FILE: T-46 to T-49 of the chair's file. T-49 and its two files beside the start file,
+   `START-STRICT-PASS.txt` and `STRICT-D-GALLERY.txt`, make THE STRICT PASS the next unit, before the floor of writing,
+   in place of the plain pass: the whole table first, the second pen, then built at once (T-47 point 2 (b): the table
+   goes to the chair with the push and asks nothing; a HELD line is drafted and not built). T-48 point 3 (a) and (f)
+   are the writing rules that bind this page. Read them on the record first; they were not on it when this seat read
+   it (at 70ead8087070).
+4. THEN the start file's units: the roadmap's rows (4.F, the Gallery and its hubs, with 7.1's decided column) as one
+   table to the chair, the invitation's dismiss printing "Dismiss" (`GalleryList.jsx`, the control whose spoken name is
+   "Dismiss the gallery invitation": its spoken name unchanged by one letter); the floor of writing (14 px) on the
+   page's own files, a shared part's run listed and not opened; at most four pictures and OLD-NEW.md (the line under
+   the title, cut at the merge by the join's words, is its first row); the close with `tests/lint` and `tests/design`
+   whole beside the join's.
+5. THE FADE IS NOT THIS LANE'S (the chair's message of 06:15 UTC, point 4): leave `wash-gallery.css` as the generator
+   writes it; a rule, band or box of the page that runs to the paper's edge is listed for the chair with its measure.
+6. FOR THE JOINER, THE MEETING RULE OF T-45: on the files this lane changed, the lane's side is kept whole; what another
+   lane of the look changed in those same files since the join's tip 997fec6966c6 is NOT YET LISTED (it is the close's
+   list): `git log 997fec6966c6..<each look lane's tip> -- <the eight files of unit 3 (iv)>` for each lane T-45 names.

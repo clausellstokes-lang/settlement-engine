@@ -8,6 +8,9 @@
  * the attention threshold (Vulnerable/Critical) — a peaceful, healthy town shows
  * NO pip, so its card stays byte-identical to today. The component itself is a
  * pure projection over healthPip() and renders nothing for a null pip.
+ *
+ * THE DOT LEFT (LOOK SITE 2, 2026-12-15): by the look's laws no round mark stands beside a word that says
+ * the same; the band's word, in the band's own ink, is the pip now.
  */
 
 import { FS, sans } from '../theme.js';
@@ -35,10 +38,6 @@ export default function HealthPip({ pip }) {
         fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, fontFamily: sans, color: pip.color,
       }}
     >
-      <span
-        aria-hidden
-        style={{ width: 8, height: 8, borderRadius: '50%', background: pip.color, flexShrink: 0, display: 'inline-block' }}
-      />
       <SurveyorGlossary id={`stability-${String(pip.band).toLowerCase()}`}>{pip.band}</SurveyorGlossary>
     </span>
   );

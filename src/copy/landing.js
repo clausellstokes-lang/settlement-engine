@@ -39,18 +39,21 @@ export const landing = {
     // four nouns and ended on "Then it simulates how they change" — the
     // MECHANISM. "The town answers for it" is the thing the four stops below
     // actually demonstrate, in order, about one town: Cnocby.
-    sub:       'Forge a settlement and it comes with its economy, its people and the quarrel it is having this week. Then time runs, and the settlement answers for it.',
+    // The strict pass, unit A (the chair's ruled lines 2 to 6): the sub says what each settlement comes with; the
+    // second button ("Sign in", which the header offers), the pointer to prices and the cue to scroll are gone.
+    sub:       'Each comes with its economy, its people and the quarrel it is having this week.',
     cta:       'Forge your first settlement',
-    signin:    'Sign in',
-    reassure:  'Free. No account needed to forge your first settlement.',
-    scrollCue: 'Follow the road',
+    // A member may have forged one already: the same act in the one list's words (part two, row M1).
+    ctaMember: 'Forge a settlement',
+    reassure:  'Free. No account needed.',
   },
 
   // ── 01 · Forge ──────────────────────────────────────────────────────────────
   forge: {
     waypoint: 'Forge',
     // Dials: each named setting on Advanced (desk, signed in) that changes the forge, once (T-29; list in words-build/STATE-A.md).
-    h2:    'Pick a size and forge. Eighteen dials when you want them.',
+    // The strict pass: no count kept true by hand (ruled line 8); line 11 below says what a visitor has.
+    h2:    'Pick a size and forge. Every dial when you want it.',
     // Every concrete noun here is a FACT THE FIXTURE CARRIES, so §02 can print
     // the same receipts a screen later and the reader recognises them:
     // the road roll (voice.receipts.route), the blacksmith the roster seated
@@ -60,8 +63,7 @@ export const landing = {
     // 2026-10-31 derives a quarrel again, voice.receipts.conflict, which §02 names.
     // Re-grounded 2026-11-04 at the rung-1 landing: the travellers' inn gave way to a blacksmith
     // lifted by the nearby resources and terrain. An OWNER VETO POINT.)
-    body:  'Everything after the size is worked out from the place: where the road goes, which smith the hills make worth seating, which power is owed a favour, what was cut down a generation ago and never grew back. Open the Advanced panel and set terrain, age, wealth and trouble yourself.',
-    axiom: 'Every dossier answers the same question: given these constraints, what must this settlement be?',
+    body:  'The rest follows from the place: where the road runs, who holds power, what was cut down and never grew back. Or set it all yourself.',
     // ⛔ THE SECTION-LEVEL ASK IS GONE (owner, 2026-09-19, taking the draft's
     // recommendation): ONE ask at the top and ONE at the end. `cta` ("Forge a
     // settlement") is DELETED rather than left unrendered — an unused copy key
@@ -69,8 +71,9 @@ export const landing = {
     // one click away from here: the hero CTA, the closer CTA, and the brief
     // card's own "Forge this exact town". What replaces it is the narrative
     // hand-off to the next stop, in the estate's caps-link idiom.
-    micro: 'No account needed',
-    ceiling: 'Without an account, forge a Town. Sign in free for every size, saving, and full Basic / Advanced control.',
+    // THE LIMIT, SAID BEFORE IT IS MET (ruled line 11): store/authSlice.js TIER_GATE.anon is a Town alone
+    // (minTier and maxTier 'town') with no pre-forge options; a free account has every size and every option.
+    ceiling: 'Without an account, a town. With a free account, every size and every dial.',
     draftTitle: 'Instant draft',
     draftHint:  'pick a size and go',
     // Population bands mirror the engine canon (src/data/constants.js
@@ -115,13 +118,14 @@ export const landing = {
     // strings are the same rot as `realm.whyTraceTag`, caught in the same act.
     tabs:    ['Summary', 'Systems', 'World', 'Notes'],
     population: 'Population {n}',
-    more:    '+{n} more in the dossier',
+    more:    '{n} more in the dossier',
     save:     'Save to Library',
-    saveNote: 'free account · saves to your Library',
+    saveNote: 'Free account',
     // The one interactive artifact control (owner addition W-L2/5): replays the
     // fixture's exact seed + config through the SAME forge action as every
     // other generation — same anon cap, no special path. Determinism, quietly.
-    forgeExact:    'Forge this exact settlement',
+    // {size}: the sample's own size word (fixture.town.tier), ruled line 14.
+    forgeExact:    'Forge this exact {size}',
     // `deterministic` ('The same seed makes the same town every time.') went with its line (the nineteenth chair's
     // ruling (b), N-96 point 6): with the seed shown to no one it is false as a person meets it.
   },
@@ -131,10 +135,10 @@ export const landing = {
   // are real trace output; the narration is owner-sanctioned stock prose
   // grounded exclusively in them.
   voice: {
-    waypoint: 'The voice',
+    waypoint: 'Narrate',
     // "The same TOWN", not "the same facts": one word, and it is what ties this
     // stop to the one above instead of restarting the pitch.
-    h2:     'The same settlement, in a voice for the table.',
+    h2:     'The same {size}, told for the table.',
     // "The Narrative Layer never invents facts." was cut (RULED-4 LN1, 2026-12-08); the
     // aiNote below carries the disclosure. ⚑ The four named
     // receipts are voice.receipts[0], [1] and [2], in the order the card prints
@@ -143,7 +147,6 @@ export const landing = {
     // 2026-11-04 at the rung-1 landing: the Religious Authorities and the blacksmith; re-grounded
     // 2026-11-07 at the people car's landing: the conflict receipt left with the faction grouping, so three
     // facts remain — the road, the timber, the blacksmith. An OWNER VETO POINT.)
-    body:   'Three facts about Cnocby, as worked out and as told at the table.',
     // Owner directive: disclose the AI up front (not prominent). The Narrative
     // Layer is no longer the ONLY AI surface (the Surveyor workshop is another),
     // so this line evolved (W-DOC reconcile, brief §4) from the stale "only AI
@@ -151,7 +154,14 @@ export const landing = {
     // proposes; only the deterministic engine writes canon (structural, not
     // policy). The promise is true of the Narrative Layer and every AI surface.
     aiNote: 'The Narrative Layer uses AI. It proposes; it does not change the town.',
-    rawTag: 'As worked out',
+    rawTag: 'As forged',
+    // The left card's three facts in plain words (ruled line 19), each one of voice.receipts in the fixture, in its
+    // order: the route, the timber, the blacksmith. tests/copy/landingProseGrounding.test.js walks each against it.
+    asForged: [
+      'Route: road.',
+      'Timber: present but depleted.',
+      'Blacksmith: one, favored by the terrain and nearby resources.',
+    ],
     credit:      '5 credits',
     cta:         'Narrate',
     // ⛔ THE DOOR OUT OF THE NARRATE REFUSAL (REVIEW-P F4, ODQ §934.24(c)). The CTA
@@ -161,7 +171,6 @@ export const landing = {
     // the act rather than the destination, because the notice above it has already
     // said why the forge has to come first.
     narrateDoor: 'Forge a settlement',
-    pricingLink: 'Credit pricing',
   },
 
   // ── 04 · The Realm ──────────────────────────────────────────────────────────
@@ -174,7 +183,7 @@ export const landing = {
     // "let the world RUN" describes a machine starting; "let the world HAPPEN TO
     // IT" keeps Cnocby the subject, which is what the card beside it now shows.
     h2:    'Make it canon. Then let the world happen to it.',
-    body1: 'Canonize the draft and Cnocby becomes part of your campaign: it takes events, keeps a chronicle, remembers. Put it on the world map in the Realm with the towns around it, tie them together by trade and grudge, and add your own gods, guilds and goods in the Compendium.',
+    body1: 'A canon settlement keeps a chronicle. Advance time and it answers.',
     // ⚑ FIXTURE-GROUNDED, EVENT BY EVENT. Every beat in this sentence is one row
     // of realm.advance — the same six records the card beside it renders, in the
     // same order, at the same weeks (4 the faiths' split over · 5 war footing · 9 capture
@@ -199,10 +208,10 @@ export const landing = {
     // 2026-12-06 (SITE-DEFECTS C, P40; an OWNER VETO POINT): re-grounded on the timeline the third join re-derived at
     // 64fcebd4dc (Étaín Sullivan shielding their people at week 11, crime taking hold at week 12); Uathach O'Neill and
     // the broken trade routes left the run. Only the name and the week-twelve beat moved.
-    body2: 'Then advance time. In its first week Cnocby turned to the faith of Vael; by week three the village had gone onto a war footing; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the simulator wrote, and every one carries its cause.',
+    // `body2` (the twelve weeks retold in a sentence) went with ruled line 24: the card beside it prints them.
     // The chronicle beside the realm map is the REGION's band, not the town's —
     // two cards that now say different things, and a reader needs to be told why.
-    regionLine: 'Beside it, the region: what the neighbours did while Cnocby was busy.',
+    regionLine: 'Meanwhile, the neighbors.',
     // ⛔ KEPT, AGAINST THE APPROVED DRAFT, AND THE REASON IS RECORDED. The other
     // two middle asks (forge.cta, commons.cta) are deleted; this one is not.
     // 'See Cartographer' is CONTROL #5 OF THE PURCHASE LOCKOUT the owner ordered
@@ -214,7 +223,8 @@ export const landing = {
     // Owner-gated (paid-surface behaviour); the chair rules. See .lane-resume.md.
     cta:   'See Cartographer',
     micro: 'Turns on when you do. The free tier keeps working.',
-    whyTraceTitle: 'Advance time · week {week}',
+    // The card's head names the span once (part two, row R3); the stamp "12 weeks in" left with it.
+    whyTraceTitle: 'The first {week} weeks',
     // ⛔ `whyTraceTag` ('why-trace') IS DELETED (owner, 2026-09-19). The card
     // stopped rendering the why-trace in ODQ §934.30 item 4 and a mono tag
     // reading "why-trace" over a list of real events is exactly the stale label
@@ -226,7 +236,6 @@ export const landing = {
     clockValue: 'Week {week}, Year 1',
     clockCta:   'Advance time',
     chronicleTitle: 'The Chronicle',
-    chronicleTag:   'writes itself',
   },
 
   // STRIP-1 (owner ruling, ODQ §725): the `map` copy block — headline, body, tease,
@@ -240,15 +249,13 @@ export const landing = {
   // actually tracks). Below three real rows the strip shows the three curated
   // Founding Worlds instead — the Create page's own samples, forkable, real.
   commons: {
-    waypoint: 'The commons',
+    waypoint: 'The Gallery',
     // Owner amendment: was 'Towns other DMs have forged.' — softened to not
     // gatekeep the audience, keeping the knowing/dry voice.
     h2:   'Settlements others have forged.',
-    // "You have just read one town" is the only line on the page that explicitly
-    // hands the baton from the previous stop, which is what makes this an account
-    // rather than a fifth pitch. ⚑ The last clause is true only because Cnocby is
-    // now a curated sample (src/data/sampleSettlements.js, ODQ §934.30 item 5).
-    body: 'You have just read one settlement. Walk the Gallery and take one that has already lived a little; admire and share freely, and fork one into your own Library with Cartographer. Cnocby is there to fork too, if you want to start from a place you already know.',
+    // Printed over the PUBLISHED rows alone (X-3 4 (a) (i), 2026-12-15): copying from the
+    // Gallery is Cartographer's act on a published row; over the curated strip no paragraph.
+    body: 'Copy any of them into your Library with Cartographer.',
     // ⛔ The section ask ('Browse the gallery') is DELETED with the other two. The
     // gallery is still one click from this very section: every real published row
     // in the strip carries its own 'Open' button (commons.open, below).
@@ -285,9 +292,11 @@ export const landing = {
     // as the WALLED violet AI-channel early-access band (ruling #3), not a subscription
     // tier — it is the optional AI workshop, priced per task.
     tiers: [
-      { name: 'Wanderer',     badge: 'Free account',      body: 'A free account unlocks every size with full settlement customization, a Library with up to {freeSaves} saves, and sharing to the Gallery.' },
-      { name: 'Cartographer', badge: 'Premium',           body: 'Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content.', accent: true },
-      { name: 'Surveyor',     badge: 'AI',                body: 'The AI workshop, with Cartographer: an analyst for your world, prose briefs, and session interpretation that proposes edits for you to approve. Bring your own key.', aiWall: true },
+      // The strict pass, ruled lines 37 to 39: each card says nothing the plans' page does not; no price is added.
+      // The Cartographer line ends on the Realm, which wears the door's mark (LandingBelowFold CLOSED_TIER_SENTENCE).
+      { name: 'Wanderer',     badge: 'Free', body: 'Every size, {freeSaves} saved settlements, sharing to the Gallery.' },
+      { name: 'Cartographer', badge: '',     body: 'Unlimited saved settlements and exports. Copy from the Gallery. The Realm:', accent: true },
+      { name: 'Surveyor',     badge: '',     body: 'AI tasks, paid by the credit, with Cartographer. Bring your own key.', aiWall: true },
       // ⛔ AN INVITATION-ONLY TIER LEAVES THE PUBLIC PATH (owner, ODQ §934.24
       // addendum). The Founders' Hall is given and never sold, so advertising it
       // to a logged-out visitor on the page whose job is to get them forging is
@@ -305,7 +314,7 @@ export const landing = {
       // already the right shape.
       { name: 'Founder',      badge: 'By invitation', body: '{seats} chairs in the Founders’ Hall, given by invitation. The paid Cartographer tier’s features, with no renewal.', seatLive: true, invitationOnly: true },
     ],
-    fullPricing: 'Full pricing',
+    fullPricing: 'Compare plans',
   },
   // (The band's own `footer` strip keys left with LandingFooter: owner order
   // 2026-09-16 put the app's one global footer on the landing, so the landing no

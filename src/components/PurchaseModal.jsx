@@ -10,7 +10,6 @@
  *   40 credits / $19.99 ($0.50/ea, 50% off)
  */
 import { useState } from 'react';
-import { X, Zap, AlertCircle, TrendingDown } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { startCheckout, PRODUCTS } from '../lib/stripe.js';
 import { isConfigured } from '../lib/supabase.js';
@@ -20,7 +19,7 @@ import { useReferralIntent } from '../hooks/useReferralIntent.js';
 import { getTierDisplayName, getActivePacks } from '../config/pricing.js';
 import { t } from '../copy/index.js';
 import { GOLD, INK, INK_DEEP, MUTED, SECOND, BORDER, CARD, sans, serif_, SP, FS, swatch } from './theme.js';
-import IconButton from './primitives/IconButton.jsx';
+import Button from './primitives/Button.jsx';
 import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from './primitives/AvailableAtLaunchPill.jsx';
 import RedeemCodeField from './purchase/RedeemCodeField.jsx';
 import ReferralIntentField from './purchase/ReferralIntentField.jsx';
@@ -28,6 +27,10 @@ import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
 import CaptchaGate from './perimeter/CaptchaGate.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
+
+// THE SHEET'S OWN CLOSE IS A VERB (LOOK SITE 3, F4): the form the export sheet's close took on the panels' lane, a word
+// underlined with no box, in the band's own gold so it reads on the dark band; the shared button keeps its target floor.
+const SHEET_CLOSE = Object.freeze({ color: GOLD, fontWeight: 700, textDecorationLine: 'underline', textUnderlineOffset: 3, '--sf-btn-hover-bg': 'transparent' });
 
 export default function PurchaseModal({ onClose }) {
   const mobile = useIsMobile();
@@ -105,9 +108,9 @@ export default function PurchaseModal({ onClose }) {
   // Derive from the active catalog (pricing.js) so the keys always match
   // PRODUCTS. Hardcoding legacy keys (credits_5/15/40) crashed this modal once
   // the catalog was repriced to credits_25/60/150 and PRODUCTS[key] went undefined.
+  // No icon on a pack (LOOK SITE 2): its figure and its words say what it is.
   const creditPacks = Object.values(getActivePacks()).map((pack) => ({
     key: pack.key,
-    icon: <Zap size={20} />,
     tier: pack.tier,
   }));
 
@@ -152,13 +155,11 @@ export default function PurchaseModal({ onClose }) {
           <h2 id="purchase-modal-title" style={{ margin: 0, fontSize: FS.xl + 1, fontFamily: serif_, fontWeight: 600 }}>
             {t('purchase.title')}
           </h2>
-          <IconButton
-            Icon={X}
-            label={t('common.close')}
-            onClick={onClose}
-            tone="ghost"
-            size="lg"
-          />
+          {/* The close prints its spoken name, in the band's own ink (LOOK SITE 2, the chair's ruling), as the export
+              sheet's verb: underlined, no box, no ground under the pointer (LOOK SITE 3). */}
+          <Button variant="ghost" size="md" aria-label={t('common.close')} onClick={onClose} style={SHEET_CLOSE}>
+            Close
+          </Button>
         </div>
 
         <div style={{ padding: `${SP.xxl}px ${SP.xl}px`, display: 'flex', flexDirection: 'column', gap: SP.lg }}>
@@ -193,7 +194,6 @@ export default function PurchaseModal({ onClose }) {
               background: swatch['#FAF8F4'], border: '1px solid #e8b0b0', borderLeft: `3px solid ${swatch.danger}`,
               fontSize: FS.sm, color: swatch.danger,
             }}>
-              <AlertCircle size={16} />
               <span>{error}</span>
             </div>
           )}
@@ -214,11 +214,11 @@ export default function PurchaseModal({ onClose }) {
             fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND,
             textTransform: 'uppercase', letterSpacing: '0.06em',
           }}>
-            <TrendingDown size={14} /> {t('purchase.packsHeading')}
+            {t('purchase.packsHeading')}
           </div>
 
           <div style={{ display: 'flex', gap: SP.sm }}>
-            {creditPacks.map(({ key, icon, tier }) => {
+            {creditPacks.map(({ key, tier }) => {
               const p = PRODUCTS[key];
               if (!p) return null;
               const isBest = tier === 'best';
@@ -258,7 +258,6 @@ export default function PurchaseModal({ onClose }) {
                     </div>
                   )}
 
-                  <div style={{ color: accentColor }}>{icon}</div>
                   <div style={{ fontSize: FS.lg, fontWeight: 700, color: INK }}>{p.credits}</div>
                   <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, textTransform: 'uppercase' }}>Credits</div>
                   <div style={{ fontSize: FS.xl, fontWeight: 700, color: accentColor }}>{p.price}</div>

@@ -10,7 +10,7 @@
  * the one helper: the filter is drawn, counted and sent as today.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 
 const H = vi.hoisted(() => ({ open: null }));
 vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
@@ -25,6 +25,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 
 const { default: GallerySidebar } = await import('../../src/components/gallery/GallerySidebar.jsx');
+const { default: GalleryList } = await import('../../src/components/gallery/GalleryList.jsx');
 const { activeFilterCount } = await import('../../src/components/gallery/galleryUtils.js');
 const { fetchPublicGallery } = await import('../../src/lib/gallery.js');
 const { supabase } = await import('../../src/lib/supabase.js');
@@ -35,17 +36,28 @@ const noop = () => {};
 const NAMING = { ...EMPTY_GALLERY_FILTERS, hasDeity: true, hasImage: true };
 const DEITY_ONLY = { ...EMPTY_GALLERY_FILTERS, hasDeity: true };
 
-/** Whether the sidebar offers Clear for a state (the shell draws it only when a filter is counted). */
+// THE GALLERY'S FORM (SITE-PAGE GALLERY 8, the merge; T-25 point 2 (b)): the filters' column is the list's `aside`
+// named "Filters", each group a fold of tick boxes, and the clear of the filters is the applied line's "Clear all",
+// drawn by the list only when a filter is counted. The two helpers read that form; what each case asserts is as before.
+const LIST = {
+  items: [], total: 0, hasMore: false, listLoading: false, listError: null, actionError: null, actionNotice: null,
+  sort: 'newest', setSort: noop, search: '', setSearch: noop, voteBusyId: null, loadMore: noop, onRetryList: noop,
+  openDossier: noop, toggleArrayFilter: noop, toggleBoolFilter: noop, clearFilters: noop, voteOn: noop,
+  onNavigate: noop, isSignedIn: false,
+};
+
+/** Whether the list offers the filters' clear for a state (it draws "Clear all" only when a filter is counted). */
 function offersClear(filters) {
-  render(<GallerySidebar filters={filters} onToggleArray={noop} onToggleBool={noop} onClear={noop} isSignedIn={false} />);
-  expect(screen.getByRole('heading', { name: 'Filters' }), 'anchor: the sidebar is drawn').toBeTruthy();
-  return screen.queryByRole('button', { name: 'Clear' }) !== null;
+  render(<GalleryList {...LIST} filters={filters} />);
+  expect(screen.getByRole('complementary', { name: 'Filters' }), 'anchor: the sidebar is drawn').toBeTruthy();
+  return screen.queryByRole('button', { name: 'Clear all' }) !== null;
 }
 
-/** The toggles the sidebar draws, by their spoken names. */
+/** The toggles the sidebar draws, by their spoken names (the Surface group's tick boxes). */
 function toggles(filters) {
   render(<GallerySidebar filters={filters} onToggleArray={noop} onToggleBool={noop} onClear={noop} isSignedIn={false} />);
-  return screen.getAllByRole('checkbox').map((el) => el.getAttribute('aria-label'));
+  const surface = screen.getByText('Surface', { selector: 'summary' }).closest('details');
+  return within(surface).getAllByRole('checkbox').map((el) => el.getAttribute('aria-label'));
 }
 
 /** What the listing's query sends for a state. */

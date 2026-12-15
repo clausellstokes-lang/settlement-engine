@@ -9,12 +9,20 @@
  * the edited one and running these arms again. Never adjust a capture to make an arm green: a red
  * here is the negative control failing, which is STOP condition 3.
  *
- * ⛔ ONE TOKEN IS NORMALIZED, AND ONLY ONE (§9 A2, measured): BottomSheet calls useId() and renders
+ * ⛔ TWO TOKENS ARE NORMALIZED, AND ONLY TWO, EACH NAMED.
+ * (1) THE ID (§9 A2, measured): BottomSheet calls useId() and renders
  * the value twice into the OPENED sheet (aria-labelledby on the section, id on the heading), and
  * React's client id counter is a module-level global that advances on every render in the module.
  * So the opened sheet is rewritten /_r_[0-9a-z]+_/g to _ID_ on BOTH sides, and the label
  * relationship the token used to carry is asserted POSITIVELY in its place. The desktop popup and
  * the CLOSED sheet carry no such token at all, measured, so neither is normalized.
+ * (2) THE SHARED BUTTON'S CORNER (2026-12-15, LOOK SITE 1 unit 1, signed by the twentieth chair):
+ * the owner's order that the new look stands on every surface squared the shared Button's corner
+ * (primitives/Button.jsx). On the CAPTURE side only, the shared Button's `border-radius: 4px;`
+ * (the one followed by its own `--sf-btn-bg:`) is read as `0px`; no other byte moves, and the
+ * popup's own close button, which is not the shared Button, keeps its 4px. Arm A2c asserts
+ * POSITIVELY that the drawn trigger's corner is nought, so the reading can never hide a corner
+ * that came back.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -34,6 +42,9 @@ const DIALOG_REL = 'src/components/edit/CardEditorDialog.jsx';
 
 /** The one token no packet can hold still, rewritten on BOTH sides and in nothing else. */
 const normalizeId = (markup) => markup.replace(/_r_[0-9a-z]+_/g, '_ID_');
+
+/** The second token (2026-12-15, signed by the twentieth chair): the shared Button's corner, on the capture side only. */
+const squareButtonCorner = (capture) => capture.replace(/border-radius: 4px; --sf-btn-bg:/g, 'border-radius: 0px; --sf-btn-bg:');
 
 /**
  * The expectation routed through the SAME CSS parser the assertion reads from. jsdom keeps
@@ -136,9 +147,9 @@ describe('the editor halo is an optional prop on two shared primitives', () => {
 
   it('A2a the phone sheet is byte-identical for the gallery consumer, closed and opened, when the prop is absent', () => {
     const { container } = render(galleryOf({}));
-    expect(normalizeId(container.innerHTML)).toBe(CAPTURE.sheetGallery.closed);
+    expect(normalizeId(container.innerHTML)).toBe(squareButtonCorner(CAPTURE.sheetGallery.closed));
     openSheet(container);
-    expect(normalizeId(container.innerHTML)).toBe(CAPTURE.sheetGallery.opened);
+    expect(normalizeId(container.innerHTML)).toBe(squareButtonCorner(CAPTURE.sheetGallery.opened));
     const dialog = container.querySelector('[role="dialog"]');
     const heading = container.querySelector('h2');
     expect(dialog.getAttribute('aria-labelledby')).toBe(heading.getAttribute('id'));
@@ -146,12 +157,21 @@ describe('the editor halo is an optional prop on two shared primitives', () => {
 
   it('A2b the phone sheet is byte-identical for the library consumer, closed and opened, when the prop is absent', () => {
     const { container } = render(libraryOf({}));
-    expect(normalizeId(container.innerHTML)).toBe(CAPTURE.sheetLibrary.closed);
+    expect(normalizeId(container.innerHTML)).toBe(squareButtonCorner(CAPTURE.sheetLibrary.closed));
     openSheet(container);
-    expect(normalizeId(container.innerHTML)).toBe(CAPTURE.sheetLibrary.opened);
+    expect(normalizeId(container.innerHTML)).toBe(squareButtonCorner(CAPTURE.sheetLibrary.opened));
     const dialog = container.querySelector('[role="dialog"]');
     const heading = container.querySelector('h2');
     expect(dialog.getAttribute('aria-labelledby')).toBe(heading.getAttribute('id'));
+  });
+
+  it('A2c the shared Button drawn as the sheet\'s trigger has no rounded corner, so the corner\'s reading hides nothing', () => {
+    for (const sheetOf of [galleryOf, libraryOf]) {
+      const { container } = render(sheetOf({}));
+      expect(container.querySelector('button.sf-btn').style.borderRadius).toBe('0px');
+      expect(container.innerHTML).toContain('border-radius: 0px; --sf-btn-bg:');
+      cleanup();
+    }
   });
 
   it('A3 the halo lit on the desktop popup wears the ground, the bloom and the gold rim, and the plate still carries box-shadow none', () => {

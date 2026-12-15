@@ -122,18 +122,20 @@ const mainOf = (container) => container.querySelector('main#main-content');
 const PADS = ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'];
 
 describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
-  for (const [view, path, classes] of [
+  for (const [view, path, classes, params] of [
     // The calm painted example is `account` (no lane lists it): Pricing stands on the wash (SITE-PAGE PRICING, the
     // recipe's step 7: a page lane moves its view out of this table to a view no lane lists).
     ['account', '/account', ['parchment-bg', 'page-painted', 'scrim-calm']],
-    ['compendium', '/compendium', ['parchment-bg', 'page-painted', 'scrim-dark']],
+    // The Compendium is listed by its pages (SITE-PAGE COMPENDIUM 3): its custom content page is the one it does
+    // not name, so it is this row's example of today's ground.
+    ['compendium', '/compendium/custom', ['parchment-bg', 'page-painted', 'scrim-dark'], { section: 'custom' }],
     // was signin (SITE-PAGE SIGNIN 2 lists it, 2026-12-08); moved, as the recipe's step 7 says, to a view no lane lists:
     // the generation flow, which never takes the wash.
     ['generate', '/create', ['parchment-bg', 'page-bg']],
   ]) {
     for (const isMobile of [false, true]) {
       test(`${view} (${isMobile ? 'phone' : 'desk'}): no wash class, no wash attribute, main keeps its padding`, () => {
-        H.route = { view, params: {}, legacy: false, notFound: false };
+        H.route = { view, params: params || {}, legacy: false, notFound: false };
         H.isMobile = isMobile;
         window.history.replaceState(null, '', path);
         const { container } = render(<App />);

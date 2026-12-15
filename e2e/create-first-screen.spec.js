@@ -99,3 +99,101 @@ test.describe('Create\'s first screen on the wash (Chromium)', () => {
     });
   }
 });
+
+// SITE-PAGE CREATE FIRST 8, unit (d): the first screen's footnote no longer carries its own "Sign in" (the lane's E2);
+// a visitor still has the site header's own sign-in control, at 1440 and at 390, and it opens sign in.
+test.describe('Create\'s first screen: a visitor keeps the header\'s sign-in (Chromium)', () => {
+  test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Desktop Chromium: the case sets its own viewports');
+
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    test(`at ${width} px the header's "Sign In" stands and opens sign in`, async ({ page }) => {
+      await freshPage(page);
+      await page.setViewportSize({ width, height });
+      await page.goto('/create', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      await page.waitForSelector('main#main-content .sg .sg-sheet');
+      const control = page.locator('.parchment-bg > header').getByRole('button', { name: 'Sign In', exact: true });
+      await expect(control, 'the header carries the sign-in control').toBeVisible();
+      await control.click();
+      const d = page.getByRole('dialog');
+      await expect(d, 'the pop-up opens').toBeVisible();
+      await expect(d.locator('#auth-modal-title')).toHaveText('Welcome back');
+    });
+  }
+});
+
+// SITE-PAGE CREATE FIRST 9, unit (e): A MEMBER'S GAUGE ON A PHONE KEEPS EVERY WORD CLEAR. At phone width the six
+// stations' names alternate on two lines and every second one hangs from a gold drop line (HomeHero.jsx). At 390 and
+// at 360, every station's words (its name and its population band) stand 4 px or more clear of every drop line and of
+// each other station's words, and none is under 14 px. Measured in the browser, letter boxes against the lines' boxes.
+const MOCK_FREE_AUTH = {
+  user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
+  session: { access_token: 'mock-token' },
+  tier: 'free', role: 'user', displayName: 'Wanderer', isFounder: false, needsVerification: false, emailNotifications: true,
+};
+const CLEAR = 4;
+
+test.describe('Create\'s first screen: a member\'s gauge on a phone keeps every word clear (Chromium)', () => {
+  test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Desktop Chromium: the case sets its own viewports');
+
+  for (const width of [390, 360]) {
+    test(`at ${width} px every station's words stand ${CLEAR} px clear of every drop line and of each other`, async ({ page }) => {
+      await page.addInitScript((auth) => {
+        try { localStorage.clear(); localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* sandboxed storage */ }
+      }, MOCK_FREE_AUTH);
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/create', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      await page.waitForSelector('[data-settlement-size="metropolis"]');
+      const m = await page.evaluate(() => {
+        const stations = [...document.querySelectorAll('[data-settlement-size]')];
+        const words = [];
+        const lines = [];
+        for (const s of stations) {
+          const size = s.getAttribute('data-settlement-size');
+          for (const [i, el] of [...s.querySelectorAll(':scope > div')].entries()) {
+            // The letters alone: the station's own drop line is a child of its name, and is no word.
+            const rs = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim()).flatMap((n) => {
+              const range = document.createRange();
+              range.selectNodeContents(n);
+              return [...range.getClientRects()];
+            }).filter((r) => r.width > 0 && r.height > 0);
+            const box = rs.reduce((a, r) => ({
+              left: Math.min(a.left, r.left), right: Math.max(a.right, r.right),
+              top: Math.min(a.top, r.top), bottom: Math.max(a.bottom, r.bottom),
+            }), { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity });
+            words.push({ name: `${size} ${i === 0 ? 'name' : 'band'} "${el.textContent.trim()}"`, size, box, px: parseFloat(getComputedStyle(el).fontSize) });
+          }
+          const leader = s.querySelector('div > span[aria-hidden="true"]');
+          if (leader) {
+            const r = leader.getBoundingClientRect();
+            lines.push({ name: `${size}'s drop line`, size, box: { left: r.left, right: r.right, top: r.top, bottom: r.bottom } });
+          }
+        }
+        // The gap between two boxes: 0 or less where they meet, else the larger of the two axes' separations.
+        const gap = (a, b) => Math.max(a.left - b.right, b.left - a.right, a.top - b.bottom, b.top - a.bottom);
+        const faults = [];
+        for (const w of words) {
+          if (w.px < 14) faults.push(`${w.name} at ${w.px} px`);
+          for (const l of lines) {
+            const g = gap(w.box, l.box);
+            if (g < 4) faults.push(`${w.name} meets ${l.name} (gap ${g.toFixed(1)} px)`);
+          }
+        }
+        for (let i = 0; i < words.length; i += 1) {
+          for (let j = i + 1; j < words.length; j += 1) {
+            if (words[i].size === words[j].size) continue;
+            const g = gap(words[i].box, words[j].box);
+            if (g < 4) faults.push(`${words[i].name} meets ${words[j].name} (gap ${g.toFixed(1)} px)`);
+          }
+        }
+        return { stations: stations.length, lines: lines.length, words: words.length, faults, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      expect(m.stations, 'presence control: a member sees six stations').toBe(6);
+      expect(m.lines, 'presence control: three stations hang from a drop line').toBe(3);
+      expect(m.words, 'presence control: a name and a band per station').toBe(12);
+      expect(m.overflow, 'no sideways scroll').toBeLessThanOrEqual(0);
+      expect(m.faults, `at ${width} px`).toEqual([]);
+    });
+  }
+});

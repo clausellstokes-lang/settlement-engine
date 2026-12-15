@@ -15,12 +15,13 @@ import Section from '../../src/components/account/AccountSection.jsx';
 afterEach(cleanup);
 
 describe('AccountSection — opaque card for legibility', () => {
-  test('a default-tone section sits on an opaque, bordered, rounded card', () => {
+  test('a default-tone section sits on an opaque, bordered, square card', () => {
     const { container } = render(<Section title="Profile">body</Section>);
     const card = container.firstChild;
     expect(card.style.background).toBeTruthy();
     expect(card.style.background).not.toBe('transparent');
-    expect(card.style.borderRadius).not.toBe('');
+    // Square by the look's laws (LOOK SITE 2, re-aimed from "rounded": the same card, its corner now none).
+    expect(card.style.borderRadius).toBe('');
     expect(card.style.border).toContain('1px');
   });
 

@@ -22,7 +22,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { t } from '../copy/index.js';
-import { SIGNIN_ADDRESS_MODE } from '../lib/routes.js';
+import { SIGNIN_ADDRESS_MODE, viewToPath } from '../lib/routes.js';
 import {
   anonAtCap, anonFullRemaining, anonRerollRemaining,
 } from '../lib/anonGenCounter.js';
@@ -36,7 +36,6 @@ import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
 import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
 import { recoverFromChunkError } from '../lib/staleDeploy.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 import { GOLD, INK, BODY, BORDER, sans, serif_, SP, FS, GOLD_DEEP, LANDING_MAX } from './theme.js';
 import {
   ANON_SIZES, SIZE_LADDER, SINGLE_DOSSIER_PRICE, signInUnlocksClause,
@@ -107,20 +106,25 @@ function GaugeStation({ value, label, active, onClick, onHover, lower = false })
       {/* The station marker sits ON the rule (pulled up over the strip's
           drawn border). Filled = chosen; open = available. */}
       <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" focusable="false"
-        style={{ display: 'block', margin: mobile && lower ? '-7px auto 38px' : '-7px auto 4px' }}>
+        style={{ display: 'block', margin: mobile && lower ? '-7px auto 46px' : '-7px auto 4px' }}>
         <circle cx="6.5" cy="6.5" r={active ? 5 : 3.5}
           fill={active ? INK : '#FBF5E6'}
           stroke={active ? INK : GOLD_DEEP}
           strokeWidth={active ? 1 : 1.5} />
       </svg>
+      {/* AT PHONE WIDTH EVERY WORD STANDS CLEAR (SITE-PAGE CREATE FIRST 9, unit (e)): a name or a band wider than its
+          station overflows evenly about the station's own mark (a centred flex row; a block's centred text overflowed
+          to the right alone, onto the next station's drop line), and the lower line stands 8 px lower, so its names
+          clear the upper line's bands by 4 px. Desk is unchanged. */}
       <div style={{
-        fontFamily: serif_, fontSize: FS.md, fontWeight: active ? 700 : 500,
+        fontFamily: serif_, fontSize: FS['14'], fontWeight: active ? 700 : 500,
         color: active ? INK : BODY, lineHeight: 1.2,
         position: mobile && lower ? 'relative' : undefined, whiteSpace: mobile ? 'nowrap' : undefined,
+        ...(mobile ? { display: 'flex', justifyContent: 'center' } : null),
       }}>
         {mobile && lower && (
           <span aria-hidden="true" style={{
-            position: 'absolute', left: '50%', top: -36, height: 30,
+            position: 'absolute', left: '50%', top: -44, height: 38,
             borderLeft: `1px solid ${GOLD_DEEP}`,
           }} />
         )}
@@ -131,8 +135,9 @@ function GaugeStation({ value, label, active, onClick, onHover, lower = false })
         // the sizes BY, and it drew at 10px on a phone. Chrome, not prose: it is a
         // figure under a label, and raising it to the prose step would flatten it into
         // the station name above it.
-        fontSize: chromeFontSize(FS.xxs, mobile), color: BODY, marginTop: 1,
+        fontSize: FS['14'], color: BODY, marginTop: 1,
         fontVariantNumeric: 'oldstyle-nums', letterSpacing: '0.01em', whiteSpace: mobile ? 'nowrap' : undefined,
+        ...(mobile ? { display: 'flex', justifyContent: 'center' } : null),
         opacity: active ? 1 : 0.8,
       }}>
         {popFigure(value)}
@@ -351,7 +356,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
           <p style={{
             margin: `${SP.sm}px auto 0`, maxWidth: 480,
             fontFamily: serif_, fontStyle: 'italic',
-            fontSize: FS.md, color: BODY, lineHeight: 1.55,
+            fontSize: FS['14'], color: BODY, lineHeight: 1.55,
           }}>
             Pick a size and forge a settlement, from thorpe to metropolis.
           </p>
@@ -451,7 +456,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
           // (TIER_FACTS/SINGLE_DOSSIER_PRICE) so they can never drift from the cap.
           <>
             <div style={{ maxWidth: 460, margin: '0 auto', textAlign: 'center' }}>
-              <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, marginBottom: SP.sm }}>
+              <div style={{ fontSize: FS['14'], color: BODY, marginBottom: SP.sm }}>
                 {t('hero.anonCap.spent')}
               </div>
               <div style={{
@@ -525,7 +530,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
             )}
             {isAnon && (
               <p style={{
-                margin: `${SP.sm}px auto 0`, fontSize: proseFontSize(FS.xs, mobile), color: BODY,
+                margin: `${SP.sm}px auto 0`, fontSize: FS['14'], color: BODY,
                 fontStyle: 'italic',
               }}>
                 {t('hero.ctaSubline')}
@@ -533,6 +538,29 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
                 <span style={{ opacity: 0.7 }}>
                   ({freeTodayLine})
                 </span>
+                {/* THE MONEY ROW (the chair's ruling of 2026-12-15): one link to the prices' page, by the site's
+                    own name for it; it promises nothing. The house's page link: the page's address, a plain
+                    click navigates in place, a click with a modifier key is left to the browser. On a phone it
+                    takes the footer's page link's touch floor (44 px), as every control of this screen does. */}
+                {' '}
+                <a
+                  href={viewToPath('pricing')}
+                  onClick={(e) => {
+                    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (typeof onNavigate !== 'function') return;
+                    e.preventDefault();
+                    onNavigate('pricing');
+                  }}
+                  style={{
+                    color: 'inherit', textDecoration: 'underline',
+                    ...(mobile ? {
+                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                      minHeight: 44, minWidth: 44, padding: `0 ${SP.xs}px`,
+                    } : null),
+                  }}
+                >
+                  {t('footer.pricing')}
+                </a>
               </p>
             )}
           </>
@@ -543,7 +571,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
       {isAnon && (
         <p style={{
           margin: `${SP.lg}px auto 0`, maxWidth: 480,
-          fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5,
+          fontSize: FS['14'], color: BODY, lineHeight: 1.5,
         }}>
           {t('hero.note')}
         </p>

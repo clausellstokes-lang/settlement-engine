@@ -1,0 +1,9 @@
+/*
+ * libraryToolbar.css: THE LIBRARY'S TOOLBAR'S RULE OF ITS OWN (LOOK SITE 3, a find of the chair's on the Library's
+ * list). Imported by `src/components/library/LibraryToolbar.jsx` alone, so it arrives with the Library's own chunk.
+ *
+ * The search field is a native search input, and the browser draws a clear mark of its own inside it once something
+ * is typed, beside the word "Clear" the toolbar already prints. The mark is not drawn: the word alone clears.
+ * Held by tests/components/lookSiteLibrarySearchMark.test.jsx.
+ */
+.sf-library-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }

@@ -57,8 +57,12 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
 
   if (!SAMPLE_SETTLEMENTS.length) return null;
 
+  // The strip's name on the landing is the one list's word for the thing (the strict pass, unit A, ruled line 31);
+  // /create keeps its own until that page's unit rules it.
+  const stripName = onLanding ? 'Founding settlements' : 'Founding Worlds';
+
   return (
-    <section aria-label="Founding worlds"
+    <section aria-label={onLanding ? stripName : 'Founding worlds'}
       style={{ maxWidth: 960, margin: '0 auto', width: '100%', padding: `${SP.lg}px ${SP.md}px` }}>
       {/* ⛔ THE HEADING AND ITS LEAD STAND ON A PLATE (the owner, 2026-11-10: the Create
           page's headers "are hard to read"). They sat bare on the painted page, 8–11:1 for
@@ -67,7 +71,7 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
           @enforced-by tests/components/createHeadersOnPlates.test.jsx */}
       <div data-testid="founding-worlds-plate" style={{ background: CARD_HDR, border: `1px solid ${BORDER}`, padding: `${SP.sm}px ${SP.md}px`, marginBottom: SP.md }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.xs }}>
-          <h2 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 900 }}>Founding Worlds</h2>
+          <h2 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 900 }}>{stripName}</h2>
         </div>
       </div>
       {/* The refusal sits directly under the lead-in, above the cards the reader
@@ -103,7 +107,10 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
             <div style={{ flex: 1 }} />
             <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, background: CARD }}>
               <Button variant={onLanding ? 'secondary' : 'primary'} size="sm" style={deskType || undefined} busy={busyId === sample.id} onClick={forkSample(sample)}>
-                {busyId === sample.id ? 'Visiting…' : `Visit ${sample.name}`}
+                {/* THE CONTROL NAMES ITS ACT (the chair's ruling on the strict pass's unit A, row 33, 2026-12-15): it
+                    forges a new draft from the sample's settings under the presser's own seed, named as the sample. One
+                    word on both faces. Was "Visit <name>". */}
+                {busyId === sample.id ? 'Forging…' : `Forge your own ${sample.name}`}
               </Button>
             </div>
           </article>

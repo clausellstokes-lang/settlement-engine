@@ -293,11 +293,14 @@ describe('closed (the default build): every purchase control here is locked and 
     // The pricing links are information, not purchases, and stay live.
     // RE-POINTED 2026-12-08 (site-page landing, step 2; the chair's ruling 3): "Credit pricing"
     // moved from under The voice to beside the hero's free line, so the arm reads it there.
-    // Was: the button inside LandingBelowFold. The guarantee above is unchanged, word for word.
+    // RE-POINTED AGAIN 2026-12-15 (the strict pass, unit A, ruled line 5): "Credit pricing" left the
+    // hero, so the arm reads the page's one way to the plans, the closer's "Compare plans", inside
+    // LandingBelowFold. The guarantee above is unchanged, word for word.
+    const pricingLink = screen.getByText(landing.closer.fullPricing, { selector: 'button' });
+    expectLive(pricingLink, landing.closer.fullPricing);
     cleanup();
     render(<HomeLanding isMobile={false} signedIn={false} onNavigate={onNavigate} onSignIn={vi.fn()} />);
-    const pricingLink = screen.getByText(landing.voice.pricingLink, { selector: 'button' });
-    expectLive(pricingLink, landing.voice.pricingLink);
+    expect(screen.queryByText(/^Credit pricing$/)).toBeNull();
   });
 });
 

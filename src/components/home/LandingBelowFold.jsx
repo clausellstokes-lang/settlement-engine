@@ -26,7 +26,7 @@ import { fontFamily, radius } from '../../design/tokens.js';
 import {
   INK, SECOND, BODY, GOLD, GOLD_TXT,
   PARCH, PARCH_100, BORDER, CARD,
-  FS, SP, R, ELEV, sans, serif_,
+  FS, SP, ELEV, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
@@ -39,8 +39,8 @@ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 /** The doors the third stop and the closer's Cartographer line sell. */
 const REALM_STOP_DOORS = Object.freeze([DOOR.REALM, DOOR.CUSTOM_CONTENT]);
-/** The closer strip's tier whose first sentence sells a closed thing, and where it ends. */
-const CLOSED_TIER_SENTENCE = Object.freeze({ Cartographer: 'custom content.' });
+/** The closer strip's tier whose line names a closed thing, and where the name ends (the mark follows it). */
+const CLOSED_TIER_SENTENCE = Object.freeze({ Cartographer: 'The Realm:' });
 // Config-sourced tier facts (brief §4 / ruling #6): the closer tier strip
 // interpolates these instead of hand-typing the numbers, so a catalog change
 // (anon size ceiling, free save cap) can never drift from what the strip shows.
@@ -68,7 +68,7 @@ import { isConfigured as galleryBackendConfigured } from '../../lib/supabase.js'
 // single-sourced without making the landing pay for the create page's closure.
 const FoundingWorlds = lazy(() => import('../generate/FoundingWorlds.jsx'));
 import {
-  MiniDossierCard, VoiceCards, VoiceNarrateButton, AdvanceTimeCard, RealmMapCard, SCENE, cardStyle,
+  MiniDossierCard, VoiceCards, VoiceNarrateButton, AdvanceTimeCard, RealmMapCard, SCENE, cardStyle, SAMPLE_SIZE_WORD,
 } from './LandingArtifacts.jsx';
 import { settlementCardImage, tierStockImage } from '../../domain/display/tierStockImage.js';
 
@@ -102,9 +102,9 @@ function sentenceLines(text, blocks = false) {
   if (blocks) return <><span style={SENTENCE}>{s.slice(0, cut)}</span><span style={SENTENCE}>{s.slice(cut)}</span></>;
   return <>{s.slice(0, cut)}<br />{s.slice(cut)}</>;
 }
+// The closer's link to the plans: a control, so sentence case (T-49 point 3 (c); the strict pass, ruled line 40).
 const capsLink = {
-  fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.04em',
-  textTransform: 'uppercase', color: GOLD_TXT,
+  fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: GOLD_TXT,
 };
 
 // ⛔ ONE ASK AT THE TOP, ONE AT THE END (owner, 2026-09-19). The two "Read on" links that
@@ -135,6 +135,7 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
         ...(dark ? { borderRadius: radius.button, boxShadow: ELEV[1] } : null),
         margin: `${SP.sm}px 0`,
       }} />
+      {/* The stop's label and its gold mark are words in spaced capitals, never pills (LOOK SITE 1, unit 4). */}
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span style={{
           fontFamily: MONO, fontSize: FS['14'], letterSpacing: '0.12em', textTransform: 'uppercase',
@@ -155,9 +156,10 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
             {goldPill}
           </span>
         )}
-        {/* The mark at the waypoint's own face, at the chrome floor (12 px). */}
+        {/* The mark at the waypoint's own face, at 14 px: it is a phrase, not a small capitals label (the
+            strict pass's floor of letters, part two, row F1; it was 12). */}
         {markDoors && (
-          <span style={{ fontFamily: MONO, fontSize: FS.sm, lineHeight: 1.4 }}>
+          <span style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.4 }}>
             <UnderDevelopmentMark doors={markDoors} ground={dark ? 'dark' : 'light'} />
           </span>
         )}
@@ -309,6 +311,9 @@ function FoundingWorldsReserve({ testId }) {
 // `capital` alias the ladder does not carry) into
 // src/domain/display/tierStockImage.js, which the other three now read too.
 
+// The copy line's box: the column the heading stands in, the prose's own face.
+const COPY_LINE_STYLE = { ...proseStyle, maxWidth: 640, margin: '0 auto', textAlign: 'center' };
+
 function GalleryCards({ onNavigate }) {
   const [tiles, setTiles] = useState(null); // null = the fetch has not settled yet
   useEffect(() => {
@@ -338,7 +343,13 @@ function GalleryCards({ onNavigate }) {
   if (tiles === null) {
     return EXPECT_THIN_GALLERY
       ? <FoundingWorldsReserve testId="commons-awaiting-gallery" />
-      : <div data-testid="commons-awaiting-gallery" data-reserve="rows" aria-hidden="true" style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, minHeight: COMMONS_ROW_H }} />;
+      : (
+        // The rows' reserve holds the copy line's footprint too (unread: hidden and out of the tree's speech).
+        <div data-testid="commons-awaiting-gallery" data-reserve="rows" aria-hidden="true">
+          <p style={{ ...COPY_LINE_STYLE, visibility: 'hidden' }}>{tl('commons.body')}</p>
+          <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, minHeight: COMMONS_ROW_H }} />
+        </div>
+      );
   }
 
   const real = tiles.slice(0, COMMONS_SLOTS);
@@ -353,7 +364,12 @@ function GalleryCards({ onNavigate }) {
     );
   }
 
+  // ⛔ THE COPY LINE PRINTS OVER THE PUBLISHED ROWS ALONE (X-3 4 (a) (i), 2026-12-15): copying into
+  // the Library is Cartographer's act on a published row; the curated strip's button forges a new
+  // draft for anyone, so over it no paragraph stands.
   return (
+    <>
+    <p data-testid="commons-copy-line" style={COPY_LINE_STYLE}>{tl('commons.body')}</p>
     <div style={{
       maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid',
       gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18,
@@ -391,6 +407,7 @@ function GalleryCards({ onNavigate }) {
         </div>
       ))}
     </div>
+    </>
   );
 }
 
@@ -449,6 +466,8 @@ function withTierMark(name, body) {
   const end = CLOSED_TIER_SENTENCE[name];
   const at = end ? body.indexOf(end) : -1;
   if (at < 0) return body;
+  // With every door it names open the mark draws nothing, so the name ends its line plainly.
+  if (!REALM_STOP_DOORS.some((door) => doorClosed(door))) return body.replace(end, end.replace(/:$/, '.'));
   const cut = at + end.length;
   return (
     <>
@@ -488,26 +507,29 @@ function TierStrip() {
           border: tier.aiWall ? '1px solid rgba(123,79,207,0.5)'
             : tier.accent ? '1px solid rgba(224,192,128,0.55)'
             : '1px solid rgba(244,234,208,0.25)',
-          borderRadius: R.lg, padding: '18px 20px',
+          padding: '18px 20px',
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>
             <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: PARCH }}>{tier.name}</span>
-            {/* Per-segment badge colour: the AI-channel band renders violet; a
+            {/* Only the free plan carries a word here ("Free"); "Premium" and "AI" left with ruled lines 38 and 39.
+                Per-segment badge colour: the AI-channel band renders violet; a
                 'Premium' segment always renders gold; everything else follows
                 the tier's accent. Founder reads "By invitation" and is therefore
                 deliberately NOT gold: it is not a purchasable premium segment. */}
-            <span style={{
-              fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
-            }}>
-              {String(tier.badge).split(' · ').map((seg, i) => (
-                <span key={seg}>
-                  {i > 0 && <span style={{ color: 'rgba(244,234,208,0.7)' }}>{' · '}</span>}
-                  <span style={{ color: tier.aiWall ? 'rgba(180,150,235,1)'
-                    : (tier.accent || /^premium$/i.test(seg)) ? 'rgba(224,192,128,1)'
-                    : 'rgba(244,234,208,0.7)' }}>{seg}</span>
-                </span>
-              ))}
-            </span>
+            {tier.badge ? (
+              <span style={{
+                fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
+              }}>
+                {String(tier.badge).split(' · ').map((seg, i) => (
+                  <span key={seg}>
+                    {i > 0 && <span style={{ color: 'rgba(244,234,208,0.7)' }}>{' · '}</span>}
+                    <span style={{ color: tier.aiWall ? 'rgba(180,150,235,1)'
+                      : (tier.accent || /^premium$/i.test(seg)) ? 'rgba(224,192,128,1)'
+                      : 'rgba(244,234,208,0.7)' }}>{seg}</span>
+                  </span>
+                ))}
+              </span>
+            ) : null}
           </div>
           <div style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 600, lineHeight: 1.55, color: 'rgba(251,245,230,0.85)' }}>
             {withTierMark(tier.name, fillTierBody(tier.body))}
@@ -555,10 +577,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         <div style={twoColGrid(28)}>
           <div style={panelStyle}>
             <h2 id="sf-forge-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('forge.h2'), true)}</h2>
-            <p style={proseStyle}>{tl('forge.body')}</p>
-            <p style={{ ...proseStyle, fontStyle: 'italic', fontSize: FS['16'], color: SECOND, marginBottom: SP.xl }}>
-              {tl('forge.axiom')}
-            </p>
+            <p style={{ ...proseStyle, marginBottom: SP.xl }}>{tl('forge.body')}</p>
             {/* THE ANON SIZE CEILING (§363.1). It sits with "No account needed",
                 which is the promise it qualifies: that line is true, and this is
                 the one sentence that says what the free door actually opens onto.
@@ -568,15 +587,13 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
                 top, one at the end), so the promise and its disclosure now stand
                 as one block — which is what they always were. Always visible: no
                 cap, no state, no hover, same understated idiom as §03's aiNote. */}
-            {/* "No account needed" is untrue of a member: not drawn on the signed-in face (T-45 point 2 (d)). */}
+            {/* "No account needed" left this stop with ruled line 11: the hero says it once. The limit is a
+                visitor's, said before it is met; a member never meets it, so it is not drawn for one (part two, M3). */}
             {signedIn ? null : (
-              <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>
-                {tl('forge.micro')}
+              <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
+                {tl('forge.ceiling')}
               </p>
             )}
-            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
-              {tl('forge.ceiling')}
-            </p>
           </div>
           {/* Owner order (2026-07-22): the Instant Draft widget slot now hosts the
               Cnocby sample-draft card (MiniDossierCard), relocated from §02. The
@@ -614,10 +631,9 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         <Waypoint pill={tl('voice.waypoint')} />
         <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0` }}>
           <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
-            <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2')}</h2>
-            <p style={{ ...proseStyle, margin: 0 }}>{tl('voice.body')}</p>
-            {/* AI disclosure: upfront, deliberately understated (owner). */}
-            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
+            <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2', { size: SAMPLE_SIZE_WORD })}</h2>
+            {/* AI disclosure: upfront, deliberately understated (owner). Its words are held for the owner (ruled line 20). */}
+            <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
               {tl('voice.aiNote')}
             </p>
           </div>
@@ -648,11 +664,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         <div style={twoColGrid(28)}>
           <div style={panelStyle}>
             <h2 id="sf-realm-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('realm.h2'), true)}</h2>
-            {(doorClosed(DOOR.REALM) || doorClosed(DOOR.CUSTOM_CONTENT)) && (
-              <p style={proseStyle}><UnderDevelopmentMark doors={REALM_STOP_DOORS} block /></p>
-            )}
-            <p style={proseStyle}>{tl('realm.body1')}</p>
-            <p style={{ ...proseStyle, marginBottom: SP.xl }}>{tl('realm.body2')}</p>
+            {/* The mark stands once, at the waypoint (ruled line 22); the panel's second mark is gone. */}
+            <p style={{ ...proseStyle, marginBottom: SP.xl }}>{tl('realm.body1')}</p>
             {/* ⛔ THIS ASK IS DELIBERATELY STILL HERE, AND THE LANE REFUSED TO
                 REMOVE IT. The approved draft cut the three MIDDLE section asks to
                 read-on links (one ask at the top, one at the end), and the other
@@ -693,7 +706,6 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0` }}>
           <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
             <h2 id="sf-commons-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('commons.h2')}</h2>
-            <p style={{ ...proseStyle, margin: 0 }}>{tl('commons.body')}</p>
           </div>
           <GalleryCards onNavigate={onNavigate} />
         </div>
@@ -720,7 +732,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
             fontWeight: 600, lineHeight: 1.15, color: PARCH,
           }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('generate')}>{tl('closer.cta')}</Button>
+            <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('generate')}>{tl(signedIn ? 'hero.ctaMember' : 'closer.cta')}</Button>
           </div>
         </div>
         <TierStrip />

@@ -188,7 +188,11 @@ export default function Button({
         minHeight,
         padding: s.padding,
         border: `1px solid ${v.border}`,
-        borderRadius: R.sm,
+        // SQUARE ON THE SITE (the look's law: no rounded corner; LOOK SITE 1, unit 1). The radius
+        // token is kept, not changed, where it is still read: inside the Realm map's subtree (the
+        // one place the icons Provider opts in, so the map's look does not move) and on the launch
+        // skin (the owner's ruling keeps it). Pinned in tests/components/lookSiteButtonCorner.
+        borderRadius: (iconsOn || launch) ? R.sm : 0,
         '--sf-btn-bg': v.bg,
         color: v.fg,
         fontFamily: sans,

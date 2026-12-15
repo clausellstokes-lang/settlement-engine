@@ -309,14 +309,25 @@ const CEILINGS = Object.freeze({
   // its rounded corner for a word on the paper; a shrink, banked. boxShadow 58 -> 57 on 2026-12-15, LOOK PANELS 6 unit 3
   // (measured by this walk on its own lane): the shared bottom sheet (BottomSheet.jsx) left its ELEV[3] lift for one
   // sheet of the paper; nothing lifted added; a shrink, banked.
-  borderRadius: 62,     // the rounded-card tell — plates are rule-framed, not rounded
+  // MEASURED AT FIFTH JOIN D 2's GROUP D MERGE 4 (the look's site lane at b0ea45552db5 upon the landing's; 2026-12-15):
+  // the merged tree gives borderRadius 47, boxShadow 50, rgbaLiterals 144, tintedCallouts 151. The one over each of the
+  // first two is the join's own (its tip 78 and 60 against 77 and 59): a ceiling never rises at a merge, so borderRadius
+  // takes the measure less that one (46) and boxShadow stays 49; the last two fall to the tree's figures.
+  borderRadius: 46,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
                         // journey cards, chips, pills, labels and tier strip squared; win locked)
+                        // (75->58, LOOK SITE 1 unit 4, 2026-12-15: Home's demonstrations, seventeen corners struck in
+                        // LandingArtifacts.jsx and LandingBelowFold.jsx; win locked)
+                        // (77->75, LOOK SITE 1 unit 3, 2026-12-15: Segmented's two pill radii and the gallery
+                        // filter count's pill struck; the gallery chip face's one line reading Create's square
+                        // corner came in; win locked)
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
   boxShadow: 49,        // print has no z-axis — depth is ink, never elevation
+                        // (59->49, LOOK SITE 1 unit 4, 2026-12-15: eleven shadows struck on Home's demonstrations; the
+                        // base stood at 60, one over its ceiling, from another lane; win locked)
                         // (59->48, SITE-PAGE LANDING 3 step 3: the landing's plates lost their lifts)
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
@@ -331,7 +342,15 @@ const CEILINGS = Object.freeze({
   // inks and hairline; nothing added.
   // LOWERED BY LOOK PANELS 5 (2026-12-15): rgbaLiterals 151->150. The broken dependencies' edge of the card of a
   // regeneration's changes ('rgba(196,128,60,0.4)', RegenerationDeltaCard.jsx) left with its box; nothing added.
-  rgbaLiterals: 148,    // off-palette translucent washes; ink tones come from the ramp
+  // LOWERED BY THE STRICT PASS, UNIT A (SITE-PAGE LANDING 10, 2026-12-15): rgbaLiterals 148->147. The hero's cue to
+  // scroll ("Follow the road", ruled line 6) left, and its rgba ink with it; nothing added. Then 147->145 (part
+  // two, row M2): the member's "Library" button in the hero left, its fill and its edge with it.
+  // MEASURED AT FIFTH JOIN D 2's GROUP D MERGE 7 (the landing at 371316b3089c upon the look's site lane's 144): the
+  // merged tree gives 141, the landing's three falls and the look-site lane's six together; set to the measure.
+  rgbaLiterals: 141,    // off-palette translucent washes; ink tones come from the ramp
+                        // (154->152, LOOK SITE 1 unit 4, 2026-12-15: a stop's label on Home left its wash and border; win locked)
+                        // (156->154, LOOK SITE 1 unit 2, 2026-12-15: the Library sample card's "Sample" pill
+                        // left its gold wash and gold border for the kit's capitals label; win locked)
                         // (157->156, SITE-PAGE CREATE H (b), 2026-12-09: Fine-tune's random-pool resource chip
                         // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
@@ -346,6 +365,7 @@ const CEILINGS = Object.freeze({
                         // merged tree's measured count; the lane's three and the join's two struck, none added)
                         // (156 landing / 155 pricing -> 153 at FIFTH JOIN D 1's group D merge 3, 2026-12-15:
                         // the merged tree's measured count; none added)
+                        // (158->156, LOOK SITE 1 unit 4, 2026-12-15: Home's gold stop mark left GOLD_BG, its import with it; win locked)
                         // (160->158, SITE-PAGE CREATE V (f), 2026-12-12: the close-out "Your settings" left its
                         // GOLD_BG fact chips for the sheet's plain row, its import with them; win locked)
                         // (SITE-PAGE PRICING 3, layout L: 160 -> 157, the cards and the one-time band)

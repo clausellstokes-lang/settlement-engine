@@ -10,3 +10,8 @@
     margin-right: calc(-1 * (var(--space-8) + var(--space-2)));
   }
 }
+
+/* THE FIVE STEPS' DRAWING STANDS ON THE PAPER (LOOK SITE 5, the chair's T-46 point 3 (e)): the loop's plate is drawn
+   bare, its ring keeping no border and no fill of its own, at every width. The tick's plate is not touched. Held by
+   tests/components/lookSiteFiveSteps.test.jsx. */
+.sg .sg-plate-ring.sg-plate-ring--bare { border: 0; background: none; }

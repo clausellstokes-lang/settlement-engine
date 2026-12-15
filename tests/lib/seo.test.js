@@ -11,7 +11,9 @@
  *     reaches a meta tag or the JSON-LD.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { applyDocumentHead, DEFAULT_DESCRIPTION } from '../../src/lib/seo.js';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { applyDocumentHead, DEFAULT_DESCRIPTION, VIEW_DESCRIPTIONS } from '../../src/lib/seo.js';
 import { setSharedDossierMeta } from '../../src/lib/seoDossier.js';
 
 const meta = (attr, key) =>
@@ -76,6 +78,9 @@ describe('applyDocumentHead — per-route OG + Twitter', () => {
     const d = meta('name', 'description');
     expect(d).toBeTruthy();
     expect(d).not.toBe(DEFAULT_DESCRIPTION);
+    // X-3 4 (a) (iv), 2026-12-15: the description as the chair worded it; the tab is the site's name alone (iii).
+    expect(d).toBe('Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed.');
+    expect(document.title).toBe('SettlementForge');
     expect(d.length, 'a SERP snippet is truncated past ~155 characters').toBeLessThanOrEqual(155);
     expect(DEFAULT_DESCRIPTION.length, 'the site fallback is itself over the SERP limit').toBeLessThanOrEqual(155);
   });
@@ -153,5 +158,22 @@ describe('setSharedDossierMeta — named share + CreativeWork', () => {
     expect(() => setSharedDossierMeta(null)).not.toThrow();
     expect(() => setSharedDossierMeta({ slug: 'x' })).not.toThrow();
     expect(jsonLd('ld-gallery-item')).toBeNull();
+  });
+});
+
+// X-3 4 (a) (iv), with the chair's ruling of 18:54 UTC on 2026-12-15 (unit 1b): the bare address serves index.html's own
+// head, which the prerender keeps; its three description values are the landing's description, so the two cannot part.
+describe('the bare address carries the landing\'s description', () => {
+  it('index.html\'s plain, og and twitter descriptions equal the home view\'s, to the letter', () => {
+    const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
+    const read = (attr, key) => {
+      const m = html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`));
+      return m ? m[1] : null;
+    };
+    const ruled = 'Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed.';
+    expect(VIEW_DESCRIPTIONS.home).toBe(ruled);
+    expect(read('name', 'description')).toBe(VIEW_DESCRIPTIONS.home);
+    expect(read('property', 'og:description')).toBe(VIEW_DESCRIPTIONS.home);
+    expect(read('name', 'twitter:description')).toBe(VIEW_DESCRIPTIONS.home);
   });
 });

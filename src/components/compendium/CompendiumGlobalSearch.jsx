@@ -16,32 +16,13 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import IconButton from '../primitives/IconButton.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { GOLD, INK, BODY, BORDER as BOR, CARD, PARCH, sans, FS, swatch } from '../theme.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 // H6: the institutions join the search as targets (not as per-entry pages).
 import { compendiumGlobalSearchIndex } from './institutionSearchEntries.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
-// Category → swatch. Kept as a variable map (not inline literals) so the
-// pills can be colour-coded without tripping the raw-color lint rule.
-// The pill renders the category as label TEXT, so each value must clear AA as
-// text: Tier/Economy use the darker gold-as-text token, not #a0762a (AA fail).
-// Keys mirror the live tab labels — 'Religion & the Pantheon' (the tab was
-// renamed from the stale 'Magic & Religion'), plus 'Living World' for the
-// newly-indexed simulation tab — so a result chip always names a findable tab.
-const CAT_COLOR = Object.freeze({
-  'Tier': swatch['#7A5A1A'],
-  'Trade Route': '#6b5340',
-  'Monster Threat': '#8b1a1a',
-  'Economy': swatch['#7A5A1A'],
-  'Archetype': '#4a1a6a',
-  'Religion & the Pantheon': '#3a1a7a',
-  'Living World': '#1a3a7a',
-  'Institution': '#6b5340',
-  'Stress': '#8b1a1a',
-  'Neighbour System': '#1a3a7a',
-  'Neighbour Relationship': '#1a5a28',
-});
+// The category names each result in ONE ink (SITE-PAGE COMPENDIUM: the page's drop list is a ruled
+// list on the paper under the field, src/styles/compendiumPage.css; the accepted sample is silent on
+// the list, so the per-category colours of the old chips are not carried).
 
 /**
  * THE SEARCH FILTERS BY STRING MATCHING (the owner, 2026-11-10: "The search bar acts as a
@@ -69,7 +50,6 @@ export function matchCompendium(query, index) {
 }
 
 export default function CompendiumGlobalSearch({ onSelect }) {
-  const mobile = useIsMobile();
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -129,41 +109,26 @@ export default function CompendiumGlobalSearch({ onSelect }) {
   const showDropdown = open && results.length > 0;
   const showEmpty = open && q.length > 0 && results.length === 0;
 
+  // In the site grammar (the accepted sample's rule B): the field under the page's head, its clear
+  // control inside it, and the drop list a ruled list on the paper under it. Behaviour as before.
   return (
-    <div
-      ref={ref}
-      style={{
-        position: 'relative',
-        padding: '8px 14px',
-        background: PARCH,
-        // No full-width rule: the bordered input box below marks the affordance,
-        // so the chrome keeps a single divider only at the tab-strip/content
-        // boundary instead of stacking three (P5).
-      }}
-    >
-      <div style={{
-        display: 'flex', alignItems: 'center', gap: 8,
-        border: `1px solid ${BOR}`,
-        background: CARD, padding: '6px 10px',
-      }}>
-        <input
-          value={query}
-          onChange={(e) => { setQuery(e.target.value); setActive(0); setOpen(true); }}
-          onFocus={() => setOpen(true)}
-          onKeyDown={onKeyDown}
-          placeholder="Search the whole Compendium"
-          aria-label="Search the whole Compendium"
-          role="combobox"
-          aria-expanded={showDropdown}
-          aria-controls="compendium-search-results"
-          aria-activedescendant={showDropdown ? `compendium-opt-${active}` : undefined}
-          autoComplete="off"
-          style={{
-            flex: 1, border: 'none', background: 'transparent',
-            fontFamily: sans, fontSize: FS.md, color: INK, outline: 'none',
-          }}
-        />
-        {query && (
+    <div ref={ref} className="cx-hubsearch cx-field">
+      <input
+        className="cx-search"
+        value={query}
+        onChange={(e) => { setQuery(e.target.value); setActive(0); setOpen(true); }}
+        onFocus={() => setOpen(true)}
+        onKeyDown={onKeyDown}
+        placeholder="Search the whole Compendium"
+        aria-label="Search the whole Compendium"
+        role="combobox"
+        aria-expanded={showDropdown}
+        aria-controls="compendium-search-results"
+        aria-activedescendant={showDropdown ? `compendium-opt-${active}` : undefined}
+        autoComplete="off"
+      />
+      {query && (
+        <span className="cx-clear">
           <IconButton
             glyph="×"
             label="Clear search"
@@ -171,65 +136,25 @@ export default function CompendiumGlobalSearch({ onSelect }) {
             size="sm"
             onClick={() => { setQuery(''); setActive(0); setOpen(false); }}
           />
-        )}
-      </div>
+        </span>
+      )}
 
       {showDropdown && (
-        <div
-          id="compendium-search-results"
-          role="listbox"
-          style={{
-            position: 'absolute', left: 14, right: 14, top: '100%', marginTop: -2,
-            zIndex: 50, listStyle: 'none', margin: 0, padding: 4,
-            background: CARD, border: `1px solid ${BOR}`,
-            maxHeight: dropdownMaxHeight, overflowY: 'auto',
-          }}
-        >
-          {results.map((r, i) => {
-            // Fallback is the gold-as-text token, not GOLD (GOLD fails AA as
-            // text); every known category is mapped above, so this is defensive.
-            const color = CAT_COLOR[r.category] || swatch['#7A5A1A'];
-            return (
-              <div key={r.id} id={`compendium-opt-${i}`} role="option" aria-selected={i === active} aria-label={`${r.term} (${r.category})`}>
-                <button
-                  type="button"
-                  onMouseEnter={() => setActive(i)}
-                  onClick={() => choose(r)}
-                  style={{
-                    width: '100%', textAlign: 'left',
-                    display: 'flex', alignItems: 'center', gap: 8,
-                    padding: '7px 9px', border: 'none',
-                    cursor: 'pointer', fontFamily: sans,
-                    background: i === active ? `${GOLD}14` : 'transparent',
-                  }}
-                >
-                  <span style={{ fontSize: FS.md, fontWeight: 700, color: INK, flex: 1 }}>
-                    {r.term}
-                  </span>
-                  <span style={{
-                    fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color,
-                    background: `${color}18`, padding: '1px 7px',
-                    textTransform: 'uppercase', letterSpacing: '0.04em',
-                    whiteSpace: 'nowrap',
-                  }}>
-                    {r.category}
-                  </span>
-                </button>
-              </div>
-            );
-          })}
+        <div id="compendium-search-results" role="listbox" className="cx-drop" style={{ maxHeight: dropdownMaxHeight }}>
+          {results.map((r, i) => (
+            <div key={r.id} id={`compendium-opt-${i}`} role="option" aria-selected={i === active} aria-label={`${r.term} (${r.category})`}>
+              <button type="button" className="cx-opt" onMouseEnter={() => setActive(i)} onClick={() => choose(r)}>
+                <span className="cx-opt-term">{r.term}</span>
+                <span className="cx-opt-cat">{r.category}</span>
+              </button>
+            </div>
+          ))}
         </div>
       )}
 
       {showEmpty && (
-        <div style={{
-          position: 'absolute', left: 14, right: 14, top: '100%', marginTop: -2,
-          zIndex: 50, padding: '10px 12px', background: CARD,
-          border: `1px solid ${BOR}`,
-          fontSize: FS.sm, color: BODY, fontFamily: sans,
-          display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap',
-        }}>
-          <span style={{ flex: 1, minWidth: 180 }}>
+        <div className="cx-drop cx-drop--none">
+          <span>
             No matches for &ldquo;{q}&rdquo;. Try a tier, archetype, institution, neighbour, route, or stress name.
           </span>
           {/* Recovery CTA at the point of failure, not just the X up in the input. */}

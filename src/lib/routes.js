@@ -61,7 +61,7 @@ export const ROUTES = Object.freeze([
   // construction rather than by a second exclusion list. One
   // consequence is deliberate: on the landing page NO nav cell is active, because no
   // cell claims that view.
-  { view: 'home',                  path: '/home',                  title: 'Welcome' },
+  { view: 'home',                  path: '/home',                  title: SITE_NAME },
   // UX Phase 4 — `settlements` keeps its view id + /settlements path (back-compat),
   // but the nav LABEL becomes "Library" (via the nav.label below).
   { view: 'settlements',           path: '/settlements',           title: 'Library',                       nav: { label: 'Library',    order: 30 } },
@@ -392,11 +392,12 @@ export function resolveLocation(location) {
 
 /**
  * Per-route document title. Create is titled by its heading like every other page
- * (P30, 2026-12-06: it was the bare site name); an unknown view gets SITE_NAME.
+ * (P30, 2026-12-06: it was the bare site name); an unknown view gets SITE_NAME, and so
+ * does the landing, whose title is the site's name alone (X-3 4 (a) (iii), 2026-12-15).
  */
 export function titleForView(view) {
   const r = VIEW_TO_ROUTE[view];
-  if (!r) return SITE_NAME;
+  if (!r || r.title === SITE_NAME) return SITE_NAME;
   return `${r.title} · ${SITE_NAME}`;
 }
 
