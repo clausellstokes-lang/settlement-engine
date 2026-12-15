@@ -6,7 +6,7 @@ Seat: DRAFT ACTIONS 8, a builder under the TWENTY-FIRST chair (session `session_
 `docs/chair/2026-12-15/twenty-first/seats/` on the record): DRAFT ACTIONS 7's RESUME PLAN point 3, whole and in its order, under the
 chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-DRAFT-ACTIONS-7.txt`; the phone's menu proved with (0).
 
-## WHERE THE LANE STANDS (DRAFT ACTIONS 8): CLOSED AT THE CHAIR'S CLOCK STOP (23:15 UTC), at `5530586a683d9f013016035a29b7efc54c182baa`
+## WHERE THE LANE STANDS (DRAFT ACTIONS 8): CLOSED AT 22:50 UTC, BEFORE THE CHAIR'S CLOCK STOP OF 23:15, at `5530586a683d9f013016035a29b7efc54c182baa`
 ## and the close commit above it (`OLD-NEW.md` and this file alone). Nothing local and unpushed.
 - BUILT AND PUSHED, IN ORDER: (0) the action line as a section link `b3480b57`; (i) "Change settings" `85ed87a0`, mended `bea3f6e1`;
   (ii-a) "Export dossier" `8f64109c`; (ii) `draft-bar-pin` retired, `frameFloatingPanel` measured (not this lane's, the chair's ruling)
