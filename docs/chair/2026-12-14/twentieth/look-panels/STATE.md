@@ -53,7 +53,7 @@ helpful"; "Bulleted list" prints "Bullets", "Numbered list" "Numbers", "Add link
 delayed" prints "Delayed"; "About" and "Open" serve. On a settlement's page they take the look too (form, not the word
 pass). Proof: a case on the primitive red first, and a walk in a browser of each kind at 1,440 and 390.
 
-### P4-1 BUILT (held in a local commit for the chair's word on two reds; see THE STOP below)
+### P4-1 BUILT (its stop ruled at 10:48 UTC and cured; pushed whole)
 
 - `primitives/IconButton.jsx`: outside the map's gate the button prints `word` or the spoken name's first word (a stop
   after it dropped), in the shared door's verb form (no fill, edge, corner or shadow; the page's strong ink, the rubric
@@ -84,13 +84,35 @@ pass). Proof: a case on the primitive red first, and a walk in a browser of each
   1,308,827, gzip 411,425 to 411,673, Brotli 344,440 to 344,605. The primitive is in the first paint. TO THE ONE SIGNING
   (the chair's ruling, point 4).
 
-### THE STOP (kept stops 2 and 5), sent to the chair by message
+### THE STOP (kept stops 2 and 5), sent to the chair by message, RULED at 10:48 UTC and CURED
 
 - `tests/components/primitives/editorHalo.test.jsx` A1: the desktop popup's markup is held against a stored capture of
   the pre-change source; the popup's close is now a word. Re-taking the capture is a stored figure: the chair's.
 - `tests/ui/peopleRollProves.test.jsx`, the corpus's six births: the old People tab's search clear now prints "Clear"
   (ruled); the roll's clear prints no word, so the parity of letters differs by that word. The cure in the test would be
   a pending row that lets the live word off (a row that lets a file off a guard): the chair's.
+
+THE CURES, as ruled:
+
+- `editorHalo` A1: THE POPUP'S CAPTURE TAKEN AGAIN ONCE (a move signed by the chair). PROOF: the capture's markup before
+  the close (935 characters) and after it (178 characters) is byte-equal, old against new; the one span that
+  differs is the close, the shared icon button, old beside new:
+
+```
+- <button type="button" aria-label="Close Why this happened" title="Close Why this happened" class="oc-m-press sf-btn" style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0px; --sf-btn-bg: var(--oc-btn-fill); --sf-btn-hover-bg: #fffbf5; color: var(--oc-btn-ink); border: 1px solid var(--oc-btn-border); border-radius: 4px; cursor: pointer; opacity: 1; transition: background 120ms, border-color 120ms;"><span aria-hidden="true" style="font-size: 13px; line-height: 1; font-weight: 700;">×</span></button>
++ <button type="button" aria-label="Close Why this happened" title="Close Why this happened" class="oc-m-press sf-btn" style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 24px; min-height: 24px; padding: 0px 4px; --sf-btn-bg: transparent; --sf-btn-hover-bg: transparent; background: none; border: 0px; font-family: &quot;Nunito&quot;, system-ui, sans-serif; font-size: 13px; font-weight: 700; line-height: 1; color: var(--oc-ink-strong); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; opacity: 1;">Close</button>
+```
+
+  The two sheets' captures are not taken again; the arm's point (no halo, no change) stands; 9 of 9 green.
+- `peopleRollProves`: NO ROW OF THE TEST CHANGED. THE ROLL'S CLEAR PRINTS "Clear" (the roll's file granted for that one
+  control): `src/components/organic/proving/PeopleRoll.jsx`, the search's clear (one line): the word as the Button's
+  child, and `borderRadius: undefined` beside `AS_WORDS` in that control's own style, since the shared Button's corner
+  shows on it (the live tab's word has none, and the guard reads the two alike); `src/styles/organicPeopleRoll.css`:
+  the clear's `::before` rule (the "\00D7" mark) out, and the comment above the search re-worded to say the word is
+  printed. Its two choices, named: the corner and the mark leave as part of that control's quiet form. The six corpus
+  cases red first as they stood, green after; the eight files naming the roll: the same three reds as the base, by name
+  and by message; no seventh case changed its reading. FOR THE JOINER: the People tab's lane meets these two files.
+
 
 ## LOOK PANELS 3 (the successor, seated at 07:12 UTC on 2026-12-15)
 
@@ -308,6 +330,8 @@ predecessor's base figures taken by N-96 (d).
 | `src/components/InterviewPanel.jsx`, `GalleryDescriptionEditor.jsx`, `region/RegionalCausalChainViewer.jsx`, `region/RegionalGraphSummary.jsx`, `region/RegionalImpactInbox.jsx` | P4-1: the ruled words |
 | `tests/components/lookPanelsIconButton.test.jsx` | new: P4-1's guard |
 | the five re-aimed tests in the table above | P4-1 |
+| `tests/components/primitives/editorHalo.test.jsx` | P4-1: the popup's capture taken again once (signed by the chair) |
+| `src/components/organic/proving/PeopleRoll.jsx`, `src/styles/organicPeopleRoll.css` | P4-1: the roll's search clear prints "Clear" (granted by the chair; the People tab's lane meets them) |
 
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 3
 
@@ -515,9 +539,8 @@ NEXT, IN THIS ORDER, each a commit of its own pushed alone with one line to the 
    old and new by the script above; STATE whole; FOR THE JOINER by name. Pictures by T-32 point 3 (the new form only,
    the site's faces asserted by the names `src/index.css` gives them; none for the owner). Owed for P3-2 and P3-3.
 DONE AT LOOK PANELS 3's CLOSE: units 1 and 2 above, and the close's reads (above). Start at 3.
-LOOK PANELS 4 (T-50 point 3 (b) is the order): step 3's table RULED at 10:07 UTC and BUILT (P4-1 above), HELD in a
-local commit for the stop's two reds. IF THAT COMMIT IS NOT ON THIS BRANCH, a successor builds P4-1 again from its record
-above (the primitive's word arm, the five callers' words, the guard's seven cases, the seven re-aims signed below), then
-takes the chair's ruling of the stop from the record. Then step 4 onwards. Step 6 (the plain pass) is NOT in the order
+LOOK PANELS 4 (T-50 point 3 (b) is the order): step 3, THE ICON BUTTON, DONE (P4-1 above, its stop ruled and cured,
+pushed). Owed for a successor from P4-1: the campaign folder's head at 390 (listed above); the kinds not walked. NEXT:
+step 4, the regeneration card, then step 5's parts in order. Step 6 (the plain pass) is NOT in the order
 of T-50 point 3 (b): the word pass waits for the look joined (T-49 point 12 (b)).
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
