@@ -97,7 +97,7 @@ describe('(a), (b), (c), (g): THE SHEETS', () => {
   // and fits above the footer strip's top (e2e/bookmarks-one-spot.spec.js holds it on the page).
   test('(b) AS SHORT AS WHAT IT HOLDS, (c) FROZEN: the pin stands at the sheet\'s start, the box as tall as what it holds, pinned under the dark bar\'s foot (else the site\'s header) to the sheet\'s foot', () => {
     expect(DESK).toMatch(/\.lk-dr-pin \{[^}]*align-self: start;[^}]*--_bm-rest: var\(--lk-bm-rest, var\(--lk-bm-top, var\(--lk-sl-dock\)\)\); --_bm-floor: var\(--sf-footer-inset, 0px\);[^}]*position: sticky; top: var\(--_bm-rest\);/);
-    expect(DESK).toMatch(/--_bm-spot: clamp\(max\(var\(--lk-bm-top, var\(--lk-sl-dock\)\), var\(--lk-bm-card, 0px\)\), 100vh - var\(--_bm-floor\) - var\(--lk-bm-h, 0px\), var\(--_bm-rest\)\);/);
+    expect(DESK).toMatch(/--_bm-spot: clamp\(max\(var\(--lk-bm-top, var\(--lk-sl-dock\)\), var\(--lk-bm-card, 0px\)\), 100vh - var\(--_bm-floor\) - var\(--lk-bm-h, 0px\), var\(--lk-bm-at, var\(--_bm-rest\)\)\);/); // the spot at the bar's foot (X-2 point 3 (b); S2)
     expect(DESK).toMatch(/\.lk-dr \{[^}]*max-height: calc\(100vh - var\(--_bm-floor\) - var\(--_bm-spot\)\);/);
     expect(DESK).not.toMatch(/\.lk-dr \{[^}]*height: 100%/);
   });

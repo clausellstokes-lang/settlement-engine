@@ -77,6 +77,7 @@ function read() {
   return {
     y: Math.round(window.scrollY), room: document.documentElement.scrollHeight - window.innerHeight,
     top: a.top, bottom: a.bottom, ribbon: s.top, column: document.querySelector('.lk-sl-column').getBoundingClientRect().top,
+    foot: Math.max(...[...document.querySelectorAll('[data-dark-bar]')].map((b) => b.getBoundingClientRect().bottom)),
     ceiling, floor, buried,
     scrolls: scroller.scrollHeight > scroller.clientHeight + 1, hasList: !!list,
     actionsBottom: actions ? actions.getBoundingClientRect().bottom : null,
@@ -90,8 +91,9 @@ async function oneSpotFaults(page, label) {
   await scrollTo(page, 0);
   await settle(page);
   const rest = await page.evaluate(read);
-  // positive control: the spot is where the box opens today, level with the first line of the tab's content
-  if (Math.abs(rest.top - rest.column) > 1) faults.push(`${label}: at rest the box's top ${rest.top.toFixed(1)}, the tab's first line ${rest.column.toFixed(1)}`);
+  // the spot's top edge is the dark bar's foot as the bar stands at scroll 0 (the owner's words of 2026-12-15, X-2 point 3 (b); DRAFT
+  // ACTIONS 6, S2: replaced from the tab's first line); the offset below the foot is the part's one named value, 0 today
+  if (Math.abs(rest.top - rest.foot) > 1) faults.push(`${label}: at rest the box's top ${rest.top.toFixed(1)}, the bar's foot ${rest.foot.toFixed(1)}`);
   for (const y of DEPTHS) {
     await scrollTo(page, y);
     const m = await page.evaluate(read);
