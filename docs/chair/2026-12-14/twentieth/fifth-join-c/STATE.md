@@ -198,9 +198,15 @@ of T-51 took away (the ground's `e2e/dossier-bar-scrolls.spec.js` reads the bar 
    the ten files of "READ ON THE MERGED TREE" above, and THE SECURITY FOLDER WHOLE BY NAME AT ITS TIP. If
    `sessionNoticesReadThePage` reds again: the start file's (c), its file alone three times and the folder whole with one
    worker; green in both, push and name the case to the chair by its label; red in either, N-141 point 1 (b).
-4. NAMED TO THIS SEAT AND NOT MERGED: none beyond batch three's two shas. Each further push of the two lanes is named by
-   the chair as it lands (the bar's rework on the ground's lane; the box and the ribbon held at one spot on the draft
-   actions' lane): read both lanes by name and take the newer tips in ONE batch (point 5 (a)).
+4. NAMED TO THIS SEAT AND NOT MERGED (by the chair's messages, which reached this seat only after the stop; the newest
+   name of each lane replaces the older): `lane/dossier-ground-2026-12-14` at
+   `090b021862850c59b9ee9d8855972d647e4c8b9a` (DOSSIER GROUND 6's close: unit B at `f483f57e1833`, one sheet, one
+   outline, the bar the sheet's dark head, above unit A at `f1cbf44d8a93`; read and SIGNED by the chair) and
+   `lane/draft-actions-2026-12-15` at `3b22db599a8823e6e696dbc6b11f35102f6602bc` (DRAFT ACTIONS 5 unit 1: the box and its
+   ribbon keep one spot; it holds `a3673553d4cd`; read and SIGNED by the chair). BATCH THREE IS MADE AGAIN AT THESE TWO
+   SHAS in place of `f1cbf44d8a93` and `a3673553d4cd`: the same meeting in `WizardOutputToolbar.jsx` and the three tests,
+   settled as point 3 says (the chair's own scratch preview merged unit B and the one spot over that settling with no new
+   meeting; measure it, do not take it on trust). Then one security run at the batch's tip, push, say the tip.
 5. THE CHAIR'S WORDS THAT REACHED THIS SEAT BY MESSAGE ALONE (as far as the record through T-51 does not carry them):
    (a) 09:12 UTC: a batch may hold every merge a joiner has left (T-51 (b) carries it); push batch one the moment its run
    reads and say its tip (FIFTH JOIN 13 takes this branch at that tip); then wait for nothing: read both lanes by name,
@@ -212,7 +218,17 @@ of T-51 took away (the ground's `e2e/dossier-bar-scrolls.spec.js` reads the bar 
    `269aae9f2323` (the dark bars' first fade) named; its collision with the draft actions in two files under `src` and
    the chair's preview settling (T-51 (l) carries it), to be checked, not taken on trust. (d) About 11:34 UTC: THE LINE,
    STOP: a merge half made abandoned; a batch whose security run is not read not pushed; push what passed; STATE with its
-   RESUME PLAN; one line to the chair.
+   RESUME PLAN; one line to the chair. (e) 09:57 UTC: batch two named (`b1ac4bc75ecd`, read by the chair, PASS; the
+   ground at `955cb83e0642`), with the word that the owner replaced the bar's form and each newer push is named as it
+   lands. (f) 10:29 UTC: the draft actions at `cf871be6cb60` (unit 3 at `200f9116c74e` and docs) and the ground at
+   `f1cbf44d8a93` named; THE MOVE IN `tests/ui/dossierBarLive.test.jsx` (1) (the bar's prop list gains `narrated` and
+   `editedCount`) SIGNED BY THE CHAIR; THE BAR'S MEETING RULED: the draft actions' bar (no utilities, no menu) in unit A's
+   form (in flow, `position: 'relative', zIndex: 40`; no hidden state, no scroll listener, no focus capture), what loses
+   its last reader leaving with it (the hooks' import, `HEADER_H`, the seam's constant, `isMobile`); in the three tests
+   unit A's replaced cases stand, a menu case the draft actions removed stays removed, nothing else dropped; list in STATE
+   what was kept from each side. THIS SEAT'S SETTLEMENT IN BATCH THREE IS THAT FORM (point 3 and the settlements above).
+   (g) 11:08 UTC: the ground at `f483f57e1833` (unit B) and the draft actions at `a3673553d4cd` named. (h) 11:14 UTC:
+   the ground at `090b02186285`. (i) 11:22 UTC: the draft actions at `3b22db599a88` (point 4).
 6. FOR A BUILDER, NOT CURED HERE: `tests/ui/frameFloatingPanel.test.jsx` 3 cases (a meeting's red of form brought by
    merge 1, on the remote since batch one); `e2e/draft-bar-pin.spec.js` (the bar's pin the owner's word took away); the
    lanes' own moved figures in the signing list above.
