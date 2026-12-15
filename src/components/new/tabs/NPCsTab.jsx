@@ -53,7 +53,7 @@ export function NPCsTab({
   if (!npcs?.length) {
     return (
       <div>
-        <Empty message="No key figures are recorded for this settlement."/>
+        <Empty message="No key NPCs are recorded for this settlement."/>
         {unaffiliates}
       </div>
     );
@@ -74,7 +74,7 @@ export function NPCsTab({
       {/* ── HEADER ──────────────────────────────────────────────────────── */}
       <div style={{display:'flex',alignItems:'center',gap:10,flexWrap:'wrap',...FLUSH_RULED}}>
         <div style={{flex:1}}>
-          <span style={{...serif,fontSize:FS.xl,fontWeight:600,color:swatch.inkMag}}>{npcs.length} Key Figures</span><InfoPill text={SECTION_HELP.npcs} />
+          <span style={{...serif,fontSize:FS.xl,fontWeight:600,color:swatch.inkMag}}>{npcs.length} Key NPCs</span><InfoPill text={SECTION_HELP.npcs} />
           {/* ⛔ NO INFLUENCE TALLY (PAGE-1 CARD, F4, 2026-11-20): "N high influence · M moderate" counted the stored
               `influence` band, a keyword misread at birth; the card's Standing row says each person's fact. */}
         </div>
@@ -92,7 +92,7 @@ export function NPCsTab({
             itself stays, offered only to a viewer who may roll the roster. */}
         {onRerollNPCs && (
           <Button variant="gold" size="sm" onClick={onRerollNPCs} style={{flexShrink:0}}>
-            ↺ Reroll
+            ↺ Regenerate
           </Button>
         )}
       </div>

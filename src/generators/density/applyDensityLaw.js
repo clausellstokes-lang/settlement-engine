@@ -66,6 +66,8 @@ import { rollDensityPlan } from './densityRoll.js';
 import { clamp01 } from '../../kernel/math.js';
 import { prosperityRank01 } from '../../domain/prosperityRank.js';
 import { renormalizeFactionPower } from '../power/rulingStructure.js';
+import { keepOneDominant, powerLabelOf } from '../../domain/factions/powerBands.js'; // ENGINE-CURE 18: the one band table
+import { settleClaimsToFinalLabel } from '../power/claimStanding.js'; import { isMaterializedCustomContent, nativeSemanticNames } from '../../domain/content/customContentSemanticAuthority.js'; // ENGINE-CURE 19: the claims read again
 import { settleHouselessPowers } from '../power/rulerKin.js';
 import { stressPowerRowOf } from '../../domain/people/stressPowerFaces.js';
 
@@ -390,15 +392,41 @@ export function pruneToRoster(powerStructure, removed) {
  * that tail took. Returns the input BY REFERENCE for a v1 world and for a roster already at
  * 100; otherwise a new powerStructure whose seats are copies, renormalised. No draw.
  *
+ * ENGINE-CURE 19 (the nineteenth chair's N-58 point 1): where a seat's word moves, its claim is read again
+ * (`claimsReadOnMovedWords`, below), so every stored sentence settled to a power's word is settled to the word stored.
+ *
  * @param {{config?: Record<string, unknown>,
- *          powerStructure?: {factions?: Array<Record<string, unknown>>}|null}} input
+ *          powerStructure?: {factions?: Array<Record<string, unknown>>}|null,
+ *          tier?: string, institutions?: unknown}} input
  */
 export function conserveSeatPower(input) {
   const powerStructure = input.powerStructure;
   if (!rollsRegisterVii(input.config || {}) || !powerStructure) return powerStructure;
   const copy = { ...powerStructure };
   conservePower(copy);
-  return copy.factions === powerStructure.factions ? powerStructure : copy;
+  if (copy.factions === powerStructure.factions) return powerStructure;
+  claimsReadOnMovedWords(powerStructure.factions || [], copy.factions || [], input);
+  return copy;
+}
+
+/**
+ * THE CLAIMS READ AGAIN WHERE THE CONSERVATION MOVED A WORD (ENGINE-CURE 19; N-58 point 1: every stored sentence settled to
+ * a power's word is settled to the word the town stores). The power step settled each power's claim to its word
+ * (`power/claimStanding.js :: settleClaimsToLabel`); the conservation then moves shares and sets each moved share's word
+ * again (`conservePower`), and a word it LOWERS leaves a claim the new word denies. Each seat whose word moved (the
+ * renormalised roster keeps the roster's order, so a seat is read against its own row) has its claim read again by the
+ * power step's own label rules, from the word as stored, on the roster's native house names as the power step reads them
+ * (`settleClaimsToFinalLabel`). A seat whose word did not move is not read; no draw; the seats written are the copies
+ * `conservePower` made.
+ * @param {Array<Record<string, unknown>>} was the roster before the conservation
+ * @param {Array<Record<string, unknown>>} factions the conserved roster's seats, in the same order
+ * @param {{tier?: string, institutions?: unknown}} input
+ */
+function claimsReadOnMovedWords(was, factions, input) {
+  const moved = new Set(factions.filter((seat, i) => seat.powerLabel !== was[i]?.powerLabel));
+  if (!moved.size) return;
+  const houses = (Array.isArray(input.institutions) ? input.institutions : []).filter((i) => !isMaterializedCustomContent(i));
+  settleClaimsToFinalLabel(factions, moved, String(input.tier || ''), nativeSemanticNames(houses).map((n) => n.toLowerCase()));
 }
 
 function conservePower(powerStructure) {
@@ -407,6 +435,12 @@ function conservePower(powerStructure) {
   const sum = factions.reduce((acc, seat) => acc + num(seat.power, 0), 0);
   if (sum === 100 && factions.every(seat => Number.isInteger(seat.power))) return;
   powerStructure.factions = renormalizeFactionPower(factions.map(seat => ({ ...seat })));
+  // ENGINE-CURE 18 (N-53 point 3; the class, E-106 point 5): THE WORD IS THE BAND OF THE SHARE AS STORED. The power step
+  // labelled each seat from its share of that time; the renormalisation above moves the share, so each seat's word is set
+  // again from the share as stored, by the engine's one band table, the one-Dominant rule after (as
+  // `economyReconciliation` and `neighbourFactions` do after their own). No share moves; a seat with no word gets none.
+  for (const seat of powerStructure.factions) if ('powerLabel' in seat) seat.powerLabel = powerLabelOf(seat.power);
+  keepOneDominant(powerStructure.factions);
 }
 
 /**

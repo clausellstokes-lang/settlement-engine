@@ -1,0 +1,231 @@
+diff --git a/src/generators/cascadeGenerator.js b/src/generators/cascadeGenerator.js
+index ebba8d1a5..751b61379 100644
+--- a/src/generators/cascadeGenerator.js
++++ b/src/generators/cascadeGenerator.js
+@@ -3,7 +3,7 @@
+ // Shared cascade helpers for the settlement generation pipeline.
+ 
+ import { random as _rng } from '../kernel/rngContext.js';
+-import { institutionalCatalog, institutionRowGuardsPass } from '../data/institutionalCatalog.js';
++import { institutionalCatalog, institutionRowGuardsPass, worksStapleOf } from '../data/institutionalCatalog.js'; import { chanceByBreadShare } from './stapleOf.js'; // STAPLE BUILD 5, U5's third cut, on the same line
+ import { densityFactor, isDensityExempt, scaleChance } from '../data/institutionBudget.js';
+ import { institutionToggleFor } from './institutionToggleReader.js';
+ import { SUPPLY_CHAIN_NEEDS } from '../data/goods/chains.js';
+@@ -79,7 +79,7 @@ function applyCascadeInstitutions(institutions, tier, opts = {}) {
+     worldLaw = null,
+     population = null,
+     density: settlementFactor = null,
+-    nearbyResources = null,
++    nearbyResources = null, breadShare = 1, // STAPLE BUILD 5, U5's third cut: the staple's bread share (1 where the caller hands none)
+   } = opts;
+   const TIER_ORD  = ['thorp','hamlet','village','town','city','metropolis'];
+   const tierIdx   = TIER_ORD.indexOf(tier);
+@@ -208,9 +208,9 @@ function applyCascadeInstitutions(institutions, tier, opts = {}) {
+         // Lower cap means cascades supplement rather than dominate generation
+         const cascadeChance = Math.min(baseChance * boost, 0.45);
+         if (taken >= cascadeCap) return; // cap reached
+-        if (_rng() < cascadeChance) {
++        if (_rng() < chanceByBreadShare(name, cascadeChance, breadShare)) { // STAPLE BUILD 5, U5's third cut: the Bakers' second chance scales with the bread share; the draw is taken as before
+           taken++;
+-          if (landWithholdsHouse({ terrainType, tradeRoute, nearbyResources }, name) || depositWithholdsHouse({ nearbyResources }, name)) { // ENGINE STEP 1 unit 2: a deposit house with no ground of its own named is withheld after its draw, its place under the cap taken
++          if (landWithholdsHouse({ terrainType, tradeRoute, nearbyResources }, name) || depositWithholdsHouse({ nearbyResources }, name) || (breadShare === 0 && worksStapleOf(name) === 'bread_grain')) { // STAPLE BUILD 5, U5's third cut: and a mill row where the staple holds no bread grain, withheld the same way // ENGINE STEP 1 unit 2: a deposit house with no ground of its own named is withheld after its draw, its place under the cap taken
+             existingMKs.add(nameMK);
+             existingNames.add(name);
+             if (data.exclusiveGroup) takenGroups.add(data.exclusiveGroup);
+diff --git a/src/generators/stapleOf.js b/src/generators/stapleOf.js
+index 00b505088..88cd2de07 100644
+--- a/src/generators/stapleOf.js
++++ b/src/generators/stapleOf.js
+@@ -252,6 +252,33 @@ export function stapleOf(input) {
+   };
+ }
+ 
++/**
++ * THE ROWS WHOSE CHANCE SCALES WITH THE BREAD SHARE (STAPLE BUILD 5, U5's third cut; STAPLE BUILD 1's start file, U5: "the
++ * mill row and the Bakers' chance scale with the bread-grain share"). The mill rows are required and are withdrawn where
++ * the share is nothing (steps/assembleInstitutions.js); the Bakers are drawn, at their authored chance times the share.
++ */
++export const BREAD_SHARE_ROWS = Object.freeze(['Bakers (5-15)']);
++
++/**
++ * A drawn row's chance, by the bread share: a row of `BREAD_SHARE_ROWS` takes the chance times the share; every other row
++ * keeps its chance. The caller takes its draw as before, so no other draw moves.
++ * @param {string} name @param {number} chance @param {number} breadShare @returns {number}
++ */
++export function chanceByBreadShare(name, chance, breadShare) {
++  return BREAD_SHARE_ROWS.includes(name) ? chance * breadShare : chance;
++}
++
++/**
++ * WHAT A PLACE THAT IS WITHHELD A MILL LIVES ON, in the roster step's line (N-10 point 7 (a): the line says what the place
++ * lives on, and never that it is fed this year): a substitute source, or maize, which it grinds at home.
++ */
++export const LIVES_ON_WORDS = Object.freeze({
++  fish: 'the fish of its own waters',
++  livestock: 'its own herds',
++  game: 'the game of its own land',
++  maize: 'maize, which it grinds at home',
++});
++
+ /**
+  * THE STORED STAPLE, READ (unit U2): the staple the food writer stored at `foodRecord.staple`, or, for an old town with
+  * none stored, `STAPLE_OF_AN_OLD_TOWN`: bread grain, farmed, exactly as today. Nothing stored is moved to read it.
+diff --git a/src/generators/steps/assembleInstitutions.js b/src/generators/steps/assembleInstitutions.js
+index f91ec9b9f..9ba6b9662 100644
+--- a/src/generators/steps/assembleInstitutions.js
++++ b/src/generators/steps/assembleInstitutions.js
+@@ -372,7 +372,7 @@ export function settlementDensity(ctx) {
+ 
+ registerStep('assembleInstitutions', {
+   deps: ['buildGenerationContext', 'resolveResources', 'resolveStress', 'resolveNeighbour'],
+-  reads: ['categoryToggles', 'effectiveConfig', 'generationContext', 'goodsToggles', 'institutionToggles', 'nearbyResources', 'neighbourProfile', 'population', 'threat', 'tier', 'tradeRoute'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
++  reads: ['categoryToggles', 'culturalIdentity', 'effectiveConfig', 'generationContext', 'goodsToggles', 'institutionToggles', 'nearbyResources', 'neighbourProfile', 'population', 'threat', 'tier', 'tradeRoute'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
+   provides: ['institutions', 'catalogForTier', 'generationRepairs'],
+   phase: 'institutions',
+ }, (ctx, rng) => {
+@@ -443,7 +443,7 @@ registerStep('assembleInstitutions', {
+   const density = settlementDensity(ctx);
+   const densityFor = (name) => (isDensityExempt(tier, name) ? 1 : density);
+ 
+-  const rowEnv = rowEnvironment(ctx);
++  const rowEnv = rowEnvironment(ctx); const breadShare = stapleOfLand(tier, institutions, effectiveConfig, tradeRoute, 0, undefined, ctx.culturalIdentity?.sourceKeys).mix.bread_grain; // STAPLE BUILD 5, U5's third cut: the staple's bread share (culture and ground alone; pure, no draw), read by the Bakers' chance below
+   /**
+    * Can this non-required catalog row roll here, and at what chance? (`rowRoll`, at this row's density.)
+    * @returns {{ baseChance: number, resourceMult: number, p: number, drawn: boolean } | null}
+@@ -628,7 +628,7 @@ registerStep('assembleInstitutions', {
+         if (!roll) return;
+         const { baseChance, resourceMult } = roll;
+ 
+-        if (drawRng.chance(baseChance * resourceMult) && !withheld(name)) {
++        if (drawRng.chance(chanceByBreadShare(name, baseChance * resourceMult, breadShare)) && !withheld(name)) { // STAPLE BUILD 5, U5's third cut: the Bakers' chance scales with the bread share; the draw is taken as before
+           // A coexisting row does NOT take the group over: the holder stays whoever won
+           // it first, so a third member of the same group is blocked exactly as it was
+           // before this affordance existed.
+@@ -1011,8 +1011,8 @@ registerStep('assembleInstitutions', {
+   // within that source's ceiling, needs no mill (foodLand.js :: stapleOfLand, the food writer's own question). The row
+   // was placed in catalogue order as every required row is and is withdrawn here, after every draw of this step, so
+   // no draw moves; a required row draws nothing.
+-  const staple = stapleOfLand(tier, institutions, effectiveConfig, tradeRoute);
+-  if (staple.need === 'substitute') {
++  const staple = stapleOfLand(tier, institutions, effectiveConfig, tradeRoute, 0, undefined, ctx.culturalIdentity?.sourceKeys); // STAPLE BUILD 5, U5's third cut: and a place whose staple holds no bread grain (maize whole, ground at home) keeps no mill row
++  if (staple.need === 'substitute' || staple.mix.bread_grain === 0) {
+     for (let i = institutions.length - 1; i >= 0; i -= 1) {
+       const inst = institutions[i];
+       if (inst.source !== 'required' || worksStapleOf(inst.name) !== 'bread_grain') continue;
+@@ -1022,7 +1022,7 @@ registerStep('assembleInstitutions', {
+         targetId:   instId(inst.name),
+         step:       'assembleInstitutions',
+         result:     'withheld',
+-        causes: [{ source: 'staple.substitute', effect: 'withheld', reason: `This ${tier} feeds itself from what its own land gives.` }],
++        causes: [staple.need === 'substitute' ? { source: 'staple.substitute', effect: 'withheld', reason: `This ${tier} lives on ${LIVES_ON_WORDS[staple.substitute || 'game']}.` } : { source: 'staple.bread_share', effect: 'withheld', reason: `This ${tier} lives on ${LIVES_ON_WORDS.maize}.` }], // N-10 point 7 (a): what the place lives on
+       });
+     }
+   }
+@@ -1046,7 +1046,7 @@ registerStep('assembleInstitutions', {
+ import { speakTierNoun } from '../../domain/display/stateProse/stateProseKernel.js';
+ import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
+ import { stapleOfLand } from '../foodLand.js'; // STAPLE BUILD 1 U3: at the end of the file with the others (imports hoist), so no cited line moves
+-import { worksStapleOf } from '../../data/institutionalCatalog.js';
++import { worksStapleOf } from '../../data/institutionalCatalog.js'; import { LIVES_ON_WORDS, chanceByBreadShare } from '../stapleOf.js'; // STAPLE BUILD 5, U5's third cut: on the last line, so no cited line moves
+ 
+ /**
+  * THE CRISES A DESCRIPTION DRAWN HERE MAY READ (W2-FIX-DATA-3, REVIEW-W2-FIX-DATA F1). The draw above
+diff --git a/src/generators/steps/cascadePass.js b/src/generators/steps/cascadePass.js
+index 324354e0a..d8fb9f10f 100644
+--- a/src/generators/steps/cascadePass.js
++++ b/src/generators/steps/cascadePass.js
+@@ -8,7 +8,7 @@
+  */
+ 
+ import { registerStep } from '../pipeline.js';
+-import { applyCascadeInstitutions } from '../cascadeGenerator.js';
++import { applyCascadeInstitutions } from '../cascadeGenerator.js'; import { stapleOfLand } from '../foodLand.js'; // STAPLE BUILD 5, U5's third cut, on the same line
+ import { applySubsumption } from './subsumptionPass.js';
+ import { collapseUpgradeChains, settlementDensity, settledStressTypes, shipFreeDesc } from './assembleInstitutions.js';
+ import { drawInstitutionDesc } from './institutionDescDraw.js';
+@@ -25,7 +25,7 @@ function instId(name) {
+ 
+ registerStep('cascadePass', {
+   deps: ['subsumptionPass', 'buildGenerationContext'],
+-  reads: ['categoryToggles', 'effectiveConfig', 'generationContext', 'goodsToggles', 'institutionToggles', 'institutions', 'nearbyResources', 'neighbourProfile', 'population', 'terrainType', 'tier', 'tradeRoute'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
++  reads: ['categoryToggles', 'culturalIdentity', 'effectiveConfig', 'generationContext', 'goodsToggles', 'institutionToggles', 'institutions', 'nearbyResources', 'neighbourProfile', 'population', 'terrainType', 'tier', 'tradeRoute'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
+   provides: [],
+   mutates: ['institutions'], // re-rolls/adds catalog entries on the roster in place (A+ P1.7)
+   phase: 'institutions',
+@@ -52,7 +52,7 @@ registerStep('cascadePass', {
+     // THE ONE DENSITY FACTOR (RUNG1B-F6): the settlement's own, read as assembleInstitutions reads it.
+     density: settlementDensity(ctx),
+     // B1(i) (RULING-R24, R24b): the native nearby resources the draw reads, so the cascade asks the land as the draw does.
+-    nearbyResources: nativeSemanticResourceKeys(ctx.effectiveConfig || {}, ctx.nearbyResources),
++    nearbyResources: nativeSemanticResourceKeys(ctx.effectiveConfig || {}, ctx.nearbyResources), breadShare: stapleOfLand(tier, institutions, ctx.effectiveConfig || {}, tradeRoute, 0, undefined, ctx.culturalIdentity?.sourceKeys).mix.bread_grain, // STAPLE BUILD 5, U5's third cut: the staple's bread share, as the roster step reads it
+   });
+   if (cascadeAdditions.length > 0) {
+     // A-11 (chair ruling, round 3, 3b): an added row takes its ship-free text inland.
+diff --git a/tests/generators/stapleMillBakersByBread.test.js b/tests/generators/stapleMillBakersByBread.test.js
+new file mode 100644
+index 000000000..a6320d312
+--- /dev/null
++++ b/tests/generators/stapleMillBakersByBread.test.js
+@@ -0,0 +1,62 @@
++/**
++ * U5'S THIRD CUT (STAPLE BUILD 5): THE MILL ROW AND THE BAKERS' CHANCE BY THE BREAD SHARE (the eighteenth chair's start file
++ * of STAPLE BUILD 1, U5: "the mill row and the Bakers' chance scale with the bread-grain share"; N-12 point 5 (c): "a
++ * huller and a bread share in such a town are another world's"; maize "is ground at home. It asks no mill, no bakery").
++ * - A place whose stored staple holds no bread grain keeps no required row that works bread grain (the mill rows, the
++ *   stand-in among them), withdrawn after every draw as U3 withdraws it for a substitute place.
++ * - The Bakers' chance is the authored chance times the bread share; the draw is taken as before, so no other draw moves.
++ * - N-10 point 7 (a): the line the roster step prints for a place it withholds a mill from says what the place lives on,
++ *   and never that it is fed this year.
++ * Red on `1758198fd`.
++ */
++import { beforeAll, describe, expect, it } from 'vitest';
++import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
++import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
++import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
++import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
++import { worksStapleOf } from '../../src/data/institutionalCatalog.js';
++import { chanceByBreadShare } from '../../src/generators/stapleOf.js';
++
++const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
++const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
++const millRows = (s) => s.institutions.filter((i) => worksStapleOf(i.name) === 'bread_grain').map((i) => i.name);
++const bakers = (s) => s.institutions.filter((i) => i.name === 'Bakers (5-15)').map((i) => i.name);
++const withheldLines = (s) => (JSON.stringify(s.simulationTrace || {}).match(/"source":"staple\.[a-z_]+","effect":"withheld","reason":"[^"]*"/g) || []);
++
++beforeAll(async () => { await loadGenerationLawPayloads(); });
++
++describe('the Bakers\' chance scales with the bread share', () => {
++  it('multiplies the Bakers\' chance by the bread share and leaves every other row\'s chance as it is', () => {
++    expect(chanceByBreadShare('Bakers (5-15)', 0.9, 1)).toBe(0.9);
++    expect(chanceByBreadShare('Bakers (5-15)', 0.9, 0.2)).toBeCloseTo(0.18, 10);
++    expect(chanceByBreadShare('Bakers (5-15)', 0.9, 0)).toBe(0);
++    expect(chanceByBreadShare('Butchers (3-8)', 0.85, 0)).toBe(0.85);
++  });
++});
++
++describe('a place that eats maize whole keeps no mill row and no Bakers', () => {
++  it.each(['r2r-town-36', 'r2r-city-16', 'r2r-village-7', 'r2r-thorp-11'])('%s', (seed) => {
++    const s = birth(seed);
++    expect(s.economicState.foodSecurity.foodRecord.staple.mix).toEqual({ bread_grain: 0, rice: 0, maize: 1 });
++    expect(millRows(s)).toEqual([]);
++    expect(bakers(s)).toEqual([]);
++    expect(withheldLines(s).join('\n')).toContain(`"source":"staple.bread_share","effect":"withheld","reason":"This ${s.tier} lives on maize, which it grinds at home."`);
++  }, 60_000);
++  it('a place that eats bread grain keeps its mill', () => {
++    const s = birth('r2r-village-1');
++    expect(s.economicState.foodSecurity.foodRecord.staple.mix.bread_grain).toBeGreaterThan(0);
++    expect(millRows(s)).toEqual(['Mill']);
++  }, 60_000);
++});
++
++describe('N-10 point 7 (a): the line printed for a substitute place says what it lives on', () => {
++  it.each([
++    ['r2r-thorp-8', 'This thorp lives on the game of its own land.'],
++    ['r2r-thorp-14', 'This thorp lives on its own herds.'],
++    ['r2r-village-2', 'This village lives on the fish of its own waters.'],
++  ])('%s', (seed, line) => {
++    const lines = withheldLines(birth(seed));
++    expect(lines.length).toBeGreaterThan(0);
++    for (const l of lines) expect(l).toBe(`"source":"staple.substitute","effect":"withheld","reason":"${line}"`);
++  }, 60_000);
++});

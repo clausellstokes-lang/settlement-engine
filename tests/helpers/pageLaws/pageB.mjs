@@ -75,7 +75,7 @@ export function readServiceEntries(lines = [], houseNames) {
 export function readChains(lines = []) {
   const out = [];
   let ch = null;
-  const HEAD = /^(.+?) · (.+?)(✓ Running|○ Operational| · Impaired| · Vulnerable| · Stopped| · Failed|✗ [A-Za-z]+)\s*$/;
+  const HEAD = /^(.+?) · (.+?)(✓ Running|○ Operational| · Impaired| · Feeder impaired| · Feeder missing| · On a substitute| · Strained| · Trade dependent| · Stopped| · Failed|✗ [A-Za-z]+)\s*$/;
   // BAR5-CHAINS (2026-11-16): a card that prints NO state (`chainStateShown.js :: NO_STATE_SHOWN`: a chain run only through
   // an "Access to …" row) is a card too: its head is "<name> · <Category>" straight before its From or Via. Read as no head,
   // its Via was read as the card above's (3 of the 13 L3.chainOverStopped of the 720 and the 300: "Black market … Operational

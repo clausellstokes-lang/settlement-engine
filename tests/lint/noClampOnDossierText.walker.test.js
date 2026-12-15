@@ -136,33 +136,10 @@ const NOWRAP_REGISTRY = Object.freeze([
       + ' rather than by the width of the card.',
   },
   {
-    path: 'src/components/new/tabs/HistoryTab.jsx', nowrap: 1,
-    holds: 'the timeline year label',
-    proof: 'An integer and one letter ("142y"). The label is absolutely positioned OUTSIDE any'
-      + ' clipping box, so nowrap keeps the number on one line and clips nothing.',
-  },
-  {
     path: 'src/components/new/tabs/TraditionsTab.jsx', nowrap: 1,
     holds: 'a tradition chip',
     proof: 'A chip from the tradition vocabulary in a wrapping flex row: the ROW wraps, so a'
       + ' chip that will not fit moves to the next line rather than being cut.',
-  },
-  {
-    path: 'src/components/new/tabs/OverviewTab.jsx', nowrap: 3,
-    holds: 'the three identity facts beside the name (head count, trade access, age)',
-    proof: 'THE PHONE FIX (the owner, 2026-11-01, ODQ §934.103). Each fact is a bounded string:'
-      + ' a grouped integer from formatCount plus "pop.", one of the FIVE tradeRouteAccess'
-      + ' config values (humanizeEngineTokens.js names them) with its underscore spaced, and an'
-      + ' integer age plus "years old". Each sits with its own separator dot in a WRAPPING flex'
-      + ' row (`flexWrap: \'wrap\'`), so a fact that will not fit moves WHOLE to the next line,'
-      + ' dot and all, instead of the row breaking after the dot or inside the fact; nothing'
-      + ' clips because the row has no fixed width and no overflow box.',
-  },
-  {
-    path: 'src/components/dossier/DossierTabStrip.jsx', nowrap: 1,
-    holds: 'a tab label',
-    proof: 'The tab vocabulary is a fixed, authored list and the strip SCROLLS horizontally'
-      + ' (`flexShrink: 0` on each tab), so a long label widens the strip instead of losing letters.',
   },
   {
     path: 'src/components/dossier/DossierNarrativeButtons.jsx', nowrap: 1,

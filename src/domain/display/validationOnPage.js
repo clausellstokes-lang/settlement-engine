@@ -32,7 +32,7 @@ import { RESOURCE_CHAINS } from '../../data/goods/chains.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { availableNativeResourceKeys, resourceShortageImport } from '../resourceSemantics.js';
 import { isTradeRouteDisconnected } from '../tradeRouteSemantics.js';
-import { institutionDisplayName } from './institutionDisplayName.js';
+import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 4, unit 2)
 import { resourceDisplayName } from './resourceDisplayName.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { exportsAsPrinted, houseMakesGoodNamed, tradeMarkOf } from './tradeListDisplay.js';
@@ -111,10 +111,10 @@ function inputAnswered(s, chainKey, inst) {
   return houseInputAtHand(/** @type {Parameters<typeof houseInputAtHand>[0]} */ (s), chainKey, /** @type {Parameters<typeof houseInputAtHand>[2]} */ (inst), /** @type {Readonly<Record<string, Parameters<typeof houseInputAtHand>[3]>>} */ (RESOURCE_CHAINS)[chainKey]) !== 'missing';
 }
 
-/** @param {{ name?: unknown } | null | undefined} inst @returns {string} the house as the sentence names it ("the potter"; "the sawmill" of a commercial one) */
-function houseWords(inst) {
+/** @param {{ name?: unknown } | null | undefined} inst @param {unknown} record the record the page is handed (the door) @returns {string} the house as the sentence names it ("the potter"; "the sawmill" of a commercial one) */
+function houseWords(inst, record) {
   // the house's prose name, its rung struck ("Sawmill (commercial)" is the sawmill: BAR4-RECORD R2), as proseHouseName reads it
-  const name = str(institutionDisplayName(inst) || inst?.name).replace(/^access to (?:an? )?/i, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  const name = str(institutionDisplayNameShownIn(inst, /** @type {Parameters<typeof institutionDisplayNameShownIn>[1]} */ (record)) || inst?.name).replace(/^access to (?:an? )?/i, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
   return `the ${name.charAt(0).toLowerCase()}${name.slice(1)}`;
 }
 
@@ -145,9 +145,9 @@ function sourceGround(s, inst) {
 
 /**
  * BIRTH-3 (BR8 (2)): the failed venture's one line, as its stored row carries it (the record's own words), or as the leaf
- * words it. @param {import('../facts/supplyStory.js').Venture} v @param {{ name?: unknown }} inst @returns {string | null}
+ * words it. @param {import('../facts/supplyStory.js').Venture} v @param {{ name?: unknown }} inst @param {unknown} record @returns {string | null}
  */
-const ventureLine = (v, inst) => v.line || ventureLineText(v, houseWords(inst));
+const ventureLine = (v, inst, record) => v.line || ventureLineText(v, houseWords(inst, record));
 
 /** The chain key of a stored row's raw good. @type {ReadonlyMap<string, string>} */
 const KEY_OF_RAW = new Map(Object.entries(CHAIN_RAW_INPUT).map(([key, raw]) => [raw, key]));
@@ -427,14 +427,14 @@ function fullRowAsHeld(s, card) {
     const good = exported.find((x) => norm(x).includes(norm(product)));
     const house = good && houses.find((inst) => houseMakesGoodNamed(good, str(inst?.name), /** @type {Parameters<typeof houseMakesGoodNamed>[2]} */ (s)));
     // the export as the page names it, in running prose: its bracketed note struck, a common noun ("Beer (barrel)" -> "beer")
-    if (good && house) return { ...card, processingInstitutions: [proseHouseName(house)], finalProducts: [good.replace(/\s*\([^)]*\)/g, '').trim().toLowerCase()] };
+    if (good && house) return { ...card, processingInstitutions: [proseHouseName(house, s)], finalProducts: [good.replace(/\s*\([^)]*\)/g, '').trim().toLowerCase()] };
   }
   return null;
 }
 
-/** A house as running prose names it: its display label, any bracketed count or note struck ("Bakers (5-15)" -> "Bakers"). @param {{ name?: unknown } | null | undefined} inst */
-function proseHouseName(inst) {
-  return str(institutionDisplayName(inst) || inst?.name).replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+/** A house as running prose names it: its display label, any bracketed count or note struck ("Bakers (5-15)" -> "Bakers"). @param {{ name?: unknown } | null | undefined} inst @param {unknown} record (the door) */
+function proseHouseName(inst, record) {
+  return str(institutionDisplayNameShownIn(inst, /** @type {Parameters<typeof institutionDisplayNameShownIn>[1]} */ (record)) || inst?.name).replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -497,7 +497,7 @@ export function resourceGapLines(s) {
     const named = arr(g.missing).map(str).filter((n) => n && !houseOfKindHere(s, n));
     const finisherStands = named.some((n) => tradeFinisherHere(s, n));
     const missing = finisherStands ? [] : named
-      .map((n) => str(institutionDisplayName(n) || n)).filter(Boolean).map((n) => n.charAt(0).toLowerCase() + n.slice(1));
+      .map((n) => str(institutionDisplayNameShownIn(n, /** @type {Parameters<typeof institutionDisplayNameShownIn>[1]} */ (s)) || n)).filter(Boolean).map((n) => n.charAt(0).toLowerCase() + n.slice(1));
     // WORKED HERE is the chain model's (facts/chainWorking.js :: chainWorksResource, record 303): "No one here works"
     // prints only where the leaf says no; a half-way grade, which says the work is done in part, never where the model
     // holds a chain on the resource and none of its chains works it (where it holds none, the model is silent).
@@ -533,11 +533,11 @@ export function resourceGapLines(s) {
     const id = str((typeof inst?.catalogId === 'string' && inst.catalogId) || catalogIdForName(str(inst?.name)) || '');
     const ground = sourceGround(s, inst);
     if (ground) {
-      lines.push({ chain: null, impact: `${capFirst(houseWords(inst))} is worked out: its own ground is depleted (${ground}).`, severity });
+      lines.push({ chain: null, impact: `${capFirst(houseWords(inst, s))} is worked out: its own ground is depleted (${ground}).`, severity });
       for (const k of arr(SOURCE_GROUNDS[id])) { if (GROUND_YIELD[k]) nouns.add(GROUND_YIELD[k]); const own = rowGoodOf(id, k); if (own) nouns.add(own); }
     }
     if (venture && venture.name === name) {
-      const why = ventureLine(venture, inst);
+      const why = ventureLine(venture, inst, s);
       if (why) {
         lines.push({ chain: null, impact: why, severity });
         if (FAMILY_NOUN[venture.family]) nouns.add(FAMILY_NOUN[venture.family]);
@@ -566,7 +566,7 @@ export function resourceGapLines(s) {
       if (!goods.length) continue;
       const told = storyLines(inst, name, str(g.severity) || 'high');
       const left = goods.filter((x) => !told.nouns.has(x.noun));
-      if (left.length) push({ chain: null, impact: `No ${orList(left.map((x) => x.noun))} ${left.length === 1 && left[0].plural ? 'reach' : 'reaches'} ${houseWords(inst)}.`, severity: str(g.severity) || 'high' });
+      if (left.length) push({ chain: null, impact: `No ${orList(left.map((x) => x.noun))} ${left.length === 1 && left[0].plural ? 'reach' : 'reaches'} ${houseWords(inst, s)}.`, severity: str(g.severity) || 'high' });
       told.lines.forEach(push);
       continue;
     }
@@ -586,14 +586,14 @@ export function resourceGapLines(s) {
     // material no story line tells keeps the general line; a row with no story line keeps it whole.
     const told = storyLines(inst, name, str(g.severity) || 'high');
     const left = nouns.filter((n) => !told.nouns.has(n));
-    if (left.length) push({ chain: null, impact: `No ${orList(left)} ${plural && left.length === nouns.length ? 'reach' : 'reaches'} ${houseWords(inst)}.`, severity: str(g.severity) || 'high' });
+    if (left.length) push({ chain: null, impact: `No ${orList(left)} ${plural && left.length === nouns.length ? 'reach' : 'reaches'} ${houseWords(inst, s)}.`, severity: str(g.severity) || 'high' });
     told.lines.forEach(push);
   }
   // BIRTH-2 (BR6, the owner's fifth story): the failed venture's ONE line, after its gap line, or alone where no chain asks its
   // house of an input (a mine, a peat cutter)
   if (venture && !flagged.has(venture.name)) {
     const inst = institutions.find((i) => i?.name === venture.name) || { name: venture.name };
-    const why = ventureLine(venture, inst);
+    const why = ventureLine(venture, inst, s);
     if (why) push({ chain: null, impact: why, severity: 'high' });
   }
   return out;

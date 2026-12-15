@@ -10,6 +10,8 @@
 import { useMemo } from 'react';
 import { GOLD_TXT, MUTED as MUT, SECOND as SEC, BORDER as BOR, serif_, sans, FS } from '../theme.js';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
 import { sectionSlugForTab } from '../../lib/compendiumSections.js';
@@ -17,6 +19,7 @@ import { compareCodepoint } from '../../domain/deterministicSort.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
+import { operationShown, shownOperations } from '../../lib/underDevelopmentOperations.js';
 
 // Real, crawlable URL for a hub/entry — the A–Z is an HTML sitemap, so its links
 // are true hrefs (SEO + open-in-new-tab); onClick does the smooth in-page nav.
@@ -32,7 +35,7 @@ const BOX_COUNTS = {
   tiers:        CD.tiers.length,
   power:        CD.archetypes.count,
   institutions: CD.institutions.distinctNames,
-  operations:   CD.operations.count,
+  operations:   shownOperations(CD.operations.entries).length, // a shut door's operations are not counted (N-122 point 5 (b))
   living:       CD.systems.length,
   calamity:     CD.calamity.flavors.length,
   neighbour:    CD.relationships.count,
@@ -54,7 +57,9 @@ const TILE_H = 320;
  * stylesheet's media rules). Each tile is a LINK to its section page inside a nav landmark.
  * My Custom Content keeps the launch skin's mark (`data-skin="launch"`) and the existing "Available
  * at launch" pill while purchases are closed (lib/launchGate.js); its name stands on the paper in
- * ink like every tile's.
+ * ink like every tile's. While its door is shut (lib/underDevelopment.js) it wears the door's own
+ * two words instead, whatever the launch's gate says: ONE DOOR, ONE MARK (the chair's N-136 point 2 (c);
+ * tests/components/oneDoorOneMark.test.jsx), set on the paper under its name.
  *
  * @param {{ sections: ReadonlyArray<{ slug: string, tab: string, kicker?: string, label: string }>,
  *   customCount?: number, onOpen: (slug: string) => void, launchLocked?: boolean }} props
@@ -79,7 +84,8 @@ export function CompendiumHubGrid({ sections, customCount = 0, onOpen, launchLoc
             {g.items.map(({ slug: s, tab, label }) => {
               const isCustom = tab === 'custom';
               const count = isCustom ? (customCount > 0 ? customCount : undefined) : BOX_COUNTS[tab];
-              const locked = isCustom && launchLocked;
+              const doorShut = isCustom && doorClosed(DOOR.CUSTOM_CONTENT);
+              const locked = isCustom && launchLocked && !doorShut;
               return (
                 <li key={s}>
                   <a href={`/compendium/${s}`} onClick={(e) => { e.preventDefault(); onOpen(s); }}
@@ -91,6 +97,7 @@ export function CompendiumHubGrid({ sections, customCount = 0, onOpen, launchLoc
                       {count !== undefined && <span data-tile-count="" className="cx-tile-count">{count}</span>}
                     </span>
                     {locked && <span className="cx-tile-pill"><AvailableAtLaunchPill /></span>}
+                    {doorShut && <span className="cx-tile-pill"><UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} block /></span>}
                   </a>
                 </li>
               );
@@ -108,7 +115,10 @@ function buildIndexEntries() {
   for (const a of CD.archetypes.entries) out.push({ term:a.name, tab:'power', anchor:'archetypes', kind:'Archetype' });
   // The A–Z entry shows the operation's authored, human label (not the raw camelCase
   // opType); the anchor stays op-<slug(opType)> so existing deep-links survive.
-  for (const o of CD.operations.entries) out.push({ term:o.label, tab:'operations', anchor:`op-${slug(o.opType)}`, kind:'Operation' });
+  for (const o of CD.operations.entries) {
+    if (!operationShown(o.opType)) continue; // a shut door's operation is not in the A to Z (N-122 point 5 (b))
+    out.push({ term:o.label, tab:'operations', anchor:`op-${slug(o.opType)}`, kind:'Operation' });
+  }
   for (const s of CD.systems) out.push({ term:s.label, tab:'living', anchor:`system-${slug(s.id)}`, kind:'System' });
   for (const r of CD.relationships.entries) out.push({ term:r.label, tab:'neighbour', anchor:'neighbours', kind:'Relationship' });
   for (const t of CD.tiers) out.push({ term:SIZE_LABEL[t.id] || t.label, tab:'tiers', anchor:`tier-${t.id}`, kind:'Tier' });
@@ -133,8 +143,7 @@ export function AtoZIndex({ onNavigate }) {
   return (
     <div id="az">
       <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 14px', fontFamily:sans, maxWidth:'42em' }}>
-        Every named entry in the Compendium ({total} in all) in one alphabetical index. Each is a
-        stable link into its catalog.
+        Every named entry in the Compendium ({total} in all) in one alphabetical index.
       </p>
       {groups.map(([letter, list]) => (
         <section key={letter} style={{ marginBottom:14 }}>

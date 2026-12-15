@@ -45,6 +45,7 @@ import { SystemStateSnapshot } from './sections/SystemStateSnapshot.jsx';
 import { FaithWar } from './sections/FaithWar.jsx';
 import { Traditions } from './sections/Traditions.jsx';
 import { Timeline as TimelineChapter } from './sections/Timeline.jsx';
+import { TownRumors } from './sections/TownRumors.jsx';
 import { buildViewModel } from './lib/viewModel.js';
 import { PDF_VARIANTS, shouldInclude, faithChapterVisible, dmRitesChapterVisible } from './variants.js';
 
@@ -117,6 +118,12 @@ export function SettlementPDF({
   // built by the CALLER (`utils/generateSettlementPDF.js` → `domain/voices/voicePlan.js :: printedQuotesOf`) on its own
   // thread and posted as plain data, never a liar's line. Null (every other caller): no card prints a quote.
   voiceQuotes = null,
+  // THE PERSON CARDS' TWO LINES (N-145 point 5 (a); PRINTED MEASURE 1): the card's id to its roots' line and bond's line,
+  // built by the CALLER with the maker's page's own functions and posted as plain strings. Null: no card prints them.
+  cardLines = null,
+  // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): the maker's tab's rumors, each `{ telling, heard, kind,
+  // so, card: { tab, name } }`, built by the CALLER as plain strings. Null or empty: no chapter.
+  townRumors = null,
   // THE DM'S RITES (POINT 128 U3 (b)): plain authored rows from the caller. An UNLIT town (no mirror) that has some prints
   // the Traditions chapter with ONLY these; a lit town is unchanged (its mirror alone, as before). Null: no rites.
   customTraditions = null,
@@ -159,12 +166,15 @@ export function SettlementPDF({
   // §1i — each entry carries the chapter's actual eyebrow (`no`) and the list is
   // in document order, so the ToC numbers match the rendered chapter headings. Since the
   // group-order move (BUILD-W2-BLOCKLAW) the eyebrows themselves run 01..20 in that order.
+  // THE TOWN'S OWN RUMORS: the chapter's head is the page's own label, and the contents' row the same words
+  const showRumors = inc('rumors') && Array.isArray(townRumors) && townRumors.length > 0;
+  const rumorsHead = `Rumors in ${safe.name || 'this settlement'}`;
   const tocEntries = [
-    inc('overview')            && { no: '01', title: 'Overview', note: useAi ? 'narrative + raw' : 'systems' },
+    inc('overview')            && { no: '01', title: 'Overview', note: useAi ? 'with narrative' : 'at a glance' },
     inc('tonightAtTheTable')   && { no: '02', title: TONIGHT_COPY.title, note: 'quick prep' },
-    showState                  && { no: '03', title: 'Current State', note: stateCausalDetail ? 'state + substrate' : '4-dim snapshot' },
+    showState                  && { no: '03', title: 'Current State', note: stateCausalDetail ? 'state in full' : 'four measures' },
     inc('plotHooks')           && { no: '04', title: 'Plot Hooks & Quests' },
-    inc('services')            && { no: '05', title: 'Services', note: 'what players can buy' },
+    inc('services')            && { no: '05', title: 'Services', note: 'what can be bought' },
     inc('institutions')        && { no: '06', title: 'Institutions', note: 'who runs what' },
     inc('economicsTrade')      && { no: '07', title: 'Economics & Trade' },
     inc('resourcesProduction') && { no: '08', title: 'Resources & Production' },
@@ -177,9 +187,10 @@ export function SettlementPDF({
     inc('identityDailyLife')   && { no: '15', title: 'Identity & Daily Life' },
     showTraditions             && { no: '16', title: 'Traditions', note: 'festivals & rites' },
     inc('historyFounding')     && { no: '17', title: 'History & Founding' },
-    showFaithWar               && { no: '18', title: 'Faith & War', note: 'live campaign state' },
-    showTimeline               && { no: '19', title: 'Timeline', note: `${eventLog.length} event${eventLog.length === 1 ? '' : 's'}` },
-    inc('aiAppendix')          && { no: '20', title: 'AI Appendix', note: 'compass + connections' },
+    showRumors                 && { no: '18', title: rumorsHead },
+    showFaithWar               && { no: '19', title: 'Faith & War', note: 'live campaign state' },
+    showTimeline               && { no: '20', title: 'Timeline', note: `${eventLog.length} event${eventLog.length === 1 ? '' : 's'}` },
+    inc('aiAppendix')          && { no: '21', title: 'AI Appendix', note: 'compass + connections' },
   ].filter(Boolean);
 
   return (
@@ -212,11 +223,12 @@ export function SettlementPDF({
       {inc('defenseSecurity')     && <DefenseSecurity      settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('viabilityAssessment') && <ViabilityAssessment  settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('npcQuickRef')         && <NPCQuickRef          settlement={safe} narrativeMode={useAi} vm={vm} />}
-      {inc('notableNpcs')         && <NotableNPCs          settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} />}
+      {inc('notableNpcs')         && <NotableNPCs          settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} lines={cardLines} />}
       {inc('relationships')       && <Relationships        settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('identityDailyLife')   && <IdentityDailyLife    settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {showTraditions             && <Traditions           settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} />}
       {inc('historyFounding')     && <HistoryFounding      settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} voices={voiceQuotes} />}
+      {showRumors                 && <TownRumors           settlement={safe} narrativeMode={useAi} rumors={townRumors} head={rumorsHead} />}
       {/* ⛔ THE FAITH PROSE HAS ONE HOME PER VARIANT, and this is where that is decided,
           because `inc` lives here and no chapter can see the variant. Chapter 15 (Identity &
           Daily Life) carries it wherever the variant includes that chapter; `campaign_state`

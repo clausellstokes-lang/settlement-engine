@@ -24,6 +24,7 @@ import { canonRelationshipTargetFor } from '../domain/events/canonRelationshipLi
 import { twinDirectiveForEvent } from '../domain/crisisLifecycle.js';
 import { saveEnvelopeFor, visibleSettlementIdsForCampaign } from './settlementSliceHelpers.js';
 import { draftIdentity } from './persistProjection.js';
+import { forgetEvictedSave } from './evictedSaveMemory.js';
 
 /**
  * Coarse SystemState summary for an ActionResult before/after slice — the four
@@ -254,6 +255,9 @@ export function retiringDraftOf(state) {
  *   alone rather than retiring a draft on a guess.
  */
 export function resetSettlementIdentity(state, { preservePendingEdits = false, retiring = null } = {}) {
+  // B3-2 (ENGINE-CURE 9): every road that swaps the town on screen passes here, so a town that
+  // leaves the editor can never be given back the save the eviction remembered for it.
+  forgetEvictedSave();
   if (!preservePendingEdits) {
     state.pendingEditsQueue   = [];
     state.pendingEditsClock   = 0;

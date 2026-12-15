@@ -132,8 +132,9 @@ describe('the line names the church the reading found (acceptance 2)', () => {
         if (r.accessOnly && !(r.roadBarred || r.quarantined ? /the next village/ : /walk to the next village’s house of worship/).test(text)) misses.push(`${where}: access`);
         if (r.religiousFaction && !text.includes(r.religiousFaction.name)) misses.push(`${where}: faction ${r.religiousFaction.name}`);
         if (r.seniorCleric && !text.includes(r.seniorCleric.role)) misses.push(`${where}: cleric ${r.seniorCleric.role}`);
-        // re-keyed by identity (SW-9b-B row 2c): the DM line is the owner's; the shared dossier prints it 0 times
-        const dmTimes = view.publicDossier ? 0 : 1;
+        // re-keyed (sort 8, N-105 point 5): the line that speaks to the reader goes from the page on every view;
+        // the print position `faith.hint` keeps it (below)
+        const dmTimes = 0;
         if (countOf(text, FAITH_YOURS_LINE) !== dmTimes) misses.push(`${where}: the DM line ${countOf(text, FAITH_YOURS_LINE)} times`);
       }
     }
@@ -176,8 +177,8 @@ describe('the DM\'s hint sits UNDER the faith paragraph, never joined into it (S
     for (const { seed, s } of CORPUS) {
       for (const view of views) {
         const { line, hint } = faithParts(s, view);
-        const owners = !view.publicDossier && !view.playerView;
-        if (hint !== (owners ? FAITH_YOURS_LINE : null)) bad.push(`${seed} · ${view.label}: hint ${JSON.stringify(hint)}`);
+        // sort 8 (N-105 point 5): no view of the page prints the hint row
+        if (hint !== null) bad.push(`${seed} · ${view.label}: hint ${JSON.stringify(hint)}`);
         if (line.includes(FAITH_YOURS_LINE)) bad.push(`${seed} · ${view.label}: joined into the paragraph`);
       }
     }

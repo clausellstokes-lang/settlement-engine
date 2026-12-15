@@ -221,7 +221,7 @@ export function EditedBadge({ count = null, style = {} }) {
   const mobile = useIsMobile();
   return (
     <span
-      title="This dossier contains user-edited prose. An edited NPC survives an NPC reroll; the AI overlay passes edits through verbatim."
+      title="This dossier contains user-edited prose. An edited NPC is kept when NPCs are regenerated; the AI overlay passes edits through verbatim."
       style={{
         display: 'inline-flex', alignItems: 'center', gap: 4,
         fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: COLORS.edited,

@@ -80,9 +80,14 @@ const disagreements = (town) => {
   const want = /** @type {{ label: string, color: string | null }} */ (home);
   /** @type {string[]} */ const out = [];
   const overview = render(<OverviewTab settlement={town} />);
-  const ov = wordAfter(overview.container, 'Food Security');
-  if (ov?.word !== statusCase(want.label)) out.push(`overview: ${ov?.word} / ${statusCase(want.label)}`);
-  else if (ov.color !== rgb(want.color)) out.push(`overview colour: ${ov.color} / ${rgb(want.color)}`);
+  // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): the Overview's Food Security is a row of the kit's situation register, which
+  // prints the band's word in the page's ink and draws no colour of its own; so the row's word is the band, and no element
+  // of the row carries a colour that could disagree with it.
+  const ovRow = [...overview.container.querySelectorAll('th')].find((th) => th.textContent === 'Food Security:')?.parentElement;
+  const ovWord = ovRow?.querySelector('.lk-rating__word')?.textContent?.trim();
+  const ovColours = ovRow ? [...ovRow.querySelectorAll('*')].map((el) => /** @type {HTMLElement} */ (el).style.color).filter(Boolean) : [];
+  if (ovWord !== statusCase(want.label)) out.push(`overview: ${ovWord} / ${statusCase(want.label)}`);
+  else if (ovColours.length > 0) out.push(`overview colour: ${ovColours.join(', ')} / none of its own`);
   cleanup();
   const substrate = render(<SubstrateTab settlement={town} />);
   const sb = wordAfter(substrate.container, 'Food');

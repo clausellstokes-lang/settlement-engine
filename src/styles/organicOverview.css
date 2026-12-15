@@ -1,0 +1,36 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicOverview.css: THE OVERVIEW'S OWN CLASSES (LOOK SUMMARY 1, 2026-12-14):
+   src/components/new/tabs/OverviewTab.jsx and its SteadingsSection.jsx, rebuilt in
+   place in the kit's devices, beside the devices' sheet (organicDevices.css). New
+   selectors only, every one under the prefix .lk-overview-; the five sizes of writing
+   only (--lk-t1..t5); the page's inks alone. Not eager: the tab's lazy chunk imports it.
+   The forms are the look's Overview sample's (samples/look/look.css: lk-cap,
+   lk-crisis-line, lk-crisis-name, lk-site, lk-entry__plain), under this tab's prefix.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* THE PHONE FIX (the owner, 2026-11-01, ODQ §934.103): each particular of the head is unbreakable, and the line breaks
+   only before a fact's own dot, so the formula wraps BETWEEN facts and never ends a line on a dangling dot or splits
+   "133 years old" across two. */
+.lk-overview-page .lk-head__part { white-space: nowrap; }
+.lk-overview-page .lk-head__part + .lk-head__part::before { white-space: normal; content: ' \00b7\00a0'; }
+
+/* The kind and the road's word are set as the live strip set them: each word opens on a capital. */
+.lk-overview-page .lk-overview-caps { text-transform: capitalize; }
+
+/* A scene opening on a one-letter word ("A merchant...") keeps a word-space after the raised initial (the live
+   page's --lone modifier, organic.css). The words are not touched. */
+.lk-overview-page .lk-dropcap.lk-overview-lone::first-letter { margin-right: 0.3em; }
+
+/* The active crisis: the one rubric rule above it, its line (the clerk's word, the crises' names, the verb). */
+.lk-overview-page .lk-overview-crisis { padding-top: 0; }
+.lk-overview-page .lk-overview-crisis-line {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; padding-top: 0.7rem; margin-bottom: 0.4rem;
+}
+.lk-overview-page .lk-overview-crisis-name { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_rubric); }
+
+/* A tension's words stand as the entry's lead, in the reading weight. */
+.lk-overview-page .lk-overview-plain { font-weight: normal; color: var(--_ink-strong); }
+
+/* Prose a block prints under its head, or alone where the live page gave it no head. */
+.lk-overview-page .lk-overview-prose { font-size: var(--lk-t3); line-height: 1.6; color: var(--_ink-body); max-width: var(--lk-measure); }
+.lk-overview-page .lk-overview-verbs { margin-top: 0.5rem; }

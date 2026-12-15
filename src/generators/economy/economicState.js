@@ -26,12 +26,12 @@ import { minorRoutesReach } from '../../domain/facts/tradeReach.js'; // BAR6-REC
 export const POOR_ROAD_SUPPLY_LINE = 'Poor road: supplies come in irregularly by minor routes.'; // under the Services row's 70-character clip
 import { hasLocalAgriculturalSupply } from './localSupplyEvidence.js';
 import { generateFoodSecurity } from '../foodGenerator.js'; import { defenseFactsOf } from '../../domain/defense/defenseFacts.js'; import { arcaneGuildHouseStands } from '../../domain/facts/magic.js'; import { criminalIncomeDesc, criminalIncomeFlags, criminalIncomeLabel } from '../../domain/criminalIncome.js'; // F1: one line, the file sits at its line cap (THE CLOSE: the cure's label rule rides this line in namesSmugglingHouse's place)
-import { goodsHeldByFoodRecord } from './foodBalance.js';
+import { goodsHeldByFoodRecord } from './foodBalance.js'; import { housesNotWithheld, storedStapleOf } from '../stapleOf.js'; import { worksStapleOf } from '../../data/institutionalCatalog.js'; // STAPLE BUILD 8, K7
 import { liveMaterialFor } from './localMaterials.js'; import { hasMarketInstitution } from '../../domain/facts/market.js';
 import { GRAIN_OWN_FIELDS_LINE, GRAIN_SURPLUS_LINE, LOCAL_COAL_LINE, LOCAL_COAL_SOLD_LINE, FORGE_HOUSE_WORDS, ALCHEMY_TRADE_LINE, ALCHEMIST_SUPPLEMENTS_LINE, GRAIN_BOUGHT_LINE, WOOL_LOCAL_LINE, WOOL_BOUGHT_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, FISH_EXPORT_LINE, QUARRY_LINE, MASONS_LINE, TIMBER_LINE, TIMBER_BOUGHT_LINE, trueIncomeDesc, houseOfWorkLine, keepRowsThePageBearsOut, shareIncomeRows, OWN_HARVEST_LINE, PILGRIM_HOUSE_WORDS } from './incomeLineSiblings.js'; import { offersFoodSurplus } from '../../domain/foodSurplus.js';
 
 
-export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggles = {}, config = {}) => {
+export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggles = {}, config = {}, cultureKeys = undefined, stapleWithheld = undefined) => { const drawnRoster = stapleWithheld?.length ? [...institutions, ...stapleWithheld] : institutions; // STAPLE BUILD 6: `stapleWithheld`, the rows the staple withheld as the draw gave them; the food writer and the standing read the roster as drawn (A TOWN IS NOT POORER FOR A HOUSE ITS STAPLE DOES NOT NEED) // STAPLE BUILD 5, U5's second cut: `cultureKeys`, a blend's two culture keys, handed to the food writer whose record is stored (`_keptFoodSec`), for the staple's mix
   // `tradeRoute` is this generator's own resolved-route argument and is the
   // authority for every route question asked below, world law included. The
   // pipeline's effective config repeats it, but a direct caller's config need
@@ -686,7 +686,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   // chain output and export row can read it (foodBalance.js :: offersFoodSurplus). The same
   // object is handed to computeBaseProsperity below; its crop-fortune draw is a label-keyed
   // fork (food.cropFortune), so writing it earlier moves no other stream.
-  const _foodSec = generateFoodSecurity(tier, institutions, { ...config, tradeRouteAccess: tradeRoute });
+  const _foodSec = generateFoodSecurity(tier, drawnRoster, { ...config, tradeRouteAccess: tradeRoute }); // STAPLE BUILD 6: the roster as drawn
   const _foodRecord = _foodSec?.foodRecord ?? null;
   // COHERENCE-AGREE-3 (F7): "surplus" only where the food record holds one; otherwise the declared twin.
   for (const entry of incomeNormalized) if (entry.desc === GRAIN_SURPLUS_LINE && !offersFoodSurplus(_foodRecord)) entry.desc = GRAIN_OWN_FIELDS_LINE;
@@ -699,8 +699,8 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     depletedResources,
     // Effective magic dial: a dead-magic world is 0 regardless of the slider
     // (mirrors magicLedger) — gates druid/divine/arcane/alchemy substitution.
-    config.magicExists === false ? 0 : (config.priorityMagic ?? 50),
-  ).map(chain => {
+    config.magicExists === false ? 0 : (config.priorityMagic ?? 50), /** @type {{ need?: string }} */ (storedStapleOf(_foodRecord)).need === 'substitute' ? [] : (stapleWithheld || []), // STAPLE BUILD 9, K3 (N-41 point 3 (b)): a place that lives on a grain it works at home hands in the rows its staple withheld
+  ).map(chain => (stapleWithheld?.length ? { ...chain, processingInstitutions: housesNotWithheld(chain.processingInstitutions, stapleWithheld, institutions, worksStapleOf) } : chain)).map(chain => { // STAPLE BUILD 8, K7 (N-33 point 2 (g)): NO STORED LIST OF A CHAIN'S HOUSES NAMES A WITHHELD HOUSE
     const outputs = goodsHeldByFoodRecord(chain.outputs || [], _foodRecord)
       .filter(generationWorldLaw.allowsGeneratedContent);
     return outputs.length === (chain.outputs || []).length
@@ -825,13 +825,13 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   const { label: baseProsperity } = computeBaseProsperity(
     tier,
     tradeRoute,
-    institutions,
+    drawnRoster, // STAPLE BUILD 6: the roster as drawn
     config,
-    instNames,
+    drawnRoster === institutions ? instNames : resolveNativeEconomicInputs(config, drawnRoster).institutionNames, // STAPLE BUILD 6: its names
     incomeNormalized,
     _foodSec,
   );
-  const { prosperity, prosperityStanding } = deriveProsperityLabels(baseProsperity, standingBaseProsperity(tier, tradeRoute, institutions, config, instNames, incomeNormalized), config, institutions); // COHERENCE-UPKEEP-5 (R3): beside the printed label, the label with no crisis in force, the one draw replayed
+  const { prosperity, prosperityStanding } = deriveProsperityLabels(baseProsperity, standingBaseProsperity(tier, tradeRoute, drawnRoster, config, drawnRoster === institutions ? instNames : resolveNativeEconomicInputs(config, drawnRoster).institutionNames, incomeNormalized), config, drawnRoster); // COHERENCE-UPKEEP-5 (R3): beside the printed label, the label with no crisis in force, the one draw replayed
   // TAIL-DEFECON-4 (03703, X9 03932): a trade that 'thrives' and 'draws customers from surrounding settlements' is not
   // said of a place whose own label is Subsistence, Struggling or Poor; it keeps the alchemist's existing plain line.
   // The label is derived AFTER trueIncomeDesc (above), and nothing between reads a desc. No draw.
@@ -844,7 +844,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   // only draw is a label-keyed fork, so this second call draws the same crop fortune and moves no
   // stream; every storage field (the months, the note, the resilience) follows the kept months.
   const _keptFoodSec = generateFoodSecurity(
-    tier, institutions, { ...config, tradeRouteAccess: tradeRoute }, boughtShare('stores', keepOf(prosperityStanding)), // R3: laid by at the standing label's share
+    tier, drawnRoster, { ...config, tradeRouteAccess: tradeRoute }, boughtShare('stores', keepOf(prosperityStanding)), cultureKeys, stapleWithheld, // STAPLE BUILD 8, K9: the rows the staple withheld, for the foodways sentence; STAPLE BUILD 6: the roster as drawn; R3: laid by at the standing label's share
   );
   return {
       tier: tier,

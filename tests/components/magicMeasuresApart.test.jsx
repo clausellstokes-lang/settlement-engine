@@ -55,10 +55,12 @@ const PLAIN = /** @type {Record<string, string>} */ ({ critical: 'very weak', we
 /** @param {any} t */
 function overviewRead(t) {
   const { container, unmount } = render(<OverviewTab settlement={t} />);
-  const tag = container.querySelector('[data-testid="overview-magic-reliance"]');
-  const reliance = (tag?.children[1]?.textContent || '').trim().toLowerCase();
-  const capLabel = [...container.querySelectorAll('span')].find((s) => s.textContent === 'Magical Capability');
-  const capability = (capLabel?.nextElementSibling?.textContent || '').trim().toLowerCase();
+  // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): reliance and capability are rows of the Overview's situation register,
+  // each its label cell, its word, and (reliance) its note.
+  const tag = container.querySelector('[data-testid="overview-magic-reliance"]')?.closest('tr') ?? null;
+  const reliance = (tag?.cells[1]?.textContent || '').trim().toLowerCase();
+  const capRow = [...container.querySelectorAll('tr')].find((tr) => tr.cells[0]?.textContent === 'Magical Capability:');
+  const capability = (capRow?.cells[1]?.textContent || '').trim().toLowerCase();
   const line = tag?.querySelector('[data-testid="overview-magic-apart"]')?.textContent ?? null;
   const lines = container.querySelectorAll('[data-testid="overview-magic-apart"]').length;
   unmount();

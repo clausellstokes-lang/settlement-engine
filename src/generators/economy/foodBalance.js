@@ -4,7 +4,7 @@
 
 import { SEVERITY, tierAtLeast } from '../../data/constants.js';
 import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js';
-import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, foodSecurityBandKeyOf } from '../../data/bandLadders.js';
+import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, foodSecurityBandKeyOf } from '../../data/bandLadders.js'; import { foodKindsGapOf } from '../../data/foodKindsTerm.js'; // STAPLE BUILD 2 U4: the kinds term, one line so the module stays under its ceiling
 import { FOOD_IMPORT_RATES, SIEGE_PRODUCTION_KEPT } from '../../data/foodImportRates.js';
 import { minorRoutesReach } from '../../domain/facts/tradeReach.js'; // SEAM-ECON item 5: the minor-route rule, once
 import {
@@ -74,6 +74,9 @@ const hookChannelOf = (label) => {
  * @property {'grain'|'livestock'|'fish'|'mill'|'game'|null} failedSource the source a famine failed
  * @property {number} famineCutPct      how much of the harvest the famine took, %
  * @property {string} foodwaysLine      the foodways sentence composed from the place's own sources
+ * @property {import('../stapleOf.js').Staple=} staple the staple, as the one reader gives it (stapleOf.js; STAPLE BUILD 1
+ *                                      unit U2); absent on a town stored before it, read as bread grain, farmed
+ *                                      (stapleOf.js :: storedStapleOf)
  * @property {boolean=} storesHeld      an ACTIVE famine beside a granary still holding six months or
  *                                      more (as the stores line rounds them): the stores are kept back,
  *                                      not given out (the famine's own story: "The wealthy are hoarding.";
@@ -90,9 +93,9 @@ export const FAMINE_HELD_STORE_MONTHS = 6;
  * through the field names below — the Defense stores row (`storageMonths`).
  * Pure: a function of its numbers only.
  * @param {{ dailyNeed: number, dailyProduction: number, importCoverage?: number, normalImportPct?: number, magicOffset?: number,
- *   deficitPct: number, surplusPct: number, stressFamine: boolean, storageMonths: number, hasGranary: boolean,
+ *   deficitPct: number, gapPct?: number, surplusPct: number, stressFamine: boolean, storageMonths: number, hasGranary: boolean,
  *   foodSources?: Array<'grain'|'livestock'|'fish'|'mill'|'game'>, failedSource?: 'grain'|'livestock'|'fish'|'mill'|'game'|null,
- *   famineCutPct?: number, foodwaysLine?: string }} input
+ *   famineCutPct?: number, foodwaysLine?: string, staple?: import('../stapleOf.js').Staple }} input
  * @returns {FoodRecord}
  */
 export function deriveFoodRecord(input) {
@@ -105,9 +108,9 @@ export function deriveFoodRecord(input) {
     // caller without it gets the same share of the same pounds.
     normalImportPct: Number.isFinite(input.normalImportPct) ? Number(input.normalImportPct) : pctOfNeed(input.importCoverage),
     magicPct: pctOfNeed(input.magicOffset),
-    gapPct: Math.round(input.deficitPct),
+    gapPct: Number.isFinite(input.gapPct) ? Number(input.gapPct) : Math.round(input.deficitPct), // N-11 point 7 (b) (ii): the writer's one share where it hands it
     surplusPct: Math.round(input.surplusPct),
-    band: foodSecurityBandKeyOf(input.stressFamine, input.deficitPct, input.surplusPct),
+    band: foodSecurityBandKeyOf(input.stressFamine, input.deficitPct + foodKindsGapOf(input.staple), input.surplusPct), // STAPLE BUILD 2 U4, THE KINDS TERM: the band reads the gap and the staple's shortfall (data/foodKindsTerm.js); gapPct above stays the pounds' share; no staple handed, no term
     storageMonths: input.storageMonths,
     hasGranary: input.hasGranary,
     growsMoreThanEats: need > 0 && input.dailyProduction > need,
@@ -115,6 +118,9 @@ export function deriveFoodRecord(input) {
     failedSource: input.failedSource ?? null,
     famineCutPct: input.famineCutPct ?? 0,
     foodwaysLine: input.foodwaysLine || '',
+    // THE STAPLE (STAPLE BUILD 1, unit U2): the reader's output, where the writer hands it; a direct caller without it
+    // writes no key, so no record of theirs moves.
+    ...(input.staple ? { staple: input.staple } : {}),
     // Carried by a famine's record only (absent = no famine, nothing held), so no other record moves.
     // ONE ROUNDING (rung 2D, the chair's ruling): the flag reads the whole months the stores line
     // prints (`tonightSheet.js :: foodStoresWords`, Math.round), so 5.5 months prints "six" AND is held.
@@ -132,7 +138,7 @@ export { offersFoodSurplus, isFoodSurplusGood, goodsHeldByFoodRecord } from '../
 // the single source of truth here so the viability foodBalance can never contradict
 // the economics model on the deficit sign (generators-domain-4). Optional: a direct
 // caller without it gets the legacy local model, byte-identical.
-export const deriveFoodBalanceAnalysis = (population, terrain, institutions, config, foodSecurity = null) => {
+export const deriveFoodBalanceAnalysis = (population, terrain, institutions, config, foodSecurity = null, stapleWithheld = []) => { // STAPLE BUILD 8, K1: `stapleWithheld`, the rows the staple withheld, read by the mill check alone
   const issues = [];
   const warnings = [];
   const plotHooks = [];
@@ -406,17 +412,16 @@ export const deriveFoodBalanceAnalysis = (population, terrain, institutions, con
     const shareOf = (/** @type {number} */ lb) => (needLb > 0 ? Math.round((lb / needLb) * 100) : 0);
     if (Number.isFinite(foodSecurity.importCoverage) && Number.isFinite(foodSecurity.magicOffset)) {
       // ONE FOOD LEDGER (TAIL-DEFECON-5, ruling R3; RECORD-MEASURE-3 c3a). The writer publishes its split (imports,
-      // magic, lb/day), so the view READS it, and its shortfall is what the writer's pounds leave of the need where the
-      // writer has a gap: the Economics tab's own remainder (`foodRowShown.js`). Rebuilt from the rounded `deficitPct`
-      // and split by proportion, the viability's "cannot cover ~N lbs" and the tab's "Short: N" were two figures in 221
-      // of the census's 720 (by up to 2,011 lb on a metropolis). Its per cent is never 0 beside a pound short (the tab's
-      // own floor, within V-FOOD-PCT's one step): no verdict reads "0% of daily food need remains uncovered".
+      // magic, lb/day), so the view READS it. THE ONE HOME OF THE FOOD SHARE (STAPLE BUILD 4; N-11 point 7 (b) (iii)):
+      // the writer's pounds add up and it makes the share once, so the view prints the record's uncovered pounds and
+      // its share and makes none of its own. It made them again, as what its rounded rows left of the need with a floor
+      // of one, and printed 3 lb short of 428 beside a record that read none (87 of 1,245 places disagreed).
       importCoverageFinal = Math.round(cImport);
       magicFoodOffset = Math.round(cMagic);
       magicFoodNote = magicFoodOffset > 0 ? magicFoodNoteFor() : '';
-      deficit = Number(foodSecurity.deficit) > 0
-        ? Math.max(0, Math.round(dailyNeedFinal - dailyProductionFinal - importCoverageFinal - magicFoodOffset)) : 0;
-      deficitPercent = deficit > 0 ? Math.max(1, shareOf(deficit)) : 0;
+      deficit = Math.max(0, Math.round(Number(foodSecurity.deficit) || 0));
+      const recordShare = Number.isFinite(foodSecurity.foodRecord?.gapPct) ? Number(foodSecurity.foodRecord.gapPct) : Number(foodSecurity.deficitPct);
+      deficitPercent = Number.isFinite(recordShare) ? Math.max(0, Math.round(recordShare)) : 0;
     } else {
       // A record persisted before the writer published its split carries only `deficitPct` and the need: the pounds are
       // reconstructed from them, clamped into [0, rawDeficit], and the covered gap is import-carried unless a caster
@@ -555,7 +560,7 @@ export const deriveFoodBalanceAnalysis = (population, terrain, institutions, con
   }
 
   // Mill check for towns
-  const hasMill = instNames.some((n) => n.includes('mill') || n === 'miller');
+  const hasMill = [...instNames, ...nativeSemanticNames(stapleWithheld).map((name) => name.toLowerCase())].some((n) => n.includes('mill') || n === 'miller'); // STAPLE BUILD 8, K1 (N-33 point 2 (b)): THE WARNING AND ITS FIX DO NOT COME WHERE THE STAPLE WITHHOLDS THE MILL (a place that lives on maize grinds it at home; one that lives on a substitute needs no mill)
   // A tier read, not a headcount (FOOD-2: the arithmetic holds under any population scale).
   if ((config?.tier || config?.settType) === 'town' && !hasMill) {
     warnings.push({
@@ -748,7 +753,7 @@ export function appendProvisioningAtScaleDeps(
  * @param {any} population @param {any} terrain @param {any} institutions @param {any} config @param {any} foodBalance
  * @param {object | (() => object) | null} [facts]
  */
-export const deriveSupplyRiskAnalysis = (population, terrain, institutions, config, foodBalance, facts = null) => {
+export const deriveSupplyRiskAnalysis = (population, terrain, institutions, config, foodBalance, facts = null, grainHeld = []) => { // STAPLE BUILD 10, K5: `grainHeld`, the rows the staple withheld in a place that lives on a grain it works at home
   const issues = [];
   const warnings = [];
   const hooks = [];
@@ -807,7 +812,7 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
     const pick = Math.round(Number(population) || 0) + (institutions?.length || 0); // COHERENCE-AGREE: the event a place draws, by its size, no roll
     mustImport.forEach((resource) => {
       if (liveMaterialFor(resource, availableNativeResourceKeys(config || {}))) return; // COHERENCE-AGREE: a live material is no import and no hook
-      if (hasImportProcessor(institutions, resource, config)) {
+      if (hasImportProcessor([...institutions, ...grainHeld], resource, config)) { // STAPLE BUILD 10, K5 (N-41 point 3 (d)): the dependency stands where the withheld mill read it
         if (!hasExternalSupply) return;
         warnings.push({
           severity: SEVERITY.DEPENDENCY,

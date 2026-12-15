@@ -100,7 +100,7 @@ export default function AccountAiKeysSection() {
   const tierLabel = probeTierLabel(statusRow?.probe_tier);
   const probeSentence = health === 'healthy'
     ? probeTierSentence(statusRow)
-    : 'Verify this key first, then the capability check can run.';
+    : 'Verify this key first.';
   const probeMeta = statusRow?.probe_checked_at
     ? `Last checked ${fmtDate(statusRow.probe_checked_at)}${statusRow.probe_model ? ` using ${statusRow.probe_model}` : ''}.`
     : null;
@@ -279,7 +279,7 @@ export default function AccountAiKeysSection() {
             <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>Retention is your provider’s data-retention class for that model.</div>
           </div>
         ) : hasKey && (
-          <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>Verify your key to choose a model per task from the models it can access.</div>
+          <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>Verify your key to choose a model per task.</div>
         )}
 
         {/* ── Usage governors: caps + warn + pause ────────────────────────────── */}

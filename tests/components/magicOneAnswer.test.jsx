@@ -103,7 +103,10 @@ describe('ruling 2 — one reliance reading, printed in one word on three tabs',
       const { magicReliance } = deriveDossierViewModel(settlement);
       const word = magicReliance?.word;
       if (!word) { disagree.push(`${seed}: no magicReliance on the view model`); continue; }
-      const overview = mount(<OverviewTab settlement={settlement} />).querySelector('[data-testid="overview-magic-reliance"]')?.textContent || '';
+      // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): the Overview's reliance is a row of its situation register; its label
+      // cell and its word, read as the row prints them.
+      const row = mount(<OverviewTab settlement={settlement} />).querySelector('[data-testid="overview-magic-reliance"]')?.closest('tr');
+      const overview = row ? `${row.cells[0].textContent} ${row.cells[1].textContent}` : '';
       cleanup();
       const foundations = mount(<SubstrateTab settlement={settlement} />).querySelector('[data-testid="substrate-magic-reliance"]')?.textContent || '';
       cleanup();

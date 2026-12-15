@@ -9,7 +9,7 @@
  * Institutions keeps each chapter focused — Services is the player-facing
  * "what can I buy" page, Institutions is the DM-facing "who's in charge" page.
  */
-import CardVoice from '../primitives/CardVoice.jsx';
+import CardVoice from '../primitives/CardVoice.jsx'; import { churchTagsShown, houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { institutionCardId } from '../../domain/voices/cardIds.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
@@ -75,7 +75,7 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
       />
 
       <ChapterHeadline tone="gold">
-        {servicesHeadline(s)}
+        {servicesHeadline(s, settlement)}
       </ChapterHeadline>
       {ordinaryLine && (
         <Text style={{ ...type.italic, color: palette.second, fontSize: pt['8.5'], marginBottom: space.xs }}>{ordinaryLine}</Text>
@@ -144,7 +144,7 @@ function CategoryHeader({ cat, count, stats }) {
         {count} {plural(count, 'institution')}
       </Text>
       <View style={{ flex: 1 }} />
-      {stats.impaired > 0 && <Tag tone="bad">{stats.impaired} impaired</Tag>}
+      {stats.impaired > 0 && <Tag tone="bad">{stats.impaired} hampered</Tag>}
       {stats.degraded > 0 && <Tag tone="warn">{stats.degraded} reduced</Tag>}
       {stats.vulnerable > 0 && <Tag tone="warn">{stats.vulnerable} vulnerable</Tag>}
     </View>
@@ -229,19 +229,21 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
         <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
           <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'] }}>
             {/* ROUND THREE, ruling (a): the card's title is the house's label, the one display leaf. */}
-            {institutionHouseLabel(inst)}
+            {houseNameShownIn(raw || inst, town) /* NAMES BUILD 6 (CN-4): the door reads the record's own house, the stored name */}
           </Text>
           {isCustom && (
             <Text style={{ color: palette.gold, fontSize: pt['9'], marginLeft: 3 }}>*</Text>
           )}
         </View>
-        {status !== 'healthy' && <Pill tone={tone}>{cap(status)}</Pill>}
+        {status !== 'healthy' && <Pill tone={tone}>{status === 'impaired' ? 'Hampered' : cap(status)}</Pill>}{/* W3 (E-130 point 3 (d)): a house's own status is an event's mark, not its supply */}
       </View>
 
       {/* Tags */}
-      {inst.tags?.length > 0 && (
+      {inst.tags?.some((t) => String(t).toLowerCase() !== 'essential') && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 2 }}>
-          {inst.tags.slice(0, 4).map((t, i) => (
+          {/* PLAIN LAST 1, row E13: the catalogue's own flag `essential` (a house the catalogue requires) is a key, not a word
+              of what the house is, and is not printed; every other tag stands as a word ("Religious", "Housing"). */}
+          {churchTagsShown(inst.tags, town).filter((t) => String(t).toLowerCase() !== 'essential').slice(0, 4).map((t, i) => ( /* SOUTH ASIAN BUILD 1, U1: the bare tag "church" by the culture */
             <Tag key={`tg-${idx}-${i}`} tone="muted">{label(t) || humanize(String(t))}</Tag>
           ))}
         </View>

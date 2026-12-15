@@ -22,7 +22,7 @@ import { act, cleanup, render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const STEP_IDS = ['resolveConfig', 'resolveResources', 'resolveStress', 'resolveNeighbour'];
+const STEP_IDS = ['resolveResources', 'resolveStress', 'resolveNeighbour', 'assembleInstitutions'];
 const state = {
   pipelineHistory: STEP_IDS.map(id => ({ id })),
   settlement: { name: 'Spitzplatz', tier: 'town' },

@@ -12,7 +12,7 @@
  * kept; and delete is a control whose visible word is "Delete" with no picture.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
 import { useStore } from '../../src/store/index.js';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
@@ -52,5 +52,29 @@ describe('a Library row (section G)', () => {
     const del = screen.getByRole('button', { name: 'Delete Greenhollow' });
     expect(del.textContent.trim(), 'delete is a bin with no word').toBe('Delete');
     expect(del.querySelector('svg'), 'a bin still stands for the word').toBeNull();
+  });
+
+  // THE OWNER'S ORDER OF 2026-12-14 (N-145 point 7): a frozen save can be deleted. The Library gives it the Delete
+  // every other save has, with its one confirming question; nothing else of a frozen save changes. The hosted side
+  // already lets its owner erase it (migration 179's delete policy and batch delete, read, not changed).
+  it('a frozen save has the same Delete, with its one confirming question, and keeps Reactivate and Export', () => {
+    const frozen = { ...save, accessState: 'inactive_plan' };
+    const setDeleteId = vi.fn();
+    const deleteConfirmed = vi.fn();
+    const { unmount } = render(<SettlementCard s={frozen} {...props} setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed} canReactivate />);
+    expect(screen.getByRole('button', { name: /Reactivate/ }), 'anchor: the frozen row rendered').toBeTruthy();
+    const del = screen.getByRole('button', { name: 'Delete Greenhollow' });
+    expect(del.textContent.trim()).toBe('Delete');
+    expect(del.disabled, 'a frozen save\'s Delete is not shut').toBe(false);
+    fireEvent.click(del);
+    expect(setDeleteId).toHaveBeenCalledWith('s-1');
+    unmount();
+    render(<SettlementCard s={frozen} {...props} deleteId="s-1" setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed} canReactivate />);
+    expect(screen.getByText('Delete "Greenhollow"?'), 'the one confirming question').toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, delete permanently' }));
+    expect(deleteConfirmed).toHaveBeenCalledWith('s-1');
+    expect(screen.getByRole('button', { name: /Reactivate/ }), 'Reactivate stays').toBeTruthy();
+    expect(screen.getByRole('button', { name: /Export PDF/ }), 'Export stays').toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Open Greenhollow' }), 'a frozen save still does not open').toBeNull();
   });
 });

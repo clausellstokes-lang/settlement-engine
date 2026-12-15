@@ -30,7 +30,7 @@ import {
   prominentPair, prominentType, prominentProse,
 } from '../pdf/lib/format.js';
 import { gateFaithEvents } from '../domain/display/faithEventFilter.js';
-import { composeTonightSheet, printsAsWant, secretLeadOf, TONIGHT_COPY } from '../domain/summary/tonightSheet.js';
+import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, TONIGHT_COPY } from '../domain/summary/tonightSheet.js';
 import { composeCrisisPage, CRISIS_PAGE_COPY } from '../domain/crisis/crisisPage.js';
 // ⛔ ONE HOME PER SENTENCE (STYLE-0 §3's keep-on rules, applied by STYLE-RULINGS-2 B4, 2026-11-09):
 // the crisis page's two print rules are the PDF's, from one module.
@@ -38,7 +38,7 @@ import { stakeLines, unprintedFacts } from '../pdf/lib/crisisPrint.js';
 // TAIL-CRISIS-7 (K26): a stake row is a sentence; its power takes its name from the one leaf ("The Guard split").
 import { powerSentenceName } from '../domain/display/powerSentenceName.js';
 // ROUND THREE, ruling (a): every house this journal prints is printed by its label, the one display leaf.
-import { houseLabelsInText, institutionHouseLabel } from '../domain/display/institutionDisplayName.js';
+import { houseLabelsInTextShownIn, institutionHouseLabelShownIn, institutionStoredNameShownIn } from '../domain/display/institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
 import { tradeListsAsPrinted, revenuesOffTheLists, plainGoodName } from '../domain/display/tradeListDisplay.js';
 import { resourceDisplayName } from '../domain/display/resourceDisplayName.js'; // TAIL-EXPORTS-JOURNAL batch 2 (E1): the tab's resource name
 import { foodwaysLineOf } from '../domain/foodways.js';
@@ -113,7 +113,7 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
     lede(overviewHeadline(o, id)),
     '',
     kv('Tier', id.tier),
-    kv('Population', id.population),
+    kv('Population', id.population != null ? formatCount(id.population) : id.population),
     kv('Dominant race', id.dominantRace),
     kv('Terrain', id.terrain),
     kv('Government', id.governmentType),
@@ -161,11 +161,10 @@ function tonightPage(settlement) {
   // THE OWNER'S VETO 3 (no connective lines): each hook prints its own text here, as it does on the
   // Plot Hooks page; no line points from one page to the other.
   const hookLine = (h) => `- ${esc(h.text)}${h.source ? ` *(${esc(h.source)})*` : ''}`;
-  const why = { seat: TONIGHT_COPY.seat, secret: TONIGHT_COPY.secret, cleric: TONIGHT_COPY.cleric };
   return md(
     sheet.opening ? md(`## ${sheet.crisis ? TONIGHT_COPY.crisis : TONIGHT_COPY.urgent}`, esc(sheet.opening)) : null,
     sheet.people.length ? md('', `## ${TONIGHT_COPY.people}`, sheet.people.map(p =>
-      `- **${esc(p.name)}** (${esc([p.role, p.castLabel || why[p.why]].filter(Boolean).join(' · '))})${p.line ? `: ${!printsAsWant(p) ? esc([secretLeadOf(p), p.line].filter(Boolean).join(' ')) : p.sameAs ? `${TONIGHT_COPY.wantsSame} ${esc(p.sameAs)}.` : `${TONIGHT_COPY.wants} ${esc(p.line)}`}` : ''}`)) : null,
+      `- **${esc(p.name)}** (${esc(personTagOf(p))})${p.line ? `: ${!printsAsWant(p) ? esc([secretLeadOf(p), p.line].filter(Boolean).join(' ')) : p.sameAs ? `${TONIGHT_COPY.wantsSame} ${esc(p.sameAs)}.` : `${TONIGHT_COPY.wants} ${esc(p.line)}`}` : ''}`)) : null,
     sheet.facts.length ? md('', `## ${TONIGHT_COPY.facts}`, sheet.facts.map(f => `- **${esc(f.label)}**: ${esc(f.text)}`)) : null,
     sheet.hooks.length ? md('', `## ${TONIGHT_COPY.hooks}`, sheet.hooks.map(hookLine)) : null,
   ) || null;
@@ -187,12 +186,12 @@ function crisisJournalPage(settlement) {
     '', `## ${esc(s.line)}`,
     s.summary ? esc(s.summary) : null,
     '', `### ${CRISIS_PAGE_COPY.cast}`,
-    s.cast.length ? s.cast.map(r => `- **${esc(r.roleLabel)}**: ${esc(r.kind === 'institution' ? institutionHouseLabel(r.name) : r.name)} · ${esc(r.reason)}`) : `- ${CRISIS_PAGE_COPY.nobody}`,
+    s.cast.length ? s.cast.map(r => `- **${esc(r.roleLabel)}**: ${esc(r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)} · ${esc(r.reason)}`) : `- ${CRISIS_PAGE_COPY.nobody}`,
     s.stakes.length ? md('', `### ${CRISIS_PAGE_COPY.stakes}`,
       s.stakeLines.rows.map(k => `- **${esc(powerSentenceName(k.factionId))}** ${CRISIS_PAGE_COPY.stake[k.stake]}: ${esc(k.reason)}.`),
       s.stakeLines.untouched ? `- ${esc(s.stakeLines.untouched)}` : null) : null,
     '', `### ${CRISIS_PAGE_COPY.levers}`,
-    s.levers.length ? s.levers.map(l => `- ${esc(institutionHouseLabel(l.institution))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`,
+    s.levers.length ? s.levers.map(l => `- ${esc(institutionHouseLabelShownIn(l.institution, settlement))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`,
     s.seeFirst.length ? md('', `### ${CRISIS_PAGE_COPY.seeFirst}`, s.seeFirst.map(f => `- **${esc(f.label)}**: ${esc(f.text)}`)) : null,
     s.ifNothingIsDone ? md('', `### ${CRISIS_PAGE_COPY.ifNothing}`, esc(s.ifNothingIsDone)) : null,
   ))) || null;
@@ -212,12 +211,12 @@ function npcQuickRefPage(vm) {
   );
 }
 
-function notableNpcPage(n) {
+function notableNpcPage(n, record) {
   return md(
-    kv('Role', n.title),
+    kv('Role', typeof n.title === 'string' && n.title ? n.title.charAt(0).toUpperCase() + n.title.slice(1) : n.title), // Sort 3 (N-105 point 5): the trade opens with a capital
     kv('Race', n.race),
     kv('Member of', n.factionLabel),
-    kv('House', n.house ? institutionHouseLabel(n.house) : n.house),
+    kv('House', n.house ? institutionHouseLabelShownIn(n.house, record) : n.house),
     // LEFT-PDF L3 (the chair's ruling CM1; BRIEF-LEFT, 2026-11-17; vetoable by the owner): the house's mark, one line of its
     // own straight under the house line, as the NPC tab's card and the PDF's person card print it (the view row's
     // `houseMark`, `pdf/lib/viewModel.js`); the person's own sentences print as written.
@@ -230,7 +229,7 @@ function notableNpcPage(n) {
     n.blurb ? md('', esc(n.blurb)) : null,
     n.personality ? md('', '## Personality', esc(n.personality)) : null,
     n.motivation ? md('', '## Wants', esc(resourceKeysInLine(n.motivation))) : null, // PDF-CURE AR-25a: a raw resource key prints as its label
-    n.secrets.length ? md('', '## Secrets (GM only)', n.secrets.map(s =>
+    n.secrets.length ? md('', '## Secrets (DM only)', n.secrets.map(s =>
       bullet(typeof s === 'string' ? s : (s.text || s.description || s.what || '')))) : null,
     // ⛔ An NPC's hooks print on the Plot Hooks page only, under People (the PDF's VERIFIER N6 rule
     // and STYLE-0 §3's keep-on rule; STYLE-RULINGS-2 B4, 2026-11-09).
@@ -262,7 +261,7 @@ function plotHooksPage(vm) {
   );
 }
 
-function powerPage(vm, houses = []) {
+function powerPage(vm, houses = [], settlement = vm.raw) {
   const p = vm.power;
   return md(
     lede(powerHeadline(p, vm.identity)),
@@ -276,7 +275,7 @@ function powerPage(vm, houses = []) {
       `- **${esc(f.name)}**${f.isGoverning ? ' *(governing)*' : ''}${f.description ? `: ${esc(f.description)}` : ''}`)) : null,
     p.tensions.length ? md('', '## Tensions', p.tensions.map(tn =>
       // The tension's key in words ("Resource scarcity"), no severity range ("minor / major").
-      `- **${esc(tn.label ? cap(humanize(tn.label)) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInText(tn.description, houses))}` : ''}`)) : null,
+      `- **${esc(tn.label ? cap(humanize(tn.label)) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInTextShownIn(tn.description, houses, settlement))}` : ''}`)) : null,
     p.conflicts.length ? md('', '## Conflicts', p.conflicts.map(c =>
       `- **${esc((c.parties || []).join(' vs '))}**${c.intensity ? ` (${esc(c.intensity)})` : ''}${c.issue ? `: ${esc(c.issue)}` : ''}${c.stakes ? ` Stakes: ${esc(c.stakes)}` : ''}`)) : null,
   );
@@ -297,14 +296,14 @@ function identityPage(vm, settlement = vm.raw) {
   ) || null;
 }
 
-function servicesPage(vm) {
+function servicesPage(vm, settlement = vm.raw) {
   const s = vm.services;
   // A category is listed only where something is on offer: every category key is present on the
   // slice, most as an empty list, so a truthiness filter printed all eleven (Magic in a world
   // without it) (W7 HOOKS, the owner's style law of 2026-11-07).
   const avail = Object.entries(s.available || {}).filter(([, v]) => (Array.isArray(v) ? v.length > 0 : !!v));
   return md(
-    lede(servicesHeadline(s)),
+    lede(servicesHeadline(s, settlement)),
     // The category only: the service rows themselves are the catalogue's, and some name a food
     // source the place does not hold (coh:food-words convicted 183 of 1,000 when they were listed).
     avail.length ? md('', '## Available services', avail.map(([k]) => bullet(cap(humanize(k))))) : null,
@@ -336,7 +335,7 @@ function institutionsPage(vm, settlement = vm.raw) {
       `## ${esc(cap(humanize(cat)))}`,
       // The institution label seam (ODQ 934.13): the VTT journal is a reader surface like
       // any other, and it printed the raw catalogue key beside a PDF that did not.
-      list.map(i => `- **${esc(institutionHouseLabel(i))}**${i.status && i.status !== 'healthy' ? ` *(${esc(i.status)})*` : ''}${descOf(i) ? `: ${esc(descOf(i))}` : ''}`),
+      list.map(i => `- **${esc(institutionHouseLabelShownIn(i, settlement))}**${i.status && i.status !== 'healthy' ? ` *(${esc(i.status)})*` : ''}${descOf(i) ? `: ${esc(descOf(i))}` : ''}`),
       '',
     )),
   );
@@ -422,14 +421,14 @@ function resourcesPage(vm) {
   );
 }
 
-function defensePage(vm) {
+function defensePage(vm, settlement = vm.raw) {
   const d = vm.defense;
   // deriveArmedForces returns GROUPED arrays (the PDF DefenseSecurity chapter
   // iterates the same keys); entries carry name/desc/source.
   const forces = ['fortifications', 'standing', 'contracted', 'charter', 'arcane']
     .flatMap(k => d.armedForces?.[k] || []);
   return md(
-    lede(defenseHeadline(d, vm.identity)),
+    lede(defenseHeadline(d, vm.identity, settlement)),
     '',
     kv('Readiness', d.readiness?.label),
     kv('Safety', d.safetyLabel),
@@ -438,9 +437,9 @@ function defensePage(vm) {
       // ⛔ NO PROVENANCE TAG (R2-CODE-B-13, the reader's M10): the force's `source` ('required', 'generated',
       // 'coherence_repair', …) is the generator's machinery, which the page never shows (the Defense tab's card
       // dropped its badge by R3-TABS ruling b1); the line prints the house and what it is. @enforced-by tests/pdf/journalForceNoProvenance.test.js
-      bullet(typeof f === 'string' ? institutionHouseLabel(f) : `${institutionHouseLabel(f.name || '')}${f.desc ? `: ${f.desc}` : ''}`)) ) : null,
+      bullet(typeof f === 'string' ? institutionHouseLabelShownIn(f, settlement) : `${institutionHouseLabelShownIn(f.name || '', settlement)}${f.desc ? `: ${f.desc}` : ''}`)) ) : null,
     (d.criminalOps || []).length ? md('', '## Criminal operations', d.criminalOps.map(o =>
-      `- **${esc(o.name)}**${o.note ? `: ${esc(o.note)}` : ''}`)) : null,
+      `- **${esc(institutionStoredNameShownIn(o.name, settlement))}**${o.note ? `: ${esc(o.note)}` : ''}`)) : null, // the house's stored name, through the door (NAMES BUILD 5)
     (d.vulnerabilities || []).length ? md('', '## Vulnerabilities',
       d.vulnerabilities.map(v => bullet(typeof v === 'string' ? v : (v?.label || v?.description || '')))) : null,
   );
@@ -465,7 +464,7 @@ function historyPage(vm) {
   );
 }
 
-function viabilityPage(vm, houses = []) {
+function viabilityPage(vm, houses = [], settlement = vm.raw) {
   const v = vm.viability;
   return md(
     lede(viabilityHeadline(v)),
@@ -474,7 +473,7 @@ function viabilityPage(vm, houses = []) {
     // The summary without its opening verdict token: the Verdict row above is the label (W7 HOOKS).
     v.summary ? md('', esc(stripViabilityToken(v.summary))) : null,
     (v.issues || []).length ? md('', '## Issues', v.issues.map(i =>
-      `- **${esc(i.title || 'Issue')}**${i.severity ? ` (${esc(i.severity)})` : ''}${i.description ? `: ${esc(houseLabelsInText(i.description, houses))}` : ''}`)) : null,
+      `- **${esc(i.title || 'Issue')}**${i.severity ? ` (${esc(i.severity)})` : ''}${i.description ? `: ${esc(houseLabelsInTextShownIn(i.description, houses, settlement))}` : ''}`)) : null,
   );
 }
 
@@ -595,19 +594,19 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
   if (inc('npcQuickRef'))         push('NPC Quick Reference', npcQuickRefPage(vm));
   if (inc('notableNpcs')) {
     for (const n of notableNpcs(vm.npcs.sorted || [])) {
-      push(`NPC — ${n.name}`, notableNpcPage(n));
+      push(`NPC — ${n.name}`, notableNpcPage(n, settlement));
     }
   }
   if (inc('plotHooks'))           push('Plot Hooks', plotHooksPage(vm));
-  if (inc('powerStructure'))      push('Power', powerPage(vm, settlement?.institutions));
+  if (inc('powerStructure'))      push('Power', powerPage(vm, settlement?.institutions, settlement));
   if (inc('identityDailyLife'))   push('Identity & Daily Life', identityPage(vm, settlement));
-  if (inc('services'))            push('Services', servicesPage(vm));
+  if (inc('services'))            push('Services', servicesPage(vm, settlement));
   if (inc('institutions'))        push('Institutions', institutionsPage(vm, settlement));
   if (inc('economicsTrade'))      push('Economics & Trade', economicsPage(vm, settlement));
   if (inc('resourcesProduction')) push('Resources & Production', resourcesPage(vm));
-  if (inc('defenseSecurity'))     push('Defense & Security', defensePage(vm));
+  if (inc('defenseSecurity'))     push('Defense & Security', defensePage(vm, settlement));
   if (inc('historyFounding'))     push('History & Founding', historyPage(vm));
-  if (inc('viabilityAssessment')) push('Viability Assessment', viabilityPage(vm, settlement?.institutions));
+  if (inc('viabilityAssessment')) push('Viability Assessment', viabilityPage(vm, settlement?.institutions, settlement));
   if (inc('relationships'))       push('Relationships & Neighbours', relationshipsPage(vm));
   if (inc('timeline'))            push('Timeline', timelinePage(vm, { faithUnlocked }));
 
@@ -639,3 +638,4 @@ function nearbyResourceName(x) {
 import { RESOURCE_DISPLAY_LABELS } from '../domain/display/resourceDisplayName.js';
 import { resourceKeysInLine } from '../domain/display/resourceKeysInLine.js'; // PDF-CURE AR-25a
 import { incomeDisplayName } from '../domain/display/incomeDisplayName.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays
+import { formatCount } from '../domain/formatNumber.js'; // Sort 20 (N-105 point 5): the population through the app's own number format, as the header and the PDF print it; at the end of the file, so no cited line moves

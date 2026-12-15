@@ -86,7 +86,7 @@ export function TiersTab({ _search='' }) {
       {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
     <h2 className="cx-sec" id="threat">Monster Threat</h2>
-    <div className="sg-prose cx-note"><p>The regional threat set at generation. The engine has three arms (heartland, frontier, plagued).</p></div>
+    <div className="sg-prose cx-note"><p>The regional threat, set when a settlement is forged. It has three arms (heartland, frontier, plagued).</p></div>
     <dl className="sg-fields cx-side">
       {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
@@ -115,7 +115,7 @@ export function EconomyTab() {
         one-sentence cards that named vocabulary they never enumerated. */}
     {laddersFor('economy').map((l) => (
       <BandLadder key={l.id} concept={l.concept} blurb={l.blurb} levels={l.levels} accent={GOLD} />))}
-    <Card title="Exports & Imports" accent='#1a5a28'>Exports are a settlement's surplus production; imports are the gaps its own chains cannot cover. Each trade dependency is graded vulnerable (it leans on open trade routes, so a siege or blockade would impair it) or critical (already under stress or effectively isolated, running on stockpiles). Import capacity follows the trade route: highest for a port, then crossroads, river, and road, and lowest when isolated.</Card>
+    <Card title="Exports & Imports" accent='#1a5a28'>Exports are a settlement's surplus production; imports are the gaps its own chains cannot cover. Each trade dependency is graded vulnerable (it leans on open trade routes, so a siege or blockade would disrupt its supply) or critical (already under stress or effectively isolated, running on stockpiles). Import capacity follows the trade route: highest for a port, then crossroads, river, and road, and lowest when isolated.</Card>
   </>;
 }
 
@@ -243,7 +243,7 @@ export function StressTab({ search='' }) {
 export function NeighbourTab({ search='' }) {
   const mobile = useIsMobile();
   return <>
-    <p id="neighbours" style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>Relationship types modify the economic engine, power weights, and institution probabilities before generation.</p>
+    <p id="neighbours" style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>Relationship types modify the economy, power weights, and institution probabilities before a settlement is forged.</p>
     {CD.relationships.entries.filter(r=>!search||r.label.toLowerCase().includes(search)||r.effect.toLowerCase().includes(search)).map(r => (
       <div key={r.id} style={{ display:'flex', gap:10, padding:'8px 0', borderBottom:`1px solid ${BOR}`, alignItems:'flex-start' }}>
         <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:r.color, minWidth:105, flexShrink:0, background:`${r.color}14`, padding:'2px 7px', textAlign:'center' }}>{r.label}</span>
@@ -365,7 +365,7 @@ export function InstitutionsTab({ _config, search }) {
     </div>
     {filtered.length === 0 ? (
       <p className="sg-notice">
-        No institutions match your search. Clear the search box above to see the full catalog.
+        No institutions match your search. Clear the search to see the full catalog.
       </p>
     ) : (<>
       <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, text: k.word, count: k.rows.length }))} />

@@ -116,7 +116,7 @@ describe('the Institutions section in the sample\'s form', () => {
     const sheet = c.querySelector('.sg > .sg-sheet.sg-sheet--reading');
     expect(sheet, 'the reading sheet').toBeTruthy();
     expect(sheet.querySelector('.sg-head .sg-deck')?.textContent)
-      .toBe('Every institution the simulator can generate, and what selects it.');
+      .toBe('Every institution a settlement can hold, and what selects it.');
   });
 
   it('has an index by class whose every link lands on its class heading', () => {

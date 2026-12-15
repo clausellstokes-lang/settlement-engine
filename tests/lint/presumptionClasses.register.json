@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "afa46d644",
- "ceiling": 1772,
+ "ceiling": 1767,
  "rows": {
   "src/components/dossier/EngineSections.jsx": [
    ["office","none","Besieged by a coalition (${warStatus.besiegedBy.map(nameFor).join(', ')}). The garrison is thinning under sustained assa","548678a29a9134ec"],
@@ -291,12 +291,9 @@
    ["office","none","Captain of the Militia","a3da86518276a577"]
   ],
   "src/data/finishedGoodsCategory.js": [
-   ["goods","none","Quality weapons and armour","3c24d19a8c8da969"],
    ["goods","none","Incense, ritual oil, and vestment materials","5b98104928c96481"],
    ["goods","none","Incense, ritual oil, sacred texts, and vestment cloth (bulk)","5f198c110e1ed19d"],
    ["goods","none","Silk, fine dyes, exotic textiles, and finished luxury garments","92c254b8789bb7de"],
-   ["goods","none","Rope, oakum, and rigging supplies","b355e5d10eaf7835"],
-   ["goods","none","Advanced weapons and armour (bulk contract)","cbada3d35bb91f6f"],
    ["goods","none","Silk, fine dyes, and imported cloth","e3406a752caa94ff"],
    ["goods","none","Incense and votive candles","ef43606a20fb8bad"],
    ["outside","none","Alchemical reagents, rare minerals, and imported inks","82c878a553f05260"],
@@ -791,8 +788,8 @@
   ],
   "src/data/traditionProse.js": [
    ["ease","none","With the occupation ended, ${x.town} keeps ${x.name} openly again for the first time in years. Old scores are being sett","43b391b45f97d7ef"],
-   ["sovereign","none","${x.name} was traded away under the overlord and now survives only in secret.","d1e658c2b762ae21"],
    ["sovereign","none","${x.name} has returned to ${x.town} now the overlord is gone, but the first free keeping stirs up who collaborated and w","c776fd1048664426"],
+   ["sovereign","none","${x.name} was traded away under the overlord and now survives only in secret.","d1e658c2b762ae21"],
    ["sovereign","none","Since ${x.name} was forced under, a quiet resistance has gathered around its memory in ${x.town}. The overlord wants nam","ea44e9978132d8e8"]
   ],
   "src/domain/activeConditions.js": [
@@ -1617,8 +1614,8 @@
   "src/domain/events/factionResponses.js": [
    ["ease","none","${name} celebrates quietly. The new appointment is theirs, or theirs to manipulate.","fa28c67540675eee"],
    ["office","none","${name} continues its patrols.","0745ed24249d399e"],
-   ["office","none","A wrongly-accused merchant is offering a fortune to whoever clears their name before the watch makes the charge stick.","688acf72f1a4b878"],
    ["office","none","A refugee family is offering shelter in exchange for help getting past the watch checkpoint.","29db9fed8c536a68"],
+   ["office","none","A wrongly-accused merchant is offering a fortune to whoever clears their name before the watch makes the charge stick.","688acf72f1a4b878"],
    ["office","none","${name} doubles patrols around remaining warehouses. Curfew is declared after dusk. Suspect lists grow without much evid","bd61f5ff116c04ed"],
    ["office","none","${name} files a report and increases patrols.","d30faf9880c789bb"],
    ["office","none","A retired captain reaches out, claiming someone inside the watch enabled the attack.","e82c38b85089f162"],
@@ -1677,9 +1674,6 @@
   ],
   "src/domain/factionRename.js": [
    ["outside","none","a name-shaped alternate affiliation key the membership predicate accepts, written by no generator; widening the cascade ","74766c1b2a61be5d"]
-  ],
-  "src/domain/facts/houseInputAtHand.js": [
-   ["resource","none","gold or silver ore","d457b5cf40917ab5"]
   ],
   "src/domain/facts/registeredWords.js": [
    ["goods","none","catalogue description naming the smith as its customer (\"between forest and forge\") or a forge festival\\'s name, a ","8d93c894fc371600"],
@@ -1863,8 +1857,7 @@
    ["resource","none","Sacred hive-tending and flower-calling maintains honey production","da179f2e0f8605e3"]
   ],
   "src/generators/computeActiveChains.js": [
-   ["outside","none","Needs imported ${missingUpstream.join(', ')}: no local source","199d43ee825d87ac"],
-   ["outside","none","Pilgrimage & religious tourism","1aa718a9870b61dd"]
+   ["outside","none","Needs imported ${missingUpstream.join(', ')}: no local source","199d43ee825d87ac"]
   ],
   "src/generators/crossSettlementConflicts.js": [
    ["office","none","dispute over who must man the garrison","3903045ac1ac8dfa"],

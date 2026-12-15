@@ -55,7 +55,7 @@ test.describe('P99 mobile pointer targets — anonymous landing', () => {
 
   test('every interactive element is at least 44×44 px', async ({ page }) => {
     // Wait for the hero to mount before measuring.
-    await page.waitForSelector('[aria-label="Anonymous settlement generator"]', {
+    await page.waitForSelector('[aria-label="Make a settlement"]', {
       timeout: 10_000,
     });
 

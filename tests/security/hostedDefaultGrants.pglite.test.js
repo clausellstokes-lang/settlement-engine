@@ -63,7 +63,8 @@ describe('the register classes every public function (a function with no row red
     const kept = Object.keys(FUNCTION_CLASSES).filter((k) => FUNCTION_CLASSES[k] === 'KEPT_OPEN').sort();
     expect(kept).toEqual(Object.keys(KEPT_OPEN_REASONS).sort());
     // SERVER-VEIL 4: 3 -> 2, _gallery_world_snapshot_is_safe moved to USER (217 (8) grants it to authenticated by name)
-    expect(kept.length).toBe(2);
+    // SERVER-VEIL 7: 2 -> 1, _gallery_sanitize_public_json moved to NOBODY (217 revokes it from anon and authenticated by name)
+    expect(kept.length).toBe(1);
   });
 });
 
@@ -86,10 +87,11 @@ describe('each class holds under the hosted default (migration 212 part A)', () 
   });
   it('every SIGNED_IN_ONLY function is a USER row that a signed-in user can execute and a visitor cannot (213)', () => {
     const listed = Object.keys(SIGNED_IN_ONLY).sort();
-    expect(listed).toEqual(['set_curated(uuid,boolean,integer)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)']);
+    // SERVER-VEIL 7: the save's checker joins the staff three (217 revokes it from anon and public; the guard calls it as the writing user)
+    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', 'set_curated(uuid,boolean,integer)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)']);
     expect(listed.filter((k) => FUNCTION_CLASSES[k] !== 'USER')).toEqual([]);
     expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY && !(f.authd && !f.anon)).map((f) => f.sig)).toEqual([]);
-    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(3);
+    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(4);
   });
   it('the classes are populated (no vacuous pass)', () => {
     const n = (c) => fns.filter((f) => cls(f) === c).length;
@@ -216,6 +218,11 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
     try {
       const rows = (await before212.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows.map((r) => r.function);
       expect(rows).toEqual([
+        // SERVER-VEIL 7 (K): before 217 the hosted default hands a client the sanitizer and the per-member reveal (NOBODY
+        // since 217) and a visitor the save's checker (SIGNED_IN_ONLY since 217)
+        '_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)',
+        '_gallery_sanitize_public_json(jsonb,text[])',
+        '_gallery_world_snapshot_is_safe(jsonb)',
         'rule public.founder_seats [UPDATE]: Holder updates own founder seat',
         'rule public.gallery_comment_reports [INSERT]: Users can report gallery comments',
         'rule public.gallery_comments [INSERT]: Users can comment on public settlements',
@@ -231,7 +238,7 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         'rule storage.objects [SELECT]: Avatar images are publicly readable',
         'rule storage.objects [SELECT]: gallery images are publicly readable',
         'rule storage.objects [SELECT]: map backdrops are publicly readable',
-        ...Object.keys(SIGNED_IN_ONLY).sort(),
+        ...Object.keys(SIGNED_IN_ONLY).filter((k) => !k.startsWith('_')).sort(),
         'trigger public.support_messages: trg_support_ticket_number is not in its 213 form',
       ]);
     } finally {

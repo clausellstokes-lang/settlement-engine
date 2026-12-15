@@ -42,7 +42,7 @@ export default function ManageGallery({
         <GalleryModeToggle mode={mode} onChange={onMode} />
         <span style={lineStyle}>
           {mode === 'live'
-            ? 'Live: the gallery page follows every save and every advance.'
+            ? 'Live: the gallery page follows every save.'
             : (share.snapshot && snapshotWhen ? `Snapshot taken ${snapshotWhen}.` : 'Snapshot: the gallery page shows the copy taken at export.')}
         </span>
         {mode !== 'live' && (

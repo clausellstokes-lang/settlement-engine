@@ -227,10 +227,10 @@ describe('the planted truth: DM truth keys on the view and the data, never the t
     }
   });
 
-  it('the player and the public reader keep the believed picture and never the truth', () => {
+  it('the player and the public reader print what an empty store prints and never the truth', () => {
     for (const view of [VIEWERS.player, VIEWERS.public]) {
       const r = warFor(view);
-      expect(screen.getByTestId('war-units')).toBeTruthy(); // anchored: the believed half rendered
+      expect(screen.getByTestId('war-teaser')).toBeTruthy(); // anchored: N-16, the reader's page prints what an empty store prints
       expect(screen.queryByTestId('war-unit-truth')).toBeNull();
       expect(screen.queryByTestId('war-beliefs')).toBeNull();
       r.unmount();

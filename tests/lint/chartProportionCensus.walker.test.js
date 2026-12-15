@@ -178,16 +178,19 @@ const CHART_CENSUS = Object.freeze([
   },
   // ── OVERVIEW · SYSTEMS HEALTH
   {
+    // RE-KEYED (LOOK SUMMARY 1, the chair's signing of 2026-12-14): the bar is the kit's register row, its `level`.
     id: 'overview-score-row',
-    path: 'src/components/new/tabs/OverviewTab.jsx', dim: 'width',
-    drawn: '`${n}%`',
+    path: 'src/components/new/tabs/OverviewTab.jsx', dim: 'level',
+    drawn: 'n',
     figure: 'statusCase(scoreBand(n))',
     verdict: 'one-source', sharedOn: ['score'],
   },
   {
+    // RE-KEYED (LOOK SUMMARY 1, the chair's signing of 2026-12-14): the bar is the kit's register row, its `level`;
+    // still REPORTED, the run and the word two different facts as below.
     id: 'overview-food-security-bar',
-    path: 'src/components/new/tabs/OverviewTab.jsx', dim: 'width',
-    drawn: '`${Math.min(100,Math.max(0,eco.foodSecurity.resilienceScore||0))}%`',
+    path: 'src/components/new/tabs/OverviewTab.jsx', dim: 'level',
+    drawn: 'Math.min(100,Math.max(0,eco.foodSecurity.resilienceScore||0))',
     // RE-KEYED BY IDENTITY (SURFACES-2 item 1, the chair's ruling (r2) of 2026-11-14): the word beside the bar is
     // the food band's one home (domain/display/foodWordShown.js), no longer the stored label; the pair is the same.
     figure: 'foodWord.label',
@@ -198,7 +201,7 @@ const CHART_CENSUS = Object.freeze([
       + ' `surplusPct` alone. A town at deficitPct 0 with no granary and one food chain reads'
       + ' "Secure" over a bar near a third full. NOT CURABLE FROM DISPLAY: re-cutting the label'
       + ' off resilienceScore is a domain re-grade (owner-gated), and re-drawing the run off the'
-      + ' deficit contradicts the owner order of 2026-07-22 recorded at OverviewTab.jsx:436 —'
+      + ' deficit contradicts the owner order of 2026-07-22 recorded at OverviewTab.jsx:282 —'
       + ' "the bar tracks the derived 0-100 resilienceScore; the VALUE shown is the band label".'
       + ' Reported with the arithmetic; the door is the chair’s.',
   },
@@ -250,27 +253,8 @@ const CHART_CENSUS = Object.freeze([
     figure: 'statusCase(scoreBand(cap.score))',
     verdict: 'one-source', sharedOn: ['score'],
   },
-  // ── HISTORY
-  {
-    id: 'history-timeline-dot',
-    path: 'src/components/new/tabs/HistoryTab.jsx', dim: 'left',
-    drawn: '`${te.pct}%`',
-    figure: 'te.yearsAgo',
-    // `pct` is minted inside the `positioned` map's OBJECT LITERAL rather than a const, so
-    // the binding resolver cannot follow it; the derivation is named instead. The position
-    // and the printed year are one arithmetic — (age − yearsAgo) / age — clamped to [3,97]
-    // so a founding-year dot stays on the track.
-    verdict: 'derived',
-    via: { module: 'src/components/new/tabs/HistoryTab.jsx', symbol: 'positioned', field: 'age - te.yearsAgo' },
-  },
-  {
-    id: 'history-timeline-year-label',
-    path: 'src/components/new/tabs/HistoryTab.jsx', dim: 'left',
-    drawn: '`${te.pct}%`',
-    figure: 'te.yearsAgo',
-    verdict: 'derived',
-    via: { module: 'src/components/new/tabs/HistoryTab.jsx', symbol: 'positioned', field: 'age - te.yearsAgo' },
-  },
+  // ── HISTORY: the strip is the kit's timeline since LOOK WORLD A 1 (2026-12-14); its ticks are placed through the
+  // kit's own custom property, and the place and the printed age stay one arithmetic (historyView.js :: timelineOf).
   // ── THE GRANARY GAUGE (engine sections)
   {
     id: 'granary-gauge',
@@ -283,25 +267,25 @@ const CHART_CENSUS = Object.freeze([
   {
     id: 'pdf-overview-produced',
     path: 'src/pdf/sections/Overview.jsx', dim: 'width',
-    drawn: '`${prodPct}%`', figure: 'smart(prod)',
+    drawn: '`${prodPct}%`', figure: 'foodFigure(prod)',
     verdict: 'one-source', sharedOn: ['production'],
   },
   {
     id: 'pdf-overview-needed',
     path: 'src/pdf/sections/Overview.jsx', dim: 'width',
-    drawn: '`${needPct}%`', figure: 'smart(need)',
+    drawn: '`${needPct}%`', figure: 'foodFigure(need)',
     verdict: 'one-source', sharedOn: ['need'],
   },
   {
     id: 'pdf-economics-produced',
     path: 'src/pdf/sections/EconomicsTrade.jsx', dim: 'width',
-    drawn: '`${prodPct}%`', figure: 'smart(prod)',
+    drawn: '`${prodPct}%`', figure: 'foodFigure(prod)',
     verdict: 'one-source', sharedOn: ['production'],
   },
   {
     id: 'pdf-economics-needed',
     path: 'src/pdf/sections/EconomicsTrade.jsx', dim: 'width',
-    drawn: '`${needPct}%`', figure: 'smart(need)',
+    drawn: '`${needPct}%`', figure: 'foodFigure(need)',
     verdict: 'one-source', sharedOn: ['need'],
   },
   {
@@ -448,6 +432,19 @@ function scanChartSites(source, path) {
     const dynamicFlex = dim === 'flex' && !isLiteral(value) && !isLiteralChoice(value);
     if (!dynamicTemplate && !dynamicFlex) return;
     found.push({ path, dim, drawn: oneLine(source.slice(value.range[0], value.range[1])), line: value.loc.start.line });
+  });
+  // THE KIT'S REGISTER ROW (LOOK SUMMARY 1, signed by the twentieth chair on four conditions, 2026-12-14): a rebuilt
+  // surface hands the kit's rating (components/organic/Devices.jsx :: SituationRegister, Rating) a row whose `level`
+  // fills the graduated rule and whose `word` stands beside it, so the drawn run is the `level` an object literal hands
+  // beside its `word`. Only a COMPUTED level is a chart: a literal level (or null) draws no run of a figure.
+  visit(ast, (node) => {
+    if (node.type !== 'ObjectExpression') return;
+    const keyOf = (p) => (p.type === 'Property' && !p.computed ? (p.key?.name ?? p.key?.value) : null);
+    const level = node.properties.find((p) => keyOf(p) === 'level');
+    if (!level || !node.properties.some((p) => keyOf(p) === 'word')) return;
+    const value = level.value;
+    if (!value || isLiteral(value) || isLiteralChoice(value) || (value.type === 'Identifier' && value.name === 'undefined')) return;
+    found.push({ path, dim: 'level', drawn: oneLine(source.slice(value.range[0], value.range[1])), line: value.loc.start.line });
   });
   return found;
 }
@@ -689,6 +686,18 @@ describe('guard-the-guard: the detector and the agreement predicate are not vacu
     // anchored: the SAME detector returns exactly one site for PLANTED in the arm above,
     // so an empty result here measures the predicate rather than a broken walk.
     expect(scanChartSites(inert, 'src/inert.jsx')).toEqual([]);
+  });
+
+  it('THE KIT\'S REGISTER ROW: a planted row handing a computed level beside its word is discovered; a literal one is not', () => {
+    const row = "export const rows = [{ label: 'Food', word: band(r.food), level: Math.min(100, r.food.score) }];";
+    expect(scanChartSites(row, 'src/planted.jsx').map((s) => `${s.dim}|${s.drawn}`)).toEqual(['level|Math.min(100, r.food.score)']);
+    const literal = [
+      "export const a = [{ label: 'Safety', word: 'Moderate', level: 40 }];",
+      "export const b = [{ label: 'Safety', word: w, level: null }];",
+      "export const c = [{ label: 'Safety', level: r.score }];", // no word beside it: no register row
+    ].join('\n');
+    // anchored: the same detector discovers the computed row just above, so empty here measures the form, not the walk.
+    expect(scanChartSites(literal, 'src/inert.jsx')).toEqual([]);
   });
 
   it('a planted DISAGREEMENT is refused and a planted agreement is accepted', () => {
