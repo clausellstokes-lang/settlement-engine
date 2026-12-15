@@ -12,7 +12,7 @@ replaced by T-32 point 3).
 |---|------|-------|
 | 1 | The base | DONE (this push) |
 | 2 | The Chronicle (`src/components/new/tabs/ChronicleTab.jsx`) rebuilt in place | DONE (pushed with this STATE) |
-| 3 | Its pictures (at most four, new form only, site faces) and its table in `OLD-NEW.md` | not begun |
+| 3 | Its pictures (at most four, new form only, site faces) and its table in `OLD-NEW.md` | DONE (pushed with this STATE) |
 | 4 | Versions (`src/components/settlement/VersionsTab.jsx`), the maker's alone | not begun |
 | 5 | Section heads' addresses (T-34 point 3 (e) with T-36 point 7 (d)) | not begun |
 | 6 | The close | not begun |
@@ -95,7 +95,8 @@ and compared case by case.
   source word, the summary, the chain, "Affects", "Because". The source's hover words stay on the word.
 
 ## FOR THE OWNER
-- The Chronicle in the new look (pictures to follow in unit 3).
+- The Chronicle in the new look: four pictures of the new form and the table of what the old one did that the new one
+  does not, in `OLD-NEW.md` beside this file.
 
 ## FOR THE JOINER
 | File | What |
@@ -131,7 +132,7 @@ and compared case by case.
 3. One tab of the Notes group at a time (ruled before this seat began).
 
 ## NOT BUILT, BY NAME
-Units 3 to 6.
+Units 4 to 6.
 
 ## RESUME PLAN (for a successor on another account, alone)
 1. Read on the chair's record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`):
@@ -141,6 +142,10 @@ Units 3 to 6.
    seat or lane.
 2. `git fetch origin lane/look-notes-b-2026-12-15`, check out its tip, `npm ci`. The base figures above are yours (COMMON
    point 16 (d)) if the tip is this file's commit or a later one of this lane.
-3. Go on from the first unit the table above marks not begun. Unit 3: at most four pictures of the new Chronicle on the
-   lane's own tree in the site's own faces (T-31 point 6 (c)), and `OLD-NEW.md` beside STATE with the table WHAT THE OLD ONE
-   DID THAT THE NEW ONE DOES NOT.
+3. Go on from the first unit the table above marks not begun. THE PICTURE HARNESS (scratch, never committed): a
+   directory outside the repository holding `index.html`, a `main.jsx` that imports the tree's `src/index.css`,
+   `styles/a11y.css`, `styles/organic.css`, `styles/organicVars.css`, calls `emitCssTokens()` and mounts the tab (rows
+   built by `collectChronicle`, a `RealmEntityContext` with a small hand web), a `vite.config.mjs` merging the tree's
+   `vite.config.js` with `root`, `publicDir` the tree's `public`, `cacheDir`, the alias `@repo` to the tree and
+   `server.fs.strict` false; `node_modules` a link to the tree's. A Playwright script shoots at 1366 and 390, scale 2,
+   full page, after `document.fonts.ready`, saving only when the faces it uses are loaded by name.
