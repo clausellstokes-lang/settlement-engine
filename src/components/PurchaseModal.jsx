@@ -10,7 +10,6 @@
  *   40 credits / $19.99 ($0.50/ea, 50% off)
  */
 import { useState } from 'react';
-import { X } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { startCheckout, PRODUCTS } from '../lib/stripe.js';
 import { isConfigured } from '../lib/supabase.js';
@@ -20,7 +19,7 @@ import { useReferralIntent } from '../hooks/useReferralIntent.js';
 import { getTierDisplayName, getActivePacks } from '../config/pricing.js';
 import { t } from '../copy/index.js';
 import { GOLD, INK, INK_DEEP, MUTED, SECOND, BORDER, CARD, sans, serif_, SP, FS, swatch } from './theme.js';
-import IconButton from './primitives/IconButton.jsx';
+import Button from './primitives/Button.jsx';
 import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from './primitives/AvailableAtLaunchPill.jsx';
 import RedeemCodeField from './purchase/RedeemCodeField.jsx';
 import ReferralIntentField from './purchase/ReferralIntentField.jsx';
@@ -152,13 +151,10 @@ export default function PurchaseModal({ onClose }) {
           <h2 id="purchase-modal-title" style={{ margin: 0, fontSize: FS.xl + 1, fontFamily: serif_, fontWeight: 600 }}>
             {t('purchase.title')}
           </h2>
-          <IconButton
-            Icon={X}
-            label={t('common.close')}
-            onClick={onClose}
-            tone="ghost"
-            size="lg"
-          />
+          {/* The close prints its spoken name, in the band's own ink (LOOK SITE 2, the chair's ruling). */}
+          <Button variant="ghost" size="md" aria-label={t('common.close')} onClick={onClose} style={{ color: GOLD }}>
+            Close
+          </Button>
         </div>
 
         <div style={{ padding: `${SP.xxl}px ${SP.xl}px`, display: 'flex', flexDirection: 'column', gap: SP.lg }}>

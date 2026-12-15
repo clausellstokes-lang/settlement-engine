@@ -206,7 +206,6 @@ const GATE_PRIMITIVES = Object.freeze([
 const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/App.jsx',
   'src/components/AccountMenu.jsx',
-  'src/components/AuthModal.jsx',
   'src/components/BuyThisDossier.jsx',
   'src/components/CampaignSyncBanner.jsx',
   'src/components/ChroniclePanel.jsx',
@@ -222,7 +221,6 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/OutputContainer.jsx',
   'src/components/PostGenCoach.jsx',
   'src/components/PublicDossierView.jsx',
-  'src/components/PurchaseModal.jsx',
   'src/components/SessionEvictedBanner.jsx',
   'src/components/SettlementDetail.jsx',
   'src/components/SettlementsPanel.jsx',

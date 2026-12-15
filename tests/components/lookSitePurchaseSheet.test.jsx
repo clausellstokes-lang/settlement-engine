@@ -4,8 +4,8 @@
  *
  * Three icons leave the sheet (`PurchaseModal.jsx`), each beside words that say what it said or saying nothing: the one
  * before the packs' head, the one on each pack, the one before the failure's line. Form alone: every word, price,
- * pack, condition and call stays. The sheet's close keeps its drawn cross until the chair rules the STOP of icon-alone
- * controls, so this file counts every icon outside that one control.
+ * pack, condition and call stays. The sheet's close prints its word, "Close" (unit 2d, the chair's ruling of T-42
+ * point 4 (c)): no drawn icon is left anywhere on the sheet.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
@@ -34,18 +34,27 @@ import { t } from '../../src/copy/index.js';
 
 afterEach(cleanup);
 
-/** Every drawn icon outside the sheet's close. */
-const iconsOutsideClose = (root) => [...root.querySelectorAll('svg')]
-  .filter((svg) => !svg.closest(`button[aria-label="${t('common.close')}"]`));
+/** Every drawn icon on the sheet, its close included. */
+const drawnIcons = (root) => [...root.querySelectorAll('svg')];
 
 describe('the purchase\'s sheet draws no icon beside its words', () => {
   test('the packs\' head and each pack: words, no icon', () => {
     const { container } = render(<PurchaseModal onClose={() => {}} />);
-    expect(iconsOutsideClose(container).map((s) => s.getAttribute('class'))).toEqual([]);
+    expect(drawnIcons(container).map((s) => s.getAttribute('class'))).toEqual([]);
     expect(screen.getByText(t('purchase.packsHeading'))).toBeTruthy();
     for (const pack of Object.values(getActivePacks())) {
       expect(screen.getAllByText(String(pack.credits)).length).toBeGreaterThan(0);
     }
+  });
+
+  test('the close prints its word and closes', () => {
+    const onClose = vi.fn();
+    render(<PurchaseModal onClose={onClose} />);
+    const close = screen.getByRole('button', { name: t('common.close') });
+    expect(close.textContent.trim()).toBe('Close');
+    expect(close.querySelector('svg')).toBeNull();
+    fireEvent.click(close);
+    expect(onClose).toHaveBeenCalled();
   });
 
   test('the failure\'s line: its words, no icon', async () => {
@@ -54,6 +63,6 @@ describe('the purchase\'s sheet draws no icon beside its words', () => {
     fireEvent.click(screen.getAllByRole('button').find((b) => (b.getAttribute('aria-label') || '').startsWith(`Buy ${firstPack.credits} credits`)));
     const line = await screen.findByText(t('purchase.failureMessage'));
     expect(line.parentElement.querySelector('svg'), 'no icon before the failure').toBeNull();
-    expect(iconsOutsideClose(container)).toEqual([]);
+    expect(drawnIcons(container)).toEqual([]);
   });
 });

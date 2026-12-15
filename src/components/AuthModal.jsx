@@ -14,10 +14,9 @@
  * This file is now just modal chrome.
  */
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
 import { GOLD, INK, INK_DEEP, BORDER, CARD, serif_, SP, FS } from './theme.js';
 import { t } from '../copy/index.js';
-import IconButton from './primitives/IconButton.jsx';
+import Button from './primitives/Button.jsx';
 import AuthPanel from './auth/AuthPanel.jsx';
 import { SheetRefusal, SheetAlert } from './auth/sheetControls.jsx';
 import { passwordSetNoticePending, clearPasswordSetNotice } from './auth/passwordSetNotice.js';
@@ -124,7 +123,10 @@ function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed
           <h2 id="auth-modal-title" style={{ margin: 0, fontSize: FS.xl + 1, fontFamily: serif_, fontWeight: 600 }}>
             {(HEADING[mode] || HEADING.signin)()}
           </h2>
-          <IconButton Icon={X} label={t('common.close')} onClick={onClose} tone="ghost" size="lg" />
+          {/* The close prints its spoken name, in the band's own ink (LOOK SITE 2, the chair's ruling). */}
+          <Button variant="ghost" size="md" aria-label={t('common.close')} onClick={onClose} style={{ color: GOLD }}>
+            Close
+          </Button>
         </div>
 
         <div style={{

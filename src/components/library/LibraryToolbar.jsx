@@ -26,7 +26,6 @@ import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { settlementSignals, needsAttention, healthPip } from '../settlements/livingWorldSignals.js';
 import { isDestroyedRow } from '../map/heraldRegister.js';
 import Button from '../primitives/Button.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import Segmented from '../primitives/Segmented.jsx';
 import BottomSheet from '../primitives/BottomSheet.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -288,7 +287,7 @@ export default function LibraryToolbar({
             style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
           />
           {query && (
-            <IconButton glyph="×" label="Clear search" tone="ghost" size="sm" onClick={() => setQuery('')} />
+            <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
           )}
         </div>
       </div>
@@ -328,7 +327,7 @@ export default function LibraryToolbar({
             style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
           />
           {query && (
-            <IconButton glyph="×" label="Clear search" tone="ghost" size="sm" onClick={() => setQuery('')} />
+            <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
           )}
         </div>
 
@@ -436,13 +435,7 @@ export default function LibraryToolbar({
           }}
         />
         {query && (
-          <IconButton
-            glyph="×"
-            label="Clear search"
-            tone="ghost"
-            size="sm"
-            onClick={() => setQuery('')}
-          />
+          <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
         )}
       </div>
 

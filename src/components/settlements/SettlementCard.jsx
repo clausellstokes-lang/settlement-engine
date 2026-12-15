@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, useState, useRef, useEffect } from 'react';
-import {FolderOpen, ArrowRight, Unlock, BookMarked, ChevronDown, FileText, Flame} from 'lucide-react';
+import {FolderOpen, ArrowRight, Unlock, BookMarked, FileText, Flame} from 'lucide-react';
 
 // The type-the-name destruction confirm. Lazy: a Library page that never opens
 // the row pays nothing for it (mirrors the frozen-export PDF boundary below).
@@ -20,7 +20,6 @@ import HealthPip from './HealthPip.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
 import { emblem } from '../../design/organic/ornament/compose.js';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
@@ -560,14 +559,16 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               {/* Overflow: campaign / canonize — infrequent, disclosed. */}
               {active && (
                 <div ref={menuRef} style={{ position:'relative' }}>
-                  <IconButton
-                    Icon={ChevronDown}
-                    label="More actions"
-                    tone="ghost"
-                    size="md"
-                    pressed={menuOpen}
+                  {/* The overflow prints the first word of its spoken name (LOOK SITE 2, the chair's ruling). */}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label="More actions"
+                    aria-pressed={menuOpen}
                     onClick={() => setMenuOpen(o => !o)}
-                  />
+                  >
+                    More
+                  </Button>
                   {/* Floating chrome separates by its STRONG RULE, not a lift — the
                       MoreMenu popover's ruled treatment (WorldMapToolbar, C5-a·iii).
                       Print has no z-axis; the drop shadow and its rgba went with it. */}

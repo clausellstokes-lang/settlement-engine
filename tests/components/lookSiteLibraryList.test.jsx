@@ -6,10 +6,11 @@
  * row, the phone's stack), draws no rounded box: its strip, its search box and its sort box stand square, each box's
  * hairline kept. On a saved settlement's row (`settlements/SettlementCard.jsx`) the clock beside the saved date leaves,
  * since the date says it, and the round dot beside the health word (`settlements/HealthPip.jsx`) leaves, since the word
- * says it. Every word and control stays.
+ * says it. Every word and control stays. Two icon-alone controls print a word (unit 2d, the chair's ruling of T-42 point
+ * 4 (c)): a row's overflow "More" (spoken "More actions") and the search's "Clear" (spoken "Clear search").
  */
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import LibraryToolbar from '../../src/components/library/LibraryToolbar.jsx';
 import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
@@ -101,4 +102,32 @@ describe('a saved settlement\'s row: the words stand without their icons', () =>
     expect(screen.getByText('Greenhollow')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Open Greenhollow' })).toBeTruthy();
   });
+
+  test('the overflow prints "More" and opens its menu as before', () => {
+    setViewportWidth(1024);
+    render(<table><tbody><SettlementCard s={save} {...props} /></tbody></table>);
+    const more = screen.getByRole('button', { name: 'More actions' });
+    expect(more.textContent.trim()).toBe('More');
+    expect(more.querySelector('svg')).toBeNull();
+    expect(more.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.queryByRole('menu')).toBeNull();
+    fireEvent.click(more);
+    expect(screen.getByRole('menu')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'More actions' }).getAttribute('aria-pressed')).toBe('true');
+  });
+});
+
+describe('the search\'s clear prints "Clear" on the three faces', () => {
+  const faces = [['search alone', 1024, { minimal: true }], ['the desk\'s row', 1024, {}], ['the phone\'s stack', 390, {}]];
+  for (const [name, width, overrides] of faces) {
+    test(name, () => {
+      setViewportWidth(width);
+      const setQuery = vi.fn();
+      render(<LibraryToolbar {...toolbarProps({ query: 'green', setQuery, ...overrides })} />);
+      const clear = screen.getByRole('button', { name: 'Clear search' });
+      expect(clear.textContent.trim()).toBe('Clear');
+      fireEvent.click(clear);
+      expect(setQuery).toHaveBeenCalledWith('');
+    });
+  }
 });

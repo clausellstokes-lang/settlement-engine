@@ -20,7 +20,6 @@ import Button from '../primitives/Button.jsx';
 import FounderBadge from '../primitives/FounderBadge.jsx';
 import FounderCreditToggle from './FounderCreditToggle.jsx';
 import FounderChairBio from './FounderChairBio.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import AccountIdentitySection from './AccountIdentitySection.jsx';
 import { GOLD, INK, MUTED, SECOND, BORDER, CARD, SLATE_DEEP, sans, serif_, SP, FS, swatch } from '../theme.js';
@@ -108,34 +107,39 @@ export default function AccountProfileSection({
                   // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline name editor when it opens
                   autoFocus
                 />
-                <IconButton
-                  glyph="✓"
-                  label="Save name"
+                {/* Each control prints the first word of its spoken name, in the shared button's quiet form
+                    (an icon-alone control prints a word: the chair's ruling, LOOK SITE 2). */}
+                <Button
+                  variant="ghost"
+                  size="md"
+                  aria-label="Save name"
                   onClick={handleSaveName}
                   disabled={nameSaving}
-                  tone="ghost"
-                  size="lg"
-                />
-                <IconButton
-                  glyph="×"
-                  label="Cancel editing"
+                >
+                  Save
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="md"
+                  aria-label="Cancel editing"
                   onClick={() => setEditingName(false)}
-                  tone="danger"
-                  size="lg"
-                />
+                >
+                  Cancel
+                </Button>
               </>
             ) : (
               <>
                 <span style={{ fontSize: FS.xl, fontWeight: 700, color: INK, fontFamily: serif_ }}>
                   {auth.displayName || t('account.setDisplayName')}
                 </span>
-                <IconButton
-                  glyph="✎"
-                  label="Edit name"
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label="Edit name"
                   onClick={() => { setNameInput(auth.displayName || ''); setEditingName(true); }}
-                  tone="ghost"
-                  size="md"
-                />
+                >
+                  Edit
+                </Button>
               </>
             )}
           </div>

@@ -46,3 +46,41 @@ holds and are unchanged.
 WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Read from the old and the new markup: no word, link, button,
 handler or element moves; only corners, shadows, fills and borders of the boxes and labels named, and the tab's
 underline drawn as a border instead of an inset shadow.
+
+# LOOK SITE 2: OLD AND NEW, IN WORDS
+
+## Unit 2a: the account's pages
+
+What changes for a person: every box on the account's pages (Profile, Security, Subscription, Messages, Support, Data,
+Preferences) has square corners. The four switches under Privacy and analytics are square, the bar and its sliding
+block; they turn on and off as before.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Read from the markup: the card loses its 12px corner; each
+switch's track its 12px corner and its knob its round; role, name, state, press and colours unchanged.
+
+## Unit 2b: a saved settlement's list in the Library
+
+What changes for a person: the search, the sort and the strip around them have square corners. On each saved row the
+small clock before the date is gone, and so is the coloured dot before the health word ("Strained"); the word keeps
+its colour.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: the dot gave the band's colour a second, larger mark beside the word;
+the word now carries the colour alone. Nothing else.
+
+## Unit 2c: the purchase's sheet
+
+What changes for a person: the small icons before "Narrative credit packs", on each pack and before an error line are
+gone. Every pack, figure, price, mark and line stays.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none.
+
+## Unit 2d: an icon-alone control prints a word
+
+What changes for a person: where a control was only a symbol, it now says a short word: "Edit", "Save" and "Cancel"
+for the profile's name; "Show" and "Hide" at the end of a password field; "Close" on the sign-in's and the purchase's
+sheets; "More" on a Library row; "Clear" in the Library's search once something is typed. Each does exactly what it
+did, and a screen reader hears the same name as before. Once a password is shown, its text no longer runs under the
+"Hide" control.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: "Cancel" on the profile's name was drawn in red; it is now in the quiet
+ink like its neighbours. Nothing else.

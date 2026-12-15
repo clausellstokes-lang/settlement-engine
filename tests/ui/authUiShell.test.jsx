@@ -50,12 +50,14 @@ describe('AuthPageShell — the wordmark home link (#7)', () => {
 });
 
 describe('Input — the password toggle sits at the 44px target (#7)', () => {
-  test('the show/hide toggle is a 44px icon button, not 36px', () => {
+  test('the show/hide toggle stands at the 44px target, not 36px', () => {
     render(<Input type="password" placeholder="Password" value="" onChange={() => {}} />);
     // The password field renders exactly one button — the reveal toggle.
     const toggle = screen.getByRole('button');
-    // IconButton size="xl" ⇒ a 44x44 desktop box (size="lg" would be 36).
-    expect(toggle.style.width).toBe('44px');
-    expect(toggle.style.height).toBe('44px');
+    // RE-AIMED BY FORM (LOOK SITE 2, the chair's ruling that an icon-alone control prints a word): the toggle is the
+    // word "Show" in the shared button's quiet form, held 44px tall at every width; its width is the word's, measured
+    // in the browser at 47 to 50px, never under the 44px it had.
+    expect(toggle.textContent).toBe('Show');
+    expect(toggle.style.minHeight).toBe('44px');
   });
 });

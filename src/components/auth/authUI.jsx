@@ -12,7 +12,6 @@ import {
   SP, FS, swatch, SLATE, SLATE_BG, FORM_MAX,
 } from '../theme.js';
 import DSButton from '../primitives/Button.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import Page from '../primitives/Page.jsx';
 import { t } from '../../copy/index.js';
 import { navigate } from '../../hooks/useRoute.js';
@@ -167,14 +166,17 @@ export function Input({ type = 'text', placeholder, value, onChange, onKeyDown, 
     <div style={{ position: 'relative' }}>
       {field}
       <div style={{ position: 'absolute', top: '50%', right: SP.xs, transform: 'translateY(-50%)' }}>
-        <IconButton
-          glyph={reveal ? '◉' : '◎'}
-          label={reveal ? t('auth.password.hide') : t('auth.password.show')}
-          tone="ghost"
-          size="xl"
-          pressed={reveal}
+        {/* The reveal prints the first word of its spoken name (LOOK SITE 2, the chair's ruling). */}
+        <DSButton
+          variant="ghost"
+          size="sm"
+          aria-label={reveal ? t('auth.password.hide') : t('auth.password.show')}
+          aria-pressed={reveal}
           onClick={() => setReveal(r => !r)}
-        />
+          style={{ minHeight: 44 }}
+        >
+          {reveal ? 'Hide' : 'Show'}
+        </DSButton>
       </div>
     </div>
   );

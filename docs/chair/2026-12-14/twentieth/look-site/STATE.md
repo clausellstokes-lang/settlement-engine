@@ -3,7 +3,7 @@
 Lane `lane/look-site-2026-12-14`, taken up at `af5b04192c2a6b12ef91a37c60e2d4f2a20c6b99` (LOOK SITE 1's close, read by
 name at 03:25 UTC on 2026-12-15). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-2.txt` on the
 chair's record (sha256 `991adabc...f935a3`), by pointer to `START-LOOK-SITE-1.txt` and `LOOK-ALL-COMMON.txt`, under
-`COMMON-TWENTIETH.md`; the picture rule is T-32 point 3. Written 03:43 UTC on 2026-12-15.
+`COMMON-TWENTIETH.md`; the picture rule is T-32 point 3. Written 04:23 UTC on 2026-12-15.
 
 ## UNITS
 
@@ -13,8 +13,9 @@ chair's record (sha256 `991adabc...f935a3`), by pointer to `START-LOOK-SITE-1.tx
 | 2 | the walk of the signed-in pages: the table by message, then the cures | TABLE SENT 03:40 UTC; cures below |
 | 2a | the account's pages: the section card and the four consent switches square | PUSHED `0059e3c21a12` |
 | 2b | the Library's saved list: the toolbar's boxes square; the clock and the health dot leave | PUSHED `6f199f2257` |
-| 2c | the purchase's sheet: its three decorative icons leave | BUILT, this commit |
-| 2-STOP | icon-alone controls (Profile's edit glyphs, the password's reveal, a row's "More actions", the sheets' close) | SENT TO THE CHAIR, one proposal; waiting |
+| 2c | the purchase's sheet: its three decorative icons leave | PUSHED `49cd4f8e98` |
+| 2-STOP | icon-alone controls (Profile's edit glyphs, the password's reveal, a row's "More actions", the sheets' close) | RULED, T-42 point 4 (c) |
+| 2d | the ruled words: Edit, Save, Cancel; Show, Hide; More; Close; and the search's Clear | BUILT, this commit, with unit 2's pictures |
 | 3 | the walk of the header's and footer's other pages, a desk's and a phone's width: table, then cures | not begun |
 
 ## THE WALK'S TABLE (unit 2, as sent)
@@ -74,6 +75,42 @@ the first paint: named, not cured.
   both; restored, sha256 shown equal. Named runs after: the eight files that import the sheet, the voice walker and
   the kill list: green.
 
+## UNIT 2d, AN ICON-ALONE CONTROL PRINTS A WORD (T-42 point 4 (c))
+
+The word is the shortest plain word its spoken name begins with; each spoken name is unchanged by one letter. Each is
+the shared button (`primitives/Button.jsx`) in its quiet form (`variant="ghost"`); handler, condition, place and order
+in the tab sequence unchanged.
+
+| where (file) | old (drawn) | new (printed) | spoken name, unchanged |
+|---|---|---|---|
+| Profile, at rest (`account/AccountProfileSection.jsx`) | ✎ | Edit | Edit name |
+| Profile, editing | ✓ | Save | Save name |
+| Profile, editing | × (red tone) | Cancel (the quiet ink) | Cancel editing |
+| Sign-in and sign-up, the password (`auth/sheetControls.jsx`) | ◎ / ◉ | Show / Hide | Show password / Hide password |
+| The auth pages' password field, as on Set a new password (`auth/authUI.jsx`) | ◎ / ◉ | Show / Hide | Show password / Hide password |
+| The sign-in's sheet's close (`AuthModal.jsx`) | a drawn cross | Close, in the band's own gold | Close |
+| The purchase's sheet's close (`PurchaseModal.jsx`) | a drawn cross | Close, in the band's own gold | Close |
+| A Library row's overflow (`settlements/SettlementCard.jsx`) | a drawn chevron | More | More actions |
+| The Library's search, once typed, on its three faces (`library/LibraryToolbar.jsx`) | × | Clear | Clear search |
+
+- THE FLOOR: the reveal stands 44px tall at every width (its own `minHeight`), as the 44px box it replaces; its width
+  is the word's, 47 to 50px. Every other word takes the shared button's own floor (32 or 40px at a desk's width, 44px
+  at a phone's).
+- THE TYPED WIDTH, MEASURED IN THE BROWSER before (a worktree at the base on its own server) and after, at 390 and
+  1366, in the sign-in and the sign-up: at rest 239px and 308px before and after, the word 3px and 6px clear of the
+  typed text. FOUND, ON THE BASE TOO: once revealed, the field became a text input and a wider rule of the create
+  forms' sheet took the reveal's room away, so the reveal covered 35px of typed text (33 after the word). CURED in the
+  sign-in's own sheet (`src/styles/signinSheet.css`, one selector added for the room): revealed, 239px and 308px,
+  the word 9px and 11px clear. On Set a new password: 280px and 390px before and after, 3px and 6px clear.
+- THE SECURITY FOLDER: no case imports these parts; the five that name the purchase's path in the store were run by
+  name before and after: the same one red both times (`logMask.pglite`, a 20s timeout in one case), the rest green.
+- Tests: `tests/components/lookSiteIconWords.test.jsx` (new, 5 cases: the profile at rest and editing, both reveals,
+  the sign-in's close): red on the base (5 of 5), green after; two plants (the reveal's glyph back, the close's cross
+  back as a glyph) reddened their cases; restored, sha256 shown equal. `lookSitePurchaseSheet.test.jsx` gains the
+  close's case and now counts every icon on the sheet; `lookSiteLibraryList.test.jsx` gains "More" and "Clear" on
+  three faces. Named runs after: the 78 files that name these parts, my own files and the kill list: green but the
+  base's own reds, each the same at the base (the census's rows; `rawButtonBaseline`, the Services tab's raw button).
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -81,6 +118,11 @@ the first paint: named, not cured.
 | `tests/components/accountSectionCard.test.jsx` | "sits on an opaque, bordered, rounded card"; `borderRadius` not empty | "square card"; `borderRadius` empty | a re-aim of form: the same card, its corner now none |
 | `tests/design/deepCraftKillList.test.js` | `borderRadius: 58` | `borderRadius: 55` | unit 2a strikes the card's corner and the switch's two; a ceiling that falls |
 | `tests/design/deepCraftKillList.test.js` | `borderRadius: 55` | `borderRadius: 47` | unit 2b strikes the toolbar's seven corners and the pip's dot; a ceiling that falls |
+| `tests/lint/lucideTotality.test.js` | `FROZEN_DIRECT_IMPORTERS` holds `AuthModal.jsx`, `PurchaseModal.jsx` | both rows out | unit 2d clears both files of their last icon; a shrink-only list shrinks |
+| `tests/ui/authUiShell.test.jsx` | "a 44px icon button": `style.width` and `style.height` 44px | "stands at the 44px target": the word "Show", `style.minHeight` 44px | a re-aim of form: the same 44px target, now a word |
+| `src/components/auth/*`, `AuthModal.jsx`, `PurchaseModal.jsx` | the closes' and reveals' size | md for the closes and the profile's Save and Cancel, sm for the rest | (choice) the size nearest the icon button it replaces |
+| `AuthModal.jsx`, `PurchaseModal.jsx` | the cross in the icon button's ghost ink | the word in the band's own gold (`GOLD`, the title's ink) | (choice) the quiet form reads on the dark band only in the band's own ink |
+| `LibraryToolbar.jsx` | the search's × | Clear | (choice) T-42 point 4 (c)'s rule applied to the one control my late row named; told to the chair at 04:00 UTC |
 
 ## FOR THE JOINER (LOOK SITE 2)
 
@@ -89,7 +131,10 @@ Files outside docs: `src/components/account/AccountSection.jsx`, `src/components
 `tests/design/deepCraftKillList.test.js` (one ceiling); `src/components/library/LibraryToolbar.jsx`,
 `src/components/settlements/SettlementCard.jsx`, `src/components/settlements/HealthPip.jsx`,
 `tests/components/lookSiteLibraryList.test.jsx` (new); `src/components/PurchaseModal.jsx`,
-`tests/components/lookSitePurchaseSheet.test.jsx` (new). The base's reds are LOOK SITE 1's, listed below.
+`tests/components/lookSitePurchaseSheet.test.jsx` (new); unit 2d: `src/components/account/AccountProfileSection.jsx`,
+`src/components/auth/sheetControls.jsx`, `src/components/auth/authUI.jsx`, `src/components/AuthModal.jsx`,
+`src/styles/signinSheet.css`, `tests/components/lookSiteIconWords.test.jsx` (new), `tests/lint/lucideTotality.test.js`
+(two rows out), `tests/ui/authUiShell.test.jsx` (one re-aim). The base's reds are LOOK SITE 1's, listed below.
 
 ## FOR THE READER (LOOK SITE 2)
 
@@ -101,7 +146,7 @@ The kill list's borderRadius ceiling falls, 58 to 55 (unit 2a), then to 47 (unit
 
 ## NOT BUILT, BY NAME (LOOK SITE 2)
 
-The STOP's cure (on the chair's word), unit 3, the pictures.
+Unit 3.
 
 ## RESUME PLAN (LOOK SITE 2)
 
@@ -114,8 +159,8 @@ The STOP's cure (on the chair's word), unit 3, the pictures.
    .setAuthModalOpen(true)` (signed out) and `.setPurchaseModalOpen(true)`. A saved town: drive /create as that spec
    does, press "Save to Library", and copy `dnd_settlement_saves`; six copies with new ids show the full toolbar. Use
    `/opt/pw-browsers/chromium` with `--headless=new --no-sandbox`.
-3. Go on at the first row of UNITS not marked BUILT or SENT. Read the chair's record for a ruling of the STOP before
-   building its cure.
+3. Go on at the first row of UNITS not marked BUILT, PUSHED, SENT or RULED. My measure scripts were in scratch and are
+   lost: write one that reads each drawn element's computed corners, shadow and box, every svg and every lone glyph.
 4. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair in
    one line.
 
@@ -260,7 +305,18 @@ Nothing yet: no size, pin or first-paint figure moved in unit 1 (one style value
 
 Unit 5 (the walk of the pages the chair could not open signed out), not begun: this seat closed at its line.
 
-## PICTURES (proof, new form only, the site's own faces asserted before each shot)
+## PICTURES OF LOOK SITE 2 (proof, new form only, signed in by the mock key; Nunito and the serif asserted loaded)
+
+- `pictures/s2-u2-account-profile-1366.png`: Profile: the card square, "Edit" beside the name.
+- `pictures/s2-u2-account-data-390.png`: Data at a phone's width: the four consent switches square, track and knob.
+- `pictures/s2-u2-signin-390.png`: the sign-in's sheet at a phone's width: "Show" at the password's end, "Close" in
+  the band (drawn with the focus's ring, the sheet's first stop).
+- `pictures/s2-u2-purchase-1366.png`: the purchase's sheet over the Library: no icon by the head or on a pack,
+  "Close" in the band; the launch marks stay.
+- `pictures/s2-u2-library-1366.png`: the Library with six saves: the toolbar square, each row's date with no clock and
+  its health word with no dot, "More" pressed and its menu open.
+
+## PICTURES (LOOK SITE 1's: proof, new form only, the site's own faces asserted before each shot)
 
 - `pictures/u2-library-1366.png`: the Library signed out: "SAMPLE" a word beside each name, no stripe, the hairline
   kept, the buttons square (unit 1).
