@@ -122,6 +122,12 @@ const BLOTS = {
   gold: SEPIA, // every gold is an action here; a chosen option is drawn by its aria state (U4)
   danger: { ink: 'var(--oc-btn-blotred)', words: 'var(--oc-btn-blotredink)' },
 };
+// THE CHOSEN AND THE UNCHOSEN (B4, U4): among square buttons that are the options of one choice (aria-pressed,
+// aria-checked or aria-selected on a variant that draws a square), only the chosen one is a blot, in black; an
+// unchosen option is plain words in the body's ink, its box, hover, ring, cursor and press target its own. A lone
+// toggle follows the same rule. A variant that draws no square (ghost) stays as it is in either state.
+const CHOSEN = { ink: 'var(--oc-btn-blotchosen)', words: 'var(--oc-btn-blotchosenink)' };
+const UNCHOSEN = { border: '1px solid transparent', '--sf-btn-bg': 'transparent', color: 'var(--oc-ink-body)', opacity: 1 };
 // Not pressable (disabled, busy): a faint wash, the words readable on it (a price or a state stays legible).
 const WASH = { ink: 'var(--oc-btn-blotwash)', words: 'var(--oc-btn-blotwashink)' };
 // A use that brings a look of its own (a class with its own sheet, or a background or a border through `style`) keeps
@@ -179,7 +185,11 @@ export default function Button({
   const launch = variant === 'launch' || carriesLaunchPill(children);
   const v = launch ? VARIANTS.launch : (VARIANTS[variant] || VARIANTS.secondary);
   const kind = VARIANTS[variant] ? variant : 'secondary';
-  const blot = !ownLook(className, style) && (launch || !!BLOTS[kind]);
+  const own = ownLook(className, style);
+  const pickState = rest['aria-pressed'] ?? rest['aria-checked'] ?? rest['aria-selected'];
+  const pick = !own && !launch && kind !== 'ghost' && pickState !== undefined && pickState !== null;
+  const chosen = pick && (pickState === true || pickState === 'true' || pickState === 'mixed');
+  const blot = !own && (launch || (pick ? chosen : !!BLOTS[kind]));
   const s = SIZES[size] || SIZES.md;
   // Mobile-only 44px tap floor (at-the-table reachability). Desktop density is
   // unchanged: the existing SIZES.minHeight (sm 32 / md 40 / lg 44) win there.
@@ -192,7 +202,7 @@ export default function Button({
   // lucide icons render only inside the map's Provider.
   const iconsOn = useIconsOn();
   const Icon = busy ? <Loader2 className="sf-spin" size={s.icon} /> : (iconsOn ? icon : null);
-  const ink = blot && !launch ? (inert ? WASH : BLOTS[kind]) : null;
+  const ink = blot && !launch ? (inert ? WASH : (pick ? CHOSEN : BLOTS[kind])) : null;
 
   return (
     <button
@@ -235,6 +245,7 @@ export default function Button({
           color: ink.words,
           opacity: 1,
         } : null),
+        ...(pick && !chosen ? { ...UNCHOSEN, ...(inert ? { color: WASH.words } : null) } : null),
         ...style,
         // THE LAUNCH SKIN, TWO BACKGROUND LAYERS ON ONE ELEMENT, AFTER THE CALLER'S STYLE
         // (a purchase button wears the register whatever look its site gave it). The first
