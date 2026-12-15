@@ -14,6 +14,10 @@ corner card is NEXT STEPS 2's; BOX FOLDS 1 folds the box and removes "Hide"; S3'
   that commit touched with `dossierBookmarks`, `dossierBookmarksSide`, `sectionListLive`, `dossierBarLive`: 143 of 143; browser
   (a scratch config, a clean worktree at the merge): `draft-actions-box`, `draft-verbs-box`, `edit-mode-verbs-in-the-box`,
   `bookmarks-one-spot`, `dossier-bookmarks-box`, `saved-bar-name-first`: 37 of 37. No word of this seat's.
+- S0 COMPLETED AT FRAME WORDS 1's SECOND COMMIT `f93b55df335c5be83b5d71ef1ef26d57b4908368` (the tip the chair named by message at
+  18:09 UTC, read on the record at 19:05 UTC, X-4 point 3 (h)): git's own merge, no meeting. RUN: the six unit files it touched
+  (`actionsPanelRelocation`, `doorsGuideHowToUse`, `draftActionsInTheBox`, `dossierRailLive`, `editModeVerbsInTheBox`,
+  `wizardOutputToolbar`) 70 of 70; browser `edit-mode-verbs-in-the-box` and `draft-verbs-box` 11 of 11.
 - (a) "Top": BUILT (below). S3, 2b in S3's form, S4, the two reds: NOT YET BUILT (the RESUME PLAN at this record's foot).
 
 ## (a) "TOP", THE SECTION LIST'S FIRST ENTRY (X-2 point 3 (b) (ii))
