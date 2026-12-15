@@ -121,8 +121,6 @@ const RULED = Object.freeze({
     'prose — a BulletRow holding the red flag as a sentence, same row component as the hooks.',
   'src/components/new/tabs/DMCompassTab.jsx :: markers':
     'prose — a BulletRow holding a concrete scene detail to read aloud at the table.',
-  'src/components/new/tabs/DMCompassTab.jsx :: points':
-    'prose — a friction point is a name and then the grievance, which is a sentence.',
   'src/components/new/tabs/WarTab.jsx :: beliefs':
     'prose — what this town believes of one neighbour, as a clause with two band words and a '
     + 'heard-how-long-ago tail.',
@@ -230,6 +228,9 @@ const RULED = Object.freeze({
   'src/components/new/tabs/CrisisTab.jsx :: roster':
     'inline-run — the rows are the <option>s of the cast editor\'s two <select>s: each control is one line '
     + 'on the page and the browser draws its list, so there is nothing to column.',
+  'src/components/new/tabs/CrisisTab.jsx :: CRISIS_ROLES':
+    'inline-run (LOOK SUMMARY 3): the rows are the <option>s of the cast editor\'s role <select>; the control is one '
+    + 'line on the page and the browser draws its list, so there is nothing to column.',
 });
 
 // ── the walk ─────────────────────────────────────────────────────────────────

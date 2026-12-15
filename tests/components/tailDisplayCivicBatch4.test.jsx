@@ -29,7 +29,7 @@ afterEach(cleanup);
 /** @param {any} s */
 function rulingWord(s) {
   const { container } = render(<SubstrateTab settlement={s} />);
-  const row = [...container.querySelectorAll('[data-substrate-row]')].find((r) => r.firstChild?.textContent === 'Ruling authority');
+  const row = [...container.querySelectorAll('[data-substrate-row]')].find((r) => r.firstChild?.textContent === 'Ruling authority:'); // the label with the owner's colon (LOOK SUMMARY 2)
   const word = row ? row.lastChild.textContent : null;
   cleanup();
   return word;
