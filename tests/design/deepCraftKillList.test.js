@@ -298,7 +298,9 @@ const CEILINGS = Object.freeze({
   // shared card (Card.jsx) left its rounded corner and its ELEV[1] lift for an entry ruled by the page's hairline;
   // nothing rounded or lifted added; a shrink, banked. 76 -> 75 on 2026-12-15, LOOK PANELS 5 unit 2 (measured by this
   // walk on its own lane): the shared badge (Badge.jsx) left its rounded chip for a word in the page's inks; a shrink, banked.
-  borderRadius: 75,     // the rounded-card tell — plates are rule-framed, not rounded
+  // 75 -> 74 on 2026-12-15, LOOK PANELS 5 unit 3 (measured by this walk on its own lane): the shared pill (Pill.jsx) left
+  // its rounded corner for a word on the paper; a shrink, banked.
+  borderRadius: 74,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery

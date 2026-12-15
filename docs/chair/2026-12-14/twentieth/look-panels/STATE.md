@@ -95,6 +95,23 @@ Brotli 344,605.
 - NOT YET DONE for this unit: the look at Home (the state's badge and the population's badge both in the new form); it
   goes with the pictures.
 
+### P5-3, THE SHARED PILL (`primitives/Pill.jsx`)
+
+- MEASURED: two callers, both on the Account page (`account/AccountMessagesSection.jsx`, the message's class;
+  `account/AccountTickets.jsx`, a ticket's status), each handing a ground and an ink. The PDF's sections import the PDF's
+  own pill (`src/pdf/primitives/Pill.jsx`), not this one: untouched. None under the map; no reader's page mounts it.
+- BUILT: a word in the run of the line, as the badge: the handed ground is no longer drawn (the prop kept in the
+  signature so it is not spread onto the span), no corner, no side inset; the handed ink stays (the page's existing ink),
+  the root's secondary ink when none is handed; the icon's gate, the corner layout and a caller's style unchanged. No
+  caller's file touched; no word moves.
+- Guard `tests/components/lookPanelsPill.test.jsx` (3 cases) red 2 of 3 at `440b42d4` (the gate's case green), green
+  after; plant (the handed ground drawn again) reddened 1, out, `Pill.jsx` sha256 equal
+  (`c2c36de5af1cac28adb61d44283bc281c6dd0f30229f46faf060dc8bdfc9e779`).
+- NAMED, 9 files (318 cases): at the tip and at `440b42d4` compared by name. Red at both, the base's own:
+  `phoneChromeFloor.census` 2. New at the tip: the kill list's borderRadius 75 to 74, a fall, banked. No security case
+  names the pill or its callers; no line under the security folder changed.
+- THE DEVICES' COUNTER after P5-3: 39 lines, identical to P5-1's.
+
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 5
 
 | file | old | new | cause |
@@ -107,6 +124,8 @@ Brotli 344,605.
 | `tests/design/deepCraftKillList.test.js` tintedCallouts | 156 | 148 | P5-2: the badge's tinted grounds, eight lines (two of its import, six of its tones) |
 | P5-2, the inks by tone | | | a choice of two honest readings: gold and warning the entry's brown, danger the rubric, success the deepest ink, info the strong ink, neutral, muted and AI the secondary ink |
 | P5-2, the remove | "×" | "Remove" (outside the map's gate) | the glyph was the control's only face; no caller hands it today |
+| `tests/design/deepCraftKillList.test.js` borderRadius | 75 | 74 | P5-3: the pill's corner |
+| P5-3, the handed ink | | | a choice of two honest readings: the caller's ink stays (the page's existing ink, no caller's file touched), the handed ground goes |
 
 ### FOR THE JOINER (LOOK PANELS 5)
 
@@ -120,6 +139,9 @@ Brotli 344,605.
 | `tests/components/lookPanelsBadge.test.jsx` | new: P5-2's guard |
 | `tests/design/deepCraftKillList.test.js` | P5-2: borderRadius 76 to 75, tintedCallouts 156 to 148 |
 | `tests/components/createFormFrame.disclosureDefault.base.json`, `tests/components/primitives/editorHalo.test.jsx` | P5-2: the badge's style segment in three captures, taken again once (signed by the chair) |
+| `src/components/primitives/Pill.jsx` | P5-3: a word on the paper; the handed ground not drawn |
+| `tests/components/lookPanelsPill.test.jsx` | new: P5-3's guard |
+| `tests/design/deepCraftKillList.test.js` | P5-3: borderRadius 75 to 74 |
 
 ## LOOK PANELS 4 (the successor, seated at about 09:45 UTC on 2026-12-15)
 
@@ -675,10 +697,11 @@ A settlement's page is outside the word pass. The chair's newest entry when this
 `lane/chair-2026-11-08` at `7e20d8e7658b9563a484264dae0eacdcda343573`. Step 6 (the plain pass) is NOT in the order
 of T-50 point 3 (b): the word pass waits for the look joined (T-49 point 12 (b)).
 LOOK PANELS 5 (the seating message of the twenty-first chair, point 5, is the order): step 4, THE REGENERATION CARD,
-DONE (P5-1 above). THE BADGE, DONE (P5-2, its stop ruled; the ruling's point (2) binds units 4 and 6). NEXT, in order, each a commit pushed alone with one line to the chair (session
+DONE (P5-1 above). THE BADGE, DONE (P5-2, its stop ruled; the ruling's point (2) binds units 4 and 6). THE PILL, DONE (P5-3).
+NEXT, in order, each a commit pushed alone with one line to the chair (session
 `session_019yED1Q88q87QZZumdG6rAK`), red first in `tests/components/lookPanels<Part>.test.jsx` with one plant, the
 devices' counter measured after each (a scratch config outside the repository with `chaiConfig.truncateThreshold: 0`
-prints its lines whole) and listed above: the pill; the
+prints its lines whole) and listed above: the
 disclosure; the empty state; the bottom sheet; the stat; the share's panel (presentation alone; the two security cases
 naming `ShareToGallery` by name before and after, never re-aimed; every line a maker reads there listed first and
 shown after exactly as before); the fault at 390 on the Library's campaign folder head (`settlements/CampaignFolder.jsx`);
