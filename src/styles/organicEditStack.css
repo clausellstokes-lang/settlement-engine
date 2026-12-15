@@ -18,3 +18,8 @@
 .lk-edit-state__value { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); font-variant-numeric: tabular-nums; }
 .lk-edit-state__note { margin-top: 0.15rem; font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); }
 .lk-edit-state__more { margin-top: 0.4rem; font-size: var(--lk-t4); }
+
+/* A panel's head line (settlement/AIInlineCard.jsx): its label in the kit's rubric capitals, a verb at the line's end. */
+.lk-edit-headline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.lk-edit-kicker { flex: 1 1 auto; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); }
+.lk-edit-line { margin: 0.2rem 0 0.4rem; font-size: var(--lk-t4); color: var(--_ink-body); }

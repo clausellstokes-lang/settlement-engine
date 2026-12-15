@@ -6,3 +6,4 @@ walk of each. The chair takes the owner's pictures itself (T-32 point 3 (b)).
 | panel | what changes for a person | what the old one did that the new one does not |
 |---|---|---|
 | the system state bar (Edit face) | the four dimensions stand as ruled rows on the page's paper, each label in rubric capitals, its word with a thin graduated rule, its figure beside; no card, no tile, no coloured bar | the band word took its band's colour (now the page's strong ink); the tiles stood two abreast at every desk width (now two abreast where the panel is wide enough, by the page's own width) |
+| the narrator's inline card (Edit face) | the offer stands as a line of the page: its question in rubric capitals with "Dismiss this suggestion for the session" in words at its end, then "Polish with AI" as the page's main verb; no amber card | the card's amber ground and edge; the sparkle drawn on the polish; the dismiss drawn as a cross (now its name in words) |

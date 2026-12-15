@@ -7,8 +7,15 @@
  * after pressing "Edit Dossier" on a saved page is drawn with the kit's devices on a page of the kit (`lk-page`), its own
  * few rules in the lane's sheet (`src/styles/organicEditStack.css`). Every word, press, save and confirm is kept.
  */
-import { describe, test, expect, afterEach } from 'vitest';
+import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
+
+const storeState = vi.hoisted(() => ({ aiSettlement: null }));
+vi.mock('../../src/store/index.js', () => {
+  const useStore = (selector) => (selector ? selector(storeState) : storeState);
+  useStore.subscribe = () => () => {}; useStore.getState = () => storeState; useStore.setState = () => {};
+  return { useStore, default: useStore };
+});
 
 afterEach(cleanup);
 
@@ -70,5 +77,35 @@ describe('the system state bar (SystemStateBar.jsx :: SystemStateGrid) in the ne
     fireEvent.keyDown(rows[2], { key: 'Enter' });
     expect(rows[0].textContent).not.toContain('Drivers:');
     expect(rows[2].textContent).toContain('Raiders on the road');
+  });
+});
+
+describe("the narrator's inline card (AIInlineCard.jsx) in the new look", () => {
+  async function mount(extra = {}) {
+    const AIInlineCard = (await import('../../src/components/settlement/AIInlineCard.jsx')).default;
+    const onPolish = vi.fn();
+    const view = render(<AIInlineCard settlement={{ name: 'Home' }} onPolish={onPolish} {...extra} />);
+    return { view, onPolish, page: view.container.firstChild };
+  }
+
+  test('a page of the kit: its label, then its verbs; no card, no icon, no raw colour', async () => {
+    const { page } = await mount({ creditCost: '2' });
+    expect(page.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    expect(page.querySelectorAll('svg').length, 'no icon').toBe(0);
+    expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
+    expect(page.textContent).toContain('Want table-ready prose?');
+    expect(page.textContent).toContain('Costs 2 credits.');
+    expect(page.querySelectorAll('.lk-verb').length, 'the polish and the dismiss are verbs of the kit').toBe(2);
+  });
+
+  test('the polish calls its handler; the dismiss says its name in words and hides the card', async () => {
+    const { view, onPolish } = await mount();
+    fireEvent.click(view.getByRole('button', { name: 'Polish with AI' }));
+    expect(onPolish).toHaveBeenCalled();
+    const dismiss = view.getByRole('button', { name: 'Dismiss this suggestion for the session' });
+    expect(dismiss.textContent.trim()).toBe('Dismiss this suggestion for the session');
+    fireEvent.click(dismiss);
+    expect(view.container.textContent).toBe('');
   });
 });
