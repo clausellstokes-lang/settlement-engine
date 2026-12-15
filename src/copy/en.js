@@ -1313,8 +1313,8 @@ export const en = Object.freeze({
 
   // ── Export sheet (migrated from copy/strings.js `export.*`) ───────────────
   export: {
-    primaryCta: 'Export Dossier',
-    sheetTitle: 'Export Dossier',
+    primaryCta: 'Export dossier',
+    sheetTitle: 'Export dossier',
     variants: {
       draft_brief:     { label: 'Draft Brief',     desc: 'Quick prep doc. No timeline, no canon-only chapters.' },
       canon_dossier:   { label: 'Canon Dossier',   desc: 'Full campaign-ready document with current state and timeline.' },

@@ -8,7 +8,7 @@ import { BoxVerb } from './DraftActions.jsx';
  * (settlementDetail/SettlementDetailActions.jsx, and the strip's Revert to Raw) stand here as the box's actions, each with its own
  * words, condition, gate and handler as the strip drew them; its title is the kit's hint. THE RULED ORDER: Stop Editing first and
  * heaviest; the narrative's verb the box held already (`narrative`, the box's own); Revert to Raw on a narrated page (its
- * handler opens the host's own confirm); Session Mode; Export Dossier (the launch teaser where export is allowed, else the one-time
+ * handler opens the host's own confirm); Session Mode; Export dossier (the launch teaser where export is allowed, else the one-time
  * purchase by its own component); the Gallery's verb by its state. Export Image stays withheld. MARK CANON (a draft) OR RESET (canon,
  * not clock-bound) stand after Revert to Raw (DRAFT ACTIONS 7, unit (c), by the grant of X-2 point 3 (d)): the phase badge's own
  * verbs, drawn as the box's lines by its prop of form, each with its own confirm, handler, gate and words; the chip stands in the bar.
@@ -30,7 +30,7 @@ export function editModeActs(v, narrative) {
       hint: 'Shows this dossier for play at the table.' });
   }
   acts.push(v.exportAllowed
-    ? { id: 'edit-export', words: v.exporting ? 'Building PDF…' : 'Export Dossier', onAction: v.onOpenExportSheet, busy: v.exporting, hint: 'Export', gate: true }
+    ? { id: 'edit-export', words: v.exporting ? 'Building PDF…' : 'Export dossier', onAction: v.onOpenExportSheet, busy: v.exporting, hint: 'Export', gate: true }
     : { id: 'edit-buy', node: <BuyThisDossier settlement={v.settlement} saveId={v.saveId} as={BoxVerb} /> });
   if (v.saveId) {
     acts.push({ id: 'edit-share', words: 'Share',

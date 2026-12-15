@@ -8,8 +8,33 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
 
 ## WHERE THE LANE STANDS (DRAFT ACTIONS 8)
 - (0) THE ACTION LINE DRAWN AS A SECTION LINK: BUILT, pushed at `b3480b578814d3dd5f456e622a939ae7da0e468a` (below). (i) S4 "Change
-  settings": BUILT (below). (ii-a) "Export dossier", the rest of S4, (ii) the two reds, (iii) the close: NOT YET BUILT. The RESUME
-  PLAN is DRAFT ACTIONS 7's point 3 below, from its (ii-a).
+  settings": BUILT, pushed at `85ed87a0d106795074b8185d890a6f1c8fcd7af5`, mended at `bea3f6e1dbf10577b8bc8780f4eee6a40f4189e4`
+  (below). (ii-a) "Export dossier": BUILT (below). The rest of S4, (ii) the two reds, (iii) the close: NOT YET BUILT. The RESUME
+  PLAN is DRAFT ACTIONS 7's point 3 below, from its "(i, the rest)".
+
+## (ii-a) ONE WORD: "Export Dossier" -> "Export dossier" (the chair's message of 20:46 UTC, point (3); 21:40 to 21:49 UTC)
+- BUILT. The four places the order names, nothing else of the product: `organic/editModeVerbs.jsx` (the edit-mode verb's words, and
+  its head comment's naming), `settlementDetail/SettlementDetailActions.jsx` (the button's words), `copy/en.js` `export.primaryCta`
+  and `export.sheetTitle` (so `settlement/NextActionRail.jsx`'s export rung and `settlement/ExportSheet.jsx`'s title, which print
+  those keys, read the new word too).
+- RED FIRST: every pin of the old string moved first, none deleted: RED 14 of 78 in the five unit files below; GREEN on the four
+  places, 78 of 78. Readers of the keys, the sheet, the rail and the actions (15 files) 95 of 95; the readers of `copy/en.js`
+  (23 files) green but for three files the base holds red, none this unit's (`voiceMechanics` on two sample files under
+  `organic/samples/look/`, `styleLaw.walker` on `accountFaq.aiOrSim.a`). Browser `edit-mode-verbs-in-the-box`, `flow-c-save-journey`
+  green; `flow-d-export` 2 red at line 136 and 155 (Create's `section[aria-label*="generator"]` not drawn on this tree, before any
+  export step), THE SAME ON A CLEAN WORKTREE OF `bea3f6e1`: the base's own, for the join.
+- LEFT, NAMED: `tests/ui/organicVerb.test.jsx` (lines 94, 99, 120) uses "Export Dossier" as a stand-in child of the kit's `Verb`, no
+  pin of this control; `SettlementDetail.jsx` 498 and 594 name it in comments (never printed); six stored samples under
+  `docs/samples/organic-craft/` (no stored picture is re-recorded).
+- WORDS A READER NOW SEES (the chair's order; old beside new): the saved page's export button, edit mode's box line, the actions
+  panel's export rung and the export sheet's title: "Export Dossier" -> "Export dossier".
+
+## SIGNED BY THE SEAT (N-96), (ii-a): a test that pins a sentence re-aimed to a sentence the chair has ruled
+- `tests/components/exportLaunchTeaser.test.jsx` (98, 101, 106), `tests/components/launchLock.dossier.test.jsx` (221, 227, 236, 259,
+  265, 279, 312, 321), `tests/components/actionsPanelRelocation.test.jsx` (100), `tests/ui/editModeVerbsInTheBox.test.jsx` (40, 43,
+  57, 102), `tests/ui/dossierRailLive.test.jsx` (150, the rail's code holds none of the verbs' words), `e2e/edit-mode-verbs-in-the-box.spec.js`
+  (5, 60, 71), `e2e/flow-d-export.spec.js` (18, 120, 141, 163, 164), `e2e/flow-c-save-journey.spec.js` (136): "Export Dossier" ->
+  "Export dossier".
 
 ## (i) S4, "CHANGE SETTINGS" AS RULED (A) (the chair's message of 20:46 UTC, point (2); 21:31 to 21:37 UTC)
 - BUILT. `GenerateWizard.jsx`: the `draft` Create hands the bookmarks carries `handleBack` ONLY where a mode is set

@@ -37,10 +37,10 @@ beforeAll(async () => {
 afterEach(() => cleanup());
 
 describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own words', () => {
-  test('THE RULED ORDER: Stop Editing first and heaviest; the narrative\'s verb; Revert to Raw on a narrated page; the phase badge\'s verb; Session mode; Export Dossier; the Gallery\'s verb', () => {
+  test('THE RULED ORDER: Stop Editing first and heaviest; the narrative\'s verb; Revert to Raw on a narrated page; the phase badge\'s verb; Session mode; Export dossier; the Gallery\'s verb', () => {
     // the phase badge's verbs (Mark Canon or Reset) after Revert to Raw, by the badge's own prop of form (X-2 point 3 (d); unit (c))
     expect(words(editModeActs(base({ narrated: true }), NARRATIVE))).toEqual(
-      ['Stop Editing', 'Narrate again', 'Revert to Raw', 'edit-phase', 'Session mode', 'Export Dossier', 'Share']);
+      ['Stop Editing', 'Narrate again', 'Revert to Raw', 'edit-phase', 'Session mode', 'Export dossier', 'Share']);
     const phase = editModeActs(base(), []).find((a) => a.id === 'edit-phase');
     expect(phase.node.type.name).toBe('PhaseBadge');
     expect(phase.node.props.verbs?.name).toBe('BoxVerb');
@@ -54,7 +54,7 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
       'List it in the Gallery, or make a link for your players.']);
   });
   test('EACH ARM BY ITS OWN CONDITION: no Revert unnarrated; no Session mode with its flag off; no Gallery verb without a save; Export Image never', () => {
-    expect(words(editModeActs(base({ sessionModeEnabled: false, saveId: null }), []))).toEqual(['Stop Editing', 'edit-phase', 'Export Dossier']);
+    expect(words(editModeActs(base({ sessionModeEnabled: false, saveId: null }), []))).toEqual(['Stop Editing', 'edit-phase', 'Export dossier']);
     expect(words(editModeActs(base(), [])).some((w) => /Export Image/.test(w))).toBe(false);
   });
   test('THE GALLERY\'S VERB BY ITS STATE, pressed while open; THE EXPORT busy with its own words; the launch teaser\'s gate kept', () => {
@@ -99,7 +99,7 @@ describe('mounted in the box: each verb pressed reaches its own handler', () => 
     // the box's actions are lines since S3 (organic/ActionLine.jsx): each line's own press, its words (a help mark is no action)
     const buttons = [...group.querySelectorAll('.lk-dr__act .lk-act__press')];
     expect(buttons.map((b) => b.querySelector('.lk-act__words')?.textContent)).toEqual(
-      ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Export Dossier', 'Share']);
+      ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Export dossier', 'Share']);
     const press = (w) => fireEvent.click(buttons.find((b) => b.textContent.startsWith(w)));
     press('Stop Editing'); expect(v.toggleEditMode).toHaveBeenCalledTimes(1);
     press('Revert to Raw'); expect(v.onRevertToRaw).toHaveBeenCalledTimes(1);

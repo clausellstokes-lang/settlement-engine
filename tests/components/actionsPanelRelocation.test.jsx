@@ -97,7 +97,7 @@ describe('NextActionRail — the "Actions" panel census', () => {
     const rail = { onEdit: vi.fn(), onExport: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={rail} canEdit={false} />);
     const edit = screen.getByRole('button', { name: 'Edit dossier' });
-    const exportRung = screen.getByRole('button', { name: 'Export Dossier' });
+    const exportRung = screen.getByRole('button', { name: 'Export dossier' });
     for (const rung of [edit, exportRung]) {
       expect(rung.disabled).toBe(false);
       expect(rung.querySelector('[data-launch-pill]')).toBeNull();
