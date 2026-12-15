@@ -13,7 +13,7 @@ STATE stands whole in this file's history at `674e8530a0b27592f54e661d146730dfa8
 - STEP 3, THE SIDE: BUILT (`ff7f83243`), ordered before step 2 by T-30 point 4 (b) and the chair's message of 00:02 UTC (point 2).
   ITS PICTURES AND ITS THREE FIRST-PAINT FIGURES ARE NOT MADE (the seat's line): the successor's first work.
 - STEP 2, THE LOOK: NOT BEGUN; it goes to the successor, on the dossier's new ground (DOSSIER GROUND 1).
-- A QUESTION SENT TO THE CHAIR AT 00:03 UTC, NOT ANSWERED ON THE RECORD AT THE CLOSE: T-30 point 4 (b) says this seat "does not
+- A QUESTION SENT TO THE CHAIR AT 00:03 UTC, RULED KEEP BY ITS MESSAGE OF 00:19 UTC (step 1's paint of the card signed as it is; T-30 point 4 (b) read as "outside what line (b) needs"): T-30 point 4 (b) says this seat "does not
   change the card's edge or ground"; step 1 changes them WHERE THE BOOKMARKS' MARGIN STANDS (line (b) needs the margin
   unpainted). The chair's message of 00:02 UTC read the card's line and signed step 1; step 3 mirrors that paint at the right.
 
@@ -154,13 +154,14 @@ named and not built: the content box's inline ground in `OutputContainer.jsx` co
    --mode e2e --port 5173`, the mock key `settlement_mock_auth`) and its `dnd_settlement_saves` carried to the other side's server.
 3. STEP 3'S DEBTS, first: (a) THE THREE FIRST-PAINT FIGURES old (`7fe1828c6`) and new (`ff7f83243`), by the repository's own
    first-paint measure (find it under `scripts/` and `tests/build/`); a rise of 400 raw bytes or more, or any compressed figure the
-   chair has not signed, is a stop; a pin that reddens is listed for the one signing. (b) THE PICTURES, on THE CHAIR'S SCRATCH TREE
-   (its message of 23:53 UTC): this lane's tip merged, NEVER PUSHED, with `lane/switch-tabs-b-2026-12-14` at
-   `973edf45796178649c074265a93b3f13811a403f` (rebuilt Services) and `lane/look-summary-2026-12-14` at
-   `a3ee09a3997914e5ad9ee19439f2e5ebdaa9a86d` (rebuilt Overview), conflicts in tests or docs taken either way; the OLD side the
-   same scratch tree without this lane's change. Step 3: left beside right, the maker's page mid-scroll at 1366, with the scroll
-   buttons and the card of next steps in view; at the top; the block in "Preferences". Step 1: one pair, the maker's page mid-scroll
-   at 1366, old beside new. Say in `pictures-2/OLD-NEW.md` which tree each side was taken on. Push, and send the chair one message.
+   chair has not signed, is a stop; a pin that reddens is listed for the one signing. (b) THE PICTURES, AS THE CHAIR RULED AT
+   00:19 UTC (it supersedes its message of 23:53 UTC): NO PICTURE SHOWS ANY OLD DESIGN AND NONE IS TAKEN ON A SCRATCH TREE FOR THE
+   OWNER (the chair takes his pictures on a joined preview). This lane's pictures are its own proof: a few, of the new form only,
+   no old half (step 3: the right side mid-scroll at 1366 with the scroll buttons in view; the block in "Preferences"). (c) THE
+   MOCK IS THE TARGET for the bookmarks' face: `src/components/organic/samples/look/` (`LookRail.jsx`, `LookRailMount.jsx`,
+   `LookSectionList.jsx`, `look-rail.css`, `look-f3.css`; the frame in `LookOverview.jsx :: LookFrame`) and the pictures under
+   `docs/chair/2026-12-11/eighteenth/look-frame/pictures/` (above all `r2/r4-draft-as-ruled-1440.png`). Where the built face differs
+   from it in the list's words, order, type or spacing, NAME EACH DIFFERENCE to the chair and change nothing without its word.
 4. STEP 2, THE LOOK, red first, ON THE DOSSIER'S NEW GROUND: say in one line to the chair that you reach it; the chair names
    DOSSIER GROUND 1's lane (`lane/dossier-ground-2026-12-14`) at a sha and orders the merge into this lane; you resolve the
    meeting on `OutputContainer.jsx` line 841 yourself (the ground's lane changes the card's ground and edge at the join's form of
