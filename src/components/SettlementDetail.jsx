@@ -585,7 +585,7 @@ export default function SettlementDetail({
           rather than living inline in the dense button row. Owners only;
           ShareToGallery self-gates on auth + canonized state. */}
       {saveId && shareOpen && (
-        <div style={{ border:`1px solid ${BORDER}`, padding:'10px 14px', marginBottom:14, background:CARD }}>
+        <div style={{ borderTop:'1px solid var(--oc-ink-hairline)', padding:'10px 0', marginBottom:14 }}>
           <div style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:800, color:MUTED, textTransform:'uppercase', letterSpacing:'0.06em', marginBottom:8, display:'flex', alignItems:'center', gap:6 }}>
             <Share2 size={12}/> {liveSaveEntry?.is_public ? 'Edit Gallery Listing' : 'Share to Gallery'}
           </div>

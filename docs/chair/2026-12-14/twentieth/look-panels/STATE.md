@@ -45,6 +45,60 @@ design whole 71 of 3,904; first paint raw 1,308,819, gzip 411,654, Brotli 344,57
   No security case names the part or its callers; no line under the security folder changed; no ceiling moved.
 - THE DEVICES' COUNTER after P7-a: 39 lines (11 ROSE, 28 FELL), the 11 ROSE lines identical to P5-1's list.
 
+### P7-b, THE FOLD'S MARK: BUILT, HELD LOCAL, NOT PUSHED (the chair's correction of 18:41 UTC)
+
+- THE CORRECTION (the chair's message of 18:41 UTC on the owner's words, binding over the seating message's (3) and X-4):
+  a part that is OPEN shows the small DOWN-pointing triangle "▾"; a part that is FOLDED shows the small UP-pointing one
+  "▴"; never sideways. The kit's own rule (`src/styles/organicDevices.css` lines 70 and 71, and
+  `tests/ui/sectionFoldKit.test.js`) is NOT edited by this lane: BOX FOLDS 1 flips it in ONE commit on
+  `lane/box-folds-2026-12-15` touching those two files alone; the chair names its sha by message; this lane then
+  CHERRY-PICKS that one commit (signed by the chair) and only then pushes P7-b. Until then the cases that read the kit's
+  rule are red locally, as ruled.
+- BUILT in this container on a side branch never pushed (`local/p7b-held`, commit `5c725523`; lost with the container:
+  a successor rebuilds it from this list): `FOLD_MARK` in `primitives/Disclosure.jsx` becomes `{ folded: '▴', open: '▾' }`
+  and the `sheet` form draws from it (its open "▾" kept, its folded "▸" to "▴"); `settlement/FaithSection.jsx` line 176
+  `'▾' : '▸'` to `'▾' : '▴'`; `settlements/CampaignFolder.jsx` line 256 and `library/LibraryToolbar.jsx` line 504
+  `'▴' : '▾'` to `'▾' : '▴'`. Stored files, each by its mark characters alone (byte proof: equal length, equal with every
+  mark character taken out): `tests/components/createAdvancedCensus.expected.json` "▸" to "▴" 16 times;
+  `e2e/fixtures/createSearchHeldRest.json` "▸" to "▴" 3 times; `tests/components/createFormFrame.disclosureDefault.base.json`
+  its two mark nodes swapped (folded "▾" to "▴", open "▴" to "▾"). Pins: `createFormFrame.test.jsx` (three "▸" to "▴"),
+  `sectionSearch.test.jsx` (lines 66 and 179 "▸" to "▴"; the normalizer at 238 `/▾/g` to "▴"), `lookPanelsDisclosure`
+  (its pair arm over both forms; its default-form pins flipped). New guard `tests/components/lookPanelsFoldMarks.test.jsx`
+  (the faith's fold mounted; the two Library folds read from source; the pair read from the kit's sheet).
+- MEASURED AT THE BUILD: the four arms that read the kit red (as ruled); with the kit's two lines flipped in a scratch
+  edit (restored, sha256 equal) all 8 arms of the two guards green; census, `sectionSearch`, `doorsCuresLibraryFilters`
+  green; `createFormFrame` 33 of 33 alone. OWED AFTER THE CHERRY-PICK: the plants (the sideways mark put back in the sheet
+  form; the reverse pair put back in FaithSection), the named batch, the counter, then the push.
+- THE LISTED MARKS: `InstitutionalGrid.jsx` 78 and 91 stand in `OutOfTierSection`, defined and never rendered: not drawn,
+  left. `InstitutionalGrid.jsx` 319 (Create's category heads, the large "▼" folded / "▲" open) IS drawn, but the census
+  holds 1,374 of those characters: a census move beyond the ruling, NOT BUILT, listed for the chair. The browser case
+  reading the fixture (`e2e/create-search-held.spec.js` case (4)) is red at the base and the tip alike on the section's
+  box (the page above moved under other lanes): the base's own.
+
+### P7-c, THE SHARE'S PANEL (`ShareToGallery.jsx`; `SettlementDetail.jsx` line 588 alone): PRESENTATION ALONE
+
+- BUILT: the panel stands on the paper. In `ShareToGallery.jsx`: the AI note, the details body and its three options
+  (narrated, DM-private, import) lose their fills and edge boxes (the options keep their vertical inset, none at the
+  sides; the DM option's red edge goes, its red word and mark stay); the "Public" mark is a word on the line, its green
+  ink kept, no edge; every other ink of the panel's own elements read from the root (deepest, body, secondary). The
+  fields and the shared buttons keep their own form; the icons stay (an optional follow-up). In `SettlementDetail.jsx`
+  ONLY LINE 588, the panel's box: an edge box on the card's ground became the root's hairline on top, no side inset.
+  Lines 589 and 590 (the heading, which FRAME WORDS 1 changes on its own lane) and the control that opens the panel are
+  NOT touched.
+- GUARANTEE (security class, by guarantee): no condition, call, handler, attribute other than `style`, or word of the
+  panel moved; no file that composes a shared, a public or a players' page was opened. THE MAKER'S LINES: the panel's
+  whole text in eight states (private, private before canon, public, public with its management open, no save, and each
+  with the DM option switched on where it stands) dumped by a scratch case before and after: BYTE-EQUAL.
+- Guard `tests/components/lookPanelsSharePanel.test.jsx` (2 cases) red 2 of 2 at `6e3a262e`, green after; plant (the
+  "Public" mark's edge put back) reddened 1, out, `ShareToGallery.jsx` sha256 equal
+  (`750ccf359a22c0473657e301d1aeb0368c4012d8da7c49f51413f961ab5a1767`).
+- NAMED, 25 files (215 cases): every test naming `ShareToGallery`, with the raw colour budget and the kill list, at the
+  base and the tip, compared by name and by message: the two security cases `gallery_privacy.contract` (18 green at both)
+  and `playerFilesAtRest` (8 green, its (f) red at both with the same message, the base's own); red at both with the
+  same messages: `phoneChromeFloor.census` 2, `economyReadModelCoverage.walker` 1. No line under the security folder
+  changed; no ceiling moved (the raw colour budget and the kill list green at both).
+- THE DEVICES' COUNTER after P7-c: 39 lines, byte-equal to P7-a's list.
+
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 7
 
 | file | old | new | cause |
@@ -52,6 +106,7 @@ design whole 71 of 3,904; first paint raw 1,308,819, gzip 411,654, Brotli 344,57
 | `tests/components/primitives/editorHalo.test.jsx` CAPTURE sheetGallery.opened, sheetLibrary.opened | the close's text node "×" | "Close" | P7-a: taken again once by the chair's seating ruling (point 5 (2)); that node alone, proof in P7-a |
 | `tests/components/lookPanelsBottomSheet.test.jsx` | the close's text "×" | "Close"; one arm for the gate | P7-a: the pin of the cross moved with it, red first (as ruled) |
 | P7-a, the word's form | | | a choice of two honest readings: the word in the cross's own span (size, weight, ink), so the capture moves by the text node alone; the shared door's underlined verb not taken |
+| P7-c, the panel's inks | | | the nearest root ink for each (deepest for INK, body for BODY, secondary for the muted tan and for the faded INK note); the state inks (green, red) kept |
 
 ## LOOK PANELS 6 (the successor, seated at about 16:45 UTC on 2026-12-15, by the twenty-first chair)
 
@@ -1004,7 +1059,10 @@ imported by its absolute path under `node_modules`) with `test.chaiConfig.trunca
 `tests/design/dossierDeviceCeilings.test.jsx`; its 39 lines compared with P5-1's list (11 ROSE, the base's own).
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
 LOOK PANELS 7 (the twenty-first chair's seating message, point 5, is the order; read the chair's file for entries newer
-than X-4 that name this lane before each unit): (a) THE SHEET'S "Close", DONE (P7-a). NEXT, in order, each pushed alone
+than X-4 that name this lane before each unit): (a) THE SHEET'S "Close", DONE (P7-a). (c) THE SHARE'S PANEL, DONE (P7-c).
+(b) BUILT AND HELD (P7-b above: the CORRECTED pair, folded "▴", open "▾"; push only after cherry-picking BOX FOLDS 1's
+kit commit by the sha the chair names; if the side branch is lost, rebuild from P7-b's list). The text below for (b) is
+history (it predates the correction). NEXT: (d), then (b)'s push when the sha comes, then (e), (f). Each pushed alone
 with one line to the chair holding the full sha:
 (b) THE FOLD'S `sheet` FORM TAKES THE PAIR ("▾" folded, "▴" open) by the one constant `FOLD_MARK` of
 `primitives/Disclosure.jsx`; the stored census `tests/components/createAdvancedCensus.expected.json` and the fixture

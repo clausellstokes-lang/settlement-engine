@@ -44,11 +44,13 @@ import ManageGallery, { GalleryModeToggle } from './gallery/ManageGallery.jsx';
 import Button from './primitives/Button.jsx';
 import { readShareVeil, writeShareVeil, clampHeldSnapshot } from '../domain/display/galleryVeil.js';
 import useGalleryShareControls from '../hooks/useGalleryShareControls.js';
-import { BORDER, BORDER2, CARD, CARD_ALT, sans, SP, FS, GREEN, RED, INK, BODY, swatch } from './theme.js';
+import { BORDER, CARD, sans, SP, FS, GREEN, RED, INK, swatch } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
+// THE NEW LOOK (LOOK PANELS 7, unit (c)): the panel stands on the paper. Its notes, its details body, its three options and
+// the "Public" mark carry no fill and no edge box; their inks are read from the root (`organicVars.css`). PRESENTATION
+// ALONE: every condition, call, handler and word is unchanged. Pinned in tests/components/lookPanelsSharePanel.test.jsx.
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 
-const MUTED = swatch['#6B5340'];
 const _BODY  = swatch['#4A3B22'];
 
 function publicUrlFor(slug) {
@@ -86,7 +88,7 @@ function Field({ label, htmlFor, children }) {
   return (
     // eslint-disable-next-line jsx-a11y/label-has-for -- generic wrapper; association is via the htmlFor prop wired at each call site, which the static rule can't verify.
     <label htmlFor={htmlFor} style={{ display: 'grid', gap: 4, minWidth: 0 }}>
-      <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+      <span style={{ color: 'var(--oc-ink-deepest)', fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
         {label}
       </span>
       {children}
@@ -246,14 +248,13 @@ export default function ShareToGallery({
   const aiOverlayNote = aiKinds ? (
     <div style={{
       width: '100%', display: 'flex', alignItems: 'flex-start', gap: 6,
-      padding: '7px 9px', marginTop: SP.xs,
-      border: `1px solid ${BORDER2}`,
-      background: CARD_ALT, color: BODY,
+      padding: '7px 0', marginTop: SP.xs,
+      color: 'var(--oc-ink-body)',
       fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45,
     }}>
       {shareNarrated && hasNarrative
         ? <Globe size={12} style={{ marginTop: 1, flexShrink: 0, color: GREEN }} />
-        : <Lock size={12} style={{ marginTop: 1, flexShrink: 0, color: MUTED }} />}
+        : <Lock size={12} style={{ marginTop: 1, flexShrink: 0, color: 'var(--oc-ink-secondary)' }} />}
       <span>
         {shareNarrated && hasNarrative
           ? <>The gallery will show your <strong>AI-narrated dossier</strong>. Visitors see the narrated prose; DM-private content (secrets, hooks, notes) is still removed.</>
@@ -268,7 +269,7 @@ export default function ShareToGallery({
       <div style={{
         display: 'inline-flex', alignItems: 'center', gap: 6,
         padding: '6px 10px',
-        background: 'transparent', color: MUTED,
+        background: 'transparent', color: 'var(--oc-ink-secondary)',
         fontSize: chromeFontSize(FS.xs, mobile), fontFamily: sans, fontStyle: 'italic',
       }}>
         <Lock size={12} /> Save first to share publicly
@@ -445,15 +446,12 @@ export default function ShareToGallery({
       width: '100%',
       display: 'grid',
       gap: SP.sm,
-      padding: SP.sm,
-      border: `1px solid ${BORDER2}`,
-      background: CARD_ALT,
       marginTop: SP.xs,
     }}>
       {hasNarrative && (
         <label htmlFor="share-to-gallery-narrated" style={{
           display: 'flex', alignItems: 'flex-start', gap: 8, cursor: 'pointer',
-          padding: SP.sm, border: `1px solid ${BORDER2}`, background: CARD,
+          padding: `${SP.sm}px 0`,
         }}>
           <input
             id="share-to-gallery-narrated"
@@ -463,15 +461,15 @@ export default function ShareToGallery({
             onChange={event => setShareNarrated(event.target.checked)}
             style={{ marginTop: 2, flexShrink: 0 }}
           />
-          <span style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-            <strong style={{ color: INK }}>Publish the AI-narrated version</strong> instead of the settlement as simulated. Visitors see your narrated prose; DM-private content is stripped unless you enable the option below. Save details (or re-share) to apply.
+          <span style={{ color: 'var(--oc-ink-body)', fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
+            <strong style={{ color: 'var(--oc-ink-deepest)' }}>Publish the AI-narrated version</strong> instead of the settlement as simulated. Visitors see your narrated prose; DM-private content is stripped unless you enable the option below. Save details (or re-share) to apply.
           </span>
         </label>
       )}
       {/* Owner opt-in: expose the full DM-private layer publicly. Off by default. */}
       <label htmlFor="share-to-gallery-dm" style={{
         display: 'flex', alignItems: 'flex-start', gap: 8, cursor: 'pointer',
-        padding: SP.sm, border: `1px solid ${shareDm ? RED : BORDER2}`, background: CARD,
+        padding: `${SP.sm}px 0`,
       }}>
         <input
           id="share-to-gallery-dm"
@@ -481,17 +479,17 @@ export default function ShareToGallery({
           onChange={event => setShareDm(event.target.checked)}
           style={{ marginTop: 2, flexShrink: 0 }}
         />
-        <span style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45, display: 'flex', alignItems: 'flex-start', gap: 5 }}>
-          <AlertCircle size={12} style={{ marginTop: 1, flexShrink: 0, color: shareDm ? RED : MUTED }} />
+        <span style={{ color: 'var(--oc-ink-body)', fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45, display: 'flex', alignItems: 'flex-start', gap: 5 }}>
+          <AlertCircle size={12} style={{ marginTop: 1, flexShrink: 0, color: shareDm ? RED : 'var(--oc-ink-secondary)' }} />
           <span>
-            <strong style={{ color: shareDm ? RED : INK }}>Reveal DM-private content</strong>. Secrets, plot hooks, NPC goals and relationships, your DM notes, and the DM Compass become <strong>publicly visible</strong> to anyone who opens this gallery page. Off by default; save details (or re-share) to apply.
+            <strong style={{ color: shareDm ? RED : 'var(--oc-ink-deepest)' }}>Reveal DM-private content</strong>. Secrets, plot hooks, NPC goals and relationships, your DM notes, and the DM Compass become <strong>publicly visible</strong> to anyone who opens this gallery page. Off by default; save details (or re-share) to apply.
           </span>
         </span>
       </label>
       {/* Owner opt-in: allow other users to import (clone) this public dossier. */}
       <label htmlFor="share-to-gallery-importable" style={{
         display: 'flex', alignItems: 'flex-start', gap: 8, cursor: 'pointer',
-        padding: SP.sm, border: `1px solid ${BORDER2}`, background: CARD,
+        padding: `${SP.sm}px 0`,
       }}>
         <input
           id="share-to-gallery-importable"
@@ -502,8 +500,8 @@ export default function ShareToGallery({
           onChange={event => setImportable(event.target.checked)}
           style={{ marginTop: 2, flexShrink: 0 }}
         />
-        <span style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-          <strong style={{ color: INK }}>Allow others to import this settlement</strong>. Let other DMs clone the public version into their own library. Private DM content (secrets, notes) is never included in an import. Off by default; save details (or re-share) to apply.
+        <span style={{ color: 'var(--oc-ink-body)', fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
+          <strong style={{ color: 'var(--oc-ink-deepest)' }}>Allow others to import this settlement</strong>. Let other DMs clone the public version into their own library. Private DM content (secrets, notes) is never included in an import. Off by default; save details (or re-share) to apply.
           {mode === 'live'
             ? <> A live page is view only: import stays off.</>
             : <> An import copies the public dossier, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy.</>}
@@ -613,9 +611,8 @@ export default function ShareToGallery({
       }}>
         <span style={{
           display: 'inline-flex', alignItems: 'center', gap: 5,
-          padding: '4px 9px',
-          background: 'transparent', color: GREEN,
-          border: `1px solid ${GREEN}`,
+          padding: '4px 0',
+          color: GREEN,
           fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700,
           textTransform: 'uppercase', letterSpacing: '0.05em',
         }}>
@@ -651,7 +648,7 @@ export default function ShareToGallery({
         {/* Chronicle disclosure must also reach owners who published BEFORE
             the public chronicle existed — the gallery projects it at read
             time, so their event log is visible retroactively. */}
-        <span style={{ flexBasis: '100%', fontSize: chromeFontSize(FS.xs, mobile), color: INK, opacity: 0.75 }}>
+        <span style={{ flexBasis: '100%', fontSize: chromeFontSize(FS.xs, mobile), color: 'var(--oc-ink-secondary)' }}>
           Your settlement's event chronicle (event titles and summaries) is publicly
           visible on the gallery page. Remove from gallery to take it down. A settlement can be listed in the gallery and have an unlisted link at the same time.
         </span>
@@ -697,7 +694,7 @@ export default function ShareToGallery({
         </span>
       )}
       <span style={{
-        fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontStyle: 'italic',
+        fontSize: chromeFontSize(FS.xs, mobile), color: 'var(--oc-ink-secondary)', fontStyle: 'italic',
       }}>
         {canonReady
           ? "Public dossiers appear in the gallery. Your name and email stay private. Your settlement's event chronicle (event titles and summaries) is publicly visible on the gallery page."
