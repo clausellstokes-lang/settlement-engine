@@ -15,8 +15,9 @@ each a commit of its own with its pictures.
 | History (`src/components/new/tabs/HistoryTab.jsx`) | BUILT by LOOK WORLD A 1; its four pictures retaken in the site's faces by LOOK WORLD A 2 (T-31 point 6, T-32 point 3) | `d09b37a12f`; its close's cures `6713ed0294`; the pictures in the commit that carries this line |
 | History's one red found at this seat's base | CURED (a test re-aimed, History's source untouched) | the commit before Daily Life's |
 | Daily Life (`DailyLifeTab.jsx`) | BUILT, pushed | `d494c78bd`; its four new-only pictures in the commit that carries this line |
-| Traditions (`TraditionsTab.jsx`) | BUILT, pushed with its four pictures | the commit that carries this line |
-| Relationships (`RelationshipsTab.jsx`) | NOT BEGUN (next) | |
+| Traditions (`TraditionsTab.jsx`) | BUILT, pushed with its four pictures | `51df77690` |
+| Relationships (`RelationshipsTab.jsx`) | NOT BEGUN: it could not close whole inside LOOK WORLD A 2's line (see THE CLOSE) | |
+| LOOK WORLD A 2 | CLOSED at its line | the commit that carries this line |
 
 ## THE BASE OF LOOK WORLD A 2 (CONFIRMED, 2026-12-15 00:01 to 00:13 UTC)
 
@@ -129,6 +130,26 @@ tension's one severity word prints beside its name where the town's tension hold
 (7) the narrative note stands above the head where one exists; (8) the two sentences under the founding and under the
 annals are each their own italic paragraph 0.7rem apart, where the mock spaces lines of one block 0.4em apart. Words,
 order and type are otherwise the mock's.
+
+## THE CLOSE OF LOOK WORLD A 2 (CONFIRMED, 01:13 UTC on)
+
+RELATIONSHIPS NOT BEGUN: at Traditions' push this seat stood at about 220,000 of its 300,000 line. MEASURED for the
+successor (01:12 UTC): 50 test files name the tab or its id; nine files under `tests/security` mount or name it
+(`relationshipsPartnerReadsThePage`, `liveCardReadsItsPage`, `houseChosenClausesOnPlayersPage`,
+`gallerySanitizeAllowlist.contract` and five `.pglite` cases: `partyLiveVersion`, `servedVeilWhole`, `closeHead214`,
+`gallerySanitize`, `factionMemberPublicParity`); it mounts three card parts that the dossier search also mounts
+(`npcComponents.jsx :: NPCRelCard2`, `ConflictCard`; `neighbourComponents.jsx :: NeighbourLinkCard`), which are not this
+lane's to change (the start file's rule of a shared part): each is drawn from the kit in the tab itself; it mounts the old
+`Section` with `SECTION_HELP` pills (the kit's section heads carry the "?" pill); its exported `relationshipTypeStyle`
+is read by the search (kept). LOOK-ALL-COMMON point I.2: a surface that cannot close whole is not begun.
+
+TESTS/LINT AND TESTS/DESIGN WHOLE (01:13 to 01:32 UTC, at `51df77690`): 286 files, 66 cases red in 31 files, THE SAME
+FILES AND COUNTS as the same run after Daily Life (00:25 to 00:46 UTC). `tests/design` 8 red in 5 files, the base's own by
+name (`deepCraftKillList` 2, `dossierDeviceCeilings` 1, `organicHousesTowns` 2, `organicPeopleTowns` 2, `organicSamples`
+1). `tests/lint` 58 red in 26 files: LOOK WORLD A 1's base figure (57 in 25 at the join's tip) and one more,
+`sourceCitationIntegrity.walker` ARM 2, the five citations listed FOR THE ONE SIGNING; no other red names a file of this
+lane. Not run again in a clean worktree of the base (N-96 (d)): the comparison is by LOOK WORLD A 1's figures and by each
+red's own message.
 
 ## FOR THE OWNER (each line his to strike)
 
@@ -258,7 +279,7 @@ citations above (the chair's to rule).
    remote tip.
 2. The base figures above are the lane's (N-96 (d)): run only the files the next surface touches, and compare by name.
 3. Pictures (T-32 point 3): four a surface, the new page alone, on the lane's own tree, in the site's faces; no pairs.
-4. Next surface: RELATIONSHIPS (its four ties' rows that print a person's office:
+4. Next surface: RELATIONSHIPS (its measure is in THE CLOSE OF LOOK WORLD A 2) (its four ties' rows that print a person's office:
    rebuilt as they print today, their new lines named FOR THE JOINER). Each: its view file beside it (derivations
    unchanged), its own sheet `src/styles/organic<Name>.css`, its guard `tests/ui/<name>LookMount.test.jsx` red first
    with one plant, the tests that name it run by name, form re-aims listed, pictures, a commit and a push of its own.
