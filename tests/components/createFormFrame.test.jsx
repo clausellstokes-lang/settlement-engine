@@ -439,7 +439,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       for (const h of headsNow()) if (h.getAttribute('aria-expanded') !== 'true') fireEvent.click(h);
       const heads = headsNow();
       expect(heads.length, 'every category a head').toBeGreaterThan(3);
-      expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('▲')).length, 'open: aria-expanded and its mark').toBe(0);
+      expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('▼')).length, 'open: aria-expanded and its mark').toBe(0);
       expect(heads.every((b) => b.querySelector('.cr-group-name')), 'each head names its category as a house head does').toBe(true);
       const rows = () => [...body.querySelectorAll('[role="button"].cr-good')];
       expect(rows().length, 'every house of every category').toBeGreaterThan(10);

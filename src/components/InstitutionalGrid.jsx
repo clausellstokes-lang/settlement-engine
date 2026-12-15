@@ -316,7 +316,7 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
         {excludeCount > 0 && <span className="cr-goods-strong">{excludeCount} excluded</span>}
         {overrideCount > 0 && <span className="cr-goods-strong">{overrideCount} req. overridden</span>}
         <span>{Object.keys(institutions).length - forceCount - excludeCount} allowed</span>
-        <span>{isCollapsed ? '▼' : '▲'}</span>
+        <span>{isCollapsed ? '▲' : '▼'}</span>
       </Button>
 
       {!isCollapsed && (

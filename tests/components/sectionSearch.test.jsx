@@ -311,7 +311,7 @@ function groupsOf(c, id) {
       .map((b) => ({ name: b.getAttribute('aria-label').replace(SVC_HEAD, ''), open: b.getAttribute('aria-expanded') === 'true', head: b }));
   }
   return [...fold.querySelectorAll('button')].filter((b) => /[▼▲]$/.test(b.textContent))
-    .map((b) => ({ name: [...b.querySelectorAll('span')].find((s) => s.children.length === 0).textContent, open: b.textContent.endsWith('▲'), head: b }));
+    .map((b) => ({ name: [...b.querySelectorAll('span')].find((s) => s.children.length === 0).textContent, open: b.textContent.endsWith('▼'), head: b }));
 }
 const openMap = (c, id) => Object.fromEntries(groupsOf(c, id).map((g) => [g.name, g.open]));
 const headNamed = (c, id, name) => groupsOf(c, id).find((g) => g.name === name).head;
