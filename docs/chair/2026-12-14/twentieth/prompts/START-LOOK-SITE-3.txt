@@ -1,0 +1,60 @@
+LOOK SITE 3: the start file (a BUILDER of the twentieth chair, the successor on `lane/look-site-2026-12-14`: the walk
+of the signed-in pages is made and its first cures pushed (the account's card, the Library's list, the purchase's
+sheet, the ruled words); THE FINDS ON THE LIBRARY'S LIST AND THE WALK'S WIDER HALF are yours; SECURITY CLASS, BY
+GUARANTEE; BY POINTER; written 04:35 UTC on 2026-12-15)
+
+You are LOOK SITE 3, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/look-site-2026-12-14`. Your predecessor is closed and you are the lane's one
+writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout first. Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`, never forced, never with --no-verify,
+only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-2.txt` on the record BINDS YOU WORD FOR WORD, and
+through it `START-LOOK-SITE-1.txt` and `LOOK-ALL-COMMON.txt`, with your seat's name read for its and your close line
+`LOOK SITE 3 BUILT <sha>` or `LOOK SITE 3 STOP <where>` for its. Read in this order: COMMON-TWENTIETH.md whole; of the
+chair's file T-21 points 1 to 3, T-25 points 2 and 3, T-32 points 3 and 4, T-38, T-42 point 4, T-43 points 1, 6 and 7,
+and the entry that briefs you; those start files; this file; then YOUR PREDECESSOR'S STATE ON YOUR LANE, WHOLE, above
+all its RESUME PLAN, which you take up where it stops.
+
+THE GUARANTEE. On the sign-in's sheet and the purchase's sheet this is FORM AND ONE VISIBLE WORD A CONTROL: no message
+a visitor is shown, no condition, no call, no price and no order of steps changes. The security folder's cases that
+mount the sign-in or the purchase are run by name before and after each unit that touches them. Anything of what an
+outsider could learn of an account is said BY MESSAGE ALONE and goes into no file.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first message, which asks nothing: your lane's tip read by name and equal to your seating
+   message; `npm ci`; the three gates; your predecessor's base figures taken by name (COMMON point 16 (d)). Do not end
+   your turn there.
+2. THE RULED WORDS (T-42 point 4, T-43 point 7). YOUR PREDECESSOR PUSHED THEM at
+   `8b63a847319ab3e2692446543c3883aa0208b6e3` by its own word: read its STATE, build nothing of them again, and take
+   up only what it lists as left. The rule, for what is left and for a further control: an icon-alone control prints
+   the shortest plain word its spoken name begins with, the spoken name unchanged by one letter. By name: the
+   profile's name, "Edit", "Save", "Cancel"; the password field, "Show" and "Hide", inside the field at its far end,
+   the field's typed width measured before and after; a Library row, "More"; a sheet's own close, "Close"; the
+   Library's search, "Clear". A further icon-alone control takes its word by the same rule without a stop and is
+   listed FOR THE OWNER'S VETO. A close drawn by the shared dialog part and the shared icon button's own file are LOOK
+   PANELS 2's: list, do not cure.
+3. THE FOUR FINDS ON THE LIBRARY'S LIST (T-43 point 6 (a) and (b)), wherever not yet built: the row's verb "Open"
+   leaves its tinted box and is the kit's word, the first the heavier; "More" as unit 2; the search field's ground
+   takes the paper's token or the kit's field form, whichever the kit already has; THE WORDING CURE: the status of a
+   saved settlement not yet canon prints the lifecycle's own label for that stage ("Saved", read from
+   `lifecycle.labels` in `src/copy/en.js`), never "Draft"; "Canon" as now; the stored phase and its names unchanged.
+   Measure first which tests pin the old word; re-aim them by form on T-25 point 2's conditions; a line under the
+   security folder is a stop.
+4. YOUR POINTER'S UNIT 3, THE WALK'S WIDER HALF, as it words it, if your predecessor's STATE does not show it made:
+   one table by message first, then the cures, a commit each.
+5. Pictures by T-32 point 3 if your line holds: at most four a page, of the new form only, in the site's own faces;
+   `OLD-NEW.md` in words. The chair takes the owner's pictures itself.
+6. THE CLOSE: `tests/lint` and `tests/design` whole once beside the base; the first paint's figures old and new (T-25
+   point 3 as T-43 point 2 (a) reads it); for the one signing each ceiling that fell, old beside new; your closing tip
+   in one line.
+
+WITH EACH PUSH, one line: what moved in words, the reds by name, every changed line under the security folder old
+beside new (none is expected), and the sha. A CEILING THAT FALLS is listed for the one signing and is not taken again;
+a ceiling that would rise is a STOP. THE MAP IS NOT TOUCHED; the dark header bar and the launch skin stay; the
+floating scroll buttons stay; the card of next steps stays a small floating card at the window's corner; a
+settlement's own generated seal before its name stays.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name, your STATE's RESUME
+PLAN current at every push so that a successor on another account starts alone.

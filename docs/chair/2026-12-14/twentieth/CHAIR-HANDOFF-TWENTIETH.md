@@ -3836,3 +3836,181 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     close, then the tab's own builder) and that chain is the longest road left before the join; then LOOK WORLD B 2
     (War); then NAMES ROWS B 7, NAME FORMS MEET 3 and NAMES PAIR 7, the players' gain's successor at the rumors'
     close, and the rest as T-39 point 7 has it. THE JOINERS AFTER THEM (T-38).
+- **T-43 THE OWNER CHOOSES THE DOSSIER'S WIDTH: THE EQUAL BANDS. TWO STOPS OF THE GROUND'S BUILDER RULED; THE JOINER'S
+  FINDING TAKEN AND THE CASE'S WAIT RULED ITS OWN; FAITH, GUIDANCE, THE CRISIS AND TWO RE-AIMS READ; THE NOTES' TAB
+  BUILT AGAIN AND PUSHED; FINDS ON THE LIBRARY AND THE SAVED PAGE RULED; WAR'S BUILDER SEATED (written 04:35 UTC on
+  2026-12-15).**
+  - 1. THE OWNER'S WORD ON THE DOSSIER'S WIDTH, given on the chair's picture of the made page at 1,440: "it fills out
+    the page too much that you can't see the picture background on the right enough". He set two forms before the
+    chair to choose from. The first: "if we have the bookmark open then its fine as is, but if it is closed then the
+    dossier runs the full width of the page not showing the background picture until the very bottom". The second:
+    "when the bookmark is open the wedith that it takes has an equal measure on hte opposite side of the dossier (yes
+    it makes it narrower overall), but that dossier is stable in its width and the bookmark simply pops up where it
+    would."
+    - (a) THE CHAIR TAKES THE SECOND, and told him why: by the first the sheet would change its width at every press
+      of "Hide", every line and table wrapping again and the reader losing his place, and the picture would be gone
+      until the page's end; the sheet's text runs about 545 wide, so a sheet as wide as the window is mostly bare
+      paper. By the second the sheet never moves, the picture shows on both sides at all times, and his earlier word
+      that the dossier is centred when the box is hidden is met without motion.
+    - (b) THE RULE, THE EQUAL BANDS, on every face that draws the dossier's card with bookmarks, at every window width
+      where the box stands (80rem and wider). THE SHEET'S WIDTH is the lesser of its cap and the window less TWICE the
+      box's room; the same open and hidden (THE ONE RULE of T-36 point 1 (c) stands). THE SHEET IS CENTRED IN THE
+      WINDOW IN BOTH STATES: it never stands aside and does not move at a press of "Hide" or of the ribbon; the slide
+      leaves with the motion it served. THE BOX stands in the band on its own side, against the sheet's side edge
+      (left by default, right by the setting); the band on the other side is the picture's, equal in width. NOT
+      CHANGED: a face with no box; every width below 80rem; the box's own width, pin, paper, edges, fade and hold; the
+      ribbon's size and place; the rule of thirty-six.
+    - (c) THIS REPLACES the stand-aside and the re-centring's move of T-35 point 2 (b) and T-36 point 1, and it closes
+      the chair's open choice at a laptop's width (the sheet at its full cap against the window's edge, or sixty
+      narrower): neither stands.
+    - (d) THE CHAIR'S MEASURE, on its joined preview with the cap alone overridden: at 1,440 the sheet stood 224 to
+      1,216 (992 wide), the box 32 to 224, open and hidden alike; at 1,536, 224 to 1,312; at 1,920, 360 to 1,560 at
+      its cap. At 1,280 and 1,366 THE BOX DID NOT STAND, the frame falling under the sixty rem its container rule
+      asks: that threshold is lowered so the box stands from 1,280 up, where the sheet is 832 wide and the index's row
+      of eight tabs still kept one line. Three pictures of it went to the owner (open, hidden, the Overview).
+    - (e) ORDERED OF FIRST SCREEN 5 by message, first in its queue: red first in its browser spec at 1,280, 1,366,
+      1,440, 1,536 and 1,920, on Create's made draft and on a saved page (the two margins equal within a pixel; left
+      and width equal open and hidden; the box whole inside the window and its band; the right side's mirror; no
+      horizontal scroll), one plant; the tests that pin the old motion re-aimed on T-25 point 2's conditions.
+    - (f) SEEN AND LEFT, named to the owner, his to strike: the card of next steps, floating at the window's corner by
+      his standing word, now lies about seventy over the sheet's far edge at 1,440.
+  - 2. DOSSIER GROUND 2: TWO STOPS, BOTH RULED.
+    - (a) THE FIRST PAINT'S BROTLI FIGURE ROSE with the raw figure equal. Its measure: every changed byte of the entry
+      is a lazy part's hashed file name in a preload list; no code was added. RULED: SIGNED AS HASH NAMES ALONE, ON
+      ONE PROOF: the entry's static closure on base and tip, every hashed file name masked to one token, compared byte
+      for byte. The proof is in its STATE at `ecd1862753ee76d4a3733b90976c46c59cf88a46`: EQUAL, eight files. The pin
+      moved to the tip's figures: raw 1,308,188 equal; gzip 411,518 to 411,494; Brotli 344,487 to 344,650. THE RULE
+      FROM HERE, read with T-25 point 3: A COMPRESSED FIGURE THAT RISES WHILE THE RAW FIGURE IS EQUAL AND THE MASKED
+      BYTES ARE EQUAL IS WRITTEN WITH THAT PROOF AND IS NOT A STOP; any other rise of a compressed figure is a stop as
+      before. At the join the figure is measured again the same way.
+    - (b) THE DROPPED FRAMES OF A LONG TAB FAIL THE BAR OF T-30 (g) (STATE at
+      `b4d04645ebcaeb4586ab3d3583ac955b5cfc403c`). The seventeenth chair's method, a born city's Services on a saved
+      page, 7,143 tall, frames dropped a pass over three runs: today's dossier 3 to 7 of 204; the ground as its first
+      builder left it 25 to 82 of 210; the lane's tip 23 to 64 of 210; the tip with the border image struck 3 to 13 of
+      210. THE CAUSE: the paper's outline is a filtered drawing taken as the card's border image at the card's whole
+      height, so its cost grows with the page. It came in with the ground itself, not with this seat's units.
+    - (c) RULED: THE PAPER IS DRAWN AT A FIXED SIZE WHATEVER THE PAGE'S HEIGHT, on four conditions. The generator
+      writes the dossier's outline once for a fixed box about one screen tall; the card's border image takes head and
+      foot from its corners and repeats the side bands' middle slice down the height. (i) THE REPEAT SHOWS NO SEAM,
+      proved by a painted-pixel case across one seam on each side. (ii) THE GUARD IS STRUCTURAL, red first: the
+      outline's own size is fixed and does not follow the card's height; the ground's painted-pixel cases stay green.
+      A TIMED RUN IS NO GATE, for it would flake: the frames are measured by the same method, three runs, and written
+      in STATE old beside new, the bar today's dossier's own figures on the same town and tab. (iii) ONLY THE
+      DOSSIER'S ROW OF THE GENERATOR MOVES; the other eight outlines are byte-equal before and after. (iv) NOT MOVED:
+      the head band 12, the foot as built, the one paper, the bookmarks' box and its edges, the fade at the page's
+      end; the first paint measured again by the masked proof. DOSSIER GROUND 2 CLOSED AT ITS LINE at
+      `31cfe5fe274371fa08c58c9320cab26ac6a2e955` WITH THE CURE UNBUILT, this ruling and its own plan of the cure in
+      its STATE (the fixed drawing, the core cut out so that the head band stays in the corners, the grain stitched to
+      the middle slice and then tiled, the guard, the measure's method). THE CURE IS DOSSIER GROUND 3's, first, by
+      `prompts/START-DOSSIER-GROUND-3.txt` (in this entry's commit), then its pointer's units 6 and 7.
+  - 3. FIFTH JOIN 12'S FINDING ON THE ONE CASE OF T-36 POINT 6: NEITHER of the two the chair named. By its measure the
+    red is the case's own race with a part of the frame that fills a moment after the page; the two prints the case
+    compares are equal byte for byte but for that part, whose text is the page's own. Its particulars are in its
+    message alone.
+    - (a) RULED: THE FINDING IS TAKEN. The chair first allowed the push of BATCH TWO (merges 57 to 59: People and
+      Resources; the tab strip's cure of the scroll; Institutions' closing rows) on two conditions run at its tip:
+      that case's file alone three times, green all three; then the security folder read whole once more. THE FIRST
+      FAILED: alone, the file read green, red, green, with no load of the joiner's running. NOTHING IS PUSHED (T-36
+      point 6; N-141 point 1 (b)). By the joiner's probes the same race reddens the case under load at the join's
+      pushed tip and at the tip before batch one: no merge of either batch brought it.
+    - (b) RULED AGAIN, by message at about 04:31 UTC: THE CASE'S WAIT IS THE JOINER'S OWN BY THIS RULING, since it has
+      built and measured it already and a batch is not left to a container's life. (T-42 point 7's word that a cure is
+      never a joiner's was said of a red that is true; this one is the case's own race, and its cure is in the case's
+      own file.) ONE COMMIT OF ITS OWN on top of batch two, in that file alone: the case takes each read after the
+      page has settled. ITS ASSERTION AND ITS SIGHT ARE UNCHANGED: every print is taken whole and compared whole,
+      nothing is stripped, no state is dropped, no timeout is lengthened in place of the wait. On T-25 point 2's four
+      conditions: a positive control and a plant (a true difference planted in the held print still reds the cured
+      case); each changed line old beside new in its STATE for the chair's read; nothing else moves. THEN THE PUSH'S
+      CONDITIONS at the tip with the wait: the case's file alone five times green and three times green under the
+      joiner's load; the security folder read whole once, no red but the join's own two. Both hold: batch two is
+      pushed with the wait. Either fails: nothing is pushed, and it is a stop by message alone. Before any push the
+      joiner makes its unpushed STATE commits again as one, every line by label; no merge commit is touched and
+      nothing is forced.
+    - (c) THE PEOPLE LANE'S OWN REDS that merge 57 brings (`tests/components/npcAuthoringScope.test.jsx`, sixteen
+      cases; `tests/components/sectionRerollBoundary.test.jsx`, one): the rebuilt card opens by its summary and the
+      cases still look for a button, so they never reach their assertions. They are listed by the joiner FOR A BUILDER
+      and are JOIN CURES 14's first unit: re-aimed by form on T-25 point 2's conditions, every assertion kept and
+      reached. They do not hold the push: neither file is under the security folder.
+    - (d) THEN FIFTH JOIN 12 CLOSES (T-38). If its line does not hold the wait and the push, it closes unpushed with a
+      RESUME PLAN for making the batch again from the join's pushed tip, and the wait is then JOIN CURES 14's.
+  - 4. THE CHAIR'S READS.
+    - (a) FAITH (`f6977b10..caea2478`), SIGNED AS BUILT. The panel's teaser draws its selling line on the same
+      condition letter for letter; its verb is inert while purchases are closed and says the launch's words beside it
+      as its description; the realm's wall stands in the tab as before, and the finding of the realm's campaign moved
+      to a file of readings line for line, the wall still decided before it is called. Two re-aims read and signed:
+      the doors' row eighteen finds the control by its role and name and still fires its moment; the launch lock's
+      case asserts the verb disabled and the launch's words in its description where it asserted the pill. Nothing
+      under the security folder changed. THE PANEL'S HEAD "Faith" STAYS under the tab of that name: the mock's sample
+      of the notes prints a head of the same kind, and the old panel printed the word. (The chair first told the owner
+      the head would go, by the Chronicle's rule of no title under a tab so named, and withdrew it to him by name the
+      same hour: rule 18. No seating sent carries that order.)
+    - (b) GUIDANCE AND THE CRISIS (`dade3281..14f78d97`): no gate-bearing line moved in either tab's file; one re-aim
+      signed (the Crisis page stands on the paper under the kit's one rubric rule, the ink-black ground leaving with
+      the old look), shown to the owner in a picture, his to strike.
+    - (c) TABS SWITCH C 4: ALL EIGHT OF ECONOMICS' RED FILES ARE CURED at `7cd9c3ccc20eba06cad77cb3d4de3044cc93d99f`.
+      THE LABEL LADDER'S READER, SIGNED: it passes over an entry's own name inside the flow's ledger alone; the old
+      arm never opened the fold that held those names, so the arm's sight is what it was, and the need groups' heads
+      are still read. LISTED FOR THE ONE SIGNING, NOT BUILT: an income's own name may spell a label in another case.
+      ITS UNIT 3 at `deba6a8b7a2d3f2f77afad14b07a88f9f497925a`, READ AND SIGNED: the security folder by name on its
+      tree at the join's count, the join's own two alone; ONE LINE CHANGED UNDER THAT FOLDER, the line of T-38 point 4
+      put in the fifth of the five files of T-31 point 1, the same bytes as the other four carry (its plant reddened
+      three cases and is out, the sha256 equal). THE LINE WITH BOTH FORMS NOW STANDS IN ALL FIVE on that lane, as T-38
+      point 4 ruled it. OWED BY IT: four arms of one flow test, put to the chair in one message for signing.
+    - (d) THE NOTES' OWN TAB IS BUILT AGAIN AND PUSHED on `lane/look-notes-c-2026-12-15`
+      (`fd5912a1d84921ec806dfdcfb82f11513ab4f6f6`, then its pictures and the heads' addresses to
+      `b7766fe0da44dff8d9d5f2442c15de29afe3fce3`): eight files, inside its start file's letter (a); the kit's ruled
+      field gains a value and a change, additive, FOR THE JOINER. ITS FIND RULED: a focused field's ring keeps the
+      site's own corners; it is the site's mark of focus, not a box of the page; listed as a named difference from the
+      mock. The first build is still held in its container; if it is ever pushed the chair names one of the two.
+    - (e) DOSSIER GROUND 2's pushes since the last read change its STATE alone.
+  - 5. THE CHAIR'S JOINED PREVIEW (never pushed) now also holds the notes' rebuilt tab and the Library's list. A
+    FOURTH FILE OF CEILINGS MEETS there (the kill list's corner ceiling): the rule of T-42 point 5 (a) covers it.
+    Pictured at 1,440 and looked at: both notes' tabs, the Crisis, Faith, the Chronicle, the Library's list, a saved
+    page with its Versions tab, the account's page. Inside each tab's panel: no drawn icon, no rounded box, no shadow;
+    the text column forty inside the panel.
+  - 6. FINDS ON THE LIBRARY AND THE SAVED PAGE, RULED, each shown to the owner.
+    - (a) THE LIBRARY'S LIST (LOOK SITE 3's, by `prompts/START-LOOK-SITE-3.txt`, in this entry's commit): the row's
+      verb "Open" leaves its tinted box and is the kit's word, the first the heavier; the search field's ground takes
+      the paper's token or the kit's field form. BUILT ALREADY by LOOK SITE 2 at
+      `8b63a847319ab3e2692446543c3883aa0208b6e3`, with the other words of T-42 point 4 (c): the icon-alone control
+      beside "Open" prints "More".
+    - (b) A WORDING CURE, THE PLAIN SURFACE: THE STATUS OF A SAVED SETTLEMENT NOT YET CANON PRINTS "Saved", NEVER
+      "Draft". Old: "Draft" in the Library's row. New: the lifecycle's own label for that stage, as the saved page's
+      dark bar prints it. The stored phase and its names do not change. A reader who has just saved is not told his
+      settlement is a draft.
+    - (c) THE SAVED PAGE'S HEAD LINE (the panels' lane's part 2: the way back, the name, the phase's mark, the raw or
+      narrated mark) REPEATS what the dark bar under it holds and says "Draft" beside the bar's "Saved". RULED: IN
+      READ MODE THE LINE IS NOT DRAWN where the dark bar stands; the mark of hand-edited prose goes to the bar's line
+      of facts as one word (the bar's file gains one prop, additive, FOR THE JOINER); in edit mode the line stays
+      whole and its mark prints the lifecycle's label. It is LOOK PANELS 2's, carried by its seating.
+    - (d) NOT A FIND: the small mark before a settlement's name is its own generated seal; it stays.
+  - 7. WORDS FOR THE OWNER'S VETO since T-42, each told to him: the Library's search prints "Clear"; the narrator's
+    card's dismiss prints "Dismiss" (the whole spoken name is not the visible word: T-42 point 4); the state bar's
+    head in the kit's sentence case; the provenance block's five labels take the colon. BUILT at LOOK SITE 2's push of
+    point 6 (a) and told to him: "Edit", "Save" and "Cancel" on the profile; "Show" and "Hide" on the password fields;
+    "Close" on the sign-in's and the purchase's sheets; and one change of tone for his veto: the profile's "Cancel"
+    loses its red and takes the quiet ink of its neighbours. ITS FIND, CURED IN THE SIGN-IN'S OWN SHEET: once a
+    password was shown, a wider rule took the reveal's room and the reveal covered part of the typed text.
+  - 8. SEATED AND CLOSED. RUMORS REDESIGN 5 SEATED at 04:20 UTC on `lane/rumors-redesign-2026-12-14` at
+    `280d22487b37c9a2e346943cab8e68d226061bf0`, the measure's wording and its predecessor's rulings sent by message
+    alone. LOOK WORLD B 2 SEATED at 04:32 UTC on `lane/look-world-b-2026-12-14` at
+    `9b1f297e32734ef1caadc6590eb8690db23cc405`: WAR, with the chair's signing of Faith in its seating. DOSSIER GROUND
+    2 CLOSED (point 2 (c)). LOOK WORLD A 3 CLOSED at `c04c7e11e7140a1432c24add1cdd874bdc210a30`, all its units done,
+    no successor: Relationships' table of old beside new is in its lane; the chair's pictures stand for its proof
+    (T-41 point 4). ALSO PUSHED: DRAFT ACTIONS 2's first unit at `7f0b5bf737446b191aba3c95ccdcbcdf59795c5a` (the
+    walker's sight widened on T-42 point 3 (a)'s conditions, the purchase line's wrap cured, the citations re-aimed),
+    and its unit FIRST at `c158dbe4dd1ef61f6560fdfb3443753eacf8c813`, THE CHAIR'S DECISION OF T-39 POINT 5 (b) BUILT:
+    in the box, where a save is possible, the purchase control's waiting line is not drawn; one prop of form handed by
+    the box alone, the two other hosts keeping the line; at the save limit the line and its warning stay; no word,
+    price, gate, call or condition moves; red first with a positive control, one plant; THE CHAIR'S READ OWED; FIRST
+    SCREEN 5's re-aims of the struck form's cases (`bfbb701347da25c351eae9d9b6473851ba577187`); LOOK SITE 2's list of
+    the Library and the purchase's sheet (`49cd4f8e985c7166565c5fa541df2ecf2f4e8b54`); LOOK PANELS B 1's first panels
+    of the edit face (`9c6b663b911886247bab58a2ce814a4ddb220650`, then to `96116637d13bac10ac2febaace58d7dc3b414334`).
+  - 9. BRIEFS IN THIS ENTRY'S COMMIT, each by pointer to its predecessor's start file and RESUME PLAN:
+    `prompts/START-LOOK-SITE-3.txt`, `prompts/START-LOOK-PANELS-B-2.txt`, `prompts/START-DOSSIER-GROUND-3.txt`.
+  - 10. THE TALLY: TWENTY-TWO OF THE TWENTY-FOUR TABS, the notes' tab now on a pushed lane. LEFT: War (its builder
+    seated, point 8) and Rumors and News (upon the rumors' lane and the players' gain's).
+  - 11. THE ORDER OF PLACES NOW, the ten filled at 04:32 UTC: DOSSIER GROUND 3 at the next free place (its predecessor
+    is closed); LOOK PANELS 2, LOOK SITE 3 and LOOK PANELS B 2 each at its predecessor's close; JOIN CURES 14 after
+    the joiner's push or its close; then NAMES ROWS B 7, NAME FORMS MEET 3 and NAMES PAIR 7; the players' gain's
+    successor at the rumors' close; the rest as T-39 point 7 and T-42 point 10; the joiners after them.
