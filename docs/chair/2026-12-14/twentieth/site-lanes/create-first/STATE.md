@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 8 SEATED (twenty-first chair, 2026-12-15): UNITS (a) TO (e) DONE; UNITS (f) AND (g) OF ITS SEATING MESSAGE IN THE RESUME PLAN
+SITE-PAGE CREATE FIRST 8 BUILT (twenty-first chair, 2026-12-15): UNITS (a) TO (g) DONE; THE MONEY ROW A PROPOSAL; THE STRICT PASS NOT THIS LANE'S
 
 # SITE-PAGE CREATE FIRST 8 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
 
@@ -126,6 +126,53 @@ THE TESTS that name the page's files (29) and the new guard: red only `phoneChro
 `deepCraftKillList` 2, `presumptionClasses.walker` 1, `rawButtonBaseline` 1, the same six red at the base
 (`0f987efc1`, a worktree of its own; the phone census's walk counts 1,879 there and 1,875 here, under its 2,000 at
 both), and `publicChromeFloor.census`'s roster, cured below. No security case mounts this screen (searched).
+
+## UNIT (f), THE THREE DRAWINGS OF THE SAMPLE TOWNS (one line)
+
+This lane's form is `src/components/generate/FoundingWorldsCards.jsx` on Create's first screen (mounted by
+`GenerateWizard.jsx`); the landing draws `src/components/generate/FoundingWorlds.jsx` (lazy, in
+`home/LandingBelowFold.jsx`; the landing's lane changed it, merged in group D's merge 2); the Library draws the third,
+its sample shelf `src/components/settlements/SampleDashboard.jsx` (in `SettlementsPanel.jsx`). No other page's
+drawing is built here.
+
+## UNIT (g), THE CLOSE
+
+- PICTURES: the walks' pictures of units (d) and (e) (1,440 and 390; idle, the cap, a member) were looked at for this
+  seat's eye and not stored: they showed the faults named above (the gauge's one meeting at 390) and nothing else.
+  The chair takes the owner's pictures on its own build.
+- `OLD-NEW.md` beside this file: what changes for a person, every word old beside new, nothing the old page did that
+  the new does not, the money row's proposal.
+- `tests/lint` WHOLE: 65 red of 3,491 in 31 files (the join's own 65, by count equal to the join's and to seat 7's
+  merged tree). `tests/design` WHOLE: 8 red of 416 in 5 files (deepCraftKillList 2, dossierDeviceCeilings 1,
+  organicHousesTowns 2, organicPeopleTowns 2, organicSamples 1: the join's own 8).
+- THE FIRST PAINT (`VERIFY_DIST=1`, `tests/build/vendorPdfLazy.test.js`, this tip built): raw 1,307,947 (seat 7's
+  merged tree 1,307,947: EQUAL); gzip 411,448 (411,432: +16); Brotli 344,419 (344,475: -56). THE CAUSE, INFERRED and
+  not proved by a masked diff: with the raw bytes equal, the entry differs only in the content-hashed names of the
+  lazy chunks it lists (this seat's change touches only `HomeHero.jsx` and `WizardEmptyState.jsx`, both lazy on
+  `/create`), and a name of equal length compresses differently. FOR THE ONE SIGNING. The same run's other reds (the
+  engine chunk's size, the guidance notes' sentinel) were not compared with the join's here: LISTED.
+
+## FOR THE ONE SIGNING (seat 8)
+
+- The first paint's gzip +16 bytes (above), its cause inferred.
+
+## FOR THE JOINER (T-45's meeting rule), files this seat changed that another lane of the look changed since `997fec69`
+
+| File | Lane | What it did |
+|---|---|---|
+| `src/components/generate/FoundingWorlds.jsx` | `lane/site-page-landing-2026-12-08` (in group D's merge 2) | the landing's steps 4 to 6 (one gold action, the pale text's ink, nothing under 14 px at a desk); this lane's form on Create is `FoundingWorldsCards.jsx`, so the landing's side is kept whole |
+| `tests/components/publicChromeFloor.census.test.js` | group D (`lane/fifth-join-d-2026-12-15`) | lowered three other rows; this seat lowered the `HomeHero.jsx` row only |
+| `e2e/signin-one-container.spec.js` | `lane/look-site-2026-12-14` | the sign-in's tab "Create account" in sentence case (other lines than this seat's 695, 702) |
+
+`HomeHero.jsx`, `WizardEmptyState.jsx`, `e2e/create-first-screen.spec.js`, `e2e/support/pageProof.js` and
+`tests/components/createFirstFloor.test.js` are changed by no other lane since that tip.
+
+## NOT BUILT, BY NAME (seat 8)
+
+The money row (a link "Prices" beside the free line): a proposal, the chair's to rule. The floor's listed runs: the
+Button primitive, `AnonTierTeaser.jsx`, the header, the footer, the bottom bar. The gauge's meeting at 390. The red
+cases 615 (x3), 735, 744 of `e2e/signin-one-container.spec.js`, listed with causes. The strict pass's unit C and the
+plain pass: not this lane's.
 
 
 # SITE-PAGE CREATE FIRST 7 (twentieth chair; lane `lane/site-page-create-first-2026-12-08`)
@@ -345,6 +392,6 @@ presses the first screen's old "Basic" and "Advanced".
    then this file.
 2. `git fetch --unshallow origin`; `npm ci`. Units 1 to 3 (seat 7) and unit (a) (seat 8) are DONE.
 3. NOT this lane's: the strict pass's unit C and the plain pass (seat 7's 3b and 6b). The owner's order: the look first.
-4. (b), (c) and (d) DONE (above; the money row's proposal waits on the chair's ruling, nothing built). (e) DONE. Next unbuilt: (f) unit 6, one
+4. (b), (c) and (d) DONE (above; the money row's proposal waits on the chair's ruling, nothing built). (e), (f), (g) DONE: SEAT 8 BUILT. A SUCCESSOR builds only what the chair rules next (the money row first, if ruled). Was: (f) unit 6, one
    line on the three drawings. (g) unit 7, pictures for this file only, OLD-NEW.md, the close, the joiner's list
    (`FoundingWorlds.jsx` first).
