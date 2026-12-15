@@ -17,8 +17,9 @@
  * 3. THE BEHAVIOUR: for a fixed set of choices the page asks the server the same question (every RPC name and its
  *    arguments, in order) and leaves the address as it was, equal to the record made at the base by execution
  *    (`galleryListGuards.base.json`; `GALLERY_GUARD_RECORD=1` rewrites it, at the base only).
- * 4. THE GROUND: in the real VIEW_GROUNDS (no seam), the list alone stands on the wash; every other page of the
- *    view (a hub, a frame, the players' link) resolves field for field as on the base (`viewPages.today.json`).
+ * 4. THE GROUND: in the real VIEW_GROUNDS (no seam), the list and its hubs stand on the wash (a hub since SITE-PAGE
+ *    GALLERY 10); every other page of the view (a frame, the players' link) resolves field for field as on the base
+ *    (`viewPages.today.json`).
  *    RED while the view was listed whole (the TEMPORARY entry of f80dcc145).
  * 5. THE CASE OF A VALUE OUTSIDE THE VOCABULARY (the chair's CHOICE (1), SITE-PAGE GALLERY 4), on the real
  *    GalleryListCard: in the facts line a tier or a terrain with no label prints inside the capitalising class
@@ -192,7 +193,7 @@ describe('THE BEHAVIOUR: the same choices ask the server the same question and l
   }
 });
 
-describe("THE GROUND: only the list stands on the wash; every other page of the view keeps today's ground", () => {
+describe("THE GROUND: the list and its hubs stand on the wash; every other page of the view keeps today's ground", () => {
   const FIELDS = ['url', 'href', 'type', 'isFlow', 'clean', 'paintedBelowHeader', 'scrimProfile', 'ground', 'washName', 'width'];
   const TODAY = JSON.parse(fs.readFileSync(path.join(path.dirname(RECORD), '../config/viewPages.today.json'), 'utf8'));
   const argsOf = (key) => {
@@ -214,12 +215,28 @@ describe("THE GROUND: only the list stands on the wash; every other page of the 
     expect([r.ground, r.washName, r.width]).toEqual(['wash', 'gallery', 'working']);
     expect(FIELDS.slice(0, 7).map((f) => r[f])).toEqual(TODAY['/gallery null/false'].slice(0, 7));
   });
+  // RE-AIMED (SITE-PAGE GALLERY 10, the hubs' form, under the chair's signature in its seating, N-96): it pinned a hub
+  // on today's ground field for field; a hub's ground becomes the list's (the scoped entry `pages.hub`), so it pins a
+  // hub as it pins the list (the wash named gallery on the working sheet, over the base painting, field for field),
+  // and every other page of the view (a frame, the players' link) still on today's ground, field for field.
   for (const key of others) {
-    test(`${viewPage(argsOf(key))} ${key}: today's ground, field for field`, () => {
+    const page = viewPage(argsOf(key));
+    if (page === 'hub') {
+      test(`hub ${key}: the list's ground (the wash named gallery on the working sheet, over the base painting)`, () => {
+        const r = resolveViewBackground(argsOf(key));
+        expect([r.ground, r.washName, r.width]).toEqual(['wash', 'gallery', 'working']);
+        expect(FIELDS.slice(0, 7).map((f) => r[f])).toEqual(TODAY[key].slice(0, 7));
+      });
+      continue;
+    }
+    test(`${page} ${key}: today's ground, field for field`, () => {
       const r = resolveViewBackground(argsOf(key));
       expect(FIELDS.map((f) => r[f])).toEqual(TODAY[key]);
     });
   }
+  test('the frame is among the pages that keep today\'s ground', () => {
+    expect(others.filter((k) => viewPage(argsOf(k)) === 'frame').length).toBeGreaterThan(0);
+  });
 });
 
 describe('THE CASE: a value outside the vocabulary is cased on the card as the base cased it', () => {

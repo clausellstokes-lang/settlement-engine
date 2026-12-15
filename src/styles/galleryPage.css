@@ -18,6 +18,9 @@
 .sg .gx-headrow .sg-head { margin: 0; }
 .sg .gx-headrow .sg-actions { margin: 0; }
 
+/* a hub's one link back to the Gallery, above its title (SITE-PAGE GALLERY 10, the hubs' form) */
+.sg .gx-back { margin: 0 0 var(--space-4); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; }
+
 /* the view switch (Settlements, Maps, Campaigns): words in a row, the current one in the strong ink over a rubric line */
 .sg .gx-tabs { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: 0 0 var(--space-6); border-bottom: 1px solid var(--oc-ink-hairline); }
 

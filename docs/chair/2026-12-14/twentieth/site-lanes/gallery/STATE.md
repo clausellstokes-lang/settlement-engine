@@ -115,6 +115,16 @@ RED with the door's question taken off the applied line alone (1 failed, 41 pass
 
 ## SIGNED BY THE SEAT (N-96)
 
+- GALLERY 10, CHOICES BETWEEN TWO HONEST READINGS (N-96 (b)), each the cheaper the release bar allows, for the chair to
+  strike: (1) the hub's "plain link back" is an `a href="/gallery"` (the mesh's own pattern, the grammar's link ink),
+  not the list's face-less Button: it needs no inline style, which the seating forbids on the hub; its words and its
+  `navigate('gallery')` unchanged; its role moves from button to link (`galleryHubBackLink` re-aimed). (2) "Browse the
+  full gallery" keeps its gold face and handler; its size `sm` is dropped to the Button's default, as the list's
+  notice buttons stand. (3) "Load more" keeps its `secondary`, `md` and busy state, now inside `.gx-more` in place of
+  an inline flex box.
+- GALLERY 10, the re-aimed cases: `galleryHubBackLink.test.jsx` and the GROUND arm of `galleryListGuards.test.jsx`
+  (unit (b) above: old, new and the cause), signed in the seating.
+
 - GALLERY 9: `tests/components/galleryPage.test.jsx`, the dismiss case: old `toBe('×')`, new `toBe('Dismiss')`,
   its title and comment with it; cause: the ruled word (T-45 point 2 (d)).
 
@@ -304,6 +314,81 @@ OLD-NEW.md, (d) the close.
   `errorCopyBaseline`, `galleryHubs`, `washOutlines`, `galleryPage`: 12 files, 464 of 464 passed. No case under
   `tests/security` names or mounts the hub (searched by the hub's file, its routes and `galleryHubs`).
 
+### UNIT (b), THE HUBS' FORM (17:02 to 17:12 UTC)
+
+BUILT AS WRITTEN (old STATE, HUBS, lines 67 to 85, accepted at 270), in `GalleryHubPage.jsx`, with one rule in
+`galleryPage.css` and one row in `pageBackgrounds.js`:
+- the hub is the grammar's sheet (`.sg > .sg-sheet`, the sheets GalleryPage already loads) without the search, the
+  switch and the folds;
+- ONE plain link back above the title: an `a` to `/gallery` printing `gallery.backToList` ("Back to gallery") as
+  before, its click the same `navigate('gallery')` (a real href for crawlers, as the mesh's links); its one rule
+  `.sg .gx-back` (14 px, Nunito);
+- the grammar's head: the h1 the hub's title, the blurb as `.sg-deck`; the count as `.gx-count` ("N settlement(s)",
+  unchanged);
+- each listing drawn by the list's own card (`GalleryListCard`) in the list's columns (`.gx-results .sg-cards`), keyed
+  and handled as before (`openDossier`, `voteOn`, `voteBusyId`); the results block mounted only when it holds a card
+  or Load more, so an empty hub's notice meets the rule and its own hairline stands for it (seen doubled in the first
+  picture; cured before the push);
+- "More collections" a rubric head (`.sg-roll-group`) over a ruled list of links (`ul.sg-roll`), after the grammar's
+  rule; the nav's spoken name and P2's words unchanged; 14 links;
+- loading ("Opening the settlement archive..."), failed (the alert, `errors.galleryLoadFail`), empty ("No public
+  settlements here yet. Share one to found this collection.") and not found ("That gallery collection does not
+  exist." with "Browse the full gallery", gold, the one way onward) in the notice's form (`.sg-notice`), every word
+  unchanged by one letter; the vote's live region the same persistent node, `sr-only` idle and `.sg-notice` when set;
+- Load more plain (`.gx-more`, the same Button, handler and busy state);
+- the hub on the Gallery's outline at the working width: `VIEW_GROUNDS.gallery.pages.hub` (the frame keeps today's
+  ground);
+- no size, colour or spacing set inline by the hub's file (no `style=`, no theme import).
+THE GUARANTEE HOLDS: a hub's card prints of a listing exactly what the list's card prints (proved by text equality in
+the new case); the fetch, the vote's handler and the routes are unchanged. `GalleryCard.jsx` IS LEFT WITH NO CALLER:
+the file stays where it is. `GALLERY_RESPONSIVE_CSS` keeps its two other callers (Maps, the dossier).
+
+RED FIRST: `tests/design/galleryHubForm.test.jsx` (new, five cases: the sheet, the link back above the title and the
+head; the list's card and the guarantee; the mesh's form; the notices; the hub's source sets nothing inline, mounts
+no old card and no shared page header): RED ON THE BASE 5 of 5 by form; green after. THE PLANTS: (1) an inline
+`style={{ fontSize: 12 }}` on the link back: the source case red; (2) the `hub` row taken out of `pageBackgrounds.js`:
+the re-aimed GROUND arm red (its ten hub keys). Both taken out; `GalleryHubPage.jsx` and `pageBackgrounds.js` sha256
+equal (`sha256sum -c`: OK, OK).
+
+THE CASES THAT PINNED THE OLD FORM (signed by the chair in the seating, N-96):
+- `tests/design/galleryHubBackLink.test.jsx`: pinned a button "Back to gallery" with no arrow sign; RE-AIMED to the
+  link: role link, its words, its one printing, its place above the h1, no arrow sign. Nothing loosened.
+- `tests/design/galleryListGuards.test.jsx`, the GROUND arm alone: pinned a hub on today's ground field for field;
+  RE-AIMED: a hub stands on the list's ground (wash `gallery`, working, the base painting's seven fields equal), the
+  frame and the players' link still today's field for field, and a case that a frame is among those pages. Its title
+  and head comment say so.
+- `tests/components/gallery/galleryHubPage.test.jsx`: NOT CHANGED; its five cases (the heading, the blurb, the cards,
+  the 14 anchors and P2's words, the locked queries, the vote's sign-in notice, the not-found, the paging) green on
+  the new form as written.
+- `tests/copy/smallestSizeOneWord.test.jsx`: NOT CHANGED; it reads the hubs' titles from `GALLERY_HUBS`, whose words
+  do not move; green.
+- `tests/components/aboutSplit.test.jsx` (the seating's N4): NOT CHANGED. It names no hub file: its Gallery arm walks
+  the list's files from `GalleryList.jsx` and guards that no shared page header (`primitives/PageHeader`) is imported
+  or rendered there. The hub's own new case carries the same source negative for the hub's file, so the hub is now
+  guarded where it was not; green.
+- `tests/lint/errorCopyBaseline.test.js`: not changed; green.
+
+BY NAME AFTER (17 files: the base's twelve, the new case, `siteGrammarSheet`, `prerenderRoutes`, `sitemap`,
+`doorsCuresSearchLines`): 512 passed, 7 skipped (the build-only arms, skipped without a build as at the base), none
+red. `tests/security`: no line changed; no security case names or mounts the hub.
+
+THE FLOOR OF WRITING ON THE HUB, measured on the configured dev server (mock backend, the proof tool's six listings;
+an empty hub answered with no rows), every visible text run inside `.sg`, faces asserted loaded:
+
+| state | width | runs | under 14 | what they are | set by |
+|---|---|---|---|---|---|
+| listed | 1,440 | 99 | 12 | 11 px: each card's vote count and "Share" (6 each) | `Button` (primitives), as on the list |
+| listed | 390 | 99 | 13 | 12 px: the same twelve and "More collections" | `Button`; `siteGrammar.css` (`.sg-roll-group` phone rule, 12) |
+| empty | 1,440 | 19 | 0 | | |
+| empty | 390 | 19 | 1 | 12 px: "More collections" | `siteGrammar.css` |
+
+At the base the hub held 116 runs under 14 at each width, set inline by the hub and `GalleryCard.jsx`: NONE OF THE
+HUB'S OWN REMAINS. The shared runs are listed, not opened. Nothing scrolls sideways at 390 (the document 390 wide in
+both states); the hub's wrapper carries `data-wash="gallery"` and `data-sheet="working"`.
+
+WORDS: none changed. "More collections" is drawn in capitals by the grammar's label voice as the old inline style drew
+it.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -347,6 +432,6 @@ OLD-NEW.md, (d) the close.
    start; the floor of writing on the hubs goes with it.
 10. SITE-PAGE GALLERY 10 (seated 2026-12-15 at 4676aabe3bd4) HOLDS THE HUBS' FORM, its units in this order: (a) THE
    BASE: DONE (above). (b) THE HUBS' FORM, as the seating message orders it (the accepted form, old STATE lines 67 to
-   85, accepted at 270): NOT YET BUILT. (c) at most four pictures of the hub's new form and the hub's rows in
+   85, accepted at 270): DONE (above). (c) at most four pictures of the hub's new form and the hub's rows in
    OLD-NEW.md: NOT YET. (d) the close (`tests/lint` and `tests/design` whole beside 65 and 8; the first paint; the list
    for the joiner, point 6, read again at the day's tips): NOT YET. A successor starts at the first unit not DONE.

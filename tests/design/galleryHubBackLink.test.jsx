@@ -28,10 +28,17 @@ const { default: GalleryHubPage } = await import('../../src/components/gallery/G
 describe('P34: the hub’s way back', () => {
   afterEach(() => cleanup());
 
+  // RE-AIMED (SITE-PAGE GALLERY 10, the hubs' form, under the chair's signature in its seating, N-96): the way back was
+  // a ghost button; it is now ONE plain link above the title (the accepted form), its words and its handler unchanged.
+  // It pinned: the button's words and no arrow sign; it pins: the link's words, its one printing, its place above the
+  // title, and no arrow sign.
   test('reads "Back to gallery", as the dossier does, with no arrow sign', async () => {
     render(<GalleryHubPage routeHub={{ facet: 'tier', value: 'town' }} />);
-    const back = await screen.findByRole('button', { name: en.gallery.backToList });
+    const back = await screen.findByRole('link', { name: en.gallery.backToList });
     expect(back.textContent).toBe(en.gallery.backToList);
+    expect(screen.getAllByText(en.gallery.backToList), 'one way back').toHaveLength(1);
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(back.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING, 'above the title').toBeTruthy();
     expect(screen.queryByText(/Full gallery/)).toBeNull();
     // anchored: the back link is found by its words two lines above
     expect(document.body.textContent).not.toMatch(/[←→]/);
