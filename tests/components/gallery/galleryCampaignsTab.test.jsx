@@ -340,6 +340,18 @@ describe('CampaignWorldView — the §807 gallery campaign view', () => {
     expect(screen.getAllByTestId('stub-public-dossier')).toHaveLength(1);
   });
 
+  // THE CHOSEN MEMBER (LOOK BUTTONS 1, U3b; the twenty-first chair's message of 20:56 UTC on 2026-12-15): the rail is a
+  // pick among the members, so each of its buttons says whether it is the chosen one, the unchosen alike, and the
+  // shared Button draws the chosen one by that state (B4).
+  test('the member rail says which member is chosen, by aria-pressed on every member', async () => {
+    render(<CampaignWorldView detail={DETAIL} />);
+    const rail = () => screen.getByTestId('campaign-member-rail');
+    const pressed = () => ['Nearby', 'Farhold'].map((n) => within(rail()).getByLabelText(`Open the dossier for ${n}`).getAttribute('aria-pressed'));
+    expect(pressed()).toEqual(['false', 'false']);
+    fireEvent.click(within(rail()).getByLabelText('Open the dossier for Farhold'));
+    await waitFor(() => expect(pressed()).toEqual(['false', 'true']));
+  });
+
   test('the WAR and FAITH world tabs ride the MAP HEADER (§807(c)), gated by the sharer sections (§807(d))', () => {
     render(<CampaignWorldView detail={DETAIL} />);
     const tabs = screen.getByTestId('campaign-map-header-tabs');

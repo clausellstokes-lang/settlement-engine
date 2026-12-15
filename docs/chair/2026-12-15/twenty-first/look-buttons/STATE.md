@@ -107,7 +107,19 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
   READING, a stored string moved by the seating message's rule).
   Reds on the U2 tip not mine (seen while running every file that renders the Button): arrowHeader (1),
   createFirstScreen.guards (3; its stored markup fixtures were already red), phoneChromeFloor.census (3).
-- U3b, U4, U5, U6, U8: next, in order.
+- U3b DONE: the five golds with no aria state, read and classed.
+  (i) A PICK OR A SWITCH, gaining `aria-pressed` (that one attribute, nothing else of the file):
+  `dossier/DossierNarrativeButtons.jsx:96` (the narrative view, on or off: `aria-pressed={inNarrativeView}`);
+  `gallery/CampaignWorldView.jsx:269` (the chosen member of the rail: `aria-pressed` on every member).
+  (ii) OPENS OR FOLDS A PART, an action in both states (sepia), already carrying `aria-expanded` (no change):
+  `library/LibraryToolbar.jsx:501` ("Filters", its fold's mark the sign of its state);
+  `instant/InstantWorldEntry.jsx:155` (the entry, `aria-expanded={open}`).
+  NEITHER, FOR THE CHAIR: `settlements/LivingWorldGates.jsx:185`, an action in both states (map, re-map) whose words
+  carry its state ("Geography mapped ✓"); aria-pressed would misdescribe it; sepia in both states, no attribute.
+  Cases RED FIRST on the unchanged files (3 red: the attribute absent), green after: `tests/components/
+  narrativeToggleAria.test.jsx` (new, 2) and one case added to `tests/components/gallery/galleryCampaignsTab.test.jsx`.
+  The dossier bar's and rail's own tests green (62 in all).
+- U4, U5, U6, U8: next, in order.
 
 ## FINDINGS FOR THE CHAIR
 
