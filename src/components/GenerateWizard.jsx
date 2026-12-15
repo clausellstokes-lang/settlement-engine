@@ -533,6 +533,10 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           the overlay dismissing on top of it. */}
       {settlement && showOutput && !pipelineRevealActive && (
         <>
+          {/* THE SHEET'S PLACE (FIRST SCREEN 4; the chair's T-35 point 4 (b)): the bar, the notice line and the dossier stand in one
+              wrapper, which takes the sheet's one place and width beside the bookmarks (`.lk-sheet-place`, the bookmarks' own sheet),
+              so the bar and the card line up at every state; the flex column's gap is kept inside it, and the bar keeps its sticky box. */}
+          <div className="lk-sheet-place" style={{ '--lk-sheet-cap': `${PAGE_MAX}px`, display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* ── Back navigation toolbar ──────────────────────────── */}
           <WizardOutputToolbar
             settlement={settlement}
@@ -575,6 +579,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
               <OutputContainer hideHeader draft={{ settlement, canSave, isMobile, saveId: activeSaveId, onSignIn, onNavigate, handleGenerate, generating, handleNewSettlement }} />
             </div>
           </Suspense>
+          </div>
 
           {/* THE SAVE ROW IS GONE (the owner's word of 2026-12-15, T-35 point 2 (c)): the save, the one-time purchase and the
               export are the dossier's bookmarks' actions (organic/DraftActions.jsx), handed what the row was (`draft` above);

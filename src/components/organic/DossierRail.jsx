@@ -25,7 +25,7 @@ import './dossierRail.css';
  * and holds the pin (dossierRail.css). THE BOOKMARKS OF THE DOSSIER (the owner's words of 2026-12-14 and 2026-12-15; FIRST SCREEN
  * 3): on a desk wide enough the rail is A BOX OUTSIDE THE DOSSIER'S SHEET, attached to its side and sticking out, AS SHORT AS WHAT
  * IT HOLDS, pinned under the dark bar's foot to the dossier's foot; the sheet stays whole. The frame says when the box stands
- * (`lk-dr-frame--box`) and hands the pin the bar's foot where the bar is pinned (`--lk-bm-top`); the box fades at the page's end
+ * (`lk-dr-frame--box`) and hands the pin the foot of the pinned bar that carries `data-dark-bar` (`--lk-bm-top`); the box fades at the page's end
  * by its sheet alone. The sheet's own place beside it is the window's alone (dossierRail.css).
  *
  * THE ACTIONS ARE THE LIVE RUNGS: the live panel's own `computeItems` (settlement/NextActionRail.jsx) over the props the hero
@@ -68,16 +68,29 @@ const RIBBON_SHADOW = '/brand/ribbon/ribbon-shadow.png';
 const standsAsRail = (el) => !!el && el.isConnected && getComputedStyle(el).display !== 'none'
   && !(el.parentElement && getComputedStyle(el.parentElement).display === 'none');
 /**
- * THE BOX'S TOP (FIRST SCREEN 3; the chair's message of 00:57 UTC, point 3): pinned under the dark bar's foot, never beside or
- * under the bar. Where the dossier's bar (organic/DossierBar.jsx, `.lk-db`) is itself pinned, the box's pin stands at the bar's own
- * top plus its height; elsewhere the property is taken away and the pin stands under the site's header. Read from the bar's box as
- * it changes size, never on the scroll.
+ * THE BOX'S TOP (FIRST SCREEN 3; FIRST SCREEN 4, the chair's T-35 point 4 (c)): pinned under the foot of whatever dark bar is
+ * pinned above the card on this face, never beside or under it. Every such bar carries one hook, `data-dark-bar` (the dossier's own
+ * bar, organic/DossierBar.jsx; Create's, generate/WizardOutputToolbar.jsx, which stands outside the card): the nearest ancestor of
+ * the frame that holds one is searched, and where a bar there is sticky or fixed the pin stands at the lowest such bar's own top
+ * plus its height; elsewhere the property is taken away and the pin stands under the site's header. Read from the bars' boxes as
+ * they change size, never on the scroll.
  */
+function barsOver(frame) {
+  for (let el = frame?.parentElement; el && el !== document.body; el = el.parentElement) {
+    const bars = el.querySelectorAll('[data-dark-bar]');
+    if (bars.length) return [...bars];
+  }
+  return [];
+}
 function placeUnderBar(frame) {
-  const bar = frame?.closest('.lk-dossier-card')?.querySelector('.lk-db');
   if (!frame) return;
-  const cs = bar ? getComputedStyle(bar) : null;
-  if (cs && (cs.position === 'sticky' || cs.position === 'fixed')) frame.style.setProperty('--lk-bm-top', `${(parseFloat(cs.top) || 0) + bar.getBoundingClientRect().height}px`);
+  let foot = null;
+  for (const bar of barsOver(frame)) {
+    const cs = getComputedStyle(bar);
+    if (cs.position !== 'sticky' && cs.position !== 'fixed') continue;
+    foot = Math.max(foot ?? 0, (parseFloat(cs.top) || 0) + bar.getBoundingClientRect().height);
+  }
+  if (foot !== null) frame.style.setProperty('--lk-bm-top', `${foot}px`);
   else frame.style.removeProperty('--lk-bm-top');
 }
 
@@ -85,9 +98,9 @@ function placeUnderBar(frame) {
 function Ribbon() {
   return (
     <span className="lk-dr__ribbon" aria-hidden="true">
-      <img className="lk-dr__shade" src={RIBBON_SHADOW} alt="" width="54" height="24" />
-      <img className="lk-dr__shade lk-dr__lift" src={RIBBON_SHADOW} alt="" width="54" height="24" />
-      <img className="lk-dr__band" src={RIBBON_BODY} alt="" width="54" height="24" />
+      <img className="lk-dr__shade" src={RIBBON_SHADOW} alt="" width="108" height="48" />
+      <img className="lk-dr__shade lk-dr__lift" src={RIBBON_SHADOW} alt="" width="108" height="48" />
+      <img className="lk-dr__band" src={RIBBON_BODY} alt="" width="108" height="48" />
     </span>
   );
 }
@@ -200,9 +213,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // WHETHER THE BOX STANDS, AND ITS TOP UNDER THE BAR: measured as the window and the bar change size, and taken away at the end.
   useLayoutEffect(() => {
     measure();
-    const bar = frameEl.current?.closest('.lk-dossier-card')?.querySelector('.lk-db');
     const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
-    if (bar) watch?.observe(bar);
+    for (const bar of barsOver(frameEl.current)) watch?.observe(bar);
     window.addEventListener('resize', measure);
     const frame = frameEl.current;
     return () => { watch?.disconnect(); window.removeEventListener('resize', measure); frame?.style.removeProperty('--lk-bm-top'); };
@@ -223,6 +235,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const moreEl = useRef(/** @type {HTMLDetailsElement | null} */ (null));
   const showBox = useCallback(() => setOpen(true), []);
   const showMenu = useCallback(() => { if (moreEl.current) moreEl.current.open = true; }, []);
+  // A PRESS: the head line shut or opened; the sheet does not move (THE EQUAL BANDS).
   const onPress = (e) => {
     e.preventDefault();
     const next = !open;

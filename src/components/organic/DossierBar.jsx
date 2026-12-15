@@ -68,7 +68,7 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
   ) : settlement.name;
   const nameLine = (nameEditable || hostTitle !== settlement.name) && <div className="lk-db__name">{name}</div>;
   return (
-    <div className="lk-db">
+    <div className="lk-db" data-dark-bar="">
       {band && <Verb onAction={() => onBack?.()}>{'‹ Library'}</Verb>}
       <span className="lk-db__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: 38 }) }} />
       <div className={choice ? 'lk-db__id lk-db__id--wide' : 'lk-db__id'}>

@@ -1,3 +1,417 @@
+# FIRST SCREEN 5: STATE (lane `lane/first-screen-2026-12-14`)
+
+Seat: FIRST SCREEN 5, a builder of the twentieth chair, the successor on this lane (THE LANE MADE GREEN and the close; the strip
+under the header on a saved page). Start file `docs/chair/2026-12-14/twentieth/prompts/START-FIRST-SCREEN-5.txt` on the chair's
+record at `1ecff0c62006d0ec62342d22a793a10a2322d317` (sha256 `644f62a5698593c810f49c6fafbfaea0b6f50046d8b27506eb1b60022556f3aa`,
+matched at seating), by pointer to `START-FIRST-SCREEN-4.txt` for its units 6 and 8, with T-41 point 7, T-40 point 4, T-39 points 3
+and 6, T-36 points 1, 2 and 6, T-35 points 2 and 4 (g), T-34 points 2, 3 and 5, T-32 points 3 and 4, T-25 points 2 and 3. FIRST
+SCREEN 1 to 4 are CLOSED; FIRST SCREEN 4's STATE stands below, whole.
+
+## FIRST SCREEN 5: WHERE THE LANE STANDS
+- UNIT 1, THE BASE (03:49 to 04:00 UTC): seated at `0b3bda427d7f257f169cf3cd02b86f977704f6b9`, read by name, equal letter for
+  letter; the checkout deepened. `npm ci` exit 0. `typecheck:ratchet`, `typecheck:domain:strict`, `lint`: exit 0 each. The lane's
+  three browser files (`dossier-bookmarks-box` 5, `dossier-box-outline` 2, `dossier-ground` 8): 15 of 15 green. The struck form's
+  fourteen jsdom cases red by name exactly as FIRST SCREEN 3's list (36 others in their four files green). Browser:
+  `dossier-bookmarks.spec.js` the maker's case and the right side's case red, the visitor's green; `frame-ribbon-shut.spec.js` both
+  red (its locator gone); `frame-floating-panel.spec.js` 2 green. THE BASE'S OWN REDS by name: `powerKindNameReads` 1,
+  `phoneChromeFloor.census` 3, `presumptionClasses.walker` 1, `tests/security/playerFilesAtRest.test.js` (f) 1. One line to the
+  chair, asking nothing.
+- UNIT 2, THE STRUCK FORM'S CASES: RE-AIMED IN ONE COMMIT OF THEIR OWN (`3b761940c`), pushed with STATE at `bfbb70134`, one line
+  to the chair; TWO CASES LISTED TO LEAVE, SIGNED BY THE CHAIR (T-43, its message of 04:39 UTC: "BOTH LEAVE ... NO NEW CONDITION in
+  `DossierRail.jsx`") and TAKEN OUT at `24dcf8b6c` (below); the four jsdom files 48 of 48.
+- THE EQUAL BANDS, A NEW UNIT BY THE OWNER'S WORD (the chair's message of 04:15 UTC, read at 04:29 UTC after the units below were
+  pushed): BUILT AND PUSHED at `4ba6a9393` (below), one line to the chair.
+- UNIT 3: the plants owed (below); THE RIGHT SIDE'S CASE on the box form, both faces (`3c6ed5a4c`); THE FIRST PAINT, measured:
+  GZIP ROSE +41 AGAINST `e8ba12863`, every byte of it the ground's two entry files merged by FIRST SCREEN 3's signed meetings
+  (below): a STOP by the letter of T-25 point 3, sent; RULED BY THE CHAIR (T-43): HELD BY THE GROUND'S SIGNING ON ONE PROOF, made
+  at the close and stated below ("THE FIRST PAINT'S PROOF").
+- UNIT 4: the mock's differences (below) and `OLD-NEW.md` beside this file.
+- UNIT 5, THE STRIP UNDER THE HEADER ON A SAVED PAGE: NONE. On a saved page no dark bar is pinned, on this lane's tree, at the fifth
+  join's tip `f6977b10a` or at the index lane's tip `1ebcf324e` (measured on this tree at 1,366 and 1,440, scrolled 400, 900 and to
+  the end: `.lk-db` static, the site's header sticky 0 to 40.8; read in the source of the two other trees: no rule pins `.lk-db`);
+  so no strip of passing text stands between the header and a pinned bar there. Create's strip is the dark bar's own pin, DRAFT
+  ACTIONS 2's (T-41 point 7). Nothing built.
+
+## FIRST SCREEN 5: UNIT 2, THE STRUCK FORM'S CASES (04:00 to 04:09 UTC)
+EACH RE-AIMED to the box form's own text and class, WHAT IT ASSERTS UNCHANGED (each re-aimed line carries a comment that says so):
+| File, case | Old (the struck margin) | New (the box form) |
+|---|---|---|
+| `dossierBookmarks` (a) BESIDE THE WORDS | two tracks, the margin `--lk-sl-panel` then the column; the pin in track 1; `--lk-sl-panel: 13rem` | one track; the column and the pin in its one cell; the pin of no width at the start; the box `position: absolute; top: 0; right: 1px` (outside); `--lk-bm-box: 12rem`; the not-floating line kept |
+| same, (b)/(c) FROZEN | the pin sticky at `--lk-sl-dock`; the panel's max height under it | the pin sticky at `--lk-bm-top` (the dark bar's foot) else `--lk-sl-dock`; the box's max height under it, less 1rem; not `height: 100%` kept |
+| same, the card's line | the class alone, the paper `--lk-dossier-paper`; no `overflow`, `background:`, `border:` inline | the line as the signed meeting left it: both classes, the ground's paper on the line, none of the rail's sheet for the card; no `overflow` and no `border:` inline (kept) |
+| same, THE MAKER'S PAGE, LAID OUT | open at rest; `--margin`; the card handed 254px and 208px | open at rest; `--box`; with a pinned dark bar (41, 64 high) the frame handed `--lk-bm-top` 105px; the card handed nothing |
+| same, A READER'S PAGE THAT LISTS | the list alone; `--margin` | the list alone; `--box` |
+| same, (f) "Hide" | shut; `--margin` gone; the card handed nothing; the word; open again `--margin` | shut (the head line, which the sheet's hidden rule reads); `--box` kept; the card handed nothing; the word; open again |
+| same, TAKEN AWAY AT THE END | the card's `--lk-dr-head` 254px, then '' | the frame's `--lk-bm-top` 105px, then '' on the same element; the card handed nothing |
+| `dossierBookmarksSide` the sheet mirrored | the margin's track at the right, the hidden tracks, the card's paint mirrored, the corner's room | the pin `justify-self: end`; the box `left: 1px`; the corner's room (its max height) kept, under `--lk-bm-top`; hidden `left: -23px`; the ribbon flipped (kept); the box's outline `--wash-box-r`; open, the sheet aside to the left |
+| same, the part | `--margin --right`; the card handed 208px | `--box --right`; the box handed its own top `--lk-dr-top` (the corner's room); the card handed nothing |
+| `dossierRailLive` THE SHUT FORM IN THE SHEET | the sheet takes the margin's room (two grid rules); the ribbon 54 by 24 at -18px | nothing of the box but the ribbon (no paper, no edge, `right: -23px`); the aside rule reads the open head line alone (hidden, centred); the ribbon 108 by 48, 10 px down |
+| same, THE RAIL ASKS ITS OWN CONTAINER | no `@media` width and no `vw` | ASKS ITS CONTAINER AND THE WINDOW (FIRST SCREEN 3's note, the owner's box at 80rem): the window asked by the 80rem pair alone; the pin at `--lk-bm-top`; no colour of its own (kept) |
+| `frameFloatingPanel` the one track | the rule read with its old indent | the same rule, its indent read off (it stands one block deeper) |
+| `e2e/dossier-bookmarks.spec.js` the maker's case | (b) the margin under the panel equal to no card drawn; (h) `--margin` false at 900 | (b) below the box's foot and its edge, beside the sheet, equal to the box not drawn; (h) `--box` false at 900; the hidden ribbon's letters read on the rebuilt page |
+| same, the right side's case | "Hide" pressed scrolled 900 | pressed at the page's top (the box fades at the page's end, the box form's); the hidden ribbon's letters read on the rebuilt page |
+| `e2e/frame-ribbon-shut.spec.js` both | the hero `section[aria-label*="generator"]`; desk widths from 1,200; the letters of the column | the hero `section[aria-label="Make a settlement"]` (its name today); desk widths from 1,280 (the box's 80rem); the letters of the rebuilt page |
+THE LETTERS UNDER THE HIDDEN RIBBON, READ ON THE REBUILT PAGE (`.lk-page`): measured at the base, the ribbon's near end at 24 px
+inside (the owner's word) lies over the old Overview's head at 1,366 and 1,920 ("Niederbach; Germanic-inspired, and i; <div>; a
+rule"); a rebuilt tab clears it (the rule of thirty-six, T-40 point 4 (c), the tabs' builders'); the read is the box case's own
+(signed, T-40 point 4 (a)); on this tree it does not speak, on the joined tree it does.
+RED FIRST: every re-aimed case was red at the base (above). GREEN after: the four jsdom files 48 of 50 (the two listed below red);
+the two browser files 5 of 5. PLANTS, each out, both files' sha256 equal: the pin's top not handed (`DossierRail.jsx`): the
+maker's page and taken away red; a paint hung under the box (`dossierRail.css`): "under the box the window is painted" at 1,366
+and 1,920. Lint of the six files clean.
+LISTED TO LEAVE, to the chair (one message; taken out by no builder before the chair signs; none under the security folder):
+1. `dossierBookmarks` "(b) NOTHING ELSE PAINTS PAPER IN THE MARGIN": its whole subject is the struck paint (the frame's sheet
+   unpainted in the margin, the card's four layers round the head and the column, the box round the frame's `!important`), taken out
+   by the meeting with the ground (T-34 point 2 (h)); the one paper is held by the box case's seam row.
+2. `dossierBookmarks` "A FRAME THAT IS NOT LAID OUT": its subject was the margin's measure (a frame of no width says nothing). The
+   box form says `lk-dr-frame--box` by the sheet's display alone, so a mount no browser laid out (jsdom; the look samples' mount,
+   `samples/look/LookRailMount.jsx`) carries the class. THE CHAIR'S CHOICE: leave it, or cure it by one condition in
+   `DossierRail.jsx` (the box stands only where the frame has a width), red first by this case.
+NOT RE-AIMED, NAMED: `dossierBookmarks` "(f) REMEMBERED" (green) still asserts `--margin` false, now always true; outside the
+fourteen, left as it is (an optional follow-up: `--box` and the head line shut).
+
+## FIRST SCREEN 5: THE EQUAL BANDS (04:30 to 04:47 UTC; the chair's message of 04:15 UTC, the owner's word)
+THE RULE, in place of the sheet standing aside open and re-centring hidden (T-35 point 2 (b), T-36 point 1): wherever the box
+stands the sheet's width is min(its cap, the window less twice the box's room) and it is centred in the window in both states; it
+never moves at a press; the box stands in the band on its own side and the picture fills the other, equal. BUILT
+(`dossierRail.css`, `DossierRail.jsx`): the width rule `100vw - 2 * var(--lk-bm-room)`; the two stand-aside rules, the slide's
+transition, its class and its state, and `--lk-bm-far` leave; THE BOX STANDS FROM 80rem: its block asks a frame of 51rem (the
+sheet is 832 at 1,280, its frame 830), and in the band under the list's own 60rem it draws what the list's desk form draws (the
+list in the box, the row hidden, the gutter, where a jump lands). MEASURED on a saved page (left..right; no sideways scroll at any):
+| Window | The sheet | The box |
+|---|---|---|
+| 1,280 | 224..1,056 (832) | 32..224 |
+| 1,366 | 224..1,142 (918) | 32..224 |
+| 1,440 | 224..1,216 (992) | 32..224 |
+| 1,536 | 224..1,312 (1,088) | 32..224 |
+| 1,920 | 360..1,560 (1,200) | 168..360 |
+Equal to the chair's preview at 1,440, 1,536 and 1,920. THE TAB ROW AT 1,280 (the chair asked it confirmed): this tree holds the
+old tabs (two rows of four), each on one line at every width; the index's row of eight is the index lane's and stands on the
+joined tree, where the chair measured it on one line: NOT confirmable here, named.
+RED FIRST: the box case at five widths re-aimed and widened to both faces and both sides (the sheet's margins equal within 1 px;
+its left and width the same open and hidden; the box whole in its band; no sideways scroll; at the right the mirror): red on all
+four at `5e9a894ac` ("1440: open, the sheet's margins 224 and 16"), green after. PLANT: the stand-aside rule and the old width put
+back ("1280: open, the sheet's margins 224 and 16", "the sheet's left 224 open, 120 hidden"); out, sha256 equal. RE-AIMED TO THE
+RULE (T-25 point 2's conditions, each assertion's subject the same): `placeFaults` (centred both states, the left equal at every
+width, in place of aside where the margin cannot hold the box); `dossierBookmarksSide` the sheet mirrored (the one width rule, no
+rule reading the head line for the sheet's place, in place of the right aside rule); `dossierRailLive` the shut form (the same);
+`dossierBookmarks` the desk block read at 51rem. READ BY NAME AFTER: the lane's six browser files 26 of 26; the four jsdom files of
+the struck form 48 of 50 (the two listed cases); the frame's six other files (`sectionListLive`, `dossierFrameSwitch`,
+`organicSectionList`, `dossierBarLive`, `wizardOutputToolbar`, `generateWizard.smoke`) 72 of 72; no file of the security folder
+names the rail. Lint clean.
+
+## FIRST SCREEN 5: THE TWO CASES LEFT (T-43; `24dcf8b6c`)
+| File, case | Old | New |
+|---|---|---|
+| `tests/ui/dossierBookmarks.test.jsx` "(b) NOTHING ELSE PAINTS PAPER IN THE MARGIN" | the struck paint: the frame's sheet unpainted in the margin, the card's four layers round the head and the column, the box round the frame's `!important` | TAKEN OUT, a comment in its place; the one paper is held by the box case's seam row |
+| same, "A FRAME THAT IS NOT LAID OUT" | a frame of no width says nothing and hands nothing | TAKEN OUT, a comment in its place; the box form has no margin's measure; where the box stands is the sheet's rule alone (no condition added to `DossierRail.jsx`) |
+
+## FIRST SCREEN 5: THE FIRST PAINT'S PROOF (T-43 point 2 (a); at the close, after the equal bands were pushed), FOR THE ONE SIGNING AS THE GROUND'S OWN
+THE MERGE THAT BROUGHT THE GROUND'S BYTES: `04114e316` (FIRST SCREEN 3's first meeting, `lane/dossier-ground-2026-12-14` at
+`429b14982`, the one commit since `e8ba12863` that changes `App.jsx` and `config/pageBackgrounds.js`); its first parent `e8ba12863`.
+Each tree built by `vite build` into scratch; the entry's static closure, 8 chunks, gzip 9, Brotli 11 (raw / gzip / Brotli):
+| Tree | Figures | Against the first parent |
+|---|---|---|
+| `e8ba12863`, the merge's first parent | 1,308,091 / 411,492 / 344,628 | |
+| `04114e316`, the merge | 1,308,350 / 411,548 / 344,623 | +259 / +56 / -5 |
+| `24dcf8b6c`, this tip | 1,308,350 / 411,558 / 344,668 | +259 / +66 / +40 |
+THE PROOF'S WORD: FROM THE MERGE TO THIS TIP THE ENTRY'S STATIC CLOSURE, EVERY HASHED FILE NAME MASKED TO ONE TOKEN, IS BYTE-EQUAL
+(the eight files each equal, one sha256 for the whole, `4553dae26c3f...`): the whole raw rise falls at the merge, and the
+compressed figures after it move by the chunks' hashed names alone (the same source read twice gave gzip 411,533 and 411,558).
+No byte of the box form is in the first paint (by name: `sf:dossier:rail`, `lk-sheet-place`, `data-dark-bar`, `lk-dr-frame`
+absent; `width!=="dossier"` and `settlements:`, the ground's, present). No pin re-pinned.
+
+## FIRST SCREEN 5: UNIT 3 (04:10 to 04:24 UTC)
+THE PLANTS FIRST SCREEN 3 OWED (its plan point 4; FIRST SCREEN 4 made the paper's, the width rule's and the focus rule's other
+direction), each in `dossierRail.css`, against the box case's saved page, each out with the sheet's sha256 equal:
+| Plant | The case's red |
+|---|---|
+| the card's horizontal clip back (`overflow-x: visible` out) | the box clipped by the card: its "Hide" covered ("a div intercepts pointer events") |
+| the keyboard's hold out (`.lk-dr:has(:focus-visible)` out) | "1440: at the page's end the box fades with the focus within it", the same at 1920 |
+| the scroll timeline out | "at the page's end the box is still seen", "can be pressed", "is held by a pointer's press", at 1440 and 1920 |
+THE RIGHT SIDE (`e2e/dossier-bookmarks-box.spec.js`, a new case on both faces, `3c6ed5a4c`): chosen in "Preferences", at 1,440 by
+900 and 1,920 by 800, on a saved page and a made draft (where a made draft lists nothing here, four section heads laid in, as the
+made draft's case does): the box's near side on the sheet's right edge, the box whole inside the window; open aside, hidden
+centred, the width the same; every control topmost at three depths; no pinned part in the window's right half meets the box (the
+floating scroll buttons, the card of next steps); hidden, the ribbon 108 by 48, its near end 24 px inside the sheet's right edge,
+whole inside the window (and 12 px clear of a rebuilt page's last letter, which speaks on the joined tree). GREEN 2 of 2; the box's
+spec 7 of 7 and the outline's 2 of 2 after it. PLANTS: the right ribbon at -12px ("the ribbon's near end at 1307, the sheet's right
+edge 1320", both faces, both windows); the corner's room out alone did NOT red (the box is as short as what it holds and does not
+reach the corner), so a box of the window's height was planted: "the box meets div." at every depth, both faces: the read speaks.
+THE FIRST PAINT, by FIRST SCREEN 3's method (`vite build` of each tree into scratch, the entry's static closure, gzip 9, Brotli
+11): the old tree `e8ba12863` reads exactly FIRST SCREEN 3's figure.
+| the first page, 8 chunks (raw / gzip / Brotli) | `e8ba12863` | this tip (`3c6ed5a4c`'s source) | change |
+|---|---|---|---|
+| index (the entry) | 495,470 / 158,340 / 131,291 | 495,729 / 158,381 / 131,187 | +259 / +41 / -104 |
+| the other seven chunks | equal to the byte | | 0 |
+| TOTAL | 1,308,091 / 411,492 / 344,628 | 1,308,350 / 411,533 / 344,524 | +259 / +41 / -104 |
+WHAT THE BYTES ARE: of the twelve source files changed since `e8ba12863`, two lie in the first paint, both the ground's, merged
+by FIRST SCREEN 3's two meetings (`429b14982`, DOSSIER GROUND 1): `App.jsx` (main keeps its padding on a page whose sheet is
+`dossier`) and `config/pageBackgrounds.js` (the name `dossier`, its width, the views that take it). Probed by name in the built
+closure: `width!=="dossier"` and `settlements:` present; nothing of the box form (`sf:dossier:rail`, `lk-sheet-place`,
+`data-dark-bar`, `lk-dr-frame`: none; its parts load with the lazy dossier). The ground's first paint was SIGNED at +53 compressed
+(T-34 point 5 (a)). GZIP RISES: A STOP BY T-25 POINT 3, sent; no pin re-pinned.
+
+## FIRST SCREEN 5: UNIT 4, THE MOCK'S DIFFERENCES (the sample's rail, `samples/look/look-rail.css` and `LookRail.jsx`, against the built box)
+Named; NOTHING CHANGED FOR ANY. Where the owner's newer word made the difference, it is said.
+| # | The mock | The built box | Whose word |
+|---|---|---|---|
+| 1 | a rail inside the sheet, a grid column at the column's left, on the sheet's ground | a box outside the sheet, hanging from a pin of no width at its side | the owner's, T-34 point 2 |
+| 2 | pinned under the site's header; at most the window under it | pinned under the pinned dark bar's foot, else the header; at most the window under it less 1rem (at the right less 11.5rem, the corner) | T-34 point 2 (d); T-26 point 2 (j) |
+| 3 | the sheet's ground, no edge | the page's tone; three free sides a generated organic outline | T-34 point 2 (c), T-35 point 4 (d), T-36 point 2 |
+| 4 | the rail's padding 0 0.5rem 0 the gutter | 0 the gutter 0.25rem (both sides the gutter, a quarter rem at the foot) | not ruled: named |
+| 5 | the verbs: weight 600, the main 800 with a 2px rule in the names' ink; a cost on a line of its own beside the verb; "Available at launch" bold, unwrapped; every hint but the main's on hover and focus | the kit's verb (organic/Devices.jsx); the cost inside the verb's words ("Regenerate (3 credits)"); the note at regular weight in the launch hue, drawn up into its verb's box; the busy line drawn at rest | the eighteenth chair's units V and V2 |
+| 6 | hidden, the ribbon 54 by 24, 18 px outside the sheet and 36 inside; the sheet takes the rail's room | the ribbon 108 by 48, 84 px outside and 24 inside; the sheet keeps its width and is centred | the owner's, T-36 point 1, T-35 point 2 (b) |
+| 7 | no fade at the page's end | fades over the last 9rem, held by the keyboard's focus | the owner's, T-26 point 2 (e); T-39 point 3 (d) |
+| 8 | the left alone | left or right by the setting, mirrored | the owner's, T-26 point 2 (j) |
+| 9 | the desk at a window of 60rem; the row's menu spans the row under a window of 30rem; its width `100vw - 2rem` | the box at a window of 80rem, the row at the container's 60rem; the menu by the container's 30rem; its width `100cqi - 2rem` | the box's room (T-34 point 2 (e)); the frame's own container |
+| 10 | the head line, the spoken names, the lift, the list, the hairline, "Actions" | the same | |
+The mock's bar on the owner's face, its host's head and its foot of two actions are not this lane's (the dark bar's lanes; T-31
+point 2).
+
+## FIRST SCREEN 5: SIGNED BY THE SEAT (N-96)
+| File | Old | New | Cause |
+|---|---|---|---|
+| the two browser files' hidden-ribbon letter reads | the column's letters | the rebuilt page's (`.lk-page`) | the cheaper honest reading: the box case's own read, signed |
+| `frame-ribbon-shut.spec.js` | desk widths 1,200, 1,440, 1,920 | 1,280, 1,440, 1,920 | the box's floor, 80rem |
+
+## FIRST SCREEN 5: FOR THE JOINER (FIRST SCREEN 4's lines below stand)
+THE STRIP UNDER THE HEADER ON CREATE (the chair's message of 04:39 UTC, point 3): DRAFT ACTIONS 2 cured it in the bar's own pin
+(`WizardOutputToolbar.jsx`), which stands two pixels higher; this lane's box reads the bar's foot by its hook and follows it.
+Named on both lanes; nothing of it on this lane.
+`src/components/organic/dossierRail.css` (the equal bands: the place rule and the box's own 51rem block) and
+`src/components/organic/DossierRail.jsx` (the slide's state and class out; the actions' part untouched).
+The test files this seat changed, each the lane's own: `tests/ui/dossierBookmarks.test.jsx`, `dossierBookmarksSide.test.jsx`,
+`dossierRailLive.test.jsx`, `frameFloatingPanel.test.jsx`; `e2e/dossier-bookmarks.spec.js`, `e2e/frame-ribbon-shut.spec.js`,
+`e2e/dossier-bookmarks-box.spec.js`. No source file. On the joined tree the hidden ribbon's letter reads in the three browser
+files speak (a rebuilt page stands): run them there.
+
+## FIRST SCREEN 5: THE CLOSE
+FIRST SCREEN 5: THE LANE IS GREEN BUT FOR THE BASE'S OWN (the tip of this STATE's commit): the lane's six browser files 26 of 26
+(`dossier-bookmarks-box` 9, `dossier-box-outline` 2, `dossier-ground` 8, `dossier-bookmarks` 3, `frame-ribbon-shut` 2,
+`frame-floating-panel` 2, read after the equal bands); the struck form's four jsdom files 48 of 48; the frame's six other files 72
+of 72. THE BASE'S OWN REDS, untouched by this lane: `powerKindNameReads` 1, `phoneChromeFloor.census` 3,
+`presumptionClasses.walker` 1, `tests/security/playerFilesAtRest.test.js` (f) 1. No line under the security folder changed by
+this seat. MESSAGES TO THE CHAIR: six (the base; unit 2; the STOP and the list to leave; the equal bands; the close), none refused.
+NOT BUILT, BY NAME: the start file's unit 6 (the narrower form at a laptop's width) came by message as the equal bands, built;
+nothing else is left. OPTIONAL FOLLOW-UP, named and not built: `dossierBookmarks` "(f) REMEMBERED" asserts `--margin` false, now
+always true (re-aim it to `--box` and the head line shut).
+
+## FIRST SCREEN 5: RESUME PLAN (a successor on another account starts here alone)
+1. Read COMMON-TWENTIETH.md, `prompts/START-FIRST-SCREEN-5.txt`, then every entry of the chair's file newer than T-43 naming FIRST
+   SCREEN. Fetch this lane by name; `npm ci`. Base figures: unit 1 and THE CLOSE above (COMMON point 16 (d)).
+2. Browser cases as FIRST SCREEN 4's plan point 2 below (the scratch config, both dev servers).
+3. The lane's units are all built; a successor takes only what the chair newly orders.
+
+# FIRST SCREEN 4's RECORD (closed at its line; kept whole)
+
+# FIRST SCREEN 4: STATE (lane `lane/first-screen-2026-12-14`)
+
+Seat: FIRST SCREEN 4, a builder of the twentieth chair, the successor on this lane (the box outside the dossier's sheet made right
+on every face; the re-centring; the box's edge; the lane made green). Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-FIRST-SCREEN-4.txt` on the chair's record at
+`da101683127f2e85e99c2e92c4d000598a76f6bb` (sha256 `44e83b3af4d7d58dd955c32681eb63241a38718e2f2d1acbb8a3cba05b63a780`, matched
+at seating), with T-32 points 3 and 4, T-34 points 2, 3 and 5, T-35 whole, and the seating message's point 5 (UNIT 5 ORDERED after
+units 2 and 3). FIRST SCREEN 1, 2 and 3 are CLOSED; FIRST SCREEN 3's STATE stands below, whole.
+
+## FIRST SCREEN 4: WHERE THE LANE STANDS
+- SEATED at the lane's tip `8a07cbfb382e88fd9aeaf79ddaa17ddc73ea464d`, read by name, equal letter for letter. `npm ci` exit 0.
+- UNIT 1 (the ground's tip and one paper): made by FIRST SCREEN 3 (`97fd25215`, `5ae428444`), signed by the chair. PROVED HERE by
+  this seat's own measure: the box case's row of pixels across the meeting (24 px inside the box through the card's edge pixel,
+  mid-page) is ONE colour, 251,245,230, WITHIN 2 (the case's `NEAR` tightened from 6 to 2), on a saved page at 1,440 and 1,920 and
+  on a made draft at 1,440 and 1,920. A plant (the box's paper back to #fffbf5) reds all four.
+- UNIT 2 (a made draft on Create): BUILT AND PUSHED at `6157ce9b0` (below), one line to the chair.
+- UNITS 3 AND 4 (hidden re-centred; the box's least width): BUILT, below, one commit (unit 3's equal width at 1,440 rests on unit
+  4's figure: the order of the work, COMMON point 16 (b)).
+- UNITS 3 AND 4 PUSHED at `78d93fcb2`, one line to the chair. THEN T-36 POINT 1 (written 02:18 UTC, read on the record at 02:50
+  UTC, joining unit 3): the ribbon 108 by 48; its near end 24 px inside the sheet; the sheet's width the same open and hidden at
+  EVERY width where the box stands: BUILT, below ("UNIT 3 AFTER T-36").
+- UNIT 3 AFTER T-36 PUSHED at `44239fdfa`, one line to the chair.
+- UNIT 5 (the box's own outline): BUILT AND PUSHED at `993745b8d`, one line to the chair; its proof picture in `pictures-4/`.
+- UNIT 7 (the 1 px strip between the site's header and the pinned dark bar): NOT CURED BY UNIT 2'S HOOK, which moves only the
+  box's pin. WHOSE IT IS, as read: on Create, the bar's own pin, `WizardOutputToolbar.jsx` line 142, `top: HEADER_H` (the header's
+  own length, 40.8 here, measured as the bar's sticky top), against the header's painted foot at 41; on a saved page, the pin
+  that the index's lane gives `.lk-db`. Not measured as pixels on this tree (the saved page's bar is not pinned here); NOT BUILT:
+  this seat's signed change in Create's two files is the place alone.
+- AFTER THE CLOSE, BY THE CHAIR'S MESSAGE OF 03:16 UTC (units 5 and the ribbon READ AND SIGNED; T-39 point 3 (d) made one line):
+  the page-end fade's hold is the keyboard's focus alone (`.lk-dr:has(:focus-visible)` in place of `:focus-within`); the box
+  case's fade check extended: after "Hide" pressed twice by the pointer the box is gone at the page's end; under the keyboard's
+  focus it stays. Green; the old rule reds it at 1,440 and 1,920 ("held by a pointer's press"); restored, sha256 equal.
+- CLOSED AT THIS SEAT'S LINE (03:11 UTC): UNITS 6 AND 8's RUNS NOT MADE; the RESUME PLAN below starts there.
+- MESSAGES TO THE CHAIR: seven lines (units 2, 3 and 4, 3 after T-36, 5), none asking; one call malformed and refused by the tool
+  before sending (nothing sent).
+
+## FIRST SCREEN 4: UNIT 2, A MADE DRAFT ON CREATE (01:55 to 02:20 UTC)
+THE MEASURE, at 1,440 by 900, every face that draws the card, what stands above it (left+width):
+| Face | The card | Above it, outside the card | The dark bar |
+|---|---|---|---|
+| a made draft on Create | 248+1144 | Create's bar, sticky at 40.8, 64 high: 120+1200; the refusal notice line (when shown) at the same cap | Create's own, OUTSIDE the card: does not line up |
+| a saved page | 248+1144 | the host strip (light, static): 24+1392 | `.lk-db`, inside the card (249+1142): lines up by construction |
+| a shared page | 136+822 | the page's article (static): 136+1168 | `.lk-db`, inside the card: lines up |
+| the players' link | 248+1144 | the page's header (static, no ground): 136+1168 | `.lk-db`, inside the card: lines up |
+The maker's player view is the players' page (`PublicDossierView` is the one mount that passes `playerView`): the same face.
+FOUND, NOT MINE, for the chair: on a SHARED page the card stands 822 wide at 136 beside a column of its own, so the place rule's
+centring arithmetic (which takes the card's container as centred in the window) gives it no margin: a box there would stand off the
+window's left (136 - the box). On this tree no box stands there (no list, no actions on a shared page here).
+A FIND THAT SHAPED THE CASE: ON THIS TREE A MADE DRAFT DRAWS NO BOX ON ANY OF ITS 22 TABS (no rebuilt tab here prints section
+heads; a made draft's actions are DRAFT ACTIONS 1's). THE CASE'S FORM (COMMON point 16 (b), the cheaper honest reading): where no
+box stands, the case lays four section heads into the opening page in the form a rebuilt tab prints them (`h2.lk-sechead__text`
+with an address, the list's own read), so the box stands as it will on the joined tree; where the page lists, it lays nothing.
+THE CHOICE, said: ONE WRAPPER A FACE. On Create the bar, the notice line and the dossier stand in one wrapper (`.lk-sheet-place`,
+its cap `--lk-sheet-cap` = PAGE_MAX, the flex column's gap kept inside it); the place rule of `dossierRail.css` takes the card or
+that wrapper, and a card inside the wrapper fills it. Every other face draws its bar inside the card. The bar keeps its own
+sticky box (the wrapper is as tall as the dossier). ONE BEHAVIOUR MOVES WITH IT: Create's bar now unpins at the dossier's foot,
+where it unpinned after the save row before (the save row leaves the page by DRAFT ACTIONS 1's unit).
+THE HOOK (T-35 point 4 (c)): `data-dark-bar` on Create's bar (`WizardOutputToolbar.jsx`) and on the dossier's bar
+(`DossierBar.jsx`'s `.lk-db`); `DossierRail.jsx` finds the bars in the frame's nearest ancestor that holds one and pins the box at
+the lowest pinned bar's top plus its height, read as the bars change size (a ResizeObserver on each), never on the scroll.
+THE CASE, red first: `e2e/dossier-bookmarks-box.spec.js`, a second case, a made draft on Create at 1,440 by 900 and 1,920 by 800,
+open and hidden: the bar (found by its own Back control, never by the hook) and the card equal at both edges to the pixel; at three
+depths every control of the box topmost at its centre and, scrolled, the box's top at the bar's foot or below; mid-page open, the
+seam's row ONE colour within 2. RED ON THE TIP `8a07cbfb3`: twelve faults ("1440 open: the bar 120..1320, the card 248..1392", the
+same hidden; "the box's top 41 above the bar's foot 105" at both windows, both states, two depths; hidden, the ribbon under the
+bar). GREEN after, with the saved page's case (2 of 2). PLANTS, each out with the file's sha256 shown equal: the wrapper's rule out
+(`dossierRail.css`: "the bar 120..1320, the card 248..1392"); the hook out of Create's bar ("the box's top 41 above the bar's foot
+105"); the box's paper #fffbf5 (the seam, all four reads).
+READ BY NAME after the cure: every test file naming a changed file (41 files): 21 red, EVERY ONE RED AT THE BASE OR THE STRUCK
+FORM'S: the fourteen of FIRST SCREEN 3's list; `powerKindNameReads` (1), `phoneChromeFloor.census` (3), `presumptionClasses.walker`
+(1), each red at the base in a scratch worktree; `createFormFrame` (1) red under the 41 files' load and green alone. One red was
+this seat's and is cured: `dossierRailLive` "MOUNTED BY THE PAGE ALONE" read a comment of mine naming the rail's sheet in
+`GenerateWizard.jsx`; reworded. THE SECURITY FOLDER, the 17 files that mount the dossier's faces or Create: 133 green, 1 red,
+`playerFilesAtRest` (f), red at the base too. Lint of the changed files clean.
+UNIT 7 (the 1 px strip): NOT cured by the hook; it is Create's bar's own pin (top 40.8 against the header's foot at 41): unit 7.
+
+## FIRST SCREEN 4: UNITS 4 AND 3 (02:27 to 02:38 UTC)
+UNIT 4, THE BOX'S LEAST WIDTH, MEASURED on a saved page in the box's own type: the maker's actions, longest "Edit (Cartographer)"
+114 px; the section names the look's pages print (the mock's rendered pages, `docs/samples/organic-craft/look-*.html`), the
+longest common ones "Knowledge & information" 144 px, "Entertainment & culture" 140, "Major Historical Events" 129; three heads
+of 39 to 43 letters ("Income sources: shares of the income listed", 242 px) are one-offs and wrap. With the box's padding (48 px):
+12rem (192 px). THE READING TAKEN (COMMON point 16 (b), named): the box 12rem; "the far side keeps 2rem" read as the box's far band
+(`--lk-bm-room` = the box + 2rem; the ground's left band is 38 px, so its last 6 px fall past the window at 1,440); the sheet's
+other side keeps 1rem (`--lk-bm-far`); so the sheet keeps its cap wherever the window holds the box, its band and the sheet
+(1,440 and wider).
+| Window | Open: the sheet (left+width), the box | Hidden or no box: the sheet |
+|---|---|---|
+| 1,280 | 224+1040 (narrowed whole), the box 32..224 | centred, 40+1200 |
+| 1,366 | 224+1126 (narrowed whole), the box 32..224 | centred, 83+1200 |
+| 1,440 | 224+1200 (its cap, aside), the box 32..224 | centred, 120+1200 |
+| 1,536 | 224+1200 (aside), the box 32..224 | centred, 168+1200 |
+| 1,920 | 360+1200 (centred), the box 168..360 | centred, 360+1200 |
+(By the rule, a container of 1,200 or more: the saved page and the made draft. Measured by the case at 1,440 and 1,920.)
+UNIT 3, HIDDEN RE-CENTRED (`dossierRail.css`): the place rule's default is now the sheet centred at its cap or the room; the
+aside rule applies only where the box stands OPEN (`:has(.lk-dr-frame--box .lk-dr > details[open])`, wrapped in `:where` so the
+card inside Create's wrapper still fills it); mirrored at the right. THE SLIDE: `margin-left` over 200 ms, ease-out, only where
+the frame carries `lk-dr-frame--slide`, which `DossierRail.jsx` sets at the first press of "Hide" or the ribbon (never on arrival
+or a resize); none under reduced motion. The width does not transition, so nothing inside the sheet reflows during the slide
+(at 1,440 and wider the width is the same in both states; below it, the width takes its cap at once). THE STORED CHOICE: read in
+the rail's ref as it first stands, in the commit, before first paint (unchanged); a page with no save reads no key.
+THE CASES, red first, in `e2e/dossier-bookmarks-box.spec.js`: the saved page's case (6) RE-AIMED from "hidden, the sheet does not
+move" to the ruling, and open again where it first stood; the made draft's case the same; a new case, a reader who hid the box
+arrives centred (every animation frame from the card's first reads its centred place). RED on the pushed tip's two source files:
+"1440: hidden, the sheet is not centred (248+1144)" on both faces, the arrival 100 px off centre. GREEN: 3 of 3. PLANTS, each out,
+sha256 equal: the box at 13rem ("1440: the sheet 1184 wide open, 1200 hidden"; "the tab's measure 1182 open, 1198 hidden"); the
+stored key read 50 ms late (a frame aside). A plant of the slide always on did NOT red the arrival case: on arrival the stored
+choice lands in the same commit as the box's class, so no aside state is computed; the gate guards a resize and a later mount.
+READ BY NAME: the frame's ten files (with `dossierBarLive`, `wizardOutputToolbar`, `generateWizard.smoke`): 108 green, 14 red,
+exactly FIRST SCREEN 3's struck list. Lint of the changed files clean.
+
+## FIRST SCREEN 4: UNIT 3 AFTER T-36 (02:42 to 02:52 UTC; CORRECTED BY NAME: this heading first said 02:50 to 03:05, written before the clock was read)
+BUILT (`dossierRail.css`, `DossierRail.jsx`): THE RIBBON at 108 by 48 (the img attributes and the sheet; the pictures untouched);
+hidden, the box's element stands at `right: -23px` (mirrored `left: -23px`), so the ribbon's near end is 24 px inside the sheet's
+outer edge and 84 px of it outside. THE ONE RULE: wherever the box stands (`lk-dr-frame--box`, open or hidden) the sheet's width
+is min(its cap, the window less the box's room and 1rem); open it stands aside where the margin cannot hold the box, hidden it is
+centred; with no box on the page it is centred at its cap. THE TABLE, replacing the one above for the hidden state:
+| Window | Open (left+width) | Hidden (left+width) | The ribbon hidden (left..right) |
+|---|---|---|---|
+| 1,280 | 224+1040 | 120+1040 | 36..144 |
+| 1,366 | 224+1126 | 120+1126 | 36..144 |
+| 1,440 | 224+1200 | 120+1200 | 36..144 |
+| 1,536 | 224+1200 | 168+1200 | 84..192 |
+| 1,920 | 360+1200 | 360+1200 | 276..384 |
+THE CASE: a new case at the five widths on both faces (the saved page and a made draft): the width and the tab's measure equal open
+and hidden, open aside where the margin cannot hold the box, hidden centred; the ribbon 108 by 48, its near end 24 inside the
+sheet's edge, its far end at least 12 inside the window, and at least 12 px short of the first letter of the rebuilt page's text
+column. THAT LAST CHECK DOES NOT SPEAK ON THIS TREE: it holds only old tabs, whose text starts 17 px inside the sheet (the
+ribbon's near end at 24 would cover 7 px of a line at the ribbon's height); it reads `.lk-page`, the rebuilt page, and speaks on
+the joined tree (the chair's preview: the edge 248, the first letter 289). RED on the pushed tip's source ("1280: the sheet 1040
+wide open, 1200 hidden", "the ribbon 54 by 24", "the ribbon's far end -14"); GREEN 5 of 5. PLANT: the width rule for the open
+state alone ("1280: the sheet 1040 wide open, 1200 hidden"); out, sha256 equal. The frame's files by name: the same fourteen.
+
+## FIRST SCREEN 4: UNIT 5, THE BOX'S OWN OUTLINE (02:53 to 03:05 UTC)
+THE GENERATOR (`scripts/generate-wash-outlines.mjs`, a commit of its own): ONE ROW `dossier-box` placed after the dossier's row in
+`SETTINGS`, no other row touched or reordered: the final settings with frequency 0.035 (the sheet's is 0.0028) and three octaves,
+side bands 28..32 (the far one inside the 2rem the box keeps), head 24..32, foot 28..36, the page's paper by its token, and
+`of: 'dossier'`. A row with `of` is no page: `outline()` writes its bands and two images into its page's own block
+(`--wash-box-dl/dr/dt/db`, `--wash-box-l` with no band at its right, `--wash-box-r` with none at its left), so the near side is
+bare. Seeded by FNV-1a of "dossier-box:wash" (seed 55383, the hash mod 100000): bands 32/29, head 30, foot 30, frequencies 0.03217 and 0.04021.
+`wash-dossier.css` regenerated: three lines added, nothing else moved; `--check` OK for all nine; every other outline byte-equal.
+THE BOX (`dossierRail.css`): its border image is `--wash-box-l` with the box's own outsets (top, far side, foot; the near side 0),
+mirrored `--wash-box-r` at the right. Nothing animated: the image is still (the page-end fade alone stands).
+THE MEASURE, the chair's (T-36 point 2), by a new case `e2e/dossier-box-outline.spec.js`, on a saved page and a made draft at 1,920
+by 800, open: the box's own border image read off the live box with its outsets, drawn again at the box's size on black; along the
+far side, the top and the foot the half-covered boundary (brightness 125, the paper half over black) moves at least 10 px with at
+least 3 turns (a turn: back by more than 2 px), no 48 px stretch straight within 1 px (a fitted line), the near side's outset 0,
+and the boundary never inside the box (the words keep their room). RED ON THE TIP `44239fdfa` (the dossier's outline at the box's
+size): "saved: the far side has 200 straight stretches of 48 px (of 297 px)", turns 0 or 1 on every side, the made draft's far
+side moving 5 px. GREEN, 2 of 2. THE SETTINGS CHOSEN BY THE MEASURE: frequency 0.03 with two octaves left the saved box's foot 4
+straight stretches; three octaves, 2; 0.035 with three octaves, none (as did 0.03, three octaves, amplitude 1.6: the cheaper,
+fewer settings moved, was taken). ACROSS THE BOX'S HEIGHTS, the image alone at 200 to 700 px: spread 15 to 23 px, 7 to 45 turns, no
+straight stretch on any side. PLANT: the row at the sheet's frequency and octaves ("the far side turns 0 times", "250 straight
+stretches", "the top moves 4 px"); out, both files' sha256 equal, `--check` OK.
+READ BY NAME: `washOutlines`, `viewPageGround` (26 green); `e2e/dossier-bookmarks-box.spec.js` 5 of 5 and
+`e2e/dossier-ground.spec.js` 8 of 8 (both scratch servers). Lint clean. PROOF PICTURE: one at 1,920, open, on a made draft
+(`pictures-4/`), below.
+
+## FIRST SCREEN 4: SIGNED BY THE SEAT (N-96)
+| File | Old | New | Cause |
+|---|---|---|---|
+| `e2e/dossier-bookmarks-box.spec.js` | `NEAR = 6` | `NEAR = 2` | the chair's measure, one colour within 2 (a tightening) |
+| the made draft's case | the box on a made draft | four section heads laid in where none lists | this tree lists nothing on a made draft |
+| the box case (6) | "hidden, the sheet does not move" | hidden centred, open aside, width equal at 1,440 and 1,920 | the owner's word, T-35 point 2 (b) |
+| `dossierRail.css` | the box 13rem, its band 2.5rem, the far side 3rem | 12rem, 2rem, 1rem | unit 4's measure and reading |
+
+## FIRST SCREEN 4: FOR THE JOINER
+`src/components/GenerateWizard.jsx`: one wrapper round the bar, the notice and the dossier (a div opened before the toolbar's
+comment, closed after the Suspense), nothing else moved. `WizardOutputToolbar.jsx`: one attribute on its outer div.
+`DossierBar.jsx`: one attribute on `.lk-db`'s line (LOOK CHROME's lane may touch that line: keep both).
+`scripts/generate-wash-outlines.mjs`: one row (`dossier-box`) after the dossier's and the few lines that write a row with `of` into
+its page's block. DOSSIER GROUND 2 changes the dossier's row: at a join keep both rows, then RUN THE GENERATOR: `wash-dossier.css`
+is its output and will collide; take the generator's own, `--check` OK.
+
+## FIRST SCREEN 4: RESUME PLAN (a successor on another account starts here alone)
+1. Read COMMON-TWENTIETH.md, `prompts/START-FIRST-SCREEN-4.txt` and by its pointer -3 and -2, then T-34 to T-38 and every newer
+   entry of the chair's file naming FIRST SCREEN, on the chair's record. Fetch this lane by name; `npm ci`. Base figures: this
+   file (COMMON point 16 (d)).
+2. Browser cases: a scratch config outside the repository (it spreads `playwright.config.js`; testDir this repo's `e2e`;
+   `launchOptions.executablePath` `/opt/pw-browsers/chromium`; traces, video and screenshots off; one worker; no webServer), with
+   the two dev servers started by hand (`npx vite --mode e2e --port 5173 --strictPort`; and on 5174 with `VITE_SUPABASE_URL`,
+   `VITE_SUPABASE_ANON_KEY` and `VITE_E2E_LOCAL_DATA=false` as `playwright.config.js` sets them), and a `node_modules` link beside
+   any scratch spec. The lane's three browser files: `e2e/dossier-bookmarks-box.spec.js` (5 cases), `e2e/dossier-box-outline.spec.js`
+   (2), `e2e/dossier-ground.spec.js` (8): green at `993745b8d`.
+3. UNIT 6, THE LANE MADE GREEN, as the start file and FIRST SCREEN 3's plan word it: (a) THE STRUCK FORM'S FOURTEEN jsdom CASES
+   (the list under "THE STRUCK FORM'S RED CASES" below: `dossierBookmarks` 9, `dossierBookmarksSide` 2, `dossierRailLive` 2,
+   `frameFloatingPanel` 1; still exactly those at `993745b8d`) out or re-aimed IN ONE COMMIT OF THEIR OWN, old beside new here for
+   the chair's signing; re-aim the functions that stand (the ribbon's shut form, now 108 by 48 and 24 px inside; open at rest; the
+   key written; nothing to show keeps no pin; the reader's list alone; the side marked) to the box form's sheet text and class;
+   "THE RAIL ASKS ITS OWN CONTAINER, NEVER THE WINDOW" re-aimed to "its container and the window". `e2e/dossier-bookmarks.spec.js`
+   (the struck margin) and `e2e/frame-ribbon-shut.spec.js` (red at the base, its locator gone) likewise, listed. (b) The plants
+   FIRST SCREEN 3 owed (its plan point 4), each out with the sha256 equal. (c) The right side's browser case on the box form,
+   both faces (mirrored; the ribbon 24 px inside at the right; clear of the scroll buttons and the card of next steps). (d) The
+   first paint of the box form against `e8ba12863`, measured as unit 1b did (the parts are in the lazy dossier: expected equal).
+   (e) The mock's differences (`src/components/organic/samples/look/look-rail.css` against `dossierRail.css`). (f) `OLD-NEW.md`:
+   what the old form did that the new does not, in words. Then one line: `FIRST SCREEN <n>: THE LANE IS GREEN BUT FOR THE BASE'S
+   OWN <sha>`. THE BASE'S OWN REDS, read at `8a07cbfb3` in a scratch worktree: `powerKindNameReads` (1), `phoneChromeFloor.census`
+   (3), `presumptionClasses.walker` (1), `tests/security/playerFilesAtRest.test.js` (f) (1).
+4. UNIT 7: cure the strip in a commit of its own if the chair signs `WizardOutputToolbar.jsx`'s pin to this lane (the pin 1 px
+   under the header's foot, the header above it by its z-index), or leave it named as above.
+5. THE CLOSE: this file whole; the line `FIRST SCREEN <n> BUILT <sha>` or `STOP <where>`.
+6. KNOW: a made draft on this tree lists nothing (no rebuilt tab; the actions are DRAFT ACTIONS 1's lane): the cases lay four
+   section heads in where none lists. The ribbon's "12 px short of the text" check speaks only where a rebuilt page (`.lk-page`)
+   stands. On a shared page the card stands 822 wide beside a column of its own, where a box would run off the window's left
+   (named to the chair; not this lane's).
+
+# FIRST SCREEN 3's RECORD (closed at its line; kept whole)
+
 # FIRST SCREEN 3: STATE (lane `lane/first-screen-2026-12-14`)
 
 Seat: FIRST SCREEN 3, a builder of the twentieth chair, the successor on this lane (the bookmarks' step 2, the look). Start file

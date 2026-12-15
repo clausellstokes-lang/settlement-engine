@@ -98,7 +98,8 @@ describe('A PAGE WITH NOTHING TO SHOW KEEPS NO MARGIN (T-20 point 7 (b) (i)): th
     // anchored: the two lines above prove both sheets are read
     expect(LIST_CSS).not.toMatch(/grid-template-columns|grid-column|grid-row/);
     expect(LIST_CSS).toMatch(/\.lk-sl-sheet \{ display: block; \}/);
-    expect(RAIL_CSS.match(/[^\n{}]*\{ display: grid;/g)).toEqual(['  .lk-sl-sheet:has(> .lk-dr-pin) { display: grid;']);
+    // RE-AIMED BY FIRST SCREEN 5: the one rule now stands one block deeper (the box's own width, 80rem), so its indent is read off
+    expect(RAIL_CSS.match(/[^\n{}]*\{ display: grid;/g).map((r) => r.trim())).toEqual(['.lk-sl-sheet:has(> .lk-dr-pin) { display: grid;']);
   });
 });
 

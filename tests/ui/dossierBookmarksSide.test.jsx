@@ -70,22 +70,30 @@ describe('THE ONE BLOCK IN "Preferences"', () => {
 });
 
 describe('MIRRORED AT THE RIGHT', () => {
-  test('the sheet: the column at the left, the margin and the pin at the right; the hidden form, the ribbon and the card\'s paint mirrored; the panel ends short of the corner', () => {
-    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-sl-sheet:has\(> \.lk-dr-pin\) \{ grid-template-columns: minmax\(0, 1fr\) var\(--lk-sl-panel\); \}/);
-    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-sl-sheet:has\(> \.lk-dr-pin\) > \.lk-sl-column \{ grid-column: 1; \}/);
-    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr-pin \{ grid-column: 2; \}/);
-    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*max-height: calc\(100vh - max\(var\(--lk-sl-dock\), var\(--lk-dr-top, 0px\)\) - 11\.5rem\);/);
-    expect(RAIL_CSS).toMatch(/details:not\(\[open\]\)\) \{ grid-template-columns: minmax\(0, 1fr\) 0; \}/);
+  // RE-AIMED BY FIRST SCREEN 5 to the box form, mirrored (T-34 point 2 (g)): the pin at the sheet's right edge and the box hanging
+  // beyond it; hidden, the ribbon alone, its near end 24 px inside the sheet at the right; the ribbon flipped; the box's free sides
+  // mirrored (its outline drawn from the right); the box ends short of the corner. RE-AIMED BY FIRST SCREEN 5 to THE EQUAL BANDS
+  // (the chair's message of 04:15 UTC): the sheet stands aside on neither side; one width rule, a band of the box's room on each side.
+  test('the sheet: the column whole, the pin and the box at the right; the hidden form, the ribbon and the box\'s edge mirrored; the sheet centred between equal bands; the box ends short of the corner', () => {
+    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr-pin \{ justify-self: end; \}/);
+    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{\s*right: auto; left: 1px;/);
+    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*max-height: calc\(100vh - max\(var\(--lk-bm-top, var\(--lk-sl-dock\)\), var\(--lk-dr-top, 0px\)\) - 11\.5rem\);/);
+    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr:has\(> details:not\(\[open\]\)\) \{ left: -23px; right: auto; border-image: none; \}/);
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr__ribbon \{ transform: scaleX\(-1\); \}/);
-    expect(RAIL_CSS).toMatch(/\.lk-dossier-card:has\(\.lk-dr-frame--margin\.lk-dr-frame--right\) \{[^}]*border-left-color: var\(--oc-ink-hairline\); border-right-color: transparent;/);
+    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*border-image: var\(--wash-box-r\) 0 fill \/ 0 \/ var\(--wash-box-dt\) var\(--wash-box-dr\) var\(--wash-box-db\) 0;/);
+    expect(RAIL_CSS).toMatch(/\.lk-sheet-place:where\(:has\(\.lk-dr-frame--box\)\) \{\s*--_lk-w: min\(100%, var\(--lk-sheet-cap, 100%\), 100vw - 2 \* var\(--lk-bm-room\)\);/);
+    expect(RAIL_CSS).not.toMatch(/details\[open\]\)\)[^{]*\{\s*margin-left/);
   });
-  test('the part: the frame marks the right, and the card is handed the margin\'s width from its right inner edge', async () => {
+  // RE-AIMED BY FIRST SCREEN 5: the box hangs from its pin, so no margin's width is handed to the card; what the part hands at the
+  // right is the box's own top, so that the box ends short of the window's lower right corner wherever it stands (`--lk-dr-top`).
+  test('the part: the frame marks the right, and the box is handed its own top for the corner\'s room; the card is handed nothing', async () => {
     const real = window.HTMLElement.prototype.getBoundingClientRect;
     const box = (left, top, width, height) => ({ left, top, width, height, right: left + width, bottom: top + height, x: left, y: top });
     vi.spyOn(window.HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function () {
       if (this.classList.contains('lk-dossier-card')) return box(24, 197, 1318, 1131);
       if (this.classList.contains('lk-dr-frame')) return box(25, 452, 1316, 875);
       if (this.classList.contains('lk-sl-column')) return box(25, 452, 1108, 875);
+      if (this.classList.contains('lk-dr')) return box(1342, 452, 192, 400);
       return real.call(this);
     });
     setSide('right');
@@ -94,7 +102,8 @@ describe('MIRRORED AT THE RIGHT', () => {
     await act(async () => {
       c = render(<div className="lk-dossier-card" style={{ borderWidth: '1px', borderStyle: 'solid' }}><DossierRail name="Hand" settlement={{ name: 'D', config: {} }}><Page /></DossierRail></div>).container;
     });
-    expect(c.querySelector('.lk-dr-frame').className).toBe('lk-dr-frame lk-dr-frame--margin lk-dr-frame--right');
-    expect(c.querySelector('.lk-dossier-card').style.getPropertyValue('--lk-dr-margin')).toBe('208px'); // 1342 - 1 - 1133
+    expect(c.querySelector('.lk-dr-frame').className).toBe('lk-dr-frame lk-dr-frame--box lk-dr-frame--right');
+    expect(c.querySelector('aside.lk-dr').style.getPropertyValue('--lk-dr-top')).toBe('452px'); // the box's own top
+    expect(c.querySelector('.lk-dossier-card').style.getPropertyValue('--lk-dr-margin')).toBe('');
   });
 });

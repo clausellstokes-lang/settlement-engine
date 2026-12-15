@@ -107,6 +107,8 @@ export function WizardOutputToolbar({
 
   return (
     <div
+      // THE DARK BAR'S HOOK (FIRST SCREEN 4): the dossier's bookmarks pin under the foot of a pinned bar that carries it.
+      data-dark-bar=""
       // Reveal the bar the moment a keyboard user tabs into any of its controls,
       // so hide-on-scroll never strands focus behind a hidden bar.
       onFocusCapture={() => setHidden(false)}
