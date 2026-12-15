@@ -63,7 +63,7 @@ const LABEL = { institutions: 'Institutions', services: 'Available Services', tr
 const BAG = { institutions: 'institutionToggles', services: 'servicesToggles', trade: 'goodsToggles' };
 const EXPAND = { institutions: ['Collapse All', 'Expand All'], services: ['Expand All'], trade: ['Expand All'] };
 // Today's fold lines with no text, word for word (the mark, the title, the shut hint), read on today's tree.
-const TODAY_LINE = { institutions: '▸InstitutionsForce or forbid', services: '▸Available ServicesGuarantee or forbid', trade: '▸Trade DynamicsExports & imports' };
+const TODAY_LINE = { institutions: '▴InstitutionsForce or forbid', services: '▴Available ServicesGuarantee or forbid', trade: '▴Trade DynamicsExports & imports' };
 
 function drawSection() {
   useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', config: { ...INITIAL.config, settType: PIN.tier },
@@ -176,7 +176,7 @@ describe('commit 2b, point (3): the folds while a text stands', () => {
     click(headOf(c, 'services'));                    // shut by hand: it stays shut while the text changes
     typeText('guild');
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([true, false, true]);
-    expect(headOf(c, 'services').textContent).toBe('▸Available ServicesGuarantee or forbid23 matches');
+    expect(headOf(c, 'services').textContent).toBe('▴Available ServicesGuarantee or forbid23 matches');
     click(screen.getByRole('button', { name: 'Clear search' }));
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([false, false, true]);
     expect(FOLDS.map((id) => actionsOf(c, id))).toEqual([null, null, null]);
@@ -235,7 +235,7 @@ describe('commit 2b, points (5) and (6): one search, not four; nothing stored', 
 // standing open (each a head the census opens shut, which the walk under a text presses open), EACH PROVED, on the form
 // as the walk draws it, TO BE A HEAD THAT SAYS IT IS OPEN, AND EACH SENDING NOTHING.
 const actName = (act) => act.split(' > ').pop().replace(/(No matches|\d+ match(es)?) pressed$/, ' pressed')
-  .replace(/\d+/g, '').replace(/, collapse pressed$/, ', expand pressed').replace(/▾/g, '▸').replace(/▲ pressed$/, '▼ pressed');
+  .replace(/\d+/g, '').replace(/, collapse pressed$/, ', expand pressed').replace(/▾/g, '▴').replace(/▲ pressed$/, '▼ pressed');
 const CARD = /^div\[role=button\] /;
 // the control an act of the walk names (its kind and name, as the walk keys it), on a form drawn as the walk draws it
 const controlNamed = (c, act) => controlsOf(c, { advanced: true })

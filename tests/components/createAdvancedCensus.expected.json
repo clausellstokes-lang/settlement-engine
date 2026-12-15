@@ -333,8 +333,8 @@
    },
    {
     "kind": "button",
-    "name": "▸Fine-tune: resources and stressOptional",
-    "text": "▸Fine-tune: resources and stressOptional",
+    "name": "▴Fine-tune: resources and stressOptional",
+    "text": "▴Fine-tune: resources and stressOptional",
     "expanded": "false"
    },
    {
@@ -351,20 +351,20 @@
    },
    {
     "kind": "button",
-    "name": "▸InstitutionsForce or forbid",
-    "text": "▸InstitutionsForce or forbid",
+    "name": "▴InstitutionsForce or forbid",
+    "text": "▴InstitutionsForce or forbid",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "▸Available ServicesGuarantee or forbid",
-    "text": "▸Available ServicesGuarantee or forbid",
+    "name": "▴Available ServicesGuarantee or forbid",
+    "text": "▴Available ServicesGuarantee or forbid",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "▸Trade DynamicsExports & imports",
-    "text": "▸Trade DynamicsExports & imports",
+    "name": "▴Trade DynamicsExports & imports",
+    "text": "▴Trade DynamicsExports & imports",
     "expanded": "false"
    },
    {
@@ -28252,8 +28252,8 @@
    },
    {
     "kind": "button",
-    "name": "▸Fine-tune: resources and stressOptional",
-    "text": "▸Fine-tune: resources and stressOptional",
+    "name": "▴Fine-tune: resources and stressOptional",
+    "text": "▴Fine-tune: resources and stressOptional",
     "expanded": "false"
    },
    {
@@ -28270,20 +28270,20 @@
    },
    {
     "kind": "button",
-    "name": "▸InstitutionsForce or forbid",
-    "text": "▸InstitutionsForce or forbid",
+    "name": "▴InstitutionsForce or forbid",
+    "text": "▴InstitutionsForce or forbid",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "▸Available ServicesGuarantee or forbid",
-    "text": "▸Available ServicesGuarantee or forbid",
+    "name": "▴Available ServicesGuarantee or forbid",
+    "text": "▴Available ServicesGuarantee or forbid",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "▸Trade DynamicsExports & imports",
-    "text": "▸Trade DynamicsExports & imports",
+    "name": "▴Trade DynamicsExports & imports",
+    "text": "▴Trade DynamicsExports & imports",
     "expanded": "false"
    },
    {

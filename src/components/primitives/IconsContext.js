@@ -37,7 +37,7 @@ import { createContext, useContext } from 'react';
  *   ROSTER B — they import NO lucide at all: the glyph arrives as a prop and
  *   this gate decides whether it renders. The lucide source scan is blind to
  *   them by construction, which is exactly why they are pinned by name:
- *     DialogClose, IconButton, Pill, Segmented, Stat
+ *     DialogClose, EmptyState, IconButton, Pill, Segmented, Stat
  *
  *   ROSTER C — they carry NO icon channel at all; the two channels that survive
  *   an icons-off badge are the kind's COLOR and its uppercase TEXT label (P7):

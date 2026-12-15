@@ -306,7 +306,9 @@ const CEILINGS = Object.freeze({
   // nothing rounded or lifted added; a shrink, banked. 76 -> 75 on 2026-12-15, LOOK PANELS 5 unit 2 (measured by this
   // walk on its own lane): the shared badge (Badge.jsx) left its rounded chip for a word in the page's inks; a shrink, banked.
   // 75 -> 74 on 2026-12-15, LOOK PANELS 5 unit 3 (measured by this walk on its own lane): the shared pill (Pill.jsx) left
-  // its rounded corner for a word on the paper; a shrink, banked.
+  // its rounded corner for a word on the paper; a shrink, banked. boxShadow 58 -> 57 on 2026-12-15, LOOK PANELS 6 unit 3
+  // (measured by this walk on its own lane): the shared bottom sheet (BottomSheet.jsx) left its ELEV[3] lift for one
+  // sheet of the paper; nothing lifted added; a shrink, banked.
   borderRadius: 62,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
                         // journey cards, chips, pills, labels and tier strip squared; win locked)
