@@ -304,6 +304,19 @@ describe('src/styles/compendiumPage.css: the Compendium\'s own rules, under the 
   });
 });
 
+// gallery
+// The Gallery list's own stylesheet (SITE-PAGE GALLERY 2; the recipe's step 6): every selector under `.sg`, under
+// the grammar's law (no corner, no shadow, no colour literal, no !important, type 14 px and over at a desk, 12 on a
+// phone). Plant: a `border-radius: 4px` added to one of its rules reds this arm.
+describe('the Gallery list\'s own sheet (src/styles/galleryPage.css) keeps the grammar\'s law', () => {
+  const GALLERY = join(ROOT, 'src/styles/galleryPage.css');
+  it('every rule is under .sg and breaks nothing', () => {
+    const css = readFileSync(GALLERY, 'utf8');
+    expect(readRules(css).length).toBeGreaterThan(20);
+    expect(breaches(css, '.sg')).toEqual([]);
+  });
+});
+
 // THE RECIPE'S STEP 6 (SITE-PAGE GUIDE, the seventeenth chair's rebuild): a page's own rules stand under the same law.
 describe('src/styles/guidePage.css: the Guide\'s own rules, under the grammar\'s law', () => {
   it('breaks none of the sheet\'s laws', () => {
