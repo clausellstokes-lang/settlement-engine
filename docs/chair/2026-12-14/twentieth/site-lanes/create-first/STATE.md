@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 9 AT WORK (2026-12-15): UNITS (a), (b), (d) AND (e) DONE; (f) TO COME (the RESUME PLAN OF SEAT 9 below governs)
+SITE-PAGE CREATE FIRST 9 BUILT (2026-12-15): UNITS (a), (b), (d), (e) AND THE CLOSE (f) DONE; (c) WITHDRAWN BY THE SEATING MESSAGE (the RESUME PLAN OF SEAT 9 below governs)
 
 # SITE-PAGE CREATE FIRST 9 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
 
@@ -105,14 +105,40 @@ SIGNED BY THE SEAT (N-96 (b)): `tests/ui/createFirstGaugeAlternates.test.jsx`, t
 THE TESTS that name `HomeHero.jsx` (33 files): red only seat 8's six, the same messages (the phone walk 1,875).
 `e2e/mobile-pointer-targets.spec.js` (the phone profile, chromium): green.
 
+## UNIT (f), THE CLOSE (17:56 UTC)
+
+THE PUSHES, each alone: unit (b) `b3d40bab966c6186b6ee9df9b8a37fa12b1933ca`; unit (d)
+`a98bed999710bb67c4e3730b2a54c393629e4e2e`; unit (e) `65729818b84c9bbcd00a696f9b9ba38c54a358c7`; this close after it.
+
+THE FILES THIS SEAT TOUCHED: `src/components/HomeHero.jsx` (units (d) and (e)); `e2e/signin-one-container.spec.js`
+(unit (b)); `e2e/create-first-screen.spec.js` (unit (e)'s case); `tests/ui/homeHeroPricingLink.test.jsx` (new, unit
+(d)); `tests/ui/createFirstGaugeAlternates.test.jsx` (unit (e)'s pin); `OLD-NEW.md` and this file. The two test
+folders are not owed again: no unit touched `tests/lint` or `tests/design`.
+
+FOR THE JOINER (T-45's meeting rule), as seat 8's list, with this seat's files: `FoundingWorlds.jsx` first (seat 8's
+row stands); `publicChromeFloor.census.test.js` (seat 8's row stands); `e2e/signin-one-container.spec.js` (seat 8's
+row stands; this seat also cut case 744 and the describe's comment); `src/components/HomeHero.jsx` AGAIN (the money
+row and the phone gauge). FIFTH JOIN D (`lane/fifth-join-d-2026-12-15`, read at `241a76c76`) holds this lane at
+`f18390c74` and changed none of this seat's files beyond it (read by diff). `tests/ui/homeHeroPricingLink.test.jsx`
+and `tests/ui/createFirstGaugeAlternates.test.jsx` are changed by no other lane.
+
+LISTED, NOT BUILT, BY NAME: case 735 of `e2e/signin-one-container.spec.js` (line 736 now), red by name, FOR DRAFT
+ACTIONS: its finder reads "Save this ... Free account"; the tree prints "Save with a free account"; the owner's words
+"Save to Library" land on that lane, and the pin moves with its string there. Case 615 (x3), the Guide's. The tier
+cards' "Sign in (free)" opener, held by no case since 744's retirement (`AnonTierTeaser.jsx`, the floor's lane). The
+strict pass's unit C, the plain pass, the Button primitive's sizes, the header, the footer, the bottom bar, the made
+draft's page: not this lane's.
+
+FOR THE ONE SIGNING (seat 9): nothing new. The first paint was not measured again (the units add a few bytes to
+`HomeHero.jsx`, a lazy chunk of `/create`, and nothing to the entry): LISTED, not run.
+
 ## RESUME PLAN OF SEAT 9 (it governs; a successor on another account starts here)
 
 1. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, this seat's seating message under
    `docs/chair/2026-12-15/twenty-first/seats/`, the chair's `CHAIR-HANDOFF-TWENTY-FIRST.md` (entries newer than X-3
    that name this lane), then this file.
 2. `git fetch --unshallow origin`; `npm ci`. Units (a), (b), (d) and (e) DONE and pushed.
-3. (d) and (e) DONE. (f) the close:
-   `SITE-PAGE CREATE FIRST 9 BUILT <sha>`, the files touched by name, the joiner's list as seat 8's.
+3. (d), (e) and the close DONE: SEAT 9 BUILT. A successor builds only what the chair rules next.
 4. NOT THIS LANE'S: case 735 (DRAFT ACTIONS), case 615 (the Guide), the strict pass's unit C, the plain pass, the
    Button primitive's sizes, `AnonTierTeaser.jsx`, the header, the footer, the bottom bar, the made draft's page.
 
