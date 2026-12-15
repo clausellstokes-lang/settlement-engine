@@ -1,0 +1,64 @@
+# FIFTH JOIN B 1: STATE (kept current at every push)
+
+`git rev-parse HEAD` at seating: 8499a78d995504c3325956cc105f87f9efa68ce4, the join's pushed tip
+(`lane/fifth-join-2026-12-13`, merge 51), read by name, equal letter for letter. The branch
+`lane/fifth-join-b-2026-12-15` did not exist on the remote; it was made at that commit.
+Seat: FIFTH JOIN B 1, the second joiner seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe).
+Session: session_01ACmDYaJwq8ZKqttG4kppsJ.
+Seated at 01:30 UTC on 2026-12-15 (T-34 point 4). Start file:
+`docs/chair/2026-12-14/twentieth/prompts/START-FIFTH-JOIN-B-1.txt` on the record at `fea572a0b942`, sha256
+`14b49a23e84a53a4ff1b47139fd00e0dd537c9394e2b2166dd4c0aad11bdb827`, checked at seating. This seat merges and reads; it
+writes no cure and takes no picture. It never pushes to the join.
+
+## UNIT 1, THE BASE (01:32 to 01:39 UTC)
+
+The checkout unshallowed whole; `review-fixes-2026-07-08` fetched by name (read, never written); `npm ci` exit 0. THE
+THREE GATES, each through `scripts/gate-tail.sh`: `typecheck:ratchet` exit 0, `typecheck:domain:strict` exit 0,
+`lint` exit 0. THE BASE IS TAKEN AS READ (T-34 point 4 (e)): the security folder's reds at the join's tip are the join's
+own two, as FIFTH JOIN 11's STATE on the join lists them (`houseDescReadCensus` 1, `playerFilesAtRest` 1; 2,894 of
+2,897 green, 1 skipped); the titles red at the base in `tests/lint` are those of FIFTH JOIN 10's table on the join.
+
+## UNIT 2, GROUP ONE (T-34 point 4 (f)): THE TABLE OF MERGES
+
+Measured first by `git merge-tree` (no write): NO FILE UNDER `src` COLLIDES. The five files under `tests/security` that
+carry the id form's one line (T-31 point 1) are changed by two sides each: the join and the summary lane, blob-equal;
+the systems lane and the world lane leave them as at the merge base. No security file collides.
+
+| n | lane | sha merged | merge commit | collisions, each settled by its class | the lane's own tests on the merged tree |
+|---|---|---|---|---|---|
+| 1 | the Outlook with Magic, `lane/look-systems-2026-12-14` | `eaf1ef149bda953009aa50f882b5356ab2e809e8` (the lane's tip moved past it, not taken) | `03323436c0` | `tests/lint/rawColorLiteral.test.js`, A RATCHET'S STORED FIGURE: the merged tree's own measure, 1,136 (this branch 1,156; the lane 1,148) | 10 files, 203 of 203 green |
+| 2 | the summary lane, Plot Hooks with the Overview beneath it, `lane/look-summary-2026-12-14` | `186ca85ef8afafd8c5fe834d739791d6feff721e` (the lane's tip moved past it, not taken) | `c35e6e4669` | `rawColorLiteral`, A RATCHET'S STORED FIGURE: the merged tree's measure, 1,121 (this branch 1,136; the lane 1,153). `dossierFlush` and `chartProportionCensus.walker` changed by two sides and merged by git without conflict | 19 files (outside the security folder), 631 of 632; the one red, `magicMeasuresApart` (the 300's count, 28 for 29), RED WITH AN EQUAL MESSAGE at the join's tip `8499a78d99`, at the lane's sha and at merge 1 (scratch worktrees outside the repository): THE BASE'S OWN |
+| 3 | the world lane, Traditions and Daily Life with History beneath them, `lane/look-world-a-2026-12-14` | `51df77690e51b03245e0f92375e65d29830b645c` (the lane's tip moved past it, not taken) | `c264bf7052` | `rawColorLiteral`, A RATCHET'S STORED FIGURE: the merged tree's measure, 1,096 (this branch 1,121; the lane 1,143). `nameListColumns.walker`, A WALKER'S ROWS: both sides' rows (the join's Services rows and the lane's three History rows). `noClampOnDossierText.walker`, A WALKER'S ROWS: both sides' removals (the summary lane's Overview row out; the world lane's History and Traditions rows out; each lane's own file no longer holds the nowrap) | 16 files with the three settled files, 152 of 152 green |
+
+Each merge commit differs from git's own merge (`git merge-tree`) in the settled files alone.
+
+## THE GROUP'S TIP: THE ONE SECURITY RUN AND THE GATES
+
+THE SECURITY FOLDER WHOLE, BY NAME, ONCE, AT THE GROUP'S TIP `c264bf7052` (every test file under `tests/security`,
+234 files, 01:50 to 02:14 UTC): 231 green, 1 skipped, 2 red, 2,894 of 2,897 cases green: THE JOIN'S OWN TWO ALONE
+(`houseDescReadCensus` 1, the census's pinned total; `playerFilesAtRest` 1, (f) the census with its count pin), the
+same figures as the join's pushed tip. NO SECURITY CASE GREEN ON THE JOIN'S PUSHED TIP IS RED AT THIS TIP. The three
+gates run in the push's hook. `tests/lint` whole and first paint's three figures: read after the push (below).
+
+## FOR THE OWNER'S SIGNING (none taken; FIFTH JOIN 11's and 10's lists on the join stand whole)
+
+| File | Old | New | Brought by |
+|---|---|---|---|
+| `tests/lint/rawColorLiteral.test.js`, the exact count of raw colours | 1,156 (the join) | 1,096, SET by this seat to the group tip's own measure (T-34 point 4 (b); a shrink, never raised): 1,136 at merge 1, 1,121 at merge 2, 1,096 at merge 3 | group one (the Outlook with Magic, the Overview with Plot Hooks, History, Daily Life and Traditions rebuilt) |
+
+## SIGNED BY THE SEAT (N-96)
+
+None.
+
+## RESUME PLAN (kept current)
+
+1. A full clone (`git fetch --unshallow origin`), `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08`
+   (read, never written), `npm ci`. Read COMMON, the start file and T-34 point 4 on the record.
+2. MADE: the base; group one, merges 1 to 3 (above). NOT YET PUSHED until its one security run is read.
+3. NEXT: each later lane by the chair's message at the sha it names: the ground after its cures; the index's lane
+   after the scroll's cure; Power; Resources; People; Economics; the bookmarks in their new form. WHEN THE JOIN'S TIP
+   MOVES (the chair says so): merge that tip INTO this branch first (a merge commit), settle by class, read the
+   security folder whole there.
+4. A collision is settled by its class (T-34 point 4 (b)); anything else, and any collision under `src` or under the
+   security folder, is a STOP by message with both sides old beside new.
+5. Push only by `git push origin HEAD:refs/heads/lane/fifth-join-b-2026-12-15`; never to the join; no pull request.
