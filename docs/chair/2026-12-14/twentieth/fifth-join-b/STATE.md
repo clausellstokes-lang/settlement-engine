@@ -66,34 +66,119 @@ outside the repository): 31 red, 67 cases red; THE RED TITLES EQUAL ONE FOR ONE,
 
 None.
 
-## RESUME PLAN (FIFTH JOIN B 2; kept current; a successor on another account starts here alone)
+BATCH ONE PUSHED at `95071c31f9cbac59448d6d63b3d913352f9c9172` (10:36 to 10:39 UTC), the hook's three gates passed
+(`typecheck:ratchet` 167 of ceiling 167; `typecheck:domain:strict` 1,113 of 1,113; `lint` 0 errors). FIRST PAINT after
+the push (`npm run build`, then `VERIFY_DIST=1` with `tests/build/vendorPdfLazy.test.js`'s own arms): raw 1,307,935,
+gzip 411,460, Brotli 344,646 against the base's 1,307,935 / 411,467 / 344,573 (B 1's figures at `c264bf7052`): 0, -7,
++73; the same five cases red as at the base. THE EDGE GUARD (`tests/architecture/engineCoreLazyEdge.test.js`) 3 of 3
+green: no edge added.
+
+## UNIT 3, BATCH TWO (T-51 point 1 (b): a batch may hold every merge left): THE TABLE OF MERGES
+
+THE CHAIR'S NAMINGS SINCE THE START FILE, on the record: T-51 point 1 (m), the world lane B at its close
+`03fda89aea5d` (for the start file's `8eb7a81c77fb`, a fast-forward of it); T-51 point 1 (v), the edit face's lane at
+`d1b03b24ccd6` (for `f0fb61625584`, a fast-forward of it); T-50 point 3 (b), the shared parts' lane at LOOK PANELS 3's
+close `df5c4f810fe5`. Each read by name. EVERY LANE OF THE BATCH HOLDS THE JOIN'S MERGES 52 TO 56 (the join through
+`f6977b10a6c5`), which this branch did not: they come in with merge 7. NO LANE CHANGES A FILE UNDER `tests/security`
+OR `supabase` BEYOND THE JOIN'S OWN TREE (each lane against `f6977b10a6c5`: none). No collision under `src`: the one
+file under `src` both panel lanes change (`SettlementDetail.jsx`) merged by git in separate hunks. Each merge commit
+differs from git's own merge in the settled files alone.
+
+| n | lane | sha merged | merge commit | collisions, each settled by its class |
+|---|---|---|---|---|
+| 7 | Faith, War, Rumors and News (LOOK WORLD B 1 to 3), `lane/look-world-b-2026-12-14`, with the join's merges 52 to 56 | `03fda89aea5d28696f57dbb944228e343b29b16e` | `3236add3de` | `rawColorLiteral`, the merged tree's measure, 1,062 (this branch 1,067; the lane 1,121). `nameListColumns.walker`, A WALKER'S ROWS: both sides' (the lane's `WarFaithDesk.jsx :: segments` row in). `noClampOnDossierText.walker`, A REGISTRY'S ROWS: both sides' removals, and its floor (see SETTLEMENTS) |
+| 8 | the notes' lane C (LOOK NOTES C 1), `lane/look-notes-c-2026-12-15` | `54b84000db0fd54ca3420c778b19b055e46f1a51` | `e587a462bf` | `rawColorLiteral`, 1,061 (this branch 1,062; the lane 1,120) |
+| 9 | the notes' lane B (LOOK NOTES B 1), `lane/look-notes-b-2026-12-15` | `0320b66a48c1cc6e7e2a0cb3ea340caa4fd679a2` | `d2d9dc7613` | `rawColorLiteral`, 1,057 (this branch 1,061; the lane 1,117) |
+| 10 | the edit face's lane (LOOK PANELS B 1 to 3, LOOK PANELS 1's parts beneath), `lane/look-panels-b-2026-12-15` | `d1b03b24ccd63f9f697873fc7bae953725ed4129` | `9e8aa941fd` | `rawColorLiteral`, 1,019 (this branch 1,057; the lane 1,083). `lucideTotality`, THE FROZEN REGISTER OF DIRECT IMPORTERS, A WALKER'S ROWS: both sides' removals (`FaithSection.jsx` out on this side; `ExportSheet.jsx` and `NarrativeArchivePanel.jsx` out with the lane, its LEFT note kept); none of the three merged files imports the icon set; green |
+| 11 | the shared parts' lane at LOOK PANELS 3's close, `lane/look-panels-2026-12-14` | `df5c4f810fe541c1b2b034c682eac35625644bf3` | `5b00cda51a`, HELD LOCAL, NOT PUSHED (a STOP, below) | `rawColorLiteral`, 1,009 (this branch 1,019; the lane 1,089) |
+
+### SETTLEMENTS OLD BESIDE NEW (batch two)
+
+- `tests/lint/noClampOnDossierText.walker.test.js`, `NOWRAP_REGISTRY`. THE MERGE BASE (`8499a78d99`): War, Economics,
+  Rumors, History, Traditions, the Overview, the tab strip, the narrative buttons, floor 5. THIS BRANCH: History,
+  Traditions and the Overview out (group B merges 2 and 3), floor 5. THE LANE: War and Rumors out (LOOK WORLD B 2 and
+  3), History and the Overview out and the tab strip out (the join's merges 54 to 56), floor 3. MERGED: both sides'
+  removals, Economics and the narrative buttons standing (2 rows); THE FLOOR SET TO 2, the merged registry's own
+  count, its comment saying the one row that left on the other side (Traditions, LOOK WORLD A 2), FOR THE ONE SIGNING
+  (a reading taken under COMMON point 16 (b): a registry's floor read with its rows; the chair may overrule).
+
+### THE STOP AT MERGE 11 (the start file's batch three: "a rise there is a stop there")
+
+THE DEVICES' COUNTER (`tests/design/dossierDeviceCeilings.test.jsx`) BY NAME: at merge 11 SEVEN lines ROSE; at merge
+10 (`9e8aa941fd`) and at the base (`fcbb5e93a9c9`), FOUR, the same four at both (look-city and look-thorp, players at
+rest, economics and power: boxes, and economics' pills): THE BASE'S OWN (the base's fifth, look-city owner rumors boxes 1 to 8, gone at merge 10 with the rebuilt tab). MERGE 11 BRINGS THREE OF THE LANE'S SIX:
+look-city owner power sizes 8 to 9; look-city owner npcs sizes 4 to 5; look-thorp owner npcs sizes 4 to 5. Crisis and
+Traditions stand rebuilt here and do not rise. People and Power are not rebuilt in group B (their switches are group
+A's), so the premise that the four tabs stand rebuilt at this tip holds for two. THE BATCH CUT BACK TO MERGE 10 (the
+local ref `hold/group-b-merge-11` keeps `5b00cda51a`, never pushed); a STOP sent to the chair by message at 10:46 UTC,
+the ruling asked in the batch's line.
+
+### BATCH TWO'S TIP `9e8aa941fd` (merges 7 to 10)
+
+THE SECURITY FOLDER WHOLE, BY NAME (234 files; 10:47 to 11:11 UTC): 231 green, 1 skipped, 2 red; 2,894 of 2,897: THE
+JOIN'S OWN TWO ALONE (`houseDescReadCensus` 1; `playerFilesAtRest` 1). NO SECURITY CASE GREEN AT THE BASE IS RED AT
+THIS TIP.
+
+`tests/lint` AND `tests/design` WHOLE: BEGUN 11:11 UTC AND STOPPED UNREAD at 11:30 UTC by the chair's stop at the line
+(its message: "A BATCH WHOSE RUN OF THE SECURITY FOLDER HAS NOT BEEN READ IS NOT PUSHED"; this batch's was read). READ
+BY NAME BEFORE THE STOP, on the merged trees: `rawColorLiteral` green at each merge; `lucideTotality` green;
+`noClampOnDossierText.walker` green; `nameListColumns.walker` two cases red, its Institutions rows (`backs`,
+`segments`, `services` unruled; `fabric`, `houses` stale), RED WITH THE SAME ROWS AT THE LANE'S OWN SHA `03fda89aea5d`:
+THE JOIN'S OWN (its merge 53), not settled here. `dossierDeviceCeilings` as above. OWED TO A SUCCESSOR: `tests/lint`
+and `tests/design` whole at this tip against the base's 31 files and 67 red titles (batch one's list), and first paint.
+
+BATCH TWO PUSHED by the chair's stop at the line (its point 2: push at once what has passed), with this STATE.
+
+## FOR THE OWNER'S SIGNING, BATCH TWO (none taken)
+
+| File | Old | New | Brought by |
+|---|---|---|---|
+| `tests/lint/rawColorLiteral.test.js`, the exact count of raw colours | 1,067 (batch one's tip) | 1,019, SET to the merged tree's measure at each merge (1,062; 1,061; 1,057; 1,019); a shrink, never raised | merges 7 to 10 |
+| `tests/lint/noClampOnDossierText.walker.test.js`, the registry's floor | 5 (this branch) / 3 (the lane) | 2, the merged registry's own count (SETTLEMENTS above) | merge 7 |
+| each merged lane's own lists for the one signing (LOOK WORLD B 1 to 3; LOOK NOTES B 1; LOOK NOTES C 1; LOOK PANELS B 1 to 3; LOOK PANELS 1), in each lane's STATE | as recorded | merged as the lane made them | merges 7 to 10 |
+
+## THE STOP AT THE LINE (11:30 UTC on 2026-12-15)
+
+The chair's message at the line, BY MESSAGE ALONE (not on the record when it came; T-51 is the record's newest entry):
+"STOP NOW, whatever you are in. A MERGE HALF MADE IS ABANDONED. A BATCH WHOSE RUN OF THE SECURITY FOLDER HAS NOT BEEN
+READ IS NOT PUSHED. PUSH AT ONCE WHAT HAS PASSED, by the hook and never around it. STATE WITH ITS RESUME PLAN, for a
+successor ON ANOTHER ACCOUNT. ONE LINE TO THE CHAIR: `<SEAT> STOPPED <full sha>`, and what lies local and unpushed.
+Then end your turn and start nothing new." No other word of the chair's reached this seat by message alone; this
+seat's own messages to the chair: the base (08:43 UTC), batch one's line (10:40 UTC), the STOP at merge 11 (10:46 UTC).
+
+LOCAL AND UNPUSHED: merge 11 alone (`5b00cda51a`, on the local ref `hold/group-b-merge-11`), held by its STOP; it is
+lost with this container, and a successor remakes it from the table in minutes if the chair rules it in.
+
+## RESUME PLAN (FIFTH JOIN B 2; written at the line; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. A full clone (`git fetch --unshallow origin`), `npm ci`. Read COMMON, the start file
-   (`prompts/START-JOIN-LOOK-FIRST.txt`), T-49 points 12 and 13, T-50 and every newer entry naming this seat or lane
-   on the record (`lane/chair-2026-11-08`); a successor reads `prompts/START-SUCCESSOR.txt` (T-50 point 5).
-2. MADE AND PUSHED: batch one, merges 4 to 6 (above), its security run read by the start file's (c), `tests/lint` and
-   `tests/design` read against the base. Its figures are a successor's base (COMMON point 16 (d)).
-3. NEXT, BATCH TWO, in this order, each at the sha named and no other: `lane/look-world-b-2026-12-14` at
-   `8eb7a81c77fb74aac132abd5a36a2801781be48b` (Faith and War); `lane/look-notes-c-2026-12-15` at
-   `54b84000db0fd54ca3420c778b19b055e46f1a51`; `lane/look-notes-b-2026-12-15` at
-   `0320b66a48c1cc6e7e2a0cb3ea340caa4fd679a2`. Then BATCH THREE: `lane/look-panels-b-2026-12-15` at
-   `f0fb61625584743bf7acea69c1ffe1aa624a5b30`; then `lane/look-panels-2026-12-14` at
-   `df5c4f810fe541c1b2b034c682eac35625644bf3` (T-50 point 3 (b)): the two share nine files (a shared part's file
-   takes the shared parts' lane's form; the edit face's file, the edit face's lane's); the devices' counter's six
-   lines MEASURED AT THE TIP, a rise there a stop.
-4. Each batch: `git merge-tree` first; merges numbered on from 7, subject `group B merge <n>: <lane> at <sha>`; a
-   collision settled by its class (a ratchet's stored figure to the merged tree's own measure, never raised; a
-   walker's or census's rows both sides'; a case re-aimed by two lanes both re-aims; the id form's ruled bytes; a pin
-   or ceiling not taken, listed); under `src` between two lanes of the look, the form of the lane whose tab or page
-   the file is, the other's change made again upon it, listed old beside new; under the security folder, `supabase`,
-   a shared, public or players' page's composing file, generation or the economy: a STOP by message.
-5. At each batch's tip: the security folder whole by name once (a red beyond the join's own two: its file alone three
-   times, then the folder whole with `--maxWorkers=1`; red in either is N-141 point 1 (b)); `tests/lint` and
-   `tests/design` by name against the base (red files run at the base in a scratch worktree outside the repository);
-   then STATE, then the push; first paint after the push (`npm run build`, then `VERIFY_DIST=1` with
-   `tests/build/vendorPdfLazy.test.js`), its three figures in the line to the chair.
-6. Push only by `git push origin HEAD:refs/heads/lane/fifth-join-b-2026-12-15`; compare `git ls-remote` with
-   `git rev-parse HEAD` first; never forced, never `--no-verify`, no pull request.
+   (`prompts/START-JOIN-LOOK-FIRST.txt`), `prompts/START-SUCCESSOR.txt`, T-49 points 12 and 13, T-50, T-51 and every
+   newer entry naming this seat or lane on the record (`lane/chair-2026-11-08`). The chair's stop at the line is above.
+2. PUSHED ON THIS BRANCH: B 1's merges 1 to 3; batch one, merges 4 to 6 (`d52a8d601a`, `097489e647`, `935b9ee4a5`;
+   pushed at `95071c31f9`); batch two, merges 7 to 10 (`3236add3de`, `e587a462bf`, `d2d9dc7613`, `9e8aa941fd`), with
+   this STATE above them. Each lane and both shas are in the tables above.
+3. OWED AT BATCH TWO'S TIP before anything new: `tests/lint` and `tests/design` whole by name against batch one's 31
+   files and 67 red titles (red files run at the base in a scratch worktree outside the repository); first paint
+   (`npm run build`, then `VERIFY_DIST=1` with `tests/build/vendorPdfLazy.test.js`) beside batch one's 1,307,935 /
+   411,460 / 344,646; the edge guard by name.
+4. MADE AND NOT PUSHED: merge 11, `lane/look-panels-2026-12-14` at `df5c4f810fe541c1b2b034c682eac35625644bf3`, ONLY AS
+   THE CHAIR RULES its STOP (the three ROSE lines above). TO REMAKE IT upon this branch's tip: `git merge --no-ff
+   df5c4f810fe5`; ONE collision, `tests/lint/rawColorLiteral.test.js`: keep this branch's line, take the lane's one new
+   note (LOOK PANELS 2 part 3, 1,099 to 1,089) into its history, and set BUDGET to the walk's own measure (1,009 at
+   `5b00cda51a`; read it again by running the file); `SettlementDetail.jsx` merges by git in separate hunks. Then the
+   devices' counter by name: the three ROSE lines named above are the stop.
+5. NAMED TO THIS SEAT AND NOT MERGED: merge 11's lane above, nothing else. Later tips of lanes already merged come only
+   by the chair's naming (each lane's remote tip moved past the sha merged here: the panels lanes are building).
+6. The method for any later merge: `git merge-tree` first; numbered on from 11 (or 12 if 11 is made), subject `group B
+   merge <n>: <lane> at <sha>`; collisions by class (a ratchet's stored figure to the merged tree's own measure, never
+   raised; a walker's or registry's rows, both sides' rows and both sides' removals; a case re-aimed by two lanes, both
+   re-aims; the id form's ruled bytes; a pin or ceiling not taken, listed); a collision under the security folder,
+   `supabase`, a shared, public or players' page's composing file, generation or the economy: a STOP by message. One
+   security run per batch tip (a case beyond the join's own two: its file alone three times, then the folder whole
+   with `--maxWorkers=1`; red in either is N-141 point 1 (b)). Push only by `git push origin
+   HEAD:refs/heads/lane/fifth-join-b-2026-12-15`, `git ls-remote` compared first; never forced, never `--no-verify`,
+   no pull request.
+
 
 # FIFTH JOIN B 1: STATE (kept current at every push)
 
