@@ -32,7 +32,7 @@ import { useMemo } from 'react';
 import CardVoice, { VoicesAudience } from '../primitives/CardVoice.jsx';
 import { personCardId } from '../../domain/voices/cardIds.js';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
-import { FS, ELEV, swatch } from '../theme.js';
+import { FS, swatch } from '../theme.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { isFaithEventEntry } from '../../domain/display/faithEventFilter.js';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
@@ -51,15 +51,14 @@ import { faithPanelModel } from '../settlement/faithPanelModel.js';
 import { faithReadingOf } from '../../domain/dossier/faithReading.js';
 import { shownTraditionsOf, motifChipOf } from '../../domain/traditions/shownTraditions.js';
 import { CATEGORY_BY_KEY } from '../compendium/customCategoryDefs.js';
-import IconButton from '../primitives/IconButton.jsx';
-import Button from '../primitives/Button.jsx';
+import { SheetHead, Verb } from '../organic/Devices.jsx';
+import EditVerb from '../settlement/EditVerb.jsx';
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
 
-const GOLD_ACCENT = swatch['#C9A24C'];
 const INK = swatch['#1B1408'];
-const INK_DEEP = swatch['#2C2210'];
 const BODY = swatch['#3A2F18'];
 const MUTED = swatch['#9C8068'];
-const PARCH = swatch['#FBF5E6'];
 const BORDER = swatch['#E8D9B0'];
 const GREEN = swatch['#4A7A3A'];
 const SLATE = swatch['#5A6E82'];
@@ -271,73 +270,44 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
     hooks.length ? ["Hooks", "sf-session-hooks"] : null,
   ].filter(Boolean);
 
+  // THE NEW LOOK (LOOK PANELS B 4, part 5.1; the owner's order of 2026-12-14): the screen is a page of the kit on the
+  // paper. Its head the kit's sheet head (the name, then the particulars as one run, every word as before); the close a
+  // verb that prints "Close" and keeps its spoken name (T-42 point 4 (c)); the rail the kit's verbs on the house's Button.
+  // Its few rules in styles/organicEditStack.css. Pinned in tests/components/lookPanelsSession.test.jsx.
   return (
     <div
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={`Session mode: ${settlement?.name || 'settlement'}`}
-      style={{
-        position: 'fixed', inset: 0, zIndex: 1100,
-        background: PARCH,
-        display: 'flex', flexDirection: 'column',
-        fontFamily: sans,
-      }}
+      className="oc-surface lk-page lk-session"
     >
-      {/* Header */}
-      <header style={{
-        flexShrink: 0,
-        padding: '14px 22px',
-        background: `linear-gradient(135deg, ${INK} 0%, ${INK_DEEP} 100%)`,
-        display: 'flex', alignItems: 'center', gap: 12,
-        boxShadow: ELEV[2],
-      }}>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <h1 style={{
-            margin: 0, fontFamily: serif, fontWeight: 600, fontSize: FS.xxl,
-            color: GOLD_ACCENT, lineHeight: 1.12,
-            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-          }}>
-            {settlement?.name || 'Untitled settlement'}
-          </h1>
-          <div style={{ marginTop: 3, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, letterSpacing: '0.04em' }}>
+      <div className="lk-session__top">
+        <SheetHead
+          name={settlement?.name || 'Untitled settlement'}
+          particulars={[<>
             {String(settlement?.tier || 'SETTLEMENT').toUpperCase()}
             {settlement?.population != null && <> · {formatCount(settlement.population)} pop</>}
             {phase === 'canon' && <> · CANON</>}
-          </div>
-        </div>
-        <IconButton glyph="×" label="Close session mode" onClick={onClose} tone="ghost" size="lg" />
-      </header>
+          </>]}
+        />
+        <EditVerb label="Close session mode" onAction={onClose}>Close</EditVerb>
+      </div>
 
       {/* Body: quick-nav rail + content column */}
-      <div style={{ flex: 1, minHeight: 0, display: 'flex', justifyContent: 'center' }}>
-        <nav aria-label="Session sections" style={{
-          flexShrink: 0, width: 132, padding: '22px 0 22px 18px',
-          display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'stretch',
-        }}>
+      <div className="lk-session__body">
+        <nav aria-label="Session sections" className="lk-session__rail">
           {nav.map(([labelText, sectionId]) => (
-            <Button
+            <Verb
               key={labelText}
-              variant="ghost"
-              size="sm"
-              onClick={() => document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" })}
-              style={{
-                justifyContent: 'flex-start',
-                fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800,
-                letterSpacing: '0.08em', textTransform: 'uppercase', color: MUTED,
-              }}
+              onAction={() => document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" })}
             >
               {labelText}
-            </Button>
+            </Verb>
           ))}
         </nav>
 
-        <div style={{
-          flex: 1, minWidth: 0, maxWidth: 820, overflowY: 'auto',
-          padding: '22px 26px 60px',
-          display: 'flex', flexDirection: 'column', gap: 26,
-          scrollPaddingTop: 12,
-        }}>
+        <div className="lk-session__column">
           {/* THE ONE TONIGHT SHEET (X-51): the crisis, the people to voice, the two facts the
               players test first, and the hooks. */}
           <div id="sf-session-tonight">

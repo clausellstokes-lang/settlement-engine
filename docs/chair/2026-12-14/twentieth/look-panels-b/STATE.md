@@ -1,4 +1,13 @@
-# LOOK PANELS B 1, B 2 AND B 3: STATE (kept current at every push)
+# LOOK PANELS B 1, B 2, B 3 AND B 4: STATE (kept current at every push)
+
+LOOK PANELS B 4, the third successor (security class, by guarantee), seated on this lane at
+`9201c8102e0269416c2b6d7487e128288973e9d8` (read by name, equal), by `prompts/START-SUCCESSOR.txt` (sha256 matched),
+which makes `START-LOOK-PANELS-B-3.txt` its start file; T-49 points 12 and 13, T-50 and T-51 brief it. Its order: PART 5,
+the session's screen but its faith block, a block a commit, each pushed alone. Its base: `npm ci`; B 3's base figures
+taken by name (N-96 (d)). THE NAMED RUN AT THE BASE (the 29 files that mount or name `SessionMode.jsx` with the lane's
+colour, icon and ink guards; `tests/security/finalGatesHeld.test.jsx` GREEN): 15 cases red, none of this lane's:
+`phoneChromeFloor.census` 2, `economyReadModelCoverage.walker` 1, `proseNumerics` 3, `writerReach.walker` 9. Its
+measure was sent to the chair by message at 10:40 UTC. Written 10:44 UTC on 2026-12-15; kept current at every push.
 
 LOOK PANELS B 3, the second successor (security class, by guarantee), seated on this lane at
 `f0fb61625584743bf7acea69c1ffe1aa624a5b30` (read by name, equal), by
@@ -213,6 +222,24 @@ session screen but its faith block. 6. The close.
     `phantomCloudId`, `decreeChronicleVoice`, `cardEditorDialog`, `decreeRegistryPage`, the two walkers, the census,
     `rawColorLiteral` 1083, `lucideTotality` and the rest): 226 cases, reds only the census's base 2, line for line.
 
+- Part 5, THE SESSION'S SCREEN BUT ITS FAITH BLOCK (LOOK PANELS B 4; faces: `SettlementDetail.jsx` mounts
+  `session/SessionMode.jsx` lazily, behind `flag('sessionMode')`, on the maker's saved page alone; no reader's face
+  mounts it; `tests/security/finalGatesHeld.test.jsx` F11 mounts it and reads the gated record, which no block of this
+  part touches: the record, the sheet's composition, the hooks' and people's filters are read as before). Guard:
+  `tests/components/lookPanelsSession.test.jsx`, one describe a block (the store mocked at its head). The few rules in
+  the lane's sheet, `src/styles/organicEditStack.css` (already loaded by the saved page's chunk, the screen's parent).
+  - 5.1 the frame: the dialog a page of the kit on the paper (`oc-surface lk-page lk-session`, role, modal, name and
+    focus trap kept); the dark header's gradient, shadow and gold name leave for the kit's sheet head (the name, its
+    `h1`; the particulars one run, "TOWN · 2,400 pop · CANON" as before); the close a verb that prints "Close" and keeps
+    its spoken name "Close session mode" (T-42 point 4 (c); `settlement/EditVerb.jsx`, the house's Button); the rail
+    the kit's verbs on the house's Button, each its words and its section's address. Red 3 of 3 on the base's file;
+    green after; one plant (an edge and a white ground put back on the head's line) reddened 1 and is out, sha256 equal
+    (`375fe17f137ab824b34b37ba091e8c7679f47b453b741c390663e9168a907d30`). Named, the base's 29 files and the guard: 15
+    red, the base's same 15 case for case; `finalGatesHeld` green; `rawColorLiteral` 1083 unmoved (the swatches that
+    left are the theme's tokens); `proseNumerics`' one row of this file re-aimed by line alone (444 to 414, the line read
+    unchanged); `phoneChromeFloor.census` the base's 2, its /settlements row `floored` 764 to 762 (the header's and the
+    rail's two floored sizes left with their inline styles), listed for the one signing.
+
 ## THE CLOSE (LOOK PANELS B 3)
 
 CLOSE LINE: `LOOK PANELS B 3 BUILT <this file's commit>`: part 4 whole (4.1, 4.2, 4.3 and the first paint's cure below);
@@ -276,6 +303,9 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 - The versions' comparison: "Close comparison" was a ghost button and is a verb of the kit, the same words; "What was
   written (n)" the kit's group label (capitals, as before), now an `h3` where it was an `h5` (the kit's group label is
   an `h3`). Every other word kept.
+- The session's screen (B 4, 5.1): the close, a drawn "×" spoken "Close session mode", prints "Close", the spoken name
+  unchanged (T-42 point 4 (c)). A visible word added, for the owner's veto. The rail's words are no longer drawn in
+  capitals (the kit's verbs); the same letters.
 - The edit of names: its "▲"/"▼" glyph is no longer printed in the control's words; the open and shut marker is drawn
   by the sheet (as the kit's section fold draws its own).
 
@@ -313,6 +343,9 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 | `src/styles/organicEditStack.css`, `tests/components/lookPanelsEditStack.test.jsx` (again) | 4.2 (B 3): the dialog's few rules and its describe |
 | `src/components/edit/EditModeShell.jsx` | 4.3 (B 3): a page of the kit; the `ClerkNote` and theme imports out, the kit's sheets, page and devices in, `AS_DRAWN` from its own door's file (an edge it already had); two module helpers (`VERB`, `MAIN_VERB`, `noticeOf`). `App.jsx`'s eager fallback line is not touched |
 | `src/styles/organicEditStack.css`, `tests/components/lookPanelsEditStack.test.jsx` (again) | 4.3 (B 3): the shell's few rules and its describe (two cases) |
+| `src/components/session/SessionMode.jsx` | 5.1 (B 4): the frame a page of the kit (sheet head, close, rail); `IconButton`, `Button` and `ELEV` imports out, the kit's devices, sheets and `settlement/EditVerb.jsx` in; three swatch constants out |
+| `src/styles/organicEditStack.css`, `tests/components/lookPanelsSession.test.jsx` (new) | 5.1 (B 4): the screen's few rules; the session's guard |
+| `tests/lint/.prose-numerics-baseline.json` | 5.1 (B 4): `SessionMode.jsx`'s one row re-aimed by line (444 to 414) |
 
 ## FOR THE READER
 
@@ -349,6 +382,9 @@ no importer under `src`; it reads what it read (its two props).
 | the panels' section heads | | no address | a choice: a panel of the Edit face is not a section of a tab, so the floating list is not given rows for it |
 | `tests/components/decreeRegistryPage.test.jsx` A10 | static imports exactly the four: copy, deterministicSort, Button, theme | exactly the seven: copy, deterministicSort, Button, the kit's two sheets, `organic/Manuscript.jsx`, `organic/Devices.jsx` (B 3; eight at 4.1's push with `settlement/EditVerb.jsx`, which left at the close) | a pin that moves by exactly the rows 4.1 adds (four) and takes out (theme), each named; still none of `src/store`; the title's "four" and two comments of the page and one of the test re-aimed with it |
 | the unset style in the editor's files | (none) | a copy of the kit's `AS_DRAWN` in `DecreeRegistryPage.jsx` and in `CardEditorDialog.jsx` (exported to the shell) (B 3, the close) | a choice between two equal cures: one import from the lane's verb split that file into a lazy file of its own that the first paint's entry listed (raw +54, gzip +11); held in the editor's own files, the entry's table is unchanged |
+| `tests/lint/.prose-numerics-baseline.json` | `SessionMode.jsx` row at line 444 | at 414 | a line number re-aimed, the line read unchanged (B 4, 5.1) |
+| the session's close | the house's IconButton "×" | `settlement/EditVerb.jsx`, the house's Button | a choice: the lane's verb with its own spoken name, already in the saved page's chunk, the screen's parent (B 4) |
+| the session's particulars | three runs inside one line | one run of the kit's sheet head, the same words | a choice: the kit's head draws its own interpunct between parts, so one part keeps every mark as printed (B 4) |
 | the page of decrees' controls | the house Button, secondary, small | the house Button with the kit's verb class, its box unset (B 3) | a choice between two equal cures: the lane's `EditVerb` would take the five controls out of the keyboard walker's sight (it reads a control by the tag `Button`), so the Button stays and the verb's form is put on it |
 
 ## FOR THE ONE SIGNING
@@ -364,6 +400,9 @@ B 3'S FIRST PAINT, old and new (both built in this container): raw 1,308,001 and
 411,474 (-13); Brotli 344,508 and 344,513 (+5). Cause, by the masked proof above: the editor shell's lazy import names
 four more files already in the entry's table (the kit's sheets and devices it now loads); no code of the first paint
 moved. Not taken by this seat; it holds no merge (T-49 point 12 (e)).
+
+B 4'S CENSUS: `tests/components/phoneChromeFloor.census.test.js` (red at the base), its /settlements row `floored` 764 to
+762 at 5.1 (two sites left with the frame's inline styles); not taken; a fall.
 
 ## NOT BUILT, BY NAME
 
@@ -386,6 +425,17 @@ moved. Not taken by this seat; it holds no merge (T-49 point 12 (e)).
   B's and is not opened.
 
 ## RESUME PLAN
+
+LOOK PANELS B 4 (seated on 2026-12-15 at `9201c8102`) IS BUILDING PART 5, a block a commit, each pushed
+alone: 5.1 the frame (PUSHED, this file's commit). NEXT, in order: 5.2 the Tonight block (the shared `TonightSheet.jsx`
+is not opened, TableView mounts it too: hand it the page's inks as its palette; `EconomyFreshnessNote` as it is); 5.3
+the state block (each dimension a rubric label and the kit's rating word, ruled, as 2.1; the events lines of words)
+with the faith section's own head and church line (`FaithSection.jsx` NOT opened); 5.4 the war; 5.5 the DM's rites;
+5.6 the people (no colon added: "Wants" and "SECRET" as printed); 5.7 the hooks; then the close (lint and design whole;
+the first paint old and new). Each block: guard red first in `tests/components/lookPanelsSession.test.jsx`, one plant,
+the 29 named files (`SessionMode` by `grep -rl`, the colour, icon and ink guards) against the base's 15 reds, the census's
+/settlements row listed, `proseNumerics`' row re-aimed by line.
+
 
 A successor on another account starts alone from here. LOOK PANELS B 3 (seated 09:30 UTC on 2026-12-15 at
 `f0fb61625`) pushed PART 4 WHOLE: 4.1 the page of decrees (`917ef5e5b`), 4.2 the card's dialog (`9ffd04b39`), 4.3
