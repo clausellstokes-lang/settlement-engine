@@ -14,7 +14,7 @@ name at 08:44 UTC on 2026-12-15, equal to the seating message). Start file
 | 1 | the base: tip equal, `npm ci` 0, the three gates 0 0 0 (08:52 UTC); LOOK SITE 4's base figures taken by name | SENT 08:53 UTC |
 | 2 | find (e), the route's error box in the new look | A STOP, RULED BY THE CHAIR (09:10 UTC): the first form built; PUSHED, this commit |
 | 3 | find (f), the five steps' box on "What this is" | PUSHED `599c264118ba`; read by the chair and named to FIFTH JOIN D 1 |
-| 4 | the close: `OLD-NEW.md` in words; `tests/lint` and `tests/design` whole beside the base | NOT BEGUN |
+| 4 | the close: `OLD-NEW.md` in words; `tests/lint` and `tests/design` whole beside the base | DONE, this commit (CLOSED 09:44 UTC) |
 
 The order of units 2 and 3 was turned (COMMON 16 (b)): find (e) met a stop that only the chair can rule, so find (f)
 was built first and the stop was sent with its push.
@@ -75,6 +75,14 @@ was built first and the stop was sent with its push.
   411,509 to 411,508 (-1), Brotli 344,528 to 344,675 (+147); masked, gzip 408,060 to 408,076 (+16), Brotli 342,240
   to 342,215 (-25).
 
+## THE CLOSE (unit 4)
+
+- `tests/lint` and `tests/design`, whole, once each on a worktree at the base (`2b0b9a25`) and on this tree (at
+  `ae4d0d77` with `OLD-NEW.md` only beside it): the same 31 files and the same 65 cases red on both, case for case
+  (3,822 passed, 16 skipped, of 3,903, on both). No red is this seat's.
+- `OLD-NEW.md`: a section of this seat's, in words; no pictures (the chair takes its own on its joined preview).
+- No word a visitor reads moved; no line under `tests/security` changed at any push.
+
 ## SIGNED BY THE SEAT (N-96) (LOOK SITE 5)
 
 | file | old | new | cause |
@@ -98,8 +106,8 @@ base its figures were raw -8, gzip +2, Brotli +128.
 
 ## NOT BUILT, BY NAME (LOOK SITE 5)
 
-Unit 4, the close. Named, not built (a follow-up, by the chair's word): the tick drawing's plate on the same page and
-the Guide's plate stand in the same ring.
+Nothing of this seat's units. Named, not built (a follow-up, by the chair's word): the tick drawing's plate on the same
+page and the Guide's plate stand in the same ring.
 
 ## RESUME PLAN (LOOK SITE 5)
 
@@ -109,8 +117,8 @@ the Guide's plate stand in the same ring.
    closure as `vendorPdfLazy` reads it; the masked proof replaces every `name-<8 chars>.(js|css)` with one token and
    compares the closure's files byte for byte. A base worktree with a symlinked `node_modules` builds the base.
 3. FIND (e): DONE, by the chair's ruling.
-4. Unit 4, the close: `OLD-NEW.md` in words (find (f): the loop's drawing stands on the page with no box around it;
-   nothing it did is lost); `tests/lint` and `tests/design` whole once beside the base; STATE.
+4. Unit 4, the close: DONE. THIS SEAT'S UNITS ARE ALL BUILT. A successor starts at what the chair rules next, by its
+   record (T-50 and later) and its seating message.
 5. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair.
 
 # LOOK SITE 4: STATE

@@ -134,3 +134,26 @@ word in the band's gold, as the export sheet's "Close" is, and no tint appears u
 is the keyboard's focus ring, which the sheet puts on its first stop as it opens).
 
 WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Escape, the dim ground and the word still close each sheet.
+
+# LOOK SITE 5: OLD AND NEW, IN WORDS
+
+No pictures (the chair takes its own on its joined preview).
+
+## Find (e): the route's error box
+
+What changes for a person: when a page fails to load, its message ("This page couldn't be loaded." and "Reload the
+page, or try again.") no longer stands in a rounded box on a pale red tint with a red outline. It stands on the page
+with one thin dark red rule down its left side, its heading in that same dark red, as the site's other notices do. The
+"Reload" and "Try again" buttons and the tab's title are as before.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Read from the old and the new source: the box's one style
+object changes (its padding, its edge, its ground and its colour); no word, button, handler or role moves.
+
+## Find (f): the five steps' drawing on "What this is"
+
+What changes for a person: on the page "What this is", the drawing of the five steps (Simulator, Dossier, Maps, AI,
+Play, and the arc back) no longer sits in a pale filled box with a thin straight border; it stands on the page itself,
+with its caption under it as before. The page's other drawing, the one tick, keeps its box (a follow-up, not built).
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. The drawing, its words, its spoken label and its caption are
+unchanged; only the ring around it loses its border and its fill.
