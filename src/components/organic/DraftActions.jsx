@@ -1,11 +1,15 @@
-import { Children, useCallback, useEffect, useId, useRef } from 'react';
+import { Children, Suspense, lazy, useCallback, useEffect, useId, useRef } from 'react';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
 import { SaveToLibraryButton } from '../generate/SaveToLibraryButton.jsx';
 import BuyThisDossier from '../BuyThisDossier.jsx';
 import ExportDraftButton from '../generate/ExportDraftButton.jsx';
+import { ForgeAgain, NewDraft } from '../generate/WizardOutputToolbar.jsx';
 import { hostDraftActions } from '../generate/draftActionsLead.js';
 import './draftActions.css';
+
+// The drawer stays off the dossier's synchronous path, as it stayed off the bar's.
+const SimulationDrawer = lazy(() => import('../dossier/SimulationDrawer.jsx'));
 
 /**
  * organic/DraftActions.jsx: A MADE DRAFT'S ACTIONS IN THE DOSSIER'S BOOKMARKS (DRAFT ACTIONS 1; the twentieth chair's T-35 point
@@ -17,6 +21,9 @@ import './draftActions.css';
  *   2. THE ONE-TIME PURCHASE (BuyThisDossier.jsx), a plain line by the kit's verb.
  *      Beside the save it draws no "save it first" line where a save is possible (T-39 point 5 (b)).
  *   3. THE EXPORT (generate/ExportDraftButton.jsx), a plain line by the kit's verb.
+ *   4. THE DARK BAR'S THREE VERBS (the chair's T-37 point 2 (b), START-DRAFT-ACTIONS-2 unit 2), after the export in the bar's order:
+ *      "How it was made" (dossier/SimulationDrawer.jsx), "Forge again" and "New Draft" (generate/WizardOutputToolbar.jsx's
+ *      `ForgeAgain` and `NewDraft`), each a plain line; the mark that stood before "Forge again" left with the bar's box.
  * EACH BY ITS OWN COMPONENT'S OWN LOGIC AND CONDITIONS: who sees which, the launch gate, the door to an account, the busy and
  * saved states, every word each says. Only the control each draws with is handed in (its `as`): the save's button in the look's
  * primary; the kit's verb for the other two, whose launch mark is drawn as the kit's note after it. A control that shows nothing
@@ -64,7 +71,8 @@ export function BoxSave({ variant: _variant, style, ...rest }) {
 
 /**
  * @param {{ draft: { settlement: object, canSave: boolean, isMobile?: boolean, saveId?: string|null, onSignIn?: () => void,
- *   onNavigate?: (view: string) => void }, reveal: () => void }} props
+ *   onNavigate?: (view: string) => void, handleGenerate?: () => unknown, generating?: boolean, handleNewSettlement?: () => void },
+ *   reveal: () => void }} props
  *   draft: what Create handed its row; reveal: opens the box or the row's menu that holds this part.
  */
 export default function DraftActions({ draft, reveal }) {
@@ -86,7 +94,7 @@ export default function DraftActions({ draft, reveal }) {
   }, [reveal]);
   useEffect(() => hostDraftActions(lead), [lead]);
 
-  const { settlement, canSave, isMobile, saveId = null, onSignIn, onNavigate } = draft;
+  const { settlement, canSave, isMobile, saveId = null, onSignIn, onNavigate, handleGenerate, generating = false, handleNewSettlement } = draft;
   return (
     <ul className="lk-dr__verbs lk-dr__verbs--draft" ref={listRef}>
       <li className="lk-dr__act lk-dr__act--draft lk-dr__act--save" data-draft-action="save">
@@ -97,6 +105,15 @@ export default function DraftActions({ draft, reveal }) {
       </li>
       <li className="lk-dr__act lk-dr__act--draft" data-draft-action="export">
         <ExportDraftButton as={BoxVerb} />
+      </li>
+      <li className="lk-dr__act lk-dr__act--draft" data-draft-action="made">
+        <Suspense fallback={null}><SimulationDrawer variant="toolbar" as={BoxVerb} /></Suspense>
+      </li>
+      <li className="lk-dr__act lk-dr__act--draft" data-draft-action="forge">
+        <ForgeAgain handleGenerate={handleGenerate} generating={generating} as={BoxVerb} />
+      </li>
+      <li className="lk-dr__act lk-dr__act--draft" data-draft-action="new">
+        <NewDraft handleNewSettlement={handleNewSettlement} as={BoxVerb} />
       </li>
     </ul>
   );

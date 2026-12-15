@@ -24,6 +24,8 @@ const STAFF = AUTH({ tier: 'premium', role: 'admin', user: { id: 'mock-draft-act
 const DESK = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
 const ROW_WORDS = /^(Save to Library|Save with a free account|Buy this dossier|Save this settlement first|Export PDF)/;
+/** The dark bar's three verbs, which follow the row's controls among the box's actions (START-DRAFT-ACTIONS-2 unit 2). */
+const BAR_VERBS = ['How it was made', 'Forge again', 'New Draft'];
 
 async function madeDraft(page, viewport, auth = null) {
   await page.setViewportSize(viewport);
@@ -145,7 +147,7 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
   });
 
   // ADDED BY THE CHAIR (T-38 point 3): at a phone's width each control is reached in the frame's phone form, folded and open.
-  for (const [who, auth, words] of [['a free maker', FREE, ['Save to Library']], ['a staff account', STAFF, ['Save to Library', 'Export PDF']]]) {
+  for (const [who, auth, words] of [['a free maker', FREE, ['Save to Library', ...BAR_VERBS]], ['a staff account', STAFF, ['Save to Library', 'Export PDF', ...BAR_VERBS]]]) {
     test(`(3) at a phone, ${who}: each control reached under the docked row's "Actions", folded then open, each topmost`, async ({ page }) => {
       await madeDraft(page, PHONE, auth);
       const more = page.locator('.lk-dr-row__more');
@@ -211,7 +213,7 @@ test.describe('EVERY LINE OF A MADE DRAFT\'S ACTIONS STANDS INSIDE THE BOX', () 
       const list = page.locator(docked ? '.lk-dr-row__menu .lk-dr__verbs--draft' : 'aside.lk-dr .lk-dr__verbs--draft');
       await expect(list.getByRole('button', { name: /^Save to Library$/ })).toBeVisible();
       const unsaved = await lines(page);
-      expect(unsaved.map((x) => x.words), 'positive control: the save is measured (no waiting line beside it, T-39 point 5 (b))').toEqual(['Save to Library']);
+      expect(unsaved.map((x) => x.words), 'positive control: the save is measured (no waiting line beside it, T-39 point 5 (b)), then the bar\'s three verbs').toEqual(['Save to Library', ...BAR_VERBS]);
       for (const x of unsaved) expect(x, `unsaved, "${x.words}"`).toMatchObject({ inside: true, cut: false });
       await list.getByRole('button', { name: /^Save to Library$/ }).click();
       await expect(list.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });

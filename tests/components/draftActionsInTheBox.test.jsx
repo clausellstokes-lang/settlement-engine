@@ -91,7 +91,7 @@ async function rowControls(k) {
   return out;
 }
 /** The box's actions on a made draft's page, each as a person reads it. */
-const boxControls = (c) => [...c.querySelectorAll('.lk-dr__actions button')].map((b) => {
+const boxControls = (c) => [...c.querySelectorAll('.lk-dr__actions :is([data-draft-action="save"], [data-draft-action="buy"], [data-draft-action="export"]) button')].map((b) => {
   const verbline = b.closest('.lk-verbline');
   const note = verbline?.querySelector('.lk-verb__note');
   return {
@@ -140,6 +140,46 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
     const { container } = await mount(railOf(k, draftOf(k)));
     expect(container.querySelectorAll('.lk-dr__actions button').length).toBeGreaterThan(0);
     expect(container.querySelectorAll('.lk-dr-row__menu button')).toHaveLength(0);
+  });
+});
+
+describe('THE DARK BAR\'S THREE VERBS IN THE BOX (the chair\'s T-37 point 2 (b), START-DRAFT-ACTIONS-2 unit 2)', () => {
+  const verbsOf = (c) => [...c.querySelectorAll('.lk-dr__actions [data-draft-action] button')].map((b) => ({
+    words: textOf(b.querySelector('.lk-verb__text') || b), title: b.getAttribute('title'), disabled: b.disabled,
+    verb: b.classList.contains('lk-verb') && b.classList.contains('lk-verb--act'),
+  }));
+  test('after the save, the purchase and the export, in the bar\'s order: each a plain line with the bar\'s words and titles', async () => {
+    const k = { tier: 'free', canSave: true, saveId: 'save-1' };
+    setStore(k);
+    const { container, findByRole } = await mount(railOf(k, draftOf(k, { handleGenerate: vi.fn(), generating: false, handleNewSettlement: vi.fn() })));
+    await findByRole('button', { name: 'How it was made' });
+    const drawn = verbsOf(container);
+    expect(drawn.slice(-3)).toEqual([
+      { words: 'How it was made', title: 'How it was made', disabled: false, verb: true },
+      { words: 'Forge again', title: 'The current draft is discarded.', disabled: false, verb: true },
+      { words: 'New Draft', title: 'The current draft is cleared.', disabled: false, verb: true },
+    ]);
+    expect(drawn[0].words, 'the save stays first').toBe('Save to Library');
+    expect(textOf(container.querySelector('.lk-dr__actions')), 'no drawn mark before a verb').not.toContain('\u21bb');
+  });
+  test('each does what it did in the bar: the drawer opens; forging calls the roll and reads busy; New calls the exit', async () => {
+    const k = { tier: 'free', canSave: true };
+    const roll = vi.fn(); const exit = vi.fn();
+    setStore(k);
+    const first = await mount(railOf(k, draftOf(k, { handleGenerate: roll, generating: false, handleNewSettlement: exit })));
+    const forge = first.getByRole('button', { name: 'Forge again' });
+    await act(async () => { fireEvent.click(forge); });
+    expect(roll).toHaveBeenCalledTimes(1);
+    await act(async () => { fireEvent.click(first.getByRole('button', { name: 'New Draft' })); });
+    expect(exit).toHaveBeenCalledTimes(1);
+    await act(async () => { fireEvent.click(await first.findByRole('button', { name: 'How it was made' })); });
+    expect(first.getByRole('dialog', { name: 'How it was made' })).toBeTruthy();
+    cleanup();
+    setStore(k);
+    const busy = await mount(railOf(k, draftOf(k, { handleGenerate: roll, generating: true, handleNewSettlement: exit })));
+    const b = busy.getByRole('button', { name: 'Forge again' });
+    expect(textOf(b)).toBe('Forging\u2026');
+    expect(b.disabled).toBe(true);
   });
 });
 

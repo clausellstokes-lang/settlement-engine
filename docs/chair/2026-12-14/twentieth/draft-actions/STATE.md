@@ -20,7 +20,8 @@ one card at the corner, the last unit).
 - ZEROTH, THE PREDECESSOR'S THREE REDS (T-42 point 3): BUILT (below), pushed in its own commit.
 - FIRST (the purchase control's waiting line not drawn in the box where a save is possible): BUILT (below), pushed in its own commit.
 - SECOND (the strip between the site's header and the dark bar on Create): MEASURED, ONE SHOWS; CURED (below), pushed in its own commit.
-- START FILE UNITS 2 TO 6, the merge, the first paint, the saved state's mark (T-42 5 (c) (ii)), the one card at the corner (T-42 5
+- START FILE UNIT 2 (the bar's three verbs into the box): BUILT (below), pushed in its own commit.
+- START FILE UNITS 3 TO 6, the merge, the first paint, the saved state's mark (T-42 5 (c) (ii)), the one card at the corner (T-42 5
   (c) (iii), the last unit): NOT YET.
 
 ## ZEROTH (04:00 to 04:09 UTC)
@@ -99,6 +100,68 @@ TWO READS OF THE PIN MOVED WITH IT (old beside new):
 FOR THE JOINER: the bar's top now stands 2 px up under the header's length on every width; a pin that reads the bar's foot (the
 bookmarks' box under it) reads a foot 2 px higher, which is the bar's own.
 
+## UNIT 2, THE BAR'S THREE VERBS INTO THE BOX (04:36 to 05:13 UTC; T-37 point 2 (b))
+THE MEASURE (each verb on every made draft, unconditionally, in the bar's order):
+- "How it was made" (`dossier/SimulationDrawer.jsx`, variant "toolbar"): its own state opens the drawer (a dialog of that name, which
+  slides in from the window's edge); no confirm; title "How it was made". Found by: simulationDrawerPresentation, createWorkflowRail,
+  pdfCureRoutes3 (a source line of the bar's file), e2e flow-a, e2e phone-horizontal-overflow SIM-FOCUS (red on the base).
+- "Forge again" (`handleGenerate`): disabled and busy while forging ("Forging…"); aria-label "Forge again"; title "The current draft is
+  discarded."; no confirm; a drawn mark before it. Found by: wizardOutputToolbar, dossierRegenerateRefusal.
+- "New Draft" (`requestExit('new')`): a signed-in maker's unsaved draft asks "Leave this draft?" ("Discard and start new"); a visitor
+  or a saved draft goes straight to Create's landing; title "The current draft is cleared." Found by: wizardOutputToolbar, e2e flow-a.
+- On a phone the bar held the three in its "⋯" menu ("More draft actions"), one press.
+THE BUILD: `organic/DraftActions.jsx` draws three more lines after the export, each a plain line by the kit's verb (`BoxVerb`):
+`<SimulationDrawer variant="toolbar" as={BoxVerb} />` (lazy, as in the bar), `<ForgeAgain ... as={BoxVerb} />`, `<NewDraft ...
+as={BoxVerb} />`. `generate/WizardOutputToolbar.jsx` keeps Back and the name; its two verbs are exported from it with their own
+words, titles and states (`ForgeAgain`, `NewDraft`, each drawing with the control it is handed, the house Button by default); the
+phone's "⋯" menu leaves with them; the mark before "Forge again" leaves (no icon that is not a logo). `dossier/SimulationDrawer.jsx`:
+ONE PROP OF FORM, `as`, for its trigger. `GenerateWizard.jsx`: the bar no longer handed the two handlers; the draft handed to the
+dossier gains `handleGenerate`, `generating`, `handleNewSettlement`.
+RED FIRST: `tests/components/draftActionsInTheBox.test.jsx` two new arms (the three after the export with the bar's words and titles,
+plain lines, no mark; each does what it did: the drawer opens, the roll is called and reads busy, New calls the exit): red on SECOND's
+tip, green after (19 of 19). `e2e/draft-verbs-box.spec.js` (new, 9 cases): red on SECOND's tip, all 9; green after.
+NO ACTION IS UNREACHABLE (the case's (1)): at 390, 768 and 1,024 the docked row's "Actions", folded, then one press: the save, "How
+it was made", "Forge again", "New Draft" each seen and topmost at its centre; at 1,280, 1,440 and 1,920 the box open, each seen and
+topmost; hidden, each hidden, and one press of the ribbon brings each back, seen and topmost. (2) at 1,440 from the box: the drawer
+opens whole inside the window and topmost, Escape shuts it; a new roll replaces the town; New asks "Leave this draft?" and Create
+starts afresh. (3) the bar's controls at 1,440 and 390: "Back" alone. AND EVERY LINE INSIDE THE BOX: ZEROTH's case now holds the
+three verbs too at 1,280, 1,440, 1,920 and 390.
+THE PLANTS: a verb left out (the forge's line out of `DraftActions.jsx`): the unit arms 2 red, the browser case at 1,440 red; out,
+sha256 `78b39e90088b2b00acdd4d95ba64725313d29d7f353eee3f419a18a4a8c2aa74` equal. Create's draft without the roll's handler: the
+re-aimed regenerate file 5 red; out, sha256 `cd3a77560ccb7600ebae585d9bd78c3837537abc802f5c67431d76a1829ae23a` equal.
+RE-AIMED BY THE PLACE (T-25 point 2's four conditions: the positive is each case's own find; the plants above; nothing else of a
+case moves), old beside new:
+- `tests/components/dossierRegenerateRefusal.test.jsx` (5 cases): the stand-in dossier `() => null` -> a stand-in that draws
+  `ForgeAgain` from the draft Create hands it (the verb's place); `screen.getByRole('button', { name: /forge again/i })` ->
+  `screen.findByRole(...)` (the dossier mounts lazily). Every assertion unchanged; 5 of 5.
+- `tests/components/pdfCureRoutes3.test.jsx`: `WizardOutputToolbar.jsx` matched `<SimulationDrawer variant="toolbar" \/>` ->
+  `organic/DraftActions.jsx` matched `<SimulationDrawer variant="toolbar" as=\{BoxVerb\} \/>` (the owner's mount hands no record).
+- `tests/ui/wizardOutputToolbar.test.jsx` "all controls keep accessible names and stay reachable": the three found in the bar -> Back
+  found in the bar and "Forge again" absent from it; the file's two verbs drawn alone keep their names.
+- `tests/components/draftActionsInTheBox.test.jsx` the row-against-box comparison: `.lk-dr__actions button` -> the row's three own
+  lines (`[data-draft-action]` save, buy, export), the bar's verbs following them.
+- `e2e/draft-actions-box.spec.js`: the phone's two menu orders and ZEROTH's unsaved list gain the three verbs after the export.
+THE BAR'S OLD LAYOUT, LEAVING (the "⋯" menu, which left with the verbs), in `tests/ui/wizardOutputToolbar.test.jsx`: "desktop shows
+the utilities inline, with no overflow menu"; "mobile hides the utilities behind an \"⋯\" overflow menu that opens to reveal them";
+"Escape closes the overflow menu (keyboard dismissible)" -> one case: "the bar keeps Back and the name alone, with no overflow menu".
+THE RUNS: the bar's 16 unit files of unit 1 and seven more near the move: all green but the base's own reds (phoneChromeFloor 3,
+dossierRailLive 2). The 43 guard files that walk the touched sources: 12 red, the same 12 red on the clean base (the kill list's two
+counts 79 and 61 on both). The five browser specs of unit 1: the base's 3 reds alone, once the lane's own lists took the verbs.
+WHAT A READER MEETS (no word changes): on a made draft the bar holds Back and the town's name; "How it was made", "Forge again" and
+"New Draft" are plain lines in the box after the save, the purchase and the export (hidden, behind the ribbon's one press); the mark
+before "Forge again" is gone; on a phone they are in the docked row's "Actions" (one press, as the bar's "⋯" was).
+FOR THE CHAIR'S SIGNING: the one prop of form `as` on the drawer's trigger; the two verbs exported from the bar's file.
+FIRST PAINT (05:14 to 05:24 UTC; the method of FIRST SCREEN 3's STATE, "UNIT 1b": each tree built by `vite build` into scratch, the
+entry's static closure, gzip 9, Brotli 11), 8 chunks, raw / gzip / Brotli:
+| tree | raw | gzip | Brotli |
+|---|---|---|---|
+| the seating tip `3f494d58b9df` | 1,308,403 | 411,603 | 344,562 |
+| SECOND's tip `38ff5faa25` | 1,308,403 | 411,597 | 344,480 |
+| unit 2 (this push) | 1,308,403 | 411,597 | 344,565 |
+ONLY THE ENTRY CHUNK DIFFERS (495,782 raw in all three): with the chunks' hashed file names set aside, eight bytes, the order of two
+short export names in a shared chunk's export list (no code, no size). BROTLI RISES: +85 against SECOND's tip, +3 against the seating
+tip; gzip and raw equal. A RISE OF A COMPRESSED FIGURE IS A STOP (T-25 point 3): SENT TO THE CHAIR FOR ITS SIGNING with this push.
+
 ## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 2
 - `docs/chair/2026-12-08/seventeenth/site-pages/create/part0/basic.md:161`: Create's page file cited at line 659, OLD, now at line
   628, NEW (the mode picker's mount; its lines unchanged, moved up by the row's removal and earlier edits).
@@ -113,7 +176,8 @@ bookmarks' box under it) reads a foot 2 px higher, which is the bar's own.
    and 5 (c) above all) on `lane/chair-2026-11-08`; then this file.
 2. Fetch this lane by name; `npm ci`. Browser cases through a scratch config outside the repository (`/opt/pw-browsers/chromium`,
    traces off, one worker, the 5173 server `npm run dev -- --mode e2e`). The base figures are this file's.
-3. The units left, in order: the start file's units 2 to 6 (the three verbs into the box, proved at six widths open and hidden; "Back" a quiet
+3. FIRST: the chair's word on unit 2's first paint (Brotli +85 against SECOND's tip, +3 against the seating tip, the entry's export
+   names alone; a STOP sent with unit 2's push). The units left, in order: the start file's units 3 to 6 ("Back" a quiet
    verb; the name and its line in the mock's form, both faces; the pictures and `OLD-NEW.md`; the close); the saved state's mark
    (T-42 5 (c) (ii), the string old beside new for the owner's veto); before the pictures the merge of `lane/first-screen-2026-12-14`
    at `0b3bda427d7f257f169cf3cd02b86f977704f6b9` (a merge commit; in `DossierRail.jsx` both lanes' added lines kept) and the first
