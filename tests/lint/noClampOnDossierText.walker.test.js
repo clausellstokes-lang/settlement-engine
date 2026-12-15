@@ -119,17 +119,13 @@ const EDITOR_SURFACES = Object.freeze([
 const NOWRAP_REGISTRY = Object.freeze([
   // (WarTab.jsx's one row, the unit-staleness band word, LEFT with its inline kicker: LOOK WORLD B 2, 2026-12-15. The
   // band word is the kit's clerk's word now, which draws no inline style.)
+  // (RumorsTab.jsx's one row, the freshness kicker, LEFT with it: LOOK WORLD B 3, 2026-12-15. The freshness and distance
+  // run in after the rumor's headline in the kit's entry now, which draws no inline style.)
   {
     path: 'src/components/new/tabs/EconomicsTab.jsx', nowrap: 1,
     holds: 'the revenue percentage printed INSIDE the share run',
     proof: 'An integer percent plus a sign: at most four characters ("100%"), and it is drawn'
       + ' only when the run is at least 8% wide, so the glyphs always have room.',
-  },
-  {
-    path: 'src/components/new/tabs/RumorsTab.jsx', nowrap: 1,
-    holds: 'the rumor-age kicker',
-    proof: 'A formatted relative age from a closed grammar ("3d ago"), bounded by the formatter'
-      + ' rather than by the width of the card.',
   },
   {
     path: 'src/components/new/tabs/TraditionsTab.jsx', nowrap: 1,
@@ -250,8 +246,9 @@ describe('no clamp on dossier text (ODQ §934.23) — the product prints what it
   });
 
   it('ARM 2b — a registry row without a real proof is not a registry row', () => {
-    // 5 -> 4 by exactly the one row that left (WarTab.jsx's, LOOK WORLD B 2, 2026-12-15); the four that stand are real.
-    expect(NOWRAP_REGISTRY.length).toBeGreaterThanOrEqual(4);
+    // 5 -> 4 by exactly the one row that left (WarTab.jsx's, LOOK WORLD B 2, 2026-12-15); 4 -> 3 by exactly the one row
+    // that left (RumorsTab.jsx's, LOOK WORLD B 3, 2026-12-15); the three that stand are real.
+    expect(NOWRAP_REGISTRY.length).toBeGreaterThanOrEqual(3);
     for (const row of NOWRAP_REGISTRY) {
       expect(typeof row.holds, row.path).toBe('string');
       expect(row.holds.length, `${row.path}: say what the line holds`).toBeGreaterThan(10);

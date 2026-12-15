@@ -1,9 +1,9 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   organicWarFaith.css: THE FAITH AND WAR TABS' OWN CLASSES (LOOK WORLD B 1, 2026-12-15):
-   src/components/new/tabs/FaithTab.jsx, WarTab.jsx, WarFaithDesk.jsx and the faith's panel
+   organicWarFaith.css: THE FAITH, WAR AND RUMORS TABS' OWN CLASSES (LOOK WORLD B 1, 2026-12-15; Rumors and News,
+   LOOK WORLD B 3): src/components/new/tabs/FaithTab.jsx, WarTab.jsx, WarFaithDesk.jsx, RumorsTab.jsx and the faith's panel
    (src/components/settlement/FaithSection.jsx, also mounted by the session's screen), beside the devices' sheet
-   (organicDevices.css). New selectors only, every one under the prefixes .lk-faith-, .lk-war- and
-   .lk-warfaith-; the five sizes of writing only (--lk-t1..t5); no colour of its own. Not eager: the
+   (organicDevices.css). New selectors only, every one under the prefixes .lk-faith-, .lk-war-, .lk-warfaith- and
+   .lk-rumors-; the five sizes of writing only (--lk-t1..t5); no colour of its own. Not eager: the
    tabs' and the session screen's own lazy chunks import it. The forms are the rebuilt tabs' and the look's samples'.
    ───────────────────────────────────────────────────────────────────────────── */
 
@@ -84,3 +84,28 @@
 .lk-war-page .lk-war-teaser { margin: 0; }
 .lk-war-page .lk-war-teaser__words { font-size: var(--lk-t3); line-height: 1.6; color: var(--_ink-body); max-width: var(--lk-measure); }
 .lk-war-page .lk-war-dormant { margin-top: 1rem; }
+
+/* ── RUMORS AND NEWS (LOOK WORLD B 3) ── */
+
+/* The page's parts, parted by space, not by boxes: the town's own rumors under their section head, the realm's two
+   groups after. */
+.lk-rumors-page .lk-rumors-block + .lk-rumors-teaser,
+.lk-rumors-page .lk-rumors-block + .lk-rumors-line { margin-top: 1.2rem; }
+.lk-rumors-page .lk-rumors-line { font-size: var(--lk-t3); line-height: 1.5; color: var(--_ink-body); max-width: var(--lk-measure); }
+.lk-rumors-page .lk-rumors-group { margin-top: 1rem; }
+.lk-rumors-page .lk-rumors-strong { font-weight: 700; color: var(--_ink-strong); }
+.lk-rumors-page .lk-rumors-quiet { color: var(--_ink-secondary); }
+
+/* A rumor an entry: its detail one size smaller, its confidence the small quiet line, its DM truth the kit's fold. */
+.lk-rumors-page .lk-rumors-entry .lk-entry__desc > * + * { margin-top: 0.3rem; }
+.lk-rumors-page .lk-rumors-detail { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); }
+.lk-rumors-page .lk-rumors-note { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-secondary); }
+.lk-rumors-page .lk-rumors-truth .lk-fold__summary { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
+.lk-rumors-page .lk-rumors-truth .lk-fold__body { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-body); }
+
+/* An empty group's line: quiet, with no box. */
+.lk-rumors-page .lk-rumors-none { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-secondary); font-style: italic; margin-top: 0.4rem; }
+
+/* The teaser: its paragraph in the kit's type, with no card of its own. */
+.lk-rumors-page .lk-rumors-teaser { margin: 0; }
+.lk-rumors-page .lk-rumors-teaser__words { font-size: var(--lk-t3); line-height: 1.6; color: var(--_ink-body); max-width: var(--lk-measure); }

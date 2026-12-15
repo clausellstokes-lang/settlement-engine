@@ -1,9 +1,130 @@
-# LOOK WORLD B: STATE (LOOK WORLD B 2, the successor; LOOK WORLD B 1's record kept below)
+# LOOK WORLD B: STATE (LOOK WORLD B 3, the successor; LOOK WORLD B 2's and LOOK WORLD B 1's records kept below)
+
+The lane `lane/look-world-b-2026-12-14`. LOOK WORLD B 3, a builder of the twentieth chair, SECURITY CLASS, by guarantee,
+seated at about 08:40 UTC on 2026-12-15 at `8eb7a81c77fb74aac132abd5a36a2801781be48b` (LOOK WORLD B 2's close). Start
+file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-WORLD-B-3.txt` on the chair's record at `53523cc8438c`, sha256
+`8f482fc1...944e`, matched. Its surface: RUMORS AND NEWS, the last of the twenty-four tabs, unchained by T-49 point 12 (f).
+Written 09:00 UTC on 2026-12-15.
+
+## LOOK WORLD B 3: WHERE IT STANDS
+
+- UNIT 1, THE BASE (about 08:50 UTC), sent to the chair. `npm ci`; the base figures LOOK WORLD B 2's (COMMON 16 (d)). The
+  tab's files by name (every file under `tests` that names `RumorsTab`, its test ids or its registers): 24 files, 302
+  cases, 288 green, 14 red in 7 files, every red the base's: `dossierDeviceCeilings` 1 (among its rows the tab's own
+  ROSE, owner boxes 1 to 8 on one town), `dossierWordsHold` 1, `nameListColumns` 2, `proseNumerics` 2,
+  `observedShapeReaders` 6, `soakProseRepetition` 1, `playerFilesAtRest` 1 (case (f), the base's own, named at T-38).
+  `houseChosenClausesOnPlayersPage` green.
+- UNIT 2, THE TAB: BUILT WHOLE (below), pushed in the commit that carries this STATE.
+- UNIT 3, THE CLOSE: NOT YET.
+
+## RUMORS AND NEWS, THE MEASURE AND THE BUILD
+
+THE FACES: `RumorsTab.jsx` is mounted by the dossier's tab switch (`OutputContainer.jsx`, through `dossierLazyTabs.js`)
+on the maker's page, the maker's player view, a reader's public page and the players' page. On the maker's page it draws
+the town's own rumors (`townRumorWordsOf`) and, where a campaign the store holds carries a rumor ledger for the town, the
+realm's word through `settlementRumors`, the DM truth with it. On every reader's face it reads no campaign of the
+store's (N-16), so it draws the teaser alone; the town's own rumors and the DM truth only under `includeGroundTruth`
+(`!playerView && !publicDossier`), as before. Its parts (`RumorCard`, `Column`, `TownRumorCard`, `TownRumors`) are the
+tab's alone, in its own file, rebuilt there. It mounts two shared parts, `AvailableAtLaunchPill` and
+`UnderDevelopmentMark`, untouched. THE PAID DOOR: the teaser's `doorClosed(DOOR.REALM)`, untouched in its place.
+
+THE BLOCKS, each with its device: the page the kit's page (`Surface`, `article.lk-page.lk-rumors-page`, its test id
+kept); the town's own rumors a section head "Rumors in <name>" (address `rumors-town`, spelled as given, so the town's
+name keeps its letters) and one entry a rumor (the telling its name, where it is heard its description, the maker's fold
+the kit's fold, shut as before); the tab's sentence on a campaign's face the kit's reading line; the realm's two columns
+two group labels, each with its count as before, each rumor an entry (the headline its name, freshness and distance run
+in after it, its detail and its confidence beneath, its DM truth the kit's fold, shut as before; a major rumor the
+entry's one rubric rule, where the old card drew a gold edge); an empty column's line a quiet line with no box; the
+teaser its paragraph in the kit's type with no card, THE LAUNCH SKIN (the pill, the mark) KEPT AS IT IS, the
+paragraph's own gap kept. One head at most, on the maker's page; none on a reader's face (fewer than four, so the frame
+lists none, R9).
+
+THE DERIVATIONS STAY IN `RumorsTab.jsx` (signed below, N-96 (b)): the store's read, the gate, `nameFor`, the deity
+names, the view's partition and the word tables are unchanged, letter for letter; two registers key on the gate's own
+line (`playerFilesAtRest`'s source pin) and on the confidence line (the prose numerics debt, still line 69). Only the
+drawing moved.
+
+RED FIRST: `tests/ui/rumorsLookMount.test.jsx`, 7 cases (NOT VACUOUS; the maker's page with a rumor ledger, every block;
+its head's address; the maker's page of a town no campaign holds; the teaser alone on the three reader's faces). The two
+read-models are stood in by fixed rows so that every block is drawn; the tab's gate and its read of the store are the
+file's. Red at the base 6 of 7, green after. ONE PLANT (an inline ground on the teaser) reddened 4 of 7; taken out,
+`RumorsTab.jsx`'s sha256 equal (`0da21049...7743`).
+
+THE WALK, OLD AGAINST NEW: 160 walks (the four faces; the realm's door shut and open; a campaign with a rumor ledger, a
+campaign with none, no campaign; both columns full, one empty, both empty; with and without the town's own rumors; with
+and without a save id), the folds shut and open: every one the same letters in the same order and the same test ids.
+Each reader's face prints the mark alone ("Under development"), or the pill's words where the door is open, as before.
+
+THE TESTS BY NAME, after: the 24 files and the guard, 25 files, 309 cases. Reds: the base's 14 case for case, and two
+of form, each cured in the commit: `rumorsTabFaces` (the head an `h2.lk-sechead__text`, the telling the entry's name,
+where it is heard the entry's description, the reader's face's outline rooted at the kit page's `article`, the same
+facts node for node) and `noClampOnDossierText` ARM 2 (the tab's nowrap row left with its kicker). Inside the base reds:
+`dossierWordsHold`'s rumors rows the base's, letter for letter; `dossierDeviceCeilings`' rumors rows ONLY FALL (the
+base's ROSE row, owner boxes 1 to 8, is gone; boxes 1 to 0, pills 1 to 0, sizes 2 to 1 on both towns' owner and players'
+pages). THE SECURITY FILES: `houseChosenClausesOnPlayersPage` green before and after; `playerFilesAtRest` the base's one
+red alone, its Rumors row green. NO LINE UNDER THE SECURITY FOLDER CHANGED.
+
+## LOOK WORLD B 3: FOR THE JOINER (every file outside docs, a row a file)
+
+| File | What |
+|---|---|
+| `src/components/new/tabs/RumorsTab.jsx` | rebuilt in place in the kit; export, props, store read, gate and derivations unchanged |
+| `src/styles/organicWarFaith.css` | the `.lk-rumors-` rules added (the lane's own sheet), its head naming the prefix |
+| `tests/ui/rumorsLookMount.test.jsx` | NEW: the mount guard |
+| `tests/components/rumorsTabFaces.test.jsx` | four selectors re-aimed by form (above), the same facts |
+| `tests/lint/noClampOnDossierText.walker.test.js` | `RumorsTab.jsx`'s nowrap row left; the registry's floor 4 to 3 |
+
+## LOOK WORLD B 3: FOR THE READER (what Rumors and News reads on a reader's page)
+
+As before, letter for letter in the reading code: on a reader's face the store's `campaigns` are not read (null), so the
+view is null and the teaser is drawn alone; the store's `savedSettlements` for names and the activated deity names (read,
+unused on that face, as before); `townRumorWordsOf` and the DM truth only under `includeGroundTruth`. No field the old tab
+did not read; no id printed.
+
+## LOOK WORLD B 3: SIGNED BY THE SEAT (N-96)
+
+| File | Old | New | Cause |
+|---|---|---|---|
+| `tests/lint/noClampOnDossierText.walker.test.js` | `RumorsTab.jsx` nowrap 1 (the freshness kicker) | no row | the freshness runs in after the headline in the kit's entry, no inline style |
+| same file, ARM 2b | the registry holds at least 4 rows | at least 3 | moves by exactly the one row that left |
+| `tests/components/rumorsTabFaces.test.jsx` | `h3`, `h4`, the card's first `p`, `div[rumors-tab]` | `h2.lk-sechead__text`, `.lk-entry__name`, `.lk-entry__desc p`, `article[rumors-tab]` | a red of form, the same facts |
+| choice between two readings (b) | | the derivations stay in `RumorsTab.jsx`, not moved to a view file | the cheaper reading: registers key on the file's lines; the drawing alone changes |
+| choice (b) | | the realm's two columns two group labels (their counts kept), not two section heads | the device for a group with a count; the one section is the town's own |
+| choice (b) | | a major rumor the entry's one rubric rule (`crisis`) | the kit's one mark of weight, where the old card drew a gold edge |
+| choice (b) | | the `.lk-rumors-` rules in the lane's own sheet, not a new sheet | the lane's sheet is already the lazy sheet of these tabs |
+
+## LOOK WORLD B 3: FOR THE ONE SIGNING
+
+- `tests/lint/sovereigntyLightingContract.walker.test.js`: the estate's test-file count moves by one more, this lane's
+  one new unit test file (`tests/ui/rumorsLookMount.test.jsx`). Red at the base already. Not taken.
+- `tests/design/dossierDeviceCeilings.test.jsx`: rumors falls only (above). Not banked.
+
+## LOOK WORLD B 3: NOT BUILT, BY NAME
+
+The close (unit 3): `OLD-NEW.md`'s Rumors section, the first paint by the masked proof, `tests/lint` and `tests/design`
+whole. No size pin names the Rumors tab's own lazy chunk (to be searched under `tests/build` at the close). No control a
+sample shows that the tab does not hold today is built (none met).
+
+## LOOK WORLD B 3: RESUME PLAN (for a successor on another account, alone)
+
+1. Read on the chair's record COMMON-TWENTIETH.md, `prompts/LOOK-ALL-COMMON.txt`, `prompts/START-LOOK-WORLD-B-1.txt`,
+   `-B-2.txt` and `-B-3.txt`, T-49 points 12 and 13, then every entry after T-49 that names LOOK WORLD B; then this file
+   and `OLD-NEW.md`.
+2. Fetch this lane by name; `npm ci`. The base figures above are yours (COMMON 16 (d)).
+3. THE TAB IS WHOLE (unit 2). LEFT, UNIT 3, THE CLOSE: `OLD-NEW.md`'s Rumors section in words; the first paint's three
+   figures, base `8eb7a81c7` and tip built, by the masked proof (T-43 point 2 (a)); `tests/lint` and `tests/design`
+   whole once at the tip beside LOOK WORLD B 2's figures (72 red in 36 files); this STATE whole; the close line to the
+   chair.
+4. A base worktree for a walk: `git worktree add --detach <scratch>/base-wt 8eb7a81c7` with a link to `node_modules`; a
+   walk is a temporary test file copied into each tree and removed, never committed.
+
+# LOOK WORLD B 2: STATE (CLOSED; kept as it stood)
 
 The lane `lane/look-world-b-2026-12-14`. LOOK WORLD B 2, a builder of the twentieth chair, SECURITY CLASS, by guarantee,
 seated at 04:32 UTC on 2026-12-15 at `9b1f297e32734ef1caadc6590eb8690db23cc405` (LOOK WORLD B 1's close). Start file:
 `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-WORLD-B-2.txt` on the chair's record at `67c5e96adfd8`, sha256
 `d0c01468...cd1b54b`, matched. Written 05:02 UTC on 2026-12-15; made current 05:11 UTC and 05:18 UTC; CLOSED 06:01 UTC.
+
 
 ## LOOK WORLD B 2: WHERE IT STANDS
 
