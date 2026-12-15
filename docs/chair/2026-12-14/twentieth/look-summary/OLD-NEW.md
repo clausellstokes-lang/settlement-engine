@@ -99,3 +99,14 @@ the same two or three columns as before; the magic and conditions lines follow a
 | On a phone the old type took the phone floor | the kit's sizes govern, as on every rebuilt tab |
 
 Nothing else: the "?" is there and opens the same words; the rows' order, the columns and every word stand.
+
+## Foundations' pictures (the new form only, my proof)
+
+One born town (seed `hooks-a`), on this lane's tree, in the site's own faces (each shot only after the faces' check held).
+No console error on any.
+
+| file | what it shows | what I saw |
+|---|---|---|
+| `pictures/01-foundations-maker-1366.png` | the maker's page at a desk's width | the title with its "?", the sub-line, the caption between two hairlines; sixteen rows in three columns, each label in small capitals with its colon and its word at the column's right, a hairline under each; the magic line under them. The longest label ("Infrastructure condition:") wraps to two lines within its row |
+| `pictures/02-foundations-players-1366.png` | the players' page at a desk's width | the same page with fourteen rows: Criminal opportunity and Law & order are withheld there, as before (AR-3) |
+| `pictures/03-foundations-maker-390.png` | the maker's page on a phone | one column, every row whole, nothing clipped |
