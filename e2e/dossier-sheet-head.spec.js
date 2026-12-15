@@ -10,8 +10,11 @@
  *
  * (b) ONE CURVE ALONG EACH SIDE: from the bar's top to 200 px below its foot, the sheet's half-strength line beside the
  *     card moves at the bar's foot by no more than it moves anywhere else along that run (its own noise), plus a pixel.
- *     And the dark runs to that one edge: on every row of the bar's middle, 2 px inside the sheet's half-strength line
- *     (where the window holds it) the sheet's colour is the dark, not the paper (no box of the bar's own inside the paper).
+ *     And THE DARK IS NOWHERE WIDER THAN THE PAPER BENEATH IT (unit C, fault 1, the twentieth chair's T-52 point 2 (ab)), at
+ *     the desk's widths: on every row of the bar's middle where the window holds the sheet's half-strength line, nothing at that line or past
+ *     it is dark (its colour more than a fifth of the way from the paper to the dark), and 30 px inside it the sheet is
+ *     the full dark above the foot's blend (the bar is the sheet's own dark top, no box of its own inside the paper). THE PHONE READS RIGHT AS IT
+ *     STANDS (the same ruling): its read is unchanged, 2 px inside that line the sheet's colour is the dark.
  * (c) NO STRAIGHT EDGE ON ANY SIDE OF THE DARK: over the bar's top the dark dissolves upward (from nine tenths to one tenth
  *     over 8 px at the least, its median) along a line that wanders 6 px at the least (4 on a phone's narrower sheet,
  *     whose width holds about one period of the outline's noise); at each end in the window it
@@ -26,6 +29,11 @@ import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
 import { makeSettlement, prepare, settle, ACTIONS } from './support/pageProof.js';
 import { CONFIGURED_URL } from '../playwright.config.js';
+import { SETTINGS } from '../scripts/generate-wash-outlines.mjs';
+
+// THE DARK'S WANDERING FOOT (unit C2), the generator's own named values: its band from `above` px over the bar's foot to
+// `below` px under it, at the desk; the phone keeps its 4 px and its straight blend
+const { above: ABOVE, below: BELOW } = SETTINGS.dossier.darkFoot;
 
 const FACES = [
   { id: 'made', path: '/create', action: 'forgeTown', server: 'e2e' },
@@ -67,10 +75,21 @@ for (const face of FACES) {
         const r = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
         const kids = [...bar.querySelectorAll('*')].filter((e) => e.children.length === 0 || /^(BUTTON|A|INPUT)$/.test(e.tagName))
           .map(r).filter((k) => k.r - k.l > 2 && k.b - k.t > 2 && k.r - k.l < (bar.getBoundingClientRect().width / 2));
-        return { bar: r(bar), card: r(card), search: r(search), kids };
+        // the search line's words: the input's content box (inside its border and padding)
+        const cs = getComputedStyle(search), sb = r(search);
+        const px = (v) => parseFloat(v) || 0;
+        const words = { l: sb.l + px(cs.borderLeftWidth) + px(cs.paddingLeft), t: sb.t + px(cs.borderTopWidth) + px(cs.paddingTop),
+          r: sb.r - px(cs.borderRightWidth) - px(cs.paddingRight), b: sb.b - px(cs.borderBottomWidth) - px(cs.paddingBottom) };
+        return { bar: r(bar), card: r(card), search: sb, words, kids };
       });
       expect(g, 'presence control: the bar, the card and the search line are on the page').not.toBeNull();
       const tag = `${face.id}@${width}`;
+      // the search line's words as inked: the page shot with its placeholder and without it
+      const inked = await shot(page);
+      let blank = await page.addStyleTag({ content: 'input[placeholder="Search this dossier"]::placeholder { color: transparent !important; }' });
+      const bare = await shot(page);
+      await blank.evaluate((n) => n.remove());
+      blank = null;
       let style = await page.addStyleTag({ content: SHEET('#fff') });
       const white = await shot(page);
       await style.evaluate((n) => n.remove());
@@ -86,7 +105,8 @@ for (const face of FACES) {
       // (b) one curve along each side
       const yEnd = Math.min(H - 1, bB + 200);
       expect(yEnd - bT, 'presence control: the run from the bar\'s top to under its foot is in the window').toBeGreaterThan(bB - bT + 60);
-      const foot = bB + 4;
+      // where the paper's sides begin: the dark's layer's foot (desk: its wandering foot's band; phone: 4 px)
+      const foot = bB + (phone ? 4 : BELOW);
       for (const [side, x0, dir] of [['left', L - 1, -1], ['right', R, 1]]) {
         const half = [];
         for (let y = Math.max(bT, 0); y <= yEnd; y += 1) {
@@ -99,14 +119,36 @@ for (const face of FACES) {
           if (Math.abs(half[i].y - foot) <= 3) atFoot = Math.max(atFoot, s); else noise = Math.max(noise, s);
         }
         expect(atFoot, `${tag} (b) ${side}: the half-strength line's move at the bar's foot (its own noise elsewhere ${noise})`).toBeLessThanOrEqual(noise + 1);
-        const pale = [];
+        // (b) THE DARK IS NOWHERE WIDER THAN THE PAPER BENEATH IT (unit C, fault 1), at the desk's widths: on every row of
+        // the bar's middle where the window holds the sheet's half-strength line, no pixel at that line or past it is dark
+        // (more than a fifth of the way from the paper to the dark), and 30 px inside it the sheet is the full dark (above
+        // the foot's own blend)
+        const wide = [], lid = [], pale = [];
         for (const { y, d } of half) {
-          const x = x0 + dir * (d - 2);
-          if (y < bT + 6 || y > bB - 6 || x + dir * 2 < 0 || x + dir * 2 >= W || d < 3) continue;
-          const c = tone(x, y);
-          if (c === null || c > 90) pale.push(`${y}:${c === null ? '-' : Math.round(c)}`);
+          if (phone) {
+            // THE PHONE READS RIGHT AS IT STANDS (T-52 point 2 (ab)): its read unchanged, the sheet's edge dark on the bar's rows
+            const x = x0 + dir * (d - 2);
+            if (y < bT + 6 || y > bB - 6 || x + dir * 2 < 0 || x + dir * 2 >= W || d < 3) continue;
+            const c = tone(x, y);
+            if (c === null || c > 90) pale.push(`${y}:${c === null ? '-' : Math.round(c)}`);
+            continue;
+          }
+          const xh = x0 + dir * d;
+          if (y < bT + 6 || y > bB - 6 || d < 3 || xh - dir < 0 || xh - dir >= W) continue;
+          for (let x = xh - dir; x >= 0 && x < W; x += dir) {
+            if (alpha(x, y) < 0.05) break;
+            const c = tone(x, y);
+            if (c !== null && c < 200) { wide.push(`${y}:${Math.abs(x - x0)}:${Math.round(c)}`); break; }
+          }
+          // the full dark at the card's own edge (2 px inside it), above the foot's band: the two ends wander outward from there
+          const xi = x0 - dir * 2;
+          if (y > bB - ABOVE - 2) continue;
+          const c = xi >= 0 && xi < W ? tone(xi, y) : null;
+          if (c === null || c > 60) lid.push(`${y}:${c === null ? '-' : Math.round(c)}`);
         }
+        expect(wide.slice(0, 6), `${tag} (b) ${side}: rows of the bar with dark at or past the paper's half-strength line (y:px out:tone), of ${wide.length}`).toEqual([]);
         expect(pale.slice(0, 6), `${tag} (b) ${side}: rows of the bar where the sheet's edge is not dark, of ${pale.length}`).toEqual([]);
+        expect(lid.slice(0, 6), `${tag} (b) ${side}: rows of the bar not the full dark at the card's edge, of ${lid.length}`).toEqual([]);
       }
 
       // (c) no straight edge on any side of the dark: the head
@@ -137,8 +179,41 @@ for (const face of FACES) {
         if (rows) expect(hard, `${tag} (c) ${side} end: rows whose dissolve is under 8 px, of ${rows}`).toBe(0);
       }
 
-      // (d) at the foot the colour runs one way
+      // (d) AT THE FOOT. The phone (it reads right as it stands): the colour runs one way, no step, as before. The desk (unit
+      // C2): the dark's foot WANDERS, and none of its dark lies on a word or a control.
+      const paperTone = tone(Math.round((L + R) / 2), Math.min(H - 1, bB + BELOW + 60)), darkTone = tone(Math.round((L + R) / 2), Math.round((bT + bB) / 2));
+      const share = (x, y) => { const c = tone(x, y); return c === null ? 0 : Math.min(1, Math.max(0, (paperTone - c) / (paperTone - darkTone))); };
+      if (!phone) {
+        // (d1) across the bar, the line where the dark's share crosses one half wanders 6 px at the least; every column is the
+        // full dark at the band's top and none of it at the band's foot (the band's own px: the same on every bar)
+        const half = [], bad = [];
+        for (let x = Math.max(L + 12, 0); x < Math.min(R - 12, W); x += 4) {
+          let y = bB - ABOVE; while (y < bB + BELOW && share(x, y) >= 0.5) y += 1;
+          half.push(y);
+          if (share(x, bB - ABOVE - 1) < 0.98 || share(x, Math.min(H - 1, bB + BELOW + 1)) > 0.02) bad.push(x);
+        }
+        expect(half.length, 'presence control: the foot read across the bar').toBeGreaterThan(20);
+        expect(Math.max(...half) - Math.min(...half), `${tag} (d1) the foot's half line wanders`).toBeGreaterThanOrEqual(6);
+        expect(bad.slice(0, 6), `${tag} (d1) columns not full dark over the band or not clear under it, of ${bad.length}`).toEqual([]);
+        // (d2) THE RULE THAT REPLACES "never under a word or a control": no pixel whose share of dark is over 2 in 100 and
+        // under the full dark lies on the bar's words and controls, and none over 2 in 100 on the search line's words
+        const on = [];
+        let ink = 0;
+        for (const [k, full] of [...g.kids.map((k) => [k, true]), [g.words, false]]) {
+          for (let y = Math.max(0, Math.round(k.t)); y <= Math.min(H - 1, Math.round(k.b)); y += 1) {
+            for (let x = Math.max(0, Math.round(k.l)); x <= Math.min(W - 1, Math.round(k.r)); x += 1) {
+              if (!full && Math.abs(inked.g(x, y) - bare.g(x, y)) < 24) continue; // the words' own ink alone
+              if (!full) ink += 1;
+              const v = share(x, y);
+              if (v > 0.02 && !(full && v >= 0.98)) on.push(`${x},${y}:${v.toFixed(2)}`);
+            }
+          }
+        }
+        expect(ink, 'presence control: the search line\'s words found by their ink').toBeGreaterThan(50);
+        expect(on.slice(0, 6), `${tag} (d2) pixels of the dark's foot on a word or a control, of ${on.length}`).toEqual([]);
+      }
       const top = Math.ceil(kidsLow) + 3, bottom = Math.floor(g.search.t) - 1;
+      if (phone) {
       expect(bottom - top, 'presence control: room between the words and the search line').toBeGreaterThan(4);
       const cols = [];
       for (let x = L + 12; x < R - 12 && cols.length < 40; x += 7) if (!g.kids.some((k) => x >= k.l - 4 && x <= k.r + 4)) cols.push(x);
@@ -151,6 +226,7 @@ for (const face of FACES) {
         let back = 0, big = 0;
         for (let i = 1; i < run.length; i += 1) { back = Math.max(back, run[i - 1] - run[i]); big = Math.max(big, run[i] - run[i - 1]); }
         expect({ back: back <= 3, step: big < total / 2 }, `${tag} (d) x ${x}: one way (back ${back.toFixed(1)}), no step (largest ${big.toFixed(1)} of ${total.toFixed(1)})`).toEqual({ back: true, step: true });
+      }
       }
 
       // (e) full dark round every word and control

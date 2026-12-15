@@ -29,6 +29,8 @@ import { INK, INK_DEEP, sans, serif_, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 
+const BAR_GROUND = `linear-gradient(to right, ${INK}, ${INK_DEEP})`;
+
 // THE LOOK'S TOKENS FOR THE NAME AND ITS LINE (the page's eager variables, styles/organicVars.css): the reading and label sizes,
 // the bar's gold and its quiet ink (the mock's `--lk-bar-gold` and `--lk-bar-quiet` carry the same two tones).
 const LOOK_READING = 'var(--oc-type-body)';
@@ -69,8 +71,6 @@ export function NewDraft({ handleNewSettlement, as: Control = Button }) {
     </Control>
   );
 }
-
-const BAR_GROUND = `linear-gradient(to right, ${INK}, ${INK_DEEP})`;
 
 export function WizardOutputToolbar({
   settlement,

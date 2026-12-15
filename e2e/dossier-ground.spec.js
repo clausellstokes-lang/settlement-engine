@@ -16,6 +16,7 @@ import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
 import { CONFIGURED_URL } from '../playwright.config.js';
 import { makeSettlement, prepare, settle, ACTIONS } from './support/pageProof.js';
+import { SETTINGS } from '../scripts/generate-wash-outlines.mjs';
 
 const LINE = [200, 184, 154];
 const NEAR = 12;      // a channel within this of the line's own
@@ -113,7 +114,8 @@ for (const face of FACES) {
    is read only where nothing but the ground stands on it (a hit test: inside, the card or an ancestor of the tab panel;
    outside, an ancestor of the card), and each read carries its presence control. Red on the base, where the card's old
    paper and the panel's third near-white showed. AND A FOURTH HEIGHT (unit 3, the side bands whole from the box's top):
-   at rest, ten pixels under the dark bar's foot, on each side. */
+   at rest, ten pixels under the dark bar's foot, on each side (at the desk, ten under the dark's wandering foot's band,
+   which runs `below` px under the bar's foot: DOSSIER GROUND 7, unit C2). */
 const ONE = 1;        // a channel within this of the token's own
 function groundAt() {
   const panel = document.querySelector('[role="tabpanel"][id^="sf-panel-"]');
@@ -198,7 +200,9 @@ async function readOnePaper(page) {
   // where the painted run is found, the foot read is the bar's own box's (DOSSIER GROUND 5: the bar's dark melts across
   // its foot, so the painted dark ends a little before the box does)
   if (barFoot != null) barFoot = Math.round(await page.evaluate(() => document.querySelector('[data-dark-bar]').getBoundingClientRect().bottom));
-  const y4 = barFoot == null ? null : barFoot + 10;
+  // ten pixels under where the paper's sides begin: at the desk the dark's wandering foot runs `below` px under the bar's
+  // foot first (DOSSIER GROUND 7, unit C2); on a phone, as before, ten under the bar's foot
+  const y4 = barFoot == null ? null : barFoot + 10 + (info.width > 600 ? SETTINGS.dossier.darkFoot.below : 0);
   const fourth = y4 == null || y4 >= info.height ? null : { y: y4, ...(await page.evaluate((yy) => window.__oneSide(yy), y4)) };
   const misses = (cells) => { const m = cells.map(([x, y]) => off(x, y)).filter(Boolean); return m.length ? [`${m.length} of ${cells.length} off`, ...m.slice(0, 6)] : []; };
   return {
