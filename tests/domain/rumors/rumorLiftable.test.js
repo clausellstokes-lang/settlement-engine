@@ -19,6 +19,7 @@ import { rumorFrameOf, rumorLiftable, OPEN_TROUBLES } from '../../../src/domain/
 import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
 import { CRIMINAL_KINDS } from '../../../src/domain/voices/houseFamily.js';
 import { CULTURES } from '../../../src/data/worldFactOptions.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 /** A town's set planted by a case below; every other town is read as the product reads it. */
 const { PLANTED } = vi.hoisted(() => ({ PLANTED: /** @type {WeakMap<object, any[]>} */ (new WeakMap()) }));
@@ -102,14 +103,14 @@ describe('the one predicate of what a maker may lift', () => {
       }
     }
     let admitted = 0;
-    for (const { seed, s: town } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s: town }) => {
       for (const r of townRumorsOf(town).filter((x) => rumorLiftable(town, x.id))) {
         const f = /** @type {{ pool: string, at: number }} */ (rumorFrameOf(town, r));
         expect([...(kindsOf.get(f.pool) || [])].sort(), `${seed} ${r.id}: ${f.pool}`).toEqual([...RUMOR_KINDS].sort());
         for (const kind of RUMOR_KINDS) expect(rumorFrameOf(town, { ...r, kind }), `${seed} ${r.id} as ${kind}`).toEqual(f);
         admitted += 1;
       }
-    }
+    }), 'an admitted rumor is told only from a pool every kind takes, at a place no kind moves');
     expect(admitted).toBeGreaterThan(30);
   });
 
@@ -123,7 +124,7 @@ describe('the one predicate of what a maker may lift', () => {
     for (const { s } of [...born, ...second]) for (const r of townRumorsOf(s)) takes.get(r.matter)?.add(r.kind);
     /** @type {Record<string, number>} */ const byKind = { true: 0, half: 0, false: 0 };
     let tellable = 0;
-    for (const { seed, s } of [...born, ...second]) {
+    expectNoSeedFailures(collectSeedFailures([...born, ...second], ({ seed, s }) => {
       for (const r of townRumorsOf(s).filter((x) => rumorLiftable(s, x.id))) {
         const where = `${seed} ${r.id} ${r.kind} ${r.matter}`;
         const subject = [...(takes.get(r.matter) || [])].length === RUMOR_KINDS.length;
@@ -132,14 +133,14 @@ describe('the one predicate of what a maker may lift', () => {
         if (!subject || !persons) tellable += 1;
         byKind[r.kind] += 1;
       }
-    }
+    }), 'among the admitted none is tellable by kind');
     expect(tellable).toBe(0);
     for (const k of RUMOR_KINDS) expect(byKind[k], k).toBeGreaterThan(0);
   });
   it('THE SECOND STEP: over a field of every culture, bad blood between two powers is lifted of every kind, and a trouble of the town only while a kind of trouble is opened (T-6 point 3 (a); T-20 point 2 (a))', () => {
     /** @type {Record<string, Set<string>>} */ const kinds = Object.fromEntries(SECOND.map((m) => [m, new Set()]));
     /** @type {Record<string, Set<string>>} the kinds that lift each kind of trouble */ const byTrouble = {};
-    for (const { seed, s } of [...born, ...second]) {
+    expectNoSeedFailures(collectSeedFailures([...born, ...second], ({ seed, s }) => {
       const facts = rumorFactsOf(s);
       for (const r of /** @type {any[]} */ (townRumorsOf(s).filter((x) => SECOND.includes(x.matter) && rumorLiftable(s, x.id)))) {
         const where = `${seed} ${r.id} ${r.kind} ${r.matter}`;
@@ -156,7 +157,7 @@ describe('the one predicate of what a maker may lift', () => {
         }
         kinds[r.matter].add(r.kind);
       }
-    }
+    }), 'the second step\'s lifted rumors name only what every kind may name, outside the closed classes');
     // bad blood between two powers is lifted of every kind; a trouble is lifted of every kind while a kind of trouble is
     // opened, and NO TROUBLE IS LIFTED WHILE NONE IS OPENED (RUMORS REDESIGN 4: the town's debt closed by the measure on the
     // one door's deal, T-20 point 2 (a))

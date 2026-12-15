@@ -19,6 +19,7 @@ import { institutionSentenceNoun } from '../../../src/domain/display/institution
 import { powerNameWithArticle } from '../../../src/domain/display/powerSentenceName.js';
 import { institutionDisplayNameShownIn } from '../../../src/domain/display/institutionDisplayNameShown.js';
 import { spokenNameOf } from '../../../src/domain/voices/personGrounds.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const TIERS = Object.freeze(['hamlet', 'village', 'town', 'city', 'metropolis']);
 /** @type {Array<{ seed: string, s: Record<string, any> }>} */ const born = [];
@@ -44,7 +45,7 @@ describe('the town\'s own rumors, in words', () => {
   });
 
   it('every rumor is told, whole, and holds no secret', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const set = townRumorsOf(s);
       const words = townRumorWordsOf(s);
       expect(words.map((w) => w.id), seed).toEqual(set.map((r) => r.id));
@@ -61,12 +62,12 @@ describe('the town\'s own rumors, in words', () => {
         for (const n of names) expect(w.heard.includes(n), `${seed} ${w.id}: ${w.heard}`).toBe(false);
         expect(['True', 'Half right', 'False'], `${seed} ${w.id}`).toContain(w.kind);
       }
-    }
+    }), 'every rumor is told, whole, and holds no secret');
   });
 
   it('a half right rumor of a person names the wrong one in its telling and the right one in what is so', () => {
     let seen = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const words = new Map(townRumorWordsOf(s).map((w) => [w.id, w]));
       const nameOf = (/** @type {unknown} */ id) => s.npcs.find((/** @type {any} */ n) => n.id === id)?.name;
       for (const r of townRumorsOf(s).filter((x) => x.kind === 'half' && x.wrongIs === 'person')) {
@@ -77,29 +78,29 @@ describe('the town\'s own rumors, in words', () => {
         expect(w.so, `${seed} ${r.id}`).toContain(right);
         seen += 1;
       }
-    }
+    }), 'a half right rumor of a person names the wrong one in its telling and the right one in what is so');
     expect(seen).toBeGreaterThan(0);
   });
 
   it('within one town no telling and no hearing prints twice (N-112 point 1)', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const words = townRumorWordsOf(s);
       for (const field of /** @type {const} */ (['telling', 'heard'])) {
         const seen = words.map((w) => w[field]);
         expect(new Set(seen).size, `${seed} ${field}: ${seen.join(' | ')}`).toBe(seen.length);
       }
-    }
+    }), 'within one town no telling and no hearing prints twice');
   });
 
   it('every telling names what is the town\'s own: a person, a power, a house, a good or the town (N-112 point 1 (c))', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const own = [s.name, ...s.npcs.map((/** @type {any} */ n) => n.name), ...s.powerStructure.factions.flatMap((/** @type {any} */ f) => [f.faction, powerNameWithArticle(f.faction, false)]),
         ...s.institutions.map((/** @type {any} */ i) => institutionSentenceNoun(i.name, s)), ...(s.economicState?.factionWants || [])]
         .filter((/** @type {unknown} */ x) => typeof x === 'string' && x.length > 2).map((/** @type {string} */ x) => x.toLowerCase());
       for (const w of townRumorWordsOf(s)) {
         expect(own.some((x) => w.telling.toLowerCase().includes(x)), `${seed} ${w.id}: ${w.telling}`).toBe(true);
       }
-    }
+    }), 'every telling names what is the town\'s own');
   });
 
   it('a house is named through the one door, as the town prints it (PEOPLE VOICES 5, unit 3; N-73 point 1 (c))', () => {
@@ -137,7 +138,7 @@ describe('the town\'s own rumors, in words', () => {
       'cold-power': (r, n, p) => `There is no bad blood between ${p(r.power)} and ${p(r.otherPower)}.`,
     });
     /** @type {Record<string, number>} */ const seen = {};
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const words = new Map(townRumorWordsOf(s).map((w) => [w.id, w]));
       const n = (/** @type {string} */ id) => spokenNameOf(s.npcs.find((/** @type {any} */ x) => x.id === id));
       const p = (/** @type {string} */ x) => powerNameWithArticle(x, false);
@@ -149,7 +150,7 @@ describe('the town\'s own rumors, in words', () => {
         else expect([`Not this. What ${n(r.target)} does keep is on their card.`, `Nothing stands against ${n(r.target)}.`], where).toContain(so);
         seen[Object.hasOwn(LINES, r.matter) ? r.matter : 'other'] = (seen[Object.hasOwn(LINES, r.matter) ? r.matter : 'other'] || 0) + 1;
       }
-    }
+    }), 'the maker\'s line under a dead wrong rumor');
     for (const m of ['debt', 'cold-tie', 'other']) expect(seen[m], m).toBeGreaterThan(0);
   });
 });

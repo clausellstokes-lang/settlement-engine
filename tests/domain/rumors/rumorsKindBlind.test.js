@@ -25,6 +25,7 @@ import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
 import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
 import { secretOwes, NPC_CRIMINAL_SECRETS, NPC_FACTION_LOYALTY } from '../../../src/data/npcData.js';
 import { RARE_SECRET_ROWS } from '../../../src/data/rareSecrets.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const TIERS = Object.freeze(['hamlet', 'village', 'town', 'city', 'metropolis']);
 const PER_TIER = 4;
@@ -75,14 +76,14 @@ const powersOf = (s) => {
 describe('the words are blind to the kind', () => {
   it('a rumor of an opened subject draws its frame from one pool and one keyed place, whatever its kind', () => {
     let seen = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       for (const r of townRumorsOf(s).filter((x) => OPEN_MATTERS.includes(x.matter))) {
         const frame = rumorFrameOf(s, r);
         expect(frame && RUMOR_LINES[frame.pool]?.length, `${seed} ${r.id}`).toBeGreaterThanOrEqual(5);
         for (const kind of RUMOR_KINDS) expect(rumorFrameOf(s, { ...r, kind }), `${seed} ${r.id} as ${kind}`).toEqual(frame);
         seen += 1;
       }
-    }
+    }), 'a rumor of an opened subject draws its frame from one pool and one keyed place');
     expect(seen).toBeGreaterThan(40);
   });
 
@@ -90,7 +91,7 @@ describe('the words are blind to the kind', () => {
     /** @type {Record<string, Set<string>>} */ const kinds = Object.fromEntries(OPEN_MATTERS.map((m) => [m, new Set()]));
     // the second step's subjects are read over the second step's own field too (RUMORS REDESIGN 3: the rumors dealt on the
     // stored seed)
-    for (const { seed, s } of [...born, ...second]) {
+    expectNoSeedFailures(collectSeedFailures([...born, ...second], ({ seed, s }) => {
       const words = new Map(townRumorWordsOf(s).map((w) => [w.id, w]));
       for (const r of townRumorsOf(s).filter((x) => OPEN_MATTERS.includes(x.matter))) {
         kinds[r.matter].add(r.kind);
@@ -99,13 +100,13 @@ describe('the words are blind to the kind', () => {
         const shapes = RUMOR_LINES[pool].map((l) => new RegExp(`^${l.text.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[^}]*\}/g, '.+')}$`, 'i'));
         expect(shapes.some((re) => re.test(telling)), `${seed} ${r.id} ${r.kind}: ${telling}`).toBe(true);
       }
-    }
+    }), 'every opened subject is told in its own pool\'s words');
     for (const m of OPEN_MATTERS) expect([...kinds[m]].sort(), m).toEqual([...RUMOR_KINDS].sort());
   });
 
   it('A DEAD WRONG RUMOR STAYS WRONG: it never says by chance what the record holds (T-2 point 5 (b))', () => {
     let seen = 0; let said = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const ties = /** @type {any[]} */ (s.relationships || []);
       const byId = new Map(s.npcs.map((/** @type {any} */ n) => [n.id, n]));
       for (const r of /** @type {any[]} */ (townRumorsOf(s).filter((x) => x.kind === 'false'))) {
@@ -115,24 +116,24 @@ describe('the words are blind to the kind', () => {
         if (so) { said += 1; expect(so, `${seed} ${r.id} ${r.matter}`).toBe(false); }
         if (OPEN_MATTERS.includes(r.matter)) seen += 1;
       }
-    }
+    }), 'a dead wrong rumor never says by chance what the record holds');
     expect(said).toBe(0);
     expect(seen).toBeGreaterThan(5);
   });
 
   it('THE AIM IS WIDENED WHEREVER NO LIMIT FORBIDS IT: a dead wrong rumor may name every person but the seat\'s head (T-2 point 5 (c))', () => {
     let people = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const facts = rumorFactsOf(s);
       const may = [...facts.people.keys()].filter((id) => !facts.seatHeads.has(id)).sort();
       expect([...deadWrongDrawOf(s)].sort(), seed).toEqual(may);
       people += may.length;
-    }
+    }), 'a dead wrong rumor may name every person but the seat\'s head');
     expect(people).toBeGreaterThan(100);
   });
   it('THE SECOND STEP: a trouble and who gains by it, and bad blood between two powers, are each told from one pool at one keyed place by a rumor of every kind (T-6 point 3 (a))', () => {
     /** @type {Record<string, Set<string>>} */ const kinds = Object.fromEntries(SECOND.map((m) => [m, new Set()]));
-    for (const { seed, s } of second) {
+    expectNoSeedFailures(collectSeedFailures(second, ({ seed, s }) => {
       const words = new Map(townRumorWordsOf(s).map((w) => [w.id, w]));
       for (const r of townRumorsOf(s).filter((x) => SECOND.includes(x.matter))) {
         kinds[r.matter].add(r.kind);
@@ -143,7 +144,7 @@ describe('the words are blind to the kind', () => {
         const shapes = RUMOR_LINES[`tell.${r.matter}`].map((l) => new RegExp(`^${l.text.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[^}]*\}/g, '.+')}$`, 'i'));
         expect(shapes.some((re) => re.test(telling)), `${seed} ${r.id} ${r.kind}: ${telling}`).toBe(true);
       }
-    }
+    }), 'the second step\'s subjects are told from one pool at one keyed place');
     for (const m of SECOND) expect([...kinds[m]].sort(), m).toEqual([...RUMOR_KINDS].sort());
   });
 
@@ -152,7 +153,7 @@ describe('the words are blind to the kind', () => {
     expect(NO_STAKE_YET).toBe(STAKE_REASONS.untouched);
     /** @type {Record<string, number>} */ const seen = { trouble: 0, 'cold-power': 0 };
     let said = 0;
-    for (const { seed, s } of second) {
+    expectNoSeedFailures(collectSeedFailures(second, ({ seed, s }) => {
       const { roster, held, gains, cold } = powersOf(s);
       for (const r of /** @type {any[]} */ (townRumorsOf(s).filter((x) => x.kind === 'false' && SECOND.includes(x.matter)))) {
         const where = `${seed} ${r.id} ${r.matter}`;
@@ -169,7 +170,7 @@ describe('the words are blind to the kind', () => {
         }
         seen[r.matter] += 1;
       }
-    }
+    }), 'a dead wrong rumor of either subject stays wrong');
     expect(said).toBe(0);
     for (const m of SECOND) expect(seen[m], m).toBeGreaterThan(1);
   });
@@ -184,13 +185,13 @@ describe('the words are blind to the kind', () => {
       || CARD_SAYS_OWES.secrets.some((l) => shape(l).test(String(n.secret?.what || '')))
       || (n.plotHooks || []).some((/** @type {unknown} */ h) => CARD_SAYS_OWES.hooks.includes(String(h))));
     let seen = 0; let said = 0; let cards = 0;
-    for (const { seed, s } of [...born, ...second, ...owing]) {
+    expectNoSeedFailures(collectSeedFailures([...born, ...second, ...owing], ({ seed, s }) => {
       const byId = new Map(s.npcs.map((/** @type {any} */ n) => [n.id, n]));
       for (const r of /** @type {any[]} */ (townRumorsOf(s).filter((x) => x.kind === 'false' && x.matter === 'debt'))) {
         if (owes(s, byId.get(r.target))) { said += 1; expect(false, `${seed} ${r.id}`).toBe(true); }
         seen += 1;
       }
-    }
+    }), 'no dead wrong debt names one whose own card says they owe');
     for (const { s } of owing) cards += s.npcs.filter((/** @type {any} */ n) => owes(s, n)).length;
     expect(said).toBe(0);
     expect(seen).toBeGreaterThan(5);

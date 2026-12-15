@@ -1,4 +1,58 @@
-# RUMORS REDESIGN: STATE (RUMORS REDESIGN 5 first; then RUMORS REDESIGN 4's, 3's, 2's and 1's records, as they closed)
+# RUMORS REDESIGN: STATE (RUMORS REDESIGN 6 first; then RUMORS REDESIGN 5's, 4's, 3's, 2's and 1's records, as they closed)
+
+# RUMORS REDESIGN 6
+
+Seat: RUMORS REDESIGN 6, a builder of the twentieth chair, SECURITY CLASS, BY GUARANTEE, the successor of RUMORS REDESIGN 5
+by pointer: what its RESUME PLAN leaves of the join's three finds ((c), then (b)), the measure after and the close. Start
+file `docs/chair/2026-12-14/twentieth/prompts/START-RUMORS-REDESIGN-6.txt` on the record at `021ddb9b966a`, sha256
+`85136e9c...640a3`, matched at seating. Branch read by name at `d33a97cdd1142bc3d3151b440db750486b1f7105`, equal to the
+checkout (deepened). Rulings read: T-44 points 4 (g), 10 and 11; T-43 point 8; T-42 point 10; T-39 point 7; T-38 points 2
+and 4; T-21 points 4 and 7 (a); T-20 point 2; T-18 point 2. The measure's wording comes by message alone.
+
+## UNIT 1, THE BASE (05:40 to 05:46 UTC on 2026-12-15; sent to the chair)
+
+`npm ci` 0; `typecheck:ratchet` 0; `typecheck:domain:strict` 0; `lint` 0. The rumors' seven files and `engineCoreLazyEdge`
+by name: 48 of 48 green. Base figures: the predecessor's (COMMON 16 (d)).
+
+## UNIT 2, THE MEASURE MADE AGAIN (05:46 to 05:49 UTC)
+
+The script stands outside the repository, made from RUMORS REDESIGN 1's recipe and the classes of RUMORS REDESIGN 2 to 4
+(NAMED read as features: a trouble by its kind, each power named by its role, seat or other, within its subject, to a fixed
+point; bad blood in a town of two powers). At `d33a97cdd114` it gives the predecessor's figures exactly: 2,811 (1,136, 832,
+843); FRAME 1,185; SUBJECT 1,185; HEAD 324; AIM 324; POWERS 0; NAMED 107; LIFTABLE 1,276 (477, 467, 332); liftable and
+tellable 0; tellable by none and refused 14. Every rumor's words over the field fingerprinted: `6868e8ec556fed4e`. THE KEY'S
+REACH AND ITS CLASS wait on the chair's wording, by message.
+
+## UNIT 3 (c), THE SEED LOOPS (05:49 to 05:52 UTC)
+
+WHAT IS GUARANTEED: EVERY LOOP OF THIS LANE'S FIVE TEST FILES THAT `tests/lint/seedLoopTotality.walker.test.js` COUNTED (33)
+RUNS EVERY CASE AND REPORTS THE TRUE COUNT: each through `collectSeedFailures` / `expectNoSeedFailures` of
+`tests/helpers/seedFailures.js`, its assertions unchanged (`townRumors` 10, `rumorsKeyReach` 8, `rumorsKindBlind` 7,
+`rumorWords` 5, `rumorLiftable` 3). Of `rumorsKeyReach`'s 8, two are loops inside a seed loop (over the hashed strings; over
+a seedless town's rumors) and one is over the rumors' source files: each counted by the guard, each through the helper.
+RED FIRST: the guard by name red at `d33a97cdd114` with this lane's five rows (33 loops). AFTER: no row of this lane; the case
+stays red on six files of other lanes (`voicesBonds`, `voicesPersonGrounds`, `voicesPlaceGrounds`, `voicesRoots`,
+`voicesWhisper`, `servedFormerNames.pglite`), their rows equal line for line to the base's (`voicesWhisper`'s loops are the
+cures' lane's, T-18 point 2 (e)); not this lane's, not touched. ONE PLANT: `rumorWords.test.js` put back to its base form
+reds the guard with its row (5 loops at 47, 69, 85, 95, 140); taken out, its sha256 `ed3c163e08a1` equal. The five files
+by name 37 of 37 green; eslint over them 0. No source file and no line under the security folder changed.
+
+## RESUME PLAN (RUMORS REDESIGN 6; kept current at every push)
+
+A successor on another account starts from this file alone:
+1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`); read
+   COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-6.txt` (and through it START-RUMORS-REDESIGN-5 to 1), and every T
+   entry newer than T-44 that names this seat or lane.
+2. DONE AND PUSHED: units 1 and 2 (the figures above), unit 3 (c) whole.
+3. OWED, IN THIS ORDER: unit 3 (b), `tests/lint/domainAnyCastBaseline.test.js`: `townRumors.js` 36 holes, `rumorWords.js`
+   10, `whisper.js` 4 (allowance 0 each), each a real type, none forced, no row added to the baseline or to the ledger of
+   declared overruns; a hole that cannot be typed honestly listed with its line; `typecheck:domain:strict` and the arm by
+   name; every rumor's words over the field fingerprinted equal to `6868e8ec556fed4e`. Then unit 4, the measure after on the
+   closing tip (NONE BOTH LIFTABLE AND TELLABLE; of the key's reach class RECORD 0, CHANCE 0), by message alone and by count
+   here; then unit 5, the close (FOR THE PLAYERS' GAIN'S BUILDER current: RUMORS REDESIGN 4's section stands, a merge keeps
+   RUMORS REDESIGN 5's `dm-only` marks and the converter's third cell, and the five files' loops through the helper).
+4. The measure's script: as RUMORS REDESIGN 5's point 4 below says; the classes as UNIT 2 above reads them; the key's reach
+   as the chair words it by message (ask the chair).
 
 # RUMORS REDESIGN 5
 
