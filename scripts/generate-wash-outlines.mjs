@@ -87,6 +87,16 @@ export const turn = (slope, [lo, hi]) => Array.from({ length: 129 }, (_, i) => {
 export const SETTINGS = Object.freeze({
   dossier: Object.freeze({ ...FINAL, side: [89, 101], head: [34, 34], foot: [114, 134], paper: semantic.pageBg, reach: 32,
     top: 90, blend: 10, dark: color['ink-900'], turn: [0.72, 0.98],
+    // THE DARK'S FOOT AND ITS TWO ENDS WANDER (DOSSIER GROUND 7, unit C2; the twenty-first chair's order of 16:12 UTC on
+    // 2026-12-15, by the owner's word "a bit more organic blend between them. like the borders"): at the desk, the dark
+    // turns to the paper's tone along a wandering edge, one more pass of the same filter's recipe fed by a noise of its own
+    // (the footer strip's two frequencies and octaves, its own seed, stitched to the middle slice). Each figure is one
+    // named value: the foot's band runs from `above` px over the bar's foot to `below` px under it, THE SAME PX ON EVERY
+    // BAR (the dark image ends at the band's foot and is drawn as its own bottom slice, never stretched); the two ends
+    // wander in bands of `ends` px inside the corner slices, from the card's edge outward (always under fault (1)'s turn:
+    // the dark is nowhere wider than the paper); `room` px more between the bar's foot and what follows it
+    // (src/styles/siteWash.css, section 6). The phone reads right as it stands: none of it there.
+    darkFoot: Object.freeze({ above: 9, below: 23, ends: 32, room: 10, noise: 'strip', seed: 'dossier:dark-foot' }),
     cells: Object.freeze({ desk: [2, 2], phone: [1, 2] }) }),
   // THE BOX'S OUTLINE (FIRST SCREEN 4, unit 5; T-34 point 2 (c) and point 5 (g); T-36 point 2): the bookmarks' box beside the
   // dossier's sheet, about 12rem wide and as tall as what it holds. Its own bands, sized to the box (the far one inside the 2rem
@@ -130,27 +140,46 @@ export function params(name, c = SETTINGS[name] || FINAL) {
 export function svg(p, flood = '#fff', box = null, dark = null) {
   const k2 = p.slope, k3 = 2 * p.amp * p.slope, k4 = p.slope * (-0.5 - p.amp) + 0.5;
   const g = (id, x1, y1, x2, y2) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
+  const foot = dark?.foot || null;
   const noise = box
     ? `<feTurbulence type="fractalNoise" baseFrequency="${p.fx} ${p.fy}" numOctaves="${p.oct}" seed="${p.seed}" stitchTiles="stitch" x="${box.x}" y="${box.y}" width="${box.q}" height="${box.pp}" result="t"/><feTile in="t" result="n"/>`
     : `<feTurbulence type="fractalNoise" baseFrequency="${p.fx} ${p.fy}" numOctaves="${p.oct}" seed="${p.seed}" result="n"/>`;
   // the paper's image keeps clear its top slice (`box.t` rows: the head band and the sheet's top band) and the core; the
   // dark's image is that top slice alone
   const cut = box
-    ? `<clipPath id="c"><path clip-rule="evenodd" d="${dark ? `M0 0H${box.w}V${box.t}H0Z` : `M0 ${box.t}H${box.w}V${box.h}H0Z M${box.x} ${box.t}H${box.x + box.q}V${box.y + box.pp}H${box.x}Z`}"/></clipPath>`
+    ? `<clipPath id="c"><path clip-rule="evenodd" d="${dark ? `M0 0H${box.w}V${box.t + (foot ? foot.below : 0)}H0Z` : `M0 ${box.pt ?? box.t}H${box.w}V${box.h}H0Z M${box.x} ${box.pt ?? box.t}H${box.x + box.q}V${box.h - p.db - 1}H${box.x}Z`}"/></clipPath>`
     : '';
   // the dark's colour: its own tone, turning to the paper's across its last `blend` rows (the alpha is the one outline's)
-  const tone = dark
+  // with a wandering foot the dark is one tone: the foot's own pass turns it to the paper's
+  const tone = foot
+    ? `<linearGradient id="v"><stop offset="0" stop-color="${dark.tone}"/><stop offset="1" stop-color="${dark.tone}"/></linearGradient>`
+    : dark
     ? `<linearGradient id="v" gradientUnits="userSpaceOnUse" x1="0" y1="${box.t - dark.blend}" x2="0" y2="${box.t}"><stop offset="0" stop-color="${dark.tone}"/><stop offset="1" stop-color="${flood}"/></linearGradient>`
     : '';
   const shape = `<g mask="url(#y)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g>`;
-  const filter = (id, table) => `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
-    + noise
+  const filter = (id, table, nz = noise) => `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
+    + nz
     + `<feComposite in="SourceGraphic" in2="SourceGraphic" operator="arithmetic" k1="-4" k2="4" k3="0" k4="0" result="e"/>`
     + `<feComposite in="e" in2="n" operator="arithmetic" k1="1" k2="-0.5" k3="0" k4="0.5" result="q"/>`
     + `<feComposite in="SourceGraphic" in2="q" operator="arithmetic" k1="0" k2="${k2.toFixed(4)}" k3="${k3.toFixed(4)}" k4="${k4.toFixed(4)}" result="m0"/>`
     + `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="${table}"/></feComponentTransfer>`
     + `<feFlood flood-color="${dark ? '#fff' : flood}"/><feComposite in2="m" operator="in"/></filter>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${box ? box.w : '100%'}" height="${box ? box.h : '100%'}"><defs>${cut}${tone}`
+  // THE WANDERING FOOT AND ENDS (unit C2): a shape full over the dark, falling to nothing across the foot's band (from
+  // `above` over the bar's foot to `below` under it) and across each end's band (`ends` px out from the card's edge), taken
+  // through the same recipe with its own noise and the outline's own ease; the dark lies under it and under the side turn
+  const fy0 = foot ? box.t - foot.above : 0, fy1 = foot ? box.t + foot.below : 0, xr = box ? box.x + box.q : 0;
+  const footDefs = foot
+    ? g('fl', box.x - foot.ends, 0, box.x, 0) + g('fr', xr + foot.ends, 0, xr, 0) + g('fb', 0, fy1, 0, fy0)
+      + `<mask id="o" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/>`
+      + `<rect width="${box.x - foot.ends}" height="100%"/><rect x="${box.x - foot.ends}" width="${foot.ends}" height="100%" fill="url(#fl)"/>`
+      + `<rect x="${xr}" width="${foot.ends}" height="100%" fill="url(#fr)"/><rect x="${xr + foot.ends}" width="${box.w - xr - foot.ends}" height="100%"/>`
+      + `<rect y="${fy0}" width="100%" height="${fy1 - fy0}" fill="url(#fb)"/></mask>`
+      + filter('k', ease(p.slope), `<feTurbulence type="fractalNoise" baseFrequency="${foot.fx} ${foot.fy}" numOctaves="${foot.oct}" seed="${foot.seed}" stitchTiles="stitch" x="${box.x}" y="0" width="${box.q}" height="${fy1}" result="t"/><feTile in="t" result="n"/>`)
+      + `<mask id="u" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#k)"><rect width="100%" height="100%" fill="#fff" mask="url(#o)"/></g></mask>`
+    : '';
+  // with a wandering foot the image ends at the foot's band (its own bottom slice); the drawing keeps the outline's whole
+  // height inside a nested viewport, so the outline's own bands stay where they are
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${box ? box.w : '100%'}" height="${box ? (foot ? fy1 : box.h) : '100%'}">${foot ? `<svg width="${box.w}" height="${box.h}">` : ''}<defs>${cut}${tone}`
     + g('l', 0, 0, p.dl, 0) + g('r', 0, 0, -p.dr, 0) + g('t', 0, 0, 0, p.dt) + g('b', 0, 0, 0, -p.db)
     + `<mask id="x" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/>`
     + `<rect width="${p.dl}" height="100%" fill="url(#l)"/><svg x="100%" overflow="visible"><rect x="-${p.dr}" width="${p.dr}" height="100%" fill="url(#r)"/></svg></mask>`
@@ -163,8 +192,8 @@ export function svg(p, flood = '#fff', box = null, dark = null) {
       ? `<mask id="a" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#f)">${shape}</g></mask>`
         + (dark.turn
           // the sheet's alpha is the one outline's; its colour the paper's, the dark laid over it by the turn along the sides
-          ? `<mask id="s" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#h)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g></mask></defs>`
-            + `<g mask="url(#a)" clip-path="url(#c)"><rect width="100%" height="100%" fill="${flood}"/><rect width="100%" height="100%" fill="url(#v)" mask="url(#s)"/></g></svg>`
+          ? `<mask id="s" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#h)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g></mask>${footDefs}</defs>`
+            + `<g mask="url(#a)" clip-path="url(#c)"><rect width="100%" height="100%" fill="${flood}"/>${foot ? '<g mask="url(#u)">' : ''}<rect width="100%" height="100%" fill="url(#v)" mask="url(#s)"/>${foot ? '</g>' : ''}</g></svg>${foot ? '</svg>' : ''}`
           : `</defs><rect width="100%" height="100%" fill="url(#v)" mask="url(#a)" clip-path="url(#c)"/></svg>`)
       : `</defs><g filter="url(#f)"${box ? ' clip-path="url(#c)"' : ''}>${shape}</g></svg>`);
 }
@@ -186,9 +215,14 @@ function boxOf(p, l, r, [across, down], top = 0) {
 // sets it), `--wash-paper-sides` its other three; the dark's image takes the same slice, all of its top slice over the
 // bar's layer and its head band above it (`--wash-dark-band`, `--wash-dark-reach`), and no foot; `--wash-dark-clip`, its
 // farthest reach, one length (the card's clip margin, which takes no calc in this browser).
-const ring = (l, r, b, t, dt = null) => `--wash-paper-slice: ${t} ${r + 1} ${b + 1} ${l + 1}; --wash-paper-band: ${t}px ${r + 1}px ${b + 1}px ${l + 1}px; `
+// With a wandering foot (`foot`, unit C2): the dark's own slice, its top slice stretched over the bar and its foot's band
+// (`above` + `below` rows) drawn at its own px; the paper's sides begin `below` px under the bar's foot (`--wash-dark-below`)
+// and the bar keeps `room` px over what follows it (`--wash-dark-room`); without one, the dark's slice is the paper's and
+// its layer ends 4 px under the bar's foot, as before.
+const ring = (l, r, b, t, dt = null, foot = null) => `--wash-paper-slice: ${t} ${r + 1} ${b + 1} ${l + 1}; --wash-paper-band: ${t}px ${r + 1}px ${b + 1}px ${l + 1}px; `
   + `--wash-paper-reach: 0 ${r}px ${b}px ${l}px;`
-  + (dt === null ? '' : ` --wash-paper-sides: ${r + 1}px ${b + 1}px ${l + 1}px; --wash-dark-band: 100% ${r + 1}px 0 ${l + 1}px; --wash-dark-reach: ${dt}px ${r}px 0 ${l}px; --wash-dark-clip: ${Math.max(l, r, dt)}px;`);
+  + (dt === null ? '' : ` --wash-paper-sides: ${r + 1}px ${b + 1}px ${l + 1}px; --wash-dark-band: ${foot ? `calc(100% - ${foot.above + foot.below}px)` : '100%'} ${r + 1}px ${foot ? foot.above + foot.below : 0}${foot ? 'px' : ''} ${l + 1}px; --wash-dark-reach: ${dt}px ${r}px 0 ${l}px; --wash-dark-clip: ${Math.max(l, r, dt)}px;`
+    + ` --wash-dark-slice: ${foot ? `${t - foot.below - foot.above} ${r + 1} ${foot.above + foot.below} ${l + 1}` : `${t} ${r + 1} ${b + 1} ${l + 1}`}; --wash-dark-below: ${foot ? foot.below : 4}px; --wash-dark-room: ${foot ? foot.room : 0}px;`);
 
 /** The outline of one name: its parameters, both masks, and the stylesheet the product imports. */
 export function outline(name) {
@@ -200,14 +234,20 @@ export function outline(name) {
   const pp = { ...p, dt: Math.min(96, Math.round(p.dt * 0.8)), db: Math.round(p.db * 0.8), ...(own?.paper && { dl: 0, dr: 0 }) };
   const prop = own?.paper ? '--wash-paper' : '--wash-mask';
   const flood = own?.paper || '#fff';
-  const deskBox = own?.cells ? boxOf(p, p.dl, p.dr, own.cells.desk, own.top) : null;
+  // the dark's wandering foot at the desk (unit C2): its noise the footer strip's frequencies and octaves, its own seed
+  const sp = own?.darkFoot ? params(own.darkFoot.noise) : null;
+  const foot = own?.darkFoot ? { ...own.darkFoot, fx: sp.fx, fy: sp.fy, oct: sp.oct, seed: fnv(own.darkFoot.seed) % 100000 } : null;
+  // (with it, the paper's sides begin `below` rows lower (`pt`) and the image is as many rows taller, the noise's tile where
+  // it was: the paper's repeated side slice stays whole periods of the noise, and the bar's head is not moved)
+  const deskBox0 = own?.cells ? boxOf(p, p.dl, p.dr, own.cells.desk, own.top) : null;
+  const deskBox = deskBox0 && foot ? { ...deskBox0, pt: deskBox0.t + foot.below, h: deskBox0.h + foot.below } : deskBox0;
   const phoneBox = own?.cells ? boxOf(pp, own.reach, own.reach, own.cells.phone, own.top) : null;
   const desk = `url("data:image/svg+xml,${encodeURIComponent(svg(p, flood, deskBox))}")`;
   const phone = `url("data:image/svg+xml,${encodeURIComponent(svg(pp, flood, phoneBox))}")`;
   // the sheet's top band, dark (ONE SHEET, ONE OUTLINE): the same outline and noise, its top slice alone
   // (the turn along the sides at the desk alone: the phone reads right as it stands, T-52 point 2 (ab))
-  const darkOf = (q, bx, desk) => (own?.dark ? `\n  --wash-dark: url("data:image/svg+xml,${encodeURIComponent(svg(q, flood, bx, { tone: own.dark, blend: own.blend, ...(desk && own.turn && { turn: own.turn }) }))}");` : '');
-  const top = (q, bx) => (own?.top ? bx.t : (own?.cells ? q.dt : 0));
+  const darkOf = (q, bx, desk) => (own?.dark ? `\n  --wash-dark: url("data:image/svg+xml,${encodeURIComponent(svg(q, flood, bx, { tone: own.dark, blend: own.blend, ...(desk && own.turn && { turn: own.turn }), ...(desk && foot && { foot }) }))}");` : '');
+  const top = (q, bx) => (own?.top ? (bx.pt ?? bx.t) : (own?.cells ? q.dt : 0));
   const pos = PHONE_POS[name];
   const sel = `.page-wash[data-wash="${name}"]`;
   // the outlines of the rows written into this page's file (`of`): a box's bands and its two images, the near side bare
@@ -223,7 +263,7 @@ export function outline(name) {
     + `   run the script; \`--check\` fails on drift (tests/build/washOutlines.test.js). Imported by the page that stands on it.\n`
     + `   wash-${name}: page seed ${p.seed} (FNV-1a of "${name}:wash"), sides ${p.dl}/${p.dr}, head ${p.dt}, foot ${p.db}, freq ${p.fx} ${p.fy}; ${own ? `its own settings, ${own.paper ? 'the paper itself' : 'a mask'}` : 'final settings A'} */\n`
     + `${sel} {\n  --wash-dl: ${p.dl}px; --wash-dr: ${p.dr}px; --wash-dt: ${p.dt}px; --wash-db: ${p.db}px;\n`
-    + `  ${prop}: ${desk};${own?.paper ? `\n  ${ring(p.dl, p.dr, p.db, top(p, deskBox), own.top ? p.dt : null)}` : ''}${darkOf(p, deskBox, true)}${boxes}\n}\n`
+    + `  ${prop}: ${desk};${own?.paper ? `\n  ${ring(p.dl, p.dr, p.db, top(p, deskBox), own.top ? p.dt : null, foot)}` : ''}${darkOf(p, deskBox, true)}${boxes}\n}\n`
     + `@media (max-width: 600px) {\n  ${sel} { ${own?.paper ? `--wash-dl: ${own.reach}px; --wash-dr: ${own.reach}px; ` : ''}--wash-dt: ${pp.dt}px; --wash-db: ${pp.db}px;\n`
     + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''}${own?.paper ? `\n    ${ring(own.reach, own.reach, pp.db, top(pp, phoneBox), own.top ? pp.dt : null)}` : ''}${darkOf(pp, phoneBox).replace('\n  ', '\n    ')} }\n`
     + `}\n`;

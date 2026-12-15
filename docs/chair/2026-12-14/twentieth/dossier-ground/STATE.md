@@ -93,6 +93,63 @@ SAME filter and seed. Rendered at the image's own size over the two paintings un
   stands 4 to 5 px under it, so all of a band below the foot is hidden unless the row's ground is let through; and above
   the foot the room under the lowest control is 9 px. A band of 34 centred at the foot shows about 22 px of it.
 
+### UNIT C2: THE DARK'S FOOT AND ITS TWO ENDS WANDER (the chair's order of 16:12 UTC; 16:15 to 16:45 UTC)
+
+THE ORDER, in short: fault (2) as first worded (a longer straight blend) WITHDRAWN; none of (A), (B), (C) built; by the
+owner's word "a bit more organic blend between them. like the borders": the dark turns to the paper along a WANDERING
+edge at its foot and its two ends; (a) one more pass of the same filter's recipe fed by a noise of its own (the footer
+strip's frequencies and octaves, its own seed, stitched to the middle slice); (b) the band from 9 px over the bar's foot
+to 23 px under it, the same px on every bar, each figure one named value; (c) 10 px more room under the bar on both faces;
+(d) the layer over what follows (the search row's ground, the box's), no pointer, and no pixel of the band over 2 in 100
+of dark on a word or a control; (e) the ends wander in 32 px bands inside the corner slices and stay inside fault (1)'s
+guarantee; (f) head and phone unchanged; (g) the old straight foot's case replaced and signed; (h) the desk line's bytes.
+C3 (the joint where the lifted box meets the bar) NOT YET MINE: it waits on DRAFT ACTIONS' S2.
+THE CURE:
+- `scripts/generate-wash-outlines.mjs`: `SETTINGS.dossier.darkFoot = { above: 9, below: 23, ends: 32, room: 10, noise:
+  'strip', seed: 'dossier:dark-foot' }` (each figure one named value). At the desk the dark's image is a shape full over
+  the dark and falling to nothing across the foot's band (rows `t - above` to `t + below`, `t` the bar's foot's row) and
+  across each end's band (`ends` px out from the card's edge), taken through the SAME recipe (the outline's slope, amp
+  and ease) with a noise of its own (the strip's `fx`, `fy`, `oct`; seed FNV-1a of 'dossier:dark-foot'; stitched to
+  the middle slice across), and the dark lies under it AND under fault (1)'s side turn (multiplied, so the dark is never
+  wider than fault (1) left it). The dark is one tone (no straight blend). The image ENDS at the band's foot (147 rows; the
+  drawing keeps the outline's whole height in a nested viewport) and is drawn with its own slice: the top slice stretched
+  over the bar, the foot's band (32 rows) its own bottom slice at its own px. The paper's sides begin `below` rows lower
+  (slice top 124 to 147) and its image is as many rows taller (849 to 872), THE NOISE'S TILE WHERE IT WAS (row 124), so
+  the repeated side slice is still one whole period and the bar's head is not moved. New generated values:
+  `--wash-dark-slice`, `--wash-dark-below`, `--wash-dark-room`; the phone's are its old ones (its slice the paper's, 4 px,
+  no room). THE PHONE'S TWO IMAGES BYTE-EQUAL; THE EIGHT OTHER OUTLINES BYTE-EQUAL; `--check` OK, nine.
+- `src/styles/siteWash.css` section 6 (THE FILE THAT TOOK THE ROOM): `[data-dark-bar] { margin-bottom:
+  var(--wash-dark-room, 0px) }` (desk 10, phone 0); the layer `inset ... calc(0px - var(--wash-dark-below, 4px))` and its
+  border image on `--wash-dark-slice`; the card's paper sides from `calc(var(--sheet-dark-h, calc(0px -
+  var(--wash-dark-room))) + var(--wash-dark-below))` (on a made draft the room lies between the bar and the card); the
+  saved bar `z-index: 3` at the desk only (over the box's ground; at 390 it moved the saved head's pixels by up to 4
+  levels, so it stands under `min-width: 601px`). The layer already lay over the search row (a positioned bar paints over
+  it) and takes no pointer, as before. No component, no word, no control and no height of the bar moved.
+COST (h): the desk's dark line 6,863 to 10,084 bytes (+3,221: the nested viewport, three gradients, a mask, a filter);
+the desk's paper line the same length; `wash-dossier.css` 31,833 to 35,234 bytes, gzip 2,282 to 2,495. No ceiling read
+moves by it that a case of mine runs; the first paint is the joiner's to read.
+RED FIRST: `e2e/dossier-sheet-head.spec.js` (d) REPLACED at the desk (signed below): (d1) across the bar the dark's half
+line in the foot's band wanders 6 px at the least, each column full dark over the band and clear under it; (d2) THE RULE
+THAT REPLACES "never under a word or a control": no pixel over 2 in 100 of dark (and under the full dark) on the bar's
+words and controls, none over 2 in 100 on the search line's words as inked (the page shot with its placeholder and
+without). RED ON THE LANE'S TIP (the three built files put back to `d4eda6fb`, the case with the two figures written in
+for that run alone): 6 of 6 desk, (d1) "the foot's half line wanders"; the phones green. GREEN on the cure 9 of 9. THE
+PLANT (the foot's pass struck from the image): 3 of 3 red at 1,440; out, sha256 equal. Every file put back each time, its
+sha256 shown equal.
+BY NAME on the cure: the six unit files, 143 green, 2 skipped as written (`washOutlines` re-aimed, signed below).
+Browser (the run before the box's last move): 47 of 50, the three reds: `dossier-ground` made at 1,440 (its fourth height
+read paper 10 px under the bar's foot, where the foot's band now lies: REPLACED, signed below), `dossier-ground` saved
+city (THE SEAM: the paper's side slice had moved 23 rows down and was no longer a whole period: CURED by the image's
+growth above, the case unchanged and green), `footer-strip-fade` saved at 390 (late in the long run, as at fault (1);
+green alone). Both files alone after the cure: 17 of 17.
+THE PHONE, PROVED UNCHANGED BY PICTURE at 390 by 844 (three times the density), a made draft and a saved page, pale and
+dark paintings, against the lane's tip: every pixel equal (after the `z-index` was put under the desk's width).
+THE BOX (d): on a saved page at 1,440 the box lifted under the bar's foot (a scratch style, never committed): where the
+dark's end meets it the read is 105 with the layer, 245 (the box's paper) without it: the layer lies over the box.
+LOOKED AT, twice the density, 1,440: a made draft and a saved page, pale and dark: the dark's foot wanders into the room
+and dissolves into the paper above the search box; its two ends wander inside the corners, inside the paper's cloud; no
+straight line at the foot; the words of the bar and of the search line clear of it.
+
 ### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 7
 
 - `e2e/dossier-sheet-head.spec.js` (b), REPLACED (the ruling's own order, T-52 point 2 (ab) with the seating message's
@@ -100,6 +157,24 @@ SAME filter and seed. Rendered at the image's own size over the two paintings un
   the sheet's colour is the dark, not the paper' (tone 90 or under), at every width; NEW at the desk's widths 'nothing at
   that line or past it is dark (tone under 200), and 30 px inside it the full dark (60 or under) above the foot's 14 px
   blend'; AT 390 THE OLD READ STANDS UNCHANGED (the phone reads right as it stands). The case's header comment says so.
+- Unit C2, `e2e/dossier-sheet-head.spec.js` (d), REPLACED at the desk (the chair's (g)): OLD 'down five columns clear of
+  the words, from 3 px under the lowest word to the search line, the colour only lightens and no pixel carries half the
+  change' (the straight foot); NEW (d1) the foot's half line wanders 6 px at the least, full dark over the band and clear
+  under it, and (d2) no pixel over 2 in 100 of dark on a word or control (the search line's words as inked). AT 390 THE
+  OLD (d) STANDS UNCHANGED. (b)'s join line re-aimed: OLD `bB + 4`, NEW `bB + 23` at the desk (where the paper's sides now
+  begin; 4 on a phone). (b)'s full-dark read re-aimed (it was this seat's own of fault (1)): OLD 'the full dark 30 px
+  inside the half line above the foot's 14 px blend', NEW 'the full dark 2 px inside the card's edge above the foot's
+  band' (the ends now wander outward from the card's edge, by the chair's (e)). The band's two figures come from the
+  generator's settings.
+- Unit C2, `e2e/dossier-ground.spec.js`, its fourth height, re-aimed: OLD ten px under the bar's foot; NEW at the desk ten
+  px under the dark's foot's band (`below` + 10), ten under the bar's foot on a phone as before. Its check unchanged.
+- Unit C2, `tests/build/washOutlines.test.js`: the stitched case's cut OLD at `top`, NEW at `top + below` at the desk (the
+  noise's tile and its height unchanged); the ring's case OLD the paper's slice at `t`, the dark's band `100% ...  0`, the
+  dark's image the paper's size; NEW the paper's slice and band at `t + below`, the dark's band `calc(100% - 32px) ... 32px`,
+  `--wash-dark-slice` and `--wash-dark-below` named, the dark's image `t + below` rows tall with the paper's noise.
+- Unit C2, choices (COMMON point 16 (b)): the outline's own slope, amplitude and ease for the foot's pass (the order named
+  the strip's frequencies and octaves, not its amplitude); the ends' bands from the card's edge outward (inside the
+  corner slices, inside fault (1)'s guarantee by multiplication); the saved bar's `z-index: 3` at the desk alone.
 - A choice (COMMON point 16 (b)): the turn's range [0.72, 0.98] over [0.6, 0.95] (both meet the case; the deeper one is
   nearer the chair's measure by picture). Its cost: on a dark painting a band of the paper's cream shows beside the bar's
   ends, as the paper's own sides show below it.
@@ -114,7 +189,10 @@ SAME filter and seed. Rendered at the image's own size over the two paintings un
 1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start files
    (SUCCESSOR, then DOSSIER GROUND 5's and 4's by pointer), T-49 points 9, 12, 13, T-50, T-51 point 1 (g), T-52 point 2 (h),
    (y), (ab), (ae) and point 4 (b), and every entry of the twenty-first chair's file naming the ground; then this file.
-2. UNIT C: FAULT (1) IS BUILT (above), pushed alone at `4a320d1c`. FAULT (3) AND THE CONFIRMING LOOK AT THE BOX ARE SEEN
+2. UNIT C2 (THE DARK'S FOOT AND ENDS WANDER) IS BUILT (above), pushed alone; then C3 (THE JOINT) only when the chair
+   orders it, after DRAFT ACTIONS' S2 stands in the frame's join: the bar's layer over the box (already so, (d)), the
+   box's top edge left of the bar's end and after the bar has gone, the made draft's card clip, the box's first line on
+   the search line's baseline. UNIT C: FAULT (1) IS BUILT (above), pushed alone at `4a320d1c`. FAULT (3) AND THE CONFIRMING LOOK AT THE BOX ARE SEEN
    (above), nothing to build on this lane; FAULT (3) IS HELD by the chair (15:42: the box's spot and the saved bar's height
    move). FAULT (2) IS HELD by the chair (15:56: the owner wants an organic edge, "like the borders"; the chair orders the
    form after he sees its sketch; the foot band's measure above). Earlier, FAULT (2), THE LONGER BLEND, WAS SENT AS A STOP (a measure against

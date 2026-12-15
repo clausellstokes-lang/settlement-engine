@@ -117,8 +117,10 @@
 .page-wash[data-sheet="dossier"] .dossier-ground {
   border-image: var(--wash-paper) var(--wash-paper-slice) / var(--wash-paper-band) / var(--wash-paper-reach) round;
   /* ONE SHEET (below): the paper's sides begin 4 px under the dark bar's foot (`--sheet-dark-h`, the bar's foot below the
-     card's top, handed by organic/DossierBar.jsx; none where the bar stands above the card), where the dark's own end */
-  border-image-width: calc(var(--sheet-dark-h, 0px) + 4px) var(--wash-paper-sides);
+     card's top, handed by organic/DossierBar.jsx; none where the bar stands above the card), where the dark's own end;
+     at the desk `--wash-dark-below` px under it (the dark's wandering foot, below), less the bar's room where the bar
+     stands above the card (its room lies between them) */
+  border-image-width: calc(var(--sheet-dark-h, calc(0px - var(--wash-dark-room))) + var(--wash-dark-below)) var(--wash-paper-sides);
 }
 /* The page's foot: room after the page's last line for the paper's foot band and the wash's own strip of painting
    before the footer (2's --wash-fband), so that at the page's end the paper dissolves wholly into the picture. The
@@ -142,19 +144,28 @@
    bar's top to 4 px under its foot (where the paper's sides begin, above), its head band dissolving above the bar's top
    and its two ends dissolving by the paper's own sides, no foot: from dark to paper no line. The layer makes the bar a
    group of its own (so it lies over the card's paper and under the bar's words); the card's clip gives it its room. */
-.page-wash[data-sheet="dossier"] [data-dark-bar] { --dark-bar-paint: transparent; --dark-bar-shadow: none; isolation: isolate; }
+/* THE DARK'S FOOT AND ITS TWO ENDS WANDER (DOSSIER GROUND 7, unit C2; the twenty-first chair's order of 16:12 UTC on
+   2026-12-15, by the owner's word "a bit more organic blend between them. like the borders"): at the desk the layer runs
+   `--wash-dark-below` px under the bar's foot, its foot's band drawn as the image's own bottom slice at its own px
+   (`--wash-dark-slice`, `--wash-dark-band`), so the wandering edge is the same on a bar of any height; the bar keeps
+   `--wash-dark-room` px over what follows it; the layer lies OVER what follows (the search row's ground, the box's) and
+   takes no pointer, and none of its dark lies on a word or a control (e2e/dossier-sheet-head.spec.js (d)). The phone:
+   4 px and no room, as before. */
+.page-wash[data-sheet="dossier"] [data-dark-bar] { --dark-bar-paint: transparent; --dark-bar-shadow: none; isolation: isolate; margin-bottom: var(--wash-dark-room, 0px); }
 .page-wash[data-sheet="dossier"] .lk-db { position: relative; }
+/* over the box's ground, where the box stands (the desk; the phone reads right as it stands) */
+@media (min-width: 601px) { .page-wash[data-sheet="dossier"] .lk-db { z-index: 3; } }
 .page-wash[data-sheet="dossier"] [data-dark-bar]::before {
   content: '';
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  inset: 0 0 -4px;
+  inset: 0 0 calc(0px - var(--wash-dark-below, 4px));
   border: 0 solid transparent;
-  border-image: var(--wash-dark) var(--wash-paper-slice) / var(--wash-dark-band) / var(--wash-dark-reach) round;
+  border-image: var(--wash-dark) var(--wash-dark-slice) / var(--wash-dark-band) / var(--wash-dark-reach) round;
 }
 /* a saved or shared page's bar stands inside the card's one-pixel edge: its layer takes the card's own width */
-.page-wash[data-sheet="dossier"] .lk-db::before { inset: -1px -1px -4px; }
+.page-wash[data-sheet="dossier"] .lk-db::before { inset: -1px -1px calc(0px - var(--wash-dark-below, 4px)); }
 .page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]) { overflow-clip-margin: var(--wash-dark-clip); }
 @media (min-width: 80rem) {
   /* where the box stands the card clips its height alone (organic/dossierRail.css), and a clip on one side only takes no
