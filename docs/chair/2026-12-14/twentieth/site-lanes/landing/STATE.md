@@ -1,4 +1,4 @@
-SITE-PAGE LANDING 9: UNITS 1 TO 3 DONE (the base; the fifth join merged; its gates, the meeting's two reds cured); unit 4 next
+SITE-PAGE LANDING 9 STOP AT ITS LINE AFTER UNIT 4 (units 1 to 4 built and pushed: the base; the fifth join merged; its gates; the roadmap's rows and the two ruled cuts). NOT BUILT: unit 5 (the floor of writing and the sizes), the plain pass (T-46 point 2, T-47 point 2, T-48 point 3), unit 6 (pictures, OLD-NEW.md, the close). A successor starts at the RESUME PLAN
 
 Seat: SITE-PAGE LANDING 9, a builder of the twentieth chair. Branch `lane/site-page-landing-2026-12-08`.
 Start file: `docs/chair/2026-12-14/twentieth/prompts/START-SITE-PAGE-LANDING-9.txt` on the chair's record at
@@ -111,6 +111,56 @@ lane (the `face` prop, the landing's sizes, inks and plain "Visit" buttons) AND 
 (`lane/site-page-create-first-2026-12-08`), each from the same old base. This lane's side is kept whole; this seat
 did not fetch or read that lane.
 
+## UNIT 4, THE ROADMAP'S ROWS AND THE TWO RULED CUTS (08:10 to 08:17 UTC)
+
+THE MEASURE, signed out at 1,440 by 900, the built page walked to its foot so every lazy part mounts, the site's own
+faces loaded (Nunito, Crimson Text), the header and the footer left out; before this unit's cuts:
+
+| | The join's tip (997fec696) | The merged lane (27fa0bb7b) |
+|---|---|---|
+| Words | 1,060 | 1,038 |
+| Sizes of writing | 17 (10, 11, 12, 12.5, 13, 14, 14.5, 15, 16, 17, 18, 20, 22, 26, 34, 44, 58) | 13 (12, 14, 14.5, 15, 16, 17, 18, 20, 22, 26, 34, 44, 58) |
+| Inks of writing | 25 | 20 |
+| Runs under 14 px | 117 | 1: "Under development" at 12 px, the closed door's mark in its own lane's face (a shared part: listed, not opened) |
+| Arrow signs in the page's text | 0 | 0 |
+| Drawn marks (svg) | 1 (the chevron) | 1 (the chevron); 0 after this unit |
+
+At 390 (the first screen alone): the join 48 words, 4 sizes (12, 13, 18, 34), 5 inks; the merge 50 words (the pointer
+to prices), the same 4 sizes and 5 inks.
+
+THE ROADMAP'S ROWS (entry 4.A, wave 9), ON THE MERGED PAGE
+
+| Row | On the merged page |
+|---|---|
+| Add 1 (withdrawn): nothing added at a phone's width | STANDS: the phone's page is its first screen |
+| Add 2: the pointer to prices, "Credit pricing", beside the free line | BUILT (the lane's step 2), both widths; kept for a member |
+| Take out 1: the film fetched before any scroll | BUILT (the lane's ruling 1): fetched on the scroll alone |
+| Take out 2: sizes from 17 toward 9, inks from 19 toward 7 | IN PART: 13 sizes and 20 inks (the join 17 and 25). Unit 5 owes the floor and the one-pixel pairs |
+| Take out 3: the rounded cards and the shadows become plates in hairline frames | BUILT for the four stops; the closer's three tier cards and its marker keep their rounding by the owner's veto (LANDING 6). On the merged tree the landing's two files hold 4 lines of radius and 1 of shadow (the join's 19 and 11) |
+| The roadmap's cure 5 / T-45 point 2 (d): no drawn chevron, no arrow sign in a button's word or a label | BUILT THIS UNIT: the chevron under "Follow the road" left (its `ChevronDown` import with it; `HomeLanding.jsx` leaves `lucideTotality`'s frozen importers). No arrow sign stands in the page's text on either tree (counted on the built page); none was found in the page's own source strings |
+| T-45 point 2 (d): the signed-in face does not say "No account needed" | BUILT THIS UNIT, in BOTH places it stood: the hero's free sentence ("Free. No account needed to forge your first settlement.") and the forge stop's label ("No account needed"), neither drawn for a member; no word added; the pointer to prices stays beside where the sentence stood |
+| Words: the budget of 474 and the cuts "his to veto" (about 150 words: "No account needed" twice, two closing headings, the Raw and Narrated cards repeating the paragraph over them) | NOT BUILT: no line is cut without the chair's word (the start file's unit 4). They are the plain pass's (T-47 point 2: built at once by the rule, the table sent with the push) |
+| Keep: the journey and its waypoints, "Follow the road" | STANDS |
+
+ROWS FOR THE CHAIR (no line cut):
+- On the signed-in face the forge stop still prints "Without an account, forge a Town. Sign in free for every size,
+  saving, and full Basic / Advanced control." (`forge.ceiling`, a claim the parity test binds to enforcement). It is
+  about a visitor with no account; for a member it is not the reader's own case.
+- On the signed-in face the hero's first button and the closer's still say "Forge your first settlement" (the
+  readers' find; not ruled).
+
+RED FIRST: four cases in `tests/ui/homeLanding.test.jsx` ("the two ruled cuts"): the cue holds no drawn mark; signed
+in at a desk and at a phone, "No account needed" is not drawn and the pointer to prices routes to pricing; signed out
+both lines are drawn. RED on the base (the cue and both signed-in cases; then the desk case again with the below
+fold's file alone at its base); green on the cure. ONE PLANT: a drawn chevron put back under the cue reds the cue's
+case; out, `HomeLanding.jsx` sha256 equal (`368d84d5ba4e01e4244870b0bc1345e1de123e18787eb9e4a6d47176ad315e1c`).
+Named after: `homeLanding`, `lucideTotality`, `launchLock.libraryHeaderLanding`, `sellingDoors`,
+`phoneChromeFloor.census` (the base's two alone; `/home` green), `publicChromeFloor.census`, `landingClaimsParity`,
+`welcomeJourney`, `welcomeFilmOnce`: green but those two. eslint on the three files: 0.
+
+WORDS FOR THE OWNER'S VETO (this unit): on the signed-in face, "Free. No account needed to forge your first
+settlement." / (not drawn); "No account needed" / (not drawn). The drawn chevron under "Follow the road" / (none).
+
 ## SIGNED BY THE SEAT (N-96)
 
 - `tests/design/deepCraftKillList.test.js`: rgbaLiterals 150 (lane) / 155 (join) to 148; tintedCallouts 158 to 156.
@@ -119,6 +169,10 @@ did not fetch or read that lane.
   by the appVoice guard (the merge's stop line).
 - The choice of cure for `rawColorLiteral`: the label's own ink, over a swatch key (which would have meant editing
   `src/design/tokens.js`, not this lane's file).
+- `tests/lint/lucideTotality.test.js`: `src/components/HomeLanding.jsx` out of `FROZEN_DIRECT_IMPORTERS` (it no
+  longer imports the icon library; the list only shrinks).
+- Unit 4's reading of "the line is not drawn": the hero's free sentence and the forge stop's label are not drawn for
+  a member; the pointer to prices that shares the hero's line stays (no function lost).
 
 ## FOR THE OWNER'S SIGNING
 
@@ -128,11 +182,29 @@ did not fetch or read that lane.
 
 ## RESUME PLAN (a successor starts here)
 
-Built and pushed: units 1 to 3 (the merge commit and the cures' commit above it). OPEN, in order: (4) THE ROADMAP'S
-ROWS for the landing, one table by message (each line of the roadmap's entry 4.A and wave 9, built or not on the
-merged page, with the page's count of words, of sizes of writing and of inks beside the join's), and the two ruled
-cuts: THE DRAWN CHEVRON under "Follow the road" leaves (`HomeLanding.jsx`, the `ChevronDown` import and its one
-use) and no arrow sign stands in a button's word or a label (measure the rendered page for them: none was found in
-the page's own source strings); THE SIGNED-IN FACE does not draw "No account needed" (`landing.hero.reassure`). (5)
-the floor of writing and the one-pixel sizes; (6) pictures, OLD-NEW.md, the close. Scratch (gone with this
-container): worktrees `/home/user/w-join` (the join's tip), `/home/user/w-ce993044`, `/home/user/w-36da4bddd`.
+Built and pushed: units 1 to 4 (this commit holds unit 4). A successor on another account starts from this file, the
+start file and the three common files, and THE CHAIR'S ENTRIES T-46 TO T-48 (they add the plain pass). OPEN, in this
+order:
+1. Fetch the record; read the chair's entries newer than T-48 that name this seat or lane (the chair's ruling on the
+   two rows for the chair above, and on unit 4's table, may be there).
+2. UNIT 5, THE FLOOR OF WRITING (SITE-LANES-COMMON F): no writing a visitor reads under 14 px at 1,440 or at 390, a
+   page that is read at 16. MEASURED FIRST: at 1,440 the one run under 14 is the closed door's mark "Under development"
+   (12 px, the mark's own face: listed for the chair, not opened); at 390 the first screen holds 12 and 13 px runs (the free line at 12, pinned by a lane case
+   "phone: the first screen keeps its sizes, none under 12", which the floor's cure re-aims old beside new), and
+   the hero's heading and lines. The pairs one pixel apart that do one job (14 and 14.5; 14.5 and 15; 17 and 18)
+   become the one the kit names, each listed old beside new. A shared part's run (the header, the footer,
+   `src/components/primitives/`) is listed, not opened. Then check 390 for a broken line or a sideways scroll.
+3. THE PLAIN PASS (T-46 point 2 (d) as T-47 point 2 (b) amends it; the rules of T-48 point 3 (a) and (b), the
+   landing's letter): one table of every line of the app's own the page prints, at 1,440 and 390, signed in and
+   out, each with its kind and verdict (STAYS, SHORTER with its wording, ONCE, GOES), BUILT AT ONCE by the rule and
+   sent with the push; lines of T-47 point 2 (c) marked HELD (no money promise here but the tier cards' "3 saves",
+   "Unlimited saves" and the voice's "5 credits": HELD). The roadmap's words row above is its starting list.
+4. UNIT 6: at most four proof pictures of the new form (1,440 and 390, faces asserted), `OLD-NEW.md` in words
+   (what the join's page did that the merged page does not: the chevron; the two lines for a member; the three
+   state inks; and every word changed, old beside new), `tests/lint` and `tests/design` whole once more beside the
+   join's (the join's figures are in unit 3), then the close line to the chair.
+THE MEASURE'S TOOL (scratch, lost with this container; rebuild it): `npm run build`, `npx vite preview --outDir dist`
+on a port, a Playwright page at the width, `document.fonts.ready`, sixty wheel steps of 600 px to mount the lazy
+parts, then every visible text node under `main` outside header and footer: its computed size, colour and words.
+FOR THE JOINER: the meeting rule's note above (`FoundingWorlds.jsx`, this lane's side whole). The lane's base reds:
+unit 3's lists (the join's own).

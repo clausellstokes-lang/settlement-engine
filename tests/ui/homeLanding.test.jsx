@@ -824,3 +824,36 @@ describe('the exact forge, on the landing and on the Guide: the frozen artifact 
     }, 180_000);
   }
 });
+
+// ── THE TWO RULED CUTS (T-45 point 2 (d); SITE-PAGE LANDING 9, unit 4, 2026-12-15) ──
+// The drawn chevron under "Follow the road" leaves (no icon that is not a logo): the cue is its words alone.
+// The signed-in face does not say "No account needed" (untrue of a member): the free line's sentence is not
+// drawn for one, no word added; the pointer to prices beside it stays.
+describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4)', () => {
+  test('desk: the scroll cue is its words alone, no drawn mark', () => {
+    const { container } = renderLanding({ isMobile: false });
+    const cue = container.querySelector('a[href="#forge"]');
+    expect(cue, 'the cue stopped mounting').not.toBeNull();
+    expect(cue.textContent).toBe(landing.hero.scrollCue);
+    expect(cue.querySelectorAll('svg')).toHaveLength(0);
+    expect(container.querySelector('.sf-landing-hero svg')).toBeNull();
+  });
+  for (const isMobile of [false, true]) {
+    test(`${isMobile ? 'phone' : 'desk'}: signed in, "No account needed" is not drawn and the pointer to prices stays`, async () => {
+      const onNavigate = vi.fn();
+      const { container } = renderLanding({ signedIn: true, isMobile, onNavigate });
+      // At a desk the below fold mounts: its "No account needed" is a line of the signed-in face too.
+      if (!isMobile) await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+      expect(container.textContent).not.toContain(landing.hero.reassure);
+      expect(container.textContent).not.toMatch(/No account needed/);
+      const link = screen.getByRole('button', { name: landing.voice.pricingLink });
+      link.click();
+      expect(onNavigate).toHaveBeenCalledWith('pricing');
+    });
+    test(`${isMobile ? 'phone' : 'desk'}: signed out, both lines are drawn`, async () => {
+      renderLanding({ signedIn: false, isMobile });
+      expect(screen.getByText(landing.hero.reassure)).toBeTruthy();
+      if (!isMobile) expect(await screen.findByText(landing.forge.micro, {}, { timeout: 10_000 })).toBeTruthy();
+    });
+  }
+});

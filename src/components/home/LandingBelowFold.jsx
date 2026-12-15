@@ -523,7 +523,7 @@ function TierStrip() {
 // The below-fold CTAs all route to real product surfaces (Forge → generate,
 // See Cartographer / pricing links → pricing, Browse the gallery → gallery), so
 // no onSignIn is needed here — the auth CTA lives only in the hero.
-export default function LandingBelowFold({ isMobile, onNavigate }) {
+export default function LandingBelowFold({ isMobile, onNavigate, signedIn = false }) {
   const pad = sectionPad(isMobile);
   const tail = creamTailFade(isMobile);
   // Pre-launch lockout (lib/launchGate.js): See Cartographer is the landing's one
@@ -568,9 +568,12 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                 top, one at the end), so the promise and its disclosure now stand
                 as one block — which is what they always were. Always visible: no
                 cap, no state, no hover, same understated idiom as §03's aiNote. */}
-            <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>
-              {tl('forge.micro')}
-            </p>
+            {/* "No account needed" is untrue of a member: not drawn on the signed-in face (T-45 point 2 (d)). */}
+            {signedIn ? null : (
+              <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>
+                {tl('forge.micro')}
+              </p>
+            )}
             <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
               {tl('forge.ceiling')}
             </p>

@@ -34,9 +34,8 @@
  */
 
 import { lazy, Suspense, useEffect } from 'react';
-import { ChevronDown } from 'lucide-react';
 import Button from './primitives/Button.jsx';
-import { PARCH, PARCH_100, GOLD, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
+import { PARCH, PARCH_100, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
 import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
 import { NAV } from '../lib/routes.js';
@@ -179,7 +178,8 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             </Button>
           </div>
           <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: isMobile ? FS.sm : FS['14'], fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
-            {tl('hero.reassure')}{' '}
+            {/* A member has an account: the free line's sentence is not drawn for one (T-45 point 2 (d)). */}
+            {signedIn ? null : <>{tl('hero.reassure')}{' '}</>}
             {/* THE PAGE'S POINTER TO PRICES, BESIDE THE FREE LINE (sample 6, roadmap 4.A Add 2;
                 ruled by the seventeenth chair, 2026-12-08, question 7): both widths, in the free
                 line's own ink, size and weight, underlined. It goes where the closer's "Full
@@ -196,8 +196,8 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             </Button>
           </div>
         </div>
-        {/* Scroll cue → #forge. The bounce is on .sf-landing-cue (killed under
-            prefers-reduced-motion, spec §9/§10).
+        {/* Scroll cue to #forge: its words alone. The drawn chevron under them left (T-45 point 2 (d);
+            no icon that is not a logo), and its bounce with it.
 
             ⛔ IT LEAVES WITH THE ROAD IT POINTS DOWN (ODQ §934.27). On a phone #forge is
             not mounted, so this anchor would resolve to nothing: `scrollToForge` finds no
@@ -216,9 +216,6 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             }}>
               {tl('hero.scrollCue')}
             </span>
-            <span className="sf-landing-cue" style={{ display: 'inline-flex' }}>
-              <ChevronDown size={18} color={GOLD} aria-hidden="true" />
-            </span>
           </a>
         )}
       </section>
@@ -236,7 +233,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           scene sections and every painting they name. The gate is on the mount. */}
       {!isMobile && (
         <Suspense fallback={<div aria-hidden="true" style={{ minHeight: '50vh' }} />}>
-          <LandingBelowFold isMobile={isMobile} onNavigate={onNavigate} onSignIn={onSignIn} />
+          <LandingBelowFold isMobile={isMobile} signedIn={signedIn} onNavigate={onNavigate} onSignIn={onSignIn} />
         </Suspense>
       )}
     </div>
