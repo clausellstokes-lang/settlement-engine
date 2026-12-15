@@ -41,6 +41,10 @@
     /* THE LAUNCH SKIN (X-39): its glossed ground lies under the patch exactly where it lay on the box (sized to the
        box, at the box's place), and past the box it continues in its own two end tones; the letters and their
        shimmer stay on the button itself. Only the straight line and the square outline go. */
+    /* The skin's letters are the button's OWN background, clipped to its text: inside a stacking context of the button's
+       own the patch (z-index -1) would paint over them. So the launch skin's patch lies in the context around the
+       button, beneath the button's background, and its letters stand on it. */
+    .sf-blot[data-skin='launch'] { isolation: auto; }
     .sf-blot[data-skin='launch']::before {
       background:
         var(--blot-ground) 0 calc(var(--blot-ry) + 1px) / 100% calc(100% - 2 * (var(--blot-ry) + 1px)) no-repeat,

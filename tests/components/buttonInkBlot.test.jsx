@@ -121,3 +121,15 @@ describe('the kit\'s .sg-btn, the main and the plain (U5)', () => {
     expect(read('src/styles/blot/blot-outlines.css')).toContain(':is(.sf-blot, .sg-btn) {');
   });
 });
+
+// THE LAUNCH SKIN'S LETTERS (B2 (6), G1): they are the button's own background clipped to its text, so the patch must
+// not lie inside a stacking context of the button's own, where it would paint over them (seen on the pricing page in
+// the seat's own build: "Subscribe" unseen).
+describe('the launch skin\'s letters stand on its patch', () => {
+  it('the launch blot opens no stacking context of its own', () => {
+    const late = readFileSync(join(__dirname, '../..', 'src/styles/blot.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(late).toMatch(/\.sf-blot\[data-skin='launch'\]\s*\{\s*isolation: auto;\s*\}/);
+    // anchored: every other blot keeps its own context
+    expect(late).toMatch(/\{\s*position: relative;\s*isolation: isolate;/);
+  });
+});

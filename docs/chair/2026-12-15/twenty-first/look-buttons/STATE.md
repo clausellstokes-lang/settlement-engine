@@ -131,7 +131,34 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
   the generated shapes by place (`:is(.sf-blot, .sg-btn)`, the generator's selector; its test moved with it; its check
   green). The kit's row is tight (16 px apart); on a phone it stacks full width and reaches nothing at the sides.
   Cases added to `buttonInkBlot.test.jsx`, RED FIRST at the U3b tip (2 of 15), green.
-- U6, U8: next, in order.
+- U6 DONE (the guarantees, the measures, the phone), on the seat's own build (`npm run build`, `vite preview`, the
+  container's Chromium through a scratch config, never committed):
+  - THE SWAP (the chair's (d) point (iv)), a scratch probe timing each frame from the first painted blot-bound button
+    to its blot, three runs each: the landing and Create, cold and warm, at the usual speed and slowed (150 ms, 1.6
+    Mbit/s): 0 ms in all 24 (the late sheet arrives before the first such button is painted; no prerendered page holds
+    one). No STOP under (iv).
+  - G5, `e2e/look-buttons-swap.spec.js` (committed): each page loaded with the late sheet refused and with it; every
+    blot-bound button's box equal within 0.5 px, its line's width kept, its line the ink in the plain form and
+    transparent in the blot. Landing, Create, Pricing at 1,440 and 390: 6 passed.
+  - G1 (by pixels: the words' box all ink, the launch letters' box all dark ground), G2 (a keyboard walk reaches a
+    blot; the ring 3 px solid on its own box), G3 (no clipping ancestor cuts a blot's drawn rectangle), G4 (forced
+    colours: a solid line, no patch): `e2e/look-buttons-guarantees.spec.js` (committed): 14 passed. Its first run
+    reported 5 buttons on Pricing at 390 as cut: the walker's own error (it widened the patch by 1 px more than it is
+    drawn); corrected, 6 of 6.
+  - FOUND BY EYE AND CURED: on the launch skin the patch, inside the button's own stacking context, painted over the
+    skin's letters (they are the button's own background clipped to its text): "Subscribe" unseen on Pricing. Cured
+    in `blot.css`: the launch blot opens no stacking context of its own (isolation auto); pinned in
+    `buttonInkBlot.test.jsx`; the G1 pixel case now proves its letters' box all dark ground.
+  - G7 FIRST PAINT (the repository's own byte tests, VERIFY_DIST=1): render-blocking CSS 20,223 B, unchanged by U3 to
+    U6 (the late sheet is its own chunk, 33,046 B raw, 1,999 B gzip). Closure 1,309,585 / 411,891 / 344,954 at U1 ->
+    1,310,833 / 412,362 / 345,368 at U6 (+1,248 raw, +471 gzip, +414 brotli: the Button's lines and the loader of the
+    late sheet). No ceiling edited.
+  - NOT PROVED, SAID PLAINLY: the Account, the Library with saved settlements, a made draft, the Gallery's front page,
+    and Create's Basic and Advanced forms were not walked (they need the mock sign-in and seeded saves of the
+    repository's own servers); Create's Advanced form with every section open was not timed (first paint, scroll,
+    memory). G6 (hover a step deeper, the press's give, busy's wash) stands on rules and unit cases only. The plant of
+    the browser cases was not run (each case's presence control reds on the U2 tip, where no blot exists).
+- U8: next.
 
 ## FINDINGS FOR THE CHAIR
 
@@ -148,7 +175,9 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
 ## FOR THE OWNER'S SIGNING
 
 - Render-blocking CSS (`tests/build/firstPaintNonJs.test.js`, budget 19,800): about 19,991 at the cut, 20,223 at U1
-  (+232, the eight blot inks as eager custom properties). Not signed by the seat.
+  (+232, the eight blot inks as eager custom properties; the chair let them stand), 20,223 at U6. Not signed by the seat.
+- First-paint closure (`tests/build/vendorPdfLazy.test.js`, budgets 1,175,492 / 373,999 / 313,994, red at the cut):
+  1,309,585 / 411,891 / 344,954 at U1 -> 1,310,833 / 412,362 / 345,368 at U6. Not signed by the seat.
 
 ## SIGNED BY THE SEAT (N-96)
 
