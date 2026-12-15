@@ -112,7 +112,7 @@ async function oneSpotFaults(page, label) {
 }
 
 /** (2) a short window: whole between the ceiling and the floor, one spot short of the page-end fade (its last 9rem of scroll). */
-async function shortFaults(page, label, scrolls) {
+async function shortFaults(page, label, scrolls, depths = [0, 60, 120, 240]) {
   const faults = [];
   await page.mouse.move(page.viewportSize().width / 2, page.viewportSize().height / 2); // the pointer over the sheet, off the box
   await scrollTo(page, 0);
@@ -120,7 +120,7 @@ async function shortFaults(page, label, scrolls) {
   const rest = await page.evaluate(read);
   const fade = 9 * 16;
   if (rest.room < 240 + fade) faults.push(`${label}: the page scrolls only ${rest.room} px, too short to read`);
-  for (const y of [0, 60, 120, 240]) {
+  for (const y of depths) {
     await scrollTo(page, y);
     const m = await page.evaluate(read);
     const at = `${label} @${m.y}`;
@@ -134,6 +134,21 @@ async function shortFaults(page, label, scrolls) {
     for (const b of m.buried) faults.push(`${at}: ${b}`);
   }
   return faults;
+}
+
+/** THE POWER TAB WITH A LONG LIST (the chair's message beside T-51: on the Power tab at 1,440 by 900 the box's last action lay under
+ * the footer's strip): this tree's Power tab lists no section, so 24 section heads are laid into its column, as
+ * e2e/dossier-bookmarks-box.spec.js lays four, and the box's list holds them. */
+async function powerWithLongList(page) {
+  await page.getByRole('tab', { name: /^Systems/ }).first().click();
+  await page.getByRole('tab', { name: /^Power/ }).first().click();
+  await page.waitForTimeout(800);
+  await page.evaluate(() => {
+    const lay = document.createElement('div');
+    lay.innerHTML = Array.from({ length: 24 }, (_, i) => `<div class="lk-sechead"><h2 class="lk-sechead__text" id="proof-head-${i + 1}">Section ${i + 1}</h2></div>`).join('');
+    document.querySelector('.lk-sl-column').prepend(lay);
+  });
+  await expect.poll(() => page.locator('aside.lk-dr .lk-sl-list a, aside.lk-dr .lk-sl-list button').count(), { timeout: 10_000 }).toBeGreaterThanOrEqual(24);
 }
 
 test.describe('THE BOX AND ITS RIBBON KEEP ONE SPOT ON THE SCREEN (T-51 point 1 (g) (viii))', () => {
@@ -166,6 +181,18 @@ test.describe('THE BOX AND ITS RIBBON KEEP ONE SPOT ON THE SCREEN (T-51 point 1 
         await page.setViewportSize({ width: 1440, height: h });
         faults.push(...await shortFaults(page, `${face} 1440x${h}`, scrolls));
       }
+    }
+    expect(faults).toEqual([]);
+  });
+
+  test('the Power tab with a long list at 1,440 by 900: whole above the footer strip, its list scrolling, one spot', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await madeDraft(page);
+    const faults = [];
+    for (const face of ['made', 'saved']) {
+      if (face === 'saved') await toSaved(page);
+      await powerWithLongList(page);
+      faults.push(...await shortFaults(page, `${face} Power 1440x900`, true, DEPTHS.filter((y) => y < 1400)));
     }
     expect(faults).toEqual([]);
   });

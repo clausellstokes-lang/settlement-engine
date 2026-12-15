@@ -27,14 +27,21 @@ GROUND 6's `f1cbf44d8a931d481c356cdd1defe74afc8b585f`; the bar's own position is
   `clamp(max(bar's foot or header's, card's top), 100vh - footer strip - its height, rest top)` and is capped at the footer strip's
   top (`--sf-footer-inset`; at the right, the side's own 11.5rem room as before); `data-scrolls` lets its body scroll inside it. No
   word, no colour, no width; the box's form, side, fade and paper untouched.
-- RED FIRST: `e2e/bookmarks-one-spot.spec.js` (new, 2 cases). (1) a made draft, then its saved page, at 1,440 by 900 and 1,920 by
+- RED FIRST: `e2e/bookmarks-one-spot.spec.js` (new, 3 cases). (1) a made draft, then its saved page, at 1,440 by 900 and 1,920 by
   1,080: the open box's top and the ribbon's equal within 1 px at depths 0, 60, 120, 240, 520 and 1,400 (positive controls: at rest
   the box's top is the tab's first line; the ribbon 10 below the box). (2) 1,440 by 560 and by 360, both faces, depths 0 to 240: the
   box between the header's foot (or a pinned bar's) and the footer strip's top, one spot, no control covered, no sideways scroll, the
-  box itself never overflowing; at 360 something scrolls inside it. RED ON THE BASE, both (the top riding 335.8 to 106.8 and 377.8 to
+  box itself never overflowing; at 360 something scrolls inside it. (3) THE POWER TAB WITH A LONG LIST at 1,440 by 900, both faces
+  (the chair's message beside T-51, carried by DRAFT ACTIONS 4's late STATE): this tree's Power tab lists no section, so 24 section
+  heads are laid into its column as `dossier-bookmarks-box` lays four; at depths 0 to 520 the box whole above the footer strip, its
+  list scrolling, its actions whole and uncovered, one spot. RED ON THE BASE (served from a base worktree: the foot at 1,113 under the
+  strip's 849, the actions covered, the top riding); GREEN on the cure. RED ON THE BASE, (1) and (2) (the top riding 335.8 to 106.8 and 377.8 to
   40.8; at 560 and 360 the foot under the strip, controls covered); GREEN on the cure, both. THE PLANT (the pin's old top put back):
   (1) red at every depth; out, `dossierRail.css` sha256 `c79559e383a633173881be13d14c3226aa7fa247de84d9aaa9b8e9425bbe49f7` equal.
-- ON BOTH TREES (the seating message's point 5): green on this lane's tree (the made draft's bar pinned) AND on a scratch merge of
+- THE LANE'S TIP MOVED AFTER THE SEATING'S READ: DRAFT ACTIONS 4 pushed a STATE-only commit at 10:26 UTC
+  (`a3673553d4cdf7a0ccd0eb989510d205d0d09b85`, the chair's messages of 09:22 to 10:06 UTC beside T-51), found at this unit's push;
+  merged by git's own merge, no meeting; its one point that binds this unit (a tab with a long list) is case (3).
+- ON BOTH TREES (the seating message's point 5), all three cases: green on this lane's tree (the made draft's bar pinned) AND on a scratch merge of
   `f1cbf44d` (the bar in flow), served by its own server, the toolbar read from each server first (`sticky` here, `relative` there).
   The merge met in `WizardOutputToolbar.jsx` and three tests (DOSSIER GROUND 6's unit A was cut from an older toolbar): for the
   scratch alone this lane's toolbar was taken with unit A's one move (in flow, no hide on scroll). The joiner's to settle. A SLIP,
