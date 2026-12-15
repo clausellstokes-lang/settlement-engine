@@ -58,7 +58,13 @@ settling in its preview (09:28 UTC message), checked, not taken on trust. The ou
 THE SECURITY FOLDER WHOLE, BY NAME, ONCE, AT BATCH TWO'S TIP `83a680d0584d` (234 files, 09:58 to 10:28 UTC): 231 green, 1
 skipped, 2 red, 2,894 of 2,897 cases green: THE JOIN'S OWN TWO ALONE. NO SECURITY CASE GREEN AT THE BASE IS RED AT THIS
 TIP. Pushed at once on that read, by the chair's order (09:12 UTC: push, say the tip); the hook runs the three gates.
-`tests/lint`, `tests/design` and the first paint at this tip follow the push, in this STATE's next push.
+BATCH TWO PUSHED at `0808aa11e4f1ae46a2e8f7d1a6f08b02b1afd9b1` (10:28 to 10:33 UTC), the hook's three gates passed.
+
+After the push, at the same tip: `tests/lint` AND `tests/design` WHOLE (286 files, 10:33 to 10:55 UTC): 73 cases red,
+3,816 green, 16 skipped; THE SAME 76 RED TITLES AS BATCH ONE'S TIP, EACH WITH AN EQUAL MESSAGE (compared one for one):
+batch two brings no red and moves no figure there. FIRST PAINT (a fresh `npm run build`, 10:55 to 10:57 UTC, the same
+scratch reading): 1,308,433 / 411,568 / 344,680, against batch one's tip 1,308,369 / 411,559 / 344,531 (+64 / +9 /
++149) and the base 1,307,895 / 411,429 / 344,409 (+538 / +139 / +271): the lanes' own, LISTED, NOT TAKEN.
 
 ## THE BATCH'S TIP: THE ONE SECURITY RUN AND THE GATES
 
@@ -117,6 +123,7 @@ STATE for the one signing); LISTED, NOT TAKEN.
 | `tests/lint/sovereigntyLightingContract.walker.test.js`, the estate's file count (pin 3,996) | 4,379 | 4,384 | the lanes' new files |
 | `tests/lint/proseNumerics.test.js`, one baseline row's line | 930 | 933 | a lane's lines above it |
 | the first paint's three figures (raw / gzip / Brotli) | 1,307,895 / 411,429 / 344,409 | 1,308,369 / 411,559 / 344,531 | the lanes' own (merges 1 and 2) |
+| the same, batch two | 1,308,369 / 411,559 / 344,531 | 1,308,433 / 411,568 / 344,680 | the lanes' own (merges 3 and 4) |
 | what each lane lists in its own STATE for the one signing (the first paint's figures of FIRST SCREEN, DOSSIER GROUND and DRAFT ACTIONS; the counts each moved) | as recorded | merged as each lane made them | merges 1 and 2 |
 
 ## SIGNED BY THE SEAT (N-96)
