@@ -484,6 +484,10 @@ export default function SettlementDetail({
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
       <style>{'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}</style>
+      {/* THE HEAD STRIP IN EDIT MODE ALONE (the twentieth chair's T-49 point 9 (g); DRAFT ACTIONS 4, unit 3): in read mode the strip
+          repeated the dossier's bar and is not drawn; the bar holds the way back, the name, the steps, and the two states it
+          alone held (handed below). Edit mode's verbs have no home in the bar or the box yet: there it stands as it stood. */}
+      {editMode && (
       <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:16,padding:'12px 14px',background:swatch['#F5EDE0'],border:`1px solid ${BORDER}`}}>
         <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
           <Button variant="secondary" size="sm" icon={<ChevronLeft size={13}/>} onClick={()=>{setDetail(null);setLinking(false);}}>
@@ -562,6 +566,7 @@ export default function SettlementDetail({
           )}
         </div>
       </div>
+      )}
 
       {/* W-Session — the run-of-play takeover. Mounted once (outside the
           editMode fork) following the TableView doctrine: flag-gated, lazy,
@@ -803,7 +808,7 @@ export default function SettlementDetail({
         saveId={saveId}
         authTier={authTier}
         phase={phase}
-        narrated={narrated}
+        narrated={narrated} editedCount={editedCount} chip={editMode ? null : <PhaseBadge chipOnly />}
         toggleEditMode={toggleEditMode}
         openExportSheet={() => { setPdfError(null); setExportSheetOpen(true); }}
         onRenameSettlement={handleRenameSettlement}

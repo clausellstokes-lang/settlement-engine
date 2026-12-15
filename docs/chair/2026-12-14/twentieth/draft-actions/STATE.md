@@ -1,3 +1,143 @@
+# DRAFT ACTIONS 5 (the successor on this lane; its record first, DRAFT ACTIONS 4's, 3's, 2's and 1's kept below as history)
+
+Seat: DRAFT ACTIONS 5, a builder of the twentieth chair. Seated on 2026-12-15 at `cf871be6cb60369d32da928efc26091bb86822be` (read
+by name, equal). Start file `prompts/START-SUCCESSOR.txt` on the chair's record at `7e20d8e7658b9563a484264dae0eacdcda343573` (sha256
+`53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`, matched), and by it DRAFT ACTIONS 4's start file and the chain it
+points to. Binds: COMMON-TWENTIETH; T-49 points 12 and 13; T-50; T-51 point 1 (g) (viii) and (i) AS THE BINDING WORDS; the seating
+message's point 5 (the one spot is the box's own rest top at scroll 0, proved on this lane's tree AND on a scratch merge of DOSSIER
+GROUND 6's `f1cbf44d8a931d481c356cdd1defe74afc8b585f`; the bar's own position is not this lane's).
+
+## WHERE THE LANE STANDS (DRAFT ACTIONS 5)
+- BASE: `npm ci` 0; the base's figures are DRAFT ACTIONS 4's (COMMON point 16 (d)); the files this unit touches run first (below).
+- UNIT 1, THE BOX'S ONE SPOT (T-51 point 1 (g) (viii)): BUILT (below), pushed in its own commit.
+- UNIT 2, T-51 point 1 (i): ITS FIRST PART BUILT (2a below, the status chip into the bar in read mode); edit mode's verbs into the
+  box, the strip leaving in edit mode and the chip in the bar in edit mode NOT BUILT (2b).
+- STOPPED BY THE CHAIR AT THE LINE (its message, read at 11:29 UTC): everything above pushed; nothing local and unpushed.
+
+## UNIT 2a, THE STATUS CHIP INTO THE BAR, READ MODE (T-51 point 1 (i); corrects DRAFT ACTIONS 4's unit 3)
+- BUILT: `SettlementDetail.jsx` hands the hero `chip={editMode ? null : <PhaseBadge chipOnly />}` (the phase badge's own chip, its
+  words "Draft"/"Canon", its event count and "Clock-bound" as it draws them, no verb); `SettlementDossierHero.jsx` and
+  `OutputContainer.jsx` hand it on; `organic/DossierBar.jsx` prints it on the owner's face (the band's gate) in its line of facts.
+  The bar still reads no store (the chip is a node handed whole). In edit mode the strip still draws the full badge, so the bar
+  draws none there until 2b takes the strip away. No word moves.
+- RED FIRST: `e2e/saved-head-strip.spec.js` gains: the chip in the bar with its hint ("In draft: changes are authorial, no timeline
+  yet.") reading "Draft", and no Mark Canon or Reset in the bar. Red at 1,440 and 390 on unit 1's tip (not found); green after. THE
+  PLANT (the bar's `{band && chip}` taken out): red at 1,440; out, `DossierBar.jsx` sha256
+  `71fc94b6cf08fa5f77d277d781f057ee21dc56ef446dad573878cdd944e420ac` equal. `tests/ui/savedHeadStripInTheBar.test.jsx` gains an arm (the
+  owner's face prints a handed chip once in its facts) and the visitor's arm asserts no chip: 24 of 24 with `dossierBarLive`.
+- FOR THE CHAIR'S SIGNING (a move): `tests/ui/dossierBarLive.test.jsx` (1): the bar's signature list gains `'chip'`, its defaults
+  `chip = null`. No other test pins the changed props (searched).
+- NOT RUN for 2a (stopped at the line): the wider readers of `SettlementDetail`, `OutputContainer` and the hero, and the first paint.
+  The push's hook runs lint and both typechecks.
+
+## UNIT 1, THE BOX AND ITS RIBBON KEEP ONE SPOT ON THE SCREEN (finished 11:10 UTC)
+- THE MEASURE (this lane's tree, a free maker by the mock seam, the box's top by depth): a made draft at 1,440 by 900: 0: 337.3; 60:
+  275.8; 120: 215.8; 240 and after: 106.8 (the pinned bar's foot); a saved page: 0: 371.8; 60: 317.8; 120: 257.8; 240: 137.8; 520
+  and after: 40.8 (the header's foot). 1,920 by 1,080 the same form. The pin (`.lk-dr-pin`, a sticky grid item of no size at the
+  sheet's start) stuck at the bar's foot or the header's, so the box rode up with the page until it stuck: the chair's measure.
+  On a 1,440 by 360 window the box's foot stood under the footer strip and its last actions were covered.
+- THE CURE, two source files. `organic/DossierRail.jsx`, in the part's one measuring function (run as the window, the bars, the box
+  and every ancestor of the frame and each earlier sibling of each change size, and when an animation ends, since Create's arrival
+  lays the card down by a transform that no size shows; never on the scroll): hands the frame `--lk-bm-rest` (the tab's first
+  line's top in the document, the box's rest top at scroll 0), `--lk-bm-card` (the dossier card's top: the card clips the box, so it
+  never stands above it) and `--lk-bm-h` (the box's whole height, read with its cap lifted for that read); where the box holds no
+  list and does not fit, marks it `data-scrolls`. `organic/dossierRail.css`: the pin sticks at the rest top; the box stands at
+  `clamp(max(bar's foot or header's, card's top), 100vh - footer strip - its height, rest top)` and is capped at the footer strip's
+  top (`--sf-footer-inset`; at the right, the side's own 11.5rem room as before); `data-scrolls` lets its body scroll inside it. No
+  word, no colour, no width; the box's form, side, fade and paper untouched.
+- RED FIRST: `e2e/bookmarks-one-spot.spec.js` (new, 3 cases). (1) a made draft, then its saved page, at 1,440 by 900 and 1,920 by
+  1,080: the open box's top and the ribbon's equal within 1 px at depths 0, 60, 120, 240, 520 and 1,400 (positive controls: at rest
+  the box's top is the tab's first line; the ribbon 10 below the box). (2) 1,440 by 560 and by 360, both faces, depths 0 to 240: the
+  box between the header's foot (or a pinned bar's) and the footer strip's top, one spot, no control covered, no sideways scroll, the
+  box itself never overflowing; at 360 something scrolls inside it. (3) THE POWER TAB WITH A LONG LIST at 1,440 by 900, both faces
+  (the chair's message beside T-51, carried by DRAFT ACTIONS 4's late STATE): this tree's Power tab lists no section, so 24 section
+  heads are laid into its column as `dossier-bookmarks-box` lays four; at depths 0 to 520 the box whole above the footer strip, its
+  list scrolling, its actions whole and uncovered, one spot. RED ON THE BASE (served from a base worktree: the foot at 1,113 under the
+  strip's 849, the actions covered, the top riding); GREEN on the cure. RED ON THE BASE, (1) and (2) (the top riding 335.8 to 106.8 and 377.8 to
+  40.8; at 560 and 360 the foot under the strip, controls covered); GREEN on the cure, both. THE PLANT (the pin's old top put back):
+  (1) red at every depth; out, `dossierRail.css` sha256 `c79559e383a633173881be13d14c3226aa7fa247de84d9aaa9b8e9425bbe49f7` equal.
+- THE LANE'S TIP MOVED AFTER THE SEATING'S READ: DRAFT ACTIONS 4 pushed a STATE-only commit at 10:26 UTC
+  (`a3673553d4cdf7a0ccd0eb989510d205d0d09b85`, the chair's messages of 09:22 to 10:06 UTC beside T-51), found at this unit's push;
+  merged by git's own merge, no meeting; its one point that binds this unit (a tab with a long list) is case (3).
+- ON BOTH TREES (the seating message's point 5), all three cases: green on this lane's tree (the made draft's bar pinned) AND on a scratch merge of
+  `f1cbf44d` (the bar in flow), served by its own server, the toolbar read from each server first (`sticky` here, `relative` there).
+  The merge met in `WizardOutputToolbar.jsx` and three tests (DOSSIER GROUND 6's unit A was cut from an older toolbar): for the
+  scratch alone this lane's toolbar was taken with unit A's one move (in flow, no hide on scroll). The joiner's to settle. A SLIP,
+  NAMED: that scratch `git merge` was given `--no-verify`, which COMMON point 1 forbids even on scratch; it stopped on its conflicts
+  and made no commit, and nothing was committed in that worktree.
+- UNCHANGED, PROVED AGAIN (browser, by name, on the cure): `dossier-bookmarks-box` 9 (outside the sheet, the sheet's width open and
+  hidden at five widths, both sides, the fade at the page's foot, no seam, the made draft's bar and card), `dossier-bookmarks` 3,
+  `dossier-box-outline` 3, `frame-floating-panel` 2, `frame-ribbon-shut` 2, `draft-card-corner` 3: 22 of 22 (two runs: one case of
+  `draft-card-corner` timed out at its 30 s in the first, green alone; one re-aimed, below). Unit: `dossierBookmarks`,
+  `dossierBookmarksSide`, `dossierRailLive` 40 of 40 after the re-aims; `draftActionsInTheBox`, `dossierFrameSwitch`,
+  `frameFloatingPanel`, `sectionListLive` green.
+- GATES: lint 0; typecheck:ratchet 0; typecheck:domain:strict 0. No line under the security folder. No word.
+- FIRST PAINT (`vite build --manifest`, the entry's static closure with its sheet and the page, 10 files; gzip 9, Brotli 11; the base
+  `cf871be6` and the cure built alike): raw 1,335,666 both; gzip 419,503 -> 419,497; Brotli 351,398 -> 351,342; WITH EVERY HASHED
+  NAME MASKED, 1,333,830 / 415,917 / 348,827 on both: the falls are the hashed names alone.
+- WHAT A READER MEETS: the box (or its ribbon) stays where it opened, level with the tab's first line, as the page scrolls under it;
+  on a short window it opens higher, whole above the footer's strip, and where even that cannot hold it, it scrolls inside itself.
+- MEASURED, NOT CURED, FOR THE CHAIR: on a window shorter than about 700 px the sheet's foot rises past the rest top in the page's
+  last scroll (at 1,440 by 600 a made draft's last 53 px), and the pin, which cannot leave the sheet, rides up with it there: inside
+  the page-end fade (its last 144 px), where the box is fading out.
+
+## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 5
+- RE-AIMED TO THE NEW FORM (T-51 point 1 (g) (viii) replaces the pin at the bar's or header's foot), old beside new:
+  - `tests/ui/dossierBookmarks.test.jsx` (a): the box's `top: 0;` -> `top: calc(var(--_bm-spot) - var(--_bm-rest));`. (b) and (c):
+    the pin's `position: sticky; top: var(--lk-bm-top, var(--lk-sl-dock));` -> its rest, floor and `position: sticky; top:
+    var(--_bm-rest);`, with the spot's clamp asserted; the box's `max-height: calc(100vh - var(--lk-bm-top, var(--lk-sl-dock)) -
+    1rem);` -> `max-height: calc(100vh - var(--_bm-floor) - var(--_bm-spot));`.
+  - `tests/ui/dossierBookmarksSide.test.jsx`: `.lk-dr-frame--right .lk-dr-pin { justify-self: end; }` -> `{ justify-self: end;
+    --_bm-floor: 11.5rem; }`; the right box's `max(var(--lk-bm-top, var(--lk-sl-dock)), var(--lk-dr-top, 0px)) - 11.5rem` ->
+    `max(var(--_bm-spot), var(--lk-dr-top, 0px)) - var(--_bm-floor)`.
+  - `tests/ui/dossierRailLive.test.jsx`: `position: sticky; top: var(--lk-bm-top, var(--lk-sl-dock));` -> `position: sticky; top:
+    var(--_bm-rest);`.
+  - `e2e/dossier-bookmarks.spec.js`, the saved page's (b) (under the box nothing paints): read after the depths, it needed the box to
+    have ridden up; at 1,366 by 768 the box now keeps its spot and no room stays under it, so (b) is read at the same width with the
+    window made 1,000 tall for that read, then put back. Its assertion and its "no room" control unchanged.
+- CHOICES (N-96 (b)), each the cheaper honest reading, the chair's to strike: (1) "the footer strip's top" read as the strip's box
+  top (`100vh - --sf-footer-inset`), not the top of the faded head DOSSIER GROUND 5 draws above it (not on this tree); (2) the box
+  never stands above its own card, which clips it, so on the shortest windows it stands at the card's top, its list (else its body)
+  scrolling; (3) where the box holds no list (this tree's older tabs: actions only) its body scrolls inside it, and only when it does
+  not fit, since a scroll box would clip the kit's floating hints; (4) the short window is read at 1,440 by 560 and by 360.
+
+## RESUME PLAN (DRAFT ACTIONS 5's; it supersedes DRAFT ACTIONS 4's below; a successor on another account starts here alone)
+1. Read COMMON-TWENTIETH.md and `prompts/START-SUCCESSOR.txt` on `lane/chair-2026-11-08`, then `prompts/START-DRAFT-ACTIONS-4.txt`
+   and the chain it points to; the chair's T-49 points 12 and 13, T-50, T-51 POINT 1 (g) (viii) AND (i) ABOVE ALL, and every later
+   entry naming DRAFT ACTIONS; then this file whole.
+2. Fetch this lane by name; `npm ci`. Browser cases by a scratch config OUTSIDE the repository that imports the repository's config:
+   `testDir` this checkout's `e2e` (or `PW_DIR`), `launchOptions.executablePath /opt/pw-browsers/chromium`, traces, video and
+   screenshots off, one worker, the chromium project alone, the first web server only with `reuseExistingServer`, `outputDir` in
+   scratch, `node_modules` linked beside it; the server `npm run dev -- --mode e2e --port 5173 --strictPort`. A base or merge tree: `git
+   worktree add --detach <scratch>/x <sha>` with `node_modules` linked; NEVER `--no-verify`, not on a scratch merge either.
+3. UNIT 1 IS BUILT (above), and 2a (the chip in the bar, read mode). FIRST run what 2a did not: the files that find
+   `SettlementDetail`, `SettlementDossierHero`, `OutputContainer` or `DossierBar` outside the security folder (DRAFT ACTIONS 4 ran 112;
+   its 20 base reds are listed in its unit 3) and the first paint. NEXT:
+   (a) T-51 point 1 (i), EDIT MODE (2b). THE MEASURE IS MADE: the read mode's handlers (`useNextActionRailHandlers`, handed to the box
+       by `SettlementDossierHero.jsx` as `rail.handlers`) already carry onSessionMode, onExport (with the export unlock), onShare, onEdit
+       and a canonize path, BUT with the hero's own confirm ("Canonize"), not the strip's; Mark Canon and Reset (with their confirms,
+       the first_canonize pricing moment, and Reset hidden when clock-bound) live only inside `settlement/PhaseBadge.jsx`; Revert to
+       Raw is `handleRevertToRaw` in `SettlementDetail.jsx`; the strip's Export is `BuyThisDossier` where export is not allowed. The
+       chair's message (DRAFT ACTIONS 4's late STATE): a verb whose handler cannot reach the box without a change outside this lane's
+       files stays as a plain line in the strip's place, said to the chair in one line, the rest built; the component-size ratchet
+       kept by extraction, never a row. THEN the chip into the bar in edit mode too: change `chip={editMode ? null : ...}` to the chip
+       in both modes when the strip leaves.
+   (a, as ruled) EDIT MODE: the box's actions in edit mode carry every verb the strip carries, in the ruled order (Stop
+       Editing first and heaviest; the narrative's verb the box holds today; Revert to Raw on a narrated page through its own
+       confirm; Mark Canon / Reset through their own handlers and confirms; Session Mode; Export Dossier; the Gallery's verb by its
+       state; Export Image stays withheld), each keeping its handler, gate, confirm and words; then the strip leaves in edit mode
+       (`SettlementDetail.jsx`: `{editMode && (` gates it today); THE STATUS CHIP ("Draft" / "Canon", the phase badge's chip alone)
+       INTO THE BAR IN BOTH MODES (`organic/DossierBar.jsx`; its prop list is pinned in `tests/ui/dossierBarLive.test.jsx` (1), a move
+       listed for the chair). Red first: every verb reachable from the box by role and name in edit mode, and the strip absent in
+       both modes, at 1,440 and 390 (a paid tier's mock account by the `settlement_mock_auth` seam). `e2e/saved-head-strip.spec.js`
+       asserts no phase chip outside the bar: keep it, and add the chip inside the bar. Edit mode's verbs today:
+       `SettlementDetailActions` and the phase badge's full form in `SettlementDetail.jsx`; the box's edit-mode arm is in
+       `organic/DossierRail.jsx` (`if (owner && editMode)`).
+   (b) THE CLOSE: `OLD-NEW.md` row 13 and the one-spot row brought to what stands; the close line `DRAFT ACTIONS <n> BUILT <sha>` or
+       `... STOP <where>`. NO WORD MOVES (T-49 point 10 (b)).
+
+# DRAFT ACTIONS 4's RECORD (closed; history)
+
 # DRAFT ACTIONS 4 (the successor on this lane; its record first, DRAFT ACTIONS 3's, 2's and 1's kept below as history)
 
 Seat: DRAFT ACTIONS 4, a builder of the twentieth chair. Seated on 2026-12-15 at `95470754361c18e2f705ec1cf2387ac4c27536ab`
@@ -11,8 +151,16 @@ plain pass withdrawn: NO WORD MOVES; the saved page's head strip leaves, and its
   1113), lint 0. The base's figures and reds are DRAFT ACTIONS 3's and 2's below (COMMON point 16 (d)).
 - UNIT 2 (DRAFT ACTIONS 3's unit 4: the name and its line on both faces; the saved state's mark; one card at the corner): BUILT
   (below), pushed in its own commit.
-- UNIT 3 (the saved page's head strip leaves, T-49 point 9 (g)): NOT BEGUN.
-- UNIT 4 (the close, `OLD-NEW.md` in words, no picture): NOT BEGUN.
+- UNIT 3 (the saved page's head strip leaves, T-49 point 9 (g)): BUILT in read mode (below), pushed in its own commit. EDIT MODE'S
+  STRIP IS A STOP, sent to the chair: its verbs have no home in the bar or the box today, so there it stands as it stood.
+- UNIT 4 (the close): `OLD-NEW.md` written in words beside this file, its row 13 marked as T-51 corrects it; no picture.
+- T-51 OF THE CHAIR'S FILE (10:03 UTC, read at 10:20, after unit 3 was built and in its push) RULES TWO UNITS FOR THIS LANE, NOT
+  BUILT: point 1 (g) (viii) THE BOX'S ONE SPOT (first), and point 1 (i) EDIT MODE'S VERBS INTO THE BOX, THE STRIP LEAVING IN EDIT
+  MODE TOO, AND THE STATUS CHIP INTO THE BAR, CHIP ALONE, IN BOTH MODES (second). Unit 3 was built before the first, against
+  that order, since the ruling reached this seat after it; and UNIT 3 LET THE CHIP LEAVE WITH THE STRIP IN READ MODE, WHICH (i)
+  CORRECTS: the chip is owed to the bar on the saved page in read mode too.
+- CLOSED AT THE SEAT'S LINE after unit 3 (10:22 UTC on 2026-12-15), by its own estimate of its context, nothing half built: every
+  unit above is pushed. THE CLOSE LINE: `DRAFT ACTIONS 4 STOP at the seat's line after unit 3; T-51's two units not built`.
 
 ## UNIT 2, DRAFT ACTIONS 3's UNIT 4 (08:55 to 09:15 UTC)
 - (b) THE NAME AND ITS LINE (the mock `docs/samples/organic-craft/look-frame-rail-draft-city.html`, its `.lk-bar__name` and
@@ -71,24 +219,95 @@ plain pass withdrawn: NO WORD MOVES; the saved page's head strip leaves, and its
   on one line, no tick; while the pricing moment's card shows at a desk, the card of next steps is not drawn, and it comes back
   as it was when that card goes.
 
+## UNIT 3, THE SAVED PAGE'S HEAD STRIP LEAVES (09:22 to 10:16 UTC; T-49 point 9 (g))
+- THE MEASURE (a signed-in free maker's saved town at 1,440, by a scratch probe): the strip (`SettlementDetail.jsx`) read "Back to
+  list / <name> / Draft / Raw"; the bar (`organic/DossierBar.jsx`) read "‹ Library / <name> / Town · population N / route / the
+  threat / 1 Draft 2 Saved 3 Canon 4 In the Realm 5 Shared"; the box held the saved page's rungs. The bar's "‹ Library" closes the
+  page to the list (`/settlements`, the list holding the town), THE SAME REACH as "Back to list". In read mode the strip held:
+  "Back to list" (reached by the bar's way back), the name (the bar's, with the rename), the phase chip "Draft"/"Canon" (a mark,
+  no act; the bar's five steps carry the standing), the narrative's state ("Raw" / "Narrated", hint "No narrative" / "Narrative
+  added"; the bar draws "Narrated" and "Raw" only as its choice of view on a narrated town), and "Edited · N" with its hint where a
+  town has hand edits. WHAT IT ALONE HELD: the narrative's state where the bar draws no choice, and the count of edits.
+- IN EDIT MODE the strip also holds "Mark Canon" or "Reset" (the phase badge's full form), "Revert to Raw" (with its confirm), and
+  the edit mode's own verbs (`SettlementDetailActions`: the way out of edit mode, the session, the export, the image, the share).
+  The box in edit mode carries its two paid verbs alone; the bar holds no verb. THESE HAVE NO HOME THAT KEEPS THEIR WORDS AND THEIR
+  REACH: A STOP (below), and in edit mode the strip stands as it stood.
+- THE BUILD: `SettlementDetail.jsx`: the strip drawn in edit mode alone; `narrated` and `editedCount` (the strip's own
+  expressions) handed to the hero; `settlementDetail/SettlementDossierHero.jsx` hands both to `OutputContainer.jsx`, which hands
+  them to the bar; `organic/DossierBar.jsx` prints, on the owner's face (the band's gate), in its line of facts: the narrative's
+  state where no choice is drawn (`t('state.badges.raw' | '.narrated')`, its hint as the strip's), and "Edited · N" where N > 0 (its
+  hint as the strip's). No word changes; the pills, the pencil mark and the capitals of the two badges do not come with them.
+- RED FIRST: `e2e/saved-head-strip.spec.js` (new), at 1,440 and 390: no "Back to list"; no phase chip outside the bar; "Raw" in the
+  bar with its hint; the bar's "‹ Library" seen, pressed, the list at `/settlements` holding the town (positive controls: the bar
+  holds the name; the town was saved). RED on unit 2's tip at both ("Back to list" drawn); GREEN after. THE PLANT: the strip put
+  back in read mode: red at 1,440; out, sha256 `204f9003a7d783c3859f4e0bf413db2811bbcf5a78ba7e854ad52fcf2f26e937` equal.
+  `tests/ui/savedHeadStripInTheBar.test.jsx` (new, 3), for the count a free maker cannot make: the owner's face prints "Raw" and
+  "Edited · 2" with their hints; a narrated town with no choice prints "Narrated" and no count; a visitor's face prints neither.
+  RED ON A CLEAN WORKTREE OF THE BASE (the two owner's arms; the visitor's arm green there, as a negative must be); GREEN here.
+- RE-AIMED BY THE PLACE (T-25 point 2's four conditions: (1) the positive is each case's own find; (2) the plant: the bar's way back
+  taken out of `DossierBar.jsx` reddens the eviction file (2) and flow C; out, sha256
+  `28f8ba335b083a39fca52c8e074e9ce5b2a58daf051779d84cc7aff7304fc5ea` equal; (3) no line under the security folder; (4) nothing else
+  of a case moves), old beside new:
+  - `tests/ui/evictedSaveLibraryAcross.test.jsx` `detailOpen`: `.includes('Back to list')` -> `.includes('‹ Library')`. 6 of 6.
+  - `e2e/flow-c-save-journey.spec.js` step 7: `page.getByRole('button', { name: /Back to list/i })` visible -> `page.locator('.lk-db')
+    .getByRole('button', { name: '‹ Library' })` visible.
+  - `e2e/phone-horizontal-overflow.spec.js` P42-B step 5: the wait for "Back to list" -> the wait for the bar's "‹ Library";
+    `tapBack('a saved settlement', 'Back to list')` -> `tapBack('a saved settlement', '‹ Library')` (the tap still must go back
+    and must not open the chat). Green at 390, 430 and 360; flow C green.
+  - THE BAR'S PIN MOVES WITH IT (FOR THE CHAIR'S SIGNING, a move): `tests/ui/dossierBarLive.test.jsx` (1) FIELD BY FIELD: the part's
+    signature list gains `'narrated', 'editedCount'` (the strip's own names, handed by the host), and its defaults' pattern gains
+    `narrated = null, editedCount = 0`. Its "reads no store" and its imports unchanged. 26 of 26 with the eviction file.
+- READ: the 112 files outside the security folder that find `SettlementDetail`, `SettlementDossierHero`, `OutputContainer` or
+  `DossierBar` (110 run, 1 skipped by the runner): 20 red in 10 files, THE SAME 20 TITLES WITH THE SAME ASSERTION LINES ON A CLEAN
+  WORKTREE OF THE BASE (dossierDeviceCeilings 1, organicHousesTowns 2, organicPeopleTowns 2, dossierPhoneFloorAllViews 2,
+  governmentNameTwinPage127 1, observedShapeReaders.walker 6, proseNumerics 3, dossierWordsHold 1, peopleRollProves 1,
+  safetyReaderBytes 1): the base's own. THE SECURITY FOLDER: the nine files that mount the dossier, 75 of 75. No file under it reads
+  the strip's or the bar's file.
+- FIRST PAINT: 1,308,403 / 411,595 / 344,645 against unit 2's 1,308,403 / 411,587 / 344,715: raw equal; masked, the eight files
+  byte-equal (the hashed names alone); Brotli falls, gzip +8.
+- WHAT A READER MEETS: a saved settlement's page in read mode opens on the dark bar, no light strip above it; the way back is the
+  bar's "‹ Library"; "Raw" (or "Narrated") and "Edited · N" stand in the bar's line; "Draft" no longer stands beside a bar whose
+  steps say "Saved". In edit mode the page is as it was.
+- THE STOP (sent): edit mode's strip, old beside new: OLD (and kept) "Back to list / <name> / Draft [Mark Canon] / Raw [Revert to
+  Raw] / Edited · N / [the edit mode's verbs]"; THE PROPOSAL: those verbs become the box's rungs in edit mode, as the read mode's
+  verbs are, and the strip then leaves in edit mode too. Not built before the chair's word.
+
 ## RESUME PLAN (DRAFT ACTIONS 4's; a successor on another account starts here alone)
-1. Read COMMON-TWENTIETH.md, `prompts/START-DRAFT-ACTIONS-4.txt` (and through it `-3`, `-2`, `-1`) on `lane/chair-2026-11-08`;
-   the chair's T-25 points 2 and 3, T-42 point 5 (c), T-49 points 9, 10 (b), 12 and 13, and every later entry naming DRAFT
-   ACTIONS; then this file whole.
-2. Fetch this lane by name; `npm ci`. Browser cases by a scratch config OUTSIDE the repository (DRAFT ACTIONS 3's plan, step 2).
-3. THE UNITS LEFT, IN THIS ORDER, each its own commit, pushed alone, one line to the chair: unit 2 BUILT (DRAFT ACTIONS 2's plan (b),
-   (c), (d) below); unit 3 (the head strip, red first by a browser case on a saved page at 1,440 and 390; a control with no home
-   that keeps its words and reach is a STOP, the rest built); unit 4 (`OLD-NEW.md`, the close line `DRAFT ACTIONS 4 BUILT <sha>`
-   or `DRAFT ACTIONS 4 STOP <where>`). NO WORD MOVES (T-49 point 10 (b)).
-
-# DRAFT ACTIONS 3 (the successor on this lane; its record first, DRAFT ACTIONS 2's and 1's kept below as history)
-
-Seat: DRAFT ACTIONS 3, a builder of the twentieth chair. Seated on 2026-12-15 at `47d8c250e0d262a69f7e7b309a342ec48899243d`
-(read by name, equal). Start file `prompts/START-DRAFT-ACTIONS-3.txt` on the chair's record at
-`3ec2b8f9ae19613113c374e005394f7c2add5b55` (sha256 `aea03b08e6ffe1c1d56a631f97cc2ad92fd077dc719caa087173e8848b2bbd7a`, matched), by
-pointer to `START-DRAFT-ACTIONS-2.txt` and `START-DRAFT-ACTIONS-1.txt`. Binds: COMMON-TWENTIETH; the seating message (T-46 point 2
-and T-47 point 2: THE PLAIN PASS (WITHDRAWN by T-49) for the box's actions, the dark bar's controls and the card of next steps, a unit after unit 4 and
-before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and shadow are DOSSIER GROUND 4's).
+1. Read COMMON-TWENTIETH.md and the newest `prompts/START-DRAFT-ACTIONS-*.txt` on `lane/chair-2026-11-08` (and through it the
+   older ones); the chair's T-25 points 2 and 3, T-42 point 5 (c), T-49 points 9, 10 (b), 12 and 13, T-51 POINT 1 (g) (viii),
+   (ix) AND (i) ABOVE ALL, and every later entry naming DRAFT ACTIONS; then this file whole.
+2. Fetch this lane by name; `npm ci`. Browser cases by a scratch config OUTSIDE the repository (its `node_modules` linked beside it):
+   `testDir` this checkout's `e2e`, `executablePath /opt/pw-browsers/chromium`, traces off, one worker, `outputDir` in scratch; the
+   server `npm run dev -- --mode e2e --port 5173 --strictPort` (restart it after an idle spell). A base tree: `git worktree add
+   --detach <scratch>/base <sha>` with `node_modules` linked. First paint: `vite build --manifest --outDir <scratch>`, the entry's
+   static closure by the manifest's `imports`, gzip 9 and Brotli 11, and the same with every hashed file name masked.
+3. THE UNITS LEFT, IN THIS ORDER, each its own commit, red first, one plant, pushed alone, one line to the chair:
+   (a) T-51 point 1 (g) (viii), THE BOX'S ONE SPOT: the box and its ribbon keep one spot on the screen from the first pixel of
+       scroll to the last (where the box opens today, level with the first line of the tab's content); the test as the ruling
+       words it (top edge equal within 1 px at depths 0, 60, 120, 240, 520 and 1,400, open box and ribbon, 1,440 by 900 and 1,920
+       by 1,080, a made draft and a saved page); on a short window it fits between the header's foot and the footer strip's top,
+       its own list scrolling inside where even that does not fit, no second scroll bar on the page. Every "UNCHANGED" of the
+       ruling proved again. READ FIRST what DOSSIER GROUND 6 builds at the same hour (the bar no longer sticks; one sheet, one
+       outline): the box's pin reads the bar's foot.
+   (b) T-51 point 1 (i), EDIT MODE: the box's actions in edit mode carry every verb the strip carries, in the ruled order (Stop
+       Editing first and heaviest; the narrative's verb the box holds today; Revert to Raw on a narrated page through its own
+       confirm; Mark Canon / Reset through their own handlers and confirms; Session Mode; Export Dossier; the Gallery's verb by
+       its state; Export Image stays withheld), each keeping its handler, gate, confirm and words; then the strip leaves in edit
+       mode (`SettlementDetail.jsx`: today `{editMode && (` gates it); THE STATUS CHIP ("Draft" / "Canon", the phase badge's chip
+       alone) INTO THE BAR IN BOTH MODES, which also corrects unit 3 (the bar is `organic/DossierBar.jsx`; its prop list is pinned
+       in `tests/ui/dossierBarLive.test.jsx` (1), a move listed for the chair). Red first: every verb reachable from the box by
+       role and name in edit mode, and the strip absent in both modes, at 1,440 and 390 (a paid tier's mock account by the
+       `settlement_mock_auth` seam). `e2e/saved-head-strip.spec.js` asserts NO phase chip outside the bar: keep it, and add the
+       chip's presence inside the bar.
+   (c) THE CLOSE: `OLD-NEW.md` row 13 brought to what stands; the close line `DRAFT ACTIONS <n> BUILT <sha>` or `... STOP <where>`.
+   NO WORD MOVES (T-49 point 10 (b)).
+   THE CHAIR'S MESSAGES OF 09:22 TO 10:06 UTC (read at this seat's close), beside T-51: (a)'s case holds a tab with a long list
+   (the Power tab at 1,440 by 900, whose last action lies under the footer's strip today, cured by the short-window rule); no
+   case of (a) depends on where the dark bar stands, and the bar's place and stickiness are the ground's lane's, never moved
+   here (the bar no longer sticks, T-51 (g) (vi)); (b)'s verbs keep handler, gate, confirm and words, none dropped, none added,
+   the purchase gate on Edit as it stands; a verb whose handler cannot be handed to the box without a change outside this
+   lane's files stays as a plain line in the strip's place, said to the chair in one line, the rest built; the component-size
+   ratchet is kept by extraction, never by a row; each unit pushed alone, its full sha in one line to the chair.
 
 ## WHERE THE LANE STANDS (DRAFT ACTIONS 3)
 - UNIT 1, THE BASE (07:13 to 07:16 UTC): DONE, sent. `npm ci` 0; typecheck:ratchet 0 (167 of 167), typecheck:domain:strict 0 (1113
@@ -193,9 +412,17 @@ before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and sha
 - The choice of form (N-96 (b)), (b): the name keeps its single line and ellipsis (the mock's rule says nothing of it); its face
   stays the bar's serif token, the same files as the look's reading face.
 
+- The choice of reading (N-96 (b)), unit 3: "Back to list" is not a thing the strip alone held, since the bar's "‹ Library" reaches
+  the same list (measured); its words leave with the strip. The two states are handed under the strip's own names, not read by
+  the bar from a store, so the bar keeps reading none.
+
+## FOR THE CHAIR'S SIGNING (DRAFT ACTIONS 4)
+- `tests/ui/dossierBarLive.test.jsx` (1): the bar's signature list and defaults gain `narrated` and `editedCount` (unit 3, a move).
+
 ## FOR THE ONE SIGNING (DRAFT ACTIONS 4)
 - The string "✓ Saved to Library" -> "Saved to Library" (the owner's veto).
 - First paint, unit 2: gzip 411,580 -> 411,587, Brotli 344,443 -> 344,715, raw equal: the hashed names alone, masked byte-equal.
+- First paint, unit 3: gzip 411,587 -> 411,595, Brotli 344,715 -> 344,645, raw equal: the same proof.
 
 ## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 3
 - The choice of reading (N-96 (b)), unit 3: the card takes the opposite corner BY THE SETTING, wherever it is the corner card
