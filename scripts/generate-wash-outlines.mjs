@@ -147,7 +147,7 @@ export function svg(p, flood = '#fff', box = null, dark = null) {
   // the paper's image keeps clear its top slice (`box.t` rows: the head band and the sheet's top band) and the core; the
   // dark's image is that top slice alone
   const cut = box
-    ? `<clipPath id="c"><path clip-rule="evenodd" d="${dark ? `M0 0H${box.w}V${box.t + (foot ? foot.below : 0)}H0Z` : `M0 ${box.pt ?? box.t}H${box.w}V${box.h}H0Z M${box.x} ${box.pt ?? box.t}H${box.x + box.q}V${box.h - p.db - 1}H${box.x}Z`}"/></clipPath>`
+    ? `<clipPath id="c"><path clip-rule="evenodd" d="${dark ? `M0 0H${box.w}V${box.t + (foot ? foot.below : 0)}H0Z` : `M0 ${box.pt === undefined ? box.t : 0}H${box.w}V${box.h}H0Z M${box.x} ${box.pt === undefined ? box.t : 0}H${box.x + box.q}V${box.h - p.db - 1}H${box.x}Z`}"/></clipPath>`
     : '';
   // the dark's colour: its own tone, turning to the paper's across its last `blend` rows (the alpha is the one outline's)
   // with a wandering foot the dark is one tone: the foot's own pass turns it to the paper's
@@ -170,10 +170,19 @@ export function svg(p, flood = '#fff', box = null, dark = null) {
   const fy0 = foot ? box.t - foot.above : 0, fy1 = foot ? box.t + foot.below : 0, xr = box ? box.x + box.q : 0;
   const footDefs = foot
     ? g('fl', box.x - foot.ends, 0, box.x, 0) + g('fr', xr + foot.ends, 0, xr, 0) + g('fb', 0, fy1, 0, fy0)
+      + g('gl', box.x, 0, box.x + foot.ends, 0) + g('gr', xr, 0, xr - foot.ends, 0) + g('fw', 0, fy0, 0, box.t)
+      + `<mask id="w" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect y="${fy0}" width="100%" height="${fy1 - fy0}" fill="#fff"/>`
+      + `<rect y="${fy0}" width="100%" height="${box.t - fy0}" fill="url(#fw)"/></mask>`
       + `<mask id="o" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/>`
       + `<rect width="${box.x - foot.ends}" height="100%"/><rect x="${box.x - foot.ends}" width="${foot.ends}" height="100%" fill="url(#fl)"/>`
       + `<rect x="${xr}" width="${foot.ends}" height="100%" fill="url(#fr)"/><rect x="${xr + foot.ends}" width="${box.w - xr - foot.ends}" height="100%"/>`
-      + `<rect y="${fy0}" width="100%" height="${fy1 - fy0}" fill="url(#fb)"/></mask>`
+      + `<rect y="${fy0}" width="100%" height="${fy1 - fy0}" fill="url(#fb)"/>`
+      // UNDER THE BAR'S FOOT THE ENDS TURN INWARD (unit C3): from the band's top to the bar's foot the ends' bands move in from
+      // outside the card's edge to inside it, both by the one ramp (so the dark's end is never cut along the card's edge), and
+      // under the foot no dark lies past the card's edge (where the box stands)
+      + `<g mask="url(#w)"><rect width="${box.x}" height="100%"/><rect x="${xr}" width="${box.w - xr}" height="100%"/>`
+      + `<rect x="${box.x}" width="${foot.ends}" height="100%" fill="url(#gl)"/>`
+      + `<rect x="${xr - foot.ends}" width="${foot.ends}" height="100%" fill="url(#gr)"/></g></mask>`
       + filter('k', ease(p.slope), `<feTurbulence type="fractalNoise" baseFrequency="${foot.fx} ${foot.fy}" numOctaves="${foot.oct}" seed="${foot.seed}" stitchTiles="stitch" x="${box.x}" y="0" width="${box.q}" height="${fy1}" result="t"/><feTile in="t" result="n"/>`)
       + `<mask id="u" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#k)"><rect width="100%" height="100%" fill="#fff" mask="url(#o)"/></g></mask>`
     : '';
@@ -193,7 +202,12 @@ export function svg(p, flood = '#fff', box = null, dark = null) {
         + (dark.turn
           // the sheet's alpha is the one outline's; its colour the paper's, the dark laid over it by the turn along the sides
           ? `<mask id="s" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#h)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g></mask>${footDefs}</defs>`
-            + `<g mask="url(#a)" clip-path="url(#c)"><rect width="100%" height="100%" fill="${flood}"/>${foot ? '<g mask="url(#u)">' : ''}<rect width="100%" height="100%" fill="url(#v)" mask="url(#s)"/>${foot ? '</g>' : ''}</g></svg>${foot ? '</svg>' : ''}`
+            // ONE LAYER PAINTS THE PAPER (unit C3, the chair's ruling on the seam): with a wandering foot the image carries the dark
+            // alone, no paper at all, its turn along the sides by its coverage over the card's own paper, which begins at the card's
+            // own top under the whole bar (src/styles/siteWash.css, section 6), so no two images of paper meet anywhere
+            + (foot
+              ? `<g mask="url(#a)" clip-path="url(#c)"><g mask="url(#u)"><rect width="100%" height="100%" fill="url(#v)" mask="url(#s)"/></g></g></svg></svg>`
+              : `<g mask="url(#a)" clip-path="url(#c)"><rect width="100%" height="100%" fill="${flood}"/><rect width="100%" height="100%" fill="url(#v)" mask="url(#s)"/></g></svg>`)
           : `</defs><rect width="100%" height="100%" fill="url(#v)" mask="url(#a)" clip-path="url(#c)"/></svg>`)
       : `</defs><g filter="url(#f)"${box ? ' clip-path="url(#c)"' : ''}>${shape}</g></svg>`);
 }
@@ -216,13 +230,14 @@ function boxOf(p, l, r, [across, down], top = 0) {
 // bar's layer and its head band above it (`--wash-dark-band`, `--wash-dark-reach`), and no foot; `--wash-dark-clip`, its
 // farthest reach, one length (the card's clip margin, which takes no calc in this browser).
 // With a wandering foot (`foot`, unit C2): the dark's own slice, its top slice stretched over the bar and its foot's band
-// (`above` + `below` rows) drawn at its own px; the paper's sides begin `below` px under the bar's foot (`--wash-dark-below`)
+// (`above` + `below` rows) drawn at its own px; at the desk the card's paper's sides begin at the card's own top under the whole bar (unit C3: the dark's image
+// carries no paper; src/styles/siteWash.css), the layer reaching `below` px under the bar's foot (`--wash-dark-below`)
 // and the bar keeps `room` px over what follows it (`--wash-dark-room`); without one, the dark's slice is the paper's and
 // its layer ends 4 px under the bar's foot, as before.
 const ring = (l, r, b, t, dt = null, foot = null) => `--wash-paper-slice: ${t} ${r + 1} ${b + 1} ${l + 1}; --wash-paper-band: ${t}px ${r + 1}px ${b + 1}px ${l + 1}px; `
   + `--wash-paper-reach: 0 ${r}px ${b}px ${l}px;`
   + (dt === null ? '' : ` --wash-paper-sides: ${r + 1}px ${b + 1}px ${l + 1}px; --wash-dark-band: ${foot ? `calc(100% - ${foot.above + foot.below}px)` : '100%'} ${r + 1}px ${foot ? foot.above + foot.below : 0}${foot ? 'px' : ''} ${l + 1}px; --wash-dark-reach: ${dt}px ${r}px 0 ${l}px; --wash-dark-clip: ${Math.max(l, r, dt)}px;`
-    + ` --wash-dark-slice: ${foot ? `${t - foot.below - foot.above} ${r + 1} ${foot.above + foot.below} ${l + 1}` : `${t} ${r + 1} ${b + 1} ${l + 1}`}; --wash-dark-below: ${foot ? foot.below : 4}px; --wash-dark-room: ${foot ? foot.room : 0}px;`);
+    + ` --wash-dark-slice: ${foot ? `${t} ${r + 1} ${foot.above + foot.below} ${l + 1}` : `${t} ${r + 1} ${b + 1} ${l + 1}`}; --wash-dark-below: ${foot ? foot.below : 4}px; --wash-dark-room: ${foot ? foot.room : 0}px;`);
 
 /** The outline of one name: its parameters, both masks, and the stylesheet the product imports. */
 export function outline(name) {
@@ -237,10 +252,11 @@ export function outline(name) {
   // the dark's wandering foot at the desk (unit C2): its noise the footer strip's frequencies and octaves, its own seed
   const sp = own?.darkFoot ? params(own.darkFoot.noise) : null;
   const foot = own?.darkFoot ? { ...own.darkFoot, fx: sp.fx, fy: sp.fy, oct: sp.oct, seed: fnv(own.darkFoot.seed) % 100000 } : null;
-  // (with it, the paper's sides begin `below` rows lower (`pt`) and the image is as many rows taller, the noise's tile where
-  // it was: the paper's repeated side slice stays whole periods of the noise, and the bar's head is not moved)
+  // (with it, the paper's sides begin `above` rows higher (`pt`, the foot band's top: unit C3, where the dark's image keeps
+  // no paper) and the image is as many rows shorter, the noise's tile where it was: the paper's repeated side slice stays
+  // one whole period of the noise, and the bar's head is not moved)
   const deskBox0 = own?.cells ? boxOf(p, p.dl, p.dr, own.cells.desk, own.top) : null;
-  const deskBox = deskBox0 && foot ? { ...deskBox0, pt: deskBox0.t + foot.below, h: deskBox0.h + foot.below } : deskBox0;
+  const deskBox = deskBox0 && foot ? { ...deskBox0, pt: deskBox0.t - foot.above, h: deskBox0.h - foot.above } : deskBox0;
   const phoneBox = own?.cells ? boxOf(pp, own.reach, own.reach, own.cells.phone, own.top) : null;
   const desk = `url("data:image/svg+xml,${encodeURIComponent(svg(p, flood, deskBox))}")`;
   const phone = `url("data:image/svg+xml,${encodeURIComponent(svg(pp, flood, phoneBox))}")`;

@@ -30,15 +30,25 @@ import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWith
 // first-saved + ledger-unspent state; renders nothing otherwise.
 // ONE SHEET, ONE OUTLINE (DOSSIER GROUND 6): the card's paper begins where the dark bar inside it ends, so the card is handed
 // the bar's foot as its depth under the card's top (`--sheet-dark-h`; styles/siteWash.css, section 6), kept as the bar
-// grows. A ref callback with its own cleanup (React 19); a card that holds no bar is handed nothing.
+// grows. A ref callback with its own cleanup (React 19); a card that holds no bar is handed nothing. THE SAME READ ON A MADE DRAFT
+// (unit C3, DOSSIER GROUND 9): there the bar stands just above the card (generate/WizardOutputToolbar.jsx, before the arrival that
+// holds it), and the card begins at the bar's top, under it: it is handed that lift (`--sheet-bar-lift`, the bar's top above where
+// the card stands without it, read past the card's own margin, so the read holds once the lift is applied; read in the page's
+// layout, which the arrival's own entrance (a transform, styles/organic.css) does not move).
+const layoutTop = (e) => { let y = 0; for (let n = e; n; n = n.offsetParent) y += n.offsetTop; return y; };
 const handSheetDark = (card) => {
-  const bar = card?.querySelector(':scope > [data-dark-bar]');
+  const inside = card?.querySelector(':scope > [data-dark-bar]');
+  const above = inside ? null : card?.parentElement?.previousElementSibling;
+  const bar = inside || (above?.hasAttribute('data-dark-bar') ? above : null);
   if (!bar) return undefined;
-  const hand = () => card.style.setProperty('--sheet-dark-h', `${Math.round(bar.getBoundingClientRect().bottom - card.getBoundingClientRect().top)}px`);
+  const prop = inside ? '--sheet-dark-h' : '--sheet-bar-lift';
+  const hand = () => card.style.setProperty(prop, `${Math.round(inside
+    ? bar.getBoundingClientRect().bottom - card.getBoundingClientRect().top
+    : layoutTop(card) - (parseFloat(getComputedStyle(card).marginTop) || 0) - layoutTop(bar))}px`);
   hand();
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(hand) : null;
   ro?.observe(bar);
-  return () => { ro?.disconnect(); card.style.removeProperty('--sheet-dark-h'); };
+  return () => { ro?.disconnect(); card.style.removeProperty(prop); };
 };
 const WelcomeCreditCard = lazy(() => import('./dossier/WelcomeCreditCard.jsx'));
 // P106 / E-2 — Pending changes drawer (queue + cascade preview).

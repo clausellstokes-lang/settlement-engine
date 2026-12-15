@@ -124,7 +124,9 @@ describe('THE CARD\'S CLIP (T-24 point 2 (c)) AND ITS LINE', () => {
     const line = CARD_SRC.split('\n').find((l) => /className="[^"]*\blk-dossier-card\b/.test(l));
     expect(line, 'the card carries the class').toBeTruthy();
     // RE-AIMED AT THE GROUND'S MEETING (DOSSIER GROUND 4): the ground's own paper is the page's token since DOSSIER GROUND 2 (T-37 point 4 (a)).
-    expect(line).toMatch(/className="dossier-ground lk-dossier-card" style=\{\{ background: 'var\(--sem-page-bg\)',/);
+    // RE-AIMED BY DOSSIER GROUND 9 (unit C3) at the line as DOSSIER GROUND 6 unit B left it: the card's read of the dark bar's height
+    // (`ref={handSheetDark}`, ONE SHEET, ONE OUTLINE) stands between the class and the style.
+    expect(line).toMatch(/className="dossier-ground lk-dossier-card" ref=\{handSheetDark\} style=\{\{ background: 'var\(--sem-page-bg\)',/);
     expect(line.slice(0, line.indexOf('}}>'))).not.toMatch(/overflow|border:/);
     expect(RAIL_CSS).not.toMatch(/\.lk-dossier-card \{[^}]*(background|border)/);
   });

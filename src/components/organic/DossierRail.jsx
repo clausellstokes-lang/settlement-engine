@@ -85,7 +85,8 @@ function barsOver(frame) {
   }
   return [];
 }
-/** THE SPOT'S OFFSET BELOW THE DARK BAR'S FOOT, in px (X-2 point 3 (b) (iii)): ONE NAMED VALUE, changed by a later order in this line. */
+/** THE SPOT'S OFFSET, in px (X-2 point 3 (b) (iii)): ONE NAMED VALUE. Since unit C3 (DOSSIER GROUND 8) the spot is read from the
+ *  search line (the box's first rule on the search line's rule, below), and this is the offset from that line. */
 export const BM_SPOT_OFFSET = 0;
 /**
  * THE BOX'S WIDTH (the chair's ruling of 20:17 UTC on 2026-12-15 on S3): the width its lines need, up to this many rem, wherever the
@@ -126,7 +127,17 @@ function placeUnderBar(frame, rail) {
     bar.style.position = was;
     return foot;
   });
-  if (feet.length) frame.style.setProperty('--lk-bm-at', `${Math.max(...feet) + BM_SPOT_OFFSET}px`);
+  // THE BOX'S FIRST LINE ON THE SEARCH LINE'S LINE (unit C3, DOSSIER GROUND 8): where the card holds the search line, the spot is
+  // the search input's lower rule as it stands at scroll 0, less the box's head line to the middle of its own rule (the open
+  // head line's own height, the same open or hidden: its least height and its one pixel of rule); else the bar's foot
+  const card0 = frame.closest('.dossier-ground') || frame.closest('.lk-dossier-card');
+  const input = card0 && card0.querySelector('[role="search"] input');
+  const sum = rail.querySelector(':scope > details > summary');
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const headRule = sum && sum.parentElement.open ? sum.getBoundingClientRect().bottom - rail.getBoundingClientRect().top - (parseFloat(getComputedStyle(sum).borderBottomWidth) || 0) / 2 : 2.75 * rem + 0.5;
+  const line = input && input.offsetParent ? input.getBoundingClientRect().bottom + window.scrollY - (parseFloat(getComputedStyle(input).borderBottomWidth) || 0) / 2 - headRule : null;
+  if (line !== null) frame.style.setProperty('--lk-bm-at', `${line + BM_SPOT_OFFSET}px`);
+  else if (feet.length) frame.style.setProperty('--lk-bm-at', `${Math.max(...feet) + BM_SPOT_OFFSET}px`);
   else frame.style.removeProperty('--lk-bm-at');
   // THE BOX'S WIDTH, before its height is read: the margin on the box's own side of the sheet, between the least width and the most.
   const sheet = frame.closest('.lk-sheet-place') ?? frame.closest('.lk-dossier-card');
