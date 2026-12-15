@@ -19,6 +19,8 @@ SCREEN 1 to 4 are CLOSED; FIRST SCREEN 4's STATE stands below, whole.
 - UNIT 2, THE STRUCK FORM'S CASES: RE-AIMED IN ONE COMMIT OF THEIR OWN (`3b761940c`), pushed with STATE at `bfbb70134`, one line
   to the chair; TWO CASES LISTED TO LEAVE, to the chair in one message at this seat's turn's end (below); taken out by no one before
   the chair signs.
+- THE EQUAL BANDS, A NEW UNIT BY THE OWNER'S WORD (the chair's message of 04:15 UTC, read at 04:29 UTC after the units below were
+  pushed): BUILT AND PUSHED at `4ba6a9393` (below), one line to the chair.
 - UNIT 3: the plants owed (below); THE RIGHT SIDE'S CASE on the box form, both faces (`3c6ed5a4c`); THE FIRST PAINT, measured:
   GZIP RISES +41 AGAINST `e8ba12863`, every byte of it the ground's two entry files merged by FIRST SCREEN 3's signed meetings
   (below): A STOP BY THE LETTER OF T-25 POINT 3, sent to the chair in the same message as the list to leave.
@@ -66,6 +68,36 @@ LISTED TO LEAVE, to the chair (one message; taken out by no builder before the c
    `DossierRail.jsx` (the box stands only where the frame has a width), red first by this case.
 NOT RE-AIMED, NAMED: `dossierBookmarks` "(f) REMEMBERED" (green) still asserts `--margin` false, now always true; outside the
 fourteen, left as it is (an optional follow-up: `--box` and the head line shut).
+
+## FIRST SCREEN 5: THE EQUAL BANDS (04:30 to 04:47 UTC; the chair's message of 04:15 UTC, the owner's word)
+THE RULE, in place of the sheet standing aside open and re-centring hidden (T-35 point 2 (b), T-36 point 1): wherever the box
+stands the sheet's width is min(its cap, the window less twice the box's room) and it is centred in the window in both states; it
+never moves at a press; the box stands in the band on its own side and the picture fills the other, equal. BUILT
+(`dossierRail.css`, `DossierRail.jsx`): the width rule `100vw - 2 * var(--lk-bm-room)`; the two stand-aside rules, the slide's
+transition, its class and its state, and `--lk-bm-far` leave; THE BOX STANDS FROM 80rem: its block asks a frame of 51rem (the
+sheet is 832 at 1,280, its frame 830), and in the band under the list's own 60rem it draws what the list's desk form draws (the
+list in the box, the row hidden, the gutter, where a jump lands). MEASURED on a saved page (left..right; no sideways scroll at any):
+| Window | The sheet | The box |
+|---|---|---|
+| 1,280 | 224..1,056 (832) | 32..224 |
+| 1,366 | 224..1,142 (918) | 32..224 |
+| 1,440 | 224..1,216 (992) | 32..224 |
+| 1,536 | 224..1,312 (1,088) | 32..224 |
+| 1,920 | 360..1,560 (1,200) | 168..360 |
+Equal to the chair's preview at 1,440, 1,536 and 1,920. THE TAB ROW AT 1,280 (the chair asked it confirmed): this tree holds the
+old tabs (two rows of four), each on one line at every width; the index's row of eight is the index lane's and stands on the
+joined tree, where the chair measured it on one line: NOT confirmable here, named.
+RED FIRST: the box case at five widths re-aimed and widened to both faces and both sides (the sheet's margins equal within 1 px;
+its left and width the same open and hidden; the box whole in its band; no sideways scroll; at the right the mirror): red on all
+four at `5e9a894ac` ("1440: open, the sheet's margins 224 and 16"), green after. PLANT: the stand-aside rule and the old width put
+back ("1280: open, the sheet's margins 224 and 16", "the sheet's left 224 open, 120 hidden"); out, sha256 equal. RE-AIMED TO THE
+RULE (T-25 point 2's conditions, each assertion's subject the same): `placeFaults` (centred both states, the left equal at every
+width, in place of aside where the margin cannot hold the box); `dossierBookmarksSide` the sheet mirrored (the one width rule, no
+rule reading the head line for the sheet's place, in place of the right aside rule); `dossierRailLive` the shut form (the same);
+`dossierBookmarks` the desk block read at 51rem. READ BY NAME AFTER: the lane's six browser files 26 of 26; the four jsdom files of
+the struck form 48 of 50 (the two listed cases); the frame's six other files (`sectionListLive`, `dossierFrameSwitch`,
+`organicSectionList`, `dossierBarLive`, `wizardOutputToolbar`, `generateWizard.smoke`) 72 of 72; no file of the security folder
+names the rail. Lint clean.
 
 ## FIRST SCREEN 5: UNIT 3 (04:10 to 04:24 UTC)
 THE PLANTS FIRST SCREEN 3 OWED (its plan point 4; FIRST SCREEN 4 made the paper's, the width rule's and the focus rule's other
@@ -122,6 +154,8 @@ point 2).
 | `frame-ribbon-shut.spec.js` | desk widths 1,200, 1,440, 1,920 | 1,280, 1,440, 1,920 | the box's floor, 80rem |
 
 ## FIRST SCREEN 5: FOR THE JOINER (FIRST SCREEN 4's lines below stand)
+`src/components/organic/dossierRail.css` (the equal bands: the place rule and the box's own 51rem block) and
+`src/components/organic/DossierRail.jsx` (the slide's state and class out; the actions' part untouched).
 The test files this seat changed, each the lane's own: `tests/ui/dossierBookmarks.test.jsx`, `dossierBookmarksSide.test.jsx`,
 `dossierRailLive.test.jsx`, `frameFloatingPanel.test.jsx`; `e2e/dossier-bookmarks.spec.js`, `e2e/frame-ribbon-shut.spec.js`,
 `e2e/dossier-bookmarks-box.spec.js`. No source file. On the joined tree the hidden ribbon's letter reads in the three browser
