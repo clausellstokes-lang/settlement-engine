@@ -60,14 +60,51 @@ raw 1,307,929 -> 1,308,188 (+259), gzip 411,469 -> 411,522 (+53), Brotli 344,588
 `index` (the config's listing of three pages, `viewPage`'s line for the Library, App's condition on main's padding).
 THE GZIP FIGURE RISES: A KEPT STOP, sent to the chair after the pictures are pushed.
 
+## UNIT 4: THE PICTURES (00:56 UTC on 2026-12-15)
+
+Twenty pairs, old at the left, under `pictures/` with `pictures/OLD-NEW.md` (which tree each side was taken on, each
+pair in a person's words, the finds, the bands). FOUR FAULTS OF THE GROUND WERE FOUND IN THEM BY LOOKING, AND CURED ON
+THE LANE BEFORE THE PUSH, each with the case `e2e/dossier-ground.spec.js` green 8 of 8 after it:
+1. `aae13e38ef`: the border image's middle painted paper over the whole box, covering the bookmarks' margin, which that
+   lane leaves to the picture. The image is sliced to its ring: drawn past the box alone.
+2. `bc1091a7b0`: at a shared page's end the footer hid the paper's foot band. On the dossier's sheet main ends with
+   room for the band and the wash's own 44 px of picture (36 on a phone): the page grows at its foot, nothing above
+   it moves (179 px at the desk, 144 on a phone).
+3. `687918be75`: the card's colour past the box stood whiter than the rebuilt tabs' page tone inside it. The outline's
+   paper is the page tone's token (`semantic.pageBg`, `--sem-page-bg`, the wash's own paper).
+4. `4a3eef8023`: the unpainted edge pixel showed the card's lighter paper as a 1 px rim. The ring covers that pixel.
+The first paint was measured at `429b14982d`; the four cures touch only the lazy sheet, the generated outline and the
+generator (which does not ship), so `index` is unchanged by them.
+
+## FOR THE JOINER
+
+Files outside docs: `src/App.jsx` (one condition on main's padding), `src/components/OutputContainer.jsx` (the card's
+own line, and two imports of the wash's sheets), `src/config/pageBackgrounds.js`, `src/styles/siteWash.css`,
+`src/styles/wash/wash-dossier.css` (generated), `scripts/generate-wash-outlines.mjs`, `e2e/dossier-ground.spec.js`,
+`tests/config/viewGrounds.test.js`, `tests/config/viewPages.test.js`, `tests/build/washOutlines.test.js`,
+`tests/components/createFormFrame.test.jsx`.
+SHARED WITH THE BOOKMARKS' LANE (`lane/first-screen-2026-12-14`): THE CARD'S OWN LINE in `OutputContainer.jsx`
+conflicts (measured on the scratch tree). The union is both classes (`lk-dossier-card dossier-ground`), the bookmarks'
+`--lk-dossier-paper`, and this lane's edge by longhands (`borderStyle: 'solid', borderWidth: 1, borderColor:
+'transparent'`; the shorthand would reset the border image, and that lane's sheet gives the card a hairline border the
+inline colour must outweigh). THE PAPER'S EDGE AND BANDS FOR THE BOOKMARKS TO EXTEND, on the washed wrapper
+`.page-wash[data-wash="dossier"]`: `--wash-paper` (the paper image), `--wash-dl`, `--wash-dr`, `--wash-db` (the bands
+past the box), `--wash-dt` (the head's soft corners), `--wash-paper-slice`, `--wash-paper-band`, `--wash-paper-reach`
+(the ring the card draws). The paper's colour is `--sem-page-bg`. Where the bookmarks' margin stands the dossier's band
+on that side lies past the margin's outer edge (OLD-NEW.md, finds): their step 2.
+SHARED WITH THE LOOK'S LANES: none of their files.
+
 ## RESUME PLAN
 
 A successor on another account starts here alone:
 1. `git fetch origin lane/dossier-ground-2026-12-14` and check out its tip; read COMMON-TWENTIETH, the start file and
    T-30 on the chair's record (`lane/chair-2026-11-08`), then this file.
-2. Units 1 to 3 are pushed. Open: unit 4 (the pictures on a scratch tree, never pushed: this lane's tip merged with
-   `lane/switch-tabs-b-2026-12-14` at `973edf45796178649c074265a93b3f13811a403f`, `lane/look-summary-2026-12-14` at
-   `a3ee09a3997914e5ad9ee19439f2e5ebdaa9a86d` and `lane/first-screen-2026-12-14`'s tip if beyond `674e8530a0b2`; the
-   old side the same tree without this lane's change), the STOP on the gzip rise, unit 5 (the after-runs), unit 6.
+2. Units 1 to 4 are pushed. THE STOP on the first paint's gzip figure (+53) is with the chair: read the chair's file
+   for its ruling before anything else. Open after it: unit 5 (by name the security folder's files that mount the
+   page, the page's own tests, `tests/lint` and `tests/design` whole against the base's red titles; the e2e spec
+   `e2e/arrow-header.spec.js`'s made-settlement case; the dropped frames of a long tab, T-30 (g)), unit 6 (the close).
+   To retake pictures: OLD-NEW.md names the scratch trees; `docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/
+   proofPages.mjs build` builds a tree, and the shots were read with `e2e/support/pageProof.js` (prepare, settle,
+   forgeTown).
 3. The browser case runs through a scratch config never committed: the repository's `playwright.config.js` with
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, workers 1, the first two web servers, traces off.
