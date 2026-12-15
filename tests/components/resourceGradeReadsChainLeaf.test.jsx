@@ -47,13 +47,13 @@ const birthApp = (seed) => {
 /** Each printed card's badge and resource, and its flow chips. @param {any} town */
 const cardsOf = (town) => {
   const { container, unmount } = render(<ResourcesTab settlement={town} narrativeNote={null} />);
-  const cards = [...container.querySelectorAll('span')].filter((s) => ['Unexploited', 'Partial', '✓ Fully exploited'].includes(s.textContent || ''))
-    .map((badge) => {
-      const head = /** @type {HTMLElement} */ (badge.parentElement);
-      const card = /** @type {HTMLElement} */ (head.parentElement);
-      const flow = /** @type {HTMLElement | null} */ (head.nextElementSibling);
-      return { badge: badge.textContent, resource: head.children[1]?.textContent || '',
-        chips: flow ? [...flow.querySelectorAll('span')].map((s) => s.textContent).filter((t) => t !== '→') : [], card };
+  // RE-AIMED AT THE SWITCH (TABS SWITCH A 2, T-19 point 2 (c)): the kit's entry; its grade's word (the tick left with the
+  // old card, ruled), its name, and its flow line's goods
+  const cards = [...container.querySelectorAll('.lk-entry')].filter((e) => ['Unexploited', 'Partial', 'Fully exploited'].includes(e.querySelector('.lk-word')?.textContent || ''))
+    .map((card) => {
+      const flow = /** @type {HTMLElement | null} */ (card.querySelector('.lk-entry__desc .lk-ledger-line'));
+      return { badge: card.querySelector('.lk-word')?.textContent, resource: card.querySelector('.lk-entry__name')?.textContent || '',
+        chips: flow ? [...flow.querySelectorAll('span')].map((s) => s.textContent).filter((t) => (t || '').trim() !== '→') : [], card };
     });
   const out = cards.map(({ badge, resource, chips }) => ({ badge, resource, chips }));
   unmount();

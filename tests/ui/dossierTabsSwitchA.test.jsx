@@ -67,6 +67,8 @@ async function openTab(c, label) {
 /** Each switched tab: the word its control prints and the rebuilt page's own mark. */
 const TABS = {
   NPCs: '.lk-people-page',
+  // the ledger's page class is Economics' too; the panel read is the Resources tab's own, where the old tab drew no ledger
+  Resources: '.lk-ledger-page',
 };
 
 describe('THE SWITCH OF THE REBUILT TABS, A: a settlement\'s page mounts each rebuilt tab on its three faces', () => {

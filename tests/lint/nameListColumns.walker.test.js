@@ -182,14 +182,21 @@ const RULED = Object.freeze({
   // per-source `sourceGroups` site — a source's name once over all of its hook sentences.
   'src/components/new/tabs/PlotHooksTab.jsx :: sourceGroups':
     'card — a PlotHookCard or a PlotHookSourceCard: the source name once, then its hook sentences.',
-  'src/components/new/tabs/ResourcesTab.jsx :: unexploited':
-    'card — a ResourceChainCard: the resource, its value, the chain flow and what it needs.',
-  'src/components/new/tabs/ResourcesTab.jsx :: partExploited':
-    'card — a ResourceChainCard, the partial variant of the same card.',
-  'src/components/new/tabs/ResourcesTab.jsx :: fullExploited':
-    'card — a ResourceChainCard, the fully-worked variant of the same card.',
-  'src/components/new/tabs/ResourcesTab.jsx :: famineFailed':
-    'card — a ResourceChainCard, the variant for the food a famine failed: the resource alone (TAIL-DISPLAY-CIVIC-3 V2).',
+  // TABS SWITCH A 2 (2026-12-14, T-19): the Resources tab rebuilt in the kit took this path; its list sites, each by what it is
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.unexploited':
+    'card - a worked-resource entry (the kit\'s entry): the resource, its grade and value, the chain flow and what it needs.',
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.partial':
+    'card - a worked-resource entry, the partial variant of the same entry.',
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.full':
+    'card - a worked-resource entry, the fully-worked variant of the same entry.',
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.failed':
+    'card - a worked-resource entry, the variant for the food a famine failed: the resource alone (TAIL-DISPLAY-CIVIC-3 V2).',
+  'src/components/new/tabs/ResourcesTab.jsx :: gapLines':
+    'prose - each row is one gap\'s sentence in the house voice, an entry with no name.',
+  'src/components/new/tabs/ResourcesTab.jsx :: goods':
+    'inline-run - the chain\'s goods run inline with arrow separators, as one flow.',
+  'src/components/new/tabs/ResourcesTab.jsx :: segments':
+    'inline-run - the pieces of one sentence, split where a name is a link, printed back on one line.',
   // THE DM VIEW (ALLEGIANCE-CAR3, 2026-11-08; the allegiance design §9), the Power tab's DM panel:
   'src/components/new/tabs/WhoRunsThisTownPanel.jsx :: view.answers':
     'card — a criminal power or house with its boss line and its handlers nested beneath.',

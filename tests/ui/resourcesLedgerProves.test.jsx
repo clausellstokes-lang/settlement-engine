@@ -9,6 +9,8 @@
  * reads the tab alone stays:
  * (d) THE COUNTER: the ledger's boxes, stripes, stripe colours, pills, bars and sizes of writing at or below the old
  *     tab's record in tests/design/dossierDeviceCeilings.base.json (not edited here), and THE TELLS at zero.
+ * (e) THE "NEEDS" LINE names each needed house as the old card named it, through the door handed the page (TABS SWITCH A 2).
+ * The tab is imported under the ledger's name (src/components/new/tabs/ResourcesTab.jsx, its default export).
  */
 import React, { act } from 'react';
 import { readFileSync } from 'node:fs';
@@ -26,7 +28,7 @@ import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
-import ResourcesLedger from '../../src/components/organic/proving/ResourcesLedger.jsx';
+import ResourcesLedger from '../../src/components/new/tabs/ResourcesTab.jsx';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
@@ -190,3 +192,32 @@ describe('(d) THE COUNTER: the ledger\'s devices at or below the live Resources 
   });
 });
 
+// ── (e) THE "NEEDS" LINE NAMES A HOUSE THROUGH THE OLD CARD'S DOOR (TABS SWITCH A 2; T-29 point 2 (b): no word of a tab changes
+// at its switch). The old card named each needed house through the door handed the page's record
+// (`institutionDisplayNameShownIn`); the ledger named it through the bare seam, so where the town's culture prints a house
+// under another name the two said different words. A hand-built case on the maker's page: a born thorp set in a culture
+// whose door renames a house the card needs, with that card filed unexploited. The ledger's line holds the old card's words.
+describe('(e) THE "NEEDS" LINE: the ledger names each needed house as the old card does, through the door handed the page', () => {
+  test('a house the town\'s culture renames: the ledger\'s words are the old card\'s', async () => {
+    await ready();
+    const { RESOURCE_CHAINS } = await import('../../src/data/resourceChains.js');
+    const { institutionDisplayName, institutionDisplayNameShownIn } = await import('../../src/domain/display/institutionDisplayNameShown.js');
+    const { ResourceChainCard } = await import('../../src/components/new/tabs/ResourcesTab.jsx');
+    const chain = RESOURCE_CHAINS.camelCaravan;
+    const town = structuredClone(born('thorp', 'look-thorp'));
+    town.config = { ...town.config, culture: 'east_asian' };
+    town.institutions = (town.institutions || []).filter((i) => !chain.processingInstitutions.includes(i?.name));
+    town.resourceAnalysis.exploitation = { unexploited: [structuredClone(chain)], partiallyExploited: [], fullyExploited: [] };
+    // NON-VACUITY: in this town the door prints the house under another name than the seam does
+    const renamed = chain.processingInstitutions.filter((n) => institutionDisplayNameShownIn(n, town) !== institutionDisplayName(n));
+    expect(renamed.length, 'anchored: the door renames a house the card needs').toBeGreaterThan(0);
+    const old = render(<ResourceChainCard chain={chain} stage="unexploited" settlement={town} />);
+    const oldNeeds = [...old.container.querySelectorAll('div')].map((d) => d.textContent || '').filter((t) => /^Needs: /.test(t));
+    cleanup();
+    expect(oldNeeds, 'anchored: the old card prints one "Needs" line').toHaveLength(1);
+    const view = await mount(<ResourcesLedger settlement={town} narrativeNote={null} publicDossier={false} playerView={false} />, town, 'owner');
+    const needs = [...view.container.querySelectorAll('.lk-entry__line')].map((p) => p.textContent.replace(/\s+/g, ' ').trim()).filter((t) => /^Needs:/.test(t));
+    cleanup();
+    expect(needs).toEqual([oldNeeds[0].replace(/\s+/g, ' ').trim()]);
+  }, 120000);
+});

@@ -1,10 +1,16 @@
-# TABS SWITCH A 1: STATE (kept current at every push)
+# TABS SWITCH A 1 AND 2: STATE (kept current at every push)
 
 Seat: TABS SWITCH A 1, a builder (security class) of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe).
 Lane: `lane/switch-tabs-a-2026-12-14`, made at `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328` (the fifth join's tip, read by name
 at seating, equal letter for letter). Start file: `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-A-1.txt` on the
 record at `ef5a54f1228868c6e5e3219012001b77064b29cb`, sha256 `693cb304fe8b7ec2409411102ad1f0e6659a89540b0b53a2b747c9bc9acc3b8c`,
 checked at seating. Ruled by T-19 of the chair's file (the switch's form, points 1 to 3). Seated 21:00 UTC on 2026-12-14.
+
+Successor: TABS SWITCH A 2, seated by the chair's message at 23:31 UTC on 2026-12-14 at this lane's tip
+`e3b62bf38f9104a59539bcff48845a461a8b88fd` (read by name, equal letter for letter). Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-A-2.txt` on the record at `4192bcb272b4`, sha256
+`a6e519021b4c24acb89d330b1769c14431658659dd3045e21239cac3c4a1e87b`, checked at seating. BY POINTER to A 1's start file; its
+units: THE SWITCH OF RESOURCES first, then the pictures of People and Resources, then the security folder and the lint folder.
 
 ## STEP 1, THE BASE (CONFIRMED, 21:04 to 21:31 UTC)
 
@@ -70,6 +76,57 @@ THE READS OUTSIDE THE RECORD (T-21 point 6 (a)), old tab beside rebuilt: PEOPLE,
 `savedSettlements`, and the store's `settlement` for the edit's target alone (printed nowhere). RESOURCES, neither reads the
 store; the rebuilt reads the page's entity index for its links, as the old tab's shared parts did.
 
+## TABS SWITCH A 2, THE BASE (CONFIRMED, 23:35 to 23:53 UTC)
+
+The checkout unshallowed; `npm ci` exit 0; `typecheck:ratchet`, `typecheck:domain:strict`, `lint` each exit 0. By name, 27 files
+(`resourcesLedgerProves`, `ledgerLinkForm`, `dossierTabsSwitchA` and the 24 other test files that import the old Resources tab):
+2 red cases in 2 files, each the base's (`dossierDeviceCeilings` 1, `dossierWordsHold` 1, 975 rows). `tests/lint` whole on a
+worktree of the base: 57 red cases, 60 red titles (the list is the comparison for every later run).
+
+## UNIT 2, THE SWITCH: RESOURCES (BUILT 23:53 UTC on 2026-12-14 to 00:53 UTC on 2026-12-15; PUSHED; A STOP AT ITS FIRST PAINT, SENT; TABS SWITCH A 2)
+
+THE "NEEDS" LINE, MEASURED FIRST (T-29 point 2 (b)): over the 34 houses the chains name, in every culture, the old card (the
+door handed the page, `institutionDisplayNameShownIn`) and the ledger (the bare seam, `institutionDisplayName`) differ for one
+house in two cultures. The guard's towns, the look's two towns and the corpus hold no such card (the comparing arms were green
+on them at the base). On the maker's page of a hand-built case (a born thorp set in a culture whose door renames a house the
+card needs, the card filed unexploited): OLD "Needs: Merchants' hostel, Leather tanner"; the ledger before the cure "Needs:
+Caravanserai, Leather tanner". CURED: THE LEDGER NAMES THE HOUSE THROUGH THE OLD CARD'S DOOR, red first by case (e) of
+`tests/ui/resourcesLedgerProves.test.jsx` (red at the base for that reason); green after; the plant (the bare seam back) reds
+it; taken out, the tab's sha256 equal (`e7c9cec8...`). Of the other faces: by message alone.
+RED FIRST: the Resources row of `tests/ui/dossierTabsSwitchA.test.jsx` (the ledger's page inside the Resources panel), red at
+the base 3 of 3 for its reason ("the rebuilt tab's page": null), green after the switch.
+THE SWITCH: `src/components/organic/proving/ResourcesLedger.jsx` took `src/components/new/tabs/ResourcesTab.jsx` (its function
+named `ResourcesTab`, also exported by that name, its default `React.memo(ResourcesTab)`); `ResourceChainCard` stays in that
+file UNDER ITS NAME, ITS CODE UNCHANGED (with `DrawsOn`, `valColor`, `valBg` and their imports; the search results' file
+imports it; diffed byte for byte against the old file); `resourcesView.js` moved beside it to
+`src/components/new/tabs/resourcesView.js` (its relative imports stand at the same depth); its one helper `upperFirst` is
+imported from `src/components/organic/proving/economicsView.js`, where that file stands on this lane (the chair's ruling); the
+ledger's export colour reads the view's `valColor` under another local name, the kept card keeping its own. The twin's
+declaration left both files. The old tab's page left. The lazy table and the router are unchanged. The samples' registry
+never imported the Resources ledger. NO WORD OF THE TAB CHANGED AT ITS SWITCH beyond the ledger's words as ruled (the comparing
+arms' pending list), and the "Needs" line now prints the old card's words.
+THE COMPARING ARMS LEFT in a commit of their own (`ba2e1b756`), green on the base's tree: see FOR THE CHAIR'S SIGNING.
+
+THE RESOURCES TAB'S FILES BY NAME AFTER THE SWITCH (the 27 and the three lint files the switch moves): 2 red cases in 2 files,
+each the base's title: `dossierDeviceCeilings` (its list grows by four FALLS on the Resources tab, for the one signing),
+`dossierWordsHold` (975 rows to 1039: the Resources tab's rows of the ruled ledger words, for the one signing). Nine cases in
+six files were red by the old card's form and are re-aimed (SIGNED BY THE SEAT).
+`tests/lint` whole on the switched tree against the base's 60 titles: FOUR titles beyond the base, three cured (the name lists'
+two by their rows, the raw colours' count banked) and ONE STANDING: `dossierMountRegistry.walker` THE PROVING TWIN, THE SHIPPED
+TREE, "ResourcesTab.jsx imports ../../organic/proving/economicsView.js from the proving directory". It is the import the chair
+ruled (T-29; the chair's message of 22:06 UTC); it greens at the join, where the Economics lane's view stands at
+`src/components/new/tabs/economicsView.js` (that lane's tip, read by name) and the joiner re-aims the one import. Named to the
+chair at the push; no row lets the file off the guard.
+FIRST PAINT AT THE RESOURCES SWITCH: A STOP (T-25 point 3: a rise of a compressed figure stays a stop), sent
+to the chair with the bytes. Each tree built in this container (`npm run build`, exit 0; the base in a worktree of
+`e3b62bf38f91`), the closure read by `vendorPdfLazy`'s three functions (a scratch script): BASE raw 1,307,929 + 24 = 1,307,953,
+gzip 411,460, Brotli 344,492 (equal to A 1's figures after People, to the byte); AFTER THE RESOURCES SWITCH raw 1,307,953
+(EQUAL), gzip 411,466 (+6), Brotli 344,753 (+261). Two chunks move, each by the same count of raw bytes: `engine-core` (gzip
+equal, Brotli +108) and `index` (gzip +6, Brotli +153). Read byte against byte: `engine-core` differs in 27 characters, all in
+its export list (the same bindings in another order, no binding added); `index` differs in the content hashes of the lazy
+chunks it maps (the renamed `engine-core` re-hashes its importers) and in the same export order. NO CODE OF THE FIRST PAINT
+MOVES; the rise is names alone, and it is compressed.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | File | Old | New | Cause |
@@ -84,6 +141,13 @@ store; the rebuilt reads the page's entity index for its links, as the old tab's
 | `tests/lint/nameListColumns.walker.test.js` | `NPCsTab.jsx :: groups` (the old group) | `groups`, `shown`, `c.publicTraits`, `c.wants`, `segments`, each worded by what it is | the rebuilt tab's list sites |
 | `src/styles/organicPeopleRoll.css` | a comment naming the proving path | the new path | the tab's move |
 | FORM re-aims (T-19 point 2 (c)), each guarantee unchanged: `npcRowLockToggle` (a row is the person's entry; the ruled "Reroll" and "key NPCs"; the group's label and count), `npcCardStanding` and `peopleRowsApart` (the head's ruled case), `npcLifecycleControls` (a card opens by its fold's summary), `seatHolderOnThePage` (the Standing line's colon; the lead says "first of" the power and Standing the weight, E-70 point 7 (d)) | the old card's form | the rebuilt card's form | the switch |
+| `tests/ui/ledgerLinkForm.test.jsx` | `ResourcesLedger` from the proving path | from `new/tabs/ResourcesTab.jsx` (its default) | the tab's move (A 2) |
+| `tests/ui/resourcesLedgerProves.test.jsx` | `ResourcesLedger` from the proving path | from `new/tabs/ResourcesTab.jsx` (its default) | the tab's move (A 2) |
+| `tests/domain/display/houseNameCallers.scan.test.js` | the NAMED row of `organic/proving/ResourcesLedger.jsx` | removed, a comment says why | the file left; the tab at its new path reads the door and is classed by the scan (A 2) |
+| `tests/lint/nameListColumns.walker.test.js` | four rows `ResourcesTab.jsx :: unexploited`, `partExploited`, `fullExploited`, `famineFailed` | seven rows `groups.unexploited`, `groups.partial`, `groups.full`, `groups.failed` (card), `gapLines` (prose), `goods`, `segments` (inline-run), each worded by what it is; `chain.finalProducts` stays (the kept card) | the rebuilt tab's list sites (A 2) |
+| `tests/lint/rawColorLiteral.test.js` | BUDGET 1168 | 1151, with a dated note | the old tab's page left with 17 raw colours; a shrink, banked (T-29 point 5: the joiner's own measure is the joined figure) (A 2) |
+| `tests/ui/dossierTabsSwitchA.test.jsx` | the People row alone | a Resources row: the ledger's page inside the Resources panel | the red-first arm of the switch (A 2) |
+| FORM re-aims (T-19 point 2 (c)), each guarantee unchanged (A 2): `bar3LabelWords3` (the tab's entries, each its grade's word then its name, as the old card ran them; the anchored negative as before), `bar7EconTab` item 3 (a Full card under the siege is the entry whose word is none of the four grades' words, for the old card's test id; "no healthy word over the ground" read from the entries, the tick having left by ruling), `economicsImportsAreArrivals` (the kit's flow line spaces its arrows: read as the old card ran them), `resourceGradeReadsChainLeaf` (each entry's grade word, name and flow goods), `resourcesCatalogueLabel` (the Nearby Resources fold by its head's address; each chip a roll item), `abundantUnderSiegeEverySurface` (the group's label is the roll's label; its calm guard proves the reading) | the old card's form | the kit's entry and roll | the switch |
 
 ## FOR THE CHAIR'S SIGNING
 
@@ -96,6 +160,16 @@ store; the rebuilt reads the page's entity index for its links, as the old tab's
   said text in its slot, and signed except on a person's own card in the People tab, which prints the quote with no byline by
   the chair's E-83 ruling 1.
 
+- `tests/ui/resourcesLedgerProves.test.jsx` (A 2): THE COMPARING ARMS LEFT WITH THE OLD TAB, in a commit of their own
+  (`ba2e1b756`; T-19 point 2 (c), T-27 point 1 (b)): (a) the words, (c) the counts and the pattern's arms on the two fixture
+  towns, the sixty-birth corpus by size and the hand-built cases (9 cases), with the pending list and the live tab's readers
+  they used. The arm that reads the tab alone stays: (d) the counter and the tells (2 cases). Added at the switch: (e) the
+  "Needs" line through the old card's door (1 case, red first).
+- `tests/lint/dossierMountRegistry.walker.test.js` (A 2), RED ON THIS LANE AND NOT ON THE BASE: the ruled import of
+  `upperFirst` from the economics' view file where it stands (the proving directory). Not re-aimed, no row added: it greens at
+  the join (the Economics lane's view stands at `new/tabs/economicsView.js`; the joiner re-aims the import to
+  `./economicsView.js`). The chair's word on it is asked at the push.
+
 ## FOR THE ONE SIGNING (old beside new; none signed here)
 
 - `tests/design/dossierDeviceCeilings.test.jsx`: four FALLS on the People tab, to be banked: look-city owner, boxes 126 to 0,
@@ -104,11 +178,23 @@ store; the rebuilt reads the page's entity index for its links, as the old tab's
   0, pills 2 to 0, sizes 4 to 2; look-thorp players, boxes 1 to 0, stripes 1 to 0, colours 1 to 0, pills 2 to 0, sizes 4 to 1.
 - The samples' pages: the people's sample note still names the proving path in its words (its markup unchanged, as ruled).
 
+- `tests/design/dossierDeviceCeilings.test.jsx` (A 2): four FALLS on the Resources tab, to be banked: look-city owner and
+  look-city players stamped at rest, each boxes 9 to 0, stripes 3 to 0, stripe colours 2 to 0, pills 26 to 0, sizes 7 to 1;
+  look-thorp owner and look-thorp players stamped at rest, each boxes 9 to 0, stripes 4 to 0, stripe colours 4 to 0, pills
+  22 to 0, sizes 7 to 1. No row of the Resources tab rose.
+- `tests/ui/dossierWordsHold.test.jsx` (A 2): red at the base (975 rows); after the switch 1039 rows: the Resources tab's rows
+  of each town and audience move by the ledger's ruled words (the heads' case, the glyphs left, the owner's colon, a
+  commodity's case), 64 rows added and 8 rows changed, every one a Resources row. Not re-recorded.
+
 ## FOR THE READER (by label alone)
 
 The People tab on a players' page is the rebuilt tab, mounted by the page's own router exactly where the old tab was, with
 the props the old tab took. A card reads the record its page is handed; the edit's target alone is resolved in the store's
 record, on the owner's page, and prints nothing.
+
+The Resources tab on a players' page is the rebuilt ledger, mounted by the page's own router exactly where the old tab was,
+with the props the old tab took. It reads the record its page is handed; it reads no store. Its links read the page's entity
+index, as the old tab's shared parts did. (A 2)
 
 ## NOT BUILT, BY NAME
 
@@ -130,30 +216,46 @@ NONE. The people's security case was cured in the tab (the old card's marker car
 - A later lane's hunk in the old `NPCsTab.jsx` or in `npcComponents.jsx`'s group is dropped; its hunk in
   `organic/proving/PeopleRoll.jsx` or `peopleView.js` is carried by hand into the files at their new paths.
 
+- Files outside docs, Resources (A 2): `src/components/new/tabs/ResourcesTab.jsx` (the rebuilt ledger; the old tab's page left;
+  `ResourceChainCard` kept unchanged), `src/components/new/tabs/resourcesView.js` (moved from `organic/proving/`, its header
+  and twin declaration only changed), `src/components/organic/proving/ResourcesLedger.jsx` (deleted), and the tests listed
+  under SIGNED BY THE SEAT and FOR THE CHAIR'S SIGNING marked A 2.
+- THE ONE IMPORT TO RE-AIM AT THE JOIN (A 2): `ResourcesTab.jsx` imports `upperFirst` from
+  `../../organic/proving/economicsView.js`, where that file stands on this lane (the chair's ruling). On the Economics lane the
+  view stands at `src/components/new/tabs/economicsView.js`: in the joined tree the import is `./economicsView.js`, and the
+  mount walker's proving arm greens with it.
+- A later lane's hunk in the old `ResourcesTab.jsx` page is dropped (its `ResourceChainCard` is kept unchanged: a hunk there is
+  carried); its hunk in `organic/proving/ResourcesLedger.jsx` or `resourcesView.js` is carried by hand into the files at their
+  new paths.
+- `tests/lint/rawColorLiteral.test.js`: this lane banks 1151 by its own walk; the joined tree's figure is the joiner's own
+  measure (T-29 point 5).
+
 ## CLOSE (23:20 UTC 2026-12-14)
 
 TABS SWITCH A 1 STOP AT ITS LINE, after People (pushed `2a0529a51f1b`, first paint signed). NOT BUILT, for the successor:
 People's pictures (UNIT 4) and the whole of Resources. Economics is TABS SWITCH C 1's (T-22); the trial's Economics row
 was sent to the chair by message at 23:17 UTC.
 
-## RESUME PLAN
+## RESUME PLAN (TABS SWITCH A 2's, current at its push of the Resources switch)
 
-1. Fetch the record and read the chair's entries newer than 21:00 UTC on 2026-12-14 that name this seat or lane.
-2. `git fetch origin lane/switch-tabs-a-2026-12-14` and stand at its tip; `npm ci`.
-3. FIRST, PEOPLE'S PICTURES (the chair's message of 22:44 UTC asks them with the tab): old (this lane's base `374158f6`)
-   beside new (this lane's tip), a born village and a born city by seed, the maker's saved page, the player view and a shared
-   page, at 1440 and 390, the rail open; the way is the frame's UNIT 3 (`docs/chair/2026-12-13/nineteenth/switch-frame/STATE.md`):
-   a scratch harness never committed, mounting `SettlementDossierHero` and `PublicDossierView` with a configured stand-in of the
-   hosted client, opened on the NPCs tab (`tests/ui/dossierTabsSwitchA.test.jsx :: openTab` shows how a tab is opened). One file
-   a pair under `docs/chair/2026-12-14/twentieth/switch-tabs-a/pictures/`, with `OLD-NEW.md`; look at each before pushing.
-4. THEN RESOURCES, as People was built (UNIT 2): the red-first arm is a `Resources: '<the ledger's page class>'` row in that
-   test's TABS (the ledger page's class is `lk-ledger-page`; Economics shares it, so mark Resources by one of its heads' ids,
-   e.g. `#resources-exploitation`, inside the panel). The rebuilt `ResourcesLedger.jsx` takes `ResourcesTab.jsx`'s path and
-   name; `ResourceChainCard` (with `DrawsOn`, `valColor`, `valBg` and their imports) stays in that file, its code unchanged
-   (its `valColor` equals the view's: the ledger uses it). `resourcesView.js` moves beside it; its one helper `upperFirst` is
-   imported from `../../organic/proving/economicsView.js` (the chair's message of 22:06 UTC, point 2: that file stays where it
-   is; the joiner brings the view files together). The trial's Resources reds (UNIT 1) are form by their messages; re-aim each
-   by T-19 point 2 (c) and T-25 point 3. Watch the card's "Needs" line: the old card names a house through
-   `institutionDisplayNameShownIn`, the ledger through `institutionDisplayName` (a possible word difference in some cultures).
-5. Push each tab alone by `git push origin HEAD:refs/heads/lane/switch-tabs-a-2026-12-14`. STAGE EVERY PATH WHOLE before
-   committing: the pre-commit hook's backup fails on a file with both staged and unstaged changes and drops the unstaged ones.
+1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`) and read
+   the chair's entries newer than 23:31 UTC on 2026-12-14 that name TABS SWITCH A 2 or this lane: above all the chair's word on
+   the STOP of the Resources switch (the first paint's compressed rise; the mount walker's proving arm).
+2. `git fetch origin lane/switch-tabs-a-2026-12-14` and stand at its tip; `npm ci`. The base figures are in this file (A 2's
+   BASE and the Resources unit); take them as your own (COMMON point 16 (d)).
+3. RESOURCES IS SWITCHED AND PUSHED. If the chair rules a cure, build it first, red first. Else go on.
+4. THE PICTURES, FOR THE OWNER, of BOTH tabs, People first (START-TABS-SWITCH-A-2 unit 3): OLD (a second checkout of
+   `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`) BESIDE NEW (this lane's tip), one file a pair, old at the left: the maker's page
+   and the players' page, at 1366 and at 390 wide, a person's card open on People, a chain open on Resources; under
+   `docs/chair/2026-12-14/twentieth/switch-tabs-a/pictures/` with `OLD-NEW.md`; each looked at before the push. The way: the
+   frame's UNIT 3 (`docs/chair/2026-12-13/nineteenth/switch-frame/STATE.md`), a scratch harness never committed, mounting
+   `SettlementDossierHero` and `PublicDossierView` with a stand-in of the hosted client (`tests/ui/dossierTabsSwitchA.test.jsx`
+   shows the mounts and how a tab is opened). Push People's pairs alone, one line and the sha to the chair, then Resources'.
+5. THEN unit 4: the security folder BY NAME, every file, in batches; the page's own tests by name
+   (`tests/ui/dossierFrameSwitch.test.jsx`, `tests/ui/sectionListLive.test.jsx`,
+   `tests/components/dossierPhoneFloorAllViews.test.jsx`, the search results' tests); `tests/lint` whole against the base's 60
+   red titles (A 2's base): beyond them only the mount walker's proving arm, until the chair rules it.
+6. THE CLOSE: this file whole, the close line `TABS SWITCH A 2 BUILT <sha>` or `TABS SWITCH A 2 STOP <where>`.
+7. Push only by `git push origin HEAD:refs/heads/lane/switch-tabs-a-2026-12-14`. STAGE EVERY PATH WHOLE before committing: the
+   pre-commit hook's backup drops the unstaged part of a partly staged file. A scratch worktree of the base (for a build or a
+   lint run) stands outside the repository with `node_modules` linked; remove it after.

@@ -1,13 +1,8 @@
 /**
- * proving/resourcesView.js: THE PROVING RESOURCES TAB'S VIEW (LOOK LEDGER 1, 2026-12-11). What the live Resources tab
- * prints, read through the same exported helpers the live tab calls, for the ledger beside it (ResourcesLedger.jsx). It
- * computes nothing new: every value is a record field, an exported helper's answer, or one of the live tab's own inline
- * derivations mirrored here UNCHANGED.
- *
- * THE DOUBLING EXISTS UNTIL THE SWITCH (the fifteenth chair's ruling on F2, item 4, carried from Economics' twin). The
- * live tab keeps its own copy of each mirrored derivation; the words guard (tests/ui/resourcesLedgerProves.test.jsx) holds
- * the printed result equal on the fixture towns, the sixty-birth corpus and the hand-built cases. The mirrored
- * derivations, each named by the live symbol it mirrors in src/components/new/tabs/ResourcesTab.jsx:
+ * new/tabs/resourcesView.js: THE RESOURCES TAB'S VIEW (LOOK LEDGER 1, 2026-12-11; beside the tab since the switch, TABS SWITCH
+ * A 2, 2026-12-14). What the Resources tab prints, read through the same exported helpers the old tab called, for the tab
+ * beside it (ResourcesTab.jsx). It computes nothing new: every value is a record field, an exported helper's answer, or one
+ * of the old tab's own inline derivations, carried UNCHANGED but for the owner's order:
  *   1. the grade groups and their sort (`byRes`, `unexploited` … `famineFailed`): exploitationOf;
  *   2. the card's colours (the four `borderLeft` rules of `ResourceChainCard`, the siege's rule): cardStripeOf;
  *   3. the strengths' sort (the header's `economicStrengths` sort): strengthsOf;
@@ -23,9 +18,6 @@ import { orderByName } from '../../../design/organic/lookOrder.js';
 import { exploitationGroupsShown } from '../../../domain/display/validationOnPage.js';
 import { tradeStoppedHere } from '../../../domain/display/chainStateShown.js';
 import { impliedGroundsOnPage } from '../../../domain/facts/houseInputAtHand.js';
-
-/** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
-export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/ResourcesTab.jsx']);
 
 /** ResourcesTab :: valColor, unchanged (the value's colour, drawn only as a stripe under the accent that draws one). */
 export const valColor = (v) => (v === 'high' ? swatch['#1A5A28'] : v === 'medium' ? swatch['#A0762A'] : swatch['#6B5340']);

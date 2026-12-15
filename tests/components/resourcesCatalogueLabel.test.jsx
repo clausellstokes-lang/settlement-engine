@@ -45,9 +45,10 @@ const fmtKey = (/** @type {string} */ rk) => rk.replace(/_/g, ' ').replace(/\b./
 /** The chip words of the Nearby Resources section. @param {any} t @returns {string[]} */
 const chipsOf = (t) => {
   const { container, unmount } = render(<ResourcesTab settlement={t} />);
-  const head = [...container.querySelectorAll('button, div, span')].find((n) => n.textContent === 'Nearby Resources');
-  let sec = head; while (sec && !(sec.textContent || '').includes('Commodities available') && !(sec.textContent || '').includes('Abundant')) sec = sec.parentElement;
-  const words = sec ? [...sec.querySelectorAll('span')].filter((n) => n.children.length <= 1).map((n) => (n.firstChild?.textContent || '').trim()).filter(Boolean) : [];
+  // RE-AIMED AT THE SWITCH (TABS SWITCH A 2, T-19 point 2 (c)): the section is the fold whose head carries its address, each
+  // chip the kit's roll item
+  const sec = container.querySelector('#resources-nearby')?.closest('.lk-secfold');
+  const words = sec ? [...sec.querySelectorAll('.lk-roll__item')].map((n) => (n.firstChild?.textContent || '').trim()).filter(Boolean) : [];
   unmount();
   return words;
 };
