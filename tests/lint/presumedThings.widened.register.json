@@ -903,26 +903,6 @@
     "f0249adf0ea978bb"
    ]
   ],
-  "src/components/new/tabs/EconomicsTab.jsx": [
-   [
-    "famineToCome",
-    "family",
-    "A few households still go short, and a bad season would leave more of them hungry.",
-    "cfea0dc4b97b3d2c"
-   ],
-   [
-    "famineToCome",
-    "family",
-    "Some households still go short, and a bad season would leave more of them hungry.",
-    "0472acdb359dd1ea"
-   ],
-   [
-    "famineToCome",
-    "family",
-    "Many households go short, and a bad season would bring real hunger.",
-    "00b8c0b243849636"
-   ]
-  ],
   "src/components/new/tabs/MagicTab.jsx": [
    [
     "plague",
@@ -987,22 +967,22 @@
     "bffce3c33dfc5808"
    ]
   ],
-  "src/components/organic/proving/economicsView.js": [
+  "src/components/new/tabs/economicsView.js": [
    [
     "famineToCome",
-    "after-base: look-twin",
+    "family",
     "A few households still go short, and a bad season would leave more of them hungry.",
     "cfea0dc4b97b3d2c"
    ],
    [
     "famineToCome",
-    "after-base: look-twin",
+    "family",
     "Some households still go short, and a bad season would leave more of them hungry.",
     "0472acdb359dd1ea"
    ],
    [
     "famineToCome",
-    "after-base: look-twin",
+    "family",
     "Many households go short, and a bad season would bring real hunger.",
     "00b8c0b243849636"
    ]
@@ -28770,11 +28750,6 @@
   ],
   [
    "src/components/new/tabs/EconomicsTab.jsx",
-   "revenuesOffTheLists(s)",
-   "not-a-draw"
-  ],
-  [
-   "src/components/organic/proving/EconomicsLedger.jsx",
    "orderByName(revenuesOffTheLists(s), (r) => r.text)",
    "not-a-draw"
   ],
