@@ -3,7 +3,7 @@
 Lane `lane/look-site-2026-12-14`, taken up at `af5b04192c2a6b12ef91a37c60e2d4f2a20c6b99` (LOOK SITE 1's close, read by
 name at 03:25 UTC on 2026-12-15). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-2.txt` on the
 chair's record (sha256 `991adabc...f935a3`), by pointer to `START-LOOK-SITE-1.txt` and `LOOK-ALL-COMMON.txt`, under
-`COMMON-TWENTIETH.md`; the picture rule is T-32 point 3. Written 04:23 UTC on 2026-12-15.
+`COMMON-TWENTIETH.md`; the picture rule is T-32 point 3. Written 04:34 UTC on 2026-12-15. CLOSED at its line.
 
 ## UNITS
 
@@ -15,8 +15,9 @@ chair's record (sha256 `991adabc...f935a3`), by pointer to `START-LOOK-SITE-1.tx
 | 2b | the Library's saved list: the toolbar's boxes square; the clock and the health dot leave | PUSHED `6f199f2257` |
 | 2c | the purchase's sheet: its three decorative icons leave | PUSHED `49cd4f8e98` |
 | 2-STOP | icon-alone controls (Profile's edit glyphs, the password's reveal, a row's "More actions", the sheets' close) | RULED, T-42 point 4 (c) |
-| 2d | the ruled words: Edit, Save, Cancel; Show, Hide; More; Close; and the search's Clear | BUILT, this commit, with unit 2's pictures |
-| 3 | the walk of the header's and footer's other pages, a desk's and a phone's width: table, then cures | not begun |
+| 2d | the ruled words: Edit, Save, Cancel; Show, Hide; More; Close; and the search's Clear | PUSHED `8b63a84731`, with unit 2's pictures |
+| 3 | the walk of the header's and footer's other pages, a desk's and a phone's width: table, then cures | WALKED, this commit: nothing of this lane's to cure (table below) |
+| close | `LOOK SITE 2 BUILT` at this commit's sha | this commit |
 
 ## THE WALK'S TABLE (unit 2, as sent)
 
@@ -38,6 +39,21 @@ computed corners, shadow and box, and lists every svg and every lone glyph.
 Seen, not in this brief (fills, not corners): the Subscription card's tinted head band; the purchase packs' filled
 discount tag. The skip link (drawn only under the keyboard's focus) keeps a 4px corner in `src/index.css`, a file of
 the first paint: named, not cured.
+
+## UNIT 3, THE WALK OF THE HEADER'S AND FOOTER'S OTHER PAGES
+
+Signed out, at 1366 and 390, each page scrolled whole, by the same measure as unit 2: the Realm, the Compendium, About,
+Pricing, the Guide, the Roadmap, Terms, Privacy, and the footer's "Feedback & support" sheet.
+
+| page | part | what | form |
+|---|---|---|---|
+| Compendium, Guide, Roadmap, Terms, Privacy | none | no rounded box, pill, shadow or icon | none owed |
+| Realm (the door closed) | the door's drawn lettering (`DoorLettering`) | a drawn title, not an icon | stays |
+| About | the two schematics (`TickDiagram`, `WholeLoopSchematic`); the house's colophon (`HouseColophon`) | diagrams; the house's own mark, a logo | stay |
+| Pricing | the packs' and the tiers' buttons, 4px corners | the launch skin (the owner's ruling) | stay |
+| Pricing | the "✓" before each tier's selling line (`pricing/PricingTierCards.jsx`) | the feature list's rubric mark, as the Pricing sample draws its own (`†`; the difference already named in that file, the chair's) | stays |
+| Feedback & support (footer) | the close's "×" (`DialogClose`, the shared dialog part) | an icon alone | LOOK PANELS 2's (T-42 point 4 (d)): listed, not cured |
+| every page | the skip link (4px, under the keyboard's focus only); the scroll buttons; the phone bar's shadow | kept by rule, or a file of the first paint | stay |
 
 ## UNIT 2a, THE ACCOUNT'S PAGES
 
@@ -142,11 +158,17 @@ No surface of these units prints a reader's face of a dossier; the account's pag
 
 ## FOR THE ONE SIGNING (LOOK SITE 2)
 
-The kill list's borderRadius ceiling falls, 58 to 55 (unit 2a), then to 47 (unit 2b). No size, pin or first-paint figure moved.
+Ceilings that fell, old beside new: the kill list's borderRadius ceiling 58 to 55 (unit 2a), then to 47 (unit 2b),
+in `tests/design/deepCraftKillList.test.js`; the icons' shrink-only list `FROZEN_DIRECT_IMPORTERS` in
+`tests/lint/lucideTotality.test.js` loses two rows (`AuthModal.jsx`, `PurchaseModal.jsx`). No size, pin or
+first-paint figure moved: no file of the first paint is changed (the sign-in's sheet and its stylesheet load with the
+lazy sheet; the account's pages, the Library and the purchase's sheet are lazy).
 
 ## NOT BUILT, BY NAME (LOOK SITE 2)
 
-Unit 3.
+Nothing of the start file's units. Named for others: the shared dialog's close on the footer's Feedback sheet (LOOK
+PANELS 2); the avatar stays (T-42 point 4 (f)); the two fills of unit 2's table (the subscription card's tinted
+head band, the purchase packs' filled discount tag), listed, not ordered.
 
 ## RESUME PLAN (LOOK SITE 2)
 
@@ -159,8 +181,11 @@ Unit 3.
    .setAuthModalOpen(true)` (signed out) and `.setPurchaseModalOpen(true)`. A saved town: drive /create as that spec
    does, press "Save to Library", and copy `dnd_settlement_saves`; six copies with new ids show the full toolbar. Use
    `/opt/pw-browsers/chromium` with `--headless=new --no-sandbox`.
-3. Go on at the first row of UNITS not marked BUILT, PUSHED, SENT or RULED. My measure scripts were in scratch and are
-   lost: write one that reads each drawn element's computed corners, shadow and box, every svg and every lone glyph.
+3. Every unit of START-LOOK-SITE-2.txt is pushed. A successor has nothing of the start file left; it takes up only what
+   the chair's record newer than 04:34 UTC on 2026-12-15 names for this lane (read every entry that names LOOK SITE).
+   The measure scripts were in scratch and are lost: write one that reads each drawn element's computed corners,
+   shadow and box, every svg and every lone glyph (a lone glyph is a leaf whose text is one to three characters with no
+   letter or digit).
 4. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair in
    one line.
 
