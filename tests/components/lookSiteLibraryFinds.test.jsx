@@ -96,10 +96,12 @@ describe('the status of a saved settlement not yet canon prints the lifecycle\'s
       const { container, unmount } = row(save('draft'));
       const text = container.textContent || '';
       expect(text).toContain('Saved');
+      // anchored: the row's own status word "Saved" is asserted present in the same text on the line above.
       expect(text).not.toContain('Draft');
       unmount();
       const canon = row(save('canon'));
       expect(canon.container.textContent).toContain('Canon');
+      // anchored: the same row's status word "Canon" is asserted present in the same text on the line above.
       expect(canon.container.textContent).not.toContain('Saved');
     });
   }

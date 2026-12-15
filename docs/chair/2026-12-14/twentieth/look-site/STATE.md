@@ -5,7 +5,7 @@ name at 04:45 UTC on 2026-12-15; LOOK SITE 2 pushed one more commit of its STATE
 `fc77a2535df5`, which this lane's first commit stands on, told to the chair). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-3.txt` on the
 chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `START-LOOK-SITE-2.txt`,
 `START-LOOK-SITE-1.txt` and `LOOK-ALL-COMMON.txt`, under `COMMON-TWENTIETH.md`; the seating message adds three finds
-(below) and the picture rule of T-32 point 3. Written 04:57 UTC on 2026-12-15.
+(below) and the picture rule of T-32 point 3. Written 06:06 UTC on 2026-12-15.
 
 ## UNITS
 
@@ -17,10 +17,10 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
 | F1 | the Library's search: the browser's own clear mark is not drawn | PUSHED `81fe4157d` |
 | F2 | the password's reveal: no tile, the field's own ground | PUSHED `98bec5895` |
 | F3 | the account's "Sign out": a quiet control as wide as its words | PUSHED `dcfd136d5` |
-| F4 | the sign-in's and the purchase's own "Close" matched to the export sheet's verb (LOOK SITE 2's point 5) | THIS COMMIT |
+| F4 | the sign-in's and the purchase's own "Close" matched to the export sheet's verb (LOOK SITE 2's point 5) | PUSHED `6cef05970` |
 | 4 | the walk's wider half | DONE by LOOK SITE 2 (its unit 3); not made again |
-| 5 | pictures, at most four a surface, new form only; `OLD-NEW.md` in words | after F3 |
-| 6 | the close: `tests/lint` and `tests/design` whole; first paint old and new; ceilings that fell | last |
+| 5 | pictures, four, new form only; `OLD-NEW.md` in words | THIS COMMIT |
+| 6 | the close: `tests/lint` and `tests/design` whole; first paint old and new; ceilings that fell | THIS COMMIT |
 
 ## UNIT 3, THE FINDS ON THE LIBRARY'S LIST (T-43 point 6 (a) and (b))
 
@@ -104,6 +104,40 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
   sheets, the kill list and the icons' register: green but the base's own `crisisTripleSync` (a source scan, the same
   at the base).
 
+## THE PICTURES (LOOK SITE 3: proof, the new form only, in the site's own faces)
+
+Each taken on this lane's tree on the e2e server, Nunito and Lora asserted loaded by name before the shot (a shot whose
+check fails is not saved); signed in by the mock key where the page needs it. Each looked at:
+
+- `pictures/s3-u3-library-1366.png`: the Library with one save and "Var" typed: the search on the paper with "Clear"
+  alone (no cross of the browser's own); the row's "Open" an underlined word, a size above "More"; Status "Saved".
+- `pictures/s3-f2-signin-390.png`: the sign-in's sheet at a phone's width, the password shown: "Hide" at the field's
+  end on the field's own ground; "Close" in the band an underlined word in gold.
+- `pictures/s3-f4-purchase-1366.png`: the purchase's sheet's head: "Close" an underlined word in gold (the frame round
+  it is the focus ring of the sheet's first stop).
+- `pictures/s3-f3-account-1366.png`: the account's foot: "Sign out" a small quiet control on its own paper, plain ink.
+
+A first shot of the sign-in's sheet by its element caught it mid-entrance (the page's own words showed faintly through
+it); a shot of the whole window after it settled shows the sheet opaque. That shot was dropped, a fault of the capture.
+
+## THE CLOSE (unit 6)
+
+- `tests/lint` and `tests/design`, whole, once each on a worktree at the base (`b564d473`) and on this tree: the same
+  31 files and the same 65 cases red on both, case for case (3,820 passed, 18 skipped, of 3,903, on both). One row of
+  mine inside a red case was found and cured before the close: two un-anchored negatives in
+  `lookSiteLibraryFinds.test.jsx`, now anchored by the walker's own marker (in this commit); the walker then lists the base's three
+  rows alone.
+- THE FIRST PAINT: the entry's static closure (8 files), measured on a build of the base worktree and of this
+  tree as `tests/build/vendorPdfLazy.test.js` measures it (gzip 9, Brotli 11). BASE: raw 1,307,968, gzip 411,507, Brotli
+  344,649. TIP: raw 1,308,009 (+41), gzip 411,484 (-23), Brotli 344,477 (-172). THE RAW RISE IS NAMES ALONE, BOTH
+  COMPRESSED FIGURES FALLING (T-25 point 3): the entry's preload list gains one name, the Library's new lazy sheet
+  (`"assets/LibraryToolbar-<hash>.css",`, 37 bytes), and the Library chunk's dependency list its index (`,237`, 4
+  bytes). PROOF: with that one name taken out of the tip's entry, the dependency lists renumbered and every hashed name
+  masked, the entry is the base's length to the byte (484,505), and the bytes that still differ are the bundler's short
+  export aliases of the entry's export list, the same names reshuffled; no code is added. No file of the first paint is
+  changed by this lane. The pins in `vendorPdfLazy` read the same five reds on both builds (the base's own: its budgets
+  stand under today's figures); none reddens newly. FOR THE ONE SIGNING, old beside new as above.
+
 ## WORDS, OLD BESIDE NEW (the chair's ruling; the owner's to veto)
 
 | where | old | new |
@@ -128,27 +162,40 @@ F1: `src/styles/libraryToolbar.css` (new), `LibraryToolbar.jsx` again, `tests/co
 `tests/components/lookSiteRevealGround.test.jsx` (new); F3: `src/components/AccountPage.jsx`,
 `tests/ui/lookSiteSignOut.test.jsx` (new); F4: `src/components/AuthModal.jsx`, `src/components/PurchaseModal.jsx`,
 `tests/components/lookSiteIconWords.test.jsx`, `tests/components/lookSitePurchaseSheet.test.jsx` (one case each).
+The base's reds met by these units' named runs, each the same at the base: `phoneChromeFloor.census` (2),
+`libraryLedgerPhone` (1), `verbLineTarget` (1, on `look-rail.css`), `rawButtonBaseline` (1, the Services tab),
+`crisisTripleSync` (1); and the 31 files of the close's whole runs (above).
 
 ## FOR THE READER (LOOK SITE 3)
 
 No surface of these units prints a reader's face of a dossier: the Library is the signed-in maker's own.
 
+## FOR THE ONE SIGNING (LOOK SITE 3)
+
+No ceiling fell and none rose: the kill list's counts, the icons' register and the raw-button register are unchanged by
+these units (each run by name, green but the base's own). No size, pin or golden moved. THE FIRST PAINT'S RAW FIGURE
+ROSE 41 BYTES BY NAMES ALONE, gzip and Brotli falling (THE CLOSE above, with its proof): 1,307,968 to 1,308,009; gzip
+411,507 to 411,484; Brotli 344,649 to 344,477.
+
 ## NOT BUILT, BY NAME (LOOK SITE 3)
 
-Seen and left: the Library's sort box keeps its white ground beside the search (not named by the find).
+Every unit of the start file and the seating is built. Seen and left: the Library's sort box keeps its white ground
+beside the search (not named by the find). Named for an optional follow-up, not built (the release bar): this lane's
+own `tests/components/helpPopoverName.test.jsx` (LOOK SITE 1's unit 1) carries one un-anchored negative at line 74
+that the anchor walker counts (frozen ceiling 0); a one-line `// anchored:` marker would clear its row.
 
 ## RESUME PLAN (LOOK SITE 3)
 
-1. Fetch `lane/look-site-2026-12-14` and the chair's record; read COMMON-TWENTIETH, START-LOOK-SITE-3 and its
-   pointers, and every chair entry newer than T-43 that names LOOK SITE.
-2. `npm ci`. The base's figures are LOOK SITE 2's (below). Start the e2e server and sign in as LOOK SITE 2's RESUME
-   PLAN says (point 2).
-3. Take up the first unit of the table above not marked PUSHED or DONE. Built so far: F2 (the
-   reveal keeps the field's ground under the pointer: no hover fill; its 44px height kept), F3 (the account's "Sign
-   out", `AccountPage.jsx`: the quiet form, not full width, its place kept). A commit each, red first, a plant each.
-   The security folder's five cases that name the purchase's path in the store are run by name before and after F2.
-4. Then pictures (unit 5) and the close (unit 6).
-5. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair in
+1. Every unit of START-LOOK-SITE-3.txt and every find of its seating message is PUSHED (the table above). A successor
+   has nothing of them left: it fetches `lane/look-site-2026-12-14` and the chair's record and takes up only what the
+   chair's entries newer than T-43 name for this lane (read every entry that names LOOK SITE).
+2. To work: `npm ci`; the e2e server `npm run dev -- --mode e2e --port 5173 --strictPort`; signed in by the
+   localStorage key `settlement_mock_auth` (the shape is `MOCK_FREE_AUTH` in `e2e/flow-c-save-journey.spec.js`); the
+   sheets open from `window.__store.getState().setAuthModalOpen(true)` and `.setPurchaseModalOpen(true)`; a saved town
+   by driving /create and pressing "Save to Library". Use `/opt/pw-browsers/chromium` with `--no-sandbox`. A computed
+   style read of a pseudo-element is not a measure in this browser (it answers with the element's own style): measure
+   a drawn pseudo-element by its picture.
+3. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair in
    one line.
 
 # LOOK SITE 2: STATE

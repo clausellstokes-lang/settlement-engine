@@ -84,3 +84,53 @@ did, and a screen reader hears the same name as before. Once a password is shown
 
 WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: "Cancel" on the profile's name was drawn in red; it is now in the quiet
 ink like its neighbours. Nothing else.
+
+# LOOK SITE 3: OLD AND NEW, IN WORDS
+
+Read from the old and the new markup of each part and from one mounted walk of each in the browser (signed in by the
+mock key where a page needs it). The proof pictures are of the new form only (T-32 point 3), in the site's own faces.
+
+## Unit 3: the Library's list
+
+What changes for a person: on a saved settlement's row, "Open" is an underlined word in the page's ink, a little larger
+than "More" beside it, instead of a small blue box. A settlement saved but not yet made canon reads "Saved" in the
+Status column (and in the phone's folded line) instead of "Draft". The search field stands on the page's paper instead
+of white. Picture: `pictures/s3-u3-library-1366.png`.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. "Open" keeps its spoken name, its press, its disabled state and
+its place; the phase filter "Drafts" and the stored phase are as before; the search's hairline, its typing and "Clear"
+are as before.
+
+## F1: the Library's search
+
+What changes for a person: once something is typed in the Library's search, the browser no longer draws its own small
+blue cross inside the field beside the word "Clear"; "Clear" alone clears. Picture: the same, with "Var" typed.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: the browser's own cross cleared the field with a click, as "Clear" does;
+the word stays and does the same. The field is still a search field to a screen reader.
+
+## F2: the password field's reveal
+
+What changes for a person: "Show" and "Hide" inside the password field no longer stand on a grey tile when the pointer
+is over them or after a tap on a phone; the word stays on the field's own ground. Picture:
+`pictures/s3-f2-signin-390.png`, the password shown, "Hide" at the field's end.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: the grey tile under the pointer was the only change a mouse saw on
+hovering the word; the pointer's hand and the keyboard's focus ring are as before.
+
+## F3: the account's "Sign out"
+
+What changes for a person: "Sign out" at the foot of the account's page is a small quiet button as wide as its words, in
+plain ink on the paper, instead of a red bar across the whole page. It signs out as before; red is left for deleting.
+Picture: `pictures/s3-f3-account-1366.png`.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Its word, its place and its press are as before.
+
+## F4: the sheets' own "Close"
+
+What changes for a person: on the sign-in's sheet and the purchase's sheet, "Close" in the dark band is an underlined
+word in the band's gold, as the export sheet's "Close" is, and no tint appears under it with the pointer. Pictures:
+`pictures/s3-f2-signin-390.png` and `pictures/s3-f4-purchase-1366.png` (the frame round "Close" on the purchase's sheet
+is the keyboard's focus ring, which the sheet puts on its first stop as it opens).
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Escape, the dim ground and the word still close each sheet.
