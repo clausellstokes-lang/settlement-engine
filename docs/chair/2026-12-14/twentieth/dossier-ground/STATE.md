@@ -2,6 +2,46 @@
 
 Each successor writes its part first; the earlier seats' parts stand below, unchanged, as their record.
 
+## DOSSIER GROUND 8
+
+Brief: the seating message of the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`), standing in
+`docs/chair/2026-12-15/twenty-first/seats/` on the record: units G0, G1, C3, G4 in that order; the start file
+`prompts/START-SUCCESSOR.txt` on the record at `15b84bfc` (sha256 `53f5e946...6647f2`, matched).
+
+### UNIT 0: THE BASE (18:00 UTC on 2026-12-15)
+
+The lane's tip read by name, `cafdc61adf94c3b3ce831cc23e16606bb726e6e8`, equal letter for letter to the seating message;
+`npm ci` 0. Base figures DOSSIER GROUND 7's (COMMON point 16 (d)). The chair's file read through X-3: no newer entry names
+this lane.
+
+### G0: THE MERGE OF `lane/draft-actions-2026-12-15` AT `b8a4001c` (18:05 to 18:22 UTC), COMMITTED, NOT PUSHED: A STOP
+
+FIVE MEETINGS, NOT THE ONE THE CHAIR SAW (its build already held both lanes' earlier tips; this lane's tree meets DRAFT
+ACTIONS' bar after DOSSIER GROUND 6's unit A took the bar out of its pin):
+- `src/components/organic/dossierBar.css`, as the chair settled it: the head comment both sides kept; the frame's
+  `padding-left` line kept beside the paint lines.
+- `src/components/generate/WizardOutputToolbar.jsx` (under src, mine to settle): BOTH INTENTS: the three verbs out of the
+  bar and the look's name and quiet Back (DRAFT ACTIONS); the bar in flow, `position: relative`, no seam pin, no
+  hide on scroll (DOSSIER GROUND 6, the owner's word). So `HEADER_SEAM_PX`, the hide-on-scroll state and its hooks go; the
+  prop `isMobile` is no longer read (dropped from the destructuring; callers unchanged).
+- THREE TEST FILES (not under src: HELD for the chair's word): `tests/components/arrowHeader.test.jsx` (the bar's layer read
+  in flow, ours); `tests/components/publicChromeFloor.census.test.js` (the row's surface words ours, its count theirs,
+  chrome 1 to 0); `tests/ui/wizardOutputToolbar.test.jsx` (the two in-flow cases ours; their seam-pin cases go with the pin).
+BY NAME after it: the three settled files and nine more (`dossierBarLive`, `dossierBookmarks`, `draftActionsInTheBox`,
+`savedHeadStripInTheBar`, `createWorkflowRail`, `dossierRailLive`, `dossierBookmarksSide`, `launchPillHostWrap.walker`,
+`editModeVerbsInTheBox`): 152 of 153; THE ONE RED `tests/ui/dossierBookmarks.test.jsx` "the card's line", RED AT THIS
+LANE'S TIP BEFORE THE MERGE by this lane's form (DOSSIER GROUND 6 unit B's `ref={handSheetDark}` on the card's line), not
+re-aimed in G0. Browser, one serial run: 19 of 20; THE ONE RED `e2e/bookmarks-one-spot.spec.js` "one spot ...": a made
+draft's box top 200.8 against the bar's foot 190.8 at 1,440 and 1,920, by this lane's form (C2's 10 px room); C3
+replaces it. `e2e/saved-bar-name-first.spec.js` GREEN 3 of 3.
+
+### G1 MEASURED ON THIS TREE: THE FAULT IS NOT HERE (a STOP, kept stop (8))
+
+A saved page at 1,440, at rest: the bar's box 225, the name 233, the search input 233, the first tab 231; a made draft:
+the bar 224, its first run ("Back") 248.5, the search input 233. The chair's 265 comes from the look's search row (LOOK
+CHROME 1, surface 2: the search as `.lk-page.lk-chrome-search`, its left padding `.lk-page`'s literal `clamp(1rem, 4cqi,
+2.5rem)` in `styles/organicDevices.css`), which is on the join's tree and not on this lane's.
+
 ## DOSSIER GROUND 7
 
 Brief: the seating message of the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`; the chair passed to
