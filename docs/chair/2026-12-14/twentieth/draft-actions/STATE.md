@@ -15,7 +15,7 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
 - BUILT. `GenerateWizard.jsx`: the `draft` Create hands the bookmarks carries `handleBack` ONLY where a mode is set
   (`handleBack: wizardMode ? handleBack : undefined`), one line; nothing of `handleBack`, `requestExit`, `doExit` or the confirm
   moves. `organic/DraftActions.jsx`: where it is handed, the line "Change settings" (`CHANGE_SETTINGS`) after "Forge again" and
-  before "Start over" (`data-draft-action="settings"`), drawn by `BoxVerb` (so in the box and in the phone's "Actions" menu alike,
+  before "Start over" (`data-draft-action="settings"`), drawn by `ActionLine` with its `hint` (so in the box and in the phone's "Actions" menu alike,
   the one part mounted once in whichever holds it), its press `handleBack`, its explanation behind the "?":
   "Back to the form, your settings kept. The current draft is discarded." (`CHANGE_SETTINGS_HINT`). The bar's "Back" is untouched
   here (the rest of S4 takes it out). No file of the bar touched.
@@ -30,6 +30,9 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
   kill list's borderRadius 79 / 77 and boxShadow 62 / 59 (the figures the record gives for (a)'s tip, unmoved);
   `powerKindNameReads` (`src/domain/display/unseenCaptureIds.js` not listed) and `presumptionClasses.walker`
   (`src/components/new/tabs/ViabilityTab.jsx`'s line not banked): files this lane never touched, the base's own. Lint 0.
+- A SLIP OF (i), NAMED AND MENDED IN ITS OWN COMMIT ABOVE `85ed87a0`: the line was first handed through `BoxVerb` with a `title=`
+  (moved into the mark, never a native tooltip), and `tests/domain/guidanceRegistry.walker.test.js`'s census of `title=` read 487
+  against its 486. Drawn now by `ActionLine` with `hint` directly: 486, 23 of 23; `change-settings-line` 2 of 2.
 - WORDS A READER NOW SEES (ordered by the chair at 16:53 and 20:46; old beside new): a draft made from a form, the box and the
   phone's menu: nothing -> "Change settings", "?" -> "Back to the form, your settings kept. The current draft is discarded.".
 

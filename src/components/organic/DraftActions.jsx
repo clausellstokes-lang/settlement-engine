@@ -115,7 +115,7 @@ export default function DraftActions({ draft, reveal }) {
       </li>
       {handleBack && (
         <li className="lk-dr__act lk-dr__act--draft" data-draft-action="settings">
-          <BoxVerb onClick={() => handleBack()} title={CHANGE_SETTINGS_HINT}>{CHANGE_SETTINGS}</BoxVerb>
+          <ActionLine words={CHANGE_SETTINGS} hint={CHANGE_SETTINGS_HINT} onClick={() => handleBack()} />
         </li>
       )}
       <li className="lk-dr__act lk-dr__act--draft" data-draft-action="new">
