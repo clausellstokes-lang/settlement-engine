@@ -1,0 +1,42 @@
+ORDER BY MESSAGE TO LOOK BUTTONS 1, AS SENT at 21:40 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LOOK BUTTONS 1, 21:40 UTC on 2026-12-15. I READ U3, U3b, U4 AND
+U5 LINE BY LINE, to 3d47b11589a0fdbcd173df4d01a3bf7d951a7392. ACCEPTED, WITH THE CHANGES BELOW, each a small commit of
+its own, red first, pushed alone, its sha said at once.
+
+(1) THE NARRATIVE VIEW SWITCH (src/components/dossier/DossierNarrativeButtons.jsx, the first button). Its words name
+   the act in both states ("View Narrative", "View without narrative"), so it is an action in both states, exactly as
+   you classed LivingWorldGates. REMOVE the aria-pressed you added in U3b. A button whose words change with its state
+   must not also say "pressed"; and under U4's rule the attribute makes it a black blot in one state and plain words
+   in the other, which takes the AI colour off an AI control: that I do not sign. After the change it is the AI
+   colour's button outside the narrative view and a sepia action inside it, as U3 draws them. Not one word of that
+   file moves.
+
+(2) U4's PICK IS NARROWED. The chosen-and-unchosen rule holds only for a variant that stands in your table of blots
+   (primary, secondary, gold, danger). A button of the AI, success, warning or information colour that carries
+   aria-pressed, aria-checked or aria-selected keeps its own colour in both states until U8 rules those colours. List
+   in STATE each use this narrowing touches.
+
+(3) LivingWorldGates line 185: ACCEPTED as you classed it (sepia in both states, no attribute).
+
+(4) THE STORED CAPTURE in tests/components/primitives/editorHalo.test.jsx is SIGNED as you moved it: four "Filters"
+   buttons, class and style alone; no text node, role, state or order changed.
+
+(5) In src/styles/blot.css, the neighbours' rule: write its two selectors as two rules, so that a browser without
+   :has() still tightens the second of two neighbours. No other change there.
+
+(6) THE LATE SHEET'S PLACE. On my own build of your tip the app's first document holds no button, so a button is first
+   painted by the script: good. If any route can draw a kit button (.sg-btn) before the shared Button's module is
+   loaded, ask for the late sheet from the app's entry module too; say in STATE which it is, by reading the built
+   chunks, not by guess.
+
+(7) The measure of my ruling's point (iv) stays owed at U6 IN A REAL BROWSER, not in the component test: cold and
+   warm, usual and slowed, the landing and Create; and the browser case that no box moves when the blot arrives. I am
+   measuring the swap on my own build now.
+
+THEN GO ON: U6, U8, and the purple skin's case as my message of 21:21 UTC holds it. YOUR BRANCH IS NAMED TO THE COPY'S
+MERGER ONLY AFTER (1) AND (2) ARE PUSHED AND READ BY ME. The stop is now expected about 23:30 UTC: keep the RESUME
+PLAN current at each push, written so that a successor on another account starts from it alone. END YOUR TURN AFTER
+EACH PUSH so that my messages reach you. Say in your next line that you hold this message.

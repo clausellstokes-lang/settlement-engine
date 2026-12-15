@@ -1007,3 +1007,204 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     line each seat is told to push what passes its gates, to say its tip and to leave its RESUME PLAN current; the
     chair then writes one short entry with the tips. A chair on another account reaches none of these sessions and
     starts from `PICK-UP-HERE.md` beside this file.
+- **X-6 THE OWNER KEEPS THE TWO VOICES, ASKS HOW THE SITE STANDS BESIDE ITS PEERS AND ORDERS THE GALLERY'S FIRST
+  SCREEN WITHOUT BOXES; THE PURPLE BUTTONS BECOME BLOTS TOO; THE FIRST REAL BLOTS ARE PHOTOGRAPHED ON THE CHAIR'S OWN
+  BUILD AND A FAULT IN THE PURPLE ONE IS FOUND; THE HAND-OVER FOR A CHAIR ON ANOTHER ACCOUNT IS SENT TO HIM (written
+  22:05 UTC on 2026-12-15).**
+  - 1. HIS WORDS SINCE X-5 POINT 1 (m), typed in this chair's chat on 2026-12-15 between about 21:15 and 21:52 UTC, in
+    his order, letter for letter (three products he named in (c) are printed as "[a named product]"; nothing else is
+    changed).
+    - (a) "remove the blotched ink button also means the purple ones as" (cut off as typed).
+    - (b) "i think the clash adds a necessary element: Two voices. The arrow and the paintings are theatrical and the
+      sheets are restrained. The barer the sheets get, the louder the header looks beside them.", the last three
+      sentences being the chair's own, quoted by him from its answer on the feel of the site (X-5 point 2 (j)); then:
+      "ultimately we want them to spend more time on the page and to get comfortable with it, but this also helps to
+      lessen the learning curve and familiarity doesnb't it: It suits reading more than fast scanning. A settlement
+      has 24 tabs of dense facts, and the working controls are deliberately quiet.", the last two sentences again the
+      chair's own, quoted.
+    - (c) "so how would you compare this design to something like [a named product], [a named product], [a named
+      product] and other peers in terms of experience?"
+    - (d) "you see how in the attached the sample settlements are formatted with no boxes? i want that emulated for
+      the firstr screen on the gallery when people enter", typed at about 21:52 UTC under the chair's sheet of
+      Create's first screen, whose sample settlements are its "Founding Worlds" entries.
+  - 2. WHAT THE CHAIR ANSWERED AND RULED ON EACH, each told to him in plain words.
+    - (a) THE PURPLE BUTTONS (his (a)). Read as: the buttons of the launch skin become ink blots as every other button
+      does. RULED, amending X-5 point 2 (f): the launch skin keeps its purple ground, its gloss, its gold letters and
+      their shimmer to the value (the owner's own word of X-39 of 2026-11-01); only its straight edge and its square
+      outline go, and its edge is a blot's. Where the letters or the shimmer cannot stay exactly, the seat stops.
+      Ordered to LOOK BUTTONS 1 at 21:18 UTC (`orders/ORDER-2118-LOOK-BUTTONS-1.txt`). Told to him with the other
+      reading named: if he meant that the purple look itself should go, he says so.
+    - (b) THE TWO VOICES (his (b)). AGREED AND RULED: the header's arrow and the page grounds' paintings are not toned
+      down, and the sheets are not stripped further than they now stand; the contrast between the two is kept as the
+      site's character. This binds every seat of the look and of the word pass. On his second point the chair agreed
+      that one form used everywhere shortens the learning, and drew two distinctions that it told him were its own
+      inference and not a measure: a quiet control is easier the second time and harder to find the first time; long
+      time on a page is right while a game master prepares and wrong in the middle of a session. OWED BY THE CHAIR AS
+      THE CHECK: on the built site, the count of presses from a settlement's top to five named facts, and the same in
+      the session mode where the build holds it.
+    - (c) THE COMPARISON WITH PEERS (his (c)). Answered in chat from the chair's training knowledge, with three
+      searches of the web run in generic words (nothing of this product in a query) only to confirm that nothing large
+      had changed. The judgement in our own words: ahead of the named peers on the look and on the first minute;
+      behind them on breadth, on speed at the table and on proven robustness; not the same job as any of them; the
+      nearer peers are the plain generators. Four weaknesses named to him: the speed of scanning across 24 tabs;
+      breadth; nothing has shipped; whether a control reads as something to press. The products' names, the sources
+      and the dated facts stand in the chair's private hand-over alone and in no pushed file.
+    - (d) THE GALLERY'S FIRST SCREEN (his (d)). AGREED: the Founding Worlds' entry is the cleanest listing the site
+      has, and the Gallery's first screen does the same job. DRAWN AT ONCE on the chair's stand-in build with eight
+      sample listings, today beside proposed, desk and phone, and SHOWN TO HIM AT 22:01 UTC IN EIGHT POINTS, HIS TO
+      STRIKE: 1 the box goes (no border, no ground of its own); 2 the picture stands in the Founding Worlds' plate (a
+      hairline and a pale mat); 3 the quiet line under the name is parted by that entry's own separator, not by
+      commas; 4 the description comes directly under that line as reading prose, in the serif at the body's size; 5
+      the line that holds "Curated" and the living world's figure, and the tags, become quiet lines under the prose; 6
+      a hairline, then a quiet foot: the vote as its mark and count alone, no box, the views, the comments, "Copy
+      link" as a link at the right end; 7 nothing on a listing under 14 px; 8 more room between rows, the feet of a
+      row level. KEPT AND TOLD: two columns beside the filters (three across, as on Create, would move the filters
+      into a row above the list: his to say); the picture is the maker's own where there is one and the size's own
+      otherwise, the same picture that becomes the page's ground on the settlement's own page (X-4); the collection
+      pages take the same form. SEATED ON HIS ORDER at 22:02 UTC (point 3).
+    - (e) THE HAND-OVER FOR ANOTHER ACCOUNT, SENT TO HIM AT 21:34 UTC: the decisions file, items 78 to 186, each
+      marked built, ordered or drawn (he strikes by number); the opening message for the next chair; the private zip.
+      None of the three is pushed. A refreshed zip goes to him at the stop.
+    - (f) THE LINK'S SIGN AND THE LIBRARY'S SHEET (X-5 point 9 (a) and (b)): drawn and sent to him before this entry;
+      no word of his on either yet; neither is seated.
+  - 3. SEATED SINCE X-5, each tip read by name in the same step, the count of this chair's sessions read first, each
+    seating message checked and sent as it stands in `seats/`.
+    - (a) DRAFT ACTIONS 8, at 21:18 UTC on `lane/draft-actions-2026-12-15` at
+      `971e242e84ed49bdacc56460fa4936f0c9da5a71`, the successor of DRAFT ACTIONS 7 (`seats/SEAT-DRAFT-ACTIONS-8.txt`).
+    - (b) SITE-PAGE GALLERY 12 (security class by guarantee), at 22:02 UTC on `lane/site-page-gallery-2026-12-08` at
+      `02ffcbe995107b1b106209bbdc5271fd13ed1d57` (`seats/SEAT-SITE-PAGE-GALLERY-12.txt`): ONE UNIT, the listing's form
+      of 2 (d), on the first screen and on every collection page that draws the same listing. A listing shows of a
+      settlement exactly what it shows today; no word changes but the separators; no button, no filter, nothing of the
+      settlement's own page is its.
+    - (c) EIGHT PLACES OF THE TEN ARE OCCUPIED; two are left empty on purpose, the allowance being near its line.
+      Twenty-seven seatings since X-1.
+  - 4. CLOSED OR BUILT SINCE X-5, each as its seat said it and as the chair read it.
+    - (a) DRAFT ACTIONS 7 closed at `7bb327463a48fa7597f6330a09d7d991ff9fb0f6` (S3 at
+      `2573d6ee15c39a4e9ad83bb7d9e8fbb2a48cf8c0`, its sheet rewritten whole at
+      `e339d201f7cfa7bdcef31f15d6fb78c705f6879a`).
+    - (b) DRAFT ACTIONS 8: (0) at `b3480b578814d3dd5f456e622a939ae7da0e468a`, THE ACTION LINE DRAWN AS A SECTION LINK
+      (no underline at rest; the links' own underline under the pointer and on the keyboard's focus; a quiet or
+      unavailable line never underlined), its browser case red first; S4 (i) at
+      `85ed87a0d106795074b8185d890a6f1c8fcd7af5` with its mend at `bea3f6e1dbf10577b8bc8780f4eee6a40f4189e4`: "Change
+      settings" drawn only where a form stands to go back to, after "Forge again" and before "Start over", by Create's
+      own way back and its confirm, its hint "Back to the form, your settings kept. The current draft is discarded."
+      behind the mark. READ LINE BY LINE AND ACCEPTED (`orders/ORDER-2151-DRAFT-ACTIONS-8.txt`); its one choice kept:
+      an action line takes the underline on the keyboard's focus although a section link takes none, and a section
+      link's own focus sign belongs to the links' seat.
+    - (c) LOOK BUTTONS 1: U1 `acd03b9b81a1959fd4d7d1ab2bcca94d37813486`, U2
+      `f00a7644ad0bd8aa823849bc4663d2210caf8dd6`, U3 `49719309d5055a78dc41f41d7b52f0f47a414917`, U3b
+      `4bbc682ce78cc4181d752a343fb0461e18bb47eb`, U4 `a9b0510bf4645f7e42baa6c161b6d0367a93a4f8`, U5
+      `3d47b11589a0fdbcd173df4d01a3bf7d951a7392`, U6 `2fd950590a153e890d03132c3ba446994aafc9c0`. THE SHARED BUTTON IS
+      A BLOT: its tables of inks (the main one gold with ink words; the second and the gold one sepia; the danger one
+      red; an inert one a wash; of a pick, the chosen one black and the unchosen plain words); a button with a class
+      or a ground of its own keeps today's look; the kit's main and plain buttons are drawn by the same sheet; and THE
+      LATE SHEET: the blot's rules and shapes are asked for by the page's script after the first paint (the ruling of
+      X-5 point 2 (g)), a button being today's box in its new ink until they arrive and wherever they never arrive.
+      READ LINE BY LINE to U6. ACCEPTED WITH CHANGES ORDERED at 21:40 UTC (`orders/ORDER-2140-LOOK-BUTTONS-1.txt`):
+      the pressed state that U4 added to the narrative's view switch comes out (its words name the act in both states,
+      and under the pick's rule the state would take the control's own colour off it; not one word of that file
+      moves); the pick's rule is narrowed to the table's four variants; one stored capture signed (four buttons, class
+      and style alone); the neighbours' rule written so that a browser without the newer selector loses nothing. THE
+      LANE IS NAMED TO NO JOINER BEFORE THOSE CHANGES AND THE POINTS OF 6 (c) ARE PUSHED AND READ.
+    - (d) DOSSIER GROUND 9: the frame's group at `7c91ecfce699c51508b4494b0873da6c67451dba` merged into its lane at
+      `f440710ab802cd38a1704c9ab96cfefac1a461f7`, one meeting (one constant, one declaration kept, every other line of
+      both sides kept). By its report: 208 of 212 unit cases by name; in the browser 62 pass and 32 are red, EVERY ONE
+      RED AT THE FRAME'S TIP ALONE, case for case with the same message: the box's folds or its new classes 11, the
+      corner card's removal 4, the bar in flow without its way back 2, the name's edge 2, the dark's foot 4, the
+      ground's presence controls 9; its STATE lists each. Nothing re-aimed. It goes on to the joint.
+  - 5. THE JOIN. The joined tree's pushed tip is unchanged at `8a78c5af15727cd529278f32aa1874c5c1155caf`; batch five
+    (72 the frame's group at `7c91ecfce699c51508b4494b0873da6c67451dba`, 73 the panels' lane, 74 the site's pages'
+    group) is made and its one security run was going when this entry was written. MEASURED BY ANCESTRY AT 21:28 UTC:
+    the frame's group at its tip holds S1, S2 (a), the next steps' lane, the box's folds and the draft actions' lane
+    at `d2455902e4bb546944b92a169d18463912be8d73`; it holds neither S3, nor (0), nor S4 (i), nor the ground's
+    wandering edge; the joined tree's pushed tip holds none of them. The site's pages' group at
+    `79746ef8239fc6336beb9ec3882ab23aa33ffdd0` does not yet hold the Gallery's lane at
+    `02ffcbe995107b1b106209bbdc5271fd13ed1d57` (its seat's session shows that merge made and its security run going).
+    THE NAME'S LEFT EDGE (X-4 point 2 (h)) LEFT THE GROUND'S LIST UNBUILT: it is for the seat of X-5 point 9 (d).
+  - 6. THE CHAIR'S OWN BUILD AND ITS MEASURE OF THE BLOTS.
+    - (a) The buttons' lane at U5 was merged into the chair's scratch clone IN ITS WORKING TREE ALONE (nine files met;
+      eight kept as the clone had them, the seat having changed none of them since its cut, and one taken as the
+      seat's; nothing committed, no hook skipped), built, served and photographed; the merge was then undone. The
+      scratch clone is never pushed.
+    - (b) MEASURED IN A REAL BROWSER ON A LOCAL SERVER, at 1440 by 900 and at 390 by 844: every button drawn as a blot
+      on the landing (6 of 6), the prices' page (7 of 7), Create's first screen (4 of 4), a made draft (1 of 1) and
+      the Library (5 of 5); with the late sheet's request refused, none drawn as a blot and the plain form holding on
+      every page; no box differing between the plain form and the blot on the landing, the prices' page, Create and
+      the Library; no sideways scroll. On a local server the sheet arrived before the first paint on every page; the
+      seat's own measure on a slowed line stays owed. NOT REACHED: Create's form (the script's control does not stand
+      in this build) and any signed-in page.
+    - (c) THE FAULT FOUND: with the late sheet applied THE LAUNCH SKIN'S GOLD LETTERS WERE NOT PAINTED. On the prices'
+      page the plan's button showed its purple blot and its small note alone, its act's word gone; lower on the page
+      two buttons whose letters are a price showed no price. The cause as measured: the letters are the button's own
+      ground clipped to its text, and the blot's ground, drawn by a part of the button's own beneath it inside the
+      button's own stacking context, lay over them. STOPPED BY MESSAGE at 21:47 UTC
+      (`orders/ORDER-2147-LOOK-BUTTONS-1.txt`); the seat had found the same fault and cause itself and had pushed its
+      cure in U6 before that message reached it (the launch skin's blot opens no context of its own, so its ground
+      lies beneath the button's). READ, AND HELD OPEN by the order of 21:50 UTC
+      (`orders/ORDER-2150-LOOK-BUTTONS-1.txt`): the seat's browser case hides the letters and proves only the ground,
+      so it would have passed on the faulty tip, and a case that reads the letters' gold is owed, proved red by
+      planting the old rule; the cure moves the ground into the context around the button, where an ancestor that
+      paints a ground of its own and opens no context would cover it, so every route that holds a launch-skin button
+      is counted, named and read in a browser, and the cure's form changes where one fails; the same class of fault is
+      looked for in every other skin.
+    - (d) SHOWN TO THE OWNER at 21:48 UTC, today beside the real blot, the faults named first: the landing, Create's
+      first screen, the prices' page with the fault, the purple button close, the Library signed out. The chair's
+      judgement told to him: the gold blot is right as built; the sepia blots on the Library read heavy and want a
+      lighter middle (the seat is asked for the contrast's measure before the value is ruled); those blots still stand
+      inside the Library's old boxed cards, its own sheet being unbuilt.
+  - 7. THE ORDERS BY MESSAGE since X-5, each letter for letter in `orders/`: to LOOK BUTTONS 1
+    `ORDER-2118-LOOK-BUTTONS-1.txt`, `ORDER-2140-LOOK-BUTTONS-1.txt`, `ORDER-2147-LOOK-BUTTONS-1.txt` and
+    `ORDER-2150-LOOK-BUTTONS-1.txt`; to DRAFT ACTIONS 8 `ORDER-2151-DRAFT-ACTIONS-8.txt`.
+  - 8. THE CHAIR'S OWN ERRORS SINCE X-5 (rule 18), each corrected to the owner by name where it had been said to him.
+    - (a) Three messages carried an hour ahead of their sending (labelled 21:21, sent 21:18; labelled 21:55, sent
+      21:50; labelled 21:52, sent 21:51); each is filed under its sending's minute.
+    - (b) The decisions file's first draft marked as built and merged six pieces that stand in the frame's group and
+      not in the joined tree, and one piece that is not built at all; found by the chair's own measure of ancestry and
+      corrected before the file was sent.
+    - (c) The stop's hour, told to him as 23:15 UTC and then as about 23:35 UTC, was told again as nearer 00:30 UTC on
+      2026-12-16 when the pace was read a third time.
+    - (d) The chair's first sheet of the Library "as today" was taken at an address the older build does not serve and
+      showed another page; seen at the chair's own look, retaken at the right address and never sent.
+    - (e) The chair's stop of 21:47 UTC was written before it had fetched the seat's lane again; the seat's cure was
+      already pushed. The points that stand were restated at 21:50 UTC.
+  - 9. OWED. X-5 point 9 stands whole, with these changes and additions.
+    - (a) BEFORE THE BUTTONS' LANE IS NAMED TO THE JOIN: the changes of 4 (c) and the points of 6 (c), pushed and
+      read; its eighth unit (the pages' own buttons); the measure of the plain box's time on a slowed line.
+    - (b) THE FRAME'S REDS (4 (d)): one seat on the frame's group AFTER the draft actions' S4 and the ground's joint
+      stand in it, re-aiming each of the 32 browser cases to the ruled form, red first, each moved pin signed by the
+      chair; no case deleted, no guard weakened.
+    - (c) TO THE FRAME'S JOINER, as its next batch: the draft actions' lane at the tip the chair has read
+      (`bea3f6e1dbf10577b8bc8780f4eee6a40f4189e4` when this entry was written) and the ground's lane once its joint is
+      pushed and read. TO THE SITE'S PAGES' JOINER: the Gallery's lane once SITE-PAGE GALLERY 12's unit is pushed and
+      read.
+    - (d) TO THE OWNER FROM THE CHAIR'S OWN HAND, added: the count of presses of 2 (b); the Library's campaigns view
+      and its mended empty and signed-out sheets; real pictures of Create's form and of a signed-in page with the
+      blots.
+    - (e) THE RULINGS OWED of X-5 point 9 (g) stand, with: the sepia blot's middle value; how the header's painted
+      menu answers the pointer (the chair's pick, told to him: the word's patch of the painting darkens; real letters
+      only if he has the arrow painted again without its words); three columns or two on the Gallery's first screen,
+      his to say.
+    - (f) X-5 point 9 (c), THE GALLERY'S NEXT SEAT, now follows SITE-PAGE GALLERY 12 on the same lane: the visitor's
+      page and the comments, after his striking, on the listing's new form.
+  - 10. THE TIPS, each read by name in the step that wrote this entry. The draft actions' and the buttons' tips in
+    this table lie beyond the commits the chair has read (4 (b) and 4 (c)): what lies beyond is not yet read.
+
+| seat | lane | tip read by name at 22:04 UTC |
+|---|---|---|
+| FIFTH JOIN 14 (batch five made, its one security run going) | `lane/fifth-join-2026-12-13` | `8a78c5af15727cd529278f32aa1874c5c1155caf` |
+| FIFTH JOIN C 2 | `lane/fifth-join-c-2026-12-15` | `ee4c3f110338b9d0ae430f5c2822ec1edf6cb8a1` |
+| FIFTH JOIN D 2 (a batch in work) | `lane/fifth-join-d-2026-12-15` | `79746ef8239fc6336beb9ec3882ab23aa33ffdd0` |
+| DRAFT ACTIONS 8 (in work) | `lane/draft-actions-2026-12-15` | `c590ad8d90a55553a95be3e7edd2297ee325e040` |
+| LOOK BUTTONS 1 (in work) | `lane/look-buttons-2026-12-15` | `a369cba73165a6fa22b987fd2964b38ba1a0e512` |
+| DOSSIER GROUND 9 (in work) | `lane/dossier-ground-2026-12-14` | `f440710ab802cd38a1704c9ab96cfefac1a461f7` |
+| LOOK PANELS 8 (in work) | `lane/look-panels-2026-12-14` | `05bee80b1ddaff8c9978b96caea0b68fd44b4525` |
+| SITE-PAGE GALLERY 12 (seated 22:02 UTC) | `lane/site-page-gallery-2026-12-08` | `02ffcbe995107b1b106209bbdc5271fd13ed1d57` |
+| BOX FOLDS 1 (built) | `lane/box-folds-2026-12-15` | `0407b579b48a4bf012d430d19ab70f81981ce662` |
+| NEXT STEPS 2 (built) | `lane/next-steps-2026-12-15` | `64e93ac632c4b852d154db4c260c4693707707ad` |
+| FRAME WORDS 1 (built) | `lane/frame-words-2026-12-15` | `f93b55df335c5be83b5d71ef1ef26d57b4908368` |
+| SITE-PAGE LANDING 11 (built) | `lane/site-page-landing-2026-12-08` | `2e41988b243b81c2c393e6f1ba611820b3358aec` |
+| SITE-PAGE CREATE FIRST 9 (built) | `lane/site-page-create-first-2026-12-08` | `86772da5ce707e445702546133aed3b2ae39d46a` |
+| SITE-PAGE COMPENDIUM (as it stood) | `lane/site-page-compendium-2026-12-08` | `ad70e15f3e000e04296266fb4c9dba9b9825e7f3` |
+
+  - 11. WHAT THE CHAIR CHANGED THAT IT DID NOT MAKE: nothing. The chair pushed nothing but its record.
+  - 12. THE STOP. As X-5 point 12. The seats were told to expect it within about two hours of this entry.

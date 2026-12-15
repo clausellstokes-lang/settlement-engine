@@ -1,0 +1,52 @@
+ORDER BY MESSAGE TO LOOK BUTTONS 1, AS SENT at 21:47 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LOOK BUTTONS 1, 21:47 UTC on 2026-12-15. A STOP ON THE LAUNCH
+SKIN, FOUND BY MY OWN MEASURE ON YOUR TIP 3d47b11589a0fdbcd173df4d01a3bf7d951a7392. I merged your branch at that tip
+into my trial copy, built it and photographed the Pricing page in a real browser at 1440 by 900, once with the late
+sheet and once with the sheet's request refused.
+
+WHAT IS SEEN. With the late sheet applied, the launch skin's gold letters are NOT PAINTED. On Pricing the plan's
+button shows the purple blot and the small "Available at launch" note alone: the word "Subscribe" is gone. Lower on
+the same page the two buttons whose letters are a price show the purple blot and the note alone: the price is gone.
+With the sheet refused, the same three buttons show their letters as today. The box's measure is the same in both (202
+by 69, 216 by 45): nothing moves; only the letters are lost.
+
+WHAT I MEASURED AS THE CAUSE (yours to confirm). The letters are painted by the button's own background, clipped to
+its text (computed background-clip: text, border-box; color transparent). The blot's ground is the button's ::before
+at z-index -1 inside the button's own isolated stacking context. An element's own background, its text-clipped layer
+included, is painted beneath its negative z-index children, so the ground lies over the letters.
+
+THE RULE. By my order of 21:18 the launch skin keeps its purple ground, its gloss, its gold letters and its shimmer
+EXACTLY; where they cannot stay, you stop. This is that stop, and it stands before U6, U8 and anything else: a button
+that shows no price and no act goes to no merger.
+
+ORDERED, as one small commit, red first, its sha said at once:
+(1) A case that fails on today's tip: the launch skin's letters are painted above the blot's ground. A jsdom case
+   cannot see paint, so pin it where it can be seen: a real-browser case in the repository's own browser suite that,
+   with the late sheet applied, reads the colour of a pixel inside a letter of a launch-skin button and finds the
+   letters' gold, not the ground's purple; and beside it a component case that pins the structure you choose (the
+   letters' layer is not beneath the ground).
+(2) The cure is yours in form, within these bounds: not one word moves; the letters' gradient, its angle, its stops
+   and the shimmer's motion are the same to the value; the box is the same to the px with and without the sheet (the
+   measure of no box moved holds); the plain form, where the sheet never arrives, is exactly today's; no inline
+   script, no handler, no header changed; no ceiling edited.
+(3) Count every other use of the launch skin in the tree and say the count; the two price buttons on Pricing are among
+   them.
+(4) Look for the same class of fault in every other skin whose letters or marks are painted by the button's own
+   background or by a pseudo-element of its own (a text-clipped ground, a sheen drawn by ::after): say by name which
+   you found and which you did not.
+
+ALSO SEEN, NOT A STOP, for your U8 list: on the Library, signed out, the sepia blots ("Sign in", "Visit" with a town's
+name) read heavy, a dark brown blur under dark words. Say at U8 what the sepia's middle value is against the paper,
+and whether the words pass 4.5 to 1 on the blot's middle and on its faded edge.
+
+MY OWN MEASURES ON THAT BUILD, for your U6 (a local server, so no network delay; your slowed measure stays owed):
+landing 6 buttons of 6 drawn as blots, Pricing 7 of 7, Create 4 of 4, a made draft 1 of 1, the Library 5 of 5; with
+the sheet refused, 0 drawn as blots on every page and the plain form holds; 0 boxes differ between plain and blot on
+landing, Pricing, Create and the Library; no sideways scroll at 1440 or at 390.
+
+The order of 21:40 stands in full (its changes (1) and (2) before or beside this one, as you judge the smaller diff).
+The branch is named to the copy's merger only after this stop is cured and read by me. Say in your next line that you
+hold this stop.

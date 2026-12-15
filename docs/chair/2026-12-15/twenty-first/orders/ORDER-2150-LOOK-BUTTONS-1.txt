@@ -1,0 +1,40 @@
+ORDER BY MESSAGE TO LOOK BUTTONS 1, AS SENT at 21:50 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LOOK BUTTONS 1, 21:55 UTC on 2026-12-15. I READ U6 AT
+2fd950590a153e890d03132c3ba446994aafc9c0 LINE BY LINE. It crossed my stop of 21:47: you found the same fault and the
+same cause yourself and cured it before my message reached you. The stop is LIFTED AS TO THE FAULT SEEN; these points
+of it STAND, and one is new.
+
+(A) THE PIXEL CASE IS STILL OWED (my 21:47 point (1)). Your G1 hides the launch skin's letters and proves the dark
+ground beneath their box: it would have passed on the faulty tip, where the ground lay over the letters. The only pin
+on the letters is a pattern read of the sheet. Add the case that sees them: with the late sheet applied, a launch-skin
+button's letters are painted in their gold (read pixels inside the letters' box WITHOUT hiding them: the lightest
+pixel is the letters' gold, far above the ground's dark), and prove it red by planting the old rule (isolation back on
+the launch skin), then take the plant out.
+
+(B) NEW, THE CURE'S OWN RISK. With isolation off, the launch skin's patch is drawn at z-index -1 in the context AROUND
+the button. Any ancestor between that context's root and the button that paints a ground of its own and opens no
+context paints OVER the patch: the button would then show gold letters on pale paper, which is worse than a square.
+Your G1 proves this does not happen for the first buttons in view on the landing, Create and Pricing. It proves
+nothing for the two price buttons lower on Pricing, nor for any other page.
+ORDERED: (i) count every use of the launch skin in the tree and name the route of each (my point (3)); (ii) a browser
+case that, on every one of those routes the suite can reach, scrolls each launch-skin button into view and reads both
+the letters' gold and the ground's purple beside the letters; (iii) say for the routes the suite cannot reach (a
+signed-in page, a pop-up) what stands between the button and its context's root, read from the source. Where any
+fails, or where you judge the form fragile, change the cure's form; one candidate, yours to weigh: let the button's
+own parent open the context (a rule on the parent that holds a launch-skin button), so that no ancestor's ground can
+come between the patch and the button, with today's rule as the fallback where a browser lacks that selector. The
+bounds of my 21:47 point (2) hold for any form.
+
+(C) My 21:47 point (4) stands: the same class of fault in any other skin whose letters or marks are painted by the
+button's own background or by a pseudo-element of its own.
+
+(D) U6's swap case and G2 to G4 are ACCEPTED as read. Owed from U6 still: the cold and warm, usual and slowed measure
+of how long a plain box is seen (my ruling of 21:05), with its figures in your STATE.
+
+(E) The order of 21:40 stands: its changes (1) and (2) are still owed and still gate the branch's naming to the copy's
+merger, together with (A) and (B).
+
+Say in your next line that you hold this message.
