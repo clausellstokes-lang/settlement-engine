@@ -1,4 +1,32 @@
-# FIRST SCREEN 2: STATE (lane `lane/first-screen-2026-12-14`)
+# FIRST SCREEN 3: STATE (lane `lane/first-screen-2026-12-14`)
+
+Seat: FIRST SCREEN 3, a builder of the twentieth chair, the successor on this lane (the bookmarks' step 2, the look). Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-FIRST-SCREEN-3.txt` on the chair's record at
+`577d96159e1645b69820a9e260ccee449adbfe0e` (sha256 `32b734bb94300b77751379a8efa1b735628c0020a9f5cb6afcbeb7408c58e807`, matched
+at seating). It binds `START-FIRST-SCREEN-2.txt` by pointer (its words on pictures replaced by T-32 point 3), with T-26, T-30
+point 3, T-31 point 5, T-32 points 3, 4, 7 and 8 and T-33 point 3. FIRST SCREEN 1 and 2 are CLOSED; FIRST SCREEN 2's STATE
+stands below, whole, as this seat's record goes on.
+
+## FIRST SCREEN 3: WHERE THE LANE STANDS (00:47 UTC on 2026-12-15)
+- UNIT 1, THE BASE: DONE (below).
+- UNIT 1b, STEP 3'S FIRST PAINT: next.
+- UNIT 2, THE MEETING WITH THE GROUND: waits for the chair's sha by message; until then step 2's cases written red first.
+- UNIT 3, STEP 2, THE LOOK; UNIT 4, ITS PICTURES; UNIT 5, THE CLOSE: not begun.
+- RESUME PLAN, until this seat writes its own: the units of `START-FIRST-SCREEN-3.txt` in its order, from the first not marked
+  DONE above; the details of each in FIRST SCREEN 2's RESUME PLAN at this file's foot (its points 3 (a) and 4).
+
+## FIRST SCREEN 3: UNIT 1, THE BASE (00:38 to 00:47 UTC), at the lane's tip `559a5727be70cb83640573549b4ed5fd57381d6d`
+The tip read by name (`git fetch` of the lane, `git rev-parse`) equals the seating message's, and the checkout's HEAD equals it.
+| What | Result |
+|---|---|
+| `npm ci` | exit 0 |
+| `typecheck:ratchet`, `typecheck:domain:strict`, `lint` (each through `scripts/gate-tail.sh`) | exit 0 each |
+| `tests/ui/dossierBookmarks.test.jsx`, `dossierBookmarksSide.test.jsx`, `sectionListLive.test.jsx`, `dossierRailLive.test.jsx`, `dossierFrameSwitch.test.jsx`, `frameFloatingPanel.test.jsx`, `tests/design/organicSectionList.test.jsx` | 7 files, 91 tests, green |
+| `e2e/dossier-bookmarks.spec.js`, `e2e/frame-floating-panel.spec.js` | 5 of 5 green |
+Browser cases through a scratch config outside the repository (`/opt/pw-browsers/chromium`, traces off, one worker), never
+committed.
+
+# FIRST SCREEN 2's RECORD (closed at its line; kept whole)
 
 Seat: FIRST SCREEN 2, a builder of the twentieth chair, the successor on this lane. Start file
 `docs/chair/2026-12-14/twentieth/prompts/START-FIRST-SCREEN-2.txt` on the chair's record at
