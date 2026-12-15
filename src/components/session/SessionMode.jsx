@@ -60,8 +60,6 @@ const INK = swatch['#1B1408'];
 const BODY = swatch['#3A2F18'];
 const MUTED = swatch['#9C8068'];
 const BORDER = swatch['#E8D9B0'];
-const GREEN = swatch['#4A7A3A'];
-const SLATE = swatch['#5A6E82'];
 const AMBER = swatch['#D08020'];
 
 const serif = '"Crimson Text", Georgia, serif';
@@ -391,8 +389,10 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
           {npcs.length > 0 && (
             <VoicesAudience value={sessionVoices}>
             <section id="sf-session-npcs" aria-label="Key NPCs">
-              <SectionTitle>The people at the table&apos;s elbow</SectionTitle>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 8 }}>
+              {/* THE NEW LOOK (part 5.6): each person an entry of the kit, the name the lead with the power run in, the
+                  office, the quote, the temperament and the two labelled lines under it; every word as before. */}
+              <SectionHead headCase="today">The people at the table&apos;s elbow</SectionHead>
+              <div className="lk-session-people">
                 {npcs.map((n, i) => {
                   const p = n?.personality;
                   // X-48: the temperament, never the nervous habit (`tell`), which prints nowhere.
@@ -400,25 +400,17 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
                   const goal = typeof n?.goal === 'object' && n.goal ? (n.goal.short || n.goal.long) : n?.goal;
                   const secret = n?.secret && typeof n.secret === 'object' ? n.secret.what : n?.secret;
                   return (
-                    <Card key={i} accent={GREEN}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                        <span style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: INK }}>{n?.name || 'Unnamed'}</span>
-                        <span style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: MUTED, flexShrink: 0 }}>PWR {n?.power || 0}</span>
-                      </div>
-                      {(n?.role || n?.title) && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginBottom: 3 }}>{officeAsHeld(n) || n.title}</div>}
+                    <Entry key={i} name={n?.name || 'Unnamed'} particulars={<>PWR {n?.power || 0}</>}>
+                      {(n?.role || n?.title) && <p className="lk-secondary">{officeAsHeld(n) || n.title}</p>}
                       {/* THE CARD'S ONE QUOTE (S-G1), as the dossier's person card carries it */}
                       <CardVoice kind="person" id={personCardId(n)} dm={false} />
-                      {temperament && <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.45 }}>{temperament}</div>}
+                      {temperament && <p>{temperament}</p>}
                       {/* "Wants" reads the same way here as on the dossier NPC card and
-                          as the SECRET label directly below: a bold inline label, no
-                          colon, the want as ordinary body copy after it. */}
-                      {goal && <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.45 }}><span style={{ fontWeight: 800 }}>Wants</span> {goal}</div>}
-                      {secret && (
-                        <div style={{ marginTop: 4, fontSize: proseFontSize(FS.xs, mobile), color: SLATE, lineHeight: 1.45 }}>
-                          <span style={{ fontWeight: 800, letterSpacing: '0.06em', fontSize: chromeFontSize(FS.nano, mobile) }}>SECRET</span> {secret}
-                        </div>
-                      )}
-                    </Card>
+                          as the SECRET label directly below: a label, no colon, the want
+                          as ordinary body copy after it. */}
+                      {goal && <p><span className="lk-entry__label">Wants</span> {goal}</p>}
+                      {secret && <p><span className="lk-entry__label">SECRET</span> {secret}</p>}
+                    </Entry>
                   );
                 })}
               </div>

@@ -191,3 +191,28 @@ describe('the session screen\'s list of the DM\'s rites in the new look', () => 
     expect(RAW_HEX.test(styles), 'no raw colour').toBe(false);
   });
 });
+
+describe('the session screen\'s people in the new look', () => {
+  test('a section head the list reads; each person an entry of the kit; every word as before, the tell never printed', () => {
+    const npcs = [
+      { name: 'Serah Voss', role: 'Captain of the Watch', power: 85,
+        personality: { dominant: 'iron-spined', tell: 'taps her scabbard when lying' },
+        goal: { short: 'hold the wall at any cost' }, secret: { what: 'owes a debt to smugglers' } },
+      { name: 'Old Tam', role: 'Innkeep', power: 20 },
+    ];
+    const { container } = render(<SessionMode settlement={town({ npcs })} saveId="11" onClose={() => {}} />);
+    const section = container.querySelector('#sf-session-npcs');
+    expect(section.querySelector('h2.lk-sechead__text').textContent).toBe('The people at the table\'s elbow');
+    const entries = [...section.querySelectorAll('.lk-entry')];
+    expect(entries.length).toBeGreaterThan(0);
+    const serah = entries.find((e) => e.querySelector('.lk-entry__name').textContent === 'Serah Voss');
+    expect(serah.querySelector('.lk-entry__parts').textContent).toBe('PWR 85');
+    expect(serah.textContent).toContain('iron-spined');
+    expect(serah.textContent).toContain('Wants hold the wall at any cost');
+    expect(serah.textContent).toContain('SECRET owes a debt to smugglers');
+    expect(serah.textContent.includes('taps her scabbard'), 'the tell printed').toBe(false);
+    expect(boxedInline(section).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    const styles = [section, ...section.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
+    expect(RAW_HEX.test(styles), 'no raw colour').toBe(false);
+  });
+});

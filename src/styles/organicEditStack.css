@@ -165,3 +165,6 @@
 .lk-session-war { padding: 0.45rem 0 0; border-top: 1px solid var(--_hairline); }
 .lk-session-war__label { margin-right: 0.4rem; font-weight: 700; color: var(--_ink-strong); }
 .lk-session-war__label.is-grave { color: var(--_rubric); }
+/* The session's people (5.6): entries of the kit, two abreast where the column holds them. */
+.lk-session-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); column-gap: 1.5rem; }
+.lk-session-people > .lk-entry { border-top: 1px solid var(--_hairline); }
