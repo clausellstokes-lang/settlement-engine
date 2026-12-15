@@ -80,7 +80,12 @@ export const DEFAULT_DISPLAY_PREFS = Object.freeze({
   // the MACHINE, never generator input on its own — what reaches the composer
   // is always the knob value standing in the form when the DM generates.
   instantKnobPins: Object.freeze({ realmSize: false, tone: false, mapKind: false }),
+  // FIRST SCREEN 2 (T-26 point 2 (j), signed in point 3): the side the dossier's bookmarks stand on, 'left' or 'right'.
+  bookmarksSide: 'left',
 });
+
+/** The bookmarks' side as stored: 'right' only where the stored word is 'right'; anything else, or nothing, reads 'left'. */
+export const bookmarksSideOf = (prefs) => (prefs?.bookmarksSide === 'right' ? 'right' : 'left');
 
 /** The closed pinnable-knob vocabulary (the three basic knobs; the magic knob
  *  is a mandatory modal question and cannot be pinned by design). */
@@ -121,6 +126,9 @@ export const createDisplayPrefsSlice = (set, get) => ({
    * @param {unknown} knob one of 'realmSize' | 'tone' | 'mapKind'
    * @param {unknown} pinned
    */
+  setBookmarksSide: (side) =>
+    set(state => { state.displayPrefs.bookmarksSide = side === 'right' ? 'right' : 'left'; }),
+
   setInstantKnobPin: (knob, pinned) =>
     set(state => {
       if (typeof knob !== 'string' || !PINNABLE_KNOBS.has(knob)) return;

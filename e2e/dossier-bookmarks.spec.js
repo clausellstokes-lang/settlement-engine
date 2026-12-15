@@ -29,6 +29,10 @@ function measure() {
   const walk = document.createTreeWalker(column, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     if (!n.textContent.trim()) continue;
+    // a word not seen at rest (a hint drawn at no strength until hovered) is not a word under the bookmarks
+    let seen = true;
+    for (let e = n.parentElement; e && e !== column; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.opacity === '0' || cs.visibility === 'hidden') { seen = false; break; } }
+    if (!seen) continue;
     const range = document.createRange();
     range.selectNodeContents(n);
     if ([...range.getClientRects()].some(meets)) under.push(n.textContent.trim().slice(0, 24));
@@ -124,6 +128,47 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
     const floor = await page.evaluate(() => ({ rail: getComputedStyle(document.querySelector('aside.lk-dr')).display, row: getComputedStyle(document.querySelector('.lk-sl-jump')).display,
       margin: document.querySelector('.lk-dr-frame').classList.contains('lk-dr-frame--margin') }));
     expect(floor).toEqual({ rail: 'none', row: 'flex', margin: false });
+    expect(faults).toEqual([]);
+  });
+
+  test('THE RIGHT SIDE, chosen in "Preferences" (line (j)): mirrored, beside the column, clear of the scroll buttons and the card of next steps', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await makerPage(page);
+    const town = page.url();
+    await page.goto('/account?section=preferences');
+    await page.getByRole('radio', { name: 'Right side' }).check();
+    await page.goto(town);
+    await expect(page.locator('.lk-dr-frame--right')).toHaveCount(1);
+    const faults = [];
+    /** The panel's box against every pinned part at the window's right that is not the site's header or the page's foot. */
+    const corner = () => page.evaluate(() => {
+      const panel = document.querySelector('aside.lk-dr').getBoundingClientRect();
+      const hits = [];
+      for (const el of document.querySelectorAll('body *')) {
+        const cs = getComputedStyle(el);
+        if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
+        const b = el.getBoundingClientRect();
+        if (b.width === 0 || b.height === 0 || b.width > window.innerWidth / 2 || b.left < window.innerWidth / 2) continue;
+        if (Math.min(b.right, panel.right) - Math.max(b.left, panel.left) > 0 && Math.min(b.bottom, panel.bottom) - Math.max(b.top, panel.top) > 0) hits.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 30)}`);
+      }
+      return hits;
+    });
+    for (const [width, height] of WINDOWS) {
+      await page.setViewportSize({ width, height });
+      for (const y of [0, 900]) {
+        await scrollTo(page, y);
+        const m = await page.evaluate(measure);
+        if (m.rail.left < m.column.right - 0.5) faults.push(`${width} at ${y}: the rail's left ${m.rail.left} before the column's right ${m.column.right}`);
+        if (m.under.length) faults.push(`${width} at ${y}: under the bookmarks: ${m.under.join('; ')}`);
+        const hits = await corner();
+        if (hits.length) faults.push(`${width} at ${y}: the panel meets ${hits.join(', ')}`);
+      }
+      await page.locator('.lk-dr > details > summary').click();
+      const h = await page.evaluate(measure);
+      if (Math.abs(h.column.left - h.frame.left) > 1 || Math.abs(h.column.width - h.frame.width) > 1) faults.push(`${width} hidden: the column ${h.column.left}+${h.column.width} in the frame ${h.frame.left}+${h.frame.width}`);
+      if (h.under.length) faults.push(`${width} hidden: under the ribbon: ${h.under.join('; ')}`);
+      await page.locator('.lk-dr > details > summary').click();
+    }
     expect(faults).toEqual([]);
   });
 

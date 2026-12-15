@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
+import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
@@ -66,7 +67,7 @@ const standsAsRail = (el) => !!el && el.isConnected && getComputedStyle(el).disp
  * dossier's card round the frame is handed, as two custom properties, how far its head runs down (to the frame's top) and how wide
  * the margin is (to the column's left), each from its inner edge; elsewhere they are taken away. Returns whether the margin stands.
  */
-function paintMargin(frame, open) {
+function paintMargin(frame, open, right = false) {
   const rail = frame?.querySelector('aside.lk-dr');
   const card = frame?.closest('.lk-dossier-card');
   const column = frame?.querySelector('.lk-sl-column');
@@ -77,7 +78,9 @@ function paintMargin(frame, open) {
       const c = card.getBoundingClientRect();
       const cs = getComputedStyle(card);
       card.style.setProperty('--lk-dr-head', `${Math.max(0, f.top - c.top - (parseFloat(cs.borderTopWidth) || 0))}px`);
-      card.style.setProperty('--lk-dr-margin', `${Math.max(0, column.getBoundingClientRect().left - c.left - (parseFloat(cs.borderLeftWidth) || 0))}px`);
+      const k = column.getBoundingClientRect();
+      const margin = right ? c.right - (parseFloat(cs.borderRightWidth) || 0) - k.right : k.left - c.left - (parseFloat(cs.borderLeftWidth) || 0);
+      card.style.setProperty('--lk-dr-margin', `${Math.max(0, margin)}px`);
     } else {
       card.style.removeProperty('--lk-dr-head');
       card.style.removeProperty('--lk-dr-margin');
@@ -189,7 +192,9 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const read = useRef(false);
   const frameEl = useRef(null);
   /** The margin measured, and the card handed what it paints by (`paintMargin`). */
-  const measure = useCallback(() => setMargin(paintMargin(frameEl.current, open)), [open]);
+  // THE SIDE (line (j)): the device's display preference, the left unless it says the right.
+  const right = useStore(s => bookmarksSideOf(s.displayPrefs)) === 'right';
+  const measure = useCallback(() => setMargin(paintMargin(frameEl.current, open, right)), [open, right]);
   const railRef = useCallback((el) => {
     railEl.current = el;
     measure();
@@ -212,6 +217,18 @@ export default function DossierRail({ name, names = null, children, settlement, 
       card?.style.removeProperty('--lk-dr-margin');
     };
   }, [measure]);
+  // THE RIGHT SIDE'S ROOM (line (j)): the panel ends short of the window's lower right corner (the scroll buttons, the card of
+  // next steps) wherever its top stands, so the part hands the sheet that top as the page scrolls.
+  useLayoutEffect(() => {
+    if (!right || !margin) return undefined;
+    let frame = 0;
+    const place = () => { frame = 0; const el = railEl.current; if (el) el.style.setProperty('--lk-dr-top', `${Math.max(0, el.getBoundingClientRect().top)}px`); };
+    const soon = () => { if (!frame) frame = requestAnimationFrame(place); };
+    place();
+    window.addEventListener('scroll', soon, { passive: true });
+    window.addEventListener('resize', soon);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', soon); window.removeEventListener('resize', soon); railEl.current?.style.removeProperty('--lk-dr-top'); };
+  }, [right, margin]);
   const onPress = (e) => {
     e.preventDefault();
     const next = !open;
@@ -251,7 +268,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   ) : null;
 
   return (
-    <div className={margin ? 'lk-dr-frame lk-dr-frame--margin' : 'lk-dr-frame'} ref={frameEl}>
+    <div className={`lk-dr-frame${margin ? ' lk-dr-frame--margin' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
       <SectionList name={name} names={names} rail={rail} more={more}>{children}</SectionList>
       {owner && (
         <ConfirmDialog
