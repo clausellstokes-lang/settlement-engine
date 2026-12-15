@@ -47,6 +47,51 @@ filter), "Close" (the institution card, the Chronicle, session mode, the cascade
 history, the stale narrative notice, the Interview), "Dismiss" (the inline suggestion). Asked of the chair: the look's
 form there (as the dialog's close took "Close" at P2-2), or the old glyph kept there.
 
+RULED by the chair's message of 10:07 UTC: the cure stands; the printed word is the first word of the spoken name
+except where the caller hands one: "Answer was helpful" prints "Helpful", "Answer was not helpful" prints "Not
+helpful"; "Bulleted list" prints "Bullets", "Numbered list" "Numbers", "Add link" "Link"; the disabled "Impact is
+delayed" prints "Delayed"; "About" and "Open" serve. On a settlement's page they take the look too (form, not the word
+pass). Proof: a case on the primitive red first, and a walk in a browser of each kind at 1,440 and 390.
+
+### P4-1 BUILT (held in a local commit for the chair's word on two reds; see THE STOP below)
+
+- `primitives/IconButton.jsx`: outside the map's gate the button prints `word` or the spoken name's first word (a stop
+  after it dropped), in the shared door's verb form (no fill, edge, corner or shadow; the page's strong ink, the rubric
+  for danger, the deepest ink pressed or primary, white on the inverse tone; underlined; `FS.md`); the pressed area's
+  floor is the old box (44 on a phone); name, tip, `aria-pressed`, handler and disabled state unchanged. Inside the gate
+  every old arm stands byte for byte. One additive prop, `word`. Callers handing a word, and only these:
+  `InterviewPanel.jsx` (2), `GalleryDescriptionEditor.jsx` (the toolbar's `word`, 3), `region/RegionalCausalChainViewer.jsx`,
+  `region/RegionalGraphSummary.jsx`, `region/RegionalImpactInbox.jsx` (`word` "Delayed" when disabled).
+- Guard `tests/components/lookPanelsIconButton.test.jsx` (7 cases) red 5 of 7 at `43afee7c` (the toggle and the old form
+  green), green after; plant (the glyph printed again) reddened 3, out, `IconButton.jsx` sha256 equal.
+- NAMED: the 298 test files naming the primitive or one of its 51 callers outside the map (13 of the security folder),
+  run at the tip; their reds run again at `43afee7c` in a worktree outside the checkout and compared by name. The
+  security folder: the same reds by name on both trees (the base's own); no line under the security folder changed.
+  NEW REDS, 14: of form, re-aimed by me (signed below): `iconButtonGlyphChannel` 3, `designPrimitives` 1, `galleryPage`
+  1, `mobileTapFloor` 1, `authUiShell` 1. HELD FOR THE CHAIR (the stop): `primitives/editorHalo` A1 (1) and
+  `peopleRollProves` corpus (6).
+- THE WALK (a scratch script outside the repository, the e2e mode's mock maker; base and tip; 1,440 and 390): the
+  Library (search's Clear, the folder's Collapse, Rename and Delete, a card's More), the profile (Edit; Save and Cancel),
+  the Compendium's search (Clear), the flags panel (Close), the empty Gallery (Dismiss), the sign-in (the sheet's Close,
+  the password's Show). No control clipped that was not clipped at the base (the profile's Save and Cancel at 390 sit in
+  a clipping box at both), none wider than its row, no sideways scroll. ONE FAULT, LISTED FOR A SUCCESSOR: at 390 the
+  Library's campaign folder head (`settlements/CampaignFolder.jsx`) puts its actions on a third line (117 to 141 tall):
+  the second line needs 316 against 308 (the count 68, the gap 8, the actions 240); no single caller line closes it.
+  NOT WALKED (no route reaches them with the mock maker, or a closed door): Remove (the event composer, the entity
+  picker, a neighbour's link), the Surveyor's and the studio's reviews, Send, Reset, Archive, the Realm's impacts, the
+  Gallery description's toolbar, the Interview's Helpful, the panels of a settlement's page.
+- THE FIRST PAINT (the same script as P3-1; the base reproduces the predecessor's figures exactly): raw 1,307,899 to
+  1,308,827, gzip 411,425 to 411,673, Brotli 344,440 to 344,605. The primitive is in the first paint. TO THE ONE SIGNING
+  (the chair's ruling, point 4).
+
+### THE STOP (kept stops 2 and 5), sent to the chair by message
+
+- `tests/components/primitives/editorHalo.test.jsx` A1: the desktop popup's markup is held against a stored capture of
+  the pre-change source; the popup's close is now a word. Re-taking the capture is a stored figure: the chair's.
+- `tests/ui/peopleRollProves.test.jsx`, the corpus's six births: the old People tab's search clear now prints "Clear"
+  (ruled); the roll's clear prints no word, so the parity of letters differs by that word. The cure in the test would be
+  a pending row that lets the live word off (a row that lets a file off a guard): the chair's.
+
 ## LOOK PANELS 3 (the successor, seated at 07:12 UTC on 2026-12-15)
 
 Seat: LOOK PANELS 3, a builder (security class, by guarantee). Start file `prompts/START-LOOK-PANELS-3.txt` on the
@@ -242,6 +287,28 @@ predecessor's base figures taken by N-96 (d).
 | `tests/design/deepCraftKillList.test.js` | P2-3a: borderRadius 77 to 76, boxShadow 59 to 58 (LOOK SITE's lane also edits this file) |
 | `tests/lint/rawColorLiteral.test.js` | P2-3a: BUDGET 1099 to 1089 (every lane of the look edits this line; the joiner measures the joined tree) |
 
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 4
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/iconButtonGlyphChannel.test.jsx` ARM 1 | icons off: the twin "×" shows | icons off: the word "Dismiss" shows, no twin, no icon | P4-1: the same fact (never an empty box) in the new form |
+| `tests/components/iconButtonGlyphChannel.test.jsx` ARM 4 | unconverted outside the map: the icon | outside: the word; inside the map: the icon | P4-1, the old arm kept inside the gate |
+| `tests/components/iconButtonGlyphChannel.test.jsx` the twin and the name | outside the map: the twin aria-hidden | inside the map: as before; outside: the word, the name and tip kept | P4-1 |
+| `tests/components/designPrimitives.test.jsx` pressed | hover fill the active tone | aria-pressed, the deepest ink, no hover fill | P4-1: the pressed state in the new form |
+| `tests/components/galleryPage.test.jsx` the invitation's dismiss | "×" | "Dismiss" | P4-1 |
+| `tests/components/mobileTapFloor.test.jsx` desktop | width and height the box | min width and height the box | P4-1: the word's floor is the old box |
+| `tests/ui/authUiShell.test.jsx` the password toggle | width and height 44 | min width and height 44 | P4-1 |
+| P4-1, the word's inks by tone | | | a choice of two honest readings: the shared door's verb ink, the rubric for danger, the deepest ink for primary and pressed, the inverse tone's own white |
+
+### FOR THE JOINER (LOOK PANELS 4)
+
+| file | what |
+|---|---|
+| `src/components/primitives/IconButton.jsx` | P4-1: the word arm outside the map's gate; one additive prop `word` |
+| `src/components/InterviewPanel.jsx`, `GalleryDescriptionEditor.jsx`, `region/RegionalCausalChainViewer.jsx`, `region/RegionalGraphSummary.jsx`, `region/RegionalImpactInbox.jsx` | P4-1: the ruled words |
+| `tests/components/lookPanelsIconButton.test.jsx` | new: P4-1's guard |
+| the five re-aimed tests in the table above | P4-1 |
+
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 3
 
 | file | old | new | cause |
@@ -397,6 +464,10 @@ What each part reads on a reader's page: parts 1 to 3 are mounted on no reader's
 
 ## FOR THE ONE SIGNING
 
+LOOK PANELS 4, P4-1: THE FIRST PAINT, raw 1,307,899 to 1,308,827, gzip 411,425 to 411,673, Brotli 344,440 to 344,605
+(the shared icon button's word arm; the primitive is in the first paint). The capture of `editorHalo` A1 if the chair
+rules it re-taken.
+
 LOOK PANELS 3, P3-2 (`tests/design/dossierDeviceCeilings.test.jsx`, not re-recorded; FOR THE JOINER TOO: measured again on
 the joined tree, where these four tabs stand rebuilt and print the kit's tokens; a rise there is a stop there):
 look-city owner crisis sizes 3 to 4; npcs 4 to 5; power 8 to 9; traditions 3 to 4; look-thorp owner crisis 3 to 4; npcs
@@ -444,8 +515,9 @@ NEXT, IN THIS ORDER, each a commit of its own pushed alone with one line to the 
    old and new by the script above; STATE whole; FOR THE JOINER by name. Pictures by T-32 point 3 (the new form only,
    the site's faces asserted by the names `src/index.css` gives them; none for the owner). Owed for P3-2 and P3-3.
 DONE AT LOOK PANELS 3's CLOSE: units 1 and 2 above, and the close's reads (above). Start at 3.
-LOOK PANELS 4 (T-50 point 3 (b) is the order): step 3's table SENT at 10:05 UTC (P4-1 above). If the chair's ruling of it
-is on the record (`CHAIR-HANDOFF-TWENTIETH.md`, entries after T-50 naming LOOK PANELS), build the icon button as ruled;
-if not, go on at step 4 and build the icon button when the ruling stands. Step 6 (the plain pass) is NOT in the order
+LOOK PANELS 4 (T-50 point 3 (b) is the order): step 3's table RULED at 10:07 UTC and BUILT (P4-1 above), HELD in a
+local commit for the stop's two reds. IF THAT COMMIT IS NOT ON THIS BRANCH, a successor builds P4-1 again from its record
+above (the primitive's word arm, the five callers' words, the guard's seven cases, the seven re-aims signed below), then
+takes the chair's ruling of the stop from the record. Then step 4 onwards. Step 6 (the plain pass) is NOT in the order
 of T-50 point 3 (b): the word pass waits for the look joined (T-49 point 12 (b)).
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
