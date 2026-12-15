@@ -17,7 +17,7 @@
  */
 import { useState, useMemo } from 'react';
 import { useStore } from '../../store/index.js';
-import { sans, FS, SP, R, INK, SLATE, SLATE_BG, MUTED, CARD, AMBER_DEEP, RED } from '../theme.js';
+import { sans, FS, SP, INK, SLATE, SLATE_BG, MUTED, CARD, AMBER_DEEP, RED } from '../theme.js';
 import {
   TABLE_EVENT_KINDS, MAGNITUDE_BAND_IDS, OBLIGATION_TYPES, KIND_SPEC,
   validateTableEvent, buildTableEffect, exposureTargets,
@@ -73,8 +73,9 @@ const OBLIGATION_LABELS = {
 const KIND_OPTIONS = TABLE_EVENT_KINDS.map((id) => ({ id, label: KIND_LABELS[id] }));
 const BAND_OPTIONS = MAGNITUDE_BAND_IDS.map((id) => ({ id, label: BAND_LABELS[id] }));
 
+// The page's own fields stand square, the look's law (LOOK SITE 4, find (a)); their hairline and ground are kept.
 const selectStyle = {
-  width: '100%', padding: `${SP.sm}px ${SP.md}px`, borderRadius: R.md,
+  width: '100%', padding: `${SP.sm}px ${SP.md}px`,
   border: `1px solid ${SLATE_BG}`, background: CARD, color: INK,
   fontSize: FS.sm, fontFamily: sans,
 };

@@ -13,8 +13,9 @@ CLASS, BY GUARANTEE. Written 06:53 UTC on 2026-12-15.
 | unit | what | state |
 |---|---|---|
 | 1 | the base: tip equal, `npm ci` 0, the three gates 0 0 0 (06:51 UTC); LOOK SITE 3's base figures taken by name | SENT 06:51 UTC |
-| 2 | the Library's sort box on the field's own ground (T-46 point 6 (b)) | PUSHED, this commit |
-| 3 | finds (a) the DM Screen's page, (b) Home's population label, (c) the Account's three tiles, (d) the sign-in's two tabs, (e) the route's error box; then the five steps' box on "What this is" (T-46 point 3 (e)) | NOT BEGUN |
+| 2 | the Library's sort box on the field's own ground (T-46 point 6 (b)) | PUSHED `f7facb27f3a6` |
+| 3 (a) | the DM Screen's page: its own parts in the look; the shared parts listed | PUSHED, this commit |
+| 3 | finds (b) Home's population label, (c) the Account's three tiles, (d) the sign-in's two tabs, (e) the route's error box; then the five steps' box on "What this is" (T-46 point 3 (e)) | NOT BEGUN |
 | 4 | the table of the roadmap's rows, with the plain pass's columns and the ground each page stands on, BY MESSAGE, which ends the turn; then what the chair rules | NOT BEGUN |
 | 5 | pictures, at most four a page, new form only, the site's own faces asserted | NOT BEGUN |
 | 6 | the close: `tests/lint` and `tests/design` whole beside the base; first paint old and new; STATE | NOT BEGUN |
@@ -32,10 +33,50 @@ CLASS, BY GUARANTEE. Written 06:53 UTC on 2026-12-15.
   base's file in place and with mine is identical line for line.
 - No word moved. No line under the security folder changed.
 
+## FIND (a), THE DM SCREEN'S PAGE (`/screen`; the chair's T-44 point 1 (c) (i))
+
+THE MEASURE, in the browser on the e2e server, signed in by the mock key, the site's faces (Nunito, Crimson Text, the
+alias of Lora) asserted loaded; at 1,440 and 390, empty and with a born village, on the DM face and the player face:
+
+| block | drawn by | own or shared | what breaks |
+|---|---|---|---|
+| the page's head "The DM Screen" | `primitives/PageHeader.jsx` | shared | nothing: Crimson Text |
+| "DM view" / "Player view" | `primitives/Segmented.jsx` | shared (this lane's, LOOK SITE 1) | nothing: square, the chosen one inked |
+| the empty state "Open a settlement"; the "Dossier" block; the "Session prep" block (the Realm open alone) | `primitives/Card.jsx` | shared | a 6px corner, a shadow, a ground; its head (`h3`) and kicker in `system-ui` |
+| "Player-safe" | `primitives/Badge.jsx` | shared | an 8px pill |
+| the Session Ledger | `tableLedger/TableLedgerPanel.jsx`, drawn by this page alone, in `Card` | THE PAGE'S OWN | its four fields (the three pickers and the words) at a 6px corner |
+| "Record it" | `primitives/Button.jsx` | shared | nothing: square |
+| the Auspice, the temper picker | behind the Realm's closed door | not drawn | none measured |
+
+- THE CURE, the page's own part: `src/components/tableLedger/TableLedgerPanel.jsx`: its fields' style loses its
+  corner (`borderRadius: R.md`, 6px); their hairline and ground are kept; the import of `R` leaves (its last use). No
+  word, choice, handler or condition moves.
+- LISTED FOR THE CHAIR, NOT MINE (a shared part): `primitives/Card.jsx` draws the corner, the shadow and the ground,
+  and sets its head and its kicker in the browser's own face (`system-ui`). LOOK PANELS 2's pushed card
+  (`a43fbeed0bd9`) already takes out the corner, the shadow and the ground; ITS HEAD AND KICKER STILL SET `system-ui`
+  there. `primitives/Badge.jsx` draws "Player-safe" as a pill.
+- Tests: `tests/components/lookSiteDmScreen.test.jsx` (new, 1 case): red on the base (the first picker at 6px), green
+  after; one plant (the corner back) reddened it; restored, sha256 `0c15d906...b9c4` shown equal. THE SECURITY FOLDER,
+  the two cases that name the page or the ledger (`screenLetterFeedAtRest`, `aiSurfaceSourceScan`), by name before
+  and after: 30 of 30 both times; no line under it changed. Named runs after: the 31 files that name the page or the
+  ledger and the kill list: green but the anchor walker's three rows, the base's own (LOOK SITE 3's close lists them),
+  once the kill list's ceiling fell by this one corner (below).
+
+## SIGNED BY THE SEAT (N-96) (LOOK SITE 4)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/design/deepCraftKillList.test.js` | `borderRadius: 47` | `borderRadius: 46` | find (a) strikes the ledger's one corner style; a ceiling that falls |
+
 ## FOR THE JOINER (LOOK SITE 4)
 
 Files outside docs: unit 2, `src/components/library/LibraryToolbar.jsx`, `tests/components/lookSiteLibraryFinds.test.jsx`
-(two cases).
+(two cases); find (a), `src/components/tableLedger/TableLedgerPanel.jsx`,
+`tests/components/lookSiteDmScreen.test.jsx` (new), `tests/design/deepCraftKillList.test.js` (one ceiling).
+
+## FOR THE ONE SIGNING (LOOK SITE 4)
+
+Ceilings that fell: the kill list's borderRadius 47 to 46 (find (a)).
 
 ## RESUME PLAN (LOOK SITE 4)
 
