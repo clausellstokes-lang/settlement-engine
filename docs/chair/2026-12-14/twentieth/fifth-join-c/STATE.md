@@ -64,6 +64,21 @@ same files run at the two lanes' tips, at the bookmarks' tip `011abfc9c102` and 
 - `tests/lint/sovereigntyLightingContract.walker.test.js`, the estate's file count (pin 3,996): 4,379 at the base, 4,384
   at the tip (the lanes' new files). Red at the base already. Listed for the signing, not taken.
 
+BATCH ONE PUSHED at `dcf3697f24be18d4134a0f7e3060c1501883e585` (09:45 to 09:49 UTC), by the explicit refspec, the hook's
+three gates passed.
+
+FIRST PAINT, the entry's static closure as `tests/build/vendorPdfLazy.test.js`'s own functions read it (a scratch copy of
+them outside the repository; 8 files; gzip 9, Brotli 11), each tree by a fresh `npm run build` (09:49 to 09:52 UTC):
+
+| tree | raw | gzip | Brotli |
+|---|---|---|---|
+| the base `997fec6966c6` | 1,307,895 | 411,429 | 344,409 |
+| BATCH ONE's tip `03dd532c67a7` | 1,308,369 | 411,559 | 344,531 |
+| MOVED | +474 | +130 | +122 |
+
+The rise is the two lanes' own (the bookmarks', the ground's and the draft actions' first paint, each listed in its own
+STATE for the one signing); LISTED, NOT TAKEN.
+
 ## FOR THE OWNER'S SIGNING (none taken; the join's lists stand whole)
 
 | File | Old (the base) | New (this tip) | Brought by |
@@ -72,6 +87,7 @@ same files run at the two lanes' tips, at the bookmarks' tip `011abfc9c102` and 
 | `tests/lint/negativeAssertionAnchor.walker.test.js`, un-anchored rows (ceiling 0) | 2 files | 8 files | the bookmarks' lane's own (4 files, within both lanes), the ground's (1), the draft actions' (1): both sides' rows |
 | `tests/lint/sovereigntyLightingContract.walker.test.js`, the estate's file count (pin 3,996) | 4,379 | 4,384 | the lanes' new files |
 | `tests/lint/proseNumerics.test.js`, one baseline row's line | 930 | 933 | a lane's lines above it |
+| the first paint's three figures (raw / gzip / Brotli) | 1,307,895 / 411,429 / 344,409 | 1,308,369 / 411,559 / 344,531 | the lanes' own (merges 1 and 2) |
 | what each lane lists in its own STATE for the one signing (the first paint's figures of FIRST SCREEN, DOSSIER GROUND and DRAFT ACTIONS; the counts each moved) | as recorded | merged as each lane made them | merges 1 and 2 |
 
 ## SIGNED BY THE SEAT (N-96)
@@ -83,9 +99,10 @@ Nothing yet.
 1. Read COMMON-TWENTIETH.md and `prompts/START-JOIN-LOOK-FIRST.txt` on the chair's record (`lane/chair-2026-11-08`)
    whole, then T-49 points 12 and 13 of `CHAIR-HANDOFF-TWENTIETH.md` and every newer entry naming FIFTH JOIN C or this
    lane. A full clone (`git fetch --unshallow origin`), `npm ci`.
-2. Fetch `lane/fifth-join-c-2026-12-15` by name; its pushed tip is this STATE's commit. If batch one is not on the
-   remote, make it again from `997fec6966c6` by the table above (two clean merges) and read the security folder whole,
-   by name, at its tip before any push.
+2. Fetch `lane/fifth-join-c-2026-12-15` by name; its pushed tip is this STATE's commit. BATCH ONE IS PUSHED (merges 1
+   and 2 above). The batch tip's figures above are the successor's base (COMMON point 16 (d)): the security folder the
+   join's own two alone; the 76 red titles of `tests/lint` and `tests/design` equal to the base's; the first paint as
+   tabled. A red file of a later batch is classed by running it at this tip in a scratch worktree outside the repository.
 3. NEXT, by the chair's message alone, each at the sha it names: the later pushes of the two lanes (the dark bars' fade
    and the box's own outline, DOSSIER GROUND 5 on `lane/dossier-ground-2026-12-14`; the name and its line and the saved
    page's head strip, DRAFT ACTIONS 4 on `lane/draft-actions-2026-12-15`), at most three merges a batch, each batch
