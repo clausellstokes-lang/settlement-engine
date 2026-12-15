@@ -1,0 +1,38 @@
+/**
+ * tabs/traditionsView.js: THE TRADITIONS TAB'S VIEW (LOOK WORLD A 2, 2026-12-15). What a tradition's row prints, read
+ * through the same helpers the row called before it was set in the kit's devices (TraditionsTab.jsx :: TraditionRow). It
+ * computes nothing new: every value is a record field, a helper's answer, or one of the row's own inline derivations moved
+ * here UNCHANGED (the pattern of proving/servicesView.js). The motif's glyph is not carried: the look draws no icon.
+ */
+import { calendarLineOf, motifChipOf } from '../../../domain/traditions/shownTraditions.js';
+
+export const OUTCOME_LABEL = {
+  triumph: 'a triumph', good: 'well kept', modest: 'modestly kept',
+  troubled: 'a troubled year', failure: 'a failure', cancelled: 'set aside',
+};
+
+/**
+ * A tradition row's words: its owner and last outcome (engine mode only), its provenance line, its motif chip and its
+ * calendar line, as the row derived them.
+ * @param {any} rec @param {boolean} preview @param {string|null} sameWindowAs @param {string|null} calendarLine
+ */
+export function traditionRowOf(rec, preview, sameWindowAs = null, calendarLine = null) {
+  const owner = rec.ownerLabel || rec.ownerKey || '–';
+  const outcome = OUTCOME_LABEL[rec.lastOutcome] || rec.lastOutcome || '–';
+  const log = Array.isArray(rec.mutationLog) ? rec.mutationLog : [];
+  // The mutationLog as a provenance line (design §10): a count, then the most recent
+  // changes as their own readable causes (the tradition's history, most recent last).
+  const recentCauses = log.map((e) => (e && typeof e.cause === 'string' ? e.cause : '')).filter(Boolean).slice(-3);
+  // The epithet stands in for an empty log on a lit mirror, and in the preview only for a
+  // DM-authored custom tradition (R7): the six generated preview epithets were decoration
+  // restating "founding" (chair ruling 2026-10-30).
+  const provenance = log.length > 0
+    ? `${log.length} ${log.length === 1 ? 'change' : 'changes'} recorded: ${recentCauses.join('; ')}`
+    : ((preview && !rec.custom) ? null : (rec.expression?.epithet || null));
+  // The motif chip names the ELEMENT; the act is printed only when the name does not
+  // already end in it (every generated name does; an authored one may not).
+  // A shared-page row (CTR9) carries its chip as the owner's save drew it.
+  const motifChip = typeof rec.chip === 'string' ? rec.chip : motifChipOf(rec);
+  const when = calendarLine ?? calendarLineOf(rec, sameWindowAs);
+  return { owner, outcome, provenance, motifChip, when };
+}

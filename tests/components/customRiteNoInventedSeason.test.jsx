@@ -38,8 +38,9 @@ const { default: TraditionsTab } = await import('../../src/components/new/tabs/T
 afterEach(cleanup);
 
 const DRAFTS = ['wbj-tab-1', 'u3a-town-2', 'u3a-city-3'].map((seed, i) => ({ name: `Town ${i}`, _seed: seed, tier: i === 2 ? 'city' : 'town', config: {} }));
-/** The cards the tab printed, as { name, text }. */
-const cardsOf = (container) => [...container.querySelectorAll('article')].map((a) => ({ name: a.querySelector('h4')?.textContent ?? '', text: a.textContent }));
+/** The cards the tab printed, as { name, text }: each tradition an entry, its name the lead-in (a bordered `article` with
+ * an `h4` until LOOK WORLD A 2 set the tab in the kit's devices, 2026-12-15). */
+const cardsOf = (container) => [...container.querySelectorAll('section.lk-traditions-rite')].map((a) => ({ name: a.querySelector('.lk-entry__name')?.textContent ?? '', text: a.textContent }));
 
 describe('POINT 128 U3 (a): a DM\'s rite prints no invented season', () => {
   it('the adapted row carries no window, and its calendar line is none', () => {

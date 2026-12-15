@@ -1364,10 +1364,11 @@ describe('the viability verdict and the hook framing', () => {
     // forked inline on `viable` and printed its own words while the paid PDF printed four
     // different ones from a private `verdictOf`; both now read ONE derivation, so the anchor
     // follows it there and the tab is anchored on the fact that it reads it.
+    // LOOK SYSTEMS 1 (2026-12-14): the tab, rebuilt in the new look, reads its derivations through its view file beside it.
     mustExtract(
-      src('src/components/new/tabs/ViabilityTab.jsx'),
+      src('src/components/new/tabs/viabilityView.js'),
       'const verdict = viabilityVerdict(v);',
-      'the viability tab reads the ONE shared verdict derivation',
+      'the viability tab (through its view) reads the ONE shared verdict derivation',
     );
     mustExtract(
       src('src/domain/display/viabilityVerdict.js'),

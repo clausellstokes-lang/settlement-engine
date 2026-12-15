@@ -178,7 +178,7 @@ const CONSUMERS = Object.freeze([
  */
 const EFFECTS_CALLERS_EMBED = Object.freeze([
   'src/components/map/PantheonPanel.jsx',
-  'src/components/new/tabs/MagicTab.jsx',
+  'src/components/new/tabs/magicView.js', // the Magic tab's view (LOOK SYSTEMS 1): its read moved unchanged
   'src/components/settlement/faithPanelModel.js',
   'src/pdf/lib/liveWorld.js',
 ]);

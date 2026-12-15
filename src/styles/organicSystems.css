@@ -1,0 +1,36 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicSystems.css: THE SYSTEMS GROUP'S THREE TABS IN THE NEW LOOK (LOOK SYSTEMS 1,
+   the twentieth chair, 2026-12-14): the Outlook (tabs/ViabilityTab.jsx), Defense and
+   Magic, rebuilt in place and drawn with the kit (organicDevices.css). The rules here are
+   these surfaces' own, beside the six rebuilt tabs' sheets; the kit's shared sheet is
+   not changed. No colour, size or face of its own: the kit's inks and five sizes alone.
+   NOT EAGER: imported by the tabs themselves, inside their lazy chunks.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── The Outlook ───────────────────────────────────────────────────────────── */
+.lk-outlook-verdict { padding: 0.2rem 0 1.1rem; max-width: var(--lk-measure); }
+.lk-outlook-verdict > p + p { margin-top: 0.5rem; }
+.lk-outlook-verdict__word .lk-rating__word { font-size: var(--lk-t2); line-height: 1.2; }
+.lk-outlook-desk { max-width: var(--lk-measure); }
+.lk-outlook-line { padding: 1.5rem 0; color: var(--_ink-secondary); }
+.lk-outlook-fixes { margin-top: 0.35rem; }
+.lk-outlook-fix { display: flex; gap: 0.4rem; }
+.lk-outlook-fix__mark { flex-shrink: 0; color: var(--_ink-secondary); }
+.lk-outlook-staff { padding: 0.2rem 0; }
+.lk-outlook-staff > span, .lk-outlook-staff > strong { margin-right: 0.35rem; }
+
+/* ── Magic ─────────────────────────────────────────────────────────────────── */
+.lk-magic-scope { margin-top: -0.35rem; }
+.lk-magic-display { padding: 0.35rem 0 1.1rem; }
+.lk-magic-facet { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; break-inside: avoid; }
+.lk-magic-facet .lk-fields__label { margin: 0; }
+/* The kit's line between field rows (organicDevices.css :: .lk-fields__row) cannot reach the facets: the column
+   primitive (NameColumns) wraps each row, so every row is a first child. The same hairline, by the kit's own token,
+   above every row but the first of a column (six rows: one column on a phone, two at the desk, three and three). */
+.lk-magic-facets > [data-name-columns] > div + div > .lk-magic-facet { border-top: 1px solid var(--_hairline); }
+.lk-magic-facets > [data-name-columns="2"] > div:nth-child(4) > .lk-magic-facet { border-top: 0; }
+.lk-magic-cap { text-transform: capitalize; }
+.lk-magic-row { padding: 0.2rem 0; }
+.lk-magic-plain { font-weight: 400; }
+.lk-magic-note { margin-top: 0.4rem; }
+.lk-magic-line { padding: 1.5rem 0; color: var(--_ink-secondary); }

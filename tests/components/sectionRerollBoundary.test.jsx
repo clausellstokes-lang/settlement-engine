@@ -52,17 +52,20 @@ afterEach(() => cleanup());
 
 /** Text in the same header row as each tab's ↺ Regenerate. */
 const ANCHOR = { History: /years old/, NPCs: /Key NPCs/ };
+/** Each tab's reroll by its name: History's is the kit's verb, "Regenerate", its arrow glyph left with the old look (LOOK
+ * WORLD A 1, 2026-12-14; the chair's T-26 point 5); the NPCs tab's keeps its glyph. */
+const REROLL = { History: /^Regenerate$/, NPCs: /↺ Regenerate/ };
 
 describe('the per-section rerolls are the premium owner\'s (law (1))', () => {
   for (const tabName of ['History', 'NPCs']) {
     test(`${tabName}: the premium owner holds ↺ Regenerate; the free owner does not`, async () => {
       await openTab('premium', tabName);
-      expect((await screen.findAllByRole('button', { name: /↺ Regenerate/ }, { timeout: 15000 })).length).toBeGreaterThan(0);
+      expect((await screen.findAllByRole('button', { name: REROLL[tabName] }, { timeout: 15000 })).length).toBeGreaterThan(0);
       cleanup();
       await openTab('free', tabName);
       // LIVENESS FIRST: the tab's own header beside where the button stands has rendered.
       await screen.findByText(ANCHOR[tabName], {}, { timeout: 15000 });
-      expect(screen.queryByRole('button', { name: /↺ Regenerate/ })).toBeNull(); // anchored: the header text beside the button rendered just above
+      expect(screen.queryByRole('button', { name: REROLL[tabName] })).toBeNull(); // anchored: the header text beside the button rendered just above
     }, 60000);
   }
 });

@@ -1,4 +1,8 @@
-# LOOK SUMMARY 1: STATE (lane `lane/look-summary-2026-12-14`)
+# LOOK SUMMARY 1 AND 2: STATE (lane `lane/look-summary-2026-12-14`)
+
+LOOK SUMMARY 2 (seated 00:20 UTC on 2026-12-15 at `eb813a0f`; start file `prompts/START-LOOK-SUMMARY-2.txt` on the
+record at `8e58947a`, by pointer to LOOK SUMMARY 1's; the picture rule of T-32 point 3) goes on from LOOK SUMMARY 1's
+close. Everything below written by LOOK SUMMARY 1 stands; LOOK SUMMARY 2's parts are marked.
 
 A builder of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe). Start file
 `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SUMMARY-1.txt` on the chair's record at `2219cf0874a7`; method
@@ -7,7 +11,7 @@ A builder of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe). Start file
 | surface | state |
 |---|---|
 | 1 THE OVERVIEW (`OverviewTab.jsx`, with `SteadingsSection.jsx`, which it alone mounts) | BUILT at `a3ee09a3`, READ AND SIGNED by the chair (23:25 UTC); its two STOPS signed and cured at `5c3efffd` |
-| 2 Plot Hooks | not begun: the successor's, by the chair's word |
+| 2 Plot Hooks (`PlotHooksTab.jsx`) | BUILT by LOOK SUMMARY 2 at `c75d0a5b`; its three pictures (new form only) in the next commit |
 | 3 Foundations | not begun: the successor's, by the chair's word |
 | 4 The Crisis | not begun: the successor's, by the chair's word |
 | 5 Guidance | not begun: the successor's, by the chair's word |
@@ -65,6 +69,38 @@ now lets the line break only before a fact's dot (`organicOverview.css`, the pho
    engine step's `m2-readers.md` (line 438). SIGNED: two set rows of `tests/lint/.source-citation-baseline.json`, for
    this cause only, the cause in the file's own growth note; no record rewritten.
 
+## LOOK SUMMARY 2: THE BASE (00:22 to 00:34 UTC on 2026-12-15)
+
+`npm ci` clean. The base taken by N-96 (d) from the figures above, and the files my unit touches run at `eb813a0f` in a
+worktree outside the repository: 54 test files by name (every file naming `PlotHooksTab`, its test ids or `plot_hooks`,
+and the 18 security cases that mount the tab or the dossier's pages): 8 reds in 6 files, every one present before any
+change of mine: `dossierDeviceCeilings` 1, `dossierWordsHold` 1, `playerFilesAtRest` (f) 1 (the base's list above), and
+three files outside LOOK SUMMARY 1's set: `samenessHideable.walker` 1, `dossierProseManifest` 3, `espionageDormancyFence`
+1 (a births golden; not this lane's).
+
+## SURFACE 2, PLOT HOOKS (LOOK SUMMARY 2)
+
+THE MEASURE. No look sample (T-32 point 4 (c)): paragraph D, the forms of the rebuilt tabs. Blocks and devices: the page,
+the kit's page (`article.lk-page`); each source page's caption, a section head with an address `plot-hooks-<page>` in its
+`section.lk-block` (the old `plot-hooks-from-<page>` test id kept); a source with one hook, an entry (its source the
+name, its sentence the description); a source with several, one entry, the name once, each sentence a line of the
+description; the empty state, a line of the page. The old test ids are carried on a plain wrapper of each entry, as the
+Services bill carries its own, the hairline given back between two wrappers in the tab's own sheet. Faces: the maker's
+page (stored hooks re-answered, `collectPlotHooksShown`), a reader's page (public, shared, the players' link:
+`collectPlotHooks`, as stored). Tests that name it: 54 files with the security cases.
+
+RED FIRST: `tests/ui/plotHooksLook.test.jsx` (7 cases: three faces, the one-source card, the empty state, ONE PLANT), red
+6 of 7 on the base file, green 7 of 7 on the rebuild; the base file swapped in and back, its sha256
+`77818f75f42a90d3e85516fd795a071bec657e3e6b5b0b15715607531cde1d6c`.
+
+AFTER, the 54 files and the guard by name (00:34 to 00:42 UTC): the base's 8 reds, the same, and ONE MORE,
+`nameListColumns.walker` TOTALITY (a new list site, the mention twin's `segments`), cured by its row (SIGNED BY THE SEAT)
+and green. `dossierWordsHold`'s Plot Hooks lines are the base's own, line for line; `dossierDeviceCeilings` reports four
+Plot Hooks cells that FELL (for the one signing; nothing banked). `tests/design/organic*` whole: 5 reds, the base's
+(`organicHousesTowns` 2, `organicPeopleTowns` 2, `organicSamples` 1). `rawColorLiteral` green at 1153 (the tab drew its
+colours through the theme's names, so no raw literal left). ONE MOUNTED WALK of old and new (a scratch case, removed):
+six born towns, both faces, every printed character and every link the same.
+
 ## FOR THE OWNER
 
 The pictures and what changes: `OLD-NEW.md` and `pictures/`. THE WORDS, old beside new (no word added, cut or changed;
@@ -95,6 +131,11 @@ that is not a logo). COLOURS THAT LEFT: the status words', the bars', the chips'
 | `tests/lint/rawColorLiteral.test.js`, `noClampOnDossierText.walker.test.js`, `nameListColumns.walker.test.js` | my own rows (SIGNED BY THE SEAT) |
 | `tests/lint/chartProportionCensus.walker.test.js` | the detector reads the kit's register row (the chair's signing, STOP 1); the Overview's two rows re-keyed; a comment's line re-aimed |
 | `tests/lint/.source-citation-baseline.json` | two set rows and their growth note (the chair's signing, STOP 2) |
+| `src/components/new/tabs/PlotHooksTab.jsx` | LOOK SUMMARY 2: rebuilt in place; its four named exports and default kept; `PlotHookCard` is also the search's hit card (LOOK CHROME's `DossierSearchResults.jsx` draws a found object as its tab draws it) |
+| `src/styles/organicPlotHooks.css` | LOOK SUMMARY 2: NEW, the tab's own sheet, prefix `.lk-plothooks-` |
+| `tests/ui/plotHooksLook.test.jsx` | LOOK SUMMARY 2: NEW, the guard of the mount |
+| `tests/lint/nameListColumns.walker.test.js` | LOOK SUMMARY 2: one row of its own (`PlotHooksTab.jsx :: segments`) |
+| `scripts/census/sameness-census.register.json` | NOT TOUCHED: the sameness door (`node scripts/sameness-census.mjs --check`, not a gate and not run here) keys its rows by the component tree; the Overview's and Plot Hooks' rows name the old trees. The joiner's or the door's own run |
 
 OTHER LANES' FILES MET: the section list's jump control (FIRST SCREEN 1's) now stands on the Overview, which has four
 heads or more on every face; its framework id is what the five security cases strip. The shared parts the Overview
@@ -102,7 +143,16 @@ mounts and does not change: `NarrativeNote`, `EntityLink`, the kit (`Devices.jsx
 `organicDevices.css`). `ProseBlock.jsx` is no longer mounted by the Overview (its weave is called directly, as the
 rebuilt tabs call it); the file stands for its other callers.
 
-## FOR THE READER (what the Overview reads on a reader's page)
+## FOR THE READER
+
+PLOT HOOKS (LOOK SUMMARY 2): the same one read as the old tab, by the same line: on a reader's page (`publicDossier`)
+`collectPlotHooks` of the record as handed (the hooks as stored), on the maker's page `collectPlotHooksShown`; then
+`groupPlotHooksBySourcePage`, `foldSharedHookText`, `groupHooksBySource`, `nameOrTokenCase`, unchanged. Links by the same
+`linkMentions` from the dossier's entity index (`structural` on the source name, as before), drawn in the look's link
+form. No raw id is printed. The two security cases that mount the tab (`finalGatesHeld`, `houseChosenClausesOnPlayersPage`)
+and the 16 that mount the dossier's pages: green, not touched.
+
+THE OVERVIEW (what the Overview reads on a reader's page):
 
 The same reads as the old tab, through the same helpers, in the same order: `overviewIdentityOf` (the shipped line on a
 shared page), `generalDeskLines` and `stressorsDeskRead` with the page's flags (the §885.3 gate and the shipped rungs),
@@ -122,6 +172,8 @@ the dossier's entity index, drawn in the look's link form. Security cases run by
 | `tests/lint/nameListColumns.walker.test.js` RULED | no rows for the Overview's two list sites | the tensions `prose`, the woven paragraph's segments `inline-run` | two list sites my rebuild draws (green at the base, red until ruled) |
 | the derivations stay in `OverviewTab.jsx` (no view file) | | | 16 (b): the cheaper of two readings; moving them would move the writer-reach register's attribution and the mount registry's one call site |
 | the colours the old tags drew with no word are still read and passed to the rows (`accent`), and not drawn | | | the reads unchanged for the writer-reach register |
+| `tests/lint/nameListColumns.walker.test.js` RULED (LOOK SUMMARY 2) | no row for `PlotHooksTab.jsx :: segments` | `inline-run`, the mention twin's words and links in one line | a list site my rebuild draws (red until ruled) |
+| Plot Hooks' category colour handed to the entry as `todayStripe` (LOOK SUMMARY 2) | | | 16 (b): the Overview's own reading of a colour drawn with no word; the accent form leaves it out |
 
 ## FOR THE ONE SIGNING
 
@@ -129,6 +181,11 @@ the dossier's entity index, drawn in the look's link form. Security cases run by
 (the boxes per tab) were red at the base and move further with the Overview: nothing recorded again. The Overview has no
 lazy chunk pin; the tab is lazy and the eager graph's guard (`organicVars`) is green. The `dossierFlush` Overview case
 left (listed above).
+
+PLOT HOOKS (LOOK SUMMARY 2): `dossierDeviceCeilings` reports four cells that FELL and asks them banked; NOT banked:
+look-city owner (boxes 71 to 0, stripes 71 to 0, stripe colours 5 to 0, sizes 3 to 1), look-city players at rest (boxes
+1 to 0, stripes 1 to 0, colours 1 to 0, sizes 3 to 1), look-thorp owner (4 to 0, 4 to 0, 3 to 0, 3 to 1), look-thorp
+players at rest (1 to 0, 1 to 0, 1 to 0, 3 to 1). Plot Hooks has no lazy chunk pin; the tab and the search are lazy.
 
 ## THE CLOSE (23:28 to 23:50 UTC)
 
@@ -140,7 +197,7 @@ whole: 26 files red; the 13 not plainly on the join's list run at the base workt
 
 ## NOT BUILT, BY NAME
 
-Plot Hooks, Foundations, the Crisis, Guidance (surfaces 2 to 5): THE SUCCESSOR'S, by the chair's word of 23:25 UTC.
+Foundations, the Crisis, Guidance (surfaces 3 to 5): LOOK SUMMARY 2's, in that order. Plot Hooks' pictures: pushed (three, the new form only).
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
@@ -150,7 +207,7 @@ Plot Hooks, Foundations, the Crisis, Guidance (surfaces 2 to 5): THE SUCCESSOR'S
    SIGNED; the two stops signed; this seat closes; Plot Hooks and the rest are yours).
 2. `git fetch origin lane/look-summary-2026-12-14`; check out its tip; `npm ci`. The base figures above are yours
    (N-96 (d)); the named set (85 files and `tests/ui/overviewLook.test.jsx`) stands at the base's 24 reds.
-3. Build surfaces 2 to 5 in order (Plot Hooks `PlotHooksTab.jsx`, Foundations `SubstrateTab.jsx`, the Crisis
+3. Build the surfaces left in order (Plot Hooks is built: its commit is the model with the Overview's) (Plot Hooks `PlotHooksTab.jsx`, Foundations `SubstrateTab.jsx`, the Crisis
    `CrisisTab.jsx`, Guidance `DMCompassTab.jsx`), each by the Overview's pattern: measure (its blocks and devices, its
    faces, the tests that name or mount it: `grep -rlE "<TabName>" tests src scripts`, and the security cases that mount
    the dossier); a guard of the mount red first in a test file of its own (the Overview's guard is the model); the tab
@@ -159,8 +216,10 @@ Plot Hooks, Foundations, the Crisis, Guidance (surfaces 2 to 5): THE SUCCESSOR'S
    own); the security cases by name (a section list on a tab of four heads or more brings the framework's newer id form:
    T-21 point 6 (b) (i)); a drawn bar becomes a register row with a computed `level` and is censused as above.
    Foundations is shared with SummaryTab and the magic tests (`substrate-magic-reliance`): read its callers first.
-4. THE PICTURES (the harness, scratch, never committed; rebuild it in a few lines). A worktree OUTSIDE the repository
-   at the base (`git worktree add --detach <scratch>/old 374158f6`) with a symlink to the checkout's `node_modules`. A
+4. THE PICTURES (T-32 point 3: AT MOST FOUR A SURFACE, THE NEW FORM ONLY, on the lane's own tree; NO old pair and no
+   scratch tree; before each shot wait for `document.fonts.ready` and assert `document.fonts.check` for the serif and the
+   sans by the names `src/index.css` gives them, and save no shot whose check fails). The harness (scratch, never
+   committed; rebuild it in a few lines); the old side's worktree below is no longer needed. A
    harness folder outside the repository: `index.html` loading `main.jsx`; `main.jsx` imports through an alias `@repo`
    (the tree's `src`): `index.css`, `styles/a11y.css`, `styles/organic.css`, `styles/organicVars.css`, calls
    `emitCssTokens()`, awaits `loadGenerationLawPayloads()` and `preloadCampaignRuntimeForStore(useStore)`, births the
@@ -175,5 +234,10 @@ Plot Hooks, Foundations, the Crisis, Guidance (surfaces 2 to 5): THE SUCCESSOR'S
    panel `[id$="-panel-overview"]` (another tab: click its tab first, or read its panel by id) at 1366 (scale 1) and 390
    (scale 2), motion reduced, records console errors, and sets OLD beside NEW on one page for one file a pair.
    Look at every picture; a fault is a find.
+   LOOK SUMMARY 2's notes: the repository pins its own Playwright, so launch with `executablePath:
+   '/opt/pw-browsers/chromium'`; the harness's `main.jsx` also takes `face=playerview` (`OutputContainer ... playerView`, the
+   maker's player view) and `face=shared` (`gallery_share_dm: true`); the faces' check is `document.fonts.check('16px Lora')`
+   and `('16px Nunito')` after `document.fonts.ready`. A tab that a face does not register (Plot Hooks on the players'
+   page at rest) is shot on the face that does.
 5. At each push: STATE current; the measure in a few lines in the message that carries the push; the pictures to the
    chair. At the close: `tests/lint` and `tests/design` whole, against the base lists here.

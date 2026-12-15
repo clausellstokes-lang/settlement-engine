@@ -1,9 +1,10 @@
-# LOOK WORLD A 1: STATE (`lane/look-world-a-2026-12-14`)
+# LOOK WORLD A: STATE (`lane/look-world-a-2026-12-14`)
 
-The seat: LOOK WORLD A 1, a builder of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe). Seated 2026-12-14
-about 21:58 UTC; start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-WORLD-A-1.txt` on the record at
-`2219cf0874a7b60eae22bc3ed1bdf4bfd3905b0b` (its sha256 `2148fe39...58f7` matched), by pointer to
-`prompts/LOOK-ALL-COMMON.txt`. The surfaces, in order: History, Daily Life, Traditions, Relationships, each rebuilt in
+The lane's seats, builders of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe): LOOK WORLD A 1 (seated
+2026-12-14 about 21:58 UTC, CLOSED at `6713ed029404df3b959cecb63dd13e4d5313d653`), then LOOK WORLD A 2 (seated at that tip; its
+first clock read 2026-12-15 00:01 UTC; its start file `prompts/START-LOOK-WORLD-A-2.txt` on the record at
+`1f282f7846740d64bb1b923d7c34a2d0ce479d38`, sha256 `844680a2...2060` matched; by pointer to `START-LOOK-WORLD-A-1.txt`
+and `prompts/LOOK-ALL-COMMON.txt`). The surfaces, in order: History, Daily Life, Traditions, Relationships, each rebuilt in
 place in the kit's devices (`src/components/organic/Devices.jsx`, `Manuscript.jsx`, `src/styles/organicDevices.css`),
 each a commit of its own with its pictures.
 
@@ -11,86 +12,131 @@ each a commit of its own with its pictures.
 
 | Surface | State | Commit |
 |---|---|---|
-| History (`src/components/new/tabs/HistoryTab.jsx`) | BUILT, pictures pushed | `d09b37a12fa1f3a16ccde941a7fb3d12f342fd8e`; the close's cures in the commit that carries this line |
-| Daily Life (`DailyLifeTab.jsx`) | NOT BEGUN: it could not close whole inside this seat's line (see THE CLOSE) | |
-| Traditions (`TraditionsTab.jsx`) | NOT BEGUN | |
-| Relationships (`RelationshipsTab.jsx`) | NOT BEGUN | |
+| History (`src/components/new/tabs/HistoryTab.jsx`) | BUILT by LOOK WORLD A 1; its four pictures retaken in the site's faces by LOOK WORLD A 2 (T-31 point 6, T-32 point 3) | `d09b37a12f`; its close's cures `6713ed0294`; the pictures in the commit that carries this line |
+| History's one red found at this seat's base | CURED (a test re-aimed, History's source untouched) | the commit before Daily Life's |
+| Daily Life (`DailyLifeTab.jsx`) | BUILT, pushed | `d494c78bd`; its four new-only pictures in the commit that carries this line |
+| Traditions (`TraditionsTab.jsx`) | BUILT, pushed with its four pictures | the commit that carries this line |
+| Relationships (`RelationshipsTab.jsx`) | NOT BEGUN (next) | |
 
-## THE BASE (CONFIRMED, 22:01 to 22:24 UTC)
+## THE BASE OF LOOK WORLD A 2 (CONFIRMED, 2026-12-15 00:01 to 00:13 UTC)
 
-The lane made at `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328` (the fifth join's tip, read by name), clean. `npm ci`. The three
-gates of the hook, each through `scripts/gate-tail.sh`: `typecheck:ratchet` 0, `typecheck:domain:strict` 0, `lint` 0.
-The tests that mount or name the four surfaces, by name (every test file whose source names `HistoryTab`, `DailyLifeTab`,
-`TraditionsTab` or `RelationshipsTab`, and `tests/security/dailyLifeReadsThePage.test.jsx`): 78 files, 1,342 cases,
-14 red in 7 files, THE SAME 14 BY NAME in a clean worktree of the base and in this checkout with the base's files:
-`phoneChromeFloor.census` (2: a census row and its liveness floor, 1919 < 2000), `voiceMechanics` (2: the JSX debt
-ratchet), `dossierStateProseProjection.contract` (4: the annexes' census interlock), `dossierDeviceCeilings` (1),
-`proseNumerics` (3: the live-tree ratchet), `styleShorthandLonghand.walker` (1: its liveness floor, 174 < 186),
-`dossierWordsHold` (1). THE SECURITY CASES THAT MOUNT A SURFACE OF THIS LANE (paragraph E), all green at the base:
-`hiddenPowerAnyCaseOnHistoryTab`, `houseChosenClausesOnPlayersPage`, `oldRosterShapeOnPlayersPage`,
-`liveCardReadsItsPage`, `relationshipsPartnerReadsThePage`, `dailyLifeReadsThePage`.
+The lane read by name at `6713ed029404df3b959cecb63dd13e4d5313d653`, equal to the seating message; the checkout equal.
+`npm ci`. The three gates through `scripts/gate-tail.sh`: `typecheck:ratchet` 0, `typecheck:domain:strict` 0, `lint` 0.
+Daily Life's tests by name (every file under `tests/` whose source names `DailyLifeTab`, `daily-life-engine` or
+`daily-life-owner-only`, and every file under `tests/components`, `tests/ui`, `tests/security`, `tests/pdf`, `tests/lint`,
+`tests/design` that names `daily_life` or "Daily Life"): 41 files, 798 cases, 12 red in 8 files:
+`phoneChromeFloor.census` 2, `proseNumerics` 3, `dossierDeviceCeilings` 1, `styleShorthandLonghand.walker` 1,
+`dossierWordsHold` 1 (each red at the join's base by LOOK WORLD A 1's account); `dossierPhoneFloorAllViews` 2 and
+`samenessHideable.walker` 1 (run by this seat at the join's tip `374158f6fd` in a clean worktree: RED THERE TOO, not this
+lane's); and `sectionRerollBoundary` 1, GREEN at the join's tip and RED at this lane's tip: History's rebuild reddened it
+(its reroll's name lost the "↺"), unseen because that file does not name the History tab. Cured by a re-aim of form in a
+commit of its own (SIGNED BY THE SEAT below); History's source is not touched.
 
-## HISTORY (CONFIRMED, 22:10 to 22:40 UTC)
+## DAILY LIFE (CONFIRMED, 00:13 to 00:25 UTC)
 
-THE MEASURE. Blocks, each with its device: the identity band (the kit's sheet head: the name, "N years old", the quoted
-character, Regenerate the kit's verb); Current Tensions (a section fold, open at first paint as the live fold was), each
-tension an entry (its kind the lead-in, its one severity word beside it, its sentence, its card's one quote, its parties
-a comma line); Founding (a section fold; the four facts a field list; the stress note and the desk's founded line beneath
-in italics); Major Historical Events (a section fold; the strip of years the kit's timeline, "Founded" to "Now", each age
-at its tick with the strip's own title, the kinds' words beneath; each event an entry of the annals, its years and era
-in the margin, its name the lead-in, its kind the clerk's word, its scale beside it; its lasting effects in the kit's
-small fold, one card open at a time; the desk's legacy lines beneath). Faces: the maker's page, a reader's public page,
-the players' page (and the dossier search, which mounts a tension and an event through the tab's own two exported rows).
-Tests that name it: 33 files besides the six security cases.
+THE MEASURE. Blocks, each with its device: the four facts (Food, Access, Culture, Active stress: four coloured tiles) a
+field list; the desk's standing of living (DS-ECO-8 at `daily_life.standingOfLiving`, two draws) one paragraph each in
+the kit's italic detail type; the page's own lines (the eight public slots, a bordered box) a reading column (`lk-prose`),
+each line a `p` as before; the owner-only line (a bordered box with a purple edge) its caption and line in its
+`data-layer="dm"` mark, no box, the caption set as the rebuilt Power tab sets its own; the saved account (a bordered box)
+a reading column. No section head: the tab printed none, so the list lists nothing here (the rule of four). Faces: the
+maker's page; the player view; a shared page's two faces and the players' link. Tests that name it: 41 files.
 
-THE FORM: in the form of the look's History sample (`samples/look/LookHistory.jsx`), which the owner has seen. The
-derivations moved unchanged into `src/components/new/tabs/historyView.js`; the recency ladder and the factions' read stay
-in the tab's own file, where two source contracts and the faction readers' guard read them. Its own sheet:
-`src/styles/organicHistory.css` (prefix `.lk-history-`, the kit's sizes and inks only), imported by the tab's own lazy
-chunk with the kit's sheet.
+THE PART THE TAB MOUNTED THAT IS NOT MINE: `DeskLines` from `src/components/new/tabs/EconomicsGlance.jsx` (the Economics
+tab's file, the switch's). NOT CHANGED. The tab draws the same thing itself (`DailyLifeDeskLines`: the same props, every
+lens through `drawnAtMount`, one woven paragraph through `weaveBlock` and `MentionText`, as `ProseBlock` drew it).
 
-RED FIRST: `tests/ui/historyLookMount.test.jsx` (each face: a kit page, the three section heads the list reads with their
-addresses, the rows entries, the founding a field list, the strip the kit's timeline, no card that is itself a button,
-no inline box), RED on the base 3 of 4 (its NOT VACUOUS arm green), GREEN on the rebuild; ONE PLANT (an inline border
-put back round the founding's list) reds it 3 of 4; the plant taken out, the file's sha256 equal
-(`4b09f2c4...99ae9c4` before and after).
+THE FORM: the derivations moved unchanged into `src/components/new/tabs/dailyLifeView.js` (the stress words, the
+title-casing of a token, the Food word's ladder, the four facts' order and conditions, the saved account's format, the
+slot's printable test). The reads of the store, the desks and the food record stay in the tab, where the economy
+read-model census classifies it (its row's reason, a comment's `prosperity:`, is kept). The tiles' colours are not
+carried (the Food colour ladder left with them). Its own sheet `src/styles/organicDailyLife.css` (prefix
+`.lk-dailylife-`, the kit's sizes and inks only), imported by the tab's own lazy chunk with the kit's sheet.
 
-AFTER: the 33 files, the six security cases and the guard (39 files, 941 cases): 7 red in 4 files, EACH ONE RED AT THE
-BASE (`dossierStateProseProjection.contract` 4, `dossierDeviceCeilings` 1, `styleShorthandLonghand.walker` 1,
-`dossierWordsHold` 1). NO SECURITY CASE REDDENED. Eslint clean on every changed file. Every printed character, owner and
-reader, compared old against new on one born town: the same words; the only character moves are the three heads' case
-(T to t, H to h, E to e) and the fold glyphs (▲ ▼) that the sheet now draws.
+RED FIRST: `tests/ui/dailyLifeLookMount.test.jsx` (each face: a kit page, the facts a field list with "Food:" first, the
+lines a reading column, the saved account a reading column on the maker's, no head, no inline box), RED on the base 3 of
+4 (its NOT VACUOUS arm green), GREEN on the rebuild; ONE PLANT (an inline border put back round the facts) reds it 3 of 4;
+the plant out, the file's sha256 equal (`28c4b545...0306f` before and after).
 
-THE PICTURES: `pictures/01` to `04`, named in `OLD-NEW.md`. Every picture read by this seat before the push. A FIND IN
-THEM, CURED BEFORE THE PUSH: on the players' page the first event was still relevant and drew no rubric rule (the kit's
-own `.lk-entry:first-child` rule lifts the rubric rule of `.lk-entry--crisis`); the tab's sheet gives the kit's own rule
-back to a still-relevant event that stands first. The same lift may stand wherever a kit entry wearing `crisis` stands
-first in its list (the rebuilt Power register uses it): named for the kit's owner, not built.
+AFTER: the 41 files and the guard (42 files, 802 cases): 13 red in 8 files; 11 of them the base's own by name; the 2 new
+ones `dailyLifeFoodTileBand` (its finder looked for the tile's `div`: re-aimed to the field list's "Food:" row, the same
+fact; green). The base's reds that carry Daily Life rows moved by form only (FOR THE ONE SIGNING). Every printed
+character compared old against new on the fixture's 13 born towns of plan C, four faces each, with and without a saved
+account (104 pages; the push's message and the first STATE said "24 towns, 192 pages", a count misread: CORRECTED): the
+same words in the same order; the only characters added are the four labels' colons. The six security cases that walk
+the tabs (`dailyLifeReadsThePage`, `campaignPartsReadThePage`, `cardFocusReadsThePage`, `openingTabReadsThePage`,
+`sessionNoticesReadThePage`) and `houseChosenClausesOnPlayersPage`: GREEN, unchanged. `dossierMountRegistry.walker`,
+`organicVars`: green. Eslint clean on every changed file. Two lint reds of this rebuild: `rawColorLiteral` (banked, 1153
+to 1143) and `sourceCitationIntegrity.walker` ARM 2 (see FOR THE ONE SIGNING).
 
-## THE CLOSE (CONFIRMED, 22:52 to 23:19 UTC)
+THE PICTURES: first pushed as four pairs at `d494c78bd`; replaced by four of the new page alone (T-32 point 3 (c), read after that push), `pictures/daily-life-*.png`, named in `OLD-NEW.md`; every one read by this seat before its push. On this town the
+maker's page carries no owner-only line (its crime does not reach it); that line's form is held by the guard and by
+`dailyLifePageEight`.
 
-`tests/design` whole: 8 red in 5 files at this tip, THE SAME 8 BY NAME at the base (a clean worktree at `374158f6fd`):
-`deepCraftKillList` (2), `dossierDeviceCeilings` (1), `organicHousesTowns` (2), `organicPeopleTowns` (2),
-`organicSamples` (1). `tests/lint` whole: 57 red in 25 files at the base; at the History push 61 in 28, the four more
-all this seat's and cured in the close's commit, each run again by name green: `houseDescReader.walker` (the event's
-sentence was read as `v.desc`, which the guard of a house's description reads by its name: the view hands it as
-`sentence`); `rawColorLiteral` (the exact budget fell by fifteen, the History tab's own literals: banked 1168 to 1153);
-`sourceCitationIntegrity.walker` ARM 1 (a comment of `dossierMountRegistry.walker.test.js` cited `HistoryTab.jsx:230`
-and `:252`, past the rebuilt file's end: reworded to name the two folds without a line) and ARM 2 (a dated row of
-`docs/FABLE_VALIDATION_QUEUE.md` cited `HistoryTab.jsx:252-313`: re-addressed without a line, its meaning kept and the
-re-addressing dated in the row).
+## TRADITIONS (CONFIRMED, 00:57 to 01:09 UTC)
 
-DAILY LIFE NOT BEGUN: at the History push this seat stood at about 215,000 of its 300,000 line. Daily Life mounts
-`DeskLines` from `EconomicsGlance.jsx` (the Economics tab's file, the switch's), so its desk lines must be drawn from the
-kit in the surface itself and the part named for the joiner; with 27 test files that name it, its security case and its
-pictures, it would not close whole inside the line (LOOK-ALL-COMMON point I.2: a surface that cannot close whole is not
-begun).
+THE MEASURE. Blocks, each with its device: the framing line (a reading line, its bold words kept); each tradition (a
+bordered card: a gold-ruled glyph stamp, the name as an `h4`, the motif chip at the far right, the calendar line, the
+description, the card's quote, the owner and last outcome side by side, the provenance in italics) an entry: its name the
+lead-in, its motif chip the clerk's word, then the calendar line, the description, the quote, the owner and the last
+outcome as the entry's run-in lines in the row's order, the provenance in italics; the empty state an italic line. No
+head (none printed before). Faces: the maker's page, the player view, a shared page (the rows the owner's save drew), a
+lit mirror's rows; and the dossier search, which mounts `TraditionRow` (kept, its props unchanged). Tests that name it:
+33 files, and the five security cases that walk every tab.
+
+THE FORM: the row's derivations moved unchanged into `src/components/new/tabs/traditionsView.js` (the outcome words, the
+owner, the provenance line, the motif chip, the calendar line); the tab's set, plan and descriptions stay in the tab
+(they read the store and the record, as before). Its own sheet `src/styles/organicTraditions.css` (prefix
+`.lk-traditions-`). The glyph stamp (`motifGlyph`) is not drawn: an icon.
+
+RED FIRST: `tests/ui/traditionsLookMount.test.jsx` (the four faces: a kit page with the old test id, each tradition an
+entry with its name and its motif word, no glyph stamp, no head, no inline box), RED on the base 4 of 5 (NOT VACUOUS
+green), GREEN on the rebuild; ONE PLANT (an inline rule put under the framing line) reds it 4 of 5; out, the file's
+sha256 equal (`a47843e2...79ad78`).
+
+AFTER: the 33 files, the guard and the five walking security cases (39 files, 316 cases): the base's two reds by name
+(`dossierDeviceCeilings`, `dossierWordsHold`) and five of form, each cured and run again green: `traditionsTab` (2: the
+owner's line read from the page's text, its label and value now two runs; the glyph's two asserts re-aimed to the motif's
+word), `customRiteNoInventedSeason` (2: its card finder re-aimed from `article`/`h4` to the entry and its lead-in),
+`noClampOnDossierText.walker` (1: the chip's nowrap row out, the nowrap gone with the chip's old box). Every printed
+character compared old against new (42 pages: the fixture's 13 born towns of plan C and a lit mirror, three faces each):
+the same words in the same order; the only changes are the glyph stamps gone and one space between a name and its motif
+word. EVERY SECURITY CASE THAT MOUNTS THE TAB GREEN, NONE CHANGED: `traditionDescriptionSharedPage`,
+`houseChosenClausesOnPlayersPage`, `customContentBackfill.pglite`, `customContentVersions.pglite` and the five walking
+cases. Eslint clean.
+
+## A FIND: HISTORY'S PICTURES WERE IN FALLBACK TYPE (CURED)
+
+The harness LOOK WORLD A 1 described served no `public/`, so its pages loaded no face: its four History pairs showed the
+new page in a Times-like fallback serif, not Lora (seen by this seat against a shot of the same page with the faces
+loaded; found by the chair too, T-31 point 6). By T-31 point 6 (b) and T-32 point 3 (f) they leave the lane in the
+commit that adds History's four new pictures in the site's faces (`pictures/history-*.png`), taken by this seat's harness
+at the lane's tip (History's source untouched).
+
+SEEN IN HISTORY'S NEW PICTURES, NOT CURED (the kit's own sheet, not this lane's): the kit's timeline sets its "Founded"
+end word out past the page's left text edge (at 390 wide, a few pixels from the paper's edge). Named for the kit's
+owner.
+
+## HISTORY BESIDE ITS MOCK (T-32 point 4 (f)): EACH DIFFERENCE NAMED TO THE CHAIR, NOTHING CHANGED
+
+Against `samples/look/LookHistory.jsx` (its F1 page, the one with the timeline): (1) the three heads are the kit's section
+folds with the fold's mark drawn beside each, where the mock sets plain section heads; (2) an event with lasting effects
+is a small fold (a mark at its lead's end, its effects when opened), where the mock draws no fold; (3) an event still
+relevant today wears the kit's rubric rule above it and its age is set heavier on the line of years, where the mock marks
+nothing; (4) the head carries the "Regenerate" verb on a page that may roll, which the mock's head has not; (5) a
+tension's one severity word prints beside its name where the town's tension holds one, which the mock's town never did;
+(6) the tension's quote is the live card's own part (`CardVoice`), where the mock draws the kit's quotation and speaker;
+(7) the narrative note stands above the head where one exists; (8) the two sentences under the founding and under the
+annals are each their own italic paragraph 0.7rem apart, where the mock spaces lines of one block 0.4em apart. Words,
+order and type are otherwise the mock's.
 
 ## FOR THE OWNER (each line his to strike)
 
-The visible lines that moved, old beside new, are in `OLD-NEW.md`: the heads in the kit's sentence case; "↺ Regenerate"
-to "Regenerate"; the fold glyphs drawn, not printed; the event's years and era before its name (the annals' form); the
-colours of the kinds gone; a tension's parties one comma line.
+The visible lines that moved, old beside new, are in `OLD-NEW.md`. History: the heads in the kit's sentence case;
+"↺ Regenerate" to "Regenerate"; the fold glyphs drawn, not printed; the event's years and era before its name; the
+colours of the kinds gone; a tension's parties one comma line. Daily Life: the four facts' labels take the owner's colon
+("Food:"); the facts' colours gone; the owner-only line unboxed under its caption. Traditions: the motif's symbol
+stamps gone; the motif's word beside the name; owner and last outcome each a run-in line.
 
 ## FOR THE JOINER
 
@@ -106,27 +152,46 @@ Every file outside docs, a row a file:
 | `tests/components/tensionSeverityOneWord.test.jsx` | re-aimed: the head through `headIn` |
 | `tests/components/historyOpenThreadGated.test.jsx` | re-aimed: an open thread's card is found by its mark, not its ground |
 | `tests/components/npcRowLockToggle.test.jsx` | re-aimed: the History tab's Reroll reads "Regenerate" (the NPCs tab's rows untouched) |
+| `tests/components/sectionRerollBoundary.test.jsx` | re-aimed (LOOK WORLD A 2): History's reroll found by "Regenerate", the NPCs tab's by "↺ Regenerate" |
+| `src/components/new/tabs/DailyLifeTab.jsx` | rebuilt in place: the same props, the same exports (`DailyLifeTab`, the default) |
+| `src/components/new/tabs/dailyLifeView.js` | new: the tab's derivations, moved unchanged |
+| `src/styles/organicDailyLife.css` | new: the tab's own sheet (`.lk-dailylife-`) |
+| `tests/ui/dailyLifeLookMount.test.jsx` | new: the guard of the mount |
+| `tests/components/dailyLifeFoodTileBand.test.jsx` | re-aimed: the Food fact found by the field list's "Food:" row |
+| `src/components/new/tabs/TraditionsTab.jsx` | rebuilt in place: the same props, the same exports (`TraditionRow`, the default); the dossier search's mount unchanged |
+| `src/components/new/tabs/traditionsView.js` | new: the row's derivations, moved unchanged |
+| `src/styles/organicTraditions.css` | new: the tab's own sheet (`.lk-traditions-`) |
+| `tests/ui/traditionsLookMount.test.jsx` | new: the guard of the mount |
+| `tests/components/traditionsTab.test.jsx` | re-aimed: the owner's line read from the page's text; the motif read from its word, not its glyph |
+| `tests/components/customRiteNoInventedSeason.test.jsx` | re-aimed: a card is the entry, its name the lead-in |
 | `tests/lint/chartProportionCensus.walker.test.js` | two History rows out: the strip is the kit's timeline |
-| `tests/lint/noClampOnDossierText.walker.test.js` | one History row out: the strip's nowrap left with the old strip |
+| `tests/lint/noClampOnDossierText.walker.test.js` | one History row out (the strip's nowrap) and one Traditions row out (the chip's nowrap) |
 | `tests/lint/nameListColumns.walker.test.js` | three History rows in: the look's three inline runs |
-| `tests/lint/rawColorLiteral.test.js` | the budget banked 1168 to 1153 (History's literals); another look lane that removes literals moves the same line: the joiner takes the joined tree's measure |
+| `tests/lint/rawColorLiteral.test.js` | the budget banked 1168 to 1153 (History) and 1153 to 1143 (Daily Life); every look lane moves the same line: the joiner takes the joined tree's measure |
 | `tests/lint/dossierMountRegistry.walker.test.js` | one comment reworded (a citation of the old History tab's lines) |
 | `docs/FABLE_VALIDATION_QUEUE.md` | one dated row re-addressed (a citation of the old History tab's lines) |
 
-Parts the tab mounts that other surfaces also mount, NOT CHANGED: `primitives/CardVoice.jsx` (its DM line keeps its own
-left edge, drawn by the part); `new/NarrativeNote.jsx`; `primitives/EntityLink.jsx` (handed the look's link style, as
-the People roll hands it). `new/ProseBlock.jsx` is no longer mounted by History: the tab draws the same weave
-(`weaveBlock`) through `historyView.js :: paragraphOf`. `organic/Devices.jsx`, `Manuscript.jsx` and `organicDevices.css`
-are not changed. No other lane's file was met.
+Parts the tabs mount that other surfaces also mount, NOT CHANGED: `primitives/CardVoice.jsx`; `new/NarrativeNote.jsx`;
+`primitives/EntityLink.jsx`; `ProseParagraph.jsx :: MentionText`; `new/ProseBlock.jsx` (no longer mounted by History
+or Daily Life); `tabs/EconomicsGlance.jsx :: DeskLines` (no longer mounted by Daily Life; still by the Services,
+Resources and Economics tabs). `organic/Devices.jsx`, `Manuscript.jsx` and `organicDevices.css` are not changed. No
+other lane's file was met.
 
 ## FOR THE READER
 
-On a reader's page (public, shared, the players' link, the maker's player view) the History tab reads exactly what it
-read before: the record it is handed (`settlement`), as stored on a reader's page and through `printRecordOf(r, owner)` on
-the maker's (S-E-4, unchanged, in the tab's own file); the desk's lines through `generalDeskLines` with the same three
-arguments; a tension's sentence through `tensionDescriptionShown(settlement, t)`; the card's quote through `CardVoice`;
-the mentions through `linkMentions` over the dossier's own entity index (the same call as `MentionText`). No field is
-read that the old tab did not read; no raw id is printed (the event's address is the same `entityAnchor` as before).
+HISTORY: on a reader's page (public, shared, the players' link, the maker's player view) the tab reads exactly what it
+read before: the record it is handed (`settlement`), as stored on a reader's page and through `printRecordOf(r, owner)`
+on the maker's (S-E-4); the desk's lines through `generalDeskLines` with the same three arguments; a tension's sentence
+through `tensionDescriptionShown`; the card's quote through `CardVoice`; the mentions through `linkMentions` over the
+dossier's own entity index. No field is read that the old tab did not read; no raw id is printed.
+
+DAILY LIFE: the store's saved account is read on the maker's own page alone (`publicDossier || playerView` reads null,
+N-16, unchanged); the page's slots through `deriveDailyLife(r)` for a reader and `deriveDailyLife(r, { audience: 'owner' })`
+on the owner's own read alone (the one door to the owner-only line, unchanged); the desk through `economyDeskRead(r, {
+publicDossier, playerView, publicSite: 'economy:daily_life', tier })`, the same arguments; the facts through
+`extractSettlementContext(r)` and the food record's band, the same reads; the desk's paragraph's mentions through
+`MentionText`, as `ProseBlock` drew them. No field is read that the old tab did not read; no raw id is printed; the
+owner-only line keeps its `data-layer="dm"` mark and prints on the owner's own read alone.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -136,49 +201,78 @@ read that the old tab did not read; no raw id is printed (the event's address is
 | `tests/components/tensionSeverityOneWord.test.jsx` | "Current Tensions (N)" | `headIn(...)` | the same |
 | `tests/components/historyOpenThreadGated.test.jsx` | an open card: a `role="button"` card whose ground is not `#faf8f4` | a `section.lk-history-annal` with `data-open-thread="true"` | the same fact in the new form |
 | `tests/components/npcRowLockToggle.test.jsx` | "↺ Regenerate" (History's three lines and its one negative) | "Regenerate" | the icon leaves (the look's law); the negative keeps its anchor |
+| `tests/components/sectionRerollBoundary.test.jsx` (LOOK WORLD A 2) | both tabs' reroll found by `/↺ Regenerate/` | History's by `/^Regenerate$/`, the NPCs tab's by `/↺ Regenerate/` | the same move as the row above (T-26 point 5 read it); the free owner's negative keeps its anchor (the head's "years old" rendered first) |
 | `tests/lint/chartProportionCensus.walker.test.js` | rows `history-timeline-dot`, `history-timeline-year-label` | out | the drawn run left the tab's file (the kit's timeline places it) |
 | `tests/lint/noClampOnDossierText.walker.test.js` | History `nowrap: 1` | out | the nowrap left with the old strip |
 | `tests/lint/nameListColumns.walker.test.js` | | `segments`, `strip.points`, `t.factions`: inline-run | three list sites the look's forms add |
-| `tests/lint/rawColorLiteral.test.js` | `BUDGET = 1168` | `1153`, with its dated note | the History tab's fifteen literals left (a shrink, banked) |
-| `tests/lint/dossierMountRegistry.walker.test.js` (a comment) | "`HistoryTab.jsx:230`/`:252`" | "two in the History tab, cut when LOOK WORLD A 1 set it in the kit's folds" | the cited lines left with the old tab |
-| `docs/FABLE_VALIDATION_QUEUE.md` (a dated row) | "`HistoryTab.jsx:252-313`" | "`HistoryTab.jsx` (its events' list, then at lines 252 to 313; re-addressed 2026-12-14 by LOOK WORLD A 1, the tab rebuilt)" | the cited lines left; the guard's set can only fall |
+| `tests/lint/rawColorLiteral.test.js` | `BUDGET = 1168` | `1153` (History), then `1143` (Daily Life), each with its dated note | the tabs' literals left (a shrink, banked) |
+| `tests/lint/dossierMountRegistry.walker.test.js` (a comment) | "`HistoryTab.jsx`" with two line numbers | "two in the History tab, cut when LOOK WORLD A 1 set it in the kit's folds" | the cited lines left with the old tab |
+| `docs/FABLE_VALIDATION_QUEUE.md` (a dated row) | the old History tab's events' list by its lines | re-addressed without a line, dated | the cited lines left; the guard's set can only fall |
+| `tests/components/dailyLifeFoodTileBand.test.jsx` (LOOK WORLD A 2) | the Food tile: a `div` reading "Food" and its next sibling | a `dt` reading "Food:" and its `dd` | the same fact in the new form |
+| `tests/components/traditionsTab.test.jsx` (LOOK WORLD A 2) | `getByText(/Owner: The Watch/)`; `getByText('✦')`, `getByText('⌂')` | the tab's `textContent` matches `/Owner: The Watch/`; the clerk's word matches `/stars/i`, `/founding/i` | the same facts in the new form (a label and value in two runs; the glyph an icon that left) |
+| `tests/components/customRiteNoInventedSeason.test.jsx` (LOOK WORLD A 2) | a card: `article`, its name the `h4` | `section.lk-traditions-rite`, its name `.lk-entry__name` | the same cards in the new form |
+| `tests/lint/noClampOnDossierText.walker.test.js` (LOOK WORLD A 2) | Traditions `nowrap: 1` (a tradition chip) | out | the nowrap left with the chip's old box |
 | (a choice, N-96 (b)) | a still-relevant card's coloured ground | the kit's one rubric rule (`Entry`'s `crisis`) | the cheapest honest mark the kit has for a state with no word |
+| (a choice, N-96 (b), LOOK WORLD A 2) | the owner-only line's box and caption | the caption as the rebuilt Power tab sets its own, unboxed, in its mark | the nearest form the kit's tabs already have |
+| (T-31 point 6 (b), T-32 point 3 (f)) | History's four pairs in fallback type; Daily Life's four pairs | out; four pictures of each new page alone, in the site's faces | ordered by the chair |
 
 ## FOR THE ONE SIGNING (nothing re-recorded here)
 
-- `tests/design/dossierDeviceCeilings.test.jsx` (red at the base for other cells): History's cells FELL, e.g. look-city
-  owner boxes 20 to 0, stripes 12 to 0, stripe colours 7 to 0, pills 11 to 0, sizes 10 to 3; look-thorp owner boxes 13
-  to 0, stripes 6 to 0, pills 6 to 0, sizes 10 to 1 (the players' faces alike). Not banked.
-- `tests/ui/dossierWordsHold.test.jsx` (red at the base): History's rows move by the head case and the fold glyphs (the
-  characters) and by a space after the name before the kind (the count of words: e.g. metropolis-0 owner 552 to 579 at
-  this tip, against 552 to 567 at the base). Not re-recorded.
-- `tests/lint/styleShorthandLonghand.walker.test.js` (red at the base): its liveness floor's count 174 to 171 (floor 186).
-- The tab's lazy chunk: no pin names it (searched); its sheets ride the tab's own lazy chunk, never the first paint.
+- `tests/lint/sourceCitationIntegrity.walker.test.js` ARM 2 (LOOK WORLD A 2): FIVE CITATIONS (SIX ROWS OF THE GATE'S REPORT) IN RECORDS OF EARLIER CHAIRS
+  now stand past the rebuilt Daily Life tab's end (166 lines), each citing the old tab's line 189 but the last (its line
+  241): in `docs/DESIGN_POOL_CENSUS.md` at its line 457 (a dated design record of 2026-11-04), in
+  `docs/chair/2026-11-07/wave-prep/W1-ECO-worklist.md` at its line 91, in
+  `docs/chair/2026-11-07/wave-prep/W4-PEOPLE-worklist.md` at its lines 30 and 45, and in
+  `docs/chair/2026-12-11/eighteenth/engine-step/data/m2-readers.md` at its line 433. A record is not rewritten, and each
+  address was true of the file as it stood. The same class as the Overview's STOP 2 (T-29 point 3 (d), signed there as
+  set rows of the baseline for that cause); the baseline's door says a row cannot be added, so it is listed here for the
+  chair's ruling, not built. The predecessor's STATE's own four History citations are reworded in this file.
+- `tests/design/dossierDeviceCeilings.test.jsx` (red at the base for other cells): Daily Life's cells FELL: look-city owner
+  boxes 6 to 0, stripes 5 to 0, stripe colours 5 to 0, sizes 5 to 1; look-city players boxes 5 to 0, stripes 4 to 0,
+  stripe colours 4 to 0, sizes 4 to 1; look-thorp owner and players boxes 5 to 0, stripes 4 to 0, stripe colours 4 to 0,
+  sizes 4 to 1. History's fell before (LOOK WORLD A 1's figures: look-city owner boxes 20 to 0, stripes 12 to 0, pills 11
+  to 0, sizes 10 to 3; look-thorp owner boxes 13 to 0). Not banked.
+- `tests/design/dossierDeviceCeilings.test.jsx`, Traditions: look-city owner boxes 4 to 0 (sizes shifted [10,11,12] to
+  [10,11,base]); look-city players boxes 4 to 0, sizes 3 to 1; look-thorp owner and players boxes 1 to 0, sizes 3 to 1.
+  Not banked.
+- `tests/ui/dossierWordsHold.test.jsx`, Traditions: the glyph stamps' characters leave and a space stands between a name
+  and its motif word, so a row's count of words rises by the count of its traditions (e.g. city-0 owner 207 to 212,
+  hamlet-0 owner 46 to 47) with no word added. Not re-recorded.
+- `tests/ui/dossierWordsHold.test.jsx` (red at the base): Daily Life's rows move by the four labels' colons alone (the
+  count of words equal in every row, e.g. thorp-0 owner 225 to 225); History's by its heads' case, the fold glyphs and a
+  space after the name before the kind (e.g. metropolis-0 owner 552 to 579). Not re-recorded.
+- `tests/lint/styleShorthandLonghand.walker.test.js` (red at the base): its liveness floor's count (174 to 171 at
+  History; the floor 186).
+- The tabs' lazy chunks: no pin names either (searched); their sheets ride the tabs' own lazy chunks, never the first
+  paint.
 
 ## NOT BUILT, BY NAME
 
-Daily Life, Traditions, Relationships (the next units). The kit's first-child lift of the rubric rule, beyond History.
+Relationships (the next unit). A heading for each tradition's name (the old `h4`; the kit's entry carries none). The kit's first-child lift of the rubric rule, beyond History. The five
+citations above (the chair's to rule).
 
 ## RESUME PLAN (for a successor on another account, alone)
 
-1. Read COMMON-TWENTIETH, LOOK-ALL-COMMON, this seat's start file, and the chair's file from T-21 on (the record,
-   `lane/chair-2026-11-08`). Fetch this branch; `git rev-parse HEAD` must equal its remote tip.
-2. The base figures above are the lane's (N-96 (d)): run only the files the next surface touches. The lane's tip is the
-   commit that carries this STATE; History is whole on it.
-3. Next surface: DAILY LIFE (its `DeskLines`, from `EconomicsGlance.jsx`, is the Economics tab's part: draw the same
-   lines from the kit in the surface and leave the part as it is, named FOR THE JOINER) (`src/components/new/tabs/DailyLifeTab.jsx`), then TRADITIONS, then RELATIONSHIPS (its four
-   ties' rows that print a person's office: rebuilt as they print today, their new lines named FOR THE JOINER). Each:
-   its view file beside it (derivations unchanged), its own sheet `src/styles/organic<Name>.css`, its guard
-   `tests/ui/<name>LookMount.test.jsx` red first with one plant, the tests that name it run by name, form re-aims listed,
-   pictures, a commit and a push of its own.
-4. THE PICTURE HARNESS (scratch, never committed; rebuilt in a few lines): a directory outside the repository holding
-   `index.html`, a `main.jsx` that imports the repository's `index.css`, `a11y.css`, `organic.css`, `organicVars.css`,
-   calls `emitCssTokens()`, births `C:dp-hamlet-26` from `tests/fixtures/surveyFinalTowns.json` through
-   `generateSettlementPipeline` (after `loadGenerationLawPayloads`, then `withPublicProse(b, composePublicProse(b))`) and
-   renders `OutputContainer` (maker: `canAuthorNpc`; reader: `readOnly playerView`); a `vite.config.mjs` that merges the
-   repository's own `vite.config.js` with `root` (the directory), a `cacheDir` per port, `resolve.alias['@repo']` (the
-   tree) and `server.fs.strict` false; `node_modules` a link to the repository's. One server per tree (the base in a
-   clean worktree at `374158f6fd`). A Playwright script (`executablePath: '/opt/pw-browsers/chromium'`) clicks
-   `#sf-group-world` then `#sf-tab-<tab>`, hides fixed bars, shoots the whole page at 1366 and 390, scale 2; the pair is
-   old left, new right, quantised to 256 colours.
-5. At the close: `tests/lint` and `tests/design` whole; STATE whole; the close line to the chair.
+1. Read COMMON-TWENTIETH, LOOK-ALL-COMMON, the lane's start files (`START-LOOK-WORLD-A-1.txt` binds by pointer), and the
+   chair's file from T-21 on (the record, `lane/chair-2026-11-08`). Fetch this branch; `git rev-parse HEAD` must equal its
+   remote tip.
+2. The base figures above are the lane's (N-96 (d)): run only the files the next surface touches, and compare by name.
+3. Pictures (T-32 point 3): four a surface, the new page alone, on the lane's own tree, in the site's faces; no pairs.
+4. Next surface: RELATIONSHIPS (its four ties' rows that print a person's office:
+   rebuilt as they print today, their new lines named FOR THE JOINER). Each: its view file beside it (derivations
+   unchanged), its own sheet `src/styles/organic<Name>.css`, its guard `tests/ui/<name>LookMount.test.jsx` red first
+   with one plant, the tests that name it run by name, form re-aims listed, pictures, a commit and a push of its own.
+5. THE PICTURE HARNESS (scratch, never committed; rebuilt in a few lines): a directory outside the repository holding
+   `index.html`; a `main.jsx` that imports the tree's `src/index.css`, `styles/a11y.css`, `styles/organic.css`,
+   `styles/organicVars.css` through an alias `@repo`, calls `emitCssTokens()`, births `C:dp-hamlet-26` from
+   `tests/fixtures/surveyFinalTowns.json` through `generateSettlementPipeline` (after `loadGenerationLawPayloads`, then
+   `withPublicProse(b, composePublicProse(b))`) and renders `OutputContainer` (maker: `canAuthorNpc`; reader: `readOnly
+   playerView`); a `vite.config.mjs` that merges the tree's own `vite.config.js` with `root` (the directory), `publicDir`
+   THE TREE'S `public/` (the faces' files), a `cacheDir` per port, `resolve.alias['@repo']` (the tree) and
+   `server.fs.strict` false; `node_modules` a link to the repository's. One server per tree. A Playwright script
+   (`executablePath: '/opt/pw-browsers/chromium'`) clicks `#sf-group-world` then `#sf-tab-<tab>`, loads Lora and Nunito
+   through `document.fonts.load`, waits for `document.fonts.ready`, and saves a shot only where `document.fonts.check`
+   holds for both and both are among the loaded faces; hides fixed bars; shoots the whole page at 1366 and 390, scale 2,
+   on the maker's page and the player view; each picture quantised to 256 colours. No old side (T-32 point 3).
+6. At the close: `tests/lint` and `tests/design` whole, compared by name with the base; STATE whole; the close line to the
+   chair (`LOOK WORLD A 2 BUILT <sha>` or `LOOK WORLD A 2 STOP <where>`).

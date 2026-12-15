@@ -136,12 +136,6 @@ const NOWRAP_REGISTRY = Object.freeze([
       + ' rather than by the width of the card.',
   },
   {
-    path: 'src/components/new/tabs/TraditionsTab.jsx', nowrap: 1,
-    holds: 'a tradition chip',
-    proof: 'A chip from the tradition vocabulary in a wrapping flex row: the ROW wraps, so a'
-      + ' chip that will not fit moves to the next line rather than being cut.',
-  },
-  {
     path: 'src/components/dossier/DossierNarrativeButtons.jsx', nowrap: 1,
     holds: 'a button label',
     proof: 'Fixed authored button copy in a wrapping button row; no generated string reaches it.',
