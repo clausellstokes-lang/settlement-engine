@@ -6,17 +6,16 @@ Seat: FIRST SCREEN 2, a builder of the twentieth chair, the successor on this la
 at seating). It binds with T-26 point 2 (the form, lines (a) to (j)) and point 3 (what is signed). FIRST SCREEN 1 is CLOSED; its
 STATE stands whole in this file's history at `674e8530a0b27592f54e661d146730dfa8bc28ae`.
 
-## WHERE THE LANE STANDS (23:55 UTC on 2026-12-14)
+## WHERE THE LANE STANDS (00:17 UTC on 2026-12-15): CLOSED AT THE SEAT'S LINE
 - STEP 0, THE BASE: DONE (below).
-- STEP 1, THE FUNCTION (lines (a), (b), (c), (f), (g), (h), (i)) AND THE CARD'S CLIP: BUILT, red first, eight plants; the struck
-  form's cases in a commit of their own (`70a3e4670`), the cure in `8c21cac62`; seven pairs of pictures in `pictures-2/`.
-- STEP 2, THE LOOK (lines (d), (e)): NOT BEGUN. T-30 point 4 (b) (read at 00:00 UTC, after step 1's push): built on the site's
-  wash once DOSSIER GROUND 1's lane is merged here at a sha the chair names; if the ground is not pushed, STEP 3 FIRST.
-- STEP 3, THE SIDE (line (j)): NOT BEGUN.
-- A QUESTION SENT TO THE CHAIR (00:01 UTC): T-30 point 4 (b) says this seat "does not change the card's edge or ground"; step 1,
-  pushed before that entry was read, changes them WHERE THE BOOKMARKS' MARGIN STANDS (line (b) needs the margin unpainted: the
-  card paints round the head and the column only, its left and bottom edge transparent there). Kept, or re-aimed, is the chair's
-  word; nothing built on it until then.
+- STEP 1, THE FUNCTION AND THE CARD'S CLIP: BUILT (`70a3e4670` the struck form's cases, alone; `8c21cac62` the cure; `ac29a7860`
+  seven pairs of pictures). READ AND SIGNED BY THE CHAIR (its message of 00:02 UTC, point 1).
+- STEP 3, THE SIDE: BUILT (`ff7f83243`), ordered before step 2 by T-30 point 4 (b) and the chair's message of 00:02 UTC (point 2).
+  ITS PICTURES AND ITS THREE FIRST-PAINT FIGURES ARE NOT MADE (the seat's line): the successor's first work.
+- STEP 2, THE LOOK: NOT BEGUN; it goes to the successor, on the dossier's new ground (DOSSIER GROUND 1).
+- A QUESTION SENT TO THE CHAIR AT 00:03 UTC, NOT ANSWERED ON THE RECORD AT THE CLOSE: T-30 point 4 (b) says this seat "does not
+  change the card's edge or ground"; step 1 changes them WHERE THE BOOKMARKS' MARGIN STANDS (line (b) needs the margin
+  unpainted). The chair's message of 00:02 UTC read the card's line and signed step 1; step 3 mirrors that paint at the right.
 
 ## STEP 0, THE BASE (23:10 to 23:19 UTC), at the lane's tip `674e8530`
 | What | Result |
@@ -76,6 +75,31 @@ of the frame each side, at most 2.5rem) would hold about 688 px (43.0rem) at 102
 field rows, the ledger's two lists), and about 842 px (52.6rem) at 1180, above 44rem and under the roll's 56rem third column.
 LINE (i): unchanged (the list is the page's own printed heads; the actions on the maker's page alone).
 
+## STEP 3, THE SIDE (00:05 to 00:16 UTC)
+BUILT: `displayPrefs.bookmarksSide` ('left' default; the setter writes 'right' only for 'right'; `bookmarksSideOf` reads anything
+else as 'left'; a blob without it merges to 'left') and `setBookmarksSide`, registered in `operationRegistry.js` (label "Choose the
+side of the dossier bookmarks", description "Puts the list of sections, and your actions, at the left or the right of a
+settlement's page on this browser."; NEW WORDS, listed for veto). `src/components/account/AccountBookmarksSideSection.jsx` (new),
+mounted in `AccountPage.jsx` under `AccountEmailPreferencesSection`: the heading "Dossier bookmarks", the legend "The list of
+sections, and your actions, beside a settlement's page.", the radios "Left side" and "Right side" (each named by its words for the
+linter), "Kept on this device." (the signed words, T-26 point 3). `AccountPreferencesSection` stays unmounted. At the right
+(`lk-dr-frame--right`): the column in track 1, the margin and pin in track 2, the panel's padding mirrored, hidden tracks
+`minmax(0, 1fr) 0` and the column's 2.75rem at its right, the ribbon flipped and its box mirrored, the card's paint mirrored (its
+left edge kept, its right edge and foot under the margin taken). THE CORNER: the right panel's max height is the window under
+`max(the header, its own top)` less 11.5rem, and the part hands the sheet its top as the page scrolls (right side only, one
+listener, one frame per scroll), so it ends short of the scroll buttons wherever it stands.
+TESTS: `tests/ui/dossierBookmarksSide.test.jsx` (new, 7 cases; at step 1's tree the file cannot load, the block not existing);
+the browser case "THE RIGHT SIDE" in `e2e/dossier-bookmarks.spec.js` (red at step 1's tree): at 1366 and 1920, at the top and
+scrolled 900, the rail's left at the column's right, no seen letter under it, no pinned part of the window's right half meets the
+panel; hidden, the column the frame's whole width, the ribbon over no letter. The spec's letter measure now skips text not seen at
+rest (opacity 0 or hidden): a hint of Systems Health ("Safety, viability and defense...") is drawn at no strength until hovered
+and runs about 220 px past the column's right, under the right panel; ON HOVER IT SHOWS OVER THE PANEL. Named, not cured (the
+page's own hint). Green: both new files, the five frame guards, `deadOperationRatchet`, `lifecycleRoundTrip`,
+`operationRegistry.walker`, `operations` (11 files, 186 cases with the two re-aimed pins); the three specs. Lint of the changed
+files clean. PLANTS, each out, sha equal: the setter writing any word (jsdom red); the right column's track rule out (browser:
+"the rail's left 1133 before the column's right 1341", letters under it); the corner's room out (browser: "the panel meets div").
+NOT MADE: the three first-paint figures old and new (signed under 400 raw bytes; this slice is in the first paint); the pictures.
+
 ## FOR THE OWNER
 - The actions (and, where a page lists its sections, the list) stand beside the dossier where the column stood, never over the
   page. Below them the margin is no longer paper: the site's picture shows there, as round the dossier.
@@ -96,6 +120,7 @@ above the content box's comment, far from line 841.
 ## SIGNED BY THE SEAT (N-96)
 | File | Old | New | Cause |
 |---|---|---|---|
+| `tests/store/lifecycleRoundTrip.test.js`, the current-shape blob and the round trip's display prefs (two pins) | `{ realmMagicChoice, instantKnobPins }` | the same and `bookmarksSide: 'left'` | the one signed key, exactly |
 | `dossierRail.css`, the hidden form | two rules giving the room (tracks `0 1fr`; the column `1 / -1`) | kept, both; the plant takes both out, since each alone gives the room | the cheaper of two honest readings: the join tip's form kept whole |
 | `--lk-sl-panel` | the floating panel's width | the margin's width (kept by name, so the list's sheet and its R3 case do not move) | the cheaper reading |
 
@@ -121,24 +146,37 @@ named and not built: the content box's inline ground in `OutputContainer.jsx` co
 `!important` goes.
 
 ## RESUME PLAN (a successor on another account starts here alone)
-1. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` and `prompts/START-FIRST-SCREEN-2.txt` on the chair's record
-   (`lane/chair-2026-11-08`), then T-26 and every newer entry of `CHAIR-HANDOFF-TWENTIETH.md` naming FIRST SCREEN.
-2. Fetch this lane by name, `npm ci`. The base figures above are this tree's (COMMON point 16 (d)). Browser cases: a scratch config
-   outside the repository pointing at `/opt/pw-browsers/chromium`, traces off; old pictures from a worktree at `374158f6` served
-   by `npx vite --mode e2e --port 5180`, new from this tree on 5173; one saved town made on 5173 and its `dnd_settlement_saves`
-   carried to 5180 with the mock key `settlement_mock_auth`.
-3. FIRST, the chair's answer to the question above (T-30 point 4 (b) against step 1's paint of the card), on the record. Then, if
-   DOSSIER GROUND 1 is not pushed and merged here, STEP 3 BEFORE STEP 2 (T-30 point 4 (b)).
-   STEP 2, THE LOOK, red first, ON THE SITE'S WASH (T-30 point 3 (g): one sheet with the dossier, no line, no shadow, no gap, free
-   sides dissolving as the dossier's do) (lines (d), (e)): the panel's free sides (outer, foot, and top once it has left the head) fade the
-   paper into the picture over a short measured run, no hairline, shadow or rounded corner there; every word, underline, control
-   and focus ring on whole paper (a case measures it); at the page's end the panel fades out over the run in which the dossier's
-   foot would carry it off, cannot be pressed or reached, returns on scrolling up, never fades with focus inside, nothing animated
-   under reduced motion. Rules in `dossierRail.css`. Pictures: 1366 at the top, the middle, the very end; a close view of the
-   three free sides.
-4. STEP 3, THE SIDE, red first (line (j)): one key in `src/store/displayPrefsSlice.js` (two values, left the default, anything
-   else reads left), its setter registered as the others; one block under the mail preferences of "Preferences" (a component of
-   its own; the words of T-26 point 3); right mirrors margin, panel, join, fades and ribbon; the scroll buttons and the card of
-   next steps neither moved nor covered (measure at 1366 by 768 and 1920 by 1080); `AccountPreferencesSection` stays unmounted;
-   the first paint's three figures old and new (under 400 raw bytes signed).
-5. Close: this file whole; the line `FIRST SCREEN 2 BUILT <sha>`.
+1. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md`, `prompts/START-FIRST-SCREEN-2.txt` on the chair's record
+   (`lane/chair-2026-11-08`), then T-26, T-30 and every newer entry of `CHAIR-HANDOFF-TWENTIETH.md` naming FIRST SCREEN, and
+   the chair's answer to the question above (WHERE THE LANE STANDS).
+2. Fetch this lane by name, `npm ci`. Base figures: this file (COMMON point 16 (d)). Browser cases: a scratch config outside the
+   repository pointing at `/opt/pw-browsers/chromium`, traces off. Pictures: a saved town made on this tree's dev server (`npx vite
+   --mode e2e --port 5173`, the mock key `settlement_mock_auth`) and its `dnd_settlement_saves` carried to the other side's server.
+3. STEP 3'S DEBTS, first: (a) THE THREE FIRST-PAINT FIGURES old (`7fe1828c6`) and new (`ff7f83243`), by the repository's own
+   first-paint measure (find it under `scripts/` and `tests/build/`); a rise of 400 raw bytes or more, or any compressed figure the
+   chair has not signed, is a stop; a pin that reddens is listed for the one signing. (b) THE PICTURES, on THE CHAIR'S SCRATCH TREE
+   (its message of 23:53 UTC): this lane's tip merged, NEVER PUSHED, with `lane/switch-tabs-b-2026-12-14` at
+   `973edf45796178649c074265a93b3f13811a403f` (rebuilt Services) and `lane/look-summary-2026-12-14` at
+   `a3ee09a3997914e5ad9ee19439f2e5ebdaa9a86d` (rebuilt Overview), conflicts in tests or docs taken either way; the OLD side the
+   same scratch tree without this lane's change. Step 3: left beside right, the maker's page mid-scroll at 1366, with the scroll
+   buttons and the card of next steps in view; at the top; the block in "Preferences". Step 1: one pair, the maker's page mid-scroll
+   at 1366, old beside new. Say in `pictures-2/OLD-NEW.md` which tree each side was taken on. Push, and send the chair one message.
+4. STEP 2, THE LOOK, red first, ON THE DOSSIER'S NEW GROUND: say in one line to the chair that you reach it; the chair names
+   DOSSIER GROUND 1's lane (`lane/dossier-ground-2026-12-14`) at a sha and orders the merge into this lane; you resolve the
+   meeting on `OutputContainer.jsx` line 841 yourself (the ground's lane changes the card's ground and edge at the join's form of
+   that line; this lane turned it into `className="lk-dossier-card"` with `--lk-dossier-paper`, and step 1's paint of the card
+   where the margin stands lives in `dossierRail.css`, `.lk-dossier-card:has(.lk-dr-frame--margin)`, fed by `--lk-dr-head` and
+   `--lk-dr-margin` from `DossierRail.jsx`'s `paintMargin`; the ground's FOR THE JOINER names the custom properties of its paper's
+   edge and bands, which the bookmarks must extend). THE MEASURE OF THE THREE LAYERS (step 1 above) holds for the join's form.
+   Build: (a) T-30 POINT 3 (g) WHOLE: one sheet with the dossier, no line, no shadow, no gap, no corner's curve between them,
+   wherever they stand as the page scrolls; the same at the right; hidden or absent nothing of them left on the dossier's edge;
+   their free sides dissolve as the dossier's do and the attached side never fades apart from it; PROVED by painted pixels of a
+   strip across the meeting at rest, mid-page and at the foot, at 1366 and 1024, a plant putting the line back; close pictures of
+   the meeting at the three places. (b) Line (e) of T-26 point 2: at the page's end the panel fades out over the run in which the
+   foot would carry it off, can be neither pressed nor reached, returns on scrolling up, never fades with focus inside, nothing
+   animated under reduced motion. (c) THE CHAIR'S WORD FOR THE HIDDEN FORM, the owner's to strike: hidden, THE RIBBON ALONE STANDS,
+   pinned as the panel is; NO STRIP OF PAPER RUNS DOWN THE PAGE FOR IT (picture 04 shows that strip today, as the join had it); the
+   page takes the room and the ribbon covers no word. Every word, underline, control and focus ring of the panel on whole paper (a
+   case measures it). Pictures old beside new on the scratch tree: the maker's page at the top, the middle and the very end, and
+   close views of the free sides.
+5. Close: this file whole; the line `FIRST SCREEN 2 BUILT <sha>` or the successor's own.
