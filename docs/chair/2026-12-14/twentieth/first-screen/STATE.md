@@ -20,8 +20,15 @@ units 2 and 3). FIRST SCREEN 1, 2 and 3 are CLOSED; FIRST SCREEN 3's STATE stand
   UTC, joining unit 3): the ribbon 108 by 48; its near end 24 px inside the sheet; the sheet's width the same open and hidden at
   EVERY width where the box stands: BUILT, below ("UNIT 3 AFTER T-36").
 - UNIT 3 AFTER T-36 PUSHED at `44239fdfa`, one line to the chair.
-- UNIT 5 (the box's own outline): BUILT, below.
-- UNITS 6, 7, 8: NOT BEGUN.
+- UNIT 5 (the box's own outline): BUILT AND PUSHED at `993745b8d`, one line to the chair; its proof picture in `pictures-4/`.
+- UNIT 7 (the 1 px strip between the site's header and the pinned dark bar): NOT CURED BY UNIT 2'S HOOK, which moves only the
+  box's pin. WHOSE IT IS, as read: on Create, the bar's own pin, `WizardOutputToolbar.jsx` line 142, `top: HEADER_H` (the header's
+  own length, 40.8 here, measured as the bar's sticky top), against the header's painted foot at 41; on a saved page, the pin
+  that the index's lane gives `.lk-db`. Not measured as pixels on this tree (the saved page's bar is not pinned here); NOT BUILT:
+  this seat's signed change in Create's two files is the place alone.
+- CLOSED AT THIS SEAT'S LINE (03:11 UTC): UNITS 6 AND 8's RUNS NOT MADE; the RESUME PLAN below starts there.
+- MESSAGES TO THE CHAIR: seven lines (units 2, 3 and 4, 3 after T-36, 5), none asking; one call malformed and refused by the tool
+  before sending (nothing sent).
 
 ## FIRST SCREEN 4: UNIT 2, A MADE DRAFT ON CREATE (01:55 to 02:20 UTC)
 THE MEASURE, at 1,440 by 900, every face that draws the card, what stands above it (left+width):
@@ -161,14 +168,36 @@ its page's block. DOSSIER GROUND 2 changes the dossier's row: at a join keep bot
 is its output and will collide; take the generator's own, `--check` OK.
 
 ## FIRST SCREEN 4: RESUME PLAN (a successor on another account starts here alone)
-1. Read COMMON-TWENTIETH.md, `prompts/START-FIRST-SCREEN-4.txt` and by its pointer -3 and -2, T-34 and T-35 and every newer
-   entry naming FIRST SCREEN, on the chair's record. Fetch this lane by name; `npm ci`.
-2. Browser cases: a scratch config outside the repository (testDir this repo's `e2e`, `/opt/pw-browsers/chromium`, traces off, one
-   worker, no webServer) with the two dev servers started by hand (`npx vite --mode e2e --port 5173`; and 5174 with the three
-   environment values of `playwright.config.js`), a `node_modules` link beside any scratch spec.
-3. UNITS 3 AND 4: done (above).
-4. UNIT 5: done (above).
-5. Units 6, 7 and the close, as the start file words them.
+1. Read COMMON-TWENTIETH.md, `prompts/START-FIRST-SCREEN-4.txt` and by its pointer -3 and -2, then T-34 to T-38 and every newer
+   entry of the chair's file naming FIRST SCREEN, on the chair's record. Fetch this lane by name; `npm ci`. Base figures: this
+   file (COMMON point 16 (d)).
+2. Browser cases: a scratch config outside the repository (it spreads `playwright.config.js`; testDir this repo's `e2e`;
+   `launchOptions.executablePath` `/opt/pw-browsers/chromium`; traces, video and screenshots off; one worker; no webServer), with
+   the two dev servers started by hand (`npx vite --mode e2e --port 5173 --strictPort`; and on 5174 with `VITE_SUPABASE_URL`,
+   `VITE_SUPABASE_ANON_KEY` and `VITE_E2E_LOCAL_DATA=false` as `playwright.config.js` sets them), and a `node_modules` link beside
+   any scratch spec. The lane's three browser files: `e2e/dossier-bookmarks-box.spec.js` (5 cases), `e2e/dossier-box-outline.spec.js`
+   (2), `e2e/dossier-ground.spec.js` (8): green at `993745b8d`.
+3. UNIT 6, THE LANE MADE GREEN, as the start file and FIRST SCREEN 3's plan word it: (a) THE STRUCK FORM'S FOURTEEN jsdom CASES
+   (the list under "THE STRUCK FORM'S RED CASES" below: `dossierBookmarks` 9, `dossierBookmarksSide` 2, `dossierRailLive` 2,
+   `frameFloatingPanel` 1; still exactly those at `993745b8d`) out or re-aimed IN ONE COMMIT OF THEIR OWN, old beside new here for
+   the chair's signing; re-aim the functions that stand (the ribbon's shut form, now 108 by 48 and 24 px inside; open at rest; the
+   key written; nothing to show keeps no pin; the reader's list alone; the side marked) to the box form's sheet text and class;
+   "THE RAIL ASKS ITS OWN CONTAINER, NEVER THE WINDOW" re-aimed to "its container and the window". `e2e/dossier-bookmarks.spec.js`
+   (the struck margin) and `e2e/frame-ribbon-shut.spec.js` (red at the base, its locator gone) likewise, listed. (b) The plants
+   FIRST SCREEN 3 owed (its plan point 4), each out with the sha256 equal. (c) The right side's browser case on the box form,
+   both faces (mirrored; the ribbon 24 px inside at the right; clear of the scroll buttons and the card of next steps). (d) The
+   first paint of the box form against `e8ba12863`, measured as unit 1b did (the parts are in the lazy dossier: expected equal).
+   (e) The mock's differences (`src/components/organic/samples/look/look-rail.css` against `dossierRail.css`). (f) `OLD-NEW.md`:
+   what the old form did that the new does not, in words. Then one line: `FIRST SCREEN <n>: THE LANE IS GREEN BUT FOR THE BASE'S
+   OWN <sha>`. THE BASE'S OWN REDS, read at `8a07cbfb3` in a scratch worktree: `powerKindNameReads` (1), `phoneChromeFloor.census`
+   (3), `presumptionClasses.walker` (1), `tests/security/playerFilesAtRest.test.js` (f) (1).
+4. UNIT 7: cure the strip in a commit of its own if the chair signs `WizardOutputToolbar.jsx`'s pin to this lane (the pin 1 px
+   under the header's foot, the header above it by its z-index), or leave it named as above.
+5. THE CLOSE: this file whole; the line `FIRST SCREEN <n> BUILT <sha>` or `STOP <where>`.
+6. KNOW: a made draft on this tree lists nothing (no rebuilt tab; the actions are DRAFT ACTIONS 1's lane): the cases lay four
+   section heads in where none lists. The ribbon's "12 px short of the text" check speaks only where a rebuilt page (`.lk-page`)
+   stands. On a shared page the card stands 822 wide beside a column of its own, where a box would run off the window's left
+   (named to the chair; not this lane's).
 
 # FIRST SCREEN 3's RECORD (closed at its line; kept whole)
 
