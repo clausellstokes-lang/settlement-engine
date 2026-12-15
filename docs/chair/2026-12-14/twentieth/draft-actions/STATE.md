@@ -1,3 +1,21 @@
+# DRAFT ACTIONS 7 (the successor on this lane; its record first, DRAFT ACTIONS 6's and earlier kept below as history)
+
+Seat: DRAFT ACTIONS 7, a builder under the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`). Seated on 2026-12-15 at
+`b8a4001ce641ea0e111e0c905a35d0b5bd969247` (read by name, equal). Start file `prompts/START-SUCCESSOR.txt` on the record at
+`15b84bfc42d00b734c9734ce0cdf56dac9f2d908` (sha256 `53f5e946...47f2`, matched). ITS ORDER is its seating message's point 5 (it stands in
+`docs/chair/2026-12-15/twenty-first/seats/` on the record): S0; (a) "Top"; (b) S3 with (f)'s save line and (g)'s case; (c) 2b in S3's
+form with the grant; S4 of (f) whole (the made draft's name where S1 put the saved page's, by the same rule of this tree); (d) the two
+reds; the close. DRAFT ACTIONS 6's RESUME PLAN point 3 binds as changed there: its (h) is NOT this lane's (DOSSIER GROUND 8's); the
+corner card is NEXT STEPS 2's; BOX FOLDS 1 folds the box and removes "Hide"; S3's line form usable by another host; no word changed.
+
+## WHERE THE LANE STANDS (DRAFT ACTIONS 7)
+- S0, THE MERGE OF `lane/frame-words-2026-12-15` AT `0aae7c9e0ad1d141f6d66121394bc82b8a69bc82`: BUILT. Git's own merge, no meeting
+  (it merged `e2e/edit-mode-verbs-in-the-box.spec.js` and `organic/DossierRail.jsx` itself). RUN ON THE MERGE: the eight test files
+  that commit touched with `dossierBookmarks`, `dossierBookmarksSide`, `sectionListLive`, `dossierBarLive`: 143 of 143; browser
+  (a scratch config, a clean worktree at the merge): `draft-actions-box`, `draft-verbs-box`, `edit-mode-verbs-in-the-box`,
+  `bookmarks-one-spot`, `dossier-bookmarks-box`, `saved-bar-name-first`: 37 of 37. No word of this seat's.
+- (a) "Top", S3, 2b in S3's form, S4, the two reds: NOT YET BUILT (the RESUME PLAN of DRAFT ACTIONS 6 below, as the seating changes it).
+
 # DRAFT ACTIONS 6 (the successor on this lane; its record first, DRAFT ACTIONS 5's, 4's, 3's, 2's and 1's kept below as history)
 
 Seat: DRAFT ACTIONS 6, a builder of the twentieth chair's program under the TWENTY-FIRST chair (session
