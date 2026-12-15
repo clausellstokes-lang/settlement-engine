@@ -123,7 +123,8 @@ LOOKED AT on a saved page's foot at 1,440: the straight line is gone; the strip'
 
 ### THE CLOSE (DOSSIER GROUND 5, at its line, about 285,000 of 300,000 by its own estimate)
 
-BUILT: unit 1 (the base), unit 2 (the dark bars' fade), unit 3 (the box's straight lines), the footer's strip. Unit 4 (the
+BUILT: unit 1 (the base), unit 2 (the dark bars' fade, ITS FORM SINCE REPLACED by the chair's message, RESUME PLAN point
+2), unit 3 (the box's straight lines), the footer's strip. Unit 4 (the
 paper's ramp) not opened, by the seating message (the ramp stands as built). Words: none changed. Security folder: no
 line changed. NOT BUILT, by name: the rest of DOSSIER GROUND 4's resume plan (the walk, the frames, the first paint, the
 Founders' Hall, the purchase check's page), in the RESUME PLAN below. FOR THE ONE SIGNING: nothing (no pin, figure or
@@ -134,15 +135,60 @@ stands; the bars' own gentler noise; a made draft's bar at rest beside no paper)
 
 1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start files
    (5, then 4 by pointer), T-46 point 3, T-49 points 9, 12, 13 and every chair entry newer naming the ground; then this file.
-2. Units 2 (the bars), 3 (the box) and the footer's strip are pushed, each named to the chair; the chair looks on its
-   preview and rules. NOT BUILT, NEXT IN ORDER (DOSSIER GROUND 4's resume plan from its (iv); pictures are the chair's):
+2. FIRST, BEFORE ANYTHING BELOW: THE CHAIR'S MESSAGE TO DOSSIER GROUND 5 (received after the footer's push at
+   `3b41b577`, about 09:50 UTC), NOT BEGUN BY THIS SEAT, at its line. IT REPLACES unit 2's own mask as the bars' form
+   (the bar's own layer, its generated row `dossier-bar` and `--wash-bar`, its sticky toolbar's fade) and the chair's
+   points A and B of its earlier messages (THIS SEAT NEVER RECEIVED THOSE EARLIER MESSAGES: its turn did not end between
+   its pushes; read them on the record). Point C (the footer's strip) stands as it was. The owner's words, verbatim: (1)
+   "Wait I was wrong about this one: And the black bar should also stay in its relative position as well on the page.
+   Instead, the black bar should no longer be floating and sticking on the page. That was the disconnect." (2) "The black
+   back and the paper should be considered one and the same as in the continuous transition even with the fade should be
+   continuous. Take this example, you can somewhat make out that the black bar has its own fade or box that was separate
+   from the paper, rather consider it all the same paper (fade included) where the black bar is simply turned black
+   continuous and seamless." THE CHAIR'S POINTS 1 TO 6, word for word:
+   1. THE BAR NO LONGER STICKS OR FLOATS. It is the head of the sheet and scrolls away with the page: on a made draft, a
+   saved page and a shared page, at every width. There is no pinned state. (The header stays as it is. The box and its
+   ribbon keep one spot on the screen; DRAFT ACTIONS 4 builds that.)
+   2. ONE SHEET, ONE OUTLINE. THE BAR HAS NO OUTLINE, NO MASK AND NO FADE OF ITS OWN. The sheet's own outline (the paper's
+   cloud) runs up both sides and over the top of the bar: the bar lies INSIDE the sheet's one mask. Where the paper would
+   dissolve into the picture, the dark dissolves by that same edge, at the same depth and with the same wander. Along the
+   sides the eye must not be able to find where the bar's shape ends and the paper's begins: one silhouette, no notch, no
+   step, the ends in line with the paper's sides. The bar's own generated mask (the row you added, and its variable)
+   LEAVES. The other outlines keep their bytes; where the dossier's own outline must grow to take the bar in, say so with
+   the old and new figures.
+   3. THE TOP BAND OF THAT ONE SHEET IS DARK. The bar's ground is the sheet's own ground turned dark over the bar's
+   height. FROM DARK TO PAPER THERE IS NO LINE: one continuous blend at the bar's foot (no hairline, no shadow, no step).
+   Its length is yours to find by eye at twice the density: long enough that no line can be found, short enough that it
+   is not a wide muddy brown. It must not run under the name, the controls or the search line: each keeps its measured
+   contrast.
+   4. THE BOX keeps its own outline (T-49 point 9 (e)) and joins the PAPER below the bar as today. Nothing of the box
+   changes here except what the one outline forces at the corner where bar, paper and box meet: no notch and no step
+   there.
+   5. TESTS, red first on today's tree; a case that asserts the pinned bar or the bar's own mask is REPLACED by one that
+   asserts the new form, each named old beside new in STATE and signed by you (N-96); none skipped: (a) the bar moves
+   with the page (its top at scroll 84 and at 300 is its rest top less the scroll); (b) along each side of the sheet,
+   from the bar's top to 200 px below its foot, the outline is one curve (no step at the bar's foot line beyond the
+   outline's own noise); (c) no straight edge on any side of the dark; (d) at the foot the colour runs one way with no
+   step.
+   6. No word, no control and no height of the bar moves. The veil stays. No ceiling raised.
+   NOTES FROM THIS SEAT FOR IT (not built, not proved): what unit 2 added and must leave or change is listed in its
+   section above (the `dossier-bar` row and `--wash-bar*` in the generator and `wash-dossier.css`; the
+   `[data-dark-bar]` rules in `siteWash.css` section 6, the card's clip opened for the head; `--dark-bar-paint`,
+   `--dark-bar-shadow`, `--dark-bar-ground` in `WizardOutputToolbar.jsx` and `dossierBar.css`); its case
+   `e2e/dossier-bar-fade.spec.js` asserts the bar's own mask and is the one to replace (point 5). The made draft's bar
+   stands ABOVE the card (its foot the card's top), the saved page's INSIDE the card's top: taking the bar inside the
+   sheet's one outline means the paper's head must reach up beside the made draft's bar, whose sticky position
+   (`position: 'sticky', top: HEADER_H`, pinned by `tests/ui/wizardOutputToolbar.test.jsx`) leaves by point 1. The
+   footer's strip (`strip` row, `--wash-strip`) is point C's and stays.
+3. Units 2 (the bars), 3 (the box) and the footer's strip are pushed, each named to the chair; the chair looks on its
+   preview and rules. NOT BUILT, NEXT IN ORDER AFTER POINT 2 (DOSSIER GROUND 4's resume plan from its (iv); pictures are the chair's):
    the walk of every washed page at 1,440 for any straight edge or box on the picture (list, cure the ground's); the
    dropped frames of a long tab measured again by DOSSIER GROUND 3's method (the bars' and the strip's layers are new
    paint); the first paint by the masked proof (App.jsx gained one property); then START-DOSSIER-GROUND-4's units 5 and
    6 (the Founders' Hall, the purchase check's page) as its file words them. FOR THE JOINER: App.jsx's footer line (one
    property added), WizardOutputToolbar.jsx's ground and shadow lines, dossierBar.css's `.lk-db` ground line (the draft
    actions' lane changed these files' controls).
-3. The scratch, never committed: as DOSSIER GROUND 4's point 3 (a config outside the tree importing the repository's,
+4. The scratch, never committed: as DOSSIER GROUND 4's point 3 (a config outside the tree importing the repository's,
    `executablePath` `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the repository, the
    chromium project alone, traces, video and screenshots off; `PW_DIR` for scratch specs).
 
