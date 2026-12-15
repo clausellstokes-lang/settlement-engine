@@ -99,3 +99,25 @@ test.describe('Create\'s first screen on the wash (Chromium)', () => {
     });
   }
 });
+
+// SITE-PAGE CREATE FIRST 8, unit (d): the first screen's footnote no longer carries its own "Sign in" (the lane's E2);
+// a visitor still has the site header's own sign-in control, at 1440 and at 390, and it opens sign in.
+test.describe('Create\'s first screen: a visitor keeps the header\'s sign-in (Chromium)', () => {
+  test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Desktop Chromium: the case sets its own viewports');
+
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    test(`at ${width} px the header's "Sign In" stands and opens sign in`, async ({ page }) => {
+      await freshPage(page);
+      await page.setViewportSize({ width, height });
+      await page.goto('/create', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      await page.waitForSelector('main#main-content .sg .sg-sheet');
+      const control = page.locator('.parchment-bg > header').getByRole('button', { name: 'Sign In', exact: true });
+      await expect(control, 'the header carries the sign-in control').toBeVisible();
+      await control.click();
+      const d = page.getByRole('dialog');
+      await expect(d, 'the pop-up opens').toBeVisible();
+      await expect(d.locator('#auth-modal-title')).toHaveText('Welcome back');
+    });
+  }
+});

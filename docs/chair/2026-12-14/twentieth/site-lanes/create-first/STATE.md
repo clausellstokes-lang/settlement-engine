@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 8 SEATED (twenty-first chair, 2026-12-15): UNITS (a) TO (c) DONE; UNITS (d) TO (g) OF ITS SEATING MESSAGE IN THE RESUME PLAN
+SITE-PAGE CREATE FIRST 8 SEATED (twenty-first chair, 2026-12-15): UNITS (a) TO (d) DONE; UNITS (e) TO (g) OF ITS SEATING MESSAGE IN THE RESUME PLAN
 
 # SITE-PAGE CREATE FIRST 8 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
 
@@ -52,6 +52,44 @@ THE CHANGE, old beside new (nothing else of the file changes):
 - `modeAdvanced`: old presses `button /Advanced/`; new runs `modeBasic`, then presses "Advanced" in the form's own
   group "Designer mode" (`ChangeModeBar.jsx`), the path a member takes. Taken as the press re-aimed by N-96 (b) (the
   member's path is two presses on this lane's form); the chair may call it a STOP.
+
+## UNIT (d), THE REST OF UNIT 4 (15:47 to 15:53 UTC)
+
+A visitor's walk of the built screen (a scratch case on the dev server, never committed), at 1,440 and 390, in two
+states: idle, and at the day's cap.
+
+- THE TRAILING "SIGN IN": ALREADY CUT on this lane's tree since seat 7's merge (its table, `HomeHero.jsx`, the lane's
+  side kept: the lane's E2); the seating message read it as still to cut. PROVED BY A CASE, committed in the lane's
+  own spec `e2e/create-first-screen.spec.js` ("a visitor keeps the header's sign-in"): at 1,440 and 390 the header's
+  control "Sign In" is visible and opens the pop-up on "Welcome back". Green 2 of 2 (with the file's two older cases,
+  4 of 4). ONE PLANT: `src/components/AccountMenu.jsx` line 306, the control's `aria-label` renamed: both cases red;
+  taken out, the file's sha256 shown equal. The walk also finds the header's "SIGN IN" at both widths at the cap.
+  So the cut stands. (The red case 744 of unit (b) is the old footnote's "Sign in": listed there, not touched.)
+- "NO ACCOUNT NEEDED" PRINTED TWICE: on this screen it prints ONCE, idle, at both widths ("No account needed. Your
+  first dossier stays in this browser.", `hero.ctaSubline`); at the cap it does not print. Nothing to cut here.
+  Its other printings are on other pages, from files not this lane's, LISTED and not opened: `src/copy/landing.js`
+  lines 45 and 72 (the landing); `src/copy/en.js` lines 652 and 1619 and `src/components/BuyThisDossier.jsx` line
+  243 (buying one dossier).
+- THE SMALL CAPITALS OVER THE HEADING AND "CREATE A SETTLEMENT": neither prints on the merged screen (the page's one
+  heading is the `h1` "The town is simulated, so each piece explains the others."; no run in `main` is set in capitals
+  at idle). Already gone.
+- THE ARROW SIGN after a button's words: none in `main` at idle (the cap's was cut by seat 7).
+- THE LINK TO THE CREDITS' PRICES BESIDE THE FREE LINE: a line about money, a HELD kind: ONE PROPOSAL sent to the
+  chair with the table, NOTHING BUILT. Old: "No account needed. Your first dossier stays in this browser. (1 free
+  settlement today, plus 2 rerolls)". New: the same, then a link "Prices" to `/pricing`.
+
+THE ROADMAP'S ROWS (4.B1), on the merged screen:
+
+| Row | Line | Built or not |
+|---|---|---|
+| Add | Nothing (the roadmap adds nothing) | nothing to build |
+| Add (the chair's readers) | a link to the credits' prices beside the free line | NOT BUILT: a proposal, held (money) |
+| Take out 1 | the small capitals line over the heading | gone on the merged screen (measured) |
+| Take out 2 | the arrow sign after the button's words | built: "Forge a town" carries none; the cap's "Create free account" cut by seat 7 |
+| Take out 3 | two of the three drawings of the sample towns | NOT this lane's: unit (f) says where each stands |
+| Words, cut | the trailing "Sign in" | cut (seat 7's merge), the header's sign-in proved by a case |
+| Words, once | "No account needed" twice | once on this screen; the other printings listed |
+| Words | "Create a settlement" under "FORGE A SETTLEMENT" to one heading | neither prints; the heading is the tagline |
 
 
 # SITE-PAGE CREATE FIRST 7 (twentieth chair; lane `lane/site-page-create-first-2026-12-08`)
@@ -265,8 +303,6 @@ presses the first screen's old "Basic" and "Advanced".
    then this file.
 2. `git fetch --unshallow origin`; `npm ci`. Units 1 to 3 (seat 7) and unit (a) (seat 8) are DONE.
 3. NOT this lane's: the strict pass's unit C and the plain pass (seat 7's 3b and 6b). The owner's order: the look first.
-4. (b) and (c) DONE (above). Next unbuilt: (d) the rest of unit 4 (seat 7's
-   plan point 4, with the seating message's conditions: "Sign in" cut only after a case proves the header's own sign-in
-   at 1,440 and 390; the money row a proposal only, built nothing). (e) unit 5, the floor of writing. (f) unit 6, one
+4. (b), (c) and (d) DONE (above; the money row's proposal waits on the chair's ruling, nothing built). Next unbuilt: (e) unit 5, the floor of writing. (f) unit 6, one
    line on the three drawings. (g) unit 7, pictures for this file only, OLD-NEW.md, the close, the joiner's list
    (`FoundingWorlds.jsx` first).
