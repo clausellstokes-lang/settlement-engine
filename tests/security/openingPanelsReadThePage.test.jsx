@@ -27,7 +27,7 @@ const SID = 'sav_page';
 const EMPTY = { campaigns: [], savedSettlements: [], settlement: null, aiSettlement: null, focusedEntity: null };
 const groups = (/** @type {Element} */ c) => [...c.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
 const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 250)); });
-const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·');
+const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]|_r_[0-9a-z]+_/g, '·id·');
 const overlay = () => document.querySelector(`[role="dialog"][aria-label^="${TONIGHT_COPY.title}:"]`);
 /** @param {boolean} open */
 const pref = (open) => act(() => { useStore.getState().setUserPref('tableViewOpen', open); });

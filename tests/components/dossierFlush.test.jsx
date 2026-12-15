@@ -16,7 +16,6 @@ import { describe, it, expect, afterEach, beforeAll } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
-import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { Section, Collapsible } from '../../src/components/new/Primitives.jsx';
 import { FLUSH, FLUSH_RULED, FLUSH_STACK, FLUSH_PAGE } from '../../src/design/flush.js';
 import { BORDER } from '../../src/components/theme.js';
@@ -78,19 +77,6 @@ describe('the Institutions page stacks flush', () => {
     const cards = [...container.querySelectorAll('[data-testid="institution-card"]')];
     expect(cards.length).toBe(2);
     expect(cards.every(flush)).toBe(true);
-  });
-});
-
-describe('the Services page stacks flush', () => {
-  it('the header strip, the search block and every category card sit edge to edge', () => {
-    const services = { lodging: [{ name: 'Common room', institution: 'Inn' }], healing: [{ name: 'Herbalist' }] };
-    const { container } = render(<ServicesTab services={services} settlement={{ id: 's', name: 'Orderby', tier: 'town' }} narrativeNote={null} />);
-    const cats = [...container.querySelectorAll('[id^="svc-cat-"]')];
-    expect(cats.length).toBe(2);
-    expect(cats.every(flush)).toBe(true);
-    expect(cats[0].parentElement.style.gap).toBe('0px');
-    const strip = container.querySelector('[data-testid="info-pill"]').closest('div[style]').parentElement;
-    expect(flush(strip)).toBe(true);
   });
 });
 

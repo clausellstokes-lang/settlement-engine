@@ -21,7 +21,7 @@ const docOf = (s) => new JSDOM(`<!doctype html><html lang="en"><body>${renderToS
 /** The kit's two labels that a value follows on the same line (E-124 point 4 (b)), as the kit prints them. */
 const TAKES_COLON = ['.lk-entry__label', '.lk-fields__label'];
 /** The three twins whose own labels this lane holds. */
-const TWINS = ['InstitutionsRoll.jsx', 'ServicesBill.jsx', 'PowerRegister.jsx'].map((f) => `src/components/organic/proving/${f}`);
+const TWINS = ['src/components/organic/proving/InstitutionsRoll.jsx', 'src/components/new/tabs/ServicesTab.jsx', 'src/components/organic/proving/PowerRegister.jsx']; // a twin switched in place holds its tab's path (T-19)
 
 describe('THE OWNER\'S COLON on the houses\' pages: a capitals label that its value follows ends in one colon, through the kit', () => {
   const read = {};

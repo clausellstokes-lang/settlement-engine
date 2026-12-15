@@ -210,7 +210,7 @@ describe('ServicesTab — the impaired house is named where its row is', () => {
     // The position block, located by the lens it still draws. Its own paragraph is
     // the collection under test, and lens A is the liveness anchor: a desk that
     // fell silent would empty it and make this negative vacuous.
-    const positionBlock = screen.getByText(catalog).closest('div');
+    const positionBlock = screen.getByText(catalog).closest('p'); // the tab's own paragraph (T-19: re-aimed at the switch from the old box)
     expect(positionBlock, 'the catalog paragraph is gone — the position fell silent').toBeTruthy();
     expectAbsentWithAnchor(
       positionBlock.textContent, impaired, catalog,
@@ -220,7 +220,7 @@ describe('ServicesTab — the impaired house is named where its row is', () => {
     // sits DIRECTLY UNDER the one Not-available line it bands (coupling; prose never above
     // the fact it explains), and both sit above the first category card. This town keeps
     // four of a town's five categories, so the line names the fifth.
-    const absence = screen.getByText((_, el) => el?.tagName === 'DIV'
+    const absence = screen.getByText((_, el) => el?.tagName === 'P' // the tab's line (T-19: re-aimed from the old box)
       && /^Not available for a town:/.test(el.textContent || ''));
     expect(absence.textContent).toBe('Not available for a town: Information.');
     expect(absence.compareDocumentPosition(positionBlock) & Node.DOCUMENT_POSITION_FOLLOWING,

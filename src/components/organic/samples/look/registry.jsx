@@ -171,7 +171,7 @@ import thorpHouses from '../towns/thorp.houses.json';
 // LOOK HOUSES 5 (unit 2 (c)): every houses page is drawn with the town's names resolved as the app resolves them (the
 // dossier's entity index provided around the twin, as OutputContainer provides it), so a page draws a link wherever the
 // app draws one. The tabs the index is handed are the houses' guards' (tests/ui/servicesBillProves.test.jsx :: TABS).
-import ServicesBill from '../../proving/ServicesBill.jsx';
+import ServicesBill from '../../../new/tabs/ServicesTab.jsx';
 import { DossierEntityContext } from '../../../dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../../dossier/useNavigateToEntity.js';
 // LOOK HOUSES 9 (unit P3): the Power register mounted as the host mounts the live Power tab (OutputContainer: the record's
