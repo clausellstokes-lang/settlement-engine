@@ -8,7 +8,7 @@ of 167, strict domain 1113 of 1113, lint 0; the predecessor's base figures below
 AT THE BASE AND NOT MINE (a worktree at `f0fb61625`): `tests/components/phoneChromeFloor.census.test.js` 2 of its
 cases (the walk's liveness floor, 1826 of 2000, and the registry's rows of other routes), the same lines at the tip. THE
 FIRST PAINT'S STOP OF B 2 IS RULED (T-49 point 12 (e)): its figures go to the one signing as below; no proof is owed.
-THE WORD PASS IS WITHDRAWN (T-49): no word of this lane moves. Written 09:42 UTC on 2026-12-15; kept current at every
+THE WORD PASS IS WITHDRAWN (T-49): no word of this lane moves. Written 09:42 UTC, closed 10:25 UTC on 2026-12-15; kept current at every
 push.
 
 LOOK PANELS B 2, the successor (security class, by guarantee), seated on this lane at
@@ -213,6 +213,27 @@ session screen but its faith block. 6. The close.
     `phantomCloudId`, `decreeChronicleVoice`, `cardEditorDialog`, `decreeRegistryPage`, the two walkers, the census,
     `rawColorLiteral` 1083, `lucideTotality` and the rest): 226 cases, reds only the census's base 2, line for line.
 
+## THE CLOSE (LOOK PANELS B 3)
+
+CLOSE LINE: `LOOK PANELS B 3 BUILT <this file's commit>`: part 4 whole (4.1, 4.2, 4.3 and the first paint's cure below);
+part 5 not begun (the seating message).
+
+- `tests/lint` and `tests/design` WHOLE, once, at the tip: 37 files red, 75 cases of 3,904 (18 skipped), THE SAME FIGURES
+  AS THE BASE (`f0fb61625`, the predecessor's tip measure, taken by N-96 (d)). No red names a file of this seat's (no
+  line of any failure names `components/edit/`, the lane's sheet or `EditVerb`); `rawButtonBaseline`'s extra row is
+  `SettlementDetail.jsx`, red at the base.
+- THE FIRST PAINT (the entry's static closure, measured as `tests/build/vendorPdfLazy.test.js` measures it, eight files
+  each side, BOTH BUILT IN THIS CONTAINER): base raw 1,308,001, gzip 411,487, Brotli 344,508 (equal to B 2's own
+  figures); tip raw 1,308,017 (+16), gzip 411,474 (-13), Brotli 344,513 (+5). THE MASKED PROOF: seven files EQUAL; the
+  entry's table of lazy files EQUAL in names and order; the entry differs ONLY in the editor shell's own lazy import's
+  list of dependencies, which names four more files ALREADY IN THE TABLE (the kit's two sheets' and two devices'
+  chunks, which the rebuilt editor now loads, as every rebuilt surface does). No code of the first paint moved. THE
+  FIRST MEASURE of 4.3's tip read raw +54, gzip +11: the lane's verb file, imported by the editor and the saved page
+  alike, had been split into a lazy file of its own and the entry listed it; CURED in this commit (the unset style is
+  held in the editor's own files and `EditVerb.jsx` is back to its base bytes, sha256
+  `2c4b9f7377e4cd1698a1de989d853f5a3695b8b1749fb6b6d72762ae0c232737`). The rise that stays is LISTED FOR THE ONE
+  SIGNING below (T-49 point 12 (e)); no pin of this seat's moved and no ceiling is raised.
+
 ## THE CLOSE (LOOK PANELS B 2, unit 5)
 
 CLOSE LINE: `LOOK PANELS B 2 STOP at the close: the first paint's gzip figure rose by 32 with the raw figure equal, and
@@ -283,14 +304,14 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 | `src/components/settlement/VersionDiffView.jsx` | part 3: a page of the kit; Button, theme and mobile imports out, the kit's in; the card's import kept. MEETS `lane/look-notes-b-2026-12-15`, whose Versions tab in its new form mounts this panel (that lane changed no line of this file): no file in common, the tab's new form and the panel's meet on the joined page |
 | `tests/lint/.prose-numerics-baseline.json` | four rows of the network's effects re-aimed by line (129 to 113, 131 to 115); a line-keyed register: the joiner regenerates nothing for it |
 | `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the rows of `AIInlineCard.jsx`, `CoherencePanel.jsx`, `PendingIntentions.jsx` deleted (the honesty arm asks it) |
-| `src/components/edit/DecreeRegistryPage.jsx` | 4.1 (B 3): a page of the kit; the theme import out, the kit's sheets, page and devices in, and `AS_DRAWN` from the lane's verb |
-| `src/components/settlement/EditVerb.jsx` | 4.1 (B 3): its frozen unset style exported as `AS_DRAWN` (one word added; nothing else) |
+| `src/components/edit/DecreeRegistryPage.jsx` | 4.1 (B 3): a page of the kit; the theme import out, the kit's sheets, page and devices in; its own copy of the kit's unset style (`AS_DRAWN`) |
+| `src/components/settlement/EditVerb.jsx` | B 3 changed it at 4.1 and put it back at the close: equal to the base's bytes |
 | `src/styles/organicEditStack.css` (again) | 4.1 (B 3): the page of decrees' few rules appended |
-| `tests/components/decreeRegistryPage.test.jsx` | 4.1 (B 3): A10's set of static imports re-aimed (four to eight) and its title and one comment with it |
+| `tests/components/decreeRegistryPage.test.jsx` | 4.1 (B 3): A10's set of static imports re-aimed (four to seven at the close) and its title and one comment with it |
 | `tests/components/lookPanelsEditStack.test.jsx` (again) | 4.1 (B 3): the page of decrees' describe |
-| `src/components/edit/CardEditorDialog.jsx` | 4.2 (B 3): its body a page of the kit, its notices lines of the kit, Save and Confirm the kit's main verb; the `ClerkNote` and theme imports out, the kit's sheets and page and `AS_DRAWN` in. MEETS any lane that rebuilds `PortablePopup`/`BottomSheet` (LOOK PANELS 2's): this file only hands them its body |
+| `src/components/edit/CardEditorDialog.jsx` | 4.2 (B 3): its body a page of the kit, its notices lines of the kit, Save and Confirm the kit's main verb; the `ClerkNote` and theme imports out, the kit's sheets and page in; at the close it holds and exports a copy of the kit's unset style (`AS_DRAWN`) for the shell. MEETS any lane that rebuilds `PortablePopup`/`BottomSheet` (LOOK PANELS 2's): this file only hands them its body |
 | `src/styles/organicEditStack.css`, `tests/components/lookPanelsEditStack.test.jsx` (again) | 4.2 (B 3): the dialog's few rules and its describe |
-| `src/components/edit/EditModeShell.jsx` | 4.3 (B 3): a page of the kit; the `ClerkNote` and theme imports out, the kit's sheets, page, devices and `AS_DRAWN` in; two module helpers (`VERB`, `MAIN_VERB`, `noticeOf`). `App.jsx`'s eager fallback line is not touched |
+| `src/components/edit/EditModeShell.jsx` | 4.3 (B 3): a page of the kit; the `ClerkNote` and theme imports out, the kit's sheets, page and devices in, `AS_DRAWN` from its own door's file (an edge it already had); two module helpers (`VERB`, `MAIN_VERB`, `noticeOf`). `App.jsx`'s eager fallback line is not touched |
 | `src/styles/organicEditStack.css`, `tests/components/lookPanelsEditStack.test.jsx` (again) | 4.3 (B 3): the shell's few rules and its describe (two cases) |
 
 ## FOR THE READER
@@ -326,7 +347,8 @@ no importer under `src`; it reads what it read (its two props).
 | a verb with its own spoken name | the shared Button, filled, with an `aria-label` | the same Button with the kit's verb class, its box unset as the kit's `Verb` unsets it (a copy of `AS_DRAWN`, which the kit does not export), the same `aria-label` | a choice: the kit's `Verb` names a control by its words alone, so where the old control's spoken name differs from its words the button keeps that name |
 | the network's remove | a cross, spoken "Remove link" | "Remove", the spoken name kept | T-42 point 4 (c) |
 | the panels' section heads | | no address | a choice: a panel of the Edit face is not a section of a tab, so the floating list is not given rows for it |
-| `tests/components/decreeRegistryPage.test.jsx` A10 | static imports exactly the four: copy, deterministicSort, Button, theme | exactly the eight: copy, deterministicSort, Button, the kit's two sheets, `organic/Manuscript.jsx`, `organic/Devices.jsx`, `settlement/EditVerb.jsx` (B 3) | a pin that moves by exactly the rows 4.1 adds (five) and takes out (theme), each named; still none of `src/store`; the title's "four" and two comments of the page and one of the test re-aimed with it |
+| `tests/components/decreeRegistryPage.test.jsx` A10 | static imports exactly the four: copy, deterministicSort, Button, theme | exactly the seven: copy, deterministicSort, Button, the kit's two sheets, `organic/Manuscript.jsx`, `organic/Devices.jsx` (B 3; eight at 4.1's push with `settlement/EditVerb.jsx`, which left at the close) | a pin that moves by exactly the rows 4.1 adds (four) and takes out (theme), each named; still none of `src/store`; the title's "four" and two comments of the page and one of the test re-aimed with it |
+| the unset style in the editor's files | (none) | a copy of the kit's `AS_DRAWN` in `DecreeRegistryPage.jsx` and in `CardEditorDialog.jsx` (exported to the shell) (B 3, the close) | a choice between two equal cures: one import from the lane's verb split that file into a lazy file of its own that the first paint's entry listed (raw +54, gzip +11); held in the editor's own files, the entry's table is unchanged |
 | the page of decrees' controls | the house Button, secondary, small | the house Button with the kit's verb class, its box unset (B 3) | a choice between two equal cures: the lane's `EditVerb` would take the five controls out of the keyboard walker's sight (it reads a control by the tag `Button`), so the Button stays and the verb's form is put on it |
 
 ## FOR THE ONE SIGNING
@@ -337,6 +359,11 @@ B 2 seat and stand red at its base, old beside new: rgbaLiterals 155 to 151, tin
 base and after 2.8); not taken by this seat. AT THE CLOSE: `deepCraftKillList` borderRadius 77 to 76 (2.10 took out
 the network's effects' round dot), the ceiling not taken. THE FIRST PAINT, old and new: raw 1,308,001 and 1,308,001;
 gzip 411,455 and 411,487; Brotli 344,562 and 344,508 (the close's STOP above).
+
+B 3'S FIRST PAINT, old and new (both built in this container): raw 1,308,001 and 1,308,017 (+16); gzip 411,487 and
+411,474 (-13); Brotli 344,508 and 344,513 (+5). Cause, by the masked proof above: the editor shell's lazy import names
+four more files already in the entry's table (the kit's sheets and devices it now loads); no code of the first paint
+moved. Not taken by this seat; it holds no merge (T-49 point 12 (e)).
 
 ## NOT BUILT, BY NAME
 
@@ -362,9 +389,9 @@ gzip 411,455 and 411,487; Brotli 344,562 and 344,508 (the close's STOP above).
 
 A successor on another account starts alone from here. LOOK PANELS B 3 (seated 09:30 UTC on 2026-12-15 at
 `f0fb61625`) pushed PART 4 WHOLE: 4.1 the page of decrees (`917ef5e5b`), 4.2 the card's dialog (`9ffd04b39`), 4.3
-the shell (this file's commit). NEXT: THE CLOSE (`tests/lint` and `tests/design` whole once beside the base worktree at
-`f0fb61625`; the first paint's three figures old and new as `tests/build/vendorPdfLazy.test.js` measures them; FOR THE
-JOINER by name). Part 5, the session's screen, NOT BEGUN by B 3 (its seating message: "do not begin PART 5"); its
+the shell (`d1b03b24c`), and CLOSED (this file's commit: the first paint's cure, THE CLOSE above, FOR THE ONE SIGNING).
+NEXT, for a successor: PART 5, the session's screen but its faith block, measured first as step 3 below words it (B 3
+did not begin it, by its seating message); then its own close. Part 5, the session's screen, NOT BEGUN by B 3 (its seating message: "do not begin PART 5"); its
 measure is in NOT BUILT below. The first
 paint's stop is ruled (T-49 point 12 (e)): no proof is owed. LOOK PANELS B 1 closed at its line with part 2's first seven
 panels pushed (2.1 to 2.7). LOOK PANELS B 2 CLOSED at its line with a STOP at the close (above): 2.8 to 2.11 pushed: part 2 is whole; part 3's comparison panel pushed at this file's commit, its card named and not built (`primitives/`).

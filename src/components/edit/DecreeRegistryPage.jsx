@@ -53,7 +53,7 @@
  * verifier's FIX-6). Every off-stage decree wears a PHANTOM or REAL badge, and which one is a
  * fact about the LIBRARY — `badgeFor` in `src/domain/edit/phantoms.js` answers REAL only for
  * a save row — which this page cannot reach and must not: it imports nothing from `src/store`
- * (see above), and A10 below pins its static imports at exactly eight. So the badge arrives the
+ * (see above), and A10 below pins its static imports at exactly seven. So the badge arrives the
  * way every other thing this page cannot honestly know arrives: as a bound reader the mount
  * supplies, exactly like `chronicleHref`. The reader answers `null` for an entry whose op names
  * no counterparty — which is every home act — and a page of ordinary decrees therefore renders
@@ -80,8 +80,8 @@
  * §3's halo ruling item 5: the glow belongs to the editor's pop-up only and never to the registry
  * page. The page is a page of the kit (organic/Manuscript.jsx, organic/Devices.jsx): its section
  * head, each status the kit's group label, each entry a ruled line, each control a verb of the
- * kit (the house's Button with the kit's verb class, its box unset as `settlement/EditVerb.jsx`
- * unsets it, so the keyboard walker still reads each by its tag); its few rules in `styles/organicEditStack.css`. No
+ * kit (the house's Button with the kit's verb class, its box unset as the kit's own verb unsets
+ * it, so the keyboard walker still reads each by its tag); its few rules in `styles/organicEditStack.css`. No
  * box, no fill, no stripe, no glow, no elevation and no colour of its own. Every word, press and
  * order is as before. Pinned in tests/components/lookPanelsEditStack.test.jsx.
  *
@@ -94,7 +94,7 @@
  * (`src/components/map/RealmLockedGate.jsx`): this page mints no second gate and no upsell.
  * `realmRung` (default true) is the mount's word on whether that rung is drawn at all: the
  * shell hands false while the Realm's door is closed (lib/underDevelopment.js), and this page
- * asks no registry itself (A10 holds its static imports at eight).
+ * asks no registry itself (A10 holds its static imports at seven).
  */
 import '../../styles/organicDevices.css';
 import '../../styles/organicEditStack.css';
@@ -103,10 +103,18 @@ import { compareCodepoint } from '../../domain/deterministicSort.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { GroupLabel, SectionHead } from '../organic/Devices.jsx';
 import Button from '../primitives/Button.jsx';
-import { AS_DRAWN } from '../settlement/EditVerb.jsx';
 
 /** A control of this page: the kit's verb (organicDevices.css `.lk-verb--act`). */
 const VERB = 'lk-verb lk-verb--act';
+
+/**
+ * The house Button's own box, unset (a copy of the kit's `AS_DRAWN`, which the kit does not export;
+ * held here and not imported, so the editor's chunk shares no file with the saved page's).
+ */
+const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
+  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
+  color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
+  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
 
 /** ONE shared frozen empty list, so an absent prop allocates nothing. */
 const NO_ROWS = Object.freeze([]);
@@ -166,7 +174,7 @@ export const GUARD_OFFER_LABELS = Object.freeze({
  * `COUNTERPARTY_BADGES`, so a badge the resolver can answer always has words and this page can
  * never draw a word the resolver does not know. The pin lives in the SUITE, not here: the
  * vocabulary's home is `src/domain/edit/phantoms.js` and A10 holds this page's static imports
- * at exactly eight, which is the same reason `AUTHOR_LABELS` spells its keys rather than
+ * at exactly seven, which is the same reason `AUTHOR_LABELS` spells its keys rather than
  * importing `DECREE_AUTHORS`.
  */
 export const COUNTERPARTY_BADGE_LABELS = Object.freeze({

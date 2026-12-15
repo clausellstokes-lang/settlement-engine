@@ -8,9 +8,7 @@ import Button from '../primitives/Button.jsx';
  * the kit's `Verb` unsets it (a copy of the kit's `AS_DRAWN`, which the kit does not export), and keeps the spoken name.
  * @param {{ label: string, onAction: () => void, main?: boolean, children: any }} props
  */
-/** The box unset (exported for a control that must stay the house's Button in its own file: the page of decrees,
- * LOOK PANELS B 3, whose controls the keyboard walker reads by their tag). */
-export const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
+const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
   minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
   boxShadow: undefined, transition: undefined, whiteSpace: undefined });

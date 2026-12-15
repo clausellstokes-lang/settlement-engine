@@ -185,8 +185,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { GroupLabel, SectionHead } from '../organic/Devices.jsx';
 import Button from '../primitives/Button.jsx';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
-import { AS_DRAWN } from '../settlement/EditVerb.jsx';
-import CardEditorDialog from './CardEditorDialog.jsx';
+import CardEditorDialog, { AS_DRAWN } from './CardEditorDialog.jsx';
 import DecreeRegistryPage from './DecreeRegistryPage.jsx';
 import { personNamingCollision } from '../../domain/personRename.js'; // CUT-3 (K12-S23): the naming guard, lazy with this leaf
 
