@@ -8,7 +8,7 @@
  * sheet without the search, the switch and the folds:
  *   1. the grammar's sheet (`.sg > .sg-sheet`); ONE plain link back to the Gallery above the title, printing the
  *      product's own string; the grammar's head (`.sg-head`: the h1, the blurb as `.sg-deck`), then the count;
- *   2. each listing drawn by the LIST'S OWN CARD (`li.sg-card.gx-card`) in the list's columns (`.gx-results
+ *   2. each listing drawn by the LIST'S OWN CARD (`li.gx-card`, with no box since SITE-PAGE GALLERY 12) in the list's columns (`.gx-results
  *      .sg-cards`), and nothing of the old card (no `GalleryCard` is mounted);
  *   3. "More collections" a rubric head (`.sg-roll-group`) over a ruled list of links (`ul.sg-roll`);
  *   4. the hub loading, failed, empty and not found in the notice's form (`.sg-notice`), their words unchanged;
@@ -71,7 +71,7 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [TILE], total: 1, hasMore: false });
     const { container } = render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'forest' }} />);
     await screen.findByText('Thornwick');
-    const cards = container.querySelectorAll('.gx-results ul.sg-cards > li.sg-card.gx-card');
+    const cards = container.querySelectorAll('.gx-results ul.sg-cards > li.gx-card') // RE-AIMED (GALLERY 12): the listing is no longer the kit's boxed .sg-card;
     expect(cards).toHaveLength(1);
     const onHub = cards[0].textContent;
     cleanup();

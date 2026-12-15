@@ -9,13 +9,16 @@ import Button from '../primitives/Button.jsx';
 import GalleryImage from './GalleryImage.jsx';
 
 /**
- * GalleryListCard: one listing on the Gallery's list (`/gallery`), a card at +1 of the site grammar (device 11,
- * `.sg-card`; the page's own `galleryPage.css`). The list's own card: the hubs keep GalleryCard unchanged.
+ * GalleryListCard: one listing on the Gallery's list (`/gallery`) and on every hub. SINCE SITE-PAGE GALLERY 12 (the
+ * owner's order of 21:52 UTC on 2026-12-15) IT HAS NO BOX: it lies on the paper as Create's "Founding Worlds" entries
+ * do (`generate/FoundingWorldsCards.jsx`, its columns on the paper), with no border, ground, shadow or padding of its own.
  *
- * Top to bottom: the picture (it opens the dossier, as today), the name (opens it), the facts line, the lines a
- * listing prints only when it has them (the curated and unlisted marks, laid over the picture before, now here) (its marks, its description, its tags as one plain line, its readers'
- * reactions), and the foot: the vote control (the count's one printing: the gold badge over the picture is cut),
- * the views, the comments, Copy link, in one row at every card width. The date is cut from the card (it stays on the town's own page).
+ * Top to bottom: the picture in the kit's plate and ring (`.sg-plate`, `.sg-plate-ring`; it opens the dossier, as
+ * today), the name (opens it), the quiet line (size, terrain, population, parted by the Founding Worlds' ' · '), the
+ * description in the body's serif, cut after three lines, then the lines a listing prints only when it has them (its
+ * marks and living-world figure, its tags, its readers' reactions, each parted by ' · '), and the foot under the kit's
+ * hairline: the vote as its mark and its figure, the views, the comments, and Copy link in the links' form at the right
+ * end. The date is cut from the card (it stays on the town's own page).
  *
  * Every figure comes from where the card drew it: the tile from the server (src/lib/gallery.js), the counts in words
  * from galleryUtils (`voteCountLabel`, `formatNumber`, `populationLabel`), the reactions' names from
@@ -56,13 +59,42 @@ const BARE = {
   whiteSpace: 'normal',
 };
 
-// The foot's 'Copy link' drawn as a word, without the small button's inline padding, so the foot holds one row at
-// every card width (SITE-PAGE GALLERY 11, unit (d)); its height, target and handler are the primitive's.
-const AS_WORD = { paddingInline: 0 };
+// The Founding Worlds' separator (FoundingWorldsCards.jsx, its tier line): the quiet line and the lines under the
+// prose are parted by it (SITE-PAGE GALLERY 12).
+const SEP = ' · ';
+
+// The foot's 'Copy link' drawn as a link in the links' own form (the grammar's `.sg a`: the body's ink, underlined at
+// its offset), the primitive's face taken off by the caller's style (Button's documented override, as GalleryList's
+// LINK); its height, target and handler are the primitive's (SITE-PAGE GALLERY 12).
+const AS_LINK = {
+  padding: 0,
+  border: 0,
+  '--sf-btn-bg': 'transparent',
+  color: 'var(--oc-ink-body)',
+  fontFamily: 'inherit',
+  fontSize: 'inherit',
+  fontWeight: 'inherit',
+  textDecoration: 'underline',
+  textDecorationThickness: '1px',
+  textUnderlineOffset: '0.15em',
+};
+
+// The vote with no box (SITE-PAGE GALLERY 12): its mark and its figure alone, in the foot's type; its target 44 px.
+const NO_BOX = {
+  minHeight: 44,
+  minWidth: 44,
+  justifyContent: 'flex-start',
+  padding: 0,
+  border: 0,
+  '--sf-btn-bg': 'transparent',
+  color: 'inherit',
+  fontFamily: 'inherit',
+  fontSize: 'inherit',
+};
 
 /**
  * The vote control: VoteButton's behaviour to the letter (its pressed state, its spoken name and title, its
- * handler, its disabled state, its 44 px target), on the product's plain face. It prints the small up-pointing
+ * handler, its disabled state, its 44 px target), with no box (SITE-PAGE GALLERY 12). It prints the small up-pointing
  * triangle and the count as a figure (X-4 point 2 (j), SITE-PAGE GALLERY 11 unit (e)); the voted state told by weight,
  * a rule and the triangle in the page's own gold (`.gx-vote[aria-pressed="true"]`).
  */
@@ -79,7 +111,7 @@ function ListVoteButton({ count = 0, voted = false, disabled = false, onClick })
       aria-pressed={voted}
       aria-label={`${label} (${voteCountLabel(votes)})`}
       disabled={disabled}
-      style={{ minHeight: 44 }}
+      style={NO_BOX}
       onClick={event => {
         event.stopPropagation();
         onClick?.();
@@ -102,7 +134,7 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
     if (r.ok) { setShared(true); setTimeout(() => setShared(false), 1600); }
   };
   const name = item.name || t('gallery.untitled');
-  // The facts line (RULED-1 G3): "Town, River Valley, 141 pop.", commas, the terrain in the filter's own word
+  // The facts line (RULED-1 G3): "Town · River Valley · 141 pop.", parted as the Founding Worlds' line (GALLERY 12), the terrain in the filter's own word
   // (TERRAIN_LABELS, the one source the filter and Create draw from), the population as populationLabel prints it.
   // A tier or a terrain with no label is cased by its class (`gx-cap`), as its tick box is (the chair's CHOICE (1)).
   const meta = [
@@ -120,40 +152,44 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
   const aliveness = clampAliveness(item.aliveness);
   const reactions = topReactions(item.reactions);
   return (
-    <li className="sg-card gx-card">
-      <Button variant="ghost" className="gx-pic" onClick={() => onOpen(item.slug)} aria-label={`Open ${name}`} style={BARE}>
-        <GalleryImage item={item} height={132} />
-      </Button>
+    <li className="gx-card">
+      <figure className="sg-plate">
+        <div className="sg-plate-ring">
+          <Button variant="ghost" className="gx-pic" onClick={() => onOpen(item.slug)} aria-label={`Open ${name}`} style={BARE}>
+            <GalleryImage item={item} height={120} />
+          </Button>
+        </div>
+      </figure>
       <div className="gx-card-body">
         <h3>
           <Button variant="ghost" onClick={() => onOpen(item.slug)} style={BARE}>{name}</Button>
         </h3>
         <p className="sg-card-meta">
-          {meta.flatMap((m, i) => [i > 0 ? ', ' : null, m.cased ? <span key={m.key} className="gx-cap">{m.label}</span> : m.label])}
+          {meta.flatMap((m, i) => [i > 0 ? SEP : null, m.cased ? <span key={m.key} className="gx-cap">{m.label}</span> : m.label])}
         </p>
+        {item.description && (
+          <div className="sf-rich gx-desc" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
+        )}
         {(item.curated || item.unlisted || aliveness !== null) && (
           <p className="gx-line">
             {[
               item.curated ? <span key="c">Curated</span> : null,
               item.unlisted ? <span key="u">Unlisted</span> : null,
               aliveness !== null ? <span key="a" aria-label={`Aliveness ${aliveness} out of 100`}>Living world {aliveness}</span> : null,
-            ].filter(Boolean).map((mark, i) => <span key={i}>{i > 0 ? ', ' : ''}{mark}</span>)}
+            ].filter(Boolean).map((mark, i) => <span key={i}>{i > 0 ? SEP : ''}{mark}</span>)}
           </p>
         )}
-        {item.description && (
-          <div className="sf-rich gx-line gx-desc" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
-        )}
-        {tags.length > 0 && <p className="gx-line gx-cap">{tags.map(tag => human(tag)).join(', ')}</p>}
+        {tags.length > 0 && <p className="gx-line gx-cap">{tags.map(tag => human(tag)).join(SEP)}</p>}
         {reactions.length > 0 && (
           <p className="gx-line" aria-label="Reader reactions">
-            {reactions.map(([key, n], i) => <span key={key}>{i > 0 ? ', ' : ''}{REACTION_LABELS[key]} {n}</span>)}
+            {reactions.map(([key, n], i) => <span key={key}>{i > 0 ? SEP : ''}{REACTION_LABELS[key]} {n}</span>)}
           </p>
         )}
         <div className="gx-line gx-foot">
           <ListVoteButton count={item.netVotes} voted={item.voted} disabled={voting} onClick={() => onVote(item)} />
           <span>{counted(item.viewCount, 'view', 'views')}</span>
           <span>{counted(item.commentCount, 'comment', 'comments')}</span>
-          <Button variant="ghost" size="sm" onClick={onShare} style={AS_WORD}>
+          <Button variant="ghost" size="sm" className="gx-copy" onClick={onShare} style={AS_LINK}>
             {shared ? 'Copied' : 'Copy link'}
           </Button>
         </div>

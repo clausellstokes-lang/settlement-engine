@@ -134,12 +134,17 @@ export default function GalleryList({
               )}
             </div>
           )}
-          {/* First-paint loading: six placeholders in the cards' own places, so the
+          {/* First-paint loading: six placeholders in the listings' own places and form (the plate's ring standing empty,
+              SITE-PAGE GALLERY 12), so the
               region reads as loading, not broken. The one polite live region is the
               count line, so these are aria-hidden: no double announcement. */}
           {listLoading && items.length === 0 && !listError && (
             <ul className="sg-cards" aria-hidden="true">
-              {Array.from({ length: 6 }).map((_, i) => <li key={i} className="sg-card gx-card gx-ph" />)}
+              {Array.from({ length: 6 }).map((_, i) => (
+                <li key={i} className="gx-card gx-ph">
+                  <figure className="sg-plate"><div className="sg-plate-ring"><div className="gx-ph-pic" /></div></figure>
+                </li>
+              ))}
             </ul>
           )}
           {!listLoading && items.length === 0 && !listError && (

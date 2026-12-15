@@ -248,12 +248,12 @@ describe('THE CASE: a value outside the vocabulary is cased on the card as the b
   };
   test('an unlabelled tier and an unlabelled terrain each print inside .gx-cap', () => {
     const line = facts({ tier: 'outpost', terrain: 'river', population: 141 });
-    expect(line.textContent).toBe('outpost, river, 141 pop.');
+    expect(line.textContent).toBe('outpost · river · 141 pop.'); // RE-AIMED (SITE-PAGE GALLERY 12): the Founding Worlds' separator
     expect([...line.querySelectorAll('.gx-cap')].map((el) => el.textContent)).toEqual(['outpost', 'river']);
   });
   test('a labelled tier and a labelled terrain print their labels to the character, unwrapped', () => {
     const line = facts({ tier: 'town', terrain: 'riverside', population: 141 });
-    expect(line.textContent).toBe('Town, River Valley, 141 pop.');
+    expect(line.textContent).toBe('Town · River Valley · 141 pop.'); // RE-AIMED (SITE-PAGE GALLERY 12): the Founding Worlds' separator
     expect(line.children.length).toBe(0);
   });
 });
