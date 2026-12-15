@@ -44,7 +44,7 @@ function markAfter(c, tail) {
   return marks(c).find((m) => (m.previousSibling?.textContent || '').endsWith(tail)) || null;
 }
 const CANON = `${t('canon.markCanon')} before sharing the dossier publicly.`;
-const shareEntry = (c) => [...c.querySelectorAll('span')].find((s) => s.textContent === 'Share to Gallery').nextElementSibling;
+const shareEntry = (c) => [...c.querySelectorAll('span')].find((s) => s.textContent === 'Share').nextElementSibling;
 
 beforeEach(() => { H.open = null; });
 afterEach(cleanup);

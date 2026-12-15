@@ -65,7 +65,7 @@ const KINDS = [
   ['a premium owner\'s draft (six rungs: every one drawn)', {}],
   ['a canon town, its first event', { phase: 'canon' }],
   ['a canon town, a later event', { phase: 'canon', events: 3 }],
-  ['a free owner (no main rung; Edit (Cartographer) disabled while purchases are closed)', { tier: 'free', canEdit: false, exportRight: false }],
+  ['a free owner (no main rung; Edit dossier disabled while purchases are closed)', { tier: 'free', canEdit: false, exportRight: false }],
   ['a free owner, purchases open', { tier: 'free', canEdit: false, exportRight: false, purchases: true }],
   ['export a purchase, purchases closed', { exportRight: false }],
   ['export a purchase, purchases open', { exportRight: false, purchases: true }],
@@ -129,7 +129,7 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
     expect(code).toMatch(/import \{ computeItems \} from '\.\.\/settlement\/NextActionRail\.jsx';/);
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);
     // anchored: the two lines above prove code is the rail's module and imports the live rungs
-    for (const words of ['Canonize', 'Apply an event', 'Session Mode', 'Edit Dossier', 'Share to Gallery', 'Polish with AI', 'Export Dossier']) expect(code, words).not.toContain(words);
+    for (const words of ['Canonize', 'Apply an event', 'Session mode', 'Edit dossier', 'Share', 'Narrate with AI', 'Export Dossier']) expect(code, words).not.toContain(words);
   });
   test('(2) THE LIVE FUNCTION, EXPORTED (E-84 point 1: one word, its own commit; no arm holds the live file to its base, E-84 point 2): the part runs it', () => {
     expect(typeof LIVE_RAIL.computeItems, 'the live function, exported').toBe('function');
@@ -152,9 +152,9 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
       return words;
     };
     const live = await dialog(<NextActionRail settlement={TOWN} save={k.save} handlers={handlersOf(k)} canEdit galleryPublished={false} />,
-      (c) => c.querySelector('button[aria-label="Regenerate narrative"]'));
+      (c) => c.querySelector('button[aria-label="Narrate again"]'));
     expect(live, 'the live panel\'s confirm').toMatch(/Regenerate the narrative\?/);
-    const mine = await dialog(partOf(P, k, handlersOf(k)), (c) => [...c.querySelectorAll('.lk-dr__actions button')].find((x) => /^Regenerate narrative/.test(x.textContent)));
+    const mine = await dialog(partOf(P, k, handlersOf(k)), (c) => [...c.querySelectorAll('.lk-dr__actions button')].find((x) => /^Narrate again/.test(x.textContent)));
     expect(mine).toBe(live);
   }, 120000);
 });
@@ -237,7 +237,7 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
 describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', () => {
   test('THE PROGRESS (E-81 point 4 (ii)): the running verb busy, its hint line the live progress words, no glyph; the "Actions" control unchanged', async () => {
     const P = await loadPart();
-    for (const [run, verb] of [['first', /Polish/], ['regenerate', /Regenerate/]]) {
+    for (const [run, verb] of [['first', /^Narrate with AI/], ['regenerate', /^Narrate again/]]) {
       const k = kind({ run, narrated: run === 'regenerate' });
       setStore(k);
       const { container } = await mount(partOf(P, k, handlersOf(k)));
@@ -259,7 +259,9 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
       setStore(k);
       const live = (await mount(<DossierNarrativeButtons narrativeEnabled isConfigured getCost={() => 3} aiSettlement={narrated ? { narrated: true } : null}
         aiLoading={false} aiRegenerating={false} displayProgress={null} storeShowNarrative={false} setShowNarrative={() => {}} runNarrativeLayer={() => {}} suppressNarrativeCta={false} />)).container;
-      const paid = [...live.querySelectorAll('button')].map((b) => b.textContent.trim()).filter((w) => /credits\)$/.test(w));
+      // THE AI'S ACT HAS ONE NAME in the box (FRAME WORDS 1, W6): edit mode's own verbs and costs, in the box's two words.
+      const paid = [...live.querySelectorAll('button')].map((b) => b.textContent.trim()).filter((w) => /credits\)$/.test(w))
+        .map((w) => w.replace(/^Generate Narrative/, 'Narrate with AI').replace(/^Regenerate/, 'Narrate again'));
       cleanup();
       const { container } = await mount(partOf(P, k, handlersOf(k), { narrativeEnabled: true, isConfigured: true, getCost: () => 3 }));
       expect(container.querySelectorAll('nav').length, 'the list stands').toBe(1);

@@ -1,3 +1,57 @@
+# DRAFT ACTIONS 7 (the successor on this lane; its record first, DRAFT ACTIONS 6's and earlier kept below as history)
+
+Seat: DRAFT ACTIONS 7, a builder under the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`). Seated on 2026-12-15 at
+`b8a4001ce641ea0e111e0c905a35d0b5bd969247` (read by name, equal). Start file `prompts/START-SUCCESSOR.txt` on the record at
+`15b84bfc42d00b734c9734ce0cdf56dac9f2d908` (sha256 `53f5e946...47f2`, matched). ITS ORDER is its seating message's point 5 (it stands in
+`docs/chair/2026-12-15/twenty-first/seats/` on the record): S0; (a) "Top"; (b) S3 with (f)'s save line and (g)'s case; (c) 2b in S3's
+form with the grant; S4 of (f) whole (the made draft's name where S1 put the saved page's, by the same rule of this tree); (d) the two
+reds; the close. DRAFT ACTIONS 6's RESUME PLAN point 3 binds as changed there: its (h) is NOT this lane's (DOSSIER GROUND 8's); the
+corner card is NEXT STEPS 2's; BOX FOLDS 1 folds the box and removes "Hide"; S3's line form usable by another host; no word changed.
+
+## WHERE THE LANE STANDS (DRAFT ACTIONS 7)
+- S0, THE MERGE OF `lane/frame-words-2026-12-15` AT `0aae7c9e0ad1d141f6d66121394bc82b8a69bc82`: BUILT. Git's own merge, no meeting
+  (it merged `e2e/edit-mode-verbs-in-the-box.spec.js` and `organic/DossierRail.jsx` itself). RUN ON THE MERGE: the eight test files
+  that commit touched with `dossierBookmarks`, `dossierBookmarksSide`, `sectionListLive`, `dossierBarLive`: 143 of 143; browser
+  (a scratch config, a clean worktree at the merge): `draft-actions-box`, `draft-verbs-box`, `edit-mode-verbs-in-the-box`,
+  `bookmarks-one-spot`, `dossier-bookmarks-box`, `saved-bar-name-first`: 37 of 37. No word of this seat's.
+- S0 COMPLETED AT FRAME WORDS 1's SECOND COMMIT `f93b55df335c5be83b5d71ef1ef26d57b4908368` (the tip the chair named by message at
+  18:09 UTC, read on the record at 19:05 UTC, X-4 point 3 (h)): git's own merge, no meeting. RUN: the six unit files it touched
+  (`actionsPanelRelocation`, `doorsGuideHowToUse`, `draftActionsInTheBox`, `dossierRailLive`, `editModeVerbsInTheBox`,
+  `wizardOutputToolbar`) 70 of 70; browser `edit-mode-verbs-in-the-box` and `draft-verbs-box` 11 of 11.
+- (a) "Top": BUILT (below). S3, 2b in S3's form, S4, the two reds: NOT YET BUILT (the RESUME PLAN at this record's foot).
+
+## (a) "TOP", THE SECTION LIST'S FIRST ENTRY (X-2 point 3 (b) (ii))
+- BUILT. `organic/SectionList.jsx`: the list's first entry `<li class="lk-sl-list__top"><a href="#top">Top</a></li>` (an anchor
+  as the other entries, so the list's own rules draw it; `#top` is the address the browser itself reads as the document's top, no
+  element carries it) and the "Jump to" select's first option (value `#top`). Pressed or chosen: the address is left as it is, the
+  page goes to `window.scrollTo(0, 0)` (the page's own scroll behaviour, as the list's own jumps move; reduced motion honoured by
+  the house's sheet), and the keyboard's focus goes, `preventScroll`, to the tab that labels the panel the list stands in (its
+  `aria-labelledby`; else the selected tab that controls it; else the page's selected tab). Never the current entry: it is no
+  member of the entries, so the mark and the select's value stay on a section. Where no list is drawn none is added (the list's
+  rule of four unchanged). The words `TOP_LABEL = 'Top'` and `TOP_HREF` beside `JUMP_LABEL`.
+- WORDS A READER NOW SEES (the owner's own word, ruled in X-2 point 3 (b) (ii); old beside new): the box's list and the phone's
+  "Jump to" menu: nothing -> "Top" as the first entry.
+- RED FIRST: `e2e/section-list-top.spec.js` (new; a made draft at 1,440 and at 390; where the open tab prints fewer than four heads,
+  four are laid into its column as `dossier-bookmarks-box` lays them): the first entry "Top", drawn as a non-current entry (tag,
+  size, weight, ink, line), never `aria-current`; scrolled 700, pressed: scroll 0, focus on the selected tab, the hash unchanged,
+  one current entry; at 390 the menu's first option "Top", chosen from scroll 900: scroll 0, focus on the selected tab, the value
+  back on a section. RED on a clean worktree of S0 at both widths ("Section 1" where "Top" stood); GREEN on the cure, 2 of 2. THE
+  PLANT (the focus line taken out): red at both; out, `SectionList.jsx` sha256 equal.
+- RUNS: unit `sectionListLive`, `dossierBookmarks`, `dossierBookmarksSide`, `dossierRailLive`, `frameFloatingPanel`,
+  `organicSectionList`, `wordsBuildC.pins`: 323 of 323 after the re-aims below. Browser: `section-list-top` 2, `bookmarks-one-spot`
+  3, `dossier-bookmarks-box` 9, `dossier-bookmarks` 3, `frame-floating-panel` 2, `frame-ribbon-shut` 2: 21 of 21. Lint 0 on the
+  changed files. No line under the security folder.
+
+## SIGNED BY THE SEAT (N-96, and the chair's order X-2 point 3: the list's pins re-aimed), DRAFT ACTIONS 7
+- `tests/ui/sectionListLive.test.jsx`: `listOf` reads `nav.lk-sl-list a` -> `nav.lk-sl-list li:not(.lk-sl-list__top) a` (the section
+  entries; "Top" read apart); R1: the nav's text `entries` -> `"Top" + entries`, the options `entries` -> `["Top", ...entries]`, the
+  row's text `"Jump to" + entries` -> `"Jump to" + "Top" + entries`, and two assertions added (the first entry is "Top" at `#top`,
+  never current; the select's value is not `#top`); R6: the hrefs read over `nav.lk-sl-list a` -> over the section entries; the
+  players' arm's options filter out `#top`.
+- `tests/ui/dossierBookmarks.test.jsx` (a reader's page that lists) and `tests/ui/frameFloatingPanel.test.jsx` (a reader's page with
+  a list): `.lk-dr .lk-sl-list a` `toHaveLength(5)` -> `toHaveLength(6)` (the one entry added).
+- CHOICE (N-96 (b)): "Top" an anchor to `#top` with the press handled (not a button), so it is drawn by the entries' own rules.
+
 # DRAFT ACTIONS 6 (the successor on this lane; its record first, DRAFT ACTIONS 5's, 4's, 3's, 2's and 1's kept below as history)
 
 Seat: DRAFT ACTIONS 6, a builder of the twentieth chair's program under the TWENTY-FIRST chair (session
@@ -17,8 +71,33 @@ Order: the files unit 2a did not run and the first paint; UNIT 2b (edit mode); t
   two more, both this unit's own and cured (below). THE SECURITY FOLDER: the 11 files that find those parts: 101 of 102; the one red,
   `playerFilesAtRest.test.js` (f) (the census names `src/domain/briefs/composers.js`), is red with the same assertion on a clean
   worktree of the base: the base's own.
-- UNIT 2b: BUILT (below), but for the phase badge's two verbs, which stay on one plain line (the chair's rule for a verb that cannot
-  reach the box).
+- UNIT 2b: BUILT (below) in the old form, but for the phase badge's two verbs (granted at 16:03 UTC; owed in S3's form).
+- S1: BUILT (`d148a982`). S2 (a), the spot at the bar's foot: BUILT (this tip). S2 (b) "Top", S3, 2b in S3's form, the two reds: NOT
+  BUILT (RESUME PLAN). CLOSED AT THE SEAT'S LINE.
+
+## S2 (a), THE BOX'S SPOT AT THE BAR'S FOOT (X-2 point 3 (b) (i) and (iii); 17:20 to 17:38 UTC). S2 (b), "Top": NOT BUILT
+- BUILT. `organic/DossierRail.jsx`: `export const BM_SPOT_OFFSET = 0;` THE ONE NAMED VALUE (px below the bar's foot; a later order
+  changes that line). The measuring function hands `--lk-bm-at`: the dark bar's foot as it stands at scroll 0 (each face by its own
+  `[data-dark-bar]`, read in its flow place with its own position set aside for the read, so a pinned bar and a bar in flow read alike)
+  plus the offset; no bar, no value. `organic/dossierRail.css`: the spot's upper bound is `var(--lk-bm-at, var(--_bm-rest))` in place of
+  the tab's first line; the pin still sticks at its own place and the box is drawn that far above it, so it keeps one spot from the
+  first pixel of scroll; the short window's rules, the card's floor, edit mode's deep card, the ribbon and the right side unchanged.
+- WHAT THE JOINT LOOKS LIKE (not drawn by this seat; said for the bar's builder): the box's top edge stands level with the dark bar's
+  foot (offset 0: a saved page at 1,440 by 900 both at 210.4; a made draft at 190.8), its near side on the sheet's side edge, so the
+  box's paper meets the bar's lower corner at one point and hangs beside the sheet below it, its washed top edge against nothing
+  above it but the page; once the bar has scrolled away the box stays at that height.
+- RED FIRST: `e2e/bookmarks-one-spot.spec.js` case (1)'s positive control REPLACED (the box's top at rest equal to the tab's first line
+  -> equal to the bar's foot at rest, within 1 px; its six depths and the ribbon unchanged): THE PLANT (the bar's foot not handed, the
+  old spot) red at 1,440 by 900 and 1,920 by 1,080, both faces (the box 145 px under the foot); out, `DossierRail.jsx` sha256 equal.
+  GREEN on the cure, 3 of 3 (the six depths, both faces, both windows; the short windows; the Power tab).
+- REPLACED, SIGNED (the chair's order: a case of the old form replaced by the new): `e2e/dossier-bookmarks.spec.js` (the maker's
+  saved page): "the panel at the column's first line" -> "at the bar's foot"; "at each depth the panel's top at the pin's top" -> "at
+  its spot at rest". `e2e/frame-floating-panel.spec.js` (the saved page scrolled 700): "the panel's top at the pin's top" -> "at the bar's
+  foot as it stood at rest". `tests/ui/dossierBookmarks.test.jsx` (b): the spot's clamp pinned with `var(--_bm-rest)` -> `var(--lk-bm-at,
+  var(--_bm-rest))`.
+- RUNS: `bookmarks-one-spot` 3, `dossier-bookmarks-box` 9, `dossier-bookmarks` 3, `frame-floating-panel` 2, `frame-ribbon-shut` 2,
+  `saved-bar-name-first` 3, `edit-mode-verbs-in-the-box` 2: green. Unit: `dossierBookmarks`, `dossierBookmarksSide`, `dossierRailLive`,
+  `sectionListLive`, `editModeVerbsInTheBox`, `draftActionsInTheBox`: 67 of 67. No line under the security folder; no word.
 
 ## THE CHAIR'S ORDER OF 15:47 UTC (X-2 point 3), held at 16:35 UTC with the 15:42 hold and the 16:03 grant
 Its three messages reached this seat only when its turn ended after 2b's push (its turn ran unbroken from seating; the record's fetch
@@ -139,26 +218,82 @@ first); then the two reds.
 ## FOR THE ONE SIGNING (DRAFT ACTIONS 6)
 - First paint, Brotli 351,202 -> 351,299 (masked 348,916 -> 348,992): the entry's preload map alone, as above.
 
-## RESUME PLAN (DRAFT ACTIONS 6's; it supersedes DRAFT ACTIONS 5's below; a successor on another account starts here alone)
-1. Read COMMON-TWENTIETH.md, `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`, the seating message in
-   `docs/chair/2026-12-15/twenty-first/seats/SEAT-DRAFT-ACTIONS-6.txt` (all on `lane/chair-2026-11-08`), `prompts/START-SUCCESSOR.txt`
-   and the chain; T-51 point 1 (i), T-52 point 2 (as), X-1 point 3 (e) and every later X entry naming DRAFT ACTIONS; then this file whole.
-2. Setup as DRAFT ACTIONS 5's plan point 2 (a scratch Playwright config importing the repository's, the container's chromium, one
-   worker; `node_modules` linked beside any scratch spec folder). NEVER `--no-verify`.
-3. ORDER (X-2 point 3, the chair's message of 15:47 UTC): S1 IS BUILT (above). NEXT S2 (the box's spot at the bar's foot at scroll 0,
-   the offset ONE NAMED VALUE; "Top" first in the list, in the box and the phone's "Jump to"), THEN S3 (the actions in the links' form,
-   the help mark, a price or state on the action's line, "At launch" in the box), THEN 2b in S3's form with the PhaseBadge grant
-   (item (c) below, GRANTED 16:03 UTC). Then:
-   (a) `tests/ui/frameFloatingPanel.test.jsx`, three cases red on the frame's group branch: MEASURE FIRST on a scratch merge of this
-       lane into `lane/fifth-join-c-2026-12-15` at its pushed tip (a worktree outside the tree, never pushed). A true fault whose cure
-       is in this lane's files: cure it here, red first on the scratch merge. The case's own aim: re-aim by form on T-25 point 2's four
-       conditions. A cure in a file not this lane's: STOP and name it.
-   (b) `e2e/draft-bar-pin.spec.js`: a case asserting the bar's parts, words or controls re-aimed to find the bar wherever it stands; a
-       case asserting the pin alone retired; each old beside new here; green on this tree and on the scratch merge. Let no case depend
-       on where the bar stands; do not merge the ground's lane.
-   (c) If the chair grants a prop of form on `PhaseBadge.jsx`: Mark Canon and Reset into the box after Revert to Raw, the badge's line
-       leaves, and `chip` goes to the bar in both modes (`SettlementDetail.jsx`: `chip={<PhaseBadge chipOnly />}`).
-4. THE CLOSE: `OLD-NEW.md` row 13 and the one-spot row brought to what stands; `DRAFT ACTIONS <n> BUILT <sha>`. NO WORD MOVES.
+## RESUME PLAN (DRAFT ACTIONS 6's, written at its close; a successor on another account starts here alone)
+1. Read COMMON-TWENTIETH.md, `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`, the seating message
+   `docs/chair/2026-12-15/twenty-first/seats/SEAT-DRAFT-ACTIONS-6.txt` and `CHAIR-HANDOFF-TWENTY-FIRST.md` (X-2 POINT 3 ABOVE ALL: it
+   is the chair's order of 15:47 UTC word for word, with the 16:03 grant in its (d)), all on `lane/chair-2026-11-08`;
+   `prompts/START-SUCCESSOR.txt` and the chain; then this file whole. Every X entry newer than X-3 naming DRAFT ACTIONS binds first.
+2. Setup: `npm ci`; browser cases by a scratch Playwright config OUTSIDE the repository importing the repository's config (testDir
+   this checkout's `e2e` or `PW_DIR`; `launchOptions.executablePath /opt/pw-browsers/chromium`; traces, video, screenshots off; one
+   worker; the chromium project alone; the first web server only, `npm run dev -- --mode e2e --port <p> --strictPort`,
+   `reuseExistingServer`; `node_modules` linked beside the config and beside any scratch spec folder). A base tree: `git worktree add
+   --detach <scratch>/base <sha>`, `node_modules` linked. NEVER `--no-verify`. Never `npm run test:ratchet` (the whole suite).
+   First paint: `vite build --manifest --outDir <scratch>`, the entry's static closure (manifest `imports` and `css`, with
+   `index.html`), gzip 9 and Brotli 11, raw and with hashed names masked (`-[A-Za-z0-9_-]{8}.(js|css)`).
+3. BUILT: 2b (32786caf, old form), S1 (d148a982), S2 (a) (this tip). NEXT, IN ORDER, each pushed alone with one line to the chair:
+   (a) S2 (b), "Top" (X-2 point 3 (b) (ii)): the section list's FIRST entry "Top", in the box and in the phone's "Jump to" select
+       (`organic/SectionList.jsx`: the list's `<ol className="lk-sl-list__entries">` and the `<select>` of `.lk-sl-jump`), drawn as
+       the other entries; pressed, the page goes to its very top as the list's own jumps move (`window.scrollTo(0, 0)` follows the
+       page's own scroll behaviour, reduced motion honoured) and the keyboard's focus goes to the selected tab (`[role="tab"]
+       [aria-selected="true"]`, `preventScroll`); never the current entry (`aria-current` and the select's value stay on a section);
+       where no list is drawn none is added. Red first by a browser case at 1,440 and 390. EXPECT pins of the list's entries to move
+       (`tests/ui/sectionListLive.test.jsx`, `dossierBookmarks*`, the box cases that count entries): each re-aimed or replaced, old
+       beside new, signed by the chair's order.
+   (b) S3, the actions in the box (X-2 point 3 (c)): the section links' size, weight, ink and pitch with the kit's thin underline; the
+       made draft's "Save to Library" the one button; no hint line at rest: the page's own help mark (the one beside "Systems health")
+       after a word that has an explanation, showing it under the pointer, on focus and on a press, with its own spoken name; a price or
+       state on the action's own line in the quiet ink, "Available at launch" printed "At launch" in the box alone; nothing overruns
+       the box; the phone's menu keeps its touch height. Proof: the actions' pitch equals the links' within 1 px at 1,440; no action
+       overruns at 1,440 and 1,920 (a made draft saved and unsaved; a saved page). When S3 stands, the pointer parks added to
+       `e2e/dossier-bookmarks-box.spec.js` and `e2e/edit-mode-verbs-in-the-box.spec.js` in S1 may be read again.
+   (c) 2b IN S3's FORM WITH THE GRANT: one prop of form on `settlement/PhaseBadge.jsx` (its verbs alone) and nothing else of that
+       file; Mark Canon (draft) / Reset (canon, not clock-bound) in the box after Revert to Raw, each with its own confirm, handler and
+       words; the badge's line in `SettlementDetail.jsx` (`{editMode && <div style={{marginBottom:16}}><PhaseBadge /></div>}`) leaves;
+       `chip={<PhaseBadge chipOnly />}` in both modes, printed once; a case proving each confirm still asks before it acts;
+       `organic/editModeVerbs.jsx` takes the verbs in S3's form.
+   (d) THE TWO REDS (T-52 point 2 (as); X-1 point 3 (e)): `tests/ui/frameFloatingPanel.test.jsx` MEASURED FIRST on a scratch merge of
+       this lane into `lane/fifth-join-c-2026-12-15` at its pushed tip (a worktree outside the tree, never pushed; it stood at
+       `a57c8eb1` at 16:12 UTC), then cured here, re-aimed by form, or a STOP naming the file; `e2e/draft-bar-pin.spec.js`: a case of
+       the bar's parts re-aimed to find the bar wherever it stands, a case of the pin alone retired, each old beside new; green here
+       and on the scratch merge; no case depending on where the bar stands; the ground's lane not merged.
+   THE CHAIR'S FIVE MESSAGES OF 16:44 TO 17:43 UTC, read by this seat after its close (each binding as sent; the chair's file holds
+   them as it writes them; where it does not yet, these lines are their substance):
+   (e) 16:44: the frame's joiner takes this lane's tip only after S2 stands, then S3. IN S3 a line that waits for launch carries "At
+       launch" and NO help mark (its hint stays in data). YOU CHANGE NO WORD: FRAME WORDS 1 (`lane/frame-words-2026-12-15`) owns the
+       box's actions' strings and hints; S3 draws each from where it lives; a hover title moved into the hint's place moves whole,
+       said in the push line. NEXT STEPS owns the corner card and `nextSteps.js`. The edit mode ~930 px note: the chair rules it later.
+   (f) 16:57 and 17:09, the owner's words: S3 (ii) REPLACED: the save is a LINE like every other, first, no gold button, signed in
+       or not; signed out it reads "Save to Library" (`save.signupButton` no longer printed in the box) and its press does exactly what
+       the button's press does today (pending save, the sign-in pop-up, the save on success), not one line of that handler changed;
+       its hint "Saves once you sign in." (that alone). An action needing an account keeps its words for a signed-out reader and its
+       press opens the sign-in pop-up. NEW UNIT S4 AFTER S3 (`WizardOutputToolbar.jsx`): "Back" not drawn; the name first on the dark
+       at the content's left edge; the way back becomes the box's line "Change settings" after "Forge again", before the start-over
+       line, calling what "Back" calls (same confirm and gate), hint "Back to the form, your settings kept. The current draft is
+       discarded." PROVE FIRST from the code that this is what that handler does, else STOP. Also in S4: ONE line "Share" after the
+       save's line on a just-saved draft (condition, own copy from the store: `signedIn && !!activeSave && isSaveActive(activeSave)`,
+       as `PostGenCoach.jsx` 243 to 253 at 32786caf; import nothing from the card or `nextSteps.js`), hint "List it in the Gallery, or
+       make a link for your players.", its press opening the saved page WITH THE SHARE PANEL OPEN: prove how the page takes params;
+       if no way, add one param read once into `shareOpen` in `SettlementDetail.jsx` (at its 600-line ceiling in the join: make room in
+       your own hunk or STOP); nothing of `ShareToGallery.jsx` or any shared/public/players' composer (a STOP by label). The saved
+       page's own share line (`edit-share` and S3's): one line in every state, pressed while its panel is open, a second press closes
+       it; "Public" as a quiet note once listed; its words FRAME WORDS 1's. IN S3: a saved draft is not offered its save again
+       (`SaveToLibraryButton.jsx` clears its saved state after 3,000 ms): prove first, red first, what a second press does; if a second
+       saved settlement, the line reads "Saved to Library" as a quiet word while the draft is the active saved settlement; if it
+       updates the same one, STOP and say what. AT THE CLOSE: `tests/design/deepCraftKillList.test.js` counted boxShadow 63 against
+       59 and borderRadius 78 against 77 on the merged tree; bring the frame's own counted lines (`WizardOutputToolbar.jsx`,
+       `DraftActions.jsx`) to none added over the base where the form allows, proving first how the walk counts; say both figures. No
+       ceiling raised. `draftActionsLead.js` and its hosts stay until the chair's word.
+   (g) 17:36: S1 held. In S3, case 735 of `e2e/signin-one-container.spec.js` (the signed-out save's old words) moves in the same
+       commit as the save line's string, old beside new. NEXT STEPS 2 and BOX FOLDS 1 stand on branches cut at S1: keep this lane's
+       hunks of `dossierRail.css` to the lines, the notes, the help mark and the spot; do not move the two head lines or "Hide".
+   (h) 17:43, A FAULT OF S1 ON THE JOINED TREE: there the name stands 32 px left of the search line and the tabs (1,440: bar 225,
+       name 233, search input 265; 1,920: 361, 369, 401). RULED: the name's left edge is the dossier content's left edge to the pixel
+       on any tree, by THE SAME QUANTITY the content column takes its left edge from (one shared custom property or the same rule,
+       proved from the code; say which), not a literal. Red first by a browser case that measures it (saved page at 1,440 and 1,920:
+       name's left = search input's left within 1 px; with S4 the same on a made draft; a face with no name: the seal's left). No
+       one source shared with the ground's tree: STOP with what was found. With the next unit opening the bar's files (S4 at the
+       latest); the push line says the four figures at 1,440.
+4. THE CLOSE: `OLD-NEW.md` brought to what stands; the close line. FOR THE ONE SIGNING stands above (2b's first paint).
 
 # DRAFT ACTIONS 5's RECORD (closed; history)
 

@@ -92,11 +92,13 @@
        pixel of scroll: the pin sticks at the box's rest top (--lk-bm-rest, the tab's first line at scroll 0, handed by the part with
        the box's whole height --lk-bm-h). On a short window the box stands just high enough to fit whole between the header's foot
        (or a pinned bar's, --lk-bm-top) and the footer strip's top, never above its own card, which clips it (--lk-bm-card); where
-       even that does not fit, its list (else its body) scrolls inside it. */
+       even that does not fit, its list (else its body) scrolls inside it. THE SPOT AT THE BAR'S FOOT (the owner's words of 2026-12-15,
+       X-2 point 3 (b); DRAFT ACTIONS 6, S2): the spot's top is the dark bar's foot as it stands at scroll 0 (--lk-bm-at, with the part's
+       one named offset); the pin still sticks at its own place, and the box is drawn that far above it. */
     .lk-dr-pin {
       display: block; grid-area: 1 / 1; justify-self: start; align-self: start; width: 0; height: 0;
       --_bm-rest: var(--lk-bm-rest, var(--lk-bm-top, var(--lk-sl-dock))); --_bm-floor: var(--sf-footer-inset, 0px);
-      --_bm-spot: clamp(max(var(--lk-bm-top, var(--lk-sl-dock)), var(--lk-bm-card, 0px)), 100vh - var(--_bm-floor) - var(--lk-bm-h, 0px), var(--_bm-rest));
+      --_bm-spot: clamp(max(var(--lk-bm-top, var(--lk-sl-dock)), var(--lk-bm-card, 0px)), 100vh - var(--_bm-floor) - var(--lk-bm-h, 0px), var(--lk-bm-at, var(--_bm-rest)));
       position: sticky; top: var(--_bm-rest); z-index: 2;
     }
     .lk-dr[data-scrolls] > .lk-dr__body { overflow-y: auto; }

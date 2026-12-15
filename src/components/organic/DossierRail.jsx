@@ -4,6 +4,7 @@ import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
+import { t } from '../../copy/index.js';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
@@ -85,6 +86,9 @@ function barsOver(frame) {
   }
   return [];
 }
+/** THE SPOT'S OFFSET BELOW THE DARK BAR'S FOOT, in px (X-2 point 3 (b) (iii)): ONE NAMED VALUE, changed by a later order in this line. */
+export const BM_SPOT_OFFSET = 0;
+
 function placeUnderBar(frame, rail) {
   if (!frame) return;
   let foot = null;
@@ -99,7 +103,7 @@ function placeUnderBar(frame, rail) {
   // height are handed to the sheet, which holds the box there from the first pixel of scroll (dossierRail.css). Where it does not fit
   // and holds no list to scroll, its body scrolls inside it.
   const column = frame.querySelector('.lk-sl-column');
-  if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h']) frame.style.removeProperty(p); return; }
+  if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at']) frame.style.removeProperty(p); return; }
   const rest = column.getBoundingClientRect().top + window.scrollY;
   const card = frame.closest('.lk-dossier-card'); // the card clips the box: it never stands above the card's own top
   const cardTop = card ? card.getBoundingClientRect().top + window.scrollY : 0;
@@ -109,6 +113,16 @@ function placeUnderBar(frame, rail) {
   const deep = cardTop >= window.innerHeight;
   frame.style.setProperty('--lk-bm-rest', `${deep ? Math.min(rest, window.innerHeight) : rest}px`);
   frame.style.setProperty('--lk-bm-card', `${deep ? 0 : cardTop}px`);
+  // THE SPOT AT THE BAR'S FOOT (X-2 point 3 (b)): the dark bar's foot as it stands at scroll 0, each face by its own bar
+  // (read in its flow place, its own position set aside for the read, so a pinned bar and a bar in flow read alike)
+  const feet = barsOver(frame).map((bar) => {
+    const was = bar.style.position; bar.style.position = 'static';
+    const foot = bar.getBoundingClientRect().bottom + window.scrollY;
+    bar.style.position = was;
+    return foot;
+  });
+  if (feet.length) frame.style.setProperty('--lk-bm-at', `${Math.max(...feet) + BM_SPOT_OFFSET}px`);
+  else frame.style.removeProperty('--lk-bm-at');
   rail.style.maxHeight = 'none';
   const whole = rail.offsetHeight;
   rail.style.maxHeight = '';
@@ -189,15 +203,16 @@ export default function DossierRail({ name, names = null, children, settlement, 
   /** @type {{ id: string, words?: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean, pressed?: boolean, launch?: boolean, node?: any }[]} */
   let acts = [];
   if (owner && editMode) {
-    // EDIT MODE's two paid verbs, by its own states and words (DossierNarrativeButtons.jsx): no narrative and none running,
-    // "Generate Narrative"; a first narration running, the same verb busy with the progress words; else "Regenerate".
+    // EDIT MODE's two paid verbs, by its own states (DossierNarrativeButtons.jsx): no narrative and none running, the first
+    // narration; a first narration running, the same verb busy with the progress words; else the narration again. THE AI'S ACT
+    // HAS ONE NAME (FRAME WORDS 1, W6): their words are the read mode's two rungs' own keys, with edit mode's cost.
     if (narrativeEnabled) {
       const costLabel = isConfigured ? ` (${getCost('narrative')} credits)` : '';
       const weaving = aiLoading && !aiRegenerating;
       const regenerating = aiLoading && aiRegenerating;
       acts = [(!aiSettlement && !aiLoading) || weaving
-        ? { id: 'edit-generate', words: `Generate Narrative${costLabel}`, onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Weaving…') : null }
-        : { id: 'edit-regenerate', words: `Regenerate${costLabel}`, onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Regenerating…') : null }];
+        ? { id: 'edit-generate', words: `${t('ai.polishCta')}${costLabel}`, onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Narrating…') : null }
+        : { id: 'edit-regenerate', words: `${t('ai.regenerateCta')}${costLabel}`, onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Narrating…') : null }];
     }
     // THE HEAD STRIP'S VERBS (T-51 point 1 (i)): Stop Editing first, then the narrative's verb above, then the rest in the ruled order.
     if (editVerbs) acts = editModeActs({ ...editVerbs, purchasesAreOpen }, acts);
@@ -250,7 +265,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     window.addEventListener('resize', measure);
     document.addEventListener('animationend', measure, true); // an arrival's lay-down moves the tab by transform, which no size shows
     const frame = frameEl.current;
-    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h']) frame?.style.removeProperty(p); };
+    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at']) frame?.style.removeProperty(p); };
   }, [measure]);
   // THE RIGHT SIDE'S ROOM (line (j)): the panel ends short of the window's lower right corner (the scroll buttons, the card of
   // next steps) wherever its top stands, so the part hands the sheet that top as the page scrolls.

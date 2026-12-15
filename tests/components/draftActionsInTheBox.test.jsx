@@ -156,8 +156,8 @@ describe('THE DARK BAR\'S THREE VERBS IN THE BOX (the chair\'s T-37 point 2 (b),
     const drawn = verbsOf(container);
     expect(drawn.slice(-3)).toEqual([
       { words: 'How it was made', title: 'How it was made', disabled: false, verb: true },
-      { words: 'Forge again', title: 'The current draft is discarded.', disabled: false, verb: true },
-      { words: 'New Draft', title: 'The current draft is cleared.', disabled: false, verb: true },
+      { words: 'Forge again', title: 'The same settings, a new draft. The current draft is discarded.', disabled: false, verb: true },
+      { words: 'Start over', title: 'Back to the start of Create. The current draft is discarded.', disabled: false, verb: true },
     ]);
     expect(drawn[0].words, 'the save stays first').toBe('Save to Library');
     expect(textOf(container.querySelector('.lk-dr__actions')), 'no drawn mark before a verb').not.toContain('\u21bb');
@@ -170,7 +170,7 @@ describe('THE DARK BAR\'S THREE VERBS IN THE BOX (the chair\'s T-37 point 2 (b),
     const forge = first.getByRole('button', { name: 'Forge again' });
     await act(async () => { fireEvent.click(forge); });
     expect(roll).toHaveBeenCalledTimes(1);
-    await act(async () => { fireEvent.click(first.getByRole('button', { name: 'New Draft' })); });
+    await act(async () => { fireEvent.click(first.getByRole('button', { name: 'Start over' })); });
     expect(exit).toHaveBeenCalledTimes(1);
     await act(async () => { fireEvent.click(await first.findByRole('button', { name: 'How it was made' })); });
     expect(first.getByRole('dialog', { name: 'How it was made' })).toBeTruthy();

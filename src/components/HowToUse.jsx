@@ -223,7 +223,7 @@ function QuickStart() {
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:0 }}>
         <strong style={{ color:GOLD }}>The Narrative Refinement Layer</strong> is powered by AI. On a saved
-        settlement, <strong>Polish with AI</strong> turns what the simulator holds into table-ready prose.
+        settlement, <strong>Narrate with AI</strong> turns what the simulator holds into table-ready prose.
       </p>
     </div>
   );
@@ -469,14 +469,14 @@ function Reference() {
       // sentences (ShareToGallery.jsx, its private-state note; the button label is
       // SettlementDetailActions.jsx's). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
-      ['Share to Gallery', SHARE_ENTRY],
+      ['Share', SHARE_ENTRY],
       // PLAIN REST 1 (ruling n): the matter of the instructions that left the share dialog and the gallery page (the
       // owner's listing note, the cover box's drag and crop, the report notes' placeholder) stands here instead.
       ['Gallery listing','To change a listed settlement\'s cover image, description, tags or visibility, or to remove it from the gallery, open Manage gallery from its dossier or its gallery page. A cover image is dropped on its box or chosen from a file, then cropped to a landscape cover.'],
       ['Reports','Report, on a gallery page or beside a comment, sends a reason and any notes you add for review.'],
       ['Export PDF','Print-ready settlement briefing. Cover page, index, relationship diagram, NPC cards, and economic appendix.'],
       // PLAIN REST 1 (ruling n): the matter of the session view's own footer hint ("Press Esc ...") stands here instead.
-      ['Session Mode',`Among a saved settlement's actions, Session Mode shows its dossier for play at the table. Esc returns to the dossier.`],
+      ['Session mode',`Among a saved settlement's actions, Session mode shows its dossier for play at the table. Esc returns to the dossier.`],
     ]},
     // PLAIN REST 1 (ruling n): the matter of the instructions that left the Account page (the linked sign-in methods,
     // the lost device, the recovery questions' nudge, the email preferences' lead, the redeem hint, the profile image's

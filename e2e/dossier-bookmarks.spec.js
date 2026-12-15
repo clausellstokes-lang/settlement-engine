@@ -94,8 +94,10 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
       let m = await page.evaluate(measure);
       if (m.rail.right > m.column.left + 0.5) faults.push(`${at} open: the rail's right ${m.rail.right} past the column's left ${m.column.left}`);
       if (m.under.length) faults.push(`${at} open: under the bookmarks: ${m.under.join('; ')}`);
-      // (c) at the page's top the panel stands at the margin's top, where the column's words stand
-      if (Math.abs(m.rail.top - m.column.top) > 1) faults.push(`${at} top: the panel ${m.rail.top}, the column ${m.column.top}`);
+      // (c) at the page's top the panel stands at the dark bar's foot (the owner's words of 2026-12-15, X-2 point 3 (b); DRAFT ACTIONS 6,
+      // S2: replaced from the column's first line)
+      const foot = await page.evaluate(() => Math.max(...[...document.querySelectorAll('[data-dark-bar]')].map((b) => b.getBoundingClientRect().bottom)));
+      if (Math.abs(m.rail.top - foot) > 1) faults.push(`${at} top: the panel ${m.rail.top}, the bar's foot ${foot}`);
       // (c) frozen: scrolled to two depths of the dossier past where the panel meets the site's header, it stands there
       const meet = m.column.top - m.dock;
       const last = Math.min(m.column.top + m.column.height - m.rail.height - m.dock, await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight));
@@ -103,7 +105,7 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
       for (const depth of last - meet >= 200 ? [0.25, 0.75] : []) {
         await scrollTo(page, Math.round(meet + (last - meet) * depth));
         const d = await page.evaluate(measure);
-        if (Math.abs(d.rail.top - d.dock) > 1) faults.push(`${at} at ${depth}: the panel's top ${d.rail.top}, the header's foot ${d.dock}`);
+        if (Math.abs(d.rail.top - m.rail.top) > 1) faults.push(`${at} at ${depth}: the panel's top ${d.rail.top}, its spot ${m.rail.top}`);
         if (d.under.length) faults.push(`${at} at ${depth}: under the bookmarks: ${d.under.join('; ')}`);
       }
       // (b) under the panel nothing paints paper: RE-AIMED BY FIRST SCREEN 5 to the box form (T-34 point 2 (b): "as short as what it

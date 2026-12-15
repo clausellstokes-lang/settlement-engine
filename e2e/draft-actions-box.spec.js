@@ -24,7 +24,7 @@ const DESK = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
 const ROW_WORDS = /^(Save to Library|Save with a free account|Buy this dossier|Save this settlement first|Export PDF)/;
 /** The dark bar's three verbs, which follow the row's controls among the box's actions (START-DRAFT-ACTIONS-2 unit 2). */
-const BAR_VERBS = ['How it was made', 'Forge again', 'New Draft'];
+const BAR_VERBS = ['How it was made', 'Forge again', 'Start over'];
 
 async function madeDraft(page, viewport, auth = null) {
   await page.setViewportSize(viewport);
@@ -169,9 +169,9 @@ test.describe('EVERY LINE OF A MADE DRAFT\'S ACTIONS STANDS INSIDE THE BOX', () 
       await list.getByRole('button', { name: /^Save to Library$/ }).click();
       await expect(list.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
       if (docked && !(await page.locator('.lk-dr-row__menu').isVisible())) await more.locator('summary').click();
-      await expect(list.getByRole('button', { name: 'Unlock all exports for this settlement' })).toBeVisible();
+      await expect(list.getByRole('button', { name: 'Unlock exports' })).toBeVisible();
       const saved = await lines(page);
-      expect(saved.map((x) => x.words), 'positive control: the purchase line after the save is measured').toContain('Unlock all exports for this settlement');
+      expect(saved.map((x) => x.words), 'positive control: the purchase line after the save is measured').toContain('Unlock exports');
       for (const x of saved) expect(x, `saved, "${x.words}"`).toMatchObject({ inside: true, cut: false });
     });
   }

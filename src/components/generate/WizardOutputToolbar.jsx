@@ -57,7 +57,7 @@ export function ForgeAgain({ handleGenerate, generating = false, as: Control = B
       disabled={generating}
       busy={generating}
       aria-label="Forge again"
-      title="The current draft is discarded."
+      title="The same settings, a new draft. The current draft is discarded."
     >
       {generating ? 'Forging…' : 'Forge again'}
     </Control>
@@ -71,8 +71,8 @@ export function ForgeAgain({ handleGenerate, generating = false, as: Control = B
  */
 export function NewDraft({ handleNewSettlement, as: Control = Button }) {
   return (
-    <Control variant="secondary" size="md" onClick={() => handleNewSettlement()} title="The current draft is cleared.">
-      New Draft
+    <Control variant="secondary" size="md" onClick={() => handleNewSettlement()} title="Back to the start of Create. The current draft is discarded.">
+      Start over
     </Control>
   );
 }
