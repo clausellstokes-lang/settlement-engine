@@ -87,6 +87,12 @@ RED with the door's question taken off the applied line alone (1 failed, 41 pass
   NOT PUSHED. Sent to the chair by a label and a word; its particulars by message alone. Nothing of the case is in
   the lane's files: the merged tree differs from the join's only in the Gallery's own files and the one re-aimed case
   of unit 2.
+  THE CHAIR'S WORD ON THE STOP (by message, about 08:03 UTC): the folder whole twice more on each tree, turn about;
+  push only if the merged runs show the join's two alone, or the case red on both trees in a whole run. RUN (08:03 to
+  09:30 UTC), merged then join each round: ROUND 2, merged red 3 (the two and the case), join red 2; ROUND 3, merged
+  red 2, join red 2. IN ALL: the case red in the merged tree's whole run 2 of 3, at the join's 0 of 3; alone 3 of 3
+  green on each. ROUND 2 IS RED ON THE MERGED TREE AND GREEN AT THE JOIN: THE STOP STANDS, nothing pushed, sent to the
+  chair by a label and a word.
 - (v) THE FIRST PAINT, the entry's static closure by `tests/build/vendorPdfLazy.test.js`'s own method, eight files on
   each tree: raw 1,307,895 -> 1,308,038 (+143); gzip 411,429 -> 411,438 (+9); Brotli 344,409 -> 344,369 (-40). The
   masked bytes DIFFER, in the entry chunk alone, in two places, BOTH THE LANE'S PAGE'S OWN: (1) the Gallery list's row
