@@ -53,6 +53,10 @@ No word a visitor reads changed on a hub in this unit.
   one pair, the dossier's section heads': a small down triangle at the row's right end while the group is folded, a
   small up triangle while it is open. The phone's one "Filters" fold drew no marker and still draws none. No word moved.
 
+- THE COUNT'S WORD FOR ONE (unit (c)), on the list's card and a hub's card (one card): old "1 views", "1 comments";
+  new "1 view", "1 comment". Every other count as before ("0 views", "12 comments", "1.2k views"); the vote's count
+  already read "1 vote".
+
 ## The pictures (the new form only; for the seat's own eye, none goes to the owner)
 
 - `pictures/new-empty-1440.png`: the empty gallery at 1,440: the line, "Dismiss" beside it, "Forge your own".

@@ -22,6 +22,12 @@ import GalleryImage from './GalleryImage.jsx';
  * data/galleryReactionVocab.js, the living-world figure from lib/galleryAliveness.js.
  */
 
+// A count with its word, as printed: one reads as one ('1 view', '1 comment'), every other count as before.
+function counted(value, one, many) {
+  const figure = formatNumber(value);
+  return `${figure} ${figure === '1' ? one : many}`;
+}
+
 // The card's digest of reactions: the same top three the card printed (GalleryReactionChips' summary).
 const SUMMARY_LIMIT = 3;
 function topReactions(counts) {
@@ -139,8 +145,8 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
         )}
         <div className="gx-line gx-foot">
           <ListVoteButton count={item.netVotes} voted={item.voted} disabled={voting} onClick={() => onVote(item)} />
-          <span>{formatNumber(item.viewCount)} views</span>
-          <span>{formatNumber(item.commentCount)} comments</span>
+          <span>{counted(item.viewCount, 'view', 'views')}</span>
+          <span>{counted(item.commentCount, 'comment', 'comments')}</span>
           <Button variant="ghost" size="sm" onClick={onShare} title="Share this dossier">
             {shared ? 'Copied' : 'Share'}
           </Button>

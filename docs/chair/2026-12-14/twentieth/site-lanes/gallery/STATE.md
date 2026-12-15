@@ -494,6 +494,24 @@ case's remaining red rows are the join's own (the security folder's served-recor
 `negativeAssertionAnchor.walker`: the new file is not in its message (its reds the join's own two files).
 `tests/security`: no line changed.
 
+### UNIT (c), THE COUNT'S WORD FOR ONE (18:33 to 18:45 UTC)
+
+MEASURED: the card's foot printed `{formatNumber(n)} views` and `{formatNumber(n)} comments` INLINE in
+`GalleryListCard.jsx`, in no shared helper; a hub draws the same card (GALLERY 10), so one place holds both. The vote's
+count reads through `voteCountLabel` (galleryUtils), which already says '1 vote': not touched. No test pinned the two
+strings (searched across the Gallery's and the copy folder's cases).
+BUILT: a local `counted(value, one, many)` in the card, on the figure as printed (`formatNumber`): '1' takes the word for
+one, every other figure its word as before.
+WORDS, OLD BESIDE NEW (FOR THE OWNER'S VETO): "1 views" -> "1 view"; "1 comments" -> "1 comment". Every other count
+unchanged. No pin moved (none held the strings).
+RED FIRST: `tests/design/galleryCardCountWord.test.jsx` (new, four cases: one view and one comment; 0, missing, 12 and
+1,200 as before; the vote's spoken name 'Upvote (1 vote)' unchanged; a hub imports this card): RED ON THE BASE 1 of 4;
+green after. THE PLANT: the views' word for one put back to 'views': 1 red; restored, `GalleryListCard.jsx` sha256
+equal (OK).
+BY NAME AFTER (10 files: the new case, `galleryPage`, `galleryHubPage`, `galleryHubForm`, `galleryListGuards`,
+`galleryFocusOrder`, `aboutSplit`, `galleryCountWords`, `errorCopyBaseline`, `guidanceOrigin.walker`): 130 of 130.
+Manifest: one rationale row for the new file. `tests/security`: no line changed.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -549,7 +567,7 @@ case's remaining red rows are the join's own (the security folder's served-recor
    filters (and the phone's 'Filters' fold if it draws a marker) draw ONE PAIR, the dossier's section heads' pair
    (`src/styles/organicDevices.css`, `.lk-secfold__summary::after`): the small up triangle while open, the small down
    triangle while folded, never a sideways one, the browser's own marker not drawn; red first by a design case; one
-   plant; no word moves. (c) THE COUNT'S WORD FOR ONE: a list's or a hub's card prints '1 comment', '1 view' (every
+   plant; no word moves. (c) THE COUNT'S WORD FOR ONE: DONE (above). WAS: a list's or a hub's card prints '1 comment', '1 view' (every
    other count as today); red first; a shared helper cured with its other callers proved. (d) THE CARD'S 'Share'
    prints 'Copy link' (after the press as today), its spoken name follows, and it stays in the card's foot row at
    1,440 and 390; red first by a case that measures the row. Each pin moves with its string, old beside new in STATE
