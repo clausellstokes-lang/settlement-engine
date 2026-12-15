@@ -1,0 +1,146 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicEditStack.css — THE EDIT FACE'S PANELS IN THE NEW LOOK (LOOK PANELS B 1, 2026-12-15; the owner's order of
+   2026-12-14, "get rid of the old look now in favor for the new look on all surfaces"). The few rules of the panels a
+   maker meets after pressing "Edit Dossier" on a saved page, each a page of the kit (organicDevices.css) set into the
+   edit stack. NOT EAGER: imported only by the panels themselves, inside the saved page's lazy chunk. No colour of its
+   own: the page's inks alone (organic.css role vars); no box, no fill, no rounded corner, no shadow.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* A panel of the stack: a page of the kit at the stack's own width, closed by the space before the next. */
+.lk-page.lk-edit-panel { max-width: none; margin: 0 0 1rem; padding: 0.6rem 0 0.4rem; }
+
+/* The system state (settlement/SystemStateBar.jsx): four rows of the kit, two abreast where the page holds them. */
+.lk-edit-state { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2rem; }
+@container lkpage (min-width: 36rem) { .lk-edit-state { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lk-edit-state__row { padding: 0.5rem 0; border-top: 1px solid var(--_hairline); cursor: pointer; }
+.lk-edit-state__line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; }
+.lk-edit-state__label { flex: 1 1 auto; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); }
+.lk-edit-state__value { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); font-variant-numeric: tabular-nums; }
+.lk-edit-state__note { margin-top: 0.15rem; font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); }
+.lk-edit-state__more { margin-top: 0.4rem; font-size: var(--lk-t4); }
+
+/* A panel's head line (settlement/AIInlineCard.jsx): its label in the kit's rubric capitals, a verb at the line's end. */
+.lk-edit-headline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.lk-edit-kicker { flex: 1 1 auto; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); }
+.lk-edit-line { margin: 0.2rem 0 0.4rem; font-size: var(--lk-t4); color: var(--_ink-body); }
+
+/* The neighbour's link (SettlementDetail.jsx) and its card (settlementDetail/SettlementDetailLinkNeighbourCard.jsx). A
+   verb of the kit that carries a state word after its name wraps where the line is short. */
+.lk-edit-toggle .lk-verb { white-space: normal; text-align: left; font-size: var(--lk-t4); }
+.lk-edit-hint { font-weight: 400; color: var(--_ink-secondary); }
+.lk-edit-link { padding: 0.4rem 0 0.2rem; }
+.lk-edit-tabs { display: flex; gap: 1.2rem; margin: 0 0 0.6rem; border-bottom: 1px solid var(--_hairline); }
+.lk-edit-tab, .lk-edit-choice { appearance: none; margin: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--_ink-strong); }
+.lk-edit-tab { padding: 0.4rem 0; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; min-height: 2.75rem; color: var(--_ink-secondary); }
+.lk-edit-tab[aria-selected="true"] { color: var(--_ink-strong); text-decoration: underline; text-underline-offset: 0.35em; }
+.lk-edit-choices { display: flex; flex-direction: column; margin: 0.3rem 0 0.6rem; }
+.lk-edit-choice { display: flex; align-items: baseline; gap: 0.8rem; width: 100%; padding: 0.5rem 0; border-top: 1px solid var(--_hairline); text-align: left; min-height: 2.75rem; }
+.lk-edit-choice:last-child { border-bottom: 1px solid var(--_hairline); }
+.lk-edit-choice__name { flex: 1 1 auto; font-weight: 700; }
+.lk-edit-choice__part { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-edit-choice[aria-pressed="true"] .lk-edit-choice__name { color: var(--_rubric); text-decoration: underline; text-underline-offset: 0.2em; }
+.lk-edit-pick { display: flex; flex-direction: column; gap: 0.4rem; margin: 0.2rem 0 0.4rem; }
+.lk-edit-pick__line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; }
+.lk-edit-pick__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); }
+.lk-edit-select { appearance: auto; font: inherit; font-size: var(--lk-t4); color: var(--_ink-strong); background: none; border: 0; border-bottom: 1px solid var(--_ink-secondary); padding: 0.15rem 0; cursor: pointer; }
+.lk-edit-verbs { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.lk-edit-rows { list-style: none; margin: 0; padding: 0; }
+.lk-edit-rows > li { border-top: 1px solid var(--_hairline); }
+.lk-edit-rows > li:last-child { border-bottom: 1px solid var(--_hairline); }
+.lk-edit-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.8rem; }
+.lk-edit-row__name { flex: 1 1 auto; font-weight: 700; color: var(--_ink-strong); }
+
+/* The edit of names (settlementDetail/SettlementDetailEditNames.jsx): its fold's open and shut marker, drawn as the kit's
+   own section fold draws it (organicDevices.css .lk-secfold__summary::after), never printed; each name a ruled line. */
+.lk-edit-toggle--fold .lk-verb::after { content: '\25BE'; margin-left: 0.5rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-edit-toggle--fold .lk-verb[aria-expanded="true"]::after { content: '\25B4'; }
+.lk-edit-foldbody { padding: 0.2rem 0 0.4rem; }
+.lk-edit-row__part { flex: 0 0 9rem; font-size: var(--lk-t4); color: var(--_ink-body); }
+.lk-edit-input { flex: 1 1 12rem; min-width: 0; min-height: 2.5rem; font: inherit; font-size: var(--lk-t3); color: var(--_ink-strong); background: none; border: 0; border-bottom: 1px solid var(--_ink-secondary); padding: 0.2rem 0; }
+.lk-edit-alert { margin: 0.1rem 0 0.4rem; font-size: var(--lk-t4); color: var(--_rubric); }
+.lk-edit-namerow .lk-edit-alert { padding-left: 9.8rem; }
+@container lkpage (max-width: 30rem) { .lk-edit-row__part { flex-basis: 100%; } .lk-edit-namerow .lk-edit-alert { padding-left: 0; } }
+
+/* The panel of coherence (settlement/CoherencePanel.jsx): each warning a ruled line, a mismatch in the rubric ink. */
+.lk-edit-warning { padding: 0.45rem 0; }
+.lk-edit-warning__message { font-size: var(--lk-t4); color: var(--_ink-strong); }
+.lk-edit-warning--mismatch .lk-edit-warning__message { color: var(--_rubric); }
+.lk-edit-warning__fixes { margin-top: 0.15rem; font-size: var(--lk-t5); font-style: italic; color: var(--_ink-secondary); }
+
+/* The pending intentions (settlement/PendingIntentions.jsx): a count beside the head; each order a ruled line. */
+.lk-edit-headline .lk-sechead { margin-bottom: 0.3rem; }
+.lk-edit-count { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-edit-order { padding: 0.35rem 0; }
+.lk-edit-order__what { flex: 1 1 14rem; font-size: var(--lk-t4); color: var(--_ink-strong); }
+.lk-edit-order__lapse { display: block; margin-top: 0.1rem; font-size: var(--lk-t5); color: var(--_ink-secondary); }
+
+/* What changed (settlement/WhatChangedPanel.jsx): each change a ruled line, its sign in the ink of its direction (a fall in
+   the rubric ink, a rise in the strong ink); the population's arc and the trend lens as lines of words. */
+.lk-edit-change { padding: 0.3rem 0; font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); }
+.lk-edit-delta { font-weight: 700; color: var(--_ink-secondary); }
+.lk-edit-change .lk-edit-delta { margin-right: 0.3rem; }
+.lk-edit-delta--better { color: var(--_ink-strong); }
+.lk-edit-delta--worse { color: var(--_rubric); }
+.lk-edit-arc { margin-top: 0.5rem; }
+.lk-edit-lenses .lk-edit-line { margin: 0.1rem 0; }
+
+/* The narrative archive (settlement/NarrativeArchivePanel.jsx): its fold a verb as the edit of names draws it; the stamps
+   in a column that scrolls at the old panel's height; each stamp a ruled line; the empty state in words. */
+.lk-edit-archive { max-height: 420px; overflow-y: auto; }
+.lk-edit-archive__note { font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-edit-stamp { padding: 0.45rem 0; }
+.lk-edit-stamp__time { margin-top: 0.1rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-edit-stamp__thesis { margin-top: 0.3rem; font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-strong); }
+.lk-edit-empty { padding: 0.4rem 0; }
+.lk-edit-empty__head { font-weight: 700; color: var(--_ink-strong); }
+
+/* The network's effects (settlementDetail/SettlementDetailNetworkEffectsPanel.jsx): each category a ruled line with the
+   kit's rating; each source a ruled line, its relationship the clerk's word; the figures in tabular digits. */
+.lk-edit-figure { font-family: var(--_sans); font-variant-numeric: tabular-nums; }
+.lk-edit-effect, .lk-edit-source { padding: 0.3rem 0; align-items: center; }
+.lk-edit-effect__label { flex: 0 0 8rem; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
+.lk-edit-effect .lk-edit-figure { flex: 1 1 auto; }
+.lk-edit-source { font-size: var(--lk-t4); }
+.lk-edit-source__why { font-size: var(--lk-t5); color: var(--_ink-body); }
+.lk-edit-effects { margin-bottom: 0.8rem; }
+
+/* The versions' comparison (settlement/VersionDiffView.jsx): the two points beside the head; what was written the kit's
+   schedule, its field column a fifth of the width and its written cells keeping their paragraphs. */
+.lk-diff .lk-edit-headline .lk-sechead { flex: 0 0 auto; }
+.lk-diff__points { flex: 1 1 12rem; }
+.lk-diff__written { margin-top: 0.8rem; }
+.lk-diff .lk-schedule__lead { width: 22%; }
+.lk-diff .lk-schedule__td { white-space: pre-wrap; }
+
+/* The page of decrees (edit/DecreeRegistryPage.jsx, LOOK PANELS B 3): each status the kit's group label; each entry a
+   ruled line, its parts one under the other in the old order, the author and the reality the clerk's word; each guard
+   a line under it, its kind in the rubric capitals; the realm's rung and the notes as lines of words. */
+.lk-edit-decrees__group { margin-top: 0.6rem; }
+.lk-edit-decree { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; padding: 0.45rem 0; }
+.lk-edit-decree__what { font-weight: 700; color: var(--_ink-strong); }
+.lk-edit-decree .lk-edit-line { margin: 0; }
+.lk-edit-decree__link { font-size: var(--lk-t4); color: var(--_ink-strong); text-decoration: underline; text-underline-offset: 0.2em; }
+.lk-edit-guards { list-style: none; margin: 0.2rem 0 0; padding: 0; align-self: stretch; }
+.lk-edit-guard { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; padding: 0.3rem 0 0.3rem 1rem; }
+.lk-edit-rung { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.3rem 0; }
+.lk-edit-rung .lk-edit-line { margin: 0; }
+.lk-edit-note { margin: 0.2rem 0 0.4rem; font-size: var(--lk-t5); font-style: italic; color: var(--_ink-secondary); }
+
+/* The card's dialog (edit/CardEditorDialog.jsx, LOOK PANELS B 3): its body a page of the kit inside the shared popup or
+   sheet, the generated fields one under the other; each notice its rubric in the rubric capitals, its words in the
+   rubric ink; the one act the kit's main verb at the foot. */
+.lk-page.lk-edit-dialog { display: flex; flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 0.2rem 0 0.4rem; background-color: transparent; }
+.lk-edit-dialog > .lk-verb { align-self: flex-start; }
+.lk-edit-notice { display: flex; flex-direction: column; gap: 0.1rem; }
+.lk-edit-notice__line { font-size: var(--lk-t4); color: var(--_rubric); }
+
+/* The edit shell (edit/EditModeShell.jsx, LOOK PANELS B 3): a page of the kit; each register row a line of a name, its
+   verbs and its quiet reason; the acts of one card under a hairline; a note of the kit in the body's ink. */
+.lk-edit-shell { display: flex; flex-direction: column; align-items: stretch; gap: 0.3rem; }
+.lk-edit-shell > .lk-group { margin-top: 0.6rem; }
+.lk-edit-shell__row { gap: 0.2rem 1rem; }
+.lk-edit-shell__name { font-size: var(--lk-t4); color: var(--_ink-strong); }
+.lk-edit-shell .lk-edit-hint { font-family: var(--_sans); font-size: var(--lk-t5); }
+.lk-edit-shell__seals { display: flex; flex-direction: column; gap: 0.1rem; padding-top: 0.3rem; border-top: 1px solid var(--_hairline); }
+.lk-edit-shell > .lk-verb--main { align-self: flex-start; margin-top: 0.6rem; }
+.lk-edit-notice--note .lk-edit-notice__line { color: var(--_ink-body); }

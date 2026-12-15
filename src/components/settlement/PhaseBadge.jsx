@@ -13,16 +13,18 @@
 import { useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { triggerPricingMoment } from '../../lib/pricingMoments.js';
-import { GOLD, GOLD_BG, INK, sans, FS } from '../theme.js';
+import { sans, FS } from '../theme.js';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import Button from '../primitives/Button.jsx';
 import { t } from '../../copy/index.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
+// THE NEW LOOK (LOOK PANELS 1, part 2): the phase is a state word in one of the page's own inks,
+// read from the root, with no fill and no edge; pinned in tests/components/lookPanelsPageHead.test.jsx.
 const COLORS = {
-  draft: { bg: '#f3ead8', fg: '#6a4a1c', border: '#c8a96a', label: 'Draft' },
-  canon: { bg: '#1a3a2a', fg: '#e0d6b8', border: '#2d5a44', label: 'Canon' },
+  draft: { fg: 'var(--oc-entry)', label: 'Draft' },
+  canon: { fg: 'var(--oc-ink-deepest)', label: 'Canon' },
 };
 
 /**
@@ -84,9 +86,8 @@ export default function PhaseBadge({ chipOnly = false }) {
             : 'In draft: changes are authorial, no timeline yet.'}
           style={{
             display: 'inline-flex', alignItems: 'center', gap: 4,
-            padding: '3px 8px',
-            background: c.bg, color: c.fg,
-            border: `1px solid ${c.border}`,
+            padding: '3px 0',
+            color: c.fg,
             fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, fontFamily: sans, letterSpacing: '0.04em',
           }}
         >
@@ -121,9 +122,8 @@ export default function PhaseBadge({ chipOnly = false }) {
             title="On the world-map clock. Reset is at the map level (undo a World Pulse). The settlement can't be individually reset to draft."
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 4,
-              padding: '3px 8px',
-              background: GOLD_BG, color: INK,
-              border: `1px solid ${GOLD}`,
+              padding: '3px 0',
+              color: 'var(--oc-ink-body)',
               fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, fontFamily: sans,
             }}
           >

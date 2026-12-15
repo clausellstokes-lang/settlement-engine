@@ -571,25 +571,25 @@
   },
   {
     "path": "src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx",
-    "line": 129,
+    "line": 113,
     "category": "floatInterpolation",
     "snippet": "`${src.depth}-hop, ${Math.round(src.decay * 100)}% strength`"
   },
   {
     "path": "src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx",
-    "line": 129,
+    "line": 113,
     "category": "percentToken",
     "snippet": "`${src.depth}-hop, ${Math.round(src.decay * 100)}% strength`"
   },
   {
     "path": "src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx",
-    "line": 131,
+    "line": 115,
     "category": "floatInterpolation",
     "snippet": "`${src.tierRatio.toFixed(1)}× tier leverage`"
   },
   {
     "path": "src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx",
-    "line": 131,
+    "line": 115,
     "category": "multiplier",
     "snippet": "`${src.tierRatio.toFixed(1)}× tier leverage`"
   },

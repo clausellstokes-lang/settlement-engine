@@ -7,15 +7,14 @@
  */
 
 import { useMemo } from 'react';
-import { AlertTriangle, Info } from 'lucide-react';
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
 import { useStore } from '../../store/index.js';
 import { checkDraftEdit } from '../../domain/coherence/checkDraftEdit.js';
-import { GOLD, INK, MUTED, BORDER, sans, FS, SP, swatch } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { Surface } from '../organic/Manuscript.jsx';
+import { SectionHead } from '../organic/Devices.jsx';
 
 export default function CoherencePanel() {
-  const mobile = useIsMobile();
   const phase      = useStore(s => s.phase);
   const settlement = useStore(s => s.settlement);
 
@@ -29,50 +28,28 @@ export default function CoherencePanel() {
   if (phase !== 'draft' || !settlement) return null;
   if (!warnings.length) return null;
 
+  // THE NEW LOOK (LOOK PANELS B 1, part 2; the owner's order of 2026-12-14): a page of the kit, no amber box and no icon.
+  // Its section head with the count; each warning a ruled line, a mismatch in the rubric ink where the old drew a red
+  // triangle, its suggestions after it as before. Pinned in tests/components/lookPanelsEditStack.test.jsx.
   return (
-    <div style={{
-      background: swatch['#FFF7EC'], border: `1px solid ${GOLD}`,
-      padding: SP.sm, marginTop: SP.sm,
-    }}>
-      <div style={{
-        display: 'flex', alignItems: 'center', gap: 6,
-        fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, fontFamily: sans,
-        color: swatch['#7A4F0F'], letterSpacing: '0.06em', textTransform: 'uppercase',
-        marginBottom: SP.xs,
-      }}>
-        <AlertTriangle size={12} />
-        Coherence checks · {warnings.length}
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+    <Surface className="lk-page lk-edit-panel">
+      <SectionHead>{`Coherence checks · ${warnings.length}`}</SectionHead>
+      <ul className="lk-edit-rows">
         {warnings.map((w, i) => <Warning key={i} w={w} />)}
-      </div>
-    </div>
+      </ul>
+    </Surface>
   );
 }
 
 function Warning({ w }) {
-  const mobile = useIsMobile();
-  const Icon = w.severity === 'mismatch' ? AlertTriangle : Info;
-  const color = w.severity === 'mismatch' ? '#8b1a1a' : w.severity === 'suggestion' ? MUTED : '#7a4f0f';
   return (
-    <div style={{
-      padding: SP.xs,
-      background: swatch.white, border: `1px solid ${BORDER}`,
-    }}>
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-        <Icon size={12} color={color} style={{ marginTop: 2, flexShrink: 0 }} />
-        <div style={{ fontSize: proseFontSize(FS.xs, mobile), fontFamily: sans, color: INK, lineHeight: 1.5 }}>
-          {w.message}
-        </div>
-      </div>
+    <li className={w.severity === 'mismatch' ? 'lk-edit-warning lk-edit-warning--mismatch' : 'lk-edit-warning'}>
+      <p className="lk-edit-warning__message">{w.message}</p>
       {w.suggestedFixes?.length > 0 && (
-        <div style={{
-          marginTop: 4, paddingLeft: 18,
-          fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontFamily: sans, fontStyle: 'italic',
-        }}>
+        <p className="lk-edit-warning__fixes">
           Suggestions: {w.suggestedFixes.join(' · ')}
-        </div>
+        </p>
       )}
-    </div>
+    </li>
   );
 }
