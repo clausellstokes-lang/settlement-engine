@@ -119,6 +119,22 @@ name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw 1,308,819, g
   boxShadow 58 to 57 (a fall, banked). No line under the security folder changed; no ceiling rose.
 - THE DEVICES' COUNTER after P6-3: 39 lines, identical to P6-1's.
 
+### P6-4, THE SHARED STAT (`primitives/Stat.jsx`)
+
+- MEASURED: two callers, both the staff's pages (`AdminPanel.jsx`, its two totals; `admin/AdminUsersPanel.jsx`, seven
+  figures of an account), none under the map, none on a reader's page; no security case names it. Its blocks: a label
+  over a figure, already unboxed (no fill, no edge, no corner, no shadow); the one thing of the old look left is its two
+  inks spelled from the theme.
+- BUILT: the label the root's secondary ink (it was the muted tan), the figure the root's deepest ink (the same colour)
+  unless the caller hands a tone (kept); sizes, case, weights, the map's icon gate and every word unchanged.
+- Guard `tests/components/lookPanelsStat.test.jsx` (2 cases) red 1 of 2 at `b79df9b6` (the tone and gate case green),
+  green after; plant (the label's old tan put back) reddened 1, out, `Stat.jsx` sha256 equal
+  (`95cac9e649e497b4c3096c7df7f19b231f5f9bab4023718bf1dcb931f94184eb`).
+- NAMED, 21 files (319 cases): every test naming the part or its two callers, the kill list and the contrast test, at the
+  tip and at `b79df9b6` compared by name: no red at either but the guard's own at the base. No line under the security
+  folder changed; no ceiling moved.
+- THE DEVICES' COUNTER after P6-4: 39 lines, identical to P6-1's.
+
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 6
 
 | file | old | new | cause |
@@ -131,6 +147,7 @@ name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw 1,308,819, g
 | `tests/components/primitives/editorHalo.test.jsx` CAPTURE sheetGallery.opened, sheetLibrary.opened | the old sheet's five style attributes | the new | P6-3: taken again once by the chair's ruling of 15:50 UTC, point (2); proof in P6-3 |
 | `tests/components/primitives/editorHalo.test.jsx` A4 | the lit sheet carries ELEV[3] | the lit sheet carries no shadow | P6-3: a red of form re-aimed to the same fact in the new form (LOOK-ALL F) |
 | `tests/design/deepCraftKillList.test.js` boxShadow | 58 | 57 | P6-3: the sheet's ELEV[3] lift |
+| P6-4, the label's ink | the muted tan | the root's secondary ink | the nearest page ink; the figure's ink the same colour |
 | P6-3, the close's glyph | "×" | "×" (kept) | printing "Close" would move a text node in the two captures, a stop by the ruling; listed for the chair |
 
 ### FOR THE JOINER (LOOK PANELS 6)
@@ -147,6 +164,8 @@ name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw 1,308,819, g
 | `tests/components/lookPanelsBottomSheet.test.jsx` | new: P6-3's guard |
 | `tests/components/primitives/editorHalo.test.jsx` | P6-3: two captures taken again (signed); A4 re-aimed; `ELEV` import out (LOOK PANELS 4 and 5 edited the same constant) |
 | `tests/design/deepCraftKillList.test.js` | P6-3: boxShadow 58 to 57 |
+| `src/components/primitives/Stat.jsx` | P6-4: the two inks from the root |
+| `tests/components/lookPanelsStat.test.jsx` | new: P6-4's guard |
 
 ## LOOK PANELS 5 (the successor, seated at 15:14 UTC on 2026-12-15, by the twenty-first chair)
 
@@ -867,8 +886,8 @@ then the pictures (the new form only, for my eye; this STATE's table in words; H
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
 LOOK PANELS 6 (the twenty-first chair's seating message, point 5, is the order; the ruling of 15:50 UTC binds the
 disclosure and the bottom sheet): THE DISCLOSURE, DONE (P6-1 above, its one capture taken again by the ruling). THE
-EMPTY STATE, DONE (P6-2). THE BOTTOM SHEET, DONE (P6-3; its close keeps "×", listed). NEXT, in order, each pushed
-alone with one line to the chair: the stat; the share's panel; the
+EMPTY STATE, DONE (P6-2). THE BOTTOM SHEET, DONE (P6-3; its close keeps "×", listed). THE STAT, DONE (P6-4). NEXT, in
+order, each pushed alone with one line to the chair: the share's panel; the
 fault at 390 on the Library's campaign folder head; the pictures; the close (lint and design whole once beside 71 of
 3,904; the first paint by the script above beside 1,308,819 / 411,661 / 344,514). THE DEVICES' COUNTER: the scratch
 config is a `mergeConfig` of `vite.config.js` (vite imported by its absolute path under `node_modules`) with
