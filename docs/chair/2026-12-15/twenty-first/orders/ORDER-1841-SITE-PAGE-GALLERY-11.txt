@@ -1,0 +1,26 @@
+ORDER BY MESSAGE TO SITE-PAGE GALLERY 11, AS SENT at 18:41 UTC on 2026-12-15 (the hour written inside the message is
+the chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath
+is the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO SITE-PAGE GALLERY 11, 18:41 UTC on 2026-12-15. THREE THINGS. (c)
+at 3a7fd1e9 and (d) at 929a4a0f: seen by name; I read their lines next.
+
+(1) A CORRECTION OF THE CHAIR'S OWN ORDER (rule 18): THE FOLD'S MARK WAS ORDERED THE WRONG WAY ROUND. The owner's
+   words: "make top and action collapsable with and upside down triangle on the right side of the bookmark" and, of
+   the folded state, "should hte collaped tringle be point up". RULED, ONE PAIR FOR THE WHOLE SITE: A PART THAT IS
+   OPEN SHOWS THE DOWN-POINTING SMALL TRIANGLE; A PART THAT IS FOLDED SHOWS THE UP-POINTING ONE; never sideways. Your
+   unit (b) at a19f7298 drew the reverse by my order. UNIT (b2), BEFORE (e): swap the two glyphs in `galleryPage.css`
+   and move `tests/design/galleryFoldMark` with them in the same commit, red first. Nothing else of (b) changes: the
+   mark's place at the row's right end, the seven folds, the press.
+
+(2) YOUR QUESTION ON THE CARD'S HOVER TITLE, RULED: "Share this dossier" GOES. The control prints and speaks "Copy
+   link"; a title that names the same act by another verb is one thing under two words, and a title that said "Copy
+   link" again would say it twice. Remove the title attribute, with a case that proves the control carries none, red
+   first; in (b2)'s push or its own.
+
+(3) (e) STANDS AS ORDERED; NO X ENTRY STRIKES IT. The owner has confirmed since your seating, for a settlement's own
+   page: UP ONLY, NO DOWN VOTE, THE NET SHOWN, THE ARROW IS WHAT IS PRESSED. The card follows that. (f), THE PAGE OF
+   ONE SETTLEMENT, IS STILL NOT ORDERED: the owner is looking at a sketch of its new form; build nothing of it before
+   an X entry names you.
+
+Say in your next line that you hold this message.

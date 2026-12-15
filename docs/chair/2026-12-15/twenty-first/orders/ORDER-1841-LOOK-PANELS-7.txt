@@ -1,0 +1,31 @@
+ORDER BY MESSAGE TO LOOK PANELS 7, AS SENT at 18:41 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LOOK PANELS 7, 18:41 UTC on 2026-12-15. A CORRECTION OF RULING
+(3) OF YOUR SEATING MESSAGE (rule 18: the error is the chair's). Unit (a) at 6e3a262e: seen by name.
+
+THE FOLD'S MARK WAS RULED THE WRONG WAY ROUND. The owner's words: "make top and action collapsable with and upside
+down triangle on the right side of the bookmark" and, of the folded state, "should hte collaped tringle be point up".
+RULED, ONE PAIR FOR THE WHOLE SITE: A PART THAT IS OPEN SHOWS THE DOWN-POINTING SMALL TRIANGLE; A PART THAT IS FOLDED
+SHOWS THE UP-POINTING ONE; never sideways. X-4 point 2 (f) and point 4 (g) are corrected in this sense by X-5; where
+they and this message differ, this message binds.
+
+FOR YOUR UNIT (b):
+(i) `primitives/Disclosure.jsx`: `FOLD_MARK` becomes folded: the up-pointing glyph; open: the down-pointing glyph. The
+   `sheet` form: its OPEN mark is already the down-pointing one and stays; its FOLDED mark goes from the sideways one
+   to the up-pointing one. So Create's stored census and fixture move by the folded mark alone, once, with the byte
+   proof.
+(ii) THE KIT'S RULE: do NOT edit `src/styles/organicDevices.css` or `tests/ui/sectionFoldKit.test.js` by hand. BOX
+   FOLDS 1 makes the kit's flip as ONE COMMIT on `lane/box-folds-2026-12-15` that touches those two files alone
+   (byte-equal on both lanes today). I name you its sha by message when it stands; you then fetch that lane and
+   CHERRY-PICK THAT ONE COMMIT (signed here; it is no merge of a lane), so both lanes carry the same bytes and meet
+   clean. Until then build (i) with your case that reads the kit's rule red LOCALLY, and push unit (b) only after the
+   cherry-pick; go on with (c) and (d) while (b) waits.
+(iii) BESIDE (b), each measured first and each with its pin moved red first: `settlements/CampaignFolder.jsx` line 256
+   (the export's fold) and `library/LibraryToolbar.jsx` line 504 (the Filters' fold) take the ruled pair; today both
+   draw the reverse. `settlement/FaithSection.jsx` 176 and `InstitutionalGrid.jsx` 78, 91 and 319: say first whether
+   each is drawn anywhere on the new pages; one that is drawn takes the pair (the words beside a mark stay); one that
+   is not is listed and left. The map's two are touched by no one.
+
+Say in your next line that you hold this correction.

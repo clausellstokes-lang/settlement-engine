@@ -1,0 +1,14 @@
+ORDER BY MESSAGE TO DRAFT ACTIONS 7, AS SENT at 18:41 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DRAFT ACTIONS 7, 18:41 UTC on 2026-12-15. S0 at
+0179c083b9b8b71da570ed44a3fb30e33994617c: read by name. ONE THING IS MISSING IN IT.
+
+You merged FRAME WORDS 1 at 0aae7c9e. Its lane holds one newer commit, f93b55df335c5be83b5d71ef1ef26d57b4908368 (the
+hints of "Start over" and "Forge again" as re-ruled, and the share control's one word "Share" in every state), which
+my message of 18:09 named: "If you have already merged 0aae7c9e, merge f93b55df after it, as a second merge, before
+unit (a)." By git, f93b55df is not an ancestor of your tip.
+
+S0b, BEFORE "Top" IS PUSHED: merge that one sha, rerun the same cases as for S0, push, say the full sha. S4's one line
+"Share" stands on it.

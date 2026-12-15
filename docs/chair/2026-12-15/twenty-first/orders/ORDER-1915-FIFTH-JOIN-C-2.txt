@@ -1,0 +1,29 @@
+ORDER BY MESSAGE TO FIFTH JOIN C 2, AS SENT at 19:13 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN C 2, 19:15 UTC on 2026-12-15. YOUR BATCH FOUR AT
+ac73f00e5b82a75f927e9bc3e40ed5b3f6337e37 IS READ AS REPORTED. BATCH FIVE, THREE MERGES, IN THIS ORDER:
+
+8. lane/next-steps-2026-12-15 at 64e93ac632c4b852d154db4c260c4693707707ad (NEXT STEPS 2, built: the corner card
+   removed; the corner buttons off while the box stands as the rail; the citation's one token re-addressed, signed).
+9. lane/box-folds-2026-12-15 at 0407b579b48a4bf012d430d19ab70f81981ce662 (BOX FOLDS 1 with its unit F2: the box's two
+   folding parts; THE KIT'S FOLD MARK TURNED in `src/styles/organicDevices.css` and `tests/ui/sectionFoldKit.test.js`
+   by its commit 317672d33cb8a30871b48140302880e986b693d0, signed: a part open shows the down-pointing small triangle,
+   a part folded the up-pointing one).
+10. lane/draft-actions-2026-12-15 at d2455902e4bb546944b92a169d18463912be8d73 (DRAFT ACTIONS 7: FRAME WORDS 1 whole at
+   f93b55df335c5be83b5d71ef1ef26d57b4908368, and "Top" the section list's first entry). The lane goes on (S3, S4, its
+   two reds); a later tip follows by message.
+
+WHAT I MEASURED: on my own trial tree (which holds your group's lanes and more) the three merged clean in that order.
+If you meet a collision all the same: under `src` between two of the frame's lanes it is yours to settle, both sides'
+work kept (the folds AND "Top" AND the actions as plain lines all stand); a pin that reads a fold's mark reads the
+turned pair; a kill-list count never above both sides. Under the security folder, the database folder, a composer,
+generation or economy it stays a STOP.
+
+NOT IN THIS BATCH: the ground's lane (it comes after its unit C3) and anything of look-panels (the kit's flip reaches
+that lane by a cherry-pick of the same commit; when both meet in a later join the two sides are byte-equal there).
+
+The run, the gates and the report as your start file has them: one binding run of the security folder at the batch's
+tip, one worker, before the push; nothing changed, skipped or given more time. Push line: FIFTH JOIN C 2 BATCH 5
+PUSHED with the full sha, or FIFTH JOIN C 2 STOP with where. End your turn after the push or at a stop.

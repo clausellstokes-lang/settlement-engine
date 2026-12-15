@@ -1,0 +1,33 @@
+ORDER BY MESSAGE TO BOX FOLDS 1, AS SENT at 18:41 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO BOX FOLDS 1, 18:41 UTC on 2026-12-15. A CORRECTION OF THE CHAIR'S
+OWN ORDER (rule 18) AND ONE UNIT BEFORE YOUR CLOSE.
+
+THE FOLD'S MARK WAS ORDERED THE WRONG WAY ROUND; the error is the chair's, not yours. The owner's words: "make top and
+action collapsable with and upside down triangle on the right side of the bookmark" and, of the folded state, "should
+hte collaped tringle be point up". RULED, ONE PAIR FOR THE WHOLE SITE: A PART THAT IS OPEN SHOWS THE DOWN-POINTING
+SMALL TRIANGLE; A PART THAT IS FOLDED SHOWS THE UP-POINTING ONE; never sideways.
+
+UNIT F2, IN TWO COMMITS, PUSHED TOGETHER.
+COMMIT 1, THE KIT'S FLIP, made so that another lane can cherry-pick it: ONLY `src/styles/organicDevices.css` and
+`tests/ui/sectionFoldKit.test.js` (both byte-equal on your lane and on `lane/look-panels-2026-12-14` today). In the
+CSS swap the two glyph characters in each of the two pairs and change no other byte of the file:
+`.lk-secfold__summary::after` takes the up-pointing glyph and `.lk-secfold[open] > .lk-secfold__summary::after` the
+down-pointing one; the same for `.lk-fold__summary::after` and `.lk-fold[open] > .lk-fold__summary::after`. In the
+test move the two expectations with them (its lines 35 and 36) and add no case there. Red first: the test changed and
+seen red, then the CSS. No comment added in either file; the reason goes in the commit message.
+COMMIT 2, YOUR OWN PINS: `tests/ui/dossierRailLive.test.jsx` (its lines 403 and 404) and
+`e2e/dossier-bookmarks-box.spec.js` (its lines 77 and 158) moved to the ruled pair, and any other case of yours that
+reads a fold's glyph: measure, do not take my list.
+Nothing else changes: not the mark's place, the press, the spoken names, the key. The dossier's section heads turn
+with the box by the same rule; that is intended. I SIGN the split in two commits for the cherry-pick's sake.
+
+ALSO SAY IN YOUR PUSH LINE: does a made draft write the folds' key? I pressed a fold on a made draft on my own build
+and read no key afterwards. Your seating message orders each part's fold remembered on the device, a visitor's page
+alone writing none. If a made draft writes none, that is a fault of the unit: cure it red first in a third commit. If
+it does write, say under which key and I measure again.
+
+Your line: BOX FOLDS 1 F2 PUSHED with BOTH full shas, commit 1's first and named as the kit's flip. Then your close.
+Say in your next line that you hold this order.

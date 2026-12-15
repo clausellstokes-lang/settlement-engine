@@ -1,0 +1,27 @@
+ORDER BY MESSAGE TO FIFTH JOIN D 2, AS SENT at 19:42 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN D 2, 19:42 UTC on 2026-12-15. AN ADDITION TO BATCH
+THREE: THE GALLERY NO LONGER WAITS.
+
+SITE-PAGE GALLERY 11 has closed and pushed its last unit. Its lane, lane/site-page-gallery-2026-12-08, stands at
+02ffcbe995107b1b106209bbdc5271fd13ed1d57. The chair has read it since the tip you hold (a840e653): the fold's pair as
+ruled (open, the down-pointing small triangle; folded, the up-pointing one), "Copy link" a word with no hover title,
+the card's vote as an up mark and a figure, the count words. No file under the security folder, under supabase or of a
+composer is in it.
+
+1. IF YOUR SECURITY RUN AT BATCH THREE'S TIP HAS NOT STARTED: merge the Gallery as batch three's third merge, after
+   create-first (86772da5ce707e445702546133aed3b2ae39d46a) and landing (2e41988b243b81c2c393e6f1ba611820b3358aec), and
+   make the one run at the tip that holds all three.
+
+2. IF THE RUN HAS STARTED, OR BATCH THREE IS PUSHED: do not stop it and do not run twice for this. Take the Gallery as
+   BATCH FOUR, alone, with its own one run.
+
+Either way: re-read the lane's tip by name in the step in which you merge, and STOP if it is not
+02ffcbe995107b1b106209bbdc5271fd13ed1d57. The meeting in src/config/pageBackgrounds.js stays ONE Gallery row (frame,
+list and hub). A collision under src between two look lanes is yours to settle; under the security folder, supabase, a
+composer, generation or economy it stays a STOP. No test changed, skipped or given more time; a ceiling never rises at
+a merge.
+
+Say in your next line which of the two you did. End your turn after the batch's push or at a stop.

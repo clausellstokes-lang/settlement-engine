@@ -1,0 +1,115 @@
+LOOK BUTTONS 1's START FILE (a builder of the twenty-first chair; the text of point 5 of its seating message after the
+words that open it, letter for letter; the seating message stands whole in `seats/SEAT-LOOK-BUTTONS-1.txt`; written
+21:13 UTC on 2026-12-15)
+
+THE OWNER'S WORDS of 2026-12-15, in the chair's chat, word for word, three messages in a row: "so i want you to
+replace every single square button in the entire website with one that has the blotched faded edges."; "and some
+black"; "i'm thinking of these as ink blotches that also act as organic button throughout. and full colors that fade
+as they get towards teh edge ot match the paper". THE CHAIR'S RULING, shown to him as nine sheets of sketches drawn on
+the chair's own build and his to strike: A BUTTON IS AN INK BLOT. A struck line reaches you by message. READ FIRST,
+after COMMON: X-4 and every newer entry of the chair's file
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`. YOU SET NO SECOND PEN: the chair has ruled every
+line below and you build the ruling; the one table you make is the table of B2 (7). A line below that you cannot prove
+true from the code as it stands is NOT built: say which, in one line. YOU CHANGE NO WORD ANYWHERE: this unit is a
+look. YOUR UNIT IS THE BUTTONS' LOOK THROUGH THE SHARED PARTS: `src/components/primitives/Button.jsx`; the rules of
+the class the shared button carries (`src/styles/a11y.css`, the rules of `.sf-btn`) and one new sheet of your own for
+the blot; the kit's buttons (`src/styles/siteGrammar.css`, the rules of `.sg-btn`); the tokens
+(`src/design/tokens.js`, `src/design/organic/instruments.js`); `tests/design/contrast.test.js`; a generator of your
+own and its test (B5); and the tests that pin what you change. (a) THE BASE on your new lane (npm ci; the three
+gates). THE BASE CARRIES THREE REDS BY NAME, by the join's own report of its batch four, none of them yours to cure:
+deepCraftKillList's boxShadow count (53 against 49); lookPanelsPageHead's two cases; negativeAssertionAnchor's fifteen
+files. The security folder stands there at 2,894 of 2,897, the join's own cases alone. A red beyond these at the base
+is a STOP: say which. (b) THE CENSUS FIRST (measure first), into your STATE: every drawer of a square button. The
+chair counted at your base: the shared `Button`, 676 uses; by the variant written: primary 86, secondary 155, ghost
+242, danger 25, ai 21, aiSolid 5, success 5, warning 2, info 5, gold 40, launch 7 (a use that names none takes
+`secondary`); the kit's `.sg-btn`, 7 uses; the class `.sf-btn` written in JSX, 25; `.oc-btn`, 16; the raw `<button>`,
+71 in 48 files. Check these and add what the chair did not count: links and labels drawn as a button; every use that
+hands the shared button a background or a border of its own through `style`; for the 40 uses of `gold`, which mark a
+chosen option and which are an action; every square button that carries aria-pressed, aria-checked or aria-selected
+(the pick-lists of B4); and, for each family, which sheet draws its box and which tests pin it. (c) THE FORM, AS
+RULED. B1. WHAT BECOMES A BLOT: a control that draws a square today (a straight-edged box made by a line all round or
+by a fill unlike the paper, its corner radius 4 px or under). Its box, its words, its place, its size, its press
+target and its press are unchanged. Its straight line and its flat fill are gone. Behind its words lies a patch of its
+ink: full colour over the words, fading to nothing toward an uneven outline, so that the paper shows through the edge.
+WHAT STAYS AS IT IS: a control that draws no square (the `ghost` variant, a link, an underlined word, the lines and
+the links of the bookmarks' box); a text field, a drop-down, a checkbox, a radio, a switch; a round pill (radius over
+4 px: the `Segmented` part and the pills); the help mark; a fold's mark; a small tag; a tab's frame; a card, a tile or
+a row that is pressable as a whole; the painted header and its plate; the footer; the phone's bottom bar; and
+`IconButton` (its boxed form is drawn only on the one surface where icons are on, which is not in the look's order: it
+is not in your unit, and the class that carries the blot is one `IconButton` does not carry). B2. THE INKS. (1) GOLD,
+a page's main action (`primary`): the fill and the words it has today. (2) SEPIA, an ordinary action: `#A08060`, the
+words ink-900 (`#1B1408`): the `secondary` variant, the kit's plain button, and every use of `gold` that is an action.
+(3) RED, a dangerous action (`danger`): the product's own rubric oxblood `#8B2E2E` at full colour, the words in the
+paper's colour (`#FBF5E6`). (4) BLACK, THE CHOSEN OPTION: ink-900 with the paper's colour for the words; a coloured
+word that stands on a dark square today keeps its colour where its pair passes the floor it passes today. (5) NOT
+PRESSABLE (disabled, aria-disabled, busy): a faint wash (`#E6DBC6`), the words `#6B5340`, at least 4.5 to 1 on the
+wash; the whole button's lowered opacity of today is not used for it, because such a button often carries a price or a
+state and its words must stay readable. (6) THE LAUNCH SKIN IS THE OWNER'S OWN WORD (X-39 of 2026-11-01, quoted in
+`Button.jsx`): its ground, its gloss, its letters and their shimmer are unchanged inside the blot's full part; only
+its straight line and its square outline go. If that cannot be done without changing how the skin's own layers look,
+STOP and say so; do not approximate it. (7) THE OTHER VARIANTS (`ai`, `aiSolid`, `success`, `warning`, `info`) each
+keep their own hue, AND THEIR INKS ARE NOT RULED YET: send the chair ONE TABLE with your first push message (variant;
+today's fill, words and line; the ink you propose from the product's own scale and its words; the three measured
+ratios of B3), go on with everything else, and build them when the chair has signed the table. Until then they stay
+square. B3. THE FLOORS, PINNED RED FIRST in `tests/design/contrast.test.js` as NEW cases beside the standing ones. A
+blot has no line, so its ink carries the boundary: every blot's ink against CARD and against PARCH, at least 3 to 1;
+every blot's words on its ink, at least 4.5 to 1. THE MAIN GOLD IS THE ONE EXCEPTION: it stands today at 2.33 and 2.20
+with no line that reaches 3, and it is not made worse: pin its two numbers as they are, so that they cannot fall. The
+chair measured: sepia 3.54 and 3.36, its words 5.00; the oxblood 8.06 and 7.64, the paper's words on it 7.64; ink-900
+17.71 and 16.78. NO STANDING PIN IS DELETED, LOWERED OR EMPTIED: the instrument's border pins stay for what still
+draws that line (the fields, `IconButton`); if a standing pin would guard nothing after your change, say which in your
+message, and the chair signs what becomes of it. B4. THE CHOSEN AND THE UNCHOSEN (the owner saw it on the ninth
+sheet): among square buttons that are the options of one choice (aria-pressed, aria-checked or aria-selected on a
+button that draws a square today), ONLY THE CHOSEN ONE IS A BLOT, in black. An unchosen option is plain words in the
+body's ink, with the hover, the focus ring, the cursor and the press target it has today (at least 24 px; the phone's
+floor of 44 px unchanged). A lone toggle follows the same rule. B5. THE SHAPE IS GENERATED, NEVER TYPED. A script of
+your own (so that the paper's generator, `scripts/generate-wash-outlines.mjs`, which another builder changes this
+hour, is not edited by you) imports the recipe from it (`svg`, `fnv`, `ease`) and writes ONE generated sheet into a
+folder of its own, NOT under `src/styles/wash/` (the paper's generator owns that folder and removes what it did not
+write). It has a `--check` of its own and a build test of its own beside `tests/build/washOutlines.test.js`, red
+first. THE IMAGE is the recipe's `svg(p)` with no box: its bands are in the drawn size's own px, so one image serves
+every size and nothing is stretched. TWO FAMILIES, with the sketch's values, which the owner saw. CALM: the band at
+each side 24 to 30 px, at the head 15 to 18, at the foot 16 to 19; slope seven tenths; amplitude one; base frequency
+24 thousandths; two octaves; the blot reaches 17 px past the box at each side and 10 px above and below. TIGHT: sides
+15 to 19, head 13 to 16, foot 14 to 17; base frequency 30 thousandths; the rest the same; it reaches 8 px at the sides
+and 9 above and below. SIX SEEDS A FAMILY AT MOST (three, if the first paint's ceiling asks it). A BUTTON'S SHAPE IS
+STABLE: taken from its family by the stylesheet (its place among its siblings) or by a hash of its words and its kind;
+never by chance at render, never by the clock. A change to any value of this point is said in your message, with a
+picture. B6. WHICH FAMILY: tight for a button that stands within 30 px of another on its line (by the stylesheet: a
+blot beside a blot; the kit's and the product's rows of actions), for every button at a phone's width, and wherever
+the calm reach would be cut; calm elsewhere. At a phone's width a button as wide as its container reaches nothing past
+the container at its sides. B7. THE GUARANTEES, each proved: by a unit case on the numbers where that is enough, by a
+browser case where it is not. G1. THE WORDS LIE IN FULL INK: the label's box lies wholly where the mask is full. For
+light words on a dark ink (red, black, a dark hue of the table, the launch skin) this is proved by pixels, in both
+families. G2. THE FOCUS RING IS CRISP AND UNMASKED: the product's own ring on the button's own box, seen against the
+blot's edge and against the paper; a keyboard walk proves it. G3. NO BLOT IS CUT: a walker over the pages of (e) fails
+when an ancestor clips a blot's drawn rectangle; where an ancestor clips, the button takes the tight family or keeps
+its fade inside its own box. G4. WITHOUT MASKS, AND IN FORCED COLOURS, the button is a plain box of its ink with a
+line (`@supports`, `forced-colors`): never unseen, never unreadable. G5. NOTHING MOVES: no box changes its size or its
+place, measured to the px before and after on the pages of (e); no new motion; reduced motion as today. G6. HOVER,
+PRESS AND BUSY each keep a form (hover: the ink a step deeper, as today's rule mixes eight parts of ink in a hundred;
+press: today's give). G7. THE COST IS MEASURED, BEFORE AND AFTER, by the repository's own receipt where it fits
+(`scripts/audit/browserPerformanceReceipt.mjs`): first paint's bytes against their ceiling (the base stands at
+1,309,585 / 411,913 / 344,949 by the join's report); and on Create's Advanced form with every section open (265
+service rows): the time to the form's first paint, a scroll through it, and the memory. If the masks cost too much,
+say what too much was in numbers and choose the remedy yourself and say it: fewer seeds, images drawn beforehand, or
+the mask on the main and the chosen alone. A CEILING NEVER RISES: if the sheet cannot stand under first paint's
+ceiling, STOP with the numbers. G8. THE KILL-LIST'S COUNTERS DO NOT RISE (raw colour, rgba, borderRadius, boxShadow,
+tinted): a new colour is a token in the tokens' own file. (d) THE ORDER OF BUILDING, a push after each unit. U1: the
+tokens and the contrast pins (red first). U2: the generator, its sheet, its check. U3: the shared `Button` (inks 1 to
+6), by a class of the blot's own; every test that pins the old look moves red first in the same commit as the look.
+U4: the pick-lists (B4). U5: the kit's `.sg-btn`, the main and the plain, through the same class. U6: the guarantees'
+cases, the measures of G7, the phone. THEN STOP AND SAY SO. U7 (the buttons written by hand: the raw `<button>` and
+the uses of the two class families) WAITS FOR THE CHAIR'S WORD: those files are other builders' at this hour, and a
+base to merge comes first. U8: the table's variants, when signed. (e) THE PAGES YOU PROVE ON AND PICTURE (the pictures
+are for your own eye; the chair takes the owner's on its own build): Pricing; the Account, signed in by the browser
+cases' mock sign-in; Create's first screen, its Basic form and its Advanced form; a made draft; the Library with saved
+settlements; the Gallery's front page; and one of these at 390 px. (f) NOT TOUCHED: any string; `IconButton.jsx`; the
+Realm's files; the bookmarks' box, its lines and the bar (`DossierRail.jsx`, `DraftActions.jsx`, `ActionLine.jsx`,
+`DossierBar.jsx`: the frame's builders'); `scripts/generate-wash-outlines.mjs` and `src/styles/wash/`; the sign-in's
+pop-up and its handler, the share panel (`ShareToGallery.jsx` and what it mounts) and the purchase's pages: NOT ONE
+LINE OF THEIR FILES. They change only as far as the shared part they already use changes; a raw button inside them
+stays square and is LISTED in your STATE. `tests/security/` and `supabase/` are not opened for writing; the security
+folder runs as a gate. A need to touch any of these is a STOP by label. (g) YOUR PUSH MESSAGES: one line, LOOK BUTTONS
+1 <UNIT> PUSHED with the full sha; then what moved (the pins by file), the measures in numbers, and any guarantee you
+could not prove. The table of B2 (7) comes with the first.

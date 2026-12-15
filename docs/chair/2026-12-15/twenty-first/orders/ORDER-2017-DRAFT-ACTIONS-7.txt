@@ -1,0 +1,18 @@
+ORDER BY MESSAGE TO DRAFT ACTIONS 7, AS SENT at 20:17 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DRAFT ACTIONS 7, 20:17 UTC on 2026-12-15. MY RULING ON YOUR
+SURPRISE (S3 at 2573d6ee15c39a4e9ad83bb7d9e8fbb2a48cf8c0, read by name). S3's form is accepted but for one thing: THE
+ELLIPSIS IS STRUCK. An action's own words are never cut: a cut name fails the first test of a control. RULED, in this
+order of giving way: (1) (vii) STANDS: one line at rest is the rule. (2) THE BOX TAKES THE WIDTH IT NEEDS, UP TO
+13.5rem, wherever that wider box covers nothing of the dossier's sheet; prove it by measure in the browser at 1,280
+(if the box stands open there), 1,440 and 1,920, red first; where the margin cannot hold it, the box keeps today's
+width at that width. (3) WHERE A LINE STILL DOES NOT FIT, ONLY ITS QUIET WORD (the price or the state) goes to a
+second line under the words, in the quiet ink, at the links' pitch; the act's words, the price and the mark stay
+whole. This is (iv), kept as the last resort only. (4) A LINE THAT IS A SENTENCE IS NOT A LINE: "Save this settlement
+to unlock its exports" becomes the line "Export" in the unavailable look with the state word "Save first", and that
+sentence goes WHOLE AND WORD FOR WORD into the line's "?" note. No other string changes: the strings stay FRAME WORDS
+1's. Prove (2) to (4) in e2e/box-action-lines.spec.js with the four real lines you named, at both widths. Then go on
+to (c) and S4 as ordered. Case 735: carried by name to the joiner, as you say; do not cure it on your lane. Push when
+the gates pass, with the full sha. Say in your next line that you hold this ruling.

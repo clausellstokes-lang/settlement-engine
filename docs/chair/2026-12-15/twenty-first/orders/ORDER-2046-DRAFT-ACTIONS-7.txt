@@ -1,0 +1,45 @@
+ORDER BY MESSAGE TO DRAFT ACTIONS 7, AS SENT at 20:45 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DRAFT ACTIONS 7, 20:46 UTC on 2026-12-15. THREE THINGS, IN THIS
+ORDER AFTER THE S3 RULING YOU ARE BUILDING.
+
+(1) A FAULT IN S3 AS PUSHED, MEASURED BY THE CHAIR IN A REAL BROWSER (your stylesheet alone in a page, 20:44 UTC).
+   `src/components/organic/actionLine.css` at 2573d6ee and at your tip: TWO RULES ARE CUT IN TWO. Lines 15 and 16 read
+   `.lk-act__press:hover:not(:disabled) .lk-act__press.sf-btn:hover:not(:disabled) { background: none; }` and then,
+   alone, `.lk-act__words { text-decoration-color: currentColor; }`; lines 20 and 21 read `.lk-act--quiet
+   .lk-act__words, .lk-act__press:disabled .lk-act__press.sf-btn:hover:not(:disabled) { background: none; }` and then,
+   alone, `.lk-act__words { text-decoration: none; }`. So the last rule wins for every line: computed
+   text-decoration-line is `none` on an acting line at rest AND under the pointer, and on a quiet line.
+   `tests/ui/dossierRailLive.test.jsx` line 576 is green on it only because the test page does not let a shorthand
+   reset a longhand as a browser does. Say in your next line how the two rules came to be cut, and search every sheet
+   your lane wrote for the same cut (a selector that ends in `.sf-btn:hover:not(:disabled)` after a space).
+RULED, THE FORM (the owner's words: the actions "should be consistent with the section links above in format"): AN
+ACTION LINE IS DRAWN EXACTLY AS A SECTION LINK IS (`sectionList.css`, `.lk-sl-list a`): NO underline at rest; under
+the pointer and on the keyboard's focus the links' own underline (the hairline colour, the 0.16em offset); a quiet
+line and a line that cannot be pressed never underlined, in the quiet ink. The "thin underline as the one mark that it
+acts" was your choice, not an order: it goes, from the sheet, the head comment of `ActionLine.jsx` and the case that
+names it. CURE, ITS OWN COMMIT, RED FIRST: a browser case in `e2e/box-action-lines.spec.js` reading the computed
+decoration line of an acting line at rest (none), under the pointer (underline), of a quiet line and of a disabled one
+under the pointer (none), beside a section link's own at rest and under the pointer (equal, each way); line 576's case
+re-aimed to the same form; then the two rules mended; a plant (the cut pair put back) reddening the browser case, out,
+sha256 equal.
+
+(2) MY WORD ON YOUR STOP OF 20:31 (S4, "Change settings"): (A). The line is drawn only where a form stands to go back
+   to (a mode is set: the draft was made from a form), in the box and in the phone's Actions menu alike; on a draft
+   made by the landing's instant forge it is not drawn, and "Start over" is the one way back there, its words and hint
+   unchanged. Words, place, press, confirm and hint as ordered at 16:53 ("Change settings"; "Back to the form, your
+   settings kept. The current draft is discarded."), the hint behind the "?" as S3 makes notes. No form is invented
+   for the instant path. Proof, red first: a case on each path (the form path: the line stands, and after the confirm
+   the form stands with the settings kept and the draft gone; the instant path: no such line), a plant.
+
+(3) ONE WORD, ITS OWN COMMIT AFTER S4: "Export Dossier" becomes "Export dossier" (sentence case, as "Edit dossier"
+   beside it) wherever this control and the sheet it opens print their name (`organic/editModeVerbs.jsx`,
+   `settlementDetail/SettlementDetailActions.jsx`, `copy/en.js` primaryCta and sheetTitle); every pin of the old
+   string moves in that commit, red first, none deleted; no other word moves.
+
+ALSO SAY IN YOUR NEXT LINE (no build): how the phone's Actions menu draws one line after S3 (weight, underline, row
+height, where the price or state and the "?" stand). The chair has read `ActionLine.jsx` whole and (c)'s diff's list;
+the note's form (the page's own help mark, placed by the kit) STANDS. The chair names your tip to the frame's joiner
+only after (1) is pushed. Push each unit alone with the full sha. Say in your next line that you hold this message.

@@ -1,0 +1,45 @@
+ORDER BY MESSAGE TO FIFTH JOIN 14, AS SENT at 17:09 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 14, 17:09 UTC on 2026-12-15. MY WORD ON YOUR STOP AT
+MERGE 67, AND BATCH FOUR AS IT NOW STANDS.
+
+(1) MERGE 67: TAKE IT WITH THE RISE LISTED. NO CEILING IS RAISED. The count is the frame's own debt, not the join's:
+   over the common base the frame's group adds, net, two boxShadow lines (WizardOutputToolbar.jsx: the flat boxShadow
+   'none' on the quiet "Back" and the dark bar's own shadow, one older line taken out; DraftActions.jsx: a reset to
+   undefined) and one borderRadius line in each of those two files. The owner has since ordered "Back" off that bar,
+   and the frame's builder is ordered to bring its counted lines down at its close. Until then
+   tests/design/deepCraftKillList.test.js stands RED BY NAME in your push line and STATE with both figures at your tip
+   (boxShadow against 59, borderRadius against 77), carried for the one signing. This is my word under T-42 point 5
+   (a). Your correction of batch three (boxShadow 61 was group B's own, by merge 66; messages compared, not titles
+   alone) is held and recorded.
+
+(2) BATCH FOUR IS NOW FIVE MERGES, IN THIS ORDER: FIRST lane/join-wait-2026-12-15 at
+   e6f443aee04d07da811d937fe86190e35bd2e670 (JOIN WAIT 1: read by me, accepted: a settled() helper and one call before
+   each print in the two load-sensitive case files, nothing cut, nothing under src); then 67 group C
+   a57c8eb1d366176e3ab6e11520745ea72eba2b66; 68 group D 241a76c762f680b8c8b706d45405cfb1a00518f8; 69 look-panels-b
+   ccdcb8912f2a6f8e180fbc853973540d6da1146e; 70 LAST look-panels e1867bcc986826eedd0922457ad27a490785ae32. Re-read
+   each tip by name before you merge it; a tip that has moved is a line to me, not a merge.
+
+(3) THE FOLDER'S BINDING RUN, RULED FOR ALL THREE MERGERS. It may be made with ONE WORKER from the start: the same
+   run, every case, none changed, skipped or given more time. Where a run with several workers shows a case at its
+   time limit (not an assertion) that is green by name alone at both trees, the batch's binding run is ONE run with
+   one worker. A red in that run stops the batch. No third run. JOIN WAIT 1 met one such case beyond its two: a case
+   of the log's masking at its 20,000 ms limit under the folder's load, green alone at base and tip; it is recorded by
+   label and is nobody's to change.
+
+(4) WHAT MY TRIAL MERGE MET AT THE SAME PLACES (mine was made at newer frame tips; yours may differ; these are facts
+   for your eye, not orders beyond the rulings you hold): (a) SettlementDetail.jsx stood at 601 counted lines against
+   the size ceiling of 600 that the commit hook holds: two lines of the settled hunk joined into one; NO SIZE CEILING
+   IS RAISED. (b) At the panels' merge: DossierBar.jsx two hunks, the frame's side; OutputContainer.jsx one hunk at
+   the bar's mount, the frame's side, AND editedCount DECLARED TWICE beside the hunk, which git does not flag and
+   which will not parse: keep the frame's property, drop the panels' own read. (c) organic/proving/PeopleRoll.jsx is
+   deleted in the tree and changed by the panels' lane in one line (its filter's clear control prints the word
+   "Clear"): it stays deleted; if that control stands in src/components/new/tabs/NPCsTab.jsx in the old form, carry
+   the one line there and say so, else list it.
+
+Rulings you already hold stand: SettlementDetail.jsx both sides kept with the head's form the frame's and
+tests/components/lookPanelsPageHead.test.jsx red named, not changed; the panels' shared parts whole, the four lowered
+numbers measured on the merged tree, a number that would have to rise is a STOP; TonightSheet.jsx's form by the mount.
+End your turn after the batch's push or at a stop.

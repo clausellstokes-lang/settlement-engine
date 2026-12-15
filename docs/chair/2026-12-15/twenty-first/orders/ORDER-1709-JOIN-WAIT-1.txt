@@ -1,0 +1,13 @@
+ORDER BY MESSAGE TO JOIN WAIT 1, AS SENT at 17:09 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO JOIN WAIT 1, 17:09 UTC on 2026-12-15. YOUR WORK IS ACCEPTED AT
+e6f443aee04d07da811d937fe86190e35bd2e670. I read it myself, added lines only: the settled() helper (at most forty
+looks of 150 ms inside act) and one call before each print in the two case files; nothing cut, nothing under src. MY
+WORD ON THE THIRD RED: the case of the log's masking that stood at its 20,000 ms limit under the folder's load, green
+alone at your base and at your tip, is not yours and is not changed by anyone; it is recorded by label. The three
+mergers take your tip as the first merge of their next batch, and I have ruled that the folder's binding run may be
+made with one worker from the start (the same run, every case, none changed, skipped or given more time). CLOSE: write
+your STATE's last lines if they are not written (the tip, the three cases by label, what you ran and how often), push
+if anything is unpushed, say JOIN WAIT 1 CLOSED with the full sha, and end your turn. Nothing else is asked.

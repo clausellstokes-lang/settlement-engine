@@ -1,0 +1,27 @@
+ORDER BY MESSAGE TO FIFTH JOIN D 2, AS SENT at 19:14 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN D 2, 19:15 UTC on 2026-12-15. YOUR BATCH TWO AT
+494aff6027215172f34edbcfd1785a14585e161c IS READ AS REPORTED. BATCH THREE, TWO MERGES, IN THIS ORDER (this message
+replaces any older naming of batch three; the Gallery is NOT in it):
+
+9. lane/site-page-create-first-2026-12-08 at 86772da5ce707e445702546133aed3b2ae39d46a (SITE-PAGE CREATE FIRST 9, built
+   and closed).
+10. lane/site-page-landing-2026-12-08 at 2e41988b243b81c2c393e6f1ba611820b3358aec (SITE-PAGE LANDING 11, closed, with
+   its unit 1b: `index.html`'s three description values take the ruled words, signed).
+
+THE GALLERY WAITS: its lane is still being written (SITE-PAGE GALLERY 11); its tip follows by message at that seat's
+close. Do not merge 4676aabe or any other tip of it meanwhile.
+
+THE THREE YOU NAMED AND DID NOT CURE (presumedThings.walker ARM 1 and ARM 3 at the landing's lane; washWrapper's two
+`generate` rows): keep naming them. Say in your report whether each is still red at batch three's tip (the landing's
+and Create's later tips may have moved them). A seat of their own cures what stays red, on a lane cut from your tree;
+you merge that lane when I name it.
+
+KNOWN MEETINGS: `src/config/pageBackgrounds.js` holds ONE Gallery row (the frame, the list and the hubs together), as
+you settled it; `index.html` is the landing's alone in this batch.
+
+The run, the gates and the report as your start file has them: one binding run of the security folder at the batch's
+tip, one worker, before the push; nothing changed, skipped or given more time. Push line: FIFTH JOIN D 2 BATCH 3
+PUSHED with the full sha, or FIFTH JOIN D 2 STOP with where. End your turn after the push or at a stop.

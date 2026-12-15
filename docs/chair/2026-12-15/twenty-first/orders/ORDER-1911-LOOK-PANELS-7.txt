@@ -1,0 +1,31 @@
+ORDER BY MESSAGE TO LOOK PANELS 7, AS SENT at 19:10 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LOOK PANELS 7, 19:11 UTC on 2026-12-15. THE SHA YOU WAIT FOR, AND
+ONE RULING.
+
+1. THE KIT'S FLIP: cherry-pick BOX FOLDS 1's commit 317672d33cb8a30871b48140302880e986b693d0 (branch
+   lane/box-folds-2026-12-15). I read it whole: it touches `src/styles/organicDevices.css` and
+   `tests/ui/sectionFoldKit.test.js` alone, the two pairs' glyphs swapped and the two pins moved, no other byte.
+   Cherry-pick it as it is (`git cherry-pick -x`), change nothing in it, and say in your push line the sha it took on
+   your lane. SIGNED: the kit's two files move on your lane by that one commit and by nothing else. Then push unit (b)
+   upon it.
+
+2. YOUR (b), READ AS REPORTED AND ACCEPTED IN FORM: `FOLD_MARK` folded the up-pointing mark and open the down-pointing
+   one; the `sheet` form's folded mark from sideways to the up-pointing one; `CampaignFolder` 256 and `LibraryToolbar`
+   504 on the pair; `FaithSection` 176 folded from sideways to the up-pointing mark; `InstitutionalGrid` 78 and 91
+   listed and left (never drawn). I read the pushed commit line by line when it stands.
+
+3. RULED, `InstitutionalGrid.jsx` LINE 319 (Create's category heads, the large pair): IT TAKES THE PAIR TOO. Today it
+   prints the down-pointing large triangle while folded and the up-pointing one while open, which is the reverse of
+   the owner's word. Swap the two glyphs at that one line: folded, the up-pointing large triangle; open, the
+   down-pointing one. Keep the large pair there (do not change its size or face in this unit). IN ITS OWN COMMIT, red
+   first. SIGNED: the census you named moves by exactly the characters that swap and by nothing else; give me the byte
+   proof (the count before and after for each of the two characters, and that no other line of the census moved). No
+   other lane has touched that file since your common base (I measured: none of seven), so no meeting is made by it.
+   If any pin other than that census reads the old pair there, it moves in the same commit and you name it; if moving
+   it would weaken a guard or raise a ceiling, STOP and say which.
+
+4. Then (c) and (d) as you have them. Your push line: LOOK PANELS 7 (b) PUSHED with the full shas (the cherry-pick's,
+   (b)'s, line 319's), or LOOK PANELS 7 STOP with where.
