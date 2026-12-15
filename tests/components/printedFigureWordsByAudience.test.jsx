@@ -17,6 +17,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { atRestDossier } from '../../src/lib/gallery.js';
 import { defaultVeilFor, projectShareVeil, toggleVeilDelta, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { PRINTED_FIGURE_WORDS } from '../../src/data/printedFigureWords.js';
+import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
 
@@ -51,7 +52,7 @@ describe('the words beside the shares follow the audience', () => {
   test('every players\' page carries them, whatever it withholds; the owner\'s page carries its own', () => {
     const bad = [];
     const kinds = { withholds: 0, withholdsNothing: 0, chainCards: 0 };
-    const incomeTitle = PRINTED_FIGURE_WORDS.incomeTitle;
+    const incomeTitle = headIn(PRINTED_FIGURE_WORDS.incomeTitle); // THE SWITCH (T-19 point 2 (c), FORM): the Economics tab's fold sets its head in the kit's case
     const powersTail = PRINTED_FIGURE_WORDS.powersTitleTail.trim();
     for (const { seed, s } of TOWNS) { // seed-loop: collected
       const pub = toPublicSafe(s);
@@ -71,7 +72,7 @@ describe('the words beside the shares follow the audience', () => {
         if ((page.powerStructure?.factions || []).length && !power(page, true).includes(powersTail)) bad.push(`${seed} ${state}: power words missing`);
       }
       const ownerEcon = econ(s, false);
-      if (ownerEcon.includes(incomeTitle) || !ownerEcon.includes('Income Sources')) bad.push(`${seed}: the owner's income words`);
+      if (ownerEcon.includes(incomeTitle) || !ownerEcon.includes(headIn('Income Sources'))) bad.push(`${seed}: the owner's income words`);
       if (ownerEcon.includes(PRINTED_FIGURE_WORDS.chainIncomeTail)) bad.push(`${seed}: the players' chain words on the owner's page`);
       if (power(s, false).includes(powersTail)) bad.push(`${seed}: the owner's power words`);
     }

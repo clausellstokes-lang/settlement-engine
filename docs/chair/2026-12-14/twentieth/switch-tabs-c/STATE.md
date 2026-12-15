@@ -21,6 +21,9 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
   1. `tests/components/displayEconRelianceFoodWords.test.jsx` 5 of 5 (T-34 point 8 (d), card-scoped).
   2. `tests/components/displayEconShadowFloor.test.jsx` 3 of 3 (T-34 point 8 (c), the KEEP row re-aimed, one plant).
   3. `tests/components/leftChainCards.test.jsx` 8 of 8 (form).
+  4. `tests/components/printedFigureWordsByAudience.test.jsx` 1 of 1 (form).
+  5. `tests/lint/chainPrintSites.walker.test.js` 6 of 6 (a row of a deleted file).
+  6. `tests/lint/chartProportionCensus.walker.test.js` 10 of 10 (rows of runs no longer drawn).
 - NO FILE UNDER `tests/security` IS CHANGED BY C 3. No file under `src` is changed by C 3.
 
 ## C 3: SIGNED BY THE SEAT (N-96) AND RULED RE-AIMS
@@ -44,6 +47,19 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
   span's text and the value the sibling of the "Via" div, NEW the entry whose name's own words are the title (the icons
   are spans of their own) and the text of its "Via:" line after the label. Every assertion unchanged; arm (d), the
   owner's page and the shared page alike, now reads cards (it read none on the switched tab, equal and vacuous).
+
+- `tests/components/printedFigureWordsByAudience.test.jsx` (form): the Economics tab's fold sets its head in the kit's
+  case, so the income head is read through the kit's own `headIn`: OLD `PRINTED_FIGURE_WORDS.incomeTitle` and
+  `'Income Sources'`, NEW `headIn(PRINTED_FIGURE_WORDS.incomeTitle)` and `headIn('Income Sources')`; the negatives that use
+  the same constant move with it. No word of the data file changed.
+- `tests/lint/chainPrintSites.walker.test.js`: the proving twin's PRINT_SITES row
+  (`src/components/organic/proving/EconomicsLedger.jsx`, deleted at the switch) out; the tab's own row stands.
+- `tests/lint/chartProportionCensus.walker.test.js`: seven CHART_CENSUS rows of the Economics tab out (the food balance
+  bar's five derived runs and offsets, the income-source bars' two one-source runs): the switched tab prints both as
+  accounts and draws no run (ARM 1 found 20 sites against 27 rows, exactly these seven gone). ARM 4's floor of derived
+  rows OLD `>= 5`, NEW `>= 3` (the three derived rows left; the loop still runs over each). The header's census sentence
+  OLD "twenty-eight ... 28 rows = 16 one-source + 8 derived + 3 layout + 1 reported", NEW "twenty ... 20 rows = 13 +
+  3 + 3 + 1" (it was one row stale before the switch).
 
 ## C 3: RESUME PLAN (for a successor on another account, alone)
 

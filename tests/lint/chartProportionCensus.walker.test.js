@@ -59,13 +59,14 @@
  * right WIDTH for its field is proved where the chart is rendered — for the food bar
  * that is `tests/ui/economicsTabFlow.test.js`, which asserts the three runs and the
  * tail against the owner's own numbers. This walker proves the weaker, broader
- * property no rendered test can: that across the twenty-eight computed-geometry sites
- * this tree carries — twenty-five real charts and three the detector reads as charts and
+ * property no rendered test can: that across the twenty computed-geometry sites
+ * this tree carries: seventeen real charts and three the detector reads as charts and
  * the census names as layout — none is cut from a field its own caption does not name,
  * except the ONE that is, which is named with its arithmetic.
  *
  * THE CENSUS, BY VERDICT, so a reader can check the paragraph above against the rows
- * rather than trusting it: 28 rows = 16 one-source + 8 derived + 3 layout + 1 reported.
+ * rather than trusting it: 20 rows = 13 one-source + 3 derived + 3 layout + 1 reported (the switch of the Economics tab took
+ * out its seven: five derived, two one-source).
  * (The sentence above said "the two that are" and had done since before the §934.29
  * consist cured `overview-power-fill`; REPORTED_DISAGREEMENTS below has held exactly
  * one member since, and ARM 5 pins it. A docstring figure nothing asserts is the
@@ -120,62 +121,8 @@ const IDIOM = new Set([
 //                   arithmetic and the reason the cure is not display-side.
 //   'layout'      — the detector's own false positive: geometry that draws no record.
 const CHART_CENSUS = Object.freeze([
-  // ── ECONOMICS · THE FOOD BALANCE BAR (the owner's finding, cured in this consist)
-  {
-    id: 'economics-food-production-run',
-    path: 'src/components/new/tabs/EconomicsTab.jsx', dim: 'width',
-    drawn: '`${foodBar.production}%`',
-    figure: 'formatCount(fb.dailyProduction)',
-    verdict: 'derived',
-    via: { module: 'src/domain/display/foodBalanceBar.js', symbol: 'foodBarSegments', field: 'dailyProduction' },
-  },
-  {
-    id: 'economics-food-import-run',
-    path: 'src/components/new/tabs/EconomicsTab.jsx', dim: 'width',
-    drawn: '`${foodBar.imports}%`',
-    figure: 'formatCount(fb.importCoverage)',
-    verdict: 'derived',
-    via: { module: 'src/domain/display/foodBalanceBar.js', symbol: 'foodBarSegments', field: 'importCoverage' },
-  },
-  {
-    id: 'economics-food-magic-run',
-    path: 'src/components/new/tabs/EconomicsTab.jsx', dim: 'width',
-    drawn: '`${foodBar.magic}%`',
-    figure: 'formatCount(fb.magicFoodOffset)',
-    verdict: 'derived',
-    via: { module: 'src/domain/display/foodBalanceBar.js', symbol: 'foodBarSegments', field: 'magicFoodOffset' },
-  },
-  {
-    id: 'economics-food-import-offset',
-    path: 'src/components/new/tabs/EconomicsTab.jsx', dim: 'left',
-    drawn: '`${foodBar.production}%`',
-    figure: 'formatCount(fb.dailyProduction)',
-    verdict: 'derived',
-    via: { module: 'src/domain/display/foodBalanceBar.js', symbol: 'foodBarSegments', field: 'dailyProduction' },
-  },
-  {
-    id: 'economics-food-magic-offset',
-    path: 'src/components/new/tabs/EconomicsTab.jsx', dim: 'left',
-    drawn: '`${foodBar.production+foodBar.imports}%`',
-    figure: 'formatCount(fb.importCoverage)',
-    verdict: 'derived',
-    via: { module: 'src/domain/display/foodBalanceBar.js', symbol: 'foodBarSegments', field: 'importCoverage' },
-  },
-  // ── ECONOMICS · THE INCOME-SOURCE BARS
-  {
-    id: 'economics-income-source-run',
-    path: 'src/components/new/tabs/EconomicsTab.jsx', dim: 'right',
-    drawn: '`${100-Math.min(src.percentage,100)}%`',
-    figure: 'src.percentage',
-    verdict: 'one-source', sharedOn: ['percentage'],
-  },
-  {
-    id: 'economics-income-source-small-label',
-    path: 'src/components/new/tabs/EconomicsTab.jsx', dim: 'left',
-    drawn: '`${src.percentage+1}%`',
-    figure: 'src.percentage',
-    verdict: 'one-source', sharedOn: ['percentage'],
-  },
+  // ── ECONOMICS: THE FOOD BALANCE BAR AND THE INCOME-SOURCE BARS left at the switch (T-19 point 2 (a)): the switched tab
+  // prints the food balance and the income shares as accounts (figures in words) and draws no run; seven rows out.
   // ── OVERVIEW · SYSTEMS HEALTH
   {
     id: 'overview-score-row',
@@ -635,7 +582,7 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
 
   it('ARM 4 — a derived run comes through a leaf that reads the figure’s own field', () => {
     const derived = CHART_CENSUS.filter((r) => r.verdict === 'derived');
-    expect(derived.length).toBeGreaterThanOrEqual(5);
+    expect(derived.length).toBeGreaterThanOrEqual(3); // THE SWITCH: 5 to 3, the five derived rows of the food bar left with the bar
     for (const row of derived) {
       const consumer = codeOf(row.path);
       expect(consumer.includes(row.via.symbol), `${row.id}: ${row.path} no longer reads ${row.via.symbol}`).toBe(true);
