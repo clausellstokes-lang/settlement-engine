@@ -57,6 +57,16 @@ const textOf = (t, tab) => {
   unmount();
   return out;
 };
+/** THE SWITCH (T-34 point 8 (d)): a flow card's income line names no card it stands on, so a row of it is read CARD-SCOPED, inside the
+ *  named entry alone, never as a bare match that other cards answer. @param {any} t @param {string} card @returns {string} */
+const cardTextOf = (t, card) => {
+  const { container, unmount } = render(<EconomicsTab settlement={t} narrativeNote={null} />);
+  const entry = [...container.querySelectorAll('section.lk-ledger-flow')].find((e) => e.querySelector('.lk-entry__name')?.textContent?.trim() === card);
+  const out = entry?.textContent ?? null;
+  unmount();
+  expect(out, `the "${card}" entry is on the page`).not.toBeNull();
+  return /** @type {string} */ (out);
+};
 
 /**
  * The defence desk's "no structural dependency on magic" pool (DS-DEF-9 :: magicDependency false), every member filled
@@ -85,7 +95,7 @@ const NOT = /** @type {const} */ ([
   // below. Under a siege the town's own ground is curtailed too, and so are the houses that work its material (BR11): the
   // besieged forge's card claims no share now, and its share prints the siege's mark (the share is still 2% on the record).
   // No besieged town of the 720 (31) or the 150 (30) prints "Contributes to Iron & Metalwork".
-  ['r2s-under_siege-metropolis-3', 'economics', 'Contributes to Iron & Metalwork - 2% of income', 'silent: the siege curtails the card', 'Iron & Metalwork Curtailed by the siege. Short of iron ore.'],
+  ['r2s-under_siege-metropolis-3', 'economics', { card: 'Iron & Metalwork', line: 'Contributes 2% of income' }, 'silent: the siege curtails the card', 'Iron & Metalwork Curtailed by the siege. Short of iron ore.'], // THE SWITCH: card-scoped (the line inside the Iron & Metalwork entry)
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
@@ -113,7 +123,7 @@ const KEEP = /** @type {const} */ ([
   // 'Contributes to Iron & Metalwork - 2% of income'] claimed a besieged forge at work, which no besieged town can bear under
   // BR11. Its true claim is pinned on the same anchor among the NOT rows above; the same line keeps its KEEP row in a state
   // that cuts no supply and stops no forge: r2r-city-6, no crisis, its iron its own (none bought in).
-  ['r2r-city-6', 'economics', 'Contributes to Iron & Metalwork - 5% of income'],
+  ['r2r-city-6', 'economics', { card: 'Iron & Metalwork', line: 'Contributes 5% of income' }], // THE SWITCH: card-scoped, the NOT row's positive
 ]);
 
 afterEach(cleanup);
@@ -135,7 +145,10 @@ describe('TAIL-DISPLAY-ECON-2 batch 2: the reliance reading counts the food prov
     expectNoSeedFailures(collectSeedFailures(NOT, ([seed, tab, line, _instead, anchor]) => {
       try {
         const text = textOf(town(seed), tab);
-        for (const member of [line].flat()) expectAbsentWithAnchor(text, member, anchor, `${seed} (${tab})`);
+        if (typeof line === 'object' && 'card' in line) {
+          expect(text, `${seed} (${tab}) anchor`).toContain(anchor);
+          expectAbsentWithAnchor(cardTextOf(town(seed), line.card), line.line, line.card, `${seed} (${tab}, the ${line.card} entry)`);
+        } else for (const member of [line].flat()) expectAbsentWithAnchor(text, member, anchor, `${seed} (${tab})`);
       } finally { cleanup(); }
     }), 'every NOT row: the tab does not print the old line');
   }, 120000);
@@ -151,7 +164,8 @@ describe('TAIL-DISPLAY-ECON-2 batch 2: the reliance reading counts the food prov
   test('each KEEP row still prints its line (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(KEEP, ([seed, tab, line]) => {
       try {
-        expect(textOf(town(seed), tab), `${seed} (${tab}) still prints "${line}"`).toContain(line);
+        if (typeof line === 'object') expect(cardTextOf(town(seed), line.card), `${seed} (${tab}, the ${line.card} entry) still prints "${line.line}"`).toContain(line.line);
+        else expect(textOf(town(seed), tab), `${seed} (${tab}) still prints "${line}"`).toContain(line);
       } finally { cleanup(); }
     }), 'every KEEP row: the tab still prints the true sibling');
   }, 120000);

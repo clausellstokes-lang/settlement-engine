@@ -69,7 +69,7 @@ const NOT = /** @type {const} */ ([
 ]);
 /** [seed, what must still print] */
 const KEEP = /** @type {const} */ ([
-  ['r2r-city-0', 'Off-book'], // the block above the floor keeps its figure
+  ['r2r-city-0', 'Shadow economy: 16% of trade unrecorded'], // the block above the floor keeps its figure; THE SWITCH (T-34 point 8 (c)): re-aimed from 'Off-book' to the rebuilt ledger's one statement of the share, in its head
 ]);
 
 describe('TAIL-DISPLAY-ECON-5 (X30): the shadow economy prints where the record holds illicit money', () => {

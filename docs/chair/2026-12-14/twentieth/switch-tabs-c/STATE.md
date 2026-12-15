@@ -5,6 +5,55 @@ Lane `lane/switch-tabs-c-2026-12-14`, made at `374158f6fdf0435e7119eb3b8fb4c33cf
 `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-1.txt` on the record, by pointer to
 `START-TABS-SWITCH-A-1.txt`. Written 23:05 UTC on 2026-12-14, brought up to date at 23:26 UTC (`date -u`).
 
+# TABS SWITCH C 3 (the successor; this STATE goes on as its own)
+
+Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-15) at the lane's tip
+`32b38af0127fd5d888ef232dce556b6b712d570a`, read by name and equal. Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-3.txt` on the record (sha256 matched), by pointer to
+`START-TABS-SWITCH-C-2.txt` and `START-TABS-SWITCH-A-1.txt`. Written 01:52 UTC on 2026-12-15 (`date -u`).
+
+## C 3: WHERE IT STANDS
+
+- UNIT 1, THE BASE: the tip read by name and equal; checkout deepened; `npm ci` 0; the three gates 0, 0, 0 (167 at 167;
+  1113 at 1113; lint 0 errors). The base's figures are C 2's (COMMON point 16 (d)). Sent to the chair.
+- UNIT 2, THE REDS LEFT: measured again on this tip, C 2's list by name (31 files): 30 files red, 71 cases;
+  `foodEnduranceLine` is green here. Cured so far, in the list's order (each by name, green):
+  1. `tests/components/displayEconRelianceFoodWords.test.jsx` 5 of 5 (T-34 point 8 (d), card-scoped).
+  2. `tests/components/displayEconShadowFloor.test.jsx` 3 of 3 (T-34 point 8 (c), the KEEP row re-aimed, one plant).
+  3. `tests/components/leftChainCards.test.jsx` 8 of 8 (form).
+- NO FILE UNDER `tests/security` IS CHANGED BY C 3. No file under `src` is changed by C 3.
+
+## C 3: SIGNED BY THE SEAT (N-96) AND RULED RE-AIMS
+
+- `tests/components/displayEconRelianceFoodWords.test.jsx`: by T-34 point 8 (d), a CARD-SCOPED reading (`cardTextOf`: the
+  text of the `section.lk-ledger-flow` entry whose `.lk-entry__name` is the card, the entry found or the row is red).
+  KEEP OLD `['r2r-city-6', 'economics', 'Contributes to Iron & Metalwork - 5% of income']`, NEW the line
+  `Contributes 5% of income` inside the "Iron & Metalwork" entry (the ledger's card names no card it stands on). NOT OLD
+  `['r2s-under_siege-metropolis-3', ..., 'Contributes to Iron & Metalwork - 2% of income', ...]` (vacuous on the switched
+  tab: the old dash form prints nowhere), NEW `Contributes 2% of income` absent inside that town's "Iron & Metalwork"
+  entry, the entry's name its anchor, and the row's own anchor ("Iron & Metalwork Curtailed by the siege. Short of iron
+  ore.") still asserted on the whole page. The KEEP row is the NOT row's positive, by the same reader. Nothing else moved.
+- `tests/components/displayEconShadowFloor.test.jsx`: by T-34 point 8 (c), the KEEP row OLD `['r2r-city-0', 'Off-book']`,
+  NEW `['r2r-city-0', 'Shadow economy: 16% of trade unrecorded']`, the rebuilt ledger's one statement of the share, in its
+  head. No other KEEP row of the file asserts that statement (the file has one KEEP row); the NOT row of r2r-city-0 (no
+  "N% capture"; instead the same head) stays beside it, both green. THE PLANT: `SHADOW_CAPTURE_FLOOR` in
+  `src/domain/display/shadowEconomyShown.js` moved from 11 to 17 (one above r2r-city-0's capture of 16): the KEEP row red
+  (and the NOT row's instead and the leaf's ONE HOME arm); taken out, the file's sha256 equal (`d1fb1223...`).
+- `tests/components/leftChainCards.test.jsx` (form): `cardsOnTab` OLD the bordered div three levels above a div whose
+  text is "Via", NEW each `section.lk-ledger-flow` entry that prints a "Via:" line; `viaOnTab` OLD the title a bold
+  span's text and the value the sibling of the "Via" div, NEW the entry whose name's own words are the title (the icons
+  are spans of their own) and the text of its "Via:" line after the label. Every assertion unchanged; arm (d), the
+  owner's page and the shared page alike, now reads cards (it read none on the switched tab, equal and vacuous).
+
+## C 3: RESUME PLAN (for a successor on another account, alone)
+
+0. Read COMMON-TWENTIETH.md, `START-TABS-SWITCH-C-3.txt` and its pointers, T-34 and every newer entry naming TABS SWITCH
+   C. Check out this lane at its remote tip; `npm ci`.
+1. Go on with C 2's list of reds left (below), in its order, after the files cured above; push at every third file
+   cured, with this STATE current. A probe of the rendered tab goes in a git-excluded folder (`.git/info/exclude`),
+   never committed.
+2. When the reds are the base's alone: one line to the chair (start file unit 3). Then units 4 to 7 of the start file.
+
 # TABS SWITCH C 2 (the successor; this STATE goes on as its own)
 
 Seated by the twentieth chair (T-28 point 4; its seating message of 2026-12-14) at the lane's tip
