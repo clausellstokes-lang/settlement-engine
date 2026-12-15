@@ -68,7 +68,7 @@ describe('G5 first-survey framing — PDF Overview twin', () => {
     const copy = read('src/copy/sectionHelp.js');
     expect(copy).toContain(SYSTEMS_HEALTH_CAPTION);
     expect(read(OVERVIEW_PDF)).toMatch(/\{SYSTEMS_HEALTH_VINTAGE\}/);
-    expect(read(OVERVIEW_TAB)).toMatch(/help=\{SECTION_HELP\.systemsHealth\}/);
+    expect(read(OVERVIEW_TAB)).toMatch(/pill=\{SECTION_HELP\.systemsHealth\}/); // re-aimed (LOOK SUMMARY 1): the kit's section fold carries its "?" as `pill`
     expect(copy).toMatch(/systemsHealth: `[^`]*\$\{SYSTEMS_HEALTH_VINTAGE\}`/);
   });
 

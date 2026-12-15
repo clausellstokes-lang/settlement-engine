@@ -326,7 +326,9 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
     const text = container.textContent || '';
     expect(text, 'the vetoed heading is gone').not.toContain('Trade and the houses'); // anchored: the block is asserted to open on its first site line above
     expect(text, 'its struck alternative never lands').not.toContain('Trade and institutions'); // anchored: the block is asserted to open on its first site line above
-    expect(text.indexOf('Systems Health'), 'the block follows the Systems Health section').toBeLessThan(text.indexOf(firstSite));
+    // RE-AIMED (LOOK SUMMARY 1): the head in the owner's case; anchored, so a missing head reds rather than reads as -1.
+    expect(text.indexOf('Systems health'), 'the Systems Health head is on the page').toBeGreaterThanOrEqual(0);
+    expect(text.indexOf('Systems health'), 'the block follows the Systems Health section').toBeLessThan(text.indexOf(firstSite));
     expect(text.split(firstSite).length - 1, 'the site lines print once').toBe(1);
   });
 
@@ -337,7 +339,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
     }));
     const p1 = lone.getByTestId('overview-place-arrival');
     expect(p1.textContent).toBe('A merchant argues with a carter at the gate.');
-    expect(p1.className.split(' ')).toEqual(['oc-dropcap-prose', 'oc-dropcap-prose--lone']);
+    expect(p1.className.split(' ')).toEqual(['lk-dropcap', 'lk-overview-lone', 'lk-i']); // re-aimed (LOOK SUMMARY 1): the kit's drop-cap, the Overview sheet's --lone
     lone.unmount();
     const plain = render(e(OverviewTab, {
       settlement: { ...SPEAKING, arrivalScene: 'The road narrows at the gate.' },
@@ -345,7 +347,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
     }));
     const p2 = plain.getByTestId('overview-place-arrival');
     expect(p2.textContent).toBe('The road narrows at the gate.');
-    expect(p2.className, 'a many-letter first word keeps the plain drop-cap').toBe('oc-dropcap-prose');
+    expect(p2.className, 'a many-letter first word keeps the plain drop-cap').toBe('lk-dropcap lk-i'); // re-aimed (LOOK SUMMARY 1)
   });
 
   test('the identity strip carries the culture scope phrase and who governs (X-5 / T1-1)', () => {
@@ -410,9 +412,11 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
         settlement: town, narrativeNote: null, onNavigateTab: () => {},
         publicDossier: false, playerView: false, worldState: null,
       }));
-      const header = [...container.querySelectorAll('button')].find((b) => (b.textContent || '').includes('Systems Health'));
+      // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): the section is the kit's section fold, its head the fold's summary,
+      // spelled in the owner's case (deviceChoices :: headCase); the section is the fold.
+      const header = [...container.querySelectorAll('summary')].find((b) => (b.textContent || '').includes('Systems health'));
       expect(header, `${town.name}: the Systems Health section is gone`).toBeTruthy();
-      const host = header.closest('div');
+      const host = header.closest('details');
       const text = host.textContent || '';
       // THE BARS AND THEIR LABELS STILL RENDER — the datum was never the stack.
       for (const label of BAR_LABELS.slice(0, 3)) expect(text, `${town.name}: the ${label} bar is gone`).toContain(label);

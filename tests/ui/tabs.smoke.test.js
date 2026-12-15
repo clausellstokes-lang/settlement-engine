@@ -83,7 +83,7 @@ describe('OverviewTab smoke', () => {
       }],
     };
     const overview = render(e(OverviewTab, { settlement: s })).container.textContent;
-    expectAbsentWithAnchor(overview, 'Consider:', 'Systems Health', 'a validator suggestion is back on the DM Overview');
+    expectAbsentWithAnchor(overview, 'Consider:', 'Systems health' /* re-aimed (LOOK SUMMARY 1): the head in the owner's case */, 'a validator suggestion is back on the DM Overview');
     const text = staffValidationRows(s).map((r) => r.text).join('\n');
     // The exact sentence pair — one period, a space, the PDF's "Consider:" form.
     const pair = 'monster incursions. Consider: Palisade or earthworks, Citizen militia.';
@@ -248,7 +248,7 @@ describe('OverviewTab follows the block law (X-16, BUILD-W2-BLOCKLAW U3)', () =>
     const sequence = [
       'Orderby',                // (1) the answer: the identity strip (its routing line left with X-38)
       'Arrival fixture scene.', // (1) the answer: THE PLACE, the walk-in scene (chair ruling X-25a)
-      'Systems Health',         // (2) the facts: status tags
+      'Systems health',         // (2) the facts: status tags (re-aimed, LOOK SUMMARY 1: the head in the owner's case)
       'Tension fixture.',       // (2) the facts: tension rows
       'Origin fixture.',        // (3) prose: why it is here
       'Coherence fixture.',     // (4) DM material: the coherence notes (READER-R1 cut the validator's rows)

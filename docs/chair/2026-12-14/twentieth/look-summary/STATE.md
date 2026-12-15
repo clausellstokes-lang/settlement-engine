@@ -1,0 +1,179 @@
+# LOOK SUMMARY 1: STATE (lane `lane/look-summary-2026-12-14`)
+
+A builder of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe). Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SUMMARY-1.txt` on the chair's record at `2219cf0874a7`; method
+`prompts/LOOK-ALL-COMMON.txt`. Made at the join's tip `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`.
+
+| surface | state |
+|---|---|
+| 1 THE OVERVIEW (`OverviewTab.jsx`, with `SteadingsSection.jsx`, which it alone mounts) | BUILT at `a3ee09a3`, READ AND SIGNED by the chair (23:25 UTC); its two STOPS signed and cured at `5c3efffd` |
+| 2 Plot Hooks | not begun: the successor's, by the chair's word |
+| 3 Foundations | not begun: the successor's, by the chair's word |
+| 4 The Crisis | not begun: the successor's, by the chair's word |
+| 5 Guidance | not begun: the successor's, by the chair's word |
+
+## STEP 1, THE BASE (22:07 to 22:24 UTC)
+
+`npm ci` clean; the three gates exit 0 (lint 0 errors, 40 warnings). 85 test files by name (the 66 that name
+`OverviewTab` and 19 security cases that mount the dossier's pages): 74 green, 24 reds in 11 files, every one on the
+join's STATE list: `writerReach.walker` 9, `proseNumerics` 3, `deepCraftKillList` 2, `voiceMechanics` 2,
+`phoneChromeFloor.census` 2, `styleShorthandLonghand.walker` 1, `magicMeasuresApart` 1 (births), `playerFilesAtRest` (f)
+1, `dossierWordsHold` 1, `dossierDeviceCeilings` 1, `safetyReaderBytes` 1.
+
+## SURFACE 1, THE OVERVIEW
+
+THE MEASURE. Blocks and devices, after the look's sample (`samples/look/LookOverview.jsx`): the identity strip, the
+sheet head (name; kind, population, road, age, and the terrain by `DEVICE_CHOICES.terrainPlace` 'particulars'; the
+population line, the identity line, the quoted character; Open Tonight as a verb); the arrival scene, a section head and
+the drop-capped prose; the crisis, the rubric rule, the clerk's word, the names and the verb (on a reader's page each
+crisis an entry with its "Hook:" line); Systems Health, a section fold with its "?" and one situation register (five
+status words, three scores and Food Security, each score with its level); the site lines, prose; Tensions & Conflicts, a
+section fold, tensions and conflicts as entries; the pressure line, prose; Settlement Origin, a section fold with a
+quotation; Notable connection, a section head, prose and its verb; Coherence Notes, a section head and entries; the
+steadings, entries under a group label; the world stressor and the conditions, a section head and prose each. Faces:
+the maker's page, the public page, the players' page (and the maker's player view). Tests that name or mount it: 66
+files, and 19 security cases.
+
+RED FIRST: `tests/ui/overviewLook.test.jsx` (5 cases: the three faces, the crisis born, ONE PLANT), red 4 of 5 at the
+base file, green 5 of 5 on the rebuild; the base file swapped in and back, sha256 equal
+(`b137c7e0681ffba5e082582c763d247c7337dcdc9375bda8a59e64a30df8dabe`).
+
+AFTER, the 86 files by name (22:51 to 23:01 UTC, and the one cured case again): the base's 24 reds, unchanged, and TWO
+MORE, THE STOPS: `chartProportionCensus.walker` ARM 1 and `sourceCitationIntegrity.walker` ARM 2.
+
+A FIND AT THE PICTURES, CURED BEFORE THE PUSH: on a phone the head's line ended on a dangling dot ("Road ·"); the sheet
+now lets the line break only before a fact's dot (`organicOverview.css`, the phone fix), its case pinned in
+`overviewIdentityRow.test.jsx`; the pictures were taken again after the cure.
+
+### THE TWO STOPS, SIGNED BY THE CHAIR (23:25 UTC) AND CURED IN ONE COMMIT (`5c3efffd`)
+
+1. `tests/lint/chartProportionCensus.walker.test.js` ARM 1 (red before). The Overview's two drawn proportions are the
+   kit's rating now, filled by `--lk-level` in `Devices.jsx`. SIGNED ON FOUR CONDITIONS, each held: (1) the detector's
+   new form is the kit's register row alone, an object literal that hands a COMPUTED `level` beside its `word` (a
+   literal level, `null` or `undefined`, is no chart); (2) the anti-vacuity arm gains both plants (a computed row is
+   discovered; a literal row, a null row and a row with no word are not); (3) the Overview's two rows re-keyed to
+   `dim: 'level'` (`drawn` `n` and the food expression), each figure and its shared field unchanged (`score`), the
+   food bar STILL REPORTED, the frozen set unmoved; (4) THE MEASURE, FOR THE JOINER: on this tree the widened detector
+   finds NO site of that form beyond the Overview's two in the census's trees (`src/components/new`,
+   `src/components/dossier`, `src/pdf/sections`; ARM 1 is exact and green). Outside them one line has the form, the
+   look's own sample (`samples/look/LookOverview.jsx`, its `healthRows`), which the census does not walk. A LATER
+   LANE'S SITE needs a row of this form: `{ id, path, dim: 'level', drawn: '<the level's source, one line>', figure:
+   '<the word's expression, verbatim in the file>', verdict: 'one-source', sharedOn: [<the shared field>] }` (or
+   `derived` with `via`, or `reported` with a `why` of 80 characters or more and its id in REPORTED_DISAGREEMENTS).
+2. `tests/lint/sourceCitationIntegrity.walker.test.js` ARM 2 (red before). Two earlier chairs' records cite the old
+   tab's lines past the rebuilt file's end (428 lines): the eleventh chair's page brief `SIDES.md` (line 36) and the
+   engine step's `m2-readers.md` (line 438). SIGNED: two set rows of `tests/lint/.source-citation-baseline.json`, for
+   this cause only, the cause in the file's own growth note; no record rewritten.
+
+## FOR THE OWNER
+
+The pictures and what changes: `OLD-NEW.md` and `pictures/`. THE WORDS, old beside new (no word added, cut or changed;
+these are the devices' own marks, each the owner's to strike):
+
+| where | old | new |
+|---|---|---|
+| the section heads (the kit's `headCase` 'sentence') | Systems Health; Tensions & Conflicts; Settlement Origin; Coherence Notes | Systems health; Tensions & conflicts; Settlement origin; Coherence notes |
+| the register's labels (the owner's colon, `labelWords`) | Prosperity; Safety; Viability; Defense; Reliance on magic; Monster Defense; Economic Resilience; Magical Capability; Food Security | the same words, each ending in a colon, in small capitals |
+| the identity line | Governed by Guild Council | GOVERNED BY: Guild Council |
+| the conflict's grade | Moderate (a chip) | MODERATE (the clerk's word) |
+
+WORDS THAT LEFT WITH A BOX: none. MARKS THAT LEFT: the "▸" before a tension, the "ℹ" before a coherence note (no icon
+that is not a logo). COLOURS THAT LEFT: the status words', the bars', the chips' and the notes' colours (`OLD-NEW.md`).
+
+## FOR THE JOINER (every file outside docs)
+
+| file | what |
+|---|---|
+| `src/components/new/tabs/OverviewTab.jsx` | rebuilt in place, every read as before, its named export and default kept |
+| `src/components/new/tabs/SteadingsSection.jsx` | rebuilt in place (the Overview alone mounts it) |
+| `src/styles/organicOverview.css` | NEW, this tab's own sheet, prefix `.lk-overview-` |
+| `tests/ui/overviewLook.test.jsx` | NEW, the guard of the mount |
+| `tests/components/dossierFlush.test.jsx` | the Overview's old-layout case LEFT (its own commit) |
+| `tests/components/overviewIdentityRow.test.jsx`, `g5FirstSurveyCopy.test.js`, `g5FirstSurveyPdfTwins.test.js`, `magicOneAnswer.test.jsx`, `magicMeasuresApart.test.jsx`, `publicProseEquality.test.jsx`, `statBandsOverDigits.test.jsx` | re-aimed to the new form |
+| `tests/pdf/foodWordEverySurface.test.jsx`, `tests/ui/dossierBarLive.test.jsx`, `generalDeskTabFlow.test.js`, `mountFirstPaint.test.jsx` (its shared `foldOf` also finds the kit's section fold), `tabs.smoke.test.js` | re-aimed to the new form |
+| `tests/security/campaignPartsReadThePage.test.jsx`, `cardFocusReadsThePage.test.jsx`, `dailyLifeReadsThePage.test.jsx`, `openingPanelsReadThePage.test.jsx`, `sessionNoticesReadThePage.test.jsx` | T-21 point 6 (b) (i), that form exactly: each `norm` also strips the framework's newer id form `_r_<n>_` |
+| `tests/lint/rawColorLiteral.test.js`, `noClampOnDossierText.walker.test.js`, `nameListColumns.walker.test.js` | my own rows (SIGNED BY THE SEAT) |
+| `tests/lint/chartProportionCensus.walker.test.js` | the detector reads the kit's register row (the chair's signing, STOP 1); the Overview's two rows re-keyed; a comment's line re-aimed |
+| `tests/lint/.source-citation-baseline.json` | two set rows and their growth note (the chair's signing, STOP 2) |
+
+OTHER LANES' FILES MET: the section list's jump control (FIRST SCREEN 1's) now stands on the Overview, which has four
+heads or more on every face; its framework id is what the five security cases strip. The shared parts the Overview
+mounts and does not change: `NarrativeNote`, `EntityLink`, the kit (`Devices.jsx`, `Manuscript.jsx`,
+`organicDevices.css`). `ProseBlock.jsx` is no longer mounted by the Overview (its weave is called directly, as the
+rebuilt tabs call it); the file stands for its other callers.
+
+## FOR THE READER (what the Overview reads on a reader's page)
+
+The same reads as the old tab, through the same helpers, in the same order: `overviewIdentityOf` (the shipped line on a
+shared page), `generalDeskLines` and `stressorsDeskRead` with the page's flags (the §885.3 gate and the shipped rungs),
+`safetyShownOf` with the props as passed (the born label alone on a reader's page), `crisisHookFor`, the record's own
+fields. `SteadingsSection` reads no campaign of the store on a reader's page (N-16), as before. The crisis's verb is drawn
+only where the old pointer was (`crisisDoor`). No raw id is printed. The links are made by the same `linkMentions` from
+the dossier's entity index, drawn in the look's link form. Security cases run by name after the surface: the 19 green
+(the five with the id form stripped).
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1168 | 1153 | the Overview's raw colours left for the kit (measured by the walk) |
+| `tests/lint/noClampOnDossierText.walker.test.js` | the `OverviewTab.jsx` row (nowrap 3) | no row | the three inline nowraps left; the phone fix lives in the tab's own sheet, as the kit's sheets keep theirs |
+| `tests/lint/chartProportionCensus.walker.test.js`, a comment | the owner order's old line (436) | its line now (282) | re-aimed; the line read unchanged |
+| `tests/lint/nameListColumns.walker.test.js` RULED | no rows for the Overview's two list sites | the tensions `prose`, the woven paragraph's segments `inline-run` | two list sites my rebuild draws (green at the base, red until ruled) |
+| the derivations stay in `OverviewTab.jsx` (no view file) | | | 16 (b): the cheaper of two readings; moving them would move the writer-reach register's attribution and the mount registry's one call site |
+| the colours the old tags drew with no word are still read and passed to the rows (`accent`), and not drawn | | | the reads unchanged for the writer-reach register |
+
+## FOR THE ONE SIGNING
+
+`safetyReaderBytes` (the reader surfaces' hashes), `dossierWordsHold` (the words per tab) and `dossierDeviceCeilings`
+(the boxes per tab) were red at the base and move further with the Overview: nothing recorded again. The Overview has no
+lazy chunk pin; the tab is lazy and the eager graph's guard (`organicVars`) is green. The `dossierFlush` Overview case
+left (listed above).
+
+## THE CLOSE (23:28 to 23:50 UTC)
+
+`tests/design` whole: 8 reds in 5 files, every one the base's: `deepCraftKillList` 2 and `dossierDeviceCeilings` 1
+(the base's list), `organicHousesTowns` 2 and `organicPeopleTowns` 2 (the join's merge rows), `organicSamples` 1 (the
+stored `dossier-desk` sample against `organic.css`'s arrival rule, a file this lane does not touch). `tests/lint`
+whole: 26 files red; the 13 not plainly on the join's list run at the base worktree read the same counts but one,
+`nameListColumns.walker` (green at the base), cured by its two rows above and green. Every other red is the join's.
+
+## NOT BUILT, BY NAME
+
+Plot Hooks, Foundations, the Crisis, Guidance (surfaces 2 to 5): THE SUCCESSOR'S, by the chair's word of 23:25 UTC.
+
+## RESUME PLAN (for a successor on another account, who holds none of this session)
+
+1. Read, on the chair's record (`lane/chair-2026-11-08`): `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md`,
+   `prompts/LOOK-ALL-COMMON.txt`, `prompts/START-LOOK-SUMMARY-1.txt`, then every entry of `CHAIR-HANDOFF-TWENTIETH.md`
+   after T-21 that names LOOK SUMMARY or this lane (T-25 and the chair's read of 23:25 UTC: the Overview READ AND
+   SIGNED; the two stops signed; this seat closes; Plot Hooks and the rest are yours).
+2. `git fetch origin lane/look-summary-2026-12-14`; check out its tip; `npm ci`. The base figures above are yours
+   (N-96 (d)); the named set (85 files and `tests/ui/overviewLook.test.jsx`) stands at the base's 24 reds.
+3. Build surfaces 2 to 5 in order (Plot Hooks `PlotHooksTab.jsx`, Foundations `SubstrateTab.jsx`, the Crisis
+   `CrisisTab.jsx`, Guidance `DMCompassTab.jsx`), each by the Overview's pattern: measure (its blocks and devices, its
+   faces, the tests that name or mount it: `grep -rlE "<TabName>" tests src scripts`, and the security cases that mount
+   the dossier); a guard of the mount red first in a test file of its own (the Overview's guard is the model); the tab
+   rebuilt IN PLACE with the kit's devices and a sheet of its own (`src/styles/organic<Name>.css`, its own prefix); the
+   named tests re-aimed to the same fact in the new form (a case of the old layout alone leaves in a commit of its
+   own); the security cases by name (a section list on a tab of four heads or more brings the framework's newer id form:
+   T-21 point 6 (b) (i)); a drawn bar becomes a register row with a computed `level` and is censused as above.
+   Foundations is shared with SummaryTab and the magic tests (`substrate-magic-reliance`): read its callers first.
+4. THE PICTURES (the harness, scratch, never committed; rebuild it in a few lines). A worktree OUTSIDE the repository
+   at the base (`git worktree add --detach <scratch>/old 374158f6`) with a symlink to the checkout's `node_modules`. A
+   harness folder outside the repository: `index.html` loading `main.jsx`; `main.jsx` imports through an alias `@repo`
+   (the tree's `src`): `index.css`, `styles/a11y.css`, `styles/organic.css`, `styles/organicVars.css`, calls
+   `emitCssTokens()`, awaits `loadGenerationLawPayloads()` and `preloadCampaignRuntimeForStore(useStore)`, births the
+   town by `generateSettlementPipeline({ settType: 'town', tradeRouteAccess: 'road' }, null, { seed, customContent: {} })`
+   with `id: 'sav_look'`, then mounts `OutputContainer settlement saveId` (the maker's page, `?face=maker`) or
+   `PublicDossierView dossier={atRestDossier({ id, public_slug: 'p', name, tier, data: town, gallery_share_dm: false })}
+   showHeader={false}` (the players' page), in a 1200 px column. `vite.config.mjs` takes the tree's own
+   `vite.config.js` by `mergeConfig` with `root` the harness folder, `publicDir` the tree's `public`, `cacheDir` one per
+   server (two servers sharing one cache fail), the alias, and `server.fs.allow` the tree, the harness and
+   `node_modules`; the harness folder holds a symlink `node_modules` to the checkout's. Two servers: `REPO=<old>` on
+   5301, `REPO=<checkout>` on 5302. A Playwright script (`require('playwright')`, the container's own browser) takes the
+   panel `[id$="-panel-overview"]` (another tab: click its tab first, or read its panel by id) at 1366 (scale 1) and 390
+   (scale 2), motion reduced, records console errors, and sets OLD beside NEW on one page for one file a pair.
+   Look at every picture; a fault is a find.
+5. At each push: STATE current; the measure in a few lines in the message that carries the push; the pictures to the
+   chair. At the close: `tests/lint` and `tests/design` whole, against the base lists here.

@@ -171,6 +171,12 @@ const RULED = Object.freeze({
     'card — a category fold: its head, then the service entries of that category inside it (the switch, T-19).',
   'src/components/new/tabs/InstitutionsTab.jsx :: houses':
     'card — an InstitutionCard: the house, its badge and category, what it is, and the doors to its services beneath (X-35).',
+  // THE OVERVIEW IN THE NEW LOOK (LOOK SUMMARY 1, 2026-12-14): the tensions are the kit's entries, and the woven
+  // paragraphs' words run with their links in one line.
+  'src/components/new/tabs/OverviewTab.jsx :: hist.currentTensions?':
+    'prose (a tension entry): its sentence as the lead, then the parties in one comma line.',
+  'src/components/new/tabs/OverviewTab.jsx :: segments':
+    'inline-run (one woven paragraph): its words and its entity links run inline (OverviewMentions, as MentionText).',
   'src/components/new/tabs/PlotHooksTab.jsx :: groups':
     'card — a source-page section: the page caption and the hook cards that grow from it.',
   // THE TRIM (the owner, 2026-11-01, ODQ §934.103): the per-hook `hooks` site became the

@@ -70,6 +70,11 @@ afterEach(() => { cleanup(); });
  * children only while open, so the host element is what "inside the fold" means.
  */
 function foldOf(container, title) {
+  // THE KIT'S SECTION FOLD (LOOK SUMMARY 1, 2026-12-14): a rebuilt tab folds a section as a <details> whose summary is the
+  // head, spelled in the owner's case (deviceChoices :: headCase); it is open on first paint where `open` is set.
+  const kit = [...container.querySelectorAll('details.lk-secfold')]
+    .find((d) => (d.querySelector('summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
+  if (kit) return { button: kit.querySelector('summary'), host: kit, open: kit.open === true };
   const button = [...container.querySelectorAll('button')].find((b) => (b.textContent || '').includes(title));
   if (!button) return null;
   return { button, host: button.closest('div'), open: button.getAttribute('aria-expanded') === 'true' };
