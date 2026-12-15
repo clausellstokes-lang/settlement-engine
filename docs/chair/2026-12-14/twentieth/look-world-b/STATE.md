@@ -4,7 +4,7 @@ The lane `lane/look-world-b-2026-12-14`. LOOK WORLD B 3, a builder of the twenti
 seated at about 08:40 UTC on 2026-12-15 at `8eb7a81c77fb74aac132abd5a36a2801781be48b` (LOOK WORLD B 2's close). Start
 file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-WORLD-B-3.txt` on the chair's record at `53523cc8438c`, sha256
 `8f482fc1...944e`, matched. Its surface: RUMORS AND NEWS, the last of the twenty-four tabs, unchained by T-49 point 12 (f).
-Written 09:00 UTC on 2026-12-15.
+Written 09:00 UTC on 2026-12-15; CLOSED 09:31 UTC.
 
 ## LOOK WORLD B 3: WHERE IT STANDS
 
@@ -14,8 +14,20 @@ Written 09:00 UTC on 2026-12-15.
   ROSE, owner boxes 1 to 8 on one town), `dossierWordsHold` 1, `nameListColumns` 2, `proseNumerics` 2,
   `observedShapeReaders` 6, `soakProseRepetition` 1, `playerFilesAtRest` 1 (case (f), the base's own, named at T-38).
   `houseChosenClausesOnPlayersPage` green.
-- UNIT 2, THE TAB: BUILT WHOLE (below), pushed in the commit that carries this STATE.
-- UNIT 3, THE CLOSE: NOT YET.
+- UNIT 2, THE TAB: BUILT WHOLE (below), pushed at `fd7f8bd3e5ac93c3c6cad3431e7c9ca15d166577`, the three gates green in
+  the hook.
+- UNIT 3, THE CLOSE (09:31 UTC): `OLD-NEW.md`'s Rumors section in words (no picture: the chair takes its own on its
+  joined preview).
+  - `tests/lint` and `tests/design` WHOLE at the tip: 286 files, 3,904 cases, 72 red in 36 files: LOOK WORLD B 2's
+    figures exactly (COMMON 16 (d)); no red names this lane's files. Raw colours: the exact budget (1121) green,
+    unchanged.
+  - THE FIRST PAINT (the entry's static JS closure from the built `index.html`, 8 files, each gzip level 9 and Brotli
+    quality 11 by node's zlib, summed; base `8eb7a81c7` and tip `fd7f8bd3e` built here): raw 1,307,895 at both (equal);
+    gzip 411,406 to 411,410 (rises 4); Brotli 344,416 to 344,430 (rises 14). THE MASKED PROOF (T-43 point 2 (a)): every
+    hashed file name masked to one token, the eight files compared byte for byte: EQUAL. The one file that differs
+    unmasked is the entry, and only in the hashed names of lazy parts in its preload list (the tab's own chunk among
+    them). By T-43 point 2 (a) the rise is written with that proof and is not a stop; for the one signing, below.
+  - The three gates passed in the hook at every push.
 
 ## RUMORS AND NEWS, THE MEASURE AND THE BUILD
 
@@ -64,6 +76,11 @@ base's ROSE row, owner boxes 1 to 8, is gone; boxes 1 to 0, pills 1 to 0, sizes 
 pages). THE SECURITY FILES: `houseChosenClausesOnPlayersPage` green before and after; `playerFilesAtRest` the base's one
 red alone, its Rumors row green. NO LINE UNDER THE SECURITY FOLDER CHANGED.
 
+## LOOK WORLD B 3: FOR THE OWNER
+
+No word moved (the walk). What changes for a person and the table of what the old tab did that the new one does not:
+`OLD-NEW.md`, the Rumors and News section.
+
 ## LOOK WORLD B 3: FOR THE JOINER (every file outside docs, a row a file)
 
 | File | What |
@@ -98,12 +115,17 @@ did not read; no id printed.
 - `tests/lint/sovereigntyLightingContract.walker.test.js`: the estate's test-file count moves by one more, this lane's
   one new unit test file (`tests/ui/rumorsLookMount.test.jsx`). Red at the base already. Not taken.
 - `tests/design/dossierDeviceCeilings.test.jsx`: rumors falls only (above). Not banked.
+- THE FIRST PAINT, by the masked proof (unit 3): raw 1,307,895 equal; gzip 411,406 to 411,410; Brotli 344,416 to
+  344,430; the masked bytes equal. Not taken: the one signing's.
+- `tests/lint/sovereigntyLightingContract.walker.test.js` reads 4,382 at this tip (4,381 at the base, pinned 3,996).
 
 ## LOOK WORLD B 3: NOT BUILT, BY NAME
 
-The close (unit 3): `OLD-NEW.md`'s Rumors section, the first paint by the masked proof, `tests/lint` and `tests/design`
-whole. No size pin names the Rumors tab's own lazy chunk (to be searched under `tests/build` at the close). No control a
-sample shows that the tab does not hold today is built (none met).
+Nothing of the tab. The proof pictures (T-41 point 4: the chair's own stand in). No size pin names the Rumors tab's own
+lazy chunk (searched under `tests/build`: none). No control a sample shows that the tab does not hold today is built
+(none met). The players' gain's control comes into the built tab afterwards (T-49 point 12 (f)), not this lane's. NOT
+BUILT AS AN OPTIONAL FOLLOW-UP: a browser case for the rule of thirty-six (T-40 point 4 (c)) on this tab; the kit's page
+gives it by the page's own room, as War's case measured.
 
 ## LOOK WORLD B 3: RESUME PLAN (for a successor on another account, alone)
 
@@ -111,10 +133,9 @@ sample shows that the tab does not hold today is built (none met).
    `-B-2.txt` and `-B-3.txt`, T-49 points 12 and 13, then every entry after T-49 that names LOOK WORLD B; then this file
    and `OLD-NEW.md`.
 2. Fetch this lane by name; `npm ci`. The base figures above are yours (COMMON 16 (d)).
-3. THE TAB IS WHOLE (unit 2). LEFT, UNIT 3, THE CLOSE: `OLD-NEW.md`'s Rumors section in words; the first paint's three
-   figures, base `8eb7a81c7` and tip built, by the masked proof (T-43 point 2 (a)); `tests/lint` and `tests/design`
-   whole once at the tip beside LOOK WORLD B 2's figures (72 red in 36 files); this STATE whole; the close line to the
-   chair.
+3. THE LANE IS WHOLE: Faith, War and Rumors and News built, each pushed, the close read. NOTHING IS LEFT OF THE
+   LANE'S SURFACES. A successor takes only what the chair's record names for it: the proof pictures if the chair asks
+   for them; a cure the joiner's merge asks of this lane's files.
 4. A base worktree for a walk: `git worktree add --detach <scratch>/base-wt 8eb7a81c7` with a link to `node_modules`; a
    walk is a temporary test file copied into each tree and removed, never committed.
 

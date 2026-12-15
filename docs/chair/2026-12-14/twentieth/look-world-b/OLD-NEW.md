@@ -68,3 +68,34 @@ WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT:
 
 Every control and function stays: "DM truth" opens and shuts on a press and is drawn only on the maker's own page, as
 before; the beliefs are drawn only there, as before; every name a sentence carries links as it did.
+
+## Rumors and News (`src/components/new/tabs/RumorsTab.jsx`) (LOOK WORLD B 3)
+
+A walk of the tab, old against new (the four faces; the realm's door shut and open; a campaign with a rumor ledger, one
+with none, no campaign; both of the realm's columns full, one empty, both empty; with and without the town's own rumors;
+with and without a save id; the folds shut and open: 160 walks), prints the same letters in the same order on every
+one, with the same test ids. On a reader's face the tab prints what it printed (the launch teaser's mark alone).
+
+What changes for a person: on the maker's page the Rumors and News tab is set as a page of the book, like the rebuilt
+tabs. The town's own rumors stand under the plain head "Rumors in <the town's name>", each rumor an entry: what is said,
+where it is heard, and "DM truth" as the kit's fold, shut until pressed. Where a campaign carries the realm's news, its
+two columns are two group labels, each with its count as before, and each rumor an entry: the headline, its freshness
+and distance run in after it, its detail and how far it is trusted beneath, and "DM truth" the kit's fold. No boxes,
+gold edges, dashed boxes or coloured words; every word stays. The launch teaser keeps its pill and its mark.
+
+Words that moved, old beside new: NONE.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT:
+
+| The old tab | The new tab |
+|---|---|
+| A card round each rumor (the town's own and the realm's); a tinted box round the realm's DM truth; a dashed box round an empty column's line; a card round the launch teaser | None: the paper, with space and the kit's hairlines between entries; an empty column's line a quiet line |
+| A gold edge round a major rumor of the realm's | The entry's one rubric rule |
+| "DM truth" in gold | The kit's fold, in the page's inks |
+| A rumor's freshness and distance set at the far right of its card's top line, held to one line | Run in after the headline, free to wrap |
+| The realm's two columns side by side where the page is wide | The two groups one after the other, at the page's measure |
+| A column's count at the far right of its title's line | After the title, as the group label's count |
+| Sizes floored for a phone by the old scale | The kit's five sizes |
+
+Every control and function stays: each "DM truth" opens and shuts on a press and is drawn only on the maker's own page,
+as before; the town's own rumors are drawn only there, as before; a reader's face draws the teaser alone, as before.
