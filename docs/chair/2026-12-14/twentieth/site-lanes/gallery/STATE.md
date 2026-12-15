@@ -464,6 +464,36 @@ fold's mark; (c) the count's word for one; (d) the card's 'Share' prints 'Copy l
 - The predecessor's base figures taken by name (N-96 (d)): GALLERY 10's unit (d) above (lint 65 and design 8, the
   join's own; the security folder: no case names or mounts the Gallery's list or hub; the first paint's figures).
 
+### UNIT (b), THE FOLD'S MARK (18:12 to 18:30 UTC)
+
+MEASURED: the list's seven folds of filters (`GallerySidebar.jsx`, `Fold`) are native folds whose summary the grammar
+draws as a list item (`siteGrammar.css`, `.sg .sg-filters summary { display: list-item }`), so the browser drew its own
+sideways marker. The phone's 'Filters' fold (mounted only at 900 px and under) is a plain button with `list-style:
+none` and the webkit marker hidden: IT DRAWS NO MARKER, read in the browser; nothing to do there. `.sg-filters` is drawn
+by the Gallery alone, but `siteGrammar.css` is a shared sheet: NOT OPENED.
+
+BUILT in the page's own sheet (`galleryPage.css`, loaded after the grammar's, so its rule outranks): THE SAME TWO GLYPHS
+IN THE PAGE'S OWN SHEET (the kit's rule could not be shared without loading `organicDevices.css` on the list and
+classing the folds as the dossier's, whose padding and rule would come with them): `.sg .sg-filters summary` a flex row,
+`list-style: none`, the webkit marker hidden; `::after` '▾' folded, `details[open] > summary::after` '▴' open, in
+Nunito and the secondary ink. THE MARK STANDS AT THE ROW'S RIGHT END (chosen: the column of folds reads as one ruled
+list, and the marks line up at the column's edge as the section heads' do across the dossier; today's left place was
+the browser's list marker). No word moved.
+
+RED FIRST: `tests/design/galleryFoldMark.test.jsx` (new, six cases: the kit's pair read; the browser's marker not drawn
+and the mark at the right end; folded '▾', open '▴', equal to the kit's and no sideways triangle in the sheet; the
+page's sheet loaded after the grammar's; the phone's fold draws no marker; the folds mounted, Size open on an applied
+value and Terrain folded, each meeting its rule's selector): RED ON THE BASE 2 of 6; green after. THE PLANT: the open
+rule's mark set to '▸': 1 red; restored, `galleryPage.css` sha256 equal (`sha256sum -c`: OK).
+READ IN A REAL BROWSER (the container's chromium, a scratch page holding the two sheets and the folds' markup, at 1,440
+and 390): folded summary `::after` "▾", open "▴", display flex, list-style none; the phone fold's summary inline-flex,
+no `::after`, no marker.
+BY NAME AFTER: `galleryFoldMark`, `siteGrammarSheet`, `galleryListGuards`: 68 passed, 2 skipped (build-only), none
+red. `mutationCoverageManifest`: the new file's rationale entry added (`scripts/mutation-coverage-manifest.json`); the
+case's remaining red rows are the join's own (the security folder's served-record files), as at GALLERY 10's close.
+`negativeAssertionAnchor.walker`: the new file is not in its message (its reds the join's own two files).
+`tests/security`: no line changed.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -515,7 +545,7 @@ fold's mark; (c) the count's word for one; (d) the card's 'Share' prints 'Copy l
    which now also sets "More collections" on a hub at 12 px), for the type floor's lane; `GalleryCard.jsx`, left with
    no caller (remove only on a ruling); then the strict pass's unit D when the page's look stands joined.
 11. SITE-PAGE GALLERY 11 (seated 2026-12-15 at eee66a9b97a6) HOLDS FOUR UNITS FOUND BY THE CHAIR AND THE OWNER ON THE
-   JOINED BUILD, in this order, each pushed alone: (a) THE BASE: DONE (above). (b) THE FOLD'S MARK: the list's folds of
+   JOINED BUILD, in this order, each pushed alone: (a) THE BASE: DONE (above). (b) THE FOLD'S MARK: DONE (above). WAS: the list's folds of
    filters (and the phone's 'Filters' fold if it draws a marker) draw ONE PAIR, the dossier's section heads' pair
    (`src/styles/organicDevices.css`, `.lk-secfold__summary::after`): the small up triangle while open, the small down
    triangle while folded, never a sideways one, the browser's own marker not drawn; red first by a design case; one

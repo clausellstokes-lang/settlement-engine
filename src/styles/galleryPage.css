@@ -33,6 +33,12 @@
 /* filters at the left, the list at the right (desk); filters behind one fold (phone) */
 .sg .gx-browse { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-7); align-items: start; }
 .sg .gx-side .sg-filters ul { columns: 1; }
+/* each fold's mark: the site's one pair, the dossier's section heads' (organicDevices.css, .lk-secfold__summary::after),
+   at the row's right end; the browser's own sideways marker not drawn (SITE-PAGE GALLERY 11, unit (b)) */
+.sg .sg-filters summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); list-style: none; }
+.sg .sg-filters summary::-webkit-details-marker { display: none; }
+.sg .sg-filters summary::after { content: '▾'; font-family: 'Nunito', system-ui, sans-serif; color: var(--oc-ink-secondary); }
+.sg .sg-filters details[open] > summary::after { content: '▴'; }
 .sg .gx-cap { text-transform: capitalize; }
 .sg .gx-count { margin: 0 0 var(--space-4); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
 .sg .gx-count:focus { outline: 2px solid var(--sf-focus); outline-offset: 2px; }

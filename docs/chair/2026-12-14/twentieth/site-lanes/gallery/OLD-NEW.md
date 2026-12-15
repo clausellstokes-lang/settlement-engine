@@ -46,6 +46,13 @@ No word a visitor reads changed on a hub in this unit.
 - Nothing else: the link back, the title, the line under it, the count, the cards' vote, Share and opening, the
   sign-in notice on a vote, Load more, the fourteen links and the not-found's way onward all stand and do what they did.
 
+## SITE-PAGE GALLERY 11: the four things found on the joined build (2026-12-15)
+
+- THE FOLD'S MARK (unit (b)): each group of filters at the left of the list (Size, Terrain, Magic, Culture, Prosperity,
+  Surface, and Yours when signed in) drew the browser's own sideways triangle before its name. It now draws the site's
+  one pair, the dossier's section heads': a small down triangle at the row's right end while the group is folded, a
+  small up triangle while it is open. The phone's one "Filters" fold drew no marker and still draws none. No word moved.
+
 ## The pictures (the new form only; for the seat's own eye, none goes to the owner)
 
 - `pictures/new-empty-1440.png`: the empty gallery at 1,440: the line, "Dismiss" beside it, "Forge your own".
