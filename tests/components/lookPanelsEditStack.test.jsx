@@ -128,3 +128,44 @@ describe('the provenance block (ProvenanceBlock.jsx) in the new look', () => {
     expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
   });
 });
+
+describe('the edit of names (SettlementDetailEditNames.jsx) in the new look', () => {
+  const SETTLEMENT = {
+    name: 'Stoneford',
+    npcs: [{ id: 'n1', name: 'Wren Ashdown', role: 'Miller' }],
+    powerStructure: { factions: [{ faction: 'Merchant Guild', category: 'economy' }] },
+  };
+  async function mount(extra = {}) {
+    const EditNames = (await import('../../src/components/settlementDetail/SettlementDetailEditNames.jsx')).default;
+    const props = { settlement: SETTLEMENT, editNamesOpen: true, setEditNamesOpen: vi.fn(), editingName: null,
+      setEditingName: vi.fn(), editDraft: '', setEditDraft: vi.fn(), isCanonLocked: false, handleApplyRename: vi.fn(),
+      ...extra };
+    const view = render(<EditNames {...props} />);
+    return { view, props, page: view.container.firstChild };
+  }
+
+  test("a page of the kit: its fold a verb of the kit, the kit's group labels, a ruled line a name; no box", async () => {
+    const { view, page, props } = await mount();
+    expect(page.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    const fold = view.getByRole('button', { name: /Edit Names/ });
+    expect(fold.classList.contains('lk-verb')).toBe(true);
+    expect(fold.getAttribute('aria-expanded')).toBe('true');
+    expect(fold.textContent).toContain('Names of people and powers only');
+    expect([...page.querySelectorAll('h3.lk-group')].map((h) => h.textContent)).toEqual(['NPCs', 'Powers']);
+    expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
+    expect(page.textContent).toContain('Wren Ashdown');
+    expect(page.textContent).toContain('Merchant Guild');
+    fireEvent.click(fold);
+    expect(props.setEditNamesOpen).toHaveBeenCalled();
+  });
+
+  test('a rename opens its field; Save applies it; the refusal is said under the row', async () => {
+    const { view, props } = await mount({ editingName: { type: 'npc', id: 'n1', oldName: 'Wren Ashdown' }, editDraft: 'Ada',
+      renameRefusal: { id: 'n1', line: 'That name is taken.' } });
+    expect(view.getByRole('textbox', { name: 'Rename NPC Wren Ashdown' })).toBeTruthy();
+    expect(view.getByRole('alert').textContent).toBe('That name is taken.');
+    fireEvent.click(view.getByRole('button', { name: 'Save' }));
+    expect(props.handleApplyRename).toHaveBeenCalledWith('npc', 'n1', 'Wren Ashdown', 'Ada');
+  });
+});
