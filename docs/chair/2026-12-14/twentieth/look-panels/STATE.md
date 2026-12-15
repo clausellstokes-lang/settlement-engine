@@ -255,7 +255,18 @@ Parts 4 to 9 of the table, in that order. Toast (no importer).
 
 A successor on another account starts alone from here. Read COMMON-TWENTIETH, `prompts/START-LOOK-PANELS-2.txt` and what
 it points to, and the chair's entries naming LOOK PANELS 2 (T-41 point 6, T-42 points 4 (c), (d), 5 (d), T-43 point 6
-(c) and after) on `lane/chair-2026-11-08`. Fetch this branch; `npm ci`; base figures above (N-96 (d)). DONE: P2-1, P2-2 (the dialog, and the card of next steps' close through it), P2-3a (the card); the close's reads (above). FIRST, THE STOP AT THE FIRST PAINT as the chair rules it (above: the cure proposed, or the signing). NEXT,
+(c) and after) on `lane/chair-2026-11-08`. Fetch this branch; `npm ci`; base figures above (N-96 (d)). DONE: P2-1, P2-2 (the dialog, and the card of next steps' close through it), P2-3a (the card); the close's reads (above). FIRST, THE STOP AT THE FIRST PAINT as the chair rules it (above: the cure proposed, or the signing). THE CHAIR'S
+MESSAGES OF 05:30 AND 06:07 UTC (T-45; read at the close, not begun, the line spent): P2-2 TAKEN; the launch dialog's
+"Close" SIGNED. THEN, IN THIS ORDER, BEFORE THE LIST BELOW: (i) THE QUOTATION'S PART `primitives/CardVoice.jsx` (T-45
+point 1 (b)): to the kit's quotation form as the look's samples draw a quoted line (the kit's one face and size for a
+quotation, never under the tab's own floor; no box, stripe or fill; every word, who is quoted and when it shows
+unchanged); MEASURE FIRST its callers by file with the size and face each draws today (People, Institutions, Power,
+Traditions); red first with one plant; each caller's test file by name before and after; the security folder's cases
+that mount a caller on a reader's page by name before and after, no line there changed. (ii) THE SHARED ICON BUTTON'S
+TABLE by message to the chair (file, mark, spoken name, the word the rule gives), its rows' count only. (iii) THE CARD
+OF A REGENERATION'S CHANGES `primitives/RegenerationDeltaCard.jsx` (mounted by the versions' comparison panel and the
+session notices): form alone, NO WORD MOVES (a file of the security folder names its words; its cases by name before
+and after). NEXT,
 in order, each a commit of its own, red first in `tests/components/lookPanels<Part>.test.jsx` with one plant:
 1. (DONE) THE DIALOG AND ITS CLOSE (`primitives/Dialog.jsx`, `DialogClose`): rebuilt once; the close prints "Close" (its spoken
    name unchanged); the map's callers (`map/WorldMapOverlays.jsx`, `MapOverlay.jsx`, `map/AutoplacementConsent.jsx`,
