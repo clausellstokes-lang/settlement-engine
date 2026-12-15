@@ -15,7 +15,7 @@
  * "export is a free-tier capability, TIER_GATE.free.export === true" — was
  * REVERSED by the owner ruling of 2026-07-13 ("only premium exports freely;
  * free pays $2.99 per dossier"). `TIER_GATE.free.export` is now `false`
- * (store/authSlice.js) and SettlementDetail.jsx routes the "Export Dossier"
+ * (store/authSlice.js) and SettlementDetail.jsx routes the "Export dossier"
  * button through `resolveExportAccess`, so a free-tier click opens the
  * per-settlement purchase modal ("Unlock all exports for this settlement ·
  * $2.99") instead of the ExportSheet. The spec was matching that PAYWALL by
@@ -117,7 +117,7 @@ async function savedDossierExportButton(page) {
   expect(savedId, 'save id not found').toBeTruthy();
 
   await page.goto(`/settlements/${encodeURIComponent(savedId)}`);
-  const openExport = page.getByRole('button', { name: /Export Dossier|Building PDF/i });
+  const openExport = page.getByRole('button', { name: /Export dossier|Building PDF/i });
   await expect(openExport).toBeVisible({ timeout: 15_000 });
   return openExport;
 }
@@ -138,7 +138,7 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
 
     const teaser = page.getByRole('dialog', { name: 'Available at launch' });
     await expect(teaser).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByRole('dialog', { name: 'Export Dossier' }), 'the variant picker never opens behind the teaser').toHaveCount(0);
+    await expect(page.getByRole('dialog', { name: 'Export dossier' }), 'the variant picker never opens behind the teaser').toHaveCount(0);
 
     await teaser.getByRole('button', { name: 'OK', exact: true }).click();
     await expect(teaser).toHaveCount(0);
@@ -160,8 +160,8 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
     // ⚠ NAMED EXACTLY, never /Export/i: the loose regex also matched the
     // "Unlock all exports for this settlement · $2.99" purchase modal, so the
     // dialog assertion below could pass on a sheet that has no variant CTA at
-    // all. 'Export Dossier' is ExportSheet.jsx's own aria-labelledby title.
-    const sheet = page.getByRole('dialog', { name: 'Export Dossier' });
+    // all. 'Export dossier' is ExportSheet.jsx's own aria-labelledby title.
+    const sheet = page.getByRole('dialog', { name: 'Export dossier' });
     await expect(sheet).toBeVisible({ timeout: 10_000 });
     const commit = sheet.getByRole('button', { name: /^Export (Draft Brief|Canon Dossier|Timeline Packet)$/ });
     await expect(commit).toBeVisible();

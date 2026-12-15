@@ -133,7 +133,7 @@ test.describe('Tier 3.7 Flow C — signed-in save journey', () => {
     //    which renders the dossier chrome (name heading + Export action).
     await page.goto(`/settlements/${encodeURIComponent(saved.id)}`);
     await expect(page.getByText(saved.name, { exact: false }).first()).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByRole('button', { name: /Export Dossier|Building PDF/i })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('button', { name: /Export dossier|Building PDF/i })).toBeVisible({ timeout: 15_000 });
     // the saved page's way back is the site's own "Library" (the bar draws none since the owner's words of 2026-12-15, X-2 point 3 (a))
     await expect(page.locator('.lk-db')).toBeVisible();
     await expect(page.locator('header, nav').getByRole('button', { name: 'Library', exact: true }).filter({ visible: true }).first()).toBeVisible();

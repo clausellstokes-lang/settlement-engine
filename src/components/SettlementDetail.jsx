@@ -482,11 +482,8 @@ export default function SettlementDetail({
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
       <style>{'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}</style>
-      {/* THE HEAD STRIP IS DRAWN IN NEITHER MODE (the twentieth chair's T-49 point 9 (g), T-51 point 1 (i); DRAFT ACTIONS 4 and 6): the bar
-          holds the way back, the name, the steps and the strip's two states; edit mode's verbs stand in the bookmarks' box
-          (organic/editModeVerbs.jsx, handed below as `editVerbs`). Mark Canon and Reset live inside the phase badge with their own
-          confirms and cannot reach the box without a change to that file: in edit mode the badge stands whole on this one line. */}
-      {editMode && <div style={{marginBottom:16}}><PhaseBadge /></div>}
+      {/* THE HEAD STRIP IS DRAWN IN NEITHER MODE (T-49 point 9 (g), T-51 point 1 (i); DRAFT ACTIONS 4, 6 and 7): edit mode's verbs,
+          Mark Canon and Reset among them, stand in the bookmarks' box (organic/editModeVerbs.jsx); the phase chip in the bar, both modes. */}
 
       {/* W-Session — the run-of-play takeover. Mounted once (outside the
           editMode fork) following the TableView doctrine: flag-gated, lazy,
@@ -733,7 +730,7 @@ export default function SettlementDetail({
         saveId={saveId}
         authTier={authTier}
         phase={phase}
-        narrated={narrated} editedCount={editedCount} chip={editMode ? null : <PhaseBadge chipOnly />}
+        narrated={narrated} editedCount={editedCount} chip={<PhaseBadge chipOnly />}
         toggleEditMode={toggleEditMode}
         openExportSheet={() => { setPdfError(null); setExportSheetOpen(true); }}
         onRenameSettlement={handleRenameSettlement}

@@ -37,8 +37,11 @@ const COLORS = {
  *   2026-07-22): the verbs live in the Actions panel now, so the header keeps only
  *   nav + identity + status chips. Edit mode passes chipOnly=false to keep the
  *   inline Mark Canon / Reset affordance where the Actions rail is not shown.
+ * @param {any} [props.verbs=null]  THE VERBS ALONE (a prop of form, the twentieth chair's grant of 16:03 UTC on 2026-12-15, X-2
+ *   point 3 (d)): given a control, the badge draws only Mark Canon (a draft) or Reset (canon, not clock-bound) with it, each with its
+ *   own confirm, handler, gate and words, and no chip (the dossier's bookmarks hand their line, organic/editModeVerbs.jsx).
  */
-export default function PhaseBadge({ chipOnly = false }) {
+export default function PhaseBadge({ chipOnly = false, verbs: Verb = null }) {
   const mobile = useIsMobile();
   const phase     = useStore(s => s.phase);
   const canonize  = useStore(s => s.canonize);
@@ -78,6 +81,45 @@ export default function PhaseBadge({ chipOnly = false }) {
     setConfirmAction(null);
     uncanonize();
   };
+
+  const confirms = (
+    <>
+      <ConfirmDialog
+        open={confirmAction === 'canonize'}
+        tone="warning"
+        title="Mark settlement as canon?"
+        body="Future changes will be logged as in-world events with timeline entries."
+        confirmLabel={t('canon.markCanon')}
+        onConfirm={confirmCanonize}
+        onCancel={() => setConfirmAction(null)}
+      />
+      <ConfirmDialog
+        open={confirmAction === 'reset'}
+        tone="danger"
+        title="Reset to draft?"
+        body={`This will discard ${eventCount} timeline entr${eventCount === 1 ? 'y' : 'ies'} and cannot be undone.`}
+        confirmLabel="Reset"
+        onConfirm={confirmReset}
+        onCancel={() => setConfirmAction(null)}
+      />
+    </>
+  );
+
+  if (Verb) {
+    return (
+      <>
+        {phase === 'draft' && (
+          <Verb variant="gold" size="sm" onClick={onCanonize} title="Mark as canon. Start tracking in-world events on a timeline">
+            {t('canon.markCanon')}
+          </Verb>
+        )}
+        {phase === 'canon' && !clockBound && (
+          <Verb variant="danger" size="sm" onClick={onReset} title="Reset to draft and clear the event timeline">Reset</Verb>
+        )}
+        {confirms}
+      </>
+    );
+  }
 
   return (
     <>
@@ -133,24 +175,7 @@ export default function PhaseBadge({ chipOnly = false }) {
           </span>
         )}
       </div>
-      <ConfirmDialog
-        open={confirmAction === 'canonize'}
-        tone="warning"
-        title="Mark settlement as canon?"
-        body="Future changes will be logged as in-world events with timeline entries."
-        confirmLabel={t('canon.markCanon')}
-        onConfirm={confirmCanonize}
-        onCancel={() => setConfirmAction(null)}
-      />
-      <ConfirmDialog
-        open={confirmAction === 'reset'}
-        tone="danger"
-        title="Reset to draft?"
-        body={`This will discard ${eventCount} timeline entr${eventCount === 1 ? 'y' : 'ies'} and cannot be undone.`}
-        confirmLabel="Reset"
-        onConfirm={confirmReset}
-        onCancel={() => setConfirmAction(null)}
-      />
+      {confirms}
     </>
   );
 }

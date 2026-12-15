@@ -95,15 +95,15 @@ const CONTROLS = {
     fireEvent.click(screen.getByRole('button', { name: /Books and export/ }));
     return { control: screen.getByRole('menuitem', { name: new RegExp(`^${name}`) }), label: name, fired: () => track.mock.calls.length };
   }])),
-  'SettlementDetailActions :: Export Dossier': () => {
+  'SettlementDetailActions :: Export dossier': () => {
     const onOpenExportSheet = vi.fn();
     render(<SettlementDetailActions settlement={SETTLEMENT} saveId="s1" canEdit editMode toggleEditMode={() => {}} exportAllowed exporting={false} onOpenExportSheet={onOpenExportSheet} />);
-    return { control: screen.getByRole('button', { name: /^Export Dossier/ }), label: 'Export Dossier', fired: () => onOpenExportSheet.mock.calls.length };
+    return { control: screen.getByRole('button', { name: /^Export dossier/ }), label: 'Export dossier', fired: () => onOpenExportSheet.mock.calls.length };
   },
   'NextActionRail :: Export rung': () => {
     const onExport = vi.fn();
     render(<NextActionRail settlement={SETTLEMENT} save={{ id: 's1' }} handlers={{ onExport }} canEdit />);
-    return { control: screen.getByRole('button', { name: /^Export Dossier/ }), label: 'Export Dossier', fired: () => onExport.mock.calls.length };
+    return { control: screen.getByRole('button', { name: /^Export dossier/ }), label: 'Export dossier', fired: () => onExport.mock.calls.length };
   },
   'ExportDraftButton :: Export PDF': () => {
     render(<ExportDraftButton />);

@@ -7,8 +7,7 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import { t } from '../../copy/index.js';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
-import { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
-import { Verb } from './Devices.jsx';
+import { ActionLine } from './ActionLine.jsx';
 import SectionList from './SectionList.jsx';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
@@ -88,6 +87,12 @@ function barsOver(frame) {
 }
 /** THE SPOT'S OFFSET BELOW THE DARK BAR'S FOOT, in px (X-2 point 3 (b) (iii)): ONE NAMED VALUE, changed by a later order in this line. */
 export const BM_SPOT_OFFSET = 0;
+/**
+ * THE BOX'S WIDTH (the chair's ruling of 20:17 UTC on 2026-12-15 on S3): the width its lines need, up to this many rem, wherever the
+ * margin beside the dossier's sheet holds it, so that it covers nothing of the sheet; where the margin cannot, the box keeps its least
+ * width (dossierRail.css `--lk-bm-box`, 12rem). The sheet's own place and width do not change.
+ */
+export const BM_BOX_MOST_REM = 13.5;
 
 function placeUnderBar(frame, rail) {
   if (!frame) return;
@@ -103,7 +108,7 @@ function placeUnderBar(frame, rail) {
   // height are handed to the sheet, which holds the box there from the first pixel of scroll (dossierRail.css). Where it does not fit
   // and holds no list to scroll, its body scrolls inside it.
   const column = frame.querySelector('.lk-sl-column');
-  if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at']) frame.style.removeProperty(p); return; }
+  if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w']) frame.style.removeProperty(p); return; }
   const rest = column.getBoundingClientRect().top + window.scrollY;
   const card = frame.closest('.lk-dossier-card'); // the card clips the box: it never stands above the card's own top
   const cardTop = card ? card.getBoundingClientRect().top + window.scrollY : 0;
@@ -123,6 +128,16 @@ function placeUnderBar(frame, rail) {
   });
   if (feet.length) frame.style.setProperty('--lk-bm-at', `${Math.max(...feet) + BM_SPOT_OFFSET}px`);
   else frame.style.removeProperty('--lk-bm-at');
+  // THE BOX'S WIDTH, before its height is read: the margin on the box's own side of the sheet, between the least width and the most.
+  const sheet = frame.closest('.lk-sheet-place') ?? frame.closest('.lk-dossier-card');
+  if (sheet) {
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const given = getComputedStyle(rail).getPropertyValue('--lk-bm-box').trim();
+    const least = (parseFloat(given) || 12) * (given.endsWith('px') ? 1 : rem);
+    const s = sheet.getBoundingClientRect();
+    const margin = frame.classList.contains('lk-dr-frame--right') ? document.documentElement.clientWidth - s.right : s.left;
+    frame.style.setProperty('--lk-bm-w', `${Math.min(BM_BOX_MOST_REM * rem, Math.max(least, margin))}px`);
+  }
   rail.style.maxHeight = 'none';
   const whole = rail.offsetHeight;
   rail.style.maxHeight = '';
@@ -144,20 +159,31 @@ function Head({ part, words, open, onPress }) {
   );
 }
 
-/** The export's verb inside the live launch teaser: the teaser's state said in the kit's note, its popup carried. */
-function GatedVerb({ launch = false, 'aria-haspopup': haspopup, ...verb }) {
-  return <Verb {...verb} launch={launch} haspopup={haspopup} note={launch ? AVAILABLE_AT_LAUNCH : null} />;
+/** The export's line inside the live launch teaser: the teaser's state ("At launch") said on the line, its popup carried. */
+function GatedLine({ launch = false, 'aria-haspopup': haspopup, 'data-launch-gated': _gated, ...line }) {
+  return <ActionLine {...line} launch={launch} aria-haspopup={haspopup} />;
 }
 
-/** The actions, one line each: `place` names the copy (the rail's, or the row's menu), so that each description has its own id. */
+/** A rung the live panel locks for launch (NextActionRail.jsx `lockForLaunch`): inert, its explanation a node carrying the pill. */
+const lockedForLaunch = (a) => !!a.disabled && !!a.hint && typeof a.hint === 'object';
+
+/**
+ * The actions, one line each (organic/ActionLine.jsx, S3): `place` names the copy (the rail's, or the row's menu), so that each
+ * line's own ids differ. A running action prints its progress words on its line where its price stood.
+ */
 function Verbs({ acts, place }) {
   return (
     <ul className="lk-dr__verbs">
       {acts.map((a) => {
-        const verb = { id: place === 'rail' ? a.id : `${a.id}-${place}`, onAction: a.onAction, main: a.main, hint: a.hint, disabled: a.disabled, busy: a.busy, pressed: a.pressed, launch: a.launch, note: a.launch ? AVAILABLE_AT_LAUNCH : null, children: a.words };
+        const launch = !!a.launch || lockedForLaunch(a);
+        const line = {
+          id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: a.onAction, words: a.words,
+          hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : null, running: !!a.busy, launch,
+          disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed,
+        };
         return (
           <li key={a.id} className={a.busy ? 'lk-dr__act lk-dr__act--busy' : 'lk-dr__act'}>
-            {a.node ?? (a.gate ? <LaunchGatedExport block><GatedVerb {...verb} /></LaunchGatedExport> : <Verb {...verb} />)}
+            {a.node ?? (a.gate ? <LaunchGatedExport block><GatedLine {...line} /></LaunchGatedExport> : <ActionLine {...line} />)}
           </li>
         );
       })}
@@ -206,13 +232,14 @@ export default function DossierRail({ name, names = null, children, settlement, 
     // EDIT MODE's two paid verbs, by its own states (DossierNarrativeButtons.jsx): no narrative and none running, the first
     // narration; a first narration running, the same verb busy with the progress words; else the narration again. THE AI'S ACT
     // HAS ONE NAME (FRAME WORDS 1, W6): their words are the read mode's two rungs' own keys, with edit mode's cost.
+    // THE PRICE ON THE LINE (S3 form, DRAFT ACTIONS 7 unit (c)): edit mode's cost, "N credits", stands after the words in the quiet ink.
     if (narrativeEnabled) {
-      const costLabel = isConfigured ? ` (${getCost('narrative')} credits)` : '';
+      const price = isConfigured ? `${getCost('narrative')} credits` : null;
       const weaving = aiLoading && !aiRegenerating;
       const regenerating = aiLoading && aiRegenerating;
       acts = [(!aiSettlement && !aiLoading) || weaving
-        ? { id: 'edit-generate', words: `${t('ai.polishCta')}${costLabel}`, onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Narrating…') : null }
-        : { id: 'edit-regenerate', words: `${t('ai.regenerateCta')}${costLabel}`, onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Narrating…') : null }];
+        ? { id: 'edit-generate', words: t('ai.polishCta'), onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Narrating…') : price }
+        : { id: 'edit-regenerate', words: t('ai.regenerateCta'), onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Narrating…') : price }];
     }
     // THE HEAD STRIP'S VERBS (T-51 point 1 (i)): Stop Editing first, then the narrative's verb above, then the rest in the ruled order.
     if (editVerbs) acts = editModeActs({ ...editVerbs, purchasesAreOpen }, acts);
@@ -265,7 +292,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     window.addEventListener('resize', measure);
     document.addEventListener('animationend', measure, true); // an arrival's lay-down moves the tab by transform, which no size shows
     const frame = frameEl.current;
-    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at']) frame?.style.removeProperty(p); };
+    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w']) frame?.style.removeProperty(p); };
   }, [measure]);
   // THE RIGHT SIDE'S ROOM (line (j)): the panel ends short of the window's lower right corner (the scroll buttons, the card of
   // next steps) wherever its top stands, so the part hands the sheet that top as the page scrolls.

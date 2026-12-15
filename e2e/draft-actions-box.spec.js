@@ -54,7 +54,7 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     test.setTimeout(180_000);
   });
 
-  test('(1)(2) at 1,440: no row under the card; the save first and filled in the box, topmost; a press saves', async ({ page }) => {
+  test('(1)(2) at 1,440: no row under the card; the save first in the box, a line like every other, topmost; a press saves', async ({ page }) => {
     await madeDraft(page, DESK, FREE);
     const actions = page.locator('aside.lk-dr .lk-dr__actions');
     const save = actions.getByRole('button', { name: /^Save to Library$/ });
@@ -62,10 +62,11 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     const row = await rowControls(page);
     expect(row.length, 'positive control: the save is on the page').toBeGreaterThan(0);
     expect(row.filter((c) => !c.inBookmarks), 'no control of the row outside the bookmarks').toEqual([]);
-    const drawn = await actions.locator('button').evaluateAll((bs) => bs.map((b) => ({ words: b.textContent.trim(), fill: getComputedStyle(b).backgroundColor })));
+    // S3 (X-4 point 2 (c)): the save is a line like every other, no filled button (it was "the one filled control"); the lines'
+    // own presses are read (a line's help mark is no action)
+    const drawn = await actions.locator('.lk-act__press').evaluateAll((bs) => bs.map((b) => ({ words: b.textContent.trim(), fill: getComputedStyle(b).backgroundColor })));
     expect(drawn[0].words).toBe('Save to Library');
-    expect(drawn[0].fill, 'the save is filled').not.toBe('rgba(0, 0, 0, 0)');
-    for (const d of drawn.slice(1)) expect(d.fill, `${d.words}: a plain line`).toBe('rgba(0, 0, 0, 0)');
+    for (const d of drawn) expect(d.fill, `${d.words}: a plain line`).toBe('rgba(0, 0, 0, 0)');
     // the purchase control's waiting line is not drawn beside the save where a save is possible (the chair's T-39 point 5 (b))
     expect(drawn.map((d) => d.words)).not.toContain('Save this settlement first');
     expect(await topmost(save), 'the save is topmost at its centre').toBe(true);
@@ -73,9 +74,10 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     await expect(actions.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   });
 
-  test('(2) at 1,440 a visitor\'s save is the door to a free account', async ({ page }) => {
+  test('(2) at 1,440 a visitor\'s save reads "Save to Library" and its press opens the sign-in', async ({ page }) => {
     await madeDraft(page, DESK);
-    const door = page.locator('aside.lk-dr .lk-dr__actions').getByRole('button', { name: 'Save with a free account' });
+    // X-4 point 2 (c): signed out the line reads as the signed-in save reads ("Save with a free account" before S3)
+    const door = page.locator('aside.lk-dr .lk-dr__actions').getByRole('button', { name: 'Save to Library', exact: true });
     await expect(door).toBeVisible();
     expect((await rowControls(page)).filter((c) => !c.inBookmarks)).toEqual([]);
     await door.click();
@@ -87,7 +89,7 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     expect((await rowControls(page)).filter((c) => !c.inBookmarks), 'no control of the row outside the bookmarks').toEqual([]);
     const more = page.locator('.lk-dr-row__more');
     await more.locator('summary').click();
-    const first = more.locator('.lk-dr-row__menu button').first();
+    const first = more.locator('.lk-dr-row__menu .lk-act__press').first();
     await expect(first).toBeVisible();
     await expect(first).toHaveText('Save to Library');
     await first.click();
@@ -116,7 +118,8 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
       await expect(more).toHaveJSProperty('open', false);
       for (const w of words) await expect(more.getByRole('button', { name: w, exact: true }), `${w}: folded away`).toBeHidden();
       await more.locator('summary').click();
-      const drawn = await more.locator('.lk-dr-row__menu button').evaluateAll((bs) => bs.map((b) => b.textContent.trim()));
+      // the lines' own presses (S3): a line's help mark ("?") is no action
+      const drawn = await more.locator('.lk-dr-row__menu .lk-act__press').evaluateAll((bs) => bs.map((b) => b.textContent.trim()));
       expect(drawn, 'the order: the save first').toEqual(words);
       for (const w of words) {
         const c = more.getByRole('button', { name: w, exact: true });
@@ -148,10 +151,10 @@ test.describe('EVERY LINE OF A MADE DRAFT\'S ACTIONS STANDS INSIDE THE BOX', () 
     const hb = holder.getBoundingClientRect(); const hs = getComputedStyle(holder);
     const col = { l: hb.left + parseFloat(hs.borderLeftWidth) + parseFloat(hs.paddingLeft), r: hb.right - parseFloat(hs.borderRightWidth) - parseFloat(hs.paddingRight) };
     return [...list.querySelectorAll(':scope > li')].filter((li) => li.getBoundingClientRect().height > 0).map((li) => {
-      const parts = [...li.querySelectorAll('button, .lk-verb__note')].filter((el) => el.getBoundingClientRect().width > 0);
+      const parts = [...li.querySelectorAll('.lk-act__press, .lk-act__state, .lk-act__help')].filter((el) => el.getBoundingClientRect().width > 0);
       const l = Math.min(...parts.map((el) => el.getBoundingClientRect().left)); const r = Math.max(...parts.map((el) => el.getBoundingClientRect().right));
-      const cut = [li, ...li.querySelectorAll('.lk-verbline, button')].some((el) => el.scrollWidth > el.clientWidth + 1);
-      return { words: (li.querySelector('button')?.textContent || '').trim(), inside: l >= col.l - 0.5 && r <= col.r + 0.5, cut,
+      const cut = [li, ...li.querySelectorAll('.lk-act, .lk-act__press')].some((el) => el.scrollWidth > el.clientWidth + 1);
+      return { words: (li.querySelector('.lk-act__press')?.textContent || '').trim(), inside: l >= col.l - 0.5 && r <= col.r + 0.5, cut,
         line: [+l.toFixed(1), +r.toFixed(1)], column: [+col.l.toFixed(1), +col.r.toFixed(1)] };
     });
   });

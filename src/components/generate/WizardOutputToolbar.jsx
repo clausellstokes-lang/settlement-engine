@@ -25,23 +25,16 @@
  * statically re-absorb the dossier drawer.
  */
 
-import { INK, INK_DEEP, MUTED, PARCH, sans, serif_, SP } from '../theme.js';
+import { INK, INK_DEEP, sans, serif_, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 
-// "BACK" A QUIET VERB (START-DRAFT-ACTIONS-2 unit 3): the house button's box taken away, the pressed area kept at the look's floor
-// for a pressed thing (2.75rem each way) by padding; the word in the bar's light ink, underlined in its muted ink, as the kit's verb.
 // THE LOOK'S TOKENS FOR THE NAME AND ITS LINE (the page's eager variables, styles/organicVars.css): the reading and label sizes,
 // the bar's gold and its quiet ink (the mock's `--lk-bar-gold` and `--lk-bar-quiet` carry the same two tones).
 const LOOK_READING = 'var(--oc-type-body)';
 const LOOK_LABEL = 'var(--oc-type-uiS)';
 const LOOK_BAR_GOLD = 'var(--oc-field-entry)';
 const LOOK_BAR_QUIET = 'var(--oc-field-secondary)';
-
-const QUIET_VERB = Object.freeze({ minHeight: '2.75rem', minWidth: '2.75rem', padding: '0 0.5rem', border: 0, borderRadius: 0,
-  boxShadow: 'none', color: PARCH, fontWeight: 700 });
-const QUIET_WORD = Object.freeze({ textDecorationLine: 'underline', textUnderlineOffset: '0.2em', textDecorationThickness: '1px',
-  textDecorationColor: MUTED });
 
 /**
  * "FORGE AGAIN": re-rolls a fresh draft from the same config (the current draft is discarded). Drawn with the control it is handed
@@ -81,7 +74,6 @@ const BAR_GROUND = `linear-gradient(to right, ${INK}, ${INK_DEEP})`;
 
 export function WizardOutputToolbar({
   settlement,
-  handleBack,
   maxWidth,
 }) {
   return (
@@ -104,25 +96,12 @@ export function WizardOutputToolbar({
         // THE HEAD OF THE SHEET, IN FLOW (the owner's word of 2026-12-15; DOSSIER GROUND 6): the bar no longer sticks or
         // floats and scrolls away with the page. zIndex 40 keeps it and its "⋯" menu above the dossier and the
         // feather's hang layer (35), and below the header (z:50), which wins the overlap as the page scrolls under it.
+        // THE NAME FIRST ON THE DARK (DRAFT ACTIONS 8, S4; S1's rule on this tree): no "Back" before it, its left edge on the search
+        // line's, the bar's left padding the search row's inset.
+        paddingLeft: '0.5rem',
         position: 'relative', zIndex: 40,
       }}
     >
-      {/* "BACK" A QUIET VERB (START-DRAFT-ACTIONS-2 unit 3, the mock's bar): no box, its word underlined in the bar's light
-          ink; its pressed area held at the look's floor by padding. Its handler and its word do not change.
-          Back is a subordinate nav/reset that discards the just-earned draft —
-          it must not out-shout the dossier or Save. Demoted to the same
-          secondary outline as the utility cluster so Save (below) stays the
-          single primary of the post-generate region; the ArrowLeft icon keeps
-          the affordance. */}
-      <Button
-        variant="ghost"
-        size="md"
-        onClick={handleBack}
-        title="Back to configuration"
-        style={QUIET_VERB}
-      >
-        <span style={QUIET_WORD}>Back</span>
-      </Button>
 
       <div style={{ flex: 1, minWidth: 0 }}>
         {/* THE NAME AND ITS LINE IN THE MOCK'S FORM (START-DRAFT-ACTIONS-2 unit 4, DRAFT ACTIONS 4; the mock's `.lk-bar__name` and

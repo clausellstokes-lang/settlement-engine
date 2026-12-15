@@ -40,6 +40,10 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
   const maxSaves = useStore(s => s.maxSaves);
   // The door's words promise a free account, so the pop-up it opens asks for create account (E-32 point 3).
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
+  // A SAVED DRAFT IS NOT OFFERED ITS SAVE AGAIN (the chair's message of 17:09 UTC on 2026-12-15, DRAFT ACTIONS 7's S3): a second
+  // press creates a second saved settlement (savesService.save is a create), so while this draft is the active saved settlement
+  // (the id stamped below; a new draft clears it, store/settlementSlice.js) the control is the quiet state "Saved to Library".
+  const activeSaveId = useStore(s => s.activeSaveId);
 
   const handleSave = async () => {
     if (!settlement || savingRef.current) return;
@@ -146,7 +150,11 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
           {/* THE NOUN FOLLOWS THE TIER (ODQ §934.22 item 3): this door asked a village of
             * 633 to save a 'town'. `tierNounFor` refuses a tier this build does not know,
             * and the fallback is the product's own word rather than a guessed rung. */}
-          {saving ? 'Preparing your save…' : t('save.signupButton', { tierNoun: tierNounFor(settlement?.tier) || 'settlement' })}
+          {/* IN THE BOX the line reads as the signed-in save reads (the owner's words of 2026-12-15, X-4 point 2 (c)); the house
+            * button, where any other host draws it, keeps the door's own words. */}
+          {saving ? 'Preparing your save…' : Control === Button
+            ? t('save.signupButton', { tierNoun: tierNounFor(settlement?.tier) || 'settlement' })
+            : 'Save to Library'}
         </Control>
         {saveError && (
           <div role="alert" style={{ color: swatch.danger, fontSize: FS.xs, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
@@ -163,9 +171,10 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         variant="success"
         size="lg"
         onClick={handleSave}
-        disabled={saving || saved}
+        disabled={saving || saved || (activeSaveId != null && Control !== Button)}
+        quiet={Control !== Button && !saving && (saved || activeSaveId != null) ? true : undefined}
       >
-        {saved ? 'Saved to Library' : saving ? 'Saving...' : 'Save to Library'}
+        {saved || (activeSaveId != null && Control !== Button && !saving) ? 'Saved to Library' : saving ? 'Saving...' : 'Save to Library'}
       </Control>
       {saveError && (
         <div role="alert" style={{ color: swatch.danger, fontSize: FS.xs, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>

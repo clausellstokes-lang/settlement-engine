@@ -1,0 +1,269 @@
+/**
+ * THE BOX'S ACTIONS AS LINES (DRAFT ACTIONS 7, S3; the owner's words of 2026-12-15, X-2 point 3 (c), X-4 point 2 (c), and his word
+ * since: no line of the box prints a second line at rest, in any state, and no line overruns the box).
+ * At 1,440 and 1,920, on a made draft unsaved, the same draft saved, and its saved page:
+ *   (1) the actions' pitch equals the section links' pitch within 1 px (each line one line: no line taller than one link);
+ *   (2) no line passes the box's own line on either side;
+ *   (3) the save is a line like every other, first; once saved it reads "Saved to Library", inert, and stays so past 3 s;
+ *   (4) no hint line stands under any action at rest; an explanation shows under the pointer on its help mark.
+ * THE CHAIR'S RULING OF 20:17 UTC ON S3 (the ellipsis struck), proved below: (R2) the box takes up to 13.5rem wherever the margin
+ * beside the sheet holds it, covering nothing of the sheet, at 1,280, 1,440 and 1,920; (R3) where a line still does not fit, only its
+ * quiet word goes to a second line under the words, at the links' pitch, the words and the mark whole on the first; (R4) at the save
+ * limit the line is "Export", unavailable, with "Save first", the save-limit sentence whole behind its "?". No action's words are cut.
+ * THE CHAIR'S RULING OF 20:46 UTC (the owner's words: the actions "should be consistent with the section links above in format"),
+ * proved by (R5): AN ACTION LINE IS DRAWN AS A SECTION LINK IS: no underline at rest; under the pointer and on the keyboard's focus
+ * the links' own underline (the hairline colour, the 0.16em offset); a quiet line and a line that cannot be pressed never underlined.
+ * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`). Where the open tab prints fewer
+ * than four heads, four are laid into its column as e2e/dossier-bookmarks-box.spec.js lays them, so the links stand to be measured.
+ */
+import { test, expect } from '@playwright/test';
+
+const MOCK_FREE_AUTH = {
+  user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
+  session: { access_token: 'mock-token' },
+  tier: 'free', role: 'user', displayName: 'Wanderer', isFounder: false, needsVerification: false, emailNotifications: true,
+};
+
+async function layHeads(page) {
+  await page.waitForTimeout(600);
+  const heads = await page.locator('.lk-sl-column h2.lk-sechead__text[id]').count();
+  if (heads >= 4) return;
+  await page.evaluate(() => {
+    const lay = document.createElement('div');
+    lay.innerHTML = Array.from({ length: 4 }, (_, i) => `<div class="lk-sechead"><h2 class="lk-sechead__text" id="proof-head-${i + 1}">Section ${i + 1}</h2></div>`).join('');
+    document.querySelector('.lk-sl-column').prepend(lay);
+  });
+  await expect(page.locator('aside.lk-dr nav.lk-sl-list')).toBeVisible({ timeout: 10_000 });
+}
+
+/** Every line of the box, read against the links and the box's line. */
+function readLines() {
+  const ul = document.querySelector('aside.lk-dr .lk-dr__actions .lk-dr__verbs');
+  const box = ul.getBoundingClientRect();
+  const links = [...document.querySelectorAll('aside.lk-dr nav.lk-sl-list li:not(.lk-sl-list__top) a')].map((a) => a.getBoundingClientRect().height);
+  const lines = [...ul.querySelectorAll('.lk-act')].map((line) => {
+    const r = line.getBoundingClientRect();
+    const press = line.querySelector('.lk-act__press');
+    const li = line.closest('li');
+    return {
+      words: line.querySelector('.lk-act__words').textContent, state: line.querySelector('.lk-act__state')?.textContent ?? null,
+      mark: !!line.querySelector('.lk-act__help'), left: r.left, right: r.right, height: r.height, li: li.getBoundingClientRect().height,
+      gives: press.scrollWidth > press.clientWidth + 0.5, under: li.children.length,
+      underline: getComputedStyle(line.querySelector('.lk-act__words')).textDecorationLine,
+      hint: [...li.querySelectorAll('.lk-pill__tip')].some((t) => getComputedStyle(t).display !== 'none'),
+    };
+  });
+  return { boxLeft: box.left, boxRight: box.right, link: links.length ? Math.max(...links) : null, lines };
+}
+
+function faultsOf(m, label) {
+  const faults = [];
+  if (m.link === null) faults.push(`${label}: no section link to measure against`);
+  for (const l of m.lines) {
+    const at = `${label} "${l.words}"`;
+    if (l.left < m.boxLeft - 0.5 || l.right > m.boxRight + 0.5) faults.push(`${at}: the line ${l.left.toFixed(1)} to ${l.right.toFixed(1)} passes the box's ${m.boxLeft.toFixed(1)} to ${m.boxRight.toFixed(1)}`);
+    if (m.link !== null && Math.abs(l.li - m.link) > 1) faults.push(`${at}: its pitch ${l.li.toFixed(1)}, the links' ${m.link.toFixed(1)}`);
+    if (l.under !== 1) faults.push(`${at}: ${l.under} things under its line's item`);
+    if (l.hint) faults.push(`${at}: an explanation shows at rest`);
+    if (l.gives) faults.push(`${at}: its words are cut`);
+    if (l.underline !== 'none') faults.push(`${at}: an underline at rest (${l.underline})`);
+  }
+  return faults;
+}
+
+test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
+  test.beforeEach(async ({}, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile-safari', 'the windows are set by the case itself');
+    test.setTimeout(240_000);
+  });
+
+  for (const width of [1440, 1920]) {
+    test(`at ${width}: a made draft unsaved and saved, then its saved page: one line each, at the links' pitch, inside the box`, async ({ page }, testInfo) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.addInitScript((auth) => {
+        try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ }
+      }, MOCK_FREE_AUTH);
+      await page.goto('/create');
+      await page.getByRole('button', { name: /^Forge a town/ }).click();
+      await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+      await layHeads(page);
+      await page.mouse.move(0, 0);
+      const faults = [];
+      const given = [];
+      const read = async (label) => {
+        const m = await page.evaluate(readLines);
+        faults.push(...faultsOf(m, label));
+        for (const l of m.lines) if (l.gives) given.push(`${label} "${l.words}"${l.state ? ` + "${l.state}"` : ''}${l.mark ? ' + mark' : ''}`);
+        return m;
+      };
+      const unsaved = await read('a made draft');
+      expect(unsaved.lines[0].words, 'the save first, a line').toBe('Save to Library');
+      // (4) an explanation shows under the pointer on its help mark
+      const forge = page.locator('.lk-dr__actions .lk-act', { hasText: 'Forge again' });
+      await forge.locator('.lk-act__help button').hover();
+      await expect(forge.locator('.lk-pill__tip')).toBeVisible();
+      await expect(forge.locator('.lk-pill__tip')).toHaveText('The same settings, a new draft. The current draft is discarded.');
+      await page.mouse.move(0, 0);
+      await page.locator('.lk-dr__verbs--draft .lk-act__press', { hasText: /^Save to Library$/ }).click();
+      const save = page.locator('.lk-dr__verbs--draft [data-draft-action="save"] .lk-act__press');
+      await expect(save).toHaveText('Saved to Library', { timeout: 10_000 });
+      await page.waitForTimeout(3300);
+      await expect(save).toHaveText('Saved to Library');
+      await expect(save).toBeDisabled();
+      await read('the draft saved');
+      const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
+      expect(id).toBeTruthy();
+      await page.goto(`/settlements/${encodeURIComponent(id)}`);
+      await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
+      await layHeads(page);
+      await page.mouse.move(0, 0);
+      const saved = await read('its saved page');
+      expect(saved.lines.length, 'positive control: the saved page draws its actions').toBeGreaterThan(2);
+      expect(given, 'no action\'s words are cut').toEqual([]);
+      expect(faults).toEqual([]);
+    });
+  }
+
+  test('(R2) the box takes up to 13.5rem where the margin beside the sheet holds it, covering nothing of the sheet; the four named lines whole on one line', async ({ page }) => {
+    await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/create');
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+    // THE FOUR REAL LINES THE SEAT NAMED, each as the part draws it (words, quiet word, mark), set into a line of the box: each must be
+    // whole on one line in the box's line at every width
+    const FOUR = [['Narrate again', '5 credits', true], ['Buy this dossier', 'At launch', false], ['Apply your first event', null, true], ['Export', 'Save first', true]];
+    for (const width of [1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(800);
+      const m = await page.evaluate((four) => {
+        const box = document.querySelector('aside.lk-dr'); const sheet = document.querySelector('.lk-sheet-place') || document.querySelector('.lk-dossier-card');
+        const b = box.getBoundingClientRect(); const s = sheet.getBoundingClientRect();
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const src = [...box.querySelectorAll('.lk-act')].find((l) => l.querySelector('.lk-act__help'));
+        const ul = src.closest('ul');
+        const fits = four.map(([w, st, mk]) => {
+          const li = document.createElement('li'); li.className = 'lk-dr__act'; const line = src.cloneNode(true); li.appendChild(line); ul.appendChild(li);
+          line.removeAttribute('data-two'); line.querySelector('.lk-act__words').textContent = w; line.querySelector('.lk-act__state')?.remove();
+          if (st) { const e = document.createElement('span'); e.className = 'lk-act__state'; e.textContent = st; line.querySelector('.lk-act__press').after(e); }
+          if (!mk) line.querySelector('.lk-act__help')?.remove();
+          const one = line.scrollWidth <= line.clientWidth + 0.5; li.remove();
+          return `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: ${one ? 'one line' : 'does not fit'}`;
+        });
+        return { margin: s.left, box: [b.left, b.right, b.width], sheetLeft: s.left, rem, fits };
+      }, FOUR);
+      const want = Math.min(13.5 * m.rem, Math.max(12 * m.rem, m.margin));
+      expect(Math.abs(m.box[2] - want), `at ${width}: the box ${m.box[2]}, the ruled ${want}`).toBeLessThanOrEqual(1);
+      expect(m.box[1], `at ${width}: the box covers nothing of the sheet`).toBeLessThanOrEqual(m.sheetLeft + 0.5);
+      expect(m.box[0], `at ${width}: the box inside the window`).toBeGreaterThanOrEqual(-0.5);
+      expect(m.fits, `at ${width}`).toEqual(FOUR.map(([w, st, mk]) => `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: one line`));
+    }
+  });
+
+  test('(R3) where a line still does not fit, only its quiet word takes a second line under the words, at the links\' pitch; the words and the mark whole on the first', async ({ page }) => {
+    await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/create');
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+    await page.locator('.lk-dr__verbs--draft .lk-act__press', { hasText: /^Save to Library$/ }).click();
+    await expect(page.locator('.lk-dr__verbs--draft [data-draft-action="save"] .lk-act__press')).toHaveText('Saved to Library', { timeout: 10_000 });
+    const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
+    await page.goto(`/settlements/${encodeURIComponent(id)}`);
+    await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
+    await layHeads(page);
+    // the box held narrow by a sheet of the case's own (the part re-hands its width as the box changes size), so that the real
+    // lines that carry a quiet word cannot hold it
+    await page.addStyleTag({ content: 'aside.lk-dr { width: 9rem !important; }' });
+    await page.waitForTimeout(400);
+    const m = await page.evaluate(() => {
+      const link = Math.max(...[...document.querySelectorAll('aside.lk-dr nav.lk-sl-list li:not(.lk-sl-list__top) a')].map((a) => a.getBoundingClientRect().height));
+      return { link, lines: [...document.querySelectorAll('aside.lk-dr .lk-dr__actions .lk-act')].filter((l) => l.querySelector('.lk-act__state')).map((l) => {
+        const p = l.querySelector('.lk-act__press').getBoundingClientRect(); const st = l.querySelector('.lk-act__state').getBoundingClientRect();
+        const mark = l.querySelector('.lk-act__help')?.getBoundingClientRect() ?? null; const press = l.querySelector('.lk-act__press');
+        return { words: l.querySelector('.lk-act__words').textContent, two: l.hasAttribute('data-two'), cut: press.scrollWidth > press.clientWidth + 0.5,
+          under: st.top >= p.bottom - 1, pitch: st.height, left: Math.abs(st.left - p.left), markOnFirst: mark ? mark.top < p.bottom : true };
+      }) };
+    });
+    expect(m.lines.length, 'positive control: lines with a quiet word').toBeGreaterThan(0);
+    for (const l of m.lines) {
+      expect(l, l.words).toMatchObject({ two: true, cut: false, under: true, markOnFirst: true });
+      expect(Math.abs(l.pitch - m.link), `${l.words}: the second line at the links' pitch`).toBeLessThanOrEqual(1);
+      expect(l.left, `${l.words}: under the words`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test('(R5) an action line is drawn as a section link is: no underline at rest; the links\' own underline under the pointer and on the keyboard\'s focus; a quiet line and a disabled one never underlined', async ({ page }) => {
+    await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/create');
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+    await layHeads(page);
+    await page.locator('.lk-dr__verbs--draft .lk-act__press', { hasText: /^Save to Library$/ }).click();
+    const saved = page.locator('.lk-dr__verbs--draft [data-draft-action="save"] .lk-act__press');
+    await expect(saved).toHaveText('Saved to Library', { timeout: 10_000 });
+    const deco = (el) => { const cs = getComputedStyle(el); return { line: cs.textDecorationLine, color: cs.textDecorationColor, offset: cs.textUnderlineOffset }; };
+    const link = page.locator('aside.lk-dr nav.lk-sl-list li:not(.lk-sl-list__top) a:not([aria-current])').first();
+    const forge = page.locator('.lk-dr__actions .lk-act', { hasText: 'Forge again' }).locator('.lk-act__press');
+    const words = (press) => press.locator('.lk-act__words');
+    await page.mouse.move(0, 0);
+    const linkRest = await link.evaluate(deco);
+    const actRest = await words(forge).evaluate(deco);
+    expect(linkRest.line, 'positive control: a section link at rest').toBe('none');
+    expect(actRest.line, 'an acting line at rest, as a section link').toBe(linkRest.line);
+    await link.hover();
+    const linkHover = await link.evaluate(deco);
+    expect(linkHover.line, 'positive control: a section link under the pointer').toBe('underline');
+    await forge.hover();
+    const actHover = await words(forge).evaluate(deco);
+    expect(actHover, 'an acting line under the pointer, as a section link').toEqual(linkHover);
+    // the keyboard's focus: a key pressed first, so the browser takes the focus that follows as the keyboard's
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('Shift');
+    await forge.focus();
+    expect(await forge.evaluate((el) => el.matches(':focus-visible')), 'positive control: the keyboard\'s focus').toBe(true);
+    expect(await words(forge).evaluate(deco), 'an acting line on the keyboard\'s focus, the links\' underline').toEqual(linkHover);
+    await forge.blur();
+    // a quiet line (the saved draft's "Saved to Library", inert) under the pointer
+    await expect(saved).toBeDisabled();
+    await saved.hover({ force: true });
+    expect((await words(saved).evaluate(deco)).line, 'a quiet line under the pointer').toBe('none');
+    // an unavailable line (the quiet ink, still pressable): an acting line marked so, under the pointer
+    await page.mouse.move(0, 0);
+    await forge.evaluate((el) => el.closest('.lk-act').classList.add('lk-act--unavailable'));
+    await forge.hover();
+    expect((await words(forge).evaluate(deco)).line, 'an unavailable line under the pointer').toBe('none');
+    await forge.evaluate((el) => el.closest('.lk-act').classList.remove('lk-act--unavailable'));
+    // a line that cannot be pressed: an acting line made disabled, under the pointer
+    await page.mouse.move(0, 0);
+    await forge.evaluate((el) => { el.disabled = true; });
+    await forge.hover({ force: true });
+    expect((await words(forge).evaluate(deco)).line, 'a disabled line under the pointer').toBe('none');
+  });
+
+  test('(R5) at a phone of 390 by 844, the docked row\'s "Actions" menu draws its lines as the box does: no underline at rest, a finger\'s height, weight normal', async ({ page }) => {
+    await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/create');
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    const more = page.locator('.lk-dr-row__more');
+    await expect(more).toBeVisible({ timeout: 40_000 });
+    await more.locator('summary').click();
+    const presses = more.locator('.lk-dr-row__menu .lk-act__press');
+    await expect(presses.first()).toBeVisible();
+    await page.mouse.move(0, 0);
+    const lines = await presses.evaluateAll((ps) => ps.map((p) => ({ words: p.querySelector('.lk-act__words').textContent,
+      line: getComputedStyle(p.querySelector('.lk-act__words')).textDecorationLine, weight: getComputedStyle(p).fontWeight, height: p.getBoundingClientRect().height })));
+    const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+    expect(lines.length, 'positive control: the menu draws its lines').toBeGreaterThan(2);
+    for (const l of lines) {
+      expect(l.line, `${l.words}: no underline at rest`).toBe('none');
+      expect(l.weight, `${l.words}: weight normal`).toBe('400');
+      expect(l.height, `${l.words}: a finger's height (2.75rem)`).toBeGreaterThanOrEqual(2.75 * rem - 0.5);
+    }
+    const forge = more.locator('.lk-dr-row__menu .lk-act', { hasText: 'Forge again' }).locator('.lk-act__press');
+    await forge.hover();
+    expect(await forge.locator('.lk-act__words').evaluate((el) => getComputedStyle(el).textDecorationLine), 'an acting line under the pointer').toBe('underline');
+  });
+});

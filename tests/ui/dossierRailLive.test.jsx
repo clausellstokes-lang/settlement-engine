@@ -106,8 +106,26 @@ async function liveRows(k, h) {
   cleanup();
   return { rows, folded: !!more };
 }
-/** The part's actions, each as a person reads it, from its desk form (the rail's "Actions" group). */
-const railVerbs = (c) => [...c.querySelectorAll('.lk-dr__actions button')].map((b) => ({ words: b.textContent.replace(/\s+/g, ' ').trim(), says: said(document, b), disabled: b.disabled, main: b.classList.contains('lk-verb--main') }));
+/**
+ * The part's actions, each as a person reads it, from its desk form (the rail's "Actions" group). SINCE S3 (DRAFT ACTIONS 7) each is
+ * one line (organic/ActionLine.jsx): its words; the price or state its line says; the explanation behind its help mark.
+ */
+const railVerbs = (c) => [...c.querySelectorAll('.lk-dr__actions .lk-act__press')].map((b) => {
+  const line = b.closest('.lk-act');
+  return { words: b.textContent.replace(/\s+/g, ' ').trim(), state: line.querySelector(':scope > .lk-act__state')?.textContent ?? null,
+    help: line.querySelector(':scope > .lk-act__help .lk-pill__tip')?.textContent ?? null, says: said(document, b), disabled: b.disabled,
+    main: b.classList.contains('lk-verb--main') };
+});
+/**
+ * A LIVE ROW AS THE BOX DRAWS IT SINCE S3 (X-2 point 3 (c)), old beside new: what the row says is split by kind. A row that waits
+ * for launch says "At launch" on its line and carries no mark; a price that opens what it says stands on its line and the rest
+ * behind the mark; anything else stands behind the mark.
+ */
+const asLine = (r) => {
+  if (/Available at launch/.test(r.says)) return { words: r.words, state: 'At launch', help: null, disabled: r.disabled };
+  const m = /^(\d[\d,]* credits?)(?: (.+))?$/.exec(r.says);
+  return m ? { words: r.words, state: m[1], help: m[2] ?? null, disabled: r.disabled } : { words: r.words, state: null, help: r.says || null, disabled: r.disabled };
+};
 
 beforeAll(async () => { shim(); await loadPart(); });
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
@@ -129,7 +147,7 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
     expect(code).toMatch(/import \{ computeItems \} from '\.\.\/settlement\/NextActionRail\.jsx';/);
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);
     // anchored: the two lines above prove code is the rail's module and imports the live rungs
-    for (const words of ['Canonize', 'Apply an event', 'Session mode', 'Edit dossier', 'Share', 'Narrate with AI', 'Export Dossier']) expect(code, words).not.toContain(words);
+    for (const words of ['Canonize', 'Apply an event', 'Session mode', 'Edit dossier', 'Share', 'Narrate with AI', 'Export dossier']) expect(code, words).not.toContain(words);
   });
   test('(2) THE LIVE FUNCTION, EXPORTED (E-84 point 1: one word, its own commit; no arm holds the live file to its base, E-84 point 2): the part runs it', () => {
     expect(typeof LIVE_RAIL.computeItems, 'the live function, exported').toBe('function');
@@ -172,12 +190,10 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
         setStore(k);
         const { container } = await mount(partOf(P, k, handlersOf(k)));
         const mine = railVerbs(container);
-        expect(mine.map(({ words, says, disabled }) => ({ words, says, disabled })), what).toEqual(live.rows);
-        // the main one is the live function's first primary rung, drawn the heaviest; no other is
-        const items = LIVE_RAIL.computeItems({ phase: k.phase, eventCount: k.events, narrated: k.narrated, simulated: k.simulated, settlement: TOWN,
-          save: k.save, handlers: handlersOf(k), canEdit: k.canEdit, galleryPublished: k.galleryPublished, purchasesAreOpen: k.purchases, exportIsPurchase: !k.exportRight && !k.entitled && !k.staff });
-        const first = items.findIndex((it) => it.primary);
-        expect(mine.map((m) => m.main), what).toEqual(items.map((_, i) => i === first));
+        expect(mine.map(({ words, state, help, disabled }) => ({ words, state, help, disabled })), what).toEqual(live.rows.map(asLine));
+        // REPLACED BY S3 (X-2 point 3 (c) (i)): every action is drawn as the section links are; none is drawn heavier than another
+        // (the live function's first primary rung was drawn the heaviest)
+        expect(mine.map((m) => m.main), what).toEqual(mine.map(() => false));
         // nothing folds (E-81 point 4 (iv)): no "Show n more" and no "Show fewer"
         // anchored: the line above proves the container holds the rail's rows, one main
         expect(container.textContent).not.toMatch(/Show \d+ more|Show fewer/);
@@ -214,7 +230,8 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
       const k = kind(o);
       const live = await presses((h) => <NextActionRail settlement={TOWN} save={k.save} handlers={h} simulated={k.simulated} canEdit={k.canEdit} galleryPublished={k.galleryPublished} />,
         (c) => { const more = [...c.querySelectorAll('button')].find((x) => /^Show \d+ more$/.test(x.textContent)); if (more) fireEvent.click(more); return [...c.querySelectorAll('button[aria-label]:not(:disabled)')]; }, k);
-      const mine = await presses((h) => partOf(P, k, h), (c) => [...c.querySelectorAll('.lk-dr__actions button:not(:disabled)')], k);
+      // the lines' own presses (S3): a line's help mark opens its explanation and calls nothing
+      const mine = await presses((h) => partOf(P, k, h), (c) => [...c.querySelectorAll('.lk-dr__actions .lk-act__press:not(:disabled)')], k);
       expect(mine, JSON.stringify(o)).toEqual(live);
       expect(live.every((p) => p.called.length + p.asked.length > 0), 'every live press acts').toBe(true);
     }
@@ -265,7 +282,8 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
       cleanup();
       const { container } = await mount(partOf(P, k, handlersOf(k), { narrativeEnabled: true, isConfigured: true, getCost: () => 3 }));
       expect(container.querySelectorAll('nav').length, 'the list stands').toBe(1);
-      expect(railVerbs(container).map((v) => v.words), narrated ? 'narrated' : 'not narrated').toEqual(paid);
+      // S3 form (DRAFT ACTIONS 7, unit (c)): the cost stands on the line after the words ("3 credits"), no longer in them
+      expect(railVerbs(container).map((v) => `${v.words} (${v.state})`), narrated ? 'narrated' : 'not narrated').toEqual(paid);
       cleanup();
     }
   }, 120000);
@@ -538,99 +556,87 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
 });
 
 /**
- * UNIT V, THE VERBS AS RULED (LOOK FRAME 7; the chair's message of 09:20 UTC, on E-52 point 2 (c) and E-81 point 4 (ii)). The
- * guard above read the busy line's words through the verb's description, which stand in the markup whatever the cascade
- * draws, and laid no sheet of the kit, so it could not see that the kit's rule outweighed the rail's: here the kit's sheet and
- * the rail's are laid on the mounted part (jsdom weighs rules by their selectors, measured: a rule of three classes wins over
- * one of two, in either order) and the computed drawing is read, at rest and with the pointer's rule (the kit's `:hover` and
- * `:focus-within` read as a mark this arm sets, jsdom drawing no pointer). Container queries jsdom does not apply: both cures
- * stand outside them, for the rail and the narrow row's menu alike.
+ * THE ACTIONS AS LINES (DRAFT ACTIONS 7, S3; the owner's words of 2026-12-15, X-2 point 3 (c), and his word since: no line of the
+ * box prints a second line at rest, in any state). REPLACES unit V and unit V2 of LOOK FRAME 7 (the busy line and the main hint drawn
+ * under their verb, the note under a launch verb), each old beside new in DRAFT ACTIONS 7's STATE. What jsdom can see, the kit's
+ * sheet, the list's, the line's and the rail's laid on the mounted part: each action is one line, its press drawn as the section
+ * links are drawn; a running action's progress words and a launch line's "At launch" stand on the line itself; an explanation
+ * stands behind the page's help mark, hidden at rest, with a spoken name of its own. The pitch and the widths are measured in a
+ * browser (e2e/box-action-lines.spec.js).
  */
-describe('THE VERBS AS RULED (unit V): the busy line drawn, no filled box', () => {
-  const KIT = read('src/styles/organicDevices.css').replace(/:hover/g, '.is-hover').replace(/:focus-within/g, '.is-focus');
-  const lay = () => { const st = document.createElement('style'); st.setAttribute('data-rail-test', ''); st.textContent = `${KIT}\n${read(SHEET_PATH)}`; document.head.appendChild(st); };
-  afterEach(() => { document.head.querySelectorAll('style[data-rail-test]').forEach((n) => n.remove()); });
-
-  test('THE BUSY LINE: drawn at rest under its inert verb, in the flow, in the form of the main verb\'s hint, in the rail and in the row\'s menu; it stays in the flow under the pointer and the focus', async () => {
-    const P = await loadPart();
-    expect(P, 'the part is built').toBeTruthy();
-    lay();
-    const k = kind({ run: 'first' });
-    setStore(k);
-    const { container } = await mount(partOf(P, k, handlersOf(k)));
-    const lines = [...container.querySelectorAll('.lk-dr__act--busy .lk-verbline')];
-    expect(lines.length, 'the busy verb in the rail and in the row\'s menu').toBe(2);
-    for (const line of lines) {
-      const hint = line.querySelector(':scope > .lk-verb__hint');
-      expect(hint && hint.textContent).toBe('Weaving the market, 40%');
-      for (const mark of [null, 'is-hover', 'is-focus']) {
-        if (mark) line.classList.add(mark);
-        const cs = getComputedStyle(hint);
-        expect([cs.display, cs.position, cs.backgroundColor || 'none', cs.borderTopStyle || 'none', cs.paddingTop], mark || 'at rest').toEqual(['block', 'static', expect.stringMatching(/^(none|transparent|rgba\(0, 0, 0, 0\))$/), expect.stringMatching(/^(none|)$/), '0px']);
-        if (mark) line.classList.remove(mark);
-      }
-    }
-  }, 120000);
-
-  test('A LAUNCH VERB IS DRAWN AS ITS SIBLINGS: no ground, no edge, no padding of its own, the siblings\' ink and their one underline; "Available at launch" after it in words', async () => {
-    const P = await loadPart();
-    expect(P, 'the part is built').toBeTruthy();
-    lay();
-    const k = kind();
-    setStore(k);
-    const { container } = await mount(partOf(P, k, handlersOf(k)));
-    for (const place of ['.lk-dr__actions', '.lk-dr-row__menu']) {
-      const verbs = [...container.querySelectorAll(`${place} button.lk-verb`)];
-      const launch = verbs.find((b) => b.classList.contains('lk-verb--launch'));
-      const sibling = verbs.find((b) => !b.classList.contains('lk-verb--launch') && !b.classList.contains('lk-verb--main'));
-      expect(launch && sibling, place).toBeTruthy();
-      const draw = (b) => { const cs = getComputedStyle(b); const t = getComputedStyle(b.querySelector('.lk-verb__text'));
-        return { ground: cs.backgroundImage || 'none', edge: cs.borderTopWidth || '0px', pad: [cs.paddingLeft, cs.paddingRight], ink: t.color, underline: t.textDecorationLine || t.textDecoration }; };
-      expect(draw(launch), place).toEqual(draw(sibling));
-      expect(launch.parentElement.querySelector('.lk-verb__note').textContent, place).toBe('Available at launch');
-    }
-  }, 120000);
-});
-
-/**
- * UNIT V2, A SECOND LINE BINDS TO ITS OWN VERB (LOOK FRAME 7; the chair's message of 10:00 UTC). What jsdom can see, the kit's
- * sheet and the rail's laid on the mounted part: each second line (the main verb's hint, the busy line, the note under a launch
- * verb in the rail) is drawn up into its verb's box (a margin above it below zero) and is never pressable (no pointer events);
- * the note is a remark in the main hint's face at regular weight, and in the row's menu it stays beside its verb. The gaps
- * themselves are measured in a browser (the lane's STATE, unit V2).
- */
-describe('A SECOND LINE BINDS TO ITS OWN VERB (unit V2)', () => {
+describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest', () => {
   const KIT = read('src/styles/organicDevices.css');
-  const lay = () => { const st = document.createElement('style'); st.setAttribute('data-rail-test', ''); st.textContent = `${KIT}\n${read(SHEET_PATH)}`; document.head.appendChild(st); };
+  const LINE = read('src/components/organic/actionLine.css');
+  const LIST = read('src/components/organic/sectionList.css');
+  const lay = () => { const st = document.createElement('style'); st.setAttribute('data-rail-test', ''); st.textContent = `${KIT}\n${LIST}\n${LINE}\n${read(SHEET_PATH)}`; document.head.appendChild(st); };
   afterEach(() => { document.head.querySelectorAll('style[data-rail-test]').forEach((n) => n.remove()); });
-  const bound = (el) => { const cs = getComputedStyle(el); return [parseFloat(cs.marginTop) < 0, cs.pointerEvents]; };
+  /** What stands in a line: its press, then a state and a help mark, nothing else. */
+  const partsOf = (line) => [...line.children].map((e) => [...e.classList].find((c) => c.startsWith('lk-act__')) ?? e.className);
 
-  test('THE MAIN HINT, THE BUSY LINE AND THE RAIL\'S NOTE are drawn up into their verb\'s box and are never pressed; the menu\'s note stays beside its verb', async () => {
+  test('THE RUNNING LINE: the progress words on the action\'s own line, the action inert, in the rail and in the row\'s menu; nothing under it', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     lay();
     const k = kind({ run: 'first' });
     setStore(k);
     const { container } = await mount(partOf(P, k, handlersOf(k)));
-    for (const place of ['.lk-dr__actions', '.lk-dr-row__menu']) {
-      expect(bound(container.querySelector(`${place} .lk-verbline--main > .lk-verb__hint`)), `${place}: the main hint`).toEqual([true, 'none']);
-      expect(bound(container.querySelector(`${place} .lk-dr__act--busy .lk-verbline > .lk-verb__hint`)), `${place}: the busy line`).toEqual([true, 'none']);
+    const lines = [...container.querySelectorAll('.lk-dr__act--busy > .lk-act')];
+    expect(lines.length, 'the running action in the rail and in the row\'s menu').toBe(2);
+    for (const line of lines) {
+      const state = line.querySelector(':scope > .lk-act__state');
+      expect(state && state.textContent).toBe('Weaving the market, 40%');
+      expect(line.querySelector('.lk-act__press').disabled).toBe(true);
+      expect((line.querySelector('.lk-act__press').getAttribute('aria-describedby') || '').split(' ')).toContain(state.id);
+      expect(partsOf(line)).toEqual(['lk-act__press', 'lk-act__state']);
+      expect(getComputedStyle(line).whiteSpace).toBe('nowrap');
+      expect(line.parentElement.children).toHaveLength(1);
     }
-    expect(bound(container.querySelector('.lk-dr__actions .lk-verb__note')), 'the rail\'s note').toEqual([true, 'none']);
-    expect(bound(container.querySelector('.lk-dr-row__menu .lk-verb__note')), 'the menu\'s note, beside its verb').toEqual([false, 'none']);
   }, 120000);
 
-  test('THE NOTE IS A REMARK: the main hint\'s face at regular weight, in the launch hue, in the rail and in the menu', async () => {
+  test('A LAUNCH LINE: "At launch" on its own line, no help mark, its press drawn as its siblings\' (no ground, no edge, no padding of its own)', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     lay();
     const k = kind();
     setStore(k);
     const { container } = await mount(partOf(P, k, handlersOf(k)));
-    const face = getComputedStyle(container.querySelector('.lk-dr__actions .lk-verbline--main > .lk-verb__hint')).fontFamily;
     for (const place of ['.lk-dr__actions', '.lk-dr-row__menu']) {
-      const cs = getComputedStyle(container.querySelector(`${place} .lk-verb__note`));
-      expect([cs.fontFamily, cs.fontWeight, cs.color], place).toEqual([face, '400', 'var(--lk-launch-edge)']);
+      const lines = [...container.querySelectorAll(`${place} .lk-act`)];
+      const launch = lines.find((l) => l.classList.contains('lk-act--launch'));
+      const sibling = lines.find((l) => !l.classList.contains('lk-act--launch'));
+      expect(launch && sibling, place).toBeTruthy();
+      expect(launch.querySelector(':scope > .lk-act__state').textContent, place).toBe('At launch');
+      expect(launch.querySelector('.lk-act__help'), `${place}: no mark on a launch line`).toBeNull();
+      const draw = (l) => { const cs = getComputedStyle(l.querySelector('.lk-act__press'));
+        return { ground: cs.backgroundImage || 'none', edge: cs.borderTopWidth || '0px', pad: [cs.paddingLeft, cs.paddingRight] }; };
+      expect(draw(launch), place).toEqual(draw(sibling));
     }
+  }, 120000);
+
+  test('EACH LINE IS DRAWN AS THE SECTION LINKS ARE (their face, size, weight, line and padding), no underline at rest; an explanation stands behind the help mark, hidden at rest, named "About" and the action\'s words', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    lay();
+    const k = kind();
+    setStore(k);
+    const { container } = await mount(partOf(P, k, handlersOf(k)));
+    const link = getComputedStyle(container.querySelector('nav.lk-sl-list li:not(.lk-sl-list__top) a:not([aria-current])'));
+    const face = (cs) => [cs.fontFamily, cs.fontSize, cs.fontWeight, cs.lineHeight, cs.paddingTop, cs.paddingBottom];
+    const lines = [...container.querySelectorAll('.lk-dr__actions .lk-act')];
+    expect(lines.length).toBeGreaterThan(2);
+    let marks = 0;
+    for (const line of lines) {
+      const press = line.querySelector(':scope > .lk-act__press');
+      const words = press.querySelector('.lk-act__words').textContent;
+      expect(face(getComputedStyle(press)), words).toEqual(face(link));
+      { const d = getComputedStyle(press.querySelector('.lk-act__words')); expect(d.textDecorationLine || d.textDecoration, `${words}: no underline at rest, as a section link`).not.toMatch(/underline/); }
+      expect(press.getAttribute('title'), words).toBeNull();
+      const mark = line.querySelector(':scope > .lk-act__help');
+      if (!mark) continue;
+      marks += 1;
+      expect(mark.querySelector('button').getAttribute('aria-label')).toBe(`About ${words}`);
+      expect(getComputedStyle(mark.querySelector('.lk-pill__tip')).display, `${words}: hidden at rest`).toBe('none');
+    }
+    expect(marks, 'positive control: some line carries a mark').toBeGreaterThan(0);
   }, 120000);
 });

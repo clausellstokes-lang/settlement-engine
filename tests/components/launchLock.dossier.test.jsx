@@ -218,13 +218,13 @@ describe('launch lock (dossier): DossierSessionNotices', () => {
 });
 
 describe('launch lock (dossier): NextActionRail', () => {
-  it('a free owner: "Edit dossier" and "Export Dossier" are locked with the pill; Narrate with AI stays live', () => {
+  it('a free owner: "Edit dossier" and "Export dossier" are locked with the pill; Narrate with AI stays live', () => {
     storeRef.current = freeOwnerStore();
     const handlers = { onEdit: vi.fn(), onExport: vi.fn(), onPolishAi: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={handlers} canEdit={false} />);
 
     const edit = screen.getByRole('button', { name: 'Edit dossier' });
-    const exportRung = screen.getByRole('button', { name: 'Export Dossier' });
+    const exportRung = screen.getByRole('button', { name: 'Export dossier' });
     expectLockedWithPill(edit);
     expectLockedWithPill(exportRung);
     // The pill is announced with the row: it sits in the hint the row is described by.
@@ -233,7 +233,7 @@ describe('launch lock (dossier): NextActionRail', () => {
       .toBe(`Cartographer${PILL}`);
     // THE OWNER (2026-11-09): the pill alone says "Available at launch". The row's tooltip is its
     // label, not the words a second time, so the reason is said once (name + title + description).
-    for (const [rung, label] of [[edit, 'Edit dossier'], [exportRung, 'Export Dossier']]) {
+    for (const [rung, label] of [[edit, 'Edit dossier'], [exportRung, 'Export dossier']]) {
       expect(rung.getAttribute('title')).toBe(label);
       const said = [rung.getAttribute('aria-label'), rung.getAttribute('title'),
         document.getElementById(rung.getAttribute('aria-describedby')).textContent].join(' | ');
@@ -256,13 +256,13 @@ describe('launch lock (dossier): NextActionRail', () => {
   // account version." A non-staff owner's Export rung is no longer a purchase lock but the
   // EXPORT teaser (LaunchGatedExport, X-53): live, unpilled inside, and a click opens the
   // Available-at-launch dialog instead of the export. Edit dossier is untouched.
-  it('a premium owner: Edit dossier stays live; Export Dossier is the export launch teaser, not a purchase lock', () => {
+  it('a premium owner: Edit dossier stays live; Export dossier is the export launch teaser, not a purchase lock', () => {
     storeRef.current = freeOwnerStore({ auth: { tier: 'premium' }, canExport: () => true });
     const handlers = { onEdit: vi.fn(), onExport: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={handlers} canEdit />);
 
     const edit = screen.getByRole('button', { name: 'Edit dossier' });
-    const exportRung = screen.getByRole('button', { name: 'Export Dossier' });
+    const exportRung = screen.getByRole('button', { name: 'Export dossier' });
     expectLiveWithoutPill(edit);
     expectLiveWithoutPill(exportRung);
     expect(exportRung.getAttribute('data-skin')).toBe('launch');
@@ -276,7 +276,7 @@ describe('launch lock (dossier): NextActionRail', () => {
     const handlers = { onEdit: vi.fn(), onExport: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={handlers} canEdit={false} />);
 
-    const exportRung = screen.getByRole('button', { name: 'Export Dossier' });
+    const exportRung = screen.getByRole('button', { name: 'Export dossier' });
     expectLiveWithoutPill(exportRung);
     expect(exportRung.getAttribute('data-skin')).toBe('launch');
     fireEvent.click(exportRung);
@@ -309,7 +309,7 @@ describe('launch lock (dossier): SettlementDetailActions', () => {
     expectLockedWithPill(screen.getByRole('button', { name: /^unlock exports/i }));
   });
 
-  it('a premium editor: Stop Editing stays live with no pill; Export Dossier is the export launch teaser', () => {
+  it('a premium editor: Stop Editing stays live with no pill; Export dossier is the export launch teaser', () => {
     storeRef.current = freeOwnerStore({ auth: { tier: 'premium' }, canExport: () => true });
     const toggleEditMode = vi.fn();
     render(<SettlementDetailActions {...baseProps} canEdit toggleEditMode={toggleEditMode} setPurchaseModalOpen={vi.fn()} exportAllowed />);
@@ -318,7 +318,7 @@ describe('launch lock (dossier): SettlementDetailActions', () => {
     expectLiveWithoutPill(stop);
     fireEvent.click(stop);
     expect(toggleEditMode).toHaveBeenCalledTimes(1);
-    const exportDossier = screen.getByRole('button', { name: 'Export Dossier' });
+    const exportDossier = screen.getByRole('button', { name: 'Export dossier' });
     expectLiveWithoutPill(exportDossier);
     expect(exportDossier.getAttribute('data-skin')).toBe('launch');
   });

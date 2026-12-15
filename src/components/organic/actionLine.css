@@ -1,0 +1,33 @@
+/* actionLine.css: ONE ACTION AS ONE LINE (organic/ActionLine.jsx; DRAFT ACTIONS 7, S3). DRAWN AS A SECTION LINK IS (the list's own
+   sheet, `.lk-sl-list a`; the chair's ruling of 20:46 UTC on 2026-12-15): the sans at --lk-t5, line height 1.35, 0.3rem above and
+   below; no underline at rest; under the pointer and on the keyboard's focus the links' own underline (the hairline colour, the
+   0.16em offset); a price or state after the words in the quiet ink; the page's own help mark after that.
+   ONE LINE AT REST. THE WORDS ARE NEVER CUT (the chair's ruling of 20:17 UTC on 2026-12-15): where the line cannot hold all of
+   itself the part marks it `data-two` and ONLY ITS QUIET WORD goes to a second line under the words, at the links' pitch. No new
+   colour. */
+
+.lk-act { display: flex; align-items: center; gap: 0.35em; max-width: 100%; min-width: 0; white-space: nowrap; }
+.lk-act__press, .lk-act__press.sf-btn {
+  display: block; flex: none; min-height: 0; margin: 0; padding: 0.3rem 0; border: 0; border-radius: 0; background: none;
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: normal; line-height: 1.35; color: var(--_ink-body); text-align: start;
+  white-space: nowrap; cursor: pointer;
+}
+.lk-act__press.sf-btn:hover:not(:disabled) { background: none; }
+.lk-act__words { text-decoration: none; }
+/* only an acting line: never a quiet line, an unavailable one or one that cannot be pressed */
+.lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press:hover:not(:disabled) .lk-act__words,
+.lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press:focus-visible:not(:disabled) .lk-act__words {
+  text-decoration: underline; text-decoration-color: var(--_hairline); text-underline-offset: 0.16em;
+}
+.lk-act__press:disabled { cursor: default; }
+/* A QUIET LINE (a state, not an act), an UNAVAILABLE line and an inert one: the quiet ink, never underlined (the rule above). */
+.lk-act--quiet .lk-act__press, .lk-act--unavailable .lk-act__press, .lk-act__press:disabled { color: var(--_ink-secondary); }
+.lk-act__state {
+  flex: none; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: normal; line-height: 1.35; color: var(--_ink-secondary);
+}
+.lk-act > .lk-act__help { flex: none; }
+/* THE LAST RESORT: the quiet word on a second line under the words (a running action's progress words likewise); the mark stays
+   after the words; the second line at the links' pitch (its own 0.3rem above and below, as a link's). */
+.lk-act[data-two] { flex-wrap: wrap; }
+.lk-act[data-two] > .lk-act__help { order: 1; }
+.lk-act[data-two] > .lk-act__state { order: 2; flex-basis: 100%; padding: 0.3rem 0; white-space: normal; }

@@ -25,7 +25,8 @@ const base = (o = {}) => ({
   setPurchaseModalOpen: vi.fn(), narrated: false, onRevertToRaw: vi.fn(), sessionModeEnabled: true, onOpenSession: vi.fn(),
   exportAllowed: true, exporting: false, onOpenExportSheet: vi.fn(), shareOpen: false, onToggleShare: vi.fn(), galleryPublished: false, ...o,
 });
-const NARRATIVE = [{ id: 'edit-regenerate', words: 'Narrate again (3 credits)', onAction: () => {} }];
+// the box's own narrative verb: since S3 its price stands on its line, not in its words (DRAFT ACTIONS 7, unit (c))
+const NARRATIVE = [{ id: 'edit-regenerate', words: 'Narrate again', hint: '3 credits', onAction: () => {} }];
 const words = (acts) => acts.map((a) => a.words ?? a.id);
 
 let Rail = null;
@@ -36,20 +37,24 @@ beforeAll(async () => {
 afterEach(() => cleanup());
 
 describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own words', () => {
-  test('THE RULED ORDER: Stop Editing first and heaviest; the narrative\'s verb; Revert to Raw on a narrated page; Session mode; Export Dossier; the Gallery\'s verb', () => {
+  test('THE RULED ORDER: Stop Editing first and heaviest; the narrative\'s verb; Revert to Raw on a narrated page; the phase badge\'s verb; Session mode; Export dossier; the Gallery\'s verb', () => {
+    // the phase badge's verbs (Mark Canon or Reset) after Revert to Raw, by the badge's own prop of form (X-2 point 3 (d); unit (c))
     expect(words(editModeActs(base({ narrated: true }), NARRATIVE))).toEqual(
-      ['Stop Editing', 'Narrate again (3 credits)', 'Revert to Raw', 'Session mode', 'Export Dossier', 'Share']);
+      ['Stop Editing', 'Narrate again', 'Revert to Raw', 'edit-phase', 'Session mode', 'Export dossier', 'Share']);
+    const phase = editModeActs(base(), []).find((a) => a.id === 'edit-phase');
+    expect(phase.node.type.name).toBe('PhaseBadge');
+    expect(phase.node.props.verbs?.name).toBe('BoxVerb');
     const acts = editModeActs(base({ narrated: true }), NARRATIVE);
     expect(acts[0].main, 'Stop Editing is the heaviest').toBe(true);
     expect(acts.filter((a) => a.main).length).toBe(1);
     // the hints are the strip's titles, word for word, but the two the chair ruled (FRAME WORDS 1, W4 and W11)
     expect(acts.map((a) => a.hint)).toEqual([
-      'Stop editing. Fields return to read-only display.', undefined, 'Removes the narrative.',
+      'Stop editing. Fields return to read-only display.', '3 credits', 'Removes the narrative.', undefined,
       'Shows this dossier for play at the table.', 'Export',
       'List it in the Gallery, or make a link for your players.']);
   });
   test('EACH ARM BY ITS OWN CONDITION: no Revert unnarrated; no Session mode with its flag off; no Gallery verb without a save; Export Image never', () => {
-    expect(words(editModeActs(base({ sessionModeEnabled: false, saveId: null }), []))).toEqual(['Stop Editing', 'Export Dossier']);
+    expect(words(editModeActs(base({ sessionModeEnabled: false, saveId: null }), []))).toEqual(['Stop Editing', 'edit-phase', 'Export dossier']);
     expect(words(editModeActs(base(), [])).some((w) => /Export Image/.test(w))).toBe(false);
   });
   test('THE GALLERY\'S VERB BY ITS STATE, pressed while open; THE EXPORT busy with its own words; the launch teaser\'s gate kept', () => {
@@ -82,15 +87,19 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
 describe('mounted in the box: each verb pressed reaches its own handler', () => {
   test('in edit mode the box\'s actions are the strip\'s verbs; each press calls the handler the strip called', async () => {
     const v = base({ narrated: true, galleryPublished: true });
+    // the phase badge's line reads the campaign clock as the live page does once its view is loaded (unit (c))
+    const { useStore } = await import('../../src/store/index.js');
+    useStore.setState({ phase: 'draft', isSettlementClockBound: () => false });
     let view;
     await act(async () => {
       view = render(<Rail name="Hand" settlement={{ name: 'Dunham' }} save={{ id: 'save-1', aiData: {} }} handlers={{}} editMode editVerbs={v}>
         <div className="lk-page"><section><h2>Head</h2></section></div></Rail>);
     });
     const group = view.container.querySelector('.lk-dr__actions') || view.container.querySelector('.lk-dr-row__menu');
-    const buttons = [...group.querySelectorAll('.lk-dr__act button')];
-    expect(buttons.map((b) => b.querySelector('.lk-verb__text')?.textContent)).toEqual(
-      ['Stop Editing', 'Revert to Raw', 'Session mode', 'Export Dossier', 'Share']);
+    // the box's actions are lines since S3 (organic/ActionLine.jsx): each line's own press, its words (a help mark is no action)
+    const buttons = [...group.querySelectorAll('.lk-dr__act .lk-act__press')];
+    expect(buttons.map((b) => b.querySelector('.lk-act__words')?.textContent)).toEqual(
+      ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Export dossier', 'Share']);
     const press = (w) => fireEvent.click(buttons.find((b) => b.textContent.startsWith(w)));
     press('Stop Editing'); expect(v.toggleEditMode).toHaveBeenCalledTimes(1);
     press('Revert to Raw'); expect(v.onRevertToRaw).toHaveBeenCalledTimes(1);
@@ -99,12 +108,58 @@ describe('mounted in the box: each verb pressed reaches its own handler', () => 
   });
 });
 
-describe('the host: the strip is drawn in neither mode; the phase badge stands whole on one line in edit mode', () => {
+describe('MARK CANON AND RESET IN THE BOX: each confirm still asks before it acts (the grant of X-2 point 3 (d); unit (c))', () => {
+  const mountPhase = async (phase, clockBound = false) => {
+    const { useStore } = await import('../../src/store/index.js');
+    const canonize = vi.fn(); const uncanonize = vi.fn();
+    useStore.setState({ phase, canonize, uncanonize, eventLog: phase === 'canon' ? [{ id: 'e1' }, { id: 'e2' }] : [],
+      isSettlementClockBound: () => clockBound, activeSaveId: 'save-1', auth: { ...(useStore.getState().auth || {}), tier: 'premium' } });
+    let view;
+    await act(async () => {
+      view = render(<Rail name="Hand" settlement={{ name: 'Dunham' }} save={{ id: 'save-1', aiData: {} }} handlers={{}} editMode editVerbs={base()}>
+        <div className="lk-page"><section><h2>Head</h2></section></div></Rail>);
+    });
+    const group = view.container.querySelector('.lk-dr__actions') || view.container.querySelector('.lk-dr-row__menu');
+    return { view, group, canonize, uncanonize, lines: () => [...group.querySelectorAll('.lk-dr__act .lk-act__press')].map((b) => b.textContent) };
+  };
+  test('a draft: "Mark Canon" in the box after Revert to Raw\'s place; pressed, its confirm asks; only the confirm canonizes', async () => {
+    const { view, group, canonize, lines } = await mountPhase('draft');
+    expect(lines()).toContain('Mark Canon');
+    expect(lines()).not.toContain('Reset');
+    const line = [...group.querySelectorAll('.lk-act')].find((l) => l.textContent.startsWith('Mark Canon'));
+    expect(line.querySelector('.lk-pill__tip').textContent).toBe('Mark as canon. Start tracking in-world events on a timeline');
+    await act(async () => { fireEvent.click(line.querySelector('.lk-act__press')); });
+    expect(canonize).not.toHaveBeenCalled();
+    const dialog = view.getByRole('dialog', { name: 'Mark settlement as canon?' });
+    await act(async () => { fireEvent.click([...dialog.querySelectorAll('button')].find((b) => b.textContent === 'Mark Canon')); });
+    expect(canonize).toHaveBeenCalledTimes(1);
+  });
+  test('canon, not clock-bound: "Reset" in the box; pressed, its confirm asks with the timeline\'s count; only the confirm resets', async () => {
+    const { view, group, uncanonize, lines } = await mountPhase('canon');
+    expect(lines()).toContain('Reset');
+    expect(lines()).not.toContain('Mark Canon');
+    await act(async () => { fireEvent.click([...group.querySelectorAll('.lk-act__press')].find((b) => b.textContent === 'Reset')); });
+    expect(uncanonize).not.toHaveBeenCalled();
+    const dialog = view.getByRole('dialog', { name: 'Reset to draft?' });
+    expect(dialog.textContent).toContain('This will discard 2 timeline entries and cannot be undone.');
+    await act(async () => { fireEvent.click([...dialog.querySelectorAll('button')].find((b) => b.textContent === 'Reset')); });
+    expect(uncanonize).toHaveBeenCalledTimes(1);
+  });
+  test('canon and clock-bound: no Reset in the box (the badge\'s own gate)', async () => {
+    const { lines } = await mountPhase('canon', true);
+    expect(lines()).not.toContain('Reset');
+    expect(lines()).not.toContain('Mark Canon');
+  });
+});
+
+describe('the host: the strip is drawn in neither mode; the phase chip in the bar in both modes, once', () => {
   test('SettlementDetail draws no "Back to list" and mounts no SettlementDetailActions; it hands the strip\'s verbs to the hero as `editVerbs`', () => {
     const host = read('src/components/SettlementDetail.jsx');
     expect(host).not.toMatch(/Back to list/);
     expect(host).not.toMatch(/<SettlementDetailActions\b/);
-    expect(host).toMatch(/\{editMode && <div style=\{\{marginBottom:16\}\}><PhaseBadge \/><\/div>\}/);
+    // REPLACED BY unit (c): the badge's whole line in edit mode leaves; the chip is handed to the bar in both modes
+    expect(host).not.toMatch(/<PhaseBadge \/>/);
+    expect(host).toMatch(/chip=\{<PhaseBadge chipOnly \/>\}/);
     expect(host).toMatch(/editVerbs=\{\{[^}]*onRevertToRaw: handleRevertToRaw/);
     expect(read('src/components/settlementDetail/SettlementDossierHero.jsx')).toMatch(/editVerbs: editMode \? editVerbs : null/);
   });

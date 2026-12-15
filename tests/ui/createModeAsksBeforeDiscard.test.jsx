@@ -26,7 +26,11 @@ vi.mock('../../src/lib/saves.js', () => ({ saves: { save: vi.fn(() => Promise.re
 
 vi.mock('../../src/components/HomeHero.jsx', () => ({ default: () => <div>home-hero-instant</div> }));
 vi.mock('../../src/components/generate/FoundingWorlds.jsx', () => ({ default: () => null }));
-vi.mock('../../src/components/OutputContainer', () => ({ default: () => <div>dossier-body</div> }));
+// THE WAY BACK (DRAFT ACTIONS 8, S4): the bar draws no "Back"; the bookmarks' "Change settings" calls the `draft.handleBack` Create
+// hands where a form stands to go back to. The stand-in draws that line from what it is handed, as the box does.
+vi.mock('../../src/components/OutputContainer', () => ({ default: ({ draft }) => (
+  <div>dossier-body{draft?.handleBack ? <button type="button" onClick={() => draft.handleBack()}>Change settings</button> : null}</div>
+) }));
 vi.mock('../../src/components/generate/PipelineReveal.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/generate/SaveToLibraryButton.jsx', () => ({ SaveToLibraryButton: () => null }));
 vi.mock('../../src/components/BuyThisDossier.jsx', () => ({ default: () => null }));
@@ -87,14 +91,15 @@ function resetStore() {
 
 /**
  * Reach the branch under test the way a person does: the dossier is on the page,
- * Back is pressed (answered "Discard and go back" when New's test asks), and the
+ * "Change settings" is pressed (the bar's Back until DRAFT ACTIONS 8's S4) (answered "Discard and go back" when New's test asks), and the
  * page draws "Start a new settlement". The mocked store keeps the settlement, so
  * that branch is what renders. Mocks are cleared after, so every later call is the
  * mode click's own.
  */
 async function reachStartNewBranch() {
+  storeState.wizardMode = 'basic'; // a draft made from a form: its way back is "Change settings"
   await renderWizard();
-  fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Change settings' }));
   const asked = screen.queryByRole('button', { name: 'Discard and go back' });
   if (asked) fireEvent.click(asked);
   expect(screen.getByText('Start a new settlement')).toBeTruthy();

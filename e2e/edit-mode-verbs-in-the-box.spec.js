@@ -2,7 +2,7 @@
  * EDIT MODE'S VERBS IN THE BOX (the twentieth chair's T-51 point 1 (i); DRAFT ACTIONS 6, unit 2b): on a saved settlement's page in edit
  * mode the head strip above the dossier is not drawn, as in read mode. The verbs it carried stand in the bookmarks' box's actions (on a
  * phone, the docked row's "Actions"), in the ruled order, each with its own words and its own handler: Stop Editing first and heaviest;
- * the narrative's verb the box held already; Session Mode where it stands; Export Dossier; the Gallery's verb. Mark Canon (and Reset)
+ * the narrative's verb the box held already; Session Mode where it stands; Export dossier; the Gallery's verb. Mark Canon (and Reset)
  * live inside the phase badge with their own confirms and cannot reach the box without a change to that file: the badge stands whole on
  * one plain line in the strip's place, its chip printed once on the page. A paid maker's saved town (the mock seam), at 1,440 and 390.
  * Positive controls: the page is in edit mode (the narrative's verb of edit mode stands in the box); Stop Editing, pressed from the
@@ -57,22 +57,25 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 
     // THE STRIP IS NOT DRAWN IN EDIT MODE: no "Back to list"; no verb of the strip stands outside the box
     await expect(page.getByRole('button', { name: /Back to list/i })).toHaveCount(0);
-    for (const words of [/^Stop Editing$/, /^Export Dossier$/, /^Share$/, /^Session mode$/]) {
+    for (const words of [/^Stop Editing$/, /^Export dossier$/, /^Share$/, /^Session mode$/]) {
       const outside = await page.getByRole('button', { name: words }).evaluateAll((els) => els.filter((e) => !e.closest('.lk-dr__actions, .lk-dr-row__menu')).length);
       expect(outside, `${words} outside the box`).toBe(0);
     }
 
     // EVERY VERB IN THE RULED ORDER, by role and name
-    const said = (await box.locator('.lk-dr__act button').allTextContents()).map((s) => s.trim());
-    const expected = ['Stop Editing', 'Narrate with AI'];
+    // the lines' own presses (S3): a line's help mark ("?") is no action
+    const said = (await box.locator('.lk-dr__act .lk-act__press').allTextContents()).map((s) => s.trim());
+    // Mark Canon after the narrative's verb (no Revert to Raw on this unnarrated town): the badge's verb in the box (unit (c))
+    const expected = ['Stop Editing', 'Narrate with AI', 'Mark Canon'];
     if (said.includes('Session mode')) expected.push('Session mode');
-    expected.push('Export Dossier', 'Share');
+    expected.push('Export dossier', 'Share');
     expect(said, 'the box\'s verbs in edit mode, in the ruled order').toEqual(expected);
     for (const words of expected) await expect(box.getByRole('button', { name: words, exact: true })).toBeVisible();
     await expect(box.getByRole('button', { name: /Export Image/ }), 'Export Image stays withheld').toHaveCount(0);
 
-    // MARK CANON on its plain line, with the phase's chip printed once on the page
-    await expect(page.getByRole('button', { name: /^Mark Canon$/ })).toBeVisible();
+    // MARK CANON IN THE BOX (unit (c), replacing "on its plain line"), with the phase's chip printed once on the page, in the bar
+    await expect(box.getByRole('button', { name: /^Mark Canon$/ })).toBeVisible();
+    expect(await page.evaluate(() => [...document.querySelectorAll('.lk-db span[title^="In draft:"]')].filter((e) => e.offsetParent).length), 'the chip in the bar').toBe(1);
     const chips = await page.evaluate(() => [...document.querySelectorAll('main span[title^="In draft:"]')].filter((e) => e.offsetParent).length);
     expect(chips, 'the phase\'s chip once').toBe(1);
 

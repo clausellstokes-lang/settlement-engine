@@ -534,7 +534,6 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           <WizardOutputToolbar
             settlement={settlement}
             isMobile={isMobile}
-            handleBack={handleBack}
             maxWidth={PAGE_MAX}
           />
 
@@ -569,7 +568,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
                 box) and on mobile (the auto-hiding bar keeps its reserved space). */}
             {/* No will-change here: it would frame every fixed layer the dossier opens (organic.css, THE ARRIVAL). */}
             <div className="oc-arrival" style={{ maxWidth: PAGE_MAX, margin: '0 auto', marginTop: -16, width: '100%' }}>
-              <OutputContainer hideHeader draft={{ settlement, canSave, isMobile, saveId: activeSaveId, onSignIn, onNavigate, handleGenerate, generating, handleNewSettlement }} />
+              <OutputContainer hideHeader draft={{ settlement, canSave, isMobile, saveId: activeSaveId, onSignIn, onNavigate, handleGenerate, generating, handleNewSettlement, handleBack: wizardMode ? handleBack : undefined }} />
             </div>
           </Suspense>
           </div>
