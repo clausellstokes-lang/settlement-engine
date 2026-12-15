@@ -135,7 +135,28 @@ session screen but its faith block. 6. The close.
     failing, export access granted inside the case alone), red 2 of 2, green after; one plant (a fill put back on the
     slip) reddened 1 and is out, sha256 equal (`06bc27979512b53d4fc692bcdf38e38336a449e65bffd90f73a61dca4d3c2a2b`).
     Named, green: the 41 files naming the saved page, the card or the error's words, with the guard and the two
-    registers: 42 files, 340 cases, 28 skipped (the files' own). Raw colours 1083, unmoved by the walk.
+    registers: 42 files, 340 cases, 28 skipped (the files' own). Raw colours 1083, unmoved by the walk. Pushed
+    `05cfe4c0c`.
+- Part 3, THE CARD OF A REGENERATION'S CHANGES: NAMED TO THE CHAIR, NOT BUILT. Its file is
+  `src/components/primitives/RegenerationDeltaCard.jsx`, under the shared parts' folder that this lane changes no file
+  of (the one rule of T-41 point 6 (c)); it is left as it is. Its mounts: `VersionDiffView.jsx` and
+  `dossier/DossierSessionNotices.jsx` (whose words a case under `tests/security` reads).
+- Part 3, THE VERSIONS' COMPARISON PANEL (`settlement/VersionDiffView.jsx`, LOOK PANELS B 2; faces: mounted by
+  `VersionsTab.jsx` alone, lazily, on the maker's saved page; the Versions tab is registered only with an owning saved
+  entry and never on the player view; no reader's face mounts it; no case under `tests/security` names it): a page of
+  the kit, a `section` named "Snapshot comparison" as before; its head "Comparing two snapshots" at the kit's section
+  size, still an `h4`, spelled as the page spells it; the two points beside it; "Close comparison" a verb of the kit;
+  the two plain sentences in the kit's italic; the card mounted as before; "What was written (n)" the kit's group label
+  and its table the kit's schedule (Field, Earlier, Later; the row heads, the hairlines, the written cells keeping their
+  paragraphs). Every word, figure and order of rows kept. Guard in `lookPanelsEditStack.test.jsx` (the card's subtree
+  left out of the judgement, the card asserted mounted), red 1 of 1 on the base's file, green after; one plant (an
+  edge put back on the written block) reddened 1 and is out, sha256 equal
+  (`aadc4dc21c66b2495c4f08339cb89789c30fe8f781d9002dd53221bac8537ea8`). Named: `versionDiffView` (its one red, "refuses
+  rather than half-renders", red at the base the same: it looks for "nothing to compare" and the panel says "No stored
+  settlement to compare."), `versionsTab` (its Close comparison found by role, green), `versionsTabPitchHonesty`,
+  `versionsMount`, `versionDiffLazy`, `copyCorruption`, `errorCopyBaseline`, `rawColorLiteral` (1083, the old panel drew
+  with the theme's tokens), `lucideTotality`, `guidanceRegistry.walker`, `organicInk`, `organicMaterial` green;
+  `proseNumerics` and `nameListColumns.walker` (2, its InstitutionsTab sites) red exactly as at the base.
 
 ## FOR THE OWNER
 
@@ -156,6 +177,9 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
   names); the book icon leaves. Every word kept.
 - The network's effects: its head "Network Effects" (drawn in capitals) becomes "Network effects", the kit's case;
   "Sources" the kit's group label (capitals, as before). Every other word and figure kept.
+- The versions' comparison: "Close comparison" was a ghost button and is a verb of the kit, the same words; "What was
+  written (n)" the kit's group label (capitals, as before), now an `h3` where it was an `h5` (the kit's group label is
+  an `h3`). Every other word kept.
 - The edit of names: its "▲"/"▼" glyph is no longer printed in the control's words; the open and shut marker is drawn
   by the sheet (as the kit's section fold draws its own).
 
@@ -181,6 +205,7 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 | `src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx` | 2.10: a page of the kit; theme and mobile imports out, the kit's in; the `relColors` prop no longer read |
 | `src/components/SettlementDetail.jsx` (again) | 2.11: the two slips of a printed file's error a line of the kit; `swatch` out of the theme import. MEETS any lane that edits the same two blocks after each `ExportSheet` |
 | `tests/components/lookPanelsEditFace.test.jsx` (again) | 2.11: the export's sheet and the printer stubbed for the slip's two cases |
+| `src/components/settlement/VersionDiffView.jsx` | part 3: a page of the kit; Button, theme and mobile imports out, the kit's in; the card's import kept. MEETS `lane/look-notes-b-2026-12-15`, whose Versions tab in its new form mounts this panel (that lane changed no line of this file): no file in common, the tab's new form and the panel's meet on the joined page |
 | `tests/lint/.prose-numerics-baseline.json` | four rows of the network's effects re-aimed by line (129 to 113, 131 to 115); a line-keyed register: the joiner regenerates nothing for it |
 | `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the rows of `AIInlineCard.jsx`, `CoherencePanel.jsx`, `PendingIntentions.jsx` deleted (the honesty arm asks it) |
 
@@ -224,22 +249,21 @@ base and after 2.8); not taken by this seat.
 
 ## NOT BUILT, BY NAME
 
-Part 3 (the card of a regeneration's changes and the versions' comparison panel); part 4 (the
+The card of a regeneration's changes (named, not this lane's: `primitives/`); part 4 (the
 edit shell); part 5 (the session screen but its faith block); part 6 (the close: `tests/lint` and `tests/design`
 whole, and the first paint's three figures, which this lane has not measured).
 
 ## RESUME PLAN
 
 A successor on another account starts alone from here. LOOK PANELS B 1 closed at its line with part 2's first seven
-panels pushed (2.1 to 2.7). LOOK PANELS B 2 goes on: 2.8 to 2.11 pushed (the last at this file's commit): part 2 is whole.
-1. Read on `lane/chair-2026-11-08`: COMMON-TWENTIETH.md, `prompts/START-LOOK-PANELS-B-1.txt`, the start file it points
-   to (`START-LOOK-PANELS-1.txt`), LOOK-ALL-COMMON.txt, and the chair's entries naming LOOK PANELS B 1 (T-41 and after).
+panels pushed (2.1 to 2.7). LOOK PANELS B 2 goes on: 2.8 to 2.11 pushed: part 2 is whole; part 3's comparison panel pushed at this file's commit, its card named and not built (`primitives/`).
+1. Read on `lane/chair-2026-11-08`: COMMON-TWENTIETH.md, `prompts/START-LOOK-PANELS-B-2.txt` and through it
+   `START-LOOK-PANELS-B-1.txt` and `START-LOOK-PANELS-1.txt`, LOOK-ALL-COMMON.txt, and the chair's entries naming LOOK
+   PANELS B 1 or B 2 (T-41 and after; T-43 points 7 and 9).
 2. Fetch this branch; `npm ci`. The base figures above stand for this tip (N-96 (d)); raw colours 1083; the kill
-   list's two fallen ceilings red as listed.
+   list's two fallen ceilings red as listed; also red at the base: `versionDiffView` 1 case, `nameListColumns.walker` 2.
 3. THE NEXT UNITS, in order, each a commit of its own pushed alone:
-   - then part 3 (the card of a regeneration's changes, which both the versions' comparison and the session's notices
-     mount; then `settlement/VersionDiffView.jsx`, which the seating message makes this lane's: say which faces mount
-     it first; Versions' tab on `lane/look-notes-b-2026-12-15` mounts it and is not opened), part 4 (the edit shell),
+   - part 4 (the edit shell),
      part 5 (the session screen but its faith block; `tests/security/finalGatesHeld.test.jsx` mounts `SessionMode.jsx`
      and is run by name before and after), part 6 (the close).
 4. THE METHOD THIS LANE USES (each panel): read the file whole; list its faces (`grep -rn` its importers); write the
