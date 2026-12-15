@@ -6,6 +6,10 @@ import BuyThisDossier from '../BuyThisDossier.jsx';
 import ExportDraftButton from '../generate/ExportDraftButton.jsx';
 import { ForgeAgain, NewDraft } from '../generate/WizardOutputToolbar.jsx';
 import { hostDraftActions } from '../generate/draftActionsLead.js';
+import { useStore } from '../../store/index.js';
+import { isSaveActive } from '../../lib/saveAccess.js';
+import { navigate } from '../../hooks/useRoute.js';
+import { SHARE_ON_ARRIVAL } from '../settlementDetail/shareOnArrival.js';
 import './draftActions.css';
 
 // The drawer stays off the dossier's synchronous path, as it stayed off the bar's.
@@ -27,6 +31,10 @@ const SimulationDrawer = lazy(() => import('../dossier/SimulationDrawer.jsx'));
  *   5. "CHANGE SETTINGS" (DRAFT ACTIONS 8, S4 (i); the chair's ruling (A) of 20:46 UTC on 2026-12-15), after "Forge again" and before
  *      "Start over": Create's own way back to the form (`handleBack`, its confirm and its exit unchanged), handed ONLY where a form
  *      stands to go back to (a mode is set); a draft the landing's instant forge made has none, and "Start over" is its way back.
+ *   6. "SHARE" (DRAFT ACTIONS 8, S4; the chair's seating order (f)), after the save's line, ONLY ON A JUST-SAVED DRAFT a signed-in
+ *      maker can share now (its own copy of the condition: signed in; an active save id; its listed row, if the list holds one,
+ *      active): its press opens the saved page with its share panel open (settlementDetail/shareOnArrival.js: one press of the
+ *      page's own control, read once). Nothing of the share itself moves.
  * EACH BY ITS OWN COMPONENT'S OWN LOGIC AND CONDITIONS: who sees which, the launch gate, the door to an account, the busy and
  * saved states, every word each says. Only the control each draws with is handed in (its `as`): one line each
  * (organic/ActionLine.jsx, S3), a launch mark drawn as the line's state "At launch". A control that shows nothing leaves no line.
@@ -38,6 +46,9 @@ const SimulationDrawer = lazy(() => import('../dossier/SimulationDrawer.jsx'));
 /** "CHANGE SETTINGS": its words and its explanation, as ordered (the chair's order of 16:53 UTC on 2026-12-15, ruling (A) of 20:46). */
 export const CHANGE_SETTINGS = 'Change settings';
 export const CHANGE_SETTINGS_HINT = 'Back to the form, your settings kept. The current draft is discarded.';
+/** "SHARE": its words and its explanation, the saved page's own (organic/editModeVerbs.jsx). */
+export const SHARE = 'Share';
+export const SHARE_HINT = 'List it in the Gallery, or make a link for your players.';
 
 const isLaunchPill = (child) => !!child && typeof child === 'object' && 'type' in child && child.type === AvailableAtLaunchPill;
 
@@ -95,12 +106,26 @@ export default function DraftActions({ draft, reveal }) {
   }, [reveal]);
   useEffect(() => hostDraftActions(lead), [lead]);
 
+  // THE SHARE'S CONDITION (the chair's ruling of 22:17 UTC on 2026-12-15), this part's own copy: (a) signed in; (b) an active save
+  // id; (c) the store's row of that id, IF THE LIST HOLDS ONE, active. A row the list does not hold (the box's save writes the id
+  // alone) does not keep the line away; a listed row that is not active does.
+  const shareId = useStore((s) => {
+    const tier = s.auth?.tier;
+    if (!tier || tier === 'anon' || s.activeSaveId == null) return null;
+    const row = Array.isArray(s.savedSettlements) ? s.savedSettlements.find((e) => String(e?.id) === String(s.activeSaveId)) : null;
+    return !row || isSaveActive(row) ? String(s.activeSaveId) : null;
+  });
   const { settlement, canSave, isMobile, saveId = null, onSignIn, onNavigate, handleGenerate, generating = false, handleNewSettlement, handleBack } = draft;
   return (
     <ul className="lk-dr__verbs lk-dr__verbs--draft" ref={listRef}>
       <li className="lk-dr__act lk-dr__act--draft lk-dr__act--save" data-draft-action="save">
         <SaveToLibraryButton settlement={settlement} canSave={canSave} isMobile={isMobile} onSignIn={onSignIn} as={BoxSave} />
       </li>
+      {shareId && (
+        <li className="lk-dr__act lk-dr__act--draft" data-draft-action="share">
+          <ActionLine words={SHARE} hint={SHARE_HINT} onClick={() => navigate('settlements', { params: { id: shareId }, search: SHARE_ON_ARRIVAL })} />
+        </li>
+      )}
       <li className="lk-dr__act lk-dr__act--draft" data-draft-action="buy">
         <BuyThisDossier settlement={settlement} saveId={saveId} onSignIn={onSignIn} onNavigate={onNavigate} size="lg" as={BoxVerb} besideTheSave />
       </li>

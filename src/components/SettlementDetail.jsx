@@ -21,7 +21,7 @@ import { validateDossier } from '../domain/validation/consistency.js';
 import { flag } from '../lib/flags.js';
 // The shared export seam (campaign assembly + faith premium gate) — one
 // resolver for BOTH export formats so PDF and Foundry can never drift.
-import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js';
+import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival } from './settlementDetail/shareOnArrival.js';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
 import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 
@@ -186,7 +186,7 @@ export default function SettlementDetail({
   const [exporting,   setExporting]   = useState(false); // PDF export spinner
   const [exportSheetOpen, setExportSheetOpen] = useState(false); // variant picker modal
   const [sessionOpen, setSessionOpen] = useState(false); // W-Session run-of-play takeover
-  const [shareOpen, setShareOpen] = useState(false); // Share to Gallery panel, toggled from the header button
+  const [shareOpen, setShareOpen] = useState(shareAskedOnArrival); // the share panel; asked by the address (a made draft's "Share"), one press of the page's own control: settlementDetail/shareOnArrival.js
   const [confirmRevertRaw, setConfirmRevertRaw] = useState(false);
   const [pdfError, setPdfError] = useState(null);
   const [imageExporting, setImageExporting] = useState(false); // share-image (PNG) export spinner
