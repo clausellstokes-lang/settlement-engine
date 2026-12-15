@@ -254,6 +254,36 @@ words (red on the base: "expected [ 'Plains Settlements', ... ] to include 'Town
 name (`galleryHubPage`, `galleryHubBackLink`, `smallestSizeOneWord`, `galleryHubs`, `errorCopyBaseline`): 21 passed.
 No security case mounts the hub.
 
+P1, ITS PROOF FIRST, THEN BUILT. THE PROOF: `tests/components/shareToGalleryPublicWords.test.jsx` (new) renders the
+share-to-gallery dialog as a DM meets it, never yet published: made canon, it reads "Public dossiers appear in the
+gallery." and "publicly visible on the gallery page"; not yet canon, "before sharing the dossier publicly."; 2 passed.
+Its plant ("Public dossiers" written "Dossiers" in `ShareToGallery.jsx`): red (1 failed, 1 passed); taken out, the
+file's sha256 acb543cf36ff25ec... equal. THEN P1: the empty Gallery's one line (`GalleryList.jsx`), old "A shared
+dossier gets its own page that anyone can find." (`gallery.emptyBody`), new "No public dossiers yet."
+(`gallery.emptyTitle`, the product's own string); "Dismiss" and "Forge your own" stay; the line stays dismissible as
+before. RED FIRST: `galleryPage.test.jsx`'s empty case reads the new line and not the old (red on the base, green
+after). RE-AIMED (N-96 (a)): `tests/components/galleryListErrorSurface.test.jsx`, its empty-panel anchor and its two
+negatives read `emptyTitle` in place of `emptyBody` (the same fact: the empty notice is drawn, or is not during an
+error). By name, 133 passed (the page's files, the proof, `appVoice.walker`, `guidanceOrigin.walker`, the one
+security case that mounts the page). NOTED, NOT CHANGED: `src/domain/display/guidanceRegistry.js` (not this lane's)
+still names `gallery.emptyBody` as the body of the dismissible `gallery_empty_invitation`; its walker is green.
+
+THE HUBS' FORM, FOR A SUCCESSOR (the chair's point 3). THE ACCEPTED FORM is written in the old STATE,
+`docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md`, section "HUBS (the chair's point 4)", lines 67 to 85
+(the three-line proposal, lines 79 to 85), accepted at line 270 ("THE HUBS: the three-line proposal above (HUBS) is
+ACCEPTED as this lane's page 3, a later seat's"). WHAT IT CHANGES ON A HUB (`GalleryHubPage.jsx`, `GalleryCard.jsx`):
+the hub becomes the list's sheet (`.sg`) without the search, the switch and the filters; the ghost "Back to gallery"
+and the hub's own second head give way to the grammar's head (h1, the blurb as the line under it); the cards become
+the list's own card (`GalleryListCard`); "More collections" becomes a rubric head over a ruled list of links (device
+12, `sg-roll`); the notice, empty and unknown-hub lines take the notice device (13), "Browse the full gallery" its one
+way onward; Load more plain; the hub takes the outline `gallery` at the working width through `pages: { hub: ... }` in
+`pageBackgrounds.js`; the hub's words unchanged (P2 above stands); its writing then stands at 14 px and over. THE CASES
+THAT PIN THE OLD FORM: `tests/design/galleryHubBackLink.test.jsx` (the back link's form); `tests/design/
+galleryListGuards.test.jsx`, its GROUND arm (a hub keeps today's ground, field for field); `tests/components/gallery/
+galleryHubPage.test.jsx` (the heading, the mesh as a nav with 14 anchors); `tests/copy/smallestSizeOneWord.test.jsx`
+(the hub titles); `tests/components/aboutSplit.test.jsx` (N4, the shared page header on the facet hub, a source
+negative). Read each before the build.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -292,3 +322,6 @@ No security case mounts the hub.
    (a function, Create's), the maker on the card (not this lane's); the shared runs under 14 px (the Button primitive,
    `siteGrammar.css`'s phone label), listed for their owners. Then the strict pass's unit D, seated by the chair when
    the page's look stands joined.
+9. AFTER THE CLOSE, BY THE CHAIR'S RULING OF 15:59 UTC: P2 BUILT, P1 BUILT ON ITS PROOF (both above). LEFT: THE HUBS'
+   FORM (named above, file and lines, its changes and the cases that pin the old form), for a successor from a fresh
+   start; the floor of writing on the hubs goes with it.

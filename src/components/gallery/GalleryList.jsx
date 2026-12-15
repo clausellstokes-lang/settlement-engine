@@ -150,7 +150,7 @@ export default function GalleryList({
                   filter state. */}
               {(isFiltered || invited) && (
                 <div className="gx-notice-row">
-                  <p>{isFiltered ? t('gallery.emptyFilteredBody') : t('gallery.emptyBody')}</p>
+                  <p>{isFiltered ? t('gallery.emptyFilteredBody') : t('gallery.emptyTitle')}</p>
                   {/* The dismiss prints its word (T-42 point 4 (c), ruled for this page at T-45 point 2 (d)): the
                       shortest plain word its spoken name begins with, in the applied line's quiet link form; the
                       spoken name unchanged by one letter. */}

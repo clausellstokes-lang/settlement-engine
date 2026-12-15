@@ -173,6 +173,10 @@ describe('GalleryPage', () => {
 
     const dismiss = await screen.findByRole('button', { name: 'Dismiss the gallery invitation' });
     expect(dismiss.textContent.trim()).toBe('Dismiss');
+    // P1 (the chair's ruling, SITE-PAGE GALLERY 9, on the proof in shareToGalleryPublicWords.test.jsx): the empty
+    // Gallery's one line is the product's own "No public dossiers yet."; the sentence about what a share shows leaves.
+    expect(screen.getByText(en.gallery.emptyTitle)).toBeTruthy();
+    expect(screen.queryByText(en.gallery.emptyBody)).toBeNull();
   });
 
   test('upvotes through the gallery API when signed in', async () => {
