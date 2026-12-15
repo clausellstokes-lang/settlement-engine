@@ -64,14 +64,30 @@ not read). RED with the old row 2 of 2 (1440 at y 197: four outside pixels the p
 with the new, the file 10 of 10; the old row put back was that red, taken out the outline's sha equal.
 THE TESTS BY NAME: `washOutlines`, `viewGrounds`, `siteGrammarSheet`, `washWrapper`: 88 green, 2 skipped as written.
 
+### UNIT 4: THE LIBRARY'S UNIT MEASURED (T-32 point 7 (c); DOSSIER GROUND 1's `72268fd44b`)
+
+The saved page in read mode (a free reader), before (the one wrapper line of `SettlementDossierHero.jsx` put back for
+the measure, then taken out: sha256 `cd961e8fdaa52f5af0bc3cd773f7c4224c10fb4673515ab996e07c493112f0da` before and
+after) beside after; boxes as left, top, width, height:
+
+| width | the wrapper and the card | the dark bar | the sections list | controls outside the card | controls in it | page height | scroll width |
+|---|---|---|---|---|---|---|---|
+| 1366 | 24,197,1318 -> 83,197,1200 | 25,198,1316 -> 84,198,1198 | 1316 wide -> 1198 wide | 18, none moved | 22, order and heights kept | 1543 -> 1562 | 1366, equal |
+| 1920 | 24,197,1872 -> 360,197,1200 | 25,198,1870 -> 361,198,1198 | 1870 -> 1198 | 18, none moved | 22, kept | 1503 -> 1562 | 1920, equal |
+| 1024 | 24,175,976, equal | equal | equal | 18, none moved | 22, kept | equal | equal |
+| 390 | 12,159,366, equal | equal | equal | 17, none moved | 20, kept | equal | equal |
+
+THE RULING'S CONDITION HOLDS: the change is the page's wrapper's own width rule; nothing outside the card moves; the
+card's own content reflows to the narrower measure (19 px taller at 1366, 59 at 1920). No test pins the old width (the
+saved faces' tests by name green at DOSSIER GROUND 1's push; none red since). Nothing changed by this unit; no picture.
+
 ### RESUME PLAN (DOSSIER GROUND 2; keep current at every push)
 
 A successor on another account starts here alone: fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, its start
 file and the chair's entries naming DOSSIER GROUND on `lane/chair-2026-11-08` (T-34 point 5, T-35 point 4), then this
 file. Units done: 1, 2, 3 (the chair told in three lines with the two pictures of `pictures-2/`; its word may strike
 head 12 for head 0 or another figure: a one-figure change in the generator's `dossier` row, then the generator run).
-NEXT: unit 4
-(the Library's unit measured); unit 5 (the runs, as DOSSIER GROUND 1's RESUME PLAN point 2 words them); unit 6 (at
+Unit 4 measured (no change). NEXT: unit 5 (the runs, as DOSSIER GROUND 1's RESUME PLAN point 2 words them); unit 6 (at
 most four proof pictures, the new page alone); unit 7 (the close). The browser case runs through a scratch config
 outside the tree: the repository's config with `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, workers 1,
 the first two web servers with `cwd` the repository, traces, video and screenshots off.
