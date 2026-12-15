@@ -86,9 +86,9 @@ describe('NextActionRail — the "Actions" panel census', () => {
     // Share may sit under "Show more" (5-item cap) — reveal it.
     const more = screen.queryByRole('button', { name: /show \d+ more/i });
     if (more) fireEvent.click(more);
-    expect(screen.getByRole('button', { name: 'Share to Gallery' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Share' })).toBeTruthy();
     // Export Image is WITHHELD (the owner, 2026-09-19): its map is still being made.
-    // anchored: Share to Gallery is proven present on the line above, so this rail rendered.
+    // anchored: Share is proven present on the line above, so this rail rendered.
     expect(screen.queryByRole('button', { name: 'Export Image' })).toBeNull();
   });
 

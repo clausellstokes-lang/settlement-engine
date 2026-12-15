@@ -1759,7 +1759,7 @@ export const en = Object.freeze({
     },
     galleryPrivacy: {
       q: 'Is my settlement private when I save it?',
-      a: 'Yes. A saved settlement is private until you share it. To share one, use Share to Gallery in its header, or Export to gallery in a live dossier’s action band.',
+      a: 'Yes. A saved settlement is private until you share it. To share one, use Share in its header, or Export to gallery in a live dossier’s action band.',
     },
     aiOrSim: {
       q: "Does SettlementForge use AI to write my settlement?",

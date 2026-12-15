@@ -38,15 +38,15 @@ afterEach(() => cleanup());
 describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own words', () => {
   test('THE RULED ORDER: Stop Editing first and heaviest; the narrative\'s verb; Revert to Raw on a narrated page; Session mode; Export Dossier; the Gallery\'s verb', () => {
     expect(words(editModeActs(base({ narrated: true }), NARRATIVE))).toEqual(
-      ['Stop Editing', 'Narrate again (3 credits)', 'Revert to Raw', 'Session mode', 'Export Dossier', 'Share to Gallery']);
+      ['Stop Editing', 'Narrate again (3 credits)', 'Revert to Raw', 'Session mode', 'Export Dossier', 'Share']);
     const acts = editModeActs(base({ narrated: true }), NARRATIVE);
     expect(acts[0].main, 'Stop Editing is the heaviest').toBe(true);
     expect(acts.filter((a) => a.main).length).toBe(1);
-    // the hints are the strip's titles, word for word, but the two the chair ruled (FRAME WORDS 1, W4 and W8)
+    // the hints are the strip's titles, word for word, but the two the chair ruled (FRAME WORDS 1, W4 and W11)
     expect(acts.map((a) => a.hint)).toEqual([
       'Stop editing. Fields return to read-only display.', undefined, 'Removes the narrative.',
       'Shows this dossier for play at the table.', 'Export',
-      'Publish this dossier to the public Gallery, or manage its listing.']);
+      'List it in the Gallery, or make a link for your players.']);
   });
   test('EACH ARM BY ITS OWN CONDITION: no Revert unnarrated; no Session mode with its flag off; no Gallery verb without a save; Export Image never', () => {
     expect(words(editModeActs(base({ sessionModeEnabled: false, saveId: null }), []))).toEqual(['Stop Editing', 'Export Dossier']);
@@ -54,9 +54,10 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
   });
   test('THE GALLERY\'S VERB BY ITS STATE, pressed while open; THE EXPORT busy with its own words; the launch teaser\'s gate kept', () => {
     const share = (o) => editModeActs(base(o), []).at(-1);
-    expect(share({}).words).toBe('Share to Gallery');
-    expect(share({ galleryPublished: true }).words).toBe('Edit Gallery listing');
-    expect(share({ shareOpen: true, galleryPublished: true })).toMatchObject({ words: 'Close Gallery', pressed: true });
+    // the one word in every state (FRAME WORDS 1, W11); open, it is pressed
+    expect(share({}).words).toBe('Share');
+    expect(share({ galleryPublished: true }).words).toBe('Share');
+    expect(share({ shareOpen: true, galleryPublished: true })).toMatchObject({ words: 'Share', pressed: true });
     const exp = editModeActs(base({ exporting: true }), []).find((a) => a.id === 'edit-export');
     expect(exp).toMatchObject({ words: 'Building PDF…', busy: true, gate: true });
   });
@@ -89,12 +90,12 @@ describe('mounted in the box: each verb pressed reaches its own handler', () => 
     const group = view.container.querySelector('.lk-dr__actions') || view.container.querySelector('.lk-dr-row__menu');
     const buttons = [...group.querySelectorAll('.lk-dr__act button')];
     expect(buttons.map((b) => b.querySelector('.lk-verb__text')?.textContent)).toEqual(
-      ['Stop Editing', 'Revert to Raw', 'Session mode', 'Export Dossier', 'Edit Gallery listing']);
+      ['Stop Editing', 'Revert to Raw', 'Session mode', 'Export Dossier', 'Share']);
     const press = (w) => fireEvent.click(buttons.find((b) => b.textContent.startsWith(w)));
     press('Stop Editing'); expect(v.toggleEditMode).toHaveBeenCalledTimes(1);
     press('Revert to Raw'); expect(v.onRevertToRaw).toHaveBeenCalledTimes(1);
     press('Session mode'); expect(v.onOpenSession).toHaveBeenCalledTimes(1);
-    press('Edit Gallery listing'); expect(v.onToggleShare).toHaveBeenCalledTimes(1);
+    press('Share'); expect(v.onToggleShare).toHaveBeenCalledTimes(1);
   });
 });
 

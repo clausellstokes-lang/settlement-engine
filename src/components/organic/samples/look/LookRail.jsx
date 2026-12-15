@@ -49,7 +49,7 @@ export const OWNER_ACTIONS = Object.freeze([
   { id: 'edit', words: 'Edit dossier', hint: 'Edited NPCs are kept when NPCs are regenerated.' },
   { id: 'polish', words: t('ai.polishCta'), hint: POLISH_HINT, cost: costOf(POLISH_HINT) },
   { id: 'export', words: t('export.primaryCta'), launch: true },
-  { id: 'share', words: 'Share to Gallery', hint: 'Publish this dossier to the public Gallery, or manage its listing.' },
+  { id: 'share', words: 'Share', hint: 'List it in the Gallery, or make a link for your players.' },
 ]);
 /**
  * THE SAME PANEL ON A NARRATED TOWN (R4 (i)'s page): the first-narrate rung gives way to "Narrate again" with its own

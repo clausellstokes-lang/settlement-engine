@@ -151,6 +151,8 @@ export function computeItems({
   // that branch on it can. The current ladder reads phase/event/narrated facts;
   // settlement is kept available for future phase-aware rungs.
   void settlement;
+  // The share control's one word names the panel whole in every state (FRAME WORDS 1, W11); its listed state is the form's.
+  void galleryPublished;
   const items = [];
   // The Realm (map chains) is gated to the Cartographer subscription tier
   // (authSlice TIER_GATE: mapChains is premium-only). We surface the required
@@ -274,8 +276,8 @@ export function computeItems({
   if (handlers.onShare) {
     items.push({
       id: 'share', Icon: Share2,
-      label: galleryPublished ? 'Edit Gallery listing' : 'Share to Gallery',
-      hint:  'Publish this dossier to the public Gallery, or manage its listing.',
+      label: 'Share',
+      hint:  'List it in the Gallery, or make a link for your players.',
       onClick: handlers.onShare,
     });
   }

@@ -156,8 +156,8 @@ describe('THE DARK BAR\'S THREE VERBS IN THE BOX (the chair\'s T-37 point 2 (b),
     const drawn = verbsOf(container);
     expect(drawn.slice(-3)).toEqual([
       { words: 'How it was made', title: 'How it was made', disabled: false, verb: true },
-      { words: 'Forge again', title: 'The same choices, a new draft. The current draft is discarded.', disabled: false, verb: true },
-      { words: 'Start over', title: 'The current draft is cleared.', disabled: false, verb: true },
+      { words: 'Forge again', title: 'The same settings, a new draft. The current draft is discarded.', disabled: false, verb: true },
+      { words: 'Start over', title: 'Back to the start of Create. The current draft is discarded.', disabled: false, verb: true },
     ]);
     expect(drawn[0].words, 'the save stays first').toBe('Save to Library');
     expect(textOf(container.querySelector('.lk-dr__actions')), 'no drawn mark before a verb').not.toContain('\u21bb');

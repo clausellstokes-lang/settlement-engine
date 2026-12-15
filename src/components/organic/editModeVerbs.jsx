@@ -30,8 +30,8 @@ export function editModeActs(v, narrative) {
     ? { id: 'edit-export', words: v.exporting ? 'Building PDF…' : 'Export Dossier', onAction: v.onOpenExportSheet, busy: v.exporting, hint: 'Export', gate: true }
     : { id: 'edit-buy', node: <BuyThisDossier settlement={v.settlement} saveId={v.saveId} as={BoxVerb} /> });
   if (v.saveId) {
-    acts.push({ id: 'edit-share', words: v.shareOpen ? 'Close Gallery' : (v.galleryPublished ? 'Edit Gallery listing' : 'Share to Gallery'),
-      onAction: v.onToggleShare, pressed: !!v.shareOpen, hint: 'Publish this dossier to the public Gallery, or manage its listing.' });
+    acts.push({ id: 'edit-share', words: 'Share',
+      onAction: v.onToggleShare, pressed: !!v.shareOpen, hint: 'List it in the Gallery, or make a link for your players.' });
   }
   return acts;
 }

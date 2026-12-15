@@ -18,8 +18,8 @@ It is the join's own red, not this unit's.
 | W1 | `src/components/BuyThisDossier.jsx` (the saved buy control) | hover title "Unlock all exports for this settlement" | no hover title (it only repeated the label) |
 | W1 | `dialogTitle`, `subline` | unchanged, letter for letter | unchanged |
 | W2 | `generate/WizardOutputToolbar.jsx` `NewDraft` | New Draft | Start over |
-| W2 | its hint | The current draft is cleared. | KEPT (see NOT BUILT) |
-| W3 | `ForgeAgain` hint | The current draft is discarded. | The same choices, a new draft. The current draft is discarded. |
+| W2 | its hint (the chair's message of 16:58) | The current draft is cleared. | Back to the start of Create. The current draft is discarded. |
+| W3 | `ForgeAgain` hint (16:58: Create calls them "Your settings") | The current draft is discarded. | The same settings, a new draft. The current draft is discarded. |
 | W4 | `settlement/NextActionRail.jsx`, `organic/editModeVerbs.jsx` | Session Mode | Session mode |
 | W4 | its hint (read mode) | A distraction-free run-of-play view for the table. | Shows this dossier for play at the table. |
 | W4 | its hint (edit mode) | A distraction-free run-of-play view for the table: tonight's beats, key NPCs, hooks, and the live world state. | Shows this dossier for play at the table. |
@@ -33,8 +33,10 @@ It is the join's own red, not this unit's.
 | W6 | `ai.regenerateHint` | {cost} credits · replaces the current prose with a fresh pass | {cost} credits · replaces the current prose |
 | W6 | edit mode's two verbs in the box (`organic/DossierRail.jsx`) | Generate Narrative{cost} / Regenerate{cost} | Narrate with AI{cost} / Narrate again{cost} |
 | W6 | their two waits where no progress words stand | Weaving… / Regenerating… | Narrating… / Narrating… |
-| W8 | the Gallery's verb, published (read and edit mode) | Edit Gallery Listing | Edit Gallery listing |
-| W8 | its hint | Publish this dossier to the public gallery, or manage its listing. | Publish this dossier to the public Gallery, or manage its listing. |
+| W11 (replaces W8 whole; the chair's messages of 17:09 and 17:34) | the share control in `NextActionRail.jsx`, `editModeVerbs.jsx`, `SettlementDetailActions.jsx`, every state | Share to Gallery / Edit Gallery Listing / Close Gallery | Share |
+| W11 | its hint | Publish this dossier to the public gallery, or manage its listing. | List it in the Gallery, or make a link for your players. |
+| W11 | the panel's heading, `SettlementDetail.jsx:508` (the string in its own line, no line added) | Edit Gallery Listing / Share to Gallery | Share |
+| W11 | the Guide's entry title (`HowToUse.jsx`), the look's sample, `en.js` `galleryPrivacy.a` (the control's name alone) | Share to Gallery | Share |
 | W9 | `errors.libraryFull` | Your library is full. Free a slot or upgrade. | The Library is full. Delete a saved settlement or change your plan. |
 | (c) | `HowToUse.jsx` (the Guide) | Polish with AI; Session Mode (twice in one entry) | Narrate with AI; Session mode |
 | (c) | `howto/HandbookVoiced.jsx` | Polish with AI | Narrate with AI |
@@ -48,9 +50,9 @@ and subline read from their own keys, untouched. W3: `ForgeAgain` calls the same
 
 ## NOT BUILT (each a line the code does not prove)
 
-- W2's hint "Back to the form. The current draft is discarded.": "New Draft" (now "Start over") goes to the Create landing
-  (`GenerateWizard.jsx` `doExit('new')`: the mode is cleared, so the hero and the plans' picker stand, not the form); it is
-  "Back" that returns to the form. The hint stays "The current draft is cleared."
+- W2's first hint "Back to the form. The current draft is discarded.": "Start over" goes to the Create landing, not the form.
+  The chair re-ruled it at 16:58 as "Back to the start of Create. The current draft is discarded.", which IS proved and built:
+  `GenerateWizard.jsx` `doExit('new')` clears the settlement, clears the mode and sets step 0, so the landing stands.
 - W7 whole: the saved page's export sheet hands a PDF (three kinds) OR a Foundry VTT module, a zip
   (`settlement/ExportSheet.jsx` format choice; `foundry/generateFoundryModule.js` downloads `<id>.zip`; the flag
   `foundryExport` is on by default in `lib/flagRegistry.js`). So "Export Dossier" stays, and the made draft's hover title
@@ -78,12 +80,18 @@ and subline read from their own keys, untouched. W3: `ForgeAgain` calls the same
 - `src/components/dossier/DossierNarrativeButtons.jsx:61,81,116`: "Generate Narrative", "Weaving…", "Regenerate", "Regenerating…" (the made draft's and the dossier's own narrative buttons; `e2e/flow-b-auth-credits-ai.spec.js` clicks "Generate Narrative" there and `tests/security/moneyPathCoverageContract.test.js` pins that word in that spec, so it is not touched).
 - `src/components/settlement/NextActionRail.jsx:112-114` and `src/components/organic/DossierRail.jsx:313-315`: the confirm "Regenerate the narrative?" and its button "Regenerate" (a dialog).
 - `src/copy/en.js` `staleNarrative.regenerateTitle` "Regenerate narrative" (`StaleNarrativeModal.jsx`, a dialog).
-- `src/components/SettlementDetail.jsx:508`: the share panel's heading "Edit Gallery Listing".
-- `src/components/settlementDetail/SettlementDetailActions.jsx:50,53,63,77,92,94`: "Edit (Cartographer)", "Edit Dossier", "Session Mode", "Export Dossier", "public gallery", "Edit Gallery Listing"; the old head strip, imported by no file under `src/` (a test still mounts it).
-- `src/components/generate/nextSteps.js:29`: "Your library is full. Free a slot or upgrade." (NEXT STEPS 1's card).
+- `src/components/settlementDetail/SettlementDetailActions.jsx:50,53,63,77`: "Edit (Cartographer)", "Edit Dossier", "Session Mode", "Export Dossier"; the old head strip, imported by no file under `src/` (a test still mounts it). Its share control follows W11 by the chair's naming.
+- `src/copy/en.js` `galleryPrivacy.a`: "use Share in its header": at this base the control stands in the bookmarks' box, not in a header; the words "in its header" are listed, not changed.
+- `src/components/generate/nextSteps.js:79`: "Share with your players" (the corner card being removed by NEXT STEPS 2); nothing built on it.
+- KEY `save.signupButton` (`en.js`): still read at this tip by `generate/SaveToLibraryButton.jsx:149` (DRAFT ACTIONS' branch, untouched).
+- `src/components/generate/nextSteps.js:29`: "Your library is full. Free a slot or upgrade." (the corner card, being removed; nothing to follow).
 - `src/store/galleryImportSettlement.js:43`: "Your library is full. Free up a slot or upgrade to import more settlements." (the Gallery's import).
 - `src/components/organic/samples/look/LookOverview.jsx:153,156,159`: the look's sample bar prints "New Draft" (and "Regenerate draft"), a picture of the old bar.
 - FOLLOWS BY ITS KEY, said so the chair sees it: `src/components/settlement/AIInlineCard.jsx:82` prints `ai.polishCta`, so it now reads "Narrate with AI".
+
+## THE SECOND COMMIT (the chair's three messages of 16:58, 17:09, 17:34)
+
+W2 and W3's hints re-ruled; W11 in place of W8; pins moved in the same commit, signed (N-96): `tests/components/draftActionsInTheBox.test.jsx` (the two titles); `tests/components/actionsPanelRelocation.test.jsx` ("Share to Gallery" to "Share"); `tests/components/doorsGuideHowToUse.test.jsx` (the entry's title); `tests/ui/dossierRailLive.test.jsx` (the no-hardcoded-rung guard: "Share to Gallery" to "Share"); `tests/ui/editModeVerbsInTheBox.test.jsx` (the three state labels re-aimed to the one word, the hint, two lists and a press); `e2e/edit-mode-verbs-in-the-box.spec.js` (the control and its pressed state re-aimed to "Share"). The two props that fed the old labels (`galleryPublished` in `NextActionRail.jsx` `computeItems` and in `SettlementDetailActions.jsx`) are kept for the form's listed state and marked read (`void`), as the file already does for `settlement`, so the linter adds no warning.
 
 ## FOR THE OWNER'S SIGNING (COMMON point 8: a figure that rises; nothing here is signed by the seat)
 
