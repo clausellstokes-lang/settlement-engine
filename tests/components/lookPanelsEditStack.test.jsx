@@ -1,0 +1,74 @@
+/** @vitest-environment jsdom */
+/**
+ * LOOK PANELS B 1, part 2: THE EDIT FACE'S STACK IN THE NEW LOOK (the guard of each panel's mount, one describe a panel).
+ *
+ * The owner's order of 2026-12-14 ("get rid of the old look now in favor for the new look on all surfaces"); the look's
+ * laws: no filled box, no rounded corner, no shadow, no icon that is not a logo, no new colour. Each panel a maker meets
+ * after pressing "Edit Dossier" on a saved page is drawn with the kit's devices on a page of the kit (`lk-page`), its own
+ * few rules in the lane's sheet (`src/styles/organicEditStack.css`). Every word, press, save and confirm is kept.
+ */
+import { describe, test, expect, afterEach } from 'vitest';
+import { render, cleanup, fireEvent } from '@testing-library/react';
+
+afterEach(cleanup);
+
+/** A drawn box: an inline fill, an edge all round, a rounded corner or a shadow. */
+function boxedInline(/** @type {Element} */ root) {
+  return [root, ...root.querySelectorAll('*')].filter((n) => {
+    const s = /** @type {HTMLElement} */ (n).style;
+    if (!s) return false;
+    return (s.background && s.background !== 'none') || (s.backgroundColor && s.backgroundColor !== 'transparent')
+      || (s.border && !/^(none|0(px)?( none)?)$/.test(s.border)) || s.borderRadius || s.boxShadow;
+  });
+}
+const RAW_HEX = /#[0-9a-f]{3,8}\b/i;
+
+describe('the system state bar (SystemStateBar.jsx :: SystemStateGrid) in the new look', () => {
+  const dim = (value, band, drivers = [], risks = []) => ({ value, band, drivers, risks });
+  const STATE = {
+    resilience: dim(62, 'stable', ['A walled market'], ['A thin granary']),
+    volatility: dim(30, 'stable', ['Quiet guilds'], []),
+    externalThreat: dim(55, 'strained', [], ['Raiders on the road']),
+    resourcePressure: dim(20, 'stable'),
+  };
+
+  async function mount() {
+    const { SystemStateGrid } = await import('../../src/components/settlement/SystemStateBar.jsx');
+    const view = render(<SystemStateGrid systemState={STATE} />);
+    return { view, grid: view.getByTestId('system-state-grid') };
+  }
+
+  test('a page of the kit with a section head; no box, no raw colour anywhere in it', async () => {
+    const { grid } = await mount();
+    expect(grid.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    const head = grid.querySelector('h2.lk-sechead__text');
+    expect(head && head.textContent).toBe('Settlement state');
+    expect(boxedInline(grid).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    expect(RAW_HEX.test(grid.innerHTML), 'no raw colour').toBe(false);
+    expect(grid.querySelectorAll('svg').length, 'no icon').toBe(0);
+  });
+
+  test('each dimension is a row of the kit: its label, the rating word with its measure, its figure', async () => {
+    const { grid } = await mount();
+    const rows = [...grid.querySelectorAll('[role="button"]')];
+    expect(rows.length).toBe(4);
+    const threat = rows.find((r) => r.title === 'External Threat: strained');
+    expect(threat, 'the row keeps its title').toBeTruthy();
+    expect(threat.querySelector('.lk-rating__word').textContent).toBe('Strained');
+    expect(threat.querySelector('.lk-scale__fill').style.getPropertyValue('--lk-level')).toBe('55%');
+    expect(threat.textContent).toContain('55');
+  });
+
+  test('a press opens the one row it presses, its description, drivers and risks; a second press elsewhere moves it', async () => {
+    const { grid } = await mount();
+    const rows = [...grid.querySelectorAll('[role="button"]')];
+    fireEvent.click(rows[0]);
+    expect(rows[0].textContent).toContain('Can the settlement absorb shocks?');
+    expect(rows[0].textContent).toContain('Drivers:');
+    expect(rows[0].textContent).toContain('A walled market');
+    expect(rows[0].textContent).toContain('Risks:');
+    fireEvent.keyDown(rows[2], { key: 'Enter' });
+    expect(rows[0].textContent).not.toContain('Drivers:');
+    expect(rows[2].textContent).toContain('Raiders on the road');
+  });
+});

@@ -1,0 +1,20 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicEditStack.css — THE EDIT FACE'S PANELS IN THE NEW LOOK (LOOK PANELS B 1, 2026-12-15; the owner's order of
+   2026-12-14, "get rid of the old look now in favor for the new look on all surfaces"). The few rules of the panels a
+   maker meets after pressing "Edit Dossier" on a saved page, each a page of the kit (organicDevices.css) set into the
+   edit stack. NOT EAGER: imported only by the panels themselves, inside the saved page's lazy chunk. No colour of its
+   own: the page's inks alone (organic.css role vars); no box, no fill, no rounded corner, no shadow.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* A panel of the stack: a page of the kit at the stack's own width, closed by the space before the next. */
+.lk-page.lk-edit-panel { max-width: none; margin: 0 0 1rem; padding: 0.6rem 0 0.4rem; }
+
+/* The system state (settlement/SystemStateBar.jsx): four rows of the kit, two abreast where the page holds them. */
+.lk-edit-state { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2rem; }
+@container lkpage (min-width: 36rem) { .lk-edit-state { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lk-edit-state__row { padding: 0.5rem 0; border-top: 1px solid var(--_hairline); cursor: pointer; }
+.lk-edit-state__line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; }
+.lk-edit-state__label { flex: 1 1 auto; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); }
+.lk-edit-state__value { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); font-variant-numeric: tabular-nums; }
+.lk-edit-state__note { margin-top: 0.15rem; font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); }
+.lk-edit-state__more { margin-top: 0.4rem; font-size: var(--lk-t4); }
