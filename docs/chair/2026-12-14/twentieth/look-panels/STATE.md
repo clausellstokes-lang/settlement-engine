@@ -45,6 +45,30 @@ domain 0, lint 0. The predecessor's base figures taken by name (N-96 (d)).
   the cure could not move the raw figure. Raw +4 and gzip +4 against the base, Brotli -34. NOT TRIED AGAIN (the
   release bar): the figures above go to the one signing (below).
 
+### P3-2, THE QUOTATION'S PART (`primitives/CardVoice.jsx`, T-45 point 1 (b)); its STOP ruled by the chair at 08:03 UTC
+
+- MEASURED FIRST by message (07:45 UTC): its own lazy chunk (not in the first paint); a reader's page draws nothing of it
+  (the audience's default is a reader, fail-closed). Callers: `new/npcComponents.jsx` (2), `new/tabs/InstitutionsTab.jsx`
+  (2), `new/tabs/power/PowerStrata.jsx`, `new/tabs/TraditionsTab.jsx`, `new/tabs/HistoryTab.jsx`, `new/tabs/CrisisTab.jsx`,
+  `session/SessionMode.jsx`, `organic/proving/PeopleRoll.jsx`, `organic/proving/PowerRegister.jsx`. Before: the quote
+  11 px (14 on a phone) in the mag-3 ink, the byline and the DM note 10 (12), the DM note behind a 3 px stripe; the roots
+  and bond lines 11 (14).
+- BUILT as the look's sample draws a card's quote (`look-voice.css`): Lora italic at the kit's detail size
+  (`--oc-type-uiL`) in the body ink; the byline upright in the secondary ink; the DM note without its stripe, its mark in
+  Nunito at the label size; the roots and bond lines at the detail size, upright. Inline rules on the root's variables;
+  no sheet added. NO WORD MOVED; insets and conditions unchanged.
+- Guard `tests/components/lookPanelsCardVoice.test.jsx` (5 cases) red 5 of 5 at `b42c8da2`, green after; plant (the
+  stripe put back) reddened 1, out, `CardVoice.jsx` sha256 equal (`45382a07d508b6fac98e56ae1d6b9e9baa078486b81f58221e1eb0d7f900f6db`).
+- Named: the 37 files naming the slot, the roots or their test ids, with the security folder's `finalGatesHeld` and
+  `liveCardReadsItsPage` and `voicesShareSilent`: after, 13 cases red in 8 files; the same 8 files at `b42c8da2`: 9 red
+  (the base's own: `dossierDeviceCeilings` 1, `organicHousesTowns` 2, `organicPeopleTowns` 2, `phoneChromeFloor.census`
+  2, `dossierWordsHold` 1, `peopleRollProves` 1). Mine, of form, re-aimed (below): `CardVoice.test.jsx` 3,
+  `institutionsRollProves` 1. The security cases green both times; no line under the security folder changed.
+- THE STOP (kept stop 4), RULED: `dossierDeviceCeilings` gains six ROSE lines, sizes +1 on the OLD forms of four tabs
+  still on this tree (below, for the one signing). Cause in a line: the counter cannot resolve the kit's size token and
+  counts it as a size those old forms do not already print. No stored ceiling moved; none taken again. Two forms of one
+  part are not built.
+
 ## LOOK PANELS 2 (the successor, seated on 2026-12-15 at the lane's tip `fbfb2a8e449e4c90dbc8affbd2102dd999dbb209`)
 
 Seat: LOOK PANELS 2, a builder (security class, by guarantee). Start file `prompts/START-LOOK-PANELS-2.txt` on the
@@ -148,6 +172,25 @@ predecessor's base figures taken by N-96 (d).
 | `tests/components/cardElevation.test.jsx` | P2-3a: LEFT (its one case asserts only the old lift), a commit of its own, for the chair's signing |
 | `tests/design/deepCraftKillList.test.js` | P2-3a: borderRadius 77 to 76, boxShadow 59 to 58 (LOOK SITE's lane also edits this file) |
 | `tests/lint/rawColorLiteral.test.js` | P2-3a: BUDGET 1099 to 1089 (every lane of the look edits this line; the joiner measures the joined tree) |
+
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 3
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/CardVoice.test.jsx` (the byte-equal reference body) | the old form's styles | the new form's styles | the same fact (the default prints the reference body to the byte) in the new form |
+| `tests/ui/institutionsRollProves.test.jsx` THE TELLS | `k.voiceRules !== liveDm[at]` | `k.dm !== liveDm[at]` | the DM line draws no rule now; the roll's DM lines counted by their element, the same fact |
+| P3-2, CardRoots | | | a choice of two honest readings: the roots and bond lines, in the same file with the same floor fault, take the detail size |
+
+### FOR THE JOINER (LOOK PANELS 3)
+
+| file | what |
+|---|---|
+| `src/components/primitives/Dialog.jsx` | P3-1: the two forms' shared keys spread from four constants; the map's form unchanged |
+| `src/components/primitives/CardVoice.jsx` | P3-2: the new look's quotation form |
+| `tests/components/lookPanelsCardVoice.test.jsx` | new: P3-2's guard |
+| `tests/components/CardVoice.test.jsx` | P3-2: the byte-equal reference re-aimed |
+| `tests/ui/institutionsRollProves.test.jsx` | P3-2: THE TELLS re-aimed (a tabs switch lane's test; it names the slot) |
+| `tests/design/dossierDeviceCeilings.test.jsx` | P3-2: six ROSE lines on old tab forms: measure on the joined tree |
 
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 2
 
@@ -283,6 +326,12 @@ What each part reads on a reader's page: parts 1 to 3 are mounted on no reader's
 
 ## FOR THE ONE SIGNING
 
+LOOK PANELS 3, P3-2 (`tests/design/dossierDeviceCeilings.test.jsx`, not re-recorded; FOR THE JOINER TOO: measured again on
+the joined tree, where these four tabs stand rebuilt and print the kit's tokens; a rise there is a stop there):
+look-city owner crisis sizes 3 to 4; npcs 4 to 5; power 8 to 9; traditions 3 to 4; look-thorp owner crisis 3 to 4; npcs
+4 to 5. Its falls by P3-2, not banked: look-city owner history sizes 3 to 2; institutions stripes 1 to 0, stripe colours 1
+to 0.
+
 LOOK PANELS 3: THE FIRST PAINT, raw 1,307,895 to 1,307,899, gzip 411,406 to 411,410, Brotli 344,462 to
 344,428 (P3-1 above: one lazy page's preload index list gains one chunk's index; no first-paint code). LOOK PANELS 1:
 nothing yet: no lazy chunk pin, size or sample moved. First paint: StateBadge's own bytes fell (the old kinds' three
@@ -300,14 +349,11 @@ file T-46 point 7, T-47 point 2, T-48 points 2, 3 and 5 and every entry after T-
 `lane/chair-2026-11-08`. Fetch this branch; `npm ci`; the base figures above (N-96 (d)). The first paint's script:
 build, then sum the entry and every `modulepreload` file of `dist/index.html` (raw, gzip level 9, Brotli quality 11).
 
-DONE: P2-1, P2-2, P2-3a (LOOK PANELS 2); P3-1, the first paint's cure, tried once, the figures to the one signing.
+DONE: P2-1, P2-2, P2-3a (LOOK PANELS 2); P3-1, the first paint's cure, tried once, the figures to the one signing; P3-2,
+the quotation's part (its stop ruled: pushed as is, the six lines listed).
 NEXT, IN THIS ORDER, each a commit of its own pushed alone with one line to the chair, red first in
 `tests/components/lookPanels<Part>.test.jsx` with one plant (words: red first released, N-96 (c)):
-1. THE QUOTATION'S PART `primitives/CardVoice.jsx` (T-45 point 1 (b)): MEASURE FIRST BY MESSAGE, asking nothing: every
-   caller by file, the sizes and face it sets today, what each tab draws of it (People, Institutions, Power,
-   Traditions). Then to the kit's quotation form, never under the tab's floor of writing; no box, stripe or fill; NO
-   WORD MOVES; each caller's test file and the security folder's cases that mount a caller on a reader's page, by name
-   before and after, no line there changed.
+1. (DONE, P3-2.)
 2. THE SHARED CARD'S HEAD AND KICKER (`primitives/Card.jsx`; the chair's message of 07:24 UTC, point 3): they set the
    system's lettering, not the site's faces. Measure first; cure in the Card alone; name every page whose picture moves.
 3. THE SHARED ICON BUTTON'S TABLE by message (every caller: file, mark, spoken name, the word T-42 point 4 (c) gives):
