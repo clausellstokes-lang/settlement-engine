@@ -109,3 +109,22 @@ describe("the narrator's inline card (AIInlineCard.jsx) in the new look", () => 
     expect(view.container.textContent).toBe('');
   });
 });
+
+describe('the provenance block (ProvenanceBlock.jsx) in the new look', () => {
+  test("a page of the kit: its section head, then the kit's field list of its five rows; no card, no raw colour", async () => {
+    Object.assign(storeState, { generatedAt: '2026-03-04T10:05:00Z', editedAt: null, canonizedAt: null, lastExportAt: null,
+      getCampaignForSettlement: () => ({ name: 'The Iron Marches' }) });
+    const ProvenanceBlock = (await import('../../src/components/settlement/ProvenanceBlock.jsx')).default;
+    const { container } = render(<ProvenanceBlock save={{ id: 's1' }} />);
+    const page = container.firstChild;
+    expect(page.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    expect(page.querySelector('h2.lk-sechead__text').textContent).toBe('Provenance');
+    const labels = [...page.querySelectorAll('dl.lk-fields dt')].map((d) => d.textContent);
+    expect(labels).toEqual(['Generated:', 'Last edited:', 'Canonized:', 'Last export:', 'Campaign:']);
+    const values = [...page.querySelectorAll('dl.lk-fields dd')].map((d) => d.textContent);
+    expect(values[2]).toBe('Draft');
+    expect(values[4]).toBe('The Iron Marches');
+    expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
+  });
+});
