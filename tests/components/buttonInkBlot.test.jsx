@@ -95,3 +95,29 @@ describe('the late sheet (the chair\'s ruling on the cost, option (d))', () => {
     expect(code).toMatch(/@supports \(\(mask-image: none\) or \(-webkit-mask-image: none\)\)\s*\{\s*@media not \(forced-colors: active\)/);
   });
 });
+
+// THE KIT'S BUTTONS (LOOK BUTTONS 1, U5): the site grammar's main and plain actions are the same blots, drawn through
+// the same custom properties: a plain box of their ink at first paint, the patch once the late sheet arrives.
+describe('the kit\'s .sg-btn, the main and the plain (U5)', () => {
+  const ROOT = join(__dirname, '../..');
+  const read = (p) => readFileSync(join(ROOT, p), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rule = (css, sel) => new RegExp(`${sel.replace(/[.()[\]]/g, '\\$&')}\\s*\\{([^}]*)\\}`).exec(css)?.[1] || '';
+  it('the main is the gold ink, the plain the sepia, each its line through --blot-line', () => {
+    const kit = read('src/styles/siteGrammar.css');
+    const main = rule(kit, '.sg .sg-btn--main');
+    const plain = rule(kit, '.sg .sg-btn--plain');
+    expect(main).toContain('--blot-ink: var(--color-gold-500);');
+    expect(plain).toContain('--blot-ink: var(--oc-btn-blotsepia);');
+    expect(plain).toContain('color: var(--oc-btn-blotsepiaink);');
+    for (const r of [main, plain]) {
+      expect(r).toContain('background: var(--blot-ink);');
+      expect(r).toContain('border: 1px solid var(--blot-line, var(--blot-ink));');
+    }
+  });
+  it('the late sheet draws them as it draws the shared Button, and the shapes are theirs by place', () => {
+    const late = read('src/styles/blot.css');
+    expect(late).toContain(':is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain)::before');
+    expect(late).toContain('.sg .sg-btn.sg-btn--main, .sg .sg-btn.sg-btn--plain { background-color: transparent; }');
+    expect(read('src/styles/blot/blot-outlines.css')).toContain(':is(.sf-blot, .sg-btn) {');
+  });
+});

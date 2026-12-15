@@ -16,17 +16,17 @@
 
 @supports ((mask-image: none) or (-webkit-mask-image: none)) {
   @media not (forced-colors: active) {
-    .sf-blot {
+    :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain) {
       position: relative;
       isolation: isolate;
       --blot-line: transparent;
       --blot-ground-layer: linear-gradient(transparent, transparent);
-      --blot-rx: var(--blot-calm-rx);
-      --blot-ry: var(--blot-calm-ry);
-      --blot-shape: var(--blot-calm);
     }
-    .sf-blot.sf-btn, .sf-blot.sf-btn:hover:not(:disabled) { background-color: transparent; }
-    .sf-blot::before {
+    /* the family, at one class's weight, so the tight and the phone's rules below outrank it */
+    :is(.sf-blot, .sg-btn) { --blot-rx: var(--blot-calm-rx); --blot-ry: var(--blot-calm-ry); --blot-shape: var(--blot-calm); }
+    .sf-blot.sf-btn, .sf-blot.sf-btn:hover:not(:disabled),
+    .sg .sg-btn.sg-btn--main, .sg .sg-btn.sg-btn--plain { background-color: transparent; }
+    :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain)::before {
       content: '';
       position: absolute;
       inset: calc(-1px - var(--blot-ry)) calc(-1px - var(--blot-rx));
@@ -37,7 +37,7 @@
       mask: var(--blot-shape) 0 0 / 100% 100% no-repeat;
     }
     /* G6: hover deepens the ink a step, as the box's own rule mixes eight parts of ink in a hundred (a11y.css) */
-    .sf-blot:hover:not(:disabled)::before { background-color: color-mix(in srgb, var(--blot-ink), #1c1409 8%); }
+    :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain):hover:not(:disabled)::before { background-color: color-mix(in srgb, var(--blot-ink), #1c1409 8%); }
     /* THE LAUNCH SKIN (X-39): its glossed ground lies under the patch exactly where it lay on the box (sized to the
        box, at the box's place), and past the box it continues in its own two end tones; the letters and their
        shimmer stay on the button itself. Only the straight line and the square outline go. */
@@ -48,13 +48,13 @@
         linear-gradient(var(--color-launch-900), var(--color-launch-900)) bottom / 100% 50% no-repeat;
     }
     /* B6: tight for a blot beside a blot (a row of actions), and at a phone's width; there a button as wide as its
-       container reaches nothing past it at its sides */
-    .sf-blot:has(+ .sf-blot), .sf-blot + .sf-blot {
+       container reaches nothing past it at its sides (the kit's row stacks its buttons full width there) */
+    :is(.sf-blot, .sg-btn):has(+ :is(.sf-blot, .sg-btn)), :is(.sf-blot, .sg-btn) + :is(.sf-blot, .sg-btn) {
       --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-tight);
     }
     @media (max-width: 600px) {
-      .sf-blot { --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-tight); }
-      .sf-blot--full { --blot-rx: 0px; }
+      :is(.sf-blot, .sg-btn) { --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-tight); }
+      .sf-blot--full, .sg .sg-actions > .sg-btn { --blot-rx: 0px; }
     }
   }
 }

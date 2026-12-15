@@ -119,7 +119,19 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
   Cases RED FIRST on the unchanged files (3 red: the attribute absent), green after: `tests/components/
   narrativeToggleAria.test.jsx` (new, 2) and one case added to `tests/components/gallery/galleryCampaignsTab.test.jsx`.
   The dossier bar's and rail's own tests green (62 in all).
-- U4, U5, U6, U8: next, in order.
+- U4 DONE: in `Button.jsx`, a button carrying aria-pressed, aria-checked or aria-selected whose variant draws a
+  square: CHOSEN (true, "true", "mixed") is a blot in black (`--oc-btn-blotchosen`, the paper's words); UNCHOSEN is
+  plain words in the body's ink (`var(--oc-ink-body)`), no fill, its line's width kept transparent, its box, hover,
+  ring, cursor and press target unchanged; a disabled chosen one takes the wash. Ghost stays in either state; a look
+  of its own stays. NEW CASE `tests/components/buttonPickList.test.jsx`, RED FIRST (7 of 11), green; PLANT (the
+  chosen ink set to sepia) reds 4, sha256 equal after (17274009a9292613...). Every file that renders the Button
+  (39 files, 505 cases) run: only the three base reds named at U3.
+- U5 DONE: the kit's `.sg-btn--main` (gold) and `--plain` (sepia, its words sepia's) in `src/styles/siteGrammar.css`
+  draw their ink through `--blot-ink` and their line through `--blot-line`; the late sheet takes them by `:is()`, and
+  the generated shapes by place (`:is(.sf-blot, .sg-btn)`, the generator's selector; its test moved with it; its check
+  green). The kit's row is tight (16 px apart); on a phone it stacks full width and reaches nothing at the sides.
+  Cases added to `buttonInkBlot.test.jsx`, RED FIRST at the U3b tip (2 of 15), green.
+- U6, U8: next, in order.
 
 ## FINDINGS FOR THE CHAIR
 

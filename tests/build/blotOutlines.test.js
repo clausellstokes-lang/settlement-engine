@@ -108,12 +108,12 @@ describe('the sheet keeps the stylesheet law, and the file on disk is it', () =>
     expectAbsentWithAnchor(kinds, 'colour', 'plain', 'blot outlines: no colour outside its images');
     const selectors = [...code.matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim());
     expect(selectors[0]).toBe(':root');
-    for (const s of selectors.slice(1)) expect(s).toMatch(/^\.sf-blot(:nth-of-type\(\d+n\+\d+\))?$/);
+    for (const s of selectors.slice(1)) expect(s).toMatch(/^:is\(\.sf-blot, \.sg-btn\)(:nth-of-type\(\d+n\+\d+\))?$/);
     expect(selectors).toHaveLength(1 + SEEDS);
   });
   it('a button\'s shape is taken by its place among its siblings: each place names one seed of each family', () => {
     const css = sheet();
-    for (let i = 1; i < SEEDS; i++) expect(css).toContain(`.sf-blot:nth-of-type(${SEEDS}n+${i + 1}) { --blot-calm: var(--blot-calm-${seedsOf('calm')[i].k}); --blot-tight: var(--blot-tight-${seedsOf('tight')[i].k}); }`);
+    for (let i = 1; i < SEEDS; i++) expect(css).toContain(`:is(.sf-blot, .sg-btn):nth-of-type(${SEEDS}n+${i + 1}) { --blot-calm: var(--blot-calm-${seedsOf('calm')[i].k}); --blot-tight: var(--blot-tight-${seedsOf('tight')[i].k}); }`);
     expect(css).not.toMatch(/Math\.random|Date\.now/);
   });
 });

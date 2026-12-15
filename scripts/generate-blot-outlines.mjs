@@ -95,7 +95,7 @@ export function sheet() {
   lines.push(':root {', ...vars, '}');
   const ks = Object.fromEntries(Object.keys(FAMILIES).map((f) => [f, seedsOf(f).map((p) => p.k)]));
   for (let i = 0; i < SEEDS; i++) {
-    const sel = i === 0 ? '.sf-blot' : `.sf-blot:nth-of-type(${SEEDS}n+${i + 1})`;
+    const sel = i === 0 ? ':is(.sf-blot, .sg-btn)' : `:is(.sf-blot, .sg-btn):nth-of-type(${SEEDS}n+${i + 1})`;
     lines.push(`${sel} { ${Object.keys(FAMILIES).map((f) => `--blot-${f}: var(--blot-${f}-${ks[f][i]});`).join(' ')} }`);
   }
   return lines.join('\n') + '\n';
