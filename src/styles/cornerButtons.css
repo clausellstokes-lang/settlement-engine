@@ -1,0 +1,11 @@
+/* THE PAGE'S CORNER BUTTONS GIVE WAY TO THE BOOKMARKS' BOX (NEXT STEPS 2, unit R7; the twenty-first chair's ruling of 2026-12-15).
+   The shell's two floating buttons (src/App.jsx: "Scroll to top", "Scroll to bottom") are not drawn while the dossier's bookmarks
+   stand as the box (the rail) on a settlement's page: the box's links and its first entry "Top" do their work there. The frame
+   carries `lk-dr-frame--box` exactly while the rail stands (organic/DossierRail.jsx, its own `standsAsRail`); everywhere else,
+   the phone included, the buttons stand as before. `!important` because the Button primitive draws its display inline.
+   Loaded with the shell's lazy floating cluster (FloatingAffordances.jsx), so it adds nothing to the render-blocking sheet.
+   Held by e2e/corner-buttons-box.spec.js. */
+:root:has(.lk-dr-frame--box) button[aria-label="Scroll to top"],
+:root:has(.lk-dr-frame--box) button[aria-label="Scroll to bottom"] {
+  display: none !important;
+}

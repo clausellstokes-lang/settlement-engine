@@ -157,6 +157,37 @@ name "What is next for this dossier". New: nothing.
   844: no card. In the real browser (the dev server in its e2e mode), signed out, signed in not saved and signed in
   saved, at 1,440 and at 390: the card's spoken name counts 0 in all six.
 
+## R7, THE PAGE'S CORNER BUTTONS (the chair's message of 17:36 UTC; its own commit)
+
+RULING: the shell's two floating buttons ("Scroll to top", "Scroll to bottom"; src/App.jsx) are not drawn while the bookmarks'
+box stands as the rail on a settlement's page; everywhere else, the phone included, they stand as today.
+
+- METHOD, inside the three limits: `src/styles/cornerButtons.css` (new): `:root:has(.lk-dr-frame--box)
+  button[aria-label="Scroll to top"]` and the same for "Scroll to bottom", `display: none !important` (the Button primitive
+  draws `display: inline-flex` inline). It keys on the rail's EXISTING class `lk-dr-frame--box`, which
+  `organic/DossierRail.jsx` sets exactly while its own `standsAsRail` holds (line 69; the class at line 307), and on the two
+  buttons' own spoken names. It is imported by the shell's lazy floating cluster `src/components/FloatingAffordances.jsx`
+  (always mounted, off first paint). `src/App.jsx`, `DossierRail.jsx` and `dossierRail.css` are NOT touched; no store key,
+  no memory key. With the box hidden behind its ribbon the rail still stands, and the buttons stay away.
+- THE BROWSER FLOOR: I found no written floor (no browserslist, no build target, none in docs). The floor in force: `:has()`
+  already ships in eight of the house's stylesheets, among them the box's own placing (`dossierRail.css` lines 90 to 94,
+  `.lk-sl-sheet:has(> .lk-dr-pin)`), so wherever `:has()` fails the box itself is not drawn as the box; both browser projects
+  of `playwright.config.js` (Desktop Chrome, mobile WebKit) carry it.
+- RED FIRST: `e2e/corner-buttons-box.spec.js` (new, five cases), through a scratch config on the container's browser, traces
+  off. Red on the removal's tip at both box cases (1,440, a made draft and a saved page: "Scroll to bottom" drawn at the head);
+  the three "as today" cases green (390 on both pages: the box not the rail, "Scroll to top" drawn at the end, no "Scroll to
+  bottom"; 1,440 on /home, no box: both drawn). The page with no box is the landing, not the Compendium: at 1,440 the
+  Compendium is 1,042 px tall and the shell asks for neither button there. On a settlement's page at 1,440 the window is short
+  (1,472 px), so the shell asks for "Scroll to bottom" at the head and "Scroll to top" at the end, never both at once; the case
+  reads each at its position, anchored on the shell's own conditions. GREEN after the cure, five of five. PLANT (the import out
+  of FloatingAffordances.jsx): both box cases red; restored, sha256 equal.
+- NOTHING RE-AIMED: the one desk case on the stack (`e2e/pinned-footer.spec.js` "the scroll-button stack sits above the
+  footer") is on /home, and `e2e/create-search-held.spec.js` (1) reads them on the create form, where no box stands; both green.
+- FIGURES: the render-blocking CSS byte-identical to the base (one sheet, 19,991 B; `tests/build/firstPaintNonJs.test.js`
+  "render-blocking CSS stays under 19800 B" red on the base's own build the same); the rule rides the lazy
+  `FloatingAffordances-*.css`. Entry JS against the removal's tip: raw 1,307,968 equal, gzip 411,442 -> 411,433, Brotli
+  344,541 -> 344,464 (against the base: raw -399, gzip -149, Brotli -115). Three gates 0 (lint 42 warnings, equal).
+
 ## OPEN: THE ONE STOP
 
 The dangling citation above. Ruled by the chair, the cure is one of: (A) re-address `App.jsx:1038` to `App.jsx:1025`
