@@ -34,7 +34,7 @@ import { getPublicTiers } from '../../src/config/pricing.js';
 import { tx, t } from '../../src/copy/index.js';
 import { tl } from '../../src/copy/landing.js';
 import { tp } from '../../src/copy/pricingPage.js';
-import { TierCard } from '../../src/components/pricing/PricingTierCards.jsx';
+import { PlanLines, PlanTagline } from '../../src/components/pricing/PricingTierCards.jsx';
 import { ComparisonTable, TaskMenu, PricingFaq, CLOSED_LADDER_ROWS, CLOSED_TASKS, CLOSED_FAQ_SENTENCES } from '../../src/components/pricing/PricingBands.jsx';
 import { FREE_SAVE_LIMIT } from '../../src/config/tierFacts.js';
 import { RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
@@ -72,32 +72,33 @@ describe('closedLines: the map follows the copy', () => {
 });
 
 describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
+  // RE-POINTED (SITE-PAGE PRICING 3, layout L): the cards are gone; a card's pitch line now stands under the plan's
+  // name in the plan table's head (PlanTagline) and the bullets nothing else states stand in its column (PlanLines).
+  // The bullets the ladder now states ("Advance time and run the region for years", "Custom content", and in the
+  // variant "Advance time and the region runs for years") are printed by the ladder's rows, marked there: rows 37/38.
+  const Plan = (props) => <><PlanTagline tierKey="cartographer" {...props} /><PlanLines tierKey="cartographer" {...props} /></>;
   test('door closed: every closed bullet and pitch line wears the mark; the open ones do not', () => {
-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} />);
+    render(<Plan />);
     expect(markedLines()).toEqual([
-      'Advance time and run the region for years',
       'The self-ending war layer + the living pantheon',
-      'Custom content',
     ]);
     expect(screen.getByText('Import settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
     cleanup();
-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} simulationVariant />);
+    render(<Plan simulationVariant />);
     expect(markedLines()).toEqual([
       'Generate a town in seconds, then run the region for years.',
-      'Advance time and the region runs for years',
       'The self-ending war layer: sieges, coalitions, conquest',
       'The living pantheon: deities contest converts and rise',
       'A chronicle that writes itself',
-      'Custom content',
     ]);
     cleanup();
-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} audienceLine={t('pricingPitch.cartographer.lineNew')} />);
+    render(<Plan audienceLine={t('pricingPitch.cartographer.lineNew')} />);
     expect(markedLines()[0]).toBe(t('pricingPitch.cartographer.lineNew'));
   });
 
   test('doors opened by the double: no mark, every line as it reads', () => {
     ALL_OPEN();
-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} simulationVariant />);
+    render(<Plan simulationVariant />);
     expect(marks()).toEqual([]);
     expect(screen.getByText('A chronicle that writes itself')).toBeTruthy();
   });
@@ -106,8 +107,13 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
 describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx)', () => {
   const labelled = (ids) => ids.map((id) => tp(`band4.rows.${id}`));
   test('door closed: the three rows and the two tasks wear the mark', () => {
+    // RE-POINTED (SITE-PAGE PRICING 3, layout L): the plan table now also hosts the service line under the
+    // Simulation group (row 36's line, moved there; its mark is held by row 36's test), so the rows are read
+    // without that note. "custom-content" and "living-realm" also state two former card bullets (rows 33/35).
     render(<ComparisonTable />);
-    expect(markedLines()).toEqual(labelled(['custom-content', 'living-realm', 'map-chains']));
+    const rowsOnly = document.createElement('div');
+    document.querySelectorAll('table tr:not(.pr-note)').forEach((tr) => rowsOnly.appendChild(tr.cloneNode(true)));
+    expect(markedLines(rowsOnly)).toEqual(labelled(['custom-content', 'living-realm', 'map-chains']));
     expect(Object.keys(CLOSED_LADDER_ROWS).sort()).toEqual(['custom-content', 'living-realm', 'map-chains']);
     cleanup();
     render(<TaskMenu />);

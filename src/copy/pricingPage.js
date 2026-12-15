@@ -80,12 +80,15 @@ export const pricingPage = {
     },
     packs: {
       heading: 'Credit packs',
+      // The packs table's column heads (the sample's; `buy` for a screen reader only).
+      heads: { pack: 'Pack', each: 'Each', buy: 'Buy' },
       note: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
     },
     taskMenu: {
       heading: 'The task menu',
       intro: 'Every AI task has a set price in credits, however many passes it takes.',
-      perTask: '{credits} credits · {approx}',
+      // The task menu's column heads (the sample's): each task's credits and its dollar estimate in a cell of its own.
+      heads: { task: 'Task', credits: 'Credits', estimate: 'Estimate' },
       // Task display names, keyed by the config's task keys (SURVEYOR_AI_COSTS
       // + the narrative schedule). Names only — costs interpolate from config.
       tasks: {
@@ -123,7 +126,9 @@ export const pricingPage = {
   band4: {
     heading: 'What each plan includes',
     engineNote: 'Every tier runs the same simulator.',
-    columns: { feature: 'Capability', free: 'Free', cartographer: 'Cartographer' },
+    // The plan table's head: its first column's word; each plan's own head is the plan's name
+    // (config/pricing.js), printed once. `action` heads the buttons' row for a screen reader only.
+    columns: { feature: 'Capability', action: 'Action' },
     areas: {
       'world-generation': 'Settlements',
       'simulation':       'Simulator',
@@ -147,12 +152,17 @@ export const pricingPage = {
       'export-bundle':    'The settlement export bundle',
       'surveyor-stages':  'The Surveyor AI stages',
     },
+    // The page's own row in the AI group (the sixteenth chair's third pass, order 11): NOT a ladder
+    // row; its figure is config/pricing.js TIERS.cartographer.monthlyCredits.
+    narrativeCreditsRow: 'Narrative credits every month',
+    // Under the subscribing plan's button: the Terms' own two halves (TermsPage, Cartographer subscription).
+    billing: 'Billed monthly. Cancel at any time; access continues to the end of the period paid for.',
     included: 'Included',
     notIncluded: 'Not included',
     // ⛔ SURVEYOR SITS IN THE TIER ROW AND HAD NO COLUMN HERE, so a reader who
     // compared the plans met two columns and was left to guess what happened to the
     // third band above. It gets a NOTE rather than a column because it is not a
-    // plan: THE ENTITLEMENT LADDER's own `surveyor-stages` row reads 'per task' under
+    // plan: THE ENTITLEMENT LADDER's own `surveyor-stages` row reads 'Per task' under
     // the Cartographer column and no under the free one (config/entitlementLadder.js; the
     // owner, 2026-11-09: the Surveyor is "Premium only"). A third column would repeat the
     // Cartographer column.

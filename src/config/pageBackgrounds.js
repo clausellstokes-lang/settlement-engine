@@ -175,7 +175,7 @@ export const SCRIM_PROFILES = Object.freeze({
  * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
  * A page lane adds its own name here with its page, then runs the generator.
  */
-export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create']);
+export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'pricing']);
 
 /** The two widths of a sheet (the grammar's reading 666 px box and working 1040 px box). */
 export const WASH_WIDTHS = Object.freeze(['reading', 'working']);
@@ -209,6 +209,7 @@ export const VIEW_GROUNDS = Object.freeze({
     basic: Object.freeze({ wash: 'create', width: 'working' }),
     advanced: Object.freeze({ wash: 'create', width: 'working' }),
   }) }),
+  pricing: Object.freeze({ wash: 'pricing', width: 'working' }),
 });
 
 const DEFAULT_BG = 'create';

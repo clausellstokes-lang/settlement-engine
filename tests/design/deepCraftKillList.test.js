@@ -323,9 +323,14 @@ const CEILINGS = Object.freeze({
                         // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
-  tintedCallouts: 156,  // the tinted callout box: replaced by rubric-headed clerk's notes
+  tintedCallouts: 153,  // the tinted callout box: replaced by rubric-headed clerk's notes
+                        // (158->155 at the merge of the join into SITE-PAGE PRICING's lane, 2026-12-15: the
+                        // merged tree's measured count; the lane's three and the join's two struck, none added)
+                        // (156 landing / 155 pricing -> 153 at FIFTH JOIN D 1's group D merge 3, 2026-12-15:
+                        // the merged tree's measured count; none added)
                         // (160->158, SITE-PAGE CREATE V (f), 2026-12-12: the close-out "Your settings" left its
                         // GOLD_BG fact chips for the sheet's plain row, its import with them; win locked)
+                        // (SITE-PAGE PRICING 3, layout L: 160 -> 157, the cards and the one-time band)
 });
 
 const PATTERNS = Object.freeze({
