@@ -17,6 +17,8 @@ import { foodStoresWords } from '../../src/domain/summary/tonightSheet.js';
 import { criticalImportRow } from '../../src/domain/display/stateProse/economyStateProse.js';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
+// The tab's section heads print in the kit's case (LOOK WORLD A 1, 2026-12-14: deviceChoices :: headIn).
+import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { HISTORICAL_EVENTS_DATA } from '../../src/data/historyData.js';
 import { SCARCITY_STORED_LIVE, SCARCITY_STORED_PAST } from '../../src/domain/display/tensionDescriptionShown.js';
@@ -44,7 +46,7 @@ afterEach(cleanup);
 // The events fold is OPEN on first paint since the timeline became its header (chair ruling
 // H6, 2026-10-30), so no click is needed; this asserts the fold's title is there instead.
 function openMajorEvents(count = 1) {
-  expect(screen.getByText(`Major Historical Events (${count})`)).toBeTruthy();
+  expect(screen.getByText(headIn(`Major Historical Events (${count})`))).toBeTruthy();
 }
 
 describe('HistoryTab Major Historical Events card', () => {
@@ -148,9 +150,9 @@ describe('HistoryTab — the consolidated page', () => {
   it('the header carries no count span, and no Recent Events slice renders', () => {
     const { container } = render(<HistoryTab settlement={town()} recentEvents={recent} />);
     const text = container.textContent;
-    const anchor = 'Major Historical Events (2)';
+    const anchor = headIn('Major Historical Events (2)');
     expect(text).toContain(anchor);
-    expect(text).toContain('Current Tensions (1)');
+    expect(text).toContain(headIn('Current Tensions (1)'));
     expectAbsentWithAnchor(text, 'historical events ·', anchor, 'H1 count span');
     expectAbsentWithAnchor(text, 'Recent Events', anchor, 'H5 Recent Events');
     expectAbsentWithAnchor(text, 'The east market burned in the night.', anchor, 'H5 feed row');
@@ -163,7 +165,7 @@ describe('HistoryTab — the consolidated page', () => {
     expect(container.querySelectorAll('[data-testid="history-timeline"]')).toHaveLength(1);
     const text = container.textContent;
     const follows = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(follows(screen.getByText('Major Historical Events (2)'), timeline)).toBe(true);
+    expect(follows(screen.getByText(headIn('Major Historical Events (2)')), timeline)).toBe(true);
     expect(follows(timeline, screen.getByText('The Iron Dispute'))).toBe(true);
     // The big dot says "still relevant" in its own title; the legend mark and the banner are gone.
     expect(timeline.querySelector('[title*="still relevant today"]')).toBeTruthy();

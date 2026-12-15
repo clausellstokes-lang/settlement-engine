@@ -1589,7 +1589,7 @@ describe('THE FIRST-PAINT LAW — a sentence behind a shut fold reaches no reade
    * THIS FILE GETTING IT WRONG. `Section` is a plain header UNLESS it is passed
    * `collapsible`; `Collapsible` IS the fold and takes no such prop. Keying on the
    * attribute alone graded every `<Collapsible defaultOpen={false}>` as OPEN — there are
-   * three in the tree then (`HistoryTab.jsx:230`/`:252`, and the NPCs tab's tie fold, cut by N8) and the first
+   * three in the tree then (two in the History tab, cut when LOOK WORLD A 1 set it in the kit's folds, and the NPCs tab's tie fold, cut by N8) and the first
    * mount to land inside one would have passed this arm in silence.
    *
    * A fold is open only when `defaultOpen` is STATICALLY true — bare, `{true}`, or absent
