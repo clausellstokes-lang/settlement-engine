@@ -1,3 +1,46 @@
+# TABS SWITCH F 2: STATE (the twentieth chair's builder of the Power tab's switch, its close; security class)
+
+## TABS SWITCH F 2 (the successor; this part is the newest)
+Seated at 00:33 UTC on 2026-12-15 (T-33 point 2 (d)); start file `prompts/START-TABS-SWITCH-F-2.txt` on the record at
+`577d96159e16`, sha256 `3ee66e17...bc27921`, checked. Lane tip read by name at seating: `e3f6f14b58dfee6522fb81d5c2c8b78307297406`,
+equal. The part below this one, from "TABS SWITCH F 1", is the predecessor's STATE, kept as it was written.
+
+### UNIT 1, THE BASE (CONFIRMED, 00:38 to 00:44 UTC)
+`npm ci`; the checkout deepened. The three gates: 167 / 167, 1,113 / 1,113, lint 0 errors and 40 warnings (equal to F 1's
+base). The tab's guards by name (`powerRegisterProves`, `organicHousesTowns`, `houseNamesProvingBatch`, `powerTabSwitch`,
+`playersCardCategoryWithheld`): 54 of 56 green; the 2 red are `organicHousesTowns`' frozen-record pair, the base's.
+
+### UNIT 2, THE PLANT OWED (CONFIRMED, 00:45 UTC): `tests/components/playersCardCategoryWithheld.test.jsx`
+The four lines re-aimed at the switch (154 to 157: the card's run read name, then word, then chip) each reddened by a plant
+of its own in `src/components/new/tabs/PowerTab.jsx`, in all four towns of the case (4 of 4 red each time); each plant then
+taken out, the file's sha256 `4aff6e53...f3fe001c` shown equal, the tree clean. Lines 155 to 157 sit behind 154 in one case,
+so each plant leaves the lines above it green:
+| Line | What it holds | The plant | Red |
+|---|---|---|---|
+| 154 | the players' page prints the printed name's chip | the cards' and the roster's chip read as the owner's on every face | 154, 4 of 4 |
+| 155 | the players' page prints no `Criminal` chip for the veiled ruler | a second ruler card on every face, carrying its own archetype | 155, 4 of 4 |
+| 156 | the owner's preview prints the printed name's chip | the card's chip read as a reader's on the players' page alone | 156, 4 of 4 |
+| 157 | the owner's page keeps the true chip | the card's chip read as a reader's on every face | 157, 4 of 4 |
+EVERY LINE STILL ASSERTS WHAT IT ASSERTED: the old tab's card printed "Ruler", the name, then the chip, and its roster row
+printed "Holds power" and no "Ruler" word; the rebuilt roster row likewise. So on both tabs the four lines read the cards' run
+alone (a plant of the roster row's chip alone stays green on the rebuilt tab, as it would have on the old). OPTIONAL FOLLOW-UP,
+NOT BUILT (COMMON point 4): no rendered case reads the roster row's chip on a reader's face (case (i) holds it at the
+function `readerChipOf`), on the old tab or the new.
+
+### RESUME PLAN OF F 2 (a successor on another account starts here alone; it replaces F 1's below)
+1. Read COMMON-TWENTIETH.md, `prompts/START-TABS-SWITCH-F-2.txt` and its pointer `START-TABS-SWITCH-A-1.txt`, and every entry
+   of the chair's file from T-33 on that names this seat or lane. `git fetch origin lane/switch-tabs-f-2026-12-14`; the tip is
+   the commit that carries this STATE. Units 1 and 2 above are done.
+2. UNIT 3 (not begun): the security folder BY NAME on the tip, every file, in batches (its count beside the join's own two:
+   `houseDescReadCensus` 20 against 19, `playerFilesAtRest` (f)); the page's own tests by name (`dossierFrameSwitch`,
+   `sectionListLive`, `dossierPhoneFloorAllViews`, the search results' tests); `tests/lint` whole against the titles red at
+   the base; FIRST PAINT, the three figures old (`374158f6fd`) and new (the tip), built in worktrees outside the repository;
+   a compressed rise is a STOP (T-25 point 3). Push, sha and results to the chair in one line.
+3. UNIT 4: at most four pictures of the new Power tab alone (T-32 point 3), and `OLD-NEW.md` here, in words.
+4. UNIT 5, the close: this STATE whole; `TABS SWITCH F 2 BUILT <sha>`.
+
+---
+
 # TABS SWITCH F 1: STATE (the twentieth chair's builder of the Power tab's switch; security class)
 
 Seated 22:39 UTC on 2026-12-14 (T-25 point 1 (b)); session session_01ACmDYZhswoYrKeUohJKF7P. Lane `lane/switch-tabs-f-2026-12-14`,
