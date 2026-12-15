@@ -1,10 +1,44 @@
-# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 7 now, 6, 5, 4, 3, 2 and 1 below it)
+# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 8 now, 7, 6, 5, 4, 3, 2 and 1 below it)
 
 Seat: LOOK PANELS 1, a builder (security class, by guarantee) of the twentieth chair. Branch
 `lane/look-panels-2026-12-14`, made at the fifth join's tip `f6977b10a6c54f15faf19f79d9c02c151ca69727` (the join
 lane's tip read equal at seating). Start file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-PANELS-1.txt` on the
 chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15; CLOSED at 04:45 UTC on
 2026-12-15 at the seat's line, parts 1 to 3 pushed, part 4 not begun (it could not close whole inside the line).
+
+## LOOK PANELS 8 (the successor, seated at about 20:45 UTC on 2026-12-15, by the twenty-first chair)
+
+Seat: LOOK PANELS 8, a builder (security class, by guarantee) of the twenty-first chair (session
+`session_019yED1Q88q87QZZumdG6rAK`). Seating message: the chair's of 2026-12-15 (its point 5 is the order). Start file
+`prompts/START-SUCCESSOR.txt` on the record at `44f4ac1a80d667fb24b57b0089a98cb8a4ab2768` (sha256 matched), and by it
+`prompts/START-LOOK-PANELS-3.txt` and what it points to. THE ORDER, each pushed alone: (1) P7-b's wide named batch and
+the devices' counter; (2) `InstitutionalGrid.jsx` line 319, Create's category heads take the large pair (folded "▲",
+open "▼"), the census by the swapped characters alone; (3) the fault at 390 on the Library's campaign folder head,
+measured in a browser first; (4) the pictures (the new form only); (5) the close.
+
+### BASE (20:50 UTC)
+
+The lane read by name equal to HEAD at `05bee80b1ddaff8c9978b96caea0b68fd44b4525`; checkout deepened; `npm ci` 0. Base
+figures taken from LOOK PANELS 7 and 6 by name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw
+1,308,819, gzip 411,654, Brotli 344,576 at `580978f9`.
+
+### P8-1, WHAT P7-b LEFT UNRUN: THE WIDE NAMED BATCH AND THE DEVICES' COUNTER (run 20:51 to 21:24 UTC)
+
+- THE BATCH: every test file naming a part P7-b touched or its callers (`Disclosure`, `FaithSection`, `CampaignFolder`,
+  `LibraryToolbar`, `ConfigurationPanel`, `LayeredConfigurationPanel`, `AccountFAQ`, `TableLedgerPanel`,
+  `InstitutionalGrid`), the kit's sheet and its guard, the stored census, the fixture and the capture, with the raw
+  colour budget, the kill list, `lucideTotality`, the anchor walker and the counter: 133 files (1,861 cases) at the tip
+  `05bee80b`, and the same names at the lane's base before P7-b (`5188bf41`, a worktree outside the checkout; 132 files,
+  the new guard not there). Three security cases among them (`playerBookWithholdsMakersWords`, `playerFilesAtRest`,
+  `screenLetterFeedAtRest`).
+- RED AT THE TIP, 14 files, 23 cases, EVERY ONE RED AT THE BASE WITH THE SAME CASE NAMES (the base's own):
+  `engineServiceStoreParity` 4, `dossierPhoneFloorAllViews` 2, `forcedHouseNotes` 1, `phoneChromeFloor.census` 2,
+  `dossierDeviceCeilings` 1, `organicSamples` 1, `nameListColumns.walker` 2, `negativeAssertionAnchor.walker` 1,
+  `proseNumerics` 3, `siteCoherenceRatchet` 1, `sovereigntyLightingContract.walker` 2, `playerFilesAtRest` 1 (its (f), as
+  P7-c named it), `peopleRollProves` 1, `verbLineTarget` 1. NOTHING RED AT THE TIP THAT IS GREEN AT THE BASE. No line
+  under the security folder changed; no ceiling moved.
+- THE DEVICES' COUNTER at the tip: 39 lines (11 ROSE, 28 FELL), BYTE-EQUAL to the base's 39; the 11 ROSE lines the same
+  as P5-1's list.
 
 ## LOOK PANELS 7 (the successor, seated at about 18:20 UTC on 2026-12-15, by the twenty-first chair)
 
@@ -1104,3 +1138,24 @@ not this lane's.
 touched in the push's line).
 (d) THE FAULT AT 390 on `src/components/settlements/CampaignFolder.jsx`. (e) THE PICTURES. (f) THE CLOSE, as point 4 of
 LOOK PANELS 6's plan words it. The devices' counter after each unit as above.
+LOOK PANELS 8 (the twenty-first chair's seating message of 2026-12-15, point 5, is the order; read the chair's file for
+entries newer than X-4 that name this lane before each unit). A SUCCESSOR ON ANOTHER ACCOUNT STARTS HERE: read the
+section LOOK PANELS 8 at the top of this file, then go on at the first unit below not marked DONE, each pushed alone
+with one line to the chair holding the full sha:
+(1) P7-b's wide named batch and the devices' counter: DONE (P8-1).
+(2) `InstitutionalGrid.jsx` line 319: Create's category heads take the large pair (FOLDED "▲", OPEN "▼"); its own
+commit, red first in `tests/components/lookPanelsCreateFoldMark.test.jsx`; the census by the swapped characters alone
+(the proof: a scratch dump of the census by the census's own helpers, byte-equal to the stored file at the old source,
+taken again after the cure; counts of each character before and after; equal length; equal with both characters taken
+out); the pins `sectionSearch.test.jsx` (the institutions' open read), `createFormFrame.test.jsx` (the open heads'
+mark), `e2e/create-search-echo.spec.js` (the institutions' open and shut reads) moved in the same commit, old beside
+new. The services' and the trade lists' heads keep their pair (not ruled).
+(3) THE FAULT AT 390 on `settlements/CampaignFolder.jsx`'s head: measure at 390 by 844 and 360 with a short and a long
+folder name in a browser first; the smallest cure in that head alone (at most two lines, no control under 44 px, no word
+cut, 1,440 unmoved, measured before and after), red first.
+(4) THE PICTURES (the new form only, for the seat's own eye; this STATE's table in words).
+(5) THE CLOSE: `tests/lint` and `tests/design` whole once (beside 71 of 3,904, messages compared one for one); the first
+paint by the script beside 1,308,819 / 411,654 / 344,576; this RESUME PLAN.
+Browser cases run through a scratch config at the repository's root, never committed (`pw.scratch.config.mjs`: the
+e2e folder, one worker, chromium with `executablePath: '/opt/pw-browsers/chromium'`, traces off, the dev server
+`npm run dev -- --mode e2e` on 5173).
