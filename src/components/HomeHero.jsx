@@ -22,7 +22,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { t } from '../copy/index.js';
-import { SIGNIN_ADDRESS_MODE } from '../lib/routes.js';
+import { SIGNIN_ADDRESS_MODE, viewToPath } from '../lib/routes.js';
 import {
   anonAtCap, anonFullRemaining, anonRerollRemaining,
 } from '../lib/anonGenCounter.js';
@@ -532,6 +532,29 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
                 <span style={{ opacity: 0.7 }}>
                   ({freeTodayLine})
                 </span>
+                {/* THE MONEY ROW (the chair's ruling of 2026-12-15): one link to the prices' page, by the site's
+                    own name for it; it promises nothing. The house's page link: the page's address, a plain
+                    click navigates in place, a click with a modifier key is left to the browser. On a phone it
+                    takes the footer's page link's touch floor (44 px), as every control of this screen does. */}
+                {' '}
+                <a
+                  href={viewToPath('pricing')}
+                  onClick={(e) => {
+                    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (typeof onNavigate !== 'function') return;
+                    e.preventDefault();
+                    onNavigate('pricing');
+                  }}
+                  style={{
+                    color: 'inherit', textDecoration: 'underline',
+                    ...(mobile ? {
+                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                      minHeight: 44, minWidth: 44, padding: `0 ${SP.xs}px`,
+                    } : null),
+                  }}
+                >
+                  {t('footer.pricing')}
+                </a>
               </p>
             )}
           </>

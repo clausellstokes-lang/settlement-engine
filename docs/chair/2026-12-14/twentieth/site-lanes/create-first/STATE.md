@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 9 AT WORK (2026-12-15): UNITS (a) AND (b) DONE; (d), (e), (f) TO COME (the RESUME PLAN OF SEAT 9 below governs)
+SITE-PAGE CREATE FIRST 9 AT WORK (2026-12-15): UNITS (a), (b) AND (d) DONE; (e), (f) TO COME (the RESUME PLAN OF SEAT 9 below governs)
 
 # SITE-PAGE CREATE FIRST 9 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
 
@@ -32,14 +32,50 @@ moved one line by the comment), 736 red (case 735, LISTED for DRAFT ACTIONS: its
 account", the tree prints "Save with a free account", and the words move to "Save to Library" on that lane). The
 replacement's spec `e2e/create-first-screen.spec.js`: 4 of 4 green.
 
+## UNIT (d), THE MONEY ROW (17:34 to 17:50 UTC)
+
+BUILT as ruled (X-3 point 2 (c)): in `src/components/HomeHero.jsx`, inside the visitor's free line (the `<p>` that
+prints `hero.ctaSubline` and `({freeTodayLine})`), after the free-today run, one link to `/pricing` whose word is the
+site's own name for the page, `t('footer.pricing')` = "Pricing". No other word changes; it promises nothing. THE
+FORM: the house's page link (`<a href={viewToPath('pricing')}>`, a plain click prevented and `onNavigate('pricing')`,
+a click with a modifier key or another button left to the browser), drawn as the house's link in a line of prose
+(`color: inherit`, underlined, as `AccountDataPrivacySection.jsx` draws its "Privacy page"). `viewToPath` added to
+the existing import from `../lib/routes.js`.
+
+WORDS, old beside new (the owner's veto): old "No account needed. Your first dossier stays in this browser. (1 free
+settlement today, plus 2 rerolls)"; new the same, then a link "Pricing". A member's hero prints no free line and no
+link. At the cap the free line does not print, so neither does the link.
+
+RED FIRST: `tests/ui/homeHeroPricingLink.test.jsx` (new; jsdom): a visitor's free line holds one link, "Pricing", to
+`/pricing`, at the line's end, a plain click navigates in place, a modified click is left to the browser; a member's
+hero has no such link. RED on the base 1 of 2 (no link in the free line), GREEN 2 of 2 after. ONE PLANT: the plain
+click's `e.preventDefault()` taken out: red 1 ("a plain click is taken in place"); taken out, the file's sha256
+shown equal (`a2e5eeae...`).
+
+A GUARD THE LINK MET, CURED IN THE SAME COMMIT: `e2e/mobile-pointer-targets.spec.js` (every `a[href]` on `/create` at
+the phone profile is 44 by 44 or more), run through a scratch config (chromium with the iPhone 13 profile; the
+container has no WebKit): green at `b3d40bab9` (a worktree of its own), RED with the bare link ("Pricing" 43 by 19).
+CURED by the footer's page link's own phone floor (`LegalRibbonRow.jsx` `pageLinkStyle`: `minHeight` 44 on a phone):
+on a phone alone the link is an inline flex box of at least 44 by 44 (padding 0 and 4 px at its sides); at a desk
+nothing of it changes. Green after. No opt-out mark used. Looked at for this seat's eye at 390 (the link takes its own
+line, centred, under the free line) and 1,440 (at the line's end); not stored.
+
+THE TESTS that name `HomeHero.jsx`, `ctaSubline` or the free line (33 files run): red only the six of seat 8's base
+(`phoneChromeFloor.census` 2, `deepCraftKillList` 2, `presumptionClasses.walker` 1, `rawButtonBaseline` 1), THE SAME
+MESSAGES at `b3d40bab9` (a worktree of its own) and here (the phone walk 1,875 at both). No e2e pins the free line's
+words (searched).
+
+SIGNED BY THE SEAT (N-96 (b)): the link's form, of two honest readings (the footer's page-link box, or the prose
+link), the prose link, with the footer's phone floor where the phone guard asks it. `OLD-NEW.md`: the proposal row
+moved to built ("Pricing", not "Prices").
+
 ## RESUME PLAN OF SEAT 9 (it governs; a successor on another account starts here)
 
 1. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, this seat's seating message under
    `docs/chair/2026-12-15/twenty-first/seats/`, the chair's `CHAIR-HANDOFF-TWENTY-FIRST.md` (entries newer than X-3
    that name this lane), then this file.
-2. `git fetch --unshallow origin`; `npm ci`. Units (a) and (b) DONE and pushed.
-3. (d) THE MONEY ROW (seat 8's section "THE CHAIR'S RULING OF 16:03 UTC", unit 3, as written): red first, one plant,
-   pushed alone. (e) THE GAUGE'S MEETING AT 390 (the seating message's point 5 (e)): red first by a browser case,
+2. `git fetch --unshallow origin`; `npm ci`. Units (a), (b) and (d) DONE and pushed.
+3. (d) DONE. (e) THE GAUGE'S MEETING AT 390 (the seating message's point 5 (e)): red first by a browser case,
    at 390 and 360, every station's words 4 px or more clear of every drop line and of each other, nothing under 14 px,
    nothing changed at a desk; STOP with the measure if a word or what the gauge shows must change. (f) the close:
    `SITE-PAGE CREATE FIRST 9 BUILT <sha>`, the files touched by name, the joiner's list as seat 8's.
