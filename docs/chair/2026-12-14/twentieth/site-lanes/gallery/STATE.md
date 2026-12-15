@@ -190,6 +190,18 @@ the blurb, the count, every card's facts, date and figures), set inline by `Gall
 which are not among this lane's eight files: the hubs' rebuild (the old lane's page 3, row Take out 2 of unit (b))
 would carry them. LISTED, NOT BUILT.
 
+### UNIT (d), PICTURES AND OLD-NEW.md
+
+Two pictures of the new form (`pictures/`, beside this STATE), taken on the configured dev server with the mock
+backend, the site's faces (Nunito, Lora) asserted loaded before each shot, each looked at: the empty gallery at 1,440
+("Dismiss" printed on the line, underlined, no box) and a filter applied at 390 (the applied line and "Clear all"
+above the count; one fold open on its value). Seen and named: a full-page capture lays the sticky footer (and on a
+phone the sticky bar) over the page, an artifact of the capture (the footer measured scrolled: top 1,815, below the
+last card at 1,524); a desk card whose foot is one word too wide puts "Share" on a second line beside a card that
+does not (the Button primitive's sizes; listed, not opened). No rule, band or box of the page's own runs to the
+paper's edge. `OLD-NEW.md` beside this STATE: the words old beside new (its first row the line under the title, cut
+at the merge by the join's words) and what the old page did that the new one does not. None goes to the owner.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -210,7 +222,7 @@ would carry them. LISTED, NOT BUILT.
        row that needs a new word: one proposal, old beside new, NOT BUILT; the message asks nothing.
    (c) DONE (measured; nothing of the page's own to raise; shared runs and the hubs listed). WAS: THE FLOOR OF WRITING (14 px) on the page's own files, measured first on the built page at 1,440 and 390; a
        shared part's run listed and not opened.
-   (d) At most four pictures of the new form for the seat's own eye and STATE (none goes to the owner), and
+   (d) DONE (two pictures, OLD-NEW.md). WAS: At most four pictures of the new form for the seat's own eye and STATE (none goes to the owner), and
        OLD-NEW.md, whose first row is the line under the title, cut at the merge by the join's words.
    (e) THE CLOSE: `tests/lint` and `tests/design` whole beside the join's own reds, the first paint, and THE LIST FOR
        THE JOINER (point 6); `SITE-PAGE GALLERY 9 BUILT <full sha>` or `... STOP <where>`.
