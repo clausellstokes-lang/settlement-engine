@@ -76,8 +76,10 @@ describe('WizardOutputToolbar layering + controls', () => {
     // The header is the owner's arrow painting (2026-09-16), whose band height scales
     // with the page, so the contract is an EQUALITY with the header's own length
     // (HEADER_H, the --sf-header-h var ArrowHeader writes): the toolbar pins flush
-    // beneath the shaft at every width instead of needing this line edited.
-    expect(bar.style.top).toBe(HEADER_H);
+    // beneath the shaft at every width instead of needing this line edited. THE PAINTED FOOT (the twentieth chair's T-41 point 7):
+    // the band's last pixels are painted soft, so the pin stands 2 px up under the header's length, the header above it, and the
+    // page never shows through that seam (e2e/draft-bar-pin.spec.js measures it).
+    expect(bar.style.top).toBe(`calc(${HEADER_H} - 2px)`);
     // Lower than the header's z-index (50) so the header wins the overlap, and above
     // the feather's hang layer (35) so the pinned bar covers the feather.
     expect(Number(bar.style.zIndex)).toBeLessThan(50);
@@ -93,7 +95,7 @@ describe('WizardOutputToolbar layering + controls', () => {
     const { container } = renderToolbar({ isMobile: true });
     const bar = container.firstChild;
     expect(bar.style.position).toBe('sticky');
-    expect(bar.style.top).toBe(HEADER_H);
+    expect(bar.style.top).toBe(`calc(${HEADER_H} - 2px)`);
     expect(Number(bar.style.zIndex)).toBeLessThan(50);
   });
 

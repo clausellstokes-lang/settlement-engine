@@ -19,7 +19,7 @@ one card at the corner, the last unit).
   this was simulated", now "How it was made"). UNDER THE SECURITY FOLDER no file finds the bar, its verbs, Back or the name.
 - ZEROTH, THE PREDECESSOR'S THREE REDS (T-42 point 3): BUILT (below), pushed in its own commit.
 - FIRST (the purchase control's waiting line not drawn in the box where a save is possible): BUILT (below), pushed in its own commit.
-- SECOND (the strip between the site's header and the dark bar on Create): NOT YET.
+- SECOND (the strip between the site's header and the dark bar on Create): MEASURED, ONE SHOWS; CURED (below), pushed in its own commit.
 - START FILE UNITS 2 TO 6, the merge, the first paint, the saved state's mark (T-42 5 (c) (ii)), the one card at the corner (T-42 5
   (c) (iii), the last unit): NOT YET.
 
@@ -51,7 +51,7 @@ Read beside them: `tests/components/draftActionsInTheBox.test.jsx`, `tests/compo
 `tests/design` and `tests/lint` files that read the sheets: 279 green, 2 skipped, ONE RED, ON THE BASE TOO (run on a clean worktree
 of the tip): `tests/design/organicSamples.test.js` "each committed fixture is byte-identical to a fresh SSR render".
 
-## FIRST, THE WAITING LINE (04:16 to 04:30 UTC; the chair's T-39 point 5 (b))
+## FIRST, THE WAITING LINE (04:10 to 04:18 UTC; the chair's T-39 point 5 (b))
 THE MEASURE: the states of the purchase control the box can show (`tests/components/draftActionsInTheBox.test.jsx`'s nine kinds):
 | State | Old, in the box | New, in the box |
 |---|---|---|
@@ -78,6 +78,27 @@ THE LANE'S OWN ASSERTIONS OF WHAT THE BOX DRAWS, MOVED BY THE RULING (old beside
 WHAT A READER MEETS: a signed-in free maker's unsaved draft shows the save alone in the box, where it showed the save and "Save this
 settlement first". No word changes.
 
+## SECOND, THE STRIP ON CREATE (04:19 to 04:31 UTC; the chair's T-41 point 7)
+THE MEASURE: a made draft scrolled at 1,366 and 1,440, at twice the pixel density, with a bright layer laid above the page and under
+the header (z 50) and the bar (z 40). The header's length is 40.8 px and the bar's pin stood exactly there; hit-testing finds no gap,
+but the header's band is painted soft at its foot: A STRIP IS PAINTED, device rows 79 to 81 (about one and a half CSS pixels), the page
+showing through across most of the bar's width in the lowest row (at 1,440: 121, 500 and 1,401 pixels of 2,396; at 1,920 the same
+rows). Not the strip: at 1,366 the header's own art is open above the bar's right end (x 1,257 to 1,276, rows 68 to 77), the arrow's
+drawn shape, which the bar does not reach and which this unit does not touch.
+THE CURE, IN THAT ONE RULE (`src/components/generate/WizardOutputToolbar.jsx`, the bar's pin): `top: HEADER_H` -> `top: calc(HEADER_H -
+2px)` (a named constant), the header above it as before (z 50 over 40). RED FIRST: `e2e/draft-bar-pin.spec.js` (new), at 1,366, 1,440
+and 1,920, scrolled, the header's last two device-pixel rows across the bar's width show none of the layer (positive controls: the
+layer is seen uncovered under the header's foot; the bar pinned at the header; the header above the bar): red on FIRST's tip at all
+three (at 1,440 rows 79 to 81), green after. THE PLANT: the old pin put back: 3 red; out, sha256
+`c791534b580f3c96d37e09d1605d15ee7d898a31a9f0877dce313c971399ac8d` equal.
+TWO READS OF THE PIN MOVED WITH IT (old beside new):
+- `tests/ui/wizardOutputToolbar.test.jsx`, two cases (desktop and phone): `expect(bar.style.top).toBe(HEADER_H)` ->
+  `expect(bar.style.top).toBe(`calc(${HEADER_H} - 2px)`)`, the comment saying why; the z assertions unchanged.
+- `tests/components/arrowHeader.test.jsx`, the hang layer's case reads the bar's z from its source line: the regex `top: HEADER_H,` ->
+  `top: [^,]*HEADER_H[^,]*,`; its presence control and its two z comparisons unchanged. Both files green (38 of 38).
+FOR THE JOINER: the bar's top now stands 2 px up under the header's length on every width; a pin that reads the bar's foot (the
+bookmarks' box under it) reads a foot 2 px higher, which is the bar's own.
+
 ## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 2
 - `docs/chair/2026-12-08/seventeenth/site-pages/create/part0/basic.md:161`: Create's page file cited at line 659, OLD, now at line
   628, NEW (the mode picker's mount; its lines unchanged, moved up by the row's removal and earlier edits).
@@ -92,8 +113,7 @@ settlement first". No word changes.
    and 5 (c) above all) on `lane/chair-2026-11-08`; then this file.
 2. Fetch this lane by name; `npm ci`. Browser cases through a scratch config outside the repository (`/opt/pw-browsers/chromium`,
    traces off, one worker, the 5173 server `npm run dev -- --mode e2e`). The base figures are this file's.
-3. The units left, in order: SECOND (the strip on Create: measure at 1,366 and 1,440 scrolled; cure in the bar's pin alone
-   if one shows); the start file's units 2 to 6 (the three verbs into the box, proved at six widths open and hidden; "Back" a quiet
+3. The units left, in order: the start file's units 2 to 6 (the three verbs into the box, proved at six widths open and hidden; "Back" a quiet
    verb; the name and its line in the mock's form, both faces; the pictures and `OLD-NEW.md`; the close); the saved state's mark
    (T-42 5 (c) (ii), the string old beside new for the owner's veto); before the pictures the merge of `lane/first-screen-2026-12-14`
    at `0b3bda427d7f257f169cf3cd02b86f977704f6b9` (a merge commit; in `DossierRail.jsx` both lanes' added lines kept) and the first

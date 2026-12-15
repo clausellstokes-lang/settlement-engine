@@ -28,6 +28,11 @@ import { chromeFontSize } from '../../design/proseScale.js';
 
 const SimulationDrawer = lazy(() => import('../dossier/SimulationDrawer.jsx'));
 
+// THE PIN AT THE HEADER'S PAINTED FOOT (the twentieth chair's T-41 point 7): the header's band is painted soft at its foot, so its
+// last pixels are not whole; pinned at the header's full length the bar left that seam over the page, which showed through as the
+// page scrolled. The bar's top stands this many px up under the header's foot, and the header (z 50) paints over it.
+const HEADER_SEAM_PX = 2;
+
 export function WizardOutputToolbar({
   settlement,
   isMobile,
@@ -137,7 +142,7 @@ export function WizardOutputToolbar({
         // above the dossier and ABOVE the feather's hang layer (35), so a pinned toolbar
         // covers the feather and its Back button stays visible, but below the header
         // (z:50), so the header always wins the overlap.
-        position: 'sticky', top: HEADER_H, zIndex: 40,
+        position: 'sticky', top: `calc(${HEADER_H} - ${HEADER_SEAM_PX}px)`, zIndex: 40,
         // Mobile hide-on-scroll: slide up behind the header when scrolling down;
         // never while the overflow menu is open. Desktop is always present. The painted
         // header is transparent around the nock and the arrowhead, so the slid-away bar
