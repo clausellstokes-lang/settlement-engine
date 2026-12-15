@@ -15,7 +15,7 @@ function deepFreeze(v) {
   return v;
 }
 
-/** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ id: string, text: string }>>>>} */
+/** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ id: string, text: string, marks?: ReadonlyArray<string> }>>>>} */
 export const RUMOR_LINES = deepFreeze({
   "true.secret": [
     { id: "RUM.true.secret.1", text: "{person} has been keeping something back, and it shows." },
@@ -25,53 +25,53 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.true.secret.5", text: "{person} goes quiet whenever certain talk starts up." },
   ],
   "true.crime.smuggling": [
-    { id: "RUM.true.crime.smuggling.1", text: "Loads move after dark, and the folk at {where} know they never paid the duty." },
-    { id: "RUM.true.crime.smuggling.2", text: "Ask at {where} where the cheap salt comes from and watch the subject change." },
-    { id: "RUM.true.crime.smuggling.3", text: "Somebody is moving loads past the duty; they talk of it at {where}, quietly." },
-    { id: "RUM.true.crime.smuggling.4", text: "There are carts near {where} at night with no business there." },
-    { id: "RUM.true.crime.smuggling.5", text: "Ask anyone at {where}: more comes in here than ever pays its way in." },
+    { id: "RUM.true.crime.smuggling.1", text: "Loads move after dark, and the folk at {where} know they never paid the duty.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.smuggling.2", text: "Ask at {where} where the cheap salt comes from and watch the subject change.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.smuggling.3", text: "Somebody is moving loads past the duty; they talk of it at {where}, quietly.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.smuggling.4", text: "There are carts near {where} at night with no business there.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.smuggling.5", text: "Ask anyone at {where}: more comes in here than ever pays its way in.", marks: ["dm-only"] },
   ],
   "true.crime.blackmarket": [
-    { id: "RUM.true.crime.blackmarket.1", text: "You can buy what no honest stall will sell, if you ask the right one at {where}." },
-    { id: "RUM.true.crime.blackmarket.2", text: "There is a second trade here, and they say at {where} it keeps its own hours." },
-    { id: "RUM.true.crime.blackmarket.3", text: "Things turn up for sale near {where} that were never sold anywhere honest." },
-    { id: "RUM.true.crime.blackmarket.4", text: "If it cannot be had openly, someone at {where} knows who has it." },
-    { id: "RUM.true.crime.blackmarket.5", text: "Some trading here happens behind a back door; ask at {where}, and quietly." },
+    { id: "RUM.true.crime.blackmarket.1", text: "You can buy what no honest stall will sell, if you ask the right one at {where}.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.blackmarket.2", text: "There is a second trade here, and they say at {where} it keeps its own hours.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.blackmarket.3", text: "Things turn up for sale near {where} that were never sold anywhere honest.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.blackmarket.4", text: "If it cannot be had openly, someone at {where} knows who has it.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.blackmarket.5", text: "Some trading here happens behind a back door; ask at {where}, and quietly.", marks: ["dm-only"] },
   ],
   "true.crime.theft": [
-    { id: "RUM.true.crime.theft.1", text: "Whatever goes missing near {where} turns up again for sale, somewhere." },
-    { id: "RUM.true.crime.theft.2", text: "They say at {where} the thieving here is well run." },
-    { id: "RUM.true.crime.theft.3", text: "Purses go missing around {where} too neatly for it to be chance." },
-    { id: "RUM.true.crime.theft.4", text: "Ask at {where} who buys stolen goods and asks no questions." },
-    { id: "RUM.true.crime.theft.5", text: "Lock your door; ask at {where} and they will tell you the thieving here is organised." },
+    { id: "RUM.true.crime.theft.1", text: "Whatever goes missing near {where} turns up again for sale, somewhere.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.theft.2", text: "They say at {where} the thieving here is well run.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.theft.3", text: "Purses go missing around {where} too neatly for it to be chance.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.theft.4", text: "Ask at {where} who buys stolen goods and asks no questions.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.theft.5", text: "Lock your door; ask at {where} and they will tell you the thieving here is organised.", marks: ["dm-only"] },
   ],
   "true.crime.secrets": [
-    { id: "RUM.true.crime.secrets.1", text: "Secrets are bought and sold here like grain; mind what you say at {where}." },
-    { id: "RUM.true.crime.secrets.2", text: "What is said at {where} finds a buyer every time." },
-    { id: "RUM.true.crime.secrets.3", text: "What you whisper at {where} can be sold by morning." },
-    { id: "RUM.true.crime.secrets.4", text: "Folk at {where} say there is a trade in other folk's business." },
-    { id: "RUM.true.crime.secrets.5", text: "Mind what you say near {where}; somebody is collecting it." },
+    { id: "RUM.true.crime.secrets.1", text: "Secrets are bought and sold here like grain; mind what you say at {where}.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.secrets.2", text: "What is said at {where} finds a buyer every time.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.secrets.3", text: "What you whisper at {where} can be sold by morning.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.secrets.4", text: "Folk at {where} say there is a trade in other folk's business.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.secrets.5", text: "Mind what you say near {where}; somebody is collecting it.", marks: ["dm-only"] },
   ],
   "true.crime.killing": [
-    { id: "RUM.true.crime.killing.1", text: "There are people here you do not cross; at {where} nobody says their names." },
-    { id: "RUM.true.crime.killing.2", text: "Some quarrels here end very quietly, and nobody at {where} asks after them." },
-    { id: "RUM.true.crime.killing.3", text: "There is work done here that nobody admits to hiring; they lower their voices at {where}." },
-    { id: "RUM.true.crime.killing.4", text: "Some debts here are settled in ways nobody at {where} talks about." },
-    { id: "RUM.true.crime.killing.5", text: "Folk at {where} say someone in town can be paid to make a problem go away." },
+    { id: "RUM.true.crime.killing.1", text: "There are people here you do not cross; at {where} nobody says their names.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.killing.2", text: "Some quarrels here end very quietly, and nobody at {where} asks after them.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.killing.3", text: "There is work done here that nobody admits to hiring; they lower their voices at {where}.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.killing.4", text: "Some debts here are settled in ways nobody at {where} talks about.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.killing.5", text: "Folk at {where} say someone in town can be paid to make a problem go away.", marks: ["dm-only"] },
   ],
   "true.crime.extortion": [
-    { id: "RUM.true.crime.extortion.1", text: "The shopkeepers near {where} pay somebody every week, and it is not the tax." },
-    { id: "RUM.true.crime.extortion.2", text: "Every stall near {where} pays twice: once to the town, once to someone else." },
-    { id: "RUM.true.crime.extortion.3", text: "A business near {where} that will not pay up tends to have bad luck." },
-    { id: "RUM.true.crime.extortion.4", text: "They say at {where} there is a toll on trade here that no charter ever set." },
-    { id: "RUM.true.crime.extortion.5", text: "Some folk here sell safety; ask at {where} and you will hear who buys it." },
+    { id: "RUM.true.crime.extortion.1", text: "The shopkeepers near {where} pay somebody every week, and it is not the tax.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.extortion.2", text: "Every stall near {where} pays twice: once to the town, once to someone else.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.extortion.3", text: "A business near {where} that will not pay up tends to have bad luck.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.extortion.4", text: "They say at {where} there is a toll on trade here that no charter ever set.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.extortion.5", text: "Some folk here sell safety; ask at {where} and you will hear who buys it.", marks: ["dm-only"] },
   ],
   "true.crime.tunnels": [
-    { id: "RUM.true.crime.tunnels.1", text: "There is more under {where} than cellars, they say." },
-    { id: "RUM.true.crime.tunnels.2", text: "Folk at {where} say you can cross half the town without seeing the sky." },
-    { id: "RUM.true.crime.tunnels.3", text: "Some cellars near {where} go a long way further than they should." },
-    { id: "RUM.true.crime.tunnels.4", text: "Ask at {where} about the old ways underground and see who stops talking." },
-    { id: "RUM.true.crime.tunnels.5", text: "People come and go near {where} without using any door you can see." },
+    { id: "RUM.true.crime.tunnels.1", text: "There is more under {where} than cellars, they say.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.tunnels.2", text: "Folk at {where} say you can cross half the town without seeing the sky.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.tunnels.3", text: "Some cellars near {where} go a long way further than they should.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.tunnels.4", text: "Ask at {where} about the old ways underground and see who stops talking.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.tunnels.5", text: "People come and go near {where} without using any door you can see.", marks: ["dm-only"] },
   ],
   "tell.trouble": [
     { id: "RUM.tell.trouble.1", text: "Say what you like about {trouble}, it has done {power} no harm." },
@@ -121,11 +121,11 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.true.bond.5", text: "{person} and {other} make a match most folk are glad of." },
   ],
   "half.crime": [
-    { id: "RUM.half.crime.1", text: "They say {crime} runs through {house}." },
-    { id: "RUM.half.crime.2", text: "If you want to know about {crime}, ask at {house}, but quietly." },
-    { id: "RUM.half.crime.3", text: "There is more behind {house} than the sign says; {crime}, folk say." },
-    { id: "RUM.half.crime.4", text: "Folk say {crime} is run from {house}." },
-    { id: "RUM.half.crime.5", text: "{crime} goes on behind {house}, or so it is told." },
+    { id: "RUM.half.crime.1", text: "They say {crime} runs through {house}.", marks: ["dm-only"] },
+    { id: "RUM.half.crime.2", text: "If you want to know about {crime}, ask at {house}, but quietly.", marks: ["dm-only"] },
+    { id: "RUM.half.crime.3", text: "There is more behind {house} than the sign says; {crime}, folk say.", marks: ["dm-only"] },
+    { id: "RUM.half.crime.4", text: "Folk say {crime} is run from {house}.", marks: ["dm-only"] },
+    { id: "RUM.half.crime.5", text: "{crime} goes on behind {house}, or so it is told.", marks: ["dm-only"] },
   ],
   "false.short-weight": [
     { id: "RUM.false.short-weight.1", text: "{target} gives short weight, if you do not watch the scales." },
@@ -233,22 +233,22 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.teller.care.5", text: "a sickbed watcher" },
   ],
   "noun.crime.smuggling": [
-    { id: "RUM.noun.crime.smuggling.1", text: "the smuggling" },
+    { id: "RUM.noun.crime.smuggling.1", text: "the smuggling", marks: ["dm-only"] },
   ],
   "noun.crime.blackmarket": [
-    { id: "RUM.noun.crime.blackmarket.1", text: "the under-the-counter trade" },
+    { id: "RUM.noun.crime.blackmarket.1", text: "the under-the-counter trade", marks: ["dm-only"] },
   ],
   "noun.crime.theft": [
-    { id: "RUM.noun.crime.theft.1", text: "the trade in stolen goods" },
+    { id: "RUM.noun.crime.theft.1", text: "the trade in stolen goods", marks: ["dm-only"] },
   ],
   "noun.crime.secrets": [
-    { id: "RUM.noun.crime.secrets.1", text: "the trade in secrets" },
+    { id: "RUM.noun.crime.secrets.1", text: "the trade in secrets", marks: ["dm-only"] },
   ],
   "noun.crime.extortion": [
-    { id: "RUM.noun.crime.extortion.1", text: "the trade in protection" },
+    { id: "RUM.noun.crime.extortion.1", text: "the trade in protection", marks: ["dm-only"] },
   ],
   "noun.crime.tunnels": [
-    { id: "RUM.noun.crime.tunnels.1", text: "the business underground" },
+    { id: "RUM.noun.crime.tunnels.1", text: "the business underground", marks: ["dm-only"] },
   ],
   "noun.trouble.plague_onset": [
     { id: "RUM.noun.trouble.plague_onset.1", text: "the sickness" },
@@ -308,10 +308,10 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.half.secret.1", text: "{person} holds the secret, not {wrong}." },
   ],
   "so.true.crime": [
-    { id: "RUM.so.true.crime.1", text: "The town holds {house}." },
+    { id: "RUM.so.true.crime.1", text: "The town holds {house}.", marks: ["dm-only"] },
   ],
   "so.half.crime": [
-    { id: "RUM.so.half.crime.1", text: "The town holds {house}; nothing ties {wrongHouse} to the crime." },
+    { id: "RUM.so.half.crime.1", text: "The town holds {house}; nothing ties {wrongHouse} to the crime.", marks: ["dm-only"] },
   ],
   "so.true.trouble": [
     { id: "RUM.so.true.trouble.1", text: "{trouble} profits {power}." },

@@ -22,41 +22,78 @@ exactly: 2,811 (1,136, 832, 843); FRAME 1,185; SUBJECT 1,185; HEAD 324; AIM 324;
 dead wrong): liftable 477, 467, 332; found again with the same truth 14, 8, 1; towns 23. THE CLASS: WHAT THE PAGE ITSELF
 SHOWS 23; RECORD 0; CHANCE 0.
 
+CLOSE LINE: `RUMORS REDESIGN 5 BUILT <the remote tip that carries this STATE>`: units 1 and 2, and unit 3 (a) PUSHED WHOLE;
+(c), (b), the measure after and the close's other parts left to the successor by the chair's word of 04:47 UTC (this seat's
+line), in the RESUME PLAN.
+
 ## UNIT 3, THE JOIN'S THREE FINDS (begun 04:39 UTC)
 
-Run by name on this lane's tip, the three guards red on this lane's files, as the join found them, and more:
-- (a) `tests/lint/samenessHideable.walker.test.js` TOTALITY: `src/data/rumors/rumorLines.js :: RUMOR_LINES` unregistered.
-  MEASURED FIRST (by message to the chair): registering it changes what no page prints. Registered by the
-  guard's own rule (a row of its hand list), the walker's PHASE 3 then reds 48 lines of 16 crime pools of the rumors, each
-  "crime pool", whose cure by the guard's rule is the `dm-only` mark on each line (its bank only falls), and its
-  `HAND_CEILING` would rise from 83 to 84: A CEILING THAT WOULD RISE, a kept stop, sent to the chair. WAITING ON THE
-  CHAIR'S WORD. Nothing of (a) is built.
-- (b) `tests/lint/domainAnyCastBaseline.test.js`: `townRumors.js` 36 holes, `rumorWords.js` 10, `whisper.js` 4 (allowance 0
-  each). NOT BEGUN. The same arm reds eight files of other lanes on this tree (supply, bonds, display, factions,
-  institutions): not this lane's, not touched.
-- (c) `tests/lint/seedLoopTotality.walker.test.js`: on this tree it counts FIVE of this lane's test files, not two:
-  `townRumors.test.js` 10 bare loops, `rumorsKeyReach.test.js` 8, `rumorsKindBlind.test.js` 7, `rumorWords.test.js` 5,
-  `rumorLiftable.test.js` 3. NOT BEGUN.
+Run by name on this lane's tip, the three guards red on this lane's files, as the join found them, and more.
+
+(a) BUILT (04:47 to 04:51 UTC; the chair's word by message of 04:47 UTC, its next entry to carry it).
+`tests/lint/samenessHideable.walker.test.js` TOTALITY read `src/data/rumors/rumorLines.js :: RUMOR_LINES` as unregistered.
+MEASURED FIRST, by message: registered by the guard's own rule (a row of its hand list), PHASE 3 reds 48 lines of 16 crime
+pools of the rumors ("crime pool"), RULE 2 moves nothing, and HAND_CEILING would rise from 83 to 84 (a kept stop, sent).
+WHAT IS GUARANTEED NOW: THE RUMORS' POOL IS REGISTERED, AND EVERY LINE OF ITS CRIME POOLS CARRIES THE KERNEL'S COVERT MARK
+(`dm-only`, withheld from every shared read); EVERY WORD UNCHANGED; NO PAGE PRINTS OTHERWISE. Built: the hand row in
+`tests/lint/samenessHideable.handPools.json`; HAND_CEILING 83 -> 84 (signed by the chair for that one row); a third cell
+`dm-only` on the 48 lines of `R1-rumor-lines.tsv` (the table's first two cells equal to before, line for line); the
+converter `scripts/gen-rumor-lines.mjs` takes that cell and no other value; `src/data/rumors/rumorLines.js` made again (48
+marks; `--check` exit 0). RED FIRST: the walker by name red at the registered pool before the marks (PHASE 3 RULE 1, 30 of
+31), green after (31 of 31). ONE PLANT: one mark taken out reds it (30 of 31); out again, `rumorLines.js` sha256
+`128770059827` equal. NO PAGE PRINTS OTHERWISE, PROVED: every rumor's words on the maker's page over the field of 528 towns
+(2,811), fingerprinted before and after, equal; the rumors' seven files and `engineCoreLazyEdge` by name 48 of 48 before
+and after (the Rumors tab's own `rumorsTabFaces` among them). Under the security folder: no line changed.
+
+(c) NOT BEGUN, OWED FIRST: `tests/lint/seedLoopTotality.walker.test.js` counts FIVE of this lane's test files on this tree
+(33 bare loops): `townRumors.test.js` 10 (lines 44, 52, 74, 110, 121, 145, 162, 174, 199, 217), `rumorsKeyReach.test.js`
+8 (62, 76, 85, 98, 106, 116, 133, 135), `rumorsKindBlind.test.js` 7 (78, 93, 108, 125, 135, 155, 187), `rumorWords.test.js`
+5 (47, 69, 85, 95, 140), `rumorLiftable.test.js` 3 (105, 126, 142), line numbers at `280d22487b37`.
+
+(b) NOT BEGUN, OWED NEXT: `tests/lint/domainAnyCastBaseline.test.js`: `townRumors.js` 36 holes, `rumorWords.js` 10,
+`whisper.js` 4 (allowance 0 each). The same arm reds eight files of other lanes on this tree (supply, bonds, display,
+factions, institutions): not this lane's, not touched.
+
+## FOR THE OWNER'S SIGNING
+
+- `tests/lint/samenessHideable.walker.test.js` HAND_CEILING 83 -> 84, one row (the rumors' pool): SIGNED BY THE CHAIR by
+  message of 04:47 UTC, held by that walker's TOTALITY case.
+
+## SIGNED BY THE SEAT (N-96)
+
+- READING (N-96 (b)): the converter's third cell holds `dm-only` alone; any other third value is refused, as a row of more
+  than two cells was.
+- READING (N-96 (b)): the hand row names this seat's pushed tip before the unit (`f48f551a3`) as its commit.
+
+## FOR THE OWNER (old beside new)
+
+No visible line changes: every rumor's words, its kind's label, what is so and its card read as before. Forty-eight lines of
+the crime rumors' pools are marked to be withheld from any page a player reads; no such page shows a rumor today.
+
+## NAMED, NOT BUILT (RUMORS REDESIGN 5)
+
+- Unit 3 (c) and (b), unit 4 (the measure after) and unit 5's whole close: the successor's, by the chair's word.
 
 ## RESUME PLAN (RUMORS REDESIGN 5; kept current at every push)
 
 A successor on another account starts from this file alone:
 1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`); read
    COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-5.txt` (and through it START-RUMORS-REDESIGN-4 to 1), and every T
-   entry newer than T-43 that names this seat or lane, above all the chair's word on unit 3 (a).
-2. DONE: units 1 and 2 (this seat's base equals RUMORS REDESIGN 4's close by every count above).
-3. OWED, in this order: (a) as the chair rules it (if signed: a row in `tests/lint/samenessHideable.handPools.json` for
-   RUMOR_LINES with HAND_CEILING raised by the chair's word, the `dm-only` mark on each red line through the table
-   `R1-rumor-lines.tsv` and `scripts/gen-rumor-lines.mjs`, the generated file made again, then the walker green by name
-   and the rumors' files by name); (c) each loop of the five files through `collectSeedFailures` /
-   `expectNoSeedFailures` of `tests/helpers/seedFailures.js`, assertions unchanged; (b) each hole a real type, none forced,
-   no row added to the baseline or the ledger; a hole that cannot be typed honestly listed with its line.
-4. THEN unit 4, the measure after on the closing tip (it must give NONE BOTH LIFTABLE AND TELLABLE, and RECORD 0, CHANCE
-   0), and unit 5, the close (FOR THE PLAYERS' GAIN'S BUILDER: RUMORS REDESIGN 4's section stands; the tip the players'
-   lane merges is this lane's closing tip at the chair's word).
-5. The measure's scripts stand outside the repository: re-make them from RUMORS REDESIGN 1's recipe (`birthConfig({
+   entry newer than T-43 that names this seat or lane (the entry that carries the chair's word on unit 3 (a) among them).
+2. DONE AND PUSHED: units 1 and 2 (the base equals RUMORS REDESIGN 4's close by every count above), unit 3 (a) whole.
+3. OWED, IN THIS ORDER (the chair's word of 04:47 UTC): (c) EVERY BARE LOOP OF THE FIVE FILES (33) through
+   `collectSeedFailures` / `expectNoSeedFailures` of `tests/helpers/seedFailures.js`, as the guard names, assertions
+   unchanged, the guard green by name and the five files by name; then (b) each of the 50 holes a real type, none forced,
+   no row added to the baseline or to the ledger of declared overruns; a hole that cannot be typed honestly listed with its
+   line; `typecheck:domain:strict` and the arm by name; then unit 4, the measure after on the closing tip (it must give
+   NONE BOTH LIFTABLE AND TELLABLE, and of the key's reach class RECORD 0, CHANCE 0; this seat's base figures are in UNIT 2
+   above); then unit 5, the close (FOR THE PLAYERS' GAIN'S BUILDER: RUMORS REDESIGN 4's section stands, and a merge keeps
+   the `dm-only` marks of `rumorLines.js` and the converter's third cell; the tip the players' lane merges is this lane's
+   closing tip at the chair's word).
+4. The measure's scripts stand outside the repository: re-make them from RUMORS REDESIGN 1's recipe (`birthConfig({
    settType, culture })`, never with the store's default config, which births other towns) and the classes above; the
-   key's reach and its class as the chair words them by message (ask the chair).
+   key's reach and its class as the chair words them by message (ask the chair). A page's text for the class is read by
+   rendering the readers' tabs from the readers' record in a scratch worktree outside the repository.
 
 # RUMORS REDESIGN 4
 

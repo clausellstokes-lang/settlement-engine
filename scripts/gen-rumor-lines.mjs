@@ -5,7 +5,9 @@
  *
  *   node scripts/gen-rumor-lines.mjs [docs/chair/2026-12-14/twentieth/rumors-redesign/R1-rumor-lines.tsv] [--check]
  *
- * The table: a header row `pool<TAB>text`, then one line a row. A pool's slots are fixed by its kind (SLOTS below): a line
+ * The table: a header row `pool<TAB>text`, then one line a row; a third cell may hold `dm-only`, the kernel's covert mark
+ * (withheld from every shared read; a line of a crime pool carries it, RUMORS REDESIGN 5 by the chair's signing of 04:47 UTC
+ * on 2026-12-15), and no other value. A pool's slots are fixed by its kind (SLOTS below): a line
  * that names a slot its pool does not hold is refused, as is a rumor pool of fewer than five lines, a label pool of more
  * than one, a long dash, or a line not ending in its stop. `--check` writes nothing and exits 1 where the data file
  * differs from what the table makes.
@@ -43,15 +45,15 @@ const slotsOf = (pool) => {
 };
 
 const rows = readFileSync(tsv, 'utf8').split('\n').filter((l) => l.trim()).slice(1).map((l) => l.split('\t'));
-/** @type {Record<string, Array<{ id: string, text: string }>>} */ const pools = {};
+/** @type {Record<string, Array<{ id: string, text: string, marks?: string[] }>>} */ const pools = {};
 const problems = [];
 for (const [pool, text, ...rest] of rows) {
-  if (!pool || !text || rest.length) { problems.push(`a row not of two cells: ${pool}`); continue; }
+  if (!pool || !text || rest.length > 1 || (rest.length === 1 && rest[0] !== 'dm-only')) { problems.push(`a row not of two cells, or of a third but dm-only: ${pool}`); continue; }
   const allowed = slotsOf(pool);
   for (const [, slot] of text.matchAll(/\{([^}]*)\}/g)) if (!allowed.includes(slot)) problems.push(`${pool}: "${text}" names {${slot}}, which the pool does not hold`);
   if (/[\u2013\u2014]/.test(text)) problems.push(`${pool}: "${text}" holds a long dash`);
   if (/^(tell|true|half|false|heard|so)\b/.test(pool) && !/[.!?]$/.test(text)) problems.push(`${pool}: "${text}" does not end in its stop`);
-  (pools[pool] ||= []).push({ id: `RUM.${pool}.${(pools[pool]?.length ?? 0) + 1}`, text });
+  (pools[pool] ||= []).push({ id: `RUM.${pool}.${(pools[pool]?.length ?? 0) + 1}`, text, ...(rest.length ? { marks: ['dm-only'] } : {}) });
 }
 for (const [pool, lines] of Object.entries(pools)) {
   if (ONE(pool) ? lines.length !== 1 : lines.length < 5) problems.push(`${pool}: ${lines.length} lines`);
@@ -75,9 +77,9 @@ function deepFreeze(v) {
   return v;
 }
 
-/** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ id: string, text: string }>>>>} */
+/** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ id: string, text: string, marks?: ReadonlyArray<string> }>>>>} */
 export const RUMOR_LINES = deepFreeze({
-${Object.entries(pools).map(([pool, lines]) => `  ${JSON.stringify(pool)}: [\n${lines.map((l) => `    { id: ${JSON.stringify(l.id)}, text: ${JSON.stringify(l.text)} },`).join('\n')}\n  ],`).join('\n')}
+${Object.entries(pools).map(([pool, lines]) => `  ${JSON.stringify(pool)}: [\n${lines.map((l) => `    { id: ${JSON.stringify(l.id)}, text: ${JSON.stringify(l.text)}${l.marks ? `, marks: ${JSON.stringify(l.marks).replace(/,/g, ', ')}` : ''} },`).join('\n')}\n  ],`).join('\n')}
 });
 `;
 if (check) {

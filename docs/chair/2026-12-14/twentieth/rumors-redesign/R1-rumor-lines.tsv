@@ -4,41 +4,41 @@ true.secret	Ask {person} a straight question and watch how long the answer takes
 true.secret	{person} has a matter they would sooner nobody looked into.
 true.secret	There is something {person} does not want known; anyone can see that much.
 true.secret	{person} goes quiet whenever certain talk starts up.
-true.crime.smuggling	Loads move after dark, and the folk at {where} know they never paid the duty.
-true.crime.smuggling	Ask at {where} where the cheap salt comes from and watch the subject change.
-true.crime.smuggling	Somebody is moving loads past the duty; they talk of it at {where}, quietly.
-true.crime.smuggling	There are carts near {where} at night with no business there.
-true.crime.smuggling	Ask anyone at {where}: more comes in here than ever pays its way in.
-true.crime.blackmarket	You can buy what no honest stall will sell, if you ask the right one at {where}.
-true.crime.blackmarket	There is a second trade here, and they say at {where} it keeps its own hours.
-true.crime.blackmarket	Things turn up for sale near {where} that were never sold anywhere honest.
-true.crime.blackmarket	If it cannot be had openly, someone at {where} knows who has it.
-true.crime.blackmarket	Some trading here happens behind a back door; ask at {where}, and quietly.
-true.crime.theft	Whatever goes missing near {where} turns up again for sale, somewhere.
-true.crime.theft	They say at {where} the thieving here is well run.
-true.crime.theft	Purses go missing around {where} too neatly for it to be chance.
-true.crime.theft	Ask at {where} who buys stolen goods and asks no questions.
-true.crime.theft	Lock your door; ask at {where} and they will tell you the thieving here is organised.
-true.crime.secrets	Secrets are bought and sold here like grain; mind what you say at {where}.
-true.crime.secrets	What is said at {where} finds a buyer every time.
-true.crime.secrets	What you whisper at {where} can be sold by morning.
-true.crime.secrets	Folk at {where} say there is a trade in other folk's business.
-true.crime.secrets	Mind what you say near {where}; somebody is collecting it.
-true.crime.killing	There are people here you do not cross; at {where} nobody says their names.
-true.crime.killing	Some quarrels here end very quietly, and nobody at {where} asks after them.
-true.crime.killing	There is work done here that nobody admits to hiring; they lower their voices at {where}.
-true.crime.killing	Some debts here are settled in ways nobody at {where} talks about.
-true.crime.killing	Folk at {where} say someone in town can be paid to make a problem go away.
-true.crime.extortion	The shopkeepers near {where} pay somebody every week, and it is not the tax.
-true.crime.extortion	Every stall near {where} pays twice: once to the town, once to someone else.
-true.crime.extortion	A business near {where} that will not pay up tends to have bad luck.
-true.crime.extortion	They say at {where} there is a toll on trade here that no charter ever set.
-true.crime.extortion	Some folk here sell safety; ask at {where} and you will hear who buys it.
-true.crime.tunnels	There is more under {where} than cellars, they say.
-true.crime.tunnels	Folk at {where} say you can cross half the town without seeing the sky.
-true.crime.tunnels	Some cellars near {where} go a long way further than they should.
-true.crime.tunnels	Ask at {where} about the old ways underground and see who stops talking.
-true.crime.tunnels	People come and go near {where} without using any door you can see.
+true.crime.smuggling	Loads move after dark, and the folk at {where} know they never paid the duty.	dm-only
+true.crime.smuggling	Ask at {where} where the cheap salt comes from and watch the subject change.	dm-only
+true.crime.smuggling	Somebody is moving loads past the duty; they talk of it at {where}, quietly.	dm-only
+true.crime.smuggling	There are carts near {where} at night with no business there.	dm-only
+true.crime.smuggling	Ask anyone at {where}: more comes in here than ever pays its way in.	dm-only
+true.crime.blackmarket	You can buy what no honest stall will sell, if you ask the right one at {where}.	dm-only
+true.crime.blackmarket	There is a second trade here, and they say at {where} it keeps its own hours.	dm-only
+true.crime.blackmarket	Things turn up for sale near {where} that were never sold anywhere honest.	dm-only
+true.crime.blackmarket	If it cannot be had openly, someone at {where} knows who has it.	dm-only
+true.crime.blackmarket	Some trading here happens behind a back door; ask at {where}, and quietly.	dm-only
+true.crime.theft	Whatever goes missing near {where} turns up again for sale, somewhere.	dm-only
+true.crime.theft	They say at {where} the thieving here is well run.	dm-only
+true.crime.theft	Purses go missing around {where} too neatly for it to be chance.	dm-only
+true.crime.theft	Ask at {where} who buys stolen goods and asks no questions.	dm-only
+true.crime.theft	Lock your door; ask at {where} and they will tell you the thieving here is organised.	dm-only
+true.crime.secrets	Secrets are bought and sold here like grain; mind what you say at {where}.	dm-only
+true.crime.secrets	What is said at {where} finds a buyer every time.	dm-only
+true.crime.secrets	What you whisper at {where} can be sold by morning.	dm-only
+true.crime.secrets	Folk at {where} say there is a trade in other folk's business.	dm-only
+true.crime.secrets	Mind what you say near {where}; somebody is collecting it.	dm-only
+true.crime.killing	There are people here you do not cross; at {where} nobody says their names.	dm-only
+true.crime.killing	Some quarrels here end very quietly, and nobody at {where} asks after them.	dm-only
+true.crime.killing	There is work done here that nobody admits to hiring; they lower their voices at {where}.	dm-only
+true.crime.killing	Some debts here are settled in ways nobody at {where} talks about.	dm-only
+true.crime.killing	Folk at {where} say someone in town can be paid to make a problem go away.	dm-only
+true.crime.extortion	The shopkeepers near {where} pay somebody every week, and it is not the tax.	dm-only
+true.crime.extortion	Every stall near {where} pays twice: once to the town, once to someone else.	dm-only
+true.crime.extortion	A business near {where} that will not pay up tends to have bad luck.	dm-only
+true.crime.extortion	They say at {where} there is a toll on trade here that no charter ever set.	dm-only
+true.crime.extortion	Some folk here sell safety; ask at {where} and you will hear who buys it.	dm-only
+true.crime.tunnels	There is more under {where} than cellars, they say.	dm-only
+true.crime.tunnels	Folk at {where} say you can cross half the town without seeing the sky.	dm-only
+true.crime.tunnels	Some cellars near {where} go a long way further than they should.	dm-only
+true.crime.tunnels	Ask at {where} about the old ways underground and see who stops talking.	dm-only
+true.crime.tunnels	People come and go near {where} without using any door you can see.	dm-only
 tell.trouble	Say what you like about {trouble}, it has done {power} no harm.
 tell.trouble	{trouble} has not cost {power} a penny; quite the reverse.
 tell.trouble	Watch who smiles about {trouble}: {power}, for one.
@@ -74,11 +74,11 @@ true.bond	{person} has eyes for nobody but {other}, folk say.
 true.bond	{person} and {other} keep each other close, and do not hide it.
 true.bond	Where you find {person}, you will find {other} before long.
 true.bond	{person} and {other} make a match most folk are glad of.
-half.crime	They say {crime} runs through {house}.
-half.crime	If you want to know about {crime}, ask at {house}, but quietly.
-half.crime	There is more behind {house} than the sign says; {crime}, folk say.
-half.crime	Folk say {crime} is run from {house}.
-half.crime	{crime} goes on behind {house}, or so it is told.
+half.crime	They say {crime} runs through {house}.	dm-only
+half.crime	If you want to know about {crime}, ask at {house}, but quietly.	dm-only
+half.crime	There is more behind {house} than the sign says; {crime}, folk say.	dm-only
+half.crime	Folk say {crime} is run from {house}.	dm-only
+half.crime	{crime} goes on behind {house}, or so it is told.	dm-only
 false.short-weight	{target} gives short weight, if you do not watch the scales.
 false.short-weight	Count your change twice when you deal with {target}.
 false.short-weight	{target}'s measures are a thumb short, folk say.
@@ -154,12 +154,12 @@ teller.care	a herb-seller
 teller.care	a patient's kin
 teller.care	an orderly
 teller.care	a sickbed watcher
-noun.crime.smuggling	the smuggling
-noun.crime.blackmarket	the under-the-counter trade
-noun.crime.theft	the trade in stolen goods
-noun.crime.secrets	the trade in secrets
-noun.crime.extortion	the trade in protection
-noun.crime.tunnels	the business underground
+noun.crime.smuggling	the smuggling	dm-only
+noun.crime.blackmarket	the under-the-counter trade	dm-only
+noun.crime.theft	the trade in stolen goods	dm-only
+noun.crime.secrets	the trade in secrets	dm-only
+noun.crime.extortion	the trade in protection	dm-only
+noun.crime.tunnels	the business underground	dm-only
 noun.trouble.plague_onset	the sickness
 noun.trouble.famine	the famine
 noun.trouble.indebted	the town's debt
@@ -179,8 +179,8 @@ card.power	Power
 card.trade	Economics
 so.true.secret	{person} holds a secret.
 so.half.secret	{person} holds the secret, not {wrong}.
-so.true.crime	The town holds {house}.
-so.half.crime	The town holds {house}; nothing ties {wrongHouse} to the crime.
+so.true.crime	The town holds {house}.	dm-only
+so.half.crime	The town holds {house}; nothing ties {wrongHouse} to the crime.	dm-only
 so.true.trouble	{trouble} profits {power}.
 so.half.trouble	{trouble} profits {rightPower} and costs {power}.
 so.true.cold-tie	{person} and {other} are at odds.
