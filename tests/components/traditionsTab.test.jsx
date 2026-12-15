@@ -84,11 +84,14 @@ describe('TraditionsTab — preview mode (draft settlement)', () => {
     }];
     render(<TraditionsTab settlement={{ name: 'Karth', traditions: mirror }} />);
     expect(screen.getByText('The Long Watch')).toBeTruthy();
-    expect(screen.getByText(/Owner: The Watch/)).toBeTruthy();
+    // The owner's line is the entry's run-in line (its label and value in two runs since LOOK WORLD A 2 set the tab in
+    // the kit's devices, 2026-12-15): read as the line prints.
+    expect(screen.getByTestId('traditions-tab').textContent).toMatch(/Owner: The Watch/);
     expect(screen.getByText(/a triumph/)).toBeTruthy();
     expect(screen.getByText(/1 change recorded/)).toBeTruthy();
-    // T-5 register polish: the motif glyph renders (stars ⇒ ✦).
-    expect(screen.getByText('✦')).toBeTruthy();
+    // T-5 register polish: the motif is named (stars). Its glyph stamp (✦) left with the old look (an icon; LOOK WORLD A 2,
+    // 2026-12-15): the motif chip, the entry's clerk's word, carries the element.
+    expect(screen.getByTestId('traditions-tab').querySelector('.lk-word')?.textContent).toMatch(/stars/i);
   });
 
   it('renders the mutationLog as a provenance trail of its recent causes (T-5)', () => {
@@ -109,7 +112,7 @@ describe('TraditionsTab — preview mode (draft settlement)', () => {
     expect(container.textContent).toMatch(/3 changes recorded/);
     expect(container.textContent).toMatch(/the town outgrew the old scale/);
     expect(container.textContent).toMatch(/the occupation ended; the old rite returned/);
-    // the motif glyph for a founding rite (⌂)
-    expect(screen.getByText('⌂')).toBeTruthy();
+    // the motif of a founding rite, named by its chip (its glyph stamp ⌂ left with the old look, LOOK WORLD A 2)
+    expect(container.querySelector('.lk-word')?.textContent).toMatch(/founding/i);
   });
 });

@@ -1,53 +1,47 @@
 import React, { useMemo } from 'react';
-import { FS, swatch, EMPTY_VALUE } from '../../theme.js';
-
-import { sans } from '../Primitives';
-import useIsMobile from '../../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicDailyLife.css';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { FieldList } from '../../organic/Devices.jsx';
 import { extractSettlementContext } from '../dailyLifeLogic';
-import { deriveDailyLife, DAILY_LIFE_EMPTY_SLOT_TEXT, DAILY_LIFE_PAGE_SLOTS } from '../../../domain/dailyLife.js';
+import { deriveDailyLife, DAILY_LIFE_PAGE_SLOTS } from '../../../domain/dailyLife.js';
 import { useStore } from '../../../store/index.js';
 import { economyDeskRead } from '../economyDeskRead.js';
-import { DeskLines } from './EconomicsGlance.jsx'; // the shared position renderer (see its docblock)
-import { edged } from '../../../design/edgedBox.js';
+import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
+import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
+import { MentionText } from '../../ProseParagraph.jsx';
 import { foodBandOf } from '../../../domain/summary/tonightSheet.js'; // the food label's one home (ROUND THREE item 2b)
+import { anchorFactsOf, foodLabelOf, formatDailyLifeResult, printable } from './dailyLifeView.js';
 
-const INK = swatch['#1C1409'], MUTED = swatch['#9C8068'],
-      BORDER = swatch['#E0D0B0'], PARCH = swatch['#FDF8F0'], _CARD = swatch['#FFFBF5'];
-
-/** The dossier's owner-only box, as `tabs/WhoRunsThisTownPanel.jsx :: box` draws it (its stacking rule aside: here it
- * sits inside the page's box, between its lines). */
-const DM_BOX = Object.freeze({ background: swatch['#FAF8F4'], border: '1px solid #d8c090', borderLeft: '4px solid #4a1a4a', padding: '10px 14px' });
+/**
+ * tabs/DailyLifeTab.jsx: THE DAILY LIFE TAB, SET IN THE KIT'S DEVICES (LOOK WORLD A 2, 2026-12-15; the owner's order of
+ * 2026-12-14, "new look please"). Rebuilt in place: its props, its exports and its callers are unchanged; its derivations
+ * moved unchanged into dailyLifeView.js; it prints the words it printed, in the order it printed them.
+ *
+ * THE FORMS: the four facts a field list (each label with the owner's colon, its word in ink: the tiles' accents are
+ * not carried); the desk's standing of living one paragraph each, in the kit's italic detail type (EconomicsGlance ::
+ * DeskLines' props and its draw, drawn here in the kit's type: that part is the Economics tab's and is not changed); the
+ * page's own lines a reading column; the owner-only line in its mark with its caption, no box; the saved account a
+ * reading column. The tab prints no head, as before.
+ */
 
 // ── Data extraction ── (moved to dailyLifeLogic.js)
 
 /** The standing-of-living position, spelled once: two draws share it (the registry's one-site rule). */
 const STANDING_MOUNT = 'daily_life.standingOfLiving';
 
-function AnchorFact({ label, value, accent }) {
-  const mobile = useIsMobile();
-  return (
-    <div style={{
-      flex: '1 1 100px', minWidth: 0,
-      background: accent ? `${accent}0d` : '#faf8f4',
-      ...edged(`1px solid ${accent ? `${accent}30` : BORDER}`, `3px solid ${accent || '#c8b89a'}`),
-      padding: '5px 9px',
-    }}>
-      <div style={{ fontSize: chromeFontSize(FS['8.5'], mobile), fontWeight: 700, color: accent || MUTED, marginBottom: 1 }}>{label}</div>
-      <div style={{ fontSize: chromeFontSize(FS['11.5'], mobile), fontWeight: 700, color: INK, lineHeight: 1.2 }}>{value || EMPTY_VALUE}</div>
-    </div>
-  );
+/**
+ * One mounted position drawn as one paragraph (EconomicsGlance :: DeskLines: the same props, every lens through the
+ * registry, one woven paragraph with the same mentions), in the kit's type. Renders nothing when the registry says
+ * glance or the corpus was silent (R-DST-K).
+ */
+function DailyLifeDeskLines({ mount, rungs, settlementName, tier }) {
+  const lines = (rungs || []).map((rung) => drawnAtMount(mount, rung)?.sentence).filter(Boolean);
+  if (lines.length === 0) return null;
+  const { paragraph } = weaveBlock(lines, { settlementName, tierNoun: tierNounFor(tier) });
+  if (!paragraph) return null;
+  return <p className="lk-i lk-dailylife-desk"><MentionText text={paragraph} /></p>;
 }
-
-const STRESS_LABELS = {
-  under_siege:'Under Siege', famine:'Famine', occupied:'Occupied',
-  politically_fractured:'Fractured', indebted:'Indebted',
-  recently_betrayed:'Betrayed', infiltrated:'Infiltrated',
-  plague_onset:'Disease', succession_void:'Succession Void',
-  monster_pressure:'Monster Threat', insurgency:'Insurgency',
-  religious_conversion:'Religious Crisis', slave_revolt:'Slave Revolt',
-  wartime:'Wartime', mass_migration:'Mass Migration',
-};
 
 // ── Main component ────────────────────────────────────────────────────────────
 
@@ -62,14 +56,7 @@ const ENGINE_SLOTS = DAILY_LIFE_PAGE_SLOTS; // the one home of the order (domain
 const RESENTMENT_SLOT = 'commoner_resentments';
 const OWNER_ONLY_SLOT = 'commoner_resentments_dm';
 
-/** @param {unknown} text @returns {string} a slot's sentence, '' where it is empty or the empty marker */
-const printable = (text) => {
-  const sentence = typeof text === 'string' ? text.trim() : '';
-  return sentence && sentence !== DAILY_LIFE_EMPTY_SLOT_TEXT ? sentence : '';
-};
-
 export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = false, playerView = false }) {
-  const mobile = useIsMobile();
   const aiDailyLife = useStore(s => (publicDossier || playerView ? null : s.aiDailyLife)); // N-16: a reader's page draws from the record it is handed
   // THE OWNER'S OWN READ (never `publicDossier`, never `playerView`): the one read that carries the owner-only line.
   const ownerRead = !publicDossier && !playerView;
@@ -94,15 +81,6 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
 
   if (!r) return null;
 
-  // Each line's type: the narrative's, held to the phone prose floor (one style for every line of the box).
-  const lineStyle = {
-    fontSize: proseFontSize(FS['13.5'], mobile),
-    lineHeight: 1.75,
-    color: INK,
-    margin: 0,
-    fontFamily: `Georgia, 'Times New Roman', serif`,
-  };
-
   // R2-CODE-B item 4 (the cold list REVIEW-W2A-3 #848: the tile read "Surplus" beside a record that
   // reads secure): whether the place has food to spare is the food record's band
   // (`foodSecurity.foodRecord.band`, data/bandLadders.js :: foodSecurityBandKeyOf), the home the
@@ -116,45 +94,20 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
   const savedAccount = aiDailyLife ? formatDailyLifeResult(aiDailyLife) : null;
 
   // ROUND THREE item 2b (the cut's #843 #1102 #1297: "Strained" under an active famine, "Tightening" beside "Secure"):
-  // the tile prints the food label's ONE home (tonightSheet.js :: foodBandOf), the word the Tonight sheet and the Crisis
+  // the fact prints the food label's ONE home (tonightSheet.js :: foodBandOf), the word the Tonight sheet and the Crisis
   // page print; its own percent ladder stands only for a record with no band.
-  const foodBand      = foodBandOf(r?.economicState?.foodSecurity?.foodRecord);
-  const foodLabel     = foodBand ? foodBand.label :
-    ctx.foodDeficit > 35 ? 'Severe' :
-    ctx.foodDeficit > 20 ? 'Serious' :
-    ctx.foodDeficit > 10 ? 'Strained' :
-    ctx.foodDeficit > 0  ? 'Tightening' :
-    ctx.hasSurplus ? 'Surplus' : 'Adequate';
-  const foodColor     = foodBand ? foodBand.color :
-    ctx.foodDeficit > 35 ? '#5a0a0a' :
-    ctx.foodDeficit > 20 ? '#8b1a1a' :
-    ctx.foodDeficit > 10 ? '#8a4010' :
-    ctx.foodDeficit > 0  ? '#a0762a' : '#1a5a28';
+  const foodBand = foodBandOf(r?.economicState?.foodSecurity?.foodRecord);
+  const facts = anchorFactsOf(ctx, foodLabelOf(foodBand, ctx));
 
   return (
-    <div style={{ fontFamily: sans, padding: mobile ? '12px 10px' : '16px 18px', maxWidth: 720, margin: '0 auto' }}>
+    <Surface as="article" className="lk-page lk-dailylife-page">
 
       {/* ── ANCHOR FACTS ─────────────────────────────────────────────────────
           THE FOUR FACTS THAT FRAME DAILY LIFE AND LIVE ON NO OTHER PAGE (chair ruling D1,
           2026-10-30). Tier, prosperity, safety and defense are the Overview's glance (X-1);
           who governs, terrain and magic are Power's and the Overview's; the active stress is
           the Overview crisis card's, and is said here once, as its own anchor (X-3). */}
-      <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', marginBottom: 14 }}>
-        <AnchorFact label="Food"        value={foodLabel}                          accent={foodColor} />
-        {ctx.tradeRoute && (
-          <AnchorFact label="Access" value={ctx.tradeRoute.replace(/_/g,' ').split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ')} accent='#5a3a1a' />
-        )}
-        {ctx.culture && ctx.culture !== 'random' && (
-          <AnchorFact label="Culture" value={ctx.culture.replace(/_/g,' ').split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ')} accent='#3a3a6a' />
-        )}
-        {ctx.stressTypes.length > 0 && (
-          <AnchorFact
-            label="Active stress"
-            value={ctx.stressTypes.map(t => STRESS_LABELS[t] || t).join(', ')}
-            accent='#8b1a1a'
-          />
-        )}
-      </div>
+      <div className="lk-dailylife-facts"><FieldList rows={facts} /></div>
 
       {/* ── THE STANDING OF LIVING (DS-ECO-8 at daily_life.standingOfLiving) ──
           THE LADDER BLOCK'S ONE SPEAKING POSITION. The prosperity band word is the Overview's
@@ -163,73 +116,40 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
           there, R-DST-A) and it does NOT speak on overview (DS-GEN-3's five `prosperity:`
           pools already speak about the rung at overview.systemsHealth — measured, not
           assumed). Additive: every anchor fact and the AI narrative below are untouched. */}
-      <DeskLines mount={STANDING_MOUNT} settlementName={r?.name} tier={r?.tier} rungs={[deskProse.prosperityRung]} />
+      <DailyLifeDeskLines mount={STANDING_MOUNT} settlementName={r?.name} tier={r?.tier} rungs={[deskProse.prosperityRung]} />
       {/* W1 ECO construction (2026-11-07, C12): food's grip on prosperity, the coupled food field
           the ladder block may join in its own pool, drawn at the same position under the rung. */}
-      <DeskLines mount={STANDING_MOUNT} settlementName={r?.name} tier={r?.tier} rungs={[deskProse.foodOnProsperity]} />
+      <DailyLifeDeskLines mount={STANDING_MOUNT} settlementName={r?.name} tier={r?.tier} rungs={[deskProse.foodOnProsperity]} />
 
       {/* ── THE PAGE'S OWN LINES (DAILY-PAGE-1, the owner's order of 2026-11-22; DAILY-4 unit P, E110) ──
           Where the button stood: the eight public slots in the chair's order. No heading and no label
-          (each sentence names its own subject); where every line is empty the box is absent. Each
-          public line is a `p` of the box. THE OWNER-ONLY LINE, on the owner's read alone, stands
-          right after the public resentment's place in the dossier's owner-only mark, the box and the
-          muted line of `tabs/WhoRunsThisTownPanel.jsx` (`data-layer="dm"`, "For the DM only."): a
-          `div`, so the box's `p` lines stay the public lines the PDF chapter prints. */}
+          (each sentence names its own subject); where every line is empty the column is absent. Each
+          public line is a `p` of the column. THE OWNER-ONLY LINE, on the owner's read alone, stands
+          right after the public resentment's place in the dossier's owner-only mark (`data-layer="dm"`,
+          "For the DM only.", the caption the rebuilt Power tab prints over its owner-only block): a
+          `div`, so the column's `p` lines stay the public lines the PDF chapter prints. */}
       {engineLines.length > 0 && (
-        <div data-testid="daily-life-engine" style={{
-          background: PARCH,
-          border: `1px solid ${BORDER}`,
-          padding: mobile ? '16px 14px' : '20px 22px',
-          marginBottom: 16,
-        }}>
-          {engineLines.map((line, i, arr) => {
-            const marginBottom = i < arr.length - 1 ? 16 : 0;
-            return line.ownerOnly ? (
-              <div key={line.key} data-testid="daily-life-owner-only" data-layer="dm" style={{ ...DM_BOX, marginBottom }}>
-                <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, marginBottom: 4 }}>For the DM only. Nothing here appears on a player view or a shared page.</div>
-                <div style={lineStyle}>{line.sentence}</div>
-              </div>
-            ) : (
-              <p key={line.key} style={{ ...lineStyle, marginBottom }}>
-                {line.sentence}
-              </p>
-            );
-          })}
+        <div data-testid="daily-life-engine" className="lk-prose lk-dailylife-lines">
+          {engineLines.map((line) => (line.ownerOnly ? (
+            <div key={line.key} data-testid="daily-life-owner-only" data-layer="dm" className="lk-dailylife-dm">
+              <div className="lk-dailylife-caption">For the DM only. Nothing here appears on a player view or a shared page.</div>
+              <div className="lk-dailylife-line">{line.sentence}</div>
+            </div>
+          ) : (
+            <p key={line.key} className="lk-dailylife-line">{line.sentence}</p>
+          )))}
         </div>
       )}
 
       {/* ── THE SAVED ACCOUNT (read-only) ─────────────────────────────────── */}
       {savedAccount && (
-        <div style={{
-          background: PARCH,
-          border: `1px solid ${BORDER}`,
-          padding: mobile ? '16px 14px' : '20px 22px',
-        }}>
-          {savedAccount.split(/\n\n+/).map((para, i, arr) => (
-            <p key={i} style={{
-              fontSize: FS['13.5'],
-              lineHeight: 1.75,
-              color: INK,
-              margin: 0,
-              marginBottom: i < arr.length - 1 ? 16 : 0,
-              fontFamily: `Georgia, 'Times New Roman', serif`,
-            }}>
-              {para.trim()}
-            </p>
-          ))}
+        <div className="lk-prose lk-dailylife-account">
+          {savedAccount.split(/\n\n+/).map((para, i) => <p key={i} className="lk-dailylife-line">{para.trim()}</p>)}
         </div>
       )}
 
-    </div>
+    </Surface>
   );
-}
-
-// Format the structured daily life result from the edge function into prose
-function formatDailyLifeResult(result) {
-  if (typeof result === 'string') return result;
-  if (!result) return null;
-  const parts = [result.dawn, result.morning, result.midday, result.evening, result.night].filter(Boolean);
-  return parts.join('\n\n');
 }
 
 /**

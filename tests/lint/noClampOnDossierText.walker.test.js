@@ -136,18 +136,6 @@ const NOWRAP_REGISTRY = Object.freeze([
       + ' rather than by the width of the card.',
   },
   {
-    path: 'src/components/new/tabs/HistoryTab.jsx', nowrap: 1,
-    holds: 'the timeline year label',
-    proof: 'An integer and one letter ("142y"). The label is absolutely positioned OUTSIDE any'
-      + ' clipping box, so nowrap keeps the number on one line and clips nothing.',
-  },
-  {
-    path: 'src/components/new/tabs/TraditionsTab.jsx', nowrap: 1,
-    holds: 'a tradition chip',
-    proof: 'A chip from the tradition vocabulary in a wrapping flex row: the ROW wraps, so a'
-      + ' chip that will not fit moves to the next line rather than being cut.',
-  },
-  {
     path: 'src/components/dossier/DossierTabStrip.jsx', nowrap: 1,
     holds: 'a tab label',
     proof: 'The tab vocabulary is a fixed, authored list and the strip SCROLLS horizontally'

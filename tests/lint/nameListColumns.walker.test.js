@@ -172,6 +172,13 @@ const RULED = Object.freeze({
     'card — a HistoryEventCard: name, type, description and age, with a lasting-effects fold.',
   'src/components/new/tabs/ServicesTab.jsx :: b.catOrder':
     'card — a category fold: its head, then the service entries of that category inside it (the switch, T-19).',
+  // THE HISTORY TAB IN THE KIT'S DEVICES (LOOK WORLD A 1, 2026-12-14): three sites its look's forms add.
+  'src/components/new/tabs/HistoryTab.jsx :: segments':
+    'inline-run of the linked names of one sentence, inside that sentence.',
+  'src/components/new/tabs/HistoryTab.jsx :: strip.points':
+    'inline-run of the strip\'s ages, each a tick on one ruled line.',
+  'src/components/new/tabs/HistoryTab.jsx :: t.factions':
+    'inline-run of a tension\'s parties, one comma line.',
   'src/components/new/tabs/InstitutionsTab.jsx :: houses':
     'card — an InstitutionCard: the house, its badge and category, what it is, and the doors to its services beneath (X-35).',
   // THE OVERVIEW IN THE NEW LOOK (LOOK SUMMARY 1, 2026-12-14): the tensions are the kit's entries, and the woven
