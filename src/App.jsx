@@ -838,7 +838,9 @@ export default function App() {
             and under the sticky header (z 50). Its tuck is 0px. The band reaches
             the bottom-anchored layers through aboveFooter (useChromeInsets). */}
         <footer ref={footerRef} style={{
-          background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
+          // THE STRIP'S HEAD FADES on a page that stands on the picture (DOSSIER GROUND 5; styles/siteWash.css): the
+          // sheet draws this ground upward past the strip, dissolving, and over the line across its head.
+          '--dark-strip-ground': `linear-gradient(to right, ${INK}, ${INK_DEEP})`, background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
           borderTop: '1px solid rgba(160,118,42,0.25)',
           padding: isMobile ? `${SP.lg}px ${SP.xl}px 88px` : `${SP.lg}px ${SP.xxl}px`, position: narrow ? 'relative' : 'sticky', bottom: FOOTER_TUCKED_BOTTOM, zIndex: narrow ? 2 : 50,
         }}>

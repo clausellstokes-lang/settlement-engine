@@ -84,6 +84,32 @@ sha256 equal: the generator `a6c15aad928e81ff315f7f668a5cedbba015d27675f5c290a75
 9 and `dossier-ground` 11, 22 of 22. LOOKED AT, old beside new at 1,440: the line down the far side and the line across
 the foot are gone; the edge is the box's own torn edge, dissolving.
 
+Pushed at `c7a22a912c39c831bbf8e98d1475d06876e31542` and named to the chair (asking nothing).
+
+### UNIT 5 (THE START FILE'S): THE FOOTER'S STRIP, APART AND LAST (T-46 point 3 (f); DOSSIER GROUND 4's ruling point 4)
+
+MEASURED: the strip (`src/App.jsx`, `<footer>`, a direct child of the washed wrapper) is a gradient with a 1 px line at
+.25 across its head, sticky at the window's foot at the desk, in flow on a phone; on every washed page its head was the
+one long straight line across the picture.
+THE FORM: the generator's new row `strip` (`every: true`, so written into EVERY page's file as `--wash-strip` and
+`--wash-strip-dt`: two lines added to each of the nine files, nothing else of them moved), the bars' own noise and a head
+band of 34, no ends and no foot. The strip carries its ground as `--dark-strip-ground` (App.jsx: one property added, its
+background and line as they were) and `src/styles/siteWash.css` draws it upward past the strip through that mask
+(`.page-wash > footer::before`), reaching 1 px down over the line across its head, which the full dark covers (the
+line's inline value is pinned by `tests/components/pinnedFooter.test.jsx`, so it is covered and not struck). Links on
+the full dark; no place, height, link or word moves; print draws none of it.
+RED FIRST: `e2e/footer-strip-fade.spec.js`, six cases (`/terms` and a saved settlement, 1,440, 1,920, 390, at the
+page's foot, the strip alone on white, after the page's own outline has loaded): (a) the head's dissolve 18 to 36 px deep
+and its half line wandering 10 px at the least with two turns; (b) full dark 3 px round every link. RED ON THE BASE 6 of 6
+(the head 0 px deep, ruled); GREEN on the cure 6 of 6; THE PLANT (the mask struck) 6 of 6 red; out, `siteWash.css`
+sha256 `53deea68291c99c24e1d03aea343f98a8afa7e2a914b4abcd485cb15a318b4e2` before and after (the form then moved once
+more, to cover the line rather than strike it, and the case was green again 6 of 6).
+BY NAME: `washOutlines` (every image of every file reaches 0 and 1, the strip's included), `pinnedFooter`,
+`siteGrammarSheet`, `washWrapper`, `landingFooterMigration`, `navFlowArrows`: green but as follows. `e2e/pinned-footer.spec.js`
+26 of 27: the one red ("the generation reveal covers the in-flow phone footer ...") IS RED AT THE TIP WITHOUT THIS UNIT
+(the tip's `App.jsx` and `siteWash.css` put back for one run, then the cure's restored, sha256 equal): not this lane's.
+LOOKED AT on a saved page's foot at 1,440: the straight line is gone; the strip's head dissolves upward unevenly.
+
 ### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 5
 
 - A choice between two honest readings (COMMON point 16 (b)): the bar's mask keeps the one profile's slope (0.7) and ease
@@ -95,15 +121,27 @@ the foot are gone; the edge is the box's own torn edge, dissolving.
   early, which put the read inside the paper's 12 px head corner: 2 red, made at 1,440 and 390). The height read (ten
   pixels under the bar's foot) and every pixel and tolerance unchanged.
 
+### THE CLOSE (DOSSIER GROUND 5, at its line, about 285,000 of 300,000 by its own estimate)
+
+BUILT: unit 1 (the base), unit 2 (the dark bars' fade), unit 3 (the box's straight lines), the footer's strip. Unit 4 (the
+paper's ramp) not opened, by the seating message (the ramp stands as built). Words: none changed. Security folder: no
+line changed. NOT BUILT, by name: the rest of DOSSIER GROUND 4's resume plan (the walk, the frames, the first paint, the
+Founders' Hall, the purchase check's page), in the RESUME PLAN below. FOR THE ONE SIGNING: nothing (no pin, figure or
+ceiling moved by this seat). FOR THE CHAIR'S LOOK: the three named in unit 2 (the height's clip opened where the box
+stands; the bars' own gentler noise; a made draft's bar at rest beside no paper).
+
 ### RESUME PLAN (DOSSIER GROUND 5; a successor on another account starts here alone)
 
 1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start files
    (5, then 4 by pointer), T-46 point 3, T-49 points 9, 12, 13 and every chair entry newer naming the ground; then this file.
-2. Units 2 (the bars) and 3 (the box: the ease's table reaching 0 and 1 at any slope) are pushed; the chair looks on its
-   preview. NEXT: THE FOOTER'S STRIP, apart and last of the look (T-46 point 3; DOSSIER GROUND 4's ruling point 4): in
-   `src/App.jsx` (`<footer>`, sticky, a gradient and a 1 px line at .25 across its head) the line leaves and its head
-   dissolves upward by the profile, its links on the full dark; its own commit, red first. Then DOSSIER GROUND 4's
-   resume plan from its (iv) (pictures are the chair's; the walk; the frames; the first paint by the masked proof).
+2. Units 2 (the bars), 3 (the box) and the footer's strip are pushed, each named to the chair; the chair looks on its
+   preview and rules. NOT BUILT, NEXT IN ORDER (DOSSIER GROUND 4's resume plan from its (iv); pictures are the chair's):
+   the walk of every washed page at 1,440 for any straight edge or box on the picture (list, cure the ground's); the
+   dropped frames of a long tab measured again by DOSSIER GROUND 3's method (the bars' and the strip's layers are new
+   paint); the first paint by the masked proof (App.jsx gained one property); then START-DOSSIER-GROUND-4's units 5 and
+   6 (the Founders' Hall, the purchase check's page) as its file words them. FOR THE JOINER: App.jsx's footer line (one
+   property added), WizardOutputToolbar.jsx's ground and shadow lines, dossierBar.css's `.lk-db` ground line (the draft
+   actions' lane changed these files' controls).
 3. The scratch, never committed: as DOSSIER GROUND 4's point 3 (a config outside the tree importing the repository's,
    `executablePath` `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the repository, the
    chromium project alone, traces, video and screenshots off; `PW_DIR` for scratch specs).

@@ -158,6 +158,25 @@
   .page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]):has(.lk-sl-sheet > .lk-dr-pin) { overflow-y: visible; }
 }
 
+/* THE FOOTER'S STRIP FADES AT ITS HEAD (the owner's word of 2026-12-15, "no straight lines or borders showing at all";
+   the twentieth chair's T-46 point 3 (f), its extension, and T-49 point 13 (c); DOSSIER GROUND 5). On every page that
+   stands on the picture the site's strip at the window's foot (App.jsx) draws its own ground (`--dark-strip-ground`)
+   upward past its box, through the generated mask `--wash-strip`, and down over the line across its head, which the
+   full dark covers: its head dissolves into the picture along a wandering line. Its links stand on the full dark;
+   nothing of its place, height or links moves. */
+.page-wash > footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: calc(var(--wash-strip-dt) + 1px);
+  pointer-events: none;
+  background: var(--dark-strip-ground);
+  -webkit-mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+  mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+}
+
 /* 5. PRINT: text on plain paper. No veil, no mask, no painting, no paper past the dossier's box. */
 @media print {
   .page-wash.page-painted.parchment-bg,
@@ -168,4 +187,5 @@
   .page-wash[data-sheet="dossier"] main#main-content::after { content: none; }
   .page-wash[data-sheet="dossier"] [data-dark-bar] { --dark-bar-paint: initial; --dark-bar-shadow: initial; }
   .page-wash[data-sheet="dossier"] [data-dark-bar]::before { content: none; }
+  .page-wash > footer::before { content: none; }
 }

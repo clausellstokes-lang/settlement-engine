@@ -88,6 +88,11 @@ export const SETTINGS = Object.freeze({
   // and its half-strength line wandering. ITS FOOT: a melt of 14 px into the paper, `fo` of them past the box (the rest
   // inside its padding, under no word or control).
   'dossier-bar': Object.freeze({ ...FINAL, amp: 0.6, f: 0.014, side: [28, 28], head: [34, 34], foot: [14, 14], fo: 6, bar: true, of: 'dossier' }),
+  // THE FOOTER'S STRIP FADES AT ITS HEAD (DOSSIER GROUND 5; the twentieth chair's T-46 point 3 (f), its extension, and
+  // T-49 point 13 (c)): the site's strip at the window's foot, on every page that stands on the picture, loses the line
+  // across its head and dissolves upward through this mask (`--wash-strip`, written into every page's file: `every`), the
+  // dark bars' own noise and head band. It has no ends and no foot.
+  strip: Object.freeze({ ...FINAL, amp: 0.6, f: 0.014, side: [0, 0], head: [34, 34], foot: [0, 0], strip: true, every: true }),
 });
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.
@@ -170,8 +175,10 @@ export function outline(name) {
   const pos = PHONE_POS[name];
   const sel = `.page-wash[data-wash="${name}"]`;
   // the outlines of the rows written into this page's file (`of`): a box's bands and its two images, the near side bare
-  const boxes = Object.entries(SETTINGS).filter(([, c]) => c.of === name).map(([n, c]) => {
+  const boxes = Object.entries(SETTINGS).filter(([, c]) => c.of === name || c.every).map(([n, c]) => {
     const b = params(n);
+    // the footer's strip's mask: its head band alone
+    if (c.strip) return `\n  --wash-strip-dt: ${b.dt}px;\n  --wash-strip: url("data:image/svg+xml,${encodeURIComponent(svg(b))}");`;
     // a dark bar's mask: its bands past the bar's box (the foot's `fo` alone), the mask itself
     if (c.bar) {
       return `\n  --wash-bar-dl: ${b.dl}px; --wash-bar-dr: ${b.dr}px; --wash-bar-dt: ${b.dt}px; --wash-bar-fo: ${c.fo}px;`
