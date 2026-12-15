@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 8 BUILT (twenty-first chair, 2026-12-15): UNITS (a) TO (g) DONE; THE MONEY ROW A PROPOSAL; THE STRICT PASS NOT THIS LANE'S
+SITE-PAGE CREATE FIRST 8 CLOSED AT ITS LINE (2026-12-15): UNITS (a) TO (g) DONE; THE CHAIR'S RULING OF 16:03 UTC (THREE UNITS) LEFT TO THE SUCCESSOR, IN THE RESUME PLAN
 
 # SITE-PAGE CREATE FIRST 8 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
 
@@ -395,3 +395,31 @@ presses the first screen's old "Basic" and "Advanced".
 4. (b), (c) and (d) DONE (above; the money row's proposal waits on the chair's ruling, nothing built). (e), (f), (g) DONE: SEAT 8 BUILT. A SUCCESSOR builds only what the chair rules next (the money row first, if ruled). Was: (f) unit 6, one
    line on the three drawings. (g) unit 7, pictures for this file only, OLD-NEW.md, the close, the joiner's list
    (`FoundingWorlds.jsx` first).
+
+## THE CHAIR'S RULING OF 16:03 UTC (read by seat 8 at 16:27 UTC, after its close; NOT BUILT: its line was reached)
+
+By message from session_019yED1Q88q87QZZumdG6rAK. (1) `pageProof.js`'s two presses for Advanced: ACCEPTED, no stop.
+(4) Case 615 (x3) stays listed for the Guide's unit: not opened. THE SUCCESSOR'S UNITS, IN THIS ORDER, each pushed
+alone with one line to the chair:
+1. CASE 744 of `e2e/signin-one-container.spec.js` ("held: at the cap, each tier card's "Sign in (free)" and the
+   footnote's "Sign in" open sign in") IS RETIRED, signed (N-96): it is replaced by "a visitor keeps the header's
+   sign-in" in `e2e/create-first-screen.spec.js`. Name it old beside new in STATE.
+2. CASE 735 (the save door after a generation, at 390) IS RE-AIMED to the words the tree prints today (the walk
+   found a button "Save with a free account"; read the exact words from the source, not from this line), signed;
+   the words themselves are not ruled. Red before, green after, by run (scratch config).
+3. THE MONEY ROW IS RULED AND IS BUILT: after the free line in `src/components/HomeHero.jsx` (the `<p>` that prints
+   `hero.ctaSubline` and `({freeTodayLine})`), a link to `/pricing` whose word is "Pricing" (the site's own name for
+   that page; NOT "Prices"). It promises nothing; no other word changes. RED FIRST (a case that finds the link in the
+   visitor's free line and its address), one plant, pushed alone. The link in the house's own link form (read how
+   the footer or the page draws a link to `/pricing`; no new form). Its pins and `OLD-NEW.md`'s proposal row moved
+   to built in the same commit.
+4. Then the close again: the two test folders are not owed again unless the units touch them; one line to the chair.
+
+## RESUME PLAN FOR SEAT 8'S SUCCESSOR (it governs; a successor on another account starts here)
+
+1. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, the chair's `CHAIR-HANDOFF-TWENTY-FIRST.md` (entries newer than
+   X-1 that name this lane), your seating message, then this file (seat 8's sections at the top, this ruling above).
+2. `git fetch --unshallow origin`; `npm ci`. Seat 8's base figures stand (unit (a)); run only what your units touch.
+3. Build the chair's ruling's units 1 to 3 above, in order. The browser runs go through a scratch config of your own
+   (the container's `/opt/pw-browsers/chromium`, traces off, never committed).
+4. Close: `SITE-PAGE CREATE FIRST 9 BUILT <sha>`, the joiner's list as seat 8's (add `HomeHero.jsx` again if changed).
