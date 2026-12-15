@@ -5,6 +5,67 @@ Lane `lane/switch-tabs-c-2026-12-14`, made at `374158f6fdf0435e7119eb3b8fb4c33cf
 `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-1.txt` on the record, by pointer to
 `START-TABS-SWITCH-A-1.txt`. Written 23:05 UTC on 2026-12-14, brought up to date at 23:26 UTC (`date -u`).
 
+# TABS SWITCH C 5 (the successor; this STATE goes on as its own)
+
+Seated by the twentieth chair (T-44 points 4 (d) and 10; its seating message of 2026-12-15) at the lane's tip
+`703f18c50b53ed21911a5897128f01f5e21e75dd`, read by name and equal. Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-5.txt` on the record at `021ddb9b96` (sha256 matched), by
+pointer to `START-TABS-SWITCH-C-4.txt`. Written 05:48 UTC on 2026-12-15 (`date -u`).
+
+## C 5: WHERE IT STANDS
+
+- UNIT 1, THE BASE: checkout deepened; `npm ci` 0; the three gates 0, 0, 0 (167 at 167; 1113 at 1113; lint 0 errors).
+  The two files by name: `tests/ui/economicsTabFlow.test.js` 32 of 36 (the four arms (A) to (D)),
+  `tests/lint/nameListColumns.walker.test.js` 5 of 6 (TOTALITY, `v.shownLocal`): C 4's count. Sent to the chair.
+- UNIT 2, THE FIVE ROWS, built as the chair signed them (T-44 point 4 (d)): `economicsTabFlow` 35 of 35 (36 less the arm
+  that left), `nameListColumns.walker` 6 of 6. Test files and this lane's documents alone: NOTHING UNDER `src`, NOTHING
+  UNDER `tests/security`.
+- LEFT: unit 3 (the pictures and the table) and unit 4 (the close), below.
+
+## C 5: THE FIVE ROWS, OLD BESIDE NEW (T-25 point 2's conditions where a line that selects moves)
+
+- (A) `economicsTabFlow` "the food balance bar is drawn from the same arithmetic the readout states": LEFT WHOLE (its
+  comment block and its body; a two-line note stands in its place). Its one text read, the Short row on SPEAKING, is held
+  by the gate's arm "the gate removes ONLY the corpus sentences" (`/Short[\d,]+/`), which stays.
+- (B) OLD title "the bar draws every channel the record credits, and its tail is the residual the sentence states", NEW
+  "the account prints every channel the record credits, and its Short row is the residual the sentence states". OUT: the
+  helpers `FOOD_TRACK` and `RUN_WIDTHS`; the track's lookup and its truthy check; the runs `[76, 17, 3]`; the two run
+  ratios; the tail's equation; the tiling `['76%', '93%']`. NEW helper `FOOD_ACCOUNT_ROWS`: the food fold found by its
+  address `#economics-food`, its `.lk-account__row`s each read as its text (name then figure). OLD `toContain('+ 169
+  imported')`, `toContain('+ 31 by divine provision')`, `toContain('Short: 41 lbs/day')` on the page's text; NEW the
+  rows `toContain('Imported169')`, `'By divine provision31'`, `'Short41'`. POSITIVE CONTROL: the rows found are more than
+  none. STAY: the two sentences and the closing sum. PLANT: the account's provision row left out, 3 red (this arm and
+  the two that read the provision row); out.
+- (C) OLD title "a gap carried by trade alone draws no magic run and names no channel", NEW "a gap carried by trade alone
+  names no channel". OUT: the runs `[76, 17]` and the tail's equation. OLD anchor `'+ 169 imported'`, NEW the account's row
+  `'Imported169'`, read first as a row (`FOOD_ACCOUNT_ROWS(...)` contains it, the positive control) and then the anchor of
+  the absence of "provision", which stays. PLANT: a row "By provision 0" added to every food account, this arm alone red;
+  out.
+- (D) title unchanged. OLD the `div` whose text is `Agricultural Rents ${LONG_DESC}` ("one running line"); NEW the
+  `.lk-account__item` whose `.lk-account__name` text is "Agricultural Rents", and its `.lk-account__note` text equal to
+  the whole description. STAY: the whole text, the source name, no clamp, both widths. The difference (the note stands
+  under the name as its own block) is named in `OLD-NEW.md`. PLANT: the description moved into the item's name, the note
+  empty (the whole text still on the page), this arm alone red at the re-aimed line; out.
+- EVERY PLANT was put in `src/components/new/tabs/EconomicsTab.jsx` and taken out by copying the saved file back: its
+  sha256 `f9d27ce00facdb3361f33837f6b5a8e88408a88e4041bbe779bdeb70b53523a3` before and after each.
+- (E) `nameListColumns.walker` NEW row `EconomicsTab.jsx :: v.shownLocal`: `card`, in the Power lane's form for its Roll
+  (`PowerTab.jsx :: g.edges` on `lane/switch-tabs-f-2026-12-14`), the reason naming the kit's Roll and its columns. Red
+  first: TOTALITY red without it at the base (unit 1), green with it. Not a line that selects; no plant owed.
+
+## C 5: RESUME PLAN (for a successor on another account, alone)
+
+0. Read COMMON-TWENTIETH.md, `START-TABS-SWITCH-C-5.txt` and its pointer `START-TABS-SWITCH-C-4.txt`, T-44 and every
+   newer entry naming TABS SWITCH C; check out this lane at its remote tip, read by name; `npm ci`.
+1. UNIT 3, THE PICTURES (T-32 point 3): at most four of the switched Economics tab alone, of the new form only, on this
+   lane's tree, in the site's own faces (wait for the faces `src/index.css` names and assert them by those names before
+   each shot), each looked at and said in one line; `OLD-NEW.md` is the table in words and stands.
+2. UNIT 4, THE CLOSE: the security folder's files that mount or name the tab, by name, once, beside C 4's count (234
+   files, 231 green, 1 skipped, 2 red, the join's own two `houseDescReadCensus` 1 and `playerFilesAtRest` 1; 2,894 of
+   2,897); `tests/lint` and `tests/design` whole once beside C 4's classes (below); first paint's three figures (T-25
+   point 3 as T-43 point 2 (a) reads it; C 4: raw 1,327,920, gzip 416,473, Brotli 348,988); FOR THE JOINER and FOR THE
+   ONE SIGNING by name; the close line `TABS SWITCH C 5 BUILT <sha>`. ONE FILE NOT OURS:
+   `src/components/new/tabs/ResourcesTab.jsx` (T-39 point 6 (c)).
+
 # TABS SWITCH C 4 (the successor; this STATE goes on as its own)
 
 Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-15) at the lane's tip

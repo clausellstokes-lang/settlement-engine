@@ -24,6 +24,7 @@ before him on the chair's preview. The successor completes it from its own readi
 | drew a food balance bar (production, imports, magic) beside the figures | prints the figures as an account; no bar |
 | drew a bar under each income source with its share inside it | prints the shares as an account; no bar |
 | printed the shadow economy's share twice (the head and an "Off-book" figure) | prints it once, in the head (a level stated once, the chair's choice) |
+| printed an income source's name and its description as one running line | prints the name as the income account's item and the description as its note, under the name as its own block; the whole text, no clamp (named by C 5, T-44 point 4 (d) (D)) |
 
 
 ## Where the built tab differs from its mock (T-32 point 4 (f); named, nothing changed for it)

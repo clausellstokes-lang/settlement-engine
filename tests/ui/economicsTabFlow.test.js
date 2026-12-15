@@ -318,31 +318,8 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
     expect(severed).toContain('Short200');
   });
 
-  /**
-   * ODQ §934.15 — "make sure that the food deficit math and the band visual are
-   * correct". The balance bar is the band visual on this tab, and a bar drawn from
-   * a different number than the sentence beside it is the defect class this pins:
-   * the filled run IS production ÷ need, the figure the readout states, and the
-   * blue import run that sits on top of it IS the imported quantity against the
-   * same need — never a share of the gap, which would overrun the track.
-   */
-  test('the food balance bar is drawn from the same arithmetic the readout states', () => {
-    useStore.setState({ campaigns: [] });
-    const { container } = render(e(EconomicsTab, { settlement: SPEAKING, saveId: null, publicDossier: true }));
-    const fb = SPEAKING.economicViability.metrics.foodBalance;
-    // The track is the only 10px-high bar on the tab; its first child is the
-    // production run. Addressing it by geometry keeps the pin off class names the
-    // tab does not carry.
-    const track = [...container.querySelectorAll('div')]
-      .find((node) => node.style.height === '10px' && node.style.position === 'relative');
-    expect(track, 'the food balance track did not render').toBeTruthy();
-    const production = track.firstElementChild;
-    expect(production.style.width).toBe(`${Math.round((fb.dailyProduction / fb.dailyNeed) * 100)}%`);
-    expect(production.style.width).toBe('60%'); // 600 / 1000 — the ratio, spelled out
-    // The readout's own percentage is the residual share of NEED, and it is the
-    // one the dossier model publishes rather than a second derivation.
-    expect(container.textContent).toContain(`Short: ${fb.deficit} lbs/day`); // re-keyed by identity at SW-B6 (2026-11-09): the residual is the stat line's label now, the sentence says it in words
-  });
+  // THE FOOD BALANCE BAR'S CASE LEFT WHOLE (TABS SWITCH C 5, signed by the chair, T-44 point 4 (d) (A)): the switched tab
+  // draws no bar; the one figure that case read (the Short row on SPEAKING) is held by the gate's arm above (`/Short[\d,]+/`).
 
   /**
    * ODQ §934.20 — THE PICTURE AND THE FIGURE ARE FED FROM ONE FIELD, in the owner's own
@@ -357,12 +334,16 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
    * whose runs are individually right and collectively wrong, which is exactly the state
    * this car found. So the runs are read off the rendered track, pinned to the record's
    * own channels, and their complement is pinned to the number the sentence prints.
+   *
+   * RE-AIMED (TABS SWITCH C 5, signed by the chair, T-44 point 4 (d) (B) and (C)): the switched tab draws no track; it
+   * prints the food as an account, one row per channel with its figure. The runs' lines left with the track; each channel
+   * is read as the account's row, its name then its figure as the text runs ("Imported169"), inside the food fold found
+   * by its address (C 4's form for the flows fold); the sentences and the closing sum stay.
    */
-  const FOOD_TRACK = (container) => [...container.querySelectorAll('div')]
-    .find((node) => node.style.height === '10px' && node.style.position === 'relative');
-  const RUN_WIDTHS = (track) => [...track.children].map((node) => Number(node.style.width.replace('%', '')));
+  const FOOD_ACCOUNT_ROWS = (container) => [...(container.querySelector('#economics-food')?.closest('details')
+    ?.querySelectorAll('.lk-account__row') || [])].map((row) => row.textContent);
 
-  test("the bar draws every channel the record credits, and its tail is the residual the sentence states", () => {
+  test('the account prints every channel the record credits, and its Short row is the residual the sentence states', () => {
     useStore.setState({ campaigns: [] });
     // 1,014 lb/day needed against 773 grown: a 241 lb gap. Trade lands 169 of it and a
     // divine provision closes 31 more, leaving 41 lb uncovered — 4% of need, which is
@@ -373,33 +354,23 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
       magicFoodNote: 'Divine provision supplements food shortfall',
     };
     const { container } = render(e(EconomicsTab, { settlement: withFood(fb), saveId: null, publicDossier: true }));
-    const track = FOOD_TRACK(container);
-    expect(track, 'the food balance track did not render').toBeTruthy();
-    const runs = RUN_WIDTHS(track);
-    // Production, trade, magical provision — each run the share of NEED its own label states.
-    expect(runs).toEqual([76, 17, 3]);
-    expect(runs[0]).toBe(Math.round((fb.dailyProduction / fb.dailyNeed) * 100));
-    expect(runs[1]).toBe(Math.round((fb.importCoverage / fb.dailyNeed) * 100));
-    // THE TAIL IS THE SENTENCE'S OWN NUMBER. This is the owner's finding, as an equation.
-    expect(100 - runs.reduce((sum, run) => sum + run, 0)).toBe(fb.deficitPercent);
-    // The runs TILE: each starts where the last ended, so nothing is drawn twice and no
-    // beige shows between two channels that are both credited.
-    expect([...track.children].slice(1).map((node) => node.style.left)).toEqual(['76%', '93%']);
+    const rows = FOOD_ACCOUNT_ROWS(container);
+    expect(rows.length, 'the food account did not render').toBeGreaterThan(0);
 
     const text = container.textContent;
-    // The label under the bar names the channel in the "+ 169 imported" idiom...
-    expect(text).toContain(`+ ${fb.importCoverage} imported`);
-    expect(text).toContain(`+ ${fb.magicFoodOffset} by divine provision`);
-    // ...and the label row states every figure the reader needs to close the arithmetic:
+    // The account names each channel as its own row with its figure...
+    expect(rows).toContain(`Imported${fb.importCoverage}`);
+    expect(rows).toContain(`By divine provision${fb.magicFoodOffset}`);
+    // ...and its rows state every figure the reader needs to close the arithmetic:
     // 773 grown, + 169 imported, + 31 by provision, need 1,014, short 41 — 241 − 169 − 31 = 41.
     // re-keyed by identity at SW-B6 (2026-11-09, STYLE-RULINGS-2 B6): the sentence says the same in words.
-    expect(text).toContain(`Short: ${fb.deficit} lbs/day`);
+    expect(rows).toContain(`Short${fb.deficit}`);
     expect(text).toContain('Forge Town grows about three parts in four of what it needs, and carts bring in about three parts in four of the rest.'); // re-keyed by identity at W2-C-LEAVES-5 (item 3's bands: 169 of the 241 gap is not "most")
     expect(text).toContain('Divine provision makes up less than a fifth of what it needs. A few households still go short'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: 31 of 1,014)
     expect(fb.rawDeficit - fb.importCoverage - fb.magicFoodOffset).toBe(fb.deficit);
   });
 
-  test('a gap carried by trade alone draws no magic run and names no channel', () => {
+  test('a gap carried by trade alone names no channel', () => {
     useStore.setState({ campaigns: [] });
     // The same world without a magical channel: the whole covered gap is trade's, and
     // the tail is the larger residual that follows. A magic run drawn here would be a
@@ -409,12 +380,10 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
       importCoverage: 169, rawDeficit: 241, agricultureModifier: 1,
     };
     const { container } = render(e(EconomicsTab, { settlement: withFood(fb), saveId: null, publicDossier: true }));
-    const runs = RUN_WIDTHS(FOOD_TRACK(container));
-    expect(runs).toEqual([76, 17]);
-    expect(100 - runs.reduce((sum, run) => sum + run, 0)).toBe(fb.deficitPercent);
-    // The channel is named nowhere — anchored on the import chip, which travels the same
-    // label row and would vanish under the same drift.
-    expectAbsentWithAnchor(container.textContent, 'provision', `+ ${fb.importCoverage} imported`, 'no magic credited');
+    // The channel is named nowhere, anchored on the account's Imported row, which travels the
+    // same account and would vanish under the same drift.
+    expect(FOOD_ACCOUNT_ROWS(container)).toContain(`Imported${fb.importCoverage}`);
+    expectAbsentWithAnchor(container.textContent, 'provision', `Imported${fb.importCoverage}`, 'no magic credited');
   });
 
   /**
@@ -476,11 +445,15 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
       // anchored: the two positive assertions above read this very container, so an empty
       // clamp list measures the markup rather than a tree that failed to render.
       expect(clamped.map((n) => n.textContent.slice(0, 40)), `${where}: a clamp survives`).toEqual([]);
-      // ONE LINE, NOT TWO COLUMNS: the title and the description share a parent, which is the
-      // gazetteer shape the owner asked for and the thing a re-split would break.
-      const line = [...container.querySelectorAll('div')]
-        .find((node) => node.textContent === `Agricultural Rents ${LONG_DESC}`);
-      expect(line, `${where}: the title and the description are not one running line`).toBeTruthy();
+      // ONE CELL, NOT TWO COLUMNS: the title and the description share a parent, which is the
+      // gazetteer shape the owner asked for and the thing a re-split would break. RE-AIMED (TABS SWITCH C 5, signed by
+      // the chair, T-44 point 4 (d) (D)): the switched tab prints the source as the income account's item, its name the
+      // title and its note the description, the note under the name as its own block (named in the lane's OLD-NEW.md).
+      const cell = [...container.querySelectorAll('.lk-account__item')]
+        .find((node) => node.querySelector('.lk-account__name')?.textContent === 'Agricultural Rents');
+      expect(cell, `${where}: the source is not an item of the account`).toBeTruthy();
+      expect(cell.querySelector('.lk-account__note')?.textContent, `${where}: the description is not the item's note, whole`)
+        .toBe(LONG_DESC);
       cleanup();
     }
     atWidth(false);

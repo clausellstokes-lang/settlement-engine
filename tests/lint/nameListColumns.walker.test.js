@@ -216,6 +216,9 @@ const RULED = Object.freeze({
     'inline-run - a custom chain\'s steps run inline with arrow separators, as one flow.',
   'src/components/new/tabs/EconomicsTab.jsx :: v.food.rows':
     'short - the food account\'s rows (production, imported, provision, need, short): at most five by construction.',
+  'src/components/new/tabs/EconomicsTab.jsx :: v.shownLocal':
+    'card - the goods produced locally, each a short name; the expression hands them to the kit\'s Roll, which lays its own '
+    + 'three, two or one columns by width under its label said once (the switch, T-19; signed, T-44 point 4 (d) (E)).',
 });
 
 // ── the walk ─────────────────────────────────────────────────────────────────
