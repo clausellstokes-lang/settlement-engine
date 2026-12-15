@@ -1,0 +1,103 @@
+# LOOK BUTTONS 1: STATE (lane `lane/look-buttons-2026-12-15`)
+
+Seated 2026-12-15 by the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK). Cut at
+`8a78c5af15727cd529278f32aa1874c5c1155caf` (`lane/fifth-join-2026-12-13`, the join at its batch four), checked letter
+for letter. Seating message: the chair's `seats/SEAT-LOOK-BUTTONS-1.txt` once written; its point 5 is the start file.
+The ruling: A BUTTON IS AN INK BLOT (B1 to B7, units U1 to U8).
+
+## THE BASE (run once, at the cut)
+
+- `npm ci`; the three lane gates (type ratchet, strict domain, lint): all exit 0, read through `scripts/gate-tail.sh`.
+- The base's named reds (the join's report, none mine): deepCraftKillList's boxShadow (53 against 49);
+  lookPanelsPageHead's two cases; negativeAssertionAnchor's fifteen files. Security folder 2,894 of 2,897.
+- First paint by the join's report: closure 1,309,585 raw / 411,913 gzip / 344,949 brotli (the test's own budgets in
+  `tests/build/vendorPdfLazy.test.js` stand at 1,175,492 / 373,999 / 313,994, signed at the merge point). The
+  render-blocking CSS budget is 19,800 B (`tests/build/firstPaintNonJs.test.js`). Measured before and after at U6.
+
+## THE CENSUS (measure first; Babel's parser over every tracked `src/**/*.{js,jsx}`, JSX opening elements)
+
+The tool: a scratch script outside the tree (parses each file, records each JSX element named by the default import of
+`primitives/Button`, each `<button>`, each element whose className names a button class). Counts are of JSX
+elements, not of text: where they differ from the chair's count the chair's counted text matches (the class names
+appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 13).
+
+- The shared `Button`: 674 uses (the chair: 676). By the variant written: ghost 235, secondary 146 (+39 naming none),
+  primary 85, gold 38, danger 24, ai 21, aiSolid 5, launch 5, info 5, success 4, warning 2; 48 uses choose the variant
+  by an expression (listed in the scratch census; each a toggle of two variants).
+- Uses that bring a look of their own and are NOT drawn as a blot by the shared part (they keep today's look exactly):
+  36 pass a `className` of their own, every one a device with its own sheet (the `lk-verb` verbs, `lk-tabs__tab`,
+  `lk-pill__press`, the crisis, houses, people, services, ledger and relationships presses, the search's clear, the
+  Surveyor's door tab); 46 hand the button a background or a border through `style` (scratch list; each to U7).
+- `ghost` (235) draws no square and stays as it is (B1).
+- Blot-bound uses (not ghost, no own class, no own background or border): 405, by size sm 275, md 99, lg 31.
+- Square buttons carrying aria-pressed, aria-checked or aria-selected (the pick-lists of B4): 65 uses; 38 of them
+  draw a square in one of their states (the others are ghost in both). Listed in the scratch census.
+- `gold`: 38 written plainly and 28 chosen by an expression. The plain 38 are actions (sepia by B2 (2)). Of the 28 by
+  expression, 23 carry aria-pressed, aria-checked or aria-selected (B4 draws the chosen one black). FIVE MARK A CHOSEN
+  STATE WITH NO ARIA STATE, so the shared part cannot tell them from an action: `dossier/DossierNarrativeButtons.jsx:96`
+  (gold or ai), `gallery/CampaignWorldView.jsx:269` (gold or ghost), `library/LibraryToolbar.jsx:501` (gold or
+  secondary), `settlements/LivingWorldGates.jsx:185` (gold or secondary), `instant/InstantWorldEntry.jsx:155` (gold
+  or secondary, an emphasis by state). `map/IconButton.jsx:41` is the Realm's (not touched).
+- The raw `<button>`: 58 in 43 files (the chair: 71 in 48; see the method). The class `.sf-btn` written in JSX: 4
+  (Button, IconButton twice, the footer's ribbon row). `.oc-btn`: 3 (the organic samples). `.sg-btn` in JSX: 2
+  (`founders/RequestChairLetter.jsx:103`, `generate/ModeSelector.jsx:54`). Drawn as a button by role or class on a
+  link, label or block: 17. Full lists in "THE HAND-WRITTEN LIST" below (U7, waits for the chair's word).
+- Which sheet draws each family's box: the shared `Button` draws its own box inline (`Button.jsx`, `border` and
+  `--sf-btn-bg`), its fill and hover by `.sf-btn` (`src/styles/a11y.css`); nine rules in organicChrome, organicCrisis,
+  organicDevices and organicRelationships strip the fill of the classed devices. `.sg-btn` is drawn by
+  `src/styles/siteGrammar.css` section 7. `.oc-btn` by `src/components/organic/samples/samples.css` (samples).
+- Tests that pin the shared button's look: `tests/components/buttonLaunchSkin.test.jsx`,
+  `tests/components/designPrimitives.test.jsx`, `tests/components/mobileTapFloor.test.jsx`, the contrast pins
+  (`tests/design/contrast.test.js`, "Button variant text legibility" and the instrument fills). Moved at U3.
+
+## THE TABLE OF B2 (7): the five variants not yet ruled (sent with the first push message; they stay square until signed)
+
+| variant | today: fill / words / line | proposed ink (product scale) / words | ink on CARD / on PARCH / words on ink |
+|---|---|---|---|
+| ai | #E4E9EE / #435463 / #5A6E82 | slate-500 #5A6E82 / paper #FBF5E6 | 5.11 / 4.84 / 4.84 |
+| aiSolid | #5A6E82 / #FFFFFF / #5A6E82 | slate-700 #435463 / paper #FBF5E6 | 7.58 / 7.18 / 7.18 |
+| success | #F0FAF2 / #4A7A3A / #4A7A3A | green-700 #3F6831 / paper #FBF5E6 | 6.29 / 5.97 / 5.97 |
+| warning | #FDF4EC / #8A5212 / #D08020 | amber-700 #8A5212 / paper #FBF5E6 | 6.18 / 5.86 / 5.86 |
+| info | #F0F4FF / #2A3A7A / #2A3A7A | info #2A3A7A / paper #FBF5E6 | 10.26 / 9.73 / 9.73 |
+
+## UNITS
+
+- U1 DONE (this commit): the tokens and the contrast pins. Eight inks added to `INSTRUMENT`
+  (`src/design/organic/instruments.js`; projected by the house generator to `--oc-btn-blot*` in
+  `src/styles/organicVars.css`, regenerated, its drift test green). Eleven new cases in `tests/design/contrast.test.js`
+  ("THE INK BLOTS"), RED FIRST: 8 failed on the base, 0 after; PLANT (sepia to #B89A78) reds 2, taken out, sha256 of
+  the file equal before and after (006825c20f7f3809...). Measured: sepia 3.54 / 3.36, words 5.00; oxblood 8.06 /
+  7.64, words 7.64; black 17.71 / 16.78, words 16.78; the wash's words 5.22; the main gold pinned as it stands (2.33 /
+  2.20, words 7.61). No standing pin deleted, lowered or emptied.
+- U2 to U6: next, in order. U7 and U8 wait for the chair.
+
+## FINDINGS FOR THE CHAIR
+
+- G1 GEOMETRY ON THE SMALL SIZE. The `sm` size (275 of the 405 blot-bound uses) sets its words 9 px inside the box at
+  each side (1 px line, 8 px padding). The full part of the mask begins at the band less the reach: calm 7 to 13 px
+  inside, tight 7 to 11 px. So a seed drawn at the top of either side range would lay the words' first pixels in the
+  fade. The cure chosen (a choice of seeds, no value changed): each family's six seeds are taken, by a fixed search,
+  only among those whose drawn bands keep the full part within the words' box on the small size (calm side at most 26
+  and foot at most 18; tight side at most 17). Said again in the U2 message.
+- THE FIVE GOLDS WITH NO ARIA STATE (the census above): the shared part draws them as an action (sepia); in three of
+  them the other state is `secondary`, also sepia, so the chosen state loses its mark until the caller says
+  aria-pressed (a line in a file not mine: U7).
+
+## SIGNED BY THE SEAT (N-96)
+
+- `src/styles/organicVars.css`: eight lines added, the generator's own output for the eight tokens of U1.
+
+## THE HAND-WRITTEN LIST (U7; listed, not touched)
+
+See the census lists in `CENSUS.md` beside this file.
+
+## RESUME PLAN (for a successor on another account, starting alone)
+
+1. Read the seating message (`seats/SEAT-LOOK-BUTTONS-1.txt` on the chair's record), both COMMON files, the chair's
+   file from X-4, and this STATE. Fetch this branch; its tip must be the last sha this file's push line names.
+2. `npm ci`; the base figures above are yours (N-96 (d)); run only the files you touch.
+3. Next unit: the first not marked DONE above. U2: `scripts/generate-blot-outlines.mjs` (imports `svg`, `fnv`, `ease`
+   from `scripts/generate-wash-outlines.mjs`, never edits it), writing ONE sheet into `src/styles/blot/`, with
+   `--check` and `tests/build/blotOutlines.test.js` red first. U3: `Button.jsx` gains the class `sf-blot` and the ink
+   by a custom property; a new sheet `src/styles/blot.css` draws the blot as a masked layer behind the words. Then U4
+   to U6 as the seating message orders, and STOP.
