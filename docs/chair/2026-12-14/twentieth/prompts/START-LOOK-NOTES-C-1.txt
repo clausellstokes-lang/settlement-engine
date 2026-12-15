@@ -1,0 +1,81 @@
+LOOK NOTES C 1: the start file (a BUILDER of the twentieth chair on a NEW lane: THE NOTES' OWN TAB, which draws the
+DM's notes and the AI's notes, BUILT AGAIN from the record's words, since the first build is held unpushed in its
+builder's container; BY POINTER; written 03:20 UTC on 2026-12-15)
+
+You are LOOK NOTES C 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/look-notes-c-2026-12-15`, which you make at the commit your seating message
+names (the fifth join's pushed tip). You are its one writer. Deepen a shallow checkout first. Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/look-notes-c-2026-12-15`, never forced, never with --no-verify,
+only from the repository's root. NO PULL REQUEST.
+
+WHY YOU ARE SEATED (T-37 point 1 of the chair's file, and the entry that briefs you). LOOK NOTES 1 built this tab
+whole in its own container and ITS SESSION'S OWN PERMISSION CHECK REFUSED ITS PUSH. That refusal stands and is not
+worked around: you are sent none of its bytes, you ask for none, and you do not message that session. You build the
+tab again, from the same start file and the rulings below. BEFORE EACH UNIT AND BEFORE YOUR CLOSE, read by name
+whether `lane/look-notes-2026-12-14` exists on the remote (`git ls-remote origin
+refs/heads/lane/look-notes-2026-12-14`): IF IT DOES, STOP, push nothing more, and say so in one line. The first of the
+two builds to be pushed whole is the one the chair names to the joiner.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-NOTES-1.txt` on the record BINDS YOU WORD FOR WORD FOR
+ITS SURFACE 1 ALONE (the DM's notes and the AI's notes, `src/components/new/tabs/NotesTab.jsx`), with your seat's name
+read for its, your lane's name for its, your folder `docs/chair/2026-12-14/twentieth/look-notes-c/` for its, and your
+close line `LOOK NOTES C 1 BUILT <sha>` or `LOOK NOTES C 1 STOP <where>` for its; so does the common file of the new
+look that it names, WHOLE, EXCEPT ITS POINT I.3, in whose place T-32 point 3 of the chair's file stands. ITS SURFACES
+2 AND 3 ARE NOT YOURS: the Chronicle and Versions are built and pushed on `lane/look-notes-b-2026-12-15`; you do not
+open their files. Read in this order: COMMON-TWENTIETH.md whole (points 8, 15 and 16 above all); `LOOK-ALL-COMMON.txt`
+whole; of the chair's file T-21 points 1 to 3 and 6 (b), T-24 point 5, T-25 points 2 and 3, T-31 points 1 and 6, T-32
+points 3 and 4, T-34 point 3 (e) with T-36 point 7 (d), T-37 point 1, T-38, and the entry that briefs you; that start
+file; this file.
+
+RULED BEFORE YOU BEGIN, so that you stop at none of it:
+(a) T-24 POINT 5, its four letters, binds you: the kit's ruled writing field may gain a value and a change in the
+   kit's own file, ADDITIVELY, its present callers drawn as before, named FOR THE JOINER; the one label's string a
+   test of the hosted functions' contracts forbids stays out of the tab's file and that test is not touched; the two
+   tabs' device ceilings, which fall, are listed old and new for the one signing and are not taken again by you; the
+   one security case that mounts a surface of the lane is run by name before and after.
+(b) THE FIVE DIFFERENCES FROM THE MOCK THAT STAND AS BUILT (T-37 point 1 (d)): the head's own words with no label
+   added; the kit's ruled writing field; the save, or the unsaved line, at the page's foot; one tab of the Notes group
+   at a time; and the save that the mock's unsaved town lacks. Build them so; name any other difference and change
+   nothing for it without the chair's word.
+(c) TWO MOVES IN SHARED FILES ARE SIGNED AS THE FIRST BUILD MADE THEM: the count of raw colours set to your own tree's
+   measure (say the figure), and the tab's row taken out of the icons' register where the rebuilt tab draws no icon.
+   Nothing else of a shared register, walker or pin file moves but your own rows.
+(d) A NEW RULE OF THE FRAME, which your tab must meet (the entry that briefs you): A TAB'S TEXT COLUMN BEGINS AT LEAST
+   36 PX INSIDE THE SHEET'S SIDE EDGE, so that the hidden bookmarks' ribbon, which stands 24 px inside that edge,
+   clears every word by 12 px. The kit's page gives 41. The old tab begins its words 19 px inside. Prove it by one
+   assertion in your tab's own test (the leftmost ink of the tab's text against the sheet's side edge, at 1,280 and at
+   1,440).
+(e) EVERY SAVE, EVERY EDIT AND EVERY WORD A PERSON TYPED STAYS THEIRS: a test of the notes' saving is never re-aimed
+   in what it asserts. THAT THE TWO TABS ARE THE MAKER'S ALONE IS A GUARANTEE: no players' page and no public page
+   mounts them, before or after, proved by the case that already holds it, run by name and never re-aimed.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first message, which asks nothing: your branch made at the commit your seating message names,
+   read by name; `npm ci`; the three gates once; the test files that name the tab's path, by name, counted green and
+   red, and which of them stand under the security folder. Do not end your turn there.
+2. THE TAB, rebuilt in place as the common file words it. MEASURE FIRST, a few lines in the message that carries its
+   push: what it prints in each of its two sections, in each state (empty, written, unsaved town, saving, an error);
+   what it mounts that another surface also mounts. THE ORDER INSIDE THE UNIT: red first; the rebuild; then the tests,
+   the security folder's files first, by name, before and after. PUSH THE TAB THE MOMENT IT IS WHOLE AND ITS NAMED
+   TESTS ARE READ, before its pictures.
+3. ITS PICTURES AND ITS TABLE, by T-32 point 3: at most four pictures of the new tab alone, on your lane's own tree,
+   in the site's own faces (T-31 point 6 (c)), each looked at and said; and in `OLD-NEW.md` the table WHAT THE OLD ONE
+   DID THAT THE NEW ONE DOES NOT, in words (none, or each by name). No old-beside-new pair; no scratch tree; no
+   picture for the owner.
+4. THE SECTION HEADS' ADDRESSES (T-34 point 3 (e), read with T-36 point 7 (d)): each section head the rebuilt tab
+   prints carries its address by the frame's own door; the frame lists them where the tab prints four or more, and
+   that rule is not yours to change. Prove it by the tab's own test.
+5. THE CLOSE, as the common file words it: `tests/lint` and `tests/design` whole once; the first paint's three figures
+   old and new (T-25 point 3); STATE and its RESUME PLAN current; FOR THE JOINER, by name: the kit's file where the
+   writing field gained its value and its change, and that `lane/look-notes-2026-12-14`, if it is ever pushed, holds
+   another build of this same tab, of which the chair names one.
+
+WITH EACH PUSH, one line: the measure in a few lines, the reds by name, every changed line under the security folder
+old beside new (none is expected), and the sha. A CEILING THAT FALLS is listed in your STATE for the one signing and
+is not taken again (T-24 point 5 (c)); a ceiling that would rise is a STOP. THE KIT IS NOT YOURS beyond letter (a): do
+not otherwise change `Devices.jsx`, `Manuscript.jsx` or `organicDevices.css`; a device or a rule the kit lacks is a
+STOP with your one proposal.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name; never a
+half-rebuilt tab pushed.

@@ -3500,3 +3500,124 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
   - 9. THE COUNT at this writing: NINE RUN (FIFTH JOIN 12, FIRST SCREEN 4, DOSSIER GROUND 2, DRAFT ACTIONS 1, LOOK
     WORLD A 3, LOOK SUMMARY 3, LOOK NOTES B 1, LOOK WORLD B 1, LOOK PANELS 1); LOOK NOTES 1 holds as T-37 point 1 left
     it; the tenth place is TABS SWITCH C 4's upon this push.
+- **T-40 THE NOTES' TAB IS BUILT AGAIN; TWO STOPS RULED; THE RIBBON AND THE BOX'S ORGANIC EDGE READ AND SIGNED;
+  ECONOMICS' SUCCESSOR SEATED (written 03:20 UTC on 2026-12-15).**
+  - 1. SEATED. TABS SWITCH C 4, at 03:08 UTC by the seating's own stamp, on `lane/switch-tabs-c-2026-12-14` at
+    `7c9c28a78a36949a62e04454ed52d52c26a5c216`, by `prompts/START-TABS-SWITCH-C-4.txt`. THE TEN PLACES: FIFTH JOIN 12
+    (finishing the batch it holds), FIRST SCREEN 4, DOSSIER GROUND 2, DRAFT ACTIONS 1, LOOK WORLD A 3, LOOK WORLD B 1,
+    LOOK SUMMARY 3, LOOK NOTES B 1, LOOK PANELS 1, TABS SWITCH C 4. LOOK NOTES 1 holds idle and is not counted.
+  - 2. LOOK SUMMARY 3: THE CRISIS IS BUILT AND PUSHED (`ff65c38768859097450853291e057f388ef907d9`; its four pictures
+    and its table at `cdddc81797491c07ac1bbecf58a9147bec460e1d`; no line under the security folder changed; one ruling
+    row of the columns' walker and one re-aim of form, both by its message). ITS STOP AT GUIDANCE, kept and right
+    (kept stop 8: a measure that refutes a start file), RULED:
+    - (a) CORRECTED BY NAME (rule 18). `START-LOOK-SUMMARY-3.txt`, unit 4, says of Guidance: "THAT IT IS THE MAKER'S
+      ALONE IS A GUARANTEE: no reader's face mounts it before or after." THAT SENTENCE IS WRONG, and the fault is the
+      chair's: it was carried over from the start file of a tab of which it is true, without the registration being
+      read. The builder measured, and the chair then read the same two lines at the lane's tip: A SHARED PAGE WHOSE
+      OWNER OPTED TO SHOW THE MAKER'S CONTENT MOUNTS GUIDANCE, AS THE PRODUCT IS DESIGNED; no players' page and no
+      shared page without that opt-in does.
+    - (b) THE GUARANTEE THAT STANDS IN THE SENTENCE'S PLACE AND BINDS THE REBUILD. (i) No players' page and no shared
+      page without the owner's opt-in mounts Guidance, before or after. (ii) On the opted-in shared page the rebuilt
+      tab prints the same words as the old one and not one more, and reads the same fields of the record as handed and
+      no other. (iii) Nothing of the registration, of the source's choice or of the opt-in moves, and the shared
+      page's own file is not opened.
+    - (c) ADDED TO ITS METHOD: its guard covers both faces; its walk old against new is run on both faces; the
+      security folder's files that name the tab or mount the shared page are run by name before and after, the case
+      that holds the players' page never re-aimed; at most four pictures, one of them the opted-in shared page; the
+      tab is pushed whole or not at all. A red there, or one word more on the shared face, is a find: by message
+      alone, and it stops.
+    - (d) THE SAME SENTENCE STANDS OF VERSIONS IN `START-LOOK-NOTES-B-1.txt` AND OF THE NOTES' TAB, AND THERE IT IS
+      RIGHT: Versions' builder measured it (registered only with a save, and on no reader's view) and the case that
+      holds it ran green by name before and after; the notes' two tabs are kept off every players' page and every
+      shared page, the opt-in included, by the frame's own gate, which the chair read.
+  - 3. LOOK WORLD A 3: RELATIONSHIPS IS BUILT AND PUSHED (`c4ed8c72a473ed6ffe1ecb5eee07953c4b737947`; the security
+    folder's fourteen files green before and after, no line under it changed; the printed characters old against new
+    on eighty-four pages the same words in the same order). ITS STOP, kept and right: one case of the neighbour's
+    mirror line pins the tab's dark surface by a byte length and a digest, and the rebuilt tab moves both. RULED: THE
+    DARK GOLDEN IS RECORDED AGAIN, SIGNED BY THE CHAIR, ON SIX CONDITIONS.
+    - (a) WHY SIGNED AND NOT HELD: the file's own history is the method (the pin was recorded again once before, with
+      a dated note and a probe, when the dark surface grew). The pin's subject is THE DARK SURFACE, not the old tab's
+      bytes: a signed rebuild moves the bytes by design, and the claim that matters (dark is dark, in three states
+      that must equal one another; lit moves it) is driven by the case's own states and its lit control, which are not
+      touched.
+    - (b) THE SIX, each shown in the commit's words or in the dated note above the two constants. (1) The note: dated,
+      old figures beside new, the rebuilt tab's commit named as the new source. (2) The probe, said in the note: the
+      new dark surface holds nothing of the mirror's line, read off the rendered text and not off the digest. (3) The
+      words, said in one line: on the file's own fixture the dark surface prints the same words in the same order on
+      the old tab and on the rebuilt one, but for the changes of form the builder names; one word more or fewer is a
+      find, and it stops. (4) A plant: with the mirror's line put onto the dark surface the case reddens against the
+      new pin; the plant is taken out and the file's sha256 shown equal. (5) Nothing else of the file moves. (6) Old
+      and new figures are listed in its STATE for the one signing.
+    - (c) Its six re-aims of form (three of the determinism cases, two of the mirror's anchor, one row of the columns'
+      walker) are received; the chair reads them in the diff before the tab is named to a joiner.
+  - 4. FIRST SCREEN 4: THE LARGER RIBBON (`44239fdfa0c8db85ec5c6716811844bd5c374dfb`) AND THE BOX'S ORGANIC EDGE (its
+    unit 5, `993745b8d01a7f8f96e86ae331547702ead39317`) ARE READ AND SIGNED. The chair read both diffs and saw both on
+    its own joined preview (never pushed), on a freshly made town.
+    - (a) THE RIBBON, measured by the chair at four widths. Drawn 108 by 48; its near end 24 px inside the sheet's
+      side edge; 84 px of it outside the sheet and whole inside the window. THE ONE RULE HOLDS: at 1,280 the sheet is
+      1,040 wide open and hidden; at 1,366 it is 1,126 both; at 1,440 and at 1,920 it is 1,200 both; hidden it stands
+      centred at all four. On the rebuilt tabs the ribbon's end clears the text by 17 px and lies over no word and no
+      control.
+    - (b) THE ORGANIC EDGE. One row of its own in the generator after the sheet's (`dossier-box`), written into the
+      dossier's own generated file as two images, the near side bare; the box's border image is that outline on its
+      three free sides. THE CHAIR'S MEASURE OF T-36 POINT 2 IS NOW A CASE (`e2e/dossier-box-outline.spec.js`), red on
+      the tip before it and green after, with a plant: along each free side the half-covered boundary moves at least
+      ten pixels with at least three turns, and no stretch of forty-eight pixels lies straight within one. Nothing is
+      animated.
+    - (c) A RULE FOR THE TABS, found by the chair's measure: A TAB'S TEXT COLUMN BEGINS AT LEAST 36 PX INSIDE THE
+      SHEET'S SIDE EDGE, so that the ribbon clears every word by 12 px. The kit's page gives 41. THE ONE TAB THAT
+      BREAKS IT is the notes' own tab in its old form (its words begin 19 px inside, so the ribbon's end stands 5 px
+      over that column): cured by the notes' rebuild (point 7), which proves it by an assertion. The ribbon's own
+      place does not move for it.
+    - (d) ORDERED IF IT COSTS A LINE: the hold on the page-end fade narrowed to the keyboard's focus, with one
+      assertion more in its fade case (T-39 point 3 (d)).
+    - (e) THE FOURTH MEETING FAULT, SIGNED IN ADVANCE FOR THE JOINER (after the three of T-39 point 6). The
+      generator's settings are changed by two lanes: the ground's lane changed the sheet's head band, and the
+      bookmarks' lane added the box's row beneath it. THE CURE: both stay (the sheet's row with its head band of 12,
+      and the box's row), then THE GENERATOR IS RUN and its own output taken, its check OK. The chair did exactly that
+      on its preview: the output equalled the plain merge of the two lanes' generated files.
+    - (f) SHOWN TO THE OWNER, from the chair's preview, the new page alone, each looked at first and its faults named:
+      the hidden ribbon at a laptop's width with a close crop, and the open box with its edge. Named to him: the
+      feathered edge reads a little smoky where it crosses dark foliage (left as built unless he says); the purchase
+      control's waiting line and the dark bar's three verbs are DRAFT ACTIONS 2's; at a laptop's width the open sheet
+      still runs to the window's edge (his choice of T-36, not answered, stays in force as built).
+  - 5. LOOK NOTES B 1.
+    - (a) THE CHRONICLE (`956b53a20e0febb7d49a29cf3b695070459e1a32`) IS READ AND SIGNED. The chair read the tab's diff
+      and its new file of reads beside the map's shared part that the old tab mounted: the reads are carried unchanged
+      (the same two lookups of the realm's web, the same cap of four with a count of the rest, the same fall to plain
+      names only where the record holds no ids), and the tab draws what it is handed on every face.
+    - (b) VERSIONS IS BUILT AND PUSHED (`f3a94e04509e5d9c6fe8bd95762e9801bc8f4117`). The chair read its actions old
+      against new: the same two calls of the store, the same confirm before a restore, the same error line. SIGNED on
+      that and on its builder's account (no word changed; the guard red first; no line under the security folder
+      changed).
+    - (c) NOT BUILT, by name: THE COMPARE PANEL that Versions alone mounts (`VersionDiffView.jsx`): its builder's next
+      if its line holds, else a successor's. THE CARD INSIDE IT that the session's notices also mount is LOOK PANELS
+      1's.
+  - 6. LOOK PANELS 1: ITS MEASURE IS ITS ORDER. Nine parts, by its own table: the state's badge; the page's head strip
+    with the phase's chip; the export's sheet; the share's panel; the dialog and its close; the edit face's stack; the
+    successor's prompt; the shared small parts (card, badge, pill, disclosure, empty state, bottom sheet, stat); the
+    edit shell. PART 1 IS PUSHED (`05955994686fb9510dcb64af5ed0eba738f116c5`: the state's badge a word in the page's
+    own inks). NAMED TO IT by the chair, so that nothing falls between two lanes: the shared icon button, the badge on
+    Home's cards, and the card of point 5 (c).
+  - 7. THE NOTES' OWN TAB IS BUILT AGAIN (T-37 point 1 (c)). The first build has stood unpushed in its builder's
+    container since T-37, its push refused by that session's own permission check, and the owner's order of T-38
+    binds: everything is built. RULED:
+    - (a) LOOK NOTES C 1, on a NEW lane `lane/look-notes-c-2026-12-15` made at the join's pushed tip, by
+      `prompts/START-LOOK-NOTES-C-1.txt` (in this entry's commit; by pointer to the first notes' start file for its
+      surface 1 alone, with T-24 point 5 and T-37 point 1 (d) carried in as rulings, and the rule of point 4 (c) as an
+      assertion of its own).
+    - (b) THE REFUSAL IS NOT WORKED AROUND: the new builder is sent none of the held bytes, asks for none and does not
+      message that session. Before each unit it reads by name whether `lane/look-notes-2026-12-14` has appeared on the
+      remote, and if it has, it stops. THE FIRST OF THE TWO BUILDS PUSHED WHOLE IS THE ONE THE CHAIR NAMES TO THE
+      JOINER.
+    - (c) THE ORDER OF PLACES, amending T-39 point 7 at its head: LOOK NOTES C 1 (the dossier's look stands before the
+      site's other pages in the owner's order), then LOOK SITE 2, then DRAFT ACTIONS 2 at its predecessor's close,
+      then a successor for each builder of the look that closes with a unit unbuilt, then the rest as T-39 point 7 has
+      it.
+  - 8. MADE READY, so that a place is never empty for want of a message: the seating messages of RUMORS REDESIGN 5,
+    NAMES ROWS B 7, NAME FORMS MEET 3 and NAMES PAIR 7 are generated against this record and checked. The wording of
+    the rumors' measure goes to its builder again BY MESSAGE at its seating and is written in no file.
+  - 9. THE TALLY OF THE DOSSIER'S TABS, as the owner was told it: twenty of twenty-four are built (since T-38:
+    Relationships, the Crisis, the Chronicle, Versions). IN HAND: Guidance (ruled, point 2), Faith and War (LOOK WORLD
+    B 1). WAITING: Rumors and News, on the rumors' lane. The notes' tab is counted among the built and is being built
+    again (point 7).
