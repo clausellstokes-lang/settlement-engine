@@ -1,0 +1,73 @@
+FIRST SCREEN 3: the start file (a BUILDER of the twentieth chair, the successor on `lane/first-screen-2026-12-14`: THE
+DOSSIER'S BOOKMARKS, STEP 2, THE LOOK, built on the dossier's new ground: one sheet with the dossier, attached and
+fading; BY POINTER; written 00:33 UTC on 2026-12-15)
+
+You are FIRST SCREEN 3, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/first-screen-2026-12-14`. FIRST SCREEN 2 closed and you are the lane's one
+writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout first. Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/first-screen-2026-12-14`, never forced, never with --no-verify,
+only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-FIRST-SCREEN-2.txt` on the record BINDS YOU WORD FOR WORD,
+with your seat's name read for its and your close line `FIRST SCREEN 3 BUILT <sha>` or `FIRST SCREEN 3 STOP <where>`
+for its, EXCEPT ITS WORDS ON PICTURES, in whose place T-32 point 3 of the chair's file stands. Read in this order:
+COMMON-TWENTIETH.md whole (points 8, 15 and 16 above all); of the chair's file T-26 points 1 to 4, T-27 point 3, T-30
+points 2 to 4, T-31 points 5 to 7, and T-32 points 3, 4, 7 and 8; that start file; this file; then your lane's
+`docs/chair/2026-12-14/twentieth/first-screen/STATE.md` and its RESUME PLAN.
+
+WHAT STANDS. Step 1 (the function) is pushed, read and signed: the bookmarks beside the words, shortened to what they
+hold, pinned under the site's header; hidden, the column takes the room; nothing to show, no margin; the card's paper
+painted round the head and the column alone where the margin stands (KEPT, T-32 point 8). Step 3 (the side: left by
+default, right by choice) is pushed at `913f191d4064c3ca1677e21fa87a13e68f68688d`, read and signed by the chair (T-33
+point 3): one key, its setter, a section of its own on the account's page. OWED FROM IT, your unit 1b: the three
+first-paint figures old and new. THE GROUND IS ANOTHER BUILDER'S: `lane/dossier-ground-2026-12-14` (the page on the
+site's wash, the card's edge line gone, the paper's outline the card's own border-image outset beyond its box and made
+by the generator).
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first message, which asks nothing: your lane's tip read by name and equal to your seating
+   message; `npm ci`; the three gates once; the bookmarks' own test file and spec by name.
+1b. STEP 3'S FIRST PAINT, owed by your predecessor: the three first-paint figures at the join's tip and at your lane's
+tip, with what the bytes are (T-26 point 2 (j): the key's raw rise under four hundred bytes; T-25 point 3: a rise of a
+compressed figure is a STOP). One line to the chair.
+2. THE MEETING WITH THE GROUND. Merge `lane/dossier-ground-2026-12-14` INTO YOUR LANE at the sha THE CHAIR NAMES TO
+   YOU BY MESSAGE once the ground is pushed and read, and at no other; do not merge that lane before it is named.
+   Until then: units 1 and 1b, then step 2's cases written red first against your own tip, as far as they can be
+   written without the ground. The two lanes meet at the card's line in `OutputContainer.jsx` and in the card's own
+   sheet: keep the ground's whole (no edge anywhere; the wash; the outline) and step 1's whole (the margin unpainted,
+   the hidden, empty and phone forms). Both lanes' named tests by name after it, and every file of the security folder
+   that mounts the card, before and after; a red there is a FIND BY MESSAGE ALONE. Push the meeting alone and say what
+   met, file by file.
+3. STEP 2, THE LOOK, RED FIRST, as that start file words its lines (d) and (e) and its cases, on the ground, with
+   these rulings of the chair:
+   (a) THE OUTLINE FOLLOWS THE PAPER THAT IS PAINTED. Where the bookmarks' margin stands, the sheet is the head and
+      the words' column, and the panel beside them. Every free edge of that paper dissolves into the picture as the
+      ground's outline does and by the ground's own means (the generator's outline, the same bands, T-32 point 7 (b)):
+      the head's sides, the column's far side and foot, the column's near side above and below the panel, and the
+      panel's own free sides. THE SIDE WHERE THE PANEL MEETS THE COLUMN CARRIES NOTHING: no line, no shadow, no gap,
+      no band: one sheet (the owner: "also no line seperating the bookmarks and the dossier, make it feel
+      continuous").
+   (b) EVERY WORD AND EVERY CONTROL OF THE PANEL LIES ON WHOLE PAPER; the bands lie outside them.
+   (c) THE PANEL MOVES AGAINST THE COLUMN AS THE PAGE SCROLLS, and no seam may show at any depth: prove it by painted
+      pixels at three depths of the page (a row of pixels across the meeting side is paper from the panel's words to
+      the column's words; a row across a free side falls from paper to the picture with no step that a line would
+      make).
+   (d) AT THE PAGE'S END THE PANEL FADES TO NOTHING and cannot be seen, pressed or reached; it returns on the way up;
+      it never fades while the keyboard's focus is within it; with reduced motion nothing is animated.
+   (e) HIDDEN, THE RIBBON ALONE STANDS, pinned where the panel was (T-31 point 5 (d)): no strip of paper runs down the
+      page for it; the column's near side dissolves along its whole height.
+   (f) MIRRORED ON THE RIGHT by the preference of step 3, the same in every line.
+   (g) NOTHING IS ADDED TO THE SCROLL'S WORK: no script runs on scroll for the pin or the bands; say how the fade at
+      the page's end is driven and what it costs. A RISE OF A COMPRESSED FIRST-PAINT FIGURE IS A STOP (T-25 point 3).
+   (h) THE MOCK IS THE TARGET for the list's own face (T-32 point 4): its words, order, type and spacing as the sample
+      page has them; name each difference of the built list from it in your close and change nothing for it without
+      the chair's word.
+4. ITS PICTURES, by T-32 point 3 (c): at most four, of the new form only, on your lane's own tree in the site's own
+   faces (the maker's page at 1366 at two depths, a reader's page at 1366, the right side at 1366), each looked at and
+   said: above all, any line or step where the panel meets the column or the paper meets the picture. No picture for
+   the owner: the chair takes his on its joined preview. PUSH STEP 2 THE MOMENT IT IS WHOLE AND ITS NAMED TESTS ARE
+   READ, before the pictures, its sha to the chair in one line.
+5. THE CLOSE, as that start file words it, your predecessors' STATE going on as yours.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name.

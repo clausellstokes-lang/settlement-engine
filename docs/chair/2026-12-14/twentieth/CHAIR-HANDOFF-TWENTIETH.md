@@ -2605,3 +2605,81 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     PLACES, IN THIS ORDER: a successor for Defense at LOOK SYSTEMS 2's close; a successor for the bookmarks' step 2 at
     FIRST SCREEN 2's close, once the ground stands; a successor for the joiner before its line; then the builders T-21
     briefs and has not seated.
+- **T-33 PEOPLE HELD OUT OF BATCH ONE BY A FIND OF THE JOINER'S; INSTITUTIONS PUT INTO IT; POWER PUSHED, ITS SECURITY
+  LINES AND ITS CASES OUT READ AND SIGNED; THE BOOKMARKS' SIDE READ AND SIGNED; MAGIC'S HAIRLINE CURED AND ITS LANE
+  CLOSED; THE CHAIR'S JOINED PREVIEW MADE; FOUR SUCCESSORS BRIEFED (written 00:33 UTC on 2026-12-15).**
+  - 1. BATCH ONE NAMED AGAIN: PEOPLE OUT, INSTITUTIONS IN. Before the batch ruling reached it, FIFTH JOIN 11 measured
+    a scratch tree of its own, never committed to the join: Services, People and Institutions with the id form's one
+    line in its five files. The security folder by name there: the join's own two reds, and FOUR CASES OF ONE ARM
+    BROUGHT BY PEOPLE ALONE (with Services and Institutions and no People that arm is green whole). Its reading: no
+    withheld thing prints; whether the arm's hook reads the old card's form or a function of the card is lost, it did
+    not read.
+    - (a) RULED: PEOPLE IS NOT IN BATCH ONE (T-32 point 6 (e) is corrected in this by name). It is a find of the
+      People lane, sent to TABS SWITCH A 2 BY MESSAGE ALONE, ahead of Resources' pictures and of anything not begun:
+      it measures first (the entry's open and shut states, what a reader's click and a held target do, old beside new,
+      and through which hook the tab reads the focus, the page's own gate or the store direct, which is the read the
+      Power lane met); a hook that reads the old form alone is re-aimed under T-21 point 6 (b) (ii) and T-25 point 2;
+      a lost function or a read past the page's gate is cured in the tab, red first by the same cases unchanged.
+      People is named again when that is pushed and read.
+    - (b) INSTITUTIONS GOES INTO BATCH ONE at `e5408949e22ad8ef7d5f82f8f9724b9f0d406ed4`: upon the tip the joiner
+      measured, its pictures (docs alone) and one census row's words (T-31 point 3); the joiner's measure shows no
+      security red of its own.
+    - (c) BATCH ONE AS IT STANDS: Services `7ee6a3e4216f23f4ac198525df2cc88fe1f3d691`; Institutions
+      `e5408949e22ad8ef7d5f82f8f9724b9f0d406ed4`; the index and the search `5990f46a26c0208fca9a3690a0f296c2503b270a`;
+      the Overview `eb813a0fb9745ed25af458538fbfb09b05abae45`; History `6713ed029404df3b959cecb63dd13e4d5313d653`.
+  - 2. POWER IS PUSHED: `lane/switch-tabs-f-2026-12-14` at `e3f6f14b58dfee6522fb81d5c2c8b78307297406` (the switch
+    `76976ceea8`, the cases that leave `80f31360cb`), TABS SWITCH F 1 closed at its line.
+    - (a) THE READER'S ROW OF T-21 POINT 6 (a) DID NOT STAND ON THE BARE SWITCH AND IS CURED IN THE TAB, the old tab's
+      own page hook carried, red first by its arm's own reader cases (red on the bare switch, green after). The
+      sentence printed twice is cured: the roster opens one row at a time, as the old tab's did; no word changes.
+    - (b) THE CHAIR'S READ OF THE LINES UNDER THE SECURITY FOLDER, against the join's old tip: two files and no other.
+      In one arm, two selectors move from the old row's open mark to the kit's fold's own open form. In the old
+      roster's arm, five lines: each row's figure is found by the rebuilt share cell's class in place of an inline
+      style; the old bar's spoken shares, the bar being no longer drawn, are read from each row's printed name and
+      printed share in the bar's own words, ADDED TO every spoken label of the page as before; the heading's case
+      follows the kit. WHAT EACH CASE ASSERTS IS UNCHANGED: the negative arm scans all it scanned and more; a share
+      printed as nought would still be caught; the positive arm still demands every row's figure. SIGNED under T-25
+      point 2, the builder's plant on that arm red and out, the sha equal.
+    - (c) THE CASES OUT, READ ONE BY ONE AND SIGNED: ten comparing arms of the tab's own guard (T-27 point 1 (b); the
+      arms that read the tab alone stay); five cases that held the old tab's list of houses behind a power to the
+      columns' primitive (that primitive's own cases stay; the case that every name prints once stays and reads the
+      rebuilt tab); one case of the old cards' flush seams. OWED BY THE CHAIR for the five: a look at the rebuilt list
+      on the joined preview (no row cut across two columns, a short list in one).
+    - (d) OWED BY THE LANE BEFORE IT IS NAMED: the plant of T-25 point 2 for one reader's case outside the security
+      folder, whose four lines were re-aimed in the order of the printed name, the word and the chip; the security
+      folder whole on the tip; lint whole; first paint; its pictures. BRIEFED: TABS SWITCH F 2
+      (`START-TABS-SWITCH-F-2.txt`).
+  - 3. THE BOOKMARKS' SIDE (STEP 3) READ AND SIGNED. FIRST SCREEN 2 pushed `913f191d4064c3ca1677e21fa87a13e68f68688d`
+    and closed at its line at `559a5727be70cb83640573549b4ed5fd57381d6d` (STATE alone). Nine files outside docs;
+    NOTHING UNDER THE SECURITY FOLDER. One stored key of the display preferences, read so that anything but the right
+    reads as the left; its setter and its row in the operations' register, whose two lines are new words ("Choose the
+    side of the dossier bookmarks"; "Puts the list of sections, and your actions, at the left or the right of a
+    settlement's page on this browser."): SIGNED. A SECTION OF ITS OWN ON THE ACCOUNT'S PAGE in the words T-26 point 2
+    (j) signs ("Dossier bookmarks", the line, "Left side", "Right side", "Kept on this device."), so that a person can
+    reach it; the preferences section this release withholds stays unmounted. On the right every line mirrors, the
+    card's paint with it, and the panel ends short of the scroll buttons and the card of next steps. Two pins of the
+    stored blob's shape moved by the key alone: SIGNED. OWED: its first-paint figures; its pictures; step 2. NAMED BY
+    THAT BUILDER, NOT CURED, the page's own: one hint of a tab runs past the column's right side: to the panels'
+    builder. BRIEFED: FIRST SCREEN 3 (`START-FIRST-SCREEN-3.txt`): the first paint owed, the meeting with the ground
+    at the sha the chair names by message, then step 2 with the chair's rulings in it (the outline follows the paper
+    that is painted; the meeting side carries nothing; no seam at any depth, proved by painted pixels; hidden, the
+    ribbon alone).
+  - 4. MAGIC'S HAIRLINE CURED AND THE LANE CLOSED: `lane/look-systems-2026-12-14` at
+    `eaf1ef149bda953009aa50f882b5356ab2e809e8`. Three files outside docs: the tab (one wrapper), the lane's own sheet
+    (two rules by the kit's own hairline token, above every row but the first of a column; the kit's sheet and the
+    columns' primitive untouched), one mount test with its plant; nothing under the security folder. Its eight pairs,
+    retaken in the site's own faces before T-32 point 3 reached it, are replaced under that point by six pictures of
+    the new look alone. SIGNED, and NAMED TO THE JOINER at that sha (the Outlook with Magic). BRIEFED for Defense:
+    LOOK SYSTEMS 3 (`START-LOOK-SYSTEMS-3.txt`).
+  - 5. THE CHAIR'S JOINED PREVIEW IS MADE (T-32 point 3 (b)): nine lanes upon the join's tip
+    `6328c32ba4c18cf0c499605a215a82f5a90fd6a8` (the index and search, the Overview, Services, Institutions, People,
+    Economics, the bookmarks, the Outlook with Magic, History), in a clone that holds no remote and no hook, never
+    pushed. NO CONFLICT IN ANY SOURCE FILE: the samples' registry (four lanes' lines) and `OutputContainer.jsx` (two
+    lanes) merged by themselves. Conflicts in test files alone, each lane's side taken unread since no test is run
+    there: the colour budget's count (three times), the two walkers of clamps and of name columns, and four files
+    where the tabs' lanes meet. The build ends clean. Passed to the joiner as data. The chair's container was
+    restarted once during it; nothing was lost but running processes, and the pictures are being taken again.
+  - 6. BRIEFED, each start file beside this entry: LOOK SYSTEMS 3 (Defense), FIRST SCREEN 3 (the bookmarks' step 2),
+    TABS SWITCH F 2 (Power's close), and FIFTH JOIN 12 (the joiner's successor, in batches), which is seated when
+    FIFTH JOIN 11 says its line is near. THE FIRST THREE ARE SEATED AT ONCE upon this entry's push, in the places TABS
+    SWITCH F 1, FIRST SCREEN 2 and LOOK SYSTEMS 2 left; the next entry says when.
