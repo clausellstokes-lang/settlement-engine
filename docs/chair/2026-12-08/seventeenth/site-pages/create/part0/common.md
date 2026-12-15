@@ -23,7 +23,7 @@ Base `abf124ea21`. Lines cited at the base.
 | 15 | Working text 14 px, labels capitals 14 (12 on a phone) | NOT BUILT: 11 px most text, 10 and 12 beside it (table (a)) |
 | 16 | The "?" glyph in gold-800 #6A511F on the paper (4.35 to 6.87) | NOT BUILT: GOLD_DEEP (HelpPopover.jsx:81). For the owner's veto. HelpPopover is the Compendium's too: Create's ink goes in Create's own sheet rule (`.sg .cr-q`), the component untouched |
 | 17 | One gold action on Basic | NOT BUILT: the pressed chip is variant `gold` beside the gold "Forge a draft" (2 gold faces) |
-| 18 | First screen: one gold action; the three "Visit <name>" in the plain face | NOT BUILT: `variant="primary"` FoundingWorlds.jsx:168 (4 gold). THE SAME COMPONENT IS THE LANDING'S COMMONS FALLBACK (LandingBelowFold.jsx:329): a change in the component moves the landing (see (iv)) |
+| 18 | First screen: one gold action; the three "Visit <name>" in the plain face | NOT BUILT: `variant="primary"` FoundingWorlds.jsx:97 (4 gold). THE SAME COMPONENT IS THE LANDING'S COMMONS FALLBACK (LandingBelowFold.jsx:329): a change in the component moves the landing (see (iv)) |
 | 19 | First screen: the arrow after "Forge a town" goes | NOT BUILT: the visitor's button prints "Forge a town →" (HomeHero) |
 | 20 | First screen: the trailing "Sign in" goes | NOT BUILT: "...Sign in to push further. Sign in ." (a button, HomeHero) |
 | 21 | First screen at 390: the gauge's six stations on one row, figures 10 to 12 px (P17) | NOT BUILT (first-in.css; HomeHero's gauge, `role=group` "Settlement size") |

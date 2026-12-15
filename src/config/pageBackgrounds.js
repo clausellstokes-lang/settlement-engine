@@ -200,10 +200,12 @@ export const VIEW_GROUNDS = Object.freeze({
   'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }),
   roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }),
   'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }),
-  // Create's two forms, BY THEIR PAGES (site-ground STATE, "HOW A VIEW LISTS ITS PAGES" item 7): `first` (the first
-  // screen) and `settlement` (the wait and a made settlement) keep today's ground; the painting under a form stays the
-  // mode's scene.
+  // Create's pages, BY THEIR PAGES (site-ground STATE, "HOW A VIEW LISTS ITS PAGES" item 7): the two forms, `basic`
+  // and `advanced`, stand on the wash; and `first`, the first screen (no mode, no settlement), takes the paper ground
+  // like the forms (the owner's ruling of 2026-12-09 on the pictures, SITE-PAGE CREATE FIRST 4). `settlement` (the
+  // wait and a made settlement) keeps today's ground; the painting under a form stays the mode's scene.
   generate: Object.freeze({ pages: Object.freeze({
+    first: Object.freeze({ wash: 'create', width: 'working' }),
     basic: Object.freeze({ wash: 'create', width: 'working' }),
     advanced: Object.freeze({ wash: 'create', width: 'working' }),
   }) }),

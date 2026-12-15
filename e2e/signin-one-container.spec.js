@@ -675,7 +675,7 @@ test.describe('SIGNIN 15 P7 G14: the Guide\'s "Create a free account" opens the 
 
 // ── SIGNIN 16, E-32 POINT 3 (ruled): A BUTTON WHOSE WORDS PROMISE A NEW ACCOUNT OPENS CREATE ACCOUNT. The two live
 // openers on Create, pressed by a person with no account, open the pop-up over Create in CREATE ACCOUNT, the address
-// unchanged: "Create free account →" at the day's cap (the cap is read from the browser's own counter, seeded here from
+// unchanged: "Create free account" at the day's cap (the cap is read from the browser's own counter, seeded here from
 // fixed data) and "Save this {tier}. Free account →" after a generation (the generation runs in the browser; no account,
 // no hosted service). With them, green at the base and at the tip: the openers on the same prop that say "Sign in" (the
 // wizard's refusal, each tier card's "Sign in (free)", the footnote's "Sign in") still open sign in, and after a close the
@@ -693,7 +693,7 @@ async function atCap(page) {
   await wireSession(page); await seedCap(page);
   await page.goto(CREATE_PAGE);
   const hero = page.getByLabel('Anonymous settlement generator');
-  await expect(hero.getByRole('button', { name: 'Create free account →', exact: true }), 'the cap\'s offer stands').toBeVisible({ timeout: 15000 });
+  await expect(hero.getByRole('button', { name: 'Create free account', exact: true }), 'the cap\'s offer stands').toBeVisible({ timeout: 15000 });
   return hero;
 }
 async function afterGeneration(page) {
@@ -724,10 +724,10 @@ async function headerSignInAfterClose(page) {
 }
 
 test.describe('SIGNIN 16 E-32 point 3: a button whose words promise a new account opens create account', () => {
-  test('"Create free account →" at the cap, at 1440: the pop-up over Create in create account; after a close the header opens sign in', async ({ page }) => {
+  test('"Create free account" at the cap, at 1440: the pop-up over Create in create account; after a close the header opens sign in', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const hero = await atCap(page);
-    await hero.getByRole('button', { name: 'Create free account →', exact: true }).click();
+    await hero.getByRole('button', { name: 'Create free account', exact: true }).click();
     await inForm(page, CREATE);
     await headerSignInAfterClose(page);
   });
