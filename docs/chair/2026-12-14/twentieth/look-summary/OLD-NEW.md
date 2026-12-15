@@ -63,3 +63,14 @@ page's, in the old order.
 
 A found hook in the dossier search is drawn by the same card, so it takes the new form there too (LOOK CHROME's search
 draws each found object as its tab draws it). Nothing else: no control, link or fold is lost.
+
+## Plot Hooks' pictures (the new form only, my proof; T-32 point 3 (c))
+
+One born town, a German-named town (seed `hooks-a`), on this lane's own tree, through the tree's own Vite, in the site's
+own faces (each shot taken only after `document.fonts.check` held for Lora and Nunito). No console error on any.
+
+| file | what it shows | what I saw |
+|---|---|---|
+| `pictures/01-plothooks-maker-1366.png` | the maker's page at a desk's width | three heads (NPCs, Relationships, History), the kit's rule between blocks; each source a bold name (a link drawn with the hairline underline) and its sentence beneath, a hairline between entries; a source with several hooks prints its name once and each line under it |
+| `pictures/02-plothooks-playerview-1366.png` | the maker's player view at a desk's width | the same page: the tab reads only `publicDossier`, which the player view does not set, as before. The players' page at rest and a page shared in full show no Plot Hooks tab for this town: whether the tab stands is the router's (`OutputContainer.jsx`), which this lane does not touch |
+| `pictures/03-plothooks-maker-390.png` | the maker's page on a phone | the same, the sentences wrapping to the phone's width; nothing clipped, no line ending on a stray mark |

@@ -11,7 +11,7 @@ A builder of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe). Start file
 | surface | state |
 |---|---|
 | 1 THE OVERVIEW (`OverviewTab.jsx`, with `SteadingsSection.jsx`, which it alone mounts) | BUILT at `a3ee09a3`, READ AND SIGNED by the chair (23:25 UTC); its two STOPS signed and cured at `5c3efffd` |
-| 2 Plot Hooks (`PlotHooksTab.jsx`) | BUILT by LOOK SUMMARY 2 (the commit `look summary 2: Plot Hooks in the new look`); its pictures follow |
+| 2 Plot Hooks (`PlotHooksTab.jsx`) | BUILT by LOOK SUMMARY 2 at `c75d0a5b`; its three pictures (new form only) in the next commit |
 | 3 Foundations | not begun: the successor's, by the chair's word |
 | 4 The Crisis | not begun: the successor's, by the chair's word |
 | 5 Guidance | not begun: the successor's, by the chair's word |
@@ -197,8 +197,7 @@ whole: 26 files red; the 13 not plainly on the join's list run at the base workt
 
 ## NOT BUILT, BY NAME
 
-Foundations, the Crisis, Guidance (surfaces 3 to 5): LOOK SUMMARY 2's, in that order. Plot Hooks' pictures (four, the new
-form only, T-32 point 3 (c)): next.
+Foundations, the Crisis, Guidance (surfaces 3 to 5): LOOK SUMMARY 2's, in that order. Plot Hooks' pictures: pushed (three, the new form only).
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
@@ -235,5 +234,10 @@ form only, T-32 point 3 (c)): next.
    panel `[id$="-panel-overview"]` (another tab: click its tab first, or read its panel by id) at 1366 (scale 1) and 390
    (scale 2), motion reduced, records console errors, and sets OLD beside NEW on one page for one file a pair.
    Look at every picture; a fault is a find.
+   LOOK SUMMARY 2's notes: the repository pins its own Playwright, so launch with `executablePath:
+   '/opt/pw-browsers/chromium'`; the harness's `main.jsx` also takes `face=playerview` (`OutputContainer ... playerView`, the
+   maker's player view) and `face=shared` (`gallery_share_dm: true`); the faces' check is `document.fonts.check('16px Lora')`
+   and `('16px Nunito')` after `document.fonts.ready`. A tab that a face does not register (Plot Hooks on the players'
+   page at rest) is shot on the face that does.
 5. At each push: STATE current; the measure in a few lines in the message that carries the push; the pictures to the
    chair. At the close: `tests/lint` and `tests/design` whole, against the base lists here.
