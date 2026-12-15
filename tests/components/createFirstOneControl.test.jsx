@@ -187,10 +187,9 @@ describe('(i) a member\'s first screen holds one control in the old picker\'s pl
         .filter((b) => b.style.getPropertyValue('--sf-btn-bg').trim() === String(GOLD)).map((b) => b.textContent.trim());
       expect(gold, 'the screen\'s one gold action stays the forge').toEqual(['Forge a town']);
       expect(ctl.hasAttribute('aria-pressed'), 'one act, not a choice between two').toBe(false);
-      expect(container.textContent).toContain('Want full control?');
       expect(container.textContent).toContain('Set the details yourself.');
       // The owner's words (2026-12-09): nothing on the first screen speaks of Basic or Advanced any more.
-      // anchored: the same text is asserted above to hold the heading, the line and the forge (the screen was read)
+      // anchored: the same text is asserted above to hold the line and the forge (the screen was read)
       expect(container.textContent, 'the first screen speaks of a mode').not.toMatch(/\bBasic\b|\bAdvanced\b/);
     });
   }

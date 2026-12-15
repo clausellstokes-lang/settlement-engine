@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 7: UNITS 2 AND 3 (THE MERGE AND ITS GATES) PUSHED; ONE LINE OF THE MERGE A STOP TO THE CHAIR
+SITE-PAGE CREATE FIRST 7: UNITS 1 TO 3 PUSHED; THE MERGE'S STOP LINE BUILT BY THE CHAIR'S STANDING WORD; UNIT 4 NEXT
 
 # SITE-PAGE CREATE FIRST 7 (twentieth chair; lane `lane/site-page-create-first-2026-12-08`)
 
@@ -126,20 +126,34 @@ own switch.
   selector re-aimed to the merged page's form of the same control, the assertion unchanged (N-96 (b), the cheaper
   of two honest readings: re-aim rather than stop).
 
-## STOP SENT TO THE CHAIR (by message, after the push)
+## THE STOP OF THE MERGE, SETTLED BY THE CHAIR'S STANDING WORD
 
 THE SIGNED-IN HEADING over the one control (`WizardEmptyState.jsx`): the lane "Want full control?" (the owner's own
-words of 2026-12-09, by the chair, seat 6); the join cut the line it replaced, "For full control, pick a mode below."
-(plain build 1, its OLD-NEW row 92). Both changed that line: D (ii). HELD AT THE LANE'S SIDE until the chair rules;
-if the chair rules the cut, the `h2` leaves and `wizardEmptyState.proofPair` and `createFirstScreen.guards` (the
-walk's must-list) and `createFirstOneControl` move with it in one commit.
+words of 2026-12-09, seat 6); the join cut the line it replaced, "For full control, pick a mode below." (plain build
+1, its OLD-NEW row 92). Sent to the chair as a STOP at 07:53 UTC. The chair's message to this seat (queued 06:15 UTC,
+read here at 07:54 UTC, before any ruling on the STOP), point 2: A LINE THE JOIN REMOVED OR SHORTENED FOR THE PLAIN
+SURFACE STAYS REMOVED OR SHORTENED, WHATEVER THE LANE'S FORM PRINTED; WHERE THE LANE'S FORM KEPT A PLACE FOR SUCH A
+LINE, THE PLACE GOES WITH IT. BUILT so: the `h2` "Want full control?" leaves; "Set the details yourself." and
+"Designer mode" stay (the plain pass judges them). Its pins moved in the same commit (N-96 (c)):
+`createFirstOneControl` (the heading's `toContain`), `createFirstScreen.guards` (the walk's must-list),
+`wizardEmptyState.proofPair` (the card's heading, re-aimed to "Designer mode"). The chair may overrule.
+
+WORDS FOR THE OWNER'S VETO: a member's first screen, old "Want full control?" / "Set the details yourself." /
+"Designer mode"; new "Set the details yourself." / "Designer mode". The Founding Worlds deck "Fork one of these
+curated settlements into your own draft, all deterministic from their seed." cut (the join's own cut, carried).
+
+THE CHAIR'S MESSAGE ALSO BINDS (its points 1, 3, 4): the forecast of a wait does not come back (the merged screen
+prints none; `src/copy/en.js` equals the join's but for the lane's cut arrow in `hero.v2.ctaTemplate`);
+`tests/lint/appVoice.walker.test.js` is green on the merged tree, no row added; THE PLAIN PASS (its point 3) is a new
+unit after the page's units and the floor of writing, before the pictures; the wash file is the generator's and is
+not touched; a rule, band or box of the screen that runs to the paper's edge is LISTED with its measure.
 
 ## RESUME PLAN (a successor on another account starts from this file alone)
 
 1. Read COMMON-TWENTIETH.md, the start file and SITE-LANES-COMMON.txt on the record; then this file; then the chair's
    entries newer than T-45 that name this seat (the ruling on the STOP above first).
 2. `git fetch --unshallow origin`; `npm ci`. Units 1 to 3 are DONE and pushed; the merged tip is this file's commit.
-3. Build the chair's ruling on the STOP line first, if it rules the cut.
+3. The STOP line is built by the chair's standing word (above); build any later ruling on it first.
 4. UNIT 4, THE ROADMAP'S ROWS (the roadmap's 4.B1, on the record): read so far: "Forge a town" carries no arrow
    (the lane's E1) and its trailing ArrowRight icon does not render; "Create free account" + an arrow sign at the cap DOES carry
    one: cut the arrow sign, the word otherwise unchanged (RULED). The trailing "Sign in" is cut (the lane's E2). "No
@@ -150,4 +164,9 @@ walk's must-list) and `createFirstOneControl` move with it in one commit.
    member), one table of the runs under 14 px; raise this page's own files' runs; list a shared part's.
 6. UNIT 6: one line: this lane's form is `FoundingWorldsCards.jsx` on Create's first screen; the landing's commons
    keep `FoundingWorlds.jsx` (the landing's lane also changed it); the Library's sample shelf is the third drawing.
+6b. THE PLAIN PASS (the chair's message, point 3): MEASURE FIRST one table of every sentence, label and line of the
+   app's own the merged screen prints, at 1,440 and 390, every state reachable (a visitor, a member, the note of an
+   interrupted save, the cap, a refusal, while forging): the words; the kind (LABEL, ACTION, STATE, ERROR WITH ITS
+   REMEDY, PROMISE, or NONE); the verdict (STAYS, SHORTER with one wording, ONCE, GOES). The table goes to the chair by
+   message BEFORE building, and that message ends the turn. Name no company in any file.
 7. UNIT 7: at most four pictures of the new form (1,440 and 390), OLD-NEW.md, then the close line.

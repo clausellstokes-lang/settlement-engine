@@ -78,11 +78,11 @@ describe('WizardEmptyState — Create-page demotion', () => {
       />
     );
     // ONE card (the merged Create section) holds BOTH the instant-generator hero
-    // and the "Want full control?" mode picker where two cards used to stack.
+    // and the one way to the form where two cards used to stack.
     const card = container.querySelector('section[aria-label="Forge a settlement"]');
     expect(card).toBeTruthy();
     expect(within(card).getByTestId('home-hero')).toBeTruthy();
-    expect(within(card).getByText('Want full control?')).toBeTruthy();
+    expect(within(card).getByText('Designer mode')).toBeTruthy();
     // A divider sits between the two sections…
     expect(card.querySelector('hr')).toBeTruthy();
     // …and the old SEPARATE mode-picker card is gone.
