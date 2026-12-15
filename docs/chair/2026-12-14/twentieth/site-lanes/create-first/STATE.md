@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 7: UNITS 1 TO 3 PUSHED; THE MERGE'S STOP LINE BUILT BY THE CHAIR'S STANDING WORD; UNIT 4 NEXT
+SITE-PAGE CREATE FIRST 7 CLOSED AT ITS LINE: UNITS 1 TO 3 PUSHED, THE MERGE'S STOP LINE BUILT, UNIT 4 IN PART; THE REST IN THE RESUME PLAN
 
 # SITE-PAGE CREATE FIRST 7 (twentieth chair; lane `lane/site-page-create-first-2026-12-08`)
 
@@ -148,13 +148,40 @@ prints none; `src/copy/en.js` equals the join's but for the lane's cut arrow in 
 unit after the page's units and the floor of writing, before the pictures; the wash file is the generator's and is
 not touched; a rule, band or box of the screen that runs to the paper's edge is LISTED with its measure.
 
+## UNIT 4, IN PART (08:00 to 08:15 UTC)
+
+- RULED, BUILT: THE ARROW SIGN after "Create free account" at the day's cap (`src/components/HomeHero.jsx`) cut, the
+  word otherwise unchanged. Its pins re-aimed in the same commit (N-96 (a), (c)): `e2e/signin-one-container.spec.js`
+  lines 678, 696, 727, 730. "Forge a town" carries none (the lane's E1; its trailing ArrowRight icon does not render).
+  THE BROWSER RUN of that spec's cap cases (scratch config, every dev server): 1 green, 4 red (lines 615, 727, 744,
+  759). THEIR CAUSE, read from the error: the spec finds the hero by the name "Anonymous settlement generator", which
+  the JOIN renamed to "Make a settlement"; so they are the join's own by cause. THE JOIN'S RUN OF THEM WAS NOT MADE
+  (my line): the successor runs them once at the join's tip to confirm.
+- "NO ACCOUNT NEEDED" PRINTED TWICE: in this page's own files it prints ONCE (`hero.ctaSubline`, the visitor's line
+  under the forge). A second printing, if the readers saw one, comes from outside these files: NOT MEASURED (a walk
+  of the built page, a visitor at 1,440 and 390, is owed).
+- NOT BUILT: the readers' "no link to the credits' prices beside the free line" (a new word: a STOP row with one
+  proposal); the roadmap's small capitals line over the heading and "Create a settlement" (check the merged screen);
+  the one table of the roadmap's rows to the chair.
+
+## CLOSE
+
+`SITE-PAGE CREATE FIRST 7 STOP at its line` (context), after unit 4 in part. NOT BUILT, BY NAME: the rest of unit 4;
+unit 5 (the floor of writing); the plain pass (now built at once and read after, T-47 point 2 (b); its HELD kinds by
+T-47 point 2 (c)); unit 6 (one line on the three drawings); unit 7 (pictures, OLD-NEW.md). FOR THE JOINER (T-45's
+meeting rule): `src/components/generate/FoundingWorlds.jsx` is changed by this lane and by the landing's lane
+(`lane/site-page-landing-2026-12-08`), each from the same old base: this lane's side is kept whole at the join and the
+landing's change is built again only where this page's form still has it (this lane's form on Create is
+`FoundingWorldsCards.jsx`; `FoundingWorlds.jsx` stays the landing's commons fallback). `e2e/support/pageProof.js`
+presses the first screen's old "Basic" and "Advanced".
+
 ## RESUME PLAN (a successor on another account starts from this file alone)
 
 1. Read COMMON-TWENTIETH.md, the start file and SITE-LANES-COMMON.txt on the record; then this file; then the chair's
    entries newer than T-45 that name this seat (the ruling on the STOP above first).
 2. `git fetch --unshallow origin`; `npm ci`. Units 1 to 3 are DONE and pushed; the merged tip is this file's commit.
 3. The STOP line is built by the chair's standing word (above); build any later ruling on it first.
-4. UNIT 4, THE ROADMAP'S ROWS (the roadmap's 4.B1, on the record): read so far: "Forge a town" carries no arrow
+4. UNIT 4, THE ROADMAP'S ROWS (the roadmap's 4.B1, on the record), the arrow at the cap DONE (above); the rest: "Forge a town" carries no arrow
    (the lane's E1) and its trailing ArrowRight icon does not render; "Create free account" + an arrow sign at the cap DOES carry
    one: cut the arrow sign, the word otherwise unchanged (RULED). The trailing "Sign in" is cut (the lane's E2). "No
    account needed" printed twice: walk the built page (a visitor) to find both printings, keep the first. The
@@ -164,7 +191,9 @@ not touched; a rule, band or box of the screen that runs to the paper's edge is 
    member), one table of the runs under 14 px; raise this page's own files' runs; list a shared part's.
 6. UNIT 6: one line: this lane's form is `FoundingWorldsCards.jsx` on Create's first screen; the landing's commons
    keep `FoundingWorlds.jsx` (the landing's lane also changed it); the Library's sample shelf is the third drawing.
-6b. THE PLAIN PASS (the chair's message, point 3): MEASURE FIRST one table of every sentence, label and line of the
+6b. THE PLAIN PASS (the chair's message, point 3, as T-47 point 2 (b) changes it: the table is BUILT AT ONCE by the
+   rule and sent WITH the push; the message asks nothing; HELD kinds of T-47 point 2 (c) are not built; read T-46 and
+   T-48 on the record first): MEASURE FIRST one table of every sentence, label and line of the
    app's own the merged screen prints, at 1,440 and 390, every state reachable (a visitor, a member, the note of an
    interrupted save, the cap, a refusal, while forging): the words; the kind (LABEL, ACTION, STATE, ERROR WITH ITS
    REMEDY, PROMISE, or NONE); the verdict (STAYS, SHORTER with one wording, ONCE, GOES). The table goes to the chair by

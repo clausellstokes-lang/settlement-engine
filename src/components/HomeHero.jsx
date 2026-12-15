@@ -482,7 +482,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
                 onClick={() => setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register)}
                 style={{ marginTop: SP.md }}
               >
-                Create free account →
+                Create free account
               </Button>
             </div>
             <AnonTierTeaser onSignIn={onSignIn} />
