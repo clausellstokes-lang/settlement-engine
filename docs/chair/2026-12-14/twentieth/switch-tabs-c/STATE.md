@@ -50,6 +50,7 @@ Seated by the twentieth chair (T-28 point 4; its seating message of 2026-12-14) 
 - `tests/components/economicsFoodTradeUnderSiege.test.jsx` (2 lines, a negative and its positive): OLD `/\+ [\d,]+ imported/`, NEW `/Imported[\d,]+/` (the food account's row and its figure).
 - `tests/components/economicsClergyProvision.test.jsx`: OLD `toContain('by divine provision')`, NEW `toMatch(/by divine provision/i)`; OLD `'+ N by magical provision'`, NEW `'By magical provisionN'` (the account's row, name then figure).
 - `tests/components/economicsFoodStores.test.jsx`: the one-writer source check OLD reads `EconomicsTab.jsx`, NEW `economicsView.js` (the stores line is built there; the same import).
+- `displayEconCrisisMarks`, `displayEconFlowsMagicFood`, `displayEconRelianceFoodWords`, `displayEconShadowFloor` (tests/components): before the text is read, a space is put before each `.lk-account__note` (the kit sets an account row's note as its own block; the row reads as one line, name then note, as the old tab printed it). Heads OLD `Economic Flows (...)`, `/Shadow Economy:/` (negatives and their instead), NEW `Economic flows (...)`, `/Shadow economy:/` (sentence case; the negatives stay live with them). Income lines OLD `Contributes to X - N% of income`, NEW `Contributes to X, N% of income` where the card's name differs from the income's (the ledger's form, listed for the owner's eye).
 
 ## C 2: FOR THE CHAIR'S SIGNING
 
@@ -68,12 +69,13 @@ Seated by the twentieth chair (T-28 point 4; its seating message of 2026-12-14) 
 - A flow card's income line: OLD "Contributes to X - N% of income", NEW "Contributes to X, N% of income" (the ledger's
   look UNIT 6 form); NOT YET RE-AIMED: its tests are in the list of reds left.
 
-## C 2: THE REDS LEFT, BY NAME (this tree at `b07f9407fd`; "base" marks a count the join's base holds by the same titles)
+## C 2: THE REDS LEFT, BY NAME (this tree at `8b65f3c0b8`; "base" marks a count the join's base holds by the same titles)
 
-components: displayEconCrisisMarks 3 (an account row's name and note read as one line), displayEconRelianceFoodWords 2,
-displayEconFlowsMagicFood 1 (the flows head in sentence case; "Contributes to X, N%" for "X - N%"), displayEconShadowFloor
-2 (its KEEP row "Off-book", which the ledger prints once by the chair's choice: a case of the old layout alone, to be put
-to the chair; its NOT rows read "Economic Flows" and "Shadow Economy:" in the old case), leftChainCards 3 (the card's
+components (after `8b65f3c0b8`): displayEconRelianceFoodWords 1 (its KEEP row for r2r-city-6 and its NOT row for
+r2s-under_siege-metropolis-3 hold "Contributes to Iron & Metalwork - N%" as in the old form; the ledger's card names no card
+it stands on (look UNIT 6), so both owe a CARD-SCOPED reading: the line inside the Iron & Metalwork entry; a bare
+"Contributes N%" matches other cards and was not taken), displayEconShadowFloor 1 (its KEEP row "Off-book", which the
+ledger prints once by the chair's choice: put to the chair), leftChainCards 3 (the card's
 "Via" read by the old markup), printedFigureWordsByAudience 1, pdfCureIncomeMixServed 2 (base), displayEconShortWords 1
 (base), phoneChromeFloor.census 2 (base). lint: chainPrintSites 1, chartProportionCensus 3, economyReadModelCoverage 3,
 factLayers 2 (1 base; the other is the LOOK-TWIN MIRROR arm, to be put to the chair), noClampOnDossierText 1,
@@ -101,6 +103,20 @@ dossierDeviceCeilings 1 (base). Each classed as far as its first failure line: F
 3. When the reds are the base's alone: one line to the chair (sha, reds by name, changed lines under the security
    folder: none by C 2). Then THE PICTURES (the start file's unit 4), the security folder by name, `tests/lint` whole.
 4. Close: this STATE whole, the close line `TABS SWITCH C 2 BUILT <sha>` or `TABS SWITCH C 2 STOP <where>`.
+
+NEWER THAN THE START FILE, binding the successor: T-32 point 3 (the chair's file, 00:24 UTC on 2026-12-15): A BUILDER
+MAKES NO OLD-BESIDE-NEW PAIRS AND NO SCRATCH TREE; its pictures are its proof alone, at most four a surface, the new form
+only, on the lane's own tree, in the site's own faces (T-31 point 6 (c)), each looked at and said; what the old tab did
+that the new one does not stays owed IN WORDS, a table in `OLD-NEW.md` (C 2's list of differing words above is its
+start). T-31 point 1: the id line is the same bytes in five security files; this lane carries it in four
+(`openingPanelsReadThePage` not changed): if the security run shows that file red for that cause, take the same line
+there with a plant, listed.
+
+## C 2: CLOSED AT THE LINE (00:33 UTC on 2026-12-15)
+
+TABS SWITCH C 2 STOP at the reds: the lane pushed with this STATE. The factLayers mirror arm and the "Off-book" KEEP
+row put to the chair by message at the close; the reds left above are the successor's, then the pictures (T-32 point
+3) and the security folder by name.
 
 # TABS SWITCH C 1 (the predecessor, as it closed)
 
