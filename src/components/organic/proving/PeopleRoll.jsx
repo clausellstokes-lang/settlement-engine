@@ -238,7 +238,7 @@ export function PeopleRoll({ npcs, onRerollNPCs, settlement, narrativeNote, pinn
         <div className="lk-people-search">
           <input className="lk-search" value={search} onChange={(e) => setSearch(e.target.value)}
             aria-label="Filter by name, role, or power" placeholder="Filter by name, role, or power…" />
-          {search && <Button type="button" variant="ghost" className="lk-people-clear" style={AS_WORDS} aria-label="Clear filter" title="Clear filter" onClick={() => setSearch('')} />}
+          {search && <Button type="button" variant="ghost" className="lk-people-clear" style={{ ...AS_WORDS, borderRadius: undefined }} aria-label="Clear filter" title="Clear filter" onClick={() => setSearch('')}>Clear</Button>}
         </div>
         {groups.map(({ label, members }) => {
           const shown = members.filter((npc) => matchesSearch(npc, q));

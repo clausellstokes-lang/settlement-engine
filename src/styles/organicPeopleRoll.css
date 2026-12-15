@@ -12,11 +12,10 @@
 .lk-people-page .lk-people-empty { font-size: var(--lk-t4); line-height: 1.5; font-style: italic; color: var(--_ink-body); margin: 0.4rem 0; }
 .lk-people-page .lk-i { font-style: italic; }
 
-/* The search: the kit's ruled slip, the clear word beside it (its mark drawn here, never printed: the live tab draws a
-   picture there, no character). */
+/* The search: the kit's ruled slip, the clear word beside it ("Clear", printed, as the live tab's shared button prints
+   it: LOOK PANELS 4, P4-1, the chair's ruling of 10:48 UTC on 2026-12-15). */
 .lk-people-page .lk-people-search { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.5rem; }
 .lk-people-page .lk-people-clear { background: none; cursor: pointer; font: inherit; color: var(--_ink-secondary); min-width: 2.75rem; min-height: 2.75rem; }
-.lk-people-page .lk-people-clear::before { content: "\00D7"; font-size: var(--lk-t3); }
 
 /* A group: its label, then its people; a group does not fold (E-70 point 7 (b)). */
 .lk-people-page .lk-people-group .lk-group { margin-top: 1.6rem; }
