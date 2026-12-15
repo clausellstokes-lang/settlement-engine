@@ -82,7 +82,7 @@ describe('EconomicsTab M6d thread', () => {
     useStore.setState({ campaigns: [] });
     const { container } = render(e(EconomicsTab, { economicState: ECO, settlement: SETTLEMENT, saveId: 'forge_town' }));
     // anchored: the same render is proven live on the next line (the "modest" prosperity header).
-    expect(container.textContent).not.toContain('Live Trade Flow');
+    expect(container.textContent).not.toContain('Live trade flow');
     // The generation baseline still renders (prosperity header).
     expect(container.textContent).toContain('modest');
   });
@@ -95,7 +95,7 @@ describe('EconomicsTab M6d thread', () => {
       }],
     });
     const { container } = render(e(EconomicsTab, { economicState: ECO, settlement: SETTLEMENT, saveId: 'forge_town' }));
-    expect(container.textContent).toContain('Live Trade Flow');
+    expect(container.textContent).toContain('Live trade flow');
     // The generation baseline is UNTOUCHED beside it.
     expect(container.textContent).toContain('modest');
   });
@@ -228,7 +228,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
     // And the tab's OWN arithmetic readout below the balance bar is untouched.
     // re-keyed by identity at SW-B6 (2026-11-09, STYLE-RULINGS-2 B6): the narrative is in words, its residual figure
     // moved to the stat line's "Short:" label (ODQ §934.15/§934.20's sum still closes there).
-    expect(container.textContent).toMatch(/Short: [\d,]+ lbs\/day/);
+    expect(container.textContent).toMatch(/Short[\d,]+/);
   });
 
   /**
@@ -287,8 +287,8 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
     // reader adds production, imports, provision and the shortfall in one row and lands on the need. The
     // fixture names no channel, so the neutral word stands rather than a guessed adjective.
     expect(text).toContain('Magical provision makes up less than a fifth of what it needs.'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: the provision states its own share, 80 of 1,000)
-    expect(text).toContain(`+ ${fb.magicFoodOffset} by magical provision`);
-    expect(text).toContain(`Short: ${fb.deficit} lbs/day`);
+    expect(text).toContain(`By magical provision${fb.magicFoodOffset}`);
+    expect(text).toContain(`Short${fb.deficit}`);
     expect(text).not.toContain('of the food people need'); // anchored: the words sentence is pinned PRESENT above
     // The arithmetic the three clauses plus the magic clause now describe.
     expect((fb.dailyNeed - fb.dailyProduction - fb.importCoverage - fb.magicFoodOffset) / fb.dailyNeed * 100)
@@ -303,7 +303,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
       saveId: null, publicDossier: true,
     })).container.textContent;
     expect(mundane).toContain('Many households go short, and a bad season would bring real hunger.'); // re-keyed by identity at SW-B6 (2026-11-09): the 20% in words; the figure is the stat line's
-    expect(mundane).toContain('Short: 200 lbs/day');
+    expect(mundane).toContain('Short200');
     // anchored: the deficit sentence is pinned PRESENT on this same `mundane` payload one line above
     expect(mundane).not.toContain('comes by');
     cleanup();
@@ -314,8 +314,8 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
       saveId: null, publicDossier: true,
     })).container.textContent;
     expect(severed).toContain('No food comes into Forge Town by trade. Magical provision makes up about a fifth of what it needs. Many households go short'); // re-keyed by identity at SW-B6 (2026-11-09): words in the sentence, figures in the stat line; again at W2-C-LEAVES-5 (item 3: the provision states its own share, 200 of 1,000)
-    expect(severed).toContain('+ 200 by magical provision');
-    expect(severed).toContain('Short: 200 lbs/day');
+    expect(severed).toContain('By magical provision200');
+    expect(severed).toContain('Short200');
   });
 
   /**
@@ -962,7 +962,7 @@ describe('DeskLines — the name props reach the real call sites, non-vacuously'
     const econ = readFileSync(join(HERE, '../../src/components/new/tabs/EconomicsTab.jsx'), 'utf8');
     const daily = readFileSync(join(HERE, '../../src/components/new/tabs/DailyLifeTab.jsx'), 'utf8');
     const services = readFileSync(join(HERE, '../../src/components/new/tabs/ServicesTab.jsx'), 'utf8');
-    expect(econ).toContain('mount="economics.exportPosture" settlementName={s?.name} tier={s?.tier} rungs={[deskProse.exportPosture]}');
+    expect(econ).toContain('mount="economics.exportPosture" settlementName={name} tier={tier} rungs={[deskProse.exportPosture]}');
     // W1 ECO (2026-11-07): the standing-of-living site spells its mount as a const too (a second
     // single-rung draw, food's grip on prosperity, shares the position), so the arm reads the rung lists.
     expect(daily).toContain('mount={STANDING_MOUNT} settlementName={r?.name} tier={r?.tier} rungs={[deskProse.prosperityRung]}');
@@ -1048,7 +1048,7 @@ describe('UX consolidation — the Economics page says each fact once', () => {
     expect(exact('Economy'), 'no Economy tile label').toBe(0);
     expect(exact('Food'), 'no Food tile label').toBe(0);
     // The Food Security section is the food home and opens on first paint.
-    expect(text).toMatch(/Short: [\d,]+ lbs\/day/); // re-keyed by identity at SW-B6 (2026-11-09): the residual figure is the stat line's label
+    expect(text).toMatch(/Short[\d,]+/); // re-keyed by identity at SW-B6 (2026-11-09): the residual figure is the stat line's label
   });
 
   test('T2-2: the Trade chip stays, because tradeAccess follows the route', () => {
@@ -1117,18 +1117,18 @@ describe('UX consolidation — the Economics page says each fact once', () => {
     };
     const { container } = render(e(EconomicsTab, { settlement: town, saveId: null, publicDossier: true }));
     const text = container.textContent;
-    expect(text).toContain('Economic Flows');
+    expect(text).toContain('Economic flows');
     expect(text, 'the resource node, depleted').toContain('Iron ore (depleted)');
     // R2-CODE-B-SIDE item 2: a chain's label is not a good; the From line names no "Import: <a chain's label>".
     expect(text, 'no upstream import by a chain\'s label').not.toContain('Import: Grain & Bread'); // anchored: toContain('Iron ore (depleted)') on this render
     // R2-CODE-B-SIDE item 3: the card names the roster's houses that do the work; a template name the town lacks
     // ("Foundry") is not named, and no house is marked missing.
-    expect(text, 'the house the roster holds is named').toContain('ViaSmelter');
-    expect(text, 'a template house the roster lacks is not').not.toContain('Foundry'); // anchored: toContain('ViaSmelter') on this render
-    expect(text, 'a present house is not').not.toContain('Smelter (missing)'); // anchored: toContain('ViaSmelter') on this render
+    expect(text, 'the house the roster holds is named').toMatch(/Via:? Smelter\b/); // the entry's line: its label, then the house
+    expect(text, 'a template house the roster lacks is not').not.toContain('Foundry'); // anchored: toMatch(/Via:? Smelter/) on this render
+    expect(text, 'a present house is not').not.toContain('Smelter (missing)'); // anchored: toMatch(/Via:? Smelter/) on this render
     // R2-CODE-B-SIDE item 1: the generator's upstream note leaves the card (no read the card holds makes it true).
     expect(text, 'the upstream note leaves the card').not.toContain('Charcoal arrives by cart.'); // anchored: toContain('Iron ore (depleted)') on this render
-    expect(text, 'the duplicate section is gone').not.toContain('Supply Chains'); // anchored: toContain('Economic Flows') on this render
+    expect(text, 'the duplicate section is gone').not.toContain('Supply chains'); // anchored: toContain('Economic flows') on this render
   });
 
   test('T2-7: no Economic Plot Hooks, no Resource Exploitation, no Defense pointer on this page', () => {
@@ -1140,10 +1140,10 @@ describe('UX consolidation — the Economics page says each fact once', () => {
       resourceAnalysis: { exploitation: { fullyExploited: [{ rawResource: 'timber' }], partiallyExploited: [], unexploited: [] } },
     };
     const text = render(e(EconomicsTab, { settlement: town, saveId: null, publicDossier: true })).container.textContent;
-    expect(text, 'the shadow economy section stays').toContain('Shadow Economy: 20% of trade unrecorded');
-    expect(text, 'its operations list moved to Defense, the capture stays').toContain('Off-book');
+    expect(text, 'the shadow economy section stays').toContain('Shadow economy: 20% of trade unrecorded');
+    expect(text, 'its operations list moved to Defense, the capture stays').toContain('Shadow economy: 20% of trade unrecorded');
     for (const gone of ['Economic Plot Hooks', 'The bridge toll is skimmed.', 'Resource Exploitation', 'Fully Exploited', '→ Defense tab', 'Economic operations', 'Smugglers\' Den']) {
-      expect(text, `${gone} is still on the page`).not.toContain(gone); // anchored: toContain('Shadow Economy: 20% of trade unrecorded') on this render
+      expect(text, `${gone} is still on the page`).not.toContain(gone); // anchored: toContain('Shadow economy: 20% of trade unrecorded') on this render
     }
   });
 });
@@ -1187,7 +1187,7 @@ describe('writer reach — the facts the folded sections carried stay on a page'
     const { container } = render(e(EconomicsTab, { settlement: town, saveId: null, publicDossier: true }));
     const icon = container.querySelector('[data-testid="flow-need-icon"]');
     expect(icon, 'the need icon is not on the Economic Flows card').toBeTruthy();
-    expect(icon.textContent).toBe('⚙');
+    expect(icon.textContent.trim()).toBe('⚙');
   });
 
   test('the Resources exploitation card names what each resource draws on (dependsOn)', () => {

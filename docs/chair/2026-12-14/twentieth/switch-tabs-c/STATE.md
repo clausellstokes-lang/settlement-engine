@@ -10,7 +10,7 @@ Lane `lane/switch-tabs-c-2026-12-14`, made at `374158f6fdf0435e7119eb3b8fb4c33cf
 Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-15) at the lane's tip
 `7c9c28a78a36949a62e04454ed52d52c26a5c216`, read by name and equal. Start file
 `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-4.txt` on the record (sha256 matched), by pointer to
-`START-TABS-SWITCH-C-3.txt` and through it `C-2` and `A-1`. Written 03:19 UTC on 2026-12-15, brought up to date at 03:28 UTC (`date -u`).
+`START-TABS-SWITCH-C-3.txt` and through it `C-2` and `A-1`. Written 03:19 UTC on 2026-12-15, brought up to date at 03:38 UTC (`date -u`).
 
 ## C 4: WHERE IT STANDS
 
@@ -22,8 +22,11 @@ Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-
   3. `tests/pdf/foodFiguresEverySurface.test.jsx` 3 of 3 (these three pushed at `41076effd8`).
   4. `tests/pdf/labelLadderParity.test.jsx` 10 of 10.
   5. `tests/pdf/tradeListsThreeSurfaces.test.jsx` 5 of 5.
-  6. `tests/ui/supplyDisruptedWord.test.jsx` 7 of 7.
-- LEFT: `supplyLineWordSurfaces` 3, `economicsTabFlow` 13.
+  6. `tests/ui/supplyDisruptedWord.test.jsx` 7 of 7 (these three pushed at `78325712b2`).
+  7. `tests/ui/supplyLineWordSurfaces.test.jsx` 10 of 10.
+  8. `tests/ui/economicsTabFlow.test.js` 32 of 36: nine reds of form cured; FOUR ARMS PUT TO THE CHAIR FOR ITS SIGNING
+     (below), red until its word.
+- LEFT: the four arms of `economicsTabFlow` below, nothing else of the eight.
 - NO FILE UNDER `tests/security` AND NO FILE UNDER `src` IS CHANGED BY C 4.
 
 ## C 4: SIGNED BY THE SEAT (N-96), each re-aim of form with one plant, out, the sha256 equal
@@ -50,15 +53,48 @@ Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-
 - `tests/ui/supplyDisruptedWord.test.jsx` the count's anchor: OLD `/Economic Flows \(([^)]*)\)/`, NEW
   `/Economic flows \(([^)]*)\)/` (the kit's sentence case). PLANT: both branches of the head's count say "cut" for
   "disrupted", the anchor red (a plant of one branch alone left it green: another town takes the other branch); out, equal.
+- `tests/ui/supplyLineWordSurfaces.test.jsx` `flowsText` (the live tab's reader): OLD a leaf starting "Economic Flows" and
+  the box above it holding "All (", NEW the flows fold found by its address `#economics-flows` and the same box (the head
+  is in the kit's sentence case and is no longer a leaf). Its "twin" reader reads the same tab now (the twin is the tab):
+  both stand, green; NAMED, not changed (C 3's note: an arm whose whole subject is the twin beside the tab is the chair's to
+  sign out; none is red). PLANT: the tab's chip word lower-cased, arms (2) and (4) red; out, `f9d27ce0...` equal.
+- `tests/ui/economicsTabFlow.test.js`, nine reds of form: the live trade flow's head OLD 'Live Trade Flow' (and its DORMANT
+  negative), NEW 'Live trade flow'; the food line OLD `/Short: [\d,]+ lbs\/day/` (twice), `Short: N lbs/day` (four times),
+  `+ N by magical provision` (twice), NEW the account's rows as the text runs, `/Short[\d,]+/`, `ShortN`, `By magical
+  provisionN` (C 2's form for the account); the export posture's source line OLD `settlementName={s?.name} tier={s?.tier}`,
+  NEW `settlementName={name} tier={tier}` (the switched tab's spelling; its one-rung list unchanged); T2-6 OLD 'Economic
+  Flows' and its negative 'Supply Chains', NEW 'Economic flows', 'Supply chains', and OLD `toContain('ViaSmelter')`, NEW
+  `toMatch(/Via:? Smelter\b/)` (the entry's line, its label then the house; its two negatives' anchors with it); T2-7 OLD
+  'Shadow Economy: 20% of trade unrecorded' (and its anchors), NEW 'Shadow economy: ...', and its capture row OLD 'Off-book',
+  NEW the ledger's one statement of the share (T-34 point 8 (c)'s form); the need icon OLD `textContent`, NEW
+  `textContent.trim()` (the kit's span holds a leading space). PLANT: the food account's "Short" row renamed, four of the
+  re-aimed arms red; out, `d1160731...` equal.
+
+## C 4: FOR THE CHAIR'S SIGNING (put in one message; red until the chair's word)
+
+`tests/ui/economicsTabFlow.test.js`, four arms whose subject was the old layout, in whole or in part. The switched tab
+draws no food balance bar (its runs already left `chartProportionCensus` for that cause, T-37 point 4 (b)) and sets an
+account row's note as its own block. PROPOSED:
+- (A) "the food balance bar is drawn from the same arithmetic the readout states": LEAVES whole. Its one text check (the
+  Short row on the same fixture) is held by the gate arm "the gate removes ONLY the corpus sentences" (`/Short[\d,]+/`).
+- (B) "the bar draws every channel the record credits, and its tail is the residual the sentence states": the track's lines
+  leave (the runs `[76, 17, 3]`, the two run ratios, the tail's equation, the tiling); the label row's three figures move to
+  the account's rows (`Imported169`, `By divine provision31`, `Short41`); the two sentences and the closing sum stay; title
+  NEW "the account prints every channel the record credits, and its Short row is the residual the sentence states".
+- (C) "a gap carried by trade alone draws no magic run and names no channel": the runs' two lines leave; the absence of
+  "provision" stays, anchored on `Imported169`; title NEW "a gap carried by trade alone names no channel".
+- (D) "the revenue description renders WHOLE": the whole text and no clamp stay; OLD the `div` whose text is the title and
+  the description as one running line, NEW the account's item cell whose name is the title and whose note is the
+  description (one cell, not two columns). The note stands under the name as its own block, so "one running line" is not
+  true of the switched tab: named in `OLD-NEW.md`.
 
 ## C 4: RESUME PLAN (for a successor on another account, alone)
 
 0. Read COMMON-TWENTIETH.md, `START-TABS-SWITCH-C-4.txt` and its pointers, T-19 points 1 to 3, T-25 points 2 and 3,
    T-31 point 1, T-32 points 3 and 4, T-34 point 8, T-37 point 4 (b), T-38 points 2 and 4, T-39 points 2 (b) and 6 (c),
    and every newer entry naming TABS SWITCH C. Check out this lane at its remote tip, read by name; `npm ci`.
-1. The files LEFT above, by C 3's patterns (its RESUME PLAN below), a plant each, pushed at every third file cured; an
-   arm whose whole subject was the old layout or the twin beside the tab goes to the chair in ONE message for its
-   signing; a red showing the switched tab prints more or keeps less from a reader's page is a FIND, by message alone.
+1. The four arms FOR THE CHAIR'S SIGNING above: read the chair's file for its word (T-40 or later naming TABS SWITCH C);
+   build them as signed (or as the chair rules), the file then 36 of 36 or fewer by the arms that leave, one push.
 2. Then the start file's units 3 to 6: the security folder by name (and T-38 point 4's id line in
    `openingPanelsReadThePage`, the same bytes as the other four); `tests/lint` and `tests/design` whole against the
    base's titles; first paint's three figures; four pictures of the new tab alone and `OLD-NEW.md` finished; the close

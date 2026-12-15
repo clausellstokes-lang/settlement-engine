@@ -93,9 +93,10 @@ async function openEverything(container) {
   }
   for (const d of container.querySelectorAll('details')) d.open = true;
 }
-/** The flows' section of a rendered tab: the chain cards, by the section that holds the filter words. */
+/** The flows' section of a rendered tab: the chain cards, by the section that holds the filter words (the switched tab's
+ * flows fold, found by its address; its head is in the kit's sentence case, "Economic flows"). */
 const flowsText = (container) => {
-  const head = [...container.querySelectorAll('*')].find((el) => /^Economic Flows/.test(el.textContent || '') && el.children.length === 0);
+  const head = container.querySelector('#economics-flows');
   let box = head;
   while (box && !(box.textContent || '').includes('All (')) box = box.parentElement;
   return nodesText(box);
