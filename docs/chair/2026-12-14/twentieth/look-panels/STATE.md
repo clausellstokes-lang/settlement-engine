@@ -112,6 +112,21 @@ Brotli 344,605.
   names the pill or its callers; no line under the security folder changed.
 - THE DEVICES' COUNTER after P5-3: 39 lines, identical to P5-1's.
 
+### THE CLOSE OF LOOK PANELS 5 (at its line, at `8edb3d79` and the STATE commit above it)
+
+- `tests/lint` and `tests/design` WHOLE at `8edb3d79` (one JSON report): 71 failed of 3,904 in 32 files, the count the
+  predecessor's tip stands at after its kill-list cure (72 at `0621403cf`, less that one). No red names a file of this
+  seat; `negativeAssertionAnchor.walker` is red by five other files' offenders, the base's own. NOT MADE: a whole run at
+  the base compared name by name (the count alone, as every seat of this lane before).
+- THE FIRST PAINT at `8edb3d79` (`npm run build`; the entry and every `modulepreload` file of `dist/index.html`, 8 files;
+  raw, gzip level 9, Brotli quality 11, by Node's zlib in a scratch script): raw 1,308,819, gzip 411,661, Brotli 344,514,
+  against the predecessor's 1,308,827 / 411,673 / 344,605 by name: ALL THREE FALL (the badge and the pill are in the
+  first paint and lost their tones; the card is lazy). For the one signing beside P4-1's rise.
+- NOT BUILT, BY NAME (in the seating message's order): the disclosure; the empty state; the bottom sheet; the stat; the
+  share's panel; the fault at 390 on the Library's campaign folder head; the pictures (Home's two badges among them).
+- CHOICES FOR THE CHAIR TO STRIKE: the card's nine section hues made one rubric (P5-1); the dismiss's and the remove's
+  printed words (P5-1, P5-2); the badge's inks by tone (P5-2); the pill keeping its caller's ink (P5-3).
+
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 5
 
 | file | old | new | cause |
@@ -697,7 +712,7 @@ A settlement's page is outside the word pass. The chair's newest entry when this
 `lane/chair-2026-11-08` at `7e20d8e7658b9563a484264dae0eacdcda343573`. Step 6 (the plain pass) is NOT in the order
 of T-50 point 3 (b): the word pass waits for the look joined (T-49 point 12 (b)).
 LOOK PANELS 5 (the seating message of the twenty-first chair, point 5, is the order): step 4, THE REGENERATION CARD,
-DONE (P5-1 above). THE BADGE, DONE (P5-2, its stop ruled; the ruling's point (2) binds units 4 and 6). THE PILL, DONE (P5-3).
+DONE (P5-1 above). LOOK PANELS 5 CLOSED AT ITS LINE after P5-3; START AT THE DISCLOSURE. THE BADGE, DONE (P5-2, its stop ruled; the ruling's point (2) binds units 4 and 6). THE PILL, DONE (P5-3).
 NEXT, in order, each a commit pushed alone with one line to the chair (session
 `session_019yED1Q88q87QZZumdG6rAK`), red first in `tests/components/lookPanels<Part>.test.jsx` with one plant, the
 devices' counter measured after each (a scratch config outside the repository with `chaiConfig.truncateThreshold: 0`
