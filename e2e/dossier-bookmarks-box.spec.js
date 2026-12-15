@@ -45,6 +45,31 @@ const scrollTo = async (page, y) => { await page.evaluate((to) => window.scrollT
 /** THE SHEET'S PLACE BY THE BOX'S OPEN STATE (FIRST SCREEN 4, unit 3; the owner's word, T-35 point 2 (b)): open where the margin
  * cannot hold the box, aside; hidden, centred; at 1,440 and 1,920 the sheet's width the same in both states, and the tab's text
  * measure (the column's width) with it; at 1,920 the left edge equal in both states. */
+/** THE RIBBON, HIDDEN (T-36 point 1): 108 by 48; its near end 24 px inside the sheet's side edge; whole inside the window, at least
+ * 12 px beyond its far end; never nearer than 12 px to the first letter of the tab's text column. */
+async function ribbonFaults(page, w) {
+  const r = await page.evaluate(() => {
+    const s = document.querySelector('aside.lk-dr summary').getBoundingClientRect();
+    const card = document.querySelector('.lk-dossier-card').getBoundingClientRect();
+    const range = document.createRange(); let first = Infinity;
+    // the rebuilt page's text column (`.lk-page`); this lane's tree holds only old tabs, whose text starts 17 px inside the sheet:
+    // there the check does not speak (named in STATE), and it speaks on every tree that holds a rebuilt tab
+    const page = document.querySelector('.lk-sl-column .lk-page');
+    const walk = page ? document.createTreeWalker(page, NodeFilter.SHOW_TEXT) : { nextNode: () => null };
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (!n.textContent.trim()) continue;
+      range.selectNodeContents(n);
+      for (const b of range.getClientRects()) if (b.width > 0 && b.height > 0) first = Math.min(first, b.left);
+    }
+    return { left: s.left, right: s.right, width: s.width, height: s.height, card: card.left, first };
+  });
+  const out = [];
+  if (Math.round(r.width) !== 108 || Math.round(r.height) !== 48) out.push(`${w}: the ribbon ${Math.round(r.width)} by ${Math.round(r.height)}`);
+  if (Math.abs(r.right - (r.card + 24)) > 1) out.push(`${w}: the ribbon's near end at ${Math.round(r.right)}, the sheet's edge ${Math.round(r.card)}`);
+  if (r.left < 12) out.push(`${w}: the ribbon's far end ${Math.round(r.left)}, less than 12 inside the window`);
+  if (r.first !== Infinity && r.first - r.right < 12) out.push(`${w}: the ribbon's near end ${Math.round(r.right)} within 12 of the column's first letter ${Math.round(r.first)}`);
+  return out;
+}
 async function placeFaults(page, w, open, shut) {
   const mid = await page.evaluate(() => document.documentElement.clientWidth / 2);
   const centred = (c) => Math.abs(c.left + c.width / 2 - mid) <= 1;
@@ -145,7 +170,7 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       await page.waitForTimeout(300);
       const shut = await page.evaluate(measure);
       faults.push(...await placeFaults(page, w, rest, shut));
-      if (shut.hide.right > shut.card.left + 1) faults.push(`${w}: hidden, the ribbon stands over the sheet (its right ${Math.round(shut.hide.right)}, the sheet ${Math.round(shut.card.left)})`);
+      faults.push(...await ribbonFaults(page, w));
       const painted = await page.evaluate(() => { const cs = getComputedStyle(document.querySelector('aside.lk-dr')); return cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.borderImageSource !== 'none'; });
       if (painted) faults.push(`${w}: hidden, the box still paints paper`);
       await page.locator('aside.lk-dr summary').click();
@@ -157,6 +182,40 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
     }
     expect(faults).toEqual([]);
   });
+
+  // FIVE WIDTHS, BOTH FACES (T-36 point 1 (c)): wherever the box stands, the sheet's width the same open and hidden; open aside where
+  // the margin cannot hold the box, hidden centred; the ribbon's box as ruled.
+  for (const face of ['saved', 'made']) {
+    test(`the sheet's width open and hidden, and the ribbon, at five widths: ${face}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      if (face === 'saved') await makerPage(page);
+      else {
+        await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
+        await page.goto('/create');
+        await page.getByRole('button', { name: /^Forge a town/ }).click();
+        await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
+        if (await page.locator('aside.lk-dr').count() === 0) {
+          await page.evaluate(() => { const lay = document.createElement('div'); lay.innerHTML = [1, 2, 3, 4].map((n) => `<div class="lk-sechead"><h2 class="lk-sechead__text" id="proof-head-${n}">Section ${n}</h2></div>`).join(''); document.querySelector('.lk-sl-column').prepend(lay); });
+        }
+        await expect(page.locator('aside.lk-dr')).toHaveCount(1);
+      }
+      const faults = [];
+      for (const w of [1280, 1366, 1440, 1536, 1920]) {
+        await page.setViewportSize({ width: w, height: 900 });
+        await scrollTo(page, 0);
+        const open = await page.evaluate(measure);
+        await page.locator('aside.lk-dr summary').click();
+        await page.evaluate(() => document.activeElement?.blur());
+        await page.waitForTimeout(400);
+        const shut = await page.evaluate(measure);
+        faults.push(...await placeFaults(page, w, open, shut), ...await ribbonFaults(page, w));
+        await page.locator('aside.lk-dr summary').click();
+        await page.evaluate(() => document.activeElement?.blur());
+        await page.waitForTimeout(400);
+      }
+      expect(faults).toEqual([]);
+    });
+  }
 
   // THE STORED CHOICE BEFORE FIRST PAINT (unit 3): a reader who hid the box arrives to the sheet centred, and never sees it stand
   // aside and slide: every frame from the card's first, at 1,440, reads the card at its centred place.

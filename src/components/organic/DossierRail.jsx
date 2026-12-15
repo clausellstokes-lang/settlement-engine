@@ -94,9 +94,9 @@ function placeUnderBar(frame) {
 function Ribbon() {
   return (
     <span className="lk-dr__ribbon" aria-hidden="true">
-      <img className="lk-dr__shade" src={RIBBON_SHADOW} alt="" width="54" height="24" />
-      <img className="lk-dr__shade lk-dr__lift" src={RIBBON_SHADOW} alt="" width="54" height="24" />
-      <img className="lk-dr__band" src={RIBBON_BODY} alt="" width="54" height="24" />
+      <img className="lk-dr__shade" src={RIBBON_SHADOW} alt="" width="108" height="48" />
+      <img className="lk-dr__shade lk-dr__lift" src={RIBBON_SHADOW} alt="" width="108" height="48" />
+      <img className="lk-dr__band" src={RIBBON_BODY} alt="" width="108" height="48" />
     </span>
   );
 }

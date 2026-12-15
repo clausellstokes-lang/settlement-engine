@@ -16,6 +16,9 @@ units 2 and 3). FIRST SCREEN 1, 2 and 3 are CLOSED; FIRST SCREEN 3's STATE stand
 - UNIT 2 (a made draft on Create): BUILT AND PUSHED at `6157ce9b0` (below), one line to the chair.
 - UNITS 3 AND 4 (hidden re-centred; the box's least width): BUILT, below, one commit (unit 3's equal width at 1,440 rests on unit
   4's figure: the order of the work, COMMON point 16 (b)).
+- UNITS 3 AND 4 PUSHED at `78d93fcb2`, one line to the chair. THEN T-36 POINT 1 (written 02:18 UTC, read on the record at 02:50
+  UTC, joining unit 3): the ribbon 108 by 48; its near end 24 px inside the sheet; the sheet's width the same open and hidden at
+  EVERY width where the box stands: BUILT, below ("UNIT 3 AFTER T-36").
 - UNITS 5, 6, 7, 8: NOT BEGUN (5 next, by the seating message).
 
 ## FIRST SCREEN 4: UNIT 2, A MADE DRAFT ON CREATE (01:55 to 02:20 UTC)
@@ -91,6 +94,28 @@ stored key read 50 ms late (a frame aside). A plant of the slide always on did N
 choice lands in the same commit as the box's class, so no aside state is computed; the gate guards a resize and a later mount.
 READ BY NAME: the frame's ten files (with `dossierBarLive`, `wizardOutputToolbar`, `generateWizard.smoke`): 108 green, 14 red,
 exactly FIRST SCREEN 3's struck list. Lint of the changed files clean.
+
+## FIRST SCREEN 4: UNIT 3 AFTER T-36 (02:50 to 03:05 UTC)
+BUILT (`dossierRail.css`, `DossierRail.jsx`): THE RIBBON at 108 by 48 (the img attributes and the sheet; the pictures untouched);
+hidden, the box's element stands at `right: -23px` (mirrored `left: -23px`), so the ribbon's near end is 24 px inside the sheet's
+outer edge and 84 px of it outside. THE ONE RULE: wherever the box stands (`lk-dr-frame--box`, open or hidden) the sheet's width
+is min(its cap, the window less the box's room and 1rem); open it stands aside where the margin cannot hold the box, hidden it is
+centred; with no box on the page it is centred at its cap. THE TABLE, replacing the one above for the hidden state:
+| Window | Open (left+width) | Hidden (left+width) | The ribbon hidden (left..right) |
+|---|---|---|---|
+| 1,280 | 224+1040 | 120+1040 | 36..144 |
+| 1,366 | 224+1126 | 120+1126 | 36..144 |
+| 1,440 | 224+1200 | 120+1200 | 36..144 |
+| 1,536 | 224+1200 | 168+1200 | 84..192 |
+| 1,920 | 360+1200 | 360+1200 | 276..384 |
+THE CASE: a new case at the five widths on both faces (the saved page and a made draft): the width and the tab's measure equal open
+and hidden, open aside where the margin cannot hold the box, hidden centred; the ribbon 108 by 48, its near end 24 inside the
+sheet's edge, its far end at least 12 inside the window, and at least 12 px short of the first letter of the rebuilt page's text
+column. THAT LAST CHECK DOES NOT SPEAK ON THIS TREE: it holds only old tabs, whose text starts 17 px inside the sheet (the
+ribbon's near end at 24 would cover 7 px of a line at the ribbon's height); it reads `.lk-page`, the rebuilt page, and speaks on
+the joined tree (the chair's preview: the edge 248, the first letter 289). RED on the pushed tip's source ("1280: the sheet 1040
+wide open, 1200 hidden", "the ribbon 54 by 24", "the ribbon's far end -14"); GREEN 5 of 5. PLANT: the width rule for the open
+state alone ("1280: the sheet 1040 wide open, 1200 hidden"); out, sha256 equal. The frame's files by name: the same fourteen.
 
 ## FIRST SCREEN 4: SIGNED BY THE SEAT (N-96)
 | File | Old | New | Cause |
