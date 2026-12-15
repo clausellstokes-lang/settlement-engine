@@ -6,14 +6,13 @@ on the chair's record at `da101683127f2e85e99c2e92c4d000598a76f6bb` (sha256
 2, T-32 points 3 and 4, T-25 points 2 and 3, N-77, COMMON-TWENTIETH. The owner's word: "also remove the save to draft and the export
 button (because we can add those to hte action options".
 
-## WHERE THE LANE STANDS (02:27 UTC on 2026-12-15)
+## WHERE THE LANE STANDS (02:58 UTC on 2026-12-15)
 - MADE at `8a07cbfb382e88fd9aeaf79ddaa17ddc73ea464d` (the bookmarks' lane's tip at seating, read by name).
 - UNIT 1, THE BASE: DONE (below). Sent to the chair in one line at 02:13 UTC, with the two measures that differ and the notice
   before build.
 - UNIT 2, THE MEASURE: the table below, pushed with unit 3.
-- UNIT 3, THE BUILD: BUILT, red first, its plants red, pushed with this file.
-- UNIT 4 (the other tests that find the controls under the card): the two jsdom files re-aimed in unit 3's commit (below); the
-  browser specs that press the save on a made draft NOT YET READ on this tree (the RESUME PLAN).
+- UNIT 3, THE BUILD: BUILT, red first, its plants red, pushed at `33d2c42b59ccfd526edc6be86650b72d0803491f`, sent in one line.
+- UNIT 4: DONE: the two jsdom files re-aimed in unit 3's commit; the six browser specs below re-aimed and pushed with this file.
 - UNITS 5 TO 8: NOT YET (the RESUME PLAN).
 
 ## UNIT 1, THE BASE (01:56 to 02:09 UTC)
@@ -107,6 +106,26 @@ THE PLANTS (each red, each file restored, its sha256 shown equal):
 - THE DIALOG'S LIFT OUT (`draftActions.css`): the browser case red at the sheet's top; restored `6fff53af98fd6de1...`.
 - THE FADE'S HOLD OUT (`draftActions.css`): the browser case red at the page's end; restored `6fff53af98fd6de1...`.
 
+## UNIT 4, THE BROWSER SPECS THAT PRESS THE SAVE ON A MADE DRAFT (02:35 to 02:58 UTC)
+Run by name on the base (a clean worktree, its own server) and on this tree, chromium, one worker. RED ON THE BASE, the base's own
+(not touched): `e2e/dossier-bookmarks.spec.js` "the maker's saved page, open and hidden, at two windows" (the struck form);
+`e2e/flow-d-export.spec.js` two cases and `e2e/frame-ribbon-shut.spec.js` two cases (each fails to find the hero's
+`section[aria-label*="generator"]` before any save). RED HERE AND GREEN ON THE BASE, ten cases in six files, each at the press of the
+save (it stands in the box, or under the docked row's folded "Actions" where the box does not stand: Playwright's default window
+of 1,280 by 720 and the phones). RE-AIMED BY THE PLACE ALONE, every assertion unchanged, old beside new:
+- OLD `page.getByRole('button', { name: /^Save to Library$/ })` (one line, before the save is awaited visible and pressed).
+- NEW: await the draft's actions (`.lk-dr__verbs--draft`); where the docked row's "Actions" shows, press it; the save is
+  `page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ })`.
+- In: `e2e/dossier-bookmarks-box.spec.js` (makerPage), `e2e/dossier-bookmarks.spec.js` (makerPage), `e2e/frame-floating-panel.spec.js`,
+  `e2e/tonight-sheet-pinned.spec.js`, `e2e/flow-c-save-journey.spec.js`, `e2e/phone-horizontal-overflow.spec.js` (P42-B: the wait
+  for the save is the wait for the draft's actions, the page's own check of overflow made before the menu is opened, as before).
+- Green after: 13 of 13 of those cases. THE PLANT: the save out of the draft's actions reds the re-aimed
+  `e2e/dossier-bookmarks-box.spec.js`; restored, sha256 `1d9d2a6525d461eb...` equal.
+- FOR THE CHAIR'S SIGNING (an assertion the ruling itself strikes): `e2e/dossier-bookmarks.spec.js` "a signed-out visitor's draft,
+  which has nothing to show: no margin; ..." -> "a signed-out visitor's draft: the box stands for its actions; ...",
+  `expect(m.pin).toBe(false)` -> `expect(m.pin).toBe(true)` (T-35 point 2 (c): a made draft's box holds its actions); its two
+  arms of the column's width unchanged.
+
 ## SIGNED BY THE SEAT (N-96)
 - `tests/ui/dossierRailLive.test.jsx` arm (1) FIELD BY FIELD: the part's prop list gains `'draft'` (the one prop this unit adds).
 - `tests/components/createWorkflowRail.test.jsx` "toolbar → dossier → save row, ..." -> "toolbar → dossier, ...": THE OLD ROW'S OWN
@@ -128,10 +147,7 @@ THE PLANTS (each red, each file restored, its sha256 shown equal):
 1. Read COMMON-TWENTIETH.md, the start file, T-35 and every chair entry newer than 02:00 UTC naming DRAFT ACTIONS on the record.
 2. Fetch this lane by name; `npm ci`. Browser cases through a scratch config outside the repository (`/opt/pw-browsers/chromium`,
    traces off, one worker, `outputDir` in scratch, the 5173 server).
-3. UNIT 4 (rest): run by name the browser specs that press "Save to Library" on a made draft (e2e/dossier-bookmarks-box,
-   dossier-bookmarks, frame-ribbon-shut, tonight-sheet-pinned, frame-floating-panel, flow-c-save-journey, flow-d-export,
-   phone-horizontal-overflow): at a phone width the save is in the docked row's closed "Actions"; re-aim each by T-25 point 2 (the
-   selector alone, the assertion unchanged, one plant), listed old beside new.
+3. UNIT 4: done (above).
 4. UNIT 5: the security files of unit 1 again; `tests/lint` and `tests/design` whole against the base's red titles; first paint's
    three figures (the three controls leave Create's chunk for the lazy dossier's: say which way each moves).
 5. UNIT 6: merge the bookmarks' lane's tip (a merge commit); `DossierRail.jsx` collisions where the same lines: STOP by message.
