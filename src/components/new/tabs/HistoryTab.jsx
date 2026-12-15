@@ -1,6 +1,6 @@
-import CardVoice from '../../primitives/CardVoice.jsx';
+import { VoicesAudienceContext, useVoicesModule } from '../../primitives/CardVoice.jsx';
 import { tensionCardId } from '../../../domain/voices/cardIds.js';
-import React, { useState, useMemo } from 'react';
+import React, { useContext, useState, useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicHistory.css';
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -60,6 +60,33 @@ function HistoryProse({ lines, settlementName, tier }) {
 }
 
 /**
+ * A TENSION'S ONE QUOTE, SET AS THE KIT'S QUOTATION WITH ITS SPEAKER (the chair's ruling of 2026-12-15 on History beside
+ * its mock: the sample's form). The quote is CardVoice's own (primitives/CardVoice.jsx, not changed): the same audience,
+ * the same module and plan, the same line, the same words and byline, the DM's mark on a liar's line, the same hooks;
+ * only its form is the kit's: indented italic words, the speaker beneath in plain type, no box.
+ */
+function TensionVoice({ id }) {
+  const { audience, customTraditions, settlement } = useContext(VoicesAudienceContext);
+  const owner = audience === 'owner' && !!settlement && !!id;
+  const mod = useVoicesModule(owner);
+  if (!owner || !mod) return null;
+  const quote = mod.quoteFor(mod.voicePlanOf(settlement, { audience, customTraditions }), 'tension', id);
+  if (!quote) return null;
+  const { name, role } = quote.speaker;
+  return (
+    <blockquote className="lk-quote lk-history-voice" data-testid="card-voice" data-voice-line={quote.lineId} data-voice-kind="tension">
+      <p>{`“${quote.text}”`}</p>
+      <p data-testid="card-voice-by" className="lk-history-voice-by">{role ? `${name}, ${role}` : name}</p>
+      {quote.liar && (
+        <p data-testid="card-voice-dm" data-layer="dm" className="lk-history-voice-dm">
+          <span className="lk-history-voice-mark">DM</span>{` In truth, ${quote.liar.inTruth}.`}
+        </p>
+      )}
+    </blockquote>
+  );
+}
+
+/**
  * One current-tension row (BUILD-W2-SEARCH U2: the dossier search mounts a tension through its own row), an entry.
  * The tension's plot hooks live on the Plot Hooks tab (X-2).
  */
@@ -70,7 +97,7 @@ export function TensionRow({t, settlement}) {
       particulars={v.sevOne && <span className="lk-history-scale">{v.sevOne}</span>}>
       <p><HistoryMentions text={v.text}/></p>
       {/* THE CARD'S ONE QUOTE (S-G1; ruling 4: the History card, never the Overview's row) */}
-      {typeof t==='object'&&<CardVoice kind="tension" id={tensionCardId(t)} />}
+      {typeof t==='object'&&<TensionVoice id={tensionCardId(t)} />}
       {t.factions?.length>0&&<CommaLine items={t.factions.map((f,j)=><HistoryMentions key={j} text={f} structural/>)} />}
     </Entry>
   );
