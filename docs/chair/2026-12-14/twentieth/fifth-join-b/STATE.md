@@ -1,3 +1,100 @@
+# FIFTH JOIN B 2: STATE (kept current at every push; FIFTH JOIN B 1's sections below are left as they were)
+
+`git rev-parse HEAD` at seating: fcbb5e93a9c9c8396aa07af91bd83974c536b64b, the lane read by name, equal letter for
+letter. Seat: FIFTH JOIN B 2, a joiner seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe),
+GROUP B, THE TABS' LOOK. Session: session_01ACmDYZL8zcVHF6momiUsEK. Seated at about 08:40 UTC on 2026-12-15. Start
+file: `docs/chair/2026-12-14/twentieth/prompts/START-JOIN-LOOK-FIRST.txt` on the record at `53523cc8438c`, sha256
+`f712cdd7475427f3db9dbf42e16241a0afe4aa09985fea6c5e2eb062354726c4`, checked at seating. Briefed by T-49 points 12 and
+13. This seat merges and reads; it writes no cure, takes no picture and moves no word.
+
+## UNIT 1, THE BASE (08:41 to 08:43 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0. THE BASE IS TAKEN AS READ (the start file's (b); COMMON point 16
+(d)): this branch's tip is FIFTH JOIN B 1's read tip plus docs; its figures are B 1's: the security folder by name
+2,894 of 2,897, THE JOIN'S OWN TWO ALONE (`houseDescReadCensus` 1; `playerFilesAtRest` 1); `tests/lint` red titles as
+B 1's list below. The case of the same shape FIFTH JOIN 12's second batch met (a page read's wait under load) is read
+by the start file's (c) if it appears.
+
+## UNIT 2, BATCH ONE: THE TABLE OF MERGES (merges 4 to 6, numbered after B 1's 1 to 3)
+
+Each lane read by name at seating, equal to the sha named; each a plain fast-forward (no merge commit) of the sha B 1
+merged (6, 4 and 7 commits). Measured first by `git merge-tree` (no write). NOTHING UNDER `tests/security` OR
+`supabase` IS CHANGED BY THE BATCH; no collision under `src`. Each merge commit differs from git's own merge in the
+settled files alone.
+
+| n | lane | sha merged | merge commit | collisions, each settled by its class |
+|---|---|---|---|---|
+| 4 | the summary lane: Foundations (LOOK SUMMARY 2), Guidance (LOOK SUMMARY 3), with the Crisis and Relationships work the lane holds, `lane/look-summary-2026-12-14` | `14f78d970ac88345bb6a0d6ef945574add07555a` | `d52a8d601a` | `tests/lint/rawColorLiteral.test.js`, A RATCHET'S STORED FIGURE: the merged tree's own measure, 1,086 (this branch 1,096; the lane 1,143); both sides' notes kept |
+| 5 | the systems lane: Defense (LOOK SYSTEMS 3) and the Outlook's verdict mark out, `lane/look-systems-2026-12-14` | `1c066d3a552022b18ab623dd40a47d6f9f2668c3` | `097489e647` | `rawColorLiteral`, the merged tree's measure, 1,067 (this branch 1,086; the lane 1,129). `tests/components/statBandsOverDigits.test.jsx`, A CASE RE-AIMED BY TWO LANES FOR TWO TABS: both re-aims (see SETTLEMENTS) |
+| 6 | the world lane: History's two forms and four citation rows (LOOK WORLD A 3), `lane/look-world-a-2026-12-14` | `c04c7e11e7140a1432c24add1cdd874bdc210a30` | `935b9ee4a5` | `tests/lint/.source-citation-baseline.json`, A WALKER'S ROWS: both sides' rows (the Overview's 2, Daily Life's 4: 6 rows) and both growth notes |
+
+### SETTLEMENTS OLD BESIDE NEW (the start file's (d) and (e))
+
+- `tests/components/statBandsOverDigits.test.jsx`, the probe "No rendered row says None beside a bar that has width",
+  its bar helper. THIS BRANCH (LOOK SUMMARY 1, the Overview): `widthOf` reads the inline width or `--lk-level`;
+  `barsIn` takes `div, span.lk-scale__fill` whose height is 100% or whose class is the kit's fill, with a percent
+  width. THE LANE (LOOK SYSTEMS 3, Defense): `widthOf` the same (with a guarded `getPropertyValue?.`); `barsIn` takes
+  `div, span` that are either the old bar (height 100%, inline percent width) or the kit's fill (`lk-scale__fill`,
+  a percent `--lk-level`). MERGED: the lane's code, which catches every form the branch's caught on either tab (the
+  kit's fill and the old div bar), with BOTH lanes' comments. The file green on the merged tree (with the walk, 36 of
+  36).
+
+### BATCH ONE'S TIP `935b9ee4a5`: THE ONE SECURITY RUN, READ BY THE START FILE'S (c)
+
+- THE SECURITY FOLDER WHOLE, BY NAME (every test file under `tests/security`, 234 files; 08:45 to 09:07 UTC): 230
+  green, 1 skipped, 3 red; 2,893 of 2,897 cases green: THE JOIN'S OWN TWO (`houseDescReadCensus` 1, the census's
+  pinned total; `playerFilesAtRest` 1, (f) the census with its count pin) AND ONE OTHER, `sessionNoticesReadThePage` 1
+  (the case of the same shape FIFTH JOIN 12's second batch met).
+- ITS FILE ALONE AT THE TIP, THREE TIMES (09:08 to 09:10 UTC): GREEN 3 of 3 (3 of 3 cases each).
+- THE FOLDER WHOLE ONCE MORE, THE RUNNER HELD TO ONE WORKER (`--maxWorkers=1`, the runner's own setting; no test
+  changed, skipped or given more time; 09:10 to 10:13 UTC): 231 green, 1 skipped, 2 red; 2,894 of 2,897: THE JOIN'S
+  OWN TWO ALONE.
+- READ: the case's own wait under load. The batch is pushed; the case is named to the chair by its label.
+
+`tests/lint` AND `tests/design` WHOLE, BY NAME, AT THE TIP (286 files; 10:13 to 10:31 UTC): 255 green, 31 red, 67
+cases red (3,819 green, 18 skipped). THE 31 RED FILES RUN BY NAME AT THE BASE `fcbb5e93a9c9` (a scratch worktree
+outside the repository): 31 red, 67 cases red; THE RED TITLES EQUAL ONE FOR ONE, none new at the tip, none cured.
+
+## FOR THE OWNER'S SIGNING (none taken; B 1's list below and each merged lane's own list stand whole)
+
+| File | Old | New | Brought by |
+|---|---|---|---|
+| `tests/lint/rawColorLiteral.test.js`, the exact count of raw colours | 1,096 (this branch at seating) | 1,067, SET by this seat to the merged tree's own measure at each merge (1,086 at merge 4, 1,067 at merge 5; a shrink, never raised) | merges 4 and 5 (Foundations, Guidance, Defense) |
+| each merged lane's FOR THE ONE SIGNING and FOR THE CHAIR'S SIGNING rows (LOOK SUMMARY 2 and 3; LOOK SYSTEMS 2 and 3; LOOK WORLD A 3), in each lane's STATE beside this folder | as recorded | merged as the lane made them | merges 4 to 6 |
+
+## SIGNED BY THE SEAT (N-96)
+
+None.
+
+## RESUME PLAN (FIFTH JOIN B 2; kept current; a successor on another account starts here alone)
+
+1. A full clone (`git fetch --unshallow origin`), `npm ci`. Read COMMON, the start file
+   (`prompts/START-JOIN-LOOK-FIRST.txt`), T-49 points 12 and 13, T-50 and every newer entry naming this seat or lane
+   on the record (`lane/chair-2026-11-08`); a successor reads `prompts/START-SUCCESSOR.txt` (T-50 point 5).
+2. MADE AND PUSHED: batch one, merges 4 to 6 (above), its security run read by the start file's (c), `tests/lint` and
+   `tests/design` read against the base. Its figures are a successor's base (COMMON point 16 (d)).
+3. NEXT, BATCH TWO, in this order, each at the sha named and no other: `lane/look-world-b-2026-12-14` at
+   `8eb7a81c77fb74aac132abd5a36a2801781be48b` (Faith and War); `lane/look-notes-c-2026-12-15` at
+   `54b84000db0fd54ca3420c778b19b055e46f1a51`; `lane/look-notes-b-2026-12-15` at
+   `0320b66a48c1cc6e7e2a0cb3ea340caa4fd679a2`. Then BATCH THREE: `lane/look-panels-b-2026-12-15` at
+   `f0fb61625584743bf7acea69c1ffe1aa624a5b30`; then `lane/look-panels-2026-12-14` at
+   `df5c4f810fe541c1b2b034c682eac35625644bf3` (T-50 point 3 (b)): the two share nine files (a shared part's file
+   takes the shared parts' lane's form; the edit face's file, the edit face's lane's); the devices' counter's six
+   lines MEASURED AT THE TIP, a rise there a stop.
+4. Each batch: `git merge-tree` first; merges numbered on from 7, subject `group B merge <n>: <lane> at <sha>`; a
+   collision settled by its class (a ratchet's stored figure to the merged tree's own measure, never raised; a
+   walker's or census's rows both sides'; a case re-aimed by two lanes both re-aims; the id form's ruled bytes; a pin
+   or ceiling not taken, listed); under `src` between two lanes of the look, the form of the lane whose tab or page
+   the file is, the other's change made again upon it, listed old beside new; under the security folder, `supabase`,
+   a shared, public or players' page's composing file, generation or the economy: a STOP by message.
+5. At each batch's tip: the security folder whole by name once (a red beyond the join's own two: its file alone three
+   times, then the folder whole with `--maxWorkers=1`; red in either is N-141 point 1 (b)); `tests/lint` and
+   `tests/design` by name against the base (red files run at the base in a scratch worktree outside the repository);
+   then STATE, then the push; first paint after the push (`npm run build`, then `VERIFY_DIST=1` with
+   `tests/build/vendorPdfLazy.test.js`), its three figures in the line to the chair.
+6. Push only by `git push origin HEAD:refs/heads/lane/fifth-join-b-2026-12-15`; compare `git ls-remote` with
+   `git rev-parse HEAD` first; never forced, never `--no-verify`, no pull request.
+
 # FIFTH JOIN B 1: STATE (kept current at every push)
 
 `git rev-parse HEAD` at seating: 8499a78d995504c3325956cc105f87f9efa68ce4, the join's pushed tip
