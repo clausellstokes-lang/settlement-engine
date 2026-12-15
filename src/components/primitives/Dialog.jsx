@@ -11,6 +11,13 @@ import DialogClose from './DialogClose.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
+// THE KEYS THE NEW FORM AND THE MAP'S OLD FORM SHARE, written once (the first paint's cure, T-48 point 5 (c)): each
+// style below spreads them in the place they stood, so the map's old form keeps every key, value and order it had.
+const PLATE = { width: 'min(100%, 460px)', maxHeight: 'min(90vh, 680px)', overflow: 'auto' };
+const HEAD = { display: 'flex', alignItems: 'flex-start', gap: SP.md, padding: `${SP.lg}px ${SP.lg}px ${SP.md}px` };
+const CHOICE_TAIL = { color: INK, textAlign: 'left', cursor: 'pointer', fontFamily: sans };
+const FIELD_TAIL = { color: INK, fontFamily: sans, fontSize: FS.sm, outline: 'none' };
+
 function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
   // Shared focus trap: focus-in on open, Tab cycling, Escape-to-cancel, and
   // focus restore on close. onCancel is read through a ref inside the hook so a
@@ -54,15 +61,11 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
         aria-label={title}
         tabIndex={-1}
         style={!iconsOn ? {
-          width: 'min(100%, 460px)',
-          maxHeight: 'min(90vh, 680px)',
-          overflow: 'auto',
+          ...PLATE,
           border: '1px solid var(--oc-ink-hairline)',
           background: CARD,
         } : {
-          width: 'min(100%, 460px)',
-          maxHeight: 'min(90vh, 680px)',
-          overflow: 'auto',
+          ...PLATE,
           border: `1px solid ${BORDER}`,
           // The plate is rule-framed, not rounded, and holds no z-axis — depth is
           // the warm-dim ground, never elevation (organic craft §3/§6). The radius
@@ -74,16 +77,10 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
         }}
       >
         <header style={!iconsOn ? {
-          display: 'flex',
-          alignItems: 'flex-start',
-          gap: SP.md,
-          padding: `${SP.lg}px ${SP.lg}px ${SP.md}px`,
+          ...HEAD,
           borderBottom: '1px solid var(--oc-ink-hairline)',
         } : {
-          display: 'flex',
-          alignItems: 'flex-start',
-          gap: SP.md,
-          padding: `${SP.lg}px ${SP.lg}px ${SP.md}px`,
+          ...HEAD,
           borderBottom: `1px solid ${BORDER}`,
           background: CARD_ALT,
         }}>
@@ -224,10 +221,7 @@ export function ChoiceDialog({
               border: 'none',
               borderBottom: '1px solid var(--oc-ink-hairline)',
               background: 'none',
-              color: INK,
-              textAlign: 'left',
-              cursor: 'pointer',
-              fontFamily: sans,
+              ...CHOICE_TAIL,
             } : {
               display: 'block',
               width: '100%',
@@ -235,10 +229,7 @@ export function ChoiceDialog({
               border: `1px solid ${BORDER}`,
               borderRadius: R.lg,
               background: CARD_ALT,
-              color: INK,
-              textAlign: 'left',
-              cursor: 'pointer',
-              fontFamily: sans,
+              ...CHOICE_TAIL,
             }}
           >
             <div style={{ fontSize: FS.sm, fontWeight: 900 }}>{choice.label}</div>
@@ -302,20 +293,14 @@ export function TextInputDialog({
             border: 'none',
             borderBottom: '1px solid var(--oc-ink-hairline)',
             background: 'none',
-            color: INK,
-            fontFamily: sans,
-            fontSize: FS.sm,
-            outline: 'none',
+            ...FIELD_TAIL,
           } : {
             minHeight: 38,
             padding: `${SP.sm}px ${SP.md}px`,
             border: `1px solid ${BORDER}`,
             borderRadius: R.md,
             background: CARD_ALT,
-            color: INK,
-            fontFamily: sans,
-            fontSize: FS.sm,
-            outline: 'none',
+            ...FIELD_TAIL,
           }}
         />
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: SP.sm, flexWrap: 'wrap' }}>
