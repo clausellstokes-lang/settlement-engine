@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { BODY, BORDER, CARD, CARD_HDR, FS, INK, MUTED, SECOND, SP, sans } from '../theme.js';
+import { FS, SP, sans } from '../theme.js';
 import { useIconsOn } from './IconsContext.js';
 import Badge from './Badge.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -78,12 +78,15 @@ export default function Disclosure({
     );
   }
 
+  // THE NEW LOOK (LOOK PANELS 6, unit 1): without `sheet` the disclosure is the kit's fold (`Fold`, organic/Devices.jsx),
+  // drawn inline so that no kit sheet enters the first paint: one hairline top rule, no fill, no edge box, no header
+  // band and no rule under the head, no inset at the sides; every ink the page's own, read from the root
+  // (`organicVars.css`, which the first paint loads). The words, the head's parts and their order, the sizes, the roles,
+  // the names and the wiring are unchanged. Pinned in tests/components/lookPanelsDisclosure.test.jsx.
   return (
     <section
       style={{
-        border: `1px solid ${BORDER}`,
-        background: CARD,
-        overflow: 'hidden',
+        borderTop: '1px solid var(--oc-ink-hairline)',
         ...style,
       }}
     >
@@ -97,25 +100,24 @@ export default function Disclosure({
           display: 'flex',
           alignItems: 'center',
           gap: SP.sm,
-          padding: compact ? `${SP.sm}px ${SP.md}px` : `${SP.md}px ${SP.lg}px`,
+          padding: compact ? `${SP.sm}px 0` : `${SP.md}px 0`,
           border: 'none',
-          borderBottom: open ? `1px solid ${BORDER}` : 'none',
-          background: open ? CARD_HDR : CARD,
+          background: 'none',
           cursor: 'pointer',
           textAlign: 'left',
           fontFamily: sans,
         }}
       >
         {iconsOn
-          ? <Icon size={14} color={MUTED} />
+          ? <Icon size={14} color="var(--oc-ink-secondary)" />
           : <span aria-hidden="true" style={{
               width: 14, flexShrink: 0, textAlign: 'center',
-              fontSize: chromeFontSize(FS.xs, mobile), lineHeight: 1, color: MUTED,
+              fontSize: chromeFontSize(FS.xs, mobile), lineHeight: 1, color: 'var(--oc-ink-secondary)',
             }}>{open ? '▾' : '▸'}</span>}
         <span style={{
           flex: 1,
           minWidth: 0,
-          color: INK,
+          color: 'var(--oc-ink-deepest)',
           fontSize: FS.sm,
           fontWeight: 900,
           letterSpacing: '0.04em',
@@ -126,19 +128,18 @@ export default function Disclosure({
         {count != null && <Badge tone="muted">{count}</Badge>}
         {hint && !open && (
           <span style={{
-            // The collapsed hint at the passing ink (2026-11-10): MUTED read 3.6:1 on
-            // CARD. Its only callers are the Create page's (ConfigurationPanel's
-            // Fine-tune, the Layered panel's three deep sections).
+            // The collapsed hint at the body's ink (2026-11-10: the muted ink read 3.6:1). Its only callers are the
+            // Create page's (ConfigurationPanel's Fine-tune, the Layered panel's three deep sections).
             fontFamily: sans, fontSize: FS.sm, fontWeight: 500,
-            color: BODY, letterSpacing: 0, textTransform: 'none',
+            color: 'var(--oc-ink-body)', letterSpacing: 0, textTransform: 'none',
           }}>
             {hint}
           </span>
         )}
-        {actions && <span style={{ color: SECOND }}>{actions}</span>}
+        {actions && <span style={{ color: 'var(--oc-ink-strong)' }}>{actions}</span>}
       </button>
       {open && (
-        <div id={panelId} style={{ padding: compact ? SP.md : SP.lg }}>
+        <div id={panelId} style={{ padding: compact ? `0 0 ${SP.md}px` : `0 0 ${SP.lg}px` }}>
           {children}
         </div>
       )}

@@ -1,10 +1,62 @@
-# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 5 now, 4, 3, 2 and 1 below it)
+# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 6 now, 5, 4, 3, 2 and 1 below it)
 
 Seat: LOOK PANELS 1, a builder (security class, by guarantee) of the twentieth chair. Branch
 `lane/look-panels-2026-12-14`, made at the fifth join's tip `f6977b10a6c54f15faf19f79d9c02c151ca69727` (the join
 lane's tip read equal at seating). Start file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-PANELS-1.txt` on the
 chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15; CLOSED at 04:45 UTC on
 2026-12-15 at the seat's line, parts 1 to 3 pushed, part 4 not begun (it could not close whole inside the line).
+
+## LOOK PANELS 6 (the successor, seated at about 16:45 UTC on 2026-12-15, by the twenty-first chair)
+
+Seat: LOOK PANELS 6, a builder (security class, by guarantee) of the twenty-first chair (session
+`session_019yED1Q88q87QZZumdG6rAK`; X-1 and after in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`).
+Start file `prompts/START-SUCCESSOR.txt` on the record at `15b84bfc42d00b734c9734ce0cdf56dac9f2d908` (its sha256 matched),
+and by it `prompts/START-LOOK-PANELS-3.txt` and what it points to. Mine, in this order (the seating message's point 5):
+the disclosure; the empty state; the bottom sheet; the stat; the share's panel (presentation alone, as LOOK PANELS 5's
+seat above words it); the fault at 390 on the Library's campaign folder head; the pictures (the new form only, for my own
+eye and this STATE's table in words). THE CHAIR'S RULING OF 15:50 UTC (P5-2 below, point (2)) binds the disclosure and
+the bottom sheet. The lane goes to the join itself, last; the devices' counter is measured after each unit.
+
+### BASE (16:57 UTC)
+
+The lane read by name equal to HEAD at `e1867bcc986826eedd0922457ad27a490785ae32`; checkout deepened; `npm ci` 0; the
+three gates: ratchet 0 (167 of 167), strict domain 0 (1113 of 1113), lint 0. Base figures taken from LOOK PANELS 5 by
+name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw 1,308,819, gzip 411,661, Brotli 344,514.
+
+### P6-1, THE SHARED DISCLOSURE (`primitives/Disclosure.jsx`, its own form without `sheet`)
+
+- MEASURED: four callers, none under the map: Create's `ConfigurationPanel.jsx` (Fine-tune) and
+  `generate/LayeredConfigurationPanel.jsx` (the deep sections), both of which hand `sheet` on Create's sheet; the
+  Account's `account/AccountFAQ.jsx` (each question, compact); the table's ledger `tableLedger/TableLedgerPanel.jsx` ("Let
+  the clerk sort your words"). No reader's page mounts it. Its blocks and their devices: the kit's fold (`Fold`): the
+  section under one hairline top rule; the head a line on the paper (the mark, the title, the count, the hint, the
+  actions, in that order as before); the body under the head.
+- BUILT: no fill, no edge box, no header band, no rule under the head, no side inset of the head or the body; every ink
+  read from the root (the mark the secondary ink, the title the deepest, the hint the body's ink, the actions the strong
+  ink: three of the four the same colours as before). Sizes, weight, case, the vertical insets, the `sheet` form, the
+  roles, names and wiring unchanged. No word moves.
+- Guard `tests/components/lookPanelsDisclosure.test.jsx` (4 cases) red 4 of 4 at `e1867bcc`, green after; plant (the
+  section's fill put back) reddened 1, out, `Disclosure.jsx` sha256 equal
+  (`9b5cbd0b2e08f7967465078abd51090df3806494e79373f38e9374abd031a463`).
+- THE ONE STORED CAPTURE OF THE PART'S OWN FORM, TAKEN AGAIN ONCE BY THE RULING OF 15:50 UTC, point (2):
+  `tests/components/createFormFrame.disclosureDefault.base.json` (shut and open). PROOF: with every style attribute taken
+  out, old and new are byte-equal (shut and open); the text nodes are equal; seven style attributes each side, no element
+  added or removed. The differences, each in a style attribute of the part's own elements: the section (old: an edge on
+  four sides, the card's ground, overflow hidden; new: the hairline top rule alone); the head (old: padding 12px 16px,
+  the card's ground shut and the header's band open, a rule under it open; new: padding 12px 0px, no ground, no rule);
+  the mark, the title, the hint and the actions (each its colour alone, to the root's ink); the body (old: padding 16px;
+  new: padding 0px 0px 16px). The count's badge inside it is byte-equal. No text node, spoken name, role or order of
+  controls changed. Then `createFormFrame` green 33 of 33.
+- NAMED, two batches, at the tip and at `e1867bcc` compared by name: (1) 56 files (838 cases): every test naming the part
+  or its four callers, the raw colour budget, the kill list, the counter, the anchor walker and the security folder's
+  `screenLetterFeedAtRest` (green at both). Red at both, the base's own: `engineServiceStoreParity` 4,
+  `dossierDeviceCeilings` 1, `phoneChromeFloor.census` 2, `negativeAssertionAnchor.walker` 1 (five other files'
+  offenders, this guard not among them), `siteCoherenceRatchet` 1. New at the tip: the capture above alone, taken again.
+  (2) 47 files (336 cases) mounting the Account, Create or the DM Screen, with `primitives/editorHalo`: the same 2 red at
+  both (`powerKindNameReads`, `presumptionClasses.walker`), the base's own. No ceiling moved; no line under the security
+  folder changed.
+- THE DEVICES' COUNTER after P6-1: 39 lines, the 11 ROSE lines identical to P5-1's list (the disclosure is not mounted in
+  the counter's walk).
 
 ## LOOK PANELS 5 (the successor, seated at 15:14 UTC on 2026-12-15, by the twenty-first chair)
 
@@ -723,3 +775,11 @@ shown after exactly as before); the fault at 390 on the Library's campaign folde
 then the pictures (the new form only, for my eye; this STATE's table in words; Home's two badges among them). At the close: `tests/lint` and
 `tests/design` whole once (beside 72 of 3,904 less the kill list's cure); the first paint by the script above.
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
+LOOK PANELS 6 (the twenty-first chair's seating message, point 5, is the order; the ruling of 15:50 UTC binds the
+disclosure and the bottom sheet): THE DISCLOSURE, DONE (P6-1 above, its one capture taken again by the ruling). NEXT, in
+order, each pushed alone with one line to the chair: the empty state; the bottom sheet; the stat; the share's panel; the
+fault at 390 on the Library's campaign folder head; the pictures; the close (lint and design whole once beside 71 of
+3,904; the first paint by the script above beside 1,308,819 / 411,661 / 344,514). THE DEVICES' COUNTER: the scratch
+config is a `mergeConfig` of `vite.config.js` (vite imported by its absolute path under `node_modules`) with
+`test.chaiConfig.truncateThreshold: 0`, run on `tests/design/dossierDeviceCeilings.test.jsx`; its 39 lines are compared
+with the list above.
