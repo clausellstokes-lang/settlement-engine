@@ -42,10 +42,10 @@
 import { useContext } from 'react';
 import { useIconsOn } from './IconsContext.js';
 import { IconBlotContext } from './IconBlotContext.js';
-
-export { IconBlotContext };
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { FS } from '../theme.js';
+
+export { IconBlotContext };
 
 const TONES = {
   // THE OC INSTRUMENT BASE FACE (organic craft §2): quiet machined parchment,
@@ -61,15 +61,6 @@ const TONES = {
   // guaranteed by its host, not the app background — reach for it only when
   // the button sits on a dark/colored fill.
   inverse:  { bg: 'transparent',                fg: '#ffffff', border: 'transparent', hover: 'rgba(255,255,255,0.18)' },
-};
-
-// THE INK BLOTS (U7, by opt-in: IconBlotContext). Each square tone takes its blot in the inks the Button already has;
-// ghost and inverse draw no square and stay. The words (the glyph's colour) are the ink's own words.
-const BLOT_TONES = {
-  default: { ink: 'var(--oc-btn-blotsepia)', words: 'var(--oc-btn-blotsepiaink)' },
-  primary: { ink: TONES.primary.bg, words: TONES.primary.fg },
-  active: { ink: 'var(--oc-btn-blotchosen)', words: 'var(--oc-btn-blotchosenink)' },
-  danger: { ink: 'var(--oc-btn-blotred)', words: 'var(--oc-btn-blotredink)' },
 };
 
 const SIZES = {
@@ -166,7 +157,9 @@ export default function IconButton({
         aria-label={label || 'button'}
         title={label || ''}
         aria-pressed={pressed === undefined ? undefined : !!pressed}
-        className={`oc-m-press sf-btn ${className}`.trim()}
+        // LOOK BUTTONS 2 (the chair, 23:22 UTC): with the opt-in (IconBlotContext), the word form carries
+        // `sf-wordlink`, the class the link's hover sign names; the sign-in pop-up and the map opt out
+        className={`oc-m-press sf-btn${blotOptIn ? ' sf-wordlink' : ''} ${className}`.trim()}
         style={{
           display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
           minWidth: floor, minHeight: floor, padding: '0 4px',
@@ -185,7 +178,6 @@ export default function IconButton({
     );
   }
   const useTwin = !!glyph && (!iconsOn || !Icon);
-  const blot = blotOptIn && !iconsOn ? BLOT_TONES[pressed ? 'active' : (TONES[tone] ? tone : 'default')] : null;
   return (
     <button
       type={type}
@@ -198,7 +190,7 @@ export default function IconButton({
       // sf-btn = the interactive state floor (a11y.css). The fill + the tone's
       // DESIGNED hover fill ride custom properties so :hover actually applies
       // the TONES.hover data (it was defined-but-dead before Fix wave 4).
-      className={`oc-m-press sf-btn${blot ? ' sf-blot' : ''} ${className}`.trim()}
+      className={`oc-m-press sf-btn ${className}`.trim()}
       style={{
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
         // Desktop: fixed box. Mobile: floor to >=44 in both axes (min-* lets the
@@ -216,13 +208,6 @@ export default function IconButton({
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.5 : 1,
         transition: 'background 120ms, border-color 120ms',
-        // the blot's ink: the plain box at first paint, the patch once the late sheet has arrived (opt-in only)
-        ...(blot ? {
-          '--sf-btn-bg': `var(--blot-fill, ${blot.ink})`,
-          '--blot-ink': blot.ink,
-          color: blot.words,
-          border: `1px solid var(--blot-line, ${blot.ink})`,
-        } : null),
       }}
       {...rest}
     >

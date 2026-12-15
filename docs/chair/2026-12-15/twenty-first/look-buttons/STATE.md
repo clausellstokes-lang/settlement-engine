@@ -307,7 +307,15 @@ See the census lists in `CENSUS.md` beside this file.
   blots 9 (5 at the seat's start by LOOK BUTTONS 1's count); shared Buttons bringing a background or border of their
   own, not ghost: 28, every one now a row, card, tab, verb device, the developer's panel or the Realm's.
 
-- U7'S LAST ITEM, `primitives/IconButton.jsx`, BY THE CHAIR'S WORD OF 23:11 UTC (three conditions), ONE COMMIT: an
+- U7'S LAST ITEM ENDED AS THIS (the chair's reading of 612810cd at 23:22 UTC, and its order): the shared icon button
+  draws no square outside the map (where icons are off it returns early as an underlined word), so it takes no blot;
+  the blot path 612810cd added to its icon branch never ran (dead code: below the early return icons are always on) and
+  is REMOVED, the icon branch emitting exactly what it emitted before. Its word form carries the one class
+  `sf-wordlink` (for the link's hover sign, which another builder lays on by that class), except in the sign-in pop-up
+  and on the map, where the opt-in is off; with the opt-in off the word form emits exactly what it emitted. The context
+  and its three mount lines stand. THE SEAT'S OWN FAULT, SAID PLAINLY: the measure below proved the pop-up and the map
+  carried no blot, and never checked that a blot was drawn anywhere else.
+- (SUPERSEDED BY THE LINE ABOVE) U7'S LAST ITEM, `primitives/IconButton.jsx`, BY THE CHAIR'S WORD OF 23:11 UTC (three conditions), ONE COMMIT: an
   OPT-IN, `IconBlotContext` (`primitives/IconBlotContext.js`, default false; with it absent the IconButton emits exactly
   what it emitted: no class, attribute, style or variable added). The app opts in at its root (`main.jsx`, around
   `<App />`); `App.jsx` opts out around the sign-in pop-up's mount, `AppViews.jsx` around the Realm map's mount (and
@@ -323,8 +331,9 @@ See the census lists in `CENSUS.md` beside this file.
 
 ## RESUME PLAN (for a successor on another account, starting alone)
 
-0. NEWEST (LOOK BUTTONS 2, 23:15 UTC): U7 IS DONE, its last item (IconButton) in a commit of its own that the chair
-   reads before it is merged. Nothing of U7 is left. HISTORY: U7 WAS DONE BUT ONE ITEM, by folder as listed under "U7 CONTINUED" and "SECOND
+0. NEWEST (LOOK BUTTONS 2, 23:25 UTC): U7 IS DONE. Its last item ended as the line "U7'S LAST ITEM ENDED AS THIS"
+   says: the icon button's word form carries `sf-wordlink` under the opt-in, and no blot (the commit after 612810cd,
+   which the chair reads before it is merged). Nothing of U7 is left. HISTORY: U7 WAS DONE BUT ONE ITEM, by folder as listed under "U7 CONTINUED" and "SECOND
    PUSH" above. LEFT: `primitives/IconButton.jsx` (the shared boxed icon button), held for the chair's word because the
    sign-in pop-up uses it. If the chair rules it drawable: in its main branch, for the tones default, primary, active
    and danger, add the class `sf-blot`, set `--blot-ink` to the tone's border colour, its fill through
