@@ -10,7 +10,7 @@ Lane `lane/switch-tabs-c-2026-12-14`, made at `374158f6fdf0435e7119eb3b8fb4c33cf
 Seated by the twentieth chair (T-44 points 4 (d) and 10; its seating message of 2026-12-15) at the lane's tip
 `703f18c50b53ed21911a5897128f01f5e21e75dd`, read by name and equal. Start file
 `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-5.txt` on the record at `021ddb9b96` (sha256 matched), by
-pointer to `START-TABS-SWITCH-C-4.txt`. Written 05:48 UTC on 2026-12-15 (`date -u`).
+pointer to `START-TABS-SWITCH-C-4.txt`. Written 05:48 UTC on 2026-12-15, brought up to date at 06:33 UTC at the close (`date -u`).
 
 ## C 5: WHERE IT STANDS
 
@@ -36,7 +36,52 @@ pointer to `START-TABS-SWITCH-C-4.txt`. Written 05:48 UTC on 2026-12-15 (`date -
     ("Income sources: shares of the income listed").
   The harness stands outside the repository (a scratch Vite page and a Playwright script against
   `/opt/pw-browsers/chromium`), never committed.
-- LEFT: unit 4 (the close), below.
+- UNIT 4, THE CLOSE, on the tip `ccb376f04a` (nothing under `src` changed by C 5; what is built equal to C 4's tip):
+  - THE SECURITY FOLDER, the files that mount or name the tab (every file under `tests/security` whose text names
+    "economics", `EconomicsTab` or `economicsView`, any case), by name, once: 24 files, 23 green, 1 red; 411 of 412 cases.
+    The one red is `playerFilesAtRest` (f) 1, the join's own (C 4's count: the same red among the join's own two; T-44
+    point 2 (b)); `houseDescReadCensus`, the other of the two, names no part of the tab and was not in this run. No case
+    green at C 4's tip is red here. No line under `tests/security` changed by C 5.
+  - `tests/lint` WHOLE: 241 files, 27 red, 59 cases failed and one file that fails to load (`ledgerCitationIntegrity`, the
+    join's, a local ref a fresh clone lacks). Against C 4's 28: `nameListColumns.walker` LEFT the list, cured by row (E).
+    Every other file is the join's table (25 files) or C 4's classed `rawColorLiteral` 1 (the count FELL 1,168 to 1,110,
+    for the one signing, not taken), and `sourceCitationIntegrity.walker` 2 (every citation of the old, longer
+    `EconomicsTab.jsx` now past its end, in docs and in one comment of `economicsTabFlow` at its line 241, which C 5 did
+    not move). A CORRECTION OF C 4's STATE BY NAME: it read `proseNumerics` green at its tip; here it is red, 2 cases
+    (line shifts in `OutputContainer.jsx`, `AccountAutoReloadPanel.jsx`, `DossierNarrativeButtons.jsx`, none of this
+    lane's own unit). `proseNumerics` and `sourceCitationIntegrity` were run by name at C 4's tip `703f18c50b` in a scratch
+    worktree outside the repository (removed after): the same 4 cases red there. THEY ARE THE TIP'S, NOT C 5's.
+  - `tests/design` WHOLE: 45 files, 5 red, 8 cases, C 4's classes exactly (`dossierDeviceCeilings` 1, `deepCraftKillList`
+    2, `organicSamples` 1, `organicHousesTowns` 2, `organicPeopleTowns` 2).
+  - FIRST PAINT (T-25 point 3 as T-43 point 2 (a) reads it): a production build of this tip, the 9 files `dist/index.html`
+    loads eagerly (its module script, modulepreloads and sheets), gzip level 9 and Brotli quality 11: raw 1,327,920, gzip
+    416,473, Brotli 348,988, EQUAL to C 4's figures byte for byte. NOTHING RISES.
+
+## C 5: FOR THE JOINER
+
+- `src/components/new/tabs/ResourcesTab.jsx` is NOT this lane's: the one import line of T-39 point 6 (c) is the joiner's,
+  in its merge commit.
+- `tests/lint/nameListColumns.walker.test.js`: this lane adds five rows of `EconomicsTab.jsx` (four by C 4, one by C 5);
+  the Power lane adds rows of `PowerTab.jsx`. Different keys: both sides kept.
+- `tests/ui/economicsTabFlow.test.js`: one arm out, three re-aimed (above); `scripts/mutation-sweep.sh`: C 4's row (its
+  section above).
+- The five files of T-31 point 1 carry the one line in the same bytes as the Power lane's (C 4, T-38 point 4).
+
+## C 5: FOR THE ONE SIGNING (listed, none taken)
+
+- `rawColorLiteral`: the raw colours' count FELL 1,168 to 1,110 (C 4's; not taken again).
+- `sourceCitationIntegrity.walker` 2 and `proseNumerics` 2: red at this lane's tip and at C 4's alike; listed, no pin moved.
+
+## C 5: SIGNED BY THE SEAT (N-96)
+
+- The choice of which files are "the security folder's files that mount or name the tab": every file under
+  `tests/security` whose text names "economics", `EconomicsTab` or `economicsView` in any case (24), the wider of two
+  honest readings.
+- The four pictures' choice: three of the maker's page (two at 1,440, one at 390) and one of the player view at 1,440.
+
+## C 5: NOT BUILT, BY NAME
+
+Nothing of the start file's four units is unbuilt.
 
 ## C 5: THE FIVE ROWS, OLD BESIDE NEW (T-25 point 2's conditions where a line that selects moves)
 
@@ -75,7 +120,8 @@ pointer to `START-TABS-SWITCH-C-4.txt`. Written 05:48 UTC on 2026-12-15 (`date -
 1. DONE by C 5 (above). Was: UNIT 3, THE PICTURES (T-32 point 3): at most four of the switched Economics tab alone, of the new form only, on this
    lane's tree, in the site's own faces (wait for the faces `src/index.css` names and assert them by those names before
    each shot), each looked at and said in one line; `OLD-NEW.md` is the table in words and stands.
-2. UNIT 4, THE CLOSE: the security folder's files that mount or name the tab, by name, once, beside C 4's count (234
+2. DONE by C 5 (above): the lane is BUILT; a successor has no unit left but what the chair's record names after T-44.
+   Was: UNIT 4, THE CLOSE: the security folder's files that mount or name the tab, by name, once, beside C 4's count (234
    files, 231 green, 1 skipped, 2 red, the join's own two `houseDescReadCensus` 1 and `playerFilesAtRest` 1; 2,894 of
    2,897); `tests/lint` and `tests/design` whole once beside C 4's classes (below); first paint's three figures (T-25
    point 3 as T-43 point 2 (a) reads it; C 4: raw 1,327,920, gzip 416,473, Brotli 348,988); FOR THE JOINER and FOR THE
@@ -715,3 +761,8 @@ TABS SWITCH C 4 STOP at the chair's signing of five rows (four arms of `economic
 and at the pictures. The eight files are cured but those four arms; the security folder by name stands at the join's
 count with one line changed (T-38 point 4); `tests/lint` and `tests/design` are classed above; first paint does not rise.
 Nothing under `src` changed by C 4.
+
+## C 5: CLOSED, BUILT
+
+TABS SWITCH C 5 BUILT at the commit that carries this section (its sha in the chair's message): the five rows built as
+signed, the four pictures, the close. Economics' lane is whole for the chair's read and a joiner's naming.
