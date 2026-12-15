@@ -107,4 +107,5 @@ export const REBUILT_SECTIONS = {
   calamity: { reading: true },
   neighbours: { reading: true },
   operations: { reading: true },
+  'living-world': { reading: true },
 };

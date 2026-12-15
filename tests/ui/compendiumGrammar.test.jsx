@@ -785,3 +785,73 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     }
   });
 });
+
+// =========================================== THE LIVING WORLD SECTION (SITE-PAGE COMPENDIUM 13) ====
+// On the Institutions page's pattern: the lead (its Realm mark kept) and the keys' toggle; an index of its classes; each
+// class a head (its anchor kept), its paragraph and a roll, each row folding its own words. No word moves. UNDER A SEARCH
+// the rows shown are the rows the page showed before its rebuild (measured by execution at the lane's tip `0a2d443bd`,
+// whose Living World page is the join's `997fec6966`'s), as sets; the pressures all or none, as their block was.
+describe('the Living World section on the Institutions page\'s pattern', () => {
+  afterEach(() => cleanup());
+  const page = () => render(<CompendiumPanel standalone routeSection="living-world" />).container;
+  const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
+  const rowsUnder = (h) => [...h.parentElement.querySelectorAll(':scope > ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
+  const names = (h) => rowsUnder(h).map((li) => li.querySelector('.cx-name').textContent);
+
+  it('the lead and its mark, the toggle, an index of its classes; a head, a paragraph and a roll a class, anchors kept', () => {
+    const c = page();
+    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    const root = c.querySelector('[data-compendium-filter-root]');
+    expect(root.querySelectorAll('[id="living-world"]')).toHaveLength(1);
+    expect(root.querySelector('.cx-note p').textContent).toMatch(/^A settlement is forged; the living world then runs its region for years\./);
+    expect(root.querySelectorAll('.cx-note p [data-under-development-mark]')).toHaveLength(1);
+    const heads = [...root.querySelectorAll('section > h2')];
+    expect(heads.map((h) => h.textContent)).toEqual([
+      `The causal substrate: ${CD.causal.variableCount} variables`, `Pressures: ${CD.pressures.count} axes`, 'The endgame systems',
+      `The ${CD.presets.length} simulation presets`, 'Birth and death', 'NPC goals']);
+    expect(heads.slice(1).map((h) => h.id)).toEqual(['pressures', 'systems', 'presets', 'lifecycle', 'npc-goals']);
+    const ix = root.querySelector('nav.sg-index');
+    expect(ix.getAttribute('aria-label')).toBe('Living World by class');
+    expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
+    heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
+    expect(names(heads[0])).toEqual(CD.causal.variableEntries.map((v) => v.label));
+    expect(names(heads[1])).toEqual(CD.pressures.entries.map((p) => p.label));
+    expect(rowsUnder(heads[2]).map((li) => li.id)).toEqual(CD.systems.map((s) => `system-${s.id.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`));
+    expect(names(heads[3])).toEqual(CD.presets.map((p) => `${p.label}${p.isDefault ? ' · default' : ''}`));
+    expect(names(heads[4])).toEqual(CD.lifecycle.remnants.map((r) => r.label));
+    expect(heads[4].parentElement.querySelector(':scope > p').textContent).toBe(CD.lifecycle.satellites);
+    expect(rowsUnder(heads[5]).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]))
+      .toEqual(CD.npcGoals.entries.map((g) => [g.label, g.reading]));
+    expect(root.querySelector('[data-key]')).toBeNull();
+    fireEvent.click([...root.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
+    expect(root.querySelectorAll('[data-key]').length).toBe(CD.causal.variableEntries.length + CD.pressures.entries.length + CD.systems.length);
+    expect(ownInlineBreaches(root)).toEqual([]);
+  });
+
+  it('under a search, shows exactly the rows the page showed before its rebuild, open, its counts equal to its rows', () => {
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    const shownNames = () => [...c.querySelector('[data-compendium-filter-root]').querySelectorAll('li[data-filter-entry]')].filter(shownEl)
+      .map((li) => li.querySelector('.cx-name').textContent).sort();
+    const P = CD.pressures.entries.map((p) => p.label);
+    const check = (q, want) => {
+      fireEvent.change(field, { target: { value: q } });
+      const root = c.querySelector('[data-compendium-filter-root]');
+      if (Array.isArray(want)) expect(shownNames(), q).toEqual([...want].sort()); else expect(shownNames().length, q).toBe(want);
+      expect([...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl).every((li) => li.querySelector('details').open), `${q}: rows open`).toBe(true);
+      for (const a of root.querySelector('nav.sg-index').querySelectorAll('a')) {
+        const h = root.querySelector(`[id="${a.getAttribute('href').slice(1)}"]`);
+        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+      }
+    };
+    check('food', ['Food security', ...P, 'Settlement lifecycle']); // the pressures' block holds "food": all nine
+    check('axes', P);
+    check('ruin', ['Settlement lifecycle', 'Relic ruin']);
+    check('seat', ['The peace engine', 'Secure office']);
+    check('band', ['Abandoned site']);
+    check('dormant', 2); check('lit in', 19); check('intensity', 7); check('the', 51); check('goal', 0); check('surplus', 0);
+    fireEvent.change(field, { target: { value: '' } });
+    fireEvent.click([...c.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
+    check('enabled', 21); check('food_security', ['Food security']); check('the', 52);
+  });
+});

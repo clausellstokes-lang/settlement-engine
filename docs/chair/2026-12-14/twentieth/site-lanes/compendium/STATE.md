@@ -396,6 +396,46 @@ Gates by name (21 files: every test naming `RegistryHubs`, either hub or the pag
 `proseNumerics` 3, `houseDescReadCensus` 1 (20 against 19), `doorSites.walker` 1. `rawColorLiteral` 1083 to 1076,
 banked. eslint on the changed files: exit 0. No line under the security folder changed.
 
+### LIVING WORLD (`/compendium/living-world`): BUILT (SITE-PAGE COMPENDIUM 13)
+
+THE FORM (`SystemsHub` in `RegistryHubs.jsx`; the roll of `CompendiumRoll.jsx`): the anchor `living-world` an empty mark
+at the body's top; the lead a note, its Realm mark kept where it stood (`doorsGuideRegistryHubs` green); the "Show keys"
+toggle kept; an index of its classes (spoken label "Living World by class": AN ADDED SPOKEN LABEL, for the owner's
+veto); six classes, each a head, its paragraph and a roll: "The causal substrate: 16 variables" (the lead card's title
+and body; its anchor `class-the-causal-substrate-16-variables`, new: the card had none), "Pressures: 9 axes" (anchor
+`pressures`), "The endgame systems" (anchor `systems`; its italic note a paragraph; each system at `system-<id>`,
+folding its blurb, its flag when the keys are shown, and its "lit in" or "dormant" line), "The 7 simulation presets"
+(anchor `presets`; each at `preset-<id>`, its name with " · default" where it is, folding its summary and its
+intensity line), "Birth and death" (anchor `lifecycle`; its two remnants, then the satellites' paragraph), "NPC goals"
+(anchor `npc-goals`; its italic note a paragraph; each goal a row folding its reading). Every key (`data-key`) a line
+of the fold. The cards' grids, edges, stripes and grounds, the serif titles, the italic notes and the small sizes gone
+(the roll's one ink). `Card`, `Tag` and the theme's inks are drawn by nothing in this file now
+(`compendium/primitives.jsx` itself unchanged: `Tag` is still the custom content's). The panel passes the section's
+search to `SystemsHub`. `REBUILT_SECTIONS['living-world']` (the reading sheet; no deck).
+ONE CHARACTER MOVES, FOR THE OWNER'S VETO (old beside new): a goal's name printed run-in with its full stop,
+"Secure office. Win or hold a seat of power."; now the row's name "Secure office" and its fold "Win or hold a seat of
+power." (the stop belonged to the run-in form). No word changed.
+THE SEARCH: each variable, system, preset, remnant and goal by the text its card or row printed (joined as the browser
+joined it, the key in it when shown); the pressures all or none, by the text of their block (the card's title and body
+and every pressure), as the panel's in-place filter kept or hid that block whole; a class's head and paragraph shown
+when a row shows or they hold the string.
+MEASURE, by execution (the scratch case, keys hidden and shown; the base `0a2d443bd`, whose Living World page and the
+panel's filter are the join's): 42 probes, EVERY ONE EQUAL AS SETS. With the keys hidden: (none) 65, food 11 (the nine
+pressures by their block, with "Food security" and "Settlement lifecycle"), war 13, preset 2, dormant 2, "lit in" 19,
+intensity 7, goal 0, ruin 2, pressure 11, the 51, axes 9, variables 9, band 1, surplus 0, conservative 5, default 3,
+seat 2, enabled 0, food_security 0, zzz 0; with the keys shown the same but the 52, enabled 21, food_security 1.
+RED FIRST: two new cases in `compendiumGrammar.test.jsx` ("the Living World section on the Institutions page's
+pattern"): RED 2 of 2 at `0a2d443bd` (a scratch worktree, the test file alone copied in); GREEN 35 of 35 after. PLANT
+(the pressures narrowed one by one, not as their block): RED 1; restored, sha256 equal (`c0ed1fc1...d5f6`).
+Gates by name (the same 21 files as Operations): red only the join's own, none naming a Compendium file:
+`phoneChromeFloor.census` 2 (the `/compendium` row 172 to 157 by this unit, banked; its liveness case, red at the
+base, now 1,833 judged sizes against its floor of 2,000: each rebuilt section takes small sizes away),
+`institutionLabelSeam` 2, `proseNumerics` 3, `houseDescReadCensus` 1, `doorSites.walker` 1. `rawColorLiteral` 1076 to
+1074, banked. eslint on the changed files: exit 0. No line under the security folder changed.
+AN OBSERVATION, NOT BUILT (an optional follow-up for the chair): on every rebuilt section the panel's in-place filter
+hides the index itself under a search whose string is not in the index's own words (the index is one of the filter
+root's children); its counts stay right where it shows.
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
@@ -425,6 +465,9 @@ banked. eslint on the changed files: exit 0. No line under the security folder c
 | `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 13) | floored 179 | floored 172 | the Operations section's seven floored sizes left with its cards and count line |
 | `tests/lint/rawColorLiteral.test.js` (COMPENDIUM 13) | 1083 | 1076 | the three class inks and the receipt and undo chips' four inks and grounds |
 | `RegistryHubs.jsx`, Operations (COMPENDIUM 13) | one grid of tagged cards; the tally on the count line; undo on the card | a head and roll a class; the tally in the index; undo the fold's last line | CHOICES TAKEN under N-96 (b), the chair's to strike |
+| `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 13) | floored 172 | floored 157 | the Living World section's fifteen floored sizes left with its cards and rows |
+| `tests/lint/rawColorLiteral.test.js` (COMPENDIUM 13) | 1076 | 1074 | the two cards' accent inks of the Living World |
+| `RegistryHubs.jsx`, Living World's goals (COMPENDIUM 13) | "Secure office. Win or hold a seat of power." (run-in) | the row "Secure office", its fold "Win or hold a seat of power." | one full stop, for the owner's veto |
 | `tests/ui/compendiumGrammar.test.jsx` (the inline arm's skip) | the launch pill | the launch pill and the door's mark in its place | the join's ONE DOOR, ONE MARK; a CHOICE TAKEN under N-96 (b), the chair's to strike |
 
 ## FOR THE JOINER (the meeting rule of T-45 point 2 (b))
@@ -438,7 +481,8 @@ files of the Compendium: its slice is to be met against this lane's form by file
 
 DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates and cures, `1a72dfb64`), unit 4's
 Economy (`2c5ca30d0`, COMPENDIUM 11), Powers (`ba6262d92`, COMPENDIUM 12), Magic and Religion (`a4bbcdef1`), Stress (`549dd1f8f`) and Calamity (`c93a5b022`, COMPENDIUM 12);
-Neighbours (`f68361028`, SITE-PAGE COMPENDIUM 13); Operations (COMPENDIUM 13, the commit carrying this line). SITE-PAGE COMPENDIUM 12 CLOSED at its line; SITE-PAGE
+Neighbours (`f68361028`, SITE-PAGE COMPENDIUM 13); Operations (`0a2d443bd`); Living World (COMPENDIUM 13, the commit
+carrying this line). SITE-PAGE COMPENDIUM 12 CLOSED at its line; SITE-PAGE
 COMPENDIUM 13 holds the lane from `c93a5b022`. The lane's tip is read from `git ls-remote origin
 lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
@@ -465,12 +509,10 @@ NEXT, in order:
    repository spreading `vite.config.js`, `root` the repository, `server.fs.allow` the scratch, `test.dir` the scratch,
    the repository's `node_modules` linked into the scratch; the base's page equal to the join's by `git diff`, so the
    lane's tip before the unit stands as the join); a plant; the census green; the counts it moves banked and listed):
-   NEIGHBOURS and OPERATIONS are BUILT (above). NEXT: LIVING WORLD (`SystemsHub`, the same file; its in-place filter
-   on the join: the variables, systems and goals grids each narrowed card by card; the pressures block (its card and
-   its grid, two children) kept or hidden WHOLE; the presets and the remnants rows each by its own text; the "Show
-   keys" state changes each card's text; its lead keeps the Realm's mark, which `doorsGuideRegistryHubs` and the door
-   walker read), then THE A TO Z. A section that will
-   not take the pattern is a STOP with its name and one proposal.
+   NEIGHBOURS, OPERATIONS and LIVING WORLD are BUILT (above). NEXT: THE A TO Z (`AtoZIndex` in `CompendiumDashboard.jsx`, a
+   file of the start file's list, drawn by `CompendiumPanel.jsx` for the tab `az`; measure first who else imports it;
+   its entries are links that open a section, `onNavigate`). A section that will not take the pattern is a STOP with its name and
+   one proposal.
    LESSONS OF COMPENDIUM 12, for each section: (a) the scratch measure renders `CompendiumPanel` standalone at the
    section's slug, types each word into `input.cx-search`, and lists every shown row's name (new form:
    `li[data-filter-entry] .cx-name` not under `display: none`; old form: each unit the page printed, read from its

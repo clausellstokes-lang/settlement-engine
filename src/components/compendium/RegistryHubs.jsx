@@ -11,14 +11,10 @@
  */
 
 import { useState, useMemo } from 'react';
-import { GOLD, GOLD_TXT, INK, MUTED as MUT, SECOND as SEC, BORDER as BOR, serif_, sans, FS } from '../theme.js';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
-import { slug, ANCHOR_SCROLL_MARGIN } from './registrySlug.js';
-import { Card } from './primitives.jsx';
+import { slug } from './registrySlug.js';
 import { SectionIndex, RollRow, classAnchor } from './CompendiumRoll.jsx';
 import Button from '../primitives/Button.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
@@ -136,118 +132,133 @@ export function OperationsHub({ search = '' }) {
 }
 
 // ── THE LIVING WORLD — the causal substrate, pressures, systems, presets ──────
-export function SystemsHub() {
-  const mobile = useIsMobile();
+// The Living World page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 13; `CompendiumRoll.jsx`): the page's
+// lead as a note (its Realm mark kept) and the keys' toggle; an index of its classes; each class (the causal
+// substrate, the pressures, the endgame systems, the presets, birth and death, NPC goals) a head (its anchor kept), its
+// paragraph and a roll, each row folding its own words and its key when the keys are shown. The words as the page
+// printed them. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild: a variable, a system, a
+// preset, a remnant and a goal each by the text its card or row printed (joined as the browser joined it, the key in it
+// when shown); the pressures all or none, by the text of their block (its card and every pressure), as the panel's
+// in-place filter kept or hid that block whole.
+const causalTitle = (n) => `The causal substrate: ${n} variables`;
+const causalBody = (n, bands) => `Beneath every settlement sit ${n} live causal variables, each with a score, a band (${bands.join(' / ')}), and named contributors. They are the shared state every other system reads from. Advance time and they shift together.`;
+const pressTitle = (n) => `Pressures: ${n} axes`;
+const pressBody = (n) => `Above the variables ride ${n} pressures, scored 0\u20131: the directional strain on the settlement, each carrying its own reasons. Pressures turn a static state into a settlement about to do something.`;
+const SYSTEMS_HEAD = 'The endgame systems';
+const SYSTEMS_NOTE = 'A system runs when a preset\'s rules switch it on.';
+const presetsHead = (n) => `The ${n} simulation presets`;
+const LIFECYCLE_HEAD = 'Birth and death';
+const GOALS_HEAD = 'NPC goals';
+const litLine = (s) => (s.dormant ? 'dormant: lit by no preset' : `lit in: ${s.presets.join(', ')}`);
+const presetName = (p) => `${p.label}${p.isDefault ? ' · default' : ''}`;
+const presetLine = (p) => `intensity: ${p.intensity} · autonomy: ${p.autonomyLabel} · ${p.lights.length === 0 ? 'no endgame systems' : `lights ${p.lights.length}`}`;
+function KeyLine({ on, children }) {
+  return on ? <p data-key=""><code>{children}</code></p> : null;
+}
+export function SystemsHub({ search = '' }) {
   const { causal, pressures, systems, presets } = CD;
   const [showKeys, setShowKeys] = useState(false);
-  return (
-    <div id="living-world" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-      <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: '0 0 14px', fontFamily: sans, maxWidth: '40em' }}>
+  const q = String(search || '').trim().toLowerCase();
+  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const open = !!q;
+  const keyed = (k) => (showKeys ? k : '');
+  const vars = causal.variableEntries.filter((v) => holds(`${v.label}${keyed(v.id)}${v.description}`));
+  const showCausal = vars.length > 0 || holds(`${causalTitle(causal.variableCount)}${causalBody(causal.variableCount, causal.bands)}`);
+  const pressBlock = `${pressTitle(pressures.count)}${pressBody(pressures.count)}${pressures.entries.map((p) => `${p.label}${keyed(p.id)}${p.description}`).join('')}`;
+  const press = holds(pressBlock) ? pressures.entries : [];
+  const sys = systems.filter((x) => holds(`${x.label}${keyed(x.flag)}${x.blurb}${litLine(x)}`));
+  const showSystems = sys.length > 0 || holds(`${SYSTEMS_HEAD}${SYSTEMS_NOTE}`);
+  const pres = presets.filter((p) => holds(`${presetName(p)}${p.summary}${presetLine(p)}`));
+  const showPresets = pres.length > 0 || holds(presetsHead(presets.length));
+  const remnants = CD.lifecycle.remnants.filter((r) => holds(`${r.label}${r.reading}`));
+  const showLifecycle = remnants.length > 0 || holds(`${LIFECYCLE_HEAD}${CD.lifecycle.satellites}`);
+  const goals = CD.npcGoals.entries.filter((g) => holds(`${g.label}. ${g.reading}`));
+  const showGoals = goals.length > 0 || holds(`${GOALS_HEAD}${CD.npcGoals.note}`);
+  const causalId = classAnchor(causalTitle(causal.variableCount));
+  return <>
+    <div id="living-world" className="cx-anchor" />
+    <div className="sg-prose cx-note">
+      <p>
         {/* The living world runs on the closed Realm (lib/underDevelopment.js): the mark at the sentence's end. */}
         A settlement is forged; the living world then runs its region for years.
         <UnderDevelopmentMark doors={DOOR.REALM} />{' '}
         These systems wake once a campaign advances. Each is opt-in and off by default. A
         non-campaign save stays byte-identical.
       </p>
-      <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
-
-      <Card title={`The causal substrate: ${causal.variableCount} variables`} accent="#1a3a7a" lead>
-        Beneath every settlement sit {causal.variableCount} live causal variables, each with a score, a
-        band ({causal.bands.join(' / ')}), and named contributors. They are the shared state every other
-        system reads from. Advance time and they shift together.
-      </Card>
-      {/* Each variable with its authored label (not a split of the snake_case id)
-          and a plain reading of what its score captures. */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 6, margin: '0 0 4px' }}>
-        {causal.variableEntries.map((v) => (
-          <div key={v.id} style={{ border: `1px solid ${BOR}`, borderLeft: '3px solid #1a3a7a', padding: '8px 10px' }}>
-            <div style={{ fontFamily: serif_, fontSize: FS['12.5'], fontWeight: 700, color: INK, marginBottom: 2 }}>{v.label}</div>
-            {showKeys && <code data-key="" style={{ display: 'block', fontFamily: 'monospace', fontSize: chromeFontSize(FS.xxs, mobile), color: MUT, marginBottom: 4 }}>{v.id}</code>}
-            <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: SEC, lineHeight: 1.5, fontFamily: sans }}>{v.description}</div>
-          </div>
-        ))}
-      </div>
-      <div id="pressures" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-        <Card title={`Pressures: ${pressures.count} axes`} accent="#a0762a">
-          Above the variables ride {pressures.count} pressures, scored 0&ndash;1: the directional strain on
-          the settlement, each carrying its own reasons. Pressures turn a static state into a settlement
-          about to do something.
-        </Card>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 6, margin: '6px 0 0' }}>
-          {pressures.entries.map((p) => (
-            <div key={p.id} style={{ border: `1px solid ${BOR}`, borderLeft: '3px solid #a0762a', padding: '8px 10px' }}>
-              <div style={{ fontFamily: serif_, fontSize: FS['12.5'], fontWeight: 700, color: INK, marginBottom: 2 }}>{p.label}</div>
-              {showKeys && <code data-key="" style={{ display: 'block', fontFamily: 'monospace', fontSize: chromeFontSize(FS.xxs, mobile), color: MUT, marginBottom: 4 }}>{p.id}</code>}
-              <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: SEC, lineHeight: 1.5, fontFamily: sans }}>{p.description}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div id="systems" style={{ fontFamily: serif_, fontSize: FS['14'], fontWeight: 600, color: INK, margin: '18px 0 4px', scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-        The endgame systems
-      </div>
-      <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUT, margin: '0 0 8px', fontFamily: sans, fontStyle: 'italic' }}>
-        A system runs when a preset's rules switch it on.
-      </p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 6 }}>
-        {systems.map((s) => (
-          <div key={s.id} id={`system-${slug(s.id)}`}
-            style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN, border: `1px solid ${BOR}`,
-              borderLeft: `3px solid ${s.dormant ? MUT : GOLD}`, padding: '8px 10px' }}>
-            <div style={{ fontFamily: serif_, fontSize: FS['12.5'], fontWeight: 700, color: INK, marginBottom: 3 }}>{s.label}</div>
-            {showKeys && <code data-key="" style={{ fontFamily: 'monospace', fontSize: chromeFontSize(FS.xxs, mobile), color: SEC }}>{s.flag}</code>}
-            <div style={{ marginTop: 5, fontSize: proseFontSize(FS.xxs, mobile), color: SEC, lineHeight: 1.5, fontFamily: sans }}>{s.blurb}</div>
-            <div style={{ marginTop: 5, fontSize: chromeFontSize(FS.xxs, mobile), color: SEC, fontFamily: sans }}>
-              {s.dormant
-                ? <span style={{ color: MUT, fontStyle: 'italic' }}>dormant: lit by no preset</span>
-                : <>lit in: {s.presets.join(', ')}</>}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div id="presets" style={{ fontFamily: serif_, fontSize: FS['14'], fontWeight: 600, color: INK, margin: '18px 0 6px', scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-        The {presets.length} simulation presets
-      </div>
-      {presets.map((p) => (
-        <div key={p.id} id={`preset-${slug(p.id)}`}
-          style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN, display: 'flex', gap: 10, padding: '6px 0', borderBottom: `1px solid ${BOR}`, alignItems: 'baseline' }}>
-          <span style={{ fontSize: FS.sm, fontWeight: 700, color: p.isDefault ? GOLD_TXT : INK, minWidth: 150, flexShrink: 0 }}>
-            {p.label}{p.isDefault && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: GOLD_TXT }}> · default</span>}
-          </span>
-          {/* The summary + the distinguishing axes (intensity, autonomy) give a DM a
-              basis to choose among the four otherwise-identical "quiet" presets. */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <span style={{ fontSize: proseFontSize(FS.xs, mobile), color: SEC, lineHeight: 1.5 }}>{p.summary}</span>
-            <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUT, fontFamily: sans }}>
-              intensity: {p.intensity} · autonomy: {p.autonomyLabel} · {p.lights.length === 0 ? 'no endgame systems' : `lights ${p.lights.length}`}
-            </span>
-          </div>
-        </div>
-      ))}
-
-      {/* Settlement birth and death (the lifecycle system) + the NPC goal vocabulary. */}
-      <div id="lifecycle" style={{ fontFamily: serif_, fontSize: FS['14'], fontWeight: 600, color: INK, margin: '18px 0 6px', scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-        Birth and death
-      </div>
-      {CD.lifecycle.remnants.map((r) => (
-        <div key={r.label} style={{ display: 'flex', gap: 10, padding: '4px 0', borderBottom: `1px solid ${BOR}`, alignItems: 'baseline' }}>
-          <span style={{ fontSize: FS.sm, fontWeight: 700, color: INK, minWidth: 130, flexShrink: 0 }}>{r.label}</span>
-          <span style={{ fontSize: proseFontSize(FS.xs, mobile), color: SEC, lineHeight: 1.5, fontFamily: sans }}>{r.reading}</span>
-        </div>))}
-      <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: SEC, lineHeight: 1.5, margin: '6px 0 0', fontFamily: sans }}>{CD.lifecycle.satellites}</p>
-
-      <div id="npc-goals" style={{ fontFamily: serif_, fontSize: FS['14'], fontWeight: 600, color: INK, margin: '18px 0 6px', scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-        NPC goals
-      </div>
-      <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUT, fontStyle: 'italic', margin: '0 0 6px', fontFamily: sans }}>{CD.npcGoals.note}</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(240px,1fr))', gap: 4 }}>
-        {CD.npcGoals.entries.map((g) => (
-          <div key={g.id} style={{ fontSize: proseFontSize(FS.xxs, mobile), color: SEC, lineHeight: 1.5, fontFamily: sans }}>
-            <strong style={{ color: INK }}>{g.label}.</strong> {g.reading}
-          </div>))}
-      </div>
     </div>
-  );
+    <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
+    <SectionIndex label="Living World by class" items={[
+      ...(showCausal ? [{ id: causalId, word: causalTitle(causal.variableCount), count: vars.length }] : []),
+      ...(press.length ? [{ id: 'pressures', word: pressTitle(pressures.count), count: press.length }] : []),
+      ...(showSystems ? [{ id: 'systems', word: SYSTEMS_HEAD, count: sys.length }] : []),
+      ...(showPresets ? [{ id: 'presets', word: presetsHead(presets.length), count: pres.length }] : []),
+      ...(showLifecycle ? [{ id: 'lifecycle', word: LIFECYCLE_HEAD, count: remnants.length }] : []),
+      ...(showGoals ? [{ id: 'npc-goals', word: GOALS_HEAD, count: goals.length }] : []),
+    ]} />
+    {showCausal && (
+      <section>
+        <h2 id={causalId}>{causalTitle(causal.variableCount)}</h2>
+        <p>{causalBody(causal.variableCount, causal.bands)}</p>
+        {vars.length > 0 && (
+          <ul className="cx-roll">
+            {/* Each variable with its authored label (not a split of the snake_case id) and a plain reading of what its
+                score captures. */}
+            {vars.map((v) => (
+              <RollRow key={v.id} name={v.label} open={open}><p>{v.description}</p><KeyLine on={showKeys}>{v.id}</KeyLine></RollRow>))}
+          </ul>)}
+      </section>)}
+    {press.length > 0 && (
+      <section>
+        <h2 id="pressures">{pressTitle(pressures.count)}</h2>
+        <p>{pressBody(pressures.count)}</p>
+        <ul className="cx-roll">
+          {press.map((p) => (
+            <RollRow key={p.id} name={p.label} open={open}><p>{p.description}</p><KeyLine on={showKeys}>{p.id}</KeyLine></RollRow>))}
+        </ul>
+      </section>)}
+    {showSystems && (
+      <section>
+        <h2 id="systems">{SYSTEMS_HEAD}</h2>
+        <p>{SYSTEMS_NOTE}</p>
+        {sys.length > 0 && (
+          <ul className="cx-roll">
+            {sys.map((x) => (
+              <RollRow key={x.id} id={`system-${slug(x.id)}`} name={x.label} open={open}>
+                <p>{x.blurb}</p><KeyLine on={showKeys}>{x.flag}</KeyLine><p>{litLine(x)}</p>
+              </RollRow>))}
+          </ul>)}
+      </section>)}
+    {showPresets && (
+      <section>
+        <h2 id="presets">{presetsHead(presets.length)}</h2>
+        {pres.length > 0 && (
+          <ul className="cx-roll">
+            {/* The summary + the distinguishing axes (intensity, autonomy) give a DM a basis to choose among the four
+                otherwise-identical "quiet" presets. */}
+            {pres.map((p) => (
+              <RollRow key={p.id} id={`preset-${slug(p.id)}`} name={presetName(p)} open={open}>
+                <p>{p.summary}</p><p>{presetLine(p)}</p>
+              </RollRow>))}
+          </ul>)}
+      </section>)}
+    {/* Settlement birth and death (the lifecycle system) + the NPC goal vocabulary. */}
+    {showLifecycle && (
+      <section>
+        <h2 id="lifecycle">{LIFECYCLE_HEAD}</h2>
+        {remnants.length > 0 && (
+          <ul className="cx-roll">
+            {remnants.map((r) => <RollRow key={r.label} name={r.label} open={open}>{r.reading}</RollRow>)}
+          </ul>)}
+        <p>{CD.lifecycle.satellites}</p>
+      </section>)}
+    {showGoals && (
+      <section>
+        <h2 id="npc-goals">{GOALS_HEAD}</h2>
+        <p>{CD.npcGoals.note}</p>
+        {goals.length > 0 && (
+          <ul className="cx-roll">
+            {goals.map((g) => <RollRow key={g.id} name={g.label} open={open}>{g.reading}</RollRow>)}
+          </ul>)}
+      </section>)}
+  </>;
 }
