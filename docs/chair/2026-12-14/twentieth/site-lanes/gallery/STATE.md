@@ -1,4 +1,4 @@
-SITE-PAGE GALLERY 10 BUILT (the hubs' form, units (a) to (d); seated 2026-12-15 at 4676aabe3bd4; its section below, its RESUME PLAN point 10). Before it: SITE-PAGE GALLERY 9 BUILT (units (a) to (e); the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated 2026-12-15 at a840e65356f000e3faf1061753d1d4031596950c). Its predecessor: SITE-PAGE GALLERY 8 CLOSED AFTER UNIT 3 (the base, the merge of the join at 997fec6966c6, its gates; the merge pushed on the chair's ruling). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
+SITE-PAGE GALLERY 12: THE LISTING'S FORM BUILT (seated 2026-12-15 at 02ffcbe99510; its section below, its RESUME PLAN point 12). Before it: SITE-PAGE GALLERY 10 BUILT (the hubs' form, units (a) to (d); seated 2026-12-15 at 4676aabe3bd4; its section below, its RESUME PLAN point 10). Before it: SITE-PAGE GALLERY 9 BUILT (units (a) to (e); the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated 2026-12-15 at a840e65356f000e3faf1061753d1d4031596950c). Its predecessor: SITE-PAGE GALLERY 8 CLOSED AFTER UNIT 3 (the base, the merge of the join at 997fec6966c6, its gates; the merge pushed on the chair's ruling). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
 
 The lane's old STATE, read as SITE-LANES-COMMON section B says and not rewritten:
 `docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md` (SITE-PAGE GALLERY 2 to 7, seventeenth chair).
@@ -645,6 +645,92 @@ red; restored, both files' sha256 equal (OK, OK). By name after (7 files): 91 of
 WORDS FOR THE OWNER'S VETO: the control's hover title "Share this dossier" -> none. CHOICE (3) OF THE CLOSE IS STRUCK
 BY THIS RULING; (1) and (2) stand as ruled.
 
+## SITE-PAGE GALLERY 12 (from 22:04 UTC on 2026-12-15; the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; SECURITY CLASS)
+
+Seating message held. Start file `prompts/START-SUCCESSOR.txt` on the record at `8cf0c4746c88`, sha256 53f5e946...6647f2,
+matched; by it `START-SITE-PAGE-GALLERY-8.txt`, `SITE-LANES-COMMON.txt` and `LOOK-ALL-COMMON.txt` bind this seat. ONE
+UNIT, THE OWNER'S ORDER OF 21:52 UTC ("you see how in the attached the sample settlements are formatted with no boxes?
+i want that emulated for the firstr screen on the gallery when people enter"), drawn by the chair in eight points: THE
+LISTING'S FORM on the list and every hub. The record read at seating: no X entry newer than the seating names this seat.
+
+### UNIT (a), THE BASE (22:04 to 22:07 UTC)
+
+- The lane's tip read by name: 02ffcbe99510, equal to the seating message; checkout equal.
+- `npm ci` exit 0. The three gates through `scripts/gate-tail.sh`: `typecheck:ratchet` 0, `typecheck:domain:strict` 0,
+  `lint` 0.
+- The predecessor's base figures taken by name (N-96 (d)): GALLERY 11's unit (g) above (lint 65 and design 8, the join's
+  own). `tests/components/doorSites.walker.test.js` red 1 at the base as on the tip (it names two files under `src/lib/`,
+  none of this lane's): the tree's own, not chased. `negativeAssertionAnchor` and `mutationCoverageManifest`: 2 red at
+  the base, the same 2 after.
+
+### UNIT (b), THE LISTING'S FORM (22:07 to 22:15 UTC)
+
+THE REFERENCE: Create's "Founding Worlds" on its first screen's paper (`FoundingWorldsCards.jsx`, `onPaper`, the column
+`.sg-fw-col` in `foundingWorldsCards.css`; on the join, not on this lane: read there, no file of it touched): no fill and
+no frame, the picture in the kit's plate and ring at 120 px, the name, the tier line parted by ' · ', the prose, and a
+foot under the house hairline.
+BUILT (`GalleryListCard.jsx`, `galleryPage.css`, `GalleryList.jsx`):
+(1) NO BOX: the listing is `li.gx-card` (no longer the kit's `.sg-card`): no border, ground, shadow or padding; the
+    body's padding gone. (2) THE PICTURE: `figure.sg-plate > .sg-plate-ring` (the kit's classes) holds the same press
+    (`.gx-pic`, its spoken name 'Open <name>', its handler), the picture 120 px and covering (was 132); the maker's own
+    picture or the size's, as before (`GalleryImage`, untouched). (3) the name as before. (4) the quiet line parted by
+    ' · '. (5) THE DESCRIPTION directly under the quiet line (it stood after the marks' line), Lora 16 px at 1.5, the
+    body's ink, cut after three lines (was two, in Nunito 14). (6) under it, in the quiet ink (`--oc-ink-secondary`, was
+    the body's) at 14 px: the marks and the figure, then the tags, then the reactions, each parted by ' · '. (7) THE
+    FOOT: the kit's hairline above it (`border-top: 1px solid var(--oc-ink-hairline)`, as `.sg-fw-foot`); the vote drawn
+    as its mark and figure alone (the primitive's face taken off by the caller's style: no border, no fill, the foot's
+    14 px), its target 44 by 44, its handler, spoken name, title, pressed state, gold mark and disabled state
+    unchanged; the views and comments in the quiet ink; 'Copy link' in the links' form (the body's ink, underlined at
+    the grammar's offset, the foot's 14 px; was the small button's 11 px) at the right end. (8) THE LIST: two columns
+    beside the filters, one at 900 px and under, as before; rows 48 px apart, columns 32 (the kit's steps nearest the
+    chair's 44 and 32; was 24 both ways); the column fills its row and the foot takes the space left, so the feet of
+    one row stand level. A listing with no description, tags, marks or reactions draws no line for them (as before).
+    THE PLACEHOLDER while the list loads: the same `li.gx-card`, holding the plate's ring standing empty at 120 px (was
+    a boxed card of 280 px).
+NOTHING ELSE: no field added or removed, no request, nothing of `src/lib/gallery.js`, of the filters, tabs, search,
+sort, the sign-in, a settlement's own page or its comments; no button's form but the two the order names.
+WORDS, OLD BESIDE NEW (FOR THE OWNER'S VETO; the separators alone): the quiet line "Town, River Valley, 141 pop." ->
+"Town · River Valley · 141 pop."; the marks "Curated, Living world 62" -> "Curated · Living world 62"; the tags
+"council, trade" -> "council · trade"; the reactions "Well made 2, Good map 1" -> "Well made 2 · Good map 1". No other
+word, spoken name or title moved.
+RED FIRST: `tests/design/galleryListingForm.test.jsx` (new, eight cases: no box; the plate; the quiet line's separator;
+the description's place and type; the lines under it; the foot, the vote and 'Copy link'; the list's gaps; no empty
+line): RED ON THE PARENT 7 of 8 (the empty-line hold green there, as it must be); green after. THE PLANT: the plate's
+class taken off the figure: 2 red; restored, `GalleryListCard.jsx` sha256 equal (OK).
+`e2e/gallery-listing-form.spec.js` (new, a browser case under the repository's own config on the configured server,
+as `gallery-card-foot` is; the stub's own handler wrapped so three of its six listings carry a description, tags and
+a mark; five arms: the list and a hub at 1,440 and 390, and the list's placeholders while its answer is held back):
+no listing has a border, ground, shadow or padding; each picture in the plate's ring, 120 px; no writing on a listing
+under 14 px; the feet of a row level; no sideways scroll; each with its presence control (six listings; at 1,440 a row
+of two). RED ON THE PARENT 5 of 5 (in a scratch worktree at 02ffcbe99510); green after 5 of 5;
+`e2e/gallery-card-foot.spec.js` 4 of 4 after. Run through a scratch config pointing at the container's chromium, never
+committed.
+BY NAME AFTER: the gallery's own files (`galleryListingForm`, `galleryCardVote`, `galleryCardCountWord`,
+`galleryListGuards`, `galleryHubForm`, `galleryFoldMark`, `galleryPage`, `galleryFocusOrder`, `siteGrammarSheet`,
+`galleryHubPage`): 104 passed, 2 skipped (build-only). Every other file that names the list, the page or the hub (22
+files, among them `doorsCuresGalleryFilters`, `galleryListErrorSurface`, `useGalleryPageState`, `gallery`,
+`aboutSplit`, `errorCopyBaseline` and the one security case that mounts the page): 482 passed, 1 red, the tree's own
+(`doorSites.walker`, above). `tests/security`: NO LINE CHANGED.
+PICTURES for the seat's own eye (not pushed): the list at 1,440 and 390, looked at: no boxes; each picture in its
+ring; the long description cut after three lines with its ellipsis; the feet of each row on one hairline; 'Copy link'
+at the right end; no sideways scroll.
+FIRST PAINT: NOT MEASURED (no build made): this unit's changes stand in the Gallery's lazy chunk and its sheet alone.
+`tests/design` WHOLE after: 487 cases, RED 8 in 5 files, the join's own figure (GALLERY 11's close: 8, the same five files); none names the Gallery.
+
+### SIGNED BY THE SEAT (N-96), SITE-PAGE GALLERY 12
+
+- `tests/design/galleryListGuards.test.jsx`, two pins of the facts line: old 'outpost, river, 141 pop.' and 'Town, River
+  Valley, 141 pop.'; new with ' · '. Cause: the separator ordered by point (4).
+- `tests/design/galleryHubForm.test.jsx`: old `li.sg-card.gx-card`; new `li.gx-card`. Cause: the listing is no longer the
+  kit's boxed card (point (1)); the same fact (the list's own card in the list's columns) pinned.
+- `scripts/mutation-coverage-manifest.json`: one rationale row for the new case file, its red on the parent and plant.
+CHOICES, FOR THE CHAIR TO STRIKE: (1) the listing drops the kit's `.sg-card` class rather than overriding its box;
+(2) the vote's target is 44 by 44 (its width too), the mark at its left edge, its ink the foot's quiet ink; (3) 'Copy
+link' stays the shared primitive with its face taken off by the caller's style (as the applied line's 'Clear all'),
+not a new element; (4) a description's own paragraphs carry no margin inside the three lines; (5) the plate keeps the
+kit's own reading width (no override); (6) the placeholder is the plate's ring alone, empty, with no lines under it;
+(7) the description is cut after three lines in the serif (the order's figure) where it was two in Nunito.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -719,3 +805,12 @@ BY THIS RULING; (1) and (2) stand as ruled.
    COMMON-TWENTY-FIRST, its seating message and the chair's X entries newer than this close.
    AFTER THE CLOSE, BY THE CHAIR'S MESSAGE OF 18:41 UTC: (b2) BUILT (above): the fold's pair reversed to the ruled one
    (open '▾', folded '▴') and the 'Copy link' title removed.
+12. SITE-PAGE GALLERY 12 (seated 2026-12-15 at 02ffcbe99510, SECURITY CLASS) HOLDS ONE UNIT, THE OWNER'S ORDER OF 21:52
+   UTC: THE LISTING'S FORM (no box; the Founding Worlds' form), on the list and every hub. (a) THE BASE: DONE. (b) THE
+   FORM, the chair's eight points: BUILT AND PUSHED (above). THE CHAIR SHOWED THE OWNER THE EIGHT POINTS AT 22:01 UTC,
+   HIS TO STRIKE: a point he strikes reaches this lane by the chair's message or by an X entry; a successor's first act
+   is to fetch the record and read the X entries newer than 22:15 UTC on 2026-12-15 that name this seat or this lane,
+   and to build a strike red first, its pins moving in the same commit. NOT BUILT, NOT ORDERED: the visitor's page of
+   one settlement and its comments (X entry 9 (c): the next seat, after the Gallery's tip stands in group D); the word
+   pass; `GalleryCard.jsx`, left with no caller. THIS LANE MERGES NO JOIN: FIFTH JOIN D 2 takes the push when the chair
+   names it.

@@ -43,26 +43,34 @@
 .sg .gx-count { margin: 0 0 var(--space-4); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
 .sg .gx-count:focus { outline: 2px solid var(--sf-focus); outline-offset: 2px; }
 .sg .gx-results { min-width: 0; }
-.sg .gx-results .sg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sg .gx-results .sg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-7); } /* no box parts the listings: rows 48 px, columns 32 px (GALLERY 12) */
 .sg .gx-results .sg-notice { max-width: none; }
 .sg .gx-notice-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
 .sg .gx-notice-row p { margin: 0; }
 .sg .gx-more { margin: var(--space-6) 0 0; text-align: center; }
 
-/* the card: the tier's painting at the head of the card, then name, facts, figures */
-.sg .sg-card.gx-card { display: flex; flex-direction: column; padding: 0; min-width: 0; }
-.sg .gx-card .gx-pic { display: block; width: 100%; border-bottom: 1px solid var(--oc-ink-hairline); }
-.sg .gx-card-body { padding: var(--space-4) var(--space-5) var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
+/* the listing (SITE-PAGE GALLERY 12, the owner's order of 21:52 UTC on 2026-12-15): NO BOX, it lies on the paper as
+   Create's "Founding Worlds" entries do (foundingWorldsCards.css, `.sg-fw-col`): the picture in the kit's plate and
+   ring, the name, the quiet line, the prose in the body's serif cut after three lines, the quiet lines under it, and
+   the foot under the kit's hairline, level across a row (the column fills its row; the foot takes the space left) */
+.sg .gx-card { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+.sg .gx-card .sg-plate { margin: 0 0 var(--space-4); }
+.sg .gx-card .gx-pic { display: block; width: 100%; }
+.sg .gx-card-body { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
 .sg .gx-card h3 { margin: 0; overflow-wrap: anywhere; }
-.sg .sg-card.gx-card p { margin: 0; }
+.sg .gx-card p { margin: 0; }
 .sg .gx-card .sg-card-meta { margin: 0; }
-.sg .gx-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
-.sg .gx-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-/* the foot holds one row at every card width (SITE-PAGE GALLERY 11, unit (d)): the vote and 'Copy link' keep their
-   width, a count's words may break under its figure before anything leaves the row */
-.sg .gx-card .gx-foot { margin-top: auto; padding-top: var(--space-2); display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.sg .gx-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
+.sg .gx-desc { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sg .gx-desc > * { margin: 0; }
+/* the foot holds one row at every width: the vote and 'Copy link' keep their width, 'Copy link' at the right end */
+.sg .gx-card .gx-foot { margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--oc-ink-hairline);
+  display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .sg .gx-card .gx-foot > button { flex: none; }
-.sg .gx-ph { min-height: 280px; }
+.sg .gx-card .gx-foot > .gx-copy { margin-left: auto; }
+/* the placeholder while the list loads: the same form, the plate's ring standing empty at the picture's height */
+.sg .gx-ph .gx-ph-pic { height: 120px; }
 .sg .gx-nocase { text-transform: none; }
 .sg .gx-vote .gx-vote-n { font-weight: 600; }
 .sg .gx-vote[aria-pressed="true"] .gx-vote-n { font-weight: 900; text-decoration: underline 2px; text-underline-offset: 3px; }
