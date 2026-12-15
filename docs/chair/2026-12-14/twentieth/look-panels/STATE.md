@@ -1,10 +1,49 @@
-# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 2 now, LOOK PANELS 1 below it)
+# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 3 now, LOOK PANELS 2 and 1 below it)
 
 Seat: LOOK PANELS 1, a builder (security class, by guarantee) of the twentieth chair. Branch
 `lane/look-panels-2026-12-14`, made at the fifth join's tip `f6977b10a6c54f15faf19f79d9c02c151ca69727` (the join
 lane's tip read equal at seating). Start file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-PANELS-1.txt` on the
 chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15; CLOSED at 04:45 UTC on
 2026-12-15 at the seat's line, parts 1 to 3 pushed, part 4 not begun (it could not close whole inside the line).
+
+## LOOK PANELS 3 (the successor, seated at 07:12 UTC on 2026-12-15)
+
+Seat: LOOK PANELS 3, a builder (security class, by guarantee). Start file `prompts/START-LOOK-PANELS-3.txt` on the
+record at `3ec2b8f9ae19613113c374e005394f7c2add5b55` (its sha256 matched). THE TIP AT SEATING: the seating message
+named `ef82dbfd`; the lane stood at `86b272dabe169f84721ac1b2e52863a5577e079c` (the predecessor's last STATE commit
+above it, docs alone): a STOP at seating, RULED by the chair's message of 07:24 UTC: `86b272da` is the tip and the base.
+Mine, in this order (T-46 point 7, T-48 point 5 (c), the chair's message of 07:24 UTC): the first paint's cure, one try;
+the quotation's part (`CardVoice.jsx`); the shared Card's head and kicker lettering (the chair's message, point 3); the
+icon button's table by message; the card of a regeneration's changes; the small parts that are left; the share's
+panel only if the line holds; the plain pass (T-47 point 2, T-48 points 2 and 3) for the small parts' own words.
+
+### BASE (07:30 UTC)
+
+The lane read by name equal to HEAD at `86b272da`; checkout deepened; `npm ci` 0; the three gates: ratchet 0, strict
+domain 0, lint 0. The predecessor's base figures taken by name (N-96 (d)).
+
+### P3-1, THE FIRST PAINT'S CURE, ONE TRY (T-48 point 5 (c)): TRIED, RAW NOT UNDER; TO THE ONE SIGNING
+
+- THE CURE, as ruled: `primitives/Dialog.jsx` spreads the keys its new form and the map's old form share (the plate,
+  the head, a choice's tail, the field's tail) from four constants, each in the place it stood, so the map's old form
+  keeps every key, value and order. `DialogClose.jsx` shares no key between its two forms (the old is IconButton) and is
+  untouched. Named green: the 11 files naming the dialog, the door's test and walker, `lucideTotality`,
+  `deepCraftKillList`, `rawColorLiteral` (15 files, 150 cases).
+- THE MEASURE, by a scratch script outside the repository (the entry and its modulepreload files of `dist/index.html`;
+  raw, gzip 9, Brotli 11), `npm run build` on each tree; the script reproduces the predecessor's two rows exactly:
+
+| tree | raw | gzip | Brotli |
+|---|---|---|---|
+| the lane's base `fbfb2a8e` | 1,307,895 | 411,406 | 344,462 |
+| the predecessor's tip `a43fbeed0` | 1,307,899 | 411,421 | 344,445 |
+| after the cure (P3-1) | 1,307,899 | 411,410 | 344,428 |
+
+- THE CAUSE IN A LINE (by the masked proof, every hashed file name masked to one token, base against tip): seven of
+  the eight files are byte-equal; in the entry the preload index list of one lazy page (the admin's) gains one shared
+  lazy chunk's index (`,172`, four bytes) and other lists only reorder. NO CODE OF THE FIRST PAINT CHANGED: the shared
+  dialog is in a lazy chunk of its own, not in the first paint, so the predecessor's reading of the cause was wrong and
+  the cure could not move the raw figure. Raw +4 and gzip +4 against the base, Brotli -34. NOT TRIED AGAIN (the
+  release bar): the figures above go to the one signing (below).
 
 ## LOOK PANELS 2 (the successor, seated on 2026-12-15 at the lane's tip `fbfb2a8e449e4c90dbc8affbd2102dd999dbb209`)
 
@@ -244,40 +283,45 @@ What each part reads on a reader's page: parts 1 to 3 are mounted on no reader's
 
 ## FOR THE ONE SIGNING
 
-Nothing yet: no lazy chunk pin, size or sample moved. First paint: StateBadge's own bytes fell (the old kinds' three
+LOOK PANELS 3: THE FIRST PAINT, raw 1,307,895 to 1,307,899, gzip 411,406 to 411,410, Brotli 344,462 to
+344,428 (P3-1 above: one lazy page's preload index list gains one chunk's index; no first-paint code). LOOK PANELS 1:
+nothing yet: no lazy chunk pin, size or sample moved. First paint: StateBadge's own bytes fell (the old kinds' three
 colours each became one root ink); no sheet was added.
 
 ## NOT BUILT, BY NAME
 
 Parts 4 to 9 of the table, in that order. Toast (no importer).
 
-## RESUME PLAN
+## RESUME PLAN (LOOK PANELS 3, kept current at every push)
 
-A successor on another account starts alone from here. Read COMMON-TWENTIETH, `prompts/START-LOOK-PANELS-2.txt` and what
-it points to, and the chair's entries naming LOOK PANELS 2 (T-41 point 6, T-42 points 4 (c), (d), 5 (d), T-43 point 6
-(c) and after) on `lane/chair-2026-11-08`. Fetch this branch; `npm ci`; base figures above (N-96 (d)). DONE: P2-1, P2-2 (the dialog, and the card of next steps' close through it), P2-3a (the card); the close's reads (above). FIRST, THE STOP AT THE FIRST PAINT as the chair rules it (above: the cure proposed, or the signing). THE CHAIR'S
-MESSAGES OF 05:30 AND 06:07 UTC (T-45; read at the close, not begun, the line spent): P2-2 TAKEN; the launch dialog's
-"Close" SIGNED. THEN, IN THIS ORDER, BEFORE THE LIST BELOW: (i) THE QUOTATION'S PART `primitives/CardVoice.jsx` (T-45
-point 1 (b)): to the kit's quotation form as the look's samples draw a quoted line (the kit's one face and size for a
-quotation, never under the tab's own floor; no box, stripe or fill; every word, who is quoted and when it shows
-unchanged); MEASURE FIRST its callers by file with the size and face each draws today (People, Institutions, Power,
-Traditions); red first with one plant; each caller's test file by name before and after; the security folder's cases
-that mount a caller on a reader's page by name before and after, no line there changed. (ii) THE SHARED ICON BUTTON'S
-TABLE by message to the chair (file, mark, spoken name, the word the rule gives), its rows' count only. (iii) THE CARD
-OF A REGENERATION'S CHANGES `primitives/RegenerationDeltaCard.jsx` (mounted by the versions' comparison panel and the
-session notices): form alone, NO WORD MOVES (a file of the security folder names its words; its cases by name before
-and after). NEXT,
-in order, each a commit of its own, red first in `tests/components/lookPanels<Part>.test.jsx` with one plant:
-1. (DONE) THE DIALOG AND ITS CLOSE (`primitives/Dialog.jsx`, `DialogClose`): rebuilt once; the close prints "Close" (its spoken
-   name unchanged); the map's callers (`map/WorldMapOverlays.jsx`, `MapOverlay.jsx`, `map/AutoplacementConsent.jsx`,
-   `map/GatheredAdjudication.jsx`) keep the old form by the part's own option (`useIconsOn()` of
-   `primitives/IconsContext.js`, as LOOK SITE did for the button); `tests/lint/dialogExit.walker.test.js` names
-   DialogClose as the door. Pictures of two pages that are not a settlement's.
-2. THE SHARED SMALL PARTS, one commit a part: (card DONE) badge (then look at Home once), pill, disclosure, empty state,
-   bottom sheet, stat, THE SHARED ICON BUTTON (first a table by message of every caller: file, mark, spoken name, word),
-   then the card of next steps' close ("Close", in its own file if it draws its own; place, size and steps unchanged).
-3. THE SHARE'S PANEL (inline in `SettlementDetail.jsx` and `ShareToGallery.jsx`): form alone; the two security cases
-   naming `ShareToGallery` run by name before and after, never re-aimed.
-4. THE SUCCESSOR'S PROMPT. 5. THE CLOSE: `tests/lint` and `tests/design` whole once (base and tip by name); first paint's three
-   figures by the script of the close above (the entry and its modulepreload files of `dist/index.html`).
-Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; one line to the chair with the sha. No PR.
+A successor on another account starts alone from here. Read COMMON-TWENTIETH whole, `prompts/START-LOOK-PANELS-3.txt`
+and what it points to (`START-LOOK-PANELS-2.txt`, `START-LOOK-PANELS-1.txt`, `LOOK-ALL-COMMON.txt`), and of the chair's
+file T-46 point 7, T-47 point 2, T-48 points 2, 3 and 5 and every entry after T-48 naming this lane, on
+`lane/chair-2026-11-08`. Fetch this branch; `npm ci`; the base figures above (N-96 (d)). The first paint's script:
+build, then sum the entry and every `modulepreload` file of `dist/index.html` (raw, gzip level 9, Brotli quality 11).
+
+DONE: P2-1, P2-2, P2-3a (LOOK PANELS 2); P3-1, the first paint's cure, tried once, the figures to the one signing.
+NEXT, IN THIS ORDER, each a commit of its own pushed alone with one line to the chair, red first in
+`tests/components/lookPanels<Part>.test.jsx` with one plant (words: red first released, N-96 (c)):
+1. THE QUOTATION'S PART `primitives/CardVoice.jsx` (T-45 point 1 (b)): MEASURE FIRST BY MESSAGE, asking nothing: every
+   caller by file, the sizes and face it sets today, what each tab draws of it (People, Institutions, Power,
+   Traditions). Then to the kit's quotation form, never under the tab's floor of writing; no box, stripe or fill; NO
+   WORD MOVES; each caller's test file and the security folder's cases that mount a caller on a reader's page, by name
+   before and after, no line there changed.
+2. THE SHARED CARD'S HEAD AND KICKER (`primitives/Card.jsx`; the chair's message of 07:24 UTC, point 3): they set the
+   system's lettering, not the site's faces. Measure first; cure in the Card alone; name every page whose picture moves.
+3. THE SHARED ICON BUTTON'S TABLE by message (every caller: file, mark, spoken name, the word T-42 point 4 (c) gives):
+   THAT MESSAGE ENDS THE TURN; build as the chair rules it.
+4. THE CARD OF A REGENERATION'S CHANGES `primitives/RegenerationDeltaCard.jsx`: form alone, NO WORD MOVES (a security
+   file names its words: its cases by name before and after).
+5. THE SHARED SMALL PARTS THAT ARE LEFT, a part a commit: the badge (then look at Home once: the state's badge and the
+   population's badge both in the new form), the pill, the disclosure, the empty state, the bottom sheet, the stat.
+6. THE PLAIN PASS (T-47 point 2, T-48 points 2 and 3) for the small parts' own printed words, at 1,440 and 390, every
+   state: one table built at once by the rule, sent with its push, old beside new; HELD lines marked and not built. The
+   share's panel's words are HELD WHOLE: listed, none changed.
+7. ONLY IF THE LINE HOLDS: THE SHARE'S PANEL (form alone; the two security cases naming `ShareToGallery` by name before
+   and after, never re-aimed); THE SUCCESSOR'S PROMPT.
+8. THE CLOSE: `tests/lint` and `tests/design` whole once (beside 71 failed of 3,904); the first paint's three figures
+   old and new by the script above; STATE whole; FOR THE JOINER by name. Pictures by T-32 point 3 (the new form only,
+   the site's faces asserted by the names `src/index.css` gives them; none for the owner).
+Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
