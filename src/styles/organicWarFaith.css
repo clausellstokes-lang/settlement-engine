@@ -55,3 +55,32 @@
 .lk-faith-panel .lk-faith-upsell { font-size: var(--lk-t4); line-height: 1.45; margin: 0.6rem 0 0; }
 
 .lk-faith-page .lk-faith-realm { margin-top: 1.2rem; }
+
+/* ── WAR (LOOK WORLD B 2) ── */
+
+/* The page's blocks, parted by space, not by boxes; each block under its section head. */
+.lk-war-page .lk-war-block + .lk-war-block { margin-top: 1.2rem; }
+.lk-war-page .lk-war-state { margin: 0.1rem 0 0.2rem; }
+
+/* The war's record: a reading line a fact, its lead-in word in bold. */
+.lk-war-page .lk-war-line { font-size: var(--lk-t3); line-height: 1.5; color: var(--_ink-body); margin: 0.45rem 0 0; max-width: var(--lk-measure); }
+.lk-war-page .lk-war-strong { font-weight: 700; color: var(--_ink-strong); }
+.lk-war-page .lk-war-quiet { color: var(--_ink-secondary); }
+.lk-war-page .lk-war-cap { text-transform: capitalize; }
+
+/* The entries' inner lines: a treaty's terms and the detail lines (the courier, the fraying, the age, the open question). */
+.lk-war-page .lk-war-entry .lk-entry__desc > * + * { margin-top: 0.3rem; }
+.lk-war-page .lk-war-term { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); }
+.lk-war-page .lk-war-note { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-secondary); }
+
+/* The DM truth: the kit's small fold under the unit's lines. */
+.lk-war-page .lk-war-truth { margin-top: 0.45rem; }
+.lk-war-page .lk-war-truth .lk-fold__summary { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
+
+/* The beliefs: one reading line a neighbour. */
+.lk-war-page .lk-war-belief { margin-top: 0.3rem; }
+
+/* The teaser: no card of its own; the launch skin (the pill, the mark) is drawn by its own parts. */
+.lk-war-page .lk-war-teaser { margin: 0; }
+.lk-war-page .lk-war-teaser__words { font-size: var(--lk-t3); line-height: 1.6; color: var(--_ink-body); max-width: var(--lk-measure); }
+.lk-war-page .lk-war-dormant { margin-top: 1rem; }

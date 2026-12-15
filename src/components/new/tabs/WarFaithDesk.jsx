@@ -58,7 +58,6 @@ import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.j
 import { tierNounFor } from '../../../domain/display/stateProse/weaveBlock.js';
 import { publicProseOf } from '../../../domain/display/publicProse.js';
 import { FALL_SENTENCE, faithPanelModel } from '../../settlement/faithPanelModel.js';
-import { FS, MUTED, sans } from '../../theme.js';
 import { pickKeyOf } from '../../../domain/display/pickKey.js';
 // THE KIT'S PROSE (LOOK WORLD B 1, 2026-12-15): ProseBlock's own weave and mentions, each link in the look's form, as
 // the rebuilt ledgers draw a desk position (ResourcesLedger.jsx :: LedgerLines).
@@ -305,12 +304,11 @@ export function WarDormantNote({ desk, fallback }) {
   // With no corpus line and no fallback (the War tab's launch teaser stands above it, X-7b),
   // the position prints nothing rather than an empty box.
   if (!drawn?.sentence && !fallback) return null;
+  // THE KIT'S ITALIC PROSE (LOOK WORLD B 2): the note's words, unchanged, with no box of their own, as the desk's other
+  // positions draw.
   return (
-    <div data-testid="war-dormant" style={{
-      padding: 24, textAlign: 'center', color: MUTED, fontFamily: sans,
-      fontSize: FS.sm, lineHeight: 1.6,
-    }}>
-      {drawn?.sentence || fallback}
+    <div data-testid="war-dormant" className="lk-warfaith-desk lk-war-dormant">
+      <p className="lk-i lk-warfaith-prose">{drawn?.sentence || fallback}</p>
     </div>
   );
 }

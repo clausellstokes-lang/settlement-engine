@@ -40,3 +40,31 @@ WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT:
 Every control and function stays: the fold of what the faith touches opens and shuts on a press and prints its list
 only while open; the upsell's verb (where it is drawn) opens the pricing moment; the realm pantheon still mounts for
 the owning premium maker alone; every creed's share keeps its spoken name ("<name> adherent share N percent").
+
+## War (`src/components/new/tabs/WarTab.jsx`, and the desk's dormant note in `WarFaithDesk.jsx`) (LOOK WORLD B 2)
+
+A walk of the tab, old against new (seven towns, the four faces, the fold shut and open: 56 walks), prints the same
+letters in the same order on every one. On a reader's face the tab prints what it printed (the launch teaser's mark).
+
+What changes for a person: on the maker's page the War tab is set as a page of the book, like the rebuilt tabs. Each
+block (the war, the wars, muster and condition, units abroad, the treaties, what the town believes of its neighbours) is
+a section under its plain head; each war, the host abroad and each treaty is an entry, its state said once as the
+clerk's word beside its name; "DM truth" is the kit's fold, shut until pressed. No boxes, stripes, coloured words or
+icons; every word stays. The launch teaser keeps its words, its pill and its mark.
+
+Words that moved, old beside new: NONE. (The entry sets a space before its clerk's word; the heads that were set in
+capitals by their box's style are the same words in the kit's head.)
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT:
+
+| The old tab | The new tab |
+|---|---|
+| A card round the war block with a red left stripe; a card round each war, the host abroad, each treaty and each belief; a tinted box round the DM truth; a card round the launch teaser | None: the paper, with space and the kit's hairlines between entries |
+| Red, gold and green on the block's label and state, the lead-ins ("Under siege.", "Deployed.", "Occupied."), "Attacking" and "Defending", "Beside:" and "Against:", the word's age band, a treaty's compliance and a fraying term, the fraying line, a weakened army's condition, the occupier's two clauses, the beliefs' label and "DM truth" | The same words in the page's inks; each state the kit's clerk's word (its one rubric ink) |
+| The state words set at the far right of their card's top line | Beside the name, as the clerk's word |
+| The block labels in small capitals by their box's style ("WAR", "MUSTER & CONDITION") | The same words as the kit's section heads |
+| The dormant note centred in a padded box | The kit's italic prose, under the teaser |
+| Sizes floored for a phone by the old scale | The kit's five sizes |
+
+Every control and function stays: "DM truth" opens and shuts on a press and is drawn only on the maker's own page, as
+before; the beliefs are drawn only there, as before; every name a sentence carries links as it did.

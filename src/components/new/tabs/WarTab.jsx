@@ -31,6 +31,14 @@
  *
  * Treaties (TreatyBlock) move here whole from WarFaithTab. Faith is the FAITH
  * tab's job — this file reads NO deity data.
+
+ *
+ * SET IN THE KIT'S DEVICES (LOOK WORLD B 2, 2026-12-15; the owner's order of 2026-12-14, "new look please"). Rebuilt in
+ * place: its props, its exports, its derivations (readWarPicture, warPictureFlags, warTabHasContent and the martial
+ * banners, unchanged here) and its callers are as they were; it prints the words it printed. THE FORMS: the page the kit's
+ * page; each block a section head, its state the clerk's word; each war, the unit abroad and each treaty the kit's entry;
+ * the DM truth the kit's fold; the desk's paragraphs the kit's italic prose. The launch teaser keeps its words and its
+ * launch skin (the pill, the mark) as they are.
  */
 
 import { tokenCase } from '../labelLadder.js';
@@ -53,8 +61,10 @@ import { hasMartialRecord, readinessOf, experienceOf, rustOf } from '../../../do
 // disagree about whether this town has a patron. Only that BOOLEAN is taken: no deity name,
 // no axis, no rank reaches this file, so the header's claim above still holds exactly.
 import { faithPanelModel } from '../../settlement/faithPanelModel.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicWarFaith.css';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { SectionHead, Entry, ClerksWord, Fold } from '../../organic/Devices.jsx';
 import AvailableAtLaunchPill from '../../primitives/AvailableAtLaunchPill.jsx';
 import UnderDevelopmentMark from '../../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
@@ -66,26 +76,13 @@ import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
 import {
   WarDormantNote, WarStandingLines, WarTreatyLines, warFaithDeskRungs,
 } from './WarFaithDesk.jsx';
-import { FLUSH, FLUSH_RULED } from '../../../design/flush.js';
-import {
-  FS, MUTED, BODY, BORDER, BORDER2, CARD, CARD_ALT, INK, RED, GOLD, GREEN, SECOND, sans,
-} from '../../theme.js';
 
-function Line({ strong, tone = BODY, children }) {
-  const mobile = useIsMobile();
+/** A line of the war's record: its lead-in word in bold, the sentence after it (the kit's reading line). */
+function Line({ strong, children }) {
   return (
-    <div style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5, marginBottom: 5 }}>
-      {strong && <strong style={{ color: tone }}>{strong} </strong>}{children}
-    </div>
-  );
-}
-
-function Eyebrow({ color = SECOND, children }) {
-  const mobile = useIsMobile();
-  return (
-    <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 8 }}>
-      {children}
-    </div>
+    <p className="lk-war-line">
+      {strong && <strong className="lk-war-strong">{strong} </strong>}{children}
+    </p>
   );
 }
 
@@ -117,18 +114,20 @@ export function martialCrisisBanners(settlement) {
  * when `warTabHasContent` is false it shows the estate's launch idiom (the "Available at
  * launch" pill) and one short paragraph in the owner's sense. No controls, no explainer.
  * (LockedDestination itself always renders a purchase button, so the pill is used bare.)
+ * IN THE KIT (LOOK WORLD B 2): the paragraph is the kit's reading line with no card of its own; THE LAUNCH WORDS AND
+ * THE LAUNCH SKIN (the pill, the mark) ARE KEPT AS THEY ARE, each its own part, untouched.
  */
 function WarLaunchTeaser({ name }) {
-  const mobile = useIsMobile();
   // THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (a)): while the Realm
   // is closed the pill is not drawn and the mark ends the paragraph; the paragraph then keeps
   // no gap for the pill. Opened, the teaser is as before. While closed the mark stands alone
   // in the paragraph (N-110 point 5 (b): the sentence beside the mark goes).
   const realmClosed = doorClosed(DOOR.REALM);
   return (
-    <div data-testid="war-teaser" style={{ background: CARD, border: `1px solid ${BORDER}`, padding: '14px 16px', ...FLUSH }}>
+    <div data-testid="war-teaser" className="lk-war-teaser">
       {!realmClosed && <AvailableAtLaunchPill />}
-      <p style={{ margin: realmClosed ? 0 : '8px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.6 }}>
+      {/* The paragraph's own gap is kept as it stood (no room kept for a pill that is not drawn). */}
+      <p className="lk-war-teaser__words" style={{ margin: realmClosed ? 0 : '8px 0 0' }}>
         {!realmClosed && `From here you raise ${name}'s troops, send them out, call them home, and read what they report back.`}
         <UnderDevelopmentMark doors={DOOR.REALM} />
       </p>
@@ -138,24 +137,17 @@ function WarLaunchTeaser({ name }) {
 
 /** The war half — pure OUR light war read-models (moved verbatim from WarFaithTab). */
 function WarBlock({ war, nameFor, unitAbroad = false }) {
-  const mobile = useIsMobile();
   const { status, exhaustionRaw, exhaustionBand, mobilization, occupied, holdings } = war;
   const besieged = status?.besiegedBy?.length > 0;
   const deploying = status?.besiegingTargets?.length > 0;
   const statusLabel = besieged ? 'Under siege' : deploying ? 'On campaign' : occupied ? 'Occupied' : 'At war';
-  const statusColor = besieged || occupied ? RED : deploying ? GOLD : MUTED;
   return (
-    <div data-testid="war-block" style={{
-      background: CARD, border: `1px solid ${BORDER}`, borderLeft: `3px solid ${RED}`,
-      padding: '12px 14px', ...FLUSH,
-    }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
-        <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: RED, textTransform: 'uppercase', letterSpacing: '0.07em' }}>War</span>
-        <span style={{ marginLeft: 'auto', fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: statusColor }}>{statusLabel}</span>
-      </div>
+    <section data-testid="war-block" className="lk-war-block">
+      <SectionHead>War</SectionHead>
+      <p className="lk-war-state"><ClerksWord>{statusLabel}</ClerksWord></p>
 
       {besieged && (
-        <Line strong="Under siege." tone={RED}>
+        <Line strong="Under siege.">
           {status.besiegedBy.length >= 2
             ? `A coalition of ${status.besiegedBy.map(nameFor).join(', ')} holds the walls.`
             : `${nameFor(status.besiegedBy[0])} lays siege.`}
@@ -164,7 +156,7 @@ function WarBlock({ war, nameFor, unitAbroad = false }) {
       {/* THE DEPLOYMENT IS TOLD ONCE (chair ruling W6): when the units-abroad entry renders,
           it owns the column's position and condition, so this line stands down. */}
       {deploying && !unitAbroad && (
-        <Line strong="Deployed." tone={GOLD}>
+        <Line strong="Deployed.">
           An army is abroad, besieging {status.besiegingTargets.map(nameFor).join(', ')}; the home garrison is thinned while it campaigns.
         </Line>
       )}
@@ -172,42 +164,41 @@ function WarBlock({ war, nameFor, unitAbroad = false }) {
         <Line strong="Mobilization.">
           {mobilization.phrase}
           {mobilization.ticksToDeploy > 0 && (
-            <span style={{ color: MUTED }}>{` Roughly ${tickDurationLabel(mobilization.ticksToDeploy)} from marching.`}</span>
+            <span className="lk-war-quiet">{` Roughly ${tickDurationLabel(mobilization.ticksToDeploy)} from marching.`}</span>
           )}
         </Line>
       )}
       {occupied && (
-        <Line strong="Occupied." tone={RED}>
+        <Line strong="Occupied.">
           Held by {occupied.occupierName}, {occupied.statePhrase}
-          <span style={{ color: MUTED }}>{`; the population is ${occupied.resistancePhrase}.`}</span>
+          <span className="lk-war-quiet">{`; the population is ${occupied.resistancePhrase}.`}</span>
         </Line>
       )}
       {holdings && (
         <Line strong="Occupier.">
           Holds {holdings.holds.map(h => h.name).join(', ')}
-          {holdings.stretchedThin && <span style={{ color: RED }}>{', stretched thin holding them'}</span>}
-          {!holdings.stretchedThin && holdings.strengthened && <span style={{ color: GREEN }}>{', they now pay for themselves'}</span>}.
+          {holdings.stretchedThin && <span>{', stretched thin holding them'}</span>}
+          {!holdings.stretchedThin && holdings.strengthened && <span>{', they now pay for themselves'}</span>}.
         </Line>
       )}
       {exhaustionRaw > 0 && (
         <Line strong="War-weary.">
           {exhaustionBand}
-          {exhaustionBand === 'near peace' && <span style={{ color: MUTED }}>. The worst of the fighting is over; this realm leans toward peace.</span>}
-          {exhaustionBand === 'exhausted' && <span style={{ color: MUTED }}>. Sustained fighting is pushing it to sue for peace.</span>}
+          {exhaustionBand === 'near peace' && <span className="lk-war-quiet">. The worst of the fighting is over; this realm leans toward peace.</span>}
+          {exhaustionBand === 'exhausted' && <span className="lk-war-quiet">. Sustained fighting is pushing it to sue for peace.</span>}
         </Line>
       )}
-    </div>
+    </section>
   );
 }
 
 /** The live named wars this settlement stands in — allies and enemies from the
  *  war edges themselves (coalition joiners fold onto the origin pair; the typed
- *  casus rides each row's derived line). */
+ *  casus rides each row's derived line). Each war the kit's entry, its side the clerk's word. */
 function WarsBlock({ wars, sid, nameFor }) {
-  const mobile = useIsMobile();
   return (
-    <div data-testid="war-wars" style={FLUSH_RULED}>
-      <Eyebrow color={RED}>{wars.length === 1 ? 'The war' : 'The wars'}</Eyebrow>
+    <section data-testid="war-wars" className="lk-war-block">
+      <SectionHead>{wars.length === 1 ? 'The war' : 'The wars'}</SectionHead>
       {wars.map((war) => {
         const onAttack = war.participants.includes(sid);
         const allies = onAttack
@@ -215,22 +206,16 @@ function WarsBlock({ wars, sid, nameFor }) {
           : [];
         const enemies = onAttack ? [nameFor(war.defenderId)] : war.participants.map(nameFor);
         return (
-          <div key={war.key} style={{ border: `1px solid ${BORDER}`, background: CARD, padding: '10px 12px', marginBottom: 8 }}>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-              <strong style={{ color: INK, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800 }}>{war.name}</strong>
-              <span style={{ marginLeft: 'auto', color: onAttack ? GOLD : RED, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 800 }}>
-                {onAttack ? 'Attacking' : 'Defending'}
-              </span>
-            </div>
-            {war.line && <div style={{ color: SECOND, fontSize: proseFontSize(FS.xxs, mobile), fontStyle: 'italic', lineHeight: 1.5, marginTop: 3 }}>{war.line}</div>}
-            <div style={{ color: BODY, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.5, marginTop: 4 }}>
-              {allies.length > 0 && (<span><strong style={{ color: GREEN }}>Beside:</strong> {allies.join(', ')} · </span>)}
-              <strong style={{ color: RED }}>Against:</strong> {enemies.join(', ')}
-            </div>
-          </div>
+          <Entry key={war.key} className="lk-war-entry" name={war.name} word={onAttack ? 'Attacking' : 'Defending'}>
+            {war.line && <p className="lk-i">{war.line}</p>}
+            <p>
+              {allies.length > 0 && (<span><strong className="lk-war-strong">Beside:</strong> {allies.join(', ')} · </span>)}
+              <strong className="lk-war-strong">Against:</strong> {enemies.join(', ')}
+            </p>
+          </Entry>
         );
       })}
-    </div>
+    </section>
   );
 }
 
@@ -256,22 +241,22 @@ function readinessWords(readiness01) {
  *  town's own martial condition. Every row self-gates on its data existing. */
 function MusterBlock({ musterLine, armyStatus, martial }) {
   return (
-    <div data-testid="war-muster" style={FLUSH_RULED}>
-      <Eyebrow>Muster &amp; condition</Eyebrow>
+    <section data-testid="war-muster" className="lk-war-block">
+      <SectionHead>Muster &amp; condition</SectionHead>
       {musterLine && <Line strong="Marched out.">{musterLine}</Line>}
       {armyStatus && (
-        <Line strong="Condition." tone={armyStatus.weakened ? RED : BODY}>
+        <Line strong="Condition.">
           Before {armyStatus.targetName}: {armyStatus.remainingPhrase}
-          {armyStatus.conditionPhrase && <span style={{ color: MUTED }}>{`; ${armyStatus.conditionPhrase}`}</span>}.
+          {armyStatus.conditionPhrase && <span className="lk-war-quiet">{`; ${armyStatus.conditionPhrase}`}</span>}.
         </Line>
       )}
       {martial && (
         <Line strong="The town under arms.">
           {`This settlement stands ${martial.readinessWord}; its soldiery is ${martial.experience.word}`}
-          <span style={{ color: MUTED }}>{`: ${martial.experience.note}.`}</span>
+          <span className="lk-war-quiet">{`: ${martial.experience.note}.`}</span>
         </Line>
       )}
-    </div>
+    </section>
   );
 }
 
@@ -282,67 +267,59 @@ const ROLE_WORD = Object.freeze({
   [ARMY_ROLES.CONVOY]: 'carried by sea toward',
   [ARMY_ROLES.BLOCKADE]: 'blockading',
 });
-const STALENESS_TONE = Object.freeze({ current: GREEN, aging: GOLD, stale: RED });
 
 /** One unit entry: the believed position + staleness band + source grade, with the
- *  DM-truth disclosure showing the true picture and the divergence. */
+ *  DM-truth disclosure showing the true picture and the divergence. The kit's entry, its band the clerk's word, the
+ *  DM truth the kit's fold (shut, as the old disclosure was). */
 function UnitEntry({ unit, includeGroundTruth, armyStatus = null }) {
-  const mobile = useIsMobile();
   const { roleWord, destName, believedAt, trueAt, staleness, stalenessBand, arrivedWord } = unit;
   return (
-    <article data-testid="war-unit" style={{ border: `1px solid ${BORDER}`, background: CARD, padding: '10px 12px', marginBottom: 8 }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-        <strong style={{ color: INK, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800 }}>The host, {roleWord} {destName}</strong>
-        <span data-testid="war-unit-staleness" style={{ marginLeft: 'auto', color: STALENESS_TONE[stalenessBand] || MUTED, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 800, whiteSpace: 'nowrap' }}>
-          Word {stalenessBand}
-        </span>
-      </div>
-      <div style={{ color: BODY, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.5, marginTop: 4 }}>
+    <Entry testId="war-unit" className="lk-war-entry" name={<>The host, {roleWord} {destName}</>}
+      word={<span data-testid="war-unit-staleness">Word {stalenessBand}</span>}>
+      <p>
         {arrivedWord
           ? arrivedWord
-          : <>Believed {believedAt.same ? 'at' : 'near'} <strong style={{ color: INK }}>{believedAt.name}</strong>.</>}
-      </div>
+          : <>Believed {believedAt.same ? 'at' : 'near'} <strong className="lk-war-strong">{believedAt.name}</strong>.</>}
+      </p>
       {/* The army's condition before its target, moved here from Muster (W6): one entry. */}
       {armyStatus && (
-        <div data-testid="war-unit-condition" style={{ color: armyStatus.weakened ? RED : BODY, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.5, marginTop: 3 }}>
-          <strong>Condition.</strong> {armyStatus.remainingPhrase}
-          {armyStatus.conditionPhrase && <span style={{ color: MUTED }}>{`; ${armyStatus.conditionPhrase}`}</span>}.
-        </div>
+        <p data-testid="war-unit-condition">
+          <strong className="lk-war-strong">Condition.</strong> {armyStatus.remainingPhrase}
+          {armyStatus.conditionPhrase && <span className="lk-war-quiet">{`; ${armyStatus.conditionPhrase}`}</span>}.
+        </p>
       )}
-      <div style={{ color: SECOND, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 700, marginTop: 3 }}>
+      <p className="lk-war-note">
         {staleness > 0
           ? `Last credible word, ${tickDurationLabel(staleness)} old. The courier line home is cut.`
           : 'Fresh word. The courier line home holds.'}
-      </div>
+      </p>
       {includeGroundTruth && (
-        <details style={{ marginTop: 8, border: `1px solid ${BORDER2}`, background: CARD_ALT, overflow: 'hidden' }}>
-          <summary style={{ cursor: 'pointer', padding: '5px 9px', color: GOLD, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900 }}>
-            DM truth
-          </summary>
-          <div data-testid="war-unit-truth" style={{ padding: '7px 9px', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.5 }}>
-            <div><strong style={{ color: INK }}>Where it truly stands:</strong> {trueAt.name}.</div>
-            {trueAt.name !== believedAt.name ? (
-              <div style={{ color: SECOND }}>
-                <strong style={{ color: INK }}>The gap:</strong>{' '}
-                {`The town believes the host ${believedAt.same ? 'at' : 'near'} ${believedAt.name}; in truth it stands at ${trueAt.name}.`}
-              </div>
-            ) : (
-              <div style={{ color: SECOND }}>The believed picture holds true.</div>
-            )}
-          </div>
-        </details>
+        <div className="lk-war-truth">
+          <Fold summary="DM truth">
+            <div data-testid="war-unit-truth">
+              <p><strong className="lk-war-strong">Where it truly stands:</strong> {trueAt.name}.</p>
+              {trueAt.name !== believedAt.name ? (
+                <p>
+                  <strong className="lk-war-strong">The gap:</strong>{' '}
+                  {`The town believes the host ${believedAt.same ? 'at' : 'near'} ${believedAt.name}; in truth it stands at ${trueAt.name}.`}
+                </p>
+              ) : (
+                <p>The believed picture holds true.</p>
+              )}
+            </div>
+          </Fold>
+        </div>
       )}
-    </article>
+    </Entry>
   );
 }
 
 /** DM-only: what this town privately believes of its neighbours (settlementBeliefs —
  *  fail-closed player projection, so this renders under includeGroundTruth alone). */
 function BeliefsBlock({ beliefs }) {
-  const mobile = useIsMobile();
   return (
-    <div data-testid="war-beliefs" style={FLUSH_RULED}>
-      <Eyebrow color={GOLD}>DM · what this town believes of its neighbours</Eyebrow>
+    <section data-testid="war-beliefs" className="lk-war-block">
+      <SectionHead>DM · what this town believes of its neighbours</SectionHead>
       {beliefs.map((b) => {
         // BOTH OF THESE ARE BAND WORDS, and they are named as words here.
         // settlementBeliefs returns `confidence`/`staleness` already banded
@@ -356,26 +333,26 @@ function BeliefsBlock({ beliefs }) {
         const confidenceWord = b.confidence;
         const stalenessWord = b.staleness;
         return (
-          <div key={b.subjectId} style={{ border: `1px solid ${BORDER}`, background: CARD, padding: '8px 10px', marginBottom: 6 }}>
-            <span style={{ color: INK, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800 }}>{b.subjectName}</span>
-            <span style={{ color: BODY, fontSize: chromeFontSize(FS.xxs, mobile) }}>{`: believed ${b.believed.strengthWord}, ${b.believed.readinessWord}`}</span>
-            <span style={{ color: MUTED, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 700 }}>
+          <div key={b.subjectId} className="lk-war-line lk-war-belief">
+            <span className="lk-war-strong">{b.subjectName}</span>
+            <span>{`: believed ${b.believed.strengthWord}, ${b.believed.readinessWord}`}</span>
+            <span className="lk-war-quiet">
               {` · ${confidenceWord} · ${stalenessWord}${b.agoTicks > 0 ? `, heard ${tickDurationLabel(b.agoTicks)} ago` : ''}`}
             </span>
           </div>
         );
       })}
-    </div>
+    </section>
   );
 }
 
 /** The treaty half — the settlement's treaties as documents (W-PEACE-3 §13), moved
- *  verbatim from WarFaithTab. */
+ *  verbatim from WarFaithTab. Each document the kit's entry: its title, its role and its compliance as the clerk's word,
+ *  in the old order. */
 function TreatyBlock({ treaties, sid }) {
-  const mobile = useIsMobile();
   return (
-    <div data-testid="treaty-block" style={FLUSH_RULED}>
-      <Eyebrow>{treaties.length === 1 ? 'Treaty' : 'Treaties'}</Eyebrow>
+    <section data-testid="treaty-block" className="lk-war-block">
+      <SectionHead>{treaties.length === 1 ? 'Treaty' : 'Treaties'}</SectionHead>
       {treaties.map((doc) => {
         // THE ROLE WORD COMES FROM THE LEDGER'S OWN ORIENTATION (chair ruling
         // CR-WR10-G): the read-model carries the closed word for each side of
@@ -384,30 +361,26 @@ function TreatyBlock({ treaties, sid }) {
         const role = doc.victorId === sid ? `as ${doc.receiverRole || 'victor'}`
           : doc.loserId === sid ? `as ${doc.giverRole || 'the bound party'}` : 'as a party';
         return (
-          <div key={doc.pairKey} style={{ border: `1px solid ${BORDER}`, background: CARD, padding: '10px 12px', marginBottom: 8 }}>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
-              <strong style={{ color: BODY, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800 }}>{doc.title}</strong>
-              <span style={{ color: MUTED, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 700 }}>{role}</span>
-              <span style={{ marginLeft: 'auto', color: doc.complianceState === 'defaulted' ? RED : doc.complianceState === 'strained' ? GOLD : GREEN, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 800 }}>{tokenCase(doc.complianceState)}</span>
-            </div>
+          <Entry key={doc.pairKey} className="lk-war-entry" name={doc.title}
+            particulars={<>{role} <ClerksWord>{tokenCase(doc.complianceState)}</ClerksWord></>}>
             {doc.termLines.map((term) => (
-              <div key={term.type} style={{ fontSize: proseFontSize(FS.xxs, mobile), color: BODY, lineHeight: 1.5, marginBottom: 3 }}>
-                <strong style={{ color: term.fraying ? RED : BODY, textTransform: 'capitalize' }}>{term.label}</strong>
-                <span style={{ color: MUTED }}>{term.yearsRemaining > 0 ? ` · ${term.yearsRemaining}y left` : ' · lapsing'}</span>
-                <span style={{ color: SECOND, fontStyle: 'italic' }}>{` · ${term.strainLine}`}</span>
-              </div>
+              <p key={term.type} className="lk-war-term">
+                <strong className="lk-war-strong lk-war-cap">{term.label}</strong>
+                <span className="lk-war-quiet">{term.yearsRemaining > 0 ? ` · ${term.yearsRemaining}y left` : ' · lapsing'}</span>
+                <span className="lk-i">{` · ${term.strainLine}`}</span>
+              </p>
             ))}
-            {doc.frayingLine && <div style={{ color: RED, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 700, marginTop: 4 }}>{doc.frayingLine}</div>}
+            {doc.frayingLine && <div className="lk-war-note">{doc.frayingLine}</div>}
             {/* GR-0 the longevity voice — null while the lifecycle-voice flag is dark. */}
-            {doc.ageLine && <div style={{ color: SECOND, fontSize: chromeFontSize(FS.pico, mobile), fontStyle: 'italic', marginTop: 4 }}>{doc.ageLine}</div>}
+            {doc.ageLine && <div className="lk-war-note lk-i">{doc.ageLine}</div>}
             {/* GR-4b-iii-b the open-question dossier line — same block as the realm panel. */}
             {doc.successionLines.map((line, index) => (
-              <div key={`${index}:${line}`} data-testid="treaty-succession-question-line" style={{ color: SECOND, fontSize: chromeFontSize(FS.pico, mobile), fontStyle: 'italic', marginTop: 4 }}>{line}</div>
+              <div key={`${index}:${line}`} data-testid="treaty-succession-question-line" className="lk-war-note lk-i">{line}</div>
             ))}
-          </div>
+          </Entry>
         );
       })}
-    </div>
+    </section>
   );
 }
 
@@ -660,17 +633,17 @@ export default function WarTab({ settlement, saveId = null, playerView = false, 
   };
 
   return (
-    <div data-testid="war-tab" style={{ padding: '12px 14px', fontFamily: sans }}>
+    <Surface as="article" className="lk-page lk-war-page" data-testid="war-tab">
       {hasWar && <WarBlock war={war} nameFor={nameFor} unitAbroad={!!war.unit} />}
       {war && war.wars.length > 0 && <WarsBlock wars={war.wars} sid={sid} nameFor={nameFor} />}
       {hasMuster && (war.musterLine || war.martial || (war.armyStatus && !war.unit)) && (
         <MusterBlock musterLine={war.musterLine} armyStatus={war.unit ? null : war.armyStatus} martial={war.martial} />
       )}
       {war && war.unit && (
-        <div data-testid="war-units" style={FLUSH_RULED}>
-          <Eyebrow>Units abroad, as this town believes</Eyebrow>
+        <section data-testid="war-units" className="lk-war-block">
+          <SectionHead>Units abroad, as this town believes</SectionHead>
           <UnitEntry unit={war.unit} includeGroundTruth={includeGroundTruth} armyStatus={war.armyStatus} />
-        </div>
+        </section>
       )}
       {/* ── war.standing (DS-WAR-1) — only the lenses the war block's datum lines do not
           already state (chair ruling W3), UNDER the martial facts it couples (the block law,
@@ -689,6 +662,6 @@ export default function WarTab({ settlement, saveId = null, playerView = false, 
         // line is replaced by the teaser, X-7b).
         <WarDormantNote desk={deskProse} />
       )}
-    </div>
+    </Surface>
   );
 }

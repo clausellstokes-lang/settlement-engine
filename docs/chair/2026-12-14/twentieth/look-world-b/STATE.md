@@ -1,11 +1,127 @@
-# LOOK WORLD B 1: STATE
+# LOOK WORLD B: STATE (LOOK WORLD B 2, the successor; LOOK WORLD B 1's record kept below)
+
+The lane `lane/look-world-b-2026-12-14`. LOOK WORLD B 2, a builder of the twentieth chair, SECURITY CLASS, by guarantee,
+seated at 04:32 UTC on 2026-12-15 at `9b1f297e32734ef1caadc6590eb8690db23cc405` (LOOK WORLD B 1's close). Start file:
+`docs/chair/2026-12-14/twentieth/prompts/START-LOOK-WORLD-B-2.txt` on the chair's record at `67c5e96adfd8`, sha256
+`d0c01468...cd1b54b`, matched. Written 05:02 UTC on 2026-12-15.
+
+## LOOK WORLD B 2: WHERE IT STANDS
+
+- UNIT 1, THE BASE (04:44 UTC), sent to the chair. `npm ci`; the three gates exit 0. War's files by name (the RESUME
+  PLAN's step 3 list, and every other file that names the tab, its desk or its registers): 37 files, 1,101 cases, 1,079
+  green, 22 red in 9 files, every red the base's: `phoneChromeFloor.census` 2, `dossierDeviceCeilings` 1,
+  `dossierWordsHold` 1, `nameListColumns` 2, `proseNumerics` 2, `economyReadModelCoverage` 1, `observedShapeReaders` 6,
+  `presumptionClasses` 1, `tuningRegister` 6. The one security file that mounts the tab
+  (`tests/security/houseChosenClausesOnPlayersPage.test.jsx`) green.
+- UNIT 2, WAR: BUILT WHOLE in this commit (below).
+- UNIT 3 (the section heads' addresses), UNIT 4 (the rule of thirty-six), UNIT 5 (pictures, the table), UNIT 7 (the
+  close): NOT YET. RUMORS AND NEWS: NOT BEGUN (the chair's record says when).
+
+## WAR, THE MEASURE AND THE BUILD
+
+THE FACES: `WarTab.jsx` is mounted by the dossier's tab switch (`OutputContainer.jsx`, through `dossierLazyTabs.js`) on
+the maker's page, the maker's player view, a reader's public page and the players' page. On the maker's page it draws
+the war picture from the owning campaign the store holds. On every reader's face (`playerView` or `publicDossier`) it
+reads no campaign of the store's (N-16), so it draws the launch teaser and, where the desk speaks, the dormant note; the
+DM truth and the beliefs are drawn only under `!playerView && !publicDossier`, as before. No other surface mounts the
+tab or any part it draws: `WarFaithDesk.jsx`'s war wrappers (`WarStandingLines`, `WarTreatyLines`, `WarDormantNote`) are
+the tab's alone (a test file renders the first two), so `WarDormantNote` is rebuilt in place; the desk's Faith parts are
+not touched. THE PAID DOOR: the desk's one gated call `warFaithDeskRungs` (public, every rung silent; the tab passes no
+public site), untouched; the teaser's door `doorClosed(DOOR.REALM)`, untouched in its place.
+
+THE BLOCKS, each with its device: the page the kit's page (`Surface`, `lk-page lk-war-page`); the war block a section
+head "War" with its state ("Under siege", "On campaign", "Occupied", "At war") the clerk's word under it, its facts
+reading lines with their bold lead-in; the wars a section head, each war an entry, its side the clerk's word, its casus
+in italic, "Beside: ... · Against: ..." as before; muster and condition a section head and reading lines; the unit abroad
+a section head and an entry (its band the clerk's word, its lines in the entry's description, the DM truth the kit's
+fold, shut as before); the treaties a section head, each document an entry (title, role, compliance as the clerk's
+word, in the old order), its terms and its detail lines in the description; the beliefs a section head and a reading
+line a neighbour; the desk's paragraphs and the dormant note the kit's italic prose; the teaser its paragraph in the
+kit's type with no card, THE LAUNCH WORDS AND THE LAUNCH SKIN (the pill, the mark) KEPT AS THEY ARE, the paragraph's
+own gap kept. Six heads at most, on the maker's page; none on a reader's face.
+
+THE DERIVATIONS STAY IN `WarTab.jsx` (signed below, N-96 (b)): `readWarPicture`, `warPictureFlags`, `warTabHasContent`,
+`martialCrisisBanners` are already pure and exported, and four registers key rows on that path (the tuning inventory's
+dependents, the presumed-things and presumption-class registers, the observed-shape readers). Only the drawing moved.
+
+RED FIRST: `tests/ui/warLookMount.test.jsx`, 9 cases (NOT VACUOUS; the maker's page with a town at war, every block; the
+teaser on every other face and town: a town at war on the three reader's faces, a town at peace on all four). Red at the
+base 8 of 9, green after. ONE PLANT (an inline edge on a war line and an inline ground on the teaser) reddened 8 of 9;
+taken out, `WarTab.jsx`'s sha256 equal.
+
+THE WALK, OLD AGAINST NEW: seven towns (a town at war with a column abroad, a treaty and a belief map; the besieged
+town; a town on the column's road; both sides of a second campaign's treaty; a town no campaign holds; a town with a
+martial crisis and no war) on the four faces, the fold shut and open: 56 walks, every one the same letters in the same
+order, no test id lost. Each reader's face prints the mark alone (17 characters), as before. The only change in the run
+of characters is a space the entry sets before its clerk's word (the device's own form).
+
+THE TESTS BY NAME, after: the 37 files and the guard, 38 files, 1,110 cases: 22 red, the base's 22 case for case. Inside
+them war's rows: `dossierWordsHold` 72 war rows at the base, the same 72 after; `dossierDeviceCeilings` war only FELL
+further (boxes 1 to 0, pills 1 to 0 (the teaser's card), sizes 2 to 1, on both towns' owner pages and players' pages);
+`phoneChromeFloor.census` only fell (floored /create 624 to 531, /settlements 869 to 768, /gallery 669 to 576, against
+the base's 556, 793, 601). Three reds of form met on the way, each cured by carrying the old hook, no test touched: the
+teaser's paragraph keeps its inline gap (`doorsCuresTeasers`); a treaty's detail lines and the belief rows stay block
+`div`s (`treatySuccessionDossier` reads the card's blocks; the name-list scan finds the beliefs' list). One register row
+fell (below). Faith's guard green before and after. THE SECURITY FILE GREEN BEFORE AND AFTER; NO LINE UNDER THE SECURITY
+FOLDER CHANGED. Raw colours: 1121 by this tree's walk (the exact budget green), unchanged.
+
+## LOOK WORLD B 2: FOR THE JOINER (every file outside docs, a row a file)
+
+| File | What |
+|---|---|
+| `src/components/new/tabs/WarTab.jsx` | rebuilt in place in the kit; exports, derivations and props unchanged |
+| `src/components/new/tabs/WarFaithDesk.jsx` | `WarDormantNote` in the kit's italic prose; the theme import it alone used left. Faith's parts and the gated call untouched |
+| `src/styles/organicWarFaith.css` | the `.lk-war-` rules added (the lane's own sheet) |
+| `tests/ui/warLookMount.test.jsx` | NEW: the mount guard |
+| `tests/lint/noClampOnDossierText.walker.test.js` | `WarTab.jsx`'s nowrap row left; the registry's floor 5 to 4 |
+
+## LOOK WORLD B 2: FOR THE READER (what War reads on a reader's page)
+
+As before, letter for letter in the reading code: on a reader's face the store's `campaigns` are not read (null), so
+the war picture is null; the store's `savedSettlements` for names; `faithPanelModel(settlement).hasEmbed` only inside the
+desk's readings when a war picture exists (never on a reader's face); the desk through `warFaithDeskRungs` with
+`publicDossier` and `playerView` (public: silent, no site; the players' view: the dormant note's pool for a town at
+rest). The DM truth and the beliefs under `!playerView && !publicDossier` alone. No field the old tab did not read; no
+id printed.
+
+## LOOK WORLD B 2: SIGNED BY THE SEAT (N-96)
+
+| File | Old | New | Cause |
+|---|---|---|---|
+| `tests/lint/noClampOnDossierText.walker.test.js` | `WarTab.jsx` nowrap 1 (the unit-staleness band word) | no row | the band word is the kit's clerk's word; the inline nowrap left with the old kicker |
+| same file, ARM 2b | the registry holds at least 5 rows | at least 4 | moves by exactly the one row that left |
+| choice between two readings (b) | | War's derivations stay in `WarTab.jsx`, not moved to a view file | the cheaper reading: four registers key rows on the path; the drawing alone changes |
+
+## LOOK WORLD B 2: FOR THE ONE SIGNING
+
+- `tests/design/dossierDeviceCeilings.test.jsx`: war falls (boxes 1 to 0, pills 1 to 0, sizes 2 to 1) on both towns'
+  owner and players' pages. Not banked.
+- `tests/components/phoneChromeFloor.census.test.js`: falls only (above). Not banked.
+
+## LOOK WORLD B 2: RESUME PLAN (for a successor on another account, alone)
+
+1. Read on the chair's record COMMON-TWENTIETH.md, `prompts/LOOK-ALL-COMMON.txt`, `prompts/START-LOOK-WORLD-B-1.txt`
+   and `-B-2.txt` (or your own start file), the chair's entries T-21 to T-43 that name LOOK WORLD B; then this file and
+   `OLD-NEW.md`.
+2. Fetch this lane by name; `npm ci`. The base figures above are yours (COMMON 16 (d)).
+3. THE NEXT UNITS, each pushed alone: (3) the section heads' addresses by the frame's own door (`SectionHead`'s `id`,
+   as Faith's `faith-panel`): `war-standing`, `war-wars`, `war-muster`, `war-units`, `war-treaties`, `war-beliefs`
+   (proposed), with one case in `tests/ui/warLookMount.test.jsx`; the maker's page of a town at war prints six, so the
+   frame lists them (R9). (4) The rule of thirty-six: one browser assertion at 1,280 and 1,440 that the tab's text column
+   begins at least 36 px inside the sheet's side edge (the kit's page gives 41). (5) At most four proof pictures of the
+   new form, in the site's own faces; else the chair's pictures stand in (T-41 point 4) and the walk above is the table.
+   (7) The close: `tests/lint` and `tests/design` whole beside the base; the first paint's three figures; STATE.
+4. A base worktree for a walk: `git worktree add --detach <scratch>/base-wt <base sha>` with a link to `node_modules`; a
+   walk is a temporary test file copied into each tree and removed, never committed.
+
+# LOOK WORLD B 1: STATE (CLOSED; kept as it stood)
 
 The lane `lane/look-world-b-2026-12-14`, made at the fifth join's pushed tip `f6977b10a6c54f15faf19f79d9c02c151ca69727`
 (batch one, merges 52 to 56, and its STATE). A builder of the twentieth chair, SECURITY CLASS, by guarantee. Start file:
 `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-WORLD-B-1.txt` on the chair's record at `4c51624006ab`, sha256
 `05ab39d5...a979e`, matched. Written 03:13 UTC on 2026-12-15; made current 03:34 UTC; CLOSED at the seat's line 03:40 UTC.
 
-## WHERE IT STANDS
+## WHERE IT STOOD
 
 - STEP 1, THE BASE (02:54 UTC), sent to the chair. `npm ci`; the three gates (typecheck:ratchet,
   typecheck:domain:strict, lint) exit 0. The tests that mount or name Faith and War, and the one security case that

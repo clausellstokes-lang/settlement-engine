@@ -117,12 +117,8 @@ const EDITOR_SURFACES = Object.freeze([
  * EXACT: a new nowrap in one of these files reds, and so does one that leaves.
  */
 const NOWRAP_REGISTRY = Object.freeze([
-  {
-    path: 'src/components/new/tabs/WarTab.jsx', nowrap: 1,
-    holds: 'the unit-staleness band word',
-    proof: 'A closed vocabulary from STALENESS_TONE, longest member "stale" — the kicker is'
-      + ' `marginLeft: auto` beside a flexible label, so it is the element that takes what it needs.',
-  },
+  // (WarTab.jsx's one row, the unit-staleness band word, LEFT with its inline kicker: LOOK WORLD B 2, 2026-12-15. The
+  // band word is the kit's clerk's word now, which draws no inline style.)
   {
     path: 'src/components/new/tabs/EconomicsTab.jsx', nowrap: 1,
     holds: 'the revenue percentage printed INSIDE the share run',
@@ -254,7 +250,8 @@ describe('no clamp on dossier text (ODQ §934.23) — the product prints what it
   });
 
   it('ARM 2b — a registry row without a real proof is not a registry row', () => {
-    expect(NOWRAP_REGISTRY.length).toBeGreaterThanOrEqual(5);
+    // 5 -> 4 by exactly the one row that left (WarTab.jsx's, LOOK WORLD B 2, 2026-12-15); the four that stand are real.
+    expect(NOWRAP_REGISTRY.length).toBeGreaterThanOrEqual(4);
     for (const row of NOWRAP_REGISTRY) {
       expect(typeof row.holds, row.path).toBe('string');
       expect(row.holds.length, `${row.path}: say what the line holds`).toBeGreaterThan(10);
