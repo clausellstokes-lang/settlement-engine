@@ -10,7 +10,7 @@ Surfaces, in order: 1. THE OUTLOOK (`src/components/new/tabs/ViabilityTab.jsx`),
 | --- | --- | --- |
 | 1. The Outlook | BUILT, pictures pushed; read by the chair (T-27 point 5) | `43093632dc16` |
 | 3. Magic (built before Defense, COMMON 16 (b): the smaller surface, sure to close inside the line) | BUILT; read and named by the chair (T-29 point 4); PICTURES TAKEN AND PUSHED BY LOOK SYSTEMS 2 (`pictures/05` to `08`) | `63a5b851216d` |
-| 2. Defense | NOT BEGUN (nothing of it changed); LOOK SYSTEMS 2's next unit | |
+| 2. Defense | NOT BEGUN (nothing of it changed); MEASURED by LOOK SYSTEMS 2 below; THE NEXT SEAT'S | |
 
 LOOK SYSTEMS 2 (the successor, seated 2026-12-14 at the tip `f1022e9b3113`, start file
 `prompts/START-LOOK-SYSTEMS-2.txt`): THE BASE re-run at that tip (the three gates green; the Outlook's and Magic's 50
@@ -18,7 +18,11 @@ test files by name, 6 cases red, each the base's as listed below); MAGIC'S PICTU
 PLAN and pushed (`pictures/OLD-NEW.md`, section Magic). ONE THING SEEN, named to the chair: the six facet rows draw no
 hairline between them (each row is the first child of the column primitive's wrapper, so the kit's first-row rule takes
 its line); FOR THE OWNER's line on Magic below said a hairline is drawn, and the pictures show none. No word or function
-is lost. NEXT: Defense (RESUME PLAN point 3).
+is lost. DEFENSE NOT BEGUN, BY LOOK-ALL-COMMON point I.2 ("a surface you cannot close whole inside your line is
+not begun"): measured at 23:55 to 00:02 UTC (section THE MEASURE OF DEFENSE below), it touches 57 test files by path, 3
+security files by source and 4 more by render, and could not close whole, with its pictures, inside this seat's line
+from where the pictures left it. CLOSED by LOOK SYSTEMS 2 at 00:05 UTC on 2026-12-15. Close line: `LOOK SYSTEMS 2 BUILT
+<this push's sha>` (Magic's pictures pushed; Defense measured, not begun).
 
 CLOSED at the chair's word of 23:26 UTC ("CLOSE NOW, AT YOUR LINE"), by this docs-only push. Close line: `LOOK SYSTEMS 1
 BUILT <this push's sha>` (the Outlook and Magic pushed; Magic's pictures and Defense not built).
@@ -97,6 +101,60 @@ keeping that structure in the tab itself (no test changed); the facet's colon (1
 rows name the file a read lives in, moved to `magicView.js`. After: the 11 touched files 125 of 126, the one red the
 base's "the 300".
 
+## THE MEASURE OF DEFENSE (LOOK SYSTEMS 2, 23:55 to 00:02 UTC; nothing of it built)
+
+THE BASE FOR DEFENSE, at `e3c8af6df0b4` (Defense's file there is the join's, unchanged): every test file under `tests`
+that names `DefenseTab` (72 paths, 67 test files) and the chart census, by name: 59 files green, 11 cases of 1,117 red,
+EACH THE BASE'S: `defenseForceCardNoProvenance` 1 ("every force card still prints its force by name"),
+`phoneChromeFloor.census` 2, `dossierDeviceCeilings` 1, `proseNumerics` 3, `styleShorthandLonghand` 1,
+`houseDescReadCensus` 1 (the pinned total), `dossierWordsHold` 1, `safetyReaderBytes` 1.
+
+THE BLOCKS, as my predecessor read them (RESUME PLAN point 3), checked against the file (743 lines, read whole by this
+seat): correct. Two of its devices need a form signed elsewhere:
+- THE BARS (the threat rows' bar, the capability rows' bar) are two rows of the chart census, `defense-threat-row` and
+  `defense-capability-row` (`tests/lint/chartProportionCensus.walker.test.js` near line 231), read as `width` geometry.
+  Drawn through the kit's rating they must be handed as an object literal `{ word, level }` with a COMPUTED level, the
+  form T-29 point 3 (c) signs, and the two rows re-keyed to `dim: 'level'` exactly as LOOK SUMMARY 1 re-keyed the
+  Overview's (`lane/look-summary-2026-12-14` at `5c3efffd5`). THAT DETECTOR IS NOT ON THIS LANE: on this lane alone the
+  census reds until the Overview's lane is joined. This seat's reading, for the chair to strike: re-key this lane's two
+  rows only (its own rows), carry nothing of the other lane's detector, prove the two rows green against that detector
+  in scratch, and name the lane-only red to the chair and the joiner. A row is never taken out.
+- THE THREAT ROW is a control (role button, tabIndex 0, Enter and Space) that opens its assessment and funding note:
+  no device of the kit is a row-control with a bar; the nearest is the kit's `Fold` (a `details` whose summary is the
+  row) or an `Entry` whose lead carries a `Verb`. Choose by the six rebuilt tabs (Power's register rows are the nearest);
+  where none fits, a STOP with one proposal (LOOK-ALL-COMMON point D).
+
+THE SECURITY CASES (point E; NEVER re-aimed in what they assert, NEVER leave):
+- `tests/security/veilMarksOnPlayersPage.test.jsx` keys its arm on the census name `src/components/new/tabs/DefenseTab.jsx
+  :: DefenseTab → isVeiled` (the file and the enclosing function of the `isVeiled` call). KEEP THE CALL
+  `isVeiled(r, 'block:defense.criminalStructure')` INSIDE `DefenseTab` IN `DefenseTab.jsx`; moving it into the view file
+  changes the key, which is a re-aim and a STOP. Its printed check reads the words "Criminal structure:", kept.
+- `tests/security/houseDescReadCensus.test.js` pins `DefenseTab.jsx institutionDescShown` count 1 and `DefenseTab.jsx BARE`
+  count 2 (the force card's `institutionDescShown(i, r, ...)` and its two `i.desc` gates). KEEP THE FORCE CARD'S READS IN
+  `DefenseTab.jsx`, or STOP. Its pinned total is red at the base (the join's own).
+- `houseChosenClausesOnPlayersPage`, `dmEditDefenseCopies`, `dmEditDefenseCopyByName`, `ownWordsStamp`,
+  `verySafeLineFloor` mount the tab and read its text: green at the base; run by name after.
+
+THE TESTS THAT PIN THE OLD FORM (each a red of form to re-aim, or a case of the old layout alone that leaves in a commit
+of its own for the chair's signing):
+- inline layout: `tests/components/dossierMobileGate.test.jsx` (the threat row found by `padding: 8px 12px`, its label by
+  `width: 130px` or `flex: 1 1 auto`: THE OLD LAYOUT ALONE, the mobile reflow); `tableCompanion375`, `statBandsOverDigits`
+  (9 form pins; it reads `data-sf-cap-status` and `data-sf-cap-band`: carry those hooks, T-25 point 2 (a)),
+  `crisisTab` (6), `defenseTabFlow` (it opens sections by a `button` holding the title and a "▼" in its text, finds a
+  threat row's card by `border-left`, and the caption's next sibling as the bar list), `defenceRatingsNotMachinery`,
+  `dossierHouseTwins`, `mountFirstPaint` (one each).
+- source contracts and walkers keyed to the file (a read that moves to `defenseView.js` moves its row, a mechanical move
+  of the seat's, N-96): `defenceDerived.walker` (8 reads), `economyReadModelCoverage.walker`, `houseDescReader.walker`,
+  `nameListColumns.walker`, `presumptionClasses.walker` with `presumedThings.widened.register.json` and
+  `factLayers.register.json`, `dossierLabelCase`, `economicsFoodStores`, `frozenTenseDefenseCopy`, `safetyMount`,
+  `tailDisplayCivic4BatchA`, `labelLadderParity`, `screenParitySource`, `dossierWordsHold`, `safetyReaderBytes`,
+  `dossierDeviceCeilings`, and the door sites helper `tests/helpers/doorSites/works.js`.
+- the rest render the tab and read its words (about 30 files): words are kept, so they should hold.
+
+THE ESTIMATE that kept this seat from beginning: the rebuild and its view file, about 30 files to re-aim or move rows
+in, the census's two rows, the mount's guard and its plant, the pictures and the close. A fresh seat with its whole
+line can close it; this seat, past half of its line at the pictures' push, could not close it whole.
+
 ## FOR THE OWNER (each line his to strike)
 
 | Where | Old | New |
@@ -106,7 +164,7 @@ base's "the 300".
 | The Outlook, the critical count | "2 critical" in a box at the verdict's right, read after the desk paragraph | "2 critical" beside the verdict word, as its clerk's word |
 | The Outlook, colour | the verdict's box green, amber or red by the verdict; each issue tinted by severity | the paper's inks alone |
 | Magic, the six facets | "Availability Limited" (label and word) | "Availability: Limited" (the look's colon after each label) |
-| Magic, its boxes | Standing, Roles, the dependence and the deity each in a box with a tinted header or a slate edge | section heads on the paper, a hairline between the facet rows |
+| Magic, its boxes | Standing, Roles, the dependence and the deity each in a box with a tinted header or a slate edge | section heads on the paper; THE PICTURES SHOW NO HAIRLINE between the facet rows (LOOK SYSTEMS 2's correction: each row is the first child of the column primitive's wrapper), named to the chair |
 
 No other visible line is changed, added or cut. Pictures: `pictures/`, read with `pictures/OLD-NEW.md`.
 
@@ -185,8 +243,9 @@ field is read. No raw id is printed (for either tab). The security case that mou
 
 ## NOT BUILT, BY NAME
 
-- Defense (surface 2), not begun.
-- MAGIC'S PICTURES: NOT TAKEN. At 23:17 UTC my own permission check refused the command that restarts the two scratch
+- Defense (surface 2), not begun; MEASURED by LOOK SYSTEMS 2 (section THE MEASURE OF DEFENSE).
+- MAGIC'S PICTURES: TAKEN AND PUSHED by LOOK SYSTEMS 2 at `e3c8af6df0b4` (`pictures/05` to `08`). What follows is LOOK
+  SYSTEMS 1's account. NOT TAKEN by it. At 23:17 UTC my own permission check refused the command that restarts the two scratch
   picture servers (the base's worktree and this tree, each `npx vite --config <scratch harness>` in the background) and
   runs the picture script; by COMMON point 1 the refusal stands and nothing was tried in its place. RULED BY THE CHAIR
   (23:26 UTC): no picture by another means; Magic's pictures go to the successor, in a container of its own.
@@ -194,16 +253,15 @@ field is read. No raw id is printed (for either tab). The security case that mou
 
 ## RESUME PLAN (for a successor on another account, alone)
 
-1. `git fetch origin lane/look-systems-2026-12-14` and check out its tip (`63a5b851216d` or the close's docs push upon
-   it); `npm ci`; read COMMON-TWENTIETH, START-LOOK-SYSTEMS-1 and LOOK-ALL-COMMON on the chair's record
-   (`lane/chair-2026-11-08`), the chair's entries after T-27 that name this seat, then this file. The base figures above
-   are yours (COMMON point 16 (d)); the Outlook is named to the joiner at `43093632dc16`; Magic is read by the chair
-   before it is named.
-2. FIRST, MAGIC'S PICTURES, by the harness of point 4, tab label `Magic`, two faces by two widths, into
-   `docs/chair/2026-12-14/twentieth/look-systems/pictures/` as `05-magic-maker-1366.png` to `08-magic-player-390.png`;
-   LOOK AT EACH, write what you saw under `## Magic` in `pictures/OLD-NEW.md` (replace its NO PICTURES YET paragraph),
-   push docs alone, one line to the chair. If your own permission check refuses the servers too, stop and say so.
-3. THEN DEFENSE (`src/components/new/tabs/DefenseTab.jsx`, 743 lines, read whole by this seat), in the Outlook's and
+1. `git fetch origin lane/look-systems-2026-12-14` and check out its tip (LOOK SYSTEMS 2's close, docs alone upon
+   `e3c8af6df0b4`); deepen a shallow checkout (`git fetch --deepen=200 origin lane/look-systems-2026-12-14`); `npm ci`;
+   read COMMON-TWENTIETH, START-LOOK-SYSTEMS-1, LOOK-ALL-COMMON and your own start file on the chair's record
+   (`lane/chair-2026-11-08`), the chair's entries after T-29 that name this seat, then this file. The base figures are
+   yours (COMMON point 16 (d)): for the Outlook and Magic in THE BASE above and in LOOK SYSTEMS 2's paragraph at the top;
+   for Defense in THE MEASURE OF DEFENSE. The Outlook is named to the joiner at `43093632dc16`, Magic at `63a5b851216d`.
+2. DONE: Magic's pictures (`pictures/05` to `08`, pushed at `e3c8af6df0b4`). One thing seen, the facet rows' missing
+   hairline, is the chair's to rule: build a cure only on its word (red first, in a commit of its own).
+3. DEFENSE, THE NEXT SEAT'S FIRST UNIT. READ THE MEASURE OF DEFENSE ABOVE FIRST: the two security keys that must not move, the chart census's form and the tests that pin the old form. (`src/components/new/tabs/DefenseTab.jsx`, 743 lines, read whole by both seats), in the Outlook's and
    Magic's pattern: derivations moved unchanged into `defenseView.js` beside the tab (the exports `THREAT_ROW_KEY`,
    `STATUS_IS_THE_GRADE`, `sentencesNotIn`, `wholeSentencesWithin` stay in `DefenseTab.jsx`: tests import them; a
    walker or source contract that names a moved read is moved with it, a row of the seat's); drawn with `Surface`,
@@ -347,7 +405,7 @@ async function shot(port, face, width, scale) {
   await ctx.close();
   return { buf, errors, shown: (shown || '').slice(0, 160) };
 }
-let n = 0;
+let n = Number(process.env.START || 0); // LOOK SYSTEMS 2: START=4 numbers a second tab's pairs from 05
 for (const [face, faceName] of FACES) for (const [width, scale] of WIDTHS) {
   n += 1;
   const o = await shot(oldPort, face, width, scale);
