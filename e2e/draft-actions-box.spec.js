@@ -8,9 +8,8 @@
  * (2) AT 1,440 THE BOX'S ACTIONS hold the save first, the one filled control, the topmost element at its centre; a press saves
  *     (as far as the local double goes) and the save then says it is saved; a visitor's save is the door to a free account;
  * (3) AT A PHONE'S WIDTH the docked row's "Actions" opens them, the save first; a press saves;
- * (4) THE CARD OF NEXT STEPS LEADS TO THEM: each of its steps that names a control of the box (the save, the export) is walked
- *     with the box open and hidden (at a phone, the row's menu folded): the press opens what holds it and puts the keyboard's
- *     focus on that control, which is seen; no step is a dead press;
+ * (4) RETIRED BY NAME (NEXT STEPS 2): the card of next steps' lead to the box, at 1,440 and at a phone, left with the card (the
+ *     owner's word of 2026-12-15);
  * (5) A DIALOG A CONTROL OPENS FROM THE BOX stands over the page: the export's sheet is the topmost element at its centre.
  */
 import { test, expect } from '@playwright/test';
@@ -37,12 +36,10 @@ async function madeDraft(page, viewport, auth = null) {
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
   await expect(page.locator('.lk-dr-frame')).toHaveCount(1);
 }
-/** Every control of the row's words on the page, and whether each stands inside the bookmarks (the box or the row's menu); the card
- * of next steps' own steps, which bear the same words and lead to the box, are the card's and are not counted. */
+/** Every control of the row's words on the page, and whether each stands inside the bookmarks (the box or the row's menu). */
 const rowControls = (page) => page.evaluate((src) => {
   const words = new RegExp(src);
   return [...document.querySelectorAll('button')].filter((b) => words.test((b.textContent || '').trim()))
-    .filter((b) => !b.closest('[role="region"][aria-label="What is next for this dossier"]'))
     .map((b) => ({ words: (b.textContent || '').trim(), inBookmarks: !!b.closest('.lk-dr__verbs--draft') }));
 }, ROW_WORDS.source);
 /** Whether an element is the topmost at its own centre. */
@@ -50,17 +47,6 @@ const topmost = (loc) => loc.evaluate((el) => {
   const b = el.getBoundingClientRect(); const t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
   return !!t && (t === el || el.contains(t));
 });
-const focused = (loc) => loc.evaluate((el) => document.activeElement === el);
-const coach = (page) => page.getByRole('region', { name: 'What is next for this dossier' });
-/** Move the card of next steps to the step whose label is `words`, and press it. */
-async function pressStep(page, card, words) {
-  for (let i = 0; i < 6; i += 1) {
-    const step = card.getByRole('button', { name: words, exact: true });
-    if (await step.count()) { await step.click(); return; }
-    await card.getByRole('button', { name: 'Next' }).click();
-  }
-  throw new Error(`no step "${words}"`);
-}
 
 test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
   test.beforeEach(async ({}, testInfo) => {
@@ -108,34 +94,10 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     await expect(more.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   });
 
-  test('(4) at 1,440 the card\'s save and export steps lead to the box, open and hidden; (5) the export\'s sheet stands over the page', async ({ page }) => {
+  // (4) at 1,440, the card of next steps' save and export steps leading to the box: RETIRED BY NAME (NEXT STEPS 2).
+  test('(5) at 1,440 the export\'s sheet, opened from the box, stands over the page', async ({ page }) => {
     await madeDraft(page, DESK, STAFF);
-    const card = coach(page);
-    await expect(card).toBeVisible({ timeout: 20_000 });
     const box = page.locator('aside.lk-dr');
-    const details = box.locator(':scope > details');
-    for (const [step, control] of [['Save to Library', /^Save to Library$/], ['Export PDF', /^Export PDF$/]]) {
-      for (const hidden of [false, true]) {
-        if (hidden) await box.locator('summary').click();
-        await expect(details).toHaveJSProperty('open', !hidden);
-        // back to the card's first step, then to this one
-        while (await card.getByRole('button', { name: 'Back' }).count()) await card.getByRole('button', { name: 'Back' }).click();
-        await pressStep(page, card, step);
-        const target = box.locator('.lk-dr__actions').getByRole('button', { name: control });
-        await expect(details).toHaveJSProperty('open', true);
-        await expect(target).toBeVisible();
-        await expect.poll(() => focused(target), { message: `${step}, box ${hidden ? 'hidden' : 'open'}: the focus on it` }).toBe(true);
-        expect(await topmost(target)).toBe(true);
-      }
-    }
-    // AT THE PAGE'S END, where the box has faded away, the save step still reaches the save
-    await page.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, document.documentElement.scrollHeight); });
-    await page.waitForTimeout(400);
-    while (await card.getByRole('button', { name: 'Back' }).count()) await card.getByRole('button', { name: 'Back' }).click();
-    await pressStep(page, card, 'Save to Library');
-    const save = box.locator('.lk-dr__actions').getByRole('button', { name: /^Save to Library$/ });
-    await expect.poll(() => focused(save), { message: 'at the page\'s end: the focus on the save' }).toBe(true);
-    await expect(save).toBeVisible();
     // (5) the export's sheet, opened from the box, stands over the page and the site's chrome
     await box.locator('.lk-dr__actions').getByRole('button', { name: /^Export PDF$/ }).click();
     const sheet = page.getByRole('dialog').first();
@@ -165,18 +127,7 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     });
   }
 
-  test('(4) at a phone the card\'s save step opens the row\'s menu and puts the focus on the save', async ({ page }) => {
-    await madeDraft(page, PHONE, FREE);
-    const card = coach(page);
-    await expect(card).toBeVisible({ timeout: 20_000 });
-    const more = page.locator('.lk-dr-row__more');
-    await expect(more).toHaveJSProperty('open', false);
-    await pressStep(page, card, 'Save to Library');
-    await expect(more).toHaveJSProperty('open', true);
-    const save = more.locator('.lk-dr-row__menu').getByRole('button', { name: /^Save to Library$/ });
-    await expect(save).toBeVisible();
-    await expect.poll(() => focused(save)).toBe(true);
-  });
+  // (4) at a phone, the card of next steps' save step opening the row's menu: RETIRED BY NAME (NEXT STEPS 2).
 });
 
 /**

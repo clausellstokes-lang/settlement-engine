@@ -71,7 +71,7 @@ function makeState(overrides = {}) {
     migrateLocalCustomContentToCloud: vi.fn(() => Promise.resolve()),
     clearCloudCustomContent: vi.fn(),
     setActivePricingMoment: vi.fn(),
-    // Read by the always-mounted children (PostGenCoach, CampaignSyncBanner).
+    // Read by the always-mounted child (CampaignSyncBanner).
     canSave: () => false,
     activeSaveId: null,
     savedSettlements: [],

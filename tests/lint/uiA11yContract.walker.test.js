@@ -150,21 +150,20 @@ describe('Z_LAYERS stacking manifest (M10 class)', () => {
     expect(contract.zLayersUnregisteredAllow).toEqual([]);
   });
 
-  // M10: the two bottom-right widgets sit on DISTINCT layers. PostGenCoach (coach, 900)
-  // and FeedbackWidget (feedback, 910) are both fixed bottom-right panels on the desktop
+  // M10: the two bottom-right widgets sat on DISTINCT layers. PostGenCoach (coach, 900)
+  // and FeedbackWidget (feedback, 910) were both fixed bottom-right panels on the desktop
   // (the owner's corner card, 2026-10-30; see this file's header for the history), and
-  // before M10 they shared 900 and stacked ambiguously. The coach sits UNDER the panel, so
-  // the panel the reader summons opens over it and its close control is never covered.
-  test('M10 is locked: the two bottom-right widgets sit on DISTINCT layers, coach under feedback', () => {
+  // before M10 they shared 900 and stacked ambiguously. RE-AIMED (NEXT STEPS 2): the coach's
+  // half left with the card of next steps (the owner's word of 2026-12-15); the feedback
+  // panel stands fixed on its own layer, above the coach layer.
+  test('M10 is locked: the feedback panel is fixed on its own layer, above the coach layer', () => {
     const codeOf = (file) => componentFiles.find((f) => f.rel === file).code;
     const zOf = (file) => {
       const m = codeOf(file).match(/zIndex:\s*(\d+)/);
       return m === null ? null : Number(m[1]);
     };
     const FIXED_RE = /position:\s*'fixed'/;
-    expect(codeOf('src/components/PostGenCoach.jsx')).toMatch(FIXED_RE);
     expect(codeOf('src/components/FeedbackWidget.jsx')).toMatch(FIXED_RE);
-    expect(zOf('src/components/PostGenCoach.jsx')).toBe(layers.coach);
     expect(zOf('src/components/FeedbackWidget.jsx')).toBe(layers.feedback);
     expect(layers.coach).toBeLessThan(layers.feedback);
   });
