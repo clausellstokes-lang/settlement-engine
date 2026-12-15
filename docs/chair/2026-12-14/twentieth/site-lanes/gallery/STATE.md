@@ -284,6 +284,26 @@ galleryHubPage.test.jsx` (the heading, the mesh as a nav with 14 anchors); `test
 (the hub titles); `tests/components/aboutSplit.test.jsx` (N4, the shared page header on the facet hub, a source
 negative). Read each before the build.
 
+## SITE-PAGE GALLERY 10 (from 16:50 UTC on 2026-12-15; the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK)
+
+Seating message held; it stands in `docs/chair/2026-12-15/twenty-first/seats/` on the record. Start file
+`prompts/START-SUCCESSOR.txt` on the record at `15b84bfc42d0`, sha256 53f5e946...6647f2, matched; by it
+`START-SITE-PAGE-GALLERY-8.txt`, `SITE-LANES-COMMON.txt` and `LOOK-ALL-COMMON.txt` bind this seat. THE UNIT IS THE HUBS'
+FORM (RESUME PLAN point 9), in the seating message's order: (a) the base, (b) the hubs' form, (c) pictures and
+OLD-NEW.md, (d) the close.
+
+### UNIT (a), THE BASE (16:50 to 17:02 UTC)
+
+- The lane's tip read by name: 4676aabe3bd4, equal to the seating message; checkout equal.
+- `npm ci` exit 0. The three gates of the push's hook through `scripts/gate-tail.sh`: `typecheck:ratchet` 0,
+  `typecheck:domain:strict` 0, `lint` 0.
+- The predecessor's base figures taken by name (N-96 (d)): GALLERY 8's unit 3 and GALLERY 9's unit (e) above (lint 65
+  and design 8, the join's own; the security folder's two, the join's own; the first paint's figures).
+- THE FILES UNIT (b) TOUCHES OR THAT READ THE HUB, by name at the base: `galleryHubPage`, `galleryHubBackLink`,
+  `galleryListGuards`, `smallestSizeOneWord`, `aboutSplit`, `viewPages`, `viewGrounds`, `pageBackgrounds`,
+  `errorCopyBaseline`, `galleryHubs`, `washOutlines`, `galleryPage`: 12 files, 464 of 464 passed. No case under
+  `tests/security` names or mounts the hub (searched by the hub's file, its routes and `galleryHubs`).
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -325,3 +345,8 @@ negative). Read each before the build.
 9. AFTER THE CLOSE, BY THE CHAIR'S RULING OF 15:59 UTC: P2 BUILT, P1 BUILT ON ITS PROOF (both above). LEFT: THE HUBS'
    FORM (named above, file and lines, its changes and the cases that pin the old form), for a successor from a fresh
    start; the floor of writing on the hubs goes with it.
+10. SITE-PAGE GALLERY 10 (seated 2026-12-15 at 4676aabe3bd4) HOLDS THE HUBS' FORM, its units in this order: (a) THE
+   BASE: DONE (above). (b) THE HUBS' FORM, as the seating message orders it (the accepted form, old STATE lines 67 to
+   85, accepted at 270): NOT YET BUILT. (c) at most four pictures of the hub's new form and the hub's rows in
+   OLD-NEW.md: NOT YET. (d) the close (`tests/lint` and `tests/design` whole beside 65 and 8; the first paint; the list
+   for the joiner, point 6, read again at the day's tips): NOT YET. A successor starts at the first unit not DONE.
