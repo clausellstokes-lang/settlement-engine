@@ -1,4 +1,4 @@
-SITE-PAGE GALLERY 8: UNITS 1 TO 3 (the base, the merge, its gates). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
+SITE-PAGE GALLERY 8 CLOSED AFTER UNIT 3 (the base, the merge of the join at 997fec6966c6, its gates; the merge pushed on the chair's ruling). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
 
 The lane's old STATE, read as SITE-LANES-COMMON section B says and not rewritten:
 `docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md` (SITE-PAGE GALLERY 2 to 7, seventeenth chair).
@@ -93,6 +93,11 @@ RED with the door's question taken off the applied line alone (1 failed, 41 pass
   red 2, join red 2. IN ALL: the case red in the merged tree's whole run 2 of 3, at the join's 0 of 3; alone 3 of 3
   green on each. ROUND 2 IS RED ON THE MERGED TREE AND GREEN AT THE JOIN: THE STOP STANDS, nothing pushed, sent to the
   chair by a label and a word.
+  THE CHAIR'S RULING (by message, about 09:34 UTC; T-49 point 12 (d) (ii), the joiners' rule, one rule for every merged
+  tree): such a case is read twice more before it stops a push, its file alone three times (done: 3 of 3 green on each
+  tree) and THE FOLDER WHOLE ONCE WITH THE RUNNER HELD TO ONE WORKER (`--maxWorkers=1`, nothing else changed, nothing
+  skipped, no time given), on the merged tree with the machine otherwise idle. RUN 09:34 to 10:42 UTC at be32f04d846b:
+  2,897 cases, RED 2, THE JOIN'S OWN TWO ALONE. The case's red is its own wait under load: THE MERGE IS PUSHED.
 - (v) THE FIRST PAINT, the entry's static closure by `tests/build/vendorPdfLazy.test.js`'s own method, eight files on
   each tree: raw 1,307,895 -> 1,308,038 (+143); gzip 411,429 -> 411,438 (+9); Brotli 344,409 -> 344,369 (-40). The
   masked bytes DIFFER, in the entry chunk alone, in two places, BOTH THE LANE'S PAGE'S OWN: (1) the Gallery list's row
@@ -121,10 +126,23 @@ RED with the door's question taken off the applied line alone (1 failed, 41 pass
 
 1. Read COMMON-TWENTIETH.md, SITE-LANES-COMMON.txt and the start file on the record; fetch the record and read the
    chair's entries newer than T-45 that name this seat or this lane.
-2. THE LANE'S REMOTE TIP IS STILL ebcc1c7f68f6: THE MERGE IS NOT PUSHED (unit 3 (iv), a STOP to the chair). The merge
-   and its cures stand in commits of this seat's checkout only. If this checkout is lost, make the merge again from
-   the lane's tip by this STATE's table of conflicts and its two cures (the re-aimed case, arm 7, the nine citations);
-   then the gates; push only on the chair's ruling of the STOP.
-3. Units 4 to 6 as the start file lists them: the roadmap's rows (4.F, the Gallery and its hubs, with 7.1's decided
-   column) as one table to the chair, the invitation's dismiss printing "Dismiss"; the floor of writing (14 px) on the
-   page's own files; at most four pictures and OLD-NEW.md; the close.
+2. UNITS 1 TO 3 ARE DONE AND PUSHED: the lane's tip is the commit that carries this STATE, upon the merge of the join
+   at 997fec6966c6. This seat closed after the push by the chair's word (the line the owner named was near); it began
+   no unit of the page.
+3. BINDING, NEWER THAN THE START FILE: T-46 to T-49 of the chair's file. T-49 and its two files beside the start file,
+   `START-STRICT-PASS.txt` and `STRICT-D-GALLERY.txt`, make THE STRICT PASS the next unit, before the floor of writing,
+   in place of the plain pass: the whole table first, the second pen, then built at once (T-47 point 2 (b): the table
+   goes to the chair with the push and asks nothing; a HELD line is drafted and not built). T-48 point 3 (a) and (f)
+   are the writing rules that bind this page. Read them on the record first; they were not on it when this seat read
+   it (at 70ead8087070).
+4. THEN the start file's units: the roadmap's rows (4.F, the Gallery and its hubs, with 7.1's decided column) as one
+   table to the chair, the invitation's dismiss printing "Dismiss" (`GalleryList.jsx`, the control whose spoken name is
+   "Dismiss the gallery invitation": its spoken name unchanged by one letter); the floor of writing (14 px) on the
+   page's own files, a shared part's run listed and not opened; at most four pictures and OLD-NEW.md (the line under
+   the title, cut at the merge by the join's words, is its first row); the close with `tests/lint` and `tests/design`
+   whole beside the join's.
+5. THE FADE IS NOT THIS LANE'S (the chair's message of 06:15 UTC, point 4): leave `wash-gallery.css` as the generator
+   writes it; a rule, band or box of the page that runs to the paper's edge is listed for the chair with its measure.
+6. FOR THE JOINER, THE MEETING RULE OF T-45: on the files this lane changed, the lane's side is kept whole; what another
+   lane of the look changed in those same files since the join's tip 997fec6966c6 is NOT YET LISTED (it is the close's
+   list): `git log 997fec6966c6..<each look lane's tip> -- <the eight files of unit 3 (iv)>` for each lane T-45 names.
