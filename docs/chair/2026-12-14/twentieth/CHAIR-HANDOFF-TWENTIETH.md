@@ -3621,3 +3621,68 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     Relationships, the Crisis, the Chronicle, Versions). IN HAND: Guidance (ruled, point 2), Faith and War (LOOK WORLD
     B 1). WAITING: Rumors and News, on the rumors' lane. The notes' tab is counted among the built and is being built
     again (point 7).
+- **T-41 THE SITE PAGES' SUCCESSOR SEATED; THE STOP AT FAITH RULED; THE PANELS SPLIT IN TWO; THREE SUCCESSORS BRIEFED
+  (written 03:27 UTC on 2026-12-15).**
+  - 1. SEATED AND CLOSED.
+    - (a) LOOK SITE 2 SEATED at 03:24 UTC by the seating's own stamp, on `lane/look-site-2026-12-14` at
+      `af5b04192c2a6b12ef91a37c60e2d4f2a20c6b99`, by `prompts/START-LOOK-SITE-2.txt`. It took the place the bookmarks'
+      builder left, since its message was ready and the notes' successor's start file was still being pushed; LOOK
+      NOTES C 1 takes the next place (T-40 point 7 (c) stands for every place after).
+    - (b) FIRST SCREEN 4 CLOSED AT ITS LINE at `0b3bda427d7f257f169cf3cd02b86f977704f6b9`. Its last commit, the
+      page-end fade held by the keyboard's focus alone (T-40 point 4 (d)), is READ AND SIGNED: one rule of its sheet
+      and one assertion more in its fade case. LEFT, by name: the lane made green (the struck form's fourteen jsdom
+      cases and two browser files, the plants owed, the right side's case, the first paint, the mock's differences,
+      the table) and the strip under the header.
+  - 2. LOOK WORLD B 1: FAITH IS BUILT AND PUSHED (`b4df60f7b7999dc065b26366d2c1a19a3ae84e6b`) AND NOT NAMED. ITS STOP,
+    kept and right (kept stop 4: a ceiling that would rise): the tab drew the faith panel's blocks itself, because the
+    panel's own file is also mounted by the session screen, and four of the tab's lines are copies of lines that
+    already stand in the ledger of numerals in prose, so that ledger would gain four rows. RULED: THE BUILDER'S OWN
+    PROPOSAL. THE PANEL'S FILE ITSELF IS REBUILT IN THE KIT, IN PLACE, and the tab mounts it as before. THE FOUR ROWS
+    ARE NOT SIGNED: a ceiling does not rise for a copy.
+    - (a) WHY: the owner's order is the new look on all surfaces, so the session screen's faith block taking the new
+      look is the order kept. The rule of a shared part forbids changing a part that another builder's surface mounts;
+      the session screen was no builder's, so the chair assigns the panel's file to this builder, both of its mounts
+      with it.
+    - (b) THE CONDITIONS: the panel's gate stays where it stands, each mount showing the block exactly when it showed
+      it, the same words in the same order, walked old against new on both mounts; every face that mounts the panel
+      measured and listed first, and on a reader's face not one word more; the test files and the security folder's
+      files that mount or name the panel or the session screen run by name before and after; the ledger's rows of the
+      panel stay or fall, re-keyed one for one where the rebuild moves a row's text; the roster row the builder had
+      signed out (a chain through the panel) is put back, since the chain stands again; one of Faith's four pictures
+      is the session screen's faith block; the session screen's other blocks are listed for the joiner and cured by no
+      one on that lane.
+    - (c) Then WAR, in the same turn, without waiting for the chair.
+  - 3. LOOK WORLD A 3: THE DARK GOLDEN IS RECORDED AGAIN (`e9dd44895829992db2c0250e4888b2efd3db2d9e`), READ AND
+    SIGNED. The chair read the diff: the dated note and the two constants and nothing else of the file; the note
+    carries the old figures beside the new, the source's commit, the probe and the words (T-40 point 3 (b), its six
+    conditions; the plant by the builder's message). The builder is near its line: its pictures and its table come if
+    its line allows.
+  - 4. RULED, so that no place is spent on pictures alone: WHERE A BUILDER CLOSES WITH ITS TAB PUSHED WHOLE AND ITS
+    PROOF PICTURES NOT TAKEN, THE CHAIR'S OWN PICTURES OF THAT TAB ON ITS JOINED PREVIEW STAND IN THEIR PLACE, looked
+    at and said in the chair's file; the table of what the old one did that the new one does not is then the builder's
+    walk as its message gave it (the same words in the same order, and each change of form by name). No successor is
+    seated for pictures alone.
+  - 5. LOOK PANELS 1: PARTS 2 AND 3 PUSHED (`0a379221773c875347a119713325b0f0802f8b6a`, the saved page's head strip
+    and the phase's chip; `42b4666f83ed1871f565b7b14bc7d5fa2dcdba4f`, the export's sheet), AND IT CLOSES AT ITS LINE
+    with six parts of its nine left. ONE VISIBLE WORD ADDED, FOR THE OWNER'S VETO: on the export's sheet the close was
+    a drawn cross with a spoken name; the cross leaves by the owner's own rule of icons and the spoken name, "Close",
+    becomes the visible word. Shown to him in chat, his to strike.
+  - 6. THE PANELS ARE SPLIT IN TWO, so that the six parts left take one sitting and not two. (a) LOOK PANELS 2, on the
+    panels' lane: the dialog and its close, the shared small parts (with the shared icon button), the share's panel,
+    the successor's prompt (`prompts/START-LOOK-PANELS-2.txt`). (b) LOOK PANELS B 1, on a NEW lane
+    `lane/look-panels-b-2026-12-15` made at the panels' lane's tip: the edit face's stack, the card of a
+    regeneration's changes, the edit shell, and THE SESSION SCREEN but for its faith block
+    (`prompts/START-LOOK-PANELS-B-1.txt`). (c) THE ONE RULE THAT KEEPS THEM APART: the second changes no file under
+    the shared parts' folder; where a panel of its needs a shared part that still has the old form, it draws the block
+    from the kit in its own panel, or names the part to the chair. (d) Both are security class by guarantee: on the
+    share's panel form alone moves, and the product's sentence about hiding and protection is not changed by one
+    letter.
+  - 7. FIRST SCREEN 5 IS BRIEFED (`prompts/START-FIRST-SCREEN-5.txt`, by pointer to its predecessor's units 6 and 8):
+    the struck form's cases re-aimed in one commit of their own, each case that would leave listed to the chair and
+    taken out by no builder without the chair's signing; the plants, the right side's case, the first paint, the
+    mock's differences, the table; the strip under the header measured on a saved page and cured there if it shows.
+    THE STRIP ON CREATE IS THE DARK BAR'S OWN PIN AND GOES TO DRAFT ACTIONS 2, in whose file it stands; the seating
+    message of that seat says so.
+  - 8. THE ORDER OF PLACES NOW: LOOK NOTES C 1; LOOK PANELS 2; LOOK PANELS B 1; DRAFT ACTIONS 2 at its predecessor's
+    close; FIRST SCREEN 5; a successor for Guidance and for the versions' comparison panel if their builders close
+    before them; then the rest as T-39 point 7 has it, the rumors' lane first.
