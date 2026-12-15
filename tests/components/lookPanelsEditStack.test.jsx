@@ -111,7 +111,7 @@ describe("the narrator's inline card (AIInlineCard.jsx) in the new look", () => 
     fireEvent.click(view.getByRole('button', { name: 'Polish with AI' }));
     expect(onPolish).toHaveBeenCalled();
     const dismiss = view.getByRole('button', { name: 'Dismiss this suggestion for the session' });
-    expect(dismiss.textContent.trim()).toBe('Dismiss this suggestion for the session');
+    expect(dismiss.textContent.trim(), 'the shortest plain word its spoken name begins with (T-42 point 4 (c))').toBe('Dismiss');
     fireEvent.click(dismiss);
     expect(view.container.textContent).toBe('');
   });

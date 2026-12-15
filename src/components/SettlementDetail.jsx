@@ -84,6 +84,7 @@ import '../styles/organicDevices.css';
 import '../styles/organicEditStack.css';
 import { Surface } from './organic/Manuscript.jsx';
 import { SectionHead, ClerksWord, Verb } from './organic/Devices.jsx';
+import EditVerb from './settlement/EditVerb.jsx';
 import { track, EVENTS } from '../lib/analytics.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
@@ -695,7 +696,8 @@ export default function SettlementDetail({
           card here, under Edit Dossier. The toggle reveals the linking picker;
           the network list below shows existing links. THE NEW LOOK (LOOK PANELS B 1, part 2): each a page of the kit,
           the toggle a verb of the kit carrying its state word, the network its section head and one ruled line a
-          neighbour (its name, its relationship as the clerk's word, "Remove link" in words); no box, no icon. Pinned in
+          neighbour (its name, its relationship as the clerk's word, "Remove", its spoken name "Remove link" kept, T-42
+          point 4 (c)); no box, no icon. Pinned in
           tests/components/lookPanelsEditFace.test.jsx. */}
       <Surface className="lk-page lk-edit-panel">
         <p className="lk-edit-toggle">
@@ -714,7 +716,7 @@ export default function SettlementDetail({
             return<li key={i} className="lk-edit-row">
               <span className="lk-edit-row__name">{n.name}</span>
               <ClerksWord>{rel}</ClerksWord>
-              <Verb onAction={()=>removeNeighbour(i)} id={`edit-remove-link-${i}`}>Remove link</Verb>
+              <EditVerb label="Remove link" onAction={()=>removeNeighbour(i)}>Remove</EditVerb>
             </li>;
           })}
         </ul>

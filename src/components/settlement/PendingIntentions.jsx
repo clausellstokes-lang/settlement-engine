@@ -18,14 +18,7 @@ import { lapseOf, campaignPeerCountFor } from '../../domain/display/docketLapse.
 import { eventToComposerIntent } from './eventComposer/editSeed.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { SectionHead, ClerksWord } from '../organic/Devices.jsx';
-import Button from '../primitives/Button.jsx';
-
-// The house's Button drawn as the kit's verb, its box unset as the kit's own `Verb` unsets it (organic/Devices.jsx ::
-// AS_DRAWN), where a control keeps a spoken name of its own beside its words.
-const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
-  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
-  color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
-  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
+import EditVerb from './EditVerb.jsx';
 
 const TYPE_LABELS = {
   APPLY_STRESSOR: 'Apply stressor',
@@ -109,26 +102,22 @@ export default function PendingIntentions() {
                   </>
                 )}
               </span>
-              <Button
-                className="lk-verb lk-verb--act"
-                style={AS_DRAWN}
-                onClick={() => {
+              <EditVerb
+                label="Reopen this queued order in the composer. Applying replaces it in place"
+                onAction={() => {
                   stageComposerIntent(eventToComposerIntent(item.event, { campaignId, queueId: item.queueId }));
                   const anchor = document.querySelector('[data-anchor="event-composer"]');
                   if (anchor?.scrollIntoView) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }}
-                aria-label="Reopen this queued order in the composer. Applying replaces it in place"
               >
                 Edit
-              </Button>
-              <Button
-                className="lk-verb lk-verb--act"
-                style={AS_DRAWN}
-                onClick={() => cancelQueuedEvent(campaignId, item.queueId)}
-                aria-label="Cancel this queued intention before the next World Pulse"
+              </EditVerb>
+              <EditVerb
+                label="Cancel this queued intention before the next World Pulse"
+                onAction={() => cancelQueuedEvent(campaignId, item.queueId)}
               >
                 Cancel
-              </Button>
+              </EditVerb>
             </li>
           );
         })}

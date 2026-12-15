@@ -97,7 +97,7 @@ describe("the neighbour's link and the neighbour network on the edit face, in th
     expect(page.querySelectorAll('svg').length, 'no icon').toBe(0);
     expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
     const remove = within(page).getByRole('button', { name: 'Remove link' });
-    expect(remove.textContent.trim()).toBe('Remove link');
+    expect(remove.textContent.trim(), 'the shortest plain word its spoken name begins with (T-42 point 4 (c))').toBe('Remove');
     fireEvent.click(remove);
     expect(props.removeNeighbour).toHaveBeenCalledWith(0);
   });

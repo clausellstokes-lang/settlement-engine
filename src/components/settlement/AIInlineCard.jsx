@@ -22,6 +22,7 @@ import '../../styles/organicEditStack.css';
 import { useStore } from '../../store/index.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { Verb } from '../organic/Devices.jsx';
+import EditVerb from './EditVerb.jsx';
 import { t } from '../../copy/index.js';
 
 /**
@@ -47,13 +48,14 @@ export default function AIInlineCard({ settlement, onPolish, creditCost }) {
 
   // THE NEW LOOK (LOOK PANELS B 1, part 2; the owner's order of 2026-12-14): a page of the kit, no card. Its label in
   // rubric capitals with the dismiss beside it, the price it is handed, then the polish, the kit's main verb. The dismiss
-  // had a drawn cross for its only face; the cross leaves by the rule of icons and its spoken name is its visible word.
+  // had a drawn cross for its only face; the cross leaves by the rule of icons and it prints the shortest plain word its
+  // spoken name begins with, "Dismiss", the spoken name kept whole (T-42 point 4 (c); T-43 point 7).
   // Pinned in tests/components/lookPanelsEditStack.test.jsx.
   return (
     <Surface className="lk-page lk-edit-panel">
       <p className="lk-edit-headline">
         <span className="lk-edit-kicker">{t('ai.inlineHook')}</span>
-        <Verb onAction={() => setDismissed(true)}>Dismiss this suggestion for the session</Verb>
+        <EditVerb label="Dismiss this suggestion for the session" onAction={() => setDismissed(true)}>Dismiss</EditVerb>
       </p>
       {/* THE CARD KEEPS ITS LABEL, ITS ACTION AND THE PRICE IT IS HANDED (PLAIN LAST 1, 2026-12-14, row 2 (c)): the
           lines on how a narration arrives (a forecast and the machinery's work) and the reassurance after them are

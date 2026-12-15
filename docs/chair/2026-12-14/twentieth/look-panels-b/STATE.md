@@ -70,6 +70,13 @@ session screen but its faith block. 6. The close.
     icon put back) reddened 1 and is out, sha256 equal
     (`af59dd1513a410363e51c403e169d4269a4ac66b77356459c72115c2f159b8f0`). Raw colours 1094 to 1092; icon register row
     out.
+  - THE WORDS OF T-42 POINT 4 (c) (found on the record at T-43 point 7 before my close, built before any lower unit):
+    the inline card's dismiss prints "Dismiss" and the network's remove prints "Remove", each spoken name unchanged,
+    through `settlement/EditVerb.jsx` (which `PendingIntentions.jsx`'s two verbs now share). Each guard re-aimed to
+    the ruled word with a plant (the whole name put back reddened it; out, sha256 equal:
+    `b0f26884a34592a9b2f2fc8cb33c6a7cceef6c803f282eac07526c959eb45c9e`,
+    `771bae62bd793eea8039cc9c1303e25ad1378db86b493b48490851c0cbeb5586`). Named, green: both guards,
+    `liveFaultsMarkAndPrice`, `settlementdetail.smoke`, `lucideTotality`, `rawColorLiteral` (6 files, 49 cases).
   - 2.7 the pending intentions (`PendingIntentions.jsx`): a page of the kit; its head as the page spells it with the
     count beside it; each queued order a ruled line, a lapse the clerk's word with its sentence under it; Edit and
     Cancel the kit's verb drawn on the house's Button unboxed as the kit's `Verb` unboxes it, each keeping its own spoken
@@ -83,14 +90,14 @@ session screen but its faith block. 6. The close.
 Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the new does not):
 - The state bar's head: "Settlement State" (drawn in capitals) becomes "Settlement state", the kit's section head in
   the owner's sentence case (`DEVICE_CHOICES.headCase`). Same letters, its case alone.
-- The inline card's dismiss: a drawn cross with the spoken name "Dismiss this suggestion for the session" becomes the
-  visible words "Dismiss this suggestion for the session" (the cross leaves by the rule of icons). A visible line
-  added, for the owner's veto.
+- The inline card's dismiss: a drawn cross with the spoken name "Dismiss this suggestion for the session" prints
+  "Dismiss", the spoken name unchanged (T-42 point 4 (c), named for this card in T-43 point 7; built in the commit
+  after 2.7, which first printed the whole spoken name). A visible word added, for the owner's veto.
 - The provenance block's labels take the owner's colon (the kit's field list, E-124 point 4): "Generated" becomes
   "Generated:", and so "Last edited:", "Canonized:", "Last export:", "Campaign:".
 - The neighbour network's head: "Neighbour Network (1)" (in capitals) becomes "Neighbour network (1)" (the kit's case).
-- The network's remove: a drawn cross spoken "Remove link" becomes the visible words "Remove link". A visible line
-  added, for the owner's veto.
+- The network's remove: a drawn cross spoken "Remove link" prints "Remove", the spoken name unchanged (T-42 point 4
+  (c)). A visible word added, for the owner's veto.
 - The edit of names: its "▲"/"▼" glyph is no longer printed in the control's words; the open and shut marker is drawn
   by the sheet (as the kit's section fold draws its own).
 
@@ -108,6 +115,7 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 | `src/components/settlement/CoherencePanel.jsx` | 2.6: a page of the kit, no icon |
 | `src/components/settlement/PendingIntentions.jsx` | 2.7: a page of the kit, no icon |
 | `tests/components/lookPanelsEditFace.test.jsx` | new: 2.4's guard |
+| `src/components/settlement/EditVerb.jsx` | new: the kit's verb on the house's Button, its box unset as the kit's `Verb` unsets it, keeping a spoken name of its own (the dismiss, the remove, the pending orders' Edit and Cancel) |
 | `tests/lint/rawColorLiteral.test.js` | BUDGET 1099 to 1095 to 1094 to 1092 (every lane of the look edits this line; the joiner measures the joined tree) |
 | `tests/components/lookPanelsEditStack.test.jsx` | new: part 2's guard |
 | `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the rows of `AIInlineCard.jsx`, `CoherencePanel.jsx`, `PendingIntentions.jsx` deleted (the honesty arm asks it) |
@@ -124,7 +132,8 @@ no importer under `src`; it reads what it read (its two props).
 | the state bar's head | "Settlement State" | "Settlement state" | a choice between honest readings: the kit's section head spells a string head in the owner's case |
 | the state bar's band word | its band's own colour | the page's strong ink | a choice: the kit's rating word sets no colour of its own (the look's law of no new colour) |
 | `tests/lint/lucideTotality.test.js` FROZEN_DIRECT_IMPORTERS | 'src/components/settlement/AIInlineCard.jsx' | (row deleted) | 2.2 took out the file's every icon; the arm "every frozen offender still offends" asks the row out |
-| the inline card's dismiss | a cross, spoken "Dismiss this suggestion for the session" | the visible words | a choice between honest readings: the start file's rule, the spoken name becomes the visible word |
+| the inline card's dismiss | a cross, spoken "Dismiss this suggestion for the session" | "Dismiss", the spoken name kept | T-42 point 4 (c) (the first push printed the whole spoken name; cured in the commit after 2.7) |
+| `tests/components/lookPanelsEditStack.test.jsx`, `lookPanelsEditFace.test.jsx` | the dismiss's and the remove's visible words pinned as the whole spoken name | pinned as "Dismiss" and "Remove" | a test that pins a sentence, re-aimed to the words the chair ruled (N-96 (a)); each with a plant (the whole name put back reddened it; out, sha256 equal) |
 | the provenance block's labels | "Generated" ... | "Generated:" ... | a choice: the kit's field list prints a label through the owner's colon (`labelWords`) |
 | `tests/lint/rawColorLiteral.test.js` BUDGET | 1099 | 1095 | 2.4 took out the link's and network's tints, blue edges, stripe and dots |
 | `tests/lint/rawColorLiteral.test.js` BUDGET | 1095 | 1094 | 2.5 took out the open header's tint |
@@ -133,7 +142,7 @@ no importer under `src`; it reads what it read (its two props).
 | the network's head | "Neighbour Network (n)" | "Neighbour network (n)" | the kit's sentence case, as 2.1 |
 | the pending intentions' head | "Queued for next World Pulse" | the same | a choice: the head keeps the page's own spelling (`headCase="today"`), since the kit's case would lower a name |
 | a verb with its own spoken name | the shared Button, filled, with an `aria-label` | the same Button with the kit's verb class, its box unset as the kit's `Verb` unsets it (a copy of `AS_DRAWN`, which the kit does not export), the same `aria-label` | a choice: the kit's `Verb` names a control by its words alone, so where the old control's spoken name differs from its words the button keeps that name |
-| the network's remove | a cross, spoken "Remove link" | the visible words | the start file's rule, as 2.2 |
+| the network's remove | a cross, spoken "Remove link" | "Remove", the spoken name kept | T-42 point 4 (c) |
 | the panels' section heads | | no address | a choice: a panel of the Edit face is not a section of a tab, so the floating list is not given rows for it |
 
 ## FOR THE ONE SIGNING
@@ -176,8 +185,10 @@ panels pushed (2.1 to 2.7, the last at this file's commit).
    (the page's inks alone, `var(--_...)`); one plant (a fill, an edge or an icon put back), the sha256 shown equal; the
    tests that name the file or its words run by name; `tests/lint/rawColorLiteral.test.js` measured per panel (bank
    each fall with a dated note in its BUDGET line), `tests/lint/lucideTotality.test.js` (a file whose last icon leaves
-   loses its frozen row). A glyph that was a control's only face leaves and its spoken name becomes its visible words,
-   listed FOR THE OWNER. A control whose spoken name differs from its words keeps it on a plain button with the kit's
+   loses its frozen row). A glyph that was a control's only face leaves and the control prints the shortest plain word
+   its spoken name begins with, the spoken name unchanged (T-42 point 4 (c)), listed FOR THE OWNER; such a control and
+   any whose spoken name differs from its words is drawn by `settlement/EditVerb.jsx`. (Older words of this step: a
+   control whose spoken name differs from its words keeps it on a plain button with the kit's
    verb class (`lk-verb lk-verb--act`) and the kit's unsetting style (as `PendingIntentions.jsx` does); a raw `<button>` is
    refused by the commit hook's lint (`jsx-hygiene/no-raw-button`).
 5. Commit by explicit paths; push by `git push origin HEAD:refs/heads/lane/look-panels-b-2026-12-15` (or several
