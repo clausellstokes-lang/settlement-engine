@@ -233,7 +233,8 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/UndoHistoryPanel.jsx',
   'src/components/new/npcComponents.jsx',
   'src/components/new/tabs/NPCsTab.jsx',
-  'src/components/new/tabs/NotesTab.jsx',
+  // src/components/new/tabs/NotesTab.jsx LEFT (2026-12-15, LOOK NOTES C 1): the notes' tab set in the kit's devices saves through
+  // the kit's verb, so its lucide import is gone; the instrument's CLEARED, banked.
   // src/components/new/tabs/ServicesTab.jsx LEFT (2026-12-14, TABS SWITCH B 1): the bill switched in place clears its search
   // through the kit's Button, so its lucide import is gone; the instrument's CLEARED, banked.
   'src/components/settlement/AIInlineCard.jsx',

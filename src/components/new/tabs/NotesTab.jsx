@@ -1,20 +1,22 @@
 import { useState } from 'react';
-import { Save } from 'lucide-react';
 import { useStore } from '../../../store/index.js';
-import { FS, swatch } from '../../theme.js';
 import { t } from '../../../copy/index.js';
-import { sans } from '../Primitives';
-import Button from '../../primitives/Button.jsx';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
-
-const BORDER = swatch['#E0D0B0'];
-const INK = swatch['#1C1409'];
-const SECOND = swatch['#6B5340'];
-const GOLD = swatch['#A0762A'];
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicNotes.css';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { SectionHead, FeintField, Verb } from '../../organic/Devices.jsx';
 
 /**
- * NotesTab — owner-private prep notes for a settlement.
+ * NotesTab: owner-private prep notes for a settlement, SET IN THE KIT'S DEVICES (LOOK NOTES C 1, 2026-12-15; the owner's
+ * order of 2026-12-14, "new look please"). Rebuilt in place: its props, its default export and its callers are unchanged;
+ * it prints the words it printed, in the form of the look's Notes sample (samples/look/LookNotes.jsx), with the five
+ * differences T-37 point 1 (d) rules: each section's head is its own words, no label added; the field is the kit's ruled
+ * writing field; the save, or the unsaved line, stands at the page's foot; one tab of the Notes group at a time; and the
+ * save, which the sample's unsaved town lacks. The heads are spelled as the live page spells them.
+ *
+ * THE FORMS: each section a block under a section head that carries its address (the frame's list reads it); the DM's
+ * notes on feint rules; the campaign context in slate, its disclosure beneath the field; the save the kit's verb; a failed
+ * save's line in the page's rubric.
  *
  * @param {{ saveId?: string|null, notes?: object, section?: 'dm'|'ai' }} props
  *   section 'dm'        → DM Notes only (private; never sent to AI)
@@ -28,7 +30,6 @@ const GOLD = swatch['#A0762A'];
  * dropping the text or freezing the textbox.
  */
 export default function NotesTab({ saveId, notes, section }) {
-  const mobile = useIsMobile();
   const updateDossierNotes = useStore(s => s.updateDossierNotes);
   const notesSourceKey = `${notes?.dmNotes || ''}|${notes?.aiGuidance || ''}`;
   const [draft, setDraft] = useState(() => ({
@@ -84,80 +85,51 @@ export default function NotesTab({ saveId, notes, section }) {
     }
   };
 
-  const textareaStyle = {
-    width: '100%',
-    minHeight: 150,
-    resize: 'vertical',
-    boxSizing: 'border-box',
-    border: `1px solid ${BORDER}`,
-    padding: '10px 12px',
-    fontSize: FS.sm,
-    lineHeight: 1.55,
-    color: INK,
-    background: '#fffbf5',
-    fontFamily: 'Nunito, sans-serif',
-  };
-
   return (
-    <div style={{ padding: 18 }}>
-      <div style={{ display: 'grid', gap: 14 }}>
-        {showDm && (
-          <section style={{ border: `1px solid ${BORDER}`, padding: 14, background: swatch['#FAF8F4'] }}>
-            <div style={{ ...sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: GOLD, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>
-              DM Notes
-            </div>
-            <textarea
-              aria-label="DM Notes"
-              value={dmNotes}
-              onChange={e => setDmNotes(e.target.value)}
-              placeholder="Private prep, table rulings, secrets, reminders."
-              style={textareaStyle}
-            />
-          </section>
-        )}
+    <Surface as="article" className="lk-page lk-notes-page">
+      {showDm && (
+        <section className="lk-block lk-notes-dm" aria-labelledby="notes-dm">
+          <SectionHead id="notes-dm" headCase="today">DM Notes</SectionHead>
+          <FeintField
+            className="lk-notes-field"
+            labelledBy="notes-dm"
+            value={dmNotes}
+            onChange={e => setDmNotes(e.target.value)}
+            placeholder="Private prep, table rulings, secrets, reminders."
+          />
+        </section>
+      )}
 
-        {showAi && (
-          <section style={{ border: `1px solid ${BORDER}`, padding: 14, background: swatch['#F7F0E4'] }}>
-            <div style={{ ...sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: GOLD, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>
-              Campaign Context
-            </div>
-            <textarea
-              aria-label="Campaign Context"
-              value={aiGuidance}
-              onChange={e => setAiGuidance(e.target.value)}
-              placeholder="How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the party a debt..."
-              style={textareaStyle}
-            />
-            <p style={{ margin: '8px 0 0', fontSize: proseFontSize(FS.xs, mobile), color: SECOND, lineHeight: 1.5 }}>
+      {showAi && (
+        <section className="lk-block lk-slate lk-notes-ai" aria-labelledby="notes-ai">
+          <SectionHead id="notes-ai" headCase="today">Campaign Context</SectionHead>
+          <FeintField
+            className="lk-notes-field"
+            labelledBy="notes-ai"
+            value={aiGuidance}
+            onChange={e => setAiGuidance(e.target.value)}
+            placeholder="How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the party a debt..."
+          />
+          <div className="lk-prose lk-detail lk-notes-text">
+            <p>
               Woven into AI narration as campaign flavor; settlement facts win where they conflict. It may appear in generated prose, including shared narration if you publish it; otherwise it stays DM-private. You confirm it before each AI run, and DM Notes are never included.
             </p>
-          </section>
-        )}
-
-        {saveId ? (
-          <div style={{ display: 'grid', gap: 8, justifyItems: 'start' }}>
-            <Button
-              type="button"
-              variant="primary"
-              onClick={save}
-              disabled={saving}
-              icon={<Save size={15} />}
-              style={{ justifySelf: 'start' }}
-            >
-              {saving ? 'Saving...' : saved ? 'Saved' : 'Save notes'}
-            </Button>
-            {error && (
-              <p role="alert" style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: swatch['#8B1A1A'], lineHeight: 1.5 }}>
-                {error}
-              </p>
-            )}
           </div>
+        </section>
+      )}
+
+      <div className="lk-notes-foot">
+        {saveId ? (
+          <>
+            <Verb main onAction={save} busy={saving}>
+              {saving ? 'Saving...' : saved ? 'Saved' : 'Save notes'}
+            </Verb>
+            {error && <p role="alert" className="lk-notes-error">{error}</p>}
+          </>
         ) : (
-          <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: SECOND, fontStyle: 'italic', lineHeight: 1.5 }}>
-            Notes are kept when the settlement is saved.
-          </p>
+          <p className="lk-notes-hint">Notes are kept when the settlement is saved.</p>
         )}
       </div>
-    </div>
+    </Surface>
   );
 }

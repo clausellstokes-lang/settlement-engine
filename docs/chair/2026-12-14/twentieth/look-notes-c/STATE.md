@@ -23,11 +23,74 @@ notes, `src/components/new/tabs/NotesTab.jsx`, alone.
     `tests/lint/rawColorLiteral.test.js`, `tests/ui/dossier.smoke.test.jsx`, `tests/store/aiDataOutboxConvergence.test.js`
     (the notes' one writer): green.
 
+## UNIT 2, THE TAB (written 03:58 UTC)
+
+THE MEASURE (the old tab, read whole). Two sections, one per routed tab (`section` 'dm' or 'ai'; both when none is
+given). DM: a head "DM Notes" (a label in capitals by its sheet), a textarea named "DM Notes" with its placeholder. AI: a
+head "Campaign Context", a textarea named "Campaign Context" with its placeholder, the disclosure paragraph. The foot, by
+state: an unsaved town, "Notes are kept when the settlement is saved." in italic, no save; a saved town, the button "Save
+notes"; while the write is out, "Saving..." and inert; after it, "Saved" for 1.8 s; a failed write, the error's own line
+(`errors.notesSaveFail`, role alert) under the button, the words kept in the field. Written: the field holds the words,
+and a word typed during the write is kept. MOUNTED that another surface also mounts: the house's `Button` and lucide's
+`Save` icon, nothing under `src/components/new/` or `src/components/primitives/` but that `Button`.
+
+THE NEW FORM. The kit's page (`lk-page`); each section a block (`lk-block`) under a section head that carries its address
+(`notes-dm`, `notes-ai`); the field the kit's feint field, now controlled, named by its head; the campaign context in
+slate, its disclosure in the slate prose beneath the field; at the page's foot the save the kit's main verb (its words the
+same three states, inert while out), the failed save's line in the page's rubric, or the unsaved line in the sample's
+hint form. Mounted: the kit's devices alone (`Surface`, `SectionHead`, `FeintField`, `Verb`, which draws the house's
+`Button` as before). Every derivation and the save are unchanged, line for line; the tab has no reads to move to a view
+file. The lane's own sheet `src/styles/organicNotes.css` holds the sample's rules under their names and the foot's two.
+
+NO WORD CHANGED. Every visible line prints as before; the field names and placeholders are the same. Not a word: the
+`Save` icon left (no icon that is not a logo); the heads lost the capitals their old sheet drew (the words are the same).
+
+DIFFERENCES FROM THE MOCK BEYOND THE FIVE RULED (T-32 point 4 (f); named, nothing changed for them):
+1. The heads are spelled as the live page spells them ("DM Notes", "Campaign Context"), not in the kit's sentence case
+   ("DM notes"), by `headCase="today"`. Chosen under N-96 (b), the cheaper honest reading: no word changes, and the
+   guarantee case `publicChronicleTab` keeps every anchor of its negative ("Campaign Context") on the tab's own head.
+2. The failed save's line, which the mock does not draw, is in the page's rubric ink (`--_rubric`), the kit's own.
+
+THE TESTS.
+- Red first: `tests/components/notesTabLook.test.jsx` (new, six cases): on the base the three cases of form red, the three
+  of saving green (the function exists); after, six of six. Plant 1, an inline border on the DM block: the DM form case
+  red; plant 2, the in-flight reconcile taken out: the saving case red; each out, the file's sha256 equal
+  before and after (one comment line of the file then lost its long dash, before the commit).
+- The frame's rule (T-40 point 4 (c)): `e2e/notes-tab-column.spec.js`, the leftmost ink of each notes tab (every word,
+  and the field's own text edge) against the left edge of the tab's panel, where the sheet's paper begins, at 1,280 and
+  1,440 on the maker's saved page. OLD 31 px at both widths on both tabs (red); NEW 40 px (green). The old tab put back
+  for that one run and restored, the sha256 equal. Run through a scratch config pointing at the container's browser.
+- The named files after (13 files, 328 cases): 324 green, 4 red: the base's own two (as at the base, no line more) and the
+  two signed moves below, then made: 36 of 36 on the guard and the two pins.
+- Under the security folder, before and after: `gallery_privacy.contract`, `houseChosenClausesOnPlayersPage` green; no
+  line under the security folder changed. The guarantee case `publicChronicleTab` green, not touched.
+
+SIGNED BY THE SEAT (N-96), as T-37 point 1 (c) and this seat's start file (c) sign them:
+- `tests/lint/rawColorLiteral.test.js`: BUDGET 1121 -> 1120, this tree's own measure; the field's own ground `#fffbf5`
+  left.
+- `tests/lint/lucideTotality.test.js`: the row `src/components/new/tabs/NotesTab.jsx` out of the frozen importers, with
+  the register's own LEFT note; the tab draws no icon.
+
+FOR THE ONE SIGNING, NOT TAKEN (T-24 point 5 (c)): `tests/design/dossierDeviceCeilings.test.jsx`, four cells FELL, the
+record not taken again: look-city owner dm_notes, boxes 2 -> 0, sizes 2 -> 1; look-city owner ai_notes, the same;
+look-thorp owner dm_notes, the same; look-thorp owner ai_notes, the same.
+
+FOR THE JOINER: `src/components/organic/Devices.jsx`, the kit's `FeintField` gained two optional props, `value` and
+`onChange`, passed to its textarea; handed neither (every present caller: the look's samples) it is drawn as before.
+`lane/look-notes-2026-12-14`, if it is ever pushed, holds another build of this same tab; the chair names one.
+
+FOR THE READER: the tab reads nothing of the record; it is handed `saveId`, `notes` (`dossierNotes`) and `section`, as
+before. No reader's page mounts it (the frame's gate, unchanged).
+
 ## RESUME PLAN (a successor on another account starts here alone)
 
 1. Read COMMON-TWENTIETH.md, LOOK-ALL-COMMON.txt (but its I.3), START-LOOK-NOTES-1.txt (surface 1 alone) and this
    seat's start file on the record; then the chair's T-21, T-24 point 5, T-25, T-31, T-32 points 3 and 4, T-34 point 3
    (e), T-36 point 7 (d), T-37 to T-41 and every later entry naming this seat.
 2. Before each unit: `git ls-remote origin refs/heads/lane/look-notes-2026-12-14`; if it exists, stop.
-3. Units left: 2 (the tab), 3 (pictures and `OLD-NEW.md`), 4 (the heads' addresses), 5 (the close). Nothing built yet
-   but the guard test file in hand (not pushed).
+3. Unit 2 (the tab) is pushed. Units left: 3 (at most four pictures of the new tab, in the site's own faces, and
+   `OLD-NEW.md`), 4 (the heads' addresses, proved by the tab's own test through the frame's door `headsIn`), 5 (the close:
+   `tests/lint` and `tests/design` whole, the first paint's three figures old and new, STATE whole).
+4. A browser case runs through a scratch config outside the tree: testDir the tree's `e2e`, baseURL
+   `http://localhost:5173` with `npm run dev -- --mode e2e --port 5173 --strictPort` up, the browser
+   `/opt/pw-browsers/chromium`, traces off. Create's hero is `section[aria-label="Make a settlement"]` on this tree.

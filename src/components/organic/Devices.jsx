@@ -481,9 +481,14 @@ export function Quotation({ lines }) {
   return <blockquote className="lk-quote">{lines.map((t, k) => <p key={k}>{t}</p>)}</blockquote>;
 }
 
-/** THE FEINT FIELD: a writing field on feint rules (in slate inside an `lk-slate` block), its hint as the placeholder. */
-export function FeintField({ className = '', labelledBy, placeholder, rows = 8 }) {
-  return <textarea className={cx('lk-feint', className)} aria-labelledby={labelledBy} placeholder={placeholder} rows={rows} />;
+/**
+ * THE FEINT FIELD: a writing field on feint rules (in slate inside an `lk-slate` block), its hint as the placeholder.
+ * Handed a `value` and an `onChange` (LOOK NOTES C 1, T-24 point 5 (a), additive) it is the caller's controlled field;
+ * handed neither, it is drawn exactly as before.
+ */
+export function FeintField({ className = '', labelledBy, placeholder, rows = 8, value, onChange }) {
+  return <textarea className={cx('lk-feint', className)} aria-labelledby={labelledBy} placeholder={placeholder} rows={rows}
+    value={value} onChange={onChange} />;
 }
 
 /**
