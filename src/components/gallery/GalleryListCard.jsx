@@ -62,8 +62,9 @@ const AS_WORD = { paddingInline: 0 };
 
 /**
  * The vote control: VoteButton's behaviour to the letter (its pressed state, its spoken name and title, its
- * handler, its disabled state, its 44 px target), on the product's plain face; the voted state told by weight and a
- * rule (`.gx-vote[aria-pressed="true"]`), never by a hue of its own.
+ * handler, its disabled state, its 44 px target), on the product's plain face. It prints the small up-pointing
+ * triangle and the count as a figure (X-4 point 2 (j), SITE-PAGE GALLERY 11 unit (e)); the voted state told by weight,
+ * a rule and the triangle in the page's own gold (`.gx-vote[aria-pressed="true"]`).
  */
 function ListVoteButton({ count = 0, voted = false, disabled = false, onClick }) {
   const votes = Math.max(0, Number(count) || 0);
@@ -84,7 +85,8 @@ function ListVoteButton({ count = 0, voted = false, disabled = false, onClick })
         onClick?.();
       }}
     >
-      <span className="gx-vote-n">{voteCountLabel(votes)}</span>
+      <span className="gx-vote-mark" aria-hidden="true">▴</span>
+      <span className="gx-vote-n">{votes}</span>
     </Button>
   );
 }

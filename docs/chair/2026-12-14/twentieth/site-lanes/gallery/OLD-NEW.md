@@ -62,6 +62,12 @@ No word a visitor reads changed on a hub in this unit.
   as before. On the list at 1,440 it fell to a line of its own under the votes; it now stands at the end of the card's
   foot row at every width, drawn as a word.
 
+- THE VOTE ON A CARD (unit (e); the owner's vote of a settlement's own page, extended to the cards by the chair, his
+  to strike), on the list's card and a hub's card: old "14 votes"; new "▴ 14" (the small up triangle and the figure).
+  Once voted the triangle stands in the page's gold, the figure bold and underlined as before. Spoken as before
+  ("Upvote (14 votes)", "Remove upvote (1 vote)"); its hover title, its press, its disabled state and its height (44
+  px) unchanged.
+
 ## The pictures (the new form only; for the seat's own eye, none goes to the owner)
 
 - `pictures/new-empty-1440.png`: the empty gallery at 1,440: the line, "Dismiss" beside it, "Forge your own".
@@ -78,3 +84,6 @@ No word a visitor reads changed on a hub in this unit.
 - `pictures/hub-empty-1440.png` and `pictures/hub-empty-390.png`: a hub with no listings (`/gallery/tier/city`): the
   empty line in the notice, its one hairline standing for the rule over "More collections" (seen doubled in the first
   capture and cured before the push).
+- `pictures/card-voted-1440.png` (SITE-PAGE GALLERY 11): one card of the list at 1,440 with its vote set pressed in
+  the browser: the gold up triangle and "1" bold and underlined, "24 views", "0 comments" and "Copy link" in one row.
+  Seen: the vote's bordered box and "Copy link" at 11 px are the shared button's, listed before, not opened.

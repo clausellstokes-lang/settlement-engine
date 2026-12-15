@@ -99,8 +99,10 @@ describe('GalleryPage', () => {
     // bordered box printed the heading "Filters".
     expect(screen.getByRole('complementary', { name: 'Filters' })).toBeTruthy();
     expect(screen.getByText('A wetland market town.')).toBeTruthy();
-    // The vote box says what it counts (P24, 2026-12-06): this pinned its bare "4".
-    expect(screen.getAllByText('4 votes').length).toBeGreaterThan(0);
+    // The vote box says what it counts (P24, 2026-12-06): this pinned its bare "4", then "4 votes". RE-AIMED
+    // (SITE-PAGE GALLERY 11 unit (e), X-4 point 2 (j)): the card prints the up triangle and the figure; what it counts
+    // is in its spoken name, unchanged.
+    expect(screen.getByRole('button', { name: 'Upvote (4 votes)' }).textContent).toBe('▴4');
 
     fireEvent.click(screen.getByText('Bramblefen'));
     await waitFor(() => {

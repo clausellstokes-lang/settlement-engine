@@ -66,6 +66,7 @@
 .sg .gx-nocase { text-transform: none; }
 .sg .gx-vote .gx-vote-n { font-weight: 600; }
 .sg .gx-vote[aria-pressed="true"] .gx-vote-n { font-weight: 900; text-decoration: underline 2px; text-underline-offset: 3px; }
+.sg .gx-vote[aria-pressed="true"] .gx-vote-mark { color: var(--color-gold-500); }
 
 @media (max-width: 900px) {
   .sg .gx-browse { grid-template-columns: 1fr; gap: var(--space-5); }

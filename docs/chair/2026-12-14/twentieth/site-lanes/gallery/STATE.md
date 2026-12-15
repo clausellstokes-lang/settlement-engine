@@ -544,6 +544,37 @@ BY NAME AFTER (10 files: `galleryCardCountWord`, `galleryPage`, `galleryHubPage`
 `negativeAssertionAnchor`): 50 passed, 2 red, the join's own two, naming no file of this lane. `tests/security`: no
 line changed.
 
+### UNIT (e), THE VOTE ON A CARD (18:31 to 18:37 UTC)
+
+THE RECORD READ FIRST (18:31 UTC): X-4 point 2 (j) orders it, the owner's to strike; no X entry strikes it.
+MEASURED: the card's vote (`GalleryListCard.jsx`, `ListVoteButton`) printed `voteCountLabel(n)` ("14 votes"); its
+spoken name `Upvote (14 votes)` / `Remove upvote (1 vote)`, its title `Upvote` / `Remove upvote`, `aria-pressed`, its
+handler (`onVote(item)` with the card's open not reached), `disabled` while a vote is in flight, `minHeight: 44`. ONE
+PIN held the printed string: `tests/components/galleryPage.test.jsx` ("4 votes").
+BUILT: the control prints `<span class="gx-vote-mark" aria-hidden="true">▴</span>` and the figure
+(`<span class="gx-vote-n">`, the count as it was, without its word); `galleryPage.css` one rule: the voted mark in
+`--color-gold-500` (the grammar's one gold, `.sg-btn--main`'s); the pressed figure's weight and underline as before.
+NOTHING ELSE OF THE CONTROL MOVED: the spoken names (still `voteCountLabel` inside the `aria-label`), the title, the
+handler, the disabled state and the height. The voting itself (handler, rules, counting) is not this lane's and is
+not touched.
+WORDS, OLD BESIDE NEW (FOR THE OWNER'S VETO): the card's "14 votes" -> "▴ 14" ('▴' and the figure; the button's own
+6 px gap between). Spoken names unchanged.
+THE PIN MOVED WITH ITS STRING (N-96 (a)): `tests/components/galleryPage.test.jsx`, old `getAllByText('4 votes')`,
+new `getByRole('button', { name: 'Upvote (4 votes)' }).textContent` is '▴4': the same card's vote, its new printing,
+its spoken name pinned beside it.
+RED FIRST: `tests/design/galleryCardVote.test.jsx` (new, five cases: '▴' and '14'; one and none as figures; voted, the
+gold rule and the pressed state; the spoken names and titles at the parent's values; the handler, the disabled state
+and the 44 px height at the parent's values): RED ON THE PARENT 3 of 5 (the two holds green there, as they must be);
+green after. THE PLANT: the voted mark's gold rule taken out: 1 red; restored, `galleryPage.css` sha256 equal (OK).
+IN THE BROWSER (configured server, six stub listings): the vote 44 px high at 1,440 and 390 (its `minHeight`, as
+before), its text '▴0', '▴1', '▴2', its spoken names 'Upvote (0 votes)', 'Upvote (1 vote)', 'Upvote (2 votes)';
+pressed, the mark's colour rgb(201, 162, 76). `e2e/gallery-card-foot.spec.js` again: 4 of 4. One picture for this
+STATE (`pictures/card-voted-1440.png`), looked at: the gold triangle and "1" bold and underlined, the row whole.
+BY NAME AFTER (12 files: `galleryCardVote`, `galleryCardCountWord`, `galleryPage`, `galleryHubPage`,
+`galleryHubForm`, `galleryListGuards`, `galleryFocusOrder`, `siteGrammarSheet`, `galleryFoldMark`, `aboutSplit`,
+`errorCopyBaseline`, `galleryCountWords`): 140 passed, 2 skipped (build-only). Manifest: one rationale row.
+`tests/security`: no line changed.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -603,7 +634,7 @@ line changed.
    other count as today); red first; a shared helper cured with its other callers proved. (d) THE CARD'S 'Share': DONE (above). WAS:
    prints 'Copy link' (after the press as today), its spoken name follows, and it stays in the card's foot row at
    1,440 and 390; red first by a case that measures the row. Each pin moves with its string, old beside new in STATE
-   and OLD-NEW.md. (e) THE VOTE ON A CARD, LAST, THE CHAIR'S TO STRIKE (read the X entries first): the small up triangle
+   and OLD-NEW.md. (e) THE VOTE ON A CARD: DONE (above). WAS: LAST, THE CHAIR'S TO STRIKE (read the X entries first): the small up triangle
    and the figure ('14') in place of '14 votes'; voted, the triangle in the page's own gold, pressed as today; its
    spoken names, its signed-out title, handler, disabled state and touch height unchanged by one letter or one pixel.
    (f) NOT ORDERED: the visitor's page of one settlement (`/gallery/<slug>`): no file of it opened until an X entry
