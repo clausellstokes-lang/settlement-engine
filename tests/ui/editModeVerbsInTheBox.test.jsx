@@ -88,8 +88,9 @@ describe('mounted in the box: each verb pressed reaches its own handler', () => 
         <div className="lk-page"><section><h2>Head</h2></section></div></Rail>);
     });
     const group = view.container.querySelector('.lk-dr__actions') || view.container.querySelector('.lk-dr-row__menu');
-    const buttons = [...group.querySelectorAll('.lk-dr__act button')];
-    expect(buttons.map((b) => b.querySelector('.lk-verb__text')?.textContent)).toEqual(
+    // the box's actions are lines since S3 (organic/ActionLine.jsx): each line's own press, its words (a help mark is no action)
+    const buttons = [...group.querySelectorAll('.lk-dr__act .lk-act__press')];
+    expect(buttons.map((b) => b.querySelector('.lk-act__words')?.textContent)).toEqual(
       ['Stop Editing', 'Revert to Raw', 'Session mode', 'Export Dossier', 'Share']);
     const press = (w) => fireEvent.click(buttons.find((b) => b.textContent.startsWith(w)));
     press('Stop Editing'); expect(v.toggleEditMode).toHaveBeenCalledTimes(1);

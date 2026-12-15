@@ -63,7 +63,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     }
 
     // EVERY VERB IN THE RULED ORDER, by role and name
-    const said = (await box.locator('.lk-dr__act button').allTextContents()).map((s) => s.trim());
+    // the lines' own presses (S3): a line's help mark ("?") is no action
+    const said = (await box.locator('.lk-dr__act .lk-act__press').allTextContents()).map((s) => s.trim());
     const expected = ['Stop Editing', 'Narrate with AI'];
     if (said.includes('Session mode')) expected.push('Session mode');
     expected.push('Export Dossier', 'Share');

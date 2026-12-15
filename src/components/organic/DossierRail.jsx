@@ -7,8 +7,7 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import { t } from '../../copy/index.js';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
-import { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
-import { Verb } from './Devices.jsx';
+import { ActionLine } from './ActionLine.jsx';
 import SectionList from './SectionList.jsx';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
@@ -139,20 +138,31 @@ function Ribbon() {
   );
 }
 
-/** The export's verb inside the live launch teaser: the teaser's state said in the kit's note, its popup carried. */
-function GatedVerb({ launch = false, 'aria-haspopup': haspopup, ...verb }) {
-  return <Verb {...verb} launch={launch} haspopup={haspopup} note={launch ? AVAILABLE_AT_LAUNCH : null} />;
+/** The export's line inside the live launch teaser: the teaser's state ("At launch") said on the line, its popup carried. */
+function GatedLine({ launch = false, 'aria-haspopup': haspopup, 'data-launch-gated': _gated, ...line }) {
+  return <ActionLine {...line} launch={launch} aria-haspopup={haspopup} />;
 }
 
-/** The actions, one line each: `place` names the copy (the rail's, or the row's menu), so that each description has its own id. */
+/** A rung the live panel locks for launch (NextActionRail.jsx `lockForLaunch`): inert, its explanation a node carrying the pill. */
+const lockedForLaunch = (a) => !!a.disabled && !!a.hint && typeof a.hint === 'object';
+
+/**
+ * The actions, one line each (organic/ActionLine.jsx, S3): `place` names the copy (the rail's, or the row's menu), so that each
+ * line's own ids differ. A running action prints its progress words on its line where its price stood.
+ */
 function Verbs({ acts, place }) {
   return (
     <ul className="lk-dr__verbs">
       {acts.map((a) => {
-        const verb = { id: place === 'rail' ? a.id : `${a.id}-${place}`, onAction: a.onAction, main: a.main, hint: a.hint, disabled: a.disabled, busy: a.busy, pressed: a.pressed, launch: a.launch, note: a.launch ? AVAILABLE_AT_LAUNCH : null, children: a.words };
+        const launch = !!a.launch || lockedForLaunch(a);
+        const line = {
+          id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: a.onAction, words: a.words,
+          hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : null, running: !!a.busy, launch,
+          disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed,
+        };
         return (
           <li key={a.id} className={a.busy ? 'lk-dr__act lk-dr__act--busy' : 'lk-dr__act'}>
-            {a.node ?? (a.gate ? <LaunchGatedExport block><GatedVerb {...verb} /></LaunchGatedExport> : <Verb {...verb} />)}
+            {a.node ?? (a.gate ? <LaunchGatedExport block><GatedLine {...line} /></LaunchGatedExport> : <ActionLine {...line} />)}
           </li>
         );
       })}

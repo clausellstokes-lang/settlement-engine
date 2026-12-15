@@ -1,12 +1,8 @@
 /* draftActions.css: A MADE DRAFT'S ACTIONS IN THE BOOKMARKS (organic/DraftActions.jsx; DRAFT ACTIONS 1, the twentieth chair's T-35
-   point 2 (c)). In the box and in the docked row's menu alike. The save first, the one filled control, as wide as the box's line;
-   every other action one plain line by the kit's verb, at the line's start, as the box's rungs are drawn (dossierRail.css); a
-   control that shows nothing leaves no line. No new colour. */
+   point 2 (c)). In the box and in the docked row's menu alike. The save first; every action one line (organic/ActionLine.jsx,
+   S3), as the box's rungs are drawn (dossierRail.css); a control that shows nothing leaves no line. No new colour. */
 
-.lk-dr__verbs--draft { align-items: stretch; gap: 0.25rem; }
-.lk-dr__act--draft { align-items: flex-start; }
 .lk-dr__act--draft:empty { display: none; }
-.lk-dr__act--save { align-items: stretch; padding: 0.25rem 0; }
 
 /* A DIALOG A CONTROL OPENS stands above the page, the site's header and the dossier's bar: while one is open inside the box or
    the row's menu, the pin or the row that holds it is lifted over them. */
@@ -17,12 +13,3 @@
    held, so that the control can be reached, and stays held while the focus the lead put stays within the box (the box's own
    hold is the keyboard's alone). */
 .lk-dr-frame[data-draft-lead] .lk-dr { animation: none; }
-
-/* EVERY LINE STANDS INSIDE THE BOX (the chair's T-42 points 3 (a) and 5 (c) (i)): a line longer than the column of what holds it
-   wraps inside it, its words unchanged, as the mock's own actions wrap. A control's own wrapper sizes its column to its content, so
-   each line is held to the list's width rather than its wrapper's: as wide as its words, never wider than the list. */
-.lk-dr__verbs--draft { container-type: inline-size; }
-.lk-dr__verbs--draft .lk-verbline,
-.lk-dr__act--draft:not(.lk-dr__act--save) .lk-verb { width: max-content; max-width: 100cqi; }
-.lk-dr__verbs--draft .lk-verbline > .lk-verb { width: auto; min-width: 0; }
-.lk-dr__verbs--draft .lk-verb { white-space: normal; }

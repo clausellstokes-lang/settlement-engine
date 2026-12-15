@@ -702,8 +702,13 @@ async function afterGeneration(page) {
   const hero = page.getByLabel('Anonymous settlement generator');
   await hero.locator('[data-settlement-size="town"]').click();
   await hero.getByRole('button', { name: /^Forge|^Begin|town/i }).last().click();
-  const save = page.getByRole('button', { name: /^Save this .+\. Free account →$/ });
-  await expect(save, 'the save door after a generation').toBeVisible({ timeout: 45000 });
+  // THE SAVE IS A LINE IN THE BOX'S ACTIONS since DRAFT ACTIONS 7's S3 (X-4 point 2 (c)): signed out it reads "Save to Library", as
+  // the signed-in save reads; at a phone the box is the docked row's "Actions" menu
+  const more = page.locator('.lk-dr-row__more > summary');
+  await expect(more, 'the actions after a generation').toBeVisible({ timeout: 45000 });
+  await more.click();
+  const save = page.locator('.lk-dr-row__menu').getByRole('button', { name: 'Save to Library', exact: true });
+  await expect(save, 'the save line after a generation').toBeVisible();
   return save;
 }
 async function inForm(page, a) {
@@ -732,7 +737,7 @@ test.describe('SIGNIN 16 E-32 point 3: a button whose words promise a new accoun
     await headerSignInAfterClose(page);
   });
 
-  test('"Save this ... Free account →" after a generation, at 390: the pop-up over Create in create account; after a close the header opens sign in', async ({ page }) => {
+  test('"Save to Library" after a generation, signed out, at 390: the pop-up over Create in create account; after a close the header opens sign in', async ({ page }) => {
     test.setTimeout(120000);
     await page.setViewportSize({ width: 390, height: 844 });
     const save = await afterGeneration(page);

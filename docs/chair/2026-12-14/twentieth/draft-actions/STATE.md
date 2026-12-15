@@ -18,7 +18,110 @@ corner card is NEXT STEPS 2's; BOX FOLDS 1 folds the box and removes "Hide"; S3'
   18:09 UTC, read on the record at 19:05 UTC, X-4 point 3 (h)): git's own merge, no meeting. RUN: the six unit files it touched
   (`actionsPanelRelocation`, `doorsGuideHowToUse`, `draftActionsInTheBox`, `dossierRailLive`, `editModeVerbsInTheBox`,
   `wizardOutputToolbar`) 70 of 70; browser `edit-mode-verbs-in-the-box` and `draft-verbs-box` 11 of 11.
-- (a) "Top": BUILT (below). S3, 2b in S3's form, S4, the two reds: NOT YET BUILT (the RESUME PLAN at this record's foot).
+- (a) "Top": BUILT (below). S3: BUILT (below). 2b in S3's form, S4, the two reds: NOT YET BUILT (the RESUME PLAN at this record's foot).
+
+## S3, THE ACTIONS IN THE BOX AS LINES (X-2 point 3 (c); the chair's messages of 16:44 to 17:36 UTC as the seating's (e) to (g))
+- THE PART, USABLE BY ANOTHER HOST WITHOUT A CHANGE TO THESE FILES (seating point 5 (v)): ONE EXPORTED PART, `organic/ActionLine.jsx`
+  (`ActionLine`, with `HelpMark`, `AT_LAUNCH`, `priceOf`, `textOf`) and its own sheet `organic/actionLine.css`. A host draws an action
+  as `<ActionLine words onClick hint state launch quiet running ...buttonProps />`; it reads no store.
+- THE LINE: the words in the section links' face, size, weight, line and padding (the sans at `--lk-t5`, 1.35, 0.3rem above and
+  below) with the thin underline (1px, the hairline) as the one mark that it acts; after them, ON THE SAME LINE, a price or state in
+  the quiet ink; after that, where the action has an explanation, THE PAGE'S OWN HELP MARK (the "?" by the kit's `lk-pill` classes,
+  working as the section heads' mark works: hover, focus, press, Escape, a press outside; its words in the top layer, placed inside
+  the window), WITH A SPOKEN NAME OF ITS OWN: "About" and the action's words. NO SECOND LINE AT REST, IN ANY STATE (the owner's word,
+  seating point 5 (vii)): the line never wraps; where it cannot hold all of itself its WORDS GIVE WAY (an ellipsis); the price, the
+  state and the mark keep their room; nothing passes the box. A RUNNING action's progress words stand on its line where its price
+  stood (they too give way). A LINE THAT WAITS FOR LAUNCH prints "At launch" and carries no mark (its explanation stays in its data).
+  An explanation that opens with a price ("5 credits", "5 credits · replaces the current prose") prints the price on the line and
+  the rest behind the mark. A HOVER TITLE MOVES WHOLE into the mark (the draft's controls: Forge again, Start over, the save's
+  "Saves once you sign in.", Buy's title where it is no launch line), except where it only repeats the words ("How it was made").
+  The phone's menu keeps its touch height (2.75rem a line). Every handler, gate, confirm and word unchanged but the save's below.
+- THE SAVE (X-4 point 2 (c); the seating's (f)): A LINE LIKE EVERY OTHER, first, no gold button, signed in or not. Signed out it
+  reads "Save to Library" (`save.signupButton` no longer printed in the box; the house button, which no live host now draws, keeps
+  it); its press is the same handler (the pending save, the sign-in pop-up, the save on success), not one line of it changed; its
+  note behind the mark "Saves once you sign in." A SAVED DRAFT IS NOT OFFERED ITS SAVE AGAIN: PROVED FIRST from the code that a
+  second press makes a SECOND saved settlement (`savesService.save` is a create, `lib/saves.js` "This is a CREATE, and it UNSHIFTS"),
+  and measured in the browser before the cure (the line returned to "Save to Library" 3 s after the save). So while the draft is the
+  active saved settlement (`activeSaveId`, stamped by the save, cleared by a new draft in `store/settlementSlice.js`) the line reads
+  "Saved to Library", inert, in the quiet ink.
+- FILES: `organic/ActionLine.jsx` and `actionLine.css` (new); `organic/DossierRail.jsx` (its `Verbs` and the export's gated line draw
+  `ActionLine`; the kit's `Verb` and `AVAILABLE_AT_LAUNCH` no longer imported); `organic/DraftActions.jsx` (`BoxVerb` draws
+  `ActionLine`; `BoxSave` is `BoxVerb`; its own `AS_DRAWN` and the launch note left); `generate/SaveToLibraryButton.jsx` (the two
+  render changes above, nothing of either handler); `organic/dossierRail.css` (THE LINES' HUNK ALONE, (g)'s rule: the verbs' rules
+  replaced by the lines', the busy line's, the main hint's and the note's rules taken out; the head lines, "Hide", the spot untouched);
+  `organic/draftActions.css` (the save's fill, its padding and the old wrap rules out).
+- MEASURED, FOR THE CHAIR (THE OWNER'S TWO RULES MEET): in the box's line (152 px at 1,440, 144 at 1,920) these real lines cannot be
+  whole on one line, so their words give way: "Narrate again" + "5 credits" + mark (a narrated saved page, both widths); "Buy this
+  dossier" + "At launch" (a visitor's made draft, 1,920); "Apply your first event" + mark (a canon page, 1,920); "Save this settlement
+  to unlock its exports" + mark (a maker at the save limit, both); a long progress line. None overruns. Sent to the chair by message.
+- RED FIRST: `e2e/box-action-lines.spec.js` (new; 1,440 and 1,920; a free maker's made draft unsaved, saved, then its saved page; four
+  heads laid in where the tab prints fewer): the actions' pitch equals the links' within 1 px, no line passes the box, one item per
+  line, no explanation at rest, the save a line and first, "Saved to Library" inert past 3 s, the mark's words under the pointer; it
+  logs any line whose words give way (none in these states). RED on a clean worktree of (a)'s tip at both widths; GREEN on the cure,
+  2 of 2. `tests/components/draftActionsInTheBox.test.jsx` NEW CASE "A SAVED DRAFT IS NOT OFFERED ITS SAVE AGAIN" (the store's own
+  binding; past 3.3 s the line "Saved to Library", inert, quiet; a press makes no second save): THE PLANT (the active save read as
+  none): red; out, `SaveToLibraryButton.jsx` sha256 equal. `tests/ui/dossierRailLive.test.jsx` three new arms (below) green.
+- RUNS: unit, the 25 files that read the box, the rail, the save or the draft's controls (206 of 206); the walkers that read the new
+  files by name (`deepCraftKillList`, `organicInk`, `organicRules`, `organicVars`, `organicMaterial`, `organicOrnament`,
+  `organicFluid`, `elevation`, `organicMotion`, `organicPosture`, `rawButtonBaseline`, `rawColorLiteral`, `uiA11yContract.walker`,
+  `sizeBaseline`, `dialogExit.walker`, `appVoice.walker`, `noClampOnDossierText.walker`): 121 of 123, the two reds the kill-list's
+  borderRadius 79 (ceiling 77) and boxShadow 62 (ceiling 59), THE SAME ON (a)'s TIP: this unit adds none (the counted keys of the
+  old `AS_DRAWN` in `DraftActions.jsx` left, the same two in `ActionLine.jsx` came; raw greps 104 and 62 on both). Browser: the box's
+  suite (`draft-actions-box`, `draft-verbs-box`, `edit-mode-verbs-in-the-box`, `bookmarks-one-spot`, `dossier-bookmarks-box`,
+  `dossier-bookmarks`, `frame-floating-panel`, `frame-ribbon-shut`, `saved-head-strip`, `section-list-top`, `box-action-lines`,
+  `dossier-box-outline`, `draft-card-corner`, `flow-a-generate-save-export`, `flow-c-save-journey`): 67 of 67 after the re-aims below
+  (4 red on the first run, each a reader that counted the help mark's "?" as an action). `tests/ui/peopleRollProves.test.jsx` (1 red,
+  "the live card reads the store's town") is red on (a)'s tip the same: the base's own. Lint 0. No line under the security folder.
+- CASE 735 OF `e2e/signin-one-container.spec.js` (the seating's (g)): its save step re-aimed in this commit (below). ON THIS TREE it
+  is red before that step, at Create's hero (`[data-settlement-size="town"]` under "Anonymous settlement generator`, the create-first
+  lane's form, not drawn here), as the record says it stood; it is run on the joined tree.
+- NOT BUILT HERE (other units): edit mode's verbs keep their cost in their words ("Narrate again (3 credits)") until (c); the corner
+  card's lead (`draftActionsLead.js`) and its hosts stand, by the chair's word.
+
+## SIGNED BY THE SEAT, S3 (N-96, and the chair's order X-2 point 3: a case of the old form REPLACED by the new)
+- `tests/components/draftActionsInTheBox.test.jsx`: the box's reader `boxControls` (a verb's text, title, the note "Available at
+  launch", the filled save) -> `lineOf` (a line's words, its mark's words, "At launch" on its line, a line and no fill); the kinds' arm
+  compares the row's controls through `asLine` (the title is the mark's words, none on a launch line or where it repeats the words;
+  signed out "Save to Library"; a draft that is the active saved settlement "Saved to Library", inert) in place of the row's titles;
+  "the save is filled, the one filled control" -> "every action a line, no title left on any"; the bar's three verbs: `title` ->
+  `help` ("How it was made": its title repeated its words, so no mark), and "the save stays first" reads "Saved to Library", inert (the
+  kind is the active saved settlement); the visitor's door: "Save with a free account" with the title -> "Save to Library" with the
+  mark's "Saves once you sign in." and no title; "a tab with no list": the first line's words likewise; the save mock counts its calls
+  (`SAVE.calls`, reset after each case). `GOLD` no longer imported.
+- `tests/ui/dossierRailLive.test.jsx`: `railVerbs` reads the lines (`.lk-act__press`: words, the line's state, the mark's words) and
+  the kinds' arm compares the live rows through `asLine` ("Available at launch" -> "At launch" on the line, no mark; a leading price on
+  the line, the rest behind the mark; else the mark's words) in place of `says`; "the main one drawn the heaviest" -> no line drawn
+  heavier than another; the presses arm presses the lines' own presses (the mark calls nothing). UNIT V's two arms and UNIT V2's two
+  arms (the busy line and the main hint under their verb, drawn up into its box; the note under a launch verb) REPLACED by "THE ACTIONS
+  AS LINES (S3)": the running line's progress words on its own line, nothing under it; a launch line's "At launch", no mark, drawn as
+  its siblings; each line drawn as the section links (face, size, weight, line, padding) with the underline, an explanation hidden at
+  rest behind a mark named "About" and the words.
+- `tests/ui/editModeVerbsInTheBox.test.jsx` (mounted in the box): `.lk-dr__act button` / `.lk-verb__text` -> `.lk-dr__act
+  .lk-act__press` / `.lk-act__words`.
+- `tests/ui/dossierFrameSwitch.test.jsx`: `ownerVerbsOf` and the maker's page read `.lk-dr .lk-verb` -> `.lk-dr .lk-act__press` (the
+  bar's `.lk-db .lk-verb` unchanged). `tests/ui/frameFloatingPanel.test.jsx`: the maker's actions `.lk-verb` -> `.lk-act__press`.
+- `e2e/draft-actions-box.spec.js`: (1)(2) "the save first and filled" -> "the save first, a line like every other" (every line's fill
+  clear); (2) "a visitor's save is the door to a free account" (`Save with a free account`) -> "reads 'Save to Library' and its press
+  opens the sign-in"; the phone's first and ordered reads, and the lines' reader, take `.lk-act__press` (a mark's "?" is no action);
+  the line's parts `button, .lk-verb__note` -> `.lk-act__press, .lk-act__state, .lk-act__help`. `e2e/edit-mode-verbs-in-the-box.spec.js`:
+  the box's verbs read by `.lk-act__press`.
+- `e2e/signin-one-container.spec.js` case 735 (the seating's (g), with the save line's string): `getByRole('button', { name:
+  /^Save this .+\. Free account →$/ })` -> the docked row's "Actions" opened, then the menu's `Save to Library`; its title '"Save this ...
+  Free account →" after a generation' -> '"Save to Library" after a generation, signed out'.
+- CHOICES (N-96 (b)), the chair's to strike: (1) where the two rules meet, the words give way (an ellipsis) rather than a second line
+  or a wider box; (2) the mark's spoken name "About <the action's words>"; (3) a hover title that only repeats the words carries no
+  mark; (4) the mark is the kit's look by its classes in a part of this lane's own, since the kit's `InfoPill` (`organic/Devices.jsx`,
+  not this lane's) speaks one fixed name; (5) the saved state is read from `activeSaveId`, scoped to the box (the house button keeps
+  its 3 s), so no other host changes.
+
+## WORDS A READER NOW SEES, S3 (old beside new; the owner's to veto)
+| where | old | new |
+|---|---|---|
+| a made draft's box, signed out | "Save with a free account" (a gold button; hover "Saves once you sign in.") | "Save to Library" (a line; "?" -> "Saves once you sign in.") |
+| a made draft's box, after the save, past 3 s | "Save to Library" again | "Saved to Library", inert, quiet |
+| any line waiting for launch, in the box | "Available at launch" under or beside it | "At launch" on its line |
+| a price | in the hint line under the action ("5 credits") | on the action's line ("5 credits") |
+| every explanation | a hint line under the pointer, or under the main action at rest | behind a "?" after the words, spoken "About <words>" |
 
 ## (a) "TOP", THE SECTION LIST'S FIRST ENTRY (X-2 point 3 (b) (ii))
 - BUILT. `organic/SectionList.jsx`: the list's first entry `<li class="lk-sl-list__top"><a href="#top">Top</a></li>` (an anchor

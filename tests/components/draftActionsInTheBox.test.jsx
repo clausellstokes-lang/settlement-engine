@@ -16,12 +16,11 @@ import React, { act } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/react';
 vi.mock('../../src/lib/supabase.js', async () => (await import('../ui/lookPatternGuard.js')).supabaseStub());
-const SAVE = vi.hoisted(() => ({ pending: null }));
+const SAVE = vi.hoisted(() => ({ pending: null, calls: 0 }));
 vi.mock('../../src/lib/saves.js', () => ({
-  saves: { save: vi.fn(() => new Promise((resolve) => { SAVE.pending = resolve; })) },
+  saves: { save: vi.fn(() => { SAVE.calls += 1; return new Promise((resolve) => { SAVE.pending = resolve; }); }) },
 }));
 import { useStore } from '../../src/store/index.js';
-import { GOLD } from '../../src/components/theme.js';
 import { SIGNIN_ADDRESS_MODE } from '../../src/lib/routes.js';
 import { t } from '../../src/copy/index.js';
 import { SaveToLibraryButton } from '../../src/components/generate/SaveToLibraryButton.jsx';
@@ -35,6 +34,8 @@ const leadOf = async () => (await import(/* @vite-ignore */ `../../${LEAD_PATH}`
 
 const TOWN = { name: 'Dunham', tier: 'town', population: 2400, config: {} };
 const AT_LAUNCH = 'Available at launch';
+/** The state of a line that waits for launch, as the box prints it (X-2 point 3 (c) (iv)). */
+const BOX_AT_LAUNCH = 'At launch';
 const WAITING = t('dossierExport.saveFirst.cta');
 const AT_CAP = t('dossierExport.saveFirst.atCap');
 
@@ -43,7 +44,7 @@ beforeAll(() => {
   if (!window.requestAnimationFrame) window.requestAnimationFrame = (f) => setTimeout(() => f(Date.now()), 0);
   window.HTMLElement.prototype.scrollIntoView = function () {};
 });
-afterEach(() => { cleanup(); vi.unstubAllEnvs(); SAVE.pending = null; });
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); SAVE.pending = null; SAVE.calls = 0; });
 
 /** THE STATES OF UNIT 2 (the reader, the save, the launch gate), each set as the live store holds it. */
 const KINDS = [
@@ -90,17 +91,32 @@ async function rowControls(k) {
   cleanup();
   return out;
 }
-/** The box's actions on a made draft's page, each as a person reads it. */
-const boxControls = (c) => [...c.querySelectorAll('.lk-dr__actions :is([data-draft-action="save"], [data-draft-action="buy"], [data-draft-action="export"]) button')].map((b) => {
-  const verbline = b.closest('.lk-verbline');
-  const note = verbline?.querySelector('.lk-verb__note');
+/**
+ * The box's actions on a made draft's page, each as a person reads it (S3: one line each, organic/ActionLine.jsx): its words; its
+ * help mark's explanation (`help`, the control's hover title moved whole) or null; inert or not; "At launch" said on its line.
+ */
+const lineOf = (b) => {
+  const line = b.closest('.lk-act');
+  const state = line?.querySelector(':scope > .lk-act__state');
   return {
-    words: textOf(b.querySelector('.lk-verb__text') || b), title: b.getAttribute('title'), disabled: b.disabled,
-    launch: !!note && note.textContent === AT_LAUNCH && (b.getAttribute('aria-describedby') || '').split(' ').includes(note.id),
-    filled: !b.classList.contains('lk-verb') && b.style.getPropertyValue('--sf-btn-bg') === GOLD,
-    verb: b.classList.contains('lk-verb') && b.classList.contains('lk-verb--act') && !b.style.getPropertyValue('--sf-btn-bg'),
+    words: textOf(b.querySelector('.lk-act__words') || b), help: line?.querySelector(':scope > .lk-act__help .lk-pill__tip')?.textContent ?? null,
+    title: b.getAttribute('title'), disabled: b.disabled,
+    launch: !!state && state.textContent === BOX_AT_LAUNCH && (b.getAttribute('aria-describedby') || '').split(' ').includes(state.id),
+    line: !!line && b.classList.contains('lk-act__press') && !b.style.getPropertyValue('--sf-btn-bg'),
   };
-});
+};
+const boxControls = (c) => [...c.querySelectorAll('.lk-dr__actions :is([data-draft-action="save"], [data-draft-action="buy"], [data-draft-action="export"]) .lk-act__press')].map(lineOf);
+/**
+ * THE ROW'S CONTROL AS THE BOX DRAWS IT SINCE S3 (X-2 point 3 (c); X-4 point 2 (c); the chair's message of 17:09 UTC), old beside
+ * new: the hover title is the help mark's words (none where the line waits for launch or the title repeats the words); the save
+ * reads "Save to Library" signed out; a draft that is the active saved settlement is not offered its save again ("Saved to
+ * Library", inert).
+ */
+const asLine = (k) => (c, i) => {
+  const save = i === 0;
+  const words = save && !k.canSave ? 'Save to Library' : save && k.saveId ? 'Saved to Library' : c.words;
+  return { words, help: c.launch || c.title === c.words ? null : c.title, disabled: save && k.canSave && k.saveId ? true : c.disabled, launch: c.launch };
+};
 const railOf = (k, draft, heads = 5) => (
   <DossierRail name="Overview" names={null} settlement={TOWN} draft={draft}><Heads n={heads} /></DossierRail>
 );
@@ -115,13 +131,12 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
       const box = boxControls(container);
       // THE WAITING LINE (the chair's T-39 point 5 (b)): in the box, where a save is possible, the purchase control's "save it first"
       // line is not drawn, since the save above it is the same act; the row drew it. Every other state: the row's controls as drawn.
-      const expected = k.tier === 'free' && !k.saveId && k.canSave ? row.filter((c) => c.words !== WAITING) : row;
-      expect(box.map(({ words, title, disabled, launch }) => ({ words, title, disabled, launch }))).toEqual(expected);
-      // THE SAVE FIRST AND THE ONE FILLED CONTROL; every other action a plain line by the kit's verb.
-      expect(box[0].filled, 'the save is filled').toBe(true);
+      const expected = (k.tier === 'free' && !k.saveId && k.canSave ? row.filter((c) => c.words !== WAITING) : row).map(asLine(k));
+      expect(box.map(({ words, help, disabled, launch }) => ({ words, help, disabled, launch }))).toEqual(expected);
+      // THE SAVE FIRST, A LINE LIKE EVERY OTHER (X-4 point 2 (c), replacing "the one filled control"); no line keeps a hover title.
       expect(box[0].words).toMatch(/^Save/);
-      for (const b of box.slice(1)) expect(b.verb, `${b.words}: a plain line`).toBe(true);
-      expect(box.filter((b) => b.filled)).toHaveLength(1);
+      for (const b of box) expect(b.line, `${b.words}: a line`).toBe(true);
+      for (const b of box) expect(b.title, `${b.words}: its title moved into its mark`).toBeNull();
     });
   }
 
@@ -131,7 +146,7 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
     const { container } = await mount(railOf(k, draftOf(k), 2));
     expect(container.querySelector('aside.lk-dr')).toBeTruthy();
     expect(container.querySelector('.lk-dr summary .lk-dr__label').textContent).toBe('Actions');
-    expect(boxControls(container)[0].words).toBe('Save with a free account');
+    expect(boxControls(container)[0].words).toBe('Save to Library');
   });
 
   test('mounted once: the docked row\'s menu holds no second copy while the box stands', async () => {
@@ -144,10 +159,10 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
 });
 
 describe('THE DARK BAR\'S THREE VERBS IN THE BOX (the chair\'s T-37 point 2 (b), START-DRAFT-ACTIONS-2 unit 2)', () => {
-  const verbsOf = (c) => [...c.querySelectorAll('.lk-dr__actions [data-draft-action] button')].map((b) => ({
-    words: textOf(b.querySelector('.lk-verb__text') || b), title: b.getAttribute('title'), disabled: b.disabled,
-    verb: b.classList.contains('lk-verb') && b.classList.contains('lk-verb--act'),
-  }));
+  const verbsOf = (c) => [...c.querySelectorAll('.lk-dr__actions [data-draft-action] .lk-act__press')].map((b) => {
+    const { words, help, disabled, line } = lineOf(b);
+    return { words, help, disabled, line };
+  });
   test('after the save, the purchase and the export, in the bar\'s order: each a plain line with the bar\'s words and titles', async () => {
     const k = { tier: 'free', canSave: true, saveId: 'save-1' };
     setStore(k);
@@ -155,11 +170,13 @@ describe('THE DARK BAR\'S THREE VERBS IN THE BOX (the chair\'s T-37 point 2 (b),
     await findByRole('button', { name: 'How it was made' });
     const drawn = verbsOf(container);
     expect(drawn.slice(-3)).toEqual([
-      { words: 'How it was made', title: 'How it was made', disabled: false, verb: true },
-      { words: 'Forge again', title: 'The same settings, a new draft. The current draft is discarded.', disabled: false, verb: true },
-      { words: 'Start over', title: 'Back to the start of Create. The current draft is discarded.', disabled: false, verb: true },
+      { words: 'How it was made', help: null, disabled: false, line: true },
+      { words: 'Forge again', help: 'The same settings, a new draft. The current draft is discarded.', disabled: false, line: true },
+      { words: 'Start over', help: 'Back to the start of Create. The current draft is discarded.', disabled: false, line: true },
     ]);
-    expect(drawn[0].words, 'the save stays first').toBe('Save to Library');
+    // the draft is the active saved settlement (`activeSaveId` 'save-1'): its save is not offered again (the chair's message of 17:09)
+    expect(drawn[0].words, 'the save stays first').toBe('Saved to Library');
+    expect(drawn[0].disabled).toBe(true);
     expect(textOf(container.querySelector('.lk-dr__actions')), 'no drawn mark before a verb').not.toContain('\u21bb');
   });
   test('each does what it did in the bar: the drawer opens; forging calls the roll and reads busy; New calls the exit', async () => {
@@ -223,14 +240,37 @@ describe('THE SAVE ACTS AS IN THE ROW', () => {
     expect(useStore.getState().setActiveSaveId).toHaveBeenCalledWith('save-9');
   });
 
+  test('A SAVED DRAFT IS NOT OFFERED ITS SAVE AGAIN (S3; the chair\'s message of 17:09 UTC): past the 3 s the line stays "Saved to Library", inert and quiet', async () => {
+    // a second press would make a second saved settlement (savesService.save is a create), so while this draft is the active saved
+    // settlement the line is a quiet state; the store's own binding is used here, not a stand-in
+    const k = { tier: 'free', canSave: true };
+    setStore(k);
+    useStore.setState({ setActiveSaveId: (id) => useStore.setState({ activeSaveId: id }) });
+    const { container } = await mount(railOf(k, draftOf(k)));
+    const save = () => container.querySelector('.lk-dr__actions .lk-act__press');
+    expect(save().textContent).toBe('Save to Library');
+    await act(async () => { fireEvent.click(save()); });
+    await vi.waitFor(() => expect(typeof SAVE.pending).toBe('function'));
+    await act(async () => { SAVE.pending('save-10'); });
+    await vi.waitFor(() => expect(save().textContent).toBe('Saved to Library'));
+    await act(async () => { await new Promise((r) => setTimeout(r, 3300)); });
+    expect(save().textContent).toBe('Saved to Library');
+    expect(save().disabled).toBe(true);
+    expect(save().closest('.lk-act').classList.contains('lk-act--quiet')).toBe(true);
+    await act(async () => { fireEvent.click(save()); });
+    expect(SAVE.calls, 'no second save').toBe(1);
+  }, 15000);
+
   test('a visitor: the door to a free account opens the sign-in asking to create an account', async () => {
     const k = { tier: 'anon', canSave: false };
     setStore(k);
     const draft = draftOf(k);
     const { container } = await mount(railOf(k, draft));
-    const door = container.querySelector('.lk-dr__actions button');
-    expect(door.textContent).toBe('Save with a free account');
-    expect(door.getAttribute('title')).toBe('Saves once you sign in.');
+    const door = container.querySelector('.lk-dr__actions .lk-act__press');
+    // X-4 point 2 (c): signed out the line reads as the signed-in save reads; its note behind the help mark, the same words
+    expect(door.textContent).toBe('Save to Library');
+    expect(lineOf(door).help).toBe('Saves once you sign in.');
+    expect(door.getAttribute('title')).toBeNull();
     await act(async () => { fireEvent.click(door); });
     await vi.waitFor(() => expect(draft.onSignIn).toHaveBeenCalledTimes(1));
     expect(useStore.getState().setAuthModalOpen).toHaveBeenCalledWith(true, SIGNIN_ADDRESS_MODE.register);

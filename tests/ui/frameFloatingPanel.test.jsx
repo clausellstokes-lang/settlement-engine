@@ -108,7 +108,7 @@ describe('ON EVERY FACE (the four faces of the page)', () => {
     const c = await makerPage();
     const sheet = c.querySelector('.lk-dr-frame .lk-sl-sheet');
     expect(sheet.querySelectorAll(':scope > .lk-dr-pin > aside.lk-dr')).toHaveLength(1);
-    expect(c.querySelectorAll('.lk-dr-pin .lk-dr__actions .lk-verb').length).toBeGreaterThan(0);
+    expect(c.querySelectorAll('.lk-dr-pin .lk-dr__actions .lk-act__press').length).toBeGreaterThan(0);
     expect([...sheet.children].map((e) => e.className)).toEqual(['lk-dr-pin', 'lk-sl-jump', 'lk-sl-column']);
   }, 120000);
   for (const [face, open] of [['THE MAKER\'S PLAYER VIEW', () => readerPage(false)], ['A SHARED PAGE', () => readerPage(true)], ['A SIGNED-OUT VISITOR\'S DRAFT', draftPage]]) {
