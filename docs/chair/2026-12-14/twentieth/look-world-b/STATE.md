@@ -3,7 +3,7 @@
 The lane `lane/look-world-b-2026-12-14`, made at the fifth join's pushed tip `f6977b10a6c54f15faf19f79d9c02c151ca69727`
 (batch one, merges 52 to 56, and its STATE). A builder of the twentieth chair, SECURITY CLASS, by guarantee. Start file:
 `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-WORLD-B-1.txt` on the chair's record at `4c51624006ab`, sha256
-`05ab39d5...a979e`, matched. Written 03:13 UTC on 2026-12-15; made current 03:34 UTC.
+`05ab39d5...a979e`, matched. Written 03:13 UTC on 2026-12-15; made current 03:34 UTC; CLOSED at the seat's line 03:40 UTC.
 
 ## WHERE IT STANDS
 
@@ -12,11 +12,16 @@ The lane `lane/look-world-b-2026-12-14`, made at the fifth join's pushed tip `f6
   mounts both (`tests/security/houseChosenClausesOnPlayersPage.test.jsx`), 30 files by name: 811 of 815 green; the four
   reds are the base's own (`phoneChromeFloor.census` 2, `dossierDeviceCeilings` 1, `dossierWordsHold` 1), with teardown
   errors from a rumors import in `dossier.smoke`. The security case green.
-- FAITH: STOPPED at `b4df60f7b799` (four rows of the prose numerics debt copied into the tab); THE CHAIR RULED THE
-  LANE'S OWN PROPOSAL (its message of about 03:22 UTC): `FaithSection.jsx` is this lane's, both its mounts with it,
-  rebuilt in the kit in place, the tab mounting it as before; the four rows not signed. BUILT so, with the ruling's seven
-  conditions answered below. Pushed as the commit after `b4df60f7b799`; its pictures follow.
-- WAR: NEXT, in the same turn by the ruling. RUMORS AND NEWS: NOT BEGUN (its condition stands).
+- FAITH: BUILT WHOLE AND PUSHED at `caea2478facceb8b67a4a102cff6bf41a2c54318`, after the stop at
+  `b4df60f7b799` (four rows of the prose numerics debt copied into the tab). THE CHAIR RULED THE LANE'S OWN PROPOSAL
+  (its message of about 03:22 UTC; T-41 point 2): `FaithSection.jsx` is this lane's, both its mounts with it, rebuilt in
+  the kit in place, the tab mounting it as before; the four rows not signed. The ruling's seven conditions are answered
+  below. ITS PROOF PICTURES ARE NOT TAKEN: by T-41 point 4 the chair's own pictures of the tab on its joined preview
+  stand in their place, and the table of what the old one did that the new one does not is `OLD-NEW.md` with the walk
+  below (the same letters in the same order, each change of form by name).
+- WAR: NOT BEGUN. The seat closed at its line (its own estimate near 250,000 of 300,000): War with its desk's war
+  wrappers could not be closed whole inside it, and a surface that cannot close whole is not begun (LOOK-ALL-COMMON I.2).
+- RUMORS AND NEWS: NOT BEGUN (its condition of T-21 point 3 (c) stands).
 
 ## FAITH, THE MEASURE AND THE BUILD
 
@@ -122,18 +127,36 @@ The roster row signed out at the stop is put back (condition 5).
 
 ## NOT BUILT, BY NAME
 
-Faith's four proof pictures (one the session screen's faith block): next, after the push. War; Rumors and News (its
-condition). No size pin names the Faith tab's chunk (searched under `tests/build`); none taken.
+War (`WarTab.jsx`, with the war wrappers of `WarFaithDesk.jsx`: `WarDormantNote` still draws its own box; its sheet's
+`.lk-war-` prefix is reserved in `organicWarFaith.css` and holds no rule yet); Rumors and News (its condition). Faith's
+proof pictures (T-41 point 4 covers them). No size pin names the Faith tab's chunk (searched under `tests/build`).
 
 ## RESUME PLAN (for a successor on another account, alone)
 
-1. Read COMMON-TWENTIETH.md, LOOK-ALL-COMMON.txt and the start file on the record, then this file, then the chair's
-   entries newer than T-38 that name LOOK WORLD B.
-2. Fetch this lane; its tip must be the sha the chair names. `npm ci`. The base figures above are yours (COMMON 16 (d)).
-3. Faith stands built and pushed (the ruling of the stop answered); if its pictures are not in this folder, take
-   them: at most four, the new form only, one the session screen's faith block.
-4. War: `WarTab.jsx` with `WarFaithDesk.jsx`'s war wrappers (`WarDormantNote` still draws its own box), the same
-   method; its tests are the list in step 1's message plus `tests/ui/warFaithDeskFlow.test.js`,
-   `tests/components/treatyDossierTab.test.jsx`, `tests/domain/treatySuccessionDossier.test.js`.
-5. Scratch stands outside the repository; a base worktree is made with `git worktree add --detach <scratch> f6977b10`
-   and a link to `node_modules`.
+1. Read on the chair's record COMMON-TWENTIETH.md, `prompts/LOOK-ALL-COMMON.txt`, `prompts/START-LOOK-WORLD-B-1.txt`
+   (or the successor's own start file), T-21 points 1 to 3, T-32 points 3 and 4, T-38, T-41 points 2 and 4, then every
+   entry after T-41 that names LOOK WORLD B; then this file and `OLD-NEW.md`.
+2. Fetch this lane by name; its tip is `caea2478facc` and this STATE's commit upon it, unless the chair names another.
+   `npm ci`. The base figures above are yours (COMMON 16 (d)): the reds of the base, case for case, are listed under
+   FAITH; take them as the floor and run only the files your unit touches before you change them.
+3. WAR, the next unit, by the same method as Faith: measure first (its blocks and their devices, its faces: the maker's
+   page, the maker's player view, a reader's public page, the players' page; any part it mounts that another surface
+   mounts, measured as the chair's ruling on Faith measured `FaithSection.jsx`). Red first: a guard in a test file of
+   your own (the form of `tests/ui/faithLookMount.test.jsx`), one plant. Then by name: `tests/ui/warFaithDeskFlow.test.js`,
+   `tests/components/treatyDossierTab.test.jsx`, `tests/domain/treatySuccessionDossier.test.js`,
+   `tests/components/dossierDepthTabs.test.jsx`, `tests/components/silentFamilyRenders.test.jsx`,
+   `tests/components/tabSentencesOnce.test.jsx`, `tests/components/tierViewerRender.test.jsx`,
+   `tests/components/cultureTrueGrid.owner.test.jsx`, `tests/components/doorsCuresTeasers.test.jsx`,
+   `tests/components/dossierLabelCase.test.jsx`, `tests/components/useLaunchTones.test.jsx`,
+   `tests/components/publicProseEquality.test.jsx`, `tests/ui/dossierWordsHold.test.jsx`,
+   `tests/ui/dossierHouseTwins.test.jsx`, `tests/ui/summaryTabPhase2.test.jsx`, `tests/design/dossierDeviceCeilings.test.jsx`,
+   `tests/pdf/statePrintParity.test.jsx`, the lint walkers that name `WarTab.jsx` (nameListColumns, dossierMountRegistry,
+   economyReadModelCoverage, launchPillHostWrap, noClampOnDossierText, observedShapeReaders, proseNumerics,
+   premiumGateSingleSource), and the security case `tests/security/houseChosenClausesOnPlayersPage.test.jsx`. Compare
+   each base red's war rows with the base's, as this file does for faith. A row of a debt ratchet that a copy would
+   add is a STOP (the Faith ruling: a ceiling does not rise for a copy).
+4. Push War whole, its sha to the chair in one line; then Rumors and News only when the record says its two lanes are
+   named to the joiner. At your close: `tests/lint` and `tests/design` whole, STATE whole.
+5. Scratch stands outside the repository. A base worktree: `git worktree add --detach <scratch>/base-wt f6977b10`
+   with a link to `node_modules`; a walk old against new is a temporary test file copied into each tree and removed,
+   never committed.
