@@ -47,11 +47,14 @@ const birth720 = (seed) => {
 };
 const fold = (/** @type {unknown} */ x) => String(x).toLowerCase().replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
 
-/** The tab's pills under a heading, or null where the heading does not print. @param {Element} root @param {string} head */
+/** The tab's items under a roll's label (the kit's Roll), each item's own words without its mark, or null where the label does not print. @param {Element} root @param {string} head */
 const tabPills = (root, head) => {
-  const h = [...root.querySelectorAll('div')].find((d) => d.children.length === 0 && d.textContent?.trim() === head);
+  const h = [...root.querySelectorAll('.lk-roll__label')].find((d) => d.textContent?.trim() === head);
   if (!h) return null;
-  return [...(h.nextElementSibling?.children || [])].filter((c) => c.tagName === 'SPAN').map((c) => c.textContent?.trim() || '');
+  return [...(h.closest('.lk-roll')?.querySelectorAll('.lk-roll__item') || [])].map((li) => {
+    const c = /** @type {Element} */ (li.cloneNode(true)); c.querySelectorAll('.lk-mark').forEach((m) => m.remove());
+    return c.textContent?.trim() || '';
+  });
 };
 /** @param {any} town */
 const tabLists = (town) => {

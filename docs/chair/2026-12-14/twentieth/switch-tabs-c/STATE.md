@@ -10,7 +10,7 @@ Lane `lane/switch-tabs-c-2026-12-14`, made at `374158f6fdf0435e7119eb3b8fb4c33cf
 Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-15) at the lane's tip
 `7c9c28a78a36949a62e04454ed52d52c26a5c216`, read by name and equal. Start file
 `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-4.txt` on the record (sha256 matched), by pointer to
-`START-TABS-SWITCH-C-3.txt` and through it `C-2` and `A-1`. Written 03:19 UTC on 2026-12-15 (`date -u`).
+`START-TABS-SWITCH-C-3.txt` and through it `C-2` and `A-1`. Written 03:19 UTC on 2026-12-15, brought up to date at 03:28 UTC (`date -u`).
 
 ## C 4: WHERE IT STANDS
 
@@ -19,9 +19,11 @@ Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-
 - UNIT 2, THE EIGHT FILES, cured so far (each by name, green; each FORM by its first failing line):
   1. `tests/domain/economyStateProseDesk.test.js` 69 of 69.
   2. `tests/domain/viabilityRenderedPage.test.jsx` 8 of 8.
-  3. `tests/pdf/foodFiguresEverySurface.test.jsx` 3 of 3.
-- LEFT: `labelLadderParity` 1, `tradeListsThreeSurfaces` 5, `supplyDisruptedWord` 1, `supplyLineWordSurfaces` 3,
-  `economicsTabFlow` 13.
+  3. `tests/pdf/foodFiguresEverySurface.test.jsx` 3 of 3 (these three pushed at `41076effd8`).
+  4. `tests/pdf/labelLadderParity.test.jsx` 10 of 10.
+  5. `tests/pdf/tradeListsThreeSurfaces.test.jsx` 5 of 5.
+  6. `tests/ui/supplyDisruptedWord.test.jsx` 7 of 7.
+- LEFT: `supplyLineWordSurfaces` 3, `economicsTabFlow` 13.
 - NO FILE UNDER `tests/security` AND NO FILE UNDER `src` IS CHANGED BY C 4.
 
 ## C 4: SIGNED BY THE SEAT (N-96), each re-aim of form with one plant, out, the sha256 equal
@@ -35,6 +37,19 @@ Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-
   "+ N imported", "+ N by X provision", "Need: N lbs", "Short: N lbs"; NEW the account whose first row is "Production N",
   its rows "name figure", read by "Imported N", "By X provision N", "Need N", "Short N". The equality with the PDF's block
   unchanged. PLANT: Need's figure moved by one, the seed loop red; out, equal.
+- `tests/pdf/labelLadderParity.test.jsx` `screenLeaves`: NEW one skip, a leaf inside the `.lk-entry__name` of a
+  `section.lk-ledger-flow` entry (a flow's or a service's own name; on the city "Entertainment & Culture", an income
+  label that spells a need group's field name). MEASURED: the old tab printed the same name, but only inside its
+  "Economic Flows" fold, which rendered its body only when opened (closed there by default) and which this arm never
+  opened; the kit's fold keeps its body in the page, so the arm now reads that body: the need groups' own heads ("Entertainment
+  & culture" and the rest) are read and held, as at no time before. Every assertion unchanged. PLANT: the tab's group
+  heads without `tokenCase` (Title Case), the status arm red; out, `f9d27ce0...` equal.
+- `tests/pdf/tradeListsThreeSurfaces.test.jsx` `tabPills`: OLD the leaf div whose text is the head and the spans of its next
+  sibling, NEW the kit's Roll, the `.lk-roll__label` whose text is the head and its `.lk-roll__item`s, each item's own words
+  without its `.lk-mark` (the old pill carried no mark). PLANT: the Exports roll less its first item, 2 red; out, equal.
+- `tests/ui/supplyDisruptedWord.test.jsx` the count's anchor: OLD `/Economic Flows \(([^)]*)\)/`, NEW
+  `/Economic flows \(([^)]*)\)/` (the kit's sentence case). PLANT: both branches of the head's count say "cut" for
+  "disrupted", the anchor red (a plant of one branch alone left it green: another town takes the other branch); out, equal.
 
 ## C 4: RESUME PLAN (for a successor on another account, alone)
 
