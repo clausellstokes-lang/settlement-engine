@@ -1,4 +1,69 @@
-# DOSSIER GROUND 1: STATE (lane `lane/dossier-ground-2026-12-14`)
+# DOSSIER GROUND: STATE (lane `lane/dossier-ground-2026-12-14`)
+
+DOSSIER GROUND 2 (the successor) writes its part first; DOSSIER GROUND 1's STATE stands below it, unchanged, as its
+record. Brief: `docs/chair/2026-12-14/twentieth/prompts/START-DOSSIER-GROUND-2.txt` on the chair's record (sha256
+`3f6c2d9eb04b112b53802bd5d6470e9392e8d619181362986448201e769b1c67`), with T-34 points 2 and 5 and T-35 point 4 (d).
+
+## DOSSIER GROUND 2
+
+### UNIT 1: THE BASE (01:58 UTC on 2026-12-15)
+
+The lane's tip read by name at seating, `fd61a40503b7cf7029c52a15231f449555878efd`, letter for letter; the checkout
+deepened; `npm ci` 0. The ground's ten named files (`washOutlines`, `viewGrounds`, `viewPages`, `createFormFrame`,
+`settlementDossierHeroLiveState`, `dossierBarLive`, `dossierFrameSwitch`, `loadingNarrationRatchet`, `washWrapper`,
+`siteGrammarSheet`): 442 green, 2 skipped as written. `e2e/dossier-ground.spec.js` through the scratch config: 8 of 8.
+
+### UNIT 2: ONE PAPER, TO THE LAST PIXEL (T-34 point 5 (b) and (e); T-35 point 4 (d))
+
+MEASURED AT THE BASE on a made page (painted pixels): at 1440, the Outlook's panel ground 250,248,244 for 200 px under
+its last line, and on the Overview the panel ground beside the old tabs' boxes at the right edge and the card's old
+paper 255,251,245 at the right of the foot; at 390, the card's old paper inside the box under the strips and the panel
+ground under the Outlook. The paper past the box and the old tabs' sheet: 251,245,230.
+THE CURE (`src/components/OutputContainer.jsx`, the ground's two declarations alone): the card's own ground
+`swatch['#FFFBF5']` -> `var(--sem-page-bg)`, the tab panel's ground `swatch['#FAF8F4']` -> `var(--sem-page-bg)`. No
+token's value changes; nothing else of the card's line moves (its classes, its edge's longhands and clip stand).
+RED FIRST: `e2e/dossier-ground.spec.js`, two new cases, "made at 1440 / 390: one paper across the box's edge (sides and
+foot) and under a short tab's last line": painted pixels two outside, on, and two inside the box's edge at three
+heights a side and across its foot at three places, on the Overview at rest and at its foot and on the Outlook at its
+foot, and every pixel of the ground under the Outlook's last line, each against the token's own value read from the
+page (within 1 a channel); a pixel is read only where nothing but the ground stands on it (hit tests at the pixel's
+centre), and the Outlook's reads carry their presence controls. RED ON THE BASE 2 of 2 (1440: 600 of 612 pixels under
+the Outlook's last line off; 390: 450 of 453). GREEN on the cure, and the file's ten cases 10 of 10. THE PLANT (the
+panel's old ground put back): 2 of 2 red; taken out, `OutputContainer.jsx` sha256
+`69b43368c7291ffb66ba8440894df1af1a1d52d3d3b32b7c9adba95ab36e8bab` before and after.
+THE GUARDS: `tests/lint/rawColorLiteral`, `swatchResolves`, `tests/design/contrast` green; the file's swatch reads fall
+by two (7 -> 5), no figure pinned. Three files red, `deepCraftKillList` (borderRadius, boxShadow), `proseNumerics` (3)
+and `observedShapeReaders.walker` (6): the same eleven titles red on the base worktree at `fd61a405`, not this unit's.
+WHAT ELSE PAINTS THAT GROUND (measured at 1366, computed, screen and print):
+
+| face | the card's ground, old -> new | the panel's ground, old -> new | print |
+|---|---|---|---|
+| a made settlement (Create) | the old card's paper -> the page's paper | a third near-white -> the page's paper | plain paper: no rule prints a background; the band's image off |
+| a saved settlement (Library) | the same | the same | the same |
+| a shared page (and the player view) | the same | the same | the same |
+| the players' link | the same | the same | the same |
+| the Gallery's campaigns list (today's ground, unwashed) | the same, by the same line | the same | the same |
+
+### RESUME PLAN (DOSSIER GROUND 2; keep current at every push)
+
+A successor on another account starts here alone: fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, its start
+file and the chair's entries naming DOSSIER GROUND on `lane/chair-2026-11-08` (T-34 point 5, T-35 point 4), then this
+file. Units done: 1, 2. NEXT: unit 3 (the side bands whole from the box's top: the generator's `dossier` row head
+measured first; the proof is unit 2's case at a fourth height, ten pixels under the bar's foot, each side); unit 4
+(the Library's unit measured); unit 5 (the runs, as DOSSIER GROUND 1's RESUME PLAN point 2 words them); unit 6 (at
+most four proof pictures, the new page alone); unit 7 (the close). The browser case runs through a scratch config
+outside the tree: the repository's config with `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, workers 1,
+the first two web servers with `cwd` the repository, traces, video and screenshots off.
+
+### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 2
+
+- `e2e/dossier-ground.spec.js`: the first case's finder of the box, old "the outermost ancestor of the tab panel
+  painted the card's old paper", new "the card that holds the tab panel, by its class": the colour it keyed on is the
+  one unit 2 changes (form).
+
+---
+
+# DOSSIER GROUND 1: STATE
 
 Seat: DOSSIER GROUND 1, a builder of the twentieth chair. Brief: `docs/chair/2026-12-14/twentieth/prompts/START-DOSSIER-GROUND-1.txt`
 on the chair's record (sha256 `df3bbf9bf57801c0fe52fd3183a6506455335c279ad6657feeae2801a270dcf8`), with T-30 points 1 to 4.

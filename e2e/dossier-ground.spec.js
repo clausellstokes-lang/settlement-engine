@@ -28,13 +28,10 @@ const FACES = [
 ];
 const WIDTHS = [1366, 390];
 
-/** The dossier's box: the outermost ancestor of the tab panel painted the card's paper. */
+/** The dossier's box: the card that holds the tab panel (its own class; its paper is the page's, ONE PAPER below). */
 function boxOf() {
   const panel = document.querySelector('[role="tabpanel"][id^="sf-panel-"]');
-  let card = null;
-  for (let e = panel?.parentElement; e && e !== document.body; e = e.parentElement) {
-    if (getComputedStyle(e).backgroundColor === 'rgb(255, 251, 245)') card = e;
-  }
+  const card = panel?.closest('.dossier-ground');
   if (!card) return null;
   const r = card.getBoundingClientRect();
   const head = document.querySelector('.parchment-bg > header')?.getBoundingClientRect().bottom ?? 0;
@@ -106,4 +103,142 @@ for (const face of FACES) {
       await ctx.close();
     });
   }
+}
+
+/* ONE PAPER, TO THE LAST PIXEL (the twentieth chair's T-34 point 5 (b) and (e); DOSSIER GROUND 2). On a settlement's
+   page the paper past the box, the card's own ground and the tab panel's ground are ONE colour, the look's page paper,
+   read from its token (--sem-page-bg). Read by PAINTED PIXELS on a made page, at the desk's width and a phone's: across
+   the box's edge at three heights on each side (two pixels outside, the edge pixel, two inside) and across its foot at
+   three places, at rest and at the page's foot; and down the ground under a short tab's last line (the Outlook). A pixel
+   is read only where nothing but the ground stands on it (a hit test: inside, the card or an ancestor of the tab panel;
+   outside, an ancestor of the card), and each read carries its presence control. Red on the base, where the card's old
+   paper and the panel's third near-white showed. */
+const ONE = 1;        // a channel within this of the token's own
+function groundAt() {
+  const panel = document.querySelector('[role="tabpanel"][id^="sf-panel-"]');
+  const card = panel?.closest('.dossier-ground');
+  if (!card) return null;
+  const hex = getComputedStyle(document.documentElement).getPropertyValue('--sem-page-bg').trim().replace('#', '');
+  const tone = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const r = card.getBoundingClientRect();
+  const head = document.querySelector('.parchment-bg > header')?.getBoundingClientRect().bottom ?? 0;
+  const foot = [...document.querySelectorAll('footer, nav')].map((n) => n.getBoundingClientRect())
+    .filter((b) => b.top > innerHeight / 2 && b.top < innerHeight && b.width > innerWidth / 2).map((b) => b.top);
+  // below the site's header and any bar pinned over the page, with room for a pinned bar's shadow, and below the head's
+  // soft corners (unit 3's)
+  const pinned = [...document.querySelectorAll('body *')].filter((e) => /fixed|sticky/.test(getComputedStyle(e).position))
+    .map((e) => e.getBoundingClientRect()).filter((b) => b.top < innerHeight / 2 && b.bottom > 0 && b.width > innerWidth / 2).map((b) => b.bottom);
+  const clearTop = Math.max(Math.ceil(head) + 2, Math.ceil(Math.max(0, ...pinned)) + 16, Math.ceil(r.top) + 72);
+  const clearBottom = Math.floor(Math.min(innerHeight, ...foot)) - 2;
+  // nothing but ground on the pixel: every element from the hit up to the card either holds the tab panel (the ground
+  // read) or paints nothing of its own there (no background, no border, no shadow, no text of its own)
+  const bare = (e) => {
+    const cs = getComputedStyle(e);
+    const clear = (c) => c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c);
+    const noEdge = ['Top', 'Right', 'Bottom', 'Left'].every((k) => parseFloat(cs[`border${k}Width`]) === 0 || clear(cs[`border${k}Color`]));
+    const noText = ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    return clear(cs.backgroundColor) && cs.backgroundImage === 'none' && cs.boxShadow === 'none' && noEdge && noText;
+  };
+  // an element that holds the panel is ground, but not on its own painted border
+  const onEdge = (e, px, py) => {
+    const cs = getComputedStyle(e), b = e.getBoundingClientRect();
+    const w = (k) => (/rgba\(.*,\s*0\)$|transparent/.test(cs[`border${k}Color`]) ? 0 : parseFloat(cs[`border${k}Width`]) || 0);
+    return px < b.left + w('Left') || px > b.right - w('Right') || py < b.top + w('Top') || py > b.bottom - w('Bottom');
+  };
+  // hit tests at the pixel's centre, as it is painted
+  const inside = (x, y) => {
+    const px = x + 0.5, py = y + 0.5, hit = document.elementFromPoint(px, py);
+    if (!hit || !card.contains(hit)) return false;
+    for (let e = hit; e && e !== card; e = e.parentElement) if (e.contains(panel) ? onEdge(e, px, py) : !bare(e)) return false;
+    return true;
+  };
+  // (outside, a hit one pixel past the box can still name the card, so the hit is taken two and three out)
+  const outside = (x, y) => { const e = document.elementFromPoint(x + 0.5, y + 0.5); return !!e && e.contains(card) && e !== card; };
+  // the box's pixels: L its first column, R and B the first column and row past it (a fractional edge stays in the box)
+  const L = Math.floor(r.left), R = Math.ceil(r.right), B = Math.ceil(r.bottom);
+  const pick = (list) => (list.length < 3 ? list : [list[0], list[Math.floor(list.length / 2)], list[list.length - 1]]);
+  const ys = (lo, hi) => { const a = []; for (let y = lo; y <= hi; y += 4) a.push(y); return a; };
+  const left = pick(ys(clearTop, Math.min(B - 4, clearBottom)).filter((y) => inside(L + 1, y) && inside(L + 2, y) && outside(L - 2, y) && outside(L - 3, y)));
+  const right = pick(ys(clearTop, Math.min(B - 4, clearBottom)).filter((y) => inside(R - 2, y) && inside(R - 3, y) && outside(R + 1, y) && outside(R + 2, y)));
+  const xs = []; for (let x = L + 8; x <= R - 8; x += 8) xs.push(x);
+  const footSeen = B - 3 >= clearTop && B + 2 <= clearBottom;
+  const footXs = footSeen ? pick(xs.filter((x) => inside(x, B - 3) && inside(x, B - 2) && outside(x, B + 1) && outside(x, B + 2))) : [];
+  // under the tab's last line: the lowest painted leaf inside the panel, then the ground down to the box's foot
+  let last = 0;
+  panel.querySelectorAll('*').forEach((e) => { const b = e.getBoundingClientRect(); if (b.height && !e.children.length) last = Math.max(last, b.bottom); });
+  const under = [];
+  for (const x of [L + 40, Math.round((L + R) / 2), R - 40]) {
+    for (let y = Math.ceil(last) + 6; y <= Math.min(B - 1, clearBottom); y += 1) if (inside(x, y)) under.push([x, y]);
+  }
+  return { tone, L, R, B, left, right, footXs, footSeen, under, last: Math.round(last) };
+}
+
+async function readOnePaper(page) {
+  const g = await page.evaluate(groundAt);
+  expect(g, 'presence control: the dossier is on the page').not.toBeNull();
+  const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+  const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
+  const at = (x, y) => { const i = (y * info.width + x) * info.channels; return [data[i], data[i + 1], data[i + 2]]; };
+  const off = (x, y) => { const c = at(x, y); return c.every((v, k) => Math.abs(v - g.tone[k]) <= ONE) ? null : `(${x},${y}) ${c.join(',')}`; };
+  const misses = (cells) => { const m = cells.map(([x, y]) => off(x, y)).filter(Boolean); return m.length ? [`${m.length} of ${cells.length} off`, ...m.slice(0, 6)] : []; };
+  return {
+    g,
+    sides: misses([
+      ...g.left.flatMap((y) => [-2, -1, 0, 1, 2].map((d) => [g.L + d, y])),
+      ...g.right.flatMap((y) => [-3, -2, -1, 0, 1].map((d) => [g.R + d, y])),
+    ]),
+    foot: misses(g.footXs.flatMap((x) => [-3, -2, -1, 0, 1].map((d) => [x, g.B + d]))),
+    under: misses(g.under),
+  };
+}
+
+async function madePage(browser, width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', isMobile: width < 600, hasTouch: width < 600 });
+  const page = await ctx.newPage();
+  const face = FACES[0];
+  const st = await makeSettlement(process.cwd());
+  await prepare(page, face, st, `one-paper@${width}`);
+  await page.goto(face.path, { waitUntil: 'load', timeout: 45_000 });
+  await settle(page);
+  await ACTIONS[face.action](page);
+  await settle(page);
+  await page.locator('[role="tabpanel"][id^="sf-panel-"]').first().waitFor({ timeout: 30_000 });
+  await settle(page);
+  return { ctx, page };
+}
+
+for (const width of [1440, 390]) {
+  test(`made at ${width}: one paper across the box's edge (sides and foot) and under a short tab's last line`, async ({ browser }) => {
+    test.setTimeout(120_000);
+    const { ctx, page } = await madePage(browser, width);
+    // Every stop reads the ground wherever it shows at the box's edge (a tab's own box that reaches the edge hides it,
+    // and is not read). The Overview at rest, then at its foot:
+    const rest = await readOnePaper(page);
+    expect(rest.sides, `${width} the Overview at rest: pixels across the box's sides off the page's paper`).toEqual([]);
+    const toFoot = async () => {
+      const y = await page.evaluate(() => { const r = document.querySelector('.dossier-ground').getBoundingClientRect(); return Math.round(r.bottom + scrollY - innerHeight * 0.6); });
+      await page.evaluate((yy) => window.scrollTo(0, yy), Math.max(0, y));
+      await settle(page);
+    };
+    await toFoot();
+    const foot = await readOnePaper(page);
+    expect([...foot.sides, ...foot.foot], `${width} the Overview at its foot: pixels across the box's sides and foot off the page's paper`).toEqual([]);
+    // a short tab, the Outlook, its foot in the window: the ground stands bare under its last line, so here every read
+    // carries its presence control (three heights a side, three places across the foot, the stretch under the line)
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await settle(page);
+    await page.getByRole('tab', { name: /^Systems$/ }).first().click();
+    await settle(page);
+    await page.getByRole('tab', { name: /^Outlook$/ }).first().click();
+    await settle(page);
+    await toFoot();
+    const shortTab = await readOnePaper(page);
+    expect(shortTab.g.left.length, 'presence control: three heights read on the left').toBe(3);
+    expect(shortTab.g.right.length, 'presence control: three heights read on the right').toBe(3);
+    expect(shortTab.g.footXs.length, 'presence control: three places read across the foot').toBe(3);
+    expect(shortTab.g.under.length, 'presence control: a stretch of ground under the short tab\'s last line').toBeGreaterThan(150);
+    expect(shortTab.under, `${width} the Outlook: pixels under its last line off the page's paper`).toEqual([]);
+    expect([...shortTab.sides, ...shortTab.foot], `${width} the Outlook: pixels across the box's sides and foot off the page's paper`).toEqual([]);
+    await ctx.close();
+  });
 }
