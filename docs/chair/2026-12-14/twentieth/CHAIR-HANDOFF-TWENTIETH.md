@@ -3217,3 +3217,95 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     site's other pages; not begun: the panels. He was told that the chair expects the fourteen built tabs, Economics
     and the Notes in the joined tree before the week's line, with the box, the ground and the actions finished and
     shown to him, and that the eight not begun will be part done at it.
+- **T-37 THE NOTES' PUSH REFUSED IN ITS OWN SESSION AND RULED; THE BUILT FRAME BESIDE ITS MOCK RULED ROW BY ROW; THE
+  SITE'S BUTTON'S CORNER SIGNED; ONE BUILDER SEATED AND TWO BRIEFED (written 02:29 UTC on 2026-12-15).**
+  - 1. LOOK NOTES 1's STOP. It built the notes' tab whole in its own container, one commit upon its base (red first;
+    nine cases of nine after; the three security cases it names equal before and after), and ITS SESSION'S OWN
+    PERMISSION CHECK REFUSED ITS PUSH. It tried nothing in its place, which is right. RULED:
+    - (a) THE REFUSAL STANDS. No retry, no permission setting changed, and no other road for the same bytes: not by
+      message, not by another session.
+    - (b) WHETHER THAT PUSH IS ALLOWED IN THAT SESSION IS THE OWNER'S ALONE, by his own word typed there. He was told
+      so in chat at about 02:25 UTC, with what each choice costs, and was asked nothing.
+    - (c) Allowed, it pushes by its one refspec, sends its sha and closes at that push. Not allowed, or its container
+      reclaimed first, the tab is built again by a successor from its account in words, which the chair holds by
+      message: its five differences from the mock, its two moves in shared files (the colour count fallen by one; the
+      tab's row out of the icons' register), and four ceiling lines fallen, listed for the one signing and not taken
+      again.
+    - (d) ITS FIVE DIFFERENCES FROM THE MOCK ALL STAND AS BUILT: the head's own words with no label added; the kit's
+      ruled writing field; the save, or the unsaved line, at the page's foot; one tab of the Notes group at a time;
+      and the save that the mock's unsaved town lacks.
+    - (e) THE CHRONICLE AND VERSIONS GO TO A BUILDER OF THEIR OWN, on a lane of its own, so that nothing meets the
+      held commit: LOOK NOTES B 1, briefed in this entry's commit (`prompts/START-LOOK-NOTES-B-1.txt`, by pointer to
+      `START-LOOK-NOTES-1.txt`, whose unit 1 is not its), SECURITY CLASS BY GUARANTEE: what a reader's chronicle
+      carries is not changed by one word; Versions is the maker's alone, every restore and its confirm as they are.
+  - 2. LOOK CHROME 2, READ AND RULED. Its two pushes upon the scroll's cure hold one browser spec and two docs files,
+    nothing under `src` and nothing under the security folder.
+    - (a) THE WALK (T-34 point 3 (c)) at `a90ff4b95275bc1ecc988dddef680376c0fa8533`: every group and every tab found
+      by the index's own lists, each tab's page wheeled from its top to its end at a desk's width; the window is never
+      thrown back and stands at its end. Twenty-three tabs on the maker's saved page and eighteen on the maker's
+      player view: green with the cure, red on both with the old effect put back, the plant out and the sha equal.
+      SIGNED. How a lane runs it is in its STATE.
+    - (b) THE BUILT FRAME BESIDE ITS MOCK, IN WORDS (T-32 point 4), at `4fb1bac8043feffb6d86b6578e78cad25b4dcf8b`:
+      twelve rows, each the browser's own computed figures on a made draft beside the mock's committed fixture;
+      nothing changed for any row. RULED ROW BY ROW. Rows 1, 9, 11 and 12 differ by the sheet's width alone, which is
+      the frame's as approved: THEY STAND. Row 7, the search's slip: STANDS AS BUILT (a typed field set smaller than
+      it is makes a phone's browser zoom at focus). Row 8, the clear control: STANDS (function). Row 10, the idle
+      words' ink: STANDS AS BUILT (the mock's ink there is its anchors' inheritance, not a choice). ROWS 2 TO 6, THE
+      DARK BAR ON A MADE DRAFT, TAKE THE MOCK'S FORM: "Back" a quiet verb; the draft's three verbs out of the bar and
+      into the box's actions, after the save, the one-time purchase and the export; the town's name and the line under
+      it in the mock's faces, sizes and inks. ROW 4'S WORDS STAND AS BUILT (the plain surface, N-90). THE BAR ITSELF
+      STAYS, by the owner's standing word: its ground, its place, its height.
+    - (c) WHY THE MOCK'S FORM, and whose word it is: the owner's order of T-35 point 2 (c) puts a made draft's
+      controls among the box's actions, and the mock he approved draws the bar's verbs there under the save. The
+      chair's ruling, SHOWN TO HIM in chat at about 02:25 UTC, HIS TO STRIKE. No action may become unreachable by it:
+      that is the builder's proof at six widths, with the box open and with it hidden.
+    - (d) BRIEFED for it, in this entry's commit: DRAFT ACTIONS 2 (`prompts/START-DRAFT-ACTIONS-2.txt`, by pointer to
+      `START-DRAFT-ACTIONS-1.txt`), the successor on the draft's actions' lane, seated when DRAFT ACTIONS 1 closes;
+      SECURITY CLASS BY GUARANTEE.
+    - (e) Its unit 5 (the kit's timeline's first word) is next; the walk's added column of T-36 point 7 (d) goes in at
+      its close if its line holds.
+  - 3. DRAFT ACTIONS 1, ITS BASE AND ITS TWO MEASURES, BOTH ACCEPTED by message. (a) The card of next steps: its save
+    step and its export step are labels today; they are built as its share step is built, each leading to its control
+    in the box and opening the box where it is hidden; a step bears a press only where a box holds the actions. (b)
+    One prop on the one line of Create's page that mounts the card, the wrapper's own lines staying the bookmarks'
+    lane's. ITS FORM: the save drawn as the look's primary, the one filled control in the box; the purchase and the
+    export each a plain line of the kit's verb. THE ORDER OF THE BOX'S ACTIONS ON A MADE DRAFT: the save; the one-time
+    purchase, where its own conditions show it; the export; then the bar's three verbs when DRAFT ACTIONS 2 brings
+    them. ADDED TO ITS PROOFS: at a phone's width each control is reached in the frame's phone form, the box hidden
+    and open.
+  - 4. READ AND SIGNED.
+    - (a) DOSSIER GROUND 2's unit 2, ONE PAPER, at `ae321314581e56e2ae26b2fd31d9cf061d381ad7`: two declarations of the
+      card's file read the page's own paper by its token (T-34 point 5), and a painted-pixel case, red at the base at
+      a desk's width and at a phone's, green after on four faces; one plant, out, the sha equal; print unchanged;
+      nothing under the security folder. On to its unit 3.
+    - (b) TABS SWITCH C 3, up to `c839f1524f99e99e4610f2aa6c59edede7ca2f23`: test files alone, nothing under `src` and
+      nothing under the security folder. Each a move that follows the switch: the chart census's seven rows out with
+      the drawn runs they named (the switched tab prints those shares as accounts in words), its floor of derived rows
+      from five to three with them; the read-model coverage's rows re-keyed to the view beside the tab; the layer
+      register's four rows of the old tab out and the twin's two under the banked reason, the twin's arm out as T-34
+      point 8 (b) signed; the no-clamp registry's one row and the chain print sites' twin row out; an income line read
+      inside its own card; the shadow row re-aimed to the ledger's one statement of the share (T-34 point 8 (c)); the
+      label seam's checks and the prose-numerics baseline brought to the switched tab, a fall. AND SIGNED AT ITS
+      ASKING, in the same form as T-34 point 8 (b): THE PRESUMED-THINGS MIRROR ROWS ARM LEAVES WITH THE TWIN IT WAS
+      ABOUT, the twin's three rows standing in the tab's view file under the live tab's own reason, the mark held at
+      none by a case that reads the real register. A later push is not yet read.
+  - 5. LOOK SITE 1's STOP AT THE SHARED BUTTON, RULED. It made the site's button square (unchanged inside the map's
+    subtree and on the launch skin, pinned by a case of its own, red first), and two stored captures of markup pin the
+    old corner. Taking a stored capture again was its stop, rightly. ITS ONE PROPOSAL IS SIGNED, for this cause alone:
+    in each of the two files ONE more declared normalization on the capture side only, the button's corner of four
+    read as nought, on four conditions: the stored base and every stored capture stay byte for byte; the normalization
+    is declared beside the one already there with its date, its cause and the chair's signing, and a file's own
+    sentence that one token alone is normalized is made true again; a positive arm asserts the drawn corner is nought,
+    so the normalization can hide no corner that came back; one plant each reddens that arm and is out with the sha
+    equal. The base's reds it lists as the join's own are listed FOR THE JOINER and cured by no look lane.
+  - 6. SEATED: LOOK WORLD A 3 at 02:25 UTC upon `lane/look-world-a-2026-12-14` at
+    `ff7a9265101dfd5aa2bcf91855914719f13a7b30`, in the place LOOK NOTES 1's held turn leaves. TEN RUN; LOOK NOTES 1
+    holds its commit, its turn ended.
+  - 7. THE JOINERS. FIFTH JOIN 12's base is green by its line of 02:15 UTC and its batch two is begun; the lane's
+    later tip and the batch's third lane went to it by message (T-36 points 3 (f) and 5 (f)). FIFTH JOIN B 1 has
+    pushed its lane to `48bdfd4b46334237136ef9a69ba8d00a0c85bc2b`; its line has not come, and nothing of it is named
+    before the chair reads it.
+  - 8. THE PLACES AS THEY FREE, in this order (it supersedes T-36 point 10): LOOK SUMMARY 3; LOOK NOTES B 1; DRAFT
+    ACTIONS 2 the moment DRAFT ACTIONS 1 closes; LOOK WORLD B 1 (Faith, War, then Rumors and News as T-21 point 3 (c)
+    words it); LOOK PANELS 1; a successor for any builder that closes with a surface unbuilt; TABS TWINS CHECK 2 once
+    the six tabs are in the joined tree.

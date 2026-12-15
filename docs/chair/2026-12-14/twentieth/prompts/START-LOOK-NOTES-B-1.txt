@@ -1,0 +1,68 @@
+LOOK NOTES B 1: the start file (a BUILDER of the twentieth chair on a NEW lane: of the Notes group's three tabs, THE
+CHRONICLE and then VERSIONS are yours; the notes' own tab is another builder's on another lane; SECURITY CLASS, BY
+GUARANTEE; BY POINTER; written 02:29 UTC on 2026-12-15)
+
+You are LOOK NOTES B 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/look-notes-b-2026-12-15`, which you make at the commit your seating message
+names (the fifth join's pushed tip). You are its one writer. Deepen a shallow checkout first. Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/look-notes-b-2026-12-15`, never forced, never with --no-verify,
+only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-NOTES-1.txt` on the record BINDS YOU WORD FOR WORD,
+with your seat's name read for its, your lane's name for its, your folder
+`docs/chair/2026-12-14/twentieth/look-notes-b/` for its, and your close line `LOOK NOTES B 1 BUILT <sha>` or `LOOK
+NOTES B 1 STOP <where>` for its; so does the common file of the new look that it names, WHOLE, EXCEPT ITS POINT I.3,
+in whose place T-32 point 3 of the chair's file stands. ITS UNIT 1 IS NOT YOURS: the notes' own tab
+(`src/components/new/tabs/NotesTab.jsx`), its tests and its rows in any shared file are LOOK NOTES 1's, on
+`lane/look-notes-2026-12-14`; you do not open that file to change it, and a red that only a change of it cures is ONE
+MESSAGE to the chair, and you go on. Read in this order: COMMON-TWENTIETH.md whole (points 8, 15 and 16 above all);
+`LOOK-ALL-COMMON.txt` whole; of the chair's file T-19, T-21 points 1 to 3 and 6 (b), T-24 point 5, T-25 points 2 and
+3, T-31 points 1 and 6, T-32 points 3 and 4, T-34 point 3 (e) with T-36 point 7 (d), and the entry that briefs you;
+that start file; this file.
+
+RULED BEFORE YOU BEGIN (the notes' builder measured its tab beside the mock): THE MOCK SHOWS THE CHRONICLE ON ONE PAGE
+WITH THE NOTES; THE LIVE PAGE SHOWS ONE TAB AT A TIME, AND THAT STANDS AS BUILT. You move no tab into another and
+change nothing of how the Notes group's tabs are chosen.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first message, which asks nothing: your branch made at the commit your seating message names,
+   read by name; `npm ci`; the three gates once; the test files that name the Chronicle's path and those that name
+   Versions' path, by name, counted green and red, and which of them stand under the security folder. Do not end your
+   turn there.
+2. THE CHRONICLE (`src/components/new/tabs/ChronicleTab.jsx`), rebuilt in place as the common file words it. MEASURE
+   FIRST, a few lines in the message that carries its push: what the tab prints on each face (the maker's page, a
+   players' page, a public page); what it mounts that another surface also mounts (your pointer's rule of a shared
+   part holds); every file of the security folder that mounts or names it. THE ORDER INSIDE THE UNIT: red first; the
+   rebuild; then the tests, THE SECURITY FOLDER'S FILES FIRST, by name, before and after. A case there is never
+   re-aimed in what it asserts and never leaves (T-19); a selector or a heading in it moves only on T-25 point 2's
+   four conditions, each such line shown old beside new in your message; the id form of T-31 point 1 belongs to its
+   five files alone, in the same bytes. WHAT A READER'S CHRONICLE CARRIES IS NOT YOURS TO CHANGE BY ONE WORD: every
+   condition that keeps an entry, a line, a name or a word from a players' page or a public page stays where it is, to
+   the letter, and is carried whole into the rebuilt rows; you draw what the tab is handed, as it is handed, on each
+   face. A red there that the rebuild's own form does not explain is a FIND, said BY MESSAGE ALONE, nothing of it in a
+   pushed file, and you stop. PUSH THE CHRONICLE THE MOMENT IT IS WHOLE AND ITS NAMED TESTS ARE READ, before its
+   pictures.
+3. ITS PICTURES AND ITS TABLE, by T-32 point 3: at most four pictures of the new Chronicle alone, on your lane's own
+   tree, in the site's own faces (T-31 point 6 (c)), each looked at and said; and in `OLD-NEW.md` the table WHAT THE
+   OLD ONE DID THAT THE NEW ONE DOES NOT, in words (none, or each by name). No old-beside-new pair; no scratch tree;
+   no picture for the owner.
+4. VERSIONS (`src/components/settlement/VersionsTab.jsx`), the maker's alone, by the same order: the measure, red
+   first, the rebuild, the security folder's files that mount or name it by name before and after, the push, then its
+   pictures and its table. EVERY RESTORE AND ITS CONFIRM STAY AS THEY ARE, to the word and to the step: a test of a
+   restore is never re-aimed in what it asserts. THAT IT IS THE MAKER'S ALONE IS A GUARANTEE: no reader's face mounts
+   it before or after, proved by the case that already holds it, run by name and never re-aimed.
+5. THE SECTION HEADS' ADDRESSES (T-34 point 3 (e), read with T-36 point 7 (d)): each section head a rebuilt tab prints
+   carries its address by the frame's own door; the frame lists them where the tab prints four or more, and that rule
+   is not yours to change. Prove it by each tab's own test.
+6. THE CLOSE, as the common file words it.
+
+WITH EACH PUSH, one line: the measure in a few lines, the reds by name, every changed line under the security folder
+old beside new, and the sha. THE EXACT COUNT OF RAW COLOURS (`rawColorLiteral`) is moved by every look lane: set it to
+your own tree's measure and say the figure; in the joined tree the joiner's own measure is the figure. A CEILING THAT
+FALLS is listed in your STATE for the one signing and is not taken again (T-24 point 5 (c)); a ceiling that would rise
+is a STOP. THE KIT IS NOT YOURS: do not change `Devices.jsx`, `Manuscript.jsx` or `organicDevices.css`; a device or a
+rule the kit lacks is a STOP with your one proposal.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name. If the Chronicle
+takes your line, close with Versions measured and not begun; never a half-rebuilt tab pushed.
