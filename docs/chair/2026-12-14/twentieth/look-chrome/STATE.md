@@ -40,13 +40,31 @@ walk from `dist/index.html`, nine files, with the entry's sheet): raw 1,327,880 
 chunk names its hashes give (the kit's chunk changed, and its name moved in the entry's map): the +1 is a renamed hash,
 under 60, within the chair's advance signing as read (SIGNED BY THE SEAT (b)).
 
+## UNIT 3, THE WALK THAT GUARDS EVERY TAB (CONFIRMED, 02:03 to 02:14 UTC)
+`e2e/dossier-wheel.spec.js`, its second describe, THE WALK: every group of the index found by the tablist "Dossier
+sections" and every tab by "Dossier tabs" (the ids `sf-group-*`, `sf-tab-*`, never a typed list); each tab's page
+wheeled in steps of 300 from its top until it stands at its end; at each step the window must stand where the wheel put
+it (no further than the end the wheel met) and `scrollX` must stay 0; at the last step it must stand at its end. A tab
+that reddens and is not the index's doing goes into the case's own table `KNOWN` with its one sentence of why: NONE at
+this writing. Two faces at 1440 by 900: the maker's saved page (local build) and the maker's player view (the dossier as
+`PublicDossierView` mounts it with `shareDm` false, the one mount that sets `playerView`: `/gallery/dunham` on the
+configured build, its backend answered by `support/pageProof.js :: stubGalleryBackend`, the town `makeSettlement`).
+WALKED: the maker 23 tabs (Overview, Foundations, Plot Hooks, Institutions, Services, Economics, Resources, Power,
+Defense, Magic, the Outlook, People, Relationships, Daily Life, Traditions, History, Rumors, War, Faith, the two Notes,
+the Chronicle, Versions); the player view 18. GREEN on both with the cure. THE PLANT (the old effect back): RED on both
+faces, 12 tabs thrown back to 410 (Institutions and Services never reaching their end); taken out, `Devices.jsx`
+sha256 `ee762269bf35465b` equal. A first draft of the walk measured the wanted figure against the end read AFTER a step
+and reddened once on the player view's People (a page that grew after the step, the window clamped at the old end):
+not a throw; the walk now reads the end the wheel met. HOW A LANE RUNS IT: as the RESUME PLAN's step 2 words it,
+`npx playwright test --config <scratch> dossier-wheel.spec.js -g "THE WALK"` (about a minute and a half).
+
 ## LOOK CHROME 2: FOR THE JOINER (every file outside docs, a row a file)
 | File | What |
 |---|---|
 | `src/components/organic/Devices.jsx` | `IndexTabs`' one layout effect: the row's own sideways scroll, keyed on the selection alone; its comment |
 | `tests/ui/indexTabsRowAlone.test.jsx` | NEW: case (i), the device moves no window and no scroller but its row |
 | `tests/ui/organicIndexTabs.test.jsx` | arm 8 re-aimed: the row's sideways scroll brings the tab into view, no element called into view |
-| `e2e/dossier-wheel.spec.js` | NEW: cases (ii) the wheel at 1440 by 900 and (iii) the phone's row, in the repository's browser harness |
+| `e2e/dossier-wheel.spec.js` | NEW: cases (ii) the wheel at 1440 by 900 and (iii) the phone's row; THE WALK of every tab on the maker's page and the player view (it imports `support/pageProof.js`, unchanged; the player view needs the configured server on 5174, as `playwright.config.js` boots it) |
 
 ## LOOK CHROME 2: SIGNED BY THE SEAT (N-96)
 (a) `tests/ui/organicIndexTabs.test.jsx` arm 8: it read `scrollIntoView` called with `{ inline: 'nearest', block:
@@ -68,11 +86,10 @@ named, not changed).
    repository: testDir this checkout's `e2e`, one chromium project with `launchOptions.executablePath`
    `/opt/pw-browsers/chromium`, trace off, the webServer `npm run dev -- --mode e2e` on 5173: `npx playwright test
    --config <scratch> dossier-wheel.spec.js`.
-3. UNIT 3 NEXT: case (ii) made to walk EVERY tab the made page shows, found by the strip's own ids
-   (`[role=tablist][aria-label="Dossier sections"]` then `"Dossier tabs"`), each tab wheeled from its top to its end,
-   the window never thrown back and never carried sideways (`scrollX` 0), on the maker's page and on the maker's
-   player view. A tab that reddens and is not the strip's doing: a listed row with its one sentence of why in the
-   case's own table, and named to the chair by message.
+   The scratch config needs a second webServer for the player view: `npm run dev -- --mode e2e --port 5174
+   --strictPort` with `VITE_SUPABASE_URL=https://mock.supabase.co`, `VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e`,
+   `VITE_E2E_LOCAL_DATA=false`.
+3. Unit 3 is DONE at this lane's tip (above).
 4. Units 4 (the frame beside `samples/look/LookOverview.jsx :: LookFrame` and the picture
    `docs/chair/2026-12-11/eighteenth/look-frame/pictures/r2/r4-draft-as-ruled-1440.png`, a table of differences,
    nothing changed), 5 (the timeline's first word, measured on History's sample) and 6 (the close) as the start file.
