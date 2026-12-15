@@ -16,8 +16,18 @@ SCREEN 1 to 4 are CLOSED; FIRST SCREEN 4's STATE stands below, whole.
   red (its locator gone); `frame-floating-panel.spec.js` 2 green. THE BASE'S OWN REDS by name: `powerKindNameReads` 1,
   `phoneChromeFloor.census` 3, `presumptionClasses.walker` 1, `tests/security/playerFilesAtRest.test.js` (f) 1. One line to the
   chair, asking nothing.
-- UNIT 2, THE STRUCK FORM'S CASES: RE-AIMED IN ONE COMMIT OF THEIR OWN (`3b761940c`), below; TWO CASES LISTED TO LEAVE, to the
-  chair in one message at this seat's turn's end (below); taken out by no one before the chair signs.
+- UNIT 2, THE STRUCK FORM'S CASES: RE-AIMED IN ONE COMMIT OF THEIR OWN (`3b761940c`), pushed with STATE at `bfbb70134`, one line
+  to the chair; TWO CASES LISTED TO LEAVE, to the chair in one message at this seat's turn's end (below); taken out by no one before
+  the chair signs.
+- UNIT 3: the plants owed (below); THE RIGHT SIDE'S CASE on the box form, both faces (`3c6ed5a4c`); THE FIRST PAINT, measured:
+  GZIP RISES +41 AGAINST `e8ba12863`, every byte of it the ground's two entry files merged by FIRST SCREEN 3's signed meetings
+  (below): A STOP BY THE LETTER OF T-25 POINT 3, sent to the chair in the same message as the list to leave.
+- UNIT 4: the mock's differences (below) and `OLD-NEW.md` beside this file.
+- UNIT 5, THE STRIP UNDER THE HEADER ON A SAVED PAGE: NONE. On a saved page no dark bar is pinned, on this lane's tree, at the fifth
+  join's tip `f6977b10a` or at the index lane's tip `1ebcf324e` (measured on this tree at 1,366 and 1,440, scrolled 400, 900 and to
+  the end: `.lk-db` static, the site's header sticky 0 to 40.8; read in the source of the two other trees: no rule pins `.lk-db`);
+  so no strip of passing text stands between the header and a pinned bar there. Create's strip is the dark bar's own pin, DRAFT
+  ACTIONS 2's (T-41 point 7). Nothing built.
 
 ## FIRST SCREEN 5: UNIT 2, THE STRUCK FORM'S CASES (04:00 to 04:09 UTC)
 EACH RE-AIMED to the box form's own text and class, WHAT IT ASSERTS UNCHANGED (each re-aimed line carries a comment that says so):
@@ -57,19 +67,74 @@ LISTED TO LEAVE, to the chair (one message; taken out by no builder before the c
 NOT RE-AIMED, NAMED: `dossierBookmarks` "(f) REMEMBERED" (green) still asserts `--margin` false, now always true; outside the
 fourteen, left as it is (an optional follow-up: `--box` and the head line shut).
 
+## FIRST SCREEN 5: UNIT 3 (04:10 to 04:24 UTC)
+THE PLANTS FIRST SCREEN 3 OWED (its plan point 4; FIRST SCREEN 4 made the paper's, the width rule's and the focus rule's other
+direction), each in `dossierRail.css`, against the box case's saved page, each out with the sheet's sha256 equal:
+| Plant | The case's red |
+|---|---|
+| the card's horizontal clip back (`overflow-x: visible` out) | the box clipped by the card: its "Hide" covered ("a div intercepts pointer events") |
+| the keyboard's hold out (`.lk-dr:has(:focus-visible)` out) | "1440: at the page's end the box fades with the focus within it", the same at 1920 |
+| the scroll timeline out | "at the page's end the box is still seen", "can be pressed", "is held by a pointer's press", at 1440 and 1920 |
+THE RIGHT SIDE (`e2e/dossier-bookmarks-box.spec.js`, a new case on both faces, `3c6ed5a4c`): chosen in "Preferences", at 1,440 by
+900 and 1,920 by 800, on a saved page and a made draft (where a made draft lists nothing here, four section heads laid in, as the
+made draft's case does): the box's near side on the sheet's right edge, the box whole inside the window; open aside, hidden
+centred, the width the same; every control topmost at three depths; no pinned part in the window's right half meets the box (the
+floating scroll buttons, the card of next steps); hidden, the ribbon 108 by 48, its near end 24 px inside the sheet's right edge,
+whole inside the window (and 12 px clear of a rebuilt page's last letter, which speaks on the joined tree). GREEN 2 of 2; the box's
+spec 7 of 7 and the outline's 2 of 2 after it. PLANTS: the right ribbon at -12px ("the ribbon's near end at 1307, the sheet's right
+edge 1320", both faces, both windows); the corner's room out alone did NOT red (the box is as short as what it holds and does not
+reach the corner), so a box of the window's height was planted: "the box meets div." at every depth, both faces: the read speaks.
+THE FIRST PAINT, by FIRST SCREEN 3's method (`vite build` of each tree into scratch, the entry's static closure, gzip 9, Brotli
+11): the old tree `e8ba12863` reads exactly FIRST SCREEN 3's figure.
+| the first page, 8 chunks (raw / gzip / Brotli) | `e8ba12863` | this tip (`3c6ed5a4c`'s source) | change |
+|---|---|---|---|
+| index (the entry) | 495,470 / 158,340 / 131,291 | 495,729 / 158,381 / 131,187 | +259 / +41 / -104 |
+| the other seven chunks | equal to the byte | | 0 |
+| TOTAL | 1,308,091 / 411,492 / 344,628 | 1,308,350 / 411,533 / 344,524 | +259 / +41 / -104 |
+WHAT THE BYTES ARE: of the twelve source files changed since `e8ba12863`, two lie in the first paint, both the ground's, merged
+by FIRST SCREEN 3's two meetings (`429b14982`, DOSSIER GROUND 1): `App.jsx` (main keeps its padding on a page whose sheet is
+`dossier`) and `config/pageBackgrounds.js` (the name `dossier`, its width, the views that take it). Probed by name in the built
+closure: `width!=="dossier"` and `settlements:` present; nothing of the box form (`sf:dossier:rail`, `lk-sheet-place`,
+`data-dark-bar`, `lk-dr-frame`: none; its parts load with the lazy dossier). The ground's first paint was SIGNED at +53 compressed
+(T-34 point 5 (a)). GZIP RISES: A STOP BY T-25 POINT 3, sent; no pin re-pinned.
+
+## FIRST SCREEN 5: UNIT 4, THE MOCK'S DIFFERENCES (the sample's rail, `samples/look/look-rail.css` and `LookRail.jsx`, against the built box)
+Named; NOTHING CHANGED FOR ANY. Where the owner's newer word made the difference, it is said.
+| # | The mock | The built box | Whose word |
+|---|---|---|---|
+| 1 | a rail inside the sheet, a grid column at the column's left, on the sheet's ground | a box outside the sheet, hanging from a pin of no width at its side | the owner's, T-34 point 2 |
+| 2 | pinned under the site's header; at most the window under it | pinned under the pinned dark bar's foot, else the header; at most the window under it less 1rem (at the right less 11.5rem, the corner) | T-34 point 2 (d); T-26 point 2 (j) |
+| 3 | the sheet's ground, no edge | the page's tone; three free sides a generated organic outline | T-34 point 2 (c), T-35 point 4 (d), T-36 point 2 |
+| 4 | the rail's padding 0 0.5rem 0 the gutter | 0 the gutter 0.25rem (both sides the gutter, a quarter rem at the foot) | not ruled: named |
+| 5 | the verbs: weight 600, the main 800 with a 2px rule in the names' ink; a cost on a line of its own beside the verb; "Available at launch" bold, unwrapped; every hint but the main's on hover and focus | the kit's verb (organic/Devices.jsx); the cost inside the verb's words ("Regenerate (3 credits)"); the note at regular weight in the launch hue, drawn up into its verb's box; the busy line drawn at rest | the eighteenth chair's units V and V2 |
+| 6 | hidden, the ribbon 54 by 24, 18 px outside the sheet and 36 inside; the sheet takes the rail's room | the ribbon 108 by 48, 84 px outside and 24 inside; the sheet keeps its width and is centred | the owner's, T-36 point 1, T-35 point 2 (b) |
+| 7 | no fade at the page's end | fades over the last 9rem, held by the keyboard's focus | the owner's, T-26 point 2 (e); T-39 point 3 (d) |
+| 8 | the left alone | left or right by the setting, mirrored | the owner's, T-26 point 2 (j) |
+| 9 | the desk at a window of 60rem; the row's menu spans the row under a window of 30rem; its width `100vw - 2rem` | the box at a window of 80rem, the row at the container's 60rem; the menu by the container's 30rem; its width `100cqi - 2rem` | the box's room (T-34 point 2 (e)); the frame's own container |
+| 10 | the head line, the spoken names, the lift, the list, the hairline, "Actions" | the same | |
+The mock's bar on the owner's face, its host's head and its foot of two actions are not this lane's (the dark bar's lanes; T-31
+point 2).
+
 ## FIRST SCREEN 5: SIGNED BY THE SEAT (N-96)
 | File | Old | New | Cause |
 |---|---|---|---|
 | the two browser files' hidden-ribbon letter reads | the column's letters | the rebuilt page's (`.lk-page`) | the cheaper honest reading: the box case's own read, signed |
 | `frame-ribbon-shut.spec.js` | desk widths 1,200, 1,440, 1,920 | 1,280, 1,440, 1,920 | the box's floor, 80rem |
 
+## FIRST SCREEN 5: FOR THE JOINER (FIRST SCREEN 4's lines below stand)
+The test files this seat changed, each the lane's own: `tests/ui/dossierBookmarks.test.jsx`, `dossierBookmarksSide.test.jsx`,
+`dossierRailLive.test.jsx`, `frameFloatingPanel.test.jsx`; `e2e/dossier-bookmarks.spec.js`, `e2e/frame-ribbon-shut.spec.js`,
+`e2e/dossier-bookmarks-box.spec.js`. No source file. On the joined tree the hidden ribbon's letter reads in the three browser
+files speak (a rebuilt page stands): run them there.
+
 ## FIRST SCREEN 5: RESUME PLAN (a successor on another account starts here alone)
 1. Read COMMON-TWENTIETH.md, `prompts/START-FIRST-SCREEN-5.txt` and by its pointer `-4`, then every entry of the chair's file newer
-   than T-41 naming FIRST SCREEN. Fetch this lane by name; `npm ci`. Base figures: unit 1 above (COMMON point 16 (d)).
+   than T-42 naming FIRST SCREEN (the ruling on the two listed cases and on the first paint's STOP). Fetch this lane by name;
+   `npm ci`. Base figures: unit 1 above (COMMON point 16 (d)).
 2. Browser cases as FIRST SCREEN 4's plan point 2 below (the scratch config, both dev servers).
-3. If the chair has signed the two listed cases: take them out (or cure the second as it rules) in one commit; read the four jsdom
-   files green.
-4. Units 3 to 5 of the start file, then the close (unit 7).
+3. As the chair rules: take the two listed cases out (or cure the second: the box stands only where the frame has a width, red first
+   by that case, a plant) in one commit; read the four jsdom files green.
+4. The close (unit 7): one line `FIRST SCREEN <n>: THE LANE IS GREEN BUT FOR THE BASE'S OWN <sha>`; this file whole; the close line.
 
 # FIRST SCREEN 4's RECORD (closed at its line; kept whole)
 
