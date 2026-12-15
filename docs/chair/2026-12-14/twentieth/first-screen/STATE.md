@@ -17,13 +17,14 @@ SCREEN 1 to 4 are CLOSED; FIRST SCREEN 4's STATE stands below, whole.
   `phoneChromeFloor.census` 3, `presumptionClasses.walker` 1, `tests/security/playerFilesAtRest.test.js` (f) 1. One line to the
   chair, asking nothing.
 - UNIT 2, THE STRUCK FORM'S CASES: RE-AIMED IN ONE COMMIT OF THEIR OWN (`3b761940c`), pushed with STATE at `bfbb70134`, one line
-  to the chair; TWO CASES LISTED TO LEAVE, to the chair in one message at this seat's turn's end (below); taken out by no one before
-  the chair signs.
+  to the chair; TWO CASES LISTED TO LEAVE, SIGNED BY THE CHAIR (T-43, its message of 04:39 UTC: "BOTH LEAVE ... NO NEW CONDITION in
+  `DossierRail.jsx`") and TAKEN OUT at `24dcf8b6c` (below); the four jsdom files 48 of 48.
 - THE EQUAL BANDS, A NEW UNIT BY THE OWNER'S WORD (the chair's message of 04:15 UTC, read at 04:29 UTC after the units below were
   pushed): BUILT AND PUSHED at `4ba6a9393` (below), one line to the chair.
 - UNIT 3: the plants owed (below); THE RIGHT SIDE'S CASE on the box form, both faces (`3c6ed5a4c`); THE FIRST PAINT, measured:
-  GZIP RISES +41 AGAINST `e8ba12863`, every byte of it the ground's two entry files merged by FIRST SCREEN 3's signed meetings
-  (below): A STOP BY THE LETTER OF T-25 POINT 3, sent to the chair in the same message as the list to leave.
+  GZIP ROSE +41 AGAINST `e8ba12863`, every byte of it the ground's two entry files merged by FIRST SCREEN 3's signed meetings
+  (below): a STOP by the letter of T-25 point 3, sent; RULED BY THE CHAIR (T-43): HELD BY THE GROUND'S SIGNING ON ONE PROOF, made
+  at the close and stated below ("THE FIRST PAINT'S PROOF").
 - UNIT 4: the mock's differences (below) and `OLD-NEW.md` beside this file.
 - UNIT 5, THE STRIP UNDER THE HEADER ON A SAVED PAGE: NONE. On a saved page no dark bar is pinned, on this lane's tree, at the fifth
   join's tip `f6977b10a` or at the index lane's tip `1ebcf324e` (measured on this tree at 1,366 and 1,440, scrolled 400, 900 and to
@@ -99,6 +100,27 @@ the struck form 48 of 50 (the two listed cases); the frame's six other files (`s
 `organicSectionList`, `dossierBarLive`, `wizardOutputToolbar`, `generateWizard.smoke`) 72 of 72; no file of the security folder
 names the rail. Lint clean.
 
+## FIRST SCREEN 5: THE TWO CASES LEFT (T-43; `24dcf8b6c`)
+| File, case | Old | New |
+|---|---|---|
+| `tests/ui/dossierBookmarks.test.jsx` "(b) NOTHING ELSE PAINTS PAPER IN THE MARGIN" | the struck paint: the frame's sheet unpainted in the margin, the card's four layers round the head and the column, the box round the frame's `!important` | TAKEN OUT, a comment in its place; the one paper is held by the box case's seam row |
+| same, "A FRAME THAT IS NOT LAID OUT" | a frame of no width says nothing and hands nothing | TAKEN OUT, a comment in its place; the box form has no margin's measure; where the box stands is the sheet's rule alone (no condition added to `DossierRail.jsx`) |
+
+## FIRST SCREEN 5: THE FIRST PAINT'S PROOF (T-43 point 2 (a); at the close, after the equal bands were pushed), FOR THE ONE SIGNING AS THE GROUND'S OWN
+THE MERGE THAT BROUGHT THE GROUND'S BYTES: `04114e316` (FIRST SCREEN 3's first meeting, `lane/dossier-ground-2026-12-14` at
+`429b14982`, the one commit since `e8ba12863` that changes `App.jsx` and `config/pageBackgrounds.js`); its first parent `e8ba12863`.
+Each tree built by `vite build` into scratch; the entry's static closure, 8 chunks, gzip 9, Brotli 11 (raw / gzip / Brotli):
+| Tree | Figures | Against the first parent |
+|---|---|---|
+| `e8ba12863`, the merge's first parent | 1,308,091 / 411,492 / 344,628 | |
+| `04114e316`, the merge | 1,308,350 / 411,548 / 344,623 | +259 / +56 / -5 |
+| `24dcf8b6c`, this tip | 1,308,350 / 411,558 / 344,668 | +259 / +66 / +40 |
+THE PROOF'S WORD: FROM THE MERGE TO THIS TIP THE ENTRY'S STATIC CLOSURE, EVERY HASHED FILE NAME MASKED TO ONE TOKEN, IS BYTE-EQUAL
+(the eight files each equal, one sha256 for the whole, `4553dae26c3f...`): the whole raw rise falls at the merge, and the
+compressed figures after it move by the chunks' hashed names alone (the same source read twice gave gzip 411,533 and 411,558).
+No byte of the box form is in the first paint (by name: `sf:dossier:rail`, `lk-sheet-place`, `data-dark-bar`, `lk-dr-frame`
+absent; `width!=="dossier"` and `settlements:`, the ground's, present). No pin re-pinned.
+
 ## FIRST SCREEN 5: UNIT 3 (04:10 to 04:24 UTC)
 THE PLANTS FIRST SCREEN 3 OWED (its plan point 4; FIRST SCREEN 4 made the paper's, the width rule's and the focus rule's other
 direction), each in `dossierRail.css`, against the box case's saved page, each out with the sheet's sha256 equal:
@@ -154,6 +176,9 @@ point 2).
 | `frame-ribbon-shut.spec.js` | desk widths 1,200, 1,440, 1,920 | 1,280, 1,440, 1,920 | the box's floor, 80rem |
 
 ## FIRST SCREEN 5: FOR THE JOINER (FIRST SCREEN 4's lines below stand)
+THE STRIP UNDER THE HEADER ON CREATE (the chair's message of 04:39 UTC, point 3): DRAFT ACTIONS 2 cured it in the bar's own pin
+(`WizardOutputToolbar.jsx`), which stands two pixels higher; this lane's box reads the bar's foot by its hook and follows it.
+Named on both lanes; nothing of it on this lane.
 `src/components/organic/dossierRail.css` (the equal bands: the place rule and the box's own 51rem block) and
 `src/components/organic/DossierRail.jsx` (the slide's state and class out; the actions' part untouched).
 The test files this seat changed, each the lane's own: `tests/ui/dossierBookmarks.test.jsx`, `dossierBookmarksSide.test.jsx`,
@@ -161,14 +186,22 @@ The test files this seat changed, each the lane's own: `tests/ui/dossierBookmark
 `e2e/dossier-bookmarks-box.spec.js`. No source file. On the joined tree the hidden ribbon's letter reads in the three browser
 files speak (a rebuilt page stands): run them there.
 
+## FIRST SCREEN 5: THE CLOSE
+FIRST SCREEN 5: THE LANE IS GREEN BUT FOR THE BASE'S OWN (the tip of this STATE's commit): the lane's six browser files 26 of 26
+(`dossier-bookmarks-box` 9, `dossier-box-outline` 2, `dossier-ground` 8, `dossier-bookmarks` 3, `frame-ribbon-shut` 2,
+`frame-floating-panel` 2, read after the equal bands); the struck form's four jsdom files 48 of 48; the frame's six other files 72
+of 72. THE BASE'S OWN REDS, untouched by this lane: `powerKindNameReads` 1, `phoneChromeFloor.census` 3,
+`presumptionClasses.walker` 1, `tests/security/playerFilesAtRest.test.js` (f) 1. No line under the security folder changed by
+this seat. MESSAGES TO THE CHAIR: six (the base; unit 2; the STOP and the list to leave; the equal bands; the close), none refused.
+NOT BUILT, BY NAME: the start file's unit 6 (the narrower form at a laptop's width) came by message as the equal bands, built;
+nothing else is left. OPTIONAL FOLLOW-UP, named and not built: `dossierBookmarks` "(f) REMEMBERED" asserts `--margin` false, now
+always true (re-aim it to `--box` and the head line shut).
+
 ## FIRST SCREEN 5: RESUME PLAN (a successor on another account starts here alone)
-1. Read COMMON-TWENTIETH.md, `prompts/START-FIRST-SCREEN-5.txt` and by its pointer `-4`, then every entry of the chair's file newer
-   than T-42 naming FIRST SCREEN (the ruling on the two listed cases and on the first paint's STOP). Fetch this lane by name;
-   `npm ci`. Base figures: unit 1 above (COMMON point 16 (d)).
+1. Read COMMON-TWENTIETH.md, `prompts/START-FIRST-SCREEN-5.txt`, then every entry of the chair's file newer than T-43 naming FIRST
+   SCREEN. Fetch this lane by name; `npm ci`. Base figures: unit 1 and THE CLOSE above (COMMON point 16 (d)).
 2. Browser cases as FIRST SCREEN 4's plan point 2 below (the scratch config, both dev servers).
-3. As the chair rules: take the two listed cases out (or cure the second: the box stands only where the frame has a width, red first
-   by that case, a plant) in one commit; read the four jsdom files green.
-4. The close (unit 7): one line `FIRST SCREEN <n>: THE LANE IS GREEN BUT FOR THE BASE'S OWN <sha>`; this file whole; the close line.
+3. The lane's units are all built; a successor takes only what the chair newly orders.
 
 # FIRST SCREEN 4's RECORD (closed at its line; kept whole)
 
