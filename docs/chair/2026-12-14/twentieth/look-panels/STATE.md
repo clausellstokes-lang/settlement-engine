@@ -64,6 +64,28 @@ predecessor's base figures taken by N-96 (d).
   the raw colours' budget, each a fall, banked. The security files green both times. No line under the security folder
   changed. Raw colours 1099 to 1089.
 
+### THE CLOSE OF LOOK PANELS 2 (at its line), and ITS STOP
+
+- `tests/lint` and `tests/design` WHOLE at the tip `a43fbeed0` (one JSON report): 71 failed of 3,904, in 32 files. The
+  same count as the predecessor's close (73 at the lane's base less the two kill-list ceilings it cured). No failure
+  message names a file of this seat; three reds that could have been (`rawButtonBaseline`, `styleShorthandLonghand`,
+  `styleLaw`) were run at the lane's base `fbfb2a8e` by name and are red there alike (the raw button set 27 against 26
+  at both). NOT MADE: a whole run at the base compared name by name (the count alone).
+- THE FIRST PAINT (the entry and its preloaded static closure in `dist/index.html`, 8 files; raw, gzip 9, Brotli 11),
+  by a scratch script outside the repository, `npm run build` on each tree:
+
+| tree | raw | gzip | Brotli |
+|---|---|---|---|
+| the lane's base `fbfb2a8e` | 1,307,895 | 411,406 | 344,462 |
+| the tip `a43fbeed0` | 1,307,899 | 411,421 | 344,445 |
+
+  RAW RISES 4 AND GZIP RISES 15 (Brotli falls 17). Not covered by T-43 point 2 (a) (the raw figure is not equal): A
+  STOP, sent to the chair. THE CAUSE, by reading: the shared dialog (`Dialog.jsx`) and door (`DialogClose.jsx`) are in
+  the first paint and now carry the new form's rules beside the map's kept old form; the card's ten colours left (a fall).
+  THE ONE PROPOSAL: a cure on this lane before the join, the two parts' new and old style objects written so that the
+  shared keys are not repeated (the old form still byte for byte the map's), measured again by the same script; else the
+  chair's signing of the figures above.
+
 ### FOR THE JOINER (LOOK PANELS 2)
 
 | file | what |
@@ -233,7 +255,7 @@ Parts 4 to 9 of the table, in that order. Toast (no importer).
 
 A successor on another account starts alone from here. Read COMMON-TWENTIETH, `prompts/START-LOOK-PANELS-2.txt` and what
 it points to, and the chair's entries naming LOOK PANELS 2 (T-41 point 6, T-42 points 4 (c), (d), 5 (d), T-43 point 6
-(c) and after) on `lane/chair-2026-11-08`. Fetch this branch; `npm ci`; base figures above (N-96 (d)). DONE: P2-1, P2-2 (the dialog, and the card of next steps' close through it), P2-3a (the card). NEXT,
+(c) and after) on `lane/chair-2026-11-08`. Fetch this branch; `npm ci`; base figures above (N-96 (d)). DONE: P2-1, P2-2 (the dialog, and the card of next steps' close through it), P2-3a (the card); the close's reads (above). FIRST, THE STOP AT THE FIRST PAINT as the chair rules it (above: the cure proposed, or the signing). NEXT,
 in order, each a commit of its own, red first in `tests/components/lookPanels<Part>.test.jsx` with one plant:
 1. (DONE) THE DIALOG AND ITS CLOSE (`primitives/Dialog.jsx`, `DialogClose`): rebuilt once; the close prints "Close" (its spoken
    name unchanged); the map's callers (`map/WorldMapOverlays.jsx`, `MapOverlay.jsx`, `map/AutoplacementConsent.jsx`,
@@ -245,5 +267,6 @@ in order, each a commit of its own, red first in `tests/components/lookPanels<Pa
    then the card of next steps' close ("Close", in its own file if it draws its own; place, size and steps unchanged).
 3. THE SHARE'S PANEL (inline in `SettlementDetail.jsx` and `ShareToGallery.jsx`): form alone; the two security cases
    naming `ShareToGallery` run by name before and after, never re-aimed.
-4. THE SUCCESSOR'S PROMPT. 5. THE CLOSE: `tests/lint` and `tests/design` whole once; first paint's three figures.
+4. THE SUCCESSOR'S PROMPT. 5. THE CLOSE: `tests/lint` and `tests/design` whole once (base and tip by name); first paint's three
+   figures by the script of the close above (the entry and its modulepreload files of `dist/index.html`).
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; one line to the chair with the sha. No PR.
