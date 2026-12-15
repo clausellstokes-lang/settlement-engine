@@ -93,3 +93,32 @@ phase mark prints the lifecycle's own label: "Saved" where it printed "Draft" (C
 | In read mode, "Draft" and its tip stood beside the bar's "Saved" | The bar's steps alone |
 
 No proof picture was taken for this part (T-32 point 3 (e): pushed when whole; the chair's own pictures stand).
+
+## LOOK PANELS 2, part 2: the dialog and its close (`primitives/Dialog.jsx`, `primitives/DialogClose.jsx`)
+
+Where a person meets it: every confirm, choice and name prompt of the site (Mark Canon, Revert to Raw, Reset, the
+Library's and the account's confirms, the admin's), and every pop-up whose door is the shared one: Feedback & support,
+the command palette, the card of next steps after a town is made, the table view, the dossier's ladder, the successor's
+prompt, and the "Available at launch" dialog.
+
+What changes: the plate is the page's paper over the dimmed page, its edge and its head's rule the page's hairline; the
+head is no longer a tinted band; a choice is an entry ruled off from the next, not a rounded filled box; the name
+field is a ruled slip, no fill and no corner. THE CLOSE PRINTS THE WORD "Close" where a cross stood alone (T-42 point 4
+(c), (d)): underlined in the page's strong ink, its pressed area the old box's (36 at a desk, 44 on a phone). On the
+world map every dialog and door keeps its old form (the map's icons' gate).
+
+| Visible word (for the owner's veto) | Old | New |
+|---|---|---|
+| the shared dialog's close (spoken "Close") | × | Close |
+| the shared door, each caller (spoken "Close", "Close feedback", "Close the command palette", "Close" + the evening's title on the table view) | × | Close |
+| the card of next steps' close (it draws the shared door) | × | Close (its place, size and steps unchanged) |
+| the "Available at launch" dialog's close (the shared door) | × | Close |
+
+| What the old one did | The new one |
+|---|---|
+| The head stood in a tinted band | An unfilled head over one hairline |
+| A choice was a rounded box of the tinted ground | An entry ruled off by a hairline |
+| The name field was a rounded box of the tinted ground | A ruled slip on the paper |
+| The cross was hidden from a screen reader and the name came from the label alone | The word is visible and held in the label; the label is unchanged |
+
+No proof picture yet (T-32 point 3 (e)).

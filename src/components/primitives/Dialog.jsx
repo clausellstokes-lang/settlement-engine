@@ -7,6 +7,7 @@ import {
 import Button from './Button.jsx';
 import { useDialogFocusTrap } from './useDialogFocusTrap.js';
 import { useIconsOn } from './IconsContext.js';
+import DialogClose from './DialogClose.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -17,6 +18,10 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
   // mid-typing.
   const dialogRef = useDialogFocusTrap(open, onCancel);
 
+  // THE NEW LOOK (LOOK PANELS 2, part 2): outside the map the plate is the page's paper over the dimmed page, its edge
+  // and its head's rule the root's hairline, its head unfilled and without a mark, its close the shared door, which
+  // prints "Close". THE MAP KEEPS ITS OLD FORM: inside the icons' gate (only the map's subtree opens it) every line below
+  // draws as it did. Pinned in tests/components/lookPanelsDialog.test.jsx.
   const iconsOn = useIconsOn();
   if (!open) return null;
   const iconColor = tone === 'danger' ? RED : tone === 'warning' ? AMBER : GOLD;
@@ -48,7 +53,13 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        style={{
+        style={!iconsOn ? {
+          width: 'min(100%, 460px)',
+          maxHeight: 'min(90vh, 680px)',
+          overflow: 'auto',
+          border: '1px solid var(--oc-ink-hairline)',
+          background: CARD,
+        } : {
           width: 'min(100%, 460px)',
           maxHeight: 'min(90vh, 680px)',
           overflow: 'auto',
@@ -62,7 +73,13 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
           boxShadow: 'none',
         }}
       >
-        <header style={{
+        <header style={!iconsOn ? {
+          display: 'flex',
+          alignItems: 'flex-start',
+          gap: SP.md,
+          padding: `${SP.lg}px ${SP.lg}px ${SP.md}px`,
+          borderBottom: '1px solid var(--oc-ink-hairline)',
+        } : {
           display: 'flex',
           alignItems: 'flex-start',
           gap: SP.md,
@@ -109,6 +126,7 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
               </p>
             )}
           </div>
+          {!iconsOn ? <DialogClose onClose={onCancel} /> : (
           <button
             type="button"
             aria-label="Close"
@@ -126,6 +144,7 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
               ? <X size={16} />
               : <span aria-hidden="true" style={{ fontSize: FS.xl, lineHeight: 1, fontWeight: 700 }}>×</span>}
           </button>
+          )}
         </header>
         <div style={{ padding: SP.lg }}>
           {children}
@@ -186,6 +205,7 @@ export function ChoiceDialog({
   onCancel,
 }) {
   const mobile = useIsMobile();
+  const iconsOn = useIconsOn();
   return (
     <Shell open={open} title={title} body={body} tone={tone} onCancel={onCancel}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
@@ -196,7 +216,19 @@ export function ChoiceDialog({
             // eslint-disable-next-line jsx-a11y/no-autofocus -- intentional: the recommended answer takes focus when the question opens
             autoFocus={defaultChoiceId != null && choice.id === defaultChoiceId}
             onClick={() => onChoose?.(choice.id)}
-            style={{
+            // THE NEW LOOK: outside the map a choice is an entry ruled off from the next, no fill and no corner.
+            style={!iconsOn ? {
+              display: 'block',
+              width: '100%',
+              padding: `${SP.md}px 0`,
+              border: 'none',
+              borderBottom: '1px solid var(--oc-ink-hairline)',
+              background: 'none',
+              color: INK,
+              textAlign: 'left',
+              cursor: 'pointer',
+              fontFamily: sans,
+            } : {
               display: 'block',
               width: '100%',
               padding: SP.md,
@@ -238,6 +270,7 @@ export function TextInputDialog({
 }) {
   const mobile = useIsMobile();
   const inputId = useId();
+  const iconsOn = useIconsOn();
   return (
     <Shell open={open} title={title} body={body} tone="default" onCancel={onCancel}>
       <form
@@ -262,7 +295,18 @@ export function TextInputDialog({
           aria-label={label || title}
           // eslint-disable-next-line jsx-a11y/no-autofocus -- intentional: focus the prompt field when the modal opens
           autoFocus
-          style={{
+          // THE NEW LOOK: outside the map the field is a ruled slip on the paper, no fill and no corner.
+          style={!iconsOn ? {
+            minHeight: 38,
+            padding: `${SP.sm}px 0`,
+            border: 'none',
+            borderBottom: '1px solid var(--oc-ink-hairline)',
+            background: 'none',
+            color: INK,
+            fontFamily: sans,
+            fontSize: FS.sm,
+            outline: 'none',
+          } : {
             minHeight: 38,
             padding: `${SP.sm}px ${SP.md}px`,
             border: `1px solid ${BORDER}`,

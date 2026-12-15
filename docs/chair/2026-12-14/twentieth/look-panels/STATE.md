@@ -38,6 +38,20 @@ predecessor's base figures taken by N-96 (d).
   and the case whose race T-43 point 3 rules the joiner's (green alone two of two on both trees). No line under the
   security folder changed. Raw colours: no literal added or taken out.
 
+- P2-2, THE DIALOG AND ITS CLOSE. `primitives/Dialog.jsx`: outside the map the plate's edge and the head's rule are the
+  root's hairline, the head unfilled and without a mark, the close the shared door; a choice an entry ruled off; the name
+  field a ruled slip. `primitives/DialogClose.jsx`: outside the map the door prints "Close" (spoken name and tip
+  unchanged, floor 36 / 44). THE MAP KEEPS ITS OLD FORM by the parts' own option, the icons' gate (`useIconsOn`), which
+  only the map's subtree opens: no file under `src/components/map` touched. The card of next steps (`PostGenCoach.jsx`)
+  draws the shared door, so it takes "Close" here, its file untouched (T-42 point 5 (d)). Guard
+  `tests/components/lookPanelsDialog.test.jsx` (6 cases) red 4 of 6 at P2-1's tip (the two of the map's old form green),
+  green after; plant: the door's word taken out outside the map reddened 2, out, `DialogClose.jsx` sha256 equal
+  (`aa84c5728b1cf64aebc76f370ae0627074d296a2b1d9117fc0e8c41d75baebc9`). Named: 13 files naming the parts and 106 files
+  mounting their callers, with the two security files that mount a caller (`finalGatesHeld`, `openingPanelsReadThePage`):
+  at P2-1's tip 18 cases red (the base's own, among them `phoneChromeFloor.census` 2 and the prose numerals' 3); after,
+  those 18 and 4 of form, each re-aimed (below), then green; the security files green both times. No line under the
+  security folder changed. Raw colours: none added or taken out (the map's old lines stay).
+
 ### FOR THE JOINER (LOOK PANELS 2)
 
 | file | what |
@@ -49,6 +63,13 @@ predecessor's base figures taken by N-96 (d).
 | `tests/components/lookPanelsPageHead.test.jsx` | P2-1: re-aimed (read mode: no line; edit mode: whole; the bar's word) |
 | `tests/ui/evictedSaveLibraryAcross.test.jsx` | P2-1: `detailOpen` re-aimed to the page's test id |
 | `tests/ui/dossierBarLive.test.jsx` | P2-1: the signature's pinned list gains `edited` |
+| `src/components/primitives/Dialog.jsx` | P2-2: the new form outside the map's gate |
+| `src/components/primitives/DialogClose.jsx` | P2-2: the word "Close" outside the map's gate |
+| `src/components/primitives/IconsContext.js` | P2-2: ROSTER B gains DialogClose (machine-read) |
+| `tests/components/lookPanelsDialog.test.jsx` | new: P2-2's guard |
+| `tests/lint/lucideTotality.test.js` | P2-2: PROP_ICON_CONSUMERS gains DialogClose; roster B's count 4 to 5 |
+| `tests/ui/dialogExit.test.jsx` | P2-2: two cases re-aimed from the × to the word |
+| `tests/ui/a11y.audit.test.jsx` | P2-2: the Shell's close re-aimed: the visible word held in the spoken name |
 
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 2
 
@@ -57,6 +78,11 @@ predecessor's base figures taken by N-96 (d).
 | `tests/ui/evictedSaveLibraryAcross.test.jsx` `detailOpen` | the text includes "Back to list" | the page's `data-testid="settlement-detail"` is found | the read face no longer prints the line; the same fact (the page is open), its positive control kept and planted red |
 | `tests/ui/dossierBarLive.test.jsx` arm (1) | 17 props | 17 and `edited` | the one additive prop T-43 point 6 (c) rules |
 | `tests/components/lookPanelsPageHead.test.jsx` | the strip in read mode; the chip "Draft" | read mode: no line; edit mode: the strip whole; the chip "Saved" | the ruling's form and its word |
+| `tests/lint/lucideTotality.test.js` PROP_ICON_CONSUMERS; `IconsContext.js` ROSTER B | 4 files | 5 (DialogClose) | P2-2: the door consults the gate now; the row registers it under the guard's proof that it does |
+| `tests/lint/lucideTotality.test.js` roster B's count | 4 | 5 | the one row above |
+| `tests/ui/dialogExit.test.jsx` (the door; Feedback's exit) | text contains "×" | text is "Close" | the same fact (a visible door) in the new form |
+| `tests/ui/a11y.audit.test.jsx` (the Shell's close) | no visible text | visible "Close", held in the label | the same fact (the name resolves by the label) in the new form |
+| P2-2, the launch dialog's close | | | a choice of two honest readings: T-42 point 4 (d) "every sheet takes it" read over the older word that the launch dialog stays; its skin, words and marks are untouched, its close prints "Close". The chair may rule it back by an option |
 | P2-1, the stage's label | | | a choice of two honest readings: the mark prints `lifecycle.labels` by phase ("saved" not yet canon, "canon"); "In the Realm" and "Shared" stay the bar's steps |
 
 ## LOOK PANELS 1: THE BASE (step 1)
@@ -187,9 +213,9 @@ Parts 4 to 9 of the table, in that order. Toast (no importer).
 
 A successor on another account starts alone from here. Read COMMON-TWENTIETH, `prompts/START-LOOK-PANELS-2.txt` and what
 it points to, and the chair's entries naming LOOK PANELS 2 (T-41 point 6, T-42 points 4 (c), (d), 5 (d), T-43 point 6
-(c) and after) on `lane/chair-2026-11-08`. Fetch this branch; `npm ci`; base figures above (N-96 (d)). DONE: P2-1. NEXT,
+(c) and after) on `lane/chair-2026-11-08`. Fetch this branch; `npm ci`; base figures above (N-96 (d)). DONE: P2-1, P2-2 (the dialog, and the card of next steps' close through it). NEXT,
 in order, each a commit of its own, red first in `tests/components/lookPanels<Part>.test.jsx` with one plant:
-1. THE DIALOG AND ITS CLOSE (`primitives/Dialog.jsx`, `DialogClose`): rebuilt once; the close prints "Close" (its spoken
+1. (DONE) THE DIALOG AND ITS CLOSE (`primitives/Dialog.jsx`, `DialogClose`): rebuilt once; the close prints "Close" (its spoken
    name unchanged); the map's callers (`map/WorldMapOverlays.jsx`, `MapOverlay.jsx`, `map/AutoplacementConsent.jsx`,
    `map/GatheredAdjudication.jsx`) keep the old form by the part's own option (`useIconsOn()` of
    `primitives/IconsContext.js`, as LOOK SITE did for the button); `tests/lint/dialogExit.walker.test.js` names
