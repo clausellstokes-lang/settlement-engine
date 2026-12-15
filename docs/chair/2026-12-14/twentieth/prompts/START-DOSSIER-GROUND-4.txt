@@ -1,6 +1,7 @@
-DOSSIER GROUND 4: the start file (a BUILDER of the twentieth chair, the successor on `lane/dossier-ground-2026-12-14`:
-the paper is drawn at a fixed size and the dropped frames are cured; TWO PAGES MORE TAKE THE DISSOLVING PAPER, then
-the close; BY POINTER; written 05:58 UTC on 2026-12-15)
+DOSSIER GROUND 4: the start file, WRITTEN AGAIN BEFORE ANY SEATING (a BUILDER of the twentieth chair, the successor on
+`lane/dossier-ground-2026-12-14`: THE SEAMLESS FADE ON EVERY PAGE THAT STANDS ON THE PICTURE, AND THE DARK BAR'S OWN
+FADE, by the owner's words of 2026-12-15, FIRST; then two pages more take the dissolving paper; BY POINTER; written
+06:40 UTC on 2026-12-15)
 
 You are DOSSIER GROUND 4, a builder of the twentieth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
@@ -11,39 +12,107 @@ the explicit refspec `git push origin HEAD:refs/heads/lane/dossier-ground-2026-1
 
 BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-DOSSIER-GROUND-3.txt` on the record BINDS YOU, and through
 it the two start files before it, except what this file words otherwise, with your seat's name read for its. Read in
-this order: COMMON-TWENTIETH.md whole; of the chair's file T-30 points 3 and 4, T-32 points 3 and 4, T-38, T-43 points
-1 and 2 WHOLE, T-44 point 1 (c), and the entry that briefs you (T-45); those start files; this file; then YOUR
-PREDECESSOR'S STATE ON YOUR LANE, WHOLE.
+this order: COMMON-TWENTIETH.md whole; of the chair's file T-30 points 3 and 4, T-32 points 3 and 4, T-38, T-40 point
+4, T-43 points 1 and 2 WHOLE, T-44 point 1 (c), T-45 point 4 (a), and THE ENTRY THAT BRIEFS YOU, T-46, its point 3
+WHOLE; those start files; this file; then YOUR PREDECESSOR'S STATE ON YOUR LANE, WHOLE.
 
-YOUR PREDECESSOR'S TWO CHOICES ARE TAKEN BY THE CHAIR (T-45): the side bands' middle slice drawn by the repeat that
-rounds to whole slices, and two periods of the grain across the foot. You do not move them.
+THE OWNER'S WORDS, in chat on 2026-12-15, in the order given. First: "and that the fade (the actual part that is faded
+from the pages) are appropriately lengthed to stay organic but reveal as much of the background picture as possible...
+(no straight lines or borders showing at all)". Then, after the chair had shown him a trial with the fade cut short
+and the veil thinned, and with a picture of a settlement's page as built: "woaht but with the fade, the background
+still need to be filtered and cloudy like this one as an example and I want the fade to be seamless from the paper to
+the fitter of hte background". Then, of the dark bar at a dossier's head, which the chair had left out of the fade:
+"also why is hte black bar exempt from the fade? that should also fade as well".
+
+THE RULE (T-46 point 3 (c)), his to strike:
+(a) THE VEIL STAYS. The picture lies under the one even veil at the strength it has today, on every page, filtered and
+   cloudy as his example. You do not move the veil's one named value.
+(b) THE FADE IS SEAMLESS. From the flat paper to the veiled picture there is NO PLACE WHERE THE PAPER CAN BE SEEN TO
+   END: no edge, no line, no pale halo, no band of another tone: at a sheet's sides, at its head where it has one, at
+   its foot, and round the bookmarks' box on its three free sides.
+(c) HOW, AS THE CHAIR READ THE GENERATOR (you measure it yourself): the mask's dissolve is a straight ramp cut off at
+   both ends (the last composite's arithmetic, then the clamp), and the two ends of a ramp are what an eye finds. THE
+   DISSOLVE EASES IN AND EASES OUT (a transfer by a table on the mask's value, or stops laid to that curve: yours to
+   choose and to say), and the noise goes on moving the outline, so that no side reads as a straight line and the foot
+   ends unevenly.
+(d) ITS LENGTH: THE SHORTEST THAT SHOWS NO SEAM, FOUND BY TRIAL AND NOT ARGUED. For a settlement's page and for a
+   reading page, three trials each of the band (the chair expects the answer between sixty and a hundred and twenty px
+   at a side), each LOOKED AT at 1,440 and at 1,920 over two paintings, a dark one and a light one. The one you choose
+   is said with why. THE PAPER'S FLAT PART STOPS AS CLOSE TO THE WORDS AS T-40 point 4 (c) lets it (a tab's text
+   column begins at least 36 px inside the sheet's side edge), so that as much of the veiled picture shows as can.
+(e) THE CHAIR'S OWN TRIAL, SO THAT YOU DO NOT REPEAT IT: side bands of about fifty px on the generator's settings as
+   they are, nothing else changed, gave a reading page more picture AND SIDES AND A FOOT THAT READ AS STRAIGHT EDGES.
+   Short alone is wrong.
+(f) ONE RULE FOR EVERY PAGE THAT STANDS ON THE PICTURE. The generator's settings are the one source. Every outline of
+   `WASH_NAMES` is made again by the script and its check is OK. The wash files of the site's pages on other lanes
+   (the plans' page, the Gallery, the Compendium, Create's first screen) are NOT yours: their builders leave them as
+   the generator writes them, and the joiner runs the script.
+(g) NO STRAIGHT EDGE. After your build, a walk of every page on the wash at 1,440, by pictures LOOKED AT: any straight
+   edge or border of the paper, and any box that stands on the picture and not on paper, is listed with its page and
+   its file. You cure what is the ground's; the rest is listed for the chair.
+(h) THE DARK BAR FADES TOO (T-46 point 3 (f)). The chair had exempted it on its own reading of an earlier word of the
+   owner's, that the dark bar stays: he kept the bar, not its straight edge. THE BAR AT A DOSSIER'S HEAD KEEPS ITS
+   PLACE, ITS HEIGHT, ITS TONE, ITS WORDS AND ITS CONTROLS, AND HAS NO STRAIGHT EDGE: its two ends dissolve into the
+   veiled picture ALONG THE ONE OUTLINE OF THE PAPER'S SIDES BENEATH IT, so that bar and paper read as one sheet; its
+   head dissolves upward into the picture; AT ITS FOOT THE LINE AND THE CAST SHADOW LEAVE and the dark melts into the
+   paper. EVERY WORD AND CONTROL ON IT STANDS ON THE FULL DARK, its contrast not less than today, measured. The bar is
+   far shorter than the paper's bands are long: its head's and its foot's dissolve are short and found by trial as (d)
+   has it, and where a dissolve needs room it is set outward, past the bar's box, so that nothing of the page moves.
+   BY THE CHAIR'S EXTENSION, the owner's to strike apart, so built in a commit of its own and pictured apart: THE
+   FOOTER'S STRIP, whose head is the one long straight line left across the picture on every page, dissolves at its
+   head by the same rule, its links on the full dark. NOT TOUCHED: the site's bar at the window's head, a drawn shape
+   with no straight edge; the card of next steps, a card by the owner's earlier word. THE BAR'S OWN FILE
+   (`src/components/dossier/DossierHeaderRow.jsx`, as the chair read it) IS ALSO ANOTHER LANE'S, the draft actions',
+   which moved its controls: you touch the bar's ground alone (what paints it, its foot's line, a class for the
+   sheet's rules) and nothing of its children, and you name the meeting for the joiner by file and line.
+(i) WHAT DOES NOT MOVE: the dossier's width and the equal bands (T-43 point 1); the dark bar's place, height, tone,
+   words and controls; the paper's head band at the bar's foot, which is yours to set with the bar's foot only where
+   the bar's fade needs it, said with the measure; the bookmarks' box's place, size and ribbon; the phone, where paper
+   runs edge to edge and the bar keeps its edge to the window's; print; NO WORD; nothing animated; and THE FRAMES:
+   your predecessor's cure (the paper drawn at a fixed size) holds, and the scroll's dropped frames are measured again
+   after your build by its own method and do not rise.
 
 YOUR UNITS, each pushed alone, with one line to the chair:
 1. THE BASE, short, your first message, which asks nothing: your lane's tip by name; `npm ci`; the three gates; the
    generator's check; the ground's own cases by name, counted. Do not end your turn there.
-2. THE FOUNDERS' HALL (T-44 point 1 (c) (ii)): its words stand on a box with a hard edge. THEY STAND ON THE DISSOLVING
-   PAPER: a row of the generator of its own, the one paper's token, no line at all, the paper dissolving into the
-   picture at its sides and foot as the dossier's does. Measured first, by message: what draws the box today, and
-   whether the page's other blocks (its board, its numbered terms) stand inside it. NO WORD, NO CHAIR, NO LINK AND NO
-   ORDER OF THE PAGE MOVES. Red first by a painted-pixel case at one side and at the foot; the other outlines
-   byte-equal before and after.
-3. THE PURCHASE CHECK'S PAGE (T-44 point 1 (c) (iii)), the address a buyer returns to: it draws a warning icon on a
-   hard white box. NO ICON (no icon that is not a logo); THE DISSOLVING PAPER as in unit 2; NO WORD OF IT MOVES and no
-   state of it: every message it can show is listed by you first, and each is shown after exactly as before. This page
-   tells a buyer whether a purchase stood: A CONDITION, A CALL OR A MESSAGE THERE IS A STOP. The security folder's
-   cases that mount it are run by name before and after.
-4. OPTIONAL, ONLY IF YOUR LINE HOLDS: the painted-pixel case across the foot's seam that your predecessor named and
-   did not build.
-5. PICTURES by T-32 point 3 (at most four a page), the first paint by the masked proof, and THE CLOSE: `DOSSIER GROUND
-   4 BUILT <sha>` or `DOSSIER GROUND 4 STOP <where>`. FOR THE JOINER, as your predecessor named it: the generator's
-   rows meet the bookmarks' lane's row; both stay, the generator is run and its check is OK.
+2. THE MEASURE, by message, which asks nothing: for a settlement's page, a reading page and Create's form at 1,440:
+   the paper's flat width, each band's length, the mask's value across one side at five points, and where an eye finds
+   the paper's end today, said in words for each. OF THE DARK BAR: what paints it, its foot's line and its shadow, its
+   box beside the paper's, whether it travels with the scroll, and how near its first and last control stand to its
+   ends; of the footer's strip's head the same.
+3. THE SEAMLESS FADE, THE DARK BAR'S WITH IT (the rule above). Red first where a case can hold it: a painted-pixel
+   case that fails on a ramp cut off at its ends (across a side band the paper's strength never changes between
+   neighbouring px by more than a figure you set from the eased curve, and at the band's two ends its change is near
+   nothing); one plant, out again, sha256 equal. THE TRIALS' PICTURES are pushed under your lane's pictures folder, at
+   most sixteen in all, named by page, band and painting; A SETTLEMENT'S PAGE IS PICTURED WHOLE AT ITS HEAD, the bar,
+   the paper and the bookmarks' box in one picture, old beside new. THE ONE YOU CHOOSE IS SAID TO THE CHAIR BY MESSAGE
+   WITH THE PICTURES' PATHS, AND THAT MESSAGE ENDS YOUR TURN: the chair looks, shows the owner, and rules.
+4. AFTER THE CHAIR'S WORD: the rule on every page (f), the walk (g), the frames (i), the footer's strip in its own
+   commit (h), the first paint by the masked proof.
+5. ONLY IF YOUR LINE HOLDS, else first in your RESUME PLAN: THE FOUNDERS' HALL (T-44 point 1 (c) (ii)): its words
+   stand on a box with a hard edge. THEY STAND ON THE DISSOLVING PAPER: a row of the generator of its own, the one
+   paper's token, no line at all, the paper dissolving as the rule above has it. Measured first, by message: what
+   draws the box today, and whether the page's other blocks (its board, its numbered terms) stand inside it. NO WORD,
+   NO CHAIR, NO LINK AND NO ORDER OF THE PAGE MOVES.
+6. ONLY IF YOUR LINE HOLDS, else in your RESUME PLAN: THE PURCHASE CHECK'S PAGE (T-44 point 1 (c) (iii)), the address
+   a buyer returns to: it draws a warning icon on a hard white box. NO ICON; THE DISSOLVING PAPER as in unit 5; NO
+   WORD OF IT MOVES and no state of it: every message it can show is listed by you first, and each is shown after
+   exactly as before. This page tells a buyer whether a purchase stood: A CONDITION, A CALL OR A MESSAGE THERE IS A
+   STOP. The security folder's cases that mount it are run by name before and after.
+7. PICTURES by T-32 point 3, and THE CLOSE: `DOSSIER GROUND 4 BUILT <sha>` or `DOSSIER GROUND 4 STOP <where>`. FOR THE
+   JOINER, as your predecessor named it: the generator's rows meet the bookmarks' lane's row; both stay, the generator
+   is run and its check is OK.
 
-NOT YOURS: the dossier's width and the equal bands; the head band 12 and the foot as built; the bookmarks' box; the
-site's other pages' wash; the Hall's words and its chairs.
+YOUR PREDECESSOR'S TWO CHOICES ARE TAKEN BY THE CHAIR (T-45 point 4 (a)): the side bands' middle slice drawn by the
+repeat that rounds to whole slices, and two periods of the grain across the foot. Where the seamless fade needs either
+moved, say so with the measure before you move it.
 
-WITH EACH PUSH, one line: what moved in words, the reds by name, every changed line under the security folder old
-beside new (none is expected), the sha, and your context by your own estimate. A CEILING THAT FALLS is listed for the
-one signing and is not taken again; a ceiling that would rise is a STOP.
+NOT YOURS: the dossier's width and the equal bands; the bookmarks' box's own lane; the bar's controls and words; the
+site's other pages' forms and words; the Hall's words and its chairs; the veil.
+
+WITH EACH PUSH, one line: what moved in words (nothing is expected), the reds by name, every changed line under the
+security folder old beside new (none is expected), the sha, and your context by your own estimate. A CEILING THAT
+FALLS is listed for the one signing and is not taken again; a ceiling that would rise is a STOP.
 
 YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name, your STATE's RESUME
 PLAN current at every push so that a successor on another account starts alone.

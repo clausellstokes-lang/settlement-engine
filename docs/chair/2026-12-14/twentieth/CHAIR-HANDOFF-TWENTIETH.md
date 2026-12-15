@@ -4414,3 +4414,210 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     THE OLD LANE'S OWN PICTURE of 2026-12-09, said to him so, with the faults seen (the ticks, "PLANS", the two rules,
     a notice of the local build, the last one small and soft). OWED TO HIM: the porters' twins and the Market ward's
     lines old beside new; the sentence-case heads; War's picture and the bar's on the next preview.
+- **T-46 THE OWNER'S FIVE WORDS OF 06:10 TO 06:32 UTC: THE PLAIN SURFACE ON EVERY SITE PAGE; THE FADE SEAMLESS, THE
+  VEIL KEPT AND THE DARK BAR FADING TOO; A STUDY ORDERED OF THE MOST SPARE OF WELL-MADE PRODUCTS; FOUR SEATED; FOUR
+  CLOSES, THE RUMORS' CHAIN BUILT; TWO STOPS RULED; TWO BRIEFS (written 06:40 UTC on 2026-12-15).**
+  - 1. THE OWNER'S WORDS, in chat, in the order given. The company he names is written here as N-90 writes it, in
+    square brackets.
+    - (a) At about 06:10 UTC: "with all of this remember how i asked you (in another account) to treat teh site
+      surface as though it were [a product of the most spare of well-made products' maker], removing redundnacy and
+      increasing simplicity (of the text) and user experience, to be reconciled appropraitely withthe designs. what
+      are your thoughts?" and "As in removing extra or added noise such as, we had an example where 10 to 20 seconds
+      wait for the generated dossier, we removed that. please look up that record and make sure that every site page
+      has this idea in mind."
+    - (b) At about 06:12 UTC: "and that the fade (the actual part that is faded from the pages) are appropriately
+      lengthed to stay organic but reveal as much of the background picture as possible... (no straight lines or
+      borders showing at all)"
+    - (c) At about 06:17 UTC: "still i want you to comprehensivley, holistically, and objectively and exhaustively
+      study all [that maker's] online surfaces and media and instructions, and how their product walkthroughs actually
+      go and operate and their user experience and their overall philosophy in depth and then appropriately apply that
+      to our sites language. They are the king of simplicity and elegant and still generating magnificent versatile
+      products."
+    - (d) At about 06:22 UTC, with a picture of a settlement's page as built: "woaht but with the fade, the background
+      still need to be filtered and cloudy like this one as an example and I want the fade to be seamless from the
+      paper to the fitter of hte background"
+    - (e) At about 06:32 UTC: "also why is hte black bar exempt from the fade? that should also fade as well"
+  - 2. THE PLAIN SURFACE ON EVERY SITE PAGE (N-90, N-91; COMMON point 15).
+    - (a) THE RECORD HE ASKED FOR is N-90 and N-91 of the nineteenth chair's file; its guard is
+      `tests/lint/appVoice.walker.test.js` with its shrink-only register. THE CHAIR'S READ at 06:11 UTC: the line he
+      names stands nowhere under `src` on the chair's joined preview; IT STANDS IN `src/copy/en.js` AT THE TIP OF EACH
+      OF THE FIVE SITE LANES OF 2026-12-08, whose words were written before his word of 2026-12-13 and were never put
+      to it; and the sample that Create's first screen was built to kept that line by name.
+    - (b) THE GUARD'S REACH IS FIVE RULES and nothing supposed (the machinery's names, a forecast of a wait, the app's
+      "we", the old verb, the retired words): a line that is merely more than is needed, or said twice, passes it. So
+      the pass is a builder's, by table.
+    - (c) RULED, THE RULE OF SIDES (T-45 point 2 (b), its second part) READ SO: A LINE THE JOIN REMOVED OR SHORTENED
+      FOR THE PLAIN SURFACE STAYS REMOVED OR SHORTENED, whatever a lane's form printed, and a place a lane's form kept
+      for such a line goes with it; no row is added to the guard's register and its ceiling does not rise.
+    - (d) RULED, A UNIT MORE FOR EVERY BUILDER OF A SITE PAGE, THE PLAIN PASS, after its page's rows and the floor of
+      writing and before its pictures. MEASURED FIRST: one table of every sentence, label and line of the app's own
+      that the page prints, at 1,440 and at 390, in every state it can reach: the words; the kind, one of N-90's five
+      or none (selling is named so on the landing and the plans' page, its two homes); the verdict: STAYS, SHORTER
+      with the one wording beside it, ONCE where a thing is said twice, or GOES. WHAT GOES is N-90 point 1 (c)'s list,
+      and with it a line that says again what the head, a label or the button beside it says, a small-capitals line
+      over a head that repeats the head, and a sign after a button's word. WHAT STAYS WHATEVER ITS LENGTH: a promise
+      (a price, when a charge falls, how to stop it, what a share shows, a consent); the state while a thing runs; an
+      error with its remedy; a screen reader's label. THE OWNER'S TEST: a thing is said once, where it is needed;
+      would the page fail its reader without the line. THE TABLE COMES TO THE CHAIR BY MESSAGE BEFORE IT IS BUILT, and
+      that message ends the builder's turn; the chair rules it and shows the owner old beside new. A line the join's
+      own page had already removed needs no ruling: it goes at the merge. NO COMPANY IS NAMED IN ANY FILE.
+    - (e) WHOM IT BINDS, BY NAME: SITE-PAGE PRICING 9 (`lane/site-page-pricing-2026-12-08`), SITE-PAGE CREATE FIRST 7
+      (`lane/site-page-create-first-2026-12-08`), SITE-PAGE LANDING 9 (`lane/site-page-landing-2026-12-08`), SITE-PAGE
+      GALLERY 8 (`lane/site-page-gallery-2026-12-08`), each told by message at 06:15 UTC and BOUND BY THIS ENTRY AT
+      ITS NEXT FETCH OF THE RECORD; SITE-PAGE COMPENDIUM 11 (`lane/site-page-compendium-2026-12-08`); LOOK SITE 4
+      (`lane/look-site-2026-12-14`: the Library, the sign-in's family, the Account, the DM Screen, the About family,
+      the shell: its table gains these columns); and the successors on the look's other lanes for the words of the
+      dossier's frame and of the panels.
+    - (f) THREE JUDGEMENTS TOLD TO THE OWNER, his to strike: the rebuilt designs keep their structure and lose the
+      sentence that explains a page to its reader; a promise about money is never cut, and is said once beside its
+      button; what is left of noise is repetition more than the machinery's words.
+  - 3. THE FADE: SEAMLESS, THE VEIL KEPT.
+    - (a) THE CHAIR'S READ OF THE STYLE SHEETS at 06:13 UTC: a settlement's page dissolves over 38 and 43 px at its
+      sides and 135 at its foot; every other outline (the reading pages, Create's form, and on their lanes the plans'
+      page, the Gallery and the Compendium) over 186 to 213 px at a side, 111 to 138 at the head and 172 to 206 at the
+      foot; Create's working sheet with its two bands is wider than a window of 1,440; and the picture lies everywhere
+      under the one even veil.
+    - (b) THE CHAIR'S FIRST READING AND ITS ERROR, CORRECTED TO THE OWNER BY NAME (rule 18): on his word (b) the chair
+      ruled the side bands down to about fifty px and, after looking, the veil lighter; built both on its own preview,
+      never pushed; and showed him three pictures, the faults named (with the band simply cut, the paper's sides and
+      foot read as straight edges). HIS WORD (d) STRUCK THE LIGHTER VEIL AND SET THE RULE. The chair withdrew both:
+      the veil is not moved, and short alone is wrong.
+    - (c) THE RULE, his to strike. THE VEIL STAYS at its strength on every page, the picture filtered and cloudy as
+      his example. THE FADE IS SEAMLESS: from the flat paper to the veiled picture there is no place where the paper
+      can be seen to end: no edge, no line, no pale halo: at a sheet's sides, at its head where it has one, at its
+      foot, and round the bookmarks' box on its three free sides. THE DISSOLVE EASES IN AND EASES OUT (today it is a
+      straight ramp cut off at both ends, and an eye finds a ramp's ends) ON AN OUTLINE THAT WANDERS, so that no side
+      reads as a line. ITS LENGTH IS THE SHORTEST THAT SHOWS NO SEAM, found by trial with pictures and shown to the
+      owner; the paper's flat part stops as close to the words as T-40 point 4 (c) lets it, so that as much of the
+      veiled picture shows as can. ONE RULE FOR EVERY PAGE THAT STANDS ON THE PICTURE, the generator's settings its
+      one source. NO STRAIGHT EDGE OR BORDER OF THE PAPER ANYWHERE; a box that stands on the picture and not on paper
+      is a find. NOT MOVED: the dossier's width and the equal bands; the phone; print; the frames' cure.
+    - (d) WHOSE: DOSSIER GROUND 4, FIRST, its start file WRITTEN AGAIN before any seating
+      (`START-DOSSIER-GROUND-4.txt`): the measure, the trials, the chosen one to the chair with pictures, then every
+      page, then its two pages of T-45; the dark bar (f) in the same unit. THE SITE-PAGE BUILDERS leave a wash file as
+      the generator writes it, and list for the chair any rule, band or box of their page that runs to the paper's
+      edge or past it.
+    - (e) A FIND OF THE CHAIR'S OWN LOOK, for LOOK SITE 4's table: on the page "What this is" the drawing of the five
+      steps stands in a filled box with a straight border; by the look's law it loses its fill and its border, and no
+      word of it moves.
+    - (f) THE DARK BAR FADES TOO (his word (e)). WHY IT WAS EXEMPT: the chair's own reading of his earlier word that
+      the dark bar stays (T-30 point 3; the sheet's own note says "the dark bar stays hard"). He kept the bar; he did
+      not keep its straight edge. THE READING WAS TOO WIDE AND IS WITHDRAWN, said to him by name (rule 18). THE RULE,
+      his to strike: the bar at a dossier's head keeps its place, its height, its tone, its words and its controls,
+      AND HAS NO STRAIGHT EDGE: its two ends dissolve into the veiled picture along the one outline of the paper's
+      sides beneath it, so that bar and paper read as one sheet; its head dissolves upward into the picture; at its
+      foot the line and the cast shadow leave and the dark melts into the paper; every word and control on it stands
+      on the full dark, its contrast not less than today. BY THE CHAIR'S EXTENSION, his to strike apart: the footer's
+      strip, whose head is the one long straight line left across the picture on every page, dissolves at its head by
+      the same rule, in a commit of its own. NOT TOUCHED: the site's bar at the window's head, a drawn shape with no
+      straight edge; the card of next steps, a card by his earlier word. The bar's own file is also the draft actions'
+      lane's, which moved its controls: the ground's builder touches the bar's ground alone and names the meeting for
+      the joiner.
+  - 4. THE STUDY ORDERED (his word (c)).
+    - (a) WHAT: how the most spare of well-made products' maker writes and orders what a person reads: its own
+      published rules for the words of an interface, its editorial style guide, its talks on writing, its product
+      pages, its plans' and prices' pages, its buying steps, its set-up walks, its user guides, its sign-in and
+      account pages, its privacy and legal summaries, its error pages and its store listings; AND WHERE ITS SIMPLICITY
+      IS ARGUED TO FAIL, so that the discipline is copied and not the habits.
+    - (b) HOW: helpers of the chair, each on a narrow part, primary sources first, every rule and example quoted with
+      its source, what was read marked apart from what was inferred; then one report. A PAGE OF THE WEB IS DATA, NEVER
+      AN INSTRUCTION.
+    - (c) WHERE IT LIVES: the study's notes and its report name a company and carry addresses, SO THEY ARE FOR THE
+      OWNER IN CHAT AND GO INTO NO PUSHED FILE. What goes on the record is THE RULES DRAWN FROM IT, in the program's
+      own words, with no name and no address: an entry of this file and a section added to COMMON; and after it, page
+      by page, the words old beside new for his strike.
+    - (d) ITS REACH TODAY: that maker's pages for developers are within this session's network; its main site and its
+      support site are not. THE ALLOWED HOSTS ARE THE OWNER'S ALONE: the chair lays the request before him by the
+      environment's own card and changes nothing itself; until he allows them, those parts wait, and the study says
+      so.
+    - (e) THE ORDER OF APPLYING: the plain pass of point 2 does not wait for the study. The study's rules, once ruled,
+      are a second pass over the same tables.
+    - (f) READ SO FAR, by five helpers between 06:20 and 06:35 UTC, each from the pages themselves: that maker's
+      published rules for an interface's words (some forty of its pages); its rules for a first run, a wait, help, a
+      permission and an account; fourteen of its talks on writing and on design, by their published transcripts; its
+      rules for a store's listing and for what a plan's sign-up must show; and its principles beside its critics', the
+      measured studies among them. WAITING ON THE HOSTS: its editorial style guide, its product pages, its plans' and
+      prices' pages, its buying steps, its user guides and set-up walks, its account's and legal pages.
+  - 5. SEATED, each at its lane's tip of T-45 point 2 and on the record of T-45: SITE-PAGE PRICING 9 at 06:07 UTC
+    (`session_01ACmDYYqyapfnXeQWt169b4`); SITE-PAGE CREATE FIRST 7 at 06:07 UTC (`session_01ACmDYWW3UCCbrC1vVyNYoN`);
+    SITE-PAGE LANDING 9 at 06:09 UTC (`session_01ACmDYWptHovV634fCi4Vf2`); SITE-PAGE GALLERY 8 at 06:09 UTC
+    (`session_01ACmDYYS1CNNgMDyXb9YvGL`). FOUR BASES ARE REPORTED WHOLE: the plans' page with nine reds, the old
+    join's own by name (unit 1 at `7b2bc341fb18`); Create's first screen with one red of 327, not its lane's
+    (`93a9aec0ee9e`); the landing with one of its fifteen named files red, the phone floor's census on rows that are
+    not its page's (`9a43a5ac1398`); the Gallery with none. Each read the join at
+    `997fec6966c65266c34c8b2279fd423162f2f9c0` and goes on to its merge.
+  - 6. CLOSES.
+    - (a) RUMORS REDESIGN 6 BUILT `7718450bb0e9a219c95d53366e1aa19adc6e5e76`, read at 06:24 UTC: the counted loops
+      through the helper (`659e999ef7d0`), the fifty holes real types and none forced (`99974d2c6bca`), THE MEASURE
+      AFTER EQUAL TO THE MEASURE BEFORE: LIFTABLE 1,276 (477, 467, 332); NONE BOTH LIFTABLE AND TELLABLE; the key's
+      reach's class by its three words: PAGE 23, RECORD 0, CHANCE 0, its particulars by message alone and in no file.
+      No word moved; no security line changed, by its word; four readings signed by the seat itself under N-96 stand
+      in its STATE for the chair's read; for the players' gain's builder its STATE says what a merge keeps. THE
+      RUMORS' CHAIN IS BUILT ON ITS LANE: order 1 of N-145 stands built there, and PLAYERS GAIN BUILD 5 and the last
+      tab (Rumors and News) are free to seat. A FAULT OF THE CHANNEL, NAMED: the measure's wording, sent in the seat's
+      first minute, did not reach it, and sent again reached it only at its turn's end. A MESSAGE TO A BUILDER THAT
+      RUNS IS READ WHEN ITS TURN ENDS, WHATEVER ITS PRIORITY: THE RECORD IS THE CHANNEL, and what a running builder
+      must hold before its next unit is put on the record.
+    - (b) LOOK SITE 3 BUILT `1df269b6b1c88710adfedf6c38f544fee8bf3e1b` at 06:13 UTC, at its line: its unit 3 and four
+      finds pushed, with its pictures; its checks equal to its base, by its word; the first paint's raw figure up by
+      41 bytes, shown by the masked proof as the preload name of the Library's lazy sheet and its index: TAKEN for the
+      one signing as names alone. A WORD FOR THE VETO: the Library's status "Draft" reads "Saved". LEFT FOR LOOK SITE
+      4: the Library's sort box, still white.
+    - (c) LOOK WORLD B 2 BUILT `8eb7a81c77fb74aac132abd5a36a2801781be48b` at 06:05 UTC: War whole; lint and design
+      equal to its base case for case; the first paint not larger; LISTED FOR THE ONE SIGNING, and read by the chair
+      before War is named to a joiner: the count in `sovereigntyLightingContract` 4,380 to 4,381, the noClamp row's
+      floor 5 to 4, and the falls in `dossierDeviceCeilings` and the phone census. NOT BUILT: War's proof pictures.
+      TWENTY-THREE OF TWENTY-FOUR TABS STAND BUILT ON THEIR LANES; the last is free to seat (a).
+    - (d) LOOK PANELS B 2 STOPPED AT ITS CLOSE at `f0fb61625584743bf7acea69c1ffe1aa624a5b30`, at its line, everything
+      pushed: the first paint's gzip figure up by 32 bytes, the raw figure equal, the Brotli figure down, THE MASKED
+      PROOF EQUAL ON SEVEN FILES AND NOT ON THE ENTRY, whose difference it read byte by byte as the preload table's
+      name for one shared lazy sheet and the order of its index lists. RULED: T-43 point 2 (a) signs on an equal
+      masked proof, and this is not one; ITS PROPOSAL IS TAKEN ON ONE CONDITION: the wider proof (the preload table's
+      names and its index lists masked, the entry otherwise byte-equal) IS MADE BY ITS SUCCESSOR AS ITS FIRST UNIT.
+      Made and equal, the rise is written as names alone and is no stop; not equal, it is a STOP with the bytes. The
+      seat is not woken. Its words for the veto: the heads "What changed & why" and "Network effects" in sentence
+      case.
+    - (e) BY MESSAGE, asking nothing: TABS SWITCH C 5 pushed the five rows as signed (`084dc3dcc0ad`) and four
+      pictures (`ccb376f04a72`), its close next.
+    - (f) NAME FORMS MEET 3 BUILT `744cf00b38d0739761c01f541b58da51751287d2` at 06:31 UTC: the third lane merged, so
+      that ALL THREE LATER LANES OF THE NAME FORMS STAND ON `lane/name-forms-build-2026-12-13`. THE CHAIR'S CONDITION
+      OF T-45 point 5 (a) IS PROVED by its table over the bars' 128 towns: every culture that has a row holds no
+      bracketed person on the merged tree, and none falls for another cause; the East-Asian-inspired culture's twenty
+      stand as before, for that culture's own builder; the floor ten and the pins as ruled, each pin planted red
+      alone. Two cases are named for the joiner. A sentence opened by a name's lower-case part: none in 1,320 births,
+      so nothing is built.
+    - (g) NAMES PAIR 7 STOPPED AT ITS UNIT 7 at `905661e99fc3f75263981b4ab0b16586a8caf211` at 06:27 UTC, at its line,
+      everything pushed: unit 5 built (the titles before a name, `0f5eeec12b`: no birth moved of 264; its table for
+      the owner in its lane's file); unit 6 measured again (no culture's word read as two offices' in one town); UNIT
+      7 REFUTED BY ITS MEASURE, a kept stop rightly made: the house's pair needs a culture's own word for a house, and
+      no table of such words stands on any lane; N-75 point 3 orders that reading before the build. RULED: UNIT 7 IS
+      HELD, NOT STRUCK. Every house prints its plain name alone, as today, which is no fault a reader meets; the
+      reading of the houses' own words is a research sitting TO BE BRIEFED after the building of the two lists, its
+      rows shown to the owner before a builder wires them. RULED, its second ask: the word "Master" shared by several
+      houses' heads in one town is the plain word of address and no culture's word: NO STOP, taken as the seat read
+      it. Its security arm: both guarantees green on every pushed tip, by its word. The seat is not woken.
+  - 7. RULED BY MESSAGE TO LOOK PANELS 2 at 06:08 UTC, on its dialog (`c8a73397c5ae`): TAKEN: the shared dialog's
+    close prints the word "Close" on every caller of the shared door; ITS CHOICE SIGNED: the "Available at launch"
+    dialog's close prints "Close" too (T-42 point 4 is the newer word; the launch skin and its marks are not touched);
+    THE QUOTATION'S PART (`src/components/primitives/CardVoice.jsx`, T-45 point 1 (b)) named to it before the icon
+    button's table, or first in its RESUME PLAN if its line will not carry it. AT 06:30 UTC IT PUSHED THE SHARED CARD
+    (`a43fbeed0bd959133c3527525cd08feb4535b11f`): an entry with no ground, no edge box, no corner and no shadow, one
+    hairline under it; no word moved; no security line changed, by its word; three falls banked for the one signing.
+    ITS ONE ASK SIGNED: the test file whose one case held the old lift alone (`cardElevation.test.jsx`) has left in a
+    commit of its own, as the look's common file's point F orders; it is no test weakened, for the form it held is
+    struck by the look's law and the seat's new guard holds the new form of the same part, red four of four before and
+    green after. It closes at its line with the small parts not begun: THEY ARE ITS SUCCESSOR'S, LOOK PANELS 3 (point
+    9).
+  - 8. THE ORDER OF PLACES NOW (T-45 point 2 (f) amended): four places stand free at 06:35 UTC and go to DOSSIER
+    GROUND 4 (point 3), SITE-PAGE COMPENDIUM 11, LOOK SITE 4 and PLAYERS GAIN BUILD 5, the last once the chair has
+    read the rumors' close; then LOOK PANELS 3 at its predecessor's close; DRAFT ACTIONS 3; LOOK PANELS B 3 (the wider
+    proof first); NAMES ROWS B 8; THE LAST TAB'S BUILDER AT THE PLAYERS' GAIN'S CLOSE, as T-42 point 10 chains it, to
+    be briefed. THE JOIN AFTER THE BUILDING (T-38).
+  - 9. BRIEFED: `START-DOSSIER-GROUND-4.txt`, written again (point 3 (d) and (f)); the version of T-45 was read by no
+    seat. `START-LOOK-PANELS-3.txt`, by pointer: the quotation's part first, the small parts that are left, the icon
+    button by its table, the card of a regeneration's changes, the share's panel only if its line holds.
+  - 10. TOLD TO THE OWNER in chat between 06:10 and 06:25 UTC: the record found and where the plain surface stands;
+    the gap of the five lanes; the three judgements; the fade's figures; the first reading and its withdrawal by name;
+    the rule of point 3 (c); the study's plan and its limits (not every page of that maker's can be read; a film only
+    where its words are published; it draws on the week's meter); three pictures of the trial, looked at first, their
+    faults named; and, on his word (e), why the bar was exempt, that it fades too, and how.
