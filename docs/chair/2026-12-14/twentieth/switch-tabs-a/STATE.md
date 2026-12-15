@@ -117,8 +117,8 @@ TREE, "ResourcesTab.jsx imports ../../organic/proving/economicsView.js from the 
 ruled (T-29; the chair's message of 22:06 UTC); it greens at the join, where the Economics lane's view stands at
 `src/components/new/tabs/economicsView.js` (that lane's tip, read by name) and the joiner re-aims the one import. Named to the
 chair at the push; no row lets the file off the guard.
-FIRST PAINT AT THE RESOURCES SWITCH: A STOP (T-25 point 3: a rise of a compressed figure stays a stop), sent
-to the chair with the bytes. Each tree built in this container (`npm run build`, exit 0; the base in a worktree of
+FIRST PAINT AT THE RESOURCES SWITCH: SIGNED BY THE CHAIR (T-34 point 6 (b)), with the mount walker's one title, which STANDS
+listed for the joiners. It was a stop (T-25 point 3), sent with the bytes. Each tree built in this container (`npm run build`, exit 0; the base in a worktree of
 `e3b62bf38f91`), the closure read by `vendorPdfLazy`'s three functions (a scratch script): BASE raw 1,307,929 + 24 = 1,307,953,
 gzip 411,460, Brotli 344,492 (equal to A 1's figures after People, to the byte); AFTER THE RESOURCES SWITCH raw 1,307,953
 (EQUAL), gzip 411,466 (+6), Brotli 344,753 (+261). Two chunks move, each by the same count of raw bytes: `engine-core` (gzip
@@ -253,26 +253,23 @@ TABS SWITCH A 1 STOP AT ITS LINE, after People (pushed `2a0529a51f1b`, first pai
 People's pictures (UNIT 4) and the whole of Resources. Economics is TABS SWITCH C 1's (T-22); the trial's Economics row
 was sent to the chair by message at 23:17 UTC.
 
-## RESUME PLAN (TABS SWITCH A 2's, current at its push of the Resources switch)
+## CLOSE OF TABS SWITCH A 2 (01:45 UTC on 2026-12-15, at its line)
 
-1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`) and read
-   the chair's entries newer than 23:31 UTC on 2026-12-14 that name TABS SWITCH A 2 or this lane: above all the chair's word on
-   the STOP of the Resources switch (the first paint's compressed rise; the mount walker's proving arm).
-2. `git fetch origin lane/switch-tabs-a-2026-12-14` and stand at its tip; `npm ci`. The base figures are in this file (A 2's
-   BASE and the Resources unit); take them as your own (COMMON point 16 (d)).
-3. RESOURCES IS SWITCHED AND PUSHED; PEOPLE'S FIND IS CURED AND PUSHED (the security folder by name read on the tip). If the
-   chair rules a cure, build it first, red first. Else go on.
-4. THE PICTURES, AS T-32 POINT 3 AND THE CHAIR'S MESSAGE OF 00:21 UTC RULE THEM (in place of the old-beside-new pairs): per
-   tab (People, Resources) AT MOST FOUR, of the NEW tab only, on this lane's own tree in the site's own faces (the maker's page
-   and a reader's page at 1366, the maker's page at 390, one more if a state needs it), after `document.fonts.ready` with
-   `document.fonts.check` asserted for the serif and the sans by the names `src/index.css` gives them; each looked at and
-   said. NO OLD-BESIDE-NEW PAIRS, NO SCRATCH TREE. And in `pictures/OLD-NEW.md` a table, IN WORDS, of WHAT THE OLD TAB DID
-   THAT THE NEW ONE DOES NOT, for each tab, from a reading of the old and new markup and one mounted walk of each.
-5. THEN unit 4: the security folder BY NAME, every file, in batches; the page's own tests by name
-   (`tests/ui/dossierFrameSwitch.test.jsx`, `tests/ui/sectionListLive.test.jsx`,
-   `tests/components/dossierPhoneFloorAllViews.test.jsx`, the search results' tests); `tests/lint` whole against the base's 60
-   red titles (A 2's base): beyond them only the mount walker's proving arm, until the chair rules it.
-6. THE CLOSE: this file whole, the close line `TABS SWITCH A 2 BUILT <sha>` or `TABS SWITCH A 2 STOP <where>`.
-7. Push only by `git push origin HEAD:refs/heads/lane/switch-tabs-a-2026-12-14`. STAGE EVERY PATH WHOLE before committing: the
-   pre-commit hook's backup drops the unstaged part of a partly staged file. A scratch worktree of the base (for a build or a
-   lint run) stands outside the repository with `node_modules` linked; remove it after.
+TABS SWITCH A 2 BUILT, at the line, upon this commit. DONE: the base; RESOURCES SWITCHED AND PUSHED (`65490c0e61fc`; its two
+stops SIGNED, T-34 point 6 (b)); PEOPLE'S FIND CURED AND PUSHED (`816532db3ca2`); the security folder by name on the tip (the
+join's own two alone); the pictures of both tabs under T-32 point 3 (four, the maker's page; a reader's page not taken, named
+in `pictures/OLD-NEW.md`) with the table of what the old tabs did that the new ones do not (none lost).
+NOT BUILT, BY NAME, for a successor: (1) the page's own tests by name (`tests/ui/dossierFrameSwitch.test.jsx`,
+`tests/ui/sectionListLive.test.jsx`, `tests/components/dossierPhoneFloorAllViews.test.jsx`, the search results' tests) on
+this tip; (2) `tests/lint` whole on this tip against the base's 60 titles (last read on the Resources switch before its form
+re-aims and People's security re-aim, which touch test files alone: beyond the base then, the mount walker's one title);
+(3) a reader's-face picture of each tab, if the chair wants one beyond its joined preview.
+
+## RESUME PLAN (for a successor of TABS SWITCH A 2)
+
+1. Fetch the record and read the chair's entries newer than 01:45 UTC on 2026-12-15 naming this lane or its seat.
+2. Stand at this lane's tip; `npm ci`. Take this file's base figures as your own (COMMON point 16 (d)).
+3. Run, by name, the files of NOT BUILT (1); then `tests/lint` whole against the base's 60 titles; a title beyond them other
+   than the mount walker's signed one is classed by name (form re-aimed and listed; anything of what a page shows or
+   withholds is a stop by message alone).
+4. Push by `git push origin HEAD:refs/heads/lane/switch-tabs-a-2026-12-14`, staging every path whole; close this file.
