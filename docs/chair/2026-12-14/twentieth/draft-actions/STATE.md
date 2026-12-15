@@ -210,6 +210,11 @@ place and size (fast track, its own list above).
 
 ## TO FIX AFTERWARDS
 - None from the sigil.
+- THE CHAIR'S FIND (its message of 22:41 UTC; "Share" accepted whole at `d102d281`): `SettlementDetail.jsx`'s share flag takes its
+  first value from `shareAskedOnArrival()` (`settlementDetail/shareOnArrival.js`), which also strips the address. Where the first
+  render runs twice (React's development double render), the second read finds the address already stripped and the panel stays
+  shut. A cure to weigh afterwards: read the ask without stripping in the initializer, and strip it in an effect once the page
+  stands. Not built.
 
 ## "SHARE" AS RULED AT 22:17 UTC: BUILT (22:28 to 22:36 UTC)
 - THE CHAIR'S RULING (its message of 22:17, its label): the line is drawn where (a) signed in, (b) `activeSaveId` set, (c) the store's
