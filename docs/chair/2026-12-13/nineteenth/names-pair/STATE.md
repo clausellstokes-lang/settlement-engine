@@ -1081,7 +1081,8 @@ units 5, 6 again and 7, and no more (the release bar).
 | unit | what | sha |
 |---|---|---|
 | base | the three gates and the named guards at `8d2486b5b472` (below) | no commit |
-| unit 5 | THE HONORIFICS' CELLS: family C's A and D cells, the stored word gives way to the reading's word | (this commit) |
+| unit 5 | THE HONORIFICS' CELLS: family C's A and D cells, the stored word gives way to the reading's word | `0f5eeec12b` |
+| unit 6 again | THE CROSS-TABLE on the set cells, MEASURED: no culture's word read as two offices' in one town; no stop | (this commit) |
 
 ## THE BASE (at `8d2486b5b472`)
 
@@ -1125,6 +1126,29 @@ point 4 (e), N-34 point 6 (c), N-40 point 4 (b)).
   `seatKeeperContender`, `bar2PeoplePowers`, `ruinFilterRoster.walker`, the holder test's MOVE row and their like). The
   guarantee's two files and the edge guard green. No import changes: no edge.
 
+## UNIT 6 AGAIN: THE CROSS-TABLE ON THE SET CELLS, MEASURED (no file of the product changes)
+
+Measured at 06:35 UTC by a probe under `tests/`, deleted after its run, on the cells as unit 5 set them and the office's
+cells as unit 3 set them.
+
+- THE TABLE (the overlay and the registry, each pool as the guard lets it print): in each culture, the words two faces
+  share where a culture's cell enters. New with unit 5: Germanic "Burgomaster" (the mayor, the doge: two governments' heads,
+  one government a town); Celtic "Elder" (the first of the council and the elders' faces); South-Asian "Chief" (the head of
+  the five and the headman: two governments' heads); East-Asian "Elder" (the senior elder and the elders' faces); Arabic and
+  South-Asian "Master" (the master of the hall and the houses' heads that print "Master"). Standing as ruled: the Steppe lord
+  and war-leader "Noyan" (N-34 point 6 (c)).
+- BY EXECUTION, the same 264 births as unit 5, each card's honorific and its office's own and plain words, read on the base
+  and on the cure: in one town's dossier, two cards of different offices printing one word. NO CULTURE'S OWN OR PLAIN WORD
+  DOES SO (none of Burgomaster, Elder, Chief, Noyan, Prefect, Ward Head and their like). The towns where such a word is shared
+  are 265 on the base and 266 on the cure, all of ONE CLASS that stands on the base: "Master", the word of address
+  the registry gives the heads of four houses (the college, the hospital, the madam's and the district madam's houses held
+  by a man). Unit 5 adds two faces to that class: the arms school's master, by N-40 point 4 (b) in every culture, and the
+  South-Asian master of the hall, by the reading's word. "Host" (the East-Asian hostel keeper and the innkeeper) was
+  shared on the base and is shared still.
+- NO STOP, by the measure NAMES PAIR 6 ran (where a culture's word enters): no pair of offices reads as one by a culture's
+  word. The class "Master" is reported to the chair by message with its counts; it is the chair's to rule.
+- No guard is built (the release bar).
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -1162,7 +1186,7 @@ T-1, T-16 point 4, T-21 point 7, T-38, T-39 point 7 (briefs me), T-44 point 11, 
 - Seen beyond the table, one line: on the joined tree the names' rows rename further faces whose honorific family C's
   table does not reach (the doge's "the first citizen" in four cultures, the Norse "the chieftain", the Arabic "the town
   head"); the Steppe monarch's own word (N-34 point 6 (c)); a row for a reader.
-- Units 6 again, 7 (next), 9 and 10 of START-NAMES-PAIR-1 (9 and 10 are not this seat's units).
+- Unit 7 (next); units 9 and 10 of START-NAMES-PAIR-1 (not this seat's units).
 
 ## RESUME PLAN (current at every push; a successor on another account starts here alone)
 
@@ -1171,12 +1195,9 @@ T-1, T-16 point 4, T-21 point 7, T-38, T-39 point 7 (briefs me), T-44 point 11, 
    STATE whole; every chair entry newer than T-44 that names this seat or lane. Run by name: the edge guard,
    `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
    `tests/domain/people/officeFace*.test.*`, `tests/data/faceHonorifics*.test.js`. The base figures above are this tree's.
-2. UNIT 5: BUILT AND PUSHED (this section).
-3. NEXT: unit 6 again, the cross-table on the set cells (N-72 point 5): over births of every culture at every size, in one
-   town's dossier no two cards of different offices print one word (the office's word as unit 6 of NAMES PAIR 6 read it,
-   AND the honorific before the name); a pair found is a STOP with the pair. Known and ruled, not a stop: the Steppe lord
-   and war-leader both "Noyan" (N-34 point 6 (c)). Then unit 7 (the house's pair, START-NAMES-PAIR-1 unit 7, with
-   `tests/security/doorFormsWithheld.test.js` riding). A unit that cannot close whole inside the line is not begun.
+2. UNIT 5: BUILT AND PUSHED at `0f5eeec12b`. UNIT 6 AGAIN: MEASURED AND PUSHED (this section), no stop.
+3. NEXT: unit 7, the house's pair (START-NAMES-PAIR-1 unit 7; N-73 point 1 (c)), with
+   `tests/security/doorFormsWithheld.test.js` riding. A unit that cannot close whole inside the line is not begun.
 4. Scratch to rebuild (never committed): a base worktree OUTSIDE the repository at the previous tip, `node_modules` linked;
    a probe under `tests/` that births `np2-<culture>-<size>-<n>` (n 0 to 3) with DEFAULT_CONFIG, `random_trade`,
    `random_threat`, magic, `grounded`, and writes each record's sha256 and gzipped record; a second probe that reads the
