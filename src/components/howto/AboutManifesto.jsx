@@ -71,11 +71,12 @@ function Band({ id, title, children, first = false }) {
 }
 
 /** A drawing of the subject's own, set as the grammar's plate: nothing inside it is redrawn. At desk width it
- *  spans the reading sheet, not its line (styles/aboutPage.css, the chair's ruling of 2026-12-08). */
-function Plate({ caption, children }) {
+ *  spans the reading sheet, not its line (styles/aboutPage.css, the chair's ruling of 2026-12-08). A `bare`
+ *  plate's ring draws no border and no fill (styles/aboutPage.css; the chair's T-46 point 3 (e), the five steps). */
+function Plate({ caption, children, bare = false }) {
   return (
     <figure className="sg-plate sg-plate--sheet sg-block">
-      <div className="sg-plate-ring">{children}</div>
+      <div className={bare ? 'sg-plate-ring sg-plate-ring--bare' : 'sg-plate-ring'}>{children}</div>
       <figcaption>{caption}</figcaption>
     </figure>
   );
@@ -110,7 +111,7 @@ export default function AboutManifesto() {
           structure, the secrets its people carry.
         </p>
       </Band>
-      <Plate caption="The simulator derives the dossier; the dossier draws the maps; the AI narrates from that state and never writes to it; play sets the constraints for the next turn.">
+      <Plate bare caption="The simulator derives the dossier; the dossier draws the maps; the AI narrates from that state and never writes to it; play sets the constraints for the next turn.">
         <WholeLoopSchematic />
       </Plate>
 

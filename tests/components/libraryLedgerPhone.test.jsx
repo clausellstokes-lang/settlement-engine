@@ -110,7 +110,7 @@ describe('the library ledger at phone width', () => {
     // column: the tier and the phase moved into the settlement cell.
     const text = container.textContent || '';
     expect(text).toContain('town');
-    expect(text).toContain('Draft');
+    expect(text).toContain('Saved');
   });
 
   test('nothing in the ledger pins a width the phone cannot hold', async () => {

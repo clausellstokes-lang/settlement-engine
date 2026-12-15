@@ -51,13 +51,13 @@ function Toggle({ on, disabled, onClick, label }) {
       disabled={disabled}
       onClick={onClick}
       style={{
-        flexShrink: 0, width: 42, height: 24, borderRadius: 12, position: 'relative',
+        flexShrink: 0, width: 42, height: 24, position: 'relative',
         border: `1px solid ${on ? GOLD : BORDER}`, background: on ? GOLD : '#e8dcc8',
         cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.5 : 1, transition: 'background 120ms',
       }}
     >
       <span style={{
-        position: 'absolute', top: 2, left: on ? 20 : 2, width: 18, height: 18, borderRadius: '50%',
+        position: 'absolute', top: 2, left: on ? 20 : 2, width: 18, height: 18,
         background: CARD, transition: 'left 120ms',
       }} />
     </button>

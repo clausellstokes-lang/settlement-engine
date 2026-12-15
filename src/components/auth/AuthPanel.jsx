@@ -95,7 +95,7 @@ export default function AuthPanel({
   onAuthed,                 // called after a session is established (password paths)
   onModeChange,             // (mode) => void — pages navigate; modal switches in place
   onModeShown,              // (mode) => void — told after an in-place switch (the pop-up's heading follows it)
-  showTabs = true,          // modal shows the Sign In / Create Account toggle
+  showTabs = true,          // modal shows the Sign in / Create account toggle (sentence case: LOOK SITE 4, find (d))
   sheet = false,            // a page on the site grammar's sheet: the grammar's drawing (off: the panel's, unchanged)
 }) {
   const { Input, Checkbox, AuthCTAButton, Alert, OAuthButton, OrDivider, PlainButton } = sheet ? SHEET_UI : PANEL_UI;
@@ -277,7 +277,7 @@ export default function AuthPanel({
     <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.md }, 'sg-signin-form')}>
       {showTabs && (
         <div style={{ display: 'flex', overflow: 'hidden', border: `1px solid ${BORDER}` }}>
-          {[['signin', 'Sign In'], ['signup', 'Create Account']].map(([id, label]) => (
+          {[['signin', 'Sign in'], ['signup', 'Create account']].map(([id, label]) => (
             // Bespoke segmented-control tab: flex:1 borderless square segments.
             // The active station is marked by a DRAWN gold rule + gold ink (the
             // nav idiom), never a tinted fill. The Button primitive forces its

@@ -1,0 +1,144 @@
+/** @vitest-environment jsdom */
+/**
+ * lookSiteLibraryFinds.test.jsx (LOOK SITE 3, unit 3): THE FINDS ON THE LIBRARY'S LIST (the chair's T-43 point 6 (a)
+ * and (b)).
+ *
+ * On a saved settlement's row (`settlements/SettlementCard.jsx`) the verb "Open" leaves its tinted box and is the kit's
+ * word (no ground and no edge, the words in the page's ink and underlined in the hairline, as the kit's verb draws
+ * them), the first of the row's words the heavier (a size above "More" beside it). Its spoken name, its handler and its
+ * place are unchanged. The status of a saved settlement not yet canon prints the lifecycle's own label for that stage,
+ * "Saved" (`lifecycle.labels.saved`, as the saved page's dark bar prints it), never "Draft", on the desk's row and in
+ * the phone's folded line; "Canon" as before. The Library's search field (`library/LibraryToolbar.jsx`) stands on the
+ * paper's token, on its three faces, its hairline kept.
+ */
+import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+
+import LibraryToolbar from '../../src/components/library/LibraryToolbar.jsx';
+import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
+import { BORDER, INK, PARCH } from '../../src/components/theme.js';
+import { t } from '../../src/copy/index.js';
+import { useStore } from '../../src/store/index.js';
+import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
+
+// A width-driven matchMedia, as tests/components/lookSiteLibraryList.test.jsx sets it.
+const ORIGINAL_INNER_WIDTH = window.innerWidth;
+let currentWidth = 1024;
+const liveMqls = new Set();
+const evaluate = (q) => { const m = /max-width:\s*(\d+)px/.exec(q); return m ? currentWidth <= Number(m[1]) : false; };
+if (typeof window.matchMedia !== 'function') {
+  window.matchMedia = (query) => {
+    const listeners = new Set();
+    const mql = {
+      media: query, matches: evaluate(query),
+      addEventListener: (_e, fn) => listeners.add(fn), removeEventListener: (_e, fn) => listeners.delete(fn),
+      addListener: (fn) => listeners.add(fn), removeListener: (fn) => listeners.delete(fn),
+      __reevaluate: () => { const n = evaluate(query); if (n !== mql.matches) { mql.matches = n; listeners.forEach((fn) => fn({ matches: n })); } },
+    };
+    liveMqls.add(mql);
+    return mql;
+  };
+}
+function setViewportWidth(width) {
+  currentWidth = width;
+  Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: width });
+  liveMqls.forEach((mql) => mql.__reevaluate?.());
+}
+
+beforeAll(async () => { await preloadCampaignRuntimeForStore(useStore); });
+afterAll(() => setViewportWidth(ORIGINAL_INNER_WIDTH));
+afterEach(cleanup);
+
+/** A colour as jsdom serializes it in an inline style. */
+const asDrawn = (colour) => { const el = document.createElement('i'); el.style.color = colour; return el.style.color; };
+const px = (size) => Number.parseFloat(String(size));
+
+const save = (phase) => ({
+  id: `s-${phase}`, name: 'Greenhollow', tier: 'town', timestamp: Date.UTC(2026, 11, 15, 3, 36), savedAt: Date.UTC(2026, 11, 15, 3, 36),
+  campaignState: { phase },
+  settlement: {
+    economicState: { prosperity: 'Comfortable' },
+    config: { monsterThreat: 'safe', tradeRouteAccess: 'road' },
+    powerStructure: { factions: [{ faction: 'Council', power: 100 }] },
+  },
+});
+const props = () => ({
+  allModifiers: new Map(), onView: vi.fn(), deleteId: null, setDeleteId: vi.fn(), deleteConfirmed: vi.fn(),
+  campaigns: [], addToCampaign: vi.fn(), removeFromCampaign: vi.fn(), onCanonize: vi.fn(), currentCampaignId: null,
+});
+const row = (s, p = props()) => render(<table><tbody><SettlementCard s={s} {...p} /></tbody></table>);
+
+describe('a saved settlement\'s row: "Open" is the kit\'s word, the first the heavier', () => {
+  test('no tinted box: no ground, no edge; the page\'s ink, underlined in the hairline; a size above "More"', () => {
+    setViewportWidth(1024);
+    const p = props();
+    row(save('draft'), p);
+    const open = screen.getByRole('button', { name: 'Open Greenhollow' });
+    expect(open.textContent.trim()).toBe('Open');
+    expect(open.style.getPropertyValue('--sf-btn-bg'), 'no ground').toBe('transparent');
+    expect(open.style.border, 'no drawn edge').toContain('transparent');
+    expect(open.style.color, 'the page\'s ink').toBe(asDrawn(INK));
+    expect(open.style.textDecorationLine || open.style.textDecoration, 'the kit\'s word is underlined').toContain('underline');
+    expect(open.style.textDecorationColor, 'in the hairline').toBe(asDrawn(BORDER));
+    const more = screen.getByRole('button', { name: 'More actions' });
+    expect(px(open.style.fontSize), 'the first the heavier').toBeGreaterThan(px(more.style.fontSize));
+    fireEvent.click(open);
+    expect(p.onView).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('the status of a saved settlement not yet canon prints the lifecycle\'s label, never "Draft"', () => {
+  const faces = [['the desk\'s row', 1024], ['the phone\'s folded line', 390]];
+  for (const [name, width] of faces) {
+    test(name, () => {
+      setViewportWidth(width);
+      expect(t('lifecycle.labels.saved')).toBe('Saved');
+      const { container, unmount } = row(save('draft'));
+      const text = container.textContent || '';
+      expect(text).toContain('Saved');
+      // anchored: the row's own status word "Saved" is asserted present in the same text on the line above.
+      expect(text).not.toContain('Draft');
+      unmount();
+      const canon = row(save('canon'));
+      expect(canon.container.textContent).toContain('Canon');
+      // anchored: the same row's status word "Canon" is asserted present in the same text on the line above.
+      expect(canon.container.textContent).not.toContain('Saved');
+    });
+  }
+});
+
+describe('the Library\'s search field stands on the paper\'s token, on its three faces', () => {
+  const faces = [['search alone', 1024, { minimal: true, totalCount: 3, visibleCount: 3 }], ['the desk\'s row', 1024, {}], ['the phone\'s stack', 390, {}]];
+  for (const [name, width, overrides] of faces) {
+    test(name, () => {
+      setViewportWidth(width);
+      render(<LibraryToolbar query="" setQuery={vi.fn()} sort="recent" setSort={vi.fn()} filters={{}} setFilters={vi.fn()}
+        totalCount={6} visibleCount={6} selectMode={false} onToggleSelectMode={vi.fn()} {...overrides} />);
+      const box = screen.getByRole('searchbox', { name: 'Search settlements, NPCs, and powers' }).parentElement;
+      expect(box.style.background, 'the paper\'s token').toBe(asDrawn(PARCH));
+      expect(box.style.border, 'its hairline kept').toContain('1px');
+    });
+  }
+});
+
+// LOOK SITE 4, unit 2 (the chair's T-46 point 6 (b)): the sort box beside the search, drawn once a library holds five
+// saves or more, takes the field's own ground, the paper's token, on its two faces; its hairline, its word "Sort:" and
+// its choices are unchanged.
+describe('the Library\'s sort box stands on the field\'s own ground, on its two faces', () => {
+  const faces = [['the desk\'s row', 1024], ['the phone\'s stack', 390]];
+  for (const [name, width] of faces) {
+    test(name, () => {
+      setViewportWidth(width);
+      const setSort = vi.fn();
+      render(<LibraryToolbar query="" setQuery={vi.fn()} sort="recent" setSort={setSort} filters={{}} setFilters={vi.fn()}
+        totalCount={6} visibleCount={6} selectMode={false} onToggleSelectMode={vi.fn()} />);
+      const select = screen.getByRole('combobox');
+      const box = select.closest('label');
+      expect(box.textContent).toContain('Sort:');
+      expect(box.style.background, 'the field\'s own ground, the paper\'s token').toBe(asDrawn(PARCH));
+      expect(box.style.border, 'its hairline kept').toContain('1px');
+      fireEvent.change(select, { target: { value: select.options[1].value } });
+      expect(setSort).toHaveBeenCalledWith(select.options[1].value);
+    });
+  }
+});

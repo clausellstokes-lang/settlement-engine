@@ -243,7 +243,7 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
     expect(wrapper.classList.contains('sg-signin-modal'), `wrapper is class="${wrapper.className}"`).toBe(true);
     expect(wrapper.contains(title), 'the band moved inside the panel').toBe(false);
     // the tabs are still the dialog's own, drawn as today
-    expect(wrapper.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Sign In');
+    expect(wrapper.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Sign in');
   });
 
   // SITE-PAGE SIGNIN 10, step 1 (the measure's plan, unit F): the bound at every width. On a short desk window the
@@ -264,7 +264,7 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
   it('opened in create account or forgot password, it shows that form under that heading', () => {
     const first = render(<AuthModal onClose={() => {}} initialMode="signup" />);
     let dialog = first.getByRole('dialog');
-    const press = (name) => [...dialog.querySelectorAll('button')].find((b) => b.textContent === name);
+    const press = (name) => [...dialog.querySelectorAll('button')].find((b) => b.textContent === name && !b.hasAttribute('aria-pressed')); // an action, not a tab (the tabs read in sentence case too)
     expect(dialog.querySelectorAll('input[type="password"]').length, 'create account draws two password fields').toBe(2);
     expect(press('Create account'), 'create account draws its gold action').toBeTruthy();
     expect(dialog.querySelector('#auth-modal-title')?.textContent).toBe('Create your account');
@@ -296,7 +296,7 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
       const dialog = render(<AuthModal onClose={onClose} onAuthed={onAuthed} />).getByRole('dialog');
       fireEvent.change(dialog.querySelector('input[type="email"]'), { target: { value: 'nobody@example.invalid' } });
       fireEvent.change(dialog.querySelector('input[type="password"]'), { target: { value: 'made-up' } });
-      await act(async () => { fireEvent.click([...dialog.querySelectorAll('button')].find((b) => b.textContent === 'Sign in')); });
+      await act(async () => { fireEvent.click([...dialog.querySelectorAll('button')].find((b) => b.textContent === 'Sign in' && !b.hasAttribute('aria-pressed'))); });
       expect(authSignIn).toHaveBeenCalledTimes(1);
       expect(onAuthed).toHaveBeenCalledTimes(1);
       expect(onClose).toHaveBeenCalledTimes(0);
@@ -306,20 +306,20 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
   it('the panel carries no band, card, corner, shadow, gradient or inline size: sign in, create account, reset', () => {
     const { getByRole } = render(<AuthModal onClose={() => {}} />);
     const dialog = getByRole('dialog');
-    const press = (name) => [...dialog.querySelectorAll('button')].find((b) => b.textContent === name);
+    const press = (name) => [...dialog.querySelectorAll('button')].find((b) => b.textContent === name && !b.hasAttribute('aria-pressed')); const tab = (name) => [...dialog.querySelectorAll('button[aria-pressed]')].find((b) => b.textContent === name);
     // Anchor: the sign-in form drew its email field and the gold action.
     expect(dialog.querySelector('input[type="email"]')).toBeTruthy();
     expect(press('Sign in')).toBeTruthy();
     expect(panelOf(dialog).plate, 'no `.sg` wrapper in the dialog').toBeTruthy();
     expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
 
-    fireEvent.click(press('Create Account'));
+    fireEvent.click(tab('Create account'));
     // Anchor: the sign-up form drew two password fields and its gold action.
     expect(dialog.querySelectorAll('input[type="password"]').length).toBe(2);
     expect(press('Create account')).toBeTruthy();
     expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
 
-    fireEvent.click(press('Sign In'));
+    fireEvent.click(tab('Sign in'));
     fireEvent.click(press('Forgot password?'));
     // Anchor: the reset flow's email step drew its field and its action.
     expect(dialog.querySelector('input[type="email"]')).toBeTruthy();
@@ -403,7 +403,7 @@ describe("the family's actions at the grammar's floor of 14 px (red before SIGNI
     for (const [mode, anchor] of [['signin', 'Sign in'], ['signup', 'Create account']]) {
       const { getByRole, unmount } = render(<AuthModal onClose={() => {}} initialMode={mode} />);
       const dialog = getByRole('dialog');
-      expect(actionsOf(dialog.querySelector('.sg-signin-modal')).some((b) => b.textContent === anchor), `the pop-up, ${mode}`).toBe(true);
+      expect(actionsOf(dialog.querySelector('.sg-signin-modal')).some((b) => b.textContent === anchor && !b.hasAttribute('aria-pressed')), `the pop-up, ${mode}`).toBe(true);
       expect(smallActions(popUpPlate(dialog)), `the pop-up, ${mode}`).toEqual([]);
       unmount();
     }

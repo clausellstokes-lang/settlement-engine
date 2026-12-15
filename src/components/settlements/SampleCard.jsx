@@ -1,4 +1,4 @@
-import { GOLD, INK, MUTED, SECOND, BORDER, CARD, sans, serif_, FS, swatch, BODY } from '../theme.js';
+import { INK, MUTED, SECOND, BORDER, CARD, sans, serif_, FS, swatch, BODY } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -21,12 +21,12 @@ export function SampleCard({ sample, onFork, forking }) {
   const mobile = useIsMobile();
   return (
     <article style={{
-      // Single-elevation surface: the colored left rail teaches phase (P5) and
-      // the 1px perimeter contains the card; the boxShadow is dropped so the card
-      // is not a triple-edged box stacked inside the dashboard's tint.
+      // Single-elevation surface: the 1px perimeter contains the card; the boxShadow is
+      // dropped so the card is not a triple-edged box stacked inside the dashboard's tint.
+      // No coloured stripe at its left (the look's law; LOOK SITE 1, unit 2): the hairline
+      // all round is its one edge.
       background: CARD,
       border: `1px solid ${BORDER}`,
-      borderLeft: `3px solid ${GOLD}`,
       padding: '14px 16px',
       display: 'flex', flexDirection: 'column', gap: 8,
       fontFamily: sans,
@@ -46,11 +46,10 @@ export function SampleCard({ sample, onFork, forking }) {
         }}>
           {sample.name}
         </h4>
+        {/* The sample's mark is a word in the kit's capitals label (the form of .lk-entry__label:
+            sans, 700, spaced capitals, the secondary ink), never a pill (LOOK SITE 1, unit 2). */}
         <span style={{
-          fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: swatch['#7A5A1A'],
-          background: 'rgba(201,162,76,0.14)',
-          border: '1px solid rgba(201,162,76,0.45)',
-          padding: '1px 6px', borderRadius: 999,
+          fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND,
           letterSpacing: '0.06em', textTransform: 'uppercase',
         }}>
           Sample

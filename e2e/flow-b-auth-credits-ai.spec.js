@@ -121,9 +121,9 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
     // (copy/en.js `createAcct`), distinct from the TITLE-case tab above
     // (AuthPanel.jsx's segmented control). A case-insensitive regex matched both
     // and red on strict mode, so this uses the same exact-name idiom the
-    // sibling test below uses to separate the "Sign in" CTA from the "Sign In" tab.
+    // sibling test below uses to separate the "Sign in" CTA from the "Sign in" tab (by its pressed state).
     await expect(
-      page.getByRole('dialog').getByRole('button', { name: 'Create account', exact: true }),
+      page.getByRole('dialog').getByRole('button', { name: 'Create account', exact: true, pressed: false }),
     ).toBeVisible();
   });
 
@@ -132,9 +132,9 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
     // Password is the primary inline path (W5.1 design inversion): the
     // password field and the "Sign in" CTA are visible immediately — no
     // disclosure to open, no method toggle. `exact` keeps the sentence-case
-    // CTA ("Sign in") distinct from the title-case tab ("Sign In").
+    // CTA ("Sign in") distinct from the tab, which reads the same and is pressed.
     await expect(page.getByPlaceholder(/^Password$/)).toBeVisible();
-    await expect(page.getByRole('dialog').getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog').getByRole('button', { name: 'Sign in', exact: true, pressed: false })).toBeVisible();
   });
 
   test('signin shows "Remember me on this device" with no clicks', async ({ page }) => {

@@ -26,7 +26,7 @@ import { fontFamily, radius } from '../../design/tokens.js';
 import {
   INK, SECOND, BODY, GOLD, GOLD_TXT,
   PARCH, PARCH_100, BORDER, CARD,
-  FS, SP, R, ELEV, sans, serif_,
+  FS, SP, ELEV, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
@@ -135,6 +135,7 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
         ...(dark ? { borderRadius: radius.button, boxShadow: ELEV[1] } : null),
         margin: `${SP.sm}px 0`,
       }} />
+      {/* The stop's label and its gold mark are words in spaced capitals, never pills (LOOK SITE 1, unit 4). */}
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span style={{
           fontFamily: MONO, fontSize: FS['14'], letterSpacing: '0.12em', textTransform: 'uppercase',
@@ -488,7 +489,7 @@ function TierStrip() {
           border: tier.aiWall ? '1px solid rgba(123,79,207,0.5)'
             : tier.accent ? '1px solid rgba(224,192,128,0.55)'
             : '1px solid rgba(244,234,208,0.25)',
-          borderRadius: R.lg, padding: '18px 20px',
+          padding: '18px 20px',
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>
             <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: PARCH }}>{tier.name}</span>

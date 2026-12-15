@@ -125,7 +125,7 @@ const monoTag = { fontFamily: MONO, fontSize: FS['14'], color: NOTE_INK };
 // PUBLIC landing prints no raw `week K` counter (the fact reads as an elapsed span) and no seed (point 129).
 const ageTag = `${fixture.weeks} weeks in`;
 
-// A small status chip (band label). radius 4 = R.sm.
+// A small status chip (band label). Square (LOOK SITE 1, unit 4).
 export function Chip({ tone, children, style }) {
   const c = CHIP[tone] || CHIP.neutral;
   return (

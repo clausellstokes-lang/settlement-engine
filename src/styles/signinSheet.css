@@ -45,7 +45,10 @@
   border: 1px solid var(--oc-btn-border);   /* BORDER_STRONG: the interactive boundary, 3:1 */
   border-radius: 0;
 }
-.sg .sg-signin-input--secret { padding-right: 3.5rem; }   /* room for the reveal button */
+/* room for the reveal button, in both of its states: shown, the field is a text input, and a wider rule of the
+   create forms' sheet (`.sg .sg-field input[type="text"]`) took this room away (LOOK SITE 2). */
+.sg .sg-signin-input--secret,
+.sg .sg-field .sg-signin-secret .sg-signin-input--secret { padding-right: 3.5rem; }
 .sg .sg-signin-secret { position: relative; }
 .sg .sg-signin-reveal { position: absolute; top: 50%; right: var(--space-1); transform: translateY(-50%); }
 
