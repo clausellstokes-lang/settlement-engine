@@ -136,7 +136,7 @@ describe('OPEN AT REST, WITH "Hide" (T-26 point 2 (f)); ONE PANEL; NOTHING TO SH
   test('A READER\'S PAGE WITH A LIST: the list alone in the panel, no action', async () => {
     device();
     const c = await mount(rail({ owner: false, n: 5 }));
-    expect(c.querySelectorAll('.lk-dr .lk-sl-list a')).toHaveLength(5);
+    expect(c.querySelectorAll('.lk-dr .lk-sl-list a')).toHaveLength(6); // five sections and "Top" first (X-2 point 3 (b) (ii))
     expect(c.querySelector('.lk-dr__actions')).toBeNull();
     expect(head(c).querySelector('.lk-dr__spoken').textContent).toBe('Show sections');
   });

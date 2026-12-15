@@ -145,7 +145,7 @@ describe('(b), (f), (g): THE PART SAYS WHERE ITS MARGIN STANDS', () => {
     laidOut();
     device();
     const { container: c } = await mount(inCard({ owner: false }));
-    expect(c.querySelectorAll('.lk-dr .lk-sl-list a')).toHaveLength(5);
+    expect(c.querySelectorAll('.lk-dr .lk-sl-list a')).toHaveLength(6); // five sections and "Top" first (X-2 point 3 (b) (ii))
     expect(c.querySelector('.lk-dr__actions')).toBeNull();
     expect(frame(c).classList.contains('lk-dr-frame--box')).toBe(true);
   });
