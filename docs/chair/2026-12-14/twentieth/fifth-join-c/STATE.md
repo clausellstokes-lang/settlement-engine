@@ -352,7 +352,10 @@ three gates. `tests/lint` and `tests/design` and the first paint are read after 
 3. OWED AT BATCH FOUR'S TIP, FIRST: `tests/lint` and `tests/design` whole, by name, against batch three's 76 red
    titles (`tests/ui` and the rest unchanged by this batch, which changes two files under the security folder alone),
    and the first paint beside batch three's 1,308,433 / 411,576 / 344,531 (the batch changes nothing under `src`, so
-   equal figures are expected; measure, do not assume). LINT4
+   equal figures are expected; measure, do not assume). READ (18:36 to 18:56 UTC): `tests/lint` and `tests/design`
+   whole, 73 cases red in 36 files, 3,816 green, 16 skipped (two dist-reading cases ran on the build left by the last
+   first-paint read): THE SAME 76 RED TITLES, EVERY MESSAGE EQUAL to batch three's. FIRST PAINT by a fresh build:
+   1,308,433 / 411,576 / 344,531, EQUAL to batch three's. Nothing more is owed at this tip.
 4. THE METHOD AS THE CHAIR'S MESSAGE OF 17:09 UTC RULED IT: the folder's binding run may be ONE run with ONE worker
    from the start; a red in it stops the batch; no third run.
 5. NEXT, ONLY AS THE CHAIR NAMES IT BY MESSAGE: the frame's next tips (the draft actions' lane after its unit S2; the
