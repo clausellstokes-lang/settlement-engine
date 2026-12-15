@@ -69,3 +69,24 @@ describe('THE POWER TAB\'S SWITCH: each face of a settlement\'s page mounts the 
     }, 120000);
   }
 });
+
+/**
+ * THE BOOKMARKS LIST POWER'S SECTIONS (TABS SWITCH F 2; T-34 point 3 (e): a rebuilt tab that prints two or more section
+ * heads gives each its address by the frame's own door, so the bookmarks list them; no new door, no typed list). On each
+ * face every section head the Power page prints carries an address, each address once, and the frame's list of sections
+ * links to every one of them, in the page's order.
+ */
+describe('THE BOOKMARKS LIST POWER\'S SECTIONS: each head the Power page prints carries its address', () => {
+  for (const [face, open] of Object.entries(FACES)) {
+    test(`${face}: every head has an address and the list links to each`, async () => {
+      const panel = await openPower(await open());
+      const heads = [...panel.querySelectorAll('.lk-power-page h2.lk-sechead__text')];
+      expect(heads.length, 'anchored: the page prints two or more section heads').toBeGreaterThanOrEqual(2);
+      const ids = heads.map((h) => h.id);
+      expect(ids.filter((id) => !id), 'a head with no address').toEqual([]);
+      expect(new Set(ids).size, 'each address once').toBe(ids.length);
+      const listed = () => [...document.querySelectorAll('nav.lk-sl-list a[href^="#"]')].map((a) => a.getAttribute('href').slice(1));
+      await waitFor(() => expect(listed()).toEqual(ids));
+    }, 120000);
+  }
+});

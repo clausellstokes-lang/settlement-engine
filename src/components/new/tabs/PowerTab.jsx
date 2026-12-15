@@ -102,7 +102,7 @@ function RulingChain({ settlement, reader }) {
   if (chain.absence) rows.push({ label: 'The seat', value: <span className="lk-i" data-testid="ruling-chain-absence">{chain.absence.line}</span> });
   return (
     <div className="lk-power-chain" data-testid="ruling-chain">
-      <SectionHead pill={SECTION_HELP.rulers}>Who runs this settlement?</SectionHead>
+      <SectionHead pill={SECTION_HELP.rulers} id="power-rulers">Who runs this settlement?</SectionHead>
       <FieldList rows={rows} />
     </div>
   );
@@ -113,7 +113,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, a
   if (!powers.length) return null;
   return (
     <div className="lk-power-seat">
-      <SectionFold head={seatListTitle(powers)}>
+      <SectionFold head={seatListTitle(powers)} id="power-seat">
         <p className="lk-power-caption">Who holds and who contests the seat. Open a power to see the institutions behind it.</p>
         {seatShownOf(powers).map((p, i) => {
           const isRuler = p.role === 'ruler';
@@ -173,7 +173,7 @@ function TheFactions({ settlement, roster, reader, audience, rowRefs }) {
   };
   return (
     <div className="lk-power-roster" ref={oneOpen}>
-      <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`}>
+      <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
         {rosterShownOf(roster, settlement).map(({ row, at: i }) => {
           const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
           const members = membersByRank(settlement?.npcs || [], r.name);
@@ -226,7 +226,7 @@ function TheWeb({ groups, conflicts = [] }) {
   const quarrels = highQuarrelPairsOf(conflicts);
   return (
     <div className="lk-power-web">
-      <SectionFold head={`The Web (${edgeCount})`}>
+      <SectionFold head={`The Web (${edgeCount})`} id="power-web">
         <p className="lk-power-caption">How the powers stand to one another, grouped by the kind of tie.</p>
         {webShownOf(groups).map((g) => (
           <div key={g.kind} className="lk-power-kind">
@@ -293,12 +293,12 @@ function useOneRowOpen() {
   }, []);
 }
 
-/** One desk block (the shape of authority, rule and succession, crime and the hall, sides and combinations). */
-function DeskBlock({ head, lines, settlement }) {
+/** One desk block (the shape of authority, rule and succession, crime and the hall, sides and combinations), its head at its address. */
+function DeskBlock({ id, head, lines, settlement }) {
   if (!lines.length) return null;
   return (
     <div className="lk-power-block">
-      <SectionHead>{head}</SectionHead>
+      <SectionHead id={id}>{head}</SectionHead>
       <RegisterLines lines={lines} settlementName={settlement?.name} tier={settlement?.tier} />
     </div>
   );
@@ -313,7 +313,7 @@ function WhoRunsThisTown({ settlement }) {
   if (!view) return null;
   return (
     <div className="lk-power-dm" data-testid="who-runs-this-town" data-layer="dm">
-      <SectionHead>{`Who really runs this ${view.tierNoun}`}</SectionHead>
+      <SectionHead id="power-dm">{`Who really runs this ${view.tierNoun}`}</SectionHead>
       <p className="lk-power-caption">For the DM only. Nothing here appears on a player view or a shared page.</p>
       <div data-testid="dm-ruling-head"><GroupLabel>{rulingHeadOf(view.rulingThree.length, view.ruler)}</GroupLabel></div>
       {view.rulingThree.map((f) => (
@@ -377,7 +377,7 @@ function TheLadder({ settlement, factions, roster, publicDossier, playerView }) 
   const columns = [{ key: 'rank', label: '' }, { key: 'name', label: '' }, { key: 'measure', label: '' }];
   return (
     <div className="lk-power-ladder">
-      <SectionFold head="The Ladder">
+      <SectionFold head="The Ladder" id="power-ladder">
         <p className="lk-power-caption">Who is rising within each power: standing on the internal ladder, top rung first.</p>
         {rows.map(({ f, i, rungs, instab }) => {
           const drawn = drawnAtMount(LADDER_MOUNT, powerLadderRead(settlement, { publicDossier, playerView, factionName: f.faction, rungs, instability: instab }));
@@ -461,11 +461,11 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
       <ThePowers settlement={s} powers={powers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken} reader={reader} audience={audience} />
       <TheFactions settlement={s} roster={roster} reader={reader} audience={audience} rowRefs={rowRefs} />
       <TheWeb groups={groups} conflicts={r?.conflicts} />
-      <DeskBlock head="The shape of authority" lines={structureLines} settlement={s} />
-      <DeskBlock head="Rule and succession" lines={successionLines} settlement={s} />
-      <DeskBlock head="Crime and the hall" lines={undersideLines} settlement={s} />
+      <DeskBlock id="power-shape" head="The shape of authority" lines={structureLines} settlement={s} />
+      <DeskBlock id="power-succession" head="Rule and succession" lines={successionLines} settlement={s} />
+      <DeskBlock id="power-underside" head="Crime and the hall" lines={undersideLines} settlement={s} />
       {!publicDossier && !playerView && <WhoRunsThisTown settlement={s} />}
-      <DeskBlock head="Sides and combinations" lines={blocLines} settlement={s} />
+      <DeskBlock id="power-blocs" head="Sides and combinations" lines={blocLines} settlement={s} />
       <TheLadder settlement={s} factions={pf} roster={roster} publicDossier={publicDossier} playerView={playerView} />
     </Surface>
   );

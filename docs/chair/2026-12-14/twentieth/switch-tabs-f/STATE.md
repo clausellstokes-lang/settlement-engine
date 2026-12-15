@@ -53,6 +53,29 @@ function `readerChipOf`), on the old tab or the new.
   411,452 (down 17); BROTLI 344,588 TO 344,457 (down 131). Every chunk's raw bytes equal; the compressed moves are in
   `index`, `engine-core` and `data`, whose import lists name the Power tab's lazy chunk by a new hashed name. NO RISE.
 
+### T-34 POINT 3 (e), THE SECTIONS' ADDRESSES (CONFIRMED, 01:42 to 01:57 UTC; ruled after this seat's seating, built before unit 4)
+A rebuilt tab that prints two or more section heads gives each its address by the frame's own door, so the bookmarks list
+them. In `src/components/new/tabs/PowerTab.jsx` each head the tab prints takes an `id` through the kit's own prop
+(`SectionHead` and `SectionFold`, `organic/Devices.jsx`, unchanged), and the frame's list (`organic/SectionList.jsx ::
+headsIn`, unchanged) reads them: `power-rulers` (Who runs this settlement?), `power-seat` (the seat's list),
+`power-roster` (The powers), `power-web` (The web), `power-shape`, `power-succession`, `power-underside`, `power-blocs` (the
+four desk blocks, through `DeskBlock`'s new `id` prop), `power-dm` (the owner's panel, on the owner's page alone, as
+before), `power-ladder` (The ladder). No new door, no list of names: an entry reads the head as the page prints it. NO WORD
+CHANGES; the list's entries are the heads' own words.
+- RED FIRST: `tests/ui/powerTabSwitch.test.jsx`, a case a face (the maker's saved page, the player view, a shared page):
+  every head of the Power page has an address, each once, and the frame's list links to each in the page's order. Red on
+  the tip `6d74b2e468` (six heads with none on the maker's page, four on a reader's), green with the cure. PLANT (the web's
+  address taken out): red on the three faces; taken out, the file's sha256 shown equal.
+- RUN BY NAME with the cure: the 61 test files that name the tab, with `sectionListLive`, `organicSectionList` and
+  `dossierFrameSwitch`: 56 of 64 files green, 12 cases red in 8 files, every one red the same on the tip without the
+  addresses (run there by name, the failure bodies diffed: equal but for the paths of the worktree), each the base's by an
+  earlier run: `dossierPhoneFloorAllViews` 2, `phoneChromeFloor.census` 2, `tailDisplayCivicBatch2` 1,
+  `dossierDeviceCeilings` 1, `organicHousesTowns` 2, `proseNumerics` 2, `styleShorthandLonghand.walker` 1,
+  `dossierWordsHold` 1. eslint on both files exit 0.
+- FOR THE ONE SIGNING (not minted here): the look's four stored pages of the Power tab
+  (`docs/samples/organic-craft/look-houses-power-{city,thorp}.html` and `look-houses-power-players-{city,thorp}.html`) gain the
+  addresses when next minted (the drift guard of the samples is red at the base already).
+
 ### SIGNED BY THE SEAT (N-96), F 2
 - `tests/lint/rawColorLiteral.test.js` `BUDGET`: 1,168 to 1,148, with its dated note. The cause: the twenty raw colour literals
   of the old Power tab's own code (its cards', chips' and bands' tints), all twenty in `src/components/new/tabs/PowerTab.jsx`
@@ -67,7 +90,8 @@ is kept.
 ### RESUME PLAN OF F 2 (a successor on another account starts here alone; it replaces F 1's below)
 1. Read COMMON-TWENTIETH.md, `prompts/START-TABS-SWITCH-F-2.txt` and its pointer `START-TABS-SWITCH-A-1.txt`, and every entry
    of the chair's file from T-33 on that names this seat or lane. `git fetch origin lane/switch-tabs-f-2026-12-14`; the tip is
-   the commit that carries this STATE. Units 1 to 3 above are done.
+   the commit that carries this STATE. Units 1 to 3 and T-34 point 3 (e) above are done. NEXT: the security folder by name
+   again, on the tip that carries the addresses (in batches; 234 files, the join's own two red alone), said in STATE.
 2. UNIT 4: at most four pictures of the new Power tab alone (T-32 point 3), in the site's own faces (Nunito and Lora,
    self-hosted, `document.fonts.check` asserted after `document.fonts.ready`), on this lane's tree, each looked at and said,
    under `pictures/` here. The maker's page from the real app (`npm run dev -- --mode e2e`, a stand-in sign-in as
