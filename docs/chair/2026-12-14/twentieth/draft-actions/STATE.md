@@ -8,7 +8,9 @@ form with the grant; S4 of (f) whole (the made draft's name where S1 put the sav
 reds; the close. DRAFT ACTIONS 6's RESUME PLAN point 3 binds as changed there: its (h) is NOT this lane's (DOSSIER GROUND 8's); the
 corner card is NEXT STEPS 2's; BOX FOLDS 1 folds the box and removes "Hide"; S3's line form usable by another host; no word changed.
 
-## WHERE THE LANE STANDS (DRAFT ACTIONS 7)
+## WHERE THE LANE STANDS (DRAFT ACTIONS 7): CLOSED AT THE SEAT'S LINE (21:05 UTC), at `e339d201f7cfa7bdcef31f15d6fb78c705f6879a` and this
+STATE-only commit above it. Nothing local and unpushed. A successor starts at the RESUME PLAN (DRAFT ACTIONS 7's), point 3 (i), once
+the chair has answered the S4 STOP (read the chair's file first).
 - S0, THE MERGE OF `lane/frame-words-2026-12-15` AT `0aae7c9e0ad1d141f6d66121394bc82b8a69bc82`: BUILT. Git's own merge, no meeting
   (it merged `e2e/edit-mode-verbs-in-the-box.spec.js` and `organic/DossierRail.jsx` itself). RUN ON THE MERGE: the eight test files
   that commit touched with `dossierBookmarks`, `dossierBookmarksSide`, `sectionListLive`, `dossierBarLive`: 143 of 143; browser
