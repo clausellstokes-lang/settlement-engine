@@ -466,8 +466,7 @@ B 4'S CENSUS: `tests/components/phoneChromeFloor.census.test.js` (red at the bas
   B's and is not opened.
 
 - THE ONE TONIGHT SHEET'S OWN BOXES (`components/TonightSheet.jsx`: the crisis card's edge and rubric stripe, the hooks'
-  edged cards, the people's left rule): a shared part the Table View also mounts, not opened by B 4 (5.2 hands it the
-  page's inks alone). Named for the chair: whose it is to rebuild.
+  edged cards, the people's left rule): RULED THIS LANE'S as unit 5.8 (the RESUME PLAN's step 5); not built at the stop.
 
 ## RESUME PLAN
 
@@ -475,12 +474,14 @@ LOOK PANELS B 4 STOPPED AT THE CHAIR'S LINE at 11:32 UTC on 2026-12-15 (the chai
 STATE for a successor on another account). Nothing lies local or unpushed. BUILT AND PUSHED, each alone, on
 `lane/look-panels-b-2026-12-15` (seated at `9201c8102e0269416c2b6d7487e128288973e9d8`):
 - 5.1 the frame `a15f1f2ca7de8f9ceea3e13f2b88729fe8fb9485`
-- 5.2 the Tonight block's inks `7fd97c22f0e2eebb1d17d65d1ff9d53e28f5f1b1`
-- 5.3 the state block, with the faith section's own head and line `8e7d293fd` (the commit after 5.2)
-- 5.4 the war `f02180ed2` (after 5.3)
-- 5.5 the DM's rites `fde4b55d2` (after 5.4)
+- 5.2 the Tonight block's inks `7fd97c22f8c346717389f7984f11ed836fd143ef` (CORRECTED: B 4 first wrote a sha it had
+  not read by name; this one is read by `git rev-parse`)
+- 5.3 the state block, with the faith section's own head and line `8e7d293fdb5f4e2b4a8f263b223f8698d72dc604`
+- 5.4 the war `f02180ed2b511516b61497a14bd9cb76d598c170`
+- 5.5 the DM's rites `fde4b55d2188a1ae2f390dd6b46d8480c164e468`
 - 5.6 the people `b6cbfe2f18ef56a4d98fd60be0d5e56c82731d2c`
-- this STATE's commit, the stop (after 5.6).
+- the stop `d938b073ce83f70a9f131c60f2fb161aededc0f9`; this STATE's commit after it (the chair's ruling below, read
+  after the stop, and the sha corrected).
 NEXT FOR A SUCCESSOR, IN ORDER:
 1. Read on `lane/chair-2026-11-08`: COMMON-TWENTIETH.md, `prompts/START-SUCCESSOR.txt`, `prompts/START-LOOK-PANELS-B-3.txt`
    and what it points to, and the chair's file from T-49 (points 12 and 13) to its newest entry (T-51 at this stop, and
@@ -505,8 +506,20 @@ NEXT FOR A SUCCESSOR, IN ORDER:
 4. THE CLOSE: `tests/lint` and `tests/design` whole once beside B 3's close figures (37 files, 75 cases red); the first
    paint old and new as B 3's close measured it (the screen is a lazy child of the saved page's chunk and loads the
    kit's sheets that chunk already loads, so no rise is expected; any rise is listed, never signed); STATE's close line.
-WORDS OF THE CHAIR'S THAT REACHED B 4 BY MESSAGE ALONE: only the stop itself (above). No ruling on 5.2's question (whose
-part `TonightSheet.jsx`'s own boxes are) reached B 4 before the stop.
+5. 5.8, `TonightSheet.jsx`'s OWN FORM (the chair's ruling below, whole), after 5.7 and before the close.
+WORDS OF THE CHAIR'S THAT REACHED B 4 BY MESSAGE ALONE (queued 11:00 UTC, read by B 4 after the stop, so not built):
+(a) 5.1 at `a15f1f2ca7de8f9ceea3e13f2b88729fe8fb9485` and 5.2 at `7fd97c22f8c346717389f7984f11ed836fd143ef` were READ by
+the chair (added lines: presentation alone), SIGNED and named to FIFTH JOIN B 2. Write no sha not just read by name.
+(b) RULED, B 4's question on `TonightSheet.jsx`'s own edged boxes and stripe, verbatim: "IT IS YOUR LANE'S PART, AS THE
+LAST UNIT OF PART 5 (call it 5.8), after the blocks you planned. THE FORM IS HANDED BY THE MOUNT: the sheet takes one prop
+of form; the session's screen hands the kit's form (no edged box, no stripe: the kit's eyebrow and hairline, the
+palette's roles as you now hand them); THE TABLE VIEW HANDS TODAY'S FORM AND DOES NOT MOVE in this unit, not by a pixel
+(its lantern look is a plate of its own; the chair looks at it on its own joined build before anything moves there).
+src/components/TonightSheet.jsx is granted to your lane for that one prop alone; NO WORD MOVES;
+src/components/TableView.jsx is opened only if the default cannot carry today's form, and then for the one prop alone;
+the printed and exported forms (pdf/sections/TonightAtTheTable.jsx, foundry/journalPages.js) and
+domain/summary/tonightSheet.js are not touched. Red first; the Table View's own cases green as before, byte for byte
+where they pin markup." Apart from (a), (b) and the stop, no word of the chair's reached B 4 by message alone.
 
 
 A successor on another account starts alone from here. LOOK PANELS B 3 (seated 09:30 UTC on 2026-12-15 at
