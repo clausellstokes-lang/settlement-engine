@@ -1,4 +1,4 @@
-SITE-PAGE LANDING 11 CLOSED: units 1 and 2 built (the chair's rulings X-3 point 4 (a) (i) to (vi); LANDING 9's unit 5, the one-pixel pairs and 390), the close made. OPEN, each the chair's: X-3 4 (a) (vii) (held for the owner), the five places of the form, the bare address's card in `index.html`. A successor starts at the RESUME PLAN under LANDING 11's section. (LANDING 10's first line was: SITE-PAGE LANDING 10: THE STRICT PASS'S UNIT A BUILT (part one at 293c8e20: the forty ruled lines, 23 rewritten and 5 gone built, 9 kept, 1 held, rows 32 and 33 not built and sent to the chair; parts two and three in the next commit: the rest of the table, the member's face, the second pen, the floor of letters, two pictures). NEXT: LANDING 9's units 5 and 6 (the page's form). A successor starts at the RESUME PLAN at this file's foot. (LANDING 9's first line was: SITE-PAGE LANDING 9 STOP AT ITS LINE AFTER UNIT 4.))
+SITE-PAGE LANDING 11 CLOSED: units 1 and 2 built (the chair's rulings X-3 point 4 (a) (i) to (vi); LANDING 9's unit 5, the one-pixel pairs and 390), the close made. Unit 1b (the chair's ruling of 18:54 UTC: the bare address's three descriptions) built after the close. OPEN, each the chair's: X-3 4 (a) (vii) (held for the owner), the five places of the form. A successor starts at the RESUME PLAN under LANDING 11's section. (LANDING 10's first line was: SITE-PAGE LANDING 10: THE STRICT PASS'S UNIT A BUILT (part one at 293c8e20: the forty ruled lines, 23 rewritten and 5 gone built, 9 kept, 1 held, rows 32 and 33 not built and sent to the chair; parts two and three in the next commit: the rest of the table, the member's face, the second pen, the floor of letters, two pictures). NEXT: LANDING 9's units 5 and 6 (the page's form). A successor starts at the RESUME PLAN at this file's foot. (LANDING 9's first line was: SITE-PAGE LANDING 9 STOP AT ITS LINE AFTER UNIT 4.))
 
 Seat: SITE-PAGE LANDING 9, a builder of the twentieth chair. Branch `lane/site-page-landing-2026-12-08`.
 Start file: `docs/chair/2026-12-14/twentieth/prompts/START-SITE-PAGE-LANDING-9.txt` on the chair's record at
@@ -340,6 +340,25 @@ build: exit 0. eslint: 0.
 
 SIGNED BY THE SEAT (N-96 (b)): the narrated passage's 16 to 15, a pair the RESUME PLAN did not name, read as one job
 with the sample's italic prose.
+
+### UNIT 1b, THE CHAIR'S RULING BY MESSAGE AT 18:54 UTC (built 18:56 to 19:10 UTC)
+
+THE RULING: X-3 4 (a) (iv) means the landing's description wherever it is served; in `index.html` the three description
+values (plain, og, twitter) take the ruled words to the letter, no other byte of that file changes (signed for those
+three values alone); a case proves the three equal the view's description in `src/lib/seo.js`. ACCEPTED at the same
+time: unit 1 at `bd3b0316`. AND NEWER THAN THE SEATING MESSAGE (X-5 point 1): the fold's mark is turned, an OPEN part
+shows the DOWN-pointing small triangle, a FOLDED part the UP-pointing one, never sideways. The landing draws no fold's
+mark (its chevron left in LANDING 9's unit 4).
+
+BUILT: the three values, old "Most generators roll on a table. This one simulates. First settlement or hundredth: the
+pieces explain each other." beside new "Forge a settlement for your tabletop RPG: its economy, factions, people and
+history. Free, no account needed." No pin held the old words (the two look-alike heads in `prerenderRoutes` and
+`doorsCuresSearchLines` are fixtures of their own, not `index.html`). RED FIRST: the case "the bare address carries
+the landing's description" (`tests/lib/seo.test.js`), red on the old `index.html`, green on the cure. The build: exit
+0, the served `dist/index.html` carries the ruled words. NAMED AFTER: `seo`, `prerenderRoutes`, `fontsAndMeta`,
+`injectGalleryMeta`, `metaShell`, `vendorPdfLazy`, `firstPaintNonJs`, `bootSmoke`, `doorsCuresSearchLines`: green.
+`generationWorkerLazy`: 1 red (the worker 2,937,578 B over its 2,579,708 ceiling), THE SAME FILE AND FIGURE on the
+seating tip's own build (`371316b3`, the worker `generation.worker-zodzGzo8.js` byte-equal): the base's own.
 
 ### RESUME PLAN (a successor starts here)
 
