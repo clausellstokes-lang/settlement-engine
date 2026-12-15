@@ -81,8 +81,11 @@ export function svg(p, flood = '#fff') {
 }
 
 /** A paper outline's ring: the image is sliced and drawn ONLY past the box (its sides and its foot; nothing above it and
- *  nothing over it), so the box's own ground stays its own. The slice in the image's px, the widths and outsets in px. */
-const ring = (l, r, b) => `--wash-paper-slice: 0 ${r} ${b} ${l}; --wash-paper-band: 0 ${r}px ${b}px ${l}px;`;
+ *  nothing over it), so the box's own ground stays its own, and over the box's one edge pixel, which keeps no line
+ *  (`--wash-paper-reach`, the outset; `--wash-paper-band`, the widths, one pixel deeper; `--wash-paper-slice`, the
+ *  slice in the image's px, as deep as the widths). */
+const ring = (l, r, b) => `--wash-paper-slice: 0 ${r + 1} ${b + 1} ${l + 1}; --wash-paper-band: 0 ${r + 1}px ${b + 1}px ${l + 1}px; `
+  + `--wash-paper-reach: 0 ${r}px ${b}px ${l}px;`;
 
 /** The outline of one name: its parameters, both masks, and the stylesheet the product imports. */
 export function outline(name) {
