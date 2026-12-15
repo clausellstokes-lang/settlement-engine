@@ -34,7 +34,7 @@ import { VoicesAudience, loadVoices } from '../../src/components/primitives/Card
 import EconomicsLedger, { LEDGER_HEADS } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { SectionHead, GroupLabel } from '../../src/components/organic/Devices.jsx';
-import SectionList, { JUMP_LABEL, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, entriesIn, headsIn, groupsIn, runsIn, markOf } from '../../src/components/organic/SectionList.jsx';
+import SectionList, { JUMP_LABEL, TOP_LABEL, TOP_HREF, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, entriesIn, headsIn, groupsIn, runsIn, markOf } from '../../src/components/organic/SectionList.jsx';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
 import { MARK_SOURCE } from '../../src/components/organic/samples/look/LookSectionList.jsx';
 import { FACE_STATES, pagesOf } from './lookPatternGuard.js';
@@ -98,7 +98,8 @@ async function mountLedger(rec, state, names = LEDGER_NAMES) {
     </VoicesAudience>,
   );
 }
-const listOf = (c) => [...c.querySelectorAll('nav.lk-sl-list a')].map((a) => ({ href: a.getAttribute('href'), words: a.textContent, current: a.getAttribute('aria-current') }));
+// the section entries; the list's first entry "Top" (X-2 point 3 (b) (ii)) is read apart, by its own arm in R1
+const listOf = (c) => [...c.querySelectorAll('nav.lk-sl-list li:not(.lk-sl-list__top) a')].map((a) => ({ href: a.getAttribute('href'), words: a.textContent, current: a.getAttribute('aria-current') }));
 const frame = () => new Promise((r) => window.requestAnimationFrame(() => setTimeout(r, 0)));
 const scrollTo = async (y) => { Object.defineProperty(window, 'scrollY', { configurable: true, value: y }); await act(async () => { window.dispatchEvent(new window.Event('scroll')); await frame(); }); };
 /** The geometry jsdom does not lay out: each addressed element's top on the screen (by id), the row's foot at 41 px. */
@@ -167,12 +168,15 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     });
     expect(printed.map((h) => h.textContent).filter((w) => /\d/.test(w))).toEqual([expect.stringMatching(/^Economic flows \(\d+ active\)$/), expect.stringMatching(/^Shadow economy: \d+% of trade unrecorded$/)]);
     expect(container.querySelectorAll('nav.lk-sl-list ol ol, nav.lk-sl-list ul').length).toBe(0);
-    expect(container.querySelector('nav.lk-sl-list').textContent).toBe(list.map((e) => e.words).join(''));
+    expect(container.querySelector('nav.lk-sl-list').textContent).toBe(TOP_LABEL + list.map((e) => e.words).join(''));
+    const top = container.querySelector('nav.lk-sl-list ol > li:first-child a');
+    expect([top.textContent, top.getAttribute('href'), top.getAttribute('aria-current')]).toEqual(['Top', TOP_HREF, null]);
     const jumps = container.querySelectorAll('.lk-sl-jump');
     expect(jumps.length).toBe(1);
     expect(jumps[0].querySelector('label .lk-sl-jump__label').textContent).toBe(JUMP_LABEL);
-    expect([...jumps[0].querySelectorAll('option')].map((o) => o.textContent)).toEqual(list.map((e) => e.words));
-    expect(jumps[0].textContent).toBe(JUMP_LABEL + list.map((e) => e.words).join(''));
+    expect([...jumps[0].querySelectorAll('option')].map((o) => o.textContent)).toEqual([TOP_LABEL, ...list.map((e) => e.words)]);
+    expect(jumps[0].querySelector('select').value).not.toBe(TOP_HREF);
+    expect(jumps[0].textContent).toBe(JUMP_LABEL + TOP_LABEL + list.map((e) => e.words).join(''));
     expect(JUMP_LABEL).toBe('Jump to'); // the sample's words, on the owner's veto list since DOSSIER-LOOK 6
   });
 
@@ -374,7 +378,7 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
     places({});
     const { container } = await mount(<SectionList name="Hand"><Long /></SectionList>);
     await scrollTo(0);
-    for (const a of container.querySelectorAll('nav.lk-sl-list a')) expect(a.getAttribute('href')).toMatch(/^#hand-head-\d$/);
+    for (const a of container.querySelectorAll('nav.lk-sl-list li:not(.lk-sl-list__top) a')) expect(a.getAttribute('href')).toMatch(/^#hand-head-\d$/);
     const fold = container.querySelector('#hand-fold');
     expect(fold.open).toBe(false);
     await act(async () => { container.querySelector('nav.lk-sl-list a[href="#hand-head-5"]').click(); await new Promise((r) => setTimeout(r, 5)); });
@@ -528,7 +532,7 @@ function listFaultsOn(container, ownerHeads) {
   const printed = [...container.querySelectorAll('.lk-sl-column h2.lk-sechead__text[id]')].map((h) => h.id);
   const want = printed.length >= LIST_MIN ? printed.map((i) => `#${i}`) : [];
   const list = listOf(container);
-  const options = [...container.querySelectorAll('.lk-sl-jump option')].map((o) => o.value);
+  const options = [...container.querySelectorAll('.lk-sl-jump option')].map((o) => o.value).filter((v) => v !== TOP_HREF);
   if (JSON.stringify(list.map((e) => e.href)) !== JSON.stringify(want)) faults.push(`entries ${JSON.stringify(list.map((e) => e.href))}, the page's heads ${JSON.stringify(want)}`);
   if (JSON.stringify(options) !== JSON.stringify(want)) faults.push(`options ${JSON.stringify(options)}, the page's heads ${JSON.stringify(want)}`);
   for (const e of list) {

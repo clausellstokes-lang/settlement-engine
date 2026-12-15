@@ -36,6 +36,10 @@ import './sectionList.css';
 
 /** The label of the select (the sample's words, on the owner's veto list since DOSSIER-LOOK 6). */
 export const JUMP_LABEL = 'Jump to';
+/** The list's first entry, the page's very top (X-2 point 3 (b) (ii)): never the current entry. Its address is the one the
+ * browser itself reads as the document's top (`#top`, no element carries it). */
+export const TOP_LABEL = 'Top';
+export const TOP_HREF = '#top';
 /** R9 · a tab prints the list when it prints this many section heads (or group labels) or more. */
 export const LIST_MIN = 4;
 /** R12 · a tab lists its category runs only with this many categories and this many houses or more. */
@@ -235,6 +239,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
 
   const onChoose = (e) => {
     const value = e.target.value;
+    if (value === TOP_HREF) { toTop(); return; }
     const id = value.slice(1);
     const k = ids.indexOf(id);
     if (k < 0) return;
@@ -246,10 +251,25 @@ export default function SectionList({ name, names = null, rail = null, more = nu
     setMarked(current());
   };
 
+  /** "Top": the page goes to its very top as the list's own jumps move (the page's own scroll behaviour, so reduced motion is
+   * honoured), the address unchanged, and the keyboard's focus goes to the selected tab of the panel the list stands in. */
+  const toTop = () => {
+    st.current.pick = -1;
+    window.scrollTo(0, 0);
+    const panel = rootRef.current?.closest('[role="tabpanel"]');
+    const by = panel?.getAttribute('aria-labelledby');
+    const tab = (by && document.getElementById(by))
+      || (panel?.id && document.querySelector(`[role="tab"][aria-selected="true"][aria-controls="${panel.id}"]`))
+      || document.querySelector('[role="tab"][aria-selected="true"]');
+    tab?.focus({ preventScroll: true });
+  };
+  const onTop = (e) => { e.preventDefault(); toTop(); };
+
   const at = Math.min(marked, Math.max(0, entries.length - 1));
   const list = listed ? (
     <nav className="lk-sl-list" aria-label={name}>
       <ol className="lk-sl-list__entries">
+        <li className="lk-sl-list__top"><a href={TOP_HREF} onClick={onTop}>{TOP_LABEL}</a></li>
         {entries.map((h, i) => (
           <li key={h.id}><a href={`#${h.id}`} aria-current={i === at ? 'location' : undefined} onClick={() => onEntry(h.id)}>{h.words}</a></li>
         ))}
@@ -267,6 +287,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
                 <span className="lk-sl-jump__label">{JUMP_LABEL}</span>
                 <span className="lk-sl-jump__field">
                   <select id={selectId} className="lk-sl-select" value={`#${entries[at].id}`} onChange={onChoose}>
+                    <option value={TOP_HREF}>{TOP_LABEL}</option>
                     {entries.map((h) => <option key={h.id} value={`#${h.id}`}>{h.words}</option>)}
                   </select>
                 </span>

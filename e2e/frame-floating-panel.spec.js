@@ -93,13 +93,12 @@ test.describe('NOTHING TO SHOW, NO MARGIN; THE PANEL AT REST OVER NO LETTER, PIN
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(page.locator('.lk-dr > details')).toHaveJSProperty('open', true);
+    // its spot is the dark bar's foot at scroll 0 (X-2 point 3 (b); DRAFT ACTIONS 6, S2: replaced from the pin's own top)
+    const dock = await page.evaluate(() => Math.max(...[...document.querySelectorAll('[data-dark-bar]')].map((b) => b.getBoundingClientRect().bottom)));
     await page.evaluate(() => window.scrollTo(0, 700));
     await page.waitForTimeout(400);
-    const { top, dock } = await page.evaluate(() => ({
-      top: document.querySelector('.lk-dr').getBoundingClientRect().top,
-      dock: parseFloat(getComputedStyle(document.querySelector('.lk-dr-pin')).top),
-    }));
-    if (Math.abs(top - dock) > 1) faults.push(`the panel scrolled 700: its top ${Math.round(top)}, the header's foot ${Math.round(dock)}`);
+    const top = await page.evaluate(() => document.querySelector('.lk-dr').getBoundingClientRect().top);
+    if (Math.abs(top - dock) > 1) faults.push(`the panel scrolled 700: its top ${Math.round(top)}, the bar's foot at rest ${Math.round(dock)}`);
     expect(faults).toEqual([]);
   });
 });

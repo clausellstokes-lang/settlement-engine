@@ -65,7 +65,7 @@ describe('WizardOutputToolbar layering + controls', () => {
     cleanup();
     render(<><ForgeAgain handleGenerate={() => {}} /><NewDraft handleNewSettlement={() => {}} /></>);
     expect(screen.getByRole('button', { name: /forge again/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /new draft/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /start over/i })).toBeTruthy();
   });
 
   // THE BAR NO LONGER STICKS OR FLOATS (the owner's word of 2026-12-15; DOSSIER GROUND 6, its point 1). These two cases

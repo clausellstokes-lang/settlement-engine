@@ -28,6 +28,7 @@ export default function SettlementDetailActions({
   imageExporting, onExportImage,
   shareOpen, onToggleShare, galleryPublished,
 }) {
+  void galleryPublished; // the share control's one word in every state (FRAME WORDS 1, W11)
   // Pre-launch lockout (lib/launchGate.js): only the non-subscriber "Edit (Cartographer)"
   // variant is a purchase (it opens the pricing modal), so only it renders disabled
   // with the Available at launch pill until purchases open. A premium editor's
@@ -89,9 +90,9 @@ export default function SettlementDetailActions({
           size="sm"
           aria-pressed={shareOpen}
           onClick={onToggleShare}
-          title="Publish this dossier to the public gallery, or manage its listing."
+          title="List it in the Gallery, or make a link for your players."
         >
-          {shareOpen ? 'Close Gallery' : (galleryPublished ? 'Edit Gallery Listing' : 'Share to Gallery')}
+          Share
         </Button>
       )}
     </>

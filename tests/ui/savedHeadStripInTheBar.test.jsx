@@ -22,9 +22,10 @@ afterEach(() => cleanup());
 describe('the head strip\'s two states, in the bar', () => {
   test('the owner\'s face: "Raw" with its hint, and "Edited · 2" with its hint', () => {
     const { container } = render(<DossierBar {...OWNER} narrated={false} editedCount={2} />);
-    // positive control: the bar is the owner's (its way back is drawn) and holds the name
+    // positive control: the bar holds the name; the owner's face (the band) is proved by "Edited · 2" below. No way back is drawn
+    // (X-2 point 3 (a); re-aimed, DRAFT ACTIONS 6)
     expect(container.textContent).toContain('Erdenkul');
-    expect(container.textContent).toContain('Library');
+    expect(container.textContent).not.toContain('Library');
     const raw = byText(container, 'Raw');
     expect(raw).toHaveLength(1);
     expect(raw[0].getAttribute('title')).toBe('No narrative');

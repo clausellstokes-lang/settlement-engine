@@ -455,20 +455,6 @@
     "5b92ba2cefa187e6"
    ]
   ],
-  "src/components/generate/nextSteps.js": [
-   [
-    "house: library",
-    "after-base: site-library-2026-12",
-    "Save to Library",
-    "d8e0a9cad5af7690"
-   ],
-   [
-    "house: library",
-    "after-base: site-library-2026-12",
-    "Your library is full. Free a slot or upgrade.",
-    "7671c54548e747fa"
-   ]
-  ],
   "src/components/home/LandingArtifacts.jsx": [
    [
     "smith",

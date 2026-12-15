@@ -222,32 +222,15 @@ describe('product copy: the pipeline rail states no step count (dom-4)', () => {
     expect(labelled.length).toBeLessThan(registered.length);
   });
 
-  it('the onboarding coach counts no steps', () => {
-    const coach = enJs.match(/coach:\s*\{([\s\S]*?)\n {4}\},/);
-    expect(coach, 'src/copy/en.js must carry the onboarding coach block').toBeTruthy();
-    const counted = [...coach[1].matchAll(
-      new RegExp(`\\b(?:\\d+|${WORD_NUMBERS})\\s+steps\\b`, 'gi'),
-    )].map((m) => m[0]);
-    expect(
-      counted,
-      'the onboarding coach states a step count. The rail renders the labelled steps a'
-      + ' particular run produced, so no fixed number is true for every reader — say'
-      + ` "the steps the engine took", as the same file already does elsewhere: ${counted.join(', ')}`,
-    ).toEqual([]);
-  });
+  // RETIRED BY NAME (NEXT STEPS 2): "the onboarding coach counts no steps" and "the coach block the absence arm reads is
+  // live". The coach block of src/copy/en.js carried only the card of next steps' worded button ("Done") and left with
+  // the card (the owner's word of 2026-12-15); no coach copy stands to count in.
 
   it('CONTROL: the counter reads the exact prose that was wrong', () => {
     const re = new RegExp(`\\b(?:\\d+|${WORD_NUMBERS})\\s+steps\\b`, 'gi');
     expect('the rail shows the fourteen steps the engine took'.match(re)).toEqual(['fourteen steps']);
     expect('a 22 steps pipeline'.match(re)).toEqual(['22 steps']);
     expect('the steps the engine took'.match(re)).toBeNull();
-  });
-
-  it('the coach block the absence arm reads is live (the absence arm is not vacuous)', () => {
-    // The rail's promise left as dead copy (the nineteenth chair's ruling (r)); the block the arm counts in still
-    // carries the card's worded button.
-    const coach = enJs.match(/coach:\s*\{([\s\S]*?)\n {4}\},/);
-    expect(coach?.[1]).toMatch(/dismiss:\s*'Done'/);
   });
 });
 

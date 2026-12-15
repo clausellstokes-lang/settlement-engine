@@ -6,7 +6,7 @@
  * the dossier's margin and the page's column beside them. (b) JUST THAT COLUMN IS SHORTENED: the panel is as tall as what it
  * holds, and nothing else paints paper in the margin: while the margin stands the frame says so and hands the dossier's card the
  * head's depth and the margin's width, and the card paints its paper round the head and the column alone. (c) FROZEN: pinned
- * under the site's header to the sheet's foot. (f) OPEN AT REST, with "Hide", remembered by the key that exists. (g) NOTHING TO
+ * under the site's header to the sheet's foot. (f) OPEN AT REST, each part folding by its own line, remembered by one key (BOX FOLDS 1). (g) NOTHING TO
  * SHOW, NO MARGIN. And THE CARD'S CLIP (T-24 point 2 (c)): a class whose one rule says `hidden` and then `clip`. The widths, the
  * paint and the pin in a real browser: e2e/dossier-bookmarks.spec.js.
  */
@@ -24,7 +24,7 @@ const css = (p) => readFileSync(resolve(ROOT, p), 'utf-8').replace(/\/\*[\s\S]*?
 const LIST_CSS = css('src/components/organic/sectionList.css');
 const RAIL_CSS = css('src/components/organic/dossierRail.css');
 const CARD_SRC = readFileSync(resolve(ROOT, 'src/components/OutputContainer.jsx'), 'utf-8');
-const KEY = 'sf:dossier:rail';
+const KEY = 'sf:dossier:folds'; // BOX FOLDS 1 (F5): the folds' key, in place of `sf:dossier:rail`
 // THE BOX'S BLOCK (THE EQUAL BANDS, the chair's message of 04:15 UTC on 2026-12-15, point (d)): the box asks a frame of 51rem at a
 // window of 80rem, so its desk form stands in a block of its own (re-aimed by FIRST SCREEN 5 from the list's 60rem block)
 const AT = RAIL_CSS.indexOf('@container lkdr (min-width: 51rem)');
@@ -97,7 +97,7 @@ describe('(a), (b), (c), (g): THE SHEETS', () => {
   // and fits above the footer strip's top (e2e/bookmarks-one-spot.spec.js holds it on the page).
   test('(b) AS SHORT AS WHAT IT HOLDS, (c) FROZEN: the pin stands at the sheet\'s start, the box as tall as what it holds, pinned under the dark bar\'s foot (else the site\'s header) to the sheet\'s foot', () => {
     expect(DESK).toMatch(/\.lk-dr-pin \{[^}]*align-self: start;[^}]*--_bm-rest: var\(--lk-bm-rest, var\(--lk-bm-top, var\(--lk-sl-dock\)\)\); --_bm-floor: var\(--sf-footer-inset, 0px\);[^}]*position: sticky; top: var\(--_bm-rest\);/);
-    expect(DESK).toMatch(/--_bm-spot: clamp\(max\(var\(--lk-bm-top, var\(--lk-sl-dock\)\), var\(--lk-bm-card, 0px\)\), 100vh - var\(--_bm-floor\) - var\(--lk-bm-h, 0px\), var\(--_bm-rest\)\);/);
+    expect(DESK).toMatch(/--_bm-spot: clamp\(max\(var\(--lk-bm-top, var\(--lk-sl-dock\)\), var\(--lk-bm-card, 0px\)\), 100vh - var\(--_bm-floor\) - var\(--lk-bm-h, 0px\), var\(--lk-bm-at, var\(--_bm-rest\)\)\);/); // the spot at the bar's foot (X-2 point 3 (b); S2)
     expect(DESK).toMatch(/\.lk-dr \{[^}]*max-height: calc\(100vh - var\(--_bm-floor\) - var\(--_bm-spot\)\);/);
     expect(DESK).not.toMatch(/\.lk-dr \{[^}]*height: 100%/);
   });
@@ -146,13 +146,13 @@ describe('(b), (f), (g): THE PART SAYS WHERE ITS MARGIN STANDS', () => {
     laidOut();
     device();
     const { container: c } = await mount(inCard({ owner: false }));
-    expect(c.querySelectorAll('.lk-dr .lk-sl-list a')).toHaveLength(5);
+    expect(c.querySelectorAll('.lk-dr .lk-sl-list a')).toHaveLength(6); // five sections and "Top" first (X-2 point 3 (b) (ii))
     expect(c.querySelector('.lk-dr__actions')).toBeNull();
     expect(frame(c).classList.contains('lk-dr-frame--box')).toBe(true);
   });
-  // RE-AIMED BY FIRST SCREEN 5: hidden, the box's open form no longer stands (its head line shut, which the sheet's hidden rule reads:
-  // the ribbon alone); the frame still says the box stands, so the sheet keeps its width; the card is handed nothing.
-  test('(f) "Hide" FOLDS THEM TO THE RIBBON: the box\'s open form no longer stands and the card is handed nothing; the word written as before; a press opens them again', async () => {
+  // RE-AIMED BY FIRST SCREEN 5, AND BY BOX FOLDS 1 (the chair's N-96 signature for that unit): "Hide" and the ribbon are gone; the
+  // sections' own line folds them; the frame still says the box stands, so the sheet keeps its width; the card is handed nothing.
+  test('(f) "Jump to" FOLDS THE SECTIONS: the frame still says the box stands and the card is handed nothing; the word written; a press opens them again', async () => {
     laidOut();
     const calls = device();
     const { container: c } = await mount(inCard());
@@ -162,13 +162,13 @@ describe('(b), (f), (g): THE PART SAYS WHERE ITS MARGIN STANDS', () => {
     expect(painted(c)).toEqual(['', '']);
     await act(async () => { fireEvent.click(c.querySelector('.lk-dr > details > summary')); });
     expect(opened(c)).toBe(true);
-    expect(calls.filter(([op, k]) => op !== 'get' && k === KEY)).toEqual([['set', KEY, 'shut'], ['remove', KEY]]);
+    expect(calls.filter(([op, k]) => op !== 'get' && k === KEY)).toEqual([['set', KEY, 'sections'], ['remove', KEY]]);
   });
-  test('(f) REMEMBERED: a device that holds `shut` opens the maker\'s page folded, with no margin', async () => {
+  test('(f) REMEMBERED: a device that holds `both` opens the maker\'s page with both parts folded, with no margin', async () => {
     laidOut();
-    device('shut');
+    device('both');
     const { container: c } = await mount(inCard());
-    expect(c.querySelector('.lk-dr > details').open).toBe(false);
+    expect([...c.querySelectorAll('.lk-dr details[data-part]')].map((d) => [d.dataset.part, d.open])).toEqual([['sections', false], ['actions', false]]);
     expect(frame(c).classList.contains('lk-dr-frame--margin')).toBe(false);
   });
   test('(g) NOTHING TO SHOW: no pin, no margin, nothing handed to the card', async () => {
