@@ -127,8 +127,8 @@ const COVERED = [
   // THE PROVING TWIN of EconomicsTab.jsx (F2; the chair's ruling of 2026-12-05 20:57 UTC: the twin's rows carry the live
   // tab's classification for the same read, no exemption): unrouted until the switch, it renders the same note leaf.
   'src/components/organic/proving/EconomicsLedger.jsx',
-  // T1-14 (2026-10-30, chair ruling 5): the Institutions tab renders the Services tab's own rows and note.
-  'src/components/new/tabs/InstitutionsTab.jsx',
+  // T1-14 (2026-10-30, chair ruling 5): the Institutions tab renders the Services tab's own rows and note. ITS ROW LEFT at the
+  // tab's switch (TABS SWITCH D 1): its one read moved to institutionsHelpers.js (FROZEN_DEFERRED below); it still renders the note.
   'src/components/new/tabs/ServicesTab.jsx',
   'src/components/session/SessionMode.jsx',
 ];
@@ -166,6 +166,10 @@ const FROZEN_DEFERRED = {
   // mirrored for the ledger only, "exists until the switch"; the live tab's reads are COVERED in that tab, the twin's here.
   'src/components/organic/proving/economicsView.js':
     'Renders nothing: the live Economics tab\'s inline derivations mirrored unchanged for the proving ledger (EconomicsLedger.jsx, COVERED: it renders the note leaf as the live tab does); it goes at the switch with the doubling.',
+  // THE INSTITUTIONS TAB'S HELPERS LEAF (TABS SWITCH D 1, at the tab's switch, T-19 point 2 (b)): moved byte for byte out of
+  // InstitutionsTab.jsx, which re-exports them and renders the note leaf.
+  'src/components/new/tabs/institutionsHelpers.js':
+    'Renders nothing: the Institutions tab\'s record reads (the houses joined to their services, a house\'s state, its badge, the roster\'s powers) MOVED byte for byte out of InstitutionsTab.jsx at the tab\'s switch to break an import cycle; the tab renders the note leaf (EconomyFreshnessNote) for what it prints.',
   // SW-B7b PROJECTION (STYLE-RULINGS-2 B10(a)): neither renders; the tabs that render their answers carry the claim.
   'src/components/new/deskHostArgs.js':
     'Renders nothing: the desk hosts\' arguments (the food balance, the granary outlook, the flow drift, the impaired house) EXTRACTED from EconomicsTab and ServicesTab so the tab and the public prose composer derive them once; those tabs carry the freshness claim for what they print.',
