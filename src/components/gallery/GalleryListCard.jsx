@@ -15,12 +15,18 @@ import GalleryImage from './GalleryImage.jsx';
  * Top to bottom: the picture (it opens the dossier, as today), the name (opens it), the facts line, the lines a
  * listing prints only when it has them (the curated and unlisted marks, laid over the picture before, now here) (its marks, its description, its tags as one plain line, its readers'
  * reactions), and the foot: the vote control (the count's one printing: the gold badge over the picture is cut),
- * the views, the comments, Share. The date is cut from the card (it stays on the town's own page).
+ * the views, the comments, Copy link, in one row at every card width. The date is cut from the card (it stays on the town's own page).
  *
  * Every figure comes from where the card drew it: the tile from the server (src/lib/gallery.js), the counts in words
  * from galleryUtils (`voteCountLabel`, `formatNumber`, `populationLabel`), the reactions' names from
  * data/galleryReactionVocab.js, the living-world figure from lib/galleryAliveness.js.
  */
+
+// A count with its word, as printed: one reads as one ('1 view', '1 comment'), every other count as before.
+function counted(value, one, many) {
+  const figure = formatNumber(value);
+  return `${figure} ${figure === '1' ? one : many}`;
+}
 
 // The card's digest of reactions: the same top three the card printed (GalleryReactionChips' summary).
 const SUMMARY_LIMIT = 3;
@@ -50,10 +56,15 @@ const BARE = {
   whiteSpace: 'normal',
 };
 
+// The foot's 'Copy link' drawn as a word, without the small button's inline padding, so the foot holds one row at
+// every card width (SITE-PAGE GALLERY 11, unit (d)); its height, target and handler are the primitive's.
+const AS_WORD = { paddingInline: 0 };
+
 /**
  * The vote control: VoteButton's behaviour to the letter (its pressed state, its spoken name and title, its
- * handler, its disabled state, its 44 px target), on the product's plain face; the voted state told by weight and a
- * rule (`.gx-vote[aria-pressed="true"]`), never by a hue of its own.
+ * handler, its disabled state, its 44 px target), on the product's plain face. It prints the small up-pointing
+ * triangle and the count as a figure (X-4 point 2 (j), SITE-PAGE GALLERY 11 unit (e)); the voted state told by weight,
+ * a rule and the triangle in the page's own gold (`.gx-vote[aria-pressed="true"]`).
  */
 function ListVoteButton({ count = 0, voted = false, disabled = false, onClick }) {
   const votes = Math.max(0, Number(count) || 0);
@@ -74,7 +85,8 @@ function ListVoteButton({ count = 0, voted = false, disabled = false, onClick })
         onClick?.();
       }}
     >
-      <span className="gx-vote-n">{voteCountLabel(votes)}</span>
+      <span className="gx-vote-mark" aria-hidden="true">▴</span>
+      <span className="gx-vote-n">{votes}</span>
     </Button>
   );
 }
@@ -139,10 +151,10 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
         )}
         <div className="gx-line gx-foot">
           <ListVoteButton count={item.netVotes} voted={item.voted} disabled={voting} onClick={() => onVote(item)} />
-          <span>{formatNumber(item.viewCount)} views</span>
-          <span>{formatNumber(item.commentCount)} comments</span>
-          <Button variant="ghost" size="sm" onClick={onShare} title="Share this dossier">
-            {shared ? 'Copied' : 'Share'}
+          <span>{counted(item.viewCount, 'view', 'views')}</span>
+          <span>{counted(item.commentCount, 'comment', 'comments')}</span>
+          <Button variant="ghost" size="sm" onClick={onShare} style={AS_WORD}>
+            {shared ? 'Copied' : 'Copy link'}
           </Button>
         </div>
       </div>

@@ -78,6 +78,13 @@ describe('GalleryHubPage', () => {
     // The crawl mesh: sibling hubs as REAL anchors (crawlable hrefs).
     const mesh = screen.getByRole('navigation', { name: /more gallery collections/i });
     expect(mesh.querySelectorAll('a[href^="/gallery/"]').length).toBe(14); // 15 − self
+    // The mesh's links print the value alone (the chair's ruling of P2, SITE-PAGE GALLERY 9): "Town", not
+    // "Town Settlements"; the two named collections keep their names; the hub's own title is not changed (above).
+    const words = [...mesh.querySelectorAll('a')].map(a => a.textContent.trim());
+    expect(words).toContain('Town');
+    expect(words).toContain('Settlements at War');
+    expect(words).toContain('The Most Alive Worlds');
+    expect(words.filter(w => / Settlements$/.test(w))).toEqual([]);
     // The head upgrade fired with this hub.
     expect(mocks.seo.setGalleryHubMeta).toHaveBeenCalledWith(
       expect.objectContaining({ path: '/gallery/terrain/forest' }),

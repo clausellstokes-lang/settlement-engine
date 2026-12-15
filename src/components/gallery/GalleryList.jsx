@@ -3,7 +3,6 @@ import { useRef, useState } from 'react';
 import { t } from '../../copy/index.js';
 import { isGuidanceDismissed, markGuidanceDismissed } from '../../lib/guidance.js';
 import Button from '../primitives/Button.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import { activeFilterCount } from './galleryUtils.js';
 import GalleryListCard from './GalleryListCard.jsx';
 import GallerySidebar, { appliedValues } from './GallerySidebar.jsx';
@@ -151,13 +150,19 @@ export default function GalleryList({
                   filter state. */}
               {(isFiltered || invited) && (
                 <div className="gx-notice-row">
-                  <p>{isFiltered ? t('gallery.emptyFilteredBody') : t('gallery.emptyBody')}</p>
+                  <p>{isFiltered ? t('gallery.emptyFilteredBody') : t('gallery.emptyTitle')}</p>
+                  {/* The dismiss prints its word (T-42 point 4 (c), ruled for this page at T-45 point 2 (d)): the
+                      shortest plain word its spoken name begins with, in the applied line's quiet link form; the
+                      spoken name unchanged by one letter. */}
                   {!isFiltered && (
-                    <IconButton
-                      glyph="×" size="sm" tone="ghost"
-                      label="Dismiss the gallery invitation"
+                    <Button
+                      variant="ghost" size="sm" style={LINK}
+                      aria-label="Dismiss the gallery invitation"
+                      title="Dismiss the gallery invitation"
                       onClick={() => { markGuidanceDismissed('gallery_empty_invitation'); setInvited(false); }}
-                    />
+                    >
+                      Dismiss
+                    </Button>
                   )}
                 </div>
               )}

@@ -223,9 +223,13 @@ export const VIEW_GROUNDS = Object.freeze({
     section: Object.freeze({ wash: 'compendium', width: 'working' }),
     entry: Object.freeze({ wash: 'compendium', width: 'working' }),
   }) }),
-  // The Gallery's list (SITE-PAGE GALLERY 3) and the public frame on the dossier's wash (DOSSIER GROUND 1, above); a hub
-  // keeps today's ground. One entry for both sides' pages (FIFTH JOIN 14 merge 74).
-  gallery: Object.freeze({ pages: Object.freeze({ list: Object.freeze({ wash: 'gallery', width: 'working' }), frame: DOSSIER }) }),
+  // The Gallery's list (SITE-PAGE GALLERY 3) and its hubs (SITE-PAGE GALLERY 10, the hubs' form: the list's outline at
+  // the working width); the public frame on the dossier's wash (DOSSIER GROUND 1, above). One row for both sides' pages.
+  gallery: Object.freeze({ pages: Object.freeze({
+    list: Object.freeze({ wash: 'gallery', width: 'working' }),
+    hub: Object.freeze({ wash: 'gallery', width: 'working' }),
+    frame: DOSSIER,
+  }) }),
 });
 
 const DEFAULT_BG = 'create';
