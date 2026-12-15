@@ -1,0 +1,144 @@
+/**
+ * THE BOOKMARKS OF THE DOSSIER AS A BOX OUTSIDE THE SHEET (FIRST SCREEN 3, the twentieth chair, 2026-12-15; the owner's word as the
+ * chair's message of 00:57 UTC carries it: "the dossier should have its full with and then a box is attached to it from the side
+ * sticking out"). On the maker's saved page at windows 1,440 by 900 and 1,920 by 800:
+ * (1) THE SHEET IS WHOLE: the dossier's bar and the tab's column have the card's one width, open and hidden alike, and the card's
+ *     place and width do not move when the box is hidden;
+ * (2) THE BOX STANDS OUTSIDE THE SHEET, its near side on the sheet's side edge;
+ * (3) "Hide" and every entry are the topmost element at their own centres, at three depths of the page;
+ * (4) NO SEAM: a row of pixels across the meeting, from the box's words to the column's, is paper all the way;
+ * (5) AT THE PAGE'S END the box can be neither seen nor pressed, and it returns on the way up;
+ * (6) HIDDEN, the ribbon alone sticks out from the sheet's side, over no part of the sheet.
+ * The real app through the repository's own browser seam, as e2e/dossier-bookmarks.spec.js reaches the maker's page.
+ */
+import { test, expect } from '@playwright/test';
+
+const MOCK_FREE_AUTH = {
+  user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
+  session: { access_token: 'mock-token' },
+  tier: 'free', role: 'user', displayName: 'Wanderer', isFounder: false, needsVerification: false, emailNotifications: true,
+};
+const SAVES_KEY = 'dnd_settlement_saves';
+const WINDOWS = [[1440, 900], [1920, 800]]; // 1,920 wide, short enough that the opening tab scrolls
+/** The dossier's two papers: the card's own (#FFFBF5, the ground's border image, and the box's), and the tab's sheet's ground under
+ * the column (#fbf5e6); and how far a painted pixel may stand from one of them. A line of the old edge, a shadow or the picture is
+ * neither. */
+const PAPERS = [[255, 251, 245], [251, 245, 230]];
+const NEAR = 6;
+
+async function makerPage(page) {
+  await page.addInitScript((auth) => {
+    try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ }
+  }, MOCK_FREE_AUTH);
+  await page.goto('/create');
+  await page.getByRole('button', { name: /^Forge a town/ }).click();
+  const save = page.getByRole('button', { name: /^Save to Library$/ });
+  await expect(save).toBeVisible({ timeout: 40_000 });
+  await save.click();
+  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+  const id = await page.evaluate((key) => String(JSON.parse(localStorage.getItem(key) || '[]')[0]?.id ?? ''), SAVES_KEY);
+  expect(id).toBeTruthy();
+  await page.goto(`/settlements/${encodeURIComponent(id)}`);
+  await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('aside.lk-dr')).toHaveCount(1);
+}
+const scrollTo = async (page, y) => { await page.evaluate((to) => window.scrollTo(0, to), y); await page.waitForTimeout(400); };
+
+/** The boxes that matter, and which of the box's controls are not the topmost element at their own centres. */
+function measure() {
+  const box = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return { left: b.left, top: b.top, right: b.right, bottom: b.bottom, width: b.width, height: b.height }; };
+  const aside = document.querySelector('aside.lk-dr');
+  const buried = [];
+  const controls = [...aside.querySelectorAll('summary, a, button')].filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+  for (const el of controls) {
+    const b = el.getBoundingClientRect();
+    if (b.width === 0 || b.bottom <= 0 || b.top >= window.innerHeight) continue;
+    const x = b.left + Math.min(b.width / 2, 20); const y = b.top + b.height / 2;
+    const top = document.elementFromPoint(x, y);
+    if (!top || !(el === top || el.contains(top))) buried.push(`${(el.textContent || '').trim().slice(0, 20)} under ${top ? top.tagName.toLowerCase() + '.' + String(top.className).slice(0, 30) : 'nothing'}`);
+  }
+  const cs = getComputedStyle(aside);
+  return { card: box(document.querySelector('.lk-dossier-card')), bar: box(document.querySelector('.lk-db')), column: box(document.querySelector('.lk-sl-column')),
+    frame: box(document.querySelector('.lk-dr-frame')), aside: box(aside), hide: box(aside.querySelector('summary')),
+    seen: cs.visibility !== 'hidden' && cs.opacity !== '0', buried, controls: controls.length };
+}
+
+/** A row of the screenshot's pixels, from x0 to x1 at y: every pixel farther than NEAR from the paper. */
+async function offPaper(page, x0, x1, y) {
+  const shot = await page.screenshot({ clip: { x: Math.round(x0), y: Math.round(y), width: Math.max(1, Math.round(x1 - x0)), height: 1 } });
+  return page.evaluate(async ({ b64, papers, near }) => {
+    const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = 1; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, img.width, 1).data; const off = [];
+    for (let i = 0; i < img.width; i++) { const p = [d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]; if (!papers.some((paper) => p.every((v, k) => Math.abs(v - paper[k]) <= near))) off.push(`${i}: ${p.join(',')}`); }
+    return off;
+  }, { b64: shot.toString('base64'), papers: PAPERS, near: NEAR });
+}
+
+test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to its side and sticking out', () => {
+  test.beforeEach(async ({}, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile-safari', 'the windows are set by the case itself');
+    test.setTimeout(240_000);
+  });
+
+  test('the maker\'s saved page, open, hidden and at the page\'s end, at two windows', async ({ page }) => {
+    await page.setViewportSize({ width: WINDOWS[0][0], height: WINDOWS[0][1] });
+    await makerPage(page);
+    const faults = [];
+    for (const [w, h] of WINDOWS) {
+      await page.setViewportSize({ width: w, height: h });
+      await scrollTo(page, 0);
+      const rest = await page.evaluate(measure);
+      // (1) the sheet whole: the bar, the frame and the column on the card's one width
+      if (Math.abs(rest.column.left - rest.frame.left) > 1 || Math.abs(rest.column.right - rest.frame.right) > 1) faults.push(`${w}: the column ${Math.round(rest.column.left)}..${Math.round(rest.column.right)} is not the frame's ${Math.round(rest.frame.left)}..${Math.round(rest.frame.right)}`);
+      if (Math.abs(rest.bar.width - rest.frame.width) > 2) faults.push(`${w}: the bar ${Math.round(rest.bar.width)} wide, the frame ${Math.round(rest.frame.width)}`);
+      // (2) outside, its near side on the sheet's side edge
+      if (Math.abs(rest.aside.right - rest.card.left) > 1) faults.push(`${w}: the box's near side ${Math.round(rest.aside.right)}, the sheet's edge ${Math.round(rest.card.left)}`);
+      if (rest.aside.left < 0) faults.push(`${w}: the box runs off the window (${Math.round(rest.aside.left)})`);
+      // (3) the topmost element, at three depths of the page, short of its end's fade (the last 9rem of the scroll)
+      const room = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+      const depths = [0, Math.round((room - 200) / 2), room - 200];
+      if (room < 400) faults.push(`${w}: the page scrolls only ${room} px, too short to read at three depths`);
+      for (const y of depths) {
+        await scrollTo(page, y);
+        const m = await page.evaluate(measure);
+        if (m.controls === 0) faults.push(`${w}@${y}: no control of the box drawn`);
+        for (const b of m.buried) faults.push(`${w}@${y}: ${b}`);
+        // (4) no seam: from inside the box, under its words, through the sheet's own edge pixel, paper all the way (the first
+        // pixel past the edge is the tab's own: an old tab draws its panels' boxes at the column's edge)
+        if (y === depths[1]) {
+          const mid = m.hide.bottom + 8;
+          const off = await offPaper(page, m.card.left - 24, m.card.left + 1, mid);
+          if (off.length) faults.push(`${w}@${y}: across the meeting at ${Math.round(mid)}, off the paper: ${off.slice(0, 4).join(' | ')}`);
+        }
+      }
+      // (5) the page's end: neither seen nor pressed; back on the way up
+      await scrollTo(page, 1e6);
+      const end = await page.evaluate(measure);
+      if (end.seen) faults.push(`${w}: at the page's end the box is still seen`);
+      const hit = await page.evaluate(() => { const s = document.querySelector('aside.lk-dr summary').getBoundingClientRect(); const t = document.elementFromPoint(s.left + 10, s.top + s.height / 2); return !!t?.closest('aside.lk-dr'); });
+      if (hit) faults.push(`${w}: at the page's end the box can be pressed`);
+      // never while the keyboard's focus is within it: focused on the way down, it stands at the end
+      await scrollTo(page, depths[1]);
+      await page.locator('aside.lk-dr summary').focus();
+      await scrollTo(page, 1e6);
+      if (!(await page.evaluate(measure)).seen) faults.push(`${w}: at the page's end the box fades with the focus within it`);
+      await page.evaluate(() => document.activeElement?.blur());
+      await scrollTo(page, depths[1]);
+      if (!(await page.evaluate(measure)).seen) faults.push(`${w}: on the way up the box does not return`);
+      // (6) hidden: the ribbon alone, outside the sheet; the sheet does not move
+      await scrollTo(page, 0);
+      await page.locator('aside.lk-dr summary').click();
+      await page.waitForTimeout(300);
+      const shut = await page.evaluate(measure);
+      if (Math.abs(shut.card.left - rest.card.left) > 0.5 || Math.abs(shut.card.width - rest.card.width) > 0.5) faults.push(`${w}: hidden, the sheet moves (${Math.round(rest.card.left)}+${Math.round(rest.card.width)} to ${Math.round(shut.card.left)}+${Math.round(shut.card.width)})`);
+      if (shut.hide.right > shut.card.left + 1) faults.push(`${w}: hidden, the ribbon stands over the sheet (its right ${Math.round(shut.hide.right)}, the sheet ${Math.round(shut.card.left)})`);
+      const painted = await page.evaluate(() => { const cs = getComputedStyle(document.querySelector('aside.lk-dr')); return cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.borderImageSource !== 'none'; });
+      if (painted) faults.push(`${w}: hidden, the box still paints paper`);
+      await page.locator('aside.lk-dr summary').click();
+      await page.evaluate(() => document.activeElement?.blur());
+      await page.waitForTimeout(300);
+    }
+    expect(faults).toEqual([]);
+  });
+});
