@@ -194,7 +194,9 @@ function GalleryHubContent({ hub }) {
               }}
               style={{ color: INK, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, textDecoration: 'underline', padding: '4px 6px' }}
             >
-              {h.title}
+              {/* The value alone ("Town", not "Town Settlements"): the chair's ruling of P2, SITE-PAGE GALLERY 9; the
+                  named collections and each hub's own title unchanged. */}
+              {h.title.replace(/ Settlements$/, '')}
             </a>
           ))}
         </div>

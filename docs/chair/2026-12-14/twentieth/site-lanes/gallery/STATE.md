@@ -242,6 +242,18 @@ What each other lane of the look changed in this lane's eight files, from where 
 The shared `IconButton.jsx` (LOOK PANELS 4, P4-1) prints a word outside the map; this lane's dismiss no longer uses it,
 so the two meet in no file.
 
+### AFTER THE CLOSE: THE CHAIR'S RULING OF 15:59 UTC (by message; received 16:16 UTC)
+
+(1) P2 BUILT AS PROPOSED, (2) P1 ON ONE PROOF, (3) the hubs' form named for a successor, (4) the order P2 then P1.
+
+P2, BUILT: on a hub, under "More collections", each link prints the value alone (`GalleryHubPage.jsx`: the hub's
+title with a trailing " Settlements" taken off at the link only): old "Town Settlements", "River Settlements" and their
+like, new "Town", "River"; "Settlements at War", "The Most Alive Worlds" and each hub's own title (the h1, the sitemap,
+the head) unchanged. RED FIRST: `tests/components/gallery/galleryHubPage.test.jsx`, its crawl-mesh case gains the
+words (red on the base: "expected [ 'Plains Settlements', ... ] to include 'Town'"; green after). The hub's files by
+name (`galleryHubPage`, `galleryHubBackLink`, `smallestSizeOneWord`, `galleryHubs`, `errorCopyBaseline`): 21 passed.
+No security case mounts the hub.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
