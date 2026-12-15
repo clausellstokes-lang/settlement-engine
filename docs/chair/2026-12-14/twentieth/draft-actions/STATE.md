@@ -7,8 +7,31 @@ Seat: DRAFT ACTIONS 8, a builder under the TWENTY-FIRST chair (session `session_
 chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-DRAFT-ACTIONS-7.txt`; the phone's menu proved with (0).
 
 ## WHERE THE LANE STANDS (DRAFT ACTIONS 8)
-- (0) THE ACTION LINE DRAWN AS A SECTION LINK: BUILT (below). (i) S4 "Change settings", (ii-a) "Export dossier", the rest of S4,
-  (ii) the two reds, (iii) the close: NOT YET BUILT. The RESUME PLAN is DRAFT ACTIONS 7's point 3 below, from its (i).
+- (0) THE ACTION LINE DRAWN AS A SECTION LINK: BUILT, pushed at `b3480b578814d3dd5f456e622a939ae7da0e468a` (below). (i) S4 "Change
+  settings": BUILT (below). (ii-a) "Export dossier", the rest of S4, (ii) the two reds, (iii) the close: NOT YET BUILT. The RESUME
+  PLAN is DRAFT ACTIONS 7's point 3 below, from its (ii-a).
+
+## (i) S4, "CHANGE SETTINGS" AS RULED (A) (the chair's message of 20:46 UTC, point (2); 21:31 to 21:37 UTC)
+- BUILT. `GenerateWizard.jsx`: the `draft` Create hands the bookmarks carries `handleBack` ONLY where a mode is set
+  (`handleBack: wizardMode ? handleBack : undefined`), one line; nothing of `handleBack`, `requestExit`, `doExit` or the confirm
+  moves. `organic/DraftActions.jsx`: where it is handed, the line "Change settings" (`CHANGE_SETTINGS`) after "Forge again" and
+  before "Start over" (`data-draft-action="settings"`), drawn by `BoxVerb` (so in the box and in the phone's "Actions" menu alike,
+  the one part mounted once in whichever holds it), its press `handleBack`, its explanation behind the "?":
+  "Back to the form, your settings kept. The current draft is discarded." (`CHANGE_SETTINGS_HINT`). The bar's "Back" is untouched
+  here (the rest of S4 takes it out). No file of the bar touched.
+- RED FIRST: `e2e/change-settings-line.spec.js` (new; 1,440; a free maker). THE FORM PATH: Basic, "Mining Colony", size Town,
+  name "Hollowmere", "Forge a draft": the line stands between "Forge again" and "Start over", its "?" words as ruled and hidden at
+  rest; pressed, Create's own "Leave this draft?" asks and the draft stays; "Discard and go back": "Forge a draft" stands, "Mining
+  Colony" pressed, the size Town, the name "Hollowmere", no draft's actions. THE INSTANT PATH ("Forge a town"): no such line,
+  "Start over" the last line with its own words behind its "?". RED on `b3480b57`: the form path ("the line is drawn (Save to
+  Library | Forge again | Start over)"); GREEN 2 of 2. THE PLANT (the line handed on every path, `handleBack` with no condition):
+  the instant path red ("Change settings" drawn); out, `GenerateWizard.jsx` sha256 equal.
+- RUNS: unit, every test file that names `GenerateWizard` or `DraftActions` (42 files): 393 passed, 4 red, NONE THIS UNIT'S: the
+  kill list's borderRadius 79 / 77 and boxShadow 62 / 59 (the figures the record gives for (a)'s tip, unmoved);
+  `powerKindNameReads` (`src/domain/display/unseenCaptureIds.js` not listed) and `presumptionClasses.walker`
+  (`src/components/new/tabs/ViabilityTab.jsx`'s line not banked): files this lane never touched, the base's own. Lint 0.
+- WORDS A READER NOW SEES (ordered by the chair at 16:53 and 20:46; old beside new): a draft made from a form, the box and the
+  phone's menu: nothing -> "Change settings", "?" -> "Back to the form, your settings kept. The current draft is discarded.".
 
 ## (0) THE ACTION LINE DRAWN AS A SECTION LINK (the chair's message of 20:46 UTC, point (1); 21:20 to 21:30 UTC)
 - BUILT. `organic/actionLine.css`: the words carry no underline at rest; ONLY AN ACTING LINE (not quiet, not unavailable, not

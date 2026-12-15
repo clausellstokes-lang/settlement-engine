@@ -24,6 +24,9 @@ const SimulationDrawer = lazy(() => import('../dossier/SimulationDrawer.jsx'));
  *   4. THE DARK BAR'S THREE VERBS (the chair's T-37 point 2 (b), START-DRAFT-ACTIONS-2 unit 2), after the export in the bar's order:
  *      "How it was made" (dossier/SimulationDrawer.jsx), "Forge again" and "New Draft" (generate/WizardOutputToolbar.jsx's
  *      `ForgeAgain` and `NewDraft`), each a plain line; the mark that stood before "Forge again" left with the bar's box.
+ *   5. "CHANGE SETTINGS" (DRAFT ACTIONS 8, S4 (i); the chair's ruling (A) of 20:46 UTC on 2026-12-15), after "Forge again" and before
+ *      "Start over": Create's own way back to the form (`handleBack`, its confirm and its exit unchanged), handed ONLY where a form
+ *      stands to go back to (a mode is set); a draft the landing's instant forge made has none, and "Start over" is its way back.
  * EACH BY ITS OWN COMPONENT'S OWN LOGIC AND CONDITIONS: who sees which, the launch gate, the door to an account, the busy and
  * saved states, every word each says. Only the control each draws with is handed in (its `as`): one line each
  * (organic/ActionLine.jsx, S3), a launch mark drawn as the line's state "At launch". A control that shows nothing leaves no line.
@@ -31,6 +34,10 @@ const SimulationDrawer = lazy(() => import('../dossier/SimulationDrawer.jsx'));
  * THE LEAD (generate/draftActionsLead.js): while this part stands it hosts the card of next steps' way to an action: the box (or
  * the row's menu) is opened, and the keyboard's focus is put on that control, which brings it into view.
  */
+
+/** "CHANGE SETTINGS": its words and its explanation, as ordered (the chair's order of 16:53 UTC on 2026-12-15, ruling (A) of 20:46). */
+export const CHANGE_SETTINGS = 'Change settings';
+export const CHANGE_SETTINGS_HINT = 'Back to the form, your settings kept. The current draft is discarded.';
 
 const isLaunchPill = (child) => !!child && typeof child === 'object' && 'type' in child && child.type === AvailableAtLaunchPill;
 
@@ -55,7 +62,8 @@ export const BoxSave = BoxVerb;
 
 /**
  * @param {{ draft: { settlement: object, canSave: boolean, isMobile?: boolean, saveId?: string|null, onSignIn?: () => void,
- *   onNavigate?: (view: string) => void, handleGenerate?: () => unknown, generating?: boolean, handleNewSettlement?: () => void },
+ *   onNavigate?: (view: string) => void, handleGenerate?: () => unknown, generating?: boolean, handleNewSettlement?: () => void,
+ *   handleBack?: () => void },
  *   reveal: () => void }} props
  *   draft: what Create handed its row; reveal: opens the box or the row's menu that holds this part.
  */
@@ -87,7 +95,7 @@ export default function DraftActions({ draft, reveal }) {
   }, [reveal]);
   useEffect(() => hostDraftActions(lead), [lead]);
 
-  const { settlement, canSave, isMobile, saveId = null, onSignIn, onNavigate, handleGenerate, generating = false, handleNewSettlement } = draft;
+  const { settlement, canSave, isMobile, saveId = null, onSignIn, onNavigate, handleGenerate, generating = false, handleNewSettlement, handleBack } = draft;
   return (
     <ul className="lk-dr__verbs lk-dr__verbs--draft" ref={listRef}>
       <li className="lk-dr__act lk-dr__act--draft lk-dr__act--save" data-draft-action="save">
@@ -105,6 +113,11 @@ export default function DraftActions({ draft, reveal }) {
       <li className="lk-dr__act lk-dr__act--draft" data-draft-action="forge">
         <ForgeAgain handleGenerate={handleGenerate} generating={generating} as={BoxVerb} />
       </li>
+      {handleBack && (
+        <li className="lk-dr__act lk-dr__act--draft" data-draft-action="settings">
+          <BoxVerb onClick={() => handleBack()} title={CHANGE_SETTINGS_HINT}>{CHANGE_SETTINGS}</BoxVerb>
+        </li>
+      )}
       <li className="lk-dr__act lk-dr__act--draft" data-draft-action="new">
         <NewDraft handleNewSettlement={handleNewSettlement} as={BoxVerb} />
       </li>
