@@ -44,8 +44,9 @@ THE SECURITY FOLDER BY NAME AT THE BATCH'S TIP `405f2dd96d93`, 234 files: FIRST 
 2,897 green, the join's own two and ONE MORE, `sessionNoticesReadThePage` 1 case: sent to the chair, its particulars by
 message alone. That file ALONE is green 3 of 3 at every merge commit of the batch (52 to 56) and three times more at the
 tip. SECOND READ of the whole folder at the same tip (01:37 to 02:01 UTC): 231 green, 1 skipped, 2 red, 2,894 of 2,897:
-THE JOIN'S OWN TWO ALONE. The batch pushed whole on that read (T-32 point 6 (b)); the first read's case stays the
-chair's to rule. NOT RUN ON THE BATCH, owed by the successor at its base: the files that name each merged surface, the
+THE JOIN'S OWN TWO ALONE. The batch pushed whole on that read (T-32 point 6 (b); the chair's ruling (a) after 01:49
+UTC). A FIND FOR THE NEXT JOINER: `sessionNoticesReadThePage`, reddened once under the folder's whole load and green
+alone at every merge of the batch; this seat's reading, a timing of a part's mount under load, not a print of a withheld thing. NOT RUN ON THE BATCH, owed by the successor at its base: the files that name each merged surface, the
 edge guard, the app's own voice and the five of T-4 point 2 (d) (the files each conflict touched were run green).
 Each colour count was measured by the walk on the joined tree at that merge and the file green after. THE LANE'S OWN, for
 its successor (TABS SWITCH D 2): `nameListColumns.walker` 2 cases red, three sites of the rebuilt Institutions tab not in
