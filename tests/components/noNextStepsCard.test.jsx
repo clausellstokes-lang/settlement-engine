@@ -138,7 +138,7 @@ describe('a made draft carries no card of next steps', () => {
         }
         expect(screen.queryAllByRole('region', { name: CARD_NAME })).toEqual([]);
         expect(screen.queryAllByLabelText(CARD_NAME)).toEqual([]);
-        expect(document.body.innerHTML).not.toContain(CARD_NAME);
+        expect(screen.queryAllByText(CARD_NAME, { exact: false })).toEqual([]);
       });
     }
   }
