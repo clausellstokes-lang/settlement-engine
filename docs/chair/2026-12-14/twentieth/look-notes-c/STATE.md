@@ -90,13 +90,24 @@ NEW ONE DOES NOT (no function lost; the icon, the filled button, the boxes and t
 A first take of picture 1 showed the focused field's outline with 3 px corners: a find, not a picture. It was retaken with
 the field unfocused, and the find is named in `OLD-NEW.md` (the site's global `:focus-visible` rule, not this lane's file).
 
+## UNIT 4, THE SECTION HEADS' ADDRESSES (written 04:10 UTC)
+
+Each section head the tab prints carries its address by the frame's own door (T-34 point 3 (e), with T-36 point 7 (d)):
+`notes-dm` and `notes-ai`, built with the tab in unit 2 (the fields are named by them). PROVED by one case more in the
+tab's own test, `tests/components/notesTabLook.test.jsx`: on the face that prints both sections, the door
+(`SectionList.jsx :: headsIn`) reads both heads in page order with their addresses; every printed head is one it reads;
+each address is one element and labels its section. RED on the old tab (no head the door reads), put back for that one
+run and restored, the sha256 equal; seven of seven after. PLANT: the campaign context's head without its address: that
+case red (with the two cases that name the field by its head); out, the sha256 equal. Each routed tab prints one head,
+fewer than four, so the frame makes no list for it (R9, not this lane's to change).
+
 ## RESUME PLAN (a successor on another account starts here alone)
 
 1. Read COMMON-TWENTIETH.md, LOOK-ALL-COMMON.txt (but its I.3), START-LOOK-NOTES-1.txt (surface 1 alone) and this
    seat's start file on the record; then the chair's T-21, T-24 point 5, T-25, T-31, T-32 points 3 and 4, T-34 point 3
    (e), T-36 point 7 (d), T-37 to T-41 and every later entry naming this seat.
 2. Before each unit: `git ls-remote origin refs/heads/lane/look-notes-2026-12-14`; if it exists, stop.
-3. Units 2 (the tab) and 3 (pictures and table) are pushed. Units left: 4 (the heads' addresses, proved by the tab's own test through the frame's door `headsIn`), 5 (the close:
+3. Units 2 (the tab), 3 (pictures and table) and 4 (the heads' addresses) are pushed. Unit left: 5 (the close:
    `tests/lint` and `tests/design` whole, the first paint's three figures old and new, STATE whole).
 4. A browser case runs through a scratch config outside the tree: testDir the tree's `e2e`, baseURL
    `http://localhost:5173` with `npm run dev -- --mode e2e --port 5173 --strictPort` up, the browser

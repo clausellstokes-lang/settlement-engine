@@ -67,6 +67,21 @@ describe('THE NOTES TAB IS DRAWN IN THE KIT', () => {
     });
   }
 
+  test('every section head the tab prints carries its address by the frame\'s own door (T-34 point 3 (e), T-36 point 7 (d))', () => {
+    mocks.storeState.updateDossierNotes = vi.fn();
+    // The legacy face prints both sections: both heads, each with its own address, in page order, read by the door.
+    const { container } = render(<NotesTab saveId={null} notes={null} />);
+    const heads = headsIn(container);
+    expect(heads).toEqual([{ id: 'notes-dm', words: HEADS.dm }, { id: 'notes-ai', words: HEADS.ai }]);
+    // Every printed head is one the door reads: no head of the page goes without an address.
+    expect(container.querySelectorAll('h2.lk-sechead__text')).toHaveLength(heads.length);
+    // Each address is the one element of its id, and its section is labelled by it.
+    for (const { id } of heads) {
+      expect(container.querySelectorAll(`[id="${id}"]`)).toHaveLength(1);
+      expect(container.querySelector(`section[aria-labelledby="${id}"]`)).not.toBeNull();
+    }
+  });
+
   test('the AI notes in slate: the block takes the kit\'s slate, its disclosure in the slate prose beneath the field', () => {
     mocks.storeState.updateDossierNotes = vi.fn();
     const { container } = render(<NotesTab saveId={null} notes={null} section="ai" />);
