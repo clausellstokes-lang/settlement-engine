@@ -70,29 +70,43 @@ message ends the turn. THE BUILD (red first) WAITS FOR THE CHAIR'S WORD.
 - `tests/ui/dossierBookmarks.test.jsx`, the card's line case: old `background: swatch['#FFFBF5'],`, new `background:
   'var(--sem-page-bg)',` (the meeting: the ground's own paper is the page's token since DOSSIER GROUND 2).
 
+### THE CHAIR'S RULING ON THE TRIALS (its message of 07:40 UTC)
+
+1. THE PAPER, AS CHOSEN: 95 px at a side on both pages; the one eased profile (the smootherstep table after the clamp,
+   slope 0.7, amplitude 0.9, the noise's frequency 0.28 over the band) for EVERY ROW of the generator; the box the same
+   profile in its own band; the reading page's flat paper 36 px outside its text column; the veil not moved.
+2. THE DARK BARS, TWO CHANGES: (a) the dark never stands on the bare picture: each end dissolves INSIDE the paper's own
+   band and is gone by the paper's half-strength line (same profile, same noise character); (b) the head is not a ruled
+   line: its dissolve about 28 px, its half-strength line wandering at least 10 px, measured on the mask at 1,440 and
+   1,920, upward and outside where the bar's height gives no room; every word and control on full dark; (c) the foot's
+   melt 14 px as tried; the cast shadow leaves; (d) SIGNED FILES: `WizardOutputToolbar.jsx` (its inline ground and shadow
+   made overridable, the ground alone), `dossierBar.css`, and `overflow-clip-margin` on the card under this sheet's own
+   class. No word, control or order moves in either bar.
+3. THE PINS: the sha256 pins of the terms and privacy masks in `tests/build/washOutlines.test.js` move with the profile,
+   SIGNED by the chair as a move; each old beside new in STATE for the one signing.
+4. THE FOOTER'S STRIP: LAST and APART, its own commit; its 1 px line leaves and its head dissolves upward by the profile.
+5. NOT THIS LANE'S: the strip "Back to list ... Raw" (ruled to leave on another lane). Do not touch it.
+6. ORDER, each pushed: (i) the generator's profile and the 95 band for every row, the pins moved, `--check` and
+   `washOutlines` green; (ii) the box; (iii) the bars; (iv) pictures old beside new into `pictures-5/` at 1,440 and
+   1,920, own, dark and light paintings: a saved page's head and foot, a made draft's head, the reading page; (v) the
+   footer, apart. Stop at 285,000 of context. ONE message to the chair at the push of (iv) or at the stop; it ends the
+   turn.
+
 ### RESUME PLAN (DOSSIER GROUND 4; a successor on another account starts here alone)
 
 1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start file
-   above, T-46 point 3 and every chair entry newer than T-47 naming the ground (the chair's word on the trials above
-   all), then this file. Base figures: unit 1.
-2. Left, in order: THE BUILD of the chosen profile, red first: in `scripts/generate-wash-outlines.mjs` the transfer
-   table on the mask's alpha and the profile (slope, amplitude, frequency over the band) for the dossier's row and the
-   box's row (and, at unit 4, every name); the dark bars' ground in `src/styles/siteWash.css` (a layer behind the bar
-   past its box, the bar's own ground transparent there; on `.lk-db` the card's clip given room by
-   `overflow-clip-margin` on `.dossier-ground`); the toolbar's inline ground and shadow in `WizardOutputToolbar.jsx`
-   made overridable (the bar's ground alone; a meeting with the draft actions' lane, named for the joiner); the
-   painted-pixel case (across a side band no step between neighbouring px over a figure set from the eased curve; near
-   nothing at the band's two ends), one plant. Then UNIT 4 after the chair's word: every outline of `WASH_NAMES` by the
-   one rule (the sample's sha256 pins of terms and privacy in `tests/build/washOutlines.test.js` move: for the one
-   signing), the walk at 1,440, the frames by DOSSIER GROUND 3's method, the footer's strip in its own commit, the first
-   paint by the masked proof. Units 5 and 6 only if the line holds; unit 7 the close.
-3. The scratch, never committed: a Playwright config outside the tree importing the repository's, `testDir` the
-   repository's `e2e` (or a scratch folder of specs that import `@playwright/test`, `sharp` and `e2e/support/pageProof.js`
-   by absolute path), `executablePath` `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the
-   repository, traces, video and screenshots off. The trial generator: a copy of `svg()` with
-   `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="(smootherstep, 33 values)"/>` after the
-   third composite (renamed `m0`); the bar's mask the dossier's parameters with `dt` 16, `db` 0, intersected with an
-   eased linear gradient at its foot.
+   above, T-46 point 3, the ruling above and every chair entry newer than T-47 naming the ground, then this file.
+2. Build the ruling's point 6 in order from the first step this file does not show pushed. The generator's change: in
+   `svg()` a `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="(smootherstep, 33 values)"/>`
+   after the third composite (renamed `m0`); FINAL's slope 0.7, amp 0.9; each row's frequency 0.28 over its mean side
+   band; the bands: the dossier's sides about 95 (seeded within [89, 101]), its foot about 1.3 times; the reading rows'
+   sides about 95, heads about 0.6 to 0.73 of it, feet about 0.9 to 1.1; the box's own bands, two octaves. The reading
+   page's flat paper: `--wash-m` in `src/styles/siteWash.css` section 2 so the core stops 36 px outside the text.
+3. The scratch, never committed: a Playwright config outside the tree importing the repository's, `testDir` a scratch
+   folder of specs importing `@playwright/test`, `sharp` (`node_modules/sharp/dist/index.cjs`) and
+   `e2e/support/pageProof.js` by absolute path, `executablePath` `/opt/pw-browsers/chromium`, workers 1, the first two
+   web servers with `cwd` the repository, traces, video and screenshots off. A painting is swapped for a look by a style
+   setting `--page-bg` on `.page-wash.page-painted.parchment-bg`.
 
 ## DOSSIER GROUND 3
 
