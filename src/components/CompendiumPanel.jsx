@@ -329,7 +329,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       case 'arcane':       return <ArcaneTab search={q}/>;
       case 'living':       return <SystemsHub/>;
       case 'stress':       return <StressTab search={q}/>;
-      case 'calamity':     return <CalamityHub/>;
+      case 'calamity':     return <CalamityHub search={q}/>;
       case 'neighbour':    return <NeighbourTab search={q}/>;
       case 'az':           return <AtoZIndex onNavigate={openSection}/>;
       default:             return null;

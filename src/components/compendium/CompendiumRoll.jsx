@@ -104,4 +104,5 @@ export const REBUILT_SECTIONS = {
   powers: { reading: true },
   'magic-and-religion': { reading: true },
   stress: { reading: true },
+  calamity: { reading: true },
 };

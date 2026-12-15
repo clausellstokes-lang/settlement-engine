@@ -611,3 +611,60 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
     }
   });
 });
+
+// ================================================ THE CALAMITY SECTION (SITE-PAGE COMPENDIUM 12) ====
+// On the Institutions page's pattern: the lead as the page's note; an index of its classes; "Flavours", "Severity bands"
+// (with its note) and "Terrain chooses the flavour" a head and a roll each; every flavour keeps its address
+// (`calamity-<key>`) on its row; the anchor `calamity` kept. No word moves. UNDER A SEARCH the rows shown are the rows
+// the page showed before its rebuild (measured by execution at the lane's tip `549dd1f8f`, whose Calamity page is the
+// join's `997fec6966`'s).
+describe('the Calamity section on the Institutions page\'s pattern', () => {
+  afterEach(() => cleanup());
+  const page = () => render(<CompendiumPanel standalone routeSection="calamity" />).container;
+  const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
+  const CAL = CD.calamity;
+  const CLASSES = ['Flavours', 'Severity bands', 'Terrain chooses the flavour'];
+  const rowsUnder = (h) => [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
+  const pairs = (h) => rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]);
+
+  it('the lead, an index of its classes, a head and a roll a class, each flavour at its address', () => {
+    const c = page();
+    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    const root = c.querySelector('[data-compendium-filter-root]');
+    expect(root.querySelectorAll('[id="calamity"]')).toHaveLength(1);
+    expect(root.querySelector('.sg-prose p').textContent).toMatch(/^There is one calamity mechanic: the Great Calamity\. Its type is cosmetic flavour/);
+    expect(root.querySelector('.sg-prose p em').textContent).toBe('type');
+    const ix = root.querySelector('nav.sg-index');
+    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
+    const heads = [...root.querySelectorAll('section > h2')];
+    expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
+    expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
+    heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
+    expect(pairs(heads[0])).toEqual(CAL.flavors.map((f) => [f.title, f.key]));
+    expect(rowsUnder(heads[0]).map((li) => li.id)).toEqual(CAL.flavors.map((f) => `calamity-${f.key}`));
+    expect(heads[1].parentElement.querySelector(':scope > p').textContent).toMatch(/^Scale multiplies the deaths and exodus a calamity rolls/);
+    expect(pairs(heads[1])).toEqual(CAL.severityBands.map((b) => [b.key, `scale ×${b.scale} · k-factor ${b.kFactor}`]));
+    expect(pairs(heads[2])).toEqual(CAL.terrainMap.map((t) => [t.terrain, t.type]));
+    expect(ownInlineBreaches(root)).toEqual([]);
+  });
+
+  it('under a search, shows exactly the rows the page showed before its rebuild, its counts equal to its rows', () => {
+    const before = {
+      flood: ['Great Flood', 'riverside'], fire: ['Great Fire', 'forest', 'plains'], minor: ['minor'],
+      scale: ['minor', 'moderate', 'severe'], river: ['riverside'], the: [], 'k-factor': ['minor', 'moderate', 'severe'],
+    };
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    for (const [q, want] of Object.entries(before)) {
+      fireEvent.change(field, { target: { value: q } });
+      const root = c.querySelector('[data-compendium-filter-root]');
+      const rows = [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl);
+      expect(rows.map((li) => li.querySelector('.cx-name').textContent), q).toEqual(want);
+      expect(rows.every((li) => li.querySelector('details').open), `${q}: rows open`).toBe(true);
+      for (const a of root.querySelector('nav.sg-index').querySelectorAll('a')) {
+        const h = root.querySelector(`[id="${a.getAttribute('href').slice(1)}"]`);
+        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+      }
+    }
+  });
+});

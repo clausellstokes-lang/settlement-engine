@@ -247,6 +247,46 @@ Gates by name: `compendiumBandLadders`, `compendiumSafetyDefense`, `compendiumSt
 own; `houseDescReadCensus` 1 red, the join's own. eslint on the file: exit 0, no warning. No line under the security
 folder changed.
 
+### CALAMITY (`/compendium/calamity`): BUILT (SITE-PAGE COMPENDIUM 12)
+
+MEASURED FIRST (T-50 point 3 (d) (ii)): `CatalogHubs.jsx` is imported by `CompendiumPanel.jsx` alone (search over `src`
+and `tests`: `registrySlug.js` names it in a comment; `compendiumMapCalamity`, `proseNumerics` and `rawColorLiteral`
+read it). No other page draws it; no other page moved.
+THE FORM (`CalamityHub` in `CatalogHubs.jsx`): the anchor `calamity` an empty mark at the body's top (`cx-anchor`, as
+Economy's), the lead as the page's note (its emphasis kept), an index of its classes (spoken label "Calamity by class":
+AN ADDED SPOKEN LABEL, for the owner's veto); "Flavours" (each row keeps its address `calamity-<key>`, folding its key),
+"Severity bands" (its note, then rows folding "scale x... k-factor ..." as printed) and "Terrain chooses the flavour"
+(rows folding the flavour) a head and a roll each. The small serif labels, the monospace key's own size and the italic
+note gone (the roll's one ink). The panel passes the section's search to `CalamityHub`. `REBUILT_SECTIONS.calamity`.
+NO WORD CHANGED.
+THE SEARCH: each row by its own printed text, as the panel's in-place filter kept or hid each row; a head and its note
+shown when a row shows or they hold the string.
+MEASURE, by execution (the scratch case; the base `549dd1f8f`, whose Calamity page is byte-equal to the join's):
+| Word | Rows at the base | Rows on this tree | Equal |
+|---|---|---|---|
+| (none) | 14 | 14 | yes, in order |
+| flood | 2 | 2 | yes |
+| fire | 3 | 3 | yes |
+| minor | 1 | 1 | yes |
+| scale | 3 | 3 | yes |
+| river | 1 | 1 | yes |
+| the | 0 | 0 | yes |
+| k-factor | 3 | 3 | yes |
+RED FIRST: two new cases in `compendiumGrammar.test.jsx`: RED 2 of 2 at `549dd1f8f`; GREEN 29 of 29 after. PLANT (a
+terrain row matched by its name alone): RED 1; restored, sha256 equal (`bfac5bc9...35ae`).
+TWO MEETINGS ON THE WAY, cured in the form, no test changed: (1) `compendiumPanel.smoke` "a section page's one search
+box filters the page by string matching, in place" (Calamity is its page) wants the in-place filter to hide what lacks
+the string; a wrapper of fewer than five children was never narrowed, so the body now stands as the filter root's own
+children (the anchor an empty mark), and the case is green. (2) `proseNumerics`: the search's text for a severity row
+is built by a join, not a template, so no new prose numeric; the file's one banked row (`multiplier`, `{b.scale}`)
+re-addressed 46 to 36 (the line read unchanged). That test is red 3 at the lane's tip before this unit (184 rows
+against 183, ceilings), the join's own, measured in a scratch worktree of `549dd1f8f`; red the same 3 here, this
+file's row absent from the drift.
+Gates by name: `compendiumMapCalamity`, `compendiumPanel.smoke`, `compendiumEntryCensus`, `compendiumHubNavigation`,
+`rawColorLiteral` (unmoved), `presumedThings.walker`, `slugifyIdiomBaseline`, `compendiumGrammar`: green;
+`phoneChromeFloor.census` 2 red, the join's own; `proseNumerics` 3 red, the join's own. eslint: exit 0, no warning.
+No line under the security folder changed.
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
@@ -269,6 +309,8 @@ folder changed.
 | `CatalogTabs.jsx`, Magic and Religion's order and the culture rows (COMPENDIUM 12) | the head, the ladders, the entries; chips | the head with its entries, then the ladders; plain rows | A CHOICE TAKEN under N-96 (b), the chair's to strike |
 | `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 12) | floored 184 | floored 182 | the Stress section's two floored sizes (the boxed lead's label, the table line) |
 | `CatalogTabs.jsx`, Stress's heads (COMPENDIUM 12) | a boxed lead with a small label; "Reading a Settlement" over six boxed ladders | the label the stresses' head; the ladders heads of the next rank under it | A CHOICE TAKEN under N-96 (b), the chair's to strike |
+| `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 12) | floored 182 | floored 180 | the Calamity section's two floored sizes (a flavour's key, the severity note) |
+| `tests/lint/.prose-numerics-baseline.json`, `CatalogHubs.jsx` `{b.scale}` (COMPENDIUM 12) | line 46 | line 36 | the line re-addressed, the line read unchanged |
 | `tests/ui/compendiumGrammar.test.jsx` (the inline arm's skip) | the launch pill | the launch pill and the door's mark in its place | the join's ONE DOOR, ONE MARK; a CHOICE TAKEN under N-96 (b), the chair's to strike |
 
 ## FOR THE JOINER (the meeting rule of T-45 point 2 (b))
@@ -281,8 +323,8 @@ files of the Compendium: its slice is to be met against this lane's form by file
 ## RESUME PLAN (a successor starts here, alone)
 
 DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates and cures, `1a72dfb64`), unit 4's
-Economy (`2c5ca30d0`, COMPENDIUM 11), Powers (`ba6262d92`, COMPENDIUM 12), Magic and Religion (`a4bbcdef1`) and Stress (COMPENDIUM 12, the commit
-carrying this line). The lane's tip
+Economy (`2c5ca30d0`, COMPENDIUM 11), Powers (`ba6262d92`, COMPENDIUM 12), Magic and Religion (`a4bbcdef1`), Stress (`549dd1f8f`) and Calamity (COMPENDIUM 12, the
+commit carrying this line). SITE-PAGE COMPENDIUM 12 CLOSED at its line after that push. The lane's tip
 is read from `git ls-remote origin lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
 (1) THE PLAIN PASS IS WITHDRAWN: no table of words, no word moved; the look first, then the strict pass (unit E,
@@ -308,9 +350,21 @@ NEXT, in order:
    repository spreading `vite.config.js`, `root` the repository, `server.fs.allow` the scratch, `test.dir` the scratch,
    the repository's `node_modules` linked into the scratch; the base's page equal to the join's by `git diff`, so the
    lane's tip before the unit stands as the join); a plant; the census green; the counts it moves banked and listed):
-   CALAMITY (`CalamityHub` in `CatalogHubs.jsx`, the lane's by T-50 point 3 (d) (ii): measure who else imports it first),
-   NEIGHBOURS, OPERATIONS, LIVING WORLD, THE A TO Z, as the chair rules their files. A section that will not take the
-   pattern is a STOP with its name and one proposal.
+   NEIGHBOURS (`NeighbourTab` in `CatalogTabs.jsx`: the relationships list, each a coloured chip and its effect,
+   React-filtered by label and effect; then "Cross-Settlement Systems", four `Row`s; the anchor `neighbours` on the
+   lead), then OPERATIONS and LIVING WORLD (`OperationsHub`, `SystemsHub` in `RegistryHubs.jsx`, the lane's by T-50
+   point 3 (d) (ii): measure first who else imports it, the Guide's doors may), then THE A TO Z. A section that will
+   not take the pattern is a STOP with its name and one proposal.
+   LESSONS OF COMPENDIUM 12, for each section: (a) the scratch measure renders `CompendiumPanel` standalone at the
+   section's slug, types each word into `input.cx-search`, and lists every shown row's name (new form:
+   `li[data-filter-entry] .cx-name` not under `display: none`; old form: each unit the page printed, read from its
+   own markup); the base is the lane's tip before the unit when `git diff 997fec696 HEAD` on the section's file and on
+   the panel's filter is empty. (b) The section's own rows are filtered in React to the rows the panel's in-place
+   filter showed (that filter keeps a `section` whole); keep the body as the filter root's own children, never one
+   wrapper of fewer than five, or `compendiumPanel.smoke`'s in-place case reds where its page is yours. (c) Run by
+   name `compendiumPanel.smoke`, `proseNumerics` (red 3 at the join, its own: compare your file's rows only),
+   `phoneChromeFloor.census` (its `/compendium` row moves by the floored sizes you remove: bank it) and
+   `rawColorLiteral` (bank every hex you remove), with the section's own tests.
 3. Unit 5 (no magnifier: the lane's section field draws none already, a case to hold it; an entry's name with an
    address a link, red first by one case following three), unit 6 (the floor of writing), unit 7 (pictures, OLD-NEW.md,
    the close), and unit E of the strict pass when the chair seats it.
