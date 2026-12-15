@@ -1,3 +1,107 @@
+# LOOK SITE 5: STATE
+
+Lane `lane/look-site-2026-12-14`, taken up at `2b0b9a25c2da7c210e3ffed02516a642896f8c40` (LOOK SITE 4's close, read by
+name at 08:44 UTC on 2026-12-15, equal to the seating message). Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-5.txt` on the chair's record at `53523cc8438c` (sha256
+`05ecfccc...c911`, matched), by pointer to `START-LOOK-SITE-4.txt` and through it the earlier start files and
+`LOOK-ALL-COMMON.txt`, under `COMMON-TWENTIETH.md`; T-49 points 10 to 13 read. SECURITY CLASS, BY GUARANTEE. Written
+09:04 UTC on 2026-12-15.
+
+## UNITS
+
+| unit | what | state |
+|---|---|---|
+| 1 | the base: tip equal, `npm ci` 0, the three gates 0 0 0 (08:52 UTC); LOOK SITE 4's base figures taken by name | SENT 08:53 UTC |
+| 2 | find (e), the route's error box in the new look | MEASURED AND BUILT IN SCRATCH; NOT COMMITTED: A STOP (below) |
+| 3 | find (f), the five steps' box on "What this is" | PUSHED, this commit |
+| 4 | the close: `OLD-NEW.md` in words; `tests/lint` and `tests/design` whole beside the base | NOT BEGUN |
+
+The order of units 2 and 3 was turned (COMMON 16 (b)): find (e) met a stop that only the chair can rule, so find (f)
+was built first and the stop is sent at the end of the turn.
+
+## FIND (f), THE FIVE STEPS' DRAWING (the chair's T-46 point 3 (e))
+
+- The measure: on `/about/what-this-is` the drawing of the five steps is `WholeLoopSchematic`
+  (`src/components/howto/aboutSchematics.jsx`: Simulator, Dossier, Maps, AI, Play), set in the page's `Plate`
+  (`src/components/howto/AboutManifesto.jsx`), whose ring `.sg .sg-plate-ring` (`src/styles/siteGrammar.css`) draws a
+  1 px hairline border and the card's fill (`--parchment-step-card`). The ring is SHARED: the tick drawing's plate on
+  the same page and the Guide's plate (`LivingWorldTab.jsx`) use it. The cure is scoped to the loop's plate alone.
+- The cure: `Plate` takes `bare`; the loop's plate passes it and its ring carries `sg-plate-ring--bare`;
+  `src/styles/aboutPage.css` (About's own sheet, lazy with the page) gains one rule under `.sg`,
+  `.sg .sg-plate-ring.sg-plate-ring--bare { border: 0; background: none; }`, at every width. NO WORD MOVES; the
+  figure, the ring, the svg and the caption stay (the plate pins of `tests/design/aboutGrammar.test.jsx` hold).
+- Red first: `tests/components/lookSiteFiveSteps.test.jsx` (new, three cases), red on the base 2 of 3 (the words case
+  held). The plant: `bare` taken off the loop's plate reddened the ring case; taken out, the file's sha256 equal.
+- The tests that name the page, run by name before and after (8 files, 332 cases): the base's 329 and the new 3,
+  all green after.
+- THE FIRST PAINT (the entry's static closure, 8 files, measured as `tests/build/vendorPdfLazy.test.js` measures it):
+  BASE raw 1,308,009, gzip 411,509, Brotli 344,528. TIP raw 1,308,009 (equal), gzip 411,491 (-18), Brotli 344,635
+  (+107). THE MASKED PROOF (T-43 point 2 (a)): every hashed file name masked to one token, all eight files EQUAL byte
+  for byte (masked raw 1,308,009, gzip 408,060, Brotli 342,240 on both). The Brotli rise is the About chunk's new
+  hashed name in the entry's lists alone; by that ruling it is written with this proof and is not a stop. FOR THE ONE
+  SIGNING, old beside new as above.
+- The security folder: no case mounts the About page (searched by its files and its address).
+
+## FIND (e), THE ROUTE'S ERROR BOX: A STOP (a figure of the first paint that rises)
+
+- The measure: the box is the route boundary's fallback in `src/App.jsx` (`label="App.route"`), drawn with `border` in
+  the danger red, `borderRadius: R.lg`, `background: swatch.dangerBg`. App.jsx is a file of the first paint.
+- The cure built in scratch, as LOOK SITE 4's RESUME PLAN has it (the clerk's note's form, every word and action
+  kept): the box's style becomes `{ margin: SP.md, padding: `${SP.xs}px ${SP.md}px`, borderLeft: '2px solid
+  var(--oc-rubric)', color: 'var(--oc-rubric)', fontSize: FS.sm, fontFamily: sans }`. Its test (a source scan of the
+  block between `label="App.route"` and `<Suspense`: no corner, no wash, no `border:`; the left rubric rule; every
+  word and both actions) was red on the base 2 of 4, green on the cure; one plant (a corner put back) reddened it and
+  was taken out, sha256 equal. The App.jsx tests (43 files) read the base's own five reds on both trees and nothing
+  else. The kill list does not scan App.jsx: no ceiling moves.
+- WHY IT STOPS: on the first paint, measured on a base worktree and the tip, every form of the cure tried raises a
+  compressed figure, and the raw figure is not equal, so T-43 point 2 (a) does not sign it:
+
+| form of the cure | raw | gzip | Brotli | masked gzip | masked Brotli |
+|---|---|---|---|---|---|
+| the clerk's note's form (above) | -8 | +2 | +128 | +16 | -25 |
+| only the three named properties taken, the rubric rule added | -34 | +4 | +53 | +4 | +53 |
+| the same, the rule in the box's own red | -38 | +5 | -23 | +1 | -41 |
+| the rubric rule and the rubric head, padding kept | -25 | -12 | +59 | +12 | +2 |
+
+  The masked bytes differ in the entry alone: the box's style and the bundler's short aliases reshuffled. Even pure
+  removal moves one compressed figure up by a few bytes. The cure waits on the chair's ruling (sent by message).
+
+## SIGNED BY THE SEAT (N-96) (LOOK SITE 5)
+
+| file | old | new | cause |
+|---|---|---|---|
+| units 2 and 3 | (e) before (f) | (f) built first | (order) (e) stops on a ruling only the chair can give |
+| `AboutManifesto.jsx` | the loop's and the tick's plates the same | only the loop's plate bare | (choice) the finding names the five steps alone; the cheaper reading |
+
+## FOR THE JOINER (LOOK SITE 5)
+
+Files outside docs: find (f), `src/components/howto/AboutManifesto.jsx`, `src/styles/aboutPage.css`,
+`tests/components/lookSiteFiveSteps.test.jsx` (new). The base's reds met, the same on both trees:
+`doorSites.walker` (1), `phoneChromeFloor.census` (2), `proseCorpusBytes` (2).
+
+## FOR THE ONE SIGNING (LOOK SITE 5)
+
+The first paint at find (f): gzip 411,509 to 411,491; Brotli 344,528 to 344,635 by the masked proof (raw equal).
+
+## NOT BUILT, BY NAME (LOOK SITE 5)
+
+Find (e), the route's error box (A STOP, its cure above, held for the chair's ruling); unit 4, the close. Named, not
+built (optional follow-up): the tick drawing's plate on the same page and the Guide's plate stand in the same ring.
+
+## RESUME PLAN (LOOK SITE 5)
+
+1. Fetch `lane/look-site-2026-12-14` and the chair's record (`lane/chair-2026-11-08`); read COMMON-TWENTIETH,
+   START-LOOK-SITE-5.txt and its pointers, and every entry of the chair's file newer than T-49 that names LOOK SITE.
+2. `npm ci`; the base figures are this STATE's. A first-paint measure: `npm run build`, then the entry's static
+   closure as `vendorPdfLazy` reads it; the masked proof replaces every `name-<8 chars>.(js|css)` with one token and
+   compares the closure's files byte for byte. A base worktree with a symlinked `node_modules` builds the base.
+3. FIND (e): apply the cure above to `src/App.jsx` and write its source-scan test
+   (`tests/components/lookSiteRouteErrorBox.test.js`) ONLY AS THE CHAIR RULES the stop; if the ruling names a form,
+   build that form; measure the first paint again on base and tip and write both.
+4. Unit 4, the close: `OLD-NEW.md` in words (find (f): the loop's drawing stands on the page with no box around it;
+   nothing it did is lost); `tests/lint` and `tests/design` whole once beside the base; STATE.
+5. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair.
+
 # LOOK SITE 4: STATE
 
 Lane `lane/look-site-2026-12-14`, taken up at `1df269b6b1c88710adfedf6c38f544fee8bf3e1b` (LOOK SITE 3's close, read by
