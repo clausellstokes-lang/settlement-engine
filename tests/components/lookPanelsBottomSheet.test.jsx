@@ -12,6 +12,7 @@ import React from 'react';
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import BottomSheet from '../../src/components/primitives/BottomSheet.jsx';
+import { IconsContext } from '../../src/components/primitives/IconsContext.js';
 
 afterEach(cleanup);
 
@@ -43,7 +44,23 @@ describe('the shared bottom sheet is one sheet of the paper', () => {
     expect(head.querySelector('h2').style.color).toBe('var(--oc-ink-deepest)');
     const close = head.querySelector('button[aria-label="Close"]');
     expect(close.style.color).toBe('var(--oc-ink-secondary)');
-    expect(close.textContent).toBe('×');
+    // LOOK PANELS 7, unit (a) (the twenty-first chair's seating message, point 5 (2); T-42 point 4): outside the map's
+    // gate the close prints its spoken name, as the shared door does; the name and the 44 floor kept.
+    expect(close.textContent).toBe('Close');
+    expect(close.style.minWidth).toBe('44px');
+    expect(close.style.minHeight).toBe('44px');
+  });
+
+  test('inside the map\'s gate the close is the icon it was', () => {
+    const v = render(
+      <IconsContext.Provider value={true}>
+        <BottomSheet title="Filters"><p>body</p></BottomSheet>
+      </IconsContext.Provider>,
+    );
+    fireEvent.click(v.getByRole('button', { name: /Filters/ }));
+    const close = v.getByRole('dialog').querySelector('header button[aria-label="Close"]');
+    expect(close.querySelector('svg')).not.toBeNull();
+    expect(close.textContent).toBe('');
   });
 
   test('the halo lit keeps the forge\'s gold rim, square and with no shadow', () => {

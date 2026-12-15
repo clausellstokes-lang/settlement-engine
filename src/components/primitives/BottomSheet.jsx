@@ -43,7 +43,9 @@ import { useIconsOn } from './IconsContext.js';
 // shadow, its top edge and the rule under its head the root's hairline (the forge's gold rim when the editor's halo is
 // lit), the head on the sheet's own paper with no band, the title and the close in the page's inks read from the root
 // (`organicVars.css`, which the first paint loads). The scrim, the trigger, the dialog's contract, the close's name and
-// glyph and every word unchanged. Pinned in tests/components/lookPanelsBottomSheet.test.jsx.
+// every other word unchanged. Pinned in tests/components/lookPanelsBottomSheet.test.jsx.
+// LOOK PANELS 7, unit (a) (T-42 point 4: no control a picture alone): outside the map's gate the close prints its spoken
+// name "Close" where it printed a cross, as the shared door does; inside the gate it is the icon it was; its 44 floor kept.
 export default function BottomSheet({
   title,
   triggerLabel = 'Filters',
@@ -166,7 +168,7 @@ export default function BottomSheet({
               >
                 {iconsOn
                   ? <X size={18} />
-                  : <span aria-hidden="true" style={{ fontSize: FS.xl, lineHeight: 1, fontWeight: 700, color: 'var(--oc-ink-body)' }}>×</span>}
+                  : <span aria-hidden="true" style={{ fontSize: FS.xl, lineHeight: 1, fontWeight: 700, color: 'var(--oc-ink-body)' }}>Close</span>}
               </button>
             </header>
             <div style={{

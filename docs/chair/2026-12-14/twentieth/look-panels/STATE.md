@@ -1,10 +1,57 @@
-# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 6 now, 5, 4, 3, 2 and 1 below it)
+# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 7 now, 6, 5, 4, 3, 2 and 1 below it)
 
 Seat: LOOK PANELS 1, a builder (security class, by guarantee) of the twentieth chair. Branch
 `lane/look-panels-2026-12-14`, made at the fifth join's tip `f6977b10a6c54f15faf19f79d9c02c151ca69727` (the join
 lane's tip read equal at seating). Start file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-PANELS-1.txt` on the
 chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15; CLOSED at 04:45 UTC on
 2026-12-15 at the seat's line, parts 1 to 3 pushed, part 4 not begun (it could not close whole inside the line).
+
+## LOOK PANELS 7 (the successor, seated at about 18:20 UTC on 2026-12-15, by the twenty-first chair)
+
+Seat: LOOK PANELS 7, a builder (security class, by guarantee) of the twenty-first chair (session
+`session_019yED1Q88q87QZZumdG6rAK`; X-1 and after in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`).
+Start file `prompts/START-SUCCESSOR.txt` on the record at `44f4ac1a80d667fb24b57b0089a98cb8a4ab2768` (its sha256 matched),
+and by it `prompts/START-LOOK-PANELS-3.txt` and what it points to. The seating message's point 5 is the order, each unit
+pushed alone: (a) the phone sheet's close prints "Close"; (b) the fold's `sheet` form takes the pair, then the two listed
+marks (measured first); (c) the share's panel (presentation alone); (d) the fault at 390 on the Library's campaign folder
+head; (e) the pictures (the new form only, for the seat's own eye); (f) the close. THE FIRST PAINT: LOOK PANELS 6's
+figures are listed to the one signing; no cure is tried.
+
+### BASE (18:30 UTC)
+
+The lane read by name equal to HEAD at `a9d3ed3ef4aac171f9a02f4173d0e4a07ba081ed`; checkout deepened; `npm ci` 0; the
+three gates: ratchet 0, strict domain 0, lint 0. Base figures taken from LOOK PANELS 6 by name (N-96 (d)): lint and
+design whole 71 of 3,904; first paint raw 1,308,819, gzip 411,654, Brotli 344,576 at `580978f9`.
+
+### P7-a, THE PHONE SHEET'S CLOSE PRINTS "Close" (`primitives/BottomSheet.jsx`; the seating message, point 5 (2))
+
+- BUILT: outside the map's gate the close prints the word "Close" where it printed the cross "×"; inside the gate it is
+  the icon it was; its spoken name "Close" and its touch floor of 44 kept. THE ONE TEXT NODE ALONE moves: the word stands
+  in the same span (aria-hidden, the button's name is its label) with the same size, weight and ink the cross had, so no
+  style attribute of any capture moves (the shared door's underlined verb form NOT taken: it would move the button's
+  style attributes beyond the signed node; listed for the chair to strike).
+- Guard `tests/components/lookPanelsBottomSheet.test.jsx`: the head's arm moved, red first ("×" to "Close", with the 44
+  floor read), and one arm added (inside the gate the close is the icon, no text): red 1 of 5 at `a9d3ed3e` (the gate's
+  arm green), green 5 of 5 after; plant (the cross put back) reddened 1, out, `BottomSheet.jsx` sha256 equal
+  (`81cbb8a48b94093e222f40cb79b6f6263fac527f2c057ec4bf96132b82b4022a`).
+- THE TWO STORED CAPTURES TAKEN AGAIN ONCE, AS RULED: `tests/components/primitives/editorHalo.test.jsx`'s
+  `CAPTURE.sheetGallery.opened` and `CAPTURE.sheetLibrary.opened`. PROOF: the file's one segment
+  `color: var(--oc-ink-body);">×</span></button></header>` replaced by the same with "Close" for "×", twice, and nothing
+  else; the new file with the word swapped back is byte-equal to the old (21,135 bytes old, 21,141 new: the two nodes'
+  difference alone). The closed captures untouched. Then the two files green 14 of 14.
+- NAMED, 31 files (538 cases): every test naming the part or its three callers, the raw colour budget, the kill list,
+  `lucideTotality`, `dialogExit.walker`, the anchor walker and the counter. Red, each the base's own as P6-3 named them:
+  `dossierDeviceCeilings` 1, `phoneChromeFloor.census` 2, `negativeAssertionAnchor.walker` 1 (the same five offenders).
+  No security case names the part or its callers; no line under the security folder changed; no ceiling moved.
+- THE DEVICES' COUNTER after P7-a: 39 lines (11 ROSE, 28 FELL), the 11 ROSE lines identical to P5-1's list.
+
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 7
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/primitives/editorHalo.test.jsx` CAPTURE sheetGallery.opened, sheetLibrary.opened | the close's text node "×" | "Close" | P7-a: taken again once by the chair's seating ruling (point 5 (2)); that node alone, proof in P7-a |
+| `tests/components/lookPanelsBottomSheet.test.jsx` | the close's text "×" | "Close"; one arm for the gate | P7-a: the pin of the cross moved with it, red first (as ruled) |
+| P7-a, the word's form | | | a choice of two honest readings: the word in the cross's own span (size, weight, ink), so the capture moves by the text node alone; the shared door's underlined verb not taken |
 
 ## LOOK PANELS 6 (the successor, seated at about 16:45 UTC on 2026-12-15, by the twenty-first chair)
 
@@ -956,3 +1003,18 @@ THE DEVICES' COUNTER after each unit: a scratch config outside the repository, a
 imported by its absolute path under `node_modules`) with `test.chaiConfig.truncateThreshold: 0`, run on
 `tests/design/dossierDeviceCeilings.test.jsx`; its 39 lines compared with P5-1's list (11 ROSE, the base's own).
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
+LOOK PANELS 7 (the twenty-first chair's seating message, point 5, is the order; read the chair's file for entries newer
+than X-4 that name this lane before each unit): (a) THE SHEET'S "Close", DONE (P7-a). NEXT, in order, each pushed alone
+with one line to the chair holding the full sha:
+(b) THE FOLD'S `sheet` FORM TAKES THE PAIR ("▾" folded, "▴" open) by the one constant `FOLD_MARK` of
+`primitives/Disclosure.jsx`; the stored census `tests/components/createAdvancedCensus.expected.json` and the fixture
+`e2e/fixtures/createSearchHeldRest.json` move ONCE, each old beside new with a byte proof that nothing but the mark's one
+character differs; the pins in `createFormFrame.test.jsx` and `sectionSearch.test.jsx` move with it, red first; any other
+difference is a STOP. Then `settlement/FaithSection.jsx` and `InstitutionalGrid.jsx`: MEASURE FIRST whether each is drawn
+on the new page; where drawn it takes the pair, its pins moved; where not, listed and left. The two under the map are
+not this lane's.
+(c) THE SHARE'S PANEL, presentation alone (as point 1 of LOOK PANELS 6's plan above words it; keep the hunks of
+`SettlementDetail.jsx` small and apart from the control's "Share" line and the panel's heading, and name the lines
+touched in the push's line).
+(d) THE FAULT AT 390 on `src/components/settlements/CampaignFolder.jsx`. (e) THE PICTURES. (f) THE CLOSE, as point 4 of
+LOOK PANELS 6's plan words it. The devices' counter after each unit as above.
