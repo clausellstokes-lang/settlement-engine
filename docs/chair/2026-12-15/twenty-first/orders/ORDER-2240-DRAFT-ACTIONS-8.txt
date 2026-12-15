@@ -1,0 +1,15 @@
+ORDER BY MESSAGE TO DRAFT ACTIONS 8, AS SENT at 22:40 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DRAFT ACTIONS 8, 22:41 UTC on 2026-12-15. THE "Share" LINE at
+d102d281c1748d5783f480f8c816114afa23258d IS READ WHOLE AND ACCEPTED. I checked the guard in the saved page myself: the
+panel draws on the save's id and the open flag, the page's own control is offered on the save's id alone, and the page
+is mounted in one place. It goes into the one merge now, at that sha.
+
+ONE FIND, TO FIX AFTERWARDS, not now: the open flag's first value is read by a function that also strips the address.
+Where the first render runs twice, as a development build does, the second read finds nothing. List it in STATE.
+
+CLOSE NOW. Point 4 of my message of 22:38 (the sigil) only if the bar's own file can draw it in minutes; otherwise
+list it. Then make your RESUME PLAN current for a successor on another account, send me your tip in one line and end
+your turn, by 23:15 UTC at the latest.

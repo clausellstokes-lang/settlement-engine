@@ -1,4 +1,4 @@
-# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 22:05 UTC on 2026-12-15)
+# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 22:44 UTC on 2026-12-15)
 
 The next chair starts from this file if this session ends before the work does. Nothing below is a coding assignment
 by itself; the next chair rules on each step.
@@ -21,21 +21,23 @@ by itself; the next chair rules on each step.
    skin's buttons are blots too; THE TWO VOICES STAND (the header and the paintings are not toned down, the sheets not
    stripped further); the Gallery's first screen draws its listings as Create's Founding Worlds entries are drawn,
    with no boxes.
-6. WHERE THE WORK STANDS IS X-6, READ WITH X-5: X-6's point 10 is the table of tips, its point 4 what each seat built
-   and what the chair read, its point 5 the join, its point 6 the chair's own measure of the blots and the fault it
-   found; WHAT IS OWED, IN ORDER, is X-5's point 9 with the briefs of the seats not yet seated, as X-6's point 9
-   changes it. IN WORK AT X-6, each lane's STATE holding its RESUME PLAN at its foot: the draft actions' lane (S4 from
-   "Export dossier" on); the buttons' lane (the changes ordered at 21:40 UTC, the launch skin's proof of X-6 point 6
-   (c), then its eighth unit); the ground's lane (the joint under the one-layer ruling, X-5 point 2 (l)); the panels'
-   lane; the Gallery's lane (the listing's form, X-6 point 2 (d)); the join's batch five (its one binding run).
-7. BEFORE A SEAT BUILDS A NEW FORM THE OWNER SEES ITS DRAWING. The link's sign and the Library's sheet are drawn for
-   him and not ordered; the visitor's page is drawn, shown and not ordered; the after-save card's removal and the
-   sign-in pop-up after the pass are owed to him as drawings from the chair's own hand. The Gallery's first screen is
-   drawn, shown and SEATED on his order (X-6). He strikes by number; what he does not strike is built.
-8. NAME NO TIP TO A JOINER BEFORE THE CHAIR HAS READ IT. At X-6 the draft actions' lane is read to
-   `bea3f6e1dbf10577b8bc8780f4eee6a40f4189e4` and named to no joiner yet; the buttons' lane waits on X-6 point 9 (a);
-   the ground's on its joint; the Gallery's lane on its seat's unit. THE FRAME'S GROUP CARRIES 32 RED BROWSER CASES BY
-   NAME (X-6 point 4 (d)), for one seat once the frame's pieces stand in it.
+6. WHERE THE WORK STANDS IS X-7, READ WITH X-6 AND X-5. X-7's points 2 (c) to (i) are THE FAST TRACK, the owner's word
+   of 22:34 UTC on 2026-12-15 for look-only work: it binds the next chair and every seat. X-7's point 5 is THE ONE
+   MERGE of all that was built: FIRST read `lane/fifth-join-2026-12-13` by name. A tip past
+   `c337fb94d573bf344fbcbc988f3695a321d1f8ab` that holds the seven lanes of X-7 point 5 (c) is that merge, pushed; if
+   the lane still stands there, seat one joiner with that point as its order. X-7's point 10 is the table of tips, its
+   point 4 what each seat built and what the chair read, its point 9 what is owed, in order. Each lane's STATE holds
+   its RESUME PLAN at its foot.
+7. BEFORE A SEAT BUILDS A NEW FORM THE OWNER SEES ITS DRAWING. Drawn, shown and NOT YET SEATED at X-7: the link's
+   sign; the Library's sheet; the visitor's page of a Gallery settlement with its comments on the paper; the Account's
+   sheet; the prices' table in two columns; the main button three ways (X-7 point 2 (l)). UNDER THE FAST TRACK the
+   first five are seated at once, five seats at a time, each from its drawing. Owed to him as drawings from the
+   chair's own hand: the after-save card's removal; the sign-in pop-up after the pass. He strikes by number; what he
+   does not strike is built.
+8. THE CHAIR READS FIRST ONLY A SECURITY-CLASS LANE AND ANY LINE THAT OPENS THE SHARE PANEL (X-7 point 2 (e)); every
+   other look-only tip is named to the joiner unread and read afterwards. ONE security run on each merged tree before
+   its push stands (X-7 point 2 (h)). THE JOINED TREE CARRIES ITS REDS BY NAME UNDER 'TO FIX AFTERWARDS' (X-7 point 9
+   (c)): one cures seat, after the look stands in it whole.
 9. THE HELD KINDS OF LINE AND THE SECURITY-CLASS RULES bind as COMMON says them. The Account's and the sign-in
    family's rows go by message alone and into no pushed file. A comment's vote needs a migration file that the owner's
    hands apply.

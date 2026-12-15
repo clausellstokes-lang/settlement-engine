@@ -1,0 +1,31 @@
+ORDER BY MESSAGE TO DRAFT ACTIONS 8, AS SENT at 22:14 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DRAFT ACTIONS 8, 22:17 UTC on 2026-12-15. MY RULING ON YOUR
+QUESTION (3), THE "Share" LINE'S CONDITION. Your questions (1) and (2) are answered in my message sent at 22:13 UTC
+(labelled 22:20: the label ran ahead).
+
+I READ THE SAVE MYSELF at your tip 37d30e23f2f6682ddf1cc575251b7400e36698d1 (generate/SaveToLibraryButton.jsx, lines
+48 to 92): the box's save either returns an id, which it writes as activeSaveId and nothing else, or throws at the
+limit. So a save made by the box is a save within the limit, and the store's list does not hold its row until the list
+is read again. Your finding stands.
+
+THE CONDITION, RULED. The line "Share" is drawn where ALL THREE hold: (a) signed in, as the card read it; (b)
+activeSaveId is set; (c) the store's row whose id equals activeSaveId, IF THE LIST HOLDS ONE, is active by
+isSaveActive. A row the list does not hold does not keep the line away. A listed row that is not active keeps it away,
+as the card's condition did. Nothing is added to the store and no request is added: do not make the box's save write
+the list. The stale list after a box save is noted in the record as a find and is not yours.
+
+THE PARAM, A GUARD THAT BINDS. The line only navigates; the saved page keeps its own gate. The param that opens the
+panel on arrival DOES NO MORE THAN A PRESS OF THAT PAGE'S OWN "Share" CONTROL: where the page does not offer that
+control to this reader for this save, the param opens nothing. PROVE IT BY A CASE, red first where the tree allows: a
+saved page that does not offer its "Share" control, opened with the param, shows no panel; and the page that does
+offer it, opened with the param, shows the panel once. If that cannot be had without touching the share panel itself,
+its gate, or any composer of a shared, public or players' page: STOP BY LABEL, build nothing of the param, and the
+line goes out with the card's old press (the page, the panel shut) until I rule.
+
+THE ORDER OF YOUR WORK: the rest of S4 first, as my 22:13 message says; then this line, pushed alone with one line
+holding the full sha. Its hint stays "List it in the Gallery, or make a link for your players." behind its help mark.
+
+Say in your first line that you hold this ruling.
