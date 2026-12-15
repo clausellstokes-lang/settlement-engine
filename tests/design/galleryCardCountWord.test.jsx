@@ -51,4 +51,11 @@ describe('the card counts one as one', () => {
     const hub = readFileSync(resolve(process.cwd(), 'src/components/gallery/GalleryHubPage.jsx'), 'utf8');
     expect(hub).toMatch(/import GalleryListCard from '\.\/GalleryListCard\.jsx'/);
   });
+
+  it('the card\'s Copy link carries no hover title (the chair\'s ruling of 18:41 UTC)', () => {
+    const { container } = card({});
+    const btn = [...container.querySelectorAll('.gx-foot > button')].find((b) => b.textContent === 'Copy link');
+    expect(btn).toBeTruthy();
+    expect(btn.hasAttribute('title')).toBe(false);
+  });
 });

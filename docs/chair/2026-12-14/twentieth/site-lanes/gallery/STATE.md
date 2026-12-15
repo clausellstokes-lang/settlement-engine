@@ -631,6 +631,20 @@ commit times in (d)'s push, and (e)'s before its push.
 
 SITE-PAGE GALLERY 11 BUILT.
 
+### UNIT (b2), THE CHAIR'S CORRECTION OF 18:41 UTC (received 19:13 UTC; built 19:13 to 19:15 UTC)
+
+THE CHAIR'S MESSAGE (rule 18, the owner's words): ONE PAIR FOR THE WHOLE SITE, A PART THAT IS OPEN SHOWS THE DOWN
+TRIANGLE, A PART THAT IS FOLDED THE UP ONE; and the 'Copy link' control's hover title "Share this dossier" GOES; (e)
+stands; (f) still not ordered.
+BUILT: `galleryPage.css` the two glyphs swapped (folded '▴', open '▾'; the place, the seven folds and the press
+unchanged); `GalleryListCard.jsx` the control's `title` removed (it prints and speaks "Copy link").
+RED FIRST: `galleryFoldMark` re-aimed in the same commit (its pair case now reads folded '▴', open '▾', no longer the
+kit's sheet, which its own lane brings to the ruled pair) and `galleryCardCountWord` one case added (the control carries
+no title): RED ON THE PARENT 2 of 11; green after. THE PLANTS (the open mark put back to '▴'; the title put back): 2
+red; restored, both files' sha256 equal (OK, OK). By name after (7 files): 91 of 91. `tests/security`: no line changed.
+WORDS FOR THE OWNER'S VETO: the control's hover title "Share this dossier" -> none. CHOICE (3) OF THE CLOSE IS STRUCK
+BY THIS RULING; (1) and (2) stand as ruled.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -703,3 +717,5 @@ SITE-PAGE GALLERY 11 BUILT.
    the grammar's phone label rule), for the type floor's lane; `GalleryCard.jsx`, left with no caller (remove only on a
    ruling); then the strict pass's unit D when the page's look stands joined. A SUCCESSOR's first act: read COMMON,
    COMMON-TWENTY-FIRST, its seating message and the chair's X entries newer than this close.
+   AFTER THE CLOSE, BY THE CHAIR'S MESSAGE OF 18:41 UTC: (b2) BUILT (above): the fold's pair reversed to the ruled one
+   (open '▾', folded '▴') and the 'Copy link' title removed.

@@ -68,6 +68,9 @@ No word a visitor reads changed on a hub in this unit.
   ("Upvote (14 votes)", "Remove upvote (1 vote)"); its hover title, its press, its disabled state and its height (44
   px) unchanged.
 
+- THE CHAIR'S CORRECTION (unit (b2)): the folds' marks reversed to the site's ruled pair: OPEN a small DOWN
+  triangle, FOLDED a small UP triangle. The card's "Copy link" loses its hover note ("Share this dossier" -> none).
+
 ## The pictures (the new form only; for the seat's own eye, none goes to the owner)
 
 - `pictures/new-empty-1440.png`: the empty gallery at 1,440: the line, "Dismiss" beside it, "Forge your own".

@@ -48,9 +48,11 @@ describe('(1) the page\'s sheet draws the kit\'s pair on the list\'s folds', () 
     expect(r).toMatch(/justify-content: space-between/);
     expect(rule(PAGE, '.sg .sg-filters summary::-webkit-details-marker')).toMatch(/display: none/);
   });
-  it('folded: the down triangle; open: the up triangle; never a sideways one', () => {
-    expect(mark(rule(PAGE, SHUT))).toBe(KIT_SHUT);
-    expect(mark(rule(PAGE, OPEN))).toBe(KIT_OPEN);
+  // RE-AIMED (the chair's correction of 18:41 UTC, rule 18, the owner's words): ONE PAIR FOR THE WHOLE SITE, a part
+  // that is OPEN shows the DOWN triangle and a part that is FOLDED the UP one; the kit's sheet is brought to it by its own lane.
+  it('folded: the up triangle; open: the down triangle; never a sideways one', () => {
+    expect(mark(rule(PAGE, SHUT))).toBe('▴');
+    expect(mark(rule(PAGE, OPEN))).toBe('▾');
     for (const sideways of ['▸', '▶', '►', '▹', '◂', '◀']) expect(PAGE.includes(sideways), sideways).toBe(false);
   });
   it('the page\'s sheet stands after the grammar\'s, so its summary rule outranks the grammar\'s list item', () => {

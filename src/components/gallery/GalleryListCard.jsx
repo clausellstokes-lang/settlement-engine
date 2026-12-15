@@ -153,7 +153,7 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
           <ListVoteButton count={item.netVotes} voted={item.voted} disabled={voting} onClick={() => onVote(item)} />
           <span>{counted(item.viewCount, 'view', 'views')}</span>
           <span>{counted(item.commentCount, 'comment', 'comments')}</span>
-          <Button variant="ghost" size="sm" onClick={onShare} title="Share this dossier" style={AS_WORD}>
+          <Button variant="ghost" size="sm" onClick={onShare} style={AS_WORD}>
             {shared ? 'Copied' : 'Copy link'}
           </Button>
         </div>
