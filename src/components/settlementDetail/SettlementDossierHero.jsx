@@ -83,7 +83,9 @@ export default function SettlementDossierHero({
 
   return (
     <>
-      <div style={editMode ? { maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' } : { marginBottom: 24 }}>
+      {/* One dossier is one sheet wherever it is opened (the twentieth chair's ruling on the ground): the saved page's
+          card takes the made page's own cap, centred, in read mode as in edit mode. */}
+      <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%', ...(!editMode && { marginBottom: 24 }) }}>
         {body}
       </div>
 

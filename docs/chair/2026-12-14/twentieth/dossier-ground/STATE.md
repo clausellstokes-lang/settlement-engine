@@ -76,6 +76,25 @@ THE LANE BEFORE THE PUSH, each with the case `e2e/dossier-ground.spec.js` green 
 The first paint was measured at `429b14982d`; the four cures touch only the lazy sheet, the generated outline and the
 generator (which does not ship), so `index` is unchanged by them.
 
+## THE CHAIR'S RULING ON THE MEASURE (its file, the entry after T-30, point 7), AND THE LIBRARY'S UNIT
+
+Read on the record at `577d96159e`: the form and the bands SIGNED; the first paint signed in advance up to 150 bytes a
+compressed figure for the three pages' rows in the eager table and the wash's names alone; the cases moved off today's
+ground are form, each with a signed line. TWO DIFFERENCES FROM THE SIGNED FORM, each found by the pictures (unit 4):
+the paper past the box is the page tone (`--sem-page-bg`), not the card's colour; and the page grows at its foot by the
+room for the paper's foot band. Both put to the chair with the STOP.
+THE LIBRARY'S UNIT (point 7 (c)): `src/components/settlementDetail/SettlementDossierHero.jsx`, the saved page's
+wrapper takes the made page's cap (`PAGE_MAX`), centred, in read mode as in edit mode (its bottom margin kept in read
+mode); nothing else on the page is touched. Its tests by name green (`settlementDossierHeroLiveState`, `dossierBarLive`,
+`dossierFrameSwitch`, `loadingNarrationRatchet`: 33 of 33); the case's two saved faces green. NOT YET MEASURED IN A
+BROWSER and NOT PICTURED: the saved box at 1366 is then 1,200 wide with 83 px margins by the cap's own arithmetic.
+
+## THE STOP SENT
+
+THE FIRST PAINT'S GZIP FIGURE (+53, Brotli -26, raw +259, all in `index`) carries, beside the table's rows and the
+wash's names, `viewPage`'s one line for the Library's pages and App's one condition on main's padding: content beyond
+the signed bounds, so a stop by the ruling's own words.
+
 ## FOR THE JOINER
 
 Files outside docs: `src/App.jsx` (one condition on main's padding), `src/components/OutputContainer.jsx` (the card's
@@ -99,8 +118,9 @@ SHARED WITH THE LOOK'S LANES: none of their files.
 A successor on another account starts here alone:
 1. `git fetch origin lane/dossier-ground-2026-12-14` and check out its tip; read COMMON-TWENTIETH, the start file and
    T-30 on the chair's record (`lane/chair-2026-11-08`), then this file.
-2. Units 1 to 4 are pushed. THE STOP on the first paint's gzip figure (+53) is with the chair: read the chair's file
-   for its ruling before anything else. Open after it: unit 5 (by name the security folder's files that mount the
+2. Units 1 to 4 and the Library's unit are pushed. THE STOP on the first paint's gzip figure (+53) is with the chair:
+   read the chair's file for its ruling before anything else. Owed for the Library's unit: its box measured at 1366,
+   1024, 1920 and 390 and a pair of pictures (saved, 1366, old beside new). Open after it: unit 5 (by name the security folder's files that mount the
    page, the page's own tests, `tests/lint` and `tests/design` whole against the base's red titles; the e2e spec
    `e2e/arrow-header.spec.js`'s made-settlement case; the dropped frames of a long tab, T-30 (g)), unit 6 (the close).
    To retake pictures: OLD-NEW.md names the scratch trees; `docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/
