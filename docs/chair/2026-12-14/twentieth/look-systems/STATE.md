@@ -9,7 +9,7 @@ Surfaces, in order: 1. THE OUTLOOK (`src/components/new/tabs/ViabilityTab.jsx`),
 | Surface | State | Commit |
 | --- | --- | --- |
 | 1. The Outlook | BUILT, pictures pushed; read by the chair (T-27 point 5) | `43093632dc16` |
-| 3. Magic (built before Defense, COMMON 16 (b): the smaller surface, sure to close inside the line) | BUILT; read and named by the chair (T-29 point 4); PICTURES TAKEN AND PUSHED BY LOOK SYSTEMS 2 (`pictures/05` to `08`) | `63a5b851216d` |
+| 3. Magic (built before Defense, COMMON 16 (b): the smaller surface, sure to close inside the line) | BUILT; read and named by the chair (T-29 point 4); PICTURES OF THE NEW LOOK BY LOOK SYSTEMS 2 (`pictures/magic-*.png`) | `63a5b851216d` |
 | 2. Defense | NOT BEGUN (nothing of it changed); MEASURED by LOOK SYSTEMS 2 below; THE NEXT SEAT'S | |
 
 LOOK SYSTEMS 2 (the successor, seated 2026-12-14 at the tip `f1022e9b3113`, start file
@@ -25,8 +25,12 @@ from where the pictures left it. CLOSED by LOOK SYSTEMS 2 at 00:05 UTC on 2026-1
 message of 23:58 UTC (read after that close): (1) THE PICTURES' FACES: the harness served no font file, so all eight
 pairs were set in the browser's fallback faces; the harness is cured (RESUME PLAN point 4) and ALL EIGHT ARE RETAKEN,
 each in Lora and Nunito on both sides, each looked at; the one 404 was that font file. (2) MAGIC'S HAIRLINE, RULED AND
-CURED (`7c0c388ac`): red first in `tests/ui/lookSystemsMount.test.jsx`, the plant, the sheet's sha256 equal. CLOSED
-AGAIN by the push that carries this line. Close line: `LOOK SYSTEMS 2 BUILT
+CURED (`7c0c388ac`): red first in `tests/ui/lookSystemsMount.test.jsx`, the plant, the sheet's sha256 equal. THEN, ON THE
+CHAIR'S ORDER OF 00:21 UTC (the owner no longer refers to the old design; no builder makes old-beside-new pairs): the
+eight pairs are REMOVED from the lane and SIX PICTURES OF THE NEW LOOK ALONE stand in `pictures/` (the Outlook and Magic,
+each the maker's page and the players' page at 1366 and the maker's page at 390, faces asserted before each shot, each
+looked at); `OLD-NEW.md` keeps its words and its lists of what the old one did that the new one does not. CLOSED AGAIN by
+the push that carries this line. Close line: `LOOK SYSTEMS 2 BUILT
 <this push's sha>` (Magic's pictures pushed; Defense measured, not begun).
 
 CLOSED at the chair's word of 23:26 UTC ("CLOSE NOW, AT YOUR LINE"), by this docs-only push. Close line: `LOOK SYSTEMS 1
@@ -251,7 +255,7 @@ field is read. No raw id is printed (for either tab). The security case that mou
 ## NOT BUILT, BY NAME
 
 - Defense (surface 2), not begun; MEASURED by LOOK SYSTEMS 2 (section THE MEASURE OF DEFENSE).
-- MAGIC'S PICTURES: TAKEN AND PUSHED by LOOK SYSTEMS 2 at `e3c8af6df0b4` (`pictures/05` to `08`). What follows is LOOK
+- MAGIC'S PICTURES: TAKEN by LOOK SYSTEMS 2 (`pictures/magic-*.png`, the new look alone). What follows is LOOK
   SYSTEMS 1's account. NOT TAKEN by it. At 23:17 UTC my own permission check refused the command that restarts the two scratch
   picture servers (the base's worktree and this tree, each `npx vite --config <scratch harness>` in the background) and
   runs the picture script; by COMMON point 1 the refusal stands and nothing was tried in its place. RULED BY THE CHAIR
@@ -266,7 +270,7 @@ field is read. No raw id is printed (for either tab). The security case that mou
    (`lane/chair-2026-11-08`), the chair's entries after T-29 that name this seat, then this file. The base figures are
    yours (COMMON point 16 (d)): for the Outlook and Magic in THE BASE above and in LOOK SYSTEMS 2's paragraph at the top;
    for Defense in THE MEASURE OF DEFENSE. The Outlook is named to the joiner at `43093632dc16`, Magic at `63a5b851216d`.
-2. DONE: Magic's pictures, and all eight pairs retaken in the site's own faces by the cured harness; Magic's facet
+2. DONE: the pictures of the new Outlook and the new Magic alone (`pictures/`, six), in the site's own faces; Magic's facet
    hairline cured on the chair's ruling (`7c0c388ac`).
 3. DEFENSE, THE NEXT SEAT'S FIRST UNIT. READ THE MEASURE OF DEFENSE ABOVE FIRST: the two security keys that must not move, the chart census's form and the tests that pin the old form. (`src/components/new/tabs/DefenseTab.jsx`, 743 lines, read whole by both seats), in the Outlook's and
    Magic's pattern: derivations moved unchanged into `defenseView.js` beside the tab (the exports `THREAT_ROW_KEY`,
@@ -310,6 +314,10 @@ field is read. No raw id is printed (for either tab). The security case that mou
        after its group (`Systems`) and its tab are picked; OLD left, NEW right, one file a pair; `shoot-log.json` holds
        each side's first printed words and console errors (one 404 at 1366 on the maker's page, the same on both sides,
        is the base's).
+   NEW ALONE (the chair's order of 00:21 UTC on 2026-12-15, which supersedes old-beside-new pairs): one server, this
+   tree's, and `shoot-new.mjs`: `shoot.mjs` down to its `let n` line (its `shot()` function and its face check), the
+   argv read as `[, , tabLabel, outDir, newPort, rec = 'soak1k-24']`, then three shots, `[['maker', 1366, 1],
+   ['player', 1366, 1], ['maker', 390, 2]]`, each written as `<tab>-<maker|players>-<width>.png`. No base worktree.
    `index.html`:
 ```
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>harness</title></head>
