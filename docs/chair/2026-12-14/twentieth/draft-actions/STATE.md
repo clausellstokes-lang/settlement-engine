@@ -1,3 +1,47 @@
+# DRAFT ACTIONS 8 (the successor on this lane; its record first, DRAFT ACTIONS 7's and earlier kept below as history)
+
+Seat: DRAFT ACTIONS 8, a builder under the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`). Seated on 2026-12-15 at
+`971e242e84ed49bdacc56460fa4936f0c9da5a71` (read by name, equal). Start file `prompts/START-SUCCESSOR.txt` on the record at
+`8cf0c4746c884060efcdceae98092d7dabd84b5a` (sha256 `53f5e946...47f2`, matched). ITS ORDER is its seating message's point 5 (in
+`docs/chair/2026-12-15/twenty-first/seats/` on the record): DRAFT ACTIONS 7's RESUME PLAN point 3, whole and in its order, under the
+chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-DRAFT-ACTIONS-7.txt`; the phone's menu proved with (0).
+
+## WHERE THE LANE STANDS (DRAFT ACTIONS 8)
+- (0) THE ACTION LINE DRAWN AS A SECTION LINK: BUILT (below). (i) S4 "Change settings", (ii-a) "Export dossier", the rest of S4,
+  (ii) the two reds, (iii) the close: NOT YET BUILT. The RESUME PLAN is DRAFT ACTIONS 7's point 3 below, from its (i).
+
+## (0) THE ACTION LINE DRAWN AS A SECTION LINK (the chair's message of 20:46 UTC, point (1); 21:20 to 21:30 UTC)
+- BUILT. `organic/actionLine.css`: the words carry no underline at rest; ONLY AN ACTING LINE (not quiet, not unavailable, not
+  disabled) under the pointer or on the keyboard's focus (`:focus-visible`) takes the section links' own underline (`underline`,
+  the hairline colour, the 0.16em offset), by one rule whose `:not(.lk-act--quiet):not(.lk-act--unavailable)` keeps an unavailable
+  but pressable line ("Export" at the save limit) from ever taking it. Nothing else of S3's form moves (face, size, weight, pitch,
+  inks, the quiet word, the mark). `organic/ActionLine.jsx`: its head comment only (the underline at rest gone from the words).
+- HOW THE CHAIR'S CUT PAIR CAME TO BE (asked at 20:46): DRAFT ACTIONS 7's S3 commit carried a replace that hit every match in the
+  sheet (its own record above, "A SLIP OF S3"); the sheet was rewritten whole at `e339d201`. SEARCHED at this seat: no sheet of this
+  lane (`actionLine.css`, `dossierRail.css`, `draftActions.css`) holds a selector ending in `.sf-btn:hover:not(:disabled)` after a
+  space; the two other matches in `src` (`styles/organicDevices.css` 95 and 240) are comma lists, whole, and not this lane's.
+- RED FIRST: `e2e/box-action-lines.spec.js` (R5) at 1,440 on a made draft, saved: an acting line ("Forge again") at rest equal to a
+  section link at rest (`none`), under the pointer equal to a link under the pointer (line, colour, offset), on the keyboard's focus
+  the same; the quiet "Saved to Library" (inert) under the pointer `none`; the same acting line marked unavailable, then disabled,
+  under the pointer `none`. (R5) AT 390 BY 844 (the phone's "Actions" menu, the seating's order): every line no underline at rest,
+  weight 400, at least 2.75rem tall; an acting line under the pointer underlined. The two width cases' fault "no underline" ->
+  "an underline at rest". RED on the base (`971e242e`'s sheet): the two width cases (every acting line underlined at rest), (R5)
+  desk ("underline" at rest), (R5) phone ("Save to Library: no underline at rest"). GREEN: the file 6 of 6. THE PLANT (the cut
+  pair of 2573d6ee, lines 15, 16, 20, 21, put back in place of the rule): (R5) red ("an acting line under the pointer"); out,
+  `actionLine.css` sha256 equal.
+- RUNS: unit `dossierRailLive` 21 of 21, `draftActionsInTheBox`, `editModeVerbsInTheBox`, `frameFloatingPanel` 38 of 38; browser
+  `draft-actions-box`, `edit-mode-verbs-in-the-box`, `draft-verbs-box` 22 of 22; lint 0 on the changed files.
+
+## SIGNED BY THE SEAT (N-96, and the chair's order of 20:46: the case that names the underline re-aimed), DRAFT ACTIONS 8
+- `tests/ui/dossierRailLive.test.jsx` S3 arm (about line 576): each line's words `toMatch(/underline/)` -> `not.toMatch(/underline/)`
+  (no underline at rest, as a section link); its title "with the thin underline" -> "no underline at rest".
+- `e2e/box-action-lines.spec.js`: the width cases' reader reads every line's decoration (it skipped quiet ones) and faults "an
+  underline at rest" where it faulted "no underline"; the head comment's last clause re-aimed to the 20:46 ruling.
+- CHOICE (N-96 (b)): the keyboard's focus read as `:focus-visible` (the order's "on the keyboard's focus"); a section link itself
+  takes no underline on focus (its sheet names `:hover` alone), so (R5) compares the focus state to a link UNDER THE POINTER.
+
+# DRAFT ACTIONS 7's RECORD (closed; history)
+
 # DRAFT ACTIONS 7 (the successor on this lane; its record first, DRAFT ACTIONS 6's and earlier kept below as history)
 
 Seat: DRAFT ACTIONS 7, a builder under the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`). Seated on 2026-12-15 at

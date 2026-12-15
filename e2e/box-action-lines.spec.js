@@ -9,8 +9,10 @@
  * THE CHAIR'S RULING OF 20:17 UTC ON S3 (the ellipsis struck), proved below: (R2) the box takes up to 13.5rem wherever the margin
  * beside the sheet holds it, covering nothing of the sheet, at 1,280, 1,440 and 1,920; (R3) where a line still does not fit, only its
  * quiet word goes to a second line under the words, at the links' pitch, the words and the mark whole on the first; (R4) at the save
- * limit the line is "Export", unavailable, with "Save first", the save-limit sentence whole behind its "?". No action's words are cut,
- * and every acting line's words carry the underline.
+ * limit the line is "Export", unavailable, with "Save first", the save-limit sentence whole behind its "?". No action's words are cut.
+ * THE CHAIR'S RULING OF 20:46 UTC (the owner's words: the actions "should be consistent with the section links above in format"),
+ * proved by (R5): AN ACTION LINE IS DRAWN AS A SECTION LINK IS: no underline at rest; under the pointer and on the keyboard's focus
+ * the links' own underline (the hairline colour, the 0.16em offset); a quiet line and a line that cannot be pressed never underlined.
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`). Where the open tab prints fewer
  * than four heads, four are laid into its column as e2e/dossier-bookmarks-box.spec.js lays them, so the links stand to be measured.
  */
@@ -47,7 +49,7 @@ function readLines() {
       words: line.querySelector('.lk-act__words').textContent, state: line.querySelector('.lk-act__state')?.textContent ?? null,
       mark: !!line.querySelector('.lk-act__help'), left: r.left, right: r.right, height: r.height, li: li.getBoundingClientRect().height,
       gives: press.scrollWidth > press.clientWidth + 0.5, under: li.children.length,
-      underline: press.disabled || line.matches('.lk-act--quiet, .lk-act--unavailable') ? null : getComputedStyle(line.querySelector('.lk-act__words')).textDecorationLine,
+      underline: getComputedStyle(line.querySelector('.lk-act__words')).textDecorationLine,
       hint: [...li.querySelectorAll('.lk-pill__tip')].some((t) => getComputedStyle(t).display !== 'none'),
     };
   });
@@ -64,7 +66,7 @@ function faultsOf(m, label) {
     if (l.under !== 1) faults.push(`${at}: ${l.under} things under its line's item`);
     if (l.hint) faults.push(`${at}: an explanation shows at rest`);
     if (l.gives) faults.push(`${at}: its words are cut`);
-    if (l.underline !== null && l.underline !== 'underline') faults.push(`${at}: no underline (${l.underline})`);
+    if (l.underline !== 'none') faults.push(`${at}: an underline at rest (${l.underline})`);
   }
   return faults;
 }
@@ -189,5 +191,79 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       expect(Math.abs(l.pitch - m.link), `${l.words}: the second line at the links' pitch`).toBeLessThanOrEqual(1);
       expect(l.left, `${l.words}: under the words`).toBeLessThanOrEqual(1);
     }
+  });
+
+  test('(R5) an action line is drawn as a section link is: no underline at rest; the links\' own underline under the pointer and on the keyboard\'s focus; a quiet line and a disabled one never underlined', async ({ page }) => {
+    await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/create');
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+    await layHeads(page);
+    await page.locator('.lk-dr__verbs--draft .lk-act__press', { hasText: /^Save to Library$/ }).click();
+    const saved = page.locator('.lk-dr__verbs--draft [data-draft-action="save"] .lk-act__press');
+    await expect(saved).toHaveText('Saved to Library', { timeout: 10_000 });
+    const deco = (el) => { const cs = getComputedStyle(el); return { line: cs.textDecorationLine, color: cs.textDecorationColor, offset: cs.textUnderlineOffset }; };
+    const link = page.locator('aside.lk-dr nav.lk-sl-list li:not(.lk-sl-list__top) a:not([aria-current])').first();
+    const forge = page.locator('.lk-dr__actions .lk-act', { hasText: 'Forge again' }).locator('.lk-act__press');
+    const words = (press) => press.locator('.lk-act__words');
+    await page.mouse.move(0, 0);
+    const linkRest = await link.evaluate(deco);
+    const actRest = await words(forge).evaluate(deco);
+    expect(linkRest.line, 'positive control: a section link at rest').toBe('none');
+    expect(actRest.line, 'an acting line at rest, as a section link').toBe(linkRest.line);
+    await link.hover();
+    const linkHover = await link.evaluate(deco);
+    expect(linkHover.line, 'positive control: a section link under the pointer').toBe('underline');
+    await forge.hover();
+    const actHover = await words(forge).evaluate(deco);
+    expect(actHover, 'an acting line under the pointer, as a section link').toEqual(linkHover);
+    // the keyboard's focus: a key pressed first, so the browser takes the focus that follows as the keyboard's
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('Shift');
+    await forge.focus();
+    expect(await forge.evaluate((el) => el.matches(':focus-visible')), 'positive control: the keyboard\'s focus').toBe(true);
+    expect(await words(forge).evaluate(deco), 'an acting line on the keyboard\'s focus, the links\' underline').toEqual(linkHover);
+    await forge.blur();
+    // a quiet line (the saved draft's "Saved to Library", inert) under the pointer
+    await expect(saved).toBeDisabled();
+    await saved.hover({ force: true });
+    expect((await words(saved).evaluate(deco)).line, 'a quiet line under the pointer').toBe('none');
+    // an unavailable line (the quiet ink, still pressable): an acting line marked so, under the pointer
+    await page.mouse.move(0, 0);
+    await forge.evaluate((el) => el.closest('.lk-act').classList.add('lk-act--unavailable'));
+    await forge.hover();
+    expect((await words(forge).evaluate(deco)).line, 'an unavailable line under the pointer').toBe('none');
+    await forge.evaluate((el) => el.closest('.lk-act').classList.remove('lk-act--unavailable'));
+    // a line that cannot be pressed: an acting line made disabled, under the pointer
+    await page.mouse.move(0, 0);
+    await forge.evaluate((el) => { el.disabled = true; });
+    await forge.hover({ force: true });
+    expect((await words(forge).evaluate(deco)).line, 'a disabled line under the pointer').toBe('none');
+  });
+
+  test('(R5) at a phone of 390 by 844, the docked row\'s "Actions" menu draws its lines as the box does: no underline at rest, a finger\'s height, weight normal', async ({ page }) => {
+    await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/create');
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    const more = page.locator('.lk-dr-row__more');
+    await expect(more).toBeVisible({ timeout: 40_000 });
+    await more.locator('summary').click();
+    const presses = more.locator('.lk-dr-row__menu .lk-act__press');
+    await expect(presses.first()).toBeVisible();
+    await page.mouse.move(0, 0);
+    const lines = await presses.evaluateAll((ps) => ps.map((p) => ({ words: p.querySelector('.lk-act__words').textContent,
+      line: getComputedStyle(p.querySelector('.lk-act__words')).textDecorationLine, weight: getComputedStyle(p).fontWeight, height: p.getBoundingClientRect().height })));
+    const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+    expect(lines.length, 'positive control: the menu draws its lines').toBeGreaterThan(2);
+    for (const l of lines) {
+      expect(l.line, `${l.words}: no underline at rest`).toBe('none');
+      expect(l.weight, `${l.words}: weight normal`).toBe('400');
+      expect(l.height, `${l.words}: a finger's height (2.75rem)`).toBeGreaterThanOrEqual(2.75 * rem - 0.5);
+    }
+    const forge = more.locator('.lk-dr-row__menu .lk-act', { hasText: 'Forge again' }).locator('.lk-act__press');
+    await forge.hover();
+    expect(await forge.locator('.lk-act__words').evaluate((el) => getComputedStyle(el).textDecorationLine), 'an acting line under the pointer').toBe('underline');
   });
 });

@@ -9,8 +9,9 @@ import './actionLine.css';
  * (organic/DossierRail.jsx, organic/DraftActions.jsx) and, later, any other page's list of actions, by importing `ActionLine`
  * (and `HelpMark` where a host draws a mark alone). Nothing here reads a store or knows which action it draws.
  *
- * THE LINE: the action's words in the section links' size, weight, ink and pitch (the section list's own sheet: the sans at --lk-t5, line
- * height 1.35, 0.3rem above and below), with the kit's thin underline as the one mark that it acts; after the words, on the same
+ * THE LINE: the action's words drawn as a section link is (the section list's own sheet: the sans at --lk-t5, line height 1.35, 0.3rem
+ * above and below; no underline at rest, the links' own underline under the pointer and on the keyboard's focus; the chair's ruling
+ * of 20:46 UTC on 2026-12-15, the owner's words "consistent with the section links above in format"); after the words, on the same
  * line, A PRICE OR A STATE in the quiet ink ("5 credits", "At launch", a running action's progress words); after those, where the
  * action has an explanation, THE PAGE'S OWN HELP MARK (the "?" the section heads draw, organic/Devices.jsx `InfoPill`'s drawing):
  * under the pointer, on the keyboard's focus and on a press it shows the explanation, the same words as before; it has a spoken
@@ -18,9 +19,9 @@ import './actionLine.css';
  * do not crowd the box): one line at rest is the rule. THE ACTION'S OWN WORDS ARE NEVER CUT (the chair's ruling of 20:17 UTC on
  * 2026-12-15, X-2 point 3 (c) (iv) as the last resort): where the line cannot hold all of itself, ONLY ITS QUIET WORD (the price or the
  * state) goes to a second line under the words, in the quiet ink, at the links' pitch; the words and the mark stay on the first line.
- * An UNAVAILABLE line (an act that cannot be done yet) is drawn in the quiet ink with no underline, its mark kept.
+ * An UNAVAILABLE line (an act that cannot be done yet) is drawn in the quiet ink, never underlined, its mark kept.
  * A LINE THAT WAITS FOR LAUNCH prints "At launch" and carries no mark (its explanation stays in its data). A QUIET LINE (a state
- * that is not an act, such as a saved draft's "Saved to Library") is the line inert in the quiet ink with no underline.
+ * that is not an act, such as a saved draft's "Saved to Library") is the line inert in the quiet ink, never underlined.
  */
 
 /** The state of a line that waits for launch, as the box prints it (X-2 point 3 (c) (iv); the full "Available at launch" elsewhere). */

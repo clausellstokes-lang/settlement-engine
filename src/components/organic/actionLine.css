@@ -1,6 +1,7 @@
-/* actionLine.css: ONE ACTION AS ONE LINE (organic/ActionLine.jsx; DRAFT ACTIONS 7, S3). The section links' type and pitch
-   (the list's own sheet, `.lk-sl-list a`: the sans at --lk-t5, line height 1.35, 0.3rem above and below), the kit's thin underline
-   as the one mark that the line acts; a price or state after the words in the quiet ink; the page's own help mark after that.
+/* actionLine.css: ONE ACTION AS ONE LINE (organic/ActionLine.jsx; DRAFT ACTIONS 7, S3). DRAWN AS A SECTION LINK IS (the list's own
+   sheet, `.lk-sl-list a`; the chair's ruling of 20:46 UTC on 2026-12-15): the sans at --lk-t5, line height 1.35, 0.3rem above and
+   below; no underline at rest; under the pointer and on the keyboard's focus the links' own underline (the hairline colour, the
+   0.16em offset); a price or state after the words in the quiet ink; the page's own help mark after that.
    ONE LINE AT REST. THE WORDS ARE NEVER CUT (the chair's ruling of 20:17 UTC on 2026-12-15): where the line cannot hold all of
    itself the part marks it `data-two` and ONLY ITS QUIET WORD goes to a second line under the words, at the links' pitch. No new
    colour. */
@@ -12,12 +13,15 @@
   white-space: nowrap; cursor: pointer;
 }
 .lk-act__press.sf-btn:hover:not(:disabled) { background: none; }
-.lk-act__words { text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline); text-underline-offset: 0.16em; }
-.lk-act__press:hover:not(:disabled) .lk-act__words { text-decoration-color: currentColor; }
+.lk-act__words { text-decoration: none; }
+/* only an acting line: never a quiet line, an unavailable one or one that cannot be pressed */
+.lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press:hover:not(:disabled) .lk-act__words,
+.lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press:focus-visible:not(:disabled) .lk-act__words {
+  text-decoration: underline; text-decoration-color: var(--_hairline); text-underline-offset: 0.16em;
+}
 .lk-act__press:disabled { cursor: default; }
-/* A QUIET LINE (a state, not an act), an UNAVAILABLE line and an inert one: the quiet ink, no underline. */
+/* A QUIET LINE (a state, not an act), an UNAVAILABLE line and an inert one: the quiet ink, never underlined (the rule above). */
 .lk-act--quiet .lk-act__press, .lk-act--unavailable .lk-act__press, .lk-act__press:disabled { color: var(--_ink-secondary); }
-.lk-act--quiet .lk-act__words, .lk-act--unavailable .lk-act__words, .lk-act__press:disabled .lk-act__words { text-decoration-line: none; }
 .lk-act__state {
   flex: none; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: normal; line-height: 1.35; color: var(--_ink-secondary);
 }

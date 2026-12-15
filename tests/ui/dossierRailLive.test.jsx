@@ -557,7 +557,7 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
     }
   }, 120000);
 
-  test('EACH LINE IS DRAWN AS THE SECTION LINKS ARE (their face, size, weight, line and padding) with the thin underline; an explanation stands behind the help mark, hidden at rest, named "About" and the action\'s words', async () => {
+  test('EACH LINE IS DRAWN AS THE SECTION LINKS ARE (their face, size, weight, line and padding), no underline at rest; an explanation stands behind the help mark, hidden at rest, named "About" and the action\'s words', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     lay();
@@ -573,7 +573,7 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
       const press = line.querySelector(':scope > .lk-act__press');
       const words = press.querySelector('.lk-act__words').textContent;
       expect(face(getComputedStyle(press)), words).toEqual(face(link));
-      { const d = getComputedStyle(press.querySelector('.lk-act__words')); expect(d.textDecorationLine || d.textDecoration, words).toMatch(/underline/); }
+      { const d = getComputedStyle(press.querySelector('.lk-act__words')); expect(d.textDecorationLine || d.textDecoration, `${words}: no underline at rest, as a section link`).not.toMatch(/underline/); }
       expect(press.getAttribute('title'), words).toBeNull();
       const mark = line.querySelector(':scope > .lk-act__help');
       if (!mark) continue;
