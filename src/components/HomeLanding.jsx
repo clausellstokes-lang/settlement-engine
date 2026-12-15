@@ -35,7 +35,7 @@
 
 import { lazy, Suspense, useEffect } from 'react';
 import Button from './primitives/Button.jsx';
-import { PARCH, PARCH_100, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
+import { PARCH, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
 import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
 import { NAV } from '../lib/routes.js';
@@ -168,11 +168,9 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
               variant="secondary"
               size="lg"
               onClick={signedIn ? () => onNavigate('settlements') : onSignIn}
-              // THE INK BLOTS (U7): a blot of the hero's cream wash on the dark ground (the line goes with the late sheet)
-              style={{
-                '--sf-btn-bg': 'rgba(251,245,230,0.14)', '--blot-ink': 'rgba(251,245,230,0.14)', color: PARCH_100,
-                ...(isMobile ? null : DESK_TYPE),
-              }}
+              // THE INK BLOTS (U7): the shared sepia blot, opaque on the hero's photograph (a translucent wash would not
+              // hold its words on one ink)
+              style={isMobile ? undefined : DESK_TYPE}
             >
               {signedIn ? LIBRARY_LABEL : tl('hero.signin')}
             </Button>

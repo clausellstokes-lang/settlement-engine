@@ -254,8 +254,9 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
   it needs either the chair's word that the pop-up's close mark may change, or an opt-out written in the pop-up.
   NOT MINE, SEEN: `tests/lib/instantWorld/mundaneRealmAcceptance.test.js` red (institutions and services counts, the
   engine's census; no file of this lane).
-- CHOICES MADE, FOR STRIKING (the fast track), LOOK BUTTONS 2 (second push): the landing hero's sign-in keeps its
-  cream words on a cream wash of 0.14 (was 0.1 with a cream line); the instant world's main action takes the gold
+- CHOICES MADE, FOR STRIKING (the fast track), LOOK BUTTONS 2 (second push): the landing hero's sign-in is the shared
+  sepia blot with its words (was cream words on a cream wash of 0.1 with a cream line; a translucent wash tried first
+  reddened G1 on / at both widths, since over the photograph its words do not lie on one ink, and was taken back); the instant world's main action takes the gold
   blot's ink words (was white on a gold gradient); the revert mark is sepia (was the edited purple).
 - CHOICES MADE, FOR STRIKING (the fast track), LOOK BUTTONS 2: the moment card's main action loses the card's accent
   (slate on an upgrade) and is the main gold in both moments; the accent stays on the card's rule and eyebrow. The
@@ -300,7 +301,21 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
 
 See the census lists in `CENSUS.md` beside this file.
 
+- U7 BY LOOK BUTTONS 2, THE BROWSER PROOF AND THE COUNT (23:02 UTC, a fresh `vite build` into scratch, `vite preview`,
+  the two committed specs through a scratch config at the container's Chromium): 21 of 21 passed, THE LAUNCH SKIN'S
+  PIXEL CASE AMONG THEM. COUNT AFTER (the census tool, Babel over `src/**/*.{js,jsx}`): raw `<button>` 58, drawn as
+  blots 9 (5 at the seat's start by LOOK BUTTONS 1's count); shared Buttons bringing a background or border of their
+  own, not ghost: 28, every one now a row, card, tab, verb device, the developer's panel or the Realm's.
+
 ## RESUME PLAN (for a successor on another account, starting alone)
+
+0. NEWEST (LOOK BUTTONS 2, 23:03 UTC): U7 IS DONE BUT ONE ITEM, by folder as listed under "U7 CONTINUED" and "SECOND
+   PUSH" above. LEFT: `primitives/IconButton.jsx` (the shared boxed icon button), held for the chair's word because the
+   sign-in pop-up uses it. If the chair rules it drawable: in its main branch, for the tones default, primary, active
+   and danger, add the class `sf-blot`, set `--blot-ink` to the tone's border colour, its fill through
+   `var(--blot-fill, <bg>)` (it rides `--sf-btn-bg`, so set that to `var(--blot-fill, <bg>)`) and its line through
+   `var(--blot-line, <border>)`; ghost and onColor stay. Then the two specs again (21 green, the launch case must stay
+   green) and the census count.
 
 1. Read the seating message (`seats/SEAT-LOOK-BUTTONS-1.txt` on the chair's record), both COMMON files, the chair's
    file from X-4, and this STATE. Fetch this branch; its tip must be the last sha this file's push line names.
