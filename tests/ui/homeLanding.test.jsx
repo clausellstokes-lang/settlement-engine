@@ -947,3 +947,23 @@ describe('HomeLanding: the Gallery\'s copy line stands over the published rows a
     expect(lead.map((p) => p.textContent)).toEqual([]);
   });
 });
+
+// LANDING 9's unit 5, built by SITE-PAGE LANDING 11: the sizes one pixel apart that do one job become the one the kit
+// names (FS.lg 15, FS.xl 17). Was: the advance card's and the Chronicle's event lines at 14.5 beside the sample's prose
+// at 15; the narrated passage at 16 beside the sample's italic prose at 15; the hero's line at 18 beside the sections'
+// prose at 17.
+describe('HomeLanding: one size for one job (the kit\'s steps)', () => {
+  test('desk: no line at 14.5; the hero\'s line at 17 as the sections\' prose; the event lines at 15', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const sizes = [...container.querySelectorAll('*')].map((el) => el.style.fontSize).filter(Boolean);
+    expect(sizes.length).toBeGreaterThan(10);
+    expect(sizes).not.toContain('14.5px');
+    expect(sizes, 'the narrated passage is card prose, as the sample\'s').not.toContain('16px');
+    expect(screen.getByText(landing.hero.sub).style.fontSize).toBe('17px');
+    expect(screen.getByText(landing.forge.body).style.fontSize).toBe('17px');
+    const events = [...container.querySelectorAll('#realm span')].filter((el) => el.style.fontFamily && el.children.length === 0 && el.style.lineHeight === '1.5');
+    expect(events.length).toBeGreaterThan(3);
+    for (const el of events) expect(el.style.fontSize, el.textContent.slice(0, 30)).toBe('15px');
+  });
+});

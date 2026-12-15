@@ -366,7 +366,7 @@ export function VoiceCards() {
             {tl('voice.credit')}
           </span>
         </div>
-        <p style={{ margin: 0, fontFamily: serif_, fontStyle: 'italic', fontSize: FS['16'], lineHeight: 1.7, color: BODY }}>
+        <p style={{ margin: 0, fontFamily: serif_, fontStyle: 'italic', fontSize: FS.lg, lineHeight: 1.7, color: BODY }}>
           {fixture.voice.narrated}
         </p>
       </div>
@@ -426,7 +426,7 @@ export function AdvanceTimeCard() {
                   <Chip tone="neutral">{entry.week}</Chip>
                   <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>{entry.headline}</span>
                 </div>
-                <span style={{ fontFamily: serif_, fontSize: FS['14.5'], lineHeight: 1.5, color: BODY }}>
+                <span style={{ fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.5, color: BODY }}>
                   {entry.text}
                 </span>
               </div>
@@ -539,7 +539,7 @@ export function RealmMapCard() {
                 <Chip tone={entry.tone} style={{ borderColor: 'transparent' }}>{entry.kind}</Chip>
                 <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>{entry.week}</span>
               </div>
-              <span style={{ fontFamily: serif_, fontSize: FS['14.5'], lineHeight: 1.5, color: BODY }}>{entry.text}</span>
+              <span style={{ fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.5, color: BODY }}>{entry.text}</span>
             </div>
           ))}
         </div>

@@ -1,4 +1,4 @@
-SITE-PAGE LANDING 11: UNIT 1 BUILT (the chair's rulings X-3 point 4 (a) (i) to (vi)); NEXT: LANDING 9's unit 5 (the one-pixel pairs, 390), then the close. A successor starts at the RESUME PLAN under LANDING 11's section. (LANDING 10's first line was: SITE-PAGE LANDING 10: THE STRICT PASS'S UNIT A BUILT (part one at 293c8e20: the forty ruled lines, 23 rewritten and 5 gone built, 9 kept, 1 held, rows 32 and 33 not built and sent to the chair; parts two and three in the next commit: the rest of the table, the member's face, the second pen, the floor of letters, two pictures). NEXT: LANDING 9's units 5 and 6 (the page's form). A successor starts at the RESUME PLAN at this file's foot. (LANDING 9's first line was: SITE-PAGE LANDING 9 STOP AT ITS LINE AFTER UNIT 4.))
+SITE-PAGE LANDING 11: UNITS 1 AND 2 BUILT (the chair's rulings X-3 point 4 (a) (i) to (vi); LANDING 9's unit 5, the one-pixel pairs and 390); NEXT: the close. A successor starts at the RESUME PLAN under LANDING 11's section. (LANDING 10's first line was: SITE-PAGE LANDING 10: THE STRICT PASS'S UNIT A BUILT (part one at 293c8e20: the forty ruled lines, 23 rewritten and 5 gone built, 9 kept, 1 held, rows 32 and 33 not built and sent to the chair; parts two and three in the next commit: the rest of the table, the member's face, the second pen, the floor of letters, two pictures). NEXT: LANDING 9's units 5 and 6 (the page's form). A successor starts at the RESUME PLAN at this file's foot. (LANDING 9's first line was: SITE-PAGE LANDING 9 STOP AT ITS LINE AFTER UNIT 4.))
 
 Seat: SITE-PAGE LANDING 9, a builder of the twentieth chair. Branch `lane/site-page-landing-2026-12-08`.
 Start file: `docs/chair/2026-12-14/twentieth/prompts/START-SITE-PAGE-LANDING-9.txt` on the chair's record at
@@ -313,17 +313,44 @@ of them ..." over the curated strip / (none); "Welcome · SettlementForge" / "Se
 old and new in the TABLE); "A harbour town with docks and a harbour master" / "A harbor town with docks and a harbor
 master".
 
+### UNIT 2, LANDING 9's UNIT 5: ONE SIZE FOR ONE JOB, AND 390 (18:37 to 18:48 UTC)
+
+MEASURED on the built page (signed out, walked to its foot, the site's faces loaded, header and footer left out) at
+1,440 before: 12 sizes (14, 14.5, 15, 16, 17, 18, 20, 22, 26, 34, 44, 58). The pairs one pixel apart doing one job,
+each to the step the kit names (`FS.lg` 15, `FS.xl` 17), old beside new:
+
+| Where | Job | Old | New |
+|---|---|---|---|
+| The advance card's event lines (`LandingArtifacts.jsx`, the Realm's twelve weeks) | card prose | 14.5 | 15 (`FS.lg`) |
+| The Chronicle's entries (the same file) | card prose | 14.5 | 15 (`FS.lg`) |
+| The narrated passage in the voice card (the same file) | card prose, italic, as the sample's own | 16 | 15 (`FS.lg`) |
+| The hero's line under the headline (`HomeLanding.jsx`), both widths | prose under a heading, as the sections' | 18 | 17 (`FS.xl`) |
+
+KEPT: "The Chronicle" at 18 (a card's title, another job; its neighbors are prose at 17 and the plan names at 20).
+AFTER: 10 sizes at 1,440 (14, 15, 17, 18, 20, 22, 26, 34, 44, 58). AT 390: four runs (the shared Button's 13, the
+free line 14, the hero's line 17, the headline 34); no line broken; no sideways scroll at either width (the page's
+scroll width equals its client width). LISTED, NOT OPENED: the shared Button's 13 px on the phone's first screen
+(`src/components/primitives/`, the type floor's lane).
+
+RED FIRST: one case in `tests/ui/homeLanding.test.jsx` ("one size for one job"), red on unit 1's tree, green on the
+cure; TWO PLANTS (the hero's line back to 18; the narrated passage back to 16) each red it; out, each file's sha256
+equal (`HomeLanding.jsx` `a8364da9...a6f5`, `LandingArtifacts.jsx` `4a0622a1...a333`). The 72 test files naming a
+changed file: 10 red, the base's own by name (unit 1's 7 and `proseNumerics` 3, whose line pin stays at 254). The
+build: exit 0. eslint: 0.
+
+SIGNED BY THE SEAT (N-96 (b)): the narrated passage's 16 to 15, a pair the RESUME PLAN did not name, read as one job
+with the sample's italic prose.
+
 ### RESUME PLAN (a successor starts here)
 
-Built and pushed: LANDING 9's units 1 to 4; the strict pass's unit A whole; LANDING 11's unit 1 (X-3 4 (a) (i) to
-(vi)). A successor on another account starts from this file, `COMMON-TWENTIETH.md` and
+Built and pushed: LANDING 9's units 1 to 5; the strict pass's unit A whole; LANDING 11's units 1 and 2 (X-3 4 (a)
+(i) to (vi); the sizes). A successor on another account starts from this file, `COMMON-TWENTIETH.md` and
 `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`, `prompts/START-SUCCESSOR.txt`,
 `prompts/START-SITE-PAGE-LANDING-9.txt`, `prompts/START-STRICT-PASS.txt`, `prompts/STRICT-A-LANDING.txt` on the record,
 and `strict/A/TABLE.md` on this lane. OPEN, in this order:
 1. Fetch the record; read the twenty-first chair's entries newer than X-3 that name this seat or lane (the held (vii),
    the five places of the form, the `index.html` card): build each ruled line first, its pins moved with it.
-2. LANDING 9's unit 5: the sizes one pixel apart that do one job become the one the kit names, each old beside new;
-   then 390 checked for a broken line and a sideways scroll. A shared part's run is listed, not opened.
+2. (BUILT, unit 2.)
 3. The close: at most four pictures for the seat's own eye; `SITE-PAGE LANDING <n> CLOSED <sha>` to the chair with
    its table.
 THE BASE'S REDS (the join's): the 7 named in unit 1 above; LANDING 10's 17 by name stand for its wider set.
