@@ -2358,3 +2358,97 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     upon Magic). TEN RUN: TABS SWITCH A 2, B 1, C 2, D 2 and F 1; FIFTH JOIN 11; FIRST SCREEN 2; LOOK CHROME 1, LOOK
     SYSTEMS 2, and LOOK SUMMARY 1 closing. THE NEXT PLACES, IN THIS ORDER: DOSSIER GROUND 1; LOOK WORLD A 2; LOOK
     SUMMARY 2; then the builders T-21 briefs and has not seated.
+- **T-31 THE JOINER STOPS AT THE FIRST TAB'S MERGE AND THE ID FORM IS RULED ONCE FOR ALL FIVE ARMS; THE HEADER AND
+  SEARCH LANE CLOSED WITH NO FOOT; THE OVERVIEW BUILT AND NAMED; THE BOOKMARKS' FIRST STEP PUSHED AND SHOWN; A FAULT
+  OF THE CHAIR'S: TWO SETS OF PICTURES SHOWN TO THE OWNER IN THE WRONG TYPE; TWO RULES FOR PICTURES; TWO BUILDERS
+  SEATED (written 00:03 UTC on 2026-12-15).**
+  - 1. THE JOINER'S STOP AT MERGE 51. FIFTH JOIN 11 made the Services merge locally (the lane at
+    `973edf45796178649c074265a93b3f13811a403f`, no conflict) and DID NOT PUSH IT, rightly (N-141 point 1 (b)): on the
+    merged tree eleven cases in four files of the security folder are green at its base and red. Its measure: each is
+    an arm that compares two prints of a reader's page, and once the framework's newer form of a generated id is
+    stripped the two prints are equal byte for byte: nothing differs but the id. The Services builder found the same
+    four arms red on its own lane in the same hour and cured them under the same signed move (commit `9c6854eaeb`),
+    the line spelled its own way.
+    - (a) RULED: IT IS THE SIGNED FORM MOVE OF T-21 POINT 6 (b) (i), AND THE LANE'S OWN BUILDER MAKES IT, on its lane.
+      No cure lane; the joiner writes no cure.
+    - (b) THE WHOLE SET IS FIVE FILES, measured by the chair at the join's base, where exactly five files under the
+      security folder strip the older form: `campaignPartsReadThePage`, `cardFocusReadsThePage`,
+      `dailyLifeReadsThePage`, `sessionNoticesReadThePage` and `openingPanelsReadThePage`. No other arm takes the line
+      without a new ruling.
+    - (c) ONE LINE, THE SAME BYTES ON EVERY LANE, as the Economics lane (`8861d9b43e`, `c72e64dce7`) and the Overview
+      lane already carry it, so that every merge meets equal lines and the joiner resolves nothing in a security file.
+      THE SERVICES LANE'S TIP `92350dce86ba58f7b90062818503de1d06b83cc3` SPELLS THE LINE OTHERWISE IN FOUR FILES AND
+      IS NOT NAMED: its builder is ordered to the same bytes in all five, with a plant for one arm of each file (a
+      true difference between the two prints still reddens it; then out, the sha equal).
+    - (d) A security case green at the joiner's base and red on a merged tree whose two prints are not equal once the
+      id is stripped, or any other security red, is A FIND: a stop, by message alone.
+    - (e) TOLD AHEAD to TABS SWITCH A 2, D 2 and F 1, so that none stops on it: if its own run shows an arm of the
+      five red for that cause, it takes the line in all five, the same bytes, with the plant, listed, no stop.
+    - (f) MEANWHILE the joiner classes the non-security reds of merge 51 and, in a scratch tree never committed,
+      measures what People and Institutions bring on top of it.
+  - 2. THE HEADER AND SEARCH LANE CLOSED; NO FOOT. LOOK CHROME 1's last commit
+    `5990f46a26c0208fca9a3690a0f296c2503b270a` read and signed (the search's heads on the kit's verb, the press kept;
+    three banked falls: the icon register's row for `OutputContainer.jsx` out, raw colours 1,168 to 1,163, the
+    translucent colours' ceiling 156 to 155; one baseline row re-aimed by its line; no file under the security folder
+    moved). NAMED to the joiner at that sha in place of `256e2ce114`.
+    - (a) SURFACE 3, THE FOOT, RULED ON THE BUILDER'S STOP AND ITS PROPOSAL: NO FOOT IS BUILT. The live page prints no
+      foot on any face; its colophon was taken off the on-screen dossier by the owner's order of 2026-07-21, recorded
+      in `OutputContainer.jsx` (read there by the chair); the look's sample foot prints two verbs ("Save to Library",
+      "Export PDF") that no saved page prints there; and by the owner's words of 2026-12-14 (T-30 point 3 (b)) the
+      dossier's foot dissolves into the picture with nothing set upon it. SHOWN TO THE OWNER as his to strike.
+    - (b) LOOK CHROME 1 IS CLOSED at that sha. The search's pictures are with the owner.
+  - 3. INSTITUTIONS. TABS SWITCH D 2 pushed the pictures (`df403d6da7`; four pairs, looked at by the chair; the
+    maker's and the players' at the desk's width shown to the owner: the players' page prints none of the maker's own
+    lines on either side) and one census row's words of why in `tests/security/houseDescReadCensus.test.js`
+    (`e5408949e22ad8ef7d5f82f8f9724b9f0d406ed4`; key, count and every other line unchanged): READ AND SIGNED. Its
+    security folder run is in work; the lane is named to the joiner again at that run's push.
+  - 4. THE OVERVIEW. LOOK SUMMARY 1 BUILT `eb813a0fb9745ed25af458538fbfb09b05abae45` and closed. Its two cures (commit
+    `5c3efffd50`) read: the chart census reads the kit's register row, with its two plants (a computed level beside a
+    word is discovered; a literal, a null and a wordless row are not); the Overview's two rows re-keyed, their figures
+    unchanged, the food bar still reported, the frozen set unmoved; two rows of the citation baseline under a growth
+    note signed by the chair. At its close, two rows of its own in `tests/lint/nameListColumns.walker.test.js` for two
+    list sites its rebuild drew: SIGNED. NAMED to the joiner at that sha, after the six tabs. LOOK SUMMARY 2 takes the
+    next place that frees.
+  - 5. THE BOOKMARKS' FIRST STEP. FIRST SCREEN 2 pushed step 1 at `ac29a7860afe1e3b359c7456872c116729125ede`: the
+    bookmarks beside the words, just that column shortened to what it holds, frozen under the site's header, the
+    picture showing under them; hidden, the page takes the room; nothing to show, no margin. No file under the
+    security folder moved.
+    - (a) SIGNED: the struck form's cases (commit `70a3e4670a`: the panel shut at rest where no ground holds it,
+      opened over the page, shut by Escape, a press outside or a pick) leave with the form the owner struck; what
+      stands is re-aimed.
+    - (b) SHOWN TO THE OWNER: two of its seven pairs, with the word that the tabs inside are still the old ones.
+    - (c) THE ORDER OF ITS STEPS: the ground is not pushed, so it builds STEP 3 (the side) now and then closes at its
+      line; STEP 2 (attached and fading, one sheet with the dossier) goes to a successor, on the ground.
+    - (d) RULED FOR STEP 2, the owner's to strike: HIDDEN, THE RIBBON ALONE STANDS, pinned as the panel is; no strip
+      of paper runs down the page for it; the page takes the room and the ribbon covers no word.
+    - (e) A MEETING: step 1 turns the card's own line in `OutputContainer.jsx` into a class whose edge and clip live
+      in the bookmarks' sheet; the ground's lane changes that line as the join has it. The bookmarks' successor takes
+      the ground's lane into its own and resolves the line itself.
+  - 6. A FAULT OF THE CHAIR'S, AND A FIND: PICTURES IN THE WRONG TYPE. Reading Magic's pictures (LOOK SYSTEMS 2,
+    `e3c8af6df0b4369e6104d815846a76aa95908fa0`) the chair saw that they are drawn in the browser's fallback faces, and
+    then that the same is true of the Outlook's pairs on that lane and of History's pairs on
+    `lane/look-world-a-2026-12-14`. The cause, read in the lanes' own resume plans: each harness mounts the tab in a
+    page of its own that loads none of the site's faces. THE SITE IS NOT AT FAULT.
+    - (a) THE FAULT: the chair had shown the owner History's pairs at 22:44 UTC and the Outlook's at 23:10 UTC on
+      2026-12-14 without seeing it. Told to him by name the moment it was found: both sets are wrong in their type and
+      are being retaken. Magic's were not shown.
+    - (b) ORDERED: LOOK SYSTEMS 2 cures its harness and retakes its eight pairs; LOOK WORLD A 2 cures its own and
+      retakes History's.
+    - (c) THE RULE, FOR EVERY BUILDER THAT TAKES PICTURES: the pictures are drawn in the site's own faces or they are
+      not pictures. A harness page of its own takes the tree's `src/index.css` and serves the tree's `public/`; before
+      each shot it waits for the faces and asserts them by name; a shot whose check fails is not saved.
+    - (d) THE HAIRLINE BETWEEN MAGIC'S SIX FACET ROWS, which the builder's predecessor said is drawn and the pictures
+      show is not: RULED: cured, small, by the kit's own rule between rows, with one case in the tab's mount test; a
+      change needed in the kit's own sheet is a stop.
+  - 7. THE OWNER'S PICTURES OF THE DOSSIER SHOW THE NEW VERSION (T-30 point 2 (a)). The rebuilt tabs are not on the
+    frame's lanes, so a picture taken on such a lane alone shows old tabs in the new frame. RULED: a picture of the
+    dossier meant for the owner is taken on A SCRATCH TREE THAT IS NEVER PUSHED: the lane's tip merged with the
+    rebuilt Services tab (`lane/switch-tabs-b-2026-12-14`) and the rebuilt Overview (`lane/look-summary-2026-12-14`);
+    the old side is the same tree without the lane's change, so that old beside new differs in the lane's work alone.
+    Proofs and gates run on the lane. In DOSSIER GROUND 1's seating message; told to FIRST SCREEN 2.
+  - 8. SEATED, AND THE PLACES. DOSSIER GROUND 1 at 23:53 UTC on 2026-12-14, its lane made at the join's tip
+    `6328c32ba4c18cf0c499605a215a82f5a90fd6a8`, its base pushed (`fa3b0f81044d8188e3241cc3ecc7514fe8e9176b`). LOOK
+    WORLD A 2 at 23:58 UTC, at `6713ed029404df3b959cecb63dd13e4d5313d653`. TEN RUN: TABS SWITCH A 2, B 1, C 2, D 2 and
+    F 1; FIFTH JOIN 11; FIRST SCREEN 2; DOSSIER GROUND 1; LOOK SYSTEMS 2; LOOK WORLD A 2. THE NEXT PLACES, IN THIS
+    ORDER: LOOK SUMMARY 2; a successor for the bookmarks' step 2 once the ground stands; then the builders T-21 briefs
+    and has not seated.
