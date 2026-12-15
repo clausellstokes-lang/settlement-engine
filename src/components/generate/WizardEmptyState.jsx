@@ -51,7 +51,7 @@ export function WizardEmptyState({
   // @enforced-by tests/components/createFirstOneControl.test.jsx
   const modeSection = (
     <>
-      <p style={{ margin: 0, fontSize: FS.sm, color: onPaper ? 'var(--oc-ink-secondary)' : MUTED }}>
+      <p style={{ margin: 0, fontSize: FS['14'], color: onPaper ? 'var(--oc-ink-secondary)' : MUTED }}>
         Set the details yourself.
       </p>
       <div style={{ display: 'flex', justifyContent: 'center', padding: `${SP.sm}px 0` }}>

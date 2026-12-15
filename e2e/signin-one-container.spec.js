@@ -677,9 +677,10 @@ test.describe('SIGNIN 15 P7 G14: the Guide\'s "Create a free account" opens the 
 // openers on Create, pressed by a person with no account, open the pop-up over Create in CREATE ACCOUNT, the address
 // unchanged: "Create free account" at the day's cap (the cap is read from the browser's own counter, seeded here from
 // fixed data) and "Save this {tier}. Free account →" after a generation (the generation runs in the browser; no account,
-// no hosted service). With them, green at the base and at the tip: the openers on the same prop that say "Sign in" (the
-// wizard's refusal, each tier card's "Sign in (free)", the footnote's "Sign in") still open sign in, and after a close the
-// header's "Sign In" opens sign in (the form asked for does not stick). Plants (source, restored by sha256): `cap` (the
+// no hosted service). With them, green at the base and at the tip: the opener on the same prop that says "Sign in" (the
+// wizard's refusal) still opens sign in, and after a close the header's "Sign In" opens sign in (the form asked for does
+// not stick). The held case of the tier cards' "Sign in (free)" and the footnote's "Sign in" is RETIRED (the footnote's
+// "Sign in" is cut; the chair's ruling of 2026-12-15, signed): e2e/create-first-screen.spec.js holds the header's sign-in. Plants (source, restored by sha256): `cap` (the
 // cap button's call restored) reds the first; `save` (the save button's added call removed) reds the second.
 const CREATE_PAGE = '/create';
 async function seedCap(page) {
@@ -692,14 +693,14 @@ async function seedCap(page) {
 async function atCap(page) {
   await wireSession(page); await seedCap(page);
   await page.goto(CREATE_PAGE);
-  const hero = page.getByLabel('Anonymous settlement generator');
+  const hero = page.getByLabel('Make a settlement');
   await expect(hero.getByRole('button', { name: 'Create free account', exact: true }), 'the cap\'s offer stands').toBeVisible({ timeout: 15000 });
   return hero;
 }
 async function afterGeneration(page) {
   await wireSession(page);
   await page.goto(CREATE_PAGE);
-  const hero = page.getByLabel('Anonymous settlement generator');
+  const hero = page.getByLabel('Make a settlement');
   await hero.locator('[data-settlement-size="town"]').click();
   await hero.getByRole('button', { name: /^Forge|^Begin|town/i }).last().click();
   const save = page.getByRole('button', { name: /^Save this .+\. Free account →$/ });
@@ -739,21 +740,6 @@ test.describe('SIGNIN 16 E-32 point 3: a button whose words promise a new accoun
     await save.click();
     await inForm(page, CREATE);
     await headerSignInAfterClose(page);
-  });
-
-  test('held: at the cap, each tier card\'s "Sign in (free)" and the footnote\'s "Sign in" open sign in', async ({ page }) => {
-    const hero = await atCap(page);
-    const teaser = hero.getByRole('button', { name: 'Sign in (free)', exact: true });
-    const n = await teaser.count();
-    expect(n, 'a "Sign in (free)" per tier card').toBeGreaterThan(0);
-    for (let i = 0; i < n; i += 1) {
-      await teaser.nth(i).click();
-      await inForm(page, SIGN_IN);
-      await page.keyboard.press('Escape');
-      await expect(page.getByRole('dialog')).toHaveCount(0);
-    }
-    await hero.getByRole('button', { name: 'Sign in', exact: true }).click();
-    await inForm(page, SIGN_IN);
   });
 
   test('held: the wizard\'s refusal at the cap carries "Sign in", and it opens sign in', async ({ page }) => {

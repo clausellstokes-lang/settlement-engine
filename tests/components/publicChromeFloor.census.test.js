@@ -82,7 +82,9 @@ const ROSTER = Object.freeze({
   },
   'src/components/HomeHero.jsx': {
     surface: 'the /create hero: the tier gauge (station labels + population bands) and the at-cap unlock block',
-    chrome: 1, prose: 3, ruled: 0,
+    // SITE-PAGE CREATE FIRST 8, unit (e): the four sites set a fixed 14 px at every width (the floor of writing),
+    // held by tests/components/createFirstFloor.test.js; none passes through a helper now.
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/AnonTierTeaser.jsx': {
     surface: "the /create pricing cards shown once an anonymous visitor is capped — the Founder card's own defect line",
