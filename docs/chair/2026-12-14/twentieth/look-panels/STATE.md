@@ -58,6 +58,43 @@ Brotli 344,605.
   economics boxes 63 to 64 and pills 206 to 207, power boxes 30 to 31; look-thorp owner crisis sizes 3 to 4, npcs sizes 4
   to 5; look-thorp players at rest economics boxes 9 to 10, power boxes 16 to 17.
 
+### P5-2, THE SHARED BADGE (`primitives/Badge.jsx`): ITS STOP RULED BY THE CHAIR AT 15:50 UTC, the captures taken again once
+
+- MEASURED: nine importers (the Surveyor's kit and three panels, the content studio's draft entry, the table's ledger,
+  the auspice panel, the DM Screen's player-safe mark, Home's population line), and the shared disclosure's and bottom
+  sheet's counts. None under the map; no caller hands `onRemove` today.
+- BUILT: a word in the run of the line, as the state's badge (part 1): no fill, no edge, no corner; each tone the nearest
+  page ink read from the root; the remove control prints its spoken name "Remove" outside the map's gate, its icon inside
+  it (the gate's arm as before). Sizes, weight, title and handler kept; no word of any caller moves.
+- Guard `tests/components/lookPanelsBadge.test.jsx` (18 cases) red 17 of 18 at `51ee676a` (the gate's old arm green),
+  green after; plant (an edge put back) reddened 16, out, `Badge.jsx` sha256 equal
+  (`9da98302bcfe52298947436df3b50cbc923191f6d743bf4612fefc01faa022b9`).
+- NAMED, 57 files (802 cases; the security folder's `screenLetterFeedAtRest` among them, green at both), at the tip and at
+  `51ee676a` compared by name. Red at both, the base's own: `phoneChromeFloor.census` 2, `proseNumerics` 3,
+  `crisisTripleSync` 1. New at the tip: the kill list's borderRadius 76 to 75 and tintedCallouts 156 to 148, falls,
+  banked (signed below); and THE STOP: three stored captures of markup, `createFormFrame` (the disclosure's default,
+  shut and open) and `primitives/editorHalo` A2a and A2b (the phone sheet, gallery and library), each holding the badge's
+  old form inside the shared part's markup. By the seat's proof the captured and the live markup differ in the badge's
+  own style attribute alone (old: padding 2px 8px, an edge, a corner of 8, a ground; new: padding 2px 0, the root's
+  secondary ink). Re-taking a capture is the chair's (as P4-1's one capture was signed once). ASKED: the three captures
+  taken again with that proof, and the same for the captures of the disclosure's and the bottom sheet's own forms when
+  units 4 and 6 change them.
+- THE DEVICES' COUNTER after P5-2: 39 lines, identical to P5-1's (the badge is not mounted in the counter's walk).
+- THE RULING (the chair's message of 15:50 UTC): (1) the three captures taken again ONCE, in this commit; (2) for units
+  4 and 6 alone, a capture of the disclosure's or the bottom sheet's own form is taken again once when that unit changes
+  it, if the difference lies only in style or class attributes of that part's own elements or in elements the ruled form
+  removes or adds (each named), no text node, spoken name, role or order of controls changing, each proved here and named
+  in the push's line; anything else is a stop; nothing under the security folder, no ceiling, no census, no capture of a
+  shared, public or players' page is signed by it; (3) the old badge is NOT kept inside the two parts by an option.
+- THE CAPTURES TAKEN AGAIN, AND THEIR PROOF: the one segment of the badge's own style attribute, `padding: 2px 8px;
+  border: 1px solid rgb(200, 184, 154); border-radius: 8px; background: rgb(250, 246, 239); color: rgb(156, 128, 104);`,
+  replaced by `padding: 2px 0px; color: var(--oc-ink-secondary);` and nothing else, six times:
+  `tests/components/createFormFrame.disclosureDefault.base.json` (shut and open, 2) and the `CAPTURE` constant of
+  `tests/components/primitives/editorHalo.test.jsx` (gallery and library, closed and opened, 4). The two files then green
+  42 of 42 against the live markup: every other byte equal, no text node changed, no element added or removed.
+- NOT YET DONE for this unit: the look at Home (the state's badge and the population's badge both in the new form); it
+  goes with the pictures.
+
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 5
 
 | file | old | new | cause |
@@ -66,6 +103,10 @@ Brotli 344,605.
 | `tests/design/deepCraftKillList.test.js` rgbaLiterals | 151 | 150 | P5-1: the broken dependencies' translucent edge left with its box |
 | P5-1, the inks | | | a choice of two honest readings: every section head in the rubric, as the kit's group label draws it, the nine hues not kept |
 | P5-1, the dismiss | "✕" | "Dismiss" | the glyph was the control's only face; its spoken name printed (for the owner's veto) |
+| `tests/design/deepCraftKillList.test.js` borderRadius | 76 | 75 | P5-2: the badge's rounded chip |
+| `tests/design/deepCraftKillList.test.js` tintedCallouts | 156 | 148 | P5-2: the badge's tinted grounds, eight lines (two of its import, six of its tones) |
+| P5-2, the inks by tone | | | a choice of two honest readings: gold and warning the entry's brown, danger the rubric, success the deepest ink, info the strong ink, neutral, muted and AI the secondary ink |
+| P5-2, the remove | "×" | "Remove" (outside the map's gate) | the glyph was the control's only face; no caller hands it today |
 
 ### FOR THE JOINER (LOOK PANELS 5)
 
@@ -75,6 +116,10 @@ Brotli 344,605.
 | `tests/components/lookPanelsRegenerationCard.test.jsx` | new: P5-1's guard |
 | `tests/lint/rawColorLiteral.test.js` | P5-1: BUDGET 1089 to 1077 (every lane of the look edits this line; measure the joined tree) |
 | `tests/design/deepCraftKillList.test.js` | P5-1: rgbaLiterals 151 to 150 |
+| `src/components/primitives/Badge.jsx` | P5-2: a word in the page's inks; "Remove" outside the map's gate |
+| `tests/components/lookPanelsBadge.test.jsx` | new: P5-2's guard |
+| `tests/design/deepCraftKillList.test.js` | P5-2: borderRadius 76 to 75, tintedCallouts 156 to 148 |
+| `tests/components/createFormFrame.disclosureDefault.base.json`, `tests/components/primitives/editorHalo.test.jsx` | P5-2: the badge's style segment in three captures, taken again once (signed by the chair) |
 
 ## LOOK PANELS 4 (the successor, seated at about 09:45 UTC on 2026-12-15)
 
@@ -630,13 +675,13 @@ A settlement's page is outside the word pass. The chair's newest entry when this
 `lane/chair-2026-11-08` at `7e20d8e7658b9563a484264dae0eacdcda343573`. Step 6 (the plain pass) is NOT in the order
 of T-50 point 3 (b): the word pass waits for the look joined (T-49 point 12 (b)).
 LOOK PANELS 5 (the seating message of the twenty-first chair, point 5, is the order): step 4, THE REGENERATION CARD,
-DONE (P5-1 above). NEXT, in order, each a commit pushed alone with one line to the chair (session
+DONE (P5-1 above). THE BADGE, DONE (P5-2, its stop ruled; the ruling's point (2) binds units 4 and 6). NEXT, in order, each a commit pushed alone with one line to the chair (session
 `session_019yED1Q88q87QZZumdG6rAK`), red first in `tests/components/lookPanels<Part>.test.jsx` with one plant, the
 devices' counter measured after each (a scratch config outside the repository with `chaiConfig.truncateThreshold: 0`
-prints its lines whole) and listed above: the badge (`primitives/Badge.jsx`; then look at Home once); the pill; the
+prints its lines whole) and listed above: the pill; the
 disclosure; the empty state; the bottom sheet; the stat; the share's panel (presentation alone; the two security cases
 naming `ShareToGallery` by name before and after, never re-aimed; every line a maker reads there listed first and
 shown after exactly as before); the fault at 390 on the Library's campaign folder head (`settlements/CampaignFolder.jsx`);
-then the pictures (the new form only, for my eye; this STATE's table in words). At the close: `tests/lint` and
+then the pictures (the new form only, for my eye; this STATE's table in words; Home's two badges among them). At the close: `tests/lint` and
 `tests/design` whole once (beside 72 of 3,904 less the kill list's cure); the first paint by the script above.
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.

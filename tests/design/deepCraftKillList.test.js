@@ -296,8 +296,9 @@ const CEILINGS = Object.freeze({
   // and LivingWorldTab.jsx's three (the two premium pills, the system card's pill) struck; nothing rounded added.
   // 77 -> 76 and boxShadow 59 -> 58 on 2026-12-15, LOOK PANELS 2 part 3 (measured by this walk on its own lane): the
   // shared card (Card.jsx) left its rounded corner and its ELEV[1] lift for an entry ruled by the page's hairline;
-  // nothing rounded or lifted added; a shrink, banked.
-  borderRadius: 76,     // the rounded-card tell — plates are rule-framed, not rounded
+  // nothing rounded or lifted added; a shrink, banked. 76 -> 75 on 2026-12-15, LOOK PANELS 5 unit 2 (measured by this
+  // walk on its own lane): the shared badge (Badge.jsx) left its rounded chip for a word in the page's inks; a shrink, banked.
+  borderRadius: 75,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
@@ -319,7 +320,10 @@ const CEILINGS = Object.freeze({
                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
   // LOWERED BY LOOK PANELS 1 (2026-12-15): tintedCallouts 158->156. The phase's Clock-bound mark's gold ground
   // (GOLD_BG, PhaseBadge.jsx) and its theme import left for a plain word; nothing added.
-  tintedCallouts: 156,  // the tinted callout box: replaced by rubric-headed clerk's notes
+  // LOWERED BY LOOK PANELS 5 (2026-12-15): tintedCallouts 156->148. The shared badge's tinted grounds (SLATE_BG,
+  // AMBER_BG, GREEN_BG, RED_BG, BLUE_BG, GOLD_BG; the walk counts lines: two of its import, six of its tones) left for
+  // the page's inks.
+  tintedCallouts: 148,  // the tinted callout box: replaced by rubric-headed clerk's notes
                         // (160->158, SITE-PAGE CREATE V (f), 2026-12-12: the close-out "Your settings" left its
                         // GOLD_BG fact chips for the sheet's plain row, its import with them; win locked)
 });

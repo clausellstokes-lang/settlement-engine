@@ -1,31 +1,33 @@
 import { X } from 'lucide-react';
-import {
-  AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG, BORDER, CARD_ALT, FS, GOLD_BG, GOLD_TXT,
-  GREEN, GREEN_BG, MUTED, RED, RED_BG, R, SECOND, SP, SLATE_BG, SLATE_DEEP,
-  sans,
-} from '../theme.js';
+import { FS, SP, sans } from '../theme.js';
 import { useIconsOn } from './IconsContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
+// THE NEW LOOK (LOOK PANELS 5, unit 2): a badge is a word in the run of the line, as the state's badge is (LOOK PANELS
+// 1, part 1): no fill, no edge, no corner; each tone the nearest of the page's own inks, read from the root
+// (`organicVars.css`, which the first paint loads): the gold and the warning the entry's brown, the danger the rubric,
+// the success the deepest ink, the info the strong ink, the neutral, the muted and the AI's slate the secondary ink. The
+// remove control, whose glyph was its only face, prints its spoken name outside the map's gate; inside it the old icon
+// stands. Pinned in tests/components/lookPanelsBadge.test.jsx.
 const TONES = {
-  neutral: { bg: CARD_ALT, fg: SECOND, border: BORDER },
-  muted: { bg: CARD_ALT, fg: MUTED, border: BORDER },
-  gold: { bg: GOLD_BG, fg: GOLD_TXT, border: BORDER },
-  success: { bg: GREEN_BG, fg: GREEN, border: BORDER },
-  warning: { bg: AMBER_BG, fg: AMBER_DEEP, border: BORDER },
-  danger: { bg: RED_BG, fg: RED, border: BORDER },
-  info: { bg: BLUE_BG, fg: BLUE, border: BORDER },
-  ai: { bg: SLATE_BG, fg: SLATE_DEEP, border: BORDER },
+  neutral: { fg: 'var(--oc-ink-secondary)' },
+  muted: { fg: 'var(--oc-ink-secondary)' },
+  gold: { fg: 'var(--oc-entry)' },
+  success: { fg: 'var(--oc-ink-deepest)' },
+  warning: { fg: 'var(--oc-entry)' },
+  danger: { fg: 'var(--oc-rubric)' },
+  info: { fg: 'var(--oc-ink-strong)' },
+  ai: { fg: 'var(--oc-ink-secondary)' },
 };
 
 // The DESKTOP ladder. The phone floor is applied where the ladder is READ, at the
 // `fontSize:` in the style below — the only place the viewport flag is bound.
 const SIZES = {
   // phone-floor: floored at the read below.
-  sm: { fontSize: FS.xxs, padding: `${SP.xs / 2}px ${SP.sm}px`, icon: 10 },
+  sm: { fontSize: FS.xxs, padding: `${SP.xs / 2}px 0`, icon: 10 },
   // phone-floor: floored at the read below.
-  md: { fontSize: FS.xs, padding: `${SP.xs}px ${SP.sm}px`, icon: 12 },
+  md: { fontSize: FS.xs, padding: `${SP.xs}px 0`, icon: 12 },
 };
 
 export default function Badge({
@@ -50,9 +52,6 @@ export default function Badge({
         alignItems: 'center',
         gap: 4,
         padding: s.padding,
-        border: `1px solid ${t.border}`,
-        borderRadius: R.lg,
-        background: t.bg,
         color: t.fg,
         fontFamily: sans,
         fontSize: chromeFontSize(s.fontSize, mobile),
@@ -79,11 +78,10 @@ export default function Badge({
             background: 'transparent',
             color: t.fg,
             cursor: 'pointer',
+            ...(iconsOn ? null : { font: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }),
           }}
         >
-          {iconsOn
-            ? <X size={s.icon} />
-            : <span aria-hidden="true" style={{ fontSize: s.icon + 2, lineHeight: 1, fontWeight: 700 }}>×</span>}
+          {iconsOn ? <X size={s.icon} /> : 'Remove'}
         </button>
       )}
     </span>
