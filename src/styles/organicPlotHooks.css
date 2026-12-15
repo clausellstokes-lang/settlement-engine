@@ -1,0 +1,14 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicPlotHooks.css: PLOT HOOKS' OWN CLASSES (LOOK SUMMARY 2, 2026-12-15):
+   src/components/new/tabs/PlotHooksTab.jsx, rebuilt in place in the kit's devices,
+   beside the devices' sheet (organicDevices.css). New selectors only, every one under
+   the prefix .lk-plothooks-; the five sizes of writing only (--lk-t1..t5); the page's
+   inks alone. Not eager: the tab's lazy chunk imports it.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Each entry stands in its own element (the card's old test id): the hairline is given back between two entries, as
+   the kit draws it between entries (the Services bill's rule, organicServicesBill.css). */
+.lk-plothooks-page .lk-plothooks-card + .lk-plothooks-card > .lk-entry { border-top: 1px solid var(--_hairline); }
+
+/* The empty state: one sentence, as every rebuilt tab prints its own. */
+.lk-plothooks-page .lk-plothooks-none { font-size: var(--lk-t3); line-height: 1.6; color: var(--_ink-body); }

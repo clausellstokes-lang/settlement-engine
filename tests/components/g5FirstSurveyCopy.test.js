@@ -85,7 +85,7 @@ describe('G5 first-survey framing — OverviewTab', () => {
     // X-38/X-42 (the owner, 2026-11-02): the caption left the section body for the header's ? pill,
     // whose second sentence is the shared vintage constant the document's chapter prints too.
     const src = read(OVERVIEW_TAB);
-    expect(src).toMatch(/help=\{SECTION_HELP\.systemsHealth\}/);
+    expect(src).toMatch(/pill=\{SECTION_HELP\.systemsHealth\}/); // re-aimed (LOOK SUMMARY 1): the head of the kit's section fold carries its "?" as `pill`
     expect(src).not.toMatch(/>As judged at the first survey/); // anchored: the help prop is asserted on this same source one line above
     const copy = read('src/copy/sectionHelp.js');
     expect(copy).toMatch(/As judged at the first survey · Food Security is re-judged as your campaign goes on\./);

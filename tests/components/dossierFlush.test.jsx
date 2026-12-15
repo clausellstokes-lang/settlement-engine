@@ -14,7 +14,6 @@
 import React from 'react';
 import { describe, it, expect, afterEach, beforeAll } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { Section, Collapsible } from '../../src/components/new/Primitives.jsx';
 import { FLUSH, FLUSH_RULED, FLUSH_STACK, FLUSH_PAGE } from '../../src/design/flush.js';
@@ -39,29 +38,10 @@ describe('the flush rule, its tokens', () => {
   });
 });
 
-describe('the Overview stacks flush', () => {
-  it('every bordered block under the root sits edge to edge; the crisis stack has no gap', () => {
-    const s = {
-      name: 'Orderby', tier: 'village', population: 300,
-      arrivalScene: 'Arrival fixture scene.',
-      stress: [{ label: 'Famine', colour: '#8b1a1a', summary: 'The granary is empty.', hook: 'Who hoards?' }],
-      history: { currentTensions: [{ description: 'Tension fixture.' }] },
-      settlementReason: 'Origin fixture.',
-      structuralSuggestions: [{ reason: 'Suggestion fixture', suggested: ['A wall'] }],
-      prominentRelationship: { phrasing: 'A notable connection.' },
-    };
-    const { container } = render(<OverviewTab settlement={s} />);
-    const root = container.firstElementChild;
-    const blocks = [...root.children].filter((el) => el.style.border || el.style.borderTop || el.style.background);
-    expect(blocks.length).toBeGreaterThanOrEqual(5); // the strip, the place, the crisis stack, the sections, the notable connection
-    const gapped = blocks.filter((el) => !flush(el));
-    expect(gapped.map((el) => el.outerHTML.slice(0, 80)), 'a block with a gap below it or no overlap').toEqual([]);
-    const crisisStack = [...root.children].find((el) => el.style.flexDirection === 'column');
-    expect(crisisStack, 'the crisis stack').toBeTruthy();
-    expect(crisisStack.style.gap).toBe('0px');
-    expect(flush(crisisStack)).toBe(true);
-  });
-});
+// THE OVERVIEW'S CASE LEFT (LOOK SUMMARY 1, 2026-12-14; LOOK-ALL-COMMON point F): it asserted only the old layout (the
+// strip's, the cards' and the sections' inline borders stacked edge to edge). The Overview is drawn in the kit's devices
+// now, its blocks parted by the kit's own rules (organicDevices.css), and tests/ui/overviewLook.test.jsx holds that it
+// draws no old box. Listed for the chair's signing.
 
 describe('the Institutions page stacks flush', () => {
   it('no page padding, no gap in the stack, every house over the previous edge', () => {
