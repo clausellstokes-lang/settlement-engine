@@ -73,3 +73,13 @@
 .lk-edit-order { padding: 0.35rem 0; }
 .lk-edit-order__what { flex: 1 1 14rem; font-size: var(--lk-t4); color: var(--_ink-strong); }
 .lk-edit-order__lapse { display: block; margin-top: 0.1rem; font-size: var(--lk-t5); color: var(--_ink-secondary); }
+
+/* What changed (settlement/WhatChangedPanel.jsx): each change a ruled line, its sign in the ink of its direction (a fall in
+   the rubric ink, a rise in the strong ink); the population's arc and the trend lens as lines of words. */
+.lk-edit-change { padding: 0.3rem 0; font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); }
+.lk-edit-delta { font-weight: 700; color: var(--_ink-secondary); }
+.lk-edit-change .lk-edit-delta { margin-right: 0.3rem; }
+.lk-edit-delta--better { color: var(--_ink-strong); }
+.lk-edit-delta--worse { color: var(--_rubric); }
+.lk-edit-arc { margin-top: 0.5rem; }
+.lk-edit-lenses .lk-edit-line { margin: 0.1rem 0; }

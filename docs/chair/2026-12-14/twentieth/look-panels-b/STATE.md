@@ -1,4 +1,12 @@
-# LOOK PANELS B 1: STATE (kept current at every push)
+# LOOK PANELS B 1 AND B 2: STATE (kept current at every push)
+
+LOOK PANELS B 2, the successor (security class, by guarantee), seated on this lane at
+`e6f96ba4f053faedbe47b926327efdfefc6122b7` (read by name, equal), by
+`docs/chair/2026-12-14/twentieth/prompts/START-LOOK-PANELS-B-2.txt` (sha256 matched), which binds by pointer to
+`START-LOOK-PANELS-B-1.txt`; the chair's T-43 points 7 and 9 brief it. Its base: `npm ci`; type ratchet 167 of 167,
+strict domain 1113 of 1113, lint 0; the predecessor's base figures below taken as its own (N-96 (d)). ALSO RED AT THE
+BASE AND NOT MINE (measured in a worktree at `e6f96ba4f`): `tests/design/deepCraftKillList.test.js` 2 of 4, two
+ceilings that fell (listed for the one signing, not taken). Written 05:12 UTC on 2026-12-15; kept current at every push.
 
 Seat: LOOK PANELS B 1, a builder (security class, by guarantee) of the twentieth chair. Branch
 `lane/look-panels-b-2026-12-15`, made at `42b4666f83ed1871f565b7b14bc7d5fa2dcdba4f`, the tip of
@@ -85,6 +93,17 @@ session screen but its faith block. 6. The close.
     (`6e1a0d52c7bd621c7f3eef96ebebd4766097c74d518a8da564516e0b9252f9f3`). Named: `docketLapse` green. Raw colours 1092;
     icon register row out.
 
+  - 2.8 what changed (`WhatChangedPanel.jsx`; LOOK PANELS B 2; faces: mounted by `SettlementDetail.jsx` inside
+    `editMode` alone; no case under `tests/security` names it, `sessionNoticesReadThePage` names "What changed in the
+    rerun", the card of part 3, and was run green): a page of the kit with its section head and its hint beside it;
+    each change a ruled line, its sign in the ink of its direction by class (a fall the rubric ink, a rise the strong
+    ink); the population's arc and the trend lens lines of words, their lead-ins bold as before. Red 1 of 1; green
+    after; one plant (a fill put back on the arc) reddened 1 and is out, sha256 equal
+    (`f74eced0efcfe949211332bfc56101336f0596b7d47cb7c7589c999bec183c17`). Named: the panel's own test,
+    `generalStateProseDesk`, `lookPanelsEditFace`, `settlementdetail.smoke`, `sessionNoticesReadThePage`,
+    `rawColorLiteral`, `lucideTotality`, `organicInk`, `organicMaterial` green; `observedShapeReaders.walker` 6 of 47,
+    the base's. Raw colours 1092, unmoved (the old panel drew with the theme's tokens).
+
 ## FOR THE OWNER
 
 Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the new does not):
@@ -98,6 +117,8 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 - The neighbour network's head: "Neighbour Network (1)" (in capitals) becomes "Neighbour network (1)" (the kit's case).
 - The network's remove: a drawn cross spoken "Remove link" prints "Remove", the spoken name unchanged (T-42 point 4
   (c)). A visible word added, for the owner's veto.
+- What changed: its head "What changed & why" (drawn in capitals) prints in the kit's sentence case, the same letters;
+  its hint "since the world last moved" unchanged.
 - The edit of names: its "▲"/"▼" glyph is no longer printed in the control's words; the open and shut marker is drawn
   by the sheet (as the kit's section fold draws its own).
 
@@ -118,6 +139,7 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 | `src/components/settlement/EditVerb.jsx` | new: the kit's verb on the house's Button, its box unset as the kit's `Verb` unsets it, keeping a spoken name of its own (the dismiss, the remove, the pending orders' Edit and Cancel) |
 | `tests/lint/rawColorLiteral.test.js` | BUDGET 1099 to 1095 to 1094 to 1092 (every lane of the look edits this line; the joiner measures the joined tree) |
 | `tests/components/lookPanelsEditStack.test.jsx` | new: part 2's guard |
+| `src/components/settlement/WhatChangedPanel.jsx` | 2.8: a page of the kit; theme, mobile and ink imports out, the kit's in |
 | `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the rows of `AIInlineCard.jsx`, `CoherencePanel.jsx`, `PendingIntentions.jsx` deleted (the honesty arm asks it) |
 
 ## FOR THE READER
@@ -148,11 +170,13 @@ no importer under `src`; it reads what it read (its two props).
 ## FOR THE ONE SIGNING
 
 The guard ceilings of the device record (`tests/design/dossierDeviceCeilings`) were not touched by part 2 (its panels
-are not tabs). Nothing else moved.
+are not tabs). Nothing else moved. `tests/design/deepCraftKillList.test.js`: two ceilings that fell before this lane's
+B 2 seat and stand red at its base, old beside new: rgbaLiterals 155 to 151, tintedCallouts 158 to 155 (equal at the
+base and after 2.8); not taken by this seat.
 
 ## NOT BUILT, BY NAME
 
-Part 2 from its eighth panel on: what changed, the narrative archive's panel, the network's effects, the slip of a
+Part 2 from its ninth panel on: the narrative archive's panel, the network's effects, the slip of a
 printed file's error; part 3 (the card of a regeneration's changes and the versions' comparison panel); part 4 (the
 edit shell); part 5 (the session screen but its faith block); part 6 (the close: `tests/lint` and `tests/design`
 whole, and the first paint's three figures, which this lane has not measured).
@@ -160,12 +184,12 @@ whole, and the first paint's three figures, which this lane has not measured).
 ## RESUME PLAN
 
 A successor on another account starts alone from here. LOOK PANELS B 1 closed at its line with part 2's first seven
-panels pushed (2.1 to 2.7, the last at this file's commit).
+panels pushed (2.1 to 2.7). LOOK PANELS B 2 goes on: 2.8 pushed (at this file's commit).
 1. Read on `lane/chair-2026-11-08`: COMMON-TWENTIETH.md, `prompts/START-LOOK-PANELS-B-1.txt`, the start file it points
    to (`START-LOOK-PANELS-1.txt`), LOOK-ALL-COMMON.txt, and the chair's entries naming LOOK PANELS B 1 (T-41 and after).
-2. Fetch this branch; `npm ci`. The base figures above stand for this tip (N-96 (d)); raw colours 1092.
+2. Fetch this branch; `npm ci`. The base figures above stand for this tip (N-96 (d)); raw colours 1092; the kill
+   list's two fallen ceilings red as listed.
 3. THE NEXT UNITS, in order, each a commit of its own pushed alone:
-   - 2.8 what changed (`settlement/WhatChangedPanel.jsx`, 165 lines; mounted by `SettlementDetail.jsx` in edit mode).
    - 2.9 the narrative archive's panel (`settlement/NarrativeArchivePanel.jsx`, lazy; in the icon register's frozen
      list: its row leaves when its last icon does; `tests/components/narrativeArchivePanel.test.jsx` names it).
    - 2.10 the network's effects (`settlementDetail/SettlementDetailNetworkEffectsPanel.jsx`, handed `REL_HEX`).

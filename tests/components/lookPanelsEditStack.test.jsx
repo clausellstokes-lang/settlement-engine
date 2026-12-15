@@ -225,3 +225,39 @@ describe('the pending intentions (PendingIntentions.jsx) in the new look', () =>
     expect(cancelQueuedEvent).toHaveBeenCalledWith('c1', 'q1');
   });
 });
+
+describe('what changed (WhatChangedPanel.jsx) in the new look', () => {
+  const before = {
+    id: 'w1', name: 'Beforeton', population: 1000, config: {},
+    institutions: [{ name: 'Temple of Healing' }],
+    powerStructure: { factions: [{ faction: 'Council', archetype: 'government', power: 50 }] },
+    economicState: { foodSecurity: { deficitPct: 0 } },
+    activeConditions: [],
+  };
+  const after = {
+    ...before,
+    economicState: { foodSecurity: { deficitPct: 60 } },
+    activeConditions: [{ archetype: 'famine', severity: 0.9, label: 'Famine', affectedSystems: ['food_security'] }],
+    populationHistory: [1000, 950, 900],
+  };
+
+  test('a page of the kit: its section head and hint, each change a ruled line, the arc and the lens in words; no box', async () => {
+    const WhatChangedPanel = (await import('../../src/components/settlement/WhatChangedPanel.jsx')).default;
+    const { getByTestId } = render(<WhatChangedPanel priorSettlement={before} settlement={after} />);
+    const page = getByTestId('what-changed-panel');
+    expect(page.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    expect(page.querySelector('h2.lk-sechead__text').textContent).toBe('What changed & why');
+    expect(page.textContent).toContain('since the world last moved');
+    const list = getByTestId('what-changed-list');
+    expect(list.classList.contains('lk-edit-rows'), 'each change a ruled line').toBe(true);
+    const food = list.querySelector('[data-variable="food_security"]');
+    expect(food.textContent).toMatch(/Food security/);
+    expect(food.querySelector('.lk-edit-delta--worse'), 'a fall in the rubric ink, by class').not.toBeNull();
+    expect(getByTestId('population-arc').textContent).toBe('Population: 1,000 → 900 (-100)');
+    expect(getByTestId('trend-lenses').textContent).toMatch(/^Population /);
+    expect(page.querySelectorAll('svg').length, 'no icon').toBe(0);
+    expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
+    expect(page.querySelectorAll('[style*="color"]').length, 'no inline ink').toBe(0);
+  });
+});

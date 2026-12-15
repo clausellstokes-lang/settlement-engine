@@ -15,27 +15,23 @@
  */
 
 import { useMemo } from 'react';
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
 import { compareCausalState, deriveCausalState } from '../../domain/causalState.js';
 import { buildTrendLenses } from '../../domain/display/trendLens.js';
-import {
-  INK, MUTED, BODY, BORDER, CARD, CARD_HDR, sans, FS, SP,
-} from '../theme.js';
-import { INK as OINK } from '../../design/organic/ink.js';
-import { RUBRIC } from '../../design/organic/rubrication.js';
 import { formatCount } from '../../domain/formatNumber.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { Surface } from '../organic/Manuscript.jsx';
+import { SectionHead } from '../organic/Devices.jsx';
 
-// THE ERRATUM SLIP (Deep Craft — the dossier's correction-notice voice): the
-// "what changed" read is a rule-framed slip of corrections, not a rounded SaaS
-// card. A regression is marked in the oxblood apparatus (the erratum voice), an
-// improvement in neutral ink — both contrast-PINNED as text on parchment. The
-// +/- sign and the explanation carry the direction, so colour is never the sole
-// channel.
-function deltaColor(entry) {
+// THE ERRATUM SLIP (Deep Craft: the dossier's correction-notice voice): a
+// regression is marked in the oxblood apparatus (the erratum voice, the page's
+// rubric ink), an improvement in the page's strong ink. The +/- sign and the
+// explanation carry the direction, so colour is never the sole channel. THE NEW
+// LOOK (LOOK PANELS B 1 and 2): the ink is the lane's sheet's, by class.
+function deltaClass(entry) {
   const better = (entry.polarity === 'higher_is_better' && entry.change > 0) ||
                  (entry.polarity === 'lower_is_better' && entry.change < 0);
-  return better ? OINK.strong : RUBRIC.rubric;
+  return better ? 'lk-edit-delta lk-edit-delta--better' : 'lk-edit-delta lk-edit-delta--worse';
 }
 
 /**
@@ -61,7 +57,6 @@ function resolveStates({ before, after, priorSettlement, settlement }) {
  * }} props
  */
 export default function WhatChangedPanel({ settlement, priorSettlement, before, after, populationHistory }) {
-  const mobile = useIsMobile();
   const model = useMemo(() => {
     const { beforeState, afterState } = resolveStates({ before, after, priorSettlement, settlement });
     const deltas = beforeState && afterState ? compareCausalState(beforeState, afterState) : [];
@@ -88,78 +83,65 @@ export default function WhatChangedPanel({ settlement, priorSettlement, before, 
   const popLast = model.history[model.history.length - 1];
   const popChange = popLast - popFirst;
 
+  // THE NEW LOOK (LOOK PANELS B 2, part 2.8; the owner's order of 2026-12-14): a page of the kit, no card and no tinted
+  // head band. Its section head with its hint beside it; each change a ruled line, its sign in the ink of its direction;
+  // the population's arc and the trend lens as lines of words, each lead-in bold as before. Every word, figure and order
+  // kept. Pinned in tests/components/lookPanelsEditStack.test.jsx.
   return (
-    <div
-      data-testid="what-changed-panel"
-      style={{
-        background: CARD, border: `1px solid ${BORDER}`,
-        marginBottom: 12, fontFamily: sans, overflow: 'hidden',
-      }}
-    >
-      <div style={{
-        fontSize: FS.sm, fontWeight: 800, color: INK, background: CARD_HDR,
-        padding: `${SP.sm}px ${SP.md}px`, borderBottom: `1px solid ${BORDER}`,
-        textTransform: 'uppercase', letterSpacing: '0.06em',
-      }}>
-        What changed &amp; why
-        <span style={{ fontWeight: 600, fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginLeft: SP.sm, textTransform: 'none', letterSpacing: 0 }}>
-          since the world last moved
-        </span>
+    <Surface className="lk-page lk-edit-panel" data-testid="what-changed-panel">
+      <div className="lk-edit-headline">
+        <SectionHead>What changed &amp; why</SectionHead>
+        <span className="lk-edit-count">since the world last moved</span>
       </div>
 
-      <div style={{ padding: SP.md }}>
-        {/* The causal-diff block is shown ONLY when a real prior snapshot was
-            compared (hasPrior). Without one, "held steady" would be a quiet lie —
-            we didn't compare, we just lack the before. In that case only the
-            population arc below reports change. */}
-        {model.hasPrior && (
-          model.deltas.length > 0 ? (
-            <ul data-testid="what-changed-list" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-              {model.deltas.map(entry => (
-                <li
-                  key={entry.variable}
-                  data-variable={entry.variable}
-                  style={{ fontSize: FS.sm, color: BODY, lineHeight: 1.5, marginBottom: 4 }}
-                >
-                  <span style={{ color: deltaColor(entry), fontWeight: 800, marginRight: 4 }}>
-                    {entry.change > 0 ? `+${entry.change}` : entry.change}
-                  </span>
-                  {entry.explanation}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div style={{ fontSize: FS.sm, color: MUTED }}>
-              Nothing changed.
-            </div>
-          )
-        )}
-
-        {model.history.length >= 2 && (
-          <div data-testid="population-arc" style={{ marginTop: SP.sm, fontSize: FS.sm, color: BODY }}>
-            <strong>Population:</strong> {formatCount(popFirst)} → {formatCount(popLast)}{' '}
-            <span style={{ color: popChange >= 0 ? OINK.strong : RUBRIC.rubric, fontWeight: 700 }}>
-              ({popChange >= 0 ? '+' : ''}{formatCount(popChange)})
-            </span>
-          </div>
-        )}
-
-        {/* V-25e — the trend lens strip: what the recent history HAS shown (a retrospective
-            reading, never a forecast). Colour + the reading word carry the direction (two
-            channels); self-gates to nothing when there is no ring to read. */}
-        {model.lenses.length > 0 && (
-          <div data-testid="trend-lenses" style={{ marginTop: SP.sm, display: 'grid', gap: 3 }}>
-            {model.lenses.map(lens => (
-              <div key={lens.id} style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5 }}>
-                <strong>{lens.label}</strong>{' '}
-                <span style={{ color: lens.direction === 'rising' ? OINK.strong : lens.direction === 'falling' ? RUBRIC.rubric : MUTED, fontWeight: 700 }}>
-                  {lens.reading}
+      {/* The causal-diff block is shown ONLY when a real prior snapshot was
+          compared (hasPrior). Without one, "held steady" would be a quiet lie:
+          we didn't compare, we just lack the before. In that case only the
+          population arc below reports change. */}
+      {model.hasPrior && (
+        model.deltas.length > 0 ? (
+          <ul data-testid="what-changed-list" className="lk-edit-rows">
+            {model.deltas.map(entry => (
+              <li key={entry.variable} data-variable={entry.variable} className="lk-edit-change">
+                <span className={deltaClass(entry)}>
+                  {entry.change > 0 ? `+${entry.change}` : entry.change}
                 </span>
-              </div>
+                {entry.explanation}
+              </li>
             ))}
-          </div>
-        )}
-      </div>
-    </div>
+          </ul>
+        ) : (
+          <p className="lk-edit-line">
+            Nothing changed.
+          </p>
+        )
+      )}
+
+      {model.history.length >= 2 && (
+        <p data-testid="population-arc" className="lk-edit-line lk-edit-arc">
+          <strong>Population:</strong> {formatCount(popFirst)} → {formatCount(popLast)}{' '}
+          <span className={popChange >= 0 ? 'lk-edit-delta lk-edit-delta--better' : 'lk-edit-delta lk-edit-delta--worse'}>
+            ({popChange >= 0 ? '+' : ''}{formatCount(popChange)})
+          </span>
+        </p>
+      )}
+
+      {/* V-25e: the trend lens strip, what the recent history HAS shown (a retrospective
+          reading, never a forecast). Ink + the reading word carry the direction (two
+          channels); self-gates to nothing when there is no ring to read. */}
+      {model.lenses.length > 0 && (
+        <div data-testid="trend-lenses" className="lk-edit-lenses">
+          {model.lenses.map(lens => (
+            <p key={lens.id} className="lk-edit-line">
+              <strong>{lens.label}</strong>{' '}
+              <span className={lens.direction === 'rising' ? 'lk-edit-delta lk-edit-delta--better'
+                : lens.direction === 'falling' ? 'lk-edit-delta lk-edit-delta--worse' : 'lk-edit-delta'}>
+                {lens.reading}
+              </span>
+            </p>
+          ))}
+        </div>
+      )}
+    </Surface>
   );
 }
