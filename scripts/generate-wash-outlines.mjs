@@ -80,6 +80,10 @@ export function svg(p, flood = '#fff') {
     + `<g filter="url(#f)"><g mask="url(#y)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g></g></svg>`;
 }
 
+/** A paper outline's ring: the image is sliced and drawn ONLY past the box (its sides and its foot; nothing above it and
+ *  nothing over it), so the box's own ground stays its own. The slice in the image's px, the widths and outsets in px. */
+const ring = (l, r, b) => `--wash-paper-slice: 0 ${r} ${b} ${l}; --wash-paper-band: 0 ${r}px ${b}px ${l}px;`;
+
 /** The outline of one name: its parameters, both masks, and the stylesheet the product imports. */
 export function outline(name) {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new Error('wash name must be lower-case letters, digits and dashes: ' + name);
@@ -98,9 +102,9 @@ export function outline(name) {
     + `   run the script; \`--check\` fails on drift (tests/build/washOutlines.test.js). Imported by the page that stands on it.\n`
     + `   wash-${name}: page seed ${p.seed} (FNV-1a of "${name}:wash"), sides ${p.dl}/${p.dr}, head ${p.dt}, foot ${p.db}, freq ${p.fx} ${p.fy}; ${own ? `its own settings, ${own.paper ? 'the paper itself' : 'a mask'}` : 'final settings A'} */\n`
     + `${sel} {\n  --wash-dl: ${p.dl}px; --wash-dr: ${p.dr}px; --wash-dt: ${p.dt}px; --wash-db: ${p.db}px;\n`
-    + `  ${prop}: ${desk};\n}\n`
+    + `  ${prop}: ${desk};${own?.paper ? `\n  ${ring(p.dl, p.dr, p.db)}` : ''}\n}\n`
     + `@media (max-width: 600px) {\n  ${sel} { ${own?.paper ? `--wash-dl: ${own.reach}px; --wash-dr: ${own.reach}px; ` : ''}--wash-dt: ${pp.dt}px; --wash-db: ${pp.db}px;\n`
-    + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''} }\n`
+    + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''}${own?.paper ? `\n    ${ring(own.reach, own.reach, pp.db)}` : ''} }\n`
     + `}\n`;
   return { name, params: p, phone: pp, desk, phoneMask: phone, css };
 }

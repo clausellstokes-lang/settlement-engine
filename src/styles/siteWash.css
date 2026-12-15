@@ -98,14 +98,16 @@
    picture; the twentieth chair's T-30 point 3; DOSSIER GROUND 1). The sheet `dossier` takes the veil (1, and on a phone
    4's painting at the page's head) as every wash, and none of the main's or the sheet's rules of 2 to 4: main keeps its
    own room (App.jsx) and draws no paper, so the dossier's box does not move. THE PAPER IS THE DOSSIER'S OWN: the card
-   (`.dossier-ground`, OutputContainer.jsx) paints it as its border image, outset past its box by the outline's bands on its sides and at its foot (the generated
-   src/styles/wash/wash-dossier.css: `--wash-paper`, the paper in the card's own colour dissolving along its seeded
-   outline, and the bands `--wash-dl`, `--wash-dr`, `--wash-db`). Painted with the card itself, it is clipped by none of
-   the card's overflow, adds no scroll width, makes no stacking context, and lies under every word and control of the
-   page that follows the card. At its head it reaches no higher than the box: the dark bar stays hard. On a phone
-   the sides are flat paper reaching past the window's edge (the outline's phone block). */
+   (`.dossier-ground`, OutputContainer.jsx) paints it as its border image, outset past its box on its sides and at its
+   foot and drawn there alone (the image is sliced so that nothing of it lies over the box, whose ground stays the
+   card's own). From the generated src/styles/wash/wash-dossier.css: `--wash-paper`, the paper in the card's own colour
+   dissolving along its seeded outline; `--wash-paper-slice` and `--wash-paper-band`, the ring of its bands
+   (`--wash-dl`, `--wash-dr`, `--wash-db`). Painted with the card it is clipped by none of the card's overflow, adds no
+   scroll width, makes no stacking context, and lies under every word and control of the page that follows the card.
+   At its head it reaches no higher than the box: the dark bar stays hard. On a phone the sides are flat paper reaching
+   past the window's edge (the outline's phone block). */
 .page-wash[data-sheet="dossier"] .dossier-ground {
-  border-image: var(--wash-paper) 0 fill / 0 / 0 var(--wash-dr) var(--wash-db) var(--wash-dl);
+  border-image: var(--wash-paper) var(--wash-paper-slice) / var(--wash-paper-band) / var(--wash-paper-band);
 }
 
 /* 5. PRINT: text on plain paper. No veil, no mask, no painting, no paper past the dossier's box. */
