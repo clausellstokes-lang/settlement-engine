@@ -2,6 +2,11 @@
  * EconomicsGlance.jsx — THE ECONOMICS TAB'S GLANCE SURFACE, and the first four positions
  * the dossier mount registry actually routes.
  *
+ * ⚠ THE SWITCH (2026-12-14, T-19): the old tab's head (this file's default export) and its
+ * campaign tiles (`EconomicsCampaignTiles`) LEFT WITH THE OLD TAB; the rebuilt tab draws its
+ * head and its campaign blocks itself. This file now holds `DeskLines` alone. The history
+ * below is kept as it was written.
+ *
  * WHY THIS FILE EXISTS AT ALL. Two reasons, and both are structural rather than tidiness.
  *
  * 1. THE POSITION LAYER NEEDED A HOME. `src/domain/display/stateProse/dossierMounts.js`
@@ -78,103 +83,9 @@
  *
  * @enforced-by tests/lint/dossierMountRegistry.walker.test.js (reachability + the rungs)
  */
-import { FS, swatch, MUTED } from '../../theme.js';
+import { FS, swatch } from '../../theme.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
 import ProseBlock from '../ProseBlock.jsx'; // the shared one-paragraph renderer (see DeskLines)
-import useIsMobile from '../../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
-import { FLUSH } from '../../../design/flush.js';
-import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js'; import { outputInWords } from '../../../domain/display/outputInWords.js';
-
-/**
- * The prosperity header: the page's one-line answer (the prosperity word) and its chips.
- *
- * ⭐ THE BLOCK LAW SPLIT THE TILE ROW OFF (X-16 rung 6; BUILD-W2-BLOCKLAW U4). The Season and
- * Treasury tiles are campaign-only facts, so they no longer ride under the header: they are
- * `EconomicsCampaignTiles` below, which EconomicsTab mounts last. Both bodies moved verbatim.
- *
- * @param {object} props
- * @param {object} props.eco the economic state (prosperity, economicComplexity)
- * @param {object|null} [props.settlement] the record, for the one sentence a crisis-lowered label carries
- * @param {string} props.prosColor
- * @param {string} props.tradeLabel
- * @param {object|null} [props.headerRung] the DS-ECO-1 rung the desk built
- * @param {object|null} [props.economyRung] the DS-ECO-8 rung the desk built
- */
-export default function EconomicsGlance({
-  eco, settlement = null, prosColor, tradeLabel,
-  headerRung = null, economyRung = null,
-}) {
-  const mobile = useIsMobile();
-  // The label a crisis in force has lowered says what the place is in ordinary years (the chair's
-  // ruling 1(a), REVIEW-UPKEEP-2): the one sentence, read from its one home, under the word.
-  const inCrisis = prosperityInCrisisLine(settlement);
-  // PAGE-1 OUTPUT (F3b): no grade out of 100 beside the word; what the town's work yields, in words, from its one reader.
-  const outputLine = outputInWords({ ...(settlement || {}), economicState: eco });
-  const header = drawnAtMount('economics.prosperityHeader', headerRung);
-  const economyGlance = drawnAtMount('economics.economyTile', economyRung);
-  // ONE paragraph: the desk's sentence where it speaks, the generator's datum where it does not.
-  const headerProse = header?.sentence || null;
-
-  return (
-    <>
-      {/* ── PROSPERITY HEADER ───────────────────────────────────────────── */}
-      <div style={{background:'linear-gradient(to right,#faf6ec,#f5ede0)',border:'1px solid #d8c090',borderLeft:`4px solid ${prosColor}`,padding:'12px 16px',...FLUSH}}>
-        <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}>
-          <div>
-            <div style={{fontSize: FS['22'],fontWeight:700,color:prosColor,lineHeight:1.1,marginBottom:3}}>{eco.prosperity}</div>
-            {inCrisis&&<div data-testid="economics-prosperity-in-crisis" style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag2,fontStyle:'italic',marginBottom:3}}>{inCrisis}</div>}
-            <div style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag3}}>{eco.economicComplexity}</div>
-            {outputLine&&<div data-testid="economics-output-in-words" style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag2,marginTop:3}}>{outputLine}</div>}
-          </div>
-          <div style={{display:'flex',gap:8,flexWrap:'wrap',alignItems:'flex-start'}}>
-            <div style={{textAlign:'center',background:swatch['#FAF8F4'],border:'1px solid #d8c090',padding:'6px 12px'}}>
-              <div style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:700,color:MUTED,marginBottom:2}}>Trade</div>
-              <div style={{fontSize:FS.sm,fontWeight:600,color:swatch.inkMag,textTransform:'capitalize'}}>{tradeLabel}</div>
-            </div>
-          </div>
-        </div>
-        {economyGlance?.sentence&&<p style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag2,lineHeight:1.5,margin:'6px 0 0',fontStyle:'italic'}}>{economyGlance.sentence}</p>}
-        {headerProse&&<p data-testid="economics-header-prose" style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.65,margin:'10px 0 0',borderTop:'1px solid #e0c890',paddingTop:8,fontStyle:header?.sentence?'italic':'normal'}}>{headerProse}</p>}
-      </div>
-    </>
-  );
-}
-
-/**
- * The at-a-glance tile row: campaign-only facts (Season, Treasury), mounted LAST on the
- * Economics page by the block law (X-16 rung 6). Renders nothing off-campaign.
- *
- * @param {object} props
- * @param {object} props.granary the seasonal granary outlook (`seasonTitle` + `detail` are the tile's two parts)
- * @param {string} props.granaryColor
- * @param {object} props.treasury the coin-band glance
- * @param {object|null} [props.seasonRung] the DS-ECO-2 granary rung
- */
-export function EconomicsCampaignTiles({ granary, granaryColor, treasury, seasonRung = null }) {
-  const mobile = useIsMobile();
-  const season = drawnAtMount('economics.seasonTile', seasonRung);
-  const tiles = [
-    ...(granary.available ? [{ label: 'Season', value: granary.seasonTitle, sub: granary.detail, color: granaryColor, line: season?.sentence }] : []),
-    ...(treasury.available ? [{ label: 'Treasury', value: treasury.band, color: treasury.color }] : []),
-  ];
-
-  return (
-    <>
-      {/* ── AT-A-GLANCE TILES (campaign-only: Season, Treasury) ────────── */}
-      {tiles.length>0&&<div style={{display:'flex',gap:8,flexWrap:'wrap',padding:'8px 0 0',...FLUSH}}>
-        {tiles.map(({label,value,sub,color,line})=>(
-          <div key={label} style={{flex:'1 1 120px',background:swatch['#FAF8F4'],border:`1px solid ${color}30`,borderTop:`3px solid ${color}`,padding:'8px 10px',minWidth:0}}>
-            <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color,marginBottom:3}}>{label}</div>
-            <div style={{fontSize:FS.md,fontWeight:700,color:swatch.inkMag,lineHeight:1.2,marginBottom:sub?2:0}}>{value}</div>
-            {sub&&<div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED,lineHeight:1.3}}>{sub}</div>}
-            {line&&<div style={{fontSize:proseFontSize(FS.xxs,mobile),color:swatch.inkMag2,lineHeight:1.4,marginTop:3,fontStyle:'italic'}}>{line}</div>}
-          </div>
-        ))}
-      </div>}
-    </>
-  );
-}
 
 /**
  * One mounted position drawn as prose: every lens the desk built for it, in order, each

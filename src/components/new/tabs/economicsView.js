@@ -1,16 +1,14 @@
 /**
- * proving/economicsView.js — THE PROVING ECONOMICS TAB'S VIEW (F2, 2026-12-05). What the live Economics tab prints, read
- * through the same exported helpers the live tab calls, for the ledger beside it (EconomicsLedger.jsx). It computes
- * nothing new: every value is a record field, an exported helper's answer, or one of the live tab's own inline
- * derivations mirrored here UNCHANGED.
+ * economicsView.js: THE ECONOMICS TAB'S VIEW (F2, 2026-12-05; beside its tab since the switch of 2026-12-14). What the
+ * Economics tab (EconomicsTab.jsx) prints, read through the same exported helpers the old tab called. It computes
+ * nothing new: every value is a record field, an exported helper's answer, or one of the old tab's own inline
+ * derivations kept here UNCHANGED.
  *
- * ⚠ THE DOUBLING EXISTS UNTIL THE SWITCH (the chair's ruling, 2026-12-05 20:57 UTC, item 4). The live tab keeps its own
- * copy of each mirrored derivation; the two are word for word the same, and the words guard
- * (tests/ui/economicsLedgerProves.test.jsx) holds the printed result equal on the fixture towns and a sixty-birth corpus.
- * At the switch the live tab goes, and with it the doubling (or the chair has the live tab read this module first).
- * The mirrored derivations, each named by the live symbol it mirrors in src/components/new/tabs/EconomicsTab.jsx:
- *   1. `terrainCriticals` and `shownCriticals` (EconomicsTab), and the Imports pill's terrain and necessity tests (`t`, `n`
- *      in the Imports map): terrainCriticalsOf, shownCriticalsOf, isTerrainCritical, isNecessity;
+ * THE DOUBLING ENDED AT THE SWITCH (the chair's ruling, 2026-12-05 20:57 UTC, item 4; T-19 point 2 (b)): the old tab
+ * left, and with it its own copy of each derivation; the old tab's own tests hold the switched tab's words from then on.
+ * The derivations, each named by the old tab's symbol it was mirrored from:
+ *   1. `terrainCriticals` and `shownCriticals`, and the Imports pill's terrain and necessity tests (`t`, `n` in the
+ *      Imports map): terrainCriticalsOf, shownCriticalsOf, isTerrainCritical, isNecessity;
  *   2. `foodSentence`, with `shareWords`, `GROWN_BANDS`, `BROUGHT_BANDS`, `shortWords` and `storesHeld`: foodSentenceOf;
  *   3. `flowHeaderCount` and `impairedHousesOf`: flowHeaderCountOf, impairedHousesOf;
  *   4. the flow filter counts and the filtered cards (`EconomicFlowsSection`: impairedCount … filtered): flowFiltersOf;
@@ -19,9 +17,9 @@
  *   7. the trade-with-neighbours grouping (`byPartner`): tradeLinksByPartner;
  *   8. the custom chains' views and active count (`customChainViews`, `activeCustomChains`), the trade label
  *      (`tradeLabel`) and the market prices' memo body (`marketPrices`): customChainsOf, tradeLabelOf, marketPricesOf;
- *   and two words tables the live tab keeps in its own scope: the flow cards' status words (`FLOW_STATUS[…].label`) and
+ *   and two words tables the old tab kept in its own scope: the flow cards' status words (`FLOW_STATUS[…].label`) and
  *   the export pill's transit test (`transit=e.includes('(transit)')`): FLOW_STATUS_WORDS, isTransit.
- * The desk reads (economyDeskRead, generalDeskLines, drawnAtMount) stay in the ledger component, where the mount walker
+ * The desk reads (economyDeskRead, generalDeskLines, drawnAtMount) stay in the tab's component, where the mount walker
  * follows them to the folds that host them.
  */
 import { formatCount } from '../../../domain/formatNumber.js';
@@ -41,13 +39,10 @@ import { factsOf } from '../../../domain/facts/factsOf.js';
 import { storesMonthsOf } from '../../../domain/facts/storesMonths.js';
 import { neededNamesShown } from '../../../domain/display/criticalImportsShown.js';
 import { setsWithMarkedHousesWorse } from '../../../domain/display/crisisStoppedRow.js';
-import { computeChainSets } from '../../new/tabHelpers.js';
+import { computeChainSets } from '../tabHelpers.js';
 import { chainCardUnderSiege, flowCrisisMarks, serviceCardShown } from '../../../domain/display/economicsCrisisMarks.js';
 import { tradePillWord } from '../../../domain/display/tradePillWord.js';
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the druid's channel word by culture
-
-/** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
-export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/EconomicsGlance.jsx']);
 
 /** EconomicsTab :: FLOW_STATUS, its words only (the ledger draws no colour), less the glyphs "✓" and "○" (MIRROR ROWS 2); a line's state by cause has no entry: its word is the one function's (W2, `supplyLineWord.js`). */
 export const FLOW_STATUS_WORDS = Object.freeze({

@@ -15,7 +15,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { VoicesAudience } from '../../../primitives/CardVoice.jsx';
 // THE PROVING TWIN (F2): this registry is the one file outside src/components/organic/proving/ that may import from it (the
 // mount walker's PROVING TWIN arm); the F2 pages render the ledger itself from the frozen records (samples/towns/*.ledger.json).
-import EconomicsLedger, { LEDGER_HEADS } from '../../proving/EconomicsLedger.jsx';
+import EconomicsLedger, { LEDGER_HEADS } from '../../../new/tabs/EconomicsTab.jsx';
 import cityLedger from '../towns/city.ledger.json';
 import thorpLedger from '../towns/thorp.ledger.json';
 

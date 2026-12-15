@@ -124,9 +124,6 @@ const COVERED = [
   'src/components/TableView.jsx',
   'src/components/new/SummaryTab.jsx',
   'src/components/new/tabs/EconomicsTab.jsx',
-  // THE PROVING TWIN of EconomicsTab.jsx (F2; the chair's ruling of 2026-12-05 20:57 UTC: the twin's rows carry the live
-  // tab's classification for the same read, no exemption): unrouted until the switch, it renders the same note leaf.
-  'src/components/organic/proving/EconomicsLedger.jsx',
   // T1-14 (2026-10-30, chair ruling 5): the Institutions tab renders the Services tab's own rows and note. ITS ROW LEFT at the
   // tab's switch (TABS SWITCH D 1): its one read moved to institutionsHelpers.js (FROZEN_DEFERRED below); it still renders the note.
   'src/components/new/tabs/ServicesTab.jsx',
@@ -162,14 +159,14 @@ const PRINT_DEFERRED = [
 
 /** Reaches a read-model, owns no freshness claim. Reason is mandatory. */
 const FROZEN_DEFERRED = {
-  // THE PROVING TWIN's view (F2; the chair's ruling of 2026-12-05 20:57 UTC): EconomicsTab.jsx's inline derivations
-  // mirrored for the ledger only, "exists until the switch"; the live tab's reads are COVERED in that tab, the twin's here.
-  'src/components/organic/proving/economicsView.js':
-    'Renders nothing: the live Economics tab\'s inline derivations mirrored unchanged for the proving ledger (EconomicsLedger.jsx, COVERED: it renders the note leaf as the live tab does); it goes at the switch with the doubling.',
   // THE INSTITUTIONS TAB'S HELPERS LEAF (TABS SWITCH D 1, at the tab's switch, T-19 point 2 (b)): moved byte for byte out of
   // InstitutionsTab.jsx, which re-exports them and renders the note leaf.
   'src/components/new/tabs/institutionsHelpers.js':
     'Renders nothing: the Institutions tab\'s record reads (the houses joined to their services, a house\'s state, its badge, the roster\'s powers) MOVED byte for byte out of InstitutionsTab.jsx at the tab\'s switch to break an import cycle; the tab renders the note leaf (EconomyFreshnessNote) for what it prints.',
+  // THE ECONOMICS TAB'S VIEW (the proving twin's view, moved beside the tab at the switch, T-19 point 2 (b)): the tab's
+  // reads are COVERED in EconomicsTab.jsx, which renders the note leaf.
+  'src/components/new/tabs/economicsView.js':
+    'Renders nothing: the Economics tab\'s derivations (moved beside it at the switch from the proving directory), read by EconomicsTab.jsx, COVERED: it renders the note leaf.',
   // SW-B7b PROJECTION (STYLE-RULINGS-2 B10(a)): neither renders; the tabs that render their answers carry the claim.
   'src/components/new/deskHostArgs.js':
     'Renders nothing: the desk hosts\' arguments (the food balance, the granary outlook, the flow drift, the impaired house) EXTRACTED from EconomicsTab and ServicesTab so the tab and the public prose composer derive them once; those tabs carry the freshness claim for what they print.',
@@ -207,8 +204,6 @@ const FROZEN_DEFERRED = {
     'Gallery facet vocabulary; the economicState.prosperity mention is a comment naming the label source.',
   'src/components/new/SupplyChainsPanel.jsx':
     'Child of a covered surface: no panel of its own since the UX consolidation of 2026-10-30 (RULINGS-T2 T2-6). `chainFlowFacts` feeds EconomicsTab\'s Economic Flows cards and `ChainRow` renders inside the Compendium\'s SupplyChainsManager; the host tab carries the note above it.',
-  'src/components/new/tabs/EconomicsGlance.jsx':
-    'Child of a covered surface, on the SupplyChainsPanel.jsx standing directly above: the prosperity header and the at-a-glance tiles were lifted out of EconomicsTab.jsx verbatim (the tab sat exactly on its 600-line ceiling and the dossier mount registry needed a position layer), and this leaf renders only inside that tab. EconomicsTab still renders <EconomyFreshnessNote variant="tallies"> ABOVE it in the same return, so the tallies this leaf prints are already caveated on the same screen; a second note six inches below the first would double the caveat, not the honesty. The corpus sentences it routes are banded prose and carry no figure at all (§0d bans digits from dossier-state prose and the kernel rejects a numeric fill outright), so the lit half of this leaf makes no freshness claim of its own.',
   'src/components/new/dailyLifeLogic.js':
     'Derived-prose selection only: reads prosperity band + activeChains to CHOOSE descriptive paragraphs for DailyLifeTab, never to print a tally or a count.',
   'src/components/new/tabHelpers.js':

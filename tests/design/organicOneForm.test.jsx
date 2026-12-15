@@ -106,7 +106,7 @@ describe('UNIT 5, FLIPPED · the owner\'s colon: a capitals label that its value
     // The twin's "Inbound" / "Outbound" (Live trade flow, campaign towns only: on no look page and on none of the 120 corpus
     // pages), so the walk above cannot reach them: read the twin's own source, whose labels are words alone (no colon typed
     // by hand), printed by the kit's field list and entry, which add the colon.
-    const src = readFileSync(resolve(ROOT, 'src/components/organic/proving/EconomicsLedger.jsx'), 'utf-8');
+    const src = readFileSync(resolve(ROOT, 'src/components/new/tabs/EconomicsTab.jsx'), 'utf-8');
     const labels = [...src.matchAll(/label: '([^']*)'/g)].map((m) => m[1]);
     expect(labels).toEqual(expect.arrayContaining(['Trade', 'From', 'Via', 'Season', 'Treasury', 'Inbound', 'Outbound'])); // the walk is live
     expect(labels.filter((l) => /:\s*$/.test(l))).toEqual([]);

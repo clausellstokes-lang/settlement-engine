@@ -44,8 +44,8 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
-import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
-import { economicsViewOf, isTransit, shadowOf } from '../../src/components/organic/proving/economicsView.js';
+import EconomicsLedger from '../../src/components/new/tabs/EconomicsTab.jsx';
+import { economicsViewOf, isTransit, shadowOf } from '../../src/components/new/tabs/economicsView.js';
 import { TRANSIT_KEYS, sentenceCase } from '../../src/design/organic/deviceChoices.js';
 import { PRINTED_FIGURE_WORDS } from '../../src/data/printedFigureWords.js';
 import { pagesOf, inputOf, figuresOf, figureOrderFaults, rowOrderFaults, carriedBy, attributeFaults, trackReads, readFaults } from './lookPatternGuard.js';
@@ -517,73 +517,12 @@ function flowGroupFaults(cards, twin) {
   return faults;
 }
 
-describe.each(['fixture towns', ...CORPUS_SIZES])('THE PATTERN\'S ARMS over every state of the table: %s', (which) => {
-  const now = {};
-  const towns = which === 'fixture towns' ? FIXTURE_TOWNS.map((t) => [t.settType, t.seed])
-    : Array.from({ length: TABLE_BIRTHS }, (_, i) => [which, `f2-ledger-${which}-${i}`]);
-  beforeAll(async () => {
-    shim();
-    await loadGenerationLawPayloads();
-    await loadVoices();
-    for (const [settType, seed] of towns) {
-      const byInput = new Map();
-      for (const p of await pagesOf(born(settType, seed), { vi })) {
-        const key = inputOf(p);
-        if (!byInput.has(key)) byInput.set(key, await wordsOfPage(p, true));
-        now[`${seed} / ${p.state} / ${p.face}`] = byInput.get(key);
-      }
-    }
-  }, 3600000);
-  test('the words, the figures and rows in the live order, every attribute and every read, in every state', () => {
-    expect(Object.keys(now)).toHaveLength(towns.length * 20);
-    expect(Object.entries(now).flatMap(([at, r]) => [...r.faults, ...r.order, ...r.attrs, ...r.reads].map((f) => `${at}: ${f}`))).toEqual([]);
-  });
-});
+// TABS SWITCH C 1 (T-19 point 2 (c)): THE PATTERN'S ARMS and THE WORDS' two arms compared the ledger with the old tab; they left
+// with the old tab at the switch (FOR THE CHAIR'S SIGNING in the lane's STATE). The old tab's own tests hold the switched tab now.
 
-describe('(a) THE WORDS on the two fixture towns: visible on first paint and every fold open, equal to the live tab\'s less the PENDING list', () => {
-  const now = {};
-  beforeAll(async () => {
-    shim();
-    await loadGenerationLawPayloads();
-    await loadVoices();
-    for (const t of FIXTURE_TOWNS) {
-      const T = born(t.settType, t.seed);
-      for (const state of Object.keys(STATES)) now[`${t.seed} / ${state}`] = await wordsOf(T, state);
-    }
-  }, 600000);
+describe('(a) THE PENDING LIST: each item the switched tab still carries, named (its comparing arms left with the old tab at the switch, T-19 point 2 (c))', () => {
   test('every pending item names what, why and what it waits on', () => {
     for (const p of PENDING) for (const k of ['what', 'why', 'waits']) expect(String(p[k]).length, `${p.what}: ${k}`).toBeGreaterThan(10);
-  });
-  test('each fixture town, each state: no difference outside the pending list', () => {
-    const faults = Object.entries(now).flatMap(([at, r]) => r.faults.map((f) => `${at}: ${f}`));
-    expect(Object.keys(now)).toHaveLength(4);
-    console.log(`F2 WORDS (fixture towns): ${Object.entries(now).map(([at, r]) => `${at} visible ${r.size.visible} all ${r.size.all} inked ${r.inked}`).join('; ')}`);
-    // NON-VACUITY: the city's owner page prints a full page, and its first paint hides a fold's worth of it.
-    expect(now['look-city / owner'].size.all).toBeGreaterThan(2000);
-    expect(now['look-city / owner'].size.visible).toBeLessThan(now['look-city / owner'].size.all);
-    expect(faults).toEqual([]);
-  });
-});
-
-describe.each(CORPUS_SIZES)('(a) THE WORDS on the corpus: ten %s births, both states', (size) => {
-  const now = {};
-  let ms = 0;
-  beforeAll(async () => {
-    shim();
-    await loadGenerationLawPayloads();
-    await loadVoices();
-    const t0 = Date.now();
-    for (let i = 0; i < CORPUS_PER_SIZE; i++) {
-      const seed = `f2-ledger-${size}-${i}`;
-      const T = born(size, seed);
-      for (const state of Object.keys(STATES)) now[`${seed} / ${state}`] = await wordsOf(T, state);
-    }
-    ms = Date.now() - t0;
-  }, 900000);
-  test('no difference outside the pending list', () => {
-    console.log(`F2 CORPUS ${size}: ${Object.keys(now).length} pages in ${Math.round(ms / 1000)} s; terrain-inked imports ${Object.values(now).reduce((a, r) => a + r.inked, 0)}`);
-    expect(Object.keys(now)).toHaveLength(CORPUS_PER_SIZE * 2);
-    expect(Object.entries(now).flatMap(([at, r]) => r.faults.map((f) => `${at}: ${f}`))).toEqual([]);
   });
 });
 

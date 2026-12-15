@@ -39,10 +39,10 @@ const birthApp = (seed) => {
 /** The Imports column, as printed: its pills and its words. @param {any} town */
 const importsColumn = (town) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
-  const head = [...container.querySelectorAll('div')].find((d) => d.textContent === 'Imports');
-  const body = /** @type {HTMLElement | null} */ (head?.nextElementSibling || null);
-  const exportsHead = [...container.querySelectorAll('div')].some((d) => d.textContent === 'Exports');
-  const out = { header: !!head, exportsHead, pills: body ? [...body.querySelectorAll('span')].map((x) => x.textContent || '') : [], text: body?.textContent || '' };
+  /* THE SWITCH (T-19): the kit's Roll, its label then its items */ const head = [...container.querySelectorAll('.lk-roll__label')].find((d) => d.textContent === 'Imports');
+  const body = /** @type {HTMLElement | null} */ (head?.closest('.lk-roll')?.querySelector('.lk-roll__list') || head?.nextElementSibling || null);
+  const exportsHead = [...container.querySelectorAll('.lk-roll__label')].some((d) => d.textContent === 'Exports');
+  const out = { header: !!head, exportsHead, pills: body ? [...body.querySelectorAll('.lk-roll__item')].map((x) => x.textContent || '') : [], text: body?.textContent || '' };
   unmount();
   return out;
 };

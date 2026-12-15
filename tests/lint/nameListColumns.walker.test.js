@@ -250,6 +250,18 @@ const RULED = Object.freeze({
   'src/components/new/tabs/CrisisTab.jsx :: roster':
     'inline-run — the rows are the <option>s of the cast editor\'s two <select>s: each control is one line '
     + 'on the page and the browser draws its list, so there is nothing to column.',
+  // TABS SWITCH C 4 (2026-12-15, T-19): the Economics tab rebuilt in the kit took this path; its list sites, each by what it is
+  'src/components/new/tabs/EconomicsTab.jsx :: f.filters':
+    'inline-run - the flows\' filter words, each a pressable word, run inline in one line under the head.',
+  'src/components/new/tabs/EconomicsTab.jsx :: segments':
+    'inline-run - the pieces of one sentence, split where a name is a link, printed back on one line.',
+  'src/components/new/tabs/EconomicsTab.jsx :: nodes':
+    'inline-run - a custom chain\'s steps run inline with arrow separators, as one flow.',
+  'src/components/new/tabs/EconomicsTab.jsx :: v.food.rows':
+    'short - the food account\'s rows (production, imported, provision, need, short): at most five by construction.',
+  'src/components/new/tabs/EconomicsTab.jsx :: v.shownLocal':
+    'card - the goods produced locally, each a short name; the expression hands them to the kit\'s Roll, which lays its own '
+    + 'three, two or one columns by width under its label said once (the switch, T-19; signed, T-44 point 4 (d) (E)).',
 });
 
 // ── the walk ─────────────────────────────────────────────────────────────────

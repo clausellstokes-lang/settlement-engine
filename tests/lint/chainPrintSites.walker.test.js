@@ -60,9 +60,7 @@ const EMITTED = /^supabase\/functions\/_shared\/\w+Bundle\.js$/;
 /** The files that make words of an active chain's name or source, each through the leaf (shrink-only). */
 const PRINT_SITES = Object.freeze({
   'src/components/new/tabs/EconomicsTab.jsx': 'the Economic Flows card: its name and its "From" source',
-  // THE PROVING TWIN of EconomicsTab.jsx (F2; the chair's ruling of 2026-12-05 20:57 UTC: the live tab's classification for
-  // the same read, no exemption), unrouted until the switch.
-  'src/components/organic/proving/EconomicsLedger.jsx': 'the proving twin\'s Economic Flows entry: its name and its "From" source (EconomicsTab.jsx\'s read)',
+  // THE PROVING TWIN's row left at the switch (T-19 point 2 (b)): the twin IS EconomicsTab.jsx now, the row above.
   'src/components/new/tabs/magicView.js': 'the magic-dependent chains, named beside their note (the Magic tab\'s view, LOOK SYSTEMS 1)',
   'src/components/new/dailyLifeLogic.js': 'the daily-life context\'s chain names',
   'src/pdf/sections/Services.jsx': 'the PDF\'s Active Supply Chains card: its name and its flow line\'s source',

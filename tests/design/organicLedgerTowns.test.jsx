@@ -35,7 +35,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
-import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import EconomicsLedger from '../../src/components/new/tabs/EconomicsTab.jsx';
 
 const RECORD = process.env.LOOK_LEDGER_TOWNS === '1';
 const DIR = resolve(process.cwd(), 'src', 'components', 'organic', 'samples', 'towns');

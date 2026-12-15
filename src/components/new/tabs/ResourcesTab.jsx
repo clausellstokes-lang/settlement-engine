@@ -23,7 +23,7 @@ import { fullCardWordUnderSiege } from '../../../domain/display/economicsCrisisM
 import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
 import { commoditiesShown, FAILED_MARK } from '../../../domain/display/commoditiesShown.js';
 // The economics' view file stands where it stands on this lane; the joiner brings the view files together (T-29).
-import { upperFirst } from '../../organic/proving/economicsView.js';
+import { upperFirst } from './economicsView.js';
 import { exploitationOf, cardStripeOf, strengthsOf, groundsOf, gapStripeOf, exportsOf, valColor as valueStripeOf } from './resourcesView.js';
 import { orderByName } from '../../../design/organic/lookOrder.js';
 

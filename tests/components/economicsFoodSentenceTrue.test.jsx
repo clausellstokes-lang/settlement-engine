@@ -37,7 +37,7 @@ const birthApp = (seed) => {
 const foodSentence = (town) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
   const opens = new RegExp(`^(?:${String(town.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} grows |What is grown here|No food comes into )`);
-  const t = [...container.querySelectorAll('div')].filter((d) => opens.test(d.textContent || '') && d.children.length <= 1).map((d) => d.textContent || '')[0] || '';
+  const t = [...container.querySelectorAll('p')].filter((d) => opens.test(d.textContent || '') && d.children.length <= 1).map((d) => d.textContent || '')[0] || '';
   unmount();
   return t;
 };

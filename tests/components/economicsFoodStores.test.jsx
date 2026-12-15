@@ -57,7 +57,7 @@ describe('the stored food is printed once, on the Economics tab', () => {
   }, 120000);
 
   it('the stores sentence has one writer: the Economics row prints the Tonight sheet\'s own words, over 60 seeds', () => {
-    const src = readFileSync('src/components/new/tabs/EconomicsTab.jsx', 'utf8');
+    const src = readFileSync('src/components/new/tabs/economicsView.js', 'utf8'); // THE SWITCH (T-19): the stores line is built in the view beside the tab
     expect(src).toMatch(/import \{[^}]*\bfoodStoresWords\b[^}]*\} from '\.\.\/\.\.\/\.\.\/domain\/summary\/tonightSheet\.js'/);
     // anchored: the import above is the one writer; a second spelling of the sentence is what left.
     expect(src).not.toMatch(/function foodStoresLine\(/);

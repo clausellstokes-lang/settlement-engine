@@ -27,7 +27,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
-import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import EconomicsLedger from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { ViabilityTab } from '../../src/components/new/tabs/ViabilityTab.jsx';
@@ -150,7 +150,7 @@ describe('(2) THE TABS AS THE APP MOUNTS THEM print no form of the word, on both
     for (const tab of [/owner \/ economics$/, /owner \/ ledger$/, /print \/ chain cards$/]) expect(on(tab), String(tab)).toContain('rw3-metropolis-under_siege-1');
   });
   test('anchored: a count says "disrupted", with "supply" standing in the head\'s own words or not at all', () => {
-    const heads = surfaces.filter((s) => /owner \/ (economics|ledger)$/.test(s.at)).map((s) => s.text.match(/Economic Flows \(([^)]*)\)/)?.[1] || '');
+    const heads = surfaces.filter((s) => /owner \/ (economics|ledger)$/.test(s.at)).map((s) => s.text.match(/Economic flows \(([^)]*)\)/)?.[1] || '');
     expect(heads.some((h) => /\b\d+ disrupted$/.test(h))).toBe(true);
   });
 });

@@ -165,7 +165,6 @@ MUTATED_FILES=(
   src/components/organic/samples/look/look-people.css
   src/components/organic/samples/look/LookPeople.jsx
   src/components/organic/samples/look/LookInstitutions.jsx
-  src/components/organic/proving/EconomicsLedger.jsx
   src/generators/economy/economicState.js
   src/components/new/publicProseCompose.js
   src/domain/display/printedFigures.js
@@ -1940,15 +1939,15 @@ check_caught "look-once/two traits print once only where they carry one word" sr
 #      must red on KIND 4.
 #      Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title
 #      once; restored byte-identically (sha256) => 4 passed.
-perl -0pi -e 's/incomeDisplayName\(incomeEntry\) === shown\.label \? null :/false ? null :/' src/components/organic/proving/EconomicsLedger.jsx
-check_caught "look-once/a flow line never names its own card" src/components/organic/proving/EconomicsLedger.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "KIND 4 · a flow line does not name its own card; a line naming another card's income keeps the name"
+perl -0pi -e 's/incomeDisplayName\(incomeEntry\) === shown\.label \? null :/false ? null :/' src/components/new/tabs/EconomicsTab.jsx
+check_caught "look-once/a flow line never names its own card" src/components/new/tabs/EconomicsTab.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "KIND 4 · a flow line does not name its own card; a line naming another card's income keeps the name"
 
 # 151. ONE FORM FOR A LABEL, THE TWIN'S CAMPAIGN FIELD LIST (the chair's ruling of 2026-12-06 on DOSSIER-LOOK 7's named
 #      item). Live trade flow's "Inbound" gets its colon back; it prints on no look page, so tests/design/organicOneForm.test.jsx
 #      must red on its source arm. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 5 passed; planted =>
 #      1 red, 4 passed, the title once; restored byte-identically (sha256) => 5 passed.
-perl -0pi -e "s/\{ label: 'Inbound', value:/{ label: 'Inbound:', value:/" src/components/organic/proving/EconomicsLedger.jsx
-check_caught "look-one-form/the twin spells no label with a colon" src/components/organic/proving/EconomicsLedger.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "the twin spells no label with a colon, its campaign-only field list included (it prints on no look page)"
+perl -0pi -e "s/\{ label: 'Inbound', value:/{ label: 'Inbound:', value:/" src/components/new/tabs/EconomicsTab.jsx
+check_caught "look-one-form/the twin spells no label with a colon" src/components/new/tabs/EconomicsTab.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "the twin spells no label with a colon, its campaign-only field list included (it prints on no look page)"
 
 # 152. THE LIST ON INSTITUTIONS TAKES ITS CATEGORY RUNS AND THE FABRIC'S LABEL (UNIT 7, the sixteenth chair's ruling (a) on
 #      DOSSIER-LOOK 7's LOOK STOP 7, 2026-12-06). The fabric's first house loses its run's address, so the city's list

@@ -31,7 +31,7 @@ import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
-import EconomicsLedger, { LEDGER_HEADS } from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import EconomicsLedger, { LEDGER_HEADS } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { SectionHead, GroupLabel } from '../../src/components/organic/Devices.jsx';
 import SectionList, { JUMP_LABEL, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, entriesIn, headsIn, groupsIn, runsIn, markOf } from '../../src/components/organic/SectionList.jsx';

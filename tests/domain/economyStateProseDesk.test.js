@@ -770,7 +770,9 @@ describe('DS-ECO-6 — the capture tiers, and the live string this block is a co
     // and not to these. Until it is, this arm is what stops the two homes drifting apart
     // in silence, which is exactly what has already happened to DS-ECO-3's three (the
     // corpus spells a period where tradeFlowEconomics.js has an em dash).
-    const tab = readFileSync(resolve(import.meta.dirname, '../../src/components/new/tabs/EconomicsTab.jsx'), 'utf8');
+    // The switched tab's derivations stand in its view beside it (T-19 point 2 (b)): the tab is read with its view.
+    const tab = readFileSync(resolve(import.meta.dirname, '../../src/components/new/tabs/EconomicsTab.jsx'), 'utf8')
+      + readFileSync(resolve(import.meta.dirname, '../../src/components/new/tabs/economicsView.js'), 'utf8');
     const pools = DOSSIER_STATE_PROSE_ECONOMY['DS-ECO-6'].pools;
     const canonical = Object.values(pools).flat().filter((v) => v.angle === 'canonical');
     expect(canonical, 'the canonical rows this pin is about left the corpus').toHaveLength(2);

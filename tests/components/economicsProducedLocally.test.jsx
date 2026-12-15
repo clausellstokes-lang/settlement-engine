@@ -47,11 +47,14 @@ const birthApp = (seed) => {
 /** The pills under "Produced locally", as printed. @param {any} town */
 const producedLocally = (town) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
-  const head = [...container.querySelectorAll('div')].find((d) => d.textContent === 'Produced locally');
-  const pills = head ? [...(head.nextElementSibling?.querySelectorAll('span') || [])].map((s) => s.textContent || '') : [];
+  /* THE SWITCH (T-19): the kit's Roll, its label then its items */ const head = [...container.querySelectorAll('.lk-roll__label')].find((d) => d.textContent === 'Produced locally');
+  const pills = [...(head?.closest('.lk-roll')?.querySelectorAll('.lk-roll__item') || [])].map((s) => s.textContent || '');
   unmount();
   return pills;
 };
+
+/** THE SWITCH (T-19): the ledger prints each item with its first letter in capitals (economicsView.js :: upperFirst). */
+const up = (/** @type {string} */ w) => w.charAt(0).toUpperCase() + w.slice(1);
 
 afterEach(cleanup);
 
@@ -69,21 +72,21 @@ describe('"Produced locally" prints what is made here (item 4(c))', () => {
     expectAbsentWithAnchor(town.economicState.localProduction, 'timber', 'Religious services', 'no house here works the timber (C1-A)');
     const pills = producedLocally(town);
     expect(pills.length).toBeGreaterThan(0);
-    expect(['timber', 'luxury', 'Religious services', 'Education (basic)'].filter((p) => pills.includes(p))).toEqual([]);
+    expect(['timber', 'luxury', 'Religious services', 'Education (basic)'].map(up).filter((p) => pills.includes(p))).toEqual([]);
     expect(pills, 'what the thorp forages stays').toEqual(expect.arrayContaining(['Honey and beeswax', 'Foraged goods']));
   }, 60000);
 
   test('a hamlet with no potter, no sawmill and no church: no clay, pottery, milled lumber or church services (rw3-hamlet-calm-1, #192)', () => {
     const town = birthApp('rw3-hamlet-calm-1');
     const pills = producedLocally(town);
-    expect(['clay', 'pottery', 'Milled lumber', 'Religious services', 'Education (basic)'].filter((p) => pills.includes(p))).toEqual([]);
-    expect(pills, 'its smith\'s iron stays').toEqual(expect.arrayContaining(['iron', 'metalwork']));
+    expect(['clay', 'pottery', 'Milled lumber', 'Religious services', 'Education (basic)'].map(up).filter((p) => pills.includes(p))).toEqual([]);
+    expect(pills, 'its smith\'s iron stays').toEqual(expect.arrayContaining(['iron', 'metalwork'].map(up)));
   }, 60000);
 
   test('the model\'s identifier and an unworked resource leave; the catch stays (rw3-hamlet-under_siege-1, #345)', () => {
     const town = birthApp('rw3-hamlet-under_siege-1');
     const pills = producedLocally(town);
-    expect(['timber', 'trade access'].filter((p) => pills.includes(p))).toEqual([]);
-    expect(pills).toEqual(expect.arrayContaining(['fish', 'Salted fish']));
+    expect(['timber', 'trade access'].map(up).filter((p) => pills.includes(p))).toEqual([]);
+    expect(pills).toEqual(expect.arrayContaining(['fish', 'Salted fish'].map(up)));
   }, 60000);
 });

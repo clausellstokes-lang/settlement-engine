@@ -52,8 +52,8 @@ const SEAM_MODULE = 'resourceDisplayName';
 const THREADED = Object.freeze({
   'src/pdf/sections/ResourcesProduction.jsx': 'the terrain ADVANTAGES and CRITICALS tags',
   'src/pdf/sections/Overview.jsx': "the Geography chapter's advantages, criticals and nearby lists",
-  // ODQ §934.22 item 2 — threaded by lane 25 (the two rows this file used to carry as OWED).
-  'src/components/new/tabs/EconomicsTab.jsx': 'the Imports pills on the Trade Profile',
+  // ODQ §934.22 item 2: threaded by lane 25. THE SWITCH (T-19 point 2 (c), FORM): the switched EconomicsTab.jsx reaches the
+  // seam through the trade pill's leaf alone (its row in THREADED_VIA_PILL below; the leaf's row here), so its direct row left.
   // SURFACES-3 item 2 (r3, the tab's word governs): the trade pills' one word, the tab's, the PDF's and the journal's.
   'src/domain/display/tradePillWord.js': 'the trade pills (an import through the seam; an export as the list spells it)',
 });
@@ -180,12 +180,14 @@ describe('the resource label seam — the installation holds', () => {
   test('the two readers lane 25 owed resolve the LABEL and still match on the RAW value', () => {
     const tab = readFileSync(join(ROOT, 'src/components/new/tabs/EconomicsTab.jsx'), 'utf8');
     // The ownership read and the terrain test take `imp`; only the printed pill takes the seam.
-    expect(tab).toContain("tradeLabelOwnership(eco,'imports',imp)");
-    expect(tab).toContain("const impLabel=tradePillWord(imp,'imports');"); // re-keyed (SURFACES-3 item 2): the seam through the pill's leaf
+    // THE SWITCH (FORM): the switched tab hands each import to `tradeItem` RAW, with the pill's word beside it, and
+    // `tradeItem` reads the ownership off the raw value (OLD: the two calls inline).
+    expect(tab).toContain("const ownership = tradeLabelOwnership(eco, list, raw);");
+    expect(tab).toContain("tradeItem(eco, 'imports', imp, tradePillWord(imp, 'imports'),"); // the seam through the pill's leaf
     // The exclusion below measures the SPLIT, not an empty file: the two `toContain` lines
     // above read this same payload and would red first if the list stopped rendering.
-    // anchored: `const impLabel=tradePillWord(imp,'imports');` is pinned PRESENT on this same source one line above
-    expect(tab).not.toContain("tradeLabelOwnership(eco,'imports',impLabel)");
+    // anchored: the raw `imp` beside its pill word is pinned PRESENT on this same source one line above
+    expect(tab).not.toContain("tradeItem(eco, 'imports', tradePillWord(");
 
     const pdf = readFileSync(join(ROOT, 'src/pdf/sections/EconomicsTrade.jsx'), 'utf8');
     expect(pdf).toContain('const ownership = tradeLabelOwnership(economy, direction, item);');

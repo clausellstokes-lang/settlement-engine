@@ -329,20 +329,29 @@ function textOnTab(s, props = {}) {
 /** Each chain card's text on the rendered tab, by its "Via" label's card. @param {any} s @param {Record<string, unknown>} [props] */
 function cardsOnTab(s, props = {}) {
   const { container, unmount } = render(<EconomicsTab settlement={s} narrativeNote={null} {...props} />);
-  const cards = [...container.querySelectorAll('div')].filter((d) => d.textContent === 'Via')
-    .map((d) => (d.parentElement?.parentElement?.parentElement?.textContent || '').replace(/\s+/g, ' ').trim());
+  // THE SWITCH (T-19 point 2 (c), FORM): a card is the flows' entry (`section.lk-ledger-flow`) that prints a "Via:" line
+  // (OLD: the bordered div three levels above a div whose text is "Via").
+  const cards = [...container.querySelectorAll('section.lk-ledger-flow')].filter((e) => viaLineOf(e) != null)
+    .map((e) => (e.textContent || '').replace(/\s+/g, ' ').trim());
   unmount();
   return cards;
+}
+
+/** THE SWITCH: an entry's "Via:" line (the label is the kit's, with the owner's colon), or null. @param {Element} entry */
+function viaLineOf(entry) {
+  return [...entry.querySelectorAll('.lk-entry__line')].find((l) => (l.querySelector('.lk-entry__label')?.textContent || '').trim() === 'Via:') ?? null;
 }
 
 /** The "Via" text of the rendered card whose title is `label`, or null. @param {any} s @param {string} label */
 function viaOnTab(s, label) {
   const { container, unmount } = render(<EconomicsTab settlement={s} narrativeNote={null} />);
   let via = null;
-  for (const d of [...container.querySelectorAll('div')].filter((x) => x.textContent === 'Via')) {
-    const card = d.parentElement?.parentElement?.parentElement;
-    const title = card?.querySelector('span[style*="font-weight: 700"]')?.textContent || '';
-    if (title === label) { via = d.nextElementSibling?.textContent ?? ''; break; }
+  // THE SWITCH (FORM): the entry whose name's own words are the title (the icons are spans of their own), its "Via" the
+  // line under that label, after the label (OLD: a bold span's text, and the sibling of a div whose text is "Via").
+  for (const card of container.querySelectorAll('section.lk-ledger-flow')) {
+    const title = [...(card.querySelector('.lk-entry__name')?.childNodes || [])].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join('').trim();
+    const line = viaLineOf(card);
+    if (title === label && line) { via = (line.textContent || '').replace(/^\s*Via:\s*/, ''); break; }
   }
   unmount();
   return via;

@@ -76,7 +76,11 @@ function foldOf(container, title) {
     .find((d) => (d.querySelector('summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
   if (kit) return { button: kit.querySelector('summary'), host: kit, open: kit.open === true };
   const button = [...container.querySelectorAll('button')].find((b) => (b.textContent || '').includes(title));
-  if (!button) return null;
+  if (!button) {
+    // THE SWITCH (T-19 point 2 (c), FORM): the kit's fold (Economics) is a disclosure whose summary holds the head.
+    const fold = [...container.querySelectorAll('details')].find((d) => (d.querySelector(':scope > summary')?.textContent || '').includes(title));
+    return fold ? { button: fold.querySelector(':scope > summary'), host: fold, open: fold.open } : null;
+  }
   return { button, host: button.closest('div'), open: button.getAttribute('aria-expanded') === 'true' };
 }
 
@@ -203,7 +207,7 @@ describe('THE FIRST-PAINT LAW — the four cured positions reach a reader with n
     const { publicText } = provePosition({
       Tab: EconomicsTab,
       selector: '[data-testid="economics-food-security-line"]',
-      foldTitle: 'Food Security',
+      foldTitle: 'Food security', // THE SWITCH: the kit's sentence case
       label: 'economics.foodSecurity',
       props: () => ({ saveId: null }),
     });
@@ -219,7 +223,7 @@ describe('THE FIRST-PAINT LAW — the four cured positions reach a reader with n
     const { text, publicText } = provePosition({
       Tab: EconomicsTab,
       selector: '[data-testid="economics-shadow-economy-line"]',
-      foldTitle: 'Shadow Economy',
+      foldTitle: 'Shadow economy', // THE SWITCH: the kit's sentence case
       label: 'economics.shadowEconomy',
       props: () => ({ saveId: null }),
     });

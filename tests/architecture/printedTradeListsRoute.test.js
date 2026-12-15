@@ -28,9 +28,8 @@ const ALLOWED = /** @type {ReadonlyArray<[string, string, string]>} */ ([
   ['src/components/new/SupplyChainsPanel.jsx', 'const exportIds = new Set((primaryExports || [])', 'the compendium manager\'s ChainRow (ruled allowed)'],
   ['src/components/new/SupplyChainsPanel.jsx', 'const outputs = (chain.outputs || def.outputs || [])', 'the compendium manager\'s ChainRow (ruled allowed)'],
   ['src/components/new/SupplyChainsPanel.jsx', '(primaryExports || []).some(ex => {', 'the compendium manager\'s ChainRow (ruled allowed)'],
-  ['src/components/new/tabs/EconomicsTab.jsx', '...((c.outputs||[]).slice(0,3))', 'custom chains print as their author defined them'],
-  // JOIN CURES 4 (2026-12-14): the proving twin of EconomicsTab.jsx (the look's ledger) prints the same custom chain's nodes
-  ['src/components/organic/proving/EconomicsLedger.jsx', '...((c.outputs || []).slice(0, 3))', 'custom chains print as their author defined them (the proving twin of EconomicsTab.jsx)'],
+  // THE SWITCH (2026-12-14, T-19): the ledger took EconomicsTab.jsx's path; the old tab's row left with its code
+  ['src/components/new/tabs/EconomicsTab.jsx', '...((c.outputs || []).slice(0, 3))', 'custom chains print as their author defined them'],
   ['src/pdf/sections/EconomicsTrade.jsx', '...(c.outputs || [])]', 'custom chains print as their author defined them'],
   ['src/pdf/sections/SupplyChainFlow.jsx', '(town ? chainOutputsOnCard(chain, town) : (chain.outputs', 'NO TOWN, NO PAGE: the card\'s outputs need the town; the one product caller (EconomicsTrade) always hands it, so only a bare chain fixture reaches this (and its mark prints nothing: MS-1 ROUTES 2)'],
   ['src/pdf/lib/viewModelBodySlices.js', 'outputs: c?.outputs || [],', 'a CARRIER, not a print: the killswitch rows print the card\'s outputs (EconomicsTrade.jsx :: outsShown)'],
@@ -69,7 +68,7 @@ describe('MS-1 ROUTES: no printing surface reads the raw trade lists past their 
   test('the three routes read the printed lists', () => {
     expect(readFileSync(join(ROOT, 'src/components/new/SummaryTab.jsx'), 'utf8')).toMatch(/Exports: \$\{exportsAsPrinted\(r\)/);
     // ROUTES 3: the prices quote the printed imports too, and the killswitch cell reads the CARD's reader
-    expect(readFileSync(join(ROOT, 'src/components/new/tabs/EconomicsTab.jsx'), 'utf8')).toMatch(/const lists = tradeListsAsPrinted\(\{ \.\.\.s, economicState: eco \}, \{ audience: offerAudience \}\);\n.*exportsShown: lists\.exports, importsShown: lists\.imports/);
+    expect(readFileSync(join(ROOT, 'src/components/new/tabs/economicsView.js'), 'utf8')).toMatch(/const lists = tradeListsAsPrinted\(\{ \.\.\.s, economicState: eco \}, \{ audience: offerAudience \}\);\n.*exportsShown: lists\.exports, importsShown: lists\.imports/);
     expect(readFileSync(join(ROOT, 'src/pdf/sections/EconomicsTrade.jsx'), 'utf8')).toMatch(/chainOutputsOnCard\(printedChains\[i\], settlement\)/);
   });
   test('ROUTES 2: the leading export\'s homes read the printed first export, and the chain flow\'s mark reads no raw list', () => {
