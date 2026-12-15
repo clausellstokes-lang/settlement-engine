@@ -117,7 +117,23 @@ saved faces' tests by name green at DOSSIER GROUND 1's push; none red since). No
   join's tip the ground began at: 1,307,929 / 411,469 / 344,588). Nothing else moves. FROM HERE (the ruling's point
   2): a compressed figure that rises while the raw is equal and the masked bytes are equal is written with that proof
   and is not a stop.
-- NOT YET MEASURED: the dropped frames of a long tab (T-30 point 3 (g)).
+- THE DROPPED FRAMES OF A LONG TAB (T-30 point 3 (g); the seventeenth chair's `site-ground/tools/scrollFrames.mjs`
+  method: CPU slowed fourfold, 30 px a frame top to foot, three passes a run, a frame over 25 ms dropped; three runs;
+  production builds in e2e mode served by `vite preview`; 1440 by 900; a born city (the fixture road, `city`, seed
+  `proof-guard-1`, 4,668 people) on the saved page, its Services tab, page 7,143 px tall):
+
+| tree | frames a pass | dropped a pass (three runs) | worst interval |
+|---|---|---|---|
+| the join's tip before the ground, `6328c32b` (today's dossier) | 204 | 4 7 3 / 3 3 6 / 3 4 4 | 60 ms |
+| a washed page of the tip, `/terms` | 108 | 1 0 1 / 2 1 2 / 3 1 5 | 46 ms |
+| this seat's base `fd61a405` (the ground as left) | 210 | 63 82 77 / 44 55 42 / 65 25 31 | 96 ms |
+| the tip `7d7ba474` | 210 | 51 38 23 / 31 37 27 / 42 45 64 | 83 ms |
+| the tip, the paper's border image struck by an injected style | 210 | 7 5 3 / 5 7 3 / 13 5 6 | 55 ms |
+
+  THE BAR FAILS (no worse than the worse of today's dossier and a washed page): the paper's outline is the cost, an
+  SVG with a turbulence filter drawn as the card's border image at the card's whole height, so its cost grows with
+  the page. Not of this seat's units (the base is as bad). A KEPT STOP (a time that rises), sent to the chair with one
+  proposal; nothing built for it.
 
 ### RESUME PLAN (DOSSIER GROUND 2; keep current at every push)
 
@@ -125,11 +141,8 @@ A successor on another account starts here alone: fetch the lane by name, `npm c
 file and the chair's entries naming DOSSIER GROUND on `lane/chair-2026-11-08` (T-34 point 5, T-35 point 4), then this
 file. Units done: 1, 2, 3 (the chair told in three lines with the two pictures of `pictures-2/`; its word may strike
 head 12 for head 0 or another figure: a one-figure change in the generator's `dossier` row, then the generator run).
-Unit 4 measured (no change). Unit 5 run but for the frames; the first paint's Brotli rise ruled and proved hash names
-alone. Unit 3's head 12 SIGNED by the chair (T-39 point 4). NEXT: the dropped frames of a long tab (the seventeenth chair's
-`site-ground/tools/scrollFrames.mjs` method: CPU slowed fourfold, 30 px a frame, three passes, a frame over 25 ms
-dropped; a made town's Services at 1440 on a production build of the tip, of `6328c32b` and a washed reading page);
-unit 6 (at
+Unit 4 measured (no change). Unit 5 run; the first paint's Brotli rise ruled and proved hash names alone; THE FRAMES FAIL
+THEIR BAR: STOPPED there, the chair's word awaited (read the record for it). Unit 3's head 12 SIGNED by the chair (T-39 point 4). NEXT: the chair's word on the frames (a cure is a unit it names); then unit 6 (at
 most four proof pictures, the new page alone); unit 7 (the close). The browser case runs through a scratch config
 outside the tree: the repository's config with `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, workers 1,
 the first two web servers with `cwd` the repository, traces, video and screenshots off.
