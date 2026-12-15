@@ -48,10 +48,19 @@ export const FINAL = Object.freeze({ slope: 0.7, amp: 0.9, f: 0.00295, oct: 2, s
  *  over 1 that range runs past 0 and 1, where the clamp has already cut: the table then spans 0 to 1 itself, so a row
  *  with a steeper slope of its own (the bookmarks' box) still reaches nothing and full paper (DOSSIER GROUND 5: short of
  *  them it drew a faint rectangle out to its band's end and a step at the box's edge, two straight lines). */
-export const ease = (slope) => Array.from({ length: 33 }, (_, i) => {
+const smoother = (t) => t * t * t * (t * (6 * t - 15) + 10);
+const easeAt = (slope, v) => {
   const lo = Math.max(0, 0.5 - slope / 2), hi = Math.min(1, 0.5 + slope / 2);
-  const t = Math.min(1, Math.max(0, (i / 32 - lo) / (hi - lo)));
-  return +(t * t * t * (t * (6 * t - 15) + 10)).toFixed(4);
+  return smoother(Math.min(1, Math.max(0, (v - lo) / (hi - lo))));
+};
+export const ease = (slope) => Array.from({ length: 33 }, (_, i) => +easeAt(slope, i / 32).toFixed(4)).join(' ');
+/** THE DARK'S TURN ALONG THE SHEET'S SIDES (DOSSIER GROUND 7, unit C, fault 1; the twentieth chair's T-52 point 2 (ab): "as
+ *  seen, the dark is nowhere wider than the paper beneath it"): the table that takes the field to the share of the dark in
+ *  the sheet's colour, the outline's own ease followed by a smootherstep from `lo` to `hi` of the sheet's strength, so the
+ *  colour is the paper's wherever the sheet is at half strength or less and the full dark only well inside it. */
+export const turn = (slope, [lo, hi]) => Array.from({ length: 129 }, (_, i) => {
+  const a = easeAt(slope, i / 128);
+  return +smoother(Math.min(1, Math.max(0, (a - lo) / (hi - lo)))).toFixed(4);
 }).join(' ');
 // A NAME WITH SETTINGS OF ITS OWN (DOSSIER GROUND 1; the twentieth chair's T-30 point 3). `dossier`: a settlement's page,
 // whose paper is the dossier's own, drawn past the dossier's box as the box's border image (src/styles/siteWash.css,
@@ -73,9 +82,11 @@ export const ease = (slope) => Array.from({ length: 33 }, (_, i) => {
 // end, row for row of one noise (no seam, no notch, and no paper under the dark). The head band (34, was 12) is the dark's
 // dissolve over the bar's top, at the depth the dark bars' own head had (DOSSIER GROUND 5). Each bar draws the top band
 // as its layer, its top slice stretched to the bar's height (src/styles/siteWash.css, section 6).
+// `turn` (DOSSIER GROUND 7, unit C, fault 1): along the sides the dark's colour turns to the paper's by the outline's own
+// strength (`turn()` above), so the dark is nowhere wider than the paper beneath it; at the desk alone.
 export const SETTINGS = Object.freeze({
   dossier: Object.freeze({ ...FINAL, side: [89, 101], head: [34, 34], foot: [114, 134], paper: semantic.pageBg, reach: 32,
-    top: 90, blend: 10, dark: color['ink-900'],
+    top: 90, blend: 10, dark: color['ink-900'], turn: [0.72, 0.98],
     cells: Object.freeze({ desk: [2, 2], phone: [1, 2] }) }),
   // THE BOX'S OUTLINE (FIRST SCREEN 4, unit 5; T-34 point 2 (c) and point 5 (g); T-36 point 2): the bookmarks' box beside the
   // dossier's sheet, about 12rem wide and as tall as what it holds. Its own bands, sized to the box (the far one inside the 2rem
@@ -132,22 +143,29 @@ export function svg(p, flood = '#fff', box = null, dark = null) {
     ? `<linearGradient id="v" gradientUnits="userSpaceOnUse" x1="0" y1="${box.t - dark.blend}" x2="0" y2="${box.t}"><stop offset="0" stop-color="${dark.tone}"/><stop offset="1" stop-color="${flood}"/></linearGradient>`
     : '';
   const shape = `<g mask="url(#y)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g>`;
+  const filter = (id, table) => `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
+    + noise
+    + `<feComposite in="SourceGraphic" in2="SourceGraphic" operator="arithmetic" k1="-4" k2="4" k3="0" k4="0" result="e"/>`
+    + `<feComposite in="e" in2="n" operator="arithmetic" k1="1" k2="-0.5" k3="0" k4="0.5" result="q"/>`
+    + `<feComposite in="SourceGraphic" in2="q" operator="arithmetic" k1="0" k2="${k2.toFixed(4)}" k3="${k3.toFixed(4)}" k4="${k4.toFixed(4)}" result="m0"/>`
+    + `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="${table}"/></feComponentTransfer>`
+    + `<feFlood flood-color="${dark ? '#fff' : flood}"/><feComposite in2="m" operator="in"/></filter>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${box ? box.w : '100%'}" height="${box ? box.h : '100%'}"><defs>${cut}${tone}`
     + g('l', 0, 0, p.dl, 0) + g('r', 0, 0, -p.dr, 0) + g('t', 0, 0, 0, p.dt) + g('b', 0, 0, 0, -p.db)
     + `<mask id="x" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/>`
     + `<rect width="${p.dl}" height="100%" fill="url(#l)"/><svg x="100%" overflow="visible"><rect x="-${p.dr}" width="${p.dr}" height="100%" fill="url(#r)"/></svg></mask>`
     + `<mask id="y" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/>`
     + `<rect width="100%" height="${p.dt}" fill="url(#t)"/><svg y="100%" overflow="visible"><rect y="-${p.db}" width="100%" height="${p.db}" fill="url(#b)"/></svg></mask>`
-    + `<filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
-    + noise
-    + `<feComposite in="SourceGraphic" in2="SourceGraphic" operator="arithmetic" k1="-4" k2="4" k3="0" k4="0" result="e"/>`
-    + `<feComposite in="e" in2="n" operator="arithmetic" k1="1" k2="-0.5" k3="0" k4="0.5" result="q"/>`
-    + `<feComposite in="SourceGraphic" in2="q" operator="arithmetic" k1="0" k2="${k2.toFixed(4)}" k3="${k3.toFixed(4)}" k4="${k4.toFixed(4)}" result="m0"/>`
-    + `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="${ease(p.slope)}"/></feComponentTransfer>`
-    + `<feFlood flood-color="${dark ? '#fff' : flood}"/><feComposite in2="m" operator="in"/></filter>`
+    + filter('f', ease(p.slope))
+    // with a turn, a second filter of the same outline and noise: the sides alone (no head band), through the turn's table
+    + (dark?.turn ? filter('h', turn(p.slope, dark.turn)) : '')
     + (dark
-      ? `<mask id="a" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#f)">${shape}</g></mask></defs>`
-        + `<rect width="100%" height="100%" fill="url(#v)" mask="url(#a)" clip-path="url(#c)"/></svg>`
+      ? `<mask id="a" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#f)">${shape}</g></mask>`
+        + (dark.turn
+          // the sheet's alpha is the one outline's; its colour the paper's, the dark laid over it by the turn along the sides
+          ? `<mask id="s" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#h)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g></mask></defs>`
+            + `<g mask="url(#a)" clip-path="url(#c)"><rect width="100%" height="100%" fill="${flood}"/><rect width="100%" height="100%" fill="url(#v)" mask="url(#s)"/></g></svg>`
+          : `</defs><rect width="100%" height="100%" fill="url(#v)" mask="url(#a)" clip-path="url(#c)"/></svg>`)
       : `</defs><g filter="url(#f)"${box ? ' clip-path="url(#c)"' : ''}>${shape}</g></svg>`);
 }
 
@@ -187,7 +205,8 @@ export function outline(name) {
   const desk = `url("data:image/svg+xml,${encodeURIComponent(svg(p, flood, deskBox))}")`;
   const phone = `url("data:image/svg+xml,${encodeURIComponent(svg(pp, flood, phoneBox))}")`;
   // the sheet's top band, dark (ONE SHEET, ONE OUTLINE): the same outline and noise, its top slice alone
-  const darkOf = (q, bx) => (own?.dark ? `\n  --wash-dark: url("data:image/svg+xml,${encodeURIComponent(svg(q, flood, bx, { tone: own.dark, blend: own.blend }))}");` : '');
+  // (the turn along the sides at the desk alone: the phone reads right as it stands, T-52 point 2 (ab))
+  const darkOf = (q, bx, desk) => (own?.dark ? `\n  --wash-dark: url("data:image/svg+xml,${encodeURIComponent(svg(q, flood, bx, { tone: own.dark, blend: own.blend, ...(desk && own.turn && { turn: own.turn }) }))}");` : '');
   const top = (q, bx) => (own?.top ? bx.t : (own?.cells ? q.dt : 0));
   const pos = PHONE_POS[name];
   const sel = `.page-wash[data-wash="${name}"]`;
@@ -204,7 +223,7 @@ export function outline(name) {
     + `   run the script; \`--check\` fails on drift (tests/build/washOutlines.test.js). Imported by the page that stands on it.\n`
     + `   wash-${name}: page seed ${p.seed} (FNV-1a of "${name}:wash"), sides ${p.dl}/${p.dr}, head ${p.dt}, foot ${p.db}, freq ${p.fx} ${p.fy}; ${own ? `its own settings, ${own.paper ? 'the paper itself' : 'a mask'}` : 'final settings A'} */\n`
     + `${sel} {\n  --wash-dl: ${p.dl}px; --wash-dr: ${p.dr}px; --wash-dt: ${p.dt}px; --wash-db: ${p.db}px;\n`
-    + `  ${prop}: ${desk};${own?.paper ? `\n  ${ring(p.dl, p.dr, p.db, top(p, deskBox), own.top ? p.dt : null)}` : ''}${darkOf(p, deskBox)}${boxes}\n}\n`
+    + `  ${prop}: ${desk};${own?.paper ? `\n  ${ring(p.dl, p.dr, p.db, top(p, deskBox), own.top ? p.dt : null)}` : ''}${darkOf(p, deskBox, true)}${boxes}\n}\n`
     + `@media (max-width: 600px) {\n  ${sel} { ${own?.paper ? `--wash-dl: ${own.reach}px; --wash-dr: ${own.reach}px; ` : ''}--wash-dt: ${pp.dt}px; --wash-db: ${pp.db}px;\n`
     + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''}${own?.paper ? `\n    ${ring(own.reach, own.reach, pp.db, top(pp, phoneBox), own.top ? pp.dt : null)}` : ''}${darkOf(pp, phoneBox).replace('\n  ', '\n    ')} }\n`
     + `}\n`;

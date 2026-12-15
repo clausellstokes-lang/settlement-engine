@@ -2,6 +2,102 @@
 
 Each successor writes its part first; the earlier seats' parts stand below, unchanged, as their record.
 
+## DOSSIER GROUND 7
+
+Brief: the seating message of the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`; the chair passed to
+another account on 2026-12-15; its entries X-1 and after in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`
+on the record, NOT THERE YET at 15:50 UTC), its point 5: UNIT C first, as DOSSIER GROUND 6's RESUME PLAN point 2 words it
+and T-52 point 2 (ab) rules it; `prompts/START-SUCCESSOR.txt` on the record at `d599d11f` (sha256
+`53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`, matched), and through it DOSSIER GROUND 5's and 4's
+start files.
+
+### UNIT 0: THE BASE (15:16 UTC on 2026-12-15)
+
+The lane's tip read by name, `090b021862850c59b9ee9d8855972d647e4c8b9a`, equal letter for letter to the seating message;
+`npm ci` 0. Base figures DOSSIER GROUND 6's (COMMON point 16 (d)). `e2e/dossier-sheet-head.spec.js` 9 of 9 green on the
+base before any change. Sent to the chair by message (asked nothing).
+
+### UNIT C, FAULT (1): THE DARK IS NOWHERE WIDER THAN THE PAPER BENEATH IT (15:20 to 15:50 UTC)
+
+MEASURED on the base (a made draft, 1,440 and 1,920, the sheet read alone on white and on black): on every row of the bar
+the visible dark (colour under 140 of 255, strength a tenth or more) reached 69 px past the card's left edge and 88 past
+its right, where the sheet's half-strength line stands at 51 and 77: THE DARK 12 TO 18 PX PAST THE PAPER'S HALF LINE. The
+dark image's sides were the paper's own outline in the dark's colour, so on a pale painting the dark's outer cloud shows
+where the paper's cream does not.
+THE CURE, `scripts/generate-wash-outlines.mjs` (and the one line it writes in `src/styles/wash/wash-dossier.css`, the
+desk's `--wash-dark`): THE SHEET'S ALPHA STAYS THE ONE OUTLINE'S (one silhouette, no notch: the paper's sides below meet it
+row for row as before); ITS COLOUR TURNS FROM THE DARK TO THE PAPER'S TONE ALONG THE SIDES: a second filter of the same
+outline and noise reads the sides alone (no head band) through a new table, `turn`: the outline's own ease, then a
+smootherstep of the sheet's strength from 0.72 to 0.98 (`SETTINGS.dossier.turn`). So the dark is wholly gone where the
+sheet is at 0.72 of its strength or less, and its head still dissolves upward into the picture as the dark. THE PHONE'S
+IMAGE IS BYTE-EQUAL (the turn is the desk's alone: the phone reads right as it stands); the eight other outlines
+byte-equal; `--check` OK, nine. No CSS rule, no component, no word, control or height moved.
+MEASURED on the cure (same read): the visible dark now reaches 31 to 35 px past the card's left edge and 55 to 64 past
+its right: 13 TO 17 PX INSIDE THE HALF LINE, a move inward of about 34 px on the left and 27 on the right (the chair saw
+it about 40 too wide at 1,440 and 30 at 1,920; the outline is the same at both widths). Tried first at [0.6, 0.95]: 9 to
+13 px inside; the deeper setting taken, by picture on the pale painting.
+RED FIRST: `e2e/dossier-sheet-head.spec.js` (b), REPLACED (signed below): at the desk's widths, on every row of the bar's
+middle where the window holds the sheet's half-strength line, nothing at that line or past it is dark (more than a fifth of
+the way from the paper to the dark: colour under 200), and 30 px inside it the sheet is the full dark (60 or under) above
+the foot's own blend (14 px). RED ON THE BASE at every desk face, 6 of 6 (53 to 99 rows a side); the phones keep the old
+read and are green on base and cure. GREEN on the cure 9 of 9. THE PLANT (the `turn` struck from the settings, the
+generator run): 3 of 3 red at 1,440; out, sha256 equal: `scripts/generate-wash-outlines.mjs`
+`3c2070cec6db837a725538a4de79cfc2b2cf385c86ba2385703b11ba51aea822`, `src/styles/wash/wash-dossier.css`
+`92f96ad257cb762f129752d12db61f158d28da3ef96fc6726f0eab293396a17f`.
+BY NAME on the cure: `washOutlines`, `siteGrammarSheet`, `dossierBarLive`, `viewGrounds`, `washWrapper`,
+`wizardOutputToolbar`: 143 green, 2 skipped as written. Browser: `dossier-sheet-head` 9, `dossier-bar-scrolls`,
+`dossier-ground`, `dossier-box-outline`, `dossier-bookmarks-box`, `frame-ribbon-shut`, `frame-floating-panel`,
+`footer-strip-fade`: 49 of 50 in one serial run, the one red `footer-strip-fade` saved at 390 (its presence control: no
+probe point found the footer), late in an eight-minute run; that file alone 6 of 6 green at once. The phone's image is
+byte-equal, so not this unit's; named for the joiner's whole run.
+LOOKED AT, twice the density, a made draft's head at rest at 1,440 by 900 and 1,920 by 1,080, the box open and hidden, left
+and right, on a pale painting (`export-dispatch`) and a dark one (`dim-desk`): (1) the bar's ends stop inside the paper's
+own cloud; on the dark painting the paper's cream runs up past the bar's ends as one sheet with the paper below; on the
+pale one the right end still reads some 50 px past the card's edge, inside the half line. (2) unchanged: the turn from
+dark to paper about 8 px at the bar's foot. (3) on a made draft at rest the box stands lower than these frames.
+Security folder: no line changed. Words: none.
+
+### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 7
+
+- `e2e/dossier-sheet-head.spec.js` (b), REPLACED (the ruling's own order, T-52 point 2 (ab) with the seating message's
+  point 5): OLD 'on every row of the bar's middle, 2 px inside the sheet's half-strength line (where the window holds it)
+  the sheet's colour is the dark, not the paper' (tone 90 or under), at every width; NEW at the desk's widths 'nothing at
+  that line or past it is dark (tone under 200), and 30 px inside it the full dark (60 or under) above the foot's 14 px
+  blend'; AT 390 THE OLD READ STANDS UNCHANGED (the phone reads right as it stands). The case's header comment says so.
+- A choice (COMMON point 16 (b)): the turn's range [0.72, 0.98] over [0.6, 0.95] (both meet the case; the deeper one is
+  nearer the chair's measure by picture). Its cost: on a dark painting a band of the paper's cream shows beside the bar's
+  ends, as the paper's own sides show below it.
+
+### FOR THE CHAIR (named, not built)
+
+- DOSSIER GROUND 6's two items stand (the anchored scrolls' padding; `arrow-header` and `phoneChromeFloor.census` red at
+  the base by their own causes).
+
+### RESUME PLAN (DOSSIER GROUND 7; a successor on another account starts here alone)
+
+1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start files
+   (SUCCESSOR, then DOSSIER GROUND 5's and 4's by pointer), T-49 points 9, 12, 13, T-50, T-51 point 1 (g), T-52 point 2 (h),
+   (y), (ab), (ae) and point 4 (b), and every entry of the twenty-first chair's file naming the ground; then this file.
+2. UNIT C: FAULT (1) IS BUILT (above), pushed alone. FAULT (2), THE LONGER BLEND, IS SENT TO THE CHAIR AS A STOP (a measure
+   against the ruling's words): the search line's row (`DossierSearchBar.jsx`, not this lane's) begins AT the bar's foot
+   with an opaque ground (`PARCH_100`) and its input box (opaque `CARD`, a 1 px border) 5 px under the foot; the bar's
+   lowest control ends 12 px above the foot (made and saved; 13 on a saved page's stepper). Room for a blend under no word
+   or control: from 3 px under the lowest control to the foot, 9 px, or to the box's top, 13 px if the search row's own
+   ground is let through. "About 30 px, begun under the name's second line, ended above the search line's words" runs
+   under the controls' last rows and behind the input box's top. Build it only by the chair's word.
+   FAULT (3), the corner where dark, paper and box meet: by picture with the box open and hidden, left and right, at
+   1,440 and 1,920, on a saved page (where the box meets the sheet near the bar) and a made draft; the scratch spec
+   `pics.spec.js` (below) takes them; on a made draft at rest the box stands lower than the head's frame.
+   Then the confirming look that no straight edge of any layer of the box shows (DOSSIER GROUND 6's plan point 2's end).
+3. Then DOSSIER GROUND 5's RESUME PLAN point 3 (the walk, the frames, the first paint, the Founders' Hall, the purchase
+   check's page).
+4. The scratch, never committed: a config outside the tree importing the repository's, `executablePath`
+   `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the repository, the chromium project alone,
+   traces, video and screenshots off, `testDir` from `PW_DIR` (a scratch folder of specs, `node_modules` linked beside
+   it; `sharp` by `node_modules/sharp/dist/index.cjs`). A painting is swapped by a style `.page-wash { --page-bg:
+   url('/backgrounds/<name>.jpg') !important; }` (pale: `export-dispatch`; dark: `dim-desk`). The box hidden by a click on
+   `.lk-dr summary`; the right side by the persisted store `SettlementForge`'s `state.displayPrefs.bookmarksSide`.
+
 ## DOSSIER GROUND 6
 
 Brief: the seating message (its point 5: THE BAR'S NEW FORM, the chair's six points, word for word in DOSSIER GROUND 5's

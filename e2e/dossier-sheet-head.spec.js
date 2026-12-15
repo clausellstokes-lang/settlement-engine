@@ -10,8 +10,11 @@
  *
  * (b) ONE CURVE ALONG EACH SIDE: from the bar's top to 200 px below its foot, the sheet's half-strength line beside the
  *     card moves at the bar's foot by no more than it moves anywhere else along that run (its own noise), plus a pixel.
- *     And the dark runs to that one edge: on every row of the bar's middle, 2 px inside the sheet's half-strength line
- *     (where the window holds it) the sheet's colour is the dark, not the paper (no box of the bar's own inside the paper).
+ *     And THE DARK IS NOWHERE WIDER THAN THE PAPER BENEATH IT (unit C, fault 1, the twentieth chair's T-52 point 2 (ab)), at
+ *     the desk's widths: on every row of the bar's middle where the window holds the sheet's half-strength line, nothing at that line or past
+ *     it is dark (its colour more than a fifth of the way from the paper to the dark), and 30 px inside it the sheet is
+ *     the full dark above the foot's blend (the bar is the sheet's own dark top, no box of its own inside the paper). THE PHONE READS RIGHT AS IT
+ *     STANDS (the same ruling): its read is unchanged, 2 px inside that line the sheet's colour is the dark.
  * (c) NO STRAIGHT EDGE ON ANY SIDE OF THE DARK: over the bar's top the dark dissolves upward (from nine tenths to one tenth
  *     over 8 px at the least, its median) along a line that wanders 6 px at the least (4 on a phone's narrower sheet,
  *     whose width holds about one period of the outline's noise); at each end in the window it
@@ -99,14 +102,35 @@ for (const face of FACES) {
           if (Math.abs(half[i].y - foot) <= 3) atFoot = Math.max(atFoot, s); else noise = Math.max(noise, s);
         }
         expect(atFoot, `${tag} (b) ${side}: the half-strength line's move at the bar's foot (its own noise elsewhere ${noise})`).toBeLessThanOrEqual(noise + 1);
-        const pale = [];
+        // (b) THE DARK IS NOWHERE WIDER THAN THE PAPER BENEATH IT (unit C, fault 1), at the desk's widths: on every row of
+        // the bar's middle where the window holds the sheet's half-strength line, no pixel at that line or past it is dark
+        // (more than a fifth of the way from the paper to the dark), and 30 px inside it the sheet is the full dark (above
+        // the foot's own blend)
+        const wide = [], lid = [], pale = [];
         for (const { y, d } of half) {
-          const x = x0 + dir * (d - 2);
-          if (y < bT + 6 || y > bB - 6 || x + dir * 2 < 0 || x + dir * 2 >= W || d < 3) continue;
-          const c = tone(x, y);
-          if (c === null || c > 90) pale.push(`${y}:${c === null ? '-' : Math.round(c)}`);
+          if (phone) {
+            // THE PHONE READS RIGHT AS IT STANDS (T-52 point 2 (ab)): its read unchanged, the sheet's edge dark on the bar's rows
+            const x = x0 + dir * (d - 2);
+            if (y < bT + 6 || y > bB - 6 || x + dir * 2 < 0 || x + dir * 2 >= W || d < 3) continue;
+            const c = tone(x, y);
+            if (c === null || c > 90) pale.push(`${y}:${c === null ? '-' : Math.round(c)}`);
+            continue;
+          }
+          const xh = x0 + dir * d;
+          if (y < bT + 6 || y > bB - 6 || d < 3 || xh - dir < 0 || xh - dir >= W) continue;
+          for (let x = xh - dir; x >= 0 && x < W; x += dir) {
+            if (alpha(x, y) < 0.05) break;
+            const c = tone(x, y);
+            if (c !== null && c < 200) { wide.push(`${y}:${Math.abs(x - x0)}:${Math.round(c)}`); break; }
+          }
+          const xi = xh - dir * 30;
+          if (y > bB - 14) continue; // the foot's own blend (d)
+          const c = xi >= 0 && xi < W ? tone(xi, y) : null;
+          if (c === null || c > 60) lid.push(`${y}:${c === null ? '-' : Math.round(c)}`);
         }
+        expect(wide.slice(0, 6), `${tag} (b) ${side}: rows of the bar with dark at or past the paper's half-strength line (y:px out:tone), of ${wide.length}`).toEqual([]);
         expect(pale.slice(0, 6), `${tag} (b) ${side}: rows of the bar where the sheet's edge is not dark, of ${pale.length}`).toEqual([]);
+        expect(lid.slice(0, 6), `${tag} (b) ${side}: rows of the bar not the full dark 30 px inside that line, of ${lid.length}`).toEqual([]);
       }
 
       // (c) no straight edge on any side of the dark: the head
