@@ -15,9 +15,9 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
 | 2 | the ruled words | DONE by LOOK SITE 2 at `8b63a84731`, but the one left in its RESUME PLAN point 5: F4 |
 | 3 | the Library's list: "Open" the kit's word; the search field on the paper; "Saved", never "Draft" | PUSHED `3f547eda3` |
 | F1 | the Library's search: the browser's own clear mark is not drawn | PUSHED `81fe4157d` |
-| F2 | the password's reveal: no tile, the field's own ground | COMMITTED `98bec5895` |
-| F3 | the account's "Sign out": a quiet control as wide as its words | THIS COMMIT |
-| F4 | the sign-in's and the purchase's own "Close" matched to the export sheet's verb (LOOK SITE 2's point 5) | next |
+| F2 | the password's reveal: no tile, the field's own ground | PUSHED `98bec5895` |
+| F3 | the account's "Sign out": a quiet control as wide as its words | PUSHED `dcfd136d5` |
+| F4 | the sign-in's and the purchase's own "Close" matched to the export sheet's verb (LOOK SITE 2's point 5) | THIS COMMIT |
 | 4 | the walk's wider half | DONE by LOOK SITE 2 (its unit 3); not made again |
 | 5 | pictures, at most four a surface, new form only; `OLD-NEW.md` in words | after F3 |
 | 6 | the close: `tests/lint` and `tests/design` whole; first paint old and new; ceilings that fell | last |
@@ -86,6 +86,24 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
   back) reddened it; restored, sha256 shown equal. Named runs after: the 17 files that name the account page and the
   kill list: green. The browser cases of `e2e/signin-one-container.spec.js` find it by its unchanged name.
 
+## F4, THE SHEETS' OWN "Close" IS THE EXPORT SHEET'S VERB (LOOK SITE 2's RESUME PLAN point 5)
+
+- The form matched: `ExportSheet.jsx` at `42b4666f83ed` on the panels' lane draws its close as a plain verb, a word
+  underlined, no box, weight 700. `src/components/AuthModal.jsx` and `src/components/PurchaseModal.jsx`: each close
+  keeps the shared button (a raw button would grow the raw-button register) in its quiet form and takes that drawing
+  (`SHEET_CLOSE`: underlined, weight 700, no ground under the pointer), in the band's own gold so it reads on the dark
+  band. Word, spoken name, handler and place unchanged; no message, condition, call or order of steps moves.
+- Measured in the browser, hovered: both closes at 390 are 57 by 44px, at 1366 57 by 40px; ground `rgba(0, 0, 0, 0)`,
+  underlined, `rgb(201, 162, 76)`, 700. The frame drawn round it when a sheet opens is the site's focus ring (the
+  sheet's first stop), not a box.
+- THE SECURITY FOLDER, the five named cases: 62 of 62 after (62 of 62 at F2's after-run, the same files untouched
+  since). No line under it changed.
+- Tests: `tests/components/lookSiteIconWords.test.jsx` and `tests/components/lookSitePurchaseSheet.test.jsx` each gain
+  one case (the close is the export sheet's verb): red at the F3 tip (2 of 2), green after; one plant (the old style
+  back in both) reddened both; restored, both sha256 shown equal. Named runs after: the 179 files that name the two
+  sheets, the kill list and the icons' register: green but the base's own `crisisTripleSync` (a source scan, the same
+  at the base).
+
 ## WORDS, OLD BESIDE NEW (the chair's ruling; the owner's to veto)
 
 | where | old | new |
@@ -108,7 +126,8 @@ Files outside docs: `src/components/settlements/SettlementCard.jsx`, `src/compon
 F1: `src/styles/libraryToolbar.css` (new), `LibraryToolbar.jsx` again, `tests/components/lookSiteLibrarySearchMark.test.jsx`
 (new); F2: `src/components/auth/sheetControls.jsx`, `src/components/auth/authUI.jsx`,
 `tests/components/lookSiteRevealGround.test.jsx` (new); F3: `src/components/AccountPage.jsx`,
-`tests/ui/lookSiteSignOut.test.jsx` (new).
+`tests/ui/lookSiteSignOut.test.jsx` (new); F4: `src/components/AuthModal.jsx`, `src/components/PurchaseModal.jsx`,
+`tests/components/lookSiteIconWords.test.jsx`, `tests/components/lookSitePurchaseSheet.test.jsx` (one case each).
 
 ## FOR THE READER (LOOK SITE 3)
 
@@ -124,7 +143,7 @@ Seen and left: the Library's sort box keeps its white ground beside the search (
    pointers, and every chair entry newer than T-43 that names LOOK SITE.
 2. `npm ci`. The base's figures are LOOK SITE 2's (below). Start the e2e server and sign in as LOOK SITE 2's RESUME
    PLAN says (point 2).
-3. Take up the first unit of the table above not marked PUSHED or DONE: F2 (the
+3. Take up the first unit of the table above not marked PUSHED or DONE. Built so far: F2 (the
    reveal keeps the field's ground under the pointer: no hover fill; its 44px height kept), F3 (the account's "Sign
    out", `AccountPage.jsx`: the quiet form, not full width, its place kept). A commit each, red first, a plant each.
    The security folder's five cases that name the purchase's path in the store are run by name before and after F2.

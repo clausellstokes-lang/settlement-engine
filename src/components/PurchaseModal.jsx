@@ -28,6 +28,10 @@ import CaptchaGate from './perimeter/CaptchaGate.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 
+// THE SHEET'S OWN CLOSE IS A VERB (LOOK SITE 3, F4): the form the export sheet's close took on the panels' lane, a word
+// underlined with no box, in the band's own gold so it reads on the dark band; the shared button keeps its target floor.
+const SHEET_CLOSE = Object.freeze({ color: GOLD, fontWeight: 700, textDecorationLine: 'underline', textUnderlineOffset: 3, '--sf-btn-hover-bg': 'transparent' });
+
 export default function PurchaseModal({ onClose }) {
   const mobile = useIsMobile();
   const creditBalance = useStore(s => s.creditBalance);
@@ -151,8 +155,9 @@ export default function PurchaseModal({ onClose }) {
           <h2 id="purchase-modal-title" style={{ margin: 0, fontSize: FS.xl + 1, fontFamily: serif_, fontWeight: 600 }}>
             {t('purchase.title')}
           </h2>
-          {/* The close prints its spoken name, in the band's own ink (LOOK SITE 2, the chair's ruling). */}
-          <Button variant="ghost" size="md" aria-label={t('common.close')} onClick={onClose} style={{ color: GOLD }}>
+          {/* The close prints its spoken name, in the band's own ink (LOOK SITE 2, the chair's ruling), as the export
+              sheet's verb: underlined, no box, no ground under the pointer (LOOK SITE 3). */}
+          <Button variant="ghost" size="md" aria-label={t('common.close')} onClick={onClose} style={SHEET_CLOSE}>
             Close
           </Button>
         </div>

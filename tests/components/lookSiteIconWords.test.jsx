@@ -17,8 +17,27 @@ import { SheetInput } from '../../src/components/auth/sheetControls.jsx';
 import { Input } from '../../src/components/auth/authUI.jsx';
 import AuthModal from '../../src/components/AuthModal.jsx';
 import { t } from '../../src/copy/index.js';
+import { GOLD } from '../../src/components/theme.js';
 
 afterEach(cleanup);
+
+/** A colour as jsdom serializes it in an inline style. */
+const asDrawn = (colour) => { const el = document.createElement('i'); el.style.color = colour; return el.style.color; };
+
+/**
+ * THE SHEET'S OWN CLOSE IS THE EXPORT SHEET'S VERB (LOOK SITE 3, F4; LOOK SITE 2's owed point 5; the form of
+ * `ExportSheet.jsx` at `42b4666f83ed`): a word underlined, no box, no ground at rest or under the pointer, in the
+ * band's own gold so it reads on the dark band, at the verb's weight; the shared button's target floor kept.
+ */
+function expectSheetVerb(close) {
+  expect(close.style.getPropertyValue('--sf-btn-bg'), 'no ground').toBe('transparent');
+  expect(close.style.getPropertyValue('--sf-btn-hover-bg'), 'no ground under the pointer').toBe('transparent');
+  expect(close.style.border, 'no box').toContain('transparent');
+  expect(close.style.textDecorationLine || close.style.textDecoration, 'the verb is underlined').toContain('underline');
+  expect(close.style.fontWeight, 'the verb\'s weight').toBe('700');
+  expect(close.style.color, 'the band\'s own gold').toBe(asDrawn(GOLD));
+  expect(Number.parseFloat(close.style.minHeight), 'the target floor kept').toBeGreaterThanOrEqual(40);
+}
 
 /** A control that prints its word: the word visible, the spoken name the old one, no drawn icon, no glyph. */
 function expectWord(button, word, name) {
@@ -93,5 +112,10 @@ describe('the sign-in\'s sheet: Close', () => {
     expectWord(close, 'Close', t('common.close'));
     fireEvent.click(close);
     expect(onClose).toHaveBeenCalled();
+  });
+
+  test('the close is the export sheet\'s verb, in the band\'s gold', () => {
+    render(<AuthModal onClose={vi.fn()} />);
+    expectSheetVerb(within(screen.getByRole('dialog')).getByRole('button', { name: t('common.close') }));
   });
 });

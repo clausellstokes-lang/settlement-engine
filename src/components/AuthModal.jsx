@@ -60,6 +60,10 @@ export default function AuthModal(props) {
   return <AuthModalShowing key={at} {...props} />;
 }
 
+// THE SHEET'S OWN CLOSE IS A VERB (LOOK SITE 3, F4): the form the export sheet's close took on the panels' lane, a word
+// underlined with no box, in the band's own gold so it reads on the dark band; the shared button keeps its target floor.
+const SHEET_CLOSE = Object.freeze({ color: GOLD, fontWeight: 700, textDecorationLine: 'underline', textUnderlineOffset: 3, '--sf-btn-hover-bg': 'transparent' });
+
 function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed, notice = null, address = null }) {
   const addressMode = (address && SIGNIN_ADDRESS_MODE[address]) || null;
   const askedForm = useStore(s => s.authModalForm);
@@ -123,8 +127,9 @@ function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed
           <h2 id="auth-modal-title" style={{ margin: 0, fontSize: FS.xl + 1, fontFamily: serif_, fontWeight: 600 }}>
             {(HEADING[mode] || HEADING.signin)()}
           </h2>
-          {/* The close prints its spoken name, in the band's own ink (LOOK SITE 2, the chair's ruling). */}
-          <Button variant="ghost" size="md" aria-label={t('common.close')} onClick={onClose} style={{ color: GOLD }}>
+          {/* The close prints its spoken name, in the band's own ink (LOOK SITE 2, the chair's ruling), as the export
+              sheet's verb: underlined, no box, no ground under the pointer (LOOK SITE 3). */}
+          <Button variant="ghost" size="md" aria-label={t('common.close')} onClick={onClose} style={SHEET_CLOSE}>
             Close
           </Button>
         </div>
