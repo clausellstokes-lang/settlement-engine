@@ -10,13 +10,16 @@ Surfaces, in order: 1. THE OUTLOOK (`src/components/new/tabs/ViabilityTab.jsx`),
 | --- | --- | --- |
 | 1. The Outlook | BUILT, pictures pushed; read by the chair (T-27 point 5) | `43093632dc16` |
 | 3. Magic (built before Defense, COMMON 16 (b): the smaller surface, sure to close inside the line) | BUILT; read and named by the chair (T-29 point 4); PICTURES OF THE NEW LOOK BY LOOK SYSTEMS 2 (`pictures/magic-*.png`) | `63a5b851216d` |
-| 2. Defense | BUILT by LOOK SYSTEMS 3 (section SURFACE 2 below); its pictures and its table are unit 3 | the case out `62574141c`, the rebuild: the commit that carries this line |
+| 2. Defense | BUILT by LOOK SYSTEMS 3 (section SURFACE 2 below); FOUR PICTURES OF THE NEW FORM and the table in `pictures/OLD-NEW.md`, section Defense | the case out `62574141c`, the rebuild `7cea25817`, the pictures and the tally's cure: the commit that carries this line |
 
 LOOK SYSTEMS 3 (the second successor, seated 2026-12-15 at the tip `eaf1ef149bda`, start file
 `prompts/START-LOOK-SYSTEMS-3.txt`, sha256 `896f625e...555f` matched): THE BASE re-run at that tip (the three gates green;
 the 67 test files that name Defense's path 59 green, 11 cases red, each the base's and equal by name to LOOK SYSTEMS 2's
 count); DEFENSE REBUILT (section SURFACE 2 below), pushed with the case of the old layout alone that leaves in a commit
-of its own. Its pictures and its table (unit 3) and the close (unit 4) follow.
+of its own (`7cea25817`). ITS PICTURES (unit 3): four of the new form alone (`pictures/defense-*.png`), each looked at;
+one fault seen at 390 and cured in the lane's sheet before the push (the forces' tally broke between a count and its word;
+the tally is now one run, `white-space: nowrap`); the table WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT in
+`pictures/OLD-NEW.md`. The close (unit 4) follows.
 
 LOOK SYSTEMS 2 (the successor, seated 2026-12-14 at the tip `f1022e9b3113`, start file
 `prompts/START-LOOK-SYSTEMS-2.txt`): THE BASE re-run at that tip (the three gates green; the Outlook's and Magic's 50
@@ -359,7 +362,7 @@ printed. The seven security files that mount it: green as at the base, not re-ai
 
 ## NOT BUILT, BY NAME
 
-- Defense (surface 2): BUILT by LOOK SYSTEMS 3. ITS PICTURES AND ITS TABLE (unit 3 of its start file) NOT YET TAKEN.
+- Defense (surface 2): BUILT by LOOK SYSTEMS 3 (`7cea25817`); its four pictures and its table in `pictures/` (unit 3).
 - MAGIC'S PICTURES: TAKEN by LOOK SYSTEMS 2 (`pictures/magic-*.png`, the new look alone). What follows is LOOK
   SYSTEMS 1's account. NOT TAKEN by it. At 23:17 UTC my own permission check refused the command that restarts the two scratch
   picture servers (the base's worktree and this tree, each `npx vite --config <scratch harness>` in the background) and
@@ -377,9 +380,10 @@ printed. The seven security files that mount it: green as at the base, not re-ai
    for Defense in THE MEASURE OF DEFENSE. The Outlook is named to the joiner at `43093632dc16`, Magic at `63a5b851216d`.
 2. DONE: the pictures of the new Outlook and the new Magic alone (`pictures/`, six), in the site's own faces; Magic's facet
    hairline cured on the chair's ruling (`7c0c388ac`).
-3. DEFENSE IS BUILT (LOOK SYSTEMS 3, section SURFACE 2). WHAT IS LEFT OF IT: its pictures (at most four, of the new
-   Defense alone, on this tree, in the site's own faces, by point 4's NEW ALONE harness with tab label `Defense`), and in
-   `pictures/OLD-NEW.md` the table WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT, in words; then the close. What follows
+3. DEFENSE IS BUILT (LOOK SYSTEMS 3, section SURFACE 2) AND ITS PICTURES AND TABLE ARE PUSHED. WHAT IS LEFT: the close
+   (`tests/lint` and `tests/design` whole, STATE whole, one message). The pictures were taken by point 4's NEW ALONE
+   harness with tab label `Defense` and the query `seed=look-city&type=city`, four shots (the maker's page and the
+   players' at 1366, the maker's at 390 at scale 2, and the maker's at 1366 with the first threat row's summary pressed). What follows
    is the measure as LOOK SYSTEMS 2 left it, kept for the record. DEFENSE, THE NEXT SEAT'S FIRST UNIT. READ THE MEASURE OF DEFENSE ABOVE FIRST: the two security keys that must not move, the chart census's form and the tests that pin the old form. (`src/components/new/tabs/DefenseTab.jsx`, 743 lines, read whole by both seats), in the Outlook's and
    Magic's pattern: derivations moved unchanged into `defenseView.js` beside the tab (the exports `THREAT_ROW_KEY`,
    `STATUS_IS_THE_GRADE`, `sentencesNotIn`, `wholeSentencesWithin` stay in `DefenseTab.jsx`: tests import them; a

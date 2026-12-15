@@ -55,4 +55,4 @@
 .lk-defense-group { margin-top: 0.5rem; }
 .lk-defense-underworld { padding: 0.5rem 0; }
 .lk-defense-none { padding: 0.5rem 0; }
-.lk-defense-tally { margin-left: 0.5rem; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 400; color: var(--_ink-secondary); white-space: pre-wrap; }
+.lk-defense-tally { margin-left: 0.5rem; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 400; color: var(--_ink-secondary); white-space: nowrap; }
