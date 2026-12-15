@@ -37,13 +37,34 @@ with Magic, as FIFTH JOIN B 1's STATE lists it: for the lanes' builders). THE DE
 (`dossierDeviceCeilings`): its five ROSE rows the same at the base and at the tip, NO CEILING RISES AT THIS MERGE; many
 cells FELL (the group's tabs rebuilt), listed by the counter for the one signing.
 
-### BATCH TWO (FIFTH JOIN 12's lost batch made again): merges 61 to 63, MADE upon `79c5ffbbb0` in a scratch worktree, NOT YET READ
+### BATCH TWO (FIFTH JOIN 12's lost batch made again): merges 61 to 63, made upon `79c5ffbbb0` in a scratch worktree (between 08:43 and 09:09 UTC, while batch one was read), taken in upon batch one's STATE commit as `f4677ce20e` (a merge of this seat's own two commits, no conflict)
 
 | n | lane | sha merged | merge commit | collisions, each settled by its class |
 |---|---|---|---|---|
 | 61 | PEOPLE AND RESOURCES, `lane/switch-tabs-a-2026-12-14` | `4870edd7110d8cbb052cd7bdb51cd9e3b6c8eae5` | `1004362beb` | FOUR, all under `tests`: `houseNamesProvingBatch` (both re-aims: People at `NPCsTab.jsx` from the lane; Institutions at `InstitutionsTab.jsx` and `rowOf` at `tabs/servicesView.js` from the join); `sectionHelp` (each lane took its own proving twin's row out: both out, Power and Economics stay); `nameListColumns.walker` (both sides' rows: Plot Hooks' `segments` from the join, the rebuilt Resources tab's seven from the lane; the old Resources tab's four rows out with the code they named); `rawColorLiteral` (the joined tree's measure, 1,091 and 1,151 to 1,074) |
 | 62 | THE CURE OF THE WINDOW'S SCROLL THROWN BACK, `lane/look-chrome-2026-12-14` (with its later commits: the wheel's walk over every tab, `e2e/dossier-wheel.spec.js`, and its STATE) | `1ebcf324ee0f7a74f9224e4cb8f7188710f66054` | `a248509e4b` | NONE. `Devices.jsx` changed on both sides, merged by git in separate hunks, both kept whole |
 | 63 | THE INSTITUTIONS LANE'S CLOSING ROWS, `lane/switch-tabs-d-2026-12-14` | `746f682e52ba28881a1f7e3b44714201bf616ada` | `0b553b4581` | TWO, under `tests/lint`: `.source-citation-baseline.json` (both lanes' rows and both growth notes); `nameListColumns.walker` (both sides' rows; the old `InstitutionsTab.jsx :: houses` row out with its code). The walker reads green on the merged tree |
+
+AT THE BATCH'S TIP `f4677ce20e` (one file under `tests/security` changed by the batch: `cardFocusReadsThePage`, People's
+two selectors, the lane's signed cure): THE SECURITY FOLDER WHOLE, BY NAME, ONCE (09:39 to 10:02 UTC): 230 green, 1
+skipped, 3 red, 2,893 of 2,897: the join's own two and ONE CASE MORE, the case FIFTH JOIN 12 met by its label
+(`sessionNoticesReadThePage` 1, a shared page's full face). By the start file's (c): ITS FILE ALONE at the tip three
+times (10:02 to 10:03 UTC), GREEN 3 OF 3; THE FOLDER WHOLE ONCE MORE with the runner held to one worker
+(`--maxWorkers=1`, nothing else changed), 10:03 to 11:09 UTC: 231 green, 1 skipped, 2 red,
+2,894 of 2,897, THE JOIN'S OWN TWO ALONE. GREEN IN BOTH: THE CASE'S OWN WAIT UNDER LOAD; the batch is pushed and the case
+named to the chair by its label alone. `tests/lint` AND `tests/design` WHOLE, BY NAME (11:09 to 11:28 UTC): 253 green,
+33 red, 72 titles red. Against the base's 75: SIX BASE TITLES GREEN NOW (`economyReadModelCoverage.walker` EXACT SET;
+`institutionLabelSeam.census` two; `nameListColumns.walker` two, Institutions' sites ruled; `worldPulseFateTotality.walker`
+T4); THREE TITLES RED AT THE TIP AND NOT AT THE BASE, ALL OF FORM: batch one's two (above) and ONE BROUGHT BY MERGE 61,
+`dossierMountRegistry.walker`'s proving twin (`ResourcesTab.jsx` takes `upperFirst` from the proving directory until
+Economics joins: the People lane's own, known in its STATE; greens with merge 64's meeting line).
+
+### BATCH THREE: merge 64 MADE in a scratch worktree upon `f4677ce20e`, NOT READ, NOT PUSHED; merge 65 A STOP
+
+| n | lane | sha merged | merge commit | collisions |
+|---|---|---|---|---|
+| 64 | ECONOMICS, `lane/switch-tabs-c-2026-12-14` | `fa1c7670343a16d34f0d8d2b8e1c22b8b157ee74` | `fdafc6ca60` (scratch worktree, not on any remote) | SIX. ONE UNDER `src`, settled by the start file's (d): `src/components/organic/proving/ResourcesLedger.jsx`, deleted by the Resources lane (its file: the deletion stands) and its `upperFirst` import re-aimed by Economics to the view's new path; that re-aim made again upon the live tab: `ResourcesTab.jsx` takes `upperFirst` from `./economicsView.js` (T-22's meeting line). FIVE UNDER `tests`, each by its class: `houseNameCallers.scan` (each lane's twin row out: both out, the Resources lane's note kept); `ledgerLinkForm` (both re-aims); `chainPrintSites.walker` (the twin's row out with its file; Magic's view row from the join); `economyReadModelCoverage.walker` (COVERED: both twin rows out; FROZEN_DEFERRED: the old view path out, Institutions' helpers and the view at its new path kept); `presumedThings.widened.register` (the Services twin's row out with its file; the view's rows at the new path as the lane made them). Two rows naming the gone twin stand on the lane's own tip as on the join (`houseDescReader.walker`, `sectionHelp`'s twin map): the lane's own, not the meeting's |
+| 65 | POWER, `lane/switch-tabs-f-2026-12-14` | `26628fa4e43d53efb3f404be6f0e421e28820856` | NOT MADE (aborted) | A STOP (09:41 UTC, by message alone, its particulars in no file): a collision in a file under the security folder beyond the id form's one line. Its other collisions, all under `tests` and of a class: `houseNamesProvingBatch`, `sectionHelp`, `.prose-numerics-baseline.json`, `rawColorLiteral`, `housesLabelColon` |
 
 ## HELD FOR THE ONE SIGNING (FIFTH JOIN 13), none taken
 
@@ -67,13 +88,14 @@ None.
    points 12 and 13 on the record (`lane/chair-2026-11-08`), and every newer entry naming this seat or lane.
 2. MADE AND PUSHED: batch one, merge 60 (above), its security run read (the join's own two alone) and `tests/lint` with
    `tests/design` classed against the base.
-3. BATCH TWO (merges 61 to 63) is made upon merge 60 by the table above; if its commits are not on the remote, make it
-   again from the pushed tip by that table (each collision by its class; the raw colour count measured by the walk on
+3. BATCH TWO (merges 61 to 63) is made upon merge 60 by the table above and read once (one case more than the join's
+   own two, green alone 3 of 3; the one-worker run decides, the start file's (c)); if its commits are not on the
+   remote, make it again from the pushed tip by that table (each collision by its class; the raw colour count measured by the walk on
    the merged tree, never a sum). At its tip: the security folder whole, by name, once; `tests/lint` and
    `tests/design` against the base's red titles (the 77 titles at merge 60, listed in the batch-one paragraph); then
    push at once. A security case red at the tip that is not the join's own two: its file alone three times, and the
    folder whole once more with the runner held to one worker (`--maxWorkers=1`), as the start file's (c) says.
-4. BATCH THREE: Economics (`lane/switch-tabs-c-2026-12-14` at `fa1c7670343a16d34f0d8d2b8e1c22b8b157ee74`) and Power
+4. BATCH THREE: merge 65 (Power) is A STOP sent to the chair; build nothing of it before the chair's ruling on the record or by message. Economics (`lane/switch-tabs-c-2026-12-14` at `fa1c7670343a16d34f0d8d2b8e1c22b8b157ee74`) and Power
    (`lane/switch-tabs-f-2026-12-14` at `26628fa4e43d53efb3f404be6f0e421e28820856`). At the Economics merge,
    `ResourcesTab.jsx` takes `upperFirst` from the economics view at its new path (T-22's meeting line; the proving
    twin in `dossierMountRegistry.walker` greens then). With Power in, the id form's line with BOTH forms stands in all
