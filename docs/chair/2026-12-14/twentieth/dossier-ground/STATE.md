@@ -27,7 +27,7 @@ landing (footer "Terms": pale, bolder), a settlement page (the rail's "Systems h
 ### UNIT 3 (the chair's order of 23:18 UTC), THE SAME SIGN ON THE CONTROLS DRAWN AS WORDS ALONE, in the same rule of `a11y.css`
 
 ADDED, by class: `.sg-linkbtn`; `.lk-verb` (not `.lk-verb--launch`, not `:disabled`; its words' span `.lk-verb__text`, which holds
-its underline at rest, takes the ink); `.lk-houses-verb`; `.lk-chrome-clear` (the search's clear word). The box's section links
+its underline at rest, takes the ink); `.lk-houses-verb`; `.lk-chrome-clear` (the search's clear word); `.sf-wordlink` (the chair, 23:22 UTC: the shared icon button's word form, added by another lane; in no file of this tree yet). The box's section links
 and its "top" link (`SectionList.jsx`) are plain `<a href>`: reached by the first rule. THE POP-UP left out by its hook
 (`[aria-labelledby="auth-modal-title"]`) in every selector, beside the mail-link pages' sheet (`.sg-signin-sheet`).
 LEFT OUT from the one search (no ground, no border): `.lk-ledger-filter` (a filter tab, its own bar); `.sheet-fold-head`,
