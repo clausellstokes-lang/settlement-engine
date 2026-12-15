@@ -81,7 +81,7 @@
   .sg .gx-phonefilters > summary { list-style: none; display: inline-flex; }
   .sg .gx-phonefilters > summary::-webkit-details-marker { display: none; }
   .sg .gx-phonefilters[open] > summary { margin-bottom: var(--space-4); }
-  .sg .gx-results .sg-cards { grid-template-columns: 1fr; }
+  .sg .gx-results .sg-cards { grid-template-columns: 1fr; gap: var(--space-7); } /* one column: listings 32 px apart (the chair, 22:49 UTC) */
 }
 @media (max-width: 600px) {
   .sg .gx-headrow { display: block; }

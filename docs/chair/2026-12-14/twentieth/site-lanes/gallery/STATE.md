@@ -731,6 +731,18 @@ not a new element; (4) a description's own paragraphs carry no margin inside the
 kit's own reading width (no override); (6) the placeholder is the plate's ring alone, empty, with no lines under it;
 (7) the description is cut after three lines in the serif (the order's figure) where it was two in Nunito.
 
+### AFTER THE PUSH: THE CHAIR'S MESSAGES OF 22:23 AND 22:49 UTC (the owner's "fast track", look-only work)
+
+22:23 UTC: the eight points ACCEPTED, the seven choices STAND, the two pins and the manifest row SIGNED; the branch
+named at b4e49850ab6b to the site pages' merger. 22:49 UTC: the owner's words "Speed it up. Do one merge for all of
+it" and "Fast track it all and then we can fix it afterwards": for look-only work no red first, no plant, no walker
+run; choices listed under CHOICES MADE, FOR STRIKING; a look test red that the hook does not demand listed under TO
+FIX AFTERWARDS and left; nothing deleted, skipped or weakened; nothing under the security folder, the database's
+folder or the Gallery's reader. Two units:
+UNIT A (22:47 UTC): BUILT. On one column (900 px and under, where the list is one column) the listings stand 32 px
+apart (`--space-7`; was 48). The desk's 48 by 32 unchanged.
+UNIT B, THE PRICES' PAGE, THE PLANS' TABLE IN TWO COLUMNS: see below.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
