@@ -241,6 +241,22 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
   `PurchaseModal.jsx:230` and `account/AccountSubscriptionSection.jsx:252` (pack tiles, cards), `PurchaseModal.jsx:328`
   (a text link), `primitives/ActionRail.jsx:77` (text), `primitives/RegenerationDeltaCard.jsx:119,132` (underlined
   verbs), `primitives/AiOverlayViolations.jsx:118` ("Show"/"Hide", text).
+- U7, LOOK BUTTONS 2's SECOND PUSH: DRAWN `HomeLanding.jsx:167` (the dark hero's sign-in or Library: a blot of the
+  hero's cream wash, `--sf-btn-bg` and `--blot-ink` through `style`, its own border colours given up), `instant/
+  InstantWorldEntry.jsx:228` (the instant world's main action: its gradient, white words and borderless box given up,
+  the shared gold blot), `primitives/EditableText.jsx:242` (the revert mark ↺: a small sepia blot).
+  READ AND LEFT: every other raw `<button>` of the census (rows, cards, tiles, tabs, segments, text links, close
+  marks of the dialogs and sheets, the privacy switch, the mode cards, the successor rows); the 17 drawn by role or
+  class (links, dropzones, scrims, rows); the `lk-*` devices (verbs are words); `dev/DevFlagPanel.jsx:90` (the
+  developer's own panel); `map/*` (the Realm's). FOR THE CHAIR: `primitives/IconButton.jsx` (the shared boxed icon
+  button, square in its default, primary, active and danger tones) is NOT drawn: the sign-in pop-up (`AuthModal.jsx`,
+  `auth/authUI.jsx`, `auth/sheetControls.jsx`) uses it, and the seating message keeps that pop-up untouched; drawing
+  it needs either the chair's word that the pop-up's close mark may change, or an opt-out written in the pop-up.
+  NOT MINE, SEEN: `tests/lib/instantWorld/mundaneRealmAcceptance.test.js` red (institutions and services counts, the
+  engine's census; no file of this lane).
+- CHOICES MADE, FOR STRIKING (the fast track), LOOK BUTTONS 2 (second push): the landing hero's sign-in keeps its
+  cream words on a cream wash of 0.14 (was 0.1 with a cream line); the instant world's main action takes the gold
+  blot's ink words (was white on a gold gradient); the revert mark is sepia (was the edited purple).
 - CHOICES MADE, FOR STRIKING (the fast track), LOOK BUTTONS 2: the moment card's main action loses the card's accent
   (slate on an upgrade) and is the main gold in both moments; the accent stays on the card's rule and eyebrow. The
   custom-content toggles lose their field's accent (success, magic, danger) for the shared black-and-plain pick rule.

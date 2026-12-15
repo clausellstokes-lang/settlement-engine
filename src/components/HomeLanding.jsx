@@ -168,9 +168,9 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
               variant="secondary"
               size="lg"
               onClick={signedIn ? () => onNavigate('settlements') : onSignIn}
+              // THE INK BLOTS (U7): a blot of the hero's cream wash on the dark ground (the line goes with the late sheet)
               style={{
-                background: 'rgba(251,245,230,0.1)', color: PARCH_100,
-                borderColor: isMobile ? 'rgba(232,217,176,0.7)' : 'rgba(232,217,176,0.45)',
+                '--sf-btn-bg': 'rgba(251,245,230,0.14)', '--blot-ink': 'rgba(251,245,230,0.14)', color: PARCH_100,
                 ...(isMobile ? null : DESK_TYPE),
               }}
             >
