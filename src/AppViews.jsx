@@ -26,6 +26,7 @@ import { navigatePath } from './hooks/useRoute.js';
 import { SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { hasActiveRecoveryFlow } from './lib/supabase.js';
 import { IconsContext } from './components/primitives/IconsContext.js';
+import { IconBlotContext } from './components/primitives/IconBlotContext.js';
 import { MUTED, sans } from './components/theme.js';
 import HouseDevice from './components/brand/HouseDevice.jsx';
 import { useStore } from './store/index.js';
@@ -190,7 +191,7 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
         ? <UnderDevelopment door={DOOR.REALM} page />
         : isMobile
         ? <RealmPhoneNotice />
-        : <IconsContext.Provider value={true}><WorldMap onNavigate={setView} /></IconsContext.Provider>
+        : <IconBlotContext.Provider value={false}><IconsContext.Provider value={true}><WorldMap onNavigate={setView} /></IconsContext.Provider></IconBlotContext.Provider>
       )}
       {view === 'compendium'  && <CompendiumPanel standalone routeEntry={params.entry} routeSection={params.section} />}
       {/* THE ABOUT FAMILY. `howto`, `about` and the compare* views are retired

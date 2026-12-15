@@ -307,9 +307,24 @@ See the census lists in `CENSUS.md` beside this file.
   blots 9 (5 at the seat's start by LOOK BUTTONS 1's count); shared Buttons bringing a background or border of their
   own, not ghost: 28, every one now a row, card, tab, verb device, the developer's panel or the Realm's.
 
+- U7'S LAST ITEM, `primitives/IconButton.jsx`, BY THE CHAIR'S WORD OF 23:11 UTC (three conditions), ONE COMMIT: an
+  OPT-IN, `IconBlotContext` (`primitives/IconBlotContext.js`, default false; with it absent the IconButton emits exactly
+  what it emitted: no class, attribute, style or variable added). The app opts in at its root (`main.jsx`, around
+  `<App />`); `App.jsx` opts out around the sign-in pop-up's mount, `AppViews.jsx` around the Realm map's mount (and
+  the IconButton never draws a blot where the map's icons are on). Tones: default the sepia, primary its own
+  #a0762a with white, active (and pressed) the chosen black, danger the oxblood, each with its words; ghost and inverse
+  stay. No file under `components/auth` or `components/map` changed. HOW (b) IS KNOWN: on a fresh build in the
+  container's Chromium at 1,440, the pop-up opened at `/signin`: its every button (the Close mark, Show password, the
+  pop-up's actions) carries no `sf-blot` class and no blot variable in its style, its ground, edge, radius, shadow and
+  size as computed (the Close mark: transparent, 0 px edge, 3 px radius, no shadow, 42 by 36); `/realm`: 10 buttons
+  of the class `sf-btn`, none a blot, none with a blot variable (NOT PROVED: the map's workspace with a signed-in
+  account, since that view needs the mock sign-in). The two look specs: 21 of 21, the launch skin's case among them.
+  The IconButton's own tests, the tap floor, contrast and the lucide totality: 131 green.
+
 ## RESUME PLAN (for a successor on another account, starting alone)
 
-0. NEWEST (LOOK BUTTONS 2, 23:03 UTC): U7 IS DONE BUT ONE ITEM, by folder as listed under "U7 CONTINUED" and "SECOND
+0. NEWEST (LOOK BUTTONS 2, 23:15 UTC): U7 IS DONE, its last item (IconButton) in a commit of its own that the chair
+   reads before it is merged. Nothing of U7 is left. HISTORY: U7 WAS DONE BUT ONE ITEM, by folder as listed under "U7 CONTINUED" and "SECOND
    PUSH" above. LEFT: `primitives/IconButton.jsx` (the shared boxed icon button), held for the chair's word because the
    sign-in pop-up uses it. If the chair rules it drawable: in its main branch, for the tones default, primary, active
    and danger, add the class `sf-blot`, set `--blot-ink` to the tone's border colour, its fill through
