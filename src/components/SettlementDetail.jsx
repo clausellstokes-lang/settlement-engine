@@ -484,7 +484,7 @@ export default function SettlementDetail({
     }
   };
 
-    return<div>
+    return<div data-testid="settlement-detail">
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
       <style>{'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}</style>

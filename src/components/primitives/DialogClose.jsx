@@ -36,6 +36,24 @@
  */
 
 import IconButton from './IconButton.jsx';
+import { useIconsOn } from './IconsContext.js';
+import useIsMobile from '../../hooks/useIsMobile.js';
+
+/**
+ * THE NEW LOOK (LOOK PANELS 2, part 2; T-42 point 4 (c), (d)): a control that was an icon alone prints a word, the
+ * shortest plain word its spoken name begins with, and its spoken name is not changed by one letter. So the door prints
+ * "Close", a verb in the page's strong ink, underlined, as the export sheet's close is; the spoken name (with its
+ * subject) and the tip are the same; the pressed area keeps the old box's floor (36 at a desk, 44 on a phone). THE MAP
+ * KEEPS ITS OLD FORM: inside the icons' gate (only the map's subtree opens it) the door is the IconButton it was.
+ * Inline rules reading the root's inks: no sheet is added to the first paint. Pinned in
+ * tests/components/lookPanelsDialog.test.jsx.
+ */
+const VERB = {
+  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+  background: 'none', border: 'none', padding: '0 4px', cursor: 'pointer',
+  fontFamily: "'Nunito', system-ui, sans-serif", fontSize: 13, fontWeight: 700,
+  color: 'var(--oc-ink-strong)', textDecoration: 'underline', textUnderlineOffset: 3,
+};
 
 /**
  * @param {Object} props
@@ -46,10 +64,22 @@ import IconButton from './IconButton.jsx';
  * @param {'sm'|'md'|'lg'|'xl'} [props.size='lg']
  */
 export default function DialogClose({ onClose, subject, tone = 'ghost', size = 'lg', ...rest }) {
+  const iconsOn = useIconsOn();
+  const mobile = useIsMobile();
+  const label = subject ? `Close ${subject}` : 'Close';
+  if (!iconsOn) {
+    const floor = mobile ? 44 : 36;
+    return (
+      <button type="button" aria-label={label} title={label} onClick={onClose} {...rest}
+        style={{ ...VERB, minWidth: floor, minHeight: floor }}>
+        Close
+      </button>
+    );
+  }
   return (
     <IconButton
       glyph="×"
-      label={subject ? `Close ${subject}` : 'Close'}
+      label={label}
       onClick={onClose}
       tone={tone}
       size={size}

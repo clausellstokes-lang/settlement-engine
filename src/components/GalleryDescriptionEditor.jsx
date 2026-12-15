@@ -63,14 +63,14 @@ function capVisible(clean, maxLength) {
   return sanitizeGalleryHtml(box.innerHTML);
 }
 
-function ToolbarButton({ icon: Icon, title, onMouseDown, onClick }) {
+function ToolbarButton({ icon: Icon, title, word, onMouseDown, onClick }) {
   // Icon-only toolbar control: design-system IconButton (default tone ≈ card
   // bg + border, md size for the ~13px icon). title becomes the required
   // aria-label. onMouseDown (mouse) is kept so execCommand applies to the live
   // selection instead of blurring first; onClick carries the KEYBOARD path
   // (Enter/Space, which fire a click with detail 0) so the toolbar is not
   // mouse-only (M9). Both pass through to the native button IconButton renders.
-  return <IconButton Icon={Icon} label={title} size="md" tone="default" onMouseDown={onMouseDown} onClick={onClick} />;
+  return <IconButton Icon={Icon} label={title} word={word} size="md" tone="default" onMouseDown={onMouseDown} onClick={onClick} />;
 }
 
 export default function GalleryDescriptionEditor({ value = '', onChange, maxLength = 4000 }) {
@@ -167,9 +167,9 @@ export default function GalleryDescriptionEditor({ value = '', onChange, maxLeng
         <ToolbarButton icon={Italic} title="Italic" onMouseDown={(e) => cmdMouseDown(e, 'italic')} onClick={(e) => cmdClick(e, 'italic')} />
         <ToolbarButton icon={Underline} title="Underline" onMouseDown={(e) => cmdMouseDown(e, 'underline')} onClick={(e) => cmdClick(e, 'underline')} />
         <ToolbarButton icon={Heading} title="Heading" onMouseDown={(e) => cmdMouseDown(e, 'formatBlock', 'h3')} onClick={(e) => cmdClick(e, 'formatBlock', 'h3')} />
-        <ToolbarButton icon={List} title="Bulleted list" onMouseDown={(e) => cmdMouseDown(e, 'insertUnorderedList')} onClick={(e) => cmdClick(e, 'insertUnorderedList')} />
-        <ToolbarButton icon={ListOrdered} title="Numbered list" onMouseDown={(e) => cmdMouseDown(e, 'insertOrderedList')} onClick={(e) => cmdClick(e, 'insertOrderedList')} />
-        <ToolbarButton icon={Link2} title="Add link" onMouseDown={openLinkMouseDown} onClick={openLinkClick} />
+        <ToolbarButton icon={List} title="Bulleted list" word="Bullets" onMouseDown={(e) => cmdMouseDown(e, 'insertUnorderedList')} onClick={(e) => cmdClick(e, 'insertUnorderedList')} />
+        <ToolbarButton icon={ListOrdered} title="Numbered list" word="Numbers" onMouseDown={(e) => cmdMouseDown(e, 'insertOrderedList')} onClick={(e) => cmdClick(e, 'insertOrderedList')} />
+        <ToolbarButton icon={Link2} title="Add link" word="Link" onMouseDown={openLinkMouseDown} onClick={openLinkClick} />
         <ToolbarButton icon={Eraser} title="Clear formatting" onMouseDown={(e) => cmdMouseDown(e, 'removeFormat')} onClick={(e) => cmdClick(e, 'removeFormat')} />
         {linkOpen && (
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginLeft: 4 }}>

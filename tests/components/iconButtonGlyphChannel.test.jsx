@@ -31,9 +31,10 @@ const inMap = (ui) => <IconsContext.Provider value={true}>{ui}</IconsContext.Pro
 describe('IconButton — the icons-off text-twin channel', () => {
   afterEach(() => cleanup());
 
-  test('ARM 1 icons OFF + glyph: the text twin renders and the icon does not', () => {
+  test('ARM 1 icons OFF + glyph: the word renders (LOOK PANELS 4, P4-1), and neither the twin nor the icon', () => {
     render(<IconButton glyph="×" Icon={Sword} label="Dismiss" />);
-    expect(screen.getByText('×')).toBeTruthy();
+    expect(screen.getByRole('button').textContent).toBe('Dismiss');
+    expect(screen.queryByText('×')).toBeNull();
     expect(screen.queryByTestId('lucide')).toBeNull();
   });
 
@@ -56,20 +57,28 @@ describe('IconButton — the icons-off text-twin channel', () => {
     // The property that lets this land ahead of the sweep: no `glyph` means the
     // icon renders, icons-off or not, exactly as the old primitive did. If this
     // reds, the sweep's incremental safety is gone.
+    // LOOK PANELS 4, P4-1: outside the gate an unconverted site prints its word, never an empty box; INSIDE THE GATE
+    // (the map) it is the old primitive, the icon as before.
     render(<IconButton Icon={Sword} label="Dismiss" />);
-    expect(screen.getByTestId('lucide')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Dismiss' }).textContent).toBe('Dismiss');
     render(inMap(<IconButton Icon={Sword} label="Edit" />));
-    expect(screen.getAllByTestId('lucide').length).toBe(2);
+    expect(screen.getAllByTestId('lucide').length).toBe(1);
   });
 
   test('the twin never steals the accessible name, and keeps the tooltip', () => {
     // The twin is decoration for the same reason the icon was: the NAME is the
     // required label. An aria-hidden twin keeps screen readers on the label and
     // stops "times Dismiss" style double-reads.
-    render(<IconButton glyph="×" label="Dismiss banner" />);
+    render(inMap(<IconButton glyph="×" label="Dismiss banner" />));
     const button = screen.getByRole('button', { name: 'Dismiss banner' });
     expect(button.getAttribute('title')).toBe('Dismiss banner');
     expect(screen.getByText('×').getAttribute('aria-hidden')).toBe('true');
+    cleanup();
+    // LOOK PANELS 4, P4-1: outside the gate the visible word is held in the spoken name, which wins; the tip is kept.
+    render(<IconButton glyph="×" label="Dismiss banner" />);
+    const word = screen.getByRole('button', { name: 'Dismiss banner' });
+    expect(word.textContent).toBe('Dismiss');
+    expect(word.getAttribute('title')).toBe('Dismiss banner');
   });
 
   test('the twin does not change the control box: same size, tone, and button semantics', () => {

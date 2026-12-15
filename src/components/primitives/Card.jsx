@@ -1,4 +1,4 @@
-import { FS, ELEV } from '../theme.js';
+import { FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 /**
@@ -13,14 +13,21 @@ import { chromeFontSize } from '../../design/proseScale.js';
  * here rather than overriding via inline style at call sites.
  */
 
+// THE NEW LOOK (LOOK PANELS 2, part 3): a card is an entry, its words on the paper and one hairline under it; no fill, no
+// edge box, no corner, no shadow. Each variant's title takes the nearest of the page's own inks, read from the root
+// (the suggestion's amber the entry's brown, the danger's red the rubric, the info's blue the strong ink). Pinned in
+// tests/components/lookPanelsCard.test.jsx.
+// THE SITE'S FACES (LOOK PANELS 3; the chair's message of 07:24 UTC, point 3): the kit draws an entry's name in the page's
+// reading face, bold, and a label in the site's sans (`.lk-entry__name`, `.lk-entry__label`), so the title is set in Lora and
+// the kicker in Nunito, the faces `src/index.css` registers; sizes, weights and inks unchanged. Pinned in
+// tests/components/lookPanelsCardLettering.test.jsx.
+const SERIF = "'Lora', 'Crimson Text', Georgia, serif";
+const SANS = "'Nunito', system-ui, sans-serif";
 const VARIANTS = {
-  // default reads in the oc ink ramp (organic craft §3): the hairline rule-frame
-  // and the deepest ink title. bg + the ELEV[1] shadow (pinned by
-  // cardElevation.test.jsx) are unchanged — a would-be no-z-axis burn-down.
-  default:    { bg: '#fffbf5', border: 'var(--oc-ink-hairline)', titleColor: 'var(--oc-ink-deepest)' },
-  suggestion: { bg: '#fff7ec', border: '#e0b070', titleColor: '#7a4f0f' },  // soft amber — for AI/onboarding hooks
-  danger:     { bg: '#fff5f5', border: '#c89a9a', titleColor: '#8b1a1a' },
-  info:       { bg: '#f0f4ff', border: '#c0c8e8', titleColor: '#2a3a7a' },
+  default:    { titleColor: 'var(--oc-ink-deepest)' },
+  suggestion: { titleColor: 'var(--oc-entry)' },  // for AI/onboarding hooks
+  danger:     { titleColor: 'var(--oc-rubric)' },
+  info:       { titleColor: 'var(--oc-ink-strong)' },
 };
 
 /**
@@ -43,13 +50,8 @@ export default function Card({
   return (
     <section
       style={{
-        background: v.bg,
-        border: `1px solid ${v.border}`,
-        borderRadius: 6,
-        padding: pad,
-        // Subtle ink-tinted lift so the shared card reads as a surface,
-        // not a flat outline. ELEV[1] is the default-card tier.
-        boxShadow: ELEV[1],
+        padding: `${pad}px 0`,
+        borderBottom: '1px solid var(--oc-ink-hairline)',
       }}
       {...rest}
     >
@@ -62,7 +64,7 @@ export default function Card({
             {kicker && (
               <div style={{
                 fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800,
-                fontFamily: 'system-ui, -apple-system, sans-serif',
+                fontFamily: SANS,
                 color: v.titleColor, opacity: 0.7,
                 letterSpacing: '0.06em', textTransform: 'uppercase',
                 marginBottom: 2,
@@ -74,7 +76,7 @@ export default function Card({
               <h3 style={{
                 margin: 0,
                 fontSize: FS.md, fontWeight: 700,
-                fontFamily: 'system-ui, -apple-system, sans-serif',
+                fontFamily: SERIF,
                 color: v.titleColor,
               }}>
                 {title}

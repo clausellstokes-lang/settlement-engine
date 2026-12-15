@@ -292,6 +292,9 @@ const NO_ICON_CHANNEL = Object.freeze([
  * consumer is named in exactly one place.
  */
 const PROP_ICON_CONSUMERS = Object.freeze([
+  // LOOK PANELS 2 (2026-12-15): the shared door draws the word "Close" outside the map and the IconButton it was inside
+  // the map's gate, so it consults the gate and is pinned here.
+  'src/components/primitives/DialogClose.jsx',
   'src/components/primitives/IconButton.jsx',
   'src/components/primitives/Pill.jsx',
   'src/components/primitives/Segmented.jsx',
@@ -483,7 +486,7 @@ describe('lucide totality — the icons-off gate is enforced, not merely documen
     // list against an empty list forever. Each roster is really populated, and
     // the letters really select different blocks.
     expect(rosterNames('A').length).toBe(9);
-    expect(rosterNames('B').length).toBe(4);
+    expect(rosterNames('B').length).toBe(5); // LOOK PANELS 2: DialogClose joined roster B (2026-12-15)
     expect(rosterNames('C').length).toBe(3);
     expect(rosterNames('A')).not.toEqual(rosterNames('B'));
     // …and a letter that does not exist parses to nothing rather than to

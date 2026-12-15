@@ -137,7 +137,10 @@ describe('button primitives — interactive state-set completeness', () => {
   test('a pressed IconButton hovers with the active tone, and DISABLED keeps its inert treatment', () => {
     render(<IconButton Icon={DummyIcon} label="pressed toggle" pressed />);
     const pressedEl = screen.getByRole('button', { name: 'pressed toggle' });
-    expect(pressedEl.style.getPropertyValue('--sf-btn-hover-bg')).toBe('rgba(160,118,42,0.18)');
+    // LOOK PANELS 4, P4-1: outside the map's gate the pressed state is the active ink, and a hover adds no fill.
+    expect(pressedEl.getAttribute('aria-pressed')).toBe('true');
+    expect(pressedEl.style.color).toBe('var(--oc-ink-deepest)');
+    expect(pressedEl.style.getPropertyValue('--sf-btn-hover-bg')).toBe('transparent');
     cleanup();
 
     render(<Button disabled>Held</Button>);

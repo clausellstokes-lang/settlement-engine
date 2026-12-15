@@ -52,9 +52,11 @@ describe('DialogClose — one door, drawn the same way in every room', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('renders the × TEXT twin, so the door survives the icons-off channel', () => {
+  // LOOK PANELS 2 (T-42 point 4 (c), (d)): the door survives the icons-off channel as the WORD its spoken name begins
+  // with, "Close" (it was the × text twin); inside the map's gate it is the × it was (tests/components/lookPanelsDialog).
+  it('renders the word "Close", so the door survives the icons-off channel', () => {
     const { container } = render(<DialogClose onClose={() => {}} />);
-    expect(container.textContent).toContain('×');
+    expect(container.textContent).toBe('Close');
   });
 });
 
@@ -164,8 +166,9 @@ describe('Feedback & support — the pop-up the order was raised about', () => {
     expect(screen.getByRole('dialog', { name: 'Send feedback' })).toBeTruthy();
     const exit = screen.getByRole('button', { name: 'Close feedback' });
     expect(exit.tagName).toBe('BUTTON');
-    // The word is there for a screen-reader user, and the × is there for everyone else.
-    expect(exit.textContent).toContain('×');
+    // The word is there for a screen-reader user, and the visible word for everyone else (LOOK PANELS 2: it was the ×;
+    // the visible word is the one the spoken name begins with).
+    expect(exit.textContent).toBe('Close');
   });
 
   it('the exit closes the panel', () => {

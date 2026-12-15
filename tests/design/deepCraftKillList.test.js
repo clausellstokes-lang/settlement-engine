@@ -301,6 +301,12 @@ const CEILINGS = Object.freeze({
   // landing's closer; its base drawing (6fbd84e61) came back, the three tier cards rounded and the marker's
   // round dot and pill: borderRadius 59->62, boxShadow 48->49 (the dot's lift), rgbaLiterals 138->150 (the
   // cards' tints, edges and light inks, the marker's). Each still under the lane's base 82 / 59 / 157.
+  // 77 -> 76 and boxShadow 59 -> 58 on 2026-12-15, LOOK PANELS 2 part 3 (measured by this walk on its own lane): the
+  // shared card (Card.jsx) left its rounded corner and its ELEV[1] lift for an entry ruled by the page's hairline;
+  // nothing rounded or lifted added; a shrink, banked. 76 -> 75 on 2026-12-15, LOOK PANELS 5 unit 2 (measured by this
+  // walk on its own lane): the shared badge (Badge.jsx) left its rounded chip for a word in the page's inks; a shrink, banked.
+  // 75 -> 74 on 2026-12-15, LOOK PANELS 5 unit 3 (measured by this walk on its own lane): the shared pill (Pill.jsx) left
+  // its rounded corner for a word on the paper; a shrink, banked.
   borderRadius: 62,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
                         // journey cards, chips, pills, labels and tier strip squared; win locked)
@@ -318,12 +324,22 @@ const CEILINGS = Object.freeze({
   // against its own 77 and 59, and no file of the landing adds one. The last two fall to the tree's figures.
   // LOWERED BY LOOK CHROME 1 (2026-12-14): rgbaLiterals 156->155. The old desk tab strip's Guidance wash
   // ('rgba(122,58,168,0.05)', DossierTabStrip.jsx) left with the strip for the kit's IndexTabs; nothing added.
+  // LOWERED BY LOOK PANELS 1 (2026-12-15): rgbaLiterals 155->151. The rows of the state's badge's two translucent
+  // kinds (StateBadge.jsx) and the export's sheet's shadow and picked wash (ExportSheet.jsx) left for the page's own
+  // inks and hairline; nothing added.
+  // LOWERED BY LOOK PANELS 5 (2026-12-15): rgbaLiterals 151->150. The broken dependencies' edge of the card of a
+  // regeneration's changes ('rgba(196,128,60,0.4)', RegenerationDeltaCard.jsx) left with its box; nothing added.
   rgbaLiterals: 148,    // off-palette translucent washes; ink tones come from the ramp
                         // (157->156, SITE-PAGE CREATE H (b), 2026-12-09: Fine-tune's random-pool resource chip
                         // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
-  tintedCallouts: 153,  // the tinted callout box: replaced by rubric-headed clerk's notes
+  // LOWERED BY LOOK PANELS 1 (2026-12-15): tintedCallouts 158->156. The phase's Clock-bound mark's gold ground
+  // (GOLD_BG, PhaseBadge.jsx) and its theme import left for a plain word; nothing added.
+  // LOWERED BY LOOK PANELS 5 (2026-12-15): tintedCallouts 156->148. The shared badge's tinted grounds (SLATE_BG,
+  // AMBER_BG, GREEN_BG, RED_BG, BLUE_BG, GOLD_BG; the walk counts lines: two of its import, six of its tones) left for
+  // the page's inks.
+  tintedCallouts: 148,  // the tinted callout box: replaced by rubric-headed clerk's notes
                         // (158->155 at the merge of the join into SITE-PAGE PRICING's lane, 2026-12-15: the
                         // merged tree's measured count; the lane's three and the join's two struck, none added)
                         // (156 landing / 155 pricing -> 153 at FIFTH JOIN D 1's group D merge 3, 2026-12-15:

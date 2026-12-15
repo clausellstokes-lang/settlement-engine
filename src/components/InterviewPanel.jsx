@@ -264,8 +264,8 @@ export default function InterviewPanel({ open = false, onClose, initialQuestion 
                   {ti === lastIdx && (
                     <>
                       <span style={{ flex: 1 }} />
-                      <IconButton Icon={ThumbsUp} label="Answer was helpful" size="sm" onClick={() => rate(true)} aria-pressed={feedback === 'up'} />
-                      <IconButton Icon={ThumbsDown} label="Answer was not helpful" size="sm" onClick={() => rate(false)} aria-pressed={feedback === 'down'} />
+                      <IconButton Icon={ThumbsUp} word="Helpful" label="Answer was helpful" size="sm" onClick={() => rate(true)} aria-pressed={feedback === 'up'} />
+                      <IconButton Icon={ThumbsDown} word="Not helpful" label="Answer was not helpful" size="sm" onClick={() => rate(false)} aria-pressed={feedback === 'down'} />
                     </>
                   )}
                 </div>

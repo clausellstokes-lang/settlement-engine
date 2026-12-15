@@ -117,7 +117,7 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
           <h2 id="export-sheet-title" style={titleStyle}>
             {t('export.sheetTitle')}
           </h2>
-          <button type="button" onClick={onClose} style={verbStyle}>Close</button>
+          <button type="button" aria-label="Close" onClick={onClose} style={verbStyle}>Close</button>
         </header>
 
         <div style={{ padding: '4px 12px 12px', display: 'flex', flexDirection: 'column' }}>

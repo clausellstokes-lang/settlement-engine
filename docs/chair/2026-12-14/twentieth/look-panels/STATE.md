@@ -1,11 +1,541 @@
-# LOOK PANELS 1: STATE (kept current at every push)
+# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 5 now, 4, 3, 2 and 1 below it)
 
 Seat: LOOK PANELS 1, a builder (security class, by guarantee) of the twentieth chair. Branch
 `lane/look-panels-2026-12-14`, made at the fifth join's tip `f6977b10a6c54f15faf19f79d9c02c151ca69727` (the join
 lane's tip read equal at seating). Start file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-PANELS-1.txt` on the
-chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15.
+chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15; CLOSED at 04:45 UTC on
+2026-12-15 at the seat's line, parts 1 to 3 pushed, part 4 not begun (it could not close whole inside the line).
 
-## THE BASE (step 1)
+## LOOK PANELS 5 (the successor, seated at 15:14 UTC on 2026-12-15, by the twenty-first chair)
+
+Seat: LOOK PANELS 5, a builder (security class, by guarantee) of the twenty-first chair (session
+`session_019yED1Q88q87QZZumdG6rAK`; its file `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`, X-1 and
+after; `COMMON-TWENTY-FIRST.md` beside it). Start file `prompts/START-SUCCESSOR.txt` on the record at
+`d599d11fc46a4d2ba466676059eb0fac784fee0f` (its sha256 matched), and by it `prompts/START-LOOK-PANELS-3.txt` and what it
+points to. Mine, in this order (the seating message's point 5): the regeneration card; the badge; the pill; the
+disclosure; the empty state; the bottom sheet; the stat; the share's panel (PRESENTATION ALONE: nothing of what a share
+shows, withholds or says moves; no file that composes a shared, public or players' page is opened; a line that says what
+a share shows is HELD); the fault at 390 on the Library's folder head; then the pictures, for my own eye and this
+STATE's table in words. The first paint's cure is not tried again. A settlement's page is outside the word pass. THE
+DEVICES' COUNTER (`tests/design/dossierDeviceCeilings.test.jsx`, T-52 point 2 (r)) is measured on this tree after each
+unit and listed below for the join's seat; no ceiling raised.
+
+### BASE (15:20 UTC)
+
+The lane read by name equal to HEAD at `883fef990de60837cfa56bb5c6cdf8eac08965bf`; checkout deepened; `npm ci` 0; the
+three gates: ratchet 0, strict domain 0, lint 0. The predecessor's base figures taken by name (N-96 (d)): lint and
+design whole 72 failed of 3,904 at `0621403cf` before its kill-list cure; first paint raw 1,308,827, gzip 411,673,
+Brotli 344,605.
+
+### P5-1, THE CARD OF A REGENERATION'S CHANGES (`primitives/RegenerationDeltaCard.jsx`)
+
+- MEASURED: two callers, `dossier/DossierSessionNotices.jsx` (the maker's own page, after a regeneration) and
+  `settlement/VersionDiffView.jsx` (the Versions tab's comparison, which hands its own heading); neither is under the map,
+  so no old form is kept by an option. A reader's page draws nothing of it (the security case below proves a shared
+  page prints the same with the store's delta as with an empty store). Its blocks and their devices: the head (a label:
+  small capitals in the rubric, the counts in the secondary ink, Show or Hide and Dismiss as the kit's verbs); each of the
+  nine sections a group label in the rubric over lines ruled off by the root's hairline (the change's name in the
+  deepest ink, its particulars in the secondary ink); the broken dependencies a rubric label in the run of words (role
+  alert kept); the derivation's summary lines under one hairline.
+- BUILT: no fill, no edge box, no corner, no shadow, no icon; the twelve own colours and the per-section hues out, every
+  ink read from the root; sizes, weights, insets of the words, conditions, order, attributes and handlers unchanged.
+- ONE VISIBLE WORD, FOR THE OWNER'S VETO: the dismiss's glyph "✕", the control's only face, prints its spoken name
+  "Dismiss" (T-42 point 4; the icon button's ruling for a settlement's page, T-52 point 2 (c)). Name and tip unchanged.
+- Guard `tests/components/lookPanelsRegenerationCard.test.jsx` (5 cases) red 4 of 5 at `883fef99` (the words case
+  green), green after; plant (the list's fill put back) reddened 2, out, `RegenerationDeltaCard.jsx` sha256 equal
+  (`5624306ff0d2097538477fa7ebd8b4d30f82bd049b381b439d5439b82989e87a`). Its three negatives anchored by the helpers'
+  rule (the anchor walker names it no more).
+- NAMED, 22 files (285 cases), run at the tip and at `883fef99` in a worktree outside the checkout, compared by name.
+  Red at both, the base's own: `dossierDeviceCeilings` 1, `versionDiffView` 1 (an entry with no payload),
+  `negativeAssertionAnchor.walker` 1 (five other files' offenders). New at the tip and cured: `rawColorLiteral` and
+  `deepCraftKillList` rgbaLiterals, each a fall, banked (signed below). The security folder's
+  `sessionNoticesReadThePage`: its shared full face red once inside the 22-file batch (its walk waits on each tab under
+  load), green alone two of two on the tip, green at the base: the case's own wait under load, named to the chair by
+  label. No line under the security folder changed.
+- THE DEVICES' COUNTER after P5-1: 39 lines at both trees, IDENTICAL line by line (11 ROSE, 28 FELL, all the base's own;
+  the card is not mounted in the counter's walk). The ROSE lines, for the join's seat: look-city owner crisis sizes 3 to
+  4, npcs sizes 4 to 5, power sizes 8 to 9, rumors boxes 1 to 8, traditions sizes 3 to 4; look-city players at rest
+  economics boxes 63 to 64 and pills 206 to 207, power boxes 30 to 31; look-thorp owner crisis sizes 3 to 4, npcs sizes 4
+  to 5; look-thorp players at rest economics boxes 9 to 10, power boxes 16 to 17.
+
+### P5-2, THE SHARED BADGE (`primitives/Badge.jsx`): ITS STOP RULED BY THE CHAIR AT 15:50 UTC, the captures taken again once
+
+- MEASURED: nine importers (the Surveyor's kit and three panels, the content studio's draft entry, the table's ledger,
+  the auspice panel, the DM Screen's player-safe mark, Home's population line), and the shared disclosure's and bottom
+  sheet's counts. None under the map; no caller hands `onRemove` today.
+- BUILT: a word in the run of the line, as the state's badge (part 1): no fill, no edge, no corner; each tone the nearest
+  page ink read from the root; the remove control prints its spoken name "Remove" outside the map's gate, its icon inside
+  it (the gate's arm as before). Sizes, weight, title and handler kept; no word of any caller moves.
+- Guard `tests/components/lookPanelsBadge.test.jsx` (18 cases) red 17 of 18 at `51ee676a` (the gate's old arm green),
+  green after; plant (an edge put back) reddened 16, out, `Badge.jsx` sha256 equal
+  (`9da98302bcfe52298947436df3b50cbc923191f6d743bf4612fefc01faa022b9`).
+- NAMED, 57 files (802 cases; the security folder's `screenLetterFeedAtRest` among them, green at both), at the tip and at
+  `51ee676a` compared by name. Red at both, the base's own: `phoneChromeFloor.census` 2, `proseNumerics` 3,
+  `crisisTripleSync` 1. New at the tip: the kill list's borderRadius 76 to 75 and tintedCallouts 156 to 148, falls,
+  banked (signed below); and THE STOP: three stored captures of markup, `createFormFrame` (the disclosure's default,
+  shut and open) and `primitives/editorHalo` A2a and A2b (the phone sheet, gallery and library), each holding the badge's
+  old form inside the shared part's markup. By the seat's proof the captured and the live markup differ in the badge's
+  own style attribute alone (old: padding 2px 8px, an edge, a corner of 8, a ground; new: padding 2px 0, the root's
+  secondary ink). Re-taking a capture is the chair's (as P4-1's one capture was signed once). ASKED: the three captures
+  taken again with that proof, and the same for the captures of the disclosure's and the bottom sheet's own forms when
+  units 4 and 6 change them.
+- THE DEVICES' COUNTER after P5-2: 39 lines, identical to P5-1's (the badge is not mounted in the counter's walk).
+- THE RULING (the chair's message of 15:50 UTC): (1) the three captures taken again ONCE, in this commit; (2) for units
+  4 and 6 alone, a capture of the disclosure's or the bottom sheet's own form is taken again once when that unit changes
+  it, if the difference lies only in style or class attributes of that part's own elements or in elements the ruled form
+  removes or adds (each named), no text node, spoken name, role or order of controls changing, each proved here and named
+  in the push's line; anything else is a stop; nothing under the security folder, no ceiling, no census, no capture of a
+  shared, public or players' page is signed by it; (3) the old badge is NOT kept inside the two parts by an option.
+- THE CAPTURES TAKEN AGAIN, AND THEIR PROOF: the one segment of the badge's own style attribute, `padding: 2px 8px;
+  border: 1px solid rgb(200, 184, 154); border-radius: 8px; background: rgb(250, 246, 239); color: rgb(156, 128, 104);`,
+  replaced by `padding: 2px 0px; color: var(--oc-ink-secondary);` and nothing else, six times:
+  `tests/components/createFormFrame.disclosureDefault.base.json` (shut and open, 2) and the `CAPTURE` constant of
+  `tests/components/primitives/editorHalo.test.jsx` (gallery and library, closed and opened, 4). The two files then green
+  42 of 42 against the live markup: every other byte equal, no text node changed, no element added or removed.
+- NOT YET DONE for this unit: the look at Home (the state's badge and the population's badge both in the new form); it
+  goes with the pictures.
+
+### P5-3, THE SHARED PILL (`primitives/Pill.jsx`)
+
+- MEASURED: two callers, both on the Account page (`account/AccountMessagesSection.jsx`, the message's class;
+  `account/AccountTickets.jsx`, a ticket's status), each handing a ground and an ink. The PDF's sections import the PDF's
+  own pill (`src/pdf/primitives/Pill.jsx`), not this one: untouched. None under the map; no reader's page mounts it.
+- BUILT: a word in the run of the line, as the badge: the handed ground is no longer drawn (the prop kept in the
+  signature so it is not spread onto the span), no corner, no side inset; the handed ink stays (the page's existing ink),
+  the root's secondary ink when none is handed; the icon's gate, the corner layout and a caller's style unchanged. No
+  caller's file touched; no word moves.
+- Guard `tests/components/lookPanelsPill.test.jsx` (3 cases) red 2 of 3 at `440b42d4` (the gate's case green), green
+  after; plant (the handed ground drawn again) reddened 1, out, `Pill.jsx` sha256 equal
+  (`c2c36de5af1cac28adb61d44283bc281c6dd0f30229f46faf060dc8bdfc9e779`).
+- NAMED, 9 files (318 cases): at the tip and at `440b42d4` compared by name. Red at both, the base's own:
+  `phoneChromeFloor.census` 2. New at the tip: the kill list's borderRadius 75 to 74, a fall, banked. No security case
+  names the pill or its callers; no line under the security folder changed.
+- THE DEVICES' COUNTER after P5-3: 39 lines, identical to P5-1's.
+
+### THE CLOSE OF LOOK PANELS 5 (at its line, at `8edb3d79` and the STATE commit above it)
+
+- `tests/lint` and `tests/design` WHOLE at `8edb3d79` (one JSON report): 71 failed of 3,904 in 32 files, the count the
+  predecessor's tip stands at after its kill-list cure (72 at `0621403cf`, less that one). No red names a file of this
+  seat; `negativeAssertionAnchor.walker` is red by five other files' offenders, the base's own. NOT MADE: a whole run at
+  the base compared name by name (the count alone, as every seat of this lane before).
+- THE FIRST PAINT at `8edb3d79` (`npm run build`; the entry and every `modulepreload` file of `dist/index.html`, 8 files;
+  raw, gzip level 9, Brotli quality 11, by Node's zlib in a scratch script): raw 1,308,819, gzip 411,661, Brotli 344,514,
+  against the predecessor's 1,308,827 / 411,673 / 344,605 by name: ALL THREE FALL (the badge and the pill are in the
+  first paint and lost their tones; the card is lazy). For the one signing beside P4-1's rise.
+- NOT BUILT, BY NAME (in the seating message's order): the disclosure; the empty state; the bottom sheet; the stat; the
+  share's panel; the fault at 390 on the Library's campaign folder head; the pictures (Home's two badges among them).
+- CHOICES FOR THE CHAIR TO STRIKE: the card's nine section hues made one rubric (P5-1); the dismiss's and the remove's
+  printed words (P5-1, P5-2); the badge's inks by tone (P5-2); the pill keeping its caller's ink (P5-3).
+
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 5
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1089 | 1077 | P5-1 took out the card's twelve hex literals (its ground, edge, two inks, gold and the seven section hues) |
+| `tests/design/deepCraftKillList.test.js` rgbaLiterals | 151 | 150 | P5-1: the broken dependencies' translucent edge left with its box |
+| P5-1, the inks | | | a choice of two honest readings: every section head in the rubric, as the kit's group label draws it, the nine hues not kept |
+| P5-1, the dismiss | "✕" | "Dismiss" | the glyph was the control's only face; its spoken name printed (for the owner's veto) |
+| `tests/design/deepCraftKillList.test.js` borderRadius | 76 | 75 | P5-2: the badge's rounded chip |
+| `tests/design/deepCraftKillList.test.js` tintedCallouts | 156 | 148 | P5-2: the badge's tinted grounds, eight lines (two of its import, six of its tones) |
+| P5-2, the inks by tone | | | a choice of two honest readings: gold and warning the entry's brown, danger the rubric, success the deepest ink, info the strong ink, neutral, muted and AI the secondary ink |
+| P5-2, the remove | "×" | "Remove" (outside the map's gate) | the glyph was the control's only face; no caller hands it today |
+| `tests/design/deepCraftKillList.test.js` borderRadius | 75 | 74 | P5-3: the pill's corner |
+| P5-3, the handed ink | | | a choice of two honest readings: the caller's ink stays (the page's existing ink, no caller's file touched), the handed ground goes |
+
+### FOR THE JOINER (LOOK PANELS 5)
+
+| file | what |
+|---|---|
+| `src/components/primitives/RegenerationDeltaCard.jsx` | P5-1: the new look's form; the dismiss prints "Dismiss" |
+| `tests/components/lookPanelsRegenerationCard.test.jsx` | new: P5-1's guard |
+| `tests/lint/rawColorLiteral.test.js` | P5-1: BUDGET 1089 to 1077 (every lane of the look edits this line; measure the joined tree) |
+| `tests/design/deepCraftKillList.test.js` | P5-1: rgbaLiterals 151 to 150 |
+| `src/components/primitives/Badge.jsx` | P5-2: a word in the page's inks; "Remove" outside the map's gate |
+| `tests/components/lookPanelsBadge.test.jsx` | new: P5-2's guard |
+| `tests/design/deepCraftKillList.test.js` | P5-2: borderRadius 76 to 75, tintedCallouts 156 to 148 |
+| `tests/components/createFormFrame.disclosureDefault.base.json`, `tests/components/primitives/editorHalo.test.jsx` | P5-2: the badge's style segment in three captures, taken again once (signed by the chair) |
+| `src/components/primitives/Pill.jsx` | P5-3: a word on the paper; the handed ground not drawn |
+| `tests/components/lookPanelsPill.test.jsx` | new: P5-3's guard |
+| `tests/design/deepCraftKillList.test.js` | P5-3: borderRadius 75 to 74 |
+
+## LOOK PANELS 4 (the successor, seated at about 09:45 UTC on 2026-12-15)
+
+Seat: LOOK PANELS 4, a builder (security class, by guarantee). Start file `prompts/START-SUCCESSOR.txt` on the record
+at `e773c8ee672eb749b384acfc2d835e6683d92e5c` (its sha256 matched), and by it `prompts/START-LOOK-PANELS-3.txt`. Mine,
+in this order (T-50 point 3 (b)): the icon button's table, the regeneration card, the badge, the pill, the disclosure,
+the empty state, the bottom sheet, the stat, the share's panel, the pictures. The first paint's cure is not tried
+again. A settlement's page is outside the word pass.
+
+### BASE (10:00 UTC)
+
+The lane read by name equal to HEAD at `df5c4f810fe541c1b2b034c682eac35625644bf3`; checkout deepened; `npm ci` 0; the
+three gates: ratchet 0, strict domain 0, lint 0. The predecessor's base figures taken by name (N-96 (d)): lint and
+design whole 71 failed of 3,904; first paint raw 1,307,899, gzip 411,425, Brotli 344,440.
+
+### P4-1, THE SHARED ICON BUTTON'S TABLE (sent to the chair by message at 10:05 UTC; built as the chair rules it)
+
+`primitives/IconButton.jsx` is drawn at 137 call sites. The map's 53 (16 files under `src/components/map`, 5 of them
+on this primitive, the rest on the map's own button) keep the old form by the icons' gate, untouched. 84 sites in 45
+files outside the map. THE PROPOSED CURE: the primitive alone, outside the gate, prints the first word of its spoken
+name (T-42 point 4 (c)) in the shared button's quiet form (no box, no fill, no corner; floor 24, 44 on a phone); the
+spoken name unchanged; no caller's file touched. The words, by site count:
+
+| word | spoken names (sites) |
+|---|---|
+| Close | "Close", "Close the ..." (20) |
+| Clear | search, filter, loaded config, neighbour (9) |
+| Dismiss | "Dismiss", this suggestion, this warning, the gallery invitation (6) |
+| Remove | "Remove", link, institution, stressor, staged change, this test (7) |
+| Approve, Reject, Edit, Discard | the Surveyor's and the content studio's reviews (10) |
+| Save, Cancel, Edit, Rename, Delete | the profile's name; a campaign folder (7) |
+| Show, Hide | the password twice (ruled at T-42); causal details (3) |
+| Expand or Collapse, More, Send, Reset, Archive, Edit | a campaign; a Library card; the Surveyor; the cropper; a custom item (6) |
+| Apply, Ignore, Resolve, Confirm | the Realm's regional impacts, a closed door (11) |
+| Bold, Italic, Underline, Heading, Clear, Apply | the Gallery description's toolbar (1 site, 9 buttons) |
+| FOR THE CHAIR'S WORD | "Answer was helpful" and "Answer was not helpful" both give "Answer"; "About the living-world controls" gives "About"; "Open the dossier for <name>" (a campaign pin) gives "Open"; "Bulleted list", "Numbered list", "Add link" give "Bulleted", "Numbered", "Add"; the disabled "Impact is delayed" and "Delayed: ..." give "Impact", "Delayed" (4) |
+
+Callers on a settlement's page that would print a word: "Remove" (a neighbour's link, in edit), "Clear" (the people's
+filter), "Close" (the institution card, the Chronicle, session mode, the cascade preview, the simulation drawer, undo
+history, the stale narrative notice, the Interview), "Dismiss" (the inline suggestion). Asked of the chair: the look's
+form there (as the dialog's close took "Close" at P2-2), or the old glyph kept there.
+
+RULED by the chair's message of 10:07 UTC: the cure stands; the printed word is the first word of the spoken name
+except where the caller hands one: "Answer was helpful" prints "Helpful", "Answer was not helpful" prints "Not
+helpful"; "Bulleted list" prints "Bullets", "Numbered list" "Numbers", "Add link" "Link"; the disabled "Impact is
+delayed" prints "Delayed"; "About" and "Open" serve. On a settlement's page they take the look too (form, not the word
+pass). Proof: a case on the primitive red first, and a walk in a browser of each kind at 1,440 and 390.
+
+### P4-1 BUILT (its stop ruled at 10:48 UTC and cured; pushed whole)
+
+- `primitives/IconButton.jsx`: outside the map's gate the button prints `word` or the spoken name's first word (a stop
+  after it dropped), in the shared door's verb form (no fill, edge, corner or shadow; the page's strong ink, the rubric
+  for danger, the deepest ink pressed or primary, white on the inverse tone; underlined; `FS.md`); the pressed area's
+  floor is the old box (44 on a phone); name, tip, `aria-pressed`, handler and disabled state unchanged. Inside the gate
+  every old arm stands byte for byte. One additive prop, `word`. Callers handing a word, and only these:
+  `InterviewPanel.jsx` (2), `GalleryDescriptionEditor.jsx` (the toolbar's `word`, 3), `region/RegionalCausalChainViewer.jsx`,
+  `region/RegionalGraphSummary.jsx`, `region/RegionalImpactInbox.jsx` (`word` "Delayed" when disabled).
+- Guard `tests/components/lookPanelsIconButton.test.jsx` (7 cases) red 5 of 7 at `43afee7c` (the toggle and the old form
+  green), green after; plant (the glyph printed again) reddened 3, out, `IconButton.jsx` sha256 equal.
+- NAMED: the 298 test files naming the primitive or one of its 51 callers outside the map (13 of the security folder),
+  run at the tip; their reds run again at `43afee7c` in a worktree outside the checkout and compared by name. The
+  security folder: the same reds by name on both trees (the base's own); no line under the security folder changed.
+  NEW REDS, 14: of form, re-aimed by me (signed below): `iconButtonGlyphChannel` 3, `designPrimitives` 1, `galleryPage`
+  1, `mobileTapFloor` 1, `authUiShell` 1. HELD FOR THE CHAIR (the stop): `primitives/editorHalo` A1 (1) and
+  `peopleRollProves` corpus (6).
+- THE WALK (a scratch script outside the repository, the e2e mode's mock maker; base and tip; 1,440 and 390): the
+  Library (search's Clear, the folder's Collapse, Rename and Delete, a card's More), the profile (Edit; Save and Cancel),
+  the Compendium's search (Clear), the flags panel (Close), the empty Gallery (Dismiss), the sign-in (the sheet's Close,
+  the password's Show). No control clipped that was not clipped at the base (the profile's Save and Cancel at 390 sit in
+  a clipping box at both), none wider than its row, no sideways scroll. ONE FAULT, LISTED FOR A SUCCESSOR: at 390 the
+  Library's campaign folder head (`settlements/CampaignFolder.jsx`) puts its actions on a third line (117 to 141 tall):
+  the second line needs 316 against 308 (the count 68, the gap 8, the actions 240); no single caller line closes it.
+  NOT WALKED (no route reaches them with the mock maker, or a closed door): Remove (the event composer, the entity
+  picker, a neighbour's link), the Surveyor's and the studio's reviews, Send, Reset, Archive, the Realm's impacts, the
+  Gallery description's toolbar, the Interview's Helpful, the panels of a settlement's page.
+- THE FIRST PAINT (the same script as P3-1; the base reproduces the predecessor's figures exactly): raw 1,307,899 to
+  1,308,827, gzip 411,425 to 411,673, Brotli 344,440 to 344,605. The primitive is in the first paint. TO THE ONE SIGNING
+  (the chair's ruling, point 4).
+
+### THE STOP (kept stops 2 and 5), sent to the chair by message, RULED at 10:48 UTC and CURED
+
+- `tests/components/primitives/editorHalo.test.jsx` A1: the desktop popup's markup is held against a stored capture of
+  the pre-change source; the popup's close is now a word. Re-taking the capture is a stored figure: the chair's.
+- `tests/ui/peopleRollProves.test.jsx`, the corpus's six births: the old People tab's search clear now prints "Clear"
+  (ruled); the roll's clear prints no word, so the parity of letters differs by that word. The cure in the test would be
+  a pending row that lets the live word off (a row that lets a file off a guard): the chair's.
+
+THE CURES, as ruled:
+
+- `editorHalo` A1: THE POPUP'S CAPTURE TAKEN AGAIN ONCE (a move signed by the chair). PROOF: the capture's markup before
+  the close (935 characters) and after it (178 characters) is byte-equal, old against new; the one span that
+  differs is the close, the shared icon button, old beside new:
+
+```
+- <button type="button" aria-label="Close Why this happened" title="Close Why this happened" class="oc-m-press sf-btn" style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0px; --sf-btn-bg: var(--oc-btn-fill); --sf-btn-hover-bg: #fffbf5; color: var(--oc-btn-ink); border: 1px solid var(--oc-btn-border); border-radius: 4px; cursor: pointer; opacity: 1; transition: background 120ms, border-color 120ms;"><span aria-hidden="true" style="font-size: 13px; line-height: 1; font-weight: 700;">×</span></button>
++ <button type="button" aria-label="Close Why this happened" title="Close Why this happened" class="oc-m-press sf-btn" style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 24px; min-height: 24px; padding: 0px 4px; --sf-btn-bg: transparent; --sf-btn-hover-bg: transparent; background: none; border: 0px; font-family: &quot;Nunito&quot;, system-ui, sans-serif; font-size: 13px; font-weight: 700; line-height: 1; color: var(--oc-ink-strong); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; opacity: 1;">Close</button>
+```
+
+  The two sheets' captures are not taken again; the arm's point (no halo, no change) stands; 9 of 9 green.
+- `peopleRollProves`: NO ROW OF THE TEST CHANGED. THE ROLL'S CLEAR PRINTS "Clear" (the roll's file granted for that one
+  control): `src/components/organic/proving/PeopleRoll.jsx`, the search's clear (one line): the word as the Button's
+  child, and `borderRadius: undefined` beside `AS_WORDS` in that control's own style, since the shared Button's corner
+  shows on it (the live tab's word has none, and the guard reads the two alike); `src/styles/organicPeopleRoll.css`:
+  the clear's `::before` rule (the "\00D7" mark) out, and the comment above the search re-worded to say the word is
+  printed. Its two choices, named: the corner and the mark leave as part of that control's quiet form. The six corpus
+  cases red first as they stood, green after; the eight files naming the roll: the same three reds as the base, by name
+  and by message; no seventh case changed its reading. FOR THE JOINER: the People tab's lane meets these two files.
+- THE CLOSE'S WHOLE RUN of `tests/lint` and `tests/design` at `0621403cf`: 72 failed of 3,904 in 36 files. The one more
+  than the predecessor's 71: `deepCraftKillList` borderRadius 77 over 76, caused by the roll's `borderRadius: undefined`
+  key. CURED by the guard's own rule (a zero radius is no corner): `borderRadius: 0`; the kill list 4 of 4 green; the
+  roll's eight files and the kill list again: the same three reds as the base, by name. `organicSamples`
+  (dossier-desk.html stale) is red at `8bfe623eb` too: the base's own. NOT MADE: the whole run again after the cure.
+
+### LOOK PANELS 4 STOPPED AT THE LINE (the chair's message of about 11:35 UTC on 2026-12-15)
+
+THE CHAIR'S WORDS BY MESSAGE ALONE, for a successor: the table's ruling (10:07 UTC) and the stop's ruling (10:48 UTC)
+are written whole in P4-1 above (the cure; the words; the settlement's page takes the look; the walk; the capture
+taken once; no let-off row, the roll's clear prints "Clear", the roll's file granted for that one control alone; the
+fault at 390 listed, not a stop). Nothing came by message about a case under the security folder.
+
+
+## LOOK PANELS 3 (the successor, seated at 07:12 UTC on 2026-12-15)
+
+Seat: LOOK PANELS 3, a builder (security class, by guarantee). Start file `prompts/START-LOOK-PANELS-3.txt` on the
+record at `3ec2b8f9ae19613113c374e005394f7c2add5b55` (its sha256 matched). THE TIP AT SEATING: the seating message
+named `ef82dbfd`; the lane stood at `86b272dabe169f84721ac1b2e52863a5577e079c` (the predecessor's last STATE commit
+above it, docs alone): a STOP at seating, RULED by the chair's message of 07:24 UTC: `86b272da` is the tip and the base.
+Mine, in this order (T-46 point 7, T-48 point 5 (c), the chair's message of 07:24 UTC): the first paint's cure, one try;
+the quotation's part (`CardVoice.jsx`); the shared Card's head and kicker lettering (the chair's message, point 3); the
+icon button's table by message; the card of a regeneration's changes; the small parts that are left; the share's
+panel only if the line holds; the plain pass (T-47 point 2, T-48 points 2 and 3) for the small parts' own words.
+
+### BASE (07:30 UTC)
+
+The lane read by name equal to HEAD at `86b272da`; checkout deepened; `npm ci` 0; the three gates: ratchet 0, strict
+domain 0, lint 0. The predecessor's base figures taken by name (N-96 (d)).
+
+### P3-1, THE FIRST PAINT'S CURE, ONE TRY (T-48 point 5 (c)): TRIED, RAW NOT UNDER; TO THE ONE SIGNING
+
+- THE CURE, as ruled: `primitives/Dialog.jsx` spreads the keys its new form and the map's old form share (the plate,
+  the head, a choice's tail, the field's tail) from four constants, each in the place it stood, so the map's old form
+  keeps every key, value and order. `DialogClose.jsx` shares no key between its two forms (the old is IconButton) and is
+  untouched. Named green: the 11 files naming the dialog, the door's test and walker, `lucideTotality`,
+  `deepCraftKillList`, `rawColorLiteral` (15 files, 150 cases).
+- THE MEASURE, by a scratch script outside the repository (the entry and its modulepreload files of `dist/index.html`;
+  raw, gzip 9, Brotli 11), `npm run build` on each tree; the script reproduces the predecessor's two rows exactly:
+
+| tree | raw | gzip | Brotli |
+|---|---|---|---|
+| the lane's base `fbfb2a8e` | 1,307,895 | 411,406 | 344,462 |
+| the predecessor's tip `a43fbeed0` | 1,307,899 | 411,421 | 344,445 |
+| after the cure (P3-1) | 1,307,899 | 411,410 | 344,428 |
+
+- THE CAUSE IN A LINE (by the masked proof, every hashed file name masked to one token, base against tip): seven of
+  the eight files are byte-equal; in the entry the preload index list of one lazy page (the admin's) gains one shared
+  lazy chunk's index (`,172`, four bytes) and other lists only reorder. NO CODE OF THE FIRST PAINT CHANGED: the shared
+  dialog is in a lazy chunk of its own, not in the first paint, so the predecessor's reading of the cause was wrong and
+  the cure could not move the raw figure. Raw +4 and gzip +4 against the base, Brotli -34. NOT TRIED AGAIN (the
+  release bar): the figures above go to the one signing (below).
+
+### P3-2, THE QUOTATION'S PART (`primitives/CardVoice.jsx`, T-45 point 1 (b)); its STOP ruled by the chair at 08:03 UTC
+
+- MEASURED FIRST by message (07:45 UTC): its own lazy chunk (not in the first paint); a reader's page draws nothing of it
+  (the audience's default is a reader, fail-closed). Callers: `new/npcComponents.jsx` (2), `new/tabs/InstitutionsTab.jsx`
+  (2), `new/tabs/power/PowerStrata.jsx`, `new/tabs/TraditionsTab.jsx`, `new/tabs/HistoryTab.jsx`, `new/tabs/CrisisTab.jsx`,
+  `session/SessionMode.jsx`, `organic/proving/PeopleRoll.jsx`, `organic/proving/PowerRegister.jsx`. Before: the quote
+  11 px (14 on a phone) in the mag-3 ink, the byline and the DM note 10 (12), the DM note behind a 3 px stripe; the roots
+  and bond lines 11 (14).
+- BUILT as the look's sample draws a card's quote (`look-voice.css`): Lora italic at the kit's detail size
+  (`--oc-type-uiL`) in the body ink; the byline upright in the secondary ink; the DM note without its stripe, its mark in
+  Nunito at the label size; the roots and bond lines at the detail size, upright. Inline rules on the root's variables;
+  no sheet added. NO WORD MOVED; insets and conditions unchanged.
+- Guard `tests/components/lookPanelsCardVoice.test.jsx` (5 cases) red 5 of 5 at `b42c8da2`, green after; plant (the
+  stripe put back) reddened 1, out, `CardVoice.jsx` sha256 equal (`45382a07d508b6fac98e56ae1d6b9e9baa078486b81f58221e1eb0d7f900f6db`).
+- Named: the 37 files naming the slot, the roots or their test ids, with the security folder's `finalGatesHeld` and
+  `liveCardReadsItsPage` and `voicesShareSilent`: after, 13 cases red in 8 files; the same 8 files at `b42c8da2`: 9 red
+  (the base's own: `dossierDeviceCeilings` 1, `organicHousesTowns` 2, `organicPeopleTowns` 2, `phoneChromeFloor.census`
+  2, `dossierWordsHold` 1, `peopleRollProves` 1). Mine, of form, re-aimed (below): `CardVoice.test.jsx` 3,
+  `institutionsRollProves` 1. The security cases green both times; no line under the security folder changed.
+- THE STOP (kept stop 4), RULED: `dossierDeviceCeilings` gains six ROSE lines, sizes +1 on the OLD forms of four tabs
+  still on this tree (below, for the one signing). Cause in a line: the counter cannot resolve the kit's size token and
+  counts it as a size those old forms do not already print. No stored ceiling moved; none taken again. Two forms of one
+  part are not built.
+
+### P3-3, THE SHARED CARD'S LETTERING (`primitives/Card.jsx`; the chair's message of 07:24 UTC, point 3)
+
+- The card's kicker and title named the system's faces. As the kit draws an entry's name (the page's reading face, bold)
+  and a label (the site's sans): the title in Lora, the kicker in Nunito. FACES ALONE: sizes, weights, inks, words kept.
+- Guard `tests/components/lookPanelsCardLettering.test.jsx` (4 cases, a variant each) red 4 of 4 at `bea285ef`, green
+  after; plant (the title's system face back) reddened 4, out, `Card.jsx` sha256 equal
+  (`5a6659295700e32a49d5fb5f1a1871b0d8d0b5d896cf77758bc85927c331a9b3`).
+- Named: the 41 files naming the card or its nine callers, the predecessor's card guard, and the security folder's
+  `finalGatesHeld`, `liveCardReadsItsPage`, `screenLetterFeedAtRest`: 638 cases, 6 red, all `observedShapeReaders.walker`,
+  red alike at `b42c8da2` (the base's own). No line under the security folder changed.
+- PAGES WHOSE PICTURE MOVES (the card's head and kicker only): a settlement's page in edit mode (the narrator's inline
+  card, the provenance block); the card of next steps (its kicker, through `ActionRail.jsx`; its own file untouched); the
+  DM Screen's page (the auspice panel, the table's ledger, the temperament picker); the Realm's dashboard (the world's
+  certification; the Realm's door is closed in this release); the guidance's surveyor note.
+
+### THE CLOSE OF LOOK PANELS 3 (at its line, at `e887d7a3e8` and the STATE commit above it)
+
+- `tests/lint` and `tests/design` WHOLE at `e887d7a3e8` (one JSON report): 71 failed of 3,904 in 35 files, the same count
+  as the predecessor's close (71 of 3,904). The one case of `dossierDeviceCeilings` was red at the base already; its six
+  ROSE lines by P3-2 are listed for the one signing and the joiner. NOT MADE: a whole run at the base compared name by
+  name (the count alone, as before).
+- THE FIRST PAINT at the close: raw 1,307,899, gzip 411,425, Brotli 344,440 (base 1,307,895 / 411,406 / 344,462). By the
+  masked proof against the base: seven files byte-equal, the entry +4 raw in its preload index lists alone (P3-1's
+  cause); no code of the first paint changed by this seat (the dialog, the quotation's part and the card are lazy).
+- NOT BUILT, BY NAME (in RESUME PLAN order): the icon button's table; the card of a regeneration's changes; the badge,
+  the pill, the disclosure, the empty state, the bottom sheet, the stat; the plain pass's table; the share's panel; the
+  successor's prompt; pictures (T-32 point 3) of P3-2 and P3-3.
+
+## LOOK PANELS 2 (the successor, seated on 2026-12-15 at the lane's tip `fbfb2a8e449e4c90dbc8affbd2102dd999dbb209`)
+
+Seat: LOOK PANELS 2, a builder (security class, by guarantee). Start file `prompts/START-LOOK-PANELS-2.txt` on the
+record at `0b169ca0c018832666e92734bf8b13cd401640a6` (its sha256 matched). Mine, in this order: T-43 point 6 (c) (the
+saved page's head line); the dialog and its close ("Close", T-42 point 4 (c), (d)); the shared small parts with the
+shared icon button (its callers measured first in one table by message) and the card of next steps' close (T-42 point
+5 (d)); the share's panel; the successor's prompt; the close.
+
+### BASE (04:49 UTC)
+
+The lane read by name equal to HEAD; `npm ci`; the three gates: ratchet 0 (167 of 167), strict domain 0, lint 0. The
+predecessor's base figures taken by N-96 (d).
+
+### PARTS PUSHED BY LOOK PANELS 2
+
+- P2-1, THE SAVED PAGE'S HEAD LINE (T-43 point 6 (c)). `SettlementDetail.jsx`: the line is drawn in edit mode alone; the
+  page's root carries `data-testid="settlement-detail"` (a hook no person reads). `PhaseBadge.jsx`: the mark reads
+  `lifecycle.labels` ("Saved" for a phase not yet canon, "Canon"). `organic/DossierBar.jsx`: ONE ADDITIVE PROP `edited`
+  (default 0), printed as one word of the line of facts with the old tip. `OutputContainer.jsx`: one store read, handed
+  to the bar, made only where `rail` is handed (the owner's saved page) and not in edit mode, so a reader's page reads
+  nothing more. MEASURED FIRST: the tests that find the way back, the phase's mark or the raw mark in read mode are
+  `tests/components/lookPanelsPageHead.test.jsx` (this lane's guard) and `tests/ui/evictedSaveLibraryAcross.test.jsx`
+  (it knew the open page by the words "Back to list"); none under the security folder. Guard red at the base 4 of 9,
+  green after; plants: the line drawn in read mode again reddened 1; the root's test id taken out reddened the evicted
+  test's positive control (2 cases); both out, `SettlementDetail.jsx` sha256 equal
+  (`89237eab6e0a0b15e9c892ac3ec787b54b8c1ade41e635c708c0e6a95d9876f1`). Named green: the six files of the head (49
+  cases), six files that hand a rail or mount the hero (39), sixteen guards naming the four files (the same 11 cases red
+  at the base and after, by name: the base's own). Security: the seventeen files naming `PublicDossierView`,
+  `OutputContainer` or `DossierBar`, at the base 1 red (`playerFilesAtRest` (f), the base's own) and after 2: that one,
+  and the case whose race T-43 point 3 rules the joiner's (green alone two of two on both trees). No line under the
+  security folder changed. Raw colours: no literal added or taken out.
+
+- P2-2, THE DIALOG AND ITS CLOSE. `primitives/Dialog.jsx`: outside the map the plate's edge and the head's rule are the
+  root's hairline, the head unfilled and without a mark, the close the shared door; a choice an entry ruled off; the name
+  field a ruled slip. `primitives/DialogClose.jsx`: outside the map the door prints "Close" (spoken name and tip
+  unchanged, floor 36 / 44). THE MAP KEEPS ITS OLD FORM by the parts' own option, the icons' gate (`useIconsOn`), which
+  only the map's subtree opens: no file under `src/components/map` touched. The card of next steps (`PostGenCoach.jsx`)
+  draws the shared door, so it takes "Close" here, its file untouched (T-42 point 5 (d)). Guard
+  `tests/components/lookPanelsDialog.test.jsx` (6 cases) red 4 of 6 at P2-1's tip (the two of the map's old form green),
+  green after; plant: the door's word taken out outside the map reddened 2, out, `DialogClose.jsx` sha256 equal
+  (`aa84c5728b1cf64aebc76f370ae0627074d296a2b1d9117fc0e8c41d75baebc9`). Named: 13 files naming the parts and 106 files
+  mounting their callers, with the two security files that mount a caller (`finalGatesHeld`, `openingPanelsReadThePage`):
+  at P2-1's tip 18 cases red (the base's own, among them `phoneChromeFloor.census` 2 and the prose numerals' 3); after,
+  those 18 and 4 of form, each re-aimed (below), then green; the security files green both times. No line under the
+  security folder changed. Raw colours: none added or taken out (the map's old lines stay).
+
+- P2-3a, THE SHARED CARD (`primitives/Card.jsx`), the first of the shared small parts. An entry: no ground, no edge box,
+  no corner, no shadow, one hairline under it; each variant's title in a page ink (default the deepest ink, suggestion
+  the entry's brown, danger the rubric, info the strong ink); every word, slot and attribute kept. No caller is under the
+  map. Guard `tests/components/lookPanelsCard.test.jsx` (4 cases, a variant each) red 4 of 4 at P2-2's tip, green after;
+  plant: a lift put back reddened 4, out, `Card.jsx` sha256 equal
+  (`6bfc509b932ed16b431bcb2c219fd69efa66a035fe36eb7724ac18637373d5ce`). Named: 74 files naming the card or its nine
+  callers (three of the security folder among them: `finalGatesHeld`, `liveCardReadsItsPage`, `screenLetterFeedAtRest`)
+  with the two registers: at P2-2's tip 15 cases red (the base's own); after, those 15 and 4: `cardElevation` (it
+  asserts only the old lift: LEAVES in a commit of its own, for the chair's signing), the kill list's two ceilings and
+  the raw colours' budget, each a fall, banked. The security files green both times. No line under the security folder
+  changed. Raw colours 1099 to 1089.
+
+### THE CLOSE OF LOOK PANELS 2 (at its line), and ITS STOP
+
+- `tests/lint` and `tests/design` WHOLE at the tip `a43fbeed0` (one JSON report): 71 failed of 3,904, in 32 files. The
+  same count as the predecessor's close (73 at the lane's base less the two kill-list ceilings it cured). No failure
+  message names a file of this seat; three reds that could have been (`rawButtonBaseline`, `styleShorthandLonghand`,
+  `styleLaw`) were run at the lane's base `fbfb2a8e` by name and are red there alike (the raw button set 27 against 26
+  at both). NOT MADE: a whole run at the base compared name by name (the count alone).
+- THE FIRST PAINT (the entry and its preloaded static closure in `dist/index.html`, 8 files; raw, gzip 9, Brotli 11),
+  by a scratch script outside the repository, `npm run build` on each tree:
+
+| tree | raw | gzip | Brotli |
+|---|---|---|---|
+| the lane's base `fbfb2a8e` | 1,307,895 | 411,406 | 344,462 |
+| the tip `a43fbeed0` | 1,307,899 | 411,421 | 344,445 |
+
+  RAW RISES 4 AND GZIP RISES 15 (Brotli falls 17). Not covered by T-43 point 2 (a) (the raw figure is not equal): A
+  STOP, sent to the chair. THE CAUSE, by reading: the shared dialog (`Dialog.jsx`) and door (`DialogClose.jsx`) are in
+  the first paint and now carry the new form's rules beside the map's kept old form; the card's ten colours left (a fall).
+  THE ONE PROPOSAL: a cure on this lane before the join, the two parts' new and old style objects written so that the
+  shared keys are not repeated (the old form still byte for byte the map's), measured again by the same script; else the
+  chair's signing of the figures above.
+
+### FOR THE JOINER (LOOK PANELS 2)
+
+| file | what |
+|---|---|
+| `src/components/SettlementDetail.jsx` | P2-1: the head line drawn in edit mode alone; the root's test id |
+| `src/components/settlement/PhaseBadge.jsx` | P2-1: the mark reads `lifecycle.labels` |
+| `src/components/organic/DossierBar.jsx` | P2-1: ONE ADDITIVE PROP `edited` (DRAFT ACTIONS 2 works in this file) |
+| `src/components/OutputContainer.jsx` | P2-1: one store read for the bar, gated on `rail`; the bar's mount hands `edited` |
+| `tests/components/lookPanelsPageHead.test.jsx` | P2-1: re-aimed (read mode: no line; edit mode: whole; the bar's word) |
+| `tests/ui/evictedSaveLibraryAcross.test.jsx` | P2-1: `detailOpen` re-aimed to the page's test id |
+| `tests/ui/dossierBarLive.test.jsx` | P2-1: the signature's pinned list gains `edited` |
+| `src/components/primitives/Dialog.jsx` | P2-2: the new form outside the map's gate |
+| `src/components/primitives/DialogClose.jsx` | P2-2: the word "Close" outside the map's gate |
+| `src/components/primitives/IconsContext.js` | P2-2: ROSTER B gains DialogClose (machine-read) |
+| `tests/components/lookPanelsDialog.test.jsx` | new: P2-2's guard |
+| `tests/lint/lucideTotality.test.js` | P2-2: PROP_ICON_CONSUMERS gains DialogClose; roster B's count 4 to 5 |
+| `tests/ui/dialogExit.test.jsx` | P2-2: two cases re-aimed from the × to the word |
+| `tests/ui/a11y.audit.test.jsx` | P2-2: the Shell's close re-aimed: the visible word held in the spoken name |
+| `src/components/primitives/Card.jsx` | P2-3a: the card an entry in the page's inks |
+| `tests/components/lookPanelsCard.test.jsx` | new: P2-3a's guard |
+| `tests/components/cardElevation.test.jsx` | P2-3a: LEFT (its one case asserts only the old lift), a commit of its own, for the chair's signing |
+| `tests/design/deepCraftKillList.test.js` | P2-3a: borderRadius 77 to 76, boxShadow 59 to 58 (LOOK SITE's lane also edits this file) |
+| `tests/lint/rawColorLiteral.test.js` | P2-3a: BUDGET 1099 to 1089 (every lane of the look edits this line; the joiner measures the joined tree) |
+
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 4
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/iconButtonGlyphChannel.test.jsx` ARM 1 | icons off: the twin "×" shows | icons off: the word "Dismiss" shows, no twin, no icon | P4-1: the same fact (never an empty box) in the new form |
+| `tests/components/iconButtonGlyphChannel.test.jsx` ARM 4 | unconverted outside the map: the icon | outside: the word; inside the map: the icon | P4-1, the old arm kept inside the gate |
+| `tests/components/iconButtonGlyphChannel.test.jsx` the twin and the name | outside the map: the twin aria-hidden | inside the map: as before; outside: the word, the name and tip kept | P4-1 |
+| `tests/components/designPrimitives.test.jsx` pressed | hover fill the active tone | aria-pressed, the deepest ink, no hover fill | P4-1: the pressed state in the new form |
+| `tests/components/galleryPage.test.jsx` the invitation's dismiss | "×" | "Dismiss" | P4-1 |
+| `tests/components/mobileTapFloor.test.jsx` desktop | width and height the box | min width and height the box | P4-1: the word's floor is the old box |
+| `tests/ui/authUiShell.test.jsx` the password toggle | width and height 44 | min width and height 44 | P4-1 |
+| P4-1, the word's inks by tone | | | a choice of two honest readings: the shared door's verb ink, the rubric for danger, the deepest ink for primary and pressed, the inverse tone's own white |
+
+### FOR THE JOINER (LOOK PANELS 4)
+
+| file | what |
+|---|---|
+| `src/components/primitives/IconButton.jsx` | P4-1: the word arm outside the map's gate; one additive prop `word` |
+| `src/components/InterviewPanel.jsx`, `GalleryDescriptionEditor.jsx`, `region/RegionalCausalChainViewer.jsx`, `region/RegionalGraphSummary.jsx`, `region/RegionalImpactInbox.jsx` | P4-1: the ruled words |
+| `tests/components/lookPanelsIconButton.test.jsx` | new: P4-1's guard |
+| the five re-aimed tests in the table above | P4-1 |
+| `tests/components/primitives/editorHalo.test.jsx` | P4-1: the popup's capture taken again once (signed by the chair) |
+| `src/components/organic/proving/PeopleRoll.jsx`, `src/styles/organicPeopleRoll.css` | P4-1: the roll's search clear prints "Clear" (granted by the chair; the People tab's lane meets them) |
+
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 3
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/CardVoice.test.jsx` (the byte-equal reference body) | the old form's styles | the new form's styles | the same fact (the default prints the reference body to the byte) in the new form |
+| `tests/ui/institutionsRollProves.test.jsx` THE TELLS | `k.voiceRules !== liveDm[at]` | `k.dm !== liveDm[at]` | the DM line draws no rule now; the roll's DM lines counted by their element, the same fact |
+| P3-2, CardRoots | | | a choice of two honest readings: the roots and bond lines, in the same file with the same floor fault, take the detail size |
+
+### FOR THE JOINER (LOOK PANELS 3)
+
+| file | what |
+|---|---|
+| `src/components/primitives/Dialog.jsx` | P3-1: the two forms' shared keys spread from four constants; the map's form unchanged |
+| `src/components/primitives/CardVoice.jsx` | P3-2: the new look's quotation form |
+| `tests/components/lookPanelsCardVoice.test.jsx` | new: P3-2's guard |
+| `tests/components/CardVoice.test.jsx` | P3-2: the byte-equal reference re-aimed |
+| `tests/ui/institutionsRollProves.test.jsx` | P3-2: THE TELLS re-aimed (a tabs switch lane's test; it names the slot) |
+| `tests/design/dossierDeviceCeilings.test.jsx` | P3-2: six ROSE lines on old tab forms: measure on the joined tree |
+| `src/components/primitives/Card.jsx` | P3-3: the title in Lora, the kicker in Nunito |
+| `tests/components/lookPanelsCardLettering.test.jsx` | new: P3-3's guard |
+
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 2
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/ui/evictedSaveLibraryAcross.test.jsx` `detailOpen` | the text includes "Back to list" | the page's `data-testid="settlement-detail"` is found | the read face no longer prints the line; the same fact (the page is open), its positive control kept and planted red |
+| `tests/ui/dossierBarLive.test.jsx` arm (1) | 17 props | 17 and `edited` | the one additive prop T-43 point 6 (c) rules |
+| `tests/components/lookPanelsPageHead.test.jsx` | the strip in read mode; the chip "Draft" | read mode: no line; edit mode: the strip whole; the chip "Saved" | the ruling's form and its word |
+| `tests/lint/lucideTotality.test.js` PROP_ICON_CONSUMERS; `IconsContext.js` ROSTER B | 4 files | 5 (DialogClose) | P2-2: the door consults the gate now; the row registers it under the guard's proof that it does |
+| `tests/lint/lucideTotality.test.js` roster B's count | 4 | 5 | the one row above |
+| `tests/ui/dialogExit.test.jsx` (the door; Feedback's exit) | text contains "×" | text is "Close" | the same fact (a visible door) in the new form |
+| `tests/ui/a11y.audit.test.jsx` (the Shell's close) | no visible text | visible "Close", held in the label | the same fact (the name resolves by the label) in the new form |
+| P2-2, the launch dialog's close | | | a choice of two honest readings: T-42 point 4 (d) "every sheet takes it" read over the older word that the launch dialog stays; its skin, words and marks are untouched, its close prints "Close". The chair may rule it back by an option |
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1099 | 1089 | P2-3a took out the card's 10 hex literals (three variants' grounds, edges and titles, the default's ground) |
+| `tests/design/deepCraftKillList.test.js` borderRadius; boxShadow | 77; 59 | 76; 58 | P2-3a: the card's corner and its lift |
+| P2-3a, the card's titles' inks | | | a choice of two honest readings: each variant takes the nearest page ink, as part 1 of the lane did for the state's kinds |
+| P2-1, the stage's label | | | a choice of two honest readings: the mark prints `lifecycle.labels` by phase ("saved" not yet canon, "canon"); "In the Realm" and "Shared" stay the bar's steps |
+
+## LOOK PANELS 1: THE BASE (step 1)
 
 `npm ci`; the three gates of the push hook at the base: type ratchet 0, strict domain 0, lint 0. Red at the base and
 not mine: `tests/lint/proseNumerics.test.js`, 3 cases (live tree totals over the reviewed ceilings: total 185 over 181,
@@ -66,6 +596,20 @@ Toast (`primitives/Toast.jsx`) has no importer: not built. `SettlementDossierHer
   green but two registers (re-pinned, below). No reader's page mounts it. The export stands behind the launch's gate in
   this release, so no picture is taken of it on the page.
 
+## THE CLOSE: `tests/lint` AND `tests/design` WHOLE
+
+Run whole at the base (a worktree outside the checkout at `f6977b10`) and at part 3's tip, each by a JSON report, the
+failing cases compared by name. BASE: 73 failed of 3,904 in 36 files. TIP: the same 73 cases by name but for two
+files, cured in the close's commit:
+- `tests/lint/dialogExit.walker.test.js` ("every pop-up has a door"): red at part 3's tip, since the walker did not hear
+  the export sheet's verb as a close. CURED BY THE WALKER'S OWN RULE (it reads `aria-label`): the verb carries
+  `aria-label="Close"`, the word it prints; nothing of the walker changed.
+- `tests/design/deepCraftKillList.test.js`: at the base two ceilings are red (borderRadius 78 over 77, boxShadow 60
+  over 59: the join's); at the tip those two stand at their ceilings (parts 1 and 3 took out one corner and one shadow)
+  and two shrinks asked to be banked: rgbaLiterals 155 to 151, tintedCallouts 158 to 156 (banked, signed below).
+After the close's commit the two files are green (17 of 17 with part 3's guard). The other 34 files' reds are the
+base's own, the same by name (for the joiner; among them `tests/lint/proseNumerics.test.js`'s 3).
+
 ## FOR THE OWNER
 
 Each part's words and pictures: `OLD-NEW.md`. No visible word changed, added or cut so far.
@@ -82,6 +626,7 @@ Each part's words and pictures: `OLD-NEW.md`. No visible word changed, added or 
 | `src/components/settlement/ExportSheet.jsx` | part 3: the sheet's rules, the icons and the icon button out, the close a verb |
 | `tests/components/lookPanelsExportSheet.test.jsx` | new: part 3's guard |
 | `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the row of `ExportSheet.jsx` deleted (the guard's own honesty arm asks it) |
+| `tests/design/deepCraftKillList.test.js` | CEILINGS: rgbaLiterals 155 to 151, tintedCallouts 158 to 156, each with a dated note (LOOK SITE 1's lane also edits this file) |
 | `tests/lint/rawColorLiteral.test.js` | line 127: BUDGET 1121 to 1107 to 1101 to 1099 (every lane of the look edits this line; the joiner measures the joined tree) |
 
 Other lanes' files met: none changed. `tests/lint/proseNumerics.test.js` is red at the base (3 cases), the join's.
@@ -99,33 +644,82 @@ What each part reads on a reader's page: parts 1 to 3 are mounted on no reader's
 | `tests/lint/rawColorLiteral.test.js` BUDGET | 1107 | 1101 | part 2 took out the 6 hex literals of PhaseBadge's two phases |
 | `tests/lint/rawColorLiteral.test.js` BUDGET | 1101 | 1099 | part 3 took out the 2 hex literals of the export's cards (their white ground and tan edge) |
 | `tests/lint/lucideTotality.test.js` FROZEN_DIRECT_IMPORTERS | 'src/components/settlement/ExportSheet.jsx' | (row deleted) | part 3 took out the file's every icon; the arm "every frozen offender still offends" asks the row out |
+| `tests/design/deepCraftKillList.test.js` rgbaLiterals | 155 | 151 | parts 1 and 3: the two translucent kinds' rows of StateBadge, the export sheet's shadow and picked wash |
+| `tests/design/deepCraftKillList.test.js` tintedCallouts | 158 | 156 | part 2: PhaseBadge's GOLD_BG, its use and its import |
+| part 3's close, its spoken name | the text "Close" | the text and `aria-label="Close"` | the dialog walker's own rule, met; the name is the same word |
 | part 3's close | an X glyph, spoken "Close" | the visible verb "Close" | a choice between honest readings (no icon; the verb form the kit draws); a visible word added, for the owner's veto |
 | part 1's inks by kind | | | a choice between honest readings: each kind takes the nearest of the page's inks (draft and pre-play the entry's brown, canon the deepest ink, a pending event the rubric, narrated the strong ink, raw the secondary ink); the label stays in sentence case, as the label ladder of 2026-09-18 set it |
 
 ## FOR THE ONE SIGNING
 
-Nothing yet: no lazy chunk pin, size or sample moved. First paint: StateBadge's own bytes fell (the old kinds' three
+LOOK PANELS 4, P4-1: THE FIRST PAINT, raw 1,307,899 to 1,308,827, gzip 411,425 to 411,673, Brotli 344,440 to 344,605
+(the shared icon button's word arm; the primitive is in the first paint). The capture of `editorHalo` A1 if the chair
+rules it re-taken.
+
+LOOK PANELS 3, P3-2 (`tests/design/dossierDeviceCeilings.test.jsx`, not re-recorded; FOR THE JOINER TOO: measured again on
+the joined tree, where these four tabs stand rebuilt and print the kit's tokens; a rise there is a stop there):
+look-city owner crisis sizes 3 to 4; npcs 4 to 5; power 8 to 9; traditions 3 to 4; look-thorp owner crisis 3 to 4; npcs
+4 to 5. Its falls by P3-2, not banked: look-city owner history sizes 3 to 2; institutions stripes 1 to 0, stripe colours 1
+to 0.
+
+LOOK PANELS 3: THE FIRST PAINT, raw 1,307,895 to 1,307,899, gzip 411,406 to 411,410, Brotli 344,462 to
+344,428 (P3-1 above: one lazy page's preload index list gains one chunk's index; no first-paint code). LOOK PANELS 1:
+nothing yet: no lazy chunk pin, size or sample moved. First paint: StateBadge's own bytes fell (the old kinds' three
 colours each became one root ink); no sheet was added.
 
 ## NOT BUILT, BY NAME
 
 Parts 4 to 9 of the table, in that order. Toast (no importer).
 
-## RESUME PLAN
+## RESUME PLAN (LOOK PANELS 3, kept current at every push)
 
-A successor on another account starts alone from here.
-1. Read COMMON-TWENTIETH, the start file, LOOK-ALL-COMMON and the chair's entries naming LOOK PANELS 1 (T-38, T-39 and
-   after) on `lane/chair-2026-11-08`.
-2. Fetch this branch; `npm ci`. Base figures above stand for this tip (N-96 (d)).
-3. Build the next part of the table not under PARTS PUSHED, in order: red first (a guard in a test file of its own,
-   `tests/components/lookPanels<Part>.test.jsx`, with one plant, the sha256 shown equal), the rebuild in the part's own
-   file (a shared part by inline rules reading the root's `var(--oc-*)` inks, no sheet in the first paint; a panel of
-   the page may take the kit's devices, since `SettlementDetail.jsx` is in its own lazy chunk), then the tests that name
-   it by name (`grep -rlE "<Name>" tests`), and the fourteen security cases that mount `PublicDossierView` whenever
-   the part reaches a reader's page.
-4. Pictures: the harness is scratch and never committed: the e2e dev server (`npm run dev -- --mode e2e --port
-   5310`), a Playwright script that sets `settlement_mock_auth` to a premium mock, makes a town on `/create`, saves it,
-   opens `/settlements/<id>` (and presses "Edit Dossier" for the Edit face), and clips the part at 1366 and 390. Look at
-   each.
-5. Commit by explicit paths; push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; one line to the
-   chair with the sha.
+A successor on another account starts alone from here. Read COMMON-TWENTIETH whole, `prompts/START-LOOK-PANELS-3.txt`
+and what it points to (`START-LOOK-PANELS-2.txt`, `START-LOOK-PANELS-1.txt`, `LOOK-ALL-COMMON.txt`), and of the chair's
+file T-46 point 7, T-47 point 2, T-48 points 2, 3 and 5 and every entry after T-48 naming this lane, on
+`lane/chair-2026-11-08`. Fetch this branch; `npm ci`; the base figures above (N-96 (d)). The first paint's script:
+build, then sum the entry and every `modulepreload` file of `dist/index.html` (raw, gzip level 9, Brotli quality 11).
+
+DONE: P2-1, P2-2, P2-3a (LOOK PANELS 2); P3-1, the first paint's cure, tried once, the figures to the one signing; P3-2,
+the quotation's part (its stop ruled: pushed as is, the six lines listed); P3-3, the Card's lettering.
+NEXT, IN THIS ORDER, each a commit of its own pushed alone with one line to the chair, red first in
+`tests/components/lookPanels<Part>.test.jsx` with one plant (words: red first released, N-96 (c)):
+1. (DONE, P3-2.)
+2. (DONE, P3-3.)
+3. THE SHARED ICON BUTTON'S TABLE by message (every caller: file, mark, spoken name, the word T-42 point 4 (c) gives):
+   THAT MESSAGE ENDS THE TURN; build as the chair rules it.
+4. THE CARD OF A REGENERATION'S CHANGES `primitives/RegenerationDeltaCard.jsx`: form alone, NO WORD MOVES (a security
+   file names its words: its cases by name before and after).
+5. THE SHARED SMALL PARTS THAT ARE LEFT, a part a commit: the badge (then look at Home once: the state's badge and the
+   population's badge both in the new form), the pill, the disclosure, the empty state, the bottom sheet, the stat.
+6. THE PLAIN PASS (T-47 point 2, T-48 points 2 and 3) for the small parts' own printed words, at 1,440 and 390, every
+   state: one table, old beside new; HELD lines marked and not built. BY THE OWNER'S ORDER OF 2026-12-15 (T-49; the
+   chair's message of 08:03 UTC): THE PASS DOES NOT REACH A SETTLEMENT'S PAGE: no word of a part that a settlement's page
+   prints is changed (the table lists it and builds none); a shared part's word that only the site's other pages print
+   belongs to the strict pass (`START-STRICT-PASS.txt` on the record): list it here for that pass. The share's panel's
+   words are HELD WHOLE: listed, none changed.
+7. ONLY IF THE LINE HOLDS: THE SHARE'S PANEL (form alone; the two security cases naming `ShareToGallery` by name before
+   and after, never re-aimed); THE SUCCESSOR'S PROMPT.
+8. THE CLOSE: `tests/lint` and `tests/design` whole once (beside 71 failed of 3,904); the first paint's three figures
+   old and new by the script above; STATE whole; FOR THE JOINER by name. Pictures by T-32 point 3 (the new form only,
+   the site's faces asserted by the names `src/index.css` gives them; none for the owner). Owed for P3-2 and P3-3.
+DONE AT LOOK PANELS 3's CLOSE: units 1 and 2 above, and the close's reads (above). Start at 3.
+LOOK PANELS 4 (T-50 point 3 (b) is the order): step 3, THE ICON BUTTON, DONE (P4-1 above, its stop ruled and cured,
+pushed; the kill list's cure is the last commit of the lane). Owed for a successor from P4-1: the campaign folder's
+head at 390 (listed above); the kinds not walked; the whole run of lint and design once after the cure (beside 71).
+NEXT, in order (T-50 point 3 (b)): step 4, the regeneration card; step 5, the badge, the pill, the disclosure, the empty
+state, the bottom sheet, the stat; step 7, the share's panel; the pictures. The first paint's cure is not tried again.
+A settlement's page is outside the word pass. The chair's newest entry when this seat stopped: T-51 on
+`lane/chair-2026-11-08` at `7e20d8e7658b9563a484264dae0eacdcda343573`. Step 6 (the plain pass) is NOT in the order
+of T-50 point 3 (b): the word pass waits for the look joined (T-49 point 12 (b)).
+LOOK PANELS 5 (the seating message of the twenty-first chair, point 5, is the order): step 4, THE REGENERATION CARD,
+DONE (P5-1 above). LOOK PANELS 5 CLOSED AT ITS LINE after P5-3; START AT THE DISCLOSURE. THE BADGE, DONE (P5-2, its stop ruled; the ruling's point (2) binds units 4 and 6). THE PILL, DONE (P5-3).
+NEXT, in order, each a commit pushed alone with one line to the chair (session
+`session_019yED1Q88q87QZZumdG6rAK`), red first in `tests/components/lookPanels<Part>.test.jsx` with one plant, the
+devices' counter measured after each (a scratch config outside the repository with `chaiConfig.truncateThreshold: 0`
+prints its lines whole) and listed above: the
+disclosure; the empty state; the bottom sheet; the stat; the share's panel (presentation alone; the two security cases
+naming `ShareToGallery` by name before and after, never re-aimed; every line a maker reads there listed first and
+shown after exactly as before); the fault at 390 on the Library's campaign folder head (`settlements/CampaignFolder.jsx`);
+then the pictures (the new form only, for my eye; this STATE's table in words; Home's two badges among them). At the close: `tests/lint` and
+`tests/design` whole once (beside 72 of 3,904 less the kill list's cure); the first paint by the script above.
+Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.

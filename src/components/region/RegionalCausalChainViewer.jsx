@@ -156,6 +156,7 @@ export default function RegionalCausalChainViewer({
                     <IconButton
                       glyph="✓"
                       label={available ? 'Apply regional impact' : 'Impact is delayed'}
+                      word={available ? undefined : 'Delayed'}
                       tone="primary"
                       size="sm"
                       disabled={!available}
