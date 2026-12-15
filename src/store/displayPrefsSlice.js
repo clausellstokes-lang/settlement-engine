@@ -117,6 +117,10 @@ export const createDisplayPrefsSlice = (set, get) => ({
         : DEFAULT_DISPLAY_PREFS.realmMagicChoice;
     }),
 
+  /** FIRST SCREEN 2 (T-26 point 2 (j)): the side of the dossier's bookmarks; 'right' only for 'right', anything else the left. */
+  setBookmarksSide: (side) =>
+    set(state => { state.displayPrefs.bookmarksSide = side === 'right' ? 'right' : 'left'; }),
+
   /**
    * VAR-3 — pin (or unpin) one of the wizard's three basic knobs against the
    * Surprise-me reroll. Vocabulary-clamped to the closed knob set: an unknown
@@ -126,9 +130,6 @@ export const createDisplayPrefsSlice = (set, get) => ({
    * @param {unknown} knob one of 'realmSize' | 'tone' | 'mapKind'
    * @param {unknown} pinned
    */
-  setBookmarksSide: (side) =>
-    set(state => { state.displayPrefs.bookmarksSide = side === 'right' ? 'right' : 'left'; }),
-
   setInstantKnobPin: (knob, pinned) =>
     set(state => {
       if (typeof knob !== 'string' || !PINNABLE_KNOBS.has(knob)) return;
