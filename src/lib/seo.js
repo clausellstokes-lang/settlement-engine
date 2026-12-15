@@ -71,7 +71,7 @@ export const VIEW_DESCRIPTIONS = {
   // generic site fallback — so the page a searcher is most likely to meet first
   // described the product in the abstract instead of saying what it offers. It
   // gets the landing's own promise: free, no account, tonight.
-  home:       'Forge a living tabletop-RPG settlement free, with no account: economies, factions, NPCs and history, simulated from constraints and ready for tonight.',
+  home:       'Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed.',
   generate:   'Forge a living tabletop-RPG settlement: economy, factions, NPCs, institutions and history, ready for the table.',
   // SB4: description copy is kept at SERP length (~120-160 chars — Google
   // truncates past ~160) AND byte-lean: seo.js is first-paint EAGER and the

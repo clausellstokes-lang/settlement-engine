@@ -111,7 +111,9 @@ describe('the landing prose quotes the fixture it is about', () => {
   // and no span, so nothing in it can disagree with the card; the card prints the weeks. Was: "the realm body names
   // the town and the span the advance card shows".
   it('the realm line names no town and no span the advance card could contradict', () => {
-    expect(landing.realm.body1).toBe('A canon settlement keeps a chronicle. Advance the weeks and it answers.');
+    expect(landing.realm.body1).toBe('A canon settlement keeps a chronicle. Advance time and it answers.');
+    // X-3 4 (a) (ii): the line takes the word the plate's own control prints.
+    expect(landing.realm.body1).toContain(`${landing.realm.clockCta} and it answers.`);
     expect(landing.realm.body1).not.toContain(fixture.town.name);
     expect(landing.realm.body1).not.toMatch(/\bweek (one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/);
     expect(landing.realm.body2).toBeUndefined();

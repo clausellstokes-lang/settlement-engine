@@ -76,6 +76,9 @@ describe('applyDocumentHead — per-route OG + Twitter', () => {
     const d = meta('name', 'description');
     expect(d).toBeTruthy();
     expect(d).not.toBe(DEFAULT_DESCRIPTION);
+    // X-3 4 (a) (iv), 2026-12-15: the description as the chair worded it; the tab is the site's name alone (iii).
+    expect(d).toBe('Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed.');
+    expect(document.title).toBe('SettlementForge');
     expect(d.length, 'a SERP snippet is truncated past ~155 characters').toBeLessThanOrEqual(155);
     expect(DEFAULT_DESCRIPTION.length, 'the site fallback is itself over the SERP limit').toBeLessThanOrEqual(155);
   });

@@ -1,4 +1,4 @@
-SITE-PAGE LANDING 10: THE STRICT PASS'S UNIT A BUILT (part one at 293c8e20: the forty ruled lines, 23 rewritten and 5 gone built, 9 kept, 1 held, rows 32 and 33 not built and sent to the chair; parts two and three in the next commit: the rest of the table, the member's face, the second pen, the floor of letters, two pictures). NEXT: LANDING 9's units 5 and 6 (the page's form). A successor starts at the RESUME PLAN at this file's foot. (LANDING 9's first line was: SITE-PAGE LANDING 9 STOP AT ITS LINE AFTER UNIT 4.)
+SITE-PAGE LANDING 11: UNIT 1 BUILT (the chair's rulings X-3 point 4 (a) (i) to (vi)); NEXT: LANDING 9's unit 5 (the one-pixel pairs, 390), then the close. A successor starts at the RESUME PLAN under LANDING 11's section. (LANDING 10's first line was: SITE-PAGE LANDING 10: THE STRICT PASS'S UNIT A BUILT (part one at 293c8e20: the forty ruled lines, 23 rewritten and 5 gone built, 9 kept, 1 held, rows 32 and 33 not built and sent to the chair; parts two and three in the next commit: the rest of the table, the member's face, the second pen, the floor of letters, two pictures). NEXT: LANDING 9's units 5 and 6 (the page's form). A successor starts at the RESUME PLAN at this file's foot. (LANDING 9's first line was: SITE-PAGE LANDING 9 STOP AT ITS LINE AFTER UNIT 4.))
 
 Seat: SITE-PAGE LANDING 9, a builder of the twentieth chair. Branch `lane/site-page-landing-2026-12-08`.
 Start file: `docs/chair/2026-12-14/twentieth/prompts/START-SITE-PAGE-LANDING-9.txt` on the chair's record at
@@ -269,7 +269,66 @@ card (`SampleCard.jsx`, "Visit", another surface) and its cases in `silentRefusa
 (`lane/site-page-create-first-2026-12-08`) changed `FoundingWorlds.jsx` too; this lane's side holds the `face` prop's
 landing branch (the heading) AND this ruled word, which reaches /create's strip; keep both.
 
-## RESUME PLAN (a successor starts here)
+## SITE-PAGE LANDING 11 (seated 2026-12-15 by the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK)
+
+Seated by `prompts/START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, matched) on the record at `44f4ac1a8`, succeeding
+LANDING 10. The lane's tip at seating `371316b3089c5ae4701d4e9a767a07e423dc9d05`, read by name, the checkout equal. The
+chair's file is `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`; its X-3 point 4 (a) is this seat's
+first unit. Its (vii) (the AI line, row 20, and one money line) is HELD; the five places of the landing's form are the
+chair's to rule on its own build.
+
+### UNIT 1, X-3 POINT 4 (a) (i) TO (vi) (18:20 to 18:35 UTC)
+
+Rows in `strict/A/TABLE.md`, "THE CHAIR'S RULINGS ON THE OPEN ROWS". Built:
+- (i) `commons.body` prints above the published rows alone (inside `GalleryCards`' rows branch, `LandingBelowFold.jsx`);
+  over the curated strip no paragraph. The rows' reserve (a configured gallery, before the fetch settles) holds the
+  line's footprint hidden and unspoken, so the settle does not jump. RED FIRST: the curated case red on the base,
+  green on the cure; ONE PLANT (the line put back over the curated strip) reds it; out, `LandingBelowFold.jsx` sha256
+  equal (`451d6e98...be6f`).
+- (ii) "Advance the weeks" to "Advance time" (the plate's control prints `realm.clockCta`, "Advance time").
+- (iii) the tab: "Welcome · SettlementForge" to "SettlementForge" (`routes.js`: the route's title is the site's name
+  and `titleForView` prints it alone).
+- (iv) the description, as ruled (`seo.js`). The bare `/` keeps `index.html`'s own card, by the prerender's design:
+  listed for the chair, not this lane's file.
+- (v) the Mossgate teaser: "harbour" to "harbor", both words of the one line.
+- (vi) PROVED, no stop: the four settings are a free account's (the TABLE's row b2 holds the proof).
+
+PINS MOVED WITH THEIR WORDS (N-96 (c)): `tests/ui/homeLanding.test.jsx` (the Realm's ruled line; two new cases for
+(i)); `tests/copy/landingProseGrounding.test.js` (the Realm line, now bound to `clockCta`); `tests/store/appNavSsot.test.js`
+(home's title 'Welcome' to 'SettlementForge', and `titleForView`); `tests/lib/seo.test.js` (the description and the
+tab, pinned); `tests/data/foundingWorldBones.test.js` (the teaser and its two clause labels).
+
+REDS: the 67 test files that name a changed file, `appVoice.walker` among them: 7 red, THE SAME 7 BY NAME on the base
+in a scratch worktree, details equal (`voiceMechanics` 2, `deepCraftKillList` borderRadius and boxShadow,
+`proseDrawnAnchors` (a security test file's anchor, not this lane's), `sovereigntyLightingContract.walker` 2). The
+build: exit 0. `vendorPdfLazy`, `firstPaintNonJs`, `fontsAndMeta`, `prerenderRoutes`, `loadingJourneyLazy`: green.
+eslint on the ten files: 0.
+
+SIGNED BY THE SEAT (N-96): the teaser's "harbor master" with "harbor town" (one spelling in the one line, (b));
+the clause labels in `foundingWorldBones` moved with the teaser; the reserve's hidden line (the cheaper of keeping the
+footprint or a jump on the rows' path).
+
+FOR THE OWNER'S VETO, old beside new: "Advance the weeks and it answers." / "Advance time and it answers."; "Copy any
+of them ..." over the curated strip / (none); "Welcome · SettlementForge" / "SettlementForge"; the description (T2,
+old and new in the TABLE); "A harbour town with docks and a harbour master" / "A harbor town with docks and a harbor
+master".
+
+### RESUME PLAN (a successor starts here)
+
+Built and pushed: LANDING 9's units 1 to 4; the strict pass's unit A whole; LANDING 11's unit 1 (X-3 4 (a) (i) to
+(vi)). A successor on another account starts from this file, `COMMON-TWENTIETH.md` and
+`docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`, `prompts/START-SUCCESSOR.txt`,
+`prompts/START-SITE-PAGE-LANDING-9.txt`, `prompts/START-STRICT-PASS.txt`, `prompts/STRICT-A-LANDING.txt` on the record,
+and `strict/A/TABLE.md` on this lane. OPEN, in this order:
+1. Fetch the record; read the twenty-first chair's entries newer than X-3 that name this seat or lane (the held (vii),
+   the five places of the form, the `index.html` card): build each ruled line first, its pins moved with it.
+2. LANDING 9's unit 5: the sizes one pixel apart that do one job become the one the kit names, each old beside new;
+   then 390 checked for a broken line and a sideways scroll. A shared part's run is listed, not opened.
+3. The close: at most four pictures for the seat's own eye; `SITE-PAGE LANDING <n> CLOSED <sha>` to the chair with
+   its table.
+THE BASE'S REDS (the join's): the 7 named in unit 1 above; LANDING 10's 17 by name stand for its wider set.
+
+## LANDING 10's RESUME PLAN (superseded)
 
 Built and pushed: LANDING 9's units 1 to 4; LANDING 10's strict pass unit A, whole (parts one to three). A successor
 on another account starts from this file, COMMON-TWENTIETH.md, `prompts/START-SUCCESSOR.txt`,

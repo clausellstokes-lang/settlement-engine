@@ -207,3 +207,15 @@ THE QUIET TEXT on paper, by the tokens on their own card: the secondary ink #6B5
 THE PAINTED GROUNDS (the hero's free line in cream at 0.7, the closer's card words and badge) the ground is a picture:
 not measured by tokens, listed for the look's seat. The one-pixel pairs (14 and 14.5, 14.5 and 15, 17 and 18) are
 LANDING 9's unit 5, the page's form, after this unit.
+
+## THE CHAIR'S RULINGS ON THE OPEN ROWS (X-3 point 4 (a), built by SITE-PAGE LANDING 11, 18:34 UTC on 2026-12-15)
+
+| Row | As it stood | Ruling | As it stands now |
+|---|---|---|---|
+| 30 / b4 | "Copy any of them into your Library with Cartographer." over every state of the strip | (i) ONLY above the published rows (three or more); over the curated strip no paragraph | BUILT: the line prints above the published rows alone; over the curated strip no paragraph; a case for each state (`homeLanding`, "the Gallery's copy line") |
+| 24 / a3 | "A canon settlement keeps a chronicle. Advance the weeks and it answers." | (ii) the plate's control's own word | BUILT: "A canon settlement keeps a chronicle. Advance time and it answers." (the plate prints `realm.clockCta`, "Advance time"; the grounding test binds the two) |
+| T1 | "Welcome · SettlementForge" | (iii) the site's name alone | BUILT: "SettlementForge" (`src/lib/routes.js`) |
+| T2 | "Forge a living tabletop-RPG settlement free, with no account: economies, factions, NPCs and history, simulated from constraints and ready for tonight." | (iv) as worded | BUILT: "Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed." (`src/lib/seo.js`). FOR THE CHAIR: the bare address `/` keeps `index.html`'s own hand-written card ("Most generators roll on a table. ..."), which the prerender keeps on purpose; not this lane's file, not changed |
+| G2 | "A harbour town with docks and a harbour master, ..." | (v) one spelling | BUILT: "A harbor town with docks and a harbor master, ..." (both words of the one teaser; the dossier's own institution, "Harbour master's office", is the town's and untouched) |
+| b2 | "Or set it all yourself" over four named settings | (vi) prove each is a free account's | PROVED FROM THE CODE, no stop: the size (`TIER_GATE.free` thorp to capital, the Size picker), the road (the "Trade Route" field), who holds power (the five priorities, Advanced, which the power step reads: `generators/power/governanceNarrative.js`, `factionLabelClose.js`), what was cut down (a nearby resource's "Depleted" state, Fine-tune, Advanced at a desk). All four stand inside the one fieldset `pre-gen-options`, disabled only where `canCustomizePreGeneration()` is false, and `TIER_GATE.free.preGenOptions` is true (`tests/ui/anonPreGenLocked.test.jsx`, "a free account: no reason, no lock, the same controls"). Advanced mode carries no tier gate. One reading for the chair: power is set through the priorities, not named outright |
+| 20, the money line | | (vii) HELD FOR THE OWNER | NOT BUILT |
