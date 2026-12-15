@@ -12,8 +12,8 @@ chair's record (sha256 `991adabc...f935a3`), by pointer to `START-LOOK-SITE-1.tx
 | 1 | the base: tip equal, `npm ci`, the three gates green; LOOK SITE 1's base figures taken (below) | SENT 03:30 UTC |
 | 2 | the walk of the signed-in pages: the table by message, then the cures | TABLE SENT 03:40 UTC; cures below |
 | 2a | the account's pages: the section card and the four consent switches square | PUSHED `0059e3c21a12` |
-| 2b | the Library's saved list: the toolbar's boxes square; the clock and the health dot leave | BUILT, this commit |
-| 2c | the purchase's sheet: its three decorative icons leave | not begun |
+| 2b | the Library's saved list: the toolbar's boxes square; the clock and the health dot leave | PUSHED `6f199f2257` |
+| 2c | the purchase's sheet: its three decorative icons leave | BUILT, this commit |
 | 2-STOP | icon-alone controls (Profile's edit glyphs, the password's reveal, a row's "More actions", the sheets' close) | SENT TO THE CHAIR, one proposal; waiting |
 | 3 | the walk of the header's and footer's other pages, a desk's and a phone's width: table, then cures | not begun |
 
@@ -63,6 +63,17 @@ the first paint: named, not cured.
   kill list. The one red, `tests/components/phoneChromeFloor.census.test.js` (2 cases), is the base's: its mismatch
   rows read the same on a worktree at the base and on this tree.
 
+## UNIT 2c, THE PURCHASE'S SHEET
+
+- `src/components/PurchaseModal.jsx`: three icons leave: the one before the packs' head (the head says it), the one on
+  each pack (its figure, price and words say what it is), the one before the failure's line (the line says it). Form
+  alone: no word, price, pack, condition, call or order of steps moves. The sheet's close keeps its drawn cross until
+  the chair rules the STOP.
+- Tests: `tests/components/lookSitePurchaseSheet.test.jsx` (new, 2 cases; the failure reached by a refused checkout):
+  red on the base (2 of 2), green after; one plant (an icon back before the head and before the failure) reddened
+  both; restored, sha256 shown equal. Named runs after: the eight files that import the sheet, the voice walker and
+  the kill list: green.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -77,7 +88,8 @@ Files outside docs: `src/components/account/AccountSection.jsx`, `src/components
 `tests/components/lookSiteAccount.test.jsx` (new), `tests/components/accountSectionCard.test.jsx`,
 `tests/design/deepCraftKillList.test.js` (one ceiling); `src/components/library/LibraryToolbar.jsx`,
 `src/components/settlements/SettlementCard.jsx`, `src/components/settlements/HealthPip.jsx`,
-`tests/components/lookSiteLibraryList.test.jsx` (new). The base's reds are LOOK SITE 1's, listed below.
+`tests/components/lookSiteLibraryList.test.jsx` (new); `src/components/PurchaseModal.jsx`,
+`tests/components/lookSitePurchaseSheet.test.jsx` (new). The base's reds are LOOK SITE 1's, listed below.
 
 ## FOR THE READER (LOOK SITE 2)
 
@@ -89,7 +101,7 @@ The kill list's borderRadius ceiling falls, 58 to 55 (unit 2a), then to 47 (unit
 
 ## NOT BUILT, BY NAME (LOOK SITE 2)
 
-Unit 2c, the STOP's cure (on the chair's word), unit 3, the pictures.
+The STOP's cure (on the chair's word), unit 3, the pictures.
 
 ## RESUME PLAN (LOOK SITE 2)
 

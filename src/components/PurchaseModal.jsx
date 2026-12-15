@@ -10,7 +10,7 @@
  *   40 credits / $19.99 ($0.50/ea, 50% off)
  */
 import { useState } from 'react';
-import { X, Zap, AlertCircle, TrendingDown } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { startCheckout, PRODUCTS } from '../lib/stripe.js';
 import { isConfigured } from '../lib/supabase.js';
@@ -105,9 +105,9 @@ export default function PurchaseModal({ onClose }) {
   // Derive from the active catalog (pricing.js) so the keys always match
   // PRODUCTS. Hardcoding legacy keys (credits_5/15/40) crashed this modal once
   // the catalog was repriced to credits_25/60/150 and PRODUCTS[key] went undefined.
+  // No icon on a pack (LOOK SITE 2): its figure and its words say what it is.
   const creditPacks = Object.values(getActivePacks()).map((pack) => ({
     key: pack.key,
-    icon: <Zap size={20} />,
     tier: pack.tier,
   }));
 
@@ -193,7 +193,6 @@ export default function PurchaseModal({ onClose }) {
               background: swatch['#FAF8F4'], border: '1px solid #e8b0b0', borderLeft: `3px solid ${swatch.danger}`,
               fontSize: FS.sm, color: swatch.danger,
             }}>
-              <AlertCircle size={16} />
               <span>{error}</span>
             </div>
           )}
@@ -214,11 +213,11 @@ export default function PurchaseModal({ onClose }) {
             fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND,
             textTransform: 'uppercase', letterSpacing: '0.06em',
           }}>
-            <TrendingDown size={14} /> {t('purchase.packsHeading')}
+            {t('purchase.packsHeading')}
           </div>
 
           <div style={{ display: 'flex', gap: SP.sm }}>
-            {creditPacks.map(({ key, icon, tier }) => {
+            {creditPacks.map(({ key, tier }) => {
               const p = PRODUCTS[key];
               if (!p) return null;
               const isBest = tier === 'best';
@@ -258,7 +257,6 @@ export default function PurchaseModal({ onClose }) {
                     </div>
                   )}
 
-                  <div style={{ color: accentColor }}>{icon}</div>
                   <div style={{ fontSize: FS.lg, fontWeight: 700, color: INK }}>{p.credits}</div>
                   <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, textTransform: 'uppercase' }}>Credits</div>
                   <div style={{ fontSize: FS.xl, fontWeight: 700, color: accentColor }}>{p.price}</div>
