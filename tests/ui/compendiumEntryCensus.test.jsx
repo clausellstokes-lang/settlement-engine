@@ -45,8 +45,23 @@ const { COMPENDIUM_INDEX } = await import('../../src/domain/compendium/searchInd
 const { sectionSlugForTab } = await import('../../src/lib/compendiumSections.js');
 const { distinctInstitutions, institutionAnchor } = await import('../../src/components/compendium/institutionSearchEntries.js');
 
+const { DOOR_OPERATIONS, operationShown } = await import('../../src/lib/underDevelopmentOperations.js');
+const { slug } = await import('../../src/components/compendium/registrySlug.js');
+
 const here = dirname(fileURLToPath(import.meta.url));
-const PIN = JSON.parse(readFileSync(join(here, 'compendiumEntryCensus.base.json'), 'utf8'));
+const BASE = JSON.parse(readFileSync(join(here, 'compendiumEntryCensus.base.json'), 'utf8'));
+// WHILE A DOOR IS SHUT ITS OPERATIONS DO NOT PRINT IN THE COMPENDIUM (the nineteenth chair's N-122 point 5 (b), on the
+// join since this lane's base; lib/underDevelopmentOperations.js). The page must reach the base's entries and anchors
+// EXCEPT those a shut door withholds, read by the doors' one record: no more, no fewer (SITE-PAGE COMPENDIUM 11's merge).
+const SHUT = new Set(Object.values(DOOR_OPERATIONS).flat().filter((op) => !operationShown(op)).map((op) => `op-${slug(op)}`));
+// An entry's name the join reworded by ruling since this lane's base (the words a visitor reads are the newer ruling's),
+// by id: the census still holds every entry by id, section and name.
+const RENAMED = Object.freeze({ 'op-generatesettlement': 'Forge a settlement' });
+const PIN = {
+  entries: BASE.entries.filter((e) => !SHUT.has(e.id)).map((e) => (RENAMED[e.id] ? { ...e, term: RENAMED[e.id] } : e)),
+  anchors: Object.fromEntries(Object.entries(BASE.anchors).map(([page, ids]) => [page, ids.filter((id) => !SHUT.has(id))])),
+};
+PIN.count = PIN.entries.length;
 
 afterEach(cleanup);
 
@@ -111,6 +126,8 @@ describe('the Compendium entry census (every entry reachable from the hub, entry
   it('reaches the same entries as the base, by id and name, in the same sections', () => {
     const got = census();
     if (process.env.CENSUS_RECORD === '1') console.log(JSON.stringify({ count: got.length, entries: got }, null, 1));
+    // Each withheld operation was a base entry, so the door takes out exactly its own and nothing else.
+    expect(BASE.count - PIN.count).toBe(SHUT.size);
     expect(got.length).toBe(PIN.count);
     expect(got).toEqual(PIN.entries);
   }, 120_000);

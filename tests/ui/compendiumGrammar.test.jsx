@@ -31,7 +31,9 @@ const BANNED = /font-size|border|radius|shadow|background|gradient/i;
 function ownInlineBreaches(root, skip) {
   const out = [];
   for (const el of root.querySelectorAll('[style]')) {
-    if (el.closest('button') || el.closest('[data-launch-pill]')) continue;
+    // The shared launch pill, and the shared door's mark that stands in its place on a shut door's tile (the join's
+    // ONE DOOR, ONE MARK, N-136 point 2 (c)): shared parts, not the page's own elements.
+    if (el.closest('button') || el.closest('[data-launch-pill]') || el.closest('[data-under-development-mark]')) continue;
     if (skip && el.closest(skip)) continue;
     const s = el.getAttribute('style') || '';
     if (BANNED.test(s)) out.push(`${el.tagName.toLowerCase()}${el.className ? '.' + el.className : ''}: ${s}`);
@@ -291,10 +293,14 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     }
   });
 
-  it('prints the words the base printed, to the character (2de7961ab: 2,142 characters)', () => {
+  // The base's words (2de7961ab: 2,142 characters) but for the threat's one line, which the join reworded by its
+  // ruling ("The regional threat set at generation. The engine has three arms" became "The regional threat, set when
+  // a settlement is forged. It has three arms"): 2,149 characters (SITE-PAGE COMPENDIUM 11's merge; that line put
+  // back reads the base's 2,142 and its sha256 e39a4a66... exactly).
+  it('prints the words the base printed, to the character, the join\'s one ruled line apart (2,149 characters)', () => {
     const t = entry().querySelector('[data-compendium-filter-root]').textContent;
-    expect(t.length).toBe(2142);
-    expect(createHash('sha256').update(t).digest('hex')).toBe('e39a4a66787b59afc3cdbb17ddec311cc38f1571f81dce8a0776e242ba834893');
+    expect(t.length).toBe(2149);
+    expect(createHash('sha256').update(t).digest('hex')).toBe('d750cfe16df5491f3837a409defd3310238e1afc50c5ffedf7f8ed7baf27badf');
   });
 
   it('no element of the page\'s own carries an inline size, stripe, corner, shadow, fill or colour (one colour for the tiers)', () => {

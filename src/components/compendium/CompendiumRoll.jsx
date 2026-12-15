@@ -3,6 +3,7 @@
 // one h2 per class with its anchor (`RollGroup`), and its entries as anchored rows of a ruled roll
 // (`RollRow`), each row folding the entry's own text; an entry's facts are a field list (`RollFacts`).
 // The look is `src/styles/compendiumPage.css` (rule C); no element here carries a style of its own.
+import { slugify } from '../../kernel/slugify.js';
 //
 // SEARCH: the panel's in-place filter (CompendiumPanel.jsx, `data-compendium-filter-root`) keeps or hides
 // each child of the page whole. A class is a `section` (its h2 and its roll: two children), so a search
@@ -10,7 +11,7 @@
 // a `data-filter-entry`, shown whole or hidden whole.
 
 /** The id of a class's heading: `class-<word>` (the index's links land here). */
-export const classAnchor = (word) => `class-${String(word || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+export const classAnchor = (word) => `class-${slugify(word)}`;
 
 /**
  * The index: one link to each class's heading, in the page's order. An item's `count` (a figure the
@@ -19,8 +20,8 @@ export const classAnchor = (word) => `class-${String(word || '').toLowerCase().r
 export function SectionIndex({ label, items }) {
   return (
     <nav className="sg-index" aria-label={label}>
-      {items.map(({ id, text, count }) => (
-        <span key={id} className="cx-ix"><a href={`#${id}`}>{text}</a>
+      {items.map(({ id, word, count }) => (
+        <span key={id} className="cx-ix"><a href={`#${id}`}>{word}</a>
           {count != null && <span className="cx-count">{count}</span>}</span>
       ))}
     </nav>

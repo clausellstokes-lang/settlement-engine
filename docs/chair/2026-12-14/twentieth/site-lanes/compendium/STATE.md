@@ -1,0 +1,126 @@
+SITE-PAGE COMPENDIUM 11 (the twentieth chair; builder) on `lane/site-page-compendium-2026-12-08`. Seated 2026-12-15 about 06:45 UTC
+at the lane's tip `ba595b3e2bc79347187837036fdeda6d38198ce1`. The lane's old STATE (seventeenth chair, COMPENDIUM 2 to 10)
+stands at `docs/chair/2026-12-08/seventeenth/site-pages/compendium/STATE.md` and is not rewritten.
+
+# SITE-PAGE COMPENDIUM 11: STATE
+
+Start file: `docs/chair/2026-12-14/twentieth/prompts/START-SITE-PAGE-COMPENDIUM-11.txt` on the chair's record at
+`c31434c4a89cd53c1e67780262b8543c4edb3208` (sha256 `8dac4fbf...e4c9`, read equal). Bound by COMMON-TWENTIETH,
+SITE-LANES-COMMON, LOOK-ALL-COMMON C to E, and T-45 and T-46 of the chair's file.
+
+## UNIT 1: THE BASE (at `ba595b3e2b`)
+
+| What | Figure |
+|---|---|
+| Tip by name | `ba595b3e2b...`, equal to the seating message |
+| History | deepened; merge base with the join `cdd43784ba`; lane 39 commits ahead, join 1,571 |
+| `npm ci`; build | exit 0 both; 311 prerendered documents (274 compendium entries) |
+| The lane's named files (57 vitest files: every test that names CompendiumPanel, CatalogTabs, CompendiumDashboard, CompendiumGlobalSearch, CompendiumRoll, compendiumPage.css or wash-compendium; the lane's own changed tests; the recipe's seven: viewGrounds, pageBackgrounds, washOutlines, washWrapper, siteGrammarSheet, viewPages, viewPageGround) | 56 files, 845 passed, 2 failed, both in `phoneChromeFloor.census` (the `/compendium` row's drift, the old RESUME PLAN 10's unit 3: not a unit of this seat's start file) |
+| e2e `compendium-hash-fold.spec.js` (scratch config, the container's Chromium, traces off) | 4 of 4 |
+| typecheck:ratchet; typecheck:domain:strict; lint | 167 = 167; 1113 = 1113; exit 0 |
+
+## UNIT 2: THE MERGE of the join's pushed tip `997fec6966c65266c34c8b2279fd423162f2f9c0` (read by name, equal)
+
+Git's own merge, commit `f9f4f967f`. THE TABLE OF CONFLICTS (the rule of sides, SITE-LANES-COMMON D):
+
+| File | What met | Side kept |
+|---|---|---|
+| `src/components/compendium/CatalogTabs.jsx` (TiersTab) | the lane's field lists; the join's new words for the threat's line | the lane's form; the join's words ("The regional threat, set when a settlement is forged. It has three arms (heartland, frontier, plagued).") |
+| `src/components/compendium/CatalogTabs.jsx` (InstitutionsTab) | the lane's lead, index and roll; the join's new words for the page's deck line and the no-match line | the lane's form; the join's words ("Clear the search to see the full catalog."); the deck's words carried to `CompendiumRoll.jsx` `REBUILT_SECTIONS.institutions.deck`, where the lane set that line ("Every institution a settlement can hold, and what selects it.") |
+| `src/components/compendium/CompendiumDashboard.jsx` | the lane's tiles on the paper; the join's ONE DOOR, ONE MARK (N-136 point 2 (c)) and its shut operations left out of the count and the A to Z | the lane's tiles; the join's door kept (the mark "Under development" set on the paper under the custom tile's name in the tile's pill place, ground light; the launch pill and skin not drawn while the door is shut); the join's counts |
+| `src/config/pageBackgrounds.js` | the join's `signin` and `create` washes; the lane's `compendium` wash and its three pages | the join's side whole with the lane's own line added |
+| `tests/components/washWrapper.test.jsx` | the lane's custom-page row; the join's Create row | both kept |
+| `tests/ui/compendiumPanel.smoke.test.jsx` | the lane's tile text; the join's door assertions | the lane's text ("Tiers & Routes6") with the join's door assertions |
+| `tests/lint/rawColorLiteral.test.js` | the lane's 1166; the join's 1121 | MEASURED on the merged tree: 1094 (a shrink, banked with a dated note) |
+
+Auto-merged, the join's words standing in files the lane did not rule on: the Economy card's "disrupt its supply"; the
+Neighbours lead "before a settlement is forged"; the front page's meta description; the A to Z's lead shortened.
+SIGNED BY THE SEAT (N-96): `tests/ui/compendiumGrammar.test.jsx` line 119, the deck's pin, old "Every institution the
+simulator can generate, and what selects it." new "Every institution a settlement can hold, and what selects it."
+(the join's ruled words). The wash generator's check: OK, nine outlines, the compendium's file as the generator writes it.
+
+## UNIT 3: THE GATES ON THE MERGE
+
+The join's own figures were run in a scratch worktree of `997fec6966` (outside the repository, `node_modules` linked).
+
+| Gate | Merged tree | Join's tip | Class |
+|---|---|---|---|
+| Build | exit 0; 231 prerendered documents (194 entries: the shut door's operations not printed, the join's rule) | exit 0; 231 | equal |
+| `tests/lint` whole | 33 files, 67 cases red | 31 files, 65 cases red | 65 THE JOIN'S OWN (case for case); 2 THE MEETING'S, both cured (below) |
+| `tests/design` whole | 5 files, 8 cases red (415 cases) | 5 files, 8 cases red (414) | the join's own, case for case |
+| `tests/security` whole | 2 red of 2,897 | the same 2 red | the join's own: `houseDescReadCensus` (the pinned total 19, its rows sum 20) and `playerFilesAtRest` (f) (a census's count pin); both deterministic on both trees; no security case green on the join and red here: NO STOP |
+| The lane's named files (57) and the two cured guards and `oneDoorOneMark` (59 files) | 53 green; 6 files red, 13 cases | | `doorSites.walker` (1), `phoneChromeFloor.census` (2, its 34 drift rows identical on both trees), `institutionLabelSeam.census` (2), `observedShapeReaders.walker` (6), `houseDescReadCensus` (1): each red the same on the join's tip; the join's own |
+| e2e `compendium-hash-fold.spec.js` | 4 of 4 | | |
+| The wash generator's check | OK, nine outlines | | |
+
+THE MEETING'S REDS, CURED (each a test or a form, no word and nothing a visitor sees moved):
+- `tests/lint/slugifyIdiomBaseline.test.js`: `CompendiumRoll.jsx` inlined a slug builder (`classAnchor`); it now calls the
+  kernel's `slugify` (byte-identical output for every class word: the same lower-casing, the same runs to "-", the
+  same edges trimmed).
+- `tests/lint/presumedThings.walker.test.js` ARM 3: `SectionIndex` destructured a field named `text` in its map; the
+  item's field is renamed `word` (its one caller, `InstitutionsTab`, passes `word`). Nothing printed moves.
+- `tests/ui/compendiumEntryCensus.test.jsx` (the lane's own census): the join withholds a shut door's 80 operations
+  from the Compendium (N-122 point 5 (b)) and renamed one entry ("Generate a settlement" to "Forge a settlement"). The
+  pin file is not touched: the test reads the base's entries and anchors LESS the operations the doors' one record
+  shuts (`underDevelopmentOperations.js`), and the one renamed name by id; a line holds that the base's count less
+  the expected count equals the shut set's size (every withheld id was a base entry). 556 to 476 entries. RED before
+  the cure (476 against 556); GREEN after; PLANT (one shut operation dropped from the withheld set): RED 2 of 2; the
+  file restored, sha256 read equal.
+- `tests/ui/compendiumGrammar.test.jsx`: (a) the front page's inline-style arm skipped the shared launch pill; it now
+  also skips the shared door's mark that stands in the pill's place on a shut door's tile (the join's ONE DOOR, ONE
+  MARK); (b) the Tiers & Routes page's words pin: 2,142 to 2,149 characters, the one difference the join's ruled
+  sentence on the threat (proven: that sentence put back reads the base's sha256 `e39a4a66...` exactly).
+
+THE FIRST PAINT (the entry's static closure; gzip -9, Brotli q11), at the join's tip beside the merged tree:
+raw 1,307,895 to 1,308,167 (+272); gzip 411,429 to 411,472 (+43); Brotli 344,409 to 344,548 (+139). By the masked
+closure, seven of eight files byte-equal; the entry differs by THIS PAGE'S OWN two things alone: the Compendium's rows
+in `pageBackgrounds.js` (its wash and its three pages, eager config) and the name of the Compendium's stylesheet
+(`compendiumPage.css`) in the preload table, with the table's index numbers moved by one. LISTED FOR THE ONE SIGNING.
+
+## FOR THE OWNER'S SIGNING
+
+| What | Old | New | Held by |
+|---|---|---|---|
+| The first paint (the page's own rows and stylesheet name) | raw 1,307,895; gzip 411,429; Brotli 344,409 | raw 1,308,167; gzip 411,472; Brotli 344,548 | `tests/build/vendorPdfLazy.test.js` (the closure's budgets) |
+| `rawColorLiteral` budget (a shrink, banked) | 1121 | 1094 | `tests/lint/rawColorLiteral.test.js` |
+
+## SIGNED BY THE SEAT (N-96)
+
+| File | Old | New | Cause |
+|---|---|---|---|
+| `tests/ui/compendiumGrammar.test.jsx` (the deck's pin) | "Every institution the simulator can generate, and what selects it." | "Every institution a settlement can hold, and what selects it." | the join's ruled words |
+| `tests/ui/compendiumGrammar.test.jsx` (the Tiers & Routes words pin) | 2,142 chars, `e39a4a66...` | 2,149 chars, `d750cfe1...` | the join's ruled sentence on the threat, alone |
+| `tests/ui/compendiumEntryCensus.test.jsx` (the census's reading of its pin) | 556 entries | 476: less the 80 a shut door withholds; one name by id | the join's N-122 point 5 (b) and its renamed entry |
+| `tests/ui/compendiumGrammar.test.jsx` (the inline arm's skip) | the launch pill | the launch pill and the door's mark in its place | the join's ONE DOOR, ONE MARK; a CHOICE TAKEN under N-96 (b), the chair's to strike |
+
+## FOR THE JOINER (the meeting rule of T-45 point 2 (b))
+
+On the files this lane changed its side is kept whole at the join. Known meetings, by file: `pageBackgrounds.js` (the
+join's `signin` and `create` and this lane's `compendium`: all three kept); `CompendiumDashboard.jsx` (the join's door
+kept in this lane's tile); the type floor's old lane (`lane/type-floor-2026-12-08`, not fetched, not read) changed
+files of the Compendium: its slice is to be met against this lane's form by file when it is taken up.
+
+## RESUME PLAN (a successor starts here, alone)
+
+DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates, cures in the commit carrying this STATE).
+NEXT, in order (the start file's units 4 to 7, with T-46 point 2 binding):
+1. Before each unit fetch the chair's record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`)
+   and read every entry newer than T-46 that names SITE-PAGE COMPENDIUM 11 or this lane.
+2. THE PLAIN PASS, A SECTION AT A TIME (T-46 point 2 (d)): for each section, before it is built, one table of every
+   sentence, label and line of the app's own it prints at 1,440 and 390 in every state (kind; verdict STAYS, SHORTER,
+   ONCE or GOES) goes to the chair by message, and that message ENDS THE TURN. The entries' own text is not this seat's.
+3. UNIT 4, THE SECTIONS LEFT, in the first page's order, a commit each, on the Institutions page's pattern
+   (`CompendiumRoll.jsx`: `SectionIndex`, `RollGroup`, `RollRow`, `RollFacts`; a section added to `REBUILT_SECTIONS`):
+   economy (`EconomyTab`, ten entries, all landing on `#economy`: four concept entries and the ladders), powers
+   (`PowerTab_`, 32), magic and religion (`ArcaneTab`, 8), stress (`StressTab`, 10), calamity (`CalamityHub` in
+   `CatalogHubs.jsx`, 4), neighbours (`NeighbourTab`, 12), operations (`OperationsHub` in `RegistryHubs.jsx`, 78 shown
+   while the doors are shut), living world (`SystemsHub` in `RegistryHubs.jsx`, 25), the A to Z (`AtoZIndex` in
+   `CompendiumDashboard.jsx`). Tiers and Institutions are built. `CatalogHubs.jsx`, `RegistryHubs.jsx` and
+   `primitives.jsx` are not named in the start file's list of the page's files: named to the chair at the merge's push.
+   For each: the census equal; five words' search rows equal to the join's; every address lands.
+4. UNIT 5: the section field draws no magnifier (measure first: the lane's `searchField` draws none; a case holds
+   it); an entry's name that names another entry with an address is a link (red first, one case following three).
+5. UNIT 6, the floor of writing (SITE-LANES-COMMON F); UNIT 7, pictures and OLD-NEW.md (G), the close (I).
+HOW: gates by `sh scripts/gate-tail.sh`; the e2e spec by a scratch Playwright config outside the repository that spreads
+the repository's config with `launchOptions.executablePath: /opt/pw-browsers/chromium`, one chromium project, the first
+dev server, traces off. The first paint by the entry's static closure as `tests/build/vendorPdfLazy.test.js` reads it.

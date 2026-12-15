@@ -368,7 +368,7 @@ export function InstitutionsTab({ _config, search }) {
         No institutions match your search. Clear the search to see the full catalog.
       </p>
     ) : (<>
-      <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, text: k.word, count: k.rows.length }))} />
+      <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, word: k.word, count: k.rows.length }))} />
       {classes.map((k) => (
         <RollGroup key={k.id} id={k.id} heading={k.word} head="Size">
           {/* id: the global search's landing anchor for this institution (H6). */}
