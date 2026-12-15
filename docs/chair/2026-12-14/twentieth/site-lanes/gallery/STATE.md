@@ -139,6 +139,33 @@ seats it when the page's look stands joined), and no word moves but the one rule
   the security folder's two, the join's own; the first paint's figures). Files a unit touches are run before it
   changes them.
 
+### UNIT (b), THE ROADMAP'S ROWS (4.F1, with 7.1's decided column), measured on the lane's tip
+
+| row | the roadmap's line | on this page |
+|---|---|---|
+| Add 1 | one line of the filters applied, with "Clear all" | BUILT ("Filters: <values>" and "Clear all", RULED-1 G6); a value is taken off by its own tick box in its fold, not by a control on the line |
+| Add 2 | while nothing is public, one line saying so, and the founding worlds as the first plates | NOT BUILT: the empty state prints today's line ("A shared dossier gets its own page that anyone can find.") with "Dismiss" and "Forge your own". Needs a word ("No public dossiers yet.", a key no component prints) and a function (Create's founding worlds): the old lane's Q4, page 2. PROPOSAL, NOT BUILT |
+| Take out 1 | filters at once, 41 down to headings that open | BUILT: six folds (Size, Terrain, Magic, Culture, Prosperity, Surface; "Yours" a seventh when signed in), each open on load only when it holds an applied value; a ceiling on values shown at once (`galleryListGuards`, only falls). Six, not the roadmap's five: the lane's ruled groups |
+| Take out 2 | the hubs' second header and their differing link back | NOT BUILT: the hubs (`GalleryHubPage.jsx`) keep their old form; the old lane's page 3, its form accepted (old STATE, HUBS), never begun. Form only, no new word: buildable on the chair's word |
+| Take out 3 | body text of 11 px | unit (c) |
+| Take out 4 | the date and the second vote count on each card | BUILT: no date on the card; the count printed once, in the vote control |
+| Words | the small capitals "FROM THE COMMUNITY" | BUILT (cut) |
+| Words | one name for a filter value and Create's | BUILT (Terrain and Culture read Create's words; `galleryFilterNames.census`) |
+| Words | the maker named on the card (item 14) | NOT BUILT: of what a page shows of a person; not this lane's |
+| Words | "Settlements" ending 13 of 14 hub links under "More collections" | NOT BUILT: a word change on the hubs; PROPOSAL, NOT BUILT |
+| Ruled | the invitation's dismiss prints "Dismiss" | BUILT in this unit (below) |
+
+THE RULED ROW, BUILT. `GalleryList.jsx`: the empty state's dismiss was `IconButton` drawing the cross alone; it is now
+the shared `Button` in the applied line's quiet link form (`LINK`, the page's own: no fill, no edge, underlined, the
+size of the line it stands in), printing "Dismiss"; its spoken name "Dismiss the gallery invitation" (aria-label and
+tip) unchanged by one letter; handler, condition and place unchanged. The file no longer imports `IconButton`.
+RED FIRST: `tests/components/galleryPage.test.jsx`, its dismiss case re-aimed from the cross to the word: red on the
+base ("expected '×' to be 'Dismiss'", 1 failed, 5 passed), green with the cure (6 passed). The page's files by
+name (`galleryPage`, `galleryListGuards`, `galleryFocusOrder`, `aboutSplit`, `doorsCuresGalleryFilters`,
+`galleryPageErrorBoundary`, `guidanceOrigin.walker`, `lucideTotality`): 128 passed. The one security case that mounts
+the page, by name, before and after: 3 passed each.
+THE TWO PROPOSALS (Add 2; the hubs' links), each old beside new, went to the chair by message; NOT BUILT.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -153,7 +180,7 @@ seats it when the page's look stands joined), and no word moves but the one rule
    `STRICT-D-GALLERY.txt` are not read as work. No word moves but the one ruled.
 4. THE UNITS, each pushed alone, one line to the chair with the full sha:
    (a) THE BASE: DONE.
-   (b) THE ROADMAP'S ROWS (4.F1, with 7.1's decided column) as one table to the chair by message, each line of Add and
+   (b) DONE (the table above; the ruled row built). WAS: THE ROADMAP'S ROWS (4.F1, with 7.1's decided column) as one table to the chair by message, each line of Add and
        Take out built or not built. RULED: the invitation's dismiss prints "Dismiss" (`GalleryList.jsx`, the control
        whose spoken name is "Dismiss the gallery invitation": its spoken name unchanged by one letter); red first. A
        row that needs a new word: one proposal, old beside new, NOT BUILT; the message asks nothing.

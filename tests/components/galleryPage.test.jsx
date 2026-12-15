@@ -161,16 +161,18 @@ describe('GalleryPage', () => {
   });
 
   // The empty-gallery whisper's dismiss control was a <Button> with neither
-  // children nor an icon. Icons are suppressed everywhere but the Realm map
-  // (IconsContext), so even an `icon` prop would have left an empty labelled
-  // box: the affordance has to be the unicode TEXT twin.
-  test('the empty-gallery whisper carries a visible dismiss mark, not an empty box', async () => {
+  // children nor an icon, then a unicode cross alone. The new look (T-42 point 4
+  // (c); T-45 point 2 (d)): an icon-alone control prints a word, the shortest
+  // plain word its spoken name begins with, and the spoken name is unchanged by
+  // one letter. So the control prints "Dismiss" and is still named
+  // "Dismiss the gallery invitation".
+  test('the empty-gallery whisper carries a visible dismiss word, not an empty box or a cross', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
 
     render(<GalleryPage onNavigate={vi.fn()} />);
 
     const dismiss = await screen.findByRole('button', { name: 'Dismiss the gallery invitation' });
-    expect(dismiss.textContent.trim()).toBe('×');
+    expect(dismiss.textContent.trim()).toBe('Dismiss');
   });
 
   test('upvotes through the gallery API when signed in', async () => {
