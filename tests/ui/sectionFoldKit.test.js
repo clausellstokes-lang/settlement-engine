@@ -32,8 +32,8 @@ describe('(1) the kit\'s sheet draws the section fold, unscoped', () => {
     expect(rule(KIT, '.lk-secfold__summary::-webkit-details-marker')).toMatch(/display: none/);
   });
   test('its marker, shut and open', () => {
-    expect(rule(KIT, '.lk-secfold__summary::after')).toMatch(/content: '▾'/);
-    expect(rule(KIT, '.lk-secfold[open] > .lk-secfold__summary::after')).toMatch(/content: '▴'/);
+    expect(rule(KIT, '.lk-secfold__summary::after')).toMatch(/content: '▴'/);
+    expect(rule(KIT, '.lk-secfold[open] > .lk-secfold__summary::after')).toMatch(/content: '▾'/);
   });
   test('the summary\'s margin 0 outranks the section head\'s own margin by standing after it', () => {
     expect(KIT.indexOf('\n.lk-secfold__summary {')).toBeGreaterThan(KIT.indexOf('\n.lk-sechead {'));
