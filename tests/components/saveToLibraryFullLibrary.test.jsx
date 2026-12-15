@@ -28,7 +28,7 @@ vi.mock('../../src/lib/pendingSaveDraft.js', () => ({ writeDraft: vi.fn(), clear
 
 import { SaveToLibraryButton } from '../../src/components/generate/SaveToLibraryButton.jsx';
 
-const FULL = 'Your library is full. Free a slot or upgrade.';
+const FULL = 'The Library is full. Delete a saved settlement or change your plan.';
 const REFUSAL = 'save limit reached: free allows 3 saves. Upgrade to Cartographer for unlimited.';
 const row = (n) => ({ id: `s${n}`, name: `Town ${n}`, settlement: { name: `Town ${n}` } });
 

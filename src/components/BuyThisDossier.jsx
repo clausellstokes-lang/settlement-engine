@@ -311,7 +311,6 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
         disabled={!purchasesAreOpen || !isConfigured}
         onClick={() => { setError(null); setUnlockOpen(true); }}
         style={{ minHeight: 44, ...lockedButtonStyle }}
-        title={t('dossierExport.buySaved.cta')}
       >
         {t('dossierExport.buySaved.cta')}
         {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}

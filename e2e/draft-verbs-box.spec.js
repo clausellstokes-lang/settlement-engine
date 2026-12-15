@@ -15,7 +15,7 @@ const FREE = {
   user: { id: 'mock-draft-verbs', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
   tier: 'free', role: 'user', displayName: 'Maker', isFounder: false, needsVerification: false, emailNotifications: true,
 };
-const ACTIONS = ['Save to Library', 'How it was made', 'Forge again', 'New Draft'];
+const ACTIONS = ['Save to Library', 'How it was made', 'Forge again', 'Start over'];
 
 async function madeDraft(page, viewport, auth = FREE) {
   await page.setViewportSize(viewport);
@@ -96,7 +96,7 @@ test.describe('THE DARK BAR\'S THREE VERBS STAND IN THE BOX\'S ACTIONS', () => {
     await actions.getByRole('button', { name: 'Forge again', exact: true }).click();
     await expect.poll(async () => (await page.locator('[role="tabpanel"]').innerText()) !== before, { timeout: 40_000 }).toBe(true);
     // New: an unsaved draft of a signed-in maker asks first; confirmed, Create starts afresh
-    await actions.getByRole('button', { name: 'New Draft', exact: true }).click();
+    await actions.getByRole('button', { name: 'Start over', exact: true }).click();
     await expect(page.getByText('Leave this draft?')).toBeVisible();
     await page.getByRole('button', { name: 'Discard and start new' }).click();
     await expect(page.getByRole('button', { name: /^Forge a town/ })).toBeVisible({ timeout: 20_000 });

@@ -50,21 +50,21 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   test(`at ${viewport.width} edit mode draws no head strip and its verbs stand in the box, in the ruled order, each reached`, async ({ page }) => {
     test.setTimeout(90_000);
     await savedPage(page, viewport);
-    await (await actions(page)).getByRole('button', { name: /^Edit Dossier$/ }).click();
+    await (await actions(page)).getByRole('button', { name: /^Edit dossier$/ }).click();
     const box = await actions(page);
-    await expect(box.getByRole('button', { name: /^Generate Narrative/ }), 'positive control: edit mode\'s narrative verb').toBeVisible({ timeout: 10_000 });
+    await expect(box.getByRole('button', { name: /^Narrate with AI/ }), 'positive control: edit mode\'s narrative verb').toBeVisible({ timeout: 10_000 });
 
     // THE STRIP IS NOT DRAWN IN EDIT MODE: no "Back to list"; no verb of the strip stands outside the box
     await expect(page.getByRole('button', { name: /Back to list/i })).toHaveCount(0);
-    for (const words of [/^Stop Editing$/, /^Export Dossier$/, /^Share to Gallery$/, /^Session Mode$/]) {
+    for (const words of [/^Stop Editing$/, /^Export Dossier$/, /^Share to Gallery$/, /^Session mode$/]) {
       const outside = await page.getByRole('button', { name: words }).evaluateAll((els) => els.filter((e) => !e.closest('.lk-dr__actions, .lk-dr-row__menu')).length);
       expect(outside, `${words} outside the box`).toBe(0);
     }
 
     // EVERY VERB IN THE RULED ORDER, by role and name
     const said = (await box.locator('.lk-dr__act button').allTextContents()).map((s) => s.trim());
-    const expected = ['Stop Editing', 'Generate Narrative'];
-    if (said.includes('Session Mode')) expected.push('Session Mode');
+    const expected = ['Stop Editing', 'Narrate with AI'];
+    if (said.includes('Session mode')) expected.push('Session mode');
     expected.push('Export Dossier', 'Share to Gallery');
     expect(said, 'the box\'s verbs in edit mode, in the ruled order').toEqual(expected);
     for (const words of expected) await expect(box.getByRole('button', { name: words, exact: true })).toBeVisible();
@@ -79,7 +79,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await box.getByRole('button', { name: 'Share to Gallery', exact: true }).click();
     await expect((await actions(page)).getByRole('button', { name: 'Close Gallery', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await (await actions(page)).getByRole('button', { name: 'Stop Editing', exact: true }).click();
-    await expect((await actions(page)).getByRole('button', { name: /^Edit Dossier$/ }), 'positive control: edit mode left').toBeVisible();
+    await expect((await actions(page)).getByRole('button', { name: /^Edit dossier$/ }), 'positive control: edit mode left').toBeVisible();
     await expect(page.getByRole('button', { name: /^Mark Canon$/ }), 'read mode: the chip alone').toHaveCount(0);
   });
 }
