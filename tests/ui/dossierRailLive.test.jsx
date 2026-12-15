@@ -129,7 +129,7 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
     expect(code).toMatch(/import \{ computeItems \} from '\.\.\/settlement\/NextActionRail\.jsx';/);
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);
     // anchored: the two lines above prove code is the rail's module and imports the live rungs
-    for (const words of ['Canonize', 'Apply an event', 'Session mode', 'Edit dossier', 'Share to Gallery', 'Narrate with AI', 'Export Dossier']) expect(code, words).not.toContain(words);
+    for (const words of ['Canonize', 'Apply an event', 'Session mode', 'Edit dossier', 'Share', 'Narrate with AI', 'Export Dossier']) expect(code, words).not.toContain(words);
   });
   test('(2) THE LIVE FUNCTION, EXPORTED (E-84 point 1: one word, its own commit; no arm holds the live file to its base, E-84 point 2): the part runs it', () => {
     expect(typeof LIVE_RAIL.computeItems, 'the live function, exported').toBe('function');

@@ -56,7 +56,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 
     // THE STRIP IS NOT DRAWN IN EDIT MODE: no "Back to list"; no verb of the strip stands outside the box
     await expect(page.getByRole('button', { name: /Back to list/i })).toHaveCount(0);
-    for (const words of [/^Stop Editing$/, /^Export Dossier$/, /^Share to Gallery$/, /^Session mode$/]) {
+    for (const words of [/^Stop Editing$/, /^Export Dossier$/, /^Share$/, /^Session mode$/]) {
       const outside = await page.getByRole('button', { name: words }).evaluateAll((els) => els.filter((e) => !e.closest('.lk-dr__actions, .lk-dr-row__menu')).length);
       expect(outside, `${words} outside the box`).toBe(0);
     }
@@ -65,7 +65,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     const said = (await box.locator('.lk-dr__act button').allTextContents()).map((s) => s.trim());
     const expected = ['Stop Editing', 'Narrate with AI'];
     if (said.includes('Session mode')) expected.push('Session mode');
-    expected.push('Export Dossier', 'Share to Gallery');
+    expected.push('Export Dossier', 'Share');
     expect(said, 'the box\'s verbs in edit mode, in the ruled order').toEqual(expected);
     for (const words of expected) await expect(box.getByRole('button', { name: words, exact: true })).toBeVisible();
     await expect(box.getByRole('button', { name: /Export Image/ }), 'Export Image stays withheld').toHaveCount(0);
@@ -76,8 +76,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     expect(chips, 'the phase\'s chip once').toBe(1);
 
     // THE GALLERY'S VERB keeps its own state; STOP EDITING keeps its handler
-    await box.getByRole('button', { name: 'Share to Gallery', exact: true }).click();
-    await expect((await actions(page)).getByRole('button', { name: 'Close Gallery', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await box.getByRole('button', { name: 'Share', exact: true }).click();
+    // the one word in every state (FRAME WORDS 1, W11): open, it is pressed
+    await expect((await actions(page)).getByRole('button', { name: 'Share', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await (await actions(page)).getByRole('button', { name: 'Stop Editing', exact: true }).click();
     await expect((await actions(page)).getByRole('button', { name: /^Edit dossier$/ }), 'positive control: edit mode left').toBeVisible();
     await expect(page.getByRole('button', { name: /^Mark Canon$/ }), 'read mode: the chip alone').toHaveCount(0);
