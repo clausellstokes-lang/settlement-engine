@@ -294,22 +294,36 @@ const CEILINGS = Object.freeze({
   // LOWERED BY SITE-PAGE GUIDE (the seventeenth chair's rebuild, wave 4; 2026-12-08): borderRadius 82->77. The
   // Guide composed in the site grammar: HowToUse.jsx's two rounded marks (the numbered gold circle, the aside's dot)
   // and LivingWorldTab.jsx's three (the two premium pills, the system card's pill) struck; nothing rounded added.
-  borderRadius: 77,     // the rounded-card tell — plates are rule-framed, not rounded
+  // BANKED AT THE LANDING LANE'S MERGE OF THE JOIN (SITE-PAGE LANDING 5, 2026-12-08): the two
+  // lowerings were cut from the same 82 by two lanes (the Guide's 5, the landing's 18); the merged
+  // tree measures 59 (82 - 5 - 18), so the ceiling is 59: nothing restyled by the merge.
+  // RAISED BY THE OWNER'S VETO (SITE-PAGE LANDING 6, 2026-12-09): the owner struck the paper plates on the
+  // landing's closer; its base drawing (6fbd84e61) came back, the three tier cards rounded and the marker's
+  // round dot and pill: borderRadius 59->62, boxShadow 48->49 (the dot's lift), rgbaLiterals 138->150 (the
+  // cards' tints, edges and light inks, the marker's). Each still under the lane's base 82 / 59 / 157.
+  borderRadius: 62,     // the rounded-card tell — plates are rule-framed, not rounded
+                        // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
+                        // journey cards, chips, pills, labels and tier strip squared; win locked)
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
-  boxShadow: 59,        // print has no z-axis — depth is ink, never elevation
+  boxShadow: 49,        // print has no z-axis — depth is ink, never elevation
+                        // (59->48, SITE-PAGE LANDING 3 step 3: the landing's plates lost their lifts)
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
+  // MEASURED AT THE LANDING LANE'S MERGE OF THE FIFTH JOIN (SITE-PAGE LANDING 9, 2026-12-15): the merged tree
+  // gives borderRadius 63, boxShadow 50, rgbaLiterals 148, tintedCallouts 156. The first two stay at the lane's
+  // 62 and 49 (a ceiling never rises at a merge): the one over each is the join's own, its tip measuring 78 and 60
+  // against its own 77 and 59, and no file of the landing adds one. The last two fall to the tree's figures.
   // LOWERED BY LOOK CHROME 1 (2026-12-14): rgbaLiterals 156->155. The old desk tab strip's Guidance wash
   // ('rgba(122,58,168,0.05)', DossierTabStrip.jsx) left with the strip for the kit's IndexTabs; nothing added.
-  rgbaLiterals: 155,    // off-palette translucent washes; ink tones come from the ramp
+  rgbaLiterals: 148,    // off-palette translucent washes; ink tones come from the ramp
                         // (157->156, SITE-PAGE CREATE H (b), 2026-12-09: Fine-tune's random-pool resource chip
                         // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
-  tintedCallouts: 158,  // the tinted callout box: replaced by rubric-headed clerk's notes
+  tintedCallouts: 156,  // the tinted callout box: replaced by rubric-headed clerk's notes
                         // (160->158, SITE-PAGE CREATE V (f), 2026-12-12: the close-out "Your settings" left its
                         // GOLD_BG fact chips for the sheet's plain row, its import with them; win locked)
 });

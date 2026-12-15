@@ -34,13 +34,10 @@
  */
 
 import { lazy, Suspense, useEffect } from 'react';
-import { ChevronDown } from 'lucide-react';
 import Button from './primitives/Button.jsx';
-import { PARCH, PARCH_100, GOLD, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
+import { PARCH, PARCH_100, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
 import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
-import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize } from '../design/proseScale.js';
 import { NAV } from '../lib/routes.js';
 
 // The Library's name as the header's station prints it (site defects B, P29).
@@ -48,6 +45,21 @@ const LIBRARY_LABEL = NAV.find(n => n.id === 'settlements')?.label;
 // Everything below the hero fold, code-split into ONE lazy chunk so the hero is
 // the only first-paint work on the landing surface (spec §8).
 const LandingBelowFold = lazy(() => import('./home/LandingBelowFold.jsx'));
+
+// The pointer to prices beside the free line: a text link in the free line's own voice.
+// Desk type (site-page landing step 6, 2026-12-08): nothing under 14 px at desk width; the phone keeps its sizes.
+const DESK_TYPE = { fontSize: FS['14'] };
+const PRICE_LINK = {
+  display: 'inline', minHeight: 0, padding: 0, border: 0, verticalAlign: 'baseline',
+  fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 'inherit', color: 'inherit',
+  textDecoration: 'underline', textDecorationThickness: 1, textUnderlineOffset: '0.15em',
+  '--sf-btn-bg': 'transparent', '--sf-btn-hover-bg': 'transparent',
+};
+// RULING 4 (the seventeenth chair, 2026-12-08): on a phone the link's tap target reaches 44 px by
+// padding, never by type: it widens what a finger hits and moves no line (the free line, its size
+// and its place are as they were).
+// A button is laid out as an inline block, so the padding is taken back by an equal negative margin.
+const PRICE_LINK_PHONE = { ...PRICE_LINK, padding: '14px 0', margin: '-14px 0' };
 
 // C2 THE FILM RULING: the hero sits over STILL-0, the desk (the growth film's
 // origin frame), not the old village scene — the journey begins at the desk and
@@ -73,7 +85,6 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
   // pattern — landing_funnel_used feature:'view', once per session, via the
   // lazy helper (lib/landingFunnelAnalytics.js). This LANDS the previously
   // dormant Funnel.welcomeView seam.
-  const mobile = useIsMobile();
   useEffect(() => {
     trackLandingView();
   }, []);
@@ -144,7 +155,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             {tl('hero.sub')}
           </p>
           <div style={{ display: 'flex', gap: SP.md, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Button variant="primary" size="lg" onClick={() => onNavigate('generate')}>
+            <Button variant="primary" size="lg" onClick={() => onNavigate('generate')} style={isMobile ? undefined : DESK_TYPE}>
               {tl('hero.cta')}
             </Button>
             {/* Sign in — the app's dark-hero ghost treatment (translucent cream
@@ -160,17 +171,33 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
               style={{
                 background: 'rgba(251,245,230,0.1)', color: PARCH_100,
                 borderColor: isMobile ? 'rgba(232,217,176,0.7)' : 'rgba(232,217,176,0.45)',
+                ...(isMobile ? null : DESK_TYPE),
               }}
             >
               {signedIn ? LIBRARY_LABEL : tl('hero.signin')}
             </Button>
           </div>
-          <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
-            {tl('hero.reassure')}
+          <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: isMobile ? FS.sm : FS['14'], fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
+            {/* A member has an account: the free line's sentence is not drawn for one (T-45 point 2 (d)). */}
+            {signedIn ? null : <>{tl('hero.reassure')}{' '}</>}
+            {/* THE PAGE'S POINTER TO PRICES, BESIDE THE FREE LINE (sample 6, roadmap 4.A Add 2;
+                ruled by the seventeenth chair, 2026-12-08, question 7): both widths, in the free
+                line's own ink, size and weight, underlined. It goes where the closer's "Full
+                pricing" goes (`onNavigate('pricing')`). The Button primitive (no raw button),
+                stripped to a text link; the reassure sentence stays its own text node so it
+                reads whole. */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => onNavigate('pricing')}
+              style={isMobile ? PRICE_LINK_PHONE : PRICE_LINK}
+            >
+              {tl('voice.pricingLink')}
+            </Button>
           </div>
         </div>
-        {/* Scroll cue → #forge. The bounce is on .sf-landing-cue (killed under
-            prefers-reduced-motion, spec §9/§10).
+        {/* Scroll cue to #forge: its words alone. The drawn chevron under them left (T-45 point 2 (d);
+            no icon that is not a logo), and its bounce with it.
 
             ⛔ IT LEAVES WITH THE ROAD IT POINTS DOWN (ODQ §934.27). On a phone #forge is
             not mounted, so this anchor would resolve to nothing: `scrollToForge` finds no
@@ -184,13 +211,10 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             style={{ marginTop: 'auto', paddingTop: SP.xxl, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textDecoration: 'none' }}
           >
             <span style={{
-              fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase',
+              fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase',
               color: 'rgba(251,245,230,0.65)', whiteSpace: 'nowrap',
             }}>
               {tl('hero.scrollCue')}
-            </span>
-            <span className="sf-landing-cue" style={{ display: 'inline-flex' }}>
-              <ChevronDown size={18} color={GOLD} aria-hidden="true" />
             </span>
           </a>
         )}
@@ -209,7 +233,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           scene sections and every painting they name. The gate is on the mount. */}
       {!isMobile && (
         <Suspense fallback={<div aria-hidden="true" style={{ minHeight: '50vh' }} />}>
-          <LandingBelowFold isMobile={isMobile} onNavigate={onNavigate} onSignIn={onSignIn} />
+          <LandingBelowFold isMobile={isMobile} signedIn={signedIn} onNavigate={onNavigate} onSignIn={onSignIn} />
         </Suspense>
       )}
     </div>

@@ -102,3 +102,19 @@ describe('FoundingWorlds', () => {
     await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
   });
 });
+
+describe('FoundingWorlds: the Visit face (site-page landing step 4, 2026-12-08)', () => {
+  const faces = () => screen.getAllByRole('button', { name: /^Visit / }).map((b) => b.style.getPropertyValue('--sf-btn-bg'));
+  test('/create (no prop): the three Visit buttons stay the gold primary', async () => {
+    installMatchMedia();
+    const FoundingWorlds = await load();
+    render(<FoundingWorlds onNavigate={() => {}} />);
+    expect(faces()).toEqual(['#C9A24C', '#C9A24C', '#C9A24C']);
+  });
+  test('the landing (face="landing"): the three wear the plain face', async () => {
+    installMatchMedia();
+    const FoundingWorlds = await load();
+    render(<FoundingWorlds onNavigate={() => {}} face="landing" />);
+    expect(faces()).toEqual(['var(--oc-btn-fill)', 'var(--oc-btn-fill)', 'var(--oc-btn-fill)']);
+  });
+});

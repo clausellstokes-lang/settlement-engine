@@ -99,8 +99,10 @@ describe('HomeLanding — scrollable landing', () => {
       landing.forge.h2, landing.voice.h2,
       landing.realm.h2, landing.commons.h2, landing.closer.h2,
     ];
+    // Step 7 (site-page landing, 2026-12-08) sets the Forge and Realm headings' sentences in their own
+    // blocks, so each heading is found by its role and its name, which is the key's text.
     for (const h2 of headings) {
-      expect(await screen.findByText(h2)).toBeTruthy();
+      expect(await screen.findByRole('heading', { name: h2 })).toBeTruthy();
     }
     // The removed section leaves no copy behind to render by accident — and BOTH
     // absences are anchored on a live sibling that travels the same registry path,
@@ -576,6 +578,202 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
   });
 });
 
+describe('HomeLanding: the pointer to prices sits beside the free line (site-page landing step 2, 2026-12-08)', () => {
+  for (const isMobile of [false, true]) {
+    test(`${isMobile ? 'phone' : 'desk'}: one "Credit pricing" control, in the free line, routing to pricing; none below the fold`, async () => {
+      const onNavigate = vi.fn();
+      const { container } = renderLanding({ isMobile, onNavigate });
+      const free = screen.getByText(landing.hero.reassure);
+      const link = within(free).getByRole('button', { name: landing.voice.pricingLink });
+      expect(container.querySelector('.sf-landing-hero').contains(link)).toBe(true);
+      link.click();
+      expect(onNavigate).toHaveBeenCalledWith('pricing');
+      if (!isMobile) await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+      expect(screen.getAllByText(landing.voice.pricingLink)).toHaveLength(1);
+    });
+  }
+});
+
+// THE OWNER'S VETO (2026-12-09): the owner struck the paper plates on the closer, and nothing more.
+// The closer goes back to its base drawing (6fbd84e61): the three tier cards are the dark translucent
+// rounded cards with their own tinted edges and light type, and its road marker is the round pill
+// with its round dot and fading segment. The four stops before the closer stay square plates.
+describe('HomeLanding: the journey is square plates in hairline frames (site-page landing step 3, 2026-12-08)', () => {
+  const STOPS = '#forge, #voice, #realm, #commons';
+  const inButton = (el) => Boolean(el.closest('button'));
+  // The realm map's own pins are dots on the map plate: round by what they mark.
+  const isMapDot = (el) => el.parentElement?.hasAttribute('data-realm-pin') && el.style.width === '10px';
+  const rounded = (el) => el.style.borderRadius && !/^0(px)?$/.test(el.style.borderRadius);
+  const shadowed = (el) => el.style.boxShadow && el.style.boxShadow !== 'none';
+  test('desk: no element of the four stops before the closer, outside a button, carries a radius or a shadow', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const els = [...container.querySelectorAll(STOPS)].flatMap((s) => [s, ...s.querySelectorAll('*')]);
+    expect(container.querySelectorAll(STOPS)).toHaveLength(4);
+    expect(els.length).toBeGreaterThan(100);
+    const offenders = els.filter((el) => !inButton(el) && ((rounded(el) && !isMapDot(el)) || shadowed(el)))
+      .map((el) => `${el.tagName} ${el.style.borderRadius || ''} ${el.style.boxShadow || ''} "${el.textContent.slice(0, 30)}"`);
+    expect(offenders).toEqual([]);
+  });
+  // The base's own values (6fbd84e61), as the landing lane measured them at 1440 by 900 (SITE-PAGE LANDING 6, unit 1).
+  test("desk: the closer's tier cards and its marker are the base's drawing", async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const closer = container.querySelector('#closer');
+    const [segment, dot, row] = closer.firstElementChild.children;
+    expect(segment.style.background).toBe('linear-gradient(rgba(244, 234, 208, 0), rgba(244, 234, 208, 0.55))');
+    expect(dot.style.border).toBe('2px solid rgba(251, 245, 230, 0.9)');
+    expect(dot.style.borderRadius).toBe('999px');
+    expect(dot.style.boxShadow).toBe('0 1px 3px rgba(27,20,8,0.08)');
+    const pill = row.firstElementChild;
+    expect(pill.textContent).toBe(tl('closer.waypoint'));
+    expect(pill.style.color).toBe('rgba(244, 234, 208, 0.85)');
+    expect(pill.style.background).toBe('transparent');
+    expect(pill.style.border).toBe('1px solid rgba(244, 234, 208, 0.35)');
+    expect(pill.style.borderRadius).toBe('999px');
+    const CARDS = {
+      Wanderer: { bg: 'rgba(251, 245, 230, 0.08)', edge: '1px solid rgba(244, 234, 208, 0.25)', badge: 'rgba(244, 234, 208, 0.7)' },
+      Cartographer: { bg: 'rgba(251, 245, 230, 0.08)', edge: '1px solid rgba(224, 192, 128, 0.55)', badge: 'rgb(224, 192, 128)' },
+      Surveyor: { bg: 'rgba(123, 79, 207, 0.1)', edge: '1px solid rgba(123, 79, 207, 0.5)', badge: 'rgb(180, 150, 235)' },
+    };
+    const names = (tl('closer.tiers') || []).map((t) => t.name);
+    const cards = [...closer.querySelectorAll('div')].filter((d) => names.includes(d.firstElementChild?.firstElementChild?.textContent));
+    expect(cards.map((c) => c.firstElementChild.firstElementChild.textContent)).toEqual(Object.keys(CARDS));
+    for (const card of cards) {
+      const [head, body] = card.children;
+      const name = head.firstElementChild;
+      const want = CARDS[name.textContent];
+      expect(card.style.background, name.textContent).toBe(want.bg);
+      expect(card.style.border, name.textContent).toBe(want.edge);
+      expect(card.style.borderRadius, name.textContent).toBe('8px');
+      expect(name.style.color, name.textContent).toBe('rgb(251, 245, 230)');
+      expect(head.children[1].firstElementChild.lastElementChild.style.color, name.textContent).toBe(want.badge);
+      expect(body.style.color, name.textContent).toBe('rgba(251, 245, 230, 0.85)');
+    }
+    const mark = cards[1].children[1].firstElementChild;
+    expect(mark.textContent).toBe('Under development');
+    expect(mark.style.color).toBe('rgb(217, 181, 102)');
+  });
+});
+
+describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-12-08)', () => {
+  // A Button carries its fill in --sf-btn-bg (the class paints it); a span carries it inline.
+  const fill = (el) => el.style.getPropertyValue('--sf-btn-bg') || el.style.background;
+  const goldFilled = (el) => /^(#C9A24C|rgb\(201, 162, 76\))$/i.test(fill(el));
+  test('desk, signed out: the gold fill is on the two "Forge your first settlement" buttons and nothing else', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    const gold = [...container.querySelectorAll('*')].filter((el) => el.textContent.trim() && goldFilled(el));
+    expect(gold.map((el) => el.textContent)).toEqual([landing.hero.cta, landing.closer.cta]);
+  });
+  test('desk: the three "Visit" buttons and "Advance time" wear the plain face', async () => {
+    renderLanding({ isMobile: false });
+    const visits = await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    expect(visits).toHaveLength(3);
+    for (const v of visits) expect(v.style.getPropertyValue('--sf-btn-bg')).toBe('var(--oc-btn-fill)');
+    const advance = screen.getByText(landing.realm.clockCta);
+    expect(advance.tagName).toBe('SPAN');
+    expect(advance.style.background).toBe('var(--oc-btn-fill)');
+    expect(advance.style.color).toBe('var(--oc-btn-ink)');
+  });
+});
+
+describe('HomeLanding: pale text on paper takes the secondary ink (site-page landing step 5, 2026-12-08)', () => {
+  test('desk: no text of the road is set in the chrome-only MUTED (#9C8068); the notes are the secondary ink', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    const els = [...container.querySelectorAll('#forge, #voice, #realm, #commons, #closer')].flatMap((s) => [...s.querySelectorAll('*')]);
+    const muted = els.filter((el) => /^(#9c8068|rgb\(156, 128, 104\))$/i.test(el.style.color)).map((el) => el.textContent.slice(0, 30));
+    expect(muted).toEqual([]);
+    expect(screen.getByText(landing.realm.derivedLine).style.color).toBe('var(--oc-ink-secondary)');
+  });
+});
+
+describe('HomeLanding: nothing under 14 px at a desk, nothing under 12 on the phone (site-page landing step 6, 2026-12-08)', () => {
+  const px = (el) => { const m = /^([\d.]+)px$/.exec(el.style.fontSize || ''); return m ? Number(m[1]) : null; };
+  // A door's mark keeps the face its lane built (the doors' marks stay): its own wrapper is not the landing's type.
+  const isMarkWrapper = (el) => el.matches('[data-under-development-mark]') || (el.children.length === 1 && el.firstElementChild.matches('[data-under-development-mark]'));
+  test('desk: every inline size on the landing is 14 px or more', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    const small = [...container.querySelectorAll('*')].filter((el) => px(el) !== null && px(el) < 14 && !isMarkWrapper(el))
+      .map((el) => `${el.style.fontSize} "${el.textContent.slice(0, 30)}"`);
+    expect(small).toEqual([]);
+  });
+  test('phone: the first screen keeps its sizes, none under 12', () => {
+    const { container } = renderLanding({ isMobile: true });
+    const sizes = [...container.querySelectorAll('*')].map(px).filter((n) => n !== null);
+    expect(sizes.length).toBeGreaterThan(3);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(12);
+    expect(screen.getByText(landing.hero.reassure).style.fontSize).toBe('12px');
+  });
+});
+
+describe('HomeLanding: a heading\'s sentences each start their own line (site-page landing step 7, 2026-12-08)', () => {
+  // RE-CAST (SITE-PAGE LANDING 7, 2026-12-09): the closing heading is no longer here. The owner's
+  // veto put the closing stop back to today's drawing, its heading with it (the arm below).
+  test('desk: the Forge and Realm headings break once, after the first sentence, and read as their keys', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    for (const [id, key] of [['sf-forge-title', landing.forge.h2], ['sf-realm-title', landing.realm.h2]]) {
+      const h2 = container.querySelector(`#${id}`);
+      expect(h2.textContent, id).toBe(key);
+      expect(h2.querySelectorAll(':scope > span'), id).toHaveLength(2);
+      const first = h2.firstChild.textContent;
+      expect(first, id).toMatch(/[.!?] $/);
+      expect(key.startsWith(first), id).toBe(true);
+    }
+    expect(container.querySelector('#sf-voice-title br')).toBeNull();
+    expect(container.querySelector('#sf-commons-title br')).toBeNull();
+  });
+});
+
+describe("HomeLanding: the closing heading is today's (the owner's veto of 2026-12-09; SITE-PAGE LANDING 7)", () => {
+  test('desk: one text node, the copy key\'s, no line break, no sentence block, and the base\'s style without the balance', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const h2 = container.querySelector('#sf-closer-title');
+    expect(h2.querySelector('br')).toBeNull();
+    expect(h2.children).toHaveLength(0);
+    expect(h2.childNodes).toHaveLength(1);
+    expect(h2.firstChild.nodeType).toBe(3);
+    expect(h2.textContent).toBe(landing.closer.h2);
+    // The base 6fbd84e61's style, and nothing more: no text-wrap of step 7.
+    expect(h2.getAttribute('style')).not.toMatch(/text-wrap/);
+    expect([h2.style.fontSize, h2.style.fontWeight, h2.style.lineHeight]).toEqual(['44px', '600', '1.15']);
+  });
+});
+
+describe("HomeLanding: the Realm's second paragraph, by cutting only (the chair's order 6 on sample 6, 2026-12-06)", () => {
+  test('desk: the paragraph prints the ruled 61 words, to the character', async () => {
+    renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const ruled = 'Then advance time. In its first week Cnocby turned to the faith of Vael; by week three the village had gone onto a war footing; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the simulator wrote, and every one carries its cause.';
+    expect(landing.realm.body2).toBe(ruled);
+    expect(ruled.split(/\s+/)).toHaveLength(61);
+    expect(screen.getByText(ruled).tagName).toBe('P');
+  });
+});
+
+describe("HomeLanding: the phone link's tap target (ruling 4, site-page landing, 2026-12-08)", () => {
+  test('phone: "Credit pricing" carries 14 px of padding above and below, inline, at the free line\'s own size', () => {
+    renderLanding({ isMobile: true });
+    const link = within(screen.getByText(landing.hero.reassure)).getByRole('button', { name: landing.voice.pricingLink });
+    expect(link.style.display).toBe('inline');
+    expect([link.style.paddingTop, link.style.paddingBottom]).toEqual(['14px', '14px']);
+    expect([link.style.marginTop, link.style.marginBottom]).toEqual(['-14px', '-14px']);
+    expect(link.style.fontSize).toBe('inherit');
+  });
+  test('desk: the link is as step 2 built it (no padding)', () => {
+    renderLanding({ isMobile: false });
+    const link = within(screen.getByText(landing.hero.reassure)).getByRole('button', { name: landing.voice.pricingLink });
+    expect(link.style.paddingTop).toBe('0px');
+  });
+});
+
 // ── THE EXACT FORGE, ON THE LANDING AND ON THE GUIDE (the chair's ruling of 10:24 UTC on 2026-12-14) ──
 // The promise under the frozen sample, "Forge this exact settlement": FOR A VISITOR WITH NO ACCOUNT AND FOR A
 // SIGNED-IN READER ALIKE, THE BUTTON'S OUTPUT EQUALS THE FROZEN ARTIFACT, OR THE BUTTON SAYS WHY NOT; THE
@@ -624,5 +822,38 @@ describe('the exact forge, on the landing and on the Guide: the frozen artifact 
       }
       useStore.setState((s) => { s.auth.tier = 'anon'; });
     }, 180_000);
+  }
+});
+
+// ── THE TWO RULED CUTS (T-45 point 2 (d); SITE-PAGE LANDING 9, unit 4, 2026-12-15) ──
+// The drawn chevron under "Follow the road" leaves (no icon that is not a logo): the cue is its words alone.
+// The signed-in face does not say "No account needed" (untrue of a member): the free line's sentence is not
+// drawn for one, no word added; the pointer to prices beside it stays.
+describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4)', () => {
+  test('desk: the scroll cue is its words alone, no drawn mark', () => {
+    const { container } = renderLanding({ isMobile: false });
+    const cue = container.querySelector('a[href="#forge"]');
+    expect(cue, 'the cue stopped mounting').not.toBeNull();
+    expect(cue.textContent).toBe(landing.hero.scrollCue);
+    expect(cue.querySelectorAll('svg')).toHaveLength(0);
+    expect(container.querySelector('.sf-landing-hero svg')).toBeNull();
+  });
+  for (const isMobile of [false, true]) {
+    test(`${isMobile ? 'phone' : 'desk'}: signed in, "No account needed" is not drawn and the pointer to prices stays`, async () => {
+      const onNavigate = vi.fn();
+      const { container } = renderLanding({ signedIn: true, isMobile, onNavigate });
+      // At a desk the below fold mounts: its "No account needed" is a line of the signed-in face too.
+      if (!isMobile) await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+      expect(container.textContent).not.toContain(landing.hero.reassure);
+      expect(container.textContent).not.toMatch(/No account needed/);
+      const link = screen.getByRole('button', { name: landing.voice.pricingLink });
+      link.click();
+      expect(onNavigate).toHaveBeenCalledWith('pricing');
+    });
+    test(`${isMobile ? 'phone' : 'desk'}: signed out, both lines are drawn`, async () => {
+      renderLanding({ signedIn: false, isMobile });
+      expect(screen.getByText(landing.hero.reassure)).toBeTruthy();
+      if (!isMobile) expect(await screen.findByText(landing.forge.micro, {}, { timeout: 10_000 })).toBeTruthy();
+    });
   }
 });

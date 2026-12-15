@@ -43,7 +43,15 @@ import { tierStockImage } from '../../domain/display/tierStockImage.js';
  */
 const SAMPLE_PLATE_IMAGE_H = 120;
 
-export default function FoundingWorlds({ onNavigate }) {
+// `face`: 'create' (the default, /create to the pixel) or 'landing'. On the landing each "Visit"
+// button takes the plain face, so its screen holds one gold action (site-page landing step 4, 2026-12-08).
+export default function FoundingWorlds({ onNavigate, face = 'create' }) {
+  const onLanding = face === 'landing';
+  // On the landing the pale notes take the house's secondary ink (site-page landing step 5).
+  const noteInk = onLanding ? 'var(--oc-ink-secondary)' : MUTED;
+  // On the landing nothing is under 14 px (desk only; site-page landing step 6). /create keeps its sizes.
+  const desk14 = (size) => (onLanding ? FS['14'] : size);
+  const deskType = onLanding ? { fontSize: FS['14'] } : null;
   const mobile = useIsMobile();
   const { forkSample, busyId, refusal } = useSampleFork({ onNavigate });
 
@@ -81,20 +89,20 @@ export default function FoundingWorlds({ onNavigate }) {
               />
             )}
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: SP.sm, flexWrap: 'wrap' }}>
-              <h3 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.md, fontWeight: 900 }}>{sample.name}</h3>
-              <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), textTransform: 'capitalize' }}>{sample.tier} · {sample.terrain}</span>
+              <h3 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: desk14(FS.md), fontWeight: 900 }}>{sample.name}</h3>
+              <span style={{ color: noteInk, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), textTransform: 'capitalize', ...deskType }}>{sample.tier} · {sample.terrain}</span>
             </div>
-            <p style={{ margin: 0, color: BODY, fontFamily: serif_, fontStyle: 'italic', fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>{sample.teaser}</p>
+            <p style={{ margin: 0, color: BODY, fontFamily: serif_, fontStyle: 'italic', fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5, ...deskType }}>{sample.teaser}</p>
             <ul style={{
-              margin: 0, padding: `0 0 0 ${SP.md}px`, color: MUTED, fontFamily: sans,
+              margin: 0, padding: `0 0 0 ${SP.md}px`, color: noteInk, fontFamily: sans,
               // phone-floor: the tags are two- and three-word CHIPS glanced at beside the teaser, not a passage — chrome, though the 1.5 line-height reads as prose to the census's shape heuristic.
-              fontSize: chromeFontSize(FS.xxs, mobile), lineHeight: 1.5,
+              fontSize: chromeFontSize(FS.xxs, mobile), lineHeight: 1.5, ...deskType,
             }}>
               {sample.tags.map((tag) => <li key={tag}>{tag}</li>)}
             </ul>
             <div style={{ flex: 1 }} />
             <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, background: CARD }}>
-              <Button variant="primary" size="sm" busy={busyId === sample.id} onClick={forkSample(sample)}>
+              <Button variant={onLanding ? 'secondary' : 'primary'} size="sm" style={deskType || undefined} busy={busyId === sample.id} onClick={forkSample(sample)}>
                 {busyId === sample.id ? 'Visiting…' : `Visit ${sample.name}`}
               </Button>
             </div>

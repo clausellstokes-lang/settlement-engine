@@ -24,8 +24,8 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
 import { fontFamily, radius } from '../../design/tokens.js';
 import {
-  INK, SECOND, BODY, MUTED, GOLD, GOLD_TXT, GOLD_BG,
-  PARCH, PARCH_100, BORDER,
+  INK, SECOND, BODY, GOLD, GOLD_TXT,
+  PARCH, PARCH_100, BORDER, CARD,
   FS, SP, R, ELEV, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
@@ -73,18 +73,37 @@ import {
 import { settlementCardImage, tierStockImage } from '../../domain/display/tierStockImage.js';
 
 const MONO = fontFamily.mono;
+// The house's secondary ink (#6B5340, src/styles/organicVars.css), for ink type on paper plates.
+const SECONDARY_INK = 'var(--oc-ink-secondary)';
 const CONTENT_MAX = 1080; // spec §4 content column
 
-// Cream parchment on a photographic hero (>0.88 alpha) — the panel that holds
-// text on the painted (01/04) sections so prose never sits on the painting (§5).
-const PANEL_BG = 'rgba(255,251,245,0.9)';
+// Opaque paper on a photographic hero: the plate that holds text on the painted
+// (01/04) sections so prose never sits on the painting (§5). Site-page landing step 3.
+const PANEL_BG = CARD;
 
 // ── Shared style fragments ───────────────────────────────────────────────────
 const h2Style = (isMobile) => ({ margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['26'] : FS['34'], fontWeight: 600, lineHeight: 1.15, color: INK });
 const proseStyle = { margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: FS.xl, lineHeight: 1.65, color: BODY };
-const panelStyle = { background: PANEL_BG, border: `1px solid ${BORDER}`, borderRadius: R.lg, boxShadow: ELEV[1], padding: '28px 30px' };
+const panelStyle = { background: PANEL_BG, border: `1px solid ${BORDER}`, padding: '28px 30px' };
+// ORDER 7 (the chair, on the sample's second pass): each sentence of a two-sentence heading
+// starts its own line, and a sentence that wraps is balanced, so no word stands alone on a
+// last line. Typesetting only: the first part keeps its trailing space, so the heading's text
+// is the copy key's to the character (site-page landing step 7, 2026-12-08). `blocks`: each
+// sentence its own balanced block (a sentence that wraps); without it, one line break. The
+// closing heading is not set this way: the owner's veto of 2026-12-09 gave the closing stop
+// back today's drawing (6fbd84e61), its heading one text node with the base's style.
+const BALANCED = { textWrap: 'balance' };
+const SENTENCE = { display: 'block', textWrap: 'balance' };
+function sentenceLines(text, blocks = false) {
+  const s = String(text);
+  const m = /[.!?](\s+)\S/.exec(s);
+  if (!m) return s;
+  const cut = m.index + 1 + m[1].length;
+  if (blocks) return <><span style={SENTENCE}>{s.slice(0, cut)}</span><span style={SENTENCE}>{s.slice(cut)}</span></>;
+  return <>{s.slice(0, cut)}<br />{s.slice(cut)}</>;
+}
 const capsLink = {
-  fontFamily: sans, fontSize: FS.sm, fontWeight: 800, letterSpacing: '0.04em',
+  fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.04em',
   textTransform: 'uppercase', color: GOLD_TXT,
 };
 
@@ -92,42 +111,45 @@ const capsLink = {
 // carried the reader between stops were cut as signposts (RULED-1 L7, 2026-12-08): the
 // section label below each stop already says where the reader is. Forging, pricing and the
 // gallery stay reachable: the hero and closer CTAs, the brief card's "Forge this exact town",
-// `voice.pricingLink`, `closer.fullPricing`, and each commons row's own 'Open' button.
+// the hero's `voice.pricingLink` (beside the free line since 2026-12-08), `closer.fullPricing`,
+// and each commons row's own 'Open' button.
 
 // The track minimum is capped at the column's own width: on a 390px phone the stop's
 // content box is 366px, and a bare 380px minimum pushed the page 2px sideways.
 const twoColGrid = (gap = 28) => ({ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap, alignItems: 'center' });
 
 // ── The salt-road waypoint spine (spec §4) ───────────────────────────────────
+// `dark` is the closer's marker alone, and it keeps the base's drawing (6fbd84e61): the round
+// pill on the dark ground, its round dot and its fading road segment. The owner struck the
+// square marker on the closer on 2026-12-09; the four stops before it keep theirs.
 function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }} aria-hidden="true">
       <div style={{
         width: 1, height: 56,
-        background: dark
-          ? 'linear-gradient(rgba(244,234,208,0), rgba(244,234,208,0.55))'
-          : 'linear-gradient(rgba(74,59,34,0), rgba(74,59,34,0.5))',
+        background: dark ? 'linear-gradient(rgba(244,234,208,0), rgba(244,234,208,0.55))' : BORDER,
       }} />
       <div style={{
-        width: 11, height: 11, borderRadius: radius.button, background: GOLD,
-        border: dark ? '2px solid rgba(251,245,230,0.9)' : '2px solid rgba(255,251,245,1)',
-        boxShadow: ELEV[1], margin: `${SP.sm}px 0`,
+        width: 11, height: 11, background: GOLD,
+        border: dark ? '2px solid rgba(251,245,230,0.9)' : `2px solid ${CARD}`,
+        ...(dark ? { borderRadius: radius.button, boxShadow: ELEV[1] } : null),
+        margin: `${SP.sm}px 0`,
       }} />
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span style={{
-          fontFamily: MONO, fontSize: FS.xs, letterSpacing: '0.12em', textTransform: 'uppercase',
-          color: dark ? 'rgba(244,234,208,0.85)' : SECOND,
-          background: dark ? 'transparent' : 'rgba(255,251,245,0.9)',
-          border: dark ? '1px solid rgba(244,234,208,0.35)' : `1px solid ${BORDER}`,
-          borderRadius: radius.button, padding: '4px 14px', whiteSpace: 'nowrap', lineHeight: 1.4,
+          fontFamily: MONO, fontSize: FS['14'], letterSpacing: '0.12em', textTransform: 'uppercase',
+          ...(dark
+            ? { color: 'rgba(244,234,208,0.85)', background: 'transparent', border: '1px solid rgba(244,234,208,0.35)', borderRadius: radius.button }
+            : { color: BODY, background: CARD, border: `1px solid ${BORDER}` }),
+          padding: '4px 14px', whiteSpace: 'nowrap', lineHeight: 1.4,
         }}>
           {pill}
         </span>
         {goldPill && (
           <span style={{
-            fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.08em',
-            textTransform: 'uppercase', color: GOLD_TXT, background: GOLD_BG,
-            border: `1px solid ${GOLD}`, borderRadius: radius.button, padding: '4px 12px',
+            fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em',
+            textTransform: 'uppercase', color: BODY, background: CARD,
+            border: `1px solid ${BORDER}`, padding: '4px 12px',
             whiteSpace: 'nowrap', lineHeight: 1.4,
           }}>
             {goldPill}
@@ -326,7 +348,7 @@ function GalleryCards({ onNavigate }) {
   if (real.length < COMMONS_MIN_REAL) {
     return (
       <Suspense fallback={<FoundingWorldsReserve />}>
-        <FoundingWorlds onNavigate={onNavigate} />
+        <FoundingWorlds onNavigate={onNavigate} face="landing" />
       </Suspense>
     );
   }
@@ -337,16 +359,16 @@ function GalleryCards({ onNavigate }) {
       gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18,
     }}>
       {real.map((tile) => (
-        <div key={tile.slug} style={{ ...cardStyle, boxShadow: ELEV[1], overflow: 'hidden' }}>
+        <div key={tile.slug} style={{ ...cardStyle, overflow: 'hidden' }}>
           <div style={{
             position: 'relative', height: 150,
             backgroundImage: `url('${settlementCardImage(tile.imageUrl, tile.tier) || tierStockImage('village')}')`,
             backgroundSize: 'cover', backgroundPosition: 'center',
           }}>
             <span style={{
-              position: 'absolute', top: 10, right: 10, fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
+              position: 'absolute', top: 10, right: 10, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
               letterSpacing: '0.05em', textTransform: 'uppercase', color: PARCH_100,
-              background: 'rgba(27,20,8,0.6)', borderRadius: R.sm, padding: '2px 8px',
+              background: 'rgba(27,20,8,0.6)', padding: '2px 8px',
             }}>{tile.tier}</span>
             <span style={{
               position: 'absolute', left: 0, right: 0, bottom: 0, padding: '26px 14px 10px',
@@ -355,14 +377,14 @@ function GalleryCards({ onNavigate }) {
             }}>{tile.name}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, padding: '7px 14px', minHeight: 52 }}>
-            <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: MUTED }}>
+            <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECONDARY_INK }}>
               {tl('commons.votes', { n: tile.netVotes ?? 0 })}
             </span>
-            <span style={{ marginLeft: 'auto', fontFamily: sans, fontSize: FS.sm, fontWeight: 800, color: SECOND }}>
+            <span style={{ marginLeft: 'auto', fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>
               {tile.population ?? ''}
             </span>
             {/* Real tile → a real route (§3.8): the gallery detail view. */}
-            <Button variant="secondary" size="sm" onClick={() => onNavigate('gallery', { params: { slug: tile.slug } })}>
+            <Button variant="secondary" size="sm" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('gallery', { params: { slug: tile.slug } })}>
               {tl('commons.open')}
             </Button>
           </div>
@@ -398,8 +420,8 @@ function FounderSeatLine() {
   const remaining = seats?.remaining;
   return (
     <div style={{
-      marginTop: SP.sm, fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
-      letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(224,192,128,1)',
+      marginTop: SP.sm, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
+      letterSpacing: '0.06em', textTransform: 'uppercase', color: GOLD_TXT,
     }}>
       {typeof remaining === 'number'
         ? `${cap - remaining} of ${cap} chairs held`
@@ -458,6 +480,8 @@ function TierStrip() {
     }}>
       {tiers.map((tier) => (
         <div key={tier.name} style={{
+          // The base's drawing (6fbd84e61), restored: the owner struck the paper plates on the
+          // closer on 2026-12-09. The type keeps its rebuilt sizes (nothing under 14 px at a desk).
           background: tier.aiWall ? 'rgba(123,79,207,0.10)' : 'rgba(251,245,230,0.08)',
           // Surveyor is walled in the violet AI channel (ruling #3); Cartographer
           // keeps the gold accent; the rest read as quiet parchment.
@@ -473,7 +497,7 @@ function TierStrip() {
                 the tier's accent. Founder reads "By invitation" and is therefore
                 deliberately NOT gold: it is not a purchasable premium segment. */}
             <span style={{
-              fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
+              fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
             }}>
               {String(tier.badge).split(' · ').map((seg, i) => (
                 <span key={seg}>
@@ -485,7 +509,7 @@ function TierStrip() {
               ))}
             </span>
           </div>
-          <div style={{ fontFamily: sans, fontSize: FS.md, fontWeight: 600, lineHeight: 1.55, color: 'rgba(251,245,230,0.85)' }}>
+          <div style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 600, lineHeight: 1.55, color: 'rgba(251,245,230,0.85)' }}>
             {withTierMark(tier.name, fillTierBody(tier.body))}
           </div>
           {tier.seatLive && <FounderSeatLine />}
@@ -499,7 +523,7 @@ function TierStrip() {
 // The below-fold CTAs all route to real product surfaces (Forge → generate,
 // See Cartographer / pricing links → pricing, Browse the gallery → gallery), so
 // no onSignIn is needed here — the auth CTA lives only in the hero.
-export default function LandingBelowFold({ isMobile, onNavigate }) {
+export default function LandingBelowFold({ isMobile, onNavigate, signedIn = false }) {
   const pad = sectionPad(isMobile);
   const tail = creamTailFade(isMobile);
   // Pre-launch lockout (lib/launchGate.js): See Cartographer is the landing's one
@@ -530,7 +554,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
         <Waypoint pill={tl('forge.waypoint')} />
         <div style={twoColGrid(28)}>
           <div style={panelStyle}>
-            <h2 id="sf-forge-title" style={h2Style(isMobile)}>{tl('forge.h2')}</h2>
+            <h2 id="sf-forge-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('forge.h2'), true)}</h2>
             <p style={proseStyle}>{tl('forge.body')}</p>
             <p style={{ ...proseStyle, fontStyle: 'italic', fontSize: FS['16'], color: SECOND, marginBottom: SP.xl }}>
               {tl('forge.axiom')}
@@ -544,10 +568,13 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                 top, one at the end), so the promise and its disclosure now stand
                 as one block — which is what they always were. Always visible: no
                 cap, no state, no hover, same understated idiom as §03's aiNote. */}
-            <p style={{ margin: 0, fontFamily: sans, fontSize: FS.sm, fontWeight: 800, color: SECOND }}>
-              {tl('forge.micro')}
-            </p>
-            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>
+            {/* "No account needed" is untrue of a member: not drawn on the signed-in face (T-45 point 2 (d)). */}
+            {signedIn ? null : (
+              <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>
+                {tl('forge.micro')}
+              </p>
+            )}
+            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
               {tl('forge.ceiling')}
             </p>
           </div>
@@ -590,7 +617,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2')}</h2>
             <p style={{ ...proseStyle, margin: 0 }}>{tl('voice.body')}</p>
             {/* AI disclosure: upfront, deliberately understated (owner). */}
-            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>
+            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
               {tl('voice.aiNote')}
             </p>
           </div>
@@ -604,14 +631,6 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                 beside its sibling ForgeExactButton, which already carries this chunk's
                 store and notice imports, so this section gains no module of its own. */}
             <VoiceNarrateButton onNavigate={onNavigate} />
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => onNavigate('pricing')}
-              style={{ ...capsLink }}
-            >
-              {tl('voice.pricingLink')}
-            </Button>
           </div>
         </div>
       </section>
@@ -628,7 +647,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
         <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} markDoors={REALM_STOP_DOORS} />
         <div style={twoColGrid(28)}>
           <div style={panelStyle}>
-            <h2 id="sf-realm-title" style={h2Style(isMobile)}>{tl('realm.h2')}</h2>
+            <h2 id="sf-realm-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('realm.h2'), true)}</h2>
             {(doorClosed(DOOR.REALM) || doorClosed(DOOR.CUSTOM_CONTENT)) && (
               <p style={proseStyle}><UnderDevelopmentMark doors={REALM_STOP_DOORS} block /></p>
             )}
@@ -654,7 +673,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                   {tl('realm.cta')}
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
-                <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
+                <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
               </div>
             )}
           </div>
@@ -701,7 +720,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             fontWeight: 600, lineHeight: 1.15, color: PARCH,
           }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Button variant="primary" size="lg" onClick={() => onNavigate('generate')}>{tl('closer.cta')}</Button>
+            <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('generate')}>{tl('closer.cta')}</Button>
           </div>
         </div>
         <TierStrip />
