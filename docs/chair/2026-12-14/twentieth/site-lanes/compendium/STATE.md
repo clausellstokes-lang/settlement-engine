@@ -337,6 +337,65 @@ unit), `institutionLabelSeam.census` 2, `proseNumerics` 3, `houseDescReadCensus`
 `rawColorLiteral` unmoved (the chips' inks were the data's, no literal here). eslint on the changed files: exit 0. No
 line under the security folder changed.
 
+### OPERATIONS (`/compendium/operations`): BUILT (SITE-PAGE COMPENDIUM 13)
+
+MEASURED FIRST (T-50 point 3 (d) (ii)): `RegistryHubs.jsx` is imported by `CompendiumPanel.jsx` alone in `src`
+(`registrySlug.js` names it in a comment; four tests import its hubs; `tests/helpers/doorSites/guide.js` lists its Living
+World mark). No other page draws it; no other page moved. The lane's file, the panel's filter and
+`underDevelopmentOperations.js` byte-equal to the join's `997fec696` (`git diff`, empty).
+THE FORM (`OperationsHub` in `RegistryHubs.jsx`; the roll of `CompendiumRoll.jsx`): the anchor `operations` an empty
+mark at the body's top (`cx-anchor`, as Calamity's); the page's line and the read-propose-write line each a note (the
+boxed line's gold rule gone, its three bold words kept); the count line the lead ("78 operations · 70 pure-UI actions
+exempt", the count bold); the class buttons kept (`cx-filters`, pressed state); the legend kept (each class word bold,
+its meaning, then the scope line); the "Show keys" toggle kept (`cx-filters`; both hubs share it); an index of its
+classes (spoken label "Operations by class": AN ADDED SPOKEN LABEL, for the owner's veto); each class (canon, macro,
+mechanical) a head (`class-<word>`) and a roll of its operations, each row at its address `op-<key>` (where the global
+search lands), folding its description, its key, scope and receipt when the keys are shown (`data-key`, one line each),
+and "reversible" or "one-way". The cards' grid, edges and class stripes, the class tags and their inks, the chips'
+grounds and the small sizes gone (the roll's one ink). The panel passes the section's search to `OperationsHub`.
+`REBUILT_SECTIONS.operations` (the reading sheet; no deck). NO WORD CHANGED.
+CHOICES TAKEN under N-96 (b), the chair's to strike: (1) THE COUNT LINE'S PER-CLASS TALLY ("canon 5", "macro 14",
+"mechanical 59", each a tag and its figure) NOW STANDS IN THE INDEX, each class word with its count, as the
+Institutions page counts its classes; the count line keeps the total and the exempt figure. (2) THE ROWS STAND UNDER
+THEIR CLASS HEADS (on the join, one grid in the registry's order, each card tagged with its class); the class word is
+the head, no longer a tag on each card. (3) "reversible" or "one-way" is the fold's last line, not printed on the
+closed row (a fact on the row would need a head word the page never printed).
+THE SEARCH: an operation (within the pressed class, as before) when the text its card printed (its label, its class,
+its key when shown, its description, its scope and receipt when shown, then "reversible" or "one-way", joined as the
+browser joined them) holds the typed string, as the panel's in-place filter kept or hid each card.
+MEASURE, by execution (the scratch case, both with the keys hidden and shown, and the class "mechanical" pressed with
+"event" typed; the base `f68361028`):
+| Word | Keys hidden: base, this tree | Keys shown: base, this tree | Equal as sets |
+|---|---|---|---|
+| (none) | 78, 78 | 78, 78 | yes (the order moves to the class heads) |
+| canon | 10, 10 | 10, 10 | yes |
+| macro | 14, 14 | 14, 14 | yes |
+| mechanical | 59, 59 | 59, 59 | yes |
+| event | 6, 6 | 7, 7 | yes |
+| undo | 3, 3 | 3, 3 | yes |
+| one-way | 61, 61 | 61, 61 | yes |
+| reversible | 17, 17 | 17, 17 | yes |
+| save | 20, 20 | 46, 46 | yes |
+| receipt | 0, 0 | 78, 78 | yes |
+| scope | 0, 0 | 78, 78 | yes |
+| applyevent | 0, 0 | 2, 2 | yes |
+| the | 60, 60 | 60, 60 | yes |
+| settlement | 37, 37 | 37, 37 | yes |
+| zzz | 0, 0 | 0, 0 | yes |
+| "mechanical" pressed, "event" | | 1, 1 | yes |
+RED FIRST: two new cases in `compendiumGrammar.test.jsx` ("the Operations section on the Institutions page's pattern":
+the form with the keys hidden and shown; the search pinned to fourteen probes, rows open, counts equal to rows): RED 2
+of 2 at `f68361028` (a scratch worktree outside the repository with the test file alone copied in); GREEN 33 of 33
+after. PLANT (the printed text read without the keys when they are shown): RED 1; restored, sha256 equal
+(`e6f77f31...37a2`).
+Gates by name (21 files: every test naming `RegistryHubs`, either hub or the page, with `compendiumEntryCensus`,
+`rawColorLiteral`, `presumedThings.walker`, `slugifyIdiomBaseline`, `phoneChromeFloor.census`, `proseNumerics`,
+`houseDescReadCensus`, `doorSites.walker`, `institutionLabelSeam.census`, `finalLinesPrintGate.walker`,
+`copyCorruption`): green but the join's own, none naming a Compendium file: `phoneChromeFloor.census` 2 (the
+`/compendium` row 179 to 172 by this unit, banked; its liveness case 1,848 against 2,000), `institutionLabelSeam` 2,
+`proseNumerics` 3, `houseDescReadCensus` 1 (20 against 19), `doorSites.walker` 1. `rawColorLiteral` 1083 to 1076,
+banked. eslint on the changed files: exit 0. No line under the security folder changed.
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
@@ -363,6 +422,9 @@ line under the security folder changed.
 | `tests/lint/.prose-numerics-baseline.json`, `CatalogHubs.jsx` `{b.scale}` (COMPENDIUM 12) | line 46 | line 36 | the line re-addressed, the line read unchanged |
 | `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 13) | floored 180 | floored 179 | the Neighbours section's one floored size (the relationship chip) |
 | `CatalogTabs.jsx`, Neighbours (COMPENDIUM 13) | an unheaded list of chips; one heading | no index (one head); the types a class without a head under the lead, which carries `neighbours` | A CHOICE TAKEN under N-96 (b), the chair's to strike |
+| `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 13) | floored 179 | floored 172 | the Operations section's seven floored sizes left with its cards and count line |
+| `tests/lint/rawColorLiteral.test.js` (COMPENDIUM 13) | 1083 | 1076 | the three class inks and the receipt and undo chips' four inks and grounds |
+| `RegistryHubs.jsx`, Operations (COMPENDIUM 13) | one grid of tagged cards; the tally on the count line; undo on the card | a head and roll a class; the tally in the index; undo the fold's last line | CHOICES TAKEN under N-96 (b), the chair's to strike |
 | `tests/ui/compendiumGrammar.test.jsx` (the inline arm's skip) | the launch pill | the launch pill and the door's mark in its place | the join's ONE DOOR, ONE MARK; a CHOICE TAKEN under N-96 (b), the chair's to strike |
 
 ## FOR THE JOINER (the meeting rule of T-45 point 2 (b))
@@ -376,7 +438,7 @@ files of the Compendium: its slice is to be met against this lane's form by file
 
 DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates and cures, `1a72dfb64`), unit 4's
 Economy (`2c5ca30d0`, COMPENDIUM 11), Powers (`ba6262d92`, COMPENDIUM 12), Magic and Religion (`a4bbcdef1`), Stress (`549dd1f8f`) and Calamity (`c93a5b022`, COMPENDIUM 12);
-Neighbours (SITE-PAGE COMPENDIUM 13, the commit carrying this line). SITE-PAGE COMPENDIUM 12 CLOSED at its line; SITE-PAGE
+Neighbours (`f68361028`, SITE-PAGE COMPENDIUM 13); Operations (COMPENDIUM 13, the commit carrying this line). SITE-PAGE COMPENDIUM 12 CLOSED at its line; SITE-PAGE
 COMPENDIUM 13 holds the lane from `c93a5b022`. The lane's tip is read from `git ls-remote origin
 lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
@@ -403,8 +465,11 @@ NEXT, in order:
    repository spreading `vite.config.js`, `root` the repository, `server.fs.allow` the scratch, `test.dir` the scratch,
    the repository's `node_modules` linked into the scratch; the base's page equal to the join's by `git diff`, so the
    lane's tip before the unit stands as the join); a plant; the census green; the counts it moves banked and listed):
-   NEIGHBOURS is BUILT (above). NEXT: OPERATIONS and LIVING WORLD (`OperationsHub`, `SystemsHub` in `RegistryHubs.jsx`, the lane's by T-50
-   point 3 (d) (ii): measure first who else imports it, the Guide's doors may), then THE A TO Z. A section that will
+   NEIGHBOURS and OPERATIONS are BUILT (above). NEXT: LIVING WORLD (`SystemsHub`, the same file; its in-place filter
+   on the join: the variables, systems and goals grids each narrowed card by card; the pressures block (its card and
+   its grid, two children) kept or hidden WHOLE; the presets and the remnants rows each by its own text; the "Show
+   keys" state changes each card's text; its lead keeps the Realm's mark, which `doorsGuideRegistryHubs` and the door
+   walker read), then THE A TO Z. A section that will
    not take the pattern is a STOP with its name and one proposal.
    LESSONS OF COMPENDIUM 12, for each section: (a) the scratch measure renders `CompendiumPanel` standalone at the
    section's slug, types each word into `input.cx-search`, and lists every shown row's name (new form:

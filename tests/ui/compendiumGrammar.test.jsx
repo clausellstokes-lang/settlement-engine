@@ -719,3 +719,69 @@ describe('the Neighbours section on the Institutions page\'s pattern', () => {
     }
   });
 });
+
+// ============================================= THE OPERATIONS SECTION (SITE-PAGE COMPENDIUM 13) ====
+// On the Institutions page's pattern: the page's two lines as notes and its count line as the lead; the class buttons,
+// the legend and the keys' toggle kept; an index of its classes; each class (canon, macro, mechanical) a head and a roll,
+// each operation at its address (`op-<key>`) folding its own words. No word moves. UNDER A SEARCH the rows shown are the
+// rows the page showed before its rebuild (measured by execution at the lane's tip `f68361028`, whose Operations page is
+// the join's `997fec6966`'s), as sets: the rows now stand under their class heads.
+describe('the Operations section on the Institutions page\'s pattern', () => {
+  afterEach(() => cleanup());
+  const page = () => render(<CompendiumPanel standalone routeSection="operations" />).container;
+  const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
+  const rowsUnder = (h) => [...h.parentElement.querySelectorAll(':scope > ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
+  const shownIds = (root) => [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl).map((li) => li.id);
+
+  it('the notes, the lead, the buttons, the legend, the toggle; an index; a head and a roll a class, each row at its address', async () => {
+    const { shownOperations } = await import('../../src/lib/underDevelopmentOperations.js');
+    const OPS = shownOperations(CD.operations.entries);
+    const c = page();
+    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    const root = c.querySelector('[data-compendium-filter-root]');
+    expect(root.querySelectorAll('[id="operations"]')).toHaveLength(1);
+    expect(root.querySelector('.cx-lead p').textContent).toBe(`${OPS.length} operations · ${CD.operations.exemptCount} pure-UI actions exempt`);
+    expect([...root.querySelectorAll('.cx-filters button')].map((b) => b.textContent)).toEqual(['All', 'canon (5)', 'macro (14)', 'mechanical (59)', 'Show keys']);
+    const ix = root.querySelector('nav.sg-index');
+    expect(ix.getAttribute('aria-label')).toBe('Operations by class');
+    const heads = [...root.querySelectorAll('section > h2')];
+    expect(heads.map((h) => h.textContent)).toEqual(['canon', 'macro', 'mechanical']);
+    expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
+    heads.forEach((h, i) => {
+      const want = OPS.filter((o) => o.klass === h.textContent);
+      expect(ix.querySelectorAll('.cx-count')[i].textContent).toBe(String(want.length));
+      expect(rowsUnder(h).map((li) => [li.id, li.querySelector('.cx-name').textContent, [...li.querySelectorAll('.cx-body p')].map((p) => p.textContent)]))
+        .toEqual(want.map((o) => [`op-${o.opType.toLowerCase()}`, o.label, [o.description, o.undoToken ? 'reversible' : 'one-way']]));
+    });
+    expect(root.querySelector('[data-key]')).toBeNull();
+    fireEvent.click([...root.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
+    const first = root.querySelector('#op-applyevent');
+    expect([...first.querySelectorAll('.cx-body p')].map((p) => p.textContent)).toEqual([OPS[0].description, 'applyEvent', 'scope: save', 'receipt: eventLog-entry', 'reversible']);
+    expect(ownInlineBreaches(root)).toEqual([]);
+  });
+
+  it('under a search, shows exactly the rows the page showed before its rebuild, open, its counts equal to its rows', () => {
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    const before = {
+      canon: 10, macro: 14, event: 6, undo: ['op-applyevent', 'op-undolastevent', 'op-applyeventbatch'], reversible: 17,
+      save: 20, receipt: 0, applyevent: 0, the: 60, settlement: 37,
+    };
+    const check = (want, q) => {
+      const root = c.querySelector('[data-compendium-filter-root]');
+      const ids = shownIds(root);
+      if (Array.isArray(want)) expect(ids, q).toEqual(want); else expect(ids.length, q).toBe(want);
+      expect([...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl).every((li) => li.querySelector('details').open), `${q}: rows open`).toBe(true);
+      for (const a of root.querySelector('nav.sg-index').querySelectorAll('a')) {
+        const h = root.querySelector(`[id="${a.getAttribute('href').slice(1)}"]`);
+        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+      }
+    };
+    for (const [q, want] of Object.entries(before)) { fireEvent.change(field, { target: { value: q } }); check(want, q); }
+    fireEvent.change(field, { target: { value: '' } });
+    fireEvent.click([...c.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
+    for (const [q, want] of Object.entries({ event: 7, save: 46, receipt: 78, applyevent: ['op-applyevent', 'op-applyeventbatch'] })) {
+      fireEvent.change(field, { target: { value: q } }); check(want, `keys shown, ${q}`);
+    }
+  });
+});

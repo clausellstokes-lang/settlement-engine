@@ -11,10 +11,11 @@
  */
 
 import { useState, useMemo } from 'react';
-import { GOLD, GOLD_TXT, INK, MUTED as MUT, SECOND as SEC, BORDER as BOR, serif_, sans, FS, swatch } from '../theme.js';
+import { GOLD, GOLD_TXT, INK, MUTED as MUT, SECOND as SEC, BORDER as BOR, serif_, sans, FS } from '../theme.js';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug, ANCHOR_SCROLL_MARGIN } from './registrySlug.js';
-import { Tag, Card } from './primitives.jsx';
+import { Card } from './primitives.jsx';
+import { SectionIndex, RollRow, classAnchor } from './CompendiumRoll.jsx';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -22,7 +23,6 @@ import { DOOR } from '../../lib/underDevelopment.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
-const KLASS_COLOR = { canon: '#8b1a1a', macro: '#3a1a7a', mechanical: '#6b5340' };
 const KLASS_MEANING = {
   canon: 'writes to your world’s canon',
   macro: 'orchestrates a batch of changes as one intent',
@@ -41,7 +41,7 @@ const SCOPE_MEANING = {
 // behind ONE toggle per page, labelled "Show keys"; the plain names and descriptions stay.
 function ShowKeysToggle({ on, onChange }) {
   return (
-    <div style={{ margin: '0 0 12px' }}>
+    <div className="cx-filters">
       <Button variant={on ? 'primary' : 'ghost'} size="sm" aria-pressed={on} onClick={() => onChange(!on)}>
         Show keys
       </Button>
@@ -49,9 +49,21 @@ function ShowKeysToggle({ on, onChange }) {
   );
 }
 
-export function OperationsHub() {
-  const mobile = useIsMobile();
-  // WHILE A DOOR IS SHUT ITS OPERATIONS DO NOT PRINT (N-122 point 5 (b)): the cards, the count and the class counts
+// The Operations page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 13; `CompendiumRoll.jsx`): the page's
+// two lines as notes; the count line as the lead; the class buttons, the legend and the keys' toggle kept; an index of
+// its classes (each class word with its count, which the count line's tally carried); each class (canon, macro,
+// mechanical) a head and a roll of its operations, each row at its address (`op-<key>`) folding its description, its
+// keys when shown, and whether it can be undone. The words as the page printed them. UNDER A SEARCH the rows shown are
+// the rows the page showed before its rebuild: an operation when the text its card printed (its label, its class, its
+// key when shown, its description, its scope and receipt when shown, then "reversible" or "one-way", joined as the
+// browser joined them) holds the typed string, as the panel's in-place filter kept or hid each card.
+const opPrinted = (o, keys) => [
+  o.label, o.klass, keys ? o.opType : '', o.description,
+  keys ? `scope: ${o.targetScope}` : '', keys ? (o.receiptRef ? `receipt: ${o.receiptRef}` : 'no receipt') : '',
+  o.undoToken ? 'reversible' : 'one-way',
+].join('');
+export function OperationsHub({ search = '' }) {
+  // WHILE A DOOR IS SHUT ITS OPERATIONS DO NOT PRINT (N-122 point 5 (b)): the rows, the count and the class counts
   // read the operations that print; they come back with the door (lib/underDevelopmentOperations.js).
   const ops = useMemo(() => {
     const entries = shownOperations(CD.operations.entries);
@@ -61,87 +73,66 @@ export function OperationsHub() {
   const [klass, setKlass] = useState('all');
   const [showKeys, setShowKeys] = useState(false);
   const filters = ['all', 'canon', 'macro', 'mechanical'];
+  const q = String(search || '').trim().toLowerCase();
   const shown = useMemo(
-    () => ops.entries.filter((o) => klass === 'all' || o.klass === klass),
-    [ops.entries, klass],
+    () => ops.entries.filter((o) => (klass === 'all' || o.klass === klass) && (!q || opPrinted(o, showKeys).toLowerCase().includes(q))),
+    [ops.entries, klass, q, showKeys],
   );
-  return (
-    <div id="operations" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-      <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.65, margin: '0 0 10px', fontFamily: sans, maxWidth: '40em' }}>
+  const classes = Object.keys(ops.byKlass).map((k) => ({ word: k, id: classAnchor(k), rows: shown.filter((o) => o.klass === k) })).filter((k) => k.rows.length);
+  const open = !!q;
+  return <>
+    <div id="operations" className="cx-anchor" />
+    <div className="sg-prose cx-note">
+      <p>
         Every operation: the complete list of ways your world can change, each with its class and
         whether it can be undone.
       </p>
-      <div style={{ borderLeft: `3px solid ${GOLD}`, paddingLeft: 12, margin: '0 0 12px', maxWidth: '40em' }}>
-        <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: 0, fontFamily: sans }}>
-          The AI works in three stages: an analyst
-          <strong style={{ color: INK }}> reads </strong> the state, a compiler
-          <strong style={{ color: INK }}> proposes </strong> a plan or prose, and only these operations
-          <strong style={{ color: INK }}> write</strong>. Read, propose, write.
-        </p>
-      </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginBottom: 12 }}>
-        <div style={{ fontSize: FS.sm, color: INK, fontWeight: 700, fontFamily: sans }}>
-          {ops.count} operations
-        </div>
-        <span style={{ color: MUT }}>·</span>
-        {Object.entries(ops.byKlass).map(([k, n]) => (
-          <span key={k} style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SEC, fontFamily: sans }}>
-            <Tag label={k} color={KLASS_COLOR[k] || GOLD} />{n}
-          </span>
-        ))}
-        <span style={{ color: MUT }}>·</span>
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUT, fontFamily: sans }}>{ops.exemptCount} pure-UI actions exempt</span>
-      </div>
-      <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginBottom: 12 }}>
-        {filters.map((f) => (
-          <Button key={f} onClick={() => setKlass(f)} variant={klass === f ? 'primary' : 'ghost'} size="sm" aria-pressed={klass === f}>
-            {f === 'all' ? 'All' : f}{f !== 'all' && ` (${ops.byKlass[f] || 0})`}
-          </Button>
-        ))}
-      </div>
-      {/* The klass + scope legends are ALWAYS visible: the default All view stamps a
-          klass tag and a scope on every card, so the tags cannot go undefined. */}
-      <div style={{ margin: '0 0 12px' }}>
-        {['canon', 'macro', 'mechanical'].map((k) => (
-          <div key={k} style={{ fontSize: proseFontSize(FS.xs, mobile), color: SEC, fontFamily: sans, lineHeight: 1.6 }}>
-            <Tag label={k} color={KLASS_COLOR[k] || GOLD} /> {KLASS_MEANING[k]}.
-          </div>
-        ))}
-        <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUT, fontFamily: sans, marginTop: 4 }}>
-          scope: save = {SCOPE_MEANING.save} · campaign = {SCOPE_MEANING.campaign} · global = {SCOPE_MEANING.global}.
-        </div>
-      </div>
-      <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: 6 }}>
-        {shown.map((o) => (
-          <div key={o.opType} id={`op-${slug(o.opType)}`}
-            style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN, border: `1px solid ${BOR}`,
-              borderLeft: `3px solid ${KLASS_COLOR[o.klass] || GOLD}`, padding: '8px 10px' }}>
-            {/* The legible, authored label headings the card; the raw camelCase
-                opType stays as a small monospace reference (the deep-link anchor
-                and the store-verb name). Then a plain description of what it does. */}
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 2 }}>
-              <span style={{ fontFamily: serif_, fontSize: FS.md, fontWeight: 700, color: INK, flex: 1 }}>{o.label}</span>
-              <Tag label={o.klass} color={KLASS_COLOR[o.klass] || GOLD} />
-            </div>
-            {showKeys && <code data-key="" style={{ display: 'block', fontFamily: 'monospace', fontSize: chromeFontSize(FS.xxs, mobile), color: MUT, marginBottom: 4 }}>{o.opType}</code>}
-            <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: SEC, lineHeight: 1.5, marginBottom: 6, fontFamily: sans }}>{o.description}</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, fontSize: chromeFontSize(FS.xxs, mobile), color: SEC, fontFamily: sans }}>
-              {showKeys && <span data-key="" style={{ background: `${GOLD}14`, padding: '1px 6px' }}>scope: {o.targetScope}</span>}
-              {showKeys && <span data-key="" style={{ background: o.receiptRef ? '#1a5a2814' : swatch['#E8E2D6'],
-                color: o.receiptRef ? '#1a5a28' : MUT, padding: '1px 6px' }}>
-                {o.receiptRef ? `receipt: ${o.receiptRef}` : 'no receipt'}
-              </span>}
-              <span style={{ background: o.undoToken ? '#1a3a7a14' : (swatch['#E8E2D6']),
-                color: o.undoToken ? '#1a3a7a' : MUT, padding: '1px 6px' }}>
-                {o.undoToken ? 'reversible' : 'one-way'}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
-  );
+    <div className="sg-prose cx-note">
+      <p>
+        The AI works in three stages: an analyst
+        <strong> reads </strong> the state, a compiler
+        <strong> proposes </strong> a plan or prose, and only these operations
+        <strong> write</strong>. Read, propose, write.
+      </p>
+    </div>
+    <div className="sg-prose cx-lead">
+      <p><strong>{ops.count}</strong> operations · {ops.exemptCount} pure-UI actions exempt</p>
+    </div>
+    <div className="cx-filters">
+      {filters.map((f) => (
+        <Button key={f} onClick={() => setKlass(f)} variant={klass === f ? 'primary' : 'ghost'} size="sm" aria-pressed={klass === f}>
+          {f === 'all' ? 'All' : f}{f !== 'all' && ` (${ops.byKlass[f] || 0})`}
+        </Button>
+      ))}
+    </div>
+    {/* The klass + scope legends are ALWAYS visible: every class is a head and every row may show its scope,
+        so the words cannot go undefined. */}
+    <div className="sg-prose cx-note">
+      {['canon', 'macro', 'mechanical'].map((k) => (
+        <p key={k}><strong>{k}</strong> {KLASS_MEANING[k]}.</p>
+      ))}
+      <p>
+        scope: save = {SCOPE_MEANING.save} · campaign = {SCOPE_MEANING.campaign} · global = {SCOPE_MEANING.global}.
+      </p>
+    </div>
+    <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
+    <SectionIndex label="Operations by class" items={classes.map((k) => ({ id: k.id, word: k.word, count: k.rows.length }))} />
+    {classes.map((k) => (
+      <section key={k.id}>
+        <h2 id={k.id}>{k.word}</h2>
+        <ul className="cx-roll">
+          {k.rows.map((o) => (
+            <RollRow key={o.opType} id={`op-${slug(o.opType)}`} name={o.label} open={open}>
+              <p>{o.description}</p>
+              {showKeys && <p data-key=""><code>{o.opType}</code></p>}
+              {showKeys && <p data-key="">scope: {o.targetScope}</p>}
+              {showKeys && <p data-key="">{o.receiptRef ? `receipt: ${o.receiptRef}` : 'no receipt'}</p>}
+              <p>{o.undoToken ? 'reversible' : 'one-way'}</p>
+            </RollRow>))}
+        </ul>
+      </section>))}
+  </>;
 }
 
 // ── THE LIVING WORLD — the causal substrate, pressures, systems, presets ──────

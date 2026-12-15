@@ -106,4 +106,5 @@ export const REBUILT_SECTIONS = {
   stress: { reading: true },
   calamity: { reading: true },
   neighbours: { reading: true },
+  operations: { reading: true },
 };
