@@ -11,7 +11,8 @@ before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and sha
 - UNIT 1, THE BASE (07:13 to 07:16 UTC): DONE, sent. `npm ci` 0; typecheck:ratchet 0 (167 of 167), typecheck:domain:strict 0 (1113
   of 1113), lint 0. The base's figures and reds are DRAFT ACTIONS 2's below (COMMON point 16 (d)).
 - UNIT 2, THE MERGE OF THE BOOKMARKS' LANE: DONE (below), the merge `f6fa70444` and its meeting cures `292ac7cdb`.
-- NEXT: unit 3 (the card of next steps at the left foot when the bookmarks stand at the right), then the RESUME PLAN's order.
+- UNIT 3, THE CARD OF NEXT STEPS AT THE LEFT FOOT WHEN THE BOOKMARKS STAND AT THE RIGHT: DONE (below).
+- NEXT: the RESUME PLAN's order from its (b).
 
 ## UNIT 2, THE MERGE (07:16 to 07:45 UTC)
 - `lane/first-screen-2026-12-14` at its closing tip `011abfc9c10241dec92700b147833ea16640c641`, read by name; git's own merge, a
@@ -52,6 +53,28 @@ before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and sha
   lane's unit 4 reaches it, the saved page's bar (`organic/DossierBar.jsx`, `dossierBar.css`). This lane's own conflict resolution
   in `DossierRail.jsx` above is the one the joiner takes.
 
+## UNIT 3, THE CARD AT THE OPPOSITE CORNER (07:46 to 07:59 UTC; T-44 point 2 (d))
+- THE MEASURE: the card (`src/components/PostGenCoach.jsx`, lazy) is the corner card from 1,024 up, `position: fixed` at `right:
+  CORNER` and the walker's one lifted `bottom`, until the reader drags it, after which it stands at the reader's place (its own
+  memory). Below 1,024 it is not the corner card. The side setting is the store's `bookmarksSideOf(displayPrefs)`, the one the box
+  reads.
+- THE BUILD (`PostGenCoach.jsx` alone, its place alone): the setting read by the same reader; with the bookmarks at the right the
+  undragged corner card's side is `left: CORNER`, else `right: CORNER` as before; `bottom` unchanged (the walker's one lifted site
+  stands). A dragged card keeps the reader's place. Its size, words, step, count and dismissed state do not move.
+- RED FIRST: `e2e/draft-card-corner.spec.js` (new): a made draft, a free maker, at 1,280, 1,440 and 1,920, scrolled to the head
+  and the middle, both settings: at the left the card at the lower right (today's); at the right its left edge at the same
+  distance from the window's left, clear of the box, its foot, size and words (the town's name masked) equal to the left's;
+  positive controls: the card drawn, the box at the sheet's right. At 390 the card the same under both settings. RED on unit 2's
+  tip at all three desks (at 1,280 the card lay under the box), GREEN at 390 before and after; GREEN after, 4 of 4. The merge's
+  red (c) (`dossier-bookmarks-box` right side, made, at 1,920) GREEN after. THE PLANT: the side's condition out: red at 1,440;
+  out, sha256 `2fd64667017af09551d5b778ff05b79f02730b77df48256dae607c54d0b284a9` equal.
+- READ: postGenCoach, wizardNextSteps and the four walkers that read the card's file (bottomAnchoredChrome, guidanceOrigin,
+  uiA11yContract, lucideTotality): 112 of 112.
+- FIRST PAINT (the masked proof): 1,308,403 / 411,580 / 344,443 against unit 2's 1,308,403 / 411,598 / 344,580: RAW EQUAL, BOTH
+  COMPRESSED FIGURES FALL (FOR THE ONE SIGNING, not taken again). The masked closure differs in one export list of the entry alone:
+  the same 349 names under aliases in another order; with the export lists set aside the eight files are byte-equal.
+- WHAT A READER MEETS (no word changes): with the bookmarks at the right, the card of next steps stands at the window's lower left.
+
 ## RESUME PLAN (DRAFT ACTIONS 3's; a successor on another account starts here alone)
 1. Read COMMON-TWENTIETH.md, `prompts/START-DRAFT-ACTIONS-3.txt` (and through it `-2` and `-1`) on `lane/chair-2026-11-08`, the
    chair's T-25 points 2 and 3, T-32 points 3 and 4, T-38, T-42 point 5 (c), T-43 points 1 and 2 (a), T-44 points 2 and 4, T-45,
@@ -60,9 +83,7 @@ before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and sha
    `executablePath /opt/pw-browsers/chromium`, traces off, one worker, `outputDir` in scratch; the server `npm run dev -- --mode e2e
    --port 5173 --strictPort`.
 3. THE UNITS LEFT, IN THIS ORDER, each its own commit, pushed alone, one line to the chair:
-   (a) UNIT 3: THE CARD OF NEXT STEPS AT THE LEFT FOOT WHEN THE BOOKMARKS STAND AT THE RIGHT (T-44 point 2 (d)); at the left it
-       stands where it stands. Red first by a browser case at 1,280, 1,440, 1,920 and 390 (the merge's red (c) above among them);
-       one plant. Its size, words, step, count and dismissed state do not move.
+   (a) UNIT 3: DONE (above).
    (b) UNIT 4, DRAFT ACTIONS 2's items in its order: the name and its line on both faces (its plan's (b)); the saved state's mark
        (its (c)); ONE CARD AT THAT CORNER AT A TIME (its (d)).
    (c) THE PLAIN PASS (T-46 point 2, T-47 point 2): one table of every sentence, label and line of the app's own that the box's
@@ -74,6 +95,16 @@ before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and sha
    (d) PICTURES by T-32 point 3 (at most four, the new form only, the site's faces asserted by the names `src/index.css` gives
        them); `OLD-NEW.md` in this folder in words (DRAFT ACTIONS 2's list in its plan's (g), and what this seat adds).
    (e) THE CLOSE: this file whole; one line `DRAFT ACTIONS 3 BUILT <sha>` or `DRAFT ACTIONS 3 STOP <where>`.
+
+## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 3
+- The choice of reading (N-96 (b)), unit 3: the card takes the opposite corner BY THE SETTING, wherever it is the corner card
+  (from 1,024 up), and not only where the box stands (from 1,280 up): the card's file reads the setting the box reads and repeats
+  no threshold of the frame's; between 1,024 and 1,279, where the box is the docked row, the card stands at the lower left under
+  the right setting.
+- Unit 2: two specs of the bookmarks' lane re-aimed by the place alone (old beside new in unit 2 above).
+
+## FOR THE ONE SIGNING (DRAFT ACTIONS 3)
+- First paint, unit 3: gzip 411,598 -> 411,580, Brotli 344,580 -> 344,443 (raw 1,308,403 equal): falls, not taken again.
 
 # DRAFT ACTIONS 2's RECORD (closed; history)
 

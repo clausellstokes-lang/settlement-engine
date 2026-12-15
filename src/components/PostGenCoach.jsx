@@ -93,6 +93,7 @@
 import { useState } from 'react';
 import { ChevronRight, ChevronLeft, Check } from 'lucide-react';
 import { useStore } from '../store/index.js';
+import { bookmarksSideOf } from '../store/displayPrefsSlice.js';
 import { t } from '../copy/index.js';
 import {
   GOLD, INK, BODY, MUTED, BORDER, CARD, CARD_HDR, sans, serif_, FS, SP, PAGE_MAX,
@@ -135,6 +136,7 @@ const POS_KEY = `${guidanceDismissalKey(WHISPER_ID)}:pos`;
 export default function PostGenCoach() {
   const mobile = useIsMobile();
   const settlement = useStore(s => s.settlement);
+  const bookmarksRight = useStore(s => bookmarksSideOf(s.displayPrefs)) === 'right';
   // The save step's framing reads the same save/auth state the pure builder uses.
   const canSave = useStore(s => s.canSave());
   const authTier = useStore(s => s.auth?.tier);
@@ -290,11 +292,13 @@ export default function PostGenCoach() {
     // Once dragged, the card is placed by its top-left; until then it keeps the lifted
     // corner anchor. Two literals on purpose: the bottom-anchored-chrome walker reads the
     // second as this file's one LIFTED site.
+    // WITH THE BOOKMARKS AT THE RIGHT the corner is the lower left, so that the card never lies under their box (the chair's
+    // T-44 point 2 (d)); its size, words, step and height above the foot do not move.
     const anchor = pos
       ? { position: 'fixed', left: pos.left, top: pos.top }
       : {
         position: 'fixed',
-        right: CORNER,
+        ...(bookmarksRight ? { left: CORNER } : { right: CORNER }),
         bottom: aboveFooter(aboveBottomNav(CORNER)),
       };
     // Drag by the header, with pointer events (mouse and touch alike). A press that
