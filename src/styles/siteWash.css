@@ -116,6 +116,9 @@
    and across the foot, so the paper costs the same on a card of one screen and of eight. */
 .page-wash[data-sheet="dossier"] .dossier-ground {
   border-image: var(--wash-paper) var(--wash-paper-slice) / var(--wash-paper-band) / var(--wash-paper-reach) round;
+  /* ONE SHEET (below): the paper's sides begin 4 px under the dark bar's foot (`--sheet-dark-h`, the bar's foot below the
+     card's top, handed by organic/DossierBar.jsx; none where the bar stands above the card), where the dark's own end */
+  border-image-width: calc(var(--sheet-dark-h, 0px) + 4px) var(--wash-paper-sides);
 }
 /* The page's foot: room after the page's last line for the paper's foot band and the wash's own strip of painting
    before the footer (2's --wash-fband), so that at the page's end the paper dissolves wholly into the picture. The
@@ -128,17 +131,17 @@
 @media (max-width: 600px) {
   .page-wash[data-sheet="dossier"] main#main-content::after { height: calc(var(--wash-db) + 36px); }
 }
-/* THE DARK BARS FADE TOO (the owner's word of 2026-12-15, "why is hte black bar exempt from the fade? that should also
-   fade as well"; the twentieth chair's T-46 point 3 (f) and T-49 point 9 (a); DOSSIER GROUND 5). The bar at a
-   settlement's head, a saved or shared page's (`.lk-db`, organic/DossierBar.jsx) and a made draft's
-   (generate/WizardOutputToolbar.jsx), each marked `data-dark-bar`, keeps its place, its height, its tone, its words and
-   its controls, and lays its own ground aside here (`--dark-bar-paint`, `--dark-bar-shadow`, which each bar reads with
-   its own as the fallback). Its ground (`--dark-bar-ground`, the bar's own) is drawn behind it as one layer past its
-   box, through the generated mask `--wash-bar`: its ends dissolve inside the paper's band and are gone before the
-   paper's half-strength line, so the dark never stands on the bare picture; its head dissolves upward with a wandering
-   line; its foot melts into the paper; no cast shadow. Every word and control stands on the full dark. The layer makes
-   the bar a group of its own (so it lies over the card's paper and under the bar's words), and where the bar stands
-   inside the card the card's clip gives the head its room. */
+/* ONE SHEET, ONE OUTLINE (the owner's words of 2026-12-15: "The black back and the paper should be considered one and the
+   same ... rather consider it all the same paper (fade included) where the black bar is simply turned black continuous and
+   seamless"; the twentieth chair's ruling to DOSSIER GROUND 6, points 2 and 3). The bar at a settlement's head, a saved or
+   shared page's (`.lk-db`, organic/DossierBar.jsx) and a made draft's (generate/WizardOutputToolbar.jsx), each marked
+   `data-dark-bar`, keeps its place, its height, its words and its controls, has no outline, mask or fade of its own, and
+   lays its own ground aside here (`--dark-bar-paint`, `--dark-bar-shadow`, which each bar reads with its own as the
+   fallback). THE SHEET'S TOP BAND is the dark: the image `--wash-dark` (generated: the dossier's one outline and noise, its
+   top slice alone, turning to the paper's tone in its last rows), drawn as the bar's layer over the card's width from the
+   bar's top to 4 px under its foot (where the paper's sides begin, above), its head band dissolving above the bar's top
+   and its two ends dissolving by the paper's own sides, no foot: from dark to paper no line. The layer makes the bar a
+   group of its own (so it lies over the card's paper and under the bar's words); the card's clip gives it its room. */
 .page-wash[data-sheet="dossier"] [data-dark-bar] { --dark-bar-paint: transparent; --dark-bar-shadow: none; isolation: isolate; }
 .page-wash[data-sheet="dossier"] .lk-db { position: relative; }
 .page-wash[data-sheet="dossier"] [data-dark-bar]::before {
@@ -146,12 +149,13 @@
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  inset: calc(0px - var(--wash-bar-dt)) calc(0px - var(--wash-bar-dr)) calc(0px - var(--wash-bar-fo)) calc(0px - var(--wash-bar-dl));
-  background: var(--dark-bar-ground);
-  -webkit-mask: var(--wash-bar) 0 0 / 100% 100% no-repeat;
-  mask: var(--wash-bar) 0 0 / 100% 100% no-repeat;
+  inset: 0 0 -4px;
+  border: 0 solid transparent;
+  border-image: var(--wash-dark) var(--wash-paper-slice) / var(--wash-dark-band) / var(--wash-dark-reach) round;
 }
-.page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]) { overflow-clip-margin: var(--wash-bar-dt); }
+/* a saved or shared page's bar stands inside the card's one-pixel edge: its layer takes the card's own width */
+.page-wash[data-sheet="dossier"] .lk-db::before { inset: -1px -1px -4px; }
+.page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]) { overflow-clip-margin: var(--wash-dark-clip); }
 @media (min-width: 80rem) {
   /* where the box stands the card clips its height alone (organic/dossierRail.css), and a clip on one side only takes no
      margin: there it does not clip its height while it holds the bar */

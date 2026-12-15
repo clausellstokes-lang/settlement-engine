@@ -2,6 +2,180 @@
 
 Each successor writes its part first; the earlier seats' parts stand below, unchanged, as their record.
 
+## DOSSIER GROUND 6
+
+Brief: the seating message (its point 5: THE BAR'S NEW FORM, the chair's six points, word for word in DOSSIER GROUND 5's
+RESUME PLAN point 2 below; built as two units, A then B); `prompts/START-SUCCESSOR.txt` on the record at `e773c8ee`
+(sha256 `53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`), and through it DOSSIER GROUND 5's start
+file and those it points to.
+
+### UNIT 0: THE BASE (09:55 UTC on 2026-12-15)
+
+The lane's tip read by name, `955cb83e064270c2bbebf769178205150ad4f20a`, equal letter for letter to the seating message;
+`npm ci` 0. The base figures are DOSSIER GROUND 5's (COMMON point 16 (d)).
+
+### UNIT A: THE BAR NO LONGER STICKS (the chair's point 1 and case (a)), 09:59 to 10:16 UTC
+
+MEASURED: the made draft's bar (`WizardOutputToolbar.jsx`) was `position: sticky; top: HEADER_H; z-index: 40`, and on a
+phone hid on scroll (slid up 140 per cent and turned invisible past 96 px); the saved and shared pages' bar (`.lk-db`,
+`DossierBar.jsx`) stands in the card's flow and already scrolled with the page.
+THE CURE, `WizardOutputToolbar.jsx` alone: `position: 'relative', zIndex: 40` (in flow; the layer kept so its "⋯" menu
+opens over the dossier and the header, z 50, wins as the page scrolls under it); the phone's hide on scroll LEAVES with
+its state, its effect and its focus hook (it belonged to the pinned state, and an in-flow bar that hid would vanish
+while still on screen); `HEADER_H` no longer imported; comments only otherwise. No word, no control, no height moves.
+Unit 2's mask stands for the moment, as ruled.
+RED FIRST: `e2e/dossier-bar-scrolls.spec.js` (new, case (a)): made, saved and shared at 1,440, 1,920 and 390; at scroll 84
+and 300 the bar's top is its rest top less the scroll and it is visible. RED ON THE BASE 3 of 9 (the made draft at each
+width; at 390 its top 23.4 where -10.8 was due); GREEN on the cure 9 of 9. THE PLANT (`position: 'sticky', top:
+'var(--sf-header-h)'` put back): the made cases 3 of 3 red; out, `WizardOutputToolbar.jsx` sha256
+`3f56242ccdaf156c4faeb8638f5789cfad500b876687b419f09208b79776f317` before and after (two long dashes of its comments then
+made colons: `536b6f15...2adc`, its unit case green again).
+BY NAME on the cure: `wizardOutputToolbar`, `arrowHeader`, `publicChromeFloor.census`, `dossierBookmarks`,
+`dossierRailLive`, `wizard.smoke`, `wizardBackOrigin`, `pdfCureRoutes3`: green; `phoneChromeFloor.census` 3 red, THE
+BASE'S OWN (run on the base's own worktree: the same 3, the same figures, 1920 walked, one unruled, 35 rows). Browser:
+`dossier-bar-scrolls` 9, `dossier-bar-fade` 6, `dossier-bookmarks-box` 9, `dossier-ground`, `frame-floating-panel`,
+`frame-ribbon-shut`, `dossier-box-outline`: 41 of 41. `e2e/arrow-header.spec.js`'s replaced case (below) is red on the
+base AND on the cure at its own first step, the Create hero's finder (`section[aria-label*="generator"]`, not found),
+before anything replaced: THE BASE'S OWN, not this lane's; its replaced part was proved green on a scratch copy (never
+committed) that reaches the draft by `ACTIONS.forgeTown`.
+LOOKED AT, the made draft's head at 1,440 by 900: at rest the bar stands above the paper with unit 2's own dark cloud,
+plainly a box apart from the paper below it (unit B's matter); at scroll 300 the bar is gone with the page and the
+header stands alone.
+THE BOX: `organic/DossierRail.jsx` pins the bookmarks' box under the foot of a sticky or fixed bar, else at
+`--lk-sl-dock`; on a made draft it now finds no pinned bar and pins at `--lk-sl-dock`, as on a saved page. No line of
+`DossierRail.jsx` changed; the box's place is DRAFT ACTIONS 4's.
+
+### UNIT B: ONE SHEET, ONE OUTLINE (the chair's points 2 to 5), 10:20 to 11:00 UTC
+
+MEASURED (1,440 and 390): the saved and shared bar stands inside the card's top, one pixel in; the made draft's bar stands
+ABOVE the card at the card's exact width (the card's top its foot). The card draws the paper as its border image, reaching
+no higher than the card (a 12 px head softening in its corners). Under every bar the search line starts 4 to 5 px below
+the bar's foot, and the bar's words end 12 to 13 px above it: the blend has about 14 px to live in.
+THE FORM. ONE OUTLINE, TWO IMAGES OF IT. The generator's `dossier` row grows a TOP SLICE (`top: 90` rows under its head
+band) and writes, from the same outline and the same noise, the paper's image with that slice CLEAR (`--wash-paper`) and
+the dark's image that is that slice ALONE (`--wash-dark`: the bar's dark, `ink-900`, turning to the paper's tone across
+its last `blend: 10` rows). Each bar draws `--wash-dark` as its layer (`[data-dark-bar]::before`, `src/styles/siteWash.css`
+section 6) over the card's width, from the bar's top to 4 px under its foot, the top slice stretched to that height, its
+head band dissolving above the bar's top and its ends dissolving by the paper's own side bands; the card's paper begins
+its sides exactly there (`border-image-width: calc(var(--sheet-dark-h, 0px) + 4px) var(--wash-paper-sides)`), so the
+paper's first side row is the dark's next row of one noise: one curve, NO PAPER UNDER THE DARK (no pale rim), no line from
+dark to paper. `--sheet-dark-h` (the bar's foot under the card's top, where the bar stands inside the card) is handed by
+`OutputContainer.jsx`, a ref callback with its own cleanup on the card (the bar's own module may hold no hook:
+`dossierBarLive`'s guard, not touched). The card's clip margin is the dark's farthest reach, `--wash-dark-clip` (this
+browser takes no calc there: measured, every calc or max computes to 0).
+UNIT 2 LEFT: the generator's `dossier-bar` row and every `--wash-bar*` variable; its layer's mask; its clip on
+`--wash-bar-dt`; `e2e/dossier-bar-fade.spec.js`. KEPT, so no line of the two shared bar files moves: `--dark-bar-paint`
+and `--dark-bar-shadow` (each bar lays its own ground aside on a settlement's page); `--dark-bar-ground` stays declared
+in `WizardOutputToolbar.jsx` and `dossierBar.css` and is no longer read here (FOR THE JOINER: dead on this lane; DRAFT
+ACTIONS 4's files).
+THE DOSSIER'S OUTLINE GROWS (point 2: old beside new): head band 12 -> 34 (phone 10 -> 27); the image 795 x 737 -> 795 x
+849 (phone 366 x 709 -> 366 x 816); its slice's top 12 -> 124 (phone 10 -> 117); the noise tile's top row 12 -> 124. The
+sides (92/100), the foot (129), the frequency and the seed unchanged. The eight other outlines byte-equal (only
+`wash-dossier.css` moved; `--check` OK, nine). The made draft's bar takes the flat dark (`ink-900`, the gradient's own
+dark end) on a settlement's page: point 3, "the sheet's own ground turned dark".
+RED FIRST: `e2e/dossier-sheet-head.spec.js` (new; it REPLACES `e2e/dossier-bar-fade.spec.js`): made, saved and shared at
+1,440, 1,920 and 390, the sheet read alone on white and on black: (b) along each side the half-strength line moves at
+the bar's foot no more than its own noise plus a pixel, and on the bar's rows the sheet's edge is dark; (c) the head's
+dissolve 8 px at the least (median) wandering 6 px at the least (4 on a phone), each end in the window 8 px at the least on
+every row; (d) down five columns clear of the words, words + 3 to the search line, the colour only lightens and no pixel
+carries half the change; (e) full dark 3 px round every word and control. RED ON TODAY'S TREE (`f1cbf44d`, its own
+worktree) 7 of 9 (the made draft at each width: the step at the foot; saved and shared at 1,440 and 1,920: the sheet's
+edge pale beside the bar); the two phones green there (the sheet's flat sides reach past the window). GREEN on the cure 9
+of 9. THE PLANT (`--wash-dark` struck from the layer): 3 of 3 red at 1,440; out, `src/styles/siteWash.css` sha256
+`b0f49d40586ba9fb44e74ac4edc378339a93907af56d232c45f87fdbf1e2d29c` before and after.
+BY NAME on the cure: `washOutlines` 40, `siteGrammarSheet`, `dossierBarLive`, `viewGrounds`, `washWrapper`,
+`wizardOutputToolbar`: 91 green, 2 skipped as written. Browser: `dossier-sheet-head` 9, `dossier-bar-scrolls` 9,
+`dossier-ground`, `dossier-box-outline`, `dossier-bookmarks-box`, `frame-ribbon-shut`, `frame-floating-panel`,
+`footer-strip-fade`: 50 of 50. The five cases that mount `OutputContainer.jsx` by name: 23 green, 1 red,
+`governmentNameTwinPage127` (dp-city-134, four Rumors lines), THE BASE'S OWN (red alike on today's tree's worktree).
+LOOKED AT, twice the density, the made draft's head at 1,440 by 900 at rest and a saved page's: the bar reads as the
+sheet's dark head, its top dissolving into the picture and its ends dissolving at the paper's own reach; no notch; at its
+foot dark turns to paper above the search line in about 10 px with no hairline. FOR THE CHAIR'S LOOK: on a light painting
+the cream band below the dark's end is faint against the picture, so the dark's end reads farther out than the paper's,
+though the outline is one (the pixel read); and on a phone the sheet's head wanders less (about one period of the
+outline's noise across 366 px). The box (saved page at 1,440) stands lower down its side and meets no bar there.
+
+### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 6
+
+- `tests/ui/wizardOutputToolbar.test.jsx`, cases asserting the pinned bar REPLACED (the chair's point 5): OLD 'sticks
+  flush below the painted header (its own length) under a lower z-index', 'mobile pins BELOW the slim app header so the
+  two stack (not under it)', 'mobile hide-on-scroll also hides the bar once its slide ends (the painted header is
+  see-through)'; NEW 'the head of the sheet, in flow: it neither sticks nor floats, under a lower z-index' (desk and
+  phone; z under 50 and over 35 kept) and 'a phone never hides or slides the bar on scroll (no pinned state)'. In 'caps
+  its OWN width ...' the same-node check `position` `sticky` re-aimed to `zIndex` `40`. The unused `HEADER_H` import
+  dropped.
+- `tests/components/arrowHeader.test.jsx`, the hang layer's source read of the toolbar's layer: OLD `/position: 'sticky',
+  top: HEADER_H, zIndex: (\d+)/`, NEW `/position: 'relative', zIndex: (\d+)/`; the comparison (35 under it) unchanged.
+- `e2e/arrow-header.spec.js`, REPLACED: OLD 'on a pinned dossier toolbar the Back button is painted over the feather'
+  (scrolled 600, read the toolbar pinned flush under the band); NEW 'on a dossier toolbar scrolling under the band the
+  Back button is painted over the feather' (scrolled until Back's middle is 6 px under the band; the pinned line gone).
+- `e2e/dossier-bookmarks-box.spec.js`, the made-draft case's finder of Create's bar: OLD Back's nearest sticky
+  ancestor; NEW Back's ancestor whose parent holds the card. Every check and tolerance unchanged.
+- `tests/components/publicChromeFloor.census.test.js`, the toolbar row's wording: OLD "the post-generate title strip
+  pinned above the dossier", NEW "the post-generate title strip at the dossier's head"; its counts unchanged.
+- A choice (COMMON point 16 (b)): the bar keeps `zIndex: 40` with `position: relative` (the cheaper of two readings:
+  without a layer its menu would open under the card).
+- Unit B, REPLACED (point 5): `e2e/dossier-bar-fade.spec.js` (six cases asserting the bar's own mask: its ends inside the
+  paper's band, its own head, its own foot melt, full dark round its words), NEW `e2e/dossier-sheet-head.spec.js` (nine
+  cases, (b) to (e) above; (e) carried over).
+- Unit B, `tests/build/washOutlines.test.js`, the dossier's geometry re-aimed to the grown outline: the noise tile's top
+  row and the slices' top OLD `p.dt`, NEW `p.dt + SETTINGS.dossier.top`; the cut OLD the core from row 0, NEW the top slice
+  and the core; the ring's case OLD 'the ring takes the head band from the corners ...', NEW 'the ring takes the top slice
+  ... the dark takes the same slice, its head band as its reach' (adds the dark image's size, noise and cut). No tolerance
+  moved.
+- Unit B, choices (COMMON point 16 (b)): the top slice 90 rows and the blend 10 (the stretch to a bar of 64 to 129 px
+  keeps the blend clear of the words: 8 to 14 px); a phone's head wander held at 4 px, not 6 (measured 5 at 390).
+
+### THE CLOSE (DOSSIER GROUND 6, about 280,000 of 300,000 by its own estimate, at the chair's word of 11:10 UTC)
+
+BUILT: unit A (`f1cbf44d`), unit B (`f483f57e`, signed by the chair). NOT BUILT, by name: unit C (RESUME PLAN point 2),
+then DOSSIER GROUND 5's RESUME PLAN point 3. Words: none changed. Security folder: no line changed. FOR THE ONE
+SIGNING: nothing (no ceiling, golden or stored figure moved).
+
+### FOR THE CHAIR (named, not built)
+
+- `GenerateWizard.jsx` still pads the document's anchored scrolls by the header plus the toolbar's height plus 22 px
+  (`scroll-padding-top`, pinned by `wizardOutputToolbar`'s occlusion guard): with the bar in flow a jump to a section on
+  a made draft lands with about 86 px more air than it needs. Not this unit's; an optional follow-up.
+- `e2e/arrow-header.spec.js` and `phoneChromeFloor.census` are red at the base by their own causes (above).
+
+### RESUME PLAN (DOSSIER GROUND 6; a successor on another account starts here alone)
+
+1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start files
+   (SUCCESSOR, then DOSSIER GROUND 5's and 4's by pointer), T-49 points 9, 12, 13, T-50 and every chair entry newer
+   naming the ground; then this file, with DOSSIER GROUND 5's RESUME PLAN point 2 (the chair's six points, word for
+   word) below.
+2. UNITS A AND B ARE BUILT (above), each pushed. UNIT B at `f483f57e` is READ, SIGNED by the chair and named to FIFTH
+   JOIN C 1 (its message of 11:10 UTC). The chair looked on its joined preview at 1,440 x 900, 1,920 x 1,080 and 390 x
+   844, a made draft at rest: THE PHONE READS RIGHT AS IT STANDS.
+   UNIT C, THE SUCCESSOR'S FIRST UNIT, the chair's ruling word for word in substance. No word, control or height moves;
+   the veil stays; red first:
+   (1) THE DARK HEAD READS WIDER THAN THE PAPER UNDER IT, by about 40 px on each side at 1,440 and about 30 at 1,920: on
+   a pale painting the paper's outer cloud is all but unseen and the dark's is not, so the head reads as a lid laid on the
+   sheet and not as the sheet's own top. RULED: as seen, THE DARK IS NOWHERE WIDER THAN THE PAPER BENEATH IT: the dark's
+   ends dissolve INSIDE the line where the paper's own side reads as paper (its half-strength line), at every width,
+   proved on a pale painting and on a dark one. (A note from this seat, not proved: the dark image's side columns are
+   today the paper's own outline; a dark-only side profile pulled inward, e.g. its own ease or a narrower band in the top
+   slice's corners, keeps the noise's rows continuous at the join while ending the dark inside the paper's half line;
+   `e2e/dossier-sheet-head.spec.js` (b)'s "the sheet's edge is dark" read must then be REPLACED by one asserting no dark
+   past the paper's half-strength line, signed old beside new.)
+   (2) FROM DARK TO PAPER the turn takes about 10 px: soft, and still findable. RULED: A LONGER BLEND, begun under the
+   name's second line and ended above the search line's words, about THREE TIMES today's (about 30 px), never under a
+   word or a control; no wide muddy brown: judged by picture at 1,440 and 1,920. (The blend is the generator's `blend`
+   rows of the dark image's top slice, stretched to the bar's height; `top` may need to grow with it. The paper's sides
+   begin at the bar's foot plus 4 px: a blend that runs past the bar's foot means the paper's top width and the dark's
+   layer foot in `siteWash.css` section 6 move together, so the two still meet row for row.)
+   (3) THE DARK'S LEFT END HANGS OVER THE PAINTING ABOVE THE BOX (the box begins some 200 px lower). With (1) cured it
+   should be gone; THE CORNER WHERE THE DARK, THE PAPER AND THE BOX MEET SHOWS NO STEP: confirm by picture with the box
+   open and hidden, left and right.
+   Then the close line. Also still open from DOSSIER GROUND 5's late STATE: confirm on the joined page that no straight
+   edge of any layer of the box shows.
+3. Then DOSSIER GROUND 5's RESUME PLAN point 3 (the walk, the frames, the first paint, the Founders' Hall, the purchase
+   check's page).
+4. The scratch, never committed: a config outside the tree importing the repository's, `executablePath`
+   `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the repository, the chromium project
+   alone, traces, video and screenshots off; `PW_DIR` for scratch specs (with `node_modules` linked beside them).
+
 ## DOSSIER GROUND 5
 
 Brief: `docs/chair/2026-12-14/twentieth/prompts/START-DOSSIER-GROUND-5.txt` on the chair's record at `53523cc8` (sha256
@@ -138,8 +312,12 @@ stands; the bars' own gentler noise; a made draft's bar at rest beside no paper)
 2. FIRST, BEFORE ANYTHING BELOW: THE CHAIR'S MESSAGE TO DOSSIER GROUND 5 (received after the footer's push at
    `3b41b577`, about 09:50 UTC), NOT BEGUN BY THIS SEAT, at its line. IT REPLACES unit 2's own mask as the bars' form
    (the bar's own layer, its generated row `dossier-bar` and `--wash-bar`, its sticky toolbar's fade) and the chair's
-   points A and B of its earlier messages (THIS SEAT NEVER RECEIVED THOSE EARLIER MESSAGES: its turn did not end between
-   its pushes; read them on the record). Point C (the footer's strip) stands as it was. The owner's words, verbatim: (1)
+   points A and B of its earlier messages (queued at 09:22, 09:28 and 09:41 UTC; they reached this seat only after its
+   close, its turn not having ended between pushes). Point C (the footer's strip) stands as it was and is built. Of
+   those messages one point is not of the bar and stands: the chair's look at `269aae9f` saw INSIDE THE BOX'S CLOUD A
+   LIGHTER RECTANGLE WITH STRAIGHT EDGES (at 1,440 about x 32, and the box's top and foot). That is the cause unit 3
+   cured (the box's table at 6 and 94 in the hundred: a faint rectangle and a step at the box's edge), pushed after that
+   look: the successor confirms on the joined page that no straight edge of any layer of the box shows. The owner's words, verbatim: (1)
    "Wait I was wrong about this one: And the black bar should also stay in its relative position as well on the page.
    Instead, the black bar should no longer be floating and sticking on the page. That was the disconnect." (2) "The black
    back and the paper should be considered one and the same as in the continuous transition even with the fade should be

@@ -278,9 +278,9 @@ describe('(b) the feather hangs from its own zero-height sticky layer', () => {
     expect(hang.style.position).toBe('sticky');
     expect(hang.style.top).toBe(HEADER_H);
     expect(Number(hang.style.zIndex)).toBe(35);
-    // Under the pinned dossier toolbar (40) and the header (50), read from source.
-    const toolbar = readFileSync(join(ROOT, 'src/components/generate/WizardOutputToolbar.jsx'), 'utf8').match(/position: 'sticky', top: [^,]*HEADER_H[^,]*, zIndex: (\d+)/);
-    expect(toolbar, 'presence control: the toolbar still declares its sticky layer').not.toBeNull();
+    // Under the dossier toolbar (40; in flow since DOSSIER GROUND 6) and the header (50), read from source.
+    const toolbar = readFileSync(join(ROOT, 'src/components/generate/WizardOutputToolbar.jsx'), 'utf8').match(/position: 'relative', zIndex: (\d+)/);
+    expect(toolbar, 'presence control: the toolbar still declares its layer').not.toBeNull();
     expect(Number(hang.style.zIndex)).toBeLessThan(Number(toolbar[1]));
     expect(Number(hang.style.zIndex)).toBeLessThan(Number(h.style.zIndex));
     expect(hang.querySelector('[data-sf-arrow-paint="hang"]')).not.toBeNull();

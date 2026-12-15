@@ -113,7 +113,7 @@ const ROSTER = Object.freeze({
   // stands in the look's label size (`--oc-type-uiS`, 12 px at a phone by its own clamp, held by e2e/draft-bar-name.spec.js
   // at 390), the mock's form, so no literal size is left for the floor's helper: the row falls 1 -> 0.
   'src/components/generate/WizardOutputToolbar.jsx': {
-    surface: "the post-generate title strip pinned above the dossier: the settlement's name, its tier and its population",
+    surface: "the post-generate title strip at the dossier's head: the settlement's name, its tier and its population",
     chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/home/WelcomeBackCard.jsx': {
