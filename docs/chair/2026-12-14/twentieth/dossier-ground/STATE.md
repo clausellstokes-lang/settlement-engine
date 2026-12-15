@@ -42,6 +42,39 @@ the bar 224, its first run ("Back") 248.5, the search input 233. The chair's 265
 CHROME 1, surface 2: the search as `.lk-page.lk-chrome-search`, its left padding `.lk-page`'s literal `clamp(1rem, 4cqi,
 2.5rem)` in `styles/organicDevices.css`), which is on the join's tree and not on this lane's.
 
+THE CHAIR'S WORD (18:41 UTC): G1 IS NOT BUILT ON THIS TREE AND LEAVES THIS LANE'S LIST; no other lane merged; the made
+draft's way back not moved (DRAFT ACTIONS 7 takes it off the bar). FOR THE SEAT ON THE COMBINED TREE: the bar's first run
+and the content's left edge start from different quantities only where the look's chrome stands: the search row there is
+`<Surface role="search" className="lk-page lk-chrome-search">` (`src/components/dossier/DossierSearchBar.jsx`), its
+left inset `.lk-page { padding: clamp(1rem, 4cqi, 2.5rem) clamp(1rem, 4cqi, 2.5rem) 2rem }` (`src/styles/organicDevices.css`,
+`.lk-page.lk-chrome-search` in `src/styles/organicChrome.css` keeping it), a literal and no custom property; on this tree
+the row is a plain `div` padded `SP.sm` (8 px), and the saved bar's `padding-left: 0.5rem` matches that.
+
+### G0, THE CHAIR'S WORD (18:41 UTC): PUSH, the three test files signed by the chair for this merge alone
+
+THE ONE RULE: a case stays where its form stands on the merged tree; a case goes only where a signed unit took its form.
+- `tests/ui/wizardOutputToolbar.test.jsx`: ours 9, theirs 8, after 7. GONE BY DOSSIER GROUND 6 UNIT A (the seam pin and
+  the phone's hide on scroll): theirs' 'sticks flush below the painted header ...', 'mobile pins BELOW the slim app
+  header ...', 'mobile hide-on-scroll also hides the bar ...'. GONE BY DRAFT ACTIONS' UNIT THAT TOOK THE VERBS OFF THE BAR
+  (START-DRAFT-ACTIONS-2 unit 2; the phone's overflow menu): ours' 'desktop shows the utilities inline ...', 'mobile hides
+  the utilities behind an "⋯" overflow menu ...', 'Escape closes the overflow menu ...'. KEPT: our two in-flow cases and
+  theirs' phone case 'the bar keeps Back and the name alone, with no overflow menu'.
+- `tests/components/arrowHeader.test.jsx`: 28, 28, after 28 (the bar's layer read in flow).
+- `tests/components/publicChromeFloor.census.test.js`: 12, 12, after 12 (their count chrome 0, our surface words).
+THE TWO REDS, MINE, CURED IN C3: `e2e/bookmarks-one-spot.spec.js` 'one spot' on a made draft (C2's 10 px room), replaced
+by C3's new form; `tests/ui/dossierBookmarks.test.jsx` 'the card's line' (DOSSIER GROUND 6 unit B's `ref`), re-aimed at
+the form that stands, signed, unless it shows a fault of the form.
+
+### RESUME PLAN (DOSSIER GROUND 8; a successor on another account starts here alone)
+
+1. Fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the seating message in the twenty-first
+   chair's `seats/`, `prompts/START-SUCCESSOR.txt`, the chair's file X-1 onward, then this file.
+2. G0 PUSHED (this lane's tip holds the merge of `lane/draft-actions-2026-12-15` at `b8a4001c`). G1 LEFT THIS LIST.
+3. C3 (THE JOINT), as the seating message point 5 words it, with the two reds above; the box's head line under BOX FOLDS 1
+   changes, that lane NOT merged, C3's sample of the first line's right end unchanged on this tree.
+4. Then G4 (the confirming look: no straight edge of any layer of the box), then DOSSIER GROUND 5's RESUME PLAN point 3.
+5. The scratch config is DOSSIER GROUND 7's RESUME PLAN point 4.
+
 ## DOSSIER GROUND 7
 
 Brief: the seating message of the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`; the chair passed to
