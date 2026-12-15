@@ -96,3 +96,17 @@ describe('the session screen\'s frame (SessionMode.jsx: the dialog, its head, it
     expect(target.scrollIntoView).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('the session screen\'s Tonight block (the one Tonight sheet, handed the page\'s inks) in the new look', () => {
+  test('the shared sheet draws in the page\'s own inks: no raw colour, no white ground; its words as before', () => {
+    const { container } = render(<SessionMode settlement={town({ pressureSentence: 'The granaries are watched day and night.' })}
+      saveId="11" onClose={() => {}} />);
+    const sheet = container.querySelector('#sf-session-tonight [data-tonight-sheet]');
+    expect(sheet, 'the one Tonight sheet').not.toBeNull();
+    const styles = [sheet, ...sheet.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
+    expect(RAW_HEX.test(styles), 'no raw colour').toBe(false);
+    expect(/rgb\(255, 255, 255\)|#fff\b|white/i.test(styles), 'no white ground').toBe(false);
+    expect(styles).toContain('var(--_');
+    expect(sheet.textContent).toContain('The granaries are watched day and night.');
+  });
+});

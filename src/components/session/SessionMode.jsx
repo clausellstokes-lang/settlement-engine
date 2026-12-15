@@ -68,9 +68,11 @@ const RED = swatch['#A23434'];
 const serif = '"Crimson Text", Georgia, serif';
 const sans = '"Nunito", system-ui, sans-serif';
 
-// The parchment palette for the one Tonight sheet.
+// The page's own inks for the one Tonight sheet (LOOK PANELS B 4, part 5.2): the shared sheet (TonightSheet.jsx, which
+// the Table View also mounts) is not this screen's file, so the screen hands it the kit's role inks and no ground.
 const DAY_PALETTE = Object.freeze({
-  ink: INK, body: BODY, faint: MUTED, rule: BORDER, card: swatch.white, alarm: RED, accent: AMBER,
+  ink: 'var(--_ink-strong)', body: 'var(--_ink-body)', faint: 'var(--_ink-secondary)', rule: 'var(--_hairline)',
+  card: 'transparent', alarm: 'var(--_rubric)', accent: 'var(--_rubric)',
 });
 
 const BAND_TONE = {
