@@ -216,6 +216,28 @@ AT THE BASE IS RED AT THIS TIP UNDER ONE WORKER. Its particulars beyond the labe
 
 COLLISIONS SETTLED BY THIS SEAT UNDER THE START FILE'S (d) IN THIS BATCH: four, in one merge (merge 6), the files above.
 
+PUSHED at `727aff9f828f68114bfa1106abb7686a92cad7c9` (16:52 UTC), by the explicit refspec; the hook's three gates passed
+(`typecheck:ratchet` 167 of ceiling 167; `typecheck:domain:strict` 1,113 of ceiling 1,113; `lint` 0 errors).
+
+After the push, at the same tree: `tests/lint` AND `tests/design` WHOLE, by name (286 files, 16:53 to 17:13 UTC): 73
+cases red in 36 files, 3,814 green, 18 skipped. The 36 red files run again by name at batch two's tree `a57c8eb1d366`
+(a scratch worktree outside the repository, the lock file equal): THE SAME 76 RED TITLES ONE FOR ONE; no title red at
+the tip that is green there, none cured. THREE MESSAGES MOVED, each within a title red at both, none cured:
+- `tests/lint/negativeAssertionAnchor.walker.test.js` (ceiling 0): 8 files listed at batch two, 9 at this tip; THE NEW
+  ROW, `tests/ui/savedHeadStripInTheBar.test.jsx` (2, at lines 41 and 48), the draft actions' lane's own new test: its
+  fault of form, named.
+- `tests/lint/sovereigntyLightingContract.walker.test.js`, the estate's file count (pin 3,996): 4,384 at batch two,
+  4,385 at this tip (the lanes' new files). Listed for the signing, not taken.
+- A stderr line of the wiring census (stale against three stamped files under `src/domain/display/stateProse`) printed
+  in the whole run by a file that is not red; no file under `src/domain` changed between batch two and this tip.
+  Named, not a red title.
+The kill list's figures (79; 62) unmoved from batch one's.
+
+FIRST PAINT (a fresh `npm run build` at this tip and at batch two's tree; the entry's static closure by
+`tests/build/vendorPdfLazy.test.js`'s own functions, a scratch copy outside the repository; 8 files; gzip 9, Brotli 11;
+17:15 to 17:20 UTC): THIS TIP 1,308,433 / 411,576 / 344,531; BATCH TWO's tree, re-measured by the same copy,
+1,308,433 / 411,568 / 344,680 (equal to its recorded figures). MOVED +0 / +8 / -149: the lanes' own, LISTED, NOT TAKEN.
+
 
 ## FOR THE OWNER'S SIGNING (none taken; the join's lists stand whole)
 
@@ -227,6 +249,9 @@ COLLISIONS SETTLED BY THIS SEAT UNDER THE START FILE'S (d) IN THIS BATCH: four, 
 | `tests/lint/proseNumerics.test.js`, one baseline row's line | 930 | 933 | a lane's lines above it |
 | the first paint's three figures (raw / gzip / Brotli) | 1,307,895 / 411,429 / 344,409 | 1,308,369 / 411,559 / 344,531 | the lanes' own (merges 1 and 2) |
 | the same, batch two | 1,308,369 / 411,559 / 344,531 | 1,308,433 / 411,568 / 344,680 | the lanes' own (merges 3 and 4) |
+| the same, batch three made again | 1,308,433 / 411,568 / 344,680 | 1,308,433 / 411,576 / 344,531 | the lanes' own (merges 5 and 6) |
+| `tests/lint/negativeAssertionAnchor.walker.test.js`, batch three | 8 files | 9 files (`tests/ui/savedHeadStripInTheBar.test.jsx` 2) | the draft actions' lane's own (merge 5) |
+| `tests/lint/sovereigntyLightingContract.walker.test.js`, batch three | 4,384 | 4,385 | the lanes' new files |
 | what each lane lists in its own STATE for the one signing (the first paint's figures of FIRST SCREEN, DOSSIER GROUND and DRAFT ACTIONS; the counts each moved) | as recorded | merged as each lane made them | merges 1 and 2 |
 
 ## SIGNED BY THE SEAT (N-96)
@@ -300,13 +325,14 @@ COLLISIONS SETTLED BY THIS SEAT UNDER THE START FILE'S (d) IN THIS BATCH: four, 
    chair's file `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` (X-1 and after) where it stands
    (it did not stand at 15:10 UTC on 2026-12-15). The chair is session_019yED1Q88q87QZZumdG6rAK unless a newer
    seating message names another. A full clone (`git fetch --unshallow origin`), `npm ci`.
-2. PUSHED on `lane/fifth-join-c-2026-12-15`: the base `997fec6966c6`; batch one (merges 1, 2), batch two (merges 3,
+2. PUSHED on `lane/fifth-join-c-2026-12-15` (batch three at `727aff9f828f`, this STATE above it): the base `997fec6966c6`; batch one (merges 1, 2), batch two (merges 3,
    4), BATCH THREE MADE AGAIN (merges 5, 6, above), its tip read: the security folder the join's own two and
    `sessionNoticesReadThePage` (the case of the same shape) as the section above says.
 3. OWED AT THIS TIP, FIRST: `tests/lint` and `tests/design` whole, by name, against batch two's 76 red titles (equal
    messages compared one for one), and the first paint's three figures by a fresh `npm run build` (the reading of
    `tests/build/vendorPdfLazy.test.js`'s own functions, as in batch one) beside batch two's 1,308,433 / 411,568 /
-   344,680. Not yet read at this push; read next, in the background, and written here.
+   344,680. READ after the push (above): the same 76 titles, three messages moved and named; first paint +0 / +8 /
+   -149, listed. Nothing more is owed at this tip.
 4. NEXT, ONLY AS THE CHAIR NAMES IT BY MESSAGE: the first merge of the next batch is `lane/join-wait-2026-12-15` (JOIN
    WAIT 1: the two cases' own wait) at the sha the chair names; then the later tips of the draft actions' and the
    ground's lanes as named. Each merge at the sha named and at no other; one security run whole by name at the batch's
