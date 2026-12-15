@@ -261,3 +261,36 @@ describe('what changed (WhatChangedPanel.jsx) in the new look', () => {
     expect(page.querySelectorAll('[style*="color"]').length, 'no inline ink').toBe(0);
   });
 });
+
+describe("the narrative archive's panel (NarrativeArchivePanel.jsx) in the new look", () => {
+  const save = (n) => ({
+    aiData: { aiSettlement: { thesis: 'Now.' }, eventNarrativeSnapshots: Array.from({ length: n }, (_, i) => ({
+      eventId: `e${i + 1}`, ts: '2026-03-0' + (i + 1) + 'T10:00:00Z', aiSettlement: { thesis: `Before event ${i + 1}.` } })) },
+    campaignState: { eventLog: Array.from({ length: n }, (_, i) => ({ event: { id: `e${i + 1}`, type: 'X' }, narrativeSummary: `Calamity ${i + 1}` })) },
+  });
+
+  test('a page of the kit: its fold a verb with its hint, each stamp a ruled line, the empty state in words; no box, no icon', async () => {
+    const NarrativeArchivePanel = (await import('../../src/components/settlement/NarrativeArchivePanel.jsx')).default;
+    const { getByTestId, getByRole, getAllByTestId } = render(<NarrativeArchivePanel save={save(2)} />);
+    const page = getByTestId('narrative-archive');
+    expect(page.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    const fold = getByRole('button', { name: /narrative archive/i });
+    expect(fold.classList.contains('lk-verb'), 'the fold a verb of the kit').toBe(true);
+    expect(fold.textContent).toBe('Narrative Archive (2) what the prose said before each event');
+    expect(fold.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(fold);
+    expect(fold.getAttribute('aria-expanded')).toBe('true');
+    const entries = getAllByTestId('narrative-archive-entry');
+    expect(entries.map((e) => e.parentElement.classList.contains('lk-edit-rows'))).toEqual([true, true]);
+    expect(entries[0].textContent).toContain('Before: Calamity 2');
+    expect(entries[0].textContent).toContain('Before event 2.');
+    expect(page.querySelectorAll('svg').length, 'no icon').toBe(0);
+    expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
+    cleanup();
+    const empty = render(<NarrativeArchivePanel save={save(0)} />);
+    fireEvent.click(empty.getByRole('button', { name: /narrative archive/i }));
+    const note = empty.getByRole('note', { name: 'No archived versions yet.' });
+    expect(boxedInline(note), 'the empty state in words, no box').toEqual([]);
+  });
+});

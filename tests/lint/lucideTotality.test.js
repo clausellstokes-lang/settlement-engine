@@ -239,7 +239,8 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/settlement/CatalogPicker.jsx',
   'src/components/settlement/EventComposer.jsx',
   'src/components/settlement/FaithSection.jsx',
-  'src/components/settlement/NarrativeArchivePanel.jsx',
+  // src/components/settlement/NarrativeArchivePanel.jsx LEFT (2026-12-15, LOOK PANELS B 2 part 2.9): the archive's fold is a
+  // verb of the kit, its book icon gone; the instrument's CLEARED, banked.
   'src/components/settlement/NextActionRail.jsx',
   'src/components/settlement/SuccessorPrompt.jsx',
   'src/components/settlement/Timeline.jsx',

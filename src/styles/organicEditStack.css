@@ -83,3 +83,13 @@
 .lk-edit-delta--worse { color: var(--_rubric); }
 .lk-edit-arc { margin-top: 0.5rem; }
 .lk-edit-lenses .lk-edit-line { margin: 0.1rem 0; }
+
+/* The narrative archive (settlement/NarrativeArchivePanel.jsx): its fold a verb as the edit of names draws it; the stamps
+   in a column that scrolls at the old panel's height; each stamp a ruled line; the empty state in words. */
+.lk-edit-archive { max-height: 420px; overflow-y: auto; }
+.lk-edit-archive__note { font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-edit-stamp { padding: 0.45rem 0; }
+.lk-edit-stamp__time { margin-top: 0.1rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-edit-stamp__thesis { margin-top: 0.3rem; font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-strong); }
+.lk-edit-empty { padding: 0.4rem 0; }
+.lk-edit-empty__head { font-weight: 700; color: var(--_ink-strong); }

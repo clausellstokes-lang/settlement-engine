@@ -50,18 +50,10 @@
  */
 
 import { useState } from 'react';
-import { BookOpen } from 'lucide-react';
-import { FS, swatch } from '../theme.js';
-import Button from '../primitives/Button.jsx';
-import EmptyState from '../primitives/EmptyState.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
-
-const BORDER = swatch['#E0D0B0'];
-const INK    = swatch['#1C1409'];
-const MUTED  = swatch['#9C8068'];
-const CARD   = swatch['#FFFBF5'];
-const ACCENT = swatch['#5A6E82'];
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
+import { Surface } from '../organic/Manuscript.jsx';
+import { Verb } from '../organic/Devices.jsx';
 
 // The cap sentence — one string, vetoable. "holds only the last 10" mirrors
 // staleNarrative.body verbatim; the pin test couples the number to the live
@@ -103,7 +95,6 @@ export function eventLabelFor(eventId, eventLog) {
  * @param {{ save: any }} props  the saved-settlement row (aiData + campaignState).
  */
 export default function NarrativeArchivePanel({ save }) {
-  const mobile = useIsMobile();
   const [open, setOpen] = useState(false);
   const snapshots = Array.isArray(save?.aiData?.eventNarrativeSnapshots)
     ? save.aiData.eventNarrativeSnapshots
@@ -112,73 +103,59 @@ export default function NarrativeArchivePanel({ save }) {
   // Stored oldest → newest (append + FIFO tail-keep); read newest-first.
   const newestFirst = [...snapshots].reverse();
 
+  // THE NEW LOOK (LOOK PANELS B 2, part 2.9; the owner's order of 2026-12-14): a page of the kit, no card, no icon and
+  // no tinted head. Its fold is a verb of the kit carrying its hint, the open and shut marker drawn by the lane's sheet
+  // as the edit of names draws it; the retention note, then each stamp a ruled line (its label in rubric capitals, its
+  // time, its thesis), newest first; the empty state in words with the note's role and name kept. Every word kept.
+  // Pinned in tests/components/lookPanelsEditStack.test.jsx.
   return (
-    <div data-testid="narrative-archive" style={{ border: `1px solid ${BORDER}`, overflow: 'hidden' }}>
-      <Button
-        variant="ghost"
-        fullWidth
-        aria-expanded={open}
-        onClick={() => setOpen(v => !v)}
-        style={{
-          justifyContent: 'flex-start', gap: 8, padding: '10px 14px',
-          background: open ? '#f5ede0' : CARD,
-          borderColor: 'transparent', borderRadius: 0,
-          borderBottom: open ? `1px solid ${BORDER}` : 'none',
-          textAlign: 'left', whiteSpace: 'normal',
-        }}
-      >
-        <BookOpen size={14} color={ACCENT} />
-        <span style={{ fontFamily: 'Crimson Text, Georgia, serif', fontSize: FS['14'], fontWeight: 600, color: INK, flex: 1 }}>
+    <Surface className="lk-page lk-edit-panel" data-testid="narrative-archive">
+      <p className="lk-edit-toggle lk-edit-toggle--fold">
+        <Verb onAction={() => setOpen(v => !v)} expanded={open}>
           Narrative Archive {snapshots.length > 0 ? `(${snapshots.length})` : ''}
-        </span>
-        <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontFamily: 'Nunito, sans-serif' }}>
-          what the prose said before each event
-        </span>
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>{open ? '▲' : '▼'}</span>
-      </Button>
+          {' '}<span className="lk-edit-hint">what the prose said before each event</span>
+        </Verb>
+      </p>
 
       {open && (
-        <div style={{ padding: '12px 14px', background: swatch['#FAF8F4'], maxHeight: 420, overflowY: 'auto' }}>
-          <p style={{ margin: '0 0 10px', fontSize: proseFontSize(FS.xxs, mobile), color: MUTED, fontFamily: 'Nunito, sans-serif', lineHeight: 1.5 }}>
+        <div className="lk-edit-foldbody lk-edit-archive">
+          <p className="lk-edit-line lk-edit-archive__note">
             {RETENTION_NOTE}
           </p>
           {newestFirst.length === 0 ? (
-            <EmptyState heading="No archived versions yet." body={EMPTY_NOTE} />
+            <div role="note" aria-label="No archived versions yet." className="lk-edit-empty">
+              <p className="lk-edit-empty__head">No archived versions yet.</p>
+              <p className="lk-edit-line">{EMPTY_NOTE}</p>
+            </div>
           ) : (
-            newestFirst.map((snap) => {
-              const thesis = typeof snap?.aiSettlement?.thesis === 'string' && snap.aiSettlement.thesis
-                ? snap.aiSettlement.thesis
-                : '(no thesis captured)';
-              return (
-                <div
-                  key={snap.eventId}
-                  data-testid="narrative-archive-entry"
-                  data-event-id={snap.eventId}
-                  style={{
-                    padding: '10px 12px',
-                    background: CARD,
-                    border: `1px solid ${BORDER}`,
-                    borderLeft: `3px solid ${ACCENT}`,
-                    marginBottom: 8,
-                  }}
-                >
-                  <div
-                    style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: ACCENT, textTransform: 'uppercase', letterSpacing: '0.06em', fontFamily: 'Nunito, sans-serif' }}
+            <ul className="lk-edit-rows">
+              {newestFirst.map((snap) => {
+                const thesis = typeof snap?.aiSettlement?.thesis === 'string' && snap.aiSettlement.thesis
+                  ? snap.aiSettlement.thesis
+                  : '(no thesis captured)';
+                return (
+                  <li
+                    key={snap.eventId}
+                    data-testid="narrative-archive-entry"
+                    data-event-id={snap.eventId}
+                    className="lk-edit-stamp"
                   >
-                    Before: {eventLabelFor(snap.eventId, eventLog)}
-                  </div>
-                  <div style={{ fontSize: chromeFontSize(FS['10.5'], mobile), color: MUTED, fontFamily: 'Nunito, sans-serif', marginTop: 2 }}>
-                    {absoluteTime(snap.ts)}
-                  </div>
-                  <p style={{ margin: '6px 0 0', fontSize: FS.sm, color: INK, lineHeight: 1.55, fontFamily: 'Georgia, serif' }}>
-                    {thesis}
-                  </p>
-                </div>
-              );
-            })
+                    <p className="lk-edit-kicker">
+                      Before: {eventLabelFor(snap.eventId, eventLog)}
+                    </p>
+                    <p className="lk-edit-stamp__time">
+                      {absoluteTime(snap.ts)}
+                    </p>
+                    <p className="lk-edit-stamp__thesis">
+                      {thesis}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </div>
       )}
-    </div>
+    </Surface>
   );
 }
