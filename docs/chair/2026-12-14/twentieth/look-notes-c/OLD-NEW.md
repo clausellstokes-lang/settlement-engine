@@ -30,4 +30,5 @@ and the unsaved line stand and do what they did.
 FOUND WHILE LOOKING, NOT CHANGED: a focused field draws its focus outline with corners of 3 px. The outline is the
 sample's own rule (1 px, offset 2 px); the corner comes from the site's global `:focus-visible` rule in `src/index.css`,
 which gives every focused control on the site `border-radius: 3px`. The mock, drawn without that sheet, has a square
-outline. Named to the chair as a difference from the mock; that file is not this lane's.
+outline. A NAMED DIFFERENCE FROM THE MOCK, RULED by the chair (T-43 point 4 (d)): the site's mark of focus, not a box of
+the page; it stands and is not changed.
