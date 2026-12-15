@@ -18,10 +18,14 @@ const MOCK_FREE_AUTH = {
 const SAVES_KEY = 'dnd_settlement_saves';
 const WINDOWS = [[1366, 768], [1920, 1080]];
 
-/** The boxes, and every letter, control or rule of the column that a drawn part of the bookmarks stands over. */
-function measure() {
+/** The boxes, and every letter, control or rule of the column that a drawn part of the bookmarks stands over. RE-AIMED BY FIRST
+ * SCREEN 5: with `rebuilt`, the letters read are the rebuilt page's (`.lk-page`), as the box case reads them for the hidden ribbon
+ * (e2e/dossier-bookmarks-box.spec.js): the ribbon's near end stands 24 px inside the sheet by the owner's word (T-36 point 1 (b)) and
+ * clears a rebuilt tab's text column (the rule of thirty-six, T-40 point 4 (c)); this lane's tree holds only old tabs, so there the
+ * read does not speak, and it speaks on every tree that holds a rebuilt tab. */
+function measure(rebuilt = false) {
   const box = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return { left: b.left, top: b.top, right: b.right, bottom: b.bottom, width: b.width, height: b.height }; };
-  const column = document.querySelector('.lk-sl-column');
+  const column = rebuilt ? (document.querySelector('.lk-sl-column .lk-page') || document.createElement('div')) : document.querySelector('.lk-sl-column');
   const drawn = [...document.querySelectorAll('.lk-dr > details > summary, .lk-dr__body')]
     .filter((el) => getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0).map((el) => el.getBoundingClientRect());
   const meets = (q) => drawn.some((R) => Math.min(R.right, q.right) - Math.max(R.left, q.left) > 0 && Math.min(R.bottom, q.bottom) - Math.max(R.top, q.top) > 0);
@@ -45,7 +49,7 @@ function measure() {
       if (meets({ left: b.left, right: b.left + parseFloat(cs.borderLeftWidth), top: b.top, bottom: b.bottom })) under.push('a rule');
     }
   }
-  return { frame: box(document.querySelector('.lk-dr-frame')), column: box(column), rail: box(document.querySelector('aside.lk-dr')),
+  return { frame: box(document.querySelector('.lk-dr-frame')), column: box(document.querySelector('.lk-sl-column')), rail: box(document.querySelector('aside.lk-dr')),
     card: box(document.querySelector('.lk-dossier-card')), dock: parseFloat(getComputedStyle(document.querySelector('.lk-dr-pin')).top), under };
 }
 
@@ -98,25 +102,28 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
         if (Math.abs(d.rail.top - d.dock) > 1) faults.push(`${at} at ${depth}: the panel's top ${d.rail.top}, the header's foot ${d.dock}`);
         if (d.under.length) faults.push(`${at} at ${depth}: under the bookmarks: ${d.under.join('; ')}`);
       }
-      // (b) under the panel nothing in the margin paints paper: the margin there is the picture, as with no card drawn at all
+      // (b) under the panel nothing paints paper: RE-AIMED BY FIRST SCREEN 5 to the box form (T-34 point 2 (b): "as short as what it
+      // holds"): below the box's foot and its dissolving edge, beside the sheet, the window is the same pixels as with the box not
+      // drawn at all
       m = await page.evaluate(measure);
-      const top = Math.ceil(m.rail.bottom) + 4;
+      const top = Math.ceil(m.rail.bottom) + 48;
       const bottom = Math.floor(Math.min(m.card.bottom, height - 140)) - 4;
-      const wide = Math.floor(m.column.left - m.card.left) - 4;
-      if (bottom - top < 40 || wide < 40) faults.push(`${at}: no margin under the panel to read (${wide} wide, ${top} to ${bottom})`);
+      const x0 = Math.max(0, Math.floor(m.rail.left) - 40);
+      const wide = Math.floor(m.card.left) - 2 - x0;
+      if (bottom - top < 40 || wide < 40) faults.push(`${at}: no room under the box to read (${wide} wide, ${top} to ${bottom})`);
       else {
-        const clip = { x: Math.ceil(m.card.left) + 2, y: top, width: wide, height: bottom - top };
+        const clip = { x: x0, y: top, width: wide, height: bottom - top };
         const drawn = await page.screenshot({ clip, animations: 'disabled' });
-        await page.addStyleTag({ content: '.lk-dossier-card { visibility: hidden !important; }' });
+        await page.addStyleTag({ content: 'aside.lk-dr { visibility: hidden !important; }' });
         const bare = await page.screenshot({ clip, animations: 'disabled' });
         await page.evaluate(() => document.querySelectorAll('style').forEach((s) => { if (s.textContent.includes('visibility: hidden !important')) s.remove(); }));
-        if (!drawn.equals(bare)) faults.push(`${at}: the margin under the panel is painted (${clip.width} by ${clip.height} at ${clip.x}, ${clip.y})`);
+        if (!drawn.equals(bare)) faults.push(`${at}: under the box the window is painted (${clip.width} by ${clip.height} at ${clip.x}, ${clip.y})`);
       }
       // (f) hidden: the column takes the room; the ribbon over no letter, control or rule
       await scrollTo(page, 0);
       await page.locator('.lk-dr > details > summary').click();
       await expect(page.locator('.lk-dr > details')).toHaveJSProperty('open', false);
-      m = await page.evaluate(measure);
+      m = await page.evaluate(measure, true);
       if (Math.abs(m.column.left - m.frame.left) > 1 || Math.abs(m.column.width - m.frame.width) > 1) faults.push(`${at} hidden: the column ${m.column.left}+${m.column.width} in the frame ${m.frame.left}+${m.frame.width}`);
       if (m.under.length) faults.push(`${at} hidden: under the ribbon: ${m.under.join('; ')}`);
       await page.locator('.lk-dr > details > summary').click();
@@ -126,7 +133,7 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
     await page.setViewportSize({ width: 900, height: 800 });
     await page.waitForTimeout(300);
     const floor = await page.evaluate(() => ({ rail: getComputedStyle(document.querySelector('aside.lk-dr')).display, row: getComputedStyle(document.querySelector('.lk-sl-jump')).display,
-      margin: document.querySelector('.lk-dr-frame').classList.contains('lk-dr-frame--margin') }));
+      margin: document.querySelector('.lk-dr-frame').classList.contains('lk-dr-frame--box') })); // RE-AIMED: the box does not stand
     expect(floor).toEqual({ rail: 'none', row: 'flex', margin: false });
     expect(faults).toEqual([]);
   });
@@ -163,8 +170,9 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
         const hits = await corner();
         if (hits.length) faults.push(`${width} at ${y}: the panel meets ${hits.join(', ')}`);
       }
+      await scrollTo(page, 0); // RE-AIMED BY FIRST SCREEN 5: "Hide" pressed where the box stands (it fades at the page's end, the box form's)
       await page.locator('.lk-dr > details > summary').click();
-      const h = await page.evaluate(measure);
+      const h = await page.evaluate(measure, true);
       if (Math.abs(h.column.left - h.frame.left) > 1 || Math.abs(h.column.width - h.frame.width) > 1) faults.push(`${width} hidden: the column ${h.column.left}+${h.column.width} in the frame ${h.frame.left}+${h.frame.width}`);
       if (h.under.length) faults.push(`${width} hidden: under the ribbon: ${h.under.join('; ')}`);
       await page.locator('.lk-dr > details > summary').click();

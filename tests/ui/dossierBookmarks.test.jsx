@@ -43,6 +43,7 @@ function laidOut() {
     if (this.classList.contains('lk-dossier-card')) return box(24, 197, 1318, 1131);
     if (this.classList.contains('lk-dr-frame')) return box(25, 452, 1316, 875);
     if (this.classList.contains('lk-sl-column')) return box(233, 452, 1108, 875);
+    if (this.hasAttribute('data-dark-bar')) return box(24, 41, 1318, 64);
     return real.call(this);
   });
 }
@@ -55,9 +56,11 @@ function device(stored = null) {
   return calls;
 }
 const Page = ({ n }) => <div className="lk-page">{Array.from({ length: n }, (_, i) => <section key={i}><SectionHead id={`bm-head-${i}`}>{`Head ${'abcdef'[i]}`}</SectionHead></section>)}</div>;
-/** The rail in the dossier's card (its border 1px, as the card's sheet draws it), as the maker's page hands it or a reader's page does. */
-const inCard = ({ owner = true, n = 5 } = {}) => (
+/** The rail in the dossier's card (its border 1px, as the card's sheet draws it), as the maker's page hands it or a reader's page does;
+ * `bar`: the dossier's dark bar pinned above the frame at the header's foot (41), carrying the one hook (organic/DossierBar.jsx). */
+const inCard = ({ owner = true, n = 5, bar = false } = {}) => (
   <div className="lk-dossier-card" style={{ borderTopWidth: '1px', borderLeftWidth: '1px', borderStyle: 'solid' }}>
+    {bar && <div data-dark-bar="" style={{ position: 'sticky', top: '41px' }} />}
     <DossierRail name="Hand" settlement={{ name: 'Dunham', tier: 'town', population: 2400, config: {} }}
       save={owner ? { id: 'bm-save', name: 'Dunham', aiData: {} } : null} handlers={owner ? { onExport: vi.fn(), onEdit: vi.fn() } : null}><Page n={n} /></DossierRail>
   </div>
@@ -70,20 +73,27 @@ async function mount(el) {
 const card = (c) => c.querySelector('.lk-dossier-card');
 const frame = (c) => c.querySelector('.lk-dr-frame');
 const painted = (c) => [card(c).style.getPropertyValue('--lk-dr-head'), card(c).style.getPropertyValue('--lk-dr-margin')];
+/** THE BOX FORM (FIRST SCREEN 3 and 4): the place of the head line, where the sheet's rules key the box's open form and its ribbon. */
+const opened = (c) => c.querySelector('.lk-dr > details').open;
 
 describe('(a), (b), (c), (g): THE SHEETS', () => {
-  test('(a) BESIDE THE WORDS: where the rail stands, the sheet keeps the margin and the page\'s column beside it; the rail in the margin, never over the column', () => {
+  // RE-AIMED BY FIRST SCREEN 5 to the box form (the owner's word, T-34 point 2 (a) and (b)): the sheet keeps ONE track, the column
+  // the whole of it, and the box hangs outside the sheet from a pin of no width at its side edge; never over the column.
+  test('(a) BESIDE THE WORDS: where the box stands, the sheet keeps one track and the page\'s column the whole of it; the box hangs outside it from a pin of no width at its side, never over the column', () => {
     expect(AT).toBeGreaterThan(-1);
-    expect(DESK).toMatch(/\.lk-sl-sheet:has\(> \.lk-dr-pin\) \{ display: grid; grid-template-columns: var\(--lk-sl-panel\) minmax\(0, 1fr\); \}/);
-    expect(DESK).toMatch(/\.lk-sl-sheet:has\(> \.lk-dr-pin\) > \.lk-sl-column \{ grid-column: 2; grid-row: 1; \}/);
-    expect(DESK).toMatch(/\.lk-dr-pin \{ display: block; grid-column: 1; grid-row: 1;/);
+    expect(DESK).toMatch(/\.lk-sl-sheet:has\(> \.lk-dr-pin\) \{ display: grid; grid-template-columns: minmax\(0, 1fr\); \}/);
+    expect(DESK).toMatch(/\.lk-sl-sheet:has\(> \.lk-dr-pin\) > \.lk-sl-column \{ grid-area: 1 \/ 1;/);
+    expect(DESK).toMatch(/\.lk-dr-pin \{\s*display: block; grid-area: 1 \/ 1; justify-self: start; align-self: start; width: 0; height: 0;/);
+    expect(DESK).toMatch(/\.lk-dr \{\s*display: flex; flex-direction: column; position: absolute; top: 0; right: 1px;/);
     // anchored: the lines above prove DESK holds the rail's desk form; nothing of it floats or stands over the column
     expect(DESK).not.toMatch(/float:|margin-left: calc\(-1|position: absolute; left|lk-dr--ground/);
-    expect(LIST_CSS).toMatch(/--lk-sl-panel: 13rem;/); // the margin's width, the list's own
+    expect(RAIL_CSS).toMatch(/--lk-bm-box: 12rem;/); // the box's width, its own
   });
-  test('(b) JUST THAT COLUMN IS SHORTENED, (c) FROZEN: the pin stands at its track\'s start, as tall as what it holds, pinned under the site\'s header to the sheet\'s foot', () => {
-    expect(DESK).toMatch(/\.lk-dr-pin \{[^}]*align-self: start; position: sticky; top: var\(--lk-sl-dock\);/);
-    expect(DESK).toMatch(/\.lk-dr \{[^}]*max-height: calc\(100vh - var\(--lk-sl-dock\)\);/);
+  // RE-AIMED BY FIRST SCREEN 5 to the box form (T-34 point 2 (b) and (d)): as short as what it holds; pinned under the dark bar's
+  // foot (`--lk-bm-top`), else the site's header, to the sheet's foot.
+  test('(b) AS SHORT AS WHAT IT HOLDS, (c) FROZEN: the pin stands at the sheet\'s start, the box as tall as what it holds, pinned under the dark bar\'s foot (else the site\'s header) to the sheet\'s foot', () => {
+    expect(DESK).toMatch(/\.lk-dr-pin \{[^}]*align-self: start;[^}]*position: sticky; top: var\(--lk-bm-top, var\(--lk-sl-dock\)\);/);
+    expect(DESK).toMatch(/\.lk-dr \{[^}]*max-height: calc\(100vh - var\(--lk-bm-top, var\(--lk-sl-dock\)\) - 1rem\);/);
     expect(DESK).not.toMatch(/\.lk-dr \{[^}]*height: 100%/);
   });
   test('(b) NOTHING ELSE PAINTS PAPER IN THE MARGIN: while it stands the frame\'s sheet paints none and the column its own; the card paints round the head and the column alone', () => {
@@ -113,42 +123,50 @@ describe('THE CARD\'S CLIP (T-24 point 2 (c)) AND ITS LINE', () => {
     expect(CARD_SRC).toMatch(/import DossierBar from '\.\/organic\/DossierBar\.jsx'; import DossierRail from '\.\/organic\/DossierRail\.jsx';/);
     expect(readFileSync(resolve(ROOT, 'src/components/organic/DossierRail.jsx'), 'utf-8')).toMatch(/^import '\.\/dossierRail\.css';$/m);
   });
-  test('the card\'s line: the class, its paper handed as a property, and no word of overflow, ground or edge inline', () => {
-    const line = CARD_SRC.split('\n').find((l) => l.includes('className="lk-dossier-card"'));
+  // RE-AIMED BY FIRST SCREEN 5 to the card's line as the meeting with the ground left it (FIRST SCREEN 3, unit 2, signed: T-34 point 2
+  // (j), T-36 point 3 (a)): the class beside the ground's, the paper the ground's own on the line and no paper of the rail's sheet
+  // for the card; no word of overflow inline (the clip the class's) and no edge shorthand (one transparent pixel by its longhands).
+  test('the card\'s line: the class, its paper the ground\'s and none of the rail\'s, and no word of overflow or edge shorthand inline', () => {
+    const line = CARD_SRC.split('\n').find((l) => /className="[^"]*\blk-dossier-card\b/.test(l));
     expect(line, 'the card carries the class').toBeTruthy();
-    expect(line).toMatch(/style=\{\{ '--lk-dossier-paper': swatch\['#FFFBF5'\] \}\}/);
-    expect(line).not.toMatch(/overflow|background:|border:/);
-    expect(RAIL_CSS).toMatch(/\.lk-dossier-card \{ background-color: var\(--lk-dossier-paper\); border: 1px solid var\(--oc-ink-hairline\); \}/);
+    expect(line).toMatch(/className="dossier-ground lk-dossier-card" style=\{\{ background: swatch\['#FFFBF5'\],/);
+    expect(line.slice(0, line.indexOf('}}>'))).not.toMatch(/overflow|border:/);
+    expect(RAIL_CSS).not.toMatch(/\.lk-dossier-card \{[^}]*(background|border)/);
   });
 });
 
 describe('(b), (f), (g): THE PART SAYS WHERE ITS MARGIN STANDS', () => {
-  test('THE MAKER\'S PAGE, LAID OUT: open at rest; the frame says the margin stands; the card is handed the head\'s depth and the margin\'s width', async () => {
+  // RE-AIMED BY FIRST SCREEN 5 to the box form: the frame says the box stands (`lk-dr-frame--box`), and what the part hands is the
+  // pin's top, the foot of the dark bar pinned above it (T-35 point 4 (c)), to the frame; the card is handed nothing.
+  test('THE MAKER\'S PAGE, LAID OUT: open at rest; the frame says the box stands; the pin is handed the pinned dark bar\'s foot', async () => {
     laidOut();
     device();
-    const { container: c } = await mount(inCard());
+    const { container: c } = await mount(inCard({ bar: true }));
     expect(c.querySelector('.lk-dr > details').open).toBe(true);
-    expect(frame(c).classList.contains('lk-dr-frame--margin')).toBe(true);
-    expect(painted(c)).toEqual(['254px', '208px']); // 452 - 197 - 1; 233 - 24 - 1
+    expect(frame(c).classList.contains('lk-dr-frame--box')).toBe(true);
+    expect(frame(c).style.getPropertyValue('--lk-bm-top')).toBe('105px'); // the bar's top 41 and its height 64
+    expect(painted(c)).toEqual(['', '']);
   });
-  test('A READER\'S PAGE THAT LISTS: the sections alone, no action; the margin stands', async () => {
+  test('A READER\'S PAGE THAT LISTS: the sections alone, no action; the box stands', async () => {
     laidOut();
     device();
     const { container: c } = await mount(inCard({ owner: false }));
     expect(c.querySelectorAll('.lk-dr .lk-sl-list a')).toHaveLength(5);
     expect(c.querySelector('.lk-dr__actions')).toBeNull();
-    expect(frame(c).classList.contains('lk-dr-frame--margin')).toBe(true);
+    expect(frame(c).classList.contains('lk-dr-frame--box')).toBe(true);
   });
-  test('(f) "Hide" FOLDS THEM TO THE RIBBON: the margin no longer stands and the card is handed nothing; the word written as before; a press opens them again', async () => {
+  // RE-AIMED BY FIRST SCREEN 5: hidden, the box's open form no longer stands (its head line shut, which the sheet's hidden rule reads:
+  // the ribbon alone); the frame still says the box stands, so the sheet keeps its width; the card is handed nothing.
+  test('(f) "Hide" FOLDS THEM TO THE RIBBON: the box\'s open form no longer stands and the card is handed nothing; the word written as before; a press opens them again', async () => {
     laidOut();
     const calls = device();
     const { container: c } = await mount(inCard());
     await act(async () => { fireEvent.click(c.querySelector('.lk-dr > details > summary')); });
-    expect(c.querySelector('.lk-dr > details').open).toBe(false);
-    expect(frame(c).classList.contains('lk-dr-frame--margin')).toBe(false);
+    expect(opened(c)).toBe(false);
+    expect(frame(c).classList.contains('lk-dr-frame--box')).toBe(true);
     expect(painted(c)).toEqual(['', '']);
     await act(async () => { fireEvent.click(c.querySelector('.lk-dr > details > summary')); });
-    expect(frame(c).classList.contains('lk-dr-frame--margin')).toBe(true);
+    expect(opened(c)).toBe(true);
     expect(calls.filter(([op, k]) => op !== 'get' && k === KEY)).toEqual([['set', KEY, 'shut'], ['remove', KEY]]);
   });
   test('(f) REMEMBERED: a device that holds `shut` opens the maker\'s page folded, with no margin', async () => {
@@ -172,14 +190,16 @@ describe('(b), (f), (g): THE PART SAYS WHERE ITS MARGIN STANDS', () => {
     expect(frame(c).className).toBe('lk-dr-frame');
     expect(painted(c)).toEqual(['', '']);
   });
-  test('TAKEN AWAY AT THE END: the frame gone, the card is handed nothing', async () => {
+  // RE-AIMED BY FIRST SCREEN 5: what the part hands in the box form is the pin's top, on the frame; at the end it is taken away.
+  test('TAKEN AWAY AT THE END: the frame gone, the pin\'s top it was handed is taken away and the card is handed nothing', async () => {
     laidOut();
     device();
-    const view = await mount(inCard());
-    const holder = card(view.container);
-    expect(holder.style.getPropertyValue('--lk-dr-head')).toBe('254px');
+    const view = await mount(inCard({ bar: true }));
+    const holder = frame(view.container);
+    expect(holder.style.getPropertyValue('--lk-bm-top')).toBe('105px');
     await act(async () => { view.rerender(<div className="lk-dossier-card" />); });
     expect(view.container.querySelector('.lk-dr-frame')).toBeNull();
+    expect(holder.style.getPropertyValue('--lk-bm-top')).toBe('');
     expect(card(view.container).style.getPropertyValue('--lk-dr-head')).toBe('');
   });
 });
