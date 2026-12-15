@@ -1,4 +1,4 @@
-SITE-PAGE GALLERY 8 CLOSED AFTER UNIT 3 (the base, the merge of the join at 997fec6966c6, its gates; the merge pushed on the chair's ruling). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
+SITE-PAGE GALLERY 9 SEATED (the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated 2026-12-15 at the tip a840e65356f000e3faf1061753d1d4031596950c). Its predecessor: SITE-PAGE GALLERY 8 CLOSED AFTER UNIT 3 (the base, the merge of the join at 997fec6966c6, its gates; the merge pushed on the chair's ruling). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
 
 The lane's old STATE, read as SITE-LANES-COMMON section B says and not rewritten:
 `docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md` (SITE-PAGE GALLERY 2 to 7, seventeenth chair).
@@ -122,27 +122,53 @@ RED with the door's question taken off the applied line alone (1 failed, 41 pass
 - Under the Gallery's title: "Settlements other DMs have shared. Click a tile to read its dossier." -> (gone), the
   join's own cut (plain rest 1, unit 3), carried into the lane's head.
 
+## SITE-PAGE GALLERY 9 (from 15:30 UTC on 2026-12-15)
+
+Seating message held; it stands in `docs/chair/2026-12-15/twenty-first/seats/` on the record. Start file
+`prompts/START-SUCCESSOR.txt` on the record at `74061a471d77`, sha256 53f5e946...6647f2, matched; by it
+`START-SITE-PAGE-GALLERY-8.txt` and `SITE-LANES-COMMON.txt` bind this seat. THE ORDER OF WORK IS THE SEATING
+MESSAGE'S POINT 5: the RESUME PLAN's point 4 (a) to (e) below; the strict pass's unit D is NOT this seat's (the chair
+seats it when the page's look stands joined), and no word moves but the one ruled ("Dismiss").
+
+### UNIT (a), THE BASE (15:30 to 15:45 UTC)
+
+- The lane's tip read by name: a840e65356f0, equal to the seating message; checkout equal.
+- `npm ci` exit 0. The three gates of the push's hook through `scripts/gate-tail.sh`: `typecheck:ratchet` 0,
+  `typecheck:domain:strict` 0, `lint` 0.
+- The predecessor's base figures taken by name (N-96 (d)): unit 3 above (lint 65 and design 8, the join's own;
+  the security folder's two, the join's own; the first paint's figures). Files a unit touches are run before it
+  changes them.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
-1. Read COMMON-TWENTIETH.md, SITE-LANES-COMMON.txt and the start file on the record; fetch the record and read the
-   chair's entries newer than T-45 that name this seat or this lane.
-2. UNITS 1 TO 3 ARE DONE AND PUSHED: the lane's tip is the commit that carries this STATE, upon the merge of the join
-   at 997fec6966c6. This seat closed after the push by the chair's word (the line the owner named was near); it began
-   no unit of the page.
-3. BINDING, NEWER THAN THE START FILE: T-46 to T-49 of the chair's file. T-49 and its two files beside the start file,
-   `START-STRICT-PASS.txt` and `STRICT-D-GALLERY.txt`, make THE STRICT PASS the next unit, before the floor of writing,
-   in place of the plain pass: the whole table first, the second pen, then built at once (T-47 point 2 (b): the table
-   goes to the chair with the push and asks nothing; a HELD line is drafted and not built). T-48 point 3 (a) and (f)
-   are the writing rules that bind this page. Read them on the record first; they were not on it when this seat read
-   it (at 70ead8087070).
-4. THEN the start file's units: the roadmap's rows (4.F, the Gallery and its hubs, with 7.1's decided column) as one
-   table to the chair, the invitation's dismiss printing "Dismiss" (`GalleryList.jsx`, the control whose spoken name is
-   "Dismiss the gallery invitation": its spoken name unchanged by one letter); the floor of writing (14 px) on the
-   page's own files, a shared part's run listed and not opened; at most four pictures and OLD-NEW.md (the line under
-   the title, cut at the merge by the join's words, is its first row); the close with `tests/lint` and `tests/design`
-   whole beside the join's.
+1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
+   seating message, `SITE-LANES-COMMON.txt` and `START-SITE-PAGE-GALLERY-8.txt`; fetch the record and read the entries
+   of `CHAIR-HANDOFF-TWENTY-FIRST.md` (X-1 and after) and T-46 to T-52 of the twentieth chair's file that name this
+   seat or this lane.
+2. DONE AND PUSHED: units 1 to 3 of GALLERY 8 (the base, the merge of the join at 997fec6966c6, its gates); GALLERY 9's
+   unit (a), the base (above). The lane's tip at a840e65356f0 was named to the site's pages' joiner (FIFTH JOIN D 2):
+   THIS LANE MERGES NO JOIN AGAIN; the joiner takes later pushes when the chair names them.
+3. THE ORDER (the twenty-first chair's seating of GALLERY 9, point 5; the owner's order, T-49 point 12 (b)): the new
+   look first, then the wording. THE STRICT PASS'S UNIT D IS NOT THIS LANE'S NEXT UNIT; `START-STRICT-PASS.txt` and
+   `STRICT-D-GALLERY.txt` are not read as work. No word moves but the one ruled.
+4. THE UNITS, each pushed alone, one line to the chair with the full sha:
+   (a) THE BASE: DONE.
+   (b) THE ROADMAP'S ROWS (4.F1, with 7.1's decided column) as one table to the chair by message, each line of Add and
+       Take out built or not built. RULED: the invitation's dismiss prints "Dismiss" (`GalleryList.jsx`, the control
+       whose spoken name is "Dismiss the gallery invitation": its spoken name unchanged by one letter); red first. A
+       row that needs a new word: one proposal, old beside new, NOT BUILT; the message asks nothing.
+   (c) THE FLOOR OF WRITING (14 px) on the page's own files, measured first on the built page at 1,440 and 390; a
+       shared part's run listed and not opened.
+   (d) At most four pictures of the new form for the seat's own eye and STATE (none goes to the owner), and
+       OLD-NEW.md, whose first row is the line under the title, cut at the merge by the join's words.
+   (e) THE CLOSE: `tests/lint` and `tests/design` whole beside the join's own reds, the first paint, and THE LIST FOR
+       THE JOINER (point 6); `SITE-PAGE GALLERY 9 BUILT <full sha>` or `... STOP <where>`.
 5. THE FADE IS NOT THIS LANE'S (the chair's message of 06:15 UTC, point 4): leave `wash-gallery.css` as the generator
    writes it; a rule, band or box of the page that runs to the paper's edge is listed for the chair with its measure.
 6. FOR THE JOINER, THE MEETING RULE OF T-45: on the files this lane changed, the lane's side is kept whole; what another
    lane of the look changed in those same files since the join's tip 997fec6966c6 is NOT YET LISTED (it is the close's
-   list): `git log 997fec6966c6..<each look lane's tip> -- <the eight files of unit 3 (iv)>` for each lane T-45 names.
+   list): `git log 997fec6966c6..<each look lane's tip> -- <the page's eight files: GalleryPage.jsx, GalleryList.jsx,
+   GalleryListCard.jsx, GallerySidebar.jsx, GalleryTopbar.jsx, galleryPage.css, wash-gallery.css, pageBackgrounds.js>`.
+7. NOT THIS LANE'S: the page that shows one town to a visitor, the party's link, the voting, the listing's rules, the
+   publishing, the comments. Under `tests/security` no line is expected to change; one that must is a STOP by
+   message, by a label alone.
