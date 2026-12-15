@@ -12,6 +12,30 @@ session_019yED1Q88q87QZZumdG6rAK). Session: session_019yED1QwqEybv3Ut5cA3hUm. Se
 `30122241f2154d4130084f0048b82004995b41f1`, equal. The four lanes of the batch read by name at 15:10 UTC, each equal to
 the sha named. The checkout unshallowed whole; `npm ci` exit 0. Base figures taken from FIFTH JOIN D 1's STATE below.
 
+### BATCH THREE (the chair's naming of 19:15 UTC, which replaced the older one; THE GALLERY IS NOT IN IT AND WAITS): merges 9 and 10, 19:14 to 19:15 UTC upon `494aff602721`. PUSHED
+
+| n | lane | sha merged | merge commit | collisions |
+|---|---|---|---|---|
+| 9 | CREATE'S FIRST SCREEN, `lane/site-page-create-first-2026-12-08` (SITE-PAGE CREATE FIRST 9, closed) | `86772da5ce707e445702546133aed3b2ae39d46a` | `84afb60c1f` | NONE (git's own merge) |
+| 10 | THE LANDING, `lane/site-page-landing-2026-12-08` (SITE-PAGE LANDING 11 with its unit 1b, `index.html`'s descriptions, signed) | `2e41988b243b81c2c393e6f1ba611820b3358aec` | `3215f53074` | NONE (git's own merge; `index.html` the landing's alone) |
+
+Each tip read by name at 19:14 UTC, equal to the sha named; neither changes a file under `tests/security` or `supabase`.
+`deepCraftKillList` measured at each merge: no figure moves (the join's own one over each of `borderRadius` and
+`boxShadow`, as before).
+
+READS AT THE TIP `3215f53074`:
+- THE SECURITY FOLDER WHOLE BY NAME, THE BINDING RUN WITH ONE WORKER (19:14 to 20:25 UTC): 231 green, 1 skipped, 2 red;
+  2,894 of 2,897: THE JOIN'S OWN TWO ALONE.
+- `tests/lint` AND `tests/design` WHOLE BY NAME (288 files, 20:26 to 20:46 UTC): 37 files red, 76 cases (batch two: 37,
+  75). Every red title is batch two's tip's but ONE NEW, of `presumedThings.walker` (ARM 1, "no stale row"): the
+  landing's later tip changed a curated sample's lines in `src/data/sampleSettlements.js`, so two register rows went
+  stale and the same lines are counted again under "every source literal". ALL THREE `presumedThings.walker` CASES
+  (ARM 1 twice, ARM 3) ARE RED AT THE LANDING LANE'S OWN TIP `2e41988b`: THE LANE'S OWN FAULT OF FORM, named, not cured.
+- `tests/components/washWrapper.test.jsx`, the two `generate` rows: STILL RED at this tip (named below).
+- THE FIRST PAINT (8 files): 1,308,438 / 411,605 / 344,628 (the base 1,307,895 / 411,429 / 344,409; batch two 1,308,472 /
+  411,584 / 344,562). Listed for the one signing; no pin taken.
+- THE THREE GATES: run by the push's hook.
+
 ### BATCH TWO, REMADE BY THE CHAIR'S RULING (17:09 UTC) WITH JOIN WAIT 1 FIRST: merges 4 to 8, 17:10 to 17:12 UTC upon `241a76c762f6`. PUSHED
 
 | n | lane | sha merged | merge commit |
@@ -86,19 +110,20 @@ no ceiling rises); merges 5 and 6: no figure moves (measured); merge 7: `rgbaLit
 
 ### NAMED, NOT CURED (start file (g))
 
-- The landing's lane at `371316b3`: `tests/lint/presumedThings.walker.test.js` ARM 1 and ARM 3, two cases, red at the
-  lane's own tip (above).
+- The landing's lane: `tests/lint/presumedThings.walker.test.js`, ARM 1 and ARM 3 at `371316b3`, and at `2e41988b`
+  a third (ARM 1, "no stale row"), each red at the lane's own tip; ALL THREE STILL RED AT BATCH THREE'S TIP. A seat of
+  their own cures them on a lane cut from this tree; this seat merges that lane when the chair names it.
 
 - `tests/components/washWrapper.test.jsx`, the two `generate` rows of "a view on today's ground" (desk and phone):
   green at the base `997fec6966c6`, red on every tree holding batch one (Create's first screen's lane puts `/create`'s
-  pages on the wash; the row still reads `/create` as today's ground). Not of the security folder.
+  pages on the wash; the row still reads `/create` as today's ground). Not of the security folder. STILL RED AT BATCH THREE'S TIP.
 
 ### HELD FOR THE ONE SIGNING (FIFTH JOIN D 2), none taken
 
 | File | Old | New | Brought by |
 |---|---|---|---|
 | `tests/design/deepCraftKillList.test.js`, four ceilings | `borderRadius` 62, `boxShadow` 49, `rgbaLiterals` 148, `tintedCallouts` 153 | 46, 49, 141, 151 (each a fall or equal; measured) | merges 4 and 7 |
-| the first paint, the entry's static closure (raw / gzip / Brotli) | 1,307,895 / 411,429 / 344,409 (the base) | 1,308,472 / 411,584 / 344,562 (batch two's tip) | merges 1 to 8 |
+| the first paint, the entry's static closure (raw / gzip / Brotli) | 1,307,895 / 411,429 / 344,409 (the base) | 1,308,472 / 411,584 / 344,562 (batch two's tip); 1,308,438 / 411,605 / 344,628 (batch three's tip) | merges 1 to 10 |
 | `tests/lint/proseNumerics.test.js`, the line pin of `{town.pressure}` in `LandingArtifacts.jsx` (red at the base) | as the landing's STATE gives it | not re-aimed: a pin for the one signing | merge 7 (the landing's STATE leaves it for the joiner) |
 
 ### RESUME PLAN (FIFTH JOIN D 2; kept current; IT REPLACES FIFTH JOIN D 1's BELOW)
@@ -107,17 +132,14 @@ no ceiling rises); merges 5 and 6: no figure moves (measured); merge 7: `rgbaLit
    point 1 (b), T-52 points 2 (aq), (at) and 4 (a), and the twenty-first chair's file
    (`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the record) for every entry naming this seat.
 2. A full clone, `npm ci`. The lane's pushed tip holds batch one and STATE alone.
-3. BATCH TWO IS PUSHED (merges 4 to 8 above, JOIN WAIT 1 first). NEXT, BATCH THREE as the chair named it at 17:09 UTC,
-   each tip re-read by name first (a moved tip is a line to the chair; the named sha is merged, never a newer tip):
-   `lane/site-page-gallery-2026-12-08` at `4676aabe3bd40ea349656ba4f5dbcbbc937f0b06` (at 17:10 UTC the branch already
-   stood beyond it, at `ad7d7809`, its successor at work), then `lane/site-page-create-first-2026-12-08` at
-   `fb8f98777e9e4551fa38bc114a9db181caa7e51d`. The chair's trial merge met, at the Gallery: two `gallery` rows in
-   `src/config/pageBackgrounds.js` to be joined into ONE row holding both pages; `src/styles/wash/wash-gallery.css`
-   regenerated by the repository's own generator, never hand-edited, its check then passing; `GallerySidebar.jsx` the
-   Gallery lane's whole; `GalleryTopbar.jsx` keeping both the lane's named exports and the default export Maps and
-   Campaigns mount. THE BINDING RUN (the chair's ruling (4)): the security folder whole, ONE WORKER from the start; a red
-   in it stops the batch; no third run. Then `tests/lint` and `tests/design` whole against the base's titles, the first
-   paint, push, one line, END THE TURN.
+3. BATCHES TWO AND THREE ARE PUSHED. NEXT, as the chair names them by message: THE GALLERY's tip at its seat's close
+   (SITE-PAGE GALLERY 11; merge NO tip of it before; `src/config/pageBackgrounds.js` holds ONE Gallery row with the
+   frame, the list and the hubs together; `src/styles/wash/wash-gallery.css` regenerated by the repository's own
+   generator if its check fails, never hand-edited; `GalleryTopbar.jsx` keeping both the lane's named exports and the
+   default export Maps and Campaigns mount); the curing lane of the three reds named above. Each tip re-read by name
+   first. THE BINDING RUN: the security folder whole, ONE WORKER from the start, before the push; a red in it stops the
+   batch; no third run. Then `tests/lint` and `tests/design` whole against the base's titles, the first paint, push,
+   one line, END THE TURN.
 4. Later tips come by the chair's message. THE CHAIR MAY STOP EVERY SEAT at the week's line: push what passes, one line.
 
 ## FIFTH JOIN D 1 (the record as it left it)
