@@ -116,7 +116,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
       const index = buildDossierEntityIndex(dossierOf(true).settlement);
       /** @type {Array<[string, any, (c: Element, name: string) => Element|null|undefined]>} */
       const KINDS = [
-        ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => n.label === name || n.currentName === name)?.anchor}"] button[aria-expanded="true"]`)],
+        ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => n.label === name || n.currentName === name)?.anchor}"] > details[open]`)],
         ['faction', person, (c, name) => c.querySelector(`[aria-label="${name} details"][aria-expanded="true"]`)],
       ];
       for (const [kind, other, open] of KINDS) {
@@ -146,7 +146,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
 
   test("the maker's own page (the control): a focus target in the store opens the person's card and the power's row", async () => {
     for (const [entry, open] of /** @type {Array<[() => any, (c: Element) => Element|null|undefined]>} */ ([
-      [() => person, (c) => c.querySelector(`[id="${person.anchor}"]`)?.querySelector('button[aria-expanded="true"]')],
+      [() => person, (c) => c.querySelector(`[id="${person.anchor}"]`)?.querySelector(':scope > details[open]')],
       [() => power, (c) => c.querySelector(`[aria-label="${power.label} details"][aria-expanded="true"]`)],
     ])) {
       act(() => { useStore.setState({ ...EMPTY, ...held(entry()) }); });

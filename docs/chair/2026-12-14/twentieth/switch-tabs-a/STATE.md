@@ -127,6 +127,17 @@ its export list (the same bindings in another order, no binding added); `index` 
 chunks it maps (the renamed `engine-core` re-hashes its importers) and in the same export order. NO CODE OF THE FIRST PAINT
 MOVES; the rise is names alone, and it is compressed.
 
+## PEOPLE, A FIND OF THE JOINER'S (T-33 point 1 (a); BY MESSAGE ALONE: here a row's label and a word)
+
+- `cardFocusReadsThePage` on People: MEASURED, FORM. The rebuilt tab reads the focus through the page's own gate, as the old
+  tab did; no function is lost. CURED by a re-aim of two selectors (T-21 point 6 (b) (ii), T-25 point 2), each listed under
+  CHANGED LINES UNDER `tests/security`; red on this tree before (4 cases), green after (7 of 7); one plant reddened the four
+  cases touched; taken out, both files' sha256 equal. The particulars went to the chair by message.
+- THE SECURITY FOLDER BY NAME on this tree (both tabs switched, the re-aim in), 01:01 to 01:31 UTC on 2026-12-15, in four
+  batches: 234 files, 2,894 of 2,897 cases green, 1 skipped, 2 red: the join's own two alone (`houseDescReadCensus` 20
+  against 19; `playerFilesAtRest` (f)), as at the join's base. No arm of the five files of T-31 point 1 red for the id's form:
+  the one line was not taken (T-31 point 1 (e) applies only on such a red).
+
 ## SIGNED BY THE SEAT (N-96)
 
 | File | Old | New | Cause |
@@ -203,7 +214,13 @@ index, as the old tab's shared parts did. (A 2)
 
 ## CHANGED LINES UNDER `tests/security` (FOR THE CHAIR'S READ)
 
-NONE. The people's security case was cured in the tab (the old card's marker carried), its file untouched.
+A 1: NONE. The people's security case was cured in the tab (the old card's marker carried), its file untouched.
+A 2, Resources: NONE.
+A 2, People (the joiner's find; T-21 point 6 (b) (ii) and T-25 point 2, its four conditions met: the maker's page arm in the
+same file is the positive control and is green; a plant reddened every case touched; nothing else of the cases moved), in
+`tests/security/cardFocusReadsThePage.test.jsx`, two lines, each "the person's card is open" read in the rebuilt entry's form:
+- OLD ``... ?.anchor}"] button[aria-expanded="true"]` `` NEW ``... ?.anchor}"] > details[open]` `` (the reader's click arm, npc)
+- OLD `?.querySelector('button[aria-expanded="true"]')` NEW `?.querySelector(':scope > details[open]')` (the maker's control)
 
 ## FOR THE JOINER
 
@@ -243,14 +260,14 @@ was sent to the chair by message at 23:17 UTC.
    the STOP of the Resources switch (the first paint's compressed rise; the mount walker's proving arm).
 2. `git fetch origin lane/switch-tabs-a-2026-12-14` and stand at its tip; `npm ci`. The base figures are in this file (A 2's
    BASE and the Resources unit); take them as your own (COMMON point 16 (d)).
-3. RESOURCES IS SWITCHED AND PUSHED. If the chair rules a cure, build it first, red first. Else go on.
-4. THE PICTURES, FOR THE OWNER, of BOTH tabs, People first (START-TABS-SWITCH-A-2 unit 3): OLD (a second checkout of
-   `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`) BESIDE NEW (this lane's tip), one file a pair, old at the left: the maker's page
-   and the players' page, at 1366 and at 390 wide, a person's card open on People, a chain open on Resources; under
-   `docs/chair/2026-12-14/twentieth/switch-tabs-a/pictures/` with `OLD-NEW.md`; each looked at before the push. The way: the
-   frame's UNIT 3 (`docs/chair/2026-12-13/nineteenth/switch-frame/STATE.md`), a scratch harness never committed, mounting
-   `SettlementDossierHero` and `PublicDossierView` with a stand-in of the hosted client (`tests/ui/dossierTabsSwitchA.test.jsx`
-   shows the mounts and how a tab is opened). Push People's pairs alone, one line and the sha to the chair, then Resources'.
+3. RESOURCES IS SWITCHED AND PUSHED; PEOPLE'S FIND IS CURED AND PUSHED (the security folder by name read on the tip). If the
+   chair rules a cure, build it first, red first. Else go on.
+4. THE PICTURES, AS T-32 POINT 3 AND THE CHAIR'S MESSAGE OF 00:21 UTC RULE THEM (in place of the old-beside-new pairs): per
+   tab (People, Resources) AT MOST FOUR, of the NEW tab only, on this lane's own tree in the site's own faces (the maker's page
+   and a reader's page at 1366, the maker's page at 390, one more if a state needs it), after `document.fonts.ready` with
+   `document.fonts.check` asserted for the serif and the sans by the names `src/index.css` gives them; each looked at and
+   said. NO OLD-BESIDE-NEW PAIRS, NO SCRATCH TREE. And in `pictures/OLD-NEW.md` a table, IN WORDS, of WHAT THE OLD TAB DID
+   THAT THE NEW ONE DOES NOT, for each tab, from a reading of the old and new markup and one mounted walk of each.
 5. THEN unit 4: the security folder BY NAME, every file, in batches; the page's own tests by name
    (`tests/ui/dossierFrameSwitch.test.jsx`, `tests/ui/sectionListLive.test.jsx`,
    `tests/components/dossierPhoneFloorAllViews.test.jsx`, the search results' tests); `tests/lint` whole against the base's 60
