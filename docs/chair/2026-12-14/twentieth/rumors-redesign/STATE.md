@@ -1,4 +1,62 @@
-# RUMORS REDESIGN: STATE (RUMORS REDESIGN 4 first; then RUMORS REDESIGN 3's, 2's and 1's records, as they closed)
+# RUMORS REDESIGN: STATE (RUMORS REDESIGN 5 first; then RUMORS REDESIGN 4's, 3's, 2's and 1's records, as they closed)
+
+# RUMORS REDESIGN 5
+
+Seat: RUMORS REDESIGN 5, a builder of the twentieth chair, SECURITY CLASS, BY GUARANTEE, the successor of RUMORS REDESIGN 4
+by pointer: its unit 7 (the join's three finds in this lane's files) and the close. Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-RUMORS-REDESIGN-5.txt` on the record at `67c5e96adfd8`, sha256
+`379cb159...085b`, matched at seating. Branch read by name at `280d22487b37c9a2e346943cab8e68d226061bf0`, equal to the
+checkout. Rulings since: T-43 point 8 (seated), and the chair's message at seating (its particulars by message alone).
+
+## UNIT 1, THE BASE (04:21 to 04:26 UTC on 2026-12-15; sent to the chair)
+
+`npm ci` 0; `typecheck:ratchet` 0; `typecheck:domain:strict` 0; `lint` 0. The rumors' seven files and `engineCoreLazyEdge`
+by name: 48 of 48 green. Base figures: the predecessor's close's (COMMON 16 (d)).
+
+## UNIT 2, THE MEASURE MADE AGAIN (04:27 to 04:39 UTC; sent to the chair, its particulars by message alone)
+
+The scripts stand outside the repository (RUMORS REDESIGN 1's recipe; the classes of RUMORS REDESIGN 2 to 4; the key's
+reach and its one class as the chair's message words them). At `280d22487b37` they give the predecessor's MEASURE AFTER
+exactly: 2,811 (1,136, 832, 843); FRAME 1,185; SUBJECT 1,185; HEAD 324; AIM 324; POWERS 0; NAMED 107; LIFTABLE 1,276 (477,
+467, 332); liftable and tellable 0; tellable by none and refused 14. THE KEY'S REACH, by count, by kind (true, half right,
+dead wrong): liftable 477, 467, 332; found again with the same truth 14, 8, 1; towns 23. THE CLASS: WHAT THE PAGE ITSELF
+SHOWS 23; RECORD 0; CHANCE 0.
+
+## UNIT 3, THE JOIN'S THREE FINDS (begun 04:39 UTC)
+
+Run by name on this lane's tip, the three guards red on this lane's files, as the join found them, and more:
+- (a) `tests/lint/samenessHideable.walker.test.js` TOTALITY: `src/data/rumors/rumorLines.js :: RUMOR_LINES` unregistered.
+  MEASURED FIRST (by message to the chair): registering it changes what no page prints. Registered by the
+  guard's own rule (a row of its hand list), the walker's PHASE 3 then reds 48 lines of 16 crime pools of the rumors, each
+  "crime pool", whose cure by the guard's rule is the `dm-only` mark on each line (its bank only falls), and its
+  `HAND_CEILING` would rise from 83 to 84: A CEILING THAT WOULD RISE, a kept stop, sent to the chair. WAITING ON THE
+  CHAIR'S WORD. Nothing of (a) is built.
+- (b) `tests/lint/domainAnyCastBaseline.test.js`: `townRumors.js` 36 holes, `rumorWords.js` 10, `whisper.js` 4 (allowance 0
+  each). NOT BEGUN. The same arm reds eight files of other lanes on this tree (supply, bonds, display, factions,
+  institutions): not this lane's, not touched.
+- (c) `tests/lint/seedLoopTotality.walker.test.js`: on this tree it counts FIVE of this lane's test files, not two:
+  `townRumors.test.js` 10 bare loops, `rumorsKeyReach.test.js` 8, `rumorsKindBlind.test.js` 7, `rumorWords.test.js` 5,
+  `rumorLiftable.test.js` 3. NOT BEGUN.
+
+## RESUME PLAN (RUMORS REDESIGN 5; kept current at every push)
+
+A successor on another account starts from this file alone:
+1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`); read
+   COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-5.txt` (and through it START-RUMORS-REDESIGN-4 to 1), and every T
+   entry newer than T-43 that names this seat or lane, above all the chair's word on unit 3 (a).
+2. DONE: units 1 and 2 (this seat's base equals RUMORS REDESIGN 4's close by every count above).
+3. OWED, in this order: (a) as the chair rules it (if signed: a row in `tests/lint/samenessHideable.handPools.json` for
+   RUMOR_LINES with HAND_CEILING raised by the chair's word, the `dm-only` mark on each red line through the table
+   `R1-rumor-lines.tsv` and `scripts/gen-rumor-lines.mjs`, the generated file made again, then the walker green by name
+   and the rumors' files by name); (c) each loop of the five files through `collectSeedFailures` /
+   `expectNoSeedFailures` of `tests/helpers/seedFailures.js`, assertions unchanged; (b) each hole a real type, none forced,
+   no row added to the baseline or the ledger; a hole that cannot be typed honestly listed with its line.
+4. THEN unit 4, the measure after on the closing tip (it must give NONE BOTH LIFTABLE AND TELLABLE, and RECORD 0, CHANCE
+   0), and unit 5, the close (FOR THE PLAYERS' GAIN'S BUILDER: RUMORS REDESIGN 4's section stands; the tip the players'
+   lane merges is this lane's closing tip at the chair's word).
+5. The measure's scripts stand outside the repository: re-make them from RUMORS REDESIGN 1's recipe (`birthConfig({
+   settType, culture })`, never with the store's default config, which births other towns) and the classes above; the
+   key's reach and its class as the chair words them by message (ask the chair).
 
 # RUMORS REDESIGN 4
 
