@@ -158,9 +158,19 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       if (hit) faults.push(`${w}: at the page's end the box can be pressed`);
       // never while the keyboard's focus is within it: focused on the way down, it stands at the end
       await scrollTo(page, depths[1]);
+      await page.keyboard.press('Shift'); // the keyboard's own modality, so the focus that follows is the keyboard's
       await page.locator('aside.lk-dr summary').focus();
       await scrollTo(page, 1e6);
       if (!(await page.evaluate(measure)).seen) faults.push(`${w}: at the page's end the box fades with the focus within it`);
+      await page.evaluate(() => document.activeElement?.blur());
+      // a pointer's press holds nothing (T-39 point 3 (d)): "Hide" pressed twice by the pointer leaves the focus in the box, and at
+      // the page's end the box is gone all the same
+      await scrollTo(page, depths[1]);
+      await page.locator('aside.lk-dr summary').click();
+      await page.locator('aside.lk-dr summary').click();
+      await page.waitForTimeout(300);
+      await scrollTo(page, 1e6);
+      if ((await page.evaluate(measure)).seen) faults.push(`${w}: at the page's end the box is held by a pointer's press`);
       await page.evaluate(() => document.activeElement?.blur());
       await scrollTo(page, depths[1]);
       if (!(await page.evaluate(measure)).seen) faults.push(`${w}: on the way up the box does not return`);

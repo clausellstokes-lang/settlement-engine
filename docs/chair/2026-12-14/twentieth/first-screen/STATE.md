@@ -26,6 +26,10 @@ units 2 and 3). FIRST SCREEN 1, 2 and 3 are CLOSED; FIRST SCREEN 3's STATE stand
   own length, 40.8 here, measured as the bar's sticky top), against the header's painted foot at 41; on a saved page, the pin
   that the index's lane gives `.lk-db`. Not measured as pixels on this tree (the saved page's bar is not pinned here); NOT BUILT:
   this seat's signed change in Create's two files is the place alone.
+- AFTER THE CLOSE, BY THE CHAIR'S MESSAGE OF 03:16 UTC (units 5 and the ribbon READ AND SIGNED; T-39 point 3 (d) made one line):
+  the page-end fade's hold is the keyboard's focus alone (`.lk-dr:has(:focus-visible)` in place of `:focus-within`); the box
+  case's fade check extended: after "Hide" pressed twice by the pointer the box is gone at the page's end; under the keyboard's
+  focus it stays. Green; the old rule reds it at 1,440 and 1,920 ("held by a pointer's press"); restored, sha256 equal.
 - CLOSED AT THIS SEAT'S LINE (03:11 UTC): UNITS 6 AND 8's RUNS NOT MADE; the RESUME PLAN below starts there.
 - MESSAGES TO THE CHAIR: seven lines (units 2, 3 and 4, 3 after T-36, 5), none asking; one call malformed and refused by the tool
   before sending (nothing sent).
