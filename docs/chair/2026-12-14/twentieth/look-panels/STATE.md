@@ -45,6 +45,22 @@ design whole 71 of 3,904; first paint raw 1,308,819, gzip 411,654, Brotli 344,57
   No security case names the part or its callers; no line under the security folder changed; no ceiling moved.
 - THE DEVICES' COUNTER after P7-a: 39 lines (11 ROSE, 28 FELL), the 11 ROSE lines identical to P5-1's list.
 
+### THE CLOSE OF LOOK PANELS 7 (at its line, after P7-b at `ee0f00c39e17a28e86982db03f97da46e013a436`)
+
+- PUSHED: P7-a `6e3a262ebce8ca69d7e1c4e98241e161c2f13b3c`; P7-c `5188bf41f8e0e7f561529e631c88dc72aac52a49`; the kit's
+  commit cherry-picked `cca940d38c38eb7f1d9787fbe19c3b0ecc556870` (from BOX FOLDS 1's `317672d3`); P7-b `ee0f00c3`.
+- NOT BUILT, BY NAME, in this order for the successor: (1) `InstitutionalGrid.jsx` LINE 319, RULED by the chair at 19:11
+  UTC: swap the large pair (folded the up-pointing "▲", open the down-pointing "▼"), its own commit, red first; the
+  census `createAdvancedCensus.expected.json` moves by exactly the swapped characters (give the count of each character
+  before and after, and that no other line moved); any other pin of the old pair moves in that commit, named; a guard
+  weakened or a ceiling raised is a STOP. (2) P7-b's wide named batch and the devices' counter (not run at the line).
+  (3) (d) the fault at 390 on `settlements/CampaignFolder.jsx`'s head (measured only by reading: at 390 the name's
+  `minWidth: 60%` with the count pushes the actions to a third line; measure in a browser first). (4) (e) the pictures.
+  (5) (f) the close: `tests/lint` and `tests/design` whole once (beside 71 of 3,904; this seat's run was stopped for the
+  cherry-pick and NOT MADE), and the first paint by the script (NOT MADE).
+- CHOICES FOR THE CHAIR TO STRIKE: P7-a's word in the cross's own span (not the door's underlined verb); P7-c's inks per
+  element; P7-c keeping the panel's icons; the two Library folds guarded by a read of their source, not a mount.
+
 ### P7-b, THE FOLD'S MARK (the chair's correction of 18:41 UTC): PUSHED upon the kit's commit
 
 - THE KIT'S COMMIT: BOX FOLDS 1's `317672d33cb8a30871b48140302880e986b693d0` cherry-picked with `-x` as it is (the
@@ -1073,7 +1089,8 @@ LOOK PANELS 7 (the twenty-first chair's seating message, point 5, is the order; 
 than X-4 that name this lane before each unit): (a) THE SHEET'S "Close", DONE (P7-a). (c) THE SHARE'S PANEL, DONE (P7-c).
 (b) BUILT AND HELD (P7-b above: the CORRECTED pair, folded "▴", open "▾"; push only after cherry-picking BOX FOLDS 1's
 kit commit by the sha the chair names; if the side branch is lost, rebuild from P7-b's list). The text below for (b) is
-history (it predates the correction). NEXT: (d), then (b)'s push when the sha comes, then (e), (f). Each pushed alone
+history (it predates the correction). (b) PUSHED at `ee0f00c3` upon the kit's cherry-pick. LOOK PANELS 7 CLOSED AT ITS
+LINE: A SUCCESSOR STARTS AT LINE 319 as THE CLOSE OF LOOK PANELS 7 above lists it, then (d), (e), (f). Each pushed alone
 with one line to the chair holding the full sha:
 (b) THE FOLD'S `sheet` FORM TAKES THE PAIR ("▾" folded, "▴" open) by the one constant `FOLD_MARK` of
 `primitives/Disclosure.jsx`; the stored census `tests/components/createAdvancedCensus.expected.json` and the fixture
