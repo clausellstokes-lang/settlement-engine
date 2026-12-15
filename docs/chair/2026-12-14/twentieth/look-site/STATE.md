@@ -5,7 +5,7 @@ name at 04:45 UTC on 2026-12-15; LOOK SITE 2 pushed one more commit of its STATE
 `fc77a2535df5`, which this lane's first commit stands on, told to the chair). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-3.txt` on the
 chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `START-LOOK-SITE-2.txt`,
 `START-LOOK-SITE-1.txt` and `LOOK-ALL-COMMON.txt`, under `COMMON-TWENTIETH.md`; the seating message adds three finds
-(below) and the picture rule of T-32 point 3. Written 06:06 UTC on 2026-12-15.
+(below) and the picture rule of T-32 point 3. Written 06:10 UTC on 2026-12-15. CLOSED at its line.
 
 ## UNITS
 
@@ -188,7 +188,14 @@ that the anchor walker counts (frozen ceiling 0); a one-line `// anchored:` mark
 
 1. Every unit of START-LOOK-SITE-3.txt and every find of its seating message is PUSHED (the table above). A successor
    has nothing of them left: it fetches `lane/look-site-2026-12-14` and the chair's record and takes up only what the
-   chair's entries newer than T-43 name for this lane (read every entry that names LOOK SITE).
+   chair's entries newer than T-45 name for this lane (read every entry that names LOOK SITE). Read at this close:
+   T-44 point 1 (c) and (d) give eight new finds of the chair's walk to LOOK SITE 4 ((i), (iv) to (viii)); T-45 point
+   7 (d) takes this seat's "Sign out" choice. ONE THREAD FOR THE SUCCESSOR, NOT BUILT HERE (this seat closed at its
+   line): T-44 point 1 (e) names "the Library's search mark and its white panels" as already with a builder. The
+   search field's box is on the paper (unit 3); THE SORT BOX BESIDE IT (`LibraryToolbar.jsx`, the desk's row and the
+   phone's stack, drawn once a library holds five saves) still stands on white (`swatch.white`). If the chair reads
+   "white panels" as both, it is two lines (`PARCH`, as the search box) and one case in
+   `tests/components/lookSiteLibraryFinds.test.jsx`; ask the chair's word first, since no find named it.
 2. To work: `npm ci`; the e2e server `npm run dev -- --mode e2e --port 5173 --strictPort`; signed in by the
    localStorage key `settlement_mock_auth` (the shape is `MOCK_FREE_AUTH` in `e2e/flow-c-save-journey.spec.js`); the
    sheets open from `window.__store.getState().setAuthModalOpen(true)` and `.setPurchaseModalOpen(true)`; a saved town
