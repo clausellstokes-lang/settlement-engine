@@ -1,0 +1,89 @@
+/**
+ * data/people/nameFormPoolsSteppe.js: THE STEPPE-INSPIRED ROW'S POOLS (NAME FORMS C 1, the row's first push; NAME FORMS MEASURE
+ * 2's Steppe-inspired table as the nineteenth chair's N-20 points 2 and 4 accepted it and N-34 point 3 (b) amends it; the
+ * Mongols' one list of the second research reading, N-127 point 3 (a)). DATA ONLY: NOTHING READS THIS FILE YET. A person bears
+ * ONE name and no family name; every tag prints in plain English ("of the Jalayir", "son of Bayan", "the Wise").
+ *
+ * THE GIVEN NAMES are the culture's naming lists' (`namingData.js :: steppe`) that the peoples' count leaves unmarked or marks
+ * shared and gives to the Mongols or the Turks, one spelling a name, with the Mongols' 88 that stand after the second reading
+ * (`names-check-b/FOR-THE-BUILDER.md`). HELD OUT: another age's, another culture's, invented, a title worn as a name. THE
+ * AUTHORED WORDS (traits, consort clans) stand only on the builder's own search in the same sitting or on the chair's ruling
+ * (N-138 point 4 (a) (ii)), each ground in `STEPPE_GROUNDS`. The chair rules the rows and the owner is shown them before a
+ * builder wires them (the chair's word of 12:22 UTC on 2026-12-14). THE ROW READS `STEPPE_POOLS` (NAME FORMS C 4, the second push).
+ */
+import { NAMING_DATA } from '../namingData.js';
+
+/**
+ * THE MEN'S GIVEN NAMES, 84: the lists' 49 unmarked less "Chinggis" and "Arslankhan" (a title worn as a name) and four second
+ * spellings ("Khubilai", "Mongke", "Ügedei", "Yesukhei": one spelling, "Qubilai", "Möngke", "Ögedei", "Yisugei"); the six marked
+ * shared, the Mongols' or the Turks'; the Mongols' 42 that stand. STRUCK BY THE CHAIR (13:21 UTC on 2026-12-14), each one famous
+ * person's own and no common name of its age: "Temüjin", "Tolui", "Güyük", "Jochi", "Qubilai", "Ögedei", "Chagatai" (a
+ * khanate's name as well). "Batu", "Timur" and "Möngke" stay, borne by many. No guard is built for a famous name: the data closes it.
+ */
+export const STEPPE_MEN_LISTED = Object.freeze(['Batu', 'Bochak', 'Burilgi', 'Chilaun', 'Dorbei', 'Elchidei',
+  'Hulegu', 'Jamukha', 'Jelme', 'Jebe', 'Kadan', 'Maghan', 'Menggü', 'Möngke', 'Muqali', 'Naya', 'Onggur',
+  'Qutula', 'Senggum', 'Sorqan', 'Sübetei', 'Timetei', 'Toquchar', 'Torghil', 'Tümer', 'Uchakhain', 'Wershi',
+  'Yisugei', 'Orda', 'Bayan', 'Abaqa', 'Arghun', 'Ghazan', 'Oljeitu', 'Timur', 'Babur', 'Qarabek', 'Jayan', 'Altan',
+  'Berke', 'Güchlüg', 'Kuchug', 'Temür', 'Toghrul', 'Toghan']);
+export const STEPPE_MEN_RESEARCHED = Object.freeze(['Qasar', 'Belgütei', 'Temüge', "Bo'orchu", 'Boroqul',
+  'Ariq-Böke', 'Qaidu', 'Toqta', 'Tegüder', 'Baidu', 'Geikhatu', 'Mengü-Temür', 'Jürchedei', 'Quyildar', 'Daritai',
+  'Quchar', 'Tarqutai', 'Bodonchar', 'Qabul', 'Ambaqai', 'Nogai', 'Shigi-Qutuqu', 'Sartaq', 'Ulaghchi', 'Buqa', 'Baraq', 'Alghu',
+  'Abishqa', 'Duwa', 'Qachiun', 'Degei', 'Kitbuqa', 'Choban', 'Nayan', 'Nomoqan', 'Qaishan', 'Kököchü', 'Qorchi', 'Munglig']);
+export const STEPPE_MEN = Object.freeze([...STEPPE_MEN_LISTED, ...STEPPE_MEN_RESEARCHED]);
+
+/** THE WOMEN'S GIVEN NAMES, 69: the lists' 22 unmarked and "Qutlugh" (marked shared, the Turks'); the Mongols' 46 that stand. */
+export const STEPPE_WOMEN_LISTED = Object.freeze(['Alaqai', 'Börte', 'Checheyigen', 'Dokuz', 'Ergene', 'Höelün', 'Ibaka',
+  'Khutulun', 'Manduhai', 'Nomun', 'Organa', 'Regünjid', 'Sorghaghtani', 'Toragana', 'Walun', 'Yesüi', 'Yesülün', 'Zümür',
+  'Altan-Gua', 'Chino-Ujin', 'Erene', 'Günji', 'Qutlugh']);
+export const STEPPE_WOMEN_RESEARCHED = Object.freeze(["Alan-Qo'a", 'Qulan', 'Yisügen', 'Al-Altan', 'Oghul-Qaimish', 'Chabi',
+  'Nambui', 'Bulughan', 'Möge', 'Begtütmish', 'Gürbesü', 'Qojin', 'Tümelün', 'Kököchin', 'Qutui', 'Boraqchin', 'Ebüskün', 'Öljei',
+  'Yesünjin', 'Tödai', 'Uruk', 'Sati Beg', 'Tegülen', 'Shirindari', 'Dagi', 'Sugabala', 'Babusha', 'Budashiri', 'Danashiri',
+  'Bayan Qutugh', 'Taydula', 'Sochigel', 'Chotan', 'Temülün', 'Orbei', 'Soqatai', 'Qoaqchin', 'Chaur', 'Qadaqan', 'Botoqui',
+  'Qutuqtai', 'Toqiyatai', 'Nukdan', 'Qultaq', 'Öljetei', 'Keremün']);
+export const STEPPE_WOMEN = Object.freeze([...STEPPE_WOMEN_LISTED, ...STEPPE_WOMEN_RESEARCHED]);
+/**
+ * THE GIVEN NAMES OF TWO WORDS, kept as data and NOT TO BE DRAWN until the reader of a given name of two words is on this lane
+ * (it comes with the meeting of the lanes; the chair's word of 13:21 UTC on 2026-12-14).
+ */
+export const STEPPE_NOT_DRAWN = Object.freeze(['Sati Beg', 'Bayan Qutugh']);
+
+/**
+ * T2 AND T7, THE CLANS ("of the Jalayir"), 20: the lists' clans the count leaves unmarked, one spelling each ("Taichiud",
+ * "Qonggirad"), with "Barlas". STRUCK BY THE CHAIR: "Arlat" (a second spelling of "Arulad"), "Dörbete" (a living people's name). HELD OUT: "Borjigin" (the ruling house's: "of the Golden Kin"); "Kereit", "Naiman", "Ongut"
+ * (each a khanate of the age, a state); every people's name (N-20 point 4 (e)); cities, lands, dynasties, titles. A noble house
+ * bears one great clan of these, one clan a noble power of a town (N-20 point 6 (b)).
+ */
+export const STEPPE_CLANS = Object.freeze(['Kiyad', 'Jadaran', 'Taichiud', 'Merkit', 'Qonggirad', 'Jalayir', 'Suldus',
+  'Mangghud', 'Noyakin', 'Besud', 'Budaad', 'Arulad', 'Geniges', "Olqunu'ud", 'Qatagin', "Salji'ud", "Ba'arin",
+  'Yorqin', 'Jirgin', 'Barlas']);
+/** T8: the ruling house and its blood kin (N-34 point 3 (b)); a wife keeps her birth clan. */
+export const STEPPE_GOLDEN_KIN = 'of the Golden Kin';
+/** A NOBLE WIFE'S CONSORT CLAN (N-20 point 4 (d)), of the clans above: the measure asks 6; 2 stand. */
+export const STEPPE_CONSORT_CLANS = Object.freeze(['Qonggirad', "Olqunu'ud"]);
+/** T4, A TRAIT in plain English (N-20 point 4 (a)); no colour word (N-20 point 3 (h)). The measure asks about 12; 4 stand. */
+export const STEPPE_TRAITS = Object.freeze(['the Wise', 'the Clever', 'the Strong', 'the Rich']);
+
+/** THE GROUNDS of every authored word (N-138 point 4 (a) (ii)); web content read as data. */
+export const STEPPE_GROUNDS = Object.freeze({
+  'the Wise': 'the chair\'s ruling, N-20 point 4 (a) ("Qutula the Wise")',
+  'the Clever': 'mergen, skilful, clever (a heraldic society\'s glossary of Middle Mongol; "Korichar the Clever")',
+  'the Strong': 'boko, strong man, wrestler (the same glossary; Ciduqul Boko)',
+  'the Rich': 'bayan, rich (the same glossary)',
+  Qonggirad: 'the chief consort clan: the first wife and many empresses (an encyclopaedia)',
+  "Olqunu'ud": 'an offshoot of the Qonggirad (an encyclopaedia); the mother of the first khan\'s clan (recalled)',
+});
+
+/**
+ * THE POOLS AS THE ROW READS THEM (NAME FORMS C 4; `nameMaker.js :: steppeName`). The clans are the seats of the town's noble powers
+ * (one great clan a power, by the maker's one rule of seats); a townsman's town is formed of the culture's own halves, as its towns
+ * are (`originPrefixes` by `originEndings`), never the town's own name: the endings are those the town's reader reads a home back
+ * by (`nameMaker.js :: originPlacesOf` sets a woman's "-in" and an "-er" aside, so "iin", "kher" and "nuur" are not formed), so
+ * the town's name yields to every home a person bears. The given names of two words are never drawn.
+ */
+export const STEPPE_POOLS = Object.freeze({
+  steppe: true,
+  givens: Object.freeze({ male: STEPPE_MEN, female: Object.freeze(STEPPE_WOMEN.filter((n) => !STEPPE_NOT_DRAWN.includes(n))) }),
+  fathers: STEPPE_MEN, clans: STEPPE_CLANS, consortClans: STEPPE_CONSORT_CLANS, traits: STEPPE_TRAITS, goldenKin: STEPPE_GOLDEN_KIN,
+  refused: Object.freeze(['Bayan the Rich']), seatPrefixes: STEPPE_CLANS, seatEndings: Object.freeze(['']),
+  originPrefixes: Object.freeze([...NAMING_DATA.steppe.settlementPrefixes]), originEndings: Object.freeze(NAMING_DATA.steppe.settlementSuffixes.filter((e) => !/(in|r)$/.test(e))),
+});

@@ -8,11 +8,13 @@
  *   1. a bracketed qualifier at the end ("(the miller)") is set aside; a name that opens "The " is a description;
  *   2. a mark of a generation at the end ("the Younger", "the Younger II") is set aside as the mark;
  *   3. the given name is the first word, or a declared given name of more words where the name opens with one, or a declared
- *      day name (a number word then a day sign, "Six Deer");
+ *      day name (a number word then a day sign, "Six Deer"); where the name opens with a declared leading part (a title of reign,
+ *      a court's honorific, a name of honour: N-141 point 4 (d)), the word after it, and a later mention prints that given name;
  *   4. a Roman number straight after the given name is a ruler's number;
  *   5. a declared particle after that ("von", "mac", "son of", "of", "the") opens the second part and says what it is;
  *      with none, the rest of the name is the second part; a father's particle with a house's after it ("son of Hipponikos of the
- *      Sostratids") reads the house as the second part, the later mention the father's form's (NAME FORMS B 4);
+ *      Sostratids") reads the house as the second part, the later mention the father's form's (NAME FORMS B 4); a part declared
+ *      whole as kin ("of the Jalayir") is read as a father's;
  *   6. THE LATER MENTION'S WORDS (N-19 point 8 (i)): a second part opened by a particle of a father, a place or a byname
  *      gives the given name alone; a house's ("von") gives the house's last word, then the given name; a second part with no
  *      particle gives its last word, then the given name, exactly as today's rule; one name alone gives none (it prints
@@ -29,7 +31,7 @@ import { NAME_PART_DECLARATIONS } from './nameForms.js';
 /**
  * @typedef {{ description: boolean, given: string, number: string | null, particle: string | null,
  *   reads: 'father' | 'place' | 'byname' | 'house' | null, second: string | null, mark: string | null, qualifier: string | null,
- *   later: string[] }} NameParts
+ *   later: string[], lead: string | null }} NameParts
  */
 
 const ROMAN = /^(?:X{0,3})(?:IX|IV|V?I{0,3})$/;
@@ -47,12 +49,16 @@ function closedSetsOf(table) {
   /** @type {Set<string>} */ const compounds = new Set();
   /** @type {Set<string>} */ const dayNumbers = new Set();
   /** @type {Set<string>} */ const daySigns = new Set();
+  /** @type {Set<string>} */ const leads = new Set();
+  /** @type {Map<string, string>} */ const kin = new Map();
   for (const row of Object.values(table)) {
     for (const w of row.dayNames?.numbers || []) dayNumbers.add(w);
     for (const w of row.dayNames?.signs || []) daySigns.add(w);
     for (const p of row.particles || []) if (!particles.has(p.words)) particles.set(p.words, p);
     for (const m of row.marks || []) marks.add(m);
     for (const g of row.compoundGiven || []) compounds.add(g);
+    for (const l of [...(row.leading || []), ...(row.kunya?.words || []).flatMap((w) => (row.kunya?.names || []).map((n) => `${w} ${n}`))]) leads.add(l);
+    for (const w of row.kin?.words || []) for (const n of row.kin?.names || []) kin.set(`${w} ${n}`, w);
   }
   const byLength = (/** @type {string} */ a, /** @type {string} */ b) => b.split(' ').length - a.split(' ').length || b.length - a.length;
   return {
@@ -61,6 +67,8 @@ function closedSetsOf(table) {
     compounds: [...compounds].sort(byLength),
     dayNumbers,
     daySigns,
+    leads: [...leads].sort(byLength),
+    kin,
   };
 }
 
@@ -79,7 +87,7 @@ export function readNameParts(name, table) {
   const bare = q ? q[1] : raw;
   const qualifier = q ? q[2] : null;
   /** @type {NameParts} */
-  const out = { description: false, given: '', number: null, particle: null, reads: null, second: null, mark: null, qualifier, later: [] };
+  const out = { description: false, given: '', number: null, particle: null, reads: null, second: null, mark: null, qualifier, later: [], lead: null };
   if (/^The\s/.test(bare)) return { ...out, description: true, given: bare, later: [`the${bare.slice(3)}`] };
   let words = bare.split(/\s+/).filter(Boolean);
   if (!words.length) return out;
@@ -94,7 +102,9 @@ export function readNameParts(name, table) {
       break;
     }
   }
-  // 3. the given name
+  // 3. the given name, after a declared leading part where the name opens with one (N-141 point 4 (d))
+  const lead = sets.leads.find((l) => { const lw = l.split(' '); return words.length > lw.length && lw.every((w, i) => words[i] === w); });
+  if (lead) { out.lead = lead; words = words.slice(lead.split(' ').length); }
   const compound = sets.compounds.find((g) => { const gw = g.split(' '); return gw.length < words.length + 1 && gw.every((w, i) => words[i] === w); });
   const day = words.length > 1 && sets.dayNumbers.has(words[0]) && sets.daySigns.has(words[1]); // a day name is one given name
   const givenLength = day ? 2 : compound ? compound.split(' ').length : 1;
@@ -102,8 +112,10 @@ export function readNameParts(name, table) {
   let rest = words.slice(givenLength);
   // 4. a ruler's number
   if (rest.length && isRoman(rest[0])) { out.number = rest[0]; rest = rest.slice(1); }
-  if (!rest.length) return out; // one name alone: printed whole at every mention, as today's one-word name
-  // 5. a declared particle opens the second part
+  if (!rest.length) return lead ? { ...out, later: [out.given] } : out; // one name alone: printed whole at every mention, as today's one-word name
+  // 5. a part declared whole as kin ("of the Jalayir", NAME FORMS C 4), read as a father's; else a declared particle opens the second part
+  const kin = sets.kin.get(rest.join(' '));
+  if (kin) return { ...out, particle: kin, reads: 'father', second: rest.slice(kin.split(' ').length).join(' '), later: [out.given] };
   const particle = sets.particles.find((p) => { if (p.after) return false; const pw = p.words.split(' '); return rest.length > pw.length && pw.every((w, i) => rest[i] === w); });
   if (particle) {
     out.particle = particle.words;

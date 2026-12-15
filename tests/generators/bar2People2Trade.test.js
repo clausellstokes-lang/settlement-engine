@@ -28,7 +28,10 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-hamlet-23', 'Every client Cassius Severus wins is one Egeria Calvus lost', 'Every friend Cassius Severus wins is one Egeria Calvus lost, and the reverse.'],
   // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): r2r-hamlet-20's pair (Kjara Eriksson, Skadi Ragnarsson) is now drawn as allies,
   // so no rivalry line prints there at all; the same claim in a hamlet whose rival pair shares no trade: r2r-hamlet-41
-  ['r2r-hamlet-41', 'Kadan Kereit and Mönkhzul Borjigin are rivals in the same line of work.', 'Kadan Kereit and Mönkhzul Borjigin are rivals, and neither gives the other ground.'],
+  // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 5, the twentieth chair's start file C-5 point 2 (a)): r2r-hamlet-41 is
+  // Steppe-inspired, a row a later meeting may move; r2r-hamlet-52 is the lowest r2r-hamlet of 0 to 199 of the Germanic-, Norse-
+  // or Latin-inspired whose rival pair shares no trade and prints the twin (was r2r-hamlet-41, Kadan Kereit and Mönkhzul Borjigin)
+  ['r2r-hamlet-52', 'Rorik and Bera Pallsdottir are rivals in the same line of work.', 'Rorik and Bera Pallsdottir are rivals, and neither gives the other ground.'],
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([

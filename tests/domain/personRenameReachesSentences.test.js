@@ -26,6 +26,7 @@ import { ownerSetNameOf, renameTownInRecord } from '../../src/domain/townRename.
 import { personBareNameRewrite, personNameRewrite } from '../../src/domain/personRename.js';
 import { applySettlementLifecycleOutcomeToSettlement } from '../../src/domain/worldPulse/settlementLifecycleFirstClass.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { savedBeforeSteppeV21 } from '../helpers/savedBeforeSteppeV21.js';
 
 const HEAVY = 120_000;
 const NEW = 'Odalric Venn';
@@ -98,7 +99,9 @@ function savedBeforeSouthAsianV99(t) {
 }
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  born.V = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} });
+  // AS SAVED BEFORE THE STEPPE-INSPIRED ROW (2026-12-14, NAME FORMS C 5; N-137 point 3 (a)): the row draws no whole name twice in a
+  // town, so the seat holder's bracket no longer stands; the record's source moves, the assertions are unchanged
+  born.V = savedBeforeSteppeV21(generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} }));
   born.C = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
   born.V99 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} }); // the bare base (the chair's BUILD, 03:09)
   born.V99S = savedBeforeSouthAsianV99(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} })); // K12's measured case, as saved before the South-Asian-inspired row

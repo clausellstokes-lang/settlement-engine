@@ -129,11 +129,14 @@ describe('a name of today\'s shape reads exactly as today', () => {
       if (!Array.isArray(d?.surnames) || !Array.isArray(d?.maleNames) || !Array.isArray(d?.femaleNames)) continue;
       for (const given of [...d.maleNames, ...d.femaleNames]) for (const second of d.surnames) {
         const name = `${given} ${second}`;
+        // NAME FORMS C 2: the Arabic-inspired row declares "ibn" a father's particle, so the list's "ibn X" reads as the father's
+        // form, the given name alone (N-20 point 6 (c): never "ibn" and a father's name alone); every other name as today
+        const father = key === 'arabic' && /^ibn\s/.test(second);
         // a given name that already carries a ruler's number reads the same words either way (the later words agree);
         // a declared given name of two words is read whole, today's first word re-aimed (N-138 point 4 (b), signed by the chair)
         const todays = (/** @type {string} */ n) => { const w = todaysLaterWords(n); return DECLARED_TWO_WORDS.includes(given) && w.length === 2 ? [w[0], given] : w; };
-        expect(laterMentionWords(name), `${key}: ${name}`).toEqual(todays(name));
-        expect(laterMentionWords(`${name} (the miller)`), `${key}: ${name} (the miller)`).toEqual(todays(`${name} (the miller)`));
+        expect(laterMentionWords(name), `${key}: ${name}`).toEqual(father ? [given] : todays(name));
+        expect(laterMentionWords(`${name} (the miller)`), `${key}: ${name} (the miller)`).toEqual(father ? [given] : todays(`${name} (the miller)`));
         read++;
       }
     }
@@ -156,8 +159,9 @@ describe('a culture\'s rows join as data, with no change of code (N-19 point 8 (
     expect(readNameParts('Jai from Suryapat', table)).toMatchObject({ given: 'Jai', particle: 'from', reads: 'place', later: ['Jai'] });
     expect(readNameParts('Six Deer', table)).toMatchObject({ given: 'Six Deer', second: null, later: [] });
     expect(readNameParts('Odo Weber the Lesser', table)).toMatchObject({ given: 'Odo', second: 'Weber', mark: 'the Lesser', later: ['Weber', 'Odo'] });
-    // the product's own table does not read them until a row declares them
-    expect(readNameParts('Ahmad ibn Rushd')).toMatchObject({ particle: null, second: 'ibn Rushd', later: ['Rushd', 'Ahmad'] });
+    // the product's own table does not read them until a row declares them ("ibn" is declared by the Arabic-inspired row since
+    // NAME FORMS C 2, so the case reads a particle no row declares)
+    expect(readNameParts('Lakshmi wife of Madhava')).toMatchObject({ particle: null, second: 'wife of Madhava', later: ['Madhava', 'Lakshmi'] });
   });
 });
 

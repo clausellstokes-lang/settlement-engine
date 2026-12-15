@@ -63,12 +63,12 @@ const HONORIFICS = /** @type {Array<[string, string, string, string]>} */ ([
 /** P7: [town, card, the flaw (it stands), the temperament refused, the temperament it holds] */
 const TEMPERAMENTS = /** @type {Array<[string, string, string, string, string]>} */ ([
   ['r2r-town-25', 'Hemavati Naidu', 'corrupt', 'incorruptible', 'warm-hearted'],
-  ['r2r-town-12', 'Ola al-Amin', 'cruel', 'merciful', 'tenacious'],
+  ['r2r-town-12', 'Jamila the Lame', 'cruel', 'merciful', 'tenacious'], // RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_mills_2_5, its flaw and temperament as drawn; was Ola al-Amin
 ]);
 /** KEEP P7: [town, card, temperament, flaw] a pair that is no contrary stands as drawn */
 const KEEP_PAIRS = /** @type {Array<[string, string, string, string]>} */ ([
   ['r2r-town-25', 'Lakshmana Chaudhary', 'scholarly', 'suspicious'],
-  ['r2r-town-12', 'Shahd al-Kindi', 'good-humoured', 'wrathful'],
+  ['r2r-town-12', 'Maymuna al-Sulamiyya', 'good-humoured', 'wrathful'], // RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_veiled_c6491bd2b633dd93, as drawn; was Shahd al-Kindi
 ]);
 
 /** @type {Record<string, any>} */
