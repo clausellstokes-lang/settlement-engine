@@ -162,17 +162,22 @@
    (2.5rem) beside the sheet at the sheet's own cap (its container's width), the sheet stays centred; where it does not, the sheet
    stands aside toward the other side by what is missing; where the window cannot hold the sheet at its cap beside the box, the
    sheet narrows whole, keeping 3rem at its far side. The card's horizontal clip goes to the tab's column while the box stands, so
-   the box may stick out past the card. */
-.lk-dossier-card { --lk-bm-box: 13rem; --lk-bm-room: calc(var(--lk-bm-box) + 2.5rem); --lk-bm-far: 3rem; }
+   the box may stick out past the card.
+   ONE ELEMENT A FACE TAKES THE PLACE (FIRST SCREEN 4; the chair's T-35 point 4 (b)): the card itself, or, on a face where a dark bar
+   and a notice line stand above the card and outside it (a made draft on Create, GenerateWizard.jsx), the wrapper that holds the
+   three, `.lk-sheet-place`, its cap handed as `--lk-sheet-cap`; the card inside such a wrapper fills it. So the bar, the line and
+   the card have one place and one width at every state. */
+.lk-dossier-card, .lk-sheet-place { --lk-bm-box: 13rem; --lk-bm-room: calc(var(--lk-bm-box) + 2.5rem); --lk-bm-far: 3rem; }
 @media (min-width: 80rem) {
-  .lk-dossier-card {
-    --_lk-w: min(100%, 100vw - var(--lk-bm-room) - var(--lk-bm-far));
+  .lk-dossier-card, .lk-sheet-place {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%), 100vw - var(--lk-bm-room) - var(--lk-bm-far));
     box-sizing: border-box; width: var(--_lk-w);
     margin-left: calc(max(var(--lk-bm-room), (100vw - var(--_lk-w)) / 2) - (100vw - 100%) / 2);
   }
-  .lk-dossier-card:has(.lk-dr-frame--right) {
+  .lk-dossier-card:has(.lk-dr-frame--right), .lk-sheet-place:has(.lk-dr-frame--right) {
     margin-left: calc(100vw - max(var(--lk-bm-room), (100vw - var(--_lk-w)) / 2) - var(--_lk-w) - (100vw - 100%) / 2);
   }
+  .lk-sheet-place .lk-dossier-card, .lk-sheet-place .lk-dossier-card:has(.lk-dr-frame--right) { width: auto; margin-left: 0; }
   .lk-dossier-card:has(.lk-sl-sheet > .lk-dr-pin) { overflow-x: visible; overflow-y: clip; }
 }
 

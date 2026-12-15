@@ -23,7 +23,7 @@ const WINDOWS = [[1440, 900], [1920, 800]]; // 1,920 wide, short enough that the
 /** The dossier's one paper: the page's own tone (#fbf5e6), in which the ground draws its paper past the sheet and the box draws its
  * own (the chair's T-34: one colour); and how far a painted pixel may stand from it. A line, a shadow or the picture is not it. */
 const PAPERS = [[251, 245, 230]];
-const NEAR = 6;
+const NEAR = 2; // ONE colour within 2 (the chair's T-35 point 4 (d); FIRST SCREEN 4)
 
 async function makerPage(page) {
   await page.addInitScript((auth) => {
@@ -137,6 +137,73 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       await page.locator('aside.lk-dr summary').click();
       await page.evaluate(() => document.activeElement?.blur());
       await page.waitForTimeout(300);
+    }
+    expect(faults).toEqual([]);
+  });
+
+  // A MADE DRAFT ON CREATE (FIRST SCREEN 4, unit 2; the chair's T-35 point 4 (b) and (c)): the first page every visitor sees.
+  // Create's own dark bar (generate/WizardOutputToolbar.jsx) stands above the card and outside it. (a) THE BAR AND THE CARD HAVE ONE
+  // PLACE AND ONE WIDTH, open and hidden, to the pixel; (b) THE BOX IS NEVER UNDER OR BESIDE THE PINNED BAR: every control of the
+  // box is the topmost element at its own centre at three depths, open and hidden, and scrolled the box's top stands at the bar's
+  // foot or below it. THIS TREE HOLDS NO REBUILT TAB, and a made draft has no actions here (DRAFT ACTIONS 1's), so no page of a
+  // made draft lists and no box stands: where none stands, the case lays four section heads into the opening page in the form a
+  // rebuilt tab prints them (`h2.lk-sechead__text` with an address, the list's own read), so the box stands as it will on the
+  // joined tree; where the page already lists, it lays nothing.
+  test('a made draft on Create: the dark bar and the card one place and one width, the box under the bar, open and hidden', async ({ page }) => {
+    await page.setViewportSize({ width: WINDOWS[0][0], height: WINDOWS[0][1] });
+    await page.addInitScript((auth) => {
+      try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ }
+    }, MOCK_FREE_AUTH);
+    await page.goto('/create');
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
+    await page.waitForTimeout(500);
+    if (await page.locator('aside.lk-dr').count() === 0) {
+      await page.evaluate(() => {
+        const column = document.querySelector('.lk-sl-column');
+        const lay = document.createElement('div');
+        lay.innerHTML = [1, 2, 3, 4].map((n) => `<div class="lk-sechead"><h2 class="lk-sechead__text" id="proof-head-${n}">Section ${n}</h2></div>`).join('');
+        column.prepend(lay);
+      });
+    }
+    await expect(page.locator('aside.lk-dr')).toHaveCount(1);
+    /** Create's dark bar, found by its own Back control (never by the hook the cure adds), and the card. */
+    const read = () => page.evaluate(() => {
+      const box = (el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width }; };
+      let bar = document.querySelector('button[title="Back to configuration"]');
+      while (bar && getComputedStyle(bar).position !== 'sticky') bar = bar.parentElement;
+      return { bar: bar ? box(bar) : null, card: box(document.querySelector('.lk-dossier-card')), aside: box(document.querySelector('aside.lk-dr')) };
+    });
+    const faults = [];
+    for (const [w, h] of WINDOWS) {
+      await page.setViewportSize({ width: w, height: h });
+      for (const state of ['open', 'hidden']) {
+        await scrollTo(page, 0);
+        if (state === 'hidden') { await page.locator('aside.lk-dr summary').click(); await page.evaluate(() => document.activeElement?.blur()); await page.waitForTimeout(400); }
+        const rest = await read();
+        if (!rest.bar) { faults.push(`${w} ${state}: Create's dark bar not found`); continue; }
+        // (a) one place, one width, to the pixel
+        if (Math.round(rest.bar.left) !== Math.round(rest.card.left) || Math.round(rest.bar.right) !== Math.round(rest.card.right)) {
+          faults.push(`${w} ${state}: the bar ${Math.round(rest.bar.left)}..${Math.round(rest.bar.right)}, the card ${Math.round(rest.card.left)}..${Math.round(rest.card.right)}`);
+        }
+        if (rest.aside.left < 0) faults.push(`${w} ${state}: the box runs off the window (${Math.round(rest.aside.left)})`);
+        // (b) at three depths: the box's controls topmost, and its top never above the pinned bar's foot
+        const room = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+        for (const y of [0, Math.round((room - 200) / 2), room - 200]) {
+          await scrollTo(page, y);
+          const m = await page.evaluate(measure);
+          if (m.controls === 0) faults.push(`${w} ${state}@${y}: no control of the box drawn`);
+          for (const b of m.buried) faults.push(`${w} ${state}@${y}: ${b}`);
+          // ONE PAPER (T-35 point 4 (d)): open, mid-page, a row from inside the box through the card's edge pixel is one colour
+          if (state === 'open' && y > 0 && y < room - 200) {
+            const off = await offPaper(page, m.card.left - 24, m.card.left + 1, m.hide.bottom + 8);
+            if (off.length) faults.push(`${w} ${state}@${y}: across the meeting, off the paper: ${off.slice(0, 4).join(' | ')}`);
+          }
+          const at = await read();
+          if (y > 0 && at.aside.top < at.bar.bottom - 0.5) faults.push(`${w} ${state}@${y}: the box's top ${Math.round(at.aside.top)} above the bar's foot ${Math.round(at.bar.bottom)}`);
+        }
+        if (state === 'hidden') { await scrollTo(page, 0); await page.locator('aside.lk-dr summary').click(); await page.evaluate(() => document.activeElement?.blur()); await page.waitForTimeout(300); }
+      }
     }
     expect(faults).toEqual([]);
   });
