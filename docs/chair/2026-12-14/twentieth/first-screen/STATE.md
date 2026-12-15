@@ -10,8 +10,13 @@ STATE stands whole in this file's history at `674e8530a0b27592f54e661d146730dfa8
 - STEP 0, THE BASE: DONE (below).
 - STEP 1, THE FUNCTION (lines (a), (b), (c), (f), (g), (h), (i)) AND THE CARD'S CLIP: BUILT, red first, eight plants; the struck
   form's cases in a commit of their own (`70a3e4670`), the cure in `8c21cac62`; seven pairs of pictures in `pictures-2/`.
-- STEP 2, THE LOOK (lines (d), (e)): NOT BEGUN.
+- STEP 2, THE LOOK (lines (d), (e)): NOT BEGUN. T-30 point 4 (b) (read at 00:00 UTC, after step 1's push): built on the site's
+  wash once DOSSIER GROUND 1's lane is merged here at a sha the chair names; if the ground is not pushed, STEP 3 FIRST.
 - STEP 3, THE SIDE (line (j)): NOT BEGUN.
+- A QUESTION SENT TO THE CHAIR (00:01 UTC): T-30 point 4 (b) says this seat "does not change the card's edge or ground"; step 1,
+  pushed before that entry was read, changes them WHERE THE BOOKMARKS' MARGIN STANDS (line (b) needs the margin unpainted: the
+  card paints round the head and the column only, its left and bottom edge transparent there). Kept, or re-aimed, is the chair's
+  word; nothing built on it until then.
 
 ## STEP 0, THE BASE (23:10 to 23:19 UTC), at the lane's tip `674e8530`
 | What | Result |
@@ -122,7 +127,10 @@ named and not built: the content box's inline ground in `OutputContainer.jsx` co
    outside the repository pointing at `/opt/pw-browsers/chromium`, traces off; old pictures from a worktree at `374158f6` served
    by `npx vite --mode e2e --port 5180`, new from this tree on 5173; one saved town made on 5173 and its `dnd_settlement_saves`
    carried to 5180 with the mock key `settlement_mock_auth`.
-3. STEP 2, THE LOOK, red first (lines (d), (e)): the panel's free sides (outer, foot, and top once it has left the head) fade the
+3. FIRST, the chair's answer to the question above (T-30 point 4 (b) against step 1's paint of the card), on the record. Then, if
+   DOSSIER GROUND 1 is not pushed and merged here, STEP 3 BEFORE STEP 2 (T-30 point 4 (b)).
+   STEP 2, THE LOOK, red first, ON THE SITE'S WASH (T-30 point 3 (g): one sheet with the dossier, no line, no shadow, no gap, free
+   sides dissolving as the dossier's do) (lines (d), (e)): the panel's free sides (outer, foot, and top once it has left the head) fade the
    paper into the picture over a short measured run, no hairline, shadow or rounded corner there; every word, underline, control
    and focus ring on whole paper (a case measures it); at the page's end the panel fades out over the run in which the dossier's
    foot would carry it off, cannot be pressed or reached, returns on scrolling up, never fades with focus inside, nothing animated
