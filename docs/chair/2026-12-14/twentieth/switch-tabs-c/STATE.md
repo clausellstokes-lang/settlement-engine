@@ -5,6 +5,105 @@ Lane `lane/switch-tabs-c-2026-12-14`, made at `374158f6fdf0435e7119eb3b8fb4c33cf
 `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-1.txt` on the record, by pointer to
 `START-TABS-SWITCH-A-1.txt`. Written 23:05 UTC on 2026-12-14, brought up to date at 23:26 UTC (`date -u`).
 
+# TABS SWITCH C 2 (the successor; this STATE goes on as its own)
+
+Seated by the twentieth chair (T-28 point 4; its seating message of 2026-12-14) at the lane's tip
+`2f3f5f48e02ff47094cebd61d42582c6965e89b7`, read by name and equal. Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-2.txt` on the record (sha256 matched), by pointer to
+`START-TABS-SWITCH-A-1.txt`. Written 00:26 UTC on 2026-12-15 (`date -u`).
+
+## C 2: WHERE IT STANDS
+
+- UNIT 1, THE BASE: `npm ci` 0; the three gates 0, 0, 0 (167 at 167; 1113 at 1113; lint 0 errors); the tab's guards by
+  name (economicsTabSwitched, economicsLedgerProves, ledgerLinkForm, organicLedgerTowns, organicSectionList,
+  magicSupplyBlue) 6 files, 35 of 35 green. Sent to the chair.
+- THE OLD TAB'S TWO PARTS LEFT `EconomicsGlance.jsx` (the chair's word in the seating message), commit `2ebb2602d7`:
+  its default component (the old head) and `EconomicsCampaignTiles`, with the imports only they used; the file and
+  `DeskLines` stay, its code unchanged; one note in the header says so. Measured first: nothing under `src` or `tests`
+  imports either part (`DeskLines` alone, by ServicesTab, ResourcesTab, DailyLifeTab). No test mounted either alone,
+  so none left. The mount walker (`dossierMountRegistry.walker`) is GREEN by it; no other title moved.
+- THE REDS, MEASURED AGAIN on this tree and on the join's base (the predecessor's 49 files and the three that name the
+  old parts, 52 by name): this tree 121 cases red at the start; the base 17 (its own: observedShapeReaders 6,
+  phoneChromeFloor.census 2, proseNumerics 3, pdfCureIncomeMixServed 2, dossierDeviceCeilings 1, factLayers 1,
+  displayEconShortWords 1, dossierWordsHold 1).
+- THE OLD TAB'S EIGHT TEST HOOKS CARRIED into the switched tab, in-line (no line moves): `flow-need-icon`,
+  `flow-crisis-mark`, `economics-ordinary-times`, `economics-food-stores`, `economics-foodways`,
+  `economics-food-security-line`, `economics-shadow-economy-line`, `economics-needs-not-met`: each on the line that
+  prints the same words the old tab's hooked line printed. A test id is no word a person meets (T-25 point 2 (a)'s
+  reading, taken for the tests outside the security folder too as the cheaper honest form, COMMON point 16 (b)).
+- Re-aims of form, commit `b07f9407fd`: 18 files green that were red (list below). NO FILE UNDER `tests/security` IS
+  CHANGED BY C 2.
+
+## C 2: SIGNED BY THE SEAT (N-96)
+
+- `src/components/new/tabs/EconomicsGlance.jsx`: the two parts out (above); header note added.
+- `src/components/new/tabs/EconomicsTab.jsx`: the eight test ids carried (above).
+- `tests/architecture/printedTradeListsRoute.test.js`: OLD two allowance rows (the old tab's `...((c.outputs||[]).slice(0,3))`; the proving ledger's `...((c.outputs || []).slice(0, 3))`), NEW one row, the tab's path with the ledger's spelling; the route check OLD reads `EconomicsTab.jsx`, NEW reads `economicsView.js` (the same call moved with the view). Form, guarantee unchanged.
+- `tests/design/organicOneForm.test.jsx` line 109: OLD reads `src/components/organic/proving/EconomicsLedger.jsx`, NEW `src/components/new/tabs/EconomicsTab.jsx` (the file moved; the labels read are the same).
+- `tests/components/economicsFoodBalanceRowOneHome.test.jsx` `rowOf`: OLD the stat row read as one div's text ("Production: N lbs/day + N imported ..."), NEW the Food Security account's rows (label, figure; the unit in the head); three checks OLD `/^Production: [\d,]+ lbs\/day/` and `not 'imported'`, NEW `/^Production [\d,]+/` and `not 'Imported'`. The figures and the sums asserted are unchanged.
+- `tests/components/economicsFoodSentenceTrue.test.jsx` `foodSentence`: OLD the food sentence found among `div`s, NEW among `p`s (the ledger prints it as a paragraph). Nothing else moved.
+- `economicsGoodsPillsBorneOut`, `economicsProducedLocally`, `economicsImportsUnderSiege`, `economicsImportsAreArrivals` (tests/components): OLD a list found as the `div` whose text is its head and the spans of its next sibling, NEW the kit's Roll: the `.lk-roll__label` whose text is the head and the `.lk-roll__item`s of its roll (each item's text, its mark included). `economicsGoodsPillsBorneOut`: OLD `'Rare spices and exotic dyes (transit)'`, NEW `'Rare spices and exotic dyes (transit)†'` (the ledger's transit mark, the chair's dagger choice); its anchor OLD `'wool'`, NEW `'Wool'`. `economicsProducedLocally`: the expected words pass through `up` (first letter in capitals, as the ledger prints every item: economicsView.js `upperFirst`), so its negatives stay live. Guarantees unchanged.
+- `tests/components/customSupplyChainActivationPresentation.test.jsx`: OLD the fold found as a button named "Custom Supply Chains (1 active · 2 unavailable)", NEW the heading "Custom supply chains (1 active · 2 unavailable)" and its disclosure's summary, pressed (the kit's SectionFold; one press still opens it: NOT a function lost). The words asserted after the press are unchanged.
+- `tests/components/economicsTabMalformedFlows.test.jsx` (2 lines): OLD `/Economic Flows \(1 active/`, NEW `/Economic flows \(1 active/` (the head in the kit's sentence case).
+- `economicsChainStateUnderCrisis`, `economicsSiegeAccessOnlyCard` (tests/components): `cardHeaders` OLD the parent text of a span whose text is the card's title, NEW the lead (title, need, state word) of the `section.lk-ledger-flow` entry whose name holds that title; the state words OLD `'✓ Running'`, `'○ Operational'`, NEW `'Running'`, `'Operational'` (the ledger's FLOW_STATUS_WORDS print no glyph). Each file's positive arms stay and pass.
+- `tests/components/economicsShowsNoMachinery.test.jsx`: the anchor OLD the text matches `/Need: [\d,]+ lbs\/day/`, NEW the food account has a row named "Need" (read before unmount).
+- `tests/components/economicsFoodTradeUnderSiege.test.jsx` (2 lines, a negative and its positive): OLD `/\+ [\d,]+ imported/`, NEW `/Imported[\d,]+/` (the food account's row and its figure).
+- `tests/components/economicsClergyProvision.test.jsx`: OLD `toContain('by divine provision')`, NEW `toMatch(/by divine provision/i)`; OLD `'+ N by magical provision'`, NEW `'By magical provisionN'` (the account's row, name then figure).
+- `tests/components/economicsFoodStores.test.jsx`: the one-writer source check OLD reads `EconomicsTab.jsx`, NEW `economicsView.js` (the stores line is built there; the same import).
+
+## C 2: FOR THE CHAIR'S SIGNING
+
+- The two parts of `EconomicsGlance.jsx` (above): no test left with them.
+- `tests/design/dossierDeviceCeilings.test.jsx`, the counter's anchor: OLD `now['look-city'].owner.economics[0] > 0` (title "counts boxes on Economics"), NEW `now['look-city'].owner.relationships[0] > 0` ("counts boxes on Relationships"). The switched ledger draws no box (68 to 0), so the anchor reads a routed tab that is not rebuilt (255 boxes recorded); it still proves the counter is not blind. The record's falls are FOR THE ONE SIGNING, not taken.
+
+## C 2: WORDS A PERSON SEES THAT DIFFER OLD BESIDE NEW (none changed by C 2; found by the tests, for the owner's eye)
+
+- "Produced locally" items: OLD as the record has them ("iron", "fish", "Salted fish"), NEW first letter in capitals
+  ("Iron", "Fish", "Salted fish"): the ledger's `upperFirst` (F2 SHOWN A1, 2026-12-06).
+- A transit export: OLD "Rare spices and exotic dyes (transit)" in blue, NEW the same words and a "†", keyed
+  "† re-exported transit goods" (the chair's dagger choice).
+- A flow card's state: OLD "✓ Running", "○ Operational", NEW "Running", "Operational".
+- The food line: OLD one line "Production: N lbs/day + N imported ... · Need: N lbs/day", NEW an account, a row a
+  label and its figure, "lbs/day" once in its head; "by divine provision" now "By divine provision".
+- A flow card's income line: OLD "Contributes to X - N% of income", NEW "Contributes to X, N% of income" (the ledger's
+  look UNIT 6 form); NOT YET RE-AIMED: its tests are in the list of reds left.
+
+## C 2: THE REDS LEFT, BY NAME (this tree at `b07f9407fd`; "base" marks a count the join's base holds by the same titles)
+
+components: displayEconCrisisMarks 3 (an account row's name and note read as one line), displayEconRelianceFoodWords 2,
+displayEconFlowsMagicFood 1 (the flows head in sentence case; "Contributes to X, N%" for "X - N%"), displayEconShadowFloor
+2 (its KEEP row "Off-book", which the ledger prints once by the chair's choice: a case of the old layout alone, to be put
+to the chair; its NOT rows read "Economic Flows" and "Shadow Economy:" in the old case), leftChainCards 3 (the card's
+"Via" read by the old markup), printedFigureWordsByAudience 1, pdfCureIncomeMixServed 2 (base), displayEconShortWords 1
+(base), phoneChromeFloor.census 2 (base). lint: chainPrintSites 1, chartProportionCensus 3, economyReadModelCoverage 3,
+factLayers 2 (1 base; the other is the LOOK-TWIN MIRROR arm, to be put to the chair), noClampOnDossierText 1,
+presumedThings 5, resourceLabelSeam 2, proseNumerics 4 (3 base), observedShapeReaders 6 (base). pdf:
+foodFiguresEverySurface 1, labelLadderParity 1, screenParitySource 1, tradeListsThreeSurfaces 5. domain:
+economyStateProseDesk 1, foodEnduranceLine 1, viabilityRenderedPage 1. ui: alsoEarnedOrder 1, dossierWordsHold 1 (base),
+economicsTabFlow 13, generalDeskTabFlow 1, mountFirstPaint 2, supplyDisruptedWord 1, supplyLineWordSurfaces 3. design:
+dossierDeviceCeilings 1 (base). Each classed as far as its first failure line: FORM unless named otherwise above.
+
+## C 2: RESUME PLAN (for a successor on another account, alone)
+
+0. Fetch the record; read COMMON-TWENTIETH.md, `START-TABS-SWITCH-C-2.txt` and its pointer, T-19, T-21 point 6, T-25
+   points 2 and 3, T-27 to T-29 and every newer entry naming TABS SWITCH C. Check out this lane at its remote tip;
+   `npm ci`. Make a scratch worktree of the join's base `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328` outside the tree
+   (node_modules linked) to read a title's base state.
+1. The reds left above, by name, a file at a time: FORM re-aimed and listed under C 2: SIGNED BY THE SEAT; the patterns
+   that worked: the account's rows (`.lk-account__row`, `__name`, `__fig`, `__note`), the Roll (`.lk-roll__label`,
+   `.lk-roll__item`), the entry (`section.lk-ledger-flow`, `.lk-entry__name`, `__lead`, `__line`, `__label`), the fold
+   (`details.lk-secfold`, its `summary` holding the `h2` head in sentence case). A negative is re-aimed only with its
+   positive in the same file, both green.
+2. Put to the chair in ONE message (asks its word, ends the turn): the factLayers LOOK-TWIN MIRROR arm (proposal: the
+   two mirror rows move to `src/components/new/tabs/economicsView.js` under the old tab's own banked reason, the old
+   tab's four rows leave with its code, and the arm, whose whole subject was the twin, leaves, the count of the mark
+   held at none), with displayEconShadowFloor's KEEP row "Off-book" if it is the old layout alone.
+3. When the reds are the base's alone: one line to the chair (sha, reds by name, changed lines under the security
+   folder: none by C 2). Then THE PICTURES (the start file's unit 4), the security folder by name, `tests/lint` whole.
+4. Close: this STATE whole, the close line `TABS SWITCH C 2 BUILT <sha>` or `TABS SWITCH C 2 STOP <where>`.
+
+# TABS SWITCH C 1 (the predecessor, as it closed)
+
 ## WHERE IT STANDS
 
 THE SWITCH IS PUSHED with this STATE. The tab's own tests and every security file that mounts the page or the tab are
