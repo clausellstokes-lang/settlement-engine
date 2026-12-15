@@ -37,14 +37,47 @@ Each merge commit differs from git's own merge (`git merge-tree`) in the settled
 THE SECURITY FOLDER WHOLE, BY NAME, ONCE, AT THE GROUP'S TIP `c264bf7052` (every test file under `tests/security`,
 234 files, 01:50 to 02:14 UTC): 231 green, 1 skipped, 2 red, 2,894 of 2,897 cases green: THE JOIN'S OWN TWO ALONE
 (`houseDescReadCensus` 1, the census's pinned total; `playerFilesAtRest` 1, (f) the census with its count pin), the
-same figures as the join's pushed tip. NO SECURITY CASE GREEN ON THE JOIN'S PUSHED TIP IS RED AT THIS TIP. The three
-gates run in the push's hook. `tests/lint` whole and first paint's three figures: read after the push (below).
+same figures as the join's pushed tip. NO SECURITY CASE GREEN ON THE JOIN'S PUSHED TIP IS RED AT THIS TIP.
+
+GROUP ONE PUSHED at `48bdfd4b46334237136ef9a69ba8d00a0c85bc2b` (02:15 to 02:18 UTC), the hook's three gates passed
+(`typecheck:ratchet` 167 of ceiling 167; `typecheck:domain:strict`; `lint`).
+
+`tests/lint` WHOLE at the group's tip (241 files, 02:18 to 02:32 UTC): 216 green, 25 red, 59 cases red. Its 26 files
+red at either tree were run again by name at the join's tip `8499a78d99` (a scratch worktree outside the repository),
+and their red titles compared one for one:
+- EVERY RED TITLE OF THE JOIN'S TIP IS RED AT THE GROUP'S TIP, save one CURED BY THE GROUP: `presumptionClasses.walker`
+  (no new undeclared line; the Outlook's old line in `ViabilityTab.jsx` left with the rebuild).
+- ONE TITLE RED AT THE GROUP'S TIP AND NOT AT THE JOIN'S, A RED OF FORM (not security), for the lanes' builders:
+  `sourceCitationIntegrity.walker` ARM 1: `tests/domain/display/houseNameCallers.scan.test.js:65` cites
+  `MagicTab.jsx:176`, past the rebuilt file's end (118 lines). Brought by merge 1 (the Outlook with Magic).
+- THE SAME WALKER'S ARM 2 (red at the join's tip with 3 rows, the join's own of the Services tab) reads 18 rows: 9
+  brought by merge 1 (`MagicTab.jsx` and `ViabilityTab.jsx` cited past their new ends, in `docs/ENGINE_DEFECT_DISPOSITIONS.md`,
+  `docs/content/RECEIPT_POOLS_DOSSIER_STATE.md` and six earlier chairs' records), 6 by merge 3 (`DailyLifeTab.jsx` cited
+  past its new end, in `docs/DESIGN_POOL_CENSUS.md` and four earlier chairs' records), none by merge 2. A row of that
+  baseline is a builder's signed move (T-31 point 4); this seat takes none.
+- `rawButtonBaseline` (1, `ServicesTab.jsx` holds a raw button): RED AT THE JOIN'S TIP, THE JOIN'S OWN (merge 51).
+- `magicMeasuresApart` (outside `tests/lint`; the 300's count 28 for 29): RED WITH AN EQUAL MESSAGE at the join's tip,
+  THE BASE'S OWN.
+
+FIRST PAINT, by `tests/build/vendorPdfLazy.test.js`'s own arms with `VERIFY_DIST=1` after a fresh `npm run build` at
+each tree (the join's in a scratch worktree): the same five cases red at both trees (the engine chunk's ceiling,
+950,002 against 909,928 at both; the guidance notes' sentinel; the three budgets).
+
+| tree | raw | gzip | Brotli |
+|---|---|---|---|
+| the join's tip `8499a78d99` | 1,307,929 | 411,461 | 344,544 |
+| THE GROUP'S TIP `c264bf7052` | 1,307,935 | 411,467 | 344,573 |
+| MOVED | +6 | +6 | +29 |
+
+THE EDGE GUARD by name (`tests/architecture/engineCoreLazyEdge.test.js`): 3 of 3 green, NO EDGE ADDED.
 
 ## FOR THE OWNER'S SIGNING (none taken; FIFTH JOIN 11's and 10's lists on the join stand whole)
 
 | File | Old | New | Brought by |
 |---|---|---|---|
 | `tests/lint/rawColorLiteral.test.js`, the exact count of raw colours | 1,156 (the join) | 1,096, SET by this seat to the group tip's own measure (T-34 point 4 (b); a shrink, never raised): 1,136 at merge 1, 1,121 at merge 2, 1,096 at merge 3 | group one (the Outlook with Magic, the Overview with Plot Hooks, History, Daily Life and Traditions rebuilt) |
+| `tests/build/vendorPdfLazy.test.js`, the three first-paint budgets (red at both trees) | 1,307,929 / 411,461 / 344,544 at the join's tip | 1,307,935 / 411,467 / 344,573 (+6 / +6 / +29), NOT TAKEN | group one (not bisected by merge) |
+| `tests/lint/.source-citation-baseline.json` (ARM 2) and the one test citation of ARM 1 | 3 rows red at the join's tip | 18 rows and one ARM 1 row, as above; NOTHING ADDED BY THIS SEAT | merges 1 and 3 (for the lanes' builders, as T-31 point 4) |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -54,7 +87,9 @@ None.
 
 1. A full clone (`git fetch --unshallow origin`), `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08`
    (read, never written), `npm ci`. Read COMMON, the start file and T-34 point 4 on the record.
-2. MADE: the base; group one, merges 1 to 3 (above). NOT YET PUSHED until its one security run is read.
+2. MADE AND PUSHED: the base; group one, merges 1 to 3 (above), its one security run read before the push. The
+   group's tip `c264bf7052` is named to the chair by message, for the first joiner's one merge. Scratch worktrees
+   for classing live outside the repository and are lost with the container: make them again where needed.
 3. NEXT: each later lane by the chair's message at the sha it names: the ground after its cures; the index's lane
    after the scroll's cure; Power; Resources; People; Economics; the bookmarks in their new form. WHEN THE JOIN'S TIP
    MOVES (the chair says so): merge that tip INTO this branch first (a merge commit), settle by class, read the
