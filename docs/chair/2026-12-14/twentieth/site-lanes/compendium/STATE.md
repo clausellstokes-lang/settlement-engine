@@ -169,12 +169,52 @@ its drift now); `rawColorLiteral` green at its banked figure; `houseDescReadCens
 the file) 1 red, the join's own (pinned 19, rows 20), as at the base; its per-file count for `CatalogTabs.jsx` (3)
 unmoved. eslint on the changed files: exit 0. No line under the security folder changed.
 
+### MAGIC AND RELIGION (`/compendium/magic-and-religion`): BUILT (SITE-PAGE COMPENDIUM 12)
+
+THE FORM (`ArcaneTab` in `CatalogTabs.jsx`; the roll of `CompendiumRoll.jsx`): an index of its classes (spoken label
+"Magic & Religion by class": AN ADDED SPOKEN LABEL, for the owner's veto); "Deities: the four axes" a head (anchor
+`faith`), the authorship line with its door's mark (unchanged, the shared mark), a roll of the four axes (each folding
+its lines) and the temper note after it; each ladder (Pantheon Rank; Magic Level; Magic Legality) a head, its blurb and
+a roll of its levels; "Magic" a head (anchor `magic`, where the global search lands its five entries) and a roll of the
+five entries (each folding its text); "Cultures" a head (anchor `cultures`), its note and a roll of its twelve names.
+A CHOICE TAKEN under N-96 (b), the chair's to strike: (1) THE MAGIC HEAD AND ITS FIVE ENTRIES NOW STAND BEFORE THE TWO
+MAGIC LADDERS (on the join: the head, the ladders, then the entries, which had no head of their own); the head is the
+class its entries land on. (2) A NAME WITH NO TEXT OF ITS OWN (a culture) IS A PLAIN ROW of the roll, no fold
+(`RollRow` without children; `cx-plain`): the culture chips' filled grounds gone. The card stripes and accents, the
+ladders' accent and the small italic note gone (the roll's one ink). `REBUILT_SECTIONS['magic-and-religion']` (the
+reading sheet; no deck). The panel passes the section's search to `ArcaneTab` (`CompendiumPanel.jsx`), which narrowed
+only by the panel's in-place filter before. NO WORD CHANGED.
+THE SEARCH: each axis, entry, ladder (whole) and culture is shown by its own printed text, as the panel's in-place
+filter kept or hid each of them on the join; a class's head and notes shown when a row shows or they hold the string.
+MEASURE, by execution (the scratch case as for Powers; the base `ba6262d92`, whose Magic and Religion page is
+byte-equal to the join's):
+| Word | Rows at the base | Rows on this tree | Equal |
+|---|---|---|---|
+| (none) | 33 | 33 | yes (as sets; the order moves as the choice above says) |
+| magic | 16 | 16 | yes |
+| faith | 1 | 1 | yes |
+| law | 6 | 6 | yes |
+| religion | 3 | 3 | yes |
+| black | 1 | 1 | yes |
+| latin | 1 | 1 | yes |
+| the | 17 | 17 | yes |
+RED FIRST: two new cases in `compendiumGrammar.test.jsx` (the form; the search pinned to the table's seven words in the
+page's order): RED 2 of 2 at `ba6262d92`; GREEN 25 of 25 after. PLANT (the cultures not narrowed): RED 1; restored,
+sha256 equal (`86f06c61...c1b4`).
+WHO ELSE DRAWS IT: `ArcaneTab` is imported by `CompendiumPanel.jsx` alone. `Card` of `compendium/primitives.jsx` is no
+longer drawn by `CatalogTabs.jsx` (the file itself unchanged).
+Gates by name: `doorsGuideCatalogFaith`, `compendiumFaith`, `compendiumWorldInputs`, `compendiumBandLadders`,
+`compendiumHubNavigation`, `compendiumPanel.smoke`, `compendiumEntryCensus`, `compendiumPower`, `catalogTabsRestore`,
+`presumedThings.walker`, `slugifyIdiomBaseline`, `compendiumGrammar`: green; `rawColorLiteral` green at its banked
+figure; `phoneChromeFloor.census` 2 red, the join's own (no Compendium row); `houseDescReadCensus` 1 red, the join's
+own (19 against 20), as at the base. eslint on the changed files: exit 0. No line under the security folder changed.
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
 |---|---|---|---|
 | The first paint (the page's own rows and stylesheet name) | raw 1,307,895; gzip 411,429; Brotli 344,409 | raw 1,308,167; gzip 411,472; Brotli 344,548 | `tests/build/vendorPdfLazy.test.js` (the closure's budgets) |
-| `rawColorLiteral` budget (a shrink, banked) | 1121 | 1094 at the merge; 1093 at Economy; 1088 at Powers | `tests/lint/rawColorLiteral.test.js` |
+| `rawColorLiteral` budget (a shrink, banked) | 1121 | 1094 at the merge; 1093 at Economy; 1088 at Powers; 1083 at Magic and Religion | `tests/lint/rawColorLiteral.test.js` |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -186,6 +226,9 @@ unmoved. eslint on the changed files: exit 0. No line under the security folder 
 | `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row | floored 193 | floored 192 | the Economy section's lead line left its floored chrome size (moved to the deck) |
 | `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 12) | floored 192 | floored 186 | the Powers section's six floored sizes left with its old cards and notes |
 | `tests/lint/rawColorLiteral.test.js` (COMPENDIUM 12) | 1093 | 1088 | the archetypes' five category inks left with their stripes and tags |
+| `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 12) | floored 186 | floored 184 | the Magic and Religion section's two floored sizes (the temper note, the culture chips) |
+| `tests/lint/rawColorLiteral.test.js` (COMPENDIUM 12) | 1088 | 1083 | the five entries' accent inks of Magic and Religion |
+| `CatalogTabs.jsx`, Magic and Religion's order and the culture rows (COMPENDIUM 12) | the head, the ladders, the entries; chips | the head with its entries, then the ladders; plain rows | A CHOICE TAKEN under N-96 (b), the chair's to strike |
 | `tests/ui/compendiumGrammar.test.jsx` (the inline arm's skip) | the launch pill | the launch pill and the door's mark in its place | the join's ONE DOOR, ONE MARK; a CHOICE TAKEN under N-96 (b), the chair's to strike |
 
 ## FOR THE JOINER (the meeting rule of T-45 point 2 (b))
@@ -198,7 +241,8 @@ files of the Compendium: its slice is to be met against this lane's form by file
 ## RESUME PLAN (a successor starts here, alone)
 
 DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates and cures, `1a72dfb64`), unit 4's
-Economy (`2c5ca30d0`, COMPENDIUM 11) and Powers (SITE-PAGE COMPENDIUM 12, the commit carrying this line). The lane's tip
+Economy (`2c5ca30d0`, COMPENDIUM 11), Powers (`ba6262d92`, COMPENDIUM 12) and Magic and Religion (COMPENDIUM 12, the
+commit carrying this line). The lane's tip
 is read from `git ls-remote origin lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
 (1) THE PLAIN PASS IS WITHDRAWN: no table of words, no word moved; the look first, then the strict pass (unit E,
@@ -224,8 +268,7 @@ NEXT, in order:
    repository spreading `vite.config.js`, `root` the repository, `server.fs.allow` the scratch, `test.dir` the scratch,
    the repository's `node_modules` linked into the scratch; the base's page equal to the join's by `git diff`, so the
    lane's tip before the unit stands as the join); a plant; the census green; the counts it moves banked and listed):
-   MAGIC AND
-   RELIGION (`ArcaneTab`); STRESS (`StressTab`, its boxed lead "Stresses Compound" a class's paragraph); CALAMITY,
+   STRESS (`StressTab`, its boxed lead "Stresses Compound" a class's paragraph); CALAMITY,
    NEIGHBOURS, OPERATIONS, LIVING WORLD, THE A TO Z, as the chair rules their files. A section that will not take the
    pattern is a STOP with its name and one proposal.
 3. Unit 5 (no magnifier: the lane's section field draws none already, a case to hold it; an entry's name with an

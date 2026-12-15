@@ -326,7 +326,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       case 'power':        return <PowerTab_ search={q}/>;
       case 'institutions': return <InstitutionsTab config={config} search={search}/>;
       case 'operations':   return <OperationsHub/>;
-      case 'arcane':       return <ArcaneTab/>;
+      case 'arcane':       return <ArcaneTab search={q}/>;
       case 'living':       return <SystemsHub/>;
       case 'stress':       return <StressTab search={q}/>;
       case 'calamity':     return <CalamityHub/>;

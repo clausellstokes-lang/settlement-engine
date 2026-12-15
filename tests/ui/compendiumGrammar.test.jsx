@@ -474,3 +474,74 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
     }
   });
 });
+
+// ================================================ THE MAGIC AND RELIGION SECTION (SITE-PAGE COMPENDIUM 12) ====
+// On the Institutions page's pattern: an index of its classes; the deity axes a head (its anchor `faith`), the authorship
+// line with its door's mark, a roll of the four axes and the temper note; each ladder a head and a roll of its levels;
+// Magic a head (its anchor `magic`) and a roll of its five entries; Cultures a head (its anchor `cultures`), its note and
+// a roll of its names. No word moves. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild
+// (measured by execution at the lane's tip `ba6262d92`, whose Magic and Religion page is the join's `997fec6966`'s).
+describe('the Magic and Religion section on the Institutions page\'s pattern', () => {
+  afterEach(() => cleanup());
+  const page = () => render(<CompendiumPanel standalone routeSection="magic-and-religion" />).container;
+  const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
+  const L = (id) => CD.bandLadders.find((l) => l.id === id);
+  const CARDS = ['Magic as Economic Buffer', 'Magic Suppression', 'Arcane-Criminal Ecosystem', 'Religion & Governance', 'Magic & Faith Unified'];
+  const CLASSES = ['Deities: the four axes', 'Pantheon Rank', 'Magic', 'Magic Level', 'Magic Legality', 'Cultures'];
+  const rowsUnder = (h) => [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
+  const names = (h) => rowsUnder(h).map((li) => li.querySelector('.cx-name').textContent);
+
+  it('an index of its classes, a head and a roll a class, its notes, its door\'s mark and its anchors kept', () => {
+    const c = page();
+    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    const root = c.querySelector('[data-compendium-filter-root]');
+    const ix = root.querySelector('nav.sg-index');
+    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
+    const heads = [...root.querySelectorAll('section > h2')];
+    expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
+    expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
+    expect([heads[0].id, heads[2].id, heads[5].id]).toEqual(['faith', 'magic', 'cultures']);
+    heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
+    expect(names(heads[0])).toEqual(CD.faith.axes.map((a) => `${a.label}${a.derived ? ' (derived)' : ''}`));
+    expect(rowsUnder(heads[0]).map((li) => [...li.querySelectorAll('.cx-body p')].map((p) => p.textContent))).toEqual(CD.faith.axes.map((a) => a.lines));
+    const faithPs = [...heads[0].parentElement.querySelectorAll(':scope > p')];
+    expect(faithPs[0].textContent.startsWith(CD.faith.authorship), 'the authorship line').toBe(true);
+    expect(faithPs[1].textContent).toBe(CD.faith.temperNote);
+    [[1, 'pantheon-rank'], [3, 'magic-level'], [4, 'magic-legality']].forEach(([i, id]) => {
+      expect(heads[i].parentElement.querySelector('p').textContent, id).toBe(L(id).blurb);
+      expect(rowsUnder(heads[i]).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), id)
+        .toEqual(L(id).levels.map((v) => [v.name, v.reading]));
+    });
+    expect(names(heads[2])).toEqual(CARDS);
+    expect(rowsUnder(heads[2])[4].querySelector('.cx-body').textContent).toBe('Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.');
+    expect(heads[5].parentElement.querySelector('p').textContent).toBe(CD.cultures.note);
+    expect(names(heads[5])).toEqual(CD.cultures.values.map((v) => v.label));
+    expect(ownInlineBreaches(root)).toEqual([]);
+  });
+
+  it('under a search, shows exactly the rows the page showed before its rebuild, its counts equal to its rows', () => {
+    const LEVEL = ['None', 'Low', 'Medium', 'High'];
+    const LEGAL = ['Forbidden', 'Restricted', 'Regulated', 'Tolerated', 'Celebrated'];
+    const before = {
+      magic: ['Cult', 'Minor', 'Major', 'Magic as Economic Buffer', 'Magic Suppression', 'Arcane-Criminal Ecosystem', 'Magic & Faith Unified', ...LEVEL, ...LEGAL],
+      faith: ['Magic & Faith Unified'],
+      law: ['Law', ...LEGAL],
+      religion: ['Magic Suppression', 'Religion & Governance', 'Magic & Faith Unified'],
+      black: ['Arcane-Criminal Ecosystem'],
+      latin: ['Latin'],
+      the: ['Law', 'Temperament (derived)', 'Cult', 'Minor', 'Major', 'Magic as Economic Buffer', 'Religion & Governance', 'Magic & Faith Unified', ...LEVEL, ...LEGAL],
+    };
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    for (const [q, want] of Object.entries(before)) {
+      fireEvent.change(field, { target: { value: q } });
+      const root = c.querySelector('[data-compendium-filter-root]');
+      const rows = [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl);
+      expect(rows.map((li) => li.querySelector('.cx-name').textContent), q).toEqual(want);
+      for (const a of root.querySelector('nav.sg-index').querySelectorAll('a')) {
+        const h = root.querySelector(`h2[id="${a.getAttribute('href').slice(1)}"]`);
+        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+      }
+    }
+  });
+});

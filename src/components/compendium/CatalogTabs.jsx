@@ -7,7 +7,7 @@ import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../gener
 // archetypes/relationships routed through from the authored catalogData taxonomy).
 // A divergent constant fails tests/docs/compendiumDataFreshness.test.js.
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
-import { Row, Card, BandLadder } from './primitives.jsx';
+import { Row, BandLadder } from './primitives.jsx';
 import Button from '../primitives/Button.jsx';
 import { SectionIndex, RollGroup, RollRow, RollFacts, classAnchor } from './CompendiumRoll.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
@@ -213,38 +213,89 @@ export function PowerTab_({ search='' }) {
   </>;
 }
 
-export function ArcaneTab() {
-  const mobile = useIsMobile();
+// The Magic and Religion page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 12; `CompendiumRoll.jsx`): an
+// index of its classes; the deity axes a head (anchor `faith`) with the authorship line and its door's mark, a roll of
+// the four axes (each folding its lines) and the temper note; each ladder a head and a roll of its levels; Magic a head
+// (anchor `magic`, where the global search lands its five entries) and a roll of them; Cultures a head (anchor
+// `cultures`), its note and a roll of its names (a name with no text of its own is a plain row). The words as the page
+// printed them. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild: each axis, entry, ladder
+// (whole) and culture by its own printed text, as the panel's in-place filter kept or hid each of them.
+const ARCANE_CARDS = [
+  ['Magic as Economic Buffer', 'High Magic acts as a buffer against deficits. When the magic dial permits, four traditions can substitute for missing production, druidic strongest, then divine, arcane, and alchemical. Magical transport carries necessities through a blockade: a teleportation circle at full strength, an airship at half.'],
+  ['Magic Suppression', 'Religion 65+ with Magic 38 or less triggers Heresy Suppression. Magic goods suppressed.'],
+  ['Arcane-Criminal Ecosystem', 'Magic 52+ and Criminal 58+ creates an Arcane Black Market archetype.'],
+  ['Religion & Governance', 'Religion 72+ with low Military produces Theocracy. With strong Crime produces Religious Fraud.'],
+  ['Magic & Faith Unified', 'Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.'],
+];
+function LadderClass({ l, open }) {
+  return (
+    <section>
+      <h2 id={classAnchor(l.concept)}>{l.concept}</h2>
+      <p>{l.blurb}</p>
+      <ul className="cx-roll">
+        {l.levels.map((v) => (
+          <RollRow key={v.name} name={v.name} open={open}>{v.reading}</RollRow>))}
+      </ul>
+    </section>
+  );
+}
+export function ArcaneTab({ search='' }) {
   const faith = CD.faith;
+  const q = String(search || '').trim().toLowerCase();
+  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const axisName = (a) => `${a.label}${a.derived ? ' (derived)' : ''}`;
+  const axes = faith.axes.filter((a) => holds(`${axisName(a)}${a.lines.join('')}`));
+  const showFaith = axes.length > 0 || holds(`Deities: the four axes${faith.authorship}${faith.temperNote}`);
+  const ladders = (anchor) => laddersFor('arcane').filter((l) => l.anchor === anchor && holds(ladderText(l)));
+  const faithLadders = ladders('faith');
+  const magicLadders = ladders('magic');
+  const cards = ARCANE_CARDS.filter(([title, text]) => holds(`${title}${text}`));
+  const showMagic = cards.length > 0 || holds('Magic');
+  const cultures = CD.cultures.values.filter((c) => holds(c.label));
+  const showCultures = cultures.length > 0 || holds(`Cultures${CD.cultures.note}`);
+  const open = !!q;
   return <>
+    <SectionIndex label="Magic & Religion by class" items={[
+      ...(showFaith ? [{ id: 'faith', word: 'Deities: the four axes', count: axes.length }] : []),
+      ...faithLadders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
+      ...(showMagic ? [{ id: 'magic', word: 'Magic', count: cards.length }] : []),
+      ...magicLadders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
+      ...(showCultures ? [{ id: 'cultures', word: 'Cultures', count: cultures.length }] : []),
+    ]} />
     {/* THE DEITY AXES lead the tab (owner doctrine: no premade roster; a custom
         deity is authored on these four axes, projected from DEITY_AXIS_EFFECTS). */}
-    <SectionHeading id="faith" accent={INK}>Deities: the four axes</SectionHeading>
-    {/* The entry names custom-content authoring and the living pantheon, both closed (lib/underDevelopment.js): the mark at its end. */}
-    <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>{faith.authorship}<UnderDevelopmentMark doors={[DOOR.CUSTOM_CONTENT, DOOR.REALM]} /></p>
-    {faith.axes.map((a) => (
-      <div key={a.id} style={{ padding:'8px 0', borderBottom:`1px solid ${BOR}` }}>
-        <div style={{ fontSize:FS.md, fontWeight:700, color:INK, marginBottom:3 }}>{a.label}{a.derived ? ' (derived)' : ''}</div>
-        {a.lines.map((line, i) => (
-          <div key={i} style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5 }}>{line}</div>))}
-      </div>))}
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', lineHeight:1.5, margin:'8px 0 0' }}>{faith.temperNote}</p>
-    {laddersFor('arcane').filter((l) => l.anchor === 'faith').map((l) => (
-      <BandLadder key={l.id} concept={l.concept} blurb={l.blurb} levels={l.levels} accent={GOLD} />))}
-    <SectionHeading id="magic" accent={INK}>Magic</SectionHeading>
-    {laddersFor('arcane').filter((l) => l.anchor === 'magic').map((l) => (
-      <BandLadder key={l.id} concept={l.concept} blurb={l.blurb} levels={l.levels} accent={GOLD} />))}
-    <Card title="Magic as Economic Buffer" accent='#3a1a7a'>High Magic acts as a buffer against deficits. When the magic dial permits, four traditions can substitute for missing production, druidic strongest, then divine, arcane, and alchemical. Magical transport carries necessities through a blockade: a teleportation circle at full strength, an airship at half.</Card>
-    <Card title="Magic Suppression" accent='#5a2a8a'>Religion 65+ with Magic 38 or less triggers Heresy Suppression. Magic goods suppressed.</Card>
-    <Card title="Arcane-Criminal Ecosystem" accent='#4a1a4a'>Magic 52+ and Criminal 58+ creates an Arcane Black Market archetype.</Card>
-    <Card title="Religion & Governance" accent='#1a4a2a'>Religion 72+ with low Military produces Theocracy. With strong Crime produces Religious Fraud.</Card>
-    <Card title="Magic & Faith Unified" accent='#2a1a6a'>Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.</Card>
-    <SectionHeading id="cultures" accent={INK}>Cultures</SectionHeading>
-    <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 8px' }}>{CD.cultures.note}</p>
-    <div style={{ display:'flex', flexWrap:'wrap', gap:6 }}>
-      {CD.cultures.values.map((c)=>(
-        <span key={c.id} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:INK, background:`${GOLD}14`, padding:'2px 8px' }}>{c.label}</span>))}
-    </div>
+    {showFaith && (
+      <section>
+        <h2 id="faith">Deities: the four axes</h2>
+        {/* The entry names custom-content authoring and the living pantheon, both closed (lib/underDevelopment.js): the mark at its end. */}
+        <p>{faith.authorship}<UnderDevelopmentMark doors={[DOOR.CUSTOM_CONTENT, DOOR.REALM]} /></p>
+        {axes.length > 0 && (
+          <ul className="cx-roll">
+            {axes.map((a) => (
+              <RollRow key={a.id} name={axisName(a)} open={open}>{a.lines.map((line, i) => <p key={i}>{line}</p>)}</RollRow>))}
+          </ul>)}
+        <p>{faith.temperNote}</p>
+      </section>)}
+    {faithLadders.map((l) => <LadderClass key={l.id} l={l} open={open} />)}
+    {showMagic && (
+      <section>
+        <h2 id="magic">Magic</h2>
+        {cards.length > 0 && (
+          <ul className="cx-roll">
+            {cards.map(([title, text]) => (
+              <RollRow key={title} name={title} open={open}><p>{text}</p></RollRow>))}
+          </ul>)}
+      </section>)}
+    {magicLadders.map((l) => <LadderClass key={l.id} l={l} open={open} />)}
+    {showCultures && (
+      <section>
+        <h2 id="cultures">Cultures</h2>
+        <p>{CD.cultures.note}</p>
+        {cultures.length > 0 && (
+          <ul className="cx-roll">
+            {cultures.map((c) => <RollRow key={c.id} name={c.label} />)}
+          </ul>)}
+      </section>)}
   </>;
 }
 

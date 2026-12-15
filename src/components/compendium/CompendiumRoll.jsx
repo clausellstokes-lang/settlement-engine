@@ -57,6 +57,8 @@ export function RollRow({ id, name, core, coreTitle, open, fact, children }) {
     <span className="cx-name">{name}</span>
     {core && <span className="cx-core" title={coreTitle}>{core}</span>}
   </>;
+  // A name with no text of its own (no children) is a plain row: nothing to fold.
+  if (children == null) return <li id={id} data-filter-entry=""><span className="cx-plain">{title}</span></li>;
   return (
     <li id={id} data-filter-entry="">
       <details className="cx-fold" open={open || undefined}>
@@ -100,4 +102,5 @@ export const REBUILT_SECTIONS = {
   tiers: { reading: true },
   economy: { reading: true, deck: 'How prosperity is produced, traded, and stressed.' },
   powers: { reading: true },
+  'magic-and-religion': { reading: true },
 };
