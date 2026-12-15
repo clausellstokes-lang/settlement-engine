@@ -1,0 +1,33 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicChronicle.css: THE CHRONICLE TAB'S OWN CLASSES (LOOK NOTES B 1, 2026-12-15):
+   src/components/new/tabs/ChronicleTab.jsx, beside the devices' sheet (organicDevices.css).
+   New selectors only, every one under the prefix .lk-chronicle-; the five sizes of writing
+   only (--lk-t1..t5); no colour of its own. Not eager: the tab's own lazy chunk imports it.
+   The forms are the look's Notes sample's annals (samples/look/look-notes.css) and the
+   rebuilt History tab's (organicHistory.css).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* The empty chronicle: its one sentence, as History's empty line. */
+.lk-chronicle-page .lk-chronicle-empty { font-size: var(--lk-t4); line-height: 1.5; font-style: italic; color: var(--_ink-body); margin: 0.4rem 0; }
+
+/* The first entry of the annals carries no hairline. */
+.lk-chronicle-page .lk-chronicle-annals > .lk-entry:first-child { border-top: 0; padding-top: 0.2rem; }
+
+/* The margin carries the day as printed ("Day N"); a row with no day holds the margin open by layout alone and, on a
+   phone, takes no line for it. */
+.lk-chronicle-page .lk-chronicle-annal .lk-entry__key { text-transform: none; letter-spacing: 0.02em; }
+.lk-chronicle-page .lk-chronicle-annal .lk-entry__key:empty { margin: 0; }
+.lk-chronicle-page .lk-chronicle-day { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_ink-strong); font-variant-numeric: tabular-nums lining-nums; }
+@container lkpage (min-width: 44rem) {
+  .lk-chronicle-page .lk-chronicle-annal .lk-entry__key { padding-top: 0.12rem; }
+}
+
+/* THE NEWS ADDRESS LAW's lines under the summary: each its own line. */
+.lk-chronicle-page .lk-chronicle-annal .lk-entry__desc > * + div { margin-top: 0.3rem; }
+
+/* The subject's chain reads settlement, then power, faction and person, parted by the chain's mark drawn here, never
+   printed (the map's part drew it as a chevron). */
+.lk-chronicle-page .lk-chronicle-chain .lk-comma__item + .lk-comma__item::before { content: ' \203A  '; color: var(--_ink-secondary); }
+
+/* The count of affected settlements not shown follows the last name after a space, as the map's part set it. */
+.lk-chronicle-page .lk-chronicle-affects .lk-comma__item:has(> .lk-chronicle-more)::before { content: ' '; }

@@ -190,6 +190,11 @@ const RULED = Object.freeze({
     'prose (a tension entry): its sentence as the lead, then the parties in one comma line.',
   'src/components/new/tabs/OverviewTab.jsx :: segments':
     'inline-run (one woven paragraph): its words and its entity links run inline (OverviewMentions, as MentionText).',
+  // THE CHRONICLE IN THE KIT'S DEVICES (LOOK NOTES B 1, 2026-12-15): two sites its look's forms add.
+  'src/components/new/tabs/ChronicleTab.jsx :: entries':
+    'card (a ChronicleRow): the day, the title, the source word, the summary and the address lines beneath.',
+  'src/components/new/tabs/ChronicleTab.jsx :: chain':
+    'inline-run of the subject\'s address chain, its linked levels on one comma line.',
   'src/components/new/tabs/PlotHooksTab.jsx :: groups':
     'card — a source-page section: the page caption and the hook cards that grow from it.',
   // THE TRIM (the owner, 2026-11-01, ODQ §934.103): the per-hook `hooks` site became the
