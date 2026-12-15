@@ -1,6 +1,6 @@
 # LOOK NOTES B 1: STATE (lane `lane/look-notes-b-2026-12-15`)
 
-Written 02:41 UTC on 2026-12-15; unit 2 added 02:49 UTC; unit 4 added 03:03 UTC (clock read by `date -u`). Seat: LOOK NOTES B 1, a builder of the twentieth chair, SECURITY
+Written 02:41 UTC on 2026-12-15; unit 2 added 02:49 UTC; unit 4 added 03:03 UTC; closed 03:28 UTC (clock read by `date -u`). Seat: LOOK NOTES B 1, a builder of the twentieth chair, SECURITY
 CLASS BY GUARANTEE. Start file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-NOTES-B-1.txt` on the chair's record
 at `62fdf36c24518f3e22b99a3bfc8adfe0692ec205` (sha256 `08a85905...a2bf2`, matched), by pointer to
 `START-LOOK-NOTES-1.txt` (its unit 1, the notes' own tab, is NOT this lane's) and `LOOK-ALL-COMMON.txt` (its point I.3
@@ -13,9 +13,9 @@ replaced by T-32 point 3).
 | 1 | The base | DONE (this push) |
 | 2 | The Chronicle (`src/components/new/tabs/ChronicleTab.jsx`) rebuilt in place | DONE (pushed with this STATE) |
 | 3 | Its pictures (at most four, new form only, site faces) and its table in `OLD-NEW.md` | DONE (pushed with this STATE) |
-| 4 | Versions (`src/components/settlement/VersionsTab.jsx`), the maker's alone | DONE, the tab's own file (pushed with this STATE); its comparison panel NOT BUILT (below) |
-| 5 | Section heads' addresses (T-34 point 3 (e) with T-36 point 7 (d)) | not begun |
-| 6 | The close | not begun |
+| 4 | Versions (`src/components/settlement/VersionsTab.jsx`), the maker's alone | DONE, the tab's own file, its four pictures and its table; its comparison panel NOT BUILT (below) |
+| 5 | Section heads' addresses (T-34 point 3 (e) with T-36 point 7 (d)) | MET: the Chronicle prints no head; Versions prints one, `versions-timeline`, proven by `tests/ui/versionsLookMount.test.jsx`; under four heads no list (R9) |
+| 6 | The close | DONE (this STATE) |
 
 ## THE BASE (unit 1)
 
@@ -112,8 +112,8 @@ and compared case by case.
   (`.lk-search`, the search's form); errors and the confirm's words in the kit's rubric ink; the generation receipt the
   kit's entry on a kit page of its own after the timeline, its test hook `generation-receipt` kept (T-25 point 2 (a)),
   so the block law's case (the receipt the last block, never the first) holds untouched. Its own sheet
-  `src/styles/organicVersions.css`. Every read moved unchanged into `src/components/settlement/versionsView.js`;
-  `buildVersionTimeline` stays importable from `VersionsTab.jsx` under its name. EVERY RESTORE AND ITS CONFIRM ARE AS
+  `src/styles/organicVersions.css`. Every other read moved unchanged into `src/components/settlement/versionsView.js`;
+  `buildVersionTimeline` stays in `VersionsTab.jsx`, its code unchanged, where the observed-shape census reads it (see THE CLOSE). EVERY RESTORE AND ITS CONFIRM ARE AS
   THEY WERE: the same two steps, the same words, the same store calls (`revertToSnapshot`, `recordSnapshot`), and no
   test of a restore touched.
 - RED FIRST. `tests/ui/versionsLookMount.test.jsx` (new): a saved town (the head with its address, six moments, every
@@ -134,9 +134,32 @@ and compared case by case.
   this sitting, so listed here and not claimed as the base's: the joiner's measure decides. No chunk pin of these two tabs
   exists to take again.
 
+## THE CLOSE
+
+- `tests/lint` and `tests/design` WHOLE on the lane's tree (286 files): 37 files red, 73 cases. Two of them named files of
+  this lane, and BOTH ARE CURED in the closing commit by the guards' own rules, no guard touched: (1)
+  `observedShapeReaders.walker` read Versions' timeline builder in `VersionsTab.jsx` and lost five frozen rows when unit 4
+  moved it into the view file: `buildVersionTimeline` is back in `VersionsTab.jsx`, its code unchanged, and the rows are
+  found again (its remaining reds name only `src/store/settlementPendingEdits.js`, not this lane's); (2)
+  `presumedThings.walker` ARM 3 read the receipt's two finding lists as a pool's text unwrapped (`r.fails`,
+  `r.reviews`): the receipt view now carries each finding's words as `line`, so nothing reads like a pool's `text`; ARM 3
+  green. Every other red of the whole runs names no file of this lane; THEY WERE NOT RUN AT THE BASE IN THIS SITTING,
+  so they are listed for the joiner, not claimed as the base's: `deepCraftKillList` (boxShadow), `dossierDeviceCeilings`,
+  `organicHousesTowns`, `organicPeopleTowns`, `organicSamples`, `contractTestAntiVacuity`, `domainAnyCastBaseline`,
+  `economyReadModelCoverage`, `factLayers`, `institutionLabelSeam.census`, `ledgerCitationIntegrity`,
+  `mutationCoverageManifest`, `nameListColumns` (the Institutions rows, as at the base), `negativeAssertionAnchor` (as at
+  the base), `netCurrentExtractorAnchor`, `newsHeadlineContract`, `newsVoiceContract`, `observedShapeReaders` (above),
+  `presumptionClasses`, `proseComposed`, `proseCorpusBytes`, `proseDrawnAnchors`, `proseFamilyContract`, `proseNumerics`,
+  `proseWiringCensus`, `rawButtonBaseline`, `samenessHideable`, `seedLoopTotality`, `siteCoherenceRatchet`,
+  `sourceCitationIntegrity`, `sovereigntyLightingContract`, `styleLaw`, `styleShorthandLonghand`, `tuningRegister`,
+  `worldPulseFateTotality`, `writerReach`.
+- After the cures, by name: `versionsLookMount` 3 of 3, `versionsTab.test.js`, `versionsTabPitchHonesty`,
+  `viabilityTabAdjudication` (the receipt's block law), `rawColorLiteral` green; `versionsTab.test.jsx` 13 of 14, its
+  compare case the one-second cold wait measured red on the old tab alike.
+
 ## FOR THE OWNER
-- The Chronicle in the new look: four pictures of the new form and the table of what the old one did that the new one
-  does not, in `OLD-NEW.md` beside this file.
+- The Chronicle and Versions in the new look: four pictures of each in the new form, and for each the table of what the
+  old one did that the new one does not, in `OLD-NEW.md` beside this file.
 
 ## FOR THE JOINER
 | File | What |
@@ -186,7 +209,7 @@ and compared case by case.
   picking two snapshots: mounted by Versions alone, so it is this lane's with Versions; it mounts the shared
   `primitives/RegenerationDeltaCard.jsx`, which the session notices also mount (not this lane's file). It still draws in
   the old look. Built after the tab's own file only if the line holds.
-- Units 5 (beyond what units 2 and 4 already meet) and 6.
+- Nothing else of the start file's units.
 
 ## RESUME PLAN (for a successor on another account, alone)
 1. Read on the chair's record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`):
@@ -196,10 +219,20 @@ and compared case by case.
    seat or lane.
 2. `git fetch origin lane/look-notes-b-2026-12-15`, check out its tip, `npm ci`. The base figures above are yours (COMMON
    point 16 (d)) if the tip is this file's commit or a later one of this lane.
-3. Go on from the first unit the table above marks not begun. THE PICTURE HARNESS (scratch, never committed): a
+3. Every unit of the start file is built but one part: VERSIONS' COMPARISON PANEL (`src/components/settlement/VersionDiffView.jsx`).
+   If the chair seats a successor for it: read the file whole; it is mounted by `VersionsTab.jsx` alone (lazy, behind
+   two "Compare" picks), so it is this lane's; it mounts `primitives/RegenerationDeltaCard.jsx`, which
+   `dossier/DossierSessionNotices.jsx` also mounts: leave that file as it is and draw its block from the kit inside the
+   panel (the pointer's shared-part rule), or bring it to the chair. Its tests by name: `tests/components/versionDiffView.test.jsx`
+   (1 red at the base: refuses rather than half-renders), `tests/components/versionsTab.test.jsx` (its compare cases),
+   `tests/build/versionDiffLazy.test.js` (needs a build). Same method as units 2 and 4: a guard red first with one plant
+   (add a case to `tests/ui/versionsLookMount.test.jsx` that opens the comparison), the rebuild in the kit's devices, its
+   reads moved unchanged, its own rules in `src/styles/organicVersions.css`, no word changed, pictures of the new form
+   only (the harness below gains a page that clicks two "Compare"), the table in `OLD-NEW.md`.
+4. THE PICTURE HARNESS (scratch, never committed): a
    directory outside the repository holding `index.html`, a `main.jsx` that imports the tree's `src/index.css`,
    `styles/a11y.css`, `styles/organic.css`, `styles/organicVars.css`, calls `emitCssTokens()` and mounts the tab (rows
-   built by `collectChronicle`, a `RealmEntityContext` with a small hand web), a `vite.config.mjs` merging the tree's
+   built by `collectChronicle`, a `RealmEntityContext` with a small hand web; for Versions a hand save), a `vite.config.mjs` merging the tree's
    `vite.config.js` with `root`, `publicDir` the tree's `public`, `cacheDir`, the alias `@repo` to the tree and
    `server.fs.strict` false; `node_modules` a link to the tree's. A Playwright script shoots at 1366 and 390, scale 2,
    full page, after `document.fonts.ready`, saving only when the faces it uses are loaded by name.

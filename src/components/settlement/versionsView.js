@@ -1,7 +1,8 @@
 /**
  * versionsView.js: VERSIONS' READS, moved UNCHANGED out of VersionsTab.jsx (LOOK NOTES B 1, 2026-12-15; the look's
  * method, LOOK-ALL-COMMON point B) so the rebuilt tab reads what it read, through the same helpers, field by field, and
- * draws it with the kit. `buildVersionTimeline` stays importable from VersionsTab.jsx under its name.
+ * draws it with the kit. `buildVersionTimeline` stays in VersionsTab.jsx, unchanged, where its reads are registered
+ * (tests/lint/observedShapeReaders.walker.test.js reads them there).
  */
 import { EMPTY_VALUE } from '../theme.js';
 import { tokenCase } from '../new/labelLadder.js';
@@ -22,85 +23,6 @@ export function formatTs(ts) {
   } catch {
     return String(ts);
   }
-}
-
-/** Build the displayed timeline entries from a save's campaignState +
- *  explicit versionHistory + the most-recent edit. Pure for testability. */
-export function buildVersionTimeline(save) {
-  const entries = [];
-  if (!save) return entries;
-
-  const cs = save.campaignState || {};
-
-  // Explicit snapshots (if present): these are the user-saved or auto-
-  // saved checkpoints we'd revert TO.
-  if (Array.isArray(save.versionHistory)) {
-    for (const v of save.versionHistory) {
-      // PAYLOAD SPELLING. `recordSnapshot` writes the frozen content under
-      // `settlement` (settlementSlice.js); this builder only ever read
-      // `snapshot`, so every REAL store-written entry arrived here with an
-      // undefined payload. Nothing noticed while revert addressed snapshots by
-      // id alone, but the comparison view reads the payload, so the two
-      // spellings are reconciled here: the store's `settlement` first, the
-      // legacy/fixture `snapshot` as fallback.
-      const payload = v.settlement ?? v.snapshot;
-      entries.push({
-        id: v.id || `snap_${v.ts || ''}`,
-        ts: v.ts,
-        label: v.label || 'Snapshot',
-        kind: 'snapshot',
-        revertable: true,
-        snapshot: payload,
-        // Only an entry that actually carries content can be compared.
-        comparable: payload != null,
-      });
-    }
-  }
-
-  // Lifecycle milestones, derived from campaignState fields.
-  if (cs.canonizedAt) {
-    entries.push({
-      id: 'canonized',
-      ts: cs.canonizedAt,
-      label: 'Canonized. Every event from here forward joins the campaign log',
-      kind: 'canonize',
-      revertable: false,
-    });
-  }
-  if (cs.lastExportAt) {
-    entries.push({
-      id: 'exported',
-      ts: cs.lastExportAt,
-      label: 'Exported (PDF / JSON / AI prompt)',
-      kind: 'export',
-      revertable: false,
-    });
-  }
-  if (cs.editedAt) {
-    entries.push({
-      id: 'edited',
-      ts: cs.editedAt,
-      label: 'Last edited',
-      kind: 'edit',
-      revertable: false,
-    });
-  }
-  if (save.savedAt) {
-    entries.push({
-      id: 'saved',
-      ts: typeof save.savedAt === 'number' ? new Date(save.savedAt).toISOString() : save.savedAt,
-      label: 'Saved',
-      kind: 'save',
-      revertable: false,
-    });
-  }
-
-  // Sort most-recent first.
-  return entries.sort((a, b) => {
-    const at = a.ts ? new Date(a.ts).getTime() : 0;
-    const bt = b.ts ? new Date(b.ts).getTime() : 0;
-    return bt - at;
-  });
 }
 
 // Rung-3 tags on a timeline ENTRY, not the timeline's axis words: sentence case. The engine keys are untouched.
@@ -144,10 +66,10 @@ export function receiptLinesOf(settlement) {
       + (review.length > 0 ? ` · ${review.length} need${review.length === 1 ? 's' : ''} review` : '')
     : null;
   const fails = (receipt.checks || []).filter(item => item.status === 'fail').map(item => ({
-    key: item.id, text: `${item.label}: ${item.findings.length} finding${item.findings.length === 1 ? '' : 's'}`,
+    key: item.id, line: `${item.label}: ${item.findings.length} finding${item.findings.length === 1 ? '' : 's'}`,
   }));
   const reviews = review.map(judgment => ({
-    key: judgment.id, text: `${judgment.label}: ${judgment.summary || 'Formal judgment needs review.'}`,
+    key: judgment.id, line: `${judgment.label}: ${judgment.summary || 'Formal judgment needs review.'}`,
   }));
   return { needsReview, title, profile, counts, formal, fails, reviews };
 }

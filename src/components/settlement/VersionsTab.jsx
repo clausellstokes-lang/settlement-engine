@@ -41,7 +41,8 @@
  * THE FORM: a kit page; "Timeline" a section head with its address; each moment the kit's
  * entry, its kind and time in the margin key; every action the kit's verb; the typed name
  * on the kit's ruled slip; the generation receipt the kit's entry on a page of its own after
- * the timeline. The reads live in versionsView.js beside this file, moved there unchanged.
+ * the timeline. The timeline's builder stays here unchanged; the other reads live in versionsView.js beside this file,
+ * moved there unchanged.
  */
 
 import { useState, useMemo, lazy, Suspense } from 'react';
@@ -52,15 +53,92 @@ import { flag } from '../../lib/flags.js';
 import { t } from '../../copy/index.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { SectionHead, Entry, Verb } from '../organic/Devices.jsx';
-import { buildVersionTimeline, momentKeyOf, receiptLinesOf, DEFAULT_SNAPSHOT_LABEL } from './versionsView.js';
-
-export { buildVersionTimeline };
+import { momentKeyOf, receiptLinesOf, DEFAULT_SNAPSHOT_LABEL } from './versionsView.js';
 
 // The comparison view is the only heavy thing this tab can reach: it pulls the
 // whole settlement-comparison derivation stack (system state, causal state,
 // capacity, daily life). Behind its own React.lazy seam so a reader who never
 // compares never pays for it. Pinned by tests/build/versionDiffLazy.test.js.
 const VersionDiffView = lazy(() => import('./VersionDiffView.jsx'));
+
+/** Build the displayed timeline entries from a save's campaignState +
+ *  explicit versionHistory + the most-recent edit. Pure for testability. */
+export function buildVersionTimeline(save) {
+  const entries = [];
+  if (!save) return entries;
+
+  const cs = save.campaignState || {};
+
+  // Explicit snapshots (if present): these are the user-saved or auto-
+  // saved checkpoints we'd revert TO.
+  if (Array.isArray(save.versionHistory)) {
+    for (const v of save.versionHistory) {
+      // PAYLOAD SPELLING. `recordSnapshot` writes the frozen content under
+      // `settlement` (settlementSlice.js); this builder only ever read
+      // `snapshot`, so every REAL store-written entry arrived here with an
+      // undefined payload. Nothing noticed while revert addressed snapshots by
+      // id alone, but the comparison view reads the payload, so the two
+      // spellings are reconciled here: the store's `settlement` first, the
+      // legacy/fixture `snapshot` as fallback.
+      const payload = v.settlement ?? v.snapshot;
+      entries.push({
+        id: v.id || `snap_${v.ts || ''}`,
+        ts: v.ts,
+        label: v.label || 'Snapshot',
+        kind: 'snapshot',
+        revertable: true,
+        snapshot: payload,
+        // Only an entry that actually carries content can be compared.
+        comparable: payload != null,
+      });
+    }
+  }
+
+  // Lifecycle milestones, derived from campaignState fields.
+  if (cs.canonizedAt) {
+    entries.push({
+      id: 'canonized',
+      ts: cs.canonizedAt,
+      label: 'Canonized. Every event from here forward joins the campaign log',
+      kind: 'canonize',
+      revertable: false,
+    });
+  }
+  if (cs.lastExportAt) {
+    entries.push({
+      id: 'exported',
+      ts: cs.lastExportAt,
+      label: 'Exported (PDF / JSON / AI prompt)',
+      kind: 'export',
+      revertable: false,
+    });
+  }
+  if (cs.editedAt) {
+    entries.push({
+      id: 'edited',
+      ts: cs.editedAt,
+      label: 'Last edited',
+      kind: 'edit',
+      revertable: false,
+    });
+  }
+  if (save.savedAt) {
+    entries.push({
+      id: 'saved',
+      ts: typeof save.savedAt === 'number' ? new Date(save.savedAt).toISOString() : save.savedAt,
+      label: 'Saved',
+      kind: 'save',
+      revertable: false,
+    });
+  }
+
+  // Sort most-recent first.
+  return entries.sort((a, b) => {
+    const at = a.ts ? new Date(a.ts).getTime() : 0;
+    const bt = b.ts ? new Date(b.ts).getTime() : 0;
+    return bt - at;
+  });
+}
 
 /**
  * THE GENERATION RECEIPT (moved here from the Outlook tab in the UX consolidation of
@@ -81,8 +159,8 @@ function GenerationReceipt({ settlement }) {
         particulars={<span className="lk-versions-profile">{r.profile}</span>}>
         <p>{r.counts}</p>
         {r.formal && <p>{r.formal}</p>}
-        {r.fails.map(f => <p key={f.key} className="lk-versions-flag">{f.text}</p>)}
-        {r.reviews.map(f => <p key={f.key} className="lk-versions-flag">{f.text}</p>)}
+        {r.fails.map(f => <p key={f.key} className="lk-versions-flag">{f.line}</p>)}
+        {r.reviews.map(f => <p key={f.key} className="lk-versions-flag">{f.line}</p>)}
       </Entry>
     </Surface>
   );

@@ -34,3 +34,36 @@ old tab at the base `f6977b10a6c5`):
 | Raised its own type sizes on a phone (the phone floors) | The kit's five sizes of writing, which set the phone's sizes for every rebuilt tab |
 
 No word, control, link, anchor or hover line is lost.
+
+## Versions
+
+The maker's alone: Versions has no reader's face. Taken through the same scratch page, mounting the real tab with a
+saved town's history (two snapshots and four milestones) and its generation receipt, and an unsaved town.
+
+| Picture | What it shows | What I saw |
+|---|---|---|
+| `pictures/05-versions-saved-1366.png` | Your town's version history on a desk | "Timeline" as the page's head with "6 entries" beside it; the name field as one ruled line with its label above and "Take a snapshot" beside it; each moment with its kind and time in the margin and its name bold; each snapshot's two actions as underlined words; the receipt after a hairline, its title in the page's red where it needs review, its findings in red |
+| `pictures/06-versions-saved-390.png` | The same on a phone | The kind and time fold in above each name; the field takes the width and the verb goes under it; nothing runs off |
+| `pictures/07-versions-confirm-1366.png` | The revert's confirm open on one snapshot | "Confirm? Reverting creates a new snapshot first." in red, then "Revert" and "Cancel"; the other snapshot keeps its two actions |
+| `pictures/08-versions-unsaved-390.png` | An unsaved town on a phone | "0 entries"; the two italic lines (save to start snapshots; no history yet); the receipt, coherent, in the page's ink |
+
+What changes for a person: version history reads as a page of the book. The moments stand as entries of the annals,
+with their kind and time in the margin, and the actions are plain underlined words. Every word, every action and every
+step of a revert is as it was.
+
+### WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT
+
+From my reading of the old and the new markup and one mounted walk of each (`tests/ui/versionsLookMount.test.jsx`; the
+old tab at the base `f6977b10a6c5`):
+
+| What the old one did | The new one |
+|---|---|
+| Drew a vertical rule down the timeline with a round dot at each moment, the dot coloured by kind (gold snapshot, green canon, amber export, slate edit, body ink save), and the kind and time in that colour | The kind and time in the margin key in one ink; no rule, no dot; the kind's word always carried it |
+| Drew the actions as boxed buttons: "Revert" as a warning button, a picked "Comparing this" as a filled button | Every action the kit's verb; a picked compare is the kit's pressed verb (its rubric underline) and says "Comparing this" |
+| Drew the name field as a bordered box | The kit's ruled slip (one line under the typed words) |
+| Set the errors and the confirm's words in amber | In the kit's rubric ink |
+| Drew the generation receipt as a filled box with an edge, green when coherent and red when it needed review | The kit's entry after a hairline, in the page's ink; when it needs review its title and its findings are in the rubric ink |
+| Raised its own type sizes on a phone | The kit's five sizes of writing |
+
+No word, action, step of a restore or its confirm is lost. NOT REBUILT: the comparison panel the two "Compare" picks
+open (`VersionDiffView.jsx`) still draws in the old look (see STATE, NOT BUILT).
