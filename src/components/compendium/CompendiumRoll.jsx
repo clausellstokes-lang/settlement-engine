@@ -103,4 +103,5 @@ export const REBUILT_SECTIONS = {
   economy: { reading: true, deck: 'How prosperity is produced, traded, and stressed.' },
   powers: { reading: true },
   'magic-and-religion': { reading: true },
+  stress: { reading: true },
 };

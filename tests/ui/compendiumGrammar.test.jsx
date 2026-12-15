@@ -545,3 +545,69 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
     }
   });
 });
+
+// ================================================ THE STRESS SECTION (SITE-PAGE COMPENDIUM 12) ====
+// On the Institutions page's pattern: an index of its classes; "Stresses Compound" a head (anchor `stress`), its line and
+// a roll of the stress types (each folding its note and its "At the table" line); "Reading a Settlement" a head over the
+// six ladders, each a head of the next rank and a roll of its levels. No word moves. UNDER A SEARCH the rows shown are
+// the rows the page showed before its rebuild (measured by execution at the lane's tip `a4bbcdef1`, whose Stress page is
+// the join's `997fec6966`'s).
+describe('the Stress section on the Institutions page\'s pattern', () => {
+  afterEach(() => cleanup());
+  const page = () => render(<CompendiumPanel standalone routeSection="stress" />).container;
+  const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
+  const LADDERS = CD.bandLadders.filter((l) => l.tab === 'stress');
+  const rowsUnder = (h) => [...h.parentElement.querySelectorAll(':scope > ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
+
+  it('an index of its classes; the stresses a head, its line and a roll; the ladders under "Reading a Settlement"', async () => {
+    const { STRESS_TYPE_MAP } = await import('../../src/data/stressTypes');
+    const STRESSES = Object.values(STRESS_TYPE_MAP);
+    const c = page();
+    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    const root = c.querySelector('[data-compendium-filter-root]');
+    const ix = root.querySelector('nav.sg-index');
+    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Stresses Compound', ...LADDERS.map((l) => l.concept)]);
+    const h2s = [...root.querySelectorAll('section > h2')];
+    expect(h2s.map((h) => h.textContent)).toEqual(['Stresses Compound', 'Reading a Settlement']);
+    expect(h2s[0].id).toBe('stress');
+    const h3s = [...h2s[1].parentElement.querySelectorAll('section > h3')];
+    expect(h3s.map((h) => h.textContent)).toEqual(LADDERS.map((l) => l.concept));
+    const targets = [h2s[0], ...h3s];
+    expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(targets.map((h) => `#${h.id}`));
+    targets.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
+    expect(h2s[0].parentElement.querySelector(':scope > p').textContent).toBe('Multiple stresses compound. Famine + Political Fracture means food distribution is contested by powers.');
+    expect(rowsUnder(h2s[0]).map((li) => li.querySelector('.cx-name').textContent)).toEqual(STRESSES.map((s) => s.label));
+    expect(rowsUnder(h2s[0]).map((li) => [...li.querySelectorAll('.cx-body p')].map((p) => p.textContent)))
+      .toEqual(STRESSES.map((s) => [s.viabilityNote, ...(s.crisisHook ? [`At the table: ${s.crisisHook}`] : [])]));
+    LADDERS.forEach((l, i) => {
+      expect(h3s[i].parentElement.querySelector(':scope > p').textContent, l.id).toBe(l.blurb);
+      expect(rowsUnder(h3s[i]).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), l.id)
+        .toEqual(l.levels.map((v) => [v.name, v.reading]));
+    });
+    expect(ownInlineBreaches(root)).toEqual([]);
+  });
+
+  it('under a search, shows exactly the rows the page showed before its rebuild, its counts equal to its rows', () => {
+    const before = {
+      siege: ['Under Siege', 'Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
+      food: ['Under Siege', 'Famine', 'Mass Migration', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent'],
+      trade: ['Under Siege', 'Beast & Raider Threat', 'Religious Conversion', 'Wartime'],
+      safety: ['Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
+      war: ['Wartime', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent', 'Minor', 'Moderate', 'Severe', 'Strong', 'Adequate', 'Weak', 'Critical'],
+      crisis: ['Stable', 'Strained', 'Vulnerable', 'Critical', 'Minor', 'Moderate', 'Severe', 'Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
+    };
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    for (const [q, want] of Object.entries(before)) {
+      fireEvent.change(field, { target: { value: q } });
+      const root = c.querySelector('[data-compendium-filter-root]');
+      const rows = [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl);
+      expect(rows.map((li) => li.querySelector('.cx-name').textContent), q).toEqual(want);
+      expect(rows.every((li) => li.querySelector('details').open), `${q}: rows open`).toBe(true);
+      for (const a of root.querySelector('nav.sg-index').querySelectorAll('a')) {
+        const h = root.querySelector(`[id="${a.getAttribute('href').slice(1)}"]`);
+        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+      }
+    }
+  });
+});

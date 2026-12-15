@@ -209,6 +209,44 @@ Gates by name: `doorsGuideCatalogFaith`, `compendiumFaith`, `compendiumWorldInpu
 figure; `phoneChromeFloor.census` 2 red, the join's own (no Compendium row); `houseDescReadCensus` 1 red, the join's
 own (19 against 20), as at the base. eslint on the changed files: exit 0. No line under the security folder changed.
 
+### STRESS (`/compendium/stress`): BUILT (SITE-PAGE COMPENDIUM 12)
+
+THE FORM (`StressTab` in `CatalogTabs.jsx`): an index of its classes (spoken label "Stress by class": AN ADDED SPOKEN
+LABEL, for the owner's veto): "Stresses Compound" and the six ladders; "Stresses Compound" a head (anchor `stress`;
+on the join the boxed lead's small label), its line, and a roll of the fifteen stress types, each folding its note and
+its "At the table: ..." line; "Reading a Settlement" a head over the six ladders (Settlement Stability, Capacity
+Strain, Stressor Severity, Relief Magnitude, Safety, Defense Readiness), each a head of the next rank (`h3`, the
+grammar's own), its blurb and a roll of its levels. The box's ground, edge and stripe, the stresses' red names and the
+ladders' gold accent gone (the roll's one ink). `REBUILT_SECTIONS.stress` (the reading sheet; no deck). The fallback
+list (when the stress table is empty) kept. NO WORD CHANGED.
+A CHOICE TAKEN under N-96 (b), the chair's to strike: THE BOXED LEAD'S LABEL "Stresses Compound" IS THE HEAD OF THE
+STRESS TYPES' CLASS (the RESUME PLAN's reading: "its boxed lead a class's paragraph"); the ladders stand under
+"Reading a Settlement" as heads of the next rank, so that heading keeps its place and its meaning.
+THE SEARCH: a stress by its own match (its name, note or table line, as before); each ladder whole by its own printed
+text, as the panel's in-place filter kept or hid each ladder; a head and its line shown when a row shows or they hold
+the string.
+MEASURE, by execution (the scratch case; the base `a4bbcdef1`, whose Stress page is byte-equal to the join's):
+| Word | Rows at the base | Rows on this tree | Equal |
+|---|---|---|---|
+| (none) | 40 | 40 | yes, name for name in order |
+| siege | 6 | 6 | yes |
+| food | 9 | 9 | yes |
+| trade | 4 | 4 | yes |
+| safety | 5 | 5 | yes |
+| war | 14 | 14 | yes |
+| crisis | 12 | 12 | yes |
+| the | 36 | 36 | yes |
+RED FIRST: two new cases in `compendiumGrammar.test.jsx` (the form; the search pinned to six of the words): RED 2 of 2
+at `a4bbcdef1`; GREEN 27 of 27 after. PLANT (the six ladders kept as one block): RED 1; restored, sha256 equal
+(`14b289d9...0f43`).
+WHO ELSE DRAWS IT: `StressTab` is imported by `CompendiumPanel.jsx` alone. `BandLadder` and `Card` of
+`compendium/primitives.jsx` are now drawn by no section of `CatalogTabs.jsx` (the file itself unchanged).
+Gates by name: `compendiumBandLadders`, `compendiumSafetyDefense`, `compendiumStressRows`, `compendiumPanel.smoke`,
+`compendiumEntryCensus`, `compendiumHubNavigation`, `rawColorLiteral` (unmoved: no hex literal in the old body),
+`presumedThings.walker`, `slugifyIdiomBaseline`, `compendiumGrammar`: green; `phoneChromeFloor.census` 2 red, the join's
+own; `houseDescReadCensus` 1 red, the join's own. eslint on the file: exit 0, no warning. No line under the security
+folder changed.
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
@@ -229,6 +267,8 @@ own (19 against 20), as at the base. eslint on the changed files: exit 0. No lin
 | `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 12) | floored 186 | floored 184 | the Magic and Religion section's two floored sizes (the temper note, the culture chips) |
 | `tests/lint/rawColorLiteral.test.js` (COMPENDIUM 12) | 1088 | 1083 | the five entries' accent inks of Magic and Religion |
 | `CatalogTabs.jsx`, Magic and Religion's order and the culture rows (COMPENDIUM 12) | the head, the ladders, the entries; chips | the head with its entries, then the ladders; plain rows | A CHOICE TAKEN under N-96 (b), the chair's to strike |
+| `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 12) | floored 184 | floored 182 | the Stress section's two floored sizes (the boxed lead's label, the table line) |
+| `CatalogTabs.jsx`, Stress's heads (COMPENDIUM 12) | a boxed lead with a small label; "Reading a Settlement" over six boxed ladders | the label the stresses' head; the ladders heads of the next rank under it | A CHOICE TAKEN under N-96 (b), the chair's to strike |
 | `tests/ui/compendiumGrammar.test.jsx` (the inline arm's skip) | the launch pill | the launch pill and the door's mark in its place | the join's ONE DOOR, ONE MARK; a CHOICE TAKEN under N-96 (b), the chair's to strike |
 
 ## FOR THE JOINER (the meeting rule of T-45 point 2 (b))
@@ -241,8 +281,8 @@ files of the Compendium: its slice is to be met against this lane's form by file
 ## RESUME PLAN (a successor starts here, alone)
 
 DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates and cures, `1a72dfb64`), unit 4's
-Economy (`2c5ca30d0`, COMPENDIUM 11), Powers (`ba6262d92`, COMPENDIUM 12) and Magic and Religion (COMPENDIUM 12, the
-commit carrying this line). The lane's tip
+Economy (`2c5ca30d0`, COMPENDIUM 11), Powers (`ba6262d92`, COMPENDIUM 12), Magic and Religion (`a4bbcdef1`) and Stress (COMPENDIUM 12, the commit
+carrying this line). The lane's tip
 is read from `git ls-remote origin lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
 (1) THE PLAIN PASS IS WITHDRAWN: no table of words, no word moved; the look first, then the strict pass (unit E,
@@ -268,7 +308,7 @@ NEXT, in order:
    repository spreading `vite.config.js`, `root` the repository, `server.fs.allow` the scratch, `test.dir` the scratch,
    the repository's `node_modules` linked into the scratch; the base's page equal to the join's by `git diff`, so the
    lane's tip before the unit stands as the join); a plant; the census green; the counts it moves banked and listed):
-   STRESS (`StressTab`, its boxed lead "Stresses Compound" a class's paragraph); CALAMITY,
+   CALAMITY (`CalamityHub` in `CatalogHubs.jsx`, the lane's by T-50 point 3 (d) (ii): measure who else imports it first),
    NEIGHBOURS, OPERATIONS, LIVING WORLD, THE A TO Z, as the chair rules their files. A section that will not take the
    pattern is a STOP with its name and one proposal.
 3. Unit 5 (no magnifier: the lane's section field draws none already, a case to hold it; an entry's name with an

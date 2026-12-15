@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { GOLD, GOLD_TXT, INK, MUTED as MUT, SECOND as SEC, BORDER as BOR, serif_, FS, SP, swatch, EMPTY_VALUE } from '../theme.js';
+import { INK, SECOND as SEC, BORDER as BOR, serif_, FS, SP, EMPTY_VALUE } from '../theme.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes';
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
 // THE REGISTRY-RENDER LAW: tiers, archetypes and relationships all render from the
@@ -7,7 +7,7 @@ import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../gener
 // archetypes/relationships routed through from the authored catalogData taxonomy).
 // A divergent constant fails tests/docs/compendiumDataFreshness.test.js.
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
-import { Row, BandLadder } from './primitives.jsx';
+import { Row } from './primitives.jsx';
 import Button from '../primitives/Button.jsx';
 import { SectionIndex, RollGroup, RollRow, RollFacts, classAnchor } from './CompendiumRoll.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
@@ -18,7 +18,7 @@ import { institutionDisplayName } from '../../domain/display/institutionDisplayN
 import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { chromeFontSize } from '../../design/proseScale.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
@@ -299,8 +299,14 @@ export function ArcaneTab({ search='' }) {
   </>;
 }
 
+// The Stress page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 12; `CompendiumRoll.jsx`): an index of its
+// classes; "Stresses Compound" a head (anchor `stress`), its line and a roll of the stress types (each folding its note
+// and its "At the table" line); "Reading a Settlement" a head over the six ladders, each a head of the next rank, its
+// blurb and a roll of its levels. The words as the page printed them. UNDER A SEARCH the rows shown are the rows the
+// page showed before its rebuild: a stress by its own match (its name, note or table line); each ladder whole by its
+// own printed text, as the panel's in-place filter kept or hid each ladder.
+const STRESS_LINE = 'Multiple stresses compound. Famine + Political Fracture means food distribution is contested by powers.';
 export function StressTab({ search='' }) {
-  const mobile = useIsMobile();
   const stresses = Object.values(STRESS_TYPE_MAP || {});
   const list = stresses.length > 0 ? stresses : [
     { label:'Famine', description:'Food supply failure. Grain exports collapse. Safety degrades.' },
@@ -308,24 +314,49 @@ export function StressTab({ search='' }) {
     { label:'Siege', description:'Military encirclement. Imports cut. All resources redirected to defense.' },
     { label:'Political Fracture', description:'Governance contested. Multiple powers claim legitimacy.' },
   ];
+  const q = String(search || '').trim().toLowerCase();
+  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const open = !!q;
+  const shown = list.filter(s=>!search||(s.label||'').toLowerCase().includes(search)||(s.viabilityNote||s.description||s.desc||'').toLowerCase().includes(search)||(s.crisisHook||'').toLowerCase().includes(search));
+  const showStress = shown.length > 0 || holds(`Stresses Compound${STRESS_LINE}`);
+  const ladders = laddersFor('stress').filter((l) => holds(ladderText(l)));
+  const showReading = ladders.length > 0 || holds('Reading a Settlement');
   return <>
-    <div id="stress" style={{ padding:'10px 12px', background:`${GOLD}10`, border:`1px solid ${GOLD}40`, borderLeft:`3px solid ${GOLD}`, marginBottom:12 }}>
-      <div style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:800, color:GOLD_TXT, textTransform:'uppercase', letterSpacing:'0.06em', marginBottom:4 }}>Stresses Compound</div>
-      <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.55, margin:0 }}>Multiple stresses compound. Famine + Political Fracture means food distribution is contested by powers.</p>
-    </div>
-    {list.filter(s=>!search||(s.label||'').toLowerCase().includes(search)||(s.viabilityNote||s.description||s.desc||'').toLowerCase().includes(search)||(s.crisisHook||'').toLowerCase().includes(search)).map(s => (
-      <div key={s.label||s.id} style={{ padding:'8px 0', borderBottom:`1px solid ${BOR}` }}>
-        <div style={{ fontSize:FS.md, fontWeight:700, color:swatch.danger, marginBottom:3 }}>{s.label}</div>
-        {/* The mechanical body is the stress type's viabilityNote (what it does to the
-            settlement); the crisisHook is the ready-at-the-table scene. Neither field
-            was rendered before, so every row showed a bare EMPTY_VALUE dash. */}
-        <div style={{ fontSize:FS.sm, color:SEC, lineHeight:1.55 }}>{s.viabilityNote||s.description||s.desc||EMPTY_VALUE}</div>
-        {s.crisisHook && <div style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', lineHeight:1.5, marginTop:4 }}>At the table: {s.crisisHook}</div>}
-      </div>))}
+    <SectionIndex label="Stress by class" items={[
+      ...(showStress ? [{ id: 'stress', word: 'Stresses Compound', count: shown.length }] : []),
+      ...ladders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
+    ]} />
+    {showStress && (
+      <section>
+        <h2 id="stress">Stresses Compound</h2>
+        <p>{STRESS_LINE}</p>
+        {shown.length > 0 && (
+          <ul className="cx-roll">
+            {shown.map(s => (
+              <RollRow key={s.label||s.id} name={s.label} open={open}>
+                {/* The mechanical body is the stress type's viabilityNote (what it does to the
+                    settlement); the crisisHook is the ready-at-the-table scene. */}
+                <p>{s.viabilityNote||s.description||s.desc||EMPTY_VALUE}</p>
+                {s.crisisHook && <p>At the table: {s.crisisHook}</p>}
+              </RollRow>))}
+          </ul>)}
+      </section>)}
     {/* How the resulting state reads: the settlement-stability and capacity-strain ladders. */}
-    <SectionHeading accent={INK}>Reading a Settlement</SectionHeading>
-    {laddersFor('stress').map((l) => (
-      <BandLadder key={l.id} concept={l.concept} blurb={l.blurb} levels={l.levels} accent={GOLD} />))}
+    {showReading && (
+      <section>
+        <h2 id={classAnchor('Reading a Settlement')}>Reading a Settlement</h2>
+        <div>
+          {ladders.map((l) => (
+            <section key={l.id}>
+              <h3 id={classAnchor(l.concept)}>{l.concept}</h3>
+              <p>{l.blurb}</p>
+              <ul className="cx-roll">
+                {l.levels.map((v) => (
+                  <RollRow key={v.name} name={v.name} open={open}>{v.reading}</RollRow>))}
+              </ul>
+            </section>))}
+        </div>
+      </section>)}
   </>;
 }
 
