@@ -3,7 +3,7 @@
 Lane `lane/look-site-2026-12-14`, taken up at `af5b04192c2a6b12ef91a37c60e2d4f2a20c6b99` (LOOK SITE 1's close, read by
 name at 03:25 UTC on 2026-12-15). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-2.txt` on the
 chair's record (sha256 `991adabc...f935a3`), by pointer to `START-LOOK-SITE-1.txt` and `LOOK-ALL-COMMON.txt`, under
-`COMMON-TWENTIETH.md`; the picture rule is T-32 point 3. Written 04:34 UTC on 2026-12-15. CLOSED at its line.
+`COMMON-TWENTIETH.md`; the picture rule is T-32 point 3. Written 04:31 UTC on 2026-12-15. CLOSED at its line.
 
 ## UNITS
 
@@ -182,7 +182,7 @@ head band, the purchase packs' filled discount tag), listed, not ordered.
    does, press "Save to Library", and copy `dnd_settlement_saves`; six copies with new ids show the full toolbar. Use
    `/opt/pw-browsers/chromium` with `--headless=new --no-sandbox`.
 3. Every unit of START-LOOK-SITE-2.txt is pushed. A successor has nothing of the start file left; it takes up only what
-   the chair's record newer than 04:34 UTC on 2026-12-15 names for this lane (read every entry that names LOOK SITE).
+   the chair's record newer than 04:31 UTC on 2026-12-15 names for this lane (read every entry that names LOOK SITE).
    The measure scripts were in scratch and are lost: write one that reads each drawn element's computed corners,
    shadow and box, every svg and every lone glyph (a lone glyph is a leaf whose text is one to three characters with no
    letter or digit).
