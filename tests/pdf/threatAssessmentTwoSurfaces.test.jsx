@@ -68,7 +68,8 @@ const tabRows = (town) => {
   const { container } = render(<DefenseTab settlement={town} />);
   /** @type {Record<string, string>} */ const out = {};
   for (const label of LABELS) {
-    const head = [...container.querySelectorAll('[role="button"]')].find((b) => (b.textContent || '').startsWith(label));
+    // (the rebuilt tab, LOOK SYSTEMS 3: a row's header is its fold's summary, the kit's fold as the Power tab's register rows)
+    const head = [...container.querySelectorAll('summary')].find((b) => (b.textContent || '').startsWith(label));
     if (!head) continue;
     fireEvent.click(head);
     // The opened card: its header, the town's own line, and the reader's sentence (printed only while it is open).

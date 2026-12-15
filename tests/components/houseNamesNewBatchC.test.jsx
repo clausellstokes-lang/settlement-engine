@@ -74,7 +74,8 @@ describe('unit 2, src/components/new (c): a house\'s name through the door', () 
     const { container } = render(<DefenseTab settlement={inCulture(BORN, culture)} />);
     expandAll(container);
     // the force cards and the criminal operations' rows (a site beyond the seam, cured here); not the structure's own line
-    const forces = [...container.querySelectorAll('div')].filter((d) => d.style.fontWeight === '700' && d.parentElement?.style.borderLeft?.startsWith('3px'))
+    // (the rebuilt tab, LOOK SYSTEMS 3: each is a kit's entry, its name the entry's name; the structure's line is its own entry)
+    const forces = [...container.querySelectorAll('.lk-defense-force .lk-entry__name, .lk-defense-op .lk-entry__name')]
       .filter((d) => !(d.textContent || '').startsWith('Criminal structure:'));
     expect(forces.length).toBeGreaterThan(0);
     expect(forces.every((d) => (d.textContent || '').startsWith('ZZ '))).toBe(door);
