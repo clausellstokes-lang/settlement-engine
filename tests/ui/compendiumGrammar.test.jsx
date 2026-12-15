@@ -388,3 +388,89 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
     }
   });
 });
+
+// ================================================ THE POWERS SECTION (SITE-PAGE COMPENDIUM 12) ====
+// On the Institutions page's pattern (`CompendiumRoll.jsx`): an index of its classes; each archetype category a head and
+// a roll of its archetypes; the two ladders a head and a roll of their levels each; the four lists (kinds of power,
+// governance stability, how power changes hands, how corruption moves) a head and a roll each. The category buttons and
+// their "Clear filter" kept. No word moves. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild
+// (measured by execution at the lane's tip `0faba4d7d`, whose Powers page is the join's `997fec6966`'s).
+describe('the Powers section on the Institutions page\'s pattern', () => {
+  afterEach(() => cleanup());
+  const page = () => render(<CompendiumPanel standalone routeSection="powers" />).container;
+  const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
+  const LADDERS = CD.bandLadders.filter((l) => l.tab === 'power');
+  const CATS = CD.archetypes.categories;
+  const LISTS = [
+    ['Kinds of power', CD.factionArchetypes],
+    ['Governance stability', CD.governance.labels],
+    ['How power changes hands', CD.powerStructure.transferCauses],
+    ['How corruption moves', CD.corruption.vectors],
+  ];
+  const CLASSES = [...CATS, ...LADDERS.map((l) => l.concept), ...LISTS.map(([h]) => h)];
+  const rowsUnder = (h) => [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
+
+  it('an index of its classes, a head and a roll a class, every row folding its own words; the anchors and the buttons kept', () => {
+    const c = page();
+    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    const root = c.querySelector('[data-compendium-filter-root]');
+    for (const id of ['archetypes', 'power', 'factions']) expect(root.querySelectorAll(`[id="${id}"]`), `#${id}`).toHaveLength(1);
+    const ix = root.querySelector('nav.sg-index');
+    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
+    const heads = [...root.querySelectorAll('section > h2')];
+    expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
+    expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
+    heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
+    CATS.forEach((cat, i) => {
+      const want = CD.archetypes.entries.filter((a) => a.cat === cat);
+      const rows = rowsUnder(heads[i]).map((li) => li.querySelector('details.cx-fold'));
+      expect(rows.map((d) => d.querySelector('summary .cx-name').textContent), cat).toEqual(want.map((a) => a.name));
+      expect(rows.map((d) => [...d.querySelectorAll('.cx-body p')].map((p) => p.textContent)), cat).toEqual(want.map((a) => [a.cond, a.desc]));
+    });
+    LADDERS.forEach((l, i) => {
+      const sec = heads[CATS.length + i].parentElement;
+      expect(sec.querySelector('p')?.textContent, l.id).toBe(l.blurb);
+      expect(rowsUnder(heads[CATS.length + i]).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), l.id)
+        .toEqual(l.levels.map((v) => [v.name, v.reading]));
+    });
+    LISTS.forEach(([head, list], i) => {
+      const h = heads[CATS.length + LADDERS.length + i];
+      expect(rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), head)
+        .toEqual(list.map((r) => [r.label, r.reading]));
+    });
+    expect(heads[CATS.length + LADDERS.length].id).toBe('factions');
+    const notes = (i) => [...heads[CATS.length + LADDERS.length + i].parentElement.querySelectorAll(':scope > p')].map((p) => p.textContent);
+    expect(notes(0)).toEqual(['A power\'s category, not its name, decides its kind. These drive coup logic, power profiles, NPC roles, and event responses.']);
+    expect(notes(1)).toEqual([CD.governance.note]);
+    expect(notes(2)).toEqual([CD.powerStructure.note]);
+    expect(notes(3)).toEqual([CD.corruption.note]);
+    expect(root.querySelector('.sg-prose p')?.textContent).toMatch(/^Archetypes are never picked: no single slider names one/);
+    expect(['All', ...CATS].every((w) => [...root.querySelectorAll('button')].some((b) => b.textContent === w)), 'the category buttons').toBe(true);
+    expect(ownInlineBreaches(root)).toEqual([]);
+  });
+
+  it('under a search, shows exactly the rows the page showed before its rebuild, open, its counts equal to its rows', () => {
+    const before = {
+      trade: ['Merchant Republic', 'Trade Crossroads', 'Theocratic Economy', 'Holy Sanctuary', 'Merchant'],
+      military: ['Military Fortress', 'Secular Brutalism', 'State Crime', 'Crusader Synthesis', 'Magic Militarized', 'Military', 'Ordered'],
+      crime: ['State Crime', 'Crime Fills Vacuum', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy Crisis', 'None', 'Adversarial', 'Equilibrium', 'Corrupted', 'Capture', 'Criminal', 'Unstable'],
+      coup: ['Coup'],
+      legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy Crisis', 'None', 'Adversarial', 'Equilibrium', 'Corrupted', 'Capture'],
+      faith: ['Arcane Academy', 'Mage Theocracy', 'Religious'],
+    };
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    for (const [q, names] of Object.entries(before)) {
+      fireEvent.change(field, { target: { value: q } });
+      const root = c.querySelector('[data-compendium-filter-root]');
+      const rows = [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl);
+      expect(rows.map((li) => li.querySelector('.cx-name').textContent), q).toEqual(names);
+      expect(rows.every((li) => li.querySelector('details').open), `${q}: rows open`).toBe(true);
+      const ix = root.querySelector('nav.sg-index');
+      for (const a of ix.querySelectorAll('a')) {
+        const h = root.querySelector(`h2[id="${a.getAttribute('href').slice(1)}"]`);
+        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+      }
+    }
+  });
+});

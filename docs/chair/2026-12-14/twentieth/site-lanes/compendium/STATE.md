@@ -122,12 +122,59 @@ Gates by name: the 57 named files with `presumedThings`, `slugifyIdiomBaseline`,
 phoneChromeFloor 2 with its drift rows equal to the join's, institutionLabelSeam 2, observedShapeReaders 6,
 houseDescReadCensus 1).
 
+### POWERS (`/compendium/powers`): BUILT (SITE-PAGE COMPENDIUM 12)
+
+SITE-PAGE COMPENDIUM 12 seated 2026-12-15 about 09:00 UTC at the lane's tip `0faba4d7d4b63013130a3d33dc7840a5102226a5`
+(read by name, equal); start file `prompts/START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, read equal), with this seat's
+predecessor's start file as its own. Base figures taken from this STATE by name (COMMON point 16 (d)).
+THE FORM (`PowerTab_` in `CatalogTabs.jsx`, the roll of `CompendiumRoll.jsx`; no new device): the lead paragraph as the
+page's note (`sg-prose cx-note`); an index of its classes (`nav.sg-index`, spoken label "Powers by class": AN ADDED
+SPOKEN LABEL, for the owner's veto), each with its count; the category buttons ("All" and the six categories, pressed
+state kept) and the notice "No archetypes match the current filter." with its "Clear filter" kept, drawn as the page's
+controls (`cx-filters`, `sg-notice`); each archetype category (Economic, Military, Religious, Magic, Criminal,
+Balanced) a head and a roll of its archetypes, each row folding its condition and its text (the category word is the
+head, no longer a tag on each card, as the Institutions page did with its class); the two ladders (Public Legitimacy,
+Criminal Capture) a head, its blurb and a roll of its levels; the four lists (Kinds of power, Governance stability, How
+power changes hands, How corruption moves) a head, its note (Governance stability's after its roll, as printed) and a
+roll. The anchors `archetypes` (wrapping the categories), `power` (wrapping the two ladders) and `factions` (the Kinds of
+power head) kept, each landing clear of the header (`cx-anchor`, the h2's own margin). The stripes, tags, category inks,
+the ladder's accent and the italic small notes gone (the roll's one ink). `REBUILT_SECTIONS.powers` (the reading sheet;
+no deck: no line moved). NO WORD CHANGED.
+THE SEARCH: the rows shown are the rows the page showed before its rebuild: an archetype by its own match (its name or
+text, the category forced to "All" as before); the two ladders whole, both or neither, as the panel's filter kept the
+block that held them; a list's row when its label and reading, joined as the browser joined them, hold the typed
+string; a list's head and note shown when a row shows or they hold the string. Rows open under a search.
+MEASURE, by execution (a scratch jsdom case outside the repository, the panel's own filter, listing every shown row's
+name), the lane's tip `0faba4d7d` (its Powers page and the panel's filter byte-equal to the join's `997fec6966`, by
+`git diff`) beside this tree:
+| Word | Rows at the base | Rows on this tree | Equal |
+|---|---|---|---|
+| (none) | 70 | 70 | yes, name for name in order |
+| trade | 5 | 5 | yes |
+| military | 7 | 7 | yes |
+| crime | 14 | 14 | yes |
+| coup | 1 | 1 | yes |
+| legitimacy | 10 | 10 | yes |
+| faith | 3 | 3 | yes |
+| the | 27 | 27 | yes |
+RED FIRST: `tests/ui/compendiumGrammar.test.jsx`, two new cases ("the Powers section on the Institutions page's
+pattern": the form; the search pinned to the table's six words by name, rows open, counts equal to rows): RED 2 of 2 at
+`0faba4d7d`; GREEN 23 of 23 after. PLANT (the two ladders filtered one by one): RED 1; restored, sha256 equal
+(`3b1c00a8...716a`).
+WHO ELSE DRAWS IT: `PowerTab_` is imported by `CompendiumPanel.jsx` alone (search). No other page moved.
+Gates by name: `compendiumPower`, `compendiumPowerExtras`, `catalogTabsRestore`, `compendiumBandLadders`,
+`compendiumHubNavigation`, `compendiumPanel.smoke`, `compendiumEntryCensus`, `presumedThings.walker`,
+`slugifyIdiomBaseline`, `compendiumGrammar`: green. `phoneChromeFloor.census` 2 red, the join's own (no Compendium row in
+its drift now); `rawColorLiteral` green at its banked figure; `houseDescReadCensus` (security, the one case that reads
+the file) 1 red, the join's own (pinned 19, rows 20), as at the base; its per-file count for `CatalogTabs.jsx` (3)
+unmoved. eslint on the changed files: exit 0. No line under the security folder changed.
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
 |---|---|---|---|
 | The first paint (the page's own rows and stylesheet name) | raw 1,307,895; gzip 411,429; Brotli 344,409 | raw 1,308,167; gzip 411,472; Brotli 344,548 | `tests/build/vendorPdfLazy.test.js` (the closure's budgets) |
-| `rawColorLiteral` budget (a shrink, banked) | 1121 | 1094 at the merge; 1093 at Economy | `tests/lint/rawColorLiteral.test.js` |
+| `rawColorLiteral` budget (a shrink, banked) | 1121 | 1094 at the merge; 1093 at Economy; 1088 at Powers | `tests/lint/rawColorLiteral.test.js` |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -137,6 +184,8 @@ houseDescReadCensus 1).
 | `tests/ui/compendiumGrammar.test.jsx` (the Tiers & Routes words pin) | 2,142 chars, `e39a4a66...` | 2,149 chars, `d750cfe1...` | the join's ruled sentence on the threat, alone |
 | `tests/ui/compendiumEntryCensus.test.jsx` (the census's reading of its pin) | 556 entries | 476: less the 80 a shut door withholds; one name by id | the join's N-122 point 5 (b) and its renamed entry |
 | `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row | floored 193 | floored 192 | the Economy section's lead line left its floored chrome size (moved to the deck) |
+| `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 12) | floored 192 | floored 186 | the Powers section's six floored sizes left with its old cards and notes |
+| `tests/lint/rawColorLiteral.test.js` (COMPENDIUM 12) | 1093 | 1088 | the archetypes' five category inks left with their stripes and tags |
 | `tests/ui/compendiumGrammar.test.jsx` (the inline arm's skip) | the launch pill | the launch pill and the door's mark in its place | the join's ONE DOOR, ONE MARK; a CHOICE TAKEN under N-96 (b), the chair's to strike |
 
 ## FOR THE JOINER (the meeting rule of T-45 point 2 (b))
@@ -149,8 +198,8 @@ files of the Compendium: its slice is to be met against this lane's form by file
 ## RESUME PLAN (a successor starts here, alone)
 
 DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates and cures, `1a72dfb64`), unit 4's
-Economy (the commit carrying this line). The lane's tip is read from `git ls-remote origin
-lane/site-page-compendium-2026-12-08`.
+Economy (`2c5ca30d0`, COMPENDIUM 11) and Powers (SITE-PAGE COMPENDIUM 12, the commit carrying this line). The lane's tip
+is read from `git ls-remote origin lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
 (1) THE PLAIN PASS IS WITHDRAWN: no table of words, no word moved; the look first, then the strict pass (unit E,
 `prompts/STRICT-E-COMPENDIUM.txt`), which is the successor's after the page's look stands joined.
@@ -169,12 +218,13 @@ NEXT, in order:
    THE ORDER (the look first, or unit E first; this seat chose the look first) and on THE FILES NOT IN THE START
    FILE'S LIST (`CatalogHubs.jsx` for calamity, `RegistryHubs.jsx` for operations and the living world, and
    `compendium/primitives.jsx`), asked of the chair at the merge's push.
-2. UNIT 4 GOES ON in the first page's order, a commit a section, each as Economy was built (read its section above:
-   red first by two cases in `compendiumGrammar.test.jsx`, the form and the search; the join's rows for six words read
-   by execution in a worktree of `997fec6966` with a scratch jsdom case outside the repository's tests, listing the
-   filter root's shown children; a plant; the census green; the counts it moves banked and listed): POWERS
-   (`PowerTab_` in `CatalogTabs.jsx`: 32 archetypes, its category buttons and their "Clear filter" kept and drawn as
-   the page's controls; the capture ladder; four lists of rows under heads, `Row` from `primitives.jsx`); MAGIC AND
+2. UNIT 4 GOES ON in the first page's order, a commit a section, each as Economy and Powers were built (read their sections above:
+   red first by two cases in `compendiumGrammar.test.jsx`, the form and the search; the base's rows for six words read
+   by execution with a scratch jsdom case outside the repository's tests (Powers: a scratch vitest config outside the
+   repository spreading `vite.config.js`, `root` the repository, `server.fs.allow` the scratch, `test.dir` the scratch,
+   the repository's `node_modules` linked into the scratch; the base's page equal to the join's by `git diff`, so the
+   lane's tip before the unit stands as the join); a plant; the census green; the counts it moves banked and listed):
+   MAGIC AND
    RELIGION (`ArcaneTab`); STRESS (`StressTab`, its boxed lead "Stresses Compound" a class's paragraph); CALAMITY,
    NEIGHBOURS, OPERATIONS, LIVING WORLD, THE A TO Z, as the chair rules their files. A section that will not take the
    pattern is a STOP with its name and one proposal.

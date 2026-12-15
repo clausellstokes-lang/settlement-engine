@@ -485,7 +485,7 @@ const ROUTE_BASELINE = Object.freeze({
   // floored 199 -> 193 (2026-12-08, SITE-PAGE COMPENDIUM 5, measured by this census: 199 at 2de7961ab, 193 at the
   // entry's build 0fdd271d0): the Tiers & Routes page's band, route, threat and terrain lines left their phone sizes
   // for the grammar's field list and the page's stylesheet. A fall, said here.
-  '/compendium':            { roots: 1, files: 50, floored: 192, ruled: 3, bare: 0 }, // 193 -> 192, SITE-PAGE COMPENDIUM 11: the Economy section's lead line left its floored chrome size for the deck
+  '/compendium':            { roots: 1, files: 50, floored: 186, ruled: 3, bare: 0 }, // 192 -> 186, SITE-PAGE COMPENDIUM 12: the Powers section's six floored sizes (an archetype's condition and text, the three lists' notes, the corruption note) left with the old cards and notes for the roll's form; 193 -> 192, SITE-PAGE COMPENDIUM 11: the Economy section's lead line left its floored chrome size for the deck
   // RULED-2/RULED-4 on About (the words pass): floored 7 -> 6, one floored site left the page with its cut words; re-measured by this census.
   '/about/what-this-is':    { roots: 1, files: 16, floored: 6, ruled: 1, bare: 0 },
   // RULED-1 to RULED-3 and RULED-10 on the Guide (the words pass): floored 13 -> 9, floored sites left the page with its cut words; re-measured by this census.

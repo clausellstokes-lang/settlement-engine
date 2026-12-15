@@ -99,4 +99,5 @@ export const REBUILT_SECTIONS = {
   institutions: { reading: true, deck: 'Every institution a settlement can hold, and what selects it.' },
   tiers: { reading: true },
   economy: { reading: true, deck: 'How prosperity is produced, traded, and stressed.' },
+  powers: { reading: true },
 };

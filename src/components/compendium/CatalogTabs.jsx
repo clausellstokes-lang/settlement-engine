@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { GOLD, GOLD_TXT, INK, BODY, MUTED as MUT, SECOND as SEC, BORDER as BOR, serif_, FS, SP, swatch, EMPTY_VALUE, ANCHOR_OFFSET } from '../theme.js';
+import { GOLD, GOLD_TXT, INK, MUTED as MUT, SECOND as SEC, BORDER as BOR, serif_, FS, SP, swatch, EMPTY_VALUE } from '../theme.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes';
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
 // THE REGISTRY-RENDER LAW: tiers, archetypes and relationships all render from the
@@ -7,7 +7,7 @@ import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../gener
 // archetypes/relationships routed through from the authored catalogData taxonomy).
 // A divergent constant fails tests/docs/compendiumDataFreshness.test.js.
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
-import { Tag, Row, Card, BandLadder } from './primitives.jsx';
+import { Row, Card, BandLadder } from './primitives.jsx';
 import Button from '../primitives/Button.jsx';
 import { SectionIndex, RollGroup, RollRow, RollFacts, classAnchor } from './CompendiumRoll.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
@@ -21,15 +21,6 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
-
-// Gold-as-TEXT clears AA only at the darker token (#7A5A1A, 6.16:1 on card); the
-// lighter #a0762a passes as a fill/border but FAILS as text (3.98:1). The Tag
-// label and the tier/route/threat name cells render this value as coloured TEXT,
-// so it must clear AA as text.
-const ECON_TXT = swatch['#7A5A1A'];
-// Archetypes + relationships render from the generated artifact CD (see import
-// block above). CAT_COLORS stays here — it's display-only.
-const CAT_COLORS = { Economic:ECON_TXT, Military:'#8b1a1a', Religious:'#1a4a2a', Magic:'#3a1a7a', Criminal:'#4a1a4a', Balanced:'#1a3a7a' };
 
 // Banded concepts render their full ladder from the generated artifact (every rung
 // NAMED + a one-line reading). A tab pulls only the ladders routed to it.
@@ -135,8 +126,22 @@ export function EconomyTab({ search = '' }) {
   </>;
 }
 
+// The Powers page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 12; `CompendiumRoll.jsx`): an index of its
+// classes; each archetype category a head and a roll of its archetypes (each folding its condition and its text); the
+// two ladders (CD.bandLadders) a head and a roll of their levels; the four lists a head, their note and a roll. The
+// category buttons and their "Clear filter" kept; the anchors `archetypes`, `power` and `factions` kept. The words as
+// the page printed them. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild: an archetype by
+// its own match (its name or text); the two ladders whole, both or neither, as the panel's in-place filter kept the
+// block that held them; a list's row when its label and reading, as the browser joined them, hold the typed string.
+const POWER_LISTS = () => [
+  { head: 'Kinds of power', id: 'factions', rows: CD.factionArchetypes,
+    note: "A power's category, not its name, decides its kind. These drive coup logic, power profiles, NPC roles, and event responses." },
+  { head: 'Governance stability', rows: CD.governance.labels, after: CD.governance.note },
+  { head: 'How power changes hands', rows: CD.powerStructure.transferCauses, note: CD.powerStructure.note },
+  { head: 'How corruption moves', rows: CD.corruption.vectors, note: CD.corruption.note },
+];
+const ladderText = (l) => [l.concept, l.blurb, ...l.levels.map((v) => `${v.name}${v.reading}`)].join('');
 export function PowerTab_({ search='' }) {
-  const mobile = useIsMobile();
   const cats = ['All', ...CD.archetypes.categories];
   const [cat, setCat] = useState('All');
   // Dead-first-click guard: a routed global-search jump (search prop present)
@@ -147,47 +152,64 @@ export function PowerTab_({ search='' }) {
   // once search clears.
   const effectiveCat = search ? 'All' : cat;
   const filtered = CD.archetypes.entries.filter(a => (effectiveCat==='All'||a.cat===effectiveCat) && (!search||a.name.toLowerCase().includes(search)||a.desc.toLowerCase().includes(search)));
+  const q = String(search || '').trim().toLowerCase();
+  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const groups = CD.archetypes.categories.map((word) => ({ word, id: classAnchor(word), rows: filtered.filter((a) => a.cat === word) })).filter((g) => g.rows.length);
+  const allLadders = laddersFor('power');
+  const ladders = holds(allLadders.map(ladderText).join('')) ? allLadders : [];
+  const lists = POWER_LISTS().map((g) => ({ ...g, id: g.id || classAnchor(g.head), rows: g.rows.filter((r) => holds(`${r.label}${r.reading}`)) }))
+    .filter((g) => g.rows.length || holds(`${g.head}${g.note || ''}${g.after || ''}`));
   return <>
-    <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>Archetypes are never picked: no single slider names one, and an archetype appears only once several world inputs have settled far enough into the shape it needs. A power's strength starts from the institutions it holds, then rises or falls with how the public sees the ruling seat.</p>
-    <div style={{ display:'flex', gap:5, flexWrap:'wrap', marginBottom:12 }}>
+    <div className="sg-prose cx-note"><p>Archetypes are never picked: no single slider names one, and an archetype appears only once several world inputs have settled far enough into the shape it needs. A power's strength starts from the institutions it holds, then rises or falls with how the public sees the ruling seat.</p></div>
+    <SectionIndex label="Powers by class" items={[
+      ...groups.map((g) => ({ id: g.id, word: g.word, count: g.rows.length })),
+      ...ladders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
+      ...lists.map((g) => ({ id: g.id, word: g.head, count: g.rows.length })),
+    ]} />
+    <div className="cx-filters">
       {cats.map(c => <Button key={c} onClick={() => setCat(c)} variant={effectiveCat===c?'primary':'ghost'} size="sm" aria-pressed={effectiveCat===c}>{c}</Button>)}
     </div>
     {filtered.length === 0 ? (
-      <div style={{ padding:'20px 16px', textAlign:'center' }}>
-        <div style={{ fontSize:FS.sm, color:BODY, marginBottom:10 }}>No archetypes match the current filter.</div>
+      <div className="sg-notice">
+        <p>No archetypes match the current filter.</p>
         <Button onClick={() => setCat('All')} variant="secondary" size="sm">Clear filter</Button>
       </div>
     ) : (
-    <div id="archetypes" style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(240px,1fr))', gap:8 }}>
-      {filtered.map(a => (
-        <div key={a.name} style={{ border:`1px solid ${BOR}`, borderLeft:`3px solid ${CAT_COLORS[a.cat]||GOLD}`, padding:'10px 12px' }}>
-          <div style={{ display:'flex', alignItems:'center', gap:6, marginBottom:4 }}>
-            <span style={{ fontFamily:serif_, fontSize:FS.md, fontWeight:700, color:INK, flex:1 }}>{a.name}</span>
-            <Tag label={a.cat} color={CAT_COLORS[a.cat]||GOLD}/>
-          </div>
-          <div style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUT, fontStyle:'italic', marginBottom:4 }}>{a.cond}</div>
-          <div style={{ fontSize: proseFontSize(FS['11.5'], mobile), color:SEC, lineHeight:1.5 }}>{a.desc}</div>
-        </div>))}
+    <div id="archetypes" className="cx-anchor">
+      {groups.map((g) => (
+        <section key={g.id}>
+          <h2 id={g.id}>{g.word}</h2>
+          <ul className="cx-roll">
+            {g.rows.map((a) => (
+              <RollRow key={a.name} name={a.name} open={!!q}><p>{a.cond}</p><p>{a.desc}</p></RollRow>))}
+          </ul>
+        </section>))}
     </div>
     )}
     {/* How far a criminal interest has taken a seat of power: the capture ladder.
         id="power" so the glossary capture-rung lifeline lands on the ladder itself. */}
-    <div id="power" style={{ marginTop:16, scrollMarginTop:ANCHOR_OFFSET }}>
-      {laddersFor('power').map((l) => (
-        <BandLadder key={l.id} concept={l.concept} blurb={l.blurb} levels={l.levels} accent={CAT_COLORS.Criminal} />))}
+    <div id="power" className="cx-anchor">
+      {ladders.map((l) => (
+        <section key={l.id}>
+          <h2 id={classAnchor(l.concept)}>{l.concept}</h2>
+          <p>{l.blurb}</p>
+          <ul className="cx-roll">
+            {l.levels.map((v) => (
+              <RollRow key={v.name} name={v.name} open={!!q}>{v.reading}</RollRow>))}
+          </ul>
+        </section>))}
     </div>
-    <SectionHeading id="factions" accent={INK}>Kinds of power</SectionHeading>
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', margin:'0 0 8px' }}>A power's category, not its name, decides its kind. These drive coup logic, power profiles, NPC roles, and event responses.</p>
-    {CD.factionArchetypes.map((f)=>(<Row key={f.id} label={f.label} lw={110}>{f.reading}</Row>))}
-    <SectionHeading accent={INK}>Governance stability</SectionHeading>
-    {CD.governance.labels.map((g)=>(<Row key={g.label} label={g.label} lw={130}>{g.reading}</Row>))}
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', margin:'8px 0 0' }}>{CD.governance.note}</p>
-    <SectionHeading accent={INK}>How power changes hands</SectionHeading>
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', margin:'0 0 8px' }}>{CD.powerStructure.note}</p>
-    {CD.powerStructure.transferCauses.map((c)=>(<Row key={c.id} label={c.label} lw={130}>{c.reading}</Row>))}
-    <SectionHeading accent={INK}>How corruption moves</SectionHeading>
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:SEC, lineHeight:1.55, margin:'0 0 8px' }}>{CD.corruption.note}</p>
-    {CD.corruption.vectors.map((v)=>(<Row key={v.label} label={v.label} lw={130}>{v.reading}</Row>))}
+    {lists.map((g) => (
+      <section key={g.id}>
+        <h2 id={g.id}>{g.head}</h2>
+        {g.note && <p>{g.note}</p>}
+        {g.rows.length > 0 && (
+          <ul className="cx-roll">
+            {g.rows.map((r) => (
+              <RollRow key={r.label} name={r.label} open={!!q}>{r.reading}</RollRow>))}
+          </ul>)}
+        {g.after && <p>{g.after}</p>}
+      </section>))}
   </>;
 }
 
