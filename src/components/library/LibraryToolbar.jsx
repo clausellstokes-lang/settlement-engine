@@ -31,6 +31,8 @@ import BottomSheet from '../primitives/BottomSheet.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+// The search field draws no clear mark of the browser's own: the word "Clear" alone clears (LOOK SITE 3).
+import '../../styles/libraryToolbar.css';
 
 /**
  * THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (d)): a filter that can match
@@ -283,6 +285,7 @@ export default function LibraryToolbar({
         }}>
           <input
             type="search"
+            className="sf-library-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search settlements, NPCs, and powers"
@@ -323,6 +326,7 @@ export default function LibraryToolbar({
         }}>
           <input
             type="search"
+            className="sf-library-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search settlements, NPCs, and powers"
@@ -427,6 +431,7 @@ export default function LibraryToolbar({
       }}>
         <input
           type="search"
+          className="sf-library-search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label="Search settlements, NPCs, and powers"

@@ -13,8 +13,8 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
 |---|---|---|
 | 1 | the base: tip equal, `npm ci`, the three gates green (04:50 UTC); LOOK SITE 2's base figures taken by name | SENT 04:51 UTC |
 | 2 | the ruled words | DONE by LOOK SITE 2 at `8b63a84731`, but the one left in its RESUME PLAN point 5: F4 |
-| 3 | the Library's list: "Open" the kit's word; the search field on the paper; "Saved", never "Draft" | THIS COMMIT |
-| F1 | the Library's search: the browser's own clear mark is not drawn | next |
+| 3 | the Library's list: "Open" the kit's word; the search field on the paper; "Saved", never "Draft" | PUSHED `3f547eda3` |
+| F1 | the Library's search: the browser's own clear mark is not drawn | THIS COMMIT |
 | F2 | the password's reveal: no tile, the field's own ground | next |
 | F3 | the account's "Sign out": a quiet control as wide as its words | next |
 | F4 | the sign-in's and the purchase's own "Close" matched to the export sheet's verb (LOOK SITE 2's point 5) | next |
@@ -41,6 +41,21 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
   (`phoneChromeFloor.census` 2 cases, its output identical line for line; `libraryLedgerPhone` 1 case, red at "town"
   before it reaches its phase word).
 
+## F1, THE LIBRARY'S SEARCH DRAWS NO CLEAR MARK OF THE BROWSER'S OWN (the seating's find ONE)
+
+- `src/styles/libraryToolbar.css` (new, the Library's own sheet, imported by `LibraryToolbar.jsx` alone, so it comes
+  with the Library's lazy chunk): one rule, the field's `::-webkit-search-cancel-button` with no appearance and no
+  display. `LibraryToolbar.jsx`: the three search inputs carry its class, `sf-library-search`. The field stays a
+  native search input (its role and name unchanged); the word "Clear" alone clears, as before.
+- Measured in the browser at 1366 with "a" typed: at the base the blue cross stood beside "Clear"; after, "Clear"
+  alone. (A computed style read of the pseudo-element is not a measure in this browser: it answers with the input's
+  own style, so the proof is the drawn field.)
+- Tests: `tests/components/lookSiteLibrarySearchMark.test.jsx` (new, 4 cases): red at the unit 3 tip (4 of 4), green
+  after; one plant (the rule emptied) reddened the sheet's case; restored, sha256 shown equal. Named runs after: the 60
+  files that name the toolbar or the Library's panel, the kill list, the grammar sheet's guard and the verbs' sheet
+  walk: green but the base's own reds, each the same at the base (`phoneChromeFloor.census` 2, its output identical;
+  `verbLineTarget` 1, on `look-rail.css`).
+
 ## WORDS, OLD BESIDE NEW (the chair's ruling; the owner's to veto)
 
 | where | old | new |
@@ -58,7 +73,9 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
 ## FOR THE JOINER (LOOK SITE 3)
 
 Files outside docs: `src/components/settlements/SettlementCard.jsx`, `src/components/library/LibraryToolbar.jsx`,
-`tests/components/lookSiteLibraryFinds.test.jsx` (new), `tests/components/libraryLedgerPhone.test.jsx` (one word).
+`tests/components/lookSiteLibraryFinds.test.jsx` (new), `tests/components/libraryLedgerPhone.test.jsx` (one word);
+F1: `src/styles/libraryToolbar.css` (new), `LibraryToolbar.jsx` again, `tests/components/lookSiteLibrarySearchMark.test.jsx`
+(new).
 
 ## FOR THE READER (LOOK SITE 3)
 
@@ -74,8 +91,7 @@ Seen and left: the Library's sort box keeps its white ground beside the search (
    pointers, and every chair entry newer than T-43 that names LOOK SITE.
 2. `npm ci`. The base's figures are LOOK SITE 2's (below). Start the e2e server and sign in as LOOK SITE 2's RESUME
    PLAN says (point 2).
-3. Take up the first unit of the table above not marked PUSHED or DONE: F1 (the search field's input draws no
-   `::-webkit-search-cancel-button`: a rule in a sheet of the Library's own, the word "Clear" alone clears), F2 (the
+3. Take up the first unit of the table above not marked PUSHED or DONE: F2 (the
    reveal keeps the field's ground under the pointer: no hover fill; its 44px height kept), F3 (the account's "Sign
    out", `AccountPage.jsx`: the quiet form, not full width, its place kept). A commit each, red first, a plant each.
    The security folder's five cases that name the purchase's path in the store are run by name before and after F2.
