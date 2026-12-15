@@ -6,6 +6,47 @@ lane's tip read equal at seating). Start file: `docs/chair/2026-12-14/twentieth/
 chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15; CLOSED at 04:45 UTC on
 2026-12-15 at the seat's line, parts 1 to 3 pushed, part 4 not begun (it could not close whole inside the line).
 
+## LOOK PANELS 4 (the successor, seated at about 09:45 UTC on 2026-12-15)
+
+Seat: LOOK PANELS 4, a builder (security class, by guarantee). Start file `prompts/START-SUCCESSOR.txt` on the record
+at `e773c8ee672eb749b384acfc2d835e6683d92e5c` (its sha256 matched), and by it `prompts/START-LOOK-PANELS-3.txt`. Mine,
+in this order (T-50 point 3 (b)): the icon button's table, the regeneration card, the badge, the pill, the disclosure,
+the empty state, the bottom sheet, the stat, the share's panel, the pictures. The first paint's cure is not tried
+again. A settlement's page is outside the word pass.
+
+### BASE (10:00 UTC)
+
+The lane read by name equal to HEAD at `df5c4f810fe541c1b2b034c682eac35625644bf3`; checkout deepened; `npm ci` 0; the
+three gates: ratchet 0, strict domain 0, lint 0. The predecessor's base figures taken by name (N-96 (d)): lint and
+design whole 71 failed of 3,904; first paint raw 1,307,899, gzip 411,425, Brotli 344,440.
+
+### P4-1, THE SHARED ICON BUTTON'S TABLE (sent to the chair by message at 10:05 UTC; built as the chair rules it)
+
+`primitives/IconButton.jsx` is drawn at 137 call sites. The map's 53 (16 files under `src/components/map`, 5 of them
+on this primitive, the rest on the map's own button) keep the old form by the icons' gate, untouched. 84 sites in 45
+files outside the map. THE PROPOSED CURE: the primitive alone, outside the gate, prints the first word of its spoken
+name (T-42 point 4 (c)) in the shared button's quiet form (no box, no fill, no corner; floor 24, 44 on a phone); the
+spoken name unchanged; no caller's file touched. The words, by site count:
+
+| word | spoken names (sites) |
+|---|---|
+| Close | "Close", "Close the ..." (20) |
+| Clear | search, filter, loaded config, neighbour (9) |
+| Dismiss | "Dismiss", this suggestion, this warning, the gallery invitation (6) |
+| Remove | "Remove", link, institution, stressor, staged change, this test (7) |
+| Approve, Reject, Edit, Discard | the Surveyor's and the content studio's reviews (10) |
+| Save, Cancel, Edit, Rename, Delete | the profile's name; a campaign folder (7) |
+| Show, Hide | the password twice (ruled at T-42); causal details (3) |
+| Expand or Collapse, More, Send, Reset, Archive, Edit | a campaign; a Library card; the Surveyor; the cropper; a custom item (6) |
+| Apply, Ignore, Resolve, Confirm | the Realm's regional impacts, a closed door (11) |
+| Bold, Italic, Underline, Heading, Clear, Apply | the Gallery description's toolbar (1 site, 9 buttons) |
+| FOR THE CHAIR'S WORD | "Answer was helpful" and "Answer was not helpful" both give "Answer"; "About the living-world controls" gives "About"; "Open the dossier for <name>" (a campaign pin) gives "Open"; "Bulleted list", "Numbered list", "Add link" give "Bulleted", "Numbered", "Add"; the disabled "Impact is delayed" and "Delayed: ..." give "Impact", "Delayed" (4) |
+
+Callers on a settlement's page that would print a word: "Remove" (a neighbour's link, in edit), "Clear" (the people's
+filter), "Close" (the institution card, the Chronicle, session mode, the cascade preview, the simulation drawer, undo
+history, the stale narrative notice, the Interview), "Dismiss" (the inline suggestion). Asked of the chair: the look's
+form there (as the dialog's close took "Close" at P2-2), or the old glyph kept there.
+
 ## LOOK PANELS 3 (the successor, seated at 07:12 UTC on 2026-12-15)
 
 Seat: LOOK PANELS 3, a builder (security class, by guarantee). Start file `prompts/START-LOOK-PANELS-3.txt` on the
@@ -403,4 +444,8 @@ NEXT, IN THIS ORDER, each a commit of its own pushed alone with one line to the 
    old and new by the script above; STATE whole; FOR THE JOINER by name. Pictures by T-32 point 3 (the new form only,
    the site's faces asserted by the names `src/index.css` gives them; none for the owner). Owed for P3-2 and P3-3.
 DONE AT LOOK PANELS 3's CLOSE: units 1 and 2 above, and the close's reads (above). Start at 3.
+LOOK PANELS 4 (T-50 point 3 (b) is the order): step 3's table SENT at 10:05 UTC (P4-1 above). If the chair's ruling of it
+is on the record (`CHAIR-HANDOFF-TWENTIETH.md`, entries after T-50 naming LOOK PANELS), build the icon button as ruled;
+if not, go on at step 4 and build the icon button when the ruling stands. Step 6 (the plain pass) is NOT in the order
+of T-50 point 3 (b): the word pass waits for the look joined (T-49 point 12 (b)).
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
