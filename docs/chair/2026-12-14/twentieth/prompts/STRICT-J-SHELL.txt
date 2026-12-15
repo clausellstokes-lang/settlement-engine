@@ -1,0 +1,92 @@
+STRICT J, THE SHELL, THE APP'S OWN ERRORS AND THE GUARD OF THE ONE LIST: the unit's file (the twentieth chair; read
+with `START-STRICT-PASS.txt` beside it, which binds you word for word; written 08:34 UTC on 2026-12-15)
+
+WHOSE: STRICT SHELL 1, a builder on a NEW lane, `lane/strict-shell-2026-12-15`, made at the join's pushed tip that its
+seating message names.
+
+YOUR SURFACE: the header's live words at every width (the sign-in's control, the plan's plate, the account's menu, the
+phone's bar); the footer; the command palette; the skip link; the notice of a newer version; the box an error falls
+into, and every error text of the app's own that belongs to no single page. Your files: `src/components/nav/`,
+`src/components/footer/`, `src/copy/footer.js`, `src/components/AccountMenu.jsx`, `src/components/CommandPalette.jsx`,
+`src/components/FeatureErrorBoundary.jsx`, `src/components/StaleDeployNotice.jsx`, and the keys of `src/copy/en.js`
+that belong to no single page.
+
+NOT YOURS, AND KEPT: THE HEADER'S SIX PAINTED WORDS are part of its painting, which is the owner's: they stay, and the
+page in the header stays "Create" while the act's word is "Forge" (T-49 point 4). The floating scroll controls keep no
+word, by the owner's order. The Realm's closed door.
+
+HELD on your surface: the banner that tells a visitor their sign-in ended, and any message of the account's menu; any
+consent.
+
+RULED ALREADY (T-49 points 3 and 4), and built by you:
+(a) ONE WAY OF CAPITALS for a kind of element: the sign-in's control reads "Sign in" as the pages do, and its spoken
+   name is its printed word. The phone's bar says the header's words.
+(b) AN ERROR says what happened and one act (T-48 point 3 (j)). The act's word is "Try again", and no other form of
+   it; "Reload", never "Refresh". A sentence that says what the two controls under it say goes. "This could not be
+   shown." names what could not be shown. No figure of speech in a fault.
+(c) The footer's line under the name is the brand's own: its row is KEPT, the owner's to strike.
+(d) THE QUIET TEXT'S TONE: measured first: which token paints it, on which grounds, at what contrast, and whether a
+   settlement's page reads the same token. Raised to 4.5 to 1 ON THE SITE'S PAGES ALONE; a settlement's page is not
+   changed: if it reads the same token, the site takes a token of its own beside it and you list the place.
+(e) THE GUARD OF THE ONE LIST: a walker of your own under `tests/lint/` that refuses a retired word of T-49 point 4 in
+   the app's own strings outside a settlement's page's files, with a register beside it of the places that still hold
+   one today, each with the unit of this pass that cures it. THE REGISTER ONLY SHRINKS and is empty at the join for
+   every unit of this pass.
+
+YOUR CLOSE LINE: `STRICT SHELL 1 BUILT <sha>` or `STRICT SHELL 1 STOP <where>`.
+
+THE READ'S ROWS FOR YOUR PAGES (T-49 point 2): what the chair's readers, who built none of it, marked on your surface
+against the fixed tests, each row a test, its verdict, what was seen and the cure the reader offered. THEY ARE A FLOOR
+AND NOT YOUR TABLE: every row is answered in your table by its test's letter (cured, or left with the reason in a
+line), and your table goes on to every line they did not name. A reader's cure is an offer: the two tests of the
+common file's section C decide the word. Where a row touches a held kind or a settlement's page, the common file's
+sections A and D stand over it.
+ON THE HEADER AND THE FOOTER ON EVERY PAGE:
+- W5 One word for one thing: PARTLY. Seen: header "Create" / "Forge" on every page's main part ("Forge your first
+  settlement", "Forge your own", "Forge a settlement") (home-1440.txt, ... Cure offered: "Create" becomes "Forge"
+- W7 One way of capitals for each kind of element: PARTLY. Seen: header "SIGN IN" is shown in capitals, while the
+  other header words are not; at 390 the nav shows "CREATE" "LIBRARY" in capitals, against "Create" at ... Cure
+  offered: "SIGN IN" becomes "Sign in"
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: "Simulated from constraints." on every page,
+  a line the reader does not need there (home-1440.txt) Cure offered: remove
+- C1 Every control names its act or its destination: PARTLY. Seen: signed in, the account control's word is "Wanderer"
+  (spoken "Account menu, Wanderer"), which names no act or place (in-home-1440.txt) Cure offered: "Wanderer" becomes
+  "Account"
+- C5 No control is a picture alone: PARTLY. Seen: the logo and the footer seal (spoken "SettlementForge home") are
+  logos and exempt; the floating "(the down arrow)" (spoken "Scroll to bottom") and ... Cure offered: "(the down
+  arrow)" becomes "Bottom"
+- C6 The same act carries the same word everywhere: PARTLY. Seen: header "Sign In" (spoken) / page "Sign in" (home
+  hero, founders "Sign in to write a letter") (home-1440.txt, founders-1440.txt) Cure offered: "Sign In" becomes "Sign
+  in"
+- O6 The reader can see where they are and the way back: PARTLY. Seen: the logo gives the way home, but the header
+  does not mark the current page: "About" looks like the other header words on the About page (picture ... Cure
+  offered: mark the current page in the header, and keep "Realm" at 390
+- R1 No small or faint text: NOT MET. Seen: header words 12 px ("Sign In" 10 px at 390) ; footer links 12 px on a
+  picture ("?") ; the " Cure offered: " separators at 40 percent opacity ; "Skip to content" at 4.1 ; "(the down
+  arrow)" at 2.12 (home-1440.txt, home-390.txt)
+ON THE APP'S ERROR TEXTS (FROM THE SOURCE):
+- W1 Nothing is said twice: PARTLY. Seen: "Reload the page, or try again." sits above buttons "Reload" and "Try again"
+  that say the same (FROM SOURCE App.jsx:784-791) Cure offered: remove "Reload the page, or try again."
+- W2 No filler: PARTLY. Seen: "World Book export failed. Please try again." (FROM SOURCE
+  components/settlements/CampaignFolder.jsx:144) Cure offered: "Please try again." becomes "Try again."
+- W4 No interjection, joke, apology or exclamation mark in an error, an empty page or a wait: PARTLY. Seen: no
+  "Sorry", "Oops" or "!" anywhere; but figurative lines may read as play in a fault: "The forge stalled before your
+  settlement took shape." ... Cure offered: "The chronicler set down the pen before this entry was ready. Try once
+  more." becomes "This entry could not be written. Try again."
+- W5 One word for one thing: PARTLY. Seen: "Refresh" (en.js:1103) and "reload" (en.js:1141); "a slot" (en.js:1102),
+  "save slots" (en.js:1113), "active slots" (en.js:1142); "dossier" ... Cure offered: "Refresh and try again." becomes
+  "Reload and try again."
+- W6 Plain words, no machinery: PARTLY. Seen: "The Corpus Factory draft is unavailable right now." (en.js:1125);
+  "returned a command receipt" (en.js:1160); "private recovery receipt" ... Cure offered: "The reconciliation stopped
+  before it returned a command receipt." becomes "The import stopped before it finished. Nothing was changed."
+- C6 The same act carries the same word everywhere: PARTLY. Seen: one act under several words: "Try again"
+  (en.js:1104), "Try once more" (en.js:1101), "Try again later" (en.js:1105), "Try again in a little while" ... Cure
+  offered: "Try once more" becomes "Try again" everywhere
+- S3 An error says what happened and the one thing to do, beside the fault: PARTLY. Seen: kept: "Couldn't save. Your
+  work is still on screen. Try once more."; exceptions with no remedy: "The gallery could not be shown." (en.js:1119);
+  ... Cure offered: "Report could not be sent." becomes "Report could not be sent. Try again." ; add a "Reload" button
+  to the root box
+- O5 A heading and a control each read alone: PARTLY. Seen: "This could not be shown." does not say what "this" is
+  (FeatureErrorBoundary.jsx:104) Cure offered: pass each caller's name: "This map could not be shown."
+- O6 The reader can see where they are and the way back: PARTLY. Seen: the root box offers no control and no link
+  onward (main.jsx:169-175) Cure offered: add "Reload" and "Home" buttons

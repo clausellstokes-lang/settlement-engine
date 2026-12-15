@@ -1,0 +1,63 @@
+STRICT E, THE COMPENDIUM'S FRAME: the unit's file (the twentieth chair; read with `START-STRICT-PASS.txt` beside it,
+which binds you word for word; written 08:34 UTC on 2026-12-15)
+
+WHOSE: the builder that holds `lane/site-page-compendium-2026-12-08`, the seat in place or its successor. IT IS THAT
+BUILDER'S NEXT UNIT once the lane's merge with the join is pushed, before the start file's units for the page's form,
+which stand after it.
+
+YOUR SURFACE: `/compendium`: its first page; every section's frame (the way back, the path's line, the head, the
+field, the counts, a search that finds nothing); the forms by which a reader adds an entry of their own (labels,
+hints, notes, errors). NOT YOURS: THE ENTRIES, their names and their texts, which are the catalogue's and not the
+app's own lines. Your files as your lane's start file names them, with your surface's keys under `src/copy/`.
+
+RULED ALREADY (T-49 point 3), and built by you:
+(a) One way of capitals for a kind of element: sentence case on every heading and control of the frame; an entry's own
+   name keeps its capitals.
+(b) A tab's word and its page's heading are the same word.
+(c) The frame's letters come up to the floor (the common file's section F): the read found the smallest on this
+   surface under it.
+(d) A count is printed only where the page works it out itself.
+
+YOUR CLOSE LINE is your seat's own, as your start file has it.
+
+THE READ'S ROWS FOR YOUR PAGES (T-49 point 2): what the chair's readers, who built none of it, marked on your surface
+against the fixed tests, each row a test, its verdict, what was seen and the cure the reader offered. THEY ARE A FLOOR
+AND NOT YOUR TABLE: every row is answered in your table by its test's letter (cured, or left with the reason in a
+line), and your table goes on to every line they did not name. A reader's cure is an offer: the two tests of the
+common file's section C decide the word. Where a row touches a held kind or a settlement's page, the common file's
+sections A and D stand over it.
+ON THE COMPENDIUM, ITS FIRST PAGE, AS REBUILT:
+- W7 One way of capitals for each kind of element: NOT MET. Seen: Title Case links: "Tiers & Routes", "Magic &
+  Religion", "Neighbour System", "Living World", "A-Z Index", "My Custom Content" beside "Economy", ... Cure offered:
+  "Neighbour System" becomes "Neighbour system"; "My Custom Content" becomes "My custom content"
+- W10 The reader is "you": PARTLY. Seen: "My Custom Content" names the reader "my" (compendium-1440) Cure offered: "My
+  Custom Content" becomes "Your custom content"
+- O5 A heading and a control each read alone: PARTLY. Seen: "Stress", "Operations", "Living World" do not say alone
+  what is behind them (compendium-1440) Cure offered: "Stress" becomes "Stress and unrest"
+- R1 No small or faint text: PARTLY. Seen: approximate: "Available at launch" 11 px (compendium-1440); group labels
+  "The world", "How it works" 12 px at 390 (compendium-390) Cure offered: one plain clause: set these to 14 px
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: "My Custom Content" is an underlined
+  link like the others while marked "Available at launch" (picture compendium-1440.png): either it opens a page ...
+  Cure offered: one plain clause: draw it without the link line until it opens
+- R3 Labels stay in place: NOT MET. Seen: the one field is labelled only by its placeholder "Search the whole
+  Compendium" (field label empty) (compendium-1440) Cure offered: one plain clause: print "Search" above the field
+ON A SECTION OF THE COMPENDIUM AS REBUILT:
+- W5 One word for one thing: PARTLY. Seen: catalogue: "Alehouse" (Hamlet) and "Ale house" (Village) ; "Local fence"
+  and "Fence (word of mouth)" ; "Brothel (red light district)" and "Red light ... Cure offered: "Ale house" becomes
+  "Alehouse"
+- W6 Plain words, no machinery: PARTLY. Seen: frame: "Each entry rolls a base chance shifted by the matching priority
+  slider band; a Core entry always generates." ; "Every institution the ... Cure offered: becomes "Each entry has a
+  base chance, raised or lowered by its priority slider. A Core entry always appears."
+- W7 One way of capitals for each kind of element: PARTLY. Seen: frame in sentence case: "Search this section",
+  "Back"; catalogue exceptions: "Druid Circle", "Elder Grove Council", "Warden's Lodge" ... Cure offered: "Druid
+  Circle" becomes "Druid circle"
+- C1 Every control names its act or its destination: PARTLY. Seen: "Back" names no destination
+  (compendium-section-1440) Cure offered: "Back" becomes "Back to Compendium"
+- C5 No control is a picture alone: PARTLY. Seen: "button:button NO-WORD Cure offered: other
+- O5 A heading and a control each read alone: PARTLY. Seen: "Back" does not read alone (compendium-section-1440) Cure
+  offered: as C1
+- R1 No small or faint text: PARTLY. Seen: approximate: "Back" 11 px (compendium-section-1440); at 390, 1004 runs
+  under 14 px: every entry's "Size" and the labels "Priority slider", "Backing", ... Cure offered: one plain clause:
+  keep entry labels at 14 px on a phone
+- R3 Labels stay in place: NOT MET. Seen: the one field is labelled only by its placeholder "Search this section"
+  (compendium-section-1440) Cure offered: one plain clause: print "Search" above the field

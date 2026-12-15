@@ -1,0 +1,80 @@
+STRICT D, THE GALLERY: the unit's file (the twentieth chair; read with `START-STRICT-PASS.txt` beside it, which binds
+you word for word; written 08:34 UTC on 2026-12-15)
+
+WHOSE: the builder that holds `lane/site-page-gallery-2026-12-08`, the seat in place or its successor. IT IS THAT
+BUILDER'S NEXT UNIT once the lane's merge with the join is pushed, before the start file's units for the page's form,
+which stand after it.
+
+YOUR SURFACE: `/gallery`, signed out and signed in; every collection page under it; the filters, folded and unfolded,
+with values applied and with none; the line of applied values; a card and every state of it; a search that finds
+nothing; the maps' side. NOT YOURS: a shared settlement's own page; the dialog that shares a settlement to the
+Gallery, which opens on a settlement's page. Your files as your lane's start file names them. FOUR OF THEM WERE ALSO
+CHANGED ON `lane/look-site-2026-12-14` (`GalleryFilterShell.jsx`, `GalleryMapsSidebar.jsx`, `GallerySidebar.jsx`,
+`GalleryTopbar.jsx` under `src/components/gallery/`): a meeting, named for the joiner.
+
+HELD on your surface (the common file's section D): any line that says who can see a shared settlement or what a share
+shows. Listed, drafted, not built.
+
+RULED ALREADY (T-49 points 3 and 4), and built by you:
+(a) Sentence case on every heading and control: "Settlements at war", "Founding settlements".
+(b) The act that brings a settlement into the reader's Library is "Copy"; out: "fork", "gallery import", "take one".
+   The act on a card is "Open"; out: "Visit".
+(c) The thing is a settlement; out: "world", and "town" where no size is meant.
+(d) A search that finds nothing says so in one sentence and offers one act (T-48 point 3 (f)).
+(e) A control on a card names that card's settlement in its spoken name.
+
+YOUR CLOSE LINE is your seat's own, as your start file has it.
+
+THE READ'S ROWS FOR YOUR PAGES (T-49 point 2): what the chair's readers, who built none of it, marked on your surface
+against the fixed tests, each row a test, its verdict, what was seen and the cure the reader offered. THEY ARE A FLOOR
+AND NOT YOUR TABLE: every row is answered in your table by its test's letter (cured, or left with the reason in a
+line), and your table goes on to every line they did not name. A reader's cure is an offer: the two tests of the
+common file's section C decide the word. Where a row touches a held kind or a settlement's page, the common file's
+sections A and D stand over it.
+ON THE GALLERY AS REBUILT:
+- W5 One word for one thing: PARTLY. Seen: "Settlements other DMs have shared" / "Be the first to publish one" / "0
+  public settlements" ; "Settlements" / "dossier" / "tile" (gallery-1440) Cure offered: "Be the first to publish one."
+  becomes "Be the first to share one."
+- W7 One way of capitals for each kind of element: PARTLY. Seen: terrain options in Title Case: "Rolling Hills",
+  "River Valley", "Plains / Farmland", "Forest / Woodland", "Desert / Arid"; magic options in lower ... Cure offered:
+  "Rolling Hills" becomes "Rolling hills"; "none" becomes "None"
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: "Click a tile to read its dossier." while
+  the page shows no tiles (gallery-1440) Cure offered: becomes remove
+- C4 One chief act a view: PARTLY. Seen: two "Forge your own" on one screen, one filled at top right and one outlined
+  in the empty state (picture gallery-1440.png) Cure offered: one plain clause: keep one of the two
+- C5 No control is a picture alone: PARTLY. Seen: "button:button NO-WORD Cure offered: main
+- C6 The same act carries the same word everywhere: PARTLY. Seen: "shared" and "publish" for one act (gallery-1440)
+  Cure offered: as W5
+- O5 A heading and a control each read alone: PARTLY. Seen: filter heading "Surface" does not say what it filters
+  ("Importable", "Has image", "Curated only") (gallery-1440) Cure offered: "Surface" becomes "Features"
+- R1 No small or faint text: PARTLY. Seen: approximate: "Forge your own" 12 px; "x" 13 px (gallery-1440); filter heads
+  12 px at 390 (gallery-390) Cure offered: one plain clause: set these runs to 14 px
+- R3 Labels stay in place: PARTLY. Seen: search field: placeholder "Search settlements", no field label; sort has no
+  visible label (gallery-1440) Cure offered: one plain clause: print "Search" above the field
+ON A COLLECTION PAGE AS REBUILT:
+- W5 One word for one thing: PARTLY. Seen: "Public settlements published" / "Share one" ; "Settlements" / "The Most
+  Alive Worlds" ; "Thorp Settlements" (gallery-hub-1440) Cure offered: "Share one to found this collection." becomes
+  "Publish one to found this collection."
+- W7 One way of capitals for each kind of element: NOT MET. Seen: h1 "Settlements at War"; links "Plains Settlements",
+  "Riverside Settlements", "Metropolis Settlements", "The Most Alive Worlds" (Title Case) ... Cure offered:
+  "Settlements at War" becomes "Settlements at war"; "Plains Settlements" becomes "Plains settlements"
+- C4 One chief act a view: NOT MET. Seen: no control is the main one; the empty state "Share one to found this
+  collection." has no control (picture gallery-hub-1440.png) Cure offered: one plain clause: put one control under the
+  empty line
+- C6 The same act carries the same word everywhere: PARTLY. Seen: "published" and "Share" for one act
+  (gallery-hub-1440) Cure offered: as W5
+- S1 An empty page says what belongs there and what to do next, and gives the control for it: PARTLY. Seen: "No public
+  settlements here yet. Share one to found this collection." says what belongs and what to do, but gives no control
+  (gallery-hub-1440) Cure offered: one plain clause: add the control (as C4)
+- R1 No small or faint text: NOT MET. Seen: approximate: description 12 px; empty line 12 px at 3.25 to 1; "More
+  collections" and all 14 links 11 px (gallery-hub-1440) Cure offered: one plain clause: set main text to 14 px and
+  the empty line to 4.5 to 1
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: "Back to gallery" is plain bold text
+  with no box or line, unlike the underlined links below (picture gallery-hub-1440.png) Cure offered: one plain
+  clause: give it the look of a link
+ON THE GALLERY, SIGNED IN (READ ON THE JOIN; ONLY WHAT DIFFERS):
+- W5 One word for one thing: PARTLY. Seen: "unlisted" (in-gallery-1440.txt) appears beside "public settlements" and "A
+  shared dossier"; three words for whether others can see a settlement Cure offered: use one pair, "public" and
+  "unlisted", across the page
+- W10 The reader is "you": PARTLY. Seen: heading "Yours" over "My settlements only" and "My unlisted only": the reader
+  is "you", then "my" (in-gallery-1440.txt) Cure offered: "My settlements only" becomes "Only yours"

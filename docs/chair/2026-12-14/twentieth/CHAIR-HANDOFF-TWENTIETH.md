@@ -4855,3 +4855,342 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     LANDING 9, SITE-PAGE GALLERY 8, SITE-PAGE COMPENDIUM 11, LOOK SITE 4, DRAFT ACTIONS 3, LOOK PANELS 3, and every
     successor on their lanes and on `lane/look-panels-b-2026-12-15`. DOSSIER GROUND 4, PLAYERS GAIN BUILD 5 and the
     names' lanes are not bound by them: they print no line of the app's own.
+- **T-49 THE OWNER ORDERS A STRICT PASS OVER EVERY SURFACE BUT A SETTLEMENT'S PAGE, EVERY WORD THE BEST WORD AND
+  EARNING ITS PLACE: THE READ CLOSED; THE RULINGS, THE ONE LIST AND WHAT A PAGE LEAVES OUT; TEN UNITS; THE FADE IS
+  JUDGED ON THE NEW PAGE ONLY; THE HEADER'S FIRST WORD; FOUR STOPS RULED; FIVE CLOSED AT THEIR LINES; THE OWNER'S
+  CORRECTION: THE NEW LOOK BUILT AND MERGED WHOLE FIRST, THEN THE PASS, THEN THE REST; THE JOIN RESTARTED WITH FOUR
+  JOINERS (written 08:34 UTC on 2026-12-15).**
+  - 1. THE OWNER'S WORDS SINCE T-48, verbatim, each answered in chat in full. Where he names the maker of the most
+    spare of well-made products, the name stands in square brackets (N-90).
+    - (a) At about 07:30 UTC: "so what did the research reveal and what does is say about our site?" and "also note
+      what [the maker] intentionally omits and not just what it accepts, if you were [the maker], how would you change
+      the language on our landing page for example? strictly, while still on theme of our site?" ANSWERED with two
+      files in his hands: every page as built, scored (point 2), and the landing old beside new (point 6).
+    - (b) At about 07:41 UTC, THE ORDER: "apply these rules and the appropriate rules you learend to all surfaces
+      except the dossier surfaces. be comprehensive and exhaustive". And at about 07:47 UTC, of that order: "make sure
+      every word is the best word possible and that it earns its place". Point 10 is how it is built.
+    - (c) At about 07:47 UTC: "also you faded the black bar on the old dossier view not the new one". HE IS RIGHT, and
+      point 9 says what the chair did wrong and what stands now.
+    - (d) At about 08:04 UTC, of the header's first word: "can't you repaint it to forge". Point 8.
+    - (e) At about 08:08 and 08:10 UTC: "why is joining taking so long?!" and "why was it stopped?" ANSWERED: point 12
+      (a).
+    - (f) At about 08:12 UTC: "actually you tell me what you are trying to do, what is the plan to complete everything
+      as efficiently as possible?" ANSWERED with a plan in five steps, the join first. He corrected its order at once:
+    - (g) At about 08:20 UTC, THE CORRECTION: "i'll correct one thing. finish the site change first then everything
+      else" and "as in build and merge the new site looks completely, apply the lessons from [the maker] exhaustively,
+      then build everything else"; and "now why is it taking so long to redesign the website?" ANSWERED: point 12. At
+      about 08:30 UTC: "have you applied teh [the maker] lessons?" and "okay but also just answer me this
+      comprehensively in laymans terms and thorougly, where are we at on the redesing from building to merging and all
+      the other stuff i asked you to do with it all?" ANSWERED in full: point 13.
+  - 2. THE READ OF EVERY PAGE AS BUILT (T-47 point 7; T-48 point 4) IS CLOSED. Its files stay off the record; its
+    fruit is points 3 to 7 and the rows at the foot of each unit's file (point 10).
+    - (a) SEVEN READERS, helpers of the chair that built none of it: five on a group of pages each, one on the eight
+      rebuilt pages at their lanes' own tips, and a second, blind reader on five pages. FIFTY pages and parts, 42
+      tests each where the test applies: 1,074 verdicts; MET 623, PARTLY 361, NOT MET 90.
+    - (b) HOW FAR A VERDICT HANGS ON ITS READER: the second reader gave the same verdict as the first on 151 of 168;
+      where both scored, 93 of 105 the same, 12 one step apart, NONE opposite.
+    - (c) STRONG, nearly everywhere: no "we" on a working page (41 of 45 pages); no apology, jest or exclamation in a
+      fault (21 of 22); short controls that name their act (38 of 43); a first act that needs nothing read (21 of 23);
+      an account asked for only when it is needed (8 of 9).
+    - (d) WEAK, nearly everywhere: small and faint writing (met on 9 of 46; not met on 21); one thing under several
+      names (met on 4 of 49; not met on 13); one act under several words (9 of 32); a thing said twice (18 of 47);
+      mixed capitals within a kind of element (18 of 50); the machinery's words (14 of 38).
+    - (e) NINE CLAIMS OF THE READERS THE CHAIR CHECKED ITSELF against the pages and the code, AND ALL NINE HOLD: the
+      larger pack's printed saving is one above what its prices give; the badge of rank on the plans' page as it
+      stands on the join; no renewal's line beside the buying control there (the rebuilt page has one); the Refunds
+      address serving the Terms' text under the Terms' heading; the Guide naming a control by words the screen does
+      not print; the Roadmap's word for a part being built differing from the word used elsewhere; "Forge again"
+      replacing a draft with no question; the landing's lower sections not mounted on a phone, by a decision the code
+      records; the header's capitals differing from the pages'.
+    - (f) THE REBUILT PAGES, met, partly, not met: the plans' page 11, 16, 3; the Gallery 18, 9, 0; a collection page
+      19, 4, 3; the landing 10, 10, 5; Create's first visit 13, 11, 1; the Compendium's first page 18, 4, 2; a section
+      of it 15, 7, 1.
+  - 3. THE RULINGS BY CLASS, each told to the owner, each his to strike. THEY BIND THE STRICT PASS.
+    - (a) ONE FLOOR OF LETTERS: a sentence at 14 px or larger, and a page that is read at 16 (the site's roadmap's
+      decided item 5 stands); a small capitals label at 12 or larger, as the look's samples have theirs; nothing under
+      12. THE QUIET TEXT is darkened until it reads 4.5 to 1 on its ground, ON THE SITE'S PAGES; a settlement's page
+      keeps its own scale.
+    - (b) ONE WORD FOR ONE THING: point 4.
+    - (c) Sentence case on every heading and control (T-48 point 2 (a)); a small capitals label stays a label.
+    - (d) The second saying of a fact is cut.
+    - (e) The machinery's words become plain words or go.
+    - (f) A control with no word prints one ("Close", T-46 point 7). KEPT, by the owner's order: the floating scroll
+      controls. KEPT, by the chair's call, his to strike: the "?" mark of a small note.
+    - (g) Every field has a label that stays when the field is typed in.
+    - (h) Every empty page says what belongs there and offers one act.
+    - (i) A tab's word and its page's heading are the same word.
+    - (j) The Guide names a control exactly as its page prints it, and a guard holds the two equal.
+    - (k) The Roadmap's entries bear their dates.
+    - (l) FOUR THINGS THE READERS MARKED AND THE CHAIR LEAVES, the owner's to strike: "Forge again" asks nothing; a
+      visitor with no account is not asked before leaving a draft (a recorded decision); on a phone the landing shows
+      its first screen alone (a recorded decision); the "?" mark and the scroll controls keep no word.
+  - 4. THE ONE LIST: one word for one thing across every page the pass reaches. Where such a page names a control of a
+    settlement's page, it names it as that page prints it today.
+    - (a) THE ACT IS "FORGE": the forms' control reads "Forge a settlement"; the quick control says the picked size's
+      word ("Forge a town" where a town is picked). Out: "Generate", "Forge a draft", "Generation failed".
+    - (b) THE THING MADE IS A "SETTLEMENT" (out: "world", and "town" where no size is meant); its page and its file
+      are a "DOSSIER"; not yet saved it is a "DRAFT" (a draft is "discarded", never "cleared"); saved it is a "SAVED
+      SETTLEMENT" (out: "save" and "saves" as names of things, "slot"). A settlement has a "SIZE"; the smallest is a
+      "Thorpe".
+    - (c) A "PLAN" (out: "tier"): Wanderer, Cartographer, Founder; a line that invites says "a free account" (out:
+      "Free" where a plan's name belongs, "PREMIUM"). A Founder holds a "CHAIR" (out: "seat", "Founder Charter"). THE
+      AI's part is "THE SURVEYOR", its unit of work a "TASK", paid in "CREDITS", its act on a settlement "NARRATE"
+      (out: "The Voice", "The Narrative Layer", "narrative credits").
+    - (d) "SIGN IN" and "SIGN OUT" and no other pair; "CREATE ACCOUNT"; "RESET PASSWORD" (out: "Forgot password?" and
+      its kin); "CONFIRM YOUR EMAIL"; the Account's section is "Security" as its tab says; "SUPPORT" (out: "Customer
+      Support").
+    - (e) A part being built is "UNDER DEVELOPMENT" (out: "Building"); "Exploring" stays. "CANONIZE" (out: "Mark
+      Canon").
+    - (f) "COPY" brings a settlement into the reader's Library (out: "fork", "gallery import", "take one"); "OPEN"
+      opens one (out: "Visit"). "DELETE" destroys and "REMOVE" takes out of a list. "FORCE" and "EXCLUDE" are the two
+      acts on an institution (out: "Guarantee", "forbid").
+    - (g) "TRY AGAIN" and no other form of it; "RELOAD" (out: "Refresh"); "GO TO" with the name. The page for the
+      table is the "DM SCREEN".
+    - (h) One spelling in the app's own lines, the American one. A settlement's own prose keeps its own.
+    - (i) THE PAGE IN THE HEADER: point 8.
+  - 5. WHAT A PAGE LEAVES OUT, a rule for every page the pass reaches, drawn from what the maker's own pages leave out
+    on purpose. LEFT OUT: a second act on a first screen, and on it an act the header already offers; a paragraph on a
+    first screen; a form, a box that asks for an address or anything that pops up inside a page's content; a sentence
+    that describes the page or the screen, and a cue to scroll; a word of the machinery; an instruction on a selling
+    page; a badge of rank and a grid of what a plan lacks; a fact a second time; the app as "we", "please", an
+    apology, a jest. NEVER LEFT OUT, though the maker's pages leave them out: the sum charged and its renewal beside
+    the control that buys; the date on a change; one plain way to say no.
+  - 6. THE LANDING'S STRICT FORM, written by the chair and shown to the owner old beside new. Its forty lines are in
+    `prompts/STRICT-A-LANDING.txt`: 9 kept, 25 rewritten, 5 gone, 1 held; the app's own words on the page fall from
+    about 600 to about 250; the sample settlement and its twelve weeks are not touched; the theme stays.
+    - (a) HELD FOR THE OWNER, and built by no one before his word: the promise about the AI (it must stay exactly
+      true), and any price on the landing's plan cards.
+    - (b) KEPT BY THE CHAIR against the strictest reading, his to strike: the Realm's chapter, with its words cut,
+      though the part is marked as under development.
+    - (c) THE CHAIR PUT ITS OWN LINES TO THE OWNER'S TWO TESTS AND SEVEN FAILED, corrected before any is built and
+      told to him: a limit put back as one short line, because its cut made the heading above it untrue of a visitor
+      with no account; "town" twice, where the sample is a village; the three lines of the plain record, which had
+      flourishes the chair invented, now the exact facts; one British spelling; one instruction on a selling page; two
+      words that earned nothing.
+  - 7. THE MONEY AND LEGAL LINES THE READ FOUND, RULED ONE BY ONE (T-47 point 2 (c)).
+    - (a) THE BADGE OF RANK GOES and stays gone: nothing has been sold, and a claim is not made before it is true.
+    - (b) NO SAVING IS TYPED BY HAND: where one is printed it is worked from the two prices beside it by the page's
+      own code and rounded down; by the pack prices printed, the larger pack's is 33 in the hundred.
+    - (c) THE RENEWAL'S LINE of the rebuilt plans' page STAYS as it is: it agrees with the Terms.
+    - (d) THE REFUNDS ADDRESS opens at the Terms' own heading on refunds and cancellation; no legal word changes.
+    - (e) The two addresses that confirm an e-mail print one heading and one failure's line; the wording goes to the
+      owning builder by message.
+    - (f) The purchase on a settlement's page is a settlement's page's and is not built by this order.
+  - 8. THE HEADER'S FIRST WORD. THE CHAIR CORRECTS ITS OWN WORD TO THE OWNER (rule 18): it told him the header's first
+    link would read "Forge". THE HEADER'S SIX WORDS ARE PAINTED INTO ITS PICTURE
+    (`public/brand/arrow/arrow-strip.webp`; the live text is a hidden name for a reader's device and the phone's bar),
+    and the pictures are the owner's. He answered: "can't you repaint it to forge".
+    - (a) THE CHAIR'S READING, told to him: YES, BY HIS OWN RULE FOR THAT PICTURE, which
+      `src/components/nav/arrowGeometry.js` records in his words: never an imitation, only pieces of the painting
+      copied, cut and pasted. All five letters stand in the painting in the same lettering (two in the logo's plate,
+      three in the six words), and the painting's own plain wood covers the old word.
+    - (b) A helper of the chair composes it OFF THE RECORD AND OFF EVERY LANE. THE OWNER IS SHOWN IT OLD BESIDE NEW
+      BEFORE ANY BUILDER TOUCHES THE FILE. If he takes it: the picture's file and the pins that hold its bytes and its
+      columns move in one unit, signed by the chair as a move; the hidden name and the phone's bar say "Forge"; THE
+      ADDRESS `/create` STAYS.
+    - (c) UNTIL THEN the page in the header is "Create" and the act's word is "Forge" (point 4 (a)); unit J does not
+      touch the painting.
+  - 9. THE FADE (T-46 point 3).
+    - (a) THE TRIALS RULED. DOSSIER GROUND 4's unit 3 stood at `a4c3819071f9a03285d1c8f2312164c496b785de`: sixteen
+      pictures and a table, nothing under `src` moved. THE PAPER as it chose: 95 px at a side on both kinds of page,
+      one eased profile for every row, the reading page's flat paper 36 px outside its text, the veil not moved. THE
+      DARK BARS with two changes: the dark never stands on the bare picture (each end dissolves inside the paper's
+      band and is gone by the paper's half-strength line); the head does not read as a ruled line (about 28 px deep,
+      its half-strength line wandering at least 10); the foot's 14 px melt stays and the cast shadow leaves. THE PINS
+      of the two reading pages' masks move, signed by the chair as a move, for the one signing. The footer's strip
+      last and apart.
+    - (b) THE CHAIR'S FAULT, named (rule 18). It sent the owner four of those trial pictures. THEY SHOWED THE OLD
+      PAGE: the fade's lane holds the new frame (the box, the equal bands) and none of the rebuilt tabs, and the saved
+      page's old head strip. The owner's standing word is that he is shown the new page only, and the picture rule
+      (T-32 point 3) already forbids a lane's own tree as his picture. THE BARS' FILES ARE THE NEW PAGE'S OWN
+      (`src/components/organic/DossierBar.jsx` with `dossierBar.css`, and
+      `src/components/generate/WizardOutputToolbar.jsx`; `DossierHeaderRow.jsx`, which the chair's record named, is
+      mounted nowhere), so the work stands; BUT IT HAS NOT BEEN SEEN ON THE NEW PAGE AND IS NOT CALLED RIGHT.
+    - (c) RULED: THE FADE IS JUDGED ON THE NEW PAGE ONLY. After each push of the fade's builder the chair joins that
+      lane into its own preview, which holds the rebuilt tabs, looks, and rules by that look. NO PICTURE TAKEN ON A
+      LANE'S OWN TREE GOES TO THE OWNER, the fade's included.
+    - (d) DOSSIER GROUND 4 CLOSED AT ITS LINE WITH A STOP at `1f09049d98e5ec855934db4eeebee7218cd6f7de`. BUILT, its
+      step (i): the generator's one eased profile and the 95 band on every row; the reading page's flat paper; the two
+      pins moved as signed; red first, 10 of 10; its plant 13 red, out, equal. ITS FIND: the trialled profile never
+      reached full paper or none (a residue under 3 in the hundred at each end); cured, so that the core is exactly
+      paper and the band's outer end exactly nothing, AT A COST: the ramp between a tenth and nine tenths is 27 px at
+      its narrowest and 41 at its mean, where the trials had 44 and about 60, and its steepest step is steeper than
+      the old band's. NOT RULED YET: the chair looks at it on the new page first (point (c)); a gentler profile is the
+      successor's on the chair's word.
+    - (e) ITS KEPT STOP, RULED: the bookmarks' box in its 30 px band fails its own case under the one profile (its far
+      side reads straight). THE BOX KEEPS ITS OWN OUTLINE AND TAKES THE EASE ALONE: the owner ordered its border
+      organic and not straight, and its case is not weakened.
+    - (f) NOT BUILT, its successor's (DOSSIER GROUND 5, `START-DOSSIER-GROUND-5.txt`): THE BARS FIRST, as (a) rules
+      them; then the box as (e) rules it; the footer's strip apart; its start file's later units.
+    - (g) THE SAVED PAGE'S HEAD STRIP (the line "Back to list", the name, the states) repeats the dark bar and draws a
+      ruled line across the picture. RULED TO LEAVE, told to the owner: what it alone holds moves into the bar or the
+      box, its words as they are printed today; its test's pin moves with it, signed then. A change of the frame's
+      form, not of words: it is the draft actions' lane's, after its present units.
+  - 10. THE STRICT PASS: HOW THE ORDER OF POINT 1 (b) IS BUILT.
+    - (a) THE CHAIR'S READING, told to the owner, his to strike. IN: every page and part but a settlement's page: the
+      landing, the plans' page and the page after a purchase, Create before a settlement is made, the Gallery, the
+      Compendium's frame, the Library, the DM Screen, the Account, the sign-in's family, About, the Founders' page,
+      the First hundred, the Roadmap, the Guide, the legal pages' frames, the header's live words, the footer, every
+      error and every empty page. OUT, AND NO WORD OF THEM CHANGES BY THIS ORDER: a settlement's page in every form
+      (its bar, its box, its tabs, its dialogs, its card of next steps, its print); the map and the Realm's closed
+      door; a settlement's own prose and names; the catalogue's entries; the mail. NOT REACHED BY THE OWNER'S LEAVE TO
+      BUILD AT ONCE: the five held kinds (T-47 point 2 (c)), ruled by the chair line by line.
+    - (b) T-48 POINT 6 IS NARROWED BY IT. DRAFT ACTIONS 3's plain pass over the box, the bar and the card of next
+      steps IS WITHDRAWN (told by message). LOOK PANELS 3 changes no word of a shared part that a settlement's page
+      prints. What the owner's earlier orders built on a settlement's page stands.
+    - (c) THE METHOD is `prompts/START-STRICT-PASS.txt`: the whole table of every line in every state, made first; THE
+      OWNER'S TWO TESTS ON EVERY WORD, the kept lines first (it earns its place; it is the best word); every line
+      exactly true, and no claim widened to make it shorter; the theme kept; the held kinds listed, drafted and not
+      built; what a page leaves out; the letters' floor on the surface's own styles; A SECOND PEN, one helper of the
+      builder's own that wrote none of it and challenges every kept word; then the build at once, pins moved with
+      their strings and listed for the one signing; one message, which asks nothing.
+    - (d) TEN UNITS, each with a file under `prompts/` that names its surface, its lane, what is ruled for it already
+      and, at its foot, the read's rows for its pages as a floor: A THE LANDING, B THE PLANS' PAGE AND THE PAGE AFTER
+      A PURCHASE, C CREATE, D THE GALLERY, E THE COMPENDIUM'S FRAME, each on its site page's lane of 2026-12-08
+      (`STRICT-A-LANDING.txt`, `STRICT-B-PLANS.txt`, `STRICT-C-CREATE.txt`, `STRICT-D-GALLERY.txt`,
+      `STRICT-E-COMPENDIUM.txt`); F THE LIBRARY AND THE DM SCREEN on `lane/look-site-2026-12-14`
+      (`STRICT-F-LIBRARY.txt`); G THE ACCOUNT AND THE SIGN-IN'S FAMILY on a new lane cut from that lane's tip
+      (`STRICT-G-ACCOUNT.txt`; security class; its rows by message alone); H ABOUT, THE FOUNDERS, THE FIRST HUNDRED,
+      THE ROADMAP, THE FEEDBACK DIALOG AND THE LEGAL PAGES' FRAMES (`STRICT-H-ABOUT.txt`), I THE GUIDE
+      (`STRICT-I-GUIDE.txt`) and J THE SHELL, THE APP'S OWN ERRORS AND THE GUARD OF THE ONE LIST
+      (`STRICT-J-SHELL.txt`), each on a new lane at the join's pushed tip.
+    - (e) WHOM IT BINDS: every successor on a site page's lane, its first unit after its base and in place of the
+      plain pass (the RESUME PLANS of Create's lane and of the landing's say so, or point to T-46 to T-48, which this
+      entry replaces for them); AND IT IS SEATED ONLY AS POINT 12 (b) ALLOWS.
+    - (f) THE ORDER OF PLACES is point 12 (h).
+    - (g) TWO GUARDS come with it: unit J's walker, which refuses a retired word of point 4 outside a settlement's
+      page's files, and unit I's, which holds the Guide's quoted controls to the words the app prints; each with a
+      register that only shrinks and is empty at the join.
+  - 11. STOPS RULED AND NEWS OF THE BUILDERS.
+    - (a) LOOK PANELS 3. Its base: gates green. THE FIRST PAINT'S CURE TRIED ONCE (T-48 point 5 (c)): raw 1,307,899
+      against the base's 1,307,895, not under; gzip 411,410 against 411,406; Brotli 344,428 against 344,462: TO THE
+      ONE SIGNING'S LIST, as ruled, with its cause, WHICH IT CORRECTED: the shared dialog is a lazy chunk of its own
+      and not in the first paint; one lazy page's list of preloads gains one index, four bytes; no first-paint code
+      changed. THE QUOTATION'S PART BUILT (the look's sample's form: the quotation in the reading face at the detail
+      size, the byline upright, the note's stripe gone; no word moved). ITS STOP, kept stop 4: the devices' counter
+      shows six lines more, one size more on Crisis, People, Power and Traditions IN THEIR OLD FORMS ON ITS TREE,
+      because the counter cannot resolve the kit's size token. RULED: PUSHED AS IT IS; NO STORED CEILING MOVES AND
+      NONE IS TAKEN AGAIN; the six lines listed for the one signing; THE JOINER MEASURES ON THE JOINED TREE, where
+      those tabs stand rebuilt, and a rise there is a stop there. Then the card's lettering guard, and its close.
+    - (b) THE CHAIR CORRECTS T-48 POINT 5 (b) AND (c): LOOK PANELS 2 closed at
+      `86b272dabe169f84721ac1b2e52863a5577e079c`, one commit of its STATE above the tip the chair named, and LOOK
+      PANELS 3 went on from there on the chair's word, having stopped at its seating's first point as it should.
+    - (c) SITE-PAGE GALLERY 8, STOPPED AT ITS MERGE'S GATES (N-141 point 1 (b)): one security case red in the merged
+      tree's whole run and green in the join's, green alone three of three on each tree; the merged tree differs from
+      the join in the Gallery's own files and one case outside the security folder. RULED: the folder whole twice more
+      on each tree; THE MERGE IS PUSHED only if both merged runs show the join's own two alone, or the case is red on
+      both trees in a whole run and green alone on both (T-43 point 3); red again on the merged tree and green at the
+      join, THE STOP STANDS and nothing is pushed. The case by a label only in any file.
+    - (d) SITE-PAGE CREATE FIRST 7: its merge and gates pushed at `6b15a76afef847aacdd92d99d8cee5b13b6744b2`, seven
+      conflicts tabled; the reds equal the join's by name in the lint folder (65), the design folder (8) and the
+      security folder (2). ONE LINE STOPPED AND SETTLED BY ITS OWN READING, WHICH THE CHAIR CONFIRMS: a member's
+      heading over the one control, words of the owner's of 2026-12-09, leaves, since the line under it says the same;
+      pushed at `7354eed63e83`. THE OWNER IS SHOWN IT AS WORDS OF HIS OWN STRUCK, his to put back. For the one
+      signing: two snapshots, the first paint's rise of 52 bytes raw with its cause, two counts. It closes at its
+      line; the pass is its successor's first unit.
+    - (e) DRAFT ACTIONS 3: its unit 2 pushed at `e1cbd700d268a436625204499fc2dc1425dea82a`: the bookmarks' lane
+      merged, one conflict; twelve unit files 189 of 189; three meetings in the browser's cases, two cured, one left
+      red and named for its unit 3 (the box on the right at 1,920 meets the card of next steps); the first paint's raw
+      figure equal.
+    - (f) LOOK SITE 4 CLOSED AT ITS LINE WITH A STOP at `2b0b9a25c2da7c210e3ffed02516a642896f8c40`. BUILT: its unit 2
+      and finds (a) to (d); find (d), for the owner's veto: the sheet's two tabs in sentence case ("Sign in", "Create
+      account"), the tests that found the action by its words alone re-aimed by form, no assertion changed. THREE
+      CEILINGS FELL: the kill list's rounded corners 47 to 46, its tinted inks 152 to 150, its tinted callouts 156 to
+      154. NOT BUILT, its successor's: the route's error box, the five steps' box, its table, its pictures, the
+      close's whole runs.
+    - (g) THE FIVE SITE PAGES' LANES, EACH WITH THE JOIN'S TIP MERGED BY ITS OWN BUILDER. CREATE'S: SITE-PAGE CREATE
+      FIRST 7 CLOSED AT ITS LINE at `f18390c74172b040ad2f70a28b0dff2ad6680fa1`; its unit 4 in part (the arrow sign
+      after "Create free account" cut, its pins re-aimed); four browser cases red at its tip, which it lays to the
+      join's own rename of the hero's name and leaves to its successor to confirm; words moved for the owner's veto:
+      the member's heading gone, the Founding Worlds' deck gone, that arrow sign gone. THE LANDING'S: SITE-PAGE
+      LANDING 9 CLOSED AT ITS LINE at `fda9c95aebd60575504f16d43727226b111bc445`, its merge at
+      `b8f99c5a07312c97251a2eb2e84b7c01305e2c0f` with five conflicts tabled; its unit 4 built (the chevron gone; for a
+      member neither "No account needed" line is drawn); one line took "simulator" for "engine" by the guard; three
+      rows left for the chair's word, which the pass's unit A takes up. THE PLANS' PAGE'S: its merge pushed at
+      `5eda3601bce2f7ddc1cc48d4db0746177109f50c`, six files met by the rule of sides, one case of the join's re-aimed
+      on T-25 point 2's four conditions; its tip `271e702582177067f5a49847e9417da919f9d723` when read; closing. THE
+      GALLERY'S at its ruled runs (c). THE COMPENDIUM'S merge made and its reds being classed.
+    - (h) DRAFT ACTIONS 3 CLOSED AT ITS LINE at `95470754361c18e2f705ec1cf2387ac4c27536ab`: its unit 3 built (the card
+      of next steps at the opposite corner when the bookmarks stand at the right, red first at three widths; the first
+      paint's compressed figures fall, for the one signing; signed by the seat: the corner follows the setting from
+      1,024). NOT BUILT: its unit 4, the pictures, the close.
+    - (i) LOOK PANELS 3 pushed as ruled (a); its tip `e887d7a3e82d08ff94f0a4ba5af252f14c2bce82` when read; the card's
+      lettering guard and its close follow.
+  - 12. THE OWNER'S CORRECTION, AND THE JOIN RESTARTED: THE NEW LOOK IS BUILT AND MERGED WHOLE BEFORE ANYTHING ELSE.
+    - (a) THE CHAIR'S FAULT, named to him (rule 18). At T-38 point 2 (b) it read his "build everything so that hte
+      only thing missing is joining" as: every place to a builder, a joiner only when no building unit is ready. It
+      told both joiners to finish and close, AND FOR ABOUT FIVE HOURS NOTHING WAS JOINED, while about thirty lanes
+      stood built. His sentence did not say to stop joining. T-38 POINT 2 (b) IS WITHDRAWN. Told to him also, as the
+      causes of the redesign's length, all the chair's: the look built as thirty lanes and not joined; parts built
+      more than once because he was shown a picture only after the build (the bookmarks three times, the width twice,
+      the fade twice); a builder's short line and the chair's long start files; two cases of the security folder that
+      redden under load, at which the chair's rule stopped a merge each time, and one batch lost; the last tab chained
+      behind the rumors' work.
+    - (b) HIS ORDER NOW, in his words of point 1 (g): FIRST the new look built and merged whole (every tab of a
+      settlement's page, its frame, its bars' fade, every page of the site); THEN the strict pass of point 10; THEN
+      everything else. THE CHAIR'S READING, told to him, his to strike: every joiner goes on the look; no lane of
+      names, of rumors, of the players' gain or of the veil is merged by anyone until the look stands joined; no seat
+      is given a unit outside the look while a unit of the look waits for a place; A UNIT OF THE STRICT PASS IS SEATED
+      ON A SURFACE ONLY WHEN THAT SURFACE'S LOOK STANDS JOINED, and where point 10 (d) names a new lane it is cut at
+      the join's pushed tip of that hour.
+    - (c) FOUR JOINERS ON ONE START FILE (`prompts/START-JOIN-LOOK-FIRST.txt`), grouped by the chair's measure of the
+      lanes (which lane lies whole within which; which lanes change the same files). GROUP A, the join itself (FIFTH
+      JOIN 13): the second joiner's pushed group, the lost batch made again, Economics and Power, then each other
+      group in one merge. GROUP B, the tabs' look (FIFTH JOIN B 2, on the second joiner's branch). GROUP C, the frame
+      (FIFTH JOIN C 1, on the new `lane/fifth-join-c-2026-12-15`): the ground's lane and the draft actions' lane, the
+      bookmarks' lane lying whole within both. GROUP D, the site's pages (FIFTH JOIN D 1, on the new
+      `lane/fifth-join-d-2026-12-15`). THE MEASURE: no lane of one group shares more than six files with a lane of
+      another.
+    - (d) THREE RULES OF THE METHOD CHANGE, each the chair's, each told to the owner, each his to strike. (i) A BATCH
+      IS AT MOST THREE MERGES AND IS PUSHED AT ONCE when its one security run is read. (ii) A CASE OF THE SECURITY
+      FOLDER RED AT A BATCH'S TIP, NOT ONE OF THE JOIN'S OWN TWO, IS READ TWICE MORE BEFORE IT STOPS A BATCH: its file
+      alone three times, and the folder whole once with the runner held to one worker. Green in both, it is the case's
+      own wait under load: the batch is pushed and the case named to the chair by its label. Red in either: N-141
+      point 1 (b) as it reads. NO TEST IS CHANGED, SKIPPED OR GIVEN MORE TIME, AND NO TREE WITH A NEWLY RED SECURITY
+      CASE IS PUSHED ANYWHERE. T-43 point 3 stands beside it. (iii) A COLLISION UNDER `src` BETWEEN TWO LANES OF THE
+      LOOK IS THE JOINER'S TO SETTLE BY A RULE (both sides kept; the form is the lane's whose tab or page the file is)
+      and is listed old beside new. A collision under the security folder, under `supabase`, in a file that composes
+      what a shared, a public or a players' page shows, or in a file of generation or of the economy STAYS A STOP.
+    - (e) THE CHAIR'S READ BEFORE A MERGE. A lane of the look whose builder said at every push that no line under the
+      security folder changed is named to a joiner on its builder's close: the joiner's gates and the chair's look on
+      its preview are its read. THE CHAIR'S OWN READ, removed lines masked, STAYS for every security-class lane of
+      another kind; none of those is in the four groups. What a builder listed for the chair's signing (a first
+      paint's figure, a count, a pin moved as a move) is signed at the one signing and holds no merge.
+    - (f) THE LAST TAB IS UNCHAINED. T-42 point 10's chain is withdrawn for the look: by the chair's measure the
+      rumors' lane changes no file of the tab's own. LOOK WORLD B 3 builds Rumors and News in the new look now, as its
+      lane holds the tab (`prompts/START-LOOK-WORLD-B-3.txt`). The players' gain's control comes into the built tab
+      afterwards.
+    - (g) PLAYERS GAIN BUILD 5 HOLDS, IDLE, WITH THREE STOPS OPEN AND UNRULED, all by label, their particulars by
+      message alone: one case of its readers red at its own tip; a rule of its start file to be read before its third
+      unit; and its meeting with the rumors' lane, where the measure does not give that lane's closing figures on the
+      merged tree, the merge held local and unpushed. NOTHING OF THAT LANE IS MERGED ANYWHERE. It is ruled under (b)'s
+      third step.
+    - (h) THE ORDER OF PLACES, from now (it replaces point 10 (f)): the four joiners; DOSSIER GROUND 5
+      (`prompts/START-DOSSIER-GROUND-5.txt`: the dark bars first, then the box); LOOK WORLD B 3; DRAFT ACTIONS 4
+      (`prompts/START-DRAFT-ACTIONS-4.txt`: its predecessor's unit 4 and the head strip of point 9 (g)); LOOK SITE 5
+      (`prompts/START-LOOK-SITE-5.txt`: its two unbuilt finds; its table is unit F's); LOOK PANELS B 3; then the units
+      of the pass as (b) allows. NO SEAT OF NAMES, OF CULTURES OR OF THE VEIL IS SEATED BEFORE THE LOOK STANDS JOINED.
+  - 13. WHERE THE LOOK STANDS, as told to the owner in full at about 08:35 UTC.
+    - (a) THE LESSONS OF THE STUDY ARE BUILT ON NO PAGE YET, told to him in those words. What stands: the study, the
+      read of fifty pages and parts, the rulings, the landing's forty lines, ten units' files. In passing: the wait's
+      forecast gone; the landing's chevron and arrow signs gone; a member is not shown "No account needed"; the
+      sheet's two tabs in sentence case.
+    - (b) THE TABS: 23 of 24 built. IN THE JOIN, four (the Overview, History, Services, Institutions). In the second
+      joiner's pushed group, five more (Plot Hooks, the Outlook, Magic, Daily Life, Traditions). On their own lanes,
+      fourteen (Foundations, the Crisis, Guidance, Defense, Relationships, Faith, War, People, Resources, Economics,
+      Power, the notes, the Chronicle, Versions). Not begun, one (Rumors and News).
+    - (c) THE NEW PAGE ON THE CHAIR'S PREVIEW, the ground's lane at its closing tip joined into it by a helper of the
+      chair (two small meetings, the generator's own check green, nothing pushed); TWO PICTURES SENT TO THE OWNER, the
+      new page only, their faults named first. THE PAPER'S EASED EDGE reads right at the sheet's right side and below
+      the box: no line, no band. THE PAPER'S RAMP (point 9 (d)) STANDS AS BUILT on that look at 1,440; no gentler
+      profile is ordered. THE BOX'S FAR SIDE AND FOOT READ STRAIGHT (point 9 (e); DOSSIER GROUND 5's unit 3). THE DARK
+      BARS ARE NOT FADED (its unit 2). THE SAVED PAGE'S HEAD STRIP STANDS (point 9 (g)) and prints "Draft" on a saved
+      settlement beside a bar that says "Saved": the strip leaves, and that mark with it. THE FOOTER'S TOP EDGE IS A
+      STRAIGHT LINE (the footer's strip, last).
+    - (d) THE SITE'S PAGES: the five rebuilt pages each on its lane with the join's tip merged by its own builder
+      (point 11 (g)); the Library, the Account, the sign-in's sheet and the Gallery's bars on the look's site lane;
+      none in the join. TWO OLDER LANES STAND BUILT AND UNJOINED, `lane/site-ground-2026-12-08` and
+      `lane/type-floor-2026-12-08` (T-45 point 1 (d)): THE CHAIR HAS NOT YET MEASURED WHETHER LATER WORK REPLACED
+      THEM, told to him as not yet checked; measured before group D closes.
+    - (e) THE HEADER'S WORD: the trial of point 8 shown to him old beside new, with its one fault named (the new word
+      a shade lighter and thinner than its neighbour); thickened before it is built, if he takes it.

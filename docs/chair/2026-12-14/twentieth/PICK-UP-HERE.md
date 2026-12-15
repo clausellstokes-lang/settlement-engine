@@ -13,7 +13,23 @@ by itself; the next chair rules on each step.
 4. Read every lane's tip by name before you rely on it, and each lane's STATE, whose RESUME PLAN stands at its foot. A
    seat of another account cannot be reached.
 
-## The seats; the newest entry of the handoff says where each stands (this table as T-48 stands)
+## The seats; the newest entry of the handoff says where each stands (the table as T-48 stands; THE BLOCK UNDER THIS HEADING IS T-49'S AND IS NEWER)
+
+**THE SEATS AS T-49 STANDS (written 08:34 UTC on 2026-12-15; newer than the table beneath).** THE OWNER'S ORDER NOW
+(T-49 point 12): FIRST the new look built and merged whole; THEN the strict pass over every surface but a settlement's
+page (T-49 point 10); THEN everything else. FOUR JOINERS on one start file, `START-JOIN-LOOK-FIRST.txt`: FIFTH JOIN 13
+on `lane/fifth-join-2026-12-13` (group A, the join itself); FIFTH JOIN B 2 on `lane/fifth-join-b-2026-12-15` (group B,
+the tabs' look); FIFTH JOIN C 1 on `lane/fifth-join-c-2026-12-15`, new (group C, the frame); FIFTH JOIN D 1 on
+`lane/fifth-join-d-2026-12-15`, new (group D, the site's pages). BUILDERS OF THE LOOK: DOSSIER GROUND 5
+(`START-DOSSIER-GROUND-5.txt`: the dark bars' fade first, then the box's own outline); LOOK WORLD B 3
+(`START-LOOK-WORLD-B-3.txt`: Rumors and News, the last tab); DRAFT ACTIONS 4 (`START-DRAFT-ACTIONS-4.txt`); LOOK SITE
+5 (`START-LOOK-SITE-5.txt`). CLOSED AT THEIR LINES SINCE T-48: DOSSIER GROUND 4, LOOK SITE 4, DRAFT ACTIONS 3,
+SITE-PAGE CREATE FIRST 7, SITE-PAGE LANDING 9. HOLDING WITH THREE STOPS OPEN: PLAYERS GAIN BUILD 5 (T-49 point 12
+(g)); nothing of its lane is merged anywhere. THE STRICT PASS'S TEN UNITS ARE WRITTEN AND WAIT
+(`START-STRICT-PASS.txt`; `STRICT-A-LANDING.txt` to `STRICT-J-SHELL.txt`): a unit is seated on a surface when that
+surface's look stands joined. WHERE THE LOOK STANDS, tab by tab and page by page: T-49 point 13. A seat's present
+state is its lane's STATE and the chair's newest entry, never this block.
+
 
 THE OWNER'S ORDERS OF T-21 POINT 1 RULE THIS TABLE: the new look goes in on every surface first, and every other lane
 is paused until it is in the joined tree.

@@ -1,0 +1,179 @@
+STRICT F, THE LIBRARY AND THE DM SCREEN: the unit's file (the twentieth chair; read with `START-STRICT-PASS.txt`
+beside it, which binds you word for word; written 08:34 UTC on 2026-12-15)
+
+WHOSE: the builder that holds `lane/look-site-2026-12-14`: LOOK SITE 5, the successor there, AS ITS FIRST UNIT after
+its base. SECURITY CLASS, BY GUARANTEE, as that lane's start files have it.
+
+YOUR SURFACE: `/settlements`: empty for a member, for a visitor with no account, and with settlements in it (the
+toolbar, the search, the sort, the filters, a card and every state of it, the campaigns and their folders, the acts on
+several at once, the question before a deletion, the banner of a campaign's sync); `/screen`, signed out and signed
+in, empty and full. NOT YOURS: a settlement's page that a card opens; the sign-in's sheet and the Account (unit G's,
+though your lane holds their form); the Realm's page, whose closed door is not touched. Your files:
+`src/components/SettlementsPanel.jsx`, `src/components/settlements/`, `src/components/library/`,
+`src/components/DeleteConfirmation.jsx`, `src/components/CampaignSyncBanner.jsx`, `src/components/screen/` and what
+they mount that is not a settlement's page, with your surface's keys in `src/copy/en.js`.
+
+HELD on your surface (the common file's section D): any line that says what a shared settlement shows or who can see
+it. Listed, drafted, not built.
+
+RULED ALREADY (T-49 points 3 and 4), and built by you:
+(a) AN EMPTY PAGE: a short title that names what is absent, one sentence that says how things come to be there, one
+   control (T-48 point 3 (f)).
+(b) A settlement that is saved is a "saved settlement", and its card's state reads "Saved"; "Draft" is only what is
+   not yet saved. Out: "save" and "saves" as names of things, "slot", "slots".
+(c) "Delete" destroys and "Remove" takes out of a list, and no control mixes them. THE QUESTION BEFORE A DELETION
+   names the settlement and says what is lost, with answers of its own (T-48 point 3 (e)).
+(d) The page for the table is the "DM Screen" on your pages. Where your page names a control of a settlement's page,
+   it names it as that page prints it today.
+(e) "Go to" with the name, for a control that leads to a named thing; "Reload", never "Refresh"; "Try again", and no
+   other form of it.
+(f) A control on a card names that card's settlement in its spoken name.
+
+YOUR CLOSE LINE is your seat's own.
+
+THE READ'S ROWS FOR YOUR PAGES (T-49 point 2): what the chair's readers, who built none of it, marked on your surface
+against the fixed tests, each row a test, its verdict, what was seen and the cure the reader offered. THEY ARE A FLOOR
+AND NOT YOUR TABLE: every row is answered in your table by its test's letter (cured, or left with the reason in a
+line), and your table goes on to every line they did not name. A reader's cure is an offer: the two tests of the
+common file's section C decide the word. Where a row touches a held kind or a settlement's page, the common file's
+sections A and D stand over it.
+ON THE LIBRARY, SIGNED IN, EMPTY:
+- W2 No filler: PARTLY. Seen: "START FROM A SAMPLE" then "Three samples you can fork into your own saves." restates
+  the heading Cure offered: "Three samples you can fork into your own saves." becomes "Each copies into your saves."
+- W5 One word for one thing: PARTLY. Seen: "3 of 3 saves left" beside "New settlement": a saved settlement is "a save"
+  in one line and "settlement" in the next; the signed-out page says "save ... Cure offered: "3 of 3 saves left on
+  Wanderer." becomes "3 of 3 settlements left on Wanderer."
+- W6 Plain words, no machinery: PARTLY. Seen: "fork" ("Three samples you can fork into your own saves.") is a
+  developer's word Cure offered: "fork into your own saves" becomes "copy into your saves"
+- W7 One way of capitals for each kind of element: PARTLY. Seen: written sentence case ("Start from a sample" in the
+  under-14 list) but shown in capitals: "START FROM A SAMPLE", "SAMPLE"; tags "MOUNTAIN ROAD" Cure offered: show
+  "Start from a sample" as written, without forced capitals
+- C1 Every control names its act or its destination: PARTLY. Seen: "Visit Cnocby" while the line above says the
+  samples are to "fork": the word does not say whether it opens or copies Cure offered: "Visit Cnocby" becomes "Open
+  Cnocby"
+- C4 One chief act a view: PARTLY. Seen: "New settlement" (gold, top right) rivalled by the filled navy "Upgrade /
+  Available at launch" a line below: picture in-library-empty-1440.png Cure offered: show "Upgrade" as a text link,
+  not a filled button
+- C5 No control is a picture alone: PARTLY. Seen: "button:button NO-WORD / other / (the down arrow) / Scroll to
+  bottom" Cure offered: "(the down arrow)" becomes "To bottom", or remove
+- C6 The same act carries the same word everywhere: PARTLY. Seen: the same act is "fork" in the sentence and "Visit"
+  on the button Cure offered: use one word: "Open" on the button and "open" in the sentence
+- S1 An empty page says what belongs there and what to do next, and gives the control for it: PARTLY. Seen: gives "New
+  settlement" and three samples, but no line says the reader's saved settlements will appear here Cure offered: add
+  above the samples: "Settlements you save appear here."
+- O4 No asking for money before the thing has been used;: PARTLY. Seen: "Upgrade" / "Available at launch" shown while
+  "3 of 3 saves left": selling before the saves are used Cure offered: remove the "Upgrade" button until the saves run
+  out
+- R1 No small or faint text: NOT MET. Seen: "3 of 3 saves left" at 11 px; "Three samples you can fork into your own
+  saves" at 12 px; "village / mountain" 11 px at 3.57 to 1; "Start from a ... Cure offered: body 14 px; muted text
+  darkened to 4.5 to 1 or more
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: disabled "Upgrade" is drawn as a
+  filled button and only the pill says it is shut; tags "MOUNTAIN ROAD" are boxed like the "Visit" buttons: picture
+  ... Cure offered: show the closed "Upgrade" as plain text; draw tags without a box
+ON THE LIBRARY, SIGNED IN, EMPTY (THE SECOND READER):
+- W1 Nothing is said twice: PARTLY. Seen: sample status said five times: "START FROM A SAMPLE", "Three samples you can
+  fork into your own saves.", and "SAMPLE" on each of three cards ... Cure offered: "SAMPLE" on each card becomes
+  remove
+- W2 No filler: PARTLY. Seen: "Three samples you can fork into your own saves." restates the heading "START FROM A
+  SAMPLE" (in-library-empty-1440.txt) Cure offered: becomes "Fork one into your saves."
+- W5 One word for one thing: PARTLY. Seen: "fork" in the line and "Visit Cnocby" on the button ; "saves" and
+  "settlement" ("New settlement") ; the same three towns are "Founding Worlds" on ... Cure offered: "fork into your
+  own saves" becomes "copy into your Library"
+- W6 Plain words, no machinery: PARTLY. Seen: "fork" (a developer word) (in-library-empty-1440.txt) Cure offered:
+  "fork" becomes "copy"
+- W7 One way of capitals for each kind of element: PARTLY. Seen: "START FROM A SAMPLE" ; "SAMPLE" ; card labels in
+  capitals "MOUNTAIN ROAD", "EXHAUSTED TIMBER" while Create prints them "Mountain road" ... Cure offered: "MOUNTAIN
+  ROAD" becomes "Mountain road"; "START FROM A SAMPLE" becomes "Start from a sample"
+- C4 One chief act a view: PARTLY. Seen: "New settlement" filled gold and "Upgrade" filled dark blue on the first
+  screen, picture in-library-empty-1440.png Cure offered: draw "Upgrade" as a link
+- C5 No control is a picture alone: PARTLY. Seen: "button:button NO-WORD Cure offered: other
+- C6 The same act carries the same word everywhere: PARTLY. Seen: the act of taking a sample is "fork" in the line and
+  "Visit" on the button ; "New settlement" here, "Forge a town becomes" on Create ... Cure offered: one word for each
+  act
+- S1 An empty page says what belongs there and what to do next, and gives the control for it: PARTLY. Seen: gives a
+  control ("New settlement") and a next step ("START FROM A SAMPLE"), but no line says what belongs here; "3 of 3
+  saves left on Wanderer." is ... Cure offered: add "Settlements you save appear here."
+- O4 No asking for money before the thing has been used;: PARTLY. Seen: "Upgrade Available at launch" on a Library
+  with nothing saved yet (in-library-empty-1440.txt) Cure offered: show "Upgrade" only once the saves run out
+- R1 No small or faint text: NOT MET. Seen: approximate: "3 of 3 saves left" 11 px ; "Start from a sample" 11 px at
+  3.57 to 1 ; "village / mountain" 11 px at 3.57 to 1 ... Cure offered: 14 px and 4.5 to 1
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: the boxed capital labels "MOUNTAIN
+  ROAD", "COASTAL TRADE" look like buttons and are not pressable, picture in-library-empty-1440.png Cure offered: draw
+  the labels without boxes
+ON THE LIBRARY, SIGNED OUT:
+- W2 No filler: PARTLY. Seen: "START FROM A SAMPLE" then "Three samples you can fork into a draft." restates the
+  heading Cure offered: "Three samples you can fork into a draft." becomes "Each copies into a draft."
+- W5 One word for one thing: PARTLY. Seen: the copy is "a draft" here, "your own saves" on the signed-in page,
+  "settlements" in "save up to 3 settlements" Cure offered: "fork into a draft" becomes "open as a draft" (and keep
+  "draft" on both pages)
+- W6 Plain words, no machinery: PARTLY. Seen: "fork" ("Three samples you can fork into a draft.") Cure offered: "fork"
+  becomes "open"
+- W7 One way of capitals for each kind of element: PARTLY. Seen: "START FROM A SAMPLE", "SAMPLE", "COASTAL TRADE"
+  shown in capitals Cure offered: show "Start from a sample" as written
+- C1 Every control names its act or its destination: PARTLY. Seen: "Visit Cnocby" does not say whether it opens or
+  copies Cure offered: "Visit Cnocby" becomes "Open Cnocby"
+- C5 No control is a picture alone: PARTLY. Seen: "button:button NO-WORD / other / (the down arrow) / Scroll to
+  bottom" Cure offered: "(the down arrow)" becomes "To bottom", or remove
+- C6 The same act carries the same word everywhere: PARTLY. Seen: "fork" in the line, "Visit" on the button, for one
+  act Cure offered: one word for both
+- R1 No small or faint text: NOT MET. Seen: "Three samples you can fork into a draft" 12 px; "Start from a sample" 11
+  px at 3.57 to 1; "village" 11 px at 3.57 to 1 Cure offered: body 14 px; muted text to 4.5 to 1
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: tags "MOUNTAIN ROAD" are boxed like
+  the "Visit Cnocby" button: picture library-signed-out-1440.png Cure offered: draw tags without a box
+ON THE LIBRARY WITH SETTLEMENTS IN IT (FROM THE SOURCE):
+- W5 One word for one thing: PARTLY. Seen: "saves" ("Unlimited saves", SaveQuotaMeter.jsx:90) / "settlements" /
+  "Active-save slots" (SettlementCard.jsx:378); filter group "Phase" ... Cure offered: "Active-save slots are full."
+  becomes "Your active settlements are at the limit."
+- W6 Plain words, no machinery: PARTLY. Seen: "Export JSON" (BulkActionBar.jsx:153); "Reactivate this retained
+  settlement" (SettlementCard.jsx:521) Cure offered: "Export JSON" becomes "Export file"
+- W7 One way of capitals for each kind of element: PARTLY. Seen: controls in sentence case ("New campaign", "Clear
+  filters", "Pending edits", "Remove from campaign"); exceptions: "World Book", "Player Book", ... Cure offered:
+  "World Book" becomes "World book"; "Player Book" becomes "Player book"
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: selling on the working page: "Unlock the
+  simulation: advance time, run campaigns, create your own gods." (SaveQuotaMeter.jsx:37, 144); "Run ... Cure offered:
+  remove the pitch line; "Run campaigns. Upgrade" becomes "Campaigns need Cartographer"
+- C1 Every control names its act or its destination: PARTLY. Seen: "Yes, delete permanently"
+  (DeleteConfirmation.jsx:36); "More" (SettlementCard.jsx:575); "Run campaigns. Upgrade" holds two acts in one control
+  Cure offered: "Yes, delete permanently" becomes "Delete"
+- C2 A destructive or costly act asks its own question, and the answers name the acts: PARTLY. Seen: asks its own
+  question and says what is lost: 'Delete "{name}"?' (DeleteConfirmation.jsx:27) with "This cannot be undone. Export a
+  copy first if you ... Cure offered: "Yes, delete permanently" / "Cancel" becomes "Delete" / "Keep"
+- C5 No control is a picture alone: PARTLY. Seen: icon-only buttons in each campaign folder, named only by aria-label
+  and hover title: "Expand campaign", "Rename campaign", "Delete campaign" (an X), ... Cure offered: "Delete campaign"
+  X becomes a "Delete" text button; "Rename campaign" pencil becomes "Rename"
+- C6 The same act carries the same word everywhere: PARTLY. Seen: "New campaign" (SettlementsPanel.jsx:837) / "Create
+  a campaign" (SettlementCard.jsx:629); "Open" on a saved card (SettlementCard.jsx:551) / "Visit" ... Cure offered:
+  "Create a campaign" becomes "New campaign"
+- S1 An empty page says what belongs there and what to do next, and gives the control for it: PARTLY. Seen: "No
+  settlements match your search or filters" gives "Clear filters" (SettlementsPanel.jsx:870-872); "No settlements in
+  this campaign yet." gives no ... Cure offered: "No settlements in this campaign yet." becomes add "Add one from a
+  settlement's More menu."
+- S3 An error says what happened and the one thing to do, beside the fault: PARTLY. Seen: kept: "Free one of your 3
+  active slots, then reactivate this settlement."; exception: "The destruction was not recorded." with no remedy ...
+  Cure offered: "The destruction was not recorded." becomes "The destruction was not recorded. Try again."
+- O4 No asking for money before the thing has been used;: PARTLY. Seen: "Run campaigns. Upgrade" sits inside a card's
+  own action menu (SettlementCard.jsx:604); the pitch line beside the save count (SaveQuotaMeter.jsx:144) Cure
+  offered: remove both from the working page
+- O5 A heading and a control each read alone: PARTLY. Seen: "More" does not say what it holds
+  (SettlementCard.jsx:575); "Phase" as a filter label (LibraryToolbar.jsx:377) Cure offered: "More" becomes "More
+  actions"; "Phase" becomes "Draft or canon"
+- R3 Labels stay in place: NOT MET. Seen: every field's only visible label is its placeholder: "Search {n}
+  settlements..." (LibraryToolbar.jsx:291-292); "Campaign name..." ... Cure offered: add a visible label above each
+  field: "Search", "Campaign name", "Cause"
+ON THE DM SCREEN, SIGNED OUT AND SIGNED IN:
+- W1 Nothing is said twice: PARTLY. Seen: "Open a settlement" (heading) and "Open a settlement from the Library." Cure
+  offered: heading "Open a settlement" becomes "No settlement open"
+- W2 No filler: PARTLY. Seen: "Open a settlement from the Library." restates its heading Cure offered: as W1
+- W7 One way of capitals for each kind of element: PARTLY. Seen: "DM view", "Player view", "Open a settlement" in
+  sentence case; h1 "The DM Screen" in title case Cure offered: "The DM Screen" becomes "DM screen"
+- C4 One chief act a view: PARTLY. Seen: with nothing open, the filled "DM view" toggle is the strongest control; the
+  way forward, "the Library", is a 12 px link: picture screen-1440.png Cure offered: make "Open the Library" the main
+  button; hide the view toggles until a settlement is open
+- S1 An empty page says what belongs there and what to do next, and gives the control for it: PARTLY. Seen: says what
+  to do and gives the link ("Open a settlement from the Library."), but not what the screen will show Cure offered:
+  "Open a settlement from the Library." becomes "Open a settlement from the Library to see it here for play."
+- R1 No small or faint text: NOT MET. Seen: "Open a settlement from the Library." 12 px at 3.57 to 1 Cure offered: 14
+  px, darker
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: "DM view" and "Player view" look
+  live when there is nothing to view: picture screen-1440.png Cure offered: disable or hide the toggles with no
+  settlement open

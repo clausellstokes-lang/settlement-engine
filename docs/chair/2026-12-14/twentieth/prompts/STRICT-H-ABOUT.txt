@@ -1,0 +1,192 @@
+STRICT H, ABOUT, THE FOUNDERS, THE FIRST HUNDRED, THE ROADMAP, THE FEEDBACK DIALOG AND THE LEGAL PAGES' FRAMES: the
+unit's file (the twentieth chair; read with `START-STRICT-PASS.txt` beside it, which binds you word for word; written
+08:34 UTC on 2026-12-15)
+
+WHOSE: STRICT ABOUT 1, a builder on a NEW lane, `lane/strict-about-2026-12-15`, made at the join's pushed tip that its
+seating message names.
+
+YOUR SURFACE: `/about/what-this-is`; `/founders`; `/first-hundred`; `/roadmap`; the dialog the footer's feedback
+control opens, in each state; `/terms`, `/privacy` and `/refunds` AS FRAMES. Your files: what paints them under
+`src/components/about/`, `src/components/founders/`, `src/components/legal/`, `src/components/FeedbackWidget.jsx`,
+with `src/copy/support.js` and your surface's keys in `src/copy/en.js`. NOT YOURS: the Guide (unit I's); the footer
+itself (unit J's).
+
+HELD, WHOLE: THE TEXT of the Terms, the Privacy page and the Refunds page, their headings included. You change no word
+of it. A plain summary above such a page is drafted in your table and built on the owner's word alone.
+
+RULED ALREADY (T-49 points 3, 4 and 7), and built by you:
+(a) THE ROADMAP: newest first; EVERY ENTRY HEADED BY ITS DATE, taken from the repository's own history of that entry
+   and never guessed (an entry whose date you cannot prove is listed for the chair, and bears none); one sentence on
+   what changed for the reader; what is planned stands apart from what is there. A part being built is "Under
+   development", the same words as everywhere; out: "BUILDING". "Exploring" stays.
+(b) THE REFUNDS ADDRESS serves the Terms' own text under the title "Refunds": it opens AT THE TERMS' HEADING ON
+   REFUNDS AND CANCELLATION, and no legal word changes. Its tab's title and what it shows then agree.
+(c) A Founder holds a "chair"; out: "seat", "Founder Charter". "Support"; out: "Customer Support".
+(d) The feedback dialog: every field has a label that stays; its failure says what happened and one act, "Try again";
+   no "we", no apology.
+(e) About says what the thing is in the reader's words; what describes the machinery goes or is said plainly once.
+
+YOUR CLOSE LINE: `STRICT ABOUT 1 BUILT <sha>` or `STRICT ABOUT 1 STOP <where>`.
+
+THE READ'S ROWS FOR YOUR PAGES (T-49 point 2): what the chair's readers, who built none of it, marked on your surface
+against the fixed tests, each row a test, its verdict, what was seen and the cure the reader offered. THEY ARE A FLOOR
+AND NOT YOUR TABLE: every row is answered in your table by its test's letter (cured, or left with the reason in a
+line), and your table goes on to every line they did not name. A reader's cure is an offer: the two tests of the
+common file's section C decide the word. Where a row touches a held kind or a settlement's page, the common file's
+sections A and D stand over it.
+ON ABOUT:
+- W1 Nothing is said twice: NOT MET. Seen: "The landing page's settlement, Cnocby, is forged from a fixed seed" /
+  "This forges Cnocby, the exact settlement the landing page shows, every time." ... Cure offered: "The town map is
+  drawn from the same settlement as the dossier." becomes remove
+- W2 No filler: PARTLY. Seen: "That is constraint-driven worldbuilding." ; "It is meaningfully different from rolling
+  on a table or picking from a list" ; "Everything it needs is ... Cure offered: "That is constraint-driven
+  worldbuilding." becomes remove
+- W5 One word for one thing: NOT MET. Seen: "dossier" / "brief" ; "conditions" / "constraints" ("You set the
+  conditions" / "You constrain what is possible") ; "tick" / "turn" ("one ... Cure offered: "play sets the constraints
+  for the next turn" becomes "play sets the constraints for the next tick"
+- W6 Plain words, no machinery: NOT MET. Seen: "A deterministic world simulator" ; "A seed, your constraints and the
+  prior state feed one deterministic tick." ; "a test fails the build if it comes ... Cure offered: "Each tick writes
+  a before-and-after diff over the causal variables" becomes "Each week records what changed and why"
+- W7 One way of capitals for each kind of element: PARTLY. Seen: headings are in sentence case ("Sliders shift
+  probability; supply chains create fragility") ; but the h3s "WORLDOGRAPHER AND MAP-FIRST TOOLS" and ... Cure
+  offered: "WORLDOGRAPHER AND MAP-FIRST TOOLS" becomes "Worldographer and map-first tools"
+- W8 No superlative and no claim that cannot be checked on the page: PARTLY. Seen: "the simulator finds the most
+  internally coherent settlement" ; "Worldographer is a first-class map and hex editor" ; "Kanka is excellent at ...
+  Cure offered: "the most internally coherent settlement that satisfies all of them" becomes "a settlement that
+  satisfies all of them"
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: the page is about the app's working by
+  design; beyond that: "A deterministic world simulator, and how it works." (describes the page) ; "Here that ... Cure
+  offered: "Here that work is done and kept true." becomes remove
+- W10 The reader is "you": PARTLY. Seen: "You set the conditions" ; exception: "built by one person for people who
+  take their worlds seriously" (about-1440.txt) Cure offered: "for people who take their worlds seriously" becomes
+  remove
+- W11 Short sentences: NOT MET. Seen: 17 sentences over 25 words, e.g. "Once a campaign advances, 16 live causal
+  variables sit under every settlement ..." (41) ; "A comfortable-looking ... Cure offered: split "Homebrew rarely
+  dies..." into paragraphs of three sentences at most
+- O2 The chief task can be begun with no instruction read first;: PARTLY. Seen: the page's one act, "Forge this exact
+  settlement", comes after about 1,450 words (about-1440.txt) Cure offered: put "Forge this exact settlement" under
+  the opening paragraph too
+- O5 A heading and a control each read alone: PARTLY. Seen: "The premise" ; "See it for yourself" ; "Examine it
+  thoroughly" ; "One tick, in dependency order" (about-1440.txt) Cure offered: "See it for yourself" becomes "Forge
+  Cnocby"
+- O7 One section, one point: NOT MET. Seen: the page does several pages' work: premise, a reference to the mechanics
+  (nine h3s from "The inputs" to "Every change carries a why-trace"), AI ... Cure offered: move the nine mechanics
+  sections to the Guide
+- R1 No small or faint text: PARTLY. Seen: body at 16 px (8208 characters), contrast 9.03 or more. Exceptions: "play
+  sets the next constraints" 11px ; "the ledger" 11px ; "seed" 13px ... Cure offered: raise the diagram labels to 14
+  px
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: the button "Forge this exact
+  settlement" has a border (picture feedback-dialog-1440.png, top edge). The in-text links "operation registry", "the
+  ... Cure offered: underline the in-text links, if they are not already
+ON THE FOUNDERS PAGE:
+- W1 Nothing is said twice: PARTLY. Seen: eyebrow "BY INVITATION, I-XXX" / "The Hall has 30 chairs. They are given by
+  invitation" (founders-1440.txt) Cure offered: "BY INVITATION, I-XXX" becomes remove
+- W5 One word for one thing: PARTLY. Seen: heading "Request a chair" / control "write a letter" ; "chairs" here / "It
+  grants no seat" (first-hundred-1440.txt) Cure offered: "It grants no seat" becomes "It grants no chair"
+- W10 The reader is "you": PARTLY. Seen: "A founder has the paid Cartographer tier's features" ; "A founder is shown
+  only by the display name they chose." (founders-1440.txt) Cure offered: "A founder has" becomes "As a founder you
+  have"
+- C3 A control's label is one to three words: PARTLY. Seen: "Sign in to write a letter" (five words)
+  (founders-1440.txt) Cure offered: "Sign in to write a letter" becomes "Write a letter"
+- C6 The same act carries the same word everywhere: PARTLY. Seen: "Request a chair" (heading) / "write a letter"
+  (control): the same act under two words (founders-1440.txt) Cure offered: "Request a chair" becomes "Write a letter"
+- O3 A sign-in is asked for only when the act needs it, with one line of why: PARTLY. Seen: the sign-in is asked at
+  the act, but no line says why the letter needs one (founders-1440.txt) Cure offered: add one line of why beside the
+  button
+- O5 A heading and a control each read alone: PARTLY. Seen: the link "Read the roll" does not name the roll ; "The
+  Founders' Covenant" needs its list (founders-1440.txt) Cure offered: "Read the roll" becomes "Read the First
+  Hundred"
+ON THE FIRST HUNDRED PAGE:
+- W1 Nothing is said twice: NOT MET. Seen: "Names appear only when a member chooses to be named." / "A member is shown
+  by the display name they chose, never by their account." ; "The first 100 ... Cure offered: "Names appear only when
+  a member chooses to be named." becomes remove
+- W5 One word for one thing: PARTLY. Seen: "A place here" / "no seat" / "The founder chairs" ; "member" here /
+  "founder" on founders (first-hundred-1440.txt, founders-1440.txt) Cure offered: "It grants no seat" becomes "It
+  grants no chair"
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: "This roll is still being written." restates
+  the empty roll (first-hundred-1440.txt) Cure offered: "This roll is still being written." becomes remove
+- W10 The reader is "you": PARTLY. Seen: "when a member chooses to be named" ; "A member is shown by the display name
+  they chose" (first-hundred-1440.txt) Cure offered: "A member is shown by the display name they chose" becomes "You
+  are shown by the display name you choose"
+- S1 An empty page says what belongs there and what to do next, and gives the control for it: PARTLY. Seen: the empty
+  roll says "The first 100 places are open." and gives "Forge your first settlement", but nothing says that forging
+  earns a place ... Cure offered: name what earns a place, in one clause beside the button
+ON THE ROADMAP:
+- W2 No filler: PARTLY. Seen: "A second way to work." (roadmap-1440.txt) Cure offered: remove
+- W5 One word for one thing: PARTLY. Seen: heading "Share a world" / body "Publish a world to the gallery" ;
+  "player-safe view" / "public projection" ; "BUILDING" here / "Under development" on ... Cure offered: "Publish a
+  world to the gallery" becomes "Share a world to the gallery"
+- W6 Plain words, no machinery: PARTLY. Seen: "The party reads the public projection; the private layer stays yours
+  alone." ; "an answer drawn from the record" (roadmap-1440.txt) Cure offered: "the public projection; the private
+  layer" becomes "the public page; your notes"
+- W8 No superlative and no claim that cannot be checked on the page: PARTLY. Seen: "Ask the world anything"
+  (roadmap-1440.txt) Cure offered: "Ask the world anything, in plain words" becomes "Ask the world in plain words"
+- O5 A heading and a control each read alone: PARTLY. Seen: "Where the world is going" ; "A settlement that wears its
+  history" ; "A world that runs while you are away" (roadmap-1440.txt) Cure offered: "Where the world is going"
+  becomes "Roadmap"
+- G3 : NOT MET. Seen: no entry is dated; "AVAILABLE NOW" stands in the same list as "BUILDING" and "EXPLORING";
+  entries run to three sentences ("Advance time and the ... Cure offered: date each entry and set "Available now"
+  apart from what is planned
+- R1 No small or faint text: PARTLY. Seen: body at 16 px; status labels at 10 px: "Building" 4.18 ; "Exploring" 3.25
+  (roadmap-1440.txt) Cure offered: raise the labels to 14 px and darken "Exploring"
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: "EXPLORING" sits in a bordered box
+  shaped like a small button (picture roadmap-1440-full.png) Cure offered: drop the border on the "Exploring" label
+ON THE FEEDBACK DIALOG:
+- W2 No filler: PARTLY. Seen: "Could not send your feedback. Please try again." (FROM SOURCE
+  src/components/FeedbackWidget.jsx:103) Cure offered: "Please try again." becomes "Try again."
+- W3 The app does not say "we", "us" or "our" on a working page: PARTLY. Seen: "This note will include a reference to
+  the settlement you are viewing, so we can find it." (FROM SOURCE src/components/FeedbackWidget.jsx:206) Cure
+  offered: "so we can find it" becomes remove
+- W5 One word for one thing: PARTLY. Seen: "Your feedback..." / "Your note was sent." / "This note will include" (FROM
+  SOURCE :163, :206) ; visible title "Feedback & support" / spoken name of ... Cure offered: "Your note was sent."
+  becomes "Your feedback was sent."
+- W6 Plain words, no machinery: PARTLY. Seen: "Sent with your account's ID and email address." (FROM SOURCE
+  src/components/FeedbackWidget.jsx:216) Cure offered: "your account's ID and email address" becomes "your account and
+  email address"
+- C5 No control is a picture alone: PARTLY. Seen: "x", spoken "Close feedback", prints no word
+  (feedback-dialog-1440.txt) Cure offered: "x" becomes "Close"
+- C7 The way to say no or to leave is plain and beside the way to say yes: PARTLY. Seen: the way out is "x" in the far
+  top corner, not beside "Send feedback" (picture feedback-dialog-1440.png); Escape also closes it (FROM SOURCE
+  :55-61) Cure offered: put "Close" beside "Send feedback"
+- S3 An error says what happened and the one thing to do, beside the fault: PARTLY. Seen: "Could not send your
+  feedback. Please try again." says what happened and what to do, but the server's own message is shown first when
+  there is one ... Cure offered: none written
+- R1 No small or faint text: PARTLY. Seen: fields at 16 px; title "Feedback & support" 13px and "Send feedback" 12px
+  (contrast 17.71 and 7.61) (feedback-dialog-1440.txt) Cure offered: raise title and button to 14 px
+- R3 Labels stay in place: NOT MET. Seen: both fields are labelled only by placeholders, "Your email address" and
+  "Your feedback...", and the field label column is empty ... Cure offered: add visible labels "Email" and "Feedback"
+  above the fields
+ON THE TERMS (ITS FRAME; THE TEXT IS HELD):
+- W2 No filler: PARTLY. Seen: "written from how the product actually behaves" Cure offered: Remove "actually"
+- W5 One word for one thing: PARTLY. Seen: "Communications from SettlementForge" heading; "Messages" in Account Cure
+  offered: becomes "Messages and email" (as privacy)
+- W7 One way of capitals for each kind of element: PARTLY. Seen: h2 headings in sentence case ("Your account",
+  "Refunds and cancellation"); h1 "Terms of Service" in title case Cure offered: becomes "Terms of service"
+- C1 Every control names its act or its destination: PARTLY. Seen: Two links read "our support inbox" with different
+  subjects Cure offered: becomes "Email support about refunds" / "Email support"
+- C5 No control is a picture alone: PARTLY. Seen: Floating "(the down arrow)" prints no word Cure offered: As pricing
+ON THE PRIVACY PAGE (ITS FRAME; THE TEXT IS HELD):
+- W2 No filler: PARTLY. Seen: "how the product actually behaves" Cure offered: Remove "actually"
+- W3 The app does not say "we", "us" or "our" on a working page: PARTLY. Seen: Headings: "What we collect" ; "What we
+  never collect" Cure offered: becomes "What is collected" / "What is never collected"
+- W5 One word for one thing: PARTLY. Seen: "an account number" here; "account ID" in Account Cure offered: One name
+- W7 One way of capitals for each kind of element: PARTLY. Seen: h1 "Privacy Policy" in title case; h2 in sentence
+  case Cure offered: becomes "Privacy policy"
+- C1 Every control names its act or its destination: PARTLY. Seen: "our support inbox" Cure offered: becomes "Email
+  support"
+- C5 No control is a picture alone: PARTLY. Seen: Floating "(the down arrow)" Cure offered: As pricing
+ON THE REFUNDS ADDRESS (ITS FRAME; THE TEXT IS HELD):
+- W5 One word for one thing: NOT MET. Seen: Tab title "Refunds", h1 "Terms of Service" Cure offered: h1 becomes
+  "Refunds" with the refund section alone
+- W7 One way of capitals for each kind of element: PARTLY. Seen: "Terms of Service" Cure offered: becomes "Terms of
+  service"
+- O1 The page leads with the thing itself: NOT MET. Seen: picture refunds-1440.png: the first screen shows "The
+  service" and "Your account", no refund word Cure offered: Open at "Refunds and cancellation"
+- O5 A heading and a control each read alone: NOT MET. Seen: The page heading does not name the page the reader asked
+  for Cure offered: As W5
+- O6 The reader can see where they are and the way back: NOT MET. Seen: The reader asked for refunds and sees "LEGAL /
+  Terms of Service" with nothing that says where refunds are Cure offered: As O1
+- O7 One section, one point: NOT MET. Seen: One address does a second page's work Cure offered: Give Refunds its own
+  text, or send /refunds to the terms' refund section
+- C1 Every control names its act or its destination: PARTLY. Seen: "our support inbox" (x2) Cure offered: As terms
+- C5 No control is a picture alone: PARTLY. Seen: Floating "(the down arrow)" Cure offered: As pricing

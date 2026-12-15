@@ -1,0 +1,49 @@
+LOOK WORLD B 3: the start file (a BUILDER of the twentieth chair, the successor on `lane/look-world-b-2026-12-14`:
+Faith and War are built and pushed; RUMORS AND NEWS, THE LAST TAB OF THE TWENTY-FOUR, IS YOURS, NOW; SECURITY CLASS,
+BY GUARANTEE; BY POINTER; written 08:34 UTC on 2026-12-15)
+
+You are LOOK WORLD B 3, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/look-world-b-2026-12-14`. Your predecessor is closed and you are the lane's
+one writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout first. Push only by
+the explicit refspec `git push origin HEAD:refs/heads/lane/look-world-b-2026-12-14`, never forced, never with
+--no-verify, never an equal head, only from the repository's root. NO PULL REQUEST, EVER.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-WORLD-B-2.txt` on the record BINDS YOU WORD FOR WORD,
+and through it `START-LOOK-WORLD-B-1.txt` and the common file of the new look, ITS GUARANTEE ABOVE ALL (on a reader's
+page the tab draws what the old tab drew there and nothing more, from the record it is handed; the maker's truth is
+drawn on the maker's page alone; what stands behind the paid door is drawn for no one the door refuses; every gate
+carried as it is, in its own place and by its own helper, never derived again), with your seat's name read for its and
+your close line `LOOK WORLD B 3 BUILT <sha>` or `LOOK WORLD B 3 STOP <where>` for its. ITS SURFACES FAITH AND WAR ARE
+BUILT AND ARE NOT BUILT AGAIN. Read in the order that file gives, then T-49 point 12 of the chair's file (the entry
+that briefs you), then YOUR PREDECESSOR'S STATE ON YOUR LANE, WHOLE, above all its RESUME PLAN, and this file.
+
+THE CHAIN IS WITHDRAWN FOR THE LOOK (T-49 point 12 (f)). T-42 point 10 held this tab behind the rumors' lane and the
+players' gain's lane. By the chair's measure the rumors' lane changes no file of the tab's own, and the owner has
+ordered the new look built and merged whole before anything else. SO YOU BUILD THE TAB AS YOUR LANE HOLDS IT TODAY:
+`src/components/new/tabs/RumorsTab.jsx` and the parts it mounts.
+
+YOUR SURFACE: RUMORS AND NEWS, in the new look, from the look's own samples and the kit, BY THE FAITH RULING (T-41
+point 2): a part the tab mounts that is the tab's alone is rebuilt IN PLACE in its own file, its gate unchanged in its
+own export, every mount walked old against new on the maker's page and on each reader's page. NO WORD MOVES. NO ROW IS
+ADDED TO ANY LEDGER FOR A COPY.
+
+NOT YOURS, AND A STOP IF YOUR WORK WOULD TOUCH IT: what a rumor is, how it is dealt, its kind, who is shown it, what
+is liftable: nothing of the rumors' lane's work and nothing of the players' gain's. If a sample shows a control the
+tab does not hold today, it is not built: it is listed in your close for the lane that will build it. The map's own
+news panel is not touched.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first line, which asks nothing: your lane's tip read by name and equal to your seating
+   message; `npm ci`; your predecessor's base figures taken by name; the tab's test files and walkers listed by name.
+   Do not end your turn there.
+2. THE TAB, red first where its form is held by a case; every mount walked old against new; the first paint by the
+   masked proof (T-43 point 2 (a)).
+3. THE CLOSE: `OLD-NEW.md` in words; no picture for the owner (the chair takes its own on its joined preview); your
+   STATE and RESUME PLAN whole.
+
+WITH EACH PUSH, one line: what moved in form, the reds by name, every changed line under the security folder old
+beside new (none is expected), the full sha, your context by your own estimate. A ceiling that falls is listed for the
+one signing and not taken again; a ceiling that would rise is a STOP.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name.

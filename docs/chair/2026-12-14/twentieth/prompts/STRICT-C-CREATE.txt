@@ -1,0 +1,235 @@
+STRICT C, CREATE, BEFORE A SETTLEMENT IS MADE: the unit's file (the twentieth chair; read with `START-STRICT-PASS.txt`
+beside it, which binds you word for word; written 08:34 UTC on 2026-12-15)
+
+WHOSE: the builder that holds `lane/site-page-create-first-2026-12-08`, the seat in place or its successor. IT IS THAT
+BUILDER'S NEXT UNIT once the lane's merge with the join is pushed, before the start file's units for the page's form,
+which stand after it.
+
+YOUR SURFACE: `/create` until a settlement stands on it: a first visit with no account; a member's face; the Basic
+form and the Advanced form, folded and unfolded; EVERY small note behind a "?"; every field's label, hint and choice;
+the wait between the press and the settlement, each line it can show; a forging that fails; the notice a wrong address
+lands on. NOT YOURS: the made draft, which is a settlement's page (`src/components/generate/WizardOutputToolbar.jsx`
+and everything under the dark bar), and the film's own files. Your files: what paints that surface, found from
+`src/components/GenerateWizard.jsx` and what it mounts before a settlement is made, with
+`src/components/NotFoundNotice.jsx` and your surface's keys in `src/copy/en.js`.
+
+RULED ALREADY (T-49 points 3 and 4), and built by you:
+(a) THE ACT IS "FORGE". The forms' control reads "Forge a settlement"; the quick control keeps "Forge a town" only
+   where a town is the size picked, and says the picked size's word otherwise. Out: "Generate", "Forge a draft",
+   "Generation failed".
+(b) The thing made is a settlement; not yet saved, it is a draft; "town" only where that size is meant. A size's own
+   word: Thorpe, and never "thorp".
+(c) FORCE and EXCLUDE are the two words for the two acts on an institution; out: "Guarantee", "forbid".
+(d) THE LIMIT ON A VISITOR WITH NO ACCOUNT is said once, beside the choice it limits, with its one reason and the
+   control that lifts it (T-48 point 2 (b)). Prove from the code what it is.
+(e) THE WAIT names the step under way in its own words and forecasts nothing (T-48 point 2 (c)).
+(f) A FAILED FORGING says what happened and one act; the act's word is "Try again".
+(g) Every field has a label that stays when the field is typed in. A note is one or two sentences, begins with a verb,
+   and does not say its control's name again (T-48 point 3 (h)).
+(h) No count that must be kept true by hand ("eighteen dials").
+(i) THE "?" MARK KEEPS NO WORD, by the chair's call, which is the owner's to strike; its spoken name stands.
+
+YOUR CLOSE LINE is your seat's own, as your start file has it.
+
+THE READ'S ROWS FOR YOUR PAGES (T-49 point 2): what the chair's readers, who built none of it, marked on your surface
+against the fixed tests, each row a test, its verdict, what was seen and the cure the reader offered. THEY ARE A FLOOR
+AND NOT YOUR TABLE: every row is answered in your table by its test's letter (cured, or left with the reason in a
+line), and your table goes on to every line they did not name. A reader's cure is an offer: the two tests of the
+common file's section C decide the word. Where a row touches a held kind or a settlement's page, the common file's
+sections A and D stand over it.
+ON CREATE, A FIRST VISIT, AS REBUILT:
+- W1 Nothing is said twice: PARTLY. Seen: the free allowance twice: "(1 free settlement today, plus 2 rerolls)" and
+  "Free anonymous generations are capped at town size." (create-1440) Cure offered: becomes "No account needed. Your
+  first dossier stays in this browser. 1 free town today, plus 2 rerolls. Sign in for other sizes."
+- W5 One word for one thing: PARTLY. Seen: "settlement" / "dossier" / "town" / "generations" ; "Founding Worlds" /
+  "curated settlements" (create-1440) Cure offered: "Free anonymous generations" becomes "Free settlements"
+- W6 Plain words, no machinery: PARTLY. Seen: "all deterministic from their seed" ; "rerolls" ; "anonymous
+  generations" (create-1440) Cure offered: "all deterministic from their seed" becomes remove
+- W7 One way of capitals for each kind of element: PARTLY. Seen: h2 "Founding Worlds" (create-1440); h1 and controls
+  sentence case: "Forge a town" Cure offered: "Founding Worlds" becomes "Founding worlds"
+- W8 No superlative and no claim that cannot be checked on the page: PARTLY. Seen: h1 "The town is simulated, so each
+  piece explains the others." cannot be checked on the page (create-1440) Cure offered: becomes "Forge a settlement"
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: h1 "The town is simulated, so each piece
+  explains the others." (the app's working) ; "all deterministic from their seed" (create-1440) Cure offered: as W8
+- C5 No control is a picture alone: PARTLY. Seen: "button:button NO-WORD Cure offered: other
+- C6 The same act carries the same word everywhere: PARTLY. Seen: "Fork one of these curated settlements" with "Visit
+  Cnocby" ; "Forge a town" / "generations" / "rerolls" (create-1440) Cure offered: "Visit Cnocby" becomes "Fork
+  Cnocby"
+- O5 A heading and a control each read alone: PARTLY. Seen: h1 "The town is simulated, so each piece explains the
+  others." does not name the task ; "Founding Worlds" needs its line (create-1440) Cure offered: as W8
+- O6 The reader can see where they are and the way back: PARTLY. Seen: no heading on the page names it; the name is
+  only in the tab title "Forge a settlement / SettlementForge" (create-1440) Cure offered: as W8
+- R1 No small or faint text: NOT MET. Seen: approximate: "No account needed. Your first dossier stays in this
+  browser." 11 px ; "1 free settlement today, plus 2 rerolls" 11 px ; "Free anonymous ... Cure offered: one plain
+  clause: set the notes and range to 14 px
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: one size, "Town 300-2,500", drawn as
+  a single dot on a long line: it reads as a slider with no other stop (picture create-1440.png) Cure offered: one
+  plain clause: draw the one size as a label, not a track
+ON CREATE, A MEMBER, AS REBUILT (ONLY WHAT DIFFERS):
+- W2 No filler: PARTLY. Seen: h1 "Welcome back, Wanderer." ; "Pick a size and forge a settlement, from thorpe to
+  metropolis." restates the six size buttons under it ... Cure offered: "Welcome back, Wanderer." becomes "Forge a
+  settlement"
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: "Welcome back, Wanderer." (a greeting) ;
+  "all deterministic from their seed" (in-create-1440) Cure offered: as W2
+- O5 A heading and a control each read alone: PARTLY. Seen: h1 "Welcome back, Wanderer." does not name the page;
+  "Founding Worlds" (in-create-1440) Cure offered: as W2
+- O6 The reader can see where they are and the way back: PARTLY. Seen: no heading names the page; "Welcome back,
+  Wanderer." (in-create-1440) Cure offered: as W2
+- R1 No small or faint text: NOT MET. Seen: approximate: "Pick a size and forge a settlement..." 13 px ; ranges "5-30"
+  ... "15,000+" 10 px ; size names 13 px ; "Set the details yourself." 12 px ... Cure offered: one plain clause: set
+  these runs to 14 px
+ON THE BASIC FORM:
+- W1 Nothing is said twice: PARTLY. Seen: "size, route, culture: the essentials" lists the fields printed just below
+  it: "Size", "Trade Route", "Cultural tradition" (in-create-basic-1440) Cure offered: remove
+- W2 No filler: PARTLY. Seen: "size, route, culture: the essentials"; "Designer mode" beside the tabs "Basic" and
+  "Advanced" (in-create-basic-1440) Cure offered: "Create / Designer mode" becomes "Create"
+- W5 One word for one thing: PARTLY. Seen: h1 "Forge a settlement" with button "Forge a draft" (draft and settlement).
+  h2 "Character" with label "Archetype". "Random" beside "Auto (from ... Cure offered: "Forge a draft" becomes "Forge
+  a settlement"
+- W6 Plain words, no machinery: PARTLY. Seen: "Generated themes" names the machine's act (in-create-basic-1440) Cure
+  offered: "Generated themes" becomes "Themes"
+- W7 One way of capitals for each kind of element: NOT MET. Seen: Labels mix title case ("Settlement Name (optional)",
+  "Trade Route", "Regional Threat", "Magic in the World?") with sentence case ("Cultural ... Cure offered: "Trade
+  Route" becomes "Trade route", "Regional Threat" becomes "Regional threat", "Settlement Name" becomes "Settlement
+  name", "Magic in the World?" becomes "Magic in the world?"
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: "size, route, culture: the essentials"
+  describes the screen; "Designer mode" names the app's mode, not the task (in-create-basic-1440) Cure offered: remove
+  both
+- C4 One chief act a view: PARTLY. Seen: "Forge a draft" is 100x40 at 12px at the foot of a 2,231px page. The dark
+  filled "Basic" tab and "Balanced" chip are the heaviest things on the first ... Cure offered: one plain clause: make
+  "Forge a draft" the largest control and keep it in view
+- C5 No control is a picture alone: NOT MET. Seen: Seven "?" marks with no word ("? / Help: Size", "? / Help: Trade
+  Route" ... "? / Help: Magic in the World?") and "(the down arrow) / Scroll to ... Cure offered: "?" becomes "About"
+  (e.g. "About size"); "(the down arrow)" becomes "To Forge"
+- C6 The same act carries the same word everywhere: PARTLY. Seen: "Forge a draft" here; "Forge a town" on Create for
+  the same act (in-create-basic-1440; in-create-1440) Cure offered: "Forge a draft" becomes "Forge a settlement"
+- O5 A heading and a control each read alone: PARTLY. Seen: "Foundations" needs "size, route, culture: the essentials"
+  to explain it; "Character" needs "Archetype" (in-create-basic-1440) Cure offered: "Character" becomes "Archetype"
+- R1 No small or faint text: PARTLY. Seen: Selects 16px and chips 14px. Exceptions (approximate): "?" 11px at 4.18;
+  "Create" 12px; "Forge a draft" 12px. Unfolded: "Read full reference becomes" ... Cure offered: set these to 14px,
+  4.5 to 1
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: The back control "Create" is 12px
+  plain-looking text beside "Designer mode" (picture in-create-basic-1440.png) Cure offered: one plain clause: style
+  "Create" as a link
+- R3 Labels stay in place: PARTLY. Seen: Each archetype's meaning shows only on hover: "Balanced / No dominant
+  characteristic" and "Mining Colony / Resource extraction; high military" are ... Cure offered: one plain clause:
+  print the one-line meaning under the chosen archetype
+ON THE ADVANCED FORM:
+- W1 Nothing is said twice: NOT MET. Seen: "Click: Allow becomes Force becomes (the cross) Exclude" printed 3x. "force
+  or forbid specifics", "Force or forbid", "Nothing forced or forbidden" in ... Cure offered: print the legend once
+  above the three lists; remove "Goods that leave and goods that arrive."
+- W2 No filler: PARTLY. Seen: "Optional" on "Fine-tune: resources and stress"; "size, route, culture: the essentials";
+  "Designer mode" (in-create-advanced-1440) Cure offered: remove
+- W5 One word for one thing: NOT MET. Seen: Field against summary: "Cultural tradition" / "Tradition"; "Generated
+  themes" / "Themes"; "Regional Threat" / "Threat"; "Magic in the World?" with ... Cure offered: "Force or forbid"
+  becomes "Force or exclude"; "Guarantee or forbid" becomes "Force or exclude"; summary names = field names
+- W6 Plain words, no machinery: PARTLY. Seen: "NEARBY RESOURCESconstrained by random_trade access" prints a raw key;
+  "No overrides active"; "Medium / 50". FROM SOURCE ... Cure offered: "constrained by random_trade access" becomes
+  "limited by the trade route"
+- W7 One way of capitals for each kind of element: NOT MET. Seen: Side by side: "Force All", "Exclude All", "Expand
+  All", "Collapse All", "Available Services", "Trade Dynamics" (title case) against "Clear all", ... Cure offered:
+  "Force All" becomes "Force all", "Exclude All" becomes "Exclude all", "Expand All" becomes "Expand all", "Collapse
+  All" becomes "Collapse all"
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: Instruction on the working page, not in a
+  "?" note: "Click: Allow becomes Force becomes (the cross) Exclude". "size, route, culture: the essentials" ... Cure
+  offered: move the legend into a "?" note
+- C2 A destructive or costly act asks its own question, and the answers name the acts: PARTLY. Seen: "Clear all",
+  "Reset" and "Exclude All" act on every choice in a list. The file shows no question for them, but "Clear all" was
+  disabled at capture, ... Cure offered: "Clear all" becomes ask "Clear every forced and excluded choice?" with
+  "Clear" and "Keep"
+- C4 One chief act a view: PARTLY. Seen: "Forge a draft" is 100x40 at 12px, at the foot of a 3,107px page (16,417
+  unfolded). The three sets of "Force All / Reset / Exclude All / Expand All / ... Cure offered: one plain clause:
+  keep "Forge a draft" in view and larger than the list tools
+- C5 No control is a picture alone: NOT MET. Seen: The same seven "?" marks ("Help: Size" ... "Help: Magic in the
+  World?") and "(the down arrow) / Scroll to bottom", NO-WORD (in-create-advanced-1440) Cure offered: "?" becomes
+  "About size" etc.; "(the down arrow)" becomes "To Forge"
+- C6 The same act carries the same word everywhere: NOT MET. Seen: "Reset" and "Clear all"; "Exclude" and "forbid";
+  "Force" and "Guarantee"; "Forge a draft" here and "Forge a town" on Create (in-create-advanced-1440; ... Cure
+  offered: one word each: "Clear", "Exclude", "Force", "Forge a settlement"
+- S1 An empty page says what belongs there and what to do next, and gives the control for it: PARTLY. Seen: "Nothing
+  forced or forbidden" states the empty list but not what to do. "Your settings / Nothing set" is followed at once by
+  six settings ("Size ... Cure offered: "Nothing set" becomes remove
+- O5 A heading and a control each read alone: PARTLY. Seen: "SETTLEMENT STRESS" stands alone over "Random". "Trade
+  Dynamics" needs "Exports & imports" under it to explain it. (in-create-advanced-unfolded-1440) Cure offered: "Trade
+  Dynamics" becomes "Exports and imports"
+- O7 One section, one point: PARTLY. Seen: One section does three jobs: "Institutions, services and trade".
+  "Fine-tune: resources and stress" does two. (in-create-advanced-1440) Cure offered: one plain clause: split into
+  "Institutions", "Services", "Trade" sections
+- R1 No small or faint text: PARTLY. Seen: Most text is 14px ("14: 8967"). Exceptions (approximate): "?" 11px at 4.18;
+  "Read full reference becomes" 10px at 3.95; note titles 13px at 3.95; ... Cure offered: set to 14px and 4.5 to 1
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: State is shown by glyphs (" Allow
+  becomes Force becomes (the cross) Exclude"). FROM SOURCE ConfigurationPanel.jsx:218-220: in random mode the ... Cure
+  offered: one plain clause: show disabled chips without a button's border
+- R3 Labels stay in place: PARTLY. Seen: The search field's only label is its placeholder: "Search institutions,
+  services and goods" (spoken name = placeholder; no label line in main text). ... Cure offered: add a visible label
+  "Search" above the field
+ON THE SMALL NOTES OF BOTH FORMS:
+- W1 Nothing is said twice: PARTLY. Seen: Each note repeats its field's label as its title, right under the label:
+  "Size / ? / Size"; "Magic in the World?" twice ... Cure offered: remove the note's title
+- W2 No filler: PARTLY. Seen: "More about Age in the Compendium." beside the link "Open Compendium becomes": the whole
+  note is a pointer, said twice (in-create-basic-notes-1440) Cure offered: "More about Age in the Compendium." becomes
+  one sentence on what Age changes
+- W5 One word for one thing: PARTLY. Seen: "Read full reference becomes" and "Open Compendium becomes" both lead to
+  the Compendium (/compendium#tiers, /compendium) ... Cure offered: "Read full reference becomes" becomes "Open
+  Compendium becomes"
+- W7 One way of capitals for each kind of element: PARTLY. Seen: Note titles mix cases: "Trade Route", "Regional
+  Threat" against "Cultural tradition" (in-create-basic-unfolded-1440) Cure offered: "Trade Route" becomes "Trade
+  route"
+- W8 No superlative and no claim that cannot be checked on the page: PARTLY. Seen: "the militia is the most important
+  institution" is a superlative, though it is said of the setting (in-create-basic-notes-1440) Cure offered: "the
+  militia is the most important institution" becomes "the militia leads"
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: The Age note gives nothing needed at that
+  moment: "More about Age in the Compendium." The others say what the choice does: "Yes: magic shapes which ... Cure
+  offered: as W2
+- C1 Every control names its act or its destination: PARTLY. Seen: "Read full reference becomes" does not say where it
+  goes; "Open Compendium becomes" does (in-create-basic-notes-1440) Cure offered: "Read full reference becomes"
+  becomes "Open Compendium becomes"
+- C5 No control is a picture alone: NOT MET. Seen: All seven marks are "?" with no word: "? / Help: Size" ... "? /
+  Help: Magic in the World?" (in-create-basic-1440) Cure offered: "?" becomes "About size" etc.
+- C6 The same act carries the same word everywhere: PARTLY. Seen: Same destination, two words: "Read full reference
+  becomes" / "Open Compendium becomes" (in-create-basic-unfolded-1440) Cure offered: as C1
+- C7 The way to say no or to leave is plain and beside the way to say yes: PARTLY. Seen: No word to close a note is
+  printed. NOTE 1 shows only "(the up arrow)" (in-create-basic-notes-1440). Read one way: closed by pressing the mark
+  again, ... Cure offered: add "Close" to each note
+- O5 A heading and a control each read alone: PARTLY. Seen: The link words do not say where they go: "Read full
+  reference becomes" (in-create-basic-notes-1440) Cure offered: as C1
+- R1 No small or faint text: NOT MET. Seen: Approximate: note text 11px ("From Thorpe to Metropolis..." 11px); note
+  titles 13px at 3.95; links 10px at 3.95; mark "?" 11px at 4.18 ... Cure offered: note text 14px; titles and links
+  4.5 to 1
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: The mark is a 19x32 "?" at 11px and
+  4.18 to 1 (in-create-basic-1440). It is pressable but small and faint; no picture was taken of it. Cure offered: one
+  plain clause: give the mark a visible button shape and 44px target
+ON THE WAIT:
+- W1 Nothing is said twice: PARTLY. Seen: "Forging..." then "Forging Magnacivitas...". "assembling the dossier..."
+  then "Laying out the settlement dossier..." (create-running-out-1440) Cure offered: remove "Laying out the
+  settlement dossier..."
+- W5 One word for one thing: PARTLY. Seen: "Forging Magnacivitas..." (a settlement) and then "assembling the
+  dossier..." / "settlement dossier" (create-running-out-1440) Cure offered: "Laying out the settlement dossier..."
+  becomes "Laying out Magnacivitas..."
+- W7 One way of capitals for each kind of element: PARTLY. Seen: "Forging..." and "Laying out the settlement
+  dossier..." start with a capital; the ten step lines do not ("reading the land...") ... Cure offered: "reading the
+  land..." becomes "Reading the land..." (all ten)
+- S2 A wait shows the thing itself or names the step under way: PARTLY. Seen: It names steps and never says only
+  "Loading". It forecasts no length (HOUSE-WAIT kept). But the ten steps appear together at 678 ms and are ticked ...
+  Cure offered: one plain clause: end the wait when the settlement is ready
+- R1 No small or faint text: PARTLY. Seen: The button "Forging..." is on the 13px button (picture
+  create-running-1440.png). The step list's size and contrast were not measured; both readings ... Cure offered: step
+  lines 14px
+ON THE WRONG-ADDRESS NOTICE:
+- W2 No filler: PARTLY. Seen: "There is no page at /nothing-here." partly restates the heading "NO SUCH PAGE" (it adds
+  the address) (not-found-1440) Cure offered: heading "No such page" becomes remove; keep the sentence
+- W7 One way of capitals for each kind of element: PARTLY. Seen: Shown in capitals "NO SUCH PAGE"; FROM SOURCE
+  src/copy/en.js:531 writes "No such page" (not-found-1440) Cure offered: one plain clause: drop the capitals style on
+  the rubric
+- S5 A page that is not found says so in one plain sentence and gives a way onward: PARTLY. Seen: It says so plainly,
+  in two sentences rather than one, and the way onward is the Create page under it ("Forge a town becomes"). No word
+  says the ... Cure offered: "There is no page at /nothing-here. The address may be mistyped, or the link may have
+  gone stale." becomes "There is no page at /nothing-here. This is Create."
+- O6 The reader can see where they are and the way back: PARTLY. Seen: The address changes from /nothing-here to
+  /create ("FINAL: /create") with nothing said; the h1 below is "The town is simulated, so each piece ... Cure
+  offered: as S5
+- R1 No small or faint text: NOT MET. Seen: Heading 11px and sentence 12px (approximate; contrast 7.33 and 13.8 is
+  fine). In the picture they sit on the map picture, not on the paper. ... Cure offered: 14px on the paper panel
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: "Close" is 47x32 at 11px, plain text
+  at the far right, away from the sentence (picture not-found-1440.png) Cure offered: one plain clause: give "Close" a
+  button shape beside the sentence

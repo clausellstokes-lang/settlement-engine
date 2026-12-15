@@ -1,0 +1,103 @@
+STRICT B, THE PLANS' PAGE AND THE PAGE AFTER A PURCHASE: the unit's file (the twentieth chair; read with
+`START-STRICT-PASS.txt` beside it, which binds you word for word; written 08:34 UTC on 2026-12-15)
+
+WHOSE: the builder that holds `lane/site-page-pricing-2026-12-08`, the seat in place or its successor. IT IS THAT
+BUILDER'S NEXT UNIT once the lane's merge with the join is pushed, before the start file's units for the page's form,
+which stand after it.
+
+YOUR SURFACE: `/pricing`, signed out and signed in on each plan, at 1,440 and at 390; the purchase's dialog as it
+opens from this page; `/checkout/success` in each state it can reach. Your files as your lane's start file names them,
+with `src/copy/pricingPage.js`. `src/components/PurchaseModal.jsx` was also changed on `lane/look-site-2026-12-14`: a
+meeting, named for the joiner. The purchase as it opens from a settlement's page is not yours.
+
+EVERY MONEY LINE OF THIS SURFACE IS HELD (the common file's section D; T-48 point 3 (c)): a price, a period, a
+renewal, the way to stop it, a refund, what a credit buys, a saving, who bills. So is every message the page after a
+purchase shows. You list each, draft each by the two tests, and build none before the chair rules that line by name.
+THE FORM OF T-48 POINT 3 (c) IS WHAT YOU DRAFT TOWARD.
+
+RULED ALREADY (T-49 point 7), and built by you now:
+(a) No badge of rank: "MOST POPULAR" is gone and stays gone. Nothing has been sold, and a claim is not made before it
+   is true.
+(b) NO SAVING IS TYPED BY HAND. Where a saving is printed, it is worked from the two prices beside it by the page's
+   own code, and rounded down. By the pack prices the page prints, the larger pack's saving is 33 in the hundred, not
+   34. If no saving is printed on your lane, none is added.
+(c) THE RENEWAL'S LINE STAYS AS THE REBUILT PAGE PRINTS IT, beside the cards: it agrees with the Terms.
+(d) THE PLANS' NAMES are Wanderer, Cartographer and Founder, and the AI's is the Surveyor; a line that invites to sign
+   up says "a free account". Out: "Free" as a column's head where the plan's name belongs, "PREMIUM", "tier". A
+   Founder holds a chair, not a seat.
+(e) A unit of the AI's work is a task and it is paid in credits; out: "narrative credits".
+
+WHAT IS NOT HELD, and is yours to build at once: a heading, a label, a control's words, a spoken name, the order of
+the page's own words, where none of them is a money line.
+
+YOUR CLOSE LINE is your seat's own, as your start file has it.
+
+THE READ'S ROWS FOR YOUR PAGES (T-49 point 2): what the chair's readers, who built none of it, marked on your surface
+against the fixed tests, each row a test, its verdict, what was seen and the cure the reader offered. THEY ARE A FLOOR
+AND NOT YOUR TABLE: every row is answered in your table by its test's letter (cured, or left with the reason in a
+line), and your table goes on to every line they did not name. A reader's cure is an offer: the two tests of the
+common file's section C decide the word. Where a row touches a held kind or a settlement's page, the common file's
+sections A and D stand over it.
+ON THE PLANS PAGE AS REBUILT:
+- W1 Nothing is said twice: NOT MET. Seen: "Generate a town in seconds. Then run the region for years." and "Generate
+  a town in seconds, then run the region for years." ; "Credits bought in a ... Cure offered: Money lines doubled:
+  credit expiry (3 places), flat task price (3), bulk discount (2), failed-task refund (2); keep each once. Non-money:
+  Cartographer line "Generate a town in seconds, then run the region for years." becomes remove
+- W2 No filler: PARTLY. Seen: "Pay for the thing, own the thing." ; "The price is the price." ; "What a month actually
+  costs" ; "PLANS" above "Pricing" (pricing-1440) Cure offered: "What a month actually costs" becomes "What a month
+  costs"
+- W5 One word for one thing: NOT MET. Seen: "What each plan includes" / "Every tier runs the same simulation." /
+  "Subscription tiers" ; "Forge a settlement" / "Generate any size" ; "The Founder ... Cure offered: "Every tier runs
+  the same simulation." becomes "Every plan runs the same simulation."
+- W6 Plain words, no machinery: PARTLY. Seen: "only the deterministic engine writes canon" ; "The engine may take one
+  pass or ten underneath." ; "pay your provider directly for inference" ; "A ... Cure offered: "The engine may take
+  one pass or ten underneath." becomes remove
+- W8 No superlative and no claim that cannot be checked on the page: PARTLY. Seen: "Generate a town in seconds."
+  (speed cannot be checked on the page) ; "Then run the region for years.Under development" (a promise marked not
+  built) ... Cure offered: "Generate a town in seconds. Then run the region for years." becomes remove the "Then run
+  the region for years." half while it is under development
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: "Every optional AI feature reads and
+  proposes; only the deterministic engine writes canon." ; "The Hall is a place in the credits, not a revenue ... Cure
+  offered: "The Hall is a place in the credits, not a revenue lane." becomes remove
+- W11 Short sentences: PARTLY. Seen: 27 words: "Set a realm to living, and when you come back after a week or a season
+  the time has passed: wars resolved, prices moved, chronicles ... Cure offered: becomes "Set a realm to living. When
+  you come back, the time has passed: wars resolved, prices moved, chronicles written."
+- C1 Every control names its act or its destination: PARTLY. Seen: credit-pack buttons print only "$4.99", "$9.99",
+  "$19.99" (spoken "25 credits, $4.99, Available at launch") (pricing-1440 controls) Cure offered: Money control: the
+  act word is missing beside the price; the owner words it
+- C4 One chief act a view: PARTLY. Seen: "Start free" (gold, filled) and "Subscribe" (dark, filled) sit side by side
+  at one size (picture pricing-1440.png) Cure offered: one plain clause: draw one of the two as the main button
+- C5 No control is a picture alone: PARTLY. Seen: "button:button NO-WORD Cure offered: other
+- C6 The same act carries the same word everywhere: PARTLY. Seen: "Forge a settlement" (button) and "Generate any size
+  from hamlet to metropolis" (pricing-1440) Cure offered: "Generate any size" becomes "Forge any size"
+- O1 The page leads with the thing itself: PARTLY. Seen: first screen: tagline, then "Settlements are simulated from
+  constraints. Every optional AI feature reads and proposes..." before the plans; plans and ... Cure offered: that
+  paragraph becomes remove, so the plan table rises
+- O5 A heading and a control each read alone: PARTLY. Seen: h2 "Surveyor" says nothing alone; h3 "The Founder Charter"
+  needs its paragraph; "Request a chair" needs the paragraph (pricing-1440) Cure offered: "Surveyor" becomes
+  "Surveyor: AI tasks"
+- O7 One section, one point: PARTLY. Seen: the plan table carries a pitch row: "Set a realm to living, and when you
+  come back after a week or a season the time has passed..." ; the Founder ... Cure offered: pitch row in the table
+  becomes remove
+- M2 A plan's name and first line carry its difference from the plan before;: NOT MET. Seen: Cartographer's first line
+  "Generate a town in seconds, then run the region for years." does not name its difference from Wanderer ; the table
+  lists ... Cure offered: Missing: Cartographer's first line does not carry its difference; the "Not included" cells
+  are a list of lacks. The owner words the lines
+- M5 The terms, the privacy page and the refund terms are at hand where the purchase is made: PARTLY. Seen: "Terms"
+  and "Privacy" are in the footer; no refund terms are linked; "A task that fails refunds its credits automatically."
+  (pricing-1440) Cure offered: Missing: a link to the refund terms where the purchase is made
+- R1 No small or faint text: PARTLY. Seen: approximate: "Available at launch" 11 px; "Visit the Founders' Hall
+  becomes" 11 px; "Start free", "Request a chair" 13 px; floating "(the down ... Cure offered: one plain clause: set
+  these runs to 14 px
+- R2 What can be pressed looks pressable, and what cannot does not: PARTLY. Seen: "Subscribe" cannot be pressed
+  ("button:button DISABLED") yet is drawn as a filled button (picture pricing-1440.png) Cure offered: one plain
+  clause: draw the unavailable button flat, not filled
+ON THE PLANS PAGE, SIGNED IN ON THE FREE PLAN (READ ON THE JOIN):
+- C1 Every control names its act or its destination: NOT MET. Seen: The Wanderer button reads "Current plan": a state
+  on a live control (not marked DISABLED) that names no act Cure offered: Show "Current plan" as a label, not a button
+- R2 What can be pressed looks pressable, and what cannot does not: NOT MET. Seen: "Current plan" keeps the button's
+  size and style ("288x44", 13 px w800, as "Start free") and is pressable, though there is nothing to do Cure offered:
+  Plain text or a marked, unpressable badge
+ON THE PAGE AFTER A PURCHASE (READ ON THE JOIN):
+- O6 The reader can see where they are and the way back: PARTLY. Seen: No way back to the dossier or the Library from
+  the page's own part; only the shared header Cure offered: Add "Go to Library" beside "Email support"

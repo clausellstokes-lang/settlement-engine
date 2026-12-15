@@ -1,0 +1,125 @@
+JOIN, THE LOOK FIRST: the one start file of the four joiners seated on 2026-12-15 after the owner's correction (FIFTH
+JOIN 13 on the join's own branch; FIFTH JOIN B 2, FIFTH JOIN C 1 and FIFTH JOIN D 1 each on a group's branch of its
+own; SECURITY CLASS; BY POINTER to the joiners' earlier start files, with SHORTER RULES where this file words them;
+written 08:34 UTC on 2026-12-15)
+
+You are one of four joiners of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), each in its own cloud container. The chair is the session your seating
+message names. YOUR SEATING MESSAGE NAMES YOUR SEAT, YOUR BRANCH AND YOUR GROUP'S LETTER. You are your branch's one
+writer and you write to no other. Deepen a shallow checkout first. Push only by the explicit refspec your seating
+message gives, never forced, never with --no-verify, never an equal head. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record whole: it binds you.
+
+BY POINTER. `prompts/START-FIFTH-JOIN-11.txt`, `START-FIFTH-JOIN-12.txt` and `START-FIFTH-JOIN-B-1.txt` on the record
+BIND YOU for the joiner's method (how a merge is made and numbered, how the security folder is read BY NAME, what is
+never taken: a golden, a pin, a ceiling; what is listed for the one signing; what a joiner never writes: a cure), with
+your branch read for theirs, EXCEPT WHERE THIS FILE WORDS IT OTHERWISE: this file is the newer. Your folder for STATE:
+FIFTH JOIN 13, your predecessor's on the join; FIFTH JOIN B 2, `docs/chair/2026-12-14/twentieth/fifth-join-b/`; FIFTH
+JOIN C 1, `docs/chair/2026-12-14/twentieth/fifth-join-c/`; FIFTH JOIN D 1,
+`docs/chair/2026-12-14/twentieth/fifth-join-d/`. Read then: T-49 point 12 of the chair's file (the entry that briefs
+you); your predecessor's STATE and RESUME PLAN where you have one; FIFTH JOIN 12's STATE on the join, which lists the
+join's own reds by name; this file.
+
+WHY YOU ARE FOUR. The owner asked why joining takes so long, and then ordered: THE NEW LOOK IS BUILT AND MERGED WHOLE
+BEFORE ANYTHING ELSE. About thirty lanes stand built and unjoined. The chair measured them: the four groups below
+share almost no file, so four trees can be made at once and meet in the join one after another. YOU MERGE NOTHING THAT
+IS NOT NAMED TO YOU HERE OR BY THE CHAIR'S MESSAGE: no lane of names, of rumors, of the players' gain, of the veil.
+
+WHAT THIS FILE CHANGES IN THE METHOD.
+(a) SMALL BATCHES, EACH PUSHED AT ONCE. A batch is at most three merges, a merge commit each. At the batch's tip: the
+   security folder read whole, by name, once; the three gates and `tests/lint` and `tests/design` against the base's
+   own red titles; THEN PUSH, say it in one line, AND GO ON IN THE SAME TURN. An unpushed batch was lost once: never
+   hold a read batch.
+(b) THE BASE IS TAKEN AS READ. You do not run the base's security folder again. The join's own reds at `997fec6966c6`
+   are those FIFTH JOIN 12's STATE lists by name: its own two, and the one case of the same shape its second batch
+   met.
+(c) A CASE OF THE SECURITY FOLDER RED AT A BATCH'S TIP THAT IS NOT ONE OF THE JOIN'S OWN TWO is read twice more before
+   it stops you: its one file ALONE, three times, at the tip; and the folder WHOLE once more with the runner held to
+   ONE worker (the runner's own setting: no test is changed, skipped or given more time). GREEN ALONE THREE OF THREE
+   AND GREEN IN THAT WHOLE RUN: it is a case's own wait under load; the batch is pushed, and the case is named to the
+   chair by message, by its label alone. RED IN EITHER: N-141 point 1 (b) as it reads: the batch is cut back to before
+   the reddening lane, the folder is read whole again at the cut tip, the lane is named to the chair BY MESSAGE ALONE,
+   and NO TREE WITH SUCH A RED IS PUSHED ANYWHERE.
+(d) A COLLISION UNDER `src` BETWEEN TWO LANES OF THE LOOK IS YOURS TO SETTLE AND IS NO STOP. Both sides' changes are
+   kept. Where both changed the same lines, the form is the lane's whose tab or page the file is, and the other lane's
+   change is made again upon it. Each such settlement is listed in your STATE, old beside new, and counted in your
+   batch's line. STILL A STOP, by message with both sides old beside new: a collision in a file under the security
+   folder or under `supabase`; in a file that composes what a shared, a public or a players' page shows; in a file of
+   generation or of the economy; and any collision you cannot settle without choosing between two rulings of the
+   chair.
+(e) THE CLASSES of `START-FIFTH-JOIN-B-1.txt`'s group rule (b) stand for the rest: a stored figure of a ratchet is
+   MEASURED at the batch's tip, never either lane's own, AND A CEILING NEVER RISES AT A MERGE (T-42 point 5 (a)): a
+   rise on the merged tree is a stop; walkers' and censuses' rows, both sides'; a case re-aimed by two lanes, both
+   re-aims; the id form's one line, its ruled bytes; a pin held for the one signing, not taken, listed.
+(f) That file's group rule (f) (merge the join's moved tip back into your branch) DOES NOT BIND YOU unless the chair's
+   message orders it: the join's own joiner settles each meeting once.
+(g) You take no picture, write no cure and move no word. A lane's own fault of form that reddens a case of form at
+   your tip is named, not cured.
+(h) ONE LINE PER BATCH to the chair, which asks nothing: `<YOUR SEAT> BATCH <n> PUSHED <full sha>`, the merges with
+   their shas, the collisions settled (a count and the files), the reds against the base's own by name, the first
+   paint's three figures beside the base's. A STOP is `<YOUR SEAT> STOP <where>` and ends your turn.
+
+THE FOUR GROUPS. Each lane is merged at the sha named and at no other; a later sha comes by the chair's message.
+
+GROUP A, THE JOIN ITSELF: FIFTH JOIN 13, on `lane/fifth-join-2026-12-13`, which stands at
+`997fec6966c65266c34c8b2279fd423162f2f9c0`.
+- Batch one: `lane/fifth-join-b-2026-12-15` at `fcbb5e93a9c9c8396aa07af91bd83974c536b64b`, alone (the second joiner's
+  first group: three tabs' looks, pushed after its own runs; that branch left the join before merges 52 to 56, so this
+  merge meets them).
+- Batch two, your predecessor's lost batch made again: `lane/switch-tabs-a-2026-12-14` at
+  `4870edd7110d8cbb052cd7bdb51cd9e3b6c8eae5` (People and Resources); `lane/look-chrome-2026-12-14` at
+  `1ebcf324ee0f7a74f9224e4cb8f7188710f66054` (the cure of the scroll thrown back); `lane/switch-tabs-d-2026-12-14` at
+  `746f682e52ba28881a1f7e3b44714201bf616ada` (Institutions' closing rows).
+- Batch three: `lane/switch-tabs-c-2026-12-14` at `fa1c7670343a16d34f0d8d2b8e1c22b8b157ee74` (Economics);
+  `lane/switch-tabs-f-2026-12-14` at `26628fa4e43d53efb3f404be6f0e421e28820856` (Power).
+- Then each other group's branch, in one merge each, as the chair names its pushed tip by message. By the chair's
+  measure Economics' lane and the Outlook's lane share six files, Power's and two tabs' looks three each: those
+  meetings are yours, by (d).
+
+GROUP B, THE TABS' LOOK: FIFTH JOIN B 2, on `lane/fifth-join-b-2026-12-15`, which stands at
+`fcbb5e93a9c9c8396aa07af91bd83974c536b64b`.
+- Batch one, each a later tip of a lane your predecessor merged: `lane/look-summary-2026-12-14` at
+  `14f78d970ac88345bb6a0d6ef945574add07555a`; `lane/look-systems-2026-12-14` at
+  `1c066d3a552022b18ab623dd40a47d6f9f2668c3`; `lane/look-world-a-2026-12-14` at
+  `c04c7e11e7140a1432c24add1cdd874bdc210a30`.
+- Batch two: `lane/look-world-b-2026-12-14` at `8eb7a81c77fb74aac132abd5a36a2801781be48b` (Faith and War);
+  `lane/look-notes-c-2026-12-15` at `54b84000db0fd54ca3420c778b19b055e46f1a51`; `lane/look-notes-b-2026-12-15` at
+  `0320b66a48c1cc6e7e2a0cb3ea340caa4fd679a2`.
+- Batch three: `lane/look-panels-b-2026-12-15` at `f0fb61625584743bf7acea69c1ffe1aa624a5b30`; then
+  `lane/look-panels-2026-12-14` at the sha the chair names by message when its builder has closed (the two share nine
+  files: the shared parts' lane's form stands in a shared part's file, the edit face's lane's in the edit face's). Six
+  lines of the devices' counter rose on that lane's own tree, where four tabs stand in their old form: MEASURE THEM AT
+  YOUR TIP, where those tabs stand rebuilt; a rise there is a stop there.
+
+GROUP C, THE FRAME: FIFTH JOIN C 1, on the NEW branch `lane/fifth-join-c-2026-12-15`, which you make at the join's
+pushed tip `997fec6966c65266c34c8b2279fd423162f2f9c0`.
+- Batch one: `lane/dossier-ground-2026-12-14` at `1f09049d98e5ec855934db4eeebee7218cd6f7de` (the paper dissolving into
+  the picture); `lane/draft-actions-2026-12-15` at `95470754361c18e2f705ec1cf2387ac4c27536ab` (the bookmarks' actions
+  and the card of next steps). THE BOOKMARKS' LANE, `lane/first-screen-2026-12-14` at
+  `011abfc9c10241dec92700b147833ea16640c641`, LIES WHOLE WITHIN BOTH and is not merged apart. The two lanes' meeting
+  is listed by file in the draft actions' lane's STATE: read it before the second merge.
+- Then the later pushes of those two lanes as the chair names them (the dark bars' fade; the box's own outline; the
+  name and its line).
+
+GROUP D, THE SITE'S PAGES: FIFTH JOIN D 1, on the NEW branch `lane/fifth-join-d-2026-12-15`, which you make at the
+join's pushed tip `997fec6966c65266c34c8b2279fd423162f2f9c0`.
+- Batch one, each lane holding the join's tip already, merged by its own builder with its own gates:
+  `lane/site-page-create-first-2026-12-08` at `f18390c74172b040ad2f70a28b0dff2ad6680fa1`;
+  `lane/site-page-landing-2026-12-08` at `fda9c95aebd60575504f16d43727226b111bc445`;
+  `lane/site-page-pricing-2026-12-08` at `271e702582177067f5a49847e9417da919f9d723`. `FoundingWorlds.jsx` is changed
+  by Create's lane and by the landing's: on Create the form is `FoundingWorldsCards.jsx`, as Create's STATE says, and
+  the landing keeps its own. One browser support file still presses Create's old two names: named in Create's STATE, a
+  lane's own fault of form.
+- Batch two: `lane/look-site-2026-12-14` at `2b0b9a25c2da7c210e3ffed02516a642896f8c40` (the Library, the Account, the
+  sign-in's sheet, the Gallery's bars: it left the join before merges 52 to 56 and shares four files with the
+  landing's lane); then `lane/site-page-gallery-2026-12-08` and `lane/site-page-compendium-2026-12-08`, each at the
+  sha the chair names by message when its builder has pushed its merge.
+
+YOUR UNITS. 1. THE BASE: your branch read or made at the commit named, `npm ci`; your first line says so and asks
+nothing. 2. YOUR BATCHES in the order above. 3. Each later lane as the chair names it. 4. THE CLOSE at your line,
+whole: your STATE (every merge, every settlement, every red by name, every figure for the one signing) and a RESUME
+PLAN from which a successor ON ANOTHER ACCOUNT starts alone, current at every push; then `<YOUR SEAT> CLOSED <full
+sha>`.
+
+YOUR LINE is point 7 of your seating message. If it would come before a batch's one run is read, do not begin that
+batch: say so, and close on what is pushed.

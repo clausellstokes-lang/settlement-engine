@@ -1,0 +1,118 @@
+STRICT I, THE GUIDE: the unit's file (the twentieth chair; read with `START-STRICT-PASS.txt` beside it, which binds
+you word for word; written 08:34 UTC on 2026-12-15)
+
+WHOSE: STRICT GUIDE 1, a builder on a NEW lane, `lane/strict-guide-2026-12-15`, made at the join's pushed tip that its
+seating message names.
+
+YOUR SURFACE: `/about/guide`, whole, at 1,440 and at 390. Your files: `src/components/HowToUse.jsx`, what it mounts
+under `src/components/howto/`, and the Guide's own keys under `src/copy/`.
+
+RULED ALREADY (T-48 point 3 (h); T-49 points 3 and 4), and built by you:
+(a) A title is a task that begins with a verb, three to eight words. One opening sentence, then numbered steps of
+   about ten words, each beginning with a verb or a short place; the condition first.
+(b) EVERY CONTROL IS NAMED EXACTLY AS ITS PAGE PRINTS IT, in quotation marks. For a control of a page this pass
+   reaches, that is the word T-49 point 4 rules (the forms' control "Forge a settlement"; the page in the header is
+   "Create", whose words are painted and stay). For a control of a settlement's page, the word that page prints today.
+(c) THE GUARD: a test of your own under `tests/lint/` that reads every quoted control of the Guide and finds it among
+   the words the app prints, with a register beside it of the names that stand on another lane until the join, each
+   with its lane; THE REGISTER ONLY SHRINKS and is empty at the join.
+(d) What is another page's work leaves the Guide and is listed for the chair, not moved by you: the plans' questions,
+   and the account of why the thing works as it does. A PRICE IS NOT SAID AGAIN IN A STEP: the step names the plan and
+   the plans' page says the sum.
+(e) No selling inside a step. At most three marks, never one upon another.
+(f) A sentence past about twenty-five words is cut in two or cut.
+
+YOUR CLOSE LINE: `STRICT GUIDE 1 BUILT <sha>` or `STRICT GUIDE 1 STOP <where>`.
+
+THE READ'S ROWS FOR YOUR PAGES (T-49 point 2): what the chair's readers, who built none of it, marked on your surface
+against the fixed tests, each row a test, its verdict, what was seen and the cure the reader offered. THEY ARE A FLOOR
+AND NOT YOUR TABLE: every row is answered in your table by its test's letter (cured, or left with the reason in a
+line), and your table goes on to every line they did not name. A reader's cure is an offer: the two tests of the
+common file's section C decide the word. Where a row touches a held kind or a settlement's page, the common file's
+sections A and D stand over it.
+ON THE GUIDE:
+- W1 Nothing is said twice: PARTLY. Seen: "Every rule and catalog is in the Compendium." and "Every catalog the
+  simulator uses is in the Compendium."; "Library: ... With Cartographer, group ... Cure offered: "Every catalog the
+  simulator uses is in the Compendium." becomes remove
+- W2 No filler: PARTLY. Seen: "The Keeper's Handbook: keeping a world, day to day."; "Constraint is the whole
+  method."; "Coherence follows from constraint." Cure offered: remove each
+- W5 One word for one thing: NOT MET. Seen: "Narrative" / "Narrative Refinement" / "Narrative Refinement Layer" /
+  "Polish with AI"; "the detail tabs" / "Dossier tabs"; "Canonize" / "Mark ... Cure offered: one name each:
+  "Narrative"; "Dossier tabs"; "Canonize"; "Share to Gallery"
+- W6 Plain words, no machinery: NOT MET. Seen: "The structural layer ... is a deterministic simulator."; "The five
+  sliders compete for institutional probability"; "Forces and exclusions persist ... Cure offered: "The relationship
+  is bidirectional and both settlements update immediately." becomes "Both settlements change at once."
+- W7 One way of capitals for each kind of element: PARTLY. Seen: headings in sentence case ("Quick start", "Your first
+  settlement"); exceptions in named things: "Link a Neighbouring Settlement", "Edit Names", ... Cure offered: "Link a
+  Neighbouring Settlement" becomes "Link a neighbouring settlement" (and the screen with it)
+- W8 No superlative and no claim that cannot be checked on the page: PARTLY. Seen: "settled by the same mechanical
+  pressures that governed real towns"; "table-ready prose"; "one voice that says only what the simulator already
+  holds" Cure offered: remove
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: the section "Why it works this way"
+  describes the app's working: "The town is simulated, so each piece explains the others."; "The Narrative ... Cure
+  offered: move "Why it works this way" to the About page
+- W11 Short sentences: NOT MET. Seen: 7 sentences past 25 words: "When you want table-ready prose, Polish with AI
+  gathers..." (44); "A hungry frontier town told to fear its criminals..." ... Cure offered: split each at its
+  semicolon or comma: "Under Filters, Pending edits shows settlements edited since canon. Has neighbours shows linked
+  ones. In crisis shows those in danger."
+- C5 No control is a picture alone: PARTLY. Seen: "button:button NO-WORD / other / (the down arrow) / Scroll to
+  bottom" Cure offered: "(the down arrow)" becomes "To bottom", or remove
+- C6 The same act carries the same word everywhere: PARTLY. Seen: "Canonize a draft" / "Mark Canon before sharing";
+  "use Share to Gallery in its header, or Export to gallery in a live dossier's action band"; ... Cure offered: one
+  word each: "Canonize", "Share to Gallery"
+- O4 No asking for money before the thing has been used;: PARTLY. Seen: a price inside a step: "on a free account,
+  $2.99 keeps a saved settlement's PDF"; "With Cartographer" opens six entries Cure offered: remove the price from the
+  step
+- O5 A heading and a control each read alone: PARTLY. Seen: "Power user" and "Reference" need the line under them; tab
+  names stand with nothing under them: "Crisis", "Guidance", "Magic", "Traditions", "Rumors ... Cure offered: give
+  each bare tab one line, or remove it
+- O6 The reader can see where they are and the way back: PARTLY. Seen: an 8,757 px page; "In this guide" only at the
+  top; the one floating control jumps to the bottom ("Jump to bottom") Cure offered: add "Back to contents" after each
+  h2
+- O7 One section, one point: PARTLY. Seen: the FAQ does the pricing page's work ("Can I cancel my subscription?", "Do
+  you offer refunds?", "What is a Founder chair?"); "Why it works this way" ... Cure offered: move those answers to
+  Pricing and About and link to them
+- G1 A guide's titles are tasks that start with a verb;: NOT MET. Seen: titles are nouns: "Quick start", "Power user",
+  "Reference", "Navigation", "Dossier tabs: Summary", "In the Library", "On the Account page", ... Cure offered: "Your
+  first settlement" becomes "Make your first settlement"; "Linking settlements as neighbours" becomes "Link
+  settlements as neighbours"
+ON THE GUIDE (THE SECOND READER):
+- W1 Nothing is said twice: PARTLY. Seen: "Every rule and catalog is in the Compendium." and "Every catalog the
+  simulator uses is in the Compendium." ; "Press Save to Library." step and ... Cure offered: keep each in its
+  Reference entry; remove the second "Every catalog the simulator uses is in the Compendium."
+- W2 No filler: PARTLY. Seen: "Constraint is the whole method." ; "Coherence follows from constraint." ; "The Keeper's
+  Handbook: keeping a world, day to day." (guide-1440.txt) Cure offered: remove all three
+- W6 Plain words, no machinery: PARTLY. Seen: "a deterministic simulator" ; "compete for institutional probability" ;
+  "deep links to the Compendium" ; "A key that does not start with sk-ant-" ; ... Cure offered: "deterministic
+  simulator" becomes "simulator that gives the same town from the same settings"; "deep links" becomes "links"
+- W8 No superlative and no claim that cannot be checked on the page: PARTLY. Seen: "settled by the same mechanical
+  pressures that governed real towns" ; "Constraint is the whole method." (guide-1440.txt) Cure offered: remove
+- W9 Every sentence is one the reader needs at that moment: PARTLY. Seen: the app describing its working: "Why it
+  works this way" section ; "The structural layer (population, powers, supply chains, hooks) is a deterministic ...
+  Cure offered: cut "Why it works this way" to its last paragraph
+- W11 Short sentences: PARTLY. Seen: over 25 words: "For a particular service, such as Remove Curse, find the
+  institution..." (26) ; "A hungry frontier town told to fear its criminals ... Cure offered: split each at its first
+  comma or semicolon
+- C3 A control's label is one to three words: PARTLY. Seen: each contents link carries its line: "Quick startA first
+  settlement, step by step, and the idea underneath it." (one link, 13 words) (guide-1440.txt) Cure offered: make only
+  "Quick start" the link
+- C5 No control is a picture alone: PARTLY. Seen: "button:button NO-WORD Cure offered: other
+- C6 The same act carries the same word everywhere: PARTLY. Seen: "Canonize a draft" / "Mark Canon before sharing" ;
+  "use Share to Gallery in its header, or Export to gallery in a live dossier's action band" ... Cure offered: one
+  word per act
+- O4 No asking for money before the thing has been used;: PARTLY. Seen: a price inside a task step: "(with
+  Cartographer; on a free account, $2.99 keeps a saved settlement's PDF)" (guide-1440.txt) Cure offered: move the
+  price to the FAQ
+- O5 A heading and a control each read alone: PARTLY. Seen: "Power user" and "Reference" do not say what is under them
+  ; entries printed with nothing under them: "Crisis", "Guidance", "Magic", "Traditions", ... Cure offered: "Power
+  user" becomes "Shape a settlement"; give each bare entry one line or remove it
+- O6 The reader can see where they are and the way back: PARTLY. Seen: h1 "Guide" and a contents list, but on an 8,757
+  px page the only floating control is "(the down arrow) Scroll to bottom"; no way back to the contents ... Cure
+  offered: add "Back to contents" after each section
+- O7 One section, one point: PARTLY. Seen: "Quick start" holds both the steps and "Why it works this way" ;
+  "Reference" holds navigation, tabs, Library and Account (guide-1440.txt) Cure offered: move "Why it works this way"
+  out of Quick start
+- G1 A guide's titles are tasks that start with a verb;: NOT MET. Seen: titles that are not tasks: "Your first
+  settlement", "Why it works this way", "Priorities, stresses and institutions", "Campaigns and names", ... Cure
+  offered: "Your first settlement" becomes "Forge your first settlement"; "Campaigns and names" becomes "Group and
+  rename settlements"

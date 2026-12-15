@@ -1,0 +1,157 @@
+STRICT A, THE LANDING: the unit's file (the twentieth chair; read with `START-STRICT-PASS.txt` beside it, which binds
+you word for word; written 08:34 UTC on 2026-12-15)
+
+WHOSE: the builder that holds `lane/site-page-landing-2026-12-08`, the seat in place or its successor. IT IS THAT
+BUILDER'S NEXT UNIT once the lane's merge with the join is pushed, BEFORE the start file's units 4 and 5, and it
+stands in place of what those units say of words ("no other line is cut without the chair's word" is lifted for the
+rows of this pass by the owner's word of 2026-12-15). The start file's units for the page's form stand, after it.
+
+YOUR SURFACE: the landing at `/home`: the visitor's face and the member's face, at 1,440 and at 390. On a phone the
+lower sections are not mounted, by a decision the code records: KEPT; you do not mount them. Your files as your lane's
+start file names them, `src/copy/landing.js` among them.
+
+RULED ALREADY, LINE BY LINE (T-49 point 6). The chair wrote the page's strict form and showed it to the owner on
+2026-12-15, old beside new. YOU BUILD THESE LINES AS WRITTEN, and you still make the whole table (the common file's
+section B): the forty below are its ruled rows, and every other line the page prints (spoken names, hover notes, the
+member's face, the sample's own labels, the tab's title) is yours to test. A RULED LINE THAT IS UNTRUE OF THE PAGE AS
+IT STANDS ON YOUR LANE IS NOT BUILT: its row says why, and it comes to the chair.
+
+THE FORTY:
+1. First screen, headline. As it stands: "Living settlements for game masters." KEPT.
+2. First screen, line under it. As it stands: "Forge a town and it comes with its economy, its people and the quarrel
+   it is having this week. ..." REWRITTEN: "Each comes with its economy, its people and the quarrel it is having this
+   week."
+3. First screen, button. As it stands: "Forge your first settlement" KEPT.
+4. First screen, second button. As it stands: "Sign in" GONE.
+5. First screen, under the button. As it stands: "Free. No account needed to forge your first town. Credit pricing"
+   REWRITTEN: "Free. No account needed."
+6. First screen, scroll cue. As it stands: "FOLLOW THE ROAD" GONE.
+7. Forge, small label. As it stands: "FORGE" KEPT.
+8. Forge, heading. As it stands: "Pick a size and forge. Eighteen dials when you want them." REWRITTEN: "Pick a size
+   and forge. Every dial when you want it."
+9. Forge, paragraph. As it stands: "Everything after the size is worked out from the place: where the road goes, which
+   smith the ..." REWRITTEN: "The rest follows from the place: where the road runs, who holds power, what was cut down
+   and never grew back. Or set it all yourself."
+10. Forge, line. As it stands: "Every dossier answers the same question: given these constraints, what must this place
+   be?" GONE.
+11. Forge, note. As it stands: "No account needed. Without an account, forge a Town. Sign in free for every size,
+   saving, and ..." REWRITTEN: "Without an account, a town. With a free account, every size and every dial."
+12. Forge, on the sample, twice. As it stands: "derived / npcs" GONE.
+13. Forge, on the sample. As it stands: "Save to Library / free account / saves to your Library" REWRITTEN: "Save to
+   Library / Free account"
+14. Forge, on the sample. As it stands: "Forge this exact town / The same seed makes the same town every time."
+   REWRITTEN: "Forge this exact village"
+15. Narrate, small label. As it stands: "THE VOICE" REWRITTEN: "NARRATE"
+16. Narrate, heading. As it stands: "The same town, in a voice for the table." REWRITTEN: "The same village, told for
+   the table."
+17. Narrate, paragraph. As it stands: "Left is what the engine derived about Cnocby: the road it rolled, the timber it
+   marked out, the ..." GONE.
+18. Narrate, panel labels. As it stands: "Raw / what the engine derived" REWRITTEN: "As forged"
+19. Narrate, panel, three lines. As it stands: "route: road / Picked from coherence-safe pool: road, road, road,
+   isolated, isolated. / ..." REWRITTEN: "Route: road. / Timber: present but depleted. / Blacksmith: one, favored by
+   the terrain and nearby resources."
+20. Narrate, promise. As it stands: "The Narrative Layer is powered by AI. Every AI feature here reads and proposes;
+   only the ..." HELD FOR THE OWNER, not built; the chair's draft: "Narration is written by AI. Nothing in your
+   settlement changes unless you approve it."
+21. Narrate, price and button. As it stands: "5 credits / Narrate" KEPT.
+22. The Realm, small labels. As it stands: "THE REALM / CARTOGRAPHER / Under development ... Under development"
+   REWRITTEN: "THE REALM / CARTOGRAPHER / Under development"
+23. The Realm, heading. As it stands: "Make it canon. Then let the world happen to it." KEPT.
+24. The Realm, two paragraphs. As it stands: "Canonize the draft and Cnocby becomes part of your campaign: it takes
+   events, keeps a ..." REWRITTEN: "A canon settlement keeps a chronicle. Advance the weeks and it answers."
+25. The Realm, under the twelve weeks. As it stands: "Every change carries its cause." KEPT.
+26. The Realm, panel label. As it stands: "The Chronicle writes itself" REWRITTEN: "The Chronicle"
+27. The Realm, line. As it stands: "Beside it, the region: what the neighbours did while Cnocby was busy." REWRITTEN:
+   "Meanwhile, the neighbors."
+28. The Gallery, small label. As it stands: "THE COMMONS" REWRITTEN: "THE GALLERY"
+29. The Gallery, heading. As it stands: "Towns others have forged." REWRITTEN: "Settlements others have forged."
+30. The Gallery, paragraph. As it stands: "You have just read one town. Walk the Gallery and take one that has already
+   lived a little; ..." REWRITTEN: "Copy any of them into your Library with Cartographer."
+31. The Gallery, heading. As it stands: "Founding Worlds" REWRITTEN: "Founding settlements"
+32. The Gallery, line. As it stands: "Fork one of these curated settlements into your own draft, all deterministic
+   from their seed." REWRITTEN: "Open one, or copy it as a draft."
+33. The Gallery, three buttons. As it stands: "Visit Cnocby" REWRITTEN: "Open Cnocby"
+34. Set out, small label. As it stands: "SET OUT" KEPT.
+35. Set out, heading. As it stands: "The world holds together. Yours can too." KEPT.
+36. Set out, button. As it stands: "Forge your first settlement" KEPT.
+37. Set out, plan. As it stands: "Wanderer / FREE ACCOUNT / A free account unlocks every size with full settlement
+   customization, ..." REWRITTEN: "Wanderer. Free. Every size, three saved settlements, sharing to the Gallery."
+38. Set out, plan. As it stands: "Cartographer / PREMIUM / Unlimited saves, unlimited exports, and gallery import. The
+   living ..." REWRITTEN: "Cartographer. Unlimited saved settlements and exports. Copy from the Gallery. The Realm:
+   under development."
+39. Set out, plan. As it stands: "Surveyor / AI / The AI workshop, with Cartographer: an analyst for your world, prose
+   briefs, ..." REWRITTEN: "Surveyor. AI tasks, paid by the credit, with Cartographer. Bring your own key."
+40. Set out, link. As it stands: "FULL PRICING" REWRITTEN: "Compare plans"
+
+NOTES ON THEM.
+(a) The sample settlement, its prose, its names and its twelve weeks are the town's own and are not touched.
+(b) THE SIZE'S OWN WORD: lines 14 and 16 take the word of the size the sample prints. The chair read the sample as a
+   village; if it prints another size, that size's word stands in both lines.
+(c) LINE 11 IS A LIMIT SAID BEFORE IT IS MET, and it is there because line 8 would be untrue without it of a visitor
+   who has no account. Prove from the code what such a visitor can and cannot set, and make the line say exactly that;
+   the draft above is the chair's reading.
+(d) TWO LINES ARE HELD FOR THE OWNER and stay as they stand until his word reaches you through the chair: line 20 (the
+   promise about the AI; the draft is its row; it must stay exactly true) and THE PLAN CARDS' PRICES (no price is
+   added to a card).
+(e) THE PLAN CARDS (lines 37 to 39) say nothing the plans' page does not: check each claim against the plans' page's
+   own table on your lane. Where a card and that table differ, the table stands and the row comes to the chair.
+(f) Line 30: the way to the Gallery is a control whose words are "Open the Gallery"; "Walk the Gallery." as a sentence
+   goes. If the section has no such control, say so in the row and build none.
+(g) THE MEMBER'S FACE does not say "Forge your first settlement" to a member who has one, and never "No account
+   needed": measure what it prints and bring its lines by the same tests.
+
+A MEETING, named for the joiner (T-45 point 2 (c)): `lane/look-site-2026-12-14` also changed
+`src/components/home/LandingArtifacts.jsx` and `LandingBelowFold.jsx`. Name each place where your words and its form
+meet.
+
+YOUR CLOSE LINE is your seat's own, as your start file has it.
+
+THE READ'S ROWS FOR YOUR PAGES (T-49 point 2): what the chair's readers, who built none of it, marked on your surface
+against the fixed tests, each row a test, its verdict, what was seen and the cure the reader offered. THEY ARE A FLOOR
+AND NOT YOUR TABLE: every row is answered in your table by its test's letter (cured, or left with the reason in a
+line), and your table goes on to every line they did not name. A reader's cure is an offer: the two tests of the
+common file's section C decide the word. Where a row touches a held kind or a settlement's page, the common file's
+sections A and D stand over it.
+ON THE LANDING AS REBUILT:
+- W1 Nothing is said twice: NOT MET. Seen: "Free. No account needed to forge your first town." / "No account needed" /
+  "Without an account, forge a Town." ; "Forge your first settlement" x2 ; ... Cure offered: "No account needed"
+  (Forge section label) becomes remove
+- W2 No filler: PARTLY. Seen: page title "Welcome / SettlementForge" ; "Everything it needs is already in the brief."
+  ; "You have just read one town." (home-1440) Cure offered: "You have just read one town." becomes remove
+- W5 One word for one thing: NOT MET. Seen: "settlement" / "town" ("Forge your first settlement" / "forge your first
+  town") ; "Founding Worlds" / "curated settlements" / "Towns others have ... Cure offered: "forge your first town"
+  becomes "forge your first settlement"
+- W6 Plain words, no machinery: NOT MET. Seen: "derived / npcs" ; "route: road / Picked from coherence-safe pool:
+  road, road, road, isolated, isolated." ; "resource: mountain_timber" ; "The same ... Cure offered: "derived / npcs"
+  becomes remove
+- W7 One way of capitals for each kind of element: PARTLY. Seen: h2 "Founding Worlds" ; "The Chronicle writes itself"
+  ; "The Narrative Layer" ; "forge a Town" ; "full Basic / Advanced control" (home-1440); other ... Cure offered:
+  "Founding Worlds" becomes "Founding worlds"
+- W8 No superlative and no claim that cannot be checked on the page: PARTLY. Seen: "The world holds together. Yours
+  can too." ; "Then time runs, and the town answers for it." (the Realm is marked "Under development" further down)
+  ... Cure offered: "The world holds together. Yours can too." becomes remove
+- W9 Every sentence is one the reader needs at that moment: NOT MET. Seen: "Left is what the engine derived about
+  Cnocby" ; "Right is the same three facts for the table." ; "Beside it, the region:" ; "Every dossier answers ...
+  Cure offered: "Left is what the engine derived about Cnocby: ... Right is the same three facts for the table."
+  becomes remove
+- W11 Short sentences: PARTLY. Seen: 38 words "Everything after the size is worked out from the place: ..." ; 32 words
+  "Put it on the world map in the Realm with the towns around it, ... Cure offered: first becomes "Everything after
+  the size is worked out from the place: the road, the smith, the powers, the felled woods."
+- C1 Every control names its act or its destination: PARTLY. Seen: "Follow the road" (link to #forge) does not name
+  where it goes (home-1440) Cure offered: "Follow the road" becomes "See how it works"
+- C5 No control is a picture alone: PARTLY. Seen: "button:button NO-WORD Cure offered: other
+- C6 The same act carries the same word everywhere: PARTLY. Seen: "Fork one of these curated settlements" with buttons
+  "Visit Cnocby", "Visit Mossgate" ; "Canonize the draft" / "Make it canon" (home-1440) Cure offered: "Visit Cnocby"
+  becomes "Fork Cnocby"
+- O3 A sign-in is asked for only when the act needs it, with one line of why: PARTLY. Seen: hero "Sign in" button with
+  no reason beside it; the reason comes later: "Sign in free for every size, saving, and full Basic / Advanced
+  control." ... Cure offered: one plain clause: drop the hero "Sign in", or put the later line under it
+- O5 A heading and a control each read alone: NOT MET. Seen: headings that need their paragraph: "The same town, in a
+  voice for the table." ; "Make it canon. Then let the world happen to it." ; "The world holds ... Cure offered: "The
+  same town, in a voice for the table." becomes "The same town, narrated"
+- O7 One section, one point: PARTLY. Seen: "THE COMMONS" holds two collections, "Towns others have forged." and
+  "Founding Worlds"; the Forge section also explains accounts: "Without an ... Cure offered: one plain clause: join
+  the two collections under one heading
+- R1 No small or faint text: PARTLY. Seen: approximate: "Under development" 12 px; floating "(the down arrow)" 2.12 to
+  1 (home-1440); at 390 "Free. No account needed to forge your first town." ... Cure offered: one plain clause: set
+  the hero note to 14 px and solid
