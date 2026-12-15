@@ -1,8 +1,115 @@
 # DOSSIER GROUND: STATE (lane `lane/dossier-ground-2026-12-14`)
 
-DOSSIER GROUND 2 (the successor) writes its part first; DOSSIER GROUND 1's STATE stands below it, unchanged, as its
-record. Brief: `docs/chair/2026-12-14/twentieth/prompts/START-DOSSIER-GROUND-2.txt` on the chair's record (sha256
-`3f6c2d9eb04b112b53802bd5d6470e9392e8d619181362986448201e769b1c67`), with T-34 points 2 and 5 and T-35 point 4 (d).
+Each successor writes its part first; the earlier seats' parts stand below, unchanged, as their record.
+
+## DOSSIER GROUND 3
+
+Brief: `docs/chair/2026-12-14/twentieth/prompts/START-DOSSIER-GROUND-3.txt` on the chair's record (sha256
+`3f0de1cd52e2b90a97908d75f2b122a219d16fb7398b422cf3e125f2b8d416e2`), by pointer to DOSSIER GROUND 2's and 1's start
+files, with T-43 points 1 and 2 and the entries the seating names.
+
+### UNIT 1: THE BASE (04:52 UTC on 2026-12-15)
+
+The lane's tip read by name at seating, `31cfe5fe274371fa08c58c9320cab26ac6a2e955`, letter for letter; the checkout
+deepened; `npm ci` 0; the three gates (`typecheck:ratchet`, `typecheck:domain:strict`, `lint`) 0, 0, 0; the
+generator's `--check` OK, nine outlines; the ground's ten files by name 442 green, 2 skipped as written;
+`e2e/dossier-ground.spec.js` through the scratch config 10 of 10. Sent to the chair; it asked nothing.
+
+### UNIT 2: THE PAPER DRAWN AT A FIXED SIZE WHATEVER THE PAGE'S HEIGHT (T-43 point 2 (b) and (c))
+
+THE FORM. The generator's `dossier` row gains `cells: { desk: [2, 2], phone: [1, 2] }`: the outline is written once
+for a fixed box, the ring's corners round one middle slice across and one down, each a whole number of the noise's own
+periods at its own frequency (so stitching keeps the grain: across 2 / 0.00316 = 633, down 2 / 0.00319 = 627). The
+desk image is 716 by 775 (the box about one screen tall), the phone's 382 by 746. Its turbulence is stitched to the
+middle slice (`stitchTiles="stitch"`, the primitive's subregion exactly that slice) and tiled over the image
+(`feTile`); the core (the box but its one edge pixel) is cut out by an even-odd clip, so the image paints nothing over
+the box. The ring takes the head band from the top corners: `--wash-paper-slice` and `--wash-paper-band` now carry the
+head band (12; the phone's 10) as their top, `--wash-paper-reach` unchanged (`0 43px 135px 38px`). The card's rule in
+`src/styles/siteWash.css` section 6 repeats the middle slices whole: `border-image: ... round` (the sides down the
+height, the foot across the width; never stretched). The other eight names call the generator as before: their SVG
+is the sample's, character for character.
+
+ITS FOUR CONDITIONS:
+- (i) NO SEAM: `e2e/dossier-ground.spec.js`, the new case "saved city at 1440: one fixed paper image for a short card
+  and a long one, repeated down the sides with no seam": on a saved born city (seed `proof-guard-1`, 4,668 people) its
+  Services, 6,607 tall, the place where the side's slice meets itself (the middle repeat of eleven), on each side, by
+  painted pixels over a flat ground put under the page for the read: the step from row to row across the seam (two
+  rows either side) is no greater than the band's own step about it (rows 6 to 40 away) plus 6 a channel; presence
+  controls for the flat ground beyond the band, the band painted at the seam, the band's own change, and more than one
+  repeat. GREEN on the cure. THE PLANT, the noise unstitched (`stitchTiles` struck from the generator and the outline
+  written again): RED, on the right a step of 26 across the seam against the band's own 7; taken out, the generator's
+  and the outline's sha256 equal to the cure's.
+- (ii) THE GUARD, STRUCTURAL, RED FIRST: `tests/build/washOutlines.test.js`, a new block of seven cases (each face's
+  image has a fixed numeric width and height about one screen tall, never 100%; its noise stitched to exactly the
+  repeated slice and tiled, and the core cut out; the ring carries the head band; the card's rule repeats with
+  `round`; and, its control, the eight other outlines keep their 100% masks): RED ON THE BASE 6 of the 6 (the control
+  green), GREEN on the cure, the file 21 of 21. And the browser case above, its first part: the long card and the
+  Outlook's short card (under two screens) take the same image, and the browser reads that image's size as the fixed
+  numbers it declares; RED ON THE BASE (the base's three files put back, then the cure's restored, sha256 equal: "the
+  image declares a fixed size" false). The file 11 of 11 on the cure.
+- (iii) ONLY THE DOSSIER'S ROW MOVES: the generator's `--check` OK; sha256 of the nine outlines before and after: the
+  eight others equal byte for byte, `wash-dossier.css` alone moves
+  (`9a84fa719a1329dd9b0486284e2b9098221a2e0067175c9b18c2894468d9ece6` -> `10651a2fdab48ebd2037c68e2cbc825d723dd1801dd3c93afd33e6d378f75434`).
+- (iv) NOT MOVED: the head band 12 (the phone's 10), the foot band 135 and the room at the page's foot (section 6's
+  `::after`, unchanged); the one paper (the file's one-paper cases green at 1440 and 390, the fourth height included);
+  nothing of the bookmarks' box, its edges or the fade at the page's end (not on this lane's tree; its own images,
+  `--wash-box-l` and `--wash-box-r`, are written by its own row and read nothing this unit changes).
+
+THE FRAMES, MEASURED (DOSSIER GROUND 2's method, its scratch rebuilt: production builds in e2e mode served by `vite
+preview`; 1440 by 900; the saved born city above, Systems then Services, page 7,143 px tall; CPU slowed fourfold, 30 px
+a frame top to foot, three passes a run, a frame over 25 ms dropped; three runs; all three trees measured in this
+container, one after another):
+
+| tree | frames a pass | dropped a pass (three runs) | worst interval |
+|---|---|---|---|
+| today's dossier, the join's tip before the ground, `6328c32b` (THE BAR) | 204 | 4 3 1 / 3 5 5 / 3 1 2 | 46 ms |
+| the lane's tip, `31cfe5fe` (old) | 210 | 25 10 10 / 43 43 9 / 32 28 25 | 72 ms |
+| the cure (new) | 210 | 2 0 0 / 2 4 2 / 2 4 0 | 60 ms |
+
+THE BAR HOLDS: the cure's worst pass (4) is inside today's dossier's (5) on the same town and tab. DOSSIER GROUND 2's
+figures, in its container: the bar 3 to 7, the tip 23 to 64.
+
+THE FIRST PAINT (the entry's static closure of a plain `vite build`, each file compressed alone and summed; raw / gzip
+-9 / Brotli q11): the lane's tip `31cfe5fe` 1,308,188 / 411,494 / 344,650 (DOSSIER GROUND 2's own tip figures,
+reproduced); the cure 1,308,188 / 411,506 / 344,512. Raw equal, gzip +12, Brotli -138. THE MASKED PROOF (T-43 point 2
+(a)): every hashed file name masked to one token, the eight files' masked bytes EQUAL, file for file. Written with
+that proof, so not a stop. No file pins these figures (the STATE alone carries them).
+
+LOOKED AT BY THIS SEAT, never pushed: the saved city at 1440 (mid page, the foot, the head's corners), 1024 and 390:
+no seam at the place the case reads; the paper whole beside the dark bar from the box's top; the foot dissolving above
+the site's foot bar; the phone's paper edge to edge.
+
+### RESUME PLAN (DOSSIER GROUND 3; a successor on another account starts here alone)
+
+1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start file
+   above, T-43 points 1 and 2 of the chair's file, then this file. Base figures are this file's (COMMON point 16 (d)).
+2. Unit 2 is pushed (its sha in the chair's line). Left: unit 3, the proof pictures by T-32 point 3 (at most four, the
+   new page alone, the site's faces asserted by their names in `src/index.css`; say beside each which tabs on it are
+   not yet the new ones), with `OLD-NEW.md`'s table of what the old did that the new does not, in words; then the
+   close (STATE whole; the line `DOSSIER GROUND 3 BUILT <sha>`).
+3. The scratch, never committed: a Playwright config outside the tree (the repository's with `executablePath`
+   `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the repository, traces, video and
+   screenshots off); the frames script as the table above words it (the city put in the saved page's store by
+   `e2e/support/pageProof.js :: prepare` with `{ who: 'free', seed: ['save'] }`); the closure measure as above.
+
+### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 3
+
+- `scripts/generate-wash-outlines.mjs`, the `dossier` row: `cells` added (the fixed box); `svg()` takes the box (the
+  eight other names' output unchanged); `ring()` takes the head band; `src/styles/wash/wash-dossier.css` written by it.
+- A choice between two honest readings (COMMON point 16 (b)): the repeat `round` (whole tiles, scaled a little to fit,
+  so the corners always meet a tile's own start) over `repeat` (tiles centred, so the corners meet a tile mid-way: a
+  seam at every corner). Across, two of the noise's periods (633) over one (316): one period repeated across a
+  1,200 sheet shows four like lobes; two keep the foot irregular, at the cost of a fit of 0.77 to 1.31 across the
+  sheet's widths.
+
+### FOR THE ONE SIGNING (DOSSIER GROUND 3)
+
+- The first paint, old beside new: raw 1,308,188 -> 1,308,188, gzip 411,494 -> 411,506, Brotli 344,650 -> 344,512
+  (the masked closures equal).
+
+### NOT BUILT, BY NAME (DOSSIER GROUND 3, so far)
+
+- Unit 3 (the proof pictures and `OLD-NEW.md`'s table); the close. Words: none changed by this seat.
 
 ## DOSSIER GROUND 2
 

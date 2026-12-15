@@ -268,3 +268,101 @@ for (const width of [1440, 390]) {
     await ctx.close();
   });
 }
+
+/* THE PAPER IS DRAWN AT A FIXED SIZE WHATEVER THE PAGE'S HEIGHT (the twentieth chair's T-43 point 2 (c); DOSSIER GROUND
+   3). The paper's image is one fixed box; the card's border image repeats its middle slices down the sides. Read on a
+   saved born city (its Services, about seven screens tall, and its Outlook, one): (1) THE SAME IMAGE: the two cards take
+   the same image, and the browser reads its own size as the fixed numbers it declares, whatever the card's height (an
+   image sized to the card has none); (2) NO SEAM: across one place where the repeated slice meets itself, on each side,
+   by PAINTED PIXELS over a flat ground put under the page for the read (the picture's own detail would hide the
+   band's), the change from row to row across the seam is no greater than the band's own change from row to row about
+   it. Red on the base, where the image took the card's size. */
+const SEAM_ROWS = 2;      // rows either side of the seam's place read as the seam
+const SEAM_NEAR = [6, 40]; // the band's own rows about it, read as its own change
+const SEAM_SLACK = 6;     // a channel's step allowed beyond the band's own
+async function paperImage(page) {
+  return page.evaluate(async () => {
+    const card = document.querySelector('[role="tabpanel"][id^="sf-panel-"]')?.closest('.dossier-ground');
+    if (!card) return null;
+    const cs = getComputedStyle(card);
+    const src = cs.borderImageSource;
+    const url = /^url\("(.*)"\)$/.exec(src)?.[1] ?? null;
+    const declared = url ? /^<svg [^>]*>/.exec(decodeURIComponent(url.replace(/^data:image\/svg\+xml,/, '')))?.[0] ?? '' : '';
+    const num = (k) => { const m = new RegExp(` ${k}="(\\d+)"`).exec(declared); return m ? +m[1] : null; };
+    const natural = url ? await new Promise((res) => { const i = new Image(); i.onload = () => res([i.naturalWidth, i.naturalHeight]); i.onerror = () => res(null); i.src = url; }) : null;
+    const px = (v) => v.split(/\s+/).map((x) => parseFloat(x));
+    const r = card.getBoundingClientRect();
+    return { src, declared: [num('width'), num('height')], natural, cardH: r.height, top: r.top + scrollY, L: Math.floor(r.left), R: Math.ceil(r.right),
+      slice: px(cs.borderImageSlice), band: px(cs.borderImageWidth), reach: px(cs.borderImageOutset), repeat: cs.borderImageRepeat };
+  });
+}
+test('saved city at 1440: one fixed paper image for a short card and a long one, repeated down the sides with no seam', async ({ browser }) => {
+  test.setTimeout(180_000);
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  const fx = await import('../scripts/generate-landing-fixture.mjs');
+  const st = JSON.parse(JSON.stringify(fx.birthOnTheButtonsRoad(fx.forgeConfigFor('city'), 'proof-guard-1')));
+  await prepare(page, FACES[1], st, 'fixed-paper@1440');
+  await page.goto(FACES[1].path, { waitUntil: 'load', timeout: 45_000 });
+  await settle(page);
+  const panel = page.locator('[role="tabpanel"][id^="sf-panel-"]').first();
+  await panel.waitFor({ timeout: 30_000 });
+  await page.getByRole('tab', { name: /^Systems$/ }).first().click();
+  await settle(page);
+  await page.getByRole('tab', { name: /^Services$/ }).first().click();
+  await panel.waitFor({ timeout: 30_000 });
+  await settle(page);
+  const long = await paperImage(page);
+  expect(long, 'presence control: the dossier is on the page').not.toBeNull();
+  expect(long.cardH, 'presence control: the long card is more than five screens tall').toBeGreaterThan(5 * 900);
+  // (1) a fixed size, the browser's own reading equal to the numbers the image declares
+  expect(long.declared.every((v) => Number.isInteger(v) && v > 0), `the image declares a fixed size: ${long.declared}`).toBe(true);
+  expect(long.natural, 'the browser reads the image at its declared size').toEqual(long.declared);
+  // (2) the seam: the side's repeated slice, from the head band's end to the foot band's start, `round` fitting whole tiles
+  const [, H] = long.declared;
+  const [sT, , sB] = long.slice, [bT, , bB] = long.band;
+  const tile = H - sT - sB;
+  const region = long.cardH + long.reach[2] - bT - bB;
+  const n = Math.max(1, Math.round(region / tile));
+  expect(n, 'presence control: the long card repeats the slice more than once').toBeGreaterThan(1);
+  const k = Math.floor(n / 2);
+  const seamAbs = long.top + bT + (k * region) / n;
+  await page.evaluate((y) => window.scrollTo(0, y), Math.round(seamAbs - 450));
+  await settle(page);
+  const flat = await page.addStyleTag({ content: '.page-wash.parchment-bg, .page-wash.parchment-bg main#main-content { background: rgb(20, 20, 20) !important; }' });
+  await settle(page);
+  const sy = await page.evaluate((a) => a - scrollY, seamAbs);
+  const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+  const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
+  const at = (x, y) => { const i = (y * info.width + x) * info.channels; return [data[i], data[i + 1], data[i + 2]]; };
+  const step = (xs, y) => Math.max(...xs.map((x) => { const a = at(x, y), b = at(x, y + 1); return Math.max(...a.map((v, c) => Math.abs(v - b[c]))); }));
+  const ys = Math.round(sy);
+  const reachL = long.reach[3], reachR = long.reach[1];
+  for (const [side, xs, outer] of [
+    ['left', Array.from({ length: reachL }, (_, i) => long.L - reachL + i), long.L - reachL - 20],
+    ['right', Array.from({ length: reachR }, (_, i) => long.R + i), long.R + reachR + 20],
+  ]) {
+    expect(at(outer, ys), `presence control (${side}): the flat ground beyond the band`).toEqual([20, 20, 20]);
+    const mid = at(xs[Math.floor(xs.length / 2)], ys);
+    expect(mid, `presence control (${side}): the band is painted at the seam`).not.toEqual([20, 20, 20]);
+    let seam = 0, near = 0;
+    for (let dy = -SEAM_NEAR[1]; dy <= SEAM_NEAR[1]; dy++) {
+      const d = step(xs, ys + dy);
+      if (Math.abs(dy) <= SEAM_ROWS) seam = Math.max(seam, d);
+      else if (Math.abs(dy) >= SEAM_NEAR[0]) near = Math.max(near, d);
+    }
+    expect(near, `presence control (${side}): the band changes from row to row of its own`).toBeGreaterThan(0);
+    expect(seam, `${side}: the step across the seam at y ${ys} (the band's own about it: ${near})`).toBeLessThanOrEqual(near + SEAM_SLACK);
+  }
+  await flat.evaluate((n) => n.remove());
+  // (1) again on a short card, the Outlook: the same image, at the same size
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await settle(page);
+  await page.getByRole('tab', { name: /^Outlook$/ }).first().click();
+  await panel.waitFor({ timeout: 30_000 });
+  await settle(page);
+  const short = await paperImage(page);
+  expect(short.cardH, 'presence control: the short card is under two screens tall').toBeLessThan(2 * 900);
+  expect([short.src === long.src, short.natural], 'the short card takes the same image at the same size').toEqual([true, long.declared]);
+  await ctx.close();
+});

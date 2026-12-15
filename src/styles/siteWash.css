@@ -107,9 +107,12 @@
    `--wash-db`). Painted with the card it is clipped by none of the card's overflow, adds no
    scroll width, makes no stacking context, and lies under every word and control of the page that follows the card.
    At its head it reaches no higher than the box: the dark bar stays hard. On a phone the sides are flat paper reaching
-   past the window's edge (the outline's phone block). */
+   past the window's edge (the outline's phone block). THE PAPER IS DRAWN AT A FIXED SIZE WHATEVER THE PAGE'S HEIGHT
+   (T-43 point 2 (c); DOSSIER GROUND 3): the image is one fixed box about a screen tall; its corners give the head band
+   and the foot's ends, and its middle slices, whose noise is stitched to them, repeat whole (`round`) down the sides
+   and across the foot, so the paper costs the same on a card of one screen and of eight. */
 .page-wash[data-sheet="dossier"] .dossier-ground {
-  border-image: var(--wash-paper) var(--wash-paper-slice) / var(--wash-paper-band) / var(--wash-paper-reach);
+  border-image: var(--wash-paper) var(--wash-paper-slice) / var(--wash-paper-band) / var(--wash-paper-reach) round;
 }
 /* The page's foot: room after the page's last line for the paper's foot band and the wash's own strip of painting
    before the footer (2's --wash-fband), so that at the page's end the paper dissolves wholly into the picture. The
