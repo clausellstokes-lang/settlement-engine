@@ -58,6 +58,52 @@ name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw 1,308,819, g
 - THE DEVICES' COUNTER after P6-1: 39 lines, the 11 ROSE lines identical to P5-1's list (the disclosure is not mounted in
   the counter's walk).
 
+### P6-2, THE SHARED EMPTY STATE (`primitives/EmptyState.jsx`)
+
+- MEASURED: seven callers. Six outside the map: `settlement/NarrativeArchivePanel.jsx` (the maker's Edit face),
+  `ServicesTogglePanel.jsx`, `UndoHistoryPanel.jsx`, `ChroniclePanel.jsx`, and the Gallery's `gallery/GalleryMaps.jsx` and
+  `gallery/GalleryCampaigns.jsx`. One under the map: `map/WizardNewsPanel.jsx`, mounted only by map files inside the
+  map's gate. Its blocks and their devices: a note on the paper (the heading a line in the deepest ink, the body a line
+  in the body's ink, the one action as the shared button draws it).
+- BUILT: outside the map's gate no ground, no edge, no inset at the sides; the heading's and the body's inks read from
+  the root (the same colours as before). INSIDE THE GATE THE OLD PLATE STANDS byte for byte (the look's rule for a map
+  caller; the part's own option is the gate, so no file under the map is touched). Sizes, weights, the gap, the
+  alignment, the role, the name, the words and the action unchanged; the shared button is not this lane's and is not
+  touched. No word moves.
+- Guard `tests/components/lookPanelsEmptyState.test.jsx` (3 cases) red 1 of 3 at `c22af7a7` (the function case and the
+  map's case green), green after; plant (the ground put back outside the gate) reddened 1, out, `EmptyState.jsx` sha256
+  equal (`6bf3ab26bdbff77b3aec1a74636cc3ded1ebf2bbd8300bdd43028cc9e29fbd79`).
+- NAMED, 55 files (635 cases): every test naming the part or its seven callers, the raw colour budget, the kill list,
+  the counter and the anchor walker, with the security folder's `mapShareStoredRowNames` (green at both). At the tip and
+  at `c22af7a7` compared by name. Red at both, the base's own: `dossierDeviceCeilings` 1, `negativeAssertionAnchor.walker`
+  1, `observedShapeReaders.walker` 6, `sovereigntyLightingContract.walker` 2. New at the tip and cured in this commit:
+  `lucideTotality`'s TOTALITY (the part now consults the gate), by the guard's own recipe as LOOK PANELS 2 met it for
+  the dialog's close: the part's row in `PROP_ICON_CONSUMERS` and its name in roster B of `primitives/IconsContext.js`
+  (it hands its action's glyph to the button as a prop), the roster's count 5 to 6; then 12 of 12 green. No line under
+  the security folder changed; no ceiling moved.
+- THE DEVICES' COUNTER after P6-2: 39 lines, identical to P6-1's.
+
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 6
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/createFormFrame.disclosureDefault.base.json` | the old form's style attributes | the new | P6-1: taken again once by the chair's ruling of 15:50 UTC, point (2); proof in P6-1 |
+| P6-1, the inks | | | the nearest root ink for each (three of four the same colour) |
+| `tests/lint/lucideTotality.test.js` PROP_ICON_CONSUMERS, roster B count | 5 rows, 5 | 6 rows, 6 | P6-2: the empty state consults the map's gate; the guard's own recipe (as P2's dialog close) |
+| `src/components/primitives/IconsContext.js` roster B | DialogClose, IconButton, Pill, Segmented, Stat | the same with EmptyState | P6-2: the machine-read roster the guard parses |
+| P6-2, the map's form | | | a choice of two honest readings: the old plate kept inside the map's gate (the look's rule for a map caller), no file under the map touched |
+
+### FOR THE JOINER (LOOK PANELS 6)
+
+| file | what |
+|---|---|
+| `src/components/primitives/Disclosure.jsx` | P6-1: the kit's fold, inline; the `sheet` form untouched |
+| `tests/components/lookPanelsDisclosure.test.jsx` | new: P6-1's guard |
+| `tests/components/createFormFrame.disclosureDefault.base.json` | P6-1: the capture taken again (signed) |
+| `src/components/primitives/EmptyState.jsx` | P6-2: a note on the paper outside the map's gate; the old plate inside it |
+| `tests/components/lookPanelsEmptyState.test.jsx` | new: P6-2's guard |
+| `tests/lint/lucideTotality.test.js`, `src/components/primitives/IconsContext.js` | P6-2: EmptyState in roster B (LOOK PANELS 2 edited the same lines for DialogClose) |
+
 ## LOOK PANELS 5 (the successor, seated at 15:14 UTC on 2026-12-15, by the twenty-first chair)
 
 Seat: LOOK PANELS 5, a builder (security class, by guarantee) of the twenty-first chair (session
@@ -776,8 +822,8 @@ then the pictures (the new form only, for my eye; this STATE's table in words; H
 `tests/design` whole once (beside 72 of 3,904 less the kill list's cure); the first paint by the script above.
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
 LOOK PANELS 6 (the twenty-first chair's seating message, point 5, is the order; the ruling of 15:50 UTC binds the
-disclosure and the bottom sheet): THE DISCLOSURE, DONE (P6-1 above, its one capture taken again by the ruling). NEXT, in
-order, each pushed alone with one line to the chair: the empty state; the bottom sheet; the stat; the share's panel; the
+disclosure and the bottom sheet): THE DISCLOSURE, DONE (P6-1 above, its one capture taken again by the ruling). THE
+EMPTY STATE, DONE (P6-2). NEXT, in order, each pushed alone with one line to the chair: the bottom sheet; the stat; the share's panel; the
 fault at 390 on the Library's campaign folder head; the pictures; the close (lint and design whole once beside 71 of
 3,904; the first paint by the script above beside 1,308,819 / 411,661 / 344,514). THE DEVICES' COUNTER: the scratch
 config is a `mergeConfig` of `vite.config.js` (vite imported by its absolute path under `node_modules`) with
