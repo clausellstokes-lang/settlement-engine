@@ -1,8 +1,8 @@
 import React, { useState } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
-import { FS, swatch, MUTED } from '../../theme.js';
-import { serif, Section } from '../Primitives';
-import Button from '../../primitives/Button.jsx';
+import '../../../styles/organicDevices.css'; import '../../../styles/organicSystems.css'; // THE NEW LOOK (LOOK SYSTEMS 3): the kit's sheet and the lane's own
+import { Surface } from '../../organic/Manuscript.jsx';
+import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord } from '../../organic/Devices.jsx';
 
 import {buildThreatAssessment, disasterReadinessScore} from '../../../domain/display/threatAssessment.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
@@ -10,16 +10,16 @@ import {NarrativeNote} from '../NarrativeNote';
 import { arcaneDefenseOf, blockListsCrime, criminalOpNote, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
-import { scoreBand, scoreColor } from '../../../domain/display/defenseScoreBands.js';
+import { scoreBand } from '../../../domain/display/defenseScoreBands.js';
 import { statusCase } from '../labelLadder.js';
 // THE DEFENSE DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
 // composer (SW-B7b): the reader owns all eight reads, each gated in its own statement.
 import { defenseDeskRead, criminalRingNoteRead } from '../defenseDeskRead.js';
 import { criminalStructureOf } from '../deskHostArgs.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
-import { edged } from '../../../design/edgedBox.js';
+import { headIn } from '../../../design/organic/deviceChoices.js'; // a head handed with its tally is spelled as the kit spells a head
+import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js'; // the look's link form (E-28 point 6)
+// (the threat rows fold as the rebuilt Power tab's register rows do: the kit's fold, its summary the row's entry)
 import { isVeiled } from '../../../domain/display/galleryVeil.js';
 import { crisisSummaryForSurface } from '../../../domain/crisis/crisisSummaryVantage.js'; import { pickKeyOf } from '../../../domain/display/pickKey.js';
 // THE FORCE CARD PRINTS A HOUSE AS THE ROSTER DOES (R3-TABS-5, the chair's ruling (a)): through the label seam.
@@ -29,8 +29,8 @@ import { institutionDisplayNameShownIn, institutionStoredNameShownIn } from '../
 // map its drawn sentences to one `<p>` EACH, so a five-lens position printed five paragraphs
 // that each opened on the town's name. The DRAW is unchanged: the lines handed over are the
 // same strings `drawnAtMount` ruled on.
-import ProseBlock from '../ProseBlock.jsx';
-import { FLUSH, FLUSH_RULED } from '../../../design/flush.js';
+import { SystemsLines } from './systemsLook.jsx'; // ProseBlock's weave, drawn in the kit's type (the lane's shared part)
+// (the old boxes' flush and ruled edges left with the boxes: the kit's blocks and folds draw their own rules)
 
 /**
  * The public-order position. ⚠ Its rungs arrive already PROJECTED BESIDE the DM's field —
@@ -188,17 +188,8 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const publicDossier = publicDossierPassed === undefined ? false : publicDossierPassed;
   const playerView = playerViewPassed === undefined ? false : playerViewPassed;
   const [expandedThreat, setExpandedThreat] = useState(null);
-  const [showForces, setShowForces] = useState(true);
-  // Mobile: let the threat row wrap and the label flex, so a long threat name
-  // ("Siege & Assault") no longer clips against the fixed 130px slot at 375px.
-  // ⭐ IT IS ALSO THIS TAB'S PHONE PROSE FLOOR (src/design/proseScale.js). Defense
-  // is the densest small-step surface in the dossier — the guard assessment, the
-  // threat caption, the criminal-operation notes and every force card's line sat
-  // between 10 and 12.5px — so every one of them reads through `proseFontSize`
-  // here. The threat labels, the band pills, the capability status words and the
-  // institution names are the tab's furniture and keep their own steps. Bound
-  // once, above the `!r` early return, so the hook order is stable.
-  const isMobile = useIsMobile();
+  // The Armed Forces section's own open state is the kit's section fold's now (open on first paint, as before); the old
+  // tab's phone floor (useIsMobile with proseFontSize) left with its inline sizes: the kit's sheet sets the type on a phone.
   if (!r) return null;
 
   const d = r.defenseProfile || {};
@@ -342,8 +333,6 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // stress tier) used to fall to the neutral default here; it now classifies as
   // 'unsafe' like 'Tense'/'Volatile'. orderElevated drives the section auto-open.
   const severity   = safetySeverityOf(safetyLabel);
-  const orderColor = severity.color;
-  const orderBg    = severity.bg;
   const orderElevated = severity.key === 'dangerous' || severity.key === 'unsafe' || severity.key === 'controlled';
 
   // Stress military status — the shared DEFENSE_STRESS_STATUS set (pdf-4), so the
@@ -374,147 +363,128 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // ⛔ NO SURFACE PRINTS A CATALOGUE NAME'S BRACKET (R3-TABS-5, the chair's ruling (a) of 2026-11-14 on H3-T2): the
   // card printed the catalogue key raw, "Gates (if walled)" (14 of 1,536 births at 301572583, every one walled). The
   // name now goes through the seam the roster prints a house with; the dedupe below and every match keep the raw key.
-  const ForceCard = ({inst:i,accent}) => (
-    <div style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',borderLeft:`3px solid ${accent||'#6b5340'}`,padding:'9px 12px',marginBottom:6}}>
-      <div style={{fontSize:FS.md,fontWeight:700,color:swatch.inkMag,marginBottom:i.desc?2:0}}>{institutionDisplayNameShownIn(i, /** @type {never} */ (r))}</div>
-      {i.desc&&<div style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch.inkMag3,lineHeight:1.4}}>{institutionDescShown(i, r, { audience: publicDossierPassed ? 'reader' : 'owner' })}</div>}
-    </div>
+  // THE NEW LOOK (LOOK SYSTEMS 3): the card is the kit's entry. The copy's own line keeps its two reads in this file, as the
+  // security census pins them: the presence test, and the margin under the name (a name with no line beneath it closes up).
+  const ForceCard = ({inst:i}) => (
+    <Entry className={i.desc ? 'lk-defense-force' : 'lk-defense-force lk-defense-force--bare'} name={institutionDisplayNameShownIn(i, /** @type {never} */ (r))}>
+      {i.desc&&<p>{institutionDescShown(i, r, { audience: publicDossierPassed ? 'reader' : 'owner' })}</p>}
+    </Entry>
   );
+  // The public-order card's readings, each as the old card printed it (the label withheld where it says Moderate).
+  const orderLabelShown = safetyLabel && !safetyLabel.includes('Moderate');
 
   return (
-    <div style={{paddingBottom:16}}>
+    <Surface as="article" className="lk-page lk-defense-page">
       <NarrativeNote note={narrativeNote} />
 
-      {/* ── DEFENSE OVERVIEW HEADER ──────────────────────────────────────── */}
-      <div style={{background:readiness.background,border:`1px solid ${readiness.border}`,borderLeft:`4px solid ${readiness.color}`,padding:'14px 18px',...FLUSH}}>
-        <div style={{display:'flex',alignItems:'flex-start',gap:16,flexWrap:'wrap'}}>
-          <div style={{flexShrink:0}}>
-            <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:swatch.inkMag3,marginBottom:4}}>Defensive posture</div>
-            <div style={{fontSize:FS.h1,fontWeight:700,color:readiness.color,lineHeight:1.1,marginBottom:6}}>{statusCase(readiness.label)}</div>
-            {/* T2-21: the terrain and strategic-value chips are Resources' (856/856 identical). */}
-          </div>
-          {guardAssessment&&<div style={{flex:1,minWidth:200}}>
-            <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:swatch.inkMag3,marginBottom:4}}>Guard assessment</div>
-            <p style={{fontSize: proseFontSize(FS['12.5'], isMobile),color:swatch.inkMag2,lineHeight:1.6,margin:0}}>{guardAssessment}</p>
-          </div>}
-        </div>
-        {/* DS-DEF-1: the posture, in the town's own voice, BESIDE the badge and the DM's
-            assessment (the ground and prize lenses are cut, T2-21). */}
-        {postureLines.length>0&&<div style={{marginTop:10,paddingTop:10,borderTop:`1px solid ${readiness.border}`}}>
-          <ProseBlock lines={postureLines} settlementName={r.name} tier={r.tier}
-            style={{fontSize:FS.sm,color:swatch.inkMag2,lineHeight:1.55,margin:0,fontStyle:'italic'}}/>
-        </div>}
+      {/* ── DEFENSE OVERVIEW HEADER: the readiness word, the guard's assessment beside it, and DS-DEF-1's posture in the
+          town's own voice (the ground and prize lenses are cut, T2-21; the terrain and strategic-value chips are Resources'). ── */}
+      <div className="lk-defense-posture">
+        <p className="lk-entry__label">Defensive posture</p>
+        <p className="lk-defense-posture__word"><Rating word={statusCase(readiness.label)} /></p>
+        {guardAssessment&&<>
+          <p className="lk-entry__label">Guard assessment</p>
+          <p className="lk-prose">{guardAssessment}</p>
+        </>}
+        {postureLines.length>0&&<SystemsLines lines={postureLines} settlementName={r.name} tier={r.tier} className="lk-defense-desk lk-i"/>}
       </div>
 
-      {/* ── ACTIVE MILITARY STATUS (stress override) ─────────────────────── */}
-      {stressStatus&&<div style={{background:`${stressStatus.colour}0e`,border:`2px solid ${stressStatus.colour}`,padding:'12px 16px',display:'flex',gap:12,alignItems:'flex-start',...FLUSH}}>
-        <div style={{flexShrink:0,textAlign:'center',minWidth:80}}>
-          <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:800,color:stressStatus.colour,marginBottom:2}}>Military status</div>
-          <div style={{fontSize:FS.md,fontWeight:800,color:stressStatus.colour,lineHeight:1.2}}>{statusCase(stressStatus.posture)}</div>
-        </div>
-        <div style={{flex:1,borderLeft:`1px solid ${stressStatus.colour}40`,paddingLeft:12}}>
-          {stressObj?.summary&&<p style={{fontSize: proseFontSize(FS['12.5'], isMobile),color:swatch['#3A2A10'],lineHeight:1.5,margin:'0 0 4px'}}>{stressObj.summary}</p>}
-          {/* WORDS-2, the tenth chair's RULING G6 #10 (one home): the crisis's own note ("if nothing is done") is printed by the
-              Crisis tab, which the owner's own view registers (OutputContainer.jsx :: hasCrisisTab: not a player view, not a
-              shared page); there this box leaves it to that tab. A player view and a shared page carry no Crisis tab, so they
-              keep it here, exactly as before. */}
-          {stressObj?.viabilityNote&&(playerView||publicDossier)&&<p style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch['#5A3A10'],fontStyle:'italic',margin:0,lineHeight:1.4}}>{churchLineShown(stressObj.viabilityNote, r)}</p>}
-          {/* DS-DEF-8: what the override means for this town, in its own voice. */}
-          <ProseBlock lines={statusLines} settlementName={r.name} tier={r.tier}
-            style={{fontSize:proseFontSize(FS.xs, isMobile),color:swatch['#3A2A10'],lineHeight:1.5,margin:'6px 0 0',fontStyle:'italic'}}/>
-        </div>
-      </div>}
+      {/* ── ACTIVE MILITARY STATUS (stress override): an entry, its posture the clerk's word, the kit's one rubric rule. ── */}
+      {stressStatus&&<Entry className="lk-defense-status" crisis name="Military status" word={statusCase(stressStatus.posture)}>
+        {stressObj?.summary&&<p>{stressObj.summary}</p>}
+        {/* WORDS-2, the tenth chair's RULING G6 #10 (one home): the crisis's own note ("if nothing is done") is printed by the
+            Crisis tab, which the owner's own view registers (OutputContainer.jsx :: hasCrisisTab: not a player view, not a
+            shared page); there this box leaves it to that tab. A player view and a shared page carry no Crisis tab, so they
+            keep it here, exactly as before. */}
+        {stressObj?.viabilityNote&&(playerView||publicDossier)&&<p className="lk-i">{churchLineShown(stressObj.viabilityNote, r)}</p>}
+        {/* DS-DEF-8: what the override means for this town, in its own voice. */}
+        <SystemsLines lines={statusLines} settlementName={r.name} tier={r.tier} className="lk-i"/>
+      </Entry>}
 
       {/* ── THREAT ASSESSMENT ────────────────────────────────────────────── */}
-      <div style={FLUSH_RULED}>
-        <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:swatch.inkMag3,textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:2}}>Threat Assessment</div>
-        <div style={{fontSize:proseFontSize(FS.xxs, isMobile),color:MUTED,marginBottom:8,fontStyle:'italic'}}>{`Each bar shows how ready the settlement is for that threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters & Famine is re-judged as your campaign goes on'}. A longer bar is safer.`}</div>
+      <section className="lk-block lk-defense-threat">
+        <SectionHead id="defense-threat">Threat Assessment</SectionHead>
+        <div className="lk-defense-caption">{`Each bar shows how ready the settlement is for that threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters & Famine is re-judged as your campaign goes on'}. A longer bar is safer.`}</div>
         {/* ⛔ NO SENTENCE STACK ABOVE THE BARS (owner finding 3, 2026-09-18). DS-DEF-2's five
             readiness sentences used to print here as five paragraphs, one per row, ABOVE the
             rows they describe — so a reader had to pair sentence to bar by counting, and all
             five opened on the town's name. Each one now renders UNDER ITS OWN BAR. The caption
             above stays: it frames the bars, not the sentences. */}
-        <div style={{display:'flex',flexDirection:'column',gap:6}}>
-          {threats.map(({label,color,assess},i)=>{
+        <div className="lk-defense-threats">
+          {threats.map(({label,assess},i)=>{
             const sc = threatScores[label]||0;
             const badge = statusCase(scoreBand(sc));
-            const badgeColor = scoreColor(sc);
             const isExp = expandedThreat===i;
             const rowLine = threatSentenceFor(label);
+            // The bar is the kit's rating: its word the band, its rule filled to the score (the census's register row).
+            const rating = { word: badge, level: sc };
             return (
-              // ⚠ THE CARD IS NO LONGER THE BUTTON — the HEADER ROW inside it is. The corpus
-              // sentence sits in the card, under the bar, and folding it inside the control
-              // would have made the button's accessible name a whole paragraph. The row keeps
-              // every handler, its `tabIndex`, its padding and its mobile reflow, so
-              // tests/components/dossierMobileGate.test.jsx still finds exactly what it pins.
-              <div key={i} style={{...edged(`1px solid ${isExp?color+'60':'#e0d0b0'}`,`3px solid ${color}`),overflow:'hidden',background:isExp?`${color}06`:'#faf8f4'}}>
-                <div role="button" tabIndex={0} style={{display:'flex',alignItems:'center',gap:8,padding:'8px 12px',flexWrap:isMobile?'wrap':undefined,cursor:'pointer'}}
-                  onClick={()=>setExpandedThreat(isExp?null:i)}
-                  onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setExpandedThreat(isExp?null:i);}}}>
-                  <span style={isMobile
-                    ? {fontSize:FS.sm,fontWeight:700,color:swatch.inkMag,flex:'1 1 auto',minWidth:0,lineHeight:1.3}
-                    : {fontSize:FS.sm,fontWeight:700,color:swatch.inkMag,width:130,flexShrink:0,lineHeight:1.3}}>{label}</span>
-                  <div style={{width:72,height:6,background:swatch['#E8DCC8'],overflow:'hidden',flexShrink:0}}>
-                    <div style={{height:'100%',width:`${sc}%`,background:color}}/>
+              // THE ROW IS THE KIT'S FOLD, AS THE REBUILT POWER TAB'S REGISTER ROWS ARE: its summary the row's entry (the
+              // label, the band and its rule, DS-DEF-2's line under it), its body the assessment and the funding note,
+              // printed only while it is open. One row opens at a time, as the old rows did; the summary carries the old
+              // control's spoken name (the label and the band), so the line under it does not become the control's name.
+              <div key={i} className="lk-defense-at">
+                <details className="lk-fold" open={isExp}>
+                  <summary className="lk-fold__summary" aria-label={`${label} ${badge}`}
+                    onClick={(e)=>{e.preventDefault();setExpandedThreat(isExp?null:i);}}>
+                    <Entry name={label} particulars={<Rating {...rating}/>}>
+                      {/* DS-DEF-2 for THIS row, in the town's own voice, under the bar it is about.
+                          A row whose pool the corpus is silent about shows nothing here (R-DST-K);
+                          the bar, its band word and its assessment are untouched either way. */}
+                      {rowLine&&<SystemsLines lines={[rowLine]} settlementName={r.name} tier={r.tier} className="lk-i"/>}
+                    </Entry>
+                  </summary>
+                  <div className="lk-fold__body">
+                    {isExp&&<>
+                      <p className="lk-prose">{assess}</p>
+                      {fundingNotes[label]&&<p className="lk-detail lk-i lk-secondary">{fundingNotes[label]}</p>}
+                    </>}
                   </div>
-                  <span style={{fontSize:chromeFontSize(FS.micro, isMobile),fontWeight:800,color:badgeColor,background:`${badgeColor}15`,padding:'1px 4px',letterSpacing:'0.03em',flexShrink:0,width:54,textAlign:'center',display:'inline-block'}}>{badge}</span>
-                  <span style={{fontSize:chromeFontSize(FS.xxs, isMobile),color:MUTED,flexShrink:0}}>{isExp?'▲':'▼'}</span>
-                </div>
-                {/* DS-DEF-2 for THIS row, in the town's own voice, under the bar it is about.
-                    A row whose pool the corpus is silent about shows nothing here (R-DST-K);
-                    the bar, its band word and its assessment are untouched either way. */}
-                {rowLine&&<div style={{padding:'0 12px 8px'}}>
-                  <ProseBlock lines={[rowLine]} settlementName={r.name} tier={r.tier}
-                    style={{fontSize:FS.sm,color:swatch.inkMag2,lineHeight:1.55,margin:0,fontStyle:'italic'}}/>
-                </div>}
-                {isExp&&<div style={{padding:'0 12px 10px 12px',borderTop:`1px solid ${color}25`}}>
-                  <p style={{fontSize: proseFontSize(FS['12.5'], isMobile),color:swatch.inkMag2,lineHeight:1.6,margin:'8px 0 0'}}>{assess}</p>
-                  {fundingNotes[label]&&<p style={{fontSize:proseFontSize(FS.xxs, isMobile),color:MUTED,fontStyle:'italic',margin:'5px 0 0',lineHeight:1.4}}>{fundingNotes[label]}</p>}
-                </div>}
+                </details>
               </div>
             );
           })}
         </div>
-      </div>
+      </section>
 
       {/* ── FOOD ENDURANCE (X-52, lane DEFENSE-3; the owner, 2026-11-03: "call it food endurance
           rather than siege endurance") — what the one food record's stores mean under siege,
           read by `foodEnduranceLine`, the leaf the PDF's defence chapter prints too. The months
           in store stay the Economy tab's row: the stores words are the door to it. */}
-      {foodEndurance&&<p data-testid="defense-food-endurance" style={{...FLUSH_RULED,fontSize:proseFontSize(FS.sm, isMobile),color:swatch.inkMag2,lineHeight:1.55}}>
-        <strong style={{color:swatch.inkMag}}>{foodEndurance.label}:</strong> {foodEndurance.before}<EntityLink id={FOOD_STORES_DOOR.id} type={FOOD_STORES_DOOR.type} fallback={foodEndurance.door} verbatim />{foodEndurance.after}
+      {foodEndurance&&<p data-testid="defense-food-endurance" className="lk-prose lk-defense-food">
+        <strong className="lk-strong">{foodEndurance.label}:</strong> {foodEndurance.before}<EntityLink id={FOOD_STORES_DOOR.id} type={FOOD_STORES_DOOR.type} fallback={foodEndurance.door} verbatim style={LOOK_LINK_STYLE} />{foodEndurance.after}
       </p>}
 
       {/* ── CRIMINAL ARCHITECTURE & PUBLIC ORDER ─────────────────────────── */}
-      <Section title="Criminal Architecture & Public Order" collapsible
-        defaultOpen={orderElevated||crimStructure==='organized'||!!safetyShown.qualifier}>
-        <div style={{display:'flex',flexDirection:'column',gap:10}}>
+      <SectionFold head="Criminal Architecture & Public Order" id="defense-crime"
+        open={orderElevated||crimStructure==='organized'||!!safetyShown.qualifier}>
 
           {/* Public order: the safety reading, the DM's own safetyDesc and the DS-DEF-3 line
               beside it (T2-20). The "Strong/Weak Public Order" headline and its badge restated
               the Internal Security bar above (1000/1000 one score, printed twice) and are cut;
               the first-survey stamp is said once on this page, in the Threat caption (T2-22). */}
-          {(safetyLabel||sp.safetyDesc||orderBeside)&&<div style={{background:orderBg,border:`1px solid ${orderColor}30`,borderLeft:`4px solid ${orderColor}`,padding:'10px 14px'}}>
-            {/* The MATCH reads the raw label, the PRINT is cased — the same split the institution
-                seam draws. `safetyProfile.js` declares 'Very Safe' and composes
-                '<strain> — <Condition>'; rung 3 is sentence case on both halves. */}
-            {safetyLabel&&!safetyLabel.includes('Moderate')&&<div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:orderColor,marginBottom:4}}>{statusCase(safetyLabel)}</div>}
-            {safetyShown.qualifier&&<p data-testid="defense-safety-beside-law" style={{fontSize:proseFontSize(FS.sm, isMobile),color:swatch.inkMag2,lineHeight:1.55,margin:'0 0 6px',fontStyle:'italic'}}>{safetyShown.qualifier}</p>}
-            {/* THE DM'S FIELD, rendered exactly as before and BY IDENTITY. The corpus line sits
-                BESIDE it and never in its place. */}
-            {sp.safetyDesc&&<p style={{fontSize:proseFontSize(FS.sm, isMobile),color:swatch.inkMag2,lineHeight:1.55,margin:0}}>{safetyLine}</p>}
-            {orderBeside&&<p style={{fontSize:proseFontSize(FS.sm, isMobile),color:swatch.inkMag3,lineHeight:1.55,margin:sp.safetyDesc?'6px 0 0':0,fontStyle:'italic'}}>{orderBeside}</p>}
-          </div>}
+          {(safetyLabel||sp.safetyDesc||orderBeside)&&<section className="lk-entry lk-defense-order">
+            <div className="lk-entry__body">
+              {/* The MATCH reads the raw label, the PRINT is cased: the same split the institution
+                  seam draws. `safetyProfile.js` declares 'Very Safe' and composes
+                  '<strain> — <Condition>'; rung 3 is sentence case on both halves. */}
+              {orderLabelShown&&<p className="lk-entry__lead"><span className="lk-entry__name">{statusCase(safetyLabel)}</span></p>}
+              <div className="lk-entry__desc">
+                {safetyShown.qualifier&&<p data-testid="defense-safety-beside-law" className="lk-i">{safetyShown.qualifier}</p>}
+                {/* THE DM'S FIELD, rendered exactly as before and BY IDENTITY. The corpus line sits
+                    BESIDE it and never in its place. */}
+                {sp.safetyDesc&&<p>{safetyLine}</p>}
+                {orderBeside&&<p className="lk-i lk-secondary">{orderBeside}</p>}
+              </div>
+            </div>
+          </section>}
 
-          {/* Criminal structure classification */}
-          {csd&&<div style={{background:csd.bg,border:`1px solid ${csd.color}30`,borderLeft:`3px solid ${csd.color}`,padding:'9px 13px'}}>
-            {/* The classifier's own vocabulary is Title-Cased at its source
-                (`defenseDisplay.js`: 'Semi-Organized Networks'), which is correct there and
-                shouting here — rung 3 cases it at the mount, as the readiness badge above
-                already does. The PDF's line says the same word the same way. */}
-            <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:csd.color,marginBottom:3}}>Criminal structure: {statusCase(csd.label)}</div>
-            <p style={{fontSize:proseFontSize(FS.sm, isMobile),color:swatch.inkMag2,lineHeight:1.5,margin:0}}>{csdNote}</p>
-          </div>}
+          {/* Criminal structure classification. The classifier's own vocabulary is Title-Cased at its source
+              (`defenseDisplay.js`: 'Semi-Organized Networks'), which is correct there and shouting here; rung 3
+              cases it at the mount, as the readiness word above already does. The PDF's line says the same word. */}
+          {csd&&<Entry className="lk-defense-structure" name={`Criminal structure: ${statusCase(csd.label)}`}>
+            <p>{csdNote}</p>
+          </Entry>}
 
           {/* T2-20's static "No organized criminal infrastructure detected…" line LEFT (SW-B7b,
               B10(a) item 6 by 15:2x's test): measured on 300 towns it printed on the shared page
@@ -522,26 +492,23 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               owner's own DS-DEF-4 lens, shipped at the save. */}
 
           {/* Criminal institutions as power structures */}
-          {crimInsts.length>0&&<div>
-            <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:swatch.inkMag3,marginBottom:6}}>Active criminal operations</div>
-            <div style={{display:'flex',flexDirection:'column',gap:5}}>
-              {crimInsts.map((name,i)=>{
-                // X-50 (BOILERPLATE ONCE): two operations that fall to the same note (the
-                // catch-all, or two names one rule matches) print it on the first row only.
-                const note = crimInsts.slice(0, i).some(prev => criminalOpNote(prev) === criminalOpNote(name))
-                  ? null : criminalOpNote(name);
-                // BAR6-CRIME (f), LAW 8's 8e.crime (C8633): the operation's own house on the live roster, and the mark its
-                // card prints ("Stopped by the siege."), said before its note, as the Institutions tab says it
-                const mark = criminalOpMark(r, name);
-                return (
-                  <div key={i} style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',borderLeft:'3px solid #8b1a1a',padding:'8px 12px'}}>
-                    <div style={{fontSize:FS.sm,fontWeight:700,color:swatch.danger,marginBottom:(note||mark)?3:0}}>{institutionStoredNameShownIn(name, /** @type {never} */ (r))}</div>
-                    {mark&&<div style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch.danger,fontWeight:700,lineHeight:1.4,marginBottom:note?2:0}}>{mark}</div>}
-                    {note&&<div style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch['#5A3A2A'],lineHeight:1.4}}>{note}</div>}
-                  </div>
-                );
-              })}
-            </div>
+          {crimInsts.length>0&&<div className="lk-defense-group">
+            <GroupLabel>Active criminal operations</GroupLabel>
+            {crimInsts.map((name,i)=>{
+              // X-50 (BOILERPLATE ONCE): two operations that fall to the same note (the
+              // catch-all, or two names one rule matches) print it on the first row only.
+              const note = crimInsts.slice(0, i).some(prev => criminalOpNote(prev) === criminalOpNote(name))
+                ? null : criminalOpNote(name);
+              // BAR6-CRIME (f), LAW 8's 8e.crime (C8633): the operation's own house on the live roster, and the mark its
+              // card prints ("Stopped by the siege."), said before its note, as the Institutions tab says it
+              const mark = criminalOpMark(r, name);
+              return (
+                <Entry key={i} className="lk-defense-op" name={institutionStoredNameShownIn(name, /** @type {never} */ (r))}>
+                  {mark&&<p className="lk-strong">{mark}</p>}
+                  {note&&<p>{note}</p>}
+                </Entry>
+              );
+            })}
           </div>}
 
           {/* The criminal faction as ONE line, by name (T2-20): its description lives on Power's
@@ -549,117 +516,95 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               the chair's ruling (c)): the band printed here was the faction's stored `powerLabel`,
               stale against the faction's own figure on 1,105 of 3,247 factions at aac79b808 ("Thieves'
               Guild · Minor" beside the Power tab's 18, which the generators' ladder calls Significant). */}
-          {crimFaction&&<div style={{background:swatch['#FAF8F4'],border:'1px solid #e8b0b0',borderLeft:'3px solid #8b1a1a',padding:'7px 13px',fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch.danger}}>
+          {crimFaction&&<div className="lk-strong lk-defense-underworld">
             Underworld: {crimFaction.faction}
           </div>}
 
           {/* Crime types — as enforcement challenges, not economic statistics */}
-          {crimeTypes.length>0&&<div>
-            <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:swatch.inkMag3,marginBottom:6}}>Active crime patterns</div>
-            <div style={{display:'flex',flexDirection:'column',gap:5}}>
-              {crimeTypes.map((ct,i)=>{
-                // X-50 (BOILERPLATE ONCE; the soak dry run's R2): a pattern whose description
-                // repeats a sentence the public-order paragraph above already printed (a slave
-                // revolt's "Active armed conflict between revolt participants …") keeps its name
-                // and the rest of its description; the sentence is said once, up there.
-                const desc = sentencesNotIn(churchLineShown(ct.desc, r), safetyLine); // SOUTH ASIAN BUILD 1, U1
-                return (
-                <div key={i} style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',padding:'7px 10px'}}>
-                  <div style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch.inkMag2,marginBottom:desc?2:0}}>{ct.type}</div>
-                  {desc&&<div style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch.inkMag3,lineHeight:1.4}}>{wholeSentencesWithin(desc, 200)}</div>}
-                </div>
-                );
-              })}
-            </div>
+          {crimeTypes.length>0&&<div className="lk-defense-group">
+            <GroupLabel>Active crime patterns</GroupLabel>
+            {crimeTypes.map((ct,i)=>{
+              // X-50 (BOILERPLATE ONCE; the soak dry run's R2): a pattern whose description
+              // repeats a sentence the public-order paragraph above already printed (a slave
+              // revolt's "Active armed conflict between revolt participants …") keeps its name
+              // and the rest of its description; the sentence is said once, up there.
+              const desc = sentencesNotIn(churchLineShown(ct.desc, r), safetyLine); // SOUTH ASIAN BUILD 1, U1
+              return (
+                <Entry key={i} name={ct.type}>
+                  {desc&&<p>{wholeSentencesWithin(desc, 200)}</p>}
+                </Entry>
+              );
+            })}
           </div>}
 
           {/* DS-DEF-4: the shape of the crime and how far it has reached, in the town's own
               voice. Two lenses of one block at one position, UNDER the operations, faction and
               patterns they read (the block law, X-16). */}
-          {criminalLines.length>0&&<div style={{background:swatch['#FAF8F4'],border:'1px solid #d8c090',borderLeft:'4px solid #8b1a1a',padding:'9px 13px'}}>
-            <ProseBlock lines={criminalLines} settlementName={r.name} tier={r.tier}
-              style={{fontSize:FS.sm,color:swatch.inkMag2,lineHeight:1.55,margin:0,fontStyle:'italic'}}/>
-          </div>}
+          {criminalLines.length>0&&<SystemsLines lines={criminalLines} settlementName={r.name} tier={r.tier} className="lk-defense-desk lk-i"/>}
 
           {/* VERIFIER F11 (X-2): the order & crime plot hooks print on the Plot Hooks tab only. */}
 
-        </div>
-      </Section>
+      </SectionFold>
 
-      {/* ── ARMED FORCES & FORTIFICATIONS ───────────────────────────────── */}
-      <div style={FLUSH_RULED}>
-        <Button variant="ghost" fullWidth aria-expanded={showForces} onClick={()=>setShowForces(v=>!v)} style={{justifyContent:'space-between',padding:'8px 0',borderColor:'transparent',borderBottom:'1px solid #e0d0b0',borderRadius:0,marginBottom:showForces?10:0,WebkitTapHighlightColor:'transparent'}}>
-          <span style={{...serif,fontSize: FS['16'],fontWeight:600,color:swatch.inkMag}}>
-            Armed Forces & Fortifications
-            {/* A tally, not a sentence: marked chrome and sized by the chrome helper (2026-09-30: a
-                town with walls, forces, a mercenary company, a charter and an arcane post ran it past
-                the phone walk's 45 characters at a raw 12px). */}
-            <span data-sf-chrome style={{fontSize:chromeFontSize(FS.sm, isMobile),fontWeight:400,color:MUTED,marginLeft:8}}>
-              {walls.length>0&&`${walls.length} wall${walls.length>1?'s':''}  `}
-              {mainForces.length>0&&`${mainForces.length} force${mainForces.length>1?'s':''}  `}
-              {mercForces.length>0&&`${mercForces.length} mercenary  `}
-              {charterForces.length>0&&`${charterForces.length} charter  `}
-              {magicDef.length>0&&`${magicDef.length} arcane`}
-            </span>
-          </span>
-          <span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:MUTED}}>{showForces?'▲':'▼'}</span>
-        </Button>
-
-        {showForces&&<div>
-          {walls.length>0&&<div style={{marginBottom:10}}>
-            <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:swatch['#4A3A1A'],marginBottom:6}}>Fortifications</div>
-            {walls.map((w,i)=><ForceCard key={i} inst={w} accent="#4a3a1a"/>)}
+      {/* ── ARMED FORCES & FORTIFICATIONS: a section fold kept open on first paint, its head carrying the tally. ── */}
+      <SectionFold id="defense-forces" head={<>
+        {headIn('Armed Forces & Fortifications')}
+        {/* A tally, not a sentence: marked chrome (2026-09-30: a town with walls, forces, a mercenary company, a charter
+            and an arcane post ran it past the phone walk's 45 characters). */}
+        <span data-sf-chrome className="lk-defense-tally">
+          {walls.length>0&&`${walls.length} wall${walls.length>1?'s':''}  `}
+          {mainForces.length>0&&`${mainForces.length} force${mainForces.length>1?'s':''}  `}
+          {mercForces.length>0&&`${mercForces.length} mercenary  `}
+          {charterForces.length>0&&`${charterForces.length} charter  `}
+          {magicDef.length>0&&`${magicDef.length} arcane`}
+        </span>
+      </>}>
+          {walls.length>0&&<div className="lk-defense-group">
+            <GroupLabel>Fortifications</GroupLabel>
+            {walls.map((w,i)=><ForceCard key={i} inst={w}/>)}
           </div>}
-          {!hasAnyFort&&<div style={{background:swatch['#FDF8F0'],border:'1px solid #e8d0b0',borderLeft:'3px solid #8a5010',padding:'10px 13px',marginBottom:10,fontSize:proseFontSize(FS.md, isMobile),color:swatch.inkMag3}}>
-            <strong style={{color:swatch['#8A5010']}}>Unfortified.</strong> No perimeter walls. Defenders cannot control entry points or create chokepoints.
-          </div>}
+          {!hasAnyFort&&<p className="lk-prose lk-defense-none">
+            <strong className="lk-strong">Unfortified.</strong> No perimeter walls. Defenders cannot control entry points or create chokepoints.
+          </p>}
           {/* DS-DEF-11: why the wall, or why not — beside the works themselves. */}
-          {wallLine&&<p style={{fontSize:proseFontSize(FS.sm, isMobile),color:swatch.inkMag3,lineHeight:1.55,margin:'0 0 10px',fontStyle:'italic'}}>{wallLine}</p>}
-          {mainForces.length>0&&<div style={{marginBottom:10}}>
-            <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:swatch.danger,marginBottom:6}}>Standing forces</div>
-            {[...new Map(mainForces.map(m=>[m.name,m])).values()].map((w,i)=><ForceCard key={i} inst={w} accent="#8b1a1a"/>)}
+          {wallLine&&<p className="lk-prose lk-i lk-secondary">{wallLine}</p>}
+          {mainForces.length>0&&<div className="lk-defense-group">
+            <GroupLabel>Standing forces</GroupLabel>
+            {[...new Map(mainForces.map(m=>[m.name,m])).values()].map((w,i)=><ForceCard key={i} inst={w}/>)}
           </div>}
-          {mercForces.length>0&&<div style={{marginBottom:10}}>
-            <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:swatch['#5A3A1A'],marginBottom:6}}>Contracted forces</div>
-            {mercForces.map((w,i)=><ForceCard key={i} inst={w} accent="#5a3a1a"/>)}
+          {mercForces.length>0&&<div className="lk-defense-group">
+            <GroupLabel>Contracted forces</GroupLabel>
+            {mercForces.map((w,i)=><ForceCard key={i} inst={w}/>)}
           </div>}
-          {charterForces.length>0&&<div style={{marginBottom:10}}>
-            <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:swatch['#3A1A7A'],marginBottom:6}}>Monster response (charter)</div>
-            {charterForces.map((w,i)=><ForceCard key={i} inst={w} accent="#3a1a7a"/>)}
+          {charterForces.length>0&&<div className="lk-defense-group">
+            <GroupLabel>Monster response (charter)</GroupLabel>
+            {charterForces.map((w,i)=><ForceCard key={i} inst={w}/>)}
           </div>}
-          {magicDef.length>0&&<div style={{marginBottom:6}}>
-            <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:swatch.magic,marginBottom:6}}>Arcane defense</div>
-            {magicDef.map((w,i)=><ForceCard key={i} inst={w} accent="#5a2a8a"/>)}
+          {magicDef.length>0&&<div className="lk-defense-group">
+            <GroupLabel>Arcane defense</GroupLabel>
+            {magicDef.map((w,i)=><ForceCard key={i} inst={w}/>)}
           </div>}
-          {!hasAnyForce&&<div style={{background:swatch['#FDF8F0'],border:'1px solid #e8d0b0',borderLeft:'3px solid #8a5010',padding:'10px 13px',fontSize:proseFontSize(FS.md, isMobile),color:swatch.inkMag3}}>
-            <strong style={{color:swatch['#8A5010']}}>No organized force.</strong> Defense relies on individual armed citizens. No command structure, no training, no coordinated response.
-          </div>}
+          {!hasAnyForce&&<p className="lk-prose lk-defense-none">
+            <strong className="lk-strong">No organized force.</strong> Defense relies on individual armed citizens. No command structure, no training, no coordinated response.
+          </p>}
           {/* DS-DEF-5: what the town can actually field, in its own voice. Five lenses of
               one block at one position, UNDER the force cards they read (the block law, X-16). */}
-          {forceLines.length>0&&<div style={{background:swatch['#FAF8F4'],border:'1px solid #d8c090',borderLeft:'4px solid #4a3a1a',padding:'9px 13px',marginTop:10}}>
-            <ProseBlock lines={forceLines} settlementName={r.name} tier={r.tier}
-              style={{fontSize:FS.sm,color:swatch.inkMag2,lineHeight:1.55,margin:0,fontStyle:'italic'}}/>
-          </div>}
-        </div>}
-      </div>
+          {forceLines.length>0&&<SystemsLines lines={forceLines} settlementName={r.name} tier={r.tier} className="lk-defense-desk lk-i"/>}
+      </SectionFold>
 
       {/* ── VULNERABILITIES ───────────────────────────────────────────────── */}
       {/* T2-22/T2-23: no "First Survey" suffix (the Threat caption covers the page) and no
-          empty-state line announcing an absence (R6). */}
+          empty-state line announcing an absence (R6). Each a kit's entry, its kind its name. */}
       {defViolations.length>0
-        &&<Section title={`Vulnerabilities (${defViolations.length})`} collapsible defaultOpen accent="#8b1a1a">
+        &&<SectionFold head={`Vulnerabilities (${defViolations.length})`} id="defense-vulnerabilities">
           {defViolations.map((v,i)=>{
             const crit=v.severity==='error'||v.severity==='critical';
-            return <div key={i} style={{background:crit?'#fdf4f4':'#faf6ec',...edged(`1px solid ${crit?'#e8c0c0':'#e0c860'}`,`3px solid ${crit?'#8b1a1a':'#b8860b'}`),padding:'9px 13px',marginBottom:6}}>
-              <div style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:crit?'#8b1a1a':'#7a5010',marginBottom:3}}>{crit?'Structural':'Warning'}</div>
-              <div style={{fontSize:proseFontSize(FS.md, isMobile),color:crit?'#5a1a1a':'#4a3010',lineHeight:1.45}}>{v.reason}</div>
-            </div>;
+            return <Entry key={i} name={crit?'Structural':'Warning'}><p>{v.reason}</p></Entry>;
           })}
-        </Section>}
+        </SectionFold>}
 
       {/* ── SUPPORTING CAPABILITIES (collapsed reference, after the open facts: X-16 rung 5) ── */}
-      <Section title="Supporting Capabilities" collapsible defaultOpen={false}>
-        <div style={{display:'flex',flexDirection:'column',gap:6}}>
+      <SectionFold head="Supporting Capabilities" open={false} id="defense-supporting">
           {caps.map((cap,i)=>{
             /* R-5b item #20: the bare 0-100 digit beside this bar is the score's band word
                from the shared ladder. Arcane Support's status ("Present" / "None")
@@ -694,46 +639,34 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
             const noteOpensOnStatus = typeof cap.note === 'string' && typeof cap.status === 'string'
               && cap.status.length > 0
               && new RegExp(`^${cap.status.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(cap.note.trim());
+            // The bar is the kit's rating (the census's register row): the band its word, the rule filled to the score.
+            const rating = cap.score!==null ? { word: band!==null ? <span data-sf-cap-band="">{band}</span> : null, level: Math.min(100,cap.score) } : null;
             return (
-            <div key={i} style={{display:'flex',gap:12,alignItems:'flex-start',background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',borderLeft:`3px solid ${cap.color}`,padding:'8px 12px'}}>
-              <div style={{flex:1,minWidth:0}}>
-                <div style={{display:'flex',alignItems:'baseline',gap:8,marginBottom:2}}>
-                  <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch.inkMag2}}>{cap.label}</span>
-                  {!noteOpensOnStatus&&<span data-sf-cap-status="" style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:cap.color}}>{cap.status}</span>}
-                  {cap.score!==null&&<div style={{marginLeft:'auto',display:'flex',alignItems:'center',gap:6}}>
-                    <div style={{width:50,height:5,background:swatch['#E8DCC8'],overflow:'hidden'}}>
-                      <div style={{height:'100%',width:`${Math.min(100,cap.score)}%`,background:cap.color}}/>
-                    </div>
-                    {band!==null&&<span data-sf-cap-band="" style={{fontSize:chromeFontSize(FS.xxs, isMobile),color:cap.color,fontWeight:700}}>{band}</span>}
-                  </div>}
-                </div>
-                <div style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch.inkMag3,lineHeight:1.4}}>{cap.note}</div>
-              </div>
-            </div>
+              <Entry key={i} name={cap.label} particulars={<>
+                {!noteOpensOnStatus&&<span data-sf-cap-status="" className="lk-defense-part"><ClerksWord>{cap.status}</ClerksWord></span>}
+                {rating&&<span className="lk-defense-part"><Rating {...rating}/></span>}
+              </>}>
+                <p>{cap.note}</p>
+              </Entry>
             );
           })}
-        </div>
-      </Section>
+      </SectionFold>
 
       {/* DS-DEF-6 at defense.supportingCapabilities: how supply reaches this town and who
           holds its water, in its own voice. Two lenses of one block at one position; the
           capability rows above are untouched.
           ⛔ IT SITS OUTSIDE THE FOLD, AND THAT PLACEMENT IS THE POINT; since the block law
           (X-16) it sits UNDER the section rather than above it, still outside. The section is
-          `collapsible defaultOpen={false}` and `Primitives.jsx:120` renders `{open &&
-          children}`, so a child of it produces NO BYTES for a reader until the header is
-          clicked. Drawn inside, this position was a sentence the registry called lit and no
-          reader ever saw — the walker's reachability arm, the public-dossier guard and the
-          registry law were all green over it, and only a render told the truth. The line is
-          now the FRAMING of the fold rather than a thing inside it (the DS-HK-1
+          shut on first paint (`open={false}`), so a child of it is a sentence no reader sees
+          until the head is pressed. Drawn inside, this position was a sentence the registry
+          called lit and no reader ever saw: the walker's reachability arm, the public-dossier
+          guard and the registry law were all green over it, and only a render told the truth.
+          The line is the FRAMING of the fold rather than a thing inside it (the DS-HK-1
           arrangement), and the visibility arm in dossierMountRegistry.walker.test.js is what
           keeps it there. */}
-      {supportingLines.length>0&&<div data-testid="defense-supporting-lines" style={{background:swatch['#FAF8F4'],border:'1px solid #d8c090',borderLeft:'4px solid #1a3a6a',padding:'9px 13px',...FLUSH}}>
-        <ProseBlock lines={supportingLines} settlementName={r.name} tier={r.tier}
-          style={{fontSize:FS.sm,color:swatch.inkMag2,lineHeight:1.55,margin:0,fontStyle:'italic'}}/>
-      </div>}
+      {supportingLines.length>0&&<SystemsLines lines={supportingLines} settlementName={r.name} tier={r.tier} testId="defense-supporting-lines" className="lk-defense-desk lk-i"/>}
 
-    </div>
+    </Surface>
   );
 }
 
