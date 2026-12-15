@@ -1,3 +1,88 @@
+# LOOK SITE 3: STATE
+
+Lane `lane/look-site-2026-12-14`, taken up at `b564d473df43ca321efbcb5cc7b3b3bdcb7c3ea9` (LOOK SITE 2's close, read by
+name at 04:45 UTC on 2026-12-15; LOOK SITE 2 pushed one more commit of its STATE alone after that read,
+`fc77a2535df5`, which this lane's first commit stands on, told to the chair). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-3.txt` on the
+chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `START-LOOK-SITE-2.txt`,
+`START-LOOK-SITE-1.txt` and `LOOK-ALL-COMMON.txt`, under `COMMON-TWENTIETH.md`; the seating message adds three finds
+(below) and the picture rule of T-32 point 3. Written 04:57 UTC on 2026-12-15.
+
+## UNITS
+
+| unit | what | state |
+|---|---|---|
+| 1 | the base: tip equal, `npm ci`, the three gates green (04:50 UTC); LOOK SITE 2's base figures taken by name | SENT 04:51 UTC |
+| 2 | the ruled words | DONE by LOOK SITE 2 at `8b63a84731`, but the one left in its RESUME PLAN point 5: F4 |
+| 3 | the Library's list: "Open" the kit's word; the search field on the paper; "Saved", never "Draft" | THIS COMMIT |
+| F1 | the Library's search: the browser's own clear mark is not drawn | next |
+| F2 | the password's reveal: no tile, the field's own ground | next |
+| F3 | the account's "Sign out": a quiet control as wide as its words | next |
+| F4 | the sign-in's and the purchase's own "Close" matched to the export sheet's verb (LOOK SITE 2's point 5) | next |
+| 4 | the walk's wider half | DONE by LOOK SITE 2 (its unit 3); not made again |
+| 5 | pictures, at most four a surface, new form only; `OLD-NEW.md` in words | after F3 |
+| 6 | the close: `tests/lint` and `tests/design` whole; first paint old and new; ceilings that fell | last |
+
+## UNIT 3, THE FINDS ON THE LIBRARY'S LIST (T-43 point 6 (a) and (b))
+
+- `src/components/settlements/SettlementCard.jsx`: the row's "Open" leaves its tinted box (the `info` variant: a blue
+  ground and edge) and is the kit's word: the shared button's quiet form, no ground and no edge, the page's ink
+  (`INK`), the words underlined in the hairline as the kit's verb draws them, a size above "More" beside it (the first
+  the heavier). Its spoken name ("Open <name>"), handler, disabled state, place and floor are unchanged. The status of
+  a saved settlement not yet canon prints `t('lifecycle.labels.saved')`, "Saved", on the desk's row and in the phone's
+  folded line; "Canon" as before; the stored phase, its names and the filter "Drafts" are unchanged.
+- `src/components/library/LibraryToolbar.jsx`: the search field's box stands on the paper's token (`PARCH`, the
+  sign-in's own fields' ground) on its three faces; its hairline is kept.
+- Measured in the browser at 1366, signed in by the mock key, one save: "Open" 12px, ink `rgb(27, 20, 8)`, no ground,
+  underlined; "More" 11px; the row reads "Village Saved"; the search box `rgb(251, 245, 230)`.
+- Tests: `tests/components/lookSiteLibraryFinds.test.jsx` (new, 6 cases): red on the base (6 of 6), green after;
+  three plants (the `info` box back, "Draft" back, the white ground back) each reddened its arm; restored, both
+  files' sha256 shown equal. Named runs after: the 76 files that name the card, the toolbar or the Library's panel,
+  and the kill list: green but the base's own reds, each the same on a worktree at the base
+  (`phoneChromeFloor.census` 2 cases, its output identical line for line; `libraryLedgerPhone` 1 case, red at "town"
+  before it reaches its phase word).
+
+## WORDS, OLD BESIDE NEW (the chair's ruling; the owner's to veto)
+
+| where | old | new |
+|---|---|---|
+| the Library's row, the status of a saved settlement not yet canon (desk and phone) | Draft | Saved |
+
+## SIGNED BY THE SEAT (N-96) (LOOK SITE 3)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/libraryLedgerPhone.test.jsx` | `toContain('Draft')` | `toContain('Saved')` | a word re-aimed to the chair's ruled word; the case is red at the base before this line ("town" against the size's word "Town"), the base's own |
+| `SettlementCard.jsx` | "Open" in the `info` box | the quiet form, `INK`, underlined in `BORDER` (the hairline), `FS.sm` against "More"'s `FS.xs` | (choice) the kit's main verb drawn inline, as LOOK SITE 1 drew the kit's label, so the kit's sheet is not pulled into the Library's chunk |
+| `LibraryToolbar.jsx` | the search box `swatch.white` | `PARCH` | (choice) the paper's token, the sign-in's fields' own ground; the sort box beside it is not named and keeps its white |
+
+## FOR THE JOINER (LOOK SITE 3)
+
+Files outside docs: `src/components/settlements/SettlementCard.jsx`, `src/components/library/LibraryToolbar.jsx`,
+`tests/components/lookSiteLibraryFinds.test.jsx` (new), `tests/components/libraryLedgerPhone.test.jsx` (one word).
+
+## FOR THE READER (LOOK SITE 3)
+
+No surface of these units prints a reader's face of a dossier: the Library is the signed-in maker's own.
+
+## NOT BUILT, BY NAME (LOOK SITE 3)
+
+Seen and left: the Library's sort box keeps its white ground beside the search (not named by the find).
+
+## RESUME PLAN (LOOK SITE 3)
+
+1. Fetch `lane/look-site-2026-12-14` and the chair's record; read COMMON-TWENTIETH, START-LOOK-SITE-3 and its
+   pointers, and every chair entry newer than T-43 that names LOOK SITE.
+2. `npm ci`. The base's figures are LOOK SITE 2's (below). Start the e2e server and sign in as LOOK SITE 2's RESUME
+   PLAN says (point 2).
+3. Take up the first unit of the table above not marked PUSHED or DONE: F1 (the search field's input draws no
+   `::-webkit-search-cancel-button`: a rule in a sheet of the Library's own, the word "Clear" alone clears), F2 (the
+   reveal keeps the field's ground under the pointer: no hover fill; its 44px height kept), F3 (the account's "Sign
+   out", `AccountPage.jsx`: the quiet form, not full width, its place kept). A commit each, red first, a plant each.
+   The security folder's five cases that name the purchase's path in the store are run by name before and after F2.
+4. Then pictures (unit 5) and the close (unit 6).
+5. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair in
+   one line.
+
 # LOOK SITE 2: STATE
 
 Lane `lane/look-site-2026-12-14`, taken up at `af5b04192c2a6b12ef91a37c60e2d4f2a20c6b99` (LOOK SITE 1's close, read by

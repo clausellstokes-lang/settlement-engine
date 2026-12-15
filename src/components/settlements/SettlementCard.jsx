@@ -342,7 +342,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               <span aria-hidden="true" style={{ color:MUTED }}>·</span>
               {isCanon
                 ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
-                : <span style={{ color:SECOND }}>Draft</span>}
+                : <span style={{ color:SECOND }}>{t('lifecycle.labels.saved')}</span>}
               {alreadyDestroyed && (
                 <>
                   <span aria-hidden="true" style={{ color:MUTED }}>·</span>
@@ -464,7 +464,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         </td>
         )}
 
-        {/* ── Phase — CANON as a small-caps rubric; drafts read quiet. A destroyed
+        {/* ── Phase: CANON as a small-caps rubric; a saved settlement not yet canon reads quiet, in the lifecycle's
+            own label for its stage ("Saved", as the saved page's dark bar prints it; never "Draft": the chair's T-43
+            point 6 (b)), the stored phase and its names unchanged. A destroyed
             settlement stacks a danger rubric UNDER its phase word: destruction is a
             LIFECYCLE fact, and the Phase column is this row's single lifecycle
             encoding (see the spine note above — a second encoding elsewhere is the
@@ -480,7 +482,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         <td style={LEDGER_CELL}>
           {isCanon
             ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
-            : <span style={{ fontSize:FS.sm, color:SECOND }}>Draft</span>}
+            : <span style={{ fontSize:FS.sm, color:SECOND }}>{t('lifecycle.labels.saved')}</span>}
           {alreadyDestroyed && (
             <div style={{ ...rubric(mobile), color:swatch.danger, marginTop:2 }}>Destroyed</div>
           )}
@@ -543,7 +545,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             <>
               {/* The whole row is the primary open target; this is the explicit,
                   subordinate echo of that action — outline, not solid. */}
-              <Button variant="info" size="sm" disabled={!active} onClick={() => active && onView(s)} aria-label={`Open ${s.name}`}>Open</Button>
+              {/* "Open" is the kit's word, the first of the row's words the heavier (LOOK SITE 3; the chair's T-43
+                  point 6 (a)): no tinted box, the page's ink underlined in the hairline, a size above "More". */}
+              <Button variant="ghost" size="sm" disabled={!active} onClick={() => active && onView(s)} aria-label={`Open ${s.name}`}
+                style={{ color:INK, fontSize:chromeFontSize(FS.sm, mobile), textDecorationLine:'underline', textDecorationColor:BORDER, textDecorationThickness:'1px', textUnderlineOffset:'0.2em' }}>Open</Button>
 
               {/* Edit mode's door. It sets the editor's transient mode and opens the
                   same dossier the row already opens, so no new prop crosses the three

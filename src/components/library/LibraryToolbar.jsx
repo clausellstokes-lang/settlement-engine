@@ -260,6 +260,9 @@ export default function LibraryToolbar({
     </>
   );
 
+  // THE SEARCH FIELD STANDS ON THE PAPER'S TOKEN (LOOK SITE 3; the chair's T-43 point 6 (a)), as the sign-in's own
+  // fields do, on all three faces below; its hairline is kept.
+
   // ── Minimal face ──────────────────────────────────────────────────────────
   // Below 5 saves the full six-control face is overkill for finding one town, so
   // the parent renders Search alone (minimal). Sort / phase / Filters / Select
@@ -276,7 +279,7 @@ export default function LibraryToolbar({
         <div style={{
           flex: 1, minWidth: 0, minHeight: 44, boxSizing: 'border-box',
           display: 'flex', alignItems: 'center', gap: SP.xs, padding: '8px',
-          background: swatch.white, border: `1px solid ${BORDER}`,
+          background: PARCH, border: `1px solid ${BORDER}`,
         }}>
           <input
             type="search"
@@ -315,7 +318,7 @@ export default function LibraryToolbar({
           minHeight: 44, boxSizing: 'border-box',
           display: 'flex', alignItems: 'center', gap: SP.xs,
           padding: '8px',
-          background: swatch.white,
+          background: PARCH,
           border: `1px solid ${BORDER}`,
         }}>
           <input
@@ -419,7 +422,7 @@ export default function LibraryToolbar({
         flex: 1, minWidth: 180, minHeight: 44, boxSizing: 'border-box',
         display: 'flex', alignItems: 'center', gap: SP.xs,
         padding: '8px',
-        background: swatch.white,
+        background: PARCH,
         border: `1px solid ${BORDER}`,
       }}>
         <input
