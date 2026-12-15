@@ -1,0 +1,55 @@
+SITE-PAGE GALLERY 8: the start file (a BUILDER of the twentieth chair, the successor on
+`lane/site-page-gallery-2026-12-08`, a lane of the seventeenth chair's TAKEN UP AGAIN: the Gallery was rebuilt there
+to the site's roadmap and never merged; YOU MERGE THE JOIN, FINISH THE PAGE AND CLOSE; SECURITY CLASS, BY GUARANTEE;
+BY POINTER; written 05:58 UTC on 2026-12-15)
+
+You are SITE-PAGE GALLERY 8, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/site-page-gallery-2026-12-08`. Its last writer closed on 2026-12-09 and you
+are the lane's one writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout
+first: the merge of unit 2 needs the history of both sides down to their merge base. Push only by the explicit refspec
+`git push origin HEAD:refs/heads/lane/site-page-gallery-2026-12-08`, never forced, never with --no-verify, never an
+equal head, only from the repository's root. NO PULL REQUEST, EVER.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/SITE-LANES-COMMON.txt` on the record BINDS YOU WORD FOR WORD, and
+through it `LOOK-ALL-COMMON.txt` sections C, D and E. Read in this order: COMMON-TWENTIETH.md whole; of the chair's
+file T-25 points 2 and 3, T-32 points 3 and 4, T-38, T-42 points 4 and 5 (a), T-43 points 2 (a) and 3, and the entry
+that briefs you (T-45); SITE-LANES-COMMON.txt; this file; then YOUR LANE'S OLD STATE
+(`docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md`) as the common file's section B says: its first line,
+its last seat's section, its last RESUME PLAN, and the rest by search.
+
+YOUR PAGE: the Gallery (the address `/gallery` and its hubs): `src/components/GalleryPage.jsx`,
+`src/components/gallery/GalleryList.jsx`, `GalleryListCard.jsx`, `GallerySidebar.jsx`, `GalleryTopbar.jsx`,
+`src/styles/galleryPage.css`, `src/styles/wash/wash-gallery.css`, and your lane's line in
+`src/config/pageBackgrounds.js`. THE SITE'S ROADMAP'S ENTRY FOR IT:
+`docs/chair/2026-12-05/sixteenth/site-look-research/roadmap/SITE-ROADMAP-DRAFT.md` on the record, its entries under
+4.F that name the Gallery and its hubs, with the decided column of its section 7.1.
+
+WHAT THE CHAIR FOUND AT YOUR LANE'S TIP, by its own search and not by a proof (you measure): by its old STATE the
+Gallery is BUILT (`503bec78d`, with a second reader's amends after): each group of filters a fold that opens only when
+it holds an applied value, a line of the applied values, a card of its own, the page on the wash. ON THE JOIN'S TIP
+the old Gallery still stands: every filter shown, no line of what is applied, writing of 11 px on the cards.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE (the common file's C).
+2. THE MERGE (D) of the join's pushed tip, which your seating message names.
+3. THE GATES ON THE MERGE (E), then the push.
+4. THE ROADMAP'S ROWS for the Gallery and its hubs, one table by message: each line of Add and Take out, built or not
+   built on your merged page. RULED NOW: THE INVITATION'S DISMISS, if your page's form still draws one as an icon
+   alone, PRINTS "Dismiss" (T-42 point 4; T-44 point 1), its spoken name unchanged by one letter. A row that needs a
+   new word is a STOP row with your one proposal.
+5. THE FLOOR OF WRITING on your page (the common file's F).
+6. PICTURES AND THE TABLE (G), then THE CLOSE (I): `SITE-PAGE GALLERY 8 BUILT <sha>` or `SITE-PAGE GALLERY 8 STOP
+   <where>`.
+
+NOT YOURS, and named so you do not open them: THE PAGE THAT SHOWS ONE TOWN TO A VISITOR (the public frame) AND THE
+PARTY'S LINK: they are of what a page shows and withholds, and no unit of yours opens them; what the chair's readers
+found there is the chair's to brief by guarantee. The voting, the listing's rules, the publishing, the comments.
+
+WITH EACH PUSH, one line: what moved in words, the reds by name, every changed line under the security folder old
+beside new (none is expected), the sha, and your context by your own estimate.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name, your STATE's RESUME
+PLAN current at every push so that a successor on another account starts alone. IF YOUR LINE WILL NOT CARRY THE MERGE
+AND ITS GATES TOGETHER, say so in your first message, and close after the merge's push with the rest in your RESUME
+PLAN.

@@ -1,0 +1,69 @@
+SITE-PAGE PRICING 9: the start file (a BUILDER of the twentieth chair, the successor on
+`lane/site-page-pricing-2026-12-08`, a lane of the seventeenth chair's TAKEN UP AGAIN: the plans' page was rebuilt
+there to the site's roadmap and never merged; YOU MERGE THE JOIN, FINISH THE PAGE AND CLOSE; SECURITY CLASS, BY
+GUARANTEE; BY POINTER; written 05:58 UTC on 2026-12-15)
+
+You are SITE-PAGE PRICING 9, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/site-page-pricing-2026-12-08`. Its last writer closed on 2026-12-09 and you
+are the lane's one writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout
+first: the merge of unit 2 needs the history of both sides down to their merge base. Push only by the explicit refspec
+`git push origin HEAD:refs/heads/lane/site-page-pricing-2026-12-08`, never forced, never with --no-verify, never an
+equal head, only from the repository's root. NO PULL REQUEST, EVER.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/SITE-LANES-COMMON.txt` on the record BINDS YOU WORD FOR WORD, and
+through it `LOOK-ALL-COMMON.txt` sections C, D and E. Read in this order: COMMON-TWENTIETH.md whole; of the chair's
+file T-25 points 2 and 3, T-32 points 3 and 4, T-38, T-42 points 4 and 5 (a), T-43 points 2 (a) and 3, and the entry
+that briefs you (T-45); SITE-LANES-COMMON.txt; this file; then YOUR LANE'S OLD STATE
+(`docs/chair/2026-12-08/seventeenth/site-pages/pricing/STATE.md`) as the common file's section B says: its first line,
+its last seat's section, its last RESUME PLAN, and the rest by search.
+
+YOUR PAGE: the plans' page (the address `/pricing`): `src/components/PricingPage.jsx`,
+`src/components/pricing/PricingBands.jsx`, `src/components/pricing/PricingTierCards.jsx`,
+`src/styles/pricingPage.css`, `src/styles/wash/wash-pricing.css`, and your lane's lines in `src/copy/pricingPage.js`,
+`src/config/entitlementLadder.js` and `src/config/pageBackgrounds.js`. THE SITE'S ROADMAP'S ENTRY FOR IT:
+`docs/chair/2026-12-05/sixteenth/site-look-research/roadmap/SITE-ROADMAP-DRAFT.md` on the record, its entry 4.G1, with
+the decided column of its section 7.1.
+
+WHAT THE CHAIR FOUND AT YOUR LANE'S TIP, by its own search and not by a proof (you measure): the page stands as ruled
+tables (the plans, the packs, the tasks) on the wash; the words "MOST POPULAR" are printed nowhere under `src`; its
+last seat stopped before the proofs on its last merge, with no product unit left in its RESUME PLAN. ON THE JOIN'S TIP
+the old page still stands: two plan cards that lead with "MOST POPULAR", a third card on a light blue ground of its
+own, a comparison table low on the page.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE (the common file's C).
+2. THE MERGE (D) of the join's pushed tip, which your seating message names.
+3. THE GATES ON THE MERGE (E), then the push.
+4. THE ROADMAP'S ROWS, one table by message before you build any: for each line of the entry's Add and Take out, built
+   or not built on your merged page. THREE ARE RULED NOW. (a) Take out 2 stands: ONE STYLE FOR ALL PLANS, no plan on a
+   ground of its own colour; the chair had told the owner the light blue was decided and left, and corrected that to
+   him by name (T-45). (b) Add 3 is STRUCK: the page it would link to is retired by an older ruling, and nothing is
+   linked. (c) THE MARK FOR A THING A PLAN INCLUDES IS THE WORD "Included", not a tick, by the owner's standing word
+   that no icon stands that is not a logo, which is newer than the roadmap's decided item 9; IF THE WORD BREAKS THE
+   TABLE AT 390 (a cell on three lines, or the table scrolling sideways), say so with the measure, and the tick stays
+   WITH A PRINTED KEY until the chair rules. (d) THE SMALL-CAPITALS LINE "PLANS" OVER THE HEAD LEAVES (the roadmap's
+   cure 3 of its section 6.4: a line that repeats the title goes); the head and its spoken structure unchanged. (e)
+   UNDER THE PACKS' TABLE your lane's own picture shows two rules of two lengths, one above the other, before the next
+   section: ONE RULE stands there, the section's own. THE REST WAIT FOR THE CHAIR'S WORD ON YOUR TABLE: Add 2 (when a
+   charge falls and how to stop it) and Add 5 (a contact for billing) are NEW WORDS ABOUT MONEY, and each is a STOP
+   row that carries your one proposed wording AND THE CODE THAT MAKES IT TRUE, read by you: a sentence about billing
+   is printed only when the product does what it says. THE DECK'S WORDS "in seconds": say by its label which ruling of
+   the seventeenth chair's holds them; you change nothing there.
+5. THE FLOOR OF WRITING on your page (the common file's F).
+6. T-44 point 1's word that every plan stands on a ground: say in one line whether your lane's form meets it on the
+   wash; build nothing for it without the chair's word.
+7. PICTURES AND THE TABLE (G), then THE CLOSE (I): `SITE-PAGE PRICING 9 BUILT <sha>` or `SITE-PAGE PRICING 9 STOP
+   <where>`.
+
+NOT YOURS, and named so you do not open them: the pricing moment's card (`PricingMomentCard.jsx`, drawn on every page
+but yours); the purchase sheet and its dimming; the Account's subscription section; the Founders' Hall; the launch
+skin; every price, every gate, every call to the checkout.
+
+WITH EACH PUSH, one line: what moved in words, the reds by name, every changed line under the security folder old
+beside new (none is expected), the sha, and your context by your own estimate.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name, your STATE's RESUME
+PLAN current at every push so that a successor on another account starts alone. IF YOUR LINE WILL NOT CARRY THE MERGE
+AND ITS GATES TOGETHER, say so in your first message, and close after the merge's push with the rest in your RESUME
+PLAN.

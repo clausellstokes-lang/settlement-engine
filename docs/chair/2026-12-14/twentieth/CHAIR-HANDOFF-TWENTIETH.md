@@ -4212,3 +4212,205 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     in its own container that change nothing, each on one part of a roadmap, to check every ask against the joined
     preview's tree and its served build. Their tables are data; the chair checks them before he is told. His answer,
     and what it adds to the order of places, come in the next entry.
+- **T-45 THE OWNER ASKED WHAT OF THE LOOK'S ROADMAPS IS YET TO BE DONE; BOTH ROADMAPS READ AGAINST THE TREE; THE
+  FINDING THAT FIVE PAGES OF THE SITE WERE REBUILT ON LANES OF 2026-12-08 AND NEVER MERGED; THOSE LANES TAKEN UP
+  AGAIN, A BUILDER A LANE; THREE SEATED; FOUR CLOSES; THREE STOPS RULED; TEN BRIEFS (written 05:58 UTC on
+  2026-12-15).**
+  - 1. THE OWNER'S TWO MESSAGES, verbatim, and what the chair did. At about 05:19 UTC: "um can you read the new look's
+    roadmap in the repository and see what has yet to be done?" At about 05:50 UTC, quoting the chair's caption of
+    T-44 point 1 under it: "so what is going to change. I noted that somethings weren't fixed or redesigned when you
+    sent all of the images from the mesage with:". Both were answered in chat in full (point 8).
+    - (a) THERE ARE TWO ROADMAPS on the record: the dossier's
+      (`docs/chair/2026-12-04/fifteenth/dossier-look-research/ROADMAP.md`) and the site's
+      (`docs/chair/2026-12-05/sixteenth/site-look-research/roadmap/SITE-ROADMAP-DRAFT.md`, its ten waves in its
+      section 8.3, the owner's fourteen decisions deferred to the chair in its section 7.1). The chair read both and
+      set eight readers of its own, one a part, on its joined preview (T-44 point 8, with War and the site's lane's
+      first three finds merged, built whole): read-only, kept from the security folder, from the hosted folder and
+      from every question of what a page withholds. Their reports are data; the chair checked the claims it rests on
+      here by its own search.
+    - (b) THE DOSSIER'S ROADMAP: 23 of 24 tabs stand in the new form on their lanes, with the frame, the bookmarks,
+      the ground and the five guards its section 8 names (the words' pin, the twins' census, the arithmetic's check,
+      the devices' counter, the export's hashes: each found by its file). LEFT TO BUILD: the Rumors and News tab
+      (after the rumors' chain, T-42 point 10); and ONE SHARED PART, the quotation's
+      (`src/components/primitives/CardVoice.jsx`), which still sets its own sizes of 10 and 11 px on People,
+      Institutions, Power and Traditions: NAMED TO THE PANELS' FIRST LANE with the card of a regeneration's changes.
+      FIVE FORMS DIFFER FROM THE ROADMAP'S WORDS and are checked by the chair against the look's samples (the mock is
+      the target, T-32 point 4) before any is ordered: Plot Hooks' numerals and margin word; Relationships and the
+      flows of Economics as a schedule; the head of Economics as a field list; Magic's role lines; Foundations'
+      register words. NOT A FAULT: the launch skin's bands on three tabs of the strip (the owner's standing word keeps
+      the launch skin); the small capitals of 12.5 px, which are the samples' own. AFTER THE BUILDING, its section 7
+      point 6: the join, the readers' re-reads, the owner's two looks, the stored figures once, the whole suite, the
+      pull request's description.
+    - (c) THE SITE'S ROADMAP, wave by wave, ON THE JOIN'S TREE. Wave 0, the plain defects: of 38, thirty cured, three
+      in part (the sign-in's faint tab, the two wordings of a way back, the pages that share one description), three
+      not (the menu of models shown to an account that holds no such feature; a section of the Compendium about
+      ninety-five screens of a phone; six picture files the roadmap leaves to the owner), one deferred with the Realm,
+      one not read (it is of what a public page shows). Wave 1, the words: in part. Wave 2, the floor of writing: NOT
+      DONE; the smallest writing stands at 9 px on the plans' page, 10 on Create and the Compendium, 11 on the
+      Gallery, the Library and the Account, 12 in the header and the footer. Wave 3, one meaning a hue: only inside
+      the reading pages. Wave 4, the reading pages on the wash: DONE. Waves 5 to 7 and 9 (the plans' page, the
+      Account's blocks, the Compendium, the Gallery, the public frames, the landing): NOT ON THE JOIN. Wave 8, the
+      shell: in part.
+    - (d) THE FINDING. Waves 5, 6, 7 and 9 and Create's first screen WERE BUILT under the seventeenth chair on lanes
+      cut from the fourth join on 2026-12-08, and NEVER MERGED. By `compare` against the join's tip
+      `f6977b10a6c54f15faf19f79d9c02c151ca69727`, the commits each lane holds that the join does not:
+      `lane/site-page-pricing-2026-12-08` at `8e7e6dc1f44beeb37b2ba7dcc6dcc09530e1b74a`, 41;
+      `lane/site-page-gallery-2026-12-08` at `ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04`, 35;
+      `lane/site-page-landing-2026-12-08` at `ce993044080e18d80223d9755f848b0827757a46`, 40;
+      `lane/site-page-create-first-2026-12-08` at `f6b938f88433df9e9145f0ab27c1687429a257ae`, 41;
+      `lane/site-page-compendium-2026-12-08` at `ba595b3e2bc79347187837036fdeda6d38198ce1`, 39;
+      `lane/site-page-guide-2026-12-08` at `6992d475b0dca5854d75ea2b499f5a8d6ea55291`, 8;
+      `lane/site-ground-2026-12-08` at `6f8c55ce58ffacd76a1b4137afc01a96b61ab80f`, 46; `lane/type-floor-2026-12-08` at
+      `a955a87ccf1cb7ab626c99e9ad1350df767cc9ea`, 12. Each stands about 1,600 commits behind the join. The lanes of
+      the plain defects, of About, of Create's two forms, of the Founders' Hall, of the sign-in and of the words are
+      merged whole.
+    - (e) WHAT EACH HOLDS, by the chair's search of each tip. THE PLANS' PAGE: ruled tables for the plans, the packs
+      and the tasks, on the wash; "MOST POPULAR" nowhere under `src`; no product unit left in its plan. THE GALLERY:
+      each group of filters a fold that opens only on an applied value, a line of the applied values, a card of its
+      own, on the wash. THE COMPENDIUM: its first page, the sections' frame (the way back, the path line, the head,
+      the field) and the Institutions page as classes with a roll and a counting index; ITS OTHER SECTIONS' BODIES NOT
+      REBUILT (nine by the eighteenth chair's list, ten by the lane's own table: its builder counts). CREATE'S FIRST
+      SCREEN: one control for a member. THE LANDING: built, with three later seats that measured. THE GUIDE: tests and
+      STATE. THE GROUND: its fourteenth to sixteenth seats' floor and centring on three pages. THE TYPE FLOOR: a first
+      slice on the Compendium's files and three shared parts.
+    - (f) HOW IT WAS LOST, said to the owner by name (rule 18). The eighteenth chair's list held four of them as built
+      and waiting on the ground's join, and two as not seated. THE NINETEENTH CHAIR'S LIST DOES NOT NAME THEM, and
+      this chair took its list. So the chair's answer to "what about the rest of the website?" (T-44 point 1) was true
+      of the join's tree and blind to these lanes; and its word to the owner that the plans' third card's light blue
+      was decided and left WAS WRONG: the roadmap's entry takes that style out, one style for all plans (T-44 point 1
+      (b) had it right on the record; the owner was told so at about 05:45 UTC).
+    - (g) WHERE THE OWNER'S LATER WORD STANDS OVER THE ROADMAP, each named so no builder builds the older row: THE
+      FLOATING SCROLL BUTTONS STAY (the shell's entry would take one out); THE LAUNCH SKIN STAYS; THE REALM'S DOOR
+      STAYS CLOSED and its rows wait; THE COVENANT'S AND THE BOUNTY'S PAGES ARE RETIRED by an older ruling (so the
+      plans' page links none and the footer names none); THE HALL shows held chairs alone; NO ICON THAT IS NOT A LOGO
+      is newer than decided item 9, so the plans' table marks a thing included by the word "Included" (point 2 (c)).
+  - 2. RULED: THE SITE'S LANES ARE TAKEN UP AGAIN, A BUILDER A LANE, BEFORE THE JOIN (T-38).
+    - (a) THE METHOD is one file, `prompts/SITE-LANES-COMMON.txt` (in this entry's commit): the join's pushed tip
+      merged into the lane by git's own merge; THE RULE OF SIDES (the form is the lane's; the words a visitor reads
+      are the newer ruling's; a thing the join added to the page is kept in the lane's form; both sides' tests kept, a
+      ceiling never rising; files not the page's take the join's side); the gates on the merge with N-141 point 1 (b)
+      binding; then the page finished to its roadmap's entry and to the look's laws; THE FLOOR OF WRITING, 14 px,
+      measured and raised page by page by the page's own builder in the page's own files, a shared part's run listed
+      and not opened. The seventeenth chair's old proof sittings are not made again (N-77).
+    - (b) THE MEETING RULE, SIGNED IN ADVANCE FOR THE JOINER: ON THE FILES A SITE PAGE'S LANE CHANGED, THAT LANE'S
+      SIDE IS KEPT WHOLE AT THE JOIN. What another lane of the look changed in those files since is listed by the
+      page's builder, and the joiner builds again only what the page's form still has. Two of these lanes changed one
+      file between them (`src/components/generate/FoundingWorlds.jsx`: the landing's and Create's first screen's):
+      both builders name it, and the joiner keeps both.
+    - (c) RULED NOW FOR THE PLANS' PAGE (its builder's unit 4): one style for all plans; no link to a retired page;
+      the word "Included" in place of a tick, the tick with a printed key only if the word breaks the table at 390;
+      the small capitals "PLANS" over the head leave; one rule under the packs where its lane's own picture shows two.
+      NEW WORDS ABOUT MONEY (when a charge falls and how to stop it; a contact for billing) ARE STOP ROWS that come
+      with the code that makes them true: A SENTENCE ABOUT BILLING IS PRINTED ONLY WHEN THE PRODUCT DOES WHAT IT SAYS.
+    - (d) RULED NOW FOR THE OTHERS: no arrow sign in a button's word and a phrase printed twice printed once (Create's
+      first screen); the drawn chevron leaves and the signed-in face does not say "No account needed" (the landing; no
+      other line cut without the chair's word); the invitation's dismiss prints "Dismiss" (the Gallery); no magnifier
+      in a section's field, and an entry's name that has an address is a link (the Compendium, with its other sections
+      on the Institutions page's own pattern, no new device).
+    - (e) NOT A BUILDER'S: THE PAGE THAT SHOWS ONE TOWN TO A VISITOR AND THE PARTY'S LINK (the roadmap's rows for the
+      public frames): they are of what a page shows and withholds, and the chair briefs them by guarantee or not at
+      all.
+    - (f) THE ORDER OF PLACES, as they free, the site first (T-38 point 2 (c)): SITE-PAGE PRICING 9; SITE-PAGE CREATE
+      FIRST 7; SITE-PAGE LANDING 9; SITE-PAGE GALLERY 8; SITE-PAGE COMPENDIUM 11; then LOOK SITE 4, DOSSIER GROUND 4,
+      DRAFT ACTIONS 3, LOOK PANELS B 3, NAMES ROWS B 8; then, to be briefed: the Guide's lane (tests and STATE), the
+      ground's old lane (MEASURED FIRST: whether today's ground already gives what its last three seats built), the
+      type floor's lane (the header's and the footer's writing and the three shared parts), the Account's blocks.
+      PLAYERS GAIN BUILD 5 and the Rumors and News tab wait on the rumors' close; JOIN CURES 14 and the joiners come
+      after the building.
+    - (g) `prompts/START-LOOK-SITE-4.txt` WAS WRITTEN AGAIN IN THIS ENTRY'S COMMIT, BEFORE ANY SEATING ON IT: three of
+      its finds went to the pages' own lanes; it gains the sign-in's two tabs in sentence case ("Sign in", "Create
+      account": for the owner's veto), the route's error box in the look, and a table, measured first, of the
+      roadmap's rows for the Library, the sign-in's family, the Account, the About family and the shell, of which
+      nothing is built before the chair rules it. A CONTROL SHOWN OR HIDDEN BY WHAT AN ACCOUNT HOLDS IS A GATE AND THE
+      CHAIR'S RULING, never a builder's choice.
+  - 3. SEATED, each by pointer, each start file's sha256 read from the record at
+    `021ddb9b966adebb50f165689cb0c6c631a7323e`, the ten counted first (five ran): RUMORS REDESIGN 6 at 05:39 UTC on
+    `lane/rumors-redesign-2026-12-14` at `d33a97cdd1142bc3d3151b440db750486b1f7105`, its measure's wording and its
+    predecessors' rulings sent by message alone; TABS SWITCH C 5 at 05:39 UTC on `lane/switch-tabs-c-2026-12-14` at
+    `703f18c50b53ed21911a5897128f01f5e21e75dd`; NAMES PAIR 7 at 05:41 UTC on `lane/names-pair-2026-12-14` at
+    `8d2486b5b472362171dafa8b3cd2c5a9f204ae6b`. EIGHT RAN then.
+  - 4. CLOSES.
+    - (a) DOSSIER GROUND 3 BUILT at `2e5867f3079b890f5d8ee9e2ec4174e6291affd2`: THE PAPER IS DRAWN AT A FIXED SIZE
+      (716 by 775; a phone's 382 by 746), the grain stitched, the side bands' middle slice repeated in whole slices.
+      The frames dropped a pass on a born city's Services, three runs of three: today's dossier 4 3 1, 3 5 5, 3 1 2;
+      the lane's old tip 25 10 10, 43 43 9, 32 28 25; the cure 2 0 0, 2 4 2, 2 4 0. Red first by name, with its plant;
+      the other eight outlines byte-equal; 449 green in ten files, its browser cases 11 of 11. THE FIRST PAINT IS
+      SIGNED under T-43 point 2 (a): raw equal, the masked closures equal, gzip 411,494 to 411,506, Brotli 344,650 to
+      344,512. ITS TWO CHOICES ARE TAKEN (the repeat that rounds to whole slices; two periods of the grain across the
+      foot). FOR THE JOINER: the generator's rows meet the bookmarks' lane's row; both stay, the generator is run, its
+      check OK.
+    - (b) FIFTH JOIN 12 CLOSED WITH BATCH TWO UNPUSHED (T-43 point 3 (d)). The wait was built and stood alone five of
+      five and under load three of three; then the security folder read whole gave the join's own two AND ONE MORE
+      CASE OF THE SAME SHAPE red, green alone three of three (by label; its particulars by message alone). Nothing of
+      the batch is pushed (N-141 point 1 (b)). By the chair's order it pushed ITS STATE ALONE, one docs commit upon
+      the join's tip: THE JOIN'S PUSHED TIP IS NOW `997fec6966c65266c34c8b2279fd423162f2f9c0`, no merge, no source and
+      no test above `f6977b10a6c54f15faf19f79d9c02c151ca69727`. Its plan makes batch two again from there; both cases'
+      waits are the next joiner's or JOIN CURES 14's.
+    - (c) DRAFT ACTIONS 2 CLOSED AT ITS LINE at `47d8c250e0d262a69f7e7b309a342ec48899243d`. Its unit 2
+      (`723578afc133fe330b65a2e7a04835fb7bb5aba9`): "How it was made", "Forge again" and "New Draft" are lines of the
+      bookmarks' box; the dark bar keeps the way back and the name; the phone's menu of three dots and the mark before
+      "Forge again" leave. ITS STOP WAS SIGNED BY MESSAGE: raw 1,308,403 equal, gzip 411,597 equal, Brotli 344,480 to
+      344,565, eight masked bytes differing, two names of one export list in another order. THE RULE FROM HERE: A
+      COMPRESSED FIGURE THAT RISES AT AN EQUAL RAW SIZE, WHERE THE MASKED DIFFERENCE IS THE ORDER OF NAMES IN AN
+      EXPORT LIST ALONE, COMES TO THE CHAIR WITH THE DIFFERING BYTES NAMED AND IS SIGNED BY THE CHAIR, NEVER BY THE
+      SEAT. Its unit 3: "Back" a quiet verb, its word underlined, no box, its pressed area held at the look's floor;
+      red first at 1,440 and 390, one plant, 63 of 63 files that find it. LEFT, eight items, DRAFT ACTIONS 3's
+      (`prompts/START-DRAFT-ACTIONS-3.txt`): THE BOOKMARKS' LANE MERGED FIRST, at its closing tip with the equal
+      bands, then the card's corner (T-44 point 2), then its plan's order. FOR THE JOINER: the bar's foot stands 2 px
+      higher at every width.
+    - (d) NAMES ROWS B 7 CLOSED AT ITS LINE at `167e3c03f564b1d164971e5b1fc121b0a7cda880`, the Graveyard and the
+      Porters' hall pushed (T-44 point 6 (d)). ITS TWO ASKS ARE RULED. (i) THE HOUSE'S IDENTITY LINE in the popover,
+      for the four cultures of T-8 point 1 (a): one case under the security folder and one pin of the house's profile
+      hold the popover to the line it printed before. THE RE-AIM IS ALLOWED on T-25 point 2's four conditions and one
+      more: every changed line under the security folder comes to the chair old beside new by message BEFORE the push,
+      and the push follows the chair's signing; for every other culture the case asserts what it asserted, letter for
+      letter; the folder whole shows the base's reds alone. (ii) THE MARKET WARD'S THREE LINES ARE SIGNED AS PROPOSED,
+      whole line by whole line, for the owner's strike: "Central plaza for five-day markets and fairs."; "The central
+      plaza where the five-day market and the fairs are held."; the service "Five-day market" (old: "weekly markets",
+      "the weekly market", "Weekly market"). (iii) THE FORMS OF ADDRESS (T-12 point 2 (c)): by its count 46 born cards
+      print an old word's form and 28 ties store one; what lies in the lane's own files is its successor's, the rest
+      named for the joiner. NAMES ROWS B 8 is briefed (`prompts/START-NAMES-ROWS-B-8.txt`).
+  - 5. STOPS RULED AND PUSHES TAKEN, the chair's read of each owed.
+    - (a) NAME FORMS MEET 3 STOPPED AT THE RENAME BARS' FLOOR, the last meeting made and not pushed: births byte for
+      byte over 1,050, the reader's parity over 106,614 names, nine conflicts with both lanes kept; the bars'
+      bracketed people 76 at the base, 122 at the third lane's tip, 20 on the merged tree (19 at the put-back). T-20
+      POINT 3 (b) IS AMENDED BY NAME FOR THIS LAST MEETING: the exact pins are made again to the merged tree's counts
+      and THE FLOOR IS TEN, ON ONE CONDITION proved before the push: one table by culture showing that every fall
+      stands in a culture whose rows draw no whole name twice, and none for another cause; else a stop. Ten keeps the
+      floor's purpose, which is that the bars never prove nothing. NAMED FOR THE CULTURES' BUILDER: when the
+      East-Asian-inspired rows are made again the bars lose their last drawn repeats, and from that change the bars'
+      cases stand on a town made for them, two people given one whole name by the test's own hand. Its two re-picked
+      pins by the file's own predicate, a plant each; one case red at the base named for the joiner.
+    - (b) LOOK PANELS B 2: its parts 2.8 to 2.11 and its part 3, the versions' comparison panel, at
+      `41aa2758191cd8e4676201cc50b9ca00348f5494`; no word changed there; closing at its line. THE EDIT SHELL AND THE
+      SESSION'S SCREEN are LOOK PANELS B 3's (`prompts/START-LOOK-PANELS-B-3.txt`), the screen begun only if it can
+      close whole. For the owner's veto from its earlier parts: "What changed & why" and "Network effects" in sentence
+      case.
+    - (c) LOOK PANELS 2: the saved page's head line at `875780403d5429c55b44dfdd4c49d955b4117660` (T-43 point 6 (c)):
+      not drawn in read mode; in edit mode whole, its mark printing "Saved" where it printed "Draft". Named to it by
+      message: the card of a regeneration's changes; and by this entry the quotation's part (point 1 (b)).
+    - (d) LOOK SITE 3: its fourth find at `6cef05970794cb5c5b82c4fdee0ac66a09274878` (the two sheets' "Close" as the
+      underlined verb); "Sign out" stands as a quiet button as wide as its words (its choice TAKEN); closing. LOOK
+      WORLD B 2: its unit 4 at `5c14237b5d2c44385ce475390fc21eeeacd9144a` (the rule of thirty-six on War: its leftmost
+      ink 48 px inside at 1,280 and 1,440); closing.
+  - 6. THE CHAIR'S PREVIEW (never pushed): War and the site's lane's first three finds merged upon T-44 point 8's, one
+    meeting outside `src` (the no-clamp walker's file, kept as the preview's, FOR THE JOINER), the generator's check
+    OK at nine outlines, the build whole. It does not yet hold the dark bar's verbs in the box, the ground's fixed
+    paper, or any of the site's old lanes.
+  - 7. TEN BRIEFS IN THIS ENTRY'S COMMIT, each by pointer: `SITE-LANES-COMMON.txt`; `START-SITE-PAGE-PRICING-9.txt`,
+    `START-SITE-PAGE-CREATE-FIRST-7.txt`, `START-SITE-PAGE-LANDING-9.txt`, `START-SITE-PAGE-GALLERY-8.txt`,
+    `START-SITE-PAGE-COMPENDIUM-11.txt`; `START-DRAFT-ACTIONS-3.txt`, `START-DOSSIER-GROUND-4.txt` (the Founders' Hall
+    and the purchase check's page on the dissolving paper, T-44 point 1 (c)), `START-NAMES-ROWS-B-8.txt`,
+    `START-LOOK-PANELS-B-3.txt`; and `START-LOOK-SITE-4.txt` written again (point 2 (g)).
+  - 8. TOLD TO THE OWNER in chat, in plain words. At about 05:45 UTC: both roadmaps' state as point 1 has it; the
+    lanes never merged and how they were lost; the correction of the light blue card; what is not built for his later
+    words; that one builder a lane takes them up; that the whole is more than the week's meter holds; and, built
+    since: the ground's fixed paper with its frames, the dark bar's verbs in the box, the joiner's close without a
+    push. At about 05:52 UTC, to his second message: that he was right, the pages in those sheets were the old ones;
+    and what changes page by page (the plans' page, the Gallery, the Compendium, Create's first screen, the landing,
+    the floor of writing on each, the DM Screen, the Hall and the purchase check's page, Home's label, the Account's
+    tiles, the sign-in's tabs, the shell), and what does not by his rulings. FOUR PICTURES WENT WITH IT, looked at
+    first: the plans' page's head, table and packs and Create's first screen for a member, each THE NEW HALF CUT FROM
+    THE OLD LANE'S OWN PICTURE of 2026-12-09, said to him so, with the faults seen (the ticks, "PLANS", the two rules,
+    a notice of the local build, the last one small and soft). OWED TO HIM: the porters' twins and the Market ward's
+    lines old beside new; the sentence-case heads; War's picture and the bar's on the next preview.

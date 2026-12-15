@@ -1,0 +1,97 @@
+THE SITE'S LANES TAKEN UP AGAIN, THE COMMON FILE: the method that binds every builder of the twentieth chair that
+takes up a site page's lane of 2026-12-08 (T-45 of the chair's file; written 05:58 UTC on 2026-12-15). A builder's own
+start file names its lane, its page and its units and points here. Where a start file and this file differ, the start
+file stands.
+
+A. WHY. The owner asked in chat on 2026-12-15: "um can you read the new look's roadmap in the repository and see what
+   has yet to be done?" The chair read the site's roadmap
+   (`docs/chair/2026-12-05/sixteenth/site-look-research/roadmap/SITE-ROADMAP-DRAFT.md` on the record) against the
+   join's tree and found that the pages rebuilt to it on these lanes under the seventeenth chair WERE NEVER MERGED:
+   each lane stands about 1,600 commits behind the join, and the join still serves the pages as they were before. The
+   owner's order (T-38) is that everything is built before the join. YOU BRING YOUR LANE UP TO THE JOIN'S PUSHED TIP
+   AND FINISH YOUR PAGE, so that the joiner meets a lane that is current and whole.
+
+B. YOUR LANE'S OWN RECORD. Your lane's old STATE (its path is in your start file) is long. Read its first line, its
+   last seat's section and its last RESUME PLAN whole; search the rest; do not read it whole. The seventeenth chair's
+   start files and rulings it cites are on the chair's record under `docs/chair/2026-12-08/seventeenth/`: search them
+   for a ruling's label when a conflict needs it. ITS OLD PROOF SITTINGS ARE NOT MADE AGAIN: the scroll sittings of
+   ten runs, the proof tool's whole fixed set, the off-paper tool and the reader's table of every edited test were
+   that chair's bar; yours is sections E to G below (the release bar, N-77). WHAT ITS RESUME PLAN LEFT OF THE PRODUCT,
+   a thing a visitor would see or use, is yours as your start file reads it. YOUR OWN STATE IS NEW:
+   `docs/chair/2026-12-14/twentieth/site-lanes/<your page>/STATE.md` on your lane, by COMMON's rules for a STATE,
+   naming the old one by its path; you do not rewrite the old one.
+
+C. UNIT 1, THE BASE (your first message; it asks nothing; do not end your turn there). Your lane's tip read by name
+   and equal to your seating message; the history deepened until the merge base with the join is reached; `npm ci`;
+   the build; your lane's own named test files, as its old STATE lists them, run at the tip with the counts written;
+   COMMON's three gates.
+
+D. UNIT 2, THE MERGE. Fetch the join by name and check that it equals the sha your seating message names. `git merge`
+   it into your lane: git's own merge, never a rebase, never a squash, never a cherry-pick in its place. AT EVERY
+   CONFLICT read both sides whole. THE RULE OF SIDES:
+(i) THE FORM IS YOUR LANE'S: the page as your lane rebuilt it stands, its layout, its devices, its classes and its
+   files.
+(ii) THE WORDS A VISITOR READS are the newer ruling's. Where the join changed a line's words after your lane's base
+   and your lane did not rule on that very line, the join's words stand in your lane's form. Where your lane changed
+   that very line by a ruling its STATE names, your lane's words stand. Where both did, STOP on that line alone with
+   both texts, and go on with the rest.
+(iii) A THING THE JOIN ADDED TO YOUR PAGE since your lane's base (a control, a state, a notice, a gate, a door, a
+   price, a message) IS KEPT and drawn in your lane's form: nothing the join's page does is lost (LOOK-ALL-COMMON's
+   section C).
+(iv) TESTS: both sides' cases are kept. A case of your lane's that pins the page's form is cast again to the merged
+   page only on T-25 point 2's four conditions. A file of ceilings or counts takes the figure THE MERGED TREE GIVES,
+   measured, never a side's figure on trust, and A CEILING NEVER RISES AT A MERGE (T-42 point 5 (a)): one that would
+   is a STOP.
+(v) FILES THAT ARE NOT YOUR PAGE'S: the join's side whole.
+THE TABLE OF CONFLICTS goes in your STATE: the file, what met, the side kept, one line each. A MERGE HALF MADE IS
+NEVER PUSHED: if your line will not carry the merge and its gates, abandon it (`git merge --abort`) and close with the
+table as far as you read it, for your successor.
+
+E. UNIT 3, THE GATES ON THE MERGE, before any push.
+(i) The build.
+(ii) Your lane's named files.
+(iii) `tests/lint` and `tests/design` whole, each read through `sh scripts/gate-tail.sh` and never through a pipe,
+   beside the join's own figures run in your container at the join's tip in a worktree of its own. The reds are
+   classed: THE JOIN'S OWN (named once, not chased), YOURS (cured), THE MEETING'S (cured, or a STOP).
+(iv) THE SECURITY FOLDER WHOLE on the merged tree and on the join's tip. N-141 point 1 (b) BINDS YOU: A SECURITY CASE
+   THAT IS GREEN ON THE JOIN'S TIP AND RED ON YOUR MERGED TREE STOPS THE MERGE, WHOEVER'S FILE IT IS, AND NO SUCH TREE
+   IS PUSHED ANYWHERE. It comes to the chair by a label and a word; its file's name goes by message alone and into no
+   file. A case red in the whole run on BOTH trees and green alone three times of three on both is the join's own
+   (T-43 point 3): said by count, no stop.
+(v) THE FIRST PAINT, by T-25 point 3 as T-43 point 2 (a) reads it: the entry's figures at the join's tip and at your
+   merged tip. Your page's own rise is listed for the one signing with its cause in a line; a rise you cannot name is
+   a STOP.
+THEN THE PUSH of the merge by your explicit refspec, the hook passing, and one line to the chair.
+
+F. UNIT 4 ONWARD, YOUR PAGE FINISHED: your start file's units, a commit each, red first with one plant wherever a unit
+   changes what a visitor sees. THE LOOK'S LAWS BIND YOUR PAGE AS THEY BIND THE DOSSIER (LOOK-ALL-COMMON's section D,
+   the owner's standing words): no icon that is not a logo; AN ICON-ALONE CONTROL PRINTS A WORD (T-42 point 4); no
+   filled box, stripe, pill, rounded corner or shadow that the site's roadmap does not keep by name; THE ONE PAPER
+   (the token `--sem-page-bg`) wherever your page draws a ground of its own; the launch skin's buttons stay as they
+   are; the floating scroll buttons stay; the Realm's closed door is not touched; the map is not touched. THE SITE'S
+   ROADMAP'S ENTRY FOR YOUR PAGE and the decided column of its section 7.1 are the target, read with your lane's own
+   rulings. WHERE THE OWNER'S LATER WORD AND THE ROADMAP DIFFER, THE LATER WORD STANDS; T-45 names each such place,
+   and one you find that it does not name is a STOP on that row alone.
+THE FLOOR OF WRITING (the roadmap's decided item 5): on your page no writing a visitor reads stands under 14 px, at
+1,440 or at 390, and a page that is read stands at 16. MEASURED FIRST on your merged page: one table of the sizes
+under the floor, the count of runs at each, and what they are. Every such run that your page's own files set is raised
+to the floor, the page then checked at 390 for a line that breaks and for a table that scrolls sideways. A run set by
+a shared part (the site's header, its footer, a part under `src/components/primitives/`) is LISTED for the chair and
+not opened.
+
+G. PICTURES AND THE TABLE (T-32 point 3): at most four proof pictures of your page, of the new form only, at 1,440 and
+   at 390, in the site's own faces (wait for the faces `src/index.css` names and assert them before each shot).
+   OLD-NEW.md in words: what the page did on the join's tip that it does not do now, and every word a visitor reads
+   that changed, old beside new, FOR THE OWNER'S VETO. The chair takes the owner's pictures itself.
+
+H. WHAT A PAGE WITHHOLDS STAYS WITHHELD (LOOK-ALL-COMMON's section E binds you). On a page that sells, signs in, shows
+   an account or shows a town to a visitor who is not its maker: FORM, AND WORDS RULED BY NAME, ALONE. No condition,
+   no call, no price, no gate, no order of steps and nothing a reader is or is not shown changes. Anything of that
+   kind is a STOP (COMMON point 16 (1)). The security folder's cases that mount your page are run by name before and
+   after every unit that touches it.
+
+I. THE CLOSE: `<your seat> BUILT <sha>` or `<your seat> STOP <where>`; `tests/lint` and `tests/design` whole once
+   beside the join's; STATE and its RESUME PLAN current at every push, so that a successor on another account starts
+   alone. FOR THE JOINER, by name, THE MEETING RULE OF T-45: on the files your lane changed, your lane's side is kept
+   whole at the join; and what another lane of the look changed in those same files since is LISTED by you (the file,
+   the lane, what it did), so that the joiner builds again only what your page's form still has.
