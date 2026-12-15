@@ -575,6 +575,62 @@ BY NAME AFTER (12 files: `galleryCardVote`, `galleryCardCountWord`, `galleryPage
 `errorCopyBaseline`, `galleryCountWords`): 140 passed, 2 skipped (build-only). Manifest: one rationale row.
 `tests/security`: no line changed.
 
+### UNIT (f), THE VISITOR'S PAGE OF ONE SETTLEMENT: NOT ORDERED
+
+The record read at 18:31 UTC: X-4 point 2 (k) says the page is NOT ORDERED; no X entry names this seat for it. No file
+of that page was opened. Gone to (g).
+
+### UNIT (g), THE CLOSE (18:38 to 19:09 UTC)
+
+- `tests/lint` WHOLE at c19d55b15f89: 3,490 cases in 241 files, RED 65, the join's own figure (as at GALLERY 10's
+  close). No red message names a file of this seat (the full log searched for the new cases, `GalleryListCard` and
+  `galleryPage.css`: none). The three new cases' rationale rows keep them out of `mutationCoverageManifest`'s message.
+- `tests/design` WHOLE: 478 cases (463 and the fifteen this seat adds: 6, 4 and 5), RED 8, the same five files as the
+  join's own (the kill list, the dossier's device ceilings, the houses' and the people's towns, the samples' drift
+  guard); none names the Gallery.
+- THE FIRST PAINT, the entry's static closure (`dist/index.html`'s module and its static imports, followed through
+  the chunks), at this tip after `npm run build` (exit 0): 8 files, raw 1,308,090, EQUAL TO GALLERY 10'S CLOSE
+  (1,308,090); gzip 411,447 and Brotli 344,600 by this container's compressors (GALLERY 10 read 411,491 and 344,441:
+  the same raw bytes, the lazy chunks' hashed names' letters and the compressor settings differing). NO RISE: this
+  seat's changes stand in the Gallery's lazy chunk and sheet. `tests/build/vendorPdfLazy.test.js` on the build: 41
+  passed, 14 skipped.
+- `tests/security`: NO LINE CHANGED by this seat; no security case names or mounts the Gallery's list, hub or card.
+- FOR THE JOINER, read again at the day's tips (fetched at 18:40 UTC), THE PAGE'S TEN FILES (the eight, `GalleryHubPage.jsx`,
+  `GalleryCard.jsx`), `git log 997fec6966c6..<tip> -- <files>` and the commits not on this lane:
+  `look-site` (b0ea45552db5): `GallerySidebar.jsx` (the old chips: nothing to build again), `GalleryTopbar.jsx`
+  (BUILD AGAIN: the default topbar's count strip square and flat), as before.
+  `fifth-join-d` (241a76c762f6), `site-page-pricing` (271e70258217), `site-page-compendium` (ad70e15f3e00),
+  `site-page-create-first` (86772da5ce70): beside their own pages' rows of `pageBackgrounds.js` (BOTH SIDES; the
+  Gallery's entry holds `list` and `hub`), they carry `aa686f9a45` (WORDS-BUILD A3, 2026-12-08), whose one Gallery
+  line is the old sidebar's group "Tier" -> "Size": THIS LANE'S SIDEBAR ALREADY PRINTS "Size": nothing to build again.
+  `fifth-join-d` does not yet hold this lane (none of this lane's tips is its ancestor).
+  `fifth-join-c` (ac73f00e5b82), `dossier-ground` (cafdc61adf94), `draft-actions` (0179c083b9b8), `next-steps`
+  (4f3b282b01ca), `box-folds` (45b5d50355d5), `frame-words` (f93b55df335c): `pageBackgrounds.js` alone, their own
+  pages' rows: BOTH SIDES.
+  `fifth-join` (395ab804fee0), `look-panels` (6e3a262ebce8), `look-panels-b` (ccdcb8912f2a), `site-page-landing`
+  (bd3b03160ed8), `join-wait` (5c68fba8423f): none of the files.
+  THIS SEAT'S FILES OUTSIDE docs: `src/components/gallery/GalleryListCard.jsx`, `src/styles/galleryPage.css`,
+  `tests/components/galleryPage.test.jsx` (one pin), `scripts/mutation-coverage-manifest.json` (three rows), and new
+  `tests/design/galleryFoldMark.test.jsx`, `tests/design/galleryCardCountWord.test.jsx`,
+  `tests/design/galleryCardVote.test.jsx`, `e2e/gallery-card-foot.spec.js`. No other lane's file.
+
+### SIGNED BY THE SEAT (N-96), SITE-PAGE GALLERY 11
+
+- `tests/components/galleryPage.test.jsx`: old `getAllByText('4 votes')`; new the button named 'Upvote (4 votes)'
+  prints '▴4'. Cause: the vote's printing ruled by X-4 2 (j), the pin moved with its string.
+- `scripts/mutation-coverage-manifest.json`: three rationale rows, one per new case file, each worded by what the file
+  is, its red on the parent and its plant.
+CHOICES, FOR THE CHAIR TO STRIKE: (1) the fold's mark at the row's RIGHT END; (2) the same two glyphs in the page's own
+sheet, not the kit's rule; (3) the 'Copy link' control's hover title kept "Share this dossier"; (4) 'Copy link' drawn
+as a word (the caller's `paddingInline: 0`) and the foot's gap 12 px, so the row holds at 1,440; (5) the foot's case
+written as a browser case under `e2e/` (a row's width cannot be read in jsdom), opting into the configured server as
+`flow-e` does; it runs under the repository's config in both its projects; (6) the vote's figure is the count as it
+was ('1200' stays '1200', no 'k' form), its word alone taken off.
+A SLIP, CORRECTED: the time labels first written for (b) and (c) were not read from `date -u`; corrected from the
+commit times in (d)'s push, and (e)'s before its push.
+
+SITE-PAGE GALLERY 11 BUILT.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -637,6 +693,13 @@ BY NAME AFTER (12 files: `galleryCardVote`, `galleryCardCountWord`, `galleryPage
    and OLD-NEW.md. (e) THE VOTE ON A CARD: DONE (above). WAS: LAST, THE CHAIR'S TO STRIKE (read the X entries first): the small up triangle
    and the figure ('14') in place of '14 votes'; voted, the triangle in the page's own gold, pressed as today; its
    spoken names, its signed-out title, handler, disabled state and touch height unchanged by one letter or one pixel.
-   (f) NOT ORDERED: the visitor's page of one settlement (`/gallery/<slug>`): no file of it opened until an X entry
-   names this seat; if reached before, go to (g). (g) THE CLOSE as GALLERY 10's: `tests/lint` and `tests/design`
+   (f) NOT ORDERED AT THE CLOSE (X-4 2 (k)): the visitor's page of one settlement (`/gallery/<slug>`): no file of it opened until an X entry
+   names this seat; if reached before, go to (g). (g) THE CLOSE: DONE (above). WAS: as GALLERY 10's: `tests/lint` and `tests/design`
    whole beside 65 and 8, the first paint, the list for the joiner (point 6) at the day's tips, STATE and this plan.
+   SITE-PAGE GALLERY 11 BUILT. WHAT IS LEFT OF THE LANE, each the chair's to rule or seat: (f) the visitor's page of one
+   settlement (`/gallery/<slug>`), when an X entry orders it (SECURITY CLASS BY GUARANTEE: it shows of a settlement
+   nothing it does not show today); the founding worlds as plates (a function, Create's); the maker on the card (not
+   this lane's); the shared runs under 14 px (the Button primitive's small size, which also sets 'Copy link' at 11 px;
+   the grammar's phone label rule), for the type floor's lane; `GalleryCard.jsx`, left with no caller (remove only on a
+   ruling); then the strict pass's unit D when the page's look stands joined. A SUCCESSOR's first act: read COMMON,
+   COMMON-TWENTY-FIRST, its seating message and the chair's X entries newer than this close.
