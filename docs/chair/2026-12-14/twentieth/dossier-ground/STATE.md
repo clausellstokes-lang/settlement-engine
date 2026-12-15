@@ -24,6 +24,18 @@ dark's foot, clear of it; the phone faces read as before. By name: `washOutlines
 dossier's dark bar) and the footer ribbon (`[data-testid="legal-ribbon-row"]`). LOOKED AT 1,440 with the pointer on a link: the
 landing (footer "Terms": pale, bolder), a settlement page (the rail's "Systems health": inked, underlined), Create, the Library.
 
+### UNIT 3 (the chair's order of 23:18 UTC), THE SAME SIGN ON THE CONTROLS DRAWN AS WORDS ALONE, in the same rule of `a11y.css`
+
+ADDED, by class: `.sg-linkbtn`; `.lk-verb` (not `.lk-verb--launch`, not `:disabled`; its words' span `.lk-verb__text`, which holds
+its underline at rest, takes the ink); `.lk-houses-verb`; `.lk-chrome-clear` (the search's clear word). The box's section links
+and its "top" link (`SectionList.jsx`) are plain `<a href>`: reached by the first rule. THE POP-UP left out by its hook
+(`[aria-labelledby="auth-modal-title"]`) in every selector, beside the mail-link pages' sheet (`.sg-signin-sheet`).
+LEFT OUT from the one search (no ground, no border): `.lk-ledger-filter` (a filter tab, its own bar); `.sheet-fold-head`,
+`.cr-goods-head` (fold heads, whole rows); `.lk-pill__press` (the drawn "?"); `.lk-tabs__tab--act` (a tab); `.lk-verb__hint`
+(not a control). No `.jsx` changed.
+LOOKED AT 1,440, a made draft: the rail's "How it was made" inked, bolder, underlined, width 101.11 before and after; the bar's
+"Back" pale and underlined, width 44.00 before and after. By name: the set of unit 2, green.
+
 ### CHOICES MADE, FOR STRIKING
 
 - The rule's home is `a11y.css` (the global floor that already holds the focus ring and the links' target floor); no file
@@ -40,17 +52,17 @@ landing (footer "Terms": pale, bolder), a settlement page (the rail's "Systems h
 - C3 steps owed, none run: (b) the 1,920 runs and the left-side runs; (c) the base red-first run of the joint case on
   `f440710a`; (d) the first paint's three figures; (e) the pictures (both faces, 1,440 and 1,920, pale and dark, rest and 300);
   (f) the 12 px outset at the corners above the bar, by eye. `e2e/dossier-bar-box-joint.spec.js` not run this seat.
-- LINKS THE ONE RULE DOES NOT REACH: (1) a link whose colour is set inline (`style={{ color }}`): its colour does not change,
-  the stroke and underline do; (2) controls drawn as words that are `<button>`s (`.lk-verb`, `.lk-houses-verb`, the rail's
-  "Forge again", "Start over", the bar's "Back", the mobile "Actions"), which go somewhere or open something but are buttons;
-  (3) the header's painted menu (excluded by ruling); (4) any link on a dark ground not named above (it inks dark);
+- LINKS THE ONE RULE DOES NOT REACH: (1) a link whose colour is set inline (`style={{ color }}`, the footer's five): its
+  colour does not change, the stroke and underline do; (2) word controls with no class or a class not in the list (unit 3's
+  LEFT OUT above, and any found later); the made draft's dark bar is not named as a dark ground (its "Back" read pale on the
+  look, so it carries its own colour); (3) the header's painted menu (excluded by ruling); (4) any link on a dark ground not named above (it inks dark);
   (5) links inside the sign-in sheet (excluded by ruling). No look test run for the rule beyond the by-name set.
 
 ### RESUME PLAN (DOSSIER GROUND 10; a successor on another account starts here alone)
 
 1. Fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the chair's file X-1 onward (X-7: the fast
    track), then this file.
-2. C3 is PUSHED (`bfffa504`, DOSSIER GROUND 9; `C3-WIP.patch` beside this file is already in the tree: do not apply it). THE
+2. UNIT 3 (word controls) PUSHED with this file. C3 is PUSHED (`bfffa504`, DOSSIER GROUND 9; `C3-WIP.patch` beside this file is already in the tree: do not apply it). THE
    LINK'S SIGN is PUSHED.
 3. Next: TO FIX AFTERWARDS above, in order, as the chair names.
 
