@@ -52,7 +52,8 @@ import { powerSentenceName } from '../../../domain/display/powerSentenceName.js'
 
 /** The editor's buttons as plain words (the rebuilt houses' AS_WORDS): a box round a word is a pill. */
 const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined,
-  fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined });
+  fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined, borderRadius: undefined,
+  boxShadow: undefined });
 
 /** The roster the editor offers: every named, present person, in roster order. */
 export function castRosterOf(settlement) {

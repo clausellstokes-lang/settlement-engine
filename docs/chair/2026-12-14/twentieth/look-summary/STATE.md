@@ -18,7 +18,7 @@ A builder of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe). Start file
 | 1 THE OVERVIEW (`OverviewTab.jsx`, with `SteadingsSection.jsx`, which it alone mounts) | BUILT at `a3ee09a3`, READ AND SIGNED by the chair (23:25 UTC); its two STOPS signed and cured at `5c3efffd` |
 | 2 Plot Hooks (`PlotHooksTab.jsx`) | BUILT by LOOK SUMMARY 2 at `c75d0a5b`; its three pictures (new form only) in the next commit |
 | 3 Foundations (`SubstrateTab.jsx`) | BUILT by LOOK SUMMARY 2 at `ba086fe0`; its three pictures (new form only) in the next commit |
-| 4 The Crisis (`CrisisTab.jsx`) | BUILT by LOOK SUMMARY 3 (this commit); its pictures in the next |
+| 4 The Crisis (`CrisisTab.jsx`) | BUILT by LOOK SUMMARY 3 at `ff65c387`; its four pictures, its table and one cure found at the pictures in the next commit |
 | 5 Guidance (`DMCompassTab.jsx`) | LOOK SUMMARY 3's next unit |
 
 ## STEP 1, THE BASE (22:07 to 22:24 UTC)
@@ -176,6 +176,12 @@ colours through the palette's names, so no raw literal moved). `styleShorthandLo
 of old and new (a scratch case, removed): fifteen catalogue ids, one born town each over four tiers, at rest and in edit
 mode with the editor opened: 30 pages, every printed character, test id, button name and anchor the same.
 
+A FIND AT THE PICTURES, CURED BEFORE THEY WERE PUSHED: with the editor open, the house's button drew the browser's own
+box round each of the editor's verbs (the word-style unsets the button's inline border, and the browser's own then shows;
+the inline-box guard cannot see a box drawn by a sheet). The tab's own sheet now undoes every mark the button draws, as
+the kit undoes it for its own verb (`.lk-verb--act`), and the word-style also unsets the radius and the shadow. The
+Crisis' four test files by name after the cure: 47 of 47. Its four pictures and its table are in `OLD-NEW.md`.
+
 ## FOR THE OWNER
 
 The pictures and what changes: `OLD-NEW.md` and `pictures/`. THE WORDS, old beside new (no word added, cut or changed;
@@ -330,12 +336,12 @@ its own estimate), the Crisis not begun: it could not close whole inside the lin
 
 ## NOT BUILT, BY NAME
 
-The Crisis: BUILT by LOOK SUMMARY 3; its pictures next. Guidance: LOOK SUMMARY 3's next unit. Foundations' pictures: pushed (three, the new form only). Plot Hooks' pictures: pushed (three, the new form only).
+The Crisis: BUILT by LOOK SUMMARY 3, with its four pictures and its table. Guidance: LOOK SUMMARY 3's next unit. Foundations' pictures: pushed (three, the new form only). Plot Hooks' pictures: pushed (three, the new form only).
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
-0. LOOK SUMMARY 3 (newest first): the Crisis is BUILT and pushed (the commit that carries this line); its pictures (at
-   most four, a born town in a crisis, the maker's page) and its `OLD-NEW.md` table are next, then GUIDANCE by the same
+0. LOOK SUMMARY 3 (newest first): the Crisis is BUILT and pushed with its four pictures and its `OLD-NEW.md` table. NEXT:
+   GUIDANCE by the same
    order (measure; red first in a guard of its own; the rebuild; the security folder's files by name before and after,
    `houseChosenClausesOnPlayersPage` above all, never re-aimed; the push; its pictures and table), then the close (`tests/lint`
    and `tests/design` whole against the lists here). The Crisis' guard `tests/ui/crisisLook.test.jsx` is the model.

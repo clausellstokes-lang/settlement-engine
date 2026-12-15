@@ -24,7 +24,13 @@
 /* The mark where the maker named the cast, and the verbs of the cast's editor, set as words (the rebuilt houses' form). */
 .lk-crisis-page .lk-crisis-marks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; }
 .lk-crisis-page .lk-crisis-mark { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 800; color: var(--_ink-secondary); }
-.lk-crisis-page .lk-crisis-verb { background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; font: inherit; color: inherit; font-size: var(--lk-t4); }
+/* Every mark the house's button draws of its own is undone here, as the kit undoes it for its own verb (organicDevices.css,
+   `.lk-verb--act`): no border, no fill, no hover tint, no room of its own. */
+.lk-crisis-page .lk-crisis-verb {
+  margin: 0; padding: 0; border: 0; background: none; appearance: none; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 0.2em; font: inherit; color: inherit; font-size: var(--lk-t4);
+}
+.lk-crisis-page .lk-crisis-verb.sf-btn, .lk-crisis-page .lk-crisis-verb.sf-btn:hover:not(:disabled) { background-color: transparent; }
 
 /* The cast's editor: each line a role, its choice and its verb; a choice is a ruled slip, never a box. */
 .lk-crisis-page .lk-crisis-editor { margin-top: 0.3rem; }

@@ -110,3 +110,45 @@ No console error on any.
 | `pictures/01-foundations-maker-1366.png` | the maker's page at a desk's width | the title with its "?", the sub-line, the caption between two hairlines; sixteen rows in three columns, each label in small capitals with its colon and its word at the column's right, a hairline under each; the magic line under them. The longest label ("Infrastructure condition:") wraps to two lines within its row |
 | `pictures/02-foundations-players-1366.png` | the players' page at a desk's width | the same page with fourteen rows: Criminal opportunity and Law & order are withheld there, as before (AR-3) |
 | `pictures/03-foundations-maker-390.png` | the maker's page on a phone | one column, every row whole, nothing clipped |
+
+# The Crisis, old and new, in words (LOOK SUMMARY 3, 2026-12-15)
+
+No mock (T-32 point 4 (c)): built in the forms the rebuilt tabs have, the Overview's active crisis (the kit's rubric rule)
+and the rebuilt houses' backs editor above all. The tab stands on the maker's page alone, before and after. From my own
+reading of the old markup (`CrisisTab.jsx` at `dade3281`) and the new, and one mounted walk of each: fifteen born towns,
+one for each catalogue id, at rest and in edit mode with the cast editor opened; the same words, test ids, anchors and
+buttons (each with its own spoken name) on all thirty pages.
+
+## What changes for a person
+
+The Crisis reads as a page of the dossier instead of a black panel. Each crisis opens under one red rule, its event line
+the section's heading in red; "Who it touches", "Stakes", "Levers", "What the players see first", "If nothing is done" and
+"Hook" are small-capitals captions between two hairlines; each person, power, house and first sign is a plain line under
+its caption, the role labels in small capitals with their colon as before. In edit mode the cast's editor is a few lines of
+choices and plain-word verbs.
+
+## What the old one did that the new one does not
+
+| what the old page did | in the new page |
+|---|---|
+| The page and each crisis stood on an ink-black ground, each crisis with a red stripe down its left edge | gone: the page is on the paper and each crisis opens under the kit's one red rule (no filled box, no stripe, the look's law). The black and red stay on the tab itself in the index of tabs |
+| The six small headings were bold red words | the same words as the kit's group label, small capitals in the rubric's red between hairlines |
+| The role labels ("Defends: ") were bold red | the same characters in the entry's label capitals, in the page's secondary ink |
+| The editor's choices were black boxes with a red rule, its buttons boxed | each choice a ruled slip (a hairline under it), each button its words underlined |
+| On a phone the old type took the phone floor | the kit's sizes govern, as on every rebuilt tab |
+
+Nothing else: every line, link, the "✎ YOU" mark, the edit verb and every act of the editor (change a person, remove a
+role, add one, Done, As recorded, Cancel) stand and do what they did.
+
+## The Crisis' pictures (the new form only, my proof; T-32 point 3 (c))
+
+Two born towns (a town on a road in one crisis, seed `look-crisis`; the crisis tab's own pair in two, seed
+`crisis-tab-pair`), on this lane's tree, in the site's own faces (each shot only after the faces' check held), the maker's
+page (the only page that carries the tab). No console error on any.
+
+| file | what it shows | what I saw |
+|---|---|---|
+| `pictures/01-crisis-maker-1366.png` | the maker's page at a desk's width, one crisis | the red rule, the event line as the heading in red, the summary; the six captions between hairlines; the cast with its labels and the reasons after a dot; seven stakes, each a link, its word in bold and its reason; three levers with their holders; the two first signs; the two sentences; the hook in italics. Paper throughout, no box |
+| `pictures/02-crisis-maker-390.png` | the same on a phone | one column, every line whole, the longer stakes wrapping under themselves, nothing clipped |
+| `pictures/03-crisis-two-crises-1366.png` | the maker's page, two crises | two blocks, each under its own red rule and red heading, in the old order (worst first); the second carries its card's quote under its summary as before |
+| `pictures/04-crisis-editor-open-1366.png` | the maker's page in edit mode, the cast's editor open | each role in small capitals with its choice as a ruled slip and "Remove" as an underlined word; the role to add and the person to add as two slips with "Add"; "Done" and "Cancel" as words. FOUND AND CURED BEFORE THIS PICTURE: the house's button drew the browser's own box round each verb; the tab's sheet now undoes it as the kit undoes it for its own verb |
