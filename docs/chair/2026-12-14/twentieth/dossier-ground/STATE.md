@@ -36,13 +36,34 @@ READ BY NAME ON THE MERGED TREE: the ground's ten files with the bookmarks' four
 `dossier-box-outline` 2, `dossier-ground` 11, `dossier-bookmarks` 3, `frame-ribbon-shut` 2, `frame-floating-panel` 2)
 29 of 29. The three gates: the push's hook.
 
-### FOUND, FOR THE MEASURE (unit 2)
+### UNIT 2: THE MEASURE (sent to the chair at about 07:15 UTC; asked nothing)
 
-THE DARK BAR'S FILE AS THE CHAIR READ IT, `src/components/dossier/DossierHeaderRow.jsx`, IS MOUNTED NOWHERE (the frame's
-switch replaced it; only comments name it). The bars that stand: on a made draft, `src/components/generate/
-WizardOutputToolbar.jsx` (its own inline paint: a gradient and a cast shadow; sticky under the header); on a saved or a
-shared page, `src/components/organic/DossierBar.jsx` with `organic/dossierBar.css` (`.lk-db`, a flat ground, inside the
-card's top). The footer's strip: `src/App.jsx` (`<footer>`, a gradient and a line at its head).
+At 1,440, a scratch probe on the running pages and the mask images read alone (alpha across the left band, 40 rows):
+
+| page | flat paper, x | bands L/R/head/foot | text column | mask alpha at 0, 1/4, 1/2, 3/4, 1 of the band |
+|---|---|---|---|---|
+| saved settlement | card 224-1216 (992) | 38/43/12/135; box 32/29/30/30 | 36+ inside (rule) | 0, .15, .44, .85, 1 |
+| /terms (reading) | sheet 387-1053 (666) | 187/204/121/191 | 443-995, 56 inside | 0, .21, .76, .99, 1 |
+| Create's form | sheet 200-1240 (1040) | 211/202/115/206 | 248-1192, 48 inside | 0, .19, .32, .59, 1 |
+
+Where an eye finds the end: the settlement's sides a straight blurred line (about 13 px of real ramp); the reading
+page's contour where the clamped ramp meets the flat paper; Create's form's paper runs past the window at 1,440.
+THE BARS: the chair read the bar's file as `src/components/dossier/DossierHeaderRow.jsx`, WHICH IS MOUNTED NOWHERE (the
+frame's switch replaced it). The bars that stand: a made draft's, `src/components/generate/WizardOutputToolbar.jsx`
+(inline: a gradient, a cast shadow 0 2 8 at .25; sticky under the header; 1200 by 64 over the card's width; controls 16
+px from each end); a saved or shared page's, `src/components/organic/DossierBar.jsx` with `organic/dossierBar.css`
+(`.lk-db`, flat #1B1408, inside the card's top, static, 990 by 110; no shadow and no foot line). The footer's strip:
+`src/App.jsx` (`<footer>`, sticky, a gradient and a 1 px line at .25 across its head).
+
+### UNIT 3: THE TRIALS (07:15 to 07:35 UTC), PUSHED FIRST OF ALL BUILDING
+
+`pictures-4/` (sixteen pictures and `TRIALS.md`): the trial outlines injected into the running pages from a scratch
+copy of the generator; NOTHING UNDER `src` OR `scripts` MOVED. THE PROFILE: the mask's alpha eased by a table
+(smootherstep) after the clamp; slope 0.7, noise amplitude 0.9, the noise's frequency 0.28 over the band; the box the
+same in its own band; the dark bars' ground painted behind them past their box (ends the paper's sides, head 16 px
+upward, foot 14 px, 10 inside its padding), the shadow gone; the reading page's flat paper to 36 px outside its text.
+THE ONE CHOSEN: 95 AT A SIDE, on both pages (why: `TRIALS.md`). Sent to the chair with the pictures' paths; that
+message ends the turn. THE BUILD (red first) WAITS FOR THE CHAIR'S WORD.
 
 ### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 4
 
@@ -52,14 +73,26 @@ card's top). The footer's strip: `src/App.jsx` (`<footer>`, a gradient and a lin
 ### RESUME PLAN (DOSSIER GROUND 4; a successor on another account starts here alone)
 
 1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start file
-   above, T-46 point 3 and every chair entry newer than T-46 naming the ground, then this file. Base figures: unit 1.
-2. Left, in order: UNIT 2 THE MEASURE (a settlement's page, a reading page, Create's form at 1,440; the dark bars and
-   the footer's strip, by message); UNIT 3 THE SEAMLESS FADE with the dark bar's, red first, the TRIALS' PICTURES pushed
-   under `pictures-4/` (at most sixteen), the chosen one to the chair by message, which ends the turn; UNIT 4 after the
-   chair's word; units 5 and 6 only if the line holds; unit 7 the close.
+   above, T-46 point 3 and every chair entry newer than T-47 naming the ground (the chair's word on the trials above
+   all), then this file. Base figures: unit 1.
+2. Left, in order: THE BUILD of the chosen profile, red first: in `scripts/generate-wash-outlines.mjs` the transfer
+   table on the mask's alpha and the profile (slope, amplitude, frequency over the band) for the dossier's row and the
+   box's row (and, at unit 4, every name); the dark bars' ground in `src/styles/siteWash.css` (a layer behind the bar
+   past its box, the bar's own ground transparent there; on `.lk-db` the card's clip given room by
+   `overflow-clip-margin` on `.dossier-ground`); the toolbar's inline ground and shadow in `WizardOutputToolbar.jsx`
+   made overridable (the bar's ground alone; a meeting with the draft actions' lane, named for the joiner); the
+   painted-pixel case (across a side band no step between neighbouring px over a figure set from the eased curve; near
+   nothing at the band's two ends), one plant. Then UNIT 4 after the chair's word: every outline of `WASH_NAMES` by the
+   one rule (the sample's sha256 pins of terms and privacy in `tests/build/washOutlines.test.js` move: for the one
+   signing), the walk at 1,440, the frames by DOSSIER GROUND 3's method, the footer's strip in its own commit, the first
+   paint by the masked proof. Units 5 and 6 only if the line holds; unit 7 the close.
 3. The scratch, never committed: a Playwright config outside the tree importing the repository's, `testDir` the
-   repository's `e2e`, `executablePath` `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the
-   repository, traces, video and screenshots off.
+   repository's `e2e` (or a scratch folder of specs that import `@playwright/test`, `sharp` and `e2e/support/pageProof.js`
+   by absolute path), `executablePath` `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the
+   repository, traces, video and screenshots off. The trial generator: a copy of `svg()` with
+   `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="(smootherstep, 33 values)"/>` after the
+   third composite (renamed `m0`); the bar's mask the dossier's parameters with `dt` 16, `db` 0, intersected with an
+   eased linear gradient at its foot.
 
 ## DOSSIER GROUND 3
 
