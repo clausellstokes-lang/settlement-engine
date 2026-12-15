@@ -82,14 +82,21 @@ FOR THE JOINER: `src/components/organic/Devices.jsx`, the kit's `FeintField` gai
 FOR THE READER: the tab reads nothing of the record; it is handed `saveId`, `notes` (`dossierNotes`) and `section`, as
 before. No reader's page mounts it (the frame's gate, unchanged).
 
+## UNIT 3, THE PICTURES AND THE TABLE (written 04:06 UTC)
+
+Four pictures of the new tab alone under `pictures/`, on this lane's own tree, in the site's own faces (Lora and Nunito
+asserted loaded before each shot), each looked at and said in `OLD-NEW.md`, beside the table WHAT THE OLD ONE DID THAT THE
+NEW ONE DOES NOT (no function lost; the icon, the filled button, the boxes and the small capitals of the heads, by name).
+A first take of picture 1 showed the focused field's outline with 3 px corners: a find, not a picture. It was retaken with
+the field unfocused, and the find is named in `OLD-NEW.md` (the site's global `:focus-visible` rule, not this lane's file).
+
 ## RESUME PLAN (a successor on another account starts here alone)
 
 1. Read COMMON-TWENTIETH.md, LOOK-ALL-COMMON.txt (but its I.3), START-LOOK-NOTES-1.txt (surface 1 alone) and this
    seat's start file on the record; then the chair's T-21, T-24 point 5, T-25, T-31, T-32 points 3 and 4, T-34 point 3
    (e), T-36 point 7 (d), T-37 to T-41 and every later entry naming this seat.
 2. Before each unit: `git ls-remote origin refs/heads/lane/look-notes-2026-12-14`; if it exists, stop.
-3. Unit 2 (the tab) is pushed. Units left: 3 (at most four pictures of the new tab, in the site's own faces, and
-   `OLD-NEW.md`), 4 (the heads' addresses, proved by the tab's own test through the frame's door `headsIn`), 5 (the close:
+3. Units 2 (the tab) and 3 (pictures and table) are pushed. Units left: 4 (the heads' addresses, proved by the tab's own test through the frame's door `headsIn`), 5 (the close:
    `tests/lint` and `tests/design` whole, the first paint's three figures old and new, STATE whole).
 4. A browser case runs through a scratch config outside the tree: testDir the tree's `e2e`, baseURL
    `http://localhost:5173` with `npm run dev -- --mode e2e --port 5173 --strictPort` up, the browser
