@@ -166,6 +166,30 @@ name (`galleryPage`, `galleryListGuards`, `galleryFocusOrder`, `aboutSplit`, `do
 the page, by name, before and after: 3 passed each.
 THE TWO PROPOSALS (Add 2; the hubs' links), each old beside new, went to the chair by message; NOT BUILT.
 
+### UNIT (c), THE FLOOR OF WRITING (14 px), MEASURED FIRST: NOTHING OF THE PAGE'S OWN FILES TO RAISE
+
+Measured on the lane's tip served by the configured dev server (mock backend, the proof tool's six listings), every
+visible text run inside `main`, every fold opened, at 1,440 and 390, in four states (listed; a filter applied; the
+empty gallery; filtered to nothing). Runs under 14 px:
+
+| width | state | runs | under 14 | sizes and what they are | set by |
+|---|---|---|---|---|---|
+| 1,440 | listed / applied | 129 / 132 | 13 / 13 | 11 px x12: each card's vote count and "Share"; 12 px x1: the head's "Forge your own" | `Button` (primitives): its sizes sm 11, md 12 |
+| 1,440 | empty / filtered nothing | 54 / 56 | 2 / 2 | 12 px: "Forge your own" (the head's and the notice's) | `Button` (primitives) |
+| 390 | listed / applied | 130 / 133 | 19 / 19 | 12 px: the buttons above and the six fold heads ("Size" ... "Surface") | `Button` (primitives; the phone floor 12) and `siteGrammar.css` (`.sg-filters summary` at the phone, 12) |
+| 390 | empty / filtered nothing | 55 / 57 | 8 / 8 | 12 px: "Forge your own" and the six fold heads | the same two |
+
+EVERY RUN UNDER THE FLOOR IS SET BY A SHARED PART: the `Button` primitive (no size of it reaches 14: xs 11, sm 12,
+md 13; the phone floor 12) and the site grammar's sheet (`siteGrammar.css`, the group label's phone rule, shared by
+every site page). LISTED FOR THE CHAIR, NOT OPENED (SITE-LANES-COMMON F). The page's own files set no run under 14
+("Dismiss" and "Clear all" inherit the line's 14 or more). NO PRODUCT FILE CHANGED IN THIS UNIT. At 390 nothing scrolls
+sideways (the document's width 390 on the list and on a hub).
+
+THE HUBS (`/gallery/tier/town` measured): 116 runs under 14 at 390 and 116 at 1,440 (10, 11 and 12 px: the back link,
+the blurb, the count, every card's facts, date and figures), set inline by `GalleryHubPage.jsx` and `GalleryCard.jsx`,
+which are not among this lane's eight files: the hubs' rebuild (the old lane's page 3, row Take out 2 of unit (b))
+would carry them. LISTED, NOT BUILT.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -184,7 +208,7 @@ THE TWO PROPOSALS (Add 2; the hubs' links), each old beside new, went to the cha
        Take out built or not built. RULED: the invitation's dismiss prints "Dismiss" (`GalleryList.jsx`, the control
        whose spoken name is "Dismiss the gallery invitation": its spoken name unchanged by one letter); red first. A
        row that needs a new word: one proposal, old beside new, NOT BUILT; the message asks nothing.
-   (c) THE FLOOR OF WRITING (14 px) on the page's own files, measured first on the built page at 1,440 and 390; a
+   (c) DONE (measured; nothing of the page's own to raise; shared runs and the hubs listed). WAS: THE FLOOR OF WRITING (14 px) on the page's own files, measured first on the built page at 1,440 and 390; a
        shared part's run listed and not opened.
    (d) At most four pictures of the new form for the seat's own eye and STATE (none goes to the owner), and
        OLD-NEW.md, whose first row is the line under the title, cut at the merge by the join's words.
