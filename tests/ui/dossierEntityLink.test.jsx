@@ -190,13 +190,16 @@ describe('PILOT round-trip: NPC faction link -> Power tab opens that faction', (
     // affordance fired for the focused faction (and not the other one).
     render(<PowerTab powerStructure={settlement.powerStructure} settlement={settlement} narrativeNote={null} />);
 
-    expect(screen.queryByText('The metalworkers who hold the forge.')).toBeNull();
+    // THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): a roster row is the kit's fold, and a closed fold's body is
+    // not shown: the page's shown text leaves every closed fold's body out.
+    const shownText = () => { const c = document.body.cloneNode(true); for (const d of c.querySelectorAll('details:not([open]) > :not(summary)')) d.remove(); return c.textContent; };
+    expect(shownText()).not.toContain('The metalworkers who hold the forge.');
 
     act(() => { useStore.getState().focusEntity(id); });
 
-    expect(screen.getByText('The metalworkers who hold the forge.')).toBeTruthy();
+    expect(shownText()).toContain('The metalworkers who hold the forge.');
     // The OTHER faction stays collapsed.
-    expect(screen.queryByText('The dockers who run the quay.')).toBeNull();
+    expect(shownText()).not.toContain('The dockers who run the quay.');
   });
 });
 

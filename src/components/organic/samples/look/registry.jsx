@@ -176,7 +176,7 @@ import { DossierEntityContext } from '../../../dossier/DossierEntityContext.jsx'
 import { useDossierEntityNav } from '../../../dossier/useNavigateToEntity.js';
 // LOOK HOUSES 9 (unit P3): the Power register mounted as the host mounts the live Power tab (OutputContainer: the record's
 // power structure, no narrative note; a sample town belongs to no world, so no world state).
-import PowerRegister from '../../proving/PowerRegister.jsx';
+import PowerRegister from '../../../new/tabs/PowerTab.jsx'; // the Power tab since TABS SWITCH F 1; its markup here unchanged
 export const HOUSES_TABS = Object.freeze([{ id: 'institutions' }, { id: 'services' }, { id: 'npcs' }, { id: 'power' }, { id: 'overview' }]);
 /** The dossier's entity index around a twin, as the app provides it. */
 export function HousesAsTheApp({ settlement, viewer, children }) {

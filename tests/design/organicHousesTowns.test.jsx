@@ -44,7 +44,7 @@ import InstitutionsRoll from '../../src/components/new/tabs/InstitutionsTab.jsx'
 import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
 import ServicesBill from '../../src/components/new/tabs/ServicesTab.jsx';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
-import PowerRegister from '../../src/components/organic/proving/PowerRegister.jsx';
+import PowerRegister from '../../src/components/new/tabs/PowerTab.jsx'; // the register is the Power tab since TABS SWITCH F 1
 
 const RECORD = process.env.LOOK_HOUSES_TOWNS === '1';
 const DIR = resolve(process.cwd(), 'src', 'components', 'organic', 'samples', 'towns');

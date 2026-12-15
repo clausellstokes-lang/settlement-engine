@@ -26,7 +26,7 @@ vi.mock('../../src/domain/people/patronage.js', async (importOriginal) => ({
 
 window.matchMedia = window.matchMedia || ((q) => ({ media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 
-const { PowerRegister } = await import('../../src/components/organic/proving/PowerRegister.jsx');
+const { PowerTab: PowerRegister } = await import('../../src/components/new/tabs/PowerTab.jsx'); // the register is the Power tab since TABS SWITCH F 1
 const { NPCsTab: PeopleRoll } = await import('../../src/components/new/tabs/NPCsTab.jsx');
 const { InstitutionsTab: InstitutionsRoll } = await import('../../src/components/new/tabs/InstitutionsTab.jsx');
 const { rowOf } = await import('../../src/components/new/tabs/servicesView.js');

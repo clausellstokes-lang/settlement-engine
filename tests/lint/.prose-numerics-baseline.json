@@ -337,27 +337,9 @@
   },
   {
     "path": "src/components/new/tabs/PowerTab.jsx",
-    "line": 299,
+    "line": 193,
     "category": "floatInterpolation",
-    "snippet": "{leg.score}"
-  },
-  {
-    "path": "src/components/new/tabs/PowerTab.jsx",
-    "line": 491,
-    "category": "floatInterpolation",
-    "snippet": "{Math.round(instab*100)}"
-  },
-  {
-    "path": "src/components/new/tabs/PowerTab.jsx",
-    "line": 491,
-    "category": "percentToken",
-    "snippet": "{Math.round(instab*100)}"
-  },
-  {
-    "path": "src/components/new/tabs/PowerTab.jsx",
-    "line": 517,
-    "category": "floatInterpolation",
-    "snippet": "{Math.round(rung.standing*100)}"
+    "snippet": "{r.power}"
   },
   {
     "path": "src/components/new/tabs/RumorsTab.jsx",
@@ -386,12 +368,6 @@
   {
     "path": "src/components/new/tabs/power/PowerStrata.jsx",
     "line": 355,
-    "category": "floatInterpolation",
-    "snippet": "{r.power}"
-  },
-  {
-    "path": "src/components/organic/proving/PowerRegister.jsx",
-    "line": 196,
     "category": "floatInterpolation",
     "snippet": "{r.power}"
   },

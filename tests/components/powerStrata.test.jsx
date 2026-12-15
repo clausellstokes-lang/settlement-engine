@@ -126,7 +126,7 @@ describe('powerStrata — THE WEB grouping from real relationships', () => {
 
     expect(t1).toBe(t2);
     // The Web actually rendered with at least one typed kind label.
-    expect(t1).toMatch(/The Web/);
+    expect(t1).toMatch(/The web/); // the rebuilt tab's head, in the kit's sentence case (TABS SWITCH F 1)
   });
 });
 
@@ -159,9 +159,10 @@ describe('powerStrata — the holds-power marker links to the power card (in-tab
     // Merchant Guilds is a contender → its roster row carries the marker; "Holds power" is the ruler's word alone (lane
     // RULERS). D6 (WORDS-1, the tenth chair's G7): this fixture's web makes the Merchant Guilds the Town Council's
     // DEPENDENT, so its marker reads "Could contest the seat" (a contender the web does not bind reads "Contests the seat").
-    const marker = screen.getByRole('button', { name: /Merchant Guilds could contest the seat/i });
+    // THE SWITCH'S FORM (TABS SWITCH F 1): the old marker's label is the rebuilt jump's description, word for word; no glyph
+    const marker = screen.getByRole('button', { description: /Merchant Guilds could contest the seat/i });
     expect(marker.textContent).toBe('Could contest the seat');
-    expect(screen.getByRole('button', { name: /Town Council holds power/i }).textContent).toBe('↑ Holds power');
+    expect(screen.getByRole('button', { description: /Town Council holds power/i }).textContent).toBe('Holds power');
     expect(marker.tagName).toBe('BUTTON');
     // Its target power card exists in the DOM (the anchor the marker scrolls to).
     const anchorId = `power-card-${factionIdFromName('Merchant Guilds')}`;
@@ -197,28 +198,9 @@ describe('powerStrata — a faction row counts its members by their own affiliat
   });
 });
 
-describe('powerStrata — flush stratum (born flush: 1px seams, one frame)', () => {
-  it('THE POWERS cards sit in one bordered container with a single 1px seam between them', () => {
-    const s = craftedSettlement();
-    render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
-
-    const rulerCard = document.getElementById(`power-card-${factionIdFromName('Town Council')}`);
-    const contenderCard = document.getElementById(`power-card-${factionIdFromName('Merchant Guilds')}`);
-    expect(rulerCard).toBeTruthy();
-    expect(contenderCard).toBeTruthy();
-
-    // Both cards are siblings in ONE flush container.
-    expect(rulerCard.parentElement).toBe(contenderCard.parentElement);
-    const frame = rulerCard.parentElement;
-    expect(frame.style.border).toMatch(/1px solid/);
-    expect(frame.style.borderRadius === '' || frame.style.borderRadius === '0px').toBe(true);
-
-    // 1px seam between cards; none on the last (the frame closes it).
-    expect(rulerCard.style.borderBottomStyle).toBe('solid');
-    expect(rulerCard.style.borderBottomWidth).toBe('1px');
-    expect(contenderCard.style.borderBottomStyle).toBe('none');
-  });
-});
+// THE OLD LAYOUT'S CASE LEFT WITH THE OLD POWER TAB (TABS SWITCH F 1, T-19 point 2 (c), for the chair's signing): "THE
+// POWERS cards sit in one bordered container with a single 1px seam between them" held the old cards' inline borders; the
+// rebuilt tab draws its cards as the kit's entries, no box or seam of its own (E-66 point 4).
 
 describe('V-9 (13)-c: the ruler\'s coup chip says the page\'s own band, the word the succession prose reads', () => {
   // the chair's ruling of 16:52 UTC 2026-11-29: the chip read `contenderCount` and called every contested-by-anyone seat
