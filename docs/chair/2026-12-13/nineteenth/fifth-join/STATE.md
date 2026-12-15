@@ -82,31 +82,48 @@ whole.
 
 None.
 
-## RESUME PLAN (FIFTH JOIN 13; kept current)
+## RESUME PLAN (FIFTH JOIN 13; STOPPED AT THE WEEK'S LINE by the chair's message of about 11:32 UTC; a successor ON ANOTHER ACCOUNT starts here alone)
 
-1. A full clone (`git fetch --unshallow origin`), `npm ci`. Read COMMON, `prompts/START-JOIN-LOOK-FIRST.txt` and T-49
-   points 12 and 13 on the record (`lane/chair-2026-11-08`), and every newer entry naming this seat or lane.
-2. MADE AND PUSHED: batch one, merge 60 (above), its security run read (the join's own two alone) and `tests/lint` with
-   `tests/design` classed against the base.
-3. BATCH TWO (merges 61 to 63) is made upon merge 60 by the table above and read once (one case more than the join's
-   own two, green alone 3 of 3; the one-worker run decides, the start file's (c)); if its commits are not on the
-   remote, make it again from the pushed tip by that table (each collision by its class; the raw colour count measured by the walk on
-   the merged tree, never a sum). At its tip: the security folder whole, by name, once; `tests/lint` and
-   `tests/design` against the base's red titles (the 77 titles at merge 60, listed in the batch-one paragraph); then
-   push at once. A security case red at the tip that is not the join's own two: its file alone three times, and the
-   folder whole once more with the runner held to one worker (`--maxWorkers=1`), as the start file's (c) says.
-4. BATCH THREE: merge 65 (Power) is A STOP sent to the chair; build nothing of it before the chair's ruling on the record or by message. Economics (`lane/switch-tabs-c-2026-12-14` at `fa1c7670343a16d34f0d8d2b8e1c22b8b157ee74`) and Power
-   (`lane/switch-tabs-f-2026-12-14` at `26628fa4e43d53efb3f404be6f0e421e28820856`). At the Economics merge,
-   `ResourcesTab.jsx` takes `upperFirst` from the economics view at its new path (T-22's meeting line; the proving
-   twin in `dossierMountRegistry.walker` greens then). With Power in, the id form's line with BOTH forms stands in all
-   five security files (T-38 point 4). Then each other group's branch in one merge, as the chair names its tip.
-5. A collision under `src` between two lanes of the look is settled by the start file's (d) and listed old beside
-   new; one under the security folder, under `supabase`, in a file that composes a shared, public or players' page,
-   or of generation or the economy, is a STOP by message.
-6. Push only by `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`; never forced; no pull request; compare
-   `git ls-remote` with `git rev-parse HEAD` first. One line to the chair per batch (the start file's (h)).
-7. THE CHAIR MAY STOP EVERY SEAT at the week's line: push what passes the gates, say the tip in one line; a merge half
-   made is abandoned. A successor on another account starts from this STATE alone.
+1. A full clone (`git fetch --unshallow origin`), `npm ci`. Read COMMON, `prompts/START-JOIN-LOOK-FIRST.txt`,
+   `prompts/START-SUCCESSOR.txt`, T-49 points 12 and 13 and T-50 and T-51 on the record (`lane/chair-2026-11-08`), and
+   every newer entry naming this seat or lane.
+2. PUSHED (the join's tip carries this STATE): BATCH ONE, merge 60 (`lane/fifth-join-b-2026-12-15` at `fcbb5e93a9c9`,
+   merge commit `79c5ffbbb0`), pushed at `906c343683db`; BATCH TWO, merges 61 to 63 (`lane/switch-tabs-a-2026-12-14` at
+   `4870edd7110d` as `1004362beb`; `lane/look-chrome-2026-12-14` at `1ebcf324ee0f` as `a248509e4b`;
+   `lane/switch-tabs-d-2026-12-14` at `746f682e52ba` as `0b553b4581`), taken in as `f4677ce20e`, pushed at
+   `68f6e728ad`. Each read as the tables above say.
+3. MADE AND NOT PUSHED, LOST WITH THIS CONTAINER: merge 64, ECONOMICS (`lane/switch-tabs-c-2026-12-14` at
+   `fa1c7670343a16d34f0d8d2b8e1c22b8b157ee74`), made upon `f4677ce20e`, NOT READ. REMAKE IT from the pushed tip (git
+   meets six files; settle each as the table of batch three says): `src/components/organic/proving/ResourcesLedger.jsx`
+   `git rm` (the deletion stands); in `src/components/new/tabs/ResourcesTab.jsx` the import of `upperFirst` becomes
+   `from './economicsView.js'`; `tests/domain/display/houseNameCallers.scan.test.js` drop the join's `EconomicsLedger.jsx`
+   row, keep the join's Resources note, drop the lane's `ResourcesLedger.jsx` row; `tests/ui/ledgerLinkForm.test.jsx`
+   `EconomicsLedger` from `new/tabs/EconomicsTab.jsx` (the lane) and `ResourcesLedger` from `new/tabs/ResourcesTab.jsx`
+   (the join); `tests/lint/chainPrintSites.walker.test.js` the lane's note line, then the join's `magicView.js` row (the
+   twin's row and the lane's `MagicTab.jsx` row out); `tests/lint/economyReadModelCoverage.walker.test.js` in COVERED
+   both twin rows out and the join's two Institutions comment lines kept, in FROZEN_DEFERRED the old
+   `proving/economicsView.js` row out, the join's `institutionsHelpers.js` row and the lane's `new/tabs/economicsView.js`
+   row kept; `tests/lint/presumedThings.widened.register.json` the lane's side from its `new/tabs/economicsView.js` key
+   on (the `ServicesBill.jsx` row out). MEASURE the raw colour count by the walk at that merge (git merged the file
+   unmet; if the walk reads another figure, set it as merges 60 and 61 did).
+4. ABANDONED HALF MADE: merge 65, POWER (`lane/switch-tabs-f-2026-12-14` at
+   `26628fa4e43d53efb3f404be6f0e421e28820856`), upon merge 64. Its meeting in one file under the security folder is
+   RULED ON THE RECORD (T-51 point 1 (r)): both sides kept, with that entry's conditions, every one to be met and said.
+   The id form's both-forms line already stands, the same bytes, in all five files of T-31 point 1. Its other meetings,
+   each of a class: `houseNamesProvingBatch` (Power's register from the lane, the other three imports from the join);
+   `sectionHelp` (every twin row of the conflict out: the join's `PowerRegister` row, the lane's Institutions, People
+   and Services rows); `housesLabelColon` (`TWINS` at the three tabs' own paths: Institutions, Services, Power);
+   `.prose-numerics-baseline.json` (the conflicted object out whole: its files, `PowerRegister.jsx` and
+   `EconomicsLedger.jsx`, are gone); `rawColorLiteral` (the merged tree's measure, both notes kept).
+5. THEN, as the chair names each tip: each other group's branch in one merge (B, C, D), by the start file's (d).
+6. At every batch's tip: the security folder whole by name once; any case red beyond the join's own two goes through
+   the start file's (c) (`sessionNoticesReadThePage` needed it at batch two and passed); `tests/lint` and `tests/design`
+   against the 72 titles red at `68f6e728ad`'s tree; push at once by `git push origin
+   HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull request.
+7. WORDS OF THE CHAIR THAT REACHED THIS SEAT BY MESSAGE ALONE: the ruling on merge 65's meeting (it is on the record,
+   T-51 point 1 (r), in the same words); the stop at the line (point 1 of this plan's heading). Nothing else.
+
+FIFTH JOIN 13 STOPPED at the line: batches one and two pushed; merge 64 local and unpushed; merge 65 abandoned.
 
 # FIFTH JOIN 12: STATE (kept current at every push; FIFTH JOIN 11's and earlier sections below are left as they were)
 
