@@ -12,7 +12,11 @@ before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and sha
   of 1113), lint 0. The base's figures and reds are DRAFT ACTIONS 2's below (COMMON point 16 (d)).
 - UNIT 2, THE MERGE OF THE BOOKMARKS' LANE: DONE (below), the merge `f6fa70444` and its meeting cures `292ac7cdb`.
 - UNIT 3, THE CARD OF NEXT STEPS AT THE LEFT FOOT WHEN THE BOOKMARKS STAND AT THE RIGHT: DONE (below).
-- NEXT: the RESUME PLAN's order from its (b).
+- CLOSED AT THE SEAT'S LINE after unit 3 (08:03 UTC on 2026-12-15), by its own estimate of its context, with nothing half built:
+  every unit above is pushed. NOT BUILT, for the successor, in the RESUME PLAN's order from its (b): unit 4 (the name and its line
+  on both faces; the saved state's mark; one card at the corner at a time); THE PLAIN PASS over the box's actions, the dark bar's
+  controls and the card of next steps; the pictures and `OLD-NEW.md`; the close. No record entry after T-48 names this seat at
+  this writing. THE CLOSE LINE: `DRAFT ACTIONS 3 STOP at the seat's line after unit 3`.
 
 ## UNIT 2, THE MERGE (07:16 to 07:45 UTC)
 - `lane/first-screen-2026-12-14` at its closing tip `011abfc9c10241dec92700b147833ea16640c641`, read by name; git's own merge, a
