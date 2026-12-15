@@ -18,8 +18,19 @@ corner card is NEXT STEPS 2's; BOX FOLDS 1 folds the box and removes "Hide"; S3'
   18:09 UTC, read on the record at 19:05 UTC, X-4 point 3 (h)): git's own merge, no meeting. RUN: the six unit files it touched
   (`actionsPanelRelocation`, `doorsGuideHowToUse`, `draftActionsInTheBox`, `dossierRailLive`, `editModeVerbsInTheBox`,
   `wizardOutputToolbar`) 70 of 70; browser `edit-mode-verbs-in-the-box` and `draft-verbs-box` 11 of 11.
-- (a) "Top": BUILT (below). S3: BUILT (below). (c) 2b in S3's form with the grant: BUILT (below). S4, the two reds: NOT YET BUILT
-  (the RESUME PLAN at this record's foot).
+- (a) "Top": BUILT (below). S3: BUILT (below). (c) 2b in S3's form with the grant: BUILT (below). S4: STOPPED AT ITS PROOF (below),
+  nothing of it built. The two reds: NOT YET BUILT. THE RESUME PLAN stands at the end of this seat's record, above DRAFT ACTIONS 6's.
+
+## S4, STOPPED AT ITS PROOF (20:31 UTC): "Change settings" (the seating's (f): "PROVE FIRST from the code that this is what that handler
+does, else STOP")
+- PROVED for a draft made from the form: the bar's "Back" is `GenerateWizard.jsx` `handleBack` -> `requestExit('back')` (the confirm
+  "Leave this draft?" / "Discard and go back" for a signed-in maker's unsaved draft) -> `doExit('back')`: the draft cleared, the output
+  hidden, the mode and step KEPT, so the form returns with its choices (the store keeps them).
+- NOT SO for a draft made by the landing's instant forge ("Forge a town", every reader's first path, and the browser cases'): no mode
+  is set on that path, so `doExit('back')` leaves `wizardMode` null and `if (!wizardMode && !settlement)` (`GenerateWizard.jsx` line
+  343) draws Create's landing: the hero and the plans' picker, no form, no settings to keep; there "Back" does what "Start over" does.
+  The ruled hint "Back to the form, your settings kept. The current draft is discarded." would be false on that path. STOP sent to the
+  chair; nothing of S4 is built.
 
 ## (c), EDIT MODE'S VERBS IN S3's FORM WITH THE GRANT (X-2 point 3 (d); the seating's order (ii))
 - BUILT. `settlement/PhaseBadge.jsx`: ONE PROP OF FORM, `verbs` (a control): given one, the badge draws ITS VERBS ALONE with it, Mark
@@ -188,6 +199,36 @@ corner card is NEXT STEPS 2's; BOX FOLDS 1 folds the box and removes "Hide"; S3'
 - `tests/ui/dossierBookmarks.test.jsx` (a reader's page that lists) and `tests/ui/frameFloatingPanel.test.jsx` (a reader's page with
   a list): `.lk-dr .lk-sl-list a` `toHaveLength(5)` -> `toHaveLength(6)` (the one entry added).
 - CHOICE (N-96 (b)): "Top" an anchor to `#top` with the press handled (not a button), so it is drawn by the entries' own rules.
+
+## RESUME PLAN (DRAFT ACTIONS 7's; it supersedes DRAFT ACTIONS 6's below; a successor on another account starts here alone)
+1. Read `COMMON-TWENTIETH.md`, `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`, this seat's seating message in
+   `docs/chair/2026-12-15/twenty-first/seats/` (its point 5 is the order) and `CHAIR-HANDOFF-TWENTY-FIRST.md` (X-2 point 3, X-4 point 2,
+   and EVERY ENTRY NEWER THAN X-4 naming DRAFT ACTIONS: the chair's answers to this seat's S3 surprise and S4 STOP bind first), all on
+   `lane/chair-2026-11-08`; `prompts/START-SUCCESSOR.txt`; then this file whole. Setup as DRAFT ACTIONS 6's plan point 2 below; the
+   scratch Playwright config may boot the repository's second and third servers (case 735 of `signin-one-container` needs :5174).
+2. BUILT AND PUSHED: S0 (FRAME WORDS 1 at `f93b55df`), (a) "Top", S3 (the lines, `organic/ActionLine.jsx`), (c) (Mark Canon and
+   Reset in the box; the chip in the bar in both modes). OPEN WITH THE CHAIR: S3's meeting of the two rules (words give way where a
+   line cannot hold all of itself; the alternatives: a wider box, or (iv)'s second line); S4's STOP above.
+3. NEXT, IN ORDER, each pushed alone with one line to the chair:
+   (i) S4 (`generate/WizardOutputToolbar.jsx`, `organic/DraftActions.jsx`, its hosts) AS THE CHAIR RULES "Change settings": "Back" not
+       drawn; the made draft's name first on the dark, its left edge by the same rule S1 used on this tree (the bar's left padding the
+       search row's inset, 0.5rem), proved by a case as `e2e/saved-bar-name-first.spec.js` proves the saved page's (the name's left
+       on the search input's within 1 px at 1,440 and 1,920, where the made draft draws a search line; else say what it aligns to);
+       the line "Change settings" after "Forge again", before "Start over", calling `handleBack` (Create hands it in `draft`), hint as
+       ruled; ONE line "Share" after the save's line on a just-saved draft (condition from the store, its own copy: `signedIn &&
+       !!activeSave && isSaveActive(activeSave)` as `PostGenCoach.jsx` 243 to 253 at `32786caff`; import nothing from the card or
+       `nextSteps.js`), hint "List it in the Gallery, or make a link for your players.", its press opening the saved page with the
+       share panel open: PROVE how the page takes params; if none, one param read once into `shareOpen` in `SettlementDetail.jsx`
+       (751 lines here; its ceiling of 600 is the join's: make room in this hunk or STOP); nothing of `ShareToGallery.jsx` or any
+       shared, public or players' composer (a STOP by label). In S4 also: `WizardOutputToolbar.jsx`'s counted lines for
+       `tests/design/deepCraftKillList.test.js` (borderRadius 79 against 77, boxShadow 62 against 59 on this tree, equal to (a)'s
+       tip): "Back"'s `QUIET_VERB` leaves with it (one of each); prove how the walk counts; say both figures.
+   (ii) THE TWO REDS (DRAFT ACTIONS 6's plan point 3 (d) below): `tests/ui/frameFloatingPanel.test.jsx` measured first on a scratch
+       merge of this lane into `lane/fifth-join-c-2026-12-15` at its pushed tip; `e2e/draft-bar-pin.spec.js` re-aimed or retired, old
+       beside new.
+   (iii) THE CLOSE: `OLD-NEW.md` brought to what stands (S1's, S3's, (a)'s and (c)'s words are listed in this record); the close line.
+4. NOTED, NOT THIS LANE'S: `tests/ui/peopleRollProves.test.jsx` (1 red, "the live card reads the store's town") is red on (a)'s tip
+   without this seat's units: the base's own.
 
 # DRAFT ACTIONS 6 (the successor on this lane; its record first, DRAFT ACTIONS 5's, 4's, 3's, 2's and 1's kept below as history)
 
