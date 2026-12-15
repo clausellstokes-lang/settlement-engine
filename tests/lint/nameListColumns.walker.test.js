@@ -179,6 +179,9 @@ const RULED = Object.freeze({
   // per-source `sourceGroups` site — a source's name once over all of its hook sentences.
   'src/components/new/tabs/PlotHooksTab.jsx :: sourceGroups':
     'card — a PlotHookCard or a PlotHookSourceCard: the source name once, then its hook sentences.',
+  // PLOT HOOKS IN THE NEW LOOK (LOOK SUMMARY 2, 2026-12-15): a hook's words run with their links in one line.
+  'src/components/new/tabs/PlotHooksTab.jsx :: segments':
+    'inline-run (one hook sentence or source name): its words and its entity links run inline (HookMentions, as MentionText).',
   'src/components/new/tabs/ResourcesTab.jsx :: unexploited':
     'card — a ResourceChainCard: the resource, its value, the chain flow and what it needs.',
   'src/components/new/tabs/ResourcesTab.jsx :: partExploited':
