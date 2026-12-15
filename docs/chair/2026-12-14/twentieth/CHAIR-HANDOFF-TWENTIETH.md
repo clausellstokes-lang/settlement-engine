@@ -4621,3 +4621,109 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     the rule of point 3 (c); the study's plan and its limits (not every page of that maker's can be read; a film only
     where its words are published; it draws on the week's meter); three pictures of the trial, looked at first, their
     faults named; and, on his word (e), why the bar was exempt, that it fades too, and how.
+- **T-47 THE OWNER PRE-APPROVES THE WRITING CHANGES: THE PLAIN PASS IS BUILT AT ONCE AND READ AFTER, FIVE KINDS OF
+  LINE HELD; EVERY PAGE AS BUILT READ AGAINST ONE FIXED LIST, WITHOUT BIAS; THE STUDY'S SECOND HALF BEGUN; FOUR
+  SEATED; ONE CLOSE (written 06:54 UTC on 2026-12-15).**
+  - 1. THE OWNER'S WORDS, in chat, in the order given, the maker he names written as N-90 writes it.
+    - (a) At about 06:46 UTC: "how is the [most spare of well-made products' maker's] research coming?"
+    - (b) Between 06:48 and 06:51 UTC: "how do you think this will change our site?"
+    - (c) And then: "also i preapprove the writing changes"
+    - (d) At about 06:54 UTC: "even still, make sure to see if the site pages already built have these strengths. be
+      comprehensive without bias"
+  - 2. THE GRANT, AND THE CHAIR'S READING OF IT, his to strike.
+    - (a) WHAT IT REACHES: the changes to the app's own words that the plain pass (T-46 point 2) and the study's rules
+      bring: a label, an action, a state, an error with its remedy, the selling on its two pages, an instruction in
+      its two homes.
+    - (b) HOW THE PASS GOES NOW, IN PLACE OF T-46 POINT 2 (d)'S LAST STEP: A BUILDER MAKES ITS TABLE AND BUILDS IT AT
+      ONCE, BY THE RULE, in the same unit; the table goes to the chair by message WITH the push, old beside new; that
+      message asks nothing and does not end the turn. THE CHAIR READS AFTER: a row it strikes or words otherwise is a
+      ruling for that builder's next unit. THE OWNER IS SHOWN OLD BESIDE NEW AFTER, and what he strikes is put back as
+      it stood.
+    - (c) WHAT THE GRANT DOES NOT REACH, by the chair's reading. Each such line stands in the table marked HELD, is
+      built by no one before the chair has ruled that very line, and does not stop the rows beside it: (i) A PROMISE
+      ABOUT MONEY: a price, when a charge falls, a renewal, how to stop it, a refund; (ii) THE TEXT OF THE TERMS, OF
+      THE PRIVACY PAGE AND OF THE REFUNDS PAGE: a lawyer's reading of them is the owner's own; a plain summary above
+      such a page is drafted for him and built on his word alone; (iii) ANY LINE THAT SAYS WHAT A PAGE WITHHOLDS, WHAT
+      A SHARE SHOWS, WHAT A READER CAN TELL OR WHAT IS PROTECTED: a claim of protection is not made before it is true,
+      and the product's one sentence on hiding is not changed before the owner has applied the migration; (iv) ON THE
+      SIGN-IN'S FAMILY, THE ACCOUNT AND THE PURCHASE'S PAGES: any message a visitor is shown, the security class's
+      guarantee standing over the pass; (v) A CONSENT.
+    - (d) THE MEASURE IS N-90'S AND IS NOT WIDENED BY THE GRANT: nothing is added; a line that changes becomes the
+      shorter or the plainer one; ONE WORD FOR ONE THING; no row is added to the guard's register. THE PROGRAM'S
+      SENTENCE CASE IS KEPT on every control and head, though that maker writes each word of a button with a capital:
+      the chair's choice, told to the owner, his to strike.
+    - (e) WHOM IT BINDS, BY NAME, each at its next fetch of the record: SITE-PAGE PRICING 9
+      (`lane/site-page-pricing-2026-12-08`), SITE-PAGE CREATE FIRST 7 (`lane/site-page-create-first-2026-12-08`),
+      SITE-PAGE LANDING 9 (`lane/site-page-landing-2026-12-08`), SITE-PAGE GALLERY 8
+      (`lane/site-page-gallery-2026-12-08`), SITE-PAGE COMPENDIUM 11 (`lane/site-page-compendium-2026-12-08`), LOOK
+      SITE 4 (`lane/look-site-2026-12-14`), and the successors on the panels' two lanes and the draft actions' lane. A
+      seat that has already sent its table and ended its turn is answered by message with this point.
+  - 3. THE STUDY (T-46 point 4), its second half.
+    - (a) ITS REACH: at 06:47 UTC the chair read this session's network setting, as it must before laying a request
+      before the owner, AND FOUND IT UNRESTRICTED where it had read limited at about 06:20 UTC. The chair changed
+      nothing and asked nothing; the maker's main site and its support site answered; so no request was made, and the
+      chair's line to the owner that a request would come was corrected to him at once.
+    - (b) BEGUN at 06:48 UTC, seven parts more, a helper each, each from the pages themselves, counting and not only
+      describing: the editorial style guide; the product pages; the plans' and prices' pages; the buying steps and the
+      pages that compare; the how-to articles, the user guides and the dated lists of what an update holds; the set-up
+      walks, screen by screen; the account's, the privacy's, the legal, the error and the footer's pages with the
+      store's listings of that maker's own apps. ONE ROUND MORE AND NO THIRD: then one report, to the owner in chat.
+    - (c) TOLD TO THE OWNER, on his words (a) and (b), in the program's own words here: what the five parts read so
+      far ask of a page: fewer words and nothing said twice; a control named by its act; an error that says what
+      happened and its remedy, beside the fault; a wait shown by the thing itself, never forecast; an empty page that
+      says what to do next; a first visit that makes before it signs in; the price that is charged as the largest
+      figure, renewal and stopping said once beside the control; instruction whole, in its two homes. WHAT DOES NOT
+      CHANGE: the look; a settlement's own prose; the depth of a reference page. NOT TAKEN FROM THAT MAKER: a
+      superlative; a claim that needs a footnote to be true; a control that is an icon alone; thin grey writing. THE
+      ONE RISK NAMED: labels cut too far leave a new maker lost, which that maker's critics measured; so instruction
+      is never cut, only moved to its homes.
+  - 4. SEATED, each on the record of T-46 (`c31434c4a89c`), each lane's tip read by name: DOSSIER GROUND 4 at 06:44
+    UTC (`session_01ACmDYak1iiutt1Y3LTrBid`); SITE-PAGE COMPENDIUM 11 at 06:45 UTC
+    (`session_01ACmDYXbwCsiz3pL5ajMhW4`); LOOK SITE 4 at 06:45 UTC (`session_01ACmDYbDfrixJLcBCFiPa6k`; its base read
+    at 06:51 UTC, the three gates 0, its predecessor's figures taken by name); PLAYERS GAIN BUILD 5 at 06:47 UTC
+    (`session_01ACmDYZCCW69LxLP6wipF3A`), THE CHAIR HAVING READ THE RUMORS' CLOSE FIRST: its state whole, and by name
+    no file under the security folder and none under the database's folder changed on that lane since its fourth
+    seat's close; its seating message carries the rumors' lane's closing tip as the chair's word for its unit 3, and
+    its measure's wording went by message alone.
+    - (a) ONE UNIT MORE FOR DOSSIER GROUND 4, by its seating message, between its units 1 and 2: THE BOOKMARKS' LANE
+      MERGED INTO ITS OWN at `011abfc9c10241dec92700b147833ea16640c641`, a merge commit, so that the box stands on its
+      tree and takes the seamless fade with the sheet; the generator's rows both stay, the script run and its check
+      OK; nothing of the box's place, size, ribbon or words moves.
+    - (b) FOR LOOK SITE 4, by its seating message: the Library's sort box; the drawing of the five steps; its table by
+      the plain pass, a page at a time; and for each of its pages WHAT IT STANDS ON TODAY, the dissolving paper or a
+      panel with a hard edge on the picture: it moves no page onto the paper before the chair rules it.
+  - 5. A CLOSE: TABS SWITCH C 5 BUILT `fa1c7670343a16d34f0d8d2b8e1c22b8b157ee74`, by its message of 06:37 UTC, asking
+    nothing: nothing under `src` changed by it, so its built files equal its predecessor's; of the security folder's
+    24 files that name Economics, 411 of 412 cases green and the one red the join's own; the first paint equal byte
+    for byte; FOR THE ONE SIGNING: the count of raw colours fell 1,168 to 1,110; A CORRECTION BY NAME of its
+    predecessor's state (`proseNumerics` reads red there, two cases, the tip's own and not this seat's); FOR THE
+    JOINER by name: the import line of `ResourcesTab.jsx`, and the name-list walker meeting the Power lane's with
+    different keys, both kept. ECONOMICS' SWITCH IS BUILT ON ITS LANE.
+  - 6. THE ORDER OF PLACES NOW: nine run; DRAFT ACTIONS 3 takes the place free, and LOOK PANELS B 3 the next; LOOK
+    PANELS 3 at its predecessor's close; then NAMES ROWS B 8; the last tab's builder at the players' gain's close
+    (T-42 point 10).
+  - 7. THE READ OF EVERY PAGE AS BUILT, ordered by his word (d). THE CHAIR DOES NOT TAKE IT FROM THE EARLIER PASS THAT
+    A PAGE ALREADY BUILT HOLDS THESE STRENGTHS.
+    - (a) THE METHOD, so that it is without bias: ONE FIXED LIST OF TESTS, written before the read from the study's
+      parts and from N-90, the same for every page; READERS WHO BUILT NONE OF IT, helpers of the chair, told to score
+      what is there and to hunt neither faults nor praise; each test MET, PARTLY, NOT MET or NOT APPLICABLE, EACH
+      VERDICT WITH THE PAGE'S OWN WORDS AS ITS PROOF, a strength proved as a fault is; counts beside the verdicts (the
+      app's words on the page, the facts said twice, the controls, the controls that name no act).
+    - (b) ITS FIELD: every page of the current build as a visitor meets it, at 1,440 and at 390, in the states it can
+      reach, its words taken from the running page and not from memory; the five pages being built again read apart,
+      in their rebuilt form at their lanes' tips. NOT IN IT: a settlement's own prose; the map; and nothing of what a
+      page withholds or of what the sign-in tells of an account, which no helper examines.
+    - (c) THE TESTS, in the program's own words, by family. WORDS: nothing said twice; no filler; no "we"; no jest in
+      an error or on an empty page; one word for one thing; no machinery; one way of capitals for a kind of control;
+      no superlative; no sentence the reader does not need at that moment. CONTROLS: each names its act; a deletion
+      asks a question of its own with answers of its own; a label of one to three words; one chief act a view; no
+      control an icon alone; one act, one word, everywhere. STATES: an empty page says what to do next and gives the
+      control for it; a wait shows the thing itself and names what runs, never its length; an error says what happened
+      and its remedy, beside the fault; a success states and does not congratulate. ORDER: the page leads with the
+      thing itself; the chief task needs no instruction first; a sign-in is asked when it is needed, with its reason;
+      no asking for money before the thing is used; a head and a control read alone; where one is and the way back are
+      shown. MONEY: the sum charged is the largest figure; a plan's name carries its difference; renewal and stopping
+      said plainly beside the control; no urgency; the terms at hand. READING: no thin or faint writing, the floor
+      kept; what can be pressed looks so; no label that comes and goes.
+    - (d) WHERE ITS FRUIT GOES: one table a page to the owner, in chat; what is NOT MET becomes rows of the plain pass
+      for that page's builder, by the record; what is MET is left alone and said so.

@@ -13,7 +13,7 @@ by itself; the next chair rules on each step.
 4. Read every lane's tip by name before you rely on it, and each lane's STATE, whose RESUME PLAN stands at its foot. A
    seat of another account cannot be reached.
 
-## The seats; the newest entry of the handoff says where each stands (this table as T-46 stands)
+## The seats; the newest entry of the handoff says where each stands (this table as T-47 stands)
 
 THE OWNER'S ORDERS OF T-21 POINT 1 RULE THIS TABLE: the new look goes in on every surface first, and every other lane
 is paused until it is in the joined tree.
@@ -73,19 +73,19 @@ RUNNING ON THE SITE, or briefed and taking a place as one frees:
 | NAME FORMS MEET 3 (BUILT AND CLOSED at `744cf00b38d0739761c01f541b58da51751287d2`, the condition proved, T-46 point 6 (f); ITS STOP AT THE BARS' FLOOR RULED, the floor ten on one condition, T-45 point 5 (a); SEATED at 05:05 UTC on 2026-12-15, T-44 point 5; briefed in T-39 point 7: the name forms' last meeting and the strays after it) | `lane/name-forms-build-2026-12-13`, the successor on it | `START-NAME-FORMS-MEET-3.txt`, by pointer to `START-NAME-FORMS-MEET-2.txt` |
 | NAMES PAIR 7 (STOPPED AT ITS UNIT 7 AND CLOSED at `905661e99fc3f75263981b4ab0b16586a8caf211`, the unit held and not struck, T-46 point 6 (g); SEATED at 05:41 UTC on 2026-12-15, T-45 point 3; briefed in T-39 point 7: with a security arm, by guarantee: its predecessor's units 5, 6 again and 7; the tie rows wait on the join) | `lane/names-pair-2026-12-14`, the successor on it | `START-NAMES-PAIR-7.txt`, by pointer to `START-NAMES-PAIR-6.txt` |
 | RUMORS REDESIGN 6 (BUILT AND CLOSED at `7718450bb0e9a219c95d53366e1aa19adc6e5e76`, THE RUMORS' CHAIN BUILT, T-46 point 6 (a); SEATED at 05:39 UTC on 2026-12-15, T-45 point 3; briefed in T-44 point 10, its measure's wording by message alone: security, by guarantee: what is left of its predecessor's unit 3, the measure after, the close) | `lane/rumors-redesign-2026-12-14`, the successor on it | `START-RUMORS-REDESIGN-6.txt`, by pointer to `START-RUMORS-REDESIGN-5.txt` |
-| TABS SWITCH C 5 (ON ITS CLOSE, its rows at `084dc3dcc0adc232d7a88b3037c57cdccaccc46c` and its pictures at `ccb376f04a72c4e14b17d028dfe90694ac50899e`, T-46 point 6 (e); SEATED at 05:39 UTC on 2026-12-15, T-45 point 3; briefed in T-44 point 10: security, by guarantee: the five signed rows of Economics' tests in one push, the pictures, the close) | `lane/switch-tabs-c-2026-12-14`, the successor on it | `START-TABS-SWITCH-C-5.txt`, by pointer to `START-TABS-SWITCH-C-4.txt` |
-| LOOK SITE 4 (BOUND BY THE PLAIN PASS, with two finds more, T-46 points 2 (e), 3 (e) and 6 (b); BRIEFED AGAIN IN T-45 POINT 2 (g), ITS START FILE WRITTEN AGAIN BEFORE ANY SEATING, NOT SEATED, at its predecessor's close: security, by guarantee: the DM Screen's page first, four finds more, then a table of the roadmap's rows for its pages, built only as ruled) | `lane/look-site-2026-12-14`, the successor on it | `START-LOOK-SITE-4.txt`, by pointer to `START-LOOK-SITE-3.txt` |
+| TABS SWITCH C 5 (BUILT AND CLOSED at `fa1c7670343a16d34f0d8d2b8e1c22b8b157ee74`, ECONOMICS' SWITCH BUILT ON ITS LANE, T-47 point 5; its rows at `084dc3dcc0adc232d7a88b3037c57cdccaccc46c` and its pictures at `ccb376f04a72c4e14b17d028dfe90694ac50899e`, T-46 point 6 (e); SEATED at 05:39 UTC on 2026-12-15, T-45 point 3; briefed in T-44 point 10: security, by guarantee: the five signed rows of Economics' tests in one push, the pictures, the close) | `lane/switch-tabs-c-2026-12-14`, the successor on it | `START-TABS-SWITCH-C-5.txt`, by pointer to `START-TABS-SWITCH-C-4.txt` |
+| LOOK SITE 4 (SEATED at 06:45 UTC on 2026-12-15 (`session_01ACmDYbDfrixJLcBCFiPa6k`), T-47 point 4 (b); BOUND BY THE PLAIN PASS, with two finds more, T-46 points 2 (e), 3 (e) and 6 (b); briefed again in T-45 point 2 (g), its start file written again before any seating: security, by guarantee: the DM Screen's page first, four finds more, then a table of the roadmap's rows for its pages, built only as ruled) | `lane/look-site-2026-12-14`, the successor on it | `START-LOOK-SITE-4.txt`, by pointer to `START-LOOK-SITE-3.txt` |
 | SITE-PAGE PRICING 9 (SEATED at 06:07 UTC on 2026-12-15 (`session_01ACmDYYqyapfnXeQWt169b4`), its base at `7b2bc341fb181c4f6d2bc6567460e6fe10209706`, BOUND BY THE PLAIN PASS, T-46 points 2 and 5; briefed in T-45 point 2: security, by guarantee: THE PLANS' PAGE'S OLD LANE TAKEN UP AGAIN: the join merged, the page finished, the close) | `lane/site-page-pricing-2026-12-08` at `8e7e6dc1f44beeb37b2ba7dcc6dcc09530e1b74a`, the successor on it | `START-SITE-PAGE-PRICING-9.txt`, by pointer to `SITE-LANES-COMMON.txt` |
 | SITE-PAGE CREATE FIRST 7 (SEATED at 06:07 UTC on 2026-12-15 (`session_01ACmDYWW3UCCbrC1vVyNYoN`), its base at `93a9aec0ee9e4f87e7a4c8ed2df2d37cb8aacd56`, BOUND BY THE PLAIN PASS, T-46 points 2 and 5; briefed in T-45 point 2: Create's first screen's old lane taken up again) | `lane/site-page-create-first-2026-12-08` at `f6b938f88433df9e9145f0ab27c1687429a257ae`, the successor on it | `START-SITE-PAGE-CREATE-FIRST-7.txt`, by pointer to `SITE-LANES-COMMON.txt` |
 | SITE-PAGE LANDING 9 (SEATED at 06:09 UTC on 2026-12-15 (`session_01ACmDYWptHovV634fCi4Vf2`), its base at `9a43a5ac13987cc412eb8d2a33cb477fcaa85b60`, BOUND BY THE PLAIN PASS, T-46 points 2 and 5; briefed in T-45 point 2: the landing's old lane taken up again) | `lane/site-page-landing-2026-12-08` at `ce993044080e18d80223d9755f848b0827757a46`, the successor on it | `START-SITE-PAGE-LANDING-9.txt`, by pointer to `SITE-LANES-COMMON.txt` |
 | SITE-PAGE GALLERY 8 (SEATED at 06:09 UTC on 2026-12-15 (`session_01ACmDYYS1CNNgMDyXb9YvGL`), BOUND BY THE PLAIN PASS, T-46 points 2 and 5; briefed in T-45 point 2: security, by guarantee: the Gallery's old lane taken up again; the public frame is not its) | `lane/site-page-gallery-2026-12-08` at `ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04`, the successor on it | `START-SITE-PAGE-GALLERY-8.txt`, by pointer to `SITE-LANES-COMMON.txt` |
-| SITE-PAGE COMPENDIUM 11 (BOUND BY THE PLAIN PASS, T-46 point 2 (e), the next place; BRIEFED IN T-45 POINT 2, NOT SEATED: the Compendium's old lane taken up again, then the sections that are left, a commit a section) | `lane/site-page-compendium-2026-12-08` at `ba595b3e2bc79347187837036fdeda6d38198ce1`, the successor on it | `START-SITE-PAGE-COMPENDIUM-11.txt`, by pointer to `SITE-LANES-COMMON.txt` |
+| SITE-PAGE COMPENDIUM 11 (SEATED at 06:45 UTC on 2026-12-15 (`session_01ACmDYXbwCsiz3pL5ajMhW4`), T-47 point 4; BOUND BY THE PLAIN PASS, T-46 point 2 (e); briefed in T-45 point 2: the Compendium's old lane taken up again, then the sections that are left, a commit a section) | `lane/site-page-compendium-2026-12-08` at `ba595b3e2bc79347187837036fdeda6d38198ce1`, the successor on it | `START-SITE-PAGE-COMPENDIUM-11.txt`, by pointer to `SITE-LANES-COMMON.txt` |
 | DRAFT ACTIONS 3 (BRIEFED IN T-45 POINT 4 (c), NOT SEATED: the bookmarks' lane merged first at its closing tip, the card's corner, then its predecessor's plan) | `lane/draft-actions-2026-12-15`, the successor on it | `START-DRAFT-ACTIONS-3.txt`, by pointer to `START-DRAFT-ACTIONS-2.txt` |
-| DOSSIER GROUND 4 (BRIEFED AGAIN IN T-46 POINT 3, ITS START FILE WRITTEN AGAIN BEFORE ANY SEATING, NOT SEATED, the next place: THE SEAMLESS FADE AND THE DARK BAR'S FADE FIRST, by trial with pictures; then the Founders' Hall and the purchase check's page on the dissolving paper) | `lane/dossier-ground-2026-12-14`, the successor on it | `START-DOSSIER-GROUND-4.txt`, by pointer to `START-DOSSIER-GROUND-3.txt` |
+| DOSSIER GROUND 4 (SEATED at 06:44 UTC on 2026-12-15 (`session_01ACmDYak1iiutt1Y3LTrBid`), the bookmarks' lane merged into its own first, T-47 point 4 (a); briefed again in T-46 point 3, its start file written again before any seating: THE SEAMLESS FADE AND THE DARK BAR'S FADE FIRST, by trial with pictures; then the Founders' Hall and the purchase check's page on the dissolving paper) | `lane/dossier-ground-2026-12-14`, the successor on it | `START-DOSSIER-GROUND-4.txt`, by pointer to `START-DOSSIER-GROUND-3.txt` |
 | NAMES ROWS B 8 (BRIEFED IN T-45 POINT 4 (d), NOT SEATED: with a security arm, by guarantee: the house's identity line on five conditions, the Market ward's three signed lines, the forms of address) | `lane/names-rows-b-2026-12-14`, the successor on it | `START-NAMES-ROWS-B-8.txt`, by pointer to `START-NAMES-ROWS-B-7.txt` |
 | LOOK PANELS B 3 (ITS FIRST UNIT THE WIDER MASKED PROOF, T-46 point 6 (d); BRIEFED IN T-45 POINT 5 (b), NOT SEATED, at its predecessor's close: security, by guarantee: the edit shell, then the session's screen only if it closes whole) | `lane/look-panels-b-2026-12-15`, the successor on it | `START-LOOK-PANELS-B-3.txt`, by pointer to `START-LOOK-PANELS-B-2.txt` |
 | LOOK PANELS 3 (BRIEFED IN T-46 POINT 9, NOT SEATED, at its predecessor's close: security, by guarantee: the quotation's part first, then the shared small parts that are left, the icon button by its table, the share's panel only if its line holds) | `lane/look-panels-2026-12-14`, the successor on it | `START-LOOK-PANELS-3.txt`, by pointer to `START-LOOK-PANELS-2.txt` |
-| PLAYERS GAIN BUILD 5 (FREE TO SEAT ONCE THE CHAIR HAS READ THE RUMORS' CLOSE at `7718450bb0e9a219c95d53366e1aa19adc6e5e76`, T-46 points 6 (a) and 8; BRIEFED, NOT SEATED, T-39 point 7, seated after the rumors' lane's close is read: security, by guarantee: the readers after the cure, the pins, then THE LIFTING OF A RUMOR on the chair's word) | `lane/players-gain-build-2026-12-14`, the successor on it | `START-PLAYERS-GAIN-BUILD-5.txt`, by pointer to `START-PLAYERS-GAIN-BUILD-4.txt` |
+| PLAYERS GAIN BUILD 5 (SEATED at 06:47 UTC on 2026-12-15 (`session_01ACmDYZCCW69LxLP6wipF3A`), the rumors' close read by the chair and its closing tip `7718450bb0e9a219c95d53366e1aa19adc6e5e76` named to it, T-47 point 4; briefed in T-39 point 7, seated after the rumors' lane's close is read: security, by guarantee: the readers after the cure, the pins, then THE LIFTING OF A RUMOR on the chair's word) | `lane/players-gain-build-2026-12-14`, the successor on it | `START-PLAYERS-GAIN-BUILD-5.txt`, by pointer to `START-PLAYERS-GAIN-BUILD-4.txt` |
 
 THE PAUSE OF T-21 POINT 1 (c) IS LIFTED FOR BUILDING BY THE OWNER'S ORDER OF T-38 ("build everything so that hte only
 thing missing is joining."): each paused lane's successor is seated as a place frees, after the site's own unbuilt
@@ -113,31 +113,31 @@ FIRST SCREEN 1 (the floating list, T-24 point 2 and T-25 point 4; ITS FORM STRUC
 UNMADE, T-26 point 1; its lane goes on under FIRST SCREEN 2).
 
 OWED, NOT YET SEATED OR BRIEFED: on the site, as places free (T-21 points 3 (e) and 9): BUILDING FIRST AND THE JOIN
-AFTER (T-38 point 2): the places in the order of T-46 point 8 (DOSSIER GROUND 4 with the seamless fade and the dark
-bar's first, SITE-PAGE COMPENDIUM 11, LOOK SITE 4, PLAYERS GAIN BUILD 5; then LOOK PANELS 3, DRAFT ACTIONS 3, LOOK
-PANELS B 3, NAMES ROWS B 8; the last tab's builder at the players' gain's close, to be briefed; JOIN CURES 14 as T-45
-names it); THE PLAIN PASS'S TABLES ruled by the chair as each comes and shown to the owner old beside new (T-46 point
-2 (d)); THE STUDY of T-46 point 4: its report to the owner in chat, its rules drawn onto the record in the program's
-own words, then a second pass over the same tables; THE FADE'S TRIALS shown to the owner before the rule goes onto
-every page (T-46 point 3); the houses' own words, a reading to be briefed after the building (T-46 point 6 (g)); TO BE
-BRIEFED FOR THE SITE'S ROADMAP (T-45 points 1 and 2 (f)): the Guide's old lane, the ground's old lane measured first,
-the type floor's lane with the header's and the footer's writing, the Account's blocks, the public frames by guarantee
-or not at all; THE CHAIR'S OWN CHECK of five forms of the dossier against the look's samples (T-45 point 1 (b)); the
-owner shown the porters' twins and the Market ward's lines old beside new (T-45 points 4 (d) and 8); NOT YET BRIEFED:
-the veil's lens' successor (its measure's wording goes by message alone), the builder of Rumors and News, the
-cultures; the four meeting faults signed in advance for the joiner (T-39 point 6; T-40 point 4 (e)) and the ceilings'
-rule at a meeting (T-42 point 5 (a)); the equal bands' build read by the chair before it is named to a joiner (built,
-measured and pictured, T-44 point 2); the two grounds more and the card of next steps' corner (T-44 points 1 (d) and 2
-(d)); the chair's reads of the pushes T-43 point 8 and T-44 points 3 (d) and 6 list; the chair's naming of one of the
-two builds of the notes' tab if the held one is ever pushed (T-40 point 7); the chair's own read of Relationships
-before it is named to a joiner (T-42 point 2; the Crisis, Guidance and Faith are read, T-43 point 4); what LOOK CHROME
-2's walk lists of a tab of four section heads or more with no list (T-36 point 7 (d)); the walk of T-34 point 3 (c) on
-every lane of the look once it is pushed; each rebuilt tab's section heads given their addresses (T-34 point 3 (e));
-TABS TWINS CHECK 2 on the joined tree once the six tabs are in it (T-23 point 2 (b)); a reader for each rebuilt
-surface before the one signing (T-21 point 3 (d)). AFTER THE SITE IS IN: the paused list above; the chair's reads owed
-by T-20 points 1 (b), 2 (d) and 5 and by T-21 points 6 (b) and 7 (a); the owner shown the two research lanes' rows as
-T-18 point 6 rules them, and the twenty rumors old beside new of T-21 point 7 (a); one short third sitting of the
-West's research for one women's list (T-18 point 6 (b)); the four voices files of one guard, upon the join once the
-players' gain's lane is in it (T-18 point 7 (b)); the name forms' strays and one people a town, after the last
-meeting; the East-Asian-inspired culture made two (it picks K12-S7's two cases again, T-16 point 1 (d)); the two
-African-inspired cultures, last.
+AFTER (T-38 point 2): the places in the order of T-47 point 6 (DRAFT ACTIONS 3, LOOK PANELS B 3, LOOK PANELS 3 at its
+predecessor's close, NAMES ROWS B 8; the last tab's builder at the players' gain's close, to be briefed; JOIN CURES 14
+as T-45 names it); THE OWNER HAS PRE-APPROVED THE WRITING CHANGES (T-47 point 2): THE PLAIN PASS'S TABLES ARE BUILT AT
+ONCE AND READ BY THE CHAIR AFTER, five kinds of line held for a ruling line by line, and the owner is shown old beside
+new after; THE STUDY of T-46 point 4: its report to the owner in chat, its rules drawn onto the record in the
+program's own words, then a second pass over the same tables; THE FADE'S TRIALS shown to the owner before the rule
+goes onto every page (T-46 point 3); the houses' own words, a reading to be briefed after the building (T-46 point 6
+(g)); TO BE BRIEFED FOR THE SITE'S ROADMAP (T-45 points 1 and 2 (f)): the Guide's old lane, the ground's old lane
+measured first, the type floor's lane with the header's and the footer's writing, the Account's blocks, the public
+frames by guarantee or not at all; THE CHAIR'S OWN CHECK of five forms of the dossier against the look's samples (T-45
+point 1 (b)); the owner shown the porters' twins and the Market ward's lines old beside new (T-45 points 4 (d) and 8);
+NOT YET BRIEFED: the veil's lens' successor (its measure's wording goes by message alone), the builder of Rumors and
+News, the cultures; the four meeting faults signed in advance for the joiner (T-39 point 6; T-40 point 4 (e)) and the
+ceilings' rule at a meeting (T-42 point 5 (a)); the equal bands' build read by the chair before it is named to a
+joiner (built, measured and pictured, T-44 point 2); the two grounds more and the card of next steps' corner (T-44
+points 1 (d) and 2 (d)); the chair's reads of the pushes T-43 point 8 and T-44 points 3 (d) and 6 list; the chair's
+naming of one of the two builds of the notes' tab if the held one is ever pushed (T-40 point 7); the chair's own read
+of Relationships before it is named to a joiner (T-42 point 2; the Crisis, Guidance and Faith are read, T-43 point 4);
+what LOOK CHROME 2's walk lists of a tab of four section heads or more with no list (T-36 point 7 (d)); the walk of
+T-34 point 3 (c) on every lane of the look once it is pushed; each rebuilt tab's section heads given their addresses
+(T-34 point 3 (e)); TABS TWINS CHECK 2 on the joined tree once the six tabs are in it (T-23 point 2 (b)); a reader for
+each rebuilt surface before the one signing (T-21 point 3 (d)). AFTER THE SITE IS IN: the paused list above; the
+chair's reads owed by T-20 points 1 (b), 2 (d) and 5 and by T-21 points 6 (b) and 7 (a); the owner shown the two
+research lanes' rows as T-18 point 6 rules them, and the twenty rumors old beside new of T-21 point 7 (a); one short
+third sitting of the West's research for one women's list (T-18 point 6 (b)); the four voices files of one guard, upon
+the join once the players' gain's lane is in it (T-18 point 7 (b)); the name forms' strays and one people a town,
+after the last meeting; the East-Asian-inspired culture made two (it picks K12-S7's two cases again, T-16 point 1
+(d)); the two African-inspired cultures, last.
