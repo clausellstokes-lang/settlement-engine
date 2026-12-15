@@ -14,7 +14,8 @@
 .lk-sl-jump:has(.lk-dr__verbs--draft [role='dialog']) { z-index: 1000; }
 
 /* THE LEAD (generate/draftActionsLead.js): while the card of next steps leads to an action, the box's fade at the page's end is
-   held, so that the control can be reached; once the focus is within, the box's own rule holds it. */
+   held, so that the control can be reached, and stays held while the focus the lead put stays within the box (the box's own
+   hold is the keyboard's alone). */
 .lk-dr-frame[data-draft-lead] .lk-dr { animation: none; }
 
 /* EVERY LINE STANDS INSIDE THE BOX (the chair's T-42 points 3 (a) and 5 (c) (i)): a line longer than the column of what holds it

@@ -87,7 +87,16 @@ export default function DraftActions({ draft, reveal }) {
     const land = (tries) => {
       control.focus();
       if (document.activeElement !== control && tries > 0) { requestAnimationFrame(() => land(tries - 1)); return; }
-      frame?.removeAttribute('data-draft-lead');
+      // The box's own hold is the keyboard's alone (the rail's sheet), and this focus was put by a press: so the lead holds the
+      // box while the focus it put stays within it, and lets go when the focus leaves.
+      const box = control.closest('.lk-dr');
+      if (document.activeElement !== control || !box) { frame?.removeAttribute('data-draft-lead'); return; }
+      const leave = (/** @type {FocusEvent} */ e) => {
+        if (e.relatedTarget instanceof Node && box.contains(e.relatedTarget)) return;
+        box.removeEventListener('focusout', leave);
+        frame?.removeAttribute('data-draft-lead');
+      };
+      box.addEventListener('focusout', leave);
     };
     requestAnimationFrame(() => land(3));
     return true;
