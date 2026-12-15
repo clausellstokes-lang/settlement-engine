@@ -1,0 +1,22 @@
+/* organicNotes.css: THE NOTES' OWN TAB in the kit (LOOK NOTES C 1, 2026-12-15), the lane's own sheet. Its rules are the
+   look's Notes sample's (samples/look/look-notes.css), each under the same name, and nothing else but the page's foot and
+   the error's line. Imported by the tab's lazy chunk alone. */
+
+/* The field: the feint rules drawn as one ruled tile repeated on a whole-pixel pitch (1.75rem), as the sample draws it. */
+.lk-notes-field {
+  margin-top: 0.2rem; line-height: 1.75rem; min-height: calc(7 * 1.75rem); padding-top: 0;
+  background-image: linear-gradient(180deg, transparent calc(1.75rem - 1px), var(--_hairline) calc(1.75rem - 1px));
+  background-size: 100% 1.75rem; background-repeat: repeat;
+}
+.lk-slate .lk-notes-field { background-image: linear-gradient(180deg, transparent calc(1.75rem - 1px), var(--lk-slate-rule) calc(1.75rem - 1px)); }
+.lk-notes-field:focus { outline: 1px solid var(--_ink-secondary); outline-offset: 2px; }
+.lk-slate .lk-notes-field:focus { outline-color: var(--lk-slate-rule); }
+
+/* The AI notes in slate: the paragraph beneath the field in the slate ink. */
+.lk-slate .lk-notes-text { color: var(--lk-slate); margin-top: 0.6rem; }
+.lk-slate .lk-sechead { padding-left: 0; }
+
+/* The page's foot: the save, or the unsaved line in the sample's hint form; a failed save's line in the page's rubric. */
+.lk-notes-foot { padding-top: 0.6rem; }
+.lk-page .lk-notes-hint { font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); max-width: var(--lk-measure); }
+.lk-page .lk-notes-error { font-size: var(--lk-t4); color: var(--_rubric); margin-top: 0.4rem; max-width: var(--lk-measure); }
