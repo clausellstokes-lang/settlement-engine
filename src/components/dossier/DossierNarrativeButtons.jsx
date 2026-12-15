@@ -95,7 +95,6 @@ export default function DossierNarrativeButtons({
         {/* Toggle view button — free action */}
         <Button
           variant={inNarrativeView ? 'gold' : 'ai'}
-          aria-pressed={inNarrativeView}
           size="sm"
           onClick={() => setShowNarrative(!inNarrativeView)}
           disabled={regenerating}

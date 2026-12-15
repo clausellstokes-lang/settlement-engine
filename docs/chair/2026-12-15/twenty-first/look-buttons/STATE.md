@@ -181,6 +181,14 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
   sheet's own patch. THE LATE SHEET'S PLACE (the chair's 21:40 point (6)): the built entry chunk
   (`dist/assets/index-*.js`) itself requests `assets/blot-*.css`, so no route can draw a kit button before the request
   is made.
+- THE CHAIR'S ORDER OF 21:40 UTC, (1) DONE: the narrative view switch (`dossier/DossierNarrativeButtons.jsx`) is
+  RECLASSED as an action in both states (its words name the act in both); the aria-pressed U3b added is removed (that
+  one line; no word moved). It is the AI colour outside the narrative view and sepia inside it.
+  `tests/components/narrativeToggleAria.test.jsx` rewritten to pin that: red on the file with the attribute (2 of 2),
+  green without. U3b's (i) list is now `gallery/CampaignWorldView.jsx:269` alone.
+- STILL OWED, IN THIS ORDER, each pushed alone: 21:40 (2) the pick narrowed to primary, secondary, gold, danger (list
+  the uses it touches); 21:55 (B) the launch skin on every reachable route, with the parent opening the context; 21:40
+  (5) the neighbours' rule as two rules. The branch is named to the copy's merger only after these are read.
 - THE UNITS THE SEATING MESSAGE ORDERS ARE BUILT (U1 to U6, U3b, U8). U7 (the hand-written buttons) WAITS FOR THE
   CHAIR'S WORD; nothing of it is touched. THE SEAT STOPS HERE.
 
