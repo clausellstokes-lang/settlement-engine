@@ -113,18 +113,49 @@ past the box), `--wash-dt` (the head's soft corners), `--wash-paper-slice`, `--w
 on that side lies past the margin's outer edge (OLD-NEW.md, finds): their step 2.
 SHARED WITH THE LOOK'S LANES: none of their files.
 
+## THE CHAIR'S WORDS RECEIVED AT THE CLOSE (three messages, read 01:08 UTC on 2026-12-15; its file carries them)
+
+1. (00:20) THE MEASURE RULED (T-32 point 7): form, bands, cases moved as form, first paint bound; ALSO: the chair takes
+   the owner's pictures itself on its joined preview; a builder makes NO scratch tree and NO owner's picture, only a
+   few proof pictures of the NEW ground alone on its own lane (made 1366 and 1920 top and foot, shared 1366, players'
+   link 1366, phone 390), each looked at. THE MOCK IS THE TARGET: `src/components/organic/samples/look/`
+   (`LookOverview.jsx :: LookFrame`) and `docs/chair/2026-12-11/eighteenth/look-frame/pictures/r2/r4-draft-as-ruled-1440.png`.
+   This seat had already taken and pushed the twenty pairs (`pictures/`) before the message reached it.
+2. (00:41) THE GROUND AT `429b14982d` SIGNED; THE GZIP +53 IS INSIDE THE BOUND, NOT A STOP (the STOP sent by this seat
+   is withdrawn by that ruling); the pin moves by that figure alone.
+3. (01:06) FOUR FINDS ON THE CHAIR'S JOINED PREVIEW, each a cure red first BEFORE the Library's unit:
+   (1) ONE PAPER: on a settlement's page the card's own background and the tab panel's own ground (the wrapper with
+   `minHeight: 300`, today `swatch['#FAF8F4']`) follow the look's page paper by its token, as the band now does
+   (`687918be75` already floods the band with `--sem-page-bg`); prove by painted pixels across the box's edge at three
+   heights a side and the foot: no step beyond the dissolve's own. (2) NO HARD SIDES UNDER THE DARK BAR: the side bands
+   whole from the box's very top: this wash takes NO HEAD BAND (generator SETTINGS `dossier`: head 0). (3) THE FOOT:
+   measure and propose ONE of two (the page's bottom room grown so the band dissolves above the foot bar with "Save
+   with a free account" and "Buy this dossier" wholly on paper; or the band shortened to the room there is, the
+   buttons wholly on the picture), two pictures side by side to the chair, BUILD NEITHER BEFORE ITS WORD. NOTE: this
+   seat's `bc1091a7b0` already grew the room (179 px desk); tell the chair, and revert it if the word is the second.
+   (4) not this lane's; say nothing of it in files. ALSO: the owner struck the bookmarks' margin inside the card; the
+   generator is asked for a SECOND NAMED OUTLINE (a small box, three free sides, its own bands and frequency), a small
+   commit of its own after find 1, its name sent to the chair.
+THE LIBRARY'S UNIT (`72268fd44b`) WAS BUILT BEFORE MESSAGE 3 REACHED THIS SEAT; the chair's order puts it after the
+four finds. It is a one-line change in `SettlementDossierHero.jsx`: keep it unless the chair says otherwise, and owe
+its measure (the bar, the list, the controls before and after) by the ruling's condition.
+
 ## RESUME PLAN
 
 A successor on another account starts here alone:
-1. `git fetch origin lane/dossier-ground-2026-12-14` and check out its tip; read COMMON-TWENTIETH, the start file and
-   T-30 on the chair's record (`lane/chair-2026-11-08`), then this file.
-2. Units 1 to 4 and the Library's unit are pushed. THE STOP on the first paint's gzip figure (+53) is with the chair:
-   read the chair's file for its ruling before anything else. Owed for the Library's unit: its box measured at 1366,
-   1024, 1920 and 390 and a pair of pictures (saved, 1366, old beside new). Open after it: unit 5 (by name the security folder's files that mount the
-   page, the page's own tests, `tests/lint` and `tests/design` whole against the base's red titles; the e2e spec
-   `e2e/arrow-header.spec.js`'s made-settlement case; the dropped frames of a long tab, T-30 (g)), unit 6 (the close).
-   To retake pictures: OLD-NEW.md names the scratch trees; `docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/
-   proofPages.mjs build` builds a tree, and the shots were read with `e2e/support/pageProof.js` (prepare, settle,
-   forgeTown).
+1. `git fetch origin lane/dossier-ground-2026-12-14`, check out its tip, `npm ci`; read COMMON-TWENTIETH, the start
+   file, T-30 and T-32 (and the chair's later entries naming DOSSIER GROUND) on `lane/chair-2026-11-08`, then this file.
+2. In order: the four finds of the chair's message 3 above (find 1, find 2, the foot's proposal, then the second
+   outline); then the Library unit's measure; then unit 5 (by name the security folder's files that mount the page,
+   the page's own tests, `tests/lint` and `tests/design` whole against the base's red titles, `e2e/arrow-header.spec.js`'s
+   made-settlement case, the dropped frames of a long tab by T-30 (g)); then the proof pictures of message 1; then
+   unit 6 (the close: SIGNED BY THE SEAT, FOR THE CHAIR'S SIGNING, FOR THE ONE SIGNING, NOT BUILT).
 3. The browser case runs through a scratch config never committed: the repository's `playwright.config.js` with
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, workers 1, the first two web servers, traces off.
+   Builds for pictures: `node docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs build --tree . --work <dir>`;
+   pages set up with `e2e/support/pageProof.js` (prepare, settle, ACTIONS.forgeTown); faces asserted by name.
+4. SIGNED BY THE SEAT (N-96), so far: `tests/build/washOutlines.test.js` (the law's anchor: the image's own
+   declaration, `--wash-paper` for a paper outline); `tests/config/viewGrounds.test.js` (the widths three; `generate:null`
+   listed on the dossier's wash); `tests/config/viewPages.test.js` (the Library's pages in ADDRESS_OF and the names);
+   `tests/components/createFormFrame.test.jsx` (a made settlement on the dossier's wash). FOR THE CHAIR'S SIGNING: the
+   same four, old (today's ground) beside new (the dossier's wash).
