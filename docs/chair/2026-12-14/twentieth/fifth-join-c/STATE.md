@@ -7,6 +7,14 @@ the record at `53523cc8438c`, sha256 `f712cdd7475427f3db9dbf42e16241a0afe4aa0998
 pointer: `START-FIFTH-JOIN-11.txt`, `START-FIFTH-JOIN-12.txt`, `START-FIFTH-JOIN-B-1.txt`. Briefed by T-49 points 12 and
 13. This seat merges and reads; it writes no cure, moves no word and takes no picture.
 
+FIFTH JOIN C 2 (SECURITY CLASS), the successor on this branch, seated by the TWENTY-FIRST chair (session
+session_019yED1Q88q87QZZumdG6rAK, which replaces every chair session named below) on 2026-12-15; session
+session_019yED1ReM3HkyLKK2yPS5fG. Start file `prompts/START-SUCCESSOR.txt` on the record at `d599d11fc46a`, sha256
+`53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`, matched; its predecessor's start file is its own
+by pointer. The lane's tip at seating `a57c8eb1d366176e3ab6e11520745ea72eba2b66`, read by name, equal. The checkout
+unshallowed; `npm ci` exit 0. ITS WORK IS THE SECTION "BATCH THREE MADE AGAIN" BELOW AND THE RESUME PLAN AT THE FOOT;
+what stands above that section is FIFTH JOIN C 1's, kept as written.
+
 ## UNIT 1, THE BASE
 
 The branch `lane/fifth-join-c-2026-12-15` absent on the remote at seating; made at the join's pushed tip
@@ -114,7 +122,7 @@ them outside the repository; 8 files; gzip 9, Brotli 11), each tree by a fresh `
 The rise is the two lanes' own (the bookmarks', the ground's and the draft actions' first paint, each listed in its own
 STATE for the one signing); LISTED, NOT TAKEN.
 
-### BATCH THREE: MADE, NOT PUSHED (STOPPED AT THE LINE). The chair's order of 09:12 UTC, "wait for nothing": both lanes read by name after batch two's push, each past the sha batch two merged, a plain descendant with a change under `src`; made 10:59 to 11:04 UTC upon `a8f05cf88a76`
+### BATCH THREE: MADE, NOT PUSHED (STOPPED AT THE LINE; ABANDONED, AND MADE AGAIN AT NEWER SHAS BY FIFTH JOIN C 2, BELOW). The chair's order of 09:12 UTC, "wait for nothing": both lanes read by name after batch two's push, each past the sha batch two merged, a plain descendant with a change under `src`; made 10:59 to 11:04 UTC upon `a8f05cf88a76`
 
 NOT ON THE REMOTE. Its merge commits stand only in this seat's checkout (a local ref, never pushed); a successor REMAKES
 THEM from the pushed tip by the table and the settlements below, in minutes. THE SECURITY FOLDER AT ITS TIP `985885c80d7e`
@@ -158,6 +166,57 @@ cures; named to the chair; not cured. A BROWSER CASE THAT WILL RED, named for th
 `e2e/draft-bar-pin.spec.js` (the draft actions' own) finds the bar by its sticky position at z 40, which the owner's word
 of T-51 took away (the ground's `e2e/dossier-bar-scrolls.spec.js` reads the bar in flow).
 
+### BATCH THREE MADE AGAIN (FIFTH JOIN C 2; the twenty-first chair's seating message, point 5: in this order, each at the sha named and at no other, each read by name by the chair at 15:02 UTC), made 15:10 to 15:17 UTC upon `a57c8eb1d366`
+
+Both lanes read by name at 15:10 UTC, each equal to the sha named: `lane/draft-actions-2026-12-15` at
+`dfe03b2a4c6bf8b65539a57a6ad0dddbc9ea4c6c` (it holds `b1ac4bc75ecd`, `a3673553d4cd` and `3b22db599a88`) and
+`lane/dossier-ground-2026-12-14` at `090b021862850c59b9ee9d8855972d647e4c8b9a` (it holds `955cb83e0642` and
+`f1cbf44d8a93`). The merged tree's `tests/security` and `supabase` are equal, file for file, to batch two's pushed tip
+`0808aa11e4f1`: neither lane changes a file under either.
+
+| n | lane | sha merged | merge commit | collisions, each settled |
+|---|---|---|---|---|
+| 5 | the draft's actions, `lane/draft-actions-2026-12-15` (DRAFT ACTIONS 4 unit 3: the saved page's head strip leaves in read mode; DRAFT ACTIONS 5: the box and its ribbon keep one spot; unit 2a, the phase's chip in the bar in read mode) | `dfe03b2a4c6bf8b65539a57a6ad0dddbc9ea4c6c` | `e4a66ee74b3e141204330338b1e602b25cf58595` | NONE: git's own merge, the tree equal to `git merge-tree`'s (`557f836ab168`) |
+| 6 | the ground, `lane/dossier-ground-2026-12-14` (DOSSIER GROUND 6: unit A, the dark bar no longer sticks or floats; unit B, one sheet, one outline, the bar the sheet's dark head) | `090b021862850c59b9ee9d8855972d647e4c8b9a` | `f27979333f96f4726fee8f6b1df3d90d52fa8782` | FOUR, THE SAME FOUR FILES FIFTH JOIN C 1 MET, settled as the chair ruled (its message of 10:29 UTC, point 5 (f) of the history plan below): below. `src/components/OutputContainer.jsx` and `e2e/dossier-bookmarks-box.spec.js`: git's own merge of both lanes' lines, no conflict |
+
+THE SETTLEMENTS, OLD BESIDE NEW (the start file's (d) and (e); the chair's ruling of the bar's meeting):
+- `src/components/generate/WizardOutputToolbar.jsx` (the draft actions' form). THREE HUNKS. The imports: OLD (draft
+  actions) the React hooks import and `HEADER_H` in the theme import; OLD (ground) `lazy, Suspense` and `GOLD`, `FS` in
+  the theme import; NEW `{ INK, INK_DEEP, MUTED, PARCH, sans, serif_, SP }` and no React import. The body's head: OLD
+  (draft actions) the hide-on-scroll flag and its scroll effect; OLD (ground) the overflow menu's flag and ref (the
+  menu the draft actions took out); NEW neither. The bar's position: OLD (draft actions) `position: 'sticky'` under the
+  header with the phone's hide; NEW the ground's unit A, `position: 'relative', zIndex: 40` with its comment. With them
+  out, as nothing else reads them: the `HEADER_SEAM_PX` constant and its three comment lines, the `isMobile` prop. The
+  ground's `BAR_GROUND` line and its fade (merged by git) and its doc lines stand. The merged file is the draft
+  actions' tip plus the ground's fade and unit A alone (read by `git diff` against that tip).
+- `tests/components/arrowHeader.test.jsx` (one hunk) and `tests/ui/wizardOutputToolbar.test.jsx` (two hunks): the
+  ground's re-aims to the bar in flow, hunk by hunk; the draft actions' own lines outside the hunks kept.
+- `tests/components/publicChromeFloor.census.test.js`, the bar's row, A CENSUS'S FIGURE: the ground's label ("at the
+  dossier's head"), the figure the merged tree's own measure `chrome: 0` (the ground's side said 1). Green after.
+
+The outline generator's check at merge 6: OK, 9 outlines (15:11 UTC).
+
+READ ON THE MERGED TREE (13 files by name, 15:12 UTC: every test file the batch changes, with the draft's actions and
+row and the floating panel): 183 of 187 green. FOUR RED, NONE OF THE SECURITY FOLDER, NEITHER CURED:
+`tests/ui/frameFloatingPanel.test.jsx` 3 cases, the meeting's red of form on this branch since batch one (T-52 point 2
+(as) (i)); and `tests/ui/dossierBookmarks.test.jsx` 1 case ("the card's line: the class, its paper the ground's ..."),
+which pins the card's line in `OutputContainer.jsx` where the ground's unit B put `ref={handSheetDark}`: RED ON THE
+GROUND'S OWN TIP `090b02186285` ALONE (a scratch worktree outside the repository, the lock file equal; 15:14 UTC), the
+lane's own fault of form, named, not cured. `e2e/draft-bar-pin.spec.js` (T-52 point 2 (as) (ii)) not run here.
+
+THE SECURITY FOLDER WHOLE, BY NAME, ONCE, AT MERGE 6 (234 files, 15:17 to 15:43 UTC): 230 green, 1 skipped, 3 red,
+2,893 of 2,897 cases green: the join's own two (`houseDescReadCensus` 1, `playerFilesAtRest` 1) AND
+`sessionNoticesReadThePage` 1, the case of the same shape (one of the two that JOIN WAIT 1 builds the wait of). THE
+START FILE'S (c): its file ALONE at the tip three times, 15:44 to 15:45 UTC: GREEN 3 OF 3 (3 of 3 cases each).
+THE FOLDER WHOLE ONCE MORE, BY NAME, THE RUNNER HELD TO ONE WORKER (its own `--maxWorkers=1`; no test changed, skipped
+or given more time), 15:45 to 16:51 UTC: 231 green, 1 skipped, 2 red, 2,894 of 2,897 cases green: THE JOIN'S OWN TWO
+ALONE; `sessionNoticesReadThePage` GREEN. GREEN ALONE 3 OF 3 AND GREEN IN THAT WHOLE RUN: the case's own wait under
+load (the start file's (c)); THE BATCH IS PUSHED and the case is named to the chair by its label. NO SECURITY CASE GREEN
+AT THE BASE IS RED AT THIS TIP UNDER ONE WORKER. Its particulars beyond the label: none in this file.
+
+COLLISIONS SETTLED BY THIS SEAT UNDER THE START FILE'S (d) IN THIS BATCH: four, in one merge (merge 6), the files above.
+
+
 ## FOR THE OWNER'S SIGNING (none taken; the join's lists stand whole)
 
 | File | Old (the base) | New (this tip) | Brought by |
@@ -175,7 +234,7 @@ of T-51 took away (the ground's `e2e/dossier-bar-scrolls.spec.js` reads the bar 
 - Batch two's order (N-96 (b), the order of work): the draft actions' newer tip first (it meets this branch with no
   conflict), then the ground's, so that the one collision is met once, in merge 4. Either order meets the same file.
 
-## RESUME PLAN (FIFTH JOIN C 1 STOPPED AT THE LINE, 11:34 UTC on 2026-12-15, by the chair's message; a successor ON ANOTHER ACCOUNT starts here alone)
+## FIFTH JOIN C 1'S RESUME PLAN, HISTORY (carried out by FIFTH JOIN C 2: its point 4 is batch three made again, above; FIFTH JOIN C 1 STOPPED AT THE LINE, 11:34 UTC on 2026-12-15, by the chair's message; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Read COMMON-TWENTIETH.md and `prompts/START-JOIN-LOOK-FIRST.txt` on the chair's record (`lane/chair-2026-11-08`)
    whole, then T-49 points 12 and 13, T-50 and T-51 of `CHAIR-HANDOFF-TWENTIETH.md` (T-51 the newest at this stop), and
@@ -232,3 +291,25 @@ of T-51 took away (the ground's `e2e/dossier-bar-scrolls.spec.js` reads the bar 
 6. FOR A BUILDER, NOT CURED HERE: `tests/ui/frameFloatingPanel.test.jsx` 3 cases (a meeting's red of form brought by
    merge 1, on the remote since batch one); `e2e/draft-bar-pin.spec.js` (the bar's pin the owner's word took away); the
    lanes' own moved figures in the signing list above.
+
+## RESUME PLAN (FIFTH JOIN C 2, current at its push; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Read on the chair's record (`lane/chair-2026-11-08`): `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md`,
+   `prompts/START-SUCCESSOR.txt` and `prompts/START-JOIN-LOOK-FIRST.txt` beside it, whole; then T-49 point 12, T-51
+   point 1 (b) and T-52 (point 2 (aq), (as); point 4 (a)) of `CHAIR-HANDOFF-TWENTIETH.md`; then the twenty-first
+   chair's file `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` (X-1 and after) where it stands
+   (it did not stand at 15:10 UTC on 2026-12-15). The chair is session_019yED1Q88q87QZZumdG6rAK unless a newer
+   seating message names another. A full clone (`git fetch --unshallow origin`), `npm ci`.
+2. PUSHED on `lane/fifth-join-c-2026-12-15`: the base `997fec6966c6`; batch one (merges 1, 2), batch two (merges 3,
+   4), BATCH THREE MADE AGAIN (merges 5, 6, above), its tip read: the security folder the join's own two and
+   `sessionNoticesReadThePage` (the case of the same shape) as the section above says.
+3. OWED AT THIS TIP, FIRST: `tests/lint` and `tests/design` whole, by name, against batch two's 76 red titles (equal
+   messages compared one for one), and the first paint's three figures by a fresh `npm run build` (the reading of
+   `tests/build/vendorPdfLazy.test.js`'s own functions, as in batch one) beside batch two's 1,308,433 / 411,568 /
+   344,680. Not yet read at this push; read next, in the background, and written here.
+4. NEXT, ONLY AS THE CHAIR NAMES IT BY MESSAGE: the first merge of the next batch is `lane/join-wait-2026-12-15` (JOIN
+   WAIT 1: the two cases' own wait) at the sha the chair names; then the later tips of the draft actions' and the
+   ground's lanes as named. Each merge at the sha named and at no other; one security run whole by name at the batch's
+   tip; push by `git push origin HEAD:refs/heads/lane/fifth-join-c-2026-12-15`; one line to the chair; END THE TURN.
+5. NOT CURED HERE, FOR A BUILDER: `tests/ui/frameFloatingPanel.test.jsx` 3 cases; `tests/ui/dossierBookmarks.test.jsx`
+   1 case (the ground's own); `e2e/draft-bar-pin.spec.js`; the moved figures in the signing list above.
