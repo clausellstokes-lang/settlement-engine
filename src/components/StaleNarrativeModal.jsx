@@ -119,11 +119,14 @@ export default function StaleNarrativeModal({
             type="button"
             onClick={onRegenerate}
             aria-label={t('staleNarrative.regenerateTitle')}
+            className="sf-blot"
             style={{
               display: 'flex', alignItems: 'center', gap: 10,
               padding: '10px 12px',
-              background: GOLD,
-              border: `1px solid ${GOLD_DEEP}`,
+              // THE INK BLOTS (LOOK BUTTONS 1, U7): the main action's gold, a blot once the late sheet arrives
+              '--blot-ink': GOLD,
+              background: `var(--blot-fill, ${GOLD})`,
+              border: `1px solid var(--blot-line, ${GOLD_DEEP})`,
               color: INK, fontFamily: sans,
               cursor: 'pointer', textAlign: 'left',
             }}
@@ -142,12 +145,15 @@ export default function StaleNarrativeModal({
             type="button"
             onClick={onClose}
             aria-label={t('staleNarrative.continueTitle')}
+            className="sf-blot"
             style={{
               display: 'flex', alignItems: 'center', gap: 10,
               padding: '10px 12px',
-              background: CARD,
-              border: `1px solid ${BORDER}`,
-              color: SECOND, fontFamily: sans,
+              // THE INK BLOTS (LOOK BUTTONS 1, U7): an ordinary action, the sepia ink and its words
+              '--blot-ink': 'var(--oc-btn-blotsepia)',
+              background: 'var(--blot-fill, var(--oc-btn-blotsepia))',
+              border: '1px solid var(--blot-line, var(--oc-btn-blotsepia))',
+              color: 'var(--oc-btn-blotsepiaink)', fontFamily: sans,
               cursor: 'pointer', textAlign: 'left',
             }}
           >

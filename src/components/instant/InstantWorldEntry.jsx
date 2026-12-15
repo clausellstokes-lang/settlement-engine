@@ -232,9 +232,8 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
             onClick={handleGenerate}
             data-testid="instant-world-generate"
             style={{
+              // THE INK BLOTS (U7): the shared gold blot (its gradient, white words and borderless box given up)
               padding: isMobile ? `${SP.lg}px 0` : `${SP.md}px 0`,
-              background: `linear-gradient(135deg, ${GOLD} 0%, #b8860b 100%)`,
-              color: swatch.white, border: 'none',
               fontFamily: serif_, fontSize: isMobile ? 20 : FS.xl, fontWeight: 600,
             }}
           >

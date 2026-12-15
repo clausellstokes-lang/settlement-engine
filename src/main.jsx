@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { IconBlotContext } from './components/primitives/IconBlotContext.js';
 import './index.css';
 import './styles/a11y.css';
 // THE ORGANIC CRAFT layer (pure CSS — the primitive classes + the generated
@@ -177,7 +178,8 @@ export class ErrorBoundary extends Component {
 ReactDOM.createRoot(document.getElementById('root')).render(
   <ErrorBoundary>
     <OperatorMessagesProvider>
-      <App />
+      {/* THE INK BLOTS (U7): the shared icon buttons drawn as blots, by opt-in; the sign-in pop-up and the map opt out */}
+      <IconBlotContext.Provider value={true}><App /></IconBlotContext.Provider>
       <StaleDeployNotice />
     </OperatorMessagesProvider>
   </ErrorBoundary>,

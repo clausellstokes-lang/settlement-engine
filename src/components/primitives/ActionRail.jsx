@@ -19,7 +19,7 @@
  */
 
 import { useState } from 'react';
-import { FS, swatch, GOLD_DEEP, INK, CARD, BORDER, PARCH, launchSkin } from '../theme.js';
+import { FS, swatch, GOLD_DEEP, CARD, BORDER, PARCH, launchSkin } from '../theme.js';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import Card from './Card.jsx';
 import LaunchGatedExport from './LaunchGatedExport.jsx';
@@ -118,6 +118,7 @@ function ActionRow({ item, launch = false, 'aria-describedby': gateDescribedBy, 
       aria-label={item.label}
       aria-describedby={describedBy}
       data-skin={launch ? 'launch' : undefined}
+      className={launch ? undefined : 'sf-blot sf-blot--full'}
       {...gateProps}
       title={item.disabled && item.disabledReason ? item.disabledReason : item.label}
       style={{
@@ -126,9 +127,14 @@ function ActionRow({ item, launch = false, 'aria-describedby': gateDescribedBy, 
         // hairline rule only).
         display: 'flex', alignItems: 'flex-start',
         gap: 8, padding: '8px 10px',
-        background: tone.bg,
+        // THE INK BLOTS (U7): an action of the rail is a blot of its tone's ink once the late sheet arrives (it
+        // empties --blot-fill and --blot-line); the launch teaser keeps its skin as it stands.
+        ...(launch ? { background: tone.bg, border: `1px solid ${tone.border}` } : {
+          '--blot-ink': tone.bg,
+          background: `var(--blot-fill, ${tone.bg})`,
+          border: `1px solid var(--blot-line, ${tone.bg})`,
+        }),
         color: tone.fg,
-        border: `1px solid ${tone.border}`,
         fontSize: FS.sm, fontWeight: 700,
         fontFamily: 'system-ui, -apple-system, sans-serif',
         textAlign: 'left',
@@ -184,4 +190,4 @@ function ActionRow({ item, launch = false, 'aria-describedby': gateDescribedBy, 
 // secondary, palette border) — same families, routed through the ramp so no raw
 // color literal lands in the tree.
 const primaryTone   = { bg: GOLD_DEEP, fg: CARD, border: GOLD_DEEP };
-const secondaryTone = { bg: CARD,      fg: INK,  border: BORDER };
+const secondaryTone = { bg: 'var(--oc-btn-blotsepia)', fg: 'var(--oc-btn-blotsepiaink)', border: 'var(--oc-btn-blotsepia)' };

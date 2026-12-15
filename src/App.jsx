@@ -44,7 +44,7 @@ import FeatureErrorBoundary from './components/FeatureErrorBoundary.jsx';
 import Button from './components/primitives/Button.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
-import IconButton from './components/primitives/IconButton.jsx';
+import IconButton, { IconBlotContext } from './components/primitives/IconButton.jsx';
 // The route→component registry + shared Loading live in AppViews (extracted so
 // the shell stays legible; the view table has one home).
 import { AppViews, Loading } from './AppViews.jsx';
@@ -873,10 +873,10 @@ export default function App() {
           the AccountMenu's actions, an already-authed open is a no-op. */}
       {(authModalOpen || SIGNIN_ADDRESS_MODE[view]) && authTier === 'anon' && (
         <Suspense fallback={null}>
-          <AuthModal
+          <IconBlotContext.Provider value={false}><AuthModal
             onClose={() => setAuthModalOpen(false)}
             address={SIGNIN_ADDRESS_MODE[view] ? view : null}
-          />
+          /></IconBlotContext.Provider>
         </Suspense>
       )}
 
