@@ -90,7 +90,7 @@ differs from git's own merge in the settled files alone.
 | 8 | the notes' lane C (LOOK NOTES C 1), `lane/look-notes-c-2026-12-15` | `54b84000db0fd54ca3420c778b19b055e46f1a51` | `e587a462bf` | `rawColorLiteral`, 1,061 (this branch 1,062; the lane 1,120) |
 | 9 | the notes' lane B (LOOK NOTES B 1), `lane/look-notes-b-2026-12-15` | `0320b66a48c1cc6e7e2a0cb3ea340caa4fd679a2` | `d2d9dc7613` | `rawColorLiteral`, 1,057 (this branch 1,061; the lane 1,117) |
 | 10 | the edit face's lane (LOOK PANELS B 1 to 3, LOOK PANELS 1's parts beneath), `lane/look-panels-b-2026-12-15` | `d1b03b24ccd63f9f697873fc7bae953725ed4129` | `9e8aa941fd` | `rawColorLiteral`, 1,019 (this branch 1,057; the lane 1,083). `lucideTotality`, THE FROZEN REGISTER OF DIRECT IMPORTERS, A WALKER'S ROWS: both sides' removals (`FaithSection.jsx` out on this side; `ExportSheet.jsx` and `NarrativeArchivePanel.jsx` out with the lane, its LEFT note kept); none of the three merged files imports the icon set; green |
-| 11 | the shared parts' lane at LOOK PANELS 3's close, `lane/look-panels-2026-12-14` | `df5c4f810fe541c1b2b034c682eac35625644bf3` | `5b00cda51a`, HELD LOCAL, NOT PUSHED (a STOP, below) | `rawColorLiteral`, 1,009 (this branch 1,019; the lane 1,089) |
+| 11 | the shared parts' lane at LOOK PANELS 3's close, `lane/look-panels-2026-12-14` | `df5c4f810fe541c1b2b034c682eac35625644bf3` | `5b00cda51a`, ABANDONED, NEVER PUSHED (its STOP ruled by the chair, below) | `rawColorLiteral`, 1,009 (this branch 1,019; the lane 1,089) |
 
 ### SETTLEMENTS OLD BESIDE NEW (batch two)
 
@@ -112,6 +112,20 @@ Traditions stand rebuilt here and do not rise. People and Power are not rebuilt 
 A's), so the premise that the four tabs stand rebuilt at this tip holds for two. THE BATCH CUT BACK TO MERGE 10 (the
 local ref `hold/group-b-merge-11` keeps `5b00cda51a`, never pushed); a STOP sent to the chair by message at 10:46 UTC,
 the ruling asked in the batch's line.
+
+THE CHAIR'S RULING (its message of 10:48 UTC, BY MESSAGE ALONE, reaching this seat only after the stop at the line):
+MERGE 11 IS NOT MADE ON GROUP B'S BRANCH. A ceiling never rises at a merge (T-42 point 5 (a)); three of the lane's
+lines still rise there because People and Power are rebuilt in group A's lanes. The local merge is abandoned; nothing
+of it is pushed; no ceiling, pin or row is moved for it. THE PANELS' LANE GOES TO THE JOIN ITSELF: named to FIFTH JOIN
+13, to be merged after group A's switch lanes and this branch stand in the join, where the counter is read. FOR THAT
+JOINER, the figures (`tests/design/dossierDeviceCeilings.test.jsx`, the record's figure to the measure): ROSE AT MERGE
+11 AND NOT BEFORE IT: look-city owner power sizes 8 to 9; look-city owner npcs sizes 4 to 5; look-thorp owner npcs
+sizes 4 to 5. STANDING AT THE BASE ALREADY (and at merge 10): look-city players at rest economics boxes 63 to 64 and
+pills 206 to 207; look-city players at rest power boxes 30 to 31; look-thorp players at rest economics boxes 9 to 10;
+look-thorp players at rest power boxes 16 to 17. NOT RISING AT MERGE 11: the lane's Crisis lines (look-city and
+look-thorp owner crisis sizes) and its Traditions line, those tabs standing rebuilt on this branch. THE LOCAL REF
+`hold/group-b-merge-11` WAS NOT DELETED: this seat's permission check refused `git branch -D` as destructive, and the
+refusal stands; the ref was never pushed and is lost with this container.
 
 ### BATCH TWO'S TIP `9e8aa941fd` (merges 7 to 10)
 
@@ -143,11 +157,22 @@ The chair's message at the line, BY MESSAGE ALONE (not on the record when it cam
 "STOP NOW, whatever you are in. A MERGE HALF MADE IS ABANDONED. A BATCH WHOSE RUN OF THE SECURITY FOLDER HAS NOT BEEN
 READ IS NOT PUSHED. PUSH AT ONCE WHAT HAS PASSED, by the hook and never around it. STATE WITH ITS RESUME PLAN, for a
 successor ON ANOTHER ACCOUNT. ONE LINE TO THE CHAIR: `<SEAT> STOPPED <full sha>`, and what lies local and unpushed.
-Then end your turn and start nothing new." No other word of the chair's reached this seat by message alone; this
-seat's own messages to the chair: the base (08:43 UTC), batch one's line (10:40 UTC), the STOP at merge 11 (10:46 UTC).
+Then end your turn and start nothing new." THE CHAIR'S OTHER MESSAGES TO THIS SEAT (queued 08:49 to 11:25 UTC, BY MESSAGE ALONE; they reached this seat only
+after the stop at the line, its turn not having ended between pushes), each in a line: (08:49) the panels' lane closed
+at `df5c4f810fe5`, its first paint over its ceiling listed to the one signing and holding no merge, the six device
+lines measured at the tip; (09:05) the world lane B at `fd7f8bd3e5ac` in place of `8eb7a81c`; (09:12) a batch may hold
+every merge left (T-51 point 1 (b)); (09:34) the world lane B at its close `03fda89aea5d` in place of `fd7f8bd3`, the
+lane whole; (09:58) the edit face's lane at `d1b03b24ccd6` in place of `f0fb6162`, the panels' lane staying at
+`df5c4f810fe5`; (10:32) the edit face's lane at its close `9201c8102e0269416c2b6d7487e128288973e9d8` in place of
+`d1b03b24` for the next batch, read and signed by the chair (its first paint, raw +16, gzip -13, Brotli +5, to the one
+signing); (10:48) the ruling on merge 11 above, and BATCH THREE named: the edit face's lane at its newer tip;
+(10:55, 10:57, 11:08, 11:15, 11:25) LOOK PANELS B 4's parts 5.1 to 5.5 on that lane, each read and signed by the chair
+(presentation alone; nothing under the security folder or `supabase`), the last naming `fde4b55d2188a1ae2f390dd6b46d8480c164e468`
+for batch three. This seat's own messages to the chair: the base (08:43 UTC), batch one's line (10:40 UTC), the STOP
+at merge 11 (10:46 UTC), the stopped line (11:35 UTC).
 
-LOCAL AND UNPUSHED: merge 11 alone (`5b00cda51a`, on the local ref `hold/group-b-merge-11`), held by its STOP; it is
-lost with this container, and a successor remakes it from the table in minutes if the chair rules it in.
+LOCAL AND UNPUSHED: nothing that stands. Merge 11 is abandoned by the chair's ruling (its local ref above, never
+pushed).
 
 ## RESUME PLAN (FIFTH JOIN B 2; written at the line; a successor ON ANOTHER ACCOUNT starts here alone)
 
@@ -161,15 +186,14 @@ lost with this container, and a successor remakes it from the table in minutes i
    files and 67 red titles (red files run at the base in a scratch worktree outside the repository); first paint
    (`npm run build`, then `VERIFY_DIST=1` with `tests/build/vendorPdfLazy.test.js`) beside batch one's 1,307,935 /
    411,460 / 344,646; the edge guard by name.
-4. MADE AND NOT PUSHED: merge 11, `lane/look-panels-2026-12-14` at `df5c4f810fe541c1b2b034c682eac35625644bf3`, ONLY AS
-   THE CHAIR RULES its STOP (the three ROSE lines above). TO REMAKE IT upon this branch's tip: `git merge --no-ff
-   df5c4f810fe5`; ONE collision, `tests/lint/rawColorLiteral.test.js`: keep this branch's line, take the lane's one new
-   note (LOOK PANELS 2 part 3, 1,099 to 1,089) into its history, and set BUDGET to the walk's own measure (1,009 at
-   `5b00cda51a`; read it again by running the file); `SettlementDetail.jsx` merges by git in separate hunks. Then the
-   devices' counter by name: the three ROSE lines named above are the stop.
-5. NAMED TO THIS SEAT AND NOT MERGED: merge 11's lane above, nothing else. Later tips of lanes already merged come only
-   by the chair's naming (each lane's remote tip moved past the sha merged here: the panels lanes are building).
-6. The method for any later merge: `git merge-tree` first; numbered on from 11 (or 12 if 11 is made), subject `group B
+4. NOT MADE HERE, BY THE CHAIR'S RULING: `lane/look-panels-2026-12-14` (at `df5c4f810fe5`) goes to the join itself
+   (FIFTH JOIN 13), after group A's switch lanes and this branch; the device counter's figures for that joiner are in
+   THE STOP AT MERGE 11 above. Do not remake merge 11 on this branch.
+5. NAMED TO THIS SEAT AND NOT MERGED, BATCH THREE (the chair's messages of 10:48 to 11:25 UTC): `lane/look-panels-b-2026-12-15`
+   at `fde4b55d2188a1ae2f390dd6b46d8480c164e468` (LOOK PANELS B 3's close and LOOK PANELS B 4's parts 5.1 to 5.5 above
+   the `d1b03b24ccd6` merged at merge 10), merged as merge 11 of this branch, ONLY at that sha or at a later one the
+   chair names; read the tip by name first. Then its one security run, then lint and design, then the push.
+6. The method for any later merge: `git merge-tree` first; numbered on from 11, subject `group B
    merge <n>: <lane> at <sha>`; collisions by class (a ratchet's stored figure to the merged tree's own measure, never
    raised; a walker's or registry's rows, both sides' rows and both sides' removals; a case re-aimed by two lanes, both
    re-aims; the id form's ruled bytes; a pin or ceiling not taken, listed); a collision under the security folder,
