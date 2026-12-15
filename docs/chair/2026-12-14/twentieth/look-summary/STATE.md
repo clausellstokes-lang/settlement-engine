@@ -243,12 +243,25 @@ stored `dossier-desk` sample against `organic.css`'s arrival rule, a file this l
 whole: 26 files red; the 13 not plainly on the join's list run at the base worktree read the same counts but one,
 `nameListColumns.walker` (green at the base), cured by its two rows above and green. Every other red is the join's.
 
+## THE CLOSE OF LOOK SUMMARY 2 (01:36 to 01:52 UTC on 2026-12-15, at `a68e46fe`)
+
+`tests/lint` whole: 25 files red (57 cases), one fewer than at LOOK SUMMARY 1's close; NONE names a file of this lane (the
+plotHooks lines in `ledgerCitationIntegrity` are earlier records citing the domain file `plotHooks.js`, untouched).
+`tests/design` whole: 8 reds in 5 files, exactly LOOK SUMMARY 1's close list (`deepCraftKillList` 2,
+`dossierDeviceCeilings` 1, `organicHousesTowns` 2, `organicPeopleTowns` 2, `organicSamples` 1). Closed at its line (by
+its own estimate), the Crisis not begun: it could not close whole inside the line (LOOK-ALL-COMMON point I.2).
+
 ## NOT BUILT, BY NAME
 
-The Crisis, Guidance (surfaces 4 and 5): LOOK SUMMARY 2's, in that order. Foundations' pictures: pushed (three, the new form only). Plot Hooks' pictures: pushed (three, the new form only).
+The Crisis, Guidance (surfaces 4 and 5): NOT BEGUN, the next seat's, in that order. Foundations' pictures: pushed (three, the new form only). Plot Hooks' pictures: pushed (three, the new form only).
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
+0. LOOK SUMMARY 2 closed at `a68e46fe` plus this STATE: the Overview, Plot Hooks and Foundations are built and pushed
+   with their pictures. YOUR WORK: the Crisis (`CrisisTab.jsx`, a born town in a crisis; the tab stands only on the
+   maker's page, `hasCrisisTab` in `OutputContainer.jsx`), then Guidance (`DMCompassTab.jsx`, the maker's alone). Your
+   base figures are the ones above (N-96 (d)); `openingPanelsReadThePage` has one arm that is red by timing in a fresh
+   worktree (see SURFACE 3): run it in the checkout.
 1. Read, on the chair's record (`lane/chair-2026-11-08`): `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md`,
    `prompts/LOOK-ALL-COMMON.txt`, `prompts/START-LOOK-SUMMARY-1.txt`, then every entry of `CHAIR-HANDOFF-TWENTIETH.md`
    after T-21 that names LOOK SUMMARY or this lane (T-25 and the chair's read of 23:25 UTC: the Overview READ AND
