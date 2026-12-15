@@ -101,14 +101,45 @@ run and restored, the sha256 equal; seven of seven after. PLANT: the campaign co
 case red (with the two cases that name the field by its head); out, the sha256 equal. Each routed tab prints one head,
 fewer than four, so the frame makes no list for it (R9, not this lane's to change).
 
+## UNIT 5, THE CLOSE (written 04:40 UTC): STOPPED AT THE FIRST PAINT
+
+- `tests/lint` whole, once, at `b7766fe0d`: 241 files, 3,490 cases, 65 red in 31 files, 16 skipped. NONE IS THIS LANE'S: no
+  red names a file this lane touched (the one red that names `Devices.jsx` is the prose numerals' baseline at its line 187,
+  `{margin}`, which this lane's edit near line 485 neither touches nor moves), and the walkers a new test file could move
+  (negative anchors, anti-vacuity, the mutation manifest, the raw button baseline) name other files.
+- `tests/design` whole, once: 45 files, 414 cases, 8 red in 5 files. THIS LANE'S: the four notes cells of the device
+  ceilings, which FELL (listed under unit 2 for the one signing, not taken). The rest are not this lane's: the kill list's
+  corner and shadow counts, the houses' and the people's sample towns (two each), and the samples' drift guard (the arrival
+  motion's sheet).
+- THE FIRST PAINT'S THREE FIGURES (the entry's static closure by `tests/build/vendorPdfLazy.test.js`'s own walk; raw, gzip
+  9, brotli 11), the base and the tip each built in the same scratch worktree outside the tree, the tip also in the tree
+  itself with the same figures: BASE `f6977b1` raw 1,307,895, gzip 411,429, brotli 344,409; TIP `b7766fe0d` raw 1,307,895,
+  gzip 411,420 (down 9), brotli 344,469 (UP 60). Seven of the eight files are byte-identical; the entry differs at equal
+  length and is byte-identical once the hashed chunk names are stripped: 185 of its 440 lazy chunk names moved (the kit's
+  chunk and every chunk whose name hashes over it). A COMPRESSED RISE FROM NAMES ALONE: KEPT STOP 4 (T-25 point 3, a rise
+  of a compressed figure stays a stop). SENT TO THE CHAIR with one proposal: sign it as T-25 point 3 signs a raw rise of
+  names (no code of the first paint moved; raw equal; gzip falling). Nothing is pinned to it on this tree: the closure's
+  pins in that file stand below the base already.
+- The focus ring's corner (unit 3's find): RULED by the chair (T-43 point 4 (d)): the site's mark of focus, a named
+  difference from the mock; nothing changed.
+
+FOR THE OWNER: no word changed on any face; nothing to strike.
+
+NOT BUILT, BY NAME: nothing of the tab. The first paint's figures wait on the chair's word (above).
+
 ## RESUME PLAN (a successor on another account starts here alone)
 
 1. Read COMMON-TWENTIETH.md, LOOK-ALL-COMMON.txt (but its I.3), START-LOOK-NOTES-1.txt (surface 1 alone) and this
    seat's start file on the record; then the chair's T-21, T-24 point 5, T-25, T-31, T-32 points 3 and 4, T-34 point 3
    (e), T-36 point 7 (d), T-37 to T-41 and every later entry naming this seat.
 2. Before each unit: `git ls-remote origin refs/heads/lane/look-notes-2026-12-14`; if it exists, stop.
-3. Units 2 (the tab), 3 (pictures and table) and 4 (the heads' addresses) are pushed. Unit left: 5 (the close:
-   `tests/lint` and `tests/design` whole, the first paint's three figures old and new, STATE whole).
+3. Units 1 to 4 are pushed; unit 5 is run and STOPPED at the first paint's brotli rise (above), sent to the chair. A
+   successor reads the chair's ruling on it in the record (the entries after T-43 naming this seat): signed, it writes the
+   three figures under FOR THE ONE SIGNING and closes with `LOOK NOTES C 1 BUILT <sha>`; refused, the cheapest cure the
+   chair names (no code of the first paint moved, so the rise is the hashed names' alone).
 4. A browser case runs through a scratch config outside the tree: testDir the tree's `e2e`, baseURL
    `http://localhost:5173` with `npm run dev -- --mode e2e --port 5173 --strictPort` up, the browser
    `/opt/pw-browsers/chromium`, traces off. Create's hero is `section[aria-label="Make a settlement"]` on this tree.
+5. The first paint's figures: `npm run build` in a worktree outside the tree (`node_modules` linked), then the entry's
+   static closure from `dist/index.html`, summed raw, gzip level 9 and brotli quality 11 (the walk of
+   `tests/build/vendorPdfLazy.test.js`).
