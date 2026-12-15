@@ -294,11 +294,10 @@ export default function EditableInline({
             transition: 'opacity 0.15s',
           }}
           className="editable-pencil"
-        >
-          ✎
-        </span>
+        />
       )}
       <style>{`
+        .editable-pencil::after { content: '\\270E'; }
         [role="button"]:hover > .editable-pencil,
         [role="button"]:focus-visible > .editable-pencil {
           opacity: 1;

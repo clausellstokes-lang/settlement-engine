@@ -352,6 +352,9 @@ export function hiddenPowerNamesOf(settlement) {
     // strips the blank class the mask's forms use (NON_BLANK_NAME). 217 :: _gallery_power_name states the same rule.
     const name = factionDisplayNameOf(power);
     if (name) names.add(name);
+    // 217 (13; SERVER-VEIL 18, FORMER): a name a hidden power carried before its maker renamed it is hidden with it, each
+    // entry of the row's earlier names read as a name is (powerRefName's rule); 217 :: _gallery_hidden_power_names alike
+    for (const earlier of arrayOf(power.formerNames)) { const n = powerRefName(earlier); if (n) names.add(n); }
   }
   return [...names];
 }
@@ -363,6 +366,19 @@ export function hiddenPowerNamesOf(settlement) {
  * @param {unknown} ref @returns {string}
  */
 const powerRefName = (ref) => factionDisplayNameOf({ faction: ref });
+
+/**
+ * THE NAMES AS THE MASK READS THEM (217 (19b) twin: `_gallery_door_spelt_names`; SERVER-VEIL 29): the names, then each name
+ * with '_' written as ' ' (events/mutateHelpers.js :: labelFromTarget's spelling) where that differs and is no name already,
+ * once each, in the names' order. ONE list, handed to the record's mask, the cards' mask and the ids' decision alike; never
+ * to a row's drop by name, never to the log's mask.
+ * @param {string[]} names @returns {string[]}
+ */
+export function doorSpeltNames(names) {
+  const out = [...names];
+  for (const n of names) { const d = n.replaceAll('_', ' '); if (!out.includes(d)) out.push(d); }
+  return out;
+}
 
 /**
  * The ids of the record's veiled faces: a house record stamped true or not stamped.
@@ -432,7 +448,7 @@ function maskProse(prose, names) {
 }
 
 /** @param {string} a @param {string} b @returns {number} longest first, then by code point (216's order) */
-const longestFirst = (a, b) => {
+export const longestFirst = (/** @type {string} */ a, /** @type {string} */ b) => {
   const [x, y] = [[...a], [...b]];
   if (x.length !== y.length) return y.length - x.length;
   for (let i = 0; i < x.length; i += 1) {
@@ -479,13 +495,13 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   for (const name of hidden) publicNames.delete(name); // a name a hidden row also carries is not a public power's
   const global = maskForms(hidden);
   const raws = Array.isArray(rawEntries) ? rawEntries.slice(-50).filter(isPlainRow) : [];
-  return chronicle.map((entry, i) => {
+  return unseenCaptureIds(chronicle.map((entry, i) => {
     const ev = isPlainRow(raws[i]) && isPlainRow(raws[i].event) ? /** @type {Record<string, unknown>} */ (raws[i].event) : null;
     const ref = ev && typeof ev.type === 'string' && POWER_EVENT_TYPES.includes(ev.type) ? powerRefName(ev.targetId) : ''; // B0: the target read as a name is
     const target = ref && !publicNames.has(ref) ? ref : null;
     const forms = target === null ? global : maskForms([...hidden, target]);
     return forms.length ? maskHiddenNames(entry, forms) : entry;
-  });
+  }), hidden); // 217 (10): last, a captured hidden power's minted ids (unseenCaptureIds.js)
 }
 
 /**
@@ -496,17 +512,12 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
 function publicVeilPass(pub, hiddenNames, veiledIds) {
   const veiled = new Set(veiledIds);
   if (veiled.size && Array.isArray(pub.relationships)) {
-    pub.relationships = pub.relationships.map((tie) => {
-      if (!tie || typeof tie !== 'object' || Array.isArray(tie)) return tie;
-      const out = { ...tie };
-      if (veiled.has(String(out.from))) delete out.npc1Role;
-      if (veiled.has(String(out.to))) delete out.npc2Role; if (veiled.has(String(out.from)) || veiled.has(String(out.to))) { delete out.description; delete out.tension; } // CL-5: a tie with a withheld end is served without its description and its tension (214's twin, row for row)
-      return out;
-    });
+    // 217 (20; ROW T): a tie with a withheld end is withheld whole (CL-5 cut its sentences here); every other tie as before
+    pub.relationships = pub.relationships.filter((tie) => !(tie && typeof tie === 'object' && !Array.isArray(tie) && (veiled.has(String(/** @type {Record<string, unknown>} */ (tie).from)) || veiled.has(String(/** @type {Record<string, unknown>} */ (tie).to)))));
   }
   /** @param {unknown} v @returns {v is Record<string, unknown>} */
-  const isRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v); const lead = pub.prominentRelationship; if (veiled.size && isRow(lead)) { const withheld = new Set(arrayOf(pub.npcs).filter((c) => isRow(c) && veiled.has(String(c.id)) && typeof c.name === 'string').map((c) => /** @type {Record<string, unknown>} */ (c).name)); if (withheld.has(lead.npc1) || withheld.has(lead.npc2)) { const { full: _full, phrasing: _phrasing, tension: _tension, ...rest } = lead; pub.prominentRelationship = rest; } } // CL-5b: the relationship the page leads with, where it has a withheld end, is served without its prose (214's twin)
-  const ps = pub.powerStructure;
+  const isRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v); const lead = pub.prominentRelationship; if (veiled.size && isRow(lead)) { const withheld = new Set(arrayOf(pub.npcs).filter((c) => isRow(c) && veiled.has(String(c.id)) && typeof c.name === 'string').map((c) => /** @type {Record<string, unknown>} */ (c).name)); if (withheld.has(lead.npc1) || withheld.has(lead.npc2)) delete pub.prominentRelationship; } // CL-5b, 217 (20; ROW T): the relationship the page leads with, where it has a withheld end, is withheld whole (217's twin)
+  let ps = pub.powerStructure;
   // 208 twin (ALLEGIANCE-CAR2, J-20, the chair's ruling of 2026-11-08 ~23:47 UTC): THE HALL'S HOLD IS DM-ONLY. The
   // capture state is derived from the ruling three's HIDDEN allegiances (domain/people/hallCapture.js), so on a public
   // page it would name what the veil hides: the state leaves the power structure, the governing row's seed leaves every
@@ -515,7 +526,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   // the SQL's root branch in _gallery_sanitize_public_json (208).
   if (isRow(ps)) {
     delete ps.criminalCaptureState;
-    if (Array.isArray(ps.factions)) ps.factions = ps.factions.map((/** @type {Record<string, unknown>} */ f) => { if (!isRow(f)) return f; const veiled = isVeiledPower(f); const drop = (/** @type {string} */ k) => k === 'captureState' || (veiled && k === 'modifier'); const niche = (/** @type {string} */ k, /** @type {unknown} */ v) => veiled && k === 'contestsNiche' && typeof v === 'string' && v !== ''; return Object.entries(f).some(([k, v]) => drop(k) || niche(k, v)) ? Object.fromEntries(Object.entries(f).filter(([k]) => !drop(k)).map(([k, v]) => [k, niche(k, v) ? true : v])) : f; }); // D-10b(i): a power the veil classes as veiled is served without its character word, and with the presence of its contested niche alone (not the name); 214's twin
+    if (Array.isArray(ps.factions)) ps.factions = ps.factions.map((/** @type {Record<string, unknown>} */ f) => { if (!isRow(f)) return f; const veiled = isVeiledPower(f); const drop = (/** @type {string} */ k) => k === 'captureState' || k === 'formerNames' || (veiled && k === 'modifier'); const niche = (/** @type {string} */ k, /** @type {unknown} */ v) => veiled && k === 'contestsNiche' && typeof v === 'string' && v !== ''; return Object.entries(f).some(([k, v]) => drop(k) || niche(k, v)) ? Object.fromEntries(Object.entries(f).filter(([k]) => !drop(k)).map(([k, v]) => [k, niche(k, v) ? true : v])) : f; }); // D-10b(i): a power the veil classes as veiled is served without its character word, and with the presence of its contested niche alone (not the name); 214's twin
     if (Array.isArray(ps.factionRelationships)) ps.factionRelationships = ps.factionRelationships.filter((/** @type {Record<string, unknown>} */ r) => !(isRow(r) && (Object.hasOwn(r, 'captureState') || r.type === 'corrupted')));
   }
   /** @type {Set<unknown>} */
@@ -525,6 +536,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   if (isRow(ps) && Array.isArray(ps.factions)) {
     ps.factions = ps.factions.filter((f) => !(isRow(f) && (f.hidden === true || hidden.has(factionDisplayNameOf(f)))));
   }
+  pub = keptRefsOnly(pub); ps = pub.powerStructure; // SERVER-VEIL 10 (H): a token whose id the record does not keep is its display half, before the mask (217's twin)
   if (!hiddenNames.length) return pub;
   /** @param {unknown[]} list a conflicts array of the public JSON (the caller checked Array.isArray) */
   const dropConflicts = (list) => list.filter((c) => !(isRow(c) && Array.isArray(c.parties) && c.parties.some((p) => hidden.has(powerRefName(p)))));
@@ -539,7 +551,8 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
     if (Array.isArray(pub[key])) pub[key] = pub[key].map(dropStakes);
     else if (isRow(pub[key])) pub[key] = dropStakes(pub[key]);
   }
-  return /** @type {Record<string, unknown>} */ (maskHiddenNames(pub, hiddenNames, true));
+  const forms = doorSpeltNames(hiddenNames); // 217 (19b): the names as the door spells them too, for the mask and the ids alike
+  return /** @type {Record<string, unknown>} */ (unseenCaptureIds(maskHiddenNames(pub, forms, true), forms, pub)); // 217 (10): last, a captured hidden power's minted ids
 }
 
 /**
@@ -652,6 +665,15 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
     // token, which is the lawful direction.
     delete clone.dmLayer;
     delete clone.decrees;
+    // 217 (19; SERVER-VEIL 29): no reader's record carries the powers' wants, the full share included (217 :: _gallery_dm_full_json alike)
+    if (isPlainRecord(clone.economicState)) delete clone.economicState.factionWants;
+    // 217 (13; SERVER-VEIL 18, the chair's E-69 point 2 (f)): a power's earlier names are the veil's own bookkeeping, served
+    // on no road, the full share included (217 :: _gallery_dm_full_json alike); no page prints them
+    const ps = clone.powerStructure;
+    if (ps && typeof ps === 'object' && Array.isArray(ps.factions)) {
+      ps.factions = ps.factions.map((/** @type {unknown} */ f) => (f && typeof f === 'object' && !Array.isArray(f) && Object.hasOwn(f, 'formerNames')
+        ? Object.fromEntries(Object.entries(f).filter(([k]) => k !== 'formerNames')) : f));
+    }
     // SEED POSTURE (099/121 → mirrored here, W-F8): a generation seed is CONFIDENTIAL in
     // every gallery view — even a DM-full share. The owner's opt-in reveals authored
     // DM-private content (secrets, hooks, compass); a seed replays the procedural output
@@ -743,6 +765,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
   for (const key of PUBLIC_TOPLEVEL_KEYS) {
     if (!Object.prototype.hasOwnProperty.call(src, key)) continue;
     const sanitized = sanitizePublicValue(src[key], [key]);
+    if (key === 'economicState' && isPlainRecord(sanitized)) delete sanitized.factionWants; // 217 (19; SERVER-VEIL 29): no reader's record carries the powers' wants
     if (sanitized !== undefined) clean[key] = sanitized;
   }
   if (Array.isArray(clean.npcs)) {
@@ -771,8 +794,15 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
       (settlement && typeof settlement === 'object' && !Array.isArray(settlement)) ? settlement : {}
     );
     const srcNpcs = Array.isArray(srcObj.npcs) ? srcObj.npcs : [];
+    // 217 (15; SERVER-VEIL 20, R13): A NAME THE TOWN HIDES IS HIDDEN IN A REVEALED PERSON'S FIELDS AS IN EVERY OTHER TEXT
+    // OF THE SERVED COPY; Reveal DM's exclusion reaches a whole share alone. Where the share is not full and an entry
+    // reveals a person, the source of a revealed person is masked by the record's hidden names, its minted ids read as
+    // 217 (10) reads them (217 :: _gallery_dm_full_unseen alike); every other share reads it as before.
+    const reveals = !full && Object.values(overrides).some((o) => o && typeof o === 'object' && o.revealDm === true);
+    const hiddenNames = reveals ? doorSpeltNames(hiddenPowerNamesOf(srcObj)) : []; // 217 (19b): as _gallery_dm_full_unseen reads them
     /** @type {Record<string, unknown>[]} */
-    const fullSource = deepClone(srcNpcs);
+    const fullSource = /** @type {Record<string, unknown>[]} */ (hiddenNames.length
+      ? unseenCaptureIds(maskHiddenNames(deepClone(srcNpcs), hiddenNames), hiddenNames, srcNpcs) : deepClone(srcNpcs));
     /** @type {Map<string, Record<string, unknown>>} */
     const fullByKey = new Map();
     for (const npc of fullSource) fullByKey.set(galleryMemberKey(npc), npc);
@@ -1074,3 +1104,5 @@ export function recordWithRoleTitlesFollowed(record) {
 }
 import { withPrintedFigures } from './printedFigures.js'; // FIGURES: at the end, so no cited line moves
 import { factionDisplayNameOf } from '../factionRefs.js'; // SERVER-VEIL 2: a power's name, the estate's one reader (at the end, so no cited line moves)
+import { keptRefsOnly } from './keptEntityRefs.js'; // SERVER-VEIL 10 (H): the references a served string may carry (at the end, so no cited line moves)
+import { unseenCaptureIds } from './unseenCaptureIds.js'; // 217 (10): a captured hidden power's minted ids (at the end, so no cited line moves)

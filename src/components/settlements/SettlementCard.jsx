@@ -31,6 +31,9 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+// THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
+// never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
+import { TIER_LABELS } from '../new/design.js';
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
 // stood here was NOT a cosmetic duplicate — it rendered `allied` in the canonical
@@ -259,6 +262,24 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // exists only in select mode: [tally?] settlement · tier · phase · standing · actions.
   const colCount = (selectMode ? 1 : 0) + (mobile ? 2 : 4) + 1;
 
+  // Destructive: quiet, separated by a scale-based gap. Named by its WORD (site defects B, section G, measured
+  // 2026-12-06: a bin drawn alone, its word only in the aria-label; no icon stands alone), in the danger ink the menu's
+  // "Record its destruction" wears. A FROZEN SAVE HAS IT TOO (the owner's order of 2026-12-14, N-145 point 7): the
+  // same control and its one confirming question; the hosted side lets its owner erase it (migration 179).
+  const canDelete = active || planInactive;
+  const deleteControl = (
+    <span style={{ marginLeft:SP.sm, display:'inline-flex', flexShrink:0 }}>
+      <Button variant="ghost" size="sm"
+        aria-label={`Delete ${s.name}`}
+        aria-pressed={deleteId === s.id}
+        disabled={!canDelete || mutationBlocks.deletion}
+        onClick={() => canDelete && setDeleteId(deleteId === s.id ? null : s.id)}
+        style={{ color:swatch.danger }}>
+        Delete
+      </Button>
+    </span>
+  );
+
   return (
     <>
       {/* Mouse-only convenience: keyboard/SR users open via the explicit "Open"
@@ -318,7 +339,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               which is the difference between collapsing a ledger and losing a column. */}
           {mobile && (
             <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS.sm, color:BODY }}>
-              <span style={{ textTransform:'capitalize' }}>{s.tier}</span>
+              <span style={{ textTransform:'capitalize' }}>{TIER_LABELS[s.tier] || s.tier}</span>
               <span aria-hidden="true" style={{ color:MUTED }}>·</span>
               {isCanon
                 ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
@@ -343,7 +364,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             <LivingWorldSignalRow model={signals} />
             {!active && (
               <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, background:GOLD_BG, padding:'2px 6px', display:'inline-flex', alignItems:'center', gap:4, fontWeight:700, alignSelf:'flex-start' }}>
-                Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}. Reactivate or export.
+                Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}. Reactivate, export or delete.
               </div>
             )}
             {/* AUDIT-2.2 — a failed read-only export is surfaced here (not silent). */}
@@ -360,7 +381,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                     column keeps its width. */}
                 <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => onNavigate?.('pricing')}
                   style={{ padding:'6px 10px', fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>
-                  Free a slot or upgrade
+                  Upgrade
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
               </div>
@@ -440,7 +461,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         {/* ── Tier (desktop; folded into the name cell on a phone) */}
         {!mobile && (
         <td style={LEDGER_CELL}>
-          <span style={{ fontSize:FS.sm, color:BODY, textTransform:'capitalize', whiteSpace:'nowrap' }}>{s.tier}</span>
+          <span style={{ fontSize:FS.sm, color:BODY, textTransform:'capitalize', whiteSpace:'nowrap' }}>{TIER_LABELS[s.tier] || s.tier}</span>
         </td>
         )}
 
@@ -513,11 +534,11 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   disabled={exportBusy}
                   busy={exportBusy}
                   icon={<FileText size={12}/>}
-                  title="Export this settlement as a PDF."
                 >
                   {exportBusy ? 'Exporting…' : 'Export PDF'}
                 </Button>
               </LaunchGatedExport>
+              {deleteControl}
             </>
           ) : (
             <>
@@ -556,7 +577,6 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                       {!isCanon ? (
                         <Button variant="ghost" fullWidth onClick={() => { onCanonize?.(s); setMenuOpen(false); }}
                           icon={<BookMarked size={13} color={GOLD}/>}
-                          title="Canonize: lock names and start the campaign timeline"
                           style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
                           Canonize
                         </Button>
@@ -599,7 +619,6 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                           {canManageCampaigns && campaigns.length === 0 && (
                             <Button variant="ghost" fullWidth onClick={() => { setMenuOpen(false); onCreateCampaign?.(); }}
                               icon={<ArrowRight size={13} color={GOLD}/>}
-                              title="Create a campaign to organize this settlement"
                               style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
                               Create a campaign
                             </Button>
@@ -645,20 +664,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 </div>
               )}
 
-              {/* Destructive: quiet, separated by a scale-based gap. Named by its WORD
-                  (site defects B, section G, measured 2026-12-06: a bin drawn alone, its
-                  word only in the aria-label; no icon stands alone), in the danger ink the
-                  menu's "Record its destruction" wears. */}
-              <span style={{ marginLeft:SP.sm, display:'inline-flex', flexShrink:0 }}>
-                <Button variant="ghost" size="sm"
-                  aria-label={`Delete ${s.name}`}
-                  aria-pressed={deleteId === s.id}
-                  disabled={!active || mutationBlocks.deletion}
-                  onClick={() => active && setDeleteId(deleteId === s.id ? null : s.id)}
-                  style={{ color:swatch.danger }}>
-                  Delete
-                </Button>
-              </span>
+              {deleteControl}
             </>
           )}
           </div>

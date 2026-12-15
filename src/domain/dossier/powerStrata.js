@@ -29,7 +29,7 @@
  * that flags `isPower` on the roster is name-identity, matching the domain.
  */
 
-import { coupContenders } from '../rulingPowerCoup.js';
+import { coupContenders } from '../rulingPowerCoup.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { governingFactionOf, nameOf, num } from '../rulingPower.js';
 import { factionArchetype } from '../factionArchetypes.js';
 import { powerSentenceName } from '../display/powerSentenceName.js';
@@ -619,6 +619,12 @@ export const KIND_CLAIM_LINES = Object.freeze(/** @type {Readonly<Record<string,
  * @returns {string}
  */
 export function powerDescShownOf(settlement, faction, text) {
+  return churchLineShown(powerDescClaimShown(settlement, faction, text), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+}
+
+/** D-1's reading of the description, before its words are read in the town's culture. @param {unknown} settlement
+ * @param {{ isGoverning?: unknown } | null | undefined} faction @param {unknown} text @returns {string} */
+function powerDescClaimShown(settlement, faction, text) {
   const desc = typeof text === 'string' ? text : '';
   if (!desc || faction?.isGoverning !== true) return desc;
   const line = kindClaimLineOf(desc);

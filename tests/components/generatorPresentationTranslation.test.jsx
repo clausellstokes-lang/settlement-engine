@@ -1,13 +1,17 @@
 /** @vitest-environment jsdom */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import PrioritySliders from '../../src/components/generate/PrioritySliders.jsx';
 import {
   NearbyResourcesPanel,
   StressPanel,
 } from '../../src/components/ConfigurationPanel.jsx';
-import { StepRow } from '../../src/components/PipelineRail.jsx';
+import {
+  traceResultLabel,
+  traceTargetLabel,
+  traceTokenLabel,
+} from '../../src/domain/display/tracePresentation.js';
 
 afterEach(cleanup);
 
@@ -32,7 +36,9 @@ describe('Create controls — meaning before numeric precision', () => {
     expect(screen.getByText('Very High').textContent).toBe('Very High · 92');
   });
 
-  it('describes conditional stress generation instead of claiming a flat formula', () => {
+  // re-aimed (JOIN CURES 5, 2026-12-14): the page that makes a settlement no longer prints the Random state's sentence
+  // (the plain surface's cut, N-90; its OLD-NEW.md): the region prints its label and its pressed Random switch, and no formula
+  it('the stress control in its Random state prints its label and its switch, and claims no formula', () => {
     const { container } = render(
       <StressPanel
         config={{ selectedStressesRandom: true }}
@@ -40,12 +46,15 @@ describe('Create controls — meaning before numeric precision', () => {
       />,
     );
 
-    expect(container.textContent).toMatch(/Settlement conditions decide/);
-    expect(container.textContent).toMatch(/may have none/);
+    expect(container.textContent).toMatch(/Settlement Stress/);
+    expect(container.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Random');
     expect(container.textContent).not.toMatch(/40%|chance/i);
+    expect(container.textContent).not.toMatch(/Settlement conditions decide|may have none/); // anchored: the region prints its label and its pressed Random switch above
   });
 
-  it('explains resource depletion as size-sensitive availability, not a raw roll', () => {
+  // re-aimed (JOIN CURES 5, 2026-12-14): the resources' key no longer prints the Random state's sentence (the plain
+  // surface's cut, N-90; "said once in the Guide"): the region prints its label and its pressed Random switch, and no roll
+  it('the resources control in its Random state prints its label and its switch, and no raw roll', () => {
     const { container } = render(
       <NearbyResourcesPanel
         config={{
@@ -58,43 +67,42 @@ describe('Create controls — meaning before numeric precision', () => {
       />,
     );
 
-    expect(container.textContent).toMatch(/Some may begin depleted/);
-    expect(container.textContent).toMatch(/pressure rising as settlement size grows/);
+    expect(container.textContent).toMatch(/Nearby Resources/);
+    expect(container.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Random');
     expect(container.textContent).not.toMatch(/% chance|% depleted/);
+    expect(container.textContent).not.toMatch(/Some may begin depleted|pressure rising as settlement size grows/); // anchored: the region prints its label and its pressed Random switch above
   });
 });
 
-describe('Pipeline trace — rendered receipts contain no machine vocabulary', () => {
-  it('translates target, result, source, and downstream target on expansion', () => {
-    const { container } = render(
-      <ol>
-        <StepRow
-          entry={{ id: 'resolveConfig', summary: 'Resolved the starting choices.' }}
-          isLast
-          traces={[{
-            targetType: 'condition',
-            targetId: 'tradeRoute.crossroads',
-            result: 'present_but_depleted',
-            causes: [{
-              source: 'config.tradeRouteAccess=random_trade',
-              effect: 'trade_access_input',
-              reason: 'The route was chosen from the eligible options.',
-            }],
-            downstreamEffects: [{
-              target: 'economicViability',
-              effect: 'trade_access_input',
-            }],
-          }]}
-        />
-      </ol>,
-    );
-
-    fireEvent.click(screen.getByRole('button'));
-    expect(container.textContent).toMatch(/Trade access: Crossroads/);
-    expect(container.textContent).toMatch(/Present, but depleted/);
-    expect(container.textContent).toMatch(/Because of Your trade access choice: Random/);
-    expect(container.textContent).toMatch(/What this shaped: Economic viability/);
-    expect(container.textContent).not.toMatch(
+// THE RAIL PRINTS NO LINE OF A TRACE (N-96 point 6, candidate (A); tests/components/pipelineRailNoTrace.test.jsx),
+// so this describe holds the translation where it is made: a trace's words, translated, carry no machine vocabulary.
+describe('Pipeline trace: its translated words contain no machine vocabulary', () => {
+  it('translates target, result, source, and downstream target', () => {
+    const trace = {
+      targetType: 'condition',
+      targetId: 'tradeRoute.crossroads',
+      result: 'present_but_depleted',
+      causes: [{
+        source: 'config.tradeRouteAccess=random_trade',
+        effect: 'trade_access_input',
+        reason: 'The route was chosen from the eligible options.',
+      }],
+      downstreamEffects: [{
+        target: 'economicViability',
+        effect: 'trade_access_input',
+      }],
+    };
+    const words = [
+      traceTargetLabel(trace),
+      traceResultLabel(trace.result),
+      traceTokenLabel(trace.causes[0].source),
+      traceTargetLabel({ targetId: trace.downstreamEffects[0].target }),
+    ].join(' | ');
+    expect(words).toMatch(/Trade access: Crossroads/);
+    expect(words).toMatch(/Present, but depleted/);
+    expect(words).toMatch(/Your trade access choice: Random/);
+    expect(words).toMatch(/Economic viability/);
+    expect(words).not.toMatch(
       /tradeRoute|present_but_depleted|tradeRouteAccess|economicViability|trade_access_input/,
     );
   });

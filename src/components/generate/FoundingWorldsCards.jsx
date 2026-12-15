@@ -43,7 +43,6 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
     <>
       <div className="sg-head">
         <h2>Founding Worlds</h2>
-        <p className="sg-deck">Fork one of these curated settlements into your own draft, all deterministic from their seed.</p>
       </div>
       {/* The refusal sits under the lead, above the cards the reader clicked, announced as well as shown. */}
       <RefusalNotice refusal={refusal} style={{ marginBottom: 'var(--space-6)' }} />

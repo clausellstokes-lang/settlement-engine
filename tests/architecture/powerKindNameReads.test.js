@@ -55,7 +55,7 @@ const THE_NAME = 'the name itself — the name is printed (its article and case:
 
 /** @type {Readonly<Record<string, { count: number, reason: string }>>} */
 const EXEMPT = Object.freeze({
-  'src/components/GenerateWizard.jsx': { count: 1, reason: 'not a power — a draft settlement\'s name against the untitled default' },
+  'src/components/generate/InterruptedSaveNote.jsx': { count: 1, reason: 'not a power — a draft settlement\'s name against the untitled default' },
   'src/domain/crimeSignal.js': { count: 1, reason: `${ROUTED4('a criminal seat named a thieves\' guild (/thie|criminal guild/): dmKind.thievesGuild, owner-only (K3-2 (6))')}` },
   'src/domain/crisis/crisisCast.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype (534): kind.occupier')}; ${IDENTITY} (699)` },
   'src/domain/display/defenseDisplay.js': { count: 1, reason: IDENTITY },

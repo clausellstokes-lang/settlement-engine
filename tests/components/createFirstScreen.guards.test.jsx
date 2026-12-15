@@ -300,7 +300,6 @@ describe('the first screen stands on the paper: one root of the grammar, and no 
         ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Visit ${s.name}`])];
       if (who === MEMBER) must.push('Want full control?', 'Set the details yourself.', 'Designer mode');
       for (const word of must) expect(visited, `the walk never reached "${word}"`).toContain(word);
-      expect(visited.some((t) => t.startsWith('Fork one of these curated settlements'))).toBe(true);
       // anchored: the lines above prove the walk reached the strip, the hero and the note.
       expect(boxes, 'a box of the page\'s own stands between the paper and a word').toEqual([]);
     });

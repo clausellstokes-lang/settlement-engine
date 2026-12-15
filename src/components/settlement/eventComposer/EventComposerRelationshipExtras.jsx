@@ -39,7 +39,7 @@ export function EventComposerRelationshipExtras({
     // The hint adapts to what the flip actually does: a war stressor sours to a
     // flat hostile; an infiltration sours to the chosen, lighter relationship.
     const hint = isInfiltrationStressor
-      ? 'Optional. Names who is behind the infiltration; sours that neighbour by the level below'
+      ? 'Optional. Names who is behind the infiltration; sours that neighbour by the chosen level'
       : 'Optional. Names who is behind the war; sours that neighbour to hostile';
     return (
       <>

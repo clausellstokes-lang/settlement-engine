@@ -358,7 +358,7 @@ describe('AccountDataPrivacySection — bulk content deletion', () => {
     // fails, so a partial wipe cannot report a clean success. The confirm panel
     // must show that error and stay open for a retry.
     const onDeleteAllSettlements = vi.fn().mockRejectedValue(
-      new Error('1 of 2 settlements could not be deleted from the server. They remain in your library – try again.')
+      new Error('1 of 2 settlements could not be deleted. They remain in your library – try again.')
     );
     render(
       <AccountDataPrivacySection
@@ -372,7 +372,7 @@ describe('AccountDataPrivacySection — bulk content deletion', () => {
 
     // The rejection is surfaced as an alert instead of silently finishing…
     const alert = await screen.findByRole('alert');
-    expect(alert.textContent).toMatch(/could not be deleted from the server/i);
+    expect(alert.textContent).toMatch(/could not be deleted\./i);
     // …and the confirm panel stays open so the user can retry.
     expect(screen.getByText('Yes, delete all')).toBeTruthy();
   });

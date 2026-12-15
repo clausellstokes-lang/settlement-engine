@@ -19,7 +19,6 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { deriveSupportingCapabilities } from '../../src/domain/display/defenseDisplay.js';
-import { SYSTEMS_HEALTH_VINTAGE } from '../../src/copy/sectionHelp.js';
 
 const ROOT = join(__dirname, '..', '..');
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
@@ -63,7 +62,10 @@ describe('V5: the campaign is the table\'s campaign', () => {
   test('the Defense tab\'s caption and the vintage sentence say "your campaign goes on", never "the campaign advances"', () => {
     const tab = readFileSync(join(ROOT, 'src/components/new/tabs/DefenseTab.jsx'), 'utf8');
     expectAbsentWithAnchor(tab, 're-judged as the campaign advances', 'Disasters & Famine is re-judged as your campaign goes on');
-    expect(SYSTEMS_HEALTH_VINTAGE).toBe('As judged at the first survey · Food Security is re-judged as your campaign goes on.');
+    // RE-AIMED (DOORS 27, row X4): the vintage sentence's value is the door's (the closed state is held by
+    // tests/copy/doorsCuresSystemsHealthVintage.test.js, the opened by the one helper); its words are read where made.
+    const copy = readFileSync(join(ROOT, 'src/copy/sectionHelp.js'), 'utf8');
+    expectAbsentWithAnchor(copy, 're-judged as the campaign advances', 'As judged at the first survey · Food Security is re-judged as your campaign goes on.');
   });
 });
 

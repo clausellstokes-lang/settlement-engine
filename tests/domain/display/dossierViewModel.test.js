@@ -282,11 +282,13 @@ describe('deriveBlockadeRelief (Wave 8 — blockadeBypass gains its reader)', ()
     });
   });
 
-  it('an airship bypass reads as impaired relief, not a free pass', () => {
+  // re-aimed (JOIN CURES 4, 2026-12-14): the airships' run takes "hampered" by the owner's word (E-130 point 3; the look's
+  // W3, 46e6a99cad: "impaired" gives way, and outside the supply sense the word is "hampered"); the case is the same
+  it('an airship bypass reads as hampered relief, not a free pass', () => {
     const b = deriveBlockadeRelief(withStockpile({ blockaded: true, blockadeBypass: 'airship' }));
     expect(b.bypass).toBe('airship');
     expect(b.display).toMatch(/Airships run the blockade/);
-    expect(b.display).toMatch(/impaired/);
+    expect(b.display).toMatch(/hampered/);
   });
 
   it('no channel: the display says the blockade is biting', () => {

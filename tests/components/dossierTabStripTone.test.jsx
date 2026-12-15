@@ -6,9 +6,9 @@
  * is in fact till launch" — X-39).
  *
  * A tab entry carrying `tone: 'launch'` wears the regal ground with shimmering gold letters on
- * the desktop strip and on the phone strip alike, idle and lit; the lit one carries the gold
- * rule. A tab without the tone keeps the simulation's own colours — asserted on the same
- * render, so the absence is anchored on the presence. The pairs are pinned in
+ * the phone strip, idle and lit; the lit one carries the gold rule. The dossier's index of tabs
+ * (LOOK CHROME 1) draws the kit's launch mark, idle and lit. A tab without the tone keeps the
+ * simulation's own colours, asserted on the same render, so the absence is anchored on the presence. The pairs are pinned in
  * tests/design/contrast.test.js; the skin itself is the one in design/tokens.js :: launchSkin.
  */
 import React from 'react';
@@ -57,18 +57,19 @@ function expectLaunchTab(tab, { lit }) {
   else expect(tab.style.borderBottom).toContain('transparent');
 }
 
-describe('the desktop strip', () => {
-  it('wears the regal ground with shimmering gold letters on a launch tab, idle and lit, and leaves the live tab alone', () => {
-    render(<DossierTabStrip scroll={() => {}} scrollRef={{ current: null }} tabs={TABS} selectedTab="war" setActiveTab={() => {}} />);
+describe('the index of tabs (the kit\'s device, LOOK CHROME 1; the shimmer is not the kit\'s, E-57 point 6 (e))', () => {
+  it('wears the kit\'s launch mark on a launch tab, idle and lit, and leaves the live tab alone', () => {
+    render(<DossierTabStrip visibleGroupEntries={[['world', { label: 'World' }]]} selectedGroup="world" handleGroupClick={() => {}}
+      tabs={TABS} selectedTab="war" setActiveTab={() => {}} />);
     const war = screen.getByRole('tab', { name: 'War' });
     const rumors = screen.getByRole('tab', { name: 'Rumors & News' });
     const history = screen.getByRole('tab', { name: 'History' });
-    expectLaunchTab(war, { lit: true });
-    expectLaunchTab(rumors, { lit: false });
-    // the live tab keeps its own ink, ground and label
-    expect(history.getAttribute('data-tone')).toBeNull();
-    expect(ground(history)).not.toBe(GROUND());
-    expect(hex(history.style.color)).not.toBe(hex(cssColor(launchSkin.ink)));
+    expect(war.classList.contains('is-launch')).toBe(true);
+    expect(war.classList.contains('is-on')).toBe(true); // lit
+    expect(rumors.classList.contains('is-launch')).toBe(true);
+    expect(rumors.classList.contains('is-on')).toBe(false); // idle
+    // the live tab keeps its own drawing
+    expect(history.classList.contains('is-launch')).toBe(false);
     expect(history.querySelector('[data-launch-ink]')).toBeNull();
   });
 });

@@ -62,7 +62,7 @@ export const GUIDANCE_SURFACES = Object.freeze([
   //    themed invitation registered here. 'realm' is the realm-DASHBOARD empty
   //    state (CampaignEmptyState), NOT the map canvas — the map-pane guidance
   //    surfaces stay reserved for the map-coordinated pass. ──────────────────
-  'library',        // the empty library (SampleDashboard) — a Surveyor's-note invitation
+  'library',        // the empty library (SampleDashboard); its note left it (N-136 point 2 (f))
   'gallery',        // the empty public gallery (GalleryList) — plain, community voice
   'realm',          // the empty realm dashboard (CampaignEmptyState) — plain, wayfinding
 ]);
@@ -159,51 +159,9 @@ export const GUIDANCE_WHISPERS = Object.freeze([
   //    every new account's first dossier, whatever the town held; its whisper
   //    `dossier_first_callouts` and its host FirstDossierCallouts went with it. A first
   //    dossier opens with no teaching card (tests/copy/firstDossierNoTeachingCard.test.jsx). ──
-  // ── The retired PostGenCoach's three steps, PRESERVED as registered
-  //    first_generate whispers (JUDGMENT, §5): the floating fixed dialog is
-  //    gone; its copy survives in the inventory + guidance.postGenCoach.*. They
-  //    were registered to the first-dossier teaching band, which never drew them
-  //    (it read its own whisper alone); with that band removed (site defects T)
-  //    they name PostGenCoach, the coach whose steps they were and the one host
-  //    that weighs them in the page budget. Lower priority than the coach's own
-  //    whisper, so nothing new draws and no new chrome is introduced. ─────────
-  whisper({
-    id: 'postgen_read_dossier',
-    surface: 'dossier',
-    origin: ['generate', 'settlements'],
-    lane: 'reader',
-    register: 'plain',
-    trigger: { first: 'first_generate' },
-    priority: 30,
-    body: 'guidance.postGenCoach.read',
-    budgetClass: 'teaching',
-    component: 'PostGenCoach',
-  }),
-  whisper({
-    id: 'postgen_watch_simulated',
-    surface: 'dossier',
-    origin: ['generate', 'settlements'],
-    lane: 'reader',
-    register: 'plain',
-    trigger: { first: 'first_generate' },
-    priority: 29,
-    body: 'guidance.postGenCoach.simulated',
-    budgetClass: 'teaching',
-    component: 'PostGenCoach',
-  }),
-  whisper({
-    id: 'postgen_save_it',
-    surface: 'dossier',
-    origin: ['generate', 'settlements'],
-    lane: 'reader',
-    register: 'plain',
-    trigger: { first: 'first_generate' },
-    priority: 28,
-    body: 'guidance.postGenCoach.save',
-    budgetClass: 'teaching',
-    component: 'PostGenCoach',
-  }),
-
+  // ── THE RETIRED PostGenCoach's THREE PRESERVED STEPS ARE GONE (the nineteenth chair's ruling (r), N-101 point 2 (c)):
+  //    no page drew them once the first-dossier band went, and below the coach's own whisper they never changed when
+  //    the coach shows. They left with their keys as dead copy. ──────────────────────────────────────────────────────
   // ── Post-generate what's-next (PostGenCoach, the C4 component swap). The one
   //    wizard-postgen whisper is now HOSTED by the revived PostGenCoach coach
   //    (the standalone WizardNextSteps card it replaced is deleted). Still ONE
@@ -243,7 +201,8 @@ export const GUIDANCE_WHISPERS = Object.freeze([
     },
     priority: 40,
     newbornOnly: false,
-    body: 'guidance.welcomeBack',
+    // The card's own label (ruling (s), F7: the whisper's sentence went, nothing else of the card moved).
+    body: 'hero.welcomeBack.eyebrow',
     budgetClass: 'lifecycle',
     component: 'WelcomeBackCard',
   }),
@@ -302,22 +261,9 @@ export const GUIDANCE_WHISPERS = Object.freeze([
   }),
 
   // ── W-GUIDE-2 §8: empty-states-as-invitations ─────────────────────────────
-  // The empty library is the one non-commerce rest-point warm enough for the
-  // Surveyor's persona (the note register). Its body is a guidance.notes.* key
-  // (the register binding the walker checks); the actual variant is FNV-selected
-  // by SurveyorNote at render, so the same keeper sees a stable line.
-  whisper({
-    id: 'library_empty_invitation',
-    surface: 'library',
-    origin: ['settlements'],
-    lane: 'reader',
-    register: 'note',
-    trigger: { condition: (ctx) => (ctx.data.savedCount || 0) === 0 },
-    priority: 40,
-    body: 'guidance.notes.library.empty.a',
-    budgetClass: 'teaching',
-    component: 'SampleDashboard',
-  }),
+  // The empty library's note in the Surveyor's voice (library_empty_invitation) LEFT
+  // the empty Library with its one mount (the chair's N-136 point 2 (f); the plain
+  // surface): no whisper is registered for that surface now.
   // The public gallery empty state: community voice, PLAIN (a publish/discovery
   // surface — the persona precedence guard keeps it off the costume). Reuses the
   // existing gallery.emptyBody copy.

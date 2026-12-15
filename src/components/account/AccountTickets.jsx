@@ -228,7 +228,7 @@ export default function AccountTickets({ operatorMessage = null }) {
           <div style={{ textAlign: 'center', padding: SP.lg, color: BODY, fontSize: FS.sm }}>Loading…</div>
         ) : tickets.length === 0 ? (
           <div style={{ fontSize: FS.sm, color: SECOND, lineHeight: 1.5 }}>
-            No tickets yet. If the FAQ above did not answer your question, open a new ticket.
+            No tickets yet.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
@@ -257,7 +257,7 @@ export default function AccountTickets({ operatorMessage = null }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {linkedOperatorMessageId && (
             <div role="status" style={{ padding: `${SP.sm}px ${SP.md}px`, background: CARD_HDR, border: `1px solid ${BORDER}`, color: BODY, fontSize: FS.sm }}>
-              You are replying to a direct message from SettlementForge. This ticket is linked to it.
+              This ticket is linked to a direct message from SettlementForge.
             </div>
           )}
           <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: SP.sm }}>
@@ -308,7 +308,7 @@ export default function AccountTickets({ operatorMessage = null }) {
 
           {active.linked_faq && (
             <div style={{ fontSize: FS.sm, color: SECOND, background: swatch['#FBF5E6'], padding: `${SP.sm}px ${SP.md}px` }}>
-              Support linked a help article that may answer this: <strong>{active.linked_faq}</strong>
+              Support linked a help article: <strong>{active.linked_faq}</strong>
             </div>
           )}
 

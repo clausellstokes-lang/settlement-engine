@@ -101,7 +101,6 @@ export function WizardEmptyState({
         <div style={{ background: CARD, border: `1px solid ${BORDER}`, padding: `${SP.lg}px ${SP.lg}px 0` }}>
           <PageHeader
             title="Forge a settlement"
-            subtitle="Pick a mode."
             size="lg"
           />
         </div>

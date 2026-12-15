@@ -94,7 +94,7 @@ function FieldRow({ field, entity, entityKind, entityIndex }) {
     });
     if (intent) {
       setOpen(false);
-      setNote({ tone: 'ok', text: 'Queued for review. Commit it from the pending changes bar.' });
+      setNote({ tone: 'ok', text: 'Queued for review.' });
     } else {
       setNote({
         tone: 'warn',

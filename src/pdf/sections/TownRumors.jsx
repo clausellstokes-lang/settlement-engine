@@ -1,0 +1,50 @@
+/**
+ * TownRumors: THE CHAPTER OF THE TOWN'S OWN RUMORS (the owner's order of 2026-12-14, N-145 point 5 (a) and (c); PRINTED
+ * MEASURE 1, the plan the chair signed, row P1 (b)).
+ *
+ * THE PRINT FOLLOWS THE PAGE IT PRINTS: the maker's Rumors & News tab (`components/new/tabs/RumorsTab.jsx :: TownRumors`)
+ * heads its section "Rumors in <town>" and gives one card a rumor: the telling, where it is heard, and the fold "DM truth"
+ * holding its kind, what is so and the card. This chapter prints the same, letter for letter, in the tab's order: the
+ * head is the page's own label and no sentence of the app's stands in it (N-90). The rumors are handed by the CALLER
+ * (`utils/generateSettlementPDF.js`) as plain strings, so the render worker carries no table of rumors. The maker's own
+ * document alone: every variant that carries it declares `audience: 'owner'`.
+ * @enforced-by tests/pdf/printedCardLinesAndRumors.test.jsx
+ */
+import { View, Text } from '@react-pdf/renderer';
+import { PageChrome } from '../primitives/PageChrome.jsx';
+import { ChapterBand } from '../primitives/Dense.jsx';
+import { type, palette, space, pt } from '../theme.js';
+import { safe } from '../lib/format.js';
+
+/**
+ * @typedef {{ telling: string, heard: string, kind: string, so: string, card: { tab: string, name: string } }} PrintedRumor
+ * @param {{ settlement: any, narrativeMode?: boolean, rumors: ReadonlyArray<PrintedRumor> | null, head: string }} props
+ */
+export function TownRumors({ settlement, narrativeMode = false, rumors, head }) {
+  const list = Array.isArray(rumors) ? rumors : [];
+  if (!list.length) return null;
+  return (
+    <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
+      <ChapterBand eyebrow="18" title={head} accent={narrativeMode ? palette.ai : palette.gold} />
+      {list.map((r, i) => <Rumor key={`rumor-${i}`} rumor={r} />)}
+    </PageChrome>
+  );
+}
+
+/** One rumor, as the tab's card holds it. HOOK-FREE. @param {{ rumor: PrintedRumor }} props */
+function Rumor({ rumor }) {
+  return (
+    <View wrap={false} style={{ marginBottom: space.sm, padding: 6, borderLeft: `2pt solid ${palette.gold}`, backgroundColor: palette.card }}>
+      <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'] }}>{safe(rumor.telling)}</Text>
+      <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, marginTop: 2 }}>{safe(rumor.heard)}</Text>
+      <Text style={{ ...type.body_em, fontSize: pt['8'], color: palette.gold, marginTop: 4 }}>DM truth</Text>
+      <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.ink, marginTop: 1 }}>
+        <Text style={type.body_em}>{`${safe(rumor.kind)}.`}</Text>
+        {` ${safe(rumor.so)}`}
+      </Text>
+      <Text style={{ ...type.body, fontSize: pt['8'], color: palette.second, marginTop: 1 }}>{`${safe(rumor.card?.tab)}: ${safe(rumor.card?.name)}`}</Text>
+    </View>
+  );
+}
+
+export default TownRumors;

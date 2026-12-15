@@ -33,9 +33,9 @@ vi.mock('../../src/components/ConfigurationPanel.jsx', async (importOriginal) =>
     ? <Real {...props} />
     : <div data-testid="configuration-panel" data-fine-tune={String(props.showFineTune)}>foundations</div>) };
 });
-vi.mock('../../src/components/InstitutionalGrid.jsx', () => ({ default: () => <div data-testid="institutions-panel" /> }));
-vi.mock('../../src/components/ServicesTogglePanel.jsx', () => ({ default: () => <div data-testid="services-panel" /> }));
-vi.mock('../../src/components/TradeDynamicsPanel.jsx', () => ({ default: () => <div data-testid="trade-panel" /> }));
+vi.mock('../../src/components/InstitutionalGrid.jsx', () => ({ useInstitutionsMatchCount: () => 0, default: () => <div data-testid="institutions-panel" /> }));
+vi.mock('../../src/components/ServicesTogglePanel.jsx', () => ({ useServicesMatchCount: () => 0, default: () => <div data-testid="services-panel" /> }));
+vi.mock('../../src/components/TradeDynamicsPanel.jsx', () => ({ useGoodsMatchCount: () => 0, default: () => <div data-testid="trade-panel" /> }));
 // CharacterPresetCard + PlaceInRegionCard read the store; render real wrappers
 // over a store mock so the cards mount. CharacterPresetCard echoes its `advanced`
 // prop so the mobile-defer (Advanced chips/sliders -> Basic chip-only) is assertable.
@@ -166,7 +166,7 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
       expect(screen.getByLabelText('Settlement Name (optional)')).toBeTruthy();
       const cards = screen.getAllByTestId('character-preset-card');
       expect(cards.map((c) => c.getAttribute('data-advanced'))).toEqual(['false']);
-      expect(screen.getAllByText('Theocracy')).toHaveLength(1);
+      expect(screen.getAllByText('Devout Community')).toHaveLength(1);
       expect(screen.queryByLabelText('Economy'), 'Basic leaked the Advanced priority sliders').toBeNull();
       expect(screen.queryByTestId('place-in-region-card')).toBeNull();
     });
@@ -195,7 +195,7 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
       render(<LayeredConfigurationPanel mode="advanced" />);
       // The "best on desktop" gate stands in for the constraint console.
       expect(screen.getByTestId('deep-constraints-mobile-gate')).toBeTruthy();
-      expect(screen.getByText(/best set on desktop/i)).toBeTruthy();
+      expect(screen.getByText('Open on a wider screen to force or forbid.')).toBeTruthy();
       // The raw constraint editors and their disclosure headers are gone.
       expect(screen.queryByText('Institutions')).toBeNull();
       expect(screen.queryByText('Available Services')).toBeNull();

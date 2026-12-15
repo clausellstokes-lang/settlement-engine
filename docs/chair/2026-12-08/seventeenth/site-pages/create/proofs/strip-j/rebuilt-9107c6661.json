@@ -1,0 +1,120 @@
+{
+ "tree": "/home/user/settlement-engine",
+ "folds": [
+  {
+   "title": "Institutions",
+   "position": "static",
+   "top": "auto",
+   "zIndex": "auto",
+   "stripTag": "DIV.cr-strip-row",
+   "hdrBottom": 41,
+   "rest": 32,
+   "clips": [
+    {
+     "tag": "MAIN",
+     "cls": "app-route-main",
+     "overflow": "clip/visible",
+     "scrolls": false,
+     "isFold": false
+    }
+   ],
+   "held": 0,
+   "steps": 10,
+   "first": {
+    "y": 2473,
+    "stripTop": 117,
+    "unstuck": 117,
+    "held": false
+   },
+   "last": {
+    "y": 3013,
+    "stripTop": -423,
+    "unstuck": -423,
+    "held": false
+   },
+   "heldSteps": [],
+   "innerSteps": []
+  },
+  {
+   "title": "Available Services",
+   "position": "static",
+   "top": "auto",
+   "zIndex": "auto",
+   "stripTag": "DIV.cr-strip-row",
+   "hdrBottom": 41,
+   "rest": 32,
+   "clips": [
+    {
+     "tag": "MAIN",
+     "cls": "app-route-main",
+     "overflow": "clip/visible",
+     "scrolls": false,
+     "isFold": false
+    }
+   ],
+   "held": 0,
+   "steps": 400,
+   "first": {
+    "y": 2519,
+    "stripTop": 117,
+    "unstuck": 117,
+    "held": false
+   },
+   "last": {
+    "y": 26459,
+    "stripTop": -23823,
+    "unstuck": -23823,
+    "held": false
+   },
+   "heldSteps": [],
+   "innerSteps": []
+  },
+  {
+   "title": "Trade Dynamics",
+   "position": "static",
+   "top": "auto",
+   "zIndex": "auto",
+   "stripTag": "DIV.cr-strip-row",
+   "hdrBottom": 41,
+   "rest": 32,
+   "clips": [
+    {
+     "tag": "MAIN",
+     "cls": "app-route-main",
+     "overflow": "clip/visible",
+     "scrolls": false,
+     "isFold": false
+    }
+   ],
+   "held": 0,
+   "steps": 17,
+   "first": {
+    "y": 2565,
+    "stripTop": 117,
+    "unstuck": 117,
+    "held": false
+   },
+   "last": {
+    "y": 3512,
+    "stripTop": -830,
+    "unstuck": -830,
+    "held": false
+   },
+   "heldSteps": [],
+   "innerSteps": [
+    {
+     "scroller": "DIV.cr-goods-list 359/3551",
+     "containsStrip": false,
+     "stripTopBefore": 117,
+     "stripTopAfter": 117
+    },
+    {
+     "scroller": "DIV.cr-goods-list 359/3551",
+     "containsStrip": false,
+     "stripTopBefore": 117,
+     "stripTopAfter": 117
+    }
+   ]
+  }
+ ]
+}

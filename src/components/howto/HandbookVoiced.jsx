@@ -33,9 +33,6 @@ export function VoicedConceptIntro() {
   return (
     <>
       <p>
-        <strong>A generator that keeps a world inside your bounds.</strong>
-      </p>
-      <p>
         The town is simulated, so each piece explains the others. Every institution, every guarded secret, every
         power&rsquo;s grudge and the reach of its trade is settled by the
         same mechanical pressures that governed real towns.
@@ -43,9 +40,8 @@ export function VoicedConceptIntro() {
       <p>
         <strong>Constraint</strong> is the whole method. You set the bounds of the town that can
         exist: a slider, a stress, a forced institution, the terrain at
-        its gates, the temper of its neighbours. The settlement that emerges
-        stands inside all of them at once. That is a different act from rolling dice or
-        choosing from a list.
+        its gates. The settlement that emerges
+        stands inside all of them at once.
       </p>
       <p>
         <strong>Coherence</strong> follows from constraint. A hungry frontier town told
@@ -53,16 +49,10 @@ export function VoicedConceptIntro() {
         that pressure, because every one of those answers is drawn from the same set of bounds.
       </p>
       <p>
-        <strong>The Narrative Refinement Layer</strong> is powered by AI, and it waits under a single
-        button. When you want table-ready prose, the layer gathers the whole simulated
-        state (the power tensions, the strain on the purse, the character earned by its history, the texture
-        of a working day) into one voice that says only what the engine already holds.
-      </p>
-      <p>
-        <strong>The Narrative AI Prompt</strong> is for deeper work. The export packs the full
-        brief (economy, power, every goal and secret, the standing stresses, the history) as a structured
-        prompt for any outside tool. Because the brief is coherent, an outside assistant has the same facts each time
-        you ask. Hand it over and ask it anything about the town.
+        <strong>The Narrative Refinement Layer</strong> is powered by AI. When you want table-ready prose,{' '}
+        <strong>Polish with AI</strong> gathers the whole simulated state (the power tensions, the strain on the purse,
+        the character earned by its history, the texture of a working day) into one voice that says only what the
+        simulator already holds.
       </p>
     </>
   );

@@ -129,8 +129,14 @@ function controlNames(root) {
 }
 
 /** The form as a reader meets it: its controls, the switch's chosen mode, the intro's words, the panel's sections. */
+/** The form's mode switch: the group the visible words "Designer mode" name (generate/ChangeModeBar.jsx, SITE-PAGE CREATE I). */
+function modeSwitch(container) {
+  return [...container.querySelectorAll('[role="group"][aria-labelledby]')]
+    .find((g) => container.querySelector(`[id="${g.getAttribute('aria-labelledby')}"]`)?.textContent.trim() === 'Designer mode') ?? null;
+}
+
 function form(container) {
-  const sw = container.querySelector('[aria-label="Generation mode"]');
+  const sw = modeSwitch(container);
   return {
     panel: !!container.querySelector('[data-testid="layered-configuration-panel"]'),
     switchChosen: sw ? [...sw.querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent.trim()) : null,
@@ -232,7 +238,7 @@ describe('(iii) the form\'s "Advanced" makes what the first screen\'s "Advanced"
         fireEvent.click(button(container, 'Advanced'));
       } else {
         fireEvent.click(button(container, 'Designer mode'));
-        const sw = container.querySelector('[aria-label="Generation mode"]');
+        const sw = modeSwitch(container);
         const adv = [...sw.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Advanced');
         fireEvent.click(adv);
       }

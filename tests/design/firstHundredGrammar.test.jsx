@@ -6,7 +6,7 @@
  * What a visitor is promised, held on the page as it renders, in BOTH of its states (the roll ships empty,
  * src/config/firstHundred.js; a named roll is a constructed state here):
  *   (a) the page's root is the grammar's: `.sg`, holding one reading sheet (`.sg-sheet.sg-sheet--reading`);
- *   (b) its head is the grammar's head: the kicker the page prints today, the title as the h1, the deck;
+ *   (b) its head is the grammar's head: the kicker the page prints today, the title as the h1 (its deck went in PLAIN REST 1);
  *   (c) every word of the page's own stands in one of the grammar's devices (the head, prose, the ruled list
  *       and its group head, the notice, the action row), and no element of the page's own carries a style of
  *       its own (a size, a stripe, a corner, a shadow or a fill): the grammar's stylesheet sets them all. The
@@ -77,14 +77,15 @@ describe.each([
     expect(sheets[0].classList.contains('sg-sheet--reading')).toBe(true);
   });
 
-  test('(b) the head is the grammar\'s: the kicker, the title, the deck', async () => {
+  test('(b) the head is the grammar\'s: the kicker and the title', async () => {
     const { container } = await renderPage(roll);
     const head = container.querySelector('.sg .sg-head');
     expect(head).not.toBeNull();
     expect(head.querySelector('.sg-kicker')?.textContent).toBe('The First Hundred');
     expect(head.querySelector('h1')?.textContent).toBe('The First Hundred');
-    expect(head.querySelector('.sg-deck')?.textContent)
-      .toBe('The earliest people to make a home here, while the world was still being built.');
+    // PLAIN REST 1 (unit 8): the deck ("The earliest people to make a home here, while the world was still being
+    // built.") was ornament, and went.
+    expect(head.querySelector('.sg-deck'), 'the head carries no deck').toBeNull();
   });
 
   test('(c) every word stands in a device, and nothing of the page\'s own carries a style', async () => {

@@ -1,0 +1,14 @@
+{
+  "The simulator fills in everything else. To shape institutions, services, and trade yourself, switch to Advanced.": ["GONE", "Pick a character and set the foundations, then generate. The simulator fills in everything else. To shape institutions, services, and trade yourself, switch to Advanced.", "the sample cuts the first sentence (roadmap 4.B2 'to cut, his to veto'); no RULED row names it: the product's line stays whole until the chair rules"],
+  "Balanced": ["RULED", "✓ Balanced", "rulings/create.md ACCEPTED: 'the chosen chip marked by ink in place of a tick'; the tick glyph goes, the word stays"],
+  "1 · Foundations": ["RULED", "Foundations", "RULED-1 C3: '1 · Foundations' becomes 'Foundations' (after the sample): the product's holds"],
+  "Settlement name": ["SAME", "SETTLEMENT NAME (OPTIONAL)", "case only (the label is set in capitals by its style on both sides); the sample splits it into a label and a muted '(optional)'"],
+  "(optional)": ["SAME", "SETTLEMENT NAME (OPTIONAL)", "the same label's second half"],
+  "Random (from route)": ["RULED", "Auto (from route)", "RULED-10 X3 KEPT AS TABLED: 'Auto (from route)' (the terrain is random only when the route is): the product's holds over the sample's"],
+  "Grim explicitly permits generated slavery, trafficking, and torture themes.": ["GONE", "Grounded is the default. Grim explicitly permits generated slavery, trafficking, and torture themes.", "the sample cuts 'Grounded is the default.' (roadmap 4.B2 'to cut, his to veto'); no RULED row: the product's stays whole"],
+  "No. Historical mode": ["GONE", "○ No. Historical mode", "the sample drops the '○' glyph from the choice; no ruling names it: the product's choice text stays"],
+  "GONE:Create": ["RULED", "Create", "the bar's crumb; RULED-10 A7/A16: read aloud 'Create, change mode': the crumb stays (a control of (g))"],
+  "GONE:·": ["RULED", "·", "the crumb's separator: stays with the crumb"],
+  "GONE:Pick a settlement archetype to shape it in one tap": ["GONE", "", "the Character card's subtitle; the sample cuts it (roadmap 4.B2); no ruling: STAYS"],
+  "GONE:size, route, culture: the essentials": ["GONE", "", "the Foundations band's helper; the sample cuts it (roadmap 4.B2); no ruling: STAYS"]
+}

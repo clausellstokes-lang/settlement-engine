@@ -1,0 +1,49 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicHistory.css: THE HISTORY TAB'S OWN CLASSES (LOOK WORLD A 1, 2026-12-14):
+   src/components/new/tabs/HistoryTab.jsx, beside the devices' sheet (organicDevices.css).
+   New selectors only, every one under the prefix .lk-history-; the five sizes of writing
+   only (--lk-t1..t5); no colour of its own. Not eager: the tab's own lazy chunk imports it.
+   The forms are the look's History sample's (samples/look/look-history.css).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.lk-history-page .lk-history-empty { font-size: var(--lk-t4); line-height: 1.5; font-style: italic; color: var(--_ink-body); margin: 0.4rem 0; }
+
+/* The head's quoted character: a reading line, not a detail line. */
+.lk-history-page .lk-history-character { font-size: var(--lk-t3); }
+
+/* The first entry under a section head carries no hairline (the head is the rule); an event still relevant today keeps
+   the kit's rubric rule wherever it stands (the kit's own `.lk-entry--crisis`, which its first-child rule would lift). */
+.lk-history-page .lk-secfold__body > .lk-entry:first-child,
+.lk-history-page .lk-history-annals > .lk-entry:first-child { border-top: 0; padding-top: 0.2rem; }
+.lk-history-page .lk-history-annals > .lk-entry--crisis:first-child { border-top: 2px solid var(--_rubric); }
+
+/* A tension's parties after its sentence. */
+.lk-history-page .lk-history-tension .lk-entry__desc > p + .lk-comma,
+.lk-history-page .lk-history-tension .lk-entry__desc > * + .lk-comma { margin-top: 0.35rem; }
+
+/* The sentences under a field list or under the annals: one size smaller, italic, held to the measure. */
+.lk-history-page .lk-history-prose { font-size: var(--lk-t4); line-height: 1.6; color: var(--_ink-body); margin-top: 0.7rem; max-width: var(--lk-measure); }
+
+/* The scale (a severity word) beside a lead-in. */
+.lk-history-page .lk-history-scale { font-style: italic; font-size: var(--lk-t4); }
+
+/* The annals: the margin carries the years (as printed) and the era word. */
+.lk-history-page .lk-history-annal .lk-entry__key { text-transform: none; letter-spacing: 0.02em; }
+.lk-history-page .lk-history-date { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_ink-strong); font-variant-numeric: tabular-nums lining-nums; }
+.lk-history-page .lk-history-era { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 600; color: var(--_ink-secondary); margin-left: 0.6em; }
+@container lkpage (min-width: 44rem) {
+  .lk-history-page .lk-history-annal .lk-entry__key { padding-top: 0.12rem; }
+  .lk-history-page .lk-history-era { display: block; margin-left: 0; }
+}
+
+/* An event with lasting effects: its lead and sentence are the small fold's line; the fold's mark stands at the lead's
+   end, drawn here, never printed; the fold's own rule is the entry's. */
+.lk-history-page .lk-history-annal .lk-fold { border-top: 0; }
+.lk-history-page .lk-history-annal .lk-fold__summary { padding: 0; }
+.lk-history-page .lk-history-annal .lk-fold > .lk-fold__summary::after { content: none; }
+.lk-history-page .lk-history-annal .lk-fold .lk-entry__lead::after { content: '\25BE'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em; }
+.lk-history-page .lk-history-annal .lk-fold[open] .lk-entry__lead::after { content: '\25B4'; }
+.lk-history-page .lk-history-annal .lk-fold__body { padding: 0.35rem 0 0; font-size: var(--lk-t4); }
+
+/* The strip: a point still relevant today is set heavier at its tick. */
+.lk-history-page .lk-history-strip .lk-history-open { font-weight: 700; color: var(--_ink); }

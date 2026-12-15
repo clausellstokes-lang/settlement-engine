@@ -611,6 +611,11 @@ describe('6. a refusal of privilege on storage.objects (213 PART 4 in its own bl
       expect(await policyNames(c.db, 'public', 'gallery_comments')).toEqual(['Comment authors can read their own gallery comments']);
       const rows = (await c.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows.map((r) => r.function);
       expect(rows).toEqual([
+        // SERVER-VEIL 7 (K): this chain stops before 217, where the hosted default still hands a client the sanitizer and
+        // the per-member reveal and a visitor the save's checker (the register classes the chain's head)
+        '_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)',
+        '_gallery_sanitize_public_json(jsonb,text[])',
+        '_gallery_world_snapshot_is_safe(jsonb)',
         'rule storage.objects [SELECT]: Avatar images are publicly readable',
         'rule storage.objects [SELECT]: gallery images are publicly readable',
         'rule storage.objects [SELECT]: map backdrops are publicly readable',

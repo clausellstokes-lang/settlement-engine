@@ -74,6 +74,8 @@
 
 import { TIER_ORDER, prosperityRank } from '../../data/constants.js';
 import { normalizeGoodsList, REGIONAL_GOOD_CATEGORIES } from '../region/goodsCatalog.js';
+// ENGINE STEP 7 unit 2 (a2) (i), N-7: a trade list's entry is read as its goods, keyed
+import { catalogueGoodsOfList } from '../supply/listEntryGoods.js';
 
 // ── The band vocabularies (the SP seam-6 closed contract) ─────────────────────
 
@@ -230,19 +232,20 @@ function goodsByCategory(settlement) {
   const cached = goodsByCategoryCache.get(settlement);
   if (cached) return cached;
   const economy = asRecord(settlement.economicState);
-  const collect = (/** @type {unknown[]} */ lists) => {
+  const collect = (/** @type {unknown[]} */ lists, /** @type {unknown[]} */ local = []) => {
     /** @type {Set<string>} */
     const out = new Set();
     // The catalog takes labels, objects or ids and normalises all three; the domain-strict
-    // cast is the honest spelling of "these are whatever the generator wrote".
-    for (const good of normalizeGoodsList(/** @type {Parameters<typeof normalizeGoodsList>[0]} */ (lists))) {
+    // cast is the honest spelling of "these are whatever the generator wrote". A trade list's
+    // entry is read keyed at the door (N-7); local production stays the catalogue's read.
+    for (const good of [...normalizeGoodsList(/** @type {Parameters<typeof normalizeGoodsList>[0]} */ (local)), ...catalogueGoodsOfList(/** @type {Parameters<typeof catalogueGoodsOfList>[0]} */ (lists))]) {
       const category = String(asRecord(good).category || 'other');
       out.add(category);
     }
     return out;
   };
   const derived = {
-    produced: collect([...asArray(economy.localProduction), ...asArray(economy.primaryExports)]),
+    produced: collect([...asArray(economy.primaryExports)], [...asArray(economy.localProduction)]),
     imported: collect([...asArray(economy.primaryImports)]),
     needed: collect([...asArray(economy.necessityImports)]),
   };

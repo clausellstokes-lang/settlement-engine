@@ -21,8 +21,8 @@ export function ModeSelector({ mode, onModeChange, large = false, plain = false 
   // not a mode listed here. Anonymous users see the hero only — these mode
   // cards are gated to signed-in users (Basic/Advanced require a free sign-in).
   const modes = [
-    { id: 'basic',    label: 'Basic',    desc: 'Character + foundations. The rest is rolled.', longDesc: 'Pick a character and set the foundations: size, culture, terrain. The simulator rolls priorities, institutions, services, and trade for you. The fastest way to a usable settlement; refine it afterward.' },
-    { id: 'advanced', label: 'Advanced', desc: 'Every dial: institutions, services, trade.',   longDesc: 'Everything in Basic, plus the Fine-tune sliders and hard constraints on institutions, services, and trade. Full control over the probability space, for when you have a specific settlement in mind.' },
+    { id: 'basic',    label: 'Basic',    desc: 'Character + foundations. The rest is rolled.' },
+    { id: 'advanced', label: 'Advanced', desc: 'Every dial: institutions, services, trade.' },
   ];
 
   // `plain` (Create's first screen on the paper; the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4): each
@@ -48,7 +48,7 @@ export function ModeSelector({ mode, onModeChange, large = false, plain = false 
           box-shadow: 0 0 0 4px ${GOLD_BG};
         }
       `}</style>
-      {modes.map(({ id, label, desc, longDesc }) => {
+      {modes.map(({ id, label, desc }) => {
         const active = mode === id;
         return (
           <button
@@ -114,11 +114,6 @@ export function ModeSelector({ mode, onModeChange, large = false, plain = false 
               {label}
             </div>
             <div style={{ fontSize: large ? FS.md : FS.sm, color: plainOn ? 'var(--oc-ink-secondary)' : MUTED, marginTop: SP.xs }}>{desc}</div>
-            {large && (
-              <div style={{ fontSize: FS.sm, color: SECOND, marginTop: SP.md, lineHeight: 1.5, fontStyle: 'italic' }}>
-                {longDesc}
-              </div>
-            )}
           </button>
         );
       })}

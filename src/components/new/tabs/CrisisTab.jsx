@@ -105,7 +105,7 @@ function CastEditor({ section, roster, onDone, onRevert, onClose }) {
 }
 
 /** One crisis: the event, the cast, the stakes, the levers, what is seen first, the escalation. */
-export function CrisisSection({ section, canAuthor = false, roster = [] }) {
+export function CrisisSection({ section, canAuthor = false, roster = [], settlement = null }) {
   const mobile = useIsMobile();
   const { ref } = useEntityFocus(section.id);
   const editMode = useStore((s) => s.editMode);
@@ -127,15 +127,15 @@ export function CrisisSection({ section, canAuthor = false, roster = [] }) {
       <div data-testid="crisis-cast">
         {section.cast.map((r, i) => (
           <p key={`${r.role}-${r.id}-${i}`} data-testid="crisis-cast-row" data-role={r.role} style={prose}>
-            <span style={{ fontWeight: 800, color: MARK.ink }}>{r.roleLabel}: </span>
-            <EntityLink id={r.doorId} type={r.kind} fallback={r.name} style={door} />
+            <span style={{ fontWeight: 800, color: MARK.ink }}>{capFirst(r.roleLabel)}: </span>
+            <EntityLink id={r.doorId} type={r.kind} fallback={r.name} style={door} record={settlement} />
             <span style={{ color: FAINT }}> · {r.reason}</span>
           </p>
         ))}
         {section.cast.length === 0 && <p style={{ ...prose, fontStyle: 'italic' }}>{CRISIS_PAGE_COPY.nobody}</p>}
         {!section.edited && section.absent.map((a, i) => (
           <p key={`absent-${a.role}-${i}`} data-testid="crisis-cast-absent" style={{ ...prose, color: FAINT }}>
-            <span style={{ fontWeight: 800, color: MARK.muted }}>{a.roleLabel}: </span>{a.reason}
+            <span style={{ fontWeight: 800, color: MARK.muted }}>{capFirst(a.roleLabel)}: </span>{a.reason}
           </p>
         ))}
         {(section.edited || mayEdit) && (
@@ -160,14 +160,14 @@ export function CrisisSection({ section, canAuthor = false, roster = [] }) {
         <p key={k.factionId} data-testid="crisis-stake" style={prose}>
           <EntityLink id={k.doorId} type="faction" fallback={powerSentenceName(k.factionId)} verbatim={powerSentenceName(k.factionId) !== k.factionId} style={door} />
           <span style={{ fontWeight: 800, color: MARK.ink }}> {CRISIS_PAGE_COPY.stake[k.stake]}</span>
-          <span style={{ color: FAINT }}> · {k.reason}</span>
+          <span style={{ color: FAINT }}>: {k.reason}</span>
         </p>
       ))}
 
       <Heading>{CRISIS_PAGE_COPY.levers}</Heading>
       {section.levers.map((l) => (
         <p key={l.institution} data-testid="crisis-lever" style={prose}>
-          <EntityLink id={l.doorId} type="institution" fallback={l.institution} style={door} />
+          <EntityLink id={l.doorId} type="institution" fallback={l.institution} style={door} record={settlement} />
           {l.holderName && <><span style={{ color: FAINT }}> · held by </span><EntityLink id={l.holderDoorId || ''} type="npc" fallback={l.holderName} style={door} /></>}
         </p>
       ))}
@@ -194,8 +194,10 @@ export default function CrisisTab({ settlement, canAuthor = false }) {
   return (
     <div style={{ ...FLUSH_PAGE, background: MARK.ground }} data-testid="crisis-tab">
       <div style={FLUSH_STACK}>
-        {sections.map((section) => <CrisisSection key={section.id} section={section} canAuthor={canAuthor} roster={roster} />)}
+        {sections.map((section) => <CrisisSection key={section.id} section={section} canAuthor={canAuthor} roster={roster} settlement={settlement} />)}
       </div>
     </div>
   );
 }
+// Sort 3 (N-105 point 5): a role row opens with a capital, as a label with its value; at the end of the file, so no cited line moves.
+function capFirst(w) { return typeof w === 'string' && w ? w.charAt(0).toUpperCase() + w.slice(1) : w; }

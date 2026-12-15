@@ -133,7 +133,7 @@ describe('closed: the Realm is offered nowhere as a next step', () => {
 
   test('row 8: the post-generate checklist offers no map step', () => {
     for (const saved of [false, true]) {
-      expect(buildNextSteps({ saved }).steps.map((s) => s.id)).toEqual(['save', 'export', 'refine']);
+      expect(buildNextSteps({ saved, canExportNow: true, canRefineNow: true }).steps.map((s) => s.id)).toEqual(['save', 'export', 'refine']);
     }
   });
 
@@ -213,7 +213,7 @@ describe('opened by the helper: each returns as before', () => {
 
   test('row 8: the post-generate checklist offers the map step', () => {
     for (const saved of [false, true]) {
-      expect(buildNextSteps({ saved }).steps.map((s) => s.id)).toEqual(['save', 'export', 'refine', 'map']);
+      expect(buildNextSteps({ saved, canExportNow: true, canRefineNow: true }).steps.map((s) => s.id)).toEqual(['save', 'export', 'refine', 'map']);
     }
   });
 

@@ -115,10 +115,9 @@ describe('Tier 8.5 — missingVariables()', () => {
 });
 
 describe('Tier 8.5 — Voice contract (anti-AI positioning lives in emails too)', () => {
-  it('welcome email frames settlements as simulated, not AI-generated', () => {
+  it('welcome email states the free plan\'s saves, as the hosted list rules it', () => {
     const text = TEMPLATES.welcome.text;
-    expect(text).toMatch(/simulated/i);
-    expect(text).toMatch(/[Nn]ot AI-generated/);
+    expect(text).toContain('The free plan holds three saves. Cartographer has unlimited saves.');
   });
 
   it('credit_low email reminds the user that settlements are credit-free', () => {

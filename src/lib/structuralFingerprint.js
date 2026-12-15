@@ -20,7 +20,7 @@
  */
 
 import { deriveCausalState, SYSTEM_VARIABLES } from '../domain/causalState.js';
-import { normalizeGood } from '../domain/region/goodsCatalog.js';
+import { catalogueGoodsOfEntry } from '../domain/supply/listEntryGoods.js';
 import { collectPlotHooks } from '../domain/dossier/plotHooks.js';
 import { allegianceOf } from '../domain/people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
 import { TITLE_ORDER } from '../data/people/titleSecretsPresentations.js'; // ALLEGIANCE-CAR4: the 147 fallback titles (item 15), counted, never copied
@@ -29,8 +29,11 @@ import { TITLE_ORDER } from '../data/people/titleSecretsPresentations.js'; // AL
  * THE FINGERPRINT'S SHAPE (ALLEGIANCE-CAR4, 2026-11-09, the chair's row on the owner's question): 2 adds the card's
  * rank distribution, the fallback-title count and the keyed goal's family counts to the `npc` block, so a research row
  * tells the new card shape from the old (a row without the key is shape 1). Bumped by the cause that changes the shape.
+ * 3 (ENGINE STEP 10's (a3), 2026-12-13, signed by the chair's message of 10:40 UTC): the trade lists read through the
+ * goods' door, a good with no catalogue id by its own key (`supply.<key>`), so a research row tells the new trade
+ * vocabulary from the old.
  */
-export const FINGERPRINT_SHAPE = 2;
+export const FINGERPRINT_SHAPE = 3;
 const FALLBACK_TITLES = new Set(TITLE_ORDER);
 
 /** The card's best rank in any power, as an enum: 'rank1' | 'rank2' | 'rank3' | 'unranked'. @param {any} n */
@@ -155,20 +158,24 @@ function npcDistributions(settlement, save, opts = {}) {
  * Trade lists → canonical catalog good/service ids ONLY. primaryExports /
  * primaryImports are NOT catalog-pure: ADD_TRADE_GOOD (event composer) and
  * custom-content trade goods write user-authored labels verbatim into
- * economicState. normalizeGood folds catalog labels/aliases to stable ids;
- * anything it can't resolve comes back as a custom.<slug> entry whose slug
- * still carries the user's text — those are COUNTED, never copied.
+ * economicState. Each entry is read through the goods' door
+ * (`catalogueGoodsOfEntry`, ENGINE STEP 10's (a3), N-7 point 4 (1)): every good it
+ * names by its catalogue id, or by its own key (`supply.<key>`, minted only for a
+ * key of the goods' table) where it has none; an entry the door can only fold to
+ * a custom.<slug> still carries the user's text — those are COUNTED, never copied.
  */
 function tradeGoodIdList(list) {
   const ids = [];
   const seen = new Set();
   let customCount = 0;
   for (const item of arr(list)) {
-    let good;
-    try { good = normalizeGood(item); } catch { good = null; }
-    if (!good) continue;
-    if (good.custom) { customCount += 1; continue; }
-    if (!seen.has(good.id)) { seen.add(good.id); ids.push(good.id); }
+    let goods;
+    try { goods = catalogueGoodsOfEntry(item); } catch { goods = []; }
+    if (!goods.length) continue;
+    if (goods.every((good) => good.custom)) { customCount += 1; continue; }
+    for (const good of goods) {
+      if (!good.custom && !seen.has(good.id)) { seen.add(good.id); ids.push(good.id); }
+    }
   }
   return { ids, customCount };
 }

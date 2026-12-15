@@ -21,7 +21,10 @@
  * lazy here — the shell's Suspense shows the brief Loading fallback before the hero.
  * Its proof card lazy-loads from inside HomeLanding.
  */
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
+import { navigatePath } from './hooks/useRoute.js';
+import { SIGNIN_ADDRESS_MODE } from './lib/routes.js';
+import { hasActiveRecoveryFlow } from './lib/supabase.js';
 import { IconsContext } from './components/primitives/IconsContext.js';
 import { MUTED, sans } from './components/theme.js';
 import HouseDevice from './components/brand/HouseDevice.jsx';
@@ -75,17 +78,14 @@ const NotFoundNotice   = lazy(() => import('./components/NotFoundNotice.jsx'));
 const PricingPage      = lazy(() => import('./components/PricingPage.jsx'));
 const GalleryPage      = campaignLazy(() => import('./components/GalleryPage.jsx'));
 const SingleDossierSuccessPage = lazy(() => import('./components/SingleDossierSuccessPage.jsx'));
-// Dedicated auth routes (/signin · /register · /reset-password · /verify-email
-// · /set-new-password · /confirm-email). Thin page wrappers around the same
-// <AuthPanel> the modal renders, plus the two recovery/confirmation landings.
+// The auth pages a mail leads to (/verify-email · /set-new-password · /confirm-email);
+// /signin · /register · /reset-password open the sign-in pop-up over the landing
+// (their pages left on 2026-12-11, SITE-PAGE SIGNIN 14, P6).
 // SetNewPasswordPage (/set-new-password) is where the auth-recovery edge
 // function's emailed reset link lands; ConfirmEmailPage (/confirm-email) is the
 // sign-up confirmation landing. Both are standalone status pages (they read
 // auth/recovery state, not AuthPanel), lazy like the rest of this table so they
 // stay off the first-paint graph.
-const SignInPage        = lazy(() => import('./components/auth/SignInPage.jsx'));
-const RegisterPage      = lazy(() => import('./components/auth/RegisterPage.jsx'));
-const ResetPasswordPage = lazy(() => import('./components/auth/ResetPasswordPage.jsx'));
 const SetNewPasswordPage = lazy(() => import('./components/auth/SetNewPasswordPage.jsx'));
 const VerifyEmailPage   = lazy(() => import('./components/auth/VerifyEmailPage.jsx'));
 const ConfirmEmailPage  = lazy(() => import('./components/auth/ConfirmEmailPage.jsx'));
@@ -130,6 +130,16 @@ export function Loading() {
 export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, isElevated, authLoading, params }) {
   const { missedPath, dismiss } = useMissedPath();
   const isSupport = useStore(s => isSupportRole(s.auth?.role));
+  // A MEMBER AT A SIGN-IN ADDRESS GOES ON (SITE-PAGE SIGNIN 12, step 3; the three pages' own effect, moved here with
+  // them; /reset-password by the owner's word): to a safe `next`, or /create (navigatePath refuses an unsafe one).
+  useEffect(() => {
+    if (authLoading || authTier === 'anon' || !SIGNIN_ADDRESS_MODE[view]) return;
+    // THE ACCOUNT PAGE'S RESET MAIL IS ASKED FOR A NEW PASSWORD (SITE-PAGE SIGNIN 17; the owner's answer, the chair's
+    // E-48 point 8 (b)): that mail lands here carrying the reset link's own session, and the client's recovery latch
+    // (lib/supabase.js, in memory only) is the one signal New password trusts; with it set, the reader goes on there.
+    if (view === 'reset-password' && hasActiveRecoveryFlow()) { navigatePath('/set-new-password', { replace: true }); return; }
+    navigatePath(new URLSearchParams(window.location.search).get('next') || '/create', { replace: true });
+  }, [view, authTier, authLoading]);
   return (
     <>
       {/* ⛔ THE FRONT DOOR SAYS WHEN IT HAD NO SUCH PAGE (REVIEW-P F11, ODQ §934.24(c)).
@@ -159,7 +169,10 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
       {/* Home is the Welcome landing. A bare root visit ('/') canonicalizes here
           for logged-out visitors (the front-door effect in App); members are sent
           to /create instead. The page adapts its CTAs by auth state. */}
-      {view === 'home'        && <HomeLanding isMobile={isMobile} signedIn={authTier !== 'anon'} isPremium={authTier === 'premium' || isElevated} onNavigate={setView} onSignIn={() => setAuthModalOpen(true)} />}
+      {/* THE THREE SIGN-IN ADDRESSES DRAW THE LANDING (SITE-PAGE SIGNIN 12, step 3): App opens the sign-in pop-up over it
+          in the address's form (lib/routes.js SIGNIN_ADDRESS_MODE). Written in the table's own row shape, so every one of
+          the three still resolves a page. */}
+      {(view === 'home' || view === 'signin' || view === 'register' || view === 'reset-password') && <HomeLanding isMobile={isMobile} signedIn={authTier !== 'anon'} isPremium={authTier === 'premium' || isElevated} onNavigate={setView} onSignIn={() => setAuthModalOpen(true)} />}
       {view === 'settlements' && <SettlementsPanel onNavigate={setView} routeId={params.id} />}
       {/* The Realm hub. WorldMap is the Realm body; `map` still renders it for the
           one frame before the redirect effect upgrades the URL to /realm, so
@@ -221,13 +234,10 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
       {view === 'refunds'     && <TermsPage scrollToId="terms-refunds" />}
       {view === 'dossier-success' && (
         <SingleDossierSuccessPage
-          onSignUp={() => { setView('generate'); setAuthModalOpen(true); }}
+          onSignUp={() => { setView('generate'); setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register); }}
           onGenerateAnother={() => setView('generate')}
         />
       )}
-      {view === 'signin'           && <SignInPage />}
-      {view === 'register'         && <RegisterPage />}
-      {view === 'reset-password'   && <ResetPasswordPage />}
       {view === 'set-new-password' && <SetNewPasswordPage />}
       {view === 'verify-email'     && <VerifyEmailPage />}
       {view === 'confirm-email'    && <ConfirmEmailPage />}

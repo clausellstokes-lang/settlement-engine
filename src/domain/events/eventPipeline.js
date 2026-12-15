@@ -35,6 +35,7 @@
  */
 
 import { EVENT_REGISTRY } from './registry.js';
+import { actionLabel } from './actionLabel.js';
 import { mutateSettlementChecked } from './mutate.js';
 import { deriveSystemState } from '../state/deriveSystemState.js';
 import { compareSystemState } from '../state/compareSystemState.js';
@@ -188,7 +189,7 @@ export function runEventPipeline(settlement, event, options = {}) {
   if (!event || !spec) {
     warnings.push({ severity: 'mismatch', message: `Unknown event type: ${event?.type}` });
   } else if (spec.requiresTarget && !event.targetId) {
-    warnings.push({ severity: 'mismatch', message: `${spec.label} requires a target` });
+    warnings.push({ severity: 'mismatch', message: `${actionLabel(event.type)} requires a target` });
   }
 
   // Shared abort envelope: validation mismatches and handler vetoes both
@@ -228,7 +229,7 @@ export function runEventPipeline(settlement, event, options = {}) {
       severity: 'veto',
       code: mutated.veto.code,
       detail: mutated.veto.detail,
-      message: `${spec.label || event.type} refused: ${mutated.veto.code}${mutated.veto.detail ? ` (${mutated.veto.detail})` : ''}`,
+      message: `${actionLabel(event.type)} refused: ${mutated.veto.code}${mutated.veto.detail ? ` (${mutated.veto.detail})` : ''}`,
     });
     return abortResult();
   }

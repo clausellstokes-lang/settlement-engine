@@ -15,6 +15,8 @@ import { GOLD, GOLD_BG, INK, MUTED, SECOND, CARD, sans, serif_, SP, FS, swatch, 
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { DOOR } from '../../lib/underDevelopment.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { useFounderTileEligible } from '../../hooks/useFounderTileEligible.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -105,13 +107,16 @@ export default function AccountSubscriptionSection({
               borderTop: '1px solid rgba(124,58,237,0.20)',
               fontSize: proseFontSize(FS.xs, mobile), color: swatch['#3A2F18'], lineHeight: 1.5,
             }}>
-              <b style={{ color: swatch['#7C3AED'] }}>Cartographer unlocks:</b> unlimited saves,
-              neighbours, custom content, and unlimited PDF/JSON export.
+              {/* SB3 (the seventeenth chair's ruling T-35): two sentences, the mark (W-146) ending
+                  the one that names only closed things while either of its doors is closed. */}
+              <b style={{ color: swatch['#7C3AED'] }}>Cartographer unlocks:</b> unlimited saves and unlimited
+              PDF/JSON export. It also unlocks neighbours and custom content.
+              <UnderDevelopmentMark doors={[DOOR.REALM, DOOR.CUSTOM_CONTENT]} />
             </div>
           )}
         </div>
 
-        {/* Credits card — grows "try Narrate" footer when balance is 0. */}
+        {/* Credits card: grows the free-narration footer when the balance is 0 and the free narration is unused. */}
         <div style={{
           flex: '1 1 180px',
           background: 'rgba(124,58,237,0.06)',
@@ -126,16 +131,16 @@ export default function AccountSubscriptionSection({
               {isElevated ? '\u221E' : creditBalance}
             </div>
           </div>
-          {!isElevated && creditBalance === 0 && (
+          {/* PLAIN REST 1 (the owner's point 15): the footer's selling of Narrate left (selling's home is the
+              pricing page); the promise of the free first narration stays, and the footer prints only with it. */}
+          {!isElevated && creditBalance === 0 && freeNarrationUnused && (
             <div style={{
               padding: `${SP.sm}px ${SP.md}px`,
               background: 'rgba(124,58,237,0.10)',
               borderTop: '1px solid rgba(124,58,237,0.25)',
               fontSize: proseFontSize(FS.xs, mobile), color: swatch['#3A2F18'], lineHeight: 1.5,
             }}>
-              <b style={{ color: swatch['#7C3AED'] }}>Try Narrate.</b> Turn a settlement's data
-              into table-ready prose.
-              {freeNarrationUnused && <>{' '}<span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span></>}
+              <span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span>
             </div>
           )}
         </div>

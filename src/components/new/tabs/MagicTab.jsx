@@ -147,7 +147,7 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
             <div style={{
               fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.05em',
               background: CARD_HDR, padding: `${SP.sm}px ${SP.md}px`, borderBottom: `1px solid ${BORDER}`,
-            }}>Envelope</div>
+            }}>Standing</div>
             {/* ⭐ THE ENVELOPE RUNS IN COLUMNS (owner order 2026-09-19 — "sections like
                 these … in two or three columns to conserve space"). Six facets, each a
                 label and one typed word, took six full-width lines. At six rows the
