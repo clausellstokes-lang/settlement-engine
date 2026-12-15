@@ -32,13 +32,18 @@
 import { useCallback, useId, useState } from 'react';
 import { X } from 'lucide-react';
 import {
-  BODY, BORDER, CARD, CARD_ALT, EDITOR_GROUND, ELEV, FS, GOLD, INK, MUTED, PARCH_100, R, SP, houseBloom, sans,
+  CARD, EDITOR_GROUND, FS, GOLD, PARCH_100, SP, houseBloom, sans,
 } from '../theme.js';
 import Button from './Button.jsx';
 import Badge from './Badge.jsx';
 import { useDialogFocusTrap } from './useDialogFocusTrap.js';
 import { useIconsOn } from './IconsContext.js';
 
+// THE NEW LOOK (LOOK PANELS 6, unit 3): one sheet of the paper over the dimmed page, as the export's sheet is: square, no
+// shadow, its top edge and the rule under its head the root's hairline (the forge's gold rim when the editor's halo is
+// lit), the head on the sheet's own paper with no band, the title and the close in the page's inks read from the root
+// (`organicVars.css`, which the first paint loads). The scrim, the trigger, the dialog's contract, the close's name and
+// glyph and every word unchanged. Pinned in tests/components/lookPanelsBottomSheet.test.jsx.
 export default function BottomSheet({
   title,
   triggerLabel = 'Filters',
@@ -117,11 +122,8 @@ export default function BottomSheet({
               maxHeight: '85vh',
               display: 'flex',
               flexDirection: 'column',
-              borderTop: `1px solid ${editorHalo ? GOLD : BORDER}`,
-              borderTopLeftRadius: R.lg,
-              borderTopRightRadius: R.lg,
+              borderTop: editorHalo ? `1px solid ${GOLD}` : '1px solid var(--oc-ink-hairline)',
               background: CARD,
-              boxShadow: ELEV[3],
               animation: 'sf-sheet-up 180ms ease-out',
             }}
           >
@@ -130,16 +132,13 @@ export default function BottomSheet({
               alignItems: 'center',
               gap: SP.md,
               padding: `${SP.md}px ${SP.lg}px`,
-              borderBottom: `1px solid ${BORDER}`,
-              background: CARD_ALT,
-              borderTopLeftRadius: R.lg,
-              borderTopRightRadius: R.lg,
+              borderBottom: '1px solid var(--oc-ink-hairline)',
             }}>
               <h2 id={labelId} style={{
                 flex: 1,
                 minWidth: 0,
                 margin: 0,
-                color: INK,
+                color: 'var(--oc-ink-deepest)',
                 fontFamily: sans,
                 fontSize: FS.lg,
                 lineHeight: 1.25,
@@ -154,7 +153,7 @@ export default function BottomSheet({
                 style={{
                   border: 'none',
                   background: 'transparent',
-                  color: MUTED,
+                  color: 'var(--oc-ink-secondary)',
                   cursor: 'pointer',
                   // 44px tap floor (mobile surface).
                   minWidth: 44,
@@ -167,7 +166,7 @@ export default function BottomSheet({
               >
                 {iconsOn
                   ? <X size={18} />
-                  : <span aria-hidden="true" style={{ fontSize: FS.xl, lineHeight: 1, fontWeight: 700, color: BODY }}>×</span>}
+                  : <span aria-hidden="true" style={{ fontSize: FS.xl, lineHeight: 1, fontWeight: 700, color: 'var(--oc-ink-body)' }}>×</span>}
               </button>
             </header>
             <div style={{

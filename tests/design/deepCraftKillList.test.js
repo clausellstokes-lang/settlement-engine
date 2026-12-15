@@ -299,13 +299,15 @@ const CEILINGS = Object.freeze({
   // nothing rounded or lifted added; a shrink, banked. 76 -> 75 on 2026-12-15, LOOK PANELS 5 unit 2 (measured by this
   // walk on its own lane): the shared badge (Badge.jsx) left its rounded chip for a word in the page's inks; a shrink, banked.
   // 75 -> 74 on 2026-12-15, LOOK PANELS 5 unit 3 (measured by this walk on its own lane): the shared pill (Pill.jsx) left
-  // its rounded corner for a word on the paper; a shrink, banked.
+  // its rounded corner for a word on the paper; a shrink, banked. boxShadow 58 -> 57 on 2026-12-15, LOOK PANELS 6 unit 3
+  // (measured by this walk on its own lane): the shared bottom sheet (BottomSheet.jsx) left its ELEV[3] lift for one
+  // sheet of the paper; nothing lifted added; a shrink, banked.
   borderRadius: 74,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
-  boxShadow: 58,        // print has no z-axis — depth is ink, never elevation
+  boxShadow: 57,        // print has no z-axis — depth is ink, never elevation
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
   // LOWERED BY LOOK CHROME 1 (2026-12-14): rgbaLiterals 156->155. The old desk tab strip's Guidance wash

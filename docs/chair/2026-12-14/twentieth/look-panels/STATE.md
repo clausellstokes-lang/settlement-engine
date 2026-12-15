@@ -83,6 +83,42 @@ name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw 1,308,819, g
   the security folder changed; no ceiling moved.
 - THE DEVICES' COUNTER after P6-2: 39 lines, identical to P6-1's.
 
+### P6-3, THE SHARED BOTTOM SHEET (`primitives/BottomSheet.jsx`)
+
+- MEASURED: three callers, none under the map: the Gallery's `gallery/GalleryFilterShell.jsx` and the Library's
+  `library/LibraryToolbar.jsx` (each a phone's filters), and the editor's `edit/CardEditorDialog.jsx` (its phone face,
+  with the editor's halo lit). No reader's page mounts it; no security case names it or its callers. Its blocks and
+  their devices: one sheet of the paper over the dimmed page, as the export's sheet (LOOK PANELS 1, part 3): its head a
+  line on the sheet closed by the hairline, the title in the deepest ink, the close in the page's inks.
+- BUILT: no corner, no shadow, no header band; the top edge and the rule under the head the root's hairline (the forge's
+  gold rim when the halo is lit, as before); the title, the close and its glyph in root inks (the same colours as
+  before). The scrim, the trigger and its count, the dialog's role, name, focus trap and dismissals, the close's name
+  and glyph and every word unchanged. THE CLOSE STILL PRINTS ITS GLYPH "×": printing its spoken name "Close" (as the
+  dialog's close and T-42 point 4) would change a text node inside the two stored captures, which the ruling of 15:50 UTC
+  makes a stop; NOT BUILT, listed for the chair (see NOT BUILT below).
+- Guard `tests/components/lookPanelsBottomSheet.test.jsx` (4 cases) red 3 of 4 at `845a20c1` (the function case green),
+  green after; plant (a shadow put back) reddened 2, out, `BottomSheet.jsx` sha256 equal
+  (`cda9dbac80e2c8f012bc3852574c57ce41f09f46d71719f0d648411d8cf41a00`).
+- THE TWO STORED CAPTURES OF THE PART'S OWN FORM, TAKEN AGAIN ONCE BY THE RULING OF 15:50 UTC, point (2):
+  `tests/components/primitives/editorHalo.test.jsx`'s `CAPTURE.sheetGallery.opened` and `CAPTURE.sheetLibrary.opened`
+  (the closed captures are byte-equal and untouched). PROOF: with every style attribute taken out, old and new are
+  byte-equal; the text nodes are equal; nine style attributes each side; no element added or removed. The differences,
+  five style attributes of the part's own elements, the same five in both: the sheet (old: the edge's tan, two top
+  corners of 8, the ELEV[3] shadow; new: the root's hairline, no corner, no shadow); the head (old: the edge's tan under
+  it, the alternate card's band, two corners; new: the root's hairline alone); the title, the close and its glyph (each
+  its colour alone, to the root's ink). The trigger and its count's badge are byte-equal. No text node, spoken name, role
+  or order of controls changed.
+- ONE CASE RE-AIMED, A RED OF FORM (LOOK-ALL point F): `editorHalo` A4 read the lit sheet's ELEV[3] shadow ("the sheet
+  still carries its shipped elevation"); re-aimed to the same fact in the new form, no shadow, as A3 reads the lit
+  popup's plate ("...and the sheet carries no shadow, as the popup"); the scrim's four facts and the gold rim read as
+  before; the unused `ELEV` import out.
+- NAMED, 29 files (528 cases): every test naming the part or its three callers, the raw colour budget, the kill list,
+  the counter and the anchor walker, at the tip and at `845a20c1` compared by name. Red at both, the base's own:
+  `dossierDeviceCeilings` 1, `phoneChromeFloor.census` 2, `negativeAssertionAnchor.walker` 1 (the same five offenders;
+  none of this seat's). New at the tip and cured in this commit: the two captures and A4 above, and the kill list's
+  boxShadow 58 to 57 (a fall, banked). No line under the security folder changed; no ceiling rose.
+- THE DEVICES' COUNTER after P6-3: 39 lines, identical to P6-1's.
+
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 6
 
 | file | old | new | cause |
@@ -92,6 +128,10 @@ name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw 1,308,819, g
 | `tests/lint/lucideTotality.test.js` PROP_ICON_CONSUMERS, roster B count | 5 rows, 5 | 6 rows, 6 | P6-2: the empty state consults the map's gate; the guard's own recipe (as P2's dialog close) |
 | `src/components/primitives/IconsContext.js` roster B | DialogClose, IconButton, Pill, Segmented, Stat | the same with EmptyState | P6-2: the machine-read roster the guard parses |
 | P6-2, the map's form | | | a choice of two honest readings: the old plate kept inside the map's gate (the look's rule for a map caller), no file under the map touched |
+| `tests/components/primitives/editorHalo.test.jsx` CAPTURE sheetGallery.opened, sheetLibrary.opened | the old sheet's five style attributes | the new | P6-3: taken again once by the chair's ruling of 15:50 UTC, point (2); proof in P6-3 |
+| `tests/components/primitives/editorHalo.test.jsx` A4 | the lit sheet carries ELEV[3] | the lit sheet carries no shadow | P6-3: a red of form re-aimed to the same fact in the new form (LOOK-ALL F) |
+| `tests/design/deepCraftKillList.test.js` boxShadow | 58 | 57 | P6-3: the sheet's ELEV[3] lift |
+| P6-3, the close's glyph | "×" | "×" (kept) | printing "Close" would move a text node in the two captures, a stop by the ruling; listed for the chair |
 
 ### FOR THE JOINER (LOOK PANELS 6)
 
@@ -103,6 +143,10 @@ name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw 1,308,819, g
 | `src/components/primitives/EmptyState.jsx` | P6-2: a note on the paper outside the map's gate; the old plate inside it |
 | `tests/components/lookPanelsEmptyState.test.jsx` | new: P6-2's guard |
 | `tests/lint/lucideTotality.test.js`, `src/components/primitives/IconsContext.js` | P6-2: EmptyState in roster B (LOOK PANELS 2 edited the same lines for DialogClose) |
+| `src/components/primitives/BottomSheet.jsx` | P6-3: one sheet of the paper; no corner, no shadow, no band |
+| `tests/components/lookPanelsBottomSheet.test.jsx` | new: P6-3's guard |
+| `tests/components/primitives/editorHalo.test.jsx` | P6-3: two captures taken again (signed); A4 re-aimed; `ELEV` import out (LOOK PANELS 4 and 5 edited the same constant) |
+| `tests/design/deepCraftKillList.test.js` | P6-3: boxShadow 58 to 57 |
 
 ## LOOK PANELS 5 (the successor, seated at 15:14 UTC on 2026-12-15, by the twenty-first chair)
 
@@ -823,7 +867,8 @@ then the pictures (the new form only, for my eye; this STATE's table in words; H
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
 LOOK PANELS 6 (the twenty-first chair's seating message, point 5, is the order; the ruling of 15:50 UTC binds the
 disclosure and the bottom sheet): THE DISCLOSURE, DONE (P6-1 above, its one capture taken again by the ruling). THE
-EMPTY STATE, DONE (P6-2). NEXT, in order, each pushed alone with one line to the chair: the bottom sheet; the stat; the share's panel; the
+EMPTY STATE, DONE (P6-2). THE BOTTOM SHEET, DONE (P6-3; its close keeps "×", listed). NEXT, in order, each pushed
+alone with one line to the chair: the stat; the share's panel; the
 fault at 390 on the Library's campaign folder head; the pictures; the close (lint and design whole once beside 71 of
 3,904; the first paint by the script above beside 1,308,819 / 411,661 / 344,514). THE DEVICES' COUNTER: the scratch
 config is a `mergeConfig` of `vite.config.js` (vite imported by its absolute path under `node_modules`) with
