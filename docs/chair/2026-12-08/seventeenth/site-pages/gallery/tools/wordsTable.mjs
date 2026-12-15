@@ -324,7 +324,7 @@ const GONE_EXTRA = [
   { label: '141 pop. (population in the card meta)', base: 'Town / 2,392 pop. / Riverside', src: 'GalleryCard.jsx:43-47', note: 'printed by the capture; the drawing\'s meta has no population', in: printedIn(isKind('c:meta')) },
   { label: '(description, 2-line clamp)', base: 'item.description', src: 'GalleryCard.jsx:174-190', note: 'when the listing has one; the capture\'s stubs have none' },
   { label: '(reactions, top 3 with a count)', base: 'e.g. "Worth exploring" 3', src: 'GalleryReactionChips.jsx:63-92; data/galleryReactionVocab.js:22-27', note: 'when a listing has reactions; RULED-1 G2 rules the names' },
-  { label: '(Living world N)', base: '"Living world 72"', src: 'AlivenessBadge.jsx:66-92', note: 'only when stamped' },
+  { label: '(Living world N)', base: '"Living world 72"', src: 'AlivenessBadge.jsx at the base, lines 66 to 92', note: 'only when stamped' },
 ];
 const inList = (g) => [...(g.in || [])];
 const goneRows = [...gone.values(), ...GONE_EXTRA].map((g) =>

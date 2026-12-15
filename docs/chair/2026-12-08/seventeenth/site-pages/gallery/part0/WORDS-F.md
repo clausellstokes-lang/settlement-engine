@@ -78,7 +78,7 @@ Marks: SAME 21, RULED 7, THE PRODUCT'S 2, SAMPLE-NEW 7, GONE 13.
 | _(not in the fragment)_ | Town / 2,392 pop. / Riverside [141 pop. (population in the card meta)] | GONE | GalleryCard.jsx:43-47; printed L1440, L390; printed by the capture; the drawing's meta has no population |
 | _(not in the fragment)_ | item.description [(description, 2-line clamp)] | GONE | GalleryCard.jsx:174-190; not in the capture; when the listing has one; the capture's stubs have none |
 | _(not in the fragment)_ | e.g. "Worth exploring" 3 [(reactions, top 3 with a count)] | GONE | GalleryReactionChips.jsx:63-92; data/galleryReactionVocab.js:22-27; not in the capture; when a listing has reactions; RULED-1 G2 rules the names |
-| _(not in the fragment)_ | "Living world 72" [(Living world N)] | GONE | AlivenessBadge.jsx:66-92; not in the capture; only when stamped |
+| _(not in the fragment)_ | "Living world 72" [(Living world N)] | GONE | AlivenessBadge.jsx at the base, lines 66 to 92; not in the capture; only when stamped |
 
 ## SAMPLE-NEW rows
 

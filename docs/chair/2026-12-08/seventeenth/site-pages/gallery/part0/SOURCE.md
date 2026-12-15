@@ -32,7 +32,7 @@ The page is the Settlements list at `/gallery` (view `gallery`, no slug, no hub)
 | heading | h2 "Filters" (desk) / BottomSheet h2 "Filters" (phone) | `GalleryFilterShell.jsx:113-115,84` | |
 | heading | h3 per facet group (uppercase by CSS) | `GalleryFilterShell.jsx:18-30` | |
 | heading | h3 card name | `GalleryCard.jsx:155-165` | |
-| live region | count strip `role="status" aria-live="polite" tabIndex=-1` (focus target after Retry) | `GalleryTopbar.jsx:84` | second status: "Loading more…" `GalleryList.jsx:217` |
+| live region | count strip `role="status" aria-live="polite" tabIndex=-1` (focus target after Retry) | `GalleryTopbar.jsx:84` | second status: "Loading more…" `GalleryList.jsx` at the base, line 217 |
 | hash anchors | none (no `#…` target on the page) | | |
 | data-* | none on the list | | |
 
@@ -89,7 +89,7 @@ No link anywhere writes a filter, sort, search or tab into a `/gallery?…` addr
 | `tests/design/siteGrammarSheet.test.js` | reads only `src/styles/siteGrammar.css` (every selector `.sg…`, >40 rules, no radius/shadow/colour literal/`!important`, font >=14 px desk, >=12 px in `max-width<=600` media, `--sg-sheet-work` 1040px, `--sg-sheet-read` 666px, `--sg-read` 552 px) and `src/styles/siteWash.css` (`.page-wash…`, `--wash-veil: 0.62`, frame widths = the two sheets); `dist/index.html` sheet carries no `.sg-sheet`/`.page-wash` | 12 tests (3 run only if `siteWash.css` exists, 2 only on a built `dist`). NOT named in `scripts/mutation-coverage-manifest.json` (grep: no key), which is why the manifest totality is red on the base (lane STATE) |
 | `tests/copy/tierWord.census.test.js:148-155` | register TOKEN_CASED row "the gallery facet chips": GallerySidebar + GalleryCard + GalleryDetail case the tier token with `textTransform:'capitalize'`; a register that GROWS reds | 1 row, shrink-only |
 | `tests/lint/economyReadModelCoverage.walker.test.js:190-193` | GallerySidebar.jsx and galleryUtils.js classified (prosperity is a facet, not a live read) | rationale rows |
-| `tests/lint/loadingNarrationRatchet.test.js:71,167-175` | `BARE_LOADING_PIN = 29`, EXACT, regex `/['"\`>]Loading\b/` over src/components code (comments blanked). Two of the 29 are here: `GalleryList.jsx:229` `'Loading...'`, `GalleryTopbar.jsx:98` `` `Loading ${nounPlural}...` ``. ("Loading more settlements..." at `GalleryList.jsx:218` is JSX text after whitespace: not counted.) | 29 exact both ways |
+| `tests/lint/loadingNarrationRatchet.test.js:71,167-175` | `BARE_LOADING_PIN = 29`, EXACT, regex `/['"\`>]Loading\b/` over src/components code (comments blanked). Two of the 29 are here: `GalleryList.jsx` at the base, line 229 `'Loading...'`, `GalleryTopbar.jsx:98` `` `Loading ${nounPlural}...` ``. ("Loading more settlements..." at `GalleryList.jsx` at the base, line 218, is JSX text after whitespace: not counted.) | 29 exact both ways |
 | `tests/lint/lucideTotality.test.js:206,218,378-388` | `GalleryPage.jsx` is in FROZEN_DIRECT_IMPORTERS (it imports `Sparkles`, `GalleryPage.jsx:9,44`); shrink-only + honesty: if the import leaves, the row must be deleted in the same change | 127 rows (2026-08-03), shrink-only |
 | `tests/components/aboutSplit.test.jsx:301-313` | GalleryPage.jsx must `import PageHeader from '…primitives/PageHeader.jsx'` and render `<PageHeader` | pattern |
 | `tests/store/campaignRuntimeRouteGate.test.js:122` | AppViews must contain `campaignLazy(() => import('./components/GalleryPage.jsx'))` | string |
@@ -173,7 +173,7 @@ No link anywhere writes a filter, sort, search or tab into a `/gallery?…` addr
 | 15 | Empty: "Forge your own" (primary) | both | → `/create` | `GalleryList.jsx:195-201` |
 | 16 | Filtered-nothing: "Clear filters" (secondary) | both | `clearFilters(); setSearch('')` | `GalleryList.jsx:186-193` |
 | 17 | Error: "Try again" (secondary sm, `aria-disabled` while loading) | both | `retryList()`: failed NEXT page → `loadMore`; else re-run the query; focus → count strip | `GalleryList.jsx:130-143`; hook `:396-399` |
-| 18 | "Load more" (gold; "Loading..." + busy + disabled while loading) | both, when `hasMore` | `loadMore` (next 24) | `GalleryList.jsx:221-232`; hook `:351-388` |
+| 18 | "Load more" (gold; "Loading..." + busy + disabled while loading) | both, when `hasMore` | `loadMore` (next 24) | `GalleryList.jsx` at the base, lines 221 to 232; hook `:351-388` |
 
 ### g2. Every filter, search and sort: what it matches
 
@@ -257,7 +257,7 @@ with no singular ("1 views") (`GalleryCard.jsx:214,217`; `galleryUtils.js:115-12
 | Signed out | `!auth.user` | no "Yours" group; vote → action error (below) | `GallerySidebar.jsx:72` |
 | Signed in | `auth.user` | "Yours" group with two tick boxes | same |
 | Loading first page | `listLoading && items.length===0 && !listError` | count strip "Loading settlements..."; six blank aria-hidden boxes (min-height 280) | `GalleryTopbar.jsx:98`; `GalleryList.jsx:152-161` |
-| Loading more | `listLoading && items.length>0` | cards stay; `<p role=status aria-live=polite>` "Loading more settlements..."; Load more reads "Loading..." (busy, disabled); count strip "Loading settlements..." | `GalleryList.jsx:216-232` |
+| Loading more | `listLoading && items.length>0` | cards stay; `<p role=status aria-live=polite>` "Loading more settlements..."; Load more reads "Loading..." (busy, disabled); count strip "Loading settlements..." | `GalleryList.jsx` at the base, lines 216 to 232 |
 | (same line on a query change) | a filter/search/sort change while cards are shown: `loadList` keeps the old cards until it settles | the same "Loading more settlements..." line shows though nothing more is loading | `hook:135-145` |
 | Listed | items | grid `repeat(auto-fill, minmax(min(100%,270px),1fr))` of cards; count "N public settlements" / "1 public settlement" | `GalleryList.jsx:205-215`; `GalleryTopbar.jsx:98` |
 | Empty, invitation shown | not filtered, no items, `invited` | PARCH box: italic serif "Be the first to publish one. A shared dossier gets its own page that anyone can find." + "×" (Dismiss the gallery invitation) + primary "Forge your own"; count "0 public settlements" | `GalleryList.jsx:162-203`; `en.js:1051` |
@@ -270,7 +270,7 @@ with no singular ("1 views") (`GalleryCard.jsx:214,217`; `galleryUtils.js:115-12
 | My settlements only | `filters.mine` | search disabled (opacity 0.6) + "Search is off in your settlements"; facet groups hidden; count "N public settlements" (the word "public" stays); no Load more | `GalleryTopbar.jsx:42-58,103-114`; `GallerySidebar.jsx:80` |
 | My unlisted only | `filters.unlistedMine` | facet groups hidden; cards carry "Unlisted" badge, "0 votes", no population, "0 views", "0 comments"; count "N public settlements" | `GalleryCard.jsx:120-136` |
 | Featured only | `filters.featuredOnly` | minimal tiles (no votes, description, terrain); facets still shown but ignored | `lib/gallery.js:397-414` |
-| More pages | `hasMore` (= total > (page+1)×24) | gold "Load more" | `GalleryList.jsx:221-232`; `lib/gallery.js:1006-1010` |
+| More pages | `hasMore` (= total > (page+1)×24) | gold "Load more" | `GalleryList.jsx` at the base, lines 221 to 232; `lib/gallery.js:1006-1010` |
 | Render throw | boundary | "The gallery could not be shown." + "The rest of the realm stands. Try again, or turn elsewhere." + danger "Try again" | `GalleryPage.jsx:190-195`; `en.js:1165`; `FeatureErrorBoundary.jsx:104-127` |
 | Tab Maps / Campaigns | door closed | "Under development" (the door) | `GalleryPage.jsx:198-205` |
 
@@ -283,7 +283,7 @@ with no singular ("1 views") (`GalleryCard.jsx:214,217`; `galleryUtils.js:115-12
 | 1 | Picture | `item.imageUrl` else the tier's stock painting; no tier → the name's initial on a gradient | alt = `imageAlt`/name, or stock "A painting of a typical {tier}, not of {name} itself." | inside a raw `<button>` "Open <name>" (`:71-139`; `GalleryImage.jsx:19-50`) |
 | 2 | Badges over the picture | `netVotes`; `curated`; `unlisted` | "N votes" (gold); "Curated"; "Unlisted" | part of the picture button (`:87-136`) |
 | 3 | Name (h3, serif) | `item.name` | name, else "Untitled settlement" | ghost Button → open (`:141-166`) |
-| 4 | Meta row (CSS capitalize) | `tier`, `population`, `terrain`; `aliveness` | "Town / 2,392 pop. / Riverside" then "Living world 72" (only when stamped) | text (`:43-47,167-173`; `AlivenessBadge.jsx:66-92`) |
+| 4 | Meta row (CSS capitalize) | `tier`, `population`, `terrain`; `aliveness` | "Town / 2,392 pop. / Riverside" then "Living world 72" (only when stamped) | text (`:43-47,167-173`; `AlivenessBadge.jsx` at the base, lines 66 to 92) |
 | 5 | Description (2-line clamp) | `item.description` (sanitised HTML) | rich text | text (`:174-190`) |
 | 6 | Tags (≤5, CSS capitalize) | `governmentType`, `"<magic> magic"`, `stability`, `primaryResource`, `tags[]` | e.g. "Council", "Low Magic", "Stable", "Timber" | text (`:48-54,191-207`) |
 | 7 | Reactions (top 3, >0) | `item.reactions` | label then its count, e.g. "Worth exploring" 3 (`data/galleryReactionVocab.js:22-27`) | text, `aria-label="Reader reactions"` (`:210`; `GalleryReactionChips.jsx:63-92`) |
