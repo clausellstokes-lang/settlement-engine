@@ -164,6 +164,8 @@
  */
 import { useId, useState } from 'react';
 
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
 import { t } from '../../copy/index.js';
 import { savePhase } from '../../domain/campaign/canon.js';
 import { declarationsFor, isEditableCard } from '../../domain/edit/fieldDeclarations.js';
@@ -179,10 +181,11 @@ import {
 import { PULSE_UNDO_CAP } from '../../store/pulseUndoCap.js';
 import { raisedHere, REFUSAL_SURFACES } from '../../lib/refusalReasons.js';
 import { doorClosed, DOOR } from '../../lib/underDevelopment.js';
-import { ClerkNote } from '../generate/ClerkNote.jsx';
+import { Surface } from '../organic/Manuscript.jsx';
+import { GroupLabel, SectionHead } from '../organic/Devices.jsx';
 import Button from '../primitives/Button.jsx';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
-import { BORDER, GOLD, GOLD_TXT, INK, MUTED, sans, serif_, FS, SP } from '../theme.js';
+import { AS_DRAWN } from '../settlement/EditVerb.jsx';
 import CardEditorDialog from './CardEditorDialog.jsx';
 import DecreeRegistryPage from './DecreeRegistryPage.jsx';
 import { personNamingCollision } from '../../domain/personRename.js'; // CUT-3 (K12-S23): the naming guard, lazy with this leaf
@@ -475,6 +478,23 @@ function chronicleHrefFor(row) {
   return id === '' ? '' : `#chronicle-decree:${id}`;
 }
 
+/** A control of the register: the kit's verb, and Done its main verb (organicDevices.css). */
+const VERB = 'lk-verb lk-verb--act';
+const MAIN_VERB = 'lk-verb lk-verb--act lk-verb--main';
+
+/**
+ * One notice of the kit: its rubric in the rubric capitals, then its words (LOOK PANELS B 3).
+ * @param {string} rubric @param {string} words @param {string|undefined} role @param {string} [tone]
+ */
+function noticeOf(rubric, words, role, tone = '') {
+  return (
+    <div className={`lk-edit-notice${tone}`} role={role}>
+      <div className="lk-edit-kicker">{rubric}</div>
+      <div className="lk-edit-notice__line">{words}</div>
+    </div>
+  );
+}
+
 /**
  * THE EDIT-MODE SHELL. It takes no props: everything it shows is read off the store the
  * mount already composes, which is what lets `src/App.jsx` mount it as a one-liner behind
@@ -581,20 +601,14 @@ export default function EditModeShell() {
     setOpen({ cardType: found.cardType, subject: found.subject, create: false });
   };
 
-  // The forge's gold on the tome's own ground (design §3). The halo and the umber belong
-  // to the POP-UP alone (§3 halo item 5), so nothing here carries either.
-  const rubric = {
-    fontFamily: sans, fontSize: FS.sm, fontWeight: 700,
-    letterSpacing: '0.1em', textTransform: 'uppercase', color: GOLD_TXT, margin: 0,
-  };
-  const head = { ...rubric, color: INK, marginTop: SP.md };
-  const line = { fontFamily: serif_, fontSize: FS.sm, color: INK, margin: 0 };
-  const quiet = { fontFamily: sans, fontSize: FS.sm, color: MUTED };
-  const rowBox = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.sm };
-  const frame = {
-    display: 'flex', flexDirection: 'column', gap: SP.sm,
-    padding: `${SP.md}px ${SP.lg}px`, border: `1px solid ${GOLD}`, textAlign: 'left',
-  };
+  // THE NEW LOOK (LOOK PANELS B 3, part 4.3; the owner's order of 2026-12-14): the register is a
+  // page of the kit. Its head the kit's section head, kept in the copy's own spelling; the four
+  // heads the kit's group labels (still `h3`); each row a line of words and verbs; every control
+  // a verb of the kit on the house's Button, its box unset, so the keyboard walker still reads
+  // each by its tag; Done the kit's main verb; the notes and the refusal lines of the kit where
+  // the shared clerk's note drew a stripe (that part is not this lane's and is left as it is).
+  // The halo stays the POP-UP's alone (§3 halo item 5). Every word, order, press and disable is
+  // as before. Pinned in tests/components/lookPanelsEditStack.test.jsx.
 
   // ⛔ THE MODE IS READ THROUGH THE SLICE'S OWN READER, and OFF renders nothing at all.
   // `src/App.jsx` mounts this leaf on a bare truthiness read of the preference bag, which
@@ -607,12 +621,10 @@ export default function EditModeShell() {
   // shape and nothing else: no register, no door, no control that would refuse later.
   if (admitted !== true) {
     return (
-      <section aria-labelledby={headingId} style={frame}>
-        <h2 id={headingId} style={rubric}>{t('edit.shell.title')}</h2>
-        <ClerkNote role="alert" rubric={t('edit.shell.refusalRubric')}>
-          {t('edit.shell.refusalGated')}
-        </ClerkNote>
-      </section>
+      <Surface as="section" aria-labelledby={headingId} className="lk-page lk-edit-panel lk-edit-shell">
+        <SectionHead id={headingId} headCase="today">{t('edit.shell.title')}</SectionHead>
+        {noticeOf(t('edit.shell.refusalRubric'), t('edit.shell.refusalGated'), 'alert')}
+      </Surface>
     );
   }
 
@@ -630,26 +642,26 @@ export default function EditModeShell() {
     // where one does not: an offer with no writer is words, not a control.
     const addable = addFieldsFor(cardType) !== null;
     return (
-      <div key={cardType} style={rowBox}>
+      <div key={cardType} className="lk-edit-row lk-edit-shell__row">
         <Button
-          variant="secondary"
-          size="sm"
+          className={VERB}
+          style={AS_DRAWN}
           disabled={subject === null}
           onClick={() => subject !== null && setOpen({ cardType, subject, create: false })}
         >
-          {t('edit.shell.pencil', { card: name })}
+          <span className="lk-verb__text">{t('edit.shell.pencil', { card: name })}</span>
         </Button>
         {roster ? (
           <Button
-            variant="ghost"
-            size="sm"
+            className={VERB}
+            style={AS_DRAWN}
             disabled={!addable}
             onClick={() => addable && setOpen({ cardType, subject: NEW_SUBJECT, create: true })}
           >
-            {t('edit.shell.plus', { card: name })}
+            <span className="lk-verb__text">{t('edit.shell.plus', { card: name })}</span>
           </Button>
         ) : null}
-        {roster && !addable ? <span style={quiet}>{t('edit.shell.plusReason')}</span> : null}
+        {roster && !addable ? <span className="lk-edit-hint">{t('edit.shell.plusReason')}</span> : null}
       </div>
     );
   };
@@ -675,39 +687,33 @@ export default function EditModeShell() {
     else if (subjects.length > 1) reason = t('edit.shell.sealAmbiguous');
     else if (named === '') reason = t(REASON_KEYS[act.needs]);
     return (
-      <div key={act.seal} style={rowBox}>
+      <div key={act.seal} className="lk-edit-row lk-edit-shell__row">
         <Button
-          variant="secondary"
-          size="sm"
+          className={VERB}
+          style={AS_DRAWN}
           disabled={named === ''}
           onClick={() => named !== '' && stageSeal(act.seal, named)}
         >
-          {t(SEAL_NAME_KEYS[act.seal])}
+          <span className="lk-verb__text">{t(SEAL_NAME_KEYS[act.seal])}</span>
         </Button>
-        {reason === '' ? null : <span style={quiet}>{reason}</span>}
+        {reason === '' ? null : <span className="lk-edit-hint">{reason}</span>}
       </div>
     );
   };
 
   /** @param {string} cardType */
   const sealBlock = (cardType) => (
-    <div
-      key={cardType}
-      style={{
-        display: 'flex', flexDirection: 'column', gap: SP.xs,
-        borderTop: `1px solid ${BORDER}`, paddingTop: SP.xs,
-      }}
-    >
-      <span style={quiet}>{t(CARD_NAME_KEYS[cardType])}</span>
+    <div key={cardType} className="lk-edit-shell__seals">
+      <span className="lk-edit-hint">{t(CARD_NAME_KEYS[cardType])}</span>
       {SEALS[cardType].map((act) => sealRow(act))}
     </div>
   );
 
   /** @param {string} cardType */
   const provenanceRow = (cardType) => (
-    <div key={cardType} style={rowBox}>
-      <span style={line}>{t(CARD_NAME_KEYS[cardType])}</span>
-      <span style={quiet}>
+    <div key={cardType} className="lk-edit-row lk-edit-shell__row">
+      <span className="lk-edit-shell__name">{t(CARD_NAME_KEYS[cardType])}</span>
+      <span className="lk-edit-hint">
         {t('edit.shell.provenance', { source: t(CARD_NAME_KEYS[DERIVED_SOURCE[cardType]]) })}
       </span>
     </div>
@@ -723,20 +729,20 @@ export default function EditModeShell() {
    * @param {{ id: string, name: string, offStage: boolean }} row
    */
   const counterpartyRow = (row) => (
-    <div key={row.id} style={rowBox}>
-      <span style={line}>{row.name}</span>
-      <span style={quiet}>
+    <div key={row.id} className="lk-edit-row lk-edit-shell__row">
+      <span className="lk-edit-shell__name">{row.name}</span>
+      <span className="lk-edit-hint">
         {row.offStage ? t('edit.shell.counterparty.offStage') : t('edit.shell.counterparty.real')}
       </span>
       {row.offStage ? (
         <Button
-          variant="secondary"
-          size="sm"
+          className={VERB}
+          style={AS_DRAWN}
           onClick={() => generate?.(undefined, {
             promote: row.id, at: REFUSAL_SURFACES.EDIT_FORGE,
           })}
         >
-          {t('edit.shell.counterparty.forge')}
+          <span className="lk-verb__text">{t('edit.shell.counterparty.forge')}</span>
         </Button>
       ) : null}
     </div>
@@ -764,38 +770,38 @@ export default function EditModeShell() {
   const badgeForEntry = (entry) => counterpartyBadgeOf(saved, entry);
 
   return (
-    <section aria-labelledby={headingId} style={frame}>
-      <h2 id={headingId} style={rubric}>{t('edit.shell.title')}</h2>
-      <p style={line}>{t('edit.shell.indicator')}</p>
+    <Surface as="section" aria-labelledby={headingId} className="lk-page lk-edit-panel lk-edit-shell">
+      <SectionHead id={headingId} headCase="today">{t('edit.shell.title')}</SectionHead>
+      <p className="lk-edit-line">{t('edit.shell.indicator')}</p>
 
-      <h3 style={head}>{t('edit.shell.cardsHead')}</h3>
+      <GroupLabel>{t('edit.shell.cardsHead')}</GroupLabel>
       {declared.map((cardType) => pencilRow(cardType))}
 
-      <h3 style={head}>{t('edit.shell.actsHead')}</h3>
-      <ClerkNote rubric={t('edit.shell.actsHead')}>{t('edit.shell.actsNote')}</ClerkNote>
+      <GroupLabel>{t('edit.shell.actsHead')}</GroupLabel>
+      {noticeOf(t('edit.shell.actsHead'), t('edit.shell.actsNote'), undefined, ' lk-edit-notice--note')}
       {sealed.map((cardType) => sealBlock(cardType))}
 
-      <h3 style={head}>{t('edit.shell.counterpartiesHead')}</h3>
-      <div style={rowBox}>
+      <GroupLabel>{t('edit.shell.counterpartiesHead')}</GroupLabel>
+      <div className="lk-edit-row lk-edit-shell__row">
         <Button
-          variant="secondary"
-          size="sm"
+          className={VERB}
+          style={AS_DRAWN}
           disabled={!overSave}
           onClick={() => overSave && setOpen({ cardType: PHANTOM_CARD, subject: NEW_SUBJECT, create: true })}
         >
-          {t('edit.shell.counterparty.add')}
+          <span className="lk-verb__text">{t('edit.shell.counterparty.add')}</span>
         </Button>
-        <span style={quiet}>{t('edit.shell.counterparty.note')}</span>
-        {overSave ? null : <span style={quiet}>{t('edit.shell.counterparty.addReason')}</span>}
+        <span className="lk-edit-hint">{t('edit.shell.counterparty.note')}</span>
+        {overSave ? null : <span className="lk-edit-hint">{t('edit.shell.counterparty.addReason')}</span>}
       </div>
       {counterparties.length === 0
-        ? <span style={quiet}>{t('edit.shell.counterparty.none')}</span>
+        ? <span className="lk-edit-hint">{t('edit.shell.counterparty.none')}</span>
         : counterparties.map((row) => counterpartyRow(row))}
       <RefusalNotice
         refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.EDIT_FORGE) ? lastRefusal : null}
       />
 
-      <h3 style={head}>{t('edit.shell.derivedHead')}</h3>
+      <GroupLabel>{t('edit.shell.derivedHead')}</GroupLabel>
       {derived.map((cardType) => provenanceRow(cardType))}
 
       {/* ⭐ THE PAGE OF DECREES AT THE FOOT (EM-D3c). It carries its own heading, so the
@@ -815,7 +821,7 @@ export default function EditModeShell() {
         realmRung={!doorClosed(DOOR.REALM)}
       />
 
-      <Button variant="primary" size="sm" onClick={leaveMode}>{t('edit.shell.done')}</Button>
+      <Button className={MAIN_VERB} style={AS_DRAWN} onClick={leaveMode}><span className="lk-verb__text">{t('edit.shell.done')}</span></Button>
 
       <CardEditorDialog
         open={open !== null}
@@ -830,6 +836,6 @@ export default function EditModeShell() {
         createFields={open !== null && open.create ? addFieldsFor(open.cardType) : null}
         onClose={() => setOpen(null)}
       />
-    </section>
+    </Surface>
   );
 }

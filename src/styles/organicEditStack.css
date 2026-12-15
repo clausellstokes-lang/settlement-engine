@@ -133,3 +133,14 @@
 .lk-edit-dialog > .lk-verb { align-self: flex-start; }
 .lk-edit-notice { display: flex; flex-direction: column; gap: 0.1rem; }
 .lk-edit-notice__line { font-size: var(--lk-t4); color: var(--_rubric); }
+
+/* The edit shell (edit/EditModeShell.jsx, LOOK PANELS B 3): a page of the kit; each register row a line of a name, its
+   verbs and its quiet reason; the acts of one card under a hairline; a note of the kit in the body's ink. */
+.lk-edit-shell { display: flex; flex-direction: column; align-items: stretch; gap: 0.3rem; }
+.lk-edit-shell > .lk-group { margin-top: 0.6rem; }
+.lk-edit-shell__row { gap: 0.2rem 1rem; }
+.lk-edit-shell__name { font-size: var(--lk-t4); color: var(--_ink-strong); }
+.lk-edit-shell .lk-edit-hint { font-family: var(--_sans); font-size: var(--lk-t5); }
+.lk-edit-shell__seals { display: flex; flex-direction: column; gap: 0.1rem; padding-top: 0.3rem; border-top: 1px solid var(--_hairline); }
+.lk-edit-shell > .lk-verb--main { align-self: flex-start; margin-top: 0.6rem; }
+.lk-edit-notice--note .lk-edit-notice__line { color: var(--_ink-body); }

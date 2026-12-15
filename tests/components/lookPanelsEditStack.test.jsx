@@ -413,3 +413,55 @@ describe("the card's dialog (edit/CardEditorDialog.jsx) in the new look", () => 
     expect(body.getAttribute('style'), 'no inline layout on the body').toBeNull();
   });
 });
+
+describe('the edit shell (edit/EditModeShell.jsx) in the new look', () => {
+  const SETTLEMENT = {
+    id: 'save-1', name: 'Stoneford', tier: 'town', culture: 'germanic',
+    npcs: [{ id: 'npc-1', name: 'Alda', role: 'Reeve', status: 'active', note: '' }],
+    institutions: [{ id: 'inst-1', name: 'The Mill', category: 'trade', state: 'sound' }],
+    powerStructure: { governingName: 'Alda', factions: [{ id: 'fac-1', faction: 'The Guild', category: 'trade', power: 40 }] },
+    config: { terrainType: 'plains', culture: 'germanic' },
+  };
+  function seat(admitted) {
+    Object.assign(storeState, {
+      userPrefs: { editorMode: 'plain' }, settlement: SETTLEMENT, savedSettlements: [], activeSaveId: 'save-1',
+      lastSeed: 'seed-1', phase: 'draft', canEditSettlement: () => admitted, setUserPref: () => {}, lastRefusal: null,
+    });
+  }
+  afterEach(() => { for (const key of Object.keys(storeState)) if (key !== 'aiSettlement') delete storeState[key]; });
+
+  test("a page of the kit: its head, the register's four group labels, every control a verb, Done the main verb; no box", async () => {
+    seat(true);
+    const EditModeShell = (await import('../../src/components/edit/EditModeShell.jsx')).default;
+    const { t } = await import('../../src/copy/index.js');
+    const { container } = render(<EditModeShell />);
+    const shell = container.querySelector('section');
+    expect(shell.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    expect(shell.querySelector(':scope > .lk-sechead h2.lk-sechead__text').textContent).toBe(t('edit.shell.title'));
+    expect([...shell.querySelectorAll(':scope > h3.lk-group')].map((h) => h.textContent))
+      .toEqual(['edit.shell.cardsHead', 'edit.shell.actsHead', 'edit.shell.counterpartiesHead', 'edit.shell.derivedHead'].map((k) => t(k)));
+    const own = [...shell.querySelectorAll('button')].filter((b) => !b.closest('[data-testid="decree-registry-page"]'));
+    expect(own.length).toBeGreaterThan(10);
+    expect(own.filter((b) => !b.classList.contains('lk-verb')).map((b) => b.textContent), 'each control a verb of the kit').toEqual([]);
+    const done = own.find((b) => b.textContent === t('edit.shell.done'));
+    expect(done.classList.contains('lk-verb--main'), "Done the kit's main verb").toBe(true);
+    expect(boxedInline(shell).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    expect([shell, ...shell.querySelectorAll('*')].filter((n) => n.getAttribute('style') && !n.closest('button')).map((n) => n.outerHTML.slice(0, 80)),
+      'no inline layout').toEqual([]);
+    expect(RAW_HEX.test(shell.innerHTML), 'no raw colour').toBe(false);
+  });
+
+  test('the refused face: the head and one notice of the kit, its role alert kept', async () => {
+    seat(false);
+    const EditModeShell = (await import('../../src/components/edit/EditModeShell.jsx')).default;
+    const { t } = await import('../../src/copy/index.js');
+    const { container, getAllByRole } = render(<EditModeShell />);
+    const shell = container.querySelector('section');
+    expect(shell.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    const alerts = getAllByRole('alert');
+    expect(alerts.length).toBe(1);
+    expect(alerts[0].classList.contains('lk-edit-notice')).toBe(true);
+    expect(alerts[0].textContent).toBe(`${t('edit.shell.refusalRubric')}${t('edit.shell.refusalGated')}`);
+    expect(boxedInline(shell).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+  });
+});

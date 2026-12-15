@@ -197,7 +197,21 @@ session screen but its faith block. 6. The close.
     Named, green: `cardEditorDialog` (its rim arm unmoved), `editShellPlusDoor`, `phantomDoor`, `personRenameRefusalLine`,
     `personNamingRefusal`, `freeFieldGlyphNotice`, `primitives/editorHalo`, `editModeShell`, `editDeclarations`,
     `editPools`, `uiA11yContract.walker`, `noClampOnDossierText.walker`, `rawColorLiteral` (1083), `lucideTotality`;
-    `phoneChromeFloor.census` the base's 2, line for line.
+    `phoneChromeFloor.census` the base's 2, line for line. Pushed `9ffd04b39`.
+  - 4.3 the shell (`edit/EditModeShell.jsx`): a page of the kit (`Surface`, a `section` named by its head as before);
+    its head the kit's section head in the copy's own spelling (`headCase="today"`, so no letter moves); the mode's line;
+    "Cards", "Acts", "Counterparties", "Derived" the kit's group labels (each still an `h3`, a direct child, the page of
+    decrees after them and Done last, as the shell's own A9 reads); each register row a line of its name, its verbs and
+    its quiet reason; the acts of one card under a hairline; the acts' note and the refused face's notice lines of the
+    kit (the refusal's role "alert" kept) where the shared clerk's note drew a stripe; every control the kit's verb on the
+    house's Button (so `uiA11yContract.walker` reads each by its tag; its floor of ten editor controls held), Done the
+    main verb; `RefusalNotice` (a shared part, not this lane's) mounted as before. No word, order, press or disable
+    moved. Red 2 of 2 (the admitted face and the refused face, two cases in `lookPanelsEditStack.test.jsx`); green
+    after; one plant (a fill put back on a register row) reddened 1 and is out, sha256 equal (`9aaf2c0896c8075889a0ee124c7e135a8e48dabbc94c6be299b268b453645636`).
+    Named, green: the 25 files naming the shell, the dialog or the page with the lane's guards (`editModeShell`,
+    `editShellPlusDoor`, `phantomDoor`, `sealWriters`, `doorsGuideDecreeRung`, `registryMount`, `registryRealityBadge`,
+    `phantomCloudId`, `decreeChronicleVoice`, `cardEditorDialog`, `decreeRegistryPage`, the two walkers, the census,
+    `rawColorLiteral` 1083, `lucideTotality` and the rest): 226 cases, reds only the census's base 2, line for line.
 
 ## THE CLOSE (LOOK PANELS B 2, unit 5)
 
@@ -276,6 +290,8 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 | `tests/components/lookPanelsEditStack.test.jsx` (again) | 4.1 (B 3): the page of decrees' describe |
 | `src/components/edit/CardEditorDialog.jsx` | 4.2 (B 3): its body a page of the kit, its notices lines of the kit, Save and Confirm the kit's main verb; the `ClerkNote` and theme imports out, the kit's sheets and page and `AS_DRAWN` in. MEETS any lane that rebuilds `PortablePopup`/`BottomSheet` (LOOK PANELS 2's): this file only hands them its body |
 | `src/styles/organicEditStack.css`, `tests/components/lookPanelsEditStack.test.jsx` (again) | 4.2 (B 3): the dialog's few rules and its describe |
+| `src/components/edit/EditModeShell.jsx` | 4.3 (B 3): a page of the kit; the `ClerkNote` and theme imports out, the kit's sheets, page, devices and `AS_DRAWN` in; two module helpers (`VERB`, `MAIN_VERB`, `noticeOf`). `App.jsx`'s eager fallback line is not touched |
+| `src/styles/organicEditStack.css`, `tests/components/lookPanelsEditStack.test.jsx` (again) | 4.3 (B 3): the shell's few rules and its describe (two cases) |
 
 ## FOR THE READER
 
@@ -326,7 +342,11 @@ gzip 411,455 and 411,487; Brotli 344,562 and 344,508 (the close's STOP above).
 
 - The card of a regeneration's changes (`primitives/RegenerationDeltaCard.jsx`): named to the chair, not this lane's
   (the shared parts' folder is LOOK PANELS 2's).
-- Part 4, THE EDIT SHELL, NOT BEGUN by LOOK PANELS B 2 (it could not close whole inside the line once the close was
+- (Part 4 is BUILT by LOOK PANELS B 3, above. Left of it, not this lane's: the dialog's frame, rim and halo
+  (`primitives/PortablePopup.jsx`, `primitives/BottomSheet.jsx`, LOOK PANELS 2's), the shared clerk's note
+  (`generate/ClerkNote.jsx`, which the Create page also mounts), `primitives/RefusalNotice.jsx`, and the dialog's two
+  field controls (`edit/FreeField.jsx`, `edit/PoolField.jsx`), which were not among the three files.) Its older
+  measure: Part 4, THE EDIT SHELL, NOT BEGUN by LOOK PANELS B 2 (it could not close whole inside the line once the close was
   held back): `edit/EditModeShell.jsx` (835 lines, 25 inline styles), `edit/CardEditorDialog.jsx` (513, 1),
   `edit/DecreeRegistryPage.jsx` (514, 28); mounted by `App.jsx` lazily where `userPrefs.editorMode` is set (the
   editor's door); 21 test files name them (`grep -rlnE "EditModeShell|CardEditorDialog|DecreeRegistryPage" tests`), none
@@ -341,10 +361,11 @@ gzip 411,455 and 411,487; Brotli 344,562 and 344,508 (the close's STOP above).
 ## RESUME PLAN
 
 A successor on another account starts alone from here. LOOK PANELS B 3 (seated 09:30 UTC on 2026-12-15 at
-`f0fb61625`) pushed part 4.1, the page of decrees (`917ef5e5b`), and 4.2, the card's dialog; NEXT: 4.3
-`EditModeShell.jsx` (keep
-each control the house's `Button` with the kit's verb class and `AS_DRAWN` from `settlement/EditVerb.jsx`, so
-`uiA11yContract.walker`'s floor of ten editor controls holds); part 5 NOT TO BE BEGUN (the seating message). The first
+`f0fb61625`) pushed PART 4 WHOLE: 4.1 the page of decrees (`917ef5e5b`), 4.2 the card's dialog (`9ffd04b39`), 4.3
+the shell (this file's commit). NEXT: THE CLOSE (`tests/lint` and `tests/design` whole once beside the base worktree at
+`f0fb61625`; the first paint's three figures old and new as `tests/build/vendorPdfLazy.test.js` measures them; FOR THE
+JOINER by name). Part 5, the session's screen, NOT BEGUN by B 3 (its seating message: "do not begin PART 5"); its
+measure is in NOT BUILT below. The first
 paint's stop is ruled (T-49 point 12 (e)): no proof is owed. LOOK PANELS B 1 closed at its line with part 2's first seven
 panels pushed (2.1 to 2.7). LOOK PANELS B 2 CLOSED at its line with a STOP at the close (above): 2.8 to 2.11 pushed: part 2 is whole; part 3's comparison panel pushed at this file's commit, its card named and not built (`primitives/`).
 1. Read on `lane/chair-2026-11-08`: COMMON-TWENTIETH.md, `prompts/START-LOOK-PANELS-B-2.txt` and through it
