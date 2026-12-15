@@ -136,3 +136,51 @@ test('G4 in forced colours a blot-bound button is a plain box with a line, its p
   for (const x of r) { expect(x.line).toBe('solid'); expect(x.before).toBe('none'); }
   await ctx.close();
 });
+
+/* THE LAUNCH SKIN AS A BLOT (the owner's word of 2026-12-15, "also means the purple ones"; the chair's stop of 21:47
+   UTC): with the late sheet applied, a pixel inside a letter of a launch-skin button is the letters' gold, not the
+   ground's purple; the ground at the button's middle above its letters is the same purple as today's (the sheet
+   refused); and the box is the same to the px. Pricing at 1,440, every launch-skin button in view. */
+test('the launch skin: its letters are painted above its ground, its ground the same purple, its box unmoved', async ({ browser }) => {
+  const read = async (refuse) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    if (refuse) await page.route(/blot[^/]*\.css/, (r) => r.abort());
+    await page.goto('/pricing', { waitUntil: 'load', timeout: 45_000 });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForSelector('[data-skin="launch"]', { timeout: 30_000 });
+    if (!refuse) await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-skin="launch"]')).borderTopColor === 'rgba(0, 0, 0, 0)', null, { timeout: 30_000 });
+    const el = page.locator('[data-skin="launch"]').first();
+    await el.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    const geo = await el.evaluate((b) => {
+      const t = [...b.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+      const range = document.createRange();
+      range.setStart(t[0], 0); range.setEnd(t[t.length - 1], t[t.length - 1].textContent.length);
+      const r = range.getBoundingClientRect(), bb = b.getBoundingClientRect();
+      return { text: { x: r.left, y: r.top, w: r.width, h: r.height }, box: { x: bb.left, y: bb.top, w: bb.width, h: bb.height } };
+    });
+    const shot = await page.screenshot({ clip: { x: Math.floor(geo.box.x), y: Math.floor(geo.box.y), width: Math.ceil(geo.box.w), height: Math.ceil(geo.box.h) } });
+    const px = await page.evaluate(async ({ png, geo }) => {
+      const img = new Image(); img.src = `data:image/png;base64,${png}`; await img.decode();
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const ox = Math.floor(geo.box.x), oy = Math.floor(geo.box.y);
+      const at = (x, y) => [...g.getImageData(Math.round(x - ox), Math.round(y - oy), 1, 1).data].slice(0, 3);
+      // gold in the letters' box: red and green high, blue lower (the letters' gradient runs gold-400 to gold-100)
+      const d = g.getImageData(Math.round(geo.text.x - ox), Math.round(geo.text.y - oy), Math.max(1, Math.round(geo.text.w)), Math.max(1, Math.round(geo.text.h))).data;
+      let gold = 0;
+      for (let k = 0; k < d.length; k += 4) if (d[k] > 170 && d[k + 1] > 140 && d[k + 2] < d[k] - 30) gold++;
+      // the ground at the middle, three px above the letters' box
+      return { gold, middle: at(geo.box.x + geo.box.w / 2, geo.text.y - 3) };
+    }, { png: shot.toString('base64'), geo });
+    await ctx.close();
+    return { ...geo, ...px };
+  };
+  const today = await read(true);
+  const blot = await read(false);
+  expect(today.gold, 'presence control: today\'s letters are gold').toBeGreaterThan(10);
+  expect(blot.gold, 'the letters are painted above the blot\'s ground').toBeGreaterThan(today.gold * 0.8);
+  for (let k = 0; k < 3; k++) expect(Math.abs(blot.middle[k] - today.middle[k]), `the ground's channel ${k} at the middle`).toBeLessThanOrEqual(3);
+  for (const k of ['x', 'y', 'w', 'h']) expect(Math.abs(blot.box[k] - today.box[k]), `the box: ${k}`).toBeLessThanOrEqual(0.5);
+});

@@ -165,6 +165,22 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
   sha256 equal after (1fe02c79ba926711...). Every file that renders the Button run again: only the three base reds.
   The eager custom properties add 289 B in their minified form to the render-blocking CSS (by the generator's lines;
   not rebuilt): about 20,223 + 289.
+- THE CHAIR'S STOP ON THE LAUNCH SKIN (21:47 UTC, read on 3d47b11) AND THE OWNER'S WORD ON THE PURPLE ONES (21:21 UTC):
+  the cause was as the chair measured it (the letters are the button's own background clipped to its text; the patch,
+  inside the button's own stacking context, painted over them). CURED AT U6 (2fd950590): the launch blot opens no
+  stacking context of its own. THE CASE OWED (this commit): `e2e/look-buttons-guarantees.spec.js`, "the launch skin":
+  on Pricing at 1,440, with the late sheet applied, the letters' box holds the letters' gold (as many gold pixels as
+  today's, within a fifth), the ground at the middle above the letters is today's purple within 3 per channel, the box
+  equal within 0.5 px. PLANT (the launch blot given its own stacking context again, the state of 3d47b11) reds it; the
+  spec's sha256 equal after (bb623c838e705fc4...). The component case pinning the structure stands in
+  `buttonInkBlot.test.jsx` (the launch blot: `isolation: auto`). COUNTS: the launch skin is worn by request at 10
+  places (`variant="launch"` or an expression naming it) and by the pill at 41 places that render
+  `<AvailableAtLaunchPill>` (each a launch-locked control). OTHER SKINS PAINTED BY THE BUTTON'S OWN BACKGROUND OR
+  PSEUDO-ELEMENT: none found; `background-clip: text` is written only in `Button.jsx` (the launch skin) and
+  `tokens.js` (its definition), and no sheet draws a `::before` or `::after` on `.sf-btn` or `.sf-blot` but the late
+  sheet's own patch. THE LATE SHEET'S PLACE (the chair's 21:40 point (6)): the built entry chunk
+  (`dist/assets/index-*.js`) itself requests `assets/blot-*.css`, so no route can draw a kit button before the request
+  is made.
 - THE UNITS THE SEATING MESSAGE ORDERS ARE BUILT (U1 to U6, U3b, U8). U7 (the hand-written buttons) WAITS FOR THE
   CHAIR'S WORD; nothing of it is touched. THE SEAT STOPS HERE.
 
