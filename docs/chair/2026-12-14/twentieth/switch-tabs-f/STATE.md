@@ -122,6 +122,10 @@ whole against the base's titles. The security folder whole on the tip.
    face the veiled ruler's own archetype put back reddens it; then out, the sha256 equal. The five arms' id-form line of
    the chair's message of 23:55 UTC was NOT TAKEN: none of the five was red for that cause on this lane.
 4. `tests/lint` whole on the tip against the base's titles (the joiner's STATE holds them): no title added.
-5. The pictures (unit 4 of the pointer; the way: `docs/chair/2026-12-13/nineteenth/switch-frame/STATE.md` UNIT 3), under
-   `pictures/` here with `OLD-NEW.md`; look at each; one line to the chair.
+5. THE PICTURES, AS THE CHAIR'S MESSAGE OF 00:21 UTC CHANGED THEM (its next entry carries it): no old design in any
+   picture and no old-beside-new pair. At most four pictures of the NEW Power tab alone, on this lane's tree in the site's own
+   faces (the maker's page and a reader's page at 1366, the maker's page at 390, one more if a state needs it), each after
+   `document.fonts.ready` with `document.fonts.check` asserted for the serif and the sans named in `src/index.css`; look at each.
+   And `OLD-NEW.md` here, IN WORDS: a table of what the old tab did that the new one does not, from a reading of both markups
+   and one mounted walk of each (this STATE's FOR THE OWNER section is its start). One line to the chair.
 6. The close line: `TABS SWITCH F 1 BUILT <sha>`.
