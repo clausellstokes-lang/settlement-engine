@@ -135,6 +135,30 @@ name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw 1,308,819, g
   folder changed; no ceiling moved.
 - THE DEVICES' COUNTER after P6-4: 39 lines, identical to P6-1's.
 
+### THE CLOSE OF LOOK PANELS 6 (at its line, at `580978f9` and the STATE commit above it)
+
+- `tests/lint` and `tests/design` WHOLE at `580978f9` (one JSON report): 71 failed of 3,904 in 32 files, the count the
+  predecessor's close stands at. No red names a file of this seat. NOT MADE: a whole run at the base compared name by
+  name (the count alone, as every seat of this lane before).
+- THE FIRST PAINT, FOR THE ONE SIGNING (`vite build`; the entry and every `modulepreload` file of `dist/index.html`, 8
+  files; raw, gzip level 9, Brotli quality 11, by Node's zlib), measured on both trees by the same script: at
+  `e1867bcc` (a worktree outside the checkout) raw 1,308,819, gzip 411,661, Brotli 344,514, equal to LOOK PANELS 5's
+  figures by name; at `580978f9` raw 1,308,819 (equal), gzip 411,654 (7 fewer), BROTLI 344,576 (62 MORE). The cause,
+  measured: seven of the eight files are byte-equal; the entry is the same length and differs only in the hashed names
+  of lazy chunks and in the order of its export table (which letter names which export), no first-paint code changed;
+  the four parts of this seat stand in lazy chunks. A rise is not this seat's to sign: listed here beside P4-1's.
+- NOT BUILT, BY NAME (in the seating message's order): THE SHARE'S PANEL (not begun: it could not close whole inside the
+  line); THE FAULT AT 390 ON THE LIBRARY'S CAMPAIGN FOLDER HEAD (`settlements/CampaignFolder.jsx`); THE PICTURES (the new
+  form only, Home's two badges among them); THE BOTTOM SHEET'S CLOSE PRINTING "Close" (held by the ruling of 15:50 UTC:
+  it moves a text node in two captures; the chair's to rule).
+- FOUND, NOT MINE, LISTED: `negativeAssertionAnchor.walker` is red at this lane's base by five files' offenders, three of
+  them this lane's own earlier guards (`lookPanelsCardLettering` line 24, `lookPanelsDialog` line 50,
+  `lookPanelsPageHead` line 156), with `simulationDrawerPresentation` and `dossierFrameSwitch`; an optional follow-up
+  (each anchored by the helpers' rule, as P5-1's negatives were), not built.
+- CHOICES FOR THE CHAIR TO STRIKE: the root inks chosen per part (P6-1 to P6-4); the empty state's old plate kept inside
+  the map's gate and its row in roster B (P6-2); `editorHalo` A4 re-aimed (P6-3); the bottom sheet's close keeping "×"
+  (P6-3).
+
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 6
 
 | file | old | new | cause |
@@ -885,11 +909,24 @@ then the pictures (the new form only, for my eye; this STATE's table in words; H
 `tests/design` whole once (beside 72 of 3,904 less the kill list's cure); the first paint by the script above.
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
 LOOK PANELS 6 (the twenty-first chair's seating message, point 5, is the order; the ruling of 15:50 UTC binds the
-disclosure and the bottom sheet): THE DISCLOSURE, DONE (P6-1 above, its one capture taken again by the ruling). THE
-EMPTY STATE, DONE (P6-2). THE BOTTOM SHEET, DONE (P6-3; its close keeps "×", listed). THE STAT, DONE (P6-4). NEXT, in
-order, each pushed alone with one line to the chair: the share's panel; the
-fault at 390 on the Library's campaign folder head; the pictures; the close (lint and design whole once beside 71 of
-3,904; the first paint by the script above beside 1,308,819 / 411,661 / 344,514). THE DEVICES' COUNTER: the scratch
-config is a `mergeConfig` of `vite.config.js` (vite imported by its absolute path under `node_modules`) with
-`test.chaiConfig.truncateThreshold: 0`, run on `tests/design/dossierDeviceCeilings.test.jsx`; its 39 lines are compared
-with the list above.
+disclosure and the bottom sheet): THE DISCLOSURE, DONE (P6-1, its one capture taken again by the ruling). THE EMPTY
+STATE, DONE (P6-2). THE BOTTOM SHEET, DONE (P6-3; its close keeps "×", listed). THE STAT, DONE (P6-4). LOOK PANELS 6
+CLOSED AT ITS LINE after P6-4 and its close (above). A SUCCESSOR STARTS AT THE SHARE'S PANEL. Read first the chair's
+file (`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on `lane/chair-2026-11-08`) for entries newer
+than X-3 that name this lane: a ruling on the bottom sheet's "Close" or on the first paint's 62 Brotli bytes binds before
+any unit. NEXT, in order, each pushed alone with one line to the chair:
+1. THE SHARE'S PANEL (the inline panel in `SettlementDetail.jsx` and `ShareToGallery.jsx`): PRESENTATION ALONE. Nothing
+   of what a share shows, withholds or says moves; no file that composes a shared, a public or a players' page is
+   opened; a line that says what a share shows is HELD and not changed; every line a maker reads there listed first and
+   shown after exactly as before; the two security cases naming `ShareToGallery` run by name before and after and never
+   re-aimed. A case on the Gallery's lane reads three of that panel's lines: no letter moves.
+2. THE FAULT AT 390 on the Library's campaign folder head (`src/components/settlements/CampaignFolder.jsx`): its actions
+   wrap to a third line at 390 wide (LOOK PANELS 4's walk).
+3. THE PICTURES (the new form only, for the seat's own eye; this STATE's table in words; Home's two badges among them).
+4. THE CLOSE: lint and design whole once (beside 71 of 3,904); the first paint by the script (build; sum the entry and
+   every `modulepreload` file of `dist/index.html`; raw, gzip level 9, Brotli quality 11) beside 1,308,819 / 411,654 /
+   344,576 at `580978f9`.
+THE DEVICES' COUNTER after each unit: a scratch config outside the repository, a `mergeConfig` of `vite.config.js` (vite
+imported by its absolute path under `node_modules`) with `test.chaiConfig.truncateThreshold: 0`, run on
+`tests/design/dossierDeviceCeilings.test.jsx`; its 39 lines compared with P5-1's list (11 ROSE, the base's own).
+Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
