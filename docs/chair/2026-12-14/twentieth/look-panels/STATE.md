@@ -58,6 +58,29 @@ name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw 1,308,819, g
 - THE DEVICES' COUNTER after P6-1: 39 lines, the 11 ROSE lines identical to P5-1's list (the disclosure is not mounted in
   the counter's walk).
 
+### P6-1b, THE FOLD'S MARK (the chair's message of 17:34 UTC on the owner's word; built after the close)
+
+- RULED: the mark is the up-and-down pair the dossier's section heads draw (`.lk-secfold__summary::after` and its open
+  form in `src/styles/organicDevices.css`), never sideways: "▾" while folded, "▴" while open. BUILT on the part's own
+  form: one constant `FOLD_MARK` in `primitives/Disclosure.jsx` turns the pair; the mark's size and ink as P6-1 left them;
+  nothing else of the part changed; no word moved.
+- THE `sheet` FORM KEEPS "▸" AND "▾", NOT CHANGED, FOR THE CHAIR: its folded heads' names (the mark in their text) stand
+  in a stored census (`tests/components/createAdvancedCensus.expected.json`) and an e2e fixture
+  (`e2e/fixtures/createSearchHeldRest.json`), with pins in `createFormFrame.test.jsx` (lines 289, 348, 432) and
+  `sectionSearch.test.jsx` (lines 66, 179, 238); turning it re-records a census (a kept stop), so it is more than a
+  small unit. Measured: turning it reds 7 cases of those two files.
+- Guard `lookPanelsDisclosure`: one arm added (the folded and open marks are the section heads' pair, read from the
+  sheet itself); the old glyph's two pins in that guard moved ("▸" to "▾" folded, "▾" to "▴" open); red 3 of 5 before
+  the cure, green after; plant (the sideways glyph put back in `FOLD_MARK`) reddened 3, out, `Disclosure.jsx` sha256
+  equal (`6f450e94a2542750e21049373b825ec1125729388e781b8b6ea66c7125a0f53c`).
+- THE CAPTURE TAKEN AGAIN under the same ruling: `createFormFrame.disclosureDefault.base.json`; PROOF: old and new are
+  byte-equal but the mark's one text node (shut "▸" to "▾", open "▾" to "▴").
+- NAMED: the 56 files of P6-1 with every test pinning "▸" (860 cases): no red that was not red at P6-1's base run.
+- OTHER SIDEWAYS FOLD MARKS, LISTED AND NOT CHANGED (the chair rules each): `src/components/settlement/FaithSection.jsx`
+  line 176 ("▾"/"▸" on "What this faith touches"); `src/components/InstitutionalGrid.jsx` line 78 (a fold's head always
+  "▸"); under the map, `src/components/map/PantheonPanel.jsx` line 256 and `src/components/map/SimulationRulesDisclosure.jsx`
+  line 36 (each "▾"/"▸").
+
 ### P6-2, THE SHARED EMPTY STATE (`primitives/EmptyState.jsx`)
 
 - MEASURED: seven callers. Six outside the map: `settlement/NarrativeArchivePanel.jsx` (the maker's Edit face),
@@ -171,6 +194,8 @@ name (N-96 (d)): lint and design whole 71 of 3,904; first paint raw 1,308,819, g
 | `tests/components/primitives/editorHalo.test.jsx` CAPTURE sheetGallery.opened, sheetLibrary.opened | the old sheet's five style attributes | the new | P6-3: taken again once by the chair's ruling of 15:50 UTC, point (2); proof in P6-3 |
 | `tests/components/primitives/editorHalo.test.jsx` A4 | the lit sheet carries ELEV[3] | the lit sheet carries no shadow | P6-3: a red of form re-aimed to the same fact in the new form (LOOK-ALL F) |
 | `tests/design/deepCraftKillList.test.js` boxShadow | 58 | 57 | P6-3: the sheet's ELEV[3] lift |
+| `tests/components/createFormFrame.disclosureDefault.base.json` | the marks "▸" / "▾" | "▾" / "▴" | P6-1b: taken again once by the chair's message of 17:34 UTC; only the mark's text node differs |
+| `tests/components/lookPanelsDisclosure.test.jsx` | pins "▸", "▸Fine-tune3Optionala", "▾Fine-tune3abody" | "▾", "▾...", "▴..." | P6-1b: the old glyph's pins moved with it (as ruled) |
 | P6-4, the label's ink | the muted tan | the root's secondary ink | the nearest page ink; the figure's ink the same colour |
 | P6-3, the close's glyph | "×" | "×" (kept) | printing "Close" would move a text node in the two captures, a stop by the ruling; listed for the chair |
 
@@ -911,7 +936,8 @@ Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; ne
 LOOK PANELS 6 (the twenty-first chair's seating message, point 5, is the order; the ruling of 15:50 UTC binds the
 disclosure and the bottom sheet): THE DISCLOSURE, DONE (P6-1, its one capture taken again by the ruling). THE EMPTY
 STATE, DONE (P6-2). THE BOTTOM SHEET, DONE (P6-3; its close keeps "×", listed). THE STAT, DONE (P6-4). LOOK PANELS 6
-CLOSED AT ITS LINE after P6-4 and its close (above). A SUCCESSOR STARTS AT THE SHARE'S PANEL. Read first the chair's
+CLOSED AT ITS LINE after P6-4 and its close (above). P6-1b, THE FOLD'S MARK, BUILT after the close (the
+part's own form; the `sheet` form and four other sites listed for the chair). A SUCCESSOR STARTS AT THE SHARE'S PANEL. Read first the chair's
 file (`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on `lane/chair-2026-11-08`) for entries newer
 than X-3 that name this lane: a ruling on the bottom sheet's "Close" or on the first paint's 62 Brotli bytes binds before
 any unit. NEXT, in order, each pushed alone with one line to the chair:

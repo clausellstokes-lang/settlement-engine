@@ -6,6 +6,12 @@ import Badge from './Badge.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
+// THE FOLD'S MARK (LOOK PANELS 6, P6-1b; the chair's ruling of 17:34 UTC on the owner's word): the pair the dossier's
+// section heads draw (`.lk-secfold__summary::after` in src/styles/organicDevices.css), never sideways: the triangle that
+// points down while the part is folded, up while it is open. This one place turns the pair. The `sheet` form (Create's
+// sheet) keeps its old mark: its folded heads are named in a stored census (listed for the chair in the lane's STATE).
+const FOLD_MARK = Object.freeze({ folded: '▾', open: '▴' });
+
 export default function Disclosure({
   title,
   count = null,
@@ -113,7 +119,7 @@ export default function Disclosure({
           : <span aria-hidden="true" style={{
               width: 14, flexShrink: 0, textAlign: 'center',
               fontSize: chromeFontSize(FS.xs, mobile), lineHeight: 1, color: 'var(--oc-ink-secondary)',
-            }}>{open ? '▾' : '▸'}</span>}
+            }}>{open ? FOLD_MARK.open : FOLD_MARK.folded}</span>}
         <span style={{
           flex: 1,
           minWidth: 0,
