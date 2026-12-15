@@ -14,7 +14,7 @@ import {
   TERRAIN_OPTIONS,
   TIER_OPTIONS,
 } from './galleryUtils.js';
-import GalleryFilterShell, { SidebarSection } from './GalleryFilterShell.jsx';
+import GalleryFilterShell, { SidebarSection, galleryChipFace } from './GalleryFilterShell.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -27,11 +27,11 @@ function FilterChips({ options, value = [], onToggle, labels = null }) {
         return (
           <Button
             key={option}
-            variant={isOn ? 'gold' : 'secondary'}
+            variant="secondary"
             size="sm"
             onClick={() => onToggle(option)}
             aria-pressed={isOn}
-            style={labels ? undefined : { textTransform: 'capitalize' }}
+            style={labels ? galleryChipFace(isOn) : { ...galleryChipFace(isOn), textTransform: 'capitalize' }}
           >
             {labels?.[option] || human(TIER_LABELS[option] || option)}
           </Button>

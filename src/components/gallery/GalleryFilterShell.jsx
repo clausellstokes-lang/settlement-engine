@@ -4,6 +4,25 @@ import BottomSheet from '../primitives/BottomSheet.jsx';
 import Button from '../primitives/Button.jsx';
 import { BORDER, CARD_ALT, FS, GOLD, INK, SP, sans } from '../theme.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { crChipStyle } from '../generate/crChip.js';
+
+/**
+ * The face of a gallery filter chip: the form Create's own choice chips already have (generate/crChip.js; LOOK SITE
+ * 1, unit 3): square, a hairline edge, the instrument's face; the chosen chip inked (the strong ink for its ground and
+ * its rule, the page's tone for its letters) AND set heavier, never told by a fill alone. Only the face is taken: the
+ * chip keeps the shared Button's own small size. Handed to the Button as its `style`.
+ * @param {boolean} on
+ */
+export function galleryChipFace(on) {
+  const face = crChipStyle(on);
+  return {
+    borderRadius: face.borderRadius,
+    border: face.border,
+    '--sf-btn-bg': face['--sf-btn-bg'],
+    color: face.color,
+    fontWeight: face.fontWeight,
+  };
+}
 
 /**
  * SidebarSection — the shared section header for a gallery filter facet: an
@@ -28,17 +47,12 @@ export function SidebarSection({ title, count = 0, children }) {
         letterSpacing: 0,
       }}>
         {title}
+        {/* The count of chosen filters is a number beside the head, in the kit's count form (.lk-group__count: the
+            secondary ink, figures in columns), never a pill (LOOK SITE 1, unit 3). */}
         {count > 0 && (
           <span style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minWidth: 16,
-            height: 16,
-            padding: '0 5px',
-            borderRadius: 999,
-            background: GOLD,
-            color: INK,
+            color: 'var(--oc-ink-secondary)',
+            fontVariantNumeric: 'tabular-nums',
             fontFamily: sans,
             fontSize: chromeFontSize(FS.xxs, mobile),
             fontWeight: 950,

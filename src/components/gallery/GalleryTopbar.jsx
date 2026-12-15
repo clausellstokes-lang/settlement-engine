@@ -82,6 +82,10 @@ export default function GalleryTopbar({
           across first load, query change, and load-more. The list/detail
           skeletons stay aria-hidden so the load is announced exactly once. */}
       <div ref={countRef} tabIndex={-1} className="sf-readable-strip" role="status" aria-live="polite" style={{
+        // The strip keeps its readable ground and hairline, square and flat (the look's laws; LOOK SITE 1, unit 3):
+        // the shared class in index.css is read by the first paint and is not changed for this one caller.
+        borderRadius: 0,
+        boxShadow: 'none',
         gridColumn: '1 / -1',
         color: BODY,
         fontFamily: sans,

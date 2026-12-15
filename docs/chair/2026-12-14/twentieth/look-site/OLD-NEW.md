@@ -21,3 +21,14 @@ before.
 WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Read from the old and the new markup: the mark's span loses its
 fill, border, padding and rounded corner and its ink goes from gold to the secondary ink; the card loses its left
 border of 3px gold; no word, control or handler moves.
+
+## Unit 3: the Gallery
+
+What changes for a person: the Settlements / Maps / Campaigns switch is three square buttons side by side, the chosen
+one dark with light letters, instead of a rounded pill with a raised white chosen part. The filter's choices (size,
+terrain, magic, culture, prosperity) are square, the chosen ones dark with light letters and bolder, instead of gold.
+The number of chosen filters beside a group's name is a plain number, not a gold bubble. The "0 public settlements"
+line sits in a square box with no shadow.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Read from the old and the new markup: each control keeps its
+role, its pressed state, its words and its handler; only corners, fills, shadows, ink and weight move.
