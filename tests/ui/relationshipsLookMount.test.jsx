@@ -15,6 +15,7 @@ import { render, cleanup, fireEvent, act } from '@testing-library/react';
 import { useStore } from '../../src/store/index.js';
 import { RelationshipsTab } from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import { entriesIn } from '../../src/components/organic/SectionList.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const STORE_EMPTY = { campaigns: [], savedSettlements: [] };
 beforeEach(() => { act(() => { useStore.setState(STORE_EMPTY); }); });
@@ -93,7 +94,7 @@ describe("the Relationships tab in the kit's devices, on every face", () => {
       for (const b of [...container.querySelectorAll('button[aria-expanded="false"]')]) fireEvent.click(b);
       expect(container.textContent, 'the neighbour\'s fold opens').toContain('A second market day.');
       expect(container.textContent, 'the tie\'s fold opens').toContain('The guild wants Ilsa gone.');
-      expect(container.textContent, 'no printed fold arrow').not.toMatch(/[▲▼▸]/);
+      for (const mark of ['▲', '▼', '▸']) expectAbsentWithAnchor(container.textContent, mark, 'Old Grudge', 'no printed fold arrow or bullet');
       expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
     });
   }

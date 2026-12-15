@@ -20,7 +20,9 @@ each a commit of its own with its pictures.
 | Traditions (`TraditionsTab.jsx`) | BUILT, pushed with its four pictures | `51df77690` |
 | Relationships (`RelationshipsTab.jsx`) | BUILT by LOOK WORLD A 3, pushed | `c4ed8c72a4` |
 | Relationships' golden of its dark markup (`neighbourMirrorLine` C4) | RE-RECORDED AS THE CHAIR SIGNED IT on six conditions (its message of about 03:16 UTC on 2026-12-15) | the commit that carries this line |
-| Relationships' pictures and its table (unit 3) | NOT BEGUN | |
+| Relationships' table (unit 3, `OLD-NEW.md`) | BUILT | the commit that carries this line |
+| Relationships' pictures (unit 3) | NOT BUILT: LOOK WORLD A 3 reached its line (its harness is in the RESUME PLAN) | |
+| LOOK WORLD A 3 | CLOSED at its line | the commit that carries this line |
 | History beside its mock: the chair's ruling (T-34 point 7) | BUILT: the tension's quote as the kit's quotation with its speaker; two italic sentences 0.4em apart; one picture retaken | `9f255ed16` |
 | The five Daily Life citations | SIGNED by the chair (T-34 point 7): four rows of the citation baseline under a growth note | the commit that carries this line |
 | The bookmarks' addresses (T-34 point 3 (e)) | MEASURED, NOTHING TO BUILD: see below | |
@@ -239,6 +241,17 @@ heads in the kit's sentence case ("Neighbour network (1)"), the printed arrows (
 gone, and spaces between runs that the old flex rows ran together. Eslint clean. THE RAW COLOURS: 1,143, UNCHANGED (the
 old tab's three inline colours sat in edge strings this walk does not count; the exported palette stays).
 
+## THE CLOSE OF LOOK WORLD A 3 (CONFIRMED, 03:44 to 04:06 UTC)
+
+`tests/design` whole: 45 files, 8 red in 5 files, the lane's base figure by name (`deepCraftKillList` 2,
+`dossierDeviceCeilings` 1, `organicHousesTowns` 2, `organicPeopleTowns` 2, `organicSamples` 1). `tests/lint` whole: 241
+files, 58 red in 26 files; two named this seat's files and are cured in the commit that carries this line, each run again
+green: `houseDescReader.walker` (the tab draws ConflictCard's `c.desc` read: one inventory row, the card's own
+classification) and `negativeAssertionAnchor.walker` (the guard's one bare negative anchored on "Old Grudge"; that
+guard's file stays red for two other files, `simulationDrawerPresentation` and `dossierFrameSwitch`, not this lane's). So
+57 red in 25 files, LOOK WORLD A 2's base figure. A FIRST WHOLE RUN of both folders together hung idle (no CPU) after
+about nine minutes and was stopped by its own ids; the two folders run apart did not hang.
+
 ## FOR THE OWNER'S SIGNING (LOOK WORLD A 3; nothing re-recorded)
 
 - `tests/ui/neighbourMirrorLine.test.js` C4, THE DARK GOLDEN of the tab's rendered markup (two cases red): OLD 3,785
@@ -305,6 +318,7 @@ Every file outside docs, a row a file:
 | `tests/ui/relationshipsTab.determinism.test.js` | re-aimed: the heads through `headIn` |
 | `tests/ui/neighbourMirrorLine.test.js` | re-aimed: the anchor "Neighbour Network" through `headIn`; its dark golden re-recorded as the chair signed it (the note above the constants) |
 | `tests/lint/nameListColumns.walker.test.js` | one row in: `RelationshipsTab.jsx :: REL_TYPES` (inline-run) |
+| `tests/lint/houseDescReader.walker.test.js` | one inventory row in: `RelationshipsTab.jsx` `c` 2 (ConflictCard's read) |
 
 Parts the tabs mount that other surfaces also mount, NOT CHANGED: `primitives/CardVoice.jsx`; `new/NarrativeNote.jsx`;
 `primitives/EntityLink.jsx`; `ProseParagraph.jsx :: MentionText`; `new/ProseBlock.jsx` (no longer mounted by History
@@ -361,6 +375,7 @@ read that the old tab did not read; no raw id is printed.
 | `tests/ui/relationshipsTab.determinism.test.js` (LOOK WORLD A 3) | "Cross-Settlement Engagements", "Active Conflicts (1)", "Neighbour Network (1)", "NPC Relationships (2)" | `headIn(...)` of the same | the kit's head case (form) |
 | `tests/ui/neighbourMirrorLine.test.js` (LOOK WORLD A 3) | the anchor 'Neighbour Network' (four lines) | `headIn('Neighbour Network')` | the same; the mirror's heading is unchanged by the kit's case |
 | `tests/lint/nameListColumns.walker.test.js` (LOOK WORLD A 3) | | `RelationshipsTab.jsx :: REL_TYPES`: inline-run | the type filter's list, moved to the view file under a new name |
+| `tests/lint/houseDescReader.walker.test.js` (LOOK WORLD A 3) | | `RelationshipsTab.jsx`: `c` 2, a conflict (ConflictCard's read, in the tab that draws it from the kit) | the read moved with the card's form into the tab; the card's own row stands |
 | (a choice, N-96 (b), LOOK WORLD A 3) | the tie's and the neighbour's open control: the kit's fold is a `<details>` | a real button that says whether it is open, its box unset | the walking security cases open the page by `button[aria-expanded="false"]`; a `<details>` would have let them read less, and re-aiming them is no look lane's; the cheaper honest form |
 | (a choice, N-96 (b), LOOK WORLD A 3) | a contact's and an engagement's colour | handed to the entry as the live card's colour (`todayStripe`) | the palette guard holds the tab to the one palette; the owner's accent choice decides, as on the rebuilt Resources and Institutions |
 | (T-31 point 6 (b), T-32 point 3 (f)) | History's four pairs in fallback type; Daily Life's four pairs | out; four pictures of each new page alone, in the site's faces | ordered by the chair |
@@ -405,7 +420,7 @@ read that the old tab did not read; no raw id is printed.
 
 ## NOT BUILT, BY NAME
 
-Relationships' pictures and its table (unit 3). The wording of the three rows of
+Relationships' pictures (unit 3): at most four, of the new tab alone, in the site's faces. The wording of the three rows of
 `nameListColumns.walker` that still name the old card parts (their verdicts stand true of the entries). A heading for each tradition's name (the old `h4`; the kit's entry carries none). The kit's first-child lift of the rubric rule, beyond History. The five
 citations above (the chair's to rule).
 
@@ -416,11 +431,13 @@ citations above (the chair's to rule).
    remote tip.
 2. The base figures above are the lane's (N-96 (d)): run only the files the next surface touches, and compare by name.
 3. Pictures (T-32 point 3): four a surface, the new page alone, on the lane's own tree, in the site's faces; no pairs.
-4. RELATIONSHIPS IS BUILT (LOOK WORLD A 3), its golden re-recorded as signed. Next: (b) Unit 3:
-   at most four pictures of the new Relationships alone on the lane's tree in the site's faces (the harness of point 5;
-   the tab is `#sf-tab-relationships` under `#sf-group-world`), each looked at and said; in `OLD-NEW.md` the table WHAT
-   THE OLD ONE DID THAT THE NEW ONE DOES NOT, in words. (c) The close (point 6), the close line `LOOK WORLD A 3 BUILT
-   <sha>`.
+4. RELATIONSHIPS IS BUILT (LOOK WORLD A 3), its golden re-recorded as signed, its table in `OLD-NEW.md`, the close's
+   runs made (THE CLOSE OF LOOK WORLD A 3). ONE THING IS LEFT: its pictures, at most four, of the new tab alone, on the
+   lane's tree, in the site's faces, each looked at and said, named in `OLD-NEW.md` under Relationships (replacing the
+   line "Pictures: not yet taken"). The harness of point 5 serves; LOOK WORLD A 3 wrote it for the town `dp-village-0`
+   (plan C; its ties and its conflict; the fixture's born towns hold no neighbours), opened `#sf-group-world` then
+   `#sf-tab-relationships`, waited for `.lk-relationships-page` and shot that element at 1366 and 390, scale 2, on the
+   maker's page (`canAuthorNpc`) and the player view (`readOnly`, `playerView`). It was not run.
 5. THE PICTURE HARNESS (scratch, never committed; rebuilt in a few lines): a directory outside the repository holding
    `index.html`; a `main.jsx` that imports the tree's `src/index.css`, `styles/a11y.css`, `styles/organic.css`,
    `styles/organicVars.css` through an alias `@repo`, calls `emitCssTokens()`, births `C:dp-hamlet-26` from
