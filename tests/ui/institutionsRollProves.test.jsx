@@ -226,7 +226,9 @@ function devicesOf(root) {
  * the kit's feigned small capitals that the roll's sheet does not set back to the plain word. THE VOICE, NAMED: the card's
  * one quote is the live CardVoice (the voice as a live component is another unit's), drawn as the live card draws it; its
  * DM line's left rule is the live one, carved out BY THE LIVE COMPONENT'S OWN ELEMENT (never by a style's value: the
- * chair's E-21 point 3), counted apart as `voiceRules` and held to the DM lines the live tab prints for the same town.
+ * chair's E-21 point 3), counted apart as `voiceRules`; the roll's DM lines, counted by that element, are held to the DM
+ * lines the live tab prints for the same town (LOOK PANELS 3 re-aimed this from the rule's count: the voice's DM line
+ * draws no left rule in the new look, so the rule's count is 0 and the element's count holds the same fact).
  */
 const FEIGNED_CAPS = [...readFileSync(join(ROOT, 'src/styles/organicDevices.css'), 'utf8').matchAll(/(\.lk-[a-z_-]+)\s*\{[^}]*text-transform:\s*uppercase/g)].map((m) => m[1].slice(1));
 const PLAIN_HERE = []; // the roll's sheet sets no kit capitals back: the kit's labels are its labels
@@ -286,7 +288,7 @@ describe('(d) THE COUNTER: the roll\'s devices at or below the live Institutions
       const k = tells[at];
       // the counter's stripes are the voice's DM rules alone (the live CardVoice, named above)
       if (cell[0] || cell[3] || cell[4] || cell[1] !== k.voiceRules) left.push(`${at}: boxes ${cell[0]} pills ${cell[3]} bars ${cell[4]} stripes ${cell[1]} (voice ${k.voiceRules})`);
-      if (k.pictographs || k.rounded || k.shadowed || k.otherRules || k.feigned.length || k.voiceRules !== liveDm[at]) left.push(`${at}: ${JSON.stringify(k)}`);
+      if (k.pictographs || k.rounded || k.shadowed || k.otherRules || k.feigned.length || k.dm !== liveDm[at]) left.push(`${at}: ${JSON.stringify(k)}`);
     }
     expect(FEIGNED_CAPS).toEqual(expect.arrayContaining(KIT_LABELS));
     expect(liveDm['look-city / owner'], 'NON-VACUITY: the city\'s owner page prints the one DM line').toBe(1);
