@@ -155,9 +155,10 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
             {goldPill}
           </span>
         )}
-        {/* The mark at the waypoint's own face, at the chrome floor (12 px). */}
+        {/* The mark at the waypoint's own face, at 14 px: it is a phrase, not a small capitals label (the
+            strict pass's floor of letters, part two, row F1; it was 12). */}
         {markDoors && (
-          <span style={{ fontFamily: MONO, fontSize: FS.sm, lineHeight: 1.4 }}>
+          <span style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.4 }}>
             <UnderDevelopmentMark doors={markDoors} ground={dark ? 'dark' : 'light'} />
           </span>
         )}
@@ -528,7 +529,7 @@ function TierStrip() {
 // The below-fold CTAs all route to real product surfaces (Forge → generate,
 // See Cartographer / pricing links → pricing, Browse the gallery → gallery), so
 // no onSignIn is needed here — the auth CTA lives only in the hero.
-export default function LandingBelowFold({ isMobile, onNavigate }) {
+export default function LandingBelowFold({ isMobile, onNavigate, signedIn = false }) {
   const pad = sectionPad(isMobile);
   const tail = creamTailFade(isMobile);
   // Pre-launch lockout (lib/launchGate.js): See Cartographer is the landing's one
@@ -570,10 +571,13 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                 top, one at the end), so the promise and its disclosure now stand
                 as one block — which is what they always were. Always visible: no
                 cap, no state, no hover, same understated idiom as §03's aiNote. */}
-            {/* "No account needed" left this stop with ruled line 11: the hero says it once. */}
-            <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
-              {tl('forge.ceiling')}
-            </p>
+            {/* "No account needed" left this stop with ruled line 11: the hero says it once. The limit is a
+                visitor's, said before it is met; a member never meets it, so it is not drawn for one (part two, M3). */}
+            {signedIn ? null : (
+              <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
+                {tl('forge.ceiling')}
+              </p>
+            )}
           </div>
           {/* Owner order (2026-07-22): the Instant Draft widget slot now hosts the
               Cnocby sample-draft card (MiniDossierCard), relocated from §02. The
@@ -713,7 +717,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             fontWeight: 600, lineHeight: 1.15, color: PARCH,
           }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('generate')}>{tl('closer.cta')}</Button>
+            <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('generate')}>{tl(signedIn ? 'hero.ctaMember' : 'closer.cta')}</Button>
           </div>
         </div>
         <TierStrip />

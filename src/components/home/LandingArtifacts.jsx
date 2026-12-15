@@ -122,9 +122,8 @@ const eyebrowGold = { fontFamily: sans, fontSize: FS['14'], fontWeight: 800, let
 // The pale notes on the cards' paper: the house's secondary ink (#6B5340), not MUTED (step 5).
 const NOTE_INK = 'var(--oc-ink-secondary)';
 const monoTag = { fontFamily: MONO, fontSize: FS['14'], color: NOTE_INK };
-// The quiet provenance stamp: how far the artifact's world was advanced. Mono, quiet. §69.3: the
-// PUBLIC landing prints no raw `week K` counter (the fact reads as an elapsed span) and no seed (point 129).
-const ageTag = `${fixture.weeks} weeks in`;
+// The span is named once, in the advance card's head ("The first 12 weeks"); the quiet stamp "12 weeks in" said it
+// again and left (the strict pass, part two, row R3). No seed is printed (point 129).
 /** The sample's own size word, as the size ladder spells it ("village"): ruled lines 14 and 16 name it. */
 export const SAMPLE_SIZE_WORD = String(SIZE_LABEL[fixture.town.tier] || fixture.town.tier).toLowerCase();
 
@@ -437,7 +436,6 @@ export function AdvanceTimeCard() {
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: SP.sm, flexWrap: 'wrap', borderTop: `1px solid ${BORDER}`, marginTop: SP.lg, paddingTop: SP.md }}>
         <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>{tl('realm.derivedLine')}</span>
-        <span style={monoTag}>{ageTag}</span>
       </div>
     </div>
   );
@@ -548,7 +546,8 @@ export function RealmMapCard() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: SP.md, borderTop: `1px solid ${BORDER}`, paddingTop: SP.md }}>
           {relationships.map((rel, i) => (
             <Chip key={i} tone={rel.tone} style={{ padding: '3px 10px' }}>
-              {rel.from} {rel.tone === 'danger' ? '⤬' : '⇆'} {rel.to} · {rel.type}
+              {/* Words, not arrow signs (no icon that is not a logo; the strict pass, part two, row R4). */}
+              {rel.from} and {rel.to} · {rel.type}
             </Chip>
           ))}
         </div>
@@ -616,11 +615,12 @@ const squareLabel = {
   color: BODY, background: CARD, border: `1px solid ${BORDER}`, padding: `${SP.xs}px ${SP.sm}px`,
 };
 // The word names the state; its ink is the label's own (no second channel: the look's law, T-42 point 4 (b)).
+// No hover note and no second spoken name: the shared notes said the word again in the machinery's terms
+// ("Narrative refinement layer is present."), so the label is its word alone (the strict pass, part two, row S1).
 function StateLabel({ kind }) {
   const label = tx('state.badges')?.[kind] || kind;
-  const aria = tx('state.tooltips')?.[kind] || `${label} state`;
   return (
-    <span role="status" aria-label={aria} title={aria} style={{
+    <span role="status" style={{
       ...squareLabel, padding: '3px 8px', letterSpacing: '0.04em',
     }}>{label}</span>
   );

@@ -43,6 +43,8 @@ export const landing = {
     // second button ("Sign in", which the header offers), the pointer to prices and the cue to scroll are gone.
     sub:       'Each comes with its economy, its people and the quarrel it is having this week.',
     cta:       'Forge your first settlement',
+    // A member may have forged one already: the same act in the one list's words (part two, row M1).
+    ctaMember: 'Forge a settlement',
     reassure:  'Free. No account needed.',
   },
 
@@ -116,7 +118,7 @@ export const landing = {
     // strings are the same rot as `realm.whyTraceTag`, caught in the same act.
     tabs:    ['Summary', 'Systems', 'World', 'Notes'],
     population: 'Population {n}',
-    more:    '+{n} more in the dossier',
+    more:    '{n} more in the dossier',
     save:     'Save to Library',
     saveNote: 'Free account',
     // The one interactive artifact control (owner addition W-L2/5): replays the
@@ -221,7 +223,8 @@ export const landing = {
     // Owner-gated (paid-surface behaviour); the chair rules. See .lane-resume.md.
     cta:   'See Cartographer',
     micro: 'Turns on when you do. The free tier keeps working.',
-    whyTraceTitle: 'Advance time · week {week}',
+    // The card's head names the span once (part two, row R3); the stamp "12 weeks in" left with it.
+    whyTraceTitle: 'The first {week} weeks',
     // ⛔ `whyTraceTag` ('why-trace') IS DELETED (owner, 2026-09-19). The card
     // stopped rendering the why-trace in ODQ §934.30 item 4 and a mono tag
     // reading "why-trace" over a list of real events is exactly the stale label

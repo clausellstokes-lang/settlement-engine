@@ -1,4 +1,4 @@
-# THE STRICT PASS, UNIT A: OLD BESIDE NEW, IN WORDS (PART ONE: THE FORTY RULED LINES)
+# THE STRICT PASS, UNIT A: OLD BESIDE NEW, IN WORDS (PARTS ONE TO THREE)
 
 Every line a visitor or a member reads on the landing that this push changed, old beside new, for the owner's veto.
 The numbers are the rows of `TABLE.md` beside this file. Nothing else on the page moved: no size, no ink, no place,
@@ -80,3 +80,22 @@ except where a line left and the lines under it closed up.
 
 - The hero's second button for a visitor; the hero's link to prices; the cue to scroll. The closer's "Compare plans"
   is the page's one way to the plans.
+
+## Part two: the rest of the page (rows of `TABLE.md` part two)
+
+- M1, the member's face: "Forge your first settlement" (the hero's button and the closer's) / "Forge a settlement".
+  A visitor keeps "Forge your first settlement".
+- M2, the member's face: the hero's "Library" button / (gone; the header's "Library" station stays).
+- M3, the member's face: "Without an account, a town. With a free account, every size and every dial." / (not drawn
+  for a member).
+- S1: the hover notes "Editable, not yet part of your campaign world." (on "Draft") and "Narrative refinement layer
+  is present." (on "Narrated") / (none; a reader of speech hears the word).
+- S6: "+3 more in the dossier" / "3 more in the dossier".
+- R3: "ADVANCE TIME · WEEK 12" / "THE FIRST 12 WEEKS"; the stamp "12 weeks in" / (gone).
+- R4: "CNOCBY ⇆ KESHIGORDU · TRADE PARTNER" / "CNOCBY AND KESHIGORDU · TRADE PARTNER"; "PENSHAW ⤬ CNOCBY · BORDER
+  INCIDENT" / "PENSHAW AND CNOCBY · BORDER INCIDENT".
+
+## Part three: sizes
+
+- The Realm's "Under development" mark at its waypoint: 12 px / 14 px.
+- On a phone, "Free. No account needed.": 12 px / 14 px.

@@ -227,20 +227,23 @@ describe('HomeLanding — scrollable landing', () => {
 
   // ⛔ P29 (SITE-DEFECTS B, the sixteenth chair, measured 2026-12-06): a free account at
   // `/` and `/home`, 1440 and 390, met the first-visit hero with "Forge your first
-  // settlement" and nothing that led to what it had already kept. The hero now carries ONE
-  // way to the Library, in the slot Sign in holds for a visitor, named as the header's
-  // station names it. Both widths, because on a phone the hero is the whole page.
+  // settlement" and nothing that led to what it had already kept.
+  // RE-AIMED (the strict pass, unit A, part two, rows M1 and M2): the hero's second button left for both faces (T-49
+  // point 5: an act the header already offers). The way to the Library is the header's own "Library" station, at
+  // 1,440 and at 390 (measured on the built page); and a member is not told to forge a "first" settlement. Was: "the
+  // hero offers one way to the Library (P29)".
   for (const isMobile of [false, true]) {
-    test(`signed in, ${isMobile ? 'phone' : 'desktop'}: the hero offers one way to the Library (P29)`, () => {
+    test(`signed in, ${isMobile ? 'phone' : 'desktop'}: the hero offers one button, "Forge a settlement"; the Library is the header's (P29)`, () => {
       const library = NAV.find(n => n.id === 'settlements').label;
+      expect(library).toBe('Library');
       const onNavigate = vi.fn();
       const { container } = renderLanding({ signedIn: true, isMobile, onNavigate });
       const hero = container.querySelector('section[aria-labelledby="sf-hero-title"]');
-      const doors = within(hero).queryAllByRole('button', { name: library });
-      expect(doors, 'a signed-in account meets the first-visit hero with no way to its Library (P29)').toHaveLength(1);
-      doors[0].click();
-      expect(onNavigate).toHaveBeenCalledWith('settlements');
-      // anchored on the same hero: Sign in is not offered to an account that is signed in.
+      expect(within(hero).getAllByRole('button').map((b) => b.textContent)).toEqual([landing.hero.ctaMember]);
+      expect(landing.hero.ctaMember).toBe('Forge a settlement');
+      within(hero).getByRole('button', { name: landing.hero.ctaMember }).click();
+      expect(onNavigate).toHaveBeenCalledWith('generate');
+      expect(within(hero).queryByRole('button', { name: library })).toBeNull();
       expect(within(hero).queryByRole('button', { name: /^Sign in$/ })).toBeNull();
     });
   }
@@ -402,12 +405,15 @@ describe('HomeLanding — scrollable landing', () => {
     }
   });
 
-  test('the mono provenance tag renders the world\'s age, and the page prints no seed', async () => {
+  // RE-AIMED (the strict pass, unit A, part two, row R3): the span is said once, in the advance card's head ("The first
+  // 12 weeks"); the quiet stamp "12 weeks in" said it again and left. Was: "the mono provenance tag renders the
+  // world's age".
+  test('the advance card\'s head names the world\'s age once, and the page prints no seed', async () => {
     const { container } = renderLanding();
     await screen.findByText(landing.closer.h2);
-    // §69.3 (DA-A1): the landing page is the PUBLIC surface, so the provenance stamp
-    // states an elapsed SPAN rather than a raw engine week counter.
-    expect(screen.getByText(`${fixture.weeks} weeks in`)).toBeTruthy();
+    // §69.3 (DA-A1): the landing page is the PUBLIC surface, so the span reads as elapsed weeks.
+    expect(screen.getByText(`The first ${fixture.weeks} weeks`)).toBeTruthy();
+    expect(screen.queryByText(`${fixture.weeks} weeks in`)).toBeNull();
     // Point 129: the seed is shown to no one, the product's own fixture seed included.
     expect(container.textContent).not.toContain(fixture.seed);  // anchored: the age tag is asserted rendered just above
     expect(container.textContent).not.toMatch(/seed · /);  // anchored: the age tag is asserted rendered just above
@@ -734,7 +740,8 @@ describe('HomeLanding: nothing under 14 px at a desk, nothing under 12 on the ph
     const sizes = [...container.querySelectorAll('*')].map(px).filter((n) => n !== null);
     expect(sizes.length).toBeGreaterThan(3);
     expect(Math.min(...sizes)).toBeGreaterThanOrEqual(12);
-    expect(screen.getByText(landing.hero.reassure).style.fontSize).toBe('12px');
+    // RE-AIMED (the strict pass's floor of letters, part two, row F2): the free line is a sentence, so 14 (was 12).
+    expect(screen.getByText(landing.hero.reassure).style.fontSize).toBe('14px');
   });
 });
 
@@ -793,10 +800,10 @@ describe("HomeLanding: the Realm's paragraph is the ruled line (the strict pass,
 // to prices. Was: "phone: "Credit pricing" carries 14 px of padding..." and "desk: the link is as step 2 built it".
 // What stays of the ruling: the free line moves no line and keeps its size and place.
 describe("HomeLanding: the free line after its link left (ruling 4, site-page landing, 2026-12-08; the strict pass, ruled line 5)", () => {
-  test('phone: the free line keeps its size, holds no control, and stands under the buttons', () => {
+  test('phone: the free line is at 14 px (the floor, part two, row F2), holds no control, and stands under the buttons', () => {
     const { container } = renderLanding({ isMobile: true });
     const free = screen.getByText(landing.hero.reassure);
-    expect(free.style.fontSize).toBe('12px');
+    expect(free.style.fontSize).toBe('14px');
     expect(free.querySelectorAll('button')).toHaveLength(0);
     expect(free.previousElementSibling.contains(screen.getByRole('button', { name: landing.hero.cta }))).toBe(true);
     expect(container.querySelectorAll('.sf-landing-hero button')).toHaveLength(1);
@@ -889,8 +896,11 @@ describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the 
       if (!isMobile) await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
       expect(container.textContent).not.toContain(landing.hero.reassure);
       expect(container.textContent).not.toMatch(/No account needed/);
-      // anchored: the hero's first button is drawn on the same render.
-      expect(within(container.querySelector('.sf-landing-hero')).getByRole('button', { name: landing.hero.cta })).toBeTruthy();
+      // anchored: the hero's first button is drawn on the same render, in the member's words (part two, row M1).
+      expect(within(container.querySelector('.sf-landing-hero')).getByRole('button', { name: landing.hero.ctaMember })).toBeTruthy();
+      // The visitor's limit is not drawn for a member (part two, row M3), nor the closer's "first".
+      expect(container.textContent).not.toContain(landing.forge.ceiling);
+      expect(container.textContent).not.toContain(landing.hero.cta);
       expect(within(container.querySelector('.sf-landing-hero')).queryByText(/pricing/i)).toBeNull();
     });
     test(`${isMobile ? 'phone' : 'desk'}: signed out, the free line is drawn once${isMobile ? '' : ' and the forge stop says the limit'}`, async () => {

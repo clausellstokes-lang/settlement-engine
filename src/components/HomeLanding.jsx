@@ -35,13 +35,9 @@
 
 import { lazy, Suspense, useEffect } from 'react';
 import Button from './primitives/Button.jsx';
-import { PARCH, PARCH_100, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
+import { PARCH, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
 import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
-import { NAV } from '../lib/routes.js';
-
-// The Library's name as the header's station prints it (site defects B, P29).
-const LIBRARY_LABEL = NAV.find(n => n.id === 'settlements')?.label;
 // Everything below the hero fold, code-split into ONE lazy chunk so the hero is
 // the only first-paint work on the landing surface (spec §8).
 const LandingBelowFold = lazy(() => import('./home/LandingBelowFold.jsx'));
@@ -132,31 +128,16 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           </p>
           <div style={{ display: 'flex', gap: SP.md, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
             <Button variant="primary" size="lg" onClick={() => onNavigate('generate')} style={isMobile ? undefined : DESK_TYPE}>
-              {tl('hero.cta')}
+              {tl(signedIn ? 'hero.ctaMember' : 'hero.cta')}
             </Button>
-            {/* THE STRICT PASS, ruled line 4: the visitor's second button ("Sign in") is gone; the header
-                offers it. ONCE SIGNED IN, THE SLOT LEADS TO THE LIBRARY (site defects B, P29, measured
-                2026-12-06: a free account at / and /home met this hero with no way to what it had kept),
-                in the app's dark-hero ghost treatment, named as the header's station names it. */}
-            {signedIn && (
-              <Button
-                variant="secondary"
-                size="lg"
-                onClick={() => onNavigate('settlements')}
-                style={{
-                  background: 'rgba(251,245,230,0.1)', color: PARCH_100,
-                  borderColor: isMobile ? 'rgba(232,217,176,0.7)' : 'rgba(232,217,176,0.45)',
-                  ...(isMobile ? null : DESK_TYPE),
-                }}
-              >
-                {LIBRARY_LABEL}
-              </Button>
-            )}
+            {/* THE STRICT PASS, ruled line 4 and part two's row M2: the hero's second button is gone for both
+                faces. A visitor's "Sign in" and a member's "Library" (site defects B, P29) are both the header's
+                own stations, at 1,440 and at 390 (T-49 point 5: an act the header already offers). */}
           </div>
           {/* A member has an account: the free line is not drawn for one (T-45 point 2 (d)). The pointer to
               prices that stood beside it left with ruled line 5; the closer's "Compare plans" goes there. */}
           {!signedIn && (
-            <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: isMobile ? FS.sm : FS['14'], fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
+            <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
               {tl('hero.reassure')}
             </div>
           )}

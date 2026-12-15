@@ -319,8 +319,9 @@ const CEILINGS = Object.freeze({
   // LOWERED BY LOOK CHROME 1 (2026-12-14): rgbaLiterals 156->155. The old desk tab strip's Guidance wash
   // ('rgba(122,58,168,0.05)', DossierTabStrip.jsx) left with the strip for the kit's IndexTabs; nothing added.
   // LOWERED BY THE STRICT PASS, UNIT A (SITE-PAGE LANDING 10, 2026-12-15): rgbaLiterals 148->147. The hero's cue to
-  // scroll ("Follow the road", ruled line 6) left, and its rgba ink with it; nothing added.
-  rgbaLiterals: 147,    // off-palette translucent washes; ink tones come from the ramp
+  // scroll ("Follow the road", ruled line 6) left, and its rgba ink with it; nothing added. Then 147->145 (part
+  // two, row M2): the member's "Library" button in the hero left, its fill and its edge with it.
+  rgbaLiterals: 145,    // off-palette translucent washes; ink tones come from the ramp
                         // (157->156, SITE-PAGE CREATE H (b), 2026-12-09: Fine-tune's random-pool resource chip
                         // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
