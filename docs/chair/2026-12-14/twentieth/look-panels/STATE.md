@@ -103,6 +103,24 @@ figures taken from LOOK PANELS 7 and 6 by name (N-96 (d)): lint and design whole
   at 360 (the short name: none); what stands past the edge is the folder table's hidden column heads ("Health",
   "Actions", drawn for screen readers alone) and their cells. Named here, not cured.
 - THE DEVICES' COUNTER: the Library is not in its walk; not run again for P8-3.
+- PUSHED `86cd1a87802dc38b9bc1e2b3a8309e53c153a555`; sent to the chair.
+
+### P8-4, THE PICTURES (the new form only, for the seat's own eye; taken at `86cd1a87`, Chromium, a mock member)
+
+Taken by a scratch case (never committed) and LOOKED AT; none is pushed (none is for the owner: the chair takes his on
+its own build).
+
+| surface | width | what the picture shows |
+|---|---|---|
+| Create, Advanced, Institutions open, its first category opened | 1,440 | the section's head with the small open mark "▾"; the open category "Adventuring" with the large "▼" at the right end of its line, its houses under it on the paper, each ruled off by a hairline; the folded "Crafts" and "Criminal" with the large "▲". Right as ruled. |
+| the Library, one campaign folder and one loose settlement | 390 | the folder head on two lines (the fold's word "Collapse", the folder's mark, "The Reach", "1 settlement"; then "Books and export ▴", "Rename", "Delete"); the folder's card under it with the health mark and its "?" in the new form; the loose list's group label "UNASSIGNED (1)". |
+| the Library, the folder head alone, short and long name, before and after | 390 and 360 | before: three lines; after: two lines, the long name wrapping inside its column; at 1,440 byte-equal before and after (P8-3). |
+| the landing | 390 and 1,440 | `/` draws the landing for a mock member; Home's two badges (the state's and the population's) are not drawn there and were not reached. |
+
+NOT REACHED BY A PICTURE: the phone sheet's "Close" (P7-a), the share's panel (P7-c), the faith's fold (P7-b) and the
+Account's questions (the disclosure's default form): each needs a made settlement or a page the scratch case did not
+open; each is held by its own guard (`lookPanelsBottomSheet`, `lookPanelsSharePanel`, `lookPanelsFoldMarks`,
+`lookPanelsDisclosure`).
 
 ## LOOK PANELS 7 (the successor, seated at about 18:20 UTC on 2026-12-15, by the twenty-first chair)
 
@@ -1217,7 +1235,7 @@ new. The services' and the trade lists' heads keep their pair (not ruled).
 (3) DONE (P8-3). THE FAULT AT 390 on `settlements/CampaignFolder.jsx`'s head: measure at 390 by 844 and 360 with a short and a long
 folder name in a browser first; the smallest cure in that head alone (at most two lines, no control under 44 px, no word
 cut, 1,440 unmoved, measured before and after), red first.
-(4) THE PICTURES (the new form only, for the seat's own eye; this STATE's table in words).
+(4) DONE (P8-4). THE PICTURES (the new form only, for the seat's own eye; this STATE's table in words).
 (5) THE CLOSE: `tests/lint` and `tests/design` whole once (beside 71 of 3,904, messages compared one for one); the first
 paint by the script beside 1,308,819 / 411,654 / 344,576; this RESUME PLAN.
 Browser cases run through a scratch config at the repository's root, never committed (`pw.scratch.config.mjs`: the
