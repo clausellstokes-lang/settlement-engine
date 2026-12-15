@@ -64,3 +64,44 @@ WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT:
 - A hairline under every facet row: the new page draws the kit's hairline between rows and none above the first row of
   a column (cured by LOOK SYSTEMS 2 on the chair's ruling; the first takes showed none).
 - "Availability Limited" reads "Availability: Limited" (the look's colon after each label).
+
+## Defense (LOOK SYSTEMS 3, 2026-12-15): four pictures of the new form alone
+
+Taken on this lane's own tree by the harness of STATE's RESUME PLAN point 4 (NEW ALONE), on one born city (seed
+`look-city`, a city under an insurgency, with crime, walls, forces, a charter and arcane posts), each in Lora and Nunito
+(asserted before each shot), no console error on any.
+
+| Picture | What it is |
+| --- | --- |
+| `defense-maker-1366.png` | Your Defense tab, at a desk |
+| `defense-maker-1366-row-open.png` | The same, the first threat row opened |
+| `defense-players-1366.png` | The players' page, at a desk |
+| `defense-maker-390.png` | Your Defense tab, on a phone |
+
+WHAT CHANGES FOR A PERSON: the tab no longer sits in coloured boxes. "Defensive posture" and its word ("Fortress") open
+the page with the guard's assessment beneath; an insurgency's military status is a line of its own under one red rule;
+the Threat assessment is a head with its five threats beneath it, each its band word and a thin graduated rule in place
+of a coloured bar, and a press on a row opens its assessment under it, one row at a time as before. Crime, the forces and
+the capabilities are plain section heads on the paper, each group under a small red label, each card a name and its line.
+
+WHAT THE SEAT SAW: every block of the old page is there in the old order. On your page the town's own lines in italic
+under the posture, under each threat, under the crime and under the forces; on the players' page none of them, and the
+crisis's own note under the military status, as before. The opened row shows its assessment under the town's line. At
+390 nothing overflows; ONE FAULT, FOUND AND CURED BEFORE THE PUSH: the forces' tally broke between a count and its word
+("2" on the head's line, "walls" on the next); the tally is now kept whole and steps under the head as one run.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT (from a reading of the old and the new markup and a mounted walk of each,
+32 pages, every fold open):
+
+| The old page | The new page |
+| --- | --- |
+| Each block in a box of its own colour: the readiness box, the military status in a two-pixel red frame, each threat row with a coloured stripe and bar, the order and crime cards, each force group, each vulnerability tinted by severity, each capability with its own colour | The paper's inks alone; the kit's rules between blocks and rows; the one rubric rule above the military status |
+| A threat's bar, 72 pixels in the row's own colour, and its band word in a tinted pill | The band word, then the kit's graduated rule filled to the same score |
+| ▲ or ▼ printed after each threat row and each section head | None printed: the fold draws its own mark |
+| "Threat Assessment" in capitals by the sheet; the other heads in Title Case | The heads in the kit's sentence case |
+| A shut section put none of its words in the page | A shut section keeps its words in the page, hidden until it is opened (a person sees the same) |
+| On a phone, the tab's own sizes of writing (its phone floor) and the threat label's flexing slot | The kit's five sizes on every width; the row's words wrap as a line of text |
+
+No word is lost, and no control: each threat row still opens and shuts its assessment by a press, by Enter or by Space,
+one row at a time; the sections fold as before (crime open where the old rule opened it, the forces open, the
+capabilities shut); the stores' words still open the Economy tab's row.

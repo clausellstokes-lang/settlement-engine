@@ -11,8 +11,9 @@
  *      calm "best on a larger screen" note. Desktop renders all three actions
  *      and no note (byte-identical behaviour).
  *   2. DefenseTab: the Threat Assessment row WRAPS and the threat label flexes on
- *      mobile (no fixed 130px slot that clips at 375px); on desktop the row stays
- *      a single non-wrapping line with the fixed-width label.
+ *      mobile (no fixed 130px slot that clips at 375px). (The desktop case, which
+ *      held the old row's fixed 130px label, left with that layout: LOOK SYSTEMS 3,
+ *      the Defense tab rebuilt in the new look, whose rows carry no inline width.)
  *
  * jsdom has no matchMedia, so we install a controllable fake (mobile vs desktop)
  * and reset module state per case so the per-breakpoint useIsMobile store does
@@ -109,29 +110,14 @@ describe('DefenseTab — mobile threat-row reflow', () => {
   };
 
   function threatRow(container) {
-    // The threat label "Siege & Assault" etc. lives in a span inside the row; the
-    // row is the flex container with padding '8px 12px'. Grab the first one.
-    return container.querySelector('div[style*="padding: 8px 12px"]');
+    // The rebuilt tab (LOOK SYSTEMS 3, the new look): a threat row is the kit's fold, its summary the row's entry (the
+    // threat label, its band and the band's rule). Grab the first one.
+    return container.querySelector('.lk-defense-at > details > summary');
   }
 
-  /**
-   * The threat label span, found by its ROLE IN THE LAYOUT rather than by index.
-   *
-   * These two tests used `row.children[1]`, which silently encoded an assumption
-   * that an icon span sat at index 0. The owner's icon sweep (2026-08-03) removed
-   * that icon — buildThreatAssessment's rows had carried a dead `icon: ''` slot
-   * since an earlier emoji strip, and DefenseTab rendered it as an empty span
-   * that still consumed the row's flex gap — and the label shifted to index 0,
-   * turning both pins red for a reason unrelated to the reflow they exist to test.
-   *
-   * They test RESPONSIVE REFLOW, so the label is now located by the property that
-   * actually identifies it (the first span carrying the reflow styling), and the
-   * pins survive any future change to what else shares the row.
-   */
+  /** The threat label: the row's entry's name, found by its role in the row rather than by index. */
   function threatLabel(row) {
-    return [...row.children].find(
-      (el) => el.tagName === 'SPAN' && (el.style.width === '130px' || el.style.flex.includes('1 1 auto')),
-    );
+    return row.querySelector('.lk-entry__name');
   }
 
   test('mobile: the threat row wraps and the label flexes (no fixed width)', async () => {
@@ -140,23 +126,14 @@ describe('DefenseTab — mobile threat-row reflow', () => {
     const { container } = render(<DefenseTab settlement={settlement} />);
     const row = threatRow(container);
     expect(row).toBeTruthy();
-    expect(row.style.flexWrap).toBe('wrap');
-    // The label span flexes instead of holding a fixed 130px slot.
+    // Nothing in the row holds it to one line or fixes a slot: no inline width and no inline no-wrap anywhere in it (the
+    // kit's sheet sets the row, and its words wrap as a line of text).
+    const fixed = [row, ...row.querySelectorAll('[style]')].filter((el) => el.style?.width || el.style?.flexWrap === 'nowrap' || el.style?.whiteSpace === 'nowrap');
+    expect(fixed).toEqual([]);
+    // The label holds no fixed slot.
     const label = threatLabel(row);
-    expect(label, 'the threat label span must be present').toBeTruthy();
+    expect(label, 'the threat label must be present').toBeTruthy();
+    expect(label.textContent).toMatch(/&/); // anchored: a threat row's own label ("Beasts & Monsters"), not an empty node
     expect(label.style.width).toBe('');
-    expect(label.style.flex).toContain('1 1 auto');
-  });
-
-  test('desktop: the threat row stays single-line with a fixed-width label', async () => {
-    installMatchMedia(false);
-    const DefenseTab = await loadDefenseTab();
-    const { container } = render(<DefenseTab settlement={settlement} />);
-    const row = threatRow(container);
-    expect(row).toBeTruthy();
-    expect(row.style.flexWrap).toBe('');
-    const label = threatLabel(row);
-    expect(label, 'the threat label span must be present').toBeTruthy();
-    expect(label.style.width).toBe('130px');
   });
 });

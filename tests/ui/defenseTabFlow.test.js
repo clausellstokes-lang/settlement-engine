@@ -61,12 +61,12 @@ const opts = (s) => ({
   seed: String(pickKeyOf(s, s?._seed ?? s?.id ?? '')), audience: 'dm', tierNoun: tierNounFor(s?.tier),
 });
 
-/** Open a collapsed `Section` by its title, so its children reach the DOM. */
+/** Open a collapsed section by its title (the kit's section fold, its head in the kit's sentence case: LOOK SYSTEMS 3). */
 function openSection(container, title) {
-  const button = [...container.querySelectorAll('button')]
-    .find((b) => (b.textContent || '').includes(title));
-  expect(button, `no collapsible section titled ${title}`).toBeTruthy();
-  fireEvent.click(button);
+  const fold = [...container.querySelectorAll('details.lk-secfold')]
+    .find((d) => (d.querySelector('summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
+  expect(fold, `no collapsible section titled ${title}`).toBeTruthy();
+  fold.open = true;
 }
 
 let port;
@@ -309,12 +309,13 @@ describe('DS-DEF-2 at defense.threatAssessment — each sentence under ITS OWN b
  * T2-20..T2-23; RUBRIC R2, R6; RULINGS-CROSS X-8). Every absence is anchored on the same render.
  */
 describe('UX consolidation — Defense (T2-20..T2-23)', () => {
-  // Opens each fold only when it is shut (a Section's header shows ▼ shut, ▲ open), because the
+  // Opens each fold only when it is shut (the kit's section fold, open or not), because the
   // criminal fold opens itself on an elevated town and a blind click would shut it.
   const openIfShut = (container, title) => {
-    const button = [...container.querySelectorAll('button')].find((b) => (b.textContent || '').includes(title));
-    expect(button, `no collapsible section titled ${title}`).toBeTruthy();
-    if (button.textContent.includes('▼')) fireEvent.click(button);
+    const fold = [...container.querySelectorAll('details.lk-secfold')]
+      .find((d) => (d.querySelector('summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
+    expect(fold, `no collapsible section titled ${title}`).toBeTruthy();
+    if (!fold.open) fold.open = true;
   };
   const dmText = (s) => {
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
@@ -422,8 +423,8 @@ describe('T2-24 — magic does not function: no arcane provision, no magic-depen
     cleanup();
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
     expectPresentThenAbsent(liveText, container.textContent, 'Arcane defense', 'the arcane force group where magic does not function');
-    const toggle = [...container.querySelectorAll('button')].find((b) => /Armed Forces & Fortifications/.test(b.textContent));
-    expect(toggle.textContent).toContain('Armed Forces & Fortifications');
+    const toggle = [...container.querySelectorAll('summary')].find((b) => /Armed forces & fortifications/.test(b.textContent));
+    expect(toggle.textContent).toContain('Armed forces & fortifications');
     expect(toggle.textContent).not.toMatch(/\d+ arcane/); // anchored: the forces header is on this render
     expect(container.textContent, 'the forces body opens by default').toContain('Standing forces');
     expect(container.textContent).not.toContain('Arcane defense'); // anchored: the open forces body is on this render
@@ -464,7 +465,7 @@ describe('F11 / X-2 — Defense prints no plot-hook text', () => {
 describe('DefenseTab — a veiled criminal architecture says nothing (W2-VEIL-B)', () => {
   const CRIME_RE = /Criminal structure:|No organized criminal infrastructure|Underworld:|Active criminal operations|Active crime patterns/;
   const openCriminal = (view) => {
-    const head = view.queryAllByText('Criminal Architecture & Public Order')[0];
+    const head = view.queryAllByText('Criminal architecture & public order')[0];
     if (head && !CRIME_RE.test(view.container.textContent)) fireEvent.click(head);
   };
   test('the public copy reads the block; the veiled copy of the same town does not (port and inland)', () => {
@@ -480,7 +481,7 @@ describe('DefenseTab — a veiled criminal architecture says nothing (W2-VEIL-B)
       openCriminal(view);
       // anchored: isVeiled proved the veil applied three lines above, and openCriminal proved the block mounted
       expect(view.container.textContent).not.toMatch(CRIME_RE);
-      expect(view.container.textContent).toContain('Criminal Architecture & Public Order');
+      expect(view.container.textContent).toContain('Criminal architecture & public order');
       cleanup();
     }
   });

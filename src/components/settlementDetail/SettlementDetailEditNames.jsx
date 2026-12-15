@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { BORDER_STRONG, INK, MUTED, BODY, CARD, sans, serif_, FS, swatch } from '../theme';
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
 import { powerNameHeldBy, powerNameHeldSentence } from '../../domain/powerNameHeld.js';
-import Button from '../primitives/Button.jsx';
 import { nameOf } from '../../domain/rulingPower.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { Surface } from '../organic/Manuscript.jsx';
+import { GroupLabel, Verb } from '../organic/Devices.jsx';
 
 // ── Edit Names ───────────────────────────────────────────────────────────────
 // Inline rename affordance for NPC & faction names. Presentational: all state
@@ -25,7 +25,6 @@ export default function SettlementDetailEditNames({
   // the Factions rows rendered blank and the door did not exist. Prefer the
   // CANONICAL powerStructure roster, reading its label through nameOf so the
   // `.faction` / `.name` precedence can never be hand-rolled here.
-  const mobile = useIsMobile();
   // POINT 124e (ruling 124e-10 (3)): a power's new name another power or a person already goes by is refused HERE, said under
   // the row, and nothing is applied
   const [refusal, setRefusal] = useState(/** @type {{ row: string, text: string } | null} */ (null));
@@ -42,132 +41,105 @@ export default function SettlementDetailEditNames({
     name: nameOf(fac),
     label: fac?.category || 'power',
   })).filter(row => row.name);
+  // THE NEW LOOK (LOOK PANELS B 1, part 2; the owner's order of 2026-12-14): a page of the kit, no box. Its fold a verb of
+  // the kit carrying its hint (the open and shut marker drawn by the lane's sheet, as the kit's own fold draws it, never
+  // printed); each group under the kit's group label; each name a ruled line (its office or kind, its name, "Rename"),
+  // its field a single rule with Save and Cancel; every refusal said under its row as before. Pinned in
+  // tests/components/lookPanelsEditStack.test.jsx.
+  const closeField = () => { setEditingName(null); setEditDraft(''); };
+  const field = (/** @type {string} */ label, /** @type {() => void} */ apply) => <><input
+      // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline rename field the user just opened
+      autoFocus
+      aria-label={label}
+      value={editDraft}
+      onChange={e=>setEditDraft(e.target.value)}
+      onKeyDown={e=>{
+        if(e.key==='Enter') apply();
+        if(e.key==='Escape') closeField();
+      }}
+      className="lk-edit-input"
+    />
+    <Verb onAction={apply} main>Save</Verb>
+    <Verb onAction={closeField}>Cancel</Verb></>;
   return (
-      settlement&&<div style={{overflow:'hidden'}}>
-        {/* A routine collapsible rename utility doesn't earn a permanent full
-            card border: the header tint carries the affordance, and the open
-            body attaches by spacing rather than a borderTop false-floor. */}
-        <Button variant="secondary" fullWidth
-          onClick={()=>{setEditNamesOpen(v=>!v);setEditingName(null);setEditDraft('');}}
-          aria-expanded={editNamesOpen} aria-pressed={editNamesOpen}
-          style={{justifyContent:'flex-start',gap:8,padding:'10px 14px',
-            background:editNamesOpen?'#f5ede0':CARD,border:'none',boxShadow:'none',fontWeight:600,textAlign:'left'}}>
-          <span style={{fontFamily:serif_,fontSize:FS.md,fontWeight:600,color:INK,flex:1}}>
-            Edit Names
-          </span>
-          <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>Names of people and powers only</span>
-          <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED,marginLeft:4}}>{editNamesOpen?'▲':'▼'}</span>
-        </Button>
-        {editNamesOpen&&<div style={{padding:'10px 14px',background:CARD}}>
+      settlement&&<Surface className="lk-page lk-edit-panel">
+        <p className="lk-edit-toggle lk-edit-toggle--fold">
+          <Verb onAction={()=>{setEditNamesOpen(v=>!v);setEditingName(null);setEditDraft('');}}
+            expanded={editNamesOpen} pressed={editNamesOpen}>
+            Edit Names <span className="lk-edit-hint">Names of people and powers only</span>
+          </Verb>
+        </p>
+        {editNamesOpen&&<div className="lk-edit-foldbody">
         {isCanonLocked ? (
-          <div style={{fontSize:proseFontSize(FS.xs, mobile),color:BODY,fontStyle:'italic',lineHeight:1.6}}>
+          <p className="lk-edit-line lk-i">
             Names are locked in canon. Return it to draft to rename.
-          </div>
+          </p>
         ) : (<>
 
           {/* NPCs */}
           {(settlement.npcs||[]).length>0&&<>
-            <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:800,color:MUTED,textTransform:'uppercase',
-              letterSpacing:'0.06em',marginBottom:6}}>NPCs</div>
-            <div style={{display:'flex',flexDirection:'column',gap:4,marginBottom:12}}>
+            <GroupLabel>NPCs</GroupLabel>
+            <ul className="lk-edit-rows">
               {(settlement.npcs||[]).map(npc=>{
                 const isEditing = editingName?.type==='npc' && editingName?.id===npc.id;
                 // CUT-3 (point 124d): the guard's refusal, said in the rename's own place, under the open row
                 const refusal = isEditing && renameRefusal?.id===npc.id
-                  ? <div role="alert" style={{fontSize:chromeFontSize(FS.xs, mobile),color:BODY,paddingLeft:138}}>{renameRefusal.line}</div> : null;
-                return <div key={npc.id}><div style={{display:'flex',alignItems:'center',gap:8}}>
-                  {/* The role is load-bearing DATA — it tells the GM WHICH NPC
-                      they're renaming — so it reads at BODY (AA), not chrome
-                      MUTED (P7). */}
-                  <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:BODY,minWidth:130,flexShrink:0}}>
+                  ? <p role="alert" className="lk-edit-alert">{renameRefusal.line}</p> : null;
+                return <li key={npc.id} className="lk-edit-namerow"><div className="lk-edit-row">
+                  {/* The role is load-bearing DATA — it tells the GM WHICH NPC they're renaming — so it reads in the
+                      page's body ink, not a quiet one (P7). */}
+                  <span className="lk-edit-row__part">
                     {officeAsHeld(npc)}
                   </span>
                   {isEditing
-                    ? <><input
-                        // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline rename field the user just opened
-                        autoFocus
-                        aria-label={`Rename NPC ${npc.name}`}
-                        value={editDraft}
-                        onChange={e=>setEditDraft(e.target.value)}
-                        onKeyDown={e=>{
-                          if(e.key==='Enter') handleApplyRename('npc',npc.id,npc.name,editDraft);
-                          if(e.key==='Escape'){setEditingName(null);setEditDraft('');}
-                        }}
-                        style={{flex:1,fontSize:FS.sm,minHeight:40,padding:'8px 10px',border:`1px solid ${BORDER_STRONG}`,
-                          fontFamily:sans,color:INK}}
-                      />
-                      <Button variant="primary" size="md" onClick={()=>handleApplyRename('npc',npc.id,npc.name,editDraft)}>
-                        Save
-                      </Button>
-                      <Button variant="secondary" size="md" onClick={()=>{setEditingName(null);setEditDraft('');}}>
-                        Cancel
-                      </Button></>
-                    : <><span style={{fontSize:FS.sm,fontWeight:600,color:INK,flex:1}}>{npc.name}</span>
-                      <Button variant="ghost" size="md" onClick={()=>{setEditingName({type:'npc',id:npc.id,oldName:npc.name});setEditDraft(npc.name);}}>
+                    ? field(`Rename NPC ${npc.name}`, ()=>handleApplyRename('npc',npc.id,npc.name,editDraft))
+                    : <><span className="lk-edit-row__name">{npc.name}</span>
+                      <Verb onAction={()=>{setEditingName({type:'npc',id:npc.id,oldName:npc.name});setEditDraft(npc.name);}}>
                         Rename
-                      </Button></>}
-                </div>{refusal}</div>;
+                      </Verb></>}
+                </div>{refusal}</li>;
               })}
-            </div>
+            </ul>
           </>}
 
           {/* Factions */}
           {factionRows.length>0&&<>
-            <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:800,color:MUTED,textTransform:'uppercase',
-              letterSpacing:'0.06em',marginBottom:6}}>Powers</div>
-            <div style={{display:'flex',flexDirection:'column',gap:4}}>
+            <GroupLabel>Powers</GroupLabel>
+            <ul className="lk-edit-rows">
               {factionRows.map(row=>{
                 const isEditing = editingName?.type==='faction' && editingName?.id===row.name;
-                return <div key={row.key} style={{display:'flex',alignItems:'center',gap:8}}>
-                  {/* The faction category is load-bearing DATA (which faction is
-                      being renamed), so it reads at BODY (AA), not MUTED (P7). */}
-                  <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:BODY,minWidth:130,flexShrink:0}}>
+                return <li key={row.key} className="lk-edit-namerow"><div className="lk-edit-row">
+                  {/* The faction category is load-bearing DATA (which faction is being renamed), so it reads in the
+                      page's body ink (P7). */}
+                  <span className="lk-edit-row__part">
                     {row.label}
                   </span>
                   {isEditing
-                    ? <><input
-                        // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline rename field the user just opened
-                        autoFocus
-                        aria-label={`Rename ${row.name}`}
-                        value={editDraft}
-                        onChange={e=>setEditDraft(e.target.value)}
-                        onKeyDown={e=>{
-                          if(e.key==='Enter') applyPower(row.name);
-                          if(e.key==='Escape'){setEditingName(null);setEditDraft('');}
-                        }}
-                        style={{flex:1,fontSize:FS.sm,minHeight:40,padding:'8px 10px',border:`1px solid ${BORDER_STRONG}`,
-                          fontFamily:sans,color:INK}}
-                      />
-                      <Button variant="primary" size="md" onClick={()=>applyPower(row.name)}>
-                        Save
-                      </Button>
-                      <Button variant="secondary" size="md" onClick={()=>{setEditingName(null);setEditDraft('');}}>
-                        Cancel
-                      </Button></>
-                    : <><span style={{fontSize:FS.sm,fontWeight:600,color:INK,flex:1}}>{row.name}</span>
-                      <Button variant="ghost" size="md" onClick={()=>{setEditingName({type:'faction',id:row.name,oldName:row.name});setEditDraft(row.name);}}>
+                    ? field(`Rename ${row.name}`, ()=>applyPower(row.name))
+                    : <><span className="lk-edit-row__name">{row.name}</span>
+                      <Verb onAction={()=>{setEditingName({type:'faction',id:row.name,oldName:row.name});setEditDraft(row.name);}}>
                         Rename
-                      </Button></>}
-                </div>;
+                      </Verb></>}
+                </div></li>;
               })}
-            </div>
+            </ul>
             {refusal&&editingName?.type==='faction'&&editingName?.id===refusal.row&&
-              <p role="alert" style={{margin:'6px 0 0',color:swatch.danger,fontSize:proseFontSize(FS.xxs, mobile),lineHeight:1.45}}>{refusal.text}</p>}
+              <p role="alert" className="lk-edit-alert">{refusal.text}</p>}
           </>}
 
           {/* Empty state: when there are no named NPCs or factions to rename,
               the opened panel would otherwise show only the disclaimer below and
               read as broken. Explain why it's empty. */}
           {(settlement.npcs||[]).length===0 && factionRows.length===0 && (
-            <div style={{fontSize:proseFontSize(FS.xs, mobile),color:BODY,lineHeight:1.5}}>
+            <p className="lk-edit-line">
               This settlement has no named NPCs or powers to rename yet.
-            </div>
+            </p>
           )}
 
         </>
         )}
         </div>}
-      </div>
+      </Surface>
   );
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33, 127-34): the one print door of a person's office; at the end of the file, so no cited line moves

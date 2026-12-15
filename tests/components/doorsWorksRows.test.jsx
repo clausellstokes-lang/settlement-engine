@@ -220,7 +220,7 @@ describe('opened by the helper: each returns as before', () => {
   test('row 18: the faith upsell renders and its control fires its moment', () => {
     render(<FaithSection settlement={{ config: {} }} />);
     expect(screen.getByTestId('faith-upsell')).toBeTruthy();
-    fireEvent.click(screen.getByText(/^Awaken the pantheon/, { selector: 'button' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Awaken the pantheon/ })); // re-aimed by form: the kit's verb holds its words in a span (LOOK WORLD B 1)
     expect(triggerPricingMoment).toHaveBeenCalledWith('pantheon_preview', expect.any(Function), { tier: 'free' });
   });
 

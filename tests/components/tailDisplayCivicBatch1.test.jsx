@@ -41,7 +41,7 @@ const account = (s) => governanceAccountOf(s, { primaryStress: resolvePrimaryStr
 /** The Foundations row's word. @param {any} s @param {string} label */
 function foundationsWord(s, label) {
   const { container } = render(<SubstrateTab settlement={s} />);
-  const row = [...container.querySelectorAll('[data-substrate-row]')].find((r) => r.firstChild?.textContent === label);
+  const row = [...container.querySelectorAll('[data-substrate-row]')].find((r) => r.firstChild?.textContent === `${label}:`); // the label as the new look prints it, with the owner's colon (LOOK SUMMARY 2)
   const word = row ? row.lastChild.textContent : null;
   cleanup();
   return word;

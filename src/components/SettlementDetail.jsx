@@ -1,10 +1,9 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 // Drama (the theatre masks) is already in the first-paint icon set via the
 // Plot Hooks tab — reusing it for Session Mode adds no vendor-icons bytes.
-import {Link2, ChevronLeft, X, RotateCcw, Edit3, Share2} from 'lucide-react';
+import {Share2} from 'lucide-react';
 import ShareToGallery from './ShareToGallery.jsx';
 import Button from './primitives/Button.jsx';
-import IconButton from './primitives/IconButton.jsx';
 // Settlement PDF export drags in @react-pdf/renderer (~1MB) plus all PDF
 // section components. Import lazily on user click so opening a settlement
 // detail view doesn't pay for export machinery up front.
@@ -79,8 +78,13 @@ import { ConfirmDialog } from './primitives/Dialog.jsx';
 import NetworkEffectsPanel from './settlementDetail/SettlementDetailNetworkEffectsPanel.jsx';
 import LinkNeighbourCard from './settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
 import SettlementDetailEditNames from './settlementDetail/SettlementDetailEditNames.jsx';
-import { INK, MUTED, SECOND, BORDER, CARD, sans, serif_, FS, swatch } from './theme';
-import { REL_HEX, relColor } from '../domain/display/relationshipColors.js';
+import { INK, MUTED, SECOND, BORDER, CARD, sans, serif_, FS } from './theme';
+import { REL_HEX } from '../domain/display/relationshipColors.js';
+import '../styles/organicDevices.css';
+import '../styles/organicEditStack.css';
+import { Surface } from './organic/Manuscript.jsx';
+import { SectionHead, ClerksWord, Verb } from './organic/Devices.jsx';
+import EditVerb from './settlement/EditVerb.jsx';
 import { track, EVENTS } from '../lib/analytics.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
@@ -484,9 +488,11 @@ export default function SettlementDetail({
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
       <style>{'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}</style>
-      <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:16,padding:'12px 14px',background:swatch['#F5EDE0'],border:`1px solid ${BORDER}`}}>
+      {/* THE NEW LOOK (LOOK PANELS 1, part 2): a plain line closed by one hairline, no box; pinned in
+          tests/components/lookPanelsPageHead.test.jsx. */}
+      <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:16,padding:'8px 0',borderBottom:'1px solid var(--oc-ink-hairline)'}}>
         <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-          <Button variant="secondary" size="sm" icon={<ChevronLeft size={13}/>} onClick={()=>{setDetail(null);setLinking(false);}}>
+          <Button variant="secondary" size="sm" onClick={()=>{setDetail(null);setLinking(false);}}>
             Back to list
           </Button>
           <span style={{fontFamily:serif_,fontSize:FS.lg,fontWeight:600,color:INK}}>{currentSettlement?.name || detail.name}</span>
@@ -506,7 +512,6 @@ export default function SettlementDetail({
             <Button
               variant="ai"
               size="sm"
-              icon={<RotateCcw size={12}/>}
               onClick={handleRevertToRaw}
               title="Removes the narrative."
             >
@@ -522,14 +527,12 @@ export default function SettlementDetail({
               title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written."
               style={{
                 display:'inline-flex',alignItems:'center',gap:4,
-                padding:'3px 9px',fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:800,
+                padding:'3px 0',fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:800,
                 fontFamily:sans,letterSpacing:'0.07em',textTransform:'uppercase',
-                background:'transparent',
-                color:swatch.ai,
-                border:'1px solid #5A6E82',
+                color:'var(--oc-ink-secondary)',
               }}
             >
-              <Edit3 size={10}/> Edited · {editedCount}
+              Edited · {editedCount}
             </span>
           )}
 
@@ -683,39 +686,43 @@ export default function SettlementDetail({
         onExport={handlePdfExport}
         onExportFoundry={foundryEnabled ? handleFoundryExport : undefined}
       />
+      {/* The slip of a printed file's error (LOOK PANELS B 2, part 2.11): a line in the rubric ink on a page of the kit, no
+          box; pinned in tests/components/lookPanelsEditFace.test.jsx. */}
       {pdfError && (
-        <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8b0b0',borderLeft:`3px solid ${swatch.danger}`,padding:'10px 12px',marginBottom:12,color:swatch.danger,fontSize:FS.sm,fontFamily:sans}}>
-          {pdfError}
-        </div>
+        <Surface className="lk-page lk-edit-panel">
+          <p className="lk-edit-alert">{pdfError}</p>
+        </Surface>
       )}
 
       {/* Neighbour links — moved out of the always-visible header into its own
           card here, under Edit Dossier. The toggle reveals the linking picker;
-          the network list below shows existing links. */}
-      <div style={{ border:`1px solid ${BORDER}`, overflow:'hidden', marginBottom:14 }}>
-        <button type="button" aria-pressed={linking} onClick={()=>setLinking(v=>!v)} style={{ width:'100%', display:'flex', alignItems:'center', gap:8, padding:'10px 14px', background:linking?'#f5ede0':CARD, border:'none', cursor:'pointer', textAlign:'left' }}>
-          <Link2 size={14} color="#2a3a7a"/>
-          <span style={{ fontFamily:serif_, fontSize:FS.md, fontWeight:600, color:INK, flex:1 }}>Link a Neighbouring Settlement</span>
-          <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED }}>{linking?'Cancel':'Connect to another saved settlement'}</span>
-        </button>
-        {linking&&<div style={{ padding:'10px 14px', borderTop:`1px solid ${BORDER}` }}><LinkNeighbourCard currentSave={detail} allSaves={saves} onLink={handleLink}/></div>}
-      </div>
+          the network list below shows existing links. THE NEW LOOK (LOOK PANELS B 1, part 2): each a page of the kit,
+          the toggle a verb of the kit carrying its state word, the network its section head and one ruled line a
+          neighbour (its name, its relationship as the clerk's word, "Remove", its spoken name "Remove link" kept, T-42
+          point 4 (c)); no box, no icon. Pinned in
+          tests/components/lookPanelsEditFace.test.jsx. */}
+      <Surface className="lk-page lk-edit-panel">
+        <p className="lk-edit-toggle">
+          <Verb onAction={()=>setLinking(v=>!v)} pressed={linking} id="edit-link-neighbour">
+            Link a Neighbouring Settlement <span className="lk-edit-hint">{linking?'Cancel':'Connect to another saved settlement'}</span>
+          </Verb>
+        </p>
+        {linking&&<LinkNeighbourCard currentSave={detail} allSaves={saves} onLink={handleLink}/>}
+      </Surface>
 
-      {network.length>0&&!linking&&<div style={{background:swatch['#FAF8F4'],border:'1px solid #c0c8e8',borderLeft:'3px solid #2a3a7a',padding:'12px 14px',marginBottom:14}}>
-        <div style={{fontSize:chromeFontSize(FS.xs, mobile),fontWeight:700,color:swatch.info,textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:8,display:'flex',alignItems:'center',gap:6}}>
-          <Link2 size={12}/> Neighbour Network ({network.length})
-        </div>
-        {network.map((n,i)=>{
-          const c=relColor(n.relationshipType);
-          const rel=(n.displayRelationshipType||n.localRelationshipRole||n.relationshipType||'linked').replace(/_/g,' ');
-          return<div key={i} style={{display:'flex',alignItems:'center',gap:8,padding:'4px 0',borderBottom:'1px solid #dde4f8'}}>
-            <div style={{width:6,height:6,borderRadius:'50%',background:c,flexShrink:0}}/>
-            <span style={{fontSize:FS.sm,fontWeight:600,color:INK,flex:1}}>{n.name}</span>
-            <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:c,fontWeight:600,background:`${c}18`,padding:'1px 6px'}}>{rel}</span>
-            <IconButton Icon={X} label="Remove link" tone="ghost" size="md" onClick={()=>removeNeighbour(i)} />
-          </div>;
-        })}
-      </div>}
+      {network.length>0&&!linking&&<Surface className="lk-page lk-edit-panel">
+        <SectionHead>{`Neighbour Network (${network.length})`}</SectionHead>
+        <ul className="lk-edit-rows">
+          {network.map((n,i)=>{
+            const rel=(n.displayRelationshipType||n.localRelationshipRole||n.relationshipType||'linked').replace(/_/g,' ');
+            return<li key={i} className="lk-edit-row">
+              <span className="lk-edit-row__name">{n.name}</span>
+              <ClerksWord>{rel}</ClerksWord>
+              <EditVerb label="Remove link" onAction={()=>removeNeighbour(i)}>Remove</EditVerb>
+            </li>;
+          })}
+        </ul>
+      </Surface>}
 
       {/* ── Network Effects (cascading modifiers) ─────────────────────────── */}
       {detail?.saveData?.id && <NetworkEffectsPanel settlementId={detail.saveData.id} saves={saves} relColors={REL_HEX} />}
@@ -776,10 +783,11 @@ export default function SettlementDetail({
             onExport={handlePdfExport}
             onExportFoundry={foundryEnabled ? handleFoundryExport : undefined}
           />
+          {/* The same slip on the read face (part 2.11). */}
           {pdfError && (
-            <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8b0b0',borderLeft:`3px solid ${swatch.danger}`,padding:'10px 12px',marginBottom:12,color:swatch.danger,fontSize:FS.sm,fontFamily:sans}}>
-              {pdfError}
-            </div>
+            <Surface className="lk-page lk-edit-panel">
+              <p className="lk-edit-alert">{pdfError}</p>
+            </Surface>
           )}
           {/* SystemStateBar (the raw "Settlement State" engine snapshot),
               the Provenance card (seed / timestamps / campaign link), the

@@ -174,9 +174,11 @@ const CHART_CENSUS = Object.freeze([
   },
   // ── DEFENCE
   {
+    // RE-KEYED (LOOK SYSTEMS 3, T-32 point 10 (c) in the form T-29 point 3 (c) signs): the bar is the kit's register row,
+    // its `level`.
     id: 'defense-threat-row',
-    path: 'src/components/new/tabs/DefenseTab.jsx', dim: 'width',
-    drawn: '`${sc}%`',
+    path: 'src/components/new/tabs/DefenseTab.jsx', dim: 'level',
+    drawn: 'sc',
     figure: 'statusCase(scoreBand(sc))',
     // The bar's `sc` and the badge's band are the SAME lookup into the same score map, so
     // the resolved field sets are identical rather than merely overlapping — every term of
@@ -189,9 +191,11 @@ const CHART_CENSUS = Object.freeze([
     sharedOn: ['economic', 'internal', 'label', 'military', 'r', 'shownScore'],
   },
   {
+    // RE-KEYED (LOOK SYSTEMS 3, T-32 point 10 (c) in the form T-29 point 3 (c) signs): the bar is the kit's register row,
+    // its `level`.
     id: 'defense-capability-row',
-    path: 'src/components/new/tabs/DefenseTab.jsx', dim: 'width',
-    drawn: '`${Math.min(100,cap.score)}%`',
+    path: 'src/components/new/tabs/DefenseTab.jsx', dim: 'level',
+    drawn: 'Math.min(100,cap.score)',
     figure: 'statusCase(scoreBand(cap.score))',
     verdict: 'one-source', sharedOn: ['score'],
   },

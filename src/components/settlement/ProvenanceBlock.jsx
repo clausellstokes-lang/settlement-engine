@@ -12,12 +12,13 @@
  * All values are read-only here; mutation happens elsewhere.
  */
 
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
 import { useStore } from '../../store/index.js';
-import { FS, swatch, EMPTY_VALUE } from '../theme.js';
-import Card from '../primitives/Card.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { EMPTY_VALUE } from '../theme.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { Surface } from '../organic/Manuscript.jsx';
+import { SectionHead, FieldList } from '../organic/Devices.jsx';
 
 /**
  * @param {Object} props
@@ -44,39 +45,20 @@ export default function ProvenanceBlock({ save }) {
     return realmNameOf(s.getCampaignForSettlement(saveId)) || null;
   });
 
+  // THE NEW LOOK (LOOK PANELS B 1, part 2; the owner's order of 2026-12-14): a page of the kit, no card; its section head,
+  // then the kit's field list (each label in rubric capitals ending in the owner's colon, its value beside it), the five
+  // rows in their order. Pinned in tests/components/lookPanelsEditStack.test.jsx.
   return (
-    <Card kicker="Provenance" compact>
-      <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', columnGap: 8, rowGap: 4 }}>
-        <Row label="Generated">{fmt(generatedAt || save?.savedAt)}</Row>
-        <Row label="Last edited">{fmt(editedAt) || EMPTY_VALUE}</Row>
-        <Row label="Canonized">{fmt(canonizedAt) || 'Draft'}</Row>
-        <Row label="Last export">{fmt(lastExportAt) || EMPTY_VALUE}</Row>
-        <Row label="Campaign">{campaignName || EMPTY_VALUE}</Row>
-      </dl>
-    </Card>
-  );
-}
-
-function Row({ label, children }) {
-  const mobile = useIsMobile();
-  return (
-    <>
-      <dt style={{
-        fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch.inkMag3,
-        fontFamily: 'system-ui, -apple-system, sans-serif',
-        letterSpacing: '0.04em', textTransform: 'uppercase',
-        whiteSpace: 'nowrap',
-      }}>
-        {label}
-      </dt>
-      <dd style={{
-        margin: 0,
-        fontSize: chromeFontSize(FS.xs, mobile), color: swatch.inkMag,
-        fontFamily: 'system-ui, -apple-system, sans-serif',
-      }}>
-        {children}
-      </dd>
-    </>
+    <Surface className="lk-page lk-edit-panel">
+      <SectionHead>Provenance</SectionHead>
+      <FieldList rows={[
+        { label: 'Generated', value: fmt(generatedAt || save?.savedAt) },
+        { label: 'Last edited', value: fmt(editedAt) || EMPTY_VALUE },
+        { label: 'Canonized', value: fmt(canonizedAt) || 'Draft' },
+        { label: 'Last export', value: fmt(lastExportAt) || EMPTY_VALUE },
+        { label: 'Campaign', value: campaignName || EMPTY_VALUE },
+      ]} />
+    </Surface>
   );
 }
 

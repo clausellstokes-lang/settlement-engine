@@ -86,6 +86,15 @@ function expectLockedWithPill(button) {
   expect(button.querySelector('[data-launch-pill]')?.textContent).toBe(PILL);
 }
 
+/** A launch-locked verb of the kit: disabled, and "Available at launch" said beside it as its description. */
+function expectLockedVerbWithNote(button) {
+  expect(button.tagName).toBe('BUTTON');
+  expect(button.disabled).toBe(true);
+  const described = (button.getAttribute('aria-describedby') || '').split(' ').filter(Boolean)
+    .map((id) => document.getElementById(id)?.textContent);
+  expect(described).toContain(PILL);
+}
+
 /** A non-purchase control stays live and wears no pill. */
 function expectLiveWithoutPill(button) {
   expect(button.tagName).toBe('BUTTON');
@@ -258,7 +267,9 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     });
     render(<FaithSection settlement={{ config: {} }} />);
     expect(screen.getByTestId('faith-teaser')).toBeTruthy();
-    expectLockedWithPill(screen.getByText(/^Awaken the pantheon/, { selector: 'button' }));
+    // RE-AIMED BY FORM (LOOK WORLD B 1, 2026-12-15): the panel is in the kit, and its CTA is the kit's verb, which says
+    // "Available at launch" in words beside it as its description (Devices.jsx :: Verb `note`) rather than wearing the pill.
+    expectLockedVerbWithNote(screen.getByRole('button', { name: /^Awaken the pantheon/ }));
   });
 
   it('GalleryDetail: the non-premium "Import (premium)" step is locked, the premium Import is not', () => {

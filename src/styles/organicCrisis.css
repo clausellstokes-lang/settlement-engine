@@ -1,0 +1,42 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicCrisis.css: THE CRISIS' OWN CLASSES (LOOK SUMMARY 3, 2026-12-15):
+   src/components/new/tabs/CrisisTab.jsx, rebuilt in place in the kit's devices,
+   beside the devices' sheet (organicDevices.css). New selectors only, every one under
+   the prefix .lk-crisis-; the five sizes of writing only (--lk-t1..t5); the page's
+   inks and the kit's rubric alone. Not eager: the tab's lazy chunk imports it.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Each crisis opens under the kit's one rubric rule (the Overview's active crisis), so the block's own rule is not drawn
+   above it as well. */
+.lk-crisis-page .lk-crisis-section { border-top: 0; padding-top: 0; }
+.lk-crisis-page .lk-crisis-section + .lk-crisis-section { margin-top: 1.4rem; }
+.lk-crisis-page .lk-crisis-section > .lk-sechead { padding-top: 0.7rem; margin-bottom: 0.4rem; }
+
+/* The event line, the section's head, in the rubric's hue (the Overview's crisis name). */
+.lk-crisis-page .lk-crisis-event { color: var(--_rubric); }
+
+/* The crisis' sentences: the summary, what happens if nothing is done, the hook. */
+.lk-crisis-page .lk-crisis-prose { font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); max-width: var(--lk-measure); margin-top: 0.2rem; }
+
+/* The rows stand at the measure, as an entry's run-in lines do. */
+.lk-crisis-page .lk-entry__line { max-width: var(--lk-measure); }
+
+/* The mark where the maker named the cast, and the verbs of the cast's editor, set as words (the rebuilt houses' form). */
+.lk-crisis-page .lk-crisis-marks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; }
+.lk-crisis-page .lk-crisis-mark { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 800; color: var(--_ink-secondary); }
+/* Every mark the house's button draws of its own is undone here, as the kit undoes it for its own verb (organicDevices.css,
+   `.lk-verb--act`): no border, no fill, no hover tint, no room of its own. */
+.lk-crisis-page .lk-crisis-verb {
+  margin: 0; padding: 0; border: 0; background: none; appearance: none; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 0.2em; font: inherit; color: inherit; font-size: var(--lk-t4);
+}
+.lk-crisis-page .lk-crisis-verb.sf-btn, .lk-crisis-page .lk-crisis-verb.sf-btn:hover:not(:disabled) { background-color: transparent; }
+
+/* The cast's editor: each line a role, its choice and its verb; a choice is a ruled slip, never a box. */
+.lk-crisis-page .lk-crisis-editor { margin-top: 0.3rem; }
+.lk-crisis-page .lk-crisis-editrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+.lk-crisis-page .lk-crisis-role { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
+.lk-crisis-page .lk-crisis-select {
+  font: inherit; font-size: var(--lk-t4); color: var(--_ink); background: transparent;
+  border: 0; border-bottom: 1px solid var(--_hairline); border-radius: 0; box-shadow: none; padding: 0.15rem 0;
+}

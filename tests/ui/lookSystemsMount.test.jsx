@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 /**
  * lookSystemsMount.test.jsx: THE SYSTEMS GROUP'S THREE TABS IN THE NEW LOOK, THE MOUNT'S GUARD (LOOK SYSTEMS 1, the
- * twentieth chair, 2026-12-14; LOOK-ALL-COMMON point F): the Outlook and Magic. Each tab is rebuilt in place, at its own path and under its own
+ * twentieth chair, 2026-12-14; LOOK-ALL-COMMON point F): the Outlook, Magic and Defense (LOOK SYSTEMS 3). Each tab is rebuilt in place, at its own path and under its own
  * name; on each of its faces the page draws it in the kit's devices: the page is the kit's sheet (`article.lk-page`), every
  * section is a section head the frame's list reads (`h2.lk-sechead__text` with an address), and none of the old surface's
  * own boxes is drawn (no element of the page paints its own ground, edge, corner or shadow inline).
@@ -21,6 +21,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { ViabilityTab } from '../../src/components/new/tabs/ViabilityTab.jsx';
 import MagicTab from '../../src/components/new/tabs/MagicTab.jsx';
+import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { readFileSync } from 'node:fs';
 import BIRTHS from '../fixtures/readerValidationOnPage.births.json';
 
@@ -88,6 +89,7 @@ function lookFaults(container) {
 const SURFACES = [
   { name: 'the Outlook', mount: (rec, props) => <ViabilityTab settlement={rec} narrativeNote={null} {...props} />, sections: true },
   { name: 'Magic', mount: (rec, props) => <MagicTab settlement={rec} {...props} />, sections: true },
+  { name: 'Defense', mount: (rec, props) => <DefenseTab settlement={rec} narrativeNote={null} {...props} />, sections: true },
 ];
 
 describe('the Systems group\'s tabs draw in the kit\'s devices on every face', () => {
@@ -126,6 +128,21 @@ describe('the Systems group\'s tabs draw in the kit\'s devices on every face', (
     const lined = rows.map((row) => line.some((s) => row.matches(s)) && !none.some((s) => row.matches(s)));
     expect(columns, 'the facets stand in two columns at the desk').toBe(2);
     expect(lined).toEqual(rows.map((_, i) => i % perColumn !== 0));
+  });
+
+  test('Defense\'s sections are heads the list reads: a stored birth prints its threats, its order, its forces and its capabilities, each with its address', () => {
+    const { container } = render(<DefenseTab settlement={clone(BIRTHS['soak1k-0'])} narrativeNote={null} />);
+    const heads = [...container.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => h.id).filter((id) => id !== 'defense-vulnerabilities');
+    expect(heads).toEqual(['defense-threat', 'defense-crime', 'defense-forces', 'defense-supporting']);
+  });
+
+  test('the Outlook\'s verdict prints its word and no drawn mark before it (the owner: no icon that is not a logo; T-34 point 3 (d))', () => {
+    for (const [viable, word] of [[true, 'Viable'], [false, 'Not viable']]) {
+      const { container } = render(<ViabilityTab settlement={{ ...clone(HAND_BUILT), economicViability: { ...clone(HAND_BUILT).economicViability, viable } }} narrativeNote={null} />);
+      const shown = container.querySelector('.lk-outlook-verdict__word .lk-rating__word');
+      expect(shown?.textContent).toBe(word);
+      cleanup();
+    }
   });
 
   test('the Outlook\'s sections are heads the list reads: the hand-built town prints four, each with its address', () => {

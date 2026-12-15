@@ -17,12 +17,12 @@
  */
 
 import { useState } from 'react';
-import { FS, swatch } from '../theme.js';
-import { Sparkles, X } from 'lucide-react';
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
 import { useStore } from '../../store/index.js';
-import Card from '../primitives/Card.jsx';
-import Button from '../primitives/Button.jsx';
-import IconButton from '../primitives/IconButton.jsx';
+import { Surface } from '../organic/Manuscript.jsx';
+import { Verb } from '../organic/Devices.jsx';
+import EditVerb from './EditVerb.jsx';
 import { t } from '../../copy/index.js';
 
 /**
@@ -46,41 +46,26 @@ export default function AIInlineCard({ settlement, onPolish, creditCost }) {
   if (narrated) return null;
   if (dismissed) return null;
 
+  // THE NEW LOOK (LOOK PANELS B 1, part 2; the owner's order of 2026-12-14): a page of the kit, no card. Its label in
+  // rubric capitals with the dismiss beside it, the price it is handed, then the polish, the kit's main verb. The dismiss
+  // had a drawn cross for its only face; the cross leaves by the rule of icons and it prints the shortest plain word its
+  // spoken name begins with, "Dismiss", the spoken name kept whole (T-42 point 4 (c); T-43 point 7).
+  // Pinned in tests/components/lookPanelsEditStack.test.jsx.
   return (
-    <Card
-      variant="suggestion"
-      kicker={t('ai.inlineHook')}
-      actions={
-        <IconButton
-          Icon={X}
-          label="Dismiss this suggestion for the session"
-          tone="ghost" size="sm"
-          onClick={() => setDismissed(true)}
-        />
-      }
-    >
+    <Surface className="lk-page lk-edit-panel">
+      <p className="lk-edit-headline">
+        <span className="lk-edit-kicker">{t('ai.inlineHook')}</span>
+        <EditVerb label="Dismiss this suggestion for the session" onAction={() => setDismissed(true)}>Dismiss</EditVerb>
+      </p>
       {/* THE CARD KEEPS ITS LABEL, ITS ACTION AND THE PRICE IT IS HANDED (PLAIN LAST 1, 2026-12-14, row 2 (c)): the
           lines on how a narration arrives (a forecast and the machinery's work) and the reassurance after them are
           gone; handed no price, no paragraph is drawn. */}
       {creditCost && (
-        <p style={{
-          margin: '0 0 8px',
-          fontSize: FS.sm, lineHeight: 1.5,
-          fontFamily: 'system-ui, -apple-system, sans-serif',
-          color: swatch.inkMag,
-        }}>
+        <p className="lk-edit-line">
           {`Costs ${creditCost} credit${creditCost === '1' ? '' : 's'}.`}
         </p>
       )}
-      <Button
-        type="button"
-        variant="primary"
-        size="md"
-        icon={<Sparkles size={12} aria-hidden="true" />}
-        onClick={onPolish}
-      >
-        {t('ai.polishCta')}
-      </Button>
-    </Card>
+      <Verb onAction={onPolish} main>{t('ai.polishCta')}</Verb>
+    </Surface>
   );
 }

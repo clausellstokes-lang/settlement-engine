@@ -1,0 +1,111 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicWarFaith.css: THE FAITH, WAR AND RUMORS TABS' OWN CLASSES (LOOK WORLD B 1, 2026-12-15; Rumors and News,
+   LOOK WORLD B 3): src/components/new/tabs/FaithTab.jsx, WarTab.jsx, WarFaithDesk.jsx, RumorsTab.jsx and the faith's panel
+   (src/components/settlement/FaithSection.jsx, also mounted by the session's screen), beside the devices' sheet
+   (organicDevices.css). New selectors only, every one under the prefixes .lk-faith-, .lk-war-, .lk-warfaith- and
+   .lk-rumors-; the five sizes of writing only (--lk-t1..t5); no colour of its own. Not eager: the
+   tabs' and the session screen's own lazy chunks import it. The forms are the rebuilt tabs' and the look's samples'.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── THE DESK'S PARAGRAPHS (both tabs): one italic paragraph a position, one size smaller, held to the measure. */
+.lk-warfaith-desk { margin: 0.7rem 0 0; }
+.lk-warfaith-prose { font-size: var(--lk-t4); line-height: 1.6; color: var(--_ink-body); margin: 0; max-width: var(--lk-measure); }
+
+/* The niche glance: a detail line in the label's face, no box. */
+.lk-warfaith-glance { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); margin: 0.5rem 0 0; }
+.lk-warfaith-glance__sentence { font-weight: 400; color: var(--_ink-body); }
+
+/* ── FAITH ── */
+
+/* The faith's panel is a kit page of its own (`lk-page`, so the session's screen gives it the kit's type and inks);
+   inside the tab's page it takes no room of its own. */
+.lk-faith-panel.lk-page { padding: 0; margin: 0; max-width: none; }
+
+/* The panel's labelled lines (the entry's run-in form) and its blocks, parted by space, not by boxes. */
+.lk-faith-panel .lk-faith-line { font-size: var(--lk-t3); line-height: 1.5; color: var(--_ink-body); margin: 0.45rem 0 0; }
+.lk-faith-panel .lk-faith-block { margin-top: 0.8rem; }
+.lk-faith-panel .lk-faith-state { margin: 0.1rem 0 0.2rem; }
+.lk-faith-panel .lk-faith-strong, .lk-faith-page .lk-faith-strong { font-weight: 700; color: var(--_ink-strong); }
+.lk-faith-panel .lk-faith-cap, .lk-faith-page .lk-faith-cap { text-transform: capitalize; }
+.lk-faith-panel .lk-faith-quiet { color: var(--_ink-secondary); }
+.lk-faith-panel .lk-faith-flaw { font-style: italic; }
+
+/* The faith line, the cause sentences and the notes: reading lines at the detail size, held to the measure. */
+.lk-faith-panel .lk-faith-prose { font-size: var(--lk-t3); line-height: 1.55; color: var(--_ink-body); margin: 0.45rem 0 0; max-width: var(--lk-measure); }
+.lk-faith-panel .lk-faith-cause { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); margin: 0.35rem 0 0; max-width: var(--lk-measure); }
+.lk-faith-panel .lk-faith-note, .lk-faith-page .lk-faith-note { font-size: var(--lk-t4); line-height: 1.5; font-style: italic; color: var(--_ink-secondary); margin: 0.45rem 0 0; max-width: var(--lk-measure); }
+
+/* What this faith touches: the kit's small fold, its list one line an item. */
+.lk-faith-panel .lk-faith-touches { margin-top: 0.45rem; }
+.lk-faith-panel .lk-faith-touches .lk-fold__summary { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
+.lk-faith-panel .lk-faith-list { margin: 0.3rem 0 0; padding: 0 0 0 1.1rem; font-size: var(--lk-t4); line-height: 1.45; color: var(--_ink-body); }
+.lk-faith-panel .lk-faith-list > li { margin-bottom: 0.2rem; }
+
+/* The standings: each creed an entry; its first carries no hairline (the group label is the rule). */
+.lk-faith-panel .lk-faith-creed:first-of-type { border-top: 0; }
+.lk-faith-panel .lk-faith-creed .lk-entry__desc > p { margin: 0; }
+.lk-faith-panel .lk-faith-creed .lk-rating { vertical-align: middle; }
+.lk-faith-panel .lk-faith-depth { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-body); margin: 0.2rem 0 0; }
+
+/* The divine influence: each channel a short line, in the primitive's columns. */
+.lk-faith-page .lk-faith-field { margin-top: 1.2rem; }
+.lk-faith-page .lk-faith-channel { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-body); margin: 0 0 0.3rem; }
+
+/* The upsell: its words and its verb on one line. */
+.lk-faith-panel .lk-faith-upsell { font-size: var(--lk-t4); line-height: 1.45; margin: 0.6rem 0 0; }
+
+.lk-faith-page .lk-faith-realm { margin-top: 1.2rem; }
+
+/* ── WAR (LOOK WORLD B 2) ── */
+
+/* The page's blocks, parted by space, not by boxes; each block under its section head. */
+.lk-war-page .lk-war-block + .lk-war-block { margin-top: 1.2rem; }
+.lk-war-page .lk-war-state { margin: 0.1rem 0 0.2rem; }
+
+/* The war's record: a reading line a fact, its lead-in word in bold. */
+.lk-war-page .lk-war-line { font-size: var(--lk-t3); line-height: 1.5; color: var(--_ink-body); margin: 0.45rem 0 0; max-width: var(--lk-measure); }
+.lk-war-page .lk-war-strong { font-weight: 700; color: var(--_ink-strong); }
+.lk-war-page .lk-war-quiet { color: var(--_ink-secondary); }
+.lk-war-page .lk-war-cap { text-transform: capitalize; }
+
+/* The entries' inner lines: a treaty's terms and the detail lines (the courier, the fraying, the age, the open question). */
+.lk-war-page .lk-war-entry .lk-entry__desc > * + * { margin-top: 0.3rem; }
+.lk-war-page .lk-war-term { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); }
+.lk-war-page .lk-war-note { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-secondary); }
+
+/* The DM truth: the kit's small fold under the unit's lines. */
+.lk-war-page .lk-war-truth { margin-top: 0.45rem; }
+.lk-war-page .lk-war-truth .lk-fold__summary { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
+
+/* The beliefs: one reading line a neighbour. */
+.lk-war-page .lk-war-belief { margin-top: 0.3rem; }
+
+/* The teaser: no card of its own; the launch skin (the pill, the mark) is drawn by its own parts. */
+.lk-war-page .lk-war-teaser { margin: 0; }
+.lk-war-page .lk-war-teaser__words { font-size: var(--lk-t3); line-height: 1.6; color: var(--_ink-body); max-width: var(--lk-measure); }
+.lk-war-page .lk-war-dormant { margin-top: 1rem; }
+
+/* ── RUMORS AND NEWS (LOOK WORLD B 3) ── */
+
+/* The page's parts, parted by space, not by boxes: the town's own rumors under their section head, the realm's two
+   groups after. */
+.lk-rumors-page .lk-rumors-block + .lk-rumors-teaser,
+.lk-rumors-page .lk-rumors-block + .lk-rumors-line { margin-top: 1.2rem; }
+.lk-rumors-page .lk-rumors-line { font-size: var(--lk-t3); line-height: 1.5; color: var(--_ink-body); max-width: var(--lk-measure); }
+.lk-rumors-page .lk-rumors-group { margin-top: 1rem; }
+.lk-rumors-page .lk-rumors-strong { font-weight: 700; color: var(--_ink-strong); }
+.lk-rumors-page .lk-rumors-quiet { color: var(--_ink-secondary); }
+
+/* A rumor an entry: its detail one size smaller, its confidence the small quiet line, its DM truth the kit's fold. */
+.lk-rumors-page .lk-rumors-entry .lk-entry__desc > * + * { margin-top: 0.3rem; }
+.lk-rumors-page .lk-rumors-detail { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); }
+.lk-rumors-page .lk-rumors-note { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-secondary); }
+.lk-rumors-page .lk-rumors-truth .lk-fold__summary { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
+.lk-rumors-page .lk-rumors-truth .lk-fold__body { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-body); }
+
+/* An empty group's line: quiet, with no box. */
+.lk-rumors-page .lk-rumors-none { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-secondary); font-style: italic; margin-top: 0.4rem; }
+
+/* The teaser: its paragraph in the kit's type, with no card of its own. */
+.lk-rumors-page .lk-rumors-teaser { margin: 0; }
+.lk-rumors-page .lk-rumors-teaser__words { font-size: var(--lk-t3); line-height: 1.6; color: var(--_ink-body); max-width: var(--lk-measure); }

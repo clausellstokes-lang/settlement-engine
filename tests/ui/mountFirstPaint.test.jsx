@@ -76,13 +76,21 @@ function foldOf(container, title) {
     .find((d) => (d.querySelector('summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
   if (kit) return { button: kit.querySelector('summary'), host: kit, open: kit.open === true };
   const button = [...container.querySelectorAll('button')].find((b) => (b.textContent || '').includes(title));
-  if (!button) {
-    // THE SWITCH (T-19 point 2 (c), FORM): the kit's fold (Economics) is a disclosure whose summary holds the head.
-    const fold = [...container.querySelectorAll('details')].find((d) => (d.querySelector(':scope > summary')?.textContent || '').includes(title));
-    return fold ? { button: fold.querySelector(':scope > summary'), host: fold, open: fold.open } : null;
-  }
-  return { button, host: button.closest('div'), open: button.getAttribute('aria-expanded') === 'true' };
+  if (button) return { button, host: button.closest('div'), open: button.getAttribute('aria-expanded') === 'true' };
+  // THE KIT'S SECTION FOLD (LOOK SYSTEMS 3, the rebuilt Defense tab): a <details> whose summary is the head, in the kit's
+  // sentence case; the fold is its own host, and its children stand inside it, shown only while it is open.
+  const fold = [...container.querySelectorAll('details.lk-secfold')]
+    .find((d) => (d.querySelector('summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
+  if (fold) return { button: fold.querySelector('summary'), host: fold, open: fold.open };
+  // THE SWITCH (T-19 point 2 (c), FORM): the kit's fold (Economics) is a disclosure whose summary holds the head.
+  const twin = [...container.querySelectorAll('details')].find((d) => (d.querySelector(':scope > summary')?.textContent || '').includes(title));
+  return twin ? { button: twin.querySelector(':scope > summary'), host: twin, open: twin.open } : null;
 }
+
+/** What a fold shows a reader: the whole host where it is open (or is the old primitive's), its head alone where a shut
+ * kit's fold keeps its children hidden inside it. */
+const shownOf = (fold) => (fold.host.tagName === 'DETAILS' && !fold.host.open
+  ? (fold.host.querySelector('summary')?.textContent || '') : fold.host.textContent);
 
 /**
  * One town's whole answer for one position, read from TWO renders: the private dossier
@@ -152,12 +160,12 @@ describe('THE FIRST-PAINT LAW — the four cured positions reach a reader with n
     const shut = foldOf(container, 'Supporting Capabilities');
     expect(shut, 'the Supporting Capabilities fold is gone').toBeTruthy();
     expect(shut.open, 'the fold is not shut on first paint, so this arm proves nothing').toBe(false);
-    const before = shut.host.textContent;
+    const before = shownOf(shut);
     // anchored: `after` below is asserted to contain a string absent here, on the same node
     expect(before).not.toContain('Legal Infrastructure');
     fireEvent.click(shut.button);
     const opened = foldOf(container, 'Supporting Capabilities');
-    const after = opened.host.textContent;
+    const after = shownOf(opened);
     expect(opened.open, 'the click did not open the fold').toBe(true);
     expect(after.length, 'the container did not gain the fold\'s children, so it is the wrong node')
       .toBeGreaterThan(before.length);

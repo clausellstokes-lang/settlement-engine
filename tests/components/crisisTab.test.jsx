@@ -34,7 +34,6 @@ vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }
 vi.mock('../../src/components/new/tabs/OverviewTab', () => ({ default: () => <div data-testid="overview-stub" /> }));
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { TAB_CRISIS_MARK } from '../../src/components/new/tabs/tabPalette.js';
 import { CAST_EDIT_PATH, CAST_REASONS } from '../../src/domain/crisis/crisisCast.js';
 import { CRISIS_PAGE_COPY } from '../../src/domain/crisis/crisisPage.js';
 
@@ -111,7 +110,11 @@ describe('the Crisis page', () => {
       expect(q.getAllByTestId('crisis-see-first').length).toBeGreaterThan(0);
       expect(q.getByTestId('crisis-if-nothing').textContent).toBe(entry.viabilityNote);
     });
-    expect(screen.getByTestId('crisis-tab').style.background).toBe(hexToRgb(TAB_CRISIS_MARK.ground));
+    // THE CRISIS MARK IN THE NEW LOOK (LOOK SUMMARY 3, re-aimed in form): the page is the kit's page on the paper, and
+    // every crisis stands under the kit's one rubric rule (the ink-black ground left with the old look; the index of tabs
+    // keeps the criminal mark on the tab itself).
+    expect(screen.getByTestId('crisis-tab').classList.contains('lk-page')).toBe(true);
+    sections.forEach((section) => expect(section.querySelector(':scope > .lk-rule-rubric')).not.toBeNull());
   });
 });
 
@@ -185,11 +188,6 @@ describe('the Overview points at the Crisis tab (one home)', () => {
     expect(within(player.getByTestId('overview-crisis-pointer')).queryByRole('button')).toBeNull(); // anchored: the pointer itself is found
   });
 });
-
-function hexToRgb(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
-}
 
 describe('the crisis note has one home (G6 #10)', () => {
   test('the Defense box leaves the note to the Crisis tab on the owner\'s view; a player view keeps it', async () => {

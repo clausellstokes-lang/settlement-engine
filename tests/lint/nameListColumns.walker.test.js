@@ -130,8 +130,6 @@ const RULED = Object.freeze({
     'prose — a BulletRow holding the red flag as a sentence, same row component as the hooks.',
   'src/components/new/tabs/DMCompassTab.jsx :: markers':
     'prose — a BulletRow holding a concrete scene detail to read aloud at the table.',
-  'src/components/new/tabs/DMCompassTab.jsx :: points':
-    'prose — a friction point is a name and then the grievance, which is a sentence.',
   'src/components/new/tabs/WarTab.jsx :: beliefs':
     'prose — what this town believes of one neighbour, as a clause with two band words and a '
     + 'heard-how-long-ago tail.',
@@ -170,6 +168,8 @@ const RULED = Object.freeze({
     'card — an NPCRelCard2 carries the tie and its description.',
   'src/components/new/tabs/RelationshipsTab.jsx :: conflicts':
     'card — a ConflictCard: parties, issue, stakes and hooks under one head.',
+  'src/components/new/tabs/RelationshipsTab.jsx :: REL_TYPES':
+    'inline-run — the type filter\'s verbs run inline in one line (LOOK WORLD A 3: the list moved to relationshipsView.js).',
   'src/components/new/tabs/RumorsTab.jsx :: rumors':
     'card — a RumorCard carries the rumour, its provenance chain and its truth state.',
   'src/components/new/tabs/RumorsTab.jsx :: words':
@@ -190,6 +190,9 @@ const RULED = Object.freeze({
     'card — a HistoryEventCard: name, type, description and age, with a lasting-effects fold.',
   'src/components/new/tabs/ServicesTab.jsx :: b.catOrder':
     'card — a category fold: its head, then the service entries of that category inside it (the switch, T-19).',
+  // THE FAITH TAB IN THE KIT'S DEVICES (LOOK WORLD B 1, 2026-12-15): the desk's linked names.
+  'src/components/new/tabs/WarFaithDesk.jsx :: segments':
+    'inline-run of the linked names of one desk paragraph, inside that paragraph.',
   // THE HISTORY TAB IN THE KIT'S DEVICES (LOOK WORLD A 1, 2026-12-14): three sites its look's forms add.
   'src/components/new/tabs/HistoryTab.jsx :: segments':
     'inline-run of the linked names of one sentence, inside that sentence.',
@@ -203,6 +206,11 @@ const RULED = Object.freeze({
     'prose (a tension entry): its sentence as the lead, then the parties in one comma line.',
   'src/components/new/tabs/OverviewTab.jsx :: segments':
     'inline-run (one woven paragraph): its words and its entity links run inline (OverviewMentions, as MentionText).',
+  // THE CHRONICLE IN THE KIT'S DEVICES (LOOK NOTES B 1, 2026-12-15): two sites its look's forms add.
+  'src/components/new/tabs/ChronicleTab.jsx :: entries':
+    'card (a ChronicleRow): the day, the title, the source word, the summary and the address lines beneath.',
+  'src/components/new/tabs/ChronicleTab.jsx :: chain':
+    'inline-run of the subject\'s address chain, its linked levels on one comma line.',
   'src/components/new/tabs/PlotHooksTab.jsx :: groups':
     'card — a source-page section: the page caption and the hook cards that grow from it.',
   // THE TRIM (the owner, 2026-11-01, ODQ §934.103): the per-hook `hooks` site became the
@@ -271,6 +279,9 @@ const RULED = Object.freeze({
   'src/components/new/tabs/EconomicsTab.jsx :: v.shownLocal':
     'card - the goods produced locally, each a short name; the expression hands them to the kit\'s Roll, which lays its own '
     + 'three, two or one columns by width under its label said once (the switch, T-19; signed, T-44 point 4 (d) (E)).',
+  'src/components/new/tabs/CrisisTab.jsx :: CRISIS_ROLES':
+    'inline-run (LOOK SUMMARY 3): the rows are the <option>s of the cast editor\'s role <select>; the control is one '
+    + 'line on the page and the browser draws its list, so there is nothing to column.',
 });
 
 // ── the walk ─────────────────────────────────────────────────────────────────

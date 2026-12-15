@@ -113,3 +113,32 @@ Every word the old tab printed, the new one prints, in the same order. What move
   bold lead-in, as in every rebuilt tab, and the page has no headings. Named, not built otherwise (the kit's entry
   carries no heading).
 - Nothing else: no control, link or message is lost. The dossier search still shows a tradition through the same row.
+
+## Relationships (LOOK WORLD A 3, 2026-12-15)
+
+The Relationships tab is set in the kit's devices: each section under its own head (the bookmarks list the heads where a
+page prints four or more), each neighbour, contact, engagement, tie and conflict an entry with its kind as a small word,
+the filters as plain words. Pictures: not yet taken (see STATE's RESUME PLAN).
+
+Every word the old tab printed, the new one prints, in the same order (measured on 84 pages, every fold shut and every
+fold opened). What moved, in words, old beside new:
+
+| Old | New | Why |
+|---|---|---|
+| "Neighbour Network (1)", "Cross-Settlement Contacts (1)", "Cross-Settlement Engagements (1)", "NPC Relationships (2)", "Active Conflicts (1)" | "Neighbour network (1)", "Cross-Settlement contacts (1)", "Cross-Settlement engagements (1)", "NPC relationships (2)", "Active conflicts (1)" | the kit's sentence case for heads, as on every rebuilt tab |
+| "▲" and "▼" printed on each section, neighbour and tie | the fold's mark drawn by the page, never printed | the kit's fold |
+| "▸" before each of a neighbour's tensions and opportunities | gone; each a line of its own under its label | a bullet glyph; the look has none |
+| Names, roles and kinds run together in one flex row (e.g. "Oren Vask(Reeve)↔Matrona Kamytzes") | the same words with a space between the runs | the entry's lead-in |
+| The kinds' colours: each card's coloured edge and ground, each kind's coloured tag | the kind as the kit's small capital word, in ink; a contact's and an engagement's colour left to the owner's accent choice (none drawn under the present choice) | the look's laws: no colour but the page's inks and the kit's hues |
+| The filters as boxed buttons, the chosen one filled | the same words as the kit's verbs, the chosen one underlined | the kit's verb |
+
+## WHAT THE OLD RELATIONSHIPS DID THAT THE NEW ONE DOES NOT
+
+- The colours named above, each card's border and ground, the trade goods' tags (now one comma line under "Trade
+  goods"), and a linked-to neighbour's outline in its kind's colour (now in the page's red).
+- A tie served without its sentences printed its role line inside a button that did nothing when pressed; it is now a
+  plain line (there was nothing to open, as before).
+- A shut section's words left the page; a shut section now keeps them, hidden, as every rebuilt tab's folds do.
+- Nothing else: no control, link, address of a card, fold's state or message is lost. Each neighbour and each tie keeps
+  its own open control under the same spoken name, a link to a neighbour still opens it, and the dossier search still
+  shows a tie, a conflict and a neighbour through the same parts.

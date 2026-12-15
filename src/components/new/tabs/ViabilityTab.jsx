@@ -83,7 +83,9 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
           (owner-queue #28; RULINGS-CROSS X-8, T2-11), and DS-GEN-11's one lens (viability.verdict, T2-13). ── */}
       <div className="lk-outlook-verdict">
         <p className="lk-outlook-verdict__word">
-          <Rating word={`${verdict.glyph ? `${verdict.glyph} ` : ''}${verdict.label}`} />
+          {/* The word alone: the shared leaf's tick or cross is a drawn mark, which the look does not print (the owner: no
+              icon that is not a logo; the kit has no mark of its own for a verdict; T-34 point 3 (d)). */}
+          <Rating word={verdict.label} />
           {metrics.criticalIssueCount>0&&<> <ClerksWord>{metrics.criticalIssueCount} critical</ClerksWord></>}
         </p>
         {summaryClean&&<p className="lk-prose">{summaryClean}</p>}

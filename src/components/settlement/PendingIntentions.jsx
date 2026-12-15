@@ -11,14 +11,14 @@
  */
 
 import { useMemo } from 'react';
-import { Hourglass, X, Pencil } from 'lucide-react';
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
 import { useStore } from '../../store/index.js';
-import { MUTED, INK, BORDER, CARD, sans, FS, SP } from '../theme.js';
-import Button from '../primitives/Button.jsx';
 import { lapseOf, campaignPeerCountFor } from '../../domain/display/docketLapse.js';
 import { eventToComposerIntent } from './eventComposer/editSeed.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { Surface } from '../organic/Manuscript.jsx';
+import { SectionHead, ClerksWord } from '../organic/Devices.jsx';
+import EditVerb from './EditVerb.jsx';
 
 const TYPE_LABELS = {
   APPLY_STRESSOR: 'Apply stressor',
@@ -44,7 +44,6 @@ function labelFor(event) {
 }
 
 export default function PendingIntentions() {
-  const mobile = useIsMobile();
   const activeSaveId = useStore(s => s.activeSaveId);
   const campaigns = useStore(s => s.campaigns);
   const cancelQueuedEvent = useStore(s => s.cancelQueuedEvent);
@@ -76,80 +75,57 @@ export default function PendingIntentions() {
 
   if (!campaignId || queued.length === 0) return null;
 
+  // THE NEW LOOK (LOOK PANELS B 1, part 2; the owner's order of 2026-12-14): a page of the kit, no box and no icon. Its
+  // section head as the page spells it (the World Pulse is a name) with the count beside it; each queued order a ruled
+  // line, a lapse the clerk's word with its sentence under it; Edit and Cancel are the kit's verbs in words, each keeping
+  // its spoken name; the closing sentence as before. Pinned in tests/components/lookPanelsEditStack.test.jsx.
   return (
-    <div style={{
-      background: CARD, border: `1px solid ${BORDER}`,
-      padding: SP.sm, marginTop: SP.sm,
-    }}>
-      <div style={{
-        display: 'flex', alignItems: 'center', gap: 6,
-        fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, fontFamily: sans,
-        color: MUTED, letterSpacing: '0.06em', textTransform: 'uppercase',
-        marginBottom: SP.sm,
-      }}>
-        <Hourglass size={12} />
-        Queued for next World Pulse
-        <span style={{ color: MUTED, opacity: 0.7, marginLeft: 6, textTransform: 'none', fontWeight: 400 }}>
-          {queued.length} pending
-        </span>
+    <Surface className="lk-page lk-edit-panel">
+      <div className="lk-edit-headline">
+        <SectionHead headCase="today">Queued for next World Pulse</SectionHead>
+        <span className="lk-edit-count">{queued.length} pending</span>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
+      <ul className="lk-edit-rows">
         {queued.map(item => {
           const lapsed = lapseOf(item.event, settlement, { canUseCustom, campaignPeerCount: peerCount });
           return (
-            <div key={item.queueId} style={{
-              display: 'flex', alignItems: 'center', gap: 8,
-              padding: SP.sm, background: CARD,
-              border: `1px solid ${BORDER}`,
-            }}>
-              <span style={{ flex: 1, fontSize: chromeFontSize(FS.xs, mobile), color: INK, fontFamily: sans }}>
+            <li key={item.queueId} className="lk-edit-row lk-edit-order">
+              <span className="lk-edit-order__what">
                 {labelFor(item.event)}
                 {lapsed && (
                   <>
-                    <span style={{
-                      marginLeft: 8, padding: '1px 6px',
-                      border: `1px solid ${BORDER}`, color: MUTED,
-                      fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, letterSpacing: '0.04em',
-                    }}>
-                      LAPSED: needs your attention
-                    </span>
-                    <span style={{ display: 'block', fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, marginTop: 2 }}>
+                    {' '}<ClerksWord>LAPSED: needs your attention</ClerksWord>
+                    <span className="lk-edit-order__lapse">
                       {lapsed}
                     </span>
                   </>
                 )}
               </span>
-              <Button
-                variant="ghost"
-                size="sm"
-                icon={<Pencil size={10} />}
-                onClick={() => {
+              <EditVerb
+                label="Reopen this queued order in the composer. Applying replaces it in place"
+                onAction={() => {
                   stageComposerIntent(eventToComposerIntent(item.event, { campaignId, queueId: item.queueId }));
                   const anchor = document.querySelector('[data-anchor="event-composer"]');
                   if (anchor?.scrollIntoView) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }}
-                aria-label="Reopen this queued order in the composer. Applying replaces it in place"
               >
                 Edit
-              </Button>
-              <Button
-                variant="danger"
-                size="sm"
-                icon={<X size={10} />}
-                onClick={() => cancelQueuedEvent(campaignId, item.queueId)}
-                aria-label="Cancel this queued intention before the next World Pulse"
+              </EditVerb>
+              <EditVerb
+                label="Cancel this queued intention before the next World Pulse"
+                onAction={() => cancelQueuedEvent(campaignId, item.queueId)}
               >
                 Cancel
-              </Button>
-            </div>
+              </EditVerb>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
-      <p style={{ fontSize: proseFontSize(FS.xxs, mobile), color: MUTED, margin: '8px 0 0', fontStyle: 'italic', lineHeight: 1.5 }}>
+      <p className="lk-edit-line lk-i lk-secondary">
         These resolve simultaneously with every settlement when the world map advances time.
       </p>
-    </div>
+    </Surface>
   );
 }

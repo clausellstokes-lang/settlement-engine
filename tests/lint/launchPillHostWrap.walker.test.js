@@ -72,7 +72,6 @@ const WRAPS = Object.freeze({
   // the Subscribe CTA wraps; the credit-pack tile's pill sets whiteSpace: 'normal'
   'src/components/pricing/PricingTierCards.jsx': 2,
   'src/components/settlement/DeityAssignmentPanel.jsx': 2,
-  'src/components/settlement/FaithSection.jsx': 1,
   'src/components/settlement/eventComposer/EventComposerDeityField.jsx': 1,
   'src/components/settlementDetail/SettlementDetailActions.jsx': 1,
   'src/components/settlements/SaveQuotaMeter.jsx': 1,
