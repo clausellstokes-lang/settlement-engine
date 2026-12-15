@@ -1,4 +1,4 @@
-SITE-PAGE PRICING 9: UNITS 1 TO 3 DONE (the base; the merge `d42471073` with its cure `a0007fe72`; the gates); unit 4's table next. Lane `lane/site-page-pricing-2026-12-08`, seated at `8e7e6dc1f44beeb37b2ba7dcc6dcc09530e1b74a`.
+SITE-PAGE PRICING 9 STOP <unit 4: its table sent to the chair, nothing of it built; the seat's context line> | units 1 to 3 DONE and pushed (`5eda3601b`: the merge `d42471073`, its cure `a0007fe72`). Lane `lane/site-page-pricing-2026-12-08`, seated at `8e7e6dc1f44beeb37b2ba7dcc6dcc09530e1b74a`.
 
 # SITE-PAGE PRICING 9: STATE
 
@@ -121,6 +121,22 @@ line, carried into `PlanLines`); `PricingBands.jsx` (the charter's credits line 
 comment). `src/config/pageBackgrounds.js` is also changed by the ground's old lane (`lane/site-ground-2026-12-08`), not
 taken up yet: this lane keeps its `pricing` lines there.
 
+## UNIT 4, THE ROADMAP'S ROWS: THE TABLE SENT TO THE CHAIR (by message at the close; nothing built)
+
+| Row of 4.G1 | On the merged page | What follows |
+|---|---|---|
+| Add 1, the ruled table | BUILT (the plan table, Free the first column) | none |
+| Add 2, when a charge falls and how to stop it | BUILT under the Cartographer's button ("Billed monthly. Cancel at any time; access continues to the end of the period paid for."), the seventeenth chair's ruling (C) to SITE-PAGE PRICING 5 | STOP ROW for the chair: the code is the Account's billing portal and the downgrade on the subscription's deletion; that a cancel ends at the period's end is the payment account's portal setting, which the repository does not hold; the Terms' paragraph says the same |
+| Add 3, the Covenant | STRUCK (T-45 point 2 (c)); nothing links it | none |
+| Add 4, currency and tax | BUILT ("...before tax. Prices are in US dollars.", the owner's words of 2026-12-06 and 2026-12-08) | none |
+| Add 5, who to write to about a bill | NOT BUILT | STOP ROW, proposed: "Questions about a bill: <the address>." from `src/copy/support.js` `SUPPORT_EMAIL` (the Terms' own source), as a mail link |
+| Take out 1, "MOST POPULAR" | DONE: not printed (two pack badge strings stay in `en.js`, read by no part of this page) | none |
+| Take out 2, one style | MET by the form: no plan cards, no ground of a plan's own | none |
+| Take out 3, "in seconds" | NOT CHANGED: held by the old STATE's class "THE PRODUCT'S (words ruled after the sample; the product holds)", its line 96 | the chair's |
+| Ruled (c) "Included" for the tick | NOT BUILT | measure at 390 first (a cell on three lines or a sideways scroll keeps the tick with a printed key) |
+| Ruled (d) the kicker "PLANS" | NOT BUILT | `sg-kicker` in `PricingPage.jsx` (`pricing.eyebrow`) leaves |
+| Ruled (e) one rule under the packs | NOT BUILT | measure the two rules first |
+
 ## RESUME PLAN (a successor starts here alone)
 
 DONE: units 1 to 3 (the merge `d42471073`, the cure `a0007fe72`, the gates), pushed with this STATE.
@@ -139,4 +155,18 @@ LEFT, in order, each pushed alone with one line to the chair:
    PRODUCT'S (words ruled after the sample; the product holds)", line 96. Rows (a) to (e) are ruled by the start file:
    build (c) "Included" for the tick (measure at 390 first), (d) the kicker "PLANS" out (`sg-kicker` in
    `PricingPage.jsx`), (e) one rule under the packs.
-5. THE FLOOR OF WRITING (F). 6. T-44 point 1's one line. 7. Pictures, OLD-NEW.md, the close.
+   BUILD (c), (d), (e) and whatever the chair rules on Add 2 and Add 5, red first with one plant each.
+5. THE FLOOR OF WRITING (SITE-LANES-COMMON F).
+5b. NEW SINCE THE START FILE, BINDING (the chair's file T-46 point 2, T-47 point 2, T-48 points 2 and 3, read whole first):
+   THE PLAIN PASS, after the floor and before the pictures: a table of every line the page prints, in every state, at
+   1,440 and 390, each with its kind and verdict (STAYS, SHORTER, ONCE, GOES), scored against T-48 point 3 (a) and its
+   letter for the plans' page; BUILT AT ONCE and sent with the push (it asks nothing), save the HELD kinds of T-47
+   point 2 (c) (every promise about money on this page: a price, when a charge falls, how to stop it, a refund), each
+   drafted in the table and built only on the chair's word. A line the join already cut stays cut. No row is added
+   to `appVoice`'s register. T-46 point 3 (d): leave the wash file as the generator writes it, and list any rule, band
+   or box of the page that runs to the paper's edge or past it.
+6. T-44 point 1's one line. 7. Pictures, OLD-NEW.md, the close.
+HOW TO WORK HERE: the worktree of the join's tip for the side-by-side figures lives OUTSIDE the repository
+(`git worktree add --detach <dir> origin/lane/fifth-join-2026-12-13`, `node_modules` linked); `tests/lint` whole takes
+about 20 minutes and `tests/security` whole about 31 on this container, each in the background with its exit code in
+its own log.
