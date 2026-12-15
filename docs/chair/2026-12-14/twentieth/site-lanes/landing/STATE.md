@@ -1,4 +1,4 @@
-SITE-PAGE LANDING 9 STOP AT ITS LINE AFTER UNIT 4 (units 1 to 4 built and pushed: the base; the fifth join merged; its gates; the roadmap's rows and the two ruled cuts). NOT BUILT: unit 5 (the floor of writing and the sizes), the plain pass (T-46 point 2, T-47 point 2, T-48 point 3), unit 6 (pictures, OLD-NEW.md, the close). A successor starts at the RESUME PLAN
+SITE-PAGE LANDING 10 AT WORK ON THE STRICT PASS'S UNIT A (part one pushed: the forty ruled lines: 23 rewritten and 5 gone built, 9 kept, 1 held, rows 32 and 33 not built and sent to the chair; part two NOT BUILT: the rest of the table, the second pen, the floor of letters, the pictures). A successor starts at the RESUME PLAN at this file's foot. (LANDING 9's first line was: SITE-PAGE LANDING 9 STOP AT ITS LINE AFTER UNIT 4 (units 1 to 4 built and pushed: the base; the fifth join merged; its gates; the roadmap's rows and the two ruled cuts). NOT BUILT: unit 5 (the floor of writing and the sizes), the plain pass (T-46 point 2, T-47 point 2, T-48 point 3), unit 6 (pictures, OLD-NEW.md, the close). A successor starts at the RESUME PLAN)
 
 Seat: SITE-PAGE LANDING 9, a builder of the twentieth chair. Branch `lane/site-page-landing-2026-12-08`.
 Start file: `docs/chair/2026-12-14/twentieth/prompts/START-SITE-PAGE-LANDING-9.txt` on the chair's record at
@@ -180,7 +180,90 @@ settlement." / (not drawn); "No account needed" / (not drawn). The drawn chevron
 - Words: `realm.body2`, "engine" to "simulator" within the lane's 61 words (unit 2).
 - The three state labels' inks to the label's body ink (unit 3 (iii)).
 
+## SITE-PAGE LANDING 10 (seated 2026-12-15 by `prompts/START-SUCCESSOR.txt`, succeeding LANDING 9)
+
+Seat: SITE-PAGE LANDING 10, a builder of the twentieth chair; the chair is session_01ACmDYYYmz4JBoaSY4q4gBe. Its
+start files: `prompts/START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, matched) and, by it, LANDING 9's
+`prompts/START-SITE-PAGE-LANDING-9.txt`; its FIRST UNIT by the seating message: the strict pass's unit A
+(`prompts/START-STRICT-PASS.txt` and `prompts/STRICT-A-LANDING.txt`, read whole from the record at
+`7e20d8e7658b9563a484264dae0eacdcda343573`). The lane's tip at seating: `fda9c95aebd60575504f16d43727226b111bc445`,
+read by name, the checkout equal.
+
+### UNIT A, PART ONE: THE FORTY RULED LINES (10:40 to 11:05 UTC)
+
+The table's first part and the words old beside new: `docs/chair/2026-12-14/twentieth/strict/A/TABLE.md` and
+`OLD-NEW.md` beside it. Built as written: 9 kept, 23 of 25 rewritten built, 5 gone, 1 held (row 20, not built).
+NOT BUILT, TO THE CHAIR: rows 32 and 33 (the curated strip's lead-in and its "Visit" buttons as "Open"): the button
+forges a new draft from the sample's settings under a seed suffixed by who presses it, so "Open Cnocby" and "Open one,
+or copy it as a draft" are untrue of the page as it stands. Files: `src/copy/landing.js`, `src/components/HomeLanding.jsx`,
+`src/components/home/LandingBelowFold.jsx`, `src/components/home/LandingArtifacts.jsx`, and the landing's face of
+`src/components/generate/FoundingWorlds.jsx` (its heading alone; /create unchanged).
+
+THE BASE (run once, COMMON 16 (d), on the tip in a scratch worktree): the 44 test files that name a page file, plus
+`appVoice.walker`: 14 red, all the join's own and named by LANDING 9 or its base (`phoneChromeFloor.census` 2,
+`voiceMechanics` 2, `deepCraftKillList` borderRadius and boxShadow 2, `proseNumerics` 3, `sovereigntyLightingContract
+.walker` 2, `landingFixtureFreshness` 2, `aboutManifesto` 1). On this unit's tree: THE SAME 14 BY NAME, their details
+equal but one figure: `proseNumerics` pins `{town.pressure}` in `LandingArtifacts.jsx` at baseline line 241; the base
+prints it at 252 and this unit at 255 (three lines added above it). Left for the joiner, not re-aimed (the base's own
+11-line move is not this lane's). Nineteen more walkers by name (raw buttons, raw colours, sizes, style law, the app's
+voice, copy, locale, door sites, the public floor census, among them): 3 red, the same 3 with equal details on the base
+(`doorSites.walker`, `rawButtonBaseline`, `styleLaw.walker`).
+
+THE PINS MOVED WITH THEIR WORDS (N-96 (c), one commit), each re-aimed and none deleted: `tests/ui/homeLanding.test.jsx`
+(the five headings, the waypoints, the forge-exact button, the hero's buttons signed in and out, the Founding strip's
+heading, the phone hero, the pointer to prices (now the free line alone and "Compare plans" at the closer), the closer's
+cards, the Realm's paragraph, the phone link's tap target, the exact forge's two surfaces, the two ruled cuts);
+`tests/copy/landingClaimsParity.test.js` (the visitor's limit, the closer cards bound to the plans' page, the voice's
+paragraph gone, "Forge this exact {size}"); `tests/copy/landingProseGrounding.test.js` (the realm line, the timeline's
+fixture side, the forge paragraph's felled-wood clause, the three plain facts bound to their receipts, the Gallery's
+line, the neighbors' line); `tests/components/launchLock.libraryHeaderLanding.test.jsx` (the live pricing link is the
+closer's "Compare plans"); `tests/components/sellingDoors.test.jsx` (rows 40/41: the Realm's stop wears its mark once,
+at the waypoint, by ruled line 22; page marks 3 to 2; the Cartographer line's new words).
+
+SIGNED BY THE SEAT (N-96), this unit:
+- `tests/design/deepCraftKillList.test.js`: rgbaLiterals 148 to 147 (the cue to scroll's ink left with it).
+- `tests/components/sellingDoors.test.jsx`: the landing's marks 3 to 2, the Realm's stop 2 to 1, by ruled line 22.
+- Row 37: the figure "3" from the config for the chair's "three" (the claims test binds `{freeSaves}`; C 8).
+- Row 38: the door's mark keeps its own capital ("The Realm: Under development"); with the door open the line ends
+  "The Realm.".
+- Row 14 and 16: the size's word read from the fixture through the size ladder, not typed.
+- Row 31: the landing's face alone; /create's "Founding Worlds" left for its unit.
+
+FOR THE OWNER'S VETO: every line of `strict/A/OLD-NEW.md`.
+
 ## RESUME PLAN (a successor starts here)
+
+Built and pushed: LANDING 9's units 1 to 4; LANDING 10's unit A part one (the forty ruled lines). A successor on
+another account starts from this file, COMMON-TWENTIETH.md, `prompts/START-SUCCESSOR.txt`,
+`prompts/START-SITE-PAGE-LANDING-9.txt`, `prompts/START-STRICT-PASS.txt` and `prompts/STRICT-A-LANDING.txt` on the
+record, and `strict/A/TABLE.md` on this lane. OPEN, in this order:
+1. Fetch the record; read the chair's entries newer than T-51 that name this seat or lane (its ruling on rows 32 and
+   33 may be there: build it first).
+2. UNIT A, PART TWO, THE REST OF THE TABLE, WHOLE (START-STRICT-PASS B): every other line the page prints, both
+   faces, 1,440 and 390: the spoken names and hover notes (the state labels' `aria-label` and `title` from
+   `state.tooltips`, the Founding strip's image `alt`, the section labels), the sample's own labels ("Draft",
+   "Population 82", the tabs "Summary / Systems / World / Notes", "+3 more in the dossier", "Narrated", "Advance time
+   · week 12", "Realm clock", "Week 12, Year 1", "Advance time", "12 weeks in"), the refusal notices under the two
+   forge buttons and the Narrate button ("Forge a settlement"), the Gallery rows' "Open" and "{n} votes", the
+   Founder line, the tab's title ("Welcome / SettlementForge" by the reader) and the page's description. THE
+   MEMBER'S FACE (note (g)): the hero's and the closer's "Forge your first settlement" for a member who has one, the
+   hero's "Library" button (a second act the header offers: T-49 point 5), LANDING 9's three rows of T-50 3 (e). The
+   readers' rows (W1 to R1 in the unit's file) answered by letter. Counts at the head: lines, kept, rewritten, gone,
+   held, and the app's own words before and after (THE MEASURE'S TOOL below). THEN the second pen (G), THEN the build
+   of the rows not held, pins moved with their words, THEN the push with one message to the chair (I 20).
+3. THE FLOOR OF LETTERS (F): every size and ink of writing under the floor, old beside new, as the table's second
+   part (at 1,440 the one run under 14 is the door's mark at 12, a shared part; at 390 the free line at 12 px: a
+   sentence, so 14 by the floor; its pin "phone: the free line keeps its size" moves with it).
+4. Then LANDING 9's units 5 and 6 (the page's form: the pairs one pixel apart; pictures; the close line).
+THE MEASURE'S TOOL (scratch, lost with this container; rebuild it): `npm run build`, `npx vite preview --outDir dist`
+on a port, a Playwright page at the width, `document.fonts.ready`, sixty wheel steps of 600 px to mount the lazy
+parts, then every visible text node under `main` outside header and footer: its computed size, colour and words.
+FOR THE JOINER: `FoundingWorlds.jsx` (this lane's side whole; Create's first screen's lane changed it too);
+`proseNumerics`'s line pin above. The lane's base reds: the 14 and 3 named above (the join's own).
+
+(LANDING 9's RESUME PLAN, superseded by the above, is kept below for the record.)
+
+### LANDING 9's RESUME PLAN (superseded)
 
 Built and pushed: units 1 to 4 (this commit holds unit 4). A successor on another account starts from this file, the
 start file and the three common files, and THE CHAIR'S ENTRIES T-46 TO T-48 (they add the plain pass). OPEN, in this

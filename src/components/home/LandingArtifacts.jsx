@@ -53,6 +53,7 @@ import { trackLandingFixtureForge } from '../../lib/landingFunnelAnalytics.js';
 import { tl } from '../../copy/landing.js';
 import { fixture } from './landingFixture.js';
 import { preferredImageExt } from '../../config/pageBackgrounds.js';
+import { SIZE_LABEL } from '../../config/tierFacts.js';
 
 const MONO = fontFamily.mono;
 export const SCENE = (name) => `url('/backgrounds/landing/${name}-1400.jpg')`;
@@ -124,6 +125,8 @@ const monoTag = { fontFamily: MONO, fontSize: FS['14'], color: NOTE_INK };
 // The quiet provenance stamp: how far the artifact's world was advanced. Mono, quiet. §69.3: the
 // PUBLIC landing prints no raw `week K` counter (the fact reads as an elapsed span) and no seed (point 129).
 const ageTag = `${fixture.weeks} weeks in`;
+/** The sample's own size word, as the size ladder spells it ("village"): ruled lines 14 and 16 name it. */
+export const SAMPLE_SIZE_WORD = String(SIZE_LABEL[fixture.town.tier] || fixture.town.tier).toLowerCase();
 
 // A small status chip (band label). radius 4 = R.sm.
 export function Chip({ tone, children, style }) {
@@ -206,7 +209,7 @@ function ForgeExactButton({ onNavigate }) {
     // the button the reader pressed, never on another page.
     <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: SP.sm }}>
       <Button variant="secondary" size="sm" style={{ fontSize: FS['14'] }} busy={forging} onClick={forgeExact}>
-        {tl('brief.forgeExact')}
+        {tl('brief.forgeExact', { size: SAMPLE_SIZE_WORD })}
       </Button>
       <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.LANDING_ARTIFACTS) ? lastRefusal : null} />
     </span>
@@ -254,12 +257,12 @@ export function MiniDossierCard({ onNavigate }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {town.hooks.map((hook, i) => (
             <div key={i} style={{ background: CARD_ALT, border: `1px solid ${BORDER}`, padding: '10px 13px' }}>
+              {/* The machinery's tag beside the kind ("derived · npcs") is gone (ruled line 12). */}
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: SP.sm, marginBottom: 3 }}>
                 <span style={{
                   fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
                   color: hook.tone === 'success' ? GREEN : AMBER_DEEP,
                 }}>{hook.kind}</span>
-                <span style={monoTag}>{hook.tag}</span>
               </div>
               <span style={{ fontFamily: serif_, fontSize: FS['14'], lineHeight: 1.5, color: BODY }}>
                 {hook.lead && <strong style={{ color: SECOND }}>{hook.lead}</strong>}
@@ -339,20 +342,20 @@ export function VoiceNarrateButton({ onNavigate }) {
 
 // ── 03 · Voice — RAW receipts + stock-narrated card ──────────────────────────
 export function VoiceCards() {
-  const receipts = fixture.voice.receipts || [];
+  // The left card prints the three facts in plain words (ruled line 19); each is one of fixture.voice.receipts.
+  const facts = tl('voice.asForged') || [];
   return (
     <div style={{
       maxWidth: 960, margin: `${SP.xl}px auto 0`, display: 'grid',
       gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 18, alignItems: 'stretch',
     }}>
-      {/* RAW — real trace receipts from the fixture generation. */}
+      {/* AS FORGED: the fixture's own facts, in plain words. One label ("As forged"), ruled line 18. */}
       <div style={{ background: CARD, border: `1px solid ${BORDER}`, padding: '18px 20px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
-          <StateLabel kind="raw" />
-          <span style={monoTag}>{tl('voice.rawTag')}</span>
+          <span style={{ ...squareLabel, padding: '3px 8px', letterSpacing: '0.04em' }}>{tl('voice.rawTag')}</span>
         </div>
         <div style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.75, color: BODY, flex: 1 }}>
-          {receipts.map((r) => <div key={r.label}>{r.label}: {r.text}</div>)}
+          {facts.map((line) => <div key={line}>{line}</div>)}
         </div>
       </div>
       {/* NARRATED — the one violet border on the page (§3.2/§7). Stock prose,
@@ -521,7 +524,6 @@ export function RealmMapCard() {
       <div style={{ padding: '20px 22px', borderLeft: `1px solid ${BORDER}` }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: SP.sm, marginBottom: SP.md }}>
           <span style={{ fontFamily: serif_, fontSize: FS['18'], fontWeight: 600, color: INK }}>{tl('realm.chronicleTitle')}</span>
-          <span style={monoTag}>{tl('realm.chronicleTag')}</span>
         </div>
         {/* ⛔ THE TWO CARDS NOW SAY DIFFERENT THINGS, AND THE READER IS TOLD WHICH.
             Since ODQ §934.30 item 4 the advance-time card carries the TOWN'S own

@@ -70,7 +70,9 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     // RE-KEYED BY CAUSE (TIER-PARITY-FIX V6, 2026-11-09): anon forges a Town ONLY
     // (ANON_SIZES = ['town'] since 2026-10-30), so "up to a" was stale copy; the pin keeps
     // its identity — the hand-written size IS the enforced label — in the true phrase.
-    expect(landing.forge.ceiling).toContain(`forge a ${ANON_MAX_SIZE_LABEL}`);
+    // RE-WORDED (the strict pass, unit A, ruled line 11): "Without an account, a town. With a free account, every size
+    // and every dial." The pin keeps its identity: the size it names is the enforced label, in the reader's case.
+    expect(landing.forge.ceiling).toContain(`Without an account, a ${ANON_MAX_SIZE_LABEL.toLowerCase()}.`);
     expect(landing.forge.ceiling).not.toContain('up to'); // anchored: the enforced label matched in this same string just above
   });
 
@@ -103,19 +105,42 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(tierByName('Wanderer').body).toContain('{freeSaves}');
   });
 
-  it("'wars that end themselves' is backed by the live war-resolution layer", () => {
-    expect(tierByName('Cartographer').body).toMatch(/wars that end themselves/);
+  // RE-AIMED (the strict pass, unit A, ruled lines 37 to 39): the closer's cards say nothing the plans' page does not
+  // (the unit's note (e)), so each claim is bound to that page's own list. "Wars that end themselves" left the card
+  // with the line that sold it; the war layer it stood on is still held here. Was: "'wars that end themselves' is
+  // backed by the live war-resolution layer".
+  it("each closer card's claims are on the plans' page; 'wars that end themselves' left the card", async () => {
+    const { en } = await import('../../src/copy/en.js');
+    const plans = en.pricing.tiers;
+    const listed = (tier) => plans[tier].features.join(' | ').toLowerCase();
+    expect(tierByName('Cartographer').body).not.toMatch(/wars/);
+    expect(tierByName('Wanderer').body).toBe('Every size, {freeSaves} saved settlements, sharing to the Gallery.');
+    expect(listed('wanderer')).toMatch(/forge any size/);
+    expect(listed('wanderer')).toMatch(/saved settlements/);
+    expect(listed('wanderer')).toMatch(/share your settlements to the community gallery/);
+    expect(tierByName('Cartographer').body).toBe('Unlimited saved settlements and exports. Copy from the Gallery. The Realm:');
+    expect(listed('cartographer')).toMatch(/unlimited saves/);
+    expect(listed('cartographer')).toMatch(/unlimited pdf and json export/);
+    expect(listed('cartographer')).toMatch(/import settlements from the gallery/);
+    const { pricingPage } = await import('../../src/copy/pricingPage.js');
+    const surveyor = Object.values(pricingPage.band2.surveyor).join(' | ');
+    expect(tierByName('Surveyor').body).toBe('AI tasks, paid by the credit, with Cartographer. Bring your own key.');
+    expect(surveyor).toMatch(/with Cartographer/);
+    expect(surveyor).toMatch(/Each task still costs its credits/);
+    expect(surveyor).toMatch(/Bring your own key/);
     expect(has('src/domain/worldPulse/warDeployment.js'), 'war layer module missing').toBe(true);
-    expect(has('tests/domain/warResolveLeadership.test.js'), 'war-resolution suite missing — the landing claim is no longer proven').toBe(true);
+    expect(has('tests/domain/warResolveLeadership.test.js'), 'war-resolution suite missing').toBe(true);
   });
 
   // "The Narrative Layer never invents facts." was cut (RULED-4 LN1, 2026-12-08): the product checks AI
   // prose against canon and reports hard violations, so the line said more than the code. The
   // disclosure stays, and the grounding layer it stood on is still held here.
+  // RE-AIMED (the strict pass, unit A, ruled line 17): the voice's paragraph is gone; the AI note (held for the owner,
+  // ruled line 20) stands, word for word. Was: the paragraph read "Three facts about Cnocby, ...".
   it('the voice makes no never-invents claim; the AI note and the grounding layer stand', () => {
-    // anchored: the body is the rendered paragraph; its receipts sentence is asserted beside it
-    expect(landing.voice.body).not.toMatch(/never invents/);
-    expect(landing.voice.body).toMatch(/Three facts about Cnocby, as worked out and as told at the table\./);
+    // anchored: the AI note is asserted beside it, word for word
+    expect(landing.voice.body).toBeUndefined();
+    expect(JSON.stringify(landing.voice)).not.toMatch(/never invents/);
     expect(landing.voice.aiNote).toMatch(/It proposes; it does not change the town\./);
     expect(has('src/domain/aiGrounding.js'), 'grounding module missing').toBe(true);
     expect(has('tests/domain/aiGrounding.test.js'), 'grounding suite missing — the landing claim is no longer proven').toBe(true);
@@ -124,9 +149,10 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
 
   // The seed's sentence left (the nineteenth chair's ruling (b), N-96 point 6): with the seed shown to no one it was
   // false as a person met it. The control that replays the fixture's own seed stands, and the golden master backs it.
-  it("'Forge this exact settlement' is backed by the golden master, and the seed's sentence is gone", () => {
+  // RE-WORDED (the strict pass, unit A, ruled line 14): the control names the sample's own size.
+  it("'Forge this exact village' is backed by the golden master, and the seed's sentence is gone", () => {
     expect(landing.brief.deterministic).toBeUndefined();
-    expect(landing.brief.forgeExact).toBe('Forge this exact settlement');
+    expect(landing.brief.forgeExact).toBe('Forge this exact {size}');
     expect(has('tests/property/generatorGoldenMaster.test.js'), 'golden-master suite missing — the determinism claim is no longer proven').toBe(true);
     expect(has('tests/fixtures/generator-golden-master.json'), 'golden-master fixture missing').toBe(true);
   });
