@@ -1,0 +1,65 @@
+LOOK SUMMARY 3: the start file (a BUILDER of the twentieth chair, the successor on `lane/look-summary-2026-12-14`: the
+Overview, Plot Hooks and Foundations are rebuilt, pushed, read by the chair and named to a joiner; THE CRISIS and then
+GUIDANCE are measured by no one yet and are yours; SECURITY CLASS, BY GUARANTEE; BY POINTER; written 02:18 UTC on
+2026-12-15)
+
+You are LOOK SUMMARY 3, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/look-summary-2026-12-14`. LOOK SUMMARY 2 closed at its line and you are the
+lane's one writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout first. Push
+only by the explicit refspec `git push origin HEAD:refs/heads/lane/look-summary-2026-12-14`, never forced, never with
+--no-verify, only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SUMMARY-1.txt` on the record BINDS YOU WORD FOR WORD,
+with your seat's name read for its and your close line `LOOK SUMMARY 3 BUILT <sha>` or `LOOK SUMMARY 3 STOP <where>`
+for its; so does the common file of the new look that it names, WHOLE, EXCEPT ITS POINT I.3, in whose place T-32 point
+3 of the chair's file stands. Read in this order: COMMON-TWENTIETH.md whole (points 8, 15 and 16 above all);
+`LOOK-ALL-COMMON.txt` whole; of the chair's file T-19, T-21 points 1 to 3 and 6 (b), T-25 points 2 and 3, T-27 point
+5, T-29 points 3 and 4, T-31 points 1 and 6, T-32 points 3 and 4, and T-34 points 3 (c) and (e) and 7 (e); that start
+file; this file; then your lane's `docs/chair/2026-12-14/twentieth/look-summary/STATE.md`, whose RESUME PLAN you take
+up from its point 0 (it describes the picture harness and one red of timing).
+
+WHAT STANDS. The Overview, Plot Hooks and Foundations are pushed; the chair read every changed test line and named the
+lane to a joiner. NONE OF THE THREE IS YOURS TO CHANGE: a red that only a change of one of them cures is ONE MESSAGE
+to the chair, and you go on.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first message, which asks nothing: your lane's tip read by name and equal to your seating
+   message; `npm ci`; the three gates once; the test files that name the Crisis' path and those that name Guidance's
+   path, by name, counted green and red, and which of them stand under the security folder. Do not end your turn
+   there.
+2. THE CRISIS (`src/components/new/tabs/CrisisTab.jsx`), which stands only in a crisis, rebuilt in place as the common
+   file words it. MEASURE FIRST, a few lines in the message that carries its push: what the tab prints on each face
+   (the maker's page, a players' page, a public page); what it mounts that another surface also mounts (your pointer's
+   rule of a shared part holds); every file of the security folder that mounts or names it. THE ORDER INSIDE THE UNIT:
+   red first; the rebuild; then the tests, THE SECURITY FOLDER'S FILES FIRST, by name, before and after. A case there
+   is never re-aimed in what it asserts and never leaves (T-19); a selector or a heading in it moves only on T-25
+   point 2's four conditions, each such line shown old beside new in your message; the id form of T-31 point 1 belongs
+   to its five files alone, in the same bytes. WHAT A READER'S PAGE IS SHOWN OF A CRISIS IS NOT YOURS TO CHANGE BY ONE
+   WORD: every condition that keeps a line, a name or a word from a players' page or a public page stays where it is,
+   to the letter, and is carried whole into the rebuilt rows; you draw what the tab is handed, as it is handed, on
+   each face. A red there that the rebuild's own form does not explain is a FIND, said BY MESSAGE ALONE, nothing of it
+   in a pushed file, and you stop. A crisis's kind is named in a pushed file by its catalogue id alone and is never
+   described. PUSH THE CRISIS THE MOMENT IT IS WHOLE AND ITS NAMED TESTS ARE READ, before its pictures.
+3. ITS PICTURES AND ITS TABLE, by T-32 point 3: at most four pictures of the new Crisis alone (a born town in a
+   crisis), on your lane's own tree, in the site's own faces (T-31 point 6 (c)), each looked at and said; and in
+   `OLD-NEW.md` the table WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT, in words (none, or each by name). No
+   old-beside-new pair; no scratch tree; no picture for the owner.
+4. GUIDANCE (`DMCompassTab.jsx`), the maker's alone, by the same order: the measure, red first, the rebuild, the
+   security folder's files that mount or name it by name before and after, the push, then its pictures and its table.
+   THAT IT IS THE MAKER'S ALONE IS A GUARANTEE: no reader's face mounts it before or after, proved by the case that
+   already holds it, run by name and never re-aimed.
+5. THE SECTION HEADS' ADDRESSES (T-34 point 3 (e)): a rebuilt tab that prints two or more section heads gives each its
+   address by the frame's own door, as Plot Hooks does on your lane; prove it by the tab's own test, for the Crisis
+   and for Guidance.
+6. THE CLOSE, as the common file words it, your predecessors' STATE going on as yours.
+
+WITH EACH PUSH, one line: the measure in a few lines, the reds by name, every changed line under the security folder
+old beside new, and the sha. THE EXACT COUNT OF RAW COLOURS (`rawColorLiteral`) is moved by every look lane: set it to
+your own tree's measure and say the figure; in the joined tree the joiner's own measure is the figure. THE CHART
+CENSUS: where a surface of yours draws a proportion through the kit's rating, its rows follow the form T-29 point 3
+signs; a row is never taken out to get green. THE KIT IS NOT YOURS: do not change `Devices.jsx`, `Manuscript.jsx` or
+`organicDevices.css`; a device or a rule the kit lacks is a STOP with your one proposal.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name. If the Crisis takes
+your line, close with Guidance measured and not begun; never a half-rebuilt tab pushed.

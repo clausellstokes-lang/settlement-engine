@@ -3042,3 +3042,178 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     the chair's preview, the new page alone, in the site's own faces: a wide desk with the box open; a laptop's width
     with the box open; a laptop's width with the box hidden and the ribbon at the sheet's side. With them, in words,
     the faults of point 4 (b), (c) and (d) and that the re-centring is not yet built.
+- **T-36 THE OWNER'S TWO WORDS ON THE RIBBON RULED; THE BOX'S ORGANIC EDGE ORDERED; BATCH ONE JOINED; THE SCROLL'S
+  CURE READ AND SIGNED; SIX BUILDERS SEATED OR WOKEN AND SIX CLOSED; TWO SUCCESSORS BRIEFED (written 02:18 UTC on
+  2026-12-15).**
+  - 1. THE OWNER'S TWO NEWEST WORDS, both on the ribbon that shows when the bookmarks are hidden; each answered in
+    chat first, then sent to the bookmarks' builder by message.
+    - (a) "and make the ribbon appropriaetly larger". RULED: THE RIBBON IS DRAWN AT 108 BY 48, twice its 54 by 24.
+      Measured first: the owner's own two pictures under `public/brand/ribbon` are 216 by 96, so the new size is their
+      exact half and stays sharp on a double-density screen. No picture is made, redrawn or exported again; its
+      layers, its lift and the right side's mirror stand. The pressed element is the ribbon's whole box. The chair
+      took the hidden state at 54 by 24, at 90 by 40 and at 108 by 48 on its own joined preview and showed the owner
+      the three, naming the last as ordered: HIS TO STRIKE.
+    - (b) "and it can get a little closer on the page, like let a little bit more of the ribbon land on the white of
+      the paper". RULED: THE RIBBON'S NEAR END STANDS 24 PX INSIDE THE SHEET'S SIDE EDGE, over the sheet's own side
+      room, its tail on the paper, in place of "its near end on the sheet's side edge". Never nearer than 12 px to the
+      text column's edge (on the chair's preview at 1440 the sheet's edge read 248, the column's first letter 289, the
+      tail 272); painted over the paper, covering no word and no control; the right side's mirror the same. Tried at
+      0, 16, 24 and 32 and shown to him before and after: HIS TO STRIKE.
+    - (c) THE ROOM, HIDDEN: the sheet centred (T-35 point 2 (b)) AND THE RIBBON WHOLE INSIDE THE WINDOW, 84 of it
+      outside the sheet and at least 12 beyond its far end. THE ONE RULE: THE SHEET'S WIDTH DOES NOT CHANGE BETWEEN
+      OPEN AND HIDDEN AT ANY WIDTH WHERE THE BOX STANDS; only its place changes, so the slide moves the sheet and
+      nothing inside it reflows. Both words join FIRST SCREEN 4's unit 3; the proof is the ribbon's box and the
+      sheet's width, open and hidden, at five widths.
+  - 2. THE BOX'S THREE FREE SIDES: UNIT 5 ORDERED. The chair looked again at its own pictures of the box as built, at
+    1440 and at 1920: the sides read as a feathered rounded rectangle, the far side one near-straight run. That is the
+    form T-34 point 2 (c) excludes by the owner's word. The predecessor's own STATE says why: the box borrows the
+    sheet's outline, whose wander is sized for a sheet. ORDERED in FIRST SCREEN 4's seating message, after its units 2
+    and 3: the second named outline in the generator (T-34 point 5 (g)), a row of its own after the dossier's row, no
+    other row touched or reordered, a commit of its own, sized to the box. THE CHAIR'S MEASURE, or the nearest the
+    generator gives, stated: along each free side the half-covered boundary moves at least ten pixels from side to
+    side with at least three turns, and no stretch of forty-eight pixels lies straight within one pixel; nothing
+    animated; the words inside keep their room. DOSSIER GROUND 2 changes the dossier's row alone, so the two lanes
+    meet without a collision. CORRECTED BY NAME (rule 18): with its pictures the chair told the owner that the box at
+    a wide window was "close to what you approved". Of its place, its pin and its paper's reach that holds; OF ITS
+    EDGE IT DOES NOT, and he was told so at about 01:49 UTC.
+  - 3. SEATED AND WOKEN, each in a place freed by a close; TEN RUN.
+    - (a) FIRST SCREEN 4, seated 01:50 UTC upon `lane/first-screen-2026-12-14` at
+      `8a07cbfb382e88fd9aeaf79ddaa17ddc73ea464d`. After its close line its predecessor had merged the ground's tip
+      without a conflict and put the box's paper in the page's own tone by its token. The chair read both (the
+      ground's four files equal to the ground's tip byte for byte; one line of the box's sheet; the browser case's two
+      papers made one; nothing under the security folder) and SIGNS them: its unit 1 proves them and does not make
+      them again.
+    - (b) DOSSIER GROUND 2, seated 01:51 UTC upon `lane/dossier-ground-2026-12-14` at
+      `fd61a40503b7cf7029c52a15231f449555878efd`. Its base is green by its line of 01:58 UTC.
+    - (c) DRAFT ACTIONS 1, seated 01:52 UTC on the new lane `lane/draft-actions-2026-12-15`, made upon the bookmarks'
+      lane's tip of (a). In `GenerateWizard.jsx` it removes the row alone and touches nothing of the wrapper or of the
+      dark bar, which are FIRST SCREEN 4's.
+    - (d) LOOK NOTES 1, WOKEN by message at about 01:59 UTC (stopped unbuilt since T-22 point 2): its start file from
+      its first unit; T-24 point 5, its four notes ruled; the picture rule in place of the common file's point I.3.
+      ITS LANE'S BASE IS MOVED to the join's pushed tip `8499a78d995504c3325956cc105f87f9efa68ce4`.
+    - (e) LOOK SITE 1, seated 02:00 UTC on the new lane `lane/look-site-2026-12-14`, made at the join's pushed tip of
+      (d), in place of the tip T-24 point 3 named: the shared button first. THE PICTURE RULE (T-32 point 3) stands in
+      place of its start file's paragraph on pictures. On Create the made draft's wrapper and the dark bar's file are
+      not its: a part there that breaks the look's laws is listed, not cured.
+    - (f) FIFTH JOIN 12, seated 02:08 UTC upon `lane/fifth-join-2026-12-13`. Its seat file names the batch's tip of
+      point 6; its predecessor's STATE came upon that tip a minute after, one docs file, and the chair's message names
+      the lane's tip as its base and as no stop. ITS BASE IS SHORT, by the chair's word, in place of its start file's
+      whole read at the base: its predecessor read the security folder whole twice at the batch's tip and the lane's
+      tip adds docs alone upon it, so it takes those figures by name and begins at once. ITS BATCH TWO, three lanes,
+      pushed the moment it is read: People and Resources (point 5 (a)); the cure of the scroll (point 5 (d)); the
+      Institutions lane's closing rows (point 5 (f)).
+  - 4. CLOSED, each at its line, each with a RESUME PLAN from which a successor starts alone: FIRST SCREEN 3 at the
+    tip of point 3 (a); LOOK WORLD A 2 at `ff7a9265101dfd5aa2bcf91855914719f13a7b30` (it went on after its first close
+    line: History's two forms and the citation rows upon Traditions' tip, point 5 (e); Relationships measured and not
+    begun); TABS SWITCH A 2 at `4870edd7110d8cbb052cd7bdb51cd9e3b6c8eae5` (docs alone upon the People cure); LOOK
+    SUMMARY 2 at `dade32813854ebe6e3d81122ecf3f1210c133d79` (docs alone upon Foundations' tip; the Crisis and Guidance
+    not begun; Plot Hooks' section heads carry their addresses by the frame's own door and Foundations' one head its
+    own, so T-34 point 3 (e) is met on that lane); LOOK SYSTEMS 3 at `1c066d3a552022b18ab623dd40a47d6f9f2668c3`; FIFTH
+    JOIN 11 at the tip of point 6.
+  - 5. READ AND SIGNED.
+    - (a) TABS SWITCH A 2, PEOPLE'S FIND CURED at `816532db3ca2ff398e773c2d1308edb465d631f2`: two lines of one file of
+      the security folder, each a selector re-aimed from the old card's open control to the rebuilt entry's open fold.
+      T-25 point 2's four conditions are met: the old element is gone; the new one reads the same fact; nothing a case
+      asserts moves; a plant reddens the same four cases and is out with the file's sha equal. The builder's measure:
+      the rebuilt entry reads a held target through the page's own gate, as the old card did. SIGNED. ITS QUESTION,
+      whether its STATE's one sentence of that measure goes beyond a label and a count: RULED, IT STANDS: it says what
+      is guaranteed and nothing of how a withheld thing could be seen. PEOPLE AND RESOURCES ARE READY FOR A JOINER at
+      the lane's closing tip.
+    - (b) TABS SWITCH F 2, POWER: its unit 3 at `6d74b2e468ffec14b90c4bb05e9a05ab54a83026` (one line, the colour
+      ratchet's figure fallen and banked; the security folder green but for the join's own two; no first-paint figure
+      risen). THE FIND OF TABS TWINS CHECK 1 ON POWER IS CURED IN THE SWITCH ITSELF: the chair read the rebuilt tab at
+      this tip, and it reads a held target through the page's own gate. SIGNED. A later push,
+      `70094d2e3bdbe11b88605e727bf2502998776a81` (each section head given its address, T-34 point 3 (e)), IS NOT YET
+      NAMED: its builder reads the security folder on it first.
+    - (c) LOOK SYSTEMS 3's close: one line of the Outlook's tab (THE VERDICT'S DRAWN MARK LEAVES and its word alone
+      stands, by the owner's standing word that no icon stands that is not a logo; T-34 point 3 (d)) and one guard
+      case; nothing under the security folder. SIGNED, told to the owner, and the lane named to the second joiner at
+      its closing tip together with the summary lane's and the world lane's closing tips of point 4. LEFT BY IT: the
+      section heads' addresses on its three tabs; the heads carry ids, yet the frame's list did not show Magic's on
+      the chair's preview. Point 7 (d) says why, and what is owed.
+    - (d) LOOK CHROME 2, THE CURE OF THE WINDOW'S SCROLL THROWN BACK (T-34 point 3), at
+      `a717b8fbd2fc67f7dd257bd48824b44d09379e71`, one commit upon the tip merge 54 took. The kit's index of tabs
+      brings the chosen tab into view BY ITS OWN ROW'S SIDEWAYS SCROLL ALONE, once at mount and on a change of
+      selection, never on the handler's identity and never by the platform's call into view, which also moved the
+      window. Red first: a new case red at the base and green after; a browser case that wheels three tabs at a desk's
+      width, thrown back at the base and green after; one plant, out, the sha equal. The one arm that read the
+      platform's call is re-aimed to assert the row's own scroll and that no element is called into view. Nothing
+      under the security folder; the fourteen files of that folder that mount the strip and the search are green
+      before and after. First paint: raw equal; one compressed figure up by one byte through hashed names alone,
+      SIGNED under T-25 point 3. READ AND SIGNED; named to FIFTH JOIN 12. Told to the owner at 02:06 UTC.
+    - (e) LOOK WORLD A 2's later tip of point 4, three files outside docs: History's tab and its own sheet (T-34 point
+      7 (c)'s two forms: a tension's quotation set as the kit's quotation with its speaker, and the two italic
+      sentences set apart) and four rows of the citation baseline (signed in T-34 point 7 (b)). The quotation is drawn
+      in the tab from the shared part's own exports BY THE SAME AUDIENCE RULE, the owner's page alone, as before:
+      nothing a reader's page is shown changes. Nothing under the security folder. READ AND SIGNED; named to the
+      second joiner in place of the earlier tip.
+    - (f) THE INSTITUTIONS LANE'S CLOSING ROWS, `lane/switch-tabs-d-2026-12-14` at
+      `746f682e52ba28881a1f7e3b44714201bf616ada` (built, signed and named in T-34 point 6 (c)): merge 53 took that
+      lane two commits short of its close. The chair read every changed test line of the two again: five files under
+      `tests/lint` and the lane's STATE, nothing under `src` and nothing under the security folder. Two rows of the
+      citation baseline, signed for that cause alone; three registers re-keyed to the tab's helpers leaf with the code
+      that moved there byte for byte, one count fallen from two to one; the name columns' walker's three sites of the
+      rebuilt roll, the old two rows gone with the code they named. Named to FIFTH JOIN 12 as its batch two's third
+      lane. THEY ARE THE CURE of the one red batch one left of that lane's own (point 6), and its line says whether
+      the walker reads green on the merged tree.
+  - 6. THE FIRST JOINER'S FIND, RULED BY MESSAGE at about 01:49 UTC. FIFTH JOIN 11 made its batch one locally (merges
+    52 to 56: Services' docs, Institutions, the index and the search, the Overview, History) and read the security
+    folder whole at its tip: the join's own two, AND ONE CASE MORE, red once under the folder's whole load and green
+    alone at every merge commit of the batch. Its particulars are in its message alone. RULED: (a) if a second whole
+    read shows the join's own two alone, the batch is pushed and the case is listed by its label as a find for the
+    next joiner; (b) if it is red again, N-141 point 1 (b) stands and the batch's tree is pushed nowhere, AND THE WORK
+    IS NOT LOST: one docs-only commit upon the pushed tip carries every meeting and how it was settled, from which
+    FIFTH JOIN 12 makes the batch again; (c) either way it closes at its line and begins no second batch. THE OUTCOME:
+    its second whole read showed the join's own two alone, and BATCH ONE IS PUSHED at
+    `c121a86a489fd7a5fad1a93218d3ed292b354215` (told to the owner at 02:06 UTC); its STATE came upon it, and
+    `lane/fifth-join-2026-12-13` stands at `f6977b10a6c54f15faf19f79d9c02c151ca69727`, where it CLOSED at its line.
+    THE JOINED TREE NOW HOLDS, of the new look: Services, Institutions, the index of tabs and the search, the
+    Overview, History. The one case is the find it leaves, RULED FOR ITS SUCCESSOR: where that case alone is red
+    beyond the join's own two at a whole read, its file is run alone three times at that tip; green all three, the
+    folder is read whole once more; green then, the batch is pushed and the line says so; red in a lone run or red
+    again, nothing is pushed and it is a stop by message alone. LEFT BY THE BATCH, listed for the one signing: the
+    colour count as set at each merge; and one red of the Institutions lane's own, two cases of the name columns'
+    walker (three sites of that tab not in its register), which that lane's own closing rows cure (point 5 (f)).
+  - 7. LOOK WORLD A 2'S MATTERS, AS THEY NOW STAND. (a) The five citations in earlier chairs' records that point past
+    Daily Life's last line: BUILT as T-34 point 7 (b) signed them, four rows of the baseline, the gate green. (b)
+    History's two forms from its mock: BUILT, point 5 (e). (c) The kit's timeline's first word past the text's edge:
+    LOOK CHROME 2's unit 5, as T-34 point 7 (d) put it; no second builder holds it. (d) THE RULE OF FOUR, measured by
+    the builder: the frame's door reads a section head's address, and the frame lists a tab's heads WHERE THE TAB
+    PRINTS FOUR OR MORE (the frame's own rule R9, drawn so in the look's samples); History's three heads carry their
+    addresses and make no list; Daily Life and Traditions print no head. RULED: R9 STANDS. T-34 point 3 (e) is read
+    with it: every rebuilt tab gives its section heads their addresses by the frame's door, and the list stands at
+    four. The walk of T-34 point 3 (c) gains one column, by message to LOOK CHROME 2: for each tab, the heads that
+    carry an address and whether the list stands; a tab of four heads or more with no list is a find. THE OWNER WAS
+    TOLD the rule in chat at about 02:16 UTC, his to strike.
+  - 8. TWO SUCCESSORS BRIEFED, their start files in this entry's commit, both SECURITY CLASS BY GUARANTEE, each seated
+    as a place frees.
+    - (a) LOOK WORLD A 3 (`prompts/START-LOOK-WORLD-A-3.txt`, by pointer): RELATIONSHIPS, whole: the three card parts
+      the search also mounts drawn from the kit and left as they are; the exported helper kept; the ties' four rows
+      word for word; WHAT A READER'S PAGE IS SHOWN OF A TIE NOT CHANGED BY ONE WORD; the security folder's nine files
+      first, by name, before and after.
+    - (b) LOOK SUMMARY 3 (`prompts/START-LOOK-SUMMARY-3.txt`, by pointer): THE CRISIS, then GUIDANCE, the maker's
+      alone. WHAT A READER'S PAGE IS SHOWN OF A CRISIS IS NOT CHANGED BY ONE WORD; a crisis's kind is named in a
+      pushed file by its catalogue id alone.
+  - 9. WHAT IS READY FOR THE JOINERS, AND WHO TAKES IT. THE SECOND JOINER's first group: the systems lane, the summary
+    lane and the world lane at their closing tips of point 4; it does not rebase upon the join's new tip, and its
+    group goes into the join in one merge by FIFTH JOIN 12. FIFTH JOIN 12: its batch two of point 3 (f); then, each
+    named by message with its sha: Power after its builder's read; Economics when TABS SWITCH C 3 closes green; the
+    second joiner's group; the bookmarks' lane, the ground's lane and the draft's actions as each closes.
+  - 10. THE PLACES AS THEY FREE, in this order (it supersedes T-25 point 5): LOOK WORLD A 3; LOOK SUMMARY 3; LOOK
+    PANELS 1; LOOK WORLD B 1 (Faith, War, then Rumors and News as T-21 point 3 (c) words it); a successor for any
+    builder that closes with a surface unbuilt; TABS TWINS CHECK 2 once the six tabs are in the joined tree.
+  - 11. THE WEEK'S METER. CORRECTED BY NAME (rule 18): the chair had told the owner an hour at which this account's
+    weekly line would come. Its own reading at 01:48 UTC showed the allowance going faster than it had reckoned, ten
+    builders running at once and the chair building previews of its own; it told him the earlier hour at 01:53 UTC.
+    THE AIM: every finished surface in the joined tree and this record current before the line; at the line every
+    builder is stopped and its tip recorded (N-113).
+  - 12. THE OWNER'S QUESTION of about 02:10 UTC, "what's our progress?", ANSWERED IN CHAT at about 02:16 UTC, by count
+    and by name. Of a settlement's page's twenty-four tabs in the new look: FOUR IN THE JOINED TREE (Services,
+    Institutions, the Overview, History), with the frame, the index of tabs and the search; TEN BUILT AND READ
+    (People, Resources, the Outlook, Magic, Defense, Plot Hooks, Foundations, Daily Life, Traditions, all nine with
+    the joiners, and Power, named at its builder's next line), with the scroll's cure; TWO IN BUILDING (Economics, the
+    Notes); EIGHT NOT BEGUN (Relationships, the Crisis, Guidance, Faith, War, Rumors and News, the Chronicle,
+    Versions). Around the tabs, in building: the bookmarks' box, the ground's one paper, the draft's actions, the
+    site's other pages; not begun: the panels. He was told that the chair expects the fourteen built tabs, Economics
+    and the Notes in the joined tree before the week's line, with the box, the ground and the actions finished and
+    shown to him, and that the eight not begun will be part done at it.
