@@ -1,0 +1,39 @@
+ORDER BY MESSAGE TO NEXT STEPS 1, AS SENT at 16:53 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO NEXT STEPS 1, 16:56 UTC on 2026-12-15. YOUR NEW ORDER. IT
+REPLACES POINT 5 (b) TO (e) OF YOUR SEATING MESSAGE WHOLE: C1 TO C10 ARE NOT BUILT. THE OWNER'S WORD, in the chair's
+chat, after he saw the sketch of the card: "oh is the so and so is ready card only have that one card? it use to be a
+series of pop up cards. if it si just the one card, remove that pop up entirely". THE FACT, read by me in the code at
+your base: for nearly every reader the card holds one step (the sketch's own old card printed "1 of 1"), and that
+step's press only leads to the save in the box beside it (draftActionsLead). So the condition holds and THE CORNER
+CARD OF NEXT STEPS IS REMOVED ENTIRELY, at every width (the phone's block in the page's flow too). Whatever you had
+begun of C1 to C10 is dropped from your tree before you start; say so. YOUR UNIT, red first, pushed alone when its
+gates pass: R1. The card is mounted nowhere: App.jsx's lazy import and its mount go. src/components/PostGenCoach.jsx
+and src/components/generate/nextSteps.js are deleted if no other file imports them; a comment elsewhere that names the
+card is brought to the truth in a few words. R2. What the card alone fed goes with it, where no other import and no
+case names it: its entry and host in the guidance registry, its keys in src/copy/en.js, its remembered position's key.
+What something else still reads STAYS and is listed in STATE. The shared floating-card hook and the feedback widget
+are not yours to re-form: if either reads the card's presence, that read goes and nothing else of it moves; say what
+you did. R3. NOT YOURS, LISTED FOR THE FRAME'S BUILDER: src/components/generate/draftActionsLead.js and the hosts that
+register in it (DRAFT ACTIONS' files): leave them standing though the card was their one caller; name them in your
+push line. R4. ONE STEP THE CARD ALONE CARRIED IS OWED A HOME, AND YOU DO NOT BUILD IT: "Share with your players" (the
+owner's own order), shown where the reader is signed in and this settlement is an active saved settlement of theirs,
+its press opening that saved settlement's page. Write its condition and its press, with file and line as they stand at
+your base, into your STATE and your push line: the frame's builder adds it to the box's actions. R5. THE CASES. RED
+FIRST: a new file of cases that a made draft mounts no corner card at 1,440 and at 390 (signed out; signed in and
+unsaved; signed in and saved), and that no source file imports the card or its builder. THEN, UNDER THE CHAIR'S
+SIGNATURE GIVEN HERE (N-96), each named in your push line with what it pinned and what it pins now: (i) the card's own
+two files (tests/components/postGenCoach.test.jsx, tests/components/wizardNextSteps.test.js) are RETIRED, replaced by
+the new file; (ii) a walker, a census or a register that lists the card or its steps as a site LOSES THOSE ROWS and
+nothing else, and a number that falls by it is banked, never raised; (iii) a case elsewhere that used the card as its
+example is re-aimed at another true example of the same rule, or, where the card was its whole subject, retired by
+name. NO GUARD'S RULE IS WEAKENED FOR ANY OTHER SURFACE; no ceiling rises; no case is skipped. Your first red run
+names the files: at your base I count seventeen under tests that name the card or its builder. A red you cannot place
+under (i) to (iii) is a STOP by message. A RED UNDER tests/security IS A STOP, BY A LABEL ALONE. R6. Not touched: the
+plans' card that takes the corner after a save (PricingMomentCard.jsx), the first-dossier callouts, the box, the bar,
+any word of any control. R7. THE CLOSE: the files you touched by name, tests/lint and tests/design whole beside the
+join's own reds, the first paint's three figures old and new, STATE with a RESUME PLAN, OLD-NEW.md (one row: the card,
+gone), then NEXT STEPS 1 BUILT with the full sha, or NEXT STEPS 1 STOP with where. Say in your first line that you
+hold this order.

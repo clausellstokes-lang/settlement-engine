@@ -1,0 +1,118 @@
+SEATING MESSAGE: FRAME WORDS 1, a builder seat of the TWENTY-FIRST chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (X-1 stands there). WHERE
+   THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: your branch `lane/frame-words-2026-12-15` does NOT exist yet: `git ls-remote origin
+   refs/heads/lane/frame-words-2026-12-15` returned nothing, read at seating. You make it at
+   `32786caff531275e3f1be232b7ff36372d19d417`, the tip of `lane/draft-actions-2026-12-15` read by name at seating (the
+   frame's FORM as far as it is pushed; it holds the card, its lead and edit mode's verbs in the box), clean, checked
+   letter for letter. If your checkout stands anywhere else, stop and say so.
+2. YOUR BRANCH: `lane/frame-words-2026-12-15`, and no other. You are its one writer. Push only by the explicit refspec
+   `git push origin HEAD:refs/heads/lane/frame-words-2026-12-15`, from the repository's own checkout, where the hook
+   runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is newer. Never
+   master, never a forced push, never --no-verify, never an equal head. Your session's default instructions may name
+   another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `15b84bfc42d00b734c9734ce0cdf56dac9f2d908`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, in this chair's own folder on the same record,
+   `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`: five changes to how the first is read, which say what
+   point 0 says and bind the same way.
+4. YOUR START FILE IS POINT 5 OF THIS MESSAGE, WHOLE: no file on the record holds it yet. The chair writes it to its
+   record letter for letter within the hour, as `docs/chair/2026-12-15/twenty-first/prompts/START-FRAME-WORDS-1.txt`;
+   when it stands there it adds nothing to this message.
+5. NEWER THAN YOUR START FILE: THE OWNER'S WORD of 2026-12-15, in the chair's chat, word for word but for one name:
+   "apply that [the maker's] pass on the actions section... because one of those options is looking crowded adn
+   cutting into view with the dossier. ALso apply the [the maker's] pass to teh pop up card on teh next to steps." The
+   pass he names is the strict pass (T-48 point 3 and T-49 points 3 to 5 of the twentieth chair's file;
+   `docs/chair/2026-12-14/twentieth/prompts/START-STRICT-PASS.txt`). BY THIS WORD THE PASS NOW REACHES TWO PLACES OF A
+   SETTLEMENT'S PAGE AND NO OTHER: the actions of the bookmarks' box, and the corner card of next steps. Section A 2
+   of START-STRICT-PASS.txt stands for every other part of a settlement's page. READ FIRST, after COMMON:
+   `docs/chair/2026-12-14/twentieth/prompts/START-STRICT-PASS.txt` sections C (the two tests), E (what a page leaves
+   out) and H 16 (how a pin of words moves: with its string, in the same commit, red first, never deleted, a guard
+   never weakened, a ceiling never raised); and X-2 of the chair's file
+   `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` (the frame as the owner is re-forming it). YOU
+   MAKE NO TABLE AND SET NO SECOND PEN: the chair has ruled every line below and shown the owner old beside new; you
+   build the ruling. A line below that you cannot prove true from the code as it stands is NOT built: say which, in
+   one line. YOUR UNIT IS THE WORDS OF THE BOX'S ACTIONS, AND STRINGS ALONE. HOW A LINE, ITS NOTE AND ITS HELP MARK
+   ARE DRAWN IS DRAFT ACTIONS' (unit S3) AND NOT YOURS: you change a string where it lives today (a label, a hint, a
+   hover title, a key of `src/copy/en.js`) and no markup, no style and no condition. (a) THE BASE on your new lane
+   (npm ci; the three gates). (b) THE RULED LINES, each built red first, pushed as one commit or as few as the gates
+   allow, with one line to the chair holding the full sha and the list of moved pins, old beside new: W1.
+   `dossierExport.buySaved.cta`: "Unlock all exports for this settlement" becomes "Unlock exports". The purchase
+   dialog's own title (`dialogTitle`) and its `subline` DO NOT CHANGE BY ONE LETTER: the scope, the one-time term and
+   the price stay there, where the owner put the price on 2026-11-09. A hover title that only repeats the control's
+   label goes. W2. `NewDraft` (`src/components/generate/WizardOutputToolbar.jsx`): "New Draft" becomes "Start over";
+   its hint "The current draft is cleared." becomes "Back to the form. The current draft is discarded." W3.
+   `ForgeAgain` (same file): its words and its spoken name stay; its hint "The current draft is discarded." becomes
+   "The same choices, a new draft. The current draft is discarded." W4.
+   `src/components/settlement/NextActionRail.jsx`: "Session Mode" becomes "Session mode"; its hint becomes "Shows this
+   dossier for play at the table." W5. The same file's edit rung: "Edit Dossier", "Edit (correction)" and "Edit
+   (Cartographer)" each become "Edit dossier": one name for the act, whoever looks. Its hints: where the reader can
+   edit a draft, "Edited NPCs are kept when NPCs are regenerated." (PROVE IT from the code first; if it is not so, the
+   hint goes and you say so); where the reader edits a canon settlement, "A correction outside the timeline."; where
+   the reader's plan does not hold the edit, the hint stays the plan's name as today. W6. THE AI'S ACT HAS ONE NAME
+   (T-49 point 4 (c)): `ai.polishCta` "Polish with AI" becomes "Narrate with AI"; `ai.regenerateCta` "Regenerate
+   narrative" becomes "Narrate again"; `ai.regenerateHint` loses its last four words and reads "{cost} credits [middle
+   dot] replaces the current prose" (the middle dot as today). Edit mode's two verbs in the box (as DRAFT ACTIONS'
+   unit 2b left them at your base): "Generate Narrative" becomes "Narrate with AI" and "Regenerate" becomes "Narrate
+   again", each with its cost as today; their two waits ("Weaving[ellipsis]", "Regenerating[ellipsis]") become
+   "Narrating[ellipsis]" where no progress words stand. THE WORD AI STAYS ON THE FIRST CONTROL: it is not struck
+   anywhere. W7. `export.primaryCta` "Export Dossier" becomes "Export PDF" ON ONE PROOF: every file the saved page's
+   export sheet can hand the reader is a PDF. If it is not so, build nothing of W7 and say what the sheet hands. The
+   made draft's "Export PDF" stays; its hover title "PDF without saving" becomes the hint "Exports this draft without
+   saving it." W8. "Edit Gallery Listing" becomes "Edit Gallery listing". "Share to Gallery" stays, and its hint stays
+   whole but for one capital: "Publish this dossier to the public Gallery, or manage its listing." That hint says what
+   a share shows: a held kind, ruled here; no other letter of it moves. W9. `errors.libraryFull` "Your library is
+   full. Free a slot or upgrade." becomes "The Library is full. Delete a saved settlement or change your plan." ON ONE
+   PROOF: the code as it stands gives some plan more room for saved settlements than the free plan has. If it does
+   not, the line is "The Library is full. Delete a saved settlement to save this one." W10. KEPT, each tested by the
+   two tests and not changed: "Save to Library", "Saving...", "Saved to Library", "Save with a free account" with
+   "Saves once you sign in.", "Buy this dossier" with "One-time, no account needed.", "How it was made", "Forge
+   again", "Share to Gallery", the heading "Actions", and the product's one phrase for a control that waits for
+   launch. (c) WHERE ELSE THE SAME WORDS STAND: the Guide names a control exactly as its page prints it, and a guard
+   holds the two equal (T-49 point 3 (j)): where `src/components/HowToUse.jsx` or a file under `src/components/howto/`
+   NAMES one of the controls above, the name follows, AND NO OTHER WORD OF THE GUIDE MOVES. The look's sample rail
+   (`src/components/organic/samples/look/LookRail.jsx`) follows where it prints these controls. ANY OTHER PLACE on a
+   settlement's page that prints one of the old words (the session's own screen, a dialog, the dark bar) IS LISTED FOR
+   THE CHAIR WITH ITS FILE AND LINE AND NOT CHANGED. (d) THE PINS: a test that pins one of these strings moves with
+   it, in the same commit, UNDER THE CHAIR'S SIGNATURE GIVEN HERE (N-96) for these strings and no other; each is named
+   old beside new in your push line. `tests/lint/appVoice.walker.test.js` stays green and its register only shrinks. A
+   red that is not a pin of these strings is a STOP. Nothing under `tests/security`. (e) THE CLOSE: the files you
+   touched by name, `tests/lint` and `tests/design` whole beside the join's own reds, the first paint, the list of
+   places of (c), then `FRAME WORDS 1 BUILT <full sha>` or `FRAME WORDS 1 STOP <where>`. Pictures are the chair's: it
+   takes the owner's on its own build. NOT YOURS: the corner card and `src/components/generate/nextSteps.js` (NEXT
+   STEPS 1's); any markup, style or condition; the launch phrase's short form in the box and the help mark (DRAFT
+   ACTIONS'); the purchase's dialogs; the plans' card that takes the corner after a save; every held kind but W8,
+   which is ruled above.
+6. BESIDE YOU: On branches of their own, none of them yours: the three joiners, FIFTH JOIN 14
+   (`lane/fifth-join-2026-12-13`: the join itself), FIFTH JOIN C 2 (`lane/fifth-join-c-2026-12-15`: the frame; it
+   takes your pushes when the chair names them) and FIFTH JOIN D 2 (`lane/fifth-join-d-2026-12-15`: the site's pages);
+   JOIN WAIT 1 (`lane/join-wait-2026-12-15`); DOSSIER GROUND 7 (`lane/dossier-ground-2026-12-14`: the dark bar's
+   edge); DRAFT ACTIONS 6 (`lane/draft-actions-2026-12-15`: the frame's FORM, units S1 to S3 of X-2: the bar, the
+   box's spot, and how an action's line, its note and its help mark are DRAWN); FRAME WORDS 1
+   (`lane/frame-words-2026-12-15`: the words of the box's actions); NEXT STEPS 1 (`lane/next-steps-2026-12-15`: the
+   corner card of next steps); the site pages' and the panels' builders as places free. None writes to your lane. You
+   write to none and message none but the chair.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

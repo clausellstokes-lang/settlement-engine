@@ -1,0 +1,27 @@
+ORDER BY MESSAGE TO NEXT STEPS 2, AS SENT at 17:35 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO NEXT STEPS 2, 17:36 UTC on 2026-12-15. TWO THINGS; NEITHER
+CHANGES YOUR FIRST UNIT. (1) FOR YOUR R4, already read by your closed predecessor at
+`32786caff531275e3f1be232b7ff36372d19d417`, to confirm on your base and not to take on trust: the card's condition is
+`canShareNow = signedIn && !!activeSave && isSaveActive(activeSave)` in `src/components/PostGenCoach.jsx` (about lines
+243 to 253) and the share step's press is `navigate('settlements', { params: { id: activeSaveId } })` (about line
+258); the step is named in `src/components/generate/nextSteps.js` (about line 79) only where `canShareNow === true`.
+The frame's builder already holds these lines by message: write them into STATE all the same. (2) ONE SMALL UNIT
+ADDED, R7, AFTER THE REMOVAL IS PUSHED AND ALONE IN ITS OWN COMMIT: THE TWO FLOATING BUTTONS OF THE PAGE'S CORNER. The
+chair told the owner on 2026-12-15 that the floating "Jump to bottom" button (and its twin "Back to top";
+`src/App.jsx`, the fixed block of two buttons, near line 865 on the chair's build) goes on wide screens where the
+bookmarks' box stands, since the box's links and its first entry "Top" (being built on the frame's lane) do their
+work; he has not struck it. THE RULING: the two buttons are NOT DRAWN WHILE THE BOOKMARKS' BOX STANDS AS THE RAIL ON
+THE PAGE (a settlement's page, made draft, saved or a visitor's, at the widths where the rail is the box and not the
+docked row). EVERYWHERE ELSE, AND ON THE PHONE, THEY STAND AS TODAY. THE METHOD IS YOURS TO PROVE, UNDER THREE LIMITS:
+`src/components/organic/DossierRail.jsx` and `dossierRail.css` are NOT touched (two other builders hold them); no new
+key of the store and no new memory key; the smallest rule of the shell's own that can tell that the rail stands (a
+relation on the rail's own existing class or attribute is allowed if the house's browser floor carries it: say the
+floor you found and where it is written). RED FIRST by a browser case where `e2e` keeps the shell's cases: at 1,440 on
+a made draft and on a saved settlement's page the two buttons are not in the page's view (not drawn, not merely
+covered); at 390 on the same pages and at 1,440 on a page with no box (the Compendium) they stand as today. A case
+that pins the buttons on a settlement's page at the desk is re-aimed under my signature given here (N-96) for this
+unit alone, named old beside new. If it cannot be done inside the three limits, STOP with what it would need, and
+close on the removal alone. Say in your next line that you hold this message. It asks nothing else.

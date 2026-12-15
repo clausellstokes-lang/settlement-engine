@@ -1,0 +1,37 @@
+ORDER BY MESSAGE TO DRAFT ACTIONS 6, AS SENT at 16:53 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DRAFT ACTIONS 6, 16:57 UTC on 2026-12-15. THE OWNER HAS STRUCK
+TWO LINES OF X-2 AND ADDED A THIRD THING. His words, in the chair's chat: "remove the save with free account button in
+action and replace it with the save to library in format with everything else . if any of the options are chosen and
+they are not signed in yet, the pop up for sign in should show. Remove the back button at the very top." and then, of
+the corner card: "if it si just the one card, remove that pop up entirely". Finish and push the unit you are on as
+ordered; these change what comes after it. (A) S3 (ii) IS REPLACED. THE SAVE IS A LINE LIKE EVERY OTHER, THE FIRST OF
+THE LIST: no gold button, signed in or not, at any width (the phone's menu keeps its touch height). Where the reader
+can save: "Save to Library", its press, its wait and its saved state as today, drawn in the line's form (the saved
+state a quiet word, not a control). WHERE THE READER IS NOT SIGNED IN: THE SAME LINE, THE SAME WORDS "Save to Library"
+(the string save.signupButton is no longer printed in the box); ITS PRESS DOES EXACTLY WHAT THE BUTTON'S PRESS DOES
+TODAY (the pending save, the sign-in pop-up on the face it opens today, the save on success): NOT ONE LINE OF THAT
+HANDLER OR OF THE POP-UP CHANGES. Its help mark carries the hint "Saves once you sign in. A free account is enough."
+(the first sentence is today's title; the second is ruled here and is yours to add in that one place). Its wait prints
+today's words. THE RULE BEHIND IT, for any line you draw: an action that needs an account is shown in its own words to
+a reader who is not signed in, and its press opens the sign-in pop-up; it is never swapped for another control. "Forge
+again", "Start over", "How it was made" and the guest's purchase need no account and act as today. (B) S1 (v) IS
+REPLACED, AS A NEW UNIT S4 AFTER S3: THE MADE DRAFT'S BAR (WizardOutputToolbar.jsx). "Back" is not drawn, at any
+width; the town's name is the first thing on the dark, its left edge on the left edge of the sheet's text column, as
+S1 sets it on the saved page's bar; the line under the name and every other word stay. THE WAY BACK DOES NOT LEAVE THE
+PAGE: it becomes a line of the box's actions, "Change settings", after "Forge again" and before the line that starts
+over, calling what "Back" calls today (the same confirm, the same gate), in the phone's Actions menu too; its hint:
+"Back to the form, your settings kept. The current draft is discarded." PROVE FIRST from the code that this is what
+that handler does (the form with the reader's settings kept, the draft dropped); if it is not, STOP and say what it
+does. (C) ALSO IN S4: THE CORNER CARD OF NEXT STEPS IS BEING REMOVED ENTIRELY by NEXT STEPS 1 on its own lane (not
+your files). Two things of it are yours: (i) its step "Share with your players" becomes a line of a made draft's
+actions, shown where the reader is signed in and this settlement is an active saved settlement of theirs (the card's
+own condition at your base: PostGenCoach.jsx, canShareNow), its press opening that saved settlement's page as the
+card's step does; place it after the save's line; (ii) src/components/generate/draftActionsLead.js and your hosts'
+registration in it lose their one caller when the card goes: leave them standing now, and remove them in a last small
+unit only after I tell you the card's removal stands in the frame's join. (D) UNCHANGED: S1 as you are building it
+(the saved page's bar), S2, the rest of S3, the launch note's rule of my 16:44 message, the order of your units (S1,
+S2, S3, S4, then 2b in S3's form with the grant, then the two reds). The strings of the other lines stay FRAME WORDS
+1's. Say in your next line that you hold this message. It asks nothing.

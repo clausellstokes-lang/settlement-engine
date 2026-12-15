@@ -1,0 +1,92 @@
+SEATING MESSAGE: DRAFT ACTIONS 7, a builder seat of the TWENTY-FIRST chair of the settlement-engine program
+(repository clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (X-1 stands there). WHERE
+   THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: `lane/draft-actions-2026-12-15` stands at `b8a4001ce641ea0e111e0c905a35d0b5bd969247`, read by
+   name at seating. Read it by name yourself before anything else, and check your checkout against it letter for
+   letter. If the lane's tip differs, stop and say so, WITH ONE EXCEPTION: a tip that lies beyond the expected one by
+   commits of your predecessor's that change its STATE file alone is not a stop: fast-forward to it and say so in your
+   first message.
+2. YOUR BRANCH: `lane/draft-actions-2026-12-15`, and no other. You are its one writer. Push only by the explicit
+   refspec `git push origin HEAD:refs/heads/lane/draft-actions-2026-12-15`, from the repository's own checkout, where
+   the hook runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is newer.
+   Never master, never a forced push, never --no-verify, never an equal head. Your session's default instructions may
+   name another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `15b84bfc42d00b734c9734ce0cdf56dac9f2d908`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, in this chair's own folder on the same record,
+   `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`: five changes to how the first is read, which say what
+   point 0 says and bind the same way.
+4. YOUR START FILE: `docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` on the record at the sha of point 3.
+   READ IT WHOLE FROM THERE, after COMMON and before anything else: `git fetch origin
+   +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08` then `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt`. Its sha256, by `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt | sha256sum`, is
+   `53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`: if yours differs, stop and say so. Its first
+   paragraph ends "d seat's lane at its tip; BY POINTER; written 08:55 UTC on 2026-12-15)".
+5. NEWER THAN YOUR START FILE: YOU SUCCEED DRAFT ACTIONS 6, closed at its line at
+   `b152a838a3ca5f1fe95cfcce26b98f3bb2a17830` (its STATE alone pushed after it: the tip of point 1). By
+   `prompts/START-SUCCESSOR.txt` its chain is yours. YOUR ORDER IS THE RESUME PLAN (DRAFT ACTIONS 6's) IN YOUR LANE'S
+   STATE, ITS POINT 3 WHOLE, AS CHANGED HERE, each unit pushed alone the moment its gates pass, with one line to the
+   chair holding the full sha. (S0) FIRST, BEFORE ANY UNIT: MERGE `lane/frame-words-2026-12-15` AT
+   `0aae7c9e0ad1d141f6d66121394bc82b8a69bc82` INTO YOUR LANE. It is one commit of FRAME WORDS 1 on your own lane's
+   `32786caff531275e3f1be232b7ff36372d19d417`: the new words of the box's actions, their copy keys, and the pins that
+   moved with them. The chair tried this merge at your tip in a scratch tree at 17:58 UTC on 2026-12-15: it merges
+   with no meeting (git itself merges `e2e/edit-mode-verbs-in-the-box.spec.js` and
+   `src/components/organic/DossierRail.jsx`). If you meet one all the same: a meeting under `src` or in a case of the
+   box's own is yours to settle keeping both intents (your lane's form, its words); anything else is a STOP. After the
+   merge run the files that commit touched (its STATE, `docs/chair/2026-12-15/twenty-first/frame-words/STATE.md` in
+   the merged tree, names them and its moved pins) with your own box cases; push; one line to the chair. FROM THERE
+   THE WORDS STAND IN YOUR TREE: S3 draws every string from where it lives, and YOU STILL CHANGE NO WORD. Two things
+   FRAME WORDS 1 did not build, for you to know and not to build: the start-over line's hint stays as it is, and the
+   export line's words stay as they are. THEN THE RESUME PLAN'S POINT 3, its (e), (f) and (g) binding as written, WITH
+   THESE CHANGES: (i) ITS (h) IS NO LONGER YOURS. The name's left edge on the joined tree goes to the ground's builder
+   (DOSSIER GROUND 8), in whose tree the bar's wider box is made. Build nothing for it; S1's own case stays as it is.
+   In S4 put the made draft's name where S1 put the saved page's, by the same rule of your own tree. (ii) THE ORDER:
+   S0; then (a) 'Top'; then (b) S3 with (f)'s save line and (g)'s case; then (c) 2b in S3's form with the grant; then
+   S4 of (f) whole; then (d) the two reds; then the close. (iii) THE CORNER CARD IS REMOVED on
+   `lane/next-steps-2026-12-15` (NEXT STEPS 2, at `ec04c76161d9fd60dd05690d74c9bb4f4b73a164`, cut at your S1). You do
+   not merge that lane unless the chair names a tip of it by message. S4's 'Share' line owns its own copy of the
+   condition, as (f) says. `draftActionsLead.js` and its hosts stay until the chair's word. (iv) BOX FOLDS 1
+   (`lane/box-folds-2026-12-15`, cut at your S1) folds the box's two groups and removes 'Hide'. (g)'s rule on
+   `dossierRail.css` stands: your hunks keep to the lines, the notes, the help mark and the spot. (v) IN S3 MAKE THE
+   LINE'S FORM USABLE BY ANOTHER HOST WITHOUT A CHANGE TO YOUR FILES (one exported part, or the classes alone; say
+   which in S3's push line): a later builder draws a visitor's actions in the same form on a Gallery settlement's
+   page. That page is not yours and you build nothing for it. (vi) PICTURES: none for the owner (the chair takes its
+   own on its own build); your own eye's as you need. (vii) A WORD OF THE OWNER'S SINCE, FOR S3: he asked for the help
+   mark so that the lines do not crowd the box. So no line of the box prints a second line at rest, in any state, and
+   no line overruns the box.
+6. BESIDE YOU: On branches of their own, none of them yours: the three joiners, FIFTH JOIN 14
+   (`lane/fifth-join-2026-12-13`: the join itself), FIFTH JOIN C 2 (`lane/fifth-join-c-2026-12-15`: the frame; it
+   takes the frame's pushes when the chair names them) and FIFTH JOIN D 2 (`lane/fifth-join-d-2026-12-15`: the site's
+   pages); NEXT STEPS 2 (`lane/next-steps-2026-12-15`: the corner card's removal, and the floating corner buttons);
+   BOX FOLDS 1 (`lane/box-folds-2026-12-15`: the box's two folds); FRAME WORDS 1 (`lane/frame-words-2026-12-15`:
+   BUILT, the tip you merge); DOSSIER GROUND 8, being seated this hour (`lane/dossier-ground-2026-12-14`: the bar's
+   ground, the name's left edge on the joined tree, the joint of the box and the bar); LOOK PANELS 6, at its close
+   (`lane/look-panels-2026-12-14`: the shared parts); SITE-PAGE CREATE FIRST 9
+   (`lane/site-page-create-first-2026-12-08`); a Gallery builder, being seated this hour
+   (`lane/site-page-gallery-2026-12-08`). None writes to your lane. You write to none and message none but the chair.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message, and in a second that your start file's
+   sha256 matched.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

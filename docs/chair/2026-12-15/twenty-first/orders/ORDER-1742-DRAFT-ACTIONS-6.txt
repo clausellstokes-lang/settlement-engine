@@ -1,0 +1,24 @@
+ORDER BY MESSAGE TO DRAFT ACTIONS 6, AS SENT at 17:42 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DRAFT ACTIONS 6, 17:43 UTC on 2026-12-15. ONE FAULT OF S1
+MEASURED ON THE CHAIR'S BUILD OF THE JOINED SITE, AND ITS CURE RULED; IT IS NOT A STOP OF YOUR PRESENT UNIT. THE
+MEASURE (your S1 `d148a982c7c6cda9d21f3ce27ed877ca293ef924` merged with the ground's tip
+`cafdc61adf94c3b3ce831cc23e16606bb726e6e8` and the join; a saved settlement's page, signed in): at 1,440 the bar's box
+stands at x 225 (width 990), the name at x 233, the search line's input at x 265 (width 910), the tabs at x 265; at
+1,920 the bar at 361, the name at 369, the search line at 401. SO ON THE JOINED TREE THE NAME STANDS 32 PX LEFT OF THE
+SEARCH LINE AND OF THE TABS, at both widths: your reading (the bar's left padding is the search row's own 0.5rem)
+holds on your lane's tree and not where the ground's sheet stands under the bar. THE OWNER HAS BEEN SHOWN THE BUILT
+PAGE AND TOLD THIS FAULT BY NAME. THE RULING: THE NAME'S LEFT EDGE IS THE LEFT EDGE OF THE DOSSIER'S CONTENT (the
+search line, the tabs, the page's first heading), TO THE PIXEL, ON ANY TREE. Build it so that it cannot drift: the
+bar's left inset is not a literal but THE SAME QUANTITY the content's column takes its left edge from (one shared
+custom property or the same rule, proved from the code as it stands; say which), so that the ground's sheet and your
+bar agree wherever they meet. RED FIRST by a browser case that MEASURES it, not a pin of a string: on a saved
+settlement's page at 1,440 and at 1,920 the name's left edge equals the search line's input's left edge within 1 px;
+and when S4 lands, the same on a made draft's page for the first thing on the dark. A face that prints no name: the
+seal's left edge takes that line. If the content's left edge has no one source on your lane that the ground's tree
+shares, STOP with what you found: the chair then gives the cure to the frame's merger or to a builder cut at the
+merged tip. WHEN: with the next unit in which you open the bar's files (S4 at the latest), pushed in that unit's
+commit or alone before it; say in that push line the four measured figures at 1,440 on your tree. Say in your next
+line that you hold this message. It asks nothing else.

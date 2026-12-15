@@ -1,4 +1,4 @@
-# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 16:12 UTC on 2026-12-15)
+# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 18:19 UTC on 2026-12-15)
 
 The next chair starts from this file if this session ends before the work does. Nothing below is a coding assignment
 by itself; the next chair rules on each step.
@@ -16,15 +16,17 @@ by itself; the next chair rules on each step.
 5. THE OWNER'S ORDER IN FORCE: first the new look built and merged whole; then the wording lessons over every surface
    but a settlement's page; then everything else of N-145, in his priority order. WHERE THE WORK STANDS is the newest
    X entry's table of seats and what each has pushed since.
-6. THE DOSSIER'S FRAME IS BEING RE-FORMED BY THE OWNER'S WORDS OF 2026-12-15 (X-2, which holds them word for word).
-   Two orders are out and bind as sent: S1, S2 and S3 to the draft actions' lane (the saved bar without its steps and
-   its way back, the name first; the box's one spot at the bar's foot and a first entry "Top"; the actions in the
-   section links' form with the help mark) and C2 to the dossier ground's lane (the dark's foot and ends cut by a
-   wandering edge). C3, the joint where the dark, the paper and the box meet, is named and waits for S2 to stand in
-   the frame's join. As each is pushed: look at it on the chair's own build of the joined site, show the owner the
-   BUILT page old beside new with its faults named first, and only then name the tip to the frame's joiner. He may
-   strike the edge or ask for more or less of it: its figures are named values.
-7. THE JOINERS: the site pages' joiner holds batch two on a local ref and waits for the cure of the two load-sensitive
-   cases (X-3 point 2 (d)); when that lane is pushed the chair reads its diff and names it to all three joiners as the
-   first merge of their next batch. X-3 point 6 lists the seats that are owed, in order; point 4 the rulings that go
-   into their messages.
+6. THE DOSSIER'S FRAME AND THE MADE DRAFT'S PAGE ARE BEING RE-FORMED BY THE OWNER'S WORDS OF 2026-12-15 (X-2 and X-4,
+   which hold them word for word). IN WORK, each on its own lane, each lane's STATE holding its RESUME PLAN at its
+   foot: the actions in the section links' form, the save a plain line, "Top", "Back" off the made draft's bar,
+   "Change settings", one "Share" (the draft actions' lane, X-4 point 3 (h)); the box's two folds (the folds' lane);
+   the corner card's removal and the floating buttons (the next steps' lane); the name's left edge and the joint of
+   dark, paper and box (the ground's lane, X-4 point 6 (c)). A GALLERY SETTLEMENT'S PAGE AS A VISITOR MEETS IT IS
+   PROPOSED BY HIM AND NOT ORDERED (X-4 point 2 (i) to (k)): a sketch goes to him first; the order is an X entry
+   naming the Gallery's seat; that page is security class by guarantee. As each lane pushes: look at it on the chair's
+   own build of the joined tree, show the owner the BUILT page old beside new with its faults named first, and only
+   then name the tip to the frame's joiner.
+7. THE JOIN: batch four is five merges, in work (X-4 point 5, which holds the chair's word on the kill list's rise and
+   the one-worker rule). When it stands, the strict pass's units for the prices' page and the Compendium are seated,
+   the prices' page's money lines ruled to the letter first. X-4 point 9 lists what is owed, in order; point 4 what
+   each seat built and what the chair has not yet read.

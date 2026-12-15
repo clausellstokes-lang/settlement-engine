@@ -1,0 +1,84 @@
+SEATING MESSAGE: SITE-PAGE CREATE FIRST 9, a builder seat of the TWENTY-FIRST chair of the settlement-engine program
+(repository clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (X-1 stands there). WHERE
+   THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: `lane/site-page-create-first-2026-12-08` stands at `fb8f98777e9e4551fa38bc114a9db181caa7e51d`,
+   read by name at seating. Read it by name yourself before anything else, and check your checkout against it letter
+   for letter. If the lane's tip differs, stop and say so, WITH ONE EXCEPTION: a tip that lies beyond the expected one
+   by commits of your predecessor's that change its STATE file alone is not a stop: fast-forward to it and say so in
+   your first message.
+2. YOUR BRANCH: `lane/site-page-create-first-2026-12-08`, and no other. You are its one writer. Push only by the
+   explicit refspec `git push origin HEAD:refs/heads/lane/site-page-create-first-2026-12-08`, from the repository's
+   own checkout, where the hook runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the
+   owner's rule is newer. Never master, never a forced push, never --no-verify, never an equal head. Your session's
+   default instructions may name another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `15b84bfc42d00b734c9734ce0cdf56dac9f2d908`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, in this chair's own folder on the same record,
+   `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`: five changes to how the first is read, which say what
+   point 0 says and bind the same way.
+4. YOUR START FILE: `docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` on the record at the sha of point 3.
+   READ IT WHOLE FROM THERE, after COMMON and before anything else: `git fetch origin
+   +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08` then `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt`. Its sha256, by `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt | sha256sum`, is
+   `53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`: if yours differs, stop and say so. Its first
+   paragraph ends "d seat's lane at its tip; BY POINTER; written 08:55 UTC on 2026-12-15)".
+5. NEWER THAN YOUR START FILE: YOUR UNITS ARE THOSE SEAT 8 LEFT (your STATE, "THE CHAIR'S RULING OF 16:03 UTC" and the
+   RESUME PLAN FOR SEAT 8'S SUCCESSOR) AS CHANGED HERE, in this order, each pushed alone the moment its gates pass,
+   with one line to the chair holding the full sha. (a) THE BASE (your RESUME PLAN's points 1 and 2; seat 8's base
+   figures stand; run only what your units touch). (b) THE RULING'S UNIT 1, AS WRITTEN: case 744 of
+   `e2e/signin-one-container.spec.js` is RETIRED, signed (N-96), replaced by "a visitor keeps the header's sign-in" in
+   `e2e/create-first-screen.spec.js`; named old beside new in STATE. (c) THE RULING'S UNIT 2 IS WITHDRAWN: CASE 735 IS
+   NOT RE-AIMED BY YOU. The owner has since struck the words it would have been aimed at: the signed-out save will
+   read "Save to Library" once DRAFT ACTIONS' unit lands on its own lane, and a pin moves with its string in the same
+   commit. The case stays as it stands, red by name, and is LISTED in your close for DRAFT ACTIONS with its cause. (d)
+   THE RULING'S UNIT 3, AS WRITTEN (THE MONEY ROW): after the free line in `src/components/HomeHero.jsx`, a link to
+   `/pricing` whose word is "Pricing"; it promises nothing; no other word changes; RED FIRST, one plant, pushed alone;
+   the house's own link form, no new form; its pins and the row of OLD-NEW.md in the same commit. (e) THE GAUGE'S
+   MEETING AT 390 (your STATE, unit (e): at phone width the City station's band meets the Metropolis station's drop
+   line): cure it in the gauge's own layout at phone width alone, by the smallest change that keeps every station's
+   words clear of every drop line and of each other by 4 px or more at 390 and at 360, with nothing under 14 px and
+   nothing changed at a desk. RED FIRST by a browser case that measures it (kept where
+   `e2e/create-first-screen.spec.js` keeps such cases, if its habit holds them; else say where). One picture at 390
+   for your own eye. If it cannot be done without changing a word or what the gauge shows, STOP with the measure. (f)
+   THE CLOSE: the files you touched by name, the joiner's list as seat 8's (add `HomeHero.jsx` again if changed), then
+   `SITE-PAGE CREATE FIRST 9 BUILT <full sha>` or `SITE-PAGE CREATE FIRST 9 STOP <where>`. The two test folders are
+   owed again only if a unit touches them. NOT YOURS: the strict pass's unit C and the plain pass; the Guide's cases
+   615; the Button primitive's sizes, `AnonTierTeaser.jsx`, the header, the footer and the bottom bar (the floor's own
+   lane); the made draft's page and its box.
+6. BESIDE YOU: On branches of their own, none of them yours: the three joiners, FIFTH JOIN 14
+   (`lane/fifth-join-2026-12-13`: the join itself), FIFTH JOIN C 2 (`lane/fifth-join-c-2026-12-15`: the frame; it
+   takes the frame's pushes when the chair names them) and FIFTH JOIN D 2 (`lane/fifth-join-d-2026-12-15`: the site's
+   pages); DRAFT ACTIONS 6 (`lane/draft-actions-2026-12-15`: the frame's FORM, units S1 to S4: the bar, the box's
+   spot, how an action's line, its note and its help mark are DRAWN, the made draft's lines); FRAME WORDS 1
+   (`lane/frame-words-2026-12-15`: the words of the box's actions); NEXT STEPS 2 (`lane/next-steps-2026-12-15`: the
+   corner card's removal); BOX FOLDS 1 (`lane/box-folds-2026-12-15`: the folds of the bookmarks' box); LOOK PANELS 6
+   (`lane/look-panels-2026-12-14`: the shared parts); SITE-PAGE GALLERY 10 (`lane/site-page-gallery-2026-12-08`: the
+   Gallery's hubs); SITE-PAGE CREATE FIRST 9 (`lane/site-page-create-first-2026-12-08`: Create's first screen); the
+   other site pages' builders as places free. Every other lane of the program waits on the owner's order (T-49 point
+   12 (b)). None writes to your lane. You write to none and message none but the chair.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message, and in a second that your start file's
+   sha256 matched.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

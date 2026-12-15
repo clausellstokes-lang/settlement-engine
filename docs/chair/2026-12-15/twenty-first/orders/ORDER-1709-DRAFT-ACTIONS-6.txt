@@ -1,0 +1,53 @@
+ORDER BY MESSAGE TO DRAFT ACTIONS 6, AS SENT at 17:09 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DRAFT ACTIONS 6, 17:09 UTC on 2026-12-15. THE OWNER HAS SPOKEN
+AGAIN ON THE ACTIONS. TWO CHANGES TO MY MESSAGE LABELLED 16:57 (sent at about 16:52 by the clock; that label ran
+ahead), AND THREE ADDITIONS.
+
+(1) (A)'s HINT IS REPLACED. The signed-out save's hint is "Saves once you sign in." alone: the owner struck the
+   sentence about a free account. Nothing else of (A) changes.
+
+(2) (C) IS REPLACED. No line reads "Share with your players" anywhere. THE OWNER'S WORD: there is one share control
+   and its one word is "Share". On a draft that has just been saved (the corner card's own condition for its share
+   step: NEXT STEPS 1 writes it into its STATE and push line; or prove it yourself from the card's source at your
+   base) the made draft's actions carry ONE line "Share" after the save's line, with the hint "List it in the Gallery,
+   or make a link for your players." behind its (?) mark. Its press opens the saved settlement's page WITH THE SHARE
+   PANEL OPEN. Today the card's press only goes to that page (navigate to 'settlements' with the id; the panel
+   closed): a line named "Share" that lands where the reader must find and press "Share" again would name an act it
+   does not do. Prove first how the saved page takes its params and whether a way to open the panel on arrival exists;
+   if none, add the smallest one: one param read once into the panel's open state in SettlementDetail.jsx (shareOpen).
+   THAT FILE STANDS AT ITS SIZE CEILING OF 600 COUNTED LINES IN THE JOIN: no size ceiling is raised; make the room in
+   your own hunk or STOP. Nothing of the panel itself (ShareToGallery.jsx and what it mounts), of what a share shows,
+   or of any composer of a shared, public or players' page is touched: a need to touch one is a STOP by label.
+
+(3) THE SAVED SETTLEMENT'S OWN SHARE LINE (editModeVerbs.jsx, id edit-share; and wherever your S3 draws it outside
+   edit mode): THE FORM. One line in every state. Its words are FRAME WORDS 1's (the three state labels become
+   "Share"; you change no word there, as before). Yours: (i) while its panel is open the line is shown PRESSED (the
+   kit's pressed, drawn in S3's form as the section links draw the current section) and a second press closes the
+   panel; no state renames the line; (ii) once the settlement is listed in the Gallery (galleryPublished) the line
+   carries the quiet note "Public" after its word, in the same form as the note "At launch": this keeps what the old
+   state label told at a glance.
+
+(4) AN ADDITION TO S3: A SAVED DRAFT IS NOT OFFERED ITS SAVE. Measured on my build: SaveToLibraryButton.jsx clears its
+   saved state after 3,000 ms, so three seconds after a save the control offers "Save to Library" again on a draft
+   that is already the reader's saved settlement. Prove first, red first, what a second press does today (a second
+   saved settlement, or the same one updated). If a second saved settlement: while this draft is the reader's active
+   saved settlement, the save's line reads "Saved to Library" as a quiet word and is not a control; it becomes "Save
+   to Library" again only when the draft is no longer that saved settlement (a new forge, a start over). If the second
+   press updates the same one: STOP and tell me what it updates; I rule the words.
+
+(5) THE KILL LIST'S DEBT IS YOURS AT YOUR CLOSE. The join's merger met it at the frame's group:
+   tests/design/deepCraftKillList.test.js counts boxShadow at 63 against its ceiling of 59 and borderRadius at 78
+   against 77 on the merged tree. Of these the frame's group adds, net, two boxShadow lines (in
+   WizardOutputToolbar.jsx two added and one taken out: the flat boxShadow 'none' on the quiet "Back", which leaves
+   with S4, and the dark bar's own shadow line; in DraftActions.jsx one: a reset to undefined) and one borderRadius
+   line in each of those two files. I am taking that merge with the rise LISTED and no ceiling raised. Once S3 and S4
+   stand, bring the frame's own counted lines to none added over your base where the form allows (prove first how the
+   walk counts: a reset to undefined draws no shadow and should not have to be a counted line; the bar's shadow may
+   live in its own sheet) and say the walk's two figures at your tip in your push line. No ceiling raised, no guard
+   weakened.
+
+ORDER UNCHANGED: S1, S2, S3, S4, then 2b in S3's form with the grant, then the two reds. Say in your next line that
+you hold this message. It asks nothing else.

@@ -319,3 +319,337 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
 | SITE-PAGE GALLERY 9 | `lane/site-page-gallery-2026-12-08` | `a87fbc3cbde8b50edd7425ecca400813016d108f` |
 
   - 8. WHAT THE CHAIR CHANGED THAT IT DID NOT MAKE: nothing.
+- **X-4 THE OWNER RE-FORMS THE BOX AND THE MADE DRAFT'S PAGE AGAIN AND PROPOSES A NEW FORM FOR A GALLERY SETTLEMENT'S
+  PAGE: THE CORNER CARD REMOVED, THE SAVE A PLAIN LINE, ONE "Share", TWO FOLDS AND ONE FOLD MARK FOR THE SITE, THE
+  VOTE ONE UP ARROW AND A COUNT; TWENTY SEATED, TEN PLACES KEPT FILLED (written 18:19 UTC on 2026-12-15).**
+  - 1. HIS WORDS SINCE X-2 POINT 1 (h), typed in this chair's chat on 2026-12-15 between about 16:20 and 17:55 UTC, in
+    his order, letter for letter (where he named a maker of spare, well-made products the name is printed "[the
+    maker]"). Each was answered first and the work went on (rule 41).
+    - (a) "apply that [the maker] pass on the actions section... because one of those options is looking crowded adn
+      cutting into view with the dossier. ALso apply the [the maker] pass to teh pop up card on teh next to steps."
+    - (b) "i have a great idea for the gallery. I want to remove teh stock photo (the one present when a visitor views
+      the gallery or settlemetn of another there is a photo at the top that is either adefault stock or something that
+      users can optionally put in. We remove it from the top there and make it the background image for trhe view of
+      the visitors dossier." and, in the same message: "What are your thoughts?"
+    - (c) "remove the save with free account button in action and replace it with the save to library in format with
+      everything else . if any of the options are chosen and they are not signed in yet, the pop up for sign in should
+      show. Remove the back button at the very top."
+    - (d) "oh is the so and so is ready card only have that one card? it use to be a series of pop up cards. if it si
+      just the one card, remove that pop up entirely"
+    - (e) "don't do this, we already have a share to gallery. so its redundant:", said of the chair's line that the
+      card's "Share with your players" would move into Actions as a line; then: "Actually, correct me where i'm wrong,
+      but the share button goes to a general configuration area where teh user can choose to have it to the gallery or
+      to players. in that case remove the "to gallery" part. and keep it as just "Share""; then: "also no need for
+      this:", said of the chair's line that the word "free" would stay in the save's note as "A free account is
+      enough."; then: "What are your thoughts or am i wrong?"
+    - (f) "make top and action collapsable with and upside down triangle on the right side of the bookmark"
+    - (g) "is that with the new dossier look that we've made for the gallery?"
+    - (h) "um, should hte collaped tringle be point up, the picture shows them point to the side"
+    - (i) "so how are we doing on overall progress?", then "what's not built?", then "in laymans terms please"
+    - (j) "what is the gallery suppose to look like after the redesign roadmap? both its face and the indvidual
+      dossiers"
+    - (k) "and did you do the [the maker] research pass over every surface minus the dossier?"
+    - (l) With the chair's picture of a Gallery settlement's page as a visitor meets it: "so here is my proposal:"
+      then "this image here, the stock photo representing the settlement is gone but it replaces the background image
+      for the entire page for that gallery shared dossier when viewing the dossier." then "The forge your own (should
+      be import), vote, and report go into the action bookmark section. Comments should be at teh bottom of the
+      dossier (something separate from the dossier but still on theme with everything). The shared and number of views
+      go in teh black bar somewhere appropriate. what do you think about this and how else would you refine it?"
+    - (m) "but that entire first card is simply gone"
+    - (n) "Vote should have an up or down arrow next to it in the action (we'll only show net) the arrows are what hte
+      users click"
+    - (o) "actually no downvote"
+  - 2. WHAT THE CHAIR ANSWERED AND RULED ON EACH. Every ruling here was told to him old beside new and is his to
+    strike.
+    - (a) THE PASS ON THE ACTIONS AND ON THE CARD (his (a)): shown old beside new at 16:31 UTC. The words went to
+      FRAME WORDS 1 (a new lane, `lane/frame-words-2026-12-15`, cut at the draft actions'
+      `32786caff531275e3f1be232b7ff36372d19d417`), the form to the draft actions' lane (S3). The card's part of it is
+      overtaken by (b).
+    - (b) THE CORNER CARD OF NEXT STEPS IS REMOVED WHOLE (his (d)). The chair read the card's code and told him the
+      fact: it is one card, not a series. NEXT STEPS 1, seated for the card's new form, was held at 16:53 UTC and
+      closed with nothing pushed. NEXT STEPS 2 was seated at 17:24 UTC on a new lane, `lane/next-steps-2026-12-15`,
+      cut at the draft actions' S1, and pushed the removal at `ec04c76161d9fd60dd05690d74c9bb4f4b73a164` (the card
+      unmounted and deleted, its copy keys and its dismissal's migration out, a case that reds if the card is planted
+      back). The one thing the card alone carried, "Share with your players", is NOT moved into Actions: his (e)
+      struck that.
+    - (c) THE SAVE IS A LINE LIKE EVERY OTHER (his (c)): first in Actions, no gold button, signed in or not, reading
+      "Save to Library". Signed out, its press does exactly what the button's press does today (the pending save, the
+      sign-in pop-up, the save on success): NOT ONE LINE OF THAT HANDLER OR OF THE POP-UP CHANGES. Its note is "Saves
+      once you sign in." and no more (his (e) struck the word "free" from it). THE RULE HE GAVE, for every action: an
+      action that needs an account keeps its words for a signed-out reader, and its press opens the sign-in pop-up.
+    - (d) THE MADE DRAFT'S BAR (his (c), last sentence): "Back" is not drawn; the name is the first thing on the dark.
+      The way back to the form with the settings kept becomes the box's line "Change settings", after "Forge again",
+      calling what "Back" calls (the same confirm and gate), proved first from the code. This is unit S4 of the draft
+      actions' lane.
+    - (e) ONE "Share" (his (e)). He was right on the fact, and the chair said so: one control on a saved settlement's
+      page opens one panel that offers the Gallery's listing and the players' link. So the control reads "Share" in
+      every state, pressed while its panel is open, with "Public" as a quiet note once listed; its hint is "List it in
+      the Gallery, or make a link for your players."; the panel's heading is "Share". On a draft just saved, ONE line
+      "Share" after the save's line opens the saved page with that panel open. NOTHING OF THE SHARE PANEL ITSELF, of
+      what a share shows, or of any composer of a shared, public or players' page is touched by the frame's builders:
+      a need to touch one is a STOP by label. Every word INSIDE the panel is a held kind of line and is ruled line by
+      line later.
+    - (f) THE TWO FOLDS AND THE ONE MARK (his (f) and (h)). The box's two groups, "Jump to" and "Actions", each fold
+      by a mark at the right end of its head line; the word "Hide" and the shut ribbon leave; the fold is kept for the
+      device. BOX FOLDS 1 was seated at 17:25 UTC on a new lane, `lane/box-folds-2026-12-15`, cut at the draft
+      actions' S1. THE MARK IS ONE PAIR FOR THE WHOLE SITE, the pair the dossier's section heads draw
+      (`src/styles/organicDevices.css`, the rule of `.lk-secfold__summary::after`): the small up-pointing triangle
+      while the part is open, the small down-pointing triangle while it is folded, NEVER a sideways one. The chair's
+      first sketch drew a sideways mark for a folded part; his (h) caught it (point 8 (a)). The shared fold
+      `primitives/Disclosure.jsx` takes the same pair: sent to LOOK PANELS 6 at 17:34 UTC as P6-1b and built by it
+      after its close, at `a9d3ed3ef4aac171f9a02f4173d0e4a07ba081ed` (point 4 (g), which also rules Create's sheet).
+      The Gallery's folds of filters take it by SITE-PAGE GALLERY 11's unit (b).
+    - (g) THE CHAIR'S OWN, HIS TO STRIKE: the two floating corner buttons ("Back to top", "Jump to bottom", drawn by
+      `src/App.jsx` on every page) are not drawn while the bookmarks' box stands as the rail on a settlement's page at
+      desk widths, since the box's "Top" does that work; everywhere else and on the phone they stay. Unit R7 of NEXT
+      STEPS 2.
+    - (h) THE NAME'S LEFT EDGE. Measured on the chair's build of the joined tree at 17:42 UTC: on a saved page at
+      1,440 the bar's box begins at 225, the name at 233, the search input at 265 (at 1,920: 361, 369, 401). S1's own
+      case holds on its own tree and not on the joined one. RULED: the first run on the dark begins at the dossier
+      content's left edge to the pixel on both faces, by the same quantity the content's column takes its edge from.
+      It is unit G1 of DOSSIER GROUND 8 (it was sent to DRAFT ACTIONS 6 at 17:42 UTC, which had closed; the draft
+      actions' lane no longer holds it).
+    - (i) HIS IDEA FOR THE GALLERY (his (b)) AND HIS PROPOSAL (his (l) to (o)). THE CHAIR AGREED WITH THE DIRECTION
+      AND SAID WHY: a Gallery settlement's page becomes the same page as a maker's own (the dark bar, the box, the
+      tabs), with only the box's actions different. WHAT IT TOLD HIM, PLACE BY PLACE, NONE OF IT ORDERED YET: the
+      first card gone whole, with "Back to gallery" and the boxed "How it was made"; the picture the page's ground, a
+      clear band of it at the top and a veil under the text; the name and the line of facts not printed twice (the bar
+      holds them); "shared <date>" at the bar's right; "Living world N" on the bar's line of facts; in the box's
+      Actions, in this order: Import, the vote, "Copy link" (the card's "Share" copies a link and nothing else), "How
+      it was made", and "Report" last and apart; the comments on a sheet of their own under the dossier's, with a last
+      entry "Comments (N)" among the box's section links; the six reactions, the maker's own description and the count
+      of views on that lower sheet. THE CHAIR'S TWO RESERVATIONS, told to him: the count of views does not stand on
+      the dark bar (a small figure under the name speaks against the maker's work, and a visitor cannot act on it);
+      and "Import" cannot replace "Forge your own" everywhere, by the code as it stands: the import is drawn only
+      where the maker has allowed a copy, for a signed-in reader on a paid plan; "Forge your own" is drawn exactly
+      where it cannot be. So: where the maker allows it the line is "Import" for every reader (signed out, its press
+      opens the sign-in pop-up, by his rule of (c); without the plan the line names the plan, a money line the chair
+      rules to the letter before it is built); where the maker does not, there is no Import and the first line stays
+      "Forge your own".
+    - (j) THE VOTE (his (n) and (o)): ONE UP ARROW AND THE COUNT, NO DOWN VOTE. The line reads "Vote", the small
+      up-pointing triangle, the count; a press anywhere on the line votes; once voted the triangle stands in the
+      page's gold and a second press takes the vote back; signed out the press opens the sign-in pop-up. THE FACT THE
+      CHAIR TOLD HIM BEFORE HE STRUCK THE DOWN VOTE: today a vote has no direction, in the page's code or in what is
+      stored, so a down vote would have been new work with a change of the stored form that only he applies. With (o)
+      nothing of that is owed. THE CHAIR EXTENDS THE ARROW AND THE COUNT TO THE GALLERY'S CARDS, in place of "N
+      votes", HIS TO STRIKE: SITE-PAGE GALLERY 11's unit (e), ordered last so that a strike reaches it.
+    - (k) THE VISITOR'S PAGE IS NOT ORDERED. A sketch of the proposal as refined is being drawn on the chair's build
+      and goes to him before any builder opens a file of that page. When he has answered, the order is an X entry
+      naming the Gallery's seat. IT IS SECURITY CLASS BY GUARANTEE: that page shows of a settlement nothing it does
+      not show today.
+    - (l) HIS QUESTIONS (his (g), (i), (j), (k)) were answered in plain words. On (i): what is built, what is not, in
+      his order of eight. On (j): the roadmap re-formed the Gallery's list and its hubs and left the page of one
+      settlement as it was; four pictures of the built pages, their faults named (point 6). On (k): NO. The study and
+      its rules exist; they are applied on the landing (unit A) and are in work on the dossier's actions; each other
+      page's unit is seated when that page's look stands joined (T-52 point 4 (f)), the prices' page and the
+      Compendium first, when the join's batch four stands.
+  - 3. SEATED SINCE X-3, each tip read by name in the same step, the count of this chair's sessions read first, each
+    seating message checked and standing in `seats/`: TWENTY HAVE BEEN SEATED SINCE X-1.
+    - (a) 16:35 UTC, FRAME WORDS 1: `lane/frame-words-2026-12-15`, new, cut at
+      `32786caff531275e3f1be232b7ff36372d19d417`.
+    - (b) 16:36 UTC, NEXT STEPS 1: the same base; closed with nothing pushed (2 (b)).
+    - (c) 16:54 UTC, LOOK PANELS 6 (security class): `lane/look-panels-2026-12-14` from
+      `e1867bcc986826eedd0922457ad27a490785ae32`.
+    - (d) 16:54 UTC, SITE-PAGE GALLERY 10 (security class): `lane/site-page-gallery-2026-12-08` from
+      `4676aabe3bd40ea349656ba4f5dbcbbc937f0b06`.
+    - (e) 17:24 UTC, NEXT STEPS 2: `lane/next-steps-2026-12-15`, new, cut at
+      `d148a982c7c6cda9d21f3ce27ed877ca293ef924`.
+    - (f) 17:25 UTC, BOX FOLDS 1: `lane/box-folds-2026-12-15`, new, cut at the same sha.
+    - (g) 17:25 UTC, SITE-PAGE CREATE FIRST 9: `lane/site-page-create-first-2026-12-08` from
+      `fb8f98777e9e4551fa38bc114a9db181caa7e51d`.
+    - (h) 17:59 UTC, DRAFT ACTIONS 7: `lane/draft-actions-2026-12-15` from `b8a4001ce641ea0e111e0c905a35d0b5bd969247`.
+      Its order is its lane's RESUME PLAN point 3, with one unit before it: S0, the merge of FRAME WORDS 1's lane into
+      its own (by message sent at 18:09 UTC: at `f93b55df335c5be83b5d71ef1ef26d57b4908368`), so that S3 draws the new
+      words and the pins move once. The chair tried that merge in a scratch tree: no meeting. The plan's point 3 (h)
+      is no longer that lane's (2 (h)).
+    - (i) 18:03 UTC, SITE-PAGE GALLERY 11 (security class): `lane/site-page-gallery-2026-12-08` from
+      `eee66a9b97a625a148a208dd73fd0a98c74005da`. Units: the base; (b) the folds' mark; (c) a count of one reads as
+      one ("1 comment"); (d) the card's "Share" prints "Copy link" and stays in the card's foot row at every width;
+      (e) the vote on a card (2 (j)); (f) the visitor's page, NOT ORDERED (2 (k)); the close.
+    - (j) 18:07 UTC, DOSSIER GROUND 8: `lane/dossier-ground-2026-12-14` from
+      `cafdc61adf94c3b3ce831cc23e16606bb726e6e8`. Units: G0, the merge of the draft actions' lane at
+      `b8a4001ce641ea0e111e0c905a35d0b5bd969247` into its own (its units exist only on a tree that holds both); G1,
+      the name's left edge (2 (h)); C3, THE JOINT, as point 6 (c) saw it; then its predecessor's plan.
+  - 4. CLOSED OR BUILT SINCE X-3, each as its seat said it.
+    - (a) LOOK PANELS B 5 closed at `ccdcb8912f2a6f8e180fbc853973540d6da1146e`; LOOK PANELS 5 at
+      `e1867bcc986826eedd0922457ad27a490785ae32`; SITE-PAGE GALLERY 9 at `4676aabe3bd40ea349656ba4f5dbcbbc937f0b06`;
+      SITE-PAGE CREATE FIRST 8 at `fb8f98777e9e4551fa38bc114a9db181caa7e51d`. JOIN WAIT 1 is ACCEPTED at
+      `e6f443aee04d07da811d937fe86190e35bd2e670` (a wait before each print in the two load-sensitive case files,
+      nothing cut, nothing under `src`; its close at `5c68fba8423f583c591dbb519b409b55a1d7c756`). NEXT STEPS 1 closed
+      with nothing pushed: it met its own session's permission check, which is a guardrail and is not routed around; a
+      fresh seat took the work.
+    - (b) DOSSIER GROUND 7 closed at `cafdc61adf94c3b3ce831cc23e16606bb726e6e8`: unit C's fault (1) at
+      `4a320d1c2ee7e75f15e7f44fc01a9f24877dcc4f` (the dark nowhere wider than the paper), C2 at
+      `f7ed68e38b94103361aa293549c4cd555a0a3f13` (the dark's foot and ends wander: the owner's organic edge). Its five
+      choices (the turn's range, from seventy-two to ninety-eight hundredths; the foot's pass on the outline's own
+      slope, amp and ease; the ends' bands outward from the card's edge; the saved bar's third layer at the desk
+      alone; one full-dark read re-aimed; the dossier's wash sheet larger by 3,401 bytes) were looked at on the
+      chair's build and NONE IS STRUCK. C3, the joint, was not built: it is DOSSIER GROUND 8's.
+    - (c) DRAFT ACTIONS 6 closed at `b152a838a3ca5f1fe95cfcce26b98f3bb2a17830` (its STATE alone above it at
+      `b8a4001ce641ea0e111e0c905a35d0b5bd969247`). BUILT: 2b, edit mode's verbs in the box in the old form, at
+      `32786caff531275e3f1be232b7ff36372d19d417`; S1, the saved bar without its steps and its way back, the name
+      first, at `d148a982c7c6cda9d21f3ce27ed877ca293ef924`; S2 (a), the box's one spot at the bar's foot by one named
+      value, at `b152a838a3ca5f1fe95cfcce26b98f3bb2a17830`. NOT BUILT: S2 (b) "Top", S3, 2b in S3's form with the
+      grant on the phase's badge, S4, the two reds. The chair's five messages of 16:43 to 17:42 UTC reached it only
+      after its close: their substance stands in its RESUME PLAN point 3 (e) to (h), and they stand letter for letter
+      in `orders/`.
+    - (d) SITE-PAGE GALLERY 10 BUILT at `eee66a9b97a625a148a208dd73fd0a98c74005da` (the hubs' form; its pictures at
+      `53f2bef1fa3b5d8168d2697fdab80186ecaba62d`). Its three choices (the link back an anchor; "Browse the full
+      gallery" gold at the default size; Load more unchanged) were looked at on the chair's build and none is struck.
+    - (e) FRAME WORDS 1 BUILT at `f93b55df335c5be83b5d71ef1ef26d57b4908368`, two commits, the first
+      `0aae7c9e0ad1d141f6d66121394bc82b8a69bc82`. BUILT: W1 to W6 and W9 as its seating message words them
+      (`seats/SEAT-FRAME-WORDS-1.txt`); W11 in place of W8 (2 (e)); W2's and W3's hints as proved and re-ruled: "Back
+      to the start of Create. The current draft is discarded." and "The same settings, a new draft. The current draft
+      is discarded." NOT BUILT, on its own proof: W7 (the saved page's export sheet hands more than a PDF, so the
+      control keeps its words). LISTED by it and changed by no one yet: the narrative's buttons whose words a browser
+      flow and a contract of the security folder pin (ruled by message alone when ruled); the regenerate confirm; a
+      copy line that still says the share control stands in a header; `SettlementDetailActions.jsx`, which no file
+      under `src` imports.
+    - (f) SITE-PAGE CREATE FIRST 9 BUILT at `86772da5ce707e445702546133aed3b2ae39d46a`: case 744 of
+      `e2e/signin-one-container.spec.js` retired, signed, at `b3d40bab966c6186b6ee9df9b8a37fa12b1933ca`; the money
+      row's link "Pricing" after the free line at `a98bed999710bb67c4e3730b2a54c393629e4e2e`; the gauge's meeting at
+      390 at `65729818b84c9bbcd00a696f9b9ba38c54a358c7`. Listed by it: that file's case of the signed-out save's old
+      words stays red for the draft actions' S3; case 615 is the Guide's; no case now holds the tier cards' "Sign in
+      (free)" (the floor's lane). The link's form is not yet looked at by the chair.
+    - (g) LOOK PANELS 6 CLOSED at `7660abb0cb69a60ecdb7c06d5b2d923b2063cec5`: the disclosure at
+      `c22af7a7573c696bed9da13b756e0ac493195f21`, the empty state at `845a20c106f2a68e5ceaffac9b8375f029c49dea`, the
+      bottom sheet at `b79df9b679b0951f7d7bf7e928d05179b90bd025`, the stat at
+      `580978f9b6b5efdd775c69a39624bddf719d0314`. AFTER ITS CLOSE it built P6-1b at
+      `a9d3ed3ef4aac171f9a02f4173d0e4a07ba081ed`: the shared fold's default form draws the site's pair (2 (f)); one
+      stored capture taken again, equal but for the mark's one text node; the guard's pins of the old mark moved, old
+      beside new in its STATE. NOT BUILT: the share's panel; the fault at 390 on the campaign folder's head; the
+      pictures. NOT TURNED BY IT, rightly, as more than a small unit: the fold's `sheet` form on Create, whose folded
+      heads' names stand in a stored census and a browser fixture. RULED NOW: THE SHEET FORM TAKES THE PAIR TOO, one
+      pair for the whole site; the census and the fixture move ONCE in that commit, each old beside new with a byte
+      proof that nothing but the mark's one character differs; signed for that character alone; a unit of that lane's
+      successor. LISTED by it, sideways marks outside the fold's own file: one in `settlement/FaithSection.jsx`, one
+      in `InstitutionalGrid.jsx`. Where either is drawn on the new page it takes the pair, measured first by the
+      successor. The two under the map's folder are not ordered. ITS CHOICES (the root ink for each part; the empty
+      state's form inside the map's gate and its roster row; one case re-aimed; the sheet's close) ARE NOT YET READ BY
+      THE CHAIR: no tip of that lane beyond `e1867bcc986826eedd0922457ad27a490785ae32` is named to a joiner before
+      they are. RULED NOW, for its successor: the phone sheet's close prints the word "Close" (T-42 point 4: no
+      control a picture alone); its two stored captures are taken again once in that commit, the one text node named
+      in STATE with its byte proof; signed for that node alone.
+  - 5. THE JOIN.
+    - (a) THE JOIN'S BATCH THREE is read and ACCEPTED at `174a99dbe0b9994fc6596df967b731235d9b2316` (merges 64 to 66;
+      the security folder at its tip the join's own two alone; no ceiling risen).
+    - (b) BATCH FOUR IS FIVE MERGES, in work at this writing: 67 JOIN WAIT 1 at
+      `e6f443aee04d07da811d937fe86190e35bd2e670`; 68 the frame's group at `727aff9f828f68114bfa1106abb7686a92cad7c9`;
+      69 the site pages' group at `241a76c762f680b8c8b706d45405cfb1a00518f8`; 70 `lane/look-panels-b-2026-12-15` at
+      `ccdcb8912f2a6f8e180fbc853973540d6da1146e`; 71, last, `lane/look-panels-2026-12-14` at
+      `e1867bcc986826eedd0922457ad27a490785ae32`, never that lane's newer tip.
+    - (c) THE CHAIR'S WORD ON THE JOINER'S STOP AT THE FRAME'S MERGE (17:09 UTC, under T-42 point 5 (a)). On the
+      merged tree the kill list counts boxShadow above its 59 and borderRadius above its 77 by THE FRAME'S OWN LINES
+      (`WizardOutputToolbar.jsx`, `DraftActions.jsx`). THE MERGE IS TAKEN WITH THE RISE LISTED AND NO CEILING IS
+      RAISED: `tests/design/deepCraftKillList.test.js` stands red by name with both figures at the batch's tip,
+      carried for the one signing, until the frame's builder brings its counted lines down at its close (the draft
+      actions' RESUME PLAN point 3 (f)). A rise that is not the frame's own lines is a STOP. Every other count keeps
+      the rule: a figure above both sides stops for the chair's word.
+    - (d) RULED FOR ALL THREE JOINERS (17:09 UTC): the folder's binding run may be made with ONE WORKER from the
+      start. It is the same run: every case, none changed, skipped or given more time. A red in it stops the batch. No
+      third run. JOIN WAIT 1 met one case beyond its two at its time limit under the folder's load, green alone at
+      base and tip: recorded by label, nobody's to change.
+    - (e) THE FRAME'S JOINER pushed its batch three made again at `727aff9f828f68114bfa1106abb7686a92cad7c9`, its
+      STATE above it. Reds it names and does not cure: `tests/ui/frameFloatingPanel.test.jsx` (three cases) and
+      `e2e/draft-bar-pin.spec.js` (both the draft actions' unit (d)); one case of `tests/ui/dossierBookmarks.test.jsx`
+      (red on the ground's older tip alone; DOSSIER GROUND 8 reads it at G0). The frame's joiner and the site pages'
+      joiner are each in a binding run at this writing.
+    - (f) WHAT THE CHAIR'S TRIAL MERGES MET, for the joiners: facts, not orders beyond the rulings they hold.
+      `SettlementDetail.jsx` at 601 counted lines against the hook's 600 (two lines of the settled hunk joined; NO
+      SIZE CEILING RAISED). At the panels' merge `OutputContainer.jsx` declares one name twice beside a hunk, which
+      git does not flag and which does not parse: the frame's property is kept. `organic/proving/PeopleRoll.jsx` is
+      deleted in the tree and changed by the panels' lane in one line. `organic/dossierBar.css`, where S1 meets the
+      ground: two places, both sides kept. `src/config/pageBackgrounds.js`: ONE row keyed gallery, holding the frame,
+      the list and the hub. `tests/lint/lucideTotality.test.js`'s roster, where the card's removal meets the join: the
+      card's file leaves it, and `OutputContainer.jsx` stands in it only if the merged file still imports the icons
+      directly (on the chair's build it does not). The kill list's counted lines, where the panels' lane meets the
+      join: measured on the merged tree, never above both sides.
+  - 6. THE CHAIR'S OWN BUILD, AND WHAT IT SHOWED HIM. The scratch clone (never pushed) holds the join's batch three
+    with groups C and D and, merged by the chair: the ground at `cafdc61adf94c3b3ce831cc23e16606bb726e6e8`, the draft
+    actions at `b8a4001ce641ea0e111e0c905a35d0b5bd969247`, the frame's words at
+    `0aae7c9e0ad1d141f6d66121394bc82b8a69bc82`, the card's removal at `ec04c76161d9fd60dd05690d74c9bb4f4b73a164`, the
+    panels at `580978f9b6b5efdd775c69a39624bddf719d0314`, the Gallery at `eee66a9b97a625a148a208dd73fd0a98c74005da`,
+    Create's first screen at `65729818b84c9bbcd00a696f9b9ba38c54a358c7`. Both of its builds exit 0 (18:01 UTC).
+    - (a) SHOWN TO HIM, by the minute (UTC): 16:31 the pass on the actions and the card, old beside new; 17:10 the
+      save as a line and the made draft's page without "Back" and the card (sketches); 17:14 four sketches of his
+      Gallery idea; 17:17 and 17:22 the two folds, the second with the mark right; 17:39 the Gallery's list at 1,440
+      and 390, a hub, and one settlement's page as a visitor meets it (BUILT pages); 17:42 the saved bar as built, old
+      beside new; 18:07 a saved page and a made draft at 1,440 on the newest build.
+    - (b) FAULTS NAMED TO HIM ON THE BUILT GALLERY: the folds' sideways marks; "1 comments"; on the list's card the
+      "Share" drops to a line of its own; that control only copies a link; a town and a village share one stock
+      picture. On one settlement's page, which is still the old form: the bar's soft edge runs over the comments'
+      column, the box is cut at the left, and "How it was made" stands boxed on a white strip.
+    - (c) SEEN AT 18:04 UTC ON THE NEWEST BUILD, at 1,440 by 900, at rest. BUILT AND STANDING: the box under the bar's
+      level; the card gone; the saved bar without its steps and its way back, the name first; the new words on the
+      actions. FAULTS: the name 32 px left of the search line (2 (h)); on a saved page the dark's lower left end and
+      its fringe lie over the box's top right corner, and a thin rule crosses the word at the right end of the box's
+      first line and shows again as a stub beyond the sheet's right side; the box stands 10 px under the bar's foot on
+      a made draft and 2 px above it on a saved page; on a made draft the box's top edge reads as one straight line.
+      C3 as ordered to DOSSIER GROUND 8: the bar's layer over the box's ground; no pixel of more than 2 in 100 dark on
+      a word or control of the box; the box's first rule on the search line's rule within 1 px on both faces (for
+      which it may change in `organic/DossierRail.jsx` the one named value and what the measuring reads, and nothing
+      else of that file); the box's own top edge wandering as its other edges do; no rule of the bar or the sheet
+      across the box or beyond the sheet's sides. NOT YET BUILT, and said so to him: "Back" off the made draft's bar,
+      the save as a plain line, the actions in the links' pitch with the help mark, "Top", the folds.
+  - 7. THE ORDERS BY MESSAGE SINCE X-3. Each binds as sent. Those to the frame's builders and the one to the panels'
+    builder on the fold's mark stand letter for letter in `orders/` beside this file, each named by the minute it was
+    SENT and its seat: `ORDER-1643-DRAFT-ACTIONS-6`, `ORDER-1653-NEXT-STEPS-1`, `ORDER-1653-DRAFT-ACTIONS-6`,
+    `ORDER-1653-FRAME-WORDS-1`, `ORDER-1709-DRAFT-ACTIONS-6`, `ORDER-1709-FRAME-WORDS-1`, `ORDER-1734-FRAME-WORDS-1`,
+    `ORDER-1734-LOOK-PANELS-6`, `ORDER-1735-DRAFT-ACTIONS-6`, `ORDER-1735-NEXT-STEPS-2`, `ORDER-1742-DRAFT-ACTIONS-6`,
+    `ORDER-1809-DRAFT-ACTIONS-7`. The four seats whose seating message was their start file have it in `prompts/`
+    (`START-FRAME-WORDS-1.txt`, `START-NEXT-STEPS-1.txt`, `START-NEXT-STEPS-2.txt`, `START-BOX-FOLDS-1.txt`). The
+    rulings to the joiners are point 5 in prose and stand in no other file.
+  - 8. THE CHAIR'S OWN ERRORS SINCE X-3 (rule 18), each corrected to the owner by name where it had been said to him.
+    - (a) The fold's mark was first sketched sideways for a folded part. His (h) caught it; the next sketch and the
+      ruling carry the pair (2 (f)).
+    - (b) It told him that edit mode's verbs in the box were not started. Unit 2b was built at
+      `32786caff531275e3f1be232b7ff36372d19d417`; what remains is their drawing in S3's form.
+    - (c) It told him the Compendium's pictures were not built: a misreading of that lane's unit 7, which is a check,
+      old beside new. The Compendium's look is built.
+    - (d) At 17:09 UTC it named an older sha of the frame's group to the join's joiner. The joiner stopped rightly;
+      corrected at 17:17 UTC (5 (b) holds the right one).
+    - (e) Its order that "Share with your players" move into Actions was struck by the owner before any builder built
+      it.
+    - (f) W2's hint as first ordered said the control returns to the form: false, proved so from the code by FRAME
+      WORDS 1. W7 as ordered rested on a proof that failed. Neither was built as ordered.
+    - (g) RULE 29: several of its message labels ran one to five minutes ahead of the sending. The true minutes are
+      the `orders/` files' names.
+    - (h) The seating message of FRAME WORDS 1 as sent holds four characters outside the record's plain set (one
+      middle dot and three ellipses, in product strings it quotes). The record's copies print them as "[middle dot]"
+      and "[ellipsis]".
+    - (i) The start files of FRAME WORDS 1 and NEXT STEPS 1 were promised on the record within the hour of their
+      seating and stand there only with this entry.
+  - 9. OWED, in this order.
+    - (a) THE VISITOR'S PAGE'S ORDER (2 (k)), after his word on the sketch.
+    - (b) LOOK PANELS 7 (security class): the share's panel's look, by guarantee; the sheet form's pair and the two
+      listed marks (4 (g)); the fault at 390; the sheet's "Close"; the pictures. The chair reads LOOK PANELS 6's five
+      pushes line by line first.
+    - (c) THE TIPS TO THE FRAME'S JOINER when its run ends: the ground's lane as DOSSIER GROUND 8's G0 and G1 leave
+      it, the draft actions' as DRAFT ACTIONS 7's S0 leaves it, the card's removal at NEXT STEPS 2's close, the folds
+      at BOX FOLDS 1's close. TO THE SITE PAGES' JOINER: the Gallery at `eee66a9b97a625a148a208dd73fd0a98c74005da` and
+      Create's first screen at `86772da5ce707e445702546133aed3b2ae39d46a`.
+    - (d) THE STRICT PASS'S UNITS for the prices' page and the Compendium, when the join's batch four stands; the
+      prices' page's money lines are ruled to the letter first.
+    - (e) SITE-PAGE LANDING 11; SITE-PAGE COMPENDIUM 15; the type floor's lane; the Guide's page; the plans' wording.
+    - (f) Once the card's removal stands in the frame's join: the draft actions' lane removes `draftActionsLead.js`
+      and its hosts.
+    - (g) Then the rest of N-145, in his order.
+  - 10. THE TIPS, each read by name in the step that wrote this entry.
+
+| seat | lane | tip read by name at 18:17 UTC |
+|---|---|---|
+| FIFTH JOIN 14 | `lane/fifth-join-2026-12-13` | `395ab804fee05a828b779b48cb49bf95950a0896` |
+| FIFTH JOIN C 2 | `lane/fifth-join-c-2026-12-15` | `d82f84c79701c582d778103cfabab83d245c33f7` |
+| FIFTH JOIN D 2 | `lane/fifth-join-d-2026-12-15` | `241a76c762f680b8c8b706d45405cfb1a00518f8` |
+| JOIN WAIT 1 (closed) | `lane/join-wait-2026-12-15` | `5c68fba8423f583c591dbb519b409b55a1d7c756` |
+| DOSSIER GROUND 8 | `lane/dossier-ground-2026-12-14` | `cafdc61adf94c3b3ce831cc23e16606bb726e6e8` |
+| DRAFT ACTIONS 7 | `lane/draft-actions-2026-12-15` | `b8a4001ce641ea0e111e0c905a35d0b5bd969247` |
+| FRAME WORDS 1 (built) | `lane/frame-words-2026-12-15` | `f93b55df335c5be83b5d71ef1ef26d57b4908368` |
+| NEXT STEPS 2 | `lane/next-steps-2026-12-15` | `ec04c76161d9fd60dd05690d74c9bb4f4b73a164` |
+| BOX FOLDS 1 | `lane/box-folds-2026-12-15` | `0daadd81356605ebc9151697d4c6b31e97ad1c9b` |
+| LOOK PANELS B 5 (closed) | `lane/look-panels-b-2026-12-15` | `ccdcb8912f2a6f8e180fbc853973540d6da1146e` |
+| LOOK PANELS 6 (closed) | `lane/look-panels-2026-12-14` | `a9d3ed3ef4aac171f9a02f4173d0e4a07ba081ed` |
+| SITE-PAGE CREATE FIRST 9 (built) | `lane/site-page-create-first-2026-12-08` | `86772da5ce707e445702546133aed3b2ae39d46a` |
+| SITE-PAGE GALLERY 11 | `lane/site-page-gallery-2026-12-08` | `8b498e8be4c9f743cdab6009f93e057187489e86` |
+
+  - 11. WHAT THE CHAIR CHANGED THAT IT DID NOT MAKE: nothing. The chair pushed nothing but its record.

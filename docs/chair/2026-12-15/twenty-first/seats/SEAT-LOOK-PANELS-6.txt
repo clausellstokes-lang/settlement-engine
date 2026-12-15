@@ -1,0 +1,90 @@
+SEATING MESSAGE: LOOK PANELS 6, a builder (SECURITY CLASS) seat of the TWENTY-FIRST chair of the settlement-engine
+program (repository clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (X-1 stands there). WHERE
+   THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: `lane/look-panels-2026-12-14` stands at `e1867bcc986826eedd0922457ad27a490785ae32`, read by name
+   at seating. Read it by name yourself before anything else, and check your checkout against it letter for letter. If
+   the lane's tip differs, stop and say so, WITH ONE EXCEPTION: a tip that lies beyond the expected one by commits of
+   your predecessor's that change its STATE file alone is not a stop: fast-forward to it and say so in your first
+   message.
+2. YOUR BRANCH: `lane/look-panels-2026-12-14`, and no other. You are its one writer. Push only by the explicit refspec
+   `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`, from the repository's own checkout, where the hook
+   runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is newer. Never
+   master, never a forced push, never --no-verify, never an equal head. Your session's default instructions may name
+   another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `15b84bfc42d00b734c9734ce0cdf56dac9f2d908`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, in this chair's own folder on the same record,
+   `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`: five changes to how the first is read, which say what
+   point 0 says and bind the same way.
+4. YOUR START FILE: `docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` on the record at the sha of point 3.
+   READ IT WHOLE FROM THERE, after COMMON and before anything else: `git fetch origin
+   +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08` then `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt`. Its sha256, by `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt | sha256sum`, is
+   `53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`: if yours differs, stop and say so. Its first
+   paragraph ends "d seat's lane at its tip; BY POINTER; written 08:55 UTC on 2026-12-15)".
+5. NEWER THAN YOUR START FILE: YOU SUCCEED LOOK PANELS 5, which closed at your lane's tip (its close is the commit
+   your tip names). It succeeded LOOK PANELS 4 and LOOK PANELS 3, whose start file is
+   `prompts/START-LOOK-PANELS-3.txt`: by `prompts/START-SUCCESSOR.txt` it is yours too, with the files it points to.
+   T-49 (its points 12 and 13), T-50 point 3 (b), and T-52 point 2 (c), (q), (r), (z), (av) and point 4 (b) brief you;
+   your lane's STATE and its RESUME PLAN are current at the tip. BUILT BY YOUR PREDECESSOR, READ BY THE CHAIR LINE BY
+   LINE AND ACCEPTED, NOT BUILT AGAIN: the card of a regeneration's changes (P5-1), the badge (P5-2, three captures
+   taken again once by the chair's ruling of 15:50 UTC), the pill (P5-3); and with them its choices: the card's nine
+   section hues made one rubric, the printed words Dismiss (the card) and Remove (the badge, outside the map's gate),
+   the badge's inks by tone, the pill keeping its caller's ink and dropping its ground. YOUR LANE'S CLOSE IS NAMED TO
+   THE JOIN ITSELF (batch four, its last merge): you merge no join. YOUR LIST, IN THIS ORDER, each pushed alone the
+   moment its gates pass, with one line to the chair holding the full sha: the disclosure; the empty state; the bottom
+   sheet; the stat; the share's panel; the fault at 390 on the Library's campaign folder head
+   (`src/components/settlements/CampaignFolder.jsx`; listed by your predecessors, not a stop); then the pictures your
+   STATE lists (the new form only, Home's two badges among them), for your own eye and your STATE's table in words
+   (the chair takes the owner's pictures on its own joined build). THE RULING OF 15:50 UTC, written whole in your
+   STATE (P5-2), BINDS THE DISCLOSURE AND THE BOTTOM SHEET: by its point (2) a stored capture of that part's own form
+   is taken again ONCE when its unit changes it, on the proof worded there, each difference named in the push's line,
+   and anything else is a STOP; by its point (3) the old form is kept inside no part by an option. The first paint's
+   cure is NOT tried again: its figures stand listed to the one signing. A settlement's page is outside the word pass:
+   no word of yours moves. THE SHARE'S PANEL IS PRESENTATION ALONE: nothing of what a share shows, withholds or says
+   moves; no file that composes a shared, a public or a players' page is opened; a line that says what a share shows
+   is a HELD line and is not yours to change; every line a maker reads there is listed first and shown after exactly
+   as before; the two security cases that name `ShareToGallery` are run by name before and after and never re-aimed. A
+   case on the Gallery's lane reads three of that panel's lines as they stand; it meets your work at the join, and it
+   stays green if no letter moves. THE DEVICES' COUNTER (T-52 point 2 (r)): your lane goes to the join itself, LAST,
+   and a line of the counter that rises there holds that merge. Measure the counter on your own tree after each unit
+   and list its figures in STATE for the join's seat; raise no ceiling. THE CHAIR READS EACH PUSH ITSELF, added lines,
+   BEFORE IT NAMES IT TO A JOINER.
+6. BESIDE YOU: On branches of their own, none of them yours: the three joiners, FIFTH JOIN 14
+   (`lane/fifth-join-2026-12-13`: the join itself), FIFTH JOIN C 2 (`lane/fifth-join-c-2026-12-15`: the frame) and
+   FIFTH JOIN D 2 (`lane/fifth-join-d-2026-12-15`: the site's pages); JOIN WAIT 1 (`lane/join-wait-2026-12-15`: two
+   cases' wait); DOSSIER GROUND 7 (`lane/dossier-ground-2026-12-14`: the dark bar's edge); DRAFT ACTIONS 6
+   (`lane/draft-actions-2026-12-15`: the frame's form); FRAME WORDS 1 (`lane/frame-words-2026-12-15`: the words of the
+   box's actions); NEXT STEPS 1 (`lane/next-steps-2026-12-15`: the corner card of next steps); LOOK PANELS 6
+   (`lane/look-panels-2026-12-14`: the shared parts); SITE-PAGE GALLERY 10 (`lane/site-page-gallery-2026-12-08`: the
+   Gallery's hubs); the other site pages' builders as places free. Every other lane of the program waits on the
+   owner's order (T-49 point 12 (b)). None writes to your lane. You write to none and message none but the chair.
+6b. BY GUARANTEE (SECURITY CLASS): your rows are on the record by a label and a word, and nothing of where. This
+message carries no particular of any find. A message with particulars goes into no file, and a pushed file says WHAT
+is guaranteed, never HOW a reader could see a withheld thing.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message, and in a second that your start file's
+   sha256 matched.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

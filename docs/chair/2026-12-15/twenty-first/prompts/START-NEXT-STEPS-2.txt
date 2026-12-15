@@ -1,0 +1,49 @@
+NEXT STEPS 2's START FILE (a builder of the twenty-first chair; the text of point 5 of its seating message after the
+words that open it, letter for letter; the seating message stands whole in `seats/SEAT-NEXT-STEPS-2.txt`; written
+18:19 UTC on 2026-12-15)
+
+THE OWNER'S WORD of 2026-12-15, in the chair's chat, word for word: "oh is the so and so is ready card only have that
+one card? it use to be a series of pop up cards. if it si just the one card, remove that pop up entirely". THE FACT HE
+ASKED FOR, measured by the chair on its own build of the joined site: for nearly every reader the corner card of next
+steps prints "1 of 1", and its one step only leads to the save in the box's Actions. YOUR UNIT IS ITS REMOVAL, WHOLE,
+AT EVERY WIDTH. Your predecessor NEXT STEPS 1 built another form of the card in its own tree, pushed nothing and is
+closed: nothing of that form is on any branch, and you build none of it. READ FIRST, after COMMON: X-2 and every newer
+entry of the chair's file `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` (the frame as the owner
+is re-forming it). YOU MAKE NO TABLE AND SET NO SECOND PEN: the chair has ruled every line below; you build the
+ruling. A line below that you cannot prove true from the code as it stands is NOT built: say which, in one line. (a)
+THE BASE on your new lane (npm ci; the three gates). (b) RED FIRST: one new case file under `tests/components` (name
+it by the folder's habit): on a made draft, in each of three states (signed out; signed in and not saved; signed in
+and saved), nothing with the card's spoken name is in the page, at a wide and at a narrow container; and no file under
+`src` imports the card's module. Red on your base. (c) R1, THE CARD IS NOT MOUNTED AND ITS FILES LEAVE: `src/App.jsx`
+loses the card's lazy import and its mount; `src/components/PostGenCoach.jsx` is deleted;
+`src/components/generate/nextSteps.js` is deleted if nothing else imports it (prove it; if something does, it stays
+and you say what). (d) R2, WHAT THE CARD ALONE FED LEAVES WITH IT, EACH ON PROOF THAT NO OTHER IMPORT OR CASE NAMES
+IT: its host `wizard-postgen` in `src/domain/display/guidanceRegistry.js`, its keys of `src/copy/en.js`
+(`guidance.wizardNextSteps` and the card's own), its memory key of where it was dropped. What something else still
+reads STAYS and is listed. The floating card's hook and the feedback widget are not re-formed. (e) R3, LEFT STANDING
+AND LISTED FOR THE FRAME'S BUILDER: `src/components/generate/draftActionsLead.js` and its hosts in the box (the card
+was its one caller; DRAFT ACTIONS removes them later, on the chair's word). (f) R4, NOT BUILT BY YOU, WRITTEN DOWN:
+the card's condition for its share step (`canShareNow` and what feeds it) and that step's press, quoted with file and
+line from your base into your STATE and your first push line: DRAFT ACTIONS builds the made draft's line "Share" on
+them. (g) R5, THE TESTS, UNDER THE CHAIR'S SIGNATURE GIVEN HERE (N-96) FOR THIS REMOVAL AND NOTHING ELSE: the card's
+own two files (`tests/components/postGenCoach.test.jsx`, `tests/components/wizardNextSteps.test.js`) are RETIRED,
+replaced by (b); a walker, census or register that holds a row for the card loses THAT ROW ALONE, and a number that
+falls is banked, never left loose; a case elsewhere that mounts or names the card is re-aimed at what still stands or
+retired BY NAME in your push line. Seventeen files under `tests` name the card or its builder at your base:
+`tests/build/vendorPdfLazy.test.js`; under `tests/components`: `appShellResilience.test.jsx`,
+`doorsWorksRows.test.jsx`, `postGenCoach.test.jsx`, `realmDoorPitch.test.jsx`, `routeErrorTitleContract.test.jsx`,
+`wizardNextSteps.test.js`; `tests/config/tierFacts.contract.test.js`; `tests/domain/guidanceRegistry.walker.test.js`;
+`tests/helpers/doorSites/works.js`; under `tests/lint`: `bottomAnchoredChrome.walker.test.js`,
+`guidanceOrigin.walker.test.js`, `lucideTotality.test.js`, `presumedThings.widened.register.json`,
+`uiA11yContract.walker.test.js`; `tests/store/guidancePageOrigin.test.js`; `tests/store/phantomQuota.test.js`. Search
+again yourself: this list is the chair's reading, not a proof. A case that guards something the card DID for the
+reader beyond showing itself (the full Library's refusal, a paid door's pitch, a plan's fact) is NOT retired on your
+judgement: say what it guarded and where that now stands, and re-aim it there; if it stands nowhere, STOP. NO GUARD IS
+WEAKENED, NO CEILING RAISED, NO TEST SKIPPED. A red you cannot place is a STOP. A red under `tests/security` is a STOP
+by its label alone. (h) R6, NOT TOUCHED: `src/components/pricing/PricingMomentCard.jsx` (the plans' card that takes
+the same corner after a save), the first dossier's callouts, the box, the bar, any control's word. (i) A DELETION IS
+MADE PLAINLY, AS ITS OWN STEP, by `git rm`. If your session's own permission check refuses a command, COMMON point 1
+holds: you try nothing in its place, and you say which command was refused, word for word. (j) THE CLOSE: the files
+you changed and deleted by name, `tests/lint` and `tests/design` whole beside the join's own reds, the first paint
+(say the three figures beside your base's), two pictures for your own eye (1,440 and 390: a made draft with no card),
+then `NEXT STEPS 2 BUILT <full sha>` or `NEXT STEPS 2 STOP <where>`.

@@ -1,0 +1,66 @@
+FRAME WORDS 1's START FILE (a builder of the twenty-first chair; the text of point 5 of its seating message after the
+words that open it, letter for letter; the seating message stands whole in `seats/SEAT-FRAME-WORDS-1.txt`; written
+18:19 UTC on 2026-12-15)
+
+THE OWNER'S WORD of 2026-12-15, in the chair's chat, word for word but for one name: "apply that [the maker's] pass on
+the actions section... because one of those options is looking crowded adn cutting into view with the dossier. ALso
+apply the [the maker's] pass to teh pop up card on teh next to steps." The pass he names is the strict pass (T-48
+point 3 and T-49 points 3 to 5 of the twentieth chair's file;
+`docs/chair/2026-12-14/twentieth/prompts/START-STRICT-PASS.txt`). BY THIS WORD THE PASS NOW REACHES TWO PLACES OF A
+SETTLEMENT'S PAGE AND NO OTHER: the actions of the bookmarks' box, and the corner card of next steps. Section A 2 of
+START-STRICT-PASS.txt stands for every other part of a settlement's page. READ FIRST, after COMMON:
+`docs/chair/2026-12-14/twentieth/prompts/START-STRICT-PASS.txt` sections C (the two tests), E (what a page leaves out)
+and H 16 (how a pin of words moves: with its string, in the same commit, red first, never deleted, a guard never
+weakened, a ceiling never raised); and X-2 of the chair's file
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` (the frame as the owner is re-forming it). YOU MAKE
+NO TABLE AND SET NO SECOND PEN: the chair has ruled every line below and shown the owner old beside new; you build the
+ruling. A line below that you cannot prove true from the code as it stands is NOT built: say which, in one line. YOUR
+UNIT IS THE WORDS OF THE BOX'S ACTIONS, AND STRINGS ALONE. HOW A LINE, ITS NOTE AND ITS HELP MARK ARE DRAWN IS DRAFT
+ACTIONS' (unit S3) AND NOT YOURS: you change a string where it lives today (a label, a hint, a hover title, a key of
+`src/copy/en.js`) and no markup, no style and no condition. (a) THE BASE on your new lane (npm ci; the three gates).
+(b) THE RULED LINES, each built red first, pushed as one commit or as few as the gates allow, with one line to the
+chair holding the full sha and the list of moved pins, old beside new: W1. `dossierExport.buySaved.cta`: "Unlock all
+exports for this settlement" becomes "Unlock exports". The purchase dialog's own title (`dialogTitle`) and its
+`subline` DO NOT CHANGE BY ONE LETTER: the scope, the one-time term and the price stay there, where the owner put the
+price on 2026-11-09. A hover title that only repeats the control's label goes. W2. `NewDraft`
+(`src/components/generate/WizardOutputToolbar.jsx`): "New Draft" becomes "Start over"; its hint "The current draft is
+cleared." becomes "Back to the form. The current draft is discarded." W3. `ForgeAgain` (same file): its words and its
+spoken name stay; its hint "The current draft is discarded." becomes "The same choices, a new draft. The current draft
+is discarded." W4. `src/components/settlement/NextActionRail.jsx`: "Session Mode" becomes "Session mode"; its hint
+becomes "Shows this dossier for play at the table." W5. The same file's edit rung: "Edit Dossier", "Edit (correction)"
+and "Edit (Cartographer)" each become "Edit dossier": one name for the act, whoever looks. Its hints: where the reader
+can edit a draft, "Edited NPCs are kept when NPCs are regenerated." (PROVE IT from the code first; if it is not so,
+the hint goes and you say so); where the reader edits a canon settlement, "A correction outside the timeline."; where
+the reader's plan does not hold the edit, the hint stays the plan's name as today. W6. THE AI'S ACT HAS ONE NAME (T-49
+point 4 (c)): `ai.polishCta` "Polish with AI" becomes "Narrate with AI"; `ai.regenerateCta` "Regenerate narrative"
+becomes "Narrate again"; `ai.regenerateHint` loses its last four words and reads "{cost} credits [middle dot] replaces
+the current prose" (the middle dot as today). Edit mode's two verbs in the box (as DRAFT ACTIONS' unit 2b left them at
+your base): "Generate Narrative" becomes "Narrate with AI" and "Regenerate" becomes "Narrate again", each with its
+cost as today; their two waits ("Weaving[ellipsis]", "Regenerating[ellipsis]") become "Narrating[ellipsis]" where no
+progress words stand. THE WORD AI STAYS ON THE FIRST CONTROL: it is not struck anywhere. W7. `export.primaryCta`
+"Export Dossier" becomes "Export PDF" ON ONE PROOF: every file the saved page's export sheet can hand the reader is a
+PDF. If it is not so, build nothing of W7 and say what the sheet hands. The made draft's "Export PDF" stays; its hover
+title "PDF without saving" becomes the hint "Exports this draft without saving it." W8. "Edit Gallery Listing" becomes
+"Edit Gallery listing". "Share to Gallery" stays, and its hint stays whole but for one capital: "Publish this dossier
+to the public Gallery, or manage its listing." That hint says what a share shows: a held kind, ruled here; no other
+letter of it moves. W9. `errors.libraryFull` "Your library is full. Free a slot or upgrade." becomes "The Library is
+full. Delete a saved settlement or change your plan." ON ONE PROOF: the code as it stands gives some plan more room
+for saved settlements than the free plan has. If it does not, the line is "The Library is full. Delete a saved
+settlement to save this one." W10. KEPT, each tested by the two tests and not changed: "Save to Library", "Saving...",
+"Saved to Library", "Save with a free account" with "Saves once you sign in.", "Buy this dossier" with "One-time, no
+account needed.", "How it was made", "Forge again", "Share to Gallery", the heading "Actions", and the product's one
+phrase for a control that waits for launch. (c) WHERE ELSE THE SAME WORDS STAND: the Guide names a control exactly as
+its page prints it, and a guard holds the two equal (T-49 point 3 (j)): where `src/components/HowToUse.jsx` or a file
+under `src/components/howto/` NAMES one of the controls above, the name follows, AND NO OTHER WORD OF THE GUIDE MOVES.
+The look's sample rail (`src/components/organic/samples/look/LookRail.jsx`) follows where it prints these controls.
+ANY OTHER PLACE on a settlement's page that prints one of the old words (the session's own screen, a dialog, the dark
+bar) IS LISTED FOR THE CHAIR WITH ITS FILE AND LINE AND NOT CHANGED. (d) THE PINS: a test that pins one of these
+strings moves with it, in the same commit, UNDER THE CHAIR'S SIGNATURE GIVEN HERE (N-96) for these strings and no
+other; each is named old beside new in your push line. `tests/lint/appVoice.walker.test.js` stays green and its
+register only shrinks. A red that is not a pin of these strings is a STOP. Nothing under `tests/security`. (e) THE
+CLOSE: the files you touched by name, `tests/lint` and `tests/design` whole beside the join's own reds, the first
+paint, the list of places of (c), then `FRAME WORDS 1 BUILT <full sha>` or `FRAME WORDS 1 STOP <where>`. Pictures are
+the chair's: it takes the owner's on its own build. NOT YOURS: the corner card and
+`src/components/generate/nextSteps.js` (NEXT STEPS 1's); any markup, style or condition; the launch phrase's short
+form in the box and the help mark (DRAFT ACTIONS'); the purchase's dialogs; the plans' card that takes the corner
+after a save; every held kind but W8, which is ruled above.

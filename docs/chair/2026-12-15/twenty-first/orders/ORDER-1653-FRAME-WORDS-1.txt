@@ -1,0 +1,20 @@
+ORDER BY MESSAGE TO FRAME WORDS 1, AS SENT at 16:53 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FRAME WORDS 1, 16:58 UTC on 2026-12-15. THREE CHANGES TO YOUR
+RULED LINES, after the owner's new word (he has struck the gold save button, the draft bar's "Back" and the corner
+card). Build the rest as seated. (1) W10 CHANGES IN ONE PLACE: the pair "Save with a free account" with "Saves once
+you sign in." IS NO LONGER KEPT, AND IT IS NOT YOURS: the signed-out save becomes the line "Save to Library" with the
+hint "Saves once you sign in. A free account is enough.", built by DRAFT ACTIONS 6 in
+src/components/generate/SaveToLibraryButton.jsx with its form. TOUCH NOTHING IN THAT FILE'S SIGNED-OUT BRANCH and do
+not remove the key save.signupButton: list it in your close if no caller is left at your tip. (2) W3 AND W2, ONE WORD
+FOR ONE THING: Create's own close-out calls the reader's choices "Your settings" (WizardCloseout.jsx), so W3's hint
+reads "The same settings, a new draft. The current draft is discarded." AND W2's hint reads "Back to the start of
+Create. The current draft is discarded." PROVE W2's FROM THE CODE FIRST (GenerateWizard.jsx: what the exit of kind new
+does); if it is not true as worded, say what is true and build no hint for W2. A new line "Change settings" (the draft
+bar's "Back", moved into the box) is DRAFT ACTIONS' to add, words and all: not yours. (3) THE CORNER CARD IS BEING
+REMOVED by NEXT STEPS 1: where your point (c) would have followed a word into the card or into nextSteps.js, there is
+nothing to follow; W9's key errors.libraryFull is still yours and still printed by the save's own error. If you have
+already pushed W2 or W3 with the older hints, change them in a commit of their own and say so. Say in your next line
+that you hold this message. It asks nothing.

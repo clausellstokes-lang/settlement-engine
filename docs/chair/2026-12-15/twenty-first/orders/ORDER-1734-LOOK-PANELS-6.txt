@@ -1,0 +1,22 @@
+ORDER BY MESSAGE TO LOOK PANELS 6, AS SENT at 17:34 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LOOK PANELS 6, 17:34 UTC on 2026-12-15. P6-1
+(`c22af7a7573c696bed9da13b756e0ac493195f21`) AND P6-2 (`845a20c106f2a68e5ceaffac9b8375f029c49dea`) ARE HELD AS PUSHED;
+the chair reads their added lines before it names the lane to a merger. Your signing of the roster's row for the empty
+state stands unless the chair strikes it. ONE SMALL UNIT ADDED, P6-1b, AFTER THE UNIT YOU ARE ON AND BEFORE THE NEXT:
+THE FOLD'S MARK IS ONE ACROSS THE SITE. THE OWNER'S WORD of 2026-12-15, shown a fold whose folded mark pointed
+sideways, word for word: "um, should hte collaped tringle be point up, the picture shows them point to the side". THE
+CHAIR'S RULING, told to him and his to strike: the mark is an up-and-down pair and NEVER SIDEWAYS, and it is the pair
+the dossier's own section heads draw (`src/styles/organicDevices.css`, the rule of `.lk-secfold__summary::after` and
+its open form): the triangle that points UP while the part is open, the triangle that points DOWN while it is folded.
+In `src/components/primitives/Disclosure.jsx` the folded mark is the sideways triangle today: it becomes that pair, in
+the mark's own size and ink as you left them, built so that ONE place turns the pair if the owner turns it. RED FIRST
+by your guard `lookPanelsDisclosure` (one arm: the folded mark is not the sideways triangle; the open and folded marks
+are the section heads' pair); the one capture taken again under the same ruling as before, proved the same way (text
+nodes differ in the mark alone); a pin of the old glyph moves with it in the same commit, named old beside new.
+NOTHING ELSE of the part changes; no word moves. If any other part of the kit or of `src/components` draws a sideways
+triangle as a FOLD's mark, LIST it by file and line in STATE and change none: the chair rules each. If this costs more
+than a small unit, STOP with the measure and go on with your list. Say in your next line that you hold this message.
+It asks nothing else.

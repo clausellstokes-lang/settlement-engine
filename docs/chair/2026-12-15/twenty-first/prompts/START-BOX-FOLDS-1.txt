@@ -1,0 +1,46 @@
+BOX FOLDS 1's START FILE (a builder of the twenty-first chair; the text of point 5 of its seating message after the
+words that open it, letter for letter; the seating message stands whole in `seats/SEAT-BOX-FOLDS-1.txt`; written 18:19
+UTC on 2026-12-15)
+
+THE OWNER'S WORDS of 2026-12-15, in the chair's chat, word for word: "make top and action collapsable with and upside
+down triangle on the right side of the bookmark"; and, shown a sketch whose folded mark pointed sideways: "um, should
+hte collaped tringle be point up, the picture shows them point to the side". THE CHAIR'S RULING, told to him and his
+to strike: the mark is an up-and-down pair and never sideways, and it is used THE WAY ROUND THE DOSSIER'S OWN SECTION
+HEADS USE IT, so that two folds an inch apart do not contradict each other. A struck line reaches you by message. READ
+FIRST, after COMMON: X-2 and every newer entry of the chair's file
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` (the frame as the owner is re-forming it). YOU MAKE
+NO TABLE AND SET NO SECOND PEN: the chair has ruled every line below; you build the ruling. A line below that you
+cannot prove true from the code as it stands is NOT built: say which, in one line. YOUR UNIT IS THE FOLDS OF THE
+BOOKMARKS' BOX: `src/components/organic/DossierRail.jsx`, `src/components/organic/dossierRail.css`, and their tests
+(`tests/ui/dossierRailLive.test.jsx`, the rail's arms of `tests/ui/sectionListLive.test.jsx`, every case of the shut
+ribbon). (a) THE BASE on your new lane (npm ci; the three gates). (b) THE FOLDS AS RULED, red first: F1. THE BOX HAS
+TWO PARTS AND EACH FOLDS BY ITSELF: the sections (the head line "Jump to" and the list under it) and the actions (the
+line "Actions" and the lines under it). Where only one part stands (a visitor's page has no actions; a page with no
+list), that one part folds the same way. F2. THE CONTROL IS THE PART'S OWN LINE, WHOLE: its words ("Jump to",
+"Actions") and the fold mark at the box's right inner edge, in one press target at least 24 px tall with no other
+control inside it; its state is spoken (expanded or not) and its name is its words. THE MARK IS THE ONE THE DOSSIER'S
+OWN SECTION HEADS DRAW (`src/styles/organicDevices.css`, the rule of `.lk-secfold__summary::after` and its open form):
+the triangle that points UP while the part is open, the triangle that points DOWN while it is folded, in the same size
+and ink as there. Never the sideways triangle, never a new glyph. Share the sheet's rule if it can be shared rather
+than copied. THE WAY ROUND IS THE OWNER'S TO STRIKE: build it so that one place turns both of the box's marks. F3.
+FOLDED, a part is its one line and nothing else; the box stays as short as what it holds, the hairline between the two
+parts stays one hairline, and nothing of the sheet moves. F4. "Hide" AND THE SHUT RIBBON GO. The word "Hide" leaves
+the head line. The shut form of the whole box (the ribbon and its layers, its spoken names "Show sections and
+actions", "Show actions", "Show sections", its styles) is no longer reachable and is REMOVED. THE PICTURE FILES UNDER
+`public/brand/ribbon/` AND THEIR ROWS OF THE REGISTER OF SUCH PICTURES ARE NOT DELETED BY YOU (the owner's own
+picture): list them as no longer drawn. If a guard requires a registered picture to be drawn somewhere, STOP and say
+which guard. F5. THE DEVICE'S MEMORY: each part's fold is remembered on the device, open by default; the old key
+`sf:dossier:rail` is read no more (a stored `shut` reads as both parts open); a visitor's page folds the same way and
+reads and writes no key, as today; one guarded read when the box first stands, one guarded write a press. F6. ON THE
+PHONE AND WHEREVER THE RAIL IS THE DOCKED ROW: nothing changes. F7. NOT TOUCHED: the list's entries and the actions'
+lines, their words and their form; the box's spot and its pin; the bar. DRAFT ACTIONS 6 is changing those on its own
+lane now (`DraftActions.jsx`, `editModeVerbs.jsx`, the bar's files, and the rules of `dossierRail.css` for the lines
+and the box's spot): keep your hunks of that sheet to the two head lines, the fold and the ribbon's removal, so the
+two lanes meet cleanly. (c) THE PINS: the cases that pin "Hide", the shut ribbon, its spoken names or the key ARE
+RE-AIMED AT THE RULED FORM UNDER THE CHAIR'S SIGNATURE GIVEN HERE (N-96) for this unit alone, each named old beside
+new in your push line; no guard weakened, no ceiling raised, no test skipped; a red you cannot place is a STOP; a red
+under `tests/security` is a STOP by its label alone. (d) Pictures for your own eye (1,440: both open, each folded,
+both folded; a visitor's page; 390 unchanged) and OLD-NEW.md beside your STATE.md in
+`docs/chair/2026-12-15/twenty-first/box-folds/` on your lane. The chair takes the owner's pictures on its own build of
+the joined site. (e) THE CLOSE: the files you touched by name, `tests/lint` and `tests/design` whole beside the join's
+own reds, the first paint, then `BOX FOLDS 1 BUILT <full sha>` or `BOX FOLDS 1 STOP <where>`.

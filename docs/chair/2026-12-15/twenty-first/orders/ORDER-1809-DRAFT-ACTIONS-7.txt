@@ -1,0 +1,15 @@
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DRAFT ACTIONS 7, 18:10 UTC on 2026-12-15. ONE CHANGE TO S0 OF
+YOUR SEATING MESSAGE, AND IT ASKS NOTHING ELSE. FRAME WORDS 1 pushed one more commit after I seated you and is now
+BUILT at `f93b55df335c5be83b5d71ef1ef26d57b4908368` (one commit on `0aae7c9e0ad1d141f6d66121394bc82b8a69bc82`: the
+hints of "Start over" and "Forge again" as re-ruled, and the share control's one word "Share" in every state with its
+hint and the panel's heading). S0 MERGES `lane/frame-words-2026-12-15` AT `f93b55df335c5be83b5d71ef1ef26d57b4908368`,
+NOT at `0aae7c9e`. If you have already merged `0aae7c9e`, merge `f93b55df` after it, as a second merge, before unit
+(a). I tried the merge of `f93b55df` at your tip `b8a4001c` in a scratch tree at 18:09 UTC: no meeting (git itself
+merges `e2e/edit-mode-verbs-in-the-box.spec.js` and `src/components/organic/DossierRail.jsx`). So the sentence of my
+seating message "the start-over line's hint stays as it is" no longer holds: both hints are FRAME WORDS 1's new words,
+and you still change no word. Three facts it listed for you, none a new unit: (1) the props that fed the old share
+labels (`galleryPublished`) are kept and marked void for your listed state ("Public" as a quiet note once listed,
+RESUME PLAN point 3 (f)); (2) `save.signupButton` is still read by `SaveToLibraryButton.jsx` near its line 149: S3's
+save line stops printing it, as (f) orders; (3) the copy line `galleryPrivacy.a` says "use Share in its header" while
+the control stands in the box: LISTED for the wording's unit, not yours. Say in your next push line which sha of that
+lane you merged.

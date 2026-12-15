@@ -1,0 +1,110 @@
+SEATING MESSAGE: SITE-PAGE GALLERY 10, a builder (SECURITY CLASS) seat of the TWENTY-FIRST chair of the
+settlement-engine program (repository clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (X-1 stands there). WHERE
+   THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: `lane/site-page-gallery-2026-12-08` stands at `4676aabe3bd40ea349656ba4f5dbcbbc937f0b06`, read by
+   name at seating. Read it by name yourself before anything else, and check your checkout against it letter for
+   letter. If the lane's tip differs, stop and say so, WITH ONE EXCEPTION: a tip that lies beyond the expected one by
+   commits of your predecessor's that change its STATE file alone is not a stop: fast-forward to it and say so in your
+   first message.
+2. YOUR BRANCH: `lane/site-page-gallery-2026-12-08`, and no other. You are its one writer. Push only by the explicit
+   refspec `git push origin HEAD:refs/heads/lane/site-page-gallery-2026-12-08`, from the repository's own checkout,
+   where the hook runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is
+   newer. Never master, never a forced push, never --no-verify, never an equal head. Your session's default
+   instructions may name another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `15b84bfc42d00b734c9734ce0cdf56dac9f2d908`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, in this chair's own folder on the same record,
+   `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`: five changes to how the first is read, which say what
+   point 0 says and bind the same way.
+4. YOUR START FILE: `docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` on the record at the sha of point 3.
+   READ IT WHOLE FROM THERE, after COMMON and before anything else: `git fetch origin
+   +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08` then `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt`. Its sha256, by `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt | sha256sum`, is
+   `53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`: if yours differs, stop and say so. Its first
+   paragraph ends "d seat's lane at its tip; BY POINTER; written 08:55 UTC on 2026-12-15)".
+5. NEWER THAN YOUR START FILE: YOU SUCCEED SITE-PAGE GALLERY 9, which closed at your lane's tip (its close is the
+   commit your tip names). Its start file is `prompts/START-SITE-PAGE-GALLERY-8.txt`: by `prompts/START-SUCCESSOR.txt`
+   it is yours too, with the files it points to (`prompts/SITE-LANES-COMMON.txt`, and through it
+   `LOOK-ALL-COMMON.txt`). Your lane's STATE (`docs/chair/2026-12-14/twentieth/site-lanes/gallery/STATE.md` on your
+   lane) and its RESUME PLAN are current at the tip; its point 9 names the one thing left, and it is your unit. THE
+   OWNER'S ORDER GOVERNS YOUR ORDER OF WORK (T-49 point 12 (b)): first the new look built and merged whole, then the
+   wording. The strict pass's unit D is not your unit, and `START-STRICT-PASS.txt` and `STRICT-D-GALLERY.txt` are not
+   read as work. YOU MERGE NO JOIN: the site's pages' joiner (FIFTH JOIN D 2, on `lane/fifth-join-d-2026-12-15`) takes
+   your pushes when the chair names them. BUILT BY YOUR PREDECESSOR, READ BY THE CHAIR AND ACCEPTED, NOT BUILT AGAIN:
+   the dismiss as the page's quiet link printing Dismiss; the six folds (seven when signed in); P2 (under More
+   collections each link prints the value alone); P1 on its proof (the empty Gallery's one line). YOUR UNITS, IN THIS
+   ORDER, each pushed alone the moment its gates pass, with one line to the chair holding the full sha: (a) THE BASE
+   on your lane's tip (npm ci; the three gates; the predecessor's base figures taken by name, N-96 (d)). (b) THE HUBS'
+   FORM (the roadmap's row Take out 2: a part of the look, owed before the page's look can stand joined). THE ACCEPTED
+   FORM IS WRITTEN, AND I ORDER IT AS WRITTEN: `docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md` on your
+   lane, section HUBS, lines 67 to 85 (the three-line proposal, lines 79 to 85), accepted at its line 270; your own
+   STATE's section THE HUBS' FORM, FOR A SUCCESSOR says what it changes on a hub and names the cases that pin the old
+   form. IN SHORT, AND THE WRITTEN FORM GOVERNS WHERE THIS SUMMARY IS SHORTER: a hub
+   (`src/components/gallery/GalleryHubPage.jsx`) becomes the Gallery list's sheet without the search, the switch and
+   the folds; ONE plain link back to the Gallery above the title, printing the product's own string as today; the
+   title, the blurb as the line under it, the count; each listing drawn by the list's own card (`GalleryListCard.jsx`)
+   in the list's two columns; More collections a rubric head over a ruled list of links, P2's words standing; the
+   lines for a hub loading, failed, empty and not found in the notice's form, their words unchanged by one letter,
+   Browse the full gallery the one way onward; Load more plain; the hub on the Gallery's outline at the working width
+   through the scoped entry of `pageBackgrounds.js`; no size, color or spacing set inline on the hub; no run of the
+   hub's own under 14 px at 1,440 and at 390 (a shared part's run is listed, not opened); nothing scrolls sideways at
+   390. THE GUARANTEE: A HUB SHOWS OF A LISTING NOTHING THE GALLERY'S LIST DOES NOT SHOW OF IT TODAY, and the vote's
+   handler, the loader and the routes do not change. If the list's card cannot be mounted on a hub without a change to
+   what it shows or to a handler, STOP and say which line. RED FIRST, by a case that reads the built hub. THE CASES
+   THAT PIN THE OLD FORM ARE RE-AIMED AT THE NEW FORM UNDER THE CHAIR'S SIGNATURE, GIVEN HERE (N-96), each named in
+   your push line with what it pinned and what it pins now: `tests/design/galleryHubBackLink.test.jsx` (the link
+   back's form); `tests/design/galleryListGuards.test.jsx` in its GROUND arm alone (a hub's ground becomes the
+   list's); `tests/components/gallery/galleryHubPage.test.jsx` (the heading and the mesh's form; its 14 anchors and
+   P2's words stand); `tests/copy/smallestSizeOneWord.test.jsx` (where it finds the hubs' titles; no word it pins
+   changes); `tests/components/aboutSplit.test.jsx` in its case N4 (the source negative on the hub's head: say in your
+   line what it guarded and how the re-aimed case still guards it). No case is deleted, loosened or skipped and no
+   ceiling rises; `tests/lint/errorCopyBaseline.test.js` is not changed (a red there is a STOP); any other red your
+   first run names is a STOP by message. If `GalleryCard.jsx` is left with no caller, say so in the push line and
+   leave the file where it is. (c) At most four pictures of the hub's new form (1,440 and 390; a hub with listings, a
+   hub with none), for your own eye and your STATE (the chair takes the owner's pictures on its own build of the
+   joined site: none of yours goes to him), and the hub's rows added to OLD-NEW.md. (d) THE CLOSE: `tests/lint` and
+   `tests/design` whole beside the join's own reds (65 and 8 at your base), the first paint, the list for the joiner
+   (RESUME PLAN point 6, read again at the day's tips), then `SITE-PAGE GALLERY 10 BUILT <full sha>` or `SITE-PAGE
+   GALLERY 10 STOP <where>`. NOT YOURS, as your start file names them and for its reasons: the page that shows one
+   town to a visitor, the party's link, the voting, the listing's rules, the publishing, the comments, the maker on
+   the card. THE FADE IS NOT YOUR LANE'S (RESUME PLAN point 5). Under `tests/security` no line is expected to change;
+   one that must, or a security case that mounts a hub and goes red, is a STOP by message, by a label alone. WITH EACH
+   PUSH the one line your start file words.
+6. BESIDE YOU: On branches of their own, none of them yours: the three joiners, FIFTH JOIN 14
+   (`lane/fifth-join-2026-12-13`: the join itself), FIFTH JOIN C 2 (`lane/fifth-join-c-2026-12-15`: the frame) and
+   FIFTH JOIN D 2 (`lane/fifth-join-d-2026-12-15`: the site's pages); JOIN WAIT 1 (`lane/join-wait-2026-12-15`: two
+   cases' wait); DOSSIER GROUND 7 (`lane/dossier-ground-2026-12-14`: the dark bar's edge); DRAFT ACTIONS 6
+   (`lane/draft-actions-2026-12-15`: the frame's form); FRAME WORDS 1 (`lane/frame-words-2026-12-15`: the words of the
+   box's actions); NEXT STEPS 1 (`lane/next-steps-2026-12-15`: the corner card of next steps); LOOK PANELS 6
+   (`lane/look-panels-2026-12-14`: the shared parts); SITE-PAGE GALLERY 10 (`lane/site-page-gallery-2026-12-08`: the
+   Gallery's hubs); the other site pages' builders as places free. Every other lane of the program waits on the
+   owner's order (T-49 point 12 (b)). None writes to your lane. You write to none and message none but the chair.
+6b. BY GUARANTEE (SECURITY CLASS): your rows are on the record by a label and a word, and nothing of where. This
+message carries no particular of any find. A message with particulars goes into no file, and a pushed file says WHAT
+is guaranteed, never HOW a reader could see a withheld thing.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message, and in a second that your start file's
+   sha256 matched.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

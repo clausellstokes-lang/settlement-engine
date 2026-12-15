@@ -1,0 +1,39 @@
+ORDER BY MESSAGE TO FRAME WORDS 1, AS SENT at 17:09 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FRAME WORDS 1, 17:09 UTC on 2026-12-15. THE OWNER HAS SPOKEN: THE
+SHARE CONTROL'S ONE WORD IS "Share". ONE ADDITION TO YOUR TABLE, W11, AND ONE CORRECTION.
+
+W11. The saved settlement's share control opens one panel that holds both the Gallery's listing and the link for
+   players, so its word names it whole.
+(a) THE CONTROL: its three state labels ("Share to Gallery", "Edit Gallery Listing", "Close Gallery") become the one
+   word "Share" in every state, in src/components/organic/editModeVerbs.jsx (id edit-share),
+   src/components/settlementDetail/SettlementDetailActions.jsx and src/components/settlement/NextActionRail.jsx. The
+   pressed state while the panel is open and the quiet note "Public" once listed are DRAFT ACTIONS' form, not yours.
+(b) ITS HINT: "List it in the Gallery, or make a link for your players." in place of "Publish this dossier to the
+   public gallery, or manage its listing."
+(c) THE PANEL'S HEADING in src/components/SettlementDetail.jsx (the line that prints one of two labels above the
+   panel): "Share" in both states. THAT FILE STANDS AT ITS SIZE CEILING OF 600 COUNTED LINES IN THE JOIN: change the
+   string in its own line, add no line.
+(d) THE PLACES THAT NAME THE CONTROL follow its name and change nothing else: src/components/HowToUse.jsx (the entry's
+   title), the sample src/components/organic/samples/look/LookRail.jsx (its words and hint), and src/copy/en.js (the
+   answer that says to use Share to Gallery in its header: the control's NAME alone becomes Share; whether "in its
+   header" is still true at your base is LISTED for me, not changed; the sentence before it, which says a saved
+   settlement is private until shared, and every other claim of that answer are a HELD KIND and are not touched).
+(e) NOT YOURS: every word INSIDE the panel (ShareToGallery.jsx and what it mounts: "Export to gallery", "Unlisted
+   link" and the rest are held kinds, ruled line by line later) and the Gallery's own pages.
+(f) Pins move with their strings in the same commit, red first. At your base five files pin the old labels:
+   e2e/edit-mode-verbs-in-the-box.spec.js, tests/components/actionsPanelRelocation.test.jsx,
+   tests/components/doorsGuideHowToUse.test.jsx, tests/ui/dossierRailLive.test.jsx,
+   tests/ui/editModeVerbsInTheBox.test.jsx. A case that pinned the label's change of state (open, listed) is re-aimed
+   to the one word; say each by name in your push line. A case under tests/security that pins one of these strings is
+   a STOP by label, not a change.
+
+THE CORRECTION: the signed-out save's hint is "Saves once you sign in." alone (the owner struck the sentence about a
+free account). It is DRAFT ACTIONS', as I said; write the struck sentence nowhere.
+
+No line reads "Share with your players" anywhere any more: if such a string stands in a file of yours, list it and
+build nothing on it.
+
+Say in your next line that you hold this message. It asks nothing else.

@@ -1,0 +1,21 @@
+ORDER BY MESSAGE TO DRAFT ACTIONS 6, AS SENT at 16:43 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DRAFT ACTIONS 6, 16:44 UTC on 2026-12-15. I hold your three lines
+of 16:34 to 16:35 (unit 2b at 32786caf; the surprise; that you hold my 15:42, 15:47 and 16:03). YOUR ORDER STANDS AS
+YOU SAID IT: S1, then S2, then S3, each alone and red first; then 2b in S3's form with the PhaseBadge grant; then the
+two reds. FOUR RULINGS, all small. (1) THE FRAME'S JOINER WAITS: 32786caf is not named to it. The next tip I name to
+the frame's joiner is yours after S2 stands (the bar and the spot); then S3. (2) ADDED TO S3, measured on my build: A
+LINE THAT WAITS FOR LAUNCH CARRIES "At launch" AND NO (?) MARK. With the mark, the two lines that wait ran to x = 224
+and 228 against the box's inner edge at 204; without it every line ends at or before 204. The line's hint stays
+reachable in data and its mark returns by itself when the control opens. Every other line with a hint keeps its mark.
+(3) THE STRINGS ARE NOT YOURS. The owner ordered the strict pass on the box's actions (X-4 will hold his word; it is
+in the seat text of the new builder). A new builder, FRAME WORDS 1, on lane/frame-words-2026-12-15, made at your
+32786caf, changes the WORDS of the box's actions and their hints (labels, hints, hover titles, keys of src/copy/en.js)
+and no markup, style or condition. YOU CHANGE NO WORD: S3 draws each line from the string where it lives today, so
+that the two lanes meet without a conflict in a string; where S3 must move a hover title into the hint's place, move
+it whole and say so in your push line. A second new builder, NEXT STEPS 1 (lane/next-steps-2026-12-15, same base), has
+the corner card of next steps and nextSteps.js; neither is yours. (4) YOUR NOTE that in edit mode the bar and the box
+come into view only after about 930 px: I hold it. Change nothing for it now; I rule it after I have seen it on my
+build and shown the owner. Push S1 alone when its gates pass, with the full sha. This message asks nothing.

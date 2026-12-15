@@ -1,0 +1,27 @@
+ORDER BY MESSAGE TO DRAFT ACTIONS 6, AS SENT at 17:35 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DRAFT ACTIONS 6, 17:36 UTC on 2026-12-15. S1
+(`d148a982c7c6cda9d21f3ce27ed877ca293ef924`) IS HELD AS PUSHED AND IS ON THE CHAIR'S OWN BUILD FOR THE OWNER'S EYE;
+your reading of the name's left edge (the search row's own 0.5rem) stands unless he strikes it. FOUR FACTS, NONE A NEW
+UNIT, in the order you will meet them. (1) IN S3, A PIN THAT MOVES WITH ITS STRING: case 735 of
+`e2e/signin-one-container.spec.js` pins the signed-out save's old words; it is red by name on the Create page's lane
+and was NOT re-aimed there (that seat was told to leave it to you). It moves in the same commit as the save line's
+string, named old beside new. (2) FOR YOUR LINE "Share" ON A JUST-SAVED DRAFT (my 17:09 message, point 2), what the
+closed builder NEXT STEPS 1 read at `32786caff531275e3f1be232b7ff36372d19d417`, to PROVE yourself before you build on
+it: the card's condition is `canShareNow = signedIn && !!activeSave && isSaveActive(activeSave)` in
+`src/components/PostGenCoach.jsx` (lines 243 to 253: `signedIn = !!authTier && authTier !== 'anon'`; `activeSave` is
+the store's saved settlement whose id equals `activeSaveId`; `isSaveActive` from `src/lib/saveAccess.js`), and its
+press is `navigate('settlements', { params: { id: activeSaveId } })` (line 258; `navigate` from
+`src/hooks/useRoute.js`). THE CARD AND THAT FILE ARE BEING DELETED on another branch (NEXT STEPS 2): your line owns
+its own copy of the condition, read from the store, and imports nothing from the card or from
+`src/components/generate/nextSteps.js`. (3) TWO OTHER BUILDERS NOW STAND ON BRANCHES CUT AT YOUR S1: NEXT STEPS 2 (the
+card's removal: `src/App.jsx`, the card's files, its tests) and BOX FOLDS 1 (the box's two folds and the end of "Hide"
+and of the shut ribbon: `DossierRail.jsx` and the two head lines' rules of `dossierRail.css`). Keep your own hunks of
+`dossierRail.css` to the lines, the notes, the help mark and the box's spot, and do not move the two head lines or the
+word "Hide": that lane takes them out. Leave `draftActionsLead.js` and its hosts standing until the chair's word. (4)
+FOR THE FRAME'S MERGER, NOT FOR YOU: your S1 and the ground's C2 meet in `src/components/organic/dossierBar.css` at
+two places (the head comment; the bar's own rule): on the chair's build both sides were kept (your left inset with the
+ground's paint line). Nothing for you to do. Say your context figure in your next push line: at your line, COMMON
+point 11, and the chair seats your successor on your RESUME PLAN at once. This message asks nothing.
