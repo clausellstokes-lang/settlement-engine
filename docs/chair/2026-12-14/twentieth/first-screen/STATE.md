@@ -7,7 +7,7 @@ at seating). It binds `START-FIRST-SCREEN-2.txt` by pointer (its words on pictur
 point 3, T-31 point 5, T-32 points 3, 4, 7 and 8 and T-33 point 3. FIRST SCREEN 1 and 2 are CLOSED; FIRST SCREEN 2's STATE
 stands below, whole, as this seat's record goes on.
 
-## FIRST SCREEN 3: WHERE THE LANE STANDS (01:41 UTC on 2026-12-15): CLOSED AT THE SEAT'S LINE
+## FIRST SCREEN 3: WHERE THE LANE STANDS (01:37 UTC on 2026-12-15; CORRECTED BY NAME: this heading first said 01:41, written before the clock was read): CLOSED AT THE SEAT'S LINE
 - UNIT 1, THE BASE: DONE, pushed at `b9839c9c6`.
 - UNIT 1b, STEP 3'S FIRST PAINT: MEASURED, pushed at `e8ba12863` (below). BOTH COMPRESSED FIGURES RISE (gzip +23, Brotli +40):
   A STOP sent at 00:57 UTC; RULED SIGNED by the chair's message of 01:01 UTC (the one key's own bytes; the pins not re-pinned
