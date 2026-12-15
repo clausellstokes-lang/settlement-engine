@@ -1,3 +1,28 @@
+# DRAFT ACTIONS 4 (the successor on this lane; its record first, DRAFT ACTIONS 3's, 2's and 1's kept below as history)
+
+Seat: DRAFT ACTIONS 4, a builder of the twentieth chair. Seated on 2026-12-15 at `95470754361c18e2f705ec1cf2387ac4c27536ab`
+(read by name, equal). Start file `prompts/START-DRAFT-ACTIONS-4.txt` on the chair's record at
+`53523cc8438c3bcf369261a88e228600e7b16d0b` (sha256 `3f23e9074476c1d878c59ab2a0b40ccb388b676ad2aeb6f98f654e846aa0fb78`, matched), by
+pointer to `START-DRAFT-ACTIONS-3.txt`, `-2` and `-1`. Binds: COMMON-TWENTIETH; T-49 points 9 (g), 10 (b), 12 and 13 (c) (the
+plain pass withdrawn: NO WORD MOVES; the saved page's head strip leaves, and its "Draft" mark with it).
+
+## WHERE THE LANE STANDS (DRAFT ACTIONS 4)
+- UNIT 1, THE BASE (08:47 to 08:54 UTC): DONE. `npm ci` 0; typecheck:ratchet 0 (167 of 167), typecheck:domain:strict 0 (1113 of
+  1113), lint 0. The base's figures and reds are DRAFT ACTIONS 3's and 2's below (COMMON point 16 (d)).
+- UNIT 2 (DRAFT ACTIONS 3's unit 4: the name and its line on both faces; the saved state's mark; one card at the corner): NEXT.
+- UNIT 3 (the saved page's head strip leaves, T-49 point 9 (g)): NOT BEGUN.
+- UNIT 4 (the close, `OLD-NEW.md` in words, no picture): NOT BEGUN.
+
+## RESUME PLAN (DRAFT ACTIONS 4's; a successor on another account starts here alone)
+1. Read COMMON-TWENTIETH.md, `prompts/START-DRAFT-ACTIONS-4.txt` (and through it `-3`, `-2`, `-1`) on `lane/chair-2026-11-08`;
+   the chair's T-25 points 2 and 3, T-42 point 5 (c), T-49 points 9, 10 (b), 12 and 13, and every later entry naming DRAFT
+   ACTIONS; then this file whole.
+2. Fetch this lane by name; `npm ci`. Browser cases by a scratch config OUTSIDE the repository (DRAFT ACTIONS 3's plan, step 2).
+3. THE UNITS LEFT, IN THIS ORDER, each its own commit, pushed alone, one line to the chair: unit 2 (DRAFT ACTIONS 2's plan (b),
+   (c), (d) below); unit 3 (the head strip, red first by a browser case on a saved page at 1,440 and 390; a control with no home
+   that keeps its words and reach is a STOP, the rest built); unit 4 (`OLD-NEW.md`, the close line `DRAFT ACTIONS 4 BUILT <sha>`
+   or `DRAFT ACTIONS 4 STOP <where>`). NO WORD MOVES (T-49 point 10 (b)).
+
 # DRAFT ACTIONS 3 (the successor on this lane; its record first, DRAFT ACTIONS 2's and 1's kept below as history)
 
 Seat: DRAFT ACTIONS 3, a builder of the twentieth chair. Seated on 2026-12-15 at `47d8c250e0d262a69f7e7b309a342ec48899243d`
