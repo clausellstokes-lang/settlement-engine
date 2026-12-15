@@ -287,6 +287,56 @@ Gates by name: `compendiumMapCalamity`, `compendiumPanel.smoke`, `compendiumEntr
 `phoneChromeFloor.census` 2 red, the join's own; `proseNumerics` 3 red, the join's own. eslint: exit 0, no warning.
 No line under the security folder changed.
 
+### NEIGHBOURS (`/compendium/neighbours`): BUILT (SITE-PAGE COMPENDIUM 13)
+
+SITE-PAGE COMPENDIUM 13 seated 2026-12-15 about 09:50 UTC at the lane's tip `c93a5b022400a7a93a0f62b91975803ec19cd2b7`
+(read by name, equal); start file `prompts/START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, read equal), with
+`prompts/START-SITE-PAGE-COMPENDIUM-11.txt` as its own; T-49 points 12 and 13 and T-50 read (T-50 the newest entry at
+seating). Base figures taken from this STATE by name (COMMON point 16 (d)).
+THE FORM (`NeighbourTab` in `CatalogTabs.jsx`; the roll of `CompendiumRoll.jsx`): the relationship types a `section`
+(anchor `neighbours`, `cx-anchor`), the lead as its paragraph and a roll of the eight types, each folding its effect;
+"Cross-Settlement Systems" a head (`class-cross-settlement-systems`) and a roll of its four systems, each folding its
+line. The relationship chips' coloured inks and filled grounds, the old heading's serif, accent and left rule, and the
+label column gone (the roll's one ink). `SectionHeading`, `Row` and the theme's inks are drawn by nothing in
+`CatalogTabs.jsx` now and left its imports (`compendium/primitives.jsx` itself unchanged). `REBUILT_SECTIONS.neighbours`
+(the reading sheet; no deck). NO WORD CHANGED.
+A CHOICE TAKEN under N-96 (b), the chair's to strike: NO INDEX ON THIS PAGE. The join printed no head over the
+relationship types and none is added (no word moves), so the page has one head; an index of one link is not drawn. The
+relationship types stand as a class without a head under the lead, which is their paragraph and carries their anchor.
+THE SEARCH: a relationship by the section's own filter as the join had it (its label or effect holding the typed string
+as given) and by its printed text (label and effect joined, the string trimmed), as the panel's in-place filter then
+kept it; a system by its printed text; a class's lead or head shown when a row shows or it holds the string. So THE LEAD
+NOW SHOWS WITH ITS ROWS under a search (on the join it was hidden unless it held the string itself), and the anchor
+`neighbours`, where the global search lands every one of the twelve entries, now stands visible under that entry's term.
+MEASURE, by execution (the scratch case as for Powers; the base `c93a5b022`, whose Neighbours page and the panel's filter
+are byte-equal to the join's `997fec696` by `diff`):
+| Word | Rows at the base | Rows on this tree | Equal |
+|---|---|---|---|
+| (none) | 12 | 12 | yes, name for name in order |
+| trade | 2 | 2 | yes |
+| military | 3 | 3 | yes |
+| npc | 2 | 2 | yes |
+| conflict | 4 | 4 | yes |
+| both | 4 | 4 | yes |
+| the | 4 | 4 | yes |
+| partner | 2 | 2 | yes |
+| settlement | 4 | 4 | yes |
+| "war " (a trailing space) | 0 | 0 | yes |
+| cold | 1 | 1 | yes |
+| zzz | 0 | 0 | yes |
+RED FIRST: two new cases in `compendiumGrammar.test.jsx` ("the Neighbours section on the Institutions page's pattern":
+the form; the search pinned to nine of the words, rows open): RED 2 of 2 at `c93a5b022`; GREEN 31 of 31 after. PLANT
+(the systems' roll not narrowed): RED 1; restored, sha256 equal (`edf7ca5c...a121`).
+WHO ELSE DRAWS IT: `NeighbourTab` is imported by `CompendiumPanel.jsx` alone. No other page moved.
+Gates by name (31 files: every test that names `CatalogTabs`, `CompendiumRoll`, `NeighbourTab` or the page, with
+`compendiumEntryCensus`, `compendiumHubNavigation`, `rawColorLiteral`, `presumedThings.walker`, `slugifyIdiomBaseline`,
+`phoneChromeFloor.census`, `proseNumerics`): 27 green; red only the join's own, none naming a Compendium file:
+`phoneChromeFloor.census` 2 (its `/compendium` row moved 180 to 179 by this unit and banked, then absent from the drift;
+its liveness case reads 1,855 judged sizes against its floor of 2,000, red at the base too, one size fewer by this
+unit), `institutionLabelSeam.census` 2, `proseNumerics` 3, `houseDescReadCensus` 1 (20 against 19, as at the base).
+`rawColorLiteral` unmoved (the chips' inks were the data's, no literal here). eslint on the changed files: exit 0. No
+line under the security folder changed.
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
@@ -311,6 +361,8 @@ No line under the security folder changed.
 | `CatalogTabs.jsx`, Stress's heads (COMPENDIUM 12) | a boxed lead with a small label; "Reading a Settlement" over six boxed ladders | the label the stresses' head; the ladders heads of the next rank under it | A CHOICE TAKEN under N-96 (b), the chair's to strike |
 | `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 12) | floored 182 | floored 180 | the Calamity section's two floored sizes (a flavour's key, the severity note) |
 | `tests/lint/.prose-numerics-baseline.json`, `CatalogHubs.jsx` `{b.scale}` (COMPENDIUM 12) | line 46 | line 36 | the line re-addressed, the line read unchanged |
+| `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 13) | floored 180 | floored 179 | the Neighbours section's one floored size (the relationship chip) |
+| `CatalogTabs.jsx`, Neighbours (COMPENDIUM 13) | an unheaded list of chips; one heading | no index (one head); the types a class without a head under the lead, which carries `neighbours` | A CHOICE TAKEN under N-96 (b), the chair's to strike |
 | `tests/ui/compendiumGrammar.test.jsx` (the inline arm's skip) | the launch pill | the launch pill and the door's mark in its place | the join's ONE DOOR, ONE MARK; a CHOICE TAKEN under N-96 (b), the chair's to strike |
 
 ## FOR THE JOINER (the meeting rule of T-45 point 2 (b))
@@ -323,9 +375,10 @@ files of the Compendium: its slice is to be met against this lane's form by file
 ## RESUME PLAN (a successor starts here, alone)
 
 DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates and cures, `1a72dfb64`), unit 4's
-Economy (`2c5ca30d0`, COMPENDIUM 11), Powers (`ba6262d92`, COMPENDIUM 12), Magic and Religion (`a4bbcdef1`), Stress (`549dd1f8f`) and Calamity (COMPENDIUM 12, the
-commit carrying this line). SITE-PAGE COMPENDIUM 12 CLOSED at its line after that push. The lane's tip
-is read from `git ls-remote origin lane/site-page-compendium-2026-12-08`.
+Economy (`2c5ca30d0`, COMPENDIUM 11), Powers (`ba6262d92`, COMPENDIUM 12), Magic and Religion (`a4bbcdef1`), Stress (`549dd1f8f`) and Calamity (`c93a5b022`, COMPENDIUM 12);
+Neighbours (SITE-PAGE COMPENDIUM 13, the commit carrying this line). SITE-PAGE COMPENDIUM 12 CLOSED at its line; SITE-PAGE
+COMPENDIUM 13 holds the lane from `c93a5b022`. The lane's tip is read from `git ls-remote origin
+lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
 (1) THE PLAIN PASS IS WITHDRAWN: no table of words, no word moved; the look first, then the strict pass (unit E,
 `prompts/STRICT-E-COMPENDIUM.txt`), which is the successor's after the page's look stands joined.
@@ -350,9 +403,7 @@ NEXT, in order:
    repository spreading `vite.config.js`, `root` the repository, `server.fs.allow` the scratch, `test.dir` the scratch,
    the repository's `node_modules` linked into the scratch; the base's page equal to the join's by `git diff`, so the
    lane's tip before the unit stands as the join); a plant; the census green; the counts it moves banked and listed):
-   NEIGHBOURS (`NeighbourTab` in `CatalogTabs.jsx`: the relationships list, each a coloured chip and its effect,
-   React-filtered by label and effect; then "Cross-Settlement Systems", four `Row`s; the anchor `neighbours` on the
-   lead), then OPERATIONS and LIVING WORLD (`OperationsHub`, `SystemsHub` in `RegistryHubs.jsx`, the lane's by T-50
+   NEIGHBOURS is BUILT (above). NEXT: OPERATIONS and LIVING WORLD (`OperationsHub`, `SystemsHub` in `RegistryHubs.jsx`, the lane's by T-50
    point 3 (d) (ii): measure first who else imports it, the Guide's doors may), then THE A TO Z. A section that will
    not take the pattern is a STOP with its name and one proposal.
    LESSONS OF COMPENDIUM 12, for each section: (a) the scratch measure renders `CompendiumPanel` standalone at the

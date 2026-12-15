@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { INK, SECOND as SEC, BORDER as BOR, serif_, FS, SP, EMPTY_VALUE } from '../theme.js';
+import { EMPTY_VALUE } from '../theme.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes';
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
 // THE REGISTRY-RENDER LAW: tiers, archetypes and relationships all render from the
@@ -7,7 +7,6 @@ import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../gener
 // archetypes/relationships routed through from the authored catalogData taxonomy).
 // A divergent constant fails tests/docs/compendiumDataFreshness.test.js.
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
-import { Row } from './primitives.jsx';
 import Button from '../primitives/Button.jsx';
 import { SectionIndex, RollGroup, RollRow, RollFacts, classAnchor } from './CompendiumRoll.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
@@ -17,8 +16,6 @@ import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
 import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
@@ -27,18 +24,6 @@ import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 const laddersFor = (tab) => (CD.bandLadders || []).filter((l) => l.tab === tab);
 
 // ── Tab content ─────────────────────────────────────────────────────────────
-
-// Section sub-heading inside the prose/row tabs. Builds hierarchy from multiple
-// channels (FS.xl serif + weight + the section's domain accent + a left rule) so
-// a heading reads as a level ABOVE its child cards (P4) rather than sitting a
-// pixel over the card titles.
-function SectionHeading({ id, accent=INK, children }) {
-  return (
-    <div id={id} style={{ fontFamily:serif_, fontSize:FS.xl, fontWeight:700, color:accent, borderLeft:`3px solid ${accent}`, paddingLeft:8, margin:`${SP.xl}px 0 ${SP.sm}px` }}>
-      {children}
-    </div>
-  );
-}
 
 // Per-tier display metadata: the population BANDS render from CD.tiers (the engine
 // POPULATION_RANGES, corrected: the old inline bands were wrong, e.g. Thorp 20-80 vs
@@ -360,17 +345,42 @@ export function StressTab({ search='' }) {
   </>;
 }
 
+// The Neighbours page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 13; `CompendiumRoll.jsx`): the
+// relationship types a roll under the lead (the lead their paragraph, the anchor `neighbours` on their class; the page
+// printed no head over them and none is added), each row folding its effect; "Cross-Settlement Systems" a head and a
+// roll, each row folding its line. The words as the page printed them. UNDER A SEARCH the rows shown are the rows the
+// page showed before its rebuild: a relationship by its label or effect (the typed string as given) and by its printed
+// text (the string trimmed), as the section's own filter and the panel's in-place filter kept it; a system by its
+// printed text; a class's head and lead shown when a row shows or they hold the string.
+const NEIGHBOUR_LEAD = 'Relationship types modify the economy, power weights, and institution probabilities before a settlement is forged.';
+const CROSS_HEAD = 'Cross-Settlement Systems';
+const CROSS_SYSTEMS = [['NPC Contacts','Named NPCs from both settlements paired by category and relationship type.'],['Cross-Settlement Conflicts','Mechanically-derived disputes: market contests, border incursions, intelligence operations.'],['Bidirectional Cascade','Renaming an NPC or power propagates to all linked partner records.'],['Delink Cleanup','Removing a link removes all cross-settlement contacts and conflicts from both settlements.']];
 export function NeighbourTab({ search='' }) {
-  const mobile = useIsMobile();
+  const q = String(search || '').trim().toLowerCase();
+  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const open = !!q;
+  const rels = CD.relationships.entries.filter(r=>!search||r.label.toLowerCase().includes(search)||r.effect.toLowerCase().includes(search))
+    .filter((r) => holds(`${r.label}${r.effect}`));
+  const showRels = rels.length > 0 || holds(NEIGHBOUR_LEAD);
+  const systems = CROSS_SYSTEMS.filter(([label, desc]) => holds(`${label}${desc}`));
+  const showSystems = systems.length > 0 || holds(CROSS_HEAD);
   return <>
-    <p id="neighbours" style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>Relationship types modify the economy, power weights, and institution probabilities before a settlement is forged.</p>
-    {CD.relationships.entries.filter(r=>!search||r.label.toLowerCase().includes(search)||r.effect.toLowerCase().includes(search)).map(r => (
-      <div key={r.id} style={{ display:'flex', gap:10, padding:'8px 0', borderBottom:`1px solid ${BOR}`, alignItems:'flex-start' }}>
-        <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:r.color, minWidth:105, flexShrink:0, background:`${r.color}14`, padding:'2px 7px', textAlign:'center' }}>{r.label}</span>
-        <span style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5 }}>{r.effect}</span>
-      </div>))}
-    <SectionHeading accent={INK}>Cross-Settlement Systems</SectionHeading>
-    {[['NPC Contacts','Named NPCs from both settlements paired by category and relationship type.'],['Cross-Settlement Conflicts','Mechanically-derived disputes: market contests, border incursions, intelligence operations.'],['Bidirectional Cascade','Renaming an NPC or power propagates to all linked partner records.'],['Delink Cleanup','Removing a link removes all cross-settlement contacts and conflicts from both settlements.']].map(([label,desc])=><Row key={label} label={label} lw={160}>{desc}</Row>)}
+    {showRels && (
+      <section id="neighbours" className="cx-anchor">
+        <p>{NEIGHBOUR_LEAD}</p>
+        {rels.length > 0 && (
+          <ul className="cx-roll">
+            {rels.map((r) => <RollRow key={r.id} name={r.label} open={open}>{r.effect}</RollRow>)}
+          </ul>)}
+      </section>)}
+    {showSystems && (
+      <section>
+        <h2 id={classAnchor(CROSS_HEAD)}>{CROSS_HEAD}</h2>
+        {systems.length > 0 && (
+          <ul className="cx-roll">
+            {systems.map(([label, desc]) => <RollRow key={label} name={label} open={open}>{desc}</RollRow>)}
+          </ul>)}
+      </section>)}
   </>;
 }
 

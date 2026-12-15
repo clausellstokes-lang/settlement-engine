@@ -668,3 +668,54 @@ describe('the Calamity section on the Institutions page\'s pattern', () => {
     }
   });
 });
+
+// ============================================= THE NEIGHBOURS SECTION (SITE-PAGE COMPENDIUM 13) ====
+// On the Institutions page's pattern: the relationship types a roll under the lead (the lead their paragraph, the anchor
+// `neighbours` on their class; the join printed no head over them and none is added), each row folding its effect;
+// "Cross-Settlement Systems" a head and a roll, each row folding its line. No word moves. UNDER A SEARCH the rows shown
+// are the rows the page showed before its rebuild (measured by execution at the lane's tip `c93a5b022`, whose Neighbours
+// page and panel filter are the join's `997fec6966`'s).
+describe('the Neighbours section on the Institutions page\'s pattern', () => {
+  afterEach(() => cleanup());
+  const page = () => render(<CompendiumPanel standalone routeSection="neighbours" />).container;
+  const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
+  const REL = CD.relationships.entries;
+  const CROSS = ['NPC Contacts', 'Cross-Settlement Conflicts', 'Bidirectional Cascade', 'Delink Cleanup'];
+  const pairs = (sec) => [...sec.querySelectorAll(':scope > ul.cx-roll > li[data-filter-entry]')].filter(shownEl)
+    .map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]);
+
+  it('the relationship types a roll under the lead at `neighbours`; "Cross-Settlement Systems" a head and a roll', () => {
+    const c = page();
+    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    const root = c.querySelector('[data-compendium-filter-root]');
+    const secs = [...root.querySelectorAll(':scope > section')];
+    expect(secs).toHaveLength(2);
+    expect(secs[0].id).toBe('neighbours');
+    expect(root.querySelectorAll('[id="neighbours"]')).toHaveLength(1);
+    expect(secs[0].querySelector(':scope > p').textContent).toBe('Relationship types modify the economy, power weights, and institution probabilities before a settlement is forged.');
+    expect(pairs(secs[0])).toEqual(REL.map((r) => [r.label, r.effect]));
+    expect([...root.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Cross-Settlement Systems']);
+    expect(secs[1].querySelector(':scope > h2').textContent).toBe('Cross-Settlement Systems');
+    expect(pairs(secs[1]).map(([n]) => n)).toEqual(CROSS);
+    expect(pairs(secs[1])[3][1]).toBe('Removing a link removes all cross-settlement contacts and conflicts from both settlements.');
+    expect(ownInlineBreaches(root)).toEqual([]);
+  });
+
+  it('under a search, shows exactly the rows the page showed before its rebuild, open', () => {
+    const before = {
+      trade: ['Trade Partner', 'Client'], military: ['Allied', 'Cold War', 'Hostile'], npc: ['NPC Contacts', 'Bidirectional Cascade'],
+      conflict: ['Cold War', 'Hostile', 'Cross-Settlement Conflicts', 'Delink Cleanup'],
+      both: ['Allied', 'Cold War', 'NPC Contacts', 'Delink Cleanup'], the: ['Trade Partner', 'Patron', 'Client', 'Rival'],
+      settlement: ['Patron', 'NPC Contacts', 'Cross-Settlement Conflicts', 'Delink Cleanup'], 'war ': [], cold: ['Cold War'],
+    };
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    for (const [q, want] of Object.entries(before)) {
+      fireEvent.change(field, { target: { value: q } });
+      const root = c.querySelector('[data-compendium-filter-root]');
+      const rows = [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl);
+      expect(rows.map((li) => li.querySelector('.cx-name').textContent), q).toEqual(want);
+      expect(rows.every((li) => li.querySelector('details').open), `${q}: rows open`).toBe(true);
+    }
+  });
+});
