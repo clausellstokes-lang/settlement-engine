@@ -1,10 +1,80 @@
-# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 3 now, LOOK PANELS 2 and 1 below it)
+# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 5 now, 4, 3, 2 and 1 below it)
 
 Seat: LOOK PANELS 1, a builder (security class, by guarantee) of the twentieth chair. Branch
 `lane/look-panels-2026-12-14`, made at the fifth join's tip `f6977b10a6c54f15faf19f79d9c02c151ca69727` (the join
 lane's tip read equal at seating). Start file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-PANELS-1.txt` on the
 chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15; CLOSED at 04:45 UTC on
 2026-12-15 at the seat's line, parts 1 to 3 pushed, part 4 not begun (it could not close whole inside the line).
+
+## LOOK PANELS 5 (the successor, seated at 15:14 UTC on 2026-12-15, by the twenty-first chair)
+
+Seat: LOOK PANELS 5, a builder (security class, by guarantee) of the twenty-first chair (session
+`session_019yED1Q88q87QZZumdG6rAK`; its file `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`, X-1 and
+after; `COMMON-TWENTY-FIRST.md` beside it). Start file `prompts/START-SUCCESSOR.txt` on the record at
+`d599d11fc46a4d2ba466676059eb0fac784fee0f` (its sha256 matched), and by it `prompts/START-LOOK-PANELS-3.txt` and what it
+points to. Mine, in this order (the seating message's point 5): the regeneration card; the badge; the pill; the
+disclosure; the empty state; the bottom sheet; the stat; the share's panel (PRESENTATION ALONE: nothing of what a share
+shows, withholds or says moves; no file that composes a shared, public or players' page is opened; a line that says what
+a share shows is HELD); the fault at 390 on the Library's folder head; then the pictures, for my own eye and this
+STATE's table in words. The first paint's cure is not tried again. A settlement's page is outside the word pass. THE
+DEVICES' COUNTER (`tests/design/dossierDeviceCeilings.test.jsx`, T-52 point 2 (r)) is measured on this tree after each
+unit and listed below for the join's seat; no ceiling raised.
+
+### BASE (15:20 UTC)
+
+The lane read by name equal to HEAD at `883fef990de60837cfa56bb5c6cdf8eac08965bf`; checkout deepened; `npm ci` 0; the
+three gates: ratchet 0, strict domain 0, lint 0. The predecessor's base figures taken by name (N-96 (d)): lint and
+design whole 72 failed of 3,904 at `0621403cf` before its kill-list cure; first paint raw 1,308,827, gzip 411,673,
+Brotli 344,605.
+
+### P5-1, THE CARD OF A REGENERATION'S CHANGES (`primitives/RegenerationDeltaCard.jsx`)
+
+- MEASURED: two callers, `dossier/DossierSessionNotices.jsx` (the maker's own page, after a regeneration) and
+  `settlement/VersionDiffView.jsx` (the Versions tab's comparison, which hands its own heading); neither is under the map,
+  so no old form is kept by an option. A reader's page draws nothing of it (the security case below proves a shared
+  page prints the same with the store's delta as with an empty store). Its blocks and their devices: the head (a label:
+  small capitals in the rubric, the counts in the secondary ink, Show or Hide and Dismiss as the kit's verbs); each of the
+  nine sections a group label in the rubric over lines ruled off by the root's hairline (the change's name in the
+  deepest ink, its particulars in the secondary ink); the broken dependencies a rubric label in the run of words (role
+  alert kept); the derivation's summary lines under one hairline.
+- BUILT: no fill, no edge box, no corner, no shadow, no icon; the twelve own colours and the per-section hues out, every
+  ink read from the root; sizes, weights, insets of the words, conditions, order, attributes and handlers unchanged.
+- ONE VISIBLE WORD, FOR THE OWNER'S VETO: the dismiss's glyph "✕", the control's only face, prints its spoken name
+  "Dismiss" (T-42 point 4; the icon button's ruling for a settlement's page, T-52 point 2 (c)). Name and tip unchanged.
+- Guard `tests/components/lookPanelsRegenerationCard.test.jsx` (5 cases) red 4 of 5 at `883fef99` (the words case
+  green), green after; plant (the list's fill put back) reddened 2, out, `RegenerationDeltaCard.jsx` sha256 equal
+  (`5624306ff0d2097538477fa7ebd8b4d30f82bd049b381b439d5439b82989e87a`). Its three negatives anchored by the helpers'
+  rule (the anchor walker names it no more).
+- NAMED, 22 files (285 cases), run at the tip and at `883fef99` in a worktree outside the checkout, compared by name.
+  Red at both, the base's own: `dossierDeviceCeilings` 1, `versionDiffView` 1 (an entry with no payload),
+  `negativeAssertionAnchor.walker` 1 (five other files' offenders). New at the tip and cured: `rawColorLiteral` and
+  `deepCraftKillList` rgbaLiterals, each a fall, banked (signed below). The security folder's
+  `sessionNoticesReadThePage`: its shared full face red once inside the 22-file batch (its walk waits on each tab under
+  load), green alone two of two on the tip, green at the base: the case's own wait under load, named to the chair by
+  label. No line under the security folder changed.
+- THE DEVICES' COUNTER after P5-1: 39 lines at both trees, IDENTICAL line by line (11 ROSE, 28 FELL, all the base's own;
+  the card is not mounted in the counter's walk). The ROSE lines, for the join's seat: look-city owner crisis sizes 3 to
+  4, npcs sizes 4 to 5, power sizes 8 to 9, rumors boxes 1 to 8, traditions sizes 3 to 4; look-city players at rest
+  economics boxes 63 to 64 and pills 206 to 207, power boxes 30 to 31; look-thorp owner crisis sizes 3 to 4, npcs sizes 4
+  to 5; look-thorp players at rest economics boxes 9 to 10, power boxes 16 to 17.
+
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 5
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1089 | 1077 | P5-1 took out the card's twelve hex literals (its ground, edge, two inks, gold and the seven section hues) |
+| `tests/design/deepCraftKillList.test.js` rgbaLiterals | 151 | 150 | P5-1: the broken dependencies' translucent edge left with its box |
+| P5-1, the inks | | | a choice of two honest readings: every section head in the rubric, as the kit's group label draws it, the nine hues not kept |
+| P5-1, the dismiss | "✕" | "Dismiss" | the glyph was the control's only face; its spoken name printed (for the owner's veto) |
+
+### FOR THE JOINER (LOOK PANELS 5)
+
+| file | what |
+|---|---|
+| `src/components/primitives/RegenerationDeltaCard.jsx` | P5-1: the new look's form; the dismiss prints "Dismiss" |
+| `tests/components/lookPanelsRegenerationCard.test.jsx` | new: P5-1's guard |
+| `tests/lint/rawColorLiteral.test.js` | P5-1: BUDGET 1089 to 1077 (every lane of the look edits this line; measure the joined tree) |
+| `tests/design/deepCraftKillList.test.js` | P5-1: rgbaLiterals 151 to 150 |
 
 ## LOOK PANELS 4 (the successor, seated at about 09:45 UTC on 2026-12-15)
 
@@ -559,4 +629,14 @@ state, the bottom sheet, the stat; step 7, the share's panel; the pictures. The 
 A settlement's page is outside the word pass. The chair's newest entry when this seat stopped: T-51 on
 `lane/chair-2026-11-08` at `7e20d8e7658b9563a484264dae0eacdcda343573`. Step 6 (the plain pass) is NOT in the order
 of T-50 point 3 (b): the word pass waits for the look joined (T-49 point 12 (b)).
+LOOK PANELS 5 (the seating message of the twenty-first chair, point 5, is the order): step 4, THE REGENERATION CARD,
+DONE (P5-1 above). NEXT, in order, each a commit pushed alone with one line to the chair (session
+`session_019yED1Q88q87QZZumdG6rAK`), red first in `tests/components/lookPanels<Part>.test.jsx` with one plant, the
+devices' counter measured after each (a scratch config outside the repository with `chaiConfig.truncateThreshold: 0`
+prints its lines whole) and listed above: the badge (`primitives/Badge.jsx`; then look at Home once); the pill; the
+disclosure; the empty state; the bottom sheet; the stat; the share's panel (presentation alone; the two security cases
+naming `ShareToGallery` by name before and after, never re-aimed; every line a maker reads there listed first and
+shown after exactly as before); the fault at 390 on the Library's campaign folder head (`settlements/CampaignFolder.jsx`);
+then the pictures (the new form only, for my eye; this STATE's table in words). At the close: `tests/lint` and
+`tests/design` whole once (beside 72 of 3,904 less the kill list's cure); the first paint by the script above.
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.

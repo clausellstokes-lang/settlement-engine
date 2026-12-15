@@ -310,7 +310,9 @@ const CEILINGS = Object.freeze({
   // LOWERED BY LOOK PANELS 1 (2026-12-15): rgbaLiterals 155->151. The rows of the state's badge's two translucent
   // kinds (StateBadge.jsx) and the export's sheet's shadow and picked wash (ExportSheet.jsx) left for the page's own
   // inks and hairline; nothing added.
-  rgbaLiterals: 151,    // off-palette translucent washes; ink tones come from the ramp
+  // LOWERED BY LOOK PANELS 5 (2026-12-15): rgbaLiterals 151->150. The broken dependencies' edge of the card of a
+  // regeneration's changes ('rgba(196,128,60,0.4)', RegenerationDeltaCard.jsx) left with its box; nothing added.
+  rgbaLiterals: 150,    // off-palette translucent washes; ink tones come from the ramp
                         // (157->156, SITE-PAGE CREATE H (b), 2026-12-09: Fine-tune's random-pool resource chip
                         // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
