@@ -21,7 +21,7 @@ each a commit of its own with its pictures.
 | Relationships (`RelationshipsTab.jsx`) | BUILT by LOOK WORLD A 3, pushed | `c4ed8c72a4` |
 | Relationships' golden of its dark markup (`neighbourMirrorLine` C4) | RE-RECORDED AS THE CHAIR SIGNED IT on six conditions (its message of about 03:16 UTC on 2026-12-15) | the commit that carries this line |
 | Relationships' table (unit 3, `OLD-NEW.md`) | BUILT | the commit that carries this line |
-| Relationships' pictures (unit 3) | NOT BUILT: LOOK WORLD A 3 reached its line (its harness is in the RESUME PLAN) | |
+| Relationships' pictures (unit 3) | NOT TAKEN BY THE SEAT: BY T-41 POINT 4 THE CHAIR'S OWN PICTURES OF THE TAB ON ITS JOINED PREVIEW STAND IN THEIR PLACE; nothing is owed | |
 | LOOK WORLD A 3 | CLOSED at its line | the commit that carries this line |
 | History beside its mock: the chair's ruling (T-34 point 7) | BUILT: the tension's quote as the kit's quotation with its speaker; two italic sentences 0.4em apart; one picture retaken | `9f255ed16` |
 | The five Daily Life citations | SIGNED by the chair (T-34 point 7): four rows of the citation baseline under a growth note | the commit that carries this line |
@@ -420,7 +420,7 @@ read that the old tab did not read; no raw id is printed.
 
 ## NOT BUILT, BY NAME
 
-Relationships' pictures (unit 3): at most four, of the new tab alone, in the site's faces. The wording of the three rows of
+Relationships' proof pictures (unit 3): not taken; the chair's own stand in their place (T-41 point 4). The wording of the three rows of
 `nameListColumns.walker` that still name the old card parts (their verdicts stand true of the entries). A heading for each tradition's name (the old `h4`; the kit's entry carries none). The kit's first-child lift of the rubric rule, beyond History. The five
 citations above (the chair's to rule).
 
@@ -432,7 +432,8 @@ citations above (the chair's to rule).
 2. The base figures above are the lane's (N-96 (d)): run only the files the next surface touches, and compare by name.
 3. Pictures (T-32 point 3): four a surface, the new page alone, on the lane's own tree, in the site's faces; no pairs.
 4. RELATIONSHIPS IS BUILT (LOOK WORLD A 3), its golden re-recorded as signed, its table in `OLD-NEW.md`, the close's
-   runs made (THE CLOSE OF LOOK WORLD A 3). ONE THING IS LEFT: its pictures, at most four, of the new tab alone, on the
+   runs made (THE CLOSE OF LOOK WORLD A 3). NOTHING IS LEFT OF ITS UNITS: by T-41 point 4 the chair's own pictures of
+   the tab on its joined preview stand for its proof pictures. Were they ever asked again: its pictures, at most four, of the new tab alone, on the
    lane's tree, in the site's faces, each looked at and said, named in `OLD-NEW.md` under Relationships (replacing the
    line "Pictures: not yet taken"). The harness of point 5 serves; LOOK WORLD A 3 wrote it for the town `dp-village-0`
    (plan C; its ties and its conflict; the fixture's born towns hold no neighbours), opened `#sf-group-world` then
