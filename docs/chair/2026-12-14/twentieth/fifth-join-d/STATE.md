@@ -58,11 +58,53 @@ the 14 px desk type, the plain "Visit" button) git merged by itself. The `create
   the same five cases red at the base and the tip (its three budgets stand below both trees).
 - THE THREE GATES: run by the push's hook, read through its log.
 
+### BATCH TWO: merge 4, made 10:08 to 10:10 UTC upon batch one's pushed tip `1002e7df6d82`. MADE AND NOT PUSHED: its security run was not read whole when the chair's line came (below); its merge commit `0cdc67e9ddcd` lies in this seat's container alone, on no remote
+
+| n | lane | sha merged | merge commit | collisions, and how each was settled |
+|---|---|---|---|---|
+| 4 | THE LOOK OF THE SITE, LOOK SITE 1 to 4, `lane/look-site-2026-12-14` (the Library, the Account, the sign-in's sheet, the Gallery's bars, Home's demonstrations; it left the join at `8499a78d9955`, before merges 52 to 56) | `2b0b9a25c2da7c210e3ffed02516a642896f8c40` | `0cdc67e9ddcd` | TWO FILES UNDER `src`, by rule (d), below; ONE UNDER `tests/design`, by class (e), below. `e2e/signin-one-container.spec.js` and `tests/lint/lucideTotality.test.js` merged by git in separate hunks. No file under `tests/security` or `supabase` changed by the merge |
+
+THE SETTLEMENT OF MERGE 4 UNDER `src`, OLD BESIDE NEW. The two files are the landing's page (`home/LandingArtifacts.jsx`,
+9 hunks; `home/LandingBelowFold.jsx`, 5 hunks), so the landing's form stands. IN EVERY ONE OF THE 14 HUNKS BOTH LANES
+RE-DREW THE SAME ELEMENT, so the landing's lines stand whole there; every hunk of the look-site lane that met nothing of
+the landing's is kept as git merged it. THE CHEAPER OF TWO HONEST READINGS (N-96 (b)): the other reading splices the
+look-site lane's attributes into the landing's lines one by one, which draws elements neither lane built. Where the
+look-site lane's own intent is NOT met by the landing's form, for the chair to overrule (each the landing's line kept):
+- `LandingArtifacts.jsx`, the tie between two towns (`Chip`): THE LANDING, a square tinted chip (its radius struck);
+  LOOK SITE, "a line of words in its tone's ink, not a pill" (ground and border transparent, padding 0).
+- `LandingArtifacts.jsx`, the demonstration's tabs: both turned the chosen tab's shadow into a 2 px border; LOOK SITE
+  also took the padding to `8px 12px 6px`; THE LANDING keeps `8px 12px`.
+- `LandingBelowFold.jsx`, the road's stop dot: THE LANDING, square and flat on paper, round with its lift on the dark
+  band; LOOK SITE, round everywhere, no lift anywhere.
+- `LandingBelowFold.jsx`, the stop's label: THE LANDING, a square bordered label on paper, a round outlined one on the
+  dark band; LOOK SITE, plain capitals, no box, no border.
+- `LandingBelowFold.jsx`, the gold stop mark: THE LANDING, body ink on the card with a square border; LOOK SITE, gold
+  ink, no ground, no border.
+Met by the landing's form (nothing lost): the cards' corners and lifts, the population as a square label (not a
+pill), the panel, the plates, the buttons, the map's labels. THE IMPORT: the theme's `R` dropped as the look-site lane
+dropped it (its last use left in a look-site hunk git merged); nothing else.
+
+THE SETTLEMENT OF MERGE 4 UNDER `tests/design`, BY CLASS (e) (`deepCraftKillList`; the landing's / the look-site's /
+the merged tree's measure / SET): `borderRadius` 62 / 46 / 47 / 46; `boxShadow` 49 / 49 / 50 / 49; `rgbaLiterals`
+148 / 150 / 144 / 144; `tintedCallouts` 153 / 154 / 151 / 151. The first two carry ONE OVER EACH, THE JOIN'S OWN (its
+tip 78 and 60 against 77 and 59, the same red as at the base): no ceiling rises at a merge to take it in, so
+`borderRadius` takes the measure less that one (46, the look-site lane's figure) and `boxShadow` stays 49. Every figure
+falls from the first parent's.
+
+BATCH TWO'S READS AT `0cdc67e9ddcd`, AS FAR AS THEY WENT: THE SECURITY FOLDER WHOLE BY NAME (10:10 to 10:41 UTC):
+2,893 of 2,897, the join's own two AND ONE CASE MORE, `sessionNoticesReadThePage` 1 (the case of the same shape FIFTH
+JOIN 12's second batch met; its wait is in that unpushed batch, not in the base). By rule (c): ITS FILE ALONE at the tip,
+GREEN 3 OF 3 (10:42 to 10:43 UTC); THE FOLDER WHOLE AGAIN WITH THE RUNNER HELD TO ONE WORKER (`--maxWorkers=1`), begun
+10:43 UTC: by 11:31 UTC it had printed the join's own two and nothing else, and it was STOPPED UNREAD at the chair's
+line (it could not be shown to read within ten minutes). NOT RUN on batch two: `tests/lint` and `tests/design`, the
+first paint. THEREFORE NOTHING OF BATCH TWO IS PUSHED.
+
 ## HELD FOR THE ONE SIGNING (FIFTH JOIN D 1), none taken
 
 | File | Old | New | Brought by |
 |---|---|---|---|
 | `tests/design/deepCraftKillList.test.js`, the `tintedCallouts` ceiling | 156 (the landing's lane) / 155 (the plans' lane) | 153, SET by this seat to the merged tree's measure (a fall, never raised) | merge 3 |
+| `tests/design/deepCraftKillList.test.js`, four ceilings at merge 4 | `borderRadius` 62, `boxShadow` 49, `rgbaLiterals` 148, `tintedCallouts` 153 | 46, 49, 144, 151 (batch two's settlement above; each a fall or equal) | merge 4 |
 | the first paint, the entry's static closure (raw / gzip / Brotli) | 1,307,895 / 411,429 / 344,409 (the base) | 1,307,985 / 411,447 / 344,470 (batch one's tip) | merges 1 to 3 (each lane names its own cause: Create's ground entry, the landing's preload map, the plans' ground entry and stylesheet) |
 | `tests/lint/sovereigntyLightingContract.walker.test.js`, the estate's file count (stored 3,996; red at the base) | 4,379 (the base) | 4,385 | merges 1 to 3 (the lanes' added files) |
 | `tests/lint/styleShorthandLonghand.walker.test.js`, the walk's liveness (floor 186; red at the base) | 158 (the base) | 157 | merges 1 to 3 |
@@ -80,18 +122,33 @@ the 14 px desk type, the plain "Visit" button) git merged by itself. The `create
 
 - Merge 1's commit message: its session trailer at first named another session, amended in place before any push,
   with the hooks (an amend with `--no-verify` was refused by this seat's permission check and was not tried again).
+- Merge 4's settlement under `src` (above): the landing's lines whole in each of the 14 hunks where both lanes re-drew
+  one element, the cheaper of two honest readings of rule (d); the five places where the look-site lane's intent is
+  not met are listed above for the chair.
 
 ## RESUME PLAN (FIFTH JOIN D 1; kept current)
 
 1. Read COMMON-TWENTIETH.md and `prompts/START-JOIN-LOOK-FIRST.txt` on the record whole, then T-49 points 12 and 13 of
    the chair's file and every newer entry naming FIFTH JOIN D or `lane/fifth-join-d-2026-12-15`; then this file.
 2. A full clone (`git fetch --unshallow origin`), `npm ci`. The base's figures: UNIT 1 above.
-3. BATCH ONE: the table above. If its tip is not on the remote, make it again from `997fec6966c6` by the table (each
-   settlement as written) and read the security folder whole at its tip.
-4. BATCH TWO: `lane/look-site-2026-12-14` at `2b0b9a25c2da7c210e3ffed02516a642896f8c40` (it left the join before merges
-   52 to 56 and shares four files with the landing's lane: the landing's page's form stands in the landing's files,
-   rule (d)); then `lane/site-page-gallery-2026-12-08` and `lane/site-page-compendium-2026-12-08`, each at the sha the
-   chair names by message alone.
+3. BATCH ONE (merges 1 to 3) IS PUSHED: the merges at `c24a12a6ed91`, this STATE upon it. BATCH TWO (merge 4) IS
+   NOT ON THE REMOTE. REMAKE IT (minutes): upon the branch's pushed tip, `git merge --no-ff --no-commit
+   2b0b9a25c2da7c210e3ffed02516a642896f8c40`; three files conflict. `src/components/home/LandingArtifacts.jsx` (9
+   hunks) and `src/components/home/LandingBelowFold.jsx` (5 hunks): take the first parent's side (the landing's lines)
+   in every hunk, then in `LandingBelowFold.jsx` drop `R` from the theme import (`FS, SP, ELEV, sans, serif_,`);
+   eslint clean on both. `tests/design/deepCraftKillList.test.js` (4 hunks): take the first parent's side, then set
+   `borderRadius` 46, `rgbaLiterals` 144, `tintedCallouts` 151, `boxShadow` stays 49 (the file then reds exactly
+   `borderRadius` 47 over 46 and `boxShadow` 50 over 49, the join's own one each). Then the reads of point 5 whole,
+   the security folder by rule (c) for `sessionNoticesReadThePage` (its file alone three times; the folder whole with
+   one worker: allow it well over an hour), then push.
+4. NEXT: `lane/site-page-gallery-2026-12-08` and `lane/site-page-compendium-2026-12-08`, each at the sha the chair names
+   by message alone (T-50 point 3 (c) names the compendium's close at `2c5ca30d03d3`, but a lane is merged only at a
+   sha a message names to this seat).
+4b. THE CHAIR'S WORDS TO THIS SEAT BY MESSAGE ALONE (T-51 is the chair's newest entry): its message at the line
+   (11:31 UTC on 2026-12-15): STOP; a merge half made is abandoned; a batch whose security run is not read is not
+   pushed (a run that will read within ten minutes is waited for and read by the rules); push what has passed, by the
+   hook; this STATE with its RESUME PLAN; one line `FIFTH JOIN D 1 STOPPED <sha>` and what lies local; start nothing
+   new. No other message of the chair's reached this seat.
 5. AT EVERY BATCH'S TIP: the security folder whole by name, once (234 files, about 30 minutes, in the background with
    its exit code in its own log); a red not the join's own read by rule (c); the three gates; `tests/lint` and
    `tests/design` whole, each red file run again at the base in a scratch worktree to class it; the first paint's three
@@ -99,3 +156,6 @@ the 14 px desk type, the plain "Visit" button) git merged by itself. The `create
    raw, gzip 9, Brotli 11). Then push by the explicit refspec, one line to the chair, and go on.
 6. THE CHAIR MAY STOP EVERY SEAT at the week's line: push what passes the gates, say the tip in one line; a merge half
    made is abandoned, never pushed. A successor on another account starts from this STATE alone.
+
+FIFTH JOIN D 1 STOPPED at the chair's line (11:31 UTC on 2026-12-15): batch one pushed with this STATE; batch two (merge 4)
+made and read in part, NOT PUSHED, to be remade by point 3; the gallery and the compendium never named by message.
