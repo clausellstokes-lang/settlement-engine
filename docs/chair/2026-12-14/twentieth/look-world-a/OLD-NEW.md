@@ -43,3 +43,37 @@ Every word the old tab printed, the new one prints. What moved, old beside new:
 - An event card with no lasting effects was itself a button that opened nothing; it is now plain text. An event with
   lasting effects still opens and shuts by a press on its line (and by Enter or Space), one at a time, and a link to it
   still opens it.
+
+## Daily Life (LOOK WORLD A 2, 2026-12-15)
+
+OLD at the left is this lane's tip `6713ed0294` (the Daily Life tab there is the join's, untouched); NEW at the right is
+the commit that carries these pictures. The same town, the same harness, now serving the tree's own `public/`: before
+each shot the page waited for its fonts and checked that Lora and Nunito had loaded (every shot passed). The old tab
+set its own lines in Georgia; the new one reads in the site's Lora.
+
+| Picture | What it shows |
+|---|---|
+| `pictures/05-daily-life-maker-1366.png` | Your Daily Life tab on a desk, as the town's maker |
+| `pictures/06-daily-life-maker-390.png` | Your Daily Life tab on a phone, as the town's maker |
+| `pictures/07-daily-life-players-1366.png` | The Daily Life tab your players see, on a desk |
+| `pictures/08-daily-life-players-390.png` | The Daily Life tab your players see, on a phone |
+
+What changes for a person: the Daily Life tab is set as a page of the book, like History. The four facts (Food,
+Access, Culture, Active stress) are a list of labels and words instead of four coloured tiles; the town's lines read
+as plain paragraphs on the page, at the reading size, instead of inside a bordered box. The page is longer on a desk,
+since the lines now read at the book's own size and measure.
+
+Every word the old tab printed, the new one prints, in the same order (measured on 24 born towns, the maker's page,
+the player view and both shared faces, with and without a saved account). What moved, old beside new:
+
+| Old | New | Why |
+|---|---|---|
+| "Food", "Access", "Culture", "Active stress" (a tile's label) | "Food:", "Access:", "Culture:", "Active stress:" | the kit's field list prints a label with the owner's colon (his word of 2026-12-12) |
+| The owner-only line in a bordered box with a purple left edge | the same caption and line, unboxed, in its owner-only mark | the look has no filled box or stripe; the caption is the one the rebuilt Power tab prints over its own owner-only block |
+
+## WHAT THE OLD DAILY LIFE DID THAT THE NEW ONE DOES NOT
+
+- The colours: each fact's tile had its own colour (Food's colour followed its band, from green to dark red; Access
+  brown, Culture blue, Active stress red), in its label, its edge and a tint of its ground. The words all stay; the
+  colours go, as the look's law orders. Food's word is still the food record's one word.
+- Nothing else: no control, link or message is lost.

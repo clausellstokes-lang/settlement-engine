@@ -34,9 +34,10 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 
 afterEach(cleanup);
 
-/** The Food tile's value, as the tab prints it. @param {HTMLElement} c */
+/** The Food fact's value, as the tab prints it: the field list's "Food:" row (the tile until LOOK WORLD A 2 set the tab
+ * in the kit's devices, 2026-12-15). @param {HTMLElement} c */
 const foodTile = (c) => {
-  const label = [...c.querySelectorAll('div')].find((d) => d.textContent === 'Food' && d.nextElementSibling);
+  const label = [...c.querySelectorAll('dt')].find((d) => d.textContent === 'Food:' && d.nextElementSibling);
   return label?.nextElementSibling?.textContent ?? null;
 };
 
