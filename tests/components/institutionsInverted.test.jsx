@@ -98,7 +98,7 @@ describe('2. the subtitle is a row of doors', () => {
     const granary = [...container.querySelectorAll('[data-testid="institution-card"]')].find((c) => c.textContent.includes('Granary'));
     const doors = within(granary.querySelector('[data-testid="institution-services"]')).getAllByRole('button', { name: /^Go to / });
     expect(doors.map((d) => d.textContent)).toEqual(['Grain sale']);
-    expect(granary.querySelectorAll('[data-testid="institution-service"]').length).toBe(1);
+    expect(granary.querySelectorAll('[data-testid="institution-services"] .lk-houses-name').length).toBe(1); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): a door is the roll's name wrapper
     // the inverse, not a copy: the row's own sentence is NOT on this page (anchored on the name)
     expect(container.textContent).toContain('Grain sale');
     expect(container.textContent).not.toContain('Sacks by the stone'); // anchored: the row name is asserted present one line above
@@ -200,7 +200,7 @@ describe('6. the Backs line (X-40): who the house contributes to, each a door to
     );
     const cards = [...container.querySelectorAll('[data-testid="institution-card"]')];
     const granary = cards.find((c) => c.textContent.includes('Granary'));
-    const backs = granary.querySelector('[data-testid="institution-backs"]');
+    const backs = granary.querySelector('[data-testid="institution-backs"]').closest('.lk-entry__line'); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's run-in line, its label beside its names
     expect(backs.textContent).toContain('Backs');
     expect(backs.textContent).toContain('Merchant Council');
     // under the description, above the doors
@@ -230,7 +230,8 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     const settlement = useStore((s) => s.settlement);
     return <InstitutionsTab settlement={settlement} canAuthor={canAuthor} />;
   }
-  const cardOf = (container, name) => [...container.querySelectorAll('[data-testid="institution-card"]')].find((c) => c.textContent.includes(name));
+  // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): a house is its entry with the editor the roll opens beneath it
+  const cardOf = (container, name) => [...container.querySelectorAll('[data-testid="institution-card"]')].find((c) => c.textContent.includes(name))?.closest('.lk-houses-at');
   const lineOf = (container, name) => cardOf(container, name).querySelector('[data-testid="institution-backs"]');
   beforeEach(() => { act(() => { useStore.setState({ settlement: RULED(), editMode: true }); }); });
   afterEach(() => { act(() => { useStore.setState({ settlement: null, editMode: false }); }); });
@@ -260,7 +261,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     const line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('Merchant Council');
     expect(line.textContent).toContain('Town Council');
-    expect(line.querySelector('[data-testid="institution-backs-authored"]')).toBeTruthy();
+    expect(line.querySelector('[title="Named by you"]')).toBeTruthy(); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's "✎ YOU" mark, by its title
     expect(cardOf(container, 'Granary').querySelector('[data-testid="institution-backs-editor"]')).toBeNull();
     // the Power tab's web agrees: the granary stands under both, by the DM word
     const web = deriveFactionSupport(useStore.getState().settlement);
@@ -277,7 +278,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     expect(useStore.getState().settlement.institutions[0]._userEdits.backs.value).toBe('');
     let line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('nobody');
-    expect(line.querySelector('[data-testid="institution-backs-authored"]')).toBeTruthy();
+    expect(line.querySelector('[title="Named by you"]')).toBeTruthy(); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's "✎ YOU" mark, by its title
     // outside edit mode the emptied line still shows, marked, so the DM can see what they said
     act(() => { useStore.setState({ editMode: false }); });
     line = lineOf(container, 'Granary');

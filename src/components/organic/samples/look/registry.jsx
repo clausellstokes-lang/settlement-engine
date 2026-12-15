@@ -164,7 +164,7 @@ export const LOOK_SAMPLES = Object.freeze([
 // ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11): the houses' sample pages. This registry is the one file outside the
 // proving directory that may import from it (the mount walker's PROVING TWIN arm). Declarations hoist, so the entries above
 // may name them. ──
-import InstitutionsRoll from '../../proving/InstitutionsRoll.jsx';
+import InstitutionsRoll from '../../../new/tabs/InstitutionsTab.jsx';
 import cityHouses from '../towns/city.houses.json';
 import thorpHouses from '../towns/thorp.houses.json';
 

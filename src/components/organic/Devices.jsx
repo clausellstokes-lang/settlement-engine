@@ -170,18 +170,19 @@ export function GroupLabel({ children, count = null }) {
  * margin column beside the entry and folds in above it on a phone. `stripe` (a colour) keeps a coloured left edge where a
  * form asks for one; `crisis` gives the one rubric rule. Parted from the next entry by a hairline. Given `kind`, the
  * ACCENT form decides where the kind and the edge go (deviceChoices :: accentOf): `todayStripe` is the live card's colour,
- * `keyed` form C's one keyed colour, drawn only on an entry with a clerk's word.
+ * `keyed` form C's one keyed colour, drawn only on an entry with a clerk's word. `testId` carries a switched tab's old card
+ * mark on the entry itself, beside its address (T-19 point 2 (d)); absent, the entry draws none.
  */
 export function Entry({ id, name, href, particulars: givenParts = null, word = null, margin: givenMargin = null,
   stripe: givenStripe = null, kind, accent = DEVICE_CHOICES.accent, todayStripe = null, keyed, crisis = false,
-  children = null, lines = [], className = '' }) {
+  children = null, lines = [], className = '', testId }) {
   const placed = kind !== undefined || todayStripe != null || keyed ? accentOf({ kind, status: word, todayStripe, ...(keyed ? { keyed } : {}) }, accent) : null;
   const particulars = placed ? placed.particulars : givenParts;
   const margin = placed ? placed.margin : givenMargin;
   const stripe = placed ? placed.stripe : givenStripe;
   const style = stripe ? { '--lk-stripe': stripe } : undefined;
   return (
-    <section id={id} className={cx('lk-entry', margin != null && 'lk-entry--keyed', stripe && 'lk-entry--striped',
+    <section id={id} data-testid={testId} className={cx('lk-entry', margin != null && 'lk-entry--keyed', stripe && 'lk-entry--striped',
       crisis && 'lk-entry--crisis', className)} style={style}>
       {margin != null && <div className="lk-entry__key">{margin}</div>}
       <div className="lk-entry__body">
