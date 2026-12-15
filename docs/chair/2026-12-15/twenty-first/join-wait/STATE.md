@@ -117,3 +117,17 @@ BUILT AND PUSHED: both cures, a file a commit, with this STATE. The branch's tip
 file is not this seat's. (2) If the chair orders the folder read again, run it whole by name once, in the background, its
 exit appended to its log, and write the figures here. (3) Close with `JOIN WAIT 1 CLOSED <sha>` to the chair. Nothing under
 `src` moves; no other file of the folder is this seat's.
+
+## CLOSE
+
+JOIN WAIT 1 CLOSED on the chair's word (its message of 17:09 UTC on 2026-12-15): the work ACCEPTED at
+`e6f443aee04d07da811d937fe86190e35bd2e670`; the three mergers take that tip as the first merge of their next batch. The
+RESUME PLAN above is spent: nothing is left to this seat.
+
+| case, by label | what this seat did | runs |
+|---|---|---|
+| `sessionNoticesReadThePage` | its wait BUILT (`19404f5fb266`), control and plant | base: 5 alone (1 red); tip: 5 alone, 3 loaded, the folder once, all green |
+| `dailyLifeReadsThePage` | its wait BUILT (`63040672f9ae`), control and plant | base: 5 alone, 20 loaded, all green; tip: 5 alone, 3 loaded, the folder once, all green |
+| `logMask.pglite`, the log's masking (the third red of (c)) | NOT BUILT, not this seat's: recorded by label, changed by no one (the chair's word) | tip: the folder once (timed out), 4 alone (1 timed out); base: 4 alone, all green |
+
+The six other files of (d): not changed, none red in the folder's run.
