@@ -50,13 +50,39 @@ BY NAME on the cure: `washOutlines`, `siteGrammarSheet`, `viewGrounds`, `washWra
 `dossierBarLive`, `dossierBookmarks`, `dossierFrameSwitch`, `deepCraftKillList`: 154 green, 2 skipped as written, 2 red:
 `deepCraftKillList` borderRadius and boxShadow, THE BASE'S OWN (DOSSIER GROUND 2 named them; the lines they count equal
 at the base and the cure, boxShadow 60, borderRadius 102, rgba 156).
-THE FRAME'S AND THE BOX'S BROWSER CASES on the cure (`dossier-ground` 13, `dossier-box-outline` 2, `dossier-bookmarks-box`
+THE FRAME'S AND THE BOX'S BROWSER CASES on the cure (`dossier-ground` 11, `dossier-box-outline` 2, `dossier-bookmarks-box`
 9, `dossier-bookmarks` 3, `frame-ribbon-shut` 2, `frame-floating-panel` 2): 29 of 29 after the one re-aim signed below
 (27 of 29 before it). The box and the ribbon hold their place under the header as before (the owner's word of today; no
 case of this unit moves them).
 SEEN, FOR THE CHAIR'S LOOK: on a made draft at rest the bar stands above the card, so no paper lies beside its ends there
 (the paper's sides begin at the card's top): the ends dissolve 28 px into the picture. Drawing paper up beside the bar
 is a form of the frame, not built.
+
+Pushed at `269aae9f2323b81122bf3ec14f5187af9d706a7b` and named to the chair (asking nothing).
+
+### UNIT 3: THE BOX'S FAR SIDE AND FOOT READ STRAIGHT (T-49 point 9 (e), point 13 (c))
+
+MEASURED FIRST: the box's own case's figures (the half-covered line's range, turns and straight stretches) and two more
+of this seat's (the nine-tenths line; the half line averaged over 33 px) are alike on the box as built and on a finer
+noise tried: no geometry of the outline reads straight. LOOKED AT on the page at 1,440, scale 2: a faint STRAIGHT LINE
+DOWN THE FAR SIDE AT THE BOX'S OWN EDGE AND ONE ACROSS ITS FOOT, and a faint rectangle out to the band's end. THE CAUSE:
+DOSSIER GROUND 4's ease maps the clamp's range at the row's own slope, `0.5 - slope / 2` to `0.5 + slope / 2`; at the
+box's slope of 1.7 that range runs past 0 and 1, so the box's table ran 0.0625 to 0.9375: paper at 6 in the hundred out
+to the band's outer end (the rectangle) and at 94 at the box's edge, against the box's own full paper (the step).
+THE CURE, `scripts/generate-wash-outlines.mjs` `ease()` alone: the table maps only the part of that range inside 0 to 1.
+At a slope of 1 or less nothing changes, so every other row's table, the eight other outlines, the dossier's paper and the
+bars' mask are byte-equal (the terms and privacy pins hold); `wash-dossier.css` moves in the box's two image lines alone
+(`ff215e91...77ed` -> `40505ac2...fdb7`). THE BOX KEEPS ITS OWN OUTLINE (its own slope, amplitude, frequency, octaves and
+bands, as T-49 point 9 (e) rules) and takes the ease whole. A finer, softer noise was tried (slope 1, frequency 0.02, two
+octaves) and is not built: the ruling keeps the box's own outline, and the straight lines were the table's.
+RED FIRST: `tests/build/washOutlines.test.js`, a new case per page's file ("every image it carries reaches exactly nothing
+and exactly full", the rows written into it by `of` included): red on the base for `wash-dossier.css` (the box's two
+images, `[0.0625, 0.9375]`), green on the cure, the file 40 of 40. THE PLANT (the old ease put back): that case red; out,
+sha256 equal: the generator `a6c15aad928e81ff315f7f668a5cedbba015d27675f5c290a75de65cb351d08f`, `wash-dossier.css`
+`40505ac213dc70fd158939b15661ea99d8227674caa2159a2df28a3648fecdb7`. The box's own case
+(`e2e/dossier-box-outline.spec.js`) neither weakened nor re-aimed. ON THE CURE: `dossier-box-outline` 2, `dossier-bookmarks-box`
+9 and `dossier-ground` 11, 22 of 22. LOOKED AT, old beside new at 1,440: the line down the far side and the line across
+the foot are gone; the edge is the box's own torn edge, dissolving.
 
 ### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 5
 
@@ -73,10 +99,11 @@ is a form of the frame, not built.
 
 1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start files
    (5, then 4 by pointer), T-46 point 3, T-49 points 9, 12, 13 and every chair entry newer naming the ground; then this file.
-2. Unit 2 (the bars) is pushed; the chair looks on its preview. NEXT: unit 3, THE BOX'S FAR SIDE AND FOOT READ STRAIGHT
-   (T-49 point 9 (e), 13 (c)): it keeps its own outline (generator row `dossier-box`) and takes the ease alone; its case
-   `e2e/dossier-box-outline.spec.js` is not weakened or re-aimed. Then the footer's strip apart (its 1 px line leaves, its
-   head dissolves by the profile, its links on the full dark), then DOSSIER GROUND 4's resume plan from its (iv).
+2. Units 2 (the bars) and 3 (the box: the ease's table reaching 0 and 1 at any slope) are pushed; the chair looks on its
+   preview. NEXT: THE FOOTER'S STRIP, apart and last of the look (T-46 point 3; DOSSIER GROUND 4's ruling point 4): in
+   `src/App.jsx` (`<footer>`, sticky, a gradient and a 1 px line at .25 across its head) the line leaves and its head
+   dissolves upward by the profile, its links on the full dark; its own commit, red first. Then DOSSIER GROUND 4's
+   resume plan from its (iv) (pictures are the chair's; the walk; the frames; the first paint by the masked proof).
 3. The scratch, never committed: as DOSSIER GROUND 4's point 3 (a config outside the tree importing the repository's,
    `executablePath` `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the repository, the
    chromium project alone, traces, video and screenshots off; `PW_DIR` for scratch specs).

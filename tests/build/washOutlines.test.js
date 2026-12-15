@@ -182,6 +182,19 @@ describe('the seamless fade: every outline eases its alpha after the clamp, by o
       }
     });
   }
+  // EVERY IMAGE A PAGE'S FILE CARRIES, the rows written into it by `of` included (the bookmarks' box, the dark bars),
+  // eases to exactly nothing at its band's outer end and exactly full at its inner end, whatever the row's own slope:
+  // a table that stops short draws a faint rectangle out to the band's end and a step at the box's edge, two straight
+  // lines (DOSSIER GROUND 5; T-49 point 13 (c), "the box's far side and foot read straight").
+  for (const name of WASH_NAMES) {
+    it(`wash-${name}.css: every image it carries reaches exactly nothing and exactly full`, () => {
+      const css = readFileSync(join(OUT_DIR, `wash-${name}.css`), 'utf8');
+      const images = [...css.matchAll(/data:image\/svg\+xml,([^"]*)/g)].map((m) => decodeURIComponent(m[1]));
+      expect(images.length, 'presence control: the file carries its images').toBeGreaterThanOrEqual(2);
+      const ends = images.map(table).map((t) => [t[0], t[t.length - 1]]);
+      expect(ends.every(([a, b]) => a === 0 && b === 1), JSON.stringify(ends)).toBe(true);
+    });
+  }
   it('one profile: slope 0.7, amplitude 0.9, the frequency 0.28 over the mean side band, the side band about 95', () => {
     for (const name of WASH_NAMES) {
       const p = outline(name).params;

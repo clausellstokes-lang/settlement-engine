@@ -44,9 +44,13 @@ export const OUT_DIR = join(ROOT, 'src/styles/wash');
 export const FINAL = Object.freeze({ slope: 0.7, amp: 0.9, f: 0.00295, oct: 2, side: [88, 102], head: [57, 69], foot: [86, 105] });
 /** The ease after the clamp (the transfer's table, 33 points): smootherstep over the clamp's own range at the profile's
  *  slope, 0.5 - slope / 2 to 0.5 + slope / 2 (the field's 0 and 1), so the band's outer end is exactly nothing, the core
- *  exactly opaque paper, and the curve flat at both ends; the half-strength line is where the clamp put it. */
+ *  exactly opaque paper, and the curve flat at both ends; the half-strength line is where the clamp put it. At a slope
+ *  over 1 that range runs past 0 and 1, where the clamp has already cut: the table then spans 0 to 1 itself, so a row
+ *  with a steeper slope of its own (the bookmarks' box) still reaches nothing and full paper (DOSSIER GROUND 5: short of
+ *  them it drew a faint rectangle out to its band's end and a step at the box's edge, two straight lines). */
 export const ease = (slope) => Array.from({ length: 33 }, (_, i) => {
-  const t = Math.min(1, Math.max(0, (i / 32 - (0.5 - slope / 2)) / slope));
+  const lo = Math.max(0, 0.5 - slope / 2), hi = Math.min(1, 0.5 + slope / 2);
+  const t = Math.min(1, Math.max(0, (i / 32 - lo) / (hi - lo)));
   return +(t * t * t * (t * (6 * t - 15) + 10)).toFixed(4);
 }).join(' ');
 // A NAME WITH SETTINGS OF ITS OWN (DOSSIER GROUND 1; the twentieth chair's T-30 point 3). `dossier`: a settlement's page,
