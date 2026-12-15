@@ -163,13 +163,13 @@ describe('UX consolidation — the Outlook page says each fact once (RULINGS-T2 
         { severity: 'warning', title: 'Banking Gap', description: 'No moneylender.' },
       ],
     })} />);
-    for (const title of [/By-Design Contradictions/, /Warnings \(1\)/]) fireEvent.click(screen.getByText(title));
+    for (const title of [/By-Design contradictions/, /Warnings \(1\)/]) fireEvent.click(screen.getByText(title));
     const text = container.textContent;
     expect(text).toContain('A library above its tier.');
     expect(text).toContain('Carts no longer arrive.');
     // THE BLOCK LAW (X-16 rung 5, BUILD-W2-BLOCKLAW U4): the collapsed By-Design reference
     // follows the open Active Stress facts.
-    expect(text.indexOf('By-Design Contradictions')).toBeGreaterThan(text.indexOf('Active Stress Effects'));
+    expect(text.indexOf('By-Design contradictions')).toBeGreaterThan(text.indexOf('Active stress effects')); // the heads in the kit's sentence case (LOOK SYSTEMS 1)
     expect(text).toContain('No moneylender.');
     expect(text).not.toContain('plot seeds, not problems to fix'); // anchored: the by-design reason is on this render
     expect(text).not.toContain('working as intended'); // anchored: the stress description is on this render

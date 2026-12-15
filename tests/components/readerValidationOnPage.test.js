@@ -103,7 +103,7 @@ describe('ruling 2 — the verdict count and the Critical Issues list are one li
     const leaves = [...container.querySelectorAll('*')].filter((n) => n.children.length === 0).map((n) => (n.textContent || '').trim());
     const stated = leaves.map((x) => x.match(/^(\d+) critical$/)).find(Boolean);
     cleanup();
-    const listed = t.match(/Critical Issues \((\d+)\)/);
+    const listed = t.match(/Critical issues \((\d+)\)/); // the new look's head, in the kit's sentence case (LOOK SYSTEMS 1)
     expect(stated?.[1]).toBe('2');
     expect(listed?.[1]).toBe(stated?.[1]);
     // anchored: the chip and the list heading are matched in this same text on the two lines above

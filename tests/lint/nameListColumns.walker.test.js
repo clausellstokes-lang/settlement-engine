@@ -104,6 +104,9 @@ const RULED = Object.freeze({
   'src/components/new/tabs/SubstrateTab.jsx :: rows':
     'columns — the sixteen settlement foundations, each a label and one band word. A glance '
     + 'table, not a passage; the band still sits at the right edge of its own column.',
+  'src/components/new/tabs/systemsLook.jsx :: segments':
+    'inline-run (a desk paragraph\'s words and the names linked inside it run inline as one sentence: the '
+    + 'Systems tabs\' MentionText in the look\'s link form, LOOK SYSTEMS 1).',
   'src/components/new/tabs/MagicTab.jsx :: FACET_ORDER':
     'columns — the six envelope facets, each a label and one typed word. At six rows the '
     + 'primitive\'s own floor gives two columns and never three.',
