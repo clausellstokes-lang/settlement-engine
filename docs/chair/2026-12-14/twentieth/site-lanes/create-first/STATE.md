@@ -180,7 +180,11 @@ presses the first screen's old "Basic" and "Advanced".
 1. Read COMMON-TWENTIETH.md, the start file and SITE-LANES-COMMON.txt on the record; then this file; then the chair's
    entries newer than T-45 that name this seat (the ruling on the STOP above first).
 2. `git fetch --unshallow origin`; `npm ci`. Units 1 to 3 are DONE and pushed; the merged tip is this file's commit.
-3. The STOP line is built by the chair's standing word (above); build any later ruling on it first.
+3. The STOP line is built by the chair's standing word (above), and the chair took it by message at 08:03 UTC
+   (units 2 and 3 and 7354eed63e83 taken; the member's heading stays out; the owner may put it back).
+3b. THE CHAIR'S WORD OF 08:03 UTC: THE PLAIN PASS (6b below) IS REPLACED BY THE STRICT PASS, by the owner's order of
+   2026-12-15: T-49 of the chair's file, and beside the start file on the record `START-STRICT-PASS.txt` and
+   `STRICT-C-CREATE.txt`. IT IS THE SUCCESSOR'S FIRST UNIT after its base, BEFORE the floor of writing (unit 5).
 4. UNIT 4, THE ROADMAP'S ROWS (the roadmap's 4.B1, on the record), the arrow at the cap DONE (above); the rest: "Forge a town" carries no arrow
    (the lane's E1) and its trailing ArrowRight icon does not render; "Create free account" + an arrow sign at the cap DOES carry
    one: cut the arrow sign, the word otherwise unchanged (RULED). The trailing "Sign in" is cut (the lane's E2). "No
@@ -191,7 +195,7 @@ presses the first screen's old "Basic" and "Advanced".
    member), one table of the runs under 14 px; raise this page's own files' runs; list a shared part's.
 6. UNIT 6: one line: this lane's form is `FoundingWorldsCards.jsx` on Create's first screen; the landing's commons
    keep `FoundingWorlds.jsx` (the landing's lane also changed it); the Library's sample shelf is the third drawing.
-6b. THE PLAIN PASS (the chair's message, point 3, as T-47 point 2 (b) changes it: the table is BUILT AT ONCE by the
+6b. (REPLACED BY THE STRICT PASS, 3b above; kept for the record) THE PLAIN PASS (the chair's message, point 3, as T-47 point 2 (b) changes it: the table is BUILT AT ONCE by the
    rule and sent WITH the push; the message asks nothing; HELD kinds of T-47 point 2 (c) are not built; read T-46 and
    T-48 on the record first): MEASURE FIRST one table of every sentence, label and line of the
    app's own the merged screen prints, at 1,440 and 390, every state reachable (a visitor, a member, the note of an
