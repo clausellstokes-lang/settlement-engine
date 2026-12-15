@@ -12,7 +12,39 @@ session_019yED1Q88q87QZZumdG6rAK). Session: session_019yED1QwqEybv3Ut5cA3hUm. Se
 `30122241f2154d4130084f0048b82004995b41f1`, equal. The four lanes of the batch read by name at 15:10 UTC, each equal to
 the sha named. The checkout unshallowed whole; `npm ci` exit 0. Base figures taken from FIFTH JOIN D 1's STATE below.
 
-### BATCH TWO, MADE AGAIN AS ONE BATCH (merges 4 to 7, 15:11 to 15:14 UTC upon `30122241f215`). NOT PUSHED: STOPPED BY RULE (c)
+### BATCH TWO, REMADE BY THE CHAIR'S RULING (17:09 UTC) WITH JOIN WAIT 1 FIRST: merges 4 to 8, 17:10 to 17:12 UTC upon `241a76c762f6`. PUSHED
+
+| n | lane | sha merged | merge commit |
+|---|---|---|---|
+| 4 | JOIN WAIT 1, `lane/join-wait-2026-12-15` (the two load-sensitive cases' wait; read and accepted by the chair) | `e6f443aee04d07da811d937fe86190e35bd2e670` | `2c0b24d835` (no collision: two case files under `tests/security` and its STATE) |
+| 5 | THE LOOK OF THE SITE, `lane/look-site-2026-12-14` | `b0ea45552db56ca2529a3707268d9089de01b887` | `51b181063b` |
+| 6 | THE COMPENDIUM, `lane/site-page-compendium-2026-12-08` | `ad70e15f3e000e04296266fb4c9dba9b9825e7f3` | `a2970960ac` |
+| 7 | THE GALLERY, `lane/site-page-gallery-2026-12-08` | `a840e65356f000e3faf1061753d1d4031596950c` | `03a7f29e33` |
+| 8 | THE LANDING, `lane/site-page-landing-2026-12-08` | `371316b3089c5ae4701d4e9a767a07e423dc9d05` | `0d30a75cfe` |
+
+Merges 5 to 8 met the same collisions as the held batch below, each settled by taking the held merge's settled file
+(ACCEPTED by the chair at 16:05 UTC). The tip's tree equals the held tip `8336f9bbf4` but for JOIN WAIT 1's two case
+files and the two STATE files (`git diff --stat`: those four files alone).
+
+READS AT THE TIP `0d30a75cfe`:
+- THE SECURITY FOLDER WHOLE BY NAME, THE BINDING RUN WITH ONE WORKER (the chair's ruling (4); every case, none changed,
+  skipped or given more time; 17:12 to 18:17 UTC): 231 green, 1 skipped, 2 red; 2,894 of 2,897: THE JOIN'S OWN TWO
+  ALONE (`playerFilesAtRest` (f), `houseDescReadCensus` the pinned total). `sessionNoticesReadThePage` and
+  `dailyLifeReadsThePage` GREEN.
+- `tests/lint` AND `tests/design` WHOLE BY NAME (288 files, 18:18 to 18:35 UTC): 37 files red, 75 cases (batch one: 36,
+  73). The 37 run at the base `997fec6966c6` in a scratch worktree: 76 red titles there. EVERY RED TITLE AT THE TIP IS THE
+  BASE'S but four: the two of `deepCraftKillList` whose titles carry the ceiling (the join's own one over each, as
+  before), and TWO NEW, both of `presumedThings.walker` (ARM 1, a source literal naming a thing in
+  `generate/FoundingWorlds.jsx`, the ruled word "Forge your own "; ARM 3, a stale strip row for
+  `home/LandingArtifacts.jsx`): BOTH RED AT THE LANDING LANE'S OWN TIP `371316b3`: THE LANE'S OWN FAULT OF FORM, named,
+  not cured.
+- THE FIRST PAINT, the entry's static closure (8 files; `npm run build`; raw / gzip 9 / Brotli 11): THE BASE 1,307,895 /
+  411,429 / 344,409; batch one 1,307,985 / 411,447 / 344,470; THIS TIP 1,308,472 (+577 on the base) / 411,584 (+155) /
+  344,562 (+153). The test's three budgets (1,175,492 / 373,999 / 313,994) stand below the base already. Listed for the
+  one signing; no pin taken.
+- THE THREE GATES: run by the push's hook.
+
+### THE HELD BATCH (merges 4 to 7, 15:11 to 15:14 UTC upon `30122241f215`), STOPPED BY RULE (c), NEVER PUSHED; SUPERSEDED BY THE REMADE BATCH ABOVE
 
 | n | lane | sha merged | merge commit (local) | collisions, and how each was settled |
 |---|---|---|---|---|
@@ -54,6 +86,9 @@ no ceiling rises); merges 5 and 6: no figure moves (measured); merge 7: `rgbaLit
 
 ### NAMED, NOT CURED (start file (g))
 
+- The landing's lane at `371316b3`: `tests/lint/presumedThings.walker.test.js` ARM 1 and ARM 3, two cases, red at the
+  lane's own tip (above).
+
 - `tests/components/washWrapper.test.jsx`, the two `generate` rows of "a view on today's ground" (desk and phone):
   green at the base `997fec6966c6`, red on every tree holding batch one (Create's first screen's lane puts `/create`'s
   pages on the wash; the row still reads `/create` as today's ground). Not of the security folder.
@@ -63,6 +98,7 @@ no ceiling rises); merges 5 and 6: no figure moves (measured); merge 7: `rgbaLit
 | File | Old | New | Brought by |
 |---|---|---|---|
 | `tests/design/deepCraftKillList.test.js`, four ceilings | `borderRadius` 62, `boxShadow` 49, `rgbaLiterals` 148, `tintedCallouts` 153 | 46, 49, 141, 151 (each a fall or equal; measured) | merges 4 and 7 |
+| the first paint, the entry's static closure (raw / gzip / Brotli) | 1,307,895 / 411,429 / 344,409 (the base) | 1,308,472 / 411,584 / 344,562 (batch two's tip) | merges 1 to 8 |
 | `tests/lint/proseNumerics.test.js`, the line pin of `{town.pressure}` in `LandingArtifacts.jsx` (red at the base) | as the landing's STATE gives it | not re-aimed: a pin for the one signing | merge 7 (the landing's STATE leaves it for the joiner) |
 
 ### RESUME PLAN (FIFTH JOIN D 2; kept current; IT REPLACES FIFTH JOIN D 1's BELOW)
@@ -71,17 +107,17 @@ no ceiling rises); merges 5 and 6: no figure moves (measured); merge 7: `rgbaLit
    point 1 (b), T-52 points 2 (aq), (at) and 4 (a), and the twenty-first chair's file
    (`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the record) for every entry naming this seat.
 2. A full clone, `npm ci`. The lane's pushed tip holds batch one and STATE alone.
-3. THE STOP IS RULED (the chair by message, 16:05 UTC): WAIT. N-141 point 1 (b) as written: the tree seen red is pushed
-   nowhere, and one worker changes nothing. The eight files' settlements are ACCEPTED as written above (the kill list
-   46/49/141/151; the five places in the landing's form; GallerySidebar in the Gallery's form). WHEN THE CHAIR NAMES JOIN
-   WAIT 1's TIP (`lane/join-wait-2026-12-15`): batch two made again as one batch, THAT LANE ITS FIRST MERGE, then the
-   four merges above (from `d2-batch-two-local` if the container holds it, else remade by the table), each at the sha
-   named and no other; then the security folder whole by name once at the tip: PUSH ONLY IF `sessionNoticesReadThePage`
-   AND `dailyLifeReadsThePage` ARE GREEN IN THAT WHOLE RUN; either red again is a stop with the trace. A BATCH THREE
-   follows with the Gallery's and the create-first lane's later tips, as the chair names them once read. `tests/lint` and `tests/design` whole against the base's red
-   titles; the first paint (`npm run build`, the entry's static closure by a scratch copy of
-   `tests/build/vendorPdfLazy.test.js`'s own BFS, raw, gzip 9, Brotli 11) beside the base's 1,307,895 / 411,429 /
-   344,409; push by the explicit refspec; one line; END THE TURN.
+3. BATCH TWO IS PUSHED (merges 4 to 8 above, JOIN WAIT 1 first). NEXT, BATCH THREE as the chair named it at 17:09 UTC,
+   each tip re-read by name first (a moved tip is a line to the chair; the named sha is merged, never a newer tip):
+   `lane/site-page-gallery-2026-12-08` at `4676aabe3bd40ea349656ba4f5dbcbbc937f0b06` (at 17:10 UTC the branch already
+   stood beyond it, at `ad7d7809`, its successor at work), then `lane/site-page-create-first-2026-12-08` at
+   `fb8f98777e9e4551fa38bc114a9db181caa7e51d`. The chair's trial merge met, at the Gallery: two `gallery` rows in
+   `src/config/pageBackgrounds.js` to be joined into ONE row holding both pages; `src/styles/wash/wash-gallery.css`
+   regenerated by the repository's own generator, never hand-edited, its check then passing; `GallerySidebar.jsx` the
+   Gallery lane's whole; `GalleryTopbar.jsx` keeping both the lane's named exports and the default export Maps and
+   Campaigns mount. THE BINDING RUN (the chair's ruling (4)): the security folder whole, ONE WORKER from the start; a red
+   in it stops the batch; no third run. Then `tests/lint` and `tests/design` whole against the base's titles, the first
+   paint, push, one line, END THE TURN.
 4. Later tips come by the chair's message. THE CHAIR MAY STOP EVERY SEAT at the week's line: push what passes, one line.
 
 ## FIFTH JOIN D 1 (the record as it left it)
