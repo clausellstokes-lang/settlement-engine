@@ -98,19 +98,8 @@ describe('(a), (b), (c), (g): THE SHEETS', () => {
     expect(DESK).toMatch(/\.lk-dr \{[^}]*max-height: calc\(100vh - var\(--lk-bm-top, var\(--lk-sl-dock\)\) - 1rem\);/);
     expect(DESK).not.toMatch(/\.lk-dr \{[^}]*height: 100%/);
   });
-  test('(b) NOTHING ELSE PAINTS PAPER IN THE MARGIN: while it stands the frame\'s sheet paints none and the column its own; the card paints round the head and the column alone', () => {
-    expect(DESK).toMatch(/\.lk-dr-frame--margin \.lk-sl \{ background-color: transparent; \}/);
-    expect(DESK).toMatch(/\.lk-dr-frame--margin \.lk-sl-column \{ background-color: var\(--_ground\); \}/);
-    const m = RAIL_CSS.match(/\.lk-dossier-card:has\(\.lk-dr-frame--margin\) \{([^}]*)\}/);
-    expect(m, 'the card\'s rule while the margin stands').not.toBeNull();
-    // the head's paper and edge down to the frame's top; the column's paper beside the margin and its edge under it
-    expect(m[1]).toMatch(/--_lk-h: calc\(var\(--lk-dr-head, 100%\) \+ 1px\);/);
-    expect(m[1]).toMatch(/--_lk-w: calc\(100% - var\(--lk-dr-margin, 0px\) - 1px\);/);
-    expect(m[1]).toMatch(/var\(--_lk-p\) 0 0 \/ 100% var\(--_lk-h\) no-repeat border-box, var\(--_lk-p\) 100% 0 \/ var\(--_lk-w\) 100% no-repeat border-box;/);
-    expect(m[1]).toMatch(/border-left-color: transparent; border-bottom-color: transparent;/);
-    // the box round the frame (its inline ground) paints none there
-    expect(RAIL_CSS).toMatch(/\.lk-dossier-card :has\(> \.lk-dr-frame--margin\) \{ background: none !important; \}/);
-  });
+  // "(b) NOTHING ELSE PAINTS PAPER IN THE MARGIN" LEFT, SIGNED BY THE CHAIR (T-43): its subject was the struck paint; the one paper
+  // is held by the box case's seam row (e2e/dossier-bookmarks-box.spec.js).
   test('(g) NOTHING TO SHOW, NO MARGIN: no rule outside the rail\'s own pin makes a track; the list\'s sheet keeps one block', () => {
     expect(LIST_CSS.length).toBeGreaterThan(0);
     // anchored: the line above proves the list's sheet is read
@@ -186,12 +175,8 @@ describe('(b), (f), (g): THE PART SAYS WHERE ITS MARGIN STANDS', () => {
     expect(frame(c).classList.contains('lk-dr-frame--margin')).toBe(false);
     expect(painted(c)).toEqual(['', '']);
   });
-  test('A FRAME THAT IS NOT LAID OUT (no width: a sample page\'s static mount) says nothing and hands nothing, so its markup is as before', async () => {
-    device();
-    const { container: c } = await mount(inCard());
-    expect(frame(c).className).toBe('lk-dr-frame');
-    expect(painted(c)).toEqual(['', '']);
-  });
+  // "A FRAME THAT IS NOT LAID OUT" LEFT, SIGNED BY THE CHAIR (T-43): its subject was the margin's measure, which the box form does
+  // not have; where the box stands is the sheet's rule alone.
   // RE-AIMED BY FIRST SCREEN 5: what the part hands in the box form is the pin's top, on the frame; at the end it is taken away.
   test('TAKEN AWAY AT THE END: the frame gone, the pin\'s top it was handed is taken away and the card is handed nothing', async () => {
     laidOut();
