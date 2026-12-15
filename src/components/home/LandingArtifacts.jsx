@@ -613,13 +613,13 @@ const squareLabel = {
   display: 'inline-flex', alignItems: 'center', fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
   color: BODY, background: CARD, border: `1px solid ${BORDER}`, padding: `${SP.xs}px ${SP.sm}px`,
 };
-const STATE_INK = { draft: '#6a4a1c', raw: '#6b5340', narrated: '#6a2a9a' };
+// The word names the state; its ink is the label's own (no second channel: the look's law, T-42 point 4 (b)).
 function StateLabel({ kind }) {
   const label = tx('state.badges')?.[kind] || kind;
   const aria = tx('state.tooltips')?.[kind] || `${label} state`;
   return (
     <span role="status" aria-label={aria} title={aria} style={{
-      ...squareLabel, padding: '3px 8px', color: STATE_INK[kind], letterSpacing: '0.04em',
+      ...squareLabel, padding: '3px 8px', letterSpacing: '0.04em',
     }}>{label}</span>
   );
 }
