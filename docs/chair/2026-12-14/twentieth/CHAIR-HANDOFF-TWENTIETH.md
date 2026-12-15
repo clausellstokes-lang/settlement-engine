@@ -2452,3 +2452,156 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     F 1; FIFTH JOIN 11; FIRST SCREEN 2; DOSSIER GROUND 1; LOOK SYSTEMS 2; LOOK WORLD A 2. THE NEXT PLACES, IN THIS
     ORDER: LOOK SUMMARY 2; a successor for the bookmarks' step 2 once the ground stands; then the builders T-21 briefs
     and has not seated.
+- **T-32 THE OWNER: THE NEW PAGE ALONE IN EVERY PICTURE, THE MOCK PAGES OF THE REPOSITORY AS THE TARGET, AND THE PACE;
+  A FAULT OF THE CHAIR'S; THE PICTURE RULE MADE AGAIN; THE JOINER MERGES IN BATCHES; THE GROUND'S MEASURE RULED;
+  SERVICES CLOSED; ONE BUILDER SEATED (written 00:24 UTC on 2026-12-15).**
+  - 1. THE OWNER'S WORDS, four messages in this order, each answered at once:
+    - (a) On two pictures of the bookmarks' first step that the chair had sent him: "with the new page! please note
+      that I NO longer refer to the old design".
+    - (b) "also listen, didn't you have mock images of what the pages should look like? please check the repsitory".
+    - (c) "also... what's taking so long with the site pages design?".
+    - (d) "have you designed them all already?".
+  - 2. A FAULT OF THE CHAIR'S, named to him. The two pictures of point 1 (a) (`02-maker-middle-1366.png` and
+    `03-maker-top-1920.png` of the bookmarks' lane) were taken on that lane alone, where the frame is new and the tabs
+    and the index inside it are still the old ones, and the chair sent them with a line asking him to look past the
+    old parts. He does not look at the old design any more (T-30 point 2 (a) had already said that the dossier's look
+    means the new version), and the scratch tree of T-31 point 7 was ruled and not yet used for them. Point 3 is the
+    cure.
+  - 3. THE PICTURE RULE, MADE AGAIN. It stands IN PLACE OF the pairs of LOOK-ALL-COMMON point I.3 and of the six tabs'
+    start files, and of the scratch tree of T-31 point 7. The faces' rule of T-31 point 6 (c) stands.
+    - (a) NO PICTURE FOR THE OWNER SHOWS ANY OLD DESIGN: no old half, no old tab inside a new frame. Where he is shown
+      a change, the other side is the new page without that one change.
+    - (b) THE CHAIR TAKES THE OWNER'S PICTURES ITSELF, on a joined preview: a tree in the chair's own container, NEVER
+      PUSHED, the join's tip with every pushed new piece merged into it. No test is run on it and nothing is signed
+      from it. Where two lanes meet in a source file it takes both when the two changes are independent and leaves the
+      later lane out otherwise; what it meets is passed to the joiner as data, never as a ruling. Every picture from
+      it is drawn by the built site in the site's own faces.
+    - (c) A BUILDER MAKES NO OLD-BESIDE-NEW PAIRS AND NO SCRATCH TREE. Its pictures are its proof alone: at most four
+      a surface, of the new form only, on its lane's own tree, in the site's own faces, each looked at and said.
+    - (d) WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT stays owed for every surface, IN WORDS: a table in the lane's
+      `OLD-NEW.md`, from the builder's own reading of the old and the new markup and one mounted walk of each (none,
+      or each by name).
+    - (e) A SURFACE IS PUSHED THE MOMENT IT IS WHOLE AND ITS NAMED TESTS ARE READ, before its pictures, its sha to the
+      chair in one line.
+    - (f) The pairs that two lanes pushed in fallback type (T-31 point 6) are not retaken: they leave those lanes in
+      the commit that adds the four.
+    - (g) Told by message to every builder that takes pictures, and written into LOOK SUMMARY 2's seating message.
+  - 4. THE MOCK PAGES ARE NAMED AS THE TARGET (his message (b)). They are in the repository and the chair had not
+    shown them to him or named them to the builders of the frame's ground and bookmarks.
+    - (a) WHERE THEY STAND: the look's sample pages under `src/components/organic/samples/look/` (the frame in
+      `LookOverview.jsx :: LookFrame`; the list of sections and the actions in `LookRail.jsx`, `LookRailMount.jsx`,
+      `LookSectionList.jsx`, `look-rail.css`, `look-f3.css`; a page each for the Overview, Institutions, Economics,
+      History, People and Notes), the four sample screens beside them (`DossierSample.jsx`, `LibrarySample.jsx`,
+      `CompendiumSample.jsx`, `PricingSample.jsx`), and the earlier chairs' pictures of them on the join's tip:
+      `docs/chair/2026-12-11/eighteenth/look-frame/pictures/` (above all `r2/r4-draft-as-ruled-1440.png`),
+      `look-houses/pictures`, `look-people/pictures-4` and `look-ledger/pictures` beside it,
+      `docs/chair/2026-12-04/fifteenth/dossier-look/pictures-look-merge-2/`, and
+      `docs/chair/2026-12-13/nineteenth/switch-frame/pictures/`.
+    - (b) WHAT THE FRAME'S MOCK SHOWS: one flat sheet of paper with no edge line and no shadow; the dark bar whole at
+      its head; the search as a ruled slip; the index of four words cut in a ruled line; the tabs under it as words;
+      and beside the text a short list ("Jump to", "Hide", the sections the page prints, a hairline, "Actions", the
+      verbs), never a column of paper the page's height. The mock stands on a plain ground with no site picture, so it
+      shows no fade: the fade into the picture is the owner's newer word on top of it (T-30 point 3), as are the
+      bookmarks pinned, shortened, attached and left or right (T-26 point 2, T-31 point 5).
+    - (c) WHAT HAS A MOCK AND WHAT HAS NOT (his message (d); told to him, with one list corrected by name in the same
+      hour, since the chair's first answer left five surfaces and the panels off it). A MOCK: the frame in its states;
+      the Overview, Institutions, Economics, History, People, Notes; outside the dossier the Library, the Compendium,
+      Pricing, and the dossier at a phone's width. NO MOCK, BUILT: Services, Resources and Power (rebuilt by the
+      earlier chairs), Magic and the Outlook (built by rule under this chair). NO MOCK, NOT BUILT: Defense, Daily
+      Life, Traditions, Relationships, Faith, War, Rumors and News, Plot Hooks, Foundations, the Crisis, Guidance, the
+      Chronicle, Versions; and the panels, sheets and dialogs outside the tabs. The two Notes tabs have a mock and are
+      not built. The site's other pages already carry the paper look and are cured of the parts that break the look's
+      laws, not designed again (T-24 point 3 (c)).
+    - (d) RULED, HIS TO STRIKE: THE CHAIR DRAWS NO NEW MOCK. A surface without one is built by LOOK-ALL-COMMON
+      paragraph D (no form is invented: each block takes the form the nearest block already has in a designed
+      surface); he sees it as a picture of the real page and strikes what he does not want.
+    - (e) THE MOCK'S FOOT (two actions on a bar at the page's end) IS NOT BUILT: T-31 point 2 stands.
+    - (f) A BUILT SURFACE THAT HAS A MOCK IS HELD TO IT: where the built form differs from its sample in words, order,
+      type or spacing, the builder names each difference to the chair and changes nothing for it without the chair's
+      word. Told to the builders of the ground, the bookmarks and History, and in LOOK SUMMARY 2's seating message.
+      OWED BY THE CHAIR: the built frame beside its mock on the joined preview, every difference named to the owner.
+  - 5. THE PACE (his message (c)). What the chair told him, in short. The design is not the slow part: the mock was
+    finished before this chair. WHAT IS SLOW: (i) the join: each builder holds one piece on a lane of its own, he sees
+    the whole new page only once the pieces are joined, and one joiner merged one piece at a time with the security
+    folder read after each; (ii) each switched tab reddens the tests written against the old markup, which are
+    re-aimed by hand, a security case never skipped and never loosened; (iii) the chair's own faults: the bookmarks
+    ruled wrong once (T-26), pictures with old parts in them (point 2), two sets of pictures in fallback type (T-31
+    point 6). WHAT CHANGES: points 3 and 6, and the joined preview of point 3 (b), from which he is shown the whole
+    new page before the join is done. The week's meter and its line are named to him in chat alone.
+  - 6. THE JOINER MERGES IN BATCHES. RULED, HIS TO STRIKE, and sent to FIFTH JOIN 11:
+    - (a) From the merge not yet pushed onward, the named merges are made as ONE BATCH in the order the chair names,
+      each a merge commit of its own numbered in the order made, and THE SECURITY FOLDER IS READ WHOLE, BY NAME, ONCE,
+      AT THE BATCH'S TIP. Nothing of a batch is pushed before that run is read.
+    - (b) If the run shows the join's own known reds and no other, the batch is pushed whole. If a security case that
+      is green on the join's pushed tip is red at the batch's tip, NOTHING OF THE BATCH IS PUSHED: the merge that
+      reddens it is found by running that one file at each merge commit of the batch, the batch is cut back to the
+      merges before it, the folder is read whole at the cut tip and that is pushed, and the lane that reddens it is a
+      stop by message alone, its particulars in no file.
+    - (c) HOW IT STANDS WITH N-141 POINT 1 (b): that ruling's words stand whole: no tree on which a security case is
+      green in the join and red is pushed anywhere. What changes is how often the folder is read, once a batch in
+      place of once a merge. Each lane's own builder has read the folder on its own lane before the lane is named. A
+      MERGE COMMIT INSIDE A PUSHED BATCH IS NO ONE'S BASE: the chair seats and names by pushed tips alone.
+    - (d) Every other gate, pin and ruling stands as it stood.
+    - (e) BATCH ONE, in this order: Services (`lane/switch-tabs-b-2026-12-14` at
+      `7ee6a3e4216f23f4ac198525df2cc88fe1f3d691`, point 9); People (`lane/switch-tabs-a-2026-12-14` at
+      `e3b62bf38f9104a59539bcff48845a461a8b88fd`); the index and the search (`lane/look-chrome-2026-12-14` at
+      `5990f46a26c0208fca9a3690a0f296c2503b270a`); the Overview (`lane/look-summary-2026-12-14` at
+      `eb813a0fb9745ed25af458538fbfb09b05abae45`); History (`lane/look-world-a-2026-12-14` at
+      `6713ed029404df3b959cecb63dd13e4d5313d653`). NOT IN IT: the Outlook with Magic (a new sha follows its hairline's
+      cure), Institutions (held for its builder's next push), and Economics, Resources, Power, the bookmarks and the
+      ground, not yet named.
+  - 7. THE GROUND: DOSSIER GROUND 1'S MEASURE READ AND RULED. Its measure of the card's box on the base build: on the
+    made page the card is capped (1,200 wide at 1,366 and at 1,920, the picture's margins 83 and 360 a side); on the
+    Library's saved page it runs to the page's gutters at every width (24 a side); on the shared page and the players'
+    link it is narrower with wide margins; on the phone 12 to 28 a side.
+    - (a) THE FORM, SIGNED as the builder words it: the three pages on a wash named for the dossier; the paper the
+      card's own border-image, outset beyond the box, its outline made by the generator in the card's paper colour;
+      the edge line gone everywhere; no stacking change and no wider scroll.
+    - (b) THE BANDS, SIGNED as proposed, the figures the owner's to strike: the sides 36 to 44, the foot 120 to 140,
+      the head 56 to 72 with soft corners beside the dark bar; the phone flat to the window's edge.
+    - (c) THE LIBRARY'S SAVED PAGE: first as the ground falls there (paper to the window's sides, the fade at the foot
+      alone), pushed with the rest. THEN, A UNIT OF ITS OWN after the ground is pushed: the saved page's card takes
+      the made page's own cap, centred, so that one dossier is one sheet wherever it is opened and the picture shows
+      beside it there too. Signed if it is the page's wrapper's own width rule and nothing else on that page moves; a
+      test that pins the old width is form and moves with a signed line; anything more is a stop with one proposal.
+      HIS TO STRIKE.
+    - (d) FIRST PAINT, SIGNED IN ADVANCE WITHIN BOUNDS (a move of T-25 point 3 for this lane alone): a rise of each
+      compressed figure of at most 150 bytes that is the three pages' rows in the eager table and the wash's names
+      alone, stated before and after with what the bytes are; the pin moves by that figure alone. A rise beyond it, or
+      of any other content, stays a stop.
+    - (e) The cases that pin today's ground (two of the grounds' table, two of the page's ground, one line of the made
+      form's frame, the pages' address table) are form and move red first, each with a signed line; a case under the
+      security folder is never among them.
+    - (f) THE GROUND IS PUSHED THE MOMENT IT IS WHOLE, before any picture; its proof pictures by point 3 (c); the
+      owner's by point 3 (b).
+  - 8. THE BOOKMARKS: FIRST SCREEN 2'S STOP at `7fe1828c69ad910e29371580e3154162fa0443d9` (STATE alone upon
+    `ac29a7860afe1e3b359c7456872c116729125ede`): step 1 paints the card's paper round the head and the column alone
+    where the bookmarks' margin stands, which T-30 point 4 (b) had worded as not this builder's. RULED: KEEP. Those
+    words are read as: outside what line (b) of the bookmarks needs. The ground's builder takes the edge off
+    everywhere on its own lane, and the two meet at the card's line by a merge the chair orders by name. It builds
+    step 3 (the side) and closes at its line; step 2 goes to a successor once the ground stands.
+  - 9. SERVICES CLOSED. TABS SWITCH B 1 pushed `7ee6a3e4216f23f4ac198525df2cc88fe1f3d691`: one commit of pictures and
+    STATE upon `81e41083ca9b8ffe66e6b8750df315b6b0a7067b` (the id form's five files in the same bytes, T-31 point 1,
+    read by the chair: each of the five blobs equal to the Overview lane's). Its twelve pairs were made before point
+    3: they stand as its proof and are not sent to the owner. WHAT THE OLD TAB DID THAT THE NEW ONE DOES NOT: none
+    found. The store's reads of the tab, old beside new: no row to cure. First paint for Services alone: the raw
+    figure equal, both compressed figures lower. SEEN BY IT, NOT TRACED, the frame's part: on a city's page one entry
+    of the list of sections is drawn underlined at rest: OWED BY THE CHAIR, a look at it on the joined preview. For
+    the one signing: four falls of the device record. Named again to the joiner at that sha as batch one's first
+    merge.
+  - 10. LOOK SYSTEMS 2: DEFENSE MEASURED, NOT BEGUN, AND RIGHTLY. Its close stands at
+    `0bf3b36aa01c08d13eb48ea77df53252ee3a6949` (docs alone upon `e3c8af6df0b4369e6104d815846a76aa95908fa0`):
+    fifty-seven test files name Defense's path, seven files of the security folder mount it and about thirty pin its
+    old form or key on its source, so it could not close whole inside that builder's line (LOOK-ALL-COMMON point I.2).
+    A SUCCESSOR WITH A WHOLE LINE TAKES IT from that lane's STATE. Of its four matters for the successor: the two on
+    rows of the security folder that key on the tab's own file are SIGNED AS IT READS THEM (nothing those rows key on
+    leaves that file; moving it would be a re-aim and a stop); the chart census's two rows and the one row that is a
+    control with a bar are ruled in the successor's brief. Woken by the chair's order of T-31 point 6, it now owes, by
+    point 3 (f): Magic's hairline, its harness in the site's own faces, four pictures each of the Outlook and Magic,
+    the fallback pairs removed, its push (the sha at which the Outlook with Magic is named) and its close.
+  - 11. SEATED, AND THE PLACES. LOOK SUMMARY 2 at 00:20 UTC on 2026-12-15, at
+    `eb813a0fb9745ed25af458538fbfb09b05abae45`, in the place TABS SWITCH B 1 left. TEN RUN: TABS SWITCH A 2, C 2, D 2
+    and F 1; FIFTH JOIN 11; FIRST SCREEN 2; DOSSIER GROUND 1; LOOK SYSTEMS 2; LOOK WORLD A 2; LOOK SUMMARY 2. THE NEXT
+    PLACES, IN THIS ORDER: a successor for Defense at LOOK SYSTEMS 2's close; a successor for the bookmarks' step 2 at
+    FIRST SCREEN 2's close, once the ground stands; a successor for the joiner before its line; then the builders T-21
+    briefs and has not seated.
