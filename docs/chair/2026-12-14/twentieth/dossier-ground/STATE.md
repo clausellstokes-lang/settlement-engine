@@ -2,6 +2,47 @@
 
 Each successor writes its part first; the earlier seats' parts stand below, unchanged, as their record.
 
+## DOSSIER GROUND 9
+
+Brief: the seating message of the twenty-first chair (`seats/SEAT-DOSSIER-GROUND-9.txt` beside the others on the record):
+units (M), C3, G4 in that order; COMMON at `44f4ac1a`; the start file `prompts/START-SUCCESSOR.txt` (sha256 `53f5e946...6647f2`,
+matched). The lane's tip read by name, `682b8de8f89e268f7c41b027e842dd8f06da9d4d`, equal letter for letter. `npm ci` 0. Base
+figures DOSSIER GROUND 8's (COMMON point 16 (d)). The chair's file read through its newest entry: none newer names this lane.
+
+### (M): THE MERGE OF `lane/fifth-join-c-2026-12-15` AT `7c91ecfce699c51508b4494b0873da6c67451dba` (20:50 to 21:35 UTC)
+
+ONE MEETING, as the chair measured: `src/components/generate/WizardOutputToolbar.jsx`, the one constant `BAR_GROUND`, declared
+by each side at a different line. ONE DECLARATION KEPT (this lane's place, above the quiet verb's tokens), every other line of
+both sides kept: the merged file equals the frame's but for that line's place. `tests/ui/wizardOutputToolbar.test.jsx` merged
+by git alone. Every other merged file equals one side's (checked file by file). No other meeting.
+AFTER IT: the generator's own check, OK (9 outlines). `tests/security` and `supabase` EQUAL, file for file, to the frame's tip
+(no difference; not run here: the joiner's binding run does). THE GENERATOR'S THREE EXPORTS, hashed before any change (for C3
+point (8)): `svg(params(n), flood)` sha256 for (`dossier`, `#fff`) `cfcf220d...29ce`, (`about`, `#f4ecd8`) `2f9b374d...5e2c`,
+(`terms`, `#2b2118`) `128c802a...f6f0`; `fnv('dossier')` 2365023466; `ease(0.7)|ease(0.35)` `72fe2438753820ec`.
+BY NAME, every test file either side changed that names the bar, the box, its folds or the made draft's bar. VITEST, 13 files:
+208 of 212; THE FOUR REDS ARE RED AT THE FRAME'S TIP ALONE, the same cases (run there in a worktree):
+`tests/ui/frameFloatingPanel.test.jsx` x3 (the four faces: the sheet holds `lk-dr-pin` and `lk-sl-jump` beside the column:
+DRAFT ACTIONS 7's "Top" entry and the box's pin, the frame's form); `tests/ui/dossierBookmarks.test.jsx` 'the card's line'
+(this lane's DOSSIER GROUND 6 form, cured in C3 as planned). BROWSER, 16 files, one serial run: 62 passed, 32 failed, 4
+skipped. ALL 32 ARE RED AT THE FRAME'S TIP ALONE, case for case, the same messages (the ten spec files run there): none is the
+meeting's. By form, as read from the messages: BOX FOLDS 1 (two heads, `summary` resolves to 2): `bookmarks-one-spot` x2,
+`draft-verbs-box` x5; the box's classes (+8, +3 entries: the folds and "Top"): `dossier-bookmarks-box` x2, `dossier-bookmarks`,
+`frame-floating-panel`; NEXT STEPS 2 (the corner card removed): `corner-buttons-box` x4; the bar in flow and its way back off
+it (DOSSIER GROUND 6 unit A, DRAFT ACTIONS 7): `arrow-header` x2; G1's fault on the join's tree (32 px): `saved-bar-name-first`
+x2; this lane's dark foot as the frame holds it: `dossier-sheet-head` (b) x4 (42 against 2); the page's measures
+(`presence control`): `dossier-ground` x9. Nothing re-aimed in this unit.
+
+### RESUME PLAN (DOSSIER GROUND 9; a successor on another account starts here alone)
+
+1. Fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, `seats/SEAT-DOSSIER-GROUND-9.txt` (its point 5
+   holds C3's ruling in full: THE SEAM, ONE LAYER PAINTS THE PAPER, conditions (1) to (8)), `prompts/START-SUCCESSOR.txt`, the
+   chair's file X-1 onward, then this file.
+2. (M) PUSHED (the merge commit `7a1de8c1`, then this file). Do not merge again.
+3. C3 on this tree: `git apply --3way docs/chair/2026-12-14/twentieth/dossier-ground/C3-WIP.patch` (applies cleanly here), then
+   `node scripts/generate-wash-outlines.mjs`; run `e2e/dossier-bar-box-joint.spec.js`, say which of (i) to (v) are red and why,
+   then build the seam's ruled form, then the replacements and signings of DOSSIER GROUND 8's RESUME PLAN point 3.
+4. Then G4, then DOSSIER GROUND 5's RESUME PLAN point 3. The scratch config is DOSSIER GROUND 7's RESUME PLAN point 4.
+
 ## DOSSIER GROUND 8
 
 Brief: the seating message of the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`), standing in
