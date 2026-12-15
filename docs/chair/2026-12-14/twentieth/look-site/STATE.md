@@ -1,3 +1,53 @@
+# LOOK SITE 4: STATE
+
+Lane `lane/look-site-2026-12-14`, taken up at `1df269b6b1c88710adfedf6c38f544fee8bf3e1b` (LOOK SITE 3's close, read by
+name at 06:40 UTC on 2026-12-15, equal to the seating message). Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-4.txt` on the chair's record at `c31434c4a89c` (sha256
+`68409e6d...5a99`), by pointer to `START-LOOK-SITE-3.txt` and through it the earlier start files and
+`LOOK-ALL-COMMON.txt`, under `COMMON-TWENTIETH.md`; the seating message adds four things of T-46 (the sort box; the five
+steps' box on "What this is"; the plain pass's columns in the table of unit 4; the ground each page stands on). SECURITY
+CLASS, BY GUARANTEE. Written 06:53 UTC on 2026-12-15.
+
+## UNITS
+
+| unit | what | state |
+|---|---|---|
+| 1 | the base: tip equal, `npm ci` 0, the three gates 0 0 0 (06:51 UTC); LOOK SITE 3's base figures taken by name | SENT 06:51 UTC |
+| 2 | the Library's sort box on the field's own ground (T-46 point 6 (b)) | PUSHED, this commit |
+| 3 | finds (a) the DM Screen's page, (b) Home's population label, (c) the Account's three tiles, (d) the sign-in's two tabs, (e) the route's error box; then the five steps' box on "What this is" (T-46 point 3 (e)) | NOT BEGUN |
+| 4 | the table of the roadmap's rows, with the plain pass's columns and the ground each page stands on, BY MESSAGE, which ends the turn; then what the chair rules | NOT BEGUN |
+| 5 | pictures, at most four a page, new form only, the site's own faces asserted | NOT BEGUN |
+| 6 | the close: `tests/lint` and `tests/design` whole beside the base; first paint old and new; STATE | NOT BEGUN |
+
+## UNIT 2, THE LIBRARY'S SORT BOX (T-46 point 6 (b))
+
+- `src/components/library/LibraryToolbar.jsx`: the sort box, drawn once a library holds five saves or more, on the
+  desk's row and the phone's stack, stood on white (`swatch.white`); it takes the field's own ground, the paper's token
+  (`PARCH`), as the search box beside it. Its hairline, its word "Sort:", its choices and its handler are unchanged.
+  The import of `swatch` leaves (its last use).
+- Tests: `tests/components/lookSiteLibraryFinds.test.jsx` gains two cases (the desk's row, the phone's stack): red on
+  the base (2 of 2, `rgb(255, 255, 255)`), green after; one plant (white back on the desk's box) reddened its case;
+  restored, sha256 `214454fb...7f38` shown equal. Named runs after: the 16 files that name the toolbar or the sort and
+  the kill list, 359 of 361; the two reds are `phoneChromeFloor.census` (2 cases), the base's own: its output with the
+  base's file in place and with mine is identical line for line.
+- No word moved. No line under the security folder changed.
+
+## FOR THE JOINER (LOOK SITE 4)
+
+Files outside docs: unit 2, `src/components/library/LibraryToolbar.jsx`, `tests/components/lookSiteLibraryFinds.test.jsx`
+(two cases).
+
+## RESUME PLAN (LOOK SITE 4)
+
+1. Fetch `lane/look-site-2026-12-14` and the chair's record (`lane/chair-2026-11-08`); read COMMON-TWENTIETH, the start
+   file START-LOOK-SITE-4.txt and its pointers, T-44 to the newest entry, and every entry that names LOOK SITE.
+2. `npm ci`; the base's figures are LOOK SITE 3's (below). The e2e server, the mock key and the sheets' openers are in
+   LOOK SITE 3's RESUME PLAN point 2.
+3. Take up the first unit of the table above not PUSHED. Unit 4's table goes to the chair by message and ends the turn;
+   nothing of it is built before the chair rules it.
+4. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair in
+   one line.
+
 # LOOK SITE 3: STATE
 
 Lane `lane/look-site-2026-12-14`, taken up at `b564d473df43ca321efbcb5cc7b3b3bdcb7c3ea9` (LOOK SITE 2's close, read by

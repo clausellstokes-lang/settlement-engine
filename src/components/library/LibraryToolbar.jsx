@@ -20,7 +20,7 @@
  */
 
 import { useState } from 'react';
-import { sans, FS, SP, swatch, BORDER, PARCH, INK, MUTED, BODY } from '../theme.js';
+import { sans, FS, SP, BORDER, PARCH, INK, MUTED, BODY } from '../theme.js';
 import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
 import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { settlementSignals, needsAttention, healthPip } from '../settlements/livingWorldSignals.js';
@@ -263,7 +263,8 @@ export default function LibraryToolbar({
   );
 
   // THE SEARCH FIELD STANDS ON THE PAPER'S TOKEN (LOOK SITE 3; the chair's T-43 point 6 (a)), as the sign-in's own
-  // fields do, on all three faces below; its hairline is kept.
+  // fields do, on all three faces below; its hairline is kept. THE SORT BOX BESIDE IT takes the same ground on its two
+  // faces (LOOK SITE 4; the chair's T-46 point 6 (b)).
 
   // ── Minimal face ──────────────────────────────────────────────────────────
   // Below 5 saves the full six-control face is overkill for finding one town, so
@@ -345,7 +346,7 @@ export default function LibraryToolbar({
             display: 'inline-flex', alignItems: 'center', gap: SP.xs,
             minHeight: 44, boxSizing: 'border-box',
             padding: '8px',
-            background: swatch.white,
+            background: PARCH,
             border: `1px solid ${BORDER}`,
             cursor: 'pointer',
           }}>
@@ -452,7 +453,7 @@ export default function LibraryToolbar({
         display: 'inline-flex', alignItems: 'center', gap: SP.xs,
         minHeight: 44, boxSizing: 'border-box',
         padding: '8px',
-        background: swatch.white,
+        background: PARCH,
         border: `1px solid ${BORDER}`,
         cursor: 'pointer',
       }}>

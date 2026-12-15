@@ -120,3 +120,25 @@ describe('the Library\'s search field stands on the paper\'s token, on its three
     });
   }
 });
+
+// LOOK SITE 4, unit 2 (the chair's T-46 point 6 (b)): the sort box beside the search, drawn once a library holds five
+// saves or more, takes the field's own ground, the paper's token, on its two faces; its hairline, its word "Sort:" and
+// its choices are unchanged.
+describe('the Library\'s sort box stands on the field\'s own ground, on its two faces', () => {
+  const faces = [['the desk\'s row', 1024], ['the phone\'s stack', 390]];
+  for (const [name, width] of faces) {
+    test(name, () => {
+      setViewportWidth(width);
+      const setSort = vi.fn();
+      render(<LibraryToolbar query="" setQuery={vi.fn()} sort="recent" setSort={setSort} filters={{}} setFilters={vi.fn()}
+        totalCount={6} visibleCount={6} selectMode={false} onToggleSelectMode={vi.fn()} />);
+      const select = screen.getByRole('combobox');
+      const box = select.closest('label');
+      expect(box.textContent).toContain('Sort:');
+      expect(box.style.background, 'the field\'s own ground, the paper\'s token').toBe(asDrawn(PARCH));
+      expect(box.style.border, 'its hairline kept').toContain('1px');
+      fireEvent.change(select, { target: { value: select.options[1].value } });
+      expect(setSort).toHaveBeenCalledWith(select.options[1].value);
+    });
+  }
+});
