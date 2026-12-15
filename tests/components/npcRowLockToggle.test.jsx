@@ -86,6 +86,10 @@ function mountNpcs(overrides = {}) {
   return { ...render(<NPCsTab {...props} />), props };
 }
 
+/** A person's entry on the page, by the name its lead prints (TABS SWITCH A 1: the rebuilt card's form). */
+const personOf = (container, name) => [...container.querySelectorAll('.lk-people-person')]
+  .find((el) => el.querySelector('.lk-entry__name')?.textContent === name);
+
 /** Every accessible name and title a control in the container carries, plus its text. */
 function controlWords(container) {
   const nodes = [...container.querySelectorAll('button, [role="button"]')];
@@ -109,10 +113,12 @@ describe('ROW — no roster row carries a padlock (owner order 2026-09-17)', () 
     for (const locks of STORED_LOCK_MAPS) {
       useStore.setState({ locks });
       const { container } = mountNpcs();
-      const row = [...container.querySelectorAll('button')].find((b) => b.textContent.includes('Bran Smith'));
+      // TABS SWITCH A 1 (FORM, T-19 point 2 (c)): a row is the person's entry, its controls the verbs of its lead, a verb's
+      // name its words and its hint
+      const row = personOf(container, 'Bran Smith')?.querySelector('.lk-entry__lead');
       expect(row, 'no roster row for Bran Smith').toBeTruthy();
-      const rowControls = [...row.querySelectorAll('[role="button"]')];
-      const names = rowControls.map((n) => n.getAttribute('aria-label') || n.getAttribute('title') || '');
+      const rowControls = [...row.querySelectorAll('.lk-verb')];
+      const names = [...row.querySelectorAll('.lk-verb__hint')].map((n) => n.textContent || '');
       // THE ANCHOR is the pin, which lives in the same row header the padlock sat in.
       const pinTitle = names.find((t) => t.startsWith('Pin this NPC'));
       expect(pinTitle, 'the pin affordance is still on the row').toBeTruthy();
@@ -131,13 +137,13 @@ describe('NPCS — the section lock is gone and the Reroll stays', () => {
       useStore.setState({ locks });
       const { container, props } = mountNpcs();
       const words = controlWords(container);
-      // THE ANCHOR: the Reroll the section control used to wrap.
-      expect(words).toContain('↺ Regenerate');
+      // THE ANCHOR: the Reroll the section control used to wrap (its word "Reroll" and the head's case, E-70 point 7 (a))
+      expect(words).toContain('Reroll');
       for (const retired of RETIRED_LOCK_WORDS) {
-        expectAbsentWithAnchor(words, retired, '↺ Regenerate', `NPCs tab under ${JSON.stringify(locks)}`);
-        expectAbsentWithAnchor(container.textContent, retired, 'Key NPCs', `NPCs tab text under ${JSON.stringify(locks)}`);
+        expectAbsentWithAnchor(words, retired, 'Reroll', `NPCs tab under ${JSON.stringify(locks)}`);
+        expectAbsentWithAnchor(container.textContent, retired, 'key NPCs', `NPCs tab text under ${JSON.stringify(locks)}`);
       }
-      const reroll = [...container.querySelectorAll('button')].find((b) => b.textContent.trim() === '↺ Regenerate');
+      const reroll = [...container.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Reroll');
       expect(reroll.disabled, `a stored ${JSON.stringify(locks)} still disarmed the Reroll`).toBe(false);
       fireEvent.click(reroll);
       expect(props.onRerollNPCs).toHaveBeenCalledTimes(1);
@@ -173,9 +179,9 @@ describe('GATED — a viewer who may not roll sees neither a Reroll nor a lock r
     useStore.setState({ locks: { npcs: true, history: true } });
     const npcs = mountNpcs({ onRerollNPCs: null, canAuthorNpc: false });
     const npcText = npcs.container.textContent;
-    expectAbsentWithAnchor(npcText, '↺ Regenerate', 'Key NPCs', 'NPCs tab without a reroll handler');
+    expectAbsentWithAnchor(npcText, 'Reroll', 'key NPCs', 'NPCs tab without a reroll handler');
     for (const retired of RETIRED_LOCK_WORDS) {
-      expectAbsentWithAnchor(npcText, retired, 'Key NPCs', 'NPCs tab lock copy without a reroll handler');
+      expectAbsentWithAnchor(npcText, retired, 'key NPCs', 'NPCs tab lock copy without a reroll handler');
     }
     cleanup();
     const history = render(<HistoryTab settlement={townOf(roster())} onReroll={null} />);
@@ -204,7 +210,7 @@ describe('CONSOLIDATION — one count, one faction label, no tie fold', () => {
     const town = { ...townOf(roster()), relationships: [tie, { ...tie, flagDriven: true, npc1Name: 'Bran Smith', npc2Name: 'Alda Reeve' }] };
     const { container } = mountNpcs({ npcs: town.npcs, settlement: town });
     const text = container.textContent;
-    const anchor = '2 Key NPCs';
+    const anchor = '2 key NPCs';
     expect(text).toContain(anchor);
     expectAbsentWithAnchor(text, 'high influence', anchor, 'PAGE-1 CARD: the header\'s influence tally');
     expectAbsentWithAnchor(text, 'tap any card to expand', anchor, 'N7 footer');
@@ -212,15 +218,16 @@ describe('CONSOLIDATION — one count, one faction label, no tie fold', () => {
     expectAbsentWithAnchor(text, '●●● ×', anchor, 'N4 per-group tally');
     expectAbsentWithAnchor(text, 'NPC Relationships', anchor, 'N8 tie fold');
     expectAbsentWithAnchor(text, 'Professional Rivalry', anchor, 'N8 tie card');
-    // The group header still names the faction and its size.
-    expect(text).toContain('Council (2)');
+    // The group header still names the faction and its size (TABS SWITCH A 1, FORM: the group's label and its count are
+    // the kit's two parts of one head).
+    expect([...container.querySelectorAll('.lk-group')].map((g) => `${g.querySelector('.lk-group__text')?.textContent} ${g.querySelector('.lk-group__count')?.textContent}`)).toContain('Council (2)');
   });
 
   test('a card inside its own faction group drops the faction suffix; the role stays', () => {
     const { container } = mountNpcs();
     // PEOPLE-6 LINKS (2026-11-07): the card's line (role, door back, power line) sits UNDER the
     // toggle, not inside its <button> (the door is a link), so the card is the toggle's parent.
-    const row = [...container.querySelectorAll('button')].find((b) => b.textContent.includes('Alda Reeve')).parentElement;
+    const row = personOf(container, 'Alda Reeve');
     expect(row.textContent).toContain('reeve');
     expectAbsentWithAnchor(row.textContent, '· Council', 'reeve', 'N5 faction suffix inside its own group');
   });
@@ -230,7 +237,7 @@ describe('CONSOLIDATION — one count, one faction label, no tie fold', () => {
     const secret = 'Skims the toll box every market day.';
     const town = townOf([{ ...roster()[0], secret: { what: secret } }, roster()[1]]);
     const openAlda = (container) => {
-      const row = [...container.querySelectorAll('button')].find((b) => b.textContent.includes('Alda Reeve'));
+      const row = personOf(container, 'Alda Reeve').querySelector('summary');
       fireEvent.click(row);
       return container.textContent;
     };

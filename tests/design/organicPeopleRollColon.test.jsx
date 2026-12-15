@@ -24,7 +24,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { JSDOM } from 'jsdom';
 import { LOOK_SAMPLES, HousesAsTheApp, PEOPLE_HOSTS } from '../../src/components/organic/samples/look/registry.jsx';
 import { VoicesAudience } from '../../src/components/primitives/CardVoice.jsx';
-import PeopleRoll from '../../src/components/organic/proving/PeopleRoll.jsx';
+import PeopleRoll from '../../src/components/new/tabs/NPCsTab.jsx';
 import cityPeople from '../../src/components/organic/samples/towns/city.people.json';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -65,9 +65,9 @@ describe('the proving People roll: every label of a card that its value follows 
   });
 
   it('the roll prints a label in one place, through the kit\'s labelWords; no colon is typed into a label\'s words', () => {
-    const src = readFileSync(resolve(ROOT, 'src/components/organic/proving/PeopleRoll.jsx'), 'utf-8');
+    const src = readFileSync(resolve(ROOT, 'src/components/new/tabs/NPCsTab.jsx'), 'utf-8');
     expect((src.match(/lk-entry__label/g) || []).length).toBe(1);
-    expect(src).toMatch(/import \{[^}]*\blabelWords\b[^}]*\} from '\.\.\/Devices\.jsx'/);
+    expect(src).toMatch(/import \{[^}]*\blabelWords\b[^}]*\} from '\.\.\/\.\.\/organic\/Devices\.jsx'/); // TABS SWITCH A 1: the roll's new path
     expect(src).toMatch(/<span className="lk-entry__label">\{[^}]*labelWords\(label\)[^}]*\}<\/span>/);
     // anchored: the three lines above prove src is PeopleRoll.jsx and holds its one label span
     expect(src).not.toMatch(/label=["'{][^>\n]*:["'}]/);

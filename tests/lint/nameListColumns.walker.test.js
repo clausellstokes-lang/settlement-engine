@@ -143,8 +143,17 @@ const RULED = Object.freeze({
     'card — a ForceCard; a chartered company carries its terms under its name.',
   'src/components/new/tabs/DefenseTab.jsx :: magicDef':
     'card — a ForceCard for an arcane defence, with the same inside as its siblings.',
+  // TABS SWITCH A 1 (2026-12-14, T-19): the People tab rebuilt in the kit took this path; its list sites, each by what it is
   'src/components/new/tabs/NPCsTab.jsx :: groups':
-    'card — an NPCCategoryGroup is a whole power\'s roster (its first-rank faces; PEOPLE-5A re-keyed the subject), not a row.',
+    'card - a whole power\'s roster under its group label and count (its first-rank faces; PEOPLE-5A re-keyed the subject), not a row.',
+  'src/components/new/tabs/NPCsTab.jsx :: shown':
+    'card - a group\'s people, each a person\'s card (the kit\'s small fold with its own inside), as the old group\'s cards were.',
+  'src/components/new/tabs/NPCsTab.jsx :: c.publicTraits':
+    'card - the run-in lines inside one person\'s opened card, each a label and its value; the card is the row, not each line.',
+  'src/components/new/tabs/NPCsTab.jsx :: c.wants':
+    'inline-run - a person\'s wants run on one "Wants:" line, joined by " · ".',
+  'src/components/new/tabs/NPCsTab.jsx :: segments':
+    'inline-run - the pieces of one sentence, split where a name is a link, printed back on one line.',
   'src/components/new/tabs/RelationshipsTab.jsx :: neighbours':
     'card — a NeighbourLinkCard is a whole neighbour standing with its own fold (cause, status, '
     + 'tensions, connections); the desk line that rode beside it glances since 2026-10-30.',
@@ -196,14 +205,21 @@ const RULED = Object.freeze({
   // PLOT HOOKS IN THE NEW LOOK (LOOK SUMMARY 2, 2026-12-15): a hook's words run with their links in one line.
   'src/components/new/tabs/PlotHooksTab.jsx :: segments':
     'inline-run (one hook sentence or source name): its words and its entity links run inline (HookMentions, as MentionText).',
-  'src/components/new/tabs/ResourcesTab.jsx :: unexploited':
-    'card — a ResourceChainCard: the resource, its value, the chain flow and what it needs.',
-  'src/components/new/tabs/ResourcesTab.jsx :: partExploited':
-    'card — a ResourceChainCard, the partial variant of the same card.',
-  'src/components/new/tabs/ResourcesTab.jsx :: fullExploited':
-    'card — a ResourceChainCard, the fully-worked variant of the same card.',
-  'src/components/new/tabs/ResourcesTab.jsx :: famineFailed':
-    'card — a ResourceChainCard, the variant for the food a famine failed: the resource alone (TAIL-DISPLAY-CIVIC-3 V2).',
+  // TABS SWITCH A 2 (2026-12-14, T-19): the Resources tab rebuilt in the kit took this path; its list sites, each by what it is
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.unexploited':
+    'card - a worked-resource entry (the kit\'s entry): the resource, its grade and value, the chain flow and what it needs.',
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.partial':
+    'card - a worked-resource entry, the partial variant of the same entry.',
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.full':
+    'card - a worked-resource entry, the fully-worked variant of the same entry.',
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.failed':
+    'card - a worked-resource entry, the variant for the food a famine failed: the resource alone (TAIL-DISPLAY-CIVIC-3 V2).',
+  'src/components/new/tabs/ResourcesTab.jsx :: gapLines':
+    'prose - each row is one gap\'s sentence in the house voice, an entry with no name.',
+  'src/components/new/tabs/ResourcesTab.jsx :: goods':
+    'inline-run - the chain\'s goods run inline with arrow separators, as one flow.',
+  'src/components/new/tabs/ResourcesTab.jsx :: segments':
+    'inline-run - the pieces of one sentence, split where a name is a link, printed back on one line.',
   // THE DM VIEW (ALLEGIANCE-CAR3, 2026-11-08; the allegiance design §9), the Power tab's DM panel:
   'src/components/new/tabs/WhoRunsThisTownPanel.jsx :: view.answers':
     'card — a criminal power or house with its boss line and its handlers nested beneath.',

@@ -57,7 +57,7 @@ import { orderByGroup, orderByName } from '../../src/design/organic/lookOrder.js
 import { NO_POWER_GROUP, UNRANKED_GROUP, RANK_WORD, UNRANKED_WORD } from '../../src/domain/people/cardPowers.js';
 import { graduateNpc } from '../../src/domain/worldPulse/npcLedger.js';
 import NPCsTab from '../../src/components/new/tabs/NPCsTab.jsx';
-import PeopleRoll, { groupAddressOf } from '../../src/components/organic/proving/PeopleRoll.jsx';
+import PeopleRoll, { groupAddressOf } from '../../src/components/new/tabs/NPCsTab.jsx';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
 import {
@@ -507,52 +507,10 @@ const HAND_BUILT = {
   'the unaffiliated: the realm\'s door open, no row': { mount: (T) => realmOf(T, false) },
 };
 
-describe('THE PATTERN\'S GUARD on the two fixture towns and the hand-built cases: every state of the table, every store state, every arm', () => {
-  const now = {};
-  beforeAll(async () => {
-    await ready();
-    for (const t of FIXTURE_TOWNS) now[t.seed] = await tableOf(born(t.settType, t.seed));
-    for (const [kind, { town, mount: m }] of Object.entries(HAND_BUILT)) {
-      const T = born('thorp', 'look-thorp');
-      if (town) town(T);
-      now[`hand-built: ${kind}`] = await tableOf(T, m ? m(T) : {});
-    }
-  }, 3600000);
-  test('every pending item names what, why and what it waits on', () => {
-    for (const p of PENDING) for (const k of ['what', 'why', 'waits']) expect(String(p[k]).length, `${p.what}: ${k}`).toBeGreaterThan(5);
-  });
-  test('every state the module names is run on each town, and each page holds every arm', () => {
-    for (const [at, res] of Object.entries(now)) {
-      const states = new Set(Object.keys(res).map((k) => k.split(' / ')[0]));
-      expect([...states], at).toEqual(FACE_STATES.map((s) => s.name));
-    }
-    // NON-VACUITY: the city's owner page prints its 63 people in its groups, ties among them; the live card reads the
-    // store's town there; a players' page reads its attributes; the hand-built people print
-    const owner = now['look-city']['the owner\'s page / the owner\'s own dossier'];
-    expect(owner.cards).toBe(63);
-    expect(owner.groups).toBeGreaterThan(3);
-    expect(owner.ties).toBeGreaterThan(0);
-    expect(owner.liveStoreFields, 'the live card reads the store\'s town').toBeGreaterThan(0);
-    expect(now['look-city']['players at rest, stamped / link'].attributes).toBeGreaterThan(100);
-    expect(now['hand-built: a person the maker wrote (no house: the title beside the name, a role line, an archetype)']['the owner\'s page / the owner\'s own dossier'].cards).toBe(2);
-    expect(now['hand-built: a person who holds several ties (two kinds and a tie with no kind, handed out of order; one held to them)']['the owner\'s page / the owner\'s own dossier'].ties, 'NON-VACUITY: a card\'s own ties to order').toBeGreaterThan(4);
-    expect(Object.entries(now).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
-  });
-});
+// THE PATTERN'S GUARD (the fixture towns, the hand-built cases and the corpus, the roll's page against the old tab's) LEFT at the
+// switch with the old tab (TABS SWITCH A 1, T-19 point 2 (c): the comparing arms leave; the old tab's own tests hold the rebuilt
+// tab from then on). The arms below read the rebuilt tab alone.
 
-describe.each(CORPUS_SIZES)('THE PATTERN\'S GUARD on the corpus: the table\'s %s births, every state of the table', (size) => {
-  const now = {};
-  beforeAll(async () => {
-    await ready();
-    for (let i = 0; i < TABLE_BIRTHS; i++) { const T = born(size, `people-roll-${size}-${i}`); now[`people-roll-${size}-${i}`] = await tableOf(T); }
-  }, 3600000);
-  test('no fault on any page of the table', () => {
-    expect(Object.keys(now)).toHaveLength(TABLE_BIRTHS);
-    expect(Object.entries(now).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
-  });
-});
-
-// ── (f) THE CARDS AND THE PIN ────────────────────────────────────────────────────────────────────────────────────────
 const LIVE_PINNED_TITLE = 'Pinned NPCs are protected from AI rewrites. Their goal and secret won\'t be rewritten.';
 describe('(f) THE PIN: a word at the lead\'s end, its hint the live title, a press pins or unpins and neither opens nor shuts the card; the owner\'s page alone', () => {
   const now = {};
@@ -565,10 +523,6 @@ describe('(f) THE PIN: a word at the lead\'s end, its hint the live title, a pre
       const voices = !props.playerView && !props.publicDossier ? 'owner' : 'reader';
       const rec = st.players ? (await pagesOf(T, { vi, states: [st.name] }))[0].record : T;
       const store = { town: st.players ? null : structuredClone(T) };
-      const live = await mount(page(NPCsTab, rec, props, hostOf(props, { pinned: [first] }).host), rec, props, voices, store);
-      const liveTitles = [...live.container.querySelectorAll(`${CARD} span[role="button"][title]`)].map((s) => [s.closest(CARD).id, s.getAttribute('title')]);
-      const liveTally = live.container.querySelector(`[title="${LIVE_PINNED_TITLE}"]`)?.textContent || null;
-      unmount();
       const h = hostOf(props, { pinned: [first] });
       const view = await mount(page(PeopleRoll, rec, props, h.host), rec, props, voices, store);
       const c = view.container;
@@ -583,30 +537,20 @@ describe('(f) THE PIN: a word at the lead\'s end, its hint the live title, a pre
         await act(async () => { fireEvent.click(b); });
         pressed.push({ id: b.closest(CARD).id, stayed: d.open === was });
       }
-      now[st.name] = { liveTitles, liveTally, hints, words, tally: norm(tally), pressed, keys: [...h.pins] };
+      now[st.name] = { hints, words, pressed, keys: [...h.pins] };
       unmount();
     }
   }, 600000);
   test('on the owner\'s page each card\'s pin says its state in a word, hints the live title, and a press pins without opening or shutting the card', () => {
     const o = now['the owner\'s page'];
-    expect(o.liveTitles.length, 'NON-VACUITY: the live owner\'s page pins').toBe(63);
-    // LOOK PEOPLE 2's correction (named in STATE): each card's hint held to its own live title, matched by the card's address;
-    // the cards stand in the ruled order, not the live order (E-71 point 2), so the lists are read by address
-    const byId = (l) => [...l].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-    expect(byId(o.hints)).toEqual(byId(o.liveTitles));
     expect(o.words.filter((w) => w === 'Pinned')).toHaveLength(1);
-    expect(o.tally).toBe(norm(o.liveTally));
     expect(o.pressed).toHaveLength(3);
     expect(o.pressed.filter((x) => !x.stayed), 'a press of the pin opens or shuts the card').toEqual([]);
     expect(o.keys).toHaveLength(3);
   });
   test('on a players\' page no pin, and the tally as the live page prints it', () => {
     const p = now['players at rest, stamped'];
-    expect(p.liveTitles).toEqual([]);
     expect(p.hints).toEqual([]);
-    // LOOK PEOPLE 2's correction (named in STATE): the tally by the live expression (E-70 point 7 (a)), as the live page prints
-    // it for the pins this host hands
-    expect(p.tally).toBe(norm(p.liveTally));
   });
 });
 

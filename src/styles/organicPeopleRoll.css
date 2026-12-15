@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    organicPeopleRoll.css: THE PROVING PEOPLE TAB'S OWN CLASSES (LOOK PEOPLE 2,
-   2026-12-12): src/components/organic/proving/PeopleRoll.jsx, beside the devices'
+   2026-12-12): src/components/new/tabs/NPCsTab.jsx, beside the devices'
    sheet (organicDevices.css). New selectors only, every one under the prefix .lk-people-;
    the five sizes of writing only (--lk-t1..t5); no colour of its own. Not eager: the roll
    imports it.
