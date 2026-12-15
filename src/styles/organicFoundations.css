@@ -1,0 +1,25 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicFoundations.css: FOUNDATIONS' OWN CLASSES (LOOK SUMMARY 2, 2026-12-15):
+   src/components/new/tabs/SubstrateTab.jsx, rebuilt in place in the kit's devices,
+   beside the devices' sheet (organicDevices.css). New selectors only, every one under
+   the prefix .lk-foundations-; the five sizes of writing only (--lk-t1..t5); the page's
+   inks alone. Not eager: the tab's lazy chunk imports it. The rows' form is the Magic
+   tab's facets (organicSystems.css :: .lk-magic-facet): a field row, label at the left,
+   its one word at the right of its column.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* The sub-line sits close under the title, as the Magic tab's scope line sits under its own. */
+.lk-foundations-page .lk-foundations-sub { margin: -0.35rem 0 0.4rem; color: var(--_ink-body); }
+
+/* A foundation: the label and its band word on one line, never split across a column's break. The column primitive
+   (NameColumns) wraps each row, so every row is a first child and the kit's line above a row cannot reach it; the same
+   hairline, by the kit's own token, is drawn under each row, where the old grid drew it. */
+.lk-foundations-page .lk-foundations-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; break-inside: avoid;
+  border-top: 0; border-bottom: 1px solid var(--_hairline);
+}
+.lk-foundations-page .lk-foundations-row .lk-fields__label { margin: 0; }
+
+/* The two notes under the rows, and the empty state: lines of the page. */
+.lk-foundations-page .lk-foundations-note { font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); margin-top: 0.75rem; max-width: var(--lk-measure); }
+.lk-foundations-page .lk-foundations-none { font-size: var(--lk-t3); line-height: 1.6; }

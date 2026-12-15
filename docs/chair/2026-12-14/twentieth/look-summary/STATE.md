@@ -12,7 +12,7 @@ A builder of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe). Start file
 |---|---|
 | 1 THE OVERVIEW (`OverviewTab.jsx`, with `SteadingsSection.jsx`, which it alone mounts) | BUILT at `a3ee09a3`, READ AND SIGNED by the chair (23:25 UTC); its two STOPS signed and cured at `5c3efffd` |
 | 2 Plot Hooks (`PlotHooksTab.jsx`) | BUILT by LOOK SUMMARY 2 at `c75d0a5b`; its three pictures (new form only) in the next commit |
-| 3 Foundations | not begun: the successor's, by the chair's word |
+| 3 Foundations (`SubstrateTab.jsx`) | BUILT by LOOK SUMMARY 2 (the commit `look summary 2: Foundations in the new look`); its pictures follow |
 | 4 The Crisis | not begun: the successor's, by the chair's word |
 | 5 Guidance | not begun: the successor's, by the chair's word |
 
@@ -101,6 +101,33 @@ Plot Hooks cells that FELL (for the one signing; nothing banked). `tests/design/
 colours through the theme's names, so no raw literal left). ONE MOUNTED WALK of old and new (a scratch case, removed):
 six born towns, both faces, every printed character and every link the same.
 
+## SURFACE 3, FOUNDATIONS (LOOK SUMMARY 2)
+
+THE MEASURE. No mock: paragraph D, the forms of the rebuilt tabs (the Magic tab's facets on `lane/look-systems-2026-12-14`
+above all). Blocks and devices: the page, the kit's page (`data-testid="substrate-tab"` kept); the title, a section head
+with its "?" pill and the address `substrate-foundations` (`substrate-title` kept on its words); the sub-line, a detail
+line; the grid's caption, a group label; the sixteen rows, rows of the kit's field list (label through `labelWords`, the
+band word in `[data-band]`, `data-substrate-row` kept) in the owner's columns (`NameColumns`, the walker's `columns` row
+stands); the two notes, lines (their test ids kept); the empty state, a line. Faces: the maker's page and a reader's page
+(`reader`: public, shared, the players' link, the maker's player view). Tests that name it: 49 files with the security
+cases.
+
+BASE at `186ca85e` (worktree, 00:58 to 01:06 UTC): 8 reds in 8 files: `dossierDeviceCeilings`, `dossierWordsHold`,
+`playerFilesAtRest` (f), `newsHeadlineContract.walker`, `proseFamilyContract.walker` 3, `styleShorthandLonghand.walker`
+(the join's list), and `openingPanelsReadThePage` 1, A TIMING RED OF THE BASE: the case compares a page's first print
+with a print taken while the page still reads "Opening..."; red alone three times at `186ca85e` and once at `eb813a0f` in
+the worktree, green in every run in the checkout, green in my after-run. Not this lane's change; named to the chair.
+
+RED FIRST: `tests/ui/foundationsLook.test.jsx` (4 cases: two faces, the empty state, ONE PLANT), red 4 of 4 on the base
+file, green 4 of 4 on the rebuild; the base file swapped in and back, its sha256
+`62b29408c9c8beffd752b291430f6c2730a6b8debce065ee522f83bc11f080fe`.
+
+AFTER (the 49 files, the guard, `rawColorLiteral`, `nameListColumns`): the base's reds less the timing one; 19 reds of FORM
+on the way, every one the label's new colon or the pill's colour, each re-aimed to the same fact (FOR THE JOINER) and green.
+`dossierWordsHold`'s Foundations lines: equal word counts, characters moved by the colon (for the one signing);
+`dossierDeviceCeilings`: four Foundations cells FELL. `tests/design/organic*`: the base's 5. ONE MOUNTED WALK of old and
+new (a scratch case, removed): six towns, both faces, the same rows, words, order and band tokens.
+
 ## FOR THE OWNER
 
 The pictures and what changes: `OLD-NEW.md` and `pictures/`. THE WORDS, old beside new (no word added, cut or changed;
@@ -135,6 +162,12 @@ that is not a logo). COLOURS THAT LEFT: the status words', the bars', the chips'
 | `src/styles/organicPlotHooks.css` | LOOK SUMMARY 2: NEW, the tab's own sheet, prefix `.lk-plothooks-` |
 | `tests/ui/plotHooksLook.test.jsx` | LOOK SUMMARY 2: NEW, the guard of the mount |
 | `tests/lint/nameListColumns.walker.test.js` | LOOK SUMMARY 2: one row of its own (`PlotHooksTab.jsx :: segments`) |
+| `src/components/new/tabs/SubstrateTab.jsx` | LOOK SUMMARY 2: rebuilt in place; default export and props kept; every read kept (the band's colour still read, not drawn) |
+| `src/styles/organicFoundations.css` | LOOK SUMMARY 2: NEW, the tab's own sheet, prefix `.lk-foundations-` |
+| `tests/ui/foundationsLook.test.jsx` | LOOK SUMMARY 2: NEW, the guard of the mount |
+| `tests/components/substrateFoodOneHome.test.jsx`, `substrateTradeUnderSiege.test.jsx`, `tailDisplayCivicBatch1.test.jsx`, `tailDisplayCivicBatch4.test.jsx`, `tests/generators/foodSurplusResidue.test.jsx` | LOOK SUMMARY 2, re-aimed: the label read as printed, with the owner's colon ("Food:", "Trade connectivity:", "Ruling authority:"); assertions unchanged |
+| `tests/components/bandPolarityDisplay.test.jsx` (AR-3), `bar3LabelWords.test.jsx`, `bar3LabelWords2.test.jsx` | LOOK SUMMARY 2, re-aimed: the label read without the owner's colon, then the word, the string the old row printed; assertions and their anchors unchanged |
+| `tests/pdf/foodWordEverySurface.test.jsx`, the Foundations arm | LOOK SUMMARY 2, re-aimed as the chair signed the Overview's arm (T-29 point 3 (b)): OLD the word equals the band and its ground's colour equals the band's colour; NEW the word equals the band and no element of the row carries a colour of its own; its three helpers left with their one caller. FOR THE CHAIR'S SIGNING |
 | `scripts/census/sameness-census.register.json` | NOT TOUCHED: the sameness door (`node scripts/sameness-census.mjs --check`, not a gate and not run here) keys its rows by the component tree; the Overview's and Plot Hooks' rows name the old trees. The joiner's or the door's own run |
 
 OTHER LANES' FILES MET: the section list's jump control (FIRST SCREEN 1's) now stands on the Overview, which has four
@@ -144,6 +177,13 @@ mounts and does not change: `NarrativeNote`, `EntityLink`, the kit (`Devices.jsx
 rebuilt tabs call it); the file stands for its other callers.
 
 ## FOR THE READER
+
+FOUNDATIONS (LOOK SUMMARY 2): the same reads as the old tab, by the same lines: `deriveCausalState` of the record as
+handed, the rows withheld by `foundationRowsWithheld(settlement, reader)` (AR-3, unchanged), `magicRowsGated`, the band
+caps (`rulingAuthorityBandShown`, `foundationBandShown`, `offersFoodSurplus`), the three record words (`foodWordShown`,
+the legitimacy label, the siege label), `deriveMagicRelianceView`, `activeConditionWords`. No raw id printed. The AR-3
+arm (`bandPolarityDisplay`) is re-aimed in its reading of the label only, its owner's-page control (`own[label]`
+truthy) unchanged; the security cases that mount the dossier's pages: green, not touched.
 
 PLOT HOOKS (LOOK SUMMARY 2): the same one read as the old tab, by the same line: on a reader's page (`publicDossier`)
 `collectPlotHooks` of the record as handed (the hooks as stored), on the maker's page `collectPlotHooksShown`; then
@@ -174,6 +214,9 @@ the dossier's entity index, drawn in the look's link form. Security cases run by
 | the colours the old tags drew with no word are still read and passed to the rows (`accent`), and not drawn | | | the reads unchanged for the writer-reach register |
 | `tests/lint/nameListColumns.walker.test.js` RULED (LOOK SUMMARY 2) | no row for `PlotHooksTab.jsx :: segments` | `inline-run`, the mention twin's words and links in one line | a list site my rebuild draws (red until ruled) |
 | Plot Hooks' category colour handed to the entry as `todayStripe` (LOOK SUMMARY 2) | | | 16 (b): the Overview's own reading of a colour drawn with no word; the accent form leaves it out |
+| `tests/lint/rawColorLiteral.test.js` BUDGET (LOOK SUMMARY 2) | 1153 | 1151 | Foundations' two raw band tones left (measured by the walk) |
+| the eight re-aimed Foundations readers above (LOOK SUMMARY 2) | the label without a colon | the label as printed, with it | 16 (a): form, the owner's colon (E-124 point 4) |
+| Foundations' derivations stay in `SubstrateTab.jsx` (LOOK SUMMARY 2) | | | 16 (b), the Overview's reading |
 
 ## FOR THE ONE SIGNING
 
@@ -187,6 +230,11 @@ look-city owner (boxes 71 to 0, stripes 71 to 0, stripe colours 5 to 0, sizes 3 
 1 to 0, stripes 1 to 0, colours 1 to 0, sizes 3 to 1), look-thorp owner (4 to 0, 4 to 0, 3 to 0, 3 to 1), look-thorp
 players at rest (1 to 0, 1 to 0, 1 to 0, 3 to 1). Plot Hooks has no lazy chunk pin; the tab and the search are lazy.
 
+FOUNDATIONS (LOOK SUMMARY 2): `dossierDeviceCeilings` four cells FELL, NOT banked: look-city owner (boxes 1 to 0, pills 17
+to 0, sizes 5 to 1), look-city players at rest (1 to 0, 15 to 0, 5 to 1), look-thorp owner (1 to 0, 17 to 0, 5 to 1),
+look-thorp players at rest (1 to 0, 15 to 0, 5 to 1). `dossierWordsHold`: every Foundations cell at an equal word count,
+its characters moved by the owner's colon after each label; nothing recorded again. No lazy chunk pin.
+
 ## THE CLOSE (23:28 to 23:50 UTC)
 
 `tests/design` whole: 8 reds in 5 files, every one the base's: `deepCraftKillList` 2 and `dossierDeviceCeilings` 1
@@ -197,7 +245,7 @@ whole: 26 files red; the 13 not plainly on the join's list run at the base workt
 
 ## NOT BUILT, BY NAME
 
-Foundations, the Crisis, Guidance (surfaces 3 to 5): LOOK SUMMARY 2's, in that order. Plot Hooks' pictures: pushed (three, the new form only).
+The Crisis, Guidance (surfaces 4 and 5): LOOK SUMMARY 2's, in that order. Foundations' pictures: next. Plot Hooks' pictures: pushed (three, the new form only).
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 

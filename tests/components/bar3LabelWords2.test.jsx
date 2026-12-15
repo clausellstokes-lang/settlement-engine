@@ -64,7 +64,8 @@ const magicRows = (t) => {
 /** @param {any} t @returns {string[]} the Foundations rows, label and word run together as the page prints them */
 const foundations = (t) => {
   const { container, unmount } = render(<SubstrateTab settlement={t} />);
-  const rows = [...container.querySelectorAll('[data-substrate-row]')].map((n) => n.textContent || '');
+  // the label without the owner's colon the new look prints after it, then the word (LOOK SUMMARY 2)
+  const rows = [...container.querySelectorAll('[data-substrate-row]')].map((n) => `${(n.firstChild?.textContent || '').replace(/:$/, '')}${n.lastChild?.textContent || ''}`);
   unmount();
   return rows;
 };

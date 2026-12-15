@@ -182,7 +182,7 @@ describe('AR-3 · the two rows print only where the page\'s record carries their
   /** @returns {Record<string, string>} each row's label -> its printed word */
   const rowsOf = (record, reader) => {
     const { container } = render(<SubstrateTab settlement={record} reader={reader} />);
-    const rows = Object.fromEntries([...container.querySelectorAll('[data-substrate-row]')].map((r) => [r.querySelector('span')?.textContent || '', r.querySelector('[data-band]')?.textContent || '']));
+    const rows = Object.fromEntries([...container.querySelectorAll('[data-substrate-row]')].map((r) => [(r.querySelector('span')?.textContent || '').replace(/:$/, ''), r.querySelector('[data-band]')?.textContent || ''])); // the label without the owner's colon the new look prints after it (LOOK SUMMARY 2)
     cleanup();
     return rows;
   };

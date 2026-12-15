@@ -52,27 +52,6 @@ const leaves = (node, acc = []) => {
   if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
   return leaves(node.props?.children, acc);
 };
-/** @param {Element} root @returns {Text[]} */
-const textNodes = (root) => {
-  const walker = root.ownerDocument.createTreeWalker(root, 4);
-  /** @type {Text[]} */ const out = [];
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) if (/** @type {Text} */ (n).nodeValue?.trim()) out.push(/** @type {Text} */ (n));
-  return out;
-};
-/** '#7a5010' as jsdom prints a style colour. @param {string | null} hex */
-const rgb = (hex) => {
-  if (!hex) return '';
-  const h = hex.replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
-  return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
-};
-/** The word after a label among a rendered tab's text nodes. @param {Element} root @param {string} label */
-const wordAfter = (root, label) => {
-  const nodes = textNodes(root); const at = nodes.findIndex((n) => n.nodeValue?.trim() === label);
-  const node = at >= 0 ? nodes[at + 1] : null;
-  const style = node ? /** @type {HTMLElement} */ (node.parentElement).style : null;
-  return node && style ? { word: String(node.nodeValue).trim(), color: style.color, background: style.background } : null;
-};
-
 /** Every surface's food word for one town, as "<surface>: <printed> / <the one home>". @param {any} town */
 const disagreements = (town) => {
   const home = foodWordShown(town);
@@ -90,9 +69,14 @@ const disagreements = (town) => {
   else if (ovColours.length > 0) out.push(`overview colour: ${ovColours.join(', ')} / none of its own`);
   cleanup();
   const substrate = render(<SubstrateTab settlement={town} />);
-  const sb = wordAfter(substrate.container, 'Food');
-  if (sb?.word !== statusCase(want.label)) out.push(`substrate: ${sb?.word} / ${statusCase(want.label)}`);
-  else if (!sb.background.includes(rgb(want.color))) out.push(`substrate colour: ${sb.background} / ${rgb(want.color)}`);
+  // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 2), as the Overview's arm above: the Foundations Food row is a row of the
+  // kit's field list (its label with the owner's colon), which prints the band's word in the page's ink and draws no
+  // colour of its own; so the row's word is the band, and no element of the row carries a colour that could disagree.
+  const sbRow = [...substrate.container.querySelectorAll('[data-substrate-row]')].find((r) => r.firstChild?.textContent === 'Food:');
+  const sbWord = sbRow?.querySelector('[data-band]')?.textContent?.trim();
+  const sbColours = sbRow ? [...sbRow.querySelectorAll('*')].map((el) => { const st = /** @type {HTMLElement} */ (el).style; return st.color || st.background || st.backgroundColor; }).filter(Boolean) : [];
+  if (sbWord !== statusCase(want.label)) out.push(`substrate: ${sbWord} / ${statusCase(want.label)}`);
+  else if (sbColours.length > 0) out.push(`substrate colour: ${sbColours.join(', ')} / none of its own`);
   cleanup();
   const vm = buildViewModel({ settlement: town });
   const id = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm, stateProse: null }));

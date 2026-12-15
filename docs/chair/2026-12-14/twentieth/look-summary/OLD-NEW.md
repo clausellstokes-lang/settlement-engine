@@ -74,3 +74,28 @@ own faces (each shot taken only after `document.fonts.check` held for Lora and N
 | `pictures/01-plothooks-maker-1366.png` | the maker's page at a desk's width | three heads (NPCs, Relationships, History), the kit's rule between blocks; each source a bold name (a link drawn with the hairline underline) and its sentence beneath, a hairline between entries; a source with several hooks prints its name once and each line under it |
 | `pictures/02-plothooks-playerview-1366.png` | the maker's player view at a desk's width | the same page: the tab reads only `publicDossier`, which the player view does not set, as before. The players' page at rest and a page shared in full show no Plot Hooks tab for this town: whether the tab stands is the router's (`OutputContainer.jsx`), which this lane does not touch |
 | `pictures/03-plothooks-maker-390.png` | the maker's page on a phone | the same, the sentences wrapping to the phone's width; nothing clipped, no line ending on a stray mark |
+
+# Foundations, old and new, in words (LOOK SUMMARY 2, 2026-12-15)
+
+No mock (T-32 point 4 (c)): built in the forms the rebuilt tabs have, the Magic tab's six facets above all. From my own
+reading of the old markup (`SubstrateTab.jsx` at `186ca85e`) and the new, and one mounted walk of each: six born towns on
+the maker's page and a reader's page; the same rows in the same order with the same words and band tokens, every other
+line the same, the same controls.
+
+## What changes for a person
+
+Foundations reads as a page instead of a boxed grid. "Foundations" is the page's heading with its "?" beside it, "What is
+holding, what is strained" under it; "Settlement foundations" is a small-capitals caption between two hairlines; each of
+the sixteen foundations is a ruled row, its name at the left in small capitals with a colon and its word at the right, in
+the same two or three columns as before; the magic and conditions lines follow as plain lines.
+
+## What the old one did that the new one does not
+
+| what the old page did | in the new page |
+|---|---|
+| The grid stood in a bordered card with a tinted header bar | gone: the caption is the kit's group label, the rows stand on the paper (no box, the look's law) |
+| Each band word was a coloured pill: white words on green, dark green, amber, orange or red (the Food, legitimacy and siege rows in their record's own colour) | the word alone, in the page's ink; the word carries the band, as on the Overview. The colour is still read and not drawn |
+| The labels were plain bold words | small capitals ending in the owner's colon ("FOOD:", "PUBLIC LEGITIMACY:"), the field list's form |
+| On a phone the old type took the phone floor | the kit's sizes govern, as on every rebuilt tab |
+
+Nothing else: the "?" is there and opens the same words; the rows' order, the columns and every word stand.

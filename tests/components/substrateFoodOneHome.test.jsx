@@ -39,7 +39,8 @@ beforeAll(async () => {
     const s = appBirth(seed);
     const { container } = render(<SubstrateTab settlement={s} />);
     const nodes = textNodes(container);
-    ROWS.push({ seed, record: s.economicState.foodSecurity.label, word: nodes[nodes.indexOf('Food') + 1] });
+    // the label as the new look prints it, with the owner's colon (LOOK SUMMARY 2)
+    ROWS.push({ seed, record: s.economicState.foodSecurity.label, word: nodes[nodes.indexOf('Food:') + 1] });
     cleanup();
   }
 }, 300000);
