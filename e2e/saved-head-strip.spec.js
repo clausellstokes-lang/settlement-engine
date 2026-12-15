@@ -44,6 +44,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       .filter((e) => e.childElementCount === 0 && /^(Draft|Canon)$/.test((e.textContent || '').trim()) && !e.closest('.lk-db'))
       .map((e) => e.outerHTML.slice(0, 120)));
     expect(chips, 'no phase chip outside the bar').toEqual([]);
+    // THE STATUS CHIP STANDS IN THE BAR (T-51 point 1 (i); DRAFT ACTIONS 5): the phase badge's chip alone, its words and its hint
+    const chip = bar.locator('span[title="In draft: changes are authorial, no timeline yet."]');
+    await expect(chip, 'the phase\'s chip in the bar').toHaveText('Draft');
+    await expect(chip).toBeVisible();
+    await expect(bar.getByRole('button', { name: /Mark Canon|Reset/ }), 'the chip alone, no verb').toHaveCount(0);
     // the narrative's state stands in the bar with its words and its hint
     const state = bar.getByText('Raw', { exact: true });
     await expect(state, 'the narrative\'s state in the bar').toBeVisible();

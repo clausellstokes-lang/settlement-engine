@@ -42,9 +42,19 @@ describe('the head strip\'s two states, in the bar', () => {
   });
 
   test('a visitor\'s face prints neither (positive control: the name is printed)', () => {
-    const { container } = render(<DossierBar settlement={TOWN} stressObj={null} narrated={false} editedCount={2} />);
+    const { container } = render(<DossierBar settlement={TOWN} stressObj={null} narrated={false} editedCount={2} chip={<span>Draft</span>} />);
     expect(container.textContent).toContain('Erdenkul');
     expect(byText(container, 'Raw')).toHaveLength(0);
     expect(container.textContent).not.toContain('Edited');
+    expect(byText(container, 'Draft'), 'nor the phase\'s chip').toHaveLength(0);
+  });
+
+  // THE STATUS CHIP INTO THE BAR (T-51 point 1 (i); DRAFT ACTIONS 5): the host hands the phase badge's chip whole; the owner's face
+  // prints it once, in the line of facts.
+  test('the owner\'s face prints the chip it is handed, once, in its line of facts', () => {
+    const { container } = render(<DossierBar {...OWNER} narrated={false} chip={<span data-chip="">Draft</span>} />);
+    const chips = container.querySelectorAll('[data-chip]');
+    expect(chips).toHaveLength(1);
+    expect(chips[0].closest('.lk-db__facts')).not.toBeNull();
   });
 });

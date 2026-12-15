@@ -331,9 +331,9 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(sig, 'the part\'s one signature').toBeTruthy();
     expect(sig.split(',').map((x) => x.trim().replace(/ = .*$/, ''))).toEqual(['settlement', 'stressObj', 'hostTitle', 'readOnly', 'queueEdit',
       'saveId', 'allowRename', 'onRenameSettlement', 'playerView', 'stage', 'onBack', 'narrativeEnabled', 'aiSettlement', 'aiLoading',
-      'aiRegenerating', 'storeShowNarrative', 'setShowNarrative', 'narrated', 'editedCount']);
+      'aiRegenerating', 'storeShowNarrative', 'setShowNarrative', 'narrated', 'editedCount', 'chip']);
     // its defaults are a visitor's face: read-only, no save, no rename, no narrative
-    expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,\s+narrated = null, editedCount = 0/);
+    expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,\s+narrated = null, editedCount = 0, chip = null/);
     expect(code.match(/function /g), 'one function: the part').toHaveLength(1);
     // anchored: its imports are read whole; none is a store, a hook or a record of its own
     expect([...code.matchAll(/^import [^\n]*$/gm)].map((m) => m[0])).toEqual([

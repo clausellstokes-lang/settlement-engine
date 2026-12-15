@@ -808,7 +808,7 @@ export default function SettlementDetail({
         saveId={saveId}
         authTier={authTier}
         phase={phase}
-        narrated={narrated} editedCount={editedCount}
+        narrated={narrated} editedCount={editedCount} chip={editMode ? null : <PhaseBadge chipOnly />}
         toggleEditMode={toggleEditMode}
         openExportSheet={() => { setPdfError(null); setExportSheetOpen(true); }}
         onRenameSettlement={handleRenameSettlement}

@@ -35,13 +35,14 @@ import './dossierBar.css';
  * spine's own source, the current step announced as the spine announces it, none acting.
  * WHAT THE SAVED PAGE'S HEAD STRIP ALONE HELD (the twentieth chair's T-49 point 9 (g); DRAFT ACTIONS 4, unit 3), handed by
  * the strip's own names, `narrated` and `editedCount`, and printed on the owner's face in the strip's words with its hints: the
- * narrative's state where no choice of view is drawn, and the count of hand edits where there are any. The progress of a narration and
+ * narrative's state where no choice of view is drawn, and the count of hand edits where there are any; and (T-51 point 1 (i); DRAFT
+ * ACTIONS 5) the phase's status chip, the chip alone, handed whole by the host as `chip`. The progress of a narration and
  * edit mode's paid verbs are the rail's, never the bar's (E-70 point 4 (b) (iii)): it draws neither.
  */
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
   allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,
   aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,
-  narrated = null, editedCount = 0 }) {
+  narrated = null, editedCount = 0, chip = null }) {
   const threat = settlement.config?.monsterThreat;
   const route = settlement.config?.tradeRouteAccess;
   const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');
@@ -95,6 +96,7 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {band && !choice && narrated != null && (
             <span title={narrated ? 'Narrative added' : 'No narrative'}>{t(`state.badges.${narrated ? 'narrated' : 'raw'}`)}</span>
           )}
+          {band && chip}
           {band && editedCount > 0 && (
             <span title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.">{`Edited · ${editedCount}`}</span>
           )}

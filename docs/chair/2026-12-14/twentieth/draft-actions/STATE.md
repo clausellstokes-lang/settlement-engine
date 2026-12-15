@@ -10,7 +10,25 @@ GROUND 6's `f1cbf44d8a931d481c356cdd1defe74afc8b585f`; the bar's own position is
 ## WHERE THE LANE STANDS (DRAFT ACTIONS 5)
 - BASE: `npm ci` 0; the base's figures are DRAFT ACTIONS 4's (COMMON point 16 (d)); the files this unit touches run first (below).
 - UNIT 1, THE BOX'S ONE SPOT (T-51 point 1 (g) (viii)): BUILT (below), pushed in its own commit.
-- UNIT 2, EDIT MODE'S VERBS INTO THE BOX, THE STRIP LEAVING IN BOTH MODES, THE STATUS CHIP INTO THE BAR (T-51 point 1 (i)): NOT BEGUN.
+- UNIT 2, T-51 point 1 (i): ITS FIRST PART BUILT (2a below, the status chip into the bar in read mode); edit mode's verbs into the
+  box, the strip leaving in edit mode and the chip in the bar in edit mode NOT BUILT (2b).
+- STOPPED BY THE CHAIR AT THE LINE (its message, read at 11:29 UTC): everything above pushed; nothing local and unpushed.
+
+## UNIT 2a, THE STATUS CHIP INTO THE BAR, READ MODE (T-51 point 1 (i); corrects DRAFT ACTIONS 4's unit 3)
+- BUILT: `SettlementDetail.jsx` hands the hero `chip={editMode ? null : <PhaseBadge chipOnly />}` (the phase badge's own chip, its
+  words "Draft"/"Canon", its event count and "Clock-bound" as it draws them, no verb); `SettlementDossierHero.jsx` and
+  `OutputContainer.jsx` hand it on; `organic/DossierBar.jsx` prints it on the owner's face (the band's gate) in its line of facts.
+  The bar still reads no store (the chip is a node handed whole). In edit mode the strip still draws the full badge, so the bar
+  draws none there until 2b takes the strip away. No word moves.
+- RED FIRST: `e2e/saved-head-strip.spec.js` gains: the chip in the bar with its hint ("In draft: changes are authorial, no timeline
+  yet.") reading "Draft", and no Mark Canon or Reset in the bar. Red at 1,440 and 390 on unit 1's tip (not found); green after. THE
+  PLANT (the bar's `{band && chip}` taken out): red at 1,440; out, `DossierBar.jsx` sha256
+  `71fc94b6cf08fa5f77d277d781f057ee21dc56ef446dad573878cdd944e420ac` equal. `tests/ui/savedHeadStripInTheBar.test.jsx` gains an arm (the
+  owner's face prints a handed chip once in its facts) and the visitor's arm asserts no chip: 24 of 24 with `dossierBarLive`.
+- FOR THE CHAIR'S SIGNING (a move): `tests/ui/dossierBarLive.test.jsx` (1): the bar's signature list gains `'chip'`, its defaults
+  `chip = null`. No other test pins the changed props (searched).
+- NOT RUN for 2a (stopped at the line): the wider readers of `SettlementDetail`, `OutputContainer` and the hero, and the first paint.
+  The push's hook runs lint and both typechecks.
 
 ## UNIT 1, THE BOX AND ITS RIBBON KEEP ONE SPOT ON THE SCREEN (finished 11:10 UTC)
 - THE MEASURE (this lane's tree, a free maker by the mock seam, the box's top by depth): a made draft at 1,440 by 900: 0: 337.3; 60:
@@ -92,8 +110,19 @@ GROUND 6's `f1cbf44d8a931d481c356cdd1defe74afc8b585f`; the bar's own position is
    screenshots off, one worker, the chromium project alone, the first web server only with `reuseExistingServer`, `outputDir` in
    scratch, `node_modules` linked beside it; the server `npm run dev -- --mode e2e --port 5173 --strictPort`. A base or merge tree: `git
    worktree add --detach <scratch>/x <sha>` with `node_modules` linked; NEVER `--no-verify`, not on a scratch merge either.
-3. UNIT 1 IS BUILT (above). NEXT:
-   (a) T-51 point 1 (i), EDIT MODE: the box's actions in edit mode carry every verb the strip carries, in the ruled order (Stop
+3. UNIT 1 IS BUILT (above), and 2a (the chip in the bar, read mode). FIRST run what 2a did not: the files that find
+   `SettlementDetail`, `SettlementDossierHero`, `OutputContainer` or `DossierBar` outside the security folder (DRAFT ACTIONS 4 ran 112;
+   its 20 base reds are listed in its unit 3) and the first paint. NEXT:
+   (a) T-51 point 1 (i), EDIT MODE (2b). THE MEASURE IS MADE: the read mode's handlers (`useNextActionRailHandlers`, handed to the box
+       by `SettlementDossierHero.jsx` as `rail.handlers`) already carry onSessionMode, onExport (with the export unlock), onShare, onEdit
+       and a canonize path, BUT with the hero's own confirm ("Canonize"), not the strip's; Mark Canon and Reset (with their confirms,
+       the first_canonize pricing moment, and Reset hidden when clock-bound) live only inside `settlement/PhaseBadge.jsx`; Revert to
+       Raw is `handleRevertToRaw` in `SettlementDetail.jsx`; the strip's Export is `BuyThisDossier` where export is not allowed. The
+       chair's message (DRAFT ACTIONS 4's late STATE): a verb whose handler cannot reach the box without a change outside this lane's
+       files stays as a plain line in the strip's place, said to the chair in one line, the rest built; the component-size ratchet
+       kept by extraction, never a row. THEN the chip into the bar in edit mode too: change `chip={editMode ? null : ...}` to the chip
+       in both modes when the strip leaves.
+   (a, as ruled) EDIT MODE: the box's actions in edit mode carry every verb the strip carries, in the ruled order (Stop
        Editing first and heaviest; the narrative's verb the box holds today; Revert to Raw on a narrated page through its own
        confirm; Mark Canon / Reset through their own handlers and confirms; Session Mode; Export Dossier; the Gallery's verb by its
        state; Export Image stays withheld), each keeping its handler, gate, confirm and words; then the strip leaves in edit mode
