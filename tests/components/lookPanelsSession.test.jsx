@@ -110,3 +110,38 @@ describe('the session screen\'s Tonight block (the one Tonight sheet, handed the
     expect(sheet.textContent).toContain('The granaries are watched day and night.');
   });
 });
+
+describe('the session screen\'s state block (and the faith section\'s own head and line) in the new look', () => {
+  const judge = (section) => {
+    expect(boxedInline(section).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    const styles = [section, ...section.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
+    expect(RAW_HEX.test(styles), 'no raw colour').toBe(false);
+    expect(section.querySelectorAll('svg').length, 'no icon').toBe(0);
+  };
+  test('a section head the list reads; each dimension a ruled row with the kit\'s rating word; each event a line', () => {
+    useStore.__set({
+      systemState: {
+        resilience: { value: 62, band: 'Stable' }, volatility: { value: 40, band: 'Strained' },
+        externalThreat: { value: 20, band: 'Stable' }, resourcePressure: { value: 75, band: 'Critical' },
+      },
+      eventLog: [{ event: { description: 'The granary burned' }, narrativeSummary: 'smoke over the square' }],
+    });
+    const { container } = render(<SessionMode settlement={town()} saveId="11" onClose={() => {}} />);
+    const section = container.querySelector('#sf-session-state');
+    expect(section.querySelector('h2.lk-sechead__text').textContent).toBe('Settlement state');
+    const words = [...section.querySelectorAll('.lk-rating__word')].map((n) => n.textContent);
+    expect(words).toEqual(['Stable', 'Strained', 'Stable', 'Critical']);
+    expect(section.textContent).toContain('Resources');
+    expect(section.textContent).toContain('The granary burned: smoke over the square');
+    judge(section);
+  });
+  test('a premium, deity-free town with a house of worship: the faith line under the kit\'s section head', () => {
+    useStore.__set({ auth: { tier: 'premium' } });
+    const { container } = render(<SessionMode settlement={town({ config: {}, institutions: [{ name: 'Parish church', category: 'Religious' }] })}
+      saveId="11" onClose={() => {}} />);
+    const section = container.querySelector('#sf-session-faith');
+    expect(section.querySelector('h2.lk-sechead__text').textContent).toBe('Faith');
+    expect(section.querySelector('[data-testid="faith-line"]').textContent).toMatch(/house of worship/i);
+    judge(section);
+  });
+});

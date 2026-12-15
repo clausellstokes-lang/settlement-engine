@@ -51,7 +51,7 @@ import { faithPanelModel } from '../settlement/faithPanelModel.js';
 import { faithReadingOf } from '../../domain/dossier/faithReading.js';
 import { shownTraditionsOf, motifChipOf } from '../../domain/traditions/shownTraditions.js';
 import { CATEGORY_BY_KEY } from '../compendium/customCategoryDefs.js';
-import { SheetHead, Verb } from '../organic/Devices.jsx';
+import { Rating, SectionHead, SheetHead, Verb } from '../organic/Devices.jsx';
 import EditVerb from '../settlement/EditVerb.jsx';
 import '../../styles/organicDevices.css';
 import '../../styles/organicEditStack.css';
@@ -74,10 +74,6 @@ const DAY_PALETTE = Object.freeze({
   ink: 'var(--_ink-strong)', body: 'var(--_ink-body)', faint: 'var(--_ink-secondary)', rule: 'var(--_hairline)',
   card: 'transparent', alarm: 'var(--_rubric)', accent: 'var(--_rubric)',
 });
-
-const BAND_TONE = {
-  Stable: GREEN, Strained: AMBER, Vulnerable: AMBER, Critical: RED,
-};
 
 function SectionTitle({ children }) {
   const mobile = useIsMobile();
@@ -322,31 +318,28 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
             <EconomyFreshnessNote settlement={settlement} variant="tallies" margin="10px 0 0" />
           </div>
 
+          {/* THE NEW LOOK (part 5.3): each dimension a rubric label and the kit's rating word, ruled, as the Edit face's
+              state rows draw it; each event a line of words, its lead-in bold. */}
           {(dims.length > 0 || recent.length > 0) && (
             <section id="sf-session-state" aria-label="Settlement state">
-              <SectionTitle>Settlement state</SectionTitle>
+              <SectionHead headCase="today">Settlement state</SectionHead>
               {dims.length > 0 && (
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: recent.length ? 10 : 0 }}>
+                <div className="lk-session-state">
                   {dims.map(([name, d]) => (
-                    <div key={name} style={{
-                      flex: '1 1 140px', padding: '8px 10px', background: swatch.white,
-                      border: `1px solid ${BORDER}`,
-                    }}>
-                      <div style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: MUTED }}>{name}</div>
-                      <div style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.lg, color: BAND_TONE[d.band] || INK }}>
-                        {d.band || d.value}
-                      </div>
+                    <div key={name} className="lk-edit-state__line lk-session-state__row">
+                      <span className="lk-edit-state__label">{name}</span>
+                      <Rating word={d.band || d.value} />
                     </div>
                   ))}
                 </div>
               )}
               {recent.length > 0 && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <div className="lk-session-lines">
                   {recent.map((en, i) => (
-                    <div key={i} style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.5 }}>
-                      <strong style={{ color: INK }}>{en?.event?.description || en?.event?.type || 'Event'}</strong>
+                    <p key={i} className="lk-session-line">
+                      <strong className="lk-strong">{en?.event?.description || en?.event?.type || 'Event'}</strong>
                       {en?.narrativeSummary ? <>: {en.narrativeSummary}</> : null}
-                    </div>
+                    </p>
                   ))}
                 </div>
               )}
@@ -368,10 +361,8 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
             <section id="sf-session-faith" aria-label="Faith">
               {churchLineOnly ? (
                 <>
-                  <SectionTitle>Faith</SectionTitle>
-                  <div data-testid="faith-line" style={{ color: BODY, fontFamily: serif, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.5 }}>
-                    {faithLine}
-                  </div>
+                  <SectionHead headCase="today">Faith</SectionHead>
+                  <p data-testid="faith-line" className="lk-session-line">{faithLine}</p>
                 </>
               ) : <FaithSection settlement={settlement} />}
             </section>
