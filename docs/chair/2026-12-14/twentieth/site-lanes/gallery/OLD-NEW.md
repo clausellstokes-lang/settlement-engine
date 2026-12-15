@@ -57,6 +57,11 @@ No word a visitor reads changed on a hub in this unit.
   new "1 view", "1 comment". Every other count as before ("0 views", "12 comments", "1.2k views"); the vote's count
   already read "1 vote".
 
+- THE CARD'S 'Copy link' (unit (d)), on the list's card and a hub's card: old "Share" (spoken "Share"); new "Copy
+  link" (spoken "Copy link"). After the press "Copied", as before; it copies the listing's link and does nothing else,
+  as before. On the list at 1,440 it fell to a line of its own under the votes; it now stands at the end of the card's
+  foot row at every width, drawn as a word.
+
 ## The pictures (the new form only; for the seat's own eye, none goes to the owner)
 
 - `pictures/new-empty-1440.png`: the empty gallery at 1,440: the line, "Dismiss" beside it, "Forge your own".

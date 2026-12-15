@@ -15,7 +15,7 @@ import GalleryImage from './GalleryImage.jsx';
  * Top to bottom: the picture (it opens the dossier, as today), the name (opens it), the facts line, the lines a
  * listing prints only when it has them (the curated and unlisted marks, laid over the picture before, now here) (its marks, its description, its tags as one plain line, its readers'
  * reactions), and the foot: the vote control (the count's one printing: the gold badge over the picture is cut),
- * the views, the comments, Share. The date is cut from the card (it stays on the town's own page).
+ * the views, the comments, Copy link, in one row at every card width. The date is cut from the card (it stays on the town's own page).
  *
  * Every figure comes from where the card drew it: the tile from the server (src/lib/gallery.js), the counts in words
  * from galleryUtils (`voteCountLabel`, `formatNumber`, `populationLabel`), the reactions' names from
@@ -55,6 +55,10 @@ const BARE = {
   textAlign: 'left',
   whiteSpace: 'normal',
 };
+
+// The foot's 'Copy link' drawn as a word, without the small button's inline padding, so the foot holds one row at
+// every card width (SITE-PAGE GALLERY 11, unit (d)); its height, target and handler are the primitive's.
+const AS_WORD = { paddingInline: 0 };
 
 /**
  * The vote control: VoteButton's behaviour to the letter (its pressed state, its spoken name and title, its
@@ -147,8 +151,8 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
           <ListVoteButton count={item.netVotes} voted={item.voted} disabled={voting} onClick={() => onVote(item)} />
           <span>{counted(item.viewCount, 'view', 'views')}</span>
           <span>{counted(item.commentCount, 'comment', 'comments')}</span>
-          <Button variant="ghost" size="sm" onClick={onShare} title="Share this dossier">
-            {shared ? 'Copied' : 'Share'}
+          <Button variant="ghost" size="sm" onClick={onShare} title="Share this dossier" style={AS_WORD}>
+            {shared ? 'Copied' : 'Copy link'}
           </Button>
         </div>
       </div>

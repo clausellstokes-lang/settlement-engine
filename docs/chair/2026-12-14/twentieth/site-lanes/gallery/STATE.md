@@ -464,7 +464,7 @@ fold's mark; (c) the count's word for one; (d) the card's 'Share' prints 'Copy l
 - The predecessor's base figures taken by name (N-96 (d)): GALLERY 10's unit (d) above (lint 65 and design 8, the
   join's own; the security folder: no case names or mounts the Gallery's list or hub; the first paint's figures).
 
-### UNIT (b), THE FOLD'S MARK (18:12 to 18:30 UTC)
+### UNIT (b), THE FOLD'S MARK (18:09 to 18:15 UTC; corrected from the commit times: the first labels were not read from `date -u`)
 
 MEASURED: the list's seven folds of filters (`GallerySidebar.jsx`, `Fold`) are native folds whose summary the grammar
 draws as a list item (`siteGrammar.css`, `.sg .sg-filters summary { display: list-item }`), so the browser drew its own
@@ -494,7 +494,7 @@ case's remaining red rows are the join's own (the security folder's served-recor
 `negativeAssertionAnchor.walker`: the new file is not in its message (its reds the join's own two files).
 `tests/security`: no line changed.
 
-### UNIT (c), THE COUNT'S WORD FOR ONE (18:33 to 18:45 UTC)
+### UNIT (c), THE COUNT'S WORD FOR ONE (18:15 to 18:21 UTC; corrected from the commit times)
 
 MEASURED: the card's foot printed `{formatNumber(n)} views` and `{formatNumber(n)} comments` INLINE in
 `GalleryListCard.jsx`, in no shared helper; a hub draws the same card (GALLERY 10), so one place holds both. The vote's
@@ -511,6 +511,38 @@ equal (OK).
 BY NAME AFTER (10 files: the new case, `galleryPage`, `galleryHubPage`, `galleryHubForm`, `galleryListGuards`,
 `galleryFocusOrder`, `aboutSplit`, `galleryCountWords`, `errorCopyBaseline`, `guidanceOrigin.walker`): 130 of 130.
 Manifest: one rationale row for the new file. `tests/security`: no line changed.
+
+### UNIT (d), THE CARD'S 'Copy link' (18:21 to 18:31 UTC)
+
+MEASURED in a real browser on the configured server (:5174, `stubGalleryBackend`'s six listings; the container's
+chromium through a scratch config, never committed), every card's foot row: ON THE LIST AT 1,440 the foot is 282 px
+and its four controls need about 285 px, so 'Share' dropped to a line of its own on 5 of 6 cards; the hub's card at
+1,440 (418 px) and both at 390 (308 px) held one row. With the words 'Copy link' (66 px at the small button's padding)
+the list at 1,440 broke on 6 of 6 and both pages at 390 on 5 of 6. Candidates tried in the browser before any was
+written: the foot kept to one row with a 12 px gap alone still ran 9 px past the list's card at 1,440; with 'Copy
+link' drawn as a word (no inline padding) every card of both pages at both widths held one row.
+BUILT: `GalleryListCard.jsx` prints 'Copy link' (after the press 'Copied', as before); its spoken name is its words
+(the control has no `aria-label`); the caller's style `AS_WORD` (`paddingInline: 0`, Button's documented override, as
+`BARE` above it) draws it as a word, its height (the primitive's 32 px small size), handler and title unchanged.
+`galleryPage.css`: the card's foot `flex-wrap: nowrap`, its gap 8 px by 12 px (was 8 by 16), and its two controls
+`flex: none`, so a count's words may break under its figure before anything leaves the row (the case below holds that
+they do not at the measured counts).
+WORDS, OLD BESIDE NEW (FOR THE OWNER'S VETO): the card's 'Share' -> 'Copy link' (its spoken name 'Share' -> 'Copy
+link'). After the press: 'Copied', unchanged. No pin moved (none held the word).
+CHOSEN, FOR THE CHAIR TO STRIKE: the control's title (its hover note) stays "Share this dossier" (the seating moves
+this control's printed words and its spoken name; the title is neither, and the cheaper reading keeps it).
+RED FIRST: `e2e/gallery-card-foot.spec.js` (new, a browser case under the repository's own config, opting into the
+configured server as `flow-e` does; four arms: the list and a hub at 1,440 and 390; on every card the foot's last
+control prints and is named 'Copy link', every control stands on the vote's line, none breaks over two lines, the foot
+no wider than its card): RED ON THE BASE 4 of 4 ('Copy link' not found; the base's layout red measured above). Green
+after, 4 of 4. THE PLANT: `style={AS_WORD}` taken off: the 1,440 list arm red (the counts break over two lines), 3
+green; restored, `GalleryListCard.jsx` sha256 equal (OK).
+BY NAME AFTER (10 files: `galleryCardCountWord`, `galleryPage`, `galleryHubPage`, `galleryHubForm`,
+`galleryListGuards`, `galleryFocusOrder`, `siteGrammarSheet`, `galleryFoldMark`, `aboutSplit`, `errorCopyBaseline`):
+132 passed, 2 skipped (build-only), none red. The lint walkers that enumerate files (`domainStrictBaseline`,
+`chainPrintSites`, `deadCodeDisposition`, `settlementMapSurfaceAllowlist`, `mutationCoverageManifest`,
+`negativeAssertionAnchor`): 50 passed, 2 red, the join's own two, naming no file of this lane. `tests/security`: no
+line changed.
 
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
@@ -568,7 +600,7 @@ Manifest: one rationale row for the new file. `tests/security`: no line changed.
    (`src/styles/organicDevices.css`, `.lk-secfold__summary::after`): the small up triangle while open, the small down
    triangle while folded, never a sideways one, the browser's own marker not drawn; red first by a design case; one
    plant; no word moves. (c) THE COUNT'S WORD FOR ONE: DONE (above). WAS: a list's or a hub's card prints '1 comment', '1 view' (every
-   other count as today); red first; a shared helper cured with its other callers proved. (d) THE CARD'S 'Share'
+   other count as today); red first; a shared helper cured with its other callers proved. (d) THE CARD'S 'Share': DONE (above). WAS:
    prints 'Copy link' (after the press as today), its spoken name follows, and it stays in the card's foot row at
    1,440 and 390; red first by a case that measures the row. Each pin moves with its string, old beside new in STATE
    and OLD-NEW.md. (e) THE VOTE ON A CARD, LAST, THE CHAIR'S TO STRIKE (read the X entries first): the small up triangle
