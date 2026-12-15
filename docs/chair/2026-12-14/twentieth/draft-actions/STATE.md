@@ -4,7 +4,7 @@ Seat: DRAFT ACTIONS 3, a builder of the twentieth chair. Seated on 2026-12-15 at
 (read by name, equal). Start file `prompts/START-DRAFT-ACTIONS-3.txt` on the chair's record at
 `3ec2b8f9ae19613113c374e005394f7c2add5b55` (sha256 `aea03b08e6ffe1c1d56a631f97cc2ad92fd077dc719caa087173e8848b2bbd7a`, matched), by
 pointer to `START-DRAFT-ACTIONS-2.txt` and `START-DRAFT-ACTIONS-1.txt`. Binds: COMMON-TWENTIETH; the seating message (T-46 point 2
-and T-47 point 2: THE PLAIN PASS for the box's actions, the dark bar's controls and the card of next steps, a unit after unit 4 and
+and T-47 point 2: THE PLAIN PASS (WITHDRAWN by T-49) for the box's actions, the dark bar's controls and the card of next steps, a unit after unit 4 and
 before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and shadow are DOSSIER GROUND 4's).
 
 ## WHERE THE LANE STANDS (DRAFT ACTIONS 3)
@@ -14,8 +14,7 @@ before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and sha
 - UNIT 3, THE CARD OF NEXT STEPS AT THE LEFT FOOT WHEN THE BOOKMARKS STAND AT THE RIGHT: DONE (below).
 - CLOSED AT THE SEAT'S LINE after unit 3 (08:03 UTC on 2026-12-15), by its own estimate of its context, with nothing half built:
   every unit above is pushed. NOT BUILT, for the successor, in the RESUME PLAN's order from its (b): unit 4 (the name and its line
-  on both faces; the saved state's mark; one card at the corner at a time); THE PLAIN PASS over the box's actions, the dark bar's
-  controls and the card of next steps; the pictures and `OLD-NEW.md`; the close. No record entry after T-48 names this seat at
+  on both faces; the saved state's mark; one card at the corner at a time); the pictures and `OLD-NEW.md`; the close. No record entry after T-48 names this seat at
   this writing. THE CLOSE LINE: `DRAFT ACTIONS 3 STOP at the seat's line after unit 3`.
 
 ## UNIT 2, THE MERGE (07:16 to 07:45 UTC)
@@ -90,12 +89,9 @@ before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and sha
    (a) UNIT 3: DONE (above).
    (b) UNIT 4, DRAFT ACTIONS 2's items in its order: the name and its line on both faces (its plan's (b)); the saved state's mark
        (its (c)); ONE CARD AT THAT CORNER AT A TIME (its (d)).
-   (c) THE PLAIN PASS (T-46 point 2, T-47 point 2): one table of every sentence, label and line of the app's own that the box's
-       actions, the dark bar's controls and the card of next steps print, at 1,440 and 390, in every state; each with its kind and
-       verdict; the five HELD kinds of T-47 point 2 (c) marked HELD and not built; sentence case kept; scored against T-48 point 3
-       (a) and (e) (its writing rules, across the site and a settlement's frame) and T-48 point 2 (one way of capitals for a kind of
-       element, a control's spoken name as its printed word; the sixth kind: one reason beside a request). Built at once by the rule; the
-       table to the chair WITH the push, old beside new; that message asks nothing and does not end the turn.
+   (c) THE PLAIN PASS: WITHDRAWN by the chair's message of 08:03 UTC (T-49 of its file, the owner's order of 2026-12-15): the
+       pass over words does not reach a settlement's page; no table, and no word of the box's actions, the dark bar's controls or
+       the card of next steps changes by a pass. What the other units build stands, the words they already rule included.
    (d) PICTURES by T-32 point 3 (at most four, the new form only, the site's faces asserted by the names `src/index.css` gives
        them); `OLD-NEW.md` in this folder in words (DRAFT ACTIONS 2's list in its plan's (g), and what this seat adds).
    (e) THE CLOSE: this file whole; one line `DRAFT ACTIONS 3 BUILT <sha>` or `DRAFT ACTIONS 3 STOP <where>`.
