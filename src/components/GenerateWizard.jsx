@@ -536,6 +536,10 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           the overlay dismissing on top of it. */}
       {settlement && showOutput && !pipelineRevealActive && (
         <>
+          {/* THE SHEET'S PLACE (FIRST SCREEN 4; the chair's T-35 point 4 (b)): the bar, the notice line and the dossier stand in one
+              wrapper, which takes the sheet's one place and width beside the bookmarks (`.lk-sheet-place`, the bookmarks' own sheet),
+              so the bar and the card line up at every state; the flex column's gap is kept inside it, and the bar keeps its sticky box. */}
+          <div className="lk-sheet-place" style={{ '--lk-sheet-cap': `${PAGE_MAX}px`, display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* ── Back navigation toolbar ──────────────────────────── */}
           <WizardOutputToolbar
             settlement={settlement}
@@ -581,6 +585,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
               <OutputContainer hideHeader />
             </div>
           </Suspense>
+          </div>
 
           {/* Save to library — the primary post-generate action. Export PDF sits
               beside it for export-capable tiers (Cartographer / Founder /

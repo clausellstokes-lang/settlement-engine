@@ -267,17 +267,19 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
 });
 
 describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and the fourth conditions', () => {
-  test('R3 · THE THIRD CONDITION: the desk form follows the list\'s OWN CONTAINER, never the window; the margin is kept', () => {
+  test('R3 · THE THIRD CONDITION: the desk form follows the list\'s OWN CONTAINER, never the window; NO MARGIN AND NO COLUMN IS KEPT (the owner\'s word, 2026-12-14)', () => {
     expect(block('.lk-sl')).toMatch(/container: lksl \/ inline-size;/); // the list's own root is the query container
     const d = desk();
     expect(d.length).toBeGreaterThan(0);
-    expect(d).toMatch(/\.lk-sl-sheet \{[^}]*display: grid; grid-template-columns: var\(--lk-sl-margin\) minmax\(0, 1fr\);/);
+    expect(d).toMatch(/\.lk-sl-sheet \{ --lk-sl-panel: 13rem; --lk-sl-gutter: [^}]*\}/); // the open panel's width, read by the rail; no track
+    // anchored: the line above proves d holds the sheet's desk rule
+    expect(CSS).not.toMatch(/grid/); // FIRST SCREEN 1: the sheet stays one block and the page's column takes its whole width
     expect(d).toMatch(/\.lk-sl-list \{[^}]*display: block;/);
     // THE PIN IS THE RAIL'S (LOOK FRAME 6, unit R1; the measure's (d)): the list's desk form stands in the rail's column and
     // pins nothing of its own (tests/ui/dossierRailLive.test.jsx holds the rail's pin)
     // anchored: the lines above prove d holds the list's desk rules
     expect(d).not.toMatch(/\.lk-sl-list \{[^}]*position: sticky/);
-    expect(d).toMatch(/\.lk-sl-column \{ grid-column: 2;/);
+    expect(d).not.toMatch(/\.lk-sl-column \{/); // the column is placed by no desk rule: it is the sheet's whole width
     expect(d).toMatch(/\.lk-sl-jump \{ display: none; \}/);
     // anchored: the desk rules are asserted inside the container query above; no rule anywhere asks the window's width
     expect(CSS).not.toMatch(/@media[^{]*width/);

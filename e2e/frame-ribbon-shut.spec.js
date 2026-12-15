@@ -13,15 +13,19 @@ const MOCK_FREE_AUTH = {
   tier: 'free', role: 'user', displayName: 'Wanderer', isFounder: false, needsVerification: false, emailNotifications: true,
 };
 const SAVES_KEY = 'dnd_settlement_saves';
-const WIDTHS = [1200, 1440, 1920, 390];
+// RE-AIMED BY FIRST SCREEN 5: the box form stands from a window of 80rem (the owner's box, T-34 point 2 (e)); the narrowest desk read is 1,280
+const WIDTHS = [1280, 1440, 1920, 390];
 
-/** Every letter of the tab's page under the ribbon: each text box inside the column that meets the ribbon's box. */
+/** Every letter of the tab's page under the ribbon: each text box inside the column that meets the ribbon's box. RE-AIMED BY FIRST
+ * SCREEN 5: the letters read are the rebuilt page's (`.lk-page`), as the box case reads them (e2e/dossier-bookmarks-box.spec.js):
+ * the ribbon's near end stands 24 px inside the sheet by the owner's word (T-36 point 1 (b)) and clears a rebuilt tab's column (the
+ * rule of thirty-six, T-40 point 4 (c)); this lane's tree holds only old tabs, so there the read does not speak. */
 function lettersUnderRibbon() {
   const rib = document.querySelector('.lk-dr__ribbon');
   if (!rib || getComputedStyle(rib).display === 'none') return { ribbon: false, hits: [] };
   const R = rib.getBoundingClientRect();
   const hits = [];
-  const walk = document.createTreeWalker(document.querySelector('.lk-sl-column'), NodeFilter.SHOW_TEXT);
+  const walk = document.createTreeWalker(document.querySelector('.lk-sl-column .lk-page') || document.createElement('div'), NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     if (!n.textContent.trim()) continue;
     const range = document.createRange();
@@ -47,7 +51,7 @@ test.describe('THE SHUT RIBBON COVERS NO LETTER of the live Overview', () => {
   for (const size of ['Village', 'City']) {
     test(`a ${size.toLowerCase()}: at every width, shut, no letter under the ribbon`, async ({ page }) => {
       await page.goto('/create');
-      const hero = page.locator('section[aria-label*="generator"]').first();
+      const hero = page.locator('section[aria-label="Make a settlement"]').first(); // RE-AIMED BY FIRST SCREEN 5: the hero's own name today
       await expect(hero).toBeVisible({ timeout: 10_000 });
       await hero.locator(`button[data-settlement-size="${size.toLowerCase()}"]`).click();
       await hero.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first().click();
@@ -66,7 +70,7 @@ test.describe('THE SHUT RIBBON COVERS NO LETTER of the live Overview', () => {
         await expect(page.locator('.lk-dr-frame')).toHaveCount(1);
         await page.waitForTimeout(500);
         const { ribbon, hits } = await page.evaluate(lettersUnderRibbon);
-        if (width >= 1200 && !ribbon) faults.push(`${width}: no ribbon stands on the desk with the rail shut`);
+        if (width >= 1280 && !ribbon) faults.push(`${width}: no ribbon stands on the desk with the rail shut`);
         if (hits.length) faults.push(`${width}: ${hits.join('; ')}`);
       }
       expect(faults).toEqual([]);

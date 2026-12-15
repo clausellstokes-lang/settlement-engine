@@ -15,9 +15,11 @@ import './sectionList.css';
  *  R1 an entry is the head's NAME WITHOUT ITS FIGURE: `names[id]` where given, else the printed head; page order; one level.
  *  R2 WHAT THE LIST READS IS WHAT THE PAGE PRINTS: the entries are read from the page's own rendered elements after each
  *     render and each change of them, so a section a players' page withholds has no head there, no entry and no address.
- *  R3 the desk form (the LIST'S OWN CONTAINER 60rem wide or more, not the window: W-90's third condition): the list stands
- *     in the sheet's left margin; the margin is kept with or without a list. THE PIN IS THE RAIL'S (organic/DossierRail.jsx,
- *     LOOK FRAME 7, unit R1): the list pins nothing of its own.
+ *  R3 the desk form (the LIST'S OWN CONTAINER 60rem wide or more, not the window: W-90's third condition): NO MARGIN AND NO
+ *     COLUMN IS KEPT FOR THE LIST, with a list or without one (the owner's word, 2026-12-14): the page's column takes the
+ *     sheet's whole width. In the rail the list stands in the rail's panel (organic/DossierRail.jsx), which holds the pin, in
+ *     the margin the rail's own sheet keeps where the rail stands (FIRST SCREEN 2, T-26 point 2); alone, it stands at the head
+ *     of the column. The list pins nothing of its own.
  *  R4 the current entry is marked as the reader scrolls, in the names' ink, bold; WHICH entry is `markOf`, the sample's one
  *     pure function, rule for rule (its guard runs the sample's own characters beside this over the same layouts).
  *  R5 narrower: one "Jump to" row at the head of the tab, which alone docks under the site's header; a head lands below it.
