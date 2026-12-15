@@ -123,7 +123,10 @@ describe('K12-S13: THE BAR. On the bracketed people of the born corpora, after e
     // people, the Latin-inspired row's name forms drawing no whole name twice in a town.
     // RE-PINNED 2026-12-14 (NAME FORMS MEET 2, the fourth lane met; the twentieth chair's T-20 point 3 (a)): 178 -> 76 bracketed
     // people on the merged tree, the South-Asian- and the Mesoamerican-inspired rows' name forms beside the six above.
-    expect(ROWS.people, 'the 76 (anti-vacuity: both corpora ran)').toBe(76);
+    // SET 2026-12-15 (NAME FORMS MEET 3, the last meeting, the third lane met; the twentieth chair's ruling of 05:45 UTC amending T-20
+    // point 3 (b) by name): 76 -> 20 bracketed people on the merged tree, the Arabic- and the Steppe-inspired rows' name forms beside
+    // the eight above; the 20 are the East-Asian-inspired towns', the one culture still named by today's rule.
+    expect(ROWS.people, 'the 20 (anti-vacuity: both corpora ran)').toBe(20);
     expect(ROWS.keyedGoals, 'the goals keyed by id to the renamed person').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheRecord, 'the record').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheCopy, 'the copy, as the record').toBe(163);
@@ -171,8 +174,10 @@ describe('K12-S15 (F2): a copy narrated before the record lost a card: the shiel
     // NAME FORMS B 4 fell it the same way on the second lane (181 there). FALLS AGAIN 2026-12-14 (NAME FORMS MEET 1, the second lane
     // met; N-132 point 2 (a), the same bound): 119 people after the lost card on the merged tree, was more than 150. SET 2026-12-14
     // (NAME FORMS MEET 2, the fourth lane met; the twentieth chair's T-20 point 3 (a), the floor set to seventy): 75 people after the
-    // lost card on the merged tree, was more than 100
-    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(70);
+    // lost card on the merged tree, was more than 100. SET 2026-12-15 (NAME FORMS MEET 3, the last meeting; the twentieth chair's
+    // ruling of 05:45 UTC amending T-20 point 3 (b) by name, the floor ten, the bars' guard against proving nothing): 20 people after
+    // the lost card on the merged tree, was more than 70
+    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(10);
     expect(Object.fromEntries(Object.entries(LOST.added).map(([a, l]) => [a, l.length])), 'added disagreement, by act').toEqual({});
   });
 });

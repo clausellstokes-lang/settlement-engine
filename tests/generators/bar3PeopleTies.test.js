@@ -70,7 +70,11 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // row r2r-hamlet-56's alliance (the same cards by id) draws another line; r2r-hamlet-34 (Zoltandavan, steppe) is the lowest
   // r2r-hamlet of any culture but the East-Asian-inspired whose alliance prints the twin (was r2r-hamlet-56, Jiri Lebedev and Slavica
   // Alexeyev)
-  ['r2r-hamlet-34', 'The friendship is warm and public', 'Vangchug Jadaran and Günji Barlas are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.'],
+  // RE-PICKED BY THE PREMISE AGAIN (2026-12-15, NAME FORMS MEET 3, the last meeting, the third lane met; the chair's ruling of 05:45
+  // UTC, point 4): under the Steppe-inspired row r2r-hamlet-34's alliance (the same cards by id, tie_npc_seat) draws another line;
+  // r2r-hamlet-83 (norse) is the lowest r2r-hamlet of any culture but the East-Asian-inspired whose alliance prints the twin and
+  // nowhere the refused claim (was r2r-hamlet-34, Vangchug Jadaran and Günji Barlas)
+  ['r2r-hamlet-83', 'The friendship is warm and public', 'Ogmund and Ketil the Merry are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.'],
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
@@ -78,7 +82,11 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS B 2, signed by the seat under N-96, as N-127 point 2 (d) signed its
   // siblings): under the Slavic-inspired name forms r2r-hamlet-26's pair draws another line; r2r-hamlet-58 is the lowest
   // r2r-hamlet where the vote line prints, the pair seated in one power (was r2r-hamlet-26, Anastasia Borisov and Egor Petrov)
-  ['r2r-hamlet-58', 'Burmaa Jalayir and Ügedei Jalayir sit on opposite sides of most questions and vote together'], // one power in common
+  // RE-PICKED AGAIN (2026-12-15, NAME FORMS MEET 3, the last meeting, the third lane met; the chair's ruling of 05:45 UTC, point 4):
+  // under the Steppe-inspired row r2r-hamlet-58's pair (the same cards by id, tie_npc_peat_cutter) draws another line; r2r-hamlet-8
+  // (arabic) is the lowest r2r-hamlet of any culture but the East-Asian-inspired where the vote line prints (was r2r-hamlet-58,
+  // Burmaa Jalayir and Ügedei Jalayir)
+  ['r2r-hamlet-8', 'Abu Sharif Amir and Amir ibn Harun sit on opposite sides of most questions and vote together'], // one power in common
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS BUILD 8, SIGNED BY THE CHAIR, N-127 point 2 (d) on N-57 point 4 (a) (2)'s
   // ground): under the signed Greek-inspired lists the vote line no longer prints in r2r-hamlet-5; r2r-hamlet-21 is the lowest
   // r2r-hamlet where it prints, the pair seated in one power (was r2r-hamlet-5, Panteleimon Akropolites and Dionysios Chomatenos)
