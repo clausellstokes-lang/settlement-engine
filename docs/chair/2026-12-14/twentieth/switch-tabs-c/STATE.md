@@ -5,6 +5,50 @@ Lane `lane/switch-tabs-c-2026-12-14`, made at `374158f6fdf0435e7119eb3b8fb4c33cf
 `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-1.txt` on the record, by pointer to
 `START-TABS-SWITCH-A-1.txt`. Written 23:05 UTC on 2026-12-14, brought up to date at 23:26 UTC (`date -u`).
 
+# TABS SWITCH C 4 (the successor; this STATE goes on as its own)
+
+Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-15) at the lane's tip
+`7c9c28a78a36949a62e04454ed52d52c26a5c216`, read by name and equal. Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-4.txt` on the record (sha256 matched), by pointer to
+`START-TABS-SWITCH-C-3.txt` and through it `C-2` and `A-1`. Written 03:19 UTC on 2026-12-15 (`date -u`).
+
+## C 4: WHERE IT STANDS
+
+- UNIT 1, THE BASE: checkout deepened; `npm ci` 0; the three gates 0, 0, 0 (167 at 167; 1113 at 1113; lint 0 errors).
+  The eight files of C 3's close by name: 8 red, 26 cases of 148, as C 3 counted. Sent to the chair.
+- UNIT 2, THE EIGHT FILES, cured so far (each by name, green; each FORM by its first failing line):
+  1. `tests/domain/economyStateProseDesk.test.js` 69 of 69.
+  2. `tests/domain/viabilityRenderedPage.test.jsx` 8 of 8.
+  3. `tests/pdf/foodFiguresEverySurface.test.jsx` 3 of 3.
+- LEFT: `labelLadderParity` 1, `tradeListsThreeSurfaces` 5, `supplyDisruptedWord` 1, `supplyLineWordSurfaces` 3,
+  `economicsTabFlow` 13.
+- NO FILE UNDER `tests/security` AND NO FILE UNDER `src` IS CHANGED BY C 4.
+
+## C 4: SIGNED BY THE SEAT (N-96), each re-aim of form with one plant, out, the sha256 equal
+
+- `tests/domain/economyStateProseDesk.test.js` (DS-ECO-6's canonical pin): OLD reads `EconomicsTab.jsx` alone, NEW reads
+  the tab with its view `economicsView.js` (the `scaleNote` sentences moved beside the tab at the switch, T-19 point 2
+  (b)); the mount id still counted once. PLANT: one comma out of the view's sentence, 1 red; out, `d1160731...` equal.
+- `tests/domain/viabilityRenderedPage.test.jsx` `poundsPrinted`: OLD `/\+\s*([\d,]+)\s*imported/` on the tab's whole
+  text, NEW the figure of the Food Security account's row named "Imported". PLANT: the row renamed, V2 red; out, equal.
+- `tests/pdf/foodFiguresEverySurface.test.jsx` `tabRow`: OLD the div whose text starts "Production: N lbs/day", read by
+  "+ N imported", "+ N by X provision", "Need: N lbs", "Short: N lbs"; NEW the account whose first row is "Production N",
+  its rows "name figure", read by "Imported N", "By X provision N", "Need N", "Short N". The equality with the PDF's block
+  unchanged. PLANT: Need's figure moved by one, the seed loop red; out, equal.
+
+## C 4: RESUME PLAN (for a successor on another account, alone)
+
+0. Read COMMON-TWENTIETH.md, `START-TABS-SWITCH-C-4.txt` and its pointers, T-19 points 1 to 3, T-25 points 2 and 3,
+   T-31 point 1, T-32 points 3 and 4, T-34 point 8, T-37 point 4 (b), T-38 points 2 and 4, T-39 points 2 (b) and 6 (c),
+   and every newer entry naming TABS SWITCH C. Check out this lane at its remote tip, read by name; `npm ci`.
+1. The files LEFT above, by C 3's patterns (its RESUME PLAN below), a plant each, pushed at every third file cured; an
+   arm whose whole subject was the old layout or the twin beside the tab goes to the chair in ONE message for its
+   signing; a red showing the switched tab prints more or keeps less from a reader's page is a FIND, by message alone.
+2. Then the start file's units 3 to 6: the security folder by name (and T-38 point 4's id line in
+   `openingPanelsReadThePage`, the same bytes as the other four); `tests/lint` and `tests/design` whole against the
+   base's titles; first paint's three figures; four pictures of the new tab alone and `OLD-NEW.md` finished; the close
+   line `TABS SWITCH C 4 BUILT <sha>`. ONE FILE NOT OURS: `src/components/new/tabs/ResourcesTab.jsx` (T-39 point 6 (c)).
+
 # TABS SWITCH C 3 (the successor; this STATE goes on as its own)
 
 Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-15) at the lane's tip

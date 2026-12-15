@@ -26,10 +26,12 @@ import { birth as soakBirth, ensureLaws } from '../../scripts/audit/soak-review/
 
 /** The lines that say the place grows its own food (L1 to L5: what the Economics tab's pounds brought in deny). */
 const FEEDS_ITSELF = /feeds itself|grows what it eats|What .* eats it grows|Nothing .* needs to get through the year has to come from outside/;
-/** The pounds the rendered Economics tab prints as brought in (its Food Security row), 0 where it prints none. @param {any} s */
+/** The pounds the rendered Economics tab prints as brought in (its Food Security account's "Imported" row), 0 where it prints none. @param {any} s */
 function poundsPrinted(s) {
   const { container } = render(<EconomicsTab economicState={s.economicState} settlement={s} />);
-  const m = /\+\s*([\d,]+)\s*imported/.exec(container.textContent || '');
+  const row = [...container.querySelectorAll('.lk-account__row')]
+    .find((r) => r.querySelector('.lk-account__name')?.textContent?.trim() === 'Imported');
+  const m = /([\d,]+)/.exec(row?.querySelector('.lk-account__fig')?.textContent || '');
   cleanup();
   return m ? Number(m[1].replace(/,/g, '')) : 0;
 }

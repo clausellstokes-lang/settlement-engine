@@ -57,13 +57,17 @@ const leaves = (node, acc = []) => {
 };
 /** @param {string} t @param {RegExp} re @returns {number | null} */
 const fig = (t, re) => { const m = t.match(re); return m ? Number(m[1].replace(/,/g, '')) : null; };
-/** The tab's Food Security row and its figures. @param {any} town */
+/** The tab's Food Security account (the account whose first row is "Production"), its rows read as "name figure" and joined by "|", and its figures. @param {any} town */
 const tabRow = (town) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
-  const t = [...container.querySelectorAll('div')].map((d) => d.textContent || '').find((x) => /^Production: [\d,]+ lbs\/day/.test(x) && x.length < 200) || '';
+  /** @param {Element} r */
+  const rowText = (r) => `${r.querySelector('.lk-account__name')?.textContent?.trim() || ''} ${r.querySelector('.lk-account__fig')?.textContent?.trim() || ''}`;
+  const account = [...container.querySelectorAll('.lk-account')]
+    .find((a) => /^Production [\d,]+$/.test(rowText(a.querySelector('.lk-account__row') || a)));
+  const t = account ? [...account.querySelectorAll('.lk-account__row')].map(rowText).join('|') : '';
   unmount();
-  return { t, production: fig(t, /^Production: ([\d,]+) lbs/), imported: fig(t, /\+ ([\d,]+) imported/), provision: fig(t, /\+ ([\d,]+) by \w+ provision/),
-    need: fig(t, /Need: ([\d,]+) lbs/), short: fig(t, /Short: ([\d,]+) lbs/) };
+  return { t, production: fig(t, /^Production ([\d,]+)/), imported: fig(t, /\|Imported ([\d,]+)/), provision: fig(t, /\|By \w+ provision ([\d,]+)/),
+    need: fig(t, /\|Need ([\d,]+)/), short: fig(t, /\|Short ([\d,]+)/) };
 };
 /** The PDF's FOOD SECURITY block, its leaves joined by "|". @param {any} town */
 const pdfBlock = (town) => {
