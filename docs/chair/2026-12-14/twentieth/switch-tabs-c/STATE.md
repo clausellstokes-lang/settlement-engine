@@ -24,6 +24,12 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
   4. `tests/components/printedFigureWordsByAudience.test.jsx` 1 of 1 (form).
   5. `tests/lint/chainPrintSites.walker.test.js` 6 of 6 (a row of a deleted file).
   6. `tests/lint/chartProportionCensus.walker.test.js` 10 of 10 (rows of runs no longer drawn).
+  7. `tests/lint/economyReadModelCoverage.walker.test.js` 15 of 15 (rows moved and out).
+  8. `tests/lint/factLayers.walker.test.js` 17 of 18, the READERS arm red, THE BASE'S (T-34 point 8 (b)): its
+     difference names seven files of other lanes (OverviewTab, churchLinesElsewhere, townRumors, foodBalance,
+     foodGenerator, spatialGenerator, stapleOf) and no file of the Economics tab; the tab's view reads exactly its banked
+     rows.
+  9. `tests/lint/noClampOnDossierText.walker.test.js` 7 of 7 (a row of a nowrap no longer set).
 - NO FILE UNDER `tests/security` IS CHANGED BY C 3. No file under `src` is changed by C 3.
 
 ## C 3: SIGNED BY THE SEAT (N-96) AND RULED RE-AIMS
@@ -60,6 +66,23 @@ Seated by the twentieth chair (T-34 point 8 (e); its seating message of 2026-12-
   rows OLD `>= 5`, NEW `>= 3` (the three derived rows left; the loop still runs over each). The header's census sentence
   OLD "twenty-eight ... 28 rows = 16 one-source + 8 derived + 3 layout + 1 reported", NEW "twenty ... 20 rows = 13 +
   3 + 3 + 1" (it was one row stale before the switch).
+
+- `tests/lint/economyReadModelCoverage.walker.test.js`: COVERED row of `src/components/organic/proving/EconomicsLedger.jsx`
+  (deleted) out; FROZEN_DEFERRED row OLD `src/components/organic/proving/economicsView.js` (the twin's view), NEW
+  `src/components/new/tabs/economicsView.js` (the same file moved beside the tab), its reason worded for what it is now;
+  FROZEN_DEFERRED row of `src/components/new/tabs/EconomicsGlance.jsx` out (stale: its two parts that read the economy left
+  with the old tab, C 2's commit `2ebb2602d7`; the test's own stale-entry arm asked it out).
+- `tests/lint/factLayers.register.json` and `tests/lint/factLayers.walker.test.js`, by T-34 point 8 (b) AS PROPOSED: the
+  old tab's four rows of `src/components/new/tabs/EconomicsTab.jsx` (market 1, crime 2, magic 1) out with its code; the
+  twin's two rows (crime `const crimChains = ...`, magic `: flowFilter === 'magic' ? ...`) moved from
+  `src/components/organic/proving/economicsView.js` to `src/components/new/tabs/economicsView.js` under the old tab's own
+  banked reason ("banked unread at the arm's first commit (deb1544eb): ..."); the LOOK-TWIN MIRROR arm out, in its place
+  one line holding the mark's count at none. THE CONDITION, shown: the READERS arm's difference (actual against banked)
+  holds no Economics file, so the view's two rows stand by the code's own reads and no row lets a file off. The register's
+  total falls by four. THE SAME FORM IS OWED ON EVERY TAB'S LANE THAT HAD A TWIN (the chair's condition, for the other
+  switch lanes and the joiners).
+- `tests/lint/noClampOnDossierText.walker.test.js`: the NOWRAP_REGISTRY row of `EconomicsTab.jsx` (the revenue percentage
+  inside the share run) out: the switched tab draws no run and sets no nowrap (the registry's floor of five rows holds).
 
 ## C 3: RESUME PLAN (for a successor on another account, alone)
 

@@ -123,12 +123,7 @@ const NOWRAP_REGISTRY = Object.freeze([
     proof: 'A closed vocabulary from STALENESS_TONE, longest member "stale" — the kicker is'
       + ' `marginLeft: auto` beside a flexible label, so it is the element that takes what it needs.',
   },
-  {
-    path: 'src/components/new/tabs/EconomicsTab.jsx', nowrap: 1,
-    holds: 'the revenue percentage printed INSIDE the share run',
-    proof: 'An integer percent plus a sign: at most four characters ("100%"), and it is drawn'
-      + ' only when the run is at least 8% wide, so the glyphs always have room.',
-  },
+  // The Economics tab's row left at the switch (T-19 point 2 (a)): the switched tab draws no share run and sets no nowrap.
   {
     path: 'src/components/new/tabs/RumorsTab.jsx', nowrap: 1,
     holds: 'the rumor-age kicker',
