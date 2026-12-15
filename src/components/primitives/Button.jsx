@@ -132,6 +132,7 @@ const BLOTS = {
 // aria-checked or aria-selected on a variant that draws a square), only the chosen one is a blot, in black; an
 // unchosen option is plain words in the body's ink, its box, hover, ring, cursor and press target its own. A lone
 // toggle follows the same rule. A variant that draws no square (ghost) stays as it is in either state.
+const PICKS = new Set(['primary', 'secondary', 'gold', 'danger']);
 const CHOSEN = { ink: 'var(--oc-btn-blotchosen)', words: 'var(--oc-btn-blotchosenink)' };
 const UNCHOSEN = { border: '1px solid transparent', '--sf-btn-bg': 'transparent', color: 'var(--oc-ink-body)', opacity: 1 };
 // Not pressable (disabled, busy): a faint wash, the words readable on it (a price or a state stays legible).
@@ -193,7 +194,8 @@ export default function Button({
   const kind = VARIANTS[variant] ? variant : 'secondary';
   const own = ownLook(className, style);
   const pickState = rest['aria-pressed'] ?? rest['aria-checked'] ?? rest['aria-selected'];
-  const pick = !own && !launch && kind !== 'ghost' && pickState !== undefined && pickState !== null;
+  // the chair's R3: the rule holds for primary, secondary, gold and danger alone; the five hues keep their own ink
+  const pick = !own && !launch && PICKS.has(kind) && pickState !== undefined && pickState !== null;
   const chosen = pick && (pickState === true || pickState === 'true' || pickState === 'mixed');
   const blot = !own && (launch || (pick ? chosen : !!BLOTS[kind]));
   const s = SIZES[size] || SIZES.md;

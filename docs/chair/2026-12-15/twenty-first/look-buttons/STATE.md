@@ -186,9 +186,17 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
   one line; no word moved). It is the AI colour outside the narrative view and sepia inside it.
   `tests/components/narrativeToggleAria.test.jsx` rewritten to pin that: red on the file with the attribute (2 of 2),
   green without. U3b's (i) list is now `gallery/CampaignWorldView.jsx:269` alone.
-- STILL OWED, IN THIS ORDER, each pushed alone: 21:40 (2) the pick narrowed to primary, secondary, gold, danger (list
-  the uses it touches); 21:55 (B) the launch skin on every reachable route, with the parent opening the context; 21:40
-  (5) the neighbours' rule as two rules. The branch is named to the copy's merger only after these are read.
+- THE CHAIR'S RULINGS OF 22:19 UTC: U8, the launch letters' case and 21:40 (1) ACCEPTED. (R1) the sepia stays as
+  built. (R2) the byte part renamed (below). (R3) DONE: the chosen-and-unchosen rule holds for primary, secondary, gold
+  and danger alone (`PICKS` in `Button.jsx`); an ai, aiSolid, success, warning or info button with an aria state is its
+  own ink's blot in both states, its state said by the attribute. `buttonPickList.test.jsx` moved and extended, RED
+  FIRST (5 of 16), green (38 with its neighbours); PLANT (ai put back under the rule) reds 1, sha256 equal after
+  (39b5d9c88a182308...). USES THIS TOUCHES (an aria state on one of the five hues): `gallery/VoteButton.jsx:13`
+  (success when voted; secondary, so plain words, when not), `gallery/GalleryReactionChips.jsx:37` (the same),
+  `settlementDetail/SettlementDetailActions.jsx:87` (info in both states, `aria-pressed={shareOpen}`).
+- STILL OWED, IN THIS ORDER, each pushed alone: 21:55 (B) the launch skin on every reachable route, with the parent
+  opening the context where judged fragile; 21:40 (5) the neighbours' rule as two rules. Then stop. The branch is named
+  to the copy's merger when (R3) and (B) are read.
 - THE UNITS THE SEATING MESSAGE ORDERS ARE BUILT (U1 to U6, U3b, U8). U7 (the hand-written buttons) WAITS FOR THE
   CHAIR'S WORD; nothing of it is touched. THE SEAT STOPS HERE.
 
@@ -204,12 +212,14 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
   them the other state is `secondary`, also sepia, so the chosen state loses its mark until the caller says
   aria-pressed (a line in a file not mine: U7).
 
-## FOR THE OWNER'S SIGNING
+## CARRIED BY NAME TO THE COPY'S CURES, SIGNED BY NO ONE (the chair's R2, 22:19 UTC)
 
 - Render-blocking CSS (`tests/build/firstPaintNonJs.test.js`, budget 19,800): about 19,991 at the cut, 20,223 at U1
   (+232, the eight blot inks as eager custom properties; the chair let them stand), 20,223 at U6. Not signed by the seat.
 - First-paint closure (`tests/build/vendorPdfLazy.test.js`, budgets 1,175,492 / 373,999 / 313,994, red at the cut):
   1,309,585 / 411,891 / 344,954 at U1 -> 1,310,833 / 412,362 / 345,368 at U6. Not signed by the seat.
+- A NOTE FOR WHOEVER CURES THE FIRST PAINT (the chair's): seven of the blots' "words" inks hold one value, the paper's
+  colour; one token for the seven would give back about 200 B.
 
 ## SIGNED BY THE SEAT (N-96)
 

@@ -21,7 +21,7 @@ const BLACK = 'var(--oc-btn-blotchosen)';
 describe('the chosen option is a black blot (B4)', () => {
   for (const [attr, on] of [['aria-pressed', true], ['aria-checked', true], ['aria-selected', true], ['aria-pressed', 'true']]) {
     it(`${attr}=${on} on a square variant`, () => {
-      for (const variant of ['gold', 'secondary', 'primary', 'ai', 'success', 'danger']) {
+      for (const variant of ['gold', 'secondary', 'primary', 'danger']) {
         const b = one(<Button variant={variant} {...{ [attr]: on }}>Pick</Button>);
         expect(b.classList.contains('sf-blot'), variant).toBe(true);
         expect(b.style.getPropertyValue('--blot-ink'), variant).toBe(BLACK);
@@ -36,7 +36,7 @@ describe('the chosen option is a black blot (B4)', () => {
 describe('the unchosen option is plain words in the body\'s ink (B4)', () => {
   for (const [attr, off] of [['aria-pressed', false], ['aria-checked', false], ['aria-selected', 'false']]) {
     it(`${attr}=${off}`, () => {
-      for (const variant of ['gold', 'secondary', 'primary', 'ai']) {
+      for (const variant of ['gold', 'secondary', 'primary', 'danger']) {
         const b = one(<Button variant={variant} {...{ [attr]: off }}>Pick</Button>);
         expect(b.classList.contains('sf-blot'), variant).toBe(false);
         expect(b.style.getPropertyValue('--sf-btn-bg'), variant).toBe('transparent');
@@ -44,6 +44,23 @@ describe('the unchosen option is plain words in the body\'s ink (B4)', () => {
         expect(b.style.color).toBe(asColour('var(--oc-ink-body)'));
         expect(b.style.cursor).toBe('pointer');
         expect(b.style.minHeight).toBe('40px');
+        cleanup();
+      }
+    });
+  }
+});
+
+// THE CHAIR'S R3 (22:19 UTC on 2026-12-15): the rule of the chosen and the unchosen holds for primary, secondary, gold
+// and danger ALONE. An ai, aiSolid, success, warning or info button with an aria state is its own ink's blot in both
+// states: an AI control does not lose the AI colour by being pressed; its state is said by the attribute.
+describe('the five hues keep their own ink in both states (R3)', () => {
+  for (const [variant, key] of [['ai', 'ai'], ['aiSolid', 'aisolid'], ['success', 'success'], ['warning', 'warning'], ['info', 'info']]) {
+    it(variant, () => {
+      for (const on of [true, false]) {
+        const b = one(<Button variant={variant} aria-pressed={on}>Pick</Button>);
+        expect(b.classList.contains('sf-blot'), `${variant} ${on}`).toBe(true);
+        expect(b.style.getPropertyValue('--blot-ink'), `${variant} ${on}`).toBe(`var(--oc-btn-blot${key})`);
+        expect(b.getAttribute('aria-pressed')).toBe(String(on));
         cleanup();
       }
     });
