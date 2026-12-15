@@ -13,7 +13,76 @@ by itself; the next chair rules on each step.
 4. Read every lane's tip by name before you rely on it, and each lane's STATE, whose RESUME PLAN stands at its foot. A
    seat of another account cannot be reached.
 
-## The seats; the newest entry of the handoff says where each stands (the table as T-48 stands; THE BLOCK UNDER THIS HEADING IS T-49'S AND IS NEWER)
+## THE STOP AT THE LINE (written 11:49 UTC on 2026-12-15): THE NEWEST THING IN THIS FILE; START HERE
+
+NO SEAT OF THE TWENTIETH CHAIR RUNS. The owner moves the program to another account, or goes on with this chair when
+this account's week turns. T-52 of the handoff is the stop's entry: ITS POINT 4 IS THE ORDER OF WORK. T-51 before it
+holds the owner's newest words on the dark bar and the bookmarks, which bind the frame's seats. THE OWNER'S ORDER IN
+FORCE (T-49 point 12 (b)): FIRST the new look built and merged whole; THEN the strict pass over every surface but a
+settlement's page (T-49 point 10); THEN everything else of N-145. A successor is seated in minutes by
+`prompts/START-SUCCESSOR.txt` (T-50 point 5). Every lane in play, with its tip read by name at the stop (read each by
+name again before you rely on it):
+
+**THE JOIN AND ITS THREE GROUP BRANCHES (the mergers; start file `prompts/START-JOIN-LOOK-FIRST.txt`)**
+
+| lane | tip at the stop | what it holds, what is left |
+|---|---|---|
+| `lane/fifth-join-2026-12-13` | `64fc48d885c345e955cee83d72843a43071b5edc` | THE JOIN, STOPPED (FIFTH JOIN 13). Batches one and two are pushed: ELEVEN of the 24 tabs stand in it (Overview, History, Services, Institutions, Plot Hooks, Outlook, Magic, Daily Life, Traditions, People, Resources). NEXT, by its RESUME PLAN: remake merge 64 (Economics, made and not pushed), then merge 65 (Power, its one meeting under the security folder ruled: T-51 point 1 (r)), then group B's branch, group C's, group D's, each in one merge at the tip the chair names, and LAST the panels' lane at `883fef99` or later (T-52 point 2 (r), (av), (ay)). |
+| `lane/fifth-join-b-2026-12-15` | `2cf2c80685fe1e83654fbfb1a82e7cb9ad628834` | Group B, the tabs' look, STOPPED (FIFTH JOIN B 2). Batches one and two are pushed (summary, systems, world-a; then world-b, notes-c, notes-b, the edit face's lane at `d1b03b24`). OWED AT ITS TIP FIRST: lint and design whole, and the first paint. NEXT: the edit face's lane at the tip the chair names (`3b62b6ee` at the stop). THE PANELS' LANE IS NOT ITS (T-52 point 2 (ar)). |
+| `lane/fifth-join-c-2026-12-15` | `a57c8eb1d366176e3ab6e11520745ea72eba2b66` | Group C, the frame, STOPPED (FIFTH JOIN C 1). Batches one and two are pushed. BATCH THREE WAS MADE AND IS NOT PUSHED: remake it at the newer tips, draft-actions at `dfe03b2a` and dossier-ground at `090b0218`, by its STATE's settlements. Two reds it names for a builder: T-52 point 2 (as). |
+| `lane/fifth-join-d-2026-12-15` | `30122241f2154d4130084f0048b82004995b41f1` | Group D, the site's pages, STOPPED (FIFTH JOIN D 1). Batch one is pushed (create-first, landing, pricing). BATCH TWO WAS MADE AT AN OLD SHA AND IS NOT PUSHED: remake it as ONE batch of look-site at `b0ea4555`, the Gallery at `a840e653`, the Compendium at `ad70e15f` and the landing at `371316b3`. FIVE PLACES ON THE LANDING FOR THE CHAIR TO RULE FIRST: T-52 point 2 (at). |
+
+**THE LOOK'S LANES WITH A BUILDER AT THE STOP**
+
+| lane | tip at the stop | what it holds, what is left |
+|---|---|---|
+| `lane/dossier-ground-2026-12-14` | `090b021862850c59b9ee9d8855972d647e4c8b9a` | CLOSED AT ITS OWN LINE (DOSSIER GROUND 6); NO BUILDER AT THE STOP. Units A and B are pushed: the dark bar no longer sticks, and the bar is the dark head of the one sheet. NEXT, by `START-SUCCESSOR.txt`: UNIT C, the three faults the chair found (T-52 point 2 (ab)), first in its RESUME PLAN; then the confirming look at the box's edge. |
+| `lane/draft-actions-2026-12-15` | `dfe03b2a4c6bf8b65539a57a6ad0dddbc9ea4c6c` | STOPPED (DRAFT ACTIONS 5). BUILT: the box and its ribbon keep one spot (unit 1); the phase's chip in the bar in read mode (unit 2a). NEXT, by `START-SUCCESSOR.txt`: unit 2b (edit mode's verbs into the box, the strip leaving in edit mode, the chip in the bar there), then the two reds of T-52 point 2 (as). |
+| `lane/site-page-compendium-2026-12-08` | `ad70e15f3e000e04296266fb4c9dba9b9825e7f3` | STOPPED (SITE-PAGE COMPENDIUM 14). BUILT: units 1 to 6 (the sections' form, no magnifier, a named entry a link, the index under a search, the floor of 14 px). NEXT: the choices its RESUME PLAN lists for the chair, then unit 7 (pictures, old beside new); the strict pass's unit E after the page's look stands joined. |
+| `lane/look-panels-b-2026-12-15` | `3b62b6eeac6bb95f5585dfe4880960f995a07c54` | STOPPED (LOOK PANELS B 4), SECURITY CLASS. BUILT: part 4 whole, and the session's screen 5.1 to 5.6, each read by the chair and signed. NEXT, by `START-SUCCESSOR.txt`: 5.7 (the hooks), 5.8 (the Tonight sheet's form, T-52 point 2 (w)), the close; the faith's block is not opened. For group B at this tip. For the one signing: the first paint and the census's count. |
+| `lane/look-panels-2026-12-14` | `883fef990de60837cfa56bb5c6cdf8eac08965bf` | STOPPED (LOOK PANELS 4), SECURITY CLASS. BUILT: the icon button's table (an icon-alone control prints a word) and its cure of one guard. FOR THE JOIN ITSELF, LAST, at `883fef99` or later, never at `0621403c` (T-52 point 2 (av)). NEXT, by `START-SUCCESSOR.txt`: the regeneration card and the rest of its list. |
+| `lane/site-page-landing-2026-12-08` | `371316b3089c5ae4701d4e9a767a07e423dc9d05` | CLOSED AT ITS OWN LINE (SITE-PAGE LANDING 10); NO BUILDER AT THE STOP. BUILT: the strict pass's unit A whole (the forty ruled lines, the member's face, the samples' buttons). For group D at this tip. NEXT, by `START-SUCCESSOR.txt`: the rows it left for the chair's ruling, then LANDING 9's unit 5 on. |
+
+**THE LOOK'S LANES CLOSED, EACH NAMED TO A MERGER**
+
+| lane | tip at the stop | what it holds, what is left |
+|---|---|---|
+| `lane/switch-tabs-a-2026-12-14` | `4870edd7110d8cbb052cd7bdb51cd9e3b6c8eae5` | group A. |
+| `lane/look-chrome-2026-12-14` | `1ebcf324ee0f7a74f9224e4cb8f7188710f66054` | group A. |
+| `lane/switch-tabs-d-2026-12-14` | `746f682e52ba28881a1f7e3b44714201bf616ada` | group A. |
+| `lane/switch-tabs-c-2026-12-14` | `fa1c7670343a16d34f0d8d2b8e1c22b8b157ee74` | group A. |
+| `lane/switch-tabs-f-2026-12-14` | `26628fa4e43d53efb3f404be6f0e421e28820856` | group A. |
+| `lane/look-summary-2026-12-14` | `14f78d970ac88345bb6a0d6ef945574add07555a` | group B. |
+| `lane/look-systems-2026-12-14` | `1c066d3a552022b18ab623dd40a47d6f9f2668c3` | group B. |
+| `lane/look-world-a-2026-12-14` | `c04c7e11e7140a1432c24add1cdd874bdc210a30` | group B. |
+| `lane/look-notes-c-2026-12-15` | `54b84000db0fd54ca3420c778b19b055e46f1a51` | group B. |
+| `lane/look-notes-b-2026-12-15` | `0320b66a48c1cc6e7e2a0cb3ea340caa4fd679a2` | group B. |
+| `lane/look-world-b-2026-12-14` | `03fda89aea5d28696f57dbb944228e343b29b16e` | CLOSED, BUILT at `03fda89a` (Faith, War, Rumors and News; the last of the 24 tabs): merged in group B's batch two. SECURITY CLASS BY GUARANTEE. |
+| `lane/look-site-2026-12-14` | `b0ea45552db56ca2529a3707268d9089de01b887` | CLOSED, BUILT at `b0ea4555` (the route's error box, the five steps' drawing): for group D at that sha. SECURITY CLASS BY GUARANTEE. |
+| `lane/first-screen-2026-12-14` | `011abfc9c10241dec92700b147833ea16640c641` | lies whole within dossier-ground and within draft-actions: no merge of its own. |
+| `lane/site-page-create-first-2026-12-08` | `f18390c74172b040ad2f70a28b0dff2ad6680fa1` | group D. LEFT for its successor: four browser cases red at its tip, laid to the join's rename of the hero's name, to confirm; the floor and sizes. |
+| `lane/site-page-pricing-2026-12-08` | `271e702582177067f5a49847e9417da919f9d723` | group D. LEFT: its table of words was sent and nothing of it built; its money rows are HELD for the chair, line by line. |
+| `lane/site-page-gallery-2026-12-08` | `a840e65356f000e3faf1061753d1d4031596950c` | CLOSED (SITE-PAGE GALLERY 8): its own merge of the join is pushed, the security folder read whole with one worker on it (the join's own two alone); read by the chair and signed. NO BUILDER AT THE STOP. For group D at this tip. LEFT for a successor by `START-SUCCESSOR.txt`: the strict pass's unit D (`prompts/STRICT-D-GALLERY.txt`), then its start file's units 4 to 6. |
+
+**MEASURED AT THE STOP AND IN NO GROUP (not in the join; each small and unfinished)**
+
+| lane | tip at the stop | what it holds, what is left |
+|---|---|---|
+| `lane/site-ground-2026-12-08` | `6f8c55ce58ffacd76a1b4137afc01a96b61ab80f` | 46 commits of its own, six code files (the wash's stylesheet, the app's shell, the page grounds, one browser spec, two tests): the wash's remainder; its STATE holds a stop row. For the chair to rule: merge after group D, or rebuild on the join. |
+| `lane/type-floor-2026-12-08` | `a955a87ccf1cb7ab626c99e9ad1350df767cc9ea` | 12 commits, seven code files: the smallest letter size, built as a sample on the Compendium's entry and hub; its STATE: nothing more until the owner has signed the sizes. It meets the Compendium's lane in one file. |
+| `lane/site-page-guide-2026-12-08` | `6992d475b0dca5854d75ea2b499f5a8d6ea55291` | 8 commits, three code files and one browser spec: the Guide's hover and its standing guard, stopped part run. The Guide is not rebuilt page by page. |
+
+**WAITING ON THE OWNER'S ORDER (the look first): NOTHING OF THESE IS MERGED**
+
+| lane | tip at the stop | what it holds, what is left |
+|---|---|---|
+| `lane/rumors-redesign-2026-12-14` | `7718450bb0e9a219c95d53366e1aa19adc6e5e76` | the rumors' chain, built; the chair's masked read before its merge. |
+| `lane/players-gain-build-2026-12-14` | `bddfefd25a0d3abaa2ddaed41c6d78e98335a3ce` | the lifting to players: HOLDS WITH THREE STOPS OPEN, by label (T-49 point 12 (g)); its STATE alone at the tip; re-measured by a fresh seat. |
+| `lane/name-forms-build-2026-12-13` | `744cf00b38d0739761c01f541b58da51751287d2` | house names, built. |
+| `lane/names-pair-2026-12-14` | `905661e99fc3f75263981b4ab0b16586a8caf211` | house names, built. |
+| `lane/names-rows-b-2026-12-14` | `167e3c03f564b1d164971e5b1fc121b0a7cda880` | house names, built; two rulings owed (the identity line; the Market ward lines). |
+
+## The seats before the stop (HISTORY: the block beneath is as T-49 stands and the table as T-48 stands; THE STOP'S BLOCK ABOVE IS NEWER)
 
 **THE SEATS AS T-49 STANDS (written 08:34 UTC on 2026-12-15; newer than the table beneath).** THE OWNER'S ORDER NOW
 (T-49 point 12): FIRST the new look built and merged whole; THEN the strict pass over every surface but a settlement's
