@@ -28,6 +28,11 @@
  *    filter applied, through the real page: at a desk the control speaks the words it shows, "Clear all", and nothing
  *    more; on a phone it speaks what the base's phone sheet spoke, "Clear all 1 active filters". RED at cec81e11fd
  *    (the desk spoke the phone's label).
+ * 7. THE DOOR ON THE APPLIED LINE (SITE-PAGE GALLERY 8, the merge of the join's DOORS 28, U3): while the Realm and
+ *    custom content are closed (the real doors, no seam), a state naming "Has patron deity" does not print it in the
+ *    applied line, since a filter that is not drawn is not applied; the value applied beside it prints. The drawing
+ *    and the count are held by tests/components/doorsCuresGalleryFilters.test.jsx. RED with the door's question taken
+ *    off the applied line.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,6 +69,8 @@ vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: () => <d
 
 import GalleryPage from '../../src/components/GalleryPage.jsx';
 import GalleryListCard from '../../src/components/gallery/GalleryListCard.jsx';
+import { appliedValues } from '../../src/components/gallery/GallerySidebar.jsx';
+import { DOOR, doorClosed } from '../../src/lib/underDevelopment.js';
 import { resolveLocation } from '../../src/lib/routes.js';
 import { resolveViewBackground, viewPage } from '../../src/config/pageBackgrounds.js';
 
@@ -250,4 +257,11 @@ describe("THE CLEAR CONTROL'S SPOKEN NAME, a filter applied: at a desk the words
       expect(screen.getByRole('button', { name: SPOKEN[width], hidden: true })).toBe(shown[0]);
     });
   }
+});
+
+describe('THE DOOR ON THE APPLIED LINE: a withheld filter is not printed as applied', () => {
+  test('"Has patron deity" named in the state, the Realm and custom content closed: the line prints "Has image" alone', () => {
+    expect(doorClosed(DOOR.REALM) && doorClosed(DOOR.CUSTOM_CONTENT), 'anchor: both doors stand closed').toBe(true);
+    expect(appliedValues({ hasDeity: true, hasImage: true }).map(v => v.label)).toEqual(['Has image']);
+  });
 });
