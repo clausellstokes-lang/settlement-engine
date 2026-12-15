@@ -501,6 +501,28 @@ door guards): red only the join's own, none naming a Compendium file: `instituti
 `phoneChromeFloor.census` 2 (its `/compendium` row unmoved; its liveness 1,832 against 2,000), `houseDescReadCensus` 1.
 `rawColorLiteral` unmoved. eslint on the changed files: exit 0. No line under the security folder changed.
 
+## THE INDEX UNDER A SEARCH (SITE-PAGE COMPENDIUM 14, by the chair's seating order): BUILT
+
+MEASURED FIRST (by execution at `ef589e803`; a scratch vitest config outside the repository; each section's page typed
+eight words, every shown row and the index's state read): on every section with an index the panel's in-place filter
+hid the index under a search whose string is not among its words (`nav.sg-index` is a child of the filter root), while
+rows showed: Economy 2 of 8 probes, Powers 4, Institutions 6, Operations 2, Magic and Religion 2, Living World 3,
+Stress 4, Calamity 1, the A to Z 5; Tiers and Neighbours have no index. Sent to the chair in one table.
+THE CURE, OF THE FORM ALONE, NO WORD MOVED: on the eight sections the index's links and counts already narrow with the
+search, so the index is kept: `SectionIndex` marks itself `data-filter-keep` (with no items it is not kept, and the
+filter hides it as before), and the panel's filter passes such a child by (`CompendiumPanel.jsx`, one line). THE A TO
+Z IS LEFT AS IT STANDS, SAID SO: its index does not narrow (its 18 letters and their full counts at every search), so
+keeping it would show counts the page does not; its cure would need the index to read the search, more than form
+(`AtoZIndex` passes `whole`). AFTER: hidden with rows shown on 0 of 64 probes of the eight; the A to Z 5 as before; the
+rows shown equal before and after on every recorded probe.
+RED FIRST: one case in `compendiumGrammar.test.jsx` ("the index under a search: ..."): RED at `ef589e803` (economy
+"the": 31 rows, the index hidden); GREEN 41 of 41 after. A meeting of the unit's first form, cured in the form: an
+index with no items drew nothing at first, and the lane's own Operations case reads that node under a search; it now
+stays and is not kept. PLANT (the filter's skip aimed at another attribute): RED 1; restored, sha256 equal
+(`981077d9...d82e`).
+Gates by name (the same 60 files): red only the join's own 15, none naming a Compendium file (the same as unit 5's).
+eslint on the changed files: exit 0. No line under the security folder changed.
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
@@ -549,7 +571,8 @@ COMPENDIUM 13 changed, beside the files above: `CatalogTabs.jsx` (Neighbours), `
 `CompendiumDashboard.jsx` (the A to Z alone; the front page untouched), `CompendiumRoll.jsx` (four rows of
 `REBUILT_SECTIONS`), `CompendiumPanel.jsx` (the two hubs given the section's search), and the tests
 `compendiumGrammar`, `phoneChromeFloor.census` (the `/compendium` row) and `rawColorLiteral` (the budget).
-SITE-PAGE COMPENDIUM 14 changed: `CompendiumRoll.jsx` (`NamedEntry`, `NamedList`), `CatalogTabs.jsx` (the
+SITE-PAGE COMPENDIUM 14 changed: `CompendiumPanel.jsx` (the filter passes a kept index by), `CompendiumDashboard.jsx`
+(the A to Z's index `whole`), `CompendiumRoll.jsx` (`NamedEntry`, `NamedList`, the index's keep), `CatalogTabs.jsx` (the
 institutions' services), `CatalogHubs.jsx` (the terrain's flavour), `RegistryHubs.jsx` (the "lit in" line), the tests
 `compendiumGrammar` and the prose numerics' baseline (one line re-aimed).
 
@@ -561,7 +584,8 @@ Neighbours (`f68361028`, SITE-PAGE COMPENDIUM 13); Operations (`0a2d443bd`); Liv
 (`f8ceb5d55`, COMPENDIUM 13). UNIT 4 IS WHOLE: every section of the Compendium but the custom
 content's (not this lane's) stands in the Institutions page's form. SITE-PAGE COMPENDIUM 12 CLOSED at its line;
 SITE-PAGE COMPENDIUM 13 held the lane from `c93a5b022` and CLOSED at its line at `f8ceb5d55`. SITE-PAGE
-COMPENDIUM 14 holds it from there: UNIT 5 BUILT (the commit carrying this line; its section above). The lane's tip is read from `git ls-remote origin
+COMPENDIUM 14 holds it from there: UNIT 5 BUILT (`ef589e803`); THE INDEX UNDER A SEARCH BUILT (the commit carrying
+this line; its section above). The lane's tip is read from `git ls-remote origin
 lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
 (1) THE PLAIN PASS IS WITHDRAWN: no table of words, no word moved; the look first, then the strict pass (unit E,
@@ -603,8 +627,7 @@ NEXT, in order:
    `phoneChromeFloor.census` (its `/compendium` row moves by the floored sizes you remove: bank it) and
    `rawColorLiteral` (bank every hex you remove), with the section's own tests.
 3. THE ORDER THE CHAIR GAVE COMPENDIUM 14 (its seating message, point 5): UNIT 5 (BUILT), then THE INDEX UNDER A
-   SEARCH (the observation above, measured first: if its cure is of the form alone and moves no word, built as a unit
-   of its own; if not, said so and left), then UNIT 6 (the floor of writing: SITE-LANES-COMMON F, a table of the
+   SEARCH (BUILT on eight sections; the A to Z left and said so), then UNIT 6 (the floor of writing: SITE-LANES-COMMON F, a table of the
    sizes under 14 px on the merged page first, the page's own runs raised, a shared part's runs listed and not
    opened), then UNIT 7 (at most four pictures of the new form at 1,440 and 390 in the site's faces; OLD-NEW.md in
    words: what the page did on the join's tip that it does not do now, and every word changed old beside new; THE

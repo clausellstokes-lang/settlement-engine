@@ -968,3 +968,35 @@ describe('unit 5: the sections\' field draws no magnifier; a named entry with an
     expect(sev.querySelectorAll('ul a')).toHaveLength(0);
   });
 });
+
+// ======================================== THE INDEX UNDER A SEARCH (SITE-PAGE COMPENDIUM 14) ====
+// The panel's in-place filter hid a section's index under a search whose string is not among the index's own words,
+// though the index's links and counts already narrow with the search (measured by execution at `ef589e803`: on the
+// eight sections whose index narrows, 24 of 64 probes showed rows under a hidden index). The filter now keeps an index
+// that narrows (`data-filter-keep`); an index left with no links is not kept, and the filter hides it as before. The A to Z's index does not narrow
+// with the search (its letters and counts are the whole index's), so it is not kept and stands as before.
+describe('the index under a search: kept where it narrows, every link to a shown head', () => {
+  afterEach(() => cleanup());
+  const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
+  const SECTIONS = ['economy', 'powers', 'institutions', 'operations', 'magic-and-religion', 'living-world', 'stress', 'calamity'];
+
+  it('wherever rows show, the index shows, and each of its links lands on a head the search shows', () => {
+    for (const s of SECTIONS) {
+      const { container } = render(<CompendiumPanel standalone routeSection={s} />);
+      const field = container.querySelector('input.cx-search');
+      for (const q of ['the', 'war', 'trade', 'fire', 'market', 'stress', 'zzz']) {
+        fireEvent.change(field, { target: { value: q } });
+        const root = container.querySelector('[data-compendium-filter-root]');
+        const rows = [...root.querySelectorAll('li[data-filter-entry]')].filter(shownEl);
+        const ix = root.querySelector('nav.sg-index');
+        if (rows.length) expect(ix && shownEl(ix), `${s} "${q}": ${rows.length} rows, the index shown`).toBe(true);
+        for (const a of ix ? ix.querySelectorAll('a') : []) {
+          const h = root.querySelector(`[id="${a.getAttribute('href').slice(1)}"]`);
+          expect(h && shownEl(h), `${s} "${q}": ${a.textContent} lands on a shown head`).toBe(true);
+        }
+        if (ix && shownEl(ix)) expect(ix.querySelectorAll('a').length, `${s} "${q}": a shown index draws links`).toBeGreaterThan(0);
+      }
+      cleanup();
+    }
+  });
+});

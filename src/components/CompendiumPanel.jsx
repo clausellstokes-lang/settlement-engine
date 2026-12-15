@@ -241,6 +241,8 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       // children) — so an entry's own parts (its title, key, line, chip) are never split.
       const narrow = (list) => {
         for (const child of list.children) {
+          // A section's index that narrows with the search (`data-filter-keep`, CompendiumRoll.jsx) is its own filter.
+          if (child.hasAttribute('data-filter-keep')) continue;
           if (!(child.textContent || '').toLowerCase().includes(q)) {
             child.setAttribute('data-filter-hidden', child.style.display || '');
             child.style.display = 'none';

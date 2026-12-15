@@ -143,7 +143,7 @@ export function AtoZIndex({ onNavigate }) {
   const total = useMemo(() => groups.reduce((n, [, list]) => n + list.length, 0), [groups]);
   return <>
     {/* The letters' index stands before `#az`: every link under `#az` is an entry's section address. */}
-    <SectionIndex label="A to Z by letter" items={groups.map(([letter, list]) => ({ id: classAnchor(letter), word: letter, count: list.length }))} />
+    <SectionIndex label="A to Z by letter" whole items={groups.map(([letter, list]) => ({ id: classAnchor(letter), word: letter, count: list.length }))} />
     <div id="az">
       <div className="sg-prose cx-note">
         <p>Every named entry in the Compendium ({total} in all) in one alphabetical index.</p>

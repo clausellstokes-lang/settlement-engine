@@ -17,10 +17,13 @@ export const classAnchor = (word) => `class-${slugify(word)}`;
 /**
  * The index: one link to each class's heading, in the page's order. An item's `count` (a figure the
  * section computes from its rows, never a literal) prints beside its link, as the sample prints it.
+ * An index whose items narrow with the search (every section's but the A to Z's, which passes `whole`) is kept by the
+ * panel's in-place filter (`data-filter-keep`): its links and counts are already the search's. With no items it is not
+ * kept, and the filter hides it as before.
  */
-export function SectionIndex({ label, items }) {
+export function SectionIndex({ label, items, whole = false }) {
   return (
-    <nav className="sg-index" aria-label={label}>
+    <nav className="sg-index" aria-label={label} data-filter-keep={whole || !items.length ? undefined : ''}>
       {items.map(({ id, word, count }) => (
         <span key={id} className="cx-ix"><a href={`#${id}`}>{word}</a>
           {count != null && <span className="cx-count">{count}</span>}</span>
