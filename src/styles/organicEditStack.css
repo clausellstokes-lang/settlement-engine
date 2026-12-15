@@ -60,3 +60,9 @@
 .lk-edit-alert { margin: 0.1rem 0 0.4rem; font-size: var(--lk-t4); color: var(--_rubric); }
 .lk-edit-namerow .lk-edit-alert { padding-left: 9.8rem; }
 @container lkpage (max-width: 30rem) { .lk-edit-row__part { flex-basis: 100%; } .lk-edit-namerow .lk-edit-alert { padding-left: 0; } }
+
+/* The panel of coherence (settlement/CoherencePanel.jsx): each warning a ruled line, a mismatch in the rubric ink. */
+.lk-edit-warning { padding: 0.45rem 0; }
+.lk-edit-warning__message { font-size: var(--lk-t4); color: var(--_ink-strong); }
+.lk-edit-warning--mismatch .lk-edit-warning__message { color: var(--_rubric); }
+.lk-edit-warning__fixes { margin-top: 0.15rem; font-size: var(--lk-t5); font-style: italic; color: var(--_ink-secondary); }

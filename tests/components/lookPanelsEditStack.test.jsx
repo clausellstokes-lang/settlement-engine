@@ -17,6 +17,13 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore, default: useStore };
 });
 
+vi.mock('../../src/domain/coherence/checkDraftEdit.js', () => ({
+  checkDraftEdit: () => [
+    { severity: 'mismatch', message: 'The granary feeds more mouths than live here.', suggestedFixes: ['Raise the population', 'Shrink the granary'] },
+    { severity: 'suggestion', message: 'A town this size usually keeps a watch.' },
+  ],
+}));
+
 afterEach(cleanup);
 
 /** A drawn box: an inline fill, an edge all round, a rounded corner or a shadow. */
@@ -167,5 +174,24 @@ describe('the edit of names (SettlementDetailEditNames.jsx) in the new look', ()
     expect(view.getByRole('alert').textContent).toBe('That name is taken.');
     fireEvent.click(view.getByRole('button', { name: 'Save' }));
     expect(props.handleApplyRename).toHaveBeenCalledWith('npc', 'n1', 'Wren Ashdown', 'Ada');
+  });
+});
+
+describe('the panel of coherence (CoherencePanel.jsx) in the new look', () => {
+  test("a page of the kit: its section head with the count, each warning a ruled line, its suggestions after; no icon", async () => {
+    Object.assign(storeState, { phase: 'draft', settlement: { name: 'Stoneford' } });
+    const CoherencePanel = (await import('../../src/components/settlement/CoherencePanel.jsx')).default;
+    const { container } = render(<CoherencePanel />);
+    const page = container.firstChild;
+    expect(page.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    expect(page.querySelector('h2.lk-sechead__text').textContent).toBe('Coherence checks · 2');
+    const lines = [...page.querySelectorAll('.lk-edit-rows > li')];
+    expect(lines.map((l) => l.textContent)).toEqual([
+      'The granary feeds more mouths than live here.Suggestions: Raise the population · Shrink the granary',
+      'A town this size usually keeps a watch.',
+    ]);
+    expect(page.querySelectorAll('svg').length, 'no icon').toBe(0);
+    expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
   });
 });

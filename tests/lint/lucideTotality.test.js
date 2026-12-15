@@ -237,7 +237,6 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   // src/components/new/tabs/ServicesTab.jsx LEFT (2026-12-14, TABS SWITCH B 1): the bill switched in place clears its search
   // through the kit's Button, so its lucide import is gone; the instrument's CLEARED, banked.
   'src/components/settlement/CatalogPicker.jsx',
-  'src/components/settlement/CoherencePanel.jsx',
   'src/components/settlement/EventComposer.jsx',
   'src/components/settlement/FaithSection.jsx',
   'src/components/settlement/NarrativeArchivePanel.jsx',
