@@ -71,15 +71,15 @@ describe('THE ONE BLOCK IN "Preferences"', () => {
 
 describe('MIRRORED AT THE RIGHT', () => {
   // RE-AIMED BY FIRST SCREEN 5 to the box form, mirrored (T-34 point 2 (g)): the pin at the sheet's right edge and the box hanging
-  // beyond it; hidden, the ribbon alone, its near end 24 px inside the sheet at the right; the ribbon flipped; the box's free sides
+  // beyond it; the box's free sides
   // mirrored (its outline drawn from the right); the box ends short of the corner. RE-AIMED BY FIRST SCREEN 5 to THE EQUAL BANDS
   // (the chair's message of 04:15 UTC): the sheet stands aside on neither side; one width rule, a band of the box's room on each side.
-  test('the sheet: the column whole, the pin and the box at the right; the hidden form, the ribbon and the box\'s edge mirrored; the sheet centred between equal bands; the box ends short of the corner', () => {
+  test('the sheet: the column whole, the pin and the box at the right; the box\'s edge mirrored, no hidden form; the sheet centred between equal bands; the box ends short of the corner', () => {
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr-pin \{ justify-self: end; --_bm-floor: 11\.5rem; \}/);
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{\s*right: auto; left: 1px;/);
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*max-height: calc\(100vh - max\(var\(--_bm-spot\), var\(--lk-dr-top, 0px\)\) - var\(--_bm-floor\)\);/);
-    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr:has\(> details:not\(\[open\]\)\) \{ left: -23px; right: auto; border-image: none; \}/);
-    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr__ribbon \{ transform: scaleX\(-1\); \}/);
+    // RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit): the hidden form and its ribbon are gone, at the right as at the left
+    expect(RAIL_CSS).not.toMatch(/lk-dr__ribbon|\.lk-dr:has\(> details:not\(\[open\]\)\)/);
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*border-image: var\(--wash-box-r\) 0 fill \/ 0 \/ var\(--wash-box-dt\) var\(--wash-box-dr\) var\(--wash-box-db\) 0;/);
     expect(RAIL_CSS).toMatch(/\.lk-sheet-place:where\(:has\(\.lk-dr-frame--box\)\) \{\s*--_lk-w: min\(100%, var\(--lk-sheet-cap, 100%\), 100vw - 2 \* var\(--lk-bm-room\)\);/);
     expect(RAIL_CSS).not.toMatch(/details\[open\]\)\)[^{]*\{\s*margin-left/);

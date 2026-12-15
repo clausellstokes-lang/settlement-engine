@@ -4,7 +4,7 @@
  * T-26 point 2: the opening over the page is STRUCK, and its cases (a panel resting shut where no ground holds it, opened over the
  * page, shut by Escape, a press outside it or a pick) have left this file. WHAT STANDS of the unit, held here: ONE PANEL for the list
  * and, on the maker's page, the actions; A PAGE WITH NOTHING TO SHOW KEEPS NO MARGIN AND DRAWS NO PANEL, on every face; open at
- * rest, "Hide" writes the word as before. The bookmarks' own form (beside the column, shortened, frozen) is held by
+ * rest, a part's own line folds it and writes the word (BOX FOLDS 1, in place of "Hide"). The bookmarks' own form (beside the column, shortened, frozen) is held by
  * tests/ui/dossierBookmarks.test.jsx and e2e/dossier-bookmarks.spec.js.
  */
 import { act } from 'react';
@@ -28,7 +28,7 @@ const ROOT = process.cwd();
 const css = (p) => readFileSync(resolve(ROOT, p), 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '');
 const LIST_CSS = css('src/components/organic/sectionList.css');
 const RAIL_CSS = css('src/components/organic/dossierRail.css');
-const KEY = 'sf:dossier:rail';
+const KEY = 'sf:dossier:folds'; // BOX FOLDS 1 (F5): the folds' key, in place of `sf:dossier:rail`
 const SAVE = 'float-save';
 let town = null;
 
@@ -123,7 +123,8 @@ describe('ON EVERY FACE (the four faces of the page)', () => {
 });
 
 describe('OPEN AT REST, WITH "Hide" (T-26 point 2 (f)); ONE PANEL; NOTHING TO SHOW, NO PANEL', () => {
-  test('OPEN AT REST: Escape and a pick of an entry leave it standing; "Hide" shuts it and writes the word as before', async () => {
+  // RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit): "Hide" is gone; "Jump to" folds the sections and writes the word.
+  test('OPEN AT REST: Escape and a pick of an entry leave it standing; "Jump to" folds the sections and writes the word', async () => {
     const calls = device();
     const c = await mount(rail());
     await act(async () => { fireEvent.keyDown(document, { key: 'Escape' }); });
@@ -131,14 +132,14 @@ describe('OPEN AT REST, WITH "Hide" (T-26 point 2 (f)); ONE PANEL; NOTHING TO SH
     expect(isOpen(c)).toBe(true);
     await act(async () => { fireEvent.click(head(c)); });
     expect(isOpen(c)).toBe(false);
-    expect(calls.filter(([op, k]) => op !== 'get' && k === KEY)).toEqual([['set', KEY, 'shut']]);
+    expect(calls.filter(([op, k]) => op !== 'get' && k === KEY)).toEqual([['set', KEY, 'sections']]);
   });
   test('A READER\'S PAGE WITH A LIST: the list alone in the panel, no action', async () => {
     device();
     const c = await mount(rail({ owner: false, n: 5 }));
     expect(c.querySelectorAll('.lk-dr .lk-sl-list a')).toHaveLength(5);
     expect(c.querySelector('.lk-dr__actions')).toBeNull();
-    expect(head(c).querySelector('.lk-dr__spoken').textContent).toBe('Show sections');
+    expect([...c.querySelectorAll('.lk-dr details[data-part] > summary')].map((s) => s.textContent), 'its one head line (BOX FOLDS 1, in place of the spoken "Show sections")').toEqual(['Jump to']);
   });
   test('A READER\'S PAGE WITH NO LIST AND NO ACTION draws no panel', async () => {
     device();
