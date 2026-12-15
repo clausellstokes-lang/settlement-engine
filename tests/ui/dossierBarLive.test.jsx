@@ -49,7 +49,6 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import DossierHeaderRow from '../../src/components/dossier/DossierHeaderRow.jsx';
 import DossierNarrativeButtons from '../../src/components/dossier/DossierNarrativeButtons.jsx';
-import Button from '../../src/components/primitives/Button.jsx';
 import LifecycleSpine from '../../src/components/primitives/LifecycleSpine.jsx';
 import { t } from '../../src/copy/index.js';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -116,6 +115,8 @@ const NB = read('src/components/dossier/DossierNarrativeButtons.jsx');
 /** The way back's words. THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14) retired the host's lifecycle band: the words are read from
  * the part's own way back, and pinned to the band's words by arm (2). */
 const WAY_BACK = (SOURCE.match(/<Verb onAction=\{\(\) => onBack\?\.\(\)\}>\{'([^']+)'\}<\/Verb>/) || [])[1];
+// THE NAME FIRST (the owner's words of 2026-12-15, X-2 point 3 (a); DRAFT ACTIONS 6): the bar draws no way back and no steps; the
+// live head the part is read against draws neither either (the band below is not drawn), and the site's own "Library" is the way back.
 /** The live toggle's two words (DossierNarrativeButtons.jsx), the one flipping button the choice replaces. */
 const TOGGLE_WORDS = (NB.match(/>\s*\{inNarrativeView \? '([^']+)' : '([^']+)'\}\s*<\/Button>/) || []).slice(1);
 const CHOICE_WORDS = ['narrated', 'raw'].map((v) => t(`state.badges.${v}`)); // the chip's own words (E-58 point 4 (c))
@@ -139,9 +140,7 @@ function LiveOwner({ settlement, o }) {
           aiSettlement={n.aiSettlement ?? null} aiLoading={!!n.aiLoading} aiRegenerating={!!n.aiRegenerating} displayProgress={n.displayProgress ?? null}
           storeShowNarrative={!!n.showing} setShowNarrative={o.onShow} runNarrativeLayer={o.onPaid} suppressNarrativeCta={!o.editMode} /></span>}
         allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement} />
-      {!o.playerView && !(readOnly && !saveId) && (
-        <div data-live-band=""><Button variant="ghost" size="sm" onClick={o.onBack}>{WAY_BACK}</Button><LifecycleSpine stage={o.stage} /></div>
-      )}
+      {/* the band (the way back and the five steps) is drawn no more: X-2 point 3 (a) */}
     </div>
   );
 }
@@ -343,7 +342,7 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
       "import { TIER_LABELS } from '../new/design';",
       "import { threatDisplay, isCalmThreat } from '../map/settlementThreat.js';",
       "import { EVENTS } from '../../lib/analytics.js';",
-      "import { t, tx } from '../../copy/index.js';",
+      "import { t } from '../../copy/index.js';", // the steps' copy (`tx`) leaves with the steps (X-2 point 3 (a); signed, N-96)
       "import EditableInline from '../primitives/EditableInline.jsx';",
       "import { ClerksWord, Verb } from './Devices.jsx';",
       "import '../../styles/organicDevices.css';",
@@ -373,7 +372,8 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(code, 'the choice where the live toggle stands').toContain('const choice = narrativeEnabled && !(!aiSettlement && !aiLoading) && !(aiLoading && !aiRegenerating);');
     expect(code).toContain('const regenerating = aiLoading && aiRegenerating;');
     // the words a screen reader hears of the rename and the steps are the live parts', read against them by arm (5)
-    expect(WAY_BACK).toBe('\u2039 Library');
+    expect(WAY_BACK, 'no way back is drawn in the bar (X-2 point 3 (a))').toBeUndefined();
+    expect(code, 'no way back and no steps in the bar').not.toMatch(/onBack\?\.\(|lifecycle\.labels|<ol\b/);
     expect(TOGGLE_WORDS).toEqual(['View without narrative', 'View Narrative']);
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
@@ -471,10 +471,10 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
   }, 600000);
   const part = async (o) => { const P = await loadPart(); const f = ownerFace(o); return { f, c: (await mount(ownerPart(P, city, f))).container }; };
   const verb = (c, words) => [...c.querySelectorAll('button')].find((b) => b.textContent === words);
-  test('EACH VERB ACTS: the way back calls the host\'s navigation; each word of the choice shows its view; a commit of the name renames', async () => {
+  test('EACH VERB ACTS: no way back is drawn; each word of the choice shows its view; a commit of the name renames', async () => {
     const { f, c } = await part({ narr: { ...NARR, showing: false } });
-    fireEvent.click(verb(c, WAY_BACK));
-    expect(f.onBack).toHaveBeenCalledTimes(1);
+    expect([...c.querySelectorAll('button')].filter((b) => /Library/.test(b.textContent)), 'no way back in the bar').toEqual([]);
+    expect(f.onBack).not.toHaveBeenCalled();
     fireEvent.click(verb(c, CHOICE_WORDS[0]));
     expect(f.onShow.mock.calls).toEqual([[true]]);
     fireEvent.click(verb(c, CHOICE_WORDS[1]));
@@ -505,22 +505,17 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     expect(mine).toEqual(live);
     expect(mine.calls).toEqual([['Newbridge']]);
   }, 600000);
-  test('NO STEP ACTS: the five steps offer no control, and a press on each calls nothing; the current step is announced as the live spine announces it', async () => {
+  test('NO STEPS ARE DRAWN (X-2 point 3 (a)): at every stage the bar holds no list of steps, no current step and none of the spine\'s words', async () => {
     for (const stage of ['draft', 'saved', 'canon', 'simulated', 'shared']) {
-      const { f, c } = await part({ stage });
-      const steps = c.querySelector('ol');
-      expect(controlsOf(steps), stage).toEqual([]);
-      for (const li of steps.querySelectorAll('li, li *')) fireEvent.click(li);
-      expect([f.onBack, f.onShow, f.onRename, f.onPaid].map((s) => s.mock.calls.length), stage).toEqual([0, 0, 0, 0]);
-      cleanup();
+      const { c } = await part({ stage });
+      expect(c.querySelector('ol'), stage).toBeNull();
+      expect(c.querySelector('[aria-current="step"], [aria-label="Settlement lifecycle"]'), stage).toBeNull();
       const spine = (await mount(<LifecycleSpine stage={stage} />)).container.querySelector('ol');
-      const { c: c2 } = await part({ stage });
-      const mine = c2.querySelector('ol');
-      // what is said of each step: its name, its hint, the current one, the number hidden from a screen reader (the live
-      // spine's drawn joins between steps say nothing and are not drawn: a drawing, not a word)
-      const said = (ol) => [ol.getAttribute('aria-label'), ...[...ol.querySelectorAll('[aria-current], [title], [aria-hidden]')].filter((e) => e.textContent.trim())
-        .map((e) => [e.getAttribute('aria-current'), e.getAttribute('title'), e.getAttribute('aria-hidden'), e.textContent])];
-      expect(said(mine), stage).toEqual(said(spine));
+      expect(spine, 'positive control: the spine itself still draws its steps').toBeTruthy();
+      const own = wordsOf(c.querySelector('.lk-db'));
+      for (const w of [...spine.querySelectorAll('li')].map((li) => li.textContent.replace(/^\d+/, '').trim()).filter(Boolean)) {
+        if (!/^(Draft|Canon)$/.test(w)) expect(own, `${stage}: the step "${w}"`).not.toContain(w);
+      }
       cleanup();
     }
   }, 600000);

@@ -1233,7 +1233,7 @@ describe.runIf(distExists)('Tier 9.7 — vendor-pdf lazy load contract', () => {
   // construction: the AFFORDANCE sentinel is a dead standalone `export const`
   // that Rollup tree-shakes out of the app bundle, so its absence guard proves
   // nothing. The guidance sentinel instead rides a LIVE property of the retained
-  // GUIDANCE_REGISTRY object a lazy consumer (FirstDossierCallouts) reads, so it
+  // GUIDANCE_REGISTRY object a lazy consumer (HelpPopover, through whisperById) reads, so it
   // survives into the lazy chunk — and we assert BOTH absence from the entry AND
   // presence in some chunk (the real non-vacuity check).
   it('the guidance registry is ABSENT from the entry transitive static closure', () => {
@@ -1252,7 +1252,7 @@ describe.runIf(distExists)('Tier 9.7 — vendor-pdf lazy load contract', () => {
       .filter(f => readFileSync(join(assetsDir, f), 'utf-8').includes('GUIDANCE_REGISTRY_LAZY_SENTINEL'));
     expect(
       carriers.length,
-      'the guidance registry sentinel was tree-shaken out of every chunk — the lazy-leaf guard above would be vacuous. Ensure a lazy consumer reads the retained GUIDANCE_REGISTRY object (FirstDossierCallouts does).',
+      'the guidance registry sentinel was tree-shaken out of every chunk: the lazy-leaf guard above would be vacuous. Ensure a lazy consumer reads the retained GUIDANCE_REGISTRY object (HelpPopover does, through whisperById).',
     ).toBeGreaterThan(0);
   });
 

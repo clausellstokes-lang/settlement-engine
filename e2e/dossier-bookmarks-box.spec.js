@@ -150,6 +150,7 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
     const faults = [];
     for (const [w, h] of WINDOWS) {
       await page.setViewportSize({ width: w, height: h });
+      await page.mouse.move(0, 0); // at rest: no pointer over a verb, whose hint shows only under it (DRAFT ACTIONS 6, S1)
       await scrollTo(page, 0);
       const rest = await page.evaluate(measure);
       // (1) the sheet whole: the bar, the frame and the column on the card's one width

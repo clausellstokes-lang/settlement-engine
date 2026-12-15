@@ -5,8 +5,7 @@
  *
  * Guaranteed while the realm door is closed: the next-action rail offers neither Realm
  * step and its next rung is primary; the rail's handlers carry no way into the Realm; the
- * command palette offers no map lens command (its Realm page entry stays); the post-generate
- * checklist offers no map step; the dossier's faith upsell and its control are not rendered
+ * command palette offers no map lens command (its Realm page entry stays); the dossier's faith upsell and its control are not rendered
  * and its pricing moment does not fire; the charter-road card renders nothing, and the
  * link-a-neighbour card offers no "Charter a road" tab (it shows its link list with no tab
  * row, since one tab switches nothing); the account's
@@ -49,7 +48,6 @@ import { t } from '../../src/copy/index.js';
 import NextActionRail from '../../src/components/settlement/NextActionRail.jsx';
 import { useNextActionRailHandlers } from '../../src/components/settlementDetail/useNextActionRailHandlers.js';
 import CommandPalette from '../../src/components/CommandPalette.jsx';
-import { buildNextSteps } from '../../src/components/generate/nextSteps.js';
 import FaithSection from '../../src/components/settlement/FaithSection.jsx';
 import CharterRoadCard from '../../src/components/settlementDetail/CharterRoadCard.jsx';
 import LinkNeighbourCard from '../../src/components/settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
@@ -131,11 +129,8 @@ describe('closed: the Realm is offered nowhere as a next step', () => {
     expect(H.store.toggleLayer).not.toHaveBeenCalled();
   });
 
-  test('row 8: the post-generate checklist offers no map step', () => {
-    for (const saved of [false, true]) {
-      expect(buildNextSteps({ saved, canExportNow: true, canRefineNow: true }).steps.map((s) => s.id)).toEqual(['save', 'export', 'refine']);
-    }
-  });
+  // Row 8 (the post-generate checklist's map step) left with the card of next steps that drew it (NEXT STEPS 2, the owner's
+  // word of 2026-12-15): no post-generate checklist stands, open door or closed.
 
   test('row 18: the faith upsell and its control are not rendered; its moment does not fire', () => {
     const { container } = render(<FaithSection settlement={{ config: {} }} />);
@@ -209,12 +204,6 @@ describe('opened by the helper: each returns as before', () => {
     fireEvent.click(await screen.findByRole('option', { name: /Toggle the travelers lens on the map/ }));
     expect(navigate).toHaveBeenCalledWith('map');
     expect(H.store.toggleLayer).toHaveBeenCalledWith('travelers');
-  });
-
-  test('row 8: the post-generate checklist offers the map step', () => {
-    for (const saved of [false, true]) {
-      expect(buildNextSteps({ saved, canExportNow: true, canRefineNow: true }).steps.map((s) => s.id)).toEqual(['save', 'export', 'refine', 'map']);
-    }
   });
 
   test('row 18: the faith upsell renders and its control fires its moment', () => {

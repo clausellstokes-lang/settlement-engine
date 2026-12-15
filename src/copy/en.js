@@ -819,12 +819,9 @@ export const en = Object.freeze({
   // for an absent key, so every remaining <TabIntro> call heals to no element.
   tabs: {},
 
-  // ── Onboarding Coach + Checklist (UI Redesign §18.6 / §18.7) ─────────────
-  onboarding: {
-    coach: {
-      dismiss:      'Done',
-    },
-  },
+  // ── Onboarding (UI Redesign §18.6 / §18.7). The coach's one key left with the card of next steps, its one reader (the
+  // owner's word of 2026-12-15); the namespace is kept (empty) so the copy namespace guard still finds it.
+  onboarding: {},
 
   // ── Guidance layer (W-GUIDE-1) — the plain register ──────────────────────
   // The house voice for the guidance whispers registered in
@@ -832,9 +829,6 @@ export const en = Object.freeze({
   // no second person costume. W-GUIDE-2 adds the Surveyor's-notes register
   // (guidanceNotes) alongside these; the registry SHAPE is ready for it.
   guidance: {
-    // The post-generate what's-next coach (PostGenCoach, the C4 host): the card's plain name, read by a screen reader
-    // (ruling (q), F6).
-    wizardNextSteps: 'What is next for this dossier',
     // W-COMPOSER-2: the realm forcing surface + the docket (mechanism whispers).
     realmOrders: 'Anything the world can do, you can order. Orders stage as proposals; the walls hold even under force.',
     realmDocket: 'The realm’s staged future, in the order the tick will consume it. Every entry stays editable or cancelable until then.',

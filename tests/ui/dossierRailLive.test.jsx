@@ -121,6 +121,8 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
       // edit mode's three, as DossierNarrativeButtons is handed them (LOOK FRAME 6's STATE allowed them in one hunk, named;
       // added by LOOK FRAME 7 with the part)
       'narrativeEnabled', 'isConfigured', 'getCost',
+      // edit mode: what the host handed the head strip's verbs (DRAFT ACTIONS 6, T-51 point 1 (i); signed by the seat, N-96)
+      'editVerbs',
       // a made draft's page: what Create hands its draft's three controls (DRAFT ACTIONS 1, T-35 point 2 (c); signed by the seat)
       'draft']);
     // its rungs are the live function's, imported from the live file: no ladder of its own

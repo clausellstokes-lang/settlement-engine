@@ -994,10 +994,11 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
       await page.goto('/settlements');
       await rest();
       await page.getByText(saved, { exact: false }).first().click();
-      // the saved page's way back is the dossier bar's own (its head strip is drawn in edit mode alone, T-49 point 9 (g))
-      await page.locator('.lk-db').getByRole('button', { name: '‹ Library' }).waitFor({ timeout: 15_000 });
+      // the saved page's way back is the site's own "Library" (the bar draws none since the owner's words of 2026-12-15, X-2 point 3 (a))
+      await page.locator('.lk-db').waitFor({ timeout: 15_000 });
       await check('a saved settlement');
-      await tapBack('a saved settlement', '‹ Library');
+      // a saved page draws no Back of its own any more (the site's header holds "Library"): nothing of the page for the tab to cover
+      expect(await centreOf('\u2039 Library'), 'a saved settlement: the bar draws no way back').toBeNull();
       // 6 and 7. Two pages the tab never met.
       await page.goto('/create');
       await check('/create');
