@@ -70,7 +70,7 @@ Place in Region: premium and staff see the campaign picker (deity picker withhel
 
 ## (vi) BEHAVIOUR A LAYOUT CHANGE MUST NOT MOVE (arms a builder writes)
 1. Same choices, same request: the panel's own law (LayeredConfigurationPanel.jsx:11-13, `generatorGoldenMaster`). Arm: set a fixed config through the store, press Forge, capture the argument the store's `generate` receives (or the config at the call), base beside tip, equal.
-2. A mode press before forging (ChangeModeBar, `setWizardMode`): the configuration stays in the store; no draft exists to lose. A mode press under the dossier (ModeSelector `onModeChange={requestExit}`, GenerateWizard.jsx:658-661): signed in with an unsaved draft opens "Leave this draft?" (:669-679); a visitor or a saved draft goes straight on (:268-276). Arm: both paths.
+2. A mode press before forging (ChangeModeBar, `setWizardMode`): the configuration stays in the store; no draft exists to lose. A mode press under the dossier (ModeSelector `onModeChange={requestExit}`, GenerateWizard.jsx:628-631): signed in with an unsaved draft opens "Leave this draft?" (:669-679); a visitor or a saved draft goes straight on (:268-276). Arm: both paths.
 3. The forge button: "Forge a draft"; while generating disabled, busy, "Forging…" (:482-490); a refusal raised here shows RefusalNotice with Sign in (:464-472), else an error note. Arm: the three states.
 
 ## (vii) THE SHARED PARTS (Basic and Advanced both render)

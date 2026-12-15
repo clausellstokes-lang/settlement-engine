@@ -16,3 +16,12 @@
 /* THE LEAD (generate/draftActionsLead.js): while the card of next steps leads to an action, the box's fade at the page's end is
    held, so that the control can be reached; once the focus is within, the box's own rule holds it. */
 .lk-dr-frame[data-draft-lead] .lk-dr { animation: none; }
+
+/* EVERY LINE STANDS INSIDE THE BOX (the chair's T-42 points 3 (a) and 5 (c) (i)): a line longer than the column of what holds it
+   wraps inside it, its words unchanged, as the mock's own actions wrap. A control's own wrapper sizes its column to its content, so
+   each line is held to the list's width rather than its wrapper's: as wide as its words, never wider than the list. */
+.lk-dr__verbs--draft { container-type: inline-size; }
+.lk-dr__verbs--draft .lk-verbline,
+.lk-dr__act--draft:not(.lk-dr__act--save) .lk-verb { width: max-content; max-width: 100cqi; }
+.lk-dr__verbs--draft .lk-verbline > .lk-verb { width: auto; min-width: 0; }
+.lk-dr__verbs--draft .lk-verb { white-space: normal; }

@@ -175,3 +175,50 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     await expect.poll(() => focused(save)).toBe(true);
   });
 });
+
+/**
+ * EVERY LINE OF A MADE DRAFT'S ACTIONS STANDS INSIDE THE BOX (the twentieth chair's T-42 points 3 (a) and 5 (c) (i)). After the save
+ * the purchase line ("Unlock all exports for this settlement") ran out of the box on one line, past its column and onto the sheet. In
+ * the box (1,280, 1,440 and 1,920) and in the docked row's menu (390), a signed-in free maker's draft unsaved and then saved: each
+ * action's drawn line (its button, and the launch note after it) lies inside the column of what holds it at both ends, and nothing
+ * of it is cut (its scrolled width no more than its drawn width). No word of any line changes.
+ */
+test.describe('EVERY LINE OF A MADE DRAFT\'S ACTIONS STANDS INSIDE THE BOX', () => {
+  test.beforeEach(async ({}, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile-safari', 'the windows are set by the case itself');
+    test.setTimeout(180_000);
+  });
+  const lines = (page) => page.evaluate(() => {
+    const list = document.querySelector('.lk-dr__verbs--draft');
+    const holder = list.closest('aside.lk-dr, .lk-dr-row__menu');
+    const hb = holder.getBoundingClientRect(); const hs = getComputedStyle(holder);
+    const col = { l: hb.left + parseFloat(hs.borderLeftWidth) + parseFloat(hs.paddingLeft), r: hb.right - parseFloat(hs.borderRightWidth) - parseFloat(hs.paddingRight) };
+    return [...list.querySelectorAll(':scope > li')].filter((li) => li.getBoundingClientRect().height > 0).map((li) => {
+      const parts = [...li.querySelectorAll('button, .lk-verb__note')].filter((el) => el.getBoundingClientRect().width > 0);
+      const l = Math.min(...parts.map((el) => el.getBoundingClientRect().left)); const r = Math.max(...parts.map((el) => el.getBoundingClientRect().right));
+      const cut = [li, ...li.querySelectorAll('.lk-verbline, button')].some((el) => el.scrollWidth > el.clientWidth + 1);
+      return { words: (li.querySelector('button')?.textContent || '').trim(), inside: l >= col.l - 0.5 && r <= col.r + 0.5, cut,
+        line: [+l.toFixed(1), +r.toFixed(1)], column: [+col.l.toFixed(1), +col.r.toFixed(1)] };
+    });
+  });
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }, PHONE]) {
+    test(`at ${viewport.width}, unsaved then saved: each line inside the column of what holds it, nothing cut`, async ({ page }) => {
+      await madeDraft(page, viewport, FREE);
+      const more = page.locator('.lk-dr-row__more');
+      const docked = viewport.width < 1280;
+      if (docked) await more.locator('summary').click();
+      const list = page.locator(docked ? '.lk-dr-row__menu .lk-dr__verbs--draft' : 'aside.lk-dr .lk-dr__verbs--draft');
+      await expect(list.getByRole('button', { name: /^Save to Library$/ })).toBeVisible();
+      const unsaved = await lines(page);
+      expect(unsaved.map((x) => x.words), 'positive control: the save and the waiting line are measured').toEqual(['Save to Library', 'Save this settlement first']);
+      for (const x of unsaved) expect(x, `unsaved, "${x.words}"`).toMatchObject({ inside: true, cut: false });
+      await list.getByRole('button', { name: /^Save to Library$/ }).click();
+      await expect(list.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+      if (docked && !(await page.locator('.lk-dr-row__menu').isVisible())) await more.locator('summary').click();
+      await expect(list.getByRole('button', { name: 'Unlock all exports for this settlement' })).toBeVisible();
+      const saved = await lines(page);
+      expect(saved.map((x) => x.words), 'positive control: the purchase line after the save is measured').toContain('Unlock all exports for this settlement');
+      for (const x of saved) expect(x, `saved, "${x.words}"`).toMatchObject({ inside: true, cut: false });
+    });
+  }
+});

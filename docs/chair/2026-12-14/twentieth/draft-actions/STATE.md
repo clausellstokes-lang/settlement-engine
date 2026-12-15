@@ -1,3 +1,80 @@
+# DRAFT ACTIONS 2 (the successor on this lane; its record first, DRAFT ACTIONS 1's kept below as history)
+
+Seat: DRAFT ACTIONS 2, a builder (security class, by guarantee) of the twentieth chair. Seated at 03:41 UTC on 2026-12-15 at
+`3f494d58b9dfe959c6b691adc76b54222eff1423` (read by name, equal). Start file `prompts/START-DRAFT-ACTIONS-2.txt` on the chair's
+record at `1ecff0c62006d0ec62342d22a793a10a2322d317` (sha256 `7bc2afcadaa1b13e03250a1dc621acdd7da169518bd07b725853e267f1ae0bb6`,
+matched), by pointer to `START-DRAFT-ACTIONS-1.txt`. Binds: COMMON-TWENTIETH; the seating message's point 5 (ZEROTH, FIRST, SECOND
+before the start file's units 2 to 6; the merge of the bookmarks' lane at `0b3bda427d7f257f169cf3cd02b86f977704f6b9` before the
+pictures); T-42 points 3 and 5 (c) (the chair's three finds: the purchase line wraps inside the box; the saved state's mark leaves;
+one card at the corner, the last unit).
+
+## WHERE THE LANE STANDS (DRAFT ACTIONS 2)
+- UNIT 1, THE BASE (03:45 to 03:58 UTC): DONE, sent. `npm ci` 0; typecheck:ratchet 0, typecheck:domain:strict 0, lint 0. The files
+  that find the bar's file (`src/components/generate/WizardOutputToolbar.jsx`), its three verbs ("How it was made", "Forge again",
+  "New Draft"), "Back", the name or its line, by name: 16 unit files, 399 of 402 (RED ON THE BASE, not this lane's:
+  `tests/components/phoneChromeFloor.census.test.js`, 3 cases, its walk judged 1,920 sizes under its floor of 2,000); 5 browser specs
+  (`e2e/{arrow-header,draft-actions-box,flow-a-generate-save-export,flow-c-save-journey,phone-horizontal-overflow}.spec.js`): 92
+  passed, 4 skipped, 3 RED ON THE BASE (arrow-header "main starts clear of it", hang 40.8 against 106.7; arrow-header "on a pinned
+  dossier toolbar the Back button...", the hero's label gone from the tree; phone-horizontal-overflow SIM-FOCUS, which seeks "How
+  this was simulated", now "How it was made"). UNDER THE SECURITY FOLDER no file finds the bar, its verbs, Back or the name.
+- ZEROTH, THE PREDECESSOR'S THREE REDS (T-42 point 3): BUILT (below), pushed in its own commit.
+- FIRST (the purchase control's waiting line not drawn in the box where a save is possible): NEXT.
+- SECOND (the strip between the site's header and the dark bar on Create): NOT YET.
+- START FILE UNITS 2 TO 6, the merge, the first paint, the saved state's mark (T-42 5 (c) (ii)), the one card at the corner (T-42 5
+  (c) (iii), the last unit): NOT YET.
+
+## ZEROTH (04:00 to 04:09 UTC)
+(i) `tests/lint/launchPillHostWrap.walker.test.js`: NO ROW OF ANY SET MOVES. The walker's sight widens by one thing: a prop whose
+default is the house Button (`as: Control = Button`) gives a local name that is a Button host, judged as one (read per file). One
+mutant arm added (the `as` host with and without a wrap, and a prop defaulting to another control left among the others). The
+purchase control's EXEMPT row keeps its count (2) and its reason's words, with one clause added: "the host is now the control the
+component is handed as its `as` prop, the house Button by default, drawn as a line of the box's actions on a made draft". Red on the
+lane's tip (EXEMPT and OTHER_HOSTS, the two exact cases); green after, 9 of 9. THE PLANT: a pill under the save control's `<Control>`
+(`src/components/generate/SaveToLibraryButton.jsx`, a file the sets do not name) reds EXEMPT ("SaveToLibraryButton.jsx: 1"); out,
+sha256 `815f633c2beec42dda58efda89e7efe081383b6c26b77d7381c08f2ddb064d1d` equal.
+THE GEOMETRY WHERE THE HOST IS NEW (purchases closed), measured, and the chair's find T-42 5 (c) (i) with it: the visitor's line
+("Buy this dossier", its note "Available at launch") stood inside its own box at 1,280, 1,440 (the box) and 390 (the docked row),
+93 of 93 and 89 of 89 drawn against scrolled; the item's wider scroll (130, 135) is the control's hover caption, an absolute tooltip
+at opacity 0 that a disabled control never shows. AFTER THE SAVE the line "Unlock all exports for this settlement" and its note ran
+OUT OF THE BOX on one line: at 1,440 to 280 against the box's edge at 248 (1,280 and 1,920 the same; 390 inside the menu). THE CURE,
+A WRAP IN THE BOX'S FORM OF THE LINE, red first: `e2e/draft-actions-box.spec.js` "EVERY LINE OF A MADE DRAFT'S ACTIONS STANDS INSIDE
+THE BOX", at 1,280, 1,440, 1,920 and 390, a free maker unsaved then saved, each action's drawn line (its button and its note) inside
+the column of what holds it at both ends and nothing cut (positive controls: the lines measured by their words). RED on the tip at
+1,280, 1,440 and 1,920 (saved), green at 390; GREEN after the cure, the spec's 11 of 11. The cure, in `draftActions.css` alone: the
+list a container; each line as wide as its words and never wider than the list (`max-width: 100cqi`); the kit's verb may wrap. No
+word changes. THE PLANT: the wrap's line out reds 1,440 ("cut": true); out, sha256
+`cf87f2a5112c97b440ef54e89dc1ee1dff6aea9a0f7a8d9d4a9c6f1c6a2d76d9` equal.
+(ii) `tests/lint/sourceCitationIntegrity.walker.test.js` ARM 2: two citations past the end of `GenerateWizard.jsx` (652 lines), both
+of the mode picker's mount (`<ModeSelector ... onModeChange={requestExit} />`), whose lines are unchanged and now stand at 628 to 631:
+re-aimed (below, FOR THE ONE SIGNING). Green after, with the walker, 27 of 27.
+Read beside them: `tests/components/draftActionsInTheBox.test.jsx`, `tests/components/draftRowLeaves.test.jsx` and the fifteen
+`tests/design` and `tests/lint` files that read the sheets: 279 green, 2 skipped, ONE RED, ON THE BASE TOO (run on a clean worktree
+of the tip): `tests/design/organicSamples.test.js` "each committed fixture is byte-identical to a fresh SSR render".
+
+## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 2
+- `docs/chair/2026-12-08/seventeenth/site-pages/create/part0/basic.md:161`: `GenerateWizard.jsx:659` -> `GenerateWizard.jsx:628` (the
+  mode picker's mount; its lines unchanged, moved up by the row's removal and earlier edits).
+- `docs/chair/2026-12-08/seventeenth/site-pages/create-advanced/STATE.md:73`: `GenerateWizard.jsx:658-661` ->
+  `GenerateWizard.jsx:628-631` (the same mount).
+- The choice of the wrap's form (N-96 (b)): the box's own sheet holds each line to the list's width by a container unit, since the
+  purchase control's own wrapper sizes its column to its content and a percentage there would wrap at every word.
+
+## RESUME PLAN (DRAFT ACTIONS 2's; a successor on another account starts here alone)
+1. Read COMMON-TWENTIETH.md, both start files of this lane and the chair's entries from T-35 that name DRAFT ACTIONS (T-42 points 3
+   and 5 (c) above all) on `lane/chair-2026-11-08`; then this file.
+2. Fetch this lane by name; `npm ci`. Browser cases through a scratch config outside the repository (`/opt/pw-browsers/chromium`,
+   traces off, one worker, the 5173 server `npm run dev -- --mode e2e`). The base figures are this file's.
+3. The units left, in order: FIRST (the purchase control's waiting line: not drawn in the box where a save is possible; at the save
+   limit its warning stays; red first; by the one prop of form the box hands the control or one more such prop; a table of the
+   control's states the box can show); SECOND (the strip on Create: measure at 1,366 and 1,440 scrolled; cure in the bar's pin alone
+   if one shows); the start file's units 2 to 6 (the three verbs into the box, proved at six widths open and hidden; "Back" a quiet
+   verb; the name and its line in the mock's form, both faces; the pictures and `OLD-NEW.md`; the close); the saved state's mark
+   (T-42 5 (c) (ii), the string old beside new for the owner's veto); before the pictures the merge of `lane/first-screen-2026-12-14`
+   at `0b3bda427d7f257f169cf3cd02b86f977704f6b9` (a merge commit; in `DossierRail.jsx` both lanes' added lines kept) and the first
+   paint's three figures; last, one card at the corner (T-42 5 (c) (iii)).
+
+# DRAFT ACTIONS 1's RECORD (closed; history)
+
 # DRAFT ACTIONS 1: STATE (lane `lane/draft-actions-2026-12-15`)
 
 Seat: DRAFT ACTIONS 1, a builder of the twentieth chair. Start file `docs/chair/2026-12-14/twentieth/prompts/START-DRAFT-ACTIONS-1.txt`
@@ -173,7 +250,7 @@ case red; restored, sha256 `1d9d2a6525d461eb...` equal.
 ## NOT BUILT (named, optional)
 - A save in flight while the window crosses 80rem remounts the controls (the save completes; its "Saving..." line is lost).
 
-## RESUME PLAN (a successor on another account starts here alone; DRAFT ACTIONS 2 by T-38 point 2 (d))
+## DRAFT ACTIONS 1's RESUME PLAN (taken up by DRAFT ACTIONS 2, whose plan above supersedes it)
 1. Read COMMON-TWENTIETH.md, `prompts/START-DRAFT-ACTIONS-1.txt` and `prompts/START-DRAFT-ACTIONS-2.txt` on the chair's record,
    then every chair entry from T-35 that names DRAFT ACTIONS (T-35 point 2 (c), T-38 points 2 and 3 above all: the bar's three
    verbs of a made draft join the box's actions after the export, by the mock; proved at six widths, the box open and hidden).
