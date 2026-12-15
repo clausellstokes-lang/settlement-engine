@@ -47,7 +47,7 @@ control said; a success closes it and leaves the reader where they were (`onAuth
 | P6 | "Sign in" on the wizard's refusal notice (`GenerateWizard.jsx:466`) | /create, after a refused roll | pop-up | the refusal and the wizard's state |
 | P7 | Save to Library (`SaveToLibraryButton.jsx:106`, stores a pending save first) | /create, a generated settlement | pop-up | THE UNSAVED SETTLEMENT (the pending intent survives a reload by design, the screen does not) |
 | P8 | the create-account rung of Buy this dossier (`BuyThisDossier.jsx:131`, `onSignIn` given) | /create, a generated settlement | pop-up | the unsaved settlement |
-| P9 | the pricing moment card's sign-up/unlock (`PricingMomentCard.jsx:121`, mounted once at `App.jsx:1038`) | wherever the moment fires | pop-up | the page under the card |
+| P9 | the pricing moment card's sign-up/unlock (`PricingMomentCard.jsx:121`, mounted once at `App.jsx:1023`) | wherever the moment fires | pop-up | the page under the card |
 | P10 | "create account" after a single-dossier purchase (`AppViews.jsx:224`, `onSignUp`) | /checkout/success | moves to /create, then pop-up | (it already leaves the page) |
 
 THE PAGES:

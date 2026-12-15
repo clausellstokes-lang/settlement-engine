@@ -149,7 +149,7 @@ name "What is next for this dossier". New: nothing.
   (i) `tests/lint/negativeAssertionAnchor.walker.test.js` listed this unit's new case (a bare negative over the page's
   HTML, line 141): CURED in the second push (an exact query in its place); the walker's list now equals the base's,
   entry for entry. (ii) `tests/lint/sourceCitationIntegrity.walker.test.js` "ARM 2 ... no NEW past-EOF citation in a
-  live document": `docs/chair/2026-12-08/seventeenth/signin-one-container/STATE.md:50` cites `App.jsx:1038` (the
+  live document": `docs/chair/2026-12-08/seventeenth/signin-one-container/STATE.md:50` cites App.jsx at line 1038 (the
   pricing moment card's mount), and the cure shortens `src/App.jsx` to 1,030 lines (the mount now stands at line 1025).
   NOT CURED: its cure is either that seat's record re-addressed (a file not mine) or a row in the citation baseline (a
   row that lets a file off a guard); each is a STOP (COMMON point 16 (7), (5)). SENT TO THE CHAIR AS A STOP.
@@ -188,17 +188,19 @@ box stands as the rail on a settlement's page; everywhere else, the phone includ
   `FloatingAffordances-*.css`. Entry JS against the removal's tip: raw 1,307,968 equal, gzip 411,442 -> 411,433, Brotli
   344,541 -> 344,464 (against the base: raw -399, gzip -149, Brotli -115). Three gates 0 (lint 42 warnings, equal).
 
-## OPEN: THE ONE STOP
+## THE ONE STOP, RULED AND CURED
 
-The dangling citation above. Ruled by the chair, the cure is one of: (A) re-address `App.jsx:1038` to `App.jsx:1025`
-in that seat's STATE (one token, a file not mine: needs the chair's word); (B) a row for it in the citation baseline
-(needs the chair's word); (C) another the chair names.
+The chair's word of 18:41 UTC: cure A, signed for that token alone; no row in the citation baseline. In
+`docs/chair/2026-12-08/seventeenth/signin-one-container/STATE.md` line 50 the one token naming App.jsx line 1038 now names
+line 1023, and no other byte of that file moved (two bytes, the two digits). THE CHAIR SIGNED 1025, MY FIGURE, AND IT WAS
+WRONG: line 1038 at the base was the `<Suspense fallback={null}>` that holds the pricing moment card, and that same line
+stands at 1023 now (the card itself at 1024). Re-aimed to the line it read, under N-96 (a) (a line number re-aimed where the
+line read is itself unchanged); said to the chair. This STATE names those lines in words, not as a citation, so that it adds
+none of its own.
 
 ## RESUME PLAN
 
 A successor on another account starts here alone. Fetch `lane/next-steps-2026-12-15` by name; its tip is the one the
 last push line names. If the tip carries this STATE with "BUILT" in its last push line, the unit is done: only a chair's
-further word is owed. Else: (1) `npm ci`; (2) run `npx vitest run tests/components/noNextStepsCard.test.jsx` (green); (3) read the chair's
-file (`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on `lane/chair-2026-11-08`) for its ruling on
-THE ONE STOP and build it (then run `tests/lint/sourceCitationIntegrity.walker.test.js` by name: its ARM 2 case green);
-(4) push with the three gates and send `NEXT STEPS 2 BUILT <sha>` to the chair (session_019yED1Q88q87QZZumdG6rAK).
+further word is owed. Else: (1) `npm ci`; (2) run `npx vitest run tests/components/noNextStepsCard.test.jsx` (green); (3) nothing is left
+but a chair's further word; R7 is built and the stop is cured.
