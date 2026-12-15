@@ -1,4 +1,81 @@
-# LOOK CHROME 1, STATE (the twentieth chair; lane `lane/look-chrome-2026-12-14`)
+# LOOK CHROME 2, STATE (the twentieth chair; lane `lane/look-chrome-2026-12-14`), going on from LOOK CHROME 1's below
+
+Seated 2026-12-15 (about 01:33 UTC). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-CHROME-2.txt` on
+the record at `fea572a0b942`, sha256 `983648d98b80a51af2f3482066a87643b23efaddc07536a96250441a1f263660` (matched).
+The lane's tip read by name at seating: `5990f46a26c0208fca9a3690a0f296c2503b270a`, equal. CONFIRMED = run here by
+this seat. Units: 1 the base; 2 the cure of the window's scroll; 3 the walk of every tab; 4 the frame beside its mock,
+in words; 5 one find of the kit (the timeline's first word); 6 the close.
+
+## UNIT 1, THE BASE (CONFIRMED, 01:35 to 01:40 UTC)
+`npm ci`; the hook's three gates at `5990f46a`: ratchet 167 of ceiling 167, strict 1,113 of 1,113, lint 0 errors: each
+exit 0. By name: `ui/lookChromeIndexTabs`, `ui/lookChromeSearch`, `ui/organicIndexTabs`, `ui/organicDevices`,
+`design/organicSamples`, `components/dossierTabStripTone`, `components/crisisTab`, `components/searchCardAudience`,
+`ui/dossier.smoke`, `lint/rawButtonBaseline`: 93 of 94, ONE RED AT THE BASE, not this lane's: `organicSamples`' drift
+guard ("dossier-desk.html is stale"). The 14 security files of LOOK CHROME 1's list: 129 of 129.
+
+## UNIT 2, THE CURE OF THE WINDOW'S SCROLL (CONFIRMED, 01:41 to 02:00 UTC)
+THE FAULT MEASURED ON THIS LANE'S OWN TREE (case (ii) below, at `5990f46a`): at 1440 by 900 the wheel of fourteen
+steps of 100 left the window at 100 200 300 400 410 510 610 ... on the Overview, Services and Institutions: thrown back
+at the fifth step (the wheel put it at 500), once here (the chair's joined tree threw it back again and again).
+THE CURE, in the kit's device alone (`src/components/organic/Devices.jsx :: IndexTabs`, by the chair's word in the
+start file): the layout effect no longer calls the platform's "into view"; it reads the row's box and the selected
+tab's and moves the row's own `scrollLeft` by what hides the tab (left or right), nothing else; it is keyed on whether
+the device holds a selection and on the selected tab, never on the handler's identity, so it runs once at mount and
+when the selection changes. The handler at the mount is NOT made stable (the container's file is not touched).
+RED FIRST. (i) `tests/ui/indexTabsRowAlone.test.jsx` (new, four arms): at the base 3 of 4 RED (arm 4, a tab already in
+view leaves the row alone, held at the base); with the cure 4 of 4. (ii) and (iii) `e2e/dossier-wheel.spec.js` (new,
+the repository's browser harness; run here through a scratch config pointed at the container's browser, traces off,
+never committed): (ii) RED at the base as above, GREEN with the cure on all three tabs; (iii) at 390 wide, the last tab
+of Systems chosen by End stands in view in its row and the window does not move: GREEN at the base (a kept function,
+as it must hold) and GREEN with the cure. THE PLANT: the old effect put back into the cured device: (i) 3 of 4 RED,
+(ii) RED on all three tabs (Services and Institutions thrown back again and again); taken out, `Devices.jsx` sha256
+`ee762269bf35465b` before and after, equal.
+AFTER, by name: the 14 security files 129 of 129 (EQUAL; none names a letter of the change); the ten files of unit 1
+with the new case: 97 of 98, the one red the base's, its body equal. `ui/organicIndexTabs` arm 8 reddened as foreseen
+(it read the platform's call into view, the very call ruled out) and is re-aimed to the same fact in the ruled form
+(SIGNED BY THE SEAT, below): 12 of 12 with the new case.
+FIRST PAINT (CONFIRMED, `npm run build` here and in a base worktree outside the repository; the size tests' closure
+walk from `dist/index.html`, nine files, with the entry's sheet): raw 1,327,880 -> 1,327,880 B (EQUAL); gzip 416,482
+-> 416,483 (+1); Brotli 348,955 -> 348,941 (-14). Every one of the nine files is identical to the base's but for the
+chunk names its hashes give (the kit's chunk changed, and its name moved in the entry's map): the +1 is a renamed hash,
+under 60, within the chair's advance signing as read (SIGNED BY THE SEAT (b)).
+
+## LOOK CHROME 2: FOR THE JOINER (every file outside docs, a row a file)
+| File | What |
+|---|---|
+| `src/components/organic/Devices.jsx` | `IndexTabs`' one layout effect: the row's own sideways scroll, keyed on the selection alone; its comment |
+| `tests/ui/indexTabsRowAlone.test.jsx` | NEW: case (i), the device moves no window and no scroller but its row |
+| `tests/ui/organicIndexTabs.test.jsx` | arm 8 re-aimed: the row's sideways scroll brings the tab into view, no element called into view |
+| `e2e/dossier-wheel.spec.js` | NEW: cases (ii) the wheel at 1440 by 900 and (iii) the phone's row, in the repository's browser harness |
+
+## LOOK CHROME 2: SIGNED BY THE SEAT (N-96)
+(a) `tests/ui/organicIndexTabs.test.jsx` arm 8: it read `scrollIntoView` called with `{ inline: 'nearest', block:
+'nearest' }` on the chosen tab; it now reads the row's `scrollLeft` moved by exactly what hid the tab (100) and no
+element called into view: the same fact (the selected sub-tab brought into view in its row when the selection
+changes) in the form T-34 point 3 rules.
+(b) Readings: "a rise of a compressed figure that is the cure's own bytes and under 60" read to cover the first
+paint's gzip +1, which is no byte of the cure but the renamed hash of the chunk that carries it (every first-paint file
+equal to the base's but for hash names; raw equal; Brotli falls). Case (iii) is green at the base: it guards what
+stays (T-34 point 3 (c) as the start file's (c)), and no honest form of it is red where the function held; its red is
+shown by no plant. The e2e spec's hero is read as `section[aria-label="Make a settlement"]`, as
+`flow-c-save-journey.spec.js` reads it (`frame-ribbon-shut.spec.js`'s `*="generator"` finds nothing on this tree:
+named, not changed).
+
+## LOOK CHROME 2: RESUME PLAN (a successor on another account starts here alone)
+1. Read COMMON-TWENTIETH, LOOK-ALL-COMMON, START-LOOK-CHROME-2 on the record, the chair's entries from T-34 on that name
+   LOOK CHROME. Fast-forward to this lane's tip; `npm ci`.
+2. Units 1 and 2 are DONE at this lane's tip (above). The browser cases run with a scratch config outside the
+   repository: testDir this checkout's `e2e`, one chromium project with `launchOptions.executablePath`
+   `/opt/pw-browsers/chromium`, trace off, the webServer `npm run dev -- --mode e2e` on 5173: `npx playwright test
+   --config <scratch> dossier-wheel.spec.js`.
+3. UNIT 3 NEXT: case (ii) made to walk EVERY tab the made page shows, found by the strip's own ids
+   (`[role=tablist][aria-label="Dossier sections"]` then `"Dossier tabs"`), each tab wheeled from its top to its end,
+   the window never thrown back and never carried sideways (`scrollX` 0), on the maker's page and on the maker's
+   player view. A tab that reddens and is not the strip's doing: a listed row with its one sentence of why in the
+   case's own table, and named to the chair by message.
+4. Units 4 (the frame beside `samples/look/LookOverview.jsx :: LookFrame` and the picture
+   `docs/chair/2026-12-11/eighteenth/look-frame/pictures/r2/r4-draft-as-ruled-1440.png`, a table of differences,
+   nothing changed), 5 (the timeline's first word, measured on History's sample) and 6 (the close) as the start file.
 
 Seated 2026-12-14 (seating read about 22:00 UTC). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-CHROME-1.txt`
 on the record at `2219cf0874a7`, sha256 `6e85e70c7ea09d56f0e114df47db45a2231e547d734f2967f8bc0b38f457f6eb` (matched).
