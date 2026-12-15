@@ -15,8 +15,8 @@ each a commit of its own with its pictures.
 | History (`src/components/new/tabs/HistoryTab.jsx`) | BUILT by LOOK WORLD A 1; its four pictures retaken in the site's faces by LOOK WORLD A 2 (T-31 point 6, T-32 point 3) | `d09b37a12f`; its close's cures `6713ed0294`; the pictures in the commit that carries this line |
 | History's one red found at this seat's base | CURED (a test re-aimed, History's source untouched) | the commit before Daily Life's |
 | Daily Life (`DailyLifeTab.jsx`) | BUILT, pushed | `d494c78bd`; its four new-only pictures in the commit that carries this line |
-| Traditions (`TraditionsTab.jsx`) | NOT BEGUN (next) | |
-| Relationships (`RelationshipsTab.jsx`) | NOT BEGUN | |
+| Traditions (`TraditionsTab.jsx`) | BUILT, pushed with its four pictures | the commit that carries this line |
+| Relationships (`RelationshipsTab.jsx`) | NOT BEGUN (next) | |
 
 ## THE BASE OF LOOK WORLD A 2 (CONFIRMED, 2026-12-15 00:01 to 00:13 UTC)
 
@@ -61,7 +61,8 @@ the plant out, the file's sha256 equal (`28c4b545...0306f` before and after).
 AFTER: the 41 files and the guard (42 files, 802 cases): 13 red in 8 files; 11 of them the base's own by name; the 2 new
 ones `dailyLifeFoodTileBand` (its finder looked for the tile's `div`: re-aimed to the field list's "Food:" row, the same
 fact; green). The base's reds that carry Daily Life rows moved by form only (FOR THE ONE SIGNING). Every printed
-character compared old against new on 24 born towns, four faces each, with and without a saved account (192 pages): the
+character compared old against new on the fixture's 13 born towns of plan C, four faces each, with and without a saved
+account (104 pages; the push's message and the first STATE said "24 towns, 192 pages", a count misread: CORRECTED): the
 same words in the same order; the only characters added are the four labels' colons. The six security cases that walk
 the tabs (`dailyLifeReadsThePage`, `campaignPartsReadThePage`, `cardFocusReadsThePage`, `openingTabReadsThePage`,
 `sessionNoticesReadThePage`) and `houseChosenClausesOnPlayersPage`: GREEN, unchanged. `dossierMountRegistry.walker`,
@@ -71,6 +72,38 @@ to 1143) and `sourceCitationIntegrity.walker` ARM 2 (see FOR THE ONE SIGNING).
 THE PICTURES: first pushed as four pairs at `d494c78bd`; replaced by four of the new page alone (T-32 point 3 (c), read after that push), `pictures/daily-life-*.png`, named in `OLD-NEW.md`; every one read by this seat before its push. On this town the
 maker's page carries no owner-only line (its crime does not reach it); that line's form is held by the guard and by
 `dailyLifePageEight`.
+
+## TRADITIONS (CONFIRMED, 00:57 to 01:09 UTC)
+
+THE MEASURE. Blocks, each with its device: the framing line (a reading line, its bold words kept); each tradition (a
+bordered card: a gold-ruled glyph stamp, the name as an `h4`, the motif chip at the far right, the calendar line, the
+description, the card's quote, the owner and last outcome side by side, the provenance in italics) an entry: its name the
+lead-in, its motif chip the clerk's word, then the calendar line, the description, the quote, the owner and the last
+outcome as the entry's run-in lines in the row's order, the provenance in italics; the empty state an italic line. No
+head (none printed before). Faces: the maker's page, the player view, a shared page (the rows the owner's save drew), a
+lit mirror's rows; and the dossier search, which mounts `TraditionRow` (kept, its props unchanged). Tests that name it:
+33 files, and the five security cases that walk every tab.
+
+THE FORM: the row's derivations moved unchanged into `src/components/new/tabs/traditionsView.js` (the outcome words, the
+owner, the provenance line, the motif chip, the calendar line); the tab's set, plan and descriptions stay in the tab
+(they read the store and the record, as before). Its own sheet `src/styles/organicTraditions.css` (prefix
+`.lk-traditions-`). The glyph stamp (`motifGlyph`) is not drawn: an icon.
+
+RED FIRST: `tests/ui/traditionsLookMount.test.jsx` (the four faces: a kit page with the old test id, each tradition an
+entry with its name and its motif word, no glyph stamp, no head, no inline box), RED on the base 4 of 5 (NOT VACUOUS
+green), GREEN on the rebuild; ONE PLANT (an inline rule put under the framing line) reds it 4 of 5; out, the file's
+sha256 equal (`a47843e2...79ad78`).
+
+AFTER: the 33 files, the guard and the five walking security cases (39 files, 316 cases): the base's two reds by name
+(`dossierDeviceCeilings`, `dossierWordsHold`) and five of form, each cured and run again green: `traditionsTab` (2: the
+owner's line read from the page's text, its label and value now two runs; the glyph's two asserts re-aimed to the motif's
+word), `customRiteNoInventedSeason` (2: its card finder re-aimed from `article`/`h4` to the entry and its lead-in),
+`noClampOnDossierText.walker` (1: the chip's nowrap row out, the nowrap gone with the chip's old box). Every printed
+character compared old against new (42 pages: the fixture's 13 born towns of plan C and a lit mirror, three faces each):
+the same words in the same order; the only changes are the glyph stamps gone and one space between a name and its motif
+word. EVERY SECURITY CASE THAT MOUNTS THE TAB GREEN, NONE CHANGED: `traditionDescriptionSharedPage`,
+`houseChosenClausesOnPlayersPage`, `customContentBackfill.pglite`, `customContentVersions.pglite` and the five walking
+cases. Eslint clean.
 
 ## A FIND: HISTORY'S PICTURES WERE IN FALLBACK TYPE (CURED)
 
@@ -102,7 +135,8 @@ order and type are otherwise the mock's.
 The visible lines that moved, old beside new, are in `OLD-NEW.md`. History: the heads in the kit's sentence case;
 "↺ Regenerate" to "Regenerate"; the fold glyphs drawn, not printed; the event's years and era before its name; the
 colours of the kinds gone; a tension's parties one comma line. Daily Life: the four facts' labels take the owner's colon
-("Food:"); the facts' colours gone; the owner-only line unboxed under its caption.
+("Food:"); the facts' colours gone; the owner-only line unboxed under its caption. Traditions: the motif's symbol
+stamps gone; the motif's word beside the name; owner and last outcome each a run-in line.
 
 ## FOR THE JOINER
 
@@ -124,8 +158,14 @@ Every file outside docs, a row a file:
 | `src/styles/organicDailyLife.css` | new: the tab's own sheet (`.lk-dailylife-`) |
 | `tests/ui/dailyLifeLookMount.test.jsx` | new: the guard of the mount |
 | `tests/components/dailyLifeFoodTileBand.test.jsx` | re-aimed: the Food fact found by the field list's "Food:" row |
+| `src/components/new/tabs/TraditionsTab.jsx` | rebuilt in place: the same props, the same exports (`TraditionRow`, the default); the dossier search's mount unchanged |
+| `src/components/new/tabs/traditionsView.js` | new: the row's derivations, moved unchanged |
+| `src/styles/organicTraditions.css` | new: the tab's own sheet (`.lk-traditions-`) |
+| `tests/ui/traditionsLookMount.test.jsx` | new: the guard of the mount |
+| `tests/components/traditionsTab.test.jsx` | re-aimed: the owner's line read from the page's text; the motif read from its word, not its glyph |
+| `tests/components/customRiteNoInventedSeason.test.jsx` | re-aimed: a card is the entry, its name the lead-in |
 | `tests/lint/chartProportionCensus.walker.test.js` | two History rows out: the strip is the kit's timeline |
-| `tests/lint/noClampOnDossierText.walker.test.js` | one History row out: the strip's nowrap left with the old strip |
+| `tests/lint/noClampOnDossierText.walker.test.js` | one History row out (the strip's nowrap) and one Traditions row out (the chip's nowrap) |
 | `tests/lint/nameListColumns.walker.test.js` | three History rows in: the look's three inline runs |
 | `tests/lint/rawColorLiteral.test.js` | the budget banked 1168 to 1153 (History) and 1153 to 1143 (Daily Life); every look lane moves the same line: the joiner takes the joined tree's measure |
 | `tests/lint/dossierMountRegistry.walker.test.js` | one comment reworded (a citation of the old History tab's lines) |
@@ -169,6 +209,9 @@ owner-only line keeps its `data-layer="dm"` mark and prints on the owner's own r
 | `tests/lint/dossierMountRegistry.walker.test.js` (a comment) | "`HistoryTab.jsx`" with two line numbers | "two in the History tab, cut when LOOK WORLD A 1 set it in the kit's folds" | the cited lines left with the old tab |
 | `docs/FABLE_VALIDATION_QUEUE.md` (a dated row) | the old History tab's events' list by its lines | re-addressed without a line, dated | the cited lines left; the guard's set can only fall |
 | `tests/components/dailyLifeFoodTileBand.test.jsx` (LOOK WORLD A 2) | the Food tile: a `div` reading "Food" and its next sibling | a `dt` reading "Food:" and its `dd` | the same fact in the new form |
+| `tests/components/traditionsTab.test.jsx` (LOOK WORLD A 2) | `getByText(/Owner: The Watch/)`; `getByText('✦')`, `getByText('⌂')` | the tab's `textContent` matches `/Owner: The Watch/`; the clerk's word matches `/stars/i`, `/founding/i` | the same facts in the new form (a label and value in two runs; the glyph an icon that left) |
+| `tests/components/customRiteNoInventedSeason.test.jsx` (LOOK WORLD A 2) | a card: `article`, its name the `h4` | `section.lk-traditions-rite`, its name `.lk-entry__name` | the same cards in the new form |
+| `tests/lint/noClampOnDossierText.walker.test.js` (LOOK WORLD A 2) | Traditions `nowrap: 1` (a tradition chip) | out | the nowrap left with the chip's old box |
 | (a choice, N-96 (b)) | a still-relevant card's coloured ground | the kit's one rubric rule (`Entry`'s `crisis`) | the cheapest honest mark the kit has for a state with no word |
 | (a choice, N-96 (b), LOOK WORLD A 2) | the owner-only line's box and caption | the caption as the rebuilt Power tab sets its own, unboxed, in its mark | the nearest form the kit's tabs already have |
 | (T-31 point 6 (b), T-32 point 3 (f)) | History's four pairs in fallback type; Daily Life's four pairs | out; four pictures of each new page alone, in the site's faces | ordered by the chair |
@@ -189,6 +232,12 @@ owner-only line keeps its `data-layer="dm"` mark and prints on the owner's own r
   stripe colours 4 to 0, sizes 4 to 1; look-thorp owner and players boxes 5 to 0, stripes 4 to 0, stripe colours 4 to 0,
   sizes 4 to 1. History's fell before (LOOK WORLD A 1's figures: look-city owner boxes 20 to 0, stripes 12 to 0, pills 11
   to 0, sizes 10 to 3; look-thorp owner boxes 13 to 0). Not banked.
+- `tests/design/dossierDeviceCeilings.test.jsx`, Traditions: look-city owner boxes 4 to 0 (sizes shifted [10,11,12] to
+  [10,11,base]); look-city players boxes 4 to 0, sizes 3 to 1; look-thorp owner and players boxes 1 to 0, sizes 3 to 1.
+  Not banked.
+- `tests/ui/dossierWordsHold.test.jsx`, Traditions: the glyph stamps' characters leave and a space stands between a name
+  and its motif word, so a row's count of words rises by the count of its traditions (e.g. city-0 owner 207 to 212,
+  hamlet-0 owner 46 to 47) with no word added. Not re-recorded.
 - `tests/ui/dossierWordsHold.test.jsx` (red at the base): Daily Life's rows move by the four labels' colons alone (the
   count of words equal in every row, e.g. thorp-0 owner 225 to 225); History's by its heads' case, the fold glyphs and a
   space after the name before the kind (e.g. metropolis-0 owner 552 to 579). Not re-recorded.
@@ -199,7 +248,7 @@ owner-only line keeps its `data-layer="dm"` mark and prints on the owner's own r
 
 ## NOT BUILT, BY NAME
 
-Traditions, Relationships (the next units). The kit's first-child lift of the rubric rule, beyond History. The five
+Relationships (the next unit). A heading for each tradition's name (the old `h4`; the kit's entry carries none). The kit's first-child lift of the rubric rule, beyond History. The five
 citations above (the chair's to rule).
 
 ## RESUME PLAN (for a successor on another account, alone)
@@ -209,8 +258,7 @@ citations above (the chair's to rule).
    remote tip.
 2. The base figures above are the lane's (N-96 (d)): run only the files the next surface touches, and compare by name.
 3. Pictures (T-32 point 3): four a surface, the new page alone, on the lane's own tree, in the site's faces; no pairs.
-4. Next surface: TRADITIONS (`src/components/new/tabs/TraditionsTab.jsx`; its exported `TraditionRow` is mounted by the
-   dossier search: keep the export and its props), then RELATIONSHIPS (its four ties' rows that print a person's office:
+4. Next surface: RELATIONSHIPS (its four ties' rows that print a person's office:
    rebuilt as they print today, their new lines named FOR THE JOINER). Each: its view file beside it (derivations
    unchanged), its own sheet `src/styles/organic<Name>.css`, its guard `tests/ui/<name>LookMount.test.jsx` red first
    with one plant, the tests that name it run by name, form re-aims listed, pictures, a commit and a push of its own.

@@ -136,12 +136,6 @@ const NOWRAP_REGISTRY = Object.freeze([
       + ' rather than by the width of the card.',
   },
   {
-    path: 'src/components/new/tabs/TraditionsTab.jsx', nowrap: 1,
-    holds: 'a tradition chip',
-    proof: 'A chip from the tradition vocabulary in a wrapping flex row: the ROW wraps, so a'
-      + ' chip that will not fit moves to the next line rather than being cut.',
-  },
-  {
     path: 'src/components/new/tabs/OverviewTab.jsx', nowrap: 3,
     holds: 'the three identity facts beside the name (head count, trade access, age)',
     proof: 'THE PHONE FIX (the owner, 2026-11-01, ODQ §934.103). Each fact is a bounded string:'

@@ -51,8 +51,9 @@ Every word the old tab printed, the new one prints. What moved, old beside new:
 ## Daily Life (LOOK WORLD A 2, 2026-12-15)
 
 The old tab read from this lane's tip `6713ed0294` (the join's Daily Life, untouched) and the new one at this lane's
-tip, by their markup and by one mounted walk of each: every printed character compared on 24 born towns, the maker's page,
-the player view and both shared faces, with and without a saved account (192 pages).
+tip, by their markup and by one mounted walk of each: every printed character compared on the fixture's 13 born towns of plan C, the
+maker's page, the player view and both shared faces, with and without a saved account (104 pages; first pushed as "24
+and 192", a count this seat misread, corrected here).
 
 | Picture | What it shows |
 |---|---|
@@ -79,3 +80,36 @@ Every word the old tab printed, the new one prints, in the same order. What move
   brown, Culture blue, Active stress red), in its label, its edge and a tint of its ground. The words all stay; the
   colours go, as the look's law orders. Food's word is still the food record's one word.
 - Nothing else: no control, link or message is lost.
+
+## Traditions (LOOK WORLD A 2, 2026-12-15)
+
+The old tab read from this lane's tip before the rebuild (the join's Traditions, untouched) and the new one, by their
+markup and by one mounted walk of each: every printed character compared on the fixture's 13 born towns of plan C and a
+lit mirror (owner, last outcome, provenance), on the maker's page, the player view and a shared page (42 pages).
+
+| Picture | What it shows |
+|---|---|
+| `pictures/traditions-maker-1366.png` | Your Traditions tab on a desk, as the town's maker |
+| `pictures/traditions-maker-390.png` | Your Traditions tab on a phone, as the town's maker |
+| `pictures/traditions-players-1366.png` | The Traditions tab your players see, on a desk |
+| `pictures/traditions-players-390.png` | The Traditions tab your players see, on a phone |
+
+What changes for a person: each tradition is an entry of the page, like History's: its name, its motif's word beside it
+in the page's red small capitals, then when it is kept, what it is, its quote, and (in a living campaign) who keeps it
+and how it last went. No bordered cards and no stamped symbols.
+
+Every word the old tab printed, the new one prints, in the same order. What moved, in words, old beside new:
+
+| Old | New | Why |
+|---|---|---|
+| The motif's symbol in a small gold-ruled stamp before each name (✦, ⌂ and the rest) | gone; the motif's word stays beside the name | an icon; the look has none that is not a logo (the symbol was hidden from screen readers already) |
+| The name, then the motif's word pushed to the card's far right | the motif's word right after the name, one space between | the entry's form: the clerk's word beside the name |
+| "Owner: ..." and "Last held: ..." side by side on one line | each its own run-in line, the label in the page's red small capitals | the entry's run-in lines |
+
+## WHAT THE OLD TRADITIONS DID THAT THE NEW ONE DOES NOT
+
+- The motif's symbols (see above), and each card's border and ground.
+- Each tradition's name was a small heading (`h4`), which a screen reader could jump between; it is now the entry's
+  bold lead-in, as in every rebuilt tab, and the page has no headings. Named, not built otherwise (the kit's entry
+  carries no heading).
+- Nothing else: no control, link or message is lost. The dossier search still shows a tradition through the same row.
