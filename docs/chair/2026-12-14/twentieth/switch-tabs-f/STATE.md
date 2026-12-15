@@ -117,6 +117,10 @@ whole against the base's titles. The security folder whole on the tip.
 2. The first paint: `npm run build` at `374158f6fd` and at the tip (worktrees outside the repository), the three figures old
    and new; a compressed rise is a STOP (T-25 point 3).
 3. The security folder by name on the tip, in batches (234 files): every red but the join's own two is the chair's.
+3b. `tests/components/playersCardCategoryWithheld.test.jsx` is held as a security case (the chair's message of 22:44 UTC):
+   its four re-aimed lines (the card's run read name, then word, then chip) owe T-25 point 2 (b)'s plant: on a reader's
+   face the veiled ruler's own archetype put back reddens it; then out, the sha256 equal. The five arms' id-form line of
+   the chair's message of 23:55 UTC was NOT TAKEN: none of the five was red for that cause on this lane.
 4. `tests/lint` whole on the tip against the base's titles (the joiner's STATE holds them): no title added.
 5. The pictures (unit 4 of the pointer; the way: `docs/chair/2026-12-13/nineteenth/switch-frame/STATE.md` UNIT 3), under
    `pictures/` here with `OLD-NEW.md`; look at each; one line to the chair.
