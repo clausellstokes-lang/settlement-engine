@@ -161,6 +161,13 @@ plain pass withdrawn: NO WORD MOVES; the saved page's head strip leaves, and its
        chip's presence inside the bar.
    (c) THE CLOSE: `OLD-NEW.md` row 13 brought to what stands; the close line `DRAFT ACTIONS <n> BUILT <sha>` or `... STOP <where>`.
    NO WORD MOVES (T-49 point 10 (b)).
+   THE CHAIR'S MESSAGES OF 09:22 TO 10:06 UTC (read at this seat's close), beside T-51: (a)'s case holds a tab with a long list
+   (the Power tab at 1,440 by 900, whose last action lies under the footer's strip today, cured by the short-window rule); no
+   case of (a) depends on where the dark bar stands, and the bar's place and stickiness are the ground's lane's, never moved
+   here (the bar no longer sticks, T-51 (g) (vi)); (b)'s verbs keep handler, gate, confirm and words, none dropped, none added,
+   the purchase gate on Edit as it stands; a verb whose handler cannot be handed to the box without a change outside this
+   lane's files stays as a plain line in the strip's place, said to the chair in one line, the rest built; the component-size
+   ratchet is kept by extraction, never by a row; each unit pushed alone, its full sha in one line to the chair.
 
 ## WHERE THE LANE STANDS (DRAFT ACTIONS 3)
 - UNIT 1, THE BASE (07:13 to 07:16 UTC): DONE, sent. `npm ci` 0; typecheck:ratchet 0 (167 of 167), typecheck:domain:strict 0 (1113
