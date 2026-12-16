@@ -21,19 +21,24 @@
  * gallery STATE, section HUBS): the Gallery list's sheet in the site grammar (GalleryPage's sheets) without the
  * search, the switch and the folds. One plain link back above the title; the grammar's head (the title, the blurb as
  * the line under it), the count; each listing drawn by the list's own card in the list's columns; "More collections"
- * a rubric head over a ruled list of links; the loading, failed, empty and not-found lines in the notice's form, their
- * words unchanged. The fetch, the vote's handler and the routes are as they were. Tests:
+ * a rubric head over a ruled list of links; the loading, failed and empty lines in the notice's form, their words
+ * unchanged. The fetch, the vote's handler and the routes are as they were. Tests:
  * tests/design/galleryHubForm.test.jsx.
+ *
+ * AN UNKNOWN COLLECTION (NOT FOUND 1, unit (n2); the owner's word of 2026-12-16): the site's page not found
+ * (components/NotFoundPage.jsx), its one gold button "Browse the Gallery" to /gallery, and its title in the tab.
  */
 import { useEffect, useState, useCallback } from 'react';
 import { GALLERY_HUBS, resolveHub } from '../../lib/galleryHubs.js';
 import { fetchPublicGallery, toggleGalleryVote } from '../../lib/gallery.js';
 import { setGalleryHubMeta } from '../../lib/seoDossier.js';
+import { setViewStateTitle } from '../../lib/seo.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { t } from '../../copy/index.js';
 import { useStore } from '../../store/index.js';
 import GalleryListCard from './GalleryListCard.jsx';
 import Button from '../primitives/Button.jsx';
+import NotFoundPage from '../NotFoundPage.jsx';
 
 const PAGE_SIZE = 24;
 
@@ -64,6 +69,13 @@ function GalleryHubContent({ hub }) {
 
   useEffect(() => {
     if (hub) setGalleryHubMeta(hub);
+  }, [hub]);
+
+  // An unknown collection names the page it shows in the tab, and gives the title back when it goes (lib/seo.js).
+  useEffect(() => {
+    if (hub) return undefined;
+    setViewStateTitle('gallery', t('notFound.title'));
+    return () => setViewStateTitle('gallery', null);
   }, [hub]);
 
   useEffect(() => {
@@ -117,19 +129,8 @@ function GalleryHubContent({ hub }) {
   }, [auth?.user, voteBusyId]);
 
   if (!hub) {
-    // Unknown hub value (a mistyped URL): a recoverable in-place state.
-    return (
-      <div className="sg">
-        <div className="sg-sheet">
-          <div className="sg-notice">
-            <p>This collection does not exist.</p>
-            <p className="sg-actions">
-              <Button variant="gold" onClick={() => navigate('gallery')}>Go to the Gallery</Button>
-            </p>
-          </div>
-        </div>
-      </div>
-    );
+    // Unknown hub value (a mistyped URL): the site's page not found, its door the Gallery (NOT FOUND 1, unit (n2)).
+    return <NotFoundPage action={t('notFound.toGallery')} to="/gallery" />;
   }
 
   return (

@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => ({
     toggleGalleryVote: vi.fn(),
   },
   seo: { setGalleryHubMeta: vi.fn() },
-  nav: { navigate: vi.fn() },
+  nav: { navigate: vi.fn(), navigatePath: vi.fn() },
   storeState: { auth: null }, // ANON by default.
 }));
 
@@ -96,7 +96,7 @@ describe('GalleryHubPage', () => {
   test('the old most-alive address reaches the unknown collection\'s notice and asks for no listing', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
     render(<GalleryHubPage routeHub={{ facet: 'most-alive' }} />);
-    expect(await screen.findByText('This collection does not exist.')).toBeTruthy(); // RE-AIMED (STRICT D, D106)
+    expect(await screen.findByRole('heading', { level: 1, name: 'Page not found' })).toBeTruthy(); // RE-AIMED (NOT FOUND 1, n2): was 'This collection does not exist.'
     expect(screen.queryByRole('heading', { name: 'The Most Alive Worlds' })).toBeNull();
     expect(mocks.galleryApi.fetchPublicGallery).not.toHaveBeenCalledWith(expect.objectContaining({ sort: 'most_alive' }));
   });
@@ -112,9 +112,9 @@ describe('GalleryHubPage', () => {
 
   test('an unknown hub renders the in-page not-found with a way back', () => {
     render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'lava_fields' }} />);
-    expect(screen.getByText(/does not exist/i)).toBeTruthy();
-    fireEvent.click(screen.getByText('Go to the Gallery')); // RE-AIMED (STRICT D, D107): was 'Browse the full gallery'
-    expect(mocks.nav.navigate).toHaveBeenCalledWith('gallery');
+    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeTruthy(); // RE-AIMED (NOT FOUND 1, n2): the site's page not found
+    fireEvent.click(screen.getByRole('button', { name: 'Browse the Gallery' })); // RE-AIMED (NOT FOUND 1, n2): was 'Go to the Gallery'
+    expect(mocks.nav.navigatePath).toHaveBeenCalledWith('/gallery'); // RE-AIMED (NOT FOUND 1, n2): the page takes an address
     expect(mocks.galleryApi.fetchPublicGallery).not.toHaveBeenCalled();
   });
 
