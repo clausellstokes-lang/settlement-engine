@@ -86,7 +86,7 @@ export const VIEW_DESCRIPTIONS = {
   // the content); the Practical Guide gets its own, task-shaped one. `howto`
   // stays keyed for the retired route's one pre-redirect frame.
   'about-what-this-is': 'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
-  'about-guide': doorClosed(DOOR.REALM) ? 'How to use SettlementForge from a first town on, with a reference and the common questions.' : 'How to use SettlementForge, from a first town to the living world, with a reference and the common questions.',
+  'about-guide': doorClosed(DOOR.REALM) ? 'How to forge, keep and share settlements in SettlementForge.' : 'How to forge, keep and share settlements in SettlementForge, from a first settlement to the living world.',
   howto:      'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
   gallery:    doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as

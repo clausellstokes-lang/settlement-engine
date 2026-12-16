@@ -14,7 +14,8 @@ import { useStore } from '../../src/store/index.js';
 
 afterEach(() => cleanup());
 
-const GUIDE_LINE = "A forced institution is placed unless the world's rules refuse it, and one forced below its usual size keeps its own description. The settlement's other text may not mention it, and two institutions that normally exclude each other both stay.";
+// STRICT I 1 (2026-12-16): the line moved with the strict pass (its table, row 42), one point a sentence.
+const GUIDE_LINE = "A forced institution is placed unless the world's rules refuse it. Forced below its usual size, it keeps its own description, and the settlement's other text might not mention it. Two forced institutions that usually exclude each other both stay.";
 
 describe('FORCED-A (3): what a forced institution does is said once, in the Guide', () => {
   it('the picker prints no help line of its own', () => {

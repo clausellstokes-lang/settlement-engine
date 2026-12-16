@@ -34,17 +34,17 @@
  *
  * ZERO EAGER. Lazy route (AppViews registers it via lazy()).
  */
-import { GOLD, ANCHOR_OFFSET, FS, swatch } from './theme.js';
-import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE, FOUNDER_SEATS } from '../config/tierFacts.js';
+import { ANCHOR_OFFSET } from './theme.js';
+import { Fragment } from 'react';
+import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE } from '../config/tierFacts.js';
 import { useFlag } from '../lib/flags.js';
 import LivingWorldTab from './howto/LivingWorldTab.jsx';
-import { anchorFor, publishedUnitsForView, isPublished, ABOUT_GUIDE_VIEW } from '../lib/aboutMapping.js';
+import { anchorFor, publishedUnitsForView, isPublished, ABOUT_GUIDE_VIEW, ABOUT_UNITS } from '../lib/aboutMapping.js';
 import { NAV } from '../lib/routes.js';
 import { t } from '../copy/index.js';
 import useAboutHashScroll from './about/useAboutHashScroll.js';
-// V-26b: the house-voice draft of the handbook narrative, rendered only when the
-// (default-off) `handbookVoice` flag is on. Rides this already-lazy chunk (zero eager).
-import { VoicedConceptIntro, VOICED_HEADER } from './howto/HandbookVoiced.jsx';
+// V-26b: the house-voice header, rendered when the `handbookVoice` flag is on. Rides this already-lazy chunk (zero eager).
+import { VOICED_HEADER } from './howto/HandbookVoiced.jsx';
 import { doorClosed, DOOR } from '../lib/underDevelopment.js';
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
 // SITE-PAGE GUIDE (the seventeenth chair's rebuild, wave 4): the page is composed in the site grammar on the wash
@@ -78,11 +78,13 @@ const LIBRARY = NAV.find((n) => n.id === 'settlements')?.label;
 /**
  * A guide section: the stable anchor from the mapping manifest plus the standard
  * h2 in the page's heading scale. The de-collapsed replacement for a former tab —
- * same content, addressable, always open (design §3).
+ * same content, addressable, always open (design §3). Its heading is the manifest's,
+ * so the index and the section cannot print two words for one place.
  */
-function GuideSection({ unit, heading, children }) {
+function GuideSection({ unit, children }) {
   // The grammar's section: a rule, then the section in the prose with its h2. The id stays on the section with
   // today's scroll margin, so every address that landed on it lands as before, its heading clear of the header.
+  const heading = ABOUT_UNITS.find((u) => u.id === unit).heading;
   return (
     <>
       <hr className="sg-rule" />
@@ -94,62 +96,22 @@ function GuideSection({ unit, heading, children }) {
   );
 }
 
-// One line per section for the nav below — the "sentence" rung of the legibility
-// law (glance → sentence → table), keyed by mapping-manifest unit id. Every line
-// restates copy the section itself already makes; the nav makes no claim of its
-// own, so it can never drift from the engine the way a summary would.
-//
-// EXPORTED FOR ITS TOTALITY PIN. This is a HAND-KEYED SIDE TABLE beside the mapping
-// manifest: the nav reads `SECTION_BLURBS[u.id]` for a `u` that comes from the
-// manifest, so a missing key renders an EMPTY subtitle rather than throwing — a
-// silent hole no DOM assertion over the nav noticed (an executed negative control
-// deleted the `ref` line and all 29 About-split pins stayed green). The pin in
-// tests/components/aboutSplit.test.jsx binds these keys to unitsForView(
-// ABOUT_GUIDE_VIEW) in BOTH directions, which is why the table is exported at all.
-export const SECTION_BLURBS = Object.freeze({
-  quick: 'A first settlement, step by step, and the idea underneath it.',
-  power: 'Priorities, stresses, neighbour links, campaigns and names.',
-  living: 'The premium layer: how a whole region keeps moving between sessions.',
-  ref: 'Navigation, the detail tabs, the workflow, and deep links to the Compendium.',
-  faq: 'Credits, billing, gallery privacy, and how the simulator relates to AI.',
-});
-
 /**
- * THE IN-PAGE SECTION NAV — design §3's MAY, ruled BUILD.
- *
- * §3 permits a table of contents "IF the Compendium pattern has one (match, never
- * invent)". It has one: compendium/CompendiumDashboard.jsx renders its hubs as a
- * grid of REAL hrefs carrying the destination anchor — crawlable, shareable, and
- * openable in a new tab, with the click itself doing in-page navigation. This is
- * that pattern at the same measurements (auto-fill 220px columns, gold left rule,
- * serif label over a small secondary line).
- *
- * TWO DELIBERATE DIFFERENCES, both forced by the surface rather than invented:
- *   - NO COUNT. The Compendium card's third element is a catalog count. A guide
- *     section has no such number, and faking one would be the invention §3 bars.
- *   - THE HREF IS A BARE FRAGMENT. The Compendium spells its hub links out in
- *     full because the destination is a DIFFERENT tab; here every target is on
- *     this page, so `#anchor` IS the real, crawlable URL — and being same-document
- *     by construction it can never cost a reload, so the pattern's preventDefault
- *     + programmatic-scroll half has nothing left to do.
- *
- * The rows come from the SAME manifest the sections' ids come from, so the nav
- * cannot list a section this page does not render, nor miss one it does.
+ * THE IN-PAGE SECTION NAV — design §3's MAY, ruled BUILD: a ruled list of real
+ * `#anchor` hrefs, one row a section, from the SAME manifest the sections' ids come
+ * from, so the nav cannot list a section this page does not render, nor miss one it
+ * does. STRICT I 1 (the strict pass, 2026-12-16; reader C3 and W1): the row is the
+ * section's name alone. Each name is now a task that reads alone (G1), so the line
+ * that stood beside it said the name again.
  */
 function SectionNav() {
-  // SITE-PAGE GUIDE: the five boxes became the grammar's index, a ruled list (device 12): each row a link to
-  // its part, the part's name (underlined) then its one line (children[0] and [1], as aboutSplit reads them).
   return (
-    <nav aria-label="Sections of this guide" className="guide-block">
-      {/* RULED-2 row N6 (the roadmap's 4.I2, add 1): the index's three words, the one wording this page adds. */}
-      <p className="guide-index-head">In this guide</p>
+    <nav aria-labelledby="guide-index-head" className="guide-block">
+      <p id="guide-index-head" className="guide-index-head">In this guide</p>
       <ul className="sg-roll guide-roll">
         {publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => (
           <li key={u.id}>
-            <a href={`#${u.anchor}`}>
-              <span>{u.heading}</span>
-              <span>{SECTION_BLURBS[u.id]}</span>
-            </a>
+            <a href={`#${u.anchor}`}>{u.heading}</a>
           </li>
         ))}
       </ul>
@@ -163,21 +125,18 @@ function SubHead({ children }) {
 }
 
 /**
- * A numbered step: an item of the prose's ordered list (`ol.guide-steps`), its number the list's own (the gold
- * circles are gone). The `n` each call site passes is the reading order only; the list numbers itself. A step's
- * text is a paragraph inside its item (a closed-door mark's parent stays a P); `aside` is a second paragraph,
- * italic as before.
+ * A numbered step: an item of the prose's ordered list (`ol.guide-steps`), its number the list's own. A step's text is
+ * a paragraph inside its item (a closed-door mark's parent stays a P).
  */
-function Step({ children, aside = null }) {
+function Step({ children }) {
   return (
     <li>
       <p>{children}</p>
-      {aside && <p className="guide-aside">{aside}</p>}
     </li>
   );
 }
 
-/** A tip: a paragraph of the prose (its box, fill and stripe are gone; its words stay). */
+/** A note under the steps: a paragraph of the prose. */
 function Tip({ children }) {
   return <p>{children}</p>;
 }
@@ -192,134 +151,147 @@ function Row({ label, children }) {
   );
 }
 
+/**
+ * A CONTROL, NAMED EXACTLY AS ITS PAGE PRINTS IT, IN QUOTATION MARKS (T-48 point 3 (h); T-49 point 3 (j)). Every word
+ * the Guide puts in a `<Q>` is a key of GUIDE_CONTROLS below, which names the file that prints it; the guard
+ * `tests/lint/guideControls.guard.test.js` reads every `<Q>` of this file and finds each word in its file.
+ */
+function Q({ children }) {
+  return <>&ldquo;{children}&rdquo;</>;
+}
+
+/**
+ * THE CONTROLS THE GUIDE NAMES, each with the one file that prints it (the word as a literal in that file's source).
+ * A word that another lane prints and this tree does not yet is in the guard's REGISTER with that lane until the
+ * join (`tests/lint/guideControls.register.json`); the register only shrinks and is empty at the join.
+ */
+export const GUIDE_CONTROLS = Object.freeze({
+  'Create': 'src/lib/routes.js',
+  'Basic': 'src/components/generate/ModeSelector.jsx',
+  'Advanced': 'src/components/generate/ModeSelector.jsx',
+  'Size': 'src/components/ConfigurationPanel.jsx',
+  'Trade route': 'src/components/ConfigurationPanel.jsx',
+  'Terrain': 'src/components/ConfigurationPanel.jsx',
+  'Forge a settlement': 'src/components/GenerateWizard.jsx',
+  'Overview': 'src/components/OutputContainer.jsx',
+  'NPCs': 'src/components/OutputContainer.jsx',
+  'Power': 'src/components/OutputContainer.jsx',
+  'Relationships': 'src/components/OutputContainer.jsx',
+  'Open Tonight': 'src/domain/summary/tonightSheet.js',
+  'Save to Library': 'src/components/generate/SaveToLibraryButton.jsx',
+  'Export PDF': 'src/components/settlements/SettlementCard.jsx',
+  'Institutions': 'src/components/generate/LayeredConfigurationPanel.jsx',
+  'Priorities': 'src/components/generate/PrioritySliders.jsx',
+  'Archetype': 'src/components/generate/CharacterPresetCard.jsx',
+  'Random': 'src/components/generate/CharacterPresetCard.jsx',
+  'Custom': 'src/components/generate/CharacterPresetCard.jsx',
+  'Nearby resources': 'src/components/ConfigurationPanel.jsx',
+  'Settlement stress': 'src/components/ConfigurationPanel.jsx',
+  'Link a Neighbouring Settlement': 'src/components/SettlementDetail.jsx',
+  'Edit Names': 'src/components/settlementDetail/SettlementDetailEditNames.jsx',
+  'Filters': 'src/components/library/LibraryToolbar.jsx',
+  'Pending edits': 'src/components/library/LibraryToolbar.jsx',
+  'Has neighbours': 'src/components/library/LibraryToolbar.jsx',
+  'In crisis': 'src/components/library/LibraryToolbar.jsx',
+  'More': 'src/components/settlements/SettlementCard.jsx',
+  'Canonize': 'src/components/settlements/SettlementCard.jsx',
+  'Books and export': 'src/components/settlements/CampaignFolder.jsx',
+  'Import': 'src/components/settlements/CampaignFolder.jsx',
+  'Manage gallery': 'src/components/ShareToGallery.jsx',
+  'Report': 'src/components/gallery/GalleryDetail.jsx',
+  'Session mode': 'src/components/settlement/NextActionRail.jsx',
+  'Share': 'src/components/organic/editModeVerbs.jsx',
+  'Sign out everywhere': 'src/components/account/AccountSecuritySection.jsx',
+  'Subscription': 'src/components/account/AccountNav.jsx',
+  'Save & verify': 'src/components/account/AccountAiKeysSection.jsx',
+});
+
 function QuickStart() {
-  // P126 / HT-1 — "How-To inversion". Newcomers open this section to learn what
-  // to *do*, not to read the design philosophy first: we lead with the
-  // 60-second action steps and demote the constraint-driven concept essay
-  // to a "Why it works this way" coda beside it. Pure presentational order; the
-  // copy in both fragments is byte-for-byte identical.
-
-  // V-26b: only the CONCEPT ESSAY (the coda) forks to the house voice; the numbered
-  // steps below are clarity-mandated and stay plain in both states.
-  const voiced = useFlag('handbookVoice');
-
-  // PLAIN LAST 2, unit C (the Guide's own rewrite, 2026-12-14): the essay says what the simulator does once, in plain
-  // prose; no generator, no engine, no control the app does not hold (the first screens' row 24: no AI-prompt export).
-  const conceptIntro = (
-    <div style={{ padding:'12px 14px', background:'linear-gradient(135deg,#1c1409 0%,#2d1f0e 100%)',
-      marginBottom:14 }}>
-      <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
-        The town is simulated, so each piece explains the others. Every institution, NPC secret, power
-        tension and export follows from the pressures that governed real historical settlements.
-      </p>
-      <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
-        <strong style={{ color:GOLD }}>Constraint</strong> is the method. You set what is possible (priorities,
-        stress conditions, forced institutions, terrain), and the settlement satisfies all of it at once.
-      </p>
-      <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
-        <strong style={{ color:GOLD }}>Coherence</strong> follows from constraint. A struggling frontier town
-        with high criminal priority will have a corrupt guard, underfunded walls, a black market, and NPCs
-        whose secrets reflect exactly that pressure, because all of them come from the same constraints.
-      </p>
-      <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:0 }}>
-        <strong style={{ color:GOLD }}>The Narrative Refinement Layer</strong> is powered by AI. On a saved
-        settlement, <strong>Narrate with AI</strong> turns what the simulator holds into table-ready prose.
-      </p>
-    </div>
-  );
-
-  const quickSteps = (
-    <>
-      <SubHead>Your first settlement</SubHead>
-      <ol className="guide-steps">
-      <Step n={1}>Open <strong>Create</strong> and choose <strong>Basic</strong> or <strong>Advanced</strong>.</Step>
-      <Step n={2}>Choose a <strong>Size</strong>. Without an account, every settlement is a {ANON_MAX_SIZE_LABEL}.</Step>
-      <Step n={3}>Choose a <strong>Trade Route</strong> and a <strong>Terrain</strong>.</Step>
-      <Step n={4}>Press <strong>Forge a draft</strong>.</Step>
-      <Step n={5}>Before the session, read <strong>Overview</strong>, <strong>NPCs</strong> and <strong>Power</strong>. At the table, press <strong>Open Tonight</strong>.</Step>
-      <Step n={6}>Press <strong>Save to Library</strong>.</Step>
-      <Step n={7}>In the {LIBRARY}, press <strong>Export PDF</strong> on the saved settlement (with Cartographer; on a free account, {SINGLE_DOSSIER_PRICE} keeps a saved settlement&rsquo;s PDF).</Step>
-      </ol>
-      <Tip>For a particular service, such as <em>Remove Curse</em>, find the institution that provides it in the Compendium&rsquo;s <strong>Institutions</strong> tab and force it in Advanced&rsquo;s <strong>Institutions</strong> step.</Tip>
-    </>
-  );
-
-  // One reading column (SITE-PAGE GUIDE): the steps, then the "why" concept, in the order they always read.
+  // STRICT I 1 (2026-12-16): one opening sentence, then numbered steps (T-48 point 3 (h)). "Why it works this way"
+  // left the Guide: the account of why the thing works is another page's (the unit's file, ruled (d)).
   return (
     <>
-      {quickSteps}
-      <SubHead>Why it works this way</SubHead>
-      {voiced ? <VoicedConceptIntro /> : conceptIntro}
+      <p>No account is needed until you save.</p>
+      <ol className="guide-steps">
+      <Step>Open <Q>Create</Q> and choose <Q>Basic</Q> or <Q>Advanced</Q>.</Step>
+      <Step>Choose a <Q>Size</Q>. Without an account, every settlement is a {ANON_MAX_SIZE_LABEL}.</Step>
+      <Step>Choose a <Q>Trade route</Q> and a <Q>Terrain</Q>.</Step>
+      <Step>Press <Q>Forge a settlement</Q>.</Step>
+      <Step>Before the session, read the <Q>Overview</Q>, <Q>NPCs</Q> and <Q>Power</Q> tabs.</Step>
+      <Step>At the table, press <Q>Open Tonight</Q> on the <Q>Overview</Q> tab.</Step>
+      <Step>Press <Q>Save to Library</Q>.</Step>
+      {/* Row 34, RULED by the chair's message of 05:49 UTC on 2026-12-16: the price from the constant the page reads, never typed. */}
+      <Step>In the {LIBRARY}, press <Q>Export PDF</Q> on the saved settlement. Cartographer exports any saved settlement; on Wanderer, {SINGLE_DOSSIER_PRICE} unlocks all exports for that settlement.</Step>
+      </ol>
+      <Tip>For a settlement with a service such as Remove Curse, find the institution that provides it in the Compendium. Then, in <Q>Advanced</Q>, force it under <Q>Institutions</Q>.</Tip>
     </>
   );
 }
 
 function PowerUser() {
-  // PLAIN LAST 2, unit C, section 2 (2026-12-14): one task a heading, one act a step, each control by its printed label.
-  // Gone: the neighbour-bias step (no control writes it since R-5b), the AI-prompt exports (the first screens' row 24),
-  // the machinery's names (row 30), what Quick start already says, and the World Map's step while the Realm is shut.
   return (
     <>
       <div className="guide-group">
-        <SubHead>Priorities, stresses and institutions</SubHead>
+        <SubHead>Set what the settlement cares about</SubHead>
         <p>
-          The five sliders compete for institutional probability: under <strong>Priorities</strong> in Advanced, Economy,
-          Military, Magic, Religion and Criminal say what the settlement <em>cares about</em>. Raising Economy doesn&rsquo;t
-          suppress Military; it makes economic institutions more likely.
+          In <Q>Advanced</Q>, the <Q>Priorities</Q> (Economy, Military, Magic, Religion and Criminal) make institutions of
+          that kind more likely. Raising one slider does not move the others.
           High Religion with low Magic triggers heresy suppression.
           High Criminal with low Military enables shadow governance.
         </p>
         <p>
-          Under <strong>Character</strong>, an <strong>Archetype</strong> sets the five Priorities. <strong>Random</strong> rolls
-          them fresh for each settlement; <strong>Custom</strong> leaves them to you.
+          Under <Q>Archetype</Q>, each archetype sets the <Q>Priorities</Q>. <Q>Random</Q> rolls them for each
+          settlement; <Q>Custom</Q> leaves them to you.
         </p>
         <p>
-          With <strong>Random</strong> on under <strong>Nearby Resources</strong>, the resources are picked to suit the route and
-          terrain, and some may begin depleted. Turn Random off to set each one yourself.
+          With <Q>Random</Q> on under <Q>Nearby resources</Q>, the resources suit the route and terrain, and some may
+          begin depleted. Turn <Q>Random</Q> off to set each one.
         </p>
-        <p>
-          An isolated town or larger is supported first by local food, its hinterland, reserves, seasonal access and
-          patronage. A gap that remains is kept and shown as part of the design; where magic exists, it may fill the gap
-          as a last resort.
-        </p>
-        <ol className="guide-steps">
-        <Step n={1}>In Advanced&rsquo;s <strong>Institutions</strong> step, force or forbid an institution.</Step>
-        <Step n={2}>Under <strong>Settlement Stress</strong>, choose one or more stresses. Each changes institution probabilities, NPC goals, power tensions and safety, and several compound.</Step>
-        </ol>
-        <Tip>Forces and exclusions persist through regeneration.</Tip>
-        <Tip>A forced institution is placed unless the world's rules refuse it, and one forced below its usual size keeps its own description. The settlement's other text may not mention it, and two institutions that normally exclude each other both stay.</Tip>
       </div>
 
       <div className="guide-group">
-        <SubHead>Linking settlements as neighbours</SubHead>
+        <SubHead>Force or exclude institutions, and add stresses</SubHead>
         <ol className="guide-steps">
-        <Step n={1}>Open a saved settlement in the {LIBRARY} and press <strong>Link a Neighbouring Settlement</strong>, then choose another saved settlement.</Step>
-        <Step n={2}>Choose a relationship type: Trade Partner, Allied, Patron, Client, Rival, Cold War, or Hostile. The relationship is bidirectional and both settlements update immediately.</Step>
-        <Step n={3}>Open either settlement&rsquo;s <strong>Relationships</strong> tab for the relationship, its NPC contacts and its active engagements.</Step>
+        <Step>In <Q>Advanced</Q>, under <Q>Institutions</Q>, force or exclude an institution.</Step>
+        <Step>Under <Q>Settlement stress</Q>, choose one or more stresses.</Step>
+        </ol>
+        <Tip>Each stress changes which institutions are likely, what NPCs want, power tensions and safety. Several stresses can apply at once.</Tip>
+        <Tip>Forced institutions stay, and excluded ones stay out, when the settlement is forged again.</Tip>
+        <Tip>A forced institution is placed unless the world's rules refuse it. Forced below its usual size, it keeps its own description, and the settlement's other text might not mention it. Two forced institutions that usually exclude each other both stay.</Tip>
+      </div>
+
+      <div className="guide-group">
+        <SubHead>Link settlements as neighbors</SubHead>
+        <ol className="guide-steps">
+        <Step>In the {LIBRARY}, open a saved settlement and press <Q>Link a Neighbouring Settlement</Q>.</Step>
+        <Step>Choose another saved settlement.</Step>
+        <Step>Choose a relationship: Trade Partner, Allied, Patron, Client, Rival, Cold War or Hostile.</Step>
+        <Step>Open either settlement&rsquo;s <Q>Relationships</Q> tab to see the link, its NPC contacts and its conflicts.</Step>
         </ol>
         {/* The chair's ruling of 11:22 UTC, 2026-12-14: what a link makes, read in SettlementsPanel's handleLink alone. */}
-        <Tip>A link adds each settlement to the other&rsquo;s neighbour network and gives both NPC contacts and conflicts that suit the relationship type.</Tip>
+        <Tip>A link adds each settlement to the other&rsquo;s neighbors at once, and gives both NPC contacts and conflicts that suit the relationship.</Tip>
       </div>
 
       <div className="guide-group">
-        <SubHead>Campaigns and names</SubHead>
+        <SubHead>Group settlements and rename people and powers</SubHead>
         <ol className="guide-steps">
-        <Step n={1}>With Cartographer, create a campaign in the {LIBRARY} and move saved settlements into it. A campaign exports as one PDF from its folder.</Step>
-        <Step n={2}>With Cartographer, rename any NPC or power under <strong>Edit Names</strong> on a saved settlement. The change reaches every linked neighbour&rsquo;s records.</Step>
+        <Step>With Cartographer, create a campaign in the {LIBRARY} and move saved settlements into it.</Step>
+        <Step>Export a campaign as one PDF from its folder.</Step>
+        <Step>With Cartographer, rename any NPC or power under <Q>Edit Names</Q> on a saved settlement. The new name reaches every linked neighbor.</Step>
         {/* The World Map's step runs through the Realm (lib/underDevelopment.js): it returns with that door, its words as they were. */}
-        {!doorClosed(DOOR.REALM) && <Step n={3}><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</Step>}
+        {!doorClosed(DOOR.REALM) && <Step><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</Step>}
         </ol>
       </div>
     </>
   );
 }
 
-function RefSection({ heading, rows, mark = null }) {
-  // A group: its h3, its closed-door mark where it has one (directly after the heading), and its rows as a
-  // ruled list of a label and its line.
+function RefSection({ heading, rows, mark = null, caps = null }) {
+  // A group: its h3 (or, inside one, a small capitals label), its closed-door mark where it has one (directly after the
+  // heading), and its rows as a ruled list of a label and its line.
   return (
     <div className="guide-group">
-      <SubHead>{heading}</SubHead>
+      {caps ? <p className="guide-caps">{caps}</p> : <SubHead>{heading}</SubHead>}
       {mark}
       <div className="guide-rows">
         {rows.map(([label, desc]) => <Row key={label} label={label}>{desc}</Row>)}
@@ -328,24 +300,18 @@ function RefSection({ heading, rows, mark = null }) {
   );
 }
 
-// GUIDE-2b — the Keeper's Handbook DELEGATES its reference lookups to the
-// Compendium (design §6c: "Reference delegating to the Compendium"). Rather
-// than re-describing the catalog in prose that drifts from the live registries,
-// the Reference section DEEP-LINKS into the Compendium — the reference spine
-// that renders each catalog from code (its ?tab= deep-links already exist,
-// CompendiumPanel honours them on mount). These stay the plain, findable rescue
-// lifeline (§0 precedence guard: the lifeline stays boring and findable — plain
-// links, never the Surveyor persona costume).
-const COMPENDIUM_TABS = [
-  ['tiers', 'Tiers & Routes', 'Size tiers, trade routes, and what each unlocks.'],
+// GUIDE-2b — the Guide DELEGATES its reference lookups to the Compendium (design §6c): plain links to each
+// section, each named as the Compendium names that section (STRICT E's words), with one line of what it holds.
+export const COMPENDIUM_TABS = Object.freeze([
+  ['tiers', 'Size and region', 'Sizes, trade routes, terrain and the threat a region holds.'],
   ['economy', 'Economy', 'Exports, imports, prosperity, and supply chains.'],
-  ['power', 'Powers', 'Government types, blocs of powers, and legitimacy.'],
-  ['arcane', 'Magic & Religion', 'Arcane institutions, deities, and faith systems.'],
-  ['living', 'Living World', 'The simulation verbs, dials, and how a region moves.'],
-  ['stress', 'Stress', 'Stressors, severity, and how compound conditions read.'],
-  ['neighbour', 'Neighbour System', 'Relationship types and their mechanical effects.'],
-  ['institutions', 'Institutions', 'The full institution catalog and what each provides.'],
-];
+  ['power', 'Powers', 'Kinds of government, the powers in a settlement, and legitimacy.'],
+  ['arcane', 'Magic and religion', 'Magical institutions, deities and faiths.'],
+  ['living', 'Living world', 'How a region changes over time.'],
+  ['stress', 'Stress and stability', 'Each stress, its severity, and how stresses combine.'],
+  ['neighbour', 'Neighbors', 'Each kind of relationship and what it changes.'],
+  ['institutions', 'Institutions', 'Every institution and what it provides.'],
+]);
 
 function CompendiumLink({ tab, label, desc }) {
   // One row of the grammar's ruled list (device 12): the link, then its line, in one run of text as before.
@@ -357,20 +323,17 @@ function CompendiumLink({ tab, label, desc }) {
   );
 }
 
-// The Navigation rows' descriptions, keyed by the route table's view id (NAV is the
-// label and the order). Each line is the Guide's own pre-existing description of that
-// seat, except Gallery, which is the Gallery page's own subtitle (gallery.pageSubtitle),
-// and Realm, in the chair's words (ruling S4).
+// The Navigation rows' descriptions, keyed by the route table's view id (NAV is the label and the order), and the
+// Realm in the chair's words (ruling S4).
 // EXPORTED FOR ITS TOTALITY PIN (tests/components/aboutCurrent.test.jsx): every NAV
 // seat has a line and no line names a seat the header does not have.
 export const NAV_DESCRIPTIONS = Object.freeze({
-  generate: 'Where you forge a settlement, in Basic or Advanced mode.',
-  settlements: 'Your saved settlements. With Cartographer, group them into campaigns, link them as neighbours, edit, rename, and export without limit.',
-  // The chair's ruling S4 (2026-11-10): each clause held by routes.js (the Realm hub: World
-  // Map + Pulse + Chronicle + Pantheon) and the Guide's former World Map line.
-  realm: 'The world map, with the region\'s Pulse, Chronicle and Pantheon beside it. With Cartographer, drag saved settlements onto the map to place them and toggle the relationship and supply-chain overlays.',
-  compendium: 'How the simulator builds and runs a settlement.',
-  gallery: t('gallery.pageSubtitle'),
+  generate: 'Forge a settlement in Basic or Advanced.',
+  settlements: 'Your saved settlements. With Cartographer, group them into campaigns, link them as neighbors, edit, rename and export without limit.',
+  // The chair's ruling S4 (2026-11-10): the Realm hub (World Map + Pulse + Chronicle + Pantheon), held by routes.js.
+  realm: 'The world map, with the region\'s Pulse, Chronicle and Pantheon beside it.',
+  compendium: 'How a settlement is forged, what it is made of, and how it runs.',
+  gallery: 'Settlements other DMs have listed.',
   'about-what-this-is': 'What SettlementForge is, and this Guide.',
 });
 
@@ -379,46 +342,50 @@ export const NAV_DESCRIPTIONS = Object.freeze({
 // World / Notes); each label is the tab's own label there. The list is NOT imported
 // from that module (it would drag the whole dossier into this lazy page's chunk), so
 // tests/components/aboutCurrent.test.jsx pins both directions against TAB_GROUPS and
-// the labels against the dossier's source. Every description is the Guide's own
-// pre-existing line for that tab; a tab the Guide never described carries its label
-// alone until a line is ruled (the record's STOP list names each one).
+// the labels against the dossier's source. STRICT I 1 (2026-12-16, reader O5): every
+// tab carries one line of what it holds.
 export const DOSSIER_TAB_GROUPS = Object.freeze([
   { group: 'summary', label: 'Summary', tabs: [
-    ['overview', 'Overview', 'The town at a glance: identity, status tags, any active crisis, and who governs.'],
-    ['crisis', 'Crisis', null],
+    ['overview', 'Overview', 'The settlement at a glance: what it is, any crisis, and who governs.'],
+    ['crisis', 'Crisis', 'Shown while a crisis is active: what happened, who is involved and why, and what follows if nothing is done.'],
     ['substrate', 'Foundations', 'What is holding and what is strained, reading by reading.'],
-    ['plot_hooks', 'Plot Hooks', 'Every plot hook in the dossier, grouped by the page it comes from.'],
-    ['dm_compass', 'Guidance', null],
+    ['plot_hooks', 'Plot Hooks', 'Every plot hook, grouped by the tab it comes from.'],
+    ['dm_compass', 'Guidance', 'After narration: plot hooks, warning signs, a twist, and the ties between people, powers and institutions.'],
   ]},
   { group: 'systems', label: 'Systems', tabs: [
     ['institutions', 'Institutions', 'Every institution, house by house, with the services each provides.'],
-    ['services', 'Services', 'Available services and goods by category, with availability indicators.'],
-    ['economics', 'Economics', 'Full export/import profile, prosperity analysis, supply chains, trade dependencies.'],
-    ['resources', 'Resources', 'Nearby natural resources and their economic implications.'],
-    ['power', 'Power', 'Government type, the leading power, the people\'s standing, political dynamics.'],
-    ['defense', 'Defense', 'Walls, garrison, threat response, fortification profile.'],
-    ['magic', 'Magic', null],
-    ['viability', 'Outlook', 'Economic stress: what is fragile and what will break.'],
+    ['services', 'Services', 'Services and goods by category, and how available each is.'],
+    ['economics', 'Economics', 'Exports, imports, prosperity, supply chains, and what trade depends on.'],
+    ['resources', 'Resources', 'Nearby resources and what they mean for the economy.'],
+    ['power', 'Power', 'The government, the leading power, the people\'s standing, and the politics between them.'],
+    ['defense', 'Defense', 'Walls, garrison, fortifications, and how threats are met.'],
+    ['magic', 'Magic', 'How far magic reaches here, its roles, and what depends on it.'],
+    ['viability', 'Outlook', 'What is fragile and what will break.'],
   ]},
   { group: 'world', label: 'World', tabs: [
-    ['npcs', 'NPCs', 'All named characters with personality, goals, secrets, and plot hooks.'],
+    ['npcs', 'NPCs', 'Every named character, with personality, goals, secrets and plot hooks.'],
     ['relationships', 'Relationships', 'Ties between people, active conflicts, and linked settlements with their contacts.'],
-    ['daily_life', 'Daily Life', 'Wealth level, diet, crime, safety. What it feels like to live here.'],
-    ['traditions', 'Traditions', null],
-    ['history', 'History', 'Generated historical events that explain current conditions.'],
-    ['rumors', 'Rumors & News', null],
+    ['daily_life', 'Daily Life', 'Wealth, diet, crime and safety: what it is like to live here.'],
+    ['traditions', 'Traditions', 'Holidays, festivals and rites, from the founding on.'],
+    ['history', 'History', 'Past events that explain how things stand now.'],
+    ['rumors', 'Rumors & News', 'What this settlement has heard of the wider realm.'],
     ['war', 'War', null],
     ['faith', 'Faith', null],
   ]},
   { group: 'notes', label: 'Notes', tabs: [
-    ['dm_notes', 'DM Notes', null],
-    ['ai_notes', 'AI Notes', null],
-    ['chronicle', 'Chronicle', null],
-    ['versions', 'Versions', null],
+    ['dm_notes', 'DM Notes', 'Your notes on the settlement.'],
+    ['ai_notes', 'AI Notes', 'What narration should know about your campaign.'],
+    ['chronicle', 'Chronicle', 'Every event that has touched the settlement, newest first.'],
+    ['versions', 'Versions', 'Earlier versions of a saved settlement, and a way back to one.'],
   ]},
 ]);
 
-// The sharing entry's sentences, each verbatim from the share panel (ShareToGallery.jsx).
+// THE OWNER'S WORD OF 2026-12-15 (the seating of STRICT I 1, (ix)): the War and the Faith tabs are hidden behind their
+// switch until they are ready, so the Guide names neither. They stay in the list above, which mirrors TAB_GROUPS.
+export const GUIDE_UNNAMED_TABS = Object.freeze(['war', 'faith']);
+
+// The sharing entry's sentences, each verbatim from the share panel (ShareToGallery.jsx). HELD (STRICT I 1's table):
+// a line that says what a share shows is built on the chair's ruling of that line alone.
 export const SHARE_ENTRY_SENTENCES = Object.freeze([
   'Public dossiers appear in the gallery.',
   'Your name and email stay private.',
@@ -430,66 +397,56 @@ export const SHARE_ENTRY_SENTENCES = Object.freeze([
 const SHARE_ENTRY = SHARE_ENTRY_SENTENCES.join(' ');
 
 const DOSSIER_TAB_SECTIONS = DOSSIER_TAB_GROUPS.map((g) => ({
-  heading: `Dossier tabs: ${g.label}`,
-  rows: g.tabs.map(([, label, desc]) => [label, desc]),
+  heading: g.label,
+  caps: g.label,
+  rows: g.tabs.filter(([id]) => !GUIDE_UNNAMED_TABS.includes(id)).map(([, label, desc]) => [label, desc]),
 }));
 
 function Reference() {
   const sections = [
     // ABOUT-CURRENT A2 (2026-11-10): the seats RENDER from the route table's NAV (the
     // header's own labels, in its own order), so this list cannot drift from the header.
-    // Each description is keyed by the seat's view id; DM Screen is not a seat and
-    // follows them (it has no other inbound link, V-18 below).
-    { heading: 'Navigation', rows: [
+    // DM Screen is not a seat and follows them (it has no other inbound link, V-18).
+    { heading: 'Find each page', rows: [
       // The Realm's line names the closed world map (lib/underDevelopment.js): the mark at its end.
       ...NAV.map((n) => [n.label, n.id === 'realm'
         ? <>{NAV_DESCRIPTIONS[n.id]}<UnderDevelopmentMark doors={DOOR.REALM} /></>
         : NAV_DESCRIPTIONS[n.id]]),
-      // V-18 the DM Screen is a REAL DM-facing surface (letter, dossier, session
-      // ledger, auspice, and a player-safe face you can turn to the table), and it
-      // had no inbound link anywhere outside lib/routes.js. It stays noindex, which
-      // is a crawler posture, not a verdict on who it is for: it reads whatever
-      // settlement is open, so there is nothing stable for an index to point at.
       // THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (b), row 1): while the Realm is closed the
       // screen withholds the letter and the Auspice, so the row leaves both out; opened, the row is as before.
       ['DM Screen', doorClosed(DOOR.REALM)
-        ? <>At-the-table view of whatever you have open: the dossier at a glance and the session ledger, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>
+        ? <>The open settlement at a glance for play, with its session ledger and a face you can show players. <a href="/screen">Open the DM Screen</a>.</>
         : <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
-      // PLAIN REST 1 (ruling n): the matter of the feedback panel's own lead line stands here instead.
-      ['Feedback & support', 'Opens from the footer and sends the team a note about something you found, or a question.'],
+      ['Feedback & support', 'Send the team a note or a question, from the footer.'],
     ]},
-    ...DOSSIER_TAB_SECTIONS,
-    { heading: 'In the Library', rows: [
-      // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface (the filter
-      // chips' tooltips, the Canonize tooltip, the import panel's lead and placeholder) stands here instead.
-      ['Search and filters',`Search matches the names of settlements, NPCs and powers. Under Filters, Pending edits shows settlements edited since they were canonized, Has neighbours those linked to a neighbour, and In crisis those in a vulnerable or critical health band.`],
-      ['Canonize',`Canonize a draft from its More actions menu in the ${LIBRARY}. Canon locks its NPC and power names and starts its campaign timeline.`],
-      ['Import',`In a campaign folder's Books and export menu, Import reads notes you paste or upload, an event to a line, and proposes an event for each; you confirm each one before it joins the chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each one before anything is applied.`],
+    ...DOSSIER_TAB_SECTIONS.map((s, i) => (i === 0 ? { ...s, lead: 'Read a dossier' } : s)),
+    { heading: 'Use the Library and the Gallery', rows: [
+      // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface stands here instead.
+      ['Search and filters', <>Search finds settlements, NPCs and powers by name. Under <Q>Filters</Q>, <Q>Pending edits</Q> shows settlements edited since they were canonized. <Q>Has neighbours</Q> shows linked ones, and <Q>In crisis</Q> those whose health is vulnerable or critical.</>],
+      ['Canonize', <>In the {LIBRARY}, press <Q>Canonize</Q> in a saved settlement&rsquo;s <Q>More</Q> menu. Canon locks its NPC and power names and starts its campaign timeline.</>],
+      ['Import', <>In a campaign folder&rsquo;s <Q>Books and export</Q> menu, <Q>Import</Q> reads notes you paste or upload, one event a line. You confirm each event before it joins the Chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each.</>],
       // ABOUT-CURRENT A2 (2026-11-10): sharing with the table, in the share panel's own
-      // sentences (ShareToGallery.jsx, its private-state note; the button label is
-      // SettlementDetailActions.jsx's). tests/components/aboutCurrent.test.jsx pins each
+      // sentences (ShareToGallery.jsx). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
-      ['Share', SHARE_ENTRY],
-      // PLAIN REST 1 (ruling n): the matter of the instructions that left the share dialog and the gallery page (the
-      // owner's listing note, the cover box's drag and crop, the report notes' placeholder) stands here instead.
-      ['Gallery listing','To change a listed settlement\'s cover image, description, tags or visibility, or to remove it from the gallery, open Manage gallery from its dossier or its gallery page. A cover image is dropped on its box or chosen from a file, then cropped to a landscape cover.'],
-      ['Reports','Report, on a gallery page or beside a comment, sends a reason and any notes you add for review.'],
-      ['Export PDF','Print-ready settlement briefing. Cover page, index, relationship diagram, NPC cards, and economic appendix.'],
+      // Row 98, RULED by the chair's message of 05:49 UTC on 2026-12-16: one sentence first, then the panel's own, word for word.
+      ['Share', <>To share a saved settlement, press <Q>Share</Q> on its page. {SHARE_ENTRY}</>],
+      ['Gallery listing', <>To change a listed settlement or remove it from the Gallery, open <Q>Manage gallery</Q> from its dossier or its gallery page. There you set its cover image, description, tags and visibility. Drop a cover image on its box or choose a file; it is cropped to landscape.</>],
+      ['Reports', <>On a gallery page or beside a comment, <Q>Report</Q> sends your reason and any notes for review.</>],
+      ['Export PDF', 'A printable dossier: a cover, an index, a relationship diagram, NPC cards and an economic appendix.'],
       // PLAIN REST 1 (ruling n): the matter of the session view's own footer hint ("Press Esc ...") stands here instead.
-      ['Session mode',`Among a saved settlement's actions, Session mode shows its dossier for play at the table. Esc returns to the dossier.`],
+      ['Session mode', <>Among a saved settlement&rsquo;s actions, <Q>Session mode</Q> shows its dossier for play. Esc leaves it.</>],
     ]},
-    // PLAIN REST 1 (ruling n): the matter of the instructions that left the Account page (the linked sign-in methods,
-    // the lost device, the recovery questions' nudge, the email preferences' lead, the redeem hint, the profile image's
-    // crop, the support section's way to a ticket) stands here instead.
-    { heading: 'On the Account page', rows: [
-      ['Login and security','Any provider linked there signs you in, and the sign-in screen can also email you a sign-in link. If you lose a device, Sign out everywhere ends every session.'],
-      ['Recovery questions','Set two questions there, and a forgotten password can be reset by answering one of them.'],
-      ['Email preferences','Choose there which of the optional emails you receive.'],
-      ['Redeem a code','Under Subscription, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.'],
-      ['Profile image','An image you upload is cropped to a circle.'],
-      ['Customer Support','A question the FAQ there does not answer goes in a new ticket.'],
+    // PLAIN REST 1 (ruling n): the matter of the instructions that left the Account page stands here instead. Each
+    // row's label is the Account's own tab for it (T-49 point 4 (d)).
+    { heading: 'Manage your account', rows: [
+      ['Security', <>Any provider linked there signs you in, and the sign-in screen can also email you a link. If you lose a device, <Q>Sign out everywhere</Q> signs you out on every device.</>],
+      ['Recovery questions', 'Set two questions. If you forget your password, answer one to reset it.'],
+      ['Email preferences', 'Choose which of the optional emails you receive.'],
+      ['Redeem a code', <>Under <Q>Subscription</Q>, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.</>],
+      ['Profile image', 'An image you upload is cropped to a circle.'],
+      ['Support', 'Ask anything not answered there in a new ticket.'],
       // PLAIN REST 1, unit 8 (ruling n): the matter of the key hint's tail ("You can still save and verify it.").
-      ['AI provider and keys','A key that does not start with sk-ant- can still be saved. Save & verify checks it.'],
+      ['AI & keys', <>A key that does not start with sk-ant- can still be saved. <Q>Save &amp; verify</Q> checks it.</>],
     ]},
     // PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): a group whole behind the Realm's door is drawn only while it is
     // open, by the doors' one record, and comes back with it, its rows as they were.
@@ -505,9 +462,6 @@ function Reference() {
       {/* Reference lookups delegate to the Compendium — the live catalog spine. */}
       <div className="guide-group">
         <SubHead>Look it up in the Compendium</SubHead>
-        <p>
-          Every catalog the simulator uses is in the <a href="/compendium">Compendium</a>.
-        </p>
         <ul className="sg-roll guide-links">
           {COMPENDIUM_TABS.map(([tab, label, desc]) => <CompendiumLink key={tab} tab={tab} label={label} desc={desc} />)}
         </ul>
@@ -516,45 +470,30 @@ function Reference() {
         {!doorClosed(DOOR.CUSTOM_CONTENT) && (
           <p>
             With Cartographer, build your own institutions, resources, stressors, and presets under{' '}
-            <a href="/compendium?mode=custom">My Custom Content</a>.{' '}
+            <a href="/compendium?mode=custom">Custom content</a>.{' '}
             Custom items appear in the Settlement Editor catalog and sync to your account.
           </p>
         )}
       </div>
-      {sections.map(s => <RefSection key={s.heading} heading={s.heading} rows={s.rows} mark={s.mark} />)}
+      {sections.map((s) => (
+        <Fragment key={s.heading}>
+          {s.lead && <SubHead>{s.lead}</SubHead>}
+          <RefSection heading={s.heading} caps={s.caps} rows={s.rows} mark={s.mark} />
+        </Fragment>
+      ))}
     </>
   );
 }
 
-// THE QUESTIONS, SET OPEN (the seventeenth chair's ruling 2, 2026-12-08; the roadmap's 4.I2 add 3). The Account
-// page's FAQ (components/account/AccountFAQ.jsx, not changed) folds each question; on the Guide they are set open in
-// the grammar by this form of the Guide's own, over THE SAME COPY KEYS in the same order (`accountFaq.<key>.q` / `.a`)
-// and the same answer slot, so the two cannot print different sentences. tests/components/guideGrammar.test.jsx holds
-// the keys and the sentences equal to what AccountFAQ reads.
-export const GUIDE_FAQ_KEYS = Object.freeze([
-  'creditGrant', 'cancelAnytime', 'refundWindow', 'founderLifetime', 'galleryPrivacy', 'aiOrSim',
-]);
-export const GUIDE_FAQ_VARS = Object.freeze({ seats: FOUNDER_SEATS });
-
+// THE PLANS' QUESTIONS LEFT THE GUIDE (STRICT I 1, 2026-12-16; the unit's file, ruled (d)): what is another page's work
+// is listed for the chair and not moved here. The section keeps its anchor (`#faq`, where every old link lands) and
+// says where the answers are: the plans' page prints them at its foot.
 function Faq() {
-  // Each question an h3 (the section's next level), its answer prose under it; the closing line as before.
   return (
-    <>
-      <p>
-        Your plan, credit balance and billing portal are on your Account page.
-      </p>
-      {GUIDE_FAQ_KEYS.map((key) => {
-        const question = t(`accountFaq.${key}.q`);
-        const answer = t(`accountFaq.${key}.a`, GUIDE_FAQ_VARS);
-        if (!question || !answer) return null;
-        return (
-          <div key={key} className="guide-group">
-            <SubHead>{question}</SubHead>
-            <p>{answer}</p>
-          </div>
-        );
-      })}
-    </>
+    <p>
+      <a href="/pricing">Pricing</a> answers the common questions. Your plan, credit
+      balance and billing portal are on your Account page.
+    </p>
   );
 }
 
@@ -573,7 +512,7 @@ export default function HowToUse() {
     title: voiced ? VOICED_HEADER.title : 'Guide',
     subtitle: (
       <>
-        {voiced ? VOICED_HEADER.subtitleLead : 'The Keeper’s Handbook: keeping a world, day to day. Every rule and catalog is in the '}
+        {voiced ? VOICED_HEADER.subtitleLead : 'Every rule and list is in the '}
         <a href="/compendium">Compendium</a>
         {voiced ? VOICED_HEADER.subtitleTail : '.'}
       </>
@@ -588,14 +527,14 @@ export default function HowToUse() {
         <p className="sg-deck">{header.subtitle}</p>
       </div>
       <SectionNav />
-      {/* The five sections, in the retired tab strip's order — reading order is
+      {/* The sections, in the retired tab strip's order — reading order is
           content, so de-collapsing preserves it exactly (design §3). */}
-      <GuideSection unit="quick" heading="Quick start"><QuickStart /></GuideSection>
-      <GuideSection unit="power" heading="Power user"><PowerUser /></GuideSection>
+      <GuideSection unit="quick"><QuickStart /></GuideSection>
+      <GuideSection unit="power"><PowerUser /></GuideSection>
       {/* PLAIN LAST 3, section 3 (the chair's ruling (iii)): the living world stands whole behind the Realm's door, so it
           is drawn, with its index line and its anchor, only while that door is open (lib/aboutMapping.js isPublished). */}
       {isPublished('living') && (
-      <GuideSection unit="living" heading="The living world">
+      <GuideSection unit="living">
         {/* THE WORD THE GUIDE NEVER SAID (2026-09-18). Everything downstream of
             here — the Realm, the chronicle, advancing time — acts on CANON
             settlements, and the guide described all of it without once naming the
@@ -609,8 +548,8 @@ export default function HowToUse() {
         <LivingWorldTab />
       </GuideSection>
       )}
-      <GuideSection unit="ref" heading="Reference"><Reference /></GuideSection>
-      <GuideSection unit="faq" heading="Frequently asked questions"><Faq /></GuideSection>
+      <GuideSection unit="ref"><Reference /></GuideSection>
+      <GuideSection unit="faq"><Faq /></GuideSection>
       </div>
     </div>
   );
