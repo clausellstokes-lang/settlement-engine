@@ -7,7 +7,7 @@
  * blank brass plate and no room for the old cluster of header controls. So the account lives
  * on the plate (components/AccountMenu.jsx) and credits, Upgrade and Admin moved into its
  * menu, which completes the WAI-ARIA menu-button pattern in the same change:
- *   (a) signed out: the plate is one button named "Sign In", on a parchment slip;
+ *   (a) signed out: the plate is one button named "Sign in", on a parchment slip;
  *   (b) signed in: the plate's name is "Account menu" plus its visible name (WCAG 2.5.3);
  *   (c) the credits row names the balance ("..., N credits remaining") and routes to pricing;
  *   (d) Upgrade shows for the free tier only: locked with the launch pill while purchases are
@@ -27,7 +27,7 @@
  *       menu, which the plate labels; rows are out of the Tab order;
  *   (g) the slip: a signed-in name as written (no capitals, no letter-spacing), its type
  *       stepped down to SLIP_FLOOR before any ellipsis, the full name in a title and the
- *       plate's name; "Sign In" keeps its capitals, carries them as its OWN aria-label,
+ *       plate's name; "Sign in" is written as printed (CURES LOOK 3, (27)), carries its words as its OWN aria-label,
  *       and on a phone sits inside a 44 x 44 plate while the painted slip stays put
  *       (ODQ §934.26 — the slip's sub-floor type is a registered exception, executed in
  *       tests/components/publicChromeFloor.census.test.js);
@@ -74,11 +74,11 @@ function renderPlate(props = {}) {
 const rowNames = () => screen.getAllByRole('menuitem').map((row) => row.getAttribute('aria-label') || row.textContent);
 
 describe('(a) and (b) the plate and its names', () => {
-  test('signed out: one button named "Sign In", its text on the parchment slip', () => {
+  test('signed out: one button named "Sign in", its text on the parchment slip', () => {
     const onSignIn = vi.fn();
     const { container } = render(<AccountMenu layout={layout} isAnon onSignIn={onSignIn} />);
-    const signIn = screen.getByRole('button', { name: 'Sign In' });
-    expect(signIn.textContent).toBe('Sign In');
+    const signIn = screen.getByRole('button', { name: 'Sign in' });
+    expect(signIn.textContent).toBe('Sign in');
     expect(container.querySelectorAll('button').length).toBe(1);
     fireEvent.click(signIn);
     expect(onSignIn).toHaveBeenCalledTimes(1);
@@ -94,8 +94,8 @@ describe('(a) and (b) the plate and its names', () => {
     // it is IDENTICAL to the visible text and WCAG 2.5.3 (Label in Name) still holds —
     // a lower-cased label would have been a second spelling of the same control.
     render(<AccountMenu layout={layout} isAnon onSignIn={vi.fn()} />);
-    const signIn = screen.getByRole('button', { name: 'Sign In' });
-    expect(signIn.getAttribute('aria-label')).toBe('Sign In');
+    const signIn = screen.getByRole('button', { name: 'Sign in' });
+    expect(signIn.getAttribute('aria-label')).toBe('Sign in');
     expect(signIn.getAttribute('aria-label')).toBe(signIn.textContent);
   });
 
@@ -111,7 +111,7 @@ describe('(a) and (b) the plate and its names', () => {
     expect(Number.parseFloat(box.style.height)).toBe(44);
     // The PAINTED slip keeps the painting's own box inside that target — the control grew,
     // the painting did not.
-    const slip = screen.getByRole('button', { name: 'Sign In' }).firstElementChild;
+    const slip = screen.getByRole('button', { name: 'Sign in' }).firstElementChild;
     expect(slip.style.width).toBe(`${phone.hits.slip.w}px`);
     expect(slip.style.pointerEvents).toBe('none');
     unmount();
@@ -369,11 +369,12 @@ describe('(g) the slip shows the signed-in name, readable', () => {
     expect(name.title).toBe('Aldric Thornby');
     expect([name.style.textTransform, name.style.letterSpacing]).toEqual(['none', 'normal']);
     expect(plate.getAttribute('aria-label')).toBe('Account menu, Aldric Thornby');
-    // Signed out keeps its capitals.
+    // Signed out is written as it is printed, no capitals (CURES LOOK 3, unit (27); the chair's words of 10:18 UTC on 2026-12-16).
     cleanup();
     render(<AccountMenu layout={layout} isAnon onSignIn={() => {}} />);
-    const signIn = screen.getByRole('button', { name: 'Sign In' }).firstElementChild;
-    expect(signIn.style.textTransform).toBe('uppercase');
+    const signIn = screen.getByRole('button', { name: 'Sign in' }).firstElementChild;
+    expect(signIn.style.textTransform).toBe('none');
+    expect(signIn.textContent).toBe('Sign in');
   });
 
   test('a name wider than the slip steps its type down before any ellipsis, and a name that fits keeps the full size', () => {

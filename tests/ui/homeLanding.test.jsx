@@ -450,7 +450,7 @@ describe('HomeLanding — scrollable landing', () => {
     // which is the defect this arm pins shut. The attribute IS the choice.
     const reserve = screen.getByTestId('commons-awaiting-gallery');
     expect(reserve.getAttribute('data-reserve')).toBe('curated');
-    expect(screen.queryByRole('heading', { name: 'Founding settlements' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Sample settlements' })).toBeNull();
     // The curated strip's own buttons are the one text unique to the strip; a sample's
     // NAME is not (the owner's 2026-10-30 reorder put Cnocby first, and the fixture town
     // is named elsewhere on the landing), so the absence is read on the buttons.
@@ -459,7 +459,7 @@ describe('HomeLanding — scrollable landing', () => {
     // Settled (empty) — now, and only now, the curated strip is reached for.
     release();
     galleryRows.gate = null;
-    expect(await screen.findByRole('heading', { name: 'Founding settlements' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Sample settlements' })).toBeTruthy();
     expect(screen.queryByTestId('commons-awaiting-gallery')).toBeNull();
   });
 
@@ -489,14 +489,14 @@ describe('HomeLanding — scrollable landing', () => {
     // ...and the curated trio yields to them: the samples are the FALLBACK, not a
     // permanent strip. (queryByRole returns null, so this negative carries its own
     // liveness — the three row names above are asserted present on the same render.)
-    expect(screen.queryByRole('heading', { name: 'Founding settlements' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Sample settlements' })).toBeNull();
   });
 
   test('commons fallback renders the curated Founding Worlds, never invented towns', async () => {
     const { container } = renderLanding();
     await screen.findByText(landing.commons.h2);
     // The Create page's own heading + lead-in travel with the strip (one source).
-    expect(await screen.findByRole('heading', { name: 'Founding settlements' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Sample settlements' })).toBeTruthy();
     // jsdom has no Supabase config → fetchPublicGallery resolves empty → fewer
     // than three real rows → the Create page's curated trio renders instead of
     // the deleted decorative cards. Names come from the DATA module, so this is a
@@ -958,7 +958,7 @@ describe('HomeLanding: the Gallery\'s copy line stands over the published rows a
   test('the curated strip: no paragraph over it', async () => {
     const { container } = renderLanding();
     // anchored: the curated strip is asserted present on this same render
-    expect(await screen.findByRole('heading', { name: 'Founding settlements' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Sample settlements' })).toBeTruthy();
     const commons = container.querySelector('#commons');
     expect(commons.textContent).not.toContain(line);
     // the strip's own teasers stand inside its own section; nothing of the app's stands between the heading and it

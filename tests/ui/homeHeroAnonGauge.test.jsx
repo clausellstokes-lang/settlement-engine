@@ -35,6 +35,7 @@ vi.mock('../../src/components/AnonTierTeaser.jsx', () => ({ default: () => null 
 // (vi.hoisted, because the factory runs before the module body's consts).
 const anonLeft = vi.hoisted(() => ({ full: 1, reroll: 2 }));
 vi.mock('../../src/lib/anonGenCounter.js', () => ({
+  DEFAULT_DAILY_FULL_CAP: 1, // the counter's own cap, read by the hero's free line since CURES LOOK 3, unit (27)
   // At cap is DERIVED from the same two buckets, exactly as the real module
   // derives it (both spent), so the at-cap arm below cannot disagree with the
   // counting arms above about what state the reader is in.
@@ -115,51 +116,55 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
 
   // The line is read straight off the rendered node, so every arm below is the
   // sentence a visitor actually gets, not a registry lookup agreeing with itself.
+  // RE-AIMED BY CURES LOOK 3, unit (27) (the chair's words of 10:18 UTC on 2026-12-16): the free line is one sentence, the
+  // paragraph under the title; fresh, it names the day's allowance by the counter's OWN CAP (here mocked at 1), not by what
+  // is left; once the full run is spent, the re-forges left, their noun inflected.
   const renderedLine = (container) => {
-    const hit = [...container.querySelectorAll('span')]
+    const hit = [...container.querySelectorAll('p')]
       .map((el) => el.textContent)
-      .find((txt) => /^\(.*\)$/.test(txt || ''));
+      .find((txt) => /kept in this browser\.$/.test(txt || ''));
     return hit || '';
   };
 
-  it('a fresh visitor is told one settlement and two rerolls, never "3 of 3"', () => {
+  it('a fresh visitor is told the day\'s allowance, never "3 of 3"', () => {
     const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('(1 free settlement today, plus 2 rerolls)');
+    expect(renderedLine(container)).toBe('No account needed: 1 settlement a day, kept in this browser.');
     // ⛔ THE DEFECT: the sum of the two caps, rendered as one interchangeable
     // allowance. Anchored by the live assertion above, which reads the same node.
     expect(screen.queryByText(/3 of 3 free today/)).toBeNull();
   });
 
-  it('one reroll left reads in the singular', () => {
-    anonLeft.reroll = 1;
-    const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('(1 free settlement today, plus 1 reroll)');
-  });
-
-  // ⛔ THE CAP-RAISE GUARD. The first cut hardcoded the singular noun and the
-  // reroll count into the sentence, so raising DEFAULT_DAILY_FULL_CAP would have
-  // rendered "2 free settlement today" on the funnel's hottest line. Both nouns now
-  // inflect off their own live count, which is what this arm holds: a bucket count
-  // this product has never shipped, rendering correctly anyway.
-  it('a raised full cap inflects BOTH nouns, never "2 free settlement"', () => {
+  it('the number is the counter\'s cap, not what is left of it', () => {
     anonLeft.full = 2;
     anonLeft.reroll = 1;
     const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('(2 free settlements today, plus 1 reroll)');
+    expect(renderedLine(container)).toBe('No account needed: 1 settlement a day, kept in this browser.');
   });
 
-  it('no rerolls left drops the clause rather than saying "0 rerolls"', () => {
-    anonLeft.reroll = 0;
-    const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('(1 free settlement today)');
-  });
-
-  it('the full run spent, rerolls left: the line switches to the rerolls', () => {
+  it('the full run spent, re-forges left: the line counts them, plural', () => {
     anonLeft.full = 0;
     anonLeft.reroll = 2;
     const { container } = renderAnon();
-    expect(renderedLine(container)).toBe(`(${t('hero.v2.sublineRerolls', { rerolls: 2 })})`);
-    expect(screen.queryByText(/free settlement today/)).toBeNull();
+    expect(renderedLine(container)).toBe('2 more forges today, kept in this browser.');
+    expect(screen.queryByText(/a day, kept/)).toBeNull();
+  });
+
+  it('one re-forge left reads in the singular', () => {
+    anonLeft.full = 0;
+    anonLeft.reroll = 1;
+    const { container } = renderAnon();
+    expect(renderedLine(container)).toBe('1 more forge today, kept in this browser.');
+  });
+
+  it('the note: "Sign in" is a link inside "Sign in to choose any size." and opens the sign-in pop-up', () => {
+    storeState.auth = { tier: 'anon', displayName: null };
+    const onSignIn = vi.fn();
+    render(<HomeHero onSignIn={onSignIn} onNavigate={() => {}} />);
+    const link = screen.getByRole('link', { name: 'Sign in' });
+    expect(link.closest('p').textContent).toBe('Sign in to choose any size.');
+    expect(link.getAttribute('href')).toBe('/signin');
+    fireEvent.click(link, { button: 0 });
+    expect(onSignIn).toHaveBeenCalledTimes(1);
   });
 
   // ⛔ BOTH BUCKETS SPENT: the at-cap unlock block renders, and it named the sizes
@@ -186,7 +191,11 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
     // is a sign-in unlock too, so the sentence is composed from THREE facts rather than
     // two. This arm reads the composition, not a copy of the words.
     expect(signInUnlocksClause(), 'the clause lost the customize promise').toContain('to customize');
-    expect(text).toContain(`to unlock ${signInUnlocksClause()}.`);
+    expect(text).toContain(`Sign in to unlock ${signInUnlocksClause()}.`);
+    // the chair's words of 10:18 UTC (unit (27)): no "(free)", no price sentence here, the button "Create account"
+    expect(text).not.toContain('Sign in (free) to unlock');
+    expect(text).not.toMatch(/Keep any dossier/);
+    expect(screen.getByRole('button', { name: 'Create account' })).toBeTruthy();
     // anchored: the spent line and the unlock sentence are both asserted PRESENT on this same render above, so a block that failed to render reds there first
     expect(text).not.toMatch(/thorp through metropolis/);
     // …and the sizes the reader already spent are not sold back to them.

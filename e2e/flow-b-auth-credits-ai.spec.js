@@ -184,7 +184,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
   test('soft-cap "Sign in to continue" also opens AuthModal', async ({ page }) => {
     await seedAnonCapAndRerender(page);
 
-    const ctaBtn = page.getByRole('button', { name: /Sign in to continue|Create free account/i });
+    const ctaBtn = page.getByRole('button', { name: /Sign in to continue|Create (free )?account/i });
     await expect(ctaBtn).toBeVisible();
     await ctaBtn.click();
     await expect(page.getByText('Sign in to save your work', { exact: false })).toBeVisible();

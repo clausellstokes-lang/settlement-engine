@@ -172,11 +172,11 @@ test.describe('production-build browser performance', () => {
      * sub-threshold Event Timing entry as proof that interaction measurement
      * worked. A signed-out visitor's first screen has no size since CURES LOOK 3,
      * unit (27) (its one control is the title, which forges, and the Pricing link,
-     * which leaves): every sample is a press of the hero's own words beneath the
-     * title, which the browser times as any press, and which changes nothing.
+     * which leaves): every sample is a press of the hero's own free line beneath
+     * the title, which the browser times as any press, and which changes nothing.
      */
     await expect(hero.locator('button[data-settlement-size]')).toHaveCount(0);
-    const words = hero.getByText('Every size opens when you sign in.', { exact: true });
+    const words = hero.getByText(/kept in this browser\.$/);
     for (let sample = 0; sample < 3; sample += 1) {
       await words.click();
       await expect(words).toBeVisible();

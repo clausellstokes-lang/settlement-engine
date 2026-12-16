@@ -24,7 +24,7 @@ import { useStore } from '../store/index.js';
 import { t } from '../copy/index.js';
 import { SIGNIN_ADDRESS_MODE, viewToPath } from '../lib/routes.js';
 import {
-  anonAtCap, anonFullRemaining, anonRerollRemaining,
+  anonAtCap, anonFullRemaining, anonRerollRemaining, DEFAULT_DAILY_FULL_CAP,
 } from '../lib/anonGenCounter.js';
 import { Funnel } from '../lib/analytics.js';
 import WelcomeBackCard from './home/WelcomeBackCard.jsx';
@@ -38,7 +38,7 @@ import { recoverFromChunkError } from '../lib/staleDeploy.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { GOLD, INK, BODY, BORDER, sans, serif_, SP, FS, LANDING_MAX } from './theme.js';
 import {
-  ANON_SIZES, SIZE_LADDER, SINGLE_DOSSIER_PRICE, signInUnlocksClause,
+  ANON_SIZES, SIZE_LADDER, signInUnlocksClause,
 } from '../config/tierFacts.js';
 import { TIER_ORDER, POPULATION_RANGES } from '../data/constants.js';
 
@@ -221,15 +221,16 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
   // its increments moves here, and the analytics events are untouched.
   const fullLeft = anonFullRemaining();
   const rerollsLeft = anonRerollRemaining();
-  // Both nouns inflect off their own live count, from the registry's two forms
-  // (copy/index.js t() has no plural helper). Neither number is spelled into a
-  // sentence, so raising either cap can never render "2 free settlement today".
-  const settlements = t(fullLeft === 1 ? 'hero.v2.settlementOne' : 'hero.v2.settlementMany');
-  const rerollWord = t(rerollsLeft === 1 ? 'hero.v2.rerollOne' : 'hero.v2.rerollMany');
+  // THE ONE FREE LINE (CURES LOOK 3, unit (27); the chair's words of 10:18 UTC on 2026-12-16): fresh, the day's allowance, its
+  // number the counter's own cap of full forges (never typed) and its noun from the registry's two forms; once only re-forges are
+  // left, their count, its noun likewise. Neither number is spelled into a sentence.
   const freeTodayLine = fullLeft > 0
-    ? t(rerollsLeft === 0 ? 'hero.v2.sublineNoRerolls' : 'hero.v2.subline',
-      { full: fullLeft, rerolls: rerollsLeft, settlements, rerollWord })
-    : t('hero.v2.sublineRerolls', { rerolls: rerollsLeft });
+    ? t('hero.ctaSubline', { n: DEFAULT_DAILY_FULL_CAP,
+      settlements: t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.settlementOne' : 'hero.v2.settlementMany') })
+    : t('hero.v2.sublineRerolls', { rerolls: rerollsLeft,
+      forges: t(rerollsLeft === 1 ? 'hero.v2.forgeOne' : 'hero.v2.forgeMany') });
+  // The note's "Sign in" is a link inside its sentence: the sentence is split round the link's place.
+  const [noteBefore, noteAfter] = t('hero.note', { signin: '\u0000' }).split('\u0000');
 
   // Tier 8.8 — fire HOMEPAGE_VIEW once per session when the hero
   // mounts. Funnel.homepageView() handles the once-per-session guard
@@ -477,9 +478,9 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
                     carrying it, so the sentence can never promise what the gate
                     refuses. "to customize" is the wizard's own options (§934.34), NOT
                     the Compendium's custom content, which stays premium. */}
-                <b>Sign in (free)</b> to unlock {signInUnlocksClause()}. Keep any
-                dossier&apos;s PDF for {SINGLE_DOSSIER_PRICE}, or export freely with
-                Cartographer.
+                {/* THE CHAIR'S WORDS OF 10:18 UTC on 2026-12-16 (unit (27)): "Sign in" without "(free)", and the price's
+                    sentence leaves this block. */}
+                <b>Sign in</b> to unlock {signInUnlocksClause()}.
               </div>
               <Button
                 type="button"
@@ -488,7 +489,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
                 onClick={() => setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register)}
                 style={{ marginTop: SP.md }}
               >
-                Create free account
+                Create account
               </Button>
             </div>
             <AnonTierTeaser onSignIn={onSignIn} />
@@ -536,34 +537,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
                 margin: `${SP.sm}px auto 0`, fontSize: FS['14'], color: BODY,
                 fontStyle: 'italic',
               }}>
-                {t('hero.ctaSubline')}
-                {' '}
-                <span style={{ opacity: 0.7 }}>
-                  ({freeTodayLine})
-                </span>
-                {/* THE MONEY ROW (the chair's ruling of 2026-12-15): one link to the prices' page, by the site's
-                    own name for it; it promises nothing. The house's page link: the page's address, a plain
-                    click navigates in place, a click with a modifier key is left to the browser. On a phone it
-                    takes the footer's page link's touch floor (44 px), as every control of this screen does. */}
-                {' '}
-                <a
-                  href={viewToPath('pricing')}
-                  onClick={(e) => {
-                    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                    if (typeof onNavigate !== 'function') return;
-                    e.preventDefault();
-                    onNavigate('pricing');
-                  }}
-                  style={{
-                    color: 'inherit', textDecoration: 'underline',
-                    ...(mobile ? {
-                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                      minHeight: 44, minWidth: 44, padding: `0 ${SP.xs}px`,
-                    } : null),
-                  }}
-                >
-                  {t('footer.pricing')}
-                </a>
+                {freeTodayLine}
               </p>
             )}
           </>
@@ -576,7 +550,29 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
           margin: `${SP.lg}px auto 0`, maxWidth: 480,
           fontSize: FS['14'], color: BODY, lineHeight: 1.5,
         }}>
-          {t('hero.note')}
+          {noteBefore}
+          {/* "Sign in" opens the house's sign-in pop-up (the hero's onSignIn) where a plain click lands; the address is the
+              sign-in page's, so a click with a modifier key is left to the browser. A link, so it wears the link's sign. On a
+              phone it takes the page link's touch floor (44 px). */}
+          <a
+            href={viewToPath('signin')}
+            onClick={(e) => {
+              if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              if (typeof onSignIn !== 'function') return;
+              e.preventDefault();
+              onSignIn();
+            }}
+            style={{
+              color: 'inherit', textDecoration: 'underline',
+              ...(mobile ? {
+                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                minHeight: 44, minWidth: 44,
+              } : null),
+            }}
+          >
+            {t('hero.noteSignin')}
+          </a>
+          {noteAfter}
         </p>
       )}
 

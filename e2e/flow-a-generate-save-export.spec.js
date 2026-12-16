@@ -213,7 +213,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
   test('soft cap: after DEFAULT_DAILY_CAP generations, hero swaps to "Sign in to continue"', async ({ page }) => {
     await seedAnonCapAndRerender(page);
 
-    const signInCta = page.getByRole('button', { name: /Sign in to continue|Create free account/i });
+    const signInCta = page.getByRole('button', { name: /Sign in to continue|Create (free )?account/i });
     await expect(signInCta).toBeVisible();
     await expect(page.getByRole('button', { name: /Forge a|Begin a settlement/i })).toHaveCount(0);
   });

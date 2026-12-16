@@ -41,6 +41,7 @@ vi.mock('../../src/lib/analytics.js', () => ({
 }));
 vi.mock('../../src/lib/flags.js', () => ({ flag: vi.fn(() => false) }));
 vi.mock('../../src/lib/anonGenCounter.js', () => ({
+  DEFAULT_DAILY_FULL_CAP: 1, // the counter's own cap, read by the hero's free line since CURES LOOK 3, unit (27)
   anonAtCap: vi.fn(() => false), anonFullRemaining: () => 1, anonRerollRemaining: () => 2,
 }));
 vi.mock('../../src/lib/saves.js', () => ({ saves: { save: vi.fn(() => Promise.resolve()) } }));

@@ -59,7 +59,8 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
 
   // The strip's name on the landing is the one list's word for the thing (the strict pass, unit A, ruled line 31);
   // /create keeps its own until that page's unit rules it.
-  const stripName = onLanding ? 'Founding settlements' : 'Founding Worlds';
+  // 'Sample settlements' since the chair's words of 10:18 UTC on 2026-12-16 (CURES LOOK 3, unit (27)).
+  const stripName = onLanding ? 'Sample settlements' : 'Founding Worlds';
 
   return (
     <section aria-label={onLanding ? stripName : 'Founding worlds'}

@@ -526,7 +526,8 @@ first (a scratch worktree at `d854a3c7`).
 | (49) | (the chair's order of 07:07 UTC) the Account's Profile without its "Save profile" | BUILT `79c78429218aa3b659d84ac55198a86d2ed262c5` (accepted 07:17 UTC) |
 | merge | THE SEVENTH MERGE `828f1782537257e76503406fe31445884ffd9e7e` into the lane | a fast-forward: no conflict |
 | notes | (the chair's order of 09:33 UTC) the notes grow with the paper; their limits and counters | BUILT `2636744d60a283b0bf5f832ec7a49d5b99896228` (accepted 09:57 UTC for the ninth merge, both choices standing) |
-| (27) | (the chair's orders of 10:09 and 10:10 UTC, BUILD) Create's first screen signed out: the title the one gold button; no size, no "Forge a town" | BUILT (this push) |
+| (27) | (the chair's orders of 10:09 and 10:10 UTC, BUILD) Create's first screen signed out: the title the one gold button; no size, no "Forge a town" | BUILT `fa3b4845b04a561f340a39288f54065d40452319` |
+| (27) words | (the chair's words of 10:18 UTC, w1 to w6; w7 a report) | BUILT (this push) |
 | (37)(g) | (the chair's order of 05:19 UTC) after (37) no sub tab shows the hover sign on a dark ground; a launch-ground tab shows it in its own light ink | BUILT `904b1d8753284e87c12fd54fd900d4e30c3a10ee` |
 
 ## UNIT (37)
@@ -734,6 +735,64 @@ the hero with the census guards: every red red on the base case for case (`phone
 was named by token; the copy guards (`localeParity`, `landingClaimsParity`) green. LEFT: the copy key `hero.v2.ctaTemplate` ("Forge a
 {tier}") is read by nothing now; it stays (words are the word pass's).
 
+## UNIT (27), THE SCREEN'S WORDS (w1 to w7)
+
+THE ORDER: the chair's message of 10:18 UTC on 2026-12-16 (ruled on the owner's question of about 10:16 UTC, shown to him old beside
+new); it reached this seat after (27)'s push and is built on it. Words are not fast track: every line below, old beside new. The
+house's typographic apostrophe in `en.js`.
+(w1) Create's first screen, signed out, fresh (`src/copy/en.js` `hero.ctaSubline`; `HomeHero.jsx`): OLD "No account needed. Your
+draft stays in this browser. (1 free settlement today, plus 2 rerolls) Pricing" (three keys and a link). NEW "No account needed: 1
+settlement a day, kept in this browser." ({n} is `DEFAULT_DAILY_FULL_CAP`, the counter's own cap of full forges; the noun from
+`hero.v2.settlementOne`/`settlementMany` by that number). The "Pricing" link leaves the line. Keys gone with their lines:
+`hero.v2.subline`, `hero.v2.sublineNoRerolls`, `hero.v2.rerollOne`, `hero.v2.rerollMany`.
+(w2) Signed out, the full forge spent, re-forges left (`hero.v2.sublineRerolls`): OLD "(Forge again: 2 left today)" after the first
+line. NEW "2 more forges today, kept in this browser." / "1 more forge today, kept in this browser." (new keys `hero.v2.forgeOne`
+"forge", `hero.v2.forgeMany` "forges"), alone in the line.
+(w3) The note (`hero.note`, new `hero.noteSignin`): OLD "Every size opens when you sign in." NEW "Sign in to choose any size.", its
+"Sign in" a link (`<a href="/signin">`, a plain click calls the hero's `onSignIn`, the sign-in pop-up; a click with a modifier key
+the browser's; 44 px touch floor on a phone, as the removed Pricing link had), wearing the link's sign by the house's rule. Shown
+fresh, with re-forges left and at the cap.
+(w4) "Founding settlements" OLD, "Sample settlements" NEW: Create's cards' heading and both their aria-labels
+(`generate/FoundingWorldsCards.jsx`), the landing's strip heading and aria-label (`generate/FoundingWorlds.jsx`, its landing face).
+"Founding Worlds" and "Founding worlds" of the unmounted non-landing face stay (not printed).
+(w5) The header's plaque, signed out (`AccountMenu.jsx`): OLD "SIGN IN" (the text "Sign In" set in capitals by the slip's style), its
+name "Sign In". NEW "Sign in", the slip's capitals taken off for that slip alone (the signed-in name already had none), and its name
+"Sign in", so the name is the printed word letter for letter (§934.26's rule, pinned by `accountMenuRows`), on every page.
+(w6) At the day's cap (signed out; the title stays plain words there, choice (1) of 10:09): OLD "You’ve forged today’s free towns." NEW
+"That’s all for today." (`hero.anonCap.spent`); OLD "Sign in (free) to unlock {clause}. Keep any dossier’s PDF for $2.99, or export
+freely with Cartographer." NEW "Sign in to unlock {clause}." (the clause derived as before; "Sign in" bold as "Sign in (free)" was;
+the price's sentence gone from this block); OLD button "Create free account" NEW "Create account" (same press, create account).
+SEEN, NOT CHANGED (not among the ruled lines): the teaser beneath at the cap (`AnonTierTeaser.jsx`, "What a free account unlocks")
+still prints two buttons "Sign in (free)"; the registry twins `hero.anonCap.signin`/`unlockTpl` and `hero.capUnlock.*` (not
+rendered by this block) and `hero.v2.ctaTemplate` (now read by nothing) stay.
+(w7) REPORT ONLY: after the first forge, the draft's re-forge control is "Forge again" (`generate/WizardOutputToolbar.jsx`
+`ForgeAgain`), drawn by the bookmark's Actions as a plain line (`organic/DraftActions.jsx`, at the desk in the box beside the sheet,
+on a phone in the docked row's "Actions" menu); it prints "Forge again" ("Forging…" while running) and its title "The same settings,
+a new draft. The current draft is discarded."; IT SHOWS NO COUNT of the re-forges left. The count is printed only on Create's first
+screen (w2), which the visitor sees after "New Draft"/"Start over".
+MEASURED in the e2e mode at 1440 and 390: fresh, re-forges left (1) and at the cap, each line as above; the header's slip "Sign in";
+the note's "Sign in" opens the pop-up over Create (the address unchanged); the landing's strip heading "Sample settlements" (1440).
+Pictures: `pictures/u27w-fresh-1440.png`, `pictures/u27w-fresh-390.png` (the header and the screen), `pictures/u27w-cap-1440.png`,
+`pictures/u27w-cap-390.png`.
+PINS MOVED WITH THEIR LINES (signed by the seat, N-96 (a) and (c)): `homeHeroAnonGauge` (the free line's five cases become four of the
+new lines and one of the note's link; the cap case reads "Sign in to unlock", no "(free)", no price, "Create account");
+`homeHeroPricingLink` (the money row's case becomes: no link in the free line, no Pricing link in the hero, the note's "Sign in" the
+one link, plain click in place, modified click the browser's; a member: no link); `signInUnlocks` (the spent line names no size, the
+anonymous one included: its "names the anon sizes" loop re-aimed to "names none"); `accountMenuRows` (4 places: "Sign in", its name,
+no capitals) and `arrowHeader` (3: "Sign in"); `createFirstScreen.guards` (2) and `homeLanding` (5): "Sample settlements". THE COUNTER'S
+CAP IN 13 MOCKS: each test's mock of `lib/anonGenCounter.js` that renders the hero gains `DEFAULT_DAILY_FULL_CAP: 1` (the module's own
+value), or the mock throws on the hero's new read: `dossierRegenerateRefusal`, `silentRefusalSurfaces`, `refusalSaysItOnce`,
+`createFirstGaugeAlternates`, `homeHeroEngineRefusal`, `homeHeroStaleDeploy`, `homeHeroStageBackdrop`, `homeHeroGaugeOneRow`,
+`wizard.smoke`, `homeHeroInstantOrigin`, `generateWizard.smoke`, `homeHeroAnonGauge`, `homeHeroPricingLink`. E2E: `arrow-header` (2:
+the header's names, the plate found by "Sign in"), `create-first-screen` (the plate "Sign in"), `engine-remote-flagged` (the region
+"Sample settlements"), `signin-one-container` (3: "Create account"), `flow-a` and `flow-b` (the cap's button by "Create (free )?account"),
+`generator-performance` (its samples on the free line, as the note now holds a link).
+RAN: unit, the 73 files naming these lines or the counter: 1,105 of 1,167 run (35 skipped by their files), the 27 red EQUAL to (27)'s
+tip `fa3b4845` case for case. E2E here: `flow-a`, `blot-hover-wave`, `arrow-header`, `create-first-screen` 32 passed, 4 skipped, 4 red
+all red alike on `fa3b4845` (flow-a's subtitle case; arrow-header's Compendium return; create-first-screen's member gauge at 390 and
+360); `signin-one-container`'s three cap and forge cases 3 of 3 (configured server). NOT RUN here: `engine-remote-flagged` (the
+flagged server) and `generator-performance` (the production server).
+
 ## TO FIX AFTERWARDS (CURES LOOK 3)
 
 1. `tests/ui/lookChromeIndexTabs.test.jsx` (3), `organicSamples` (1), `lookPanelsEditStack` (1), `lookPanelsFoldMarks` (1),
@@ -763,6 +822,12 @@ worktrees outside the repository, the measuring scripts) is not committed and no
     600 and 640 px wide the button's words stand at 28 px, where a plain title would stand at 32.
 14. (27) The performance guard's three presses fall on the hero's own words beneath the title (no control there now changes nothing).
 
+15. (27 words) The header's plate is NAMED "Sign in" as it prints, not kept "Sign In": §934.26 pins the name to the printed word.
+16. (27 words) The note's "Sign in" is an `<a>` to `/signin` whose plain click opens the pop-up in place (the removed Pricing link's
+    form), not a button drawn as words.
+17. (27 words) The cap's "Sign in" stays bold as "Sign in (free)" was.
+18. (27 words) The cap's count {n} is the counter's constant, so the hero's tests' mocks of the counter carry it (13 files).
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole (CURES LOOK 1's part, then CURES LOOK
@@ -778,7 +843,7 @@ worktrees outside the repository, the measuring scripts) is not committed and no
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED, HOLDING by the chair's word of 09:57 UTC; change nothing until the chair writes): (37), 2c, (42), (37)(g), 2d, (49), the notes' unit and (27) BUILT, the seventh merge merged (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
+2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED, HOLDING by the chair's word of 09:57 UTC; change nothing until the chair writes): (37), 2c, (42), (37)(g), 2d, (49), the notes' unit, (27) and its words BUILT, the seventh merge merged (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
    bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
    MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
    say so and build nothing; else the list's visible height holds whole lines only and its foot fades into the paper when more lies

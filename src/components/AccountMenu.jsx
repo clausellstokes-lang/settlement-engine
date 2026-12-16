@@ -9,8 +9,8 @@
  * carries status. The control itself is the whole plate (a transparent components/nav/
  * ArrowControl), so the target stays as large as the brass.
  *
- *   - Signed out: the slip reads "Sign In" in capitals (the control's accessible name,
- *     unchanged) and opens the sign-in modal. The rule is GOLD_TXT.
+ *   - Signed out: the slip reads "Sign in" as written, no capitals (the chair's words of 10:18 UTC on 2026-12-16, CURES LOOK 3,
+ *     unit (27)), and the control's accessible name is the same "Sign in"; it opens the sign-in modal. The rule is GOLD_TXT.
  *   - Signed in: the slip shows the display name (or "Developer" / "Account") as written, no
  *     capitals and no letter-spacing, and the control opens this menu. A name wider than the
  *     slip first steps its type down, half a pixel at a time, to SLIP_FLOOR; only a name
@@ -301,10 +301,10 @@ export default function AccountMenu({
             text node — every other one (home, each painted word, the signed-in plate)
             carries an explicit label — so a slip that was ever hidden, replaced by a
             mark, or shrunk out of the accessibility tree would leave an anonymous
-            button. The label is the painting's own capitals, so it is IDENTICAL to the
-            visible text and WCAG 2.5.3 (Label in Name) holds exactly as before. */}
-        <ArrowControl rect={control} glow={glow} paintedH={layout.bandPx} aria-label="Sign In" onClick={onSignIn}>
-          <span style={slipStyle}>Sign In</span>
+            button. The label is the visible words, letter for letter ("Sign in"), so WCAG 2.5.3 (Label
+            in Name) holds exactly as before. */}
+        <ArrowControl rect={control} glow={glow} paintedH={layout.bandPx} aria-label="Sign in" onClick={onSignIn}>
+          <span style={{ ...slipStyle, textTransform: 'none' }}>Sign in</span>
         </ArrowControl>
       </div>
     );

@@ -72,8 +72,12 @@ export const en = Object.freeze({
     // draft is persisted device-locally while nobody is signed in, so a refresh or
     // a later visit in the same browser finds it (store/persistProjection.js). The
     // sibling `note` below carries the sign-in step, so this line does not have to.
-    ctaSubline: 'No account needed. Your draft stays in this browser.',
-    note:       'Every size opens when you sign in.',
+    // THE SCREEN'S WORDS RULED BY THE CHAIR ON THE OWNER'S QUESTION (CURES LOOK 3, unit (27), 10:18 UTC on 2026-12-16): the fresh
+    // line names the day's allowance ({n}, the counter's own cap of full forges, never typed; the noun from v2's two forms); the
+    // note's {signin} is drawn as a link that opens the sign-in pop-up (HomeHero splits the sentence round it).
+    ctaSubline: 'No account needed: {n} {settlements} a day, kept in this browser.',
+    note:       '{signin} to choose any size.',
+    noteSignin: 'Sign in',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
       headline:     'Forge a settlement',
@@ -97,13 +101,11 @@ export const en = Object.freeze({
       // else), so the two nouns are two forms each, chosen by the caller and
       // interpolated: the words stay in the registry where a translator can reach
       // them, and no number is written into a sentence.
-      subline:          '{full} free {settlements} today, plus {rerolls} {rerollWord}',
-      sublineNoRerolls: '{full} free {settlements} today',
-      sublineRerolls:   'Forge again: {rerolls} left today',
+      sublineRerolls:   '{rerolls} more {forges} today, kept in this browser.',
       settlementOne:    'settlement',
       settlementMany:   'settlements',
-      rerollOne:        'reroll',
-      rerollMany:       'rerolls',
+      forgeOne:         'forge',
+      forgeMany:        'forges',
     },
     // ── Anonymous cap framed as an unlock ───────────────────────────────
     // ⛔ THE UNLOCK NAMED SIZES THE READER ALREADY HAD, AND THEN TOO FEW. The first
@@ -127,7 +129,7 @@ export const en = Object.freeze({
     // template carries a {signin} placeholder where that bold span renders.
     anonCap: {
       signin:    'Sign in (free)',
-      spent:     'You’ve forged today’s free towns.',
+      spent:     'That’s all for today.',
       // ⛔ THE SIZES ARE INTERPOLATED, NEVER TYPED (the owner, 2026-09-19). This twin
       // said "city and metropolis" and so did the sentence that renders (HomeHero) —
       // both owed the reader a THORPE as well, since the anonymous sizes are the three
