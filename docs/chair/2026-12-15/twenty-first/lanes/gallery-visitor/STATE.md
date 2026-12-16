@@ -457,6 +457,52 @@ collection's notice and asks for no listing"; `tests/lib/galleryHubs.test.js` "+
 CHOICES MADE, FOR STRIKING: 37. the old unmounted card keeps its file without the badge (deleting it would delete two test files);
 38. the old address keeps its route so it reaches the unknown-collection notice rather than a missing settlement.
 
+## (52) AND (53): THE MAKER AND THE COMMUNITY TAB (the chair's orders of 07:34, 07:48, 08:11 and 08:17 UTC on 2026-12-16; the
+owner's design of about 07:45 UTC)
+
+(52)'s form, the second dark bar (pushed at `3b84bdd9`), was struck by the owner's new design (the chair's hold of 07:48); its
+revert is this commit. (50)'s two faults are moot: the lower sheet is gone.
+
+THE SERVER (security class, red first): `supabase/migrations/220_gallery_maker_identity.sql`, NEVER APPLIED (the owner's hand):
+`get_gallery_dossier` is 217's body verbatim with one column more, `maker_name`, the maker's public name only when the maker opted in
+to a public identity, else null; dropped and created again (its result widens), its grants as 204 left them; nothing else granted
+or changed. NEW `tests/security/galleryMakerIdentity.pglite.test.js` (the whole chain, read as anon): 4 red without 220, 7 green
+with it (the name when opted in; none when not; only the public name; nothing that is the account's id or its sign-in address in
+the dossier read or in "From the maker"'s read; never the account's display name in either). A choice with the owner, by message.
+THE CLIENT: `src/lib/publicIdentity.js` `listedMakerOf` (the served name through `publicIdentityOf`); `src/lib/gallery.js` the listed
+dossier's `maker` from `maker_name` alone (the party link none), and "From the maker"'s rows cut once by the dossier's door (cut
+twice, each lost its address). NEW `tests/ui/galleryListedMaker.test.js`: 4 red on `50c57f88`, 4 green.
+THE PAGE: the lower sheet goes, with the box's "Comments" tail. "Community" is the dossier's last main tab, on a listed settlement's
+page alone (`OutputContainer.jsx`: the host's pages, `rail.visit.community`; no other page hands any), its pages "Description",
+"Comments" ("Readers say", then the comments; the comments' file untouched) and "From the maker" (the Gallery's own cards,
+`GalleryListCard`, two across at the desk, one at a phone; they print no maker's name), each only with something to show. The
+bookmark list follows the open page (`SectionList` `few`, a part naming itself by `data-lk-mark`). The bar's right end: "by", the
+public name in the bar's gold serif and `PublicAvatar` in its gold ring (its letter circle until (54)), the facts line beneath with
+"N comments", a link that opens Community at Comments (`DossierBar` `visit.maker`, `visit.openTab`). At a phone a row of five main
+tabs scrolls sideways and fades at the edge that holds more, and brings the chosen tab into view (`Devices.jsx` `IndexTabs`,
+`organicDevices.css`); a row of four is as it was. The group is not one of the dossier's declared groups (`TAB_GROUPS` unchanged):
+it stands only where a host hands its pages, and its pages are drawn ahead of the settlement tabs' switch.
+PICTURES (`pictures-53/`, 30 JPEG, signed out, a mocked backend): at 1440 and 390, the top and Community at each page, for a maker with a
+consented name (`named-`), with none (`noname-`), a settlement with no description (`nodesc-`) and one with no other listed
+settlements (`noothers-`); and the bar's "1 comment" pressed (`link-`). The Account's line is not in them: it changes with (54).
+MEASURED: the bookmark list and the phone's "Jump to" read Top, Description / Top, Readers say, Comments / Top, From the maker on
+each page; the press of "1 comment" chooses Community and Comments and brings the tabs under the site's header at both widths.
+GATES: the four guards above green; `galleryVisitorGuarantee` 21 of 21; the security folder 2 red of 2945, the join's own
+(houseDescReadCensus pinned total, playerFilesAtRest (f)), red on the base too; the wide folders' reds (ui, components, design,
+lint, lib, hooks, copy, build: 89 files) re-run on `50c57f88`'s sources: the same reds, none of this unit's.
+PINS, old beside new: `tests/ui/galleryVisitorGuarantee.test.jsx`: the bar's end ['shared Mar 4, 2026', '4.3k views'] became [..,
+'7 comments']; '"Jump to" ends with "Comments"' and '(50) (b) the box's column holds the lower sheet' became '(53) no lower sheet and
+no "Comments" tail ...'; 'one sheet under the dossier' became '(53) the Description page ...'; V4's case and (48)'s read the Community
+pages for the sheet; NEW (53) cases (the maker at the bar; a page with nothing to show not handed; "From the maker"'s cards; the
+Comments page's parts) and the (52) case re-aimed: no name shows for a maker who has not opted in. Ten red on `50c57f88`.
+`tests/security/hiddenPowerAnyCase.pglite.test.js`: its byte-equal read sets aside one key more, `maker_name` (was: published_at,
+updated_at, author_name, id, public_slug), for the chair's signature.
+CHOICES MADE, FOR STRIKING: 40. "Description" and "From the maker" print a section head of the page's own above their matter;
+41. a card's "Like" in "From the maker" opens that settlement (its like is pressed on its own page); 42. the phone's row of five keeps
+the desk's own spacing; 43. `GalleryMoreByCreator.jsx` keeps its file, mounted nowhere (four test files mock it); 44. the box's
+`tail` and `after` stay in `SectionList` and `DossierRail`, handed by no page; 45. the bar's "N comments" brings the index of tabs
+6rem under the window's head (the comments' own room).
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
@@ -467,8 +513,10 @@ strike (18 to 20 went with V4).
 
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
-2. Nothing is ordered. Build only what a chair's message orders, one unit and one push each, on this lane's tip.
-3. On the owner's list, his alone: migrations 218 and 219 applied by his hands before the deploy, once merged; only then
+2. (54), the maker's picture, is ordered (the chair's 08:11 order, (3)): build it next, in migration 220 while unmerged (else 221),
+   with its red-first cases in `tests/security/galleryMakerIdentity.pglite.test.js`; the Account line of (52)(e) changes in its commit.
+   Otherwise build only what a chair's message orders, one unit and one push each, on this lane's tip.
+3. On the owner's list, his alone: migrations 218, 219 and 220 applied by his hands before the deploy, once merged; only then
    `GALLERY_COMMENT_VOTES_ON` (src/config/galleryCommentVotes.js) turned to `true` by its one line.
 4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair,
    the full sha COPIED from `git rev-parse HEAD`, never retyped; end the turn after each push.
