@@ -13,8 +13,39 @@ the four lines, then the cure, the hosted file's `TEMPLATES` words alone changin
 `src/lib/routes.js` in both copies, and no long dash in any mail (a colon where it stood); (3) seven mails in scope,
 `ops_error_alert` out of the pass but under the parity case. The measure's facts stand in the table's head.
 
-`TABLE.md` beside this file: 49 rows; KEPT 26, REWRITTEN 5, GONE 1, HELD 17 (16 held kinds drafted, unbuilt; one out
-of the pass). Part two's two lines apart.
+`TABLE.md` beside this file: 49 rows; KEPT 23, REWRITTEN 8, GONE 1, HELD 17 (16 held kinds drafted, unbuilt; one out
+of the pass). The second pen's 22 marks answered in the table (18 taken, 1 in part, 3 kept with reasons).
+
+PART ONE BUILT (the build commit after `2213c9c02178ec5d01fda162bccdb5435f6e12e4`, the parity case pushed red first):
+rows 1, 3, 10, 15, 31, 32, 35 in both copies; rows 11 and 21 (links) and the two long dashes (Founder, ops alert) in
+the hosted copy. Old beside new, every changed line a reader sees:
+- welcome subject: "Welcome to SettlementForge" / "Your SettlementForge account is ready"
+- welcome: "Your SettlementForge account is live." / (gone, with its blank line)
+- save: "{settlementName} ({tier}) is saved in your Library:" / "{settlementName} ({tier}) is in your Library:"
+- export: "Your {settlementName} ({tier}) dossier export is ready." / "{settlementName} ({tier}) is exported as a dossier."
+- cap_warning: "Hello," / "Hello there,"
+- cap_warning: "You have reached today's limit without an account ({capUsed} of {capTotal})." / "Without an account, you
+  have used {capUsed} of today's {capTotal} forges."
+- cap_warning: "Sign in: https://settlementforge.com/?view=signin" / "Sign in: https://settlementforge.com/signin"
+- hosted copy only: the save and low-credits links `/?view=settlements`, `/?view=pricing` / `/settlements`, `/pricing`;
+  the Founder line's and the ops alert's long dash / a colon (as the template already printed).
+No placeholder added, removed or renamed. Words of the seven mails: 249 before, 246 after.
+A changed mail reaches a reader only at the owner's next deploy of the hosted functions.
+
+FOR THE CHAIR: the ops alert's sign-off still opens with a long dash ("[long dash] SettlementForge ops") in both copies;
+the ruling moved its one line alone, so it stands. Row 34 ("A free account has no daily limit.") is NOT PROVEN from the
+code this seat may read: held, unchanged.
+
+TESTS, by name, green at the build: `tests/lib/emailTemplates.test.js` (the parity case included),
+`tests/lib/retentionWarningEmail.test.js`, `tests/edgeFunctions/retentionWarningPlaceholders.contract.test.js`,
+`tests/config/tierFacts.contract.test.js`, `tests/lib/ticketEmailLifecycle.test.js`, `tests/lib/routes.test.js`,
+`tests/lint/appVoice.walker.test.js`: 7 files, 97 tests.
+
+TO FIX AFTERWARDS (reds not this seat's, read on this lane's base tree): `tests/lint/negativeAssertionAnchor.walker.test.js`
+("no NEW un-anchored negative assertion", 31 rows, none in a file of this seat);
+`tests/lint/contractTestAntiVacuity.walker.test.js` (Rule 2, `tests/security/simulationRailReadsThePage.test.jsx`).
+
+SIGNED BY THE SEAT (N-96): none. The parity case is a new case, not a moved pin.
 
 ## RESUME PLAN (for a successor on another account)
 

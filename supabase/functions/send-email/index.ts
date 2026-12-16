@@ -56,11 +56,9 @@ function corsHeadersFor(req: Request): Record<string, string> {
 // ── Templates (kept in sync with src/lib/emailTemplates.js) ─────────────────
 const TEMPLATES: Record<string, { subject: string; text: string }> = {
   welcome: {
-    subject: "Welcome to SettlementForge",
+    subject: "Your SettlementForge account is ready",
     text: [
       "Hello {displayName},",
-      "",
-      "Your SettlementForge account is live.",
       "",
       "  • The free plan holds three saves. Cartographer has unlimited saves.",
       "",
@@ -77,9 +75,9 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
     text: [
       "Hello {displayName},",
       "",
-      "{settlementName} ({tier}) is saved in your Library:",
+      "{settlementName} ({tier}) is in your Library:",
       "",
-      "  https://settlementforge.com/?view=settlements",
+      "  https://settlementforge.com/settlements",
       "",
       "SettlementForge",
     ].join("\n"),
@@ -89,7 +87,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
     text: [
       "Hello {displayName},",
       "",
-      "Your {settlementName} ({tier}) dossier export is ready.",
+      "{settlementName} ({tier}) is exported as a dossier.",
       "",
       "SettlementForge",
     ].join("\n"),
@@ -104,7 +102,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
       "daily-life pass costs {dailyLifeCost}.",
       "",
       "Top up here:",
-      "  https://settlementforge.com/?view=pricing",
+      "  https://settlementforge.com/pricing",
       "",
       "Reminder: settlements themselves never use credits; only the",
       "optional narrative refinement layer does.",
@@ -119,7 +117,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
       "",
       "You are one of the first 30 supporters.",
       "",
-      "Your Founder Lifetime seat is permanent — Cartographer-tier",
+      "Your Founder Lifetime seat is permanent: Cartographer-tier",
       "access, unlimited saves, all current and future expansion packs.",
       "You also get the Founder badge on every dossier you publish.",
       "",
@@ -129,14 +127,14 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
   cap_warning: {
     subject: "Daily limit reached",
     text: [
-      "Hello,",
+      "Hello there,",
       "",
-      "You have reached today's limit without an account ({capUsed} of {capTotal}).",
+      "Without an account, you have used {capUsed} of today's {capTotal} forges.",
       "The limit resets at midnight, your local time.",
       "",
       "A free account has no daily limit.",
       "",
-      "Sign in: https://settlementforge.com/?view=signin",
+      "Sign in: https://settlementforge.com/signin",
       "",
       "SettlementForge",
     ].join("\n"),
@@ -175,7 +173,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
       "Client error alert.",
       "",
       "In the last {windowMinutes} minutes SettlementForge saw",
-      "{distinctSignatures} distinct crash signature(s) — over the alert",
+      "{distinctSignatures} distinct crash signature(s): over the alert",
       "threshold of {threshold}.",
       "",
       "Open the admin panel → Client Errors for the grouped signatures,",
