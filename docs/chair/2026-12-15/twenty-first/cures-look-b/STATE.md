@@ -42,6 +42,7 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (60) | THE FOUNDERS' HALL REDESIGNED IN THE HOUSE LOOK (the chair's 11:18 UTC message; the owner: "The founders hall needs to be redesigned"); no word changes | BUILT (this push), pictures sent to the chair first |
 | (60a) | (the chair's cure of 11:25 UTC, striking CHOICE 24) the letter's two fields start at two rows and grow with their text as the house's notes field grows; no resize handle | BUILT (this push) |
 | (64) | "Buy this dossier" hidden for release, its code kept (the chair's message of 11:32 UTC, the owner's word of about 11:31 UTC); two Pricing lines ruled | BUILT (this push); its two Pricing lines to be read whole by the chair before they join |
+| (65) | THE PAPER ENDS WITH ITS TEXT on every wash page (the chair's message of 11:39 UTC, the owner's word of about 11:37 UTC); nothing of the sheet under the footer's edge (11:49 UTC) | BUILT (this push). (64) was pushed before these orders reached this seat; the chair's order of work ((65) before (64)) was not met in time |
 | (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | BUILT (this push) |
 | (62) | the Account's picture a circle (the upload and the letter standing in for it) | BUILT (this push) |
 | (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | BUILT (this push) |
@@ -310,6 +311,36 @@ word, id, name and handler unchanged. Pictures, signed in, the letter open, empt
 `pictures/60a-letter-empty-1440-old-new.webp`, `-390-`, `pictures/60a-letter-typed-1440-old-new.webp`, `-390-` (old is the
 tip before this unit; a focused field shows the house's focus ring).
 
+## UNIT (65), THE PAPER ENDS WITH ITS TEXT (CURES LOOK B 3; the chair's messages of 11:39 and 11:49 UTC)
+
+THE CAUSE: the paper is `main#main-content::before`, spanning main; main is held at least the window's height by the route's
+floor (`src/index.css` `.app-route-main` min-height, a guard against a shift while a page's chunk loads), so a short page's
+paper ran on to the footer. THE MECHANISM CHOSEN (the chair's second): at the desk (601 px and up), under the wash, a
+settlement's page apart, the paper is drawn on the page's grammar root (`.sg`, the outermost) by the same rule and the same
+seeded mask, so it ends the sheet's own foot room below the last line; main keeps its floor, so the footer still stands at
+the window's foot and the painting shows between (`src/styles/siteWash.css`, this seat's section at the foot). The first
+mechanism (main stops growing, the footer pushed down) was tried and refused by the route's floor, which this unit does not
+touch. A page taller than the window ends where it did. THE PHONE (iii): measured, the ground below a phone's head painting
+is the paper's own tone, so a paper ending there leaves only a faint seam (`pictures/65-purchase-result-390-*`, first try);
+CHOSEN: the paper's tone runs on to the footer at a phone, as today.
+
+THE MEASURES (iv), every wash page at 1440x900 and 390x844, scrolled to the end, before (`bda52a6e`) and after, in px: the
+last line's foot (text, control or picture, hidden folds left out), the paper's foot, the gap between, and the gap between
+the last line and the highest point of the footer's torn edge (its strip above the footer's box): whole in
+`pictures/65-measures.txt`. AT 1440, AFTER: every gap 152 to 188 (the sheet's own foot room); the five that overran were
+the Library with a save (320 to 163), the Account's Profile (224 to 153), Messages (241 to 152), the First Hundred (225 to
+170) and the purchase's result (355 to 167). THE FOOTER'S EDGE: the sheet's last line clears it on every page at both widths
+(least 161 at 1440, 118 at 390; the Hall with its letter open 179 and 137). The overlap seen in `60a-letter-*` is the
+desk's footer standing pinned at the window's foot while the page is mid-scroll (it is sticky at 1024 px and up); scrolled
+to the end, "Send the letter" stands 179 px above the edge. The pinned footer is not this unit's and is unchanged. AT 390:
+unchanged by choice (the short pages' tone runs on: the First Hundred 254, the purchase's result 434, the Gallery with no
+results 300, the Library with a save 352). NO PAGE AT THE DESK OVERRUNS ITS TEXT AFTER; NONE SITS UNDER THE EDGE.
+
+THE TESTS (v): the 12 files that name the wash, the shell's main or the bottom bar, run by name: 2 red on the base alike, none
+new. Pictures, old (`bda52a6e`) beside new: `pictures/65-purchase-result-1440-old-new.webp`, `65-account-messages-1440-*`,
+`65-account-profile-1440-*`, `65-first-hundred-1440-*`, `65-library-saves-1440-*`, and at 390 `65-purchase-result-390-*`,
+`65-gallery-390-*` (unchanged, by the choice above).
+
 ## UNIT (61), THE LIBRARY'S UPGRADE BEFORE LAUNCH (CURES LOOK B 3)
 
 `src/components/settlements/SaveQuotaMeter.jsx`: while purchases are closed (`purchasesOpen()`, lib/launchGate.js) the
@@ -439,6 +470,9 @@ beside the save; unchanged), `pictures/64-saved-read-free-*` (read mode: "Export
 
 25. (61) the Upgrade is hidden only while purchases are closed (the only state in which it wore the launch mark); after
     launch it returns, as the order's words name the purple control with its mark.
+
+26. (65) the mechanism: the paper on the sheet's grammar root at the desk, the route's floor untouched.
+27. (65) the phone: the paper's tone runs on to the footer, as today (the faint seam of the alternative named above).
 
 ## SIGNED BY THE SEAT (N-96)
 
