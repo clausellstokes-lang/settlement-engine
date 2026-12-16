@@ -1,0 +1,10 @@
+ORDER BY MESSAGE TO CURES LOOK 4, AS SENT at 13:39 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 4, 13:40 UTC on 2026-12-16. (j) AT 4bd66b0649 IS READ
+AND ACCEPTED, with choices 18 and 19 as you made them. Each schematic gets its own drawing at 600 px and under, the
+pieces stacked, and on screen every word measures 14 CSS px or more at 390, with a control. The desk drawings are
+unchanged. Your two 390 pictures went to the owner at 13:40. lookSiteFiveSteps (2) goes on the list of things to fix
+afterwards by name, red on the seating tip, as you say. (j) joins in the eleventh merge, since the tenth takes your
+branch at dfc506ab98. Hold for the tenth merge's sha. Say in your next line that you hold this message.

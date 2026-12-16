@@ -3775,3 +3775,119 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     and the makers' picture storage are hosting, his; last, PR 75. (6) THE STOP at the meter's line: every builder
     pushes what passes, says its tip and keeps its RESUME PLAN; the next chair, on another account, seats successors
     from those plans.
+
+- **X-20 THE TENTH MERGE STOPPED AT ITS SECURITY RUN AND MADE AGAIN WITHOUT THE SHARE MODEL'S MERGE; THE GALLERY MAKER
+  SUITE'S SETUP CURED; EVERY PAGE OF THE NINTH SHOWN TO HIM; THE SHARE PANEL ACCEPTED; THE ELEVENTH'S OVERLAPS RULED
+  IN ADVANCE (written 15:16 UTC on 2026-12-16).**
+  - 1. HIS WORDS SINCE X-19 (his last before them, 12:58 UTC, is X-19's), letter for letter:
+    - About 14:16 UTC: "So now as this is finally all coming together what are your exhaustive complete holistic
+      objective thoughts on the websites design, language, branding guidelines and writing style?"
+    - About 14:27 UTC: "Can you give me screenshots of all the pages so far?"
+    Said to him, in plain words:
+    - (a) At 13:40 UTC, About's two diagrams on a phone, two pictures taken on the builder's branch and named so: the
+      pieces now stack top to bottom and every word reads at 14 px or more (before, about 6 px); the desk drawing is
+      unchanged.
+    - (b) At 13:41 UTC, that the merger had met one overlap in a Gallery file, that it was ruled, and that the merger
+      carries on.
+    - (c) In answer to his first, the chair's whole reading of the design, the words, the house style and the voice:
+      the identity is real and fits the product, and what is left is consistency, not concept. Measured on the ninth
+      merge: the gold main button against the paper at 3.21 to 1 and dark words on the gold at about 4.9 to 1, both
+      passing with little margin; sheet titles in Lora on Create, About, Pricing, the Compendium and the Gallery, the
+      older serif kept on Home and on a settlement's own title by the chair's ruling; one object under three names
+      (settlement, town, dossier); the share settings the densest place left. The recommendation: the cures builder
+      after the tenth takes one serif on every sheet title, the look reds, and a picture of every page at desk and
+      phone width.
+    - (d) At 14:41 UTC, in answer to his second, pictures of every page on the ninth merge (54 pages on desk and on
+      phone, in seven sheets; the Gallery's listings and comments answered inside the page), faults first: eleven
+      already cured in the tenth, each named (the signed-out reroll line, Buy this dossier, the Library's upgrade, the
+      square picture, the paper's height, the Founders' Hall and the after-purchase page, the Notes tab on a shared
+      page, the not-found pages, the open menu on a phone, the DM Screen, About's 11 px labels); three not yet (the
+      Guide's first step, ordered at 14:42; replies under comments, which the chair then said join in the eleventh,
+      WRONGLY: they are the tenth's merge 1 (community-replies a354de8a), corrected to the owner at about 15:12 UTC; a
+      new account's empty Library in the older serif at 13 px, for the cures builder). Three of the chair's own words
+      corrected by name: Pricing's Subscribe is a purple blot, by his ruling of 15 December; the same red also marks
+      the Compendium's section names and "Governed by"; the Account's titles are in Lora. Three choices for him to
+      strike: (a) those red labels in sepia; (b) the Roadmap's status tags without boxes; (c) the two sign-in pages
+      kept as the sign-in he kept.
+    - (e) At 15:00 UTC, that the tenth merge is being made again without the share settings' database change and is
+      expected about 16:30 UTC; and that the Gallery page's builder is curing the test that clashed, which the chair
+      reads whole before it joins the eleventh.
+    - (f) At 15:04 UTC, that the merger's new push holds only its notes upon the ninth, naming the stop by the test's
+      label alone, so nothing on the site changed; and that the usage meter read 92 (91 at 13:43 UTC), room past the
+      tenth's expected push.
+    - (g) At 15:10 UTC, that the Gallery page builder's test fix was checked and accepted.
+    - (h) At about 15:12 UTC, a correction of the chair's own words of 14:41 by name: replies under comments do not
+      wait for the eleventh merge; they are the tenth's first merge and show in its pictures.
+    - (i) At 15:14 UTC, that the eleventh merge's two overlaps are decided in advance and its order is written, to go
+      once the tenth lands.
+  - 2. THE ORDERS OF 13:39 TO 15:30 UTC (the security-class acceptances and the share model's rulings kept privately,
+    as ruled).
+    - (a) 13:39 UTC, FIFTH JOIN 15: its stop at merge 11 RULED, by message alone (the visitor's page is security class
+      by guarantee): its proposed resolution signed, nothing else changed.
+    - (b) 13:39 UTC, CURES LOOK 4: (j) READ AND ACCEPTED at `4bd66b0649a1`: About's two diagrams drawn again for a
+      phone, stacked top to bottom at 600 px and under, every word at 14 CSS px or more at 390, with a browser test
+      and its control. It joins in the eleventh, since the tenth takes this branch at `dfc506ab98`.
+    - (c) 13:45 UTC, SHARE MODEL 2: its words commit `d53dc31412` READ WHOLE AND ACCEPTED, by message alone (the share
+      model), with its STATE at `d86d3ddb2e`; one letter more and the words its choice 7 left for the chair ruled with
+      it, to come in its panel commit; its choices 1 to 6 accepted.
+    - (d) 14:05 UTC, SHARE MODEL 2: its panel commit `9efff2d5b7` READ WHOLE AND ACCEPTED, by message alone, with two
+      held lines put right. The builder closed at its context line at 14:06, then built them after its close at
+      `137a765bf6`, which the chair READ WHOLE AND ACCEPTED at 14:15 with no message, the builder being closed. Its
+      successor, SHARE MODEL 3, is written and not seated: the next chair seats it on `137a765bf626` for its points
+      (c) to (f), each read whole.
+    - (e) 14:42 UTC, STRICT I 1: the Guide's first step names the signed-out button from the button's own source
+      ("Forge a settlement") and says the day's allowance from the tenth's own sources, with one pin that fails if the
+      two words ever differ; on the tenth's sha; read whole before it joins. It held the message and named its own
+      guard's fault: the guard checked that a word stood in the copy, not that the button reads it.
+    - (f) 15:00 UTC, FIFTH JOIN 15: the tenth's stop RULED, by message alone (the visitor's page is security class by
+      guarantee): the tenth is made again from the ninth with the other eleven merges in their order, without
+      share-model's merge 10; the same checks and one security run; the tree holding merges 10 and 11 is pushed
+      nowhere; its STATE names the stop by label only. At 15:04 UTC it pushed a STATE-only commit `994e8b92381a` upon
+      the ninth, read by name: no file outside its notes, no particulars.
+    - (g) 15:00 UTC, GALLERY VISITOR 1: the (224) suite's setup to reach its state in the product's own order, by
+      message alone, every case and assertion unchanged, read whole before it joins. Its cure at `904ae8985ec8` (15:06
+      UTC) READ WHOLE AND ACCEPTED at 15:10 UTC, by message alone, for the eleventh. Its trial merge had been
+      committed with the hooks bypassed, in a throwaway folder and pushed nowhere: named to it, and from now on a
+      trial merge is tested uncommitted and then aborted.
+    - (h) 15:24 UTC, the chair's own trial merge of share-model `137a765bf626` onto gallery-visitor `904ae8985ec8`,
+      uncommitted and aborted: the eleventh's two overlaps (a Gallery data file's imports and a words-pin test's three
+      rows) seen and RULED IN ADVANCE, kept privately with the eleventh's drafted order, the data file being security
+      class.
+  - 3. READ AND ACCEPTED (13:39 to 15:30 UTC): CURES LOOK 4's (j) at `4bd66b0649`; SHARE MODEL 2's words at
+    `d53dc31412` and STATE at `d86d3ddb2e`; SHARE MODEL 2's panel at `9efff2d5b7` and its corrections at `137a765bf6`;
+    GALLERY VISITOR 1's cure of the (224) suite's setup at `904ae8985ec8` (15:10 UTC, by message alone).
+  - 4. PICTURES SHOWN TO HIM: About's diagrams on a phone, two, at 13:40 UTC, from the builder's branch (point 1 (a));
+    every page on the ninth merge, 54 pages on desk and on phone in seven sheets, at 14:41 UTC (point 1 (d)).
+  - 5. THE TENTH MERGE (X-19 point 5): at 14:58 UTC its merger reported its twelve merges made locally, lint and build
+    green, and its security run (one worker, 13:43 to 14:57 UTC) red, beside the join's own two by label, on the
+    Gallery maker-identity suite (224), failing in its setup, on the tree that holds share-model's merge 10 and
+    gallery-visitor's merge 11; the suite is green at gallery-visitor's own tip. NOTHING WAS PUSHED. RULED at 15:00
+    UTC (point 2 (f)): the tenth is made again without merge 10. The whole share model joins in THE ELEVENTH with
+    GALLERY VISITOR 1's cure (point 2 (g)), and the eleventh's security run must show that suite green with 222 in
+    place. The remade tenth's push is expected about 16:30 UTC.
+  - 6. THE TIPS, each read by name:
+
+| seat | lane | tip read by name at 15:16 UTC |
+|---|---|---|
+| FIFTH JOIN 15 (the tenth merge, made again without share-model's merge at 15:00 UTC; its push expected about 16:30 UTC) | `lane/fifth-join-2026-12-13` | `994e8b92381ada9b0625842f00093ddddeb488d3` |
+| GALLERY VISITOR 1 (security class by guarantee; its cure of the (224) suite's setup accepted at 15:10 UTC for the eleventh; holds for the tenth) | `lane/gallery-visitor-2026-12-15` | `904ae8985ec8246db5e7086fcf992b0ebcf9eb09` |
+| COMMUNITY REPLIES 1 (security class; R2 is the tenth's merge 1; holds for the tenth) | `lane/community-replies-2026-12-16` | `a354de8a2f7b067fd4474813abfbaedd2f93e893` |
+| SHARE MODEL 2 (security class by guarantee; CLOSED at its line; its panel and the chair's corrections accepted; SHARE MODEL 3 written, seated by the next chair for (c) to (f)) | `lane/share-model-2026-12-16` | `137a765bf626fc03bd145a43cf24f51473d1b9e2` |
+| STRICT L 1 (the mails; holds) | `lane/strict-l-2026-12-16` | `0963022f67ec7473e706a69aaf045f798fc5a654` |
+| CURES LOOK 4 (Create and Home; (j) accepted, for the eleventh) | `lane/cures-look-2026-12-16` | `4bd66b0649a1a2e2ba1770bea26539a787ea9ecc` |
+| CURES LOOK B 3 (holds for the tenth) | `lane/cures-look-b-2026-12-16` | `1d194e340b1042ceb4ad247eccb8e89bc8969963` |
+| NOT FOUND 1 (all five units accepted; holds for the tenth) | `lane/not-found-2026-12-16` | `e69720d2c7abd8131e7fbadbf5e944fa8a6ea50a` |
+| STRICT E 2 (the Compendium; its read-only check on the tenth) | `lane/strict-e-2026-12-16` | `562e7392ca2f69c755fbda8cb8e20c9ccc53804f` |
+| STRICT I 1 (the Guide; rows 1 and 25 and the Guide's first step on the tenth, then B2 after the share panel's words join) | `lane/strict-i-2026-12-16` | `b31f125d856ab8f3b0fc2e47a162a6409e5116f4` |
+
+  - 7. ORDERS FILED SINCE X-19, letter for letter: `ORDER-1339-CURES-LOOK-4.txt`, `ORDER-1442-STRICT-I-1.txt`. The
+    rulings on security-class acceptances and on the share model are by message alone and stand in no pushed file.
+  - 8. WHAT IS OWED: (1) THE TENTH MERGE, made again, read by name once pushed (every tip of X-19 point 5 but
+    share-model's in its history; migrations 218 to 221, 223 and 224 byte for byte, 222 absent; the security run red
+    only on the join's own two by label; the not-found page's side in the Gallery hub; the daily limit's line as
+    ruled); its sha to every builder holding; its pictures to him, faults first. (2) THE ELEVENTH MERGE ordered upon
+    it, from its drafted order: the whole share model at `137a765bf626`, GALLERY VISITOR 1's cure at `904ae8985ec8`,
+    CURES LOOK 4's (j) at `4bd66b0649a1`, and STRICT I 1's rows and the Guide's first step if read in time; a fresh
+    uncommitted trial merge on the tenth confirms the overlaps' shapes first. (3) SHARE MODEL 3, seated by the next
+    chair from `137a765bf626` for (c) to (f), each read whole. (4) At the allowance's line, every builder stopped and
+    the hand-over written.

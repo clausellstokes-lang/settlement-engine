@@ -1,0 +1,19 @@
+ORDER BY MESSAGE TO STRICT I 1, AS SENT at 14:42 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT I 1, 14:42 UTC on 2026-12-16. ONE MORE ROW FOR THE GUIDE,
+FOUND IN THE OWNER'S PICTURES OF THE NINTH MERGE.
+The Guide's first step (src/components/HowToUse.jsx, QuickStart, the first Step) names a control signed-out Create no
+longer has. It says press "Forge a town"; since the ninth merge the signed-out button reads "Forge a settlement" (the
+owner's word of 10:07 UTC). Your tip b31f125d still carries the old step. Cure it in your next push, beside rows 1/25,
+on the tenth's sha once you have it:
+(a) The step names the button as the page prints it, read from the button's own source, never typed: "Forge a
+   settlement".
+(b) Its second sentence says what the tenth's Create line says, from the same sources: the counter's own cap and the
+   town noun that `hero.ctaSubline` uses ("No account needed: {n} {towns} a day, kept in this browser."). My words for
+   the step, yours to fit to those sources: Open "Create" and press "Forge a settlement". Without an account, you get
+   1 town a day, kept in this browser.
+(c) One pin that fails if the step's button word and the signed-out button's word ever differ.
+Words are read whole by me before they join, as every word unit is. This changes nothing else of your order.
+Say in your next line that you hold this message.

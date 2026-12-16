@@ -1,4 +1,4 @@
-# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 13:34 UTC on 2026-12-15)
+# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 15:16 UTC on 2026-12-15)
 
 The next chair starts from this file if this session ends before the work does. Nothing below is a coding assignment
 by itself; the next chair rules on each step.
@@ -21,10 +21,10 @@ by itself; the next chair rules on each step.
    skin's buttons are blots too; THE TWO VOICES STAND (the header and the paintings are not toned down, the sheets not
    stripped further); the Gallery's first screen draws its listings as Create's Founding Worlds entries are drawn,
    with no boxes.
-6. WHERE THE WORK STANDS IS X-19, READ WITH X-18, X-17, X-16, X-15, X-14, X-13, X-12, X-11, X-10, X-9, X-8 AND X-7.
-   X-7's points 2 (c) to (i) are THE FAST TRACK, the owner's word of 22:34 UTC on 2026-12-15 for look-only work: it
-   binds the next chair and every builder; words are not on it, and each word build is read whole before it joins. THE
-   JOIN: THE ONE MERGE at `485cf28e978ad089b517fd3aa19ac9a6a4096063` (X-8), THE SECOND MERGE at
+6. WHERE THE WORK STANDS IS X-20, READ WITH X-19, X-18, X-17, X-16, X-15, X-14, X-13, X-12, X-11, X-10, X-9, X-8 AND
+   X-7. X-7's points 2 (c) to (i) are THE FAST TRACK, the owner's word of 22:34 UTC on 2026-12-15 for look-only work:
+   it binds the next chair and every builder; words are not on it, and each word build is read whole before it joins.
+   THE JOIN: THE ONE MERGE at `485cf28e978ad089b517fd3aa19ac9a6a4096063` (X-8), THE SECOND MERGE at
    `bb487ca572c72aee94e1f5663254fab17a45013c` (X-9 point 3), THE THIRD MERGE at
    `eafdbfab9d96666a04d208396e4716a8e28afa3b` (X-10 point 3), THE FOURTH MERGE at
    `495d06e12fc2e5ebfe31d9e8d95f475a71c91dfd` (X-12 point 2 (a)), THE FIFTH MERGE at
@@ -32,11 +32,12 @@ by itself; the next chair rules on each step.
    `a22f00d47ab828099adefa4de806af634cf121b8` (X-14 point 3), THE SEVENTH MERGE at
    `828f1782537257e76503406fe31445884ffd9e7e` (X-15 point 3), THE EIGHTH MERGE at
    `903a632d492afbd8ad89d719c424bb52285a719e` (X-16 point 3), THE NINTH MERGE at
-   `6dcff43aab6f363d059e4f1f43eeda53231f1f86` (X-18 point 5); THE TENTH MERGE (X-19 point 5), with the merger at
-   X-19's writing. FIRST read `lane/fifth-join-2026-12-13` by name: a tip whose history holds
-   `a5a35c3b69fd9ce604acbaf7ee08d9265f5aac74` and `104b649c6a3c40e3e6e424bad7ba2de7b7b52dd6` is the eighth merge or
-   later; one that holds `828f1782537257e76503406fe31445884ffd9e7e` without them is the seventh. Send each newly
-   pushed merge's sha to every builder working. X-19's point 6 is the table of tips, its points 2 and 3 what the chair
+   `6dcff43aab6f363d059e4f1f43eeda53231f1f86` (X-18 point 5); THE TENTH MERGE (X-19 point 5), stopped unpushed at its
+   security run and being MADE AGAIN without share-model's merge (X-20 point 5), with the merger at X-20's writing;
+   THE ELEVENTH MERGE, drafted (X-20 point 8). FIRST read `lane/fifth-join-2026-12-13` by name: a tip whose history
+   holds `a5a35c3b69fd9ce604acbaf7ee08d9265f5aac74` and `104b649c6a3c40e3e6e424bad7ba2de7b7b52dd6` is the eighth merge
+   or later; one that holds `828f1782537257e76503406fe31445884ffd9e7e` without them is the seventh. Send each newly
+   pushed merge's sha to every builder working. X-20's point 6 is the table of tips, its points 2 and 3 what the chair
    ordered, read and accepted, its point 8 what is owed, in order. Each lane's STATE holds its RESUME PLAN at its
    foot.
 7. BEFORE A BUILDER BUILDS A NEW FORM THE OWNER SEES ITS DRAWING. BUILT SINCE X-7, each from its drawing: the link's
