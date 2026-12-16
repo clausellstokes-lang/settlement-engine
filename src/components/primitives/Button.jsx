@@ -117,7 +117,8 @@ const VARIANTS = {
 // to --oc-btn-* custom properties); the main action keeps the gold it has. Ghost draws no square and stays as it is.
 const SEPIA = { ink: 'var(--oc-btn-blotsepia)', words: 'var(--oc-btn-blotsepiaink)' };
 const BLOTS = {
-  primary: { ink: GOLD, words: INK },
+  // the main action: the deeper gold on paper, today's gold on a painting or the dark (CURES LOOK B 1, unit (18))
+  primary: { ink: 'var(--oc-btn-blotgold)', words: 'var(--oc-btn-blotgoldink)' },
   secondary: SEPIA,
   gold: SEPIA, // every gold is an action here; a chosen option is drawn by its aria state (U4)
   danger: { ink: 'var(--oc-btn-blotred)', words: 'var(--oc-btn-blotredink)' },

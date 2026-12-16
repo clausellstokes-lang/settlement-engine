@@ -381,3 +381,19 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 }
 .lk-timeline__tick::before { content: ''; position: absolute; left: 50%; top: -0.45rem; height: 0.45rem; border-left: 1px solid var(--_ink-strong); }
 .lk-timeline .lk-comma { margin-top: 0.1rem; font-size: var(--lk-t5); color: var(--_ink-secondary); }
+
+/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+ * (20) The sub-tabs' row, where it scrolls sideways, fades into the paper at whichever edge has tabs beyond it (the
+ * row marks itself: organic/Devices.jsx, IndexTabs); an edge with nothing beyond it stands sharp. */
+.lk-tabs__subs[data-more-end] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+.lk-tabs__subs[data-more-start] {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+}
+.lk-tabs__subs[data-more-start][data-more-end] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
