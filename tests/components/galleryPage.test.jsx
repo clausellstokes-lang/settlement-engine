@@ -102,7 +102,8 @@ describe('GalleryPage', () => {
     // The vote box says what it counts (P24, 2026-12-06): this pinned its bare "4", then "4 votes". RE-AIMED
     // (SITE-PAGE GALLERY 11 unit (e), X-4 point 2 (j)): the card prints the up triangle and the figure; what it counts
     // is in its spoken name, unchanged.
-    expect(screen.getByRole('button', { name: 'Upvote (4 votes)' }).textContent).toBe('▴4');
+    // the like's mark is the thumbs-up, drawn (CURES LOOK B 1, unit (32)): the figure alone is text
+    expect(screen.getByRole('button', { name: 'Upvote (4 votes)' }).textContent).toBe('4');
 
     fireEvent.click(screen.getByText('Bramblefen'));
     await waitFor(() => {

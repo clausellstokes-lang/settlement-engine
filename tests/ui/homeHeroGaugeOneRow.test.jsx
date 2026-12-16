@@ -77,11 +77,12 @@ describe('the six-station gauge at phone width (P17)', () => {
     expect(between, 'nothing separates one station name from the next').toBeGreaterThanOrEqual(4);
   });
 
-  it('CONTROL: at desktop width the gauge keeps its 76 px stations', () => {
+  // RE-AIMED (CURES LOOK B 1, unit (36)): at the desk each station is as wide as its words, none wrapping.
+  it('CONTROL: at desktop width each station is as wide as its words', () => {
     phone.on = false;
     const { container } = render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
     const { stations } = declaredFloor(container);
     expect(stations).toHaveLength(6);
-    for (const s of stations) expect(s.style.minWidth).toBe('76px');
+    for (const s of stations) expect(s.style.minWidth).toBe('max-content');
   });
 });

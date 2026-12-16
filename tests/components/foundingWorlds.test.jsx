@@ -109,7 +109,8 @@ describe('FoundingWorlds: the Visit face (site-page landing step 4, 2026-12-08)'
     installMatchMedia();
     const FoundingWorlds = await load();
     render(<FoundingWorlds onNavigate={() => {}} />);
-    expect(faces()).toEqual(['#C9A24C', '#C9A24C', '#C9A24C']);
+    // the main action's ink by its token (CURES LOOK B 1, unit (18))
+    expect(faces()).toEqual(Array(3).fill('var(--oc-btn-blotgold)'));
   });
   test('the landing (face="landing"): the three wear the plain face', async () => {
     installMatchMedia();

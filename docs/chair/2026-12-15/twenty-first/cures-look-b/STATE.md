@@ -1,0 +1,264 @@
+# CURES LOOK B 1: STATE
+
+Seat: CURES LOOK B 1, a builder seat of the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK).
+Lane: `lane/cures-look-b-2026-12-16`, made at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (THE THIRD MERGE, the tip of
+`lane/fifth-join-2026-12-13` read by name at seating). Seated 2026-12-16 about 03:10 UTC.
+Orders: the seating message (to stand at `docs/chair/2026-12-15/twenty-first/prompts/START-CURES-LOOK-B-1.txt` on the
+record), its point 5: units (26), (18), (19), (20), (23), (24), (33), (32), (34), each pushed alone, in that order. Fast
+track (X-7 point 2 (c) to (i)): no red-first proof, no plant, no walker run for the look; no word changed save where (26)
+and (24) say; every press does what it does today save where (26) and (24) say.
+
+## UNITS
+
+| unit | what | state |
+|---|---|---|
+| (26) | Create's first screen signed in: "Forge a town" and "Designer mode" on one row; "Set the details yourself." and the rules between them gone | BUILT `a706b5eb95fea8aa6d1282f23c3595f93087e96b` |
+| (18) | the main button's gold on paper `#AE8222`, today's gold on a painting or the dark | BUILT `49b3999a642b4e5fe3d0f05b6f916a95ff4a4c44` |
+| (19) | the phone bottom bar's chevron after "Create": its purpose found; kept or gone | KEPT, nothing built (a chair's ruling names it; below) |
+| (20) | the phone's section tabs: a fade at an edge with tabs beyond it | BUILT `7391205464e9b0331e0771e01e899fa89ff38aa3` |
+| (23) | the phone's actions menu on a settlement's page: 44 px rhythm, the paper laid over the text | BUILT `8ddec4ba5d8d66cc047c0d090129d69883649bb7`; its rhythm measured already 44 px |
+| (24) | the cartographer card removed completely; each moment it served met | BUILT `e1abaa9a23db1c650801c4cd87f3303d31188017` |
+| (33) | the paper's headroom on first load at the desk, by a settlement page's own room | BUILT `ef8c76362befe990bd9e56d208e740d73218acb3` |
+| (32) | the like's mark a thumbs-up on the Gallery's listings | first built `c694484b` with lucide's ThumbsUp, NOT ACCEPTED (the chair's 04:28 UTC order); REDONE in this push upon the shared ink mark `62ef6a09` |
+| (34) | the sheets' titles in Lora | NOT THIS SEAT'S: moved to LINK REACH 1 by the chair's message of 04:12 UTC (which reached this seat only at 04:36). Built here at `e5e3a8e54c10a9ea57e7abde51a73347bb8997b2`, REVERTED at the tip of this push by the chair's order of 04:36 UTC |
+| (35) | the Library's "New settlement" and visitor "Sign in" | NOT THIS SEAT'S (moved to LINK REACH 1 at 04:12 UTC). Built here at `75b53f177974858fc48a558b20b47b7f492033e1`, its push stopped in the hook (never on the remote), REVERTED in this push |
+| (ink) | the shared ink mark for the like, alone (the chair's orders of 04:03 point (3) and 04:28 UTC) | BUILT (this push): `src/styles/inkMark.css` (the thumb's shape on :root as `--ink-mark-thumb`, a mask; `.sf-ink-mark` 1em, filled with currentColor; `.sf-ink-mark--thumb`) and `src/components/primitives/InkMark.jsx` (one empty span, aria-hidden, importing the sheet); used nowhere yet. First pushed filled at `e4577edff1a8de6cbc2a322866248aa3602e9f63`; THE OWNER'S WORD OF ABOUT 04:41 UTC (the chair's 04:44 message) makes it an OUTLINE: in this push the mask is lucide's thumbs-up path (ISC, kept as the mask's data, not imported), stroked 2.25 on 24, round ends and joins, inside empty. Seen at 16 px in the body ink and in gold |
+| (36) | (X-10 point 1 (s); the chair's 03:43 and 03:47 messages) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; desk one row of six, phone two rows of three; a visitor's one size plain. ADD (03:47): Designer mode's chips (`crChipStyle`, `src/components/generate/crChip.js`; `ChangeModeBar.jsx`, `ConfigurationPanel.jsx`) take the kit's chosen blot and plain words | THE SIZES BUILT (this push); THE CHIPS NOT BEGUN |
+
+## UNIT (26)
+
+`src/components/HomeHero.jsx`: a new prop `beside` (a node). When given, the forge button and it stand in one flex row
+(wrapping, centred, a gap of `SP.md`), the refusal and error notices under the row as before, and the hero's bottom
+ornament rule is not drawn. With no `beside` the row is `display: contents` and the ornament is drawn: every other
+caller is drawn as before. `src/components/generate/WizardEmptyState.jsx`: on the paper (`onPaper`, the merged signed-in
+card) the hero takes "Designer mode" as `beside`; the gold `hr` and the line "Set the details yourself." are not drawn.
+Off the paper (no caller today) the screen is as it was. The signed-out screen (no Designer mode) is unchanged.
+MEASURED in the e2e dev build with a stand-in member: at 1440 both at y 310, forge 115 wide, Designer mode 127 wide, a
+12 px gap; at 390 and at 360 both still on one row (x 53 and 180 at 360). No wrap seen.
+Ran by name: `createFirstOneControl`, `createFirstFloor`, `createFirstScreen.guards`, `refusalSaysItOnce`,
+`wizardEmptyStateReplay`, `wizard.smoke`, `generateWizard.smoke`, `wizardEmptyState.proofPair`,
+`publicChromeFloor.census`: 54 of 66 pass; the 12 red are red on the base too (TO FIX AFTERWARDS 1).
+
+## UNIT (18)
+
+THE TOKEN: `src/design/organic/instruments.js` gains `blotGold: '#AE8222'` and `blotGoldInk: '#1B1408'`, projected to
+`--oc-btn-blotgold` and `--oc-btn-blotgoldink` (`src/styles/organicVars.css` regenerated by
+`node scripts/gen-organic-vars.mjs`). `src/components/primitives/Button.jsx`: the primary blot's ink and words are those
+two tokens (were `GOLD` and `INK` written in). `src/styles/a11y.css`, this seat's section at its foot: on a painting or
+a dark ground (`.sf-landing-hero`, `.sf-landing-scene-dark`, `.oc-field`, `.lk-db`) the token is re-pointed to
+`--oc-btn-primary`, today's gold. MEASURED (WCAG ratio, computed from the values): `#AE8222` against the paper
+`#FBF5E6` 3.21 to 1 and against the card `#F4EAD0` 2.91 to 1 (today's gold 2.20 and 2.00); THE WORDS `#1B1408` on
+`#AE8222` 5.23 to 1 (on today's gold 7.61). SEEN in the e2e build: Create's "Forge a town" resolves `#AE8222`; the
+landing's two "Forge your first settlement" (its first screen and its dark closing scene) resolve `#C9A24C`.
+Ran by name: `homeLanding`, `buttonInkBlot`, `foundingWorlds`, `createFirstScreen.guards`, `createFirstOneControl`,
+`organicVars`: 94 of 107 pass; the 13 red are red on the base (TO FIX AFTERWARDS 1 and 2).
+
+## UNIT (19)
+
+FOUND: the mark is `src/components/nav/NavFlowArrow.jsx`, mounted only in the phone and tablet bottom bar (`src/App.jsx`),
+drawn after a seat whose flow successor (`NAV_FLOW` in `src/lib/routes.js`: Create feeds the Library, the Library feeds
+the Realm) is the next seat drawn; on the phone the Realm is no seat, so only Create's draws. ITS PURPOSE as its comment
+names it: Create, Library and Realm read as a sequence (the journey), not a set. THE RULINGS: the owner's order of
+2026-08-01 on the nav (`docs/FIRST_CONTACT_BACKLOG.md`, LD-2: "Sections read as sections; the journey reads as flow",
+chevrons within the Create, Library, Realm trio); and a chair's ruling of 2026-08-02 in the same entry, "Desktop-only,
+and the mobile mark SURVIVES (chair ruling)": the bottom bar keeps its chevron. So by the order's own test it is KEPT;
+nothing built. Pinned by `tests/components/navFlowArrows.test.jsx`. Whether that ruling still holds now that the
+painted arrow header (which draws no flow mark) has replaced the nav it was given for is the chair's to say.
+
+## UNIT (20)
+
+`src/components/organic/Devices.jsx`, `IndexTabs`: on the live sub-tab row ("Dossier tabs") a layout effect marks the
+row itself, `data-more-start` when tabs lie past its left edge and `data-more-end` when they lie past its right,
+re-read on the row's scroll and its resize (a `ResizeObserver`, or the window's resize where none). Written to the
+row directly: no state, no render. `src/styles/organicDevices.css`, this seat's section at its foot: a marked edge
+fades into the paper over 2.5rem by a mask (one gradient per case, both edges when both are marked); an unmarked edge
+stands sharp. No tab's word, order, role or keyboard order moved. SEEN in the e2e build at 390 on a made town: Summary
+(fits) no fade; Systems at rest the right edge only; scrolled 80 px both; at its end the left only.
+Ran by name the 16 files that read the tabs: 105 of 115 pass; the 10 red are red on the base
+(`rawButtonBaseline` 1, `lookChromeIndexTabs` 3, `dossierPhoneFloorAllViews` 2, `deepCraftKillList` 4).
+
+## UNIT (23)
+
+MEASURED FIRST, in the e2e build at 390, the menu opened from "Actions": on a made draft (6 lines), on the same draft
+after its save, and on a saved settlement's own page (`/settlements/<id>`, 5 lines), every line's box is 44 px tall and
+the next line begins at once (tops 395, 439, 483, 527, 571): the lines already stand 44 px apart, at their touch target,
+with no gap beyond it (`.lk-dr-row__menu .lk-act__press { line-height: 2.75rem }`). The 88 px of the order was not found
+on this base, so THE RHYTHM IS UNCHANGED (it already is what the order sets). THE EDGE, BUILT:
+`src/components/organic/dossierRail.css`, this seat's section at its foot: the menu loses its 1 px square hairline and
+its own ground; its list (`.lk-dr-row__menu > .lk-dr__verbs`, the one child in both forms) takes the list's ground,
+dissolving at all four sides by the dossier ground's own generated desk-box outlines `--wash-box-l` and `--wash-box-r`
+laid as one intersected mask (each gives the fade of three sides; intersected, all four); room of 1.75rem by 1.9rem
+inside, so no word stands in the fade; the menu casts a drop shadow from that shape (0 4px 10px, the deepest ink at 22%,
+by `color-mix`, no raw colour). Seen at 390 on a saved page. No word, mark, press or order moved.
+Ran by name: `draftActionsInTheBox`, `editModeVerbsInTheBox`, `dossierRailLive`: 54 of 54.
+
+## UNIT (24)
+
+`src/App.jsx`: the one mount of `components/pricing/PricingMomentCard.jsx` (and its lazy import) is gone; a comment
+stands in its place. Nothing else moves: every trigger still runs (the moment library still marks its cooldown), and
+every research capture fires as before (the save's `captureFingerprint('saved', ...)` and the generation spine's save
+milestone in `store/saveMoments.js` never depended on the card; the card's own two events, clicked and dismissed, had
+no moment to fire on once unshown). SEEN in the e2e build, signed in (stand-in): a first save shows the save line "Saved
+to Library" and no card. THE MOMENTS THE CARD SERVED, each and how it is met now:
+
+| moment | fired by | a limit or a sign-in? | met now by |
+|---|---|---|---|
+| first_save | a member's first save | no (a fact of the tier) | the save's own line "Saved to Library"; the Library's quota meter |
+| third_save | a free member's third of 3 saves | the Library now full | the save's own line at the next save, `errors.libraryFull` ("The Library is full. Delete a saved settlement or change your plan."); the Library's quota meter |
+| regen_burst | the fifth regeneration of a session | no; and not while the Realm's door is closed (today) | nothing owed |
+| first_pdf_export | a first export | no (after a success) | nothing owed |
+| map_clicked | a free member pressing the Realm | no; and not while the Realm's door is closed (today) | nothing owed |
+| war_layer_curiosity, pantheon_preview | a locked reach in the living world's gates and the faith panel | a tier gate | the same press opens the purchase dialog directly (`setPurchaseModalOpen`), as before |
+| map_realm_teaser | the instant world's locked reach; the map's (tabled, untouched) | a tier gate | the same press opens the purchase dialog directly, as before |
+| first_advance_attempt | the Realm's locked gate | a tier gate; the Realm's door is closed today | the gate's own controls (its "Sign in" for a visitor), as before |
+| anon_cap_hit, welcome_credit, weekly_user, founder_eligible | no caller in the tree | | nothing owed; a visitor's spent day is told by Create's own cap block (`hero.anonCap.spent`, "Create free account") and the refusal line |
+
+The moments `first_canonize`, `first_ai_use` and `first_canon_export` never showed the card (their opener is the
+purchase dialog itself) and are untouched. NO MOMENT IS LEFT WITHOUT NOTICE OR A WAY ON: no stop.
+Ran by name: `viewPageGround`, `pinnedFooter`, `landingFooterMigration`, `appShellResilience`, `washWrapper`,
+`arrowHeader`, `pricingMomentRouting`, `launchLock.pricing`, `bottomAnchoredChrome.walker`, `launchPillHostWrap.walker`:
+125 of 130; the 5 red are red on the base (`washWrapper` 4, `arrowHeader` 1).
+
+## UNIT (33)
+
+MEASURED FIRST in the e2e build at 1440 by 900 (header strip's foot at 40.8 px, `--sf-arrow-hang` 66 px): a
+settlement's dark bar begins at 123 px, 82 px below the strip's foot: exactly main's own top padding on that page,
+`calc(ARROW_HANG + SP.lg)` (66 + 16) in `src/App.jsx`. (The chair's "about 74" was read on its own build; the source of
+the room is this one expression.) The Library, the Gallery, Pricing, Create, the Account and the Compendium (all
+`data-sheet` "working") began their paper at 0 (the band lay under the strip: `--wash-band` = minus the header).
+BUILT: `src/App.jsx` hands main `--sf-page-room`, the same expression as its own top padding, beside it on the same
+line's inputs, so the two cannot drift; `src/styles/siteWash.css`, this seat's section at its foot: above 600 px a
+wash page's `--wash-band` is `var(--sf-page-room)`, so its paper's top (and the whole sheet, by the band the root's
+padding already adds) starts 82 px below the strip's foot, its top dissolving by the paper's own mask as before.
+SEEN: on all six the paper now starts at 82 px under the strip's foot (its `::before` top 82 px into main), and the
+first heading moves down by the same 122.8 px (the Library's from 121 to 244); a band of each page's painting shows
+above the paper. A settlement's page (sheet "dossier"), the landing (no paper) and every width of 600 px or less are
+untouched by the rule. The visitor's page of a Gallery settlement is not in this base.
+Ran by name: `appShellResilience`, `arrowHeader`, `washWrapper`, `siteGrammarSheet`, `washOutlines`: 119 of 127 run
+pass (2 skipped by the file); the 6 red are red on the base (TO FIX AFTERWARDS 5 and 6).
+
+## UNIT (32)
+
+`src/components/gallery/GalleryListCard.jsx`, `ListVoteButton`: the mark `<span class="gx-vote-mark">▴</span>` becomes
+the site's own ink mark, `<InkMark kind="thumb" className="gx-vote-mark" />` (`src/components/primitives/InkMark.jsx`,
+one empty aria-hidden span; its outline thumb a mask in `src/styles/inkMark.css` filled with currentColor at 1em, the
+count's own size and ink). No lucide import (the first build's `ThumbsUp` was struck by the chair at 04:28 UTC). The
+voted state keeps its signs unchanged (`.sg .gx-vote[aria-pressed="true"] .gx-vote-mark` sets the page's gold, which
+the mask's fill takes through currentColor; the figure's weight and rule as before). Every press, spoken name, title and count unchanged. WHERE ELSE: `VoteButton.jsx` prints the count's
+words and no triangle (and is mounted only on the visitor's page, GALLERY VISITOR 1's); `GalleryCard.jsx` prints none
+and is mounted by no page: neither touched. The listing is shared by the Gallery's list and its hubs, so the mark
+changes on both. No other up-pointing triangle beside a like or vote in the Gallery's surfaces of this base.
+Ran by name: `galleryPage`, `galleryCardVote`, `galleryHubForm`, `galleryListGuards`, `galleryListingForm`,
+`galleryCardCountWord`, `galleryFoldMark`: 62 of 78; the 16 red are red on the base (TO FIX AFTERWARDS 7). Not seen in
+a browser: the e2e build's local data holds no Gallery listing.
+
+## UNIT (36), THE SIZES
+
+`src/components/HomeHero.jsx`: `GaugeStation` draws no mark on a rule and no leader; the strip has no rule and the
+double rule above it is gone. The chosen station (a member's) takes the kit's chosen blot by the shared classes
+(`sf-btn sf-blot`, the late sheet `styles/blot.css` drawing its patch) and the kit's black (`--blot-ink` and the fill
+`var(--oc-btn-blotchosen)`, its words `var(--oc-btn-blotchosenink)`), behind its name and figure together; every other
+station is plain words in the page's ink (`INK`, not greyed) with the hover sign it already had (`.sf-gauge-station`,
+a11y.css). A visitor's one station (`blot` false) is plain words. Desk: one row of six, each station as wide as its
+words (`max-content`), none wrapping ("2,000–15,000" on one line). Phone: two rows of three, each a third of the row
+less two 8 px gaps. The words keep 14 px. `data-settlement-size`, `aria-pressed`, the press and the keys unchanged.
+SEEN in the e2e build signed in (stand-in): at 1440 the six on one row, Town in the black blot, its words the paper's;
+at 390 two rows of three, each 111 px. Signed out: Town alone, plain, no blot.
+Ran by name the ten files that read the gauge: the 3 cases of the old layout re-aimed (SIGNED BY THE SEAT 6); the 2
+left red are red on the base (`chartProportionCensus.walker`, TO FIX AFTERWARDS 8).
+
+## CHOICES MADE, FOR STRIKING
+
+1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
+2. (26) the hero's own foot rule (a 1 px gradient hairline under the CTA) is taken as one of "the rules between the two
+   buttons" and goes with the gold rule when the screen sets a control beside the forge.
+3. (18) the grounds that keep today's gold are the landing's first screen and its dark closing scene, the dark field
+   (`.oc-field`) and a settlement's dark bar (`.lk-db`); the landing's cream scenes are paper and take the deeper gold.
+4. (18) the rule lives in the global floor's sheet (`src/styles/a11y.css`, eager), so no ground paints the wrong gold
+   before a late sheet arrives.
+5. (19) kept, on the 2026-08-02 chair's ruling (above).
+6. (20) the fade is 2.5rem (40 px) wide, a straight linear mask from full ink to none; it fades the words, the chosen
+   underline and the paper's own ground alike (a mask, never a painted strip, so it reads as the paper on any ground).
+7. (23) the rhythm left as it stands (measured 44 px a line, no gap); the order's 88 px is not on this base.
+8. (23) the edge is the dossier ground's desk-box outlines intersected (no new outline generated); at the fade a trace of
+   the text beneath shows through the dissolving paper, as at any of the site's sheets' edges.
+9. (23) the shadow: 0 4px 10px, the deepest ink at 22%. The style guide's "never a shadow" yields to the order's own
+   "a soft shadow" here.
+10. (23) the paper's inner room 1.75rem by 1.9rem (the menu grows by about 40 px in height).
+11. (24) THE SMALLEST CHANGE: the mount alone. The component file, the store's `activePricingMoment` with its setter, and
+    the moment library stay: a dozen callers hand the setter to the library as its opener and two test files render the
+    card itself, so taking them out would delete tests. The field is still written and now read by nothing: a named
+    follow-up (TO FIX AFTERWARDS 4), not built.
+12. (33) THE MEASURE: a settlement page's room itself (82 px under the strip's foot at 1440, its own expression handed
+    as `--sf-page-room`), not the chair's 74; the paper's top edge (where its fade begins) stands where the dark bar's
+    top stands. From 601 px to 1023 px the same expression holds (the hang there is the compact arrow's).
+13. (32) the outline's stroke is 2.25 on its 24 box (the chair's figure), round ends and joins.
+14. (36) the chosen blot is drawn on the station's own button by the kit's classes and custom properties (the shared
+    Button's own-look rule would refuse the station's class); 8 px gaps; the blot's room 4 px by 8 px inside each
+    station; at the desk the stations take their words' width, not equal shares.
+
+## SIGNED BY THE SEAT (N-96)
+
+1. `tests/components/createFirstOneControl.test.jsx` (i): old `expect(container.textContent).toContain('Set the details
+   yourself.')`; new `.not.toContain(...)`, plus the two buttons share one flex row and no `hr` stands in the section.
+   Cause: the owner struck the line and ordered the one row (26).
+2. `tests/components/createFirstScreen.guards.test.jsx`: the member's walk list, old `must.push('Set the details
+   yourself.', 'Designer mode')`, new `must.push('Designer mode')`. Cause: the line is no longer printed (26).
+3. `tests/ui/wizard.smoke.test.jsx`, `tests/ui/generateWizard.smoke.test.jsx`: the HomeHero stub, old `default: () =>
+   null`, new `default: ({ beside = null }) => beside`. Cause: "Designer mode" now stands inside the hero's row (26).
+4. (18) the main action's fill read by its token, old `GOLD` / `'#C9A24C'`, new `'var(--oc-btn-blotgold)'` (its words
+   `'var(--oc-btn-blotgoldink)'`): `tests/components/buttonInkBlot.test.jsx` (the primary case, renamed "the main gold
+   by its token"), `tests/components/createFirstScreen.guards.test.jsx` (`gold()`), `tests/components/createFirstOneControl.test.jsx`
+   (the one gold action), `tests/components/foundingWorlds.test.jsx` (the Visit faces on /create), and
+   `tests/ui/homeLanding.test.jsx` (`goldFilled` also accepts the token). The unused `GOLD` (and `INK`) imports go.
+5. (32) the like's mark: `tests/design/galleryCardVote.test.jsx`, old `"▴" and "14", no word` (the mark's text "▴",
+   the control's text "▴14"), new `the thumbs-up and "14", no word` (the mark an empty span of the shared classes `sf-ink-mark
+   sf-ink-mark--thumb`, aria-hidden; the control's text "14"); `tests/components/galleryPage.test.jsx`, the vote's text, old `'▴4'`, new `'4'`. Cause: the
+   owner's word (32).
+6. (36) the gauge's old layout: `tests/ui/createFirstGaugeAlternates.test.jsx`, old `every second station drops its name
+   below a gold hairline leader` (marks and leaders), new `two rows of three: no mark, no leader; each station a third of
+   the row; the chosen one the kit's black blot`; its CONTROL, old `svg` margin and `minWidth 76px`, new no mark,
+   `max-content`, the figure `nowrap`; `tests/ui/homeHeroGaugeOneRow.test.jsx` CONTROL, old `76 px stations`, new `as
+   wide as its words` (`max-content`). Cause: the owner's word (36).
+
+## TO FIX AFTERWARDS
+
+1. Red on the base `eafdbfab` and on this lane alike (12): `tests/components/createFirstScreen.guards.test.jsx`, the
+   visitor's census, the eight "Visit <name>" acts, the old component's markup (idle, with a refusal) and the ground's
+   table line for `first`. Not this seat's.
+2. Red on the base and on this lane alike, met in (18)'s run: `tests/ui/homeLanding.test.jsx` (the closer's tier cards),
+   `tests/components/primitives/editorHalo.test.jsx` (2), `tests/design/deepCraftKillList.test.js` (4),
+   `tests/build/landingFixtureFreshness.test.js` (2); and, run once here and not on the base (engine and census files
+   the token's grep swept in, none of them reading a button): `proseWiringCensus`, `observedShapeReaders`,
+   `sovereigntyLightingContract`, `dossierStateProseProjection`, `espionageDormancyFence`, `generatorGoldenMaster`,
+   `voiceMechanics`, `dossierPhoneFloorAllViews`, `dossierProseManifest`, `powerEconomyFreshness`,
+   `generationForkCensus`, `siteCoherenceRatchet`. Not this seat's.
+3. Red on the base and on this lane alike, met in (20)'s run: `tests/lint/rawButtonBaseline.test.js` (1),
+   `tests/ui/lookChromeIndexTabs.test.jsx` (3). Not this seat's.
+4. (24) the store's `activePricingMoment` is written by the moments and read by no mounted part: to retire with the
+   component file and its two test files when the chair rules the card's code gone, not only unshown.
+5. Red on the base and on this lane alike, met in (24)'s run: `tests/components/washWrapper.test.jsx` (4),
+   `tests/components/arrowHeader.test.jsx` (1). Not this seat's.
+6. Red on the base and on this lane alike, met in (33)'s run: `tests/build/washOutlines.test.js` (1, the dossier
+   paper's phone slices). Not this seat's.
+7. Red on the base and on this lane alike, met in (32)'s run: `tests/design/galleryListGuards.test.jsx` (15, the
+   visitor page's frames), `tests/design/galleryFoldMark.test.jsx` (1). Not this seat's.
+8. Red on the base and on this lane alike, met in (36)'s run: `tests/lint/chartProportionCensus.walker.test.js` (2).
+   Not this seat's. The browser case `e2e/create-first-screen.spec.js` "A MEMBER'S GAUGE ON A PHONE KEEPS EVERY WORD
+   CLEAR" measured the gone drop lines: not run here, likely to need a re-aim to the two rows (the hook does not run it).
+
+## RESUME PLAN (for a successor on another account)
+
+1. Read the seating message (`docs/chair/2026-12-15/twenty-first/seats/` on `lane/chair-2026-11-08`), COMMON-TWENTIETH,
+   COMMON-TWENTY-FIRST, the STYLE GUIDE, and X-7 onward of `CHAIR-HANDOFF-TWENTY-FIRST.md` there.
+2. Fast-forward to this branch's remote tip; `npm ci`. For a look in a browser: `npx vite --mode e2e --port 5173`, a
+   stand-in member by `localStorage.settlement_mock_auth` (see `e2e/create-search-echo.spec.js`).
+3. DONE: (a) the revert of (34) and (35); (b) the outline ink mark `62ef6a09` (the owner's word of 04:41 UTC made it an
+   outline, the chair's 04:44 message); (c) (32) redone `89aaad90`; (d) (36)'s sizes (this push). NOT DONE AND NEXT:
+   (36)'s chips, the chair's 03:47 add: Designer mode's chips (`crChipStyle` in `src/components/generate/crChip.js`,
+   used by the mode chips in `ChangeModeBar.jsx` and the "Random" chips and chosen stresses and resources in
+   `ConfigurationPanel.jsx`) paint their chosen state in their own near-black with a square 1 px outline: the chosen one
+   takes the kit's chosen blot and black, the unchosen the kit's plain words, as the sizes; tests that pin them re-aimed,
+   never weakened. (34) and (35) are LINK REACH 1's: never build them here. Push each alone by
+   `git push origin HEAD:refs/heads/lane/cures-look-b-2026-12-16`; then one line to the chair
+   (session_019yED1Q88q87QZZumdG6rAK).

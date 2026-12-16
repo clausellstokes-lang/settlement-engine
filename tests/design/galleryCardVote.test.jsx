@@ -30,12 +30,17 @@ const vote = (container) => container.querySelector('.gx-vote');
 describe('the card\'s vote prints the up triangle and the figure', () => {
   afterEach(() => cleanup());
 
-  it('"▴" and "14", no word', () => {
+  // THE MARK IS THE THUMBS-UP (CURES LOOK B 1, unit (32); the owner's word of 2026-12-16): a triangle means a fold alone.
+  it('the thumbs-up and "14", no word', () => {
     const { container } = card();
     const v = vote(container);
-    expect(v.querySelector('.gx-vote-mark').textContent).toBe('▴');
+    const mark = v.querySelector('.gx-vote-mark');
+    expect(mark.tagName.toLowerCase(), 'an empty span: the mark is the sheet\'s mask').toBe('span');
+    expect(mark.classList.contains('sf-ink-mark') && mark.classList.contains('sf-ink-mark--thumb'), 'the site\'s own ink mark, the thumb').toBe(true);
+    expect(mark.getAttribute('aria-hidden')).toBe('true');
+    expect(mark.textContent).toBe('');
     expect(v.querySelector('.gx-vote-n').textContent).toBe('14');
-    expect(v.textContent).toBe('▴14');
+    expect(v.textContent).toBe('14');
   });
 
   it('one and none print as figures too', () => {
