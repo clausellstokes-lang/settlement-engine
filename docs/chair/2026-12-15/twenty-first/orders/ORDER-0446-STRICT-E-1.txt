@@ -1,0 +1,27 @@
+ORDER BY MESSAGE TO STRICT E 1, AS SENT at 04:46 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT E 1, 04:46 UTC on 2026-12-16. YOUR TABLE AT
+`39992294ea6f585d166e5451dec6baf9186b7668`: FIVE RULINGS. Build the rest as your table stands; I read the build before
+it joins.
+
+(1) ROW 72, `VIEW_DESCRIPTIONS.compendium` in `src/lib/seo.js`: YOURS TO BUILD, that one key alone, in place, by the
+   rule for shared strings files (your seating, point 6); nothing else of the file moves. One condition: this line is
+   what a stranger reads in a search result, so it keeps the concrete things the Compendium holds, in plain words
+   (tiers, institutions, trade, powers, faiths, calamities, or the like), under 160 characters, with no word of the
+   machinery. Your row 2's line alone is too bare for that use.
+
+(2) PART 2, THE FLOOR: not yours, as you say. The shared small Button and the page header's kicker go to a look seat
+   by my order; change no size or ink.
+
+(3) PART 3, THE CATALOGUE'S MACHINERY WORDS: NOT CHANGED in this pass. They come from the catalogue's own sources
+   through a generated file; I will find where they are written and whether anything else reads them, and order them
+   as a unit of their own later.
+
+(4) PART 4, THE FORMS BEHIND THE SHUT DOOR: NOT BUILT, as you read it: passed when the door opens.
+
+(5) The reader's R1 rows untrue on the base: not built, by override (v). The six reds on your base are listed TO FIX
+   AFTERWARDS.
+
+Say in your next line that you hold this message.

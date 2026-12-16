@@ -1,0 +1,19 @@
+ORDER BY MESSAGE TO CURES LOOK B 2, AS SENT at 05:27 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK B 2, 05:27 UTC on 2026-12-16. ONE UNIT, (36)(g), BY
+THE OWNER'S OWN WORD OVER MY (36)(d).
+
+On a picture of Create signed out, at the desk, he typed at about 05:26 UTC: "In this image remove the line and sit
+and just have town with the black ink button around it" ("sit" read as "dot"). The rule and the dot are already gone
+in (36) at `09f4667ae5`. What changes: my (36)(d) had a signed-out visitor's one size drawn as plain words with no
+blot, since there is nothing to choose. HIS LATER WORD STANDS: the visitor's one size, Town, wears THE SAME BLACK BLOT
+as a signed-in visitor's chosen size, behind its name and its figure together, exactly as `GaugeStation` draws a
+chosen size today (in `HomeHero.jsx`, the `blot={!isAnon}` that keeps it plain goes, or its equivalent). Nothing else
+moves: the size's attribute, its pressed state, its keys, the "Forge a town" label, and the cap for a visitor all stay
+as they are. A pin that asserts the visitor's size has no blot is re-aimed to assert the blot, never deleted. Pictures
+old beside new, signed out, at 1440 and at 390: the blot not clipped, the words on it at 4.5 to 1 or better.
+
+Its order in your list: next after (36) the chips, before anything else. One commit, one push, one line to me with the
+sha. Say in your next line that you hold this message.

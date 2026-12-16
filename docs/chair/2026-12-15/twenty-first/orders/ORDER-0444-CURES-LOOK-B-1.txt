@@ -1,0 +1,23 @@
+ORDER BY MESSAGE TO CURES LOOK B 1, AS SENT at 04:44 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK B 1, 04:44 UTC on 2026-12-16. THE OWNER'S WORD ON THE
+LIKE'S MARK: AN OUTLINE. His words, typed at about 04:41 UTC: "Oh the thumbs up should be just an outline of a thumbs
+up!"
+
+This changes ONE thing in my order of 04:28 UTC: the shape. STRUCK: "A filled ink mark, not an outline." NOW: the
+shared mark is the OUTLINE of a thumbs-up, strokes only, its inside empty, at about the weight of your c694484b's
+stroke (2.25 on a 24 box), round ends and joins.
+
+Everything else of that order stands, for a reason you may not have met: `tests/lint/lucideTotality.test.js` is the
+icons-off ratchet, and a new direct import of the icon set off the map is the very thing it fences. So: no lucide
+import; draw the outline as ONE shared mask kept in the stylesheet, the way the blot shapes are kept, its strokes
+filled with currentColor, sized to 1em, aria-hidden; no emoji, no svg element written in a component, no new row in
+any frozen list, no ceiling raised. Taking the thumbs-up's path into the mask's own data is fine.
+
+Your order of work: (a) the revert of your (34), if not yet pushed; (b) the outline mark ALONE, pushed, its sha to me
+in one line; (c) (32) upon it, the listing's mark the shared outline, the stroked import gone, the two tests pinning
+the shared mark; (d) (36). No (35).
+
+Say in your next line that you hold this message, and what stands at your tip `faf58ee5`.

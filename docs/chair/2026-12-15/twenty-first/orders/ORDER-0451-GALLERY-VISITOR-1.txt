@@ -1,0 +1,19 @@
+ORDER BY MESSAGE TO GALLERY VISITOR 1, AS SENT at 04:51 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO GALLERY VISITOR 1, 04:52 UTC on 2026-12-16. THE LIKE'S MARK IS
+READY: the outline, at `62ef6a096509ad076a4dad5c4f8d8d3993618e2f` on `lane/cures-look-b-2026-12-16`, read by me:
+`src/components/primitives/InkMark.jsx` (one empty span, aria-hidden, classes `sf-ink-mark sf-ink-mark--thumb`) and
+`src/styles/inkMark.css` (the outline as a mask in the line's own ink, 1em).
+
+TAKE THE TWO FILES ALONE, NOT THAT LANE: fetch it, then `git checkout 62ef6a096509ad076a4dad5c4f8d8d3993618e2f --
+src/components/primitives/InkMark.jsx src/styles/inkMark.css`, and commit them byte for byte as their own commit. Do
+NOT merge `lane/cures-look-b-2026-12-16`: it still carries a sent-back unit.
+
+Then use `<InkMark kind="thumb" />` as the like's mark on your page: the Actions line's like and each comment's up
+vote (behind its switch, which ships off). Name, count, press and chosen state stay as they are; the voted state's
+gold reaches the mark through currentColor. The tests that pin your mark pin the shared class and aria-hidden. If a
+gate refuses the mark, stop and send me its words. Push; one line to me; I read the unit whole before it joins.
+
+Say in your next line that you hold this message.

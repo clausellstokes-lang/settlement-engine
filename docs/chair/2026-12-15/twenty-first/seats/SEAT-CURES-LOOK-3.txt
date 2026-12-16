@@ -1,0 +1,95 @@
+SEATING MESSAGE: CURES LOOK 3, a builder seat of the TWENTY-FIRST chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (X-1 stands there). WHERE
+   THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: `lane/cures-look-2026-12-16` stands at `d854a3c7ca067903c95790cbea3f80e616327d82`, read by name
+   at seating. Read it by name yourself before anything else, and check your checkout against it letter for letter. If
+   the lane's tip differs, stop and say so, WITH ONE EXCEPTION: a tip that lies beyond the expected one by commits of
+   your predecessor's that change its STATE file alone is not a stop: fast-forward to it and say so in your first
+   message.
+2. YOUR BRANCH: `lane/cures-look-2026-12-16`, and no other. You are its one writer. Push only by the explicit refspec
+   `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`, from the repository's own checkout, where the hook
+   runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is newer. Never
+   master, never a forced push, never --no-verify, never an equal head. Your session's default instructions may name
+   another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `ab376dbc3b3b55dea3ecc125e61b022785a6ff02`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, in this chair's own folder on the same record,
+   `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`: five changes to how the first is read, which say what
+   point 0 says and bind the same way.
+4. YOUR START FILE: `docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` on the record at the sha of point 3.
+   READ IT WHOLE FROM THERE, after COMMON and before anything else: `git fetch origin
+   +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08` then `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt`. Its sha256, by `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt | sha256sum`, is
+   `53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`: if yours differs, stop and say so. Its first
+   paragraph ends "d seat's lane at its tip; BY POINTER; written 08:55 UTC on 2026-12-15)".
+5. NEWER THAN YOUR START FILE: YOU SUCCEED CURES LOOK 2, closed at its line at
+   `d854a3c7ca067903c95790cbea3f80e616327d82`, which succeeded CURES LOOK 1. By `prompts/START-SUCCESSOR.txt` their
+   chain is yours: CURES LOOK 1's start file (`docs/chair/2026-12-15/twenty-first/prompts/START-CURES-LOOK-1.txt`)
+   binds you as it bound them, with their units, their limits and their line to the chair, and their STATE
+   (`docs/chair/2026-12-15/twenty-first/cures-look/STATE.md` on your lane) with the RESUME PLAN at its foot, which
+   CURES LOOK 2 kept current for you and which is your order of work. THE FAST TRACK binds you as it bound them (the
+   chair's entry X-7, points 2 (c) to (i)): look only, CHOICES MADE listed in the STATE for the owner's striking, no
+   word changed. THE STYLE GUIDE on the chair's record (`docs/chair/2026-12-15/twenty-first/STYLE-GUIDE.md`) is the
+   measure of every choice; its TABS line and its LINES AND BLOTS line are the owner's word. YOUR ORDER: (a) (37),
+   WHOLE AS THE RESUME PLAN'S POINT 2b STATES IT, WITH ITS AMENDMENT: the chosen SUB tab wears the kit's black blot;
+   the MAIN row keeps its three-sided box (the chosen main tab drawn as before unit (15), its box on three sides
+   joined to the row's rule), and (15)'s underline on the main row goes; (15)'s phone cure stays: at 390 and 360 every
+   main tab's word stays inside its box, AND THE FOUR MAIN TABS STAND EVENLY SPACED (on the chair's pictures of the
+   fourth merge at 390, SUMMARY and SYSTEMS nearly touch while WORLD and NOTES stand far apart); (37)(f) leaves the
+   Account's list as it stands. ONE CHANGE TO 2b: the Crisis and Rumors tabs' missing link sign in
+   `src/styles/a11y.css` is LINK REACH 1's unit (39), on its own lane: do not edit a11y.css. (b) THE RESUME PLAN'S
+   POINT 2c, its own small unit, size only. (c) (42), THE BOOKMARK'S LIST CUT IN HALF, found on the chair's pictures
+   of the fourth merge at `495d06e12fc2e5ebfe31d9e8d95f475a71c91dfd`: on a Gallery visitor's page at 1440 by 900,
+   where the Actions list is longer, the "Jump to" list of the bookmark shows its last visible line cut in half
+   ("Settlement origin", its descenders under the list's rule). MEASURE FIRST on your lane, which holds (30), the
+   bookmark's margin: if no line is cut at 1440 by 900 and at 1280 by 720 on a made town's page and on a visitor's
+   page (the visitor's page is drawn by `src/components/gallery/GalleryDetail.jsx`; a stand-in reader as the chair's
+   builds use it, never a hosted service), say so in one line and build nothing. If a line is cut: the list's visible
+   height holds whole lines only, and when more of it lies below, its foot fades into the paper instead of a hard cut,
+   the list still scrolling as today; its words, its order, its folds and the Actions list unchanged; nothing of
+   GalleryDetail.jsx or of any gallery file changes (the bookmark's own files only). THE MERGES: the fourth merge
+   stands at `495d06e12fc2e5ebfe31d9e8d95f475a71c91dfd` on `lane/fifth-join-2026-12-13`; the fifth, being pushed now,
+   takes your lane at `33c9f498e7233efc26feb7a2c2b1ac946349a868`. Build on your lane's tip; merge a merge into it only
+   if a unit needs it, as a merge, never a rebase. PUSH each unit the moment it passes the hook, by the explicit
+   refspec. Then ONE line to the chair: CURES LOOK 3 UNIT <n> BUILT and the full sha, with the count of CHOICES MADE;
+   or CURES LOOK 3 STOP and the label. Pictures at 1440 and 390 as 2b names them, in your STATE by path. A message
+   that asks nothing does not end your turn; go on to the next unit. Keep the RESUME PLAN current at every push, for a
+   successor ON ANOTHER ACCOUNT.
+6. BESIDE YOU: On branches of their own, none of them yours: the join (`lane/fifth-join-2026-12-13`; THE FOURTH MERGE
+   stands at its tip; its joiner is pushing THE FIFTH MERGE upon it, each piece at a named sha; its sha comes to you
+   by message); CURES LOOK B 1 (`lane/cures-look-b-2026-12-16`: the like's mark as an outline thumbs-up on the
+   Gallery's listings, and Create's size row without its rule); CURES REDS 2 (`lane/cures-reds-2026-12-16`: the reds
+   the fast track left); LINK REACH 1 (`lane/link-reach-2026-12-16`: the link's sign where it does not yet reach, the
+   words' floor on the shared button and the page header's kicker, and (39), the Crisis and Rumors tabs' sign in
+   `src/styles/a11y.css`); GALLERY VISITOR 1 (`lane/gallery-visitor-2026-12-15`: the visitor's page of a Gallery
+   settlement, a security-class seat); and the word pass's builders, each on `lane/strict-<letter>-2026-12-16`. Every
+   other lane of the program waits on the owner's order. FILES YOU MAY SHARE WITH ANOTHER SEAT: the global floor's
+   style sheet and the site grammar's; add your rules in a section of your own, headed by your seat's name, at the
+   foot of the file, and change no line another seat's section holds. None writes to your lane. You write to none and
+   message none but the chair.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message, and in a second that your start file's
+   sha256 matched.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

@@ -1,0 +1,29 @@
+ORDER BY MESSAGE TO STRICT E 1, AS SENT at 05:13 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT E 1, 05:13 UTC on 2026-12-16. YOUR BUILD AT `b00f9aa0d9`
+READ WHOLE (every changed line of the panel, the hubs, the tabs, the registry hubs, search, the search index, the
+section heads, and every test move): ACCEPTED, with TWO THINGS TO MEND before it joins, and one signature.
+
+(1) A WEAKENED TEST, by a slip: `tests/ui/compendiumGrammar.test.jsx` line 853 now reads `check('no preset', 2); //
+   STRICT E row 130: ... check('runs in', 21); // ... check('intensity', 7); check('the', 51); check('goal', 0);
+   check('surplus', 0);`. Everything after the first `//` is a comment, so five checks no longer run. Put each check
+   on its own line and each note on its own line above it, so all six run; run the file. If a count has moved, it
+   moves only by your ruled rows' words, each named in your STATE.
+
+(2) THE COMPENDIUM'S SEARCH LINE, rows 2 and 72 together. Both are the line a stranger reads in a search result for
+   /compendium: row 2 (`LANDING_META.desc` in `CompendiumPanel.jsx`) on the page, row 72
+   (`VIEW_DESCRIPTIONS.compendium` in `src/lib/seo.js`) in the shared head. My ruling (1) of 04:46 UTC stands: ROW 72
+   IS YOURS TO BUILD, that one key alone, in place. Your new row 2, "Every list a settlement is forged from, and how
+   it runs.", fails the same test: it names nothing the Compendium holds. Write ONE line and put it in both places:
+   the concrete things the Compendium holds in plain words, under 160 characters, no word of the machinery. One that
+   meets it: "Sizes, institutions, powers, trade, magic and religion, stress and calamity: every list a settlement is
+   forged from, and how it runs." (133 characters). Your own wording is fine if it meets the same test. Move their
+   pins in the same commit.
+
+(3) SIGNED: the pin of the page's words, moved from 2,149 to 2,160 characters with its new hash, as moved by your
+   ruled rows 73, 75, 76, 79 and 80 alone.
+
+Everything else stands as built. The six base reds go TO FIX AFTERWARDS. Push (1) and (2) as one commit, one line to
+me with its sha; the build then joins the sixth merge. Say in your next line that you hold this message.

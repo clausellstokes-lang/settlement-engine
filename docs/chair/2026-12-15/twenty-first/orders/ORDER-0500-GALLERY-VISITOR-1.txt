@@ -1,0 +1,24 @@
+ORDER BY MESSAGE TO GALLERY VISITOR 1, AS SENT at 05:00 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO GALLERY VISITOR 1, 05:00 UTC on 2026-12-16. TWO LOOK UNITS AFTER
+THE LIKE'S MARK, under the fast track (look only, CHOICES MADE listed for striking; no word changes; the sign-in
+pop-up, the share panel and the composers untouched). Found on the chair's pictures of the fourth merge at
+`495d06e12fc2e5ebfe31d9e8d95f475a71c91dfd`, shown to the owner for striking.
+
+(40) EACH COMMENT'S "Report" (and "Delete" where the reader wrote it) leaves its own line: it stands at the right end
+   of the comment's name-and-date line, in the date's color, at 14 px (the floor for pressed words), never larger than
+   the comment's own words; its press area still 44 px tall at 390 by padding, not by a larger word. Today it is the
+   loudest word in the comments, alone on a line and larger than the comment.
+
+(41) THE SIX REACTIONS ("Worth exploring" to "Believable") are presses that read as plain bold words. At rest each
+   wears the kit's WASH blot (its own ink and words, as `Button` defines WASH); a reaction the reader has given wears
+   the black CHOSEN blot, not the green `success` ink it takes today; the count stays beside the label in a color
+   holding 4.5:1 on each ink; the words' floor held at 1440 and 390; the row wraps on the phone with its gap
+   unchanged. Signed out, the press still opens the sign-in pop-up as today.
+
+Order of work: the mark's two files and their use first (my 04:52 message), then (40), then (41), each its own commit,
+each pushed, one line to me per push. I read each whole before it joins.
+
+Say in your next line that you hold this message.

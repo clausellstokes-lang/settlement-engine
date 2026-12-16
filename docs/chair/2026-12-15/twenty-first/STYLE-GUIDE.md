@@ -6,6 +6,8 @@ this guide and a later entry of the chair's (`CHAIR-HANDOFF-TWENTY-FIRST.md`) di
 page is the reference for every other page. A builder's look choice is measured against this guide and listed in its
 STATE under CHOICES MADE, FOR STRIKING. Amended at 04:40 UTC on 2026-12-16 (X-11): the LIKES line, which named an icon
 set's thumbs-up and so contradicted the chair's later order; and two new lines under Controls, TABS and LINES AND BLOTS.
+Amended again in X-12: the LIKES line says OUTLINE, by the owner's word of about 04:41 UTC on 2026-12-16, and names the
+word Like, by his word of about 05:21 UTC on 2026-12-16.
 
 ## 1. The idea
 
@@ -97,9 +99,12 @@ Red is never decoration: the Crisis tab is drawn as its siblings are (ORDERED). 
 - FOLDS: a triangle at the right end of the head: pointing down while open, pointing up while folded. An up-pointing
   triangle means a fold and nothing else.
 - HINTS: a (?) beside the item, never a hint line beneath it.
-- LIKES: a thumbs-up drawn as the site's own ink mark, one shared mask filled with the line's own ink and hidden from
-  screen readers, never an icon set's glyph and never an emoji; a net count; no downvote (ORDERED on the Gallery's
-  listings and on the visitor's page of a Gallery settlement).
+- LIKES: the OUTLINE of a thumbs-up (the owner's word of 2026-12-16), drawn as the site's own ink mark: one shared
+  mask, its strokes in the line's own ink and its inside empty, hidden from screen readers, never an icon set's glyph
+  and never an emoji; a net count; no downvote (ORDERED on the Gallery's listings and on the visitor's page of a
+  Gallery settlement). Its word is Like, never Vote, wherever the site names it to a reader: a line reads Like, a
+  count reads 1 like or N likes, screen readers hear Like, Remove like or Sign in to like, and a sort reads Most
+  liked (ORDERED, the owner's word of 2026-12-16). Keys, data fields and server calls keep their old names.
 - TABS, on a settlement's page: the main row's chosen tab stands in its three-sided box of lines; the chosen sub tab is
   the black blot, with no underline (ORDERED, the owner's word of 2026-12-16).
 - LINES AND BLOTS: lines stay crisp ink rules (a tab's box, a field's underline, the hairlines); only filled things are

@@ -1,0 +1,21 @@
+ORDER BY MESSAGE TO STRICT B 1, AS SENT at 05:11 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter, save that its 2 ellipsis characters are written as three dots, this record being ASCII.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT B 1, 05:11 UTC on 2026-12-16. YOUR BUILD AT `448845b6bd`
+READ WHOLE (every changed line of the page, the bands, the closed lines, the copy, the purchase dialog, and the tests'
+moves): ACCEPTED, with ONE ROW SENT BACK.
+
+ROW 39 GOES BACK TO "Import settlements from the Gallery", in both lists (`pricing.tiers.cartographer.features` and
+the variant's), with its pins moved back in the same commit. The owner chose "Import" as the site's word for taking a
+Gallery settlement (his order of 2026-12-15 on the visitor's page, where the press reads "Import"; the Gallery's map
+and campaign presses say the same). A plan that sells it under another word reads as a second feature. The slip is
+mine: I let your table stand with that row at 04:12 UTC without checking it against his word.
+
+Accepted as built: the purchase dialog's saving marks worked by its code and rounded down (row 165, ruled before me);
+"Buy credits", "Balance", "Add a code", "Recording..."; a reader's own plan printed as a state; one button to the
+Hall; "Forge a settlement"; "Opening checkout..."; every other row as your table stands. The held rows stay held. Your
+reds equal the base's and go TO FIX AFTERWARDS.
+
+Push row 39 as its own commit, one line to me with its sha; the build then joins the sixth merge. Say in your next
+line that you hold this message.

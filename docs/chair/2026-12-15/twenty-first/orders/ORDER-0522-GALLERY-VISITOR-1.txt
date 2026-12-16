@@ -1,0 +1,32 @@
+ORDER BY MESSAGE TO GALLERY VISITOR 1, AS SENT at 05:22 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO GALLERY VISITOR 1, 05:22 UTC on 2026-12-16. TWO MORE UNITS AFTER
+(43), BY THE OWNER'S OWN WORDS of about 05:21 UTC: "Also remove the forge your own in the gallery page" and, of your
+Actions line, "the word vote should be changed to Like". His words rule them; I read each whole before it joins, as
+every unit of yours.
+
+FIRST, before (44): merge `lane/cures-look-b-2026-12-16` at `09f4667ae5ee3210599b6e21025d4be7cb5388b8` into your lane,
+as a merge, never a rebase. It holds the listing's outline mark at `89aaad9000d10a481574cf500b7e9a633bc15c2a`, which I
+accepted; the unit I sent back on that lane was redone there, so its tree is now right. (44) touches the same
+component.
+
+(44) "LIKE" FOR THE VOTE, EVERYWHERE THE SITE NAMES IT TO A READER, one word for one thing: your Actions line prints
+   "Like" before the outline mark (was "Vote"); the spoken names "Like", "Remove like", "Sign in to like" (were
+   "Upvote", "Remove upvote", "Sign in to vote"), on your page, on each comment's up vote behind its switch, on the
+   listing's mark (`GalleryListCard.jsx`) and on the older `VoteButton.jsx`; the count's words "1 like" and "N likes"
+   (`voteCountLabel` in `galleryUtils.js`, and `landing.js`'s `votes` key in place); the sort's label "Most liked"
+   (was "Top voted"; its key `top_voted` stays); the lines "Sign in to like public settlements." and "Your like could
+   not be saved." in place of `errors.signInToVote` and `errors.voteSaveFail`'s words, and the same in
+   `lib/gallery.js` and `GalleryComments.jsx`'s own error lines. Keys, function names, data fields and every server
+   call keep their names. Nothing under `supabase/` or `tests/security/` changes. Each pin of an old word moves with
+   it in the same commit, old beside new in your STATE.
+
+(45) THE GALLERY'S FACE WITHOUT "Forge your own": the gold button at the head of `/gallery`
+   (`src/components/GalleryPage.jsx`, `gallery.forgeYourOwn`) goes; the head keeps its title and its tabs as they
+   stand. The visitor page's Actions line keeps its own "Forge your own" where the maker allows no copy. A pin of the
+   button moves to assert it is gone.
+
+Order: (43), then (44), then (45), each its own commit and push, one line to me per push. Say in your next line that
+you hold this message.

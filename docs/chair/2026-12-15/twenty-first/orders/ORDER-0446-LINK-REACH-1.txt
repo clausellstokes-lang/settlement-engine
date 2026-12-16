@@ -1,0 +1,16 @@
+ORDER BY MESSAGE TO LINK REACH 1, AS SENT at 04:46 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LINK REACH 1, 04:46 UTC on 2026-12-16. (38) WIDENED, two more
+places under THE WORDS' FLOOR, measured by STRICT E 1 on the Compendium; build them after the hero's two, each pushed
+on its own:
+(38)(b) THE SHARED SMALL BUTTON: `Button` at size `sm` (`src/components/primitives/Button.jsx`) prints its word at 11
+px at 1,440 and 12 px at 390 (the Compendium's "Back", its filters and its keys' control). A pressed word stands at 14
+px or more at 1,440, 390 and 360. Measure every page where the small size prints before and after, and keep each row's
+layout whole at 390 and 360 (a filter row wraps rather than overflows). Words and presses unchanged.
+(38)(c) THE PAGE HEADER'S KICKER (`src/components/primitives/PageHeader.jsx`): 11 px small capitals at 4.18 to 1 on
+the Compendium's custom content page. A needed word that is not pressed stands at 12 px or more, at 4.5 to 1 or more
+on its ground, at every width; check every page that prints a kicker.
+Pictures before and after at 1,440 and 390 in your STATE; CHOICES MADE, FOR STRIKING. Say in your next line that you
+hold this message.

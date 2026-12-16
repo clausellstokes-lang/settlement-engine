@@ -1,0 +1,19 @@
+ORDER BY MESSAGE TO LINK REACH 1, AS SENT at 05:02 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LINK REACH 1, 05:02 UTC on 2026-12-16. ONE MORE UNIT, (39), AFTER
+(38) AND ITS WIDENING, under the fast track (look only, CHOICES MADE for striking).
+
+(39) THE CRISIS AND RUMORS TABS TAKE THE SIGN. The owner's word is "every single link on the website without
+   exception". In `src/styles/a11y.css` the sign and the wave name the dossier's sub tabs as
+   `.lk-tabs__sub.lk-tabs__tab--act:not(.is-crisis):not(.is-launch)` (lines 211 to 231 on the fourth merge's tree).
+   Since the owner's orders of 2026-12-16 the Crisis and Rumors tabs are drawn as their siblings, so the two
+   exclusions are leftovers: remove `:not(.is-crisis):not(.is-launch)` from that selector wherever it stands in those
+   rules, and nothing else. A pin that asserts the old exclusion is re-aimed by name, old beside new in your STATE.
+   Measure on a crisis town at 1440 (hover on Crisis shows what hover on Overview shows).
+
+CURES LOOK 3 (`lane/cures-look-2026-12-16`, seated at 05:02 UTC) makes the chosen sub tab a black blot in its (37) and
+edits no line of a11y.css; the merger joins the two. Push (39) as its own commit, one line to me.
+
+Say in your next line that you hold this message.

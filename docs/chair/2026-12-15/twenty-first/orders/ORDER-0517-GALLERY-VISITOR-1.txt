@@ -1,0 +1,25 @@
+ORDER BY MESSAGE TO GALLERY VISITOR 1, AS SENT at 05:17 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO GALLERY VISITOR 1, 05:17 UTC on 2026-12-16. DO NOT CLOSE YET: ONE
+MORE UNIT, (43), from the owner's own word on my picture of your page: "Isn't this a lot of space between the top of
+the dossier and the arrow?" Look only, fast track, CHOICES MADE for striking; I read it whole before it joins, as
+every unit of yours.
+
+(43) THE VISITOR PAGE'S HEADROOM AT THE DESK. Measured on my build of the fourth merge at 1440 by 900: the header
+   strip's foot at 40.8 px; your page's dark bar begins at about 320 px, so about 280 px of painting stand between
+   them, nearly a third of the first screen. On a made town's page the dark bar begins at 123 px, 82 px under the
+   strip's foot (CURES LOOK B 1 measured it at its unit (33)); that is the owner's measure ("see how much margin
+   before scrolling is in the dossier's first load"). Make your page's dark bar begin where a made town's page begins
+   its own, at every desk width, BY THE SAME EXPRESSION a settlement's page uses for that room (in `src/App.jsx`,
+   main's top padding at the desk), not by a new number, so the two cannot drift. The settlement's picture stays the
+   page's background: it shows in the band above the paper and down both sides, as now. The phone stays as your (d)
+   left it. Nothing else moves except by the band's shortening. Pictures at 1440 by 900 and 1280 by 720, old beside
+   new, with a made town's page measured beside them, by path in your STATE.
+
+THE FIFTH MERGE, now in its security run, holds CURES LOOK B 1's (33), which gives six sheet pages the same room
+through a variable `--sf-page-room` that App.jsx hands main. When I send you the fifth's sha, merge it into your lane,
+measure again, and if that rule reaches your page keep ONE expression, not two.
+
+Push (43) as its own commit, one line to me. Say in your next line that you hold this message.

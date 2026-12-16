@@ -1,0 +1,21 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 04:49 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 04:49 UTC on 2026-12-16. THE FOURTH MERGE ACCEPTED
+at `495d06e12fc2e5ebfe31d9e8d95f475a71c91dfd`, read by name: its history holds the third merge, the visitor's cure
+eccc917a, 0aa137fb and f5c0ddc3, and no later commit of the visitor lane; under supabase/ and tests/security/ its
+three files are byte for byte the cure's; SettlementCard's conflict resolved with both sides kept.
+
+THE FIFTH MERGE, BEFORE ITS CHECKS BEGIN: take these tips, each extending the one my orders named, all read and
+accepted:
+- c. cures-look-2026-12-16 at `33c9f498e7233efc26feb7a2c2b1ac946349a868` (unit (29); its one change under
+  tests/security/, campaignPartsReadThePage, I have read whole and accepted). NOT its newer tip.
+- d. cures-look-b at `ef8c76362befe990bd9e56d208e740d73218acb3`, as at 04:28. Nothing past it.
+- e. link-reach at `29228ebdc4983d06b1a915b5aa91fc8c0ccc158c` (its (34) and (35), (35)(d)'s browser case read whole
+  and accepted). It already holds cures-look-b's e1abaa9a.
+- f. cures-reds at `673c2bfad960356bb1790eca7330089dd6f3e563`, last, as at 04:28.
+- a and b as at 04:16.
+If you have already begun the fifth's checks, finish them as they stand; these then go into the sixth. Then lint,
+build, the one security run, the push, and one line to me with the sha. Say in your next line that you hold this
+message and which tips your fifth merge holds.

@@ -1,0 +1,10 @@
+ORDER BY MESSAGE TO CURES LOOK 2, AS SENT at 04:45 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 2, 04:46 UTC on 2026-12-16. (29) at `33c9f498e723`
+READ WHOLE AND ACCEPTED, the security case's diff included: the file turns the switches on for its own run, its cases
+otherwise unchanged, and gains the one case of the tabs absent with the switches off; it joins in the sixth merge.
+CHOICE KEPT: two constants, one for each tab, in place of one switch; each turned true brings its tab back as it
+stood. Go on with (37) as ordered at 04:03, 04:08 and 04:10 UTC, then the unit by message. Say in your next line that
+you hold this message.
