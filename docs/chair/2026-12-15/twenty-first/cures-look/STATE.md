@@ -1195,6 +1195,10 @@ scripts) is lost with this session and not needed.
    link, the recovery session, the password, the confirmation or a redirect changes; no test loosened, skipped or removed); every
    state pictured at 320, 390 and desk, before and after. Push, send the chair the sha with the picture list; it joins a merge only
    after the chair has read it whole and the owner has seen it. Line to the chair: session_019yED1Q88q87QZZumdG6rAK.
+   ONE RULE MORE (the chair's message of 18:10 UTC, by the owner's word at 18:10 UTC on alignment, "its fine as long as there is some
+   consistency on which ones are which"): the three are one-message pages, so their words and buttons are CENTERED together, each
+   button its own width, never stretched across the sheet (CURES LOOK B 3 applies the same rule to the not-found family, the failure
+   screens and the purchase's result).
 2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; the floor re-aim, the Surveyor's leaving, unit (i), unit (j), the tenth merge (merged) and unit (k) BUILT; NEXT: whatever the chair rules (the eleventh merge takes (j) and (k)) (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
