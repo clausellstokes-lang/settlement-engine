@@ -5,7 +5,7 @@ Lane: `lane/strict-l-2026-12-16`, made at `a22f00d47ab828099adefa4de806af634cf12
 equal at seating. The unit file is point 5 of the seating message (to stand on the record as
 `docs/chair/2026-12-15/twenty-first/prompts/START-STRICT-L-1.txt`).
 
-## STATUS at 18:01 UTC on 2026-12-16: UNIT (F), "CREATE" BECOMES "FORGE": BUILT, COMMITTED, NOT PUSHED; ITS WORDS WITH THE CHAIR
+## STATUS at 18:15 UTC on 2026-12-16: UNIT (F) SIGNED (18:05 UTC), MERGED OVER STRICT I 1 AND STRICT E 2, PUSHED; HOLDING
 in both copies, the parity case green. Old / new:
 - welcome: "The free plan holds three saves. Cartographer has unlimited saves." / "A free account keeps three saved
   settlements. Cartographer keeps any number."; "Narrative refinement (the optional prose layer) costs credits per
@@ -193,11 +193,25 @@ TESTS: every file that names `/create` or the label, the arrow trio, routes, sit
 red on `56e99bbcc7` too (28 in the list, plus arrowHeader's two), and one 20-second timeout under load passed alone (33
 of 33). eslint green; `appVoice.walker` green.
 
+UNIT (F) SIGNED by the chair's message of 18:05 UTC: W1, W2, W4, W6, W7, W8, W10, W9 (shown to the owner), the
+phoneBarOrder width (b). The map's line stays as it stands. The glow is the chair's to judge from the merged picture.
+MERGED (both accepted, both on the tenth): `lane/strict-i-2026-12-16` at `396833d26e`, then `lane/strict-e-2026-12-16` at
+`7a91c4a561`. Where the units met, as the chair ruled letter for letter:
+- The Guide's first step (W3 over STRICT I 1's step): "Open "Forge" and press "Forge a settlement". Without an account,
+  you get 1 town a day, kept in this browser." (its count and noun still read from `anonGenCounter.js` and
+  `hero.v2.townOne`). Its pin: `tests/lint/guideControls.guard.test.js`, the first step's pattern `Open <Q>Create<\/Q>` /
+  `Open <Q>Forge<\/Q>`. `GUIDE_CONTROLS` keeps 'Forge' (W2); W4 kept.
+- The Compendium note (W5 over STRICT E 2): "Chosen in Forge under Regional threat, or rolled when a settlement is
+  forged." Its pins: `compendiumMonsterThreat.test.jsx` (the note's words; STRICT E 2's control check kept, its message
+  "as Forge prints it"); `compendiumGrammar.test.jsx` tier-village, recomputed from the merged text: 2,135 and a7bb0dd2...
+  (STRICT E 2's) / 2,134 and 20c63e48... FOR THE CHAIR'S SIGNING.
+TESTS after the merges: the 73 files of the unit, the Guide guard, the Compendium census, grammar and threat cases: 74
+files; every red is red on `56e99bbcc7` too, but `createFormFrame.test.jsx`'s "advanced, desk" cases, which time out at
+20 s here and time out on both accepted tips alone as well (STRICT E 2's tip: 2; STRICT I 1's: 1): TO FIX AFTERWARDS.
+
 ## RESUME PLAN (for a successor on another account)
 
-UNIT (F) FIRST: its commit stands on the local branch only until the chair signs its words (W1 to W10). If this
-container is lost, rebuild it from the section above on `56e99bbcc7` (fast-forward), then send the words and push on
-the chair's signature by `git push origin HEAD:refs/heads/lane/strict-l-2026-12-16`.
+UNIT (F) IS SIGNED, MERGED AND PUSHED: hold for the chair's next message.
 
 The unit is BUILT: part one and part two stand on this lane's tip. What is left is the chair's, not a builder's:
 1. `git fetch origin lane/strict-l-2026-12-16`, stand at its tip, `npm ci`; read the end of

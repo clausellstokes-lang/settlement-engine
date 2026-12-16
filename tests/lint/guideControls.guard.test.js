@@ -76,7 +76,7 @@ describe('the Guide names every control exactly as its page prints it', () => {
   });
 
   test('THE FIRST STEP\'S BUTTON IS THE SIGNED-OUT BUTTON: its quoted word is the word that button renders', () => {
-    const step = guideSrc.match(/<Step>Open <Q>Create<\/Q> and press <Q>([^<]+)<\/Q>/);
+    const step = guideSrc.match(/<Step>Open <Q>Forge<\/Q> and press <Q>([^<]+)<\/Q>/);
     expect(step, 'the first step names the signed-out forge').toBeTruthy();
     const hero = read('src/components/HomeHero.jsx');
     expect(rendersKey(hero, 'hero.v2.headline'), 'the signed-out title button renders hero.v2.headline').toBe(true);
