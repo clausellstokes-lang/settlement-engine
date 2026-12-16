@@ -19,8 +19,8 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (9) | at 390 the made draft's dark bar takes the blotched edge it has at 1440 | BUILT `86830e1604382de6955384ac3358c831f18977d2` |
 | (10) | the joint's one red (saved page at 1440, the right box's first line inside the dark's foot band); its checks at 1920 and of the left box | BUILT `7c251ded72da55f644c1a074b876bb7a6008a46b` |
 | (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | BUILT `741a47f8e0a92d37ad00800c431808ab2a428186` |
-| (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | BUILT (this push; the Account's tabs held for the third merge) |
-| (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | not begun |
+| (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | BUILT `34141509f099c790a40243c424a6dc25fb39e079` (the Account's tabs held for the third merge) |
+| (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | BUILT (this push) |
 | (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | not begun |
 | (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | not begun |
 | (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | not begun |
@@ -130,6 +130,20 @@ file that reads one of the changed parts (61 files, 729 cases): against the base
 two (`organicDevices`: the kit's sheet now reads only its five sizes; `sectionListLive`: the list's own sheet is unchanged,
 the box's links raised from the rail's sheet); THE 23 LEFT are listed under TO FIX AFTERWARDS.
 
+## UNIT (13)
+
+MEASURED at 390 and 360 (the Library seeded as `e2e/library-folder-head.spec.js` seeds it: a folder of a long name holding one
+settlement, and one loose settlement): after unit (11) the page no longer widened, but both ledgers stood wider than their
+scroll wrappers (456 in 316, 421 in 334): the row's last columns, "Health" cut at "Stra" and the actions with the "Actions"
+head, stood off the screen. CAUSE: the row's name and its campaign line (`settlements/SettlementCard.jsx`) were unbreakable
+(`nowrap`, the campaign line also unshrinkable), 282 px in a phone's cell. CURE: at a phone both wrap (`whiteSpace: normal`,
+the campaign line may shrink); at the desk as before. AFTER: 316 in 316 and 316 in 334 at 390; 286 in 286 and 289 in 304 at
+360; every column on the screen. WITH IT, A CONSEQUENCE OF UNIT (12) CURED HERE: the row's "Open" set its own size inline at
+12 px (below the floor, and after (12) under "More" at 14, where its pin holds it a size above): it takes the scale's next
+step, 15 (`FS.lg`). Ran by name: the 24 unit files naming `SettlementCard` and `libraryLedgerPhone`: 461 of 467, the six
+red the base's own (`deepCraftKillList` 4, its ceilings, red alike on the base; `libraryLedgerPhone`, X-9 point 2 (a);
+`lookSiteLibraryFinds` "a size above More", red after (12) and cured here).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -151,6 +165,8 @@ the box's links raised from the rail's sheet); THE 23 LEFT are listed under TO F
    admin's pages included, not page by page.
 9. (12) A section list standing without the box, and an action line outside the box and the row's menu, keep the label size
    (their own sheets are unchanged; both pins hold that the one is drawn as the other).
+10. (13) At a phone a long name and its campaign wrap onto more lines; nothing is cut with an ellipsis.
+11. (13) "Open" at 15 px, the step above "More" (14), by the pin's own rule.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -185,6 +201,9 @@ the box's links raised from the rail's sheet); THE 23 LEFT are listed under TO F
    desktop popup byte-identical to its capture). Each wants its pin re-aimed to the ruled floor (the chair's (12)).
 7. (12) The Account's section tabs at 390 stand at 12: raised after the third merge is merged into this lane.
 8. `tests/ui/verbLineTarget.test.js` (4) (`src/styles/organicChrome.css`): red on the base alike.
+9. (13) `settlements/SettlementCard.jsx` will meet LIBRARY SHEET 1's sheet in the third merge (its rows: the name the link,
+   "Open" gone): this lane's lines there are the two `whiteSpace` at a phone and "Open"'s size, which goes with "Open".
+10. `tests/design/deepCraftKillList.test.js`: four ceilings red on the base alike.
 
 ## FOR THE OWNER'S SIGNING
 

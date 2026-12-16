@@ -323,12 +323,14 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           {/* On a phone the name line wraps, as the action cluster's does below (the row gets
               taller, which is free): a folder card's "name · world" would not, so its table ran
               44 px past the folder's box and cut Open, the menu and Delete at its right edge. */}
+          {/* AT A PHONE THE NAME AND ITS CAMPAIGN WRAP (CURES LOOK 1, unit (13)): unbroken, they held the row past the phone's width
+              and the ledger's last columns (its heads among them) stood off the screen */}
           <div style={{ display:'flex', alignItems:'baseline', gap:SP.sm, minWidth:0, flexWrap: mobile ? 'wrap' : 'nowrap' }}>
             <span aria-hidden="true" style={{ flexShrink:0, lineHeight:0, alignSelf:'center' }} dangerouslySetInnerHTML={{ __html: medallion }} />
             {/* The name is a real heading so screen-reader users navigate row-by-row. */}
-            <h3 style={{ margin:0, fontSize:FS.lg, fontWeight:700, color:INK, fontFamily:serif_, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', minWidth:0 }}>{s.name}</h3>
+            <h3 style={{ margin:0, fontSize:FS.lg, fontWeight:700, color:INK, fontFamily:serif_, overflow:'hidden', textOverflow:'ellipsis', whiteSpace: mobile ? 'normal' : 'nowrap', minWidth:0 }}>{s.name}</h3>
             {/* "name · world" — the owning campaign after the interpunct. */}
-            {campaignName && <span style={{ fontSize:FS.sm, color:SECOND, whiteSpace:'nowrap', flexShrink:0 }}><span aria-hidden="true">· </span>{campaignName}</span>}
+            {campaignName && <span style={{ fontSize:FS.sm, color:SECOND, whiteSpace: mobile ? 'normal' : 'nowrap', flexShrink: mobile ? 1 : 0 }}><span aria-hidden="true">· </span>{campaignName}</span>}
           </div>
           {/* ⛔ THE FOLDED COLUMNS (browser pass 3, 2026-09-19). At phone width the Size and
               Status cells below do not render — six columns of ledger measured 547 px inside a
@@ -548,7 +550,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               {/* "Open" is the kit's word, the first of the row's words the heavier (LOOK SITE 3; the chair's T-43
                   point 6 (a)): no tinted box, the page's ink underlined in the hairline, a size above "More". */}
               <Button variant="ghost" size="sm" disabled={!active} onClick={() => active && onView(s)} aria-label={`Open ${s.name}`}
-                style={{ color:INK, fontSize:chromeFontSize(FS.sm, mobile), textDecorationLine:'underline', textDecorationColor:BORDER, textDecorationThickness:'1px', textUnderlineOffset:'0.2em' }}>Open</Button>
+                style={{ color:INK, fontSize:FS.lg, textDecorationLine:'underline', textDecorationColor:BORDER, textDecorationThickness:'1px', textUnderlineOffset:'0.2em' }}>Open</Button>
 
               {/* Edit mode's door. It sets the editor's transient mode and opens the
                   same dossier the row already opens, so no new prop crosses the three
