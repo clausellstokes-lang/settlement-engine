@@ -156,7 +156,7 @@ const RECORD = path.join(path.dirname(new URL(import.meta.url).pathname), 'galle
 const CHOICES = {
   none: [],
   sizeTown: [['filter', 'Town']],
-  sizeTownRiverValley: [['filter', 'Town'], ['filter', 'River Valley']],
+  sizeTownRiverValley: [['filter', 'Town'], ['filter', 'River valley']], // RE-AIMED (STRICT D, D35 to D41, the chair's ruling of 08:59 UTC): was 'River Valley'
   hasImage: [['filter', 'With an image']], // RE-AIMED (STRICT D, D50)
   searchMoss: [['search', 'moss']],
   sortNewest: [['sort', 'newest']],
@@ -264,7 +264,7 @@ describe('THE CASE: a value outside the vocabulary is cased on the card as the b
   });
   test('a labelled tier and a labelled terrain print their labels to the character, unwrapped', () => {
     const line = facts({ tier: 'town', terrain: 'riverside', population: 141 });
-    expect(line.textContent).toBe('Town · River Valley · 141 pop.'); // RE-AIMED (SITE-PAGE GALLERY 12): the Founding Worlds' separator
+    expect(line.textContent).toBe('Town · River valley · 141 pop.'); // RE-AIMED (STRICT D, D35 to D41, the chair's ruling of 08:59 UTC): was 'River Valley' // RE-AIMED (SITE-PAGE GALLERY 12): the Founding Worlds' separator
     expect(line.children.length).toBe(0);
   });
 });

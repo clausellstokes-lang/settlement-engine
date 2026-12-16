@@ -19,7 +19,7 @@ the source, each row naming its file. The maps' side and the Campaigns tab stand
 
 ## Counts
 
-- ROWS: 109. KEPT 54, REWRITTEN 44, GONE 3, HELD 0, ANOTHER'S 6 (after the chair's rulings of 08:59 UTC, Part 4b; at the table's push: KEPT 47, REWRITTEN 39, HELD 8, ANOTHER'S 10) (printed on this surface by a file or key another
+- ROWS: 109. KEPT 48, REWRITTEN 50, GONE 3, HELD 0, ANOTHER'S 6 (after the chair's rulings of 08:59 UTC, Part 4b; at the table's push: KEPT 47, REWRITTEN 39, HELD 8, ANOTHER'S 10) (printed on this surface by a file or key another
   surface owns: listed, not changed), UNREACHED 2 (D108, D109: the maps' side behind its closed door, and two files no
   page mounts; untested, left as they stand).
 - THE APP'S OWN WORDS on the surface as a reader reaches it (the list signed out with six listings, its states, and the
@@ -80,13 +80,13 @@ unreached and untested (left as it stands, its reason in the row).
 | D32 | fold head | L | Size | K | Size | The one list's word (T-49 4 (b)). |
 | D33 | ticks under Size | L | Thorpe, Hamlet, Village, Town, City, Metropolis | X | (unchanged) | `TIER_LABELS` in `src/components/new/design.js`, Create's and the site's; already the one list's words. |
 | D34 | fold head | L | Terrain | K | Terrain | Exact. |
-| D35 | tick | L | Plains / Farmland | K | Plains / Farmland | KEPT AT BUILD: `tests/design/galleryFilterNames.census.test.jsx` is a guard that holds each terrain tick equal to Create's word to the character, and a guard is never weakened (H 16). One ruling over both (Part 4). |
-| D36 | tick | L | Rolling Hills | K | Rolling Hills | KEPT AT BUILD: `tests/design/galleryFilterNames.census.test.jsx` is a guard that holds each terrain tick equal to Create's word to the character, and a guard is never weakened (H 16). One ruling over both (Part 4). |
-| D37 | tick | L | Forest / Woodland | K | Forest / Woodland | KEPT AT BUILD: `tests/design/galleryFilterNames.census.test.jsx` is a guard that holds each terrain tick equal to Create's word to the character, and a guard is never weakened (H 16). One ruling over both (Part 4). |
-| D38 | tick | L | River Valley | K | River Valley | KEPT AT BUILD: `tests/design/galleryFilterNames.census.test.jsx` is a guard that holds each terrain tick equal to Create's word to the character, and a guard is never weakened (H 16). One ruling over both (Part 4). |
+| D35 | tick (and Create's terrain option) | L | Plains / Farmland | RW | Plains / farmland | RULED by the chair (08:59 and 09:25 UTC on 2026-12-16) and BUILT with Create's option in one commit, the census (`tests/design/galleryFilterNames.census.test.jsx`) holding them equal: sentence case (T-49 3 (c)); only printed words move, no stored value. |
+| D36 | tick (and Create's terrain option) | L | Rolling Hills | RW | Rolling hills | RULED by the chair (08:59 and 09:25 UTC on 2026-12-16) and BUILT with Create's option in one commit, the census (`tests/design/galleryFilterNames.census.test.jsx`) holding them equal: sentence case (T-49 3 (c)); only printed words move, no stored value. |
+| D37 | tick (and Create's terrain option) | L | Forest / Woodland | RW | Forest / woodland | RULED by the chair (08:59 and 09:25 UTC on 2026-12-16) and BUILT with Create's option in one commit, the census (`tests/design/galleryFilterNames.census.test.jsx`) holding them equal: sentence case (T-49 3 (c)); only printed words move, no stored value. |
+| D38 | tick (and Create's terrain option) | L | River Valley | RW | River valley | RULED by the chair (08:59 and 09:25 UTC on 2026-12-16) and BUILT with Create's option in one commit, the census (`tests/design/galleryFilterNames.census.test.jsx`) holding them equal: sentence case (T-49 3 (c)); only printed words move, no stored value. |
 | D39 | tick | L | Coastal | K | Coastal | |
 | D40 | tick | L | Mountain | K | Mountain | |
-| D41 | tick | L | Desert / Arid | K | Desert / Arid | KEPT AT BUILD: `tests/design/galleryFilterNames.census.test.jsx` is a guard that holds each terrain tick equal to Create's word to the character, and a guard is never weakened (H 16). One ruling over both (Part 4). |
+| D41 | tick (and Create's terrain option) | L | Desert / Arid | RW | Desert / arid | RULED by the chair (08:59 and 09:25 UTC on 2026-12-16) and BUILT with Create's option in one commit, the census (`tests/design/galleryFilterNames.census.test.jsx`) holding them equal: sentence case (T-49 3 (c)); only printed words move, no stored value. |
 | D42 | fold head | L | Magic | K | Magic | |
 | D43 | ticks under Magic: printed / spoken | L | None, Low, Medium, High printed (by a style) / none, low, medium, high spoken | RW | None, Low, Medium, High, printed and spoken | A control's spoken name is written as its printed word (T-48 2 (a)); the words become labels, not a style's capitals. |
 | D44 | fold head | L | Culture | K | Culture | |
@@ -132,7 +132,7 @@ unreached and untested (left as it stands, its reason in the row).
 | D74 | picture, alt (the size's painting) | L | A painting of a typical town, not of Dunham itself. | RW | A painting of a typical town, not of Dunham. | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT (`gallery.stockImageAlt`, wherever it prints). |
 | D75 | picture, alt (the maker's own) | L | {the maker's alt}, else {name}, else Settlement image | K | (unchanged) | The maker's words, else the name. |
 | D76 | name, a button | A | {name} (no name: Untitled settlement) | K | (unchanged) | The settlement's own; `gallery.untitled` is the site's one word for a nameless one, printed on the visitor's page too. |
-| D77 | quiet line | L | Town · River Valley · 900 pop. | K | Town · River Valley · 900 pop. | The terrain as its tick prints it (D38, kept by its guard); "pop." is the settlement page's own one form, which the card and the visitor's head print alike (`tests/design/galleryCountWords.test.jsx`). |
+| D77 | quiet line | L | Town · River Valley · 900 pop. | RW | Town · River valley · 900 pop. | The terrain as its tick prints it (D38, built); "pop." is the settlement page's own one form (`tests/design/galleryCountWords.test.jsx`). |
 | D78 | marks | L | Curated | K | Curated | |
 | D79 | marks | L | Unlisted | K | Unlisted | RULED by the chair at 08:59 UTC on 2026-12-16: kept. |
 | D80 | tags line | L | {government} · {magic} magic · {stability} · {resource} · {tags} | K | (unchanged) | The settlement's own facts and the maker's tags. |

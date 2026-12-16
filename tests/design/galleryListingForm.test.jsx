@@ -68,7 +68,7 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
 
   it('(4) the quiet line is parted by " · "', () => {
     const { container } = card(FULL);
-    expect(container.querySelector('.sg-card-meta').textContent).toBe('Town · River Valley · 141 pop.');
+    expect(container.querySelector('.sg-card-meta').textContent).toBe('Town · River valley · 141 pop.'); // RE-AIMED (STRICT D, D35 to D41, the chair's ruling of 08:59 UTC): was 'River Valley'
   });
 
   it('(5) the description stands directly under the quiet line, before the figure\'s line, cut after three lines', () => {
