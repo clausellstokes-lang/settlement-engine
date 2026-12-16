@@ -522,7 +522,8 @@ first (a scratch worktree at `d854a3c7`).
 | (37) | the chosen sub tab the kit's black blot; the main row's three-sided box back, evenly spaced at a phone; `.lk-edit-tab` the same blot | BUILT `a040fc65f1cf0d464de1488d72f2f20130866fa1` |
 | 2c | the privacy block's notes to 14 px, size only | BUILT `987784946a5bcd8dabdaf46ac6545243fdd92647` |
 | (42) | the bookmark's "Jump to" list: whole lines only, its foot fading when more lies below | BUILT `04cc949f31220279b2a2e2384e25c2b2a18e426e` |
-| 2d | (the chair's order of 05:51 UTC) the privacy block's five titles to 14 px, size only | BUILT (this push) |
+| 2d | (the chair's order of 05:51 UTC) the privacy block's five titles to 14 px, size only | BUILT `473fe109e960dcbf060964af358fb7a6eb62391d` |
+| (49) | (the chair's order of 07:07 UTC) the Account's Profile without its "Save profile" | BUILT (this push) |
 | (37)(g) | (the chair's order of 05:19 UTC) after (37) no sub tab shows the hover sign on a dark ground; a launch-ground tab shows it in its own light ink | BUILT `904b1d8753284e87c12fd54fd900d4e30c3a10ee` |
 
 ## UNIT (37)
@@ -648,6 +649,23 @@ its window. Pictures OLD `pictures/2c-privacy-1440.png`, `pictures/2c-privacy-39
 `pictures/2d-privacy-390.png`. RAN BY NAME the 12 files of 2c: 321 of 324, the 3 red `phoneChromeFloor.census`'s, the base's.
 TO FIX AFTERWARDS item 4 (2c's titles) is cured here.
 
+## UNIT (49)
+
+THE ORDER (the chair's message of 07:07 UTC on 2026-12-16, after this seat's close; fast track, no words): Profile's "Save profile"
+called `handleSaveProfilePreferences`, which saves only the e-mail notice setting (shown nowhere) and the AI model choice; since (31)
+that field stands on Data with its own Save calling the same handler. BUILT: `src/components/account/AccountProfileSection.jsx`: the
+button gone, and with it Profile's error slot for that save (`profileError` was set by that handler alone; Data prints the same
+message under its own Save), and the four props it read (`profileError`, `profileSaving`, `profileSaved`,
+`handleSaveProfilePreferences`); two comments that named the button reworded; `Button` stays (the name's Save, Cancel, Edit).
+`src/components/AccountPage.jsx`: those four no longer handed to Profile; Data's handing, the handler and its state unchanged. NOT
+CHANGED: `AccountModelPreferenceField.jsx` (its field and button exactly as they were; its head comment still speaks of Profile's
+button, left as the order keeps the file whole), the name, the picture, the credit toggle and the chair line with their own saves.
+TEST ADDED, `tests/ui/accountPage.smoke.test.jsx`: one case, Profile mounts with no "Save profile" (its "Edit name" present as the
+control), and Data's model field stands with its "Save" after it. RAN BY NAME, the 68 files naming the Account's files with
+`deepCraftKillList`: 702 of 709 run (1 skipped by its file); the 6 red red on the base `473fe109` case for case (`arrowHeader` 2,
+`deepCraftKillList` 4). ONE COUNT MOVED BY THIS UNIT, NOT RE-PINNED: `deepCraftKillList` tintedCallouts 138 to 137 (Profile's tinted
+error box gone), its ceiling 148 already unequal on the base (CURES LOOK 2's note); for whoever lowers those ceilings.
+
 ## TO FIX AFTERWARDS (CURES LOOK 3)
 
 1. `tests/ui/lookChromeIndexTabs.test.jsx` (3), `organicSamples` (1), `lookPanelsEditStack` (1), `lookPanelsFoldMarks` (1),
@@ -661,7 +679,7 @@ TO FIX AFTERWARDS item 4 (2c's titles) is cured here.
 ## CLOSE (CURES LOOK 3)
 
 CLOSED 2026-12-16 about 06:05 UTC, with every ordered unit built and pushed, at the tip that carries this file. BUILT: (37)
-`a040fc65f`, 2c `987784946`, (42) `04cc949f3`, (37)(g) `904b1d875`; after the close, 2d (the chair's 05:51 UTC order). NOT BUILT: none ordered. CHOICES MADE: 7 (above). SIGNED BY THE
+`a040fc65f`, 2c `987784946`, (42) `04cc949f3`, (37)(g) `904b1d875`; after the close, 2d (the chair's 05:51 UTC order) and (49) (07:07 UTC). NOT BUILT: none ordered. CHOICES MADE: 7 (above). SIGNED BY THE
 SEAT: none. FOR THE OWNER'S SIGNING: none. Scratch (two vite servers in the e2e mode, the stand-in reader, three scratch
 worktrees outside the repository, the measuring scripts) is not committed and not needed.
 
@@ -680,7 +698,7 @@ worktrees outside the repository, the measuring scripts) is not committed and no
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED): (37), 2c, (42), (37)(g) and 2d BUILT (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
+2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED): (37), 2c, (42), (37)(g), 2d and (49) BUILT (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
    bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
    MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
    say so and build nothing; else the list's visible height holds whole lines only and its foot fades into the paper when more lies
