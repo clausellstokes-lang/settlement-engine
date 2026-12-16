@@ -210,7 +210,7 @@ describe('the gallery list surface — the error state is recoverable and never 
 
     render(<GalleryPage onNavigate={() => {}} />);
     expect(await screen.findByText('Alpha')).toBeTruthy();
-    expect(screen.getByText('1 public settlement')).toBeTruthy();
+    expect(screen.getByText('1 settlement')).toBeTruthy(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D58
 
     // Applying a tier facet is a NEW query — and it fails.
     // RE-KEYED (SITE-PAGE GALLERY 2): the Size value is a tick box in a fold, where it was a chip.
@@ -228,8 +228,8 @@ describe('the gallery list surface — the error state is recoverable and never 
     // The strip is present and says NOTHING; the alert says what happened.
     const countStrip = screen.getByRole('status');
     expect(countStrip.textContent).toBe('');
-    expect(screen.queryByText('0 public settlements')).toBeNull();
-    expect(screen.queryByText('1 public settlement')).toBeNull();
+    expect(screen.queryByText('0 settlements')).toBeNull(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D58
+    expect(screen.queryByText('1 settlement')).toBeNull();
   });
 
   test('Try again re-runs the failed query and clears the error line', async () => {

@@ -136,7 +136,7 @@ export default function AccountRecoveryQuestionsSection() {
 
         {/* Status — set / not set, with the current questions listed when set. */}
         {current === null ? (
-          <div style={{ fontSize: FS['14'], color: BODY }}>Loading…</div>
+          <div style={{ fontSize: FS['14'], color: BODY }}>Loading your questions…</div>
         ) : (
           <div style={{ fontSize: FS['14'], color: INK, fontWeight: 600 }}>
             {hasQuestions

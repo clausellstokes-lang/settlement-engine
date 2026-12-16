@@ -106,7 +106,7 @@ function shownFilterValues() {
 }
 
 async function settle() {
-  await waitFor(() => expect(screen.getByText(/2 public settlements/)).toBeTruthy());
+  await waitFor(() => expect(screen.getByText(/2 settlements/)).toBeTruthy());
 }
 
 /** A filter value by its printed name, whichever control draws it (a chip at the base, a tick box at the tip). */
@@ -147,7 +147,7 @@ describe('THE COMPOSITION: the list stands in the grammar', () => {
       expect(root.querySelector('#gallery-search')).not.toBeNull();
       expect(within(root).getByRole('group', { name: 'Gallery view' })).toBeTruthy();
       const status = root.querySelector('[role="status"][aria-live="polite"]');
-      expect(status?.textContent).toBe('2 public settlements');
+      expect(status?.textContent).toBe('2 settlements'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D58
     });
   }
 });
@@ -156,8 +156,8 @@ const RECORD = path.join(path.dirname(new URL(import.meta.url).pathname), 'galle
 const CHOICES = {
   none: [],
   sizeTown: [['filter', 'Town']],
-  sizeTownRiverValley: [['filter', 'Town'], ['filter', 'River Valley']],
-  hasImage: [['filter', 'Has image']],
+  sizeTownRiverValley: [['filter', 'Town'], ['filter', 'River valley']], // RE-AIMED (STRICT D, D35 to D41, the chair's ruling of 08:59 UTC): was 'River Valley'
+  hasImage: [['filter', 'With an image']], // RE-AIMED (STRICT D, D50)
   searchMoss: [['search', 'moss']],
   sortNewest: [['sort', 'newest']],
 };
@@ -172,7 +172,7 @@ describe('THE BEHAVIOUR: the same choices ask the server the same question and l
         const before = calls.length;
         if (kind === 'filter') fireEvent.click(filterControl(value));
         if (kind === 'search') fireEvent.change(document.querySelector('#gallery-search'), { target: { value } });
-        if (kind === 'sort') fireEvent.change(screen.getByRole('combobox', { name: 'Sort settlements' }), { target: { value } });
+        if (kind === 'sort') fireEvent.change(screen.getByRole('combobox', { name: 'Sort settlements by' }), { target: { value } });
         await waitFor(() => expect(calls.length).toBeGreaterThan(before), { timeout: 2000 });
         await settle();
       }
@@ -264,13 +264,13 @@ describe('THE CASE: a value outside the vocabulary is cased on the card as the b
   });
   test('a labelled tier and a labelled terrain print their labels to the character, unwrapped', () => {
     const line = facts({ tier: 'town', terrain: 'riverside', population: 141 });
-    expect(line.textContent).toBe('Town · River Valley · 141 pop.'); // RE-AIMED (SITE-PAGE GALLERY 12): the Founding Worlds' separator
+    expect(line.textContent).toBe('Town · River valley · 141 pop.'); // RE-AIMED (STRICT D, D35 to D41, the chair's ruling of 08:59 UTC): was 'River Valley' // RE-AIMED (SITE-PAGE GALLERY 12): the Founding Worlds' separator
     expect(line.children.length).toBe(0);
   });
 });
 
 describe("THE CLEAR CONTROL'S SPOKEN NAME, a filter applied: at a desk the words it shows, on a phone the base's", () => {
-  const SPOKEN = { desk: 'Clear all', phone: 'Clear all 1 active filters' };
+  const SPOKEN = { desk: 'Clear filters', phone: 'Clear filters' }; // RE-AIMED (STRICT D, D56, D57): was 'Clear all' / 'Clear all 1 active filters'
   for (const width of ['desk', 'phone']) {
     test(`${width}: the control that shows "Clear all" speaks "${SPOKEN[width]}"`, async () => {
       mocks.mobile = width === 'phone';
@@ -280,7 +280,7 @@ describe("THE CLEAR CONTROL'S SPOKEN NAME, a filter applied: at a desk the words
       fireEvent.click(filterControl('Town'));
       await waitFor(() => expect(calls.length).toBeGreaterThan(before), { timeout: 2000 });
       await settle();
-      const shown = screen.getAllByRole('button', { hidden: true }).filter((b) => b.textContent.trim() === 'Clear all');
+      const shown = screen.getAllByRole('button', { hidden: true }).filter((b) => b.textContent.trim() === 'Clear filters');
       expect(shown).toHaveLength(1);
       expect(screen.getByRole('button', { name: SPOKEN[width], hidden: true })).toBe(shown[0]);
     });
@@ -290,6 +290,6 @@ describe("THE CLEAR CONTROL'S SPOKEN NAME, a filter applied: at a desk the words
 describe('THE DOOR ON THE APPLIED LINE: a withheld filter is not printed as applied', () => {
   test('"Has patron deity" named in the state, the Realm and custom content closed: the line prints "Has image" alone', () => {
     expect(doorClosed(DOOR.REALM) && doorClosed(DOOR.CUSTOM_CONTENT), 'anchor: both doors stand closed').toBe(true);
-    expect(appliedValues({ hasDeity: true, hasImage: true }).map(v => v.label)).toEqual(['Has image']);
+    expect(appliedValues({ hasDeity: true, hasImage: true }).map(v => v.label)).toEqual(['With an image']); // RE-AIMED (STRICT D, D50)
   });
 });

@@ -257,7 +257,7 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       try {
         const setOnboardingNudge = useStore.getState().setOnboardingNudge;
         if (typeof setOnboardingNudge === 'function') {
-          setOnboardingNudge(`Saved as ${payload.name}. View it in Settlements.`);
+          setOnboardingNudge(`Saved to the Library as ${payload.name}.`);
         }
       } catch { /* nudge slice might not be initialized in tests */ }
       return result;

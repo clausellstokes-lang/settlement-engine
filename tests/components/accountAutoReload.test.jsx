@@ -68,7 +68,7 @@ describe('AccountAutoReloadPanel', () => {
   test('shows the open-attempt verification line for a requires_action attempt', async () => {
     mocks.fetchStatus.mockResolvedValue({ thisMonthSpentCents: 459, openAttempt: { state: 'requires_action', creditsDelta: 23, amountCents: 459 } });
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    expect(await screen.findByText(/needs card verification/i)).toBeTruthy();
+    expect(await screen.findByText(/needs your card confirmed/i)).toBeTruthy();
     expect(screen.getByText(/\$4\.59 of/i)).toBeTruthy();
   });
 

@@ -331,7 +331,7 @@ const FROZEN_UNANCHORED_NEGATIVES = Object.freeze({
   'tests/copy/copy.test.js': 2,
   'tests/copy/localeParity.test.js': 1,
   'tests/copy/narrativeArchiveDisclosure.test.js': 1,
-  'tests/copy/pricingP9.test.js': 8,
+  'tests/copy/pricingP9.test.js': 7,
   'tests/data/roadmapLedger.test.js': 3,
   'tests/design/organicInk.test.js': 1,
   'tests/design/organicLogo.test.js': 2,

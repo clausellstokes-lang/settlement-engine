@@ -41,9 +41,6 @@ function generatorHero(page) {
   return page.locator('section[aria-label*="generator"]').first();
 }
 
-function settlementSizeButton(scope, label) {
-  return scope.locator(`button[data-settlement-size="${label.toLowerCase()}"]`);
-}
 
 /**
  * Install observers before navigation. Each observer writes into one small,
@@ -173,15 +170,16 @@ test.describe('production-build browser performance', () => {
     /*
      * Exercise a real control several times. Multiple samples avoid treating one
      * sub-threshold Event Timing entry as proof that interaction measurement
-     * worked. A signed-out visitor's gauge renders ONE station, Town (the owner's
-     * 2026-10-30 anon law in HomeHero.jsx; e2e/flow-a pins the count), so every
-     * sample comes from that station: it stays pressed, and the count stays one.
+     * worked. A signed-out visitor's first screen has no size since CURES LOOK 3,
+     * unit (27) (its one control is the title, which forges, and the Pricing link,
+     * which leaves): every sample is a press of the hero's own words beneath the
+     * title, which the browser times as any press, and which changes nothing.
      */
-    const town = settlementSizeButton(hero, 'Town');
-    await expect(hero.locator('button[data-settlement-size]')).toHaveCount(1);
+    await expect(hero.locator('button[data-settlement-size]')).toHaveCount(0);
+    const words = hero.getByText('Every size opens when you sign in.', { exact: true });
     for (let sample = 0; sample < 3; sample += 1) {
-      await town.click();
-      await expect(town).toHaveAttribute('aria-pressed', 'true');
+      await words.click();
+      await expect(words).toBeVisible();
     }
 
     const measurements = await readBrowserMeasurements(page);

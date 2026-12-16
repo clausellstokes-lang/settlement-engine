@@ -11,9 +11,9 @@ import Section from './AccountSection.jsx';
 import { useOperatorMessages } from './OperatorMessagesProvider.jsx';
 
 function formatMessageDate(value) {
-  if (!value) return 'Date unavailable';
+  if (!value) return 'No date';
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Date unavailable';
+  if (Number.isNaN(date.getTime())) return 'No date';
   return new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
@@ -86,7 +86,7 @@ export default function AccountMessagesSection({ onReply }) {
           <div role="status" style={{ color: BODY, fontSize: FS['14'], padding: `${SP.md}px 0` }}>Opening your messages…</div>
         ) : messages.length === 0 && !error ? (
           <div style={{ color: SECOND, fontSize: FS['14'], lineHeight: 1.5 }}>
-            You have no messages from SettlementForge.
+            No messages.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>

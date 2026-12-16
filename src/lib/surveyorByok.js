@@ -17,7 +17,7 @@ export function keyPrefixHint(provider, key) {
   const k = typeof key === 'string' ? key.trim() : '';
   if (!k) return null;
   if ((provider || 'anthropic') === 'anthropic' && !k.startsWith('sk-ant-')) {
-    return 'That doesn’t look like an Anthropic key (they start with “sk-ant-”).';
+    return 'A provider key starts with “sk-ant-”.';
   }
   return null;
 }
@@ -49,13 +49,13 @@ export function probeTierLabel(tier) {
 export function probeTierSentence(row) {
   switch (row?.probe_tier) {
     case 'master':
-      return 'This model filed all three sample requests correctly, so Surveyor can hand it the longer, more involved work.';
+      return 'This model answered all three sample requests correctly, so the Surveyor gives it the longer tasks.';
     case 'journeyman':
-      return 'This model filed two of the three sample requests correctly, so Surveyor will give it ordinary work and keep the most involved requests simple.';
+      return 'This model answered two of the three sample requests correctly, so the Surveyor keeps its hardest tasks simple.';
     case 'scout':
-      return 'This model filed at most one of the three sample requests correctly, so Surveyor will keep what it asks for short and simple.';
+      return 'This model answered at most one of the three sample requests correctly, so the Surveyor keeps its tasks short.';
     default:
-      return 'This key has not run a capability check yet, so Surveyor treats it cautiously.';
+      return 'This key has not been checked, so the Surveyor treats it cautiously.';
   }
 }
 

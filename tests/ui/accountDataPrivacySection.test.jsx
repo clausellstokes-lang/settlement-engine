@@ -303,10 +303,10 @@ describe('AccountDataPrivacySection — full-ledger import copy', () => {
       },
     );
 
-    expect(await screen.findByText(/2 custom-content definitions/i))
+    expect(await screen.findByText(/2 custom-content items/i))
       .toBeTruthy();
     expect(screen.getByText(
-      /Full ledger: 2 immutable revisions, 1 archived definition/i,
+      /With their history: 2 revisions, 1 archived item/i,
     )).toBeTruthy();
   });
 });
@@ -333,7 +333,7 @@ describe('AccountDataPrivacySection — delete account (soft-delete request, gat
 
     await waitFor(() => expect(requestAccountDeletion).toHaveBeenCalledTimes(1));
     expect(requestAccountDeletion).toHaveBeenCalledWith(AUTH.user);
-    await screen.findByText(/your deletion request has been received, and you are being signed out/i);
+    await screen.findByText(/Deletion requested\. You are being signed out\./i);
   });
 });
 

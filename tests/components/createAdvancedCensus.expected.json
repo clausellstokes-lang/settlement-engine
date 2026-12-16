@@ -236,13 +236,13 @@
     "name": "Terrain",
     "options": [
      "From the trade route",
-     "Plains / Farmland",
-     "Forest / Woodland",
-     "Rolling Hills",
-     "River Valley",
+     "Plains / farmland",
+     "Forest / woodland",
+     "Rolling hills",
+     "River valley",
      "Coastal",
      "Mountain",
-     "Desert / Arid"
+     "Desert / arid"
     ],
     "value": "From the trade route"
    },
@@ -603,13 +603,13 @@
     "name": "Terrain",
     "options": [
      "From the trade route",
-     "Plains / Farmland",
-     "Forest / Woodland",
-     "Rolling Hills",
-     "River Valley",
+     "Plains / farmland",
+     "Forest / woodland",
+     "Rolling hills",
+     "River valley",
      "Coastal",
      "Mountain",
-     "Desert / Arid"
+     "Desert / arid"
     ],
     "value": "From the trade route"
    },
@@ -28143,13 +28143,13 @@
     "name": "Terrain",
     "options": [
      "From the trade route",
-     "Plains / Farmland",
-     "Forest / Woodland",
-     "Rolling Hills",
-     "River Valley",
+     "Plains / farmland",
+     "Forest / woodland",
+     "Rolling hills",
+     "River valley",
      "Coastal",
      "Mountain",
-     "Desert / Arid"
+     "Desert / arid"
     ],
     "value": "From the trade route"
    },
@@ -28518,13 +28518,13 @@
     "name": "Terrain",
     "options": [
      "From the trade route",
-     "Plains / Farmland",
-     "Forest / Woodland",
-     "Rolling Hills",
-     "River Valley",
+     "Plains / farmland",
+     "Forest / woodland",
+     "Rolling hills",
+     "River valley",
      "Coastal",
      "Mountain",
-     "Desert / Arid"
+     "Desert / arid"
     ],
     "value": "From the trade route"
    },

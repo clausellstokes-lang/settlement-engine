@@ -22,8 +22,9 @@ import SessionEvictedBanner from '../../src/components/SessionEvictedBanner.jsx'
 
 const SOURCE = join(import.meta.dirname, '..', '..', 'src', 'components', 'SessionEvictedBanner.jsx');
 
-export const BANNER_SENTENCE = 'Signed out because your account signed in on another device. '
-  + 'Anything on this page that is not saved yet is kept only while this page stays open. '
+// STRICT J 1, row 53, by the chair's ruling of 04:17 UTC on 2026-12-16.
+export const BANNER_SENTENCE = 'You were signed out: your account signed in on another device. '
+  + 'What is not saved yet is kept only while this page is open. '
   + 'To keep it, sign in again here with your password, or open an emailed sign-in link in another tab. '
   + 'Any other way of signing in reloads this page and loses it.';
 

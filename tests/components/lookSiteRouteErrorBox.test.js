@@ -40,9 +40,10 @@ describe("the route's error box (LOOK SITE 5, find (e))", () => {
   it('keeps every word and every action', () => {
     expect(block).toContain('<RouteErrorTitle view={view} />');
     expect(block).toContain('{ROUTE_ERROR_HEADING}.');
-    expect(block).toContain('Reload the page, or try again.');
+    // STRICT J 1, row 38: the line that said what the two controls say is cut (the unit's file (b)).
+    expect(block).not.toContain('Reload the page, or try again.');
     expect(block).toMatch(/onClick=\{\(\) => window\.location\.reload\(\)\}[^>]*>\s*Reload\s*</);
     expect(block).toMatch(/onClick=\{retry\}[^>]*>\s*Try again\s*</);
-    expect(src).toContain("const ROUTE_ERROR_HEADING = 'This page couldn’t be loaded';");
+    expect(src).toContain("const ROUTE_ERROR_HEADING = 'This page could not be shown';");
   });
 });

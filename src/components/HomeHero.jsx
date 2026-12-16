@@ -82,6 +82,12 @@ function popFigure(size) {
 // UTC on 2026-12-16, over the chair's earlier plain words: "just have town with the black ink button around it"). The size's
 // attribute, its pressed state and its keys are as they were.
 const CHOSEN_INK = 'var(--oc-btn-blotchosen)';
+/** THE TITLE AS THE FORGE (unit (27)): the heading's own face and weight carried into the button at the title's own size
+ *  (32 px at the desk, 28 at a phone's width, as the site grammar's `.sg h1`), its room about 0.55em by 1.2em; it may wrap on
+ *  a narrow phone. No ground or edge here, so the shared Button keeps its gold blot. */
+const TITLE_FORGE_DESK = Object.freeze({ fontFamily: 'inherit', fontWeight: 'inherit', lineHeight: 1.2,
+  padding: '0.55em 1.2em', whiteSpace: 'normal', fontSize: FS['32'] });
+const TITLE_FORGE_PHONE = Object.freeze({ ...TITLE_FORGE_DESK, fontSize: FS['28'] });
 const CHOSEN_WORDS = 'var(--oc-btn-blotchosenink)';
 function GaugeStation({ value, label, active, onClick, onHover, alone = false }) {
   // Bound HERE rather than threaded from HomeHero: the station is a real component
@@ -326,10 +332,31 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
         // Two-voice hero (GA — heroV2 promoted + inlined). One line as H1 (RULED-1 C1,
         // 2026-12-08): the contrast with other generators and the italic deck were cut;
         // the line says what the town is.
+        // THE TITLE IS THE ONE BUTTON (CURES LOOK 3, unit (27); the owner's word of about 10:07 UTC on 2026-12-16: "for
+        // anonymous users, remove both buttons ... Turn that larger title ... into a larger button with gold ink button.
+        // It's still just a town with all random"): the heading holds the forge's own gold blot (the shared Button's
+        // primary, no class of its own so the blot is kept), in the title's own face and size, no icon; its press is the
+        // removed "Forge a town"'s, handleBegin. At the day's cap the forge refuses, so the title stays plain words there.
         <>
-          <h1>
-            {t('hero.v2.headline')}
-          </h1>
+          {atCap ? (
+            <h1>
+              {t('hero.v2.headline')}
+            </h1>
+          ) : (
+            <h1 style={{ marginBottom: 0 }}>
+              <Button
+                type="button"
+                variant="primary"
+                size="lg"
+                onClick={handleBegin}
+                disabled={generating}
+                busy={generating}
+                style={mobile ? TITLE_FORGE_PHONE : TITLE_FORGE_DESK}
+              >
+                {t('hero.v2.headline')}
+              </Button>
+            </h1>
+          )}
         </>
       ) : (
         // No eyebrow on the signed-in hero. WelcomeBackCard (when it mounts
@@ -378,7 +405,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
           .sf-gauge-backdrop { animation: none; opacity: 0.13; }
         }
       `}</style>
-      <div style={{ position: 'relative', marginTop: SP.xl }}>
+      {!isAnon && <div style={{ position: 'relative', marginTop: SP.xl }}>
         {/* The tier's evolution still, faint behind the strip. Rendered ONLY
             after first interaction (stageLive) so first paint fetches nothing;
             keyed by pickedSize so each pick re-mounts and fades the new age in
@@ -415,10 +442,12 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
             />
           ))}
         </div>
-      </div>
+      </div>}
 
       {/* ── Primary CTA ──────────────────────────────────────────────── */}
-      <div style={{ marginTop: SP.xl }}>
+      {/* A signed-out visitor's forge is the title above (unit (27)): the lines beneath stand at the distance they stood from
+          the removed button. */}
+      <div style={{ marginTop: isAnon && !atCap ? 0 : SP.xl }}>
         {isAnon && atCap ? (
           // Reframe the anon cap as an unlock, not a wall. Plain centered block
           // (no inner card — the section is already a bordered parchment surface,
@@ -470,7 +499,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
               display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center',
               gap: SP.md,
             } : { display: 'contents' }}>
-            <Button
+            {!isAnon && <Button
               type="button"
               variant="primary"
               size="lg"
@@ -480,12 +509,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
               icon={<Sparkles size={18} />}
               trailingIcon={!generating ? <ArrowRight size={16} /> : null}
             >
-              {generating
-                ? 'Forging…'
-                : isAnon
-                  ? t('hero.v2.ctaTemplate', { tier: t(`generate.sizes.${pickedSize}`).toLowerCase() })
-                  : `Forge a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}`}
-            </Button>
+              {generating ? 'Forging…' : `Forge a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}`}
+            </Button>}
             {beside}
             </div>
             {/* Plain-language failure surface (P10). The Deep Craft clerk's-note
