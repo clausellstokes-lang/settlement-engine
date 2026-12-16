@@ -35,9 +35,10 @@ describe('the card\'s vote prints the up triangle and the figure', () => {
     const { container } = card();
     const v = vote(container);
     const mark = v.querySelector('.gx-vote-mark');
-    expect(mark.tagName.toLowerCase()).toBe('svg');
-    expect(mark.classList.contains('lucide-thumbs-up'), 'the site\'s own thumbs-up').toBe(true);
+    expect(mark.tagName.toLowerCase(), 'an empty span: the mark is the sheet\'s mask').toBe('span');
+    expect(mark.classList.contains('sf-ink-mark') && mark.classList.contains('sf-ink-mark--thumb'), 'the site\'s own ink mark, the thumb').toBe(true);
     expect(mark.getAttribute('aria-hidden')).toBe('true');
+    expect(mark.textContent).toBe('');
     expect(v.querySelector('.gx-vote-n').textContent).toBe('14');
     expect(v.textContent).toBe('14');
   });

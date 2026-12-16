@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { ThumbsUp } from 'lucide-react';
 import { t } from '../../copy/index.js';
 import { TIER_LABELS } from '../new/design.js';
 import { clampAliveness } from '../../lib/galleryAliveness.js';
@@ -7,6 +6,7 @@ import { REACTION_LABELS, REACTION_VOCAB } from '../../data/galleryReactionVocab
 import { formatNumber, human, populationLabel, shareGalleryDossier, TERRAIN_LABELS, voteCountLabel } from './galleryUtils.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
+import InkMark from '../primitives/InkMark.jsx';
 import GalleryImage from './GalleryImage.jsx';
 
 /**
@@ -119,9 +119,10 @@ function ListVoteButton({ count = 0, voted = false, disabled = false, onClick })
         onClick?.();
       }}
     >
-      {/* THE LIKE'S MARK (CURES LOOK B 1, unit (32); the owner's word of 2026-12-16, "Change the likes to thumbs up
-          because the up arrow is also used for collapse"): the site's own thumbs-up at the count's size, in its ink. */}
-      <ThumbsUp className="gx-vote-mark" aria-hidden="true" focusable="false" size="1em" strokeWidth={2.25} />
+      {/* THE LIKE'S MARK (CURES LOOK B 1, unit (32); the owner's words of 2026-12-16, "Change the likes to thumbs up
+          because the up arrow is also used for collapse" and "just an outline of a thumbs up"): the site's own ink mark,
+          the outline thumb, at the count's size and in its ink (the voted gold reaches it through currentColor). */}
+      <InkMark kind="thumb" className="gx-vote-mark" />
       <span className="gx-vote-n">{votes}</span>
     </Button>
   );

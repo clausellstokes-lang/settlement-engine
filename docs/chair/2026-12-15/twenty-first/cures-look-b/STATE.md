@@ -19,7 +19,7 @@ and (24) say; every press does what it does today save where (26) and (24) say.
 | (23) | the phone's actions menu on a settlement's page: 44 px rhythm, the paper laid over the text | BUILT `8ddec4ba5d8d66cc047c0d090129d69883649bb7`; its rhythm measured already 44 px |
 | (24) | the cartographer card removed completely; each moment it served met | BUILT `e1abaa9a23db1c650801c4cd87f3303d31188017` |
 | (33) | the paper's headroom on first load at the desk, by a settlement page's own room | BUILT `ef8c76362befe990bd9e56d208e740d73218acb3` |
-| (32) | the like's mark a thumbs-up on the Gallery's listings | BUILT `c694484b73727ab658af4ba83c2fb3e4d6d4d281`; TO BE REDONE upon the shared ink mark (the chair's 04:28 UTC order, not yet in hand) |
+| (32) | the like's mark a thumbs-up on the Gallery's listings | first built `c694484b` with lucide's ThumbsUp, NOT ACCEPTED (the chair's 04:28 UTC order); REDONE in this push upon the shared ink mark `62ef6a09` |
 | (34) | the sheets' titles in Lora | NOT THIS SEAT'S: moved to LINK REACH 1 by the chair's message of 04:12 UTC (which reached this seat only at 04:36). Built here at `e5e3a8e54c10a9ea57e7abde51a73347bb8997b2`, REVERTED at the tip of this push by the chair's order of 04:36 UTC |
 | (35) | the Library's "New settlement" and visitor "Sign in" | NOT THIS SEAT'S (moved to LINK REACH 1 at 04:12 UTC). Built here at `75b53f177974858fc48a558b20b47b7f492033e1`, its push stopped in the hook (never on the remote), REVERTED in this push |
 | (ink) | the shared ink mark for the like, alone (the chair's orders of 04:03 point (3) and 04:28 UTC) | BUILT (this push): `src/styles/inkMark.css` (the thumb's shape on :root as `--ink-mark-thumb`, a mask; `.sf-ink-mark` 1em, filled with currentColor; `.sf-ink-mark--thumb`) and `src/components/primitives/InkMark.jsx` (one empty span, aria-hidden, importing the sheet); used nowhere yet. First pushed filled at `e4577edff1a8de6cbc2a322866248aa3602e9f63`; THE OWNER'S WORD OF ABOUT 04:41 UTC (the chair's 04:44 message) makes it an OUTLINE: in this push the mask is lucide's thumbs-up path (ISC, kept as the mask's data, not imported), stroked 2.25 on 24, round ends and joins, inside empty. Seen at 16 px in the body ink and in gold |
@@ -140,10 +140,11 @@ pass (2 skipped by the file); the 6 red are red on the base (TO FIX AFTERWARDS 5
 ## UNIT (32)
 
 `src/components/gallery/GalleryListCard.jsx`, `ListVoteButton`: the mark `<span class="gx-vote-mark">▴</span>` becomes
-`ThumbsUp` from `lucide-react` (the icon set `InterviewPanel.jsx` already uses) with the same class, hidden from
-readers, at `1em` (the count's own size, its stroke `currentColor`, the count's ink); the voted state keeps its signs
-unchanged (`.sg .gx-vote[aria-pressed="true"] .gx-vote-mark` turns its stroke the page's gold; the figure's weight and
-rule as before). Every press, spoken name, title and count unchanged. WHERE ELSE: `VoteButton.jsx` prints the count's
+the site's own ink mark, `<InkMark kind="thumb" className="gx-vote-mark" />` (`src/components/primitives/InkMark.jsx`,
+one empty aria-hidden span; its outline thumb a mask in `src/styles/inkMark.css` filled with currentColor at 1em, the
+count's own size and ink). No lucide import (the first build's `ThumbsUp` was struck by the chair at 04:28 UTC). The
+voted state keeps its signs unchanged (`.sg .gx-vote[aria-pressed="true"] .gx-vote-mark` sets the page's gold, which
+the mask's fill takes through currentColor; the figure's weight and rule as before). Every press, spoken name, title and count unchanged. WHERE ELSE: `VoteButton.jsx` prints the count's
 words and no triangle (and is mounted only on the visitor's page, GALLERY VISITOR 1's); `GalleryCard.jsx` prints none
 and is mounted by no page: neither touched. The listing is shared by the Gallery's list and its hubs, so the mark
 changes on both. No other up-pointing triangle beside a like or vote in the Gallery's surfaces of this base.
@@ -176,7 +177,7 @@ a browser: the e2e build's local data holds no Gallery listing.
 12. (33) THE MEASURE: a settlement page's room itself (82 px under the strip's foot at 1440, its own expression handed
     as `--sf-page-room`), not the chair's 74; the paper's top edge (where its fade begins) stands where the dark bar's
     top stands. From 601 px to 1023 px the same expression holds (the hang there is the compact arrow's).
-13. (32) the thumbs-up's stroke is 2.25 (a touch heavier than lucide's 2, to hold at 14 to 16 px beside a bold figure).
+13. (32) the outline's stroke is 2.25 on its 24 box (the chair's figure), round ends and joins.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -193,8 +194,8 @@ a browser: the e2e build's local data holds no Gallery listing.
    (the one gold action), `tests/components/foundingWorlds.test.jsx` (the Visit faces on /create), and
    `tests/ui/homeLanding.test.jsx` (`goldFilled` also accepts the token). The unused `GOLD` (and `INK`) imports go.
 5. (32) the like's mark: `tests/design/galleryCardVote.test.jsx`, old `"▴" and "14", no word` (the mark's text "▴",
-   the control's text "▴14"), new `the thumbs-up and "14", no word` (the mark an svg of lucide's thumbs-up, hidden; the
-   control's text "14"); `tests/components/galleryPage.test.jsx`, the vote's text, old `'▴4'`, new `'4'`. Cause: the
+   the control's text "▴14"), new `the thumbs-up and "14", no word` (the mark an empty span of the shared classes `sf-ink-mark
+   sf-ink-mark--thumb`, aria-hidden; the control's text "14"); `tests/components/galleryPage.test.jsx`, the vote's text, old `'▴4'`, new `'4'`. Cause: the
    owner's word (32).
 
 ## TO FIX AFTERWARDS
