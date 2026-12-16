@@ -28,7 +28,7 @@ export const ROWS = [
   ['RULED-9', 'RT1', 'src/main.jsx', '<h2>Render Error</h2>', '<h2>This page could not be shown.</h2>'],
   ['RULED-9', 'RT3', 'src/main.jsx', '<h2>This page could not be shown.</h2>\n          <pre>', '<p>Reload the page to try again.</p>'],
   ['RULED-9', 'LD2', 'src/components/primitives/AvailableAtLaunchDialog.jsx', 'your settlement is saved and will be ready', "'Exports open at launch. Your saved work stays in your Library.'"],
-  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'Anything on this page that is not\n        saved yet is kept only while this page stays open.'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1
+  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'What is not saved yet is kept only\n        while this page is open.'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1; STRICT J 1, row 53 (the chair, 04:17 UTC)
   ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving your changes to the cloud…'", "'Saving your changes…'"],
   ['RULED-9', 'CS2', 'src/components/CampaignSyncBanner.jsx', "'Some changes could not be saved to the cloud.'", "'Some changes could not be saved to your account.'"],
   ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${syncing} syncing`', '`${failed} not saved`'],
@@ -234,7 +234,7 @@ export const ROWS = [
   // unit's other lines, by the census row's id.
   ['PLAIN-REST-1', '400', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note was sent.', 'Your note was sent.'],
   ['PLAIN-REST-1', '402', 'src/components/FeedbackWidget.jsx', 'Tell us what you found, or ask a question.', null],
-  ['PLAIN-REST-1', '7', 'src/App.jsx', 'Refresh in a minute', 'Your purchase is still processing. Reload the page later'],
+  ['PLAIN-REST-1', '7', 'src/App.jsx', 'Refresh in a minute', 'Payment received; the purchase is not confirmed yet. Reload later'], // STRICT J 1, the chair's ruling of 05:36 UTC
   ['PLAIN-REST-1', '8637', 'src/copy/en.js', 'The generator on the server has moved on from this page', "body:   'This page is out of date. Reload the page.',"],
   ['PLAIN-REST-1', '8648', 'src/copy/en.js', 'Nothing is missing from your account', "body:   'The admin panel is open to the team only.',"], // STRICT J 1, row 88
   ['PLAIN-REST-1', '9057', 'src/copy/en.js', "inputLabel:   'Jump to a page, a settlement, or a figure'", "inputLabel:   'Go to a page, a settlement or an NPC',"], // STRICT J 1, row 56

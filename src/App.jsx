@@ -292,22 +292,26 @@ export default function App() {
           // from the ?checkout=success URL alone). checkCheckoutResult() already
           // consumed the URL params, so a remount can never double-fire.
           stripeLib.trackCheckoutSuccess(result.product);
+          // STRICT J 1 (the chair's ruling of 05:36 UTC on 2026-12-16): a founder's chair is given, never bought, so no
+          // purchase lands on a founder's line and none is printed.
           const msg = result.product === 'premium'
-            ? 'Cartographer activated.'
+            ? 'You are on Cartographer.'
             : result.product === 'founder_lifetime'
-              ? 'Welcome aboard, Founder.'
+              ? null
               : 'Credits added.';
-          setCheckoutToast({ text: msg, persistent: false });
-          setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
+          if (msg) {
+            setCheckoutToast({ text: msg, persistent: false });
+            setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
+          }
         } else if (outcome.outcome === OUTCOME.PROCESSING) {
           const ref = (result.sessionId || '').slice(0, 12);
           setCheckoutToast({
-            text: `Payment received. Your purchase is still processing. Reload the page later${ref ? ` (ref ${ref})` : ''}.`,
+            text: `Payment received; the purchase is not confirmed yet. Reload later${ref ? ` (ref ${ref})` : ''}.`,
             persistent: true,
           });
         } else {
           setCheckoutToast({
-            text: 'We couldn’t confirm this purchase. If you were charged, contact support with your Stripe receipt.',
+            text: 'This purchase could not be confirmed. If you were charged, send support your Stripe receipt.',
             persistent: true,
           });
         }
@@ -320,7 +324,7 @@ export default function App() {
         if (!cancelled && restorable?.settlement && !useStore.getState().settlement) {
           useStore.getState().setSettlement(restorable.settlement);
           navigate('generate', { replace: true });
-          setCheckoutToast({ text: 'Restored the dossier you were about to buy.', persistent: false });
+          setCheckoutToast({ text: 'The settlement you were about to buy is back.', persistent: false });
           setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 5000);
         }
       }

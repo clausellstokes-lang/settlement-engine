@@ -337,3 +337,29 @@ unreached; their keys stay, printed by nothing, and the walker's five held rows 
 the keys out. (b) On a phone the bar's last seat is the up arrow (CURES LOOK 1, unit (22)): "↑", hover "Back to top",
 spoken "Scroll to top", the owner's control (row 34). (c) THE WORDS' FLOOR reached the footer's links and the bar's
 seats: both now 14 px (part two's rows for them read 14).
+
+## PART SEVEN: THE HELD ROWS AS THE CHAIR RULED THEM (by message, 04:17 and 05:36 UTC on 2026-12-16), BUILT
+
+Where the two messages meet (the purchase's return notices, rows 113 to 117), the later governs.
+
+| Row | Ruling | As it stands now |
+|---|---|---|
+| 10 | the draft | the slip with no name set reads "Account" for every account |
+| 11, 12, 13, 16, 17 | KEPT | (unchanged) |
+| 14 | the draft | "Plan & credits" |
+| 15 | the draft | spoken "Plan & credits, {n} left" |
+| 18 | the draft, the owner's to strike | "Admin panel" (the Account page's own nav row is unit G's file and unchanged) |
+| 53 | the draft, word for word | "You were signed out: your account signed in on another device. What is not saved yet is kept only while this page is open. To keep it, sign in again here with your password, or open an emailed sign-in link in another tab. Any other way of signing in reloads this page and loses it." |
+| 94 | KEPT | "Sign in to continue" |
+| 95 | the draft | "The {page} page needs an account." |
+| 113, 114, 120 | KEPT | (unchanged) |
+| 115 | 05:36 | "Payment received; the purchase is not confirmed yet. Reload later (ref {ref})." |
+| 116 | 05:36 | "This purchase could not be confirmed. If you were charged, send support your Stripe receipt." |
+| 117 | 05:36 | "The settlement you were about to buy is back." |
+| 118 | unit B's file, left | |
+| new (B's 209) | 05:36 | "Cartographer activated." became "You are on Cartographer." |
+| new (B's 210) | 05:36, GONE | "Welcome aboard, Founder." printed no more: a founder's chair is given, never bought |
+| new (B's 211) | KEPT | "Credits added." |
+| 122 to 134 | MOOT | the card is mounted by nothing (CURES LOOK B 1, unit (24), the owner's word); nothing built |
+| 42 | KEPT, two lines, no new control | |
+| 43 | KEPT as the default, not built | |

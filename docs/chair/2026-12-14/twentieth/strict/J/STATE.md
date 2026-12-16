@@ -7,7 +7,7 @@ overrides (i) to (ix) over both. Its text stands in `docs/chair/2026-12-15/twent
 
 ## WHERE THE UNIT STANDS
 
-0. THE FIFTH MERGE (`e2410d99`) merged in by the chair's order of 06:17 UTC (`orders/ORDER-0617-STRICT-J-1.txt`), after the build's first push; clean, no collision. The table's part six says what it changed on this surface. The chair's rulings of the held rows (04:17 and 05:35 UTC) were sent by message alone and have not reached this seat at this writing: no held row is built.
+0. THE FIFTH MERGE (`e2410d99`) merged in by the chair's order of 06:17 UTC (`orders/ORDER-0617-STRICT-J-1.txt`), after the build's first push; clean, no collision. The table's part six says what it changed on this surface. The chair's rulings of the held rows (04:17 and 05:36 UTC), sent by message, reached this seat after its close and are BUILT on top of it: the table's part seven.
 
 1. THE TABLE: `TABLE.md` beside this file: 137 rows (62 kept, 31 rewritten, 2 gone, 32 held, 9 not mine, 1 not
    built), the letters' floor measured (part two), the read's rows answered (part three), the guard (part four), the
@@ -55,6 +55,12 @@ the Realm, the map): `saveFailed`, `libraryFull`, `realm*`, `chronicleFail`, `co
 - `tests/ui/homeHeroInstantOrigin.test.jsx`: /forge stalled/ to the new `forgeStart` line (row 101).
 - `tests/components/appShellResilience.test.jsx`, `tests/components/routeErrorTitleContract.test.jsx` (two): the
   route box's heading /couldn.t be loaded/ to /This page could not be shown/ (row 37).
+- THE RULED HELD ROWS (part seven): `tests/components/accountMenuRows.test.jsx` "Manage subscription & credits, {n}
+  credits remaining" to "Plan & credits, {n} left", "Developer Admin Panel" to "Admin panel", "Account menu,
+  Developer" to "Account menu"; `tests/ui/sessionEvictedBannerOneSentence.test.jsx` the banner's first two sentences
+  to row 53's; `tests/copy/wordsBuildC.pins.test.js` RULED-9 SE1 and PLAIN-REST-1 7 to the new lines;
+  `e2e/flow-e-checkout-reconcile.spec.js` "Cartographer activated." to "You are on Cartographer.", the failure and
+  processing lines to theirs.
 - `e2e/arrow-header.spec.js` (two places), `e2e/create-first-screen.spec.js`: the header's "Sign In" to "Sign in".
 - CHOICES MADE, FOR STRIKING: the walker passes a row met fewer times than counted (lanes join in any order) and
   reports it; the appVoice walker reds instead. The register's British list is closed and leaves "catalogue" out.
