@@ -135,6 +135,25 @@ Its words and size unchanged. PICTURES: `landing-hero-38-1440.jpg` and `landing-
 unit files that name the landing, 62 passed; the two red (`tests/ui/homeLanding.test.jsx`, `tests/ui/lookSiteHome.test.jsx`)
 are red on the lane's tip without this change, run alone there.
 
+### UNIT (38)(b) AND (c), WIDENED (the chair's order of 04:46 UTC; found by STRICT E 1 on the Compendium)
+
+MEASURED ON THE FOURTH MERGE (`495d06e12`, the tip of `lane/fifth-join-2026-12-13`, in a scratch worktree, its own dev server,
+signed in by the stand-in session), every visible shared button with words in `main` and the page header's kicker, at 1,440,
+390 and 360: `/compendium`, `/compendium/custom`, `/compendium/operations`, `/terms`, `/settlements`, `/create`.
+
+(38)(b) THE SHARED SMALL BUTTON: ALREADY CURED THERE, NOT BUILT HERE. On the fourth merge every such button prints at 14 px
+at all three widths (CURES LOOK 1's unit (12), `PRESSED_FLOOR`, set `sm`, `md` and `lg` to 14 in `Button.jsx`), and no page
+scrolls sideways at 390 or 360. This lane does not yet hold that merge (its `sm` reads 11 px at the desk): building it here
+would be the same change twice. When the chair sends the merge's sha, it joins this lane by the merge.
+
+(38)(c) THE PAGE HEADER'S KICKER: its size already 12 px on the fourth merge at every width (unit (12)'s desk floor in
+`chromeFontSize`); its INK cured here: `PageHeader.jsx`'s kicker from the gold (`GOLD_DEEP`, `rgb(140,111,50)`), 4.18 to 1 on
+the paper `rgb(247,240,228)`, to the body's ink (`BODY`, `rgb(74,59,34)`), 9.56 to 1, the ink the site's other kickers
+("LEGAL", "RULES AND DATA REFERENCE") already wear. The kicker of every Compendium section page and of the operator console.
+PICTURES, `/compendium/custom`, the fourth merge before and the same with this change after: `kicker-38c-before-1440.jpg`,
+`kicker-38c-before-390.jpg`, `kicker-38c-after-1440.jpg`, `kicker-38c-after-390.jpg` beside this file. RUN: the 13 unit files
+that name the page header, 11 passed; the two red are red on the base (`phoneChromeFloor.census`, `aboutManifesto`).
+
 ### CHOICES MADE, FOR STRIKING
 
 1. Inline colour outweighed by `!important` on the hover and focus lines alone (the rest state untouched).
@@ -183,6 +202,9 @@ are red on the lane's tip without this change, run alone there.
     one ink for the hero's two quiet lines, and a margin over any measure of its painted ground.
 23. (38) The button's word is raised by the landing's own style at its call site (14 px at every width), not by changing
     the shared button's `lg` size.
+
+24. (38)(c) The kicker takes the body's ink, not a deeper gold: the site's other kickers already wear it.
+25. (38)(b) Not rebuilt in this lane: the fourth merge already holds it (unit (12)); measured there instead.
 
 ### TO FIX AFTERWARDS
 
