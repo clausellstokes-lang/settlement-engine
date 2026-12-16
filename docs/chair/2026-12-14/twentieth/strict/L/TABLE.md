@@ -97,7 +97,7 @@ a link), kept by the placeholder rule of the seating message and by one form acr
 | 46 | retention_warning, sign-off | FORM | "SettlementForge" | KEPT | same | As row 6 |
 | 47 | all seven, the bullet's mark | FORM | "  •" with its indent | KEPT | same | Markup of a plain-text mail (seating (v)): unchanged |
 | 48 | all seven, blank lines | FORM | the empty lines between parts | KEPT | same, but row 3's blank line goes with it | Markup (seating (v)); row 3's line and the blank under it leave together so no double gap remains |
-| 49 | ops_error_alert | (out of the pass) | the operator's alert | HELD (out of scope) | Hosted copy: "signature(s) [long dash] over" becomes "signature(s): over", as the template prints it; nothing else | Ruled (3): the operator's own, like the admin page |
+| 49 | ops_error_alert | (out of the pass) | the operator's alert | HELD (out of scope) | Hosted copy: "signature(s) [long dash] over" becomes "signature(s): over", as the template prints it; its sign-off loses its long dash in both copies ("SettlementForge ops", ruled by the chair's message of 10:01 UTC) | Ruled (3): the operator's own, like the admin page |
 
 The verdict column is the count's authority.
 
@@ -106,7 +106,7 @@ The verdict column is the count's authority.
 | # | Where | As it stands | Verdict | As it will stand |
 |---|---|---|---|---|
 | P5 | the plans' page, opening line (`pricing.pageSubtitle` and `pricing.variant.pageSubtitle`) | "Generate a town in seconds. Then run the region for years." | GONE, its element with it | (none, no empty element) |
-| P20 | Cartographer's line (`pricing.variant.tiers.cartographer.tagline`) | "Generate a town in seconds, then run the region for years." | REWRITTEN | "Forge a settlement, then run the region for years." (its under-development mark kept; `closedLines.js` follows) |
+| P20 | Cartographer's line (`pricing.variant.tiers.cartographer.tagline`) | "Generate a town in seconds, then run the region for years." | REWRITTEN | "For a DM running a region for years." (re-ruled by the chair's message of 10:01 UTC; its under-development mark kept; `closedLines.js` follows) |
 
 `tests/lint/appVoice.register.json` loses the two lines' entries (three rows: the subtitle's in `en.js`, counted twice, and the tagline's in `en.js` and in `closedLines.js`) and gains none. BUILT: see STATE.
 

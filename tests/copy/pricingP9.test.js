@@ -42,7 +42,7 @@ describe('no size as premium — simulation-led pricing variant', () => {
   // MOVED (STRICT L 1, part two; the owner's ruling of 2026-12-16 on STRICT B 1's rows 5 and 20): the page's
   // subtitle is gone in both forms, and the simulation thesis is Cartographer's line alone.
   it('the simulation thesis is Cartographer\'s line, and the page has no subtitle in either form', () => {
-    expect(t('pricing.variant.tiers.cartographer.tagline')).toBe('Forge a settlement, then run the region for years.');
+    expect(t('pricing.variant.tiers.cartographer.tagline')).toBe('For a DM running a region for years.');
     expect(Object.keys(tx('pricing.variant'))).toEqual(['tiers']);
     expect(Object.keys(tx('pricing')).slice(0, 2)).toEqual(['pageTitle', 'tiers']);
   });

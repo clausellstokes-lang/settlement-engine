@@ -178,7 +178,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
       "Open the admin panel → Client Errors for the grouped signatures,",
       "counts, and sample messages.",
       "",
-      "— SettlementForge ops",
+      "SettlementForge ops",
     ].join("\n"),
   },
 };

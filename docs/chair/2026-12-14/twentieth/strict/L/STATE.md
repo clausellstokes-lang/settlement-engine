@@ -5,7 +5,7 @@ Lane: `lane/strict-l-2026-12-16`, made at `a22f00d47ab828099adefa4de806af634cf12
 equal at seating. The unit file is point 5 of the seating message (to stand on the record as
 `docs/chair/2026-12-15/twenty-first/prompts/START-STRICT-L-1.txt`).
 
-## STATUS at 09:56 UTC on 2026-12-16: PART ONE, ITS HELD ROWS AS RULED, AND THE HELD ROWS BUILT AS RULED (the chair, by message at 09:41 UTC; row 32 re-ruled at 09:42 UTC; row 31 kept as built),
+## STATUS at 10:01 UTC on 2026-12-16: BUILT WHOLE, THE CHAIR'S RULINGS OF 09:41, 09:42 AND 10:01 UTC INCLUDED
 in both copies, the parity case green. Old / new:
 - welcome: "The free plan holds three saves. Cartographer has unlimited saves." / "A free account keeps three saved
   settlements. Cartographer keeps any number."; "Narrative refinement (the optional prose layer) costs credits per
@@ -95,11 +95,21 @@ message at 09:40 UTC):
   `en.js` the tagline 1), none in.
 RED FIRST: the four moved pins were run red on the uncured source (3 files, 4 tests), then cured.
 
+RE-RULED AT 10:01 UTC (the chair, by message; part two accepted at `4afe7ac2`, the door-site row's removal confirmed,
+the anchor ceiling's lowering standing):
+- P20, Cartographer's line: "Forge a settlement, then run the region for years." / "For a DM running a region for
+  years." Its mark kept (`closedLines.js` keys the new words, D1). Pins moved with it: `tests/copy/pricingP9.test.js`
+  (the tagline's exact words), `tests/components/sellingDoors.test.jsx` (the marked lines' list),
+  `tests/ui/pricingPageVariant.test.jsx` (flag on: "forge a settlement, then run the region for years" / "for a dm
+  running a region for years").
+- The ops alert's sign-off, both copies: "[long dash] SettlementForge ops" / "SettlementForge ops". No mail now holds a
+  long dash.
+The pictures below show P20 as it stood before this re-ruling.
+
 PICTURES (section I, for the chair's look): `pricing-1440.jpg` and `pricing-390.jpg` beside this file, the plans'
 page at this lane's tip, signed out, default flags: the head holds "Pricing" alone; Cartographer's line reads "Forge a
-settlement, then run the region for years." with its mark. The mails are plain text and have no picture. NOTED FOR THE
-CHAIR: on that page "Forge a settlement" now stands twice side by side (the Wanderer's button and the start of
-Cartographer's line); both are ruled words, and neither is changed.
+settlement, then run the region for years." with its mark. The mails are plain text and have no picture. The repetition of
+"Forge a settlement" they show (the Wanderer's button beside Cartographer's line) is cured by the re-ruling above.
 
 SIGNED BY THE SEAT (N-96), each a pin moved with its line or a count moved by exactly this unit's change:
 - `tests/components/sellingDoors.test.jsx`: the marked lines' list, "Generate a town in seconds, then run the region

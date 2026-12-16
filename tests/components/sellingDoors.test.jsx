@@ -86,7 +86,7 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
     cleanup();
     render(<Plan simulationVariant />);
     expect(markedLines()).toEqual([
-      'Forge a settlement, then run the region for years.',
+      'For a DM running a region for years.',
       'Wars that resolve themselves: sieges, coalitions, conquest',
       'The living pantheon: deities contest converts and rise',
       'A chronicle that writes itself',

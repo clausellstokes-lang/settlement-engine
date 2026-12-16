@@ -170,7 +170,7 @@ export const TEMPLATES = Object.freeze({
       'Open the admin panel → Client Errors for the grouped signatures,',
       'counts, and sample messages.',
       '',
-      '— SettlementForge ops',
+      'SettlementForge ops',
     ].join('\n'),
     html: null,
   },

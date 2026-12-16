@@ -75,7 +75,7 @@ describe('PricingPage — A/B copy variant', () => {
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const text = container.textContent;
     // The simulation-led line, Cartographer's (the subtitle is gone: STRICT L 1, part two).
-    expect(text.toLowerCase()).toContain('forge a settlement, then run the region for years');
+    expect(text.toLowerCase()).toContain('for a dm running a region for years');
     // The Cartographer feature list names the simulation.
     expect(text.toLowerCase()).toMatch(/advance time|war layer|pantheon|self-ending/);
   });
