@@ -35,11 +35,13 @@ export function CalamityHub({ search = '' }) {
   const open = !!q;
   // A terrain's flavour a link to that flavour's row; a type no flavour bears stays words.
   const flavourAddress = (k) => (calamity.flavors.some((f) => f.key === k) ? `calamity-${slug(k)}` : null);
+  // STRICT E 2 (row of part 6): a kind's row names the terrains that draw it, not its key in code type.
+  const drawnBy = (k) => `The kind for ${calamity.terrainMap.filter((t) => t.type === k).map((t) => t.terrain).join(' and ')}.`;
   const severity = (b) => <>Scale ×{b.scale} · rebuild cap {b.kFactor}</>;
   const classes = [
-    { head: 'Kinds', rows: calamity.flavors.filter((f) => holds(`${f.title}${f.key}`)).map((f) => ({ key: f.key, id: `calamity-${slug(f.key)}`, name: f.title, body: <code>{f.key}</code> })) },
+    { head: 'Kinds', rows: calamity.flavors.filter((f) => holds(`${f.title}${f.key}`)).map((f) => ({ key: f.key, id: `calamity-${slug(f.key)}`, name: f.title, body: drawnBy(f.key) })) },
     { head: 'Severity bands', note: SEVERITY_NOTE, rows: calamity.severityBands.filter((b) => holds([b.key, 'Scale ×', b.scale, ' · rebuild cap ', b.kFactor].join(''))).map((b) => ({ key: b.key, name: b.key, body: severity(b) })) },
-    { head: 'Kind by terrain', rows: calamity.terrainMap.filter((t) => holds(`${t.terrain}${t.type}`)).map((t) => ({ key: t.terrain, name: t.terrain, body: <NamedEntry to={flavourAddress(t.type)}>{t.type}</NamedEntry> })) },
+    { head: 'Kind by terrain', rows: calamity.terrainMap.filter((t) => holds(`${t.terrain}${t.type}`)).map((t) => ({ key: t.terrain, name: t.terrain, body: <NamedEntry to={flavourAddress(t.type)}>{calamity.flavors.find((f) => f.key === t.type)?.title || t.type}</NamedEntry> })) },
   ].map((k) => ({ ...k, id: classAnchor(k.head) })).filter((k) => k.rows.length || holds(`${k.head}${k.note || ''}`));
   return (
     <>
