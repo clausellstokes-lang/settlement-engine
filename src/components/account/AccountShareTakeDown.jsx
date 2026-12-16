@@ -33,8 +33,6 @@ import {
 } from '../../copy/accountShares.js';
 import Button from '../primitives/Button.jsx';
 import { INK, BODY, SP, FS, swatch } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 /** @typedef {{ id: string, name: string, campaign: boolean, listed: boolean, linked: boolean }} SharedRow */
 /** @typedef {'unlist'|'unlink'} Act */
@@ -75,7 +73,6 @@ const ACTS = {
  * @param {{ userId: string|null }} props  the signed-in person's id; nothing is read without one
  */
 export default function AccountShareTakeDown({ userId }) {
-  const mobile = useIsMobile();
   const [load, setLoad] = useState(/** @type {'loading'|'ready'|'failed'} */ ('loading'));
   const [rows, setRows] = useState(/** @type {SharedRow[]} */ ([]));
   const [attempt, setAttempt] = useState(0);
@@ -156,16 +153,16 @@ export default function AccountShareTakeDown({ userId }) {
   // Nothing shared and nothing just said: the section is not there at all.
   if (load === 'ready' && rows.length === 0 && !done) return null;
 
-  const small = chromeFontSize(FS.xs, mobile);
+  const small = FS['14'];
 
   return (
     <div data-account-share-take-down="">
-      <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>
+      <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
         {W.heading}
       </div>
       {load === 'failed' ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', marginTop: SP.sm }}>
-          <span role="alert" style={{ fontSize: FS.sm, color: swatch.danger }}>{W.loadFailed}</span>
+          <span role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>{W.loadFailed}</span>
           <Button variant="ghost" size="sm" onClick={() => setAttempt((n) => n + 1)}>{W.retry}</Button>
         </div>
       ) : (
@@ -173,7 +170,7 @@ export default function AccountShareTakeDown({ userId }) {
           {rows.map((row) => (
             <li key={row.id} data-share-row={row.id}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, flexWrap: 'wrap' }}>
-                <span style={{ fontSize: FS.sm, color: INK, fontWeight: 600 }}>{row.name}</span>
+                <span style={{ fontSize: FS['14'], color: INK, fontWeight: 600 }}>{row.name}</span>
                 <span style={{ fontSize: small, color: BODY }}>{row.campaign ? W.kindCampaign : W.kindMap}</span>
               </div>
               {(/** @type {Act[]} */ (['unlist', 'unlink'])).filter((act) => row[ACTS[act].flag]).map((act) => {
@@ -183,12 +180,12 @@ export default function AccountShareTakeDown({ userId }) {
                   <div key={act} data-share={act} style={{ marginTop: SP.xs }}>
                     {asking ? (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}` }}>
-                        <div style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 700 }}>
+                        <div style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>
                           {a.question(row.name)}
                         </div>
                         <div style={{ fontSize: small, color: BODY }}>{W.confirmNote}</div>
                         {failed && (
-                          <div role="alert" style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 700 }}>{a.failed}</div>
+                          <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>{a.failed}</div>
                         )}
                         <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
                           <Button variant="danger" size="sm" busy={busy} onClick={run}>

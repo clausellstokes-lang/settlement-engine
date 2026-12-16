@@ -8,7 +8,7 @@ import { useFunnelEvent } from '../hooks/useFunnelEvent.js';
 import {generateCrossSettlementConflictsDeterministic} from '../generators/crossSettlementConflicts';
 import {getAllModifiers} from '../lib/relationshipGraph.js';
 import { campaignMembershipIndex } from '../domain/relationships/effectiveNeighbours.js';
-import { INK, BODY, BORDER, sans, serif_, FS, SP, swatch, PROSE_MAX, PARCH } from './theme.js';
+import { INK, BODY, BORDER, sans, serif_, FS, SP, swatch, PROSE_MAX } from './theme.js';
 import { useStore } from '../store/index.js';
 import { navigate } from '../hooks/useRoute.js';
 import { viewToPath } from '../lib/routes.js';
@@ -45,7 +45,12 @@ import { useOwnerScopedSaves } from '../hooks/useOwnerScopedSaves.js';
 import Button from './primitives/Button.jsx';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
 import { REFUSAL_REASONS } from '../lib/refusalReasons.js';
-import Page from './primitives/Page.jsx';
+// THE LIBRARY'S SHEET (LIBRARY SHEET 1; X-5 point 2 (i)): the shelf stands on the site's wash at the working width, in
+// the grammar's sheet, as the Gallery and the Compendium do; the register's own rules are in librarySheet.css.
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/wash/wash-library.css';
+import '../styles/librarySheet.css';
 import PageHeader from './primitives/PageHeader.jsx';
 import UnassignedLedger from './settlements/UnassignedLedger.jsx';
 
@@ -768,8 +773,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     // header + meter) groups tight via local margins, then a single loose break
     // (SP.xl) drops to the GM's own content so the town list reads as the
     // dominant band rather than another peer in an even stack.
-    <Page>
-     <div style={{ display:'flex', flexDirection:'column', gap:SP.sm }}>
+    <div className="sg lib-sheet">
+     <div className="sg-sheet" style={{ display:'flex', flexDirection:'column', gap:SP.sm }}>
       {persistenceError && <div role="alert" style={alertStyle}><strong>Library:</strong> {persistenceError}</div>}
       {reactivationError && <div role="alert" style={alertStyle}><strong>Reactivation:</strong> {reactivationError}</div>}
 
@@ -828,13 +833,13 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
                 onKeyDown={e => { if (e.key === 'Enter') handleCreateCampaign(); if (e.key === 'Escape') setShowNewCampaign(false); }}
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- new-campaign field appears on user action; focus lets them type the name immediately
                 placeholder="Campaign name..." autoFocus
-                style={{ flex:1, padding:'6px 10px', border:`1px solid ${BORDER}`, fontSize:FS.sm, fontFamily:sans, outline:'none' }}/>
+                style={{ flex:1, padding:'6px 2px', border:'none', borderBottom:`1px solid ${BORDER}`, background:'transparent', fontSize:FS.sm, fontFamily:sans, outline:'none' }}/>
               <Button variant="primary" size="sm" onClick={handleCreateCampaign} disabled={!newCampaignName.trim()}>Create</Button>
               <Button variant="secondary" size="sm" onClick={() => { setShowNewCampaign(false); setNewCampaignName(''); }}>Cancel</Button>
             </div>
           ) : (
             <div style={{ display:'flex', flexDirection:'column', gap:2 }}>
-              <Button variant="secondary" size="sm" onClick={() => setShowNewCampaign(true)} icon={<FolderPlus size={14}/>} style={{ alignSelf:'flex-start' }}>New campaign</Button>
+              <Button variant="ghost" size="sm" onClick={() => setShowNewCampaign(true)} icon={<FolderPlus size={14}/>} style={{ alignSelf:'flex-start', color:INK, textDecorationLine:'underline', textDecorationColor:BORDER, textUnderlineOffset:'0.2em' }}>New campaign</Button>
             </div>
           )}
         </div>
@@ -846,7 +851,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // rhythm; role=status announces the polite loading live region.
         <div role="status" aria-live="polite" aria-busy="true" aria-label="Loading saves" style={{ marginTop:SP.xl, display:'flex', flexDirection:'column', gap:SP.sm }}>
           {[0,1,2].map(i => (
-            <div key={i} aria-hidden="true" style={{ height:76, background:PARCH, border:`1px solid ${BORDER}`, borderLeft:`3px solid ${BORDER}` }} />
+            <div key={i} aria-hidden="true" style={{ height:76, borderTop:`1px solid ${BORDER}` }} />
           ))}
         </div>
       ) : (shelfSaves.length === 0 && campaigns.length === 0) ? (
@@ -866,7 +871,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // Offer a recovery CTA rather than a silent dead-end (no inert list).
         // Flat PARCH placeholder surface — distinct from the CARD-filled real
         // cards so the surface itself carries the elevation difference.
-        <div style={{ padding:'28px 16px', textAlign:'center', background:PARCH, display:'flex', flexDirection:'column', alignItems:'center', gap:SP.sm }}>
+        <div style={{ padding:'28px 16px', textAlign:'center', display:'flex', flexDirection:'column', alignItems:'center', gap:SP.sm }}>
           <h2 style={{ margin:0, fontFamily:serif_, fontSize:FS.lg, fontWeight:600, color:INK }}>No settlements match your search or filters</h2>
           <div style={{ maxWidth:PROSE_MAX, fontFamily:sans, fontSize:FS.sm, color:BODY }}>Clear filters to see all {shelfSaves.length} saved settlement{shelfSaves.length === 1 ? '' : 's'}.</div>
           <Button variant="secondary" size="sm" onClick={() => { setLibraryQuery(''); setLibraryFilters({}); }}>Clear filters</Button>
@@ -934,6 +939,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         </div>
       )}
      </div>
-    </Page>
+    </div>
   );
 }

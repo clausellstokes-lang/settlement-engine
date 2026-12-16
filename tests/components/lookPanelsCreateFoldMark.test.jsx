@@ -7,6 +7,11 @@
  * never sideways. Create's category heads under Institutions print the large pair: a FOLDED head shows the large
  * up-pointing triangle, an OPEN head the large down-pointing triangle. Only the mark is read here; the head's words,
  * counts and wiring are pinned by the census and the frame's own tests.
+ *
+ * CREATE FOLDS 1 (the chair's ruling X-7 point 2 (k)): Create's two remaining kinds of fold head take the same pair,
+ * Available Services' house heads (`src/components/ServicesTogglePanel.jsx`) and Trade's two list heads
+ * (`src/components/TradeDynamicsPanel.jsx`): folded the up-pointing mark, open the down-pointing one, at the head's
+ * right end.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -45,5 +50,46 @@ describe('Create\'s category heads: the large pair, folded up and open down', ()
     expect(markOf(first), `open: ${first.textContent}`).toBe(OPENED);
     // the others stay folded and keep the folded mark
     expect(heads().slice(1).every((h) => markOf(h) === FOLDED)).toBe(true);
+  });
+
+  const draw = () => {
+    useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', auth: { ...INITIAL.auth, tier: 'premium', role: 'user', user: { id: 'u1' } } }, true);
+    return render(<GenerateWizard isMobile={false} />).container;
+  };
+  const foldBody = (container, id) => {
+    const fold = container.querySelector(`[data-section-id="${id}"]`);
+    expect(fold, id).toBeTruthy();
+    if (!fold.querySelector('.sheet-fold-body')) fireEvent.click(fold.querySelector('.sheet-fold-head'));
+    return fold.querySelector('.sheet-fold-body');
+  };
+  const markOf = (b) => b.textContent.slice(-1);
+
+  test('every house head under Available Services: folded shows the up-pointing mark, open the down-pointing one', () => {
+    const body = foldBody(draw(), 'services');
+    const heads = () => [...body.querySelectorAll('button[aria-expanded][aria-label$=" services, expand"], button[aria-expanded][aria-label$=" services, collapse"]')];
+    expect(heads().length, 'every house a head').toBeGreaterThan(3);
+    for (const h of heads()) {
+      expect(h.getAttribute('aria-expanded'), h.textContent).toBe('false');
+      expect(markOf(h), `folded: ${h.textContent}`).toBe(FOLDED);
+    }
+    const first = heads()[0];
+    fireEvent.click(first);
+    expect(first.getAttribute('aria-expanded')).toBe('true');
+    expect(markOf(first), `open: ${first.textContent}`).toBe(OPENED);
+    expect(heads().slice(1).every((h) => markOf(h) === FOLDED)).toBe(true);
+  });
+
+  test('Trade\'s two list heads: folded shows the up-pointing mark, open the down-pointing one', () => {
+    const body = foldBody(draw(), 'trade');
+    const heads = () => [...body.querySelectorAll('button.cr-goods-head[aria-expanded]')];
+    expect(heads().length, 'Trade\'s two lists').toBe(2);
+    for (const h of heads()) {
+      expect(h.getAttribute('aria-expanded'), h.textContent).toBe('false');
+      expect(markOf(h), `folded: ${h.textContent}`).toBe(FOLDED);
+    }
+    fireEvent.click(heads()[0]);
+    expect(heads()[0].getAttribute('aria-expanded')).toBe('true');
+    expect(markOf(heads()[0]), `open: ${heads()[0].textContent}`).toBe(OPENED);
+    expect(markOf(heads()[1]), 'the other stays folded').toBe(FOLDED);
   });
 });

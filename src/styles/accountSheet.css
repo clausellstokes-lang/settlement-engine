@@ -1,0 +1,111 @@
+/* accountSheet.css: THE ACCOUNT ON THE PAPER SHEET (ACCOUNT SHEET 1, the twenty-first chair's X-5 point 2 (e)).
+   The page stands on the site grammar's sheet (siteGrammar.css, `.sg .sg-sheet`) over its own wash (wash/wash-account.css);
+   this sheet draws only the Account's own parts on it: the menu as a dossier's section list (organic/sectionList.css),
+   the sections straight on the paper parted by a hairline, the subscription's list, and Support's folds with the site's
+   mark at the right end. Imported by AccountPage.jsx alone.
+   The grammar's law holds here too: every selector under `.sg.acct`; nothing rounded, no shadow, no colour but a house
+   token, no !important; no text under 14 px. */
+
+/* The layout: the menu in a margin at the left of the panel at a desk; above it on a phone. */
+.sg.acct .acct-layout {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+.sg.acct .acct-layout--phone { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.sg.acct .acct-panel { min-width: 0; outline: none; }
+
+/* THE MENU, in the form of the section list: one line each, a real link, in the body's ink; the section on show in
+   the names' ink, bold. No box, no ground, no stripe. */
+.sg.acct .acct-nav { font-family: 'Nunito', system-ui, sans-serif; }
+.sg.acct .acct-nav__entries { list-style: none; margin: 0; padding: 0; }
+.sg.acct .acct-nav a,
+.sg.acct .acct-nav a:visited {
+  display: block;
+  padding: var(--space-1) 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--oc-ink-body);
+  text-decoration: none;
+}
+.sg.acct .acct-nav a:hover {
+  color: var(--oc-ink-deepest);
+  text-decoration: underline;
+  text-decoration-color: var(--oc-ink-hairline);
+  text-underline-offset: 0.16em;
+}
+.sg.acct .acct-nav a[aria-current] { color: var(--oc-ink-deepest); font-weight: 700; }
+/* Sign out and the staff's door stand apart, below a hairline, in the same plain form as the links. */
+.sg.acct .acct-nav__apart {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--oc-ink-hairline);
+}
+.sg.acct .acct-nav__plain {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--oc-ink-body);
+}
+.sg.acct .acct-nav__plain:hover { color: var(--oc-ink-deepest); text-decoration: underline; text-decoration-color: var(--oc-ink-hairline); text-underline-offset: 0.16em; }
+.sg.acct .acct-nav__name { display: block; font-weight: 700; color: var(--oc-ink-strong); }
+.sg.acct .acct-nav__line { display: block; font-size: 14px; color: var(--oc-ink-secondary); }
+/* On a phone each line is a full finger's height. */
+@media (max-width: 600px) {
+  .sg.acct .acct-nav a, .sg.acct .acct-nav__plain {
+    display: flex; align-items: center; min-height: 44px; padding: 0;
+  }
+}
+
+/* A SECTION stands on the paper: its title the grammar's section head, a hairline above every section but the
+   panel's first. */
+.sg.acct .acct-section { border-top: 1px solid var(--oc-ink-hairline); padding-top: var(--space-6); }
+.sg.acct .acct-panel > .acct-section:first-child,
+.sg.acct .acct-panel > div:first-child > .acct-section:first-child { border-top: 0; padding-top: 0; }
+.sg.acct .acct-section__title { margin: 0 0 var(--space-4); }
+.sg.acct h3.acct-section__title { font-size: 18px; }
+
+/* THE SUBSCRIPTION'S LIST: a row each, a hairline between rows; the label at the left, the figure at the right, a
+   row's note under it. */
+.sg.acct .acct-list { border-top: 1px solid var(--oc-ink-hairline); border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg.acct .acct-list__row { padding: var(--space-3) 0; }
+.sg.acct .acct-list__row + .acct-list__row { border-top: 1px solid var(--oc-ink-hairline); }
+.sg.acct .acct-list__head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
+}
+.sg.acct .acct-list__label {
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-ink-secondary);
+}
+.sg.acct .acct-list__value { font-family: 'Nunito', system-ui, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.sg.acct .acct-list__note {
+  margin-top: var(--space-2); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5;
+}
+
+/* SUPPORT'S FOLDS, the grammar's fold (primitives/Disclosure.jsx `sheet`), the site's mark at the right end: the
+   ruled pair the Disclosure draws (open the down-pointing triangle, folded the up-pointing one). */
+.sg.acct .sheet-fold { border-top: 1px solid var(--oc-ink-hairline); }
+.sg.acct .sheet-fold:last-child { border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg.acct .sheet-fold-head {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px;
+  padding: var(--space-3) 0; margin: 0; border: 0; background: none; cursor: pointer; text-align: left;
+  color: var(--oc-ink-strong);
+}
+.sg.acct .sheet-fold-title {
+  flex: 1; min-width: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 15px; font-weight: 700;
+  line-height: 1.4; color: var(--oc-ink-strong);
+}
+.sg.acct .sheet-fold-mark {
+  order: 2; margin-left: auto; width: 14px; flex: none; text-align: center; font-size: 14px; line-height: 1;
+  color: var(--oc-ink-strong);
+}
+.sg.acct .sheet-fold-body { padding: 0 0 var(--space-4); }

@@ -405,7 +405,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       fireEvent.click([...strip.querySelectorAll('button')].find((b) => b.textContent === 'Expand All'));
       const heads = [...body.querySelectorAll('button[aria-expanded]')].filter((b) => / services, (collapse|expand)$/.test(b.getAttribute('aria-label') || ''));
       expect(heads.length, 'every house a head').toBeGreaterThan(5);
-      expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('\u25b2')).length, 'open: aria-expanded and its mark').toBe(0);
+      expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('\u25bc')).length, 'open: aria-expanded and its mark').toBe(0);
       const rows = [...body.querySelectorAll('[role="button"].svc-card-row')];
       expect(rows.length, 'every service of every house').toBeGreaterThan(10);
       fireEvent.click(rows[0]); fireEvent.click(rows[0]); // allow > force > exclude

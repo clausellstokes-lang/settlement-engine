@@ -184,12 +184,12 @@
    handed by the same read as `--sheet-dark-h` (OutputContainer.jsx), kept as the bar grows, and the bar (its own layer, over
    the card) keeps its words over the card's paper. So no two images of paper meet: no row of the joint ends straight, and
    the box (over the card's paper, under the bar's layer) keeps its words clear of the dark. */
-@media (min-width: 601px) {
-  .page-wash[data-sheet="dossier"] .dossier-ground { border-image-width: var(--wash-paper-band); border-image-outset: 12px var(--wash-dr) var(--wash-db) var(--wash-dl); }
-  .page-wash[data-sheet="dossier"] [data-dark-bar] + .oc-arrival > .dossier-ground {
-    margin-top: calc(0px - var(--sheet-bar-lift, 0px));
-    padding-top: var(--sheet-bar-lift, 0px);
-  }
+/* AT EVERY WIDTH (CURES LOOK 1, unit (9); the twenty-first chair's X-8 point 6 (9)): at a phone the dark bar takes the edge it has at
+   the desk (the generated phone block carries the same wandering foot), so the card paints the paper from the bar's top there too. */
+.page-wash[data-sheet="dossier"] .dossier-ground { border-image-width: var(--wash-paper-band); border-image-outset: 12px var(--wash-dr) var(--wash-db) var(--wash-dl); }
+.page-wash[data-sheet="dossier"] [data-dark-bar] + .oc-arrival > .dossier-ground {
+  margin-top: calc(0px - var(--sheet-bar-lift, 0px));
+  padding-top: var(--sheet-bar-lift, 0px);
 }
 
 /* THE FOOTER'S STRIP FADES AT ITS HEAD (the owner's word of 2026-12-15, "no straight lines or borders showing at all";

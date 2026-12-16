@@ -26,12 +26,10 @@ import Button from '../primitives/Button.jsx';
 import { INK, BODY, MUTED, BORDER, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
 import SecurityQuestionsFields from '../auth/SecurityQuestionsFields.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 function ErrorBanner({ children }) {
   return (
-    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch['#FAF8F4'], borderLeft: `3px solid ${swatch.danger}`, fontSize: FS.sm, color: swatch.danger }}>
+    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch['#FAF8F4'], borderLeft: `3px solid ${swatch.danger}`, fontSize: FS['14'], color: swatch.danger }}>
       {children}
     </div>
   );
@@ -39,14 +37,13 @@ function ErrorBanner({ children }) {
 
 function OkBanner({ children }) {
   return (
-    <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch['#FAF8F4'], borderLeft: `3px solid ${swatch.success}`, fontSize: FS.sm, color: swatch.success }}>
+    <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch['#FAF8F4'], borderLeft: `3px solid ${swatch.success}`, fontSize: FS['14'], color: swatch.success }}>
       {children}
     </div>
   );
 }
 
 export default function AccountRecoveryQuestionsSection() {
-  const mobile = useIsMobile();
   const authSetSecurityAnswers = useStore(s => s.authSetSecurityAnswers);
   const authGetSecurityQuestionIds = useStore(s => s.authGetSecurityQuestionIds);
 
@@ -131,7 +128,7 @@ export default function AccountRecoveryQuestionsSection() {
   return (
     <Section title={t('auth.security.account.heading')}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
-        <p style={{ fontSize: FS.sm, color: BODY, margin: 0, lineHeight: 1.5 }}>
+        <p style={{ fontSize: FS['14'], color: BODY, margin: 0, lineHeight: 1.5 }}>
           {t('auth.security.account.prose')}
         </p>
 
@@ -139,9 +136,9 @@ export default function AccountRecoveryQuestionsSection() {
 
         {/* Status — set / not set, with the current questions listed when set. */}
         {current === null ? (
-          <div style={{ fontSize: FS.sm, color: BODY }}>Loading…</div>
+          <div style={{ fontSize: FS['14'], color: BODY }}>Loading…</div>
         ) : (
-          <div style={{ fontSize: FS.sm, color: INK, fontWeight: 600 }}>
+          <div style={{ fontSize: FS['14'], color: INK, fontWeight: 600 }}>
             {hasQuestions
               ? t('auth.security.account.statusSet')
               : loadFailed
@@ -152,12 +149,12 @@ export default function AccountRecoveryQuestionsSection() {
 
         {hasQuestions && !editing && (
           <div>
-            <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: MUTED, marginBottom: SP.xs }}>
+            <div style={{ fontSize: FS['14'], fontWeight: 700, color: MUTED, marginBottom: SP.xs }}>
               {t('auth.security.account.currentLabel')}
             </div>
             <ul style={{ margin: 0, paddingLeft: SP.lg, display: 'flex', flexDirection: 'column', gap: SP.xs }}>
               {current.map((row) => (
-                <li key={row.slot} style={{ fontSize: FS.sm, color: BODY, lineHeight: 1.5 }}>
+                <li key={row.slot} style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
                   {securityQuestionText(row.questionId) || row.questionId}
                 </li>
               ))}

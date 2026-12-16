@@ -275,14 +275,14 @@ export default function LibraryToolbar({
   if (minimal) {
     return (
       <div style={{
-        padding: SP.sm, background: PARCH,
+        padding: `${SP.sm}px 0`,
         display: 'flex', alignItems: 'center', gap: SP.xs,
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
       }}>
-        <div style={{
+        <div className="lib-search" style={{
           flex: 1, minWidth: 0, minHeight: 44, boxSizing: 'border-box',
-          display: 'flex', alignItems: 'center', gap: SP.xs, padding: '8px',
-          background: PARCH, border: `1px solid ${BORDER}`,
+          display: 'flex', alignItems: 'center', gap: SP.xs, padding: '8px 2px',
+          borderBottom: `1px solid ${BORDER}`,
         }}>
           <input
             type="search"
@@ -312,18 +312,16 @@ export default function LibraryToolbar({
   if (isMobile) {
     return (
       <div style={{
-        padding: SP.sm,
-        background: PARCH,
+        padding: `${SP.sm}px 0`,
         display: 'flex', flexDirection: 'column', gap: SP.sm,
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
       }}>
         {/* Search — full width on its own line so the input isn't squeezed. */}
-        <div style={{
+        <div className="lib-search" style={{
           minHeight: 44, boxSizing: 'border-box',
           display: 'flex', alignItems: 'center', gap: SP.xs,
-          padding: '8px',
-          background: PARCH,
-          border: `1px solid ${BORDER}`,
+          padding: '8px 2px',
+          borderBottom: `1px solid ${BORDER}`,
         }}>
           <input
             type="search"
@@ -417,18 +415,16 @@ export default function LibraryToolbar({
       // Tint-only strip (no perimeter border) — matches the demoted, borderless
       // SaveQuotaMeter so the framing band recedes under blur and the town cards
       // below survive as the focal layer. The inner inputs carry their own borders.
-      padding: SP.sm,
-      background: PARCH,
+      padding: `${SP.sm}px 0`,
       display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap',
       fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
     }}>
       {/* Search */}
-      <div style={{
+      <div className="lib-search" style={{
         flex: 1, minWidth: 180, minHeight: 44, boxSizing: 'border-box',
         display: 'flex', alignItems: 'center', gap: SP.xs,
-        padding: '8px',
-        background: PARCH,
-        border: `1px solid ${BORDER}`,
+        padding: '8px 2px',
+        borderBottom: `1px solid ${BORDER}`,
       }}>
         <input
           type="search"

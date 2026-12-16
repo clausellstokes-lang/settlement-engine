@@ -45,9 +45,7 @@ import {
 } from '../theme.js';
 import Section from './AccountSection.jsx';
 import AccountShareTakeDown from './AccountShareTakeDown.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 const DELETE_PHRASE = 'DELETE';
 
@@ -67,7 +65,7 @@ const IMPORT_TRIGGER_STYLE = (enabled) => ({
   display: 'inline-flex', alignItems: 'center', gap: 6,
   minHeight: 40, padding: `${SP.sm}px ${SP.md}px`,
   border: `1px solid ${BORDER_STRONG}`,
-  background: CARD, color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 800,
+  background: CARD, color: INK, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
   cursor: enabled ? 'pointer' : 'not-allowed', opacity: enabled ? 1 : 0.62,
 });
 
@@ -88,7 +86,6 @@ export default function AccountDataPrivacySection({
   canSave = false,
   maxSaves = 0,
 }) {
-  const mobile = useIsMobile();
   const customContentOpen = !doorClosed(DOOR.CUSTOM_CONTENT);
   const [exported, setExported] = useState(false);
   const [exportBusy, setExportBusy] = useState(false);
@@ -417,10 +414,10 @@ export default function AccountDataPrivacySection({
             three-state shell — idle (file picker) → preview (counts + confirm) →
             result/error. Nothing is written until Import is clicked. */}
         <div>
-          <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>
+          <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
             Import my data
           </div>
-          <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
+          <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
             {customContentOpen ? IMPORT_INTRO : IMPORT_INTRO_CUSTOM_CONTENT_CLOSED}{' '}
             Imported records are added to this account. Nothing you have is overwritten.
           </p>
@@ -445,7 +442,7 @@ export default function AccountDataPrivacySection({
                 />
               </label>
               {!canSave && (
-                <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 0` }}>
+                <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 0` }}>
                   Sign in to import settlements.
                 </p>
               )}
@@ -454,7 +451,7 @@ export default function AccountDataPrivacySection({
 
           {importStage === 'preview' && importPreview && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.info}` }}>
-              <div style={{ fontSize: FS.sm, color: INK }}>
+              <div style={{ fontSize: FS['14'], color: INK }}>
                 This file holds <strong>{importPreview.settlements}</strong> settlement{importPreview.settlements === 1 ? '' : 's'} and{' '}
                 <strong>{importPreview.campaigns}</strong> campaign{importPreview.campaigns === 1 ? '' : 's'}
                 {importPreview.customContentDefinitions
@@ -462,7 +459,7 @@ export default function AccountDataPrivacySection({
                   : ''}.
               </div>
               {importPreview.customContentArchiveCounts && (
-                <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5 }}>
+                <div style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
                   Full ledger: {importPreview.customContentArchiveCounts.revisions} immutable revision{importPreview.customContentArchiveCounts.revisions === 1 ? '' : 's'}, {' '}
                   {importPreview.customContentArchiveCounts.archivedDefinitions} archived definition{importPreview.customContentArchiveCounts.archivedDefinitions === 1 ? '' : 's'}, {' '}
                   {importPreview.customContentArchiveCounts.packs} pack{importPreview.customContentArchiveCounts.packs === 1 ? '' : 's'} ({importPreview.customContentArchiveCounts.packVersions} version{importPreview.customContentArchiveCounts.packVersions === 1 ? '' : 's'}), and {' '}
@@ -470,13 +467,13 @@ export default function AccountDataPrivacySection({
                 </div>
               )}
               {importOverLimit && (
-                <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: swatch.info, lineHeight: 1.5 }}>
+                <div style={{ fontSize: FS['14'], color: swatch.info, lineHeight: 1.5 }}>
                   Your library has {remainingSlots} free slot{remainingSlots === 1 ? '' : 's'}; the first {remainingSlots} will be
                   imported and the rest skipped. Cartographer has unlimited saves.
                 </div>
               )}
               {importPreview.campaigns > 0 && auth?.tier !== 'premium' && (
-                <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: swatch.info, lineHeight: 1.5 }}>
+                <div style={{ fontSize: FS['14'], color: swatch.info, lineHeight: 1.5 }}>
                   Importing campaigns needs Cartographer, so the campaigns in this file are skipped.
                 </div>
               )}
@@ -494,11 +491,11 @@ export default function AccountDataPrivacySection({
           {importStage === 'result' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
               {importError ? (
-                <div role="alert" style={{ paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}`, fontSize: FS.sm, color: swatch.danger, lineHeight: 1.5 }}>
+                <div role="alert" style={{ paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}`, fontSize: FS['14'], color: swatch.danger, lineHeight: 1.5 }}>
                   {importError}
                 </div>
               ) : (
-                <div role="status" style={{ paddingLeft: SP.md, borderLeft: `3px solid ${swatch.success}`, fontSize: FS.sm, color: swatch.success, lineHeight: 1.5 }}>
+                <div role="status" style={{ paddingLeft: SP.md, borderLeft: `3px solid ${swatch.success}`, fontSize: FS['14'], color: swatch.success, lineHeight: 1.5 }}>
                   Imported {importResult?.settlementsImported ?? 0} settlement{(importResult?.settlementsImported ?? 0) === 1 ? '' : 's'}
                   {importResult?.campaignsImported ? `, ${importResult.campaignsImported} campaign${importResult.campaignsImported === 1 ? '' : 's'}` : ''}
                   {importResult?.customContentImported ? `, and ${importResult.customContentImported} custom-content definition${importResult.customContentImported === 1 ? '' : 's'}` : ''}.
@@ -522,7 +519,7 @@ export default function AccountDataPrivacySection({
                           + (importResult.campaignContentWarnings?.length || 0)
                         )} notices
                       </summary>
-                      <ul style={{ margin: `${SP.xs}px 0 0`, paddingLeft: SP.lg, fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>
+                      <ul style={{ margin: `${SP.xs}px 0 0`, paddingLeft: SP.lg, fontSize: FS['14'], color: BODY }}>
                         {(importResult.settlementsSkipped || []).map((s, i) => (
                           <li key={`s-${i}`}>{s.name}: {s.reason}</li>
                         ))}
@@ -562,16 +559,16 @@ export default function AccountDataPrivacySection({
 
         {/* ── Export ────────────────────────────────────────────────────── */}
         <div>
-          <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>
+          <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
             Export my data
           </div>
-          <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
+          <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
             Download your saved settlements, campaigns, private custom content, received messages,
             and consent history as JSON. Very large service histories arrive in a second,
             export-only file so the account file stays safe to import.
           </p>
           {exportError && (
-            <div role="alert" style={{ fontSize: chromeFontSize(FS.xs, mobile), color: swatch.danger, marginBottom: SP.sm }}>
+            <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, marginBottom: SP.sm }}>
               {exportError}
             </div>
           )}
@@ -596,16 +593,16 @@ export default function AccountDataPrivacySection({
 
         {/* ── Bulk content deletion ─────────────────────────────────────── */}
         <div>
-          <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>
+          <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
             Delete content
           </div>
-          <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
+          <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
             Remove all your saved settlements or all your campaigns. This cannot be undone.
           </p>
           {confirmWipe ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}` }}>
-              {wipeError && <div role="alert" style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 700 }}>{wipeError}</div>}
-              <div style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 700 }}>
+              {wipeError && <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>{wipeError}</div>}
+              <div style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>
                 Delete all {confirmWipe}? This removes
                 {confirmWipe === 'settlements' ? ` ${settlementCount} settlement${settlementCount === 1 ? '' : 's'}` : ` ${campaignCount} campaign${campaignCount === 1 ? '' : 's'}`}.
                 {confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}
@@ -629,16 +626,16 @@ export default function AccountDataPrivacySection({
 
         {/* ── Account deletion (soft-delete request) ────────────────────── */}
         <div>
-          <div style={{ fontSize: FS.sm, fontWeight: 700, color: swatch.danger }}>
+          <div style={{ fontSize: FS['14'], fontWeight: 700, color: swatch.danger }}>
             Delete my account
           </div>
           {deleteQueued ? (
-            <div role="status" style={{ marginTop: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.success}`, fontSize: FS.sm, color: swatch.success, lineHeight: 1.5 }}>
+            <div role="status" style={{ marginTop: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.success}`, fontSize: FS['14'], color: swatch.success, lineHeight: 1.5 }}>
               Your deletion request has been received, and you are being signed out. Write to Customer Support if this was a mistake.
             </div>
           ) : !deleteOpen ? (
             <>
-              <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
+              <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
                 This asks for your account to be closed. After a short grace window your sign-in, email address
                 and display name are removed; you can ask Customer Support to stop it before then. It does not
                 delete your saved work or unpublish what you have shared: do that first. The{' '}
@@ -661,8 +658,8 @@ export default function AccountDataPrivacySection({
             </>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}` }}>
-              {deleteError && <div role="alert" style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 700 }}>{deleteError}</div>}
-              <span id="delete-confirm-label" style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: swatch.danger }}>
+              {deleteError && <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>{deleteError}</div>}
+              <span id="delete-confirm-label" style={{ fontSize: FS['14'], fontWeight: 700, color: swatch.danger }}>
                 Type {DELETE_PHRASE} to confirm
               </span>
               <input
@@ -673,7 +670,7 @@ export default function AccountDataPrivacySection({
                 value={deletePhrase}
                 onChange={e => setDeletePhrase(e.target.value)}
                 placeholder={DELETE_PHRASE}
-                style={{ padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS.sm, fontFamily: sans, color: INK }}
+                style={{ padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS['14'], fontFamily: sans, color: INK }}
               />
               <div style={{ display: 'flex', gap: SP.sm }}>
                 <Button

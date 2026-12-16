@@ -11,8 +11,8 @@
  * tests/ui/accountPage.smoke.test.jsx mocks it.
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
-import { render, cleanup, screen, fireEvent } from '@testing-library/react';
-import { RED, RED_BG } from '../../src/components/theme.js';
+import { render, cleanup, screen, fireEvent, within } from '@testing-library/react';
+import { RED, RED_BG, SECOND } from '../../src/components/theme.js';
 
 afterEach(cleanup);
 
@@ -43,22 +43,29 @@ vi.mock('../../src/store/index.js', () => {
 /** A colour as jsdom serializes it in an inline style. */
 const asDrawn = (colour) => { const el = document.createElement('i'); el.style.color = colour; return el.style.color; };
 
-describe('the account\'s "Sign out" is a quiet control as wide as its words, in its place', () => {
-  test('no red, no bar; the plain ink on its own paper; after the panel; it signs out', async () => {
+// RE-AIMED BY ACCOUNT SHEET 1 (unit 2; the chair ruled the move: "Sign out" stands at the menu's foot, apart from the
+// other links, the same words and the same press). The claims held: no red (signing out deletes nothing), no bar across
+// the page, the plain ink, its word and its handler; its place is now the menu's foot, after every section's link,
+// apart below the menu's hairline, on the sheet's flat paper (where the shared button's quiet form may stand).
+describe('the account\'s "Sign out" is a quiet control at the menu\'s foot', () => {
+  test('no red, no bar; the plain ink; at the menu\'s foot, apart, after its links; it signs out', async () => {
     const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
     render(<AccountPage onNavigateAdmin={() => {}} />);
-    const out = screen.getByRole('button', { name: 'Sign out' });
+    const outs = screen.getAllByRole('button', { name: 'Sign out' });
+    expect(outs, 'one Sign out on the page').toHaveLength(1);
+    const out = outs[0];
     expect(out.textContent.trim()).toBe('Sign out');
-    expect(out.style.width, 'as wide as its words, not the page').not.toBe('100%');
-    // RE-AIMED (CURES REDS 2, unit 4): LOOK BUTTONS 1 U3 draws the shared Button's quiet face as the sepia ink blot (the
-    // owner's words of 2026-12-15, "ink blotches that also act as organic button throughout"); still no red, no bar.
-    expect(out.style.getPropertyValue('--sf-btn-bg'), 'the quiet face\'s sepia ink').toBe('var(--oc-btn-blotsepia)');
     expect(out.style.getPropertyValue('--sf-btn-bg'), 'not the deletion\'s ground').not.toBe(asDrawn(RED_BG));
+    expect(out.style.getPropertyValue('--sf-btn-bg'), 'no ground of its own: the sheet\'s paper').toBe('transparent');
     expect(out.style.color, 'not the deletion\'s red').not.toBe(asDrawn(RED));
-    expect(out.style.color, 'the sepia ink\'s words').toBe('var(--oc-btn-blotsepiaink)');
-    expect(out.style.border, 'the sepia ink\'s edge, not the red edge').toContain('var(--oc-btn-blotsepia)');
-    const panel = screen.getByRole('region', { name: 'Profile' });
-    expect(panel.compareDocumentPosition(out) & Node.DOCUMENT_POSITION_FOLLOWING, 'at the page\'s foot, after the panel').toBeTruthy();
+    expect(out.style.background, 'no bar').not.toBe(asDrawn(RED_BG));
+    expect(out.style.color, 'the plain ink: the quiet form\'s, as the menu\'s other quiet line').toBe(asDrawn(SECOND));
+    const nav = screen.getByRole('navigation', { name: 'Account settings' });
+    expect(nav.contains(out), 'in the menu, not across the page').toBe(true);
+    const links = within(nav).getAllByRole('link');
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.at(-1).compareDocumentPosition(out) & Node.DOCUMENT_POSITION_FOLLOWING, 'after every section\'s link').toBeTruthy();
+    expect(out.closest('.acct-nav__apart.acct-nav__foot'), 'apart, below the menu\'s hairline').toBeTruthy();
     fireEvent.click(out);
     expect(storeState.authSignOut).toHaveBeenCalledTimes(1);
   });
