@@ -177,7 +177,11 @@ describe('each control the ruling moves or renames', () => {
 
   test('signed in on a plan, the actions in order: Import, Vote, Copy link, How it was made, Report apart', async () => {
     const c = await page(SIGNED_IN);
-    expect(actionWords(c)).toEqual(['Import', 'Vote▴', 'Copy link', 'How it was made', 'Report']);
+    expect(actionWords(c)).toEqual(['Import', 'Vote', 'Copy link', 'How it was made', 'Report']);
+    // the like's mark (the owner's word of 2026-12-16: a thumbs-up outline, the up arrow being the fold's): the shared ink mark, unspoken
+    const mark = [...box(c).querySelectorAll('.lk-dr__actions .lk-act__words')].find((w) => w.textContent === 'Vote').querySelector('.sf-ink-mark.sf-ink-mark--thumb');
+    expect(mark).not.toBeNull();
+    expect(mark.getAttribute('aria-hidden')).toBe('true');
     expect(box(c).querySelector('.lk-dr__act--apart').textContent).toContain('Report');
     expect(within(box(c)).getByText('23')).toBeTruthy();
   });
@@ -194,7 +198,7 @@ describe('each control the ruling moves or renames', () => {
   });
 
   test('signed out, Import, Vote and Report open the sign-in pop-up that exists', async () => {
-    for (const words of ['Import', 'Vote▴', 'Report']) {
+    for (const words of ['Import', 'Vote', 'Report']) {
       const c = await page(SIGNED_OUT);
       const press = [...box(c).querySelectorAll('.lk-act__press')].find((b) => b.textContent === words);
       await act(async () => { fireEvent.click(press); });

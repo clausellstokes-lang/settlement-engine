@@ -14,6 +14,7 @@ import { GALLERY_COMMENT_VOTES_ON } from '../../config/galleryCommentVotes.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
+import InkMark from '../primitives/InkMark.jsx';
 import './galleryVisit.css';
 
 /**
@@ -209,7 +210,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     const name = auth?.user ? (v.voted ? 'Remove upvote' : 'Upvote') : 'Sign in to vote';
     return (
       <span className={v.voted ? 'gv-comment__vote gv-comment__vote--on' : 'gv-comment__vote'}>
-        <ActionLine words={<span aria-hidden="true">{'\u25B4'}</span>} state={String(v.count)} aria-pressed={v.voted}
+        <ActionLine words={<InkMark kind="thumb" />} state={String(v.count)} aria-pressed={v.voted}
           aria-label={`${name} (${voteCountLabel(v.count)})`} disabled={voteBusy === comment.id} onClick={() => voteOn(comment.id)} />
       </span>
     );

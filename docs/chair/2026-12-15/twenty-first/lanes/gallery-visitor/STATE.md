@@ -210,7 +210,14 @@ the cure (31 of 53), green after (53 of 53); `tests/security/galleryCommentVotes
   the default-grants cases).
 - (c) THE THUMBS-UP: see the STOP sent to the chair (the icons-off gate and its shrink-only roster of direct importers).
 - (c) RULED (the chair's message of 04:03 UTC): the thumb is one shared mask in the line's ink, drawn first by CURES LOOK B 1;
-  this lane merges its sha when the chair sends it and uses it on the Actions vote line and each comment's like. WAITING.
+  this lane merges its sha when the chair sends it and uses it on the Actions vote line and each comment's like. BUILT (the
+  chair's message of 04:52 UTC): `src/components/primitives/InkMark.jsx` and `src/styles/inkMark.css` taken byte for byte from
+  `lane/cures-look-b-2026-12-16` at `62ef6a096509ad076a4dad5c4f8d8d3993618e2f` as their own commit (that lane not merged); the
+  thumbs-up outline (`<InkMark kind="thumb" />`) is the like's mark on the Actions vote line and on each comment's up vote
+  (behind its switch, off), in place of the up triangle; name, count, press and chosen state unchanged (the voted gold reaches
+  the mark through currentColor). The cases re-aimed, old beside new: the guarantee's "Vote▴" became "Vote" with the shared
+  mark's class and aria-hidden pinned on the line; the switch's "▴3" and "▴1" became "3" and "1" with the mark pinned.
+  `tests/lint/lucideTotality.test.js` green.
 - (d) THE HEADROOM: BUILT. The page's own clear band above the dark bar is taken out: the bar begins in main's own room, as a
   settlement's page begins its own (main's padding, the header's hang and 24 px at the desk: the style guide's about 74 px at 1440
   by 900). NOT MEASURED IN A BROWSER: read from the code (App.jsx's main, which both pages share under the dossier's sheet).
