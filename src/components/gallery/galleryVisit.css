@@ -29,6 +29,8 @@
 }
 
 .gv-body { position: relative; margin: 0 auto; padding: 0 1rem 3rem; display: grid; gap: 1rem; }
+/* at 360 px and under the page's sides give the card the room its four main tabs need at 12 px (the chair's ruling of 18:01 UTC) */
+@media (max-width: 360px) { .gv-body { padding-inline: 4px; } }
 /* THE HEADROOM (the chair's message of 03:26 UTC on 2026-12-16 (d); the style guide's section 4): the page sets no room of its own
    above the dark bar, so the bar begins where a settlement's page begins its own, in main's own room (about 74 px under the header
    strip's foot at 1440 by 900): the band of the picture above the paper is that room. */

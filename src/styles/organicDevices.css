@@ -391,6 +391,19 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   .lk-tabs__group { justify-content: center; box-sizing: border-box; padding: 0 0.2rem; letter-spacing: 0.02em; }
   .lk-tabs { --_sub-pad: 0.55rem; --_sub-gap: 0rem; }
 }
+/* THE FOUR MAIN TABS FIT A PHONE (GALLERY VISITOR 1; the twenty-first chair's ruling of 18:01 UTC on 2026-12-16, (A)): a row of four
+   (a five-tab row scrolls, below) reaches the card's own width, each tab keeps 5 px of room a side inside its box, letter spacing 0,
+   and Community stands 8 px apart; under 390 px the letters are 12 px (the label floor; four 14 px words do not fit a card narrower
+   than 390 px's). Every page that draws the index of tabs takes it alike; the desk is as it was. */
+@media (max-width: 40rem) {
+  .lk-chrome-index .lk-tabs__groups:not(:has(> .lk-tabs__group:nth-child(5))) { margin-inline: calc(-1rem - 1px); gap: 0; justify-content: space-between; }
+  .lk-tabs__groups:not(:has(> .lk-tabs__group:nth-child(5))) > .lk-tabs__group { flex: 0 0 auto; padding: 0 5px; letter-spacing: 0; }
+  .lk-tabs__groups > .lk-tabs__group[id$="-group-community"] { margin-left: 8px; }
+}
+@media (max-width: 389px) {
+  .lk-tabs__groups > .lk-tabs__group { font-size: var(--lk-t5); } /* 12 px at a phone, the label floor */
+  .lk-tabs__groups:not(:has(> .lk-tabs__group:nth-child(5))) > .lk-tabs__group { padding: 0 4px; }
+}
 .lk-sechead + .lk-entry, .lk-sechead + section.lk-entry { border-top: 0; }
 
 /* ── The timeline (L3): one plain ruled line, a tick and its label at each point, no colour ── */
