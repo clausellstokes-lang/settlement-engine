@@ -392,7 +392,7 @@ export const en = Object.freeze({
   refusals: {
     dailyCap: {
       rubric: 'Free settlements',
-      body:   'Today’s free settlements are spent. Sign in, free, to keep forging and to reach {sizes}.',
+      body:   'Today’s free settlements are spent. Sign in with a free account to keep forging and to reach {sizes}.',
     },
     // ⛔ "THIS ACCOUNT" WAS SAID TO A VISITOR WITH NO ACCOUNT (REVIEW-P F13). The
     // 2026-09-20 anonymous walk forked the Black Crag sample and was told "A City is
@@ -403,7 +403,7 @@ export const en = Object.freeze({
     // (config/tierFacts.js accountHolderPhrase) so the two phrasings cannot drift.
     tier: {
       rubric: 'A bigger settlement',
-      body:   'A {size} is past what {holder} forges; it reaches up to a {max}. Sign in (free) to reach {sizes}.',
+      body:   'A {size} is past what {holder} forges; it reaches up to a {max}. Sign in with a free account to reach {sizes}.',
     },
     // ⛔ THE FLOOR IS NOT THE CEILING, AND THE CEILING'S SENTENCE WAS FALSE ON IT
     // (§934.34). `isTierAllowed` refuses a RANGE; for a thorpe at an anonymous visitor
@@ -413,27 +413,27 @@ export const en = Object.freeze({
     // floor is named so the reader knows where the forge starts without one.
     tierTooSmall: {
       rubric: 'A smaller settlement',
-      body:   'A {size} takes an account. Without one the forge starts at a {min}. Sign in (free) to reach {sizes}.',
+      body:   'A {size} takes an account. Without one the forge starts at a {min}. Sign in with a free account to reach {sizes}.',
     },
     // The SAME "this account" defect as `tier` above, reached by the other door: this
     // is the sentence an anonymous visitor meets when a 'random' roll lands over the
     // ceiling, so it is cured in the same edit rather than left as the next lane's find.
     resolvedTier: {
       rubric: 'A bigger settlement',
-      body:   'That roll came out a {size}, past what {holder} forges, so it was not kept. Pick a size yourself, or sign in (free) to reach every one.',
+      body:   'The random size came out a {size}, past what {holder} forges, so it was not kept. Pick a size, or sign in with a free account to reach every size.',
     },
     generationFailed: {
-      rubric:  'Generation failed',
+      rubric:  'Not forged',
       bodyRef: 'errors.forgeStart',
     },
     staleBuild: {
-      rubric:  'Generation failed',
+      rubric:  'Not forged',
       bodyRef: 'errors.forgeUpdated',
     },
     // The engine service answered `engine_version_retired`: this page pinned an engine the
     // server no longer serves. The error and its one cure, the reload (ENGINE-3).
     engineVersionRetired: {
-      rubric: 'Generation failed',
+      rubric: 'Not forged',
       body:   'This page is out of date. Reload the page.',
     },
     // The engine service's rate guard answered 429 (remote-path R3). A limit, not a fault:
@@ -442,14 +442,14 @@ export const en = Object.freeze({
     // by address, and behind a shared address other people can spend the limit.
     engineRateLimited: {
       rubric: 'Forge limit reached',
-      body:   'The forge has made as many settlements from here as it allows for now. Nothing went wrong; wait a while, then forge again.',
+      body:   'The forge has made as many settlements from here as it allows for now. Wait a while, then forge again.',
     },
     // The engine service could not be reached: a network failure, a server fault, or a build
     // with no service configured (remote-path R3). The connection first. No "nothing was lost"
     // (the chair, FU-4): the fork surfaces overwrite the stored dials before a forge that may fail.
     engineUnavailable: {
       rubric: 'Forge unreachable',
-      body:   'The forge could not be reached, so no settlement was made. Check your connection, then forge again.',
+      body:   'No settlement was made. Check your connection, then forge again.',
     },
     // The request carries what the engine service cannot make yet (remote-path FU-3): `{what}`
     // names it from the refusal's own inputs (lib/engineRefusal.js). No date, no "try again".
@@ -487,7 +487,7 @@ export const en = Object.freeze({
     // onward to Create (the chair's ruling on P27, 2026-12-06).
     staffOnly: {
       rubric: 'Not this account',
-      body:   'The developer admin panel is open to the team only.',
+      body:   'The admin panel is open to the team only.',
     },
     // ⛔ THE PRE-GENERATION OPTIONS ARE AN ACCOUNT'S (the owner, §934.34: "only hamlet,
     // village, and town can be accessed without signing in and only with everything on
@@ -496,7 +496,7 @@ export const en = Object.freeze({
     // sentence reads, so the two halves of the offer cannot drift.
     preGenLocked: {
       rubric: 'Everything on random',
-      body:   'Without an account every settlement forges as a town with every dial rolled. Sign in (free) to set the name, the ground, the culture and the priorities yourself, and to reach {sizes}.',
+      body:   'Without an account, every settlement is a town with every dial rolled. Sign in with a free account to name the settlement, set its dials and reach {sizes}.',
     },
     // ⛔ THE REALM LEAVES THE PHONE (the owner, ODQ §934.26). The first sentence is the
     // owner's own words. The second is the DOOR — the gate law's "every gate ends in an
@@ -529,7 +529,7 @@ export const en = Object.freeze({
     // mistyped it or whether the link they followed has rotted.
     pageNotFound: {
       rubric: 'No such page',
-      body:   'There is no page at {path}. The address may be mistyped, or the link may have gone stale.',
+      body:   'There is no page at {path}.',
     },
     // ── THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2; a block of its own, so it can
     // be struck whole). The engine service refuses an account that is not active with its own
@@ -1094,19 +1094,19 @@ export const en = Object.freeze({
   errors: {
     saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
     libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
-    loadFailed:   'Couldn’t load that dossier. Refresh and try again.',
+    loadFailed:   'That dossier could not be loaded. Reload the page.',
     generateFail: 'That settlement could not be made. Try again.',
-    aiUnavailable: 'Narrative refinement is unavailable. Try again later.',
+    aiUnavailable: 'The Surveyor is unavailable. Wait a while, then try again.',
     // Vision V-H (R-23): user-facing failure copy routed off component literals
     // into the register, so failures speak in one voice and the i18n door stays open.
-    forgeStart:        'The forge stalled before your settlement took shape. Try once more.',
+    forgeStart:        'The settlement could not be forged. Try again.',
     // lib/staleDeploy.js: a tab left open across a deploy. forgeUpdated replaces
     // forgeStart when the failure was a chunk of the previous build (HomeHero is lazy,
     // so the register is loaded there; the EAGER notice keeps its own literals).
-    forgeUpdated:      'SettlementForge has been updated. Reload to continue.',
+    forgeUpdated:      'SettlementForge was updated. Reload the page.',
     realmSlots:        'There aren’t enough free save slots for a realm this size. Clear a few, then try again.',
     realmBuild:        'The realm didn’t come together this time. Try once more.',
-    mapExport:         'The map didn’t finish exporting. Try once more.',
+    mapExport:         'The map could not be exported. Try again.',
     prefSave:          'That preference didn’t save. Try once more.',
     galleryCollection: 'This gallery collection could not be shown.',
     galleryDossier:    'This gallery dossier could not be shown.',
@@ -1146,7 +1146,7 @@ export const en = Object.freeze({
     mapRegenFail:        'The map could not be regenerated. Try once more.',
     mapRender:           'The map could not be displayed.',
     importTooLarge:      'That file is too large to import.',
-    importUnreadable:    'That file could not be read. Try downloading a fresh export.',
+    importUnreadable:    'That file could not be read. Download a fresh export and import it.',
     importReconcileFail: 'This export could not be reconciled.',
     importUnsupported:   'That file is not a supported SettlementForge export.',
     importDecisionsOpen: 'Choose an action for every settlement before previewing.',
@@ -1247,14 +1247,13 @@ export const en = Object.freeze({
 
   // ── Command palette (V-H R-20; SB5 routed its strings off inline literals) ──
   palette: {
-    dialogLabel:  'Command palette',
-    inputLabel:   'Jump to a page, a settlement, or an NPC',
-    placeholder:  'Jump to a page, a settlement, or an NPC…',
+    dialogLabel:  'Go to',
+    inputLabel:   'Go to a page, a settlement or an NPC',
+    placeholder:  'Go to a page, a settlement or an NPC…',
     resultsLabel: 'Results',
     pageHint:     'Page',
     goTo:         'Go to {label}',
     emptyNoMatch: 'No page, settlement or NPC by that name.',
-    emptyPrompt:  'Type to search your pages, settlements, and the figures within them.',
   },
 
   // ── Verb registry (P124 / C-1) ───────────────────────────────────────────

@@ -245,11 +245,11 @@ export default function CommandPalette({ onClose }) {
               </Button>
             ))}
           </div>
-        ) : (
+        ) : q ? (
           <div style={{ padding: `${SP.lg}px ${SP.md}px`, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5 }}>
-            {q ? t('palette.emptyNoMatch') : t('palette.emptyPrompt')}
+            {t('palette.emptyNoMatch')}
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );

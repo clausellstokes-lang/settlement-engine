@@ -51,6 +51,8 @@ the Realm, the map): `saveFailed`, `libraryFull`, `realm*`, `chronicleFail`, `co
 - `tests/ui/campaignSyncChip.test.jsx`: "Retry" to "Try again", "Dismiss this warning" to "Dismiss", the campaigns
   line (rows 51, 52, 137).
 - `tests/ui/homeHeroInstantOrigin.test.jsx`: /forge stalled/ to the new `forgeStart` line (row 101).
+- `tests/components/appShellResilience.test.jsx`, `tests/components/routeErrorTitleContract.test.jsx` (two): the
+  route box's heading /couldn.t be loaded/ to /This page could not be shown/ (row 37).
 - `e2e/arrow-header.spec.js` (two places), `e2e/create-first-screen.spec.js`: the header's "Sign In" to "Sign in".
 - CHOICES MADE, FOR STRIKING: the walker passes a row met fewer times than counted (lanes join in any order) and
   reports it; the appVoice walker reds instead. The register's British list is closed and leaves "catalogue" out.
@@ -62,6 +64,16 @@ the Realm, the map): `saveFailed`, `libraryFull`, `realm*`, `chronicleFail`, `co
   RED ON THE BASE ALREADY (12 cases of that file red at `eafdbfab`, the same 12 after the build); not re-recorded.
 
 ## TO FIX AFTERWARDS (reds that are not this unit's, each red on the base too)
+
+THE GATES AT THE BUILD (2026-12-16, the build's tree): `npm run check:tail` stops at its third stage,
+`validate:packets` (DA-A4 in `settlement/VersionsTab.jsx`, EM-D0c in `primitives/BottomSheet.jsx`: not this unit's).
+Its later stages, run one by one: every `validate:*`, both typechecks, `lint` and `build` GREEN; `test:ratchet` RED
+by its scope sentinel (six suites collected nothing: two need the old docs branch `review-fixes-2026-07-08` in the
+checkout, two news walkers, two scratch files under `docs/chair/2026-12-08/`), the whole suite 345 failing cases in
+192 files; `verify:dist` RED on the first-paint budgets (named in X-7) and `washOutlines` (595 against 586). THE 46
+FAILING FILES THAT TOUCH THIS UNIT'S STRINGS OR FILES were run on the base and on the build: 144 reds on the base,
+143 on the build; the three new ones were this unit's pins, re-aimed (above); four of `writerReach.walker` red on
+the base pass on the build.
 
 - `tests/components/arrowHeader.test.jsx` (f) "main reserves the hang on every view but the landing".
 - `tests/components/createFirstScreen.guards.test.jsx`: 12 cases.

@@ -252,9 +252,9 @@ describe('(a) structure: the painting is the nav, and the doors keep their names
     const homes = controls(container).filter((b) => b.getAttribute('aria-label') === 'SettlementForge home');
     expect(homes.length).toBe(1);
     expect(homes[0].closest('nav')).toBeNull();
-    const signIn = screen.getByRole('button', { name: 'Sign In' });
+    const signIn = screen.getByRole('button', { name: 'Sign in' });
     expect(header(container).contains(signIn)).toBe(true);
-    expect(signIn.textContent).toBe('Sign In');
+    expect(signIn.textContent).toBe('Sign in');
   });
 
   test('a painted word calls App\'s own nav handler, and home routes home', () => {
@@ -383,7 +383,7 @@ describe('(e) the two-tone ring, and the hover glow', () => {
     const home = within(header(container)).getByRole('button', { name: 'SettlementForge home' });
     fireEvent.mouseEnter(home);
     expect(home.querySelector('[data-sf-arrow-glow]')).not.toBeNull();
-    const plate = within(header(container)).getByRole('button', { name: 'Sign In' });
+    const plate = within(header(container)).getByRole('button', { name: 'Sign in' });
     fireEvent.mouseEnter(plate);
     expect(plate.querySelector('[data-sf-arrow-glow]')).not.toBeNull();
     // The glow is a radial light through the house color-mix idiom (jsdom drops gradients, so
@@ -493,7 +493,7 @@ describe('(g) the breakpoint arms', () => {
     expect(bottomBar(container).querySelectorAll('button').length).toBe(5);
     expect(bottomBar(container).getAttribute('aria-label')).toBe('Primary');
     const home = within(h).getByRole('button', { name: 'SettlementForge home' });
-    const plate = within(h).getByRole('button', { name: 'Sign In' });
+    const plate = within(h).getByRole('button', { name: 'Sign in' });
     for (const b of [home, plate]) {
       expect(parseFloat(b.style.minHeight)).toBeGreaterThanOrEqual(44);
       expect(parseFloat(b.style.height)).toBeGreaterThanOrEqual(44);

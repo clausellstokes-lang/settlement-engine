@@ -119,7 +119,7 @@ export function Loading() {
   return (
     <div data-sf-route-loading="" style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>
       <HouseDevice size={40} alt="" style={{ display: 'block', margin: '0 auto 10px', opacity: 0.85 }} />
-      Loading...
+      Opening the page…
     </div>
   );
 }

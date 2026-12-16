@@ -116,7 +116,7 @@ function hasStoredSession() {
 // title, as if the page were there. The box names itself by its own heading through
 // lib/seo.js setViewStateTitle, and gives the title back when it goes;
 // tests/components/routeErrorTitleContract.test.jsx.
-const ROUTE_ERROR_HEADING = 'This page couldn’t be loaded';
+const ROUTE_ERROR_HEADING = 'This page could not be shown';
 function RouteErrorTitle({ view }) {
   useEffect(() => { setViewStateTitle(view, ROUTE_ERROR_HEADING); return () => setViewStateTitle(view, null); }, [view]);
   return null;
@@ -774,9 +774,6 @@ export default function App() {
               >
                 <RouteErrorTitle view={view} />
                 <div style={{ fontWeight: 700, marginBottom: SP.xs }}>{ROUTE_ERROR_HEADING}.</div>
-                <div style={{ marginBottom: SP.sm, color: swatch.mutedBrown }}>
-                  Reload the page, or try again.
-                </div>
                 <div style={{ display: 'flex', gap: SP.sm }}>
                   <Button variant="danger" size="sm" onClick={() => window.location.reload()} style={{ minHeight: 44 }}>
                     Reload
