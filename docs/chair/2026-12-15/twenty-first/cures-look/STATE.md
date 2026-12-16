@@ -528,7 +528,8 @@ first (a scratch worktree at `d854a3c7`).
 | notes | (the chair's order of 09:33 UTC) the notes grow with the paper; their limits and counters | BUILT `2636744d60a283b0bf5f832ec7a49d5b99896228` (accepted 09:57 UTC for the ninth merge, both choices standing) |
 | (27) | (the chair's orders of 10:09 and 10:10 UTC, BUILD) Create's first screen signed out: the title the one gold button; no size, no "Forge a town" | BUILT `fa3b4845b04a561f340a39288f54065d40452319` |
 | (27) words | (the chair's words of 10:18 UTC, w1 to w6; w7 a report) | BUILT `6c4ca7d70966f6de0765c8bd5d084dd0aa9bf0db` (accepted 11:05 UTC) |
-| (27) w9 to w12, a1 to a5 | (the chair's words of 11:05, 11:06 and 11:19 UTC; the STOP of 11:40 ruled at 11:46) | BUILT `ff0613f421610ad1248a59b9a5f06a4f68353b4b` (accepted 12:07 UTC); its refusal pictures retaken (this push) |
+| (27) w9 to w12, a1 to a5 | (the chair's words of 11:05, 11:06 and 11:19 UTC; the STOP of 11:40 ruled at 11:46) | BUILT `ff0613f421610ad1248a59b9a5f06a4f68353b4b` (accepted 12:07 UTC); its refusal pictures retaken `1feb3a23cb90272907ccbd46477d298ab059b0f5` (accepted 12:18 UTC) |
+| (h1) | (the chair's order of 12:18 UTC) Home's lower part in the house look, (a) to (h), one commit per point | NOT BEGUN: this seat closed at its line; ORDER WHOLE IN THE RESUME PLAN, point 2e |
 | (37)(g) | (the chair's order of 05:19 UTC) after (37) no sub tab shows the hover sign on a dark ground; a launch-ground tab shows it in its own light ink | BUILT `904b1d8753284e87c12fd54fd900d4e30c3a10ee` |
 
 ## UNIT (37)
@@ -897,6 +898,15 @@ worktrees outside the repository, the measuring scripts) is not committed and no
     not a box, so the sentence's line spacing stays even (the 390 gap the chair found came from the box form).
 21. (w12) The bar's kind word falls back to the engine's own word, then "Settlement", where TIER_LABELS has no entry.
 
+## CLOSE (CURES LOOK 3)
+
+CLOSED AT ITS LINE (its own estimate, 300,000), 2026-12-16 about 12:20 UTC, at the tip that carries this file. BUILT, PUSHED AND
+ACCEPTED: (37) `a040fc65f`, 2c `987784946`, (42) `04cc949f3`, (37)(g) `904b1d875`, 2d `473fe109e`, (49) `79c784292`, the seventh merge
+(a fast-forward to `828f1782`), the notes `2636744d6`, (27) `fa3b4845b`, its words `6c4ca7d70`, w9 to w12 with a1 to a5 `ff0613f42`,
+the refusal's pictures `1feb3a23c`. NOT BEGUN: (h1) (the chair's order of 12:18 UTC), in the RESUME PLAN, 2e. CHOICES MADE: 1 to 21
+above, all standing unless the chair or the owner struck them. Scratch (vite servers, a scratch playwright config pointing at
+`/opt/pw-browsers/chromium`, measuring scripts, base worktrees) is lost with this session and not needed.
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole (CURES LOOK 1's part, then CURES LOOK
@@ -912,6 +922,39 @@ worktrees outside the repository, the measuring scripts) is not committed and no
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
+2e. THE NEXT UNIT, (h1), NOT BEGUN. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+   of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
+   at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
+   be struck alone:
+   (a) Each cream scene's content (forge; voice; the Realm, its weeks, map and chronicle together; the commons) stands on ONE paper
+   sheet with the house's blotched dissolve. Give Home its own outline the way the pages get theirs (the outline generator, a new
+   name), or list a named choice. The scene's veil stays around the sheet. No card, frame, fill or shadow inside a sheet.
+   (b) The sample town (MiniDossierCard) becomes a miniature of a settlement's page. A dark name bar (#1B1408) with a torn lower edge:
+   the name in Lora in the light gold #D9B566; the size and terrain line under it and the population at its right, in spaced
+   capitals on #E6DBC6. No Draft label. Tabs: the chosen one a three-sided box standing on the row's rule. The people stand between
+   hairlines (#C8B89A), not boxed.
+   (c) The samples' dummy buttons go: "Save to Library" with its note "Free account" (the sample town) and "Advance time" (the Realm
+   sample). Their real buttons stay: "Forge this exact village", "Narrate". Copy keys left unused go; a pin of a removed thing is
+   re-aimed to the new truth and named in your report.
+   (d) Chips become words in spaced capitals (12 px, weight 700, #6B5340): the weeks, the chronicle's kinds, the trade-partner and
+   border-incident lines, the Realm clock's label, the waypoint's Cartographer pill. The border incident alone keeps oxblood
+   (#8B2E2E) words, with no fill. On the map, its pin label stays readable; how is a choice you list.
+   (e) Voice: the two texts side by side on the paper, a hairline between them; "Narrate" stays.
+   (f) Founding settlements: the heading a label with a hairline under it; the three listings on the paper with hairlines between
+   the columns; their foot strips lose their fill; "Forge your own X" stays sepia. FoundingWorlds.jsx is shared with Create: change
+   it only through a prop or class the landing passes, never Create's look; if that cannot be done, STOP.
+   (g) The closer: the plans on the dark with no frames, light-gold hairlines between them (Cartographer's left, Surveyor's top);
+   Surveyor's purple frame goes; "Forge your first settlement" stays the one gold.
+   (h) ONE WORD, its own commit: forge.ceiling becomes "Without an account, one town a day. With a free account, every size and every
+   dial." The number comes from the same source as the hero's ctaSubline ({n} {towns}), never a literal. Words are read whole by me
+   before they join.
+   MEASURES: each scene at 1440 and 768, old beside new, pictures in your folder. The phone is unchanged (the lower part is not mounted
+   on a phone, by the owner's order of ODQ section 934.27). List CHOICES MADE, FOR STRIKING. Fast track: look work needs no red-first
+   proof. STOP on a security file, a share-panel line, or Create's look."
+   NOTES FOR WHOEVER BUILDS IT: (f)'s strip name on the landing is now "Sample settlements" (unit (27) w4); Home's lower part is
+   `src/components/home/LandingBelowFold.jsx` and its parts (`home/HomeSampleDossier.jsx` and the cards it mounts); the outline
+   generator is `scripts/generate-wash-outlines.mjs` (its `SETTINGS`, run with `--check` by `tests/build/`); "one town a day" reads
+   `DEFAULT_DAILY_FULL_CAP` (`lib/anonGenCounter.js`) and the nouns `hero.v2.townOne`/`townMany` (src/copy/en.js), as HomeHero.jsx does.
 2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED, HOLDING by the chair's word of 09:57 UTC; change nothing until the chair writes): (37), 2c, (42), (37)(g), 2d, (49), the notes' unit, (27), its words and w9 to w12 with a1 to a5 BUILT, the seventh merge merged (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
    bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
    MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
