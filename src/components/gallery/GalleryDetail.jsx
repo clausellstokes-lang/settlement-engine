@@ -35,6 +35,8 @@ const PartyLinkView = React.lazy(() => import('../PartyLinkView.jsx'));
 const SimulationDrawer = React.lazy(() => import('../dossier/SimulationDrawer.jsx'));
 /** The drawer's own press, drawn as an action line (the drawer hands its press `onClick` and its words). */
 function SimLine({ onClick, children }) { return <ActionLine words={children} onClick={onClick} />; }
+/** A word in the sheet's case: its first letter up. */
+const sheetCase = (w) => (w ? String(w)[0].toUpperCase() + String(w).slice(1) : w);
 /** The comments' address (in the Community tab's "Comments" page). */
 const COMMENTS_ID = 'gallery-comments';
 
@@ -163,11 +165,12 @@ export default function GalleryDetail({
   const barVisit = {
     name: dossier.name || dossier.settlement?.name || t('gallery.untitled'),
     // the living world's figure is not printed (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51))
-    facts: [resolveSettlementTerrain(dossier.settlement)].filter(Boolean),
+    // the chair's order of 09:32 UTC on 2026-12-16: the terrain as the sheet names it (its resource reading's word), else the one read
+    facts: [dossier.settlement?.resourceAnalysis?.terrain || sheetCase(resolveSettlementTerrain(dossier.settlement))].filter(Boolean),
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views stands beside the day it was shared, in its letters:
     // the count the lower sheet printed, from the same field, in the same words.
     // (53): and the count of comments, which opens the Community tab at its comments
-    end: [dossier.publishedAt ? `shared ${formatDate(dossier.publishedAt)}` : null, `${formatNumber(dossier.viewCount)} views`,
+    end: [dossier.publishedAt ? `Shared ${formatDate(dossier.publishedAt)}` : null, `${formatNumber(dossier.viewCount)} views`,
       { key: 'comments', words: commentCount === 1 ? '1 comment' : `${formatNumber(commentCount)} comments`, tab: 'community_comments' }].filter(Boolean),
     // (53) THE MAKER: "by", the public name and the picture, where the listed read serves a name the maker chose to show (lib/gallery.js,
     // by publicIdentityOf alone); else nothing, and the day, the views and the comments stand alone

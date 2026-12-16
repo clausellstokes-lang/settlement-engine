@@ -530,6 +530,18 @@ in edit mode; 48. Save's own confirmation is its word turning to "Saved" for a m
 merged by git alone). On the merged tree: the visitor page, the maker's Community, the listed maker, the box, the bar, the list,
 the tab walkers and the two security files of 220: 143 of 143 green.
 
+## THE BAR'S ONE FACTS LINE (the chair's order of 09:32 UTC on 2026-12-16)
+
+BUILT, on the visitor's bar (`organic/DossierBar.jsx` with `visit`; `gallery/GalleryDetail.jsx`): one line, one face, one case, in
+the sheet's words: the kind and "population N", the road as the sheet names it ("Road", was "Road route"), the terrain as the sheet
+names it ("Hills", was "hills": the resource reading's word, else the one terrain read with its first letter up), then the threat and
+the stress in the line's own face and sentence case (no clerk's word on a visitor's bar). The right end: "Shared Nov 1, 2026 · 12
+views · 1 comment". Every other bar (the saved page's, the players' page's) is as it was.
+NOT MINE: the made town's bar ("TOWN · POP. 344") is drawn by `src/components/generate/WizardOutputToolbar.jsx`, for the chair to hand on.
+PINS: `tests/ui/galleryVisitorGuarantee.test.jsx` the right end 'shared Mar 4, 2026' became 'Shared Mar 4, 2026'; NEW case
+"(09:32) one facts line ...". PICTURES: `pictures-facts/` (2, 1440 and 390).
+CHOICES MADE, FOR STRIKING: 49. the war's words take the line's sentence case and face ("Plagued", "Under occupation").
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
@@ -540,8 +552,7 @@ strike (18 to 20 went with V4).
 
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
-2. NEXT: From the maker's order and pages (220 in place), the
-   bars' one facts line, and no Notes tab on a shared page (Chronicle only with entries): the chair's messages of 09:25, 09:32, 09:35.
+2. NEXT: From the maker's order and pages (220 in place), and no Notes tab on a shared page (Chronicle only with entries): the chair's messages of 09:25, 09:32, 09:35.
    (54), the maker's picture, waits on my STOP (the storage read rule and the standing check). It is ordered (the chair's 08:11 order, (3)): build it next, in migration 220 while unmerged (else 221),
    with its red-first cases in `tests/security/galleryMakerIdentity.pglite.test.js`; the Account line of (52)(e) changes in its commit.
    Otherwise build only what a chair's message orders, one unit and one push each, on this lane's tip.
