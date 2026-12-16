@@ -20,6 +20,12 @@ Seated 2026-12-16 by the twenty-first chair (security class). Base `828f17825372
 - S2 (a), THE WORDS: BUILT at `d53dc31412f4ef798ec2d05cfee53ca69e742777`, sent to the chair to read whole. Every ruled row
   that stands on a line the page draws today, changed in place; the words of controls not yet drawn in
   `src/copy/shareSettings.js`; the pins moved with their strings; `tests/components/shareSettingsWords.test.js` new.
+- S2 (b), THE PANEL: BUILT at `9efff2d5b7c79921df9c224a1956bc49dd2bd2fe`. Three choices (Stop sharing only while shared);
+  only the chosen option's controls drawn; one apply button by the choice; each way by its own write (publish,
+  `share_settlement_unlisted`, `stop_sharing_settlement`); the old remove path gone; the Summary read with the saved row and
+  written with the details. Red first: `shareSettingsPanel` and `gallerySummaryPatch`, 10 red of 17 on the base; two plants
+  (the old remove path in Stop sharing; the Description cut at 4,000), each red on its case, taken out, sha256 equal.
+  Every share test by name: 140 of 140. No new red by name in the wider set against the base.
 - Reds of the base tree, measured at `7616e702` in a scratch worktree and unchanged by this lane (not this seat's):
   `phoneChromeFloor.census` (3), `wordsBuildC.pins` (RULED-4 DS4, `CampaignImportPanel.jsx`), `galleryPage` (2),
   `voiceMechanics` (2), `errorCopyBaseline` (2, the same two files), `oneList.walker`, `presumedThings.walker` (4),
@@ -43,7 +49,31 @@ Seated 2026-12-16 by the twenty-first chair (security class). Base `828f17825372
    button "Choose what’s hidden" opens) and its rows "Hidden from visitors, by default / by you"; the rotate error "Could
    not rotate the link"; the editor's "At the 4000-character limit. Trimmed to fit."; the Guide's "Manage gallery" (STRICT I's).
 
+8. Not shared, nothing is chosen at first (as drawn); the two ways only.
+9. "Hidden from readers" is drawn under the way it is shared, once shared, not while another way is being chosen
+   (its writes act on the live share).
+10. The Mark Canon gate stays on Public alone; a Private link needs no canon, as the unlisted link did.
+11. Under Private link, "Save" writes the narrated switch alone (the one choice drawn there that the share keeps); a first
+    private link writes it before the link when the settlement has a narrative.
+12. Snapshot or Live is drawn under Public before the first share too (it chooses the first share's mode); "Refresh
+    snapshot now" only once Public.
+13. The Description's raw bound in the details write widened (input 64,000 characters, no cut after the sanitizer), so a
+    description the editor allows (4,000 visible) is written whole; the server refuses past 4,000 visible.
+14. One error line, above the apply button; the private link's bar prints none of its own.
+15. The client's cached row follows 222: a Public share sets `unlisted_slug` null and `visibility` public; Stop sharing
+    the same with `is_public` false.
+16. The three choices are one radio group named "Share", the panel's heading word.
+
 ### SIGNED BY SHARE MODEL 2 (N-96)
+
+- `src/store/settlementSliceHelpers.js` SAVED_SETTLEMENT_PATCH_KEYS and `tests/store/updateSavedSettlementAllowlist.test.js`
+  CENSUS_KEYS: + `gallery_summary` (the panel writes the Summary to the cached row).
+- The old flows' tests (`doorsGuideShareCanon`, `exportGalleryException`, `galleryPostingFree`, `lookPanelsSharePanel`,
+  `shareHiddenHousesNotice`, `shareHidingSaidPlainly`, `shareToGalleryHeldCopy`, `shareToGalleryPublicWords`,
+  `shareToGalleryReloadSeed`): "Export to gallery" becomes choosing Public and its "Share"; "Manage gallery" clicks gone
+  (the controls are drawn at once); every behaviour assertion kept. `partyLinkShareDialog` rewritten to one way at a time
+  (SW-B7 row (g), "both at once", repealed by ruling (a)). `shareToGalleryReloadSeed`'s X-24b remove test replaced by
+  Stop sharing's: nothing cleared (G8, G9).
 
 - `tests/components/doorsGuideShareCanon.test.jsx`: the Button double found the export control by its title (row 3, gone);
   now by its words "Export to gallery". The lines REST and PUBLIC_LINE re-aimed to the ruled row 10 and rows 11 to 14 gone.
@@ -127,6 +157,9 @@ Public is `is_public`; Private link is not Public with `unlisted_slug`; not shar
 
 ## FOR THE OWNER
 
+- THE DEPLOY NEEDS 222 FIRST (added by SHARE MODEL 2): the saved settlements' read now names `gallery_summary`; against a
+  database without 222 that read fails. His list already puts 218 to 224 before the deploy.
+
 - He applies 222 himself, after 220 and 221. Rollback steps stand in the file's head.
 
 ## RESUME PLAN (a successor on another account starts here alone)
@@ -156,7 +189,7 @@ Public is `is_public`; Private link is not Public with `unlisted_slug`; not shar
        YOURS: rows 61 and 62 (the Gallery's sidebar and card) and 63 and 64 (the Account's shares, "Private link", "End the
        private link to {name}?", the same label for maps' links).
        A sentence and its pinning test move in one commit (N-96 (c)).
-   (b) The panel: three choices (Public, Private link, Stop sharing only while shared), the ruled notes on a switch, the apply
+   (b) BUILT by SHARE MODEL 2 at `9efff2d5b7c7` (above). The panel: three choices (Public, Private link, Stop sharing only while shared), the ruled notes on a switch, the apply
        button ("Share", "Save", "Switch to Public", "Switch to private link", "Stop sharing"), the Summary (plain text, 160,
        counted as typed, stops at its limit) and the Description (today's editor, 4,000). Under Public only: title, Summary,
        Description, cover image and its description, tags, Reveal DM-private content, Allow import, per-member visibility,
