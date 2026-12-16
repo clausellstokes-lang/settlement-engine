@@ -37,8 +37,8 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (57) | the purchase's result page (`/checkout/success`, every state) on the house's sheet; its actions blots, the main one gold; its title in the sheets' face; no word, link or order of lines changed | BUILT (CURES LOOK B 3, this push) |
 | (58) | the DM screen with no settlement open (`/screen`) on the house's sheet, the title in the sheets' face; no word changed | BUILT (CURES LOOK B 3, this push) |
 | (59) | What this is: the three printed lines under 12 px raised to the floor, size only | BUILT (CURES LOOK B 3, this push) |
-| (a') | THE EIGHTH MERGE, the moment its sha comes | NOT YET: no sha received |
-| (56) | the sign-in family in the house look (a ruled exception, not on the fast track) | NOT BUILT: waits on the eighth merge |
+| (a') | THE EIGHTH MERGE `903a632d492afbd8ad89d719c424bb52285a719e` (the chair's message of 11:09 UTC), merged into the lane (clean; the one file both sides changed, `tests/copy/wordsBuildC.pins.test.js`, changed on different rows) | DONE `bb888d6c2` (CURES LOOK B 3), pushed with this STATE |
+| (56) | the sign-in family in the house look (a ruled exception, not on the fast track) | NOT BUILT: next |
 
 ## UNIT (26)
 
@@ -430,6 +430,9 @@ label, not reading or pressed words, raised to 12. Nothing else measured under 1
 16. (57) and (58), seen: at a phone the sheet runs to the footer (the page's wrapper is the screen's height), as the
    sign-in family's pages do; the order of (56) cures that family's height, and the same cure would fit these.
 
+17. A SLIP OF THIS SEAT'S: its message of about 11:10 UTC named (57) to (59)'s tip by a mistyped full sha; corrected by
+   message at once: the tip was `a2d03dad5953519d861ecc119ad21b954cc0d6fd`.
+
 ## RESUME PLAN (for a successor on another account)
 
 1. Read the seating message (`docs/chair/2026-12-15/twenty-first/seats/` on `lane/chair-2026-11-08`), COMMON-TWENTIETH,
@@ -439,8 +442,8 @@ label, not reading or pressed words, raised to 12. Nothing else measured under 1
    container's browser by `executablePath` (`/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` here).
 3. DONE: every unit of the table above that reads BUILT, KEPT or DONE. (34) and (35) are LINK REACH 1's: never build
    them here.
-4. NEXT, by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') merge THE EIGHTH MERGE the
-   moment the chair sends its sha (a merge, never a rebase), run the touched files, push. THEN (56), THE SIGN-IN FAMILY
+4. NEXT, by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') THE EIGHTH MERGE is merged
+   (`bb888d6c2`); a NINTH merge, when the chair sends its sha, is merged the same way. NOW (56), THE SIGN-IN FAMILY
    IN THE HOUSE LOOK, a ruled exception, not the fast track, read whole by the chair before it joins: the sign-in pop-up
    (`src/components/auth/AuthPanel.jsx`, `authUI.jsx`; opened by `/signin`, `/register`, `/reset-password` and every
    Sign in) and the pages `/set-new-password`, `/verify-email`, `/confirm-email` (`SignInSheet.jsx`,
