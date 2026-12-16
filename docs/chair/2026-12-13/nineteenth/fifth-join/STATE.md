@@ -224,6 +224,39 @@ TWO ALONE (`houseDescReadCensus` 1, `playerFilesAtRest` 1); the new cases green.
 
 TO FIX AFTERWARDS (the ninth merge's additions): (15) unit, design and browser batches not run (X-7).
 
+## THE TWELFTH MERGE (the chair's order of 19:01 UTC and ruling of 19:28 UTC on 2026-12-16): made upon `1e090c0838853ba19d1c1e0cea9e343f9937f1d6`
+
+Each lane read by name first: every tip equal to the sha named.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 1 | `lane/strict-l-2026-12-16` ("Create" becomes "Forge"; the header strip, strict-i and strict-e inside it) | `116c9d6ca9b017d0554a042cc2c5108ecd5bbcb2` | `99d9b5b440` | NONE |
+| 2 | `lane/not-found-2026-12-16` | `0ba7bbceec06e95d6f400079b8306709abb05598` | `ca57a2585a` | NONE |
+| 3 | `lane/cures-look-2026-12-16` ((k), (l)) | `71b7252c547f7650ba45bc8692efc2f63f369d04` | `fbc34fde6c` | ONE, named (A): `src/components/auth/VerifyEmailPage.jsx`, the "Continue" press: cures-look's `sg-actions` structure (the house Button, primary, size lg) with strict-l's path `/forge` |
+| 4 | `lane/cures-look-b-2026-12-16` | `6911705d9dd9075ba045f20b001c8b2d4b5179c6` | `58d437daa1` | NONE |
+| 5 | `lane/gallery-visitor-2026-12-15` | `925e620f597a56ce2dc6079b32ba2abd5d3d9e16` | `37f34544b552` | NONE |
+
+Under `src/components/auth`: `authUI.jsx` one comment (strict-l, `/create` to `/forge`); `sheetControls.jsx` an opt-in
+`quiet` that the pop-up never passes, and the three mail pages (cures-look (l), accepted). Nothing under `supabase`,
+`tests/security` or `src/components/map/`. `appVoice.register.json` 11 rows, walker 4 of 4; `compendiumData.generated.js`
+regenerated EQUAL; `npm run lint` 0 errors; `npm run build` exit 0.
+
+THE 390 px CHECK (the order's): on the built site at 390 px the three pages a mail leads to draw their button at the
+row's left (`/set-new-password` 0 / 226 px, `/verify-email` and `/confirm-email` 0 / 270 px), centred at 1280 px:
+STOPPED at 19:07, RULED at 19:28 by the chair: pushed as is, on TO FIX AFTERWARDS (below).
+
+THE ONE SECURITY RUN at `37f34544b552`: `tests/security` whole, by name (239 files), `--maxWorkers=1`, 19:28 to 20:41 UTC (a first
+run begun at 19:06 was lost while the turn was ended, and run once more): 236 green, 1 skipped, 2 red; 3,061 of 3,064:
+THE JOIN'S OWN TWO ALONE (`houseDescReadCensus` 1, `playerFilesAtRest` 1).
+
+TO FIX AFTERWARDS (the twelfth merge's additions): (18) the three pages a mail leads to (`/set-new-password`,
+`/verify-email`, `/confirm-email`): at 600 px and under the button stands at the row's left, not centred;
+`siteGrammar.css`'s `.sg.sg .sg-actions { align-items: flex-start }` (alignment by kind) against `signinSheet.css`'s
+`.sg .sg-signin-sheet .sg-actions { align-items: center }`, equal weight, wins by order in the build; the cure is one
+class more on the sheet's rule (`.sg.sg .sg-signin-sheet .sg-actions`), by the page's own builder, pictured at 390 before
+and after. (19) `tests/components/createFormFrame`'s two "advanced, desk" cases (the chair's list). (20) unit, design and
+browser batches not run (X-7).
+
 ## THE ELEVENTH MERGE (the chair's order of 17:41 UTC on 2026-12-16): made upon `bee38c692d10f8d1583fa44f755318dc8404be5c`
 
 Each lane read by name first: every tip equal to the sha named.
@@ -325,6 +358,7 @@ browser batches not run (X-7).
    THE EIGHTH MERGE (five word lanes, above) pushed the same way; the mail function's templates changed in the join, the
    function itself deployed by the owner's hands alone.
    THE NINTH MERGE (six lanes, above) pushed the same way; migrations 220 and 221 stand in the join as files, never applied.
+   THE TWELFTH MERGE (five lanes; the section at the head) PUSHED the same way, its 390 px fault on TO FIX AFTERWARDS.
    THE ELEVENTH MERGE (share-model's panel and words, cures-look's (j); the section at the head) PUSHED the same way.
    THE TENTH MERGE PUSHED (the chair's ruling of 16:16 UTC: the first making's twelve merges, with gallery-visitor's
    cure as merge 13; the section above), its security run read. FOR HISTORY: the first making was made and STOPPED at its security run (14:57 UTC on
