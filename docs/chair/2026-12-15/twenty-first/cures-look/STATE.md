@@ -22,8 +22,8 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | BUILT `34141509f099c790a40243c424a6dc25fb39e079` (the Account's tabs held for the third merge) |
 | (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | BUILT `98b5e2226d033ec93c3ff26d15882baf3133e3c5` |
 | (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | BUILT `94ed8495d0dd740f8d9547d7cf05a6e928bae92c` |
-| (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | BUILT (this push) |
-| (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | not begun |
+| (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | BUILT `80f4fca94fe2f4b7c606d74f366f03e26b6fd4ba` |
+| (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | BUILT (this push) |
 | (17) | Pricing's plans table: both columns draw the right column's check mark | not begun |
 
 ## UNIT (5)
@@ -163,6 +163,14 @@ aside, on hover too) and takes the sub-row's own mark of a chosen tab, a 2 px un
 groups' rule; its words the page's ink. At 390 "SUMMARY" no longer runs out of a box into "SYSTEMS" (seen). No markup moved
 (the class pins hold). Ran by name: `organicIndexTabs`, `organicDevices`: 32 of 32.
 
+## UNIT (16)
+
+`src/App.jsx`, the scroll buttons' stack at the window's lower right (up, and at the desk down): each a shared Button that
+brought its own box (a translucent dark fill, a gold edge, a rounded corner, a shadow, a blur), which kept it out of the blot.
+Those are laid aside; the button keeps its 44 by 44, its gold arrow and its place, and hands the shared blot the site's black
+(`--oc-btn-blotchosen`, the chosen reading's ink, the bar's dark) as its ink and its fallback fill, in the tight outline. Seen
+on Pricing at 1440 (both) and at 390 (up alone). No unit test reads these buttons.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -189,6 +197,8 @@ groups' rule; its words the page's ink. At 390 "SUMMARY" no longer runs out of a
 12. (14) The crisis blot takes the tight outline (the sub-tabs stand in a row, as tight blots do), the first of its family
     (`--blot-tight-2`), with no reach above or below (its row clips there).
 13. (15) The chosen main tab's underline spans the tab's whole width, as the sub-row's does.
+14. (16) The black is the chosen reading's ink (`--oc-btn-blotchosen`, #1B1408); the arrow stays gold; the tight outline, so
+    the blot stays small; before the blot's sheet arrives the plain box keeps the shared button's sepia edge.
 
 ## SIGNED BY THE SEAT (N-96)
 

@@ -841,12 +841,13 @@ export default function App() {
       {(showScrollTop || showScrollBottom) && (() => {
         const btn = {
           // 44×44 to meet the mobile touch-target floor (e2e mobile-pointer-targets).
-          width: 44, height: 44, minHeight: 44, borderRadius: R.lg,
-          background: 'rgba(28,20,9,0.82)',
-          border: '1px solid rgba(160,118,42,0.5)',
+          width: 44, height: 44, minHeight: 44,
+          // A SMALL BLACK INK BLOT (CURES LOOK 1, unit (16); the chair's order of 01:07 UTC on 2026-12-16): the shared button's
+          // blot in the site's black (the chosen reading's ink), its tight outline, its gold arrow kept; no box, edge, corner,
+          // shadow or blur of its own. Before the blot's late sheet arrives it is the shared button's plain box in that black.
+          '--sf-btn-bg': 'var(--oc-btn-blotchosen)', '--blot-ink': 'var(--oc-btn-blotchosen)',
+          '--blot-rx': 'var(--blot-tight-rx)', '--blot-ry': 'var(--blot-tight-ry)', '--blot-shape': 'var(--blot-tight)',
           color: GOLD, fontSize: FS['16'],
-          boxShadow: '0 2px 12px rgba(0,0,0,0.4)',
-          backdropFilter: 'blur(4px)',
           transition: 'opacity 0.2s',
         };
         return (
