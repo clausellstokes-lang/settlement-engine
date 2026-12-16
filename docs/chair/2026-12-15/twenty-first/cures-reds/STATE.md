@@ -287,6 +287,15 @@ it (no account is signed in, by COMMON point 1); its rules moved unchanged. RE-A
 files) red only where the tip was red before the change (`createFirstScreen.guards` 12, `phoneChromeFloor` 3, `proseNumerics`
 2, `landingFixtureFreshness` 2); eslint clean.
 
+### (3) AND (4): WAITING. (2) ACCEPTED at 04:28 UTC (it joins the fifth merge). (3) waits on the fourth merge's sha by the
+chair's message. (4) waits on CURES LOOK B 1's (26) and (36) joining: the chair's word, "build unit (4)'s groundwork only if it
+needs no merged tree". GROUNDWORK, READ ONLY (the 12 reds of `tests/components/createFirstScreen.guards.test.jsx` on the
+lane's tip): (a) the first screen's census counts one control more than the guard's five; (b) seven cases of "Visit <name>"
+(`generate/FoundingWorlds.jsx`) find no button by that accessible name; (c) TWO STORED SNAPSHOTS of the old component's
+markup mismatch: a re-recording is a kept stop (a golden), owed the chair's word before any change; (d) the ground's table
+lists `settlement` under Create's pages (VIEW_GROUNDS `generate.settlement`, DOSSIER GROUND), which the guard says it must
+not. Nothing changed for (4).
+
 ## UNIT 7: THE SECOND MERGE'S OWN LIST. BUILT (nothing to change) (CURES REDS 2)
 
 - THE HERO'S SECOND BUTTON: no test or browser case pins it (every spec and test searched by its names); `homeLanding`
