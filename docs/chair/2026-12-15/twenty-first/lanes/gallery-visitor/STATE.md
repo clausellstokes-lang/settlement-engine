@@ -251,9 +251,31 @@ goes back to 0). The fourth merge takes this lane at `eccc917a` with V4 in it; t
   name, its pressed state and the signed-out path through the hook unchanged. CHOICES MADE, FOR STRIKING: 25. the count in the
   words' own ink (was the page's gold); 26. the words at 14 px (were the button's small size, 11 px at the desk).
 
+## (43) THE VISITOR PAGE'S HEADROOM AT THE DESK (the chair's message of 05:17 UTC on 2026-12-16)
+
+BUILT BY (d) AT `fe4ebcf40463ceeaf38ff42bb245b81ec67660ad`, MEASURED NOW IN A BROWSER: the chair's 280 px was the page's own band,
+which (d) took out; the fourth merge took this lane at `eccc917a`, before (d). The page sets no room of its own: the dark bar
+begins in main's own top padding, the ONE expression a settlement's page uses (`src/App.jsx`, main's `paddingTop`, read as 82 px
+at the desk), so the two cannot drift. No code changes in this unit. Measured by a scratch Playwright case (not committed) through
+the proof harness (`e2e/support/pageProof.js`: a saved town at `/settlements/proof-save-1`, the shared Gallery page at
+`/gallery/dunham` on the configured server), header strip's foot 40.8 px on every page:
+
+| page | 1440 by 900: dark bar's top | 1280 by 720: dark bar's top |
+|---|---|---|
+| a saved town (the measure) | 123.8 px | 123.8 px |
+| the shared Gallery page, OLD (`eccc917a`, the fourth merge's) | 337.8 px | 298.2 px |
+| the shared Gallery page, NEW (this lane's tip) | 123.8 px | 123.8 px |
+
+Pictures, old beside new, with the saved town beside them: `pictures-43/` beside this file (`old-shared-*.jpg`,
+`new-shared-*.jpg`, `old-saved-*.jpg`, `new-saved-*.jpg`, at 1440x900 and 1280x720). The picture stays the page's background,
+in the band above the paper and down both sides; the phone as (d) left it. SEEN IN THE NEW PICTURE, NOT IN THIS UNIT'S ORDER
+(named to the chair): at 1440 by 900 the lower sheet's head reads as a straight edge with square ends (about y 797), where V1's
+paper should dissolve. When the fifth merge's sha comes: merge it, measure again, and keep ONE expression if `--sf-page-room`
+reaches this page (this page adds none of its own).
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
-CLOSED by the chair's message of 05:10 UTC on 2026-12-16: "Your order holds nothing more." Every unit of this lane is READ WHOLE
+REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
 AND ACCEPTED by the chair: units 1 and 2; V1 to V3 (V4 struck by the owner, its removal at `7a6532de`); the security cure at
 `eccc917a` (in the fourth merge, `495d06e1`); (d) the headroom at `fe4ebcf4` and V4's removal (the fifth merge); the like's mark
 at `aee3b1b2`, (40) at `f81005b6` and (41) at `350b1502` (the sixth merge). Choices 1 to 17 and 21 to 26 stand, the owner's to
