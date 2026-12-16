@@ -18,6 +18,21 @@ import { useEnsureSavedSettlementsLoaded } from './useOwnerScopedSaves.js';
 import usePartyLiveRefresh from './usePartyLiveRefresh.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 
+// A SETTLEMENT THAT DOES NOT OPEN (GALLERY VISITOR 1, (55); the twenty-first chair's order of 12:21 UTC on 2026-12-16): one outcome on
+// every road (a miss, a refusal, a thrown error, a wait that never ends): the same words and the same page, never a word taken from
+// an error. While both share doors are closed, that state's own line stands for it.
+export const NOT_AVAILABLE = 'This settlement is not available.';
+export const SHARE_LINK_NOT_AVAILABLE = 'This link is not available. If it led to a shared map or campaign, those are under development.';
+/** The longest a settlement's open is waited for before it is the same as any other that does not open. */
+export const OPEN_WAIT_MS = 20000;
+const notOpenLine = () => (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? SHARE_LINK_NOT_AVAILABLE : NOT_AVAILABLE);
+/** A read that settles within OPEN_WAIT_MS or is refused. */
+const waited = (promise) => {
+  let timer;
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('the open waited too long')), OPEN_WAIT_MS); });
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+};
+
 /** LIVE: the players' page's notice after it took the game master's change in place. */
 export const LIVE_UPDATED_NOTICE = 'Updated just now.';
 const LIVE_NOTICE_MS = 8000;
@@ -218,7 +233,7 @@ export function useGalleryPageState(routeSlug = null) {
     setActionNotice(null);
     if (!options.replace) navigate('gallery', { params: { slug } });
     try {
-      const next = await fetchPublicDossier(slug);
+      const next = await waited(fetchPublicDossier(slug));
       if (dossierRequestGenRef.current !== requestGen) return;
       // V-25b — a settlement miss may be an unlisted CAMPAIGN party link. Resolve it
       // to its read-only player face before declaring the slug unavailable.
@@ -229,15 +244,15 @@ export function useGalleryPageState(routeSlug = null) {
         // N-136 point 2 (d)). While either is open the share is asked for, as before.
         if (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN)) {
           setDossier(null);
-          setDossierError('This link is not available. If it led to a shared map or campaign, those are under development.');
+          setDossierError(notOpenLine());
           return;
         }
-        const campaign = await fetchUnlistedCampaign(slug);
+        const campaign = await waited(fetchUnlistedCampaign(slug));
         if (dossierRequestGenRef.current !== requestGen) return;
         // THE DOOR (lib/underDevelopment.js): while share campaign is closed, nothing of the
         // answer is kept but the fact that the address is a campaign.
         if (campaign) { setUnlistedCampaign(doorClosed(DOOR.SHARE_CAMPAIGN) ? true : campaign); setDossier(null); }
-        else { setDossier(null); setDossierError('This settlement is not available.'); }
+        else { setDossier(null); setDossierError(notOpenLine()); }
       } else if (ownsPartyLink(next, useStore.getState().auth?.user?.id, useStore.getState().savedSettlements)) {
         setDossier(null);
         routeOwnerToLibrary(next);
@@ -246,7 +261,9 @@ export function useGalleryPageState(routeSlug = null) {
       }
     } catch (err) {
       if (dossierRequestGenRef.current !== requestGen) return;
-      setDossierError(err?.message || 'This settlement could not be opened.');
+      // (55): never a word taken from the error; the same outcome as a miss
+      console.error('[gallery] a settlement did not open', err);
+      setDossierError(notOpenLine());
       setDossier(null);
     } finally {
       if (dossierRequestGenRef.current === requestGen) setDossierLoading(false);
@@ -314,7 +331,7 @@ export function useGalleryPageState(routeSlug = null) {
     if (dossierRequestGenRef.current !== requestGen || openSlugRef.current !== slug) return;
     if (!next) {
       setDossier(null);
-      setDossierError('This settlement is not available.');
+      setDossierError(notOpenLine());
       return;
     }
     if (ownsPartyLink(next, useStore.getState().auth?.user?.id, useStore.getState().savedSettlements)) {

@@ -628,6 +628,14 @@ two, and galleryPage's two (TO FIX AFTERWARDS, red on the base).
 CHOICES MADE, FOR STRIKING: 51. the tie order's first column is the day published (served, and fixed while a settlement is listed;
 a fresh publish may move it), the second its id; 52. the maker's banned, disabled or deleted account empties the list.
 
+## (55) A SETTLEMENT THAT DOES NOT OPEN: ONE OUTCOME (the chair's order of 12:21 UTC on 2026-12-16)
+
+BUILT, security class, red first. THE GUARANTEE: on every road on which a settlement does not open (a miss, a refusal, a thrown
+error, a wait that never ends) the visitor's page ends in one and the same outcome: the same words and the same page, never a word
+taken from an error; while both share doors are closed, that state's own line stands for every road alike. Files:
+`src/hooks/useGalleryPageState.js`. NEW `tests/hooks/galleryNotOpen.test.jsx` (each road, the doors open and closed; an error
+carrying words of its own shows none of them): red on `ddc60e02`, green now.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
