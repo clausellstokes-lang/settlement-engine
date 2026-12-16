@@ -40,9 +40,17 @@ outweighs a chosen colour by its weight, not changed here by a line) reaches a c
 (`--_ink`), `.lk-db__choice .lk-verb[aria-pressed='true']` (`--lk-db-gold`), `.lk-sl-list a[aria-current]` (`--_ink`). Unit
 1 pushed at `3c463c0517e1f20ab40c91db970ecaf0f8a2e570`.
 
-### UNIT 3, THE CENSUS (pushed after unit 2)
+### UNIT 3, THE CENSUS
 
-Not yet built at this push.
+`e2e/link-sign-census.spec.js`, three cases, chromium at 1,440: the landing, Create and the Library signed out (one case);
+a made draft (a signed-in free maker's instant draft); the Gallery's first screen (the configured server, :5174, its backend
+stubbed by `stubGalleryBackend`). Every clickable word is hovered alone and judged: it takes the stroke and the underline
+and, unless chosen, the ink of its ground, which must stand at least 3 to 1 on that ground; a chosen one keeps its colour; a
+blot, a boxed button, a chip or a switch must NOT take the stroke; the header's painted menu and the pop-up are left out.
+Presence control per page: at least one word took the sign. RED ON THE BASE (before unit 1): every page red, some forty misses read (the
+footer's links, the ghosts, the fold heads, the action lines, the Gallery's names and filters). GREEN at unit 2's tip, run here
+through a scratch config pointing at the container's own browser, traces off: 3 passed (52 s). Unit 2 pushed at
+`75d32e3ebf34be85e5bdd74aa780fcfe822f7788`.
 
 ### CHOICES MADE, FOR STRIKING
 
@@ -60,10 +68,16 @@ Not yet built at this push.
 8. The Gallery's filter heads draw their fold mark as text (`::after`); the underline runs under the mark too.
 9. The pills' press (`.lk-pill__press`) is NOT reached: its "?" is drawn in a ring (a box), not as words. The tabs' groups
    (`.lk-tabs__group`) are NOT reached: tabs drawn as tabs.
-11. The chosen states named by hand for the rule above (three); a chosen control the rule above reaches and that is not
-    named takes the link's ink from it under the pointer (none found on the five pages: unit 3 checks it).
 10. The dark grounds: the draft's dark bar added; no other dark ground was found on the five pages (unit 3 checks the ink
     against its ground).
+
+11. The chosen states named by hand for the rule above (three); a chosen control the rule above reaches and that is not
+    named takes the link's ink from it under the pointer (none found on the five pages: unit 3 checks it).
+12. The census's own measures: a clickable word is any `a[href]`, button, summary or element with a link, button, tab,
+    switch, menu item or option role, visible, whose words hold a letter; a box is a ground or an edge at both sides; a tab is
+    drawn as a tab where its list's chosen tab is a box; the ink is judged against the first opaque ground behind the word
+    (at least 3 to 1), and not judged where a picture lies behind it first; a word another layer covers at its centre is not
+    hovered.
 
 ### TO FIX AFTERWARDS
 
@@ -75,7 +89,7 @@ Not yet built at this push.
 
 1. Fetch `lane/link-reach-2026-12-16` by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the chair's file
    `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` X-7 onward, the seating message in `seats/`, then this file.
-2. Units 1 and 2 pushed. Next: unit 3 (the census spec
-   `e2e/link-sign-census.spec.js`), each pushed alone.
+2. Units 1, 2 and 3 pushed (the census spec
+   `e2e/link-sign-census.spec.js`).
 3. Then wait for THE THIRD MERGE's sha by message from the chair: merge it (never rebase), run the census and the by-name set,
    push; the census then reaches the Library, the Account and the visitor's page too.
