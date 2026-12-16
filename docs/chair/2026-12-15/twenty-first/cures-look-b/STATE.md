@@ -40,6 +40,8 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (a') | THE EIGHTH MERGE `903a632d492afbd8ad89d719c424bb52285a719e` (the chair's message of 11:09 UTC), merged into the lane (clean; the one file both sides changed, `tests/copy/wordsBuildC.pins.test.js`, changed on different rows) | DONE `bb888d6c2` (CURES LOOK B 3), pushed with this STATE |
 | (56) | the sign-in family in the house look (a ruled exception, not on the fast track) | STRUCK by the owner ("The sign in pop up is good as it is"; the chair's message of 11:18 UTC). Its edits, never committed, were undone; nothing of the pop-up or its pages changed |
 | (60) | THE FOUNDERS' HALL REDESIGNED IN THE HOUSE LOOK (the chair's 11:18 UTC message; the owner: "The founders hall needs to be redesigned"); no word changes | BUILT (this push), pictures sent to the chair first |
+| (60a) | (the chair's cure of 11:25 UTC, striking CHOICE 24) the letter's two fields start at two rows and grow with their text as the house's notes field grows; no resize handle | BUILT (this push) |
+| (64) | "Buy this dossier" hidden for release, its code kept (the chair's message of 11:32 UTC, the owner's word of about 11:31 UTC) | NEXT |
 | (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | BUILT (this push) |
 | (62) | the Account's picture a circle (the upload and the letter standing in for it) | BUILT (this push) |
 | (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | BUILT (this push) |
@@ -298,6 +300,16 @@ the rules between the sections. No word, link, handler, order or purchase line c
 new, signed out and signed in with the letter open: `pictures/60-founders-signed-out-1440-old-new.webp`, `-390-`,
 `pictures/60-founders-signed-in-1440-old-new.webp`, `-390-`.
 
+## UNIT (60a), THE LETTER'S FIELDS GROW (CURES LOOK B 3; the chair's cure of 11:25 UTC)
+
+`src/components/founders/RequestChairLetter.jsx`: each of the letter's two fields starts at two rows (`rows={2}`, was 5)
+and grows with its text by the notes field's own mechanism (CURES LOOK 3's FeintField `grow`, on its lane: the height set
+to the text's scroll height in a layout effect on each change and on a window resize), written here because that lane is
+not yet joined; `src/styles/foundersHall.css`: `resize: none; overflow: hidden`. The underline, the refused rule, every
+word, id, name and handler unchanged. Pictures, signed in, the letter open, empty and with three lines typed:
+`pictures/60a-letter-empty-1440-old-new.webp`, `-390-`, `pictures/60a-letter-typed-1440-old-new.webp`, `-390-` (old is the
+tip before this unit; a focused field shows the house's focus ring).
+
 ## UNIT (61), THE LIBRARY'S UPGRADE BEFORE LAUNCH (CURES LOOK B 3)
 
 `src/components/settlements/SaveQuotaMeter.jsx`: while purchases are closed (`purchasesOpen()`, lib/launchGate.js) the
@@ -367,7 +379,7 @@ the Library; the route entry stays) and `tests/components/aboutSplit.test.jsx` (
 
 22. (60) the wash's outline is the First Hundred's (`first-hundred`), the Hall's sister roll; no new outline generated.
 23. (60) a staff founder's ring becomes a 3 px rule at the row's start (no boxes), the role still written and spoken.
-24. (60) the letter's fields keep their room (five rows) and their resize handle; only the box becomes a rule.
+24. (60) STRUCK by the chair at 11:25 UTC: the fields read as blank holes; (60a) cures it (two rows, growing, no handle).
 
 25. (61) the Upgrade is hidden only while purchases are closed (the only state in which it wore the launch mark); after
     launch it returns, as the order's words name the purple control with its mark.
