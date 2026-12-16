@@ -3,10 +3,10 @@
  * pageFailed.test.jsx: THE TWO SCREENS OF A PAGE THAT FAILS TO DRAW (NOT FOUND 1, unit (n4)).
  *
  * It replaces tests/components/lookSiteRouteErrorBox.test.js, which held the look the owner's word of 2026-12-16 removes
- * (the route's box on a rubric rule at the left). Kept from it: every word and every press. Here: (i) the route's
- * screen is the reading sheet with the heading, the line, a gold "Reload" and a sepia "Try again", each press as
- * before; (ii) the whole-site screen is the same words on the plain paper ground with one gold "Reload" and no "Try
- * again"; the two boundaries mount it.
+ * (the route's box on a rubric rule at the left). Kept from it: every press. Here: (i) the route's screen is the
+ * reading sheet with the heading, a gold "Reload" and a sepia "Try again", each press as before; (ii) the whole-site
+ * screen is the same heading on the plain paper ground with one gold "Reload" and no "Try again"; neither prints a
+ * second line (the chair's ruling of 13:11 UTC on 2026-12-16); the two boundaries mount it.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -25,8 +25,9 @@ describe('(i) the route\'s screen', () => {
     const shown = vi.fn();
     const { container, unmount } = render(<PageFailed onRetry={retry} onShown={shown} reload={reload} />);
     expect(screen.getByRole('alert')).toBeTruthy();
-    expect(container.querySelector('.sg > .sg-sheet.sg-sheet--reading > .sg-head h1').textContent).toBe('This page could not be shown.');
-    expect(container.textContent).toContain('Reload the page to try again.');
+    // CONTROL: the heading is present; and no second line (the chair's ruling of 13:11 UTC on 2026-12-16)
+    expect(container.querySelector('.sg > .sg-sheet.sg-sheet--reading > .sg-head h1').textContent).toBe(PAGE_FAILED_COPY.heading);
+    expect(container.textContent).not.toContain('Reload the page');
     const [first, second] = screen.getAllByRole('button');
     expect([first.textContent, second.textContent]).toEqual(['Reload', 'Try again']);
     // the gold main blot and the sepia (primitives/Button.jsx BLOTS)
@@ -60,7 +61,7 @@ describe('(ii) the whole-site screen', () => {
     const root = container.querySelector('.root-error-boundary');
     expect(root.style.background).toContain('--sem-page-bg');
     expect(root.querySelector('h1').textContent).toBe(PAGE_FAILED_COPY.heading);
-    expect(root.textContent).toContain(PAGE_FAILED_COPY.line);
+    expect(root.textContent).not.toContain('Reload the page'); // no second line; the heading above is the control
     const buttons = screen.getAllByRole('button');
     expect(buttons.map(b => b.textContent)).toEqual(['Reload']);
     expect(buttons[0].style.getPropertyValue('--blot-ink')).toBe('var(--oc-btn-blotgold)');
@@ -76,10 +77,9 @@ describe('(ii) the whole-site screen', () => {
     expect(src).not.toMatch(/<PageFailed[^>]*onRetry/);
   });
 
-  test('the words: today\'s heading and line, today\'s two presses', () => {
+  test('the words: the heading without its full stop, the two presses, no second line', () => {
     expect(PAGE_FAILED_COPY).toEqual({
-      heading: 'This page could not be shown.',
-      line: 'Reload the page to try again.',
+      heading: 'This page could not be shown',
       reload: 'Reload',
       retry: 'Try again',
     });
