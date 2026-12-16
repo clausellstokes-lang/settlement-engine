@@ -106,6 +106,25 @@ control no state prints; nothing to stop. Old beside new:
   alone across the measure (`src/styles/guidePage.css`, the Guide's own sheet), one line each at 1,440 (552 px) and at
   390 (350 px). `tests/design/siteGrammarSheet.test.js` green.
 
+## Phase A of the latest changes (the chair's message of 10:09 UTC, on the owner's word of about 10:07 UTC)
+`TABLE-2.md` (this folder): 24 rows, 5 wrong, 4 stale, 9 missing, 5 checked, 1 no line; 6 HELD; 9 MERGED, 15 COMING.
+NO SOURCE CHANGE. RULED at 10:19 UTC (TABLE-2 part 4): B1 after the ninth merge, B2 after the share panel's and the
+comments' words are ruled and merged; the chair names each. Holding.
+
+## B1 on the ninth merge (the chair's message of 13:03 UTC)
+`6dcff43aab6f363d059e4f1f43eeda53231f1f86` merged into the lane, a plain merge, NO CONFLICT. BUILT (TABLE-2 part 5):
+rows 4, 7, 10, 11, 13, 19, 20, 21. WAITING: row 3 (`SaveToLibraryButton.jsx` must print "Save to library"), row 8 (no
+file prints "Edit share" yet). STOPPED to the chair: row 16 (the maker cannot pick; the pick's count is the server's).
+Row 1 re-ruled to B2 (the tenth merge's signed-out Create). Rows 25 to 27 added for ruling, none built.
+The guard: new words "Top", "Import", "Like", "AI model", "Save"; "Actions" now names two files (the Library card's
+menu and the rail's actions), each must print it; plant (the rail's file swapped for another) red 1 of 9, out, sha256
+equal; 9 of 9. No pin moved: none held the lines changed.
+Run by name on the merged tree: the 32 Guide test files and the guard, 546 cases: 13 red in 7 files, the same 13 on a
+clean worktree at `6dcff43a` (`doorsCuresAboutCausal` 2, `doorsGuideAboutManifesto` 2, `phoneChromeFloor.census` 3,
+`wordsBuildC.pins` 1, `deepCraftKillList` 1, `rawButtonBaseline` 2, `sourceCitationIntegrity.walker` 2): none mine; the
+app-voice walker green. `npm run check:tail`: exit 1 at `validate:packets` on `VersionsTab.jsx`, `BottomSheet.jsx`
+and now `src/copy/pricingPage.js` (DOM-3), none mine: TO FIX AFTERWARDS.
+
 ## For the chair
 - HELD rows 34, 98 and 111: ruled by message, and built as ruled (34: the price read from `SINGLE_DOSSIER_PRICE`; 98:
   one sentence first, "Share" quoted, then the panel's sentences word for word; 111: the quotation marks alone).
@@ -135,5 +154,8 @@ control no state prints; nothing to stop. Old beside new:
    (`grep -rlE "HowToUse|howto/|about/guide|aboutMapping" tests`), the app-voice walker, then `npm run check:tail` once.
 3. Push by `git push origin HEAD:refs/heads/lane/strict-i-2026-12-16`, the hook's gates; then the close line
    `STRICT I 1 BUILT <sha>` to the chair.
-4. The seventh merge is in (above) and the register is empty. At each later merge: rerun the guard; a quoted word its
+4. B1 is built and accepted (13:15 UTC), rows 16 and 26 with it (TABLE-2 part 6). Rows 3 and 8 wait for their words to print; row 1 waits for the tenth merge; B2 waits for the
+   share panel's and the comments' words; rows 25 and 27 are KEEP; row 1 and row 25 go with B2 once the tenth merge's sha comes; the sharing entry's five sentences (TABLE-2 part 7) go with
+   B2 once the merge carrying the share panel's new words is named (each sentence must match the panel; aboutCurrent pins it). PHASE B (TABLE-2.md) waits for the chair's word; build its rows only once their files print their words, each new
+   word into `GUIDE_CONTROLS`, the HELD rows only as the chair rules them. The seventh merge is in (above) and the register is empty. At each later merge: rerun the guard; a quoted word its
    file no longer prints is moved to the word it prints, never invented; one that is gone is a STOP to the chair.

@@ -38,7 +38,9 @@ function quotedWords(src) {
 /** A word built from a template (`{ file, template, fill }`): the template is printed by its file, and filled it reads the word. */
 const filled = (e) => e.template.replace(/\{(\w+)\}/g, (_, k) => e.fill[k]);
 /** The file a word's entry names, whether a plain path or a template's entry. */
-const fileOf = (e) => (typeof e === 'string' ? e : e?.file);
+const fileOf = (e) => (typeof e === 'string' ? e : Array.isArray(e) ? e : e?.file);
+/** Every file an entry names (a word printed on more than one page names each, and each must print it). */
+const filesOf = (e) => [].concat(fileOf(e));
 
 /** Is `word` printed by the source `src`: a string literal of it, or JSX text that is exactly it. */
 function prints(src, word) {
@@ -84,8 +86,8 @@ describe('the Guide names every control exactly as its page prints it', () => {
 
   test('each word is printed by its file, or stands in the register with its lane', () => {
     const wrong = NAMED.filter(({ word, file, entry }) => {
-      if (entry && typeof entry === 'object') return !(prints(read(file), entry.template) && filled(entry) === word);
-      return !prints(read(file), word) && !registered(word, file);
+      if (entry && typeof entry === 'object' && !Array.isArray(entry)) return !(prints(read(file), entry.template) && filled(entry) === word);
+      return filesOf(file).some((f) => !prints(read(f), word) && !registered(word, f));
     })
       .map(({ word, file }) => `${word} (${file})`);
     expect(wrong, 'a word the Guide names that its file does not print').toEqual([]);
