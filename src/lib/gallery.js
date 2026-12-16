@@ -23,7 +23,7 @@ import { REACTION_KEYS } from '../data/galleryReactionVocab.js';
 import { AGE_BAND_IDS } from '../domain/ageBands.js';
 import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrain.js';
 import { clampAliveness } from './galleryAliveness.js';
-import { listedMakerOf } from './publicIdentity.js';
+import { listedMakerFrom } from './avatarUpload.js';
 import { fetchGalleryCommentPage } from './galleryCommentReplies.js';
 
 const LIST_PAGE_SIZE = 24;
@@ -572,11 +572,12 @@ async function bumpPublicView(slug) {
   }
 }
 
-export async function fetchMoreByCreator(slug, limit = 6) {
+// "FROM THE MAKER"'s FIRST PAGE (migration 224; the chair's ruling of 11:34 UTC on 2026-12-16): the paged read, 20 most liked and viewed;
+// the pages after it are galleryFromMaker.js's. The old read (list_gallery_more_by_creator) is no longer called.
+export async function fetchMoreByCreator(slug) {
   if (!isConfigured || !slug) return [];
-  const { data, error } = await supabase.rpc('list_gallery_more_by_creator', {
+  const { data, error } = await supabase.rpc('list_gallery_from_maker', {
     source_slug: slug,
-    limit_count: limit,
   });
   if (error) {
     console.error('[gallery] more-by-creator failed:', error);
@@ -751,7 +752,7 @@ function readGovernmentType(data) {
 // the FALLBACK), so before this seam the veil was outrun by the field beside it.
 // Veiling at the boundary rather than per-field means a new hoisted column is covered
 // on arrival. Cheap: veilDeep returns the SAME references when nothing is flagged.
-function sanitizeTile(row) {
+export function sanitizeTile(row) {
   const data = row.data || {};
   return veilPublicPayload({
     id:           row.id,
@@ -957,7 +958,7 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // THE MAKER (GALLERY VISITOR 1, unit (53); migration 220): a LISTED settlement's maker, by `publicIdentityOf` alone, from the
     // one name the listed read serves (its `maker_name`, the public name of a maker who opted in; absent or null otherwise). The
     // party link and every other road carry no maker. Nothing else of the row is read for it.
-    maker: partyLink ? null : listedMakerOf(row.maker_name),
+    maker: partyLink ? null : listedMakerFrom(row.maker_name, row.maker_avatar),
   });
 }
 

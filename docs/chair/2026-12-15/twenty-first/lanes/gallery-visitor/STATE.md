@@ -542,6 +542,54 @@ PINS: `tests/ui/galleryVisitorGuarantee.test.jsx` the right end 'shared Mar 4, 2
 "(09:32) one facts line ...". PICTURES: `pictures-facts/` (2, 1440 and 390).
 CHOICES MADE, FOR STRIKING: 49. the war's words take the line's sentence case and face ("Plagued", "Under occupation").
 
+## (54) THE MAKER'S PICTURE (the chair's orders of 08:11 UTC (3) and 10:43 UTC on 2026-12-16: (A), with its conditions)
+
+BUILT, security class, red first. NEW `supabase/migrations/223_gallery_maker_picture.sql`, NEVER APPLIED (the owner's hand; it
+joins with or after 222): (a) `profiles.avatar_key`, uuid, not null, unique, the database's own random default, outside 212's
+update grant; (b) the avatars bucket's four rules (read, write, replace, sweep) keyed to the caller's OWN key in place of the account
+id, the bucket as 195 made it; (d) `get_gallery_dossier` is 220's body with one column more, `maker_avatar`: the picture's object
+name `{key}/{hash}.webp` only when the maker opted in and the stored address is a Supabase storage address of the avatars bucket
+under the maker's own key, a content-named master; else null. Nothing new granted; no function added.
+THE CLIENT: `src/lib/avatarUpload.js` stores the ladder under the profile's own key (read from its own row) and
+`listedMakerFrom` builds the picture's address from this project's own storage, for an object name of the served shape alone;
+`src/lib/publicIdentity.js` `listedMakerOf` takes that address; `src/lib/gallery.js` the listed maker from both served fields.
+(52)(e) IN THIS COMMIT: the Account's line (`account/AccountIdentitySection.jsx`) now reads "Your public name appears on what you
+publish to the Gallery, and your image beside it on the settlements you publish." (was "... to the Gallery. Your image is shown
+only on this page."); its pin in `tests/copy/wordsBuildC.pins.test.js` moved, old beside new.
+(c), SIGNED AT 10:43, OLD BESIDE NEW: `tests/security/hostedDefaultHarness.js` standing check: a read rule on storage.objects was
+refused when it lacked OWN_FOLDER_TEST or held an OR; now it is refused when it lacks OWN_FOLDER_TEST AND is not a rule of bucket
+'avatars' carrying AVATAR_OWN_KEY_TEST (the caller's own key, compared with whitespace folded), or when it holds an OR.
+RED FIRST (`tests/security/galleryMakerIdentity.pglite.test.js`, the hosted chain): without 223 and the check, the file reds (223
+absent; the key column absent); with them, 13 of 13: the key (own, random, not the id, unique, unwritable); the bucket (an account
+writes, lists, replaces and sweeps under its own key alone; never another's key, never an account id; a visitor lists nothing;
+another account replaces and sweeps nothing); the read (the object name alone when opted in and under its own key; never another
+folder, another host, http, a look-alike host, a rung, a query, a provider's picture, or when not opted in; nothing of the id); the
+standing check (it takes the own-key avatars rule and still refuses an OR, and the same test on another bucket). The setup grants
+the platform's own table grant on storage.objects, which the harness models as a table alone. Client cases:
+`tests/ui/galleryListedMaker.test.js` (two more), `tests/ui/galleryVisitorGuarantee.test.jsx` (the picture in the bar).
+(f) OTHER READS OF AN AVATAR ADDRESS: none. No function serves `avatar_url`; the Account's own pages read their own row.
+PICTURES (`pictures-54/`, 8): the bar at 1440 and 390, signed out, with a picture (`picture-`), a name and no picture (`named-`,
+the letter circle), and no name (`noname-`, no picture though one is stored); the Account's line (`account-line-`).
+THE THREE PINS, SIGNED AT 11:45 UTC, OLD BESIDE NEW:
+(1) `tests/security/profileColumnGrants.pglite.test.js`: NEW row `avatar_key: 'SERVER'`, its comment naming its one writer (the
+database's own default, when handle_new_user (075) makes the account's own profile row; nothing writes it after). Named cases in
+galleryMakerIdentity: "the key's one writer: (a) only the account's own row, made once; (c) a caller with no account writes none"
+(a new account's key is its own and no other key moves; a visitor and another account write no key; the writer is a trigger
+function: it carries the hosted default execute grant as every trigger function does, and a call by a visitor or an account is
+refused); (b) "the bucket: ..." (an upload under the account id's folder or another key is refused, its second and third lines).
+(2) `tests/security/migration213AccessClosures.pglite.test.js` section 4, the avatars arm alone: the author's avatars file and the
+owner's upload, replace and remove names are in the author's own key folder on the whole chain (was `${AUTHOR}/...`); the read
+rule's shape for avatars is the own-key test (was auth.uid()); every assertion kept, one added (no OR); the planted-file case and the
+other two buckets unchanged.
+(3) `tests/security/migrationSequenceAll.pglite.test.js` "gapless": LEFT RED on this lane as ruled (223 before 221 and 222).
+hiddenPowerAnyCase sets aside `maker_avatar` beside `maker_name` (the 07:34 order's (d), its second key).
+NOTE 50 ACCEPTED (11:45 (4)), to the owner as a choice.
+GATES: the security folder by name, 3 red of 2954: migrationSequenceAll gapless (left red as ruled), and the join's own two
+(houseDescReadCensus pinned total, playerFilesAtRest (f)); galleryMakerIdentity 14 of 14; migration213AccessClosures and
+profileColumnGrants 57 of 57.
+NOTE FOR STRIKING: 50. the database cannot know this project's own host: a Supabase storage host is required, only the object's
+name is served, and the visitor's page builds the address from its own project (no outside host reaches it).
+
 ## NO "NOTES" ON A SHARED PAGE (the chair's order of 09:35 UTC on 2026-12-16; its re-aim signed at 11:34 UTC)
 
 BUILT (`OutputContainer.jsx`): on a shared page (read only, no save: the Gallery's page and the private link's alike) the "Notes"
@@ -556,6 +604,61 @@ Chronicle" and "a shareDm dossier keeps the notes tabs off" press 'Chronicle' (w
 chronicle renders the tab with its empty state" became "an empty chronicle shows neither a Chronicle nor a Notes tab".
 GATES: those three files, 28 of 28.
 
+## "FROM THE MAKER", PAGED (migration 224; the chair's rulings of 09:25 and 11:34 UTC on 2026-12-16, its (2))
+
+BUILT, security class, red first. NEW `supabase/migrations/224_gallery_from_the_maker.sql`, NEVER APPLIED: a NEW function
+`list_gallery_from_maker(source_slug, after_score, after_published, after_id)`, security definer, search path pinned, execute
+revoked from public and granted to anon and authenticated as the old read's; the old read and its grant untouched. (a) it serves
+the old read's fields less its maker name, nothing more; (b) only the maker's settlements that are listed: never the one read, never
+unlisted, a players'-link one, one taken down by staff (admin_deleted_at), one under a moderation ban, another maker's, nor any while
+the maker's account is banned, disabled or deleted; (c) likes x 20 + views, highest first, then the day published, newest first,
+then id; 20 a page by that keyset, no offset. (e) Its row in `tests/security/functionGrantClasses.js`: 'ANYONE'; the default-grants
+suite 53 of 53.
+RED FIRST (`tests/security/galleryMakerIdentity.pglite.test.js`, the hosted chain, 45 listed rows with ties): (a), (b), (c) and (d)
+"over a fixed set of rows, the pages neither repeat nor skip a settlement" (pages 20, 20, 5; every listed one once): 5 red without
+224, 19 of 19 with it.
+THE CLIENT: the first page is the new read's (`lib/gallery.js :: fetchMoreByCreator`, its call moved; the old read is called by
+nothing now); NEW `src/lib/galleryFromMaker.js` (the keyset after a tile; the next page, cut by the Gallery's own door,
+`sanitizeTile`, now exported); NEW `src/components/gallery/FromTheMaker.jsx` (the cards; the next page as the reader nears the
+list's end; a "Show more" line at the end while a page may follow, kept when a read fails; nothing scrolls inside a window).
+NEW `tests/ui/fromTheMaker.test.jsx` (4); `tests/ui/galleryListedMaker.test.js` its mock re-aimed to the new read (was the old).
+PICTURES (`pictures-224/`): the list at 1440 and 390, its head and its end after scrolling (25 cards, two pages).
+GATES: the security folder with the migration lints and the Gallery's page tests: 5 red of 3031: gapless (ruled), the join's own
+two, and galleryPage's two (TO FIX AFTERWARDS, red on the base).
+CHOICES MADE, FOR STRIKING: 51. the tie order's first column is the day published (served, and fixed while a settlement is listed;
+a fresh publish may move it), the second its id; 52. the maker's banned, disabled or deleted account empties the list.
+
+## (55) A SETTLEMENT THAT DOES NOT OPEN: ONE OUTCOME (the chair's order of 12:21 UTC on 2026-12-16)
+
+BUILT, security class, red first. THE GUARANTEE: on every road on which a settlement does not open (a miss, a refusal, a thrown
+error, a wait that never ends) the visitor's page ends in one and the same outcome: the same words and the same page, never a word
+taken from an error; while both share doors are closed, that state's own line stands for every road alike. Files:
+`src/hooks/useGalleryPageState.js`. NEW `tests/hooks/galleryNotOpen.test.jsx` (each road, the doors open and closed; an error
+carrying words of its own shows none of them): red on `ddc60e02`, green now.
+
+## (56) THE PAGE OF A SETTLEMENT THAT DOES NOT OPEN (the chair's order of 12:38 UTC on 2026-12-16; the owner saw its drawing at 12:29)
+
+BUILT, on (55)'s one outcome: on every road the same page: the paper sheet on the Gallery's own painting (no settlement's picture,
+no dark bar, no name), its height by its text; the title "This settlement isn't available"; one gold "Browse the Gallery" (to the
+Gallery) and one sepia "Try again" (the same address loaded again), both on every road; the document's title the same on every
+road. While both share doors are closed (today), the shared link's line stands as (55) ruled it, on the sheet set the same way, with
+the same two presses. THE WORDS in their own commit (its subject begins WORDS): the title (was "This settlement is not available.")
+and the two presses (was the one "Back to gallery"). NEW `tests/ui/galleryNotOpenPage.test.jsx` (every road: the title, both presses,
+the document's title, the Gallery's painting and no settlement's, no word of an error; the doors-closed line on the same sheet).
+ALSO, its own commit: (55)'s fix: a players' page that opened and whose link stops resolving keeps today's line for that state
+(`tests/hooks/partyLiveRefresh.test.jsx` was red on `d39c5d12`, green now).
+PIN, its own WORDS commit after: `tests/components/doorsCuresShareLink.test.jsx` OLD_LINE (both doors open, a link that opens nothing)
+became "This settlement isn't available" (was 'This settlement is not available.').
+PICTURES (`pictures-56/`): a miss and a refused read at 1440 and 390, signed out; both show the doors-closed line today.
+THE CHAIR'S TWO CHANGES (13:01 and 13:05 UTC): (1) the title "This settlement isn’t available" (U+2019, no full stop) stands in
+the title's place on EVERY road; while both share doors are closed, the shared link's line stands whole under it as the page's line,
+in the sheet's body type (WORDS commit; `galleryNotOpenPage` carries the title on every road and the line under it; the doors' pins
+in `doorsCuresShareLink` re-aimed: OLD_LINE takes U+2019, and with the doors closed the title is present as the page's h1 (was:
+absent)). (2) CHOICE 53 STRUCK: the sheet takes the site's paper, the Gallery's own generated outline dissolving into the
+painting as every page on a painting draws it (its own commit). PICTURES old beside new: `pictures-56/` (before) and
+`pictures-56-new/` (a miss and a refused read at 1440 and 390, signed out).
+CHOICES MADE, FOR STRIKING: 54. "Try again" reloads the page.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
@@ -566,11 +669,11 @@ strike (18 to 20 went with V4).
 
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
-2. NEXT: From the maker's order and pages (220 in place), and no Notes tab on a shared page (Chronicle only with entries): the chair's messages of 09:25, 09:32, 09:35.
-   (54), the maker's picture, waits on my STOP (the storage read rule and the standing check). It is ordered (the chair's 08:11 order, (3)): build it next, in migration 220 while unmerged (else 221),
-   with its red-first cases in `tests/security/galleryMakerIdentity.pglite.test.js`; the Account line of (52)(e) changes in its commit.
-   Otherwise build only what a chair's message orders, one unit and one push each, on this lane's tip.
-3. On the owner's list, his alone: migrations 218, 219 and 220 applied by his hands before the deploy, once merged; only then
+2. NEXT: HOLD (the chair's message of 13:15 UTC on 2026-12-16). Every ordered unit is built, pushed and accepted: (53), (54) with
+   migration 223, (55) the Library's Community, the seventh merge, the bar's facts line, the Chronicle tab, From the maker with
+   migration 224, the not-open outcome (its (55)) and its page (56). The branch at `b5ce6b24` is the one the eleventh merge takes,
+   after the tenth. Build only what a chair's message orders, one unit and one push each, on this lane's tip.
+3. On the owner's list, his alone: migrations 218, 219, 220, 223 and 224 applied (223 only with 221 and 222) by his hands before the deploy, once merged; only then
    `GALLERY_COMMENT_VOTES_ON` (src/config/galleryCommentVotes.js) turned to `true` by its one line.
 4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair,
    the full sha COPIED from `git rev-parse HEAD`, never retyped; end the turn after each push.

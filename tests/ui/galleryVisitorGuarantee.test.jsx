@@ -200,6 +200,15 @@ describe('each control the ruling moves or renames', () => {
     expect(found(c.container).filter((p) => !BEFORE.out.includes(p))).toEqual([]);
   });
 
+  test('(54) a maker with a picture: the picture in its gold ring after the name, its words the name', async () => {
+    const maker = listedMakerOf('Zqmaker Name', 'https://zqproject.supabase.co/storage/v1/object/public/avatars/7f2c1b9e-4d3a-4c8e-9b1a-0e5d6f7a8b9c/0123456789abcdef.webp');
+    const c = await page(SIGNED_OUT, { ...FIXTURE, maker });
+    const img = c.container.querySelector('[data-dark-bar] .lk-db__maker img[data-testid="public-avatar-image"]');
+    expect(img.getAttribute('alt')).toContain('Zqmaker Name');
+    expect(img.getAttribute('src')).toMatch(/^https:\/\/zqproject\.supabase\.co\/storage\/v1\/object\/public\/avatars\/7f2c1b9e-[0-9a-f-]+\/0123456789abcdef(-32)?\.webp$/);
+    expect(img.previousElementSibling.textContent).toBe('Zqmaker Name');
+  });
+
   // RE-AIMED (53), the chair's order of 08:11 UTC on 2026-12-16 (1): (52)'s case at the maker's new place in the top dark bar
   test('(52) no name shows for a maker who has not opted in: the maker\'s place is empty and the facts line stands alone', async () => {
     for (const maker of [null, undefined, listedMakerOf(null), { displayName: '', imageUrl: '', optedIn: false }]) {

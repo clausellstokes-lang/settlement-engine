@@ -2,12 +2,17 @@ import React from 'react';
 
 import { t } from '../../copy/index.js';
 import {
-  BLUE, BLUE_BG, BODY, BORDER, CARD, CARD_ALT, FS, GOLD, GREEN, GREEN_BG, INK, MUTED, PAGE_MAX, RED, RED_BG, SP, sans } from '../theme.js';
+  BLUE, BLUE_BG, BORDER, CARD, CARD_ALT, FS, GOLD, GREEN, GREEN_BG, INK, MUTED, PAGE_MAX, RED, RED_BG, SP, sans } from '../theme.js';
 import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, human, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
 import { useStore } from '../../store/index.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
+import { NOT_OPEN_TITLE, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
+import { backgroundImageUrl } from '../../config/pageBackgrounds.js';
+
+/** (56) the Gallery's own painting, under the page of a settlement that does not open */
+const GALLERY_PAINTING = backgroundImageUrl('gallery');
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { settlementCardImage } from '../../domain/display/tierStockImage.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
@@ -17,13 +22,14 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
 import ShareToGallery from '../ShareToGallery.jsx';
 import GalleryComments from './GalleryComments.jsx';
-import GalleryListCard from './GalleryListCard.jsx';
+import FromTheMaker from './FromTheMaker.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import { SectionHead } from '../organic/Devices.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import ReadersSay from './ReadersSay.jsx';
 import GalleryReportDialog from './GalleryReportDialog.jsx';
 import './galleryVisit.css';
+import '../../styles/wash/wash-gallery.css';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -127,14 +133,26 @@ export default function GalleryDetail({
     );
   }
 
+  // A SETTLEMENT THAT DOES NOT OPEN (GALLERY VISITOR 1, (55) and (56); the chair's orders of 12:21 and 12:38 UTC on 2026-12-16): one
+  // page on every road: the paper sheet on the Gallery's own painting (no settlement's picture, no dark bar, no name), its title and
+  // the same two presses. Never a word of an error: the shared link's line while both share doors are closed, else the page's own.
   if (error || !dossier) {
+    // the title on every road; while both share doors are closed, the shared link's line under it (the chair's ruling of 13:05 UTC)
+    const line = error === SHARE_LINK_NOT_AVAILABLE ? SHARE_LINK_NOT_AVAILABLE : null;
     return (
-      <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', padding: SP.xl, display: 'grid', gap: SP.md }}>
-        <Button variant="ghost" onClick={onBack} style={{ justifySelf: 'start' }}>
-          {t('gallery.backToList')}
-        </Button>
-        <div style={{ border: `1px solid ${BORDER}`, background: CARD, color: BODY, padding: SP.xl, textAlign: 'center' }}>
-          {error || 'This settlement is not available.'}
+      <div className="gv-page sg gv-gone">
+        <div className="gv-ground gv-gone__ground" aria-hidden="true" style={{ backgroundImage: GALLERY_PAINTING }} />
+        {/* the site's paper (the chair's ruling of 13:05 UTC, choice 53 struck): the Gallery's own generated outline, drawn as the
+            wash draws its paper on every page that stands on a painting */}
+        <div className="page-wash gv-gone__wash" data-wash="gallery" data-sheet="reading">
+        <div className="sg-sheet gv-gone__sheet" role="alert">
+          <h1 className="gv-gone__title">{NOT_OPEN_TITLE}</h1>
+          {line && <p className="gv-gone__line">{line}</p>}
+          <p className="gv-gone__acts">
+            <Button variant="primary" onClick={onBack}>Browse the Gallery</Button>
+            <Button variant="secondary" onClick={() => window.location.reload()}>Try again</Button>
+          </p>
+        </div>
         </div>
       </div>
     );
@@ -258,11 +276,7 @@ export default function GalleryDetail({
   const fromMaker = others.length > 0 ? (
     <Surface as="article" className="lk-page gv-community">
       <SectionHead id="gv-from-maker">From the maker</SectionHead>
-      <div className="sg gv-cards">
-        <ul className="sg-cards">
-          {others.map((item) => <GalleryListCard key={item.slug} item={item} onOpen={onOpen} onVote={() => onOpen?.(item.slug)} voting={false} />)}
-        </ul>
-      </div>
+      <FromTheMaker slug={dossier.slug} first={others} onOpen={onOpen} />
     </Surface>
   ) : null;
   visit.community = [
