@@ -348,6 +348,12 @@ went red by the change and are re-aimed (SIGNED 9 to 13); every other red is red
 12. (47), FOR THE OWNER'S SIGNING, not touched: the sameness census's stored register and classes
    (`scripts/census/sameness-census.register.json`, 9 sentences ending ▲; `sameness-census.classes.json`, 1 key) hold
    the dossier's old open mark; their next recording will read ▾ there.
+13. (47), NOT THIS SEAT'S, met when THE FIFTH MERGE joined (`e2410d99`, merged into this lane after (47) by the chair's
+   06:17 UTC message, which reached this seat only after (47)'s push): two up-pointing marks of a vote, not a fold, on
+   the visitor's page of a Gallery settlement, `src/components/gallery/GalleryComments.jsx` (a comment's vote) and
+   `GalleryDetail.jsx` (the settlement's vote, `.gv-vote`): GALLERY VISITOR 1's page, and the like's old mark the
+   outline replaces in the sixth merge. Named to the chair, untouched. The census re-run on the joined tree finds nothing
+   else new; (47)'s re-aimed tests and (36)'s gauge and chips tests green on it but the known timeout (TO FIX 11).
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -358,7 +364,8 @@ went red by the change and are re-aimed (SIGNED 9 to 13); every other red is red
    container's browser by `executablePath` (`/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` here).
 3. DONE: every unit of the table above that reads BUILT or KEPT, the last (47), the fold rule (this push, CURES LOOK
    B 2), after (36)'s chips at `36baf3053157edc4ce5ea7eec251a0f1068f2396` (accepted) and (36)(g) at
-   `44e0c2f54a8fe4251dfde4277f2c12b66d54124d`.
+   `44e0c2f54a8fe4251dfde4277f2c12b66d54124d`; then THE FIFTH MERGE `e2410d99dbb0910b61603e7bc9a3ba617e631f51` merged in
+   (a merge, clean), at the chair's 06:17 UTC order.
    (34) and (35) are LINK REACH 1's: never build them here.
 4. NEXT: nothing ordered. Say so in one line to the chair (session_019yED1Q88q87QZZumdG6rAK) and wait for its next
    unit by message; before any new unit fetch the record and read the chair's entries newer than the seating that name
