@@ -752,7 +752,7 @@ test.describe('SIGNIN 16 E-32 point 3: a button whose words promise a new accoun
     // the development build's own handle on the store sets the mode, as a reader of that view would find it.
     await atCap(page);
     await page.evaluate(() => window.__store.getState().setWizardMode('basic'));
-    await page.getByRole('button', { name: 'Forge a draft', exact: true }).click();
+    await page.getByRole('button', { name: 'Forge a settlement', exact: true }).click();
     const action = page.locator('main').getByRole('button', { name: 'Sign in', exact: true });
     await expect(action, 'the refusal\'s action').toBeVisible({ timeout: 15000 });
     await action.last().click();

@@ -22,7 +22,7 @@ describe('FORCED-A (3): what a forced institution does is said once, in the Guid
     const { queryAllByTestId, container } = render(<InstitutionalGrid />);
     expect(queryAllByTestId('institutions-force-help').length).toBe(0);
     expect(container.textContent.includes('placed unless the world')).toBe(false);
-    expect(container.textContent.includes('Force All'), 'anti-vacuity: the picker itself rendered').toBe(true);
+    expect(container.textContent.includes('Force all'), 'anti-vacuity: the picker itself rendered').toBe(true);
   }, 120000);
 
   it("the Guide's institutions section says it, word for word, once", () => {

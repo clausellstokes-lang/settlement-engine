@@ -154,7 +154,6 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
   const updateConfig = useStore(s => s.updateConfig);
   const setWizardMode = useStore(s => s.setWizardMode);
   const authTier = useStore(s => s.auth.tier);
-  const displayName = useStore(s => s.auth.displayName);
   // The cap's "Create free account" asks the pop-up for create account (E-32 point 3), at the button.
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   // P115 / X-9 — the WelcomeBackCard "Open" CTA selects a saved
@@ -351,15 +350,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
             margin: 0, fontFamily: serif_, fontWeight: 600,
             fontSize: FS['28'], color: INK, lineHeight: 1.2,
           }}>
-            Welcome back{displayName ? `, ${displayName}` : ''}.
+            {t('hero.v2.headline')}
           </h1>
-          <p style={{
-            margin: `${SP.sm}px auto 0`, maxWidth: 480,
-            fontFamily: serif_, fontStyle: 'italic',
-            fontSize: FS['14'], color: BODY, lineHeight: 1.55,
-          }}>
-            Pick a size and forge a settlement, from thorpe to metropolis.
-          </p>
         </>
       )}
 
@@ -573,7 +565,21 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
           margin: `${SP.lg}px auto 0`, maxWidth: 480,
           fontSize: FS['14'], color: BODY, lineHeight: 1.5,
         }}>
-          {t('hero.note')}
+          {/* THE LIMIT, SAID ONCE, WITH ITS REASON AND THE CONTROL THAT LIFTS IT (STRICT C, row F15; the unit's ruling (d)):
+              a visitor forges a town alone (config/tierFacts.js ANON_SIZES) and an account reaches every size. */}
+          {(() => {
+            const [before, after] = t('hero.note').split('{signin}');
+            return (
+              <>
+                {before}
+                <Button type="button" variant="ghost" size="sm" onClick={() => onSignIn?.()}
+                  style={{ padding: 0, minHeight: mobile ? 44 : undefined, fontSize: FS['14'], textDecoration: 'underline' }}>
+                  {t('auth.button.signIn')}
+                </Button>
+                {after}
+              </>
+            );
+          })()}
         </p>
       )}
 

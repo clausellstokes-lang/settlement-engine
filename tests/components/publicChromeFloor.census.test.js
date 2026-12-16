@@ -118,9 +118,11 @@ const ROSTER = Object.freeze({
     surface: "the post-generate title strip at the dossier's head: the settlement's name, its tier and its population",
     chrome: 0, prose: 0, ruled: 0,
   },
+  // STRICT C (rows M8 to M10): the card's small head, title and line are gone with their words, and its one
+  // chrome-floor site with them: the row falls 1 -> 0.
   'src/components/home/WelcomeBackCard.jsx': {
     surface: "the signed-in /create card above the hero",
-    chrome: 1, prose: 0, ruled: 0,
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/AccountMenu.jsx': {
     surface: "the painted arrow's brass plate — the Sign In slip on every page, and the signed-in name",
@@ -303,7 +305,7 @@ describe('THE PHONE FLOORS ON THE PUBLIC CHROME — the bottom nav and /create',
     expect(
       CENSUS.chrome.length + CENSUS.prose.length + CENSUS.bare.length + CENSUS.ruled.length,
       'the walk judged no sub-floor sizes at all — the `fontSize` shape it looks for has changed',
-    ).toBeGreaterThanOrEqual(10);
+    ).toBeGreaterThanOrEqual(9); // 10 -> 9 by the one site STRICT C took out (WelcomeBackCard's head, above)
   });
 
   test('every sub-floor size on these surfaces passes through a helper or carries a ruling', () => {

@@ -13,7 +13,7 @@ import { wordsOf, everyWord } from './generate/searchWords.js';
 // good's state is told by more than colour, with no new pressed state: forced, its word and the row set heavy;
 // excluded, its word and the name struck through (as today); allowed, its word, plain. Every word as before.
 const CAT_LABELS = {
-  agricultural: 'Agricultural', raw_materials: 'Raw Material', manufactured: 'Manufactured',
+  agricultural: 'Agricultural', raw_materials: 'Raw material', manufactured: 'Manufactured',
   luxury: 'Luxury', services: 'Service', food_processed: 'Processed',
 };
 
@@ -46,7 +46,7 @@ function GoodCard({ good, state, onCycle }) {
   const isForced    = force && !forceExclude;
   const isExcluded  = forceExclude;
 
-  const labelText  = isForced ? ' Forced' : isExcluded ? '✕ Excluded' : '○ Allow';
+  const labelText  = isForced ? '◆ Forced' : isExcluded ? '✕ Excluded' : '○ Allow';
   const cls = isForced ? 'cr-good cr-good--forced' : isExcluded ? 'cr-good cr-good--excluded' : 'cr-good';
 
   return (
@@ -237,7 +237,7 @@ function GoodsPanel({ query = '' } = {}) {
         tier={tier}
       />
 
-      <SectionHeader label="Export Goods" forced={forcedCount} allowed={allowedCount+forcedCount} total={goods.length} isOpen={exportOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,export:!exportOpen})) : setShowExport(v=>!v))}/>
+      <SectionHeader label="Exports" forced={forcedCount} allowed={allowedCount+forcedCount} total={goods.length} isOpen={exportOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,export:!exportOpen})) : setShowExport(v=>!v))}/>
       {exportOpen && (
         <div className="cr-goods-list">
           {sorted.length===0 && search
@@ -247,7 +247,7 @@ function GoodsPanel({ query = '' } = {}) {
         </div>
       )}
 
-      <SectionHeader label="Import Goods" forced={0} allowed={allowedCount+forcedCount} total={goods.length} isOpen={importOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,import:!importOpen})) : setShowImport(v=>!v))}/>
+      <SectionHeader label="Imports" forced={0} allowed={allowedCount+forcedCount} total={goods.length} isOpen={importOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,import:!importOpen})) : setShowImport(v=>!v))}/>
       {importOpen && (
         <div className="cr-goods-list">
           {sorted.length===0 && search

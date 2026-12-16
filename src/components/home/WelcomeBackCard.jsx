@@ -15,27 +15,21 @@
  */
 
 import { useState } from 'react';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 import { useStore } from '../../store/index.js';
 import { flag } from '../../lib/flags.js';
 import { useReturnVisit } from '../../hooks/useReturnVisit.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 import { t } from '../../copy/index.js';
 import { isGuidanceDismissed, markGuidanceDismissed } from '../../lib/guidance.js';
-import { INK, BODY, BORDER, sans, serif_, FS, SP, R, GOLD_DEEP } from '../theme.js';
+import { BORDER, sans, SP, R } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 
 // content-immersion-r2-3: the registered home_welcome_back whisper — the return-
 // visit card now honors (and offers) the unified sf:guidance dismissal.
 const WHISPER_ID = 'home_welcome_back';
 
-export default function WelcomeBackCard({ onOpen, onForge }) {
-  // ABOVE the five early returns below — a hook after one of them is a hook-order bug
-  // the first dismissal would trip.
-  const mobile = useIsMobile();
+export default function WelcomeBackCard({ onOpen }) {
   const tier = useStore(s => s.auth.tier);
-  const displayName = useStore(s => s.auth.displayName);
   const { isReturn, daysSinceLastVisit, lastSettlement } = useReturnVisit();
   const [dismissed, setDismissed] = useState(() => isGuidanceDismissed(WHISPER_ID));
 
@@ -53,12 +47,6 @@ export default function WelcomeBackCard({ onOpen, onForge }) {
     if (typeof onOpen === 'function') onOpen(lastSettlement);
   };
 
-  const handleForge = () => {
-    if (typeof onForge === 'function') onForge();
-  };
-
-  const name = displayName || 'there';
-  const days = Math.max(1, daysSinceLastVisit);
   const settlementName = lastSettlement.name || 'your last settlement';
 
   return (
@@ -73,30 +61,11 @@ export default function WelcomeBackCard({ onOpen, onForge }) {
       <div style={{ padding: SP.lg, position: 'relative' }}>
         <Button
           variant="ghost" size="sm"
-          aria-label="Dismiss the welcome-back card"
           onClick={() => { markGuidanceDismissed(WHISPER_ID); setDismissed(true); }}
           style={{ position: 'absolute', top: SP.sm, right: SP.sm }}
-        />
-        <div style={{
-          fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, letterSpacing: '0.12em',
-          textTransform: 'uppercase', color: GOLD_DEEP,
-        }}>
-          {t('hero.welcomeBack.eyebrow') || 'Welcome back'}
-        </div>
-        <h2 style={{
-          margin: '6px 0 0', fontFamily: serif_, fontWeight: 600,
-          fontSize: FS.xxl, color: INK,
-        }}>
-          {t('hero.welcomeBack.titleTpl', { days: String(days), name }) ||
-            `It's been ${days} days, ${name}.`}
-        </h2>
-        <p style={{
-          margin: `${SP.sm}px 0 0`, fontSize: FS.sm, color: BODY,
-          lineHeight: 1.55, fontFamily: serif_, fontStyle: 'italic',
-        }}>
-          {t('hero.welcomeBack.bodyTpl', { settlementName }) ||
-            `How did your session in ${settlementName} go?`}
-        </p>
+        >
+          Close
+        </Button>
         <div style={{ display: 'flex', gap: SP.sm, marginTop: SP.md, flexWrap: 'wrap' }}>
           <Button
             type="button"
@@ -105,14 +74,6 @@ export default function WelcomeBackCard({ onOpen, onForge }) {
             onClick={handleOpen}
           >
             {t('hero.welcomeBack.openCta', { settlementName }) || `Open ${settlementName}`}
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="md"
-            onClick={handleForge}
-          >
-            {t('hero.welcomeBack.followUp') || 'Forge a follow-up'}
           </Button>
         </div>
       </div>

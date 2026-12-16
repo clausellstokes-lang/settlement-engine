@@ -24,7 +24,7 @@ const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
 });
 const CONTENT_BOUNDARY_OPTIONS=Object.freeze([
   ['human_trafficking','Human trafficking'],
-  ['slavery','Slavery and forced labour'],
+  ['slavery','Slavery and forced labor'],
   ['torture','Torture'],
   ['hard_drugs','Hard-drug trade and use'],
 ]);
@@ -103,7 +103,7 @@ export function StressPanel({config,updateConfig}){
   return<div className="cr-fine">
     <div className="cr-fine-head">
       <div>
-        <p className="sg-label">Settlement Stress</p>
+        <p className="sg-label">Stress</p>
         {!isRandom && <p className="sg-help-line">{`${selected.length} of ${allKeys.length} selected`}</p>}
       </div>
       <div className="cr-fine-tools">
@@ -184,8 +184,8 @@ export function NearbyResourcesPanel({config,updateConfig}){
   return<div className="cr-fine">
     <div className="cr-fine-head">
       <div>
-        <p className="sg-label">Nearby Resources<span className="cr-aside">constrained by {route} access</span></p>
-        {!isRandom && <p className="sg-help-line">{`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected.`}</p>}
+        <p className="sg-label">Nearby resources<span className="cr-aside">limited by the trade route</span></p>
+        {!isRandom && <p className="sg-help-line">{`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected`}</p>}
       </div>
       <div className="cr-fine-tools">
         <Button aria-pressed={isRandom} onClick={toggleRandom} style={crChipStyle(isRandom)}>Random</Button>
@@ -216,7 +216,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
               // RANDOM MODE: all in pool — clearly shown as included/active
               return(
                 <Button key={r.key} disabled
-                  title="In the random pool"
+                  title="May be chosen at random"
                   style={resChipStyle('random')}>
                   {r.name||r.key.replace(/_/g,' ')}
                 </Button>);
@@ -243,8 +243,8 @@ export function NearbyResourcesPanel({config,updateConfig}){
       {/* Legend: each state's word drawn as its chip is (a dashed or a solid line under it, its weight) */}
       {!isRandom && (
         <div className="cr-key">
-          <span className="cr-key-off">Off</span>
-          <span className="cr-key-on">Allow (availability resolved)</span>
+          <span className="cr-key-off">Not included</span>
+          <span className="cr-key-on">Included</span>
           <span className="cr-key-on">Abundant</span>
           <span className="cr-key-on">Depleted</span>
         </div>
@@ -286,11 +286,11 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
 
   const fields=<>
       <div className={sheet?'sg-field cr-wide':undefined} style={sheet?undefined:{marginBottom:12}}>
-        <Lbl>Settlement Name (optional)</Lbl>
-        <input type="text" aria-label="Settlement Name (optional)" maxLength={25} placeholder="Random name" value={config.customName||''} onChange={e=>updateConfig({customName:e.target.value.slice(0,25)})} style={sheet?undefined:{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box',background:config.customName?'#fffbf5':CARD}}/>
+        <Lbl>Name</Lbl>
+        <input type="text" aria-label="Name" maxLength={25} placeholder="Random name" value={config.customName||''} onChange={e=>updateConfig({customName:e.target.value.slice(0,25)})} style={sheet?undefined:{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box',background:config.customName?'#fffbf5':CARD}}/>
         {config.customName&&(sheet
-          ?<p className="sg-help-line">{25-(config.customName||'').length} characters remaining</p>
-          :<div style={{fontSize:FS.xs,color:MUTED,marginTop:3,textAlign:'right'}}>{25-(config.customName||'').length} characters remaining</div>)}
+          ?<p className="sg-help-line">{25-(config.customName||'').length} characters left</p>
+          :<div style={{fontSize:FS.xs,color:MUTED,marginTop:3,textAlign:'right'}}>{25-(config.customName||'').length} characters left</div>)}
       </div>
       {/* §14b — Use custom content toggle (homebrew data layer). Default ON.
           Withheld while the custom content page is closed (src/lib/underDevelopment.js);
@@ -337,9 +337,9 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
           </Sel>
           )}
         </div>
-        <div className={F}><Lbl topic="trade-route">Trade Route</Lbl>
+        <div className={F}><Lbl topic="trade-route">Trade route</Lbl>
           <Sel
-            ariaLabel="Trade Route"
+            ariaLabel="Trade route"
             value={config.tradeRouteAccess}
             onChange={e=>updateConfig({tradeRouteAccess:e.target.value})}>
             <option value="random_trade">Random</option>
@@ -348,12 +348,12 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
             <option value="port">Port</option>
             <option value="crossroads">Crossroads</option>
             <option value="isolated">Isolated</option>
-            <option value="mountain_pass">Mountain Pass</option>
+            <option value="mountain_pass">Mountain pass</option>
           </Sel>
         </div>
         <div className={F}><Lbl topic="terrain">Terrain</Lbl>
           <Sel ariaLabel="Terrain" value={config.terrainOverride||'auto'} onChange={e=>updateConfig({terrainOverride:e.target.value})}>
-            <option value="auto">Auto (from route)</option>
+            <option value="auto">From the trade route</option>
             <option value="plains">Plains / Farmland</option>
             <option value="forest">Forest / Woodland</option>
             <option value="hills">Rolling Hills</option>
@@ -364,7 +364,7 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
           </Sel>
         </div>
       </Cells>
-      {!anonTown&&config.settType==='custom'&&<div className={sheet?'sg-field cr-wide':undefined} style={sheet?undefined:{marginBottom:12}}><Lbl>Custom Population</Lbl><input type="number" aria-label="Custom Population" min={10} value={config.population||1500} onChange={e=>updateConfig({population:Number(e.target.value)})} style={sheet?undefined:{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box'}}/></div>}
+      {!anonTown&&config.settType==='custom'&&<div className={sheet?'sg-field cr-wide':undefined} style={sheet?undefined:{marginBottom:12}}><Lbl>Population</Lbl><input type="number" aria-label="Population" min={10} value={config.population||1500} onChange={e=>updateConfig({population:Number(e.target.value)})} style={sheet?undefined:{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box'}}/></div>}
       <Cells sheet={sheet}>
         <div className={F}><Lbl topic="culture">Cultural tradition</Lbl>
           <Sel ariaLabel="Cultural tradition" value={config.culture||'random_culture'} onChange={e=>updateConfig({culture:e.target.value})}>
@@ -376,9 +376,9 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
           </Sel>
         </div>
         <div className={sheet?`sg-field${config.contentProfile==='custom'?' cr-wide':''}`:undefined} style={sheet?undefined:{gridColumn:config.contentProfile==='custom'?'span 2':'auto'}}>
-          <Lbl>Generated themes</Lbl>
+          <Lbl>Themes</Lbl>
           <Sel
-            ariaLabel="Generated themes"
+            ariaLabel="Themes"
             value={config.contentProfile||'grounded'}
             onChange={e=>{
               const contentProfile=e.target.value;
@@ -396,11 +396,11 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
             <option value="custom">Custom boundaries</option>
           </Sel>
           <p className={sheet?'sg-help-line':undefined} style={sheet?undefined:{fontSize:FS.xxs,color:MUTED,margin:'4px 0 0',lineHeight:1.35}}>
-            Grim permits themes of slavery, trafficking and torture.
+            Grim allows themes of slavery, trafficking and torture.
           </p>
           {config.contentProfile==='custom'&&(
             <fieldset
-              aria-label="Allowed generated themes"
+              aria-label="Themes allowed"
               style={{
                 display:'grid',
                 gridTemplateColumns:'repeat(2,minmax(0,1fr))',
@@ -420,7 +420,7 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
                   <label key={key} htmlFor={inputId} style={{display:'flex',alignItems:'flex-start',gap:6,fontSize:FS.xs,color:BODY,lineHeight:1.3}}>
                     <input
                       id={inputId}
-                      aria-label={`Allow generated ${label.toLowerCase()}`}
+                      aria-label={`Allow ${label.toLowerCase()}`}
                       type="checkbox"
                       checked={boundaries[key]===true}
                       onChange={e=>updateConfig({
@@ -436,7 +436,7 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
           )}
         </div>
         <div className={F}>
-          <Lbl topic="settlement-age">Age</Lbl>
+          <Lbl>Age</Lbl>
           <Sel ariaLabel="Age" value={config.settlementAgeMode||'auto'} onChange={e=>updateConfig({settlementAgeMode:e.target.value})}>
             <option value="auto">Random</option>
             <option value="new">Newly founded</option>
@@ -455,17 +455,17 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
           )}
         </div>
         <div className={F}>
-          <Lbl topic="monster-threat">Regional Threat</Lbl>
-          <Sel ariaLabel="Regional Threat" value={config.monsterThreat||'random_threat'} onChange={e=>updateConfig({monsterThreat:e.target.value})}>
+          <Lbl topic="monster-threat">Regional threat</Lbl>
+          <Sel ariaLabel="Regional threat" value={config.monsterThreat||'random_threat'} onChange={e=>updateConfig({monsterThreat:e.target.value})}>
             <option value="random_threat">Random</option>
-            <option value="heartland">Safe Heartland</option>
-            <option value="frontier">Active Frontier</option>
-            <option value="plagued">Embattled Region</option>
+            <option value="heartland">Safe heartland</option>
+            <option value="frontier">Active frontier</option>
+            <option value="plagued">Embattled region</option>
           </Sel>
         </div>
         <div className={F}>
-          <Lbl topic="magic-level">Magic in the World?</Lbl>
-          <Sel ariaLabel="Magic in the World" value={config.magicExists===false?'no':'yes'}
+          <Lbl topic="magic-level">Magic in the world?</Lbl>
+          <Sel ariaLabel="Magic in the world" value={config.magicExists===false?'no':'yes'}
             onChange={e=>{
               const noMagicNow = e.target.value==='no';
               updateConfig({
@@ -473,9 +473,9 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
                 ...(noMagicNow ? {priorityMagic:0} : {priorityMagic: Math.max(5, config.priorityMagic||50)}),
               });
             }}>
-            <option value="yes">Yes. Magic exists</option>
-            {/* On the sheet no ring is printed (the sample's ruling (2)); today's path keeps it. */}
-            <option value="no">{sheet?'No. Historical mode':'○ No. Historical mode'}</option>
+            <option value="yes">Yes</option>
+            {/* The two answers are plain (STRICT C, row B35): what "No" means is its note's. */}
+            <option value="no">No</option>
           </Sel>
         </div>
       </Cells>
@@ -489,7 +489,7 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
             showFineTune=false. */}
       {showFineTune && (<Wide sheet={sheet}>
         <div style={{marginTop:10}}>
-          <Disclosure title="Fine-tune: resources and stress" hint="Optional" sheet={sheet}>
+          <Disclosure title="Resources and stress" sheet={sheet}>
             <NearbyResourcesPanel config={config} updateConfig={updateConfig}/>
             <div style={{marginTop:6}}><StressPanel config={config} updateConfig={updateConfig}/></div>
           </Disclosure>

@@ -154,8 +154,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
   );
   return (
     <section className="cr-section" aria-labelledby="cr-character">
-      <h2 id="cr-character">Character</h2>
-      <p className="sg-help-line">Archetype</p>
+      <h2 id="cr-character">Archetype</h2>
       {advanced && (
         <div className="cr-groupbox">
           <div className="cr-chips">

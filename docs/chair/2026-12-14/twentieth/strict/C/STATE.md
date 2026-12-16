@@ -8,10 +8,12 @@ matched), all on `lane/chair-2026-11-08`.
 
 ## WHERE IT STANDS
 
-1. THE TABLE: `TABLE.md` beside this file, 175 rows (KEPT 75, REWRITTEN 73, GONE 14, HELD 9, ANOTHER'S 3, NOT
-   REACHED 1). Pushed with this file. Its second pen (section G) is being read; its marks are answered in the table
-   before the build.
-2. THE BUILD: not begun at this push.
+1. THE TABLE: `TABLE.md` beside this file, 175 rows (KEPT 74, REWRITTEN 73, GONE 14, HELD 10, ANOTHER'S 3, NOT
+   REACHED 1). Pushed at `c2644c7c`. Its second pen read it (52 marks; 25 taken, the rest answered in the table).
+2. THE BUILD: every REWRITTEN and GONE row built, no HELD or ANOTHER'S row touched; the pins moved with their strings
+   (below). The app's own words 1,795 before, 1,728 after. Pictures for the chair's look beside this file:
+   `create-visitor-1440.jpg`, `create-visitor-390.jpg`, `create-member-1440.jpg`, `create-basic-1440.jpg`,
+   `create-basic-390.jpg`, `create-advanced-1440.jpg` (the e2e build, the site's own faces).
 
 ## HOW THE SURFACE WAS READ
 
@@ -24,23 +26,81 @@ full count); Basic at 1,440 and 390; Advanced folded and unfolded at 1,440; the 
 
 ## TO FIX AFTERWARDS (reds that are not this seat's)
 
-(none met yet)
+Red on the base `eafdbfab` itself (run in a worktree of the base, the same named files, 2026-12-16 05:04 UTC), and
+red the same way on the build; left, by name (the count of red cases):
+- `tests/architecture/powerKindNameReads.test.js` (1)
+- `tests/build/engineServiceStoreParity.test.js` (4)
+- `tests/components/arrowHeader.test.jsx` (1)
+- `tests/components/createFirstScreen.guards.test.jsx` (12)
+- `tests/components/dossierPhoneFloorAllViews.test.jsx` (2)
+- `tests/components/forcedHouseNotes.test.jsx` (1)
+- `tests/components/libraryLedgerPhone.test.jsx` (1)
+- `tests/components/phoneChromeFloor.census.test.js` (3)
+- `tests/copy/voiceMechanics.test.js` (2)
+- `tests/design/deepCraftKillList.test.js` (4)
+- `tests/design/galleryListGuards.test.jsx` (15)
+- `tests/domain/voices/voicePlan.test.js` (1)
+- `tests/generators/bar4ScenePresumption.test.js` (1)
+- `tests/generators/institutionBudgetPromise.test.js` (1)
+- `tests/generators/pipelinePinnedMode.test.js` (3)
+- `tests/generators/x46NpcBand.test.js` (1)
+- `tests/lint/negativeAssertionAnchor.walker.test.js` (1)
+- `tests/lint/rawButtonBaseline.test.js` (1)
+- `tests/lint/siteCoherenceRatchet.test.js` (1)
+- `tests/lint/tuningRegister.walker.test.js` (6)
+- `tests/pdf/restoredSubsections.test.js` (1)
+- `tests/pdf/tailExportsPdf2Batch2.test.jsx` (1)
+- `tests/property/editCorpusRatchet.test.js` (4)
+- `tests/property/espionageDormancyFence.test.js` (1)
+- `tests/property/generatorGoldenMaster.test.js` (1)
+- `tests/ui/homeLanding.test.jsx` (1)
+
+`npm run check:tail` stops at its third step on the base as on the build: `validate:packets`
+(`scripts/implementation-packets.mjs`: DA-A4's symbols in `settlement/VersionsTab.jsx`, EM-D0c's in
+`primitives/BottomSheet.jsx`, files this seat never touched). Its later steps run by name on the build: `npm run lint`
+exit 0; `npm run typecheck:ratchet` exit 0.
+
+On `createFirstScreen.guards.test.jsx` the twelve are the landing's own strip (`FoundingWorlds.jsx`: its act cases and
+its two stored markups) and the visitor's census, which lacks the chair's "Pricing" link; this seat moved its own
+words in the file (the visitor's "Sign in", "Open {name}") and left those reds as they were.
 
 ## SIGNED BY THE SEAT (N-96)
 
-(none yet)
+- `tests/components/createBasicCensus.test.jsx`: 37 controls -> 36, 43 unfolded -> 42, seven "?" marks -> six:
+  the one row taken out is Age's "?" (TABLE N9).
+- `tests/components/createBasicCensus.expected.json`, `createAdvancedCensus.expected.json`: the "Help: Age" control
+  row taken out (2 and 4 rows), N9.
+- `tests/components/publicChromeFloor.census.test.js`: WelcomeBackCard's chrome sites 1 -> 0 and the walk's
+  anti-vacuity floor 10 -> 9: the one site is the card's small head, gone with its word (TABLE M8).
+- (b), a choice between two honest readings: the terrains' capitals left as they stand (B21), since the Gallery's
+  filters must print the same words; F15's control drawn as the shared Button in its ghost face, underlined, at the
+  floor's 14 px token, so the first screen's floor guard (`createFirstFloor.test.js`) holds.
 
 ## FOR THE OWNER'S SIGNING (pins moved with their strings, old beside new)
 
-(written at the build)
+Every string pin moved in the build's commit, red first by the run of the named tests on the build before the move
+(135 cases red in 25 files, all of them this seat's strings), green after. Old beside new is the table's own two
+columns; the files moved:
+- THE STORED RENDERS OF WORDS, moved by hand, word for word, no other byte: `tests/components/helpPopoverName.base.json`
+  (the notes' bodies N3 to N7, the title's div gone N2, the link's word N10, three spoken names B18 B32 B34);
+  `tests/components/createBasicCensus.expected.json` and `createAdvancedCensus.expected.json` (every control's name and
+  choices as the table's rows say). Kept stop 16 (2) names "a golden": these three are listed here for that reason.
+- THE CASES: `createBasicCensus`, `createFormFrame`, `createHeadersOnPlates`, `createFirstScreen.guards`,
+  `createFirstOneControl`, `layeredConfigurationPanel`, `sectionSearch`, `toggleGridBulkControls`, `helpPopoverName`,
+  `wizardCloseout` (.js and .jsx), `customContentDrawCloseout`, `characterPresetCard`, `customPopulationNoCap`,
+  `forcedHouseHelp`, `forcedHouseNotes`, `generateWizardFocus`, `placeInRegionCard`, `generatorPresentationTranslation`,
+  `publicChromeFloor.census` (under tests/components); `tests/ui/wizardBackOrigin.test.jsx`.
+- THE BROWSER CASES (not run here; their selectors follow the words): `e2e/change-settings-line.spec.js`,
+  `create-search-echo.spec.js`, `create-search-held.spec.js` with `e2e/fixtures/createSearchHeldRest.json`,
+  `engine-remote-flagged.spec.js`, `signin-one-container.spec.js`.
 
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/strict-c-2026-12-16` and stand at its tip; read the seating message, COMMON, the two
    prompts, then this file and `TABLE.md`.
-2. If the table's "THE SECOND PEN" section has no answers: run one read-only helper over the table with sections C
-   and E of START-STRICT-PASS, answer each mark in the table (taken, or kept with a reason).
-3. Build the rows marked REWRITTEN and GONE (never HELD, never ANOTHER'S), file by file: the strings in
+2. The second pen is done and answered. The build is pushed (see the lane's tip): what is left is the chair's rulings
+   on the HELD and ANOTHER'S rows and the questions at the table's foot; build a row only on its ruling.
+3. (Done; kept for the record.) Build the rows marked REWRITTEN and GONE (never HELD, never ANOTHER'S), file by file: the strings in
    `src/copy/en.js` (only the keys named in the table), `src/lib/seo.js` (generate), `HomeHero.jsx`,
    `home/WelcomeBackCard.jsx`, `generate/FoundingWorldsCards.jsx`, `GenerateWizard.jsx`, `ConfigurationPanel.jsx`,
    `compendium/HelpPopover.jsx`, `generate/LayeredConfigurationPanel.jsx`, `generate/CharacterPresetCard.jsx`,
