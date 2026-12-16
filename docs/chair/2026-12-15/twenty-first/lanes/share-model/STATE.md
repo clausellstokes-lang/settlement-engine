@@ -6,7 +6,9 @@ Seated 2026-12-16 by the twenty-first chair (security class). Base `828f17825372
 
 - S0, the drawing: pushed at `dd5146587387f8901cc4f8b7423e9b81ee23c55e` (24 pictures in `drawing/`). S0 ruled by the chair's message of 09:56 UTC.
 - S1, the database half: migration `supabase/migrations/222_share_one_way.sql` and `tests/security/shareOneWay.pglite.test.js` (G1 to G9).
-  STOPPED on the fixtures named below; the chair's word is asked.
+  First push `62268e6a`, read whole by the chair: one cure ordered by message (10:35 UTC), built in the second push: players'
+  links are one namespace (G4, against any account), and a publish raises a collision no new public slug cures.
+  HELD after the second push, as ordered; the four fixtures below still wait on the chair's word.
 - The TABLE of the share panel's words: not begun (after S1).
 - S2, the page half: not begun (after S1 is accepted and the TABLE is ruled).
 
@@ -15,6 +17,17 @@ Seated 2026-12-16 by the twenty-first chair (security class). Base `828f17825372
 - Red first on the base (222 moved out of the tree): 13 failed, 2 passed of 15 (G8, which compares the base with itself, and a positive control).
 - With 222: 15 of 15 passed. With the three censuses it touches (`hostedDefaultGrants`, `migrationSearchPathPin`, `serverOwnedColumns`): 89 of 89 passed.
 - Plants, each in 222, each taken out with the file's sha256 shown equal, each red on its guarantee: G1 the constraint made `true`; G2 a minted players' link reusing the Gallery address; G3 Stop sharing leaving the parked link; G4 publish ending the link instead of parking it; G5 a switch deleting the readers' phrases; G6 the voter's own-row read rule without the Public test; G7 markup counted; G8 a write changing a served field; G9 a switch clearing the import switch.
+
+## THE CURE OF THE SECOND PUSH (G4, against any account)
+
+- `settlement_link_slugs` (slug primary key, the settlement it belongs to) and the trigger `_settlement_link_namespace` on every write
+  of either link column: a slug one row holds is held by no other, in either column; a row moves its own slug freely. Publish's mint
+  loop retries only a taken public slug and raises any other collision.
+- Four cases in `shareOneWay` under "G4, against any account", red on `62268e6a`'s 222 and green on the cure (19 of 19). The publish
+  case runs in a child process (`shareOneWayPublishCollision.child.mjs`) the test bounds at 60 seconds, since PGlite honours no
+  statement timeout; on `62268e6a` it did not end.
+- The security folder with the cure: red only in the fifteen files of the four fixtures below, `migrationSequenceAll` (the join's
+  gap) and two that read `src` alone (`houseDescReadCensus`, `playerFilesAtRest`), which 222 does not touch.
 
 ## RED ELSEWHERE BECAUSE OF 222 (the STOP)
 
@@ -40,7 +53,7 @@ Public is `is_public`; Private link is not Public with `unlisted_slug`; not shar
 
 ## SIGNED BY THE SEAT (N-96)
 
-- `tests/security/functionGrantClasses.js`: + 6 rows, each by the grants 222 states (ANYONE 3, USER 1, NOBODY 1, TRIGGER 1), and its header's line.
+- `tests/security/functionGrantClasses.js`: + 7 rows, each by the grants 222 states (ANYONE 3, USER 1, NOBODY 1, TRIGGER 2), and its header's line.
 - `tests/security/serverOwnedColumns.pglite.test.js`: + 2 rows, `parked_unlisted_slug` and `gallery_summary`, OWNER (as `unlisted_slug` and `gallery_description`).
 - `tests/lint/.migration-searchpath-baseline.json`: - 2 entries (`delete_gallery_comment`, `unpublish_settlement`): 222 re-creates both with the pinned search path; the baseline only shrinks.
 
@@ -51,7 +64,7 @@ Public is `is_public`; Private link is not Public with `unlisted_slug`; not shar
 ## RESUME PLAN (a successor on another account starts here alone)
 
 1. Fetch `lane/share-model-2026-12-16` and the record; read COMMON, the seating message in `seats/`, this file and the chair's entries newer than 2026-12-16 09:56 UTC naming SHARE MODEL.
-2. If the chair has given leave for the four fixtures: re-aim each as the cure above says, run the fifteen files by name and `shareOneWay` again, push.
+2. Hold until the chair's word on the second push. If the chair has given leave for the four fixtures: re-aim each as the cure above says, run the fifteen files by name and `shareOneWay` again, push.
 3. Then the TABLE of the share panel's words (the chair's 09:56 message, point 4), pushed beside this file; stop for the chair's word.
 4. Then S2 upon the merge and the Community commit the chair names: the panel (three choices, the ruled words, the look of point 3), the Actions line "Edit share", the card's four lines, the Summary read, "private link" everywhere.
 5. Scratch, never pushed: the drawing's build is reproduced by editing `ShareToGallery.jsx`, `NextActionRail.jsx`, `editModeVerbs.jsx` and `SettlementDetail.jsx` in a scratch worktree and driving `vite --mode e2e` with the mock sign-in (`settlement_mock_auth`).

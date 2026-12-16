@@ -18,7 +18,8 @@
 -- opens the public page and nothing more: get_private_link_target(slug) answers the public slug of a
 -- Public settlement whose parked link it is, and nothing else (G4). Made Private link again, the parked
 -- link comes back as the players' link, so the players' bookmarks still work. Stop sharing ends both
--- (G3). The Gallery address is never a players' link (G2).
+-- (G3). The Gallery address is never a players' link (G2). Players' links are one namespace: a slug that
+-- any row holds in either column is held by no other row, on every write path (G4, against any account).
 --
 -- NOTHING IS DELETED (G5). No function here deletes a comment, a reply, a like, a comment's like, a
 -- reaction, a pin, a view or the view count, and none clears a share choice other than the one switched
@@ -41,10 +42,12 @@
 -- unpublish_settlement (059's body, and the parked link ended), share_settlement_unlisted and
 -- revoke_settlement_unlisted (209's bodies, one way at a time), delete_gallery_comment (059's body, and
 -- the settlement Public). New: stop_sharing_settlement, get_private_link_target, get_gallery_summaries,
--- _gallery_visible_length, _gallery_text_limits.
+-- _gallery_visible_length, _gallery_text_limits, _settlement_is_public, _settlement_link_namespace; the
+-- table settlement_link_slugs.
 --
--- ROLLBACK (by hand, in this order): drop trigger trg_gallery_text_limits on public.settlements; drop the
--- six new functions; re-run the bodies of 105, 059, 209 named above and the read rules of 019, 145 and
+-- ROLLBACK (by hand, in this order): drop trigger trg_gallery_text_limits on public.settlements; drop trigger
+-- trg_settlement_link_namespace on public.settlements; drop table public.settlement_link_slugs; drop the
+-- seven new functions; re-run the bodies of 105, 059, 209 named above and the read rules of 019, 145 and
 -- 218; update public.settlements set unlisted_slug = parked_unlisted_slug, visibility = 'unlisted'
 -- where parked_unlisted_slug is not null; alter table public.settlements drop constraint
 -- settlements_one_way, drop column parked_unlisted_slug, drop column gallery_summary.
@@ -65,6 +68,57 @@ update public.settlements
 alter table public.settlements drop constraint if exists settlements_one_way;
 alter table public.settlements
   add constraint settlements_one_way check (not (is_public and unlisted_slug is not null));
+
+-- ── 2b. one namespace for players' links: a slug held by one row, in either column, is held by no other ──
+-- Every slug a row holds as unlisted_slug or parked_unlisted_slug takes its place in this table, keyed by the
+-- slug alone, on every write to either column (the owner's own write and the server's functions alike). Its
+-- primary key serialises two writers of one slug: the second finds the first's place and is refused. A row
+-- moving its own slug between its two columns keeps its place.
+create table if not exists public.settlement_link_slugs (
+  slug text primary key,
+  settlement_id uuid not null references public.settlements(id) on delete cascade
+);
+alter table public.settlement_link_slugs enable row level security;
+revoke all on public.settlement_link_slugs from public, anon, authenticated;
+create index if not exists settlement_link_slugs_settlement_idx on public.settlement_link_slugs (settlement_id);
+
+insert into public.settlement_link_slugs (slug, settlement_id)
+  select x.slug, x.id
+    from (select unlisted_slug as slug, id from public.settlements where unlisted_slug is not null
+          union all
+          select parked_unlisted_slug, id from public.settlements where parked_unlisted_slug is not null) x
+  on conflict (slug) do nothing;
+
+create or replace function public._settlement_link_namespace()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  s text;
+begin
+  delete from public.settlement_link_slugs l
+   where l.settlement_id = new.id
+     and l.slug is distinct from new.unlisted_slug
+     and l.slug is distinct from new.parked_unlisted_slug;
+  foreach s in array array_remove(array[new.unlisted_slug, new.parked_unlisted_slug], null) loop
+    insert into public.settlement_link_slugs (slug, settlement_id) values (s, new.id)
+      on conflict (slug) do nothing;
+    if exists (select 1 from public.settlement_link_slugs l where l.slug = s and l.settlement_id <> new.id) then
+      raise exception 'This link belongs to another settlement'
+        using errcode = '23505', constraint = 'settlement_link_slugs_pkey';
+    end if;
+  end loop;
+  return null;
+end;
+$$;
+revoke all on function public._settlement_link_namespace() from public, anon, authenticated;
+
+drop trigger if exists trg_settlement_link_namespace on public.settlements;
+create trigger trg_settlement_link_namespace
+  after insert or update of unlisted_slug, parked_unlisted_slug on public.settlements
+  for each row execute function public._settlement_link_namespace();
 
 -- ── 3. the two limits, by visible count, on every write ────────────────────────────────────────────
 create or replace function public._gallery_visible_length(t text)
@@ -115,6 +169,7 @@ declare
   existing_slug text;
   new_slug      text;
   state         jsonb;
+  taken         text;
 begin
   if auth.uid() is null then raise exception 'not authenticated'; end if;
   -- Trust-boundary gate (059): a banned/disabled/soft-deleted account cannot
@@ -159,7 +214,9 @@ begin
         existing_slug := new_slug;
         exit;
       exception when unique_violation then
-        -- spin until we get one
+        -- 222: only a taken public slug is cured by a new one; any other collision is raised, never looped on
+        get stacked diagnostics taken = constraint_name;
+        if taken is distinct from 'settlements_public_slug_unique' then raise; end if;
       end;
     end loop;
   else

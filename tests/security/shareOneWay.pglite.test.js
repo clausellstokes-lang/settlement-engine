@@ -6,7 +6,9 @@
  *   G2  the Gallery address never leads to the players' page, before or after any switch.
  *   G3  after Stop sharing neither address opens it.
  *   G4  the private link of a Public settlement opens the public page and nothing more; made Private link again, the
- *       same link opens the players' page.
+ *       same link opens the players' page. Against any account: players' links are one namespace, so no other row takes
+ *       a live or a parked link through either column, and a publish facing a collision no new public slug cures ends
+ *       with an error.
  *   G5  no share change deletes a comment, a like, a comment's like, a reader's phrase, a view or the view count.
  *   G6  while not Public, every read of those serves none of them and every write of them is refused.
  *   G7  the Summary (160) and the Description (4,000 visible: markup does not count) on every write path; a row holding
@@ -16,6 +18,8 @@
  *       under the same choices as before it.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
 import { chainDb } from './migrationChainPglite.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -24,6 +28,7 @@ const OWNER = '00000000-0000-0000-0000-000000002220';
 const READER = '00000000-0000-0000-0000-000000002221';
 const S = '00000000-0000-0000-0000-00000000222a';
 const LEGACY = '00000000-0000-0000-0000-00000000222b';
+const THEIRS = '00000000-0000-0000-0000-00000000222d'; // another account's own settlement
 const TOWN = {
   name: 'Share Ford', tier: 'town',
   npcs: [
@@ -51,6 +56,7 @@ async function boot(through) {
   await q(`update public.profiles set external_name = 'FordMaker' where id = $1`, [OWNER]);
   await q(`insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, 'Share Ford', 'town', $3::jsonb)`,
     [S, OWNER, JSON.stringify(TOWN)]);
+  await q(`insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, 'Their Ford', 'town', '{}'::jsonb)`, [THEIRS, READER]);
   const as = async (role, uid, fn) => {
     await db.exec(`set test.uid = '${uid}'`);
     await db.exec(`set role ${role}`);
@@ -167,6 +173,56 @@ describe('222 on the whole chain', () => {
     expect((await w.playersPage(link))?.id).toBe(S);
     await w.q('update public.settlements set party_live = false where id = $1', [S]);
     await w.stop();
+  });
+
+  describe('G4, against any account: players\' links are one namespace', () => {
+    const theirs = (col, v) => w.tryIt(() => w.reader(col === 'unlisted_slug'
+      ? "update public.settlements set unlisted_slug = $2, visibility = 'unlisted' where id = $1"
+      : `update public.settlements set ${col} = $2 where id = $1`, [THEIRS, v]));
+    const theirRow = async () => (await w.q('select unlisted_slug, parked_unlisted_slug from public.settlements where id = $1', [THEIRS]))[0];
+
+    it('a parked link is taken by no other account through either column, and it still opens the public page, then the players\' page', async () => {
+      const link = await w.linkUp();
+      const pub = await w.publish();
+      expect(String((await theirs('unlisted_slug', link))?.message)).toMatch(/another settlement|unique|duplicate/i);
+      expect(String((await theirs('parked_unlisted_slug', link))?.message)).toMatch(/another settlement|unique|duplicate/i);
+      expect(await theirRow()).toEqual({ unlisted_slug: null, parked_unlisted_slug: null });
+      expect(await w.target(link)).toBe(pub);
+      expect(await w.playersPage(link)).toBeNull();
+      expect(await w.linkUp(), 'back to Private link: the same link').toBe(link);
+      expect((await w.playersPage(link))?.id).toBe(S);
+      await w.stop();
+    });
+
+    it('a live link is taken by no other account through either column, and it is parked and served as before', async () => {
+      const link = await w.linkUp();
+      expect(String((await theirs('parked_unlisted_slug', link))?.message)).toMatch(/another settlement|unique|duplicate/i);
+      expect(String((await theirs('unlisted_slug', link))?.message)).toMatch(/another settlement|unique|duplicate/i);
+      expect(await theirRow()).toEqual({ unlisted_slug: null, parked_unlisted_slug: null });
+      expect((await w.playersPage(link))?.id).toBe(S);
+      const pub = await w.publish();
+      expect(await w.target(link)).toBe(pub);
+      expect(await w.linkUp()).toBe(link);
+      expect((await w.playersPage(link))?.id).toBe(S);
+      await w.stop();
+    });
+
+    it('a row moves its own link between its two columns, and a stopped link is free again', async () => {
+      const link = await w.linkUp();
+      await w.publish();
+      expect(await w.linkUp()).toBe(link);
+      await w.stop();
+      expect(await theirs('unlisted_slug', link), 'an ended link holds no place').toBeNull();
+      await w.q("update public.settlements set unlisted_slug = null, visibility = 'public' where id = $1", [THEIRS]);
+    });
+
+    it('a publish facing a collision no new public slug cures ends with an error', () => {
+      const child = spawnSync(process.execPath, [resolve(process.cwd(), 'tests/security/shareOneWayPublishCollision.child.mjs')],
+        { encoding: 'utf8', timeout: 60_000 });
+      expect(child.signal, 'the publish ended').toBeNull();
+      const out = JSON.parse(String(child.stdout).trim().split('\n').pop() || '{}');
+      expect(out).toMatchObject({ ended: true, code: '23505' });
+    }, 90_000);
   });
 
   describe('the community of a settlement (G5, G6)', () => {

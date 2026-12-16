@@ -54,8 +54,8 @@
  * get_gallery_summaries(text[]) and _settlement_is_public(uuid) ANYONE (granted to anon and authenticated by name: an open
  * link, a Gallery card and the community's own-row rules read them); stop_sharing_settlement(uuid) USER
  * (granted to authenticated by name, revoked from public and anon); _gallery_visible_length(text) NOBODY (revoked from
- * public, anon and authenticated; it runs only inside the definer trigger); _gallery_text_limits() TRIGGER. ANYONE +3,
- * USER +1, NOBODY +1, TRIGGER +1.
+ * public, anon and authenticated; it runs only inside the definer trigger); _gallery_text_limits() and
+ * _settlement_link_namespace() TRIGGER. ANYONE +3, USER +1, NOBODY +1, TRIGGER +2.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -189,6 +189,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_seat_holder_last_active(uuid)": 'SERVER',
   "_seat_stewardship_dial(text,integer)": 'SERVER',
   "_settlement_is_public(uuid)": 'ANYONE',
+  "_settlement_link_namespace()": 'TRIGGER',
   "_surveyor_byok_secret()": 'NOBODY',
   "_trunc_unit(text)": 'NOBODY',
   "account_is_active(uuid)": 'USER',
