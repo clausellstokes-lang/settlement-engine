@@ -566,7 +566,6 @@ export const en = Object.freeze({
   pricing: {
     eyebrow:      'Plans',
     pageTitle:    'Pricing',
-    pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
     // W-DOC reconcile: "only the Narrative Layer" was a stale claim once the
     // Surveyor workshop shipped — evolved to the schema-wall promise (every AI
     // feature reads and proposes; only the deterministic engine writes canon).
@@ -669,7 +668,6 @@ export const en = Object.freeze({
     // storage/saves line stays present but as a SECONDARY bullet. The
     // Wanderer variant explicitly states full-size generation is free.
     variant: {
-      pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
       tiers: {
         wanderer: {
           tagline:  'Forge any size from thorpe to metropolis, free. See if a campaign takes root.',
@@ -682,7 +680,7 @@ export const en = Object.freeze({
           ],
         },
         cartographer: {
-          tagline:  'Generate a town in seconds, then run the region for years.',
+          tagline:  'Forge a settlement, then run the region for years.',
           features: [
             'Advance time and the region runs for years',
             'The self-ending war layer: sieges, coalitions, conquest',

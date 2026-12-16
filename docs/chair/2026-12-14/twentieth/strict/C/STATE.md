@@ -126,6 +126,25 @@ walk's words: this lane's "Founding settlements" and "Open {name}", the merge's 
 in the case). Red on the fifth merge itself, not this lane's: `tests/ui/wizardBackOrigin.test.jsx` > "null origin
 renders the instant/Create-landing surface" ("Designer mode" not found under its mocked hero): TO FIX AFTERWARDS.
 
+## (d) THE CHAIR'S RULING OF 06:52 UTC: STRICT B 1's ROWS 5 AND 20, BUILT ON IT
+
+It reached this seat after (c)'s push, so it stands as the commit on top of the merge.
+- B row 5, the deck: `pricing.pageSubtitle` and `pricing.variant.pageSubtitle` ("Generate a town in seconds. Then run
+  the region for years.") GONE from `src/copy/en.js`; `PricingPage.jsx` prints no deck (its `sg-deck` paragraph, the
+  `pageSubtitle` choice, and the two imports only it used, removed).
+- B row 20: `pricing.variant.tiers.cartographer.tagline` "Generate a town in seconds, then run the region for years."
+  -> "Forge a settlement, then run the region for years."; its mark kept, `pricing/closedLines.js` keyed by the new words.
+- Red first (five cases red on the move, green after). Pins, old beside new: `tests/components/sellingDoors.test.jsx`
+  (the marked line); `tests/components/sellingDoorsPricingPage.test.jsx` (the deck's two marked-line checks -> "no
+  `.sg-deck`"); `tests/copy/pricingP9.test.js` ("the variant page subtitle is the simulation thesis" -> "the pricing
+  page prints no deck under either flag"); `tests/ui/pricingPageVariant.test.jsx` (the subtitle's 'run the region for
+  years' -> no deck; flag on, the tagline still names the region).
+- `tests/lint/appVoice.register.json`, FOR THE CHAIR'S SIGNATURE: rows 20 -> 17, lines 21 -> 17 (the three
+  "Generate a town in seconds" rows gone: closedLines.js 1, en.js deck 2, en.js tagline 1). Its CEILING constants
+  (21 rows, 22 lines) left as they stand; the walker is green.
+- Met in the run, red on `e2410d99` itself, not this lane's: `tests/lint/sovereigntyLightingContract.walker.test.js`
+  (two cases: the estate's file count, the each-family park debt). TO FIX AFTERWARDS.
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/strict-c-2026-12-16` and stand at its tip; read the seating message, COMMON, the two

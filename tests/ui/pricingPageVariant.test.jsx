@@ -45,13 +45,13 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 describe('PricingPage — A/B copy variant', () => {
-  it('flag OFF renders the default tier framing under the unified subtitle', async () => {
+  it('flag OFF renders the default tier framing, with no deck (STRICT B row 5, the chair 06:52 UTC 2026-12-16)', async () => {
     setFlagOverride('pricingSimulationCopy', false); // explicit — the default is now ON
     const PricingPage = (await import('../../src/components/PricingPage.jsx')).default;
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const text = container.textContent.toLowerCase();
-    // Both flag states now lead with the one simulation-led subtitle.
-    expect(text).toContain('run the region for years');
+    // The deck is gone under both flags (STRICT B row 5).
+    expect(container.querySelector('.sg-deck')).toBeNull();
     // Flag OFF keeps the default tier feature framing. RE-CAST (SITE-PAGE PRICING 4, 2026-12-08):
     // the default card's "Unlimited saves" is now the ladder's "Library saves" cell, which prints
     // under both flags and so tells them apart no more; the default framing is read from a default
@@ -72,7 +72,8 @@ describe('PricingPage — A/B copy variant', () => {
     const PricingPage = (await import('../../src/components/PricingPage.jsx')).default;
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const text = container.textContent;
-    // The simulation-led subtitle.
+    // No deck (STRICT B row 5); the Cartographer's variant tagline (row 20) still names the region.
+    expect(container.querySelector('.sg-deck')).toBeNull();
     expect(text.toLowerCase()).toContain('run the region for years');
     // The Cartographer feature list names the simulation.
     expect(text.toLowerCase()).toMatch(/advance time|war layer|pantheon|self-ending/);
