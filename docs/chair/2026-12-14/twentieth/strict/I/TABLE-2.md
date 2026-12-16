@@ -105,3 +105,28 @@ merged. The chair names each when it lands.
 | 18 | held | none |
 | 19, 20, 21 | as drafted; row 21's exact words from the field at the build | B1 |
 | (w4) | "Founding settlements" to "Sample settlements": the Guide quotes neither; no row moves | none |
+
+## Part 5: B1 as built on the ninth merge (`6dcff43a`), and the rows the chair's order of 13:03 UTC adds
+
+BUILT: rows 4, 7, 10, 11, 13, 19, 20 and 21, each as part 4 rules it. Row 21's words are the field's own
+(`AccountModelPreferenceField.jsx`: the label "AI model", the button "Save"): "Data and privacy / Choose your "AI
+model", then press "Save"." ("narration uses" left out: not proved from the field). Row 7 stands as its own group after
+the dossier's four, as the page draws it (`OutputContainer.jsx` COMMUNITY_GROUP, apart from TAB_GROUPS).
+WAITING, named with the file that will print their words: row 3 ("Save to library": `SaveToLibraryButton.jsx` prints
+"Save to Library"; the rail's save line) and row 8 ("Edit share": no file prints it yet; the share panel's lane).
+STOPPED, to the chair: row 16. The code differs from the ruled line: a maker cannot pick on their own settlement
+(`ReadersSay.jsx`: the picks are offered to a signed-in reader who is not the maker, under "Add yours"); and whether a
+reader holds one pick or several is decided by the server's toggle, which I do not read, so "you can pick one" is not
+proved. Offered: "Readers say / On a Gallery settlement, the phrases its readers picked most. Signed in, press "Add
+yours" to pick." Not built.
+Row 1 RE-RULED (13:03 UTC) and moved to B2: Open "Create" and press "Forge a settlement". Without an account, you can
+forge one town a day. Built once the signed-out Create prints that limit (the tenth merge).
+
+The Guide searched whole for a line that says or implies more than one forge a day without an account (the order's
+point 4): none says it; three touch it, each for the chair's ruling, none built.
+
+| # | Line as it stands | Why | Offered |
+|---|---|---|---|
+| 25 | No account is needed until you save. (the first section's opening) | read beside step 1 it can read as unbounded forging signed out | KEEP once row 1 lands: step 1 then states the limit, and the line stays true (saving is the first act that needs an account) |
+| 26 | Create / Forge a settlement in Basic or Advanced. (Find each page) | "Basic" and "Advanced" are signed in alone; signed out, one town a day | Create / Forge a settlement. Signed in, choose Basic or Advanced. |
+| 27 | Forced institutions stay, and excluded ones stay out, when the settlement is forged again. | the designer is signed in alone; no signed-out reroll is implied | KEEP (checked) |

@@ -195,7 +195,13 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Pending edits': 'src/components/library/LibraryToolbar.jsx',
   'Has neighbors': 'src/components/library/LibraryToolbar.jsx',
   'In crisis': 'src/components/library/LibraryToolbar.jsx',
-  'Actions': 'src/components/settlements/SettlementCard.jsx',
+  // The Library card's menu, and the rail's actions on a settlement's page (a Gallery settlement's among them).
+  'Actions': ['src/components/settlements/SettlementCard.jsx', 'src/components/organic/DossierRail.jsx'],
+  'Top': 'src/components/organic/SectionList.jsx',
+  'Import': 'src/components/gallery/GalleryDetail.jsx',
+  'Like': 'src/components/gallery/GalleryDetail.jsx',
+  'AI model': 'src/components/account/AccountModelPreferenceField.jsx',
+  'Save': 'src/components/account/AccountModelPreferenceField.jsx',
   'Canonize': 'src/components/settlements/SettlementCard.jsx',
   'Books and export': 'src/components/settlements/CampaignFolder.jsx',
   'Import notes': 'src/components/settlements/CampaignFolder.jsx',
@@ -422,7 +428,14 @@ function Reference() {
         : <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
       ['Feedback & support', 'Send the team a note or a question, from the footer.'],
     ]},
-    ...DOSSIER_TAB_SECTIONS.map((s, i) => (i === 0 ? { ...s, lead: 'Read a dossier' } : s)),
+    ...DOSSIER_TAB_SECTIONS.map((s, i) => (i === 0 ? { ...s, lead: 'Read a dossier',
+      // TABLE-2 row 4, ruled by the chair at 10:19 UTC on 2026-12-16.
+      leadLine: <>Use the bookmark to go to any section. <Q>Top</Q> goes back to the tabs.</> } : s)),
+    // TABLE-2 row 7, ruled at 10:19 UTC: a Gallery settlement's last group (OutputContainer.jsx COMMUNITY_GROUP), apart from
+    // the dossier's four that the list above mirrors.
+    { heading: 'Community', caps: 'Community', rows: [
+      ['Community', 'On a Gallery settlement: its description, its comments and more settlements by its maker.'],
+    ]},
     { heading: 'Use the Library and the Gallery', rows: [
       // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface stands here instead.
       ['Search and filters', <>Search finds settlements, NPCs and powers by name. Under <Q>Filters</Q>, <Q>Pending edits</Q> shows settlements edited since they were canonized. <Q>Has neighbors</Q> shows linked ones, and <Q>In crisis</Q> those whose health is vulnerable or critical.</>],
@@ -434,7 +447,10 @@ function Reference() {
       // Row 98, RULED by the chair's message of 05:49 UTC on 2026-12-16: one sentence first, then the panel's own, word for word.
       ['Share', <>To share a saved settlement, press <Q>Share</Q> on its page. {SHARE_ENTRY}</>],
       ['Gallery listing', <>To change a listed settlement or remove it from the Gallery, open <Q>Manage gallery</Q> from its dossier or its gallery page. There you set its cover image, description, tags and visibility. Drop a cover image on its box or choose a file; it is cropped to landscape.</>],
-      ['Reports', <>On a gallery page or beside a comment, <Q>Report</Q> sends your reason and any notes for review.</>],
+      // TABLE-2 rows 10, 11 and 13, ruled at 10:19 UTC: a Gallery settlement's acts stand in its page's "Actions".
+      ['Reports', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Report</Q>. Beside a comment, press <Q>Report</Q>. It sends your reason and any notes for review.</>],
+      ['Import', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Import</Q> to copy it into your {LIBRARY}.</>],
+      ['Like', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Like</Q>.</>],
       ['Export PDF', 'A printable dossier: a cover, an index, a relationship diagram, NPC cards and an economic appendix.'],
       // PLAIN REST 1 (ruling n): the matter of the session view's own footer hint ("Press Esc ...") stands here instead.
       ['Session mode', <>Among a saved settlement&rsquo;s actions, <Q>Session mode</Q> shows its dossier for play. Esc leaves it.</>],
@@ -445,11 +461,13 @@ function Reference() {
       ['Security', <>Any provider linked there signs you in, and the sign-in screen can also email you a link. If you lose a device, <Q>Sign out everywhere</Q> signs you out on every device.</>],
       ['Recovery questions', 'Set two questions. If you forget your password, answer one to reset it.'],
       ['Email preferences', 'Choose which of the optional emails you receive.'],
-      ['Redeem a code', <>Under <Q>Subscription</Q>, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.</>],
+      ['Redeem code', <>Under <Q>Subscription</Q>, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.</>],
       ['Profile image', 'An image you upload is cropped to a circle.'],
+      // TABLE-2 row 21, ruled at 10:19 UTC, its words the field's own (AccountModelPreferenceField.jsx).
+      ['Data and privacy', <>Choose your <Q>AI model</Q>, then press <Q>Save</Q>.</>],
       ['Support', 'Ask anything not answered there in a new ticket.'],
       // PLAIN REST 1, unit 8 (ruling n): the matter of the key hint's tail ("You can still save and verify it.").
-      ['AI & keys', <>A key that does not start with sk-ant- can still be saved. <Q>Save and verify</Q> checks it.</>],
+      ['AI provider and keys', <>A key that does not start with sk-ant- can still be saved. <Q>Save and verify</Q> checks it.</>],
     ]},
     // PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): a group whole behind the Realm's door is drawn only while it is
     // open, by the doors' one record, and comes back with it, its rows as they were.
@@ -481,6 +499,7 @@ function Reference() {
       {sections.map((s) => (
         <Fragment key={s.heading}>
           {s.lead && <SubHead>{s.lead}</SubHead>}
+          {s.leadLine && <p>{s.leadLine}</p>}
           <RefSection heading={s.heading} caps={s.caps} rows={s.rows} mark={s.mark} />
         </Fragment>
       ))}
