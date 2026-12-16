@@ -50,8 +50,17 @@ describe('(56) one page on every road', () => {
     }
   });
 
-  test('while both share doors are closed: the shared link\'s line, on a sheet set the same way', async () => {
-    const p = await pageOf(SHARE_LINK_NOT_AVAILABLE);
-    expect({ title: p.title, presses: p.presses, picture: p.picture }).toEqual({ title: SHARE_LINK_NOT_AVAILABLE, presses: PRESSES, picture: false });
+  // WORDS (the chair's ruling of 13:05 UTC): was the doors' line in the title's place; now the title, and the line under it
+  test('while both share doors are closed: the title, and under it the shared link\'s line, word for word', async () => {
+    let c;
+    await act(async () => { c = render(<GalleryDetail dossier={null} loading={false} error={SHARE_LINK_NOT_AVAILABLE} auth={{ user: null }} onBack={vi.fn()} />); });
+    const sheet = c.container.querySelector('.gv-gone .gv-gone__sheet');
+    expect(sheet.querySelector('h1').textContent).toBe(TITLE);
+    expect(sheet.querySelector('h1 + p.gv-gone__line').textContent).toBe(SHARE_LINK_NOT_AVAILABLE);
+    expect([...sheet.querySelectorAll('button')].map((b) => b.textContent)).toEqual(PRESSES);
+  });
+
+  test('the title has the curly apostrophe and no full stop', () => {
+    expect(TITLE).toBe('This settlement isn\u2019t available');
   });
 });

@@ -137,7 +137,8 @@ export default function GalleryDetail({
   // page on every road: the paper sheet on the Gallery's own painting (no settlement's picture, no dark bar, no name), its title and
   // the same two presses. Never a word of an error: the shared link's line while both share doors are closed, else the page's own.
   if (error || !dossier) {
-    const words = error === SHARE_LINK_NOT_AVAILABLE ? SHARE_LINK_NOT_AVAILABLE : NOT_OPEN_TITLE;
+    // the title on every road; while both share doors are closed, the shared link's line under it (the chair's ruling of 13:05 UTC)
+    const line = error === SHARE_LINK_NOT_AVAILABLE ? SHARE_LINK_NOT_AVAILABLE : null;
     return (
       <div className="gv-page sg gv-gone">
         <div className="gv-ground gv-gone__ground" aria-hidden="true" style={{ backgroundImage: GALLERY_PAINTING }} />
@@ -145,7 +146,8 @@ export default function GalleryDetail({
             wash draws its paper on every page that stands on a painting */}
         <div className="page-wash gv-gone__wash" data-wash="gallery" data-sheet="reading">
         <div className="sg-sheet gv-gone__sheet" role="alert">
-          <h1 className="gv-gone__title">{words}</h1>
+          <h1 className="gv-gone__title">{NOT_OPEN_TITLE}</h1>
+          {line && <p className="gv-gone__line">{line}</p>}
           <p className="gv-gone__acts">
             <Button variant="primary" onClick={onBack}>Browse the Gallery</Button>
             <Button variant="secondary" onClick={() => window.location.reload()}>Try again</Button>

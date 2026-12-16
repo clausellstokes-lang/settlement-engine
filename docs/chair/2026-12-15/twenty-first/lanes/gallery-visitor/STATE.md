@@ -650,7 +650,14 @@ ALSO, its own commit: (55)'s fix: a players' page that opened and whose link sto
 PIN, its own WORDS commit after: `tests/components/doorsCuresShareLink.test.jsx` OLD_LINE (both doors open, a link that opens nothing)
 became "This settlement isn't available" (was 'This settlement is not available.').
 PICTURES (`pictures-56/`): a miss and a refused read at 1440 and 390, signed out; both show the doors-closed line today.
-CHOICES MADE, FOR STRIKING: 53. the sheet's paper is the page's own tone, a plain sheet; 54. "Try again" reloads the page.
+THE CHAIR'S TWO CHANGES (13:01 and 13:05 UTC): (1) the title "This settlement isn’t available" (U+2019, no full stop) stands in
+the title's place on EVERY road; while both share doors are closed, the shared link's line stands whole under it as the page's line,
+in the sheet's body type (WORDS commit; `galleryNotOpenPage` carries the title on every road and the line under it; the doors' pins
+in `doorsCuresShareLink` re-aimed: OLD_LINE takes U+2019, and with the doors closed the title is present as the page's h1 (was:
+absent)). (2) CHOICE 53 STRUCK: the sheet takes the site's paper, the Gallery's own generated outline dissolving into the
+painting as every page on a painting draws it (its own commit). PICTURES old beside new: `pictures-56/` (before) and
+`pictures-56-new/` (a miss and a refused read at 1440 and 390, signed out).
+CHOICES MADE, FOR STRIKING: 54. "Try again" reloads the page.
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 

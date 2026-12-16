@@ -23,7 +23,7 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 // an error. While both share doors are closed, that state's own line stands for it.
 export const NOT_AVAILABLE = 'This settlement is not available.';
 // (56): the page's title on every road on which a settlement does not open (the chair's order of 12:38 UTC on 2026-12-16)
-export const NOT_OPEN_TITLE = "This settlement isn't available";
+export const NOT_OPEN_TITLE = 'This settlement isn\u2019t available';
 export const SHARE_LINK_NOT_AVAILABLE = 'This link is not available. If it led to a shared map or campaign, those are under development.';
 /** The longest a settlement's open is waited for before it is the same as any other that does not open. */
 export const OPEN_WAIT_MS = 20000;

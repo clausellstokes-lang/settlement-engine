@@ -106,4 +106,5 @@
 .sg.gv-gone .gv-gone__sheet { max-width: none; background: transparent; }
 .gv-gone__ground::after { background: color-mix(in srgb, var(--oc-page-ground, #fbf5e6) 35%, transparent); }
 .sg .gv-gone__title, .gv-gone__title { margin: 0 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.75rem; line-height: 1.25; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+.sg .gv-gone__line, .gv-gone__line { margin: calc(0px - var(--space-3)) 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; color: var(--oc-ink-body, #4A3B22); }
 .gv-gone__acts { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
