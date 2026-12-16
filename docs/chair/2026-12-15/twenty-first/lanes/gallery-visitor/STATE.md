@@ -188,13 +188,15 @@ nothing in. Fast track for the look; the guarantee stands whole; no word changes
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
+STANDING, by the chair's message of 01:41 UTC on 2026-12-16: units 1 and 2 and the look cures V1 to V4 are READ AND ACCEPTED
+(V1 `ad58b35a77bc3d1e681b369a43c2df50ad0a42e4`, V2 `c123074e7709b8aa139215b4f247807d95cbbd20`, V3
+`57d24740bbcc96dc3aaa2a7fdcd3740507946216`, V4 `c51acd582929e1675815bb7aa07006dc93c0b989`); choices 1 to 20 stand, the owner's to
+strike; the four look units are joined in the next merge after the third (which took this lane at
+`305530ec1b2d014873ae719cdf9cdc2e4a1a652a`). NOTHING MORE IS ORDERED: HOLD, MERGE NOTHING IN.
+
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
-2. UNIT 1 is pushed (its sha in the chair's line). If the chair's message says the SECOND MERGE is pushed, merge
-   `lane/fifth-join-2026-12-13` at the sha it names (a merge, never a rebase); where it meets this lane's files keep both sides'
-   intent; run `tests/ui/galleryVisitorGuarantee.test.jsx`; push by the explicit refspec.
-3. UNIT 2 is built (see above); its push line names the migration and the switch. Nothing of either is applied or turned on
-   by a seat: the owner applies the migration, then sets `GALLERY_COMMENT_VOTES_ON` to `true`.
+2. Wait for the chair's message. Build only what it orders, one unit and one push each, on this lane's tip.
+3. Migration 218 is applied by the owner's hands alone; `GALLERY_COMMENT_VOTES_ON` stays `false` until he says it stands.
 4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair,
-   the full sha COPIED from `git rev-parse HEAD`, never retyped; end the turn after each push (the chair's order of 01:07 UTC).
-5. Build V2 then V3 (above), one unit and one push each.
+   the full sha COPIED from `git rev-parse HEAD`, never retyped; end the turn after each push.
