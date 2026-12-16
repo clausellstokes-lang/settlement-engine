@@ -106,7 +106,7 @@ function startFrames() {
       open: [
         ...svcHeads.filter((b) => b.getAttribute('aria-expanded') === 'true').map((b) => `S:${b.getAttribute('aria-label').replace(/, collapse$/, '')}`),
         ...instHeads.filter((b) => b.textContent.trim().endsWith('▼')).map((b) => `I:${b.querySelector('span').textContent.trim()}`),
-        ...tradeHeads.filter((b) => b.textContent.trim().endsWith('▲')).map((b) => `T:${b.querySelector('.cr-goods-label').textContent.trim()}`),
+        ...tradeHeads.filter((b) => b.textContent.trim().endsWith('▼')).map((b) => `T:${b.querySelector('.cr-goods-label').textContent.trim()}`),
       ],
     };
   };
