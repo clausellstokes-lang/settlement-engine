@@ -62,6 +62,12 @@ message at 09:40 UTC):
   `en.js` the tagline 1), none in.
 RED FIRST: the four moved pins were run red on the uncured source (3 files, 4 tests), then cured.
 
+PICTURES (section I, for the chair's look): `pricing-1440.jpg` and `pricing-390.jpg` beside this file, the plans'
+page at this lane's tip, signed out, default flags: the head holds "Pricing" alone; Cartographer's line reads "Forge a
+settlement, then run the region for years." with its mark. The mails are plain text and have no picture. NOTED FOR THE
+CHAIR: on that page "Forge a settlement" now stands twice side by side (the Wanderer's button and the start of
+Cartographer's line); both are ruled words, and neither is changed.
+
 SIGNED BY THE SEAT (N-96), each a pin moved with its line or a count moved by exactly this unit's change:
 - `tests/components/sellingDoors.test.jsx`: the marked lines' list, "Generate a town in seconds, then run the region
   for years." / "Forge a settlement, then run the region for years." (P20).
