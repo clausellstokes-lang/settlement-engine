@@ -831,12 +831,11 @@ export default function App() {
         const btn = {
           // 44×44 to meet the mobile touch-target floor (e2e mobile-pointer-targets).
           width: 44, height: 44, minHeight: 44,
-          // A SMALL BLACK INK BLOT (CURES LOOK 1, unit (16); the chair's order of 01:07 UTC on 2026-12-16): the shared button's
-          // blot in the site's black (the chosen reading's ink), its tight outline, its gold arrow kept; no box, edge, corner,
-          // shadow or blur of its own. Before the blot's late sheet arrives it is the shared button's plain box in that black.
-          '--sf-btn-bg': 'var(--oc-btn-blotchosen)', '--blot-ink': 'var(--oc-btn-blotchosen)',
-          '--blot-rx': 'var(--blot-tight-rx)', '--blot-ry': 'var(--blot-tight-ry)', '--blot-shape': 'var(--blot-tight)',
-          color: GOLD, fontSize: FS['16'],
+          // A BLOT IN THE HOUSE'S HAND (CURES LOOK B 3, the consistency pass; the chair's order of 17:57 UTC on 2026-12-16; it
+          // was CURES LOOK 1's small black blot in the tight outline, which at 44 px read as a dark square): the shared button's
+          // own ordinary action, the sepia ink in the house's calm outline, its arrow in the ink's paired words, its hover the
+          // house's; no ink, outline or colour of its own. Before the blot's late sheet arrives it is the shared button's box.
+          fontSize: FS['16'],
           transition: 'opacity 0.2s',
         };
         return (

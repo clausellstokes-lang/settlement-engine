@@ -2,7 +2,7 @@ import { MUTED, SECOND, INK, sans, serif_, FS } from '../theme.js';
 import { SAMPLE_SETTLEMENTS } from '../../data/sampleSettlements.js';
 import { SampleCard } from './SampleCard.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 /**
  * @param {{ onFork?: Function, forkingId?: string|null, tier?: string }} props
@@ -27,7 +27,8 @@ export function SampleDashboard({ onFork, forkingId, tier }) {
       </h2>
       <p style={{
         margin: '0 auto 14px', maxWidth: 460,
-        fontSize: FS.sm, color: SECOND, lineHeight: 1.5,
+        // THE READING FLOOR AT A PHONE (CURES LOOK B 3, the consistency pass): 14 px there, size only.
+        fontSize: proseFontSize(FS.sm, mobile), color: SECOND, lineHeight: 1.5,
         textAlign: 'center', fontFamily: sans,
       }}>
         {isAnon ? 'Forge your own from a sample.' : 'Save a settlement you forge, or forge your own from a sample.'}

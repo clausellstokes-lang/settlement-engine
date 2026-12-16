@@ -262,3 +262,10 @@
     will-change: transform;
   }
 }
+/* THE CONSISTENCY PASS (the chair's order of 17:57 UTC on 2026-12-16): AT A PHONE, THE SAME HEADROOM AS A MADE TOWN'S PAGE. A
+   settlement's page starts its dark bar its own room below the header (`--sf-page-room`, App.jsx: 50 px at 390); a page on
+   the wash started its paper's fade 26 px below it (4 above). At a phone too the paper now starts where the dark bar starts,
+   by the same variable, as the desk does since CURES LOOK B 1's (33); the whole sheet moves down with it. */
+@media (max-width: 600px) {
+  .page-wash:not([data-sheet="dossier"]) main#main-content { --wash-band: var(--sf-page-room, 26px); }
+}

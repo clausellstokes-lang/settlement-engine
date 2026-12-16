@@ -1,7 +1,7 @@
 import { INK, MUTED, SECOND, BORDER, sans, serif_, FS, BODY } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
 
 // ⛔ THE LIBRARY'S EMPTY STATE SHOWED THREE TEXT PLATES (owner order ODQ
@@ -56,7 +56,8 @@ export function SampleCard({ sample, onFork, forking }) {
         </span>
       </div>
       <p style={{
-        margin: 0, fontSize: FS['12.5'], color: BODY,
+        // THE READING FLOOR AT A PHONE (CURES LOOK B 3, the consistency pass): 14 px there, size only.
+        margin: 0, fontSize: proseFontSize(FS['12.5'], mobile), color: BODY,
         fontFamily: serif_, fontStyle: 'italic', lineHeight: 1.5,
       }}>
         {sample.teaser}
