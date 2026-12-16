@@ -126,8 +126,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
     text: [
       "Hello there,",
       "",
-      "Without an account, you can forge {capTotal} times a day.",
-      "Today you have forged {capUsed} times.",
+      "You have reached today's limit without an account.",
       "The limit resets at midnight, your local time.",
       "",
       "A free account has no daily limit.",
