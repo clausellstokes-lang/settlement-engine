@@ -99,8 +99,8 @@ export default function FeedbackWidget({ visible = true }) {
       if (insErr) throw insErr;
       setSent(true);
       setMessage('');
-    } catch (e) {
-      setError(e?.message || 'Could not send your feedback. Please try again.');
+    } catch {
+      setError('Message not sent. Try again.');
     } finally {
       setSending(false);
     }
@@ -130,7 +130,7 @@ export default function FeedbackWidget({ visible = true }) {
     <div
       ref={panelRef}
       role="dialog"
-      aria-label="Send feedback"
+      aria-label="Feedback & support"
       tabIndex={-1}
       style={{
         ...anchor,
@@ -160,7 +160,7 @@ export default function FeedbackWidget({ visible = true }) {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.sm, padding: SP.md }}>
           <Check size={28} color={swatch.success} />
           <div style={{ fontSize: FS.sm, color: BODY, textAlign: 'center', lineHeight: 1.5 }}>
-            Your note was sent.
+            Message sent.
           </div>
           <Button variant="secondary" size="sm" onClick={reset}>Send another</Button>
         </div>
@@ -173,10 +173,12 @@ export default function FeedbackWidget({ visible = true }) {
           )}
 
           {!signedIn && (
+            <label htmlFor="sf-feedback-email" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontFamily: sans, fontSize: FS['14'], color: INK }}>
+            <span>Email</span>
             <input
-              aria-label="Your email address"
+              id="sf-feedback-email"
+              aria-label="Email"
               type="email"
-              placeholder="Your email address"
               value={email}
               onChange={e => setEmail(e.target.value)}
               style={{
@@ -185,11 +187,14 @@ export default function FeedbackWidget({ visible = true }) {
                 fontSize: FS.sm, fontFamily: sans, outline: 'none', boxSizing: 'border-box',
               }}
             />
+            </label>
           )}
 
+          <label htmlFor="sf-feedback-message" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontFamily: sans, fontSize: FS['14'], color: INK }}>
+          <span>Message</span>
           <textarea
-            aria-label="Your feedback"
-            placeholder="Your feedback…"
+            id="sf-feedback-message"
+            aria-label="Message"
             value={message}
             onChange={e => setMessage(e.target.value)}
             rows={4}
@@ -200,6 +205,7 @@ export default function FeedbackWidget({ visible = true }) {
               resize: 'vertical', boxSizing: 'border-box',
             }}
           />
+          </label>
 
           {generationRef && (
             <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
@@ -218,7 +224,7 @@ export default function FeedbackWidget({ visible = true }) {
           )}
 
           <Button variant="primary" size="md" fullWidth busy={sending} disabled={!canSubmit} onClick={handleSubmit}>
-            {sending ? 'Sending…' : 'Send feedback'}
+            {sending ? 'Sending…' : 'Send'}
           </Button>
         </>
       )}

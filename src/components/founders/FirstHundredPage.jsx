@@ -58,14 +58,13 @@ export default function FirstHundredPage({ onNavigate }) {
     <div className="sg">
       <div className="sg-sheet sg-sheet--reading">
         <div className="sg-head">
-          <div className="sg-kicker">The First Hundred</div>
           <h1>The First Hundred</h1>
         </div>
 
         {/* The dedication. Plain register, no sell. Gratitude, not a leaderboard. */}
         <div className="sg-prose">
           <p>
-            A place here is a thank-you. It grants no seat and no license. Names appear only
+            A place here is a thank-you. It grants no chair and no license. Names appear only
             when a member chooses to be named. When the roll is full, it closes.
           </p>
           <p>
@@ -94,7 +93,7 @@ export default function FirstHundredPage({ onNavigate }) {
           // The empty state: the invitation IS the content. No fake names, ever. One state,
           // one way onward: the notice, whose closing hairline stands for the rule after it.
           <div className="sg-notice sg-prose">
-            <p>This roll is still being written. The first {FIRST_HUNDRED_CAP} places are open.</p>
+            <p>No one is named yet.</p>
             <div className="sg-actions">
               <Button variant="primary" size="lg" onClick={() => onNavigate && onNavigate('generate')}>
                 Forge your first settlement

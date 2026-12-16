@@ -52,9 +52,18 @@ function StatusPill({ status }) {
   );
 }
 
+/** An entry's date as the reader writes it ("July 20, 2026"), from the ledger's ISO day. */
+function entryDate(iso) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) ? null
+    : d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+
 function RoadmapRow({ entry }) {
+  const date = entry.date ? entryDate(entry.date) : null;
   return (
     <div className="sg-block">
+      {date && <time className="sg-num" dateTime={entry.date}>{date}</time>}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16 }}>
         <h2>{entry.title}</h2>
         <StatusPill status={entry.status} />
@@ -82,8 +91,7 @@ export default function RoadmapPage({ onNavigate }) {
     <div className="sg">
       <div className="sg-sheet sg-sheet--reading">
         <div className="sg-head">
-          <div className="sg-kicker">Roadmap</div>
-          <h1>Where the world is going</h1>
+          <h1>Roadmap</h1>
         </div>
 
         {groups.map(({ status, entries }) => (

@@ -85,14 +85,14 @@ export const VIEW_DESCRIPTIONS = {
   // THE ABOUT SPLIT: the trust page keeps the old /how-to description (it kept
   // the content); the Practical Guide gets its own, task-shaped one. `howto`
   // stays keyed for the retired route's one pre-redirect frame.
-  'about-what-this-is': 'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
+  'about-what-this-is': 'What SettlementForge is: settlements forged from the conditions you set, where every fact has a cause.',
   'about-guide': doorClosed(DOOR.REALM) ? 'How to use SettlementForge from a first town on, with a reference and the common questions.' : 'How to use SettlementForge, from a first town to the living world, with a reference and the common questions.',
   howto:      'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
   gallery:    doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
-  founders:   "The Founders' Hall: thirty chairs, given by invitation, to the people who carried SettlementForge before it could carry itself.",
-  terms:      'The SettlementForge terms of service: your account, acceptable use, subscriptions, cancellation, and refunds.',
+  founders:   "The Founders' Hall: thirty chairs, given by invitation.",
+  terms:      'The SettlementForge terms of service: your account, acceptable use, plans, cancellation and refunds.',
   privacy:    'The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-in, and how to request deletion.',
   // /refunds is a back-compat alias that renders the Terms "Refunds and
   // cancellation" section — kept so a shared /refunds link still unfurls with an
@@ -105,8 +105,8 @@ export const VIEW_DESCRIPTIONS = {
   // every-indexable-route-has-its-own-description pin in prerenderRoutes.test.js.
   // `world` is DELIBERATELY absent: the seed-post family is noindex (below) and
   // its scraper-facing card is built by api/_metaShell.js from the decoded code.
-  roadmap:    'The public SettlementForge roadmap: what is available, what is being built, and what is being explored.',
-  'first-hundred': 'The First Hundred: an honor roll of the first hundred people to make a home in SettlementForge, distinct from the Founder seats.',
+  roadmap:    'The SettlementForge roadmap: what is available, what is under development and what is being explored.',
+  'first-hundred': 'The First Hundred: a roll of thanks to the first hundred members of SettlementForge.',
 };
 
 // Private / app / transient routes that must never index. Mirrors robots.txt.

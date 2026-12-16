@@ -40,8 +40,9 @@ describe('the Roadmap in the site grammar (SITE-PAGE ABOUT)', () => {
     expect(sheets.length, 'one sheet').toBe(1);
     expect(sheets[0].classList.contains('sg-sheet--reading'), 'the reading sheet').toBe(true);
     const head = container.querySelector('.sg-sheet > .sg-head');
-    expect(head?.querySelector('.sg-kicker')?.textContent).toBe('Roadmap');
-    expect(head?.querySelector('h1')?.textContent).toBe('Where the world is going');
+    // RE-AIMED (the strict pass, unit H, rows 108 and 109): the tab's word is the heading; the kicker said it twice.
+    expect(head?.querySelector('.sg-kicker')).toBeNull();
+    expect(head?.querySelector('h1')?.textContent).toBe('Roadmap');
     // PLAIN REST 1 (unit 8): the deck ("What is here now, what we are building, ...") was a sentence about the page
     // in the app's "we", and went; the head is the kicker and the title.
     expect(head?.querySelector('.sg-deck'), 'the head carries no deck').toBeNull();
@@ -73,6 +74,9 @@ describe('the Roadmap in the site grammar (SITE-PAGE ABOUT)', () => {
         const chip = h.parentElement.querySelector(':scope > span');
         expect(chip?.textContent, `${h.textContent}: its chip beside it`).toBe(ROADMAP_STATUS_LABELS[states[i]]);
       }
+      // The strict pass, unit H, row 110 (T-49 3(k)): every entry headed by its date, from the ledger's own record.
+      const dates = [...s.querySelectorAll('time')].map((t) => [t.getAttribute('datetime'), t.textContent]);
+      expect(dates, `the dates of ${states[i]}`).toEqual(items.map((e) => [e.date, 'July 20, 2026']));
     });
     const row = container.querySelector('.sg-actions');
     expect(row?.querySelectorAll('button').length, 'one action').toBe(1);

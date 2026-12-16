@@ -45,7 +45,7 @@ describe('numerals', () => {
   });
 
   test('the seating line is the year in the covenant’s own tense', () => {
-    expect(seatedLabel('2026-03-14T00:00:00.000Z')).toBe('Seated MMXXVI');
+    expect(seatedLabel('2026-03-14T00:00:00.000Z')).toBe('Since MMXXVI');
     expect(romanNumeral(1999)).toBe('MCMXCIX');
     expect(seatedLabel(null)).toBeNull();
     expect(seatedLabel('not a date')).toBeNull();

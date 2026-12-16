@@ -9,19 +9,55 @@ record), X-7 to X-12 of the chair's file.
 ## Done
 
 1. TABLE.md (this folder): every line of the surface, 152 rows, measured on the running page at 1,440 and 390 on the
-   base, signed out, the rest read from the source and marked (src). Part 2, the letters under the floor, measured.
-   Pushed as the first step.
+   base, signed out, the rest read from the source and marked (src). Part 2, the letters under the floor. Pushed at
+   `f8c2850d33105fbac54b0697852154329b9fa999`; the chair told at once.
+2. The second pen: 47 marks, answered in part 3 (taken or kept with a reason).
+3. THE BUILD: every REWRITTEN and GONE row, each string with its pins in one commit; the HELD rows not built; row 148,
+   the landing's AI line, built as the chair ruled. Counts after the second pen: KEPT 47, REWRITTEN 72, GONE 9, HELD 20,
+   ANOTHER'S 4.
 
 ## Not yet done (the order)
 
-2. The second pen (START-STRICT-PASS G 15): one helper given the table and the strict file alone; its marks answered
-   in the table's part 3.
-3. The fifth merge: merge it when the chair sends its sha, before building (seating (x)); quote each control as it
-   prints after it.
-4. The build: every REWRITTEN and GONE row, each string with its pin in one commit; the HELD rows not built; the
-   landing's AI line (row 148) with its pins.
-5. The gates: the tests that pin my strings, by name; `tests/lint/appVoice.walker.test.js`; `npm run check:tail`
-   once before the build's push.
+4. THE FIFTH MERGE: merge it when the chair sends its sha (seating (x)); then quote each control as it prints. At
+   06:29 UTC `lane/fifth-join-2026-12-13` read `e2410d99dbb0910b61603e7bc9a3ba617e631f51`, but no sha had come from
+   the chair and the record held no entry newer than X-12, so nothing is merged. ORDER OF WORK (N-96 (b)): the build
+   was pushed on the fourth merge first; the fifth merge touches no file of mine but `src/copy/landing.js`, on lines
+   other than row 148's.
+5. THE HELD ROWS wait for the chair's ruling, line by line.
+
+## PINS MOVED WITH THEIR STRINGS (old beside new, for the one signing)
+
+- `tests/copy/wordsBuildC.pins.test.js`: the ruled-line column of rows 2811, 2827, 2835, 2842, 32329, 3552, 3560, 3564,
+  3565, 3566 (these two now read `ForgeExactDemo.jsx`, where the fact now stands), 3570, 3574, 3601, 3603, 3650, 400,
+  FW3, each re-aimed to its row's new line; every old-text check kept.
+- `tests/copy/pins/hall-words.txt`: the Hall's printed lines, old beside new in the commit's diff (rows 56, 58, 60, 78,
+  94).
+- `tests/components/foundersHallPage.test.jsx`, `tests/design/foundersHallGrammar.test.jsx`: "Seat" to "Chair",
+  "Seated" to "Since", the counter, the full Hall's line, "Sign in", the First Hundred's link, the letter's states and
+  question; the empty arm now asserts the second line ABSENT (rows 58, 60).
+- `tests/design/firstHundredGrammar.test.jsx`, `tests/design/roadmapGrammar.test.jsx`, `tests/design/aboutGrammar.test.jsx`:
+  each head's kicker asserted absent (or "About"), the titles, the empty roll's line; the Roadmap gains one check, the
+  dates (row 110).
+- `tests/ui/aboutManifesto.test.jsx`, `tests/ui/howToUseLivingWorld.test.jsx`, `tests/design/covenantNames.census.test.jsx`:
+  the About lines; the town map's line now asserted absent and its fact asserted in the loop's words.
+- `tests/components/feedbackWidget.test.jsx`, `tests/ui/dialogExit.test.jsx`: the labels "Email" and "Message", the
+  dialog's name, "Send", the sent and failed lines.
+- `tests/lib/foundersHall.test.js`: "Seated MMXXVI" to "Since MMXXVI".
+- `tests/copy/landingClaimsParity.test.js`: the AI note, now held equal to the ruled line exactly.
+
+## TO FIX AFTERWARDS (reds not mine, red on the base)
+
+- `tests/ui/aboutManifesto.test.jsx` "renders engine counts FROM the drift-contract artifact": expects
+  `CD.operations.count` (158) on the page, which prints the shown count (78). Red on `495d06e1` before any change.
+
+- `npm run check` stops at its third step, `validate:packets`: three required symbols missing from
+  `src/components/settlement/VersionsTab.jsx` and `src/components/primitives/BottomSheet.jsx` (neither mine; the red
+  X-11 point 2 (f) lists). Lint of my changed files clean; the tests that pin my strings green but the one above.
+
+## PICTURES (START-STRICT-PASS I 19, for the chair's look; none for the owner)
+
+`about-*.jpg`, `founders-*.jpg`, `first-hundred-*.jpg`, `roadmap-*.jpg`, `feedback-*.jpg` beside this file, at 1,440 and
+390, after the build, on the dev server, signed out.
 
 ## FOR THE CHAIR
 

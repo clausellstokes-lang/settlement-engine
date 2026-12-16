@@ -137,11 +137,12 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
   // disclosure stays, and the grounding layer it stood on is still held here.
   // RE-AIMED (the strict pass, unit A, ruled line 17): the voice's paragraph is gone; the AI note (held for the owner,
   // ruled line 20) stands, word for word. Was: the paragraph read "Three facts about Cnocby, ...".
+  // RE-AIMED (the strict pass, unit H, row 148, the chair's ruling of 2026-12-16): the AI note is the owner's line.
   it('the voice makes no never-invents claim; the AI note and the grounding layer stand', () => {
     // anchored: the AI note is asserted beside it, word for word
     expect(landing.voice.body).toBeUndefined();
     expect(JSON.stringify(landing.voice)).not.toMatch(/never invents/);
-    expect(landing.voice.aiNote).toMatch(/It proposes; it does not change the town\./);
+    expect(landing.voice.aiNote).toBe('AI writes the narration. You can remove it at any time.');
     expect(has('src/domain/aiGrounding.js'), 'grounding module missing').toBe(true);
     expect(has('tests/domain/aiGrounding.test.js'), 'grounding suite missing — the landing claim is no longer proven').toBe(true);
     expect(has('tests/edgeFunctions/aiGroundingContract.test.js'), 'edge grounding contract missing').toBe(true);

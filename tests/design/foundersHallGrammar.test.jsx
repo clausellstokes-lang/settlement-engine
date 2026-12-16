@@ -15,7 +15,7 @@
  *       the caller style its plate carried), the seal's image (the shared HouseDevice draws its own size),
  *       and a staff ring's band on its row (the chair's question Q2, default: the band stays);
  *   (d) its anchors resolve as today: "Read the roll" to `/first-hundred` (a click through onNavigate), and
- *       "Sign in to write a letter" to `/signin?next=%2Ffounders`;
+ *       "Sign in" to `/signin?next=%2Ffounders`;
  *   (e) the covenant: its heading and its three sentences, the same words, in order, as numbered clauses
  *       (`.sg-clauses`, numbered by the page's own stylesheet: the chair's question Q1, default);
  *   (f) the held chairs (THE OWNER'S DISPLAY LAW: held only, never a vacancy): under the counter line as it
@@ -103,12 +103,12 @@ describe.each([
     expect(sheets[0].classList.contains('sg-sheet--reading')).toBe(true);
   });
 
-  test('(b) the head is the grammar\'s: the seal, the kicker, the title', async () => {
+  test('(b) the head is the grammar\'s: the seal and the title (the kicker gone: the strict pass, unit H, row 56)', async () => {
     const { container } = await renderHall(answer);
     const head = container.querySelector('.sg .sg-head');
     expect(head).not.toBeNull();
     expect(head.querySelector('img')?.getAttribute('alt')).toBe('');
-    expect(head.querySelector('.sg-kicker')?.textContent).toBe('By invitation, I\u2013XXX');
+    expect(head.querySelector('.sg-kicker')).toBeNull();
     expect(head.querySelector('h1')?.textContent).toBe('The Founders’ Hall');
     // PLAIN REST 1 (unit 8): the deck ("Thirty chairs, given to the people who carried SettlementForge before it
     // could carry itself.") painted beyond the offer the covenant states, and went.
@@ -126,11 +126,11 @@ describe.each([
   test('(d) the anchors resolve as today: the First Hundred, and the sign-in that returns to the Hall', async () => {
     const { container, onNavigate } = await renderHall(answer);
     const links = [...container.querySelectorAll('.sg a')];
-    const roll = links.find((a) => a.textContent === 'Read the roll');
+    const roll = links.find((a) => a.textContent === 'The First Hundred');
     expect(roll?.getAttribute('href')).toBe('/first-hundred');
     fireEvent.click(roll);
     expect(onNavigate).toHaveBeenCalledWith('first-hundred');
-    const signIn = links.find((a) => a.textContent === 'Sign in to write a letter');
+    const signIn = links.find((a) => a.textContent === 'Sign in');
     expect(signIn?.getAttribute('href')).toBe('/signin?next=%2Ffounders');
   });
 
@@ -152,9 +152,9 @@ describe('the held chairs, by the owner\'s display law', () => {
     const rows = container.querySelectorAll('.sg ul.sg-roll > li');
     expect(rows.length).toBe(3);
     const names = [
-      'Seat I · Ada · Seated MMXXVI. Open this founder\'s plate.',
-      'Seat IV · Brannoc · Developer · Seated MMXXVI. Open this founder\'s plate.',
-      'Seat IX · held · Seated MMXXVI. Open this founder\'s plate.',
+      'Chair I · Ada · Since MMXXVI. Open this founder\'s plate.',
+      'Chair IV · Brannoc · Developer · Since MMXXVI. Open this founder\'s plate.',
+      'Chair IX · held · Since MMXXVI. Open this founder\'s plate.',
     ];
     rows.forEach((row, i) => {
       const controls = row.querySelectorAll('button');
@@ -171,7 +171,7 @@ describe('the held chairs, by the owner\'s display law', () => {
     fireEvent.click(rows[1].querySelector('button'));
     const drawer = await screen.findByRole('dialog');
     expect(drawer.textContent).toContain('Brannoc');
-    expect(drawer.textContent).toContain('Seat IV');
+    expect(drawer.textContent).toContain('Chair IV');
   });
 
   test('(g) with no answer: no count and no list; with an empty answer: the counter and the empty line', async () => {
@@ -183,9 +183,10 @@ describe('the held chairs, by the owner\'s display law', () => {
     expect(none.container.textContent).not.toContain('No chair has been taken yet.');
     cleanup();
     const empty = await renderHall([]);
-    expect(empty.container.querySelector('.sg .sg-roll-group')?.textContent).toBe('30 chairs stand ready');
+    expect(empty.container.querySelector('.sg .sg-roll-group')?.textContent).toBe('0 of 30 chairs held');
     expect(empty.container.querySelector('.sg-roll')).toBeNull();
+    // RE-AIMED (the strict pass, unit H, row 60): the count says it once; no second line prints.
     const line = [...empty.container.querySelectorAll('.sg .sg-prose p')].find((p) => p.textContent === 'No chair has been taken yet.');
-    expect(line).toBeTruthy();
+    expect(line).toBeUndefined();
   });
 });

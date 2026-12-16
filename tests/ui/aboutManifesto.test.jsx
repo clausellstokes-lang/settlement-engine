@@ -41,19 +41,21 @@ describe('About manifesto — the trust page', () => {
     const { container } = render(<AboutPage />);
     const text = container.textContent;
     // The hero headline now renders through the shared PageHeader (design §2/§3).
-    expect(text).toContain('A settlement that remembers what your players did to it.');
+    // RE-AIMED (the strict pass, unit H, row 4): the title says what is true of the product as it stands.
+    expect(text).toContain('A settlement where every fact has a cause.');
     // RULED-4 (1.2): About's covenant band goes; its facts join the tick's band, and the
     // page names no covenant. (P36's one-name pin held the band's heading until then.)
-    expect(text).toContain('operations the simulator can perform, each with its class and whether it can be undone.');
+    expect(text).toContain(', each with its class and whether it can be undone.');
     expect(text).not.toMatch(/covenant/i);  // anchored: the registry's fact, moved from the band, is asserted present just above
-    // RULED-6 (C6 narrowed): the map's fact, said of the town map alone.
-    expect(text).toContain('The town map is drawn from the same settlement as the dossier.');
+    // RULED-6 (C6 narrowed); RE-AIMED (the strict pass, unit H, row 30): the map's fact said once, by the loop.
+    expect(text).toContain('the dossier draws the maps');
+    expect(text).not.toContain('The town map is drawn from the same settlement as the dossier.');
     expect(text).not.toContain('Every map renders');  // anchored: the narrowed line is asserted present just above
-    expect(text.toLowerCase()).toContain('one tick, in dependency order');
+    expect(text).toContain('How a settlement is forged');
     // RULED-2 AI-e/AI-h (2026-12-06): the eyebrow's words became the band's heading.
     expect(text).toContain('Where the AI fits');
     expect(text).not.toContain('Caged by mechanism');  // anchored: the band's new heading is asserted present just above
-    expect(text).toContain('Examine it thoroughly');
+    expect(text).toContain('Check every cause');
   });
 
   it('the AI boundary is told as the read / propose / write architecture', async () => {

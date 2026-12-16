@@ -121,11 +121,12 @@ describe('What this Is — the trust page the manifesto moved to', () => {
     const { container } = render(<AboutPage />);
     const text = container.textContent.toLowerCase();
     // RULED-2 M1 cut "This engine resolves constraints."; the paragraph keeps the method in its own words.
-    expect(text).toContain('are all constraints');
-    expect(text).toContain('constraint-driven worldbuilding');
-    expect(text).toContain('causal variables');
-    // The mechanism band's slider line moved WITH the manifesto, not with the guide.
-    expect(text).toContain('sliders shift probability');
+    // RE-AIMED (the strict pass, unit H, rows 16, 31, 32 and 38): the method in the reader's words, no machinery.
+    expect(text).toContain('are all conditions');
+    expect(text).toContain('the settlement meets every condition you set at once');
+    expect(text).toContain('measures');
+    // The mechanism band's priorities line moved WITH the manifesto, not with the guide.
+    expect(text).toContain('priorities and supply chains');
     expect(container.querySelectorAll('button[aria-expanded]').length).toBe(0);
   });
 });

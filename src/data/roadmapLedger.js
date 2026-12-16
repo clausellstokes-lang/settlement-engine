@@ -26,12 +26,14 @@ export const ROADMAP_STATUSES = Object.freeze(['exploring', 'building', 'availab
 /** House-register label for each status (what the reader sees). */
 export const ROADMAP_STATUS_LABELS = Object.freeze({
   exploring: 'Exploring',
-  building: 'Building',
-  available: 'Available now',
+  building: 'Under development',
+  available: 'Available',
 });
 
 /**
- * @typedef {{ id: string, title: string, status: 'exploring'|'building'|'available', summary: string }} RoadmapEntry
+ * @typedef {{ id: string, date: string, title: string, status: 'exploring'|'building'|'available', summary: string }} RoadmapEntry
+ * `date` is the day the entry entered this ledger, from the repository's own history (never guessed): all six
+ * entered it in e5e4ce1d42 on 2026-07-20 (the strict pass, unit H, row 110).
  */
 
 /**
@@ -42,39 +44,45 @@ export const ROADMAP_STATUS_LABELS = Object.freeze({
 export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
   {
     id: 'the-dossier',
+    date: '2026-07-20',
     title: 'A settlement that explains itself',
     status: 'available',
-    summary: 'Every settlement reads as a dossier with a cause under each claim. Ask why the captain is corrupt and there is a real answer, one sentence away.',
+    summary: 'Every fact in a dossier has its cause beside it.',
   },
   {
     id: 'living-world',
-    title: 'A world that runs while you are away',
+    date: '2026-07-20',
+    title: 'A realm that runs while you are away',
     status: 'building',
-    summary: 'Advance time and the region keeps going. Wars start and burn themselves out, trade routes shift, faiths win converts, and a chronicle writes itself. You return to what changed, and why.',
+    summary: 'Advance time and the region goes on: wars start and end, trade routes shift, faiths win converts, and the Chronicle records what changed and why.',
   },
   {
     id: 'shareable-worlds',
+    date: '2026-07-20',
     title: 'Share a world, keep your secrets',
     status: 'building',
     summary: 'Publish a world to the gallery as a player-safe view. The party reads the public projection; the private layer stays yours alone.',
   },
   {
     id: 'the-interpreter',
+    date: '2026-07-20',
     title: 'Ask the world anything, in plain words',
     status: 'building',
     summary: 'A second way to work. Ask a question and get an answer drawn from the record, or describe a change and get a careful, labeled proposal you approve or revise. The world is never rewritten behind your back.',
   },
   {
     id: 'campaign-import',
-    title: 'Bring a world you already have',
+    date: '2026-07-20',
+    title: 'Start from your own notes',
     status: 'exploring',
-    summary: 'Begin from your own notes or an existing map instead of a blank page, and let the simulator fill in what coheres around them.',
+    summary: 'Bring your notes or a map, and the rest is forged to fit them.',
   },
   {
     id: 'deep-map',
+    date: '2026-07-20',
     title: 'A settlement that wears its history',
     status: 'exploring',
-    summary: 'The map remembers. A burned quarter stays scarred for years, a boom district visibly rises, and the temple grows two sizes after the plague that made it beloved.',
+    summary: 'The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague.',
   },
 ]));
 
