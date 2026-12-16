@@ -875,7 +875,7 @@ async function fillNewPassword(page) {
   await shortSheet(page).getByRole('button', { name: 'Set password', exact: true }).click();
 }
 const SHORT_STATES = [
-  ['New password', 'checking', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'Confirming'); }],
+  ['New password', 'checking', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'Checking the reset link'); }],
   ['New password', 'ready', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password'); }],
   ['New password', 'ready, refused', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password');
     await shortSheet(p).getByRole('button', { name: 'Set password', exact: true }).click(); await expect(shortSheet(p).locator('[role=alert]')).toBeVisible(); }],
@@ -884,10 +884,10 @@ const SHORT_STATES = [
   ['New password', 'no reset session', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'This page completes'); }],
   ['Verify email', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/verify-email'); await shows(p, 'Confirming your email'); }],
   ['Verify email', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/verify-email'); await shows(p, 'Your email is confirmed'); }],
-  ['Verify email', 'expired', async (p) => { await wireShort(p); await p.goto('/verify-email'); await shows(p, 'invalid or has expired'); }],
+  ['Verify email', 'expired', async (p) => { await wireShort(p); await p.goto('/verify-email'); await shows(p, 'It may have expired or already been used'); }],
   ['Email confirmed', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/confirm-email'); await shows(p, 'Confirming'); }],
   ['Email confirmed', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/confirm-email'); await shows(p, 'Your email is confirmed'); }],
-  ['Email confirmed', 'failed', async (p) => { await wireShort(p); await p.goto('/confirm-email'); await shows(p, 'could not confirm'); }],
+  ['Email confirmed', 'failed', async (p) => { await wireShort(p); await p.goto('/confirm-email'); await shows(p, 'did not confirm your email'); }],
 ];
 
 /** The column, and each line, field, button and label of the sheet: its box, its text-align, its lines' middles. */

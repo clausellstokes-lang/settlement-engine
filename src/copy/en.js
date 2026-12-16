@@ -284,7 +284,7 @@ export const en = Object.freeze({
       title:      'Confirm your email',
       confirming: 'Confirming your email…',
       confirmed:  'Email confirmed.',
-      expired:    'This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link.',
+      expired:    'This link did not confirm your email. It may have expired or already been used.',
       continue:   'Go to Create',
       goSignIn:   'Sign in',
     },
@@ -335,7 +335,7 @@ export const en = Object.freeze({
       confirming:  'Confirming your email…',
       confirmed:   'Email confirmed. You can close this tab. Your original window is signing you in.',
       closeTab:    'Close this tab',
-      failed:      'This link did not confirm your email. It may have expired: sign in and send a new one.',
+      failed:      'This link did not confirm your email. It may have expired or already been used.',
       goSignIn:    'Sign in',
     },
     placeholder: {

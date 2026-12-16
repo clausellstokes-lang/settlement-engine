@@ -122,6 +122,14 @@ named to the chair.
 UNIT 4, THE CHAIR'S READ OF 08:48 UTC: row 337 re-ruled and built, "Your public name appears in the credits on the
 About page." (`FounderCreditToggle.jsx`; no pin held it); all else stood as ruled.
 
+UNIT 5, THE CHAIR'S RE-RULING OF 08:59 UTC: rows 52 and R39 one wording (TABLE part seven). FOUR PINS THE EARLIER
+BUILDS HAD MISSED (each holding a short fragment of a moved string) found by a search of every old string's first three
+words and moved: `confirmEmailHeadingContract`, three states of `signin-one-container`'s short pages, and the
+absence check at `signin-escape-and-new-password` line 200. GATES: the 30 test files the search named beyond the 92:
+14 red, the same 14 red on the base; `signin-escape-and-new-password` 10 of 10; `signin-one-container`'s confirm,
+verify and short-page cases: 18 passed, 14 red, every red a state pinned to words an older page printed (STRICT G 1's
+base list: "Choose a new password", "This page completes", "Your email is confirmed", line 945).
+
 SIGNED BY THE SEAT (N-96): `tests/helpers/doorSites/selling.js`, 11 rows to 10, the SB3 row, its line taken out by the
 chair's ruling of 08:23.
 

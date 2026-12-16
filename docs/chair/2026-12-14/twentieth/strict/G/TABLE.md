@@ -704,3 +704,19 @@ none built. HELD FOR THE CHAIR: R16, R17, R24, R26, R27, R29, R35, R39 (drafts a
 | `tests/helpers/doorSites/selling.js` | 11 rows, SB3 among them | 10 rows |
 | `tests/copy/wordsBuildC.pins.test.js` | E1 "Your profile was not saved. Try again." | "Your changes could not be saved. Try again." |
 | `tests/config/pricing.test.js` | (no pin of the label) | the 150 pack reads "33% off", and its price per credit against the 25 pack's is 33 percent off, rounded down |
+
+
+## PART SEVEN: THE CHAIR'S RE-RULING OF 08:59 UTC (STRICT G 2)
+
+ROWS 52 AND R39, ONE WORDING ON BOTH PAGES, no remedy named and no control added: `auth.confirm.failed` and
+`auth.verify.expired` both read "This link did not confirm your email. It may have expired or already been used."
+
+PINS THIS UNIT HAD MISSED, FOUND BY A SEARCH OF EVERY OLD STRING'S FIRST THREE WORDS (each red on the lane since the
+build that moved its string, now moved with it):
+
+| Test | Old | New |
+|---|---|---|
+| `tests/design/signinSheet.test.jsx` | `/verify-email` expired "This confirmation link is invalid or has expired."; `/confirm-email` failed "This link did not confirm your email." | the one wording, whole |
+| `tests/ui/confirmEmailHeadingContract.test.jsx` (missed) | /We could not confirm this link/ | /This link did not confirm your email. It may have expired or already been used./ |
+| `e2e/signin-one-container.spec.js` 879, 886, 889 (missed) | `/set-new-password` checking "Confirming"; `/verify-email` "invalid or has expired"; `/confirm-email` "could not confirm" | "Checking the reset link"; "It may have expired or already been used"; "did not confirm your email" |
+| `e2e/signin-escape-and-new-password.spec.js` 200 (missed; the signed line, P) | the line's absence by "Your password is set." | its absence by "Password set. Sign in with the new one." |

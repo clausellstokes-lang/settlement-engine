@@ -197,6 +197,6 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
     await wire(page);
     await page.goto('/signin');
     await expect(dialog(page).locator('input[type=email]').first()).toBeVisible();
-    await expect(page.getByText('Your password is set.', { exact: false })).toHaveCount(0);
+    await expect(page.getByText('Password set. Sign in with the new one.', { exact: false })).toHaveCount(0);
   });
 });

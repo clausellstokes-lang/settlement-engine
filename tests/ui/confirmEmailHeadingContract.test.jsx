@@ -29,7 +29,7 @@ function at(auth) {
 describe('the confirm-email heading follows the page (P7)', () => {
   test('a link that could not be confirmed is not headed "Email confirmed"', () => {
     expect(at({ loading: false, tier: 'anon', user: null })).toBe('Confirm your email');
-    expect(screen.getByText(/We could not confirm this link/)).toBeTruthy();
+    expect(screen.getByText(/This link did not confirm your email\. It may have expired or already been used\./)).toBeTruthy();
   });
 
   test('while the link is being checked the heading claims nothing', () => {
