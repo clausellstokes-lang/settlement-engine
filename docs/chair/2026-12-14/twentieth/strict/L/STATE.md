@@ -5,7 +5,7 @@ Lane: `lane/strict-l-2026-12-16`, made at `a22f00d47ab828099adefa4de806af634cf12
 equal at seating. The unit file is point 5 of the seating message (to stand on the record as
 `docs/chair/2026-12-15/twenty-first/prompts/START-STRICT-L-1.txt`).
 
-## STATUS at 10:00 UTC on 2026-12-16: PART ONE, ITS HELD ROWS AS RULED, AND THE HELD ROWS BUILT AS RULED (the chair, by message at 09:41 UTC; row 32 re-ruled at 09:42 UTC; row 31 kept as built),
+## STATUS at 09:56 UTC on 2026-12-16: PART ONE, ITS HELD ROWS AS RULED, AND THE HELD ROWS BUILT AS RULED (the chair, by message at 09:41 UTC; row 32 re-ruled at 09:42 UTC; row 31 kept as built),
 in both copies, the parity case green. Old / new:
 - welcome: "The free plan holds three saves. Cartographer has unlimited saves." / "A free account keeps three saved
   settlements. Cartographer keeps any number."; "Narrative refinement (the optional prose layer) costs credits per
