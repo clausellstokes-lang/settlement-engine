@@ -3,11 +3,13 @@
  * A mark is drawn as the blots are (styles/blot/blot-outlines.css): its shape kept on :root as a mask, filled with the
  * line's own ink (currentColor), never an icon set's glyph, an emoji or an inline svg element. One class, `sf-ink-mark`,
  * sized to the line (1em), its kind by a second class; printed by components/primitives/InkMark.jsx, hidden from
- * screen readers there. A filled mark, not an outline. Where masks are not supported the mark is not drawn: the count
+ * screen readers there. The mask's strokes are the mark; its inside is empty. Where masks are not supported the mark is not drawn: the count
  * and the control's spoken name still carry the like. */
 :root {
-  /* the thumbs-up: a raised thumb over a closed hand, with its cuff (drawn for this site, 24 by 24) */
-  --ink-mark-thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 10h4v11H2z'/%3E%3Cpath d='M8 21V10.2L12.6 3c1.3-.2 2.5.9 2.3 2.3L14.3 9H20a2 2 0 0 1 2 2.4l-1.7 7.8A2.3 2.3 0 0 1 18 21z'/%3E%3C/svg%3E");
+  /* the thumbs-up as an OUTLINE (the owner's word of 2026-12-16, about 04:41 UTC: "the thumbs up should be just an
+     outline of a thumbs up!"): strokes only, its inside empty, 2.25 on a 24 box, round ends and joins. The path is
+     lucide's thumbs-up (ISC licence, the package the site already ships), kept as the mask's own data, never imported. */
+  --ink-mark-thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10v12'/%3E%3Cpath d='M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z'/%3E%3C/svg%3E");
 }
 .sf-ink-mark {
   display: inline-block;
