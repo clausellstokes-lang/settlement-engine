@@ -42,6 +42,7 @@ import { FULL_MIN_VIEWPORT } from './components/nav/arrowGeometry.js';
 import LegalRibbonRow from './components/footer/LegalRibbonRow.jsx';
 import FeatureErrorBoundary from './components/FeatureErrorBoundary.jsx';
 import Button from './components/primitives/Button.jsx';
+import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
 import IconButton, { IconBlotContext } from './components/primitives/IconButton.jsx';
@@ -130,6 +131,8 @@ export default function App() {
   // variables; it pins only where the full arrow shows (the bottom bar holds the edge below).
   const { footerRef } = useChromeInsets(!narrow);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  // A FAILED PAGE STANDS ON ABOUT'S GROUND (NOT FOUND 1, unit (n4) (i)): set while the route's boundary shows its sheet.
+  const [routeFailed, setRouteFailed] = useState(false);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
   // Auth-modal visibility lives on the store's uiSlice (restoration #16) so the
   // signup/unlock PricingMomentCard can open sign-in, not the buy-credits wall.
@@ -581,7 +584,7 @@ export default function App() {
 
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
-  const pageBg = resolveViewBackground({ view: SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
+  const pageBg = resolveViewBackground({ view: routeFailed ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
 
   return (
     <>
@@ -768,21 +771,11 @@ export default function App() {
             kind="react.render.route"
             resetKeys={[view]}
             fallback={(error, retry) => (
-              <div
-                role="alert"
-                style={{ margin: SP.md, padding: `${SP.xs}px ${SP.md}px`, borderLeft: '2px solid var(--oc-rubric)', color: 'var(--oc-rubric)', fontSize: FS.sm, fontFamily: sans }}
-              >
+              // THE SHEET OF A PAGE THAT FAILED (NOT FOUND 1, unit (n4) (i)): the reading sheet below the header strip, its
+              // gold Reload and its sepia Try again (components/PageFailed.jsx); each press and the tab's title as before.
+              <PageFailed onRetry={retry} onShown={setRouteFailed}>
                 <RouteErrorTitle view={view} />
-                <div style={{ fontWeight: 700, marginBottom: SP.xs }}>{ROUTE_ERROR_HEADING}.</div>
-                <div style={{ display: 'flex', gap: SP.sm }}>
-                  <Button variant="danger" size="sm" onClick={() => window.location.reload()} style={{ minHeight: 44 }}>
-                    Reload
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={retry} style={{ minHeight: 44 }}>
-                    Try again
-                  </Button>
-                </div>
-              </div>
+              </PageFailed>
             )}
           >
             <Suspense fallback={<Loading />}>
