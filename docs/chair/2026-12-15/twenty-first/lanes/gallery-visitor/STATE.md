@@ -604,6 +604,30 @@ Chronicle" and "a shareDm dossier keeps the notes tabs off" press 'Chronicle' (w
 chronicle renders the tab with its empty state" became "an empty chronicle shows neither a Chronicle nor a Notes tab".
 GATES: those three files, 28 of 28.
 
+## "FROM THE MAKER", PAGED (migration 224; the chair's rulings of 09:25 and 11:34 UTC on 2026-12-16, its (2))
+
+BUILT, security class, red first. NEW `supabase/migrations/224_gallery_from_the_maker.sql`, NEVER APPLIED: a NEW function
+`list_gallery_from_maker(source_slug, after_score, after_published, after_id)`, security definer, search path pinned, execute
+revoked from public and granted to anon and authenticated as the old read's; the old read and its grant untouched. (a) it serves
+the old read's fields less its maker name, nothing more; (b) only the maker's settlements that are listed: never the one read, never
+unlisted, a players'-link one, one taken down by staff (admin_deleted_at), one under a moderation ban, another maker's, nor any while
+the maker's account is banned, disabled or deleted; (c) likes x 20 + views, highest first, then the day published, newest first,
+then id; 20 a page by that keyset, no offset. (e) Its row in `tests/security/functionGrantClasses.js`: 'ANYONE'; the default-grants
+suite 53 of 53.
+RED FIRST (`tests/security/galleryMakerIdentity.pglite.test.js`, the hosted chain, 45 listed rows with ties): (a), (b), (c) and (d)
+"over a fixed set of rows, the pages neither repeat nor skip a settlement" (pages 20, 20, 5; every listed one once): 5 red without
+224, 19 of 19 with it.
+THE CLIENT: the first page is the new read's (`lib/gallery.js :: fetchMoreByCreator`, its call moved; the old read is called by
+nothing now); NEW `src/lib/galleryFromMaker.js` (the keyset after a tile; the next page, cut by the Gallery's own door,
+`sanitizeTile`, now exported); NEW `src/components/gallery/FromTheMaker.jsx` (the cards; the next page as the reader nears the
+list's end; a "Show more" line at the end while a page may follow, kept when a read fails; nothing scrolls inside a window).
+NEW `tests/ui/fromTheMaker.test.jsx` (4); `tests/ui/galleryListedMaker.test.js` its mock re-aimed to the new read (was the old).
+PICTURES (`pictures-224/`): the list at 1440 and 390, its head and its end after scrolling (25 cards, two pages).
+GATES: the security folder with the migration lints and the Gallery's page tests: 5 red of 3031: gapless (ruled), the join's own
+two, and galleryPage's two (TO FIX AFTERWARDS, red on the base).
+CHOICES MADE, FOR STRIKING: 51. the tie order's first column is the day published (served, and fixed while a settlement is listed;
+a fresh publish may move it), the second its id; 52. the maker's banned, disabled or deleted account empties the list.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
@@ -615,7 +639,7 @@ strike (18 to 20 went with V4).
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
 2. NEXT: From the maker's order and pages (220 in place), and no Notes tab on a shared page (Chronicle only with entries): the chair's messages of 09:25, 09:32, 09:35.
-   (54) is BUILT (migration 223). The Chronicle item is pushed. From the maker: a NEW function in its own migration after 223 (the chair's 11:34 (2)). (54) was ordered (the chair's 08:11 order, (3)): build it next, in migration 220 while unmerged (else 221),
+   (54) is BUILT (migration 223). The Chronicle item is pushed. From the maker is BUILT (224). (54) was ordered (the chair's 08:11 order, (3)): build it next, in migration 220 while unmerged (else 221),
    with its red-first cases in `tests/security/galleryMakerIdentity.pglite.test.js`; the Account line of (52)(e) changes in its commit.
    Otherwise build only what a chair's message orders, one unit and one push each, on this lane's tip.
 3. On the owner's list, his alone: migrations 218, 219 and 220 applied by his hands before the deploy, once merged; only then

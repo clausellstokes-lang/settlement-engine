@@ -338,6 +338,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "list_founder_seats_public()": 'ANYONE',
   "list_gallery_comments(uuid)": 'ANYONE',
   "list_gallery_dossiers(integer,integer,text,text,jsonb,boolean)": 'ANYONE',
+  "list_gallery_from_maker(text,bigint,timestamp with time zone,uuid)": 'ANYONE', // 224: "From the maker", paged (signed at 11:34 (2)(e))
   "list_gallery_maps(integer,integer,text,text,jsonb)": 'ANYONE',
   "list_gallery_more_by_creator(text,integer)": 'ANYONE',
   "list_gallery_reports(text,integer)": 'USER',

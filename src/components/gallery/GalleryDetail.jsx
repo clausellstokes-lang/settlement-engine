@@ -17,7 +17,7 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
 import ShareToGallery from '../ShareToGallery.jsx';
 import GalleryComments from './GalleryComments.jsx';
-import GalleryListCard from './GalleryListCard.jsx';
+import FromTheMaker from './FromTheMaker.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import { SectionHead } from '../organic/Devices.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
@@ -258,11 +258,7 @@ export default function GalleryDetail({
   const fromMaker = others.length > 0 ? (
     <Surface as="article" className="lk-page gv-community">
       <SectionHead id="gv-from-maker">From the maker</SectionHead>
-      <div className="sg gv-cards">
-        <ul className="sg-cards">
-          {others.map((item) => <GalleryListCard key={item.slug} item={item} onOpen={onOpen} onVote={() => onOpen?.(item.slug)} voting={false} />)}
-        </ul>
-      </div>
+      <FromTheMaker slug={dossier.slug} first={others} onOpen={onOpen} />
     </Surface>
   ) : null;
   visit.community = [

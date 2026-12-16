@@ -571,11 +571,12 @@ async function bumpPublicView(slug) {
   }
 }
 
-export async function fetchMoreByCreator(slug, limit = 6) {
+// "FROM THE MAKER"'s FIRST PAGE (migration 224; the chair's ruling of 11:34 UTC on 2026-12-16): the paged read, 20 most liked and viewed;
+// the pages after it are galleryFromMaker.js's. The old read (list_gallery_more_by_creator) is no longer called.
+export async function fetchMoreByCreator(slug) {
   if (!isConfigured || !slug) return [];
-  const { data, error } = await supabase.rpc('list_gallery_more_by_creator', {
+  const { data, error } = await supabase.rpc('list_gallery_from_maker', {
     source_slug: slug,
-    limit_count: limit,
   });
   if (error) {
     console.error('[gallery] more-by-creator failed:', error);
@@ -758,7 +759,7 @@ function readGovernmentType(data) {
 // the FALLBACK), so before this seam the veil was outrun by the field beside it.
 // Veiling at the boundary rather than per-field means a new hoisted column is covered
 // on arrival. Cheap: veilDeep returns the SAME references when nothing is flagged.
-function sanitizeTile(row) {
+export function sanitizeTile(row) {
   const data = row.data || {};
   return veilPublicPayload({
     id:           row.id,

@@ -31,7 +31,7 @@ const OTHER = { id: '22222222-2222-2222-2222-222222222222', public_slug: 'zq-oth
 function serve(row, more = [OTHER]) {
   supabase.rpc.mockImplementation(async (fn) => {
     if (fn === 'get_gallery_dossier') return { data: [row], error: null };
-    if (fn === 'list_gallery_more_by_creator') return { data: more, error: null };
+    if (fn === 'list_gallery_from_maker') return { data: more, error: null }; // RE-AIMED (224): was list_gallery_more_by_creator
     if (fn === 'get_gallery_vote_state') return { data: [{ net_votes: 0, voted: false }], error: null };
     return { data: [], error: null };
   });

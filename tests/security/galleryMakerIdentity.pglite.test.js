@@ -267,3 +267,122 @@ describe('(54) the maker\'s picture: the key, the bucket\'s rules, the listed re
     await h.exec('drop policy "zz probe: avatars own key or open" on storage.objects; drop policy "zz probe: another bucket by key" on storage.objects;');
   });
 });
+
+/**
+ * "FROM THE MAKER", PAGED (GALLERY VISITOR 1; migration 224; the chair's rulings of 09:25 and 11:34 UTC on 2026-12-16, its (2)).
+ * The hosted chain, read as a visitor. What is guaranteed:
+ *   (a) the read serves no field the old read (list_gallery_more_by_creator) does not serve, and no maker name;
+ *   (b) it returns only that maker's settlements that are listed: never the one being read, never an unlisted one, a players'-link
+ *       one, one taken down by staff, one under a moderation ban, another maker's, nor any while the maker's account is banned;
+ *   (c) its order is likes x 20 + views, highest first, then the day published, newest first, then id; 20 a page by a keyset;
+ *   (d) over a fixed set of rows, the pages neither repeat nor skip a settlement.
+ */
+describe('(224) "From the maker", paged', () => {
+  const M = '00000000-0000-0000-0000-0000002240a1';
+  const OTHER_MAKER = '00000000-0000-0000-0000-0000002240b2';
+  const VOTER = (i) => `00000000-0000-0000-0000-0000002249${String(i).padStart(2, '0')}`;
+  const sid = (i) => `00000000-0000-0000-0000-00002241${String(i).padStart(4, '0')}`;
+  /** @type {import('@electric-sql/pglite').PGlite} */
+  let g;
+  const gq = async (/** @type {string} */ sql, /** @type {unknown[]} */ args = []) => (await g.query(sql, args)).rows;
+  const anonRead = async (/** @type {string} */ sql, /** @type {unknown[]} */ args = []) => {
+    await g.exec("set test.uid = ''; set request.jwt.claim.role = 'anon'; set role anon;");
+    try { return await gq(sql, args); } finally { await g.exec('reset role; reset request.jwt.claim.role;'); }
+  };
+  const page = (/** @type {any[]} */ args) => anonRead('select * from public.list_gallery_from_maker($1, $2, $3, $4)', args);
+  const all = async (/** @type {string} */ slug) => {
+    const seen = [];
+    let cur = [slug, null, null, null];
+    for (let n = 0; n < 20; n += 1) {
+      const rows = await page(cur);
+      if (!rows.length) break;
+      expect(rows.length, 'a page holds at most 20').toBeLessThanOrEqual(20);
+      seen.push(...rows);
+      const last = rows.at(-1);
+      cur = [slug, Number(last.net_votes) * 20 + Number(last.view_count), last.published_at, last.id];
+    }
+    return seen;
+  };
+  const LISTED = 45; // three pages: 20, 20, 5
+  const mk = async (/** @type {number} */ i, /** @type {Record<string, unknown>} */ o = {}) => {
+    const row = { owner: M, isPublic: true, views: 0, published: '2026-10-01T00:00:00Z', ...o };
+    await gq(`insert into public.settlements (id, user_id, name, tier, data, is_public, public_slug, view_count, published_at, unlisted_slug, visibility)
+      values ($1, $2, $3, 'town', '{"name":"T","tier":"town"}'::jsonb, $4, $5, $6, $7, $8, $9)`,
+    [sid(i), row.owner, `T${i}`, row.isPublic, row.isPublic ? `fm-${i}` : null, row.views, row.published, row.link || null, row.link ? 'unlisted' : 'public']);
+  };
+
+  beforeAll(async () => {
+    ({ db: g } = await bootHostedChain());
+    for (const id of [M, OTHER_MAKER, ...Array.from({ length: 6 }, (_, i) => VOTER(i))]) await gq('insert into auth.users (id, email) values ($1, $2) on conflict do nothing', [id, `${id.slice(-6)}@example.test`]);
+    await gq("update public.profiles set external_name = 'Zq Maker Name', display_name = 'Zq Display', public_identity_opt_in = false, tier = 'premium' where id = $1", [M]);
+    await gq("update public.profiles set tier = 'premium' where id = $1", [OTHER_MAKER]);
+    await mk(0, { views: 1 }); // the one being read
+    // 45 listed, with ties: views cycle 0..4, a few likes, and days that repeat
+    for (let i = 1; i <= LISTED; i += 1) await mk(i, { views: i % 5, published: `2026-10-${String(1 + (i % 3)).padStart(2, '0')}T00:00:00Z` });
+    for (const [i, voters] of [[3, 2], [7, 1], [11, 6], [20, 1]]) for (let v = 0; v < voters; v += 1) await gq('insert into public.gallery_votes (settlement_id, user_id) values ($1, $2)', [sid(i), VOTER(v)]);
+    await mk(100, { isPublic: false }); // unlisted
+    await mk(101, { isPublic: false, link: 'fm-link-101' }); // a players' link alone
+    await mk(102); await gq('update public.settlements set admin_deleted_at = now() where id = $1', [sid(102)]); // taken down
+    await mk(103, { isPublic: false }); await gq('update public.settlements set moderation_banned_at = now() where id = $1', [sid(103)]); // banned
+    await mk(104, { owner: OTHER_MAKER, views: 999 }); // another maker's
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('224_gallery_from_the_maker.sql is present', () => {
+    expect(existsSync(resolve(MIGRATIONS_DIR, '224_gallery_from_the_maker.sql'))).toBe(true);
+  });
+
+  it('(a) no field the old read does not serve, and no maker name', async () => {
+    const rows = await page(['fm-0', null, null, null]);
+    expect(rows.length).toBe(20);
+    const old = await anonRead('select * from public.list_gallery_more_by_creator($1, 6)', ['fm-0']);
+    expect(old.length).toBeGreaterThan(0);
+    const oldKeys = new Set(Object.keys(old[0]));
+    expect(Object.keys(rows[0]).filter((k) => !oldKeys.has(k))).toEqual([]);
+    expect(Object.keys(rows[0])).not.toContain('author_name'); // anchored: the row's keys are read on the line above
+    const s = JSON.stringify(rows);
+    expect(s).toContain('fm-'); // the rows are the listings
+    expect(s).not.toMatch(/Zq Maker Name|Zq Display/); // anchored: the rows are asserted present on the line above
+    expect(s).not.toContain(M); // anchored: the rows are asserted present above
+  });
+
+  it('(b) only the maker\'s listed settlements: never the one read, unlisted, a players\' link, taken down, banned, or another maker\'s', async () => {
+    const ids = (await all('fm-0')).map((r) => r.id);
+    expect(ids.length).toBe(LISTED);
+    expect(new Set(ids)).toEqual(new Set(Array.from({ length: LISTED }, (_, i) => sid(i + 1))));
+    for (const i of [0, 100, 101, 102, 103, 104]) expect(ids, `settlement ${i}`).not.toContain(sid(i)); // anchored: the whole set is asserted equal above
+    // a source that is not listed names no maker; a banned maker's account shows nothing
+    expect(await page(['fm-100', null, null, null])).toEqual([]);
+    await gq('update public.profiles set banned_at = now() where id = $1', [M]);
+    expect(await page(['fm-0', null, null, null])).toEqual([]);
+    await gq('update public.profiles set banned_at = null where id = $1', [M]);
+    expect((await page(['fm-0', null, null, null])).length, 'anchored: in good standing again').toBe(20);
+  });
+
+  it('(c) the order: likes x 20 + views, then the day published, newest first, then id', async () => {
+    const rows = await all('fm-0');
+    const key = (r) => [Number(r.net_votes) * 20 + Number(r.view_count), new Date(r.published_at).getTime(), r.id];
+    const sorted = [...rows].sort((a, b) => {
+      const [x, y] = [key(a), key(b)];
+      return y[0] - x[0] || y[1] - x[1] || (y[2] > x[2] ? 1 : y[2] < x[2] ? -1 : 0);
+    });
+    expect(rows.map((r) => r.id)).toEqual(sorted.map((r) => r.id));
+    expect(rows[0].id).toBe(sid(11)); // six likes: 120 and more
+  });
+
+  it('(d) over a fixed set of rows, the pages neither repeat nor skip a settlement', async () => {
+    const sizes = [];
+    let cur = ['fm-0', null, null, null];
+    const seen = [];
+    for (;;) {
+      const rows = await page(cur);
+      if (!rows.length) break;
+      sizes.push(rows.length);
+      seen.push(...rows.map((r) => r.id));
+      const last = rows.at(-1);
+      cur = ['fm-0', Number(last.net_votes) * 20 + Number(last.view_count), last.published_at, last.id];
+    }
+    expect(sizes).toEqual([20, 20, 5]);
+    expect(seen.length).toBe(new Set(seen).size);
+    expect(new Set(seen)).toEqual(new Set(Array.from({ length: LISTED }, (_, i) => sid(i + 1))));
+  });
+});
