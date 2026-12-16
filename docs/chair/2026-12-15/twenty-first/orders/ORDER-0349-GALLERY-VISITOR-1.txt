@@ -1,0 +1,16 @@
+ORDER BY MESSAGE TO GALLERY VISITOR 1, AS SENT at 03:49 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO GALLERY VISITOR 1, 03:49 UTC on 2026-12-16. THE OWNER STRIKES V4.
+His words, at about 03:44 UTC, above a quotation of my proposal of one gold "Forge your own" at the end of the
+settlement's sheet, just above the comments: "Don't do this:".
+(a) Remove V4 (`c51acd582929e1675815bb7aa07006dc93c0b989`): the gold blot at the sheet's foot goes, with its rule in
+   `galleryVisit.css`. The first line of Actions stays exactly as it is, in all four of its cases.
+(b) The cases V4 added to `tests/ui/galleryVisitorGuarantee.test.jsx` are RE-AIMED, never deleted: they now pin that
+   no button stands at the sheet's foot, and that the Actions line still carries the same control in its four cases.
+(c) Your seat stays security class: I read this unit whole before it joins. One line with the sha when pushed.
+(d) The fourth merge takes your lane at `eccc917abbe4818c45e1da4e1e3680ec2dad7030`, with V4 in it; leave that be. This
+   removal joins at the merge after.
+(e) Order: next, before your other units; it is small.
+Say in your next line that you hold this message.

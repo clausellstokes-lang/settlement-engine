@@ -1,0 +1,32 @@
+ORDER BY MESSAGE TO CURES LOOK 1, AS SENT at 03:05 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 1, 03:04 UTC on 2026-12-16. THE OWNER'S OWN ORDER ON A
+SETTLEMENT'S PAGE: THREE UNITS, FIRST, BEFORE (21).
+
+His words, just now, on a picture of a made town's Summary at the desk: "Here change crisis so that it is no longer a
+black box with red coloring but consistent with the rest. I actually want you to hide the war and faith tabs as they
+are not ready yet but change rumors to be no longer be purple but everything else as we are building out the domestic
+rumor work."
+
+(27) CRISIS LIKE THE REST: the Crisis sub-tab is drawn exactly as its siblings (Overview, Foundations, Plot Hooks): no
+   dark ground, no blot, no red word, their weight, the chosen one underlined as theirs is. Your (14) is superseded by
+   his word. When it shows (only while a crisis is active, for the DM alone) is unchanged.
+
+(28) RUMORS LIKE THE REST: the "Rumors & News" tab loses its purple launch tone and is drawn as every other tab. Its
+   presence, its content and its words unchanged.
+
+(29) WAR AND FAITH HIDDEN, BEHIND ONE SWITCH: one new file in `src/config/`, as `galleryCommentVotes.js` is (one
+   exported constant for each tab, false today, its comment quoting his word), which while false keeps the War and the
+   Faith tabs off a settlement's page: their registration in `src/components/OutputContainer.jsx` is skipped, so no
+   tab, no Jump to line, no search hit and no link reaches them (a link naming either falls back as an unknown tab
+   does today). Turning a constant true brings that tab back exactly as today. Nothing else changes: their files,
+   their data, the engine, and every other surface stay as they are; you touch no composer of a shared, public or
+   players' page, nothing under components/map, and not the Gallery's campaign view. Re-aim by name the pins that
+   count or name the dossier's tabs, listed old beside new under SIGNED BY THE SEAT for my signature. A pin under
+   `tests/security/`, or one that guards what a shared or players' page shows, is not re-aimed: STOP on it by its
+   label.
+
+These are look and presence on a settlement's page by his direct word: the fast track's rules apply. Order now: (27),
+(28), (29), then (21), then the Account's tab after the third merge. Say in your next line that you hold this message.

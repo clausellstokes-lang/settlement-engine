@@ -1,0 +1,18 @@
+ORDER BY MESSAGE TO CURES LOOK 1, AS SENT at 02:24 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 1, 02:24 UTC on 2026-12-16. AN ADDITION TO UNIT (22),
+BY NAME.
+
+1b. THE SURVEYOR'S DOOR (`src/components/surveyor/SurveyorDoor.jsx`, the tab fixed at the left edge for a signed-in
+account; its sheet `src/index.css` `.sf-door-tab`). On my build of the remade third merge, signed in, at 1440 by 900,
+it draws as an empty pale square, 44 by 32, on every page: the Button's own small size wins over the tab's 96 px, and
+at rest the tab carries no word or mark, so it reads as a broken box. Draw it as a slim bookmark at the page's left
+edge: the blot of its own AI ink, 44 wide, tall enough to carry its existing label ("Ask the Surveyor", the same key)
+written down the tab at rest, reading from foot to head, in the small capitals the flag uses today; the hover flag
+then goes, since the words are already shown. Same place and same rules of when it shows, the 44 px floor kept. The
+phone's form (Form B, the tab under the header with its own words) is unchanged. No new word: the label is the one key
+it has today. List it under CHOICES MADE as 1b, old beside new.
+
+Nothing else of (22) changes. Say in your next line that you hold this message.

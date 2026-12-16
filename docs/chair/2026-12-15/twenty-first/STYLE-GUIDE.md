@@ -1,6 +1,6 @@
 # THE STYLE GUIDE OF THE SITE
 
-Kept by the twenty-first chair. Written 03:25 UTC on 2026-12-16 from the site as built in the chair's own build of the
+Kept by the twenty-first chair. Written 03:23 UTC on 2026-12-16 from the site as built in the chair's own build of the
 third merge, measured that night, with what is already ordered marked ORDERED. Every line is the owner's to strike. Where
 this guide and a later entry of the chair's (`CHAIR-HANDOFF-TWENTY-FIRST.md`) differ, the entry governs. A settlement's
 page is the reference for every other page. A builder's look choice is measured against this guide and listed in its

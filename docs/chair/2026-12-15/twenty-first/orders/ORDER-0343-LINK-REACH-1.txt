@@ -1,0 +1,31 @@
+ORDER BY MESSAGE TO LINK REACH 1, AS SENT at 03:43 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LINK REACH 1, 03:43 UTC on 2026-12-16. ONE MORE ITEM FROM THE
+OWNER, FAST TRACK (look only: you build, I read after): THE BLOT'S HOVER WAVE. His words: "For the buttons, in
+addition to what you've done to make them stand out when hovered over, I would like the blotches to have a light wavy
+animation touch if you can help it. What do you think?"
+
+MY RULING:
+(a) The motion answers the pointer and never runs on its own. While a blot button is hovered, or has keyboard focus
+   (`:focus-visible`), its ink's edge undulates slowly, as wet ink creeping into paper; when the pointer leaves, it
+   settles back smoothly, with no snap.
+(b) Light: the edge moves 2 px at most; one cycle takes about 3 seconds, eased in and out. The button's box and its
+   words never move: no layout shift, the same press target.
+(c) Only the hovered or focused button moves. Nothing anywhere moves by itself.
+(d) `prefers-reduced-motion: reduce` turns the wave off entirely; the existing hover sign stays. Where the screen has
+   no hover (touch), there is no wave.
+(e) How: move the ink's mask (a second, slightly larger mask layer drifting, or a small transform of the `::before`
+   about its centre), which repaints one small element. NO animated SVG filters (turbulence or displacement): they
+   repaint every frame.
+(f) Where: every blot button, the chosen black one included. NOT the launch skin (it keeps its shimmer; two motions on
+   one button is busy), NOT the painted header, NOT the sign-in pop-up: the same exclusions as the link sign
+   (`[data-sf-arrow-header] *`, `.sg-signin-sheet *`, `[aria-labelledby="auth-modal-title"] *`).
+(g) Proof: a test pinning that the wave is bound to hover and focus only and is off under reduced motion. Record a
+   short clip (a Playwright video at 1440 wide, about 6 seconds: the pointer resting on a gold, a sepia and a black
+   blot in turn) and name its path in your report; I show it to the owner.
+(h) Choices beyond these: CHOICES MADE, FOR STRIKING.
+
+ORDER: after the census you are on, unless that census will run past another hour; then this first. Say in your next
+line that you hold this message.

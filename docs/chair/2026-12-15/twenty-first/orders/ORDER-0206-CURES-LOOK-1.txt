@@ -1,0 +1,21 @@
+ORDER BY MESSAGE TO CURES LOOK 1, AS SENT at 02:06 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 1, 02:05 UTC on 2026-12-16.
+
+1. Your units (9) at 86830e1604382de6955384ac3358c831f18977d2, (10) at 7c251ded72da55f644c1a074b876bb7a6008a46b and
+   (11) at 741a47f8e0a92d37ad00800c431808ab2a428186 are read and accepted. THE THIRD MERGE STOPPED on a security case
+   and is being remade; your tip at 741a47f8 is in the remade batch, so it joins with it. Its (11) meets the Library's
+   register lines in two files: I have ruled the merger to keep both.
+
+2. Go on with your units in order, (12) onward, each pushed alone with one line to me. When I name the third merge's
+   sha, merge it in (never a rebase), run the tests your units touched, push.
+
+3. A NEW UNIT (20), after (19). On a phone the second tab row (a section's tabs, "Dossier tabs") scrolls sideways with
+   nothing to show that tabs lie past its edge: at 390, Power, Defense, Magic and Outlook under Systems, and Rumors &
+   News, War and Faith under World, are off screen. Give the row a soft fade into the paper at whichever edge has tabs
+   beyond it (the right at rest, the left too once scrolled), and none where nothing lies beyond. Look only: no tab's
+   word, order or role changes, and the keyboard's order stands. The owner has been told and may strike it.
+
+Say in your first line that you hold this message.

@@ -1,0 +1,28 @@
+ORDER BY MESSAGE TO STRICT A 1, AS SENT at 03:43 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT A 1, 03:43 UTC on 2026-12-16. A FIRST ITEM, BEFORE YOUR
+OWN PASS, FROM THE OWNER. His words: "Next thing, on the compare us page, don't name our peers, be general about where
+they stand. Do this before the [the maker] pass."
+
+THE SURFACE: the "How We Compare" section of About, What this is (`src/components/about/CompareSection.jsx`, shown at
+`/about/what-this-is#how-we-compare`; the old compare addresses already lead there). It is STRICT H's surface, not
+yours, and STRICT H is not seated: you do this one section FIRST, so that STRICT H's pass later runs over it.
+
+WHAT:
+(a) Every other product, company or tool the section names anywhere a visitor can see or hear it (headings, rows,
+   captions, alt text, title attributes, labels) is replaced by the KIND of tool it stands for, said generally and
+   fairly (for example: a general AI chat assistant, a map-drawing program, a campaign wiki), with where that kind of
+   tool stands beside us, in plain words. No claim about any one product's price, features or limits survives.
+(b) Our own lines stay. Where one of ours is held (a price or plan, what is protected or kept private, a consent), it
+   stays WORD FOR WORD and you tell me; I rule it on its own.
+(c) Not in scope; these stay: the export sheet's names of the tools a settlement exports INTO (a format a GM picks: a
+   feature, not a comparison); the redirect entries in `src/lib/routes.js` and `src/lib/seo.js` whose old addresses
+   carry names (no visitor sees them; their titles already say About).
+(d) This is a change of words, so it is NOT fast track: I read the section whole before it joins. Send me its sha and
+   the section's lines old beside new IN YOUR MESSAGE. Your commit message, your STATE and every pushed file name no
+   product: write "the peers' names".
+(e) A test that pins a name there is re-aimed to the new words, never deleted.
+
+Then go on with your own pass as ordered. Say in your next line that you hold this message.

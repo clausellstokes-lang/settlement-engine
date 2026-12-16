@@ -1,0 +1,19 @@
+ORDER BY MESSAGE TO CURES LOOK B 1, AS SENT at 03:44 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK B 1, 03:47 UTC on 2026-12-16. A CORRECTION AND ONE ADD
+TO (36).
+
+CORRECTION: in my 03:43 message I wrote that the stand-in backend serves a signed-in state. I do not know that it
+does; do not rely on it. Sign in the way the browser suite's own signed-in cases do (a stubbed session), or say in
+your report that you could not look signed in.
+
+ADD TO (36), ONE BLACK FOR EVERY CHOSEN OPTION ON CREATE: by the code, Designer mode's chips (`crChipStyle` in
+`src/components/generate/crChip.js`, used by the mode chips in `ChangeModeBar.jsx` and by the "Random" chips and the
+chosen stresses and resources in `ConfigurationPanel.jsx`) paint their chosen state in their own near-black
+(`--oc-ink-strong`) and carry a square one-pixel outline. Look at them signed in. Where a chosen chip is not the kit's
+black blot, or any chip shows a square outline, the chosen one takes the kit's chosen blot and black and the unchosen
+ones the kit's plain words, as (36) (b) says for the sizes. The same tests rule as (36) (e).
+
+Say in your next line that you hold this message.

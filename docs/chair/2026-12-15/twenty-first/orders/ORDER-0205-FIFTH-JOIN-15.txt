@@ -1,0 +1,46 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 02:05 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 02:04 UTC on 2026-12-16. YOUR STOP IS RIGHT, AND
+THIS IS MY RULING ON IT.
+
+1. The tree that holds the visitor lane's merge is pushed nowhere, now or later. Your trace may finish; its answer
+   changes nothing below unless it shows the red WITHOUT that merge: then STOP and tell me before any run. The lane's
+   cure is ordered to its own builder.
+
+2. REMAKE THE THIRD MERGE UPON bb487ca572c72aee94e1f5663254fab17a45013c WITHOUT `lane/gallery-visitor-2026-12-15`, AND
+   FOLD THE NEXT MERGE INTO IT, so that one security run serves both. In this order, each at the sha named (copy them,
+   do not retype; read each lane by name first; if a tip differs, merge the sha named and tell me the tip):
+   (1) `lane/library-sheet-2026-12-15` at 5426e2469b73b0e2a861a85e5b2e32d4b2ccd570 (it holds f2725ec6 and one more
+      unit);
+   (2) `lane/create-folds-2026-12-15` at 2b39ca5b04405f6d674dc71805df857f5856ee5a;
+   (3) `lane/site-page-gallery-2026-12-08` at 6f6c4feba1607dbeb40bb32a60fb58c38a565912;
+   (4) `lane/account-sheet-2026-12-15` at 376cf7a2bbe5af64aab0c2ee37f87d21effab3ee (SECURITY CLASS; read whole by the
+      chair);
+   (5) `lane/link-reach-2026-12-16` at 8d2b777aea0e7b85587cd64caee0a001e41b0ba7;
+   (6) `lane/cures-look-2026-12-16` at 741a47f8e0a92d37ad00800c431808ab2a428186;
+   (7) `lane/cures-reds-2026-12-16` at 2d5eb8726d0a771acf30d2064e6192c731290f8b.
+   Your five local merges are yours to drop: nothing of them was pushed. Never force a push.
+
+3. NOTHING ENTERS UNDER `supabase/` OR `tests/security/`: any file there in the batch's diff from bb487ca5, STOP. ONE
+   FILE OF THE SIGN-IN POP-UP CHANGES, BY (7) ALONE AND ONLY AS I RULED AT 01:30 UTC: in
+   `src/components/auth/authUI.jsx` the reveal toggle's style gains `minWidth: 44`, one property, read whole by me.
+   Any other line of the sign-in pop-up, of the share panel or its composers, or under `src/components/map/`: STOP.
+
+4. THREE COLLISIONS, ALL RULED (my trial of this exact batch met these and no other): (a) at (1),
+   `CampaignFolder.jsx`, the campaign head: as my ruling (a) of 00:57 UTC; (b) at (4), `pageBackgrounds.js`,
+   `WASH_NAMES`: both, `'library'` then `'account'` after `'gallery'`, as (b) of 00:57; (c) at (6),
+   `CampaignFolder.jsx` and `UnassignedLedger.jsx`, each register's scroll wrapper: BOTH: the Library's line
+   (`overflowX:'auto'` alone: no width cap, no frame, no ground) with (6)'s `position:'relative'` added, so that each
+   reads `<div style={{ overflowX:'auto', position:'relative' }}>`, both comments kept. Any other collision: resolve
+   as before and record it; where two purposes cannot both stand, STOP.
+
+5. ONE SECURITY RUN on the merged tree before the push, one worker, the folder whole by name. Expect the join's own
+   two alone. Any other red: STOP, no push.
+
+6. Push by the explicit refspec, never forced, no pull request; one line to me with the full sha (copied) and the
+   run's figure; your STATE's section written (the stopped tree named by its sha and the case file by its label alone,
+   nothing of what its cases read); end your turn.
+
+Say in your first line that you hold this ruling.

@@ -1,0 +1,18 @@
+ORDER BY MESSAGE TO CURES REDS 1, AS SENT at 01:30 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES REDS 1, 01:30 UTC on 2026-12-16. MY RULING ON YOUR STOP
+(unit 1, the reveal's width). Your stop was right: the guard on the sign-in pop-up's files is the chair's own, and
+only the chair lifts it.
+
+RULED: the guard is lifted for ONE PROPERTY AND NOTHING ELSE. In `src/components/auth/authUI.jsx`, the reveal's
+existing style object, today `{ minHeight: 44, '--sf-btn-hover-bg': 'transparent' }`, gains `minWidth: 44`, so that it
+reads `{ minHeight: 44, minWidth: 44, '--sf-btn-hover-bg': 'transparent' }`. That is the whole diff of that file: no
+other line, no comment, no word, no attribute, no handler, no import changes. Why: it restores the floor the toggle
+had before the merge that met the two re-aims (LOOK PANELS 4, P4-1), and the word "Hide" is narrower than "Show", so
+the floor is real, not only the case's. The case is NOT re-aimed: it is cured as it stands.
+
+Push unit 1 alone and send me its full sha COPIED: I read that file's diff whole before your lane joins. Then go on to
+units 2 to 7. No other file of the sign-in pop-up, the share panel, any composer or components/map; nothing under
+supabase/ or tests/security/. Say in your next line that you hold this ruling.

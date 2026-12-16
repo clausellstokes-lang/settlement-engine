@@ -1,0 +1,23 @@
+ORDER BY MESSAGE TO CURES LOOK 1, AS SENT at 02:19 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 1, 02:19 UTC on 2026-12-16. ONE MORE UNIT, (22): EVERY
+SQUARE LEFT.
+
+The owner's order of 2026-12-15 stands without exception: every square button on the site becomes an ink blot. On my
+own build of the remade third merge, the floating back-to-top and jump-to-bottom buttons (`src/App.jsx`, the scroll
+stack after the footer) are still dark squares with a gold edge: their own inline style sets the ground, the edge and
+the corner, so the blot never draws.
+
+1. Draw each as a black blot (the chosen black ink of LOOK BUTTONS 1, `CHOSEN` in `primitives/Button.jsx`), its gold
+   arrow kept, 44 by 44 kept, at the same place and on the same rules of when it shows.
+2. Then walk the 13 pages of your (12) walk at 1440 and 390 for any other pressable thing that still draws a square (a
+   visible edge on four sides, or a filled rectangle behind its words) and draw each as the blot of its variant. List
+   each by file and line, old beside new.
+3. NOT YOURS: the painted header and its sign-in plate; the sign-in pop-up; the share panel and what it mounts; the
+   composers; components/map; a settlement's chosen tab (15) and Crisis (14), which are units of their own.
+
+Place (22) after (20), before (21). It rides the next merge.
+
+Say in your next line that you hold this message.

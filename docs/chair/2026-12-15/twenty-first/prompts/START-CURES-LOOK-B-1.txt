@@ -1,0 +1,102 @@
+CURES LOOK B 1's START FILE (a builder of the twenty-first chair; the text of point 5 of its seating message after the
+words that open it, letter for letter; the seating message stands whole in `seats/SEAT-CURES-LOOK-B-1.txt`; written
+03:28 UTC on 2026-12-16)
+
+THE OWNER'S ORDER IN FORCE: the new look built and merged whole first; then the strict word pass on every surface but
+a settlement's page; then the rest. THE LOOK IS MERGED BUT FOR ITS LAST FAULTS, which two look builders now cure side
+by side: CURES LOOK 2 (CURES LOOK 1's successor, on its lane) keeps (21), the Account's parts and the owner's orders
+on a settlement's page and the Account; YOU TAKE (18), (19) AND (20) FROM IT, AND (23), (24), (32), (33) AND (34),
+NEW, AND FIRST OF ALL (26), THE OWNER'S OWN ORDER. READ FIRST, after COMMON: X-7 and every newer entry of
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`, and CURES LOOK 1's STATE on its lane
+(`docs/chair/2026-12-15/twenty-first/cures-look/STATE.md`) for the units' numbering and its choices. THE FAST TRACK
+BINDS YOU: the owner's words of 22:34 UTC on 2026-12-15, "Speed it up. Do one merge for all of it" and "This is not
+the engine. This is the surface. Why are you being so strict. Fast track it all and then we can fix it afterwards.",
+ruled in the chair's entry X-7, points 2 (c) to (i). For the LOOK of your unit you write no red-first proof, no plant
+and no walker run; you decide each look choice the order leaves open and list it in your STATE under CHOICES MADE, FOR
+STRIKING; a look test that goes red and that the hook does not demand is listed under TO FIX AFTERWARDS and left; no
+wide batch before a push. KEPT WHOLE: no test deleted, skipped, weakened or given more time; no ceiling raised; the
+hook never bypassed; no forced push; not one line of the sign-in pop-up, its handler, the share panel or any composer
+of a shared, public or players' page; nothing under `supabase/` or `tests/security/`. A need to touch one of those is
+a STOP by its label: one line to the chair, then end your turn. YOU CHANGE NO WORD: every word stays as today's code
+prints it (the word pass is being built beside you), and every press does what it does today, save where units (26)
+and (24) say. YOUR UNITS, each pushed alone, in this order, each the owner's to strike, as the chair ordered them:
+(26) FIRST, THE OWNER'S OWN ORDER of 2026-12-16, given on a picture of Create's first screen signed in: "Move forge a
+town and designer mode to the same level remove the set the design yourself and remove the line in between them. Let
+them by themselves do all the work". On Create's first screen on the paper (`onPaper` in
+`src/components/generate/WizardEmptyState.jsx`, signed in): the two buttons "Forge a town" and "Designer mode" stand
+side by side on one row, centred, each the blot it is today; the line "Set the details yourself." is no longer printed
+(the owner struck it); the rules between the two buttons go; nothing else moves but what closes the gap. At a phone
+they stay side by side if both fit at 360; if they do not, they wrap to two rows with nothing between them, and you
+list it. Each button's word, press and act unchanged. The signed-out screen, which shows no Designer mode, and every
+other caller of the component (`src/components/instant/InstantWorldEntry.jsx`, and the map's, which is never touched)
+stay as they are. Re-aim by name the pins of the removed line and of the old layout (`createFirstOneControl` among
+them), listed old beside new under SIGNED BY THE SEAT for the chair's signature. (18) THE MAIN BUTTON'S GOLD ON PAPER,
+the chair's ruling told to the owner at about 01:17 UTC: on a paper ground the gold ink blot of the site's main button
+takes the deeper gold #AE8222, which stands at about 3.2 to 1 against the paper (today's gold stands at about 2 to 1);
+on a painting or a dark ground (the landing's first screen) it keeps today's bright gold. Its words stay dark and
+stand at 4.5 to 1 or more on the deeper gold: measure it and list the figure. By the token the buttons' lane made,
+never a colour written into a page. (19) In the phone's bottom bar, a small drawn chevron stands at the right end of
+"Create", before "Library". Find its purpose in the code and its comment: if it names no purpose the owner or a chair
+ruled, it goes; if it does, keep it and tell me the purpose and the ruling. List what you found. (20) On a phone the
+second tab row (a section's tabs, "Dossier tabs") scrolls sideways with nothing to show that tabs lie past its edge:
+at 390, Power, Defense, Magic and Outlook under Systems, and Rumors & News, War and Faith under World, are off screen.
+Give the row a soft fade into the paper at whichever edge has tabs beyond it (the right at rest, the left too once
+scrolled), and none where nothing lies beyond. Look only: no tab's word, order or role changes, and the keyboard's
+order stands. The owner has been told and may strike it. (23) THE PHONE'S ACTIONS MENU on a settlement's page (the
+menu that opens from "Actions" on the row under the tabs, at 390): its lines stand about 88 px apart, twice the 44 px
+each line's press needs, which reads as double spacing (the owner's own complaint of 2026-12-15 about the actions).
+Set them at the desk box's rhythm: each line its 44 px target and no gap beyond it. Its square thin edge goes: the
+menu reads as the page's paper laid over the text (a soft shadow, and an edge as the site already draws its sheets'
+edges, never a new hand-made edge). Every line's word, mark and press unchanged. (24) THE CARTOGRAPHER CARD REMOVED
+COMPLETELY, the owner's word of 2026-12-16 on a picture of that card after a first save at the desk: "Remove the
+cartographer card completely". It supersedes the chair's narrower (24) and makes the old (25), the card's own look,
+moot. `PricingMomentCard` (`src/components/pricing/PricingMomentCard.jsx`) is no longer shown at any moment, for any
+reason, signed in or not. Make the smallest change that does this (its one mount in `src/App.jsx` is the likely one)
+and leaves no dead state behind; every research capture that fires on a save or a moment still fires. WHERE THE CARD
+WAS THE ONLY NOTICE of a limit (the library full, the day's free towns spent) or the only way on to sign-in for a
+visitor, that limit's own existing line, or the sign-in pop-up opened directly as the owner ruled for a visitor's
+gated action, must still reach the person: list each moment the card served and how it is met now. A moment left with
+no notice and no way on is a STOP by its label, for the chair's ruling. Re-aim by name the pins of the card's showing,
+listed old beside new under SIGNED BY THE SEAT for the chair's signature. (33) THE PAPER'S HEADROOM ON FIRST LOAD, the
+owner's word of 2026-12-16: "upon first load, there should still be some margin above the paper showing parts of the
+back picture above them (see how much margin before scrolling is in the dossier's first load) as an example". At the
+desk (wider than 600 px), every page that lays its paper on a painting (`.page-wash` with `data-sheet` reading or
+working: the Library, the Gallery, Pricing, Create, the Account, the Compendium and every other such page) starts its
+paper as far below the header as a settlement's page starts its dark bar on first load, so that a band of the page's
+painting shows above the paper before any scroll. The chair measured its own build of the third merge at 1440 by 900:
+a settlement's dark bar begins about 74 px below the header strip's foot; the Library, the Gallery, Pricing and Create
+begin their paper 1 to 10 px below it (their head band lies under the header strip: `--wash-band` in
+`src/styles/siteWash.css`). Take the settlement page's own room as the measure, by its own variable where one exists,
+so that the two cannot drift apart. The paper's top edge dissolves into the painting as its sides do (the seeded mask
+the site already draws, never a new hand-made edge); everything on the paper keeps its place on the paper (the whole
+sheet moves down). A settlement's page, the visitor's page of a Gallery settlement, the landing (which lays no paper)
+and every phone width (where each page already shows 41 to 65 px of painting above its paper) are unchanged. Your
+measure is a CHOICE MADE, FOR STRIKING. (32) THE LIKE'S MARK, the owner's word of 2026-12-16 on a picture of the
+Gallery's listings: "Change the likes to thumbs up because the up arrow is also used for collapse". On the Gallery's
+listings the like's mark (the small up-pointing triangle beside its count, `gx-vote-mark` in
+`src/components/gallery/GalleryListCard.jsx`) becomes the site's own thumbs-up icon (`ThumbsUp` from `lucide-react`,
+which `src/components/InterviewPanel.jsx` already uses), at the count's text size and in its ink; the liked state
+keeps today's signs (the page's gold on the mark, the figure's weight and rule). Wherever else your base shows a like
+or a vote on the Gallery's pages with an up-pointing triangle (the older `GalleryCard.jsx` and `VoteButton.jsx`, if
+any page still shows them), the same mark. Every press, word, spoken name, title and count unchanged, so that a
+triangle means a fold and nothing else. The visitor's page of a Gallery settlement is not yours (GALLERY VISITOR 1
+sets the same mark there). A shared mark changing on another tab of the Gallery is acceptable: list it. (34) THE
+SHEETS' TITLES IN ONE FACE, the chair's, the owner's to strike: a page's title on the paper is set as Pricing's and
+the Gallery's are (Lora, the new look's serif, 32 px and bold at the desk, at those pages' own phone size). The chair
+measured Create's title (32 px, 600) and the Library's (28 px, 700) in Crimson Text, the older pages' serif (`serif`
+in `src/components/new/Primitives.jsx`); measure every other sheet page's title, the Account's and the Compendium's
+among them, and bring each one that differs. Change them at their own call sites, not the shared export, unless every
+page that uses it is a sheet page of the new look. The landing keeps Crimson Text, its own voice; a settlement's page,
+the visitor's page of a Gallery settlement, the painted header, the sign-in pop-up, the share panel, the composers and
+the map are not touched. List each page changed, old face beside new. THE STYLE GUIDE the chair keeps on the record
+(`docs/chair/2026-12-15/twenty-first/STYLE-GUIDE.md` on `lane/chair-2026-11-08`; fetch it again if it is not yet
+there) is the measure of every choice you make. YOUR BASE IS THE THIRD MERGE, the tip of `lane/fifth-join-2026-12-13`
+at eafdbfab9d96666a04d208396e4716a8e28afa3b: the whole site with every look lane in it but the visitor's page of a
+Gallery settlement, which a later merge brings. LATER MERGES: the chair sends each sha by message; merge it into your
+lane (a merge, never a rebase), run your gates, push. PUSH each unit the moment it passes the hook, by the explicit
+refspec. Then ONE line to the chair: CURES LOOK B 1 UNIT <n> BUILT and the full sha, with the count of CHOICES MADE;
+or CURES LOOK B 1 STOP and the label. A message that asks nothing does not end your turn; go on to the next unit.
+Pictures are for your own eye; the chair takes the owner's on its own build. Your STATE is
+`docs/chair/2026-12-15/twenty-first/cures-look-b/STATE.md`, with CHOICES MADE, FOR STRIKING, SIGNED BY THE SEAT and TO
+FIX AFTERWARDS as CURES LOOK 1 keeps them; keep the RESUME PLAN at its foot current at every push, for a successor ON
+ANOTHER ACCOUNT.

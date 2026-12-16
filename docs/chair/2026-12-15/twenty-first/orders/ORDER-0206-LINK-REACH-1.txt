@@ -1,0 +1,13 @@
+ORDER BY MESSAGE TO LINK REACH 1, AS SENT at 02:06 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LINK REACH 1, 02:05 UTC on 2026-12-16.
+
+1. Your units 2 (75d32e3ebf34be85e5bdd74aa780fcfe822f7788) and 3 (8d2b777aea0e7b85587cd64caee0a001e41b0ba7) are read
+   and accepted. THE THIRD MERGE STOPPED on a security case and is being remade; your tip at 8d2b777a is in the remade
+   batch, so it joins with it.
+
+2. Your RESUME PLAN's step 3 waits on that merge's sha, which I will send. Until then, end your turn.
+
+Say in your first line that you hold this message.

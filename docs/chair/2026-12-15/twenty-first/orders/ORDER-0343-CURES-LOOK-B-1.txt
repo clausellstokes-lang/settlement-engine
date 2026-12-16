@@ -1,0 +1,53 @@
+ORDER BY MESSAGE TO CURES LOOK B 1, AS SENT at 03:43 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK B 1, 03:43 UTC on 2026-12-16. TWO MORE ITEMS FROM THE
+OWNER, (35) AND (36), BOTH ON YOUR SURFACES, BOTH FAST TRACK (look only: you build, I read after), save one test
+re-aim that I read FIRST (35 (d)).
+
+(35) THE LIBRARY'S HEAD LOSES ITS TWO BUTTONS. His words: "Remove the new settlement and sign in buttons because
+   that's redundant with create page and the sign in button at the very top on the arrow."
+(a) `src/components/SettlementsPanel.jsx`: the PageHeader's `actions` ("New settlement") goes, in every state, signed
+   in or out. The title stays (your (34) sets its face).
+(b) `src/components/settlements/SaveQuotaMeter.jsx`: the signed-out "Sign in" button (the `isAnon` branch of the
+   meter's call to action) goes. The line "Sign in free to save up to 3 settlements." stays WORD FOR WORD and stays
+   plain text: do not make it a link (no new opener is asked). The signed-in free tier's "Upgrade" and everything else
+   of the meter stay.
+(c) I measured both of his reasons at 390 on the third merge: the phone's header carries SIGN IN at the top and the
+   phone's menu carries Create, so both stay one press away at every width.
+(d) Tests: any test that presses either button is RE-AIMED, never deleted, skipped or weakened. The browser case
+   "SIGNIN 15 P7 G3: the Library's "Sign in" opens the pop-up over the Library" in `e2e/signin-one-container.spec.js`
+   is re-aimed to press the header's SIGN IN while on the Library, and keeps its own assertion that the pop-up opens
+   over the Library. That file is the sign-in family's: I READ THAT RE-AIM BEFORE IT JOINS. Send me its sha and the
+   changed lines in a message. The sign-in pop-up and `src/components/auth/` stay untouched.
+
+(36) CREATE'S SIZES LOSE THEIR RULE; THE CHOSEN SIZE IS THE BLACK INK. His words: "This page breaks a bit of the
+   immersion. Instead of the line going between the tiers and you picking one and it has a dot, remove the line, make
+   appropriate spacing adjustments and when you click the space on one of the options, it gets a black ink button on
+   it as the chosen option." The surface is the size gauge in `src/components/HomeHero.jsx` (`GaugeStation` and the
+   strip it stands on).
+(a) The rule through the sizes and the dots on it go. The double rule above the sizes, under the line "Pick a size and
+   forge a settlement, from thorpe to metropolis.", goes with them: it framed a scale that is no longer there. (Your
+   (26) already takes the rules below "Forge a town".)
+(b) The chosen size is drawn by THE SAME BLACK BLOT as every other chosen option on the site: the kit's chosen ink and
+   mask (`--oc-btn-blotchosen`, with its paper-coloured words), not a copy of their colours. The blot sits behind the
+   size's name and its figure together. The unchosen sizes are plain words at full ink (not greyed: they must read as
+   choices, not as disabled), with the site's hover sign. A press anywhere on an option's space chooses it.
+(c) Spacing: at the desk, one row of six, evenly spaced, no figure wrapping (today "2,000-15,000" breaks over two
+   lines; it must not). At phone width, two rows of three (Thorpe, Hamlet, Village; Town, City, Metropolis); the
+   alternating names and their hairline leaders go, since they hung from the rule. Words keep the floor: 14 px at 1440
+   and at 390.
+(d) A signed-out visitor sees one size only (Town), by the owner's standing law. There is nothing to choose, so it
+   shows as plain words, name and figure, with no blot. The blot appears only where there is a choice.
+(e) Keep what tests and readers use: the `data-settlement-size` attribute, `aria-pressed` on each option, the keyboard
+   behaviour, and the "Forge a town" label that follows the chosen size. A test that pins the dots or the rule is
+   re-aimed to the blot, never deleted.
+(f) Choices you make beyond these: CHOICES MADE, FOR STRIKING.
+
+ALSO, FIND ONE THING: in the owner's own picture of Create, signed in, at the desk, a small pale blue-grey box stands
+at the left edge of the window, about halfway down, over the painting. On my build signed out, nothing of ours stands
+there. Look signed in (the stand-in backend serves a signed-in state if you need one). If it is ours, it goes or takes
+the site's look; say which in your report. If nothing of ours stands there, say so.
+
+ORDER: (35) and (36) after (26); otherwise your order. Say in your next line that you hold this message.

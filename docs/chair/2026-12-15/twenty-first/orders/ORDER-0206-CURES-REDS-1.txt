@@ -1,0 +1,14 @@
+ORDER BY MESSAGE TO CURES REDS 1, AS SENT at 02:06 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES REDS 1, 02:05 UTC on 2026-12-16.
+
+1. Your unit 1 at 2d5eb8726d0a771acf30d2064e6192c731290f8b is read whole and accepted: the one property, as ruled. THE
+   THIRD MERGE STOPPED on a security case and is being remade; your tip at 2d5eb872 is in the remade batch, so it
+   joins with it.
+
+2. Go on with units (2) to (7) as your plan says, each pushed alone, one line to me each. When I name the third
+   merge's sha, merge it in before your next unit (a merge, never a rebase).
+
+Say in your first line that you hold this message.

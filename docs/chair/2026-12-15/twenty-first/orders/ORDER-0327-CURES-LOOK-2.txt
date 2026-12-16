@@ -1,0 +1,9 @@
+ORDER BY MESSAGE TO CURES LOOK 2, AS SENT at 03:27 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 2, 03:26 UTC on 2026-12-16. THE THIRD MERGE is pushed
+at `eafdbfab9d96666a04d208396e4716a8e28afa3b`. Merge it into your lane (a merge, never a rebase) when your order
+reaches (31), or sooner if a unit of yours needs it; run your gates; push. Your lane at
+`0aa137fbe26ab5dcf740a12d9dd0300f2cee71e0` (your predecessor's units) joins THE FOURTH MERGE, ordered now; your own
+units go in the next. Your order is unchanged. Say in your next line that you hold this message.
