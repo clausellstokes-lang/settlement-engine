@@ -66,13 +66,34 @@ TO FIX AFTERWARDS (the third merge's additions): (4) LOOK PANELS 8's phone case 
 (`e2e/library-folder-head.spec.js`) reads against the Library's head now; (5) lint, design, unit and browser batches
 not run on the merged tree (X-7).
 
+## THE FOURTH MERGE (the chair's order of 03:26 UTC on 2026-12-16): made upon `eafdbfab9d96666a04d208396e4716a8e28afa3b`
+
+Each lane read by name first: every tip equal to the sha named.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 1 | `lane/gallery-visitor-2026-12-15` (SECURITY CLASS; its cure read whole and signed by the chair) | `eccc917abbe4818c45e1da4e1e3680ec2dad7030` | `712357f90b` | NONE. Under the guarded paths: its own migration 218, the default-grants register (`tests/security/functionGrantClasses.js`, two rows) and its own votes cases, as the order allows. No database command run |
+| 2 | `lane/cures-look-2026-12-16` | `0aa137fbe26ab5dcf740a12d9dd0300f2cee71e0` | `d0cdd70809` | ONE: `SettlementCard.jsx`. The name: the Library's name-as-link (L4) kept, with the cures' unit (13) phone wrap on the heading and the link. The separate "Open": out by the Library (L4); the cures' size for it has no line to stand on |
+| 3 | `lane/cures-reds-2026-12-16` | `f5c0ddc3f3a8797ec388ec7d9b8cc831b0e5b1bb` | `255fce8975bf` | ONE: `tests/ui/lookSiteSignOut.test.jsx`, two re-aims of one case: the Account sheet's (Sign out at the menu's foot on the sheet's paper) kept whole, the form the merged source draws (the case green on the merged tree, run alone); the reds' cures' re-aim to the sepia blot pins a form the Account sheet replaced |
+
+The batch's diff from `eafdbfab9d96`: under `supabase` and `tests/security` the three files named above alone; nothing of
+the sign-in pop-up, the share panel or its composers, or `src/components/map/`.
+
+THE ONE SECURITY RUN at `255fce8975bf`: `tests/security` whole, by name (235 files, the votes case file new), `--maxWorkers=1`,
+03:28 to 04:39 UTC: 232 green, 1 skipped, 2 red; 2,913 of 2,916: THE JOIN'S OWN TWO ALONE (`houseDescReadCensus` 1,
+`playerFilesAtRest` 1); `hostedDefaultGrants` and `galleryCommentVotes` green.
+
+TO FIX AFTERWARDS (the fourth merge's additions): (6) the cures' "Open" size (unit for `SettlementCard.jsx`) has no
+control to apply to since L4; (7) lint, design, unit and browser batches not run on the merged tree (X-7).
+
 ## RESUME PLAN (FIFTH JOIN 15; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. A full clone, `npm ci`. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md, the start file and the chair's file
    `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` (X-7 and after) on `lane/chair-2026-11-08`.
-2. PUSHED: the second merge (five lanes, `bb487ca572c7`) and THE THIRD MERGE REMADE (seven lanes, above), each with its
-   security run read (the join's own two alone). `lane/gallery-visitor-2026-12-15` is NOT in the join: its tree at
-   `305530ec1b2d` is pushed nowhere; it comes only at a new sha the chair names after its builder's cure.
+2. PUSHED: the second merge (five lanes, `bb487ca572c7`), THE THIRD MERGE REMADE (seven lanes, `eafdbfab9d96`) and THE
+   FOURTH MERGE (three lanes, above: the Gallery's visitor at its cured sha `eccc917abbe4`, the two cures lanes), each
+   with its security run read (the join's own two alone). The visitor's first tree `305530ec1b2d` is pushed nowhere.
+   Migration 218 stands in the join and is applied by the owner's hands alone.
 3. NEXT: only what the chair names by message, by the same method: each lane read by name, merged at the sha named;
    the batch's diff checked for `supabase`, `tests/security`, the sign-in pop-up, the share panel and its composers and
    `src/components/map/` against the chair's order; one security run of `tests/security` whole by name,

@@ -2,9 +2,9 @@ import { Children, isValidElement } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useIconsOn } from './IconsContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { chromeFontSize, PRESSED_FLOOR } from '../../design/proseScale.js';
 import {
-  AMBER, AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG, FS,
+  AMBER, AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG,
   GOLD, GOLD_SOFT, GOLD_TXT, GREEN, GREEN_BG, INK, RED, RED_BG, R, SECOND, SP,
   SLATE, SLATE_BG, SLATE_DEEP, sans, swatch, launchSkin,
 } from '../theme.js';
@@ -173,9 +173,11 @@ function carriesLaunchPill(children) {
 // `fontSize:` in the style below — the only place the viewport flag is bound.
 const SIZES = {
   // phone-floor: floored at the read below.
-  sm: { fontSize: FS.xs, padding: `${SP.xs}px ${SP.sm}px`, icon: 12, minHeight: 32 },
-  md: { fontSize: FS.sm, padding: `${SP.sm}px ${SP.md}px`, icon: 14, minHeight: 40 },
-  lg: { fontSize: FS.md, padding: `${SP.md}px ${SP.lg}px`, icon: 16, minHeight: 44 },
+  // THE WORDS' FLOOR (CURES LOOK 1, unit (12); the chair's ruling: a word that is pressed stands at 14 px or more, at 1440 and
+  // at 390): each size's words at 14 (they stood at 11, 12 and 13).
+  sm: { fontSize: PRESSED_FLOOR, padding: `${SP.xs}px ${SP.sm}px`, icon: 12, minHeight: 32 },
+  md: { fontSize: PRESSED_FLOOR, padding: `${SP.sm}px ${SP.md}px`, icon: 14, minHeight: 40 },
+  lg: { fontSize: PRESSED_FLOOR, padding: `${SP.md}px ${SP.lg}px`, icon: 16, minHeight: 44 },
 };
 
 export default function Button({

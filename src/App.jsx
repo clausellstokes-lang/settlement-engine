@@ -22,7 +22,7 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { X } from 'lucide-react';
 import useIsMobile from './hooks/useIsMobile';
-import { chromeFontSize } from './design/proseScale.js';
+import { PRESSED_FLOOR } from './design/proseScale.js';
 import useCustomContentCloudSync from './hooks/useCustomContentCloudSync.js';
 import useChromeInsets from './hooks/useChromeInsets.js';
 import { useStore } from './store/index.js';
@@ -708,7 +708,8 @@ export default function App() {
                     // The floor law (design/proseScale.js) had only ever been applied inside
                     // the dossier. Desktop is untouched: chromeFontSize is the identity above
                     // the breakpoint.
-                    fontSize: chromeFontSize(FS.xxs, isMobile), fontWeight: active ? 700 : 500,
+                    // THE WORDS' FLOOR (CURES LOOK 1, unit (12)): a seat is a pressed word, at 14 px (it stood at 12 on a phone, 10 above it).
+                    fontSize: PRESSED_FLOOR, fontWeight: active ? 700 : 500,
                     fontFamily: sans,
                     // The 0.02em tracking exists to open up 10px capitals. At the 12px floor
                     // it is no longer earning its width, and the widest label (COMPENDIUM, ten
@@ -729,6 +730,13 @@ export default function App() {
                 </button>
               );
             })}
+            {/* THE BACK-TO-TOP ARROW, ON A PHONE, IS THE BAR'S LAST SEAT (CURES LOOK 1, unit (22) item 1; the chair's order of
+                01:18 UTC on 2026-12-16: at 390 the floating arrow lies over no words of the page). A phone has no margin for a
+                floating control, so while the arrow shows it stands here, clear of the text; its words and its press are the
+                floating arrow's own. Measured: at 360 the five seats and this one fit with no seat cut. ITS ROOM IS KEPT AT ALL TIMES (the chair, 02:41
+                UTC): no seat moves; the arrow fades within it, hidden from sight, press and reading order while it does not show (a11y.css
+                collapses the fade under reduced motion). */}
+            {isMobile && <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} title="Back to top" aria-label="Scroll to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</button>}
           </nav>
         )}
 
@@ -837,15 +845,16 @@ export default function App() {
       </div>
 
       {/* ── Scroll-to-top / scroll-to-bottom stack ────────────── */}
-      {(showScrollTop || showScrollBottom) && (() => {
+      {((showScrollTop && !isMobile) || (showScrollBottom && !isMobile)) && (() => {
         const btn = {
           // 44×44 to meet the mobile touch-target floor (e2e mobile-pointer-targets).
-          width: 44, height: 44, minHeight: 44, borderRadius: R.lg,
-          background: 'rgba(28,20,9,0.82)',
-          border: '1px solid rgba(160,118,42,0.5)',
+          width: 44, height: 44, minHeight: 44,
+          // A SMALL BLACK INK BLOT (CURES LOOK 1, unit (16); the chair's order of 01:07 UTC on 2026-12-16): the shared button's
+          // blot in the site's black (the chosen reading's ink), its tight outline, its gold arrow kept; no box, edge, corner,
+          // shadow or blur of its own. Before the blot's late sheet arrives it is the shared button's plain box in that black.
+          '--sf-btn-bg': 'var(--oc-btn-blotchosen)', '--blot-ink': 'var(--oc-btn-blotchosen)',
+          '--blot-rx': 'var(--blot-tight-rx)', '--blot-ry': 'var(--blot-tight-ry)', '--blot-shape': 'var(--blot-tight)',
           color: GOLD, fontSize: FS['16'],
-          boxShadow: '0 2px 12px rgba(0,0,0,0.4)',
-          backdropFilter: 'blur(4px)',
           transition: 'opacity 0.2s',
         };
         return (
@@ -853,7 +862,7 @@ export default function App() {
             position: 'fixed', bottom: aboveFooter(isMobile ? bottomClearance(CHROME.fabLift + 56) : aboveBottomNav(SP.lg + 56)), right: SP.lg, zIndex: 200,
             display: 'flex', flexDirection: 'column', gap: 8,
           }}>
-            {showScrollTop && (
+            {showScrollTop && !isMobile && (
               <Button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 title="Back to top" aria-label="Scroll to top" style={btn}>↑</Button>
             )}
