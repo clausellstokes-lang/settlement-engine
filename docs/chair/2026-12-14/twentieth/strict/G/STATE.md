@@ -1,4 +1,4 @@
-STRICT G 1 BUILT `053681239` (closed at its line; the held rows ruled and not built: RESUME PLAN) | lane `lane/strict-g-2026-12-16`, made at `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (THE FIFTH MERGE, the tip of `lane/fifth-join-2026-12-13`).
+STRICT G 2 WORKING (the held rows built as ruled; the read's rows read; the build waits on the chair's signature of the pop-up's pins before its push: RESUME PLAN) | lane `lane/strict-g-2026-12-16`, made at `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (THE FIFTH MERGE, the tip of `lane/fifth-join-2026-12-13`); STRICT G 2 seated at `18c2c098a858316a375543ea0b35c4b352ce56ff`.
 
 # STRICT G 1: STATE
 
@@ -72,26 +72,58 @@ recorded in the table's rows alone ("RULED 07:04 (a)" to "(n)" in each held row'
 question (o) answered by message: no helper was given any row sent by message. This seat stopped at its context line
 and built nothing of them.
 
+## STRICT G 2 (seated 07:49 UTC on 2026-12-16 at `18c2c098`, by the chair's word of 07:51 on that tip)
+
+Read at seating: COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the unit's file (sha256 `9498d8c7…dce`, matched) and
+START-STRICT-PASS at the record's `d2d384f9`; X-13 whole; this STATE and TABLE whole. The chair's three messages of
+07:52 to 07:57 UTC (its ruling of 07:04 on the held rows, resent, and the read's rows in two parts, resent) are BY
+MESSAGE ALONE; the ruling stands in the table's rows as "RULED 07:04", the read's rows in the table's part five.
+
+UNIT 1, THE HELD ROWS AS RULED (commit `0974f4a3`): 117 held rows built, words alone (TABLE part four), in 24 source
+files: `src/copy/en.js` (this surface's keys, in place; two new keys, `auth.button.sending` and `auth.setNew.checking`,
+each read by one existing call with no condition), `src/copy/accountShares.js`, `AccountPage.jsx`,
+`PrivacySettings.jsx`, `auth/AuthPanel.jsx`, `auth/SetNewPasswordPage.jsx`, files under `src/components/account/`,
+`lib/surveyorByok.js` and `lib/emailPreferences.js` (both read by the Account alone). NOT BUILT: row 149 (its removal
+takes an element, a condition, a closed-door mark and a census row: asked of the chair), row 128 (one line serves two
+saves: a word for each needs a condition), row 121's strike (one line serves the sign-up form too). Pins moved in the
+same commit, listed old beside new in part four; those of the pop-up's words marked (P). The app voice register: 20
+rows to 15, two re-aimed to ruled sentences.
+
+UNIT 2, THE READ'S ROWS (commit `560e92ae`): 42 rows (TABLE part five): BUILT 1 ("Link" and "Unlink" name their
+provider, R9); DONE 14; KEPT 7; HELD for the chair 8 (R16, R17, R24, R26, R27, R29, R35, R39), none built; FORM 12,
+listed. R2 is row 89's, GALLERY VISITOR 1's.
+
+GATES at `560e92ae`: THE NAMED TESTS, 79 files (every test naming a changed file, every test whose pin moved, the app
+voice walker): 868 passed, 13 red, and the SAME 13 are red on the base at `18c2c098` (`arrowHeader` (g),
+`contractTestAntiVacuity` rule 2, `launchPillHostWrap` WRAPS, `loadingNarrationRatchet` the 36 silent boundaries,
+`negativeAssertionAnchor`, `rawButtonBaseline` (two), `setNewPasswordPage` (six)). `tests/lint/appVoice.walker.test.js`
+green. THE SECURITY TESTS that name a changed file, by name, one worker: `profileColumnGrants`, `emailPreferences`,
+`aiSurfaceSourceScan`, `accountShareEnd`: 50 of 50. THE BROWSER CASES whose pins moved (a scratch config on the
+container's browser, traces off, never committed): `signin-escape-and-new-password` 106, 148, 185 and
+`signin-one-container` 827: 4 of 4 passed. `npm run check:tail`: stops at `validate:packets` on DA-A4 and EM-D0c, the
+base's (as unit 2 of STRICT G 1 found); ITS LATER STEPS BY NAME: the eight validators, both typechecks, lint and
+`build` exit 0; `verify:dist` exit 1 on 13 cases of the build's own families (`engineServiceStoreParity`,
+`firstPaintNonJs`, `generationWorkerLazy`, `landingFixtureFreshness`, `tableClerkLazy`, `vendorPdfLazy` and their
+like, as STRICT G 1 found on its base), none a file this unit touches; this unit's first-paint sources SHRINK
+(`src/copy/en.js` 116,289 to 115,783 bytes; `AccountPage.jsx`, `PrivacySettings.jsx`, `auth/AuthPanel.jsx` each
+smaller), so no figure rises by it. `test:ratchet`, a whole-suite run, not run (COMMON point 5: the joiner's).
+
+TO FIX AFTERWARDS, by name, none this unit's: the 13 base reds above; `validate:packets` DA-A4 and EM-D0c; STRICT G 1's
+list (its browser reds and `verify:dist`'s nine build tests).
+
 ## RESUME PLAN (for a successor on another account, which holds none of this session)
 
-1. Fetch the record and this lane by name (tip `053681239` or one commit past it with this STATE); read
-   COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the seating message in `seats/`, the two start files at `21f15ce1`, and the
-   chair's entries newer than X-13 that name STRICT G.
-2. ASK THE CHAIR BY MESSAGE to send again the read's rows for these pages (its messages of 06:41 and 06:46 UTC on
-   2026-12-16): they stand in no file. Each read row whose fix is words alone and not held is a row to add or move in
-   the table and build; a fix of form (a size, an ink, a label tied to its field, where a link leads, a new line where
-   no element stands) goes to the table's part two; a message stays held.
-3. BUILD THE HELD ROWS AS RULED: every row whose verdict reads "HELD, RULED: BUILD" (its draft, as amended in its
-   reason), "RULED: GONE" (row 149) or "RULED: KEPT" (no change). Words alone, exact replacements, as unit 2 did; every
-   pin moved in the same commit, listed old beside new in part three; a pin of the sign-in pop-up's words marked (P)
-   and sent to the chair for signature BEFORE the push. Row 17: list which places took a step's word. Rows 222, 223,
-   227: keep each count's own singular-or-plural code. Nothing of `AccountShareTakeDown.jsx` changes unless its row is
-   ruled to build and `tests/security/accountShareEnd.pglite.test.js` is run on it by name, one worker.
-4. Files: `src/components/account/`, `src/components/auth/`, `AccountPage.jsx`, `PrivacySettings.jsx`, this surface's
-   keys of `src/copy/en.js` in place, this surface's entries of `src/lib/routes.js`; for a held row printed by another's
-   file (`lib/surveyorByok.js`, `lib/emailPreferences.js`, `config/pricing.js`, `lib/refusalReasons.js`), ask the
-   chair first. No file under `supabase/` or `tests/security/`.
-5. Gates: the hook at each push; the named pins (the 58 files of unit 2 and any new); `tests/lint/appVoice.walker`;
-   the two security tests by name, one worker; `npm run check:tail` once (it stops on the base's `validate:packets`;
-   run its later steps by name). Push by `git push origin HEAD:refs/heads/lane/strict-g-2026-12-16`; close with
-   `STRICT G 2 BUILT <sha>`.
+1. Fetch this lane by name (tip `560e92ae` or a later commit of STRICT G 2's) and the record; read COMMON-TWENTIETH,
+   COMMON-TWENTY-FIRST, the seating message in `seats/`, the two start files, and every chair entry newer than X-13
+   that names STRICT G.
+2. IF THE BUILD IS NOT YET PUSHED (the remote tip is `18c2c098`): it waits on the chair's signature of the pop-up's
+   pins (TABLE part four, marked P), asked by message at the commit of this STATE. On the signature, push by
+   `git push origin HEAD:refs/heads/lane/strict-g-2026-12-16` and close with `STRICT G 2 BUILT <sha>`. If the chair
+   strikes a pin, move the string and its pin back together, rerun the named tests, then push.
+3. THE CHAIR'S ANSWERS STILL OWED (by message): row 149 (gone needs an element and a census row taken out); the held
+   drafts of the read's rows R16, R17, R24, R26, R27, R29, R35, R39 (another's files for R17 and R35). Build a ruled
+   row as unit 1 did: exact replacements, words alone, pins moved in the same commit and listed in the table.
+4. Files: as unit 1's list; no file under `supabase/` or `tests/security/`; `config/pricing.js` and
+   `lib/refusalReasons.js` and `refusals.*` keys are another's: ask the chair first.
+5. Gates: the hook at each push; the 79 named files (the list: every test naming a changed file, by name); the app voice
+   walker; the four security tests by name, one worker; `npm run check:tail` once.
