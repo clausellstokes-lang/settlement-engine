@@ -4,17 +4,15 @@ Seated 2026-12-16 by the twenty-first chair (security class). Base `828f17825372
 
 ## Where it stands
 
-- S0, the drawing: pushed at `dd5146587387f8901cc4f8b7423e9b81ee23c55e` (24 pictures in `drawing/`). S0 ruled by the chair's message of 09:56 UTC.
-- S1, the database half: migration `supabase/migrations/222_share_one_way.sql` and `tests/security/shareOneWay.pglite.test.js` (G1 to G9).
-  First push `62268e6a`, read whole by the chair: one cure ordered by message (10:35 UTC), built in the second push: players'
-  links are one namespace (G4, against any account), and a publish raises a collision no new public slug cures.
-  Third push: the chair's leave for the four fixtures (by message, 10:44 UTC) and G10, measured first: a settlement an
-  admin has taken down is read through no road and shared again by no switch. Banned was green as measured (171); soft
-  deleted was red on two cases and is cured by `_settlement_takedown_guard` (at the take-down the players' link is parked;
-  while taken down no write makes the row Public or gives it a players' link). A plant of the refusal reds both cases.
-  STOPPED: the harness's callers, named below.
-- The TABLE of the share panel's words: not begun (after S1).
-- S2, the page half: not begun (after S1 is accepted and the TABLE is ruled).
+- S0, the drawing: pushed at `dd5146587387f8901cc4f8b7423e9b81ee23c55e` (24 pictures in `drawing/`). Ruled by the chair's message of 09:56 UTC.
+- S1, the database half: COMPLETE AND ACCEPTED (the chair, 12:57 UTC) at `bfef787cb6994b6e439cbebe6bc391b3b2596ce5`: migration
+  `222_share_one_way.sql`, `tests/security/shareOneWay.pglite.test.js` (G1 to G10), the fixtures and callers re-aimed.
+- The TABLE: pushed at `8793914f22ce944d0b6047b08bd3c1a2c09e10e3` (`WORD-TABLE.md`), RULED by the chair's message of 13:18 UTC
+  (the rulings are in the RESUME PLAN below).
+- The ninth merge (`6dcff43aab6f363d059e4f1f43eeda53231f1f86`, named accepted on the chair's record) merged in plainly at the
+  tip of this push; one conflict, the grants register's two lane notes, both kept. On the merged tree `shareOneWay`,
+  `hostedDefaultGrants`, `migrationSequenceAll` (gapless now), `serverOwnedColumns` and `migrationSearchPathPin`: 105 of 105.
+- S2, the page half: NOT BEGUN. This seat closed at its context line (COMMON point 11) after the merge.
 
 ## S1 evidence (all runs by name, through `scripts/gate-tail.sh`)
 
@@ -95,8 +93,48 @@ Public is `is_public`; Private link is not Public with `unlisted_slug`; not shar
 
 ## RESUME PLAN (a successor on another account starts here alone)
 
-1. Fetch `lane/share-model-2026-12-16` and the record; read COMMON, the seating message in `seats/`, this file and the chair's entries newer than 2026-12-16 09:56 UTC naming SHARE MODEL.
-2. S1 is complete at the fourth push; hold for the chair's word on it.
-3. The TABLE of the share panel's words stands pushed as `WORD-TABLE.md` beside this file; hold for the chair's word on it.
-4. Then S2 upon the merge and the Community commit the chair names: the panel (three choices, the ruled words, the look of point 3), the Actions line "Edit share", the card's four lines, the Summary read, "private link" everywhere.
-5. Scratch, never pushed: the drawing's build is reproduced by editing `ShareToGallery.jsx`, `NextActionRail.jsx`, `editModeVerbs.jsx` and `SettlementDetail.jsx` in a scratch worktree and driving `vite --mode e2e` with the mock sign-in (`settlement_mock_auth`).
+1. Fetch `lane/share-model-2026-12-16` (its tip is this push's merge) and the record; read COMMON (twentieth and twenty-first),
+   the seating message in `seats/`, this file, `WORD-TABLE.md`, and the chair's entries naming SHARE MODEL newer than 13:18 UTC.
+   Your messages go to the chair's session alone. Run `shareOneWay` by name once to confirm the tree (105 of 105 with the four
+   named above).
+2. S2, in this order, each step pushed with this plan current:
+   (a) THE WORDS COMMIT FIRST, its sha to the chair, read whole by it before the rest joins. Every displayed apostrophe is
+       U+2019 (write the character itself). The words are `WORD-TABLE.md` as offered, EXCEPT what the chair changed at 13:18 UTC:
+       - row 17: "Can’t share yet: {count} consistency {issues} to resolve: {details}";
+       - row 20: "Share the AI-narrated version" (row 21's lead "instead of the settlement as simulated." stays with it);
+       - row 10: first sentence GONE; the second becomes "Your email stays private."; the third (the event chronicle) KEPT;
+       - row 12: GONE (the bar's line says it);
+       - row 18: "The page will show your AI-narrated dossier. Readers see the narrated prose; DM-private content (secrets,
+         hooks, notes) is still removed.";
+       - row 19: "The page shows the settlement as simulated. Your AI {kinds} prose stays private and is not included.";
+       - row 21: "instead of the settlement as simulated. Readers see your narrated prose; DM-private content is removed
+         unless you enable the option below." (its last sentence GONE);
+       - rows 22, 23, 38, 44, 48, 56: KEPT word for word;
+       - row 35: first sentence GONE; second "It stays the same until you make a new link, and it shows the settlement as it
+         changes."; third GONE; fourth KEPT word for word;
+       - row 40: "Live: the Gallery page follows every save." / "Snapshot: the Gallery page shows the last copy taken.";
+       - the Actions hint "Change how it’s shared, or stop sharing."; row 43 "Choose what’s hidden".
+       NOT YOURS: rows 58 to 60 (the Guide, `HowToUse.jsx`): STRICT I 1 builds them; do not touch that file.
+       YOURS: rows 61 and 62 (the Gallery's sidebar and card) and 63 and 64 (the Account's shares, "Private link", "End the
+       private link to {name}?", the same label for maps' links).
+       A sentence and its pinning test move in one commit (N-96 (c)).
+   (b) The panel: three choices (Public, Private link, Stop sharing only while shared), the ruled notes on a switch, the apply
+       button ("Share", "Save", "Switch to Public", "Switch to private link", "Stop sharing"), the Summary (plain text, 160,
+       counted as typed, stops at its limit) and the Description (today's editor, 4,000). Under Public only: title, Summary,
+       Description, cover image and its description, tags, Reveal DM-private content, Allow import, per-member visibility,
+       Snapshot or Live. Under Private link only: Copy link, "New link", Update open pages live. Under both: the narrated switch
+       and "Hidden from readers" with its "Choose what’s hidden". Only the chosen option's controls are drawn. Writes:
+       Public by `publish_settlement`; Private link by `share_settlement_unlisted` (it ends Public itself); Stop sharing by
+       `stop_sharing_settlement`; never the old remove path (`useGalleryShareControls :: handleRemove` clears the hides, the
+       import switch and the mode: G8, G9). The Summary saved with the other details (`gallery_summary`); read on the card and
+       the page by `get_gallery_summaries`.
+   (c) The look (the chair, 09:56 point 3): the panel on paper of its own, no word on the painting; every field an underline;
+       the chosen option marked by the black blot as Create marks its chosen size; Snapshot or Live two words, the chosen in
+       the black blot; field names in sentence case with their hint lines under them.
+   (d) The Actions line "Edit share" when shared either way (`editModeVerbs.jsx`, `NextActionRail.jsx`, fed by
+       `is_public || unlisted_slug` from `SettlementDetail.jsx`); a just-saved draft's "Share" unchanged.
+   (e) A unit of its own, listed with its pins: the Gallery cards read the Summary (`get_gallery_summaries`), the card's cut
+       from three lines to four; Community's Description page (GALLERY VISITOR 1's, merged) keeps reading the Description.
+   (f) The client's private-link page: a link answered by `get_private_link_target` opens the public page.
+3. The drawing's scratch build (S0) is a reference only: it is not the ruled form.
+
