@@ -389,42 +389,49 @@ function onTabKeys(ids, current, pick, idOf) {
 
 export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGroup = null, onTab = null, idPrefix = 'sf' }) {
   const subsRef = useRef(null);
+  const groupsRef = useRef(null);
   const subClass = (t) => cx('lk-tabs__sub', t.id === activeTab && 'is-on', (t.crisis || t.tone === 'crisis') && 'is-crisis',
     (launch.includes(t.id) || t.tone === 'launch') && 'is-launch');
   // THE ROW ALONE MOVES (LOOK CHROME 2, T-34 point 3): the selected sub-tab is brought into view by the row's own sideways
   // scroll, never by the platform's call into view (which also moves the window), and only when the selection changes and
   // once at mount: never on a re-render that changes no selection, whatever the handler's identity.
   const live = !!onTab;
+  // GALLERY VISITOR 1, unit (53): the main tabs' row, where it scrolls (a phone's row of five), brings its chosen tab into view alike.
   useLayoutEffect(() => {
-    const row = subsRef.current;
-    const on = live && row ? row.querySelector('[aria-selected="true"]') : null;
-    if (!on) return;
-    const r = row.getBoundingClientRect();
-    const t = on.getBoundingClientRect();
-    if (t.left < r.left) row.scrollLeft -= r.left - t.left;
-    else if (t.right > r.right) row.scrollLeft += Math.min(t.right - r.right, t.left - r.left);
-  }, [live, activeTab]);
+    for (const row of [subsRef.current, groupsRef.current]) {
+      const on = live && row ? row.querySelector('[aria-selected="true"]') : null;
+      if (!on) continue;
+      const r = row.getBoundingClientRect();
+      const t = on.getBoundingClientRect();
+      if (t.left < r.left) row.scrollLeft -= r.left - t.left;
+      else if (t.right > r.right) row.scrollLeft += Math.min(t.right - r.right, t.left - r.left);
+    }
+  }, [live, activeTab, active]);
   // THE ROW SHOWS WHERE TABS LIE PAST ITS EDGE (CURES LOOK B 1, unit (20)): on the live row, the side with tabs beyond the
   // edge is marked (`data-more-start`, `data-more-end`) and the sheet fades that edge into the paper; a side with nothing
   // beyond it is not marked. Look only: written straight to the row, no render, no tab's word, order or role moved.
   useLayoutEffect(() => {
-    const row = subsRef.current;
-    if (!live || !row) return undefined;
-    const mark = () => {
-      const max = row.scrollWidth - row.clientWidth;
-      const at = Math.abs(row.scrollLeft);
-      row.toggleAttribute('data-more-start', max > 1 && at > 1);
-      row.toggleAttribute('data-more-end', max > 1 && at < max - 1);
-    };
-    mark();
-    row.addEventListener('scroll', mark, { passive: true });
-    const seen = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(mark) : null;
-    if (seen) seen.observe(row); else window.addEventListener('resize', mark);
+    const rows = [subsRef.current, groupsRef.current].filter(Boolean);
+    if (!live || !rows.length) return undefined;
+    const marks = rows.map((row) => {
+      const mark = () => {
+        const max = row.scrollWidth - row.clientWidth;
+        const at = Math.abs(row.scrollLeft);
+        row.toggleAttribute('data-more-start', max > 1 && at > 1);
+        row.toggleAttribute('data-more-end', max > 1 && at < max - 1);
+      };
+      mark();
+      row.addEventListener('scroll', mark, { passive: true });
+      return [row, mark];
+    });
+    const all = () => marks.forEach(([, mark]) => mark());
+    const seen = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(all) : null;
+    if (seen) rows.forEach((row) => seen.observe(row)); else window.addEventListener('resize', all);
     return () => {
-      row.removeEventListener('scroll', mark);
-      if (seen) seen.disconnect(); else window.removeEventListener('resize', mark);
+      marks.forEach(([row, mark]) => row.removeEventListener('scroll', mark));
+      if (seen) seen.disconnect(); else window.removeEventListener('resize', all);
     };
-  }, [live, tabs.length, activeTab]);
+  }, [live, tabs.length, activeTab, groups.length, active]);
   if (!onGroup && !onTab) {
     return (
       <nav className="lk-tabs" aria-label="Dossier sections">
@@ -450,7 +457,7 @@ export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGrou
   return (
     <div className="lk-tabs">
       {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabIndex lives on the child tabs (WAI-ARIA tabs pattern, as the live strips); the tablist forwards the arrow keys but is not itself a focus stop */}
-      <div className="lk-tabs__groups" role="tablist" aria-label="Dossier sections"
+      <div className="lk-tabs__groups" role="tablist" aria-label="Dossier sections" ref={groupsRef}
         onKeyDown={onGroup ? onTabKeys(groups.map((g) => g.id), active, onGroup, groupId) : undefined}>
         {groups.map((g) => tab(g.id, g.id === active, cx('lk-tabs__group', g.id === active && 'is-on'), groupId(g.id),
           onGroup ? () => onGroup(g.id) : undefined, g.label))}
@@ -514,11 +521,22 @@ export function Quotation({ lines }) {
 /**
  * THE FEINT FIELD: a writing field on feint rules (in slate inside an `lk-slate` block), its hint as the placeholder.
  * Handed a `value` and an `onChange` (LOOK NOTES C 1, T-24 point 5 (a), additive) it is the caller's controlled field;
- * handed neither, it is drawn exactly as before.
+ * handed neither, it is drawn exactly as before. Handed `grow` (CURES LOOK 3, the owner's words of 2026-12-16: the notes "should
+ * theoretically be infinite and extend the bottom of the paper") it grows with its text: no scroll inside it and no drag handle,
+ * its height its text's, never less than its rows; handed `maxLength`, it stops there. Without them, as before.
  */
-export function FeintField({ className = '', labelledBy, placeholder, rows = 8, value, onChange }) {
-  return <textarea className={cx('lk-feint', className)} aria-labelledby={labelledBy} placeholder={placeholder} rows={rows}
-    value={value} onChange={onChange} />;
+export function FeintField({ className = '', labelledBy, placeholder, rows = 8, value, onChange, grow = false, maxLength }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!grow || !el) return undefined;
+    const fit = () => { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [grow, value]);
+  return <textarea ref={ref} className={cx('lk-feint', grow && 'lk-feint--grow', className)} aria-labelledby={labelledBy}
+    placeholder={placeholder} rows={rows} value={value} onChange={onChange} maxLength={maxLength} />;
 }
 
 /**

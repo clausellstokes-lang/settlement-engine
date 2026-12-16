@@ -42,7 +42,9 @@ import './dossierBar.css';
  * A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1; X-5 point 2 (b), point 3): its host hands `visit`, the listing's own facts the
  * card over the dossier printed before the card went: `name` (the listing's title, printed in place of the town's name), `facts`
  * (words after the bar's own, such as the living world's figure) and `end` (at the bar's right end, one word or several in the same
- * letters: the day it was shared and the count of views).
+ * letters: the day it was shared and the count of views; unit (53): an entry may be `{ key, words, tab }`, a link that opens
+ * that tab by the host's `openTab`)
+ * and `maker` (unit (53): `{ name, mark }`, the maker's public name and the host's picture, at the right end over `end`).
  * Every other host hands none, and the bar is as it was.
  */
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
@@ -79,6 +81,15 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
   const seen = { pop: settlement.population != null, threat: !!threat && !isCalmThreat(threat) };
   const dot = (on, key = undefined) => (visit && on ? <span key={key} className="lk-db__dot" aria-hidden="true">{'\u00B7'}</span> : null);
   const ends = [].concat(visit?.end ?? []).filter(Boolean);
+  // the right end's line: the day, the count of views and, as the host hands it, the count of comments, which opens them (unit (53))
+  const endLine = (
+    <span className="lk-db__end">{ends.map((e, i) => {
+      const key = typeof e === 'string' ? e : e.key;
+      return [i > 0 ? <span key={`d-${key}`} className="lk-db__dot" aria-hidden="true">{'\u00B7'}</span> : null,
+        typeof e === 'string' ? <span key={key}>{e}</span>
+          : <a key={key} className="lk-db__endlink" href={`#sf-panel-${e.tab}`} onClick={(ev) => { ev.preventDefault(); visit?.openTab?.(e.tab); }}>{e.words}</a>];
+    })}</span>
+  );
   const seal = <span className="lk-db__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: 38 }) }} />;
   // THE NAME FIRST ON THE DARK, THE SEAL AT ITS RIGHT (the owner's words of 2026-12-15; X-2 point 3 (a)): where no name is printed
   // the seal stands where it stood, first.
@@ -118,9 +129,13 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {visit?.facts?.map((f, i) => [dot(i > 0 || seen.pop || route || seen.threat || stressObj, `d-${f}`), <span key={f}>{f}</span>])}
         </div>
       </div>
-      {ends.length > 0 && (
-        <span className="lk-db__end">{ends.map((e, i) => [i > 0 ? <span key={`d-${e}`} className="lk-db__dot" aria-hidden="true">{'\u00B7'}</span> : null, <span key={e}>{e}</span>])}</span>
-      )}
+      {visit?.maker ? (
+        <div className="lk-db__side">
+          {/* THE MAKER (GALLERY VISITOR 1, unit (53)): "by", the public name in the bar's gold serif, the host's picture after it */}
+          <div className="lk-db__maker"><span className="lk-db__by">by</span><span className="lk-db__makername">{visit.maker.name}</span>{visit.maker.mark ?? null}</div>
+          {ends.length > 0 && endLine}
+        </div>
+      ) : (ends.length > 0 && endLine)}
     </div>
   );
 }

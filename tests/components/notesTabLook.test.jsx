@@ -132,3 +132,35 @@ describe('THE NOTES ARE SAVED AS THEY WERE: every word typed stays the person\'s
     expect(screen.getByRole('button', { name: 'Save notes' }).disabled).toBe(false);
   });
 });
+
+/* THE NOTES GROW WITH THE PAPER (CURES LOOK 3; the owner's words of about 09:11 UTC on 2026-12-16, the chair's order of 09:33
+   UTC): each field grows with its text, no scroll inside it and no drag handle (the field's own grow form, its height set to
+   its text's); Campaign Context stops at 4,000 characters, the most the narration reads, with the description editor's
+   counter ("used/limit") always shown; DM Notes stop at 100,000, the same counter shown from 90,000 on. */
+describe('THE NOTES GROW WITH THE PAPER', () => {
+  test('both fields take the grow form', () => {
+    mocks.storeState.updateDossierNotes = vi.fn();
+    render(<NotesTab saveId={null} notes={null} />);
+    for (const name of [HEADS.dm, HEADS.ai]) expect(screen.getByRole('textbox', { name }).classList.contains('lk-feint--grow')).toBe(true);
+  });
+  test('Campaign Context stops at 4,000 characters, its counter always shown in the form used/limit', () => {
+    mocks.storeState.updateDossierNotes = vi.fn();
+    const { container } = render(<NotesTab saveId="save-1" notes={{ dmNotes: '', aiGuidance: 'An orc hold.' }} section="ai" />);
+    const field = screen.getByRole('textbox', { name: HEADS.ai });
+    expect(field.maxLength).toBe(4000);
+    expect(container.querySelector('.lk-notes-count').textContent).toBe('12/4000');
+    fireEvent.change(field, { target: { value: 'x'.repeat(4000) } });
+    expect(container.querySelector('.lk-notes-count').textContent).toBe('4000/4000');
+  });
+  test('DM Notes stop at 100,000 characters, the counter shown from 90,000 on', () => {
+    mocks.storeState.updateDossierNotes = vi.fn();
+    const { container } = render(<NotesTab saveId="save-1" notes={{ dmNotes: 'The gate holds.', aiGuidance: '' }} section="dm" />);
+    const field = screen.getByRole('textbox', { name: HEADS.dm });
+    expect(field.maxLength).toBe(100000);
+    expect(container.querySelector('.lk-notes-count')).toBeNull();
+    fireEvent.change(field, { target: { value: 'x'.repeat(89999) } });
+    expect(container.querySelector('.lk-notes-count')).toBeNull();
+    fireEvent.change(field, { target: { value: 'x'.repeat(90000) } });
+    expect(container.querySelector('.lk-notes-count').textContent).toBe('90000/100000');
+  });
+});

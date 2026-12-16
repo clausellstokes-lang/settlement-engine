@@ -38,7 +38,7 @@ test.describe('the blot\'s hover wave', () => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/create');
-    const gold = page.getByRole('button', { name: /^Forge a town/ });
+    const gold = page.getByRole('button', { name: 'Forge a settlement', exact: true });
     await expect(gold).toBeVisible({ timeout: 20_000 });
     await expect(gold).toHaveClass(/sf-blot/);
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.sf-blot'), '::before').content !== 'none', null, { timeout: 15_000 });
@@ -71,7 +71,7 @@ test.describe('the blot\'s hover wave', () => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/create');
-    const gold = page.getByRole('button', { name: /^Forge a town/ });
+    const gold = page.getByRole('button', { name: 'Forge a settlement', exact: true });
     await expect(gold).toBeVisible({ timeout: 20_000 });
     await page.keyboard.press('Tab'); // the page's own keyboard road, so :focus-visible holds
     await gold.focus();
@@ -86,7 +86,7 @@ test.describe('the blot\'s hover wave', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/create');
-    const gold = page.getByRole('button', { name: /^Forge a town/ });
+    const gold = page.getByRole('button', { name: 'Forge a settlement', exact: true });
     await expect(gold).toBeVisible({ timeout: 20_000 });
     await gold.hover();
     await page.waitForTimeout(800);

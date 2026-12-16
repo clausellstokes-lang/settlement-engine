@@ -406,7 +406,7 @@
   },
   {
    "id": "system-roads",
-   "term": "Named travellers on the roads",
+   "term": "Named travelers on the roads",
    "section": "living-world"
   },
   {
@@ -656,7 +656,7 @@
   },
   {
    "id": "op-importgallerysettlement",
-   "term": "Import a gallery settlement",
+   "term": "Import a Gallery settlement",
    "section": "operations"
   },
   {
@@ -756,7 +756,7 @@
   },
   {
    "id": "op-updatecampaignsimulationrules",
-   "term": "Update the simulation rules",
+   "term": "Update the living world's rules",
    "section": "operations"
   },
   {
@@ -926,7 +926,7 @@
   },
   {
    "id": "op-persistactivesaveedit",
-   "term": "Persist an edit to the active save",
+   "term": "Save an edit to the open settlement",
    "section": "operations"
   },
   {
@@ -946,7 +946,7 @@
   },
   {
    "id": "op-retryoutbox",
-   "term": "Retry the sync outbox",
+   "term": "Retry campaign changes that failed to sync",
    "section": "operations"
   },
   {
@@ -1156,7 +1156,7 @@
   },
   {
    "id": "op-pinlegacycampaigncontentbindings",
-   "term": "Pin legacy campaign content",
+   "term": "Keep an older campaign's custom content",
    "section": "operations"
   },
   {
@@ -1296,7 +1296,7 @@
   },
   {
    "id": "op-clearneighbour",
-   "term": "Clear a neighbour",
+   "term": "Clear a neighbor",
    "section": "operations"
   },
   {
@@ -1306,7 +1306,7 @@
   },
   {
    "id": "op-updateconfig",
-   "term": "Update the generation settings",
+   "term": "Update the forge's settings",
    "section": "operations"
   },
   {

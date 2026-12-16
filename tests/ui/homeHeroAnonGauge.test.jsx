@@ -70,23 +70,27 @@ describe('HomeHero — the anon gauge law', () => {
   afterEach(cleanup);
 
   // ⛔ THE ANONYMOUS HERO FORGES A TOWN (the owner, 2026-10-30: "if you don't sign in the
-  // only option, you have is a town"). One fixed station where the gauge was, and none of
-  // the per-size extras that only meant something while there was a choice.
-  it('anonymous: one fixed station, Town, and the forge asks for a town', async () => {
+  // only option, you have is a town"). MOVED BY CURES LOOK 3, unit (27) (the owner's word of about 10:07 UTC on 2026-12-16:
+  // "for anonymous users, remove both buttons ... Turn that larger title ... into a larger button with gold ink"): no size
+  // button and no "Forge a town"; the title is the one button, the gold blot inside the page's one heading, and its press
+  // asks for a town as the removed button did.
+  it('anonymous: no size, no "Forge a town"; the title is the gold button and it asks for a town', async () => {
     storeState.auth = { tier: 'anon', displayName: null };
     storeState.updateConfig = vi.fn();
     storeState.generateSettlement = vi.fn(async () => null);
     const { container } = render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
-    const values = sizeValues(container);
-    expect(values).toEqual(['town']);
-    expect(container.querySelector('[data-settlement-size="town"]').getAttribute('aria-pressed')).toBe('true');
-    // anchored: the Town station is proven on this render above.
-    expect(screen.queryByText(t('generate.sizeHint.town')), 'a per-size hint still renders').toBeNull();
-    const cta = screen.getByRole('button', {
-      name: t('hero.v2.ctaTemplate', { tier: t('generate.sizes.town').toLowerCase() }),
-    });
+    const heading = screen.getByRole('heading', { level: 1, name: t('hero.v2.headline') });
+    const cta = screen.getByRole('button', { name: t('hero.v2.headline') });
+    // anchored: the heading and its button are proven on this render, so the absences below are real.
+    expect(heading.contains(cta)).toBe(true);
+    expect(cta.classList.contains('sf-blot')).toBe(true);
+    expect(cta.querySelector('svg'), 'the title button draws no icon').toBeNull();
+    expect(sizeValues(container)).toEqual([]);
+    expect(screen.queryByRole('button', { name: /^Forge a town/ })).toBeNull();
+    expect(screen.getAllByRole('button').filter((b) => /^Forge a /.test(b.textContent))).toHaveLength(1);
     fireEvent.click(cta);
     await waitFor(() => expect(storeState.updateConfig).toHaveBeenCalledWith({ settType: 'town' }));
+    expect(storeState.generateSettlement).toHaveBeenCalledTimes(1);
   });
 
   it('signed-in: renders the full six-station ladder (thorp → metropolis)', () => {

@@ -670,7 +670,7 @@ export const en = Object.freeze({
           ],
         },
         cartographer: {
-          tagline:  'Forge a settlement, then run the region for years.',
+          tagline:  'For a DM running a region for years.',
           features: [
             'Advance time and the region runs for years',
             'Wars that resolve themselves: sieges, coalitions, conquest',
