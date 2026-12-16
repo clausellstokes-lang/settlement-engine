@@ -150,3 +150,13 @@ chair names it); no other word of the entry changes:
 | An unlisted link is for your players. | A private link is for your players. |
 | It stays the same for as long as this settlement exists, and it always shows your latest changes. | It stays the same until you make a new link, and it shows the settlement as it changes. (held, ruled) |
 | A settlement can be listed in the gallery and have an unlisted link at the same time. | GONE |
+
+## Part 8: rows 1 and 25 on the tenth merge (`bee38c69`; the chair's messages of 14:42 and 17:43 UTC)
+
+Row 1 BUILT, the Guide's first step, each word from the source the signed-out page reads: Open "Create" and press
+"Forge a settlement". Without an account, you get 1 town a day, kept in this browser. ("Forge a settlement" is what the
+signed-out title button renders, `t('hero.v2.headline')` in `HomeHero.jsx`; "1" is `DEFAULT_DAILY_FULL_CAP` of
+`anonGenCounter.js`, and "town" `hero.v2.townOne`, the sources `hero.ctaSubline` reads.) Row 25 KEPT as ruled: "No
+account is needed until you save." The guard's "Forge a town" entry, which checked a template string no page reads any
+more, is gone; an entry may name a copy key its file renders, and one pin reds if the step's word and the signed-out
+button's word ever differ (plant: the step back to "Forge a town", red 3 of 9, out, sha256 equal).

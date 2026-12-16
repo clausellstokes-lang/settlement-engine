@@ -115,7 +115,7 @@ comments' words are ruled and merged; the chair names each. Holding.
 `6dcff43aab6f363d059e4f1f43eeda53231f1f86` merged into the lane, a plain merge, NO CONFLICT. BUILT (TABLE-2 part 5):
 rows 4, 7, 10, 11, 13, 19, 20, 21. WAITING: row 3 (`SaveToLibraryButton.jsx` must print "Save to library"), row 8 (no
 file prints "Edit share" yet). STOPPED to the chair: row 16 (the maker cannot pick; the pick's count is the server's).
-Row 1 re-ruled to B2 (the tenth merge's signed-out Create). Rows 25 to 27 added for ruling, none built.
+Row 1 re-ruled; built on the tenth. Rows 25 to 27 added for ruling, none built.
 The guard: new words "Top", "Import", "Like", "AI model", "Save"; "Actions" now names two files (the Library card's
 menu and the rail's actions), each must print it; plant (the rail's file swapped for another) red 1 of 9, out, sha256
 equal; 9 of 9. No pin moved: none held the lines changed.
@@ -124,6 +124,15 @@ clean worktree at `6dcff43a` (`doorsCuresAboutCausal` 2, `doorsGuideAboutManifes
 `wordsBuildC.pins` 1, `deepCraftKillList` 1, `rawButtonBaseline` 2, `sourceCitationIntegrity.walker` 2): none mine; the
 app-voice walker green. `npm run check:tail`: exit 1 at `validate:packets` on `VersionsTab.jsx`, `BottomSheet.jsx`
 and now `src/copy/pricingPage.js` (DOM-3), none mine: TO FIX AFTERWARDS.
+
+## Rows 1 and 25 on the tenth merge (the chair's messages of 14:42 and 17:43 UTC)
+`bee38c692d10f8d1583fa44f755318dc8404be5c` merged (a fast-forward, no conflict). Row 1 built from the signed-out page's
+own sources; row 25 kept (TABLE-2 part 8). THE GUARD'S FAULT, CURED: its "Forge a town" entry had checked a template
+string standing in `en.js` while the hero no longer read it; entries may now name `{ file, key }`, the file rendering
+`t(key)` and the key reading the word; pin "THE FIRST STEP'S BUTTON IS THE SIGNED-OUT BUTTON". Guard 9 of 9. The Guide's
+test files on the tenth's tree: 12 red in 6 files, each a file red on the clean ninth (`doorsCuresAboutCausal`,
+`doorsGuideAboutManifesto`, `phoneChromeFloor.census`, `wordsBuildC.pins`, `rawButtonBaseline`,
+`sourceCitationIntegrity.walker`), none mine.
 
 ## For the chair
 - HELD rows 34, 98 and 111: ruled by message, and built as ruled (34: the price read from `SINGLE_DOSSIER_PRICE`; 98:
@@ -154,8 +163,11 @@ and now `src/copy/pricingPage.js` (DOM-3), none mine: TO FIX AFTERWARDS.
    (`grep -rlE "HowToUse|howto/|about/guide|aboutMapping" tests`), the app-voice walker, then `npm run check:tail` once.
 3. Push by `git push origin HEAD:refs/heads/lane/strict-i-2026-12-16`, the hook's gates; then the close line
    `STRICT I 1 BUILT <sha>` to the chair.
-4. B1 is built and accepted (13:15 UTC), rows 16 and 26 with it (TABLE-2 part 6). Rows 3 and 8 wait for their words to print; row 1 waits for the tenth merge; B2 waits for the
-   share panel's and the comments' words; rows 25 and 27 are KEEP; row 1 and row 25 go with B2 once the tenth merge's sha comes; the sharing entry's five sentences (TABLE-2 part 7) go with
-   B2 once the merge carrying the share panel's new words is named (each sentence must match the panel; aboutCurrent pins it). PHASE B (TABLE-2.md) waits for the chair's word; build its rows only once their files print their words, each new
-   word into `GUIDE_CONTROLS`, the HELD rows only as the chair rules them. The seventh merge is in (above) and the register is empty. At each later merge: rerun the guard; a quoted word its
-   file no longer prints is moved to the word it prints, never invented; one that is gone is a STOP to the chair.
+4. WHERE PHASE B STANDS (TABLE-2.md): B1 built and accepted (rows 4, 7, 10, 11, 13, 16, 19, 20, 21, 26); rows 1 and 25
+   built on the tenth merge (part 8); rows 2, 5, 6, 17, 22, 24, 25, 27 kept; 15 no line; 18 held.
+   WAITING, each built only once the merged tree prints its words and the chair names the merge: row 3 ("Save to
+   library"), row 8 ("Edit share"); B2 after the ELEVENTH MERGE (the share settings' words): rows 9 and 23 (the share
+   panel's own words), 12 and the sharing entry's five sentences (part 7, word for word), 14 (the comments' words).
+   Each new quoted word joins `GUIDE_CONTROLS` with the file that prints it, or `{ file, key }` where the page renders a
+   copy key. At each merge: rerun the guard; a quoted word its file no longer prints moves to the word it prints, never
+   invented; one that is gone is a STOP to the chair. The register is empty and its ceiling 0.
