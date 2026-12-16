@@ -224,6 +224,48 @@ TWO ALONE (`houseDescReadCensus` 1, `playerFilesAtRest` 1); the new cases green.
 
 TO FIX AFTERWARDS (the ninth merge's additions): (15) unit, design and browser batches not run (X-7).
 
+## THE TENTH MERGE, MADE AND STOPPED, PUSHED NOWHERE (the chair's order of 13:03 UTC, its rulings of 13:19 and 13:39 UTC and its list of 13:32 UTC on 2026-12-16): made upon `6dcff43aab6f363d059e4f1f43eeda53231f1f86`
+
+Each lane read by name first; every tip merged at the sha named. Merge 5 stopped at 13:15 on the order's meeting (1)
+and went on after the chair's ruling of 13:19. A security run begun at 13:23 on merges 1 to 6 was killed by the chair's
+message of 13:32, which grew the tenth to twelve merges (its messages of 13:20, 13:25 and 13:26 reached this seat late
+and were replaced by 13:32). Merge 11 stopped at 13:34 on a meeting inside a security-class file and went on after the
+chair's ruling of 13:39.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 1 | `lane/community-replies-2026-12-16` (SECURITY CLASS) | `a354de8a2f7b067fd4474813abfbaedd2f93e893` | `1f1a3cd5e3` | NONE |
+| 2 | `lane/gallery-visitor-2026-12-15` (SECURITY CLASS) | `bb91aad1c13821b927ed1195f0d85023b18fa674` | `4c99fb365d` | NONE (meeting (5), GalleryDetail.jsx and the Gallery's hooks with a: merged by git, no line changed by both). Under `tests/security`: `capturedHiddenPowerIds`, one label re-aimed ("Notes" to "Chronicle"), the lane's own, read whole by the chair |
+| 3 | `lane/strict-l-2026-12-16` (the mails' daily-limit line) | `0963022f67ec7473e706a69aaf045f798fc5a654` | `5f8c6a4bd6` | NONE. `supabase/functions/send-email/index.ts` and `src/lib/emailTemplates.js`: the one signed line alone |
+| 4 | `lane/cures-look-b-2026-12-16` | `f92cec23f2e67b240b4539805bc0ccbaac8cf481` | `107041f763` | NONE |
+| 5 | `lane/cures-look-2026-12-16` | `8e0d7919b87943f0e00433d418609fae0be3b98b` | `c6d8f25090` | RULED BY THE CHAIR (13:19): `src/copy/en.js` `refusals.dailyCap.body`, changed by two word lanes. BASE "Today’s free settlements are spent. Sign in, free, to keep forging and to reach {sizes}."; THE JOIN (STRICT J 1) "Today’s free settlements are spent. Sign in with a free account to keep forging and to reach {sizes}."; CURES LOOK 3 (27) "That’s all for today. Sign in to keep forging and to reach {sizes}."; KEPT: "That’s all for today. Sign in with a free account to keep forging and to reach {sizes}." THE PINS THAT FOLLOW IT: `tests/ui/anonCapWords.test.jsx` (its header note and its case). `AccountMenu.jsx` and `tests/components/accountMenuRows`: both sides the same "Sign in" change, the comments cures-look's (accepted). 26 of 26 green in the two tests |
+| 6 | `lane/not-found-2026-12-16` | `ae2b83f22fa14c5f219a8f610bf9a7ee6fbebbec` | `c955238d7cb6` | NONE by git. Meeting (7): `GalleryHubPage.jsx` equals the not-found lane's file (the page not found; the line and its button gone); no file pins "That gallery collection does not exist." Meeting (8): App.jsx, routes.js, seo.js merged by git, no line changed by two sides |
+| 7 | `lane/not-found-2026-12-16` | `e69720d2c7abd8131e7fbadbf5e944fa8a6ea50a` | `4c4fca0689` | NONE. `GalleryHubPage.jsx` equals the not-found lane's file (its side wins) |
+| 8 | `lane/cures-look-2026-12-16` | `dfc506ab98e9df06fe8f6d88d5edb4e83c359c5e` | `b79fc8c2ca` | ONE: `src/components/howto/aboutSchematics.jsx`, three size lines raised from 11 by both sides (the join "12", cures-look `TEXT_FLOOR`, 14): look lines, the later lane's kept |
+| 9 | `lane/cures-look-b-2026-12-16` | `1d194e340b1042ceb4ad247eccb8e89bc8969963` | `5db79ff810` | NONE |
+| 10 | `lane/share-model-2026-12-16` (SECURITY CLASS; S1, migration 222) | `7616e702c9b768576f93d6dae4bd16290db589fe` | `7158332ad010` | NONE (the grants register merged by git, no meeting) |
+| 11 | `lane/gallery-visitor-2026-12-15` (SECURITY CLASS; migrations 223, 224) | `b887e82e7a97444f9d162edc1e1cb392c983458e` | `39e37f6171b5` | TWO. RULED BY THE CHAIR (13:39, signed): `src/lib/gallery.js`, the imports: `listedMakerFrom` from `./avatarUpload.js` (GALLERY VISITOR (54)) and `fetchGalleryCommentPage` from `./galleryCommentReplies.js` (COMMUNITY REPLIES R2); `listedMakerOf`'s import gone; no other line changed; lint clean. `tests/copy/wordsBuildC.pins`: each line from the side that changed it, none by both |
+| 12 | `lane/strict-i-2026-12-16` | `b31f125d856ab8f3b0fc2e47a162a6409e5116f4` | `f0f5cafe81e8` | NONE |
+
+(2) The style sheets merged by git, each section whole. (3) `appVoice.register.json`: 11 rows, 11 lines (no rise);
+walker 4 of 4. (4) `compendiumData.generated.js` regenerated EQUAL to the committed file (sha256 `af50e73d...`). (6)
+Migrations 218 to 224, nothing past; 220 to 224 each byte for byte as on its own branch, none applied. The batch's diff
+from `6dcff43aab6f` under the guarded paths: the mail function's one line; migrations 222 to 224; under `tests/security`
+the two security-class lanes' own files (share-model S1, gallery-visitor), merged by git, none touched by a resolution;
+nothing under `src/components/auth` or `src/components/map/`. `npm run
+lint` 0 errors; `npm run build` exit 0.
+
+THE ONE SECURITY RUN at the twelve merges' tip `f0f5cafe81e8950cf3bf5d0570cdb0b34f079f87` (239 files, `--maxWorkers=1`,
+13:43 to 14:57 UTC): beside the join's own two, ONE CASE FILE MORE, by its label `galleryMakerIdentity`: its "(224)"
+suite fails in its setup, 5 cases skipped. Traced, the file alone: 19 of 19 green at gallery-visitor's own tip
+`b887e82e`; red at merge 11 (gallery-visitor upon share-model) and at the tip. The meeting of share-model's merge 10
+and gallery-visitor's merge 11 brings it. Particulars sent to the chair by message alone. THAT TREE IS PUSHED NOWHERE;
+the twelve merge commits above stand on no pushed branch.
+
+TO FIX AFTERWARDS (named at the tenth; for whoever remakes it): (16) `tests/ui/homeLanding.test.jsx` "every inline size on the landing
+is 14 px or more", red by cures-look at `8e0d7919` (its builder re-aims it after that sha); (17) unit, design and
+browser batches not run (X-7).
+
 ## RESUME PLAN (FIFTH JOIN 15; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. A full clone, `npm ci`. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md, the start file and the chair's file
@@ -238,6 +280,14 @@ TO FIX AFTERWARDS (the ninth merge's additions): (15) unit, design and browser b
    THE EIGHTH MERGE (five word lanes, above) pushed the same way; the mail function's templates changed in the join, the
    function itself deployed by the owner's hands alone.
    THE NINTH MERGE (six lanes, above) pushed the same way; migrations 220 and 221 stand in the join as files, never applied.
+   THE TENTH MERGE IS NOT PUSHED: made (twelve merges, the table above) and STOPPED at its security run (14:57 UTC on
+   2026-12-16) by a case red on the merged tree and green on its lane (`galleryMakerIdentity`, the meeting of share-model
+   S1 with gallery-visitor (54) to (56)). The lane stands at the ninth plus this STATE. A SUCCESSOR remakes the tenth
+   only by the chair's message: the chair's orders of 13:03, 13:32 and its rulings of 13:19 (the daily-cap line, "That’s
+   all for today. Sign in with a free account to keep forging and to reach {sizes}.", its pin in
+   `tests/ui/anonCapWords` following) and 13:39 (`src/lib/gallery.js`'s two imports) are recorded whole in the table
+   above, with every meeting's resolution; the chair rules what of share-model and gallery-visitor joins, after the
+   stop.
    Migration 218 stands in the join and is applied by the owner's hands alone.
 3. NEXT: only what the chair names by message, by the same method: each lane read by name, merged at the sha named;
    the batch's diff checked for `supabase`, `tests/security`, the sign-in pop-up, the share panel and its composers and
