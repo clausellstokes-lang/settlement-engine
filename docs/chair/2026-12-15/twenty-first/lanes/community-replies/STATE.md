@@ -44,7 +44,11 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
   new, each red; the R1b plants rerun (one re-aimed), red but the known double-held pair, which red planted together; 221's
   sha256 `c0b50f06cd3cf548e48c77d392c16376f9a8dd2188c81ab5db0c348b45fe0b43` equal after every plant. Draft word for R2, held:
   "Reply to {name}" above a pinned reply.
-- R2, THE PAGE HALF: NOT BEGUN. It waits on GALLERY VISITOR 1's Community tab: the chair sends the commit to merge by
+- R1b AND THE PIN OF ANY COMMENT OR REPLY ACCEPTED by the chair at 10:03 UTC for the ninth merge, read whole from dcca39d9
+  to 28540689af09; the two pushes (red, then build) stand, history not rewritten; choices (16) to (25) stand for the owner.
+- R2, THE PAGE HALF: NOT BEGUN. ADDED at 10:03 UTC: the page's first order is "top" (the owner's word: Top by default, Newest
+  the other); the interim "newest" in `fetchGalleryComments` goes with R2. The held words go to the chair in R2's table
+  before R2 is built. It waits on GALLERY VISITOR 1's Community tab: the chair sends the commit to merge by
   message. Its visible lines are drafted and sent to the chair BEFORE they are built.
 
 ## R1: WHAT IS BUILT
