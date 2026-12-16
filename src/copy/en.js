@@ -526,13 +526,6 @@ export const en = Object.freeze({
       rubric: 'Sign in to continue',
       body:   'The {page} page needs an account.',
     },
-    // ⛔ A DEAD LINK LOOKED LIKE IT WORKED (REVIEW-P F11). The address is quoted back
-    // because it is the only fact the reader can act on: it tells them whether they
-    // mistyped it or whether the link they followed has rotted.
-    pageNotFound: {
-      rubric: 'No such page',
-      body:   'There is no page at {path}.',
-    },
     // ── THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2; a block of its own, so it can
     // be struck whole). The engine service refuses an account that is not active with its own
     // marker; a retry meets the same refusal, so neither sentence advises one. The forge's and
@@ -1004,6 +997,15 @@ export const en = Object.freeze({
     // What hiding does, said once on every screen where a share's eyes are set (the share veil's bar, the
     // fourteenth chair's record; adopted by the sixteenth chair, the owner's veto on wordings standing).
     hidingIsNotProtection: 'Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.',
+  },
+
+  // ── The page not found (NOT FOUND 1, units (n1) and (n2); the owner's word of 2026-12-16, which replaces the
+  //    small notice over Create). Set letter for letter by the twenty-first chair; the owner's to strike.
+  //    components/NotFoundPage.jsx: the title, the line, and its gold button's words for each of its doors. ──
+  notFound: {
+    title:     'Page not found',
+    body:      'The page you\'re looking for can\'t be found. Check the address and try again.',
+    toHome:    'Go to Home',
   },
 
   // ── Narrative drift modal — RETIRED. Its consumer (NarrativeDriftModal,
