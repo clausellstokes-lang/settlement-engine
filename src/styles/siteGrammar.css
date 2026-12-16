@@ -289,3 +289,12 @@
 .sg.sg .sg-field select, .sg.sg .gx-input, .sg.sg .cx-search {
   border: 0; border-bottom: 1px solid var(--oc-btn-border); background-color: transparent; padding-left: 0;
 }
+
+/* ================================================================== NOT FOUND 1 ===================================
+   THE GALLERY'S SETTLEMENT THAT DOES NOT OPEN SCROLLS NO WIDER THAN THE SCREEN (the chair's order of 17:57 UTC on
+   2026-12-16). Its paper (`.gv-gone__wash::before`, components/gallery/galleryVisit.css) reaches the outline's side bands
+   past the sheet's box, and on that page `main` keeps the dossier's ground, which does not clip; at a phone the sheet runs
+   edge to edge, so the right band lay past the screen and the page scrolled sideways (measured: 467 px at 390). As every
+   page on the wash does at a phone (styles/siteWash.css, section 4), the side bands beyond the screen are clipped; the
+   head and foot bands, and every word, are untouched. */
+.sg.gv-gone { overflow-x: clip; }

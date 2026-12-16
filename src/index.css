@@ -195,6 +195,7 @@ button {
    only the dev build's stack is set here. */
 .root-error-boundary pre {
   white-space: pre-wrap;
+  overflow-wrap: anywhere; /* a stack's long addresses wrap, so the screen never scrolls sideways (NOT FOUND 1) */
   font-family: monospace;
   font-size: 12px;
 }
