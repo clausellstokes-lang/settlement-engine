@@ -186,6 +186,20 @@ nothing in. Fast track for the look; the guarantee stands whole; no word changes
   where the box's line prints "At launch" (this also returns `tests/lint/launchPillHostWrap.walker.test.js`'s count for this file
   to its base figure, 1).
 
+## A SECURITY CURE BY THE CHAIR'S MESSAGE (02:05 UTC on 2026-12-16): the default-grants register: the votes migration's two functions and its write rules
+
+CURED, by message alone; its particulars stand in no file but the migration and the two security case files. The migration keeps
+its number, 218, and is never applied by a seat. `tests/security/hostedDefaultGrants.pglite.test.js` red on this lane's tip before
+the cure (31 of 53), green after (53 of 53); `tests/security/galleryCommentVotes.pglite.test.js` green (16 of 16).
+- SIGNED BY THE CHAIR'S HAND, OLD BESIDE NEW: the register (`tests/security/functionGrantClasses.js`): ANYONE +1 and USER +1,
+  the two rows of migration 218 alone, with their reasons in its head comment.
+- RE-AIMED, OLD BESIDE NEW: `galleryCommentVotes.pglite.test.js`, "carries the three vote-shaped policies (select-own /
+  insert-gated on a live public comment / delete-own)" became "carries one rule, select-own; no insert, update, delete or all
+  rule: an end user writes only through the toggle (213 PART 2)" (the case asserted rules the cure removes).
+- THE FOLDER WHOLE, by name, one worker, on this lane as it stands: 235 files, 2,916 cases: 2 red, 2,913 green, 1 skipped. The
+  two reds are the join's own: `tests/security/houseDescReadCensus.test.js` (its pinned total) and
+  `tests/security/playerFilesAtRest.test.js` (f) (its census), each red on the one merge's base `485cf28e` as well.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 STANDING, by the chair's message of 01:41 UTC on 2026-12-16: units 1 and 2 and the look cures V1 to V4 are READ AND ACCEPTED

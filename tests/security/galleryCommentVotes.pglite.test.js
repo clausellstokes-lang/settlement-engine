@@ -11,7 +11,7 @@
  *     author-deleted, not moderation-hidden) on a PUBLIC settlement; the 120/h ceiling through the SHARED 125 counter under its
  *     own key 'gallery_comment_vote'.
  *   • the read names no voter, is anon-safe, and returns nothing for a hidden or deleted comment or a private settlement.
- *   • structural pins: RLS on and the three vote-shaped policies; the grant posture (toggle authenticated only; read
+ *   • structural pins: RLS on and one rule, select-own (an end user writes only through the toggle, 213 PART 2); the grant posture (toggle authenticated only; read
  *     authenticated and anon; both revoked from public); search_path pinned on both SECURITY DEFINER functions; no down vote.
  *
  * LIMITATION (as galleryReactions): pglite runs single-connection as superuser, so RLS policies are pinned by the migration's
@@ -186,11 +186,10 @@ describe.runIf(allExist)('gallery comment votes: RLS and grant posture pins (mig
     expect(code).toMatch(/alter table public\.gallery_comment_votes enable row level security;/);
   });
 
-  it('carries the three vote-shaped policies (select-own / insert-gated on a live public comment / delete-own)', () => {
+  it('carries one rule, select-own; no insert, update, delete or all rule: an end user writes only through the toggle (213 PART 2)', () => {
     expect(code).toMatch(/for select\s+using \(auth\.uid\(\) = user_id\);/);
-    expect(code).toMatch(/for insert\s+with check \(\s*auth\.uid\(\) = user_id\s+and public\.account_is_active\(auth\.uid\(\)\)[\s\S]*?c\.deleted_at is null\s+and c\.hidden_at is null\s+and s\.is_public = true/);
-    expect(code).toMatch(/for delete\s+using \(auth\.uid\(\) = user_id\);/);
-    expect((code.match(/create policy/g) || []).length).toBe(3);
+    expect(code).not.toMatch(/for\s+(insert|update|delete|all)\b/i);
+    expect((code.match(/create policy/g) || []).length).toBe(1);
   });
 
   it('grant posture: the toggle is authenticated-only; the read includes anon; both revoked from public', () => {

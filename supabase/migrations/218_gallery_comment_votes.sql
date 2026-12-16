@@ -6,9 +6,9 @@
 --   A signed-in reader may give a live comment on a public settlement ONE up vote, and take it back. A vote has no direction:
 --   there is no down vote anywhere. The comment shows its count, and the reader whether they voted.
 --
--- POSTURE: mirrors gallery_reactions (145) and gallery_votes (019 + 059 + 125 + 131) EXACTLY:
---   • RLS on; owner-scoped SELECT/DELETE; INSERT requires the caller BE the user, the account be active, and the comment be
---     live (not author-deleted, not moderation-hidden) on a public settlement.
+-- POSTURE: gallery_reactions (145) and gallery_votes (019 + 059 + 125 + 131) as 213 left them:
+--   • RLS on; the voter may read their own rows; NO insert, update or delete rule for anon or authenticated (213 PART 2: the
+--     pages write these tables only through SECURITY DEFINER functions, which read no rule).
 --   • Every client write goes through the SECURITY DEFINER toggle below, which re-checks sign-in and account status and
 --     consumes the SHARED velocity counter (_consume_action_rate_limit, 125) under its own key 'gallery_comment_vote': at most
 --     120 accepted toggles an hour a user.
@@ -38,34 +38,11 @@ alter table public.gallery_comment_votes enable row level security;
 
 -- The aggregate groups by comment: the primary key already leads on comment_id.
 
--- ── 2. RLS: the gallery_reactions posture ─────────────────────────────────────
+-- ── 2. RLS: the voter reads their own rows; writes only through the toggle (213 PART 2's posture) ──────────
 drop policy if exists "Users can read their own gallery comment votes" on public.gallery_comment_votes;
 create policy "Users can read their own gallery comment votes"
   on public.gallery_comment_votes
   for select
-  using (auth.uid() = user_id);
-
-drop policy if exists "Users can vote on live gallery comments" on public.gallery_comment_votes;
-create policy "Users can vote on live gallery comments"
-  on public.gallery_comment_votes
-  for insert
-  with check (
-    auth.uid() = user_id
-    and public.account_is_active(auth.uid())
-    and exists (
-      select 1 from public.gallery_comments c
-      join public.settlements s on s.id = c.settlement_id
-      where c.id = comment_id
-        and c.deleted_at is null
-        and c.hidden_at is null
-        and s.is_public = true
-    )
-  );
-
-drop policy if exists "Users can remove their own gallery comment votes" on public.gallery_comment_votes;
-create policy "Users can remove their own gallery comment votes"
-  on public.gallery_comment_votes
-  for delete
   using (auth.uid() = user_id);
 
 -- ── 3. toggle_gallery_comment_vote: the reaction toggle's body shape ──────────
