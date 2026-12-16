@@ -44,7 +44,7 @@ function formatDate(iso) {
   }
 }
 
-export default function PublicDossierView({ dossier, onForge, showHeader = true }) {
+export default function PublicDossierView({ dossier, onForge, showHeader = true, rail = null, barVisit = null }) {
   const mobile = useIsMobile();
   if (!dossier || !dossier.settlement) {
     return (
@@ -114,8 +114,11 @@ export default function PublicDossierView({ dossier, onForge, showHeader = true 
           Chronicle renders in BOTH modes: a public dossier has no saved
           campaignState to read the eventLog from, so the gallery RPC ships an
           allowlisted projection (titles + summaries; migration 032) as its own
-          column, threaded here as publicChronicle. */}
-      <OutputContainer settlement={settlement} readOnly playerView={!shareDm} publicChronicle={chronicle} />
+          column, threaded here as publicChronicle. A Gallery visitor's page
+          (gallery/GalleryDetail.jsx) hands the box's visitor lines and the bar's
+          visitor facts through `rail` and `barVisit`; every other host hands
+          neither, and its page is as it was. */}
+      <OutputContainer settlement={settlement} readOnly playerView={!shareDm} publicChronicle={chronicle} rail={rail} barVisit={barVisit} />
     </article>
   );
 }

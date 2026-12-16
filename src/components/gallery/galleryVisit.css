@@ -1,0 +1,80 @@
+/*
+ * gallery/galleryVisit.css: THE VISITOR'S PAGE OF A GALLERY SETTLEMENT (GALLERY VISITOR 1; the owner's words of 2026-12-15 and
+ * the twenty-first chair's X-4 point 2 (i) to (k), refined in X-5 point 2 (a) and (b)). The settlement's picture is the page's
+ * ground, a clear band of it above the dark bar and a veil of the paper under the dossier; under the dossier, after a gap of the
+ * ground, one sheet holds "From the maker" and the comments, straight on the paper.
+ */
+
+.gv-page { position: relative; isolation: isolate; min-height: 100vh; }
+
+/* THE GROUND: the picture fills the window behind the page; the veil keeps a clear band at the top and lays the paper over the
+   rest, so that no word stands on the picture itself. */
+.gv-ground {
+  position: fixed; inset: 0; z-index: -1;
+  background-color: var(--oc-page-ground, #fbf5e6);
+  background-size: cover; background-position: center 30%; background-repeat: no-repeat;
+}
+.gv-ground::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    transparent 0, transparent 9rem,
+    color-mix(in srgb, var(--oc-page-ground, #fbf5e6) 55%, transparent) 26rem,
+    color-mix(in srgb, var(--oc-page-ground, #fbf5e6) 72%, transparent) 100%);
+}
+
+.gv-body { position: relative; margin: 0 auto; padding: 0 1rem 3rem; display: grid; gap: 1rem; }
+/* the clear band of the picture above the dark bar */
+.gv-band { height: clamp(5rem, 22vh, 13rem); }
+@media (max-width: 640px) { .gv-band { height: 6rem; } }
+
+/* V4: the one gold blot at the foot of the settlement's sheet, centred on the paper's foot band, above the lower sheet. */
+.gv-make { display: flex; justify-content: center; margin-top: 1.5rem; }
+
+/* THE LOWER SHEET (V1, the chair's order of 01:07 UTC on 2026-12-16): a sheet of its own, of the same paper the settlement's
+   sheet stands on, below it. Its ground is the card's own token (`--sem-page-bg`, OutputContainer.jsx); on the dossier's wash its
+   edge is the card's own paper image (styles/siteWash.css, section 6: `--wash-paper`, its slice and bands), outset past its box
+   on every side, its head dissolving by the wash's own head band (`--wash-dt`) where the card's head stands hard under the bar.
+   No line, no square corner, no white ground. The gap of the ground between the two sheets is the card's foot band
+   (`--wash-db`): the settlement's paper has dissolved by the time this sheet's begins. */
+.gv-sheet {
+  margin-top: 2.5rem; padding: 2rem clamp(1rem, 4vw, 3rem) 2.5rem;
+  background: var(--sem-page-bg); color: var(--oc-ink-body, #4A3B22);
+  display: grid; gap: 1.25rem;
+}
+.page-wash[data-sheet="dossier"] .gv-sheet {
+  margin-top: var(--wash-db);
+  border: 0 solid transparent;
+  border-image: var(--wash-paper) var(--wash-paper-slice) / var(--wash-paper-band) / var(--wash-dt) var(--wash-dr) var(--wash-db) var(--wash-dl) round;
+}
+.gv-sheet__title { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.5rem; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+.gv-sheet__words { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; }
+.gv-sheet__quiet { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--oc-ink-secondary, #6B5340); }
+.gv-sheet__rule { border: 0; border-top: 1px solid var(--oc-ink-hairline, #C8B89A); margin: 0.5rem 0; }
+
+/* THE COMMENTS, STRAIGHT ON THE PAPER: no box round the list or a comment; a hairline between two comments. */
+.gv-comments { display: grid; gap: 0.9rem; scroll-margin-top: 6rem; }
+.gv-comments__head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.gv-comments__title { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+.gv-comments__count { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.85rem; font-weight: 800; color: var(--oc-ink-secondary, #6B5340); }
+.gv-comments__head .lk-act { margin-left: 0.6rem; }
+.gv-comments__write { display: grid; gap: 0.6rem; }
+/* one ruled line to write on */
+.gv-comments__line {
+  width: 100%; box-sizing: border-box; resize: vertical; min-height: 2.2rem;
+  border: 0; border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); background: transparent;
+  color: var(--oc-ink-deepest, #1B1408); font-family: 'Nunito', system-ui, sans-serif; font-size: 0.95rem; line-height: 1.5;
+  padding: 0.35rem 0;
+}
+.gv-comments__line:focus-visible { outline: none; border-bottom-color: var(--oc-ink-deepest, #1B1408); }
+.gv-comments__empty { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.9rem; color: var(--oc-ink-body, #4A3B22); }
+.gv-comments__list { list-style: none; margin: 0; padding: 0; }
+.gv-comment { padding: 0.9rem 0; }
+.gv-comment + .gv-comment { border-top: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.gv-comment__acts { position: relative; display: flex; gap: 1rem; justify-content: flex-end; }
+
+/* A COMMENT'S UP VOTE (unit 2, behind its switch): the arrow and the count at the start of the comment's foot; once voted the
+   arrow in the page's gold and the count bold. */
+.gv-comment__vote { margin-right: auto; }
+.gv-comment__vote .lk-act__words { opacity: 0.7; }
+.gv-comment__vote--on .lk-act__words { color: var(--color-gold-500); opacity: 1; }
+.gv-comment__vote--on .lk-act__state { font-weight: 800; }

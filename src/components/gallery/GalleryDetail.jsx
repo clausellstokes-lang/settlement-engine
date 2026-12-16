@@ -1,27 +1,27 @@
 import React from 'react';
 
 import { t } from '../../copy/index.js';
-import { TIER_LABELS } from '../new/design.js';
 import {
-  BLUE, BLUE_BG, BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GREEN, GREEN_BG, INK, MUTED, PAGE_MAX, RED, RED_BG, SECOND, SP, sans, serif_ } from '../theme.js';
-import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, human, populationLabel, shareGalleryDossier } from './galleryUtils.js';
+  BLUE, BLUE_BG, BODY, BORDER, CARD, CARD_ALT, FS, GOLD, GREEN, GREEN_BG, INK, MUTED, PAGE_MAX, RED, RED_BG, SP, sans } from '../theme.js';
+import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, human, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
 import { useStore } from '../../store/index.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import AlivenessBadge from './AlivenessBadge.jsx';
+import { clampAliveness } from '../../lib/galleryAliveness.js';
+import { settlementCardImage } from '../../domain/display/tierStockImage.js';
+import { ActionLine } from '../organic/ActionLine.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
 import ShareToGallery from '../ShareToGallery.jsx';
 import GalleryComments from './GalleryComments.jsx';
-import GalleryImage from './GalleryImage.jsx';
 import GalleryMoreByCreator from './GalleryMoreByCreator.jsx';
 import GalleryReactionChips from './GalleryReactionChips.jsx';
 import GalleryReportDialog from './GalleryReportDialog.jsx';
-import VoteButton from './VoteButton.jsx';
+import './galleryVisit.css';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -29,6 +29,12 @@ const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
 // The players' page (SW-B7 row (b)): a party link renders here, never the gallery's
 // social chrome below.
 const PartyLinkView = React.lazy(() => import('../PartyLinkView.jsx'));
+// "How it was made" (the drawer the strip over the dossier opened) is a line of the box's actions on a visitor's page.
+const SimulationDrawer = React.lazy(() => import('../dossier/SimulationDrawer.jsx'));
+/** The drawer's own press, drawn as an action line (the drawer hands its press `onClick` and its words). */
+function SimLine({ onClick, children }) { return <ActionLine words={children} onClick={onClick} />; }
+/** The comments' address: the box's last "Jump to" entry points at it. */
+const COMMENTS_ID = 'gallery-comments';
 
 function StatusMessage({ tone = 'info', children }) {
   const mobile = useIsMobile();
@@ -76,6 +82,7 @@ export default function GalleryDetail({
   // editor (a full authoring form) defers to desktop.
   const mobile = useIsMobile();
   const isMobile = useIsMobile();
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   const [shared, setShared] = React.useState(false);
   const onShare = async () => {
     const r = await shareGalleryDossier({ slug: dossier?.slug, name: dossier?.name || dossier?.settlement?.name });
@@ -147,17 +154,17 @@ export default function GalleryDetail({
     );
   }
 
-  const meta = [
-    TIER_LABELS[dossier.tier] || human(dossier.tier),
-    dossier.settlement?.population ? populationLabel(dossier.settlement.population) : null,
-    // THE ONE terrain read (domain/resolveTerrain.js). R-4 lane P-6, DECLARED
-    // DISPLAY SHIFT (measured, vetoable by restoring the old chain on this line):
-    // the old chain led with the never-written config.terrain, so this meta line
-    // showed NO terrain for any wizard-generated dossier, and showed a stale one
-    // for a legacy save whose config.terrain contradicted its rolled terrainType.
-    resolveSettlementTerrain(dossier.settlement),
-    dossier.publishedAt ? `shared ${formatDate(dossier.publishedAt)}` : null,
-  ].filter(Boolean);
+  // THE BAR'S VISITOR FACTS (X-5 point 2 (b), point 3): what the card over the dossier printed of the listing, now on the dark bar:
+  // the listing's title, the terrain, the living world's figure, and at its right end the day it was shared and the count of views. THE ONE terrain read
+  // (domain/resolveTerrain.js), as the card's line read it.
+  const living = clampAliveness(dossier.aliveness);
+  const barVisit = {
+    name: dossier.name || dossier.settlement?.name || t('gallery.untitled'),
+    facts: [resolveSettlementTerrain(dossier.settlement), living === null ? null : `Living world ${living}`].filter(Boolean),
+    // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views stands beside the day it was shared, in its letters:
+    // the count the lower sheet printed, from the same field, in the same words.
+    end: [dossier.publishedAt ? `shared ${formatDate(dossier.publishedAt)}` : null, `${formatNumber(dossier.viewCount)} views`].filter(Boolean),
+  };
 
   // Importing another DM's settlement is a premium feature (parity with map
   // import); sharing your own to the gallery is free. tier==='premium' covers
@@ -168,178 +175,141 @@ export default function GalleryDetail({
   // upgrade next-step (not a dead-end) that routes to pricing.
   const importEligible = dossier.importable && auth?.user && !ownedSave;
   // Purchases stay closed until launch (lib/launchGate.js): the non-premium
-  // "Import (premium)" step toward pricing is disabled and wears the Available at
-  // launch pill. A premium viewer's Import is not a purchase and is unchanged.
+  // "Import (premium)" step toward pricing is inert and says it waits for launch.
+  // A premium viewer's Import is not a purchase and is unchanged.
   const purchasesAreOpen = purchasesOpen();
+  const signedIn = !!auth?.user;
+  // THE OWNER'S RULE (X-4 point 2 (c)): an action that needs an account keeps its words for a signed-out reader, and its press
+  // opens the sign-in pop-up that exists.
+  const signIn = () => setAuthModalOpen?.(true);
+
+  // THE BOX'S ACTIONS (X-5 point 2 (b), points 5 to 7, and its two decisions), in this order: Import (where the maker allows a
+  // copy; else "Forge your own"), Vote with its up arrow and count, Copy link, How it was made, and Report a little apart.
+  const first = importEligible && isPremium
+    ? { id: 'gv-import', words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
+      quiet: !!imported, hint: imported ? null : 'Clone the public-safe version into your library' }
+    : importEligible
+      ? { id: 'gv-import', words: 'Import (premium)', onAction: () => onNavigate?.('pricing'), disabled: !purchasesAreOpen, launch: !purchasesAreOpen,
+        hint: 'Cartographer can import settlements.' }
+      : dossier.importable && !signedIn && !ownedSave
+        ? { id: 'gv-import', words: 'Import', onAction: signIn }
+        // No import path: the highest-intent page is never a dead-end (P9).
+        : { id: 'gv-forge', words: t('gallery.forgeYourOwn'), onAction: () => onNavigate?.('generate') };
+  const votes = Math.max(0, Number(dossier.netVotes) || 0);
+  const voted = !!dossier.voteState?.voted;
+  const voteName = signedIn ? (voted ? 'Remove upvote' : 'Upvote') : 'Sign in to vote';
+  const visit = {
+    acts: [
+      first,
+      { id: 'gv-vote', words: <>Vote<span className="gv-vote" aria-hidden="true">{'\u25B4'}</span></>, state: String(votes), pressed: voted,
+        disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn },
+      { id: 'gv-copy', words: 'Copy link', state: shared ? 'Link copied' : null, onAction: onShare },
+      { id: 'gv-made', node: (
+        <React.Suspense fallback={<ActionLine words="How it was made" disabled />}>
+          <SimulationDrawer settlement={dossier.settlement} as={SimLine} />
+        </React.Suspense>
+      ) },
+      { id: 'gv-report', apart: true, node: signedIn ? (
+        <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport}
+          trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />
+      ) : <ActionLine words="Report" onClick={signIn} /> },
+    ],
+    tail: { href: `#${COMMENTS_ID}`, words: `Comments (${Math.max(0, Number(dossier.commentCount) || 0)})` },
+  };
+  // THE GROUND (X-5 point 2 (b), point 2): the picture the card drew, by the same precedence (the maker's own, else the tier's).
+  const ground = settlementCardImage(dossier.imageUrl, dossier.tier);
 
   return (
-    <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', padding: `${SP.lg}px ${SP.lg}px`, display: 'grid', gap: SP.lg }}>
+    <div className="gv-page">
       <style>{GALLERY_RESPONSIVE_CSS}</style>
-      <Button variant="ghost" onClick={onBack} style={{ justifySelf: 'start' }}>
-        {t('gallery.backToList')}
-      </Button>
-      {actionError && <StatusMessage tone="danger">{actionError}</StatusMessage>}
-      {actionNotice && <StatusMessage tone="success">{actionNotice}</StatusMessage>}
-      {ownedSave && (
-        <div style={{ border: `1px solid ${GOLD}`, background: CARD_ALT, padding: SP.md, display: 'grid', gap: SP.sm }}>
-          <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            Your gallery listing
-          </div>
-          {/* The listing editor (image crop, description, tags, visibility) is a
-              full authoring form, so on mobile it defers to desktop. The public
-              dossier below stays fully readable, and Vote/Share/Report stay live,
-              so a mobile owner can still read and act on their listing. */}
-          {isMobile ? (
-            <DesktopOnlyGate
-              title="Edit your listing on a larger screen"
-              message={null}
-            />
-          ) : (
-            <ShareToGallery
-              saveId={ownedSave.id}
-              isPublic={ownedSave.is_public}
-              publicSlug={ownedSave.public_slug}
-              visibility={ownedSave.visibility}
-              unlistedSlug={ownedSave.unlisted_slug}
-              campaignState={ownedSave.campaignState}
-              settlement={ownedSave.settlement}
-              galleryDescription={ownedSave.gallery_description}
-              galleryTitle={ownedSave.gallery_title}
-              galleryImageUrl={ownedSave.gallery_image_url}
-              galleryImageAlt={ownedSave.gallery_image_alt}
-              galleryTags={ownedSave.gallery_tags}
-              galleryShareNarrated={ownedSave.gallery_share_narrated}
-              galleryShareDm={ownedSave.gallery_share_dm}
-              galleryImportable={ownedSave.gallery_importable}
-              galleryMemberOverrides={ownedSave.gallery_member_overrides}
-              // Re-fetch the dossier in place after a save so the public view
-              // reflects the new narrated / DM-visibility choices — WITHOUT a full
-              // page reload (which would land on a fresh gallery URL where saves
-              // aren't hydrated, dropping this very card until you navigate away).
-              onSaved={() => { if (dossier?.slug) onOpen?.(dossier.slug, { replace: true }); }}
-            />
-          )}
-        </div>
-      )}
-      <article style={{ overflow: 'hidden', border: `1px solid ${BORDER}`, background: CARD }}>
-        <div className="gallery-detail-hero" style={{ display: 'grid', gap: 0 }}>
-          <GalleryImage item={dossier} height={310} />
-          <div style={{ padding: SP.xl, display: 'grid', gap: SP.md, alignContent: 'center' }}>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {dossier.tags?.map(tag => (
-                <span key={tag} style={{ border: `1px solid ${BORDER2}`, background: CARD_ALT, color: SECOND, padding: '3px 7px', fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 850, textTransform: 'capitalize' }}>
-                  {human(tag)}
-                </span>
-              ))}
+      <div className="gv-ground" aria-hidden="true" style={ground ? { backgroundImage: `url("${String(ground).replace(/"/g, '%22')}")` } : undefined} />
+      <div className="gv-body" style={{ maxWidth: PAGE_MAX }}>
+        <div className="gv-band" aria-hidden="true" />
+        {actionError && <StatusMessage tone="danger">{actionError}</StatusMessage>}
+        {actionNotice && <StatusMessage tone="success">{actionNotice}</StatusMessage>}
+        {ownedSave && (
+          <div style={{ border: `1px solid ${GOLD}`, background: CARD_ALT, padding: SP.md, display: 'grid', gap: SP.sm }}>
+            <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              Your gallery listing
             </div>
-            <h1 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS['36'], lineHeight: 1.05, fontWeight: 750 }}>
-              {dossier.name || dossier.settlement?.name || t('gallery.untitled')}
-            </h1>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', color: MUTED, fontFamily: sans, fontSize: FS.sm, fontWeight: 850, textTransform: 'capitalize' }}>
-              <span>{meta.map((part, i) => (
-                <span key={part}>{i > 0 ? ' / ' : ''}<span style={dossier.settlement?.population && part === populationLabel(dossier.settlement.population) ? { textTransform: 'none' } : undefined}>{part}</span></span>
-              ))}</span>
-              {/* Aliveness (GALLERY-2 phase 2) — renders nothing when un-stamped. */}
-              <AlivenessBadge score={dossier.aliveness} size="md" />
-            </div>
-            {dossier.description ? (
-              <div
-                className="sf-rich"
-                style={{ margin: 0, color: BODY, fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.55 }}
-                dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }}
+            {/* The listing editor (image crop, description, tags, visibility) is a
+                full authoring form, so on mobile it defers to desktop. The public
+                dossier below stays fully readable, and its actions stay live,
+                so a mobile owner can still read and act on their listing. */}
+            {isMobile ? (
+              <DesktopOnlyGate
+                title="Edit your listing on a larger screen"
+                message={null}
               />
             ) : (
-              <p style={{ margin: 0, color: MUTED, fontFamily: serif_, fontSize: FS.md, lineHeight: 1.5, fontStyle: 'italic' }}>
-                No public creator description was added.
-              </p>
+              <ShareToGallery
+                saveId={ownedSave.id}
+                isPublic={ownedSave.is_public}
+                publicSlug={ownedSave.public_slug}
+                visibility={ownedSave.visibility}
+                unlistedSlug={ownedSave.unlisted_slug}
+                campaignState={ownedSave.campaignState}
+                settlement={ownedSave.settlement}
+                galleryDescription={ownedSave.gallery_description}
+                galleryTitle={ownedSave.gallery_title}
+                galleryImageUrl={ownedSave.gallery_image_url}
+                galleryImageAlt={ownedSave.gallery_image_alt}
+                galleryTags={ownedSave.gallery_tags}
+                galleryShareNarrated={ownedSave.gallery_share_narrated}
+                galleryShareDm={ownedSave.gallery_share_dm}
+                galleryImportable={ownedSave.gallery_importable}
+                galleryMemberOverrides={ownedSave.gallery_member_overrides}
+                // Re-fetch the dossier in place after a save so the public view
+                // reflects the new narrated / DM-visibility choices — WITHOUT a full
+                // page reload (which would land on a fresh gallery URL where saves
+                // aren't hydrated, dropping this very card until you navigate away).
+                onSaved={() => { if (dossier?.slug) onOpen?.(dossier.slug, { replace: true }); }}
+              />
             )}
-            <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap' }}>
-              {importEligible && isPremium ? (
-                <Button
-                  variant={imported ? 'success' : 'primary'}
-                  size="md"
-                  onClick={() => onImport?.(dossier)}
-                  busy={importBusy}
-                  disabled={imported || importBusy}
-                  title={imported ? 'Imported to your library' : 'Clone the public-safe version into your library'}
-                >
-                  {imported ? 'Imported' : 'Import'}
-                </Button>
-              ) : importEligible ? (
-                <Button
-                  variant="primary"
-                  size="md"
-                  disabled={!purchasesAreOpen}
-                  style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}
-                  onClick={() => onNavigate?.('pricing')}
-                  title="Cartographer can import settlements."
-                >
-                  Import (premium)
-                  {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-                </Button>
-              ) : (
-                // No import path (signed out, or the dossier isn't importable):
-                // the highest-intent page is never a dead-end — offer a forge
-                // next-step instead of nothing (P9).
-                <Button
-                  variant="primary"
-                  size="md"
-                  onClick={() => onNavigate?.('generate')}
-                >
-                  {t('gallery.forgeYourOwn')}
-                </Button>
-              )}
-              <VoteButton
-                count={dossier.netVotes}
-                voted={dossier.voteState?.voted}
-                disabled={voteBusy}
-                onClick={() => onVote(dossier)}
-              />
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850 }}>
-                {formatNumber(dossier.viewCount)} views
-              </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850 }}>
-                {formatNumber(dossier.commentCount)} comments
-              </span>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={onShare}
-                title="Share this dossier"
-                style={shared ? { color: GREEN } : undefined}
-              >
-                {shared ? 'Link copied' : 'Share'}
-              </Button>
-              <GalleryReportDialog
-                dossier={dossier}
-                auth={auth}
-                disabled={reportBusy}
-                onReport={onReport}
-              />
-            </div>
-            {/* Structured reactions (GALLERY-2 phase 2) — the six fixed phrases.
-                Rendered for everyone (anon included, counts visible); the press
-                itself routes through the hook's sign-in guard — caps bind
-                actions, never rendering. */}
-            <GalleryReactionChips
-              state={dossier.reactionState}
-              itemId={dossier.id}
-              busyKey={reactionBusyKey}
-              onReact={key => onReact?.(dossier, key)}
-            />
           </div>
-        </div>
-      </article>
-      <div className="gallery-detail-body" style={{ display: 'grid', gap: SP.lg, alignItems: 'start' }}>
+        )}
         <section style={{ minWidth: 0 }}>
           <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the dossier…</p>}>
-            <PublicDossierView dossier={dossier} showHeader={false} />
+            <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit }} barVisit={barVisit} />
           </React.Suspense>
         </section>
-        <aside style={{ display: 'grid', gap: SP.lg }}>
-          <GalleryComments dossier={dossier} auth={auth} onCountChange={onCommentCountChange} />
+        {/* V4 (the chair's message of 01:18 UTC on 2026-12-16): at the foot of the settlement's sheet ONE gold ink blot, the site's
+            main button, carrying the SAME control as the box's first Actions line (`first`, above): its words, its handler, its
+            state, shown wherever that line is; signed out, where the line opens the sign-in pop-up, so does this, by the same
+            call. The line stays in the box. Waiting for launch it wears the site's own launch pill, as the page's button did. */}
+        <div className="gv-make">
+          <Button variant="primary" size="lg" onClick={first.onAction} busy={!!first.busy} disabled={!!first.disabled || !!first.busy}
+            title={typeof first.hint === 'string' ? first.hint : undefined} style={first.launch ? { flexWrap: 'wrap' } : undefined}>
+            {first.words}
+            {first.launch && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+          </Button>
+        </div>
+        {/* THE LOWER SHEET (X-5 point 2 (b), point 8): after a gap of the ground, "From the maker" with the description, the tags,
+            the reactions and the views, then the comments (X-5 point 2 (a)). */}
+        <div className="gv-sheet">
+          <h2 className="gv-sheet__title">From the maker</h2>
+          {dossier.description ? (
+            <div className="sf-rich gv-sheet__words" dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }} />
+          ) : (
+            <p className="gv-sheet__words" style={{ color: MUTED, fontStyle: 'italic' }}>
+              No public creator description was added.
+            </p>
+          )}
+          {dossier.tags?.length > 0 && <p className="gv-sheet__quiet" style={{ textTransform: 'capitalize' }}>{dossier.tags.map(human).join(' \u00B7 ')}</p>}
+          {/* Structured reactions (GALLERY-2 phase 2) — the six fixed phrases.
+              Rendered for everyone (anon included, counts visible); the press
+              itself routes through the hook's sign-in guard — caps bind
+              actions, never rendering. */}
+          <GalleryReactionChips
+            state={dossier.reactionState}
+            itemId={dossier.id}
+            busyKey={reactionBusyKey}
+            onReact={key => onReact?.(dossier, key)}
+          />
+          <hr className="gv-sheet__rule" />
+          <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} />
           <GalleryMoreByCreator items={dossier.moreByCreator || []} onOpen={onOpen} />
-        </aside>
+        </div>
       </div>
     </div>
   );

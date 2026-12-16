@@ -32,6 +32,9 @@ import './sectionList.css';
  *  R10 THE SITE'S HEADER IS ONE PROPERTY, --lk-site-header, which whatever header a page has may set on any ancestor; unset,
  *     the product's own header height (--sf-header-h, written by components/nav/ArrowHeader.jsx); with neither, 0 (W-90's
  *     fourth condition).
+ *  THE LAST ENTRY OUTSIDE THE PAGE (GALLERY VISITOR 1; X-5 point 2 (b), point 5): a host may hand `tail`, one entry after the
+ *     page's own (`{ href, words }`, an address outside the tab's page, such as a Gallery settlement's comments); a pick brings
+ *     it into view. It is never the current entry and counts toward no rule of four.
  */
 
 /** The label of the select (the sample's words, on the owner's veto list since DOSSIER-LOOK 6). */
@@ -120,7 +123,7 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
  * right, whose presence makes the rail and the row stand though no list does (R9).
  * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, tail = null, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
@@ -240,6 +243,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   const onChoose = (e) => {
     const value = e.target.value;
     if (value === TOP_HREF) { toTop(); return; }
+    if (tail && value === tail.href) { toTail(); return; }
     const id = value.slice(1);
     const k = ids.indexOf(id);
     if (k < 0) return;
@@ -264,6 +268,16 @@ export default function SectionList({ name, names = null, rail = null, more = nu
     tab?.focus({ preventScroll: true });
   };
   const onTop = (e) => { e.preventDefault(); toTop(); };
+  /** The entry outside the page: its element brought into view, its focus taken where it can hold one. */
+  const toTail = () => {
+    st.current.pick = -1;
+    const el = tail && document.getElementById(tail.href.slice(1));
+    if (!el) return;
+    el.scrollIntoView({ block: 'start' });
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  };
+  const onTail = (e) => { e.preventDefault(); toTail(); };
 
   const at = Math.min(marked, Math.max(0, entries.length - 1));
   const list = listed ? (
@@ -273,6 +287,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
         {entries.map((h, i) => (
           <li key={h.id}><a href={`#${h.id}`} aria-current={i === at ? 'location' : undefined} onClick={() => onEntry(h.id)}>{h.words}</a></li>
         ))}
+        {tail && <li className="lk-sl-list__tail"><a href={tail.href} onClick={onTail}>{tail.words}</a></li>}
       </ol>
     </nav>
   ) : null;
@@ -289,6 +304,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
                   <select id={selectId} className="lk-sl-select" value={`#${entries[at].id}`} onChange={onChoose}>
                     <option value={TOP_HREF}>{TOP_LABEL}</option>
                     {entries.map((h) => <option key={h.id} value={`#${h.id}`}>{h.words}</option>)}
+                    {tail && <option value={tail.href}>{tail.words}</option>}
                   </select>
                 </span>
               </label>
