@@ -302,6 +302,102 @@ option the black blot, its line gone ((36)). Any other change in a snapshot's di
 diff, old beside new, goes into this STATE. (a), (b) and (d) are cured in the code or by re-aiming a case to the ordered
 markup, never by deleting, skipping or weakening one.
 
+### (3) THE FOURTH MERGE (the chair's message of 04:49 UTC): MERGED; ITS REDS PART READ; THE SEAT CLOSED AT ITS LINE
+
+MERGED: `495d06e12fc2` into the lane at `0ba92955f` (a merge). One collision, `src/index.css`: CURES LOOK 1 unit (22) added the
+desk's slim bookmark door to the door's rules, which unit (2) had moved: the lane's side kept in `index.css` and the merged
+block carried whole to its place in `src/styles/siteLate.css` (before the door's slip), its text unchanged. Every printer of a
+moved class still loads its sheet (checked after the merge). The merge commit differs from `495d06e12` only in this lane's
+own files. THE SECURITY RUN'S TWO REDS (houseDescReadCensus 1, playerFilesAtRest 1) are the join's own: left, by the chair.
+
+THE RUN, PARTIAL: every folder of `tests/` but `tests/security`, one run from 04:51 UTC, stopped by this seat at 05:58
+UTC at its line with the files below red (81 so far; the default reporter names only red files, so the run's coverage at the
+stop is unknown). NOT YET SORTED into the merge's own and the tree's older reds, and none cured. Many are of the engine, the
+generators' births, stored figures and the prose corpora (goldens and kept stops: left unless the chair signs); the look's and
+the surface's among them are the ones to cure. FIRST, this lane's own: `tests/components/primitives/editorHalo.test.jsx` 3 and
+`tests/components/arrowHeader.test.jsx` 1 (both green at this lane's tip before the merge: the merged tree moved them).
+  - `tests/architecture/layerBoundaries.test.js` (8 tests | 1 failed)
+  - `tests/architecture/powerKindNameReads.test.js` (3 tests | 1 failed)
+  - `tests/build/engineBundleReplay.test.js` (7 tests | 3 failed)
+  - `tests/build/generationWorkerLazy.test.js` (11 tests | 1 failed)
+  - `tests/components/arrowHeader.test.jsx` (28 tests | 1 failed)
+  - `tests/components/createFirstScreen.guards.test.jsx` (28 tests | 12 failed)
+  - `tests/components/createFormFrame.test.jsx` (33 tests | 1 failed)
+  - `tests/components/crisisStoppedRows.test.jsx` (11 tests | 2 failed)
+  - `tests/components/dossierPhoneFloorAllViews.test.jsx` (2 tests | 2 failed)
+  - `tests/components/handlerNotCrossed.test.jsx` (9 tests | 2 failed)
+  - `tests/components/phoneChromeFloor.census.test.js` (9 tests | 4 failed)
+  - `tests/components/primitives/editorHalo.test.jsx` (10 tests | 3 failed)
+  - `tests/components/publicChromeFloor.census.test.js` (12 tests | 3 failed)
+  - `tests/copy/voiceMechanics.test.js` (34 tests | 2 failed)
+  - `tests/data/dossierStateProseProjection.contract.test.js` (79 tests | 4 failed)
+  - `tests/design/organicHousesTowns.test.jsx` (6 tests | 2 failed)
+  - `tests/design/organicPeopleTowns.test.jsx` (9 tests | 2 failed)
+  - `tests/design/organicSamples.test.js` (6 tests | 1 failed)
+  - `tests/docs/deployRunbookFreshness.test.js` (15 tests | 1 failed)
+  - `tests/docs/enforcement-claims.test.js` (23 tests | 2 failed)
+  - `tests/domain/crisisRenameCascade.test.js` (9 tests | 1 failed)
+  - `tests/domain/display/tensionCause.test.js` (18 tests | 1 failed)
+  - `tests/domain/editWorldFactResources.test.js` (6 tests | 2 failed)
+  - `tests/domain/faultsBirth.test.js` (20 tests | 1 failed)
+  - `tests/domain/mergeLadderHeldKeys.test.js` (8 tests | 4 failed)
+  - `tests/domain/recordMerge.test.js` (8 tests | 2 failed)
+  - `tests/domain/settlementQuickGuide.test.js` (18 tests | 1 failed)
+  - `tests/domain/townCartographyCalibration.test.js` (32 tests | 2 failed)
+  - `tests/domain/voices/voicePlan.test.js` (123 tests | 1 failed)
+  - `tests/domain/worldFactRederive.test.js` (7 tests | 1 failed)
+  - `tests/generators/bar4RecordHouseInput.test.js` (7 tests | 2 failed)
+  - `tests/generators/bar4ScenePresumption.test.js` (8 tests | 1 failed)
+  - `tests/generators/bar8People.test.js` (12 tests | 1 failed)
+  - `tests/generators/bar8Scenes.test.js` (25 tests | 1 failed)
+  - `tests/generators/faultsNeed.test.js` (12 tests | 1 failed)
+  - `tests/generators/generationForkCensus.test.js` (7 tests | 2 failed)
+  - `tests/generators/hookThemeDraws.test.js` (13 tests | 1 failed)
+  - `tests/generators/institutionBudgetPromise.test.js` (1 test | 1 failed)
+  - `tests/generators/nameHeldThroughAssembly.test.js` (7 tests | 1 failed)
+  - `tests/generators/people/goalSentencesOnceInTown.test.js` (9 tests | 7 failed)
+  - `tests/generators/pipelinePinnedChoosers.test.js` (7 tests | 2 failed)
+  - `tests/generators/pipelinePinnedMode.test.js` (15 tests | 3 failed)
+  - `tests/generators/powerEconomyFreshness.test.js` (10 tests | 2 failed)
+  - `tests/generators/rosterFinalUnderHeldRoster.test.js` (7 tests | 1 failed)
+  - `tests/generators/tailNarrativeRows.test.js` (19 tests | 1 failed)
+  - `tests/generators/x46NpcBand.test.js` (24 tests | 1 failed)
+  - `tests/joins/crisisTripleSync.test.js` (11 tests | 1 failed)
+  - `tests/joins/supplyGoods.test.js` (322 tests | 1 failed)
+  - `tests/lib/instantWorld/mundaneRealmAcceptance.test.js` (21 tests | 1 failed)
+  - `tests/lint/chartProportionCensus.walker.test.js` (11 tests | 2 failed)
+  - `tests/lint/contractTestAntiVacuity.walker.test.js` (15 tests | 1 failed)
+  - `tests/lint/domainAnyCastBaseline.test.js` (19 tests | 4 failed)
+  - `tests/lint/factLayers.walker.test.js` (18 tests | 1 failed)
+  - `tests/lint/negativeAssertionAnchor.walker.test.js` (9 tests | 1 failed)
+  - `tests/lint/newsHeadlineContract.walker.test.js` (8 tests | 8 skipped)
+  - `tests/lint/observedShapeReaders.walker.test.js` (47 tests | 6 failed)
+  - `tests/lint/presumedThings.walker.test.js` (47 tests | 4 failed)
+  - `tests/lint/proseComposed.walker.test.js` (87 tests | 1 failed)
+  - `tests/lint/proseCorpusBytes.test.js` (18 tests | 2 failed)
+  - `tests/lint/proseDrawnAnchors.walker.test.js` (6 tests | 1 failed)
+  - `tests/lint/proseFamilyContract.walker.test.js` (8 tests | 3 failed)
+  - `tests/lint/proseNumerics.test.js` (29 tests | 2 failed)
+  - `tests/lint/proseWiringCensus.walker.test.js` (79 tests | 9 failed)
+  - `tests/lint/samenessHideable.walker.test.js` (31 tests | 1 failed)
+  - `tests/lint/seedLoopTotality.walker.test.js` (9 tests | 1 failed)
+  - `tests/lint/siteCoherenceRatchet.test.js` (9 tests | 1 failed)
+  - `tests/lint/sovereigntyLightingContract.walker.test.js` (34 tests | 2 failed)
+  - `tests/lint/styleShorthandLonghand.walker.test.js` (4 tests | 1 failed)
+  - `tests/lint/testRatchet.test.js` (86 tests | 1 failed)
+  - `tests/lint/tuningRegister.walker.test.js` (76 tests | 6 failed)
+  - `tests/lint/writerReach.walker.test.js` (52 tests | 9 failed)
+  - `tests/ops/migrationRehearsal.test.js` (0 test)
+  - `tests/pdf/restoredSubsections.test.js` (31 tests | 1 failed)
+  - `tests/property/dmLayerGoldenIsolation.test.js` (15 tests | 1 failed)
+  - `tests/property/dossierProseManifest.test.js` (20 tests | 3 failed)
+  - `tests/property/editCorpusRatchet.test.js` (8 tests | 4 failed)
+  - `tests/property/espionageDormancyFence.test.js` (21 tests | 1 failed)
+  - `tests/property/generatorGoldenMaster.test.js` (3 tests | 1 failed)
+  - `tests/property/heraldKnowledgeDeskGolden.test.js` (3 tests | 1 failed)
+  - `tests/scripts/implementationPackets.test.js` (21 tests | 1 failed)
+  - `tests/store/personRenameHeldForms.test.js` (20 tests | 1 failed)
+
 ## UNIT 7: THE SECOND MERGE'S OWN LIST. BUILT (nothing to change) (CURES REDS 2)
 
 - THE HERO'S SECOND BUTTON: no test or browser case pins it (every spec and test searched by its names); `homeLanding`
@@ -352,21 +448,23 @@ markup, never by deleting, skipping or weakening one.
 
 ## RESUME PLAN (a successor ON ANOTHER ACCOUNT starts here alone)
 
-1. Full clone, `npm ci`. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, the seating message in `seats/` (or
-   `prompts/START-CURES-REDS-1.txt`) and the chair's file X-7 onward on `lane/chair-2026-11-08`, then this file. Fetch this lane by
-   name; its tip is the last push named below the units.
-2. The base reds above are this lane's base figures (N-96 (d)). Units (1) to (4) are BUILT and pushed (unit 4 in two parts, the
-   second by CURES REDS 2); its four reds left are named under UNIT 4, SECOND PART, LEFT RED.
-3. NEXT: units 1 to 7 are BUILT or RULED (6: the style half built, the script half ruled TO FIX AFTERWARDS). Nothing of
-   the start file is left; a further unit comes by the chair's message or an X entry. Formerly: (6) was STOPPED FOR THE CHAIR (its section above): build it only as the chair's ruling
-   says, by the record (`CHAIR-HANDOFF-TWENTY-FIRST.md`, an X entry naming CURES REDS) or its message. As it stood: (6) the two first-paint budgets (by what loads first, never by a budget's
-   edit); (7) the second merge's own list (a test of the buttons' lane pinning the landing hero's second button: re-aimed, the
-   button stays out; the wash generator's own check run on the tree, a difference cured in the generator's input). Each unit
-   run by name first on the tip, pushed alone by `git push origin HEAD:refs/heads/lane/cures-reds-2026-12-16`; one line to the
-   chair with the full sha.
-4. THE THIRD MERGE: when the chair sends its sha, merge it into this lane (a merge, never a rebase), run the gates, push.
-5. Browser cases: a scratch config (never committed; this seat kept it at `node_modules/.pw-scratch.config.mjs` so that
-   `@playwright/test` resolves) importing `playwright.config.js`, `testDir` the repository's `e2e`, workers 1, trace, video and
-   screenshots off, `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, the first two web servers with `cwd` the repository
-   (specs that open :5174 need the second). A probe that must print: write to a file, the unit runner swallows the console.
-6. Not this seat's: the organic fixtures' reds (`organicHousesTowns`, `organicPeopleTowns`, `organicSamples`): stored fixtures.
+1. Full clone, `npm ci`. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, this seat's seating in `seats/` and
+   `prompts/START-CURES-REDS-1.txt` with `prompts/START-SUCCESSOR.txt`, and the chair's file X-7 onward on
+   `lane/chair-2026-11-08`, then this file. Fetch this lane by name; its tip is the last push (the commit that wrote this plan).
+2. DONE: units 1 to 7 of the start file (6: the style half built, the script half ruled TO FIX AFTERWARDS); the chair's units
+   of 04:03 UTC (1) and (2), ACCEPTED; the fourth merge MERGED (above).
+3. NEXT, the chair's unit (3): sort the reds of the merged tree. For each red file of the list above, run it by name on this
+   tip and on the tip before the merge (`275e37ea6`, a worktree outside the tree, `node_modules` linked): red on both is the
+   tree's older red (list it, left); red here alone is the merge's: cure it in the code or by re-aiming a case to the ordered
+   look, never deleting, skipping, weakening or giving a case more time; no ceiling raised; a golden or a move of births only
+   with the chair's signature (a STOP). Start with this lane's own two files (editorHalo, arrowHeader). Then finish the run of
+   every folder but `tests/security` (it is long: hours; run it in the background, its exit code appended, waits under ten
+   minutes) for the files the partial run did not reach. List each red by file, cured or left with its reason, in this
+   STATE; push by `git push origin HEAD:refs/heads/lane/cures-reds-2026-12-16`; one line to the chair.
+4. THEN the chair's unit (4), after CURES LOOK B 1's (26) and (36) join this lane: the 12 reds of
+   `tests/components/createFirstScreen.guards.test.jsx` by the groundwork and the chair's conditions above (the two snapshots
+   re-recorded only on those conditions, each diff old beside new here; any other change a STOP).
+5. Browser cases: a scratch config never committed (CURES REDS 1's form: `node_modules/.pw-scratch.config.mjs` importing
+   `playwright.config.js`, workers 1, traces off, `/opt/pw-browsers/chromium`). Pictures: `npm run build`, `npx vite preview`,
+   then Playwright at 1440 x 900 and 390 x 844, reduced motion; compare pixel by pixel.
+6. Not this seat's: the organic fixtures' reds (stored fixtures); `lookPatternGuard` x2 (what a shared page shows).
