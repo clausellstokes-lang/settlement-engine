@@ -224,6 +224,28 @@ TWO ALONE (`houseDescReadCensus` 1, `playerFilesAtRest` 1); the new cases green.
 
 TO FIX AFTERWARDS (the ninth merge's additions): (15) unit, design and browser batches not run (X-7).
 
+## THE ELEVENTH MERGE (the chair's order of 17:41 UTC on 2026-12-16): made upon `bee38c692d10f8d1583fa44f755318dc8404be5c`
+
+Each lane read by name first: every tip equal to the sha named.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 1 | `lane/share-model-2026-12-16` (SECURITY CLASS; the share settings' words, its panel, the chair's corrections of 13:45 and 14:05; no migration) | `137a765bf626fc03bd145a43cf24f51473d1b9e2` | `0e72cab579` | NONE |
+| 2 | `lane/cures-look-2026-12-16` ((j) About's drawings at a phone's proportions) | `4bd66b0649a1a2e2ba1770bea26539a787ea9ecc` | `b9865011b9` | NONE |
+
+THE CHAIR'S CHECKS BY NAME. (A) `src/lib/gallery.js` imports `listedMakerFrom` from `./avatarUpload.js` and calls it,
+no `listedMakerOf`; its other changes in this merge are share-model's own commit `9efff2d5` (S2 (b), the panel: one
+name more in the unlisted re-export line; the Description's raw bound; the Summary's patch), merged by git, named to the
+chair by message. (B) `wordsBuildC.pins` EP9, ID7 and TK9 keep the merged tree's words; the old ID7 line is not in
+`src`. (C) `tests/security/functionGrantClasses.js` unchanged by the merge. (D) no meeting in `en.js`, `landing.js`,
+the style sheets or the register: `appVoice.register.json` 11 rows, walker 4 of 4; `compendiumData.generated.js`
+regenerated EQUAL (sha256 `af50e73d...`). Migrations 218 to 224, unchanged by the merge, gapless; nothing under
+`supabase` or `tests/security` changed. `npm run lint` 0 errors; `npm run build` exit 0.
+
+THE ONE SECURITY RUN at `b9865011b9`: `tests/security` whole, by name (239 files), `--maxWorkers=1`, 17:45 to 18:55 UTC:
+236 green, 1 skipped, 2 red; 3,061 of 3,064: THE JOIN'S OWN TWO ALONE (`houseDescReadCensus` 1, `playerFilesAtRest` 1);
+`galleryMakerIdentity`, `migrationSequenceAll` and `shareOneWay` green.
+
 ## THE TENTH MERGE AS PUSHED (the chair's ruling of 16:16 UTC on 2026-12-16): the first making's twelve merges, with merge 13
 
 THE TWO STOPS, FOR HISTORY. (1) The first making's twelve merges (the section below, tip `f0f5cafe81e8950cf3bf5d0570cdb0b34f079f87`)
@@ -303,6 +325,7 @@ browser batches not run (X-7).
    THE EIGHTH MERGE (five word lanes, above) pushed the same way; the mail function's templates changed in the join, the
    function itself deployed by the owner's hands alone.
    THE NINTH MERGE (six lanes, above) pushed the same way; migrations 220 and 221 stand in the join as files, never applied.
+   THE ELEVENTH MERGE (share-model's panel and words, cures-look's (j); the section at the head) PUSHED the same way.
    THE TENTH MERGE PUSHED (the chair's ruling of 16:16 UTC: the first making's twelve merges, with gallery-visitor's
    cure as merge 13; the section above), its security run read. FOR HISTORY: the first making was made and STOPPED at its security run (14:57 UTC on
    2026-12-16) by a case red on the merged tree and green on its lane (`galleryMakerIdentity`, the meeting of share-model
