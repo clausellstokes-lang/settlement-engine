@@ -626,3 +626,60 @@ row 263's "the server", both kept by the drafts as ruled).
 | `tests/ui/privacyDefaultWordsContract.test.jsx` | the lead /Research is off by default and pseudonymous; you can change it at any time./; the row /It is off by default; you can turn it on here at any time./ | /Research is pseudonymous and off until you turn it on; turn it off at any time./; /It is off until you turn it on./ (each still says the research is off until chosen) |
 | `tests/ui/privacySettings.test.jsx` | /your account could not be reached/ (twice); /you can turn it on here at any time/ | /your account was not reached/; /It is off until you turn it on./ |
 | `tests/ui/accountSubscriptionSectionCta.test.jsx` | "One save left. Cartographer has unlimited saves." | "Room for one more. Cartographer has unlimited saves." |
+
+## PART FIVE: THE READ'S ROWS, READ AGAINST THIS LANE (STRICT G 2, by the chair's messages; written 08:10 UTC on 2026-12-16)
+
+Each row of the read for these pages, as the page stands at this lane's tip; the read was made on an older base, and
+where the page differs the page here governs. BUILT means words alone, built in this unit; DONE means the line already
+reads as the row asks (by unit 2's build or the held rows' build); FORM means a size, an ink, a label tied to its field,
+a new line where no element stands, a move, a removed element or a word that needs a condition: not this unit's, listed
+in part two below; HELD means a message, a consent, a money line or a line of what is kept or shown, drafted and not
+built, for the chair's ruling by message.
+
+| # | Page, the read's test | The line as it stands | Verdict | The line as it will stand | Reason |
+|---|---|---|---|---|---|
+| R1 | Profile W1 | the address printed under "Account" and under the name | FORM | (part two) | Takes out an element |
+| R2 | Profile W5 | "Your public name appears on what you publish to the Gallery…" | NOT THIS UNIT'S | (row 89) | Row 89 left this unit for GALLERY VISITOR 1 (07:34) |
+| R3 | Profile W6 | the label "AI model" (now in Data) with the models' names | KEPT | (the same) | "Writing voice" names something the field does not choose (C 9); the names stand by (l); the label is unit 2's row 125 |
+| R4 | Profile W9 | "PNG, JPEG, or WebP… Cropping happens on your device. The original file… stays in this browser." | KEPT | (the same) | Row 87, ruled KEPT at 07:04: it says what is kept, and that is the reader's to trust |
+| R5 | Profile C1 | "Edit" (spoken "Edit name") | KEPT | (the same) | The look's ruled form beside the name, its word held in the spoken name (`lookSiteIconWords.test.jsx`); one control beside the one name, so it reads alone there |
+| R6 | Profile O7, R1, R2; at 390 the idle tabs | (sizes, inks, a boxed control, a move) | FORM | (part two) | |
+| R7 | Security W1 | "Signed in as {email}." | FORM | (part two) | Takes out an element |
+| R8 | Security W5, C6 | "Login and security"; "Reset via email instead" | DONE | "Security"; "Email me a reset link" | Unit 2's rows |
+| R9 | Security C1, O5 | "Link" / "Link"; "Unlink" | BUILT | "Link Google" / "Link Discord"; "Unlink Google" / "Unlink Discord" | C 8: an action with its object where two controls would otherwise read alike; the spoken names were the same two words. The provider's name from the list the row already reads; no condition |
+| R10 | Security C4, R1 | (weights, sizes) | FORM | (part two) | |
+| R11 | Subscription W1 | "Available at launch" on each closed press | NOT THIS UNIT'S | (the same) | The shared launch pill (row 163) |
+| R12 | Subscription W5 | "Current tier"; "Narrative credits" | DONE | "Plan"; "Credits" | Unit 2's rows; "auto-reload" and "account ID" stay (the Privacy page's word is another's) |
+| R13 | Subscription W6 | "unlimited PDF/JSON export" | HELD (row 149) | (row 149, ruled GONE, not built: part four) | |
+| R14 | Subscription W11 | the referral line of 26 words | DONE | (row 167 as built: no sentence over 21 words) | |
+| R15 | Subscription C1 | "Apply" | KEPT | (the same) | The press checks the code ("Checking the code…", "Code accepted. Choose a purchase to use it."); it is spent at a purchase, so "Redeem" would claim more than happens (C 9) |
+| R16 | Subscription C3 | the pack's words "17% off · 60 credits · $9.99 · $0.17 each" | HELD | DRAFT: KEPT | A money line: the price beside the control (E 13). The pack's figures are `config/pricing.js`'s |
+| R17 | Subscription M6 | "34% off" | HELD, ANOTHER'S FILE | DRAFT: "33% off" | $19.99 for 150 against $4.99 for 25 is 33.3% off; the label stands in `config/pricing.js` (another's); for the chair |
+| R18 | Subscription S1 | "No purchases yet." | DONE | "No purchases." (row 179) | The read's added sentence speaks of the page (COMMON 15): not built |
+| R19 | Subscription C4, C5, O7, M1, M3, M5, R1, R2 | (weights, the arrow, a move, sizes, a renewal line, a link where none stands, inks) | FORM | (part two) | M3 and M5 are money lines as well: for the chair |
+| R20 | Messages R1 | "Retry" at 11 px | FORM | (part two) | The section's button reads "Try again" on this lane |
+| R21 | Support W5, W7 | "Customer Support"; "Narrative" | DONE | "Support"; "narration" (unit 2; row 302) | The footer's words are unit J's |
+| R22 | Support S1 | "No tickets yet." | DONE | "No tickets." (row 311) | The read's added sentence names a control and the page: not built |
+| R23 | Support C4, O1, O7, R1; the questions in capitals | (weights, order, a move, sizes, a style) | FORM | (part two) | |
+| R24 | Data W1 | the intro "Usage and the structure of settlements improve the generator…" and each switch's "off" | HELD | DRAFT: KEPT as ruled (row 251) | A consent: the intro alone says the campaign text and notes are not collected |
+| R25 | Data W3 | "…that show us which features land…" | DONE | (row 254 as built) | |
+| R26 | Data W5 | "Remove all your saved settlements…"; "asks for your account to be closed" | DONE / HELD | "Delete every saved settlement…" (row 236); DRAFT: "closed" KEPT | Row 244: saved work is not deleted by the request, so "deleted" would widen the claim (C 9) |
+| R27 | Data W6 | "Download JSON"; "as JSON"; "seeds", "pseudonymous id" | KEPT / HELD | "Download JSON" KEPT; the research switch's line HELD, DRAFT: KEPT | The button names what is downloaded, and what a game master's tools read; "seeds" and "id" stand in a consent (row 254), ruled at 07:04 |
+| R28 | Data W9 | "AI-prose research: This switch is off and controls nothing." | FORM / HELD | (part two) | Takes out an element and a consent's switch |
+| R29 | Data W10 | "…where new users get stuck." | HELD | DRAFT: "Cookieless, pseudonymous usage events: which features are used and where people get stuck." | A consent; "new users" is the maker's word (C 8) |
+| R30 | Data C4, C5, O7, R1 | (weights, words beside switches where none stand, a move, sizes) | FORM | (part two) | |
+| R31 | Preferences W1 | "Email preferences did not load. Press Retry." | DONE | "Email preferences did not load." (row 326) | |
+| R32 | Preferences W5 | "Other mails about your account…" | DONE | "Mail about your account is sent whatever these settings say." (row 331) | |
+| R33 | Preferences O5 | "Dossier bookmarks" | KEPT | (the same) | Row 141: the one list's word; the read's name is not the menu's |
+| R34 | Preferences O6, O7 | the tab's title "Email preferences · Account" over two blocks | FORM | (part two) | The title is the section's printed heading by its contract (`accountSectionTitleContract.test.jsx`); "Preferences" needs a heading over both blocks |
+| R35 | Signed-out sheet W1, W9 | "Sign in to continue" over "Sign in below, and the {page} page opens." | HELD, ANOTHER'S KEYS | DRAFT: rubric KEPT; body "Sign in, and the {page} page opens." | `refusals.authRequired`, unit J's (row 31); "below" speaks of the screen |
+| R36 | Signed-out sheet and the pop-up W2, W5, W7, C6 | "Welcome back"; "Sign In"; "Create Account"; "Forgot password?" | DONE | "Sign in"; "Sign in"; "Create account"; "Reset password" | Unit 2's rows 4, 8, 18 |
+| R37 | Register W2, W5, W8 | "A free Wanderer account saves your work and opens every size." | DONE | "A free account saves your settlements and opens every size." (row 9) | W8 fell by the chair's (e): every size opens |
+| R38 | Reset C1 | "Continue" | KEPT | (the same) | Row 34: the press looks the email up and the next step asks a question; no link is sent by it, so "Email me a reset link" would be false (C 9) |
+| R39 | Verify-email W5, S3 | "This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link." | HELD | DRAFT: "This link did not confirm your email. It may have expired: sign in and send a new one." | One wording with `/confirm-email` (row 52 as built), one act |
+| R40 | Confirm-email W3 | "We could not confirm this link…" | DONE | (row 52 as built) | |
+| R41 | Verify-email and confirm-email O5 | the heading "Confirm your email" over the error | FORM | (part two) | The heading serves every state of the page; a word for the error alone needs a condition |
+| R42 | Every page: C4, R1, R3; set-new-password W5; reset O2, R3 | (weights, sizes, inks, labels tied to fields, where the name links, a new line) | FORM | (part two) | |
+
+PART TWO'S ADDITIONS (FORM, NOT THIS UNIT'S), by the read: R1, R6, R7, R10, R19, R20, R23, R28, R30, R34, R41, R42 above;
+none built. HELD FOR THE CHAIR: R16, R17, R24, R26, R27, R29, R35, R39 (drafts above; nothing built).

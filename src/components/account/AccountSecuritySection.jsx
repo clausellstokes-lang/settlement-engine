@@ -297,12 +297,12 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                           disabled={onlyOneIdentity}
                           onClick={() => handleUnlink(linked)}
                         >
-                          Unlink
+                          Unlink {label}
                         </Button>
                       </>
                     ) : (
                       <Button variant="secondary" size="md" busy={busy} onClick={() => handleLink(provider)}>
-                        Link
+                        Link {label}
                       </Button>
                     )}
                   </div>

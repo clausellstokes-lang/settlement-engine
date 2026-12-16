@@ -92,11 +92,11 @@ describe('AccountSecuritySection — reset via email', () => {
 
 describe('AccountSecuritySection — linked accounts', () => {
   it('lists the providers and links a not-yet-connected one', async () => {
-    // Only email connected → both Google and Discord offer "Link".
+    // Only email connected → Google and Discord each offer "Link <provider>".
     getIdentities.mockResolvedValue([{ id: 'e', provider: 'email' }]);
     render(<AccountSecuritySection auth={AUTH} onSignOut={vi.fn()} />);
 
-    const linkButtons = await screen.findAllByRole('button', { name: /^Link$/ });
+    const linkButtons = await screen.findAllByRole('button', { name: /^Link (Google|Discord)$/ });
     expect(linkButtons.length).toBeGreaterThan(0);
     fireEvent.click(linkButtons[0]); // first is Google
     await waitFor(() => expect(linkIdentity).toHaveBeenCalledWith('google'));
