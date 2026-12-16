@@ -4,10 +4,11 @@
  * RUNS (src/components/PricingPage.jsx; the doors are src/lib/underDevelopment.js, the
  * owner's order of 2026-12-06; the site is a row of tests/helpers/doorSites/selling.js).
  *
- * Guaranteed: while the Realm's door is closed the page's subtitle ("…Then run the region
- * for years.") and its service line ("…your realm keeps living…") each end with the two
- * words; with the Realm's door opened by the registry's module double
- * (tests/helpers/openDoors.js) neither carries them and both read as they did.
+ * Guaranteed: while the Realm's door is closed the page's service line ("…your realm keeps
+ * living…") ends with the two words; with the Realm's door opened by the registry's module
+ * double (tests/helpers/openDoors.js) it does not and reads as it did. MOVED (STRICT L 1,
+ * part two, the owner's ruling of 2026-12-16): the page's subtitle is gone with its element,
+ * so the page's head holds its title alone, the door closed or open.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
@@ -50,12 +51,13 @@ const lineOf = (text) => [...document.querySelectorAll('p, tr.pr-note td')].find
 beforeEach(() => { H.open = null; });
 afterEach(() => { cleanup(); });
 
-describe("row 36 — the price page's subtitle and service line (PricingPage.jsx)", () => {
+describe("row 36 — the price page's head and service line (PricingPage.jsx)", () => {
   test("the Realm's door closed: each line ends with the two words", () => {
     render(<PricingPage onNavigate={() => {}} />);
-    // The deck is GONE (STRICT B row 5, the chair's ruling of 06:52 UTC 2026-12-16): no subtitle to mark.
-    expect(document.querySelector('.sg-deck')).toBeNull();
+    const head = document.querySelector('header.sg-head');
     const service = lineOf(tp('band2.serviceLine'));
+    expect([...head.children].map((el) => el.tagName)).toEqual(['H1']);
+    expect(head.textContent).toBe(t('pricing.pageTitle'));
     expect(service.textContent).toBe(`${tp('band2.serviceLine')}${WORDS}`);
     expect(service.lastElementChild?.hasAttribute('data-under-development-mark')).toBe(true);
   });
@@ -63,7 +65,8 @@ describe("row 36 — the price page's subtitle and service line (PricingPage.jsx
   test("the Realm's door opened by the double: no mark, both lines as they read", () => {
     H.open = [DOOR.REALM];
     render(<PricingPage onNavigate={() => {}} />);
-    expect(document.querySelector('.sg-deck')).toBeNull();
+    const head = document.querySelector('header.sg-head');
+    expect([...head.children].map((el) => el.tagName)).toEqual(['H1']);
     expect(lineOf(tp('band2.serviceLine')).textContent).toBe(tp('band2.serviceLine'));
     expect(lineOf(tp('band2.serviceLine')).querySelector('[data-under-development-mark]')).toBeNull();
   });
