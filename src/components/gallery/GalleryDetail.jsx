@@ -223,7 +223,6 @@ export default function GalleryDetail({
       <style>{GALLERY_RESPONSIVE_CSS}</style>
       <div className="gv-ground" aria-hidden="true" style={ground ? { backgroundImage: `url("${String(ground).replace(/"/g, '%22')}")` } : undefined} />
       <div className="gv-body" style={{ maxWidth: PAGE_MAX }}>
-        <div className="gv-band" aria-hidden="true" />
         {actionError && <StatusMessage tone="danger">{actionError}</StatusMessage>}
         {actionNotice && <StatusMessage tone="success">{actionNotice}</StatusMessage>}
         {ownedSave && (

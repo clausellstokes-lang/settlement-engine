@@ -21,11 +21,17 @@
     color-mix(in srgb, var(--oc-page-ground, #fbf5e6) 55%, transparent) 26rem,
     color-mix(in srgb, var(--oc-page-ground, #fbf5e6) 72%, transparent) 100%);
 }
+/* AT A PHONE the picture is set whole across the head of the page, sized to the screen's width, dissolving down into the paper;
+   it never rests on a background pinned to the screen (the style guide's section 4). */
+@media (max-width: 600px) {
+  .gv-ground { position: absolute; inset: 0 0 auto 0; height: 75vw; background-size: 100% auto; background-position: center top; }
+  .gv-ground::after { background: linear-gradient(to bottom, transparent 0, transparent 35%, var(--oc-page-ground, #fbf5e6) 100%); }
+}
 
 .gv-body { position: relative; margin: 0 auto; padding: 0 1rem 3rem; display: grid; gap: 1rem; }
-/* the clear band of the picture above the dark bar */
-.gv-band { height: clamp(5rem, 22vh, 13rem); }
-@media (max-width: 640px) { .gv-band { height: 6rem; } }
+/* THE HEADROOM (the chair's message of 03:26 UTC on 2026-12-16 (d); the style guide's section 4): the page sets no room of its own
+   above the dark bar, so the bar begins where a settlement's page begins its own, in main's own room (about 74 px under the header
+   strip's foot at 1440 by 900): the band of the picture above the paper is that room. */
 
 /* THE LOWER SHEET (V1, the chair's order of 01:07 UTC on 2026-12-16): a sheet of its own, of the same paper the settlement's
    sheet stands on, below it. Its ground is the card's own token (`--sem-page-bg`, OutputContainer.jsx); on the dossier's wash its

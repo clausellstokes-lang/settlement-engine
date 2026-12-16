@@ -209,7 +209,14 @@ the cure (31 of 53), green after (53 of 53); `tests/security/galleryCommentVotes
   this lane's cases green on the merged tree (132 of 132: the guarantee, the switch, the bar's and the box's guards, the votes and
   the default-grants cases).
 - (c) THE THUMBS-UP: see the STOP sent to the chair (the icons-off gate and its shrink-only roster of direct importers).
-- (d) THE HEADROOM: NOT STARTED.
+- (c) RULED (the chair's message of 04:03 UTC): the thumb is one shared mask in the line's ink, drawn first by CURES LOOK B 1;
+  this lane merges its sha when the chair sends it and uses it on the Actions vote line and each comment's like. WAITING.
+- (d) THE HEADROOM: BUILT. The page's own clear band above the dark bar is taken out: the bar begins in main's own room, as a
+  settlement's page begins its own (main's padding, the header's hang and 24 px at the desk: the style guide's about 74 px at 1440
+  by 900). NOT MEASURED IN A BROWSER: read from the code (App.jsx's main, which both pages share under the dossier's sheet).
+  With it, the style guide's phone rule: at a phone the picture rests at the page's head, sized to the screen's width, dissolving
+  into the paper, never pinned to the screen. CHOICES MADE, FOR STRIKING: 21. no room of the page's own above the bar (the bar
+  where a settlement page's stands); 22. at a phone the picture 75vw tall, clear for its top 35%, then dissolving to the paper.
 
 ## V4 STRUCK BY THE OWNER (the chair's message of 03:49 UTC on 2026-12-16: his words "Don't do this:")
 
