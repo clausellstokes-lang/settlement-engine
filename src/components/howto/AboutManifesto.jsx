@@ -186,6 +186,8 @@ export default function AboutManifesto() {
         <p>
           As time passes, economies, institutions and who holds power change. No named character
           dies of it: that story is yours to tell.
+          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
+          <UnderDevelopmentMark doors={DOOR.REALM} />
         </p>
         <Mechanism title="What you set">
           Your priorities, trade route, terrain, stresses, the institutions you force or exclude and
@@ -240,14 +242,14 @@ export default function AboutManifesto() {
         <Mechanism title="Every change has its reason">
           Each time a campaign moves forward, it records what changed in those measures, and
           the dossier shows the reason beside each change.
+          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
+          <UnderDevelopmentMark doors={DOOR.REALM} />
         </Mechanism>
       </Band>
 
       {/* ── BAND 5 · THE AI SECTION ────────────────────────────────────────── */}
       <Band id={anchorFor('ai')} title="Where the AI fits">
-        {/* The chair's rulings of 06:33 UTC on 2026-12-16 (the strict pass, unit H, rows 41 to 43). Row 42's second
-            sentence ("A change it proposes is made only when you approve it.") is NOT built: a narration is saved to the
-            settlement with no step of approval (src/store/aiSlice.js, the narration's persist). */}
+        {/* The strict pass, unit H, rows 41 to 43, ruled by the chair. */}
         <p>
           AI writes the narration. You can remove it at any time.
         </p>

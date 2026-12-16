@@ -58,8 +58,7 @@ describe('About manifesto — the trust page', () => {
     expect(text).toContain('Check every cause');
   });
 
-  // RE-AIMED (the strict pass, unit H, rows 41 to 43, ruled by the chair at 06:33 UTC on 2026-12-16): "proposes" was
-  // untrue of a narration, which is saved with no step of approval; the band says what is true, and says no "proposes".
+  // RE-AIMED (the strict pass, unit H, rows 41 to 43, ruled by the chair).
   it('the AI band says what the AI does, and no more', async () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);

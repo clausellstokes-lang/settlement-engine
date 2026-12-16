@@ -31,9 +31,7 @@ export const ROADMAP_STATUS_LABELS = Object.freeze({
 });
 
 /**
- * @typedef {{ id: string, date: string, title: string, status: 'exploring'|'building'|'available', summary: string }} RoadmapEntry
- * `date` is the day the entry entered this ledger, from the repository's own history (never guessed): all six
- * entered it in e5e4ce1d42 on 2026-07-20 (the strict pass, unit H, row 110).
+ * @typedef {{ id: string, title: string, status: 'exploring'|'building'|'available', summary: string }} RoadmapEntry
  */
 
 /**
@@ -44,42 +42,36 @@ export const ROADMAP_STATUS_LABELS = Object.freeze({
 export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
   {
     id: 'the-dossier',
-    date: '2026-07-20',
     title: 'A settlement that explains itself',
     status: 'available',
     summary: 'Every fact in a dossier has its cause beside it.',
   },
   {
     id: 'living-world',
-    date: '2026-07-20',
     title: 'A realm that runs while you are away',
     status: 'building',
     summary: 'Advance time and the region goes on: wars start and end, trade routes shift, faiths win converts, and the Chronicle records what changed and why.',
   },
   {
     id: 'shareable-worlds',
-    date: '2026-07-20',
     title: 'Share a realm, keep your secrets',
     status: 'building',
     summary: 'Share a realm to the Gallery: your players see its public page, and your notes stay private.',
   },
   {
     id: 'the-interpreter',
-    date: '2026-07-20',
     title: 'Ask a settlement in plain words',
     status: 'building',
     summary: 'Ask a question and get an answer from the record.',
   },
   {
     id: 'campaign-import',
-    date: '2026-07-20',
     title: 'Start from your own notes',
     status: 'exploring',
     summary: 'Bring your notes or a map, and the rest is forged to fit them.',
   },
   {
     id: 'deep-map',
-    date: '2026-07-20',
     title: 'A settlement that wears its history',
     status: 'exploring',
     summary: 'The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague.',

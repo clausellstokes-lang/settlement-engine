@@ -25,6 +25,11 @@ record), X-7 to X-12 of the chair's file.
    narration is saved to the settlement with no step of approval (`src/store/aiSlice.js`, the narration's persist,
    lines 495 to 500).
 
+6. THE CHAIR'S READ OF 06:48 UTC: (a) the pins and the register's re-aim SIGNED; (b) the Roadmap's dates STRUCK (the
+   page's date line, the ledger's `date` field and the grammar test's dates case taken out; row 110 KEPT-AS-WAS); (c)
+   the comments over About's AI band and in its test cite rows 41 to 43 by number alone; (d) the Realm's mark added to
+   rows 29 and 39 (no lone settlement moves forward in time outside the Realm on this base).
+
 ## THE CONTROLS AS THEY PRINT AFTER THE FIFTH MERGE (seating (x))
 
 About: "Forge this exact settlement"; links "Operations", "Compendium", "email support", "pricing page". The Hall:
@@ -51,8 +56,8 @@ merge: it touches none of these files.
   "Seated" to "Since", the counter, the full Hall's line, "Sign in", the First Hundred's link, the letter's states and
   question; the empty arm now asserts the second line ABSENT (rows 58, 60).
 - `tests/design/firstHundredGrammar.test.jsx`, `tests/design/roadmapGrammar.test.jsx`, `tests/design/aboutGrammar.test.jsx`:
-  each head's kicker asserted absent (or "About"), the titles, the empty roll's line; the Roadmap gains one check, the
-  dates (row 110).
+  each head's kicker asserted absent (or "About"), the titles, the empty roll's line; the Roadmap's dates check was added
+  and then struck with the dates (row 110).
 - `tests/ui/aboutManifesto.test.jsx`, `tests/ui/howToUseLivingWorld.test.jsx`, `tests/design/covenantNames.census.test.jsx`:
   the About lines; the town map's line now asserted absent and its fact asserted in the loop's words.
 - `tests/components/feedbackWidget.test.jsx`, `tests/ui/dialogExit.test.jsx`: the labels "Email" and "Message", the
