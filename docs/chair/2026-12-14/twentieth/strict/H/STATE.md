@@ -34,6 +34,10 @@ record), X-7 to X-12 of the chair's file.
    it to be checked." becomes "SettlementForge is built to be checked." (row 45). No test quoted it; no pin moved.
    The sweep for other lines that belittle the work was reported to the chair by message, none built.
 
+8. THE CHAIR'S RULING OF 10:44 UTC: `src/lib/seo.js` line 90, the retired `howto` view's description, becomes "Why you
+   can trust SettlementForge: a world simulator built to be checked." The legal pages' draft note, the map's "A rough
+   picture" and `en.js` 445 stay as they are.
+
 ## THE CONTROLS AS THEY PRINT AFTER THE FIFTH MERGE (seating (x))
 
 About: "Forge this exact settlement"; links "Operations", "Compendium", "email support", "pricing page". The Hall:

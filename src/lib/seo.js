@@ -87,7 +87,7 @@ export const VIEW_DESCRIPTIONS = {
   // stays keyed for the retired route's one pre-redirect frame.
   'about-what-this-is': 'What SettlementForge is: settlements forged from the conditions you set, where every fact has a cause.',
   'about-guide': doorClosed(DOOR.REALM) ? 'How to use SettlementForge from a first town on, with a reference and the common questions.' : 'How to use SettlementForge, from a first town to the living world, with a reference and the common questions.',
-  howto:      'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
+  howto:      'Why you can trust SettlementForge: a world simulator built to be checked.',
   gallery:    doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
