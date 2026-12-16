@@ -142,7 +142,9 @@ GATES of unit 3: the named tests, 92 files: 14 red, the same 14 red on the base 
 
 1. Fetch this lane by name; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the seating message in `seats/`, the two start
    files, and every chair entry newer than X-13 that names STRICT G.
-2. The unit is BUILT and pushed; its close line is sent. What remains is the chair's: row 52's and R39's remedy (no
+2. The unit is BUILT and pushed at `51dbe5d0`, ACCEPTED by the chair at 09:23 UTC for the eighth merge. The seventh
+   merge (`828f1782`) is NOT merged into this lane unless the merger names a conflict. HOLD until the chair writes.
+   Its close line is sent. What remains is the chair's: row 52's and R39's remedy (no
    resend of the confirmation mail exists in `src/`); the FORM rows of the table's parts two and five, for the look's
    builders; J's key for R35. A further unit reaches a successor only by the chair's message.
 3. Gates for any further unit: the hook at each push; the 92 named files by name (every test naming a changed file);
