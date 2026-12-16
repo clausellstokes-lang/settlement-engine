@@ -364,7 +364,9 @@ export function CampaignFolder({
             </div>
           ) : (
           // L3: the folder's register spans the sheet as the unassigned one does, so its hairlines meet the same edge.
-          <div style={{ overflowX:'auto' }}>
+          // `relative` (CURES LOOK 1, unit (11)): the heads' and the caption's screen-reader-only words are placed absolutely, and
+          // without a placed box inside this scroll wrapper they stood past it and widened a phone's page (455 px at 390)
+          <div style={{ overflowX:'auto', position:'relative' }}>
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
               <caption style={SR_ONLY}>Settlements in {realmNameOf(campaign)}</caption>
               {/* Column heads are stated for screen readers but kept visually

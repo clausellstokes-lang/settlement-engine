@@ -1,0 +1,157 @@
+# CURES LOOK 1: STATE
+
+Seat: CURES LOOK 1, a builder seat of the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK).
+Lane: `lane/cures-look-2026-12-16`, made at `bb487ca572c72aee94e1f5663254fab17a45013c` (THE SECOND MERGE, the tip of
+`lane/fifth-join-2026-12-13` read by name at seating). Seated 2026-12-16 about 00:58 UTC.
+Orders: the seating message (to stand at `docs/chair/2026-12-15/twenty-first/prompts/START-CURES-LOOK-1.txt` on the
+record), its point 5: units (5), (6), (8), (9), (10), (11), (12), (13), each pushed alone, in that order. Unit (7) is
+SITE-PAGE GALLERY 12's unit C and not touched here. Fast track (X-7 point 2 (c) to (i)): no red-first proof, no plant,
+no walker run for the look; no word changed; every press does what it does today. With them the chair's order of 01:07 UTC
+on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) to (17), after (13), in that order.
+
+## UNITS
+
+| unit | what | state |
+|---|---|---|
+| (5) | Pricing: the launch button's "Available at launch" loses its pale box; small light letters under "Subscribe" | BUILT `90a55c8a879fc0c542a85568160d5baf2bdd5397` |
+| (6) | the phone's mark before "Actions" to the line's right end, the ruled pair | BUILT `8ccc8ffdec07764a8477a9cde445295c0a4ffce8` |
+| (8) | the phone's bottom bar takes the header's letter case | BUILT `47ab01491571849b875e680a40c30c05f974c2bd` |
+| (9) | at 390 the made draft's dark bar takes the blotched edge it has at 1440 | BUILT `86830e1604382de6955384ac3358c831f18977d2` |
+| (10) | the joint's one red (saved page at 1440, the right box's first line inside the dark's foot band); its checks at 1920 and of the left box | BUILT `7c251ded72da55f644c1a074b876bb7a6008a46b` |
+| (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | BUILT (this push) |
+| (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | not begun |
+| (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | not begun |
+| (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | not begun |
+| (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | not begun |
+| (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | not begun |
+| (17) | Pricing's plans table: both columns draw the right column's check mark | not begun |
+
+## UNIT (5)
+
+`src/components/pricing/PricingBands.jsx`, `PlanButton`: the pill inside a launch-locked Subscribe no longer takes
+`background: GOLD_SOFT` (the pale box); it takes `flexBasis: 100%` (its own line under the label, the button already
+wrapping), centred, no padding, its letters `GOLD_SOFT` (the light gold) at weight 600. The launch skin (purple ground,
+gloss, gold letters, shimmer, edge) is untouched: `Button.jsx` not changed. Ran by name: `launchLock.pricing`,
+`launchPillHostWrap.walker`, `pricingGround`, `buttonLaunchSkin`: 29 of 29.
+
+## UNIT (6)
+
+MEASURED at 390 on a made draft (the e2e mode's local data): the docked row read "Jump to [The settlement] ▾Actions". The mark
+before "Actions" was NOT the control's own: it is the "Jump to" field's own mark (`sectionList.css`, `.lk-sl-jump__field::after`),
+standing at the field's right end with no room before "Actions"; "Actions" itself drew no mark at all. CURE:
+`organic/DossierRail.jsx` gives the row's control the kit's section fold by its two classes (`lk-secfold` on the details,
+`lk-secfold__summary` on the summary), so the ruled pair is drawn after the word by the kit's own rule (open the down triangle,
+folded the up one); `organic/dossierRail.css` takes the fold's own rule and room off the control, sets 1.25rem of room before
+it, and 0.35em between the word and its mark. No glyph is drawn by the rail's own sheet (its guard F2 holds). Ran by name:
+`dossierRailLive`, `dossierFrameSwitch`, `dossierBookmarks`, `dossierBookmarksSide`, `frameFloatingPanel`,
+`lookPanelsFoldMarks`, `sectionFoldKit`, `organicDevices`: 85 of 89; the four red are the base's own (the three of
+`frameFloatingPanel` of X-7 point 2 (k); the faith case of `lookPanelsFoldMarks` of X-8 point 5 (a)), unrelated to the row.
+
+## UNIT (8)
+
+`src/App.jsx`, the phone's bottom bar (`nav[aria-label="Primary"]`, under 1024 px): `textTransform: 'uppercase'` taken off,
+so each seat reads as the route table and the header write it ("Create", "Library", "Compendium", "Gallery", "About").
+Measured at 390 and 360: no seat ellipsises. The bar's width arithmetic in `tests/lint/phoneBarOrder.walker.test.js` was
+recorded in capitals, which are wider: it stands as an upper bound and is not changed. Ran by name: `publicChromeFloor.census`,
+`navFlowArrows`, `phoneChromeFloor.census`, `phoneBarOrder.walker`, `bottomAnchoredChrome.walker`: 59 of 62; the three red
+are `phoneChromeFloor.census`'s, red alike on the base (run in a worktree at `8ccc8ffde`).
+
+## UNIT (9)
+
+MEASURED at 390 on a made draft: the dark bar's foot was a straight soft blend and its ends straight; at 1440 its foot and
+ends wander (DOSSIER GROUND 7, unit C2), generated for the desk alone. CURE, BY THE SAME EDGE THE SITE DRAWS THERE (no edge
+made by hand): `scripts/generate-wash-outlines.mjs` gives the phone's block of the dossier's outline the desk's own recipe
+(the wandering foot of `SETTINGS.dossier.darkFoot`, the side turn, the paper's sides begun at the foot band's top), and
+`src/styles/wash/wash-dossier.css` is regenerated by the script (the only file it changed); `src/styles/siteWash.css`
+applies the card's lift under a made draft's bar, and the paper ring's own band and outset, at every width (they stood
+under `min-width: 601px`). The desk's rules are the same rules: nothing moves at 1440. A saved page's bar at 390 takes the
+same foot (the same generated image). Ran by name: `washOutlines`, `washWrapper`, `siteGrammarSheet`, `arrowHeader`: 110
+of 113 run; the three red of `washWrapper` (2) and `arrowHeader` (1) are red alike on the base; ONE NEW RED, listed below.
+
+## UNIT (10)
+
+THE CHECKS NOT RUN, RUN (`e2e/dossier-bar-box-joint.spec.js`, whole, by the scratch config on the container's browser): at
+1440 and 1920, made and saved, the box at the left and at the right: 8 of 8 green, before the cure and after it. No case of
+that run met a list too long for its spot (each town's list fit), so the red was MEASURED BY HAND: a saved page, the box
+at the right, at 1440 by 600 (a list too long for its spot): the box was lifted by the one spot's rule up into the bar, its
+first line under the dark. CURE (`organic/DossierRail.jsx`, `organic/dossierRail.css`): the part hands two more lengths
+beside the others, `--lk-bm-clear` (the dark's foot band's end: the bar's foot and `--wash-dark-below`) and `--lk-bm-least`
+(the box's height but its list, and three of the list's lines); the spot's least is no higher than the band's end wherever
+the box's least form fits under it, and there the list scrolls inside the box (the sheet's own scrolling list). On a
+window too short for even that (360 px tall) the one spot's rule lifts it as before (T-51 point 1 (g) (viii)). At 1440 by
+900 with a long list the box now stands at its spot under the band, its list scrolling. Ran: the joint's spec 8 of 8;
+`e2e/bookmarks-one-spot.spec.js` 1 of 3, its two red the base's own, the same 36 faults on the base (a worktree at
+`8ccc8ffde` on a second server) and here; `dossierBookmarks`, `dossierRailLive`, `dossierBookmarksSide` 42 of 42 (one pin
+re-aimed, signed below).
+
+## UNIT (11)
+
+THE SURVEY (a scratch walk, Chromium, a phone's emulation, 390 by 800 and 360 by 800, signed out and signed in by the mock):
+`/`, `/create`, a made draft, `/home`, `/settlements`, `/compendium`, `/about`, `/about/what-this-is`, `/about/guide`,
+`/how-to`, `/account`, `/pricing`, `/gallery`, `/founders`, `/first-hundred`, `/roadmap`, `/terms`, `/privacy`, `/refunds`,
+`/covenant`, `/bounty`, `/compare`, `/compare/chatgpt`, `/signin`, `/register`: NONE WIDER THAN THE WINDOW. THE LIBRARY WITH
+A LONG FOLDER NAME AND A LOOSE SETTLEMENT (the seeding of `e2e/library-folder-head.spec.js`): 443 px at 390, 440 at 360.
+CAUSE, TWO PLACES: the screen-reader-only words of the folder table's heads and caption (`settlements/CampaignFolder.jsx`)
+and of the loose ledger's "Actions" head (`settlements/UnassignedLedger.jsx`) are placed absolutely, and neither table's
+scroll wrapper was a placed box, so they stood past the wrapper and widened the page. CURE: each wrapper takes
+`position: relative`. AFTER: 390 at 390, 360 at 360. Nothing seen moves (the words are hidden; the wrapper's own place is
+unchanged). The two tables themselves still scroll sideways inside their wrappers at a phone (450 px in 316): unit (13).
+Ran by name: the twelve unit files that name either part (the two security cases among them, run, not touched): 327 of 329;
+the two red the base's own (`libraryLedgerPhone`, the row's capitalised word, X-9 point 2 (a); `playerFilesAtRest` (f), the
+census naming `src/domain/briefs/composers.js`).
+
+## CHOICES MADE, FOR STRIKING
+
+1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
+   the phone floor at 390); unit (12) may raise the size.
+2. (5) Only the Pricing page's plan button is changed. The same pale box stands on the pricing moment card's locked
+   upgrade (`PricingMomentCard.jsx`), which is not on the Pricing page: left as it is.
+3. (6) The "Jump to" field keeps its own mark at its right end (it is the field's, a select's); "Actions" is parted from it by
+   1.25rem and carries the ruled pair after its word. The kit's mark under the control's underline is kept (the underline is
+   the control's own and runs under its mark).
+4. (8) The tablet's 0.02em letter spacing on the bar is kept as it is (it was set for capitals; it is the tablet's alone).
+5. (9) The phone takes the desk's figures whole (foot band 9 px above, 23 below, ends 32, room 10 px between the bar and the
+   search row), not figures of its own; and a saved page's bar at 390 takes it as a made draft's does.
+6. (10) The box's least form under the band keeps three lines of its list (4.5rem); below that the old lift stands. On a
+   window of 600 px tall the box is still lifted (its least form does not fit under the band at the right side's floor of
+   11.5rem); at 900 it is not.
+
+## SIGNED BY THE SEAT (N-96)
+
+1. (10) `tests/ui/dossierBookmarks.test.jsx` line 100, the pin of the spot's rule: old `clamp(max(var(--lk-bm-top,
+   var(--lk-sl-dock)), var(--lk-bm-card, 0px)), ...)`, new the same with a third term `min(var(--lk-bm-clear, 0px),
+   var(--lk-bm-at, var(--_bm-rest)), 100vh - var(--_bm-floor) - var(--lk-bm-least, 100vh))`; the cause: the rule this unit
+   changes, pinned letter for letter as before (no looser).
+
+## TO FIX AFTERWARDS
+
+0. (11) The two Library files will meet LIBRARY SHEET 1's sheet in the third merge: the one line of each wrapper is this
+   lane's (its `position: relative`).
+
+1. `tests/components/phoneChromeFloor.census.test.js`: three cases red on the base and on this lane alike ("the walk judged
+   almost no sub-floor sizes", 1442 against 2000; the helper-or-ruling case; the registry case). Not this seat's to cure.
+2. (9) `tests/build/washOutlines.test.js`, "phone: the noise is stitched to the repeated slices and tiled": it computes
+   the paper's top slice with the dark's foot at the desk alone (`desk ? darkFoot.above : 0`); the phone now takes it too, so
+   the image is 9 rows shorter and the noise's tile where it was (595 rows); the case reads 586. Its re-aim: the foot for
+   both faces. Not re-aimed here (fast track: a look test not demanded by the hook is listed and left).
+3. (9) `e2e/dossier-sheet-head.spec.js` holds that "the phone reads right as it stands" (4 px, a straight blend) at 390 on
+   three faces; not run here; by its words it will red at 390 under unit (9) and wants the same re-aim.
+4. `tests/components/washWrapper.test.jsx` (two "generate" cases) and `tests/components/arrowHeader.test.jsx` (the hang
+   case): red on the base alike.
+5. `e2e/bookmarks-one-spot.spec.js`: "one spot at 1,440 by 900 and 1,920 by 1,080" (its locator `aside.lk-dr summary` now
+   meets the box's two head lines of BOX FOLDS 1: a strict-mode red) and "a short window" (36 faults at 1440 by 360: the
+   actions' foot past the box's, a second scroll inside it): both red on the base alike.
+
+## FOR THE OWNER'S SIGNING
+
+None.
+
+## RESUME PLAN (for a successor on another account)
+
+1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file, the seating message (record,
+   `seats/` or `prompts/START-CURES-LOOK-1.txt`), COMMON-TWENTIETH and COMMON-TWENTY-FIRST, then the chair's file
+   from X-7 on.
+2. The first unit marked "not begun" above is next; each is pushed alone by
+   `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`, then one line to the chair.
+3. When the chair names THE THIRD MERGE's sha: merge it into this lane (a merge, never a rebase), run the tests the
+   units touched, push.

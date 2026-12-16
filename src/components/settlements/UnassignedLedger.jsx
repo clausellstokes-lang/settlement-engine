@@ -48,7 +48,9 @@ export default function UnassignedLedger({
           no shadow) per the deep-craft ledger idiom. */}
       {/* THE LIBRARY'S SHEET (LIBRARY SHEET 1, L3): the register stands on the paper, no frame and no ground; a
           hairline between rows (the cells' own rule) and under the heads. */}
-      <div style={{ overflowX:'auto' }}>
+      {/* `relative` (CURES LOOK 1, unit (11)): the "Actions" head's screen-reader-only word is placed absolutely and stood past this
+          scroll wrapper, widening a phone's page */}
+      <div style={{ overflowX:'auto', position:'relative' }}>
         <table style={{ width:'100%', borderCollapse:'collapse' }}>
           <caption style={SR_ONLY}>Saved settlements</caption>
           <thead>

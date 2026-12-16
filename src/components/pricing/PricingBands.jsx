@@ -90,7 +90,13 @@ function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
       aria-disabled={notConfigured || undefined}
     >
       {loading ? 'Redirecting…' : cta.label}
-      {launchLocked && <AvailableAtLaunchPill style={{ marginLeft: 6, background: GOLD_SOFT }} />}
+      {/* CURES LOOK 1, unit (5) (X-8 point 6 (5)): no pale box; the words on a line of their own under the label,
+          small light letters on the purple. The launch skin is otherwise unchanged. */}
+      {launchLocked && (
+        <AvailableAtLaunchPill
+          style={{ flexBasis: '100%', justifyContent: 'center', padding: 0, color: GOLD_SOFT, fontWeight: 600 }}
+        />
+      )}
     </Button>
   );
 }
