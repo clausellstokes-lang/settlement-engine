@@ -749,7 +749,7 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelectorAll('[id="operations"]')).toHaveLength(1);
     expect(root.querySelector('.cx-lead p').textContent).toBe(`${OPS.length} operations`);
-    expect([...root.querySelectorAll('.cx-filters button')].map((b) => b.textContent)).toEqual(['All', 'Canon (5)', 'Macro (14)', 'Mechanical (59)', 'Show keys']);
+    expect([...root.querySelectorAll('.cx-filters button')].map((b) => b.textContent)).toEqual(['All', 'Canon (5)', 'Macro (14)', 'Mechanical (60)', 'Show keys']); // STRICT E 2, signed by the chair 07:17 UTC: 59 to 60, the one regenerated entry op-setbookmarksside (mechanical)
     const ix = root.querySelector('nav.sg-index');
     expect(ix.getAttribute('aria-label')).toBe('Operations by class');
     const heads = [...root.querySelectorAll('section > h2')];
@@ -772,8 +772,8 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     const c = page();
     const field = c.querySelector('input.cx-search');
     const before = {
-      canon: 10, macro: 14, event: 6, undo: 78, 'can be undone': 17, // STRICT E row 120: every row now says whether it can be undone
-      save: 20, receipt: 0, applyevent: 0, the: 60, settlement: 37,
+      canon: 10, macro: 14, event: 6, undo: 79, 'can be undone': 17, // STRICT E 2, signed: undo 78 to 79 by op-setbookmarksside's "Cannot be undone"; // STRICT E row 120: every row now says whether it can be undone
+      save: 20, receipt: 0, applyevent: 0, the: 61, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 38, /* 37 to 38, the same entry ("a settlement's page") */
     };
     const check = (want, q) => {
       const root = c.querySelector('[data-compendium-filter-root]');
@@ -788,7 +788,7 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     for (const [q, want] of Object.entries(before)) { fireEvent.change(field, { target: { value: q } }); check(want, q); }
     fireEvent.change(field, { target: { value: '' } });
     fireEvent.click([...c.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
-    for (const [q, want] of Object.entries({ event: 7, save: 46, receipt: 78, applyevent: ['op-applyevent', 'op-applyeventbatch'] })) {
+    for (const [q, want] of Object.entries({ event: 7, save: 46, receipt: 79 /* STRICT E 2: 78 to 79, op-setbookmarksside's row prints its keys */, applyevent: ['op-applyevent', 'op-applyeventbatch'] })) {
       fireEvent.change(field, { target: { value: q } }); check(want, `keys shown, ${q}`);
     }
   });
@@ -905,7 +905,8 @@ describe('the A to Z section on the Institutions page\'s pattern', () => {
   });
 
   it('under a search, keeps or hides each letter whole, as the page did before its rebuild', () => {
-    const before = { war: 23, trade: 41, fire: 6, village: 1, the: 110, zzz: 0 };
+    const before = { war: 24, trade: 41, // STRICT E 2, signed: war 23 to 24, op-setbookmarksside under C beside "Cold War"
+      fire: 6, village: 1, the: 111, zzz: 0 }; // the: 110 to 111, the same entry ("Choose the side ...")
     const c = page();
     const field = c.querySelector('input.cx-search');
     for (const [q, n] of Object.entries(before)) {

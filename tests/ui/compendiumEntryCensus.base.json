@@ -1,5 +1,5 @@
 {
- "count": 556,
+ "count": 557,
  "base": "ea155aa2ad (lane/fourth-join-2026-12-06), counted by execution 2026-12-08",
  "bySection": {
   "tiers": 15,
@@ -9,7 +9,7 @@
   "living-world": 25,
   "stress": 10,
   "neighbours": 12,
-  "operations": 158,
+  "operations": 159,
   "calamity": 4,
   "institutions": 282
  },
@@ -737,6 +737,11 @@
   {
    "id": "op-importaccountdata",
    "term": "Import account data",
+   "section": "operations"
+  },
+  {
+   "id": "op-setbookmarksside",
+   "term": "Choose the side of the dossier bookmarks",
    "section": "operations"
   },
   {
@@ -3262,6 +3267,7 @@
    "op-setaisettlement",
    "op-setauth",
    "op-setavatarurl",
+   "op-setbookmarksside",
    "op-setcampaignregionalgraph",
    "op-setcategorytoggles",
    "op-setcreditbalance",
