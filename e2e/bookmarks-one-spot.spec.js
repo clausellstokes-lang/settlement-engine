@@ -46,8 +46,10 @@ const scrollTo = async (page, y) => { await page.evaluate((to) => window.scrollT
 const settle = async (page) => {
   await expect.poll(async () => { const a = await page.evaluate(read); await page.waitForTimeout(300); const b = await page.evaluate(read); return Math.abs(a.column - b.column) < 0.5 && Math.abs(a.top - b.top) < 0.5; }, { timeout: 10_000 }).toBe(true);
 };
+// RE-AIMED BY CURES REDS 1 (X-4 point 2 (f), BOX FOLDS 1): the shut ribbon left; the box folds by its two parts, each by its own head
+// line. "Hidden" is both parts folded, each by its own line; one press of each opens them again.
 const press = async (page) => {
-  await page.locator('aside.lk-dr summary').click();
+  for (const part of ['sections', 'actions']) await page.locator(`aside.lk-dr details[data-part="${part}"] > summary`).click();
   await page.evaluate(() => document.activeElement?.blur());
   await page.waitForTimeout(350);
 };
@@ -110,7 +112,8 @@ async function oneSpotFaults(page, label) {
   await scrollTo(page, 0);
   await press(page);
   const shut = await page.evaluate(read);
-  if (Math.abs(shut.ribbon - (rest.top + 10)) > 1) faults.push(`${label}: the ribbon's top ${shut.ribbon.toFixed(1)}, not 10 below the box's ${rest.top.toFixed(1)}`);
+  // RE-AIMED (X-4 point 2 (f)): the folded box keeps the open box's spot (no ribbon, so no ribbon's own offset of 10).
+  if (Math.abs(shut.top - rest.top) > 1) faults.push(`${label}: the folded box's top ${shut.top.toFixed(1)}, not the open box's ${rest.top.toFixed(1)}`);
   for (const y of DEPTHS) {
     await scrollTo(page, y);
     const m = await page.evaluate(read);

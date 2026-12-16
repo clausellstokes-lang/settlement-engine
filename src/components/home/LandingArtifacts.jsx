@@ -231,7 +231,9 @@ export function MiniDossierCard({ onNavigate }) {
           </span>
           <span style={{ display: 'inline-flex', gap: SP.sm, alignItems: 'center' }}>
             <StateLabel kind="draft" />
-            <span style={squareLabel}>{tl('brief.population', { n: town.population })}</span>
+            {/* The population is the kit's capitals label, never a box (LOOK SITE 4, find (b); its form restored over the merge's
+                square label by CURES REDS 2); its words are unchanged. */}
+            <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{tl('brief.population', { n: town.population })}</span>
           </span>
         </div>
         <div style={{ display: 'flex', gap: 2, marginTop: SP.md, borderBottom: `1px solid ${BORDER}` }}>

@@ -81,23 +81,27 @@ describe('the control of segments takes the form of Create\'s chips', () => {
 });
 
 describe('the Gallery\'s filter: chips in Create\'s form, the count a number without its pill', () => {
-  test('a chosen size is inked and heavier, an unchosen one is the instrument\'s face; the count is a bare number', () => {
+  // RE-AIMED (CURES REDS 2, unit 4): the merges joined SITE-PAGE GALLERY's filter in the site grammar (device 9, folded
+  // filters; GallerySidebar.jsx), which the joining keeps (X-7 point 5 (a)): each group a native fold under its head, its
+  // values tick boxes, the applied values printed once on the applied line. The chips and the count's pill are drawn no
+  // more; what the case asked of them is asked of what stands: the chosen value told by its tick, not by a fill; no pill,
+  // no shadow, no rounded box; a press still toggles; the fold that holds a chosen value is open.
+  test('a chosen size is ticked, an unchosen one is not; no fill, pill or shadow; the fold holding it is open', () => {
     const onToggleArray = vi.fn();
-    render(<GallerySidebar filters={{ tier: ['village'] }} onToggleArray={onToggleArray} onToggleBool={() => {}} onClear={() => {}} isSignedIn={false} />);
-    const pressed = screen.getAllByRole('button').filter((b) => b.getAttribute('aria-pressed') === 'true');
-    expect(pressed).toHaveLength(1);
-    expectChipFace(pressed[0], true);
-    const unpressed = screen.getAllByRole('button').filter((b) => b.getAttribute('aria-pressed') === 'false');
-    expect(unpressed.length).toBeGreaterThan(3);
-    for (const b of unpressed) expectChipFace(b, false);
-    fireEvent.click(unpressed[0]);
-    expect(onToggleArray).toHaveBeenCalled();
-
-    const size = screen.getByRole('heading', { name: /^Size/ });
-    const count = [...size.querySelectorAll('span')].find((s) => s.textContent === '1');
-    expect(count, 'the count stays').toBeTruthy();
-    expect(isSquare(count), 'no pill').toBe(true);
-    expect(count.style.background, 'no fill').toBe('');
+    const { container } = render(<GallerySidebar filters={{ tier: ['village'] }} onToggleArray={onToggleArray} onToggleBool={() => {}} onClear={() => {}} isSignedIn={false} />);
+    const size = [...container.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent === 'Size');
+    expect(size, 'the Size fold').toBeTruthy();
+    expect(size.open, 'the fold that holds a chosen value is open').toBe(true);
+    const boxes = [...size.querySelectorAll('input[type="checkbox"]')];
+    expect(boxes.filter((b) => b.checked)).toHaveLength(1);
+    expect(boxes.filter((b) => !b.checked).length).toBeGreaterThan(3);
+    for (const el of [size, size.querySelector('summary'), ...size.querySelectorAll('label')]) {
+      expect(isSquare(el), 'no rounded box').toBe(true);
+      expect(noShadow(el), 'no shadow').toBe(true);
+      expect(el.style.background, 'no fill').toBe('');
+    }
+    fireEvent.click(boxes.find((b) => !b.checked));
+    expect(onToggleArray).toHaveBeenCalledWith('tier', expect.any(String));
   });
 });
 

@@ -93,12 +93,14 @@ test.describe('NOTHING TO SHOW, NO MARGIN; THE PANEL AT REST OVER NO LETTER, PIN
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(page.locator('.lk-dr > details')).toHaveJSProperty('open', true);
-    // its spot is the dark bar's foot at scroll 0 (X-2 point 3 (b); DRAFT ACTIONS 6, S2: replaced from the pin's own top)
-    const dock = await page.evaluate(() => Math.max(...[...document.querySelectorAll('[data-dark-bar]')].map((b) => b.getBoundingClientRect().bottom)));
+    // its spot is its own top at scroll 0 (RE-AIMED BY CURES REDS 1: DOSSIER GROUND 9, unit C3 (iii), the twenty-first chair's ruling
+    // C3, set the spot on the search line's rule, as e2e/bookmarks-one-spot.spec.js reads it; it replaced the dark bar's foot of
+    // X-2 point 3 (b)); scrolled, the box holds that spot
+    const dock = await page.evaluate(() => document.querySelector('.lk-dr').getBoundingClientRect().top);
     await page.evaluate(() => window.scrollTo(0, 700));
     await page.waitForTimeout(400);
     const top = await page.evaluate(() => document.querySelector('.lk-dr').getBoundingClientRect().top);
-    if (Math.abs(top - dock) > 1) faults.push(`the panel scrolled 700: its top ${Math.round(top)}, the bar's foot at rest ${Math.round(dock)}`);
+    if (Math.abs(top - dock) > 1) faults.push(`the panel scrolled 700: its top ${Math.round(top)}, its spot at rest ${Math.round(dock)}`);
     expect(faults).toEqual([]);
   });
 });
