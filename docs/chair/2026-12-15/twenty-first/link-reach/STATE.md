@@ -117,6 +117,24 @@ READS THIS RE-AIM BEFORE IT JOINS (sent whole by message). `src/components/auth/
 name the meter or the Library, 844 passed; the three browser cases, 3 passed at 1,440 and 390; the census's Library cases,
 2 passed.
 
+### UNIT (38), THE LANDING HERO'S TWO PLACES UNDER THE WORDS' FLOOR (the chair's order of 04:46 UTC; found by STRICT A 1)
+
+MEASURED (Chromium, the landing signed out, computed): the hero's button word "Forge your first settlement" 14 px at 1,440
+but 13 px at 390 and at 360 (the shared button's `lg` size; the landing passed its 14 px at the desk alone); the free line
+"Free. No account needed." in the paper's pale at 70% (`rgba(251,245,230,0.7)`), 14 px bold. ITS GROUND, read from the pixels
+behind the line with the line made transparent, reduced motion: lightest pixel `rgb(88,79,63)` at 1,440 and `rgb(89,79,64)`
+at 390. Contrast of the line's ink on that lightest pixel (WCAG): 4.60 at 70% by this seat's measure (STRICT A read 4.31 by
+its own).
+
+| place | old | new |
+|---|---|---|
+| the hero's button word, 390 and 360 | 13 px | 14 px (the landing's `DESK_TYPE` passed at every width; the words, the button and its press unchanged) |
+| the free line's ink, 1,440 and 390 | pale at 70%: 4.60 to 1 on its lightest ground | pale at 88% (the hero's own sub-line ink): 6.19 to 1 at 1,440, 6.16 at 390, on its lightest ground |
+
+Its words and size unchanged. PICTURES: `landing-hero-38-1440.jpg` and `landing-hero-38-390.jpg` beside this file. RUN: the 65
+unit files that name the landing, 62 passed; the two red (`tests/ui/homeLanding.test.jsx`, `tests/ui/lookSiteHome.test.jsx`)
+are red on the lane's tip without this change, run alone there.
+
 ### CHOICES MADE, FOR STRIKING
 
 1. Inline colour outweighed by `!important` on the hover and focus lines alone (the rest state untouched).
@@ -161,10 +179,16 @@ name the meter or the Library, 844 passed; the three browser cases, 3 passed at 
 20. (35) The meter's `onSignIn` prop is taken out with the button (and the Library's one call of it), not left unread.
 21. (35) The browser case's title now names the header's "Sign in" (its cases' names unchanged).
 
+22. (38) The free line takes 88%, the ink the hero's sub-line already wears, not the least alpha that passes (about 72%):
+    one ink for the hero's two quiet lines, and a margin over any measure of its painted ground.
+23. (38) The button's word is raised by the landing's own style at its call site (14 px at every width), not by changing
+    the shared button's `lg` size.
+
 ### TO FIX AFTERWARDS
 
 - `tests/components/createFormFrame.test.jsx`: one case timed out at 20 s inside a batch of thirty files; alone, 33 of 33
   pass on this tip.
+- `tests/ui/homeLanding.test.jsx` (1) and `tests/ui/lookSiteHome.test.jsx` (1): red on the lane before (38), not this lane's.
 - Red on the base and still red, not this lane's: `tests/components/arrowHeader.test.jsx` (1),
   `tests/components/phoneChromeFloor.census.test.js` (3), `tests/components/primitives/editorHalo.test.jsx` (2), run by name
   in a worktree at the base.
