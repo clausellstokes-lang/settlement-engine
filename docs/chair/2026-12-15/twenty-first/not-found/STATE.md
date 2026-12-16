@@ -274,12 +274,30 @@ routeErrorTitleContract, copy, seo, routes, viewGrounds, staleDeployNotice. The 
   galleryHubPage, galleryHubForm, staleDeployNotice, rootCardProduction.
 - NAME MEETING: `src/styles/siteGrammar.css`, this lane's section at the foot (no other section's line changed).
 
+## UNIT (n6), ORDERED AND NOT BEGUN (the chair's message of 18:04 UTC on 2026-12-16)
+
+By the owner's word at 18:03 UTC ("the phone set your password also needs to be redesigned" / "and confirm email"), on
+the accepted tip `0610630773e5c31d09280cd4570ea266d36ac62d`: `src/components/auth/SetNewPasswordPage.jsx`
+(/set-new-password, 189 lines), `VerifyEmailPage.jsx` (/verify-email, 72) and `ConfirmEmailPage.jsx` (/confirm-email, 90)
+take the new look at phone and desk, as the not-found family has it: their own paper sheet with the same headroom, height
+by text; the title in Lora; fields as underlines (as the Account and the share settings draw them); the main button a
+gold blot, a second action a sepia blot or a quiet ink link; "Show" a quiet word. FOUR LIMITS: (1) THE SIGN-IN POP-UP
+DOES NOT MOVE BY A PIXEL: the three pages import `SignInSheet.jsx`, `sheetControls.jsx` (SheetInput, SheetButton,
+SheetAlert) and `authUI.jsx` (FooterLink), all shared with the pop-up, so scope the new look to the three pages (for
+example a class on each page's own root, or page-own controls) and picture the pop-up before and after; (2) NO WORD
+CHANGES (propose any to the chair old beside new, do not build); (3) STYLE AND MARKUP ONLY: no line reading the link,
+the recovery session, the password, the confirmation or a redirect changes; no test loosened, skipped or removed; (4)
+EVERY STATE pictured at 320, 390 and desk, before and after: the set-password form empty, with Show, its error when the
+two passwords differ, its success; the confirmation's checking, confirmed and did-not-confirm states (and the verify page).
+Push on the lane, send the chair the sha with the picture list; it joins a merge only after the chair reads it whole and
+the owner sees it. NOT BEGUN by NOT FOUND 1: its session stood at its context line when the order came (COMMON point 11).
+
 ## RESUME PLAN
 
-ALL FIVE UNITS ARE BUILT. A successor ON ANOTHER ACCOUNT starts here alone. Fetch `lane/not-found-2026-12-16`; its tip
+UNITS (n1) TO (n5) ARE BUILT AND ACCEPTED; (n6) IS ORDERED AND NOT BEGUN (its section above is its brief). A successor ON ANOTHER ACCOUNT starts here alone. Fetch `lane/not-found-2026-12-16`; its tip
 must be the sha this lane last reported to the chair (the units' table names each commit). `npm ci`. Read
 COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md on the record (`lane/chair-2026-11-08`), the chair's file from X-18,
 the STYLE GUIDE, and the seating message in `seats/SEAT-NOT-FOUND-1.txt` and `prompts/START-NOT-FOUND-1.txt`. What
-remains is the chair's: its reading of (n4) and (n5) and their WORDS commits, any ruling on the CHOICES MADE, and the
+remains: build (n6) as its section above says, from the tip named there; and the chair's: its reading of (n4) and (n5) and their WORDS commits, any ruling on the CHOICES MADE, and the
 next merge's sha by message, which is merged in (never a rebase), its gates run, and pushed by
 `git push origin HEAD:refs/heads/lane/not-found-2026-12-16`, this file current at each push.
