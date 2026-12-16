@@ -14,15 +14,15 @@ Both are built on LINK REACH 1's lane, unit (35), in the fifth merge. Their rows
 | | lines |
 |---|---|
 | Lines in the table (part 1) | 164 |
-| KEPT | 78 |
-| REWRITTEN | 71 (two of them, rows 17 and 143, a change of showing with no word changed) |
-| GONE | 12 |
+| KEPT | 82 |
+| REWRITTEN | 69 (one of them, row 143, a change of showing with no word changed) |
+| GONE | 10 |
 | HELD | 3 (rows 100, 148, 150) |
 | ANOTHER'S (printed by a file not mine) | 5 (rows 32, 65, 71, 123, 162) |
 | UNREACHABLE (behind a closed door or a flag off) | part 3, by file, not built |
 | NAMED, NOT BUILT (the import's reconciliation and the regional system) | part 3, by file, to the chair |
 
-The app's own words on the reachable surface (part 1's lines, a line printed per settlement counted once): 881 before, 801 after (counted from
+The app's own words on the reachable surface (part 1's lines, a line printed per settlement counted once): 879 before, 811 after (counted from
 the table's two columns, the HELD rows as they stand; part 3 not counted).
 
 Kinds: L label, A action, S state, E error with its remedy, P promise, R one reason beside a request, NONE.
@@ -56,11 +56,11 @@ Reasons cite T-48 point 3 "(a)", "(f)", "(j)"; T-49 point 3 "3x" and point 4 "4x
 | 14 | Wanderer, the line | S | **3 of 3 saves** left on Wanderer. (at the limit: **0 of 3 saves** left on Wanderer.) | REWRITTEN | **Room for 3 more** saved settlements on Wanderer. (at the limit: **No room** for more saved settlements on Wanderer.) | F(b), W5: "saves" out; the figure is what is left, said once; the pen: a form of its own at the limit |
 | 15 | Wanderer, the bar's spoken name | L | Saves used | REWRITTEN | Saved settlements used | F(b) |
 | 16 | Wanderer, the bar's spoken value | S | 3 of 3 saves left on Wanderer. | REWRITTEN | the line of row 14, word for word | the bar speaks the line word for word (T-40) |
-| 17 | Wanderer, the control | A | Upgrade (with "Available at launch"), shown always | REWRITTEN | Upgrade (with "Available at launch"), shown only at the limit | A CHANGE OF SHOWING, no word changes (the pen): E12, selling on a working page; at the limit it is one request beside its reason (row 14) |
+| 17 | Wanderer, the control | A | Upgrade (with "Available at launch") | KEPT | as it stands | tested; the change of showing the table first ruled (only at the limit) is NOT built: the selling doors' guards (`tests/components/sellingDoors.test.jsx`) hold Upgrade and the shut pitch together on this meter; named for the chair |
 | 18 | Wanderer, the pill | S | Available at launch | KEPT | Available at launch | tested: the state of a shut purchase (a shared part) |
-| 19 | Wanderer, the pitch | NONE | Unlock the simulation: advance time, run campaigns, create your own gods. | GONE | (none) | unreachable while the Realm's door is shut; selling on a working page (E12, W9); its constant goes too |
+| 19 | Wanderer, the pitch | NONE | Unlock the simulation: advance time, run campaigns, create your own gods. | KEPT | as it stands | UNREACHABLE while the Realm's door is shut; not touched (the door is not mine; its guards pin the constant) |
 | 20 | Cartographer, the line | S | **Unlimited saves** | REWRITTEN | **Unlimited saved settlements** | F(b) |
-| 21 | Cartographer, the line's tail | S | · the living world is unlocked. | GONE | (none) | unreachable while the Realm's door is shut; selling (E12) |
+| 21 | Cartographer, the line's tail | S | · the living world is unlocked. | KEPT | as it stands | UNREACHABLE while the Realm's door is shut; not touched |
 
 ### The empty Library (a visitor and a member)
 
@@ -68,14 +68,14 @@ Reasons cite T-48 point 3 "(a)", "(f)", "(j)"; T-49 point 3 "3x" and point 4 "4x
 |---|---|---|---|---|---|---|
 | 22 | title of the empty page | L | (none) | REWRITTEN | No saved settlements | F(a), (f), S1: a short title that names what is absent |
 | 23 | the kit label over the samples | L | Start from a sample | REWRITTEN | Samples | W1, W2: the line below says how; the label names the group (a small capitals label stays a label, 3c) |
-| 24 | the line, a member | S | Three samples you can fork into your own saves. | REWRITTEN | Save a settlement you forge, or copy a sample. | F(a): one sentence of how things come to be there; 4f "copy"; F(b) "saves" out; "Three" a count kept by hand |
-| 25 | the line, a visitor | S | Three samples you can fork into a draft. | REWRITTEN | Copy a sample into a draft. | F(a); 4f; 4b "draft" (a visitor saves nothing); the pen's shorter form |
+| 24 | the line, a member | S | Three samples you can fork into your own saves. | REWRITTEN | Save a settlement you forge, or forge your own from a sample. | F(a): one sentence of how things come to be there; F(b) "saves" out; the act is Create's, as the chair ruled it there ("Forge your own", unit A's row 33): it forges anew under the presser's own seed, so "copy" would be untrue (C9) |
+| 25 | the line, a visitor | S | Three samples you can fork into a draft. | REWRITTEN | Forge your own from a sample. | as row 24; a visitor saves nothing, so nothing is promised |
 | 26 | a sample, its mark | L | Sample | GONE | (none) | W1: said by the group's label (row 23) |
 | 27 | a sample, its picture's alt | L | A village of the kind Cnocby is | REWRITTEN | A village like Cnocby | C8: the short common word |
 | 28 | a sample, size and ground | L | village · mountain | KEPT | village · mountain | tested: the town's own words |
 | 29 | a sample, its line and its tags | (town) | (the sample's teaser; its tags) | KEPT | as they stand | the town's own voice (A 2) |
-| 30 | a sample, its control | A | Visit Cnocby | REWRITTEN | Copy Cnocby | 4f: "Copy" brings a settlement in; C1, C6: one word for the act |
-| 31 | a sample, its control, busy | S | Visiting… | REWRITTEN | Copying… | the wait names the step (T-48 2 (c)) |
+| 30 | a sample, its control | A | Visit Cnocby | REWRITTEN | Forge your own Cnocby | C6: the same act carries Create's word, as ruled there; C1 |
+| 31 | a sample, its control, busy | S | Visiting… | REWRITTEN | Forging… | the wait names the step (T-48 2 (c)); Create's word |
 | 32 | a sample refused, above the samples | E | (the refusal notice: its rubric and sentence by reason) | KEPT | as they stand | another unit's lines (the refusals' family, in `src/copy/en.js` under refusals); not my keys |
 | 33 | the floating scroll control | A | (the down arrow) / Scroll to bottom | KEPT | as it stands | E12 leaves out a cue to scroll; OVERRULED by the owner's order (3f) |
 
@@ -85,8 +85,8 @@ Reasons cite T-48 point 3 "(a)", "(f)", "(j)"; T-49 point 3 "3x" and point 4 "4x
 |---|---|---|---|---|---|---|
 | 34 | search, its visible label | L | (none: the placeholder alone) | REWRITTEN | Search | 3g, R3: a label that stays when typed in |
 | 35 | search, spoken name | L | Search settlements, NPCs, and powers | REWRITTEN | Search | the spoken name is the printed label (T-48 2 (a)); the placeholder says what is searched |
-| 36 | search, placeholder, the desk | L | Search 6 settlements, NPCs and powers… | REWRITTEN | A settlement, NPC or power | C7: "Search" is the label; the count is the toolbar's own (row 48) |
-| 37 | search, placeholder, under five and at a phone | L | Search 2 settlements… | REWRITTEN | A settlement, NPC or power | as row 36; one placeholder in every face |
+| 36 | search, placeholder, the desk | L | Search 6 settlements, NPCs and powers… | REWRITTEN | 6 settlements, NPCs and powers… | C7: "Search" is the label; the count stays, read by the shelf's guards (U23, U50) for the face and the count |
+| 37 | search, placeholder, under five and at a phone | L | Search 2 settlements… | REWRITTEN | 2 settlements… | as row 36; the minimal face's only statement of its count |
 | 38 | search, clear | A | Clear (spoken: Clear search) | KEPT | Clear (spoken: Clear search) | tested |
 | 39 | sort, its label | L | Sort: | KEPT | Sort: | tested |
 | 40 | sort, its options | L | Recent / Name / Size / Needs attention | KEPT | Recent / Name / Size / Needs attention | tested; 4b "Size" |
@@ -128,7 +128,7 @@ Reasons cite T-48 point 3 "(a)", "(f)", "(j)"; T-49 point 3 "3x" and point 4 "4x
 | 66 | a card, an effect | S | Economy: helped / Safety: hurt | KEPT | as it stands | tested |
 | 67 | a card, an effect's hover note | NONE | Economy +0.05 | GONE | (none) | 3e: a raw modifier, the machinery's figure; the chip says what is so |
 | 68 | a card, edit | A | Edit (spoken: Edit {name}) | KEPT | as it stands | F(f) |
-| 69 | a card, the menu's control | A | More (spoken: More actions) | REWRITTEN | Actions (spoken: Actions for {name}) | O5: it reads alone; F(f): the spoken name names the settlement; the printed and spoken words agree (T-48 2 (a)); the settlement's page names its menu "Actions" |
+| 69 | a card, the menu's control | A | More (spoken: More actions) | REWRITTEN | Actions (spoken: Actions for {name}) | O5: it reads alone; F(f): the spoken name names the settlement; the printed and spoken words agree (T-48 2 (a)); the settlement's page names its menu "Actions". The Guide (`HowToUse.jsx`, STRICT I's) names "More actions menu" and is to follow: sent to the chair |
 | 70 | a card, delete | A | Delete (spoken: Delete {name}) | KEPT | as it stands | F(c), F(f) |
 | 71 | a card, the date's style | (shared) | (the shared date format) | KEPT | as it stands | ANOTHER'S if it moves: the format is the browser's |
 | 72 | the menu, canonize | A | Canonize | KEPT | Canonize | 4e |
@@ -213,7 +213,7 @@ Reasons cite T-48 point 3 "(a)", "(f)", "(j)"; T-49 point 3 "3x" and point 4 "4x
 |---|---|---|---|---|---|---|
 | 137 | the wait | S | Saving your changes… ({n} saving) | KEPT | as it stands | tested; the pen's "Saving {n} changes…" not taken: the count in brackets follows a message the store may write itself, so the two forms must move together in a later unit |
 | 138 | the fault | E | Some changes could not be saved to your account. ({n} not saved) | KEPT | as it stands | as row 137 |
-| 139 | its control | A | Retry | REWRITTEN | Try again | 4g |
+| 139 | its control | A | Retry | KEPT | Retry | NOT BUILT: the store's own messages shown in this banner say "Press Retry" (`src/store/campaignLoadSession.js`, `campaignEntryReporting.js`, not mine); the control and those lines move together in a later unit, for the chair |
 | 140 | its close | A | Dismiss (spoken: Dismiss this warning) | KEPT | as it stands | tested |
 
 ### The DM Screen
@@ -300,6 +300,14 @@ Gallery settlement's comments; its printed answers and its quotation marks stay 
 surface's three callers pass their own (rows 83, 112, 124, 126). `src/lib/routes.js` holds the DM Screen's tab title in
 its own row (row 141), changed in place.
 
+## Part 3b: corrections made at the build, after the table's push
+
+Rows 24, 25, 30 and 31 take the chair's ruling on Create's sample act ("Forge your own {name}"; "copy" was untrue);
+rows 36 and 37 keep the count in the placeholder (the shelf's guards read it); row 17's change of showing, row 139's
+"Try again" and rows 19 and 21 are not built, each for the reason in its row; row 89's line and row 104's go through
+two new keys of mine in `src/copy/en.js` (`errors.libraryPdfFail`, `errors.worldBookFail`), as the error register's
+guard asks.
+
 ## Part 4: the second pen
 
 A helper that wrote none of the table read it against sections C and E, given the table and the strict file alone,
@@ -308,7 +316,7 @@ rows 8, 9 and 85 in one form with the figure ("You have 3 active settlements, th
 row 25 shorter; row 45 "Filters"; row 51 true for a search, a filter or both; row 82's singular; row 89's "made" in
 rows 104 and 105; row 119 "yet" struck; row 121 "Export"; row 131's spoken name the label; row 136 "Keep"; row 144
 "View"; rows 148 and 150's drafts (the control's word; the place kept); row 158's promise kept exact; row 161's partial
-line; row 33's reason (E12 overruled by the owner's order); rows 17 and 143 counted as changes of showing; row 113 not
+line; row 33's reason (E12 overruled by the owner's order); row 143 counted as a change of showing (row 17's was later NOT BUILT: its guards); row 113 not
 this pass's; row 163 unreachable. KEPT WITH A REASON: row 84's time (one date format serves the card); row 102 (the note
 tells the PDF from the two books); row 111 (the singular is the code's; a map clause follows); rows 137 and 138 (the
 count in brackets follows a message the store may write itself); row 159 (a settlement's chronicle, not the site's

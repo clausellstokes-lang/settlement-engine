@@ -65,7 +65,7 @@ describe('the Library\'s toolbar stands square on its three faces', () => {
       setViewportWidth(width);
       const { container } = render(<LibraryToolbar {...toolbarProps(overrides)} />);
       expect(rounded(container).map((el) => el.outerHTML.slice(0, 80))).toEqual([]);
-      const search = screen.getByRole('searchbox', { name: 'Search settlements, NPCs, and powers' });
+      const search = screen.getByRole('searchbox', { name: 'Search' });
       // RE-AIMED BY LIBRARY SHEET 1 (unit 3; X-5 point 2 (i), point 28: search a ruled line to write on): the box went;
       // its hairline is kept as the line under the field, and nothing rounds it.
       expect(search.parentElement.style.border, 'no box round the search').toBe('');
@@ -109,14 +109,14 @@ describe('a saved settlement\'s row: the words stand without their icons', () =>
   test('the overflow prints "More" and opens its menu as before', () => {
     setViewportWidth(1024);
     render(<table><tbody><SettlementCard s={save} {...props} /></tbody></table>);
-    const more = screen.getByRole('button', { name: 'More actions' });
-    expect(more.textContent.trim()).toBe('More');
+    const more = screen.getByRole('button', { name: /^Actions for / });
+    expect(more.textContent.trim()).toBe('Actions');
     expect(more.querySelector('svg')).toBeNull();
     expect(more.getAttribute('aria-pressed')).toBe('false');
     expect(screen.queryByRole('menu')).toBeNull();
     fireEvent.click(more);
     expect(screen.getByRole('menu')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'More actions' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: /^Actions for / }).getAttribute('aria-pressed')).toBe('true');
   });
 });
 

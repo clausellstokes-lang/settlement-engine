@@ -263,13 +263,14 @@ describe('closed (the default build): every purchase control here is locked and 
     expect(onNavigate).not.toHaveBeenCalled();
   });
 
-  test('SettlementCard: the free-tier menu row "Run campaigns. Upgrade" is disabled with the pill', () => {
+  // RE-AIMED BY STRICT F 1 (row 74; T-49 point 5): the card's menu sells nothing, so the row a free tier saw is gone in
+  // both builds; the menu itself opens (Canonize stands in it), so the absence is of the row and not of the menu.
+  test('SettlementCard: the free-tier menu carries no "Run campaigns. Upgrade" row', () => {
     const onNavigate = vi.fn();
     renderCard({ s: draftSave, canManageCampaigns: false, onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
-    const row = screen.getByText(MENU_UPGRADE, { selector: 'button' });
-    expectLocked(row);
-    fireEvent.click(row);
+    fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
+    expect(screen.getByText('Canonize', { selector: 'button' })).toBeTruthy();
+    expect(screen.queryByText(MENU_UPGRADE, { selector: 'button' })).toBeNull();
     expect(onNavigate).not.toHaveBeenCalled();
   });
 
@@ -331,17 +332,14 @@ describe('open (VITE_PURCHASES_OPEN=true): every control behaves exactly as befo
     expect(onNavigate).toHaveBeenCalledWith('pricing');
   });
 
-  test('SettlementCard: the menu upgrade row is enabled, pill-free, closes the menu and routes to pricing', () => {
+  test('SettlementCard: with purchases open the menu still carries no upgrade row (RE-AIMED BY STRICT F 1, row 74)', () => {
     openPurchases();
     const onNavigate = vi.fn();
     renderCard({ s: draftSave, canManageCampaigns: false, onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
-    const row = screen.getByText(MENU_UPGRADE, { selector: 'button' });
-    expectLive(row, MENU_UPGRADE);
-    expect(row.style.flexWrap).toBe('');
-    fireEvent.click(row);
-    expect(onNavigate).toHaveBeenCalledWith('pricing');
-    expect(screen.queryByRole('menu')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
+    expect(screen.getByText('Canonize', { selector: 'button' })).toBeTruthy();
+    expect(screen.queryByText(MENU_UPGRADE, { selector: 'button' })).toBeNull();
+    expect(onNavigate).not.toHaveBeenCalled();
   });
 
   test('App header: Upgrade is enabled, pill-free, and routes to pricing', async () => {

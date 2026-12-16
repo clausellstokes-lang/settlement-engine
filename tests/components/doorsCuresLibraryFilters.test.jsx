@@ -42,12 +42,12 @@ beforeEach(() => { H.open = null; });
 afterEach(cleanup);
 
 describe('the doors closed: "At war" and "Has deity" are neither drawn nor applied', () => {
-  test('the chips: "At war" and "Has deity" absent; "Has neighbours" and "In crisis" stand', () => {
+  test('the chips: "At war" and "Has deity" absent; "Has neighbors" and "In crisis" stand', () => {
     const chips = toolbar();
-    expect(chips).toContain('Has neighbours');
+    expect(chips).toContain('Has neighbors');
     expect(chips).toContain('In crisis');
-    expectAbsentWithAnchor(chips, 'At war', 'Has neighbours', 'the Library chips, doors closed');
-    expectAbsentWithAnchor(chips, 'Has deity', 'Has neighbours', 'the Library chips, doors closed');
+    expectAbsentWithAnchor(chips, 'At war', 'Has neighbors', 'the Library chips, doors closed');
+    expectAbsentWithAnchor(chips, 'Has deity', 'Has neighbors', 'the Library chips, doors closed');
   });
 
   test('a state naming a withheld filter narrows nothing, and is not counted', () => {

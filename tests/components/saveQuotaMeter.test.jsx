@@ -38,8 +38,8 @@ describe('SaveQuotaMeter — no size gate', () => {
   it('free meter references the save COUNT remaining + tier name, not a size limit', () => {
     render(<SaveQuotaMeter tier="free" used={2} max={3} />);
     const label = screen.getByTestId('quota-label').textContent || '';
-    // Remaining-count framing on the tier name: 1 of 3 saves left on Wanderer.
-    expect(label).toMatch(/1 of 3 saves left on Wanderer/i);
+    // Remaining-count framing on the tier name (RE-AIMED BY STRICT F 1, row 14): Room for 1 more saved settlement on Wanderer.
+    expect(label).toBe('Room for 1 more saved settlement on Wanderer.');
     expect(label.toLowerCase()).not.toMatch(/size|metropolis/);
     // The meter bar is present (the count gauge) and the premium pitch is shown.
     expect(screen.getByTestId('quota-bar')).toBeTruthy();
@@ -56,10 +56,10 @@ describe('SaveQuotaMeter — tier states', () => {
     const onSignIn = vi.fn();
     render(<SaveQuotaMeter tier="anon" used={0} max={0} onSignIn={onSignIn} />);
     const label = screen.getByTestId('quota-label').textContent || '';
-    expect(label).toMatch(/Sign in free/i);
-    expect(label).toContain(`save up to ${FREE_SAVE_LIMIT} settlements`);
-    // RULED-7 V2: the line ends at the cap.
-    expect(label).toBe(`Sign in free to save up to ${FREE_SAVE_LIMIT} settlements.`);
+    expect(label).toMatch(/a free account/i);
+    expect(label).toContain(`ave up to ${FREE_SAVE_LIMIT} settlements`);
+    // RULED-7 V2, RE-AIMED BY STRICT F 1 (row 12): one reason, the invitation "a free account" (T-49 point 4 (c)).
+    expect(label).toBe(`Save up to ${FREE_SAVE_LIMIT} settlements with a free account.`);
     // anchored: the two assertions above prove the label is the live anon line AND already carries the free cap, so a missing 0 cannot mean a vanished label
     expect(label).not.toMatch(/\b0\b/);
     expect(screen.queryByTestId('quota-bar')).toBeNull();
@@ -74,9 +74,9 @@ describe('SaveQuotaMeter — tier states', () => {
     expect(onUpgrade).toHaveBeenCalled();
   });
 
-  it('premium → "Unlimited saves", no meter, no upgrade CTA', () => {
+  it('premium → "Unlimited saved settlements", no meter, no upgrade CTA', () => {
     render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
-    expect((screen.getByTestId('quota-label').textContent || '')).toMatch(/Unlimited saves/i);
+    expect((screen.getByTestId('quota-label').textContent || '')).toMatch(/Unlimited saved settlements/i);
     expect(screen.queryByTestId('quota-bar')).toBeNull();
     expect(screen.queryByText('Upgrade')).toBeNull();
   });

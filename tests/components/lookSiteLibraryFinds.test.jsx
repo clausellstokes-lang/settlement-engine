@@ -85,7 +85,7 @@ describe('a saved settlement\'s row: "Open" is the kit\'s word, the first the he
     expect(open.style.color, 'the page\'s ink').toBe(asDrawn(INK));
     expect(open.style.textDecorationLine || open.style.textDecoration, 'the kit\'s word is underlined').toContain('underline');
     expect(open.style.textDecorationColor, 'in the hairline').toBe(asDrawn(BORDER));
-    const more = screen.getByRole('button', { name: 'More actions' });
+    const more = screen.getByRole('button', { name: /^Actions for / });
     expect(open.style.fontSize, 'the name takes its heading\'s size').toBe('inherit');
     expect(px(open.closest('h3').style.fontSize), 'the first the heavier').toBeGreaterThan(px(more.style.fontSize));
     fireEvent.click(open);
@@ -120,7 +120,7 @@ describe('the Library\'s search field stands on the paper\'s token, on its three
       setViewportWidth(width);
       render(<LibraryToolbar query="" setQuery={vi.fn()} sort="recent" setSort={vi.fn()} filters={{}} setFilters={vi.fn()}
         totalCount={6} visibleCount={6} selectMode={false} onToggleSelectMode={vi.fn()} {...overrides} />);
-      const box = screen.getByRole('searchbox', { name: 'Search settlements, NPCs, and powers' }).parentElement;
+      const box = screen.getByRole('searchbox', { name: 'Search' }).parentElement;
       // RE-AIMED BY LIBRARY SHEET 1 (unit 3; X-5 point 2 (i), point 28: search a ruled line to write on): the field
       // stands on the sheet's own paper (no ground of its own, so the paper's token shows through) and its hairline is
       // kept as the line under it, no box round it.

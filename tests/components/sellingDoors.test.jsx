@@ -201,7 +201,7 @@ describe('row 30 — the save meter (SaveQuotaMeter.jsx)', () => {
       expect(screen.queryByTestId('premium-pitch')).toBeNull();
       expect(screen.queryByText(PREMIUM_PITCH)).toBeNull();
       expect(screen.getByTestId('quota-bar')).toBeTruthy();
-      expect(screen.getByTestId('quota-label').textContent).toMatch(/0 of 3 saves/);
+      expect(screen.getByTestId('quota-label').textContent).toMatch(/No room for more saved settlements/);
       expect(screen.getByRole('button', { name: /Upgrade/ })).toBeTruthy();
       cleanup();
     }
@@ -218,15 +218,15 @@ describe("the save meter's Cartographer line (SaveQuotaMeter.jsx)", () => {
     for (const open of [null, [DOOR.CUSTOM_CONTENT]]) {
       H.open = open;
       render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
-      expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saves');
-      expectAbsentWithAnchor(document.body.textContent, 'living world', 'Unlimited saves', 'the meter, Realm closed');
+      expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saved settlements');
+      expectAbsentWithAnchor(document.body.textContent, 'living world', 'Unlimited saved settlements', 'the meter, Realm closed');
       cleanup();
     }
   });
   test("the Realm's door opened by the double: the clause returns", () => {
     H.open = [DOOR.REALM];
     render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
-    expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saves · the living world is unlocked.');
+    expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saved settlements · the living world is unlocked.');
   });
 });
 

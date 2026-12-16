@@ -134,9 +134,9 @@ export default function TableLedgerPanel() {
   async function commitTableEvents() {
     const result = await commit({ intentIds: tableEventIds });
     if (result?.status === 'partial') {
-      setNote(`${result.applied.length} entries reached the world; ${result.failed.length} remain for review.`);
+      setNote(`${result.applied.length} entries reached the world; ${result.failed.length} could not be applied. Try again.`);
     } else if (result?.status === 'failed') {
-      setNote('Those entries could not be applied. They remain here for review.');
+      setNote('Those entries could not be applied. Try again.');
     } else {
       setNote('');
     }
@@ -174,21 +174,17 @@ export default function TableLedgerPanel() {
       ...(spec.needsTarget ? { targets: { ref: targetRef, label: (targetOptions.find((o) => o.ref === targetRef) || {}).label } } : {}),
     };
     const { ok, errors, record: rec } = validateTableEvent(input);
-    if (!ok) { setNote(errors[0] || 'That entry could not be recorded.'); return; }
+    if (!ok) { setNote(errors[0] || 'That entry could not be recorded. Try again.'); return; }
     const queued = await queueEdit(
       'table-event',
       { directive: buildTableEffect(rec), record: rec },
     );
-    if (!queued) { setNote('That entry could not be queued.'); return; }
+    if (!queued) { setNote('That entry could not be queued. Try again.'); return; }
     setFlavor(''); setTargetRef(''); setNote('');
   }
 
   return (
-    <Card title="The Session Ledger">
-      <p style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED, margin: `0 0 ${SP.md}px` }}>
-        Record what happened at your table. Your own words are kept with each entry.
-      </p>
-
+    <Card title="Session ledger">
       <div style={{ marginBottom: SP.md }}>
         <span style={labelStyle(mobile)}>What happened</span>
         {/* A select, not the Segmented pill row: the vocabulary is eight kinds
@@ -218,7 +214,7 @@ export default function TableLedgerPanel() {
       {spec.needsMagnitude && (
         <div style={{ marginBottom: SP.md }}>
           <span style={labelStyle(mobile)}>How much</span>
-          <Segmented options={BAND_OPTIONS} value={band} onChange={setBand} ariaLabel="Magnitude" />
+          <Segmented options={BAND_OPTIONS} value={band} onChange={setBand} ariaLabel="How much" />
         </div>
       )}
 
@@ -230,7 +226,7 @@ export default function TableLedgerPanel() {
           style={{ ...selectStyle, resize: 'vertical', minHeight: 44 }}
         />
         <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: `${SP.xs}px 0 0` }}>
-          Kept verbatim on the receipt. Flavor only.
+          Your words are kept as written; they do not change the effect.
         </p>
       </div>
 

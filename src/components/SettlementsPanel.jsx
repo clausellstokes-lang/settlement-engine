@@ -53,10 +53,13 @@ import '../styles/wash/wash-library.css';
 import '../styles/librarySheet.css';
 import PageHeader from './primitives/PageHeader.jsx';
 import UnassignedLedger from './settlements/UnassignedLedger.jsx';
+import useIsMobile from '../hooks/useIsMobile.js';
+import { chromeFontSize } from '../design/proseScale.js';
 
 // ── Main Panel ──────────────────────────────────────────────────────────────
 
 export default function SettlementsPanel({ onNavigate, routeId }) {
+  const mobile = useIsMobile();
   const updateConfig = useStore(s => s.updateConfig);
   const setInstitutionToggles = useStore(s => s.setInstitutionToggles);
   const setCategoryToggles = useStore(s => s.setCategoryToggles);
@@ -775,8 +778,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     // dominant band rather than another peer in an even stack.
     <div className="sg lib-sheet">
      <div className="sg-sheet" style={{ display:'flex', flexDirection:'column', gap:SP.sm }}>
-      {persistenceError && <div role="alert" style={alertStyle}><strong>Library:</strong> {persistenceError}</div>}
-      {reactivationError && <div role="alert" style={alertStyle}><strong>Reactivation:</strong> {reactivationError}</div>}
+      {persistenceError && <div role="alert" style={alertStyle}>{persistenceError}</div>}
+      {reactivationError && <div role="alert" style={alertStyle}>{reactivationError}</div>}
 
       {/* Page header — the GM's own content owns the top of their own page; the
           SaveQuotaMeter is demoted to a slim strip below so the funnel frames
@@ -828,11 +831,14 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       {canManageCampaigns && (
         <div style={{ display:'flex', gap:8, alignItems:'center' }}>
           {showNewCampaign ? (
-            <div style={{ flex:1, display:'flex', gap:6 }}>
+            <div style={{ flex:1, display:'flex', gap:6, flexWrap:'wrap', alignItems:'flex-end' }}>
+              {/* THE FIELD'S LABEL (STRICT F 1, rows 91 and 92; T-49 point 3 (g)): a label that stays when typed in; the
+                  placeholder that said it again is gone. */}
+              <span aria-hidden="true" style={{ flexBasis:'100%', fontFamily:sans, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:INK, textTransform:'uppercase', letterSpacing:'0.06em' }}>Campaign name</span>
               <input value={newCampaignName} onChange={e => setNewCampaignName(e.target.value)} aria-label="Campaign name"
                 onKeyDown={e => { if (e.key === 'Enter') handleCreateCampaign(); if (e.key === 'Escape') setShowNewCampaign(false); }}
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- new-campaign field appears on user action; focus lets them type the name immediately
-                placeholder="Campaign name..." autoFocus
+                autoFocus
                 style={{ flex:1, padding:'6px 2px', border:'none', borderBottom:`1px solid ${BORDER}`, background:'transparent', fontSize:FS.sm, fontFamily:sans, outline:'none' }}/>
               <Button variant="primary" size="sm" onClick={handleCreateCampaign} disabled={!newCampaignName.trim()}>Create</Button>
               <Button variant="secondary" size="sm" onClick={() => { setShowNewCampaign(false); setNewCampaignName(''); }}>Cancel</Button>
@@ -849,7 +855,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // Skeleton card rows: first paint matches the eventual list shape so
         // the layout doesn't pop when saves resolve. PARCH-tinted, card-height
         // rhythm; role=status announces the polite loading live region.
-        <div role="status" aria-live="polite" aria-busy="true" aria-label="Loading saves" style={{ marginTop:SP.xl, display:'flex', flexDirection:'column', gap:SP.sm }}>
+        <div role="status" aria-live="polite" aria-busy="true" aria-label="Loading saved settlements" style={{ marginTop:SP.xl, display:'flex', flexDirection:'column', gap:SP.sm }}>
           {[0,1,2].map(i => (
             <div key={i} aria-hidden="true" style={{ height:76, borderTop:`1px solid ${BORDER}` }} />
           ))}
@@ -872,9 +878,9 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // Flat PARCH placeholder surface — distinct from the CARD-filled real
         // cards so the surface itself carries the elevation difference.
         <div style={{ padding:'28px 16px', textAlign:'center', display:'flex', flexDirection:'column', alignItems:'center', gap:SP.sm }}>
-          <h2 style={{ margin:0, fontFamily:serif_, fontSize:FS.lg, fontWeight:600, color:INK }}>No settlements match your search or filters</h2>
-          <div style={{ maxWidth:PROSE_MAX, fontFamily:sans, fontSize:FS.sm, color:BODY }}>Clear filters to see all {shelfSaves.length} saved settlement{shelfSaves.length === 1 ? '' : 's'}.</div>
-          <Button variant="secondary" size="sm" onClick={() => { setLibraryQuery(''); setLibraryFilters({}); }}>Clear filters</Button>
+          <h2 style={{ margin:0, fontFamily:serif_, fontSize:FS.lg, fontWeight:600, color:INK }}>No settlements match</h2>
+          <div style={{ maxWidth:PROSE_MAX, fontFamily:sans, fontSize:FS.sm, color:BODY }}>{shelfSaves.length} saved settlement{shelfSaves.length === 1 ? ' is' : 's are'} hidden.</div>
+          <Button variant="secondary" size="sm" onClick={() => { setLibraryQuery(''); setLibraryFilters({}); }}>Clear search and filters</Button>
         </div>
       ) : (
         // Group-of-groups rhythm: campaign folders and the unassigned pile are

@@ -95,12 +95,12 @@ export default function DmScreen() {
   return (
     <Page>
       <PageHeader
-        title="The DM Screen"
-        actions={<Segmented options={AUDIENCE_OPTIONS} value={audience} onChange={setAudience} ariaLabel="Screen audience" />}
+        title="DM Screen"
+        actions={settlement ? <Segmented options={AUDIENCE_OPTIONS} value={audience} onChange={setAudience} ariaLabel="View" /> : null}
       />
 
       {!settlement && (
-        <Card title="Open a settlement">
+        <Card title="No settlement open">
           {/* ONE LINK (site defects B, P28, 2026-12-06): the card named the library and gave
               no way there. "the Library" is the link, no word added, in the paragraph's own
               ink and underlined; a plain click navigates in place. */}

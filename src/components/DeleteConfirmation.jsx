@@ -16,7 +16,9 @@ import { proseFontSize } from '../design/proseScale.js';
 // the tab system.)
 const BODY = swatch['#6B5340'];
 
-export default function DeleteConfirmation({ entityName, details, onConfirm, onCancel }) {
+// THE ANSWERS AND THE QUOTATION MARKS (STRICT F 1, rows 83, 112, 124, 126): a caller may name its own answers and leave a
+// count unquoted; the defaults stay as they were for the pages that keep them.
+export default function DeleteConfirmation({ entityName, details, onConfirm, onCancel, confirmLabel = 'Yes, delete permanently', cancelLabel = 'Cancel', quoted = true }) {
   const mobile = useIsMobile();
   return (
     <div style={{
@@ -24,7 +26,7 @@ export default function DeleteConfirmation({ entityName, details, onConfirm, onC
       background: swatch['#FAF8F4'], border: '1px solid #e8c0c0', borderLeft: `3px solid ${swatch.danger}`,
     }}>
       <div style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 600, marginBottom: 5 }}>
-        Delete "{entityName}"?
+        {quoted ? <>Delete "{entityName}"?</> : <>Delete {entityName}?</>}
       </div>
       {details && (
         <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5, marginBottom: 8 }}>
@@ -33,10 +35,10 @@ export default function DeleteConfirmation({ entityName, details, onConfirm, onC
       )}
       <div style={{ display: 'flex', gap: 8 }}>
         <Button variant="danger" size="sm" onClick={onConfirm}>
-          Yes, delete permanently
+          {confirmLabel}
         </Button>
         <Button variant="secondary" size="sm" onClick={onCancel}>
-          Cancel
+          {cancelLabel}
         </Button>
       </div>
     </div>

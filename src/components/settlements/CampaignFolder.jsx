@@ -1,3 +1,4 @@
+import { t } from '../../copy/index.js';
 import { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import {ChevronDown, ChevronUp, Edit3, Check, X, Map as MapIcon, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
 
@@ -141,7 +142,7 @@ export function CampaignFolder({
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
       await generateWorldBook(campaign, settlements, { mode, faithUnlocked });
     } catch (err) {
-      setWbError(err?.message ? `World Book failed: ${err.message}` : 'World Book export failed. Please try again.');
+      setWbError(t('errors.worldBookFail'));
     } finally {
       setWbBusy(false);
     }
@@ -160,7 +161,7 @@ export function CampaignFolder({
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
       await generateCampaignPDF(campaign, settlements, { faithUnlocked });
     } catch (err) {
-      setPdfError(err?.message ? `PDF export failed: ${err.message}` : 'PDF export failed. Please try again.');
+      setPdfError(t('errors.libraryPdfFail'));
     } finally {
       setPdfBusy(false);
     }
@@ -266,7 +267,7 @@ export function CampaignFolder({
                   <LaunchGatedExport block>
                     <ExportItem
                       Icon={BookOpen}
-                      label={wbBusy ? 'Binding…' : 'World Book'}
+                      label={wbBusy ? 'Binding…' : 'World book'}
                       desc="the full record, for the DM"
                       disabled={settlements.length === 0 || wbBusy}
                       onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
@@ -274,7 +275,7 @@ export function CampaignFolder({
                   <LaunchGatedExport block>
                     <ExportItem
                       Icon={BookOpen}
-                      label="Player Book"
+                      label="Player book"
                       desc="safe to hand across the table"
                       disabled={settlements.length === 0 || wbBusy}
                       onClick={(e) => { setExportOpen(false); handleWorldBook('player')(e); }} />
@@ -289,7 +290,7 @@ export function CampaignFolder({
                   </LaunchGatedExport>
                   <ExportItem
                     Icon={ScrollText}
-                    label="Import"
+                    label="Import notes"
                     disabled={false}
                     onClick={(e) => { e.stopPropagation(); setExportOpen(false); setImportOpen(true); }} />
                 </div>
@@ -332,6 +333,7 @@ export function CampaignFolder({
           details={`Its ${settlements.length} ${settlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library, unassigned. The rest of the campaign is deleted with it${campaign.mapState ? ', its saved map included' : ''}. This cannot be undone.`}
           onConfirm={() => { onDeleteCampaign(campaign.id); setConfirmDelete(false); }}
           onCancel={() => setConfirmDelete(false)}
+          confirmLabel="Delete" cancelLabel="Keep"
         />
       )}
 
@@ -360,7 +362,7 @@ export function CampaignFolder({
         <div style={{ padding:'6px 8px 8px' }}>
           {settlements.length === 0 ? (
             <div style={{ padding:'10px 8px', fontSize:chromeFontSize(FS.xs, mobile), color:MUTED, textAlign:'center', fontStyle:'italic' }}>
-              No settlements in this campaign yet.
+              No settlements in this campaign. Add one from a settlement's Actions.
             </div>
           ) : (
           // L3: the folder's register spans the sheet as the unassigned one does, so its hairlines meet the same edge.
