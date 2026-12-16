@@ -169,7 +169,13 @@ nothing in. Fast track for the look; the guarantee stands whole; no word changes
   in the same letters (one `lk-db__end`, its two words parted by the facts' own gap); the same field (`viewCount`), the same
   words, the same number form. The guarantee case re-aimed: the bar's end reads both words; the sheet holds no count of views.
   CHOICE MADE, FOR STRIKING: 16. the date first, the count after it.
-- V3, a dot between every two facts on the bar; the date and the count lined up with the facts at 390: NOT STARTED.
+- V2 PUSHED at `c123074e7709b8aa139215b4f247807d95cbbd20`. V1 ACCEPTED by the chair (01:18 UTC), choices 14 and 15 standing.
+- V3, THE BAR'S DOTS AND THE LINE AT 390: BUILT. On a visitor's bar alone, a dot between every two facts (the tier keeps its
+  own after it) and between the day and the count, each a hidden mark of the bar's own (`.lk-db__dot`, aria-hidden, never
+  spoken; the bar's sheet allows no drawn content); the day and the count lose the left margin this lane had given them, so at
+  390, on a line of their own, they begin at the facts' left edge (the row's gap parts them at the desk). The guarantee case
+  reads the dots. CHOICE MADE, FOR STRIKING: 17. the dots on a Gallery visitor's bar alone; every other bar as it was.
+- V4, ONE GOLD BLOT AT THE SETTLEMENT SHEET'S FOOT (the chair's message of 01:18 UTC): NOT STARTED.
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 

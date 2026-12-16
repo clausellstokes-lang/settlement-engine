@@ -158,9 +158,14 @@ describe('each control the ruling moves or renames', () => {
     const c = await page(SIGNED_OUT);
     const bar = c.container.querySelector('[data-dark-bar]');
     expect(bar.textContent).toContain('Living world 61');
-    const end = [...bar.querySelectorAll('.lk-db__end > span')].map((s) => s.textContent);
+    const end = [...bar.querySelectorAll('.lk-db__end > span:not(.lk-db__dot)')].map((s) => s.textContent);
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views beside the day, in the same letters
     expect(end).toEqual(['shared Mar 4, 2026', '4.3k views']);
+    // V3: a dot between every two facts and between the day and the count, a mark of the bar's own, never spoken
+    expect(bar.querySelector('.lk-db__end').textContent).toBe('shared Mar 4, 2026\u00B74.3k views');
+    const facts = [...bar.querySelector('.lk-db__facts').children].map((el) => (el.classList.contains('lk-db__dot') ? '.' : el.textContent));
+    for (let i = 2; i < facts.length; i += 2) expect(facts[i], facts.join('|')).toBe('.');
+    for (const d of bar.querySelectorAll('.lk-db__dot')) expect(d.getAttribute('aria-hidden')).toBe('true');
   });
 
   test('"Jump to" ends with "Comments" and the count; "Top" first', async () => {
