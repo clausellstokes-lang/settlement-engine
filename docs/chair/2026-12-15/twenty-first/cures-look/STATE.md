@@ -210,6 +210,18 @@ the skip link ("Skip to content", seen only under the keyboard's focus: kept); t
 product's); two select fields (the Account's model preference, the Gallery's sort: fields, not buttons: kept); THE ACCOUNT'S
 CHOSEN SECTION TAB ("Profile", a filled ground at 1440 and an edge at 390): held with the Account's tab sizes until ACCOUNT
 SHEET 1's sheet is in this lane, then drawn as its variant's blot. No other square stands on those pages on this tree.
+THE CHAIR'S LINES OF 02:52 UTC (the phone's Actions menu on a settlement's page and the upgrade cards after a save,
+`pricing/PricingMomentCard.jsx` and its locked button, are ANOTHER BUILDER'S: the walk met neither on its pages, nothing
+changed there) AND 02:54 UTC (A FIELD IS NOT A BUTTON: an underline, not a blot), HELD. THE FIELDS' WALK (inputs, selects
+and text areas on the same 13 pages, both widths): four drew a box on four sides. OLD BESIDE NEW, all in a section of this
+seat's own at the foot of `src/styles/siteGrammar.css` (a doubled class, so each page's own sheet is outranked whatever its
+order): the grammar's select (`siteGrammar.css` line 210, `.sg .sg-field select`: the Gallery's sort), the Gallery's search
+(`galleryPage.css` line 8, `.gx-input`) and the Compendium's search (`compendiumPage.css` line 21, `.cx-search`): OLD a box
+of 1 px on four sides in the boundary's ink on the page's white ground; NEW one rule beneath in the same ink, no box, no
+ground, the words at the field's left edge as the dossier's search sets them; words, 16 px size, 44 px height and focus
+outline kept (measured at 1440 and 390). HELD for the third merge: the Account's model choice (`account-model-preference`, a
+select boxed on four sides). Ran by name: the eight files that read these sheets: 148 of 165 run, the 17 red all red before
+this change (the base's or (12)'s listed pins).
 1b, THE SURVEYOR'S DOOR, OLD BESIDE NEW. OLD: at the desk, signed in (seen with the mock's admin), a pale AI-register box 44 by
 32 with a slate edge, a rounded right side and a shadow, no word at rest, its label a flag shown on hover. NEW
 (`surveyor/SurveyorDoor.jsx`, the Button's style at the desk only; `src/index.css`, a block under the phone's Form B): no box
@@ -258,6 +270,8 @@ unchanged. Ran by name: the eight files naming the door (`surveyorDoor`, `survey
 18. (22) 1b, OLD BESIDE NEW (as the chair asked, under this list): old, an empty pale square 44 by 32 with the label a hover
     flag; new, a slim AI-ink blot bookmark 44 wide, the label down the tab foot to head at rest, no flag. The words' ink is the
     AI blot's own word ink; the blot is the tight outline, straight at the window's edge.
+19. (22) fields: the underline is the boundary's 3:1 ink (`--oc-btn-border`), and a field's words start at its left edge (no
+    inset), as the dossier's search; the three rules stand in the grammar's foot, not in each page's sheet.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -314,7 +328,8 @@ None.
    TO FIX AFTERWARDS item 6, each re-aimed to the ruled floor exactly, 14 for a pressed word and 12 for another needed word;
    a markup capture retaken only where the floor's size is its one change; each old beside new under SIGNED BY THE SEAT; a
    case needing more than the floor's change is listed and stopped on). (18) to (20) are another builder's. HELD until ACCOUNT
-   SHEET 1's sheet is in this lane: (12)'s Account section tabs at 390, and (22) item 2's Account chosen tab (its blot). End
+   SHEET 1's sheet is in this lane: (12)'s Account section tabs at 390, (22) item 2's Account chosen tab (its blot) and the
+   Account's model choice (an underline field). End
    the turn after each push.
 3. WHEN THE CHAIR NAMES THE THIRD MERGE'S SHA (by message; the join `lane/fifth-join-2026-12-13` stood at the second merge
    `bb487ca5` at 02:23 UTC): `git fetch origin lane/fifth-join-2026-12-13`, check its tip is that sha, then `git merge --no-edit
