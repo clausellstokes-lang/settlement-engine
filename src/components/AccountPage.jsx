@@ -434,8 +434,6 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           nameInput={nameInput} setNameInput={setNameInput}
           nameSaving={nameSaving} handleSaveName={handleSaveName}
           nameError={nameError}
-          profileError={profileError} profileSaving={profileSaving} profileSaved={profileSaved}
-          handleSaveProfilePreferences={handleSaveProfilePreferences}
         />
       )}
 
