@@ -19,9 +19,10 @@ and (24) say; every press does what it does today save where (26) and (24) say.
 | (23) | the phone's actions menu on a settlement's page: 44 px rhythm, the paper laid over the text | BUILT `8ddec4ba5d8d66cc047c0d090129d69883649bb7`; its rhythm measured already 44 px |
 | (24) | the cartographer card removed completely; each moment it served met | BUILT `e1abaa9a23db1c650801c4cd87f3303d31188017` |
 | (33) | the paper's headroom on first load at the desk, by a settlement page's own room | BUILT `ef8c76362befe990bd9e56d208e740d73218acb3` |
-| (32) | the like's mark a thumbs-up on the Gallery's listings | BUILT (this push) |
-| (34) | the sheets' titles in Lora, as Pricing's and the Gallery's | not begun |
-| (35) | (the chair's X-10 point 1 (p), by message) the Library's "New settlement" goes in every state, its signed-out "Sign in" goes; the line and "Upgrade" stay; the browser case that pressed the Library's "Sign in" re-aimed to the header's, read by the chair before it joins | not begun |
+| (32) | the like's mark a thumbs-up on the Gallery's listings | BUILT `c694484b73727ab658af4ba83c2fb3e4d6d4d281`; TO BE REDONE upon the shared ink mark (the chair's 04:28 UTC order, not yet in hand) |
+| (34) | the sheets' titles in Lora | NOT THIS SEAT'S: moved to LINK REACH 1 by the chair's message of 04:12 UTC (which reached this seat only at 04:36). Built here at `e5e3a8e54c10a9ea57e7abde51a73347bb8997b2`, REVERTED at the tip of this push by the chair's order of 04:36 UTC |
+| (35) | the Library's "New settlement" and visitor "Sign in" | NOT THIS SEAT'S (moved to LINK REACH 1 at 04:12 UTC). Built here at `75b53f177974858fc48a558b20b47b7f492033e1`, its push stopped in the hook (never on the remote), REVERTED in this push |
+| (ink) | the shared ink mark for the like, alone (the chair's order of 04:28 UTC) | NOT BEGUN: the order's text has not reached this seat |
 | (36) | (X-10 point 1 (s), by message) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; one row of six at the desk, two of three on a phone; a visitor's one size plain; Designer mode's chips take the chosen blot | not begun |
 
 ## UNIT (26)
@@ -225,6 +226,10 @@ a browser: the e2e build's local data holds no Gallery listing.
    COMMON-TWENTY-FIRST, the STYLE GUIDE, and X-7 onward of `CHAIR-HANDOFF-TWENTY-FIRST.md` there.
 2. Fast-forward to this branch's remote tip; `npm ci`. For a look in a browser: `npx vite --mode e2e --port 5173`, a
    stand-in member by `localStorage.settlement_mock_auth` (see `e2e/create-search-echo.spec.js`).
-3. Next unit: the first row of the table above whose state is "not begun", in the table's order ((33), (32), (34), then
-   (35) and (36), which the chair sent by message after the seating: X-10 point 1 (p) and (s) on the record). Push each alone by
+3. THE CHAIR'S ORDER OF 04:36 UTC: (a) revert (34) [done in this push]; (b) the shared ink mark for the like, alone, by
+   its order of 04:28 UTC; (c) (32) redone upon it, replacing the stroked thumb; (d) (36). The orders of 04:28 and 04:32
+   UTC never reached this seat; ask the chair for their text. (36) is half built and NOT COMMITTED: its patch was in this
+   session's scratch only (Create's sizes: rule, dots and double rule gone; the chosen size the kit's black blot by the
+   classes `sf-btn sf-blot` and `--blot-ink: var(--oc-btn-blotchosen)`; others plain words; desk one row of six, phone two
+   rows of three; a visitor's one size no blot). A successor rebuilds it from X-10 point 1 (s). Push each alone by
    `git push origin HEAD:refs/heads/lane/cures-look-b-2026-12-16`; then one line to the chair.
