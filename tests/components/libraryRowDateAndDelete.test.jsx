@@ -71,7 +71,7 @@ describe('a Library row (section G)', () => {
     unmount();
     render(<SettlementCard s={frozen} {...props} deleteId="s-1" setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed} canReactivate />);
     expect(screen.getByText('Delete "Greenhollow"?'), 'the one confirming question').toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Yes, delete permanently' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete', exact: true }));
     expect(deleteConfirmed).toHaveBeenCalledWith('s-1');
     expect(screen.getByRole('button', { name: /Reactivate/ }), 'Reactivate stays').toBeTruthy();
     expect(screen.getByRole('button', { name: /Export PDF/ }), 'Export stays').toBeTruthy();

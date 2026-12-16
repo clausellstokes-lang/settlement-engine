@@ -211,11 +211,11 @@ describe('SaveQuotaMeter — reads the cap passed in, never hardcodes 3', async 
   // `max` is 0), so the pin reads the same module the component does.
   const { FREE_SAVE_LIMIT } = await import('../../src/config/tierFacts.js');
 
-  test('free at cap → "0 of 3 saves left on Wanderer.", progressbar max mirrors the prop', () => {
+  test('free at cap → "No room for more saved settlements on Wanderer." (RE-AIMED BY STRICT F 1, row 14), progressbar max mirrors the prop', () => {
     const { container } = render(<SaveQuotaMeter tier="free" used={3} max={3} />);
-    expect(screen.getByText(/0 of 3 saves/i)).toBeTruthy();
+    expect(screen.getByText(/No room/i)).toBeTruthy();
     // RULED-7 H3: the state is said in words; "· at cap" goes (the hatch on the bar stays).
-    expect(screen.getByTestId('quota-label').textContent).toBe('0 of 3 saves left on Wanderer.');
+    expect(screen.getByTestId('quota-label').textContent).toBe('No room for more saved settlements on Wanderer.');
     expect(screen.queryByText(/at cap/i)).toBeNull();
     const bar = container.querySelector('[role="progressbar"]');
     expect(bar.getAttribute('aria-valuemax')).toBe('3');
@@ -224,21 +224,21 @@ describe('SaveQuotaMeter — reads the cap passed in, never hardcodes 3', async 
 
   test('free with a DIFFERENT cap (5) → the meter reflects 5, not a hardcoded 3', () => {
     const { container } = render(<SaveQuotaMeter tier="free" used={1} max={5} />);
-    expect(screen.getByText(/4 of 5 saves/i)).toBeTruthy();
+    expect(screen.getByTestId('quota-label').textContent).toBe('Room for 4 more saved settlements on Wanderer.');
     expect(container.querySelector('[role="progressbar"]').getAttribute('aria-valuemax')).toBe('5');
   });
 
-  test('premium → "Unlimited saves", no meter', () => {
+  test('premium → "Unlimited saved settlements", no meter', () => {
     const { container } = render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
-    expect(screen.getByText(/Unlimited saves/i)).toBeTruthy();
+    expect(screen.getByText(/Unlimited saved settlements/i)).toBeTruthy();
     expect(container.querySelector('[role="progressbar"]')).toBeNull();
   });
 
-  test('anon → "Sign in free", with the derived free save cap named', () => {
+  test('anon → "a free account", with the derived free save cap named', () => {
     render(<SaveQuotaMeter tier="anon" used={0} max={0} />);
-    expect(screen.getByText(/Sign in free/i)).toBeTruthy();
+    expect(screen.getByText(/a free account/i)).toBeTruthy();
     expect(screen.getByTestId('quota-label').textContent)
-      .toContain(`save up to ${FREE_SAVE_LIMIT} settlements`);
+      .toContain(`Save up to ${FREE_SAVE_LIMIT} settlements`);
   });
 
   test('the premium pitch names the SIMULATION, never a size cap', () => {
@@ -256,13 +256,14 @@ describe('SampleDashboard — the fork destination matches the tier', async () =
 
   test('anon → forks into a draft, never "your own saves"', () => {
     render(<SampleDashboard onFork={() => {}} tier="anon" />);
-    expect(screen.getByText(/fork into a draft/i)).toBeTruthy();
-    expect(screen.queryByText(/your own saves/i)).toBeNull();
+    // RE-AIMED BY STRICT F 1 (rows 24, 25): a visitor is told to forge from a sample, never to save.
+    expect(screen.getByText(/^Forge your own from a sample\.$/)).toBeTruthy();
+    expect(screen.queryByText(/save a settlement|your own saves/i)).toBeNull();
   });
 
   test('a signed-in keeper still forks into their own saves', () => {
     render(<SampleDashboard onFork={() => {}} tier="free" />);
-    expect(screen.getByText(/fork into your own saves/i)).toBeTruthy();
+    expect(screen.getByText(/^Save a settlement you forge, or forge your own from a sample\.$/)).toBeTruthy();
   });
 });
 

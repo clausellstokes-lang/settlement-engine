@@ -47,7 +47,7 @@ describe('the Library\'s search field draws no clear mark of the browser\'s own'
       const setQuery = vi.fn();
       render(<LibraryToolbar query="green" setQuery={setQuery} sort="recent" setSort={vi.fn()} filters={{}} setFilters={vi.fn()}
         totalCount={6} visibleCount={6} selectMode={false} onToggleSelectMode={vi.fn()} {...overrides} />);
-      const field = screen.getByRole('searchbox', { name: 'Search settlements, NPCs, and powers' });
+      const field = screen.getByRole('searchbox', { name: 'Search' });
       expect(field.getAttribute('type')).toBe('search');
       expect(field.classList.contains('sf-library-search')).toBe(true);
       const clear = screen.getByRole('button', { name: 'Clear search' });

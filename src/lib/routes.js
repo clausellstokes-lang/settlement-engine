@@ -136,7 +136,7 @@ export const ROUTES = Object.freeze([
   // it has no stable content of its own to index, NOT because it is internal. It
   // is a real DM-facing surface, and the Practical Guide's navigation reference
   // has linked it since 2026-09-18 (it had no inbound link before that).
-  { view: 'screen',                path: '/screen',                title: 'The DM Screen' },
+  { view: 'screen',                path: '/screen',                title: 'DM Screen' },
   // The dedicated competitor pages were deleted; App's redirect effect bounces
   // every `compare*` view to the "How We Compare" section of What this Is
   // (`/about/what-this-is#how-we-compare` — the About split moved the

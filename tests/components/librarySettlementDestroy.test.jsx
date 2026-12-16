@@ -75,7 +75,7 @@ function seedStore(save) {
   useStore.setState({ savedSettlements: save ? [structuredClone(save)] : [] });
 }
 
-const openMenu = () => fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+const openMenu = () => fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
 
 beforeEach(() => { seedStore(null); });
 afterEach(() => { cleanup(); seedStore(null); });
@@ -139,7 +139,7 @@ describe('the library row carries the mark the confirm sentence promises', () =>
     openMenu();
     fireEvent.click(screen.getByRole('button', { name: /Record its destruction/ }));
     await waitFor(() => screen.getByRole('button', { name: 'Record the destruction' }));
-    fireEvent.change(screen.getByLabelText(/^Type Ashford to confirm/), { target: { value: 'Ashford' } });
+    fireEvent.change(screen.getByLabelText('Type its exact name'), { target: { value: 'Ashford' } });
     fireEvent.click(screen.getByRole('button', { name: 'Record the destruction' }));
 
     const stored = useStore.getState().savedSettlements[0];
@@ -168,12 +168,12 @@ describe('the control drives the real confirm-gated action', () => {
     expect(confirmButton.disabled).toBe(true);
 
     // The save row is called "The Doomed Save"; the gate wants "Ashford".
-    fireEvent.change(screen.getByLabelText(/^Type Ashford to confirm/), {
+    fireEvent.change(screen.getByLabelText('Type its exact name'), {
       target: { value: 'The Doomed Save' },
     });
     expect(screen.getByRole('button', { name: 'Record the destruction' }).disabled).toBe(true);
 
-    fireEvent.change(screen.getByLabelText(/^Type Ashford to confirm/), { target: { value: 'Ashford' } });
+    fireEvent.change(screen.getByLabelText('Type its exact name'), { target: { value: 'Ashford' } });
     expect(screen.getByRole('button', { name: 'Record the destruction' }).disabled).toBe(false);
   });
 
@@ -181,8 +181,8 @@ describe('the control drives the real confirm-gated action', () => {
     const save = canonSave();
     seedStore(save);
     await openConfirm(save);
-    fireEvent.change(screen.getByLabelText(/^Type Ashford to confirm/), { target: { value: 'Ashford' } });
-    fireEvent.change(screen.getByLabelText('What destroyed it'), { target: { value: 'a winter siege' } });
+    fireEvent.change(screen.getByLabelText('Type its exact name'), { target: { value: 'Ashford' } });
+    fireEvent.change(screen.getByLabelText('Cause (optional)'), { target: { value: 'a winter siege' } });
     fireEvent.click(screen.getByRole('button', { name: 'Record the destruction' }));
 
     const stored = useStore.getState().savedSettlements[0];
@@ -200,10 +200,10 @@ describe('the control drives the real confirm-gated action', () => {
     const save = canonSave();
     seedStore(canonSave({ id: 'some-other-save' }));
     await openConfirm(save);
-    fireEvent.change(screen.getByLabelText(/^Type Ashford to confirm/), { target: { value: 'Ashford' } });
+    fireEvent.change(screen.getByLabelText('Type its exact name'), { target: { value: 'Ashford' } });
     fireEvent.click(screen.getByRole('button', { name: 'Record the destruction' }));
 
-    expect(screen.getByRole('alert').textContent).toBe('The destruction was not recorded.');
+    expect(screen.getByRole('alert').textContent).toBe('The destruction was not recorded. Try again.');
     expect(useStore.getState().savedSettlements[0].settlement.status).toBeUndefined();
   });
 });
