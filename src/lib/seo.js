@@ -72,7 +72,7 @@ export const VIEW_DESCRIPTIONS = {
   // described the product in the abstract instead of saying what it offers. It
   // gets the landing's own promise: free, no account, tonight.
   home:       'Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed.',
-  generate:   'Forge a living tabletop-RPG settlement: economy, factions, NPCs, institutions and history, ready for the table.',
+  generate:   'Forge a settlement for your tabletop RPG: its economy, factions, NPCs, institutions and history.',
   // SB4: description copy is kept at SERP length (~120-160 chars — Google
   // truncates past ~160) AND byte-lean: seo.js is first-paint EAGER and the
   // closure budget has only a few hundred bytes of headroom. Trim, never pad.

@@ -259,7 +259,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
     await openDesigner(page);
     await page.locator(`${SECTION} [data-section-id="services"] .sheet-fold-head`).click();
     await settle(page);
-    await page.locator(`${SECTION} [data-section-id="services"]`).getByRole('button', { name: /Expand All/ }).first().click();
+    await page.locator(`${SECTION} [data-section-id="services"]`).getByRole('button', { name: /Expand all/ }).first().click();
     await settle(page);
     const field = page.getByRole('textbox', { name: FIELD });
     const span = await page.evaluate((sel) => {

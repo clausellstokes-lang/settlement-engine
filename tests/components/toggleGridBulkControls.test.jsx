@@ -72,12 +72,12 @@ describe('the goods grid routes its strip through bulkSetGoods', () => {
     render(<TradeDynamicsPanel />);
     expect(expectedGoodKeys.length).toBeGreaterThan(0);
 
-    press('Force All');
+    press('Force all');
     const forced = useStore.getState().goodsToggles;
     expect(Object.keys(forced).sort()).toEqual(expectedGoodKeys);
     for (const key of expectedGoodKeys) expect(forced[key]).toEqual(FORCED);
 
-    press('Exclude All');
+    press('Exclude all');
     const excluded = useStore.getState().goodsToggles;
     expect(Object.keys(excluded).sort()).toEqual(expectedGoodKeys);
     for (const key of expectedGoodKeys) expect(excluded[key]).toEqual(EXCLUDED);
@@ -87,7 +87,7 @@ describe('the goods grid routes its strip through bulkSetGoods', () => {
     useStore.setState(state => ({
       goodsToggles: { ...state.goodsToggles, 'city_good_Silk': { ...FORCED } },
     }));
-    press('Reset');
+    press('Clear');
     expect(useStore.getState().goodsToggles).toEqual({});
   }, SLOW);
 });
@@ -99,7 +99,7 @@ describe('the services grid routes its strip through bulkSetServices', () => {
 
     // FORCE on a CLEAN bag — the repair. The previous implementation rewrote only
     // entries the bag already had, so this press wrote nothing whatsoever.
-    press('Force All');
+    press('Force all');
     const forced = useStore.getState().servicesToggles;
     const keys = Object.keys(forced).sort();
     expect(keys.length).toBeGreaterThan(0);
@@ -109,12 +109,12 @@ describe('the services grid routes its strip through bulkSetServices', () => {
       expect(forced[key]).toEqual(FORCED);
     }
 
-    press('Exclude All');
+    press('Exclude all');
     const excluded = useStore.getState().servicesToggles;
     expect(Object.keys(excluded).sort()).toEqual(keys);
     for (const key of keys) expect(excluded[key]).toEqual(EXCLUDED);
 
-    press('Reset');
+    press('Clear');
     expect(useStore.getState().servicesToggles).toEqual({});
   }, SLOW);
 });
@@ -133,9 +133,9 @@ describe('the grids dispatch the registered operations, not a re-inlined loop', 
     const spy = vi.fn();
     useStore.setState({ bulkSetGoods: spy });
     render(<TradeDynamicsPanel />);
-    press('Force All');
-    press('Exclude All');
-    press('Reset');
+    press('Force all');
+    press('Exclude all');
+    press('Clear');
     expect(spy.mock.calls.map(c => c[0])).toEqual(['force', 'exclude', 'reset']);
     // Force/exclude carry the tier-grouped catalog; reset needs no payload.
     expect(spy.mock.calls[0][1]).toHaveProperty(TIER);
@@ -145,8 +145,8 @@ describe('the grids dispatch the registered operations, not a re-inlined loop', 
     const spy = vi.fn();
     useStore.setState({ bulkSetServices: spy });
     render(<ServicesTogglePanel />);
-    press('Force All');
-    press('Reset');
+    press('Force all');
+    press('Clear');
     expect(spy.mock.calls.map(c => c[0])).toEqual(['force', 'reset']);
     const keys = spy.mock.calls[0][1];
     expect(Array.isArray(keys)).toBe(true);
@@ -159,10 +159,10 @@ describe('the Create panel clears every constraint through resetAllToggles', () 
   test('the control is inert, and says so, while nothing is set', () => {
     render(<ResetConstraintsButton />);
     expect(screen.getByRole('button', { name: 'Clear all' }).disabled).toBe(true);
-    expect(screen.getByText(/^Nothing forced or forbidden$/)).toBeTruthy();
+    expect(screen.getByText(/^Nothing forced or excluded$/)).toBeTruthy();
   });
 
-  test('it counts what is set across the three grids and clears all four bags', () => {
+  test('it counts what is forced or excluded grids and clears all four bags', () => {
     useStore.setState({
       institutionToggles: { 'town::Economy::Market': { allow: true, require: true, forceExclude: false } },
       categoryToggles: { 'town::Economy': false },
@@ -170,7 +170,7 @@ describe('the Create panel clears every constraint through resetAllToggles', () 
       servicesToggles: { 'Smithy_service_Repairs': { ...FORCED } },
     });
     render(<ResetConstraintsButton />);
-    expect(screen.getByText(/4 set across the three/)).toBeTruthy();
+    expect(screen.getByText(/4 forced or excluded/)).toBeTruthy();
     const button = screen.getByRole('button', { name: 'Clear all' });
     expect(button.disabled).toBe(false);
     fireEvent.click(button);

@@ -471,7 +471,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
             disabled={generating}
             busy={generating}
           >
-            {generating ? 'Forging…' : 'Forge a draft'}
+            {generating ? 'Forging…' : 'Forge a settlement'}
           </Button>
         </p>
       </div>
@@ -548,7 +548,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
               band, where a clerk's note (ink on no wash) would not be readable. */}
           <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.GENERATE_WIZARD) ? lastRefusal : null} style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }} />
 
-          <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>Laying out the settlement dossier…</div>}>
+          <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>{`Laying out ${settlement.name || 'the dossier'}…`}</div>}>
             {/* P139 — cap the dossier body to the shared page width so it
                 doesn't sprawl edge-to-edge on wide screens; the sticky nav
                 toolbar above stays full-width.

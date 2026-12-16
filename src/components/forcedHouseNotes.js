@@ -42,7 +42,7 @@ export function forcedHouseNotesOf({ toggles, tier, config }) {
     const resolved = institutionToggleFor(bag, tiers, category, name);
     if (!resolved || /** @type {any} */ (resolved).require !== true) continue; // the reader resolves an exclusion: no promise to make
     if (!law.magicEnabled && !law.allowsInstitution(name) && lawWithMagic.allowsInstitution(name)) {
-      out.push({ name, kind: 'noMagic', line: `${name}: this world has no working magic, it will not be placed.` });
+      out.push({ name, kind: 'noMagic', line: `${name}: magic does not work here, so it will not be placed.` });
     } else if (institutionToggleKeys(tiers, category, name).some((k) => excludes(bag[k]))) {
       out.push({ name, kind: 'requiredAndExcluded', line: `${name}: required and excluded, it will be placed.` });
     }

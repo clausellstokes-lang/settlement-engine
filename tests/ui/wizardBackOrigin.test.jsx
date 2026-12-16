@@ -151,7 +151,7 @@ describe('GenerateWizard — Back returns to the entry origin', () => {
     storeState.auth = { tier: 'free', role: 'user' };
 
     await renderWizard();
-    expect(await screen.findByText('Forge a draft')).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Forge a settlement' })).toBeTruthy();
     expect(screen.queryByText('home-hero-instant')).toBeNull();
   });
 });

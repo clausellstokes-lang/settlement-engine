@@ -5,7 +5,7 @@
  * SITE-PAGE CREATE B (2026-12-08). Create's Basic form is recomposed from five stacked cards onto one working sheet.
  * A layout change must move no control: this census holds every control the form draws, in its order, with its kind,
  * its spoken name and (for a select) its choices and its starting value, for a free and a paid account, at a desk and
- * on a phone: 37 controls, and 43 with the three custom choices unfolded (part0/basic.md (ii), measured on the built
+ * on a phone: 36 controls, and 42 with the three custom choices unfolded (37 and 43 until STRICT C took Age's empty note) (part0/basic.md (ii), measured on the built
  * page by the measure seat and taken here through the real store, so the expectation is the base's own).
  *
  * THE FORGE'S REQUEST: the same filled form sends the forge the same request. The real store's config is the request
@@ -33,7 +33,7 @@ import { nameOf, census, choose } from '../helpers/createCensus.js';
 const INITIAL = useStore.getState();
 
 /** The filled form: one choice in each select, none of them its starting value. */
-const FILL = ['City (2,000–15,000)', 'Port', 'Coastal', 'Norse-inspired', 'Grim', 'Newly founded', 'Embattled Region', 'No. Historical mode'];
+const FILL = ['City (2,000–15,000)', 'Port', 'Coastal', 'Norse-inspired', 'Grim', 'Newly founded', 'Embattled region', 'No'];
 
 function seat({ tier }) {
   useStore.setState({
@@ -52,7 +52,7 @@ function unfold(root) {
 beforeEach(() => { M.mobile = false; });
 afterEach(() => { cleanup(); useStore.setState(INITIAL, true); });
 
-describe("Create, Basic: the census of the form's controls (37; 43 unfolded)", () => {
+describe("Create, Basic: the census of the form's controls (36; 42 unfolded)", () => {
   for (const tier of ['free', 'premium']) {
     for (const mobile of [false, true]) {
       test(`${tier}, ${mobile ? 'phone' : 'desk'}: every control, its kind, name, order and choices`, () => {
@@ -60,11 +60,11 @@ describe("Create, Basic: the census of the form's controls (37; 43 unfolded)", (
         seat({ tier });
         const { container } = render(<GenerateWizard isMobile={mobile} />);
         const rows = census(container);
-        expect(rows.length).toBe(37);
+        expect(rows.length).toBe(36);
         expect(rows).toEqual(EXPECTED.folded);
         act(() => unfold(container));
         const open = census(container);
-        expect(open.length).toBe(43);
+        expect(open.length).toBe(42);
         expect(open).toEqual(EXPECTED.unfolded);
       });
     }
@@ -72,7 +72,7 @@ describe("Create, Basic: the census of the form's controls (37; 43 unfolded)", (
 });
 
 describe('Create, Basic: the same filled form sends the forge the same request', () => {
-  test('fill every field, press "Forge a draft": the config handed to the forge and the call are equal', async () => {
+  test('fill every field, press "Forge a settlement": the config handed to the forge and the call are equal', async () => {
     seat({ tier: 'premium' });
     const calls = [];
     useStore.setState({
@@ -81,15 +81,15 @@ describe('Create, Basic: the same filled form sends the forge the same request',
         return null;
       }),
     });
-    const { container, getByText } = render(<GenerateWizard isMobile={false} />);
+    const { container, getByRole } = render(<GenerateWizard isMobile={false} />);
     act(() => {
-      fireEvent.click([...container.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Mining Colony'));
+      fireEvent.click([...container.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Mining colony'));
     });
     act(() => {
       fireEvent.change(container.querySelector('input[type="text"]'), { target: { value: 'Ashford' } });
       for (const text of FILL) choose(container, text);
     });
-    await act(async () => { fireEvent.click(getByText('Forge a draft')); });
+    await act(async () => { fireEvent.click(getByRole('button', { name: 'Forge a settlement' })); });
     expect(calls.length).toBe(1);
     expect(calls[0]).toEqual(EXPECTED.request);
   });
@@ -112,7 +112,7 @@ describe('Create, Basic: every select is named by the label it prints (the chair
       const sels = [...container.querySelectorAll('select')];
       expect(sels.length).toBe(8);
       const rows = sels.map((s) => ({ label: printedLabel(s).replace(/\?$/, ''), name: nameOf(s) }));
-      expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade Route', 'Terrain', 'Cultural tradition', 'Generated themes', 'Age', 'Regional Threat', 'Magic in the World']);
+      expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Themes', 'Age', 'Regional threat', 'Magic in the world']);
       for (const r of rows) expect(r.name, `the select under "${r.label}"`).toBe(r.label);
     });
   }
@@ -125,9 +125,9 @@ describe('Create, Basic: every "?" mark is spoken "Help: " + the label its field
       seat({ tier: 'premium' });
       const { container } = render(<GenerateWizard isMobile={mobile} />);
       const marks = [...container.querySelectorAll('button')].filter((b) => b.textContent.trim() === '?');
-      expect(marks.length).toBe(7);
+      expect(marks.length).toBe(6);
       const rows = marks.map((b) => ({ name: nameOf(b), label: b.parentElement.parentElement.querySelector(':scope > span').textContent.trim() }));
-      expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade Route', 'Terrain', 'Cultural tradition', 'Age', 'Regional Threat', 'Magic in the World?']);
+      expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Regional threat', 'Magic in the world?']);
       for (const r of rows) expect(r.name).toBe(`Help: ${r.label}`);
     });
   }

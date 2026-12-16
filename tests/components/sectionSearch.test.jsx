@@ -59,11 +59,11 @@ describe('commit 2a: each fold\'s count comes from its panel\'s own filter', () 
 // ---- commit 2b, THE SWITCH (SITE-PAGE CREATE M): one field on the section's line in place of the three boxes ----
 const FIELD = 'Search institutions, services and goods';
 const FOLDS = ['institutions', 'services', 'trade'];
-const LABEL = { institutions: 'Institutions', services: 'Available Services', trade: 'Trade Dynamics' };
+const LABEL = { institutions: 'Institutions', services: 'Services', trade: 'Exports and imports' };
 const BAG = { institutions: 'institutionToggles', services: 'servicesToggles', trade: 'goodsToggles' };
-const EXPAND = { institutions: ['Collapse All', 'Expand All'], services: ['Expand All'], trade: ['Expand All'] };
+const EXPAND = { institutions: ['Collapse all', 'Expand all'], services: ['Expand all'], trade: ['Expand all'] };
 // Today's fold lines with no text, word for word (the mark, the title, the shut hint), read on today's tree.
-const TODAY_LINE = { institutions: '▴InstitutionsForce or forbid', services: '▴Available ServicesGuarantee or forbid', trade: '▴Trade DynamicsExports & imports' };
+const TODAY_LINE = { institutions: '▴Institutions', services: '▴Services', trade: '▴Exports and imports' };
 
 function drawSection() {
   useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', config: { ...INITIAL.config, settType: PIN.tier },
@@ -114,18 +114,18 @@ describe('commit 2b, point (1): one field on the section\'s line', () => {
   test('on a phone (ruling (a)): the notice as today, no field', () => {
     view.mobile = true;
     drawSection();
-    expect(screen.getByText('Open on a wider screen to force or forbid.')).toBeTruthy();
+    expect(screen.getByText('Open on a wider screen to force or exclude.')).toBeTruthy();
     expect(screen.queryByRole('textbox', { name: FIELD })).toBeNull();
     expect(document.querySelector('.cr-search')).toBeNull();
   });
 });
 
 // SITE-PAGE CREATE R, cure (k) (the owner's word, E-48 point 3, which reverses the lane's ruling (d)): under a text the
-// bulk buttons read "Force Shown", "Reset Shown" and "Exclude Shown" and act on the rows the text shows, so for a text
+// bulk buttons read "Force shown", "Clear shown" and "Exclude shown" and act on the rows the text shows, so for a text
 // the pin's whole-list figures give way to the rows shown, read from the pin's own figures (Institutions: the rows its
 // Forced pill shows after a force, the houses a bulk button may change; Services: the services of the houses shown;
 // Trade: the goods shown); with no text every figure is the pin's. The filter is put back at "All" before the Reset, so
-// that "Reset" and "Exclude All" with no text act at rest, as the pin took them.
+// that "Reset" and "Exclude all" with no text act at rest, as the pin took them.
 describe('commit 2b, point (2): typing filters all three lists at once, each by its own box\'s rule (the cross-tree pin)', () => {
   test('for every text of the pin: each fold\'s rows, its bulk buttons and its Forced pill equal today\'s own box', () => {
     const got = {}, want = {};
@@ -176,7 +176,7 @@ describe('commit 2b, point (3): the folds while a text stands', () => {
     click(headOf(c, 'services'));                    // shut by hand: it stays shut while the text changes
     typeText('guild');
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([true, false, true]);
-    expect(headOf(c, 'services').textContent).toBe('▴Available ServicesGuarantee or forbid23 matches');
+    expect(headOf(c, 'services').textContent).toBe('▴Services23 matches');
     click(screen.getByRole('button', { name: 'Clear search' }));
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([false, false, true]);
     expect(FOLDS.map((id) => actionsOf(c, id))).toEqual([null, null, null]);
@@ -202,7 +202,7 @@ describe('commit 2b, points (5) and (6): one search, not four; nothing stored', 
     const c = drawSection();
     for (const id of FOLDS) click(headOf(c, id));
     expect(c.querySelectorAll('.cr-folds input').length).toBe(0);
-    expect(FOLDS.map((id) => within(foldOf(c, id)).getAllByRole('button', { name: 'Force All' }).length)).toEqual([1, 1, 1]);
+    expect(FOLDS.map((id) => within(foldOf(c, id)).getAllByRole('button', { name: 'Force all' }).length)).toEqual([1, 1, 1]);
     for (const id of FOLDS) click(headOf(c, id));
     typeText('guild');
     expect(c.querySelectorAll('.cr-folds input').length).toBe(0);
@@ -241,7 +241,7 @@ const CARD = /^div\[role=button\] /;
 const controlNamed = (c, act) => controlsOf(c, { advanced: true })
   .find((el) => `${rowOf(el, { advanced: true }).kind} ${nameOf(el).slice(0, 80)}` === act.replace(/ pressed$/, ''));
 const said = (row) => JSON.stringify({ request: row.request, forged: row.forged });
-const WHOLE_OF = { 'button Force Shown pressed': 'Force All', 'button Reset Shown pressed': 'Reset', 'button Exclude Shown pressed': 'Exclude All' };
+const WHOLE_OF = { 'button Force Shown pressed': 'Force all', 'button Reset Shown pressed': 'Clear', 'button Exclude Shown pressed': 'Exclude all' };
 describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): the request for every choice, a text typed', () => {
   for (const tier of ['free', 'premium']) {
     test(`${tier}: with "guild" in the field, each act's request equals the census's for that act`, () => {
@@ -299,7 +299,7 @@ describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): th
 
 // ---- commit 4 (SITE-PAGE CREATE O): WHILE A TEXT STANDS, A GROUP THAT HOLDS A MATCH STANDS OPEN ----
 // The guarantee's points (7) to (12) of START-SITE-PAGE-CREATE-N.txt and the chair's rulings (A) and (C): a group is a
-// category of Institutions or a house of Available Services. With a text, each panel draws only the groups that hold a
+// category of Institutions or a house of Services. With a text, each panel draws only the groups that hold a
 // match, so every group drawn stands open unless a person's hand (a press, Expand All, Collapse All) shut it while the
 // text stands; emptying the text returns every group to how it stood before, a group the text hid included.
 const GROUPED = ['institutions', 'services'];
@@ -320,7 +320,7 @@ const openOnes = (c, id) => groupsOf(c, id).filter((g) => g.open).map((g) => g.n
 const clearText = () => click(screen.getByRole('button', { name: 'Clear search' }));
 
 describe('commit 4, point (7): while a text stands, a group that holds a match stands open', () => {
-  test('"guild": every group drawn in Institutions and in Available Services is open; every match the line counts is drawn', () => {
+  test('"guild": every group drawn in Institutions and in Services is open; every match the line counts is drawn', () => {
     const c = drawSection();
     typeText('guild');
     for (const id of GROUPED) {
@@ -345,11 +345,11 @@ describe('commit 4, point (8) and ruling (A): a person\'s hand wins while the te
       typeText('guil');                               // the text changes and stands
       expect(openMap(c, id)[first.name]).toBe(false);
       expect(openMap(c, id)[second.name]).toBe(true);
-      pressIn(c, id, 'Collapse All');                 // every group then shown, shut
+      pressIn(c, id, 'Collapse all');                 // every group then shown, shut
       expect(openOnes(c, id)).toEqual([]);
       typeText('guild');
       expect(openOnes(c, id)).toEqual([]);
-      pressIn(c, id, 'Expand All');                   // every group then shown, open
+      pressIn(c, id, 'Expand all');                   // every group then shown, open
       expect(shutOnes(c, id)).toEqual([]);
       click(headNamed(c, id, second.name));
       typeText('guil');
@@ -361,21 +361,21 @@ describe('commit 4, point (8) and ruling (A): a person\'s hand wins while the te
     const c = drawSection();
     click(headOf(c, 'institutions')); click(headOf(c, 'services'));
     expect(openOnes(c, 'institutions')).toEqual([]);
-    pressIn(c, 'institutions', 'Expand All');         // today: opens nothing before a Collapse All
+    pressIn(c, 'institutions', 'Expand all');         // today: opens nothing before a Collapse All
     expect(openOnes(c, 'institutions')).toEqual([]);
-    pressIn(c, 'institutions', 'Collapse All');
-    pressIn(c, 'institutions', 'Expand All');
+    pressIn(c, 'institutions', 'Collapse all');
+    pressIn(c, 'institutions', 'Expand all');
     expect(shutOnes(c, 'institutions')).toEqual([]);
     const [a] = groupsOf(c, 'institutions');
     click(a.head);
     expect(shutOnes(c, 'institutions')).toEqual([a.name]);
-    pressIn(c, 'institutions', 'Collapse All');
+    pressIn(c, 'institutions', 'Collapse all');
     expect(openOnes(c, 'institutions')).toEqual([]);
     click(headNamed(c, 'institutions', a.name));      // a header still opens its own section after Collapse All
     expect(openOnes(c, 'institutions')).toEqual([a.name]);
-    pressIn(c, 'services', 'Expand All');
+    pressIn(c, 'services', 'Expand all');
     expect(shutOnes(c, 'services')).toEqual([]);
-    pressIn(c, 'services', 'Collapse All');
+    pressIn(c, 'services', 'Collapse all');
     expect(openOnes(c, 'services')).toEqual([]);
   });
 });
@@ -400,7 +400,7 @@ describe('commit 4, point (9) and ruling (C): clearing the text returns every gr
       expect(groupsOf(c, id).map((g) => g.name)).toEqual(matched[id]);   // the text's groups; `miss` is hidden by it
       click(headNamed(c, id, picks[id].hit));
       expect(openMap(c, id)[picks[id].hit]).toBe(false);
-      pressIn(c, id, 'Collapse All');
+      pressIn(c, id, 'Collapse all');
     }
     clearText();
     expect(Object.fromEntries(GROUPED.map((id) => [id, openMap(c, id)]))).toEqual(before);
@@ -414,7 +414,7 @@ describe('commit 4, points (10) and (12): a group the search opens is no one\'s 
     const c = drawSection();
     const drawn = vi.mocked(track).mock.calls.length;   // the form's own mount call stands before any text
     typeText('guild');
-    for (const id of GROUPED) { click(groupsOf(c, id)[0].head); pressIn(c, id, 'Collapse All'); pressIn(c, id, 'Expand All'); }
+    for (const id of GROUPED) { click(groupsOf(c, id)[0].head); pressIn(c, id, 'Collapse all'); pressIn(c, id, 'Expand all'); }
     clearText();
     expect(vi.mocked(track).mock.calls.slice(drawn)).toEqual([]);
   });
@@ -425,7 +425,7 @@ describe('commit 4, points (10) and (12): a group the search opens is no one\'s 
     const k0 = storageNow(), s0 = state();
     expect(k0.map((s) => s[STORAGE_SEED[0]])).toEqual([STORAGE_SEED[1], STORAGE_SEED[1]]);
     typeText('guild');
-    for (const id of GROUPED) { click(groupsOf(c, id)[0].head); pressIn(c, id, 'Collapse All'); pressIn(c, id, 'Expand All'); }
+    for (const id of GROUPED) { click(groupsOf(c, id)[0].head); pressIn(c, id, 'Collapse all'); pressIn(c, id, 'Expand all'); }
     typeText('zzqx'); clearText();
     expect(storageNow()).toEqual(k0);
     expect(state()).toBe(s0);
@@ -476,16 +476,16 @@ describe('SITE-PAGE CREATE Q, cure (a): the return holds however the fold was sh
 // The panel's filter and the text together, in the line's three forms. A fold is opened by the search wherever the text
 // matches a row of it with its filter at "All", and shut by the search only where it matches none there: a fold whose
 // pressed filter hides every match stands open, its filters in view with the pressed one marked.
-const shownRows = (c, id) => { pressIn(c, id, 'Expand All'); return rowsOf(id, foldOf(c, id)).length; };
+const shownRows = (c, id) => { pressIn(c, id, 'Expand all'); return rowsOf(id, foldOf(c, id)).length; };
 const firstRows = (c, id) => [...foldOf(c, id).querySelectorAll(id === 'services' ? '.svc-card-row' : id === 'trade' ? '.cr-good' : '[role="button"][title]')]
-  .filter((r) => !/^(Required|Out of tier)/.test(r.getAttribute('title') || ''));   // required and out-of-tier houses cycle otherwise
+  .filter((r) => !/^(Required|From another size)/.test(r.getAttribute('title') || ''));   // required and out-of-tier houses cycle otherwise
 describe('SITE-PAGE CREATE Q, cure (c): the count is of what the fold shows; a filter never shuts the fold', () => {
   for (const id of FOLDS) {
     test(`${LABEL[id]}: "guild", one row forced and one excluded: under each filter the line equals the rows shown`, () => {
       const c = drawSection();
       typeText('guild');
       expect(isOpen(c, id)).toBe(true);
-      pressIn(c, id, 'Expand All');
+      pressIn(c, id, 'Expand all');
       click(firstRows(c, id)[0]);                                  // forced
       const second = firstRows(c, id)[1];
       click(second); click(second);                                // excluded
@@ -515,12 +515,12 @@ describe('SITE-PAGE CREATE Q, cure (c): the count is of what the fold shows; a f
 });
 
 // ---- SITE-PAGE CREATE R, cure (k) (the owner's word, E-48 point 3): THE THREE BULK BUTTONS ACT ON WHAT THE PANEL SHOWS ----
-// Where a panel's list is narrowed, by the text, by a filter other than "All", or by both, "Force All", "Reset" and
-// "Exclude All" act on the rows the panel then shows and on no other row, a row in a shut group counting as shown, and
-// read "Force Shown", "Reset Shown" and "Exclude Shown"; at rest they act on the whole list as before, in their own words.
+// Where a panel's list is narrowed, by the text, by a filter other than "All", or by both, "Force all", "Reset" and
+// "Exclude all" act on the rows the panel then shows and on no other row, a row in a shut group counting as shown, and
+// read "Force shown", "Clear shown" and "Exclude shown"; at rest they act on the whole list as before, in their own words.
 // Each press below starts from rows whose state differs from the press's, so every row it may change does change: the
 // rows it changed are then exactly the rows shown (a required house, which no bulk button changes, is not counted).
-const BULK = { whole: ['Force All', 'Reset', 'Exclude All'], shown: ['Force Shown', 'Reset Shown', 'Exclude Shown'] };
+const BULK = { whole: ['Force all', 'Clear', 'Exclude all'], shown: ['Force shown', 'Clear shown', 'Exclude shown'] };
 const stripWords = (c, id) => [...BULK.whole, ...BULK.shown]
   .filter((n) => within(foldOf(c, id)).queryAllByRole('button', { name: n }).length > 0);
 const pill = (c, id, word) => click(within(foldOf(c, id)).getAllByRole('button').find((b) => b.textContent.startsWith(`${word} (`)));
@@ -555,62 +555,62 @@ describe('SITE-PAGE CREATE R, cure (k): the three bulk buttons act on what the p
       click(headOf(c, id));
       expect(stripWords(c, id)).toEqual(BULK.whole);
       const want = PIN.texts[''][id].bulk;
-      pressIn(c, id, 'Force All'); expect(bagSize(BAG[id])).toBe(want.forceAll);
-      pressIn(c, id, 'Reset'); expect(bagSize(BAG[id])).toBe(want.afterReset);
-      pressIn(c, id, 'Exclude All'); expect(bagSize(BAG[id])).toBe(want.excludeAll);
+      pressIn(c, id, 'Force all'); expect(bagSize(BAG[id])).toBe(want.forceAll);
+      pressIn(c, id, 'Clear'); expect(bagSize(BAG[id])).toBe(want.afterReset);
+      pressIn(c, id, 'Exclude all'); expect(bagSize(BAG[id])).toBe(want.excludeAll);
     });
     test(`${LABEL[id]}: under a text, each button changes exactly the rows that match`, () => {
       const c = drawSection();
       click(headOf(c, id));
-      pressIn(c, id, 'Exclude All');                                // every row excluded: a row outside the text stays so
+      pressIn(c, id, 'Exclude all');                                // every row excluded: a row outside the text stays so
       typeText('guild');
       expect(stripWords(c, id)).toEqual(BULK.shown);
       const shown = namesShown(c, id);
       expect(shown.length).toBeGreaterThan(0);
-      expect(pressChanged(c, id, 'Force Shown')).toEqual(shown);
-      expect(pressChanged(c, id, 'Reset Shown')).toEqual(shown);
-      expect(pressChanged(c, id, 'Exclude Shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Force shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Clear shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Exclude shown')).toEqual(shown);
       clearText();
       expect(stripWords(c, id)).toEqual(BULK.whole);
     });
     test(`${LABEL[id]}: under a filter, each button changes exactly the rows the filter shows`, () => {
       const c = drawSection();
       click(headOf(c, id));
-      const guildForced = () => { typeText('guild'); pressIn(c, id, 'Force Shown'); clearText(); };
-      pressIn(c, id, 'Exclude All');
+      const guildForced = () => { typeText('guild'); pressIn(c, id, 'Force shown'); clearText(); };
+      pressIn(c, id, 'Exclude all');
       guildForced();
       pill(c, id, 'Forced');
       expect(stripWords(c, id)).toEqual(BULK.shown);
       let shown = namesShown(c, id);
       expect(shown.length).toBeGreaterThan(0);
-      expect(pressChanged(c, id, 'Exclude Shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Exclude shown')).toEqual(shown);
       pressIn(c, id, 'All');
       guildForced();
       pill(c, id, 'Forced');
-      expect(pressChanged(c, id, 'Reset Shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Clear shown')).toEqual(shown);
       pill(c, id, 'Excluded');
       shown = namesShown(c, id);
       expect(shown.length).toBeGreaterThan(0);
-      expect(pressChanged(c, id, 'Force Shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Force shown')).toEqual(shown);
       pressIn(c, id, 'All');
       expect(stripWords(c, id)).toEqual(BULK.whole);
     });
     test(`${LABEL[id]}: under a text and a filter, each button changes exactly the rows both show`, () => {
       const c = drawSection();
       click(headOf(c, id));
-      pressIn(c, id, 'Exclude All');
+      pressIn(c, id, 'Exclude all');
       pill(c, id, 'Excluded');
       typeText('guild');
       expect(stripWords(c, id)).toEqual(BULK.shown);
       const shown = namesShown(c, id);
       expect(shown.length).toBeGreaterThan(0);
-      expect(pressChanged(c, id, 'Force Shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Force shown')).toEqual(shown);
       pill(c, id, 'Forced');
       expect(namesShown(c, id)).toEqual(shown);
-      expect(pressChanged(c, id, 'Exclude Shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Exclude shown')).toEqual(shown);
       pill(c, id, 'Excluded');
       expect(namesShown(c, id)).toEqual(shown);
-      expect(pressChanged(c, id, 'Reset Shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Clear shown')).toEqual(shown);
     });
   }
 });
@@ -665,7 +665,7 @@ describe('SITE-PAGE CREATE R, cures (f) and (j): spaces at the ends, a run of sp
       const c = drawSection();
       typeText(id === 'trade' ? 'goods manufactured' : 'guild s');
       expect(isOpen(c, id)).toBe(true);
-      pressIn(c, id, 'Expand All');
+      pressIn(c, id, 'Expand all');
       click(firstRows(c, id)[0]);                                  // forced
       const second = firstRows(c, id)[1];
       click(second); click(second);                                // excluded
@@ -737,7 +737,7 @@ describe('SITE-PAGE CREATE R, cures (g) and (l): the focus after a clear; Escape
 });
 
 // ---- SITE-PAGE CREATE S, cure (b) (E-42; START-SITE-PAGE-CREATE-Q.txt (b)): TRADE'S TWO LISTS ARE GROUPS ----
-// Under a text, "Export Goods" and "Import Goods" open where they hold a match (a good the list then shows), as every
+// Under a text, "Exports" and "Imports" open where they hold a match (a good the list then shows), as every
 // other group does: a person's hand (a press, Expand All, Collapse All) wins while the text stands, and emptying the text
 // returns each list as it was left. That they open after the key's paint is held in a browser
 // (e2e/create-search-echo.spec.js): jsdom flushes deferred work inside `act`.
@@ -746,7 +746,7 @@ describe('SITE-PAGE CREATE S, cure (b): Trade\'s two lists are groups', () => {
   test('a text opens both lists where they hold a match; the hand holds while it stands; the clear returns them as left', () => {
     const c = drawSection();
     click(headOf(c, 'trade'));
-    click(listHead(c, 0));                                        // "Export Goods" opened by hand, "Import Goods" shut
+    click(listHead(c, 0));                                        // "Exports" opened by hand, "Imports" shut
     expect(tradeLists(c)).toEqual([true, false]);
     typeText('guild');
     expect(actionsOf(c, 'trade')).toBe('2 matches');
@@ -754,10 +754,10 @@ describe('SITE-PAGE CREATE S, cure (b): Trade\'s two lists are groups', () => {
     click(listHead(c, 1));                                        // shut by hand while the text stands
     typeText('guil');
     expect(tradeLists(c)).toEqual([true, false]);                 // the hand holds as the text changes
-    pressIn(c, 'trade', 'Collapse All');
+    pressIn(c, 'trade', 'Collapse all');
     typeText('guild');
     expect(tradeLists(c)).toEqual([false, false]);
-    pressIn(c, 'trade', 'Expand All');
+    pressIn(c, 'trade', 'Expand all');
     expect(tradeLists(c)).toEqual([true, true]);
     click(listHead(c, 1));                                        // shut by hand again, so a remembered hand would show
     expect(tradeLists(c)).toEqual([true, false]);
@@ -785,7 +785,7 @@ describe('SITE-PAGE CREATE S, cure (b): Trade\'s two lists are groups', () => {
 
 // ---- SITE-PAGE CREATE S, cure (m) (the owner's word, E-48 point 5; the chair's ruling on its measure, E-71) ----
 // A SCREEN READER IS TOLD WHAT THE EYE IS SHOWN. (i) Every head that opens a list says whether it is open (aria-expanded):
-// Institutions' categories, Available Services' houses, Trade's two lists. (ii) Once the text has stood unchanged for
+// Institutions' categories, Services' houses, Trade's two lists. (ii) Once the text has stood unchanged for
 // half a second, one polite region that no eye sees says each fold's name with its count line, in the folds' order, in
 // the page's own words; emptied when the text changes or is emptied, never written on a key.
 const regionOf = (c) => c.querySelector('section[aria-labelledby="cr-constraints"] [aria-live="polite"]');
@@ -810,7 +810,7 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
     typeText('guild');                                            // every group the text opens says so
     expect(Object.values(heads(c)).flat().filter(([, state]) => state === 'true').length).toBeGreaterThan(20);
     expect(misstated(c)).toEqual([]);
-    pressIn(c, 'institutions', 'Collapse All');
+    pressIn(c, 'institutions', 'Collapse all');
     expect(misstated(c)).toEqual([]);
   });
   test('(ii) the counts, once the typing rests: two folds and none, in the page\'s words; nothing before the pause', () => {
@@ -830,7 +830,7 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
       rest(499);
       expect(region.textContent).toBe('');
       rest(1);
-      expect(region.textContent).toBe('Institutions: 8 matches. Available Services: 9 matches. Trade Dynamics: No matches.');
+      expect(region.textContent).toBe('Institutions: 8 matches. Services: 9 matches. Exports and imports: No matches.');
       expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['8 matches', '9 matches', 'No matches']);   // the lines' own words
       typeText('grai'); typeText('grain');                        // back to the text that rested, at once: not on the key
       expect(region.textContent).toBe('');
@@ -839,10 +839,10 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
       typeText('zzqx');
       expect(region.textContent).toBe('');                        // the text changed: emptied, not written
       rest(500);
-      expect(region.textContent).toBe('Institutions: No matches. Available Services: No matches. Trade Dynamics: No matches.');
+      expect(region.textContent).toBe('Institutions: No matches. Services: No matches. Exports and imports: No matches.');
       const one = PIN.texts[''].trade.rows.find((g) => PIN.texts[''].trade.rows.filter((x) => x.toLowerCase().includes(g.toLowerCase())).length === 1);
       typeText(one); rest(500);
-      expect(region.textContent).toMatch(/Trade Dynamics: 1 match\.$/);
+      expect(region.textContent).toMatch(/Exports and imports: 1 match\.$/);
       clearText();
       expect(regionOf(c)).toBeNull();                             // gone with the text
       rest(1000);
@@ -861,7 +861,7 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
 // Held in a browser, in the frame of the first letter (e2e/create-search-echo.spec.js (3)). Here, what it does not reach:
 // a list of Trade's that stood open but holds no match under the text (the filter hides every one) is not held open.
 describe('SITE-PAGE CREATE S, cure (d): an open group is held only where it holds a match', () => {
-  test('Trade: "Export Goods" opened by hand, a filter that hides every match, a text: both lists shut', () => {
+  test('Trade: "Exports" opened by hand, a filter that hides every match, a text: both lists shut', () => {
     const c = drawSection();
     click(headOf(c, 'trade'));
     click(listHead(c, 0));

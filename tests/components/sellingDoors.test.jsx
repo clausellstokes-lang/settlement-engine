@@ -80,13 +80,13 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
   test('door closed: every closed bullet and pitch line wears the mark; the open ones do not', () => {
     render(<Plan />);
     expect(markedLines()).toEqual([
-      'The self-ending war layer + the living pantheon',
+      'Wars that resolve themselves, and a living pantheon',
     ]);
     expect(screen.getByText('Import settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
     cleanup();
     render(<Plan simulationVariant />);
     expect(markedLines()).toEqual([
-      'Generate a town in seconds, then run the region for years.',
+      'Forge a settlement, then run the region for years.',
       'Wars that resolve themselves: sieges, coalitions, conquest',
       'The living pantheon: deities contest converts and rise',
       'A chronicle that writes itself',
@@ -182,7 +182,7 @@ describe("row 34 — the visitor's teaser (AnonTierTeaser.jsx)", () => {
     render(<AnonTierTeaser onSignIn={() => {}} />);
     expect(markedLines().map((l) => l.replace(/^·\s*/, ''))).toEqual([
       'Advance time and run the region for years',
-      'The self-ending war layer + the living pantheon',
+      'Wars that resolve themselves, and a living pantheon',
     ]);
   });
   test('doors opened by the double: no mark', () => {

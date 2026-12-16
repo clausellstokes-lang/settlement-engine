@@ -187,9 +187,9 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
   // (createForms.css); its state told by its word AND its weight (forced, cross-tier:
   // heavy) or its strike (excluded, overridden), never by a stripe, a hue or a ground.
   // "Required" is told by its word, as a service's "Allow" is.
-  const labelText = reqOverridden                  ? '✕ Overridden'
+  const labelText = reqOverridden                  ? '✕ Required, excluded'
     : def.required && !reqOverridden               ? 'Required'
-    : req && isOutOfTier                           ? 'Cross-tier'
+    : req && isOutOfTier                           ? 'From another size'
     : req                                          ? 'Forced'
     : isExcluded                                   ? 'Excluded'
     : null;
@@ -234,10 +234,10 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
       onFocus={(e) => { e.currentTarget.style.outline = `2px solid ${gold}`; e.currentTarget.style.outlineOffset = '2px'; }}
       onBlur={(e) => { e.currentTarget.style.outline = 'none'; }}
       title={
-        reqOverridden           ? 'Force-excluded. Click to restore'
-        : isOutOfTier && !req   ? 'Out of tier'
-        : isOutOfTier && req    ? 'Forced across tiers'
-        : def.required          ? 'Required. Click to force-exclude'
+        reqOverridden           ? 'Excluded. Press to allow'
+        : isOutOfTier && !req   ? 'From another size'
+        : isOutOfTier && req    ? 'Forced from another size'
+        : def.required          ? 'Required. Press to exclude'
         : def.desc
       }
     >
@@ -250,7 +250,7 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
             </span>
           )}
           {def.exclusiveGroup && !def.required && (
-            <span className="cr-good-meta">excl.</span>
+            <span className="cr-good-meta">one of a set</span>
           )}
           {/* the word stands on the name's line, at its right, before the description, as the card printed it */}
           {labelText && <span className="cr-good-state">{labelText}</span>}
@@ -314,7 +314,7 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
         </span>
         {forceCount > 0 && <span className="cr-goods-strong">{forceCount} forced</span>}
         {excludeCount > 0 && <span className="cr-goods-strong">{excludeCount} excluded</span>}
-        {overrideCount > 0 && <span className="cr-goods-strong">{overrideCount} req. overridden</span>}
+        {overrideCount > 0 && <span className="cr-goods-strong">{overrideCount} required but excluded</span>}
         <span>{Object.keys(institutions).length - forceCount - excludeCount} allowed</span>
         <span>{isCollapsed ? '▲' : '▼'}</span>
       </Button>
@@ -414,7 +414,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   );
 
   if (!catalog || categories.length === 0) {
-    return <div style={{ padding: 16, color: body, fontSize: FS.sm }}>No catalog for this tier.</div>;
+    return <div style={{ padding: 16, color: body, fontSize: FS.sm }}>No institutions at this size.</div>;
   }
 
   return (

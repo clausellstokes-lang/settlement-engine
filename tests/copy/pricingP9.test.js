@@ -39,10 +39,9 @@ describe('no size as premium — simulation-led pricing variant', () => {
     expect(tagline).not.toMatch(SIZE_AS_PREMIUM);
   });
 
-  it('the variant page subtitle is the simulation thesis (no size)', () => {
-    const sub = t('pricing.variant.pageSubtitle');
-    expect(sub.toLowerCase()).toContain('region');
-    expect(sub).not.toMatch(SIZE_AS_PREMIUM);
+  it('the pricing page prints no deck under either flag (STRICT B row 5, the chair\'s ruling of 06:52 UTC 2026-12-16)', () => {
+    expect(tx('pricing.variant.pageSubtitle')).toBeFalsy();
+    expect(tx('pricing.pageSubtitle')).toBeFalsy();
   });
 
   it('the CURRENT (non-variant) Cartographer features also drop "capital size"', () => {

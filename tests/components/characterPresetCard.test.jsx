@@ -121,7 +121,7 @@ describe('active-chip derivation — the three states', () => {
 describe('CharacterPresetCard — applies the patch', () => {
   it('clicking a character writes its archetypePatch via updateConfig', () => {
     render(<CharacterPresetCard advanced />);
-    fireEvent.click(screen.getByText('Devout Community'));
+    fireEvent.click(screen.getByText('Devout community'));
     expect(updateConfig).toHaveBeenCalledWith(archetypePatch('theocracy'));
     // Picking a character leaves random-slider mode (so the shape takes effect)
     // and clears any explicit-Custom intent so the chosen chip lights up.
@@ -186,7 +186,7 @@ describe('CharacterPresetCard — Basic vs Advanced surface', () => {
     expect(screen.queryByRole('button', { name: /Random/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /Custom/ })).toBeNull();
     // Archetype chips still present.
-    expect(screen.getByText('Devout Community')).toBeTruthy();
+    expect(screen.getByText('Devout community')).toBeTruthy();
   });
 
   it('hides the Magic slider when magic does not exist in the world', () => {

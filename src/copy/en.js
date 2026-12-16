@@ -72,11 +72,11 @@ export const en = Object.freeze({
     // draft is persisted device-locally while nobody is signed in, so a refresh or
     // a later visit in the same browser finds it (store/persistProjection.js). The
     // sibling `note` below carries the sign-in step, so this line does not have to.
-    ctaSubline: 'No account needed. Your first dossier stays in this browser.',
-    note:       'Without an account, settlements are capped at town size.',
+    ctaSubline: 'No account needed. Your draft stays in this browser.',
+    note:       'Every size opens when you sign in.',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
-      headline:     'The town is simulated, so each piece explains the others.',
+      headline:     'Forge a settlement',
       ctaTemplate:  'Forge a {tier}',
       // ⛔ THE ANON ALLOWANCE IS TWO BUCKETS, NOT THREE INTERCHANGEABLE RUNS.
       // lib/anonGenCounter.js splits it into DEFAULT_DAILY_FULL_CAP (1 full
@@ -99,7 +99,7 @@ export const en = Object.freeze({
       // them, and no number is written into a sentence.
       subline:          '{full} free {settlements} today, plus {rerolls} {rerollWord}',
       sublineNoRerolls: '{full} free {settlements} today',
-      sublineRerolls:   'Rerolls left today: {rerolls}',
+      sublineRerolls:   'Forge again: {rerolls} left today',
       settlementOne:    'settlement',
       settlementMany:   'settlements',
       rerollOne:        'reroll',
@@ -173,13 +173,13 @@ export const en = Object.freeze({
     // cluster 1). Figures come from data/constants POPULATION_RANGES at render;
     // no number is ever spelled here (the copy law).
     gauge: {
-      label:    'Settlement size',
+      label:    'Size',
       souls:    'souls',
       capMemo:  'The lighter sizes open with a free account.',
     },
     // Clerk's-note rubric heads (Deep Craft cluster 1 — the apparatus voice).
     notes: {
-      errorRubric: 'Generation failed',
+      errorRubric: 'Forging failed',
     },
     // Mode selector (migrated from copy/strings.js `generate.*`). One verb per
     // action class: Forge (first generation) / Reforge (regenerate). "Draft" is
@@ -529,7 +529,7 @@ export const en = Object.freeze({
     // mistyped it or whether the link they followed has rotted.
     pageNotFound: {
       rubric: 'No such page',
-      body:   'There is no page at {path}. The address may be mistyped, or the link may have gone stale.',
+      body:   'There is no page at {path}.',
     },
     // ── THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2; a block of its own, so it can
     // be struck whole). The engine service refuses an account that is not active with its own
@@ -565,20 +565,19 @@ export const en = Object.freeze({
   // ── Pricing ───────────────────────────────────────────────────────────────
   pricing: {
     pageTitle:    'Pricing',
-    pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
     tiers: {
       heading:     'Plans',
       wanderer: {
         name:        'Wanderer',
         priceLabel:  'Free',
-        tagline:     'For the curious DM trying things out.',
+        tagline:     'For a DM trying it out.',
         cta:         'Forge a settlement',
         // Size is FREE: a free account generates ANY size up to metropolis
         // (anon visitors cap at town — signing up is what unlocks full size).
         features: [
           'Forge any size, from thorpe to metropolis',
           '3 saved settlements',
-          'Share your settlements to the community Gallery',
+          'Share settlements to the Gallery',
           'Keep any dossier’s PDF for $2.99, yours to re-download',
           'Pay-per-use narrative refinement (credit packs)',
         ],
@@ -587,15 +586,15 @@ export const en = Object.freeze({
         name:        'Cartographer',
         priceLabel:  '$5.99',
         priceSub:    'per month',
-        tagline:     'For the DM running a campaign.',
+        tagline:     'For a DM running a campaign.',
         cta:         'Subscribe',
         // NOTE: size is FREE (free accounts reach metropolis), so "capital size"
         // is no longer a premium bullet. The premium product is the living
         // SIMULATION; storage/saves stays as a secondary bullet.
         features: [
           'Advance time and run the region for years',
-          'Campaigns: link settlements into one living world',
-          'The self-ending war layer + the living pantheon',
+          'Campaigns: link settlements into one Realm',
+          'Wars that resolve themselves, and a living pantheon',
           'Custom content',
           'Import settlements from the Gallery',
           'Unlimited saves',
@@ -664,7 +663,6 @@ export const en = Object.freeze({
     // storage/saves line stays present but as a SECONDARY bullet. The
     // Wanderer variant explicitly states full-size generation is free.
     variant: {
-      pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
       tiers: {
         wanderer: {
           tagline:  'For a DM trying it out.',
@@ -677,7 +675,7 @@ export const en = Object.freeze({
           ],
         },
         cartographer: {
-          tagline:  'Generate a town in seconds, then run the region for years.',
+          tagline:  'Forge a settlement, then run the region for years.',
           features: [
             'Advance time and the region runs for years',
             'Wars that resolve themselves: sieges, coalitions, conquest',
@@ -832,28 +830,28 @@ export const en = Object.freeze({
     // (glossaryRef) lives in the registry so the lifeline link cannot drift.
     compendium: {
       tradeRoute: {
-        title: 'Trade Route',
-        body: 'How goods, news, and trouble move through the settlement. A crossroads brings variety, a river brings food, and an isolated place has thin services and deep secrets.',
+        title: 'Trade route',
+        body: 'Set how goods, news and trouble move through the settlement. A crossroads brings variety, a river brings food, and an isolated place has thin services and deep secrets.',
       },
       terrain: {
         title: 'Terrain',
-        body: 'What the settlement can produce, defend, and rely on. Coastal towns import grain; mountain holds export stone.',
+        body: 'Set what the settlement can produce, defend and rely on. A coastal settlement imports grain; a mountain hold exports stone.',
       },
       culture: {
         title: 'Cultural tradition',
-        body: 'The people’s names, the words for institutions and offices, and the look of the place.',
+        body: 'Set the people’s names, the words for institutions and offices, and the look of the place.',
       },
       monsterThreat: {
-        title: 'Regional Threat',
-        body: 'In a Safe Heartland monsters are rumor; on an Active Frontier patrols are out. In an Embattled Region the militia is the most important institution and people lock their doors at dusk.',
+        title: 'Regional threat',
+        body: 'Set how near the monsters are. In a safe heartland they are rumors; on an active frontier patrols are out; in an embattled region the militia matters most and doors are locked at dusk.',
       },
       magicLevel: {
-        title: 'Magic in the World?',
+        title: 'Magic in the world?',
         body: 'Yes: magic shapes which institutions stand and who lives there. No: a historical settlement with no magic.',
       },
       tier: {
         title: 'Size',
-        body: 'From Thorpe to Metropolis. A larger settlement holds more institutions, more people and more districts, and meets different troubles.',
+        body: 'Set how many people live here. A larger settlement holds more institutions and districts, and meets other troubles.',
       },
     },
     // ── The Surveyor's-notes register (W-GUIDE-2, §4) ─────────────────────
@@ -1090,7 +1088,7 @@ export const en = Object.freeze({
     saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
     libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
     loadFailed:   'Couldn’t load that dossier. Refresh and try again.',
-    generateFail: 'That settlement could not be made. Try again.',
+    generateFail: 'That settlement could not be forged. Try again.',
     aiUnavailable: 'Narrative refinement is unavailable. Try again later.',
     // Vision V-H (R-23): user-facing failure copy routed off component literals
     // into the register, so failures speak in one voice and the i18n door stays open.
@@ -1510,16 +1508,16 @@ export const en = Object.freeze({
   // Marketing-facing translations of the actual pipeline step names.
   // Theatrical by design — the user sees engine work, not function names.
   pipelineSteps: {
-    resolveResources:       'reading the land…',
-    resolveStress:          'reading the pressure…',
-    resolveNeighbour:       'binding neighbours…',
-    assembleInstitutions:   'founding the institutions…',
-    generateEconomy:        'building the market…',
-    generatePower:          'naming the powers…',
-    factionCorrelationPass: 'finding alliances…',
-    generatePopulation:     'casting the people…',
-    generateNarratives:     'knotting hooks…',
-    assembleSettlement:     'assembling the dossier…',
+    resolveResources:       'Reading the land…',
+    resolveStress:          'Reading the pressure…',
+    resolveNeighbour:       'Binding neighbors…',
+    assembleInstitutions:   'Founding the institutions…',
+    generateEconomy:        'Building the market…',
+    generatePower:          'Naming the powers…',
+    factionCorrelationPass: 'Finding alliances…',
+    generatePopulation:     'Casting the people…',
+    generateNarratives:     'Knotting hooks…',
+    assembleSettlement:     'Assembling the dossier…',
   },
 
   // ── Dossier surfaces (P102 / D-1, D-3) ───────────────────────────────────

@@ -29,12 +29,12 @@ test.describe('"CHANGE SETTINGS" ON A MADE DRAFT (S4 (i), ruling (A))', () => {
     await page.goto('/create');
     await page.getByRole('button', { name: /^Basic/ }).click();
     // THE SETTINGS: an archetype, a size, a name
-    await page.getByRole('button', { name: 'Mining Colony', exact: true }).click();
+    await page.getByRole('button', { name: 'Mining colony', exact: true }).click();
     const size = page.getByRole('combobox', { name: 'Size' });
     const sizeValue = await size.evaluate((s) => [...s.options].find((o) => /^Town/.test(o.textContent)).value);
     await size.selectOption(sizeValue);
-    await page.getByRole('textbox', { name: /^Settlement Name/ }).fill('Hollowmere');
-    await page.getByRole('button', { name: /Forge a draft/ }).click();
+    await page.getByRole('textbox', { name: /^Name$/ }).fill('Hollowmere');
+    await page.getByRole('button', { name: /Forge a settlement/ }).click();
     await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
     const lines = await linesOf(page);
     const at = lines.indexOf('Change settings');
@@ -51,11 +51,11 @@ test.describe('"CHANGE SETTINGS" ON A MADE DRAFT (S4 (i), ruling (A))', () => {
     await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft')).toHaveCount(1);
     await dialog.getByRole('button', { name: 'Discard and go back' }).click();
     // THE FORM STANDS, ITS SETTINGS KEPT; THE DRAFT GONE
-    await expect(page.getByRole('button', { name: /Forge a draft/ })).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole('button', { name: /Forge a settlement/ })).toBeVisible({ timeout: 10_000 });
     await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Mining Colony', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'Mining colony', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(size).toHaveValue(sizeValue);
-    await expect(page.getByRole('textbox', { name: /^Settlement Name/ })).toHaveValue('Hollowmere');
+    await expect(page.getByRole('textbox', { name: /^Name$/ })).toHaveValue('Hollowmere');
   });
 
   test('a draft made by the landing\'s instant forge: no "Change settings" line; "Start over" the one way back, unchanged', async ({ page }) => {
