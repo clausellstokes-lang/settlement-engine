@@ -56,6 +56,7 @@
  * conversation's first reply, never a control.
  */
 
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { useRef, useState } from 'react';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';

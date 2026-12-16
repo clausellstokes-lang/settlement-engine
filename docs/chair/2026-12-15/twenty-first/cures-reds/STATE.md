@@ -265,6 +265,28 @@ third merge): the phone's paper's sides begin `above` (9) rows higher and its co
 desk's. The case still computed the phone by the old drawing (the noise 586 tall, the cut from row 117). RE-AIMED to the
 generator's recipe on both faces (the noise 595 tall, the cut from row 0); the generator's own `--check` green; 55 of 55.
 
+### (2) THE RENDER-BLOCKING CSS UNDER ITS BUDGET. BUILT: 22,742 -> 19,762 B (budget 19,800)
+
+THE CAUSE OF THE REST: the third merge's 5.7 KB is LINK REACH 1's section of `styles/a11y.css` (the link's sign), another
+seat's section of a shared sheet: not touched. THE METHOD, unit 6's: rules of `src/index.css` that no module of the first page
+prints and no prerendered page prints (the built HTML searched for each) moved whole and in their order to
+`src/styles/siteLate.css`, imported by the lazy modules that print them. MOVED: the landing's scrollable welcome (the hero and
+closer scene scrims, the cream, the cue and its keyframes, the journey's legs, the brief's fade; `.hero-dark` stays, a
+first-page module prints it), Create's mode card, the readability helpers and the proof pair, the one door and the small-cap
+line, and `.tab-strip`'s scrollbar and `.output-tab-btn` (printed by no module today: moved, not deleted). IMPORTERS:
+`HomeLanding.jsx`, `home/LandingBelowFold.jsx`, `home/LandingArtifacts.jsx`, `generate/ModeSelector.jsx`,
+`gallery/GalleryTopbar.jsx`, `AiAnalystPanel.jsx`, `InterviewPanel.jsx`, `surveyor/SurveyorDoor.jsx`,
+`surveyor/SurveyorWorkshop.jsx`, `surveyor/surveyorPanelKit.jsx` (`SurveyorTextIntentShell.jsx`, guarded by an exact
+allowlist of its imports, takes none: its one importer, the door, carries the sheet). THE CASCADE: the door's tab carries a
+class of its own, so the shared Button never draws it as a blot (no tie with `blot.css`); `surveyorChat.css` outranks the
+base door rule by doubled selectors in any order. THE PICTURES (the same nine routes, desk and phone, the built preview,
+against the merged tree's): EQUAL TO THE PIXEL, 18 of 18. The door is drawn for a signed-in member alone, so no picture shows
+it (no account is signed in, by COMMON point 1); its rules moved unchanged. RE-AIMED, each to read the rule where it stands:
+`pinnedFooter` (the phones' 86vh of the landing hero in `siteLate.css`), `surveyorDoorPress` (the door's `translate`).
+`tests/build/firstPaintNonJs.test.js` 8 of 8 with `VERIFY_DIST=1`. RUNS: every test that names a printer or a moved class (51
+files) red only where the tip was red before the change (`createFirstScreen.guards` 12, `phoneChromeFloor` 3, `proseNumerics`
+2, `landingFixtureFreshness` 2); eslint clean.
+
 ## UNIT 7: THE SECOND MERGE'S OWN LIST. BUILT (nothing to change) (CURES REDS 2)
 
 - THE HERO'S SECOND BUTTON: no test or browser case pins it (every spec and test searched by its names); `homeLanding`

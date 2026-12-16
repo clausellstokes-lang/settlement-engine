@@ -1,0 +1,256 @@
+/* siteLate.css: THE LAZY PAGES' SHELL RULES, LOADED WITH THEIR PAGES (CURES REDS 2, the chair's unit (2) of 04:03 UTC on
+   2026-12-16). Rules of index.css that no module of the first page prints and no prerendered page prints, moved here whole
+   and in their order, so they leave the render-blocking sheet: the landing's scrollable welcome (its scene scrims, the cue,
+   the journey's legs, the brief's fade), Create's mode card, the readability helpers and the proof pair, the one door and
+   the small-cap line. Imported by each lazy module that prints one of these classes. */
+
+/* ── Scrollable Welcome page (HomeLanding + home/LandingBelowFold) ───────────
+   The painted-scene section scrims. Colors stay in CSS (no raw color leaks into
+   JS — visual-budget lint); the per-section scene URL is passed in from JS as
+   the --sf-scene custom property (a url(), not a color). Scrim alphas are the
+   landing spec §5 values. */
+
+/* Hero — dark linear ink scrim over the village scene. This is the ONLY layer
+   on the whole page with background-attachment: fixed (spec §8 perf). iOS
+   Safari ignores `fixed` and falls back to scroll, which degrades cleanly. */
+.sf-landing-hero {
+  background-image:
+    linear-gradient(rgba(20, 14, 5, 0.52), rgba(20, 14, 5, 0.7)),
+    var(--sf-scene, none);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 86vh;
+}
+
+/* THE LETTERBOX (desktop; owner orders 2026-09-16) overrides the rule above with an
+   inline min-height in src/components/HomeLanding.jsx (the lazy landing chunk), sized
+   to the gap between the header and the pinned footer's band. Phones keep 86vh. */
+
+/* Walk W1 (owner order 2026-07-21, item 10): every below-fold section card drops its
+   painted-scene / opaque-parchment background and adopts ONE translucent cream, so the
+   scrubbed growth film (WelcomeJourneyBackdrop, item 1) reads THROUGH behind every card.
+   Alpha 0.9 keeps INK/BODY text AA over the film's brightest frame while still letting
+   the settlement art show. The set-out (07) card is EXEMPT — it keeps its dark scene.
+   (Was `.sf-landing-scene-cream`: a cream scrim over per-section painted scenes; the
+   scenes were dropped for the film read-through, so this is now a flat translucent tone
+   applied to 01/02/03/04/06 alike.) */
+.sf-landing-scene-cream {
+  background-color: rgba(247, 240, 228, 0.9);
+}
+
+/* Closer 06 · Set out — dark scrim over the create scene, attachment scroll. */
+.sf-landing-scene-dark {
+  background-image:
+    linear-gradient(rgba(20, 14, 5, 0.66), rgba(20, 14, 5, 0.8)),
+    var(--sf-scene, none);
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  background-repeat: no-repeat;
+}
+
+/* Scroll cue (hero → #forge). The gentle bounce is decorative; the global
+   reduced-motion rule in styles/a11y.css collapses it (animation-duration:1ms),
+   and this explicit override kills it outright — spec §9/§10. */
+@keyframes sf-cue-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+.sf-landing-cue { animation: sf-cue-bounce 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sf-landing-cue { animation: none; }
+}
+
+/* 03 · The voice previously used `.sf-landing-voice` (#F7F0E4 opaque parchment).
+   Walk W1 item 10 retired that in favour of the shared translucent
+   `.sf-landing-scene-cream` so the growth film reads through it like every other
+   section; its hairline top/bottom borders stay set inline (BORDER token). */
+
+/* ── C2 THE WELCOME — the travel-and-stop film journey ────────────────────────
+   The `.leg` travel spacers sit between the stops. Scrolling through one scrubs
+   the growth film between two tiers (the microsite mechanic, marketing/website/
+   src/main.js); they are transparent so the fixed film backdrop (home/
+   WelcomeJourneyBackdrop) shows through, while the opaque stop sections present
+   over the frozen still. Desktop fine-pointer gets a full viewport of travel per
+   leg; touch / mobile / reduced-motion get the COMPRESSED stills journey (law
+   #4): 70vh, no scrub — the stills floor serves both from one code path. */
+.sf-welcome-leg {
+  height: 100vh;
+  pointer-events: none;
+}
+@media (hover: none), (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .sf-welcome-leg { height: 70vh; }
+}
+
+/* 02 · The brief — deliberate incompleteness (owner amendment W-L2/1): the
+   mini-dossier's final prose line fades out mid-thought, signalling the rest
+   lives in the dossier the visitor forges themselves. A text mask, not a color
+   (safe over any surface, no contrast trap for the fully-visible portion). */
+.sf-landing-prose-fade {
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, rgba(0, 0, 0, 0.15) 100%);
+  mask-image: linear-gradient(180deg, #000 55%, rgba(0, 0, 0, 0.15) 100%);
+}
+
+/* Scaled-down settlement scene behind a Create-page mode card. The image
+   URL comes from the --card-bg custom property; the overlay is heavier than
+   the page (card copy is dense) and lifts on the active card to reveal more
+   of the scene. */
+.mode-card-bg {
+  background-color: #FFFBF5;
+  background-image:
+    linear-gradient(rgba(247, 240, 228, 0.65), rgba(247, 240, 228, 0.72)),
+    var(--card-bg, none);
+  background-size: cover;
+  background-position: center;
+}
+.mode-card-bg.is-active {
+  background-image:
+    linear-gradient(rgba(247, 240, 228, 0.43), rgba(247, 240, 228, 0.50)),
+    var(--card-bg, none);
+}
+
+/* Readability helpers for intentional text-on-page moments. The page
+   painting is decorative; any standalone prose or control strip should
+   have a paper surface instead of relying on whatever part of the image
+   happens to sit behind it. */
+.sf-readable-surface {
+  background: rgba(255, 251, 245, 0.96);
+  border: 1px solid rgba(216, 192, 144, 0.78);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(27, 20, 8, 0.08);
+}
+
+.sf-readable-strip {
+  display: inline-block;
+  max-width: min(100%, 760px);
+  padding: 6px 12px;
+  background: rgba(255, 251, 245, 0.92);
+  border: 1px solid rgba(216, 192, 144, 0.72);
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(27, 20, 8, 0.06);
+}
+
+/* Anon-Create proof pair — the sample dossier and the region-wake replay sit
+   side by side on wider screens and stack on narrow ones, so the two demo
+   cards stop doubling the landing's vertical length. Each child keeps its own
+   max-width; the grid centres them within balanced columns. */
+.sf-proof-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+  justify-items: center;
+}
+@media (min-width: 768px) {
+  .sf-proof-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.sf-proof-pair > * {
+  width: 100%;
+}
+
+/* ── THE ONE DOOR (C13) — the left-edge Surveyor marginalia tab ─────────────
+ * The single AI entry marker (owner ruling 2026-07-18). Shape/elevation live
+ * here (not inline) because the deep-craft kill-list freezes the inline
+ * borderRadius/boxShadow/rgba( counts across src/components — a new floating
+ * surface carries its chrome as CSS. Colors ride the theme's AI register
+ * (src/design/tokens.js — the slate pair); the two hexes below mirror
+ * slate tokens and are commented at the definition site.
+ * The label is a hover/focus reveal flag ("no text until hover") — AT always
+ * hears the aria-label; :focus-visible reveals it for keyboard users too. */
+.sf-door-tab {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  /* Centred by `translate`, not `transform` (site defects B, P16b, measured 2026-12-06):
+     the shared press give (.oc-m-press:active, organic.css) sets `transform`, which
+     replaced this centring on mouse-down; the door dropped ~17 px under the pointer and
+     no click fired at desk width. `translate` composes with the press instead. */
+  translate: 0 -50%;
+  z-index: 60;
+  /* a slim marginalia tab, but never under the 44px hit floor */
+  min-width: 44px;
+  min-height: 96px;
+  padding: 0;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.18);
+}
+.sf-door-tab .sf-door-label {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translate(-6px, -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease-out, transform 140ms ease-out;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.sf-door-tab:hover .sf-door-label,
+.sf-door-tab:focus-visible .sf-door-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+/* While the slip is open the trigger stays mounted (so the focus trap can
+   restore focus to it on close) but is tucked under the panel and made inert —
+   visually identical to the previous unmount, with focus never orphaned. */
+.sf-door-tab--open {
+  left: 12px;
+  z-index: 59;
+  pointer-events: none;
+}
+/* P42 (2026-12-09): ON A PHONE THE TAB SHOWS ITS OWN WORDS. A phone has no hover, so the
+   flag above never showed there and the tab was an empty box. The phone condition is the
+   product's own (useIsMobile, below 640 px), set by the door as `sf-door-tab--phone`. The
+   label sits inside the tab, which grows to hold it. Tucked under the first-open chat it
+   takes no tap, so there it is not drawn. The desk's rules above are untouched.
+   FORM B (site defects J, 2026-12-14): at rest on the left edge the tab lay over a page's
+   own Back (every compendium section and entry, the gallery's hubs, a made settlement, a
+   saved one), and no place on that edge is free on every page at 360x640, 390x844 and
+   430x932 (the lane's map). So the tab hangs from the header's foot: its top where the
+   header's controls end (44 px), 150 px from the left, its box and its corners as the
+   Button draws them. There it meets no control of any page, and no page's control moves
+   for it. */
+.sf-door-tab.sf-door-tab--phone {
+  top: 44px;
+  left: 150px;
+  translate: none;
+}
+.sf-door-tab.sf-door-tab--phone .sf-door-label {
+  position: static;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.sf-door-tab.sf-door-tab--phone.sf-door-tab--open {
+  visibility: hidden; /* not opacity: the Button writes its opacity inline */
+}
+
+/* The door's prompt slip — docked at the tab's margin position. */
+.sf-door-panel {
+  position: fixed;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+/* The small-cap register line (draft slips, the door heading). */
+.sf-smallcap {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+}
+
+/* Moved too (no module prints either class today; kept, never deleted): */
+/* Tab strip hide scrollbar */
+.tab-strip::-webkit-scrollbar { display: none; }
+.output-tab-btn { -webkit-tap-highlight-color: transparent; }
