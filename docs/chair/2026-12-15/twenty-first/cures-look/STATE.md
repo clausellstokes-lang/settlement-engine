@@ -969,6 +969,12 @@ BUILT, through FoundingWorlds' `face="landing"` alone (Create's face is byte for
 between the columns (`.sf-home-listings`, siteLate.css), no frame or fill; their foot strips lose their fill and keep their hairline;
 "Forge your own X" stays sepia. Pictures: `h1-commons-{1440,768}-f.jpg`.
 
+## UNIT (h1)(g), THE CLOSER'S PLANS ON THE DARK
+
+BUILT. The plans stand on the dark with no plate and no frame (Surveyor's purple frame gone); light-gold hairlines
+(`--oc-field-entry` #D9B566) between them, Cartographer's at its left, Surveyor's at its top, keyed on the plan's own properties
+(`accent`, `aiWall`), not its name. "Forge your first settlement" stays the one gold. Pictures: `h1-closer-{1440,768}-g.jpg`.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -998,6 +1004,9 @@ between the columns (`.sf-home-listings`, siteLate.css), no frame or fill; their
     side of a column's hairline, none at the row's two ends.
 14. (f) The heading keeps its `h2` and its test id; only its drawing changes.
 
+15. (g) The hairlines are the lighter gold at full strength, one px; the 16 px gap between the plans stays, so the two lines do not
+    meet (as drawn); the "Set out" label keeps its frame (the order names none; the drawing's is a sketch).
+
 ## SIGNED BY THE SEAT (N-96) (CURES LOOK 4)
 
 1. `tests/design/deepCraftKillList.test.js` rgbaLiterals 123 -> 122: the narrated card's violet frame, `rgba(123,79,207,0.35)`, taken
@@ -1016,6 +1025,11 @@ between the columns (`.sf-home-listings`, siteLate.css), no frame or fill; their
 7. `tests/design/deepCraftKillList.test.js` tintedCallouts 138 -> 131: Home's chip palette (`CHIP`, five lines, and the theme
    import's line of tinted grounds) taken out by (d); the seventh fall (137 at seating) was already there, and the pin now holds the
    count.
+
+8. `tests/design/deepCraftKillList.test.js` rgbaLiterals 122 -> 118: the closer's plates and frames, four lines with `rgba(`, taken
+   out by (g).
+9. `tests/ui/homeLanding.test.jsx`, the closer's tier cards: re-aimed by (g) from a plate and frame on each plan to no plate, no
+   frame, and the two hairlines (Cartographer's left, Surveyor's top); names, badge and body inks held as before.
 
 ## TO FIX AFTERWARDS (CURES LOOK 4)
 
@@ -1043,7 +1057,7 @@ between the columns (`.sf-home-listings`, siteLate.css), no frame or fill; their
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (f) BUILT; NEXT (g), then (h) (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (g) BUILT; NEXT (h) (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:

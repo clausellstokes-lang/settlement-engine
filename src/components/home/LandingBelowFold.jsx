@@ -515,14 +515,11 @@ function TierStrip() {
     }}>
       {tiers.map((tier) => (
         <div key={tier.name} style={{
-          // The base's drawing (6fbd84e61), restored: the owner struck the paper plates on the
-          // closer on 2026-12-09. The type keeps its rebuilt sizes (nothing under 14 px at a desk).
-          background: tier.aiWall ? 'rgba(123,79,207,0.10)' : 'rgba(251,245,230,0.08)',
-          // Surveyor is walled in the violet AI channel (ruling #3); Cartographer
-          // keeps the gold accent; the rest read as quiet parchment.
-          border: tier.aiWall ? '1px solid rgba(123,79,207,0.5)'
-            : tier.accent ? '1px solid rgba(224,192,128,0.55)'
-            : '1px solid rgba(244,234,208,0.25)',
+          // ON THE DARK WITH NO FRAMES (CURES LOOK 4, (h1)(g)): no plate and no frame (Surveyor's purple frame gone with the
+          // rest); light-gold hairlines between the plans, Cartographer's (the accent) at its left, Surveyor's (the AI channel)
+          // at its top. The type keeps its rebuilt sizes (nothing under 14 px at a desk).
+          ...(tier.accent ? { borderLeft: '1px solid var(--oc-field-entry)' } : null),
+          ...(tier.aiWall ? { borderTop: '1px solid var(--oc-field-entry)' } : null),
           padding: '18px 20px',
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>

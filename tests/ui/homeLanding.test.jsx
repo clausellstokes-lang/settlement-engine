@@ -677,10 +677,14 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
     expect(['', '0', '0px'], 'the label is no rounded box').toContain(pill.style.borderRadius);
     // The strict pass (ruled lines 37 to 39): only Wanderer carries a word beside its name ("Free"); Cartographer's
     // "Premium" and Surveyor's "AI" are gone. Was: a badge on each of the three.
+    // RE-AIMED by CURES LOOK 4 (h1)(g): the plans stand on the dark with no plate and no frame (Surveyor's purple frame gone);
+    // light-gold hairlines between them, Cartographer's at its left, Surveyor's at its top. Was: a translucent plate and a
+    // frame on each (Wanderer's pale, Cartographer's gold, Surveyor's purple).
+    const GOLD_LINE = '1px solid var(--oc-field-entry)';
     const CARDS = {
-      Wanderer: { bg: 'rgba(251, 245, 230, 0.08)', edge: '1px solid rgba(244, 234, 208, 0.25)', badge: 'rgba(244, 234, 208, 0.7)' },
-      Cartographer: { bg: 'rgba(251, 245, 230, 0.08)', edge: '1px solid rgba(224, 192, 128, 0.55)', badge: null },
-      Surveyor: { bg: 'rgba(123, 79, 207, 0.1)', edge: '1px solid rgba(123, 79, 207, 0.5)', badge: null },
+      Wanderer: { left: '', top: '', badge: 'rgba(244, 234, 208, 0.7)' },
+      Cartographer: { left: GOLD_LINE, top: '', badge: null },
+      Surveyor: { left: '', top: GOLD_LINE, badge: null },
     };
     const names = (tl('closer.tiers') || []).map((t) => t.name);
     const cards = [...closer.querySelectorAll('div')].filter((d) => names.includes(d.firstElementChild?.firstElementChild?.textContent));
@@ -689,8 +693,10 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
       const [head, body] = card.children;
       const name = head.firstElementChild;
       const want = CARDS[name.textContent];
-      expect(card.style.background, name.textContent).toBe(want.bg);
-      expect(card.style.border, name.textContent).toBe(want.edge);
+      expect(card.style.background, `${name.textContent}: no plate`).toBe('');
+      expect(card.style.border, `${name.textContent}: no frame`).toBe('');
+      expect(card.style.borderLeft, name.textContent).toBe(want.left);
+      expect(card.style.borderTop, name.textContent).toBe(want.top);
       expect(['', '0', '0px'], `${name.textContent}: no rounded box`).toContain(card.style.borderRadius);
       expect(card.style.boxShadow || 'none', `${name.textContent}: no shadow`).toBe('none');
       expect(name.style.color, name.textContent).toBe('rgb(251, 245, 230)');
