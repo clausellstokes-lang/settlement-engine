@@ -24,7 +24,7 @@ import { useStore } from '../store/index.js';
 import { t } from '../copy/index.js';
 import { SIGNIN_ADDRESS_MODE, viewToPath } from '../lib/routes.js';
 import {
-  anonAtCap, anonFullRemaining, anonRerollRemaining, DEFAULT_DAILY_FULL_CAP,
+  anonAtCap, DEFAULT_DAILY_FULL_CAP,
 } from '../lib/anonGenCounter.js';
 import { Funnel } from '../lib/analytics.js';
 import WelcomeBackCard from './home/WelcomeBackCard.jsx';
@@ -213,24 +213,35 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
     setStageLive(true);
   };
   const atCap = anonAtCap();
-  // THE FREE-TODAY LINE READS THE TWO BUCKETS SEPARATELY (lib/anonGenCounter.js:
-  // 1 full generation + 2 rerolls, never 3 interchangeable runs). The line used
-  // to render the SUM against the sum cap — '3 of 3 free today' to a visitor who
-  // had one settlement coming — which the first generation then contradicted.
-  // Both readers already existed on the counter; nothing about its semantics or
-  // its increments moves here, and the analytics events are untouched.
-  const fullLeft = anonFullRemaining();
-  const rerollsLeft = anonRerollRemaining();
-  // THE ONE FREE LINE (CURES LOOK 3, unit (27); the chair's words of 10:18 UTC on 2026-12-16): fresh, the day's allowance, its
-  // number the counter's own cap of full forges (never typed) and its noun from the registry's two forms; once only re-forges are
-  // left, their count, its noun likewise. Neither number is spelled into a sentence.
-  const freeTodayLine = fullLeft > 0
-    ? t('hero.ctaSubline', { n: DEFAULT_DAILY_FULL_CAP,
-      settlements: t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.settlementOne' : 'hero.v2.settlementMany') })
-    : t('hero.v2.sublineRerolls', { rerolls: rerollsLeft,
-      forges: t(rerollsLeft === 1 ? 'hero.v2.forgeOne' : 'hero.v2.forgeMany') });
+  // THE ONE FREE LINE (CURES LOOK 3, unit (27); the chair's words of 10:18 and 11:19 UTC on 2026-12-16): the day's allowance,
+  // its number the counter's own cap of full forges (never typed) and its noun from the registry's two town forms. One forge
+  // a day without an account (a1): after it the day is spent and the cap's block stands here, so no count of what is left
+  // is ever printed.
+  const freeTodayLine = t('hero.ctaSubline', { n: DEFAULT_DAILY_FULL_CAP,
+    towns: t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany') });
   // The note's "Sign in" is a link inside its sentence: the sentence is split round the link's place.
   const [noteBefore, noteAfter] = t('hero.note', { signin: '\u0000' }).split('\u0000');
+  // "Sign in" as a link (w3, w9): the sign-in page's address; a plain click opens the house's sign-in pop-up (the hero's onSignIn)
+  // in place, a click with a modifier key is the browser's. A link, so it wears the link's sign. On a phone it takes the touch
+  // floor (44 px) by its own room above and below, which an inline element's line does not count, so the sentence's lines keep
+  // their spacing where it wraps. One element, drawn in the note and, at the day's cap, in the unlock sentence.
+  const signInLink = (
+    <a
+      href={viewToPath('signin')}
+      onClick={(e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (typeof onSignIn !== 'function') return;
+        e.preventDefault();
+        onSignIn();
+      }}
+      style={{
+        color: 'inherit', textDecoration: 'underline',
+        ...(mobile ? { paddingBlock: 'calc((44px - 1em) / 2)', paddingInline: '1px' } : null),
+      }}
+    >
+      {t('hero.noteSignin')}
+    </a>
+  );
 
   // Tier 8.8 — fire HOMEPAGE_VIEW once per session when the hero
   // mounts. Funnel.homepageView() handles the once-per-session guard
@@ -480,7 +491,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
                     the Compendium's custom content, which stays premium. */}
                 {/* THE CHAIR'S WORDS OF 10:18 UTC on 2026-12-16 (unit (27)): "Sign in" without "(free)", and the price's
                     sentence leaves this block. */}
-                <b>Sign in</b> to unlock {signInUnlocksClause()}.
+                {/* (w9, 11:05 UTC): its "Sign in" a link in the note's form, bold as before. */}
+                <b>{signInLink}</b> to unlock {signInUnlocksClause()}.
               </div>
               <Button
                 type="button"
@@ -492,7 +504,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
                 Create account
               </Button>
             </div>
-            <AnonTierTeaser onSignIn={onSignIn} />
+            <AnonTierTeaser />
           </>
         ) : (
           <>
@@ -545,33 +557,14 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
       </div>
 
       {/* ── Footnote (anon only) ─────────────────────────────────────── */}
-      {isAnon && (
+      {/* Not at the day's cap (w9): there the unlock sentence carries the link. */}
+      {isAnon && !atCap && (
         <p style={{
           margin: `${SP.lg}px auto 0`, maxWidth: 480,
           fontSize: FS['14'], color: BODY, lineHeight: 1.5,
         }}>
           {noteBefore}
-          {/* "Sign in" opens the house's sign-in pop-up (the hero's onSignIn) where a plain click lands; the address is the
-              sign-in page's, so a click with a modifier key is left to the browser. A link, so it wears the link's sign. On a
-              phone it takes the page link's touch floor (44 px). */}
-          <a
-            href={viewToPath('signin')}
-            onClick={(e) => {
-              if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-              if (typeof onSignIn !== 'function') return;
-              e.preventDefault();
-              onSignIn();
-            }}
-            style={{
-              color: 'inherit', textDecoration: 'underline',
-              ...(mobile ? {
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                minHeight: 44, minWidth: 44,
-              } : null),
-            }}
-          >
-            {t('hero.noteSignin')}
-          </a>
+          {signInLink}
           {noteAfter}
         </p>
       )}

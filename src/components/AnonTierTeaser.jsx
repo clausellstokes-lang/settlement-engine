@@ -4,8 +4,8 @@
  * Shown beneath the "Sign in to unlock" card on the Create page once an
  * anonymous visitor exhausts their daily generations. It surfaces the PUBLIC
  * subscription tiers (NOT the AI-credit packs) so a capped visitor sees what
- * an account unlocks before they leave. Anonymous visitors can't check out
- * directly, so every card routes to sign-in.
+ * an account unlocks before they leave. Headed "Plans" and carrying no button of its own (CURES LOOK 3, unit (27) w10; the
+ * chair's words of 11:05 UTC on 2026-12-16): "Create account" above is the action and the unlock sentence's "Sign in" the link.
  *
  * ⛔ THE FOUNDER IS NOT AMONG THEM (the owner, 2026-09-19: "an invitation-only tier does
  * not appear on the public path"). This teaser used to walk `getVisibleTiers()` WHOLE,
@@ -26,7 +26,6 @@
 import { getPublicTiers, getTierDisplayName } from '../config/pricing.js';
 import { t, tierPriceSlot, tx } from '../copy/index.js';
 import { GOLD_TXT, INK, BODY, BORDER, sans, serif_, FS, SP, PROSE_MAX } from './theme.js';
-import Button from './primitives/Button.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a bullet that sells a
@@ -34,7 +33,7 @@ import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
 import { closedDoorsOf } from './pricing/closedLines.js';
 
-export default function AnonTierTeaser({ onSignIn }) {
+export default function AnonTierTeaser() {
   const mobile = useIsMobile();
   const tiers = getPublicTiers();
 
@@ -54,7 +53,7 @@ export default function AnonTierTeaser({ onSignIn }) {
         fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, letterSpacing: '0.10em',
         textTransform: 'uppercase', color: GOLD_TXT, marginBottom: SP.lg,
       }}>
-        What a free account unlocks
+        Plans
       </div>
 
       <div style={{
@@ -117,15 +116,6 @@ export default function AnonTierTeaser({ onSignIn }) {
                   </li>
                 ))}
               </ul>
-              <Button
-                type="button"
-                onClick={() => onSignIn?.()}
-                variant="gold"
-                size="md"
-                fullWidth
-              >
-                Sign in (free)
-              </Button>
             </article>
           );
         })}

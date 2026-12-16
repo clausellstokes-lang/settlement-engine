@@ -168,7 +168,7 @@ describe('HomeHero — a gate is not a stall', () => {
 
     const said = (await screen.findByRole('alert')).textContent;
     expect(said).toContain(capWords().rubric);
-    expect(said).toContain('free settlements are spent');
+    expect(said).toContain('That’s all for today.'); // the refusal's words since CURES LOOK 3, unit (27) w11 (was 'free settlements are spent')
     // anchored: `said` is proven on the two lines above to carry the cap's own rubric
     // and sentence, so the absence below is a real absence in a real notice.
     expectAbsentWithAnchor(said, t('errors.forgeStart'), capWords().rubric,

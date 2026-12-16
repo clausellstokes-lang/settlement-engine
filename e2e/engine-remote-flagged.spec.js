@@ -55,7 +55,7 @@ function primaryCta(scope) {
   return scope.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first();
 }
 function dossierMeta(page, tier = '(thorp|hamlet|village|town|city|capital|metropolis)') {
-  return page.locator('main').getByText(new RegExp(`\\b${tier}\\b\\s*·\\s*pop\\.?\\s*\\d`, 'i')).first();
+  return page.locator('main').getByText(new RegExp(`\\b${tier}\\b\\s*·\\s*(pop\\.?|population)\\s*\\d`, 'i')).first();
 }
 async function waitForDossier(page, tier) {
   await page.keyboard.press('Escape').catch(() => {});

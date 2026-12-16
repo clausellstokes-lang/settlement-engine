@@ -136,7 +136,7 @@ describe('The dossier toolbar — the fourth regenerate is not a dead click', ()
 
     const said = (await screen.findByRole('alert')).textContent;
     expect(said).toContain(capWords().rubric);
-    expect(said).toContain('free settlements are spent');
+    expect(said).toContain('That’s all for today.'); // the refusal's words since CURES LOOK 3, unit (27) w11 (was 'free settlements are spent')
   });
 
   test('the toolbar raises exactly ONE notice, not two', async () => {

@@ -18,6 +18,7 @@ import { INK, INK_DEEP, sans, serif_, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 import { emblem } from '../../design/organic/ornament/compose.js';
+import { TIER_LABELS } from '../new/design.js';
 
 const BAR_GROUND = `linear-gradient(to right, ${INK}, ${INK_DEEP})`;
 
@@ -96,7 +97,7 @@ export function WizardOutputToolbar({
       <div style={{ flex: 1, minWidth: 0 }}>
         {/* THE NAME AND ITS LINE IN THE MOCK'S FORM (START-DRAFT-ACTIONS-2 unit 4, DRAFT ACTIONS 4; the mock's `.lk-bar__name` and
             `.lk-bar__sub`): the name in the look's reading size at 700 in the bar's gold; the line in the look's label size (12 px
-            at a phone, the chrome floor), capitals spaced 0.08em, in the bar's quiet ink. Both by the look's eager tokens. */}
+            at a phone, the chrome floor), in the bar's quiet ink (sentence case since unit (27) w12). Both by the look's eager tokens. */}
         {/* THE SIGIL RIGHT OF THE NAME (the owner's word, the chair's message of 22:38 UTC on 2026-12-15, point 4): the saved bar's
             own seal (organic/DossierBar.jsx: `emblem(name, { mode: 'field', size: 38 })`), drawn from the name the bar holds, 0.75rem
             after it on its line; the name alone gives way where the line is short. */}
@@ -110,8 +111,11 @@ export function WizardOutputToolbar({
           <span data-draft-seal="" aria-hidden="true" style={{ display: 'inline-flex', flex: 'none', lineHeight: 0 }}
             dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: 38 }) }} />
         </div>
-        <div style={{ fontFamily: sans, fontSize: LOOK_LABEL, color: LOOK_BAR_QUIET, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-          {settlement.tier || 'Settlement'} &middot; Pop. {settlement.population != null ? formatCount(settlement.population) : '?'}
+        {/* THE LINE IN THE SAVED BAR'S WORDS (CURES LOOK 3, unit (27) w12; the chair's words of 11:06 UTC on 2026-12-16): the kind's
+            word from the same TIER_LABELS the saved page's bar reads (organic/DossierBar.jsx), then "population", in sentence case
+            with no letter-spacing; its face, size and quiet ink kept; the "?" for a missing population kept. */}
+        <div style={{ fontFamily: sans, fontSize: LOOK_LABEL, color: LOOK_BAR_QUIET }}>
+          {TIER_LABELS[settlement.tier] || settlement.tier || 'Settlement'} &middot; population {settlement.population != null ? formatCount(settlement.population) : '?'}
         </div>
       </div>
 

@@ -40,7 +40,7 @@ async function waitForDossier(page) {
 function dossierMeta(page) {
   return page
     .locator('main')
-    .getByText(/\b(thorp|hamlet|village|town|city|capital|metropolis)\b\s*·\s*pop\.?\s*\d/i)
+    .getByText(/\b(thorpe?|hamlet|village|town|city|capital|metropolis)\b\s*·\s*(pop\.?|population)\s*\d/i) // the bar's line since CURES LOOK 3, (27) w12: \"Town · population 344\"
     .first();
 }
 

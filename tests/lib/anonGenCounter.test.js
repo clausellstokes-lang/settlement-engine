@@ -122,17 +122,20 @@ import {
 describe('Tier 7.2 — two-bucket cap shape', () => {
   beforeEach(() => { resetAnonGenCounter(); });
 
+  // RE-AIMED BY CURES LOOK 3, unit (27) a1 (one forge a day without an account): the defaults are 1 and 0; the bucket mechanics
+  // below are held with an explicit re-forge cap of 2, the shape they were written for.
   it('exports per-bucket defaults that sum to the combined cap', () => {
     expect(DEFAULT_DAILY_FULL_CAP).toBe(1);
-    expect(DEFAULT_DAILY_REROLL_CAP).toBe(2);
-    expect(DEFAULT_DAILY_FULL_CAP + DEFAULT_DAILY_REROLL_CAP).toBe(3);
+    expect(DEFAULT_DAILY_REROLL_CAP).toBe(0);
+    expect(DEFAULT_DAILY_FULL_CAP + DEFAULT_DAILY_REROLL_CAP).toBe(1);
   });
 
   it('fresh state: full=0, reroll=0, both remaining at cap', () => {
     expect(getAnonFullCount()).toBe(0);
     expect(getAnonRerollCount()).toBe(0);
     expect(anonFullRemaining()).toBe(1);
-    expect(anonRerollRemaining()).toBe(2);
+    expect(anonRerollRemaining()).toBe(0);
+    expect(anonRerollRemaining(2)).toBe(2);
   });
 
   it('incrementAnonFull bumps only the full bucket', () => {
@@ -151,14 +154,14 @@ describe('Tier 7.2 — two-bucket cap shape', () => {
     expect(anonFullAtCap()).toBe(false);
     incrementAnonFull();
     expect(anonFullAtCap()).toBe(true);
-    expect(anonRerollAtCap()).toBe(false);
+    expect(anonRerollAtCap(2)).toBe(false);
   });
 
   it('anonRerollAtCap fires at the reroll cap', () => {
-    expect(anonRerollAtCap()).toBe(false);
+    expect(anonRerollAtCap(2)).toBe(false);
     incrementAnonReroll();
     incrementAnonReroll();
-    expect(anonRerollAtCap()).toBe(true);
+    expect(anonRerollAtCap(2)).toBe(true);
     expect(anonFullAtCap()).toBe(false);
   });
 
@@ -171,11 +174,11 @@ describe('Tier 7.2 — two-bucket cap shape', () => {
 
   it('combined anonAtCap fires only when BOTH buckets are full', () => {
     incrementAnonFull();
-    expect(anonAtCap()).toBe(false);     // 1 + 0 = 1, cap 3
+    expect(anonAtCap(3)).toBe(false);     // 1 + 0 = 1, cap 3
     incrementAnonReroll();
-    expect(anonAtCap()).toBe(false);     // 1 + 1 = 2
+    expect(anonAtCap(3)).toBe(false);     // 1 + 1 = 2
     incrementAnonReroll();
-    expect(anonAtCap()).toBe(true);      // 1 + 2 = 3
+    expect(anonAtCap(3)).toBe(true);      // 1 + 2 = 3
   });
 
   it('legacy incrementAnonGen routes to the full bucket', () => {
@@ -204,5 +207,34 @@ describe('Tier 7.2 — two-bucket cap shape', () => {
     expect(getAnonFullCount()).toBe(1);
     expect(getAnonRerollCount()).toBe(0);
     expect(getAnonGenCount()).toBe(1);
+  });
+});
+
+/* ONE FORGE A DAY WITHOUT AN ACCOUNT (CURES LOOK 3, unit (27) a1; the owner's word of about 11:15 UTC on 2026-12-16, "One roll per
+   anonymous per day. Not two rerolls. If they want more they need to make an account."): the re-forges' daily cap is 0, so the
+   day's whole allowance is the one forge and the gate (anonAtCap, the store's one point of enforcement, settlementGenerateAction.js)
+   closes after it, whichever road the second forge takes: "Forge again" on the draft (a settlement on screen: the re-forge bucket)
+   or "Start over" then the first screen (no settlement: the full bucket). */
+describe('one forge a day without an account', () => {
+  beforeEach(() => { resetAnonGenCounter(); });
+
+  it('the day\'s allowance is one forge: no re-forge, the combined cap 1', () => {
+    expect(DEFAULT_DAILY_FULL_CAP).toBe(1);
+    expect(DEFAULT_DAILY_REROLL_CAP).toBe(0);
+    expect(DEFAULT_DAILY_CAP).toBe(1);
+    expect(anonAtCap()).toBe(false);
+    expect(anonGensRemaining()).toBe(1);
+  });
+
+  it('after the day\'s forge, the gate refuses a second, by "Forge again" or by "Start over" then the first screen', () => {
+    incrementAnonFull(); // the first forge of the day (no settlement on screen)
+    expect(anonAtCap(), 'the gate is closed after the one forge').toBe(true);
+    expect(anonGensRemaining()).toBe(0);
+    // "Forge again" asks the re-forge bucket: none is left
+    expect(anonRerollRemaining()).toBe(0);
+    expect(anonRerollAtCap()).toBe(true);
+    // "Start over" then the first screen asks the full bucket: spent
+    expect(anonFullRemaining()).toBe(0);
+    expect(anonFullAtCap()).toBe(true);
   });
 });

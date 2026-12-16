@@ -126,9 +126,12 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
     return hit || '';
   };
 
+  // RE-AIMED AGAIN BY CURES LOOK 3, unit (27) a2 and a3 (the chair's words of 11:19 UTC on 2026-12-16; the owner: one forge a day
+  // without an account): the line names towns, and the line that counted re-forges left (with its cases) is gone: after the
+  // day's forge the cap's block stands in its place.
   it('a fresh visitor is told the day\'s allowance, never "3 of 3"', () => {
     const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('No account needed: 1 settlement a day, kept in this browser.');
+    expect(renderedLine(container)).toBe('No account needed: 1 town a day, kept in this browser.');
     // ⛔ THE DEFECT: the sum of the two caps, rendered as one interchangeable
     // allowance. Anchored by the live assertion above, which reads the same node.
     expect(screen.queryByText(/3 of 3 free today/)).toBeNull();
@@ -138,22 +141,7 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
     anonLeft.full = 2;
     anonLeft.reroll = 1;
     const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('No account needed: 1 settlement a day, kept in this browser.');
-  });
-
-  it('the full run spent, re-forges left: the line counts them, plural', () => {
-    anonLeft.full = 0;
-    anonLeft.reroll = 2;
-    const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('2 more forges today, kept in this browser.');
-    expect(screen.queryByText(/a day, kept/)).toBeNull();
-  });
-
-  it('one re-forge left reads in the singular', () => {
-    anonLeft.full = 0;
-    anonLeft.reroll = 1;
-    const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('1 more forge today, kept in this browser.');
+    expect(renderedLine(container)).toBe('No account needed: 1 town a day, kept in this browser.');
   });
 
   it('the note: "Sign in" is a link inside "Sign in to choose any size." and opens the sign-in pop-up', () => {
@@ -196,6 +184,12 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
     expect(text).not.toContain('Sign in (free) to unlock');
     expect(text).not.toMatch(/Keep any dossier/);
     expect(screen.getByRole('button', { name: 'Create account' })).toBeTruthy();
+    // (w9, the chair's words of 11:05 UTC): the sentence's "Sign in" is the link, bold, and the note is not shown at the cap.
+    const link = screen.getByRole('link', { name: 'Sign in' });
+    expect(link.getAttribute('href')).toBe('/signin');
+    expect(link.parentElement.tagName).toBe('B');
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(text).not.toContain('to choose any size');
     // anchored: the spent line and the unlock sentence are both asserted PRESENT on this same render above, so a block that failed to render reds there first
     expect(text).not.toMatch(/thorp through metropolis/);
     // …and the sizes the reader already spent are not sold back to them.

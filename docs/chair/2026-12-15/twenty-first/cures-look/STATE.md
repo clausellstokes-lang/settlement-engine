@@ -527,7 +527,8 @@ first (a scratch worktree at `d854a3c7`).
 | merge | THE SEVENTH MERGE `828f1782537257e76503406fe31445884ffd9e7e` into the lane | a fast-forward: no conflict |
 | notes | (the chair's order of 09:33 UTC) the notes grow with the paper; their limits and counters | BUILT `2636744d60a283b0bf5f832ec7a49d5b99896228` (accepted 09:57 UTC for the ninth merge, both choices standing) |
 | (27) | (the chair's orders of 10:09 and 10:10 UTC, BUILD) Create's first screen signed out: the title the one gold button; no size, no "Forge a town" | BUILT `fa3b4845b04a561f340a39288f54065d40452319` |
-| (27) words | (the chair's words of 10:18 UTC, w1 to w6; w7 a report) | BUILT (this push) |
+| (27) words | (the chair's words of 10:18 UTC, w1 to w6; w7 a report) | BUILT `6c4ca7d70966f6de0765c8bd5d084dd0aa9bf0db` (accepted 11:05 UTC) |
+| (27) w9 to w12, a1 to a5 | (the chair's words of 11:05, 11:06 and 11:19 UTC; the STOP of 11:40 ruled at 11:46) | BUILT (this push) |
 | (37)(g) | (the chair's order of 05:19 UTC) after (37) no sub tab shows the hover sign on a dark ground; a launch-ground tab shows it in its own light ink | BUILT `904b1d8753284e87c12fd54fd900d4e30c3a10ee` |
 
 ## UNIT (37)
@@ -793,6 +794,68 @@ all red alike on `fa3b4845` (flow-a's subtitle case; arrow-header's Compendium r
 360); `signin-one-container`'s three cap and forge cases 3 of 3 (configured server). NOT RUN here: `engine-remote-flagged` (the
 flagged server) and `generator-performance` (the production server).
 
+## UNIT (27), w9 TO w12 AND a1 TO a5 (ONE FORGE A DAY WITHOUT AN ACCOUNT)
+
+THE ORDERS: the chair's messages of 11:05 (w8 to w11), 11:06 (w12) and 11:19 UTC on 2026-12-16 (the owner's words: "One roll per
+anonymous per day. Not two rerolls. If they want more they need to make an account."; "since anonymous no longer says forge a
+town they don't know they were limited to a town unless they were observant"); (w7) ruled at 11:05: no count on "Forge again".
+(w8) WAS MEASURED (a forge, "Start over", a forge from the first screen: the counter read full 2, re-forge 0; the line said "2 more
+forges today" while the gate allowed 1), BUILT red first, then WITHDRAWN at 11:19 (a3) with the line it cured. THE STOP of 11:40 UTC
+(a row that lets a file off a guard) RULED at 11:46: the row is signed.
+EVERY LINE, OLD BESIDE NEW, AS PRINTED:
+(a1) `src/lib/anonGenCounter.js`: `DEFAULT_DAILY_REROLL_CAP` OLD 2, NEW 0; the combined cap the gate reads is therefore 1, so the gate
+(`anonAtCap`, store/settlementGenerateAction.js, unchanged) closes after the day's one forge by either road; the increments, the
+sample fork's exemption and the stored row's shape unchanged.
+(a2) Create's first screen, signed out, fresh: OLD "No account needed: 1 settlement a day, kept in this browser." NEW "No account
+needed: 1 town a day, kept in this browser." ({n} the counter's own cap; nouns `hero.v2.townOne` "town", `hero.v2.townMany` "towns").
+(a3) OLD (after the full forge) "2 more forges today, kept in this browser." NEW not shown (after the day's forge the cap block
+stands); keys `hero.v2.sublineRerolls`, `forgeOne`, `forgeMany`, `settlementOne`, `settlementMany` removed.
+(a4) The draft's Actions line for a signed-out visitor after the day's forge (`organic/DraftActions.jsx`): OLD "Forge again", its
+note "The same settings, a new draft. The current draft is discarded." NEW "Sign in to forge again", its note "One forge a day
+without an account.", a press opens the sign-in pop-up (the draft's `onSignIn`). Signed in, or before the day's forge, unchanged.
+(a5) `GenerateWizard.jsx`'s comment "After one generation and two rerolls the toolbar's ..." brought true (one forge without an account).
+(w9) At the cap: OLD "**Sign in** to unlock {clause}." (bold words) NEW the same words, "Sign in" a bold link (`/signin`, a plain click
+opens the sign-in pop-up, a modified click the browser's, a 44 px target on a phone by its own room above and below, so the
+sentence's lines keep their spacing); the note "Sign in to choose any size." is not shown at the cap.
+(w10) The teaser beneath the cap (`AnonTierTeaser.jsx`): OLD heading "WHAT A FREE ACCOUNT UNLOCKS" NEW "PLANS" (the same style's
+capitals); OLD two buttons "Sign in (free)" NEW none; its tiers, prices, lines and "Under development" unchanged.
+(w11) The draft's refusal at the day's limit (`refusals.dailyCap.body`): OLD "Today’s free settlements are spent. Sign in, free, to
+keep forging and to reach {sizes}." NEW "That’s all for today. Sign in to keep forging and to reach {sizes}."; rubric "Free
+settlements" unchanged.
+(w12) The made town's dark bar (`generate/WizardOutputToolbar.jsx`): OLD "TOWN · POP. 2,193" (capitals, spaced 0.08em) NEW "Town ·
+population 550" (the kind's word from the saved bar's `TIER_LABELS`, sentence case, no spacing; face, size, quiet ink and the "?"
+for a missing population kept).
+THE ROW, SIGNED AT 11:46 UTC (`tests/lint/refusalNoticeCoverage.walker.test.js`, `CAP_READERS_ADMITTED`): 'src/components/organic/
+DraftActions.jsx': "RENDERS rather than refuses: after a signed-out visitor's one forge of the day the draft's Actions line reads
+"Sign in to forge again" and opens the sign-in pop-up; the gate still refuses every forge itself." ITS TWO CONDITIONS: (a)
+DraftActions reads the counter only to choose the line's words, its note and what the press opens (`daySpent`, one expression; the
+forge's own handler is not touched, and the line never stops, skips or delays a forge: the gate in the store refuses); (b)
+`tests/store/anonOneForgeADay.test.js` calls the store's own generation action directly, after the day's forge, with no settlement on
+screen ("Start over" then the first screen) and with one (a re-forge): each returns nothing, records `dailyCap`, spends nothing;
+neither road passes through the draft's Actions. RED FIRST on `6c4ca7d7`: 2 of 2 red (two re-forges were allowed there).
+RED FIRST, THE OTHERS: the counter's new describe (2 of 2 red on 6c4ca7d7); `draftForgeAgainSignedOut` (its first case red against the
+old DraftActions, swapped in and restored, sha256 equal); (w8)'s case red before its cure (withdrawn since).
+MEASURED in the e2e mode at 1440 and 390: fresh, the line above; the cap's block, "PLANS" and no teaser button; right after the day's
+forge the draft's Actions read "Save to Library | Buy this dossier | How it was made | Sign in to forge again | Start over"; the bar
+"Town · population 550" (new) against "TOWN · POP. 2,193" (old, the base). Pictures: `pictures/u27w-fresh-1440.png`, `-390`,
+`u27w-cap-1440.png`, `-390`, `u27w-draftactions-1440.png`, `-390`, `u27w-bar-new-1440.png`, `-390`, `u27w-bar-old-1440.png`, `-390`,
+`u27w-refusal-1440.png`, `-390` (the refusal's words, taken before a1 by a seeded counter).
+PINS MOVED WITH THEIR LINES (signed by the seat): `anonGenCounter` (5 cases: the defaults 1 and 0; the bucket mechanics held with an
+explicit re-forge cap of 2 and a combined cap of 3), `homeHeroAnonGauge` (the free line's cases: "1 town a day"; the re-forge and
+(w8) cases gone with their line; the cap case: the bold link, the note absent), `homeHeroPricingLink` (the line's words),
+`invitationOnlyTiers.census` (the teaser keeps its plans and carries no button), `dossierRegenerateRefusal` and
+`silentRefusalSurfaces` (the refusal's words); e2e `flow-a`, `flow-b`, `flow-c`, `flow-d`, `engine-remote-flagged` (the made town's
+line matched as "Town · population N" too). NEW: `anonCapWords` (w10, w11), `draftForgeAgainSignedOut` (a4), `anonOneForgeADay`
+(a1, condition (b)).
+RAN: unit, 173 files (those naming these lines, the counter, the bar, the draft's Actions, the walker): 2,448 of 2,533 run (35
+skipped by their files), the 50 red EQUAL to `6c4ca7d7` case for case: `createFirstScreen.guards` 14, `npcAuthoringScope` 16,
+`domainAnyCastBaseline` 4, `phoneChromeFloor.census` 3, `docs/enforcement-claims` 2, `presumptionClasses.walker` 2,
+`rawButtonBaseline` 2, `arrowHeader` 1, `pdfCureRoutes3` 1, `sectionRerollBoundary` 1, `wordsBuildC.pins` 1, `deepCraftKillList` 1,
+`launchPillHostWrap.walker` 1, `generatorGoldenMaster` 1. E2E here: `flow-a`, `flow-d`, `blot-hover-wave`, `create-first-screen` 18
+passed, 5 red all red alike on `6c4ca7d7` (flow-a's subtitle case, create-first-screen's member gauge at 390 and 360, flow-d's two
+export cases); `signin-one-container`'s cap and forge cases 3 of 3 (configured server). Not run here: `engine-remote-flagged`,
+`generator-performance`, `flow-c` (their servers).
+
 ## TO FIX AFTERWARDS (CURES LOOK 3)
 
 1. `tests/ui/lookChromeIndexTabs.test.jsx` (3), `organicSamples` (1), `lookPanelsEditStack` (1), `lookPanelsFoldMarks` (1),
@@ -828,6 +891,11 @@ worktrees outside the repository, the measuring scripts) is not committed and no
 17. (27 words) The cap's "Sign in" stays bold as "Sign in (free)" was.
 18. (27 words) The cap's count {n} is the counter's constant, so the hero's tests' mocks of the counter carry it (13 files).
 
+19. (a4) The draft's line decides by `anon && !generating && anonAtCap()` at each render, so it turns the moment the forge ends.
+20. (w9) The link's 44 px target on a phone is room above and below the inline words (`calc((44px - 1em) / 2)`, 1px at the sides),
+    not a box, so the sentence's line spacing stays even (the 390 gap the chair found came from the box form).
+21. (w12) The bar's kind word falls back to the engine's own word, then "Settlement", where TIER_LABELS has no entry.
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole (CURES LOOK 1's part, then CURES LOOK
@@ -843,7 +911,7 @@ worktrees outside the repository, the measuring scripts) is not committed and no
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED, HOLDING by the chair's word of 09:57 UTC; change nothing until the chair writes): (37), 2c, (42), (37)(g), 2d, (49), the notes' unit, (27) and its words BUILT, the seventh merge merged (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
+2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED, HOLDING by the chair's word of 09:57 UTC; change nothing until the chair writes): (37), 2c, (42), (37)(g), 2d, (49), the notes' unit, (27), its words and w9 to w12 with a1 to a5 BUILT, the seventh merge merged (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
    bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
    MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
    say so and build nothing; else the list's visible height holds whole lines only and its foot fades into the paper when more lies

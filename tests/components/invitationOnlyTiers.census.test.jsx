@@ -221,8 +221,12 @@ describe('THE TEASER — the surface the owner walked', () => {
     expect(container.querySelectorAll('article')).toHaveLength(getPublicTiers().length);
   });
 
-  test('a capped visitor is still offered a door (the cards did not simply vanish)', () => {
-    render(<AnonTierTeaser onSignIn={() => {}} />);
-    expect(screen.getAllByRole('button').length, 'the teaser offers no action at all').toBeGreaterThanOrEqual(2);
+  // RE-AIMED BY CURES LOOK 3, unit (27) w10 (the chair's words of 11:05 UTC on 2026-12-16): the teaser's two "Sign in (free)"
+  // buttons go, the door being the cap block's "Create account" and its "Sign in" link above it; the cards themselves must not
+  // vanish, and that is what this case still holds.
+  test('a capped visitor still sees the plans (the cards did not simply vanish), with no button of the teaser\'s own', () => {
+    const { container } = render(<AnonTierTeaser />);
+    expect(container.querySelectorAll('article').length, 'the teaser shows no plan at all').toBeGreaterThanOrEqual(2);
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
   });
 });
