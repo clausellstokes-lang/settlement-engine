@@ -24,7 +24,9 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | BUILT `94ed8495d0dd740f8d9547d7cf05a6e928bae92c` |
 | (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | BUILT `80f4fca94fe2f4b7c606d74f366f03e26b6fd4ba` |
 | (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | BUILT `a4111c703a919abc1b91c240d39471edf9d990eb` |
-| (17) | Pricing's plans table: both columns draw the right column's check mark | BUILT (this push) |
+| (22) | (the chair's messages of 02:19, 02:24 and 02:33 UTC) item 1: at 390 the floating arrow lies over no words; item 2: the walk of the 13 pages at 1440 and 390 for any square left, each drawn as its variant's blot; 1b: the Surveyor's door as a slim AI-ink bookmark with its label down the tab | item 1 BUILT (this push); item 2 and 1b not begun |
+| (21) | (the chair's message of 02:18 UTC) the 23 reds of (12) re-aimed to the ruled floor exactly, each old beside new under SIGNED BY THE SEAT; a case needing more than the floor's change is listed and stopped on | not begun |
+| (17) | Pricing's plans table: both columns draw the right column's check mark | BUILT `8c5796542dc08fbc18eb47f0d572b3f70f8e4886` |
 
 ## UNIT (5)
 
@@ -179,6 +181,20 @@ as another mark. CURE: `src/styles/pricingPage.css`, a section of this seat's ow
 small room before them (0.2em), the same in both columns; each now draws whole, as the right column's did (seen at both
 widths). Ran by name: `launchLock.pricing`, `pricingGround`, `siteGrammarSheet`: 40 of 40 run (2 skipped by the file itself).
 
+## UNIT (22), ITEM 1
+
+THE CHAIR'S MESSAGES SINCE SEATING, HELD: 01:07 (units 14 to 17), 01:18 ((16) added: at 390 the floating arrow lies over no
+words; (18), (19)), 02:05 ((20)), 02:18 ((12) accepted; (21)), 02:19 ((22)), 02:24 ((22) 1b), 02:28 ((18) to (20) GIVEN TO
+ANOTHER BUILDER, none begun here), 02:33 ((13) to (16) accepted; (22) item 1 is (16)'s phone addition). THE ORDER NOW: (22)
+item 1, item 2, 1b; then (21).
+MEASURED at 390 on Pricing, scrolled: the floating back-to-top blot stood at the right over the page's words (a phone has no
+margin). CURE (`src/App.jsx`): on a phone, while the arrow shows, it is the bottom bar's last seat, 44 px wide, its gold arrow
+on the bar's dark, its words ("Scroll to top", "Back to top") and its press the floating arrow's own; the floating stack is
+not drawn on a phone (it held the up arrow alone there). The desk is unchanged. Measured: at 390 and 360 six seats, none cut
+(the five words need 275 px with their padding at 360). App.jsx keeps under its 600-line ceiling (the seat written on one
+line). Ran by name: `phoneBarOrder.walker`, `bottomAnchoredChrome.walker`, `navFlowArrows`, `publicChromeFloor.census`: 50 of
+53, the three red the ones (12) listed (for (21)).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -208,6 +224,8 @@ widths). Ran by name: `launchLock.pricing`, `pricingGround`, `siteGrammarSheet`:
 14. (16) The black is the chosen reading's ink (`--oc-btn-blotchosen`, #1B1408); the arrow stays gold; the tight outline, so
     the blot stays small; before the blot's sheet arrives the plain box keeps the shared button's sepia edge.
 15. (17) The ticks of both columns move 0.2em to the right (the same in each), rather than the wrapper giving up its clip.
+16. (22) item 1: "the page gives it room or it stands clear": it stands clear, as the phone bar's last seat while it shows,
+    rather than a gutter kept free down every phone page (52 px of reading width lost) or the arrow hidden while it covers text.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -256,8 +274,14 @@ None.
    `seats/` or `prompts/START-CURES-LOOK-1.txt` under `docs/chair/2026-12-15/twenty-first/` on `lane/chair-2026-11-08`), the
    order `orders/ORDER-0107-CURES-LOOK-1.txt`, COMMON-TWENTIETH and COMMON-TWENTY-FIRST, then the chair's file from X-7 on
    (and every entry newer than X-9 that names this seat).
-2. EVERY UNIT ORDERED IS BUILT AND PUSHED: (5), (6), (8) to (17) (the table above). ONE PART HELD: unit (12)'s Account section
-   tabs at 390 (12 px), held until ACCOUNT SHEET 1's sheet is in this lane.
+2. BUILT AND PUSHED: (5), (6), (8) to (17), and (22) item 1. NEXT, IN ORDER: (22) item 2 (walk the 13 pages of the (12)
+   census at 1440 and 390 for any pressable thing that draws a square: four visible edges or a filled rectangle behind its
+   words; draw each as its variant's blot, listed by file and line, old beside new; NOT the painted header, the sign-in pop-up,
+   the share panel, composers, components/map, (14) or (15)); then (22) 1b (`surveyor/SurveyorDoor.jsx` and `src/index.css`
+   `.sf-door-tab`: at the desk a slim bookmark at the left edge, the blot of its AI ink, 44 wide, its existing label written
+   down the tab foot to head in the flag's small capitals, the hover flag gone; the phone's Form B unchanged); then (21) (the
+   23 reds of (12), TO FIX AFTERWARDS item 6, each re-aimed to the floor exactly). (18) to (20) are another builder's. ONE PART
+   HELD: (12)'s Account section tabs at 390, until ACCOUNT SHEET 1's sheet is in this lane. End the turn after each push.
 3. WHEN THE CHAIR NAMES THE THIRD MERGE'S SHA (by message; the join `lane/fifth-join-2026-12-13` stood at the second merge
    `bb487ca5` at 02:23 UTC): `git fetch origin lane/fifth-join-2026-12-13`, check its tip is that sha, then `git merge --no-edit
    <sha>` (a merge, never a rebase). EXPECTED MEETINGS: `settlements/CampaignFolder.jsx` and `settlements/UnassignedLedger.jsx`

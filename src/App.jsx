@@ -730,6 +730,11 @@ export default function App() {
                 </button>
               );
             })}
+            {/* THE BACK-TO-TOP ARROW, ON A PHONE, IS THE BAR'S LAST SEAT (CURES LOOK 1, unit (22) item 1; the chair's order of
+                01:18 UTC on 2026-12-16: at 390 the floating arrow lies over no words of the page). A phone has no margin for a
+                floating control, so while the arrow shows it stands here, clear of the text; its words and its press are the
+                floating arrow's own. Measured: at 360 the five seats and this one fit with no seat cut. */}
+            {isMobile && showScrollTop && <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} title="Back to top" aria-label="Scroll to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer' }}>↑</button>}
           </nav>
         )}
 
@@ -838,7 +843,7 @@ export default function App() {
       </div>
 
       {/* ── Scroll-to-top / scroll-to-bottom stack ────────────── */}
-      {(showScrollTop || showScrollBottom) && (() => {
+      {((showScrollTop && !isMobile) || (showScrollBottom && !isMobile)) && (() => {
         const btn = {
           // 44×44 to meet the mobile touch-target floor (e2e mobile-pointer-targets).
           width: 44, height: 44, minHeight: 44,
@@ -855,7 +860,7 @@ export default function App() {
             position: 'fixed', bottom: aboveFooter(isMobile ? bottomClearance(CHROME.fabLift + 56) : aboveBottomNav(SP.lg + 56)), right: SP.lg, zIndex: 200,
             display: 'flex', flexDirection: 'column', gap: 8,
           }}>
-            {showScrollTop && (
+            {showScrollTop && !isMobile && (
               <Button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 title="Back to top" aria-label="Scroll to top" style={btn}>↑</Button>
             )}
