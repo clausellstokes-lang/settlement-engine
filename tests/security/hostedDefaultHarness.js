@@ -216,6 +216,14 @@ export const TICKET_TRIGGER = Object.freeze({
 export const OWN_FOLDER_TEST = '(storage.foldername(name))[1] = (auth.uid())::text';
 
 /**
+ * THE AVATARS BUCKET'S OWN-KEY TEST (223; GALLERY VISITOR 1, unit (54); signed by the twenty-first chair at 10:43 UTC on
+ * 2026-12-16, its (c)): the one read rule that may carry it in OWN_FOLDER_TEST's place is a rule of bucket 'avatars' alone,
+ * whose folder is the caller's own avatar key; as every read rule, it holds no OR. Compared with the rule's whitespace folded.
+ */
+export const AVATARS_BUCKET_TEST = "bucket_id = 'avatars'::text";
+export const AVATAR_OWN_KEY_TEST = '(storage.foldername(name))[1] = ( SELECT (p.avatar_key)::text AS avatar_key FROM profiles p WHERE (p.id = auth.uid()))';
+
+/**
  * THE STANDING CHECK (read only; EXPECT NO ROW): every function of schema public that a visitor or a
  * signed-in user can execute and that the register does not class as theirs (USER, ANYONE, or
  * KEPT_OPEN with its reason), AND every function of the register's SIGNED_IN_ONLY list that a visitor
@@ -261,7 +269,9 @@ ${Object.entries(PINNED_INSERT_RULES).map(([t, terms]) => `     or (p.schemaname
          and (not (${terms.map((x) => `position('${x.replace(/'/g, "''")}' in coalesce(p.with_check, p.qual, '')) > 0`).join(' and ')})
               or position(' OR ' in upper(coalesce(p.with_check, p.qual, ''))) > 0))`).join('\n')}
      or (p.schemaname = 'storage' and p.tablename = 'objects' and p.cmd in ('SELECT', 'ALL')
-         and (position('${OWN_FOLDER_TEST}' in coalesce(p.qual, '')) = 0
+         and ((position('${OWN_FOLDER_TEST}' in coalesce(p.qual, '')) = 0
+               and not (position('${AVATARS_BUCKET_TEST.replace(/'/g, "''")}' in coalesce(p.qual, '')) > 0
+                        and position('${AVATAR_OWN_KEY_TEST.replace(/'/g, "''")}' in regexp_replace(coalesce(p.qual, ''), '\\s+', ' ', 'g')) > 0))
               or position(' OR ' in upper(coalesce(p.qual, ''))) > 0)))
 union all
 select 'trigger ${TICKET_TRIGGER.table}: ${TICKET_TRIGGER.trigger} is not in its 213 form', null::boolean, null::boolean

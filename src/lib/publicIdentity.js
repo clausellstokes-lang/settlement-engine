@@ -183,13 +183,16 @@ export function publicIdentityOf(profile) {
  * A LISTED GALLERY SETTLEMENT'S MAKER (GALLERY VISITOR 1, unit (53); migration 220): the identity `publicIdentityOf` gives for the
  * one name the listed read serves (`maker_name`: the public name of a maker who opted in, else null), or null. The read serves the
  * name only under the maker's consent, so a served name stands for that consent; no other field of any row is read for it.
+ * (54): `address`, the picture's address the caller built from this project's own storage (lib/avatarUpload.js ::
+ * listedMakerFrom), else ''; it is never read from a row.
  * @param {unknown} served the listed read's `maker_name`
+ * @param {string} [address]
  * @returns {PublicIdentity | null}
  */
-export function listedMakerOf(served) {
+export function listedMakerOf(served, address = '') {
   const name = typeof served === 'string' ? served.trim() : '';
   if (!name) return null;
-  const identity = publicIdentityOf({ external_name: name, public_identity_opt_in: true });
+  const identity = publicIdentityOf({ external_name: name, public_identity_opt_in: true, avatar_url: typeof address === 'string' ? address : '' });
   return identity.optedIn && identity.displayName ? identity : null;
 }
 

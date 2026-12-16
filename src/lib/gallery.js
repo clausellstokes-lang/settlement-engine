@@ -23,7 +23,7 @@ import { REACTION_KEYS } from '../data/galleryReactionVocab.js';
 import { AGE_BAND_IDS } from '../domain/ageBands.js';
 import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrain.js';
 import { clampAliveness } from './galleryAliveness.js';
-import { listedMakerOf } from './publicIdentity.js';
+import { listedMakerFrom } from './avatarUpload.js';
 
 const LIST_PAGE_SIZE = 24;
 const DEFAULT_SORT = 'relevant';
@@ -964,7 +964,7 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // THE MAKER (GALLERY VISITOR 1, unit (53); migration 220): a LISTED settlement's maker, by `publicIdentityOf` alone, from the
     // one name the listed read serves (its `maker_name`, the public name of a maker who opted in; absent or null otherwise). The
     // party link and every other road carry no maker. Nothing else of the row is read for it.
-    maker: partyLink ? null : listedMakerOf(row.maker_name),
+    maker: partyLink ? null : listedMakerFrom(row.maker_name, row.maker_avatar),
   });
 }
 

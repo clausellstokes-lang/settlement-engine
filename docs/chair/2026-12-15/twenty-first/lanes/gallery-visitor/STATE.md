@@ -542,6 +542,41 @@ PINS: `tests/ui/galleryVisitorGuarantee.test.jsx` the right end 'shared Mar 4, 2
 "(09:32) one facts line ...". PICTURES: `pictures-facts/` (2, 1440 and 390).
 CHOICES MADE, FOR STRIKING: 49. the war's words take the line's sentence case and face ("Plagued", "Under occupation").
 
+## (54) THE MAKER'S PICTURE (the chair's orders of 08:11 UTC (3) and 10:43 UTC on 2026-12-16: (A), with its conditions)
+
+BUILT, security class, red first. NEW `supabase/migrations/223_gallery_maker_picture.sql`, NEVER APPLIED (the owner's hand; it
+joins with or after 222): (a) `profiles.avatar_key`, uuid, not null, unique, the database's own random default, outside 212's
+update grant; (b) the avatars bucket's four rules (read, write, replace, sweep) keyed to the caller's OWN key in place of the account
+id, the bucket as 195 made it; (d) `get_gallery_dossier` is 220's body with one column more, `maker_avatar`: the picture's object
+name `{key}/{hash}.webp` only when the maker opted in and the stored address is a Supabase storage address of the avatars bucket
+under the maker's own key, a content-named master; else null. Nothing new granted; no function added.
+THE CLIENT: `src/lib/avatarUpload.js` stores the ladder under the profile's own key (read from its own row) and
+`listedMakerFrom` builds the picture's address from this project's own storage, for an object name of the served shape alone;
+`src/lib/publicIdentity.js` `listedMakerOf` takes that address; `src/lib/gallery.js` the listed maker from both served fields.
+(52)(e) IN THIS COMMIT: the Account's line (`account/AccountIdentitySection.jsx`) now reads "Your public name appears on what you
+publish to the Gallery, and your image beside it on the settlements you publish." (was "... to the Gallery. Your image is shown
+only on this page."); its pin in `tests/copy/wordsBuildC.pins.test.js` moved, old beside new.
+(c), SIGNED AT 10:43, OLD BESIDE NEW: `tests/security/hostedDefaultHarness.js` standing check: a read rule on storage.objects was
+refused when it lacked OWN_FOLDER_TEST or held an OR; now it is refused when it lacks OWN_FOLDER_TEST AND is not a rule of bucket
+'avatars' carrying AVATAR_OWN_KEY_TEST (the caller's own key, compared with whitespace folded), or when it holds an OR.
+RED FIRST (`tests/security/galleryMakerIdentity.pglite.test.js`, the hosted chain): without 223 and the check, the file reds (223
+absent; the key column absent); with them, 13 of 13: the key (own, random, not the id, unique, unwritable); the bucket (an account
+writes, lists, replaces and sweeps under its own key alone; never another's key, never an account id; a visitor lists nothing;
+another account replaces and sweeps nothing); the read (the object name alone when opted in and under its own key; never another
+folder, another host, http, a look-alike host, a rung, a query, a provider's picture, or when not opted in; nothing of the id); the
+standing check (it takes the own-key avatars rule and still refuses an OR, and the same test on another bucket). The setup grants
+the platform's own table grant on storage.objects, which the harness models as a table alone. Client cases:
+`tests/ui/galleryListedMaker.test.js` (two more), `tests/ui/galleryVisitorGuarantee.test.jsx` (the picture in the bar).
+(f) OTHER READS OF AN AVATAR ADDRESS: none. No function serves `avatar_url`; the Account's own pages read their own row.
+PICTURES (`pictures-54/`, 8): the bar at 1440 and 390, signed out, with a picture (`picture-`), a name and no picture (`named-`,
+the letter circle), and no name (`noname-`, no picture though one is stored); the Account's line (`account-line-`).
+HELD, NOT PUSHED (a STOP by label, the chair's word awaited): three security pins red with 223: profileColumnGrants (the new
+column needs its class), migration213AccessClosures section 4 (its avatars arm reads 213's uid rule on the whole chain) and
+migrationSequenceAll (223 stands before 221 and 222 on this lane). hiddenPowerAnyCase sets aside `maker_avatar` beside
+`maker_name` (the 07:34 order's (d), the second of its two keys).
+NOTE FOR STRIKING: 50. the database cannot know this project's own host: a Supabase storage host is required, only the object's
+name is served, and the visitor's page builds the address from its own project (no outside host reaches it).
+
 ## NO "NOTES" ON A SHARED PAGE (the chair's order of 09:35 UTC on 2026-12-16; its re-aim signed at 11:34 UTC)
 
 BUILT (`OutputContainer.jsx`): on a shared page (read only, no save: the Gallery's page and the private link's alike) the "Notes"
@@ -567,7 +602,7 @@ strike (18 to 20 went with V4).
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
 2. NEXT: From the maker's order and pages (220 in place), and no Notes tab on a shared page (Chronicle only with entries): the chair's messages of 09:25, 09:32, 09:35.
-   (54), the maker's picture, waits on my STOP (the storage read rule and the standing check). It is ordered (the chair's 08:11 order, (3)): build it next, in migration 220 while unmerged (else 221),
+   (54) is BUILT (migration 223). The Chronicle item is pushed. From the maker: a NEW function in its own migration after 223 (the chair's 11:34 (2)). (54) was ordered (the chair's 08:11 order, (3)): build it next, in migration 220 while unmerged (else 221),
    with its red-first cases in `tests/security/galleryMakerIdentity.pglite.test.js`; the Account line of (52)(e) changes in its commit.
    Otherwise build only what a chair's message orders, one unit and one push each, on this lane's tip.
 3. On the owner's list, his alone: migrations 218, 219 and 220 applied by his hands before the deploy, once merged; only then

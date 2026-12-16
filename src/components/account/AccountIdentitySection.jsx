@@ -253,7 +253,7 @@ export default function AccountIdentitySection() {
 
       {/* ID7 (ruled by message): the switch and its sentence are cut; the column and every stored value stay. */}
       <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans, marginTop: SP.xs }}>
-        Your public name appears on what you publish to the Gallery. Your image is shown only on this page.
+        Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.
       </span>
     </div>
   );

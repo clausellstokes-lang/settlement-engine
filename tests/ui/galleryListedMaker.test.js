@@ -10,7 +10,9 @@
 import { describe, expect, test, vi, afterEach } from 'vitest';
 
 vi.mock('../../src/lib/supabase.js', () => ({
-  supabase: { from: vi.fn(), rpc: vi.fn() },
+  supabase: { from: vi.fn(), rpc: vi.fn(),
+    // this project's own storage: the one place a picture's address is built from
+    storage: { from: (bucket) => ({ getPublicUrl: (p) => ({ data: { publicUrl: `https://zqproject.supabase.co/storage/v1/object/public/${bucket}/${p}` } }) }) } },
   isConfigured: true,
 }));
 
@@ -61,5 +63,24 @@ describe('the maker of a listed settlement, by publicIdentityOf alone', () => {
     const d = await fetchPublicDossier('zq-listed');
     expect(d.moreByCreator.map((t) => t.slug)).toEqual(['zq-other']);
     expect(JSON.stringify(d.moreByCreator)).not.toContain('Zq Row Author'); // anchored: the tiles are present, their slugs asserted on the line above
+  });
+
+  // (54): the picture, by its served object name alone, addressed from this project's own storage
+  const KEY = '7f2c1b9e-4d3a-4c8e-9b1a-0e5d6f7a8b9c';
+  test('(54) a served picture\'s object name: its address is this project\'s own storage, under the served key', async () => {
+    serve({ ...ROW, maker_name: 'Zq Ashen Quill', maker_avatar: `${KEY}/0123456789abcdef.webp` });
+    const d = await fetchPublicDossier('zq-listed');
+    expect(d.maker).toEqual({ displayName: 'Zq Ashen Quill', optedIn: true,
+      imageUrl: `https://zqproject.supabase.co/storage/v1/object/public/avatars/${KEY}/0123456789abcdef.webp` });
+  });
+
+  test('(54) anything else the read might hand is no picture: another shape, a host, a path, a rung, or no name', async () => {
+    for (const bad of ['https://evil.example/x.webp', `../${KEY}/0123456789abcdef.webp`, `${KEY}/0123456789abcdef-32.webp`,
+      `${KEY}/sub/0123456789abcdef.webp`, 'zq/0123456789abcdef.webp', `${KEY}/0123456789ABCDEF.webp`, 7, null]) {
+      serve({ ...ROW, maker_name: 'Zq Ashen Quill', maker_avatar: bad });
+      expect((await fetchPublicDossier('zq-listed')).maker.imageUrl, String(bad)).toBe('');
+    }
+    serve({ ...ROW, maker_name: null, maker_avatar: `${KEY}/0123456789abcdef.webp` });
+    expect((await fetchPublicDossier('zq-listed')).maker, 'no name, no maker and no picture').toBeNull();
   });
 });

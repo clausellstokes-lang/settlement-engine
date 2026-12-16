@@ -41,7 +41,7 @@
  * imports) and this module consumes it, never the other way round.
  */
 
-import { AVATAR_RUNGS } from './publicIdentity.js';
+import { AVATAR_RUNGS, listedMakerOf } from './publicIdentity.js';
 import { supabase, isConfigured } from './supabase.js';
 
 /**
@@ -138,8 +138,10 @@ export async function contentHash(blob) {
 }
 
 /**
- * The storage key for a rung: `{userId}/{hash}.webp`, with `-128` / `-32`
+ * The storage key for a rung: `{folder}/{hash}.webp`, with `-128` / `-32`
  * suffixes sharing the master's hash stem so the whole ladder is one sweep unit.
+ * The folder is the profile's own random `avatar_key` (migration 223; GALLERY VISITOR 1, unit (54)), never the account id, so
+ * that a picture's address carries nothing that identifies the account.
  *
  * The bucket name is NOT part of the path (Supabase takes it separately).
  *
@@ -251,6 +253,11 @@ export async function uploadAvatarLadder(ladder, { userId } = {}) {
   if (!userId) throw new Error('You must be signed in to upload a profile image.');
   if (!ladder?.master?.size) throw new Error('Nothing to upload.');
 
+  // THE FOLDER IS THE PROFILE'S OWN RANDOM KEY (migration 223), read from the profile's own row: never the account id.
+  const { data: own, error: keyError } = await supabase.from('profiles').select('avatar_key').eq('id', userId).maybeSingle();
+  const folder = typeof own?.avatar_key === 'string' ? own.avatar_key : '';
+  if (keyError || !folder) throw new Error('Profile image storage isn’t set up yet.');
+
   // The MASTER's bytes name the whole ladder — one hash, one sweep unit.
   const hash = await contentHash(ladder.master);
   /** @type {Array<['master'|'standard'|'micro', Blob]>} */
@@ -258,7 +265,7 @@ export async function uploadAvatarLadder(ladder, { userId } = {}) {
   const paths = [];
 
   for (const [rung, blob] of rungs) {
-    const path = avatarObjectPath(userId, hash, rung);
+    const path = avatarObjectPath(folder, hash, rung);
     const { error } = await supabase.storage.from(AVATAR_BUCKET).upload(path, blob, {
       contentType: 'image/webp',
       // Immutable by construction: a different image is a different hash, so a
@@ -275,7 +282,7 @@ export async function uploadAvatarLadder(ladder, { userId } = {}) {
     paths.push(path);
   }
 
-  const { data } = supabase.storage.from(AVATAR_BUCKET).getPublicUrl(avatarObjectPath(userId, hash, 'master'));
+  const { data } = supabase.storage.from(AVATAR_BUCKET).getPublicUrl(avatarObjectPath(folder, hash, 'master'));
   const url = data?.publicUrl;
   if (!url) throw new Error('Upload succeeded but no public URL was returned.');
   return { url, hash, paths };
@@ -323,4 +330,22 @@ export async function sweepAvatarLadder(masterUrl) {
   } catch {
     /* an orphaned object is harmless; a thrown sweep during a good save is not */
   }
+}
+
+/** A master's object name as the listed read serves it (migration 223): `{avatar key}/{16 hex}.webp`, nothing else. */
+const SERVED_AVATAR = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[0-9a-f]{16}\.webp$/;
+
+/**
+ * A LISTED GALLERY SETTLEMENT'S MAKER, WITH THE PICTURE (GALLERY VISITOR 1, unit (54)): the served public name and the served
+ * picture's object name, through `publicIdentityOf` (lib/publicIdentity.js :: listedMakerOf). The picture's address is built
+ * from THIS project's own storage, never from a host the server or a row names; an object name of any other shape is no picture.
+ * @param {unknown} name the listed read's `maker_name`
+ * @param {unknown} picture the listed read's `maker_avatar`
+ */
+export function listedMakerFrom(name, picture) {
+  let address = '';
+  if (typeof picture === 'string' && SERVED_AVATAR.test(picture) && isConfigured && supabase?.storage) {
+    address = supabase.storage.from(AVATAR_BUCKET).getPublicUrl(picture)?.data?.publicUrl || '';
+  }
+  return listedMakerOf(name, address);
 }
