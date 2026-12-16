@@ -1,9 +1,8 @@
 /**
- * UnlistedShareBar.jsx — the active party-link controls for an UNLISTED share
- * (Vision V-20). Presentational leaf extracted from ShareToGallery (hot-file
- * ceiling): copy the party link, rotate it (revoking every old copy), or stop
- * sharing. House voice + a11y (button titles); state + handlers live in the
- * parent.
+ * UnlistedShareBar.jsx: the private link's own controls (Vision V-20; SHARE MODEL, S2 (b)), drawn under
+ * "Private link" once it is shared that way. Presentational leaf extracted from ShareToGallery (hot-file
+ * ceiling): copy the link, make a new one (every old copy stops working), and update open pages live.
+ * Stopping is the share settings' own choice "Stop sharing". State and handlers live in the parent.
  */
 import Button from '../primitives/Button.jsx';
 import { SHARE_SETTINGS as W } from '../../copy/shareSettings.js';
@@ -14,13 +13,13 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 /**
  * @param {{
  *   copied?: boolean, busy?: boolean, error?: (string|null),
- *   onCopy: () => void, onRotate: () => void, onStop: () => void,
+ *   onCopy: () => void, onRotate: () => void,
  *   live?: boolean, liveBusy?: boolean, liveError?: (string|null), onLive?: ((next: boolean) => void)|null,
  * }} props
  * `onLive` (LIVE, migration 215): the "Update open pages live" switch; absent, no switch renders.
  */
 export default function UnlistedShareBar({
-  copied = false, busy = false, error = null, onCopy, onRotate, onStop,
+  copied = false, busy = false, error = null, onCopy, onRotate,
   live = false, liveBusy = false, liveError = null, onLive = null,
 }) {
   const mobile = useIsMobile();
@@ -43,9 +42,6 @@ export default function UnlistedShareBar({
         busy={busy}
       >
         {W.newLink}
-      </Button>
-      <Button variant="ghost" size="sm" onClick={onStop} busy={busy}>
-        {busy ? 'Working…' : 'Stop sharing'}
       </Button>
       {error && (
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: chromeFontSize(FS.xs, mobile), color: RED }}>

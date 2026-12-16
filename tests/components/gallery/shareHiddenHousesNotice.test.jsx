@@ -59,7 +59,7 @@ describe('the party link bar', () => {
 
   test('the public state and the unshared state do not', async () => {
     await share({ isPublic: true, publicSlug: 'rivermouth' });
-    expect(screen.getByRole('button', { name: /^manage gallery$/i })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'Public' }).checked).toBe(true); // SHARE MODEL: the chosen way is the state
     expect(has(PARTY)).toBe(false);
     cleanup();
     await share({ isPublic: false });

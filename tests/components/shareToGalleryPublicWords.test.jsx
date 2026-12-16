@@ -22,11 +22,19 @@ vi.mock('../../src/lib/gallery.js', () => ({
 }));
 
 import ShareToGallery from '../../src/components/ShareToGallery.jsx';
+import { choose } from '../helpers/shareChoice.js';
 
 const SETTLEMENT = { name: 'Rivermouth', tier: 'town', npcs: [] };
 
 function renderDialog(phase) {
   storeRef.current = { auth: { user: { id: 'u1' } }, updateSavedSettlement: vi.fn(), savedSettlements: [], campaigns: [] };
+  // SHARE MODEL, S2 (b): the line of what a public page shows stands under the choice "Public".
+  const out = renderWithin(phase);
+  choose('Public');
+  return out;
+}
+
+function renderWithin(phase) {
   return render(
     <ShareToGallery
       saveId="save-1"

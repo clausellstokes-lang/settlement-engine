@@ -514,6 +514,7 @@ export default function SettlementDetail({
             visibility={liveSaveEntry?.visibility} unlistedSlug={liveSaveEntry?.unlisted_slug}
             settlement={currentSettlement}
             galleryDescription={liveSaveEntry?.gallery_description}
+            gallerySummary={liveSaveEntry?.gallery_summary}
             galleryTitle={liveSaveEntry?.gallery_title}
             galleryImageUrl={liveSaveEntry?.gallery_image_url}
             galleryImageAlt={liveSaveEntry?.gallery_image_alt}

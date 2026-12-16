@@ -10,6 +10,7 @@
 import React from 'react';
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { choose } from './../helpers/shareChoice.js';
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
@@ -42,7 +43,8 @@ function plain(el, what) {
 
 describe('the share\'s panel stands on the paper', () => {
   test('private: the details body and its options carry no fill and no edge; their inks the root\'s', async () => {
-    await mount({}); // the details stand open in the private state
+    await mount({});
+    choose('Public'); // SHARE MODEL, S2 (b): the details stand under the choice "Public"
     const dm = document.getElementById('share-to-gallery-dm').closest('label');
     const imp = document.getElementById('share-to-gallery-importable').closest('label');
     plain(dm, 'the DM option');
