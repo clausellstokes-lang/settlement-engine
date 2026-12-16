@@ -576,14 +576,14 @@ export const en = Object.freeze({
       wanderer: {
         name:        'Wanderer',
         priceLabel:  'Free',
-        tagline:     'For the curious DM trying things out.',
+        tagline:     'For a DM trying it out.',
         cta:         'Start free',
         // Size is FREE: a free account generates ANY size up to metropolis
         // (anon visitors cap at town — signing up is what unlocks full size).
         features: [
           'Forge any size, from thorpe to metropolis',
           '3 saved settlements',
-          'Share your settlements to the community Gallery',
+          'Share settlements to the Gallery',
           'Keep any dossier’s PDF for $2.99, yours to re-download',
           'Pay-per-use narrative refinement (credit packs)',
         ],
@@ -592,15 +592,15 @@ export const en = Object.freeze({
         name:        'Cartographer',
         priceLabel:  '$5.99',
         priceSub:    'per month',
-        tagline:     'For the DM running a campaign.',
+        tagline:     'For a DM running a campaign.',
         cta:         'Subscribe',
         // NOTE: size is FREE (free accounts reach metropolis), so "capital size"
         // is no longer a premium bullet. The premium product is the living
         // SIMULATION; storage/saves stays as a secondary bullet.
         features: [
           'Advance time and run the region for years',
-          'Campaigns: link settlements into one living world',
-          'The self-ending war layer + the living pantheon',
+          'Campaigns: link settlements into one Realm',
+          'Wars that resolve themselves, and a living pantheon',
           'Custom content',
           'Import settlements from the Gallery',
           'Unlimited saves',

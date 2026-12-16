@@ -82,7 +82,7 @@ not reachable on the running build and was read in the code.
 | K2 | Under it | REASON + PROMISE (a price) | "Sign in (free) to unlock thorpe, hamlet, village, city, and metropolis, to customize, and save up to 3 drafts. Keep any dossier's PDF for $2.99, or export freely with Cartographer." | HELD | DRAFT: "Sign in to forge every size, make your own choices and save up to 3 drafts. Or keep this draft's PDF for $2.99." | Section D: a price and a plan's promise. The draft: C 7 ("unlock" restates "Sign in"; the list of sizes is "every size"); one list (b) |
 | K3 | Its button | ACTION (sign-in family) | "Create free account" | HELD | DRAFT: "Create account" | Section D (the sign-in's family; "free" a price). One list (d) |
 | K4 | The plans' head (`AnonTierTeaser.jsx`) | LABEL (money) | "What a free account unlocks" | HELD | DRAFT: "Plans" | Section D. Its cards print `pricing.tiers.*` (the plans' page's keys: ANOTHER'S) |
-| K5 | The plans' cards: names, prices, taglines, three features each, "Under development" | PROMISE (money) | (the plans' page's own lines) | ANOTHER'S | (the plans' page's unit) | Section D and A: the keys are the plans' page's |
+| K5 | The plans' cards: names, prices, taglines, three features each, "Under development" | PROMISE (money) | (the plans' page's own lines) | ANOTHER'S | five lines RULED by the chair at 05:36 UTC and BUILT here (STATE): two taglines and three features | Section D and A: the keys are the plans' page's; the chair's order from STRICT B 1's rows 18, 22, 34, 40, 41 |
 | K6 | Each card's button | ACTION | "Sign in (free)" | HELD | DRAFT: "Sign in" | Section D; one list (d) |
 | K7 | The foot (as F15) | REASON | (F15) | REWRITTEN | (F15) | As F15 |
 

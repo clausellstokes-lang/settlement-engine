@@ -56,7 +56,7 @@ describe('PricingPage — A/B copy variant', () => {
     // the default card's "Unlimited saves" is now the ladder's "Library saves" cell, which prints
     // under both flags and so tells them apart no more; the default framing is read from a default
     // feature line the Cartographer's column still prints, and the variant's line is absent.
-    expect(text).toContain('campaigns: link settlements into one living world');
+    expect(text).toContain('campaigns: link settlements into one realm');
     // anchored: the same text contains the default feature line on the line above
     expect(text).not.toContain('a chronicle that writes itself');
     // SITE-PAGE PRICING 5: the default card's monthly-credits line left with the page's own row (ruling (a)).

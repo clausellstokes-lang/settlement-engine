@@ -94,6 +94,21 @@ columns; the files moved:
   `create-search-echo.spec.js`, `create-search-held.spec.js` with `e2e/fixtures/createSearchHeldRest.json`,
   `engine-remote-flagged.spec.js`, `signin-one-container.spec.js`.
 
+## THE CHAIR'S ORDER OF 05:36 UTC (five plan lines the visitor's teaser prints, from STRICT B 1's rows 18, 22, 34, 40, 41)
+
+Built in `src/copy/en.js` (`pricing.tiers.*`, the default tiers only; the variant's keys untouched), in place:
+- `wanderer.tagline`: "For the curious DM trying things out." -> "For a DM trying it out."
+- `cartographer.tagline`: "For the DM running a campaign." -> "For a DM running a campaign."
+- `wanderer.features[2]`: "Share your settlements to the community Gallery" -> "Share settlements to the Gallery"
+- `cartographer.features[1]`: "Campaigns: link settlements into one living world" -> "Campaigns: link settlements into one Realm"
+- `cartographer.features[2]`: "The self-ending war layer + the living pantheon" -> "Wars that resolve themselves, and a
+  living pantheon"; its mark stays: `src/components/pricing/closedLines.js` keys the line by its words, moved with it.
+Pins moved with them, old beside new: `tests/components/sellingDoors.test.jsx` (two lists of marked lines: the old war
+line -> the new); `tests/ui/pricingPageVariant.test.jsx` ("one living world" -> "one realm", lower-cased by the case);
+`tests/copy/landingClaimsParity.test.js` ("share your settlements to the community gallery" -> "share settlements to
+the gallery"). The 36 files that draw these keys or the teaser run green.
+Not moved: `src/components/organic/samples/fixtures.js` (a sample page's own copy of the old words, not these keys).
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/strict-c-2026-12-16` and stand at its tip; read the seating message, COMMON, the two
