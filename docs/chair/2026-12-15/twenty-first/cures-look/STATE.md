@@ -995,6 +995,20 @@ or more; nothing under 12. Anchored on five or more such labels seen. CONTROL in
 at 12 px not in capitals and a marked label at 11 px all fail; a marked label at 12 px in capitals passes. Old: 14 px for every inline
 size. Green.
 
+## THE SURVEYOR LEAVES HOME'S PLAN STRIP (the owner's word of about 12:58 UTC, "Hide surveyor card from the home where it shows plans"; the chair's order of 12:58 UTC, with (h1)(g))
+
+BUILT, the commit after (g)'s and (h)'s (both were pushed before the order reached this seat). The Surveyor's entry in
+`closer.tiers` (src/copy/landing.js) carries `onHome: false`; `TierStrip`'s filter reads it beside `isInvitationOnly` (the tier's own
+property). The strip shows Wanderer and Cartographer, two across at a desk; no word of any tier changed; the entry stays. Pricing
+reads its own data and is unchanged. Tests: `tests/ui/homeLanding.test.jsx` "Home's plan strip shows Wanderer and Cartographer, not
+Surveyor" (red with the flag taken out, the plant reverted and the file's sha256 shown equal); the public-tiers test re-aimed to
+count a tier hidden by `onHome: false` with the invitation-only ones (two public, was three); (g)'s card table loses its Surveyor
+row; CONTROL: `tests/ui/pricingPageBands.test.jsx` "the Surveyor's section stays on Pricing". Picture: `h1-closer-1440-g2.jpg`. AT 390
+NO PICTURE: Home's lower part, the plan strip with it, is not mounted on a phone (ODQ section 934.27), so there is no strip to show.
+OTHER LINES ON HOME, FOR THE CHAIR'S WORD (nothing changed): (1) the closer's link "Compare plans" (`closer.fullPricing`,
+LandingBelowFold.jsx), which leads to Pricing, where more plans than the two stand; (2) the voice's "5 credits" (`voice.credit`) and
+"AI writes the narration. You can remove it at any time." (`voice.aiNote`), which speak of the AI's credits, not of a plan by name.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the

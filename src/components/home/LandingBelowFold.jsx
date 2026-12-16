@@ -515,7 +515,9 @@ function TierStrip() {
   // config/pricing.js's `isInvitationOnly` (car 06d04c7c4), which composed in with the
   // consist — so the strip and the pricing page now read ONE predicate rather than two
   // spellings of the same question, which is what the inline copy was a placeholder for.
-  const tiers = (tl('closer.tiers') || []).filter((tier) => !isInvitationOnly(tier));
+  // A tier marked `onHome: false` (the Surveyor, by the owner's word of 2026-12-16) is not shown here either: the TIER'S OWN
+  // property again, never its spelling. Pricing keeps it.
+  const tiers = (tl('closer.tiers') || []).filter((tier) => !isInvitationOnly(tier) && tier.onHome !== false);
   return (
     <div style={{
       // Owner order (2026-07-22): a TWO-BY-TWO grid (Wanderer + Cartographer on

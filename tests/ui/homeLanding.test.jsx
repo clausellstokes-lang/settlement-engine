@@ -381,18 +381,34 @@ describe('HomeLanding — scrollable landing', () => {
   // listing it, keyed on the tier's own `invitationOnly` flag rather than on the
   // spelling 'Founder' — the same flag lane 31's `isInvitationOnly` predicate
   // reads, so a second invitation-only tier is covered the day it is added.
+  // THE OWNER'S WORD OF ABOUT 12:58 UTC ON 2026-12-16, "Hide surveyor card from the home where it shows plans" (the chair's order
+  // of 12:58 UTC to CURES LOOK 4): Home's plan strip names Wanderer and Cartographer, two across, and not Surveyor; the Surveyor's
+  // entry stays in the registry, hidden by its own flag. Pricing keeps its Surveyor section (the control, in
+  // tests/ui/pricingPageBands.test.jsx, "the Surveyor's section stays on Pricing").
+  test("Home's plan strip shows Wanderer and Cartographer, not Surveyor", async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const closer = container.querySelector('#closer');
+    const names = [...closer.querySelectorAll('span')].map((el) => el.textContent);
+    expect(names).toContain('Wanderer');
+    expect(names).toContain('Cartographer');
+    expectAbsentWithAnchor(names, 'Surveyor', 'Wanderer', 'Home\'s plan strip');
+    expect(landing.closer.tiers.find((t) => t.name === 'Surveyor')?.onHome).toBe(false);
+  });
   test('the closer strip lists public tiers only', async () => {
     renderLanding();
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
 
     const all = landing.closer.tiers;
-    const publicTiers = all.filter((tier) => !tier.invitationOnly);
-    const invited = all.filter((tier) => tier.invitationOnly);
+    // RE-AIMED (the owner's word of about 12:58 UTC on 2026-12-16, "Hide surveyor card from the home where it shows plans"; CURES
+    // LOOK 4): a tier marked `onHome: false` leaves Home's strip as an invitation-only one does, by its own property.
+    const publicTiers = all.filter((tier) => !tier.invitationOnly && tier.onHome !== false);
+    const invited = all.filter((tier) => tier.invitationOnly || tier.onHome === false);
     // ANTI-VACUITY, BOTH WAYS: the registry must still carry an invitation-only
     // tier (or this test proves nothing) and must still carry public ones (or the
     // strip rendering nothing would pass).
     expect(invited.length, 'no invitation-only tier remains — this pin has no subject').toBeGreaterThanOrEqual(1);
-    expect(publicTiers.length, 'the closer strip has no public tiers left').toBeGreaterThanOrEqual(3);
+    expect(publicTiers.length, 'the closer strip has no public tiers left').toBeGreaterThanOrEqual(2);
 
     // getAllByText, not getByText: 'Cartographer' is ALSO the realm section's
     // gold waypoint pill (landing.realm.waypointPill), so the tier name is
@@ -685,7 +701,6 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
     const CARDS = {
       Wanderer: { left: '', top: '', badge: 'rgba(244, 234, 208, 0.7)' },
       Cartographer: { left: GOLD_LINE, top: '', badge: null },
-      Surveyor: { left: '', top: GOLD_LINE, badge: null },
     };
     const names = (tl('closer.tiers') || []).map((t) => t.name);
     const cards = [...closer.querySelectorAll('div')].filter((d) => names.includes(d.firstElementChild?.firstElementChild?.textContent));

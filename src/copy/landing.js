@@ -298,7 +298,9 @@ export const landing = {
       // The Cartographer line ends on the Realm, which wears the door's mark (LandingBelowFold CLOSED_TIER_SENTENCE).
       { name: 'Wanderer',     badge: 'Free', body: 'Every size, {freeSaves} saved settlements, sharing to the Gallery.' },
       { name: 'Cartographer', badge: '',     body: 'Unlimited saved settlements and exports. Copy from the Gallery. The Realm:', accent: true },
-      { name: 'Surveyor',     badge: '',     body: 'AI tasks, paid by the credit, with Cartographer. Bring your own key.', aiWall: true },
+      // `onHome: false`: the tier is not shown in Home's plan strip (the owner's word of about 12:58 UTC on 2026-12-16, "Hide surveyor
+      // card from the home where it shows plans"; CURES LOOK 4, with (h1)(g)). Pricing keeps its own Surveyor section.
+      { name: 'Surveyor',     badge: '',     body: 'AI tasks, paid by the credit, with Cartographer. Bring your own key.', aiWall: true, onHome: false },
       // ⛔ AN INVITATION-ONLY TIER LEAVES THE PUBLIC PATH (owner, ODQ §934.24
       // addendum). The Founders' Hall is given and never sold, so advertising it
       // to a logged-out visitor on the page whose job is to get them forging is

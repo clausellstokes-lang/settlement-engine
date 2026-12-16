@@ -137,6 +137,12 @@ describe('PricingPage — the five-band drift contract', () => {
   // cut by the chair's ruling on the pricing lane's Q1 (the sample's plan table carries no note);
   // what says where Surveyor went is now the ladder's own `surveyor-stages` row, which reads
   // 'per task' in the table, and the Surveyor's own section, which follows the table on the page.
+  // THE CONTROL OF HOME'S HIDDEN SURVEYOR (the owner's word of about 12:58 UTC on 2026-12-16; CURES LOOK 4): Home's plan strip no
+  // longer shows the Surveyor; Pricing keeps the Surveyor's own section.
+  it('the Surveyor\'s section stays on Pricing', () => {
+    const { container } = renderPage();
+    expect(container.querySelector('#tier-surveyor-name')?.closest('section'), 'the Surveyor section did not render').toBeTruthy();
+  });
   it('the comparison table says where Surveyor went', () => {
     const { container } = renderPage();
     const table = container.querySelector('#comparison-heading').closest('section');
