@@ -94,6 +94,13 @@ export const BM_SPOT_OFFSET = 0;
  * width (dossierRail.css `--lk-bm-box`, 12rem). The sheet's own place and width do not change.
  */
 export const BM_BOX_MOST_REM = 13.5;
+/**
+ * THE BOOKMARK OFF THE WINDOW'S EDGE (CURES LOOK 2, unit (30); the owner's word of 2026-12-16: "the bookmark to the left should not
+ * be to the edge of the screen (or the right if it's set that way. We want some margins to show a hint of the background behind
+ * between its edge and the edge of the screen"): the box's painted edge (its blotched paper past its box, `--wash-box-dl` or
+ * `--wash-box-dr`) stands this many rem off the window's edge, the room taken out of the box's own width, never the sheet's.
+ */
+export const BM_EDGE_GAP_REM = 0.5;
 
 function placeUnderBar(frame, rail) {
   if (!frame) return;
@@ -153,8 +160,10 @@ function placeUnderBar(frame, rail) {
     const given = getComputedStyle(rail).getPropertyValue('--lk-bm-box').trim();
     const least = (parseFloat(given) || 12) * (given.endsWith('px') ? 1 : rem);
     const s = sheet.getBoundingClientRect();
-    const margin = frame.classList.contains('lk-dr-frame--right') ? document.documentElement.clientWidth - s.right : s.left;
-    frame.style.setProperty('--lk-bm-w', `${Math.min(BM_BOX_MOST_REM * rem, Math.max(least, margin))}px`);
+    const right = frame.classList.contains('lk-dr-frame--right');
+    const margin = right ? document.documentElement.clientWidth - s.right : s.left;
+    const spill = parseFloat(getComputedStyle(rail).getPropertyValue(right ? '--wash-box-dr' : '--wash-box-dl')) || 0;
+    frame.style.setProperty('--lk-bm-w', `${Math.min(BM_BOX_MOST_REM * rem, Math.max(least, margin) - spill - BM_EDGE_GAP_REM * rem)}px`);
   }
   rail.style.maxHeight = 'none';
   const whole = rail.offsetHeight;

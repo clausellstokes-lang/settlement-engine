@@ -339,9 +339,9 @@ touches run on the base first (a scratch worktree at `0aa137fb`).
 | unit | what | state |
 |---|---|---|
 | (27) | the Crisis sub-tab drawn exactly as its siblings: no ground, no blot, no red word, their weight, their underline when chosen | BUILT `e871c611b762fd2561b88c69e21bd7c15ddd2b0a` |
-| (28) | "Rumors & News" loses its purple launch tone, drawn as every other tab | BUILT (this push) |
-| (29) | War and Faith hidden behind one switch file each, `src/config/` | not begun |
-| (30) | the dossier's bookmark off the window's edge, a margin out of its own width | not begun |
+| (28) | "Rumors & News" loses its purple launch tone, drawn as every other tab | BUILT `1b6693c7fb33c07f62a603533baa0e4a6f19d34c` |
+| (29) | War and Faith hidden behind one switch file each, `src/config/` | STOPPED (sent 03:36 UTC): `tests/security/campaignPartsReadThePage.test.jsx`, "the maker's own page (the control): ... the War tab print as today"; built, not committed |
+| (30) | the dossier's bookmark off the window's edge, a margin out of its own width | BUILT (this push) |
 | (31) | the Account's AI model choice to the head of Data, its own Save | waits for the third merge |
 | held | the Account's tabs at 390 to 14 px, its chosen tab a blot, its model choice an underline field | wait for the third merge |
 | (21) | the 23 reds of (12), re-aimed to the ruled floor | not begun |
@@ -370,10 +370,37 @@ reads the rumors' teaser (unused by the strip now); War and Faith keep their ton
 `campaignPartsReadThePage` (security, run, not touched: green), `lookChromeIndexTabs`, `dossierWordsHold`,
 `dossierPhoneFloorAllViews`, `dossierDeviceCeilings`, `tierViewerRender`: the reds those of the base alone.
 
+## UNIT (29), STOPPED
+
+Built in the tree and NOT committed: a new `src/config/dossierWorldTabs.js` (`WAR_TAB_SHOWN = false`, `FAITH_TAB_SHOWN = false`, its
+comment quoting the owner's word), and in `src/components/OutputContainer.jsx` the import and the two registrations gated
+(`...(WAR_TAB_SHOWN ? [war] : [])`, `...(FAITH_TAB_SHOWN && hasFaithTab ? [faith] : [])`). Every nav, Jump to, search and link of the
+page reads `allTabs`, so nothing else changes. RED UNDER IT: `tests/security/campaignPartsReadThePage.test.jsx` (the maker's control
+prints the War tab's "fully mobilized"): A STOP BY ITS LABEL, sent to the chair; and, re-aimable if the chair lets it go on,
+`tests/components/tierViewerRender.test.jsx` ("twelve towns: sf-tab-faith registers for both owners") and
+`tests/ui/lookChromeIndexTabs.test.jsx` (4) (it opens the War tab; red on three faces on the base already). To rebuild: the two
+edits above, as written in this paragraph.
+
+## UNIT (30)
+
+MEASURED at 1280, 1440 and 1920 by 900 on a made draft, the box at the left and at the right: at 1280 and 1440 the box stood 216 px
+wide from the sheet's edge (224 px of margin) and its blotched paper (`--wash-box-dl` 32 px, `--wash-box-dr` 29 px, past the box)
+ran past the window's edge: no painting between. At 1920 the margin is 360 and the box stood 144 px off the edge already. CURE
+(`src/components/organic/DossierRail.jsx`, where the part hands the box's width `--lk-bm-w`): the width is the margin (or the
+least) less the box's painted spill on its window side and a new named room `BM_EDGE_GAP_REM` (0.5 rem), capped at the most (13.5
+rem) as before. AFTER: at 1280 and 1440 the box 184 px at the left (187 at the right), its box 40 px off the left edge (37 off the
+right), its paper's blotched edge 8 px clear of the window with the painting through its wandering; at 1920 unchanged (216). The
+sheet and its column do not move (column 225 to 1215 at 1440, before and after); the box's top, its folds and its marks
+unchanged; the phone (no side rail) unchanged. Ran by name: the eight files naming the rail: 103 of 106, the three red
+`frameFloatingPanel`'s, red on the base (CURES LOOK 1, unit (6)).
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 2)
 
 1. (27) The crisis tab, chosen, is underlined as its siblings are, and its words take the siblings' ink; nothing of red remains on
    it, idle or chosen.
+2. (30) The margin is the box's painted spill (32 px at the left, 29 at the right) and 0.5 rem more, so the paper's blotched edge
+   stands 8 px clear of the window and the painting shows through its wandering: a hint, not a gap. Where it is taken, the box may
+   stand under its least width (184 px against 192), its longest lines wrapping, rather than the sheet's column narrowing.
 
 ## SIGNED BY THE SEAT (N-96) (CURES LOOK 2)
 
@@ -393,12 +420,14 @@ reads the rumors' teaser (unused by the strip now); War and Faith keep their ton
    2's), the seating message of CURES LOOK 2 (record `lane/chair-2026-11-08`, `docs/chair/2026-12-15/twenty-first/seats/`), its
    start chain (`prompts/START-CURES-LOOK-1.txt`, `orders/ORDER-0107-CURES-LOOK-1.txt`), COMMON-TWENTIETH and COMMON-TWENTY-FIRST,
    then the chair's file `CHAIR-HANDOFF-TWENTY-FIRST.md` from X-7 on, and every entry newer than X-9 naming this lane.
-2. BUILT: CURES LOOK 1's units (see its table) and CURES LOOK 2's units marked BUILT above. NEXT, IN ORDER: (29) the switch file
+2. BUILT: CURES LOOK 1's units (see its table) and CURES LOOK 2's units marked BUILT above. NEXT: (29) waits on the chair's word on its STOP; (30) is BUILT. The (29) the switch file
    `src/config/dossierWorldTabs.js` (`WAR_TAB_SHOWN`, `FAITH_TAB_SHOWN`, false) and the two registrations in OutputContainer
    gated on them; KNOWN: it reds `tests/security/campaignPartsReadThePage.test.jsx` ("the maker's own page (the control): ...
    the War tab print as today"), a pin under `tests/security/`: a STOP by its label, sent to the chair, not re-aimed; (30) the
-   bookmark's margin (`organic/dossierRail.css`, the side rail at the desk); then (31) and the Account's three held parts with the
-   third merge (its sha by the chair's message; merge, never rebase); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6).
+   bookmark's margin: BUILT; then (31) and the Account's three held parts with the
+   third merge (THE CHAIR'S MESSAGE OF 03:26 UTC: pushed at `eafdbfab9d96666a04d208396e4716a8e28afa3b` on
+   `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
+   the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6).
 3. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
    `--no-verify`. After each push one line to the chair (session_019yED1Q88q87QZZumdG6rAK): CURES LOOK 2 UNIT <n> BUILT <sha>,
    with the count of CHOICES MADE; or CURES LOOK 2 STOP and the label. Scratch tools (a vite server in `--mode e2e`, Playwright
