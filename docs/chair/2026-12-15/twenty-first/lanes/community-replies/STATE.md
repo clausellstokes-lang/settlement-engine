@@ -7,7 +7,9 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
 
 ## WHERE IT STANDS (written 2026-12-16 08:53 UTC)
 
-- R1, THE DATABASE HALF: BUILT, this push. Migration 221, its library, its tests, red first.
+- R1, THE DATABASE HALF: BUILT AND PUSHED at `14d5b578388cfc8836981a2d9d19e4590350e9ab` (the hook's three lane gates
+  passed: the type ratchet 167 of 167, the strict domain 1113 of 1113, the linter). Migration 221, its library, its tests,
+  red first. Reported to the chair by message.
 - R2, THE PAGE HALF: NOT BEGUN. It waits on GALLERY VISITOR 1's Community tab: the chair sends the commit to merge by
   message. Its visible lines are drafted and sent to the chair BEFORE they are built.
 
@@ -37,7 +39,8 @@ reply leaves no notice that shows its words. Plus the MAKER mark (never on a tom
 - On the base: the security suite RED (the presence case fails, 46 held); the client suite RED (its module missing).
 - With 221: security 47 of 47, client 5 of 5 with `tests/lib/gallery.test.js` (55 of 55 together).
 - 18 plants in 221, each reds the security suite, one guarantee at least each (G1 1, G2 3, G3 2, G4 3, G5 2, G6 2, G7 2, G8 2,
-  the MAKER mark 1); 221's sha256 `fdafc2cd07c872e223782655150b53d0095004670a7027b80c84198716b092de` before and after.
+  the MAKER mark 1); run again on 221 as pushed, all 18 red; its sha256
+  `543166f99d68ca9c3e372b54349ac2298d4e91b04700c8e7b274e37b1a16838d` before and after.
 - 3 plants in the client (the mark on a tombstone, an open notice kind, an @ list of any string), each red; each file's sha256
   equal after.
 
