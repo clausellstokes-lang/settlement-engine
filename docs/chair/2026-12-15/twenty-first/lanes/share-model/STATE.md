@@ -12,7 +12,45 @@ Seated 2026-12-16 by the twenty-first chair (security class). Base `828f17825372
 - The ninth merge (`6dcff43aab6f363d059e4f1f43eeda53231f1f86`, named accepted on the chair's record) merged in plainly at the
   tip of this push; one conflict, the grants register's two lane notes, both kept. On the merged tree `shareOneWay`,
   `hostedDefaultGrants`, `migrationSequenceAll` (gapless now), `serverOwnedColumns` and `migrationSearchPathPin`: 105 of 105.
-- S2, the page half: NOT BEGUN. This seat closed at its context line (COMMON point 11) after the merge.
+- S2, the page half: SHARE MODEL 1 closed at its context line (COMMON point 11) after the merge, at `7616e702`.
+  SHARE MODEL 2 (seated 2026-12-16, security class) holds the lane from there.
+
+## SHARE MODEL 2
+
+- S2 (a), THE WORDS: BUILT at `d53dc31412f4ef798ec2d05cfee53ca69e742777`, sent to the chair to read whole. Every ruled row
+  that stands on a line the page draws today, changed in place; the words of controls not yet drawn in
+  `src/copy/shareSettings.js`; the pins moved with their strings; `tests/components/shareSettingsWords.test.js` new.
+- Reds of the base tree, measured at `7616e702` in a scratch worktree and unchanged by this lane (not this seat's):
+  `phoneChromeFloor.census` (3), `wordsBuildC.pins` (RULED-4 DS4, `CampaignImportPanel.jsx`), `galleryPage` (2),
+  `voiceMechanics` (2), `errorCopyBaseline` (2, the same two files), `oneList.walker`, `presumedThings.walker` (4),
+  `sourceCitationIntegrity.walker` (2), `styleLaw.walker`, `playerFilesAtRest` (f), `partyLinkView` (the control).
+
+### CHOICES MADE BY SHARE MODEL 2, FOR STRIKING
+
+1. The words of controls not yet drawn stand in one copy file (`src/copy/shareSettings.js`); words on lines drawn today stay
+   in their components, as the code holds them. The promise line (row 10) stays in `ShareToGallery.jsx`, where a contract
+   of the security folder reads its chronicle clause.
+2. Rows 53 and 54 (the server's two limits): 222 is not touched; the page maps the server's message to the ruled line.
+   A settlement taken down keeps the server's words (row 56, held); every other failed share write shows the page's own
+   error (rows 31, 55, 57), never the server's message.
+3. Row 61: the base reads "Only unlisted" (beside "Only yours"), not the table's "My unlisted only"; built as "Only private
+   links", in the form of its neighbour.
+4. Row 50: the upload keeps its form (`e.message ||` the page's words); a bare literal there would raise the error-copy ratchet.
+5. Row 52: the count "0 / 4,000" is the editor's own, so the Description's editor wherever it is mounted (the Community
+   tab's From the maker included) shows it.
+6. Row 24 and 27's lines under the name: `Field` gains a `hint` line under its name; its look is unit (c)'s.
+7. Not in the table and left as they read, for the chair: CurateMode's own heading "Curate for visitors" (the region the
+   button "Choose what’s hidden" opens) and its rows "Hidden from visitors, by default / by you"; the rotate error "Could
+   not rotate the link"; the editor's "At the 4000-character limit. Trimmed to fit."; the Guide's "Manage gallery" (STRICT I's).
+
+### SIGNED BY SHARE MODEL 2 (N-96)
+
+- `tests/components/doorsGuideShareCanon.test.jsx`: the Button double found the export control by its title (row 3, gone);
+  now by its words "Export to gallery". The lines REST and PUBLIC_LINE re-aimed to the ruled row 10 and rows 11 to 14 gone.
+- `partyLinkShareDialog`, `shareHiddenHousesNotice`, `shareHidingSaidPlainly`, `galleryPostingFree`, `shareToGalleryHeldCopy`,
+  `shareToGalleryReloadSeed`, `galleryDescriptionEditor`, `shareToGalleryPublicWords`: each query or sentence re-aimed to its
+  ruled row ("Copy link", "New link", "Save", "Choose what’s hidden", "Hidden from readers", "5 / 100", row 35, row 10);
+  where both links stand at once the two "Copy link" buttons are counted (two). Every behaviour assertion kept.
 
 ## S1 evidence (all runs by name, through `scripts/gate-tail.sh`)
 
@@ -98,7 +136,7 @@ Public is `is_public`; Private link is not Public with `unlisted_slug`; not shar
    Your messages go to the chair's session alone. Run `shareOneWay` by name once to confirm the tree (105 of 105 with the four
    named above).
 2. S2, in this order, each step pushed with this plan current:
-   (a) THE WORDS COMMIT FIRST, its sha to the chair, read whole by it before the rest joins. Every displayed apostrophe is
+   (a) BUILT by SHARE MODEL 2 at `d53dc31412f4` (above). THE WORDS COMMIT FIRST, its sha to the chair, read whole by it before the rest joins. Every displayed apostrophe is
        U+2019 (write the character itself). The words are `WORD-TABLE.md` as offered, EXCEPT what the chair changed at 13:18 UTC:
        - row 17: "Can’t share yet: {count} consistency {issues} to resolve: {details}";
        - row 20: "Share the AI-narrated version" (row 21's lead "instead of the settlement as simulated." stays with it);
