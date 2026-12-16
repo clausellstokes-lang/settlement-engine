@@ -59,16 +59,16 @@ lowered), `tests/components/phoneChromeFloor.census.test.js` (4), `tests/lint/ra
 my tree.
 
 ## For the chair
-- HELD rows 34 (the PDF's purchase clause in step 8), 98 (the sharing entry, the share panel's own sentences), 111
-  (what a code does at checkout): each drafted, none built beyond its ruled part.
-- Rows that are another's: part 3 of the table (the header, the footer, the scroll controls, a settlement's page's
-  controls; "Link a Neighbouring Settlement" and "Edit Names" keep their capitals and British spelling on that page).
-- Second pen mark 20: whether linking settlements needs Cartographer is not proved from the code I read; rows 44 and 65
-  stand as they stood.
+- HELD rows 34, 98 and 111: ruled by message, and built as ruled (34: the price read from `SINGLE_DOSSIER_PRICE`; 98:
+  one sentence first, "Share" quoted, then the panel's sentences word for word; 111: the quotation marks alone).
+- Second pen mark 20: ruled by message; rows 44 and 65 stand.
+- Rows that are another's: part 3 of the table.
 - Left the Guide by the unit's file (d), not moved by me: "Why it works this way" (both registers), the food paragraph
   (row 38), the six questions of the Account FAQ (row 120: its keys hold "Export to gallery", "Narrative Refinement"
   and "tier", out by the one list: the Account's to cure).
-- Part 4: the sections behind the Realm's and custom content's doors, unchanged.
+- Part 4: the sections behind the Realm's and custom content's doors, unchanged but for the custom content link.
+- Pin moved for row 98: `tests/components/doorsGuideHowToUse.test.jsx`, the sharing entry's two pins, the panel's
+  sentences to the ruled lead sentence and then the panel's sentences.
 
 ## SIGNED BY THE SEAT (N-96)
 - The Guide's four rows of `src/lib/aboutMapping.js` (their `heading` alone) read as the Guide's own words: the file

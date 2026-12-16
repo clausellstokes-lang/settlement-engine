@@ -44,6 +44,8 @@ function markAfter(c, tail) {
   return marks(c).find((m) => (m.previousSibling?.textContent || '').endsWith(tail)) || null;
 }
 const CANON = `${t('canon.markCanon')} before sharing the dossier publicly.`;
+// STRICT I 1, row 98 (the chair's ruling of 05:49 UTC on 2026-12-16): the press named first, then the panel's own sentences.
+const SHARE_LEAD = 'To share a saved settlement, press “Share” on its page.';
 const shareEntry = (c) => [...c.querySelectorAll('span')].find((s) => s.textContent === 'Share').nextElementSibling;
 
 beforeEach(() => { H.open = null; });
@@ -69,7 +71,7 @@ describe('the Guide, the doors closed', () => {
     expect(markAfter(container, NAV_DESCRIPTIONS.realm)).toBeTruthy();
     // row 20 (ruled again): the sharing entry names Mark Canon, whole, with no mark
     expect(SHARE_ENTRY_SENTENCES).toContain(CANON);
-    expect(shareEntry(container).textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
+    expect(shareEntry(container).textContent).toBe(`${SHARE_LEAD} ${SHARE_ENTRY_SENTENCES.join(' ')}`); // row 98, ruled 05:49 UTC: one sentence first
     expect(shareEntry(container).querySelector('[data-under-development-mark]')).toBeNull();
     expectAbsentWithAnchor(container.textContent, 'World Clock before sharing', CANON, 'the sharing entry');
     // row 44, RULED AGAIN (PLAIN LAST 3, section 4): the Reference's group on the Realm's map is not drawn while the
@@ -107,7 +109,7 @@ describe('the Guide, the doors opened by the double', () => {
     const a = container.querySelector('a[href="/compendium?mode=custom"]');
     expect(a?.textContent).toBe('Custom content'); // STRICT I 1: the section's word (the chair's X-12 2 (j))
     expect(a.parentElement.textContent).toContain('presets under Custom content. Custom items appear');
-    expect(shareEntry(container).textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
+    expect(shareEntry(container).textContent).toBe(`${SHARE_LEAD} ${SHARE_ENTRY_SENTENCES.join(' ')}`); // row 98, ruled 05:49 UTC: one sentence first
     // The World Map's step returns with the Realm's door, its words as they were.
     expect(container.textContent).toContain('Drag any saved settlement onto the embedded fantasy map to place it geographically.');
     // The Reference's group on the Realm's map returns with the Realm's door.

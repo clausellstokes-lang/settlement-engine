@@ -36,7 +36,7 @@
  */
 import { ANCHOR_OFFSET } from './theme.js';
 import { Fragment } from 'react';
-import { ANON_MAX_SIZE_LABEL } from '../config/tierFacts.js';
+import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE } from '../config/tierFacts.js';
 import { useFlag } from '../lib/flags.js';
 import LivingWorldTab from './howto/LivingWorldTab.jsx';
 import { anchorFor, publishedUnitsForView, isPublished, ABOUT_GUIDE_VIEW, ABOUT_UNITS } from '../lib/aboutMapping.js';
@@ -200,6 +200,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Manage gallery': 'src/components/ShareToGallery.jsx',
   'Report': 'src/components/gallery/GalleryDetail.jsx',
   'Session mode': 'src/components/settlement/NextActionRail.jsx',
+  'Share': 'src/components/organic/editModeVerbs.jsx',
   'Sign out everywhere': 'src/components/account/AccountSecuritySection.jsx',
   'Subscription': 'src/components/account/AccountNav.jsx',
   'Save & verify': 'src/components/account/AccountAiKeysSection.jsx',
@@ -219,7 +220,8 @@ function QuickStart() {
       <Step>Before the session, read the <Q>Overview</Q>, <Q>NPCs</Q> and <Q>Power</Q> tabs.</Step>
       <Step>At the table, press <Q>Open Tonight</Q> on the <Q>Overview</Q> tab.</Step>
       <Step>Press <Q>Save to Library</Q>.</Step>
-      <Step>In the {LIBRARY}, press <Q>Export PDF</Q> on the saved settlement (with Cartographer; on Wanderer, once you buy its PDF).</Step>
+      {/* Row 34, RULED by the chair's message of 05:49 UTC on 2026-12-16: the price from the constant the page reads, never typed. */}
+      <Step>In the {LIBRARY}, press <Q>Export PDF</Q> on the saved settlement. Cartographer exports any saved settlement; on Wanderer, {SINGLE_DOSSIER_PRICE} unlocks all exports for that settlement.</Step>
       </ol>
       <Tip>For a settlement with a service such as Remove Curse, find the institution that provides it in the Compendium. Then, in <Q>Advanced</Q>, force it under <Q>Institutions</Q>.</Tip>
     </>
@@ -426,7 +428,8 @@ function Reference() {
       // ABOUT-CURRENT A2 (2026-11-10): sharing with the table, in the share panel's own
       // sentences (ShareToGallery.jsx). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
-      ['Share', SHARE_ENTRY],
+      // Row 98, RULED by the chair's message of 05:49 UTC on 2026-12-16: one sentence first, then the panel's own, word for word.
+      ['Share', <>To share a saved settlement, press <Q>Share</Q> on its page. {SHARE_ENTRY}</>],
       ['Gallery listing', <>To change a listed settlement or remove it from the Gallery, open <Q>Manage gallery</Q> from its dossier or its gallery page. There you set its cover image, description, tags and visibility. Drop a cover image on its box or choose a file; it is cropped to landscape.</>],
       ['Reports', <>On a gallery page or beside a comment, <Q>Report</Q> sends your reason and any notes for review.</>],
       ['Export PDF', 'A printable dossier: a cover, an index, a relationship diagram, NPC cards and an economic appendix.'],
