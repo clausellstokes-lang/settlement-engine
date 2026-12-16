@@ -1,4 +1,4 @@
-import { INK, MUTED, SECOND, BORDER, sans, serif_, FS, swatch, BODY } from '../theme.js';
+import { INK, MUTED, SECOND, BORDER, sans, serif_, FS, BODY } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -67,19 +67,12 @@ export function SampleCard({ sample, onFork, forking }) {
       }}>
         {sample.teaser}
       </p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-        {sample.tags.map(tag => (
-          <span key={tag} style={{
-            fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND,
-            background: swatch['#FAF6EE'],
-            border: `1px solid ${BORDER}`,
-            padding: '1px 6px',
-            textTransform: 'uppercase', letterSpacing: '0.05em',
-          }}>
-            {tag}
-          </span>
-        ))}
-      </div>
+      {/* THE TAGS AS ONE LINE (LIBRARY SHEET 1, unit 4, L-T; the chair's order of 01:07 UTC on 2026-12-16): plain words
+          parted by a dot, as the Gallery's listings draw their line of tags; no box, no capitals set by style. The
+          words and their size are as before. */}
+      <p data-testid="sample-tags" style={{ margin: 0, fontSize: chromeFontSize(FS.xs, mobile), color: SECOND }}>
+        {sample.tags.join(' · ')}
+      </p>
       <Button
         variant="gold"
         size="sm"

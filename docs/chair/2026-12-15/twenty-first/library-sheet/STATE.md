@@ -52,7 +52,7 @@ Measured in Chromium at 1440 and 390, open and folded: the control's right edge 
 sideways, no svg drawn. The label words and the spoken names are unchanged. No sign-in file and nothing under
 `components/map` changed.
 
-## CHOICES MADE, FOR STRIKING (14)
+## CHOICES MADE, FOR STRIKING (16)
 
 1. The sheet is the grammar's working sheet (1040 px box) on a new outline `library` seeded by its name, not the
    Gallery's or the Compendium's.
@@ -71,6 +71,9 @@ sideways, no svg drawn. The label words and the spoken names are unchanged. No s
 12. The meter's line keeps its bold count; only its strip went.
 13. The search line takes the house ring by `:focus-within` on its line (today's field drew no ring at all).
 14. The sort boxes and the drop-downs stay as they are (fields are not redrawn).
+15. (unit 4) The tags print in their stored case ("Mountain road"): the order forbids capitals set by style, and the
+    Gallery's line capitalises each word by style, so the Library's line does not follow it there.
+16. (unit 4) The tags' line drops the bold and the letter spacing with the capitals: plain words in the secondary ink.
 
 ## UNIT 3: THE LOOK PINS RE-AIMED AT THE SHEET (the chair's message of 00:09 UTC on 2026-12-16)
 
@@ -86,6 +89,14 @@ link's ink, underline, weight and press). The four files, run by name at this un
   X-7 point 2 (a)): the control spoken "Open Greenhollow" prints the name inside the row's heading, with no ground, no
   edge, the page's ink, underlined in the hairline, the heading's size above "More", and its press calls the open
   handler once; no separate "Open" stands in the row.
+
+## UNIT 4: THE SAMPLES' TAGS AS ONE LINE (L-T; the chair's order of 01:07 UTC on 2026-12-16)
+
+`src/components/settlements/SampleCard.jsx`: under "Start from a sample" each sample's tags, which stood as boxed
+capitals, are one line of plain words parted by " · ", as the Gallery's listings draw their line of tags: no box, no
+ground, no capitals set by style, no letter spacing, no bold. The words and their size are unchanged (the words' floor
+is CURES LOOK 1's). `tests/components/lookSiteLibrarySample.test.jsx` re-aimed (each tag kept, in one line, no box, no
+style capitals, none drawn apart); its file green (3 of 3).
 
 ## TO FIX AFTERWARDS (red and left, X-7 point 2 (g); no test touched for it)
 
@@ -114,11 +125,8 @@ None. No ceiling, golden or stored shape moved.
 1. `git fetch origin lane/library-sheet-2026-12-15` and stand at its tip; read this file, the seating message in the
    chair's `seats/` folder (`docs/chair/2026-12-15/twenty-first/` on `lane/chair-2026-11-08`), COMMON-TWENTIETH,
    COMMON-TWENTY-FIRST and the chair's entries X-5 and newer.
-2. UNITS 1, 2 AND 3 are pushed. NEXT: when the chair's message names THE SECOND MERGE pushed on `lane/fifth-join-2026-12-13`,
-   `git merge` that sha (a merge, never a rebase). Expect meetings in `CampaignFolder.jsx` (the second merge brings the
-   folder head on a phone) and in `Button.jsx`/`IconButton.jsx` users (the hand-written buttons as blots, the icon
-   button's word class) and the link's hover sign: keep both sides' intent (the head's phone form from the merge; this
-   lane's no frame, no ground and the fold at the right end). Then run the Library's own files by name (the list: the
-   tests under `tests/` that name the Library's parts), compare with the reds above, push by
-   `git push origin HEAD:refs/heads/lane/library-sheet-2026-12-15`, and send the chair one line.
+2. UNITS 1 TO 4 are pushed. THE SECOND MERGE IS NOT MERGED HERE: by the chair's message of 00:58 UTC on 2026-12-16
+   the joiner merges this lane's tip onto it (the folder head's meeting ruled for this lane's row), and by its order of
+   01:07 UTC unit 4 is joined in a later merge. MERGE NOTHING IN unless the chair orders it. Next: whatever unit the
+   chair's next message or entry names; otherwise hold.
 3. Never a pull request, never master, never a forced push, never `--no-verify`.

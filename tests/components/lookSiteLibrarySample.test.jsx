@@ -49,7 +49,15 @@ describe('the Library\'s sample card: the mark a word, the stripe gone, the hair
       // Every word and the one control stay.
       expect(screen.getByRole('heading', { name: sample.name })).toBeTruthy();
       expect(screen.getByRole('button', { name: `Visit ${sample.name}` })).toBeTruthy();
-      for (const tag of sample.tags) expect(screen.getByText(tag)).toBeTruthy();
+      // RE-AIMED BY LIBRARY SHEET 1 (unit 4, L-T; the chair's order of 01:07 UTC on 2026-12-16): the tags are one line of
+      // plain words parted by a dot, as the Gallery's line of tags; every word kept, no box and no capitals by style.
+      const line = screen.getByTestId('sample-tags');
+      expect(line.textContent).toBe(sample.tags.join(' · '));
+      for (const tag of sample.tags) expect(line.textContent).toContain(tag);
+      expect(line.style.border, 'no box').toBe('');
+      expect(line.style.background, 'no ground').toBe('');
+      expect(line.style.textTransform, 'no capitals set by style').toBe('');
+      expect(line.querySelectorAll('span').length, 'no tag drawn apart').toBe(0);
     });
   }
 });
