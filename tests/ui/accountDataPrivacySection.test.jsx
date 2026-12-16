@@ -292,7 +292,7 @@ describe('AccountDataPrivacySection — full-ledger import copy', () => {
     );
 
     fireEvent.change(
-      screen.getByLabelText('Choose an export file to import'),
+      screen.getByLabelText('Choose export file'),
       {
         target: {
           files: [{
@@ -349,7 +349,7 @@ describe('AccountDataPrivacySection — bulk content deletion', () => {
 
     fireEvent.click(screen.getByText('Delete all settlements (2)'));
     expect(onDeleteAllSettlements).not.toHaveBeenCalled(); // confirm step first
-    fireEvent.click(screen.getByText('Yes, delete all'));
+    fireEvent.click(screen.getByText('Delete all'));
     await waitFor(() => expect(onDeleteAllSettlements).toHaveBeenCalledTimes(1));
   });
 
@@ -368,12 +368,12 @@ describe('AccountDataPrivacySection — bulk content deletion', () => {
     );
 
     fireEvent.click(screen.getByText('Delete all settlements (2)'));
-    fireEvent.click(screen.getByText('Yes, delete all'));
+    fireEvent.click(screen.getByText('Delete all'));
 
     // The rejection is surfaced as an alert instead of silently finishing…
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toMatch(/could not be deleted\./i);
     // …and the confirm panel stays open so the user can retry.
-    expect(screen.getByText('Yes, delete all')).toBeTruthy();
+    expect(screen.getByText('Delete all')).toBeTruthy();
   });
 });

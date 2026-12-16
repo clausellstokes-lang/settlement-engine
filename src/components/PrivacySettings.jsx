@@ -159,7 +159,7 @@ export default function PrivacySettings({ bare = false }) {
         // AccountDataPrivacySection so the embedded instance reads as one more
         // sub-group, not a second concentric card (P5 anti-box-soup).
         <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK, fontFamily: sans }}>
-          Privacy &amp; analytics
+          Privacy and analytics
         </div>
       ) : (
         <h3 style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK, margin: 0 }}>

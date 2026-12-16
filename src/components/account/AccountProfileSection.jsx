@@ -189,7 +189,7 @@ export default function AccountProfileSection({
          
           style={{ alignSelf: 'flex-start' }}
         >
-          {profileSaving ? 'Saving...' : profileSaved ? 'Saved' : 'Save profile'}
+          {profileSaving ? 'Saving…' : profileSaved ? 'Saved' : 'Save profile'}
         </Button>
       </div>
     </Section>

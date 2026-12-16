@@ -21,14 +21,14 @@ LABEL, ACTION, STATE, ERROR, PROMISE, REASON, or NONE. Reasons cite START-STRICT
 C 8 the second, C 9, D, E 12) and the chair's files (T-48 3 (a) to (l); T-49 3 to 5; one list = T-49 4). A row may
 hold several lines of one place and one verdict; "unreached (source)" marks a line no page reaches.
 
-THE COUNT (part one): 339 rows. KEPT 152; REWRITTEN 58; GONE 0; HELD 127 (each drafted; built only on the chair's
-ruling of that row by name); POINTERS 2. THE APP'S OWN WORDS on the surface, walked at 1,440 (every visible text node
+THE COUNT (part one), AS BUILT: 339 rows. KEPT 140; REWRITTEN 70; GONE 0; HELD 127 (each drafted; built only on the chair's
+ruling of that row by name); POINTERS 2 (AS PUSHED FIRST at `46c494cd`: KEPT 152, REWRITTEN 58, HELD 127; the moves since are the second pen's, part three). THE APP'S OWN WORDS on the surface, walked at 1,440 (every visible text node
 of the pop-up, the sheet and the Account's sheet, with every spoken name, hover note and placeholder; the Account's
-seven sections each counted with its menu; signed in on the Wanderer plan): BEFORE 1,128; AFTER: written at the build.
+seven sections each counted with its menu; signed in on the Wanderer plan): BEFORE 1,128; AFTER 1,099.
 
 ROWS THAT ARE ANOTHER'S, for the chair: 7 (`common.close`, unit J's key); 31 (`lib/refusalReasons.js`, unit J's
 errors); 39 (the captcha's own widget); 68 (the same names stand in the header's menu, unit J's `AccountMenu.jsx`);
-72 (the Guide, `HowToUse.jsx`, unit I's, prints "Login and security" and "Customer Support" as the headings' names);
+72 and 171 (the Guide, `HowToUse.jsx`, unit I's, prints "Login and security", "Customer Support" and "Redeem a code" as the Account prints them on the base: at the build they read "Security", "Support" and "Redeem code"; the Guide's rows follow, unit I's);
 126 and 299 (`config/pricing.js`, the model names, override (x)); 268 (`lib/surveyorByok.js`); 328
 (`lib/emailPreferences.js`). FOR THE CHAIR BY (vi): row 92 ("Save profile" saves nothing Profile prints since (31));
 a find, not a word: a new account's password must be 6 characters at sign-up and 8 at a change (rows 30, 103).
@@ -62,8 +62,8 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 20 | Divider's default, never passed (`sheetControls.jsx`) | LABEL | "or with email" | KEPT | (the same) | Unreached (source): every caller passes "or" |
 | 21 | A provider's button, printed and its hover note (`sheetControls.jsx`) | ACTION | "Continue with Google" / "Continue with Discord" | REWRITTEN | "Sign in with Google" / "Sign in with Discord" | T-48 3 (a): "Continue" only between the steps of one flow; the act is signing in (one list (d)); shown only in sign-in mode |
 | 22 | Email link button (`auth.button.emailLink`) | ACTION | "Email me a sign-in link" | KEPT | (the same) | Tested: verb, object; "me" tells it from a link sent elsewhere |
-| 23 | Local mode line (`auth.localMode`; unreached where the service is configured) | STATE | "Running in local mode. No backend configured." | HELD | DRAFT: "Sign-in is off on this build." | D: a message. C 8: "backend" is the machinery's |
-| 24 | Local mode OAuth line (`AuthPanel.jsx`, unreached where configured) | STATE | "OAuth ({provider}) is mocked in local mode. No real sign-in occurred." | HELD | DRAFT: "Sign-in with {provider} is off on this build." | D; C 8: "OAuth", "mocked" are the machinery's |
+| 23 | Local mode line (`auth.localMode`; unreached where the service is configured) | STATE | "Running in local mode. No backend configured." | HELD | DRAFT (with the second pen): "Sign-in is off here." | D: a message. C 8: "backend" is the machinery's |
+| 24 | Local mode OAuth line (`AuthPanel.jsx`, unreached where configured) | STATE | "OAuth ({provider}) is mocked in local mode. No real sign-in occurred." | HELD | DRAFT (with the second pen): "Sign-in with {provider} is off here." | D; C 8: "OAuth", "mocked" are the machinery's |
 | 25 | After a sign-up that needs a confirmation (`AuthPanel.jsx`) | STATE | "Check {email} for a confirmation link." | HELD | DRAFT: KEPT as it stands | D. Both tests pass |
 | 26 | Its way back (`auth.button.backToSignIn`; also the reset flow's and `/set-new-password`'s foot) | ACTION | "Back to sign in" | REWRITTEN | "Sign in" | C 7: "Back to" adds nothing; one list (d); a link's words say where it goes. `authLinkBackSpellingContract` holds the family to the one key, unchanged |
 | 27 | After an email link is sent (`auth.magic.sent`) | STATE / PROMISE | "Check {email} for a sign-in link. It works for one hour." | HELD | DRAFT: KEPT as it stands | D. Both tests pass; "one hour" cannot be proven from the client and is the service's setting: the chair's to confirm |
@@ -77,7 +77,7 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 35 | Reset step 2, the question (from the question's own text, else `auth.recovery.questionProse`) | REASON | "Answer your security question to confirm this account is yours." | HELD | DRAFT: KEPT as it stands | D (security) |
 | 36 | Reset step 2, field (`auth.recovery.answerLabel`) | LABEL | "Your answer" | REWRITTEN | "Answer" | C 7: T-48 3 (a) "Library, not Your library" |
 | 37 | Reset step 2, submit (`auth.recovery.verifyCta`) | ACTION | "Verify answer" | REWRITTEN | "Check answer" | C 8: the short common word |
-| 38 | Reset messages (`auth.recovery.noAccount`, `noQuestion`, `sent`, `wrongAnswer`, `tooMany`, `unavailable`) | ERROR / STATE | (six lines, as `en.js` prints them) | HELD | DRAFT: `noAccount` "No account uses that email. Check the spelling, or create an account."; `noQuestion` "This account has no security question, so it cannot be reset this way. Sign in with an email link instead."; the other four KEPT | D. T-48 3 (a): the app is never "we"; one list (d) |
+| 38 | Reset messages (`auth.recovery.noAccount`, `noQuestion`, `sent`, `wrongAnswer`, `tooMany`, `unavailable`) | ERROR / STATE | (six lines, as `en.js` prints them) | HELD | DRAFT (with the second pen): "This account has no security question, so its password cannot be reset this way. Sign in with an email link." | D. T-48 3 (a): the app is never "we"; one list (d) |
 | 39 | Captcha (`CaptchaGate`, another's part) | (none of this unit's) | (the provider's own widget) | KEPT | (the same) | Not the app's words |
 
 ### The sign-in's sheet (`auth/SignInSheet.jsx`): `/set-new-password`, `/verify-email`, `/confirm-email`
@@ -139,7 +139,7 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 77 | Name field, spoken | LABEL | "Display name" | KEPT | (the same) | Tested |
 | 78 | Save, printed and spoken | ACTION | "Save" / "Save name" | KEPT | (the same) | Tested |
 | 79 | Cancel, printed and spoken | ACTION | "Cancel" / "Cancel editing" | KEPT | (the same) | Tested |
-| 80 | Name errors (`errors.civilityName`, `errors.namingFail`, the service's own message) | ERROR | "That name can’t be used here. If you think this is wrong, write to Customer Support." / "That name could not be saved. Try again." | HELD | DRAFT: "That name cannot be used here. If this is wrong, write to Support." / KEPT | D. One list (d) "Support"; one register, no contraction |
+| 80 | Name errors (`errors.civilityName`, `errors.namingFail`, the service's own message) | ERROR | "That name can’t be used here. If you think this is wrong, write to Customer Support." / "That name could not be saved. Try again." | HELD | DRAFT (with the second pen): "That name cannot be used. If this is wrong, write to Support." | D. One list (d) "Support"; one register, no contraction |
 | 81 | Role marks | LABEL | "Developer", "Admin", "Support" | KEPT | (the same) | Tested (staff alone) |
 | 82 | Profile image, label (twice: picking, and set) | LABEL | "Profile image" | KEPT | (the same) | Tested |
 | 83 | Crop's apply | ACTION | "Use this image" | KEPT | (the same) | Tested |
@@ -148,11 +148,11 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 86 | File input, spoken | ACTION | "Choose a profile image file" | REWRITTEN | "Choose profile image" | C 7: "a", "file" add nothing |
 | 87 | The image's hint | PROMISE | "PNG, JPEG, or WebP, at least {n} pixels square. Cropping happens on your device. The original file, and anything your camera recorded in it, stays in this browser." | HELD | DRAFT: KEPT as it stands | D: says what is kept. Both tests pass |
 | 88 | Without an image | PROMISE | "Without an image you keep your initial." | HELD | DRAFT: "Without an image, your initial shows." | D: what is shown. C 8: says the state |
-| 89 | Who sees the name and image | PROMISE | "Your public name appears on what you publish to the Gallery. Your image is shown only on this page." | HELD | DRAFT: KEPT as it stands | D: what is shown |
+| 89 | Who sees the name and image | PROMISE | "Your public name appears on what you publish to the Gallery. Your image is shown only on this page." | HELD | DRAFT (with the second pen): "Your display name appears on what you publish to the Gallery. Your image is shown only on this page." | D: what is shown |
 | 90 | Image errors (`errors.avatarReadFail`, `avatarUploadSignIn`, `avatarSaveFail`, `avatarUploadFail`, `avatarRemoveSignIn`, `avatarRemoveFail`) | ERROR | (six lines, as `en.js` prints them) | HELD | DRAFT: `avatarUploadFail` "The image did not upload. Try again."; the rest KEPT | D. T-48 3 (j): what happened, then one act |
 | 91 | Founder's toggle, line and bio (`FounderCreditToggle.jsx`, `FounderChairBio.jsx`) | (pointer) | (their rows stand in the Founder's part below) | POINTER | (none) | A pointer, not a line |
 | 92 | Save button | ACTION | "Save profile" | KEPT | (the same) | A ROW FOR THE CHAIR (A 9): the press saves the email setting and the AI model choice, neither printed on Profile since (31) moved the model to Data. No word can make it true without a change of what is shown, which is not this unit's |
-| 93 | Save button, states | STATE | "Saving..." / "Saved" | KEPT | (the same) | Tested: names the step; the control's own states |
+| 93 | Save button, states | STATE | "Saving..." / "Saved" | REWRITTEN | "Saving…" / "Saved" | Tested: names the step; the control's own states; second pen: one ellipsis character |
 | 94 | Save error (`AccountPage.jsx` fallback, else the service's message) | ERROR | "Your profile was not saved. Try again." | HELD | DRAFT: KEPT as it stands | D |
 
 ### Security (`account/AccountSecuritySection.jsx`, `account/AccountRecoveryQuestionsSection.jsx`, `auth/SecurityQuestionsFields.jsx`)
@@ -169,23 +169,23 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 102 | Cancel | ACTION | "Cancel" | KEPT | (the same) | Tested |
 | 103 | Messages (`errors.pwEnterBoth`, `pwTooShort`, `pwMismatch`; the fallbacks "Could not update your password. Please try again.", "Could not send the reset email. Please try again."; done "Your password has been updated.") | ERROR / STATE | (as printed) | HELD | DRAFT: "Your password was not changed. Try again."; "The reset link was not sent. Try again."; "Password changed."; the three field errors KEPT | D. T-48 3 (a): no "please"; (j) what happened |
 | 104 | Linked accounts, label | LABEL | "Linked accounts" | REWRITTEN | "Sign-in methods" | C 8: one thing one name: the line under it says "method"; a reader signs in by these (one list (d)) |
-| 105 | Linked accounts, its rule | STATE (a limit) | "You must keep at least one method connected." | KEPT | (the same) | Tested: T-48 3 (d) a limit said before it is broken; every word carries it |
-| 106 | Providers | LABEL | "Google", "Discord", "Email & password" | KEPT | (the same) | Names of things |
-| 107 | A provider's state and acts | STATE / ACTION | "Connected" / "Unlink" / "Link" | KEPT | (the same) | Tested |
-| 108 | Email's state | STATE | "Email & password is connected." | KEPT | (the same) | Tested |
+| 105 | Linked accounts, its rule | STATE (a limit) | "You must keep at least one method connected." | REWRITTEN | "Keep at least one sign-in method linked." | Tested: T-48 3 (d) a limit said before it is broken; every word carries it; second pen: one word with the acts "Link" and "Unlink" and the label |
+| 106 | Providers | LABEL | "Google", "Discord", "Email & password" | REWRITTEN | "Google", "Discord", "Email and password" | Names of things; second pen: one way of joining |
+| 107 | A provider's state and acts | STATE / ACTION | "Connected" / "Unlink" / "Link" | REWRITTEN | "Linked" / "Unlink" / "Link" | Tested; second pen: the state matches its acts |
+| 108 | Email's state | STATE | "Email & password is connected." | REWRITTEN | "Email and password is linked." | Tested; second pen: as rows 106 and 107 |
 | 109 | Provider errors | ERROR | "Could not link this provider." / "Could not unlink this provider." | HELD | DRAFT: "This sign-in method was not linked. Try again." / "This sign-in method was not unlinked. Try again." | D. T-48 3 (j): one act after what happened |
 | 110 | Active session, label | LABEL | "Active session" | KEPT | (the same) | Tested |
 | 111 | The device | LABEL | the device's label, else "This device" | KEPT | (the same) | Tested |
 | 112 | The session's rule | PROMISE | "Your account allows one active session at a time. Signing in on another device signs this one out." | HELD | DRAFT: "One device at a time: signing in on another signs this one out." | D: what is protected. C 7 |
 | 113 | Sign out everywhere | ACTION | "Sign out everywhere" | KEPT | (the same) | One list (d) |
 | 114 | Recovery, heading (`auth.security.account.heading`) | LABEL | "Account recovery questions" | REWRITTEN | "Recovery questions" | C 7: "Account" is the page |
-| 115 | Recovery, its line (`…account.prose`) | PROMISE | "Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours." | HELD | DRAFT: "If you forget your password, one of these two, chosen at random, confirms the account is yours." | D (security). C 7: "Set two questions" repeats the button |
+| 115 | Recovery, its line (`…account.prose`) | PROMISE | "Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours." | HELD | DRAFT (with the second pen): "If you forget your password, you answer one of the two, chosen at random, to confirm the account is yours." | D (security). C 7: "Set two questions" repeats the button |
 | 116 | Recovery, states (`statusSet`, `statusNotSet`, `statusLoadFailed`, `saved`, `saveError`) | STATE / ERROR | (five lines, as `en.js` prints them) | HELD | DRAFT: `statusNotSet` "No recovery questions set."; `saveError` "Your recovery questions were not saved. Try again."; the rest KEPT | D. T-48 3 (a): no "we", no "please" |
 | 117 | Recovery, current list label (`currentLabel`) | LABEL | "Current questions" | KEPT | (the same) | Tested |
 | 118 | Recovery, acts (`edit`, `replace`, `save`, `cancel`) | ACTION | "Set recovery questions" / "Replace recovery questions" / "Save recovery questions" / "Cancel" | REWRITTEN | "Set questions" / "Replace questions" / "Save questions" / "Cancel" | C 7: the heading says "recovery" |
 | 119 | Recovery, save's wait (`saving`) | STATE | "Saving" | KEPT | (the same) | The control's own state |
 | 120 | Recovery, wait for the questions | STATE (a wait) | "Loading…" | HELD | DRAFT: "Loading your questions…" | D. T-48 2 (c) names the step |
-| 121 | Question fields: the line (`auth.security.prose`) | PROMISE | "One of these is asked if you lose your password." | HELD | DRAFT: KEPT as it stands | D (security) |
+| 121 | Question fields: the line (`auth.security.prose`) | PROMISE | "One of these is asked if you lose your password." | HELD | DRAFT (with the second pen): "One of these is asked if you forget your password." (strike where row 115 shows above it) | D (security) |
 | 122 | Question fields: labels (`question1`, `question2`, `answer1`, `answer2`, `choosePrompt`) | LABEL | "First question" / "Second question" / "First answer" / "Second answer" / "Choose a question" | KEPT | (the same) | Tested |
 | 123 | Question fields: the questions (`lib` list) | LABEL | (the questions' own text) | KEPT | (the same) | Data a reader picks; not tuned by this pass |
 | 124 | Question fields: errors (`auth.security.error.bothRequired`, `distinct`) | ERROR | "Choose both questions and answer each one." / "Choose two different questions." | HELD | DRAFT: KEPT as they stand | D |
@@ -196,7 +196,7 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 |---|---|---|---|---|---|---|
 | 125 | Field label | LABEL | "AI model preference" | REWRITTEN | "AI model" | C 7: "preference" is what a choice is; the label names the thing |
 | 126 | The options (`AI_MODEL_OPTIONS`, `config/pricing.js`) | LABEL | (the model names) | HELD | (the helper's row under AI provider and keys: override (x)) | Pointer |
-| 127 | Save, and its states | ACTION / STATE | "Save" / "Saving..." / "Saved" | KEPT | (the same) | Tested |
+| 127 | Save, and its states | ACTION / STATE | "Save" / "Saving..." / "Saved" | REWRITTEN | "Save" / "Saving…" / "Saved" | Tested; second pen: one ellipsis character |
 | 128 | Save's error (the parent's) | ERROR | "Your profile was not saved. Try again." | HELD | DRAFT: "The AI model was not saved. Try again." | D. Here the press saves the model, not a profile |
 
 ### Messages (`account/AccountMessagesSection.jsx`, `account/OperatorMessagesProvider.jsx`)
@@ -205,13 +205,13 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 |---|---|---|---|---|---|---|
 | 129 | Heading | LABEL | "Messages" | KEPT | (the same) | Tested |
 | 130 | Error's act | ACTION | "Retry" | REWRITTEN | "Try again" | One list (g): "Try again" and no other form |
-| 131 | Errors (`OperatorMessagesProvider.jsx`) | ERROR | "Your messages did not load. Press Retry." / "Earlier messages did not load. Press Retry." / "This message could not be marked read." | HELD | DRAFT: "Your messages did not load." / "Earlier messages did not load." / KEPT | D. C 7: the line says the control's name again (T-48 3 (h)); the control beside it is the act |
+| 131 | Errors (`OperatorMessagesProvider.jsx`) | ERROR | "Your messages did not load. Press Retry." / "Earlier messages did not load. Press Retry." / "This message could not be marked read." | HELD | DRAFT (with the second pen): third line: "This message was not marked read." | D. C 7: the line says the control's name again (T-48 3 (h)); the control beside it is the act |
 | 132 | Back | ACTION | "Back to messages" | KEPT | (the same) | Tested: says where it goes |
 | 133 | Kinds and senders | LABEL | "Announcement", "Service", "Developer team", "Administration", "System notice" | KEPT | (the same) | Names of things |
 | 134 | A message's date, none | STATE | "Date unavailable" | HELD | DRAFT: "No date" | D. C 7 |
 | 135 | Reply | ACTION | "Reply in Customer Support" | REWRITTEN | "Reply in Support" | One list (d) |
 | 136 | Wait | STATE (a wait) | "Opening your messages…" | HELD | DRAFT: KEPT as it stands | D; names the step |
-| 137 | Empty | STATE | "You have no messages from SettlementForge." | HELD | DRAFT: "No messages yet." | D. T-48 3 (f): an empty page's title names what is absent |
+| 137 | Empty | STATE | "You have no messages from SettlementForge." | HELD | DRAFT (with the second pen): "No messages." | D. T-48 3 (f): an empty page's title names what is absent |
 | 138 | The list's spoken name | LABEL | "Messages from SettlementForge" | KEPT | (the same) | Tested: names the list apart from the heading |
 | 139 | A row's spoken name / its mark | LABEL / STATE | "{subject}, unread" / "Unread" | KEPT | (the same) | Tested |
 | 140 | More | ACTION | "Load more messages" / "Loading…" | REWRITTEN | "Show earlier messages" / "Loading…" | C 8: one act one word: the purchases' list says "Show earlier" for the same act; "earlier" is exact |
@@ -221,7 +221,7 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | # | Where | Kind | As it stands | Verdict | As it will stand | Reason |
 |---|---|---|---|---|---|---|
 | 141 | Heading | LABEL | "Dossier bookmarks" | KEPT | (the same) | Tested: the one list's "dossier" (T-49 4 (b)) |
-| 142 | The choice's legend | LABEL | "The list of sections, and your actions, beside a settlement's page." | REWRITTEN | "Which side of a dossier they stand on." | C 7: the legend names the choice, not the thing again; the heading names the thing. Every word carries the question the two choices answer |
+| 142 | The choice's legend | LABEL | "The list of sections, and your actions, beside a settlement's page." | REWRITTEN | "Side" | C 7: the legend names the choice, not the thing again; the heading names the thing. Every word carries the question the two choices answer; second pen: a legend is a label, the name of a thing |
 | 143 | The two choices, printed and spoken | LABEL | "Left side" / "Right side" | KEPT | (the same) | Tested |
 | 144 | Where it is kept | PROMISE | "Kept on this device." | HELD | DRAFT: KEPT as it stands | D: says what is kept |
 
@@ -240,7 +240,7 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 151 | Credits value, elevated | STATE | "∞" | KEPT | (the same) | Tested |
 | 152 | Note, balance 0 and free narration unused | PROMISE | "Your first narration is free." | HELD | DRAFT: "Your first narration is free." (kept) | D: money promise |
 | 153 | Row label (`account.cardSaves`) | LABEL | "Saved settlements" | KEPT | (the same) | One list (b) |
-| 154 | Note at the limit | STATE | "Saves full." / "One save left." | HELD | DRAFT: "Library full." / "Room for one more saved settlement." | D (a message on the Account); one list (b): "save" not a thing's name |
+| 154 | Note at the limit | STATE | "Saves full." / "One save left." | HELD | DRAFT (with the second pen): "Library full." / "Room for one more." | D (a message on the Account); one list (b): "save" not a thing's name |
 | 155 | Note beside it | NONE (selling) | "Cartographer has unlimited saves." | HELD | DRAFT: GONE | D; selling (E 12) |
 | 156 | Link to the plans | ACTION | "See Cartographer" | KEPT | (the same) | Tested: names its destination |
 | 157 | Billing button | ACTION | "Manage subscription" | KEPT | (the same) | Tested; named so by the FAQ |
@@ -262,7 +262,7 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 168 | Copy button + its spoken name | ACTION | "Copy account ID" | KEPT | (the same) | Tested; spoken name equals printed word |
 | 169 | Copy button, done | STATE | "Copied" | KEPT | (the same) | Tested |
 | 170 | No id (`referralNoId`) | ERROR | "Your account ID did not load. Reload the page." | HELD | DRAFT: (kept) | D: a message |
-| 171 | Block label + field's spoken name | LABEL | "Redeem a code" | KEPT | (the same) | Tested |
+| 171 | Block label + field's spoken name | LABEL | "Redeem a code" | REWRITTEN | "Redeem code" | Tested; second pen: C 7, as row 84 |
 | 172 | Field placeholder | LABEL | "SFC-XXXXXXXXXXXX" | KEPT | (the same) | The code's form, exact |
 | 173 | Button | ACTION | "Apply" | KEPT | (the same) | Tested |
 | 174 | Button, wait | STATE | "Checking..." | REWRITTEN | "Checking the code…" | T-48 2 (c): names the step; one ellipsis character |
@@ -284,7 +284,7 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 
 | # | Where | Kind | As it stands | Verdict | As it will stand | Reason |
 |---|---|---|---|---|---|---|
-| 183 | Heading | LABEL | "Automatic credit reload" | KEPT | (the same) | Tested |
+| 183 | Heading | LABEL | "Automatic credit reload" | REWRITTEN | "Auto-reload" | Tested; second pen: one word for one thing, as every other line of the panel |
 | 184 | Load failure | ERROR | "Your auto-reload settings did not load. Reload the page to try again." | HELD | DRAFT: "Your auto-reload settings did not load. Reload the page." | D; C 7 |
 | 185 | Wait | STATE | "Loading…" | KEPT | (the same) | Tested |
 | 186 | Prose | PROMISE (money) | "When your balance falls below the threshold, it is topped up to your target and your saved card is charged. Off by default. To save or change a card, buy a credit pack with “Save my card” checked." | HELD | DRAFT: "When your balance falls below the threshold, it is topped up to your target and your saved card is charged. To save or change a card, buy a credit pack with “Save my card” checked." | D: a charge. C 7: "Off by default" is shown by the switch |
@@ -304,20 +304,20 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 195 | Nominee's buttons | ACTION (money) | "Accept: email me a code" / "Verify & pay $99" / "Working…" | HELD | DRAFT: (kept) / "Verify and pay $99" / (kept) | D: the price sits on the control |
 | 196 | Row labels | LABEL | "Verification code", "Confirmation code", "Status", "Nominee", "Review ends", "Payout", "Your payout", "Nominee’s email" | KEPT | (the same) | Tested |
 | 197 | Row label | LABEL | "Seat" | REWRITTEN | "Chair" | One list (c) |
-| 198 | Field spoken names | LABEL | "Buyback payout form" / "Your payout form" / "Buyback confirmation code" | REWRITTEN | "Your payout" / "Your payout" / "Confirmation code" | T-48 2 (a): the spoken name is the printed word ("Your payout", "Confirmation code") |
+| 198 | Field spoken names | LABEL | "Buyback payout form" / "Your payout form" / "Buyback confirmation code" | REWRITTEN | "Buyback payout" / "Your payout" / "Buyback confirmation code" | T-48 2 (a): the spoken name is the printed word ("Your payout", "Confirmation code"); second pen: two fields spoken alike cannot be told apart by ear; the printed words with "form" struck |
 | 199 | Spoken names | LABEL | "Verification code", "Confirmation code", "Nominee’s email" | KEPT | (the same) | Equal to their printed labels |
 | 200 | Placeholder | LABEL | "them@example.com" | KEPT | (the same) | Tested |
-| 201 | States (`STATE_LABEL`) | STATE | "Awaiting the outgoing holder’s confirmation" / "Verified: awaiting payment" / "In the 72-hour review period" | KEPT | (the same) | Tested: each says what is so |
-| 202 | State | STATE (money) | "Awaiting the $99 payment" | HELD | DRAFT: (kept) | D |
-| 203 | State | STATE | "Completed: the seat has transferred" | HELD | DRAFT: "Transferred." | D: a message on a money panel. One list (c); C 7 "Completed:" says it twice |
+| 201 | States (`STATE_LABEL`) | STATE | "Awaiting the outgoing holder’s confirmation" / "Verified: awaiting payment" / "In the 72-hour review period" | REWRITTEN | "Waiting for the outgoing holder’s confirmation" / "Verified: waiting for payment" / "In the 72-hour review" | Tested: each says what is so; second pen: C 8 the common word; "review" as row 206 |
+| 202 | State | STATE (money) | "Awaiting the $99 payment" | HELD | DRAFT (with the second pen): "Waiting for the $99 payment" | D |
+| 203 | State | STATE | "Completed: the seat has transferred" | HELD | DRAFT (with the second pen): "Chair transferred." | D: a message on a money panel. One list (c); C 7 "Completed:" says it twice |
 | 204 | Payout states (`PAYOUT_LABEL`) | STATE (money) | "Your $49.50 payout is scheduled" / "Your payout is being released" / "Your payout has been released" / "Your payout is on hold" / "Your payout could not be completed. Contact support" | HELD | DRAFT: (kept) / (kept) / (kept) / (kept) / "Your payout was not completed. Write to Support." | D; one list (d) "Support" |
 | 205 | Outgoing buttons | ACTION (money) | "Stop this transfer" / "Set up cash payout (Stripe)" / "Take $49.50 as account credits instead" | HELD | DRAFT: (kept) / "Set up cash payout" / (kept) | D; (x): no other company named |
-| 206 | Outgoing prose | PROMISE (money) | "Transfer your Founder seat to another person through the official process: a fixed $99 price ($49.50 to you), a 72-hour review period, and verification of both parties. This does not move your account, credits, or worlds." | HELD | DRAFT: "Transfer your chair to another person: a fixed $99 price ($49.50 to you), a 72-hour review, and both of you verified. Your account, credits and settlements stay with you." | D; one list (b) "world" out, (c) chair. NOTE FOR THE CHAIR: the FAQ's chair answer says chairs "are not for sale"; this panel prices one at $99 |
+| 206 | Outgoing prose | PROMISE (money) | "Transfer your Founder seat to another person through the official process: a fixed $99 price ($49.50 to you), a 72-hour review period, and verification of both parties. This does not move your account, credits, or worlds." | HELD | DRAFT (with the second pen): "...Your account, credits, and everything you have made stay with you." | D; one list (b) "world" out, (c) chair. NOTE FOR THE CHAIR: the FAQ's chair answer says chairs "are not for sale"; this panel prices one at $99 |
 | 207 | Payout options | PROMISE (money) | "Cash via Stripe (requires onboarding)" / "Account credits ($49.50)" / "Account credits" | HELD | DRAFT: "Cash (needs a payout account)" / (kept) / (kept) | D; (x) |
 | 208 | Buttons | ACTION | "Begin transfer: email me a code" / "Confirm" / "Confirm sale" / "Sell seat back: email me a code" | HELD | DRAFT: (kept) / (kept) / (kept) / "Sell chair back: email me a code" | D: the sale's controls; one list (c) |
 | 209 | Note | REASON | "You’ll confirm with an emailed code. Re-enter your password first if prompted." | HELD | DRAFT: "You confirm with a code sent by email. Enter your password again if asked." | D: a message |
 | 210 | Buyback heading | LABEL (money) | "Sell your seat back" | HELD | DRAFT: "Sell your chair back" | D; one list (c) |
-| 211 | Buyback prose | PROMISE (money) | "You can sell your Founder seat back to SettlementForge at any time. The seat returns to the pool and you receive the standing buyback amount at the payout form you elect." | HELD | DRAFT: "Sell your chair back at any time. It returns to the Hall, and you receive the buyback amount in the payout you choose." | D; C 7 "You can"; "pool" the machinery's |
+| 211 | Buyback prose | PROMISE (money) | "You can sell your Founder seat back to SettlementForge at any time. The seat returns to the pool and you receive the standing buyback amount at the payout form you elect." | HELD | DRAFT (with the second pen): "Sell your chair back to SettlementForge at any time, and receive the buyback amount in the payout you choose." | D; C 7 "You can"; "pool" the machinery's |
 | 212 | Notices | STATE | "A verification code was sent to your email." / "A confirmation code was sent to your email." (and `errors.seatCodeSent`) / "Confirmed. An invitation was emailed to your nominee." / "The transfer has been stopped." / "Your payout will be delivered as account credits." / `errors.seatSoldBack` "Your seat has been sold back. Your payout will follow." | HELD | DRAFT: (kept) / (kept) / (kept) / (kept) / (kept) / "Your chair has been sold back. Your payout follows." | D; one list (c) |
 | 213 | Errors | ERROR | "The request could not be completed." / `errors.buybackStartFail` "The buyback could not be started." / `errors.buybackFail` "The buyback could not be completed." | HELD | DRAFT: "The request did not finish. Try again." / "The buyback did not start. Try again." / "The buyback did not finish. Try again." | D; T-48 3 (j): one act |
 
@@ -333,28 +333,28 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 219 | File control | ACTION | "Choose export file" | KEPT | (the same) | Tested |
 | 220 | File control's spoken name | ACTION | "Choose an export file to import" | REWRITTEN | "Choose export file" | T-48 2 (a): the spoken name is the printed word. Pins: `tests/ui/accountW4d.test.jsx`, `tests/ui/accountDataPrivacySection.test.jsx` |
 | 221 | When saving is refused | REASON | "Sign in to import settlements." | HELD | DRAFT: unproven: shown to a signed-in member whose saving is refused (`canSave` false); could not prove when a signed-in reader sees it. Chair to rule its words | D; C 9 |
-| 222 | Preview | STATE | "This file holds {n} settlement(s) and {m} campaign(s)[ and {k} custom-content definition(s)]." | HELD | DRAFT: "This file holds {n} settlements and {m} campaigns[ and {k} custom-content entries]." | D: a message of what is kept; "definition" the machinery's |
-| 223 | Preview, ledger | STATE | "Full ledger: {r} immutable revision(s), {a} archived definition(s), {p} pack(s) ({v} version(s)), and {e} environment revision(s)." | HELD | DRAFT: "With their history: {r} revisions, {a} archived entries, {p} packs ({v} versions) and {e} environment revisions." | D; "immutable", "ledger" the machinery's (C 8) |
+| 222 | Preview | STATE | "This file holds {n} settlement(s) and {m} campaign(s)[ and {k} custom-content definition(s)]." | HELD | DRAFT (with the second pen): keep the plural forms: "{n} settlement(s)" handled per count, or "Settlements: {n}. Campaigns: {m}." | D: a message of what is kept; "definition" the machinery's |
+| 223 | Preview, ledger | STATE | "Full ledger: {r} immutable revision(s), {a} archived definition(s), {p} pack(s) ({v} version(s)), and {e} environment revision(s)." | HELD | DRAFT (with the second pen): keep per-count plurals | D; "immutable", "ledger" the machinery's (C 8) |
 | 224 | Over the limit | STATE | "Your library has {n} free slot(s); the first {n} will be imported and the rest skipped. Cartographer has unlimited saves." | HELD | DRAFT: "Your Library has room for {n} more; the first {n} are imported and the rest skipped." | D; one list (b) "slot" out; "Library" its name (C 10); selling cut (E 12) |
 | 225 | Campaigns refused | STATE | "Importing campaigns needs Cartographer, so the campaigns in this file are skipped." | HELD | DRAFT: "Campaigns need Cartographer, so this file's campaigns are skipped." | D |
 | 226 | Preview buttons | ACTION | "Import" / "Cancel" | KEPT | (the same) | Tested |
-| 227 | Result | STATE | "Imported {n} settlement(s)[, {m} campaign(s)][, and {k} custom-content definition(s)]." + " The restored ledger includes …" | HELD | DRAFT: "Imported {n} settlements[, {m} campaigns][ and {k} custom-content entries]." + " With their history: …" | D |
+| 227 | Result | STATE | "Imported {n} settlement(s)[, {m} campaign(s)][, and {k} custom-content definition(s)]." + " The restored ledger includes …" | HELD | DRAFT (with the second pen): keep per-count plurals | D |
 | 228 | Result notices' summary + items | STATE | "{n} notices" / "{name}: {reason}" | HELD | DRAFT: (kept) | D; the reasons are the store's (another's file) |
 | 229 | Result button | ACTION | "Try another file" / "Done" | KEPT | (the same) | Tested |
-| 230 | Import errors | ERROR | "The import did not finish. Check your Library before you try again." / `errors.importTooLarge` "That file is too large to import." / `errors.importUnreadable` "That file could not be read. Try downloading a fresh export." / "The signed-in account changed while its data was loading." / "The full custom-content archive service is unavailable. Please update the app and try again." | HELD | DRAFT: (kept) / (kept) / "That file could not be read. Download a new export and try again." / "You signed in to another account while this loaded. Try again." / "Custom content cannot be exported here. Reload the page and try again." | D; T-48 3 (a) no "please"; "service" the machinery's |
+| 230 | Import errors | ERROR | "The import did not finish. Check your Library before you try again." / `errors.importTooLarge` "That file is too large to import." / `errors.importUnreadable` "That file could not be read. Try downloading a fresh export." / "The signed-in account changed while its data was loading." / "The full custom-content archive service is unavailable. Please update the app and try again." | HELD | DRAFT (with the second pen): "The signed-in account changed while this loaded. Try again." / "Custom content cannot be imported right now. Reload the page and try again." | D; T-48 3 (a) no "please"; "service" the machinery's |
 | 231 | Export heading | LABEL | "Export my data" | REWRITTEN | "Export data" | C 7, as Import. Pin: `tests/copy/wordsBuildC.pins.test.js` (a comment's mention; check) |
-| 232 | Export prose | PROMISE (what is kept) | "Download your saved settlements, campaigns, private custom content, received messages, and consent history as JSON. Very large service histories arrive in a second, export-only file so the account file stays safe to import." | HELD | DRAFT: "Download your saved settlements, campaigns, private custom content, messages and consent history as JSON. A very long history comes in a second file, which is not imported." | D |
+| 232 | Export prose | PROMISE (what is kept) | "Download your saved settlements, campaigns, private custom content, received messages, and consent history as JSON. Very large service histories arrive in a second, export-only file so the account file stays safe to import." | HELD | DRAFT (with the second pen): "...received messages, and consent history as JSON. A very long history comes in a second file, which cannot be imported." | D |
 | 233 | Export error | ERROR | "Your saved settlements did not load, so nothing was exported. Try again." | HELD | DRAFT: (kept) | D |
 | 234 | Export button | ACTION / STATE | "Download JSON" / "Downloaded" | KEPT | (the same) | Tested |
 | 235 | Bulk delete heading | LABEL | "Delete content" | KEPT | (the same) | Tested: names the block's act |
 | 236 | Bulk delete prose | PROMISE (what is lost) | "Remove all your saved settlements or all your campaigns. This cannot be undone." | HELD | DRAFT: "Delete every saved settlement or every campaign. This cannot be undone." | D; one list (f) "Delete" destroys |
 | 237 | Bulk delete buttons | ACTION | "Delete all settlements ({n})" / "Delete all campaigns ({n})" | KEPT | (the same) | Tested: verb and object |
-| 238 | Confirm | PROMISE (what is lost) | "Delete all {kind}? This removes {n} {kind}." + " The settlements in them stay in your Library." | HELD | DRAFT: "Delete all {kind}? {n} {kind} are deleted." + (kept) | D; one list (f) |
+| 238 | Confirm | PROMISE (what is lost) | "Delete all {kind}? This removes {n} {kind}." + " The settlements in them stay in your Library." | HELD | DRAFT (with the second pen): "Delete all {n} {kind}?" + " The settlements in them stay in your Library." | D; one list (f) |
 | 239 | Confirm button | ACTION | "Yes, delete all" | REWRITTEN | "Delete all" | T-48 3 (a): never "Yes". Pin: `tests/ui/accountDataPrivacySection.test.jsx` |
 | 240 | Confirm cancel | ACTION | "Cancel" | KEPT | (the same) | Tested |
 | 241 | Wipe error | ERROR | "Not everything was deleted. Try again." (and the parent's thrown lines) | HELD | DRAFT: (kept) | D |
 | 242 | Account deletion heading | LABEL | "Delete my account" | KEPT | (the same) | T-48 3 (g): a control of its own, named so |
-| 243 | Request received | STATE | "Your deletion request has been received, and you are being signed out. Write to Customer Support if this was a mistake." | HELD | DRAFT: "Your deletion request is received, and you are being signed out. Write to Support if this was a mistake." | D; one list (d) |
+| 243 | Request received | STATE | "Your deletion request has been received, and you are being signed out. Write to Customer Support if this was a mistake." | HELD | DRAFT (with the second pen): "Deletion requested. You are being signed out. Write to Support if this was a mistake." | D; one list (d) |
 | 244 | Deletion prose + link | PROMISE (what is lost) | "This asks for your account to be closed. After a short grace window your sign-in, email address and display name are removed; you can ask Customer Support to stop it before then. It does not delete your saved work or unpublish what you have shared: do that first. The Privacy page lists what is kept." | HELD | DRAFT: "This asks for your account to be closed. After a short grace period your sign-in, email address and display name are removed; Support can stop it before then. Your saved work and what you have shared are not deleted: do that first. The Privacy page lists what is kept." | D; T-48 3 (g); one list (d) |
 | 245 | Open the confirm | ACTION | "Request account deletion" | KEPT | (the same) | Tested |
 | 246 | Confirm field label / placeholder | LABEL | "Type DELETE to confirm" / "DELETE" | KEPT | (the same) | Tested |
@@ -367,10 +367,10 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 |---|---|---|---|---|---|---|
 | 249 | Sub-heading (bare) | LABEL | "Privacy & analytics" | REWRITTEN | "Privacy and analytics" | One way of joining in a heading ("Data and privacy"); C 8. Pin: `tests/ui/privacySettings.test.jsx`. Not a consent's words |
 | 250 | Heading (not bare) | LABEL | "Privacy & data" | KEPT | (the same) | UNREACHED (src): mounted bare alone |
-| 251 | Prose | CONSENT | "Usage and settlement structure help improve the generator. Your own campaign text and notes are not collected for this. Research is off by default and pseudonymous; you can change it at any time." | HELD | DRAFT: "Usage and the structure of settlements improve the generator. Your campaign text and notes are not collected. Research is off until you turn it on, and pseudonymous." | D: a consent; "generator" the machinery's: chair to rule |
+| 251 | Prose | CONSENT | "Usage and settlement structure help improve the generator. Your own campaign text and notes are not collected for this. Research is off by default and pseudonymous; you can change it at any time." | HELD | DRAFT (with the second pen): "Usage and the structure of settlements improve the generator. Your campaign text and notes are not collected. Research is pseudonymous and off until you turn it on; turn it off at any time." | D: a consent; "generator" the machinery's: chair to rule |
 | 252 | Do Not Track | CONSENT | "Your browser sends “Do Not Track”, so these switches are off and no usage or research data is sent." | HELD | DRAFT: (kept) | D |
 | 253 | Four switches' titles + spoken names | CONSENT | "Product analytics", "Generator research", "Market research", "AI-prose research" | HELD | DRAFT: (kept) | D: a consent's words |
-| 254 | Four switches' lines | CONSENT | "Cookieless, pseudonymous usage events that show us which features land and where new users get stuck." / "SettlementForge studies the structure of settlements … It is off by default; you can turn it on here at any time." / "Include your usage in market research … Off by default." / "This switch is off and controls nothing." | HELD | DRAFT: "Cookieless, pseudonymous usage events: which features are used and where new users stop." / "…It is off until you turn it on." / (kept) / (kept) | D; "us" is the app as "we" (E 12) |
+| 254 | Four switches' lines | CONSENT | "Cookieless, pseudonymous usage events that show us which features land and where new users get stuck." / "SettlementForge studies the structure of settlements … It is off by default; you can turn it on here at any time." / "Include your usage in market research … Off by default." / "This switch is off and controls nothing." | HELD | DRAFT (with the second pen): "Cookieless, pseudonymous usage events: which features are used and where new users get stuck." | D; "us" is the app as "we" (E 12) |
 | 255 | Sync failure | ERROR | "Saved on this device, but your account could not be reached, so your other devices still have the old setting. It will save next time you change it here." | HELD | DRAFT: "Saved on this device only: your account was not reached. It saves to your account the next time you change it." | D |
 
 ### Shared maps and campaigns (`AccountShareTakeDown.jsx`, `src/copy/accountShares.js`; READ BY `tests/security/accountShareEnd.pglite.test.js`)
@@ -389,21 +389,21 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | # | Where | Kind | As it stands | Verdict | As it will stand | Reason |
 |---|---|---|---|---|---|---|
 | 262 | Heading | LABEL | "AI provider and keys" | KEPT | (the same) | Tested; the tab prints "AI & keys" (the parent's row, T-49 3 (i)) |
-| 263 | Intro | PROMISE (protected) | "Add your own provider key, and Surveyor’s AI requests run on your provider account. Your key is stored encrypted and read only on the server. It is not shown again after you save it." | HELD | DRAFT: "Add your own provider key, and the Surveyor's tasks run on your provider account. Your key is stored encrypted and is not shown again." | D: what is protected; one list (c) "the Surveyor", "task"; "the server" the machinery's |
+| 263 | Intro | PROMISE (protected) | "Add your own provider key, and Surveyor’s AI requests run on your provider account. Your key is stored encrypted and read only on the server. It is not shown again after you save it." | HELD | DRAFT (with the second pen): "Add your own provider key, and the Surveyor’s tasks run on your provider account. Your key is stored encrypted, read only on the server, and not shown again." | D: what is protected; one list (c) "the Surveyor", "task"; "the server" the machinery's |
 | 264 | Field label | LABEL | "Provider" | KEPT | (the same) | Tested |
 | 265 | Provider option | LABEL | "Anthropic (Claude)" | HELD | DRAFT: for the chair: (x) no other company named, yet the choice is that provider | (x); the chair rules |
 | 266 | Key field label | LABEL | "Paste your key" / "Replace key" | KEPT | (the same) | Tested |
 | 267 | Key field's spoken name | LABEL | "Provider API key" | REWRITTEN | "Provider key" | C 8: "API" the machinery's; the intro's own word. No pin found |
-| 268 | Prefix hint (`keyPrefixHint`, `lib/surveyorByok.js`) | ERROR | "That doesn’t look like an Anthropic key (they start with “sk-ant-”)." | HELD | DRAFT: "That is not a provider key: a key starts with “sk-ant-”." | D; (x) |
+| 268 | Prefix hint (`keyPrefixHint`, `lib/surveyorByok.js`) | ERROR | "That doesn’t look like an Anthropic key (they start with “sk-ant-”)." | HELD | DRAFT (with the second pen): "A provider key starts with “sk-ant-”." | D; (x) |
 | 269 | Save button / wait | ACTION / STATE | "Save & verify" / "Saving…" | REWRITTEN | "Save and verify" / (the same) | One way of joining words in a control (C 8). Pin: `tests/components/accountAiKeysSection.test.jsx` |
-| 270 | Health states | STATE | "Healthy", "Out of credit", "Invalid or expired", "Rate-limited", "Provider unavailable", "Not verified" | KEPT | (the same) | Tested: each says what is so |
+| 270 | Health states | STATE | "Healthy", "Out of credit", "Invalid or expired", "Rate-limited", "Provider unavailable", "Not verified" | REWRITTEN | "Healthy", "Out of credit", "Invalid or expired", "Too many requests", "Provider unavailable", "Not verified" | Tested: each says what is so; second pen: "Rate-limited" is the machinery's |
 | 271 | Verified | STATE | "Last verified: {date}" | KEPT | (the same) | Tested |
 | 272 | Verify / wait | ACTION / STATE | "Verify" / "Verifying…" | KEPT | (the same) | Tested |
 | 273 | Remove | ACTION | "Remove" | KEPT | (the same) | Tested |
 | 274 | Server messages | ERROR | `verify.message`, `probe.message` | HELD | DRAFT: another's (the server's words) | D |
 | 275 | Capability heading | LABEL | "Model capability" | KEPT | (the same) | Tested |
 | 276 | Grade | STATE | "Master" / "Journeyman" / "Scout" (`lib/surveyorByok.js`) | KEPT | (the same) | Theme (C 10) |
-| 277 | Grade sentences (`probeTierSentence`) | STATE | "This model filed all three sample requests correctly, so Surveyor can hand it the longer, more involved work." / "…two of the three… keep the most involved requests simple." / "…at most one… short and simple." / "This key has not run a capability check yet, so Surveyor treats it cautiously." / "Verify this key first." | HELD | DRAFT: "This model answered all three sample requests correctly, so the Surveyor gives it the longer tasks." / "…two of the three…, so the Surveyor gives it ordinary tasks." / "…at most one…, so the Surveyor keeps its tasks short." / "This key has not been checked, so the Surveyor treats it cautiously." / (kept) | D: messages; one list (c) |
+| 277 | Grade sentences (`probeTierSentence`) | STATE | "This model filed all three sample requests correctly, so Surveyor can hand it the longer, more involved work." / "…two of the three… keep the most involved requests simple." / "…at most one… short and simple." / "This key has not run a capability check yet, so Surveyor treats it cautiously." / "Verify this key first." | HELD | DRAFT (with the second pen): "...two of the three..., so the Surveyor keeps its hardest tasks simple." | D: messages; one list (c) |
 | 278 | Checked | STATE | "Last checked {date} using {model}." | KEPT | (the same) | Tested |
 | 279 | Check button | ACTION / STATE | "Run the capability check" / "Check again" / "Checking…" | REWRITTEN | "Run the check" / (the same) / (the same) | C 7: the heading says "capability". Pin: `tests/copy/wordsBuildC.pins.test.js` |
 | 280 | Check note | PROMISE (money) | "The check sends three sample requests through your key and grades the answers by the rules the app enforces. It costs no credits. Your provider charges you for the three requests." | HELD | DRAFT: "The check sends three sample requests through your key. It costs no credits; your provider charges for the three requests." | D; C 7 |
@@ -424,7 +424,7 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 295 | Usage wait / failure | STATE / ERROR | "Loading usage…" / "Your usage did not load. Reload the page." | HELD | (the wait the same) / DRAFT: (kept) | D for the error |
 | 296 | Usage stats | LABEL | "Tokens (30 days)", "Requests", "Active days", "Tokens by day", "By task", "By model", bar title "{day}: {n} tokens" | KEPT | (the same) | Tested |
 | 297 | Usage stat (money) | LABEL (money) | "Est. cost (30 days)" | HELD | DRAFT: "Cost estimate (30 days)" | D; C 8 no abbreviation |
-| 298 | Usage note | PROMISE (money) | "Costs are estimates from a price table. Your provider’s console shows what you were charged." | HELD | DRAFT: "Costs are estimates. Your provider's own account shows what you were charged." | D |
+| 298 | Usage note | PROMISE (money) | "Costs are estimates from a price table. Your provider’s console shows what you were charged." | HELD | DRAFT (with the second pen): "Costs are estimates. Your provider’s account shows what you were charged." | D |
 | 299 | Model labels (`AI_MODEL_OPTIONS`, `src/config/pricing.js`, read by the parent's model field) | LABEL | "Claude Opus 4.8", "Claude Sonnet 4.6" | HELD | DRAFT: for the chair, (x): no other product named | (x); another's file (config) |
 
 ### Support (`AccountSupportSection.jsx`, `AccountFAQ.jsx` with `accountFaq.*`, `AccountTickets.jsx`)
@@ -433,27 +433,27 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 |---|---|---|---|---|---|---|
 | 300 | Section heading | LABEL | "Customer Support" | REWRITTEN | "Support" | One list (d): out "Customer Support"; the tab prints "Support" (T-49 3 (i)). Moves with the parent's SECTION_HEADINGS and PANEL_LABELS (`AccountPage.jsx`) and `tests/ui/accountSectionTitleContract.test.jsx` |
 | 301 | FAQ heading | LABEL | "Frequently asked questions" | KEPT | (the same) | Tested |
-| 302 | FAQ: free first narration | PROMISE (money) | Q "How does the free first Narrative work?" A "Every account gets one free Narrative, which refines a saved settlement into prose. After that, AI actions spend credits. Each action shows its current price before you run it, and faster models cost less. Buy more from the Subscription panel." | HELD | DRAFT: Q "How does the free first narration work?" A "Every account gets one free narration of a saved settlement. After that, each Surveyor task spends credits, and shows its price before you run it. Buy credits in Subscription." | D; one list (c) "narrate" |
+| 302 | FAQ: free first narration | PROMISE (money) | Q "How does the free first Narrative work?" A "Every account gets one free Narrative, which refines a saved settlement into prose. After that, AI actions spend credits. Each action shows its current price before you run it, and faster models cost less. Buy more from the Subscription panel." | HELD | DRAFT (with the second pen): "...After that, each Surveyor task spends credits and shows its price before you run it. Buy credits in Subscription." | D; one list (c) "narrate" |
 | 303 | FAQ: cancel | PROMISE (money) | Q "Can I cancel my subscription?" A "Yes. Open Account and use Manage subscription in the Subscription panel; it opens your Stripe portal. Cancellation takes effect at the end of your current billing period; you keep access until then." | HELD | DRAFT: A "Yes. Press “Manage subscription” in Subscription. Cancellation takes effect at the end of the billing period; you keep your plan until then." | D; (x) no company named; T-48 3 (h) a control in quotation marks |
 | 304 | FAQ: refunds | PROMISE (money) | Q "Do you offer refunds?" A "If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support on your Account page with your Stripe receipt. Other refunds and cancellations follow the Terms and any rights required by applicable law." | HELD | DRAFT: Q "Can I get a refund?" A "If you were charged twice, charged in error, or did not receive what you bought, write to Support with your receipt. Other refunds follow the Terms and the law." | D; "you" as the app ("we", E 12); one list (d) |
 | 305 | FAQ: Founder chair | PROMISE (money) | Q "What is a Founder chair?" A "A place in the credits and the paid Cartographer tier’s features, with no renewal. The Founders’ Hall holds {seats} chairs. They are given by invitation and are not for sale. You can ask for one by letter in the Hall." | HELD | DRAFT: A "A place in the credits and Cartographer's features, with no renewal. The Founders' Hall holds {seats} chairs, given by invitation. Ask for one by letter in the Hall." | D; one list (c) "tier" out. NOTE: "not for sale" against the transfer panel's $99 |
 | 306 | FAQ: privacy | PROMISE (what a share shows) | Q "Is my settlement private when I save it?" A "Yes. A saved settlement is private until you share it. To share one, use Share in its header, or Export to gallery in a live dossier’s action band." | HELD | DRAFT: A "Yes. A saved settlement is private until you share it: press “Share” on its page." | D; names a settlement page's control: must match what it prints (A 2); (x) "Share" |
-| 307 | FAQ: AI | PROMISE (AI) | Q "Does SettlementForge use AI to write my settlement?" A "The structural layer (population, powers, supply chains, hooks) is a deterministic simulator. Optional Narrative Refinement spends credits to turn the simulated settlement into prose. You can keep the settlement as simulated and skip the AI entirely." | HELD | DRAFT: A "No. A settlement's population, powers, supply chains and hooks are worked out without AI. Narrating it is optional, spends credits, and writes its prose with AI." | D: the AI promise (T-49 6 (a)); "deterministic simulator", "Narrative Refinement" out (one list (c), C 8). The chair checks it against the code |
+| 307 | FAQ: AI | PROMISE (AI) | Q "Does SettlementForge use AI to write my settlement?" A "The structural layer (population, powers, supply chains, hooks) is a deterministic simulator. Optional Narrative Refinement spends credits to turn the simulated settlement into prose. You can keep the settlement as simulated and skip the AI entirely." | HELD | DRAFT (with the second pen): "Not unless you narrate it. A settlement's population, powers, supply chains, and hooks are worked out without AI. Narrating is optional, spends credits, and writes the prose with AI." | D: the AI promise (T-49 6 (a)); "deterministic simulator", "Narrative Refinement" out (one list (c), C 8). The chair checks it against the code |
 | 308 | Tickets heading | LABEL | "My tickets" | KEPT | (the same) | Tested |
 | 309 | Reload control | ACTION | "Refresh" | REWRITTEN | "Reload" | One list (g). Pin: `tests/ui/accountTickets.test.jsx` (test title only; check) |
 | 310 | New ticket / back | ACTION | "New ticket" / "Back to tickets" | KEPT | (the same) | Tested |
 | 311 | Empty | STATE | "No tickets yet." | HELD | DRAFT: "No tickets." | D: a message; "yet" forecasts |
-| 312 | Ticket states | STATE | "New", "Triage", "Assigned", "In progress", "Awaiting your reply", "Resolved", "Closed", "Reopened" | KEPT | (the same) | Tested; "Triage" is the desk's own word: kept, the reader learns nothing less |
-| 313 | Linked message / article | STATE | "This ticket is linked to a direct message from SettlementForge." / "Support linked a help article: {name}" | HELD | DRAFT: "This ticket answers a message from SettlementForge." / (kept) | D |
+| 312 | Ticket states | STATE | "New", "Triage", "Assigned", "In progress", "Awaiting your reply", "Resolved", "Closed", "Reopened" | REWRITTEN | "New", "Triage", "Assigned", "In progress", "Waiting for your reply", "Resolved", "Closed", "Reopened" | Tested; "Triage" is the desk's own word: kept, the reader learns nothing less; second pen: C 8, as row 201 |
+| 313 | Linked message / article | STATE | "This ticket is linked to a direct message from SettlementForge." / "Support linked a help article: {name}" | HELD | DRAFT (with the second pen): "This ticket is about a message from SettlementForge." | D |
 | 314 | Form labels | LABEL | "Category", "Priority" | KEPT | (the same) | Tested |
 | 315 | Options | LABEL | "general", "billing", "bug", "account", "gallery", "feature", "other" / "low", "normal", "high", "urgent" | KEPT | (the same) | Printed from the ids; a capital would need code: words alone (seating (iv)). Listed |
-| 316 | Fields' spoken names + placeholders | LABEL | "Subject" / "Describe your issue or question" + "Describe your issue or question…" / "Related settlement id (optional)" | KEPT | (the same) | Tested; "id" is what the field takes (C 9: shorter is less true) |
+| 316 | Fields' spoken names + placeholders | LABEL | "Subject" / "Describe your issue or question" + "Describe your issue or question…" / "Related settlement id (optional)" | REWRITTEN | "Subject" / "Describe your issue or question" + "Describe your issue or question…" / "Related settlement ID (optional)" | Tested; "id" is what the field takes (C 9: shorter is less true); second pen: one spelling of "ID" |
 | 317 | Create / wait | ACTION / STATE | "Create ticket" / "Creating…" | KEPT | (the same) | Tested |
 | 318 | Recorded note | PROMISE (kept) | "The ticket also records which browser and system you use." | HELD | DRAFT: "The ticket records your browser and system." | D |
 | 319 | Thread | LABEL | "Support" / "You" | KEPT | (the same) | Tested |
 | 320 | Reply field + control | LABEL / ACTION | spoken "Your reply", placeholder "Write a reply…" / "Reply" | KEPT | (the same) | Tested |
 | 321 | Prefilled subject | LABEL | "Re: {subject}" / "Message from SettlementForge" | KEPT | (the same) | Tested |
-| 322 | Errors | ERROR | "Support tickets are unavailable in this environment." / "Your tickets did not load. Press Refresh." / "This ticket did not load. Go back to tickets and open it again." / "Your ticket was not created. Try again." / "Your reply was not sent. Try again." | HELD | DRAFT: "Support tickets cannot be opened here." / "Your tickets did not load. Press “Reload”." / (kept) / (kept) / (kept) | D; one list (g) |
+| 322 | Errors | ERROR | "Support tickets are unavailable in this environment." / "Your tickets did not load. Press Refresh." / "This ticket did not load. Go back to tickets and open it again." / "Your ticket was not created. Try again." / "Your reply was not sent. Try again." | HELD | DRAFT (with the second pen): "Your tickets did not load." | D; one list (g) |
 
 ### Email preferences (`AccountEmailPreferencesSection.jsx`, `lib/emailPreferences.js`)
 
@@ -462,7 +462,7 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 323 | Heading | LABEL | "Email preferences" | KEPT | (the same) | Tested; the tab prints "Preferences", which also holds the bookmarks' block: the tab is the parent's row |
 | 324 | Promise | PROMISE | "Changes save as you make them." | KEPT | (the same) | T-48 3 (e): a save that happens by itself is said once, as a promise |
 | 325 | Retry control | ACTION | "Retry" | REWRITTEN | "Try again" | One list (g). Pins: `tests/ui/accountEmailPreferences.test.jsx` |
-| 326 | Load failure | ERROR | "Email preferences did not load. Press Retry." | HELD | DRAFT: "Email preferences did not load. Press “Try again”." | D; follows the control |
+| 326 | Load failure | ERROR | "Email preferences did not load. Press Retry." | HELD | DRAFT (with the second pen): "Email preferences did not load." | D; follows the control |
 | 327 | Save failure (`errors.prefSave`) | ERROR | "That preference didn’t save. Try once more." | HELD | DRAFT: "That preference was not saved. Try again." | D; one list (g) |
 | 328 | Not configured (`lib/emailPreferences.js`) | ERROR | "Email preferences are unavailable in this environment." | HELD | DRAFT: "Email preferences cannot be changed here." | D; "environment" the machinery's |
 | 329 | Wait | STATE | "Loading…" | KEPT | (the same) | Tested |
@@ -476,15 +476,15 @@ THE HELPER'S FIND, for the chair: two held rows of money disagree with each othe
 | 332 | Bio label + spoken name | LABEL | "Your line in the Founders’ Hall" | KEPT | (the same) | Tested |
 | 333 | Bio hint | CONSENT | "Optional. It appears on your chair’s plate, under the same display consent as your name." | HELD | DRAFT: (kept) | D: a consent |
 | 334 | Bio save | ACTION / STATE | "Save your line" / "Saved" | KEPT | (the same) | Tested |
-| 335 | Bio errors | ERROR | "Write at least {min} characters." / "Keep this under {max} characters." / "That wording can’t be used here. If you think this is wrong, write to Customer Support." | HELD | DRAFT: (kept) / (kept) / "That wording cannot be used here. If you think this is wrong, write to Support." | D; one list (d) |
+| 335 | Bio errors | ERROR | "Write at least {min} characters." / "Keep this under {max} characters." / "That wording can’t be used here. If you think this is wrong, write to Customer Support." | HELD | DRAFT (with the second pen): "That wording cannot be used. If this is wrong, write to Support." | D; one list (d) |
 | 336 | Credits switch + spoken name | CONSENT | "List my name in the founders credits" | HELD | DRAFT: "List my name in the Founders’ credits" | D: a consent |
-| 337 | Credits hint | CONSENT | "Your public gallery name appears in the credits on the About page." | HELD | DRAFT: "Your public name appears in the credits on the About page." | D |
+| 337 | Credits hint | CONSENT | "Your public gallery name appears in the credits on the About page." | HELD | DRAFT (with the second pen): "Your display name appears in the credits on the About page." | D |
 
 ### Operator messages' errors (`OperatorMessagesProvider.jsx`)
 
 | # | Where | Kind | As it stands | Verdict | As it will stand | Reason |
 |---|---|---|---|---|---|---|
-| 338 | Load errors | ERROR | "Your messages did not load. Press Retry." / "Earlier messages did not load. Press Retry." / "This message could not be marked read." | HELD | DRAFT: follow the Messages section's control word (the parent's row): "…Press “Try again”." if it moves / (kept) | D |
+| 338 | Load errors | ERROR | "Your messages did not load. Press Retry." / "Earlier messages did not load. Press Retry." / "This message could not be marked read." | HELD | DRAFT (with the second pen): "Your messages did not load." / "Earlier messages did not load." / "This message was not marked read." | D |
 
 ### Product preferences (`AccountPreferencesSection.jsx`): UNREACHED, its mount removed (`AccountPage.jsx`, RULED-8)
 
@@ -520,4 +520,37 @@ and no ink changes: each place is listed for its owner.
 
 ## PART THREE: THE PINS MOVED, AND THE SECOND PEN
 
-Written at the build.
+### The pins moved with their strings (one commit), old beside new, FOR THE ONE SIGNING. Those of the sign-in pop-up's words (marked P) are listed for the chair's signature before the build's push, by override (iv)
+
+| Test | Old | New |
+|---|---|---|
+| `tests/copy/copy.test.js` | `auth.modalTitle` "Welcome back" (P); `account.cardCurrentTier` "Current tier"; `account.cardCredits` "Narrative credits"; `auth.placeholder.email` "Email address" (P) | "Sign in"; "Plan"; "Credits"; "Email" |
+| `tests/ui/routeTitleContract.test.jsx` (P) | the pop-up's heading "Welcome back"; titles "Create your account", "Reset your password", "Verify your email" | "Sign in"; "Create account", "Reset password", "Confirm your email" |
+| `tests/ui/authModalAskedForm.test.jsx` (P) | headings "Welcome back", "Create your account", "Reset your password" | "Sign in", "Create account", "Reset password" |
+| `tests/design/signinSheet.test.jsx` (P) | "Welcome back", "Create your account", "Reset your password", "Forgot password?", "Verify answer", "Back to sign in", "Set new password", "Verify your email", the mail pages' "Continue" and "Go to sign in" | "Sign in", "Create account", "Reset password", "Reset password", "Check answer", "Sign in", "Set password", "Confirm your email", "Go to Create" and "Sign in" |
+| `tests/ui/authLinkBackSpellingContract.test.jsx` (P) | the ways back read as text ending "to sign in"; the key "Back to sign in"; the mail pages' "Go to sign in" | text that is "Sign in" or ends "to sign in"; "Sign in"; "Sign in". The Title Case guard unchanged |
+| `tests/ui/confirmEmailHeadingContract.test.jsx` | "Verify your email" | "Confirm your email" |
+| `tests/ui/authLabelPlaceholderContract.test.jsx`, `tests/ui/authPanelOAuth.test.jsx`, `tests/ui/authPanelSignInErrorWords.test.jsx` (P) | the field found by "Email address" | by "Email" |
+| `tests/copy/wordsBuildC.pins.test.js` | "{PROVIDER_LABELS.email} is connected"; "Current tier"; "Narrative credits"; "Load more messages"; "Reply in Customer Support"; "Pause Surveyor" / "Surveyor is paused"; "Run the capability check"; "Redeem a code"; "Export my data" | "… is linked"; "Plan"; "Credits"; "Show earlier messages"; "Reply in Support"; "Pause the Surveyor" / "The Surveyor is paused"; "Run the check"; "Redeem code"; "Export data" |
+| `tests/components/accountAiKeysSection.test.jsx` | "Save & verify"; "Run the capability check"; placeholder "uncapped" | "Save and verify"; "Run the check"; "No cap" |
+| `tests/components/accountNavAiGate.test.jsx` | "AI & keys"; "Developer Admin Panel" | "AI provider and keys"; "Developer admin panel" |
+| `tests/components/accountRuled8Reads.test.jsx` | "Narrative credits" | "Credits" |
+| `tests/components/accountSeatTransferPanelSilent.test.jsx` | "Founder seat transfer" | "Chair transfer" |
+| `tests/components/doorsCuresImportIntro.test.jsx` | "Import my data"; the two "Bring … in from an export file." lines | "Import data"; "Add … from an export file." |
+| `tests/ui/accountDataPrivacySection.test.jsx` | "Choose an export file to import"; "Yes, delete all" | "Choose export file"; "Delete all" |
+| `tests/ui/accountMessages.test.jsx` | "Reply in Customer Support"; "Load more messages" | "Reply in Support"; "Show earlier messages" |
+| `tests/ui/accountRecoveryQuestionsSection.test.jsx` | "Set recovery questions", "Replace recovery questions", "Save recovery questions" | "Set questions", "Replace questions", "Save questions" |
+| `tests/ui/accountSecuritySection.test.jsx` | "Update password"; "Reset via email instead"; "Linked accounts" | "Save password"; "Email me a reset link"; "Sign-in methods" |
+| `tests/ui/accountW4d.test.jsx` | "Login and security"; "Linked accounts"; "Choose an export file to import"; "update password" | "Security"; "Sign-in methods"; "Choose export file"; "save password" |
+| `tests/ui/accountEmailPreferences.test.jsx` | the button "Retry" | "Try again" |
+| `tests/ui/accountTickets.test.jsx` | the button found by "refresh" | by "reload" |
+| `tests/ui/privacySettings.test.jsx` | "Privacy & analytics" | "Privacy and analytics" |
+| `tests/ui/dossierBookmarksSide.test.jsx` | the sheet contains "The list of sections, and your actions, beside a settlement's page." | the legend reads exactly "Side" (stricter) |
+| `e2e/signin-one-container.spec.js` (P) | "Welcome back", "Create your account", "Reset your password", "Forgot password?", "Verify answer", "Back to sign in", "Go to sign in", "Set new password", "Continue with Google", and the three titles' patterns | the new words as above; "Sign in with Google". Comments and test titles keep the old words as history |
+| `e2e/signin-escape-and-new-password.spec.js` (P) | "Welcome back", "Forgot password?", "Set new password" | "Sign in", "Reset password", "Set password" |
+| `e2e/create-first-screen.spec.js` (P) | the pop-up's heading "Welcome back" | "Sign in" |
+| `e2e/flow-b-auth-credits-ai.spec.js` (P) | the field "Email address" | "Email" |
+
+### The second pen (G 15): one read-only reader, given this table and START-STRICT-PASS alone; 67 marks, each answered
+
+TAKEN AND BUILT (14 rows of KEPT or REWRITTEN): 93, 105, 106, 107, 108, 127, 142, 171, 183, 198, 201, 270, 312, 316 (each row's reason now names the mark). TAKEN IN A HELD ROW'S DRAFT, for the chair's ruling, the pen's words as the draft: 23, 24 ("Sign-in is off here.", "Sign-in with {provider} is off here."), 38, 80, 89, 115, 121, 131, 137, 154, 202, 203 ("Chair transferred."), 206, 211, 222, 223, 227, 230, 232, 238, 243, 251, 254, 263, 268, 277, 298, 302, 307, 313, 322, 326, 335, 337, 338; 167 only if the code shows the Founder's case is the other line alone (not proven here). REASONS CORRECTED: 214, 262 (the tabs now print the headings' words). KEPT, each with its reason: 21, the provider's names are the press's truth and stay ("Google", "Discord"; override (x) is the chair's to rule on them); 29, "different" is the exact word; 66, the spoken count is plural by code at one; 73, the panel holds two sections and the tab names both; 119, "Saving" is the recovery button's own state; 187, the switch's label beside the heading "Auto-reload" stays "Enable auto-reload", the act; 260, "Working…" is one string for two acts, and naming each step needs a second key, a change of code; 164, unreached, no file reads its key; 242, the deletion's heading and button were ruled by name (RULED-4 D16, `wordsBuildC.pins`) and stay; 266, 271, kept as tested; 315, the options print the stored ids, a change of code, listed.

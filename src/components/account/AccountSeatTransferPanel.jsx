@@ -87,10 +87,10 @@ function when(iso) {
 }
 
 const STATE_LABEL = {
-  initiated: 'Awaiting the outgoing holder’s confirmation',
-  nominee_verified: 'Verified: awaiting payment',
+  initiated: 'Waiting for the outgoing holder’s confirmation',
+  nominee_verified: 'Verified: waiting for payment',
   awaiting_payment: 'Awaiting the $99 payment',
-  cooling: 'In the 72-hour review period',
+  cooling: 'In the 72-hour review',
   finalized: 'Completed: the seat has transferred',
 };
 const PAYOUT_LABEL = {
@@ -168,7 +168,7 @@ function BuybackAffordance({ onDone }) {
       {step === 'idle' ? (
         <div>
           <Row label="Your payout">
-            <select aria-label="Buyback payout form" value={payoutForm}
+            <select aria-label="Buyback payout" value={payoutForm}
               onChange={(e) => setPayoutForm(e.target.value)} style={{ ...textInputStyle, width: 220 }}>
               <option value="connect_cash">Cash via Stripe (requires onboarding)</option>
               <option value="account_credits">Account credits</option>
@@ -276,7 +276,7 @@ export default function AccountSeatTransferPanel({ auth }) {
   if (!available) return buybackEligible ? <BuybackAffordance onDone={refresh} /> : null;
 
   return (
-    <Section title="Founder seat transfer">
+    <Section title="Chair transfer">
         <div>
           {/* ── Incoming: a nominee with a pending invitation ── */}
           {incoming && (
@@ -323,7 +323,7 @@ export default function AccountSeatTransferPanel({ auth }) {
           {/* ── Outgoing: a live or finalized case → the register timeline ── */}
           {!incoming && outgoing && (
             <div>
-              <Row label="Seat">#{outgoing.seat_id}</Row>
+              <Row label="Chair">#{outgoing.seat_id}</Row>
               <Row label="Status">{STATE_LABEL[outgoing.state] || outgoing.state}</Row>
               {outgoing.counterparty_email && <Row label="Nominee">{outgoing.counterparty_email}</Row>}
               {outgoing.state === 'cooling' && outgoing.cooling_ends_at && (
@@ -389,7 +389,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                       onChange={(e) => setToEmail(e.target.value)} placeholder="them@example.com" />
                   </Row>
                   <Row label="Your payout">
-                    <select aria-label="Your payout form" value={payoutForm}
+                    <select aria-label="Your payout" value={payoutForm}
                       onChange={(e) => setPayoutForm(e.target.value)}
                       style={{ ...textInputStyle, width: 220 }}>
                       <option value="connect_cash">Cash via Stripe (requires onboarding)</option>

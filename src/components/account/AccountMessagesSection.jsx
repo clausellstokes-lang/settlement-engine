@@ -50,7 +50,7 @@ export default function AccountMessagesSection({ onReply }) {
         {error && (
           <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', color: BODY, fontSize: FS['14'] }}>
             <span style={{ flex: 1 }}>{error}</span>
-            <Button variant="secondary" size="sm" onClick={refresh}>Retry</Button>
+            <Button variant="secondary" size="sm" onClick={refresh}>Try again</Button>
           </div>
         )}
 
@@ -78,7 +78,7 @@ export default function AccountMessagesSection({ onReply }) {
             </div>
             {selected.kind === 'direct' && (
               <Button variant="primary" size="md" onClick={() => onReply?.(selected)} style={{ alignSelf: 'flex-start' }}>
-                Reply in Customer Support
+                Reply in Support
               </Button>
             )}
           </article>
@@ -126,7 +126,7 @@ export default function AccountMessagesSection({ onReply }) {
             </div>
             {hasMore && (
               <Button variant="secondary" size="sm" disabled={loading || loadingMore} onClick={loadMore} style={{ alignSelf: 'center' }}>
-                {loadingMore ? 'Loading…' : 'Load more messages'}
+                {loadingMore ? 'Loading…' : 'Show earlier messages'}
               </Button>
             )}
           </div>

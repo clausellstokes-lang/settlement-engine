@@ -54,8 +54,8 @@ const DELETE_PHRASE = 'DELETE';
 // (src/lib/underDevelopment.js), and while it is closed the import writes none
 // (src/store/accountImportBody.js). So while the door is closed the sentence names only what
 // the import takes; opened, it is the base's sentence to the character.
-const IMPORT_INTRO = 'Bring settlements, campaigns, and private custom content in from an export file.';
-const IMPORT_INTRO_CUSTOM_CONTENT_CLOSED = 'Bring settlements and campaigns in from an export file.';
+const IMPORT_INTRO = 'Add settlements, campaigns, and private custom content from an export file.';
+const IMPORT_INTRO_CUSTOM_CONTENT_CLOSED = 'Add settlements and campaigns from an export file.';
 
 /**
  * Style for the file-input <label> so it reads as a secondary Button without
@@ -426,7 +426,7 @@ export default function AccountDataPrivacySection({
             result/error. Nothing is written until Import is clicked. */}
         <div>
           <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
-            Import my data
+            Import data
           </div>
           <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
             {customContentOpen ? IMPORT_INTRO : IMPORT_INTRO_CUSTOM_CONTENT_CLOSED}{' '}
@@ -446,7 +446,7 @@ export default function AccountDataPrivacySection({
                   id="account-import-file"
                   type="file"
                   accept="application/json,.json"
-                  aria-label="Choose an export file to import"
+                  aria-label="Choose export file"
                   disabled={!canSave}
                   onChange={handleImportFile}
                   style={VISUALLY_HIDDEN_INPUT}
@@ -571,7 +571,7 @@ export default function AccountDataPrivacySection({
         {/* ── Export ────────────────────────────────────────────────────── */}
         <div>
           <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
-            Export my data
+            Export data
           </div>
           <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
             Download your saved settlements, campaigns, private custom content, received messages,
@@ -619,7 +619,7 @@ export default function AccountDataPrivacySection({
                 {confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}
               </div>
               <div style={{ display: 'flex', gap: SP.sm }}>
-                <Button variant="danger" size="md" busy={wipeBusy} onClick={runWipe}>Yes, delete all</Button>
+                <Button variant="danger" size="md" busy={wipeBusy} onClick={runWipe}>Delete all</Button>
                 <Button variant="ghost" size="md" disabled={wipeBusy} onClick={() => { setConfirmWipe(null); setWipeError(null); }}>Cancel</Button>
               </div>
             </div>
