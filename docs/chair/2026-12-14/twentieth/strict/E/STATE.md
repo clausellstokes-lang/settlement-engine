@@ -110,6 +110,14 @@ sitemap gains that entry's address; `node scripts/generate-sitemap.mjs`); `tests
 cases: the Operations filters "Mechanical (59)" now 60, the Operations search "undo" 78 now 79, the A to Z search "war"
 23 now 24 (the new entry stands under C beside "Cold War").
 
+### The gate (E 2)
+`npm run check:tail` once before the build's push, at `da504868` (the build): exit 1 at its third step,
+`validate:packets`, on files this lane never touched (`DA-A4` symbols missing from
+`src/components/settlement/VersionsTab.jsx`; `EM-D0c` from `src/components/primitives/BottomSheet.jsx`), as at E 1:
+TO FIX AFTERWARDS, not mine; its later steps not reached. The tests that read the catalogue and the touched files (88
+files by name) and `tests/lint/appVoice.walker.test.js`: only the reds listed above stand red; the app-voice walker
+green, its register unchanged.
+
 ### SIGNED BY THE SEAT (N-96), E 2
 - Pins moved with their strings, each in the build's commit, old beside new in TABLE.md part 6:
   `compendiumMonsterThreat` (both moved cases, neither weaker), `compendiumGrammar` (the calamity kinds' and terrains'
@@ -133,11 +141,11 @@ cases: the Operations filters "Mechanical (59)" now 60, the Operations search "u
 1. `git fetch origin lane/strict-e-2026-12-16` and stand at its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the
    start file, START-STRICT-PASS, E 2's seating message (`seats/` beside COMMON-TWENTY-FIRST), and the chair's file X-7
    and newer.
-2. If the build of part 6 is not pushed (no commit "strict e 2: build" above `d26a4c33`): make the edits part 6 lists,
+2. If the build of part 6 is not pushed (no commit "strict e 2: build" above `c951ff84`): make the edits part 6 lists,
    in the files it names; `npm run gen:compendium-data`; move the pins as part 6 lists; run by name every test file
    that reads the catalogue or the touched files (`grep -rlE "compendiumData\.generated|generate-compendium-data|
    compendium/(catalogData|bandLadders|CatalogTabs|CatalogHubs)|operationRegistry|CompendiumPanel" tests`) and
    `tests/lint/appVoice.walker.test.js`; only the reds listed above may stay red; `npm run check:tail` once; push by
    the explicit refspec; one close line to the chair.
-3. If it is pushed: read the chair's file for a ruling on rows 169, 170, 174 and on the stale operation's pins; build
+3. If it is pushed (E 2 closed with "STRICT E 2 BUILT <sha>"): read the chair's file for a ruling on rows 169, 170, 174 and on the stale operation's pins; build
    only what a ruling orders.
