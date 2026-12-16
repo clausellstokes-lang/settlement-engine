@@ -12,7 +12,7 @@
  * Presence control on each page: the census found clickable words, and at least one of them took the sign.
  */
 import { test, expect } from '@playwright/test';
-import { stubGalleryBackend } from './support/pageProof.js';
+import { makeSettlement, saveRecord, stubGalleryBackend } from './support/pageProof.js';
 
 const FREE = {
   user: { id: 'mock-link-census', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -123,6 +123,8 @@ function contrast(a, b) {
 }
 
 async function census(page, label) {
+  // the page past its loading screen (a lazy page shows "Loading..." until its chunk arrives)
+  await page.waitForFunction(() => !/Loading\.\.\.|Loading…/.test(document.body.innerText), null, { timeout: 40_000 }).catch(() => {});
   await page.mouse.move(1, 1);
   await page.waitForTimeout(300);
   const items = await page.evaluate(collect);
@@ -169,7 +171,7 @@ test.describe('the link\'s sign reaches every clickable word', () => {
     test.setTimeout(240_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     const misses = [];
-    for (const [label, path] of [['the landing', '/'], ['Create', '/create'], ['the Library signed out', '/library']]) {
+    for (const [label, path] of [['the landing', '/'], ['Create', '/create'], ['the Library signed out', '/settlements']]) {
       await page.goto(path);
       await page.waitForLoadState('networkidle').catch(() => {});
       await page.waitForTimeout(800);
@@ -189,6 +191,23 @@ test.describe('the link\'s sign reaches every clickable word', () => {
     const misses = await census(page, 'a made draft');
     expect(misses, misses.join('\n')).toEqual([]);
   });
+
+  test('the Library and the Account signed in, at 1,440 (the third merge\'s pages)', async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const saves = JSON.stringify([saveRecord(await makeSettlement(process.cwd()))]);
+    await page.addInitScript(([a, sv]) => {
+      try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); localStorage.setItem('dnd_settlement_saves', sv); } catch { /* private mode */ }
+    }, [FREE, saves]);
+    const misses = [];
+    for (const [label, path] of [['the Library signed in, one save', '/settlements'], ['the Account', '/account']]) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await page.waitForTimeout(800);
+      misses.push(...await census(page, label));
+    }
+    expect(misses, misses.join('\n')).toEqual([]);
+  });
 });
 
 test.describe('the link\'s sign on the Gallery', () => {
@@ -203,6 +222,17 @@ test.describe('the link\'s sign on the Gallery', () => {
     await expect(page.getByText('Copy link').first()).toBeVisible({ timeout: 20_000 });
     await page.waitForTimeout(500);
     const misses = await census(page, 'the Gallery');
+    expect(misses, misses.join('\n')).toEqual([]);
+  });
+
+  test('the visitor\'s page of a Gallery settlement, at 1,440 (the third merge\'s page)', async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await stubGalleryBackend(page, await makeSettlement(process.cwd()));
+    await page.goto('/gallery/dunham');
+    await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
+    await page.waitForTimeout(500);
+    const misses = await census(page, 'the visitor\'s page');
     expect(misses, misses.join('\n')).toEqual([]);
   });
 });
