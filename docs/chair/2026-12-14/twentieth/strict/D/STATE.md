@@ -28,6 +28,21 @@ Seat: STRICT D 1, seated 2026-12-16 by the twenty-first chair (session_019yED1Q8
    guards the ticks equal to Create's words; the table says so and sends it to the chair. D77 likewise (the
    settlement page's "pop.").
 
+4. THE CHAIR'S RULINGS OF 08:59 UTC (by message; TABLE.md Part 4b) BUILT: "Only unlisted" (D31); the count with no
+   "public" (D58: `countWords` and both strips' default qualifier now none; the maps' and campaigns' strips pass
+   "shared" as before); "No settlements yet." (D63); the collections' lines (D93 to D95) in `src/lib/galleryHubs.js`;
+   "No settlements here yet." (D99); "Sign in to like." (`errors.signInToVote` and the same literal in
+   `src/hooks/useGalleryPageState.js`, D71 and D100); "Back to the Gallery" (`gallery.backToList`, D89); the stock alt
+   without "itself" (D74). WAITING: the terrain words over Create and the Gallery (D35 to D41), on the seventh merge's
+   sha from the chair.
+
+## CHOICES MADE, FOR STRIKING
+- D58: the default qualifier of `countWords` and of the strips' `countQualifier` is now none, so no strip says
+  "public" unless a caller passes it; the strip's own look test still passes "public" itself and is unchanged.
+- D71: the hook's literal moved with the key it equals (the like's sign-in line), the one ruling covering both pages;
+  its two siblings (react, report: the visitor's page) are not touched.
+- D94: the terrain's word lowered from the collection's own `terrainWord` (the tick's word before " / ").
+
 ## Pins moved with their strings (old beside new; for the one signing, N-96 (c))
 - `tests/components/doorsCuresGalleryFilters.test.jsx`: button 'Clear all' to 'Clear filters'; fold 'Surface' to 'Show
   only'; ticks ['Importable', 'Has image', 'Has comments', 'Curated only', 'Featured only'] to ['Importable', 'With an
@@ -53,6 +68,19 @@ Seat: STRICT D 1, seated 2026-12-16 by the twenty-first chair (session_019yED1Q8
 - `e2e/gallery-card-foot.spec.js`: button 'Copy link' to /^Share /; the foot's last words 'Copy link' to 'Share'.
 - `e2e/link-sign-census.spec.js`: the Gallery's wait for 'Copy link' to 'Share' (exact).
 
+- Upon the rulings: `tests/components/galleryPage.test.jsx` 'Back to gallery' to 'Back to the Gallery' (two; the cases
+  reach their base red with the moved word); the empty line's comment. `tests/copy/copy.test.js` backToList to 'Back to
+  the Gallery'. `tests/components/gallery/galleryHubPage.test.jsx` 'Sign in to like public settlements.' to 'Sign in to
+  like.'. `tests/components/galleryListErrorSurface.test.jsx` '1 public settlement' to '1 settlement', and the two
+  absences ('0 public settlements', '1 public settlement') to '0 settlements', '1 settlement'.
+  `tests/design/galleryListGuards.test.jsx` '2 public settlements' to '2 settlements' (two). `tests/copy/smallestSizeOneWord.test.jsx`
+  the size's line to `D&D settlements of ${word} size, shared by their DMs.`. `tests/design/galleryHubForm.test.jsx`
+  the empty line to 'No settlements here yet.'. `tests/ui/galleryVisitorGuarantee.test.jsx` the absent /back to
+  gallery/i to /back to (the )?gallery/i (so the absence still reads the word printed today).
+  `tests/components/galleryPageErrorBoundary.test.jsx` 'The gallery could not' to 'The Gallery could not' (D10).
+  `e2e/phone-horizontal-overflow.spec.js` the hub's back link 'Back to gallery' to 'Back to the Gallery' (not run here:
+  a wide browser file).
+
 ## SIGNED BY THE SEAT (N-96)
 - The choice under (b): D35 to D41 kept at build by their guard rather than the guard re-aimed (the cheaper and the
   only one the rules allow).
@@ -66,6 +94,8 @@ Seat: STRICT D 1, seated 2026-12-16 by the twenty-first chair (session_019yED1Q8
   foot breaks over two lines" (the like's "0"), red the same on the base.
 
 ## TO FIX AFTERWARDS (not this seat's)
+- `tests/lint/errorCopyBaseline.test.js` (2 cases: `SingleDossierSuccessPage.jsx`) and `tests/lint/proseNumerics.test.js`
+  (2 cases: 169 rows against 168), red the same on the pre-build tip `eb59700b`.
 - `npm run check:tail` (once, 08:50 UTC): exit 1 at `validate:packets`, on files this lane never touched (`DA-A4`
   symbols missing from `src/components/settlement/VersionsTab.jsx`, `DOM-3` from `src/copy/pricingPage.js`, `EM-D0c`
   from `src/components/primitives/BottomSheet.jsx`); the gate stops there, so its later steps were not reached.
@@ -83,5 +113,7 @@ Seat: STRICT D 1, seated 2026-12-16 by the twenty-first chair (session_019yED1Q8
 1. Check out `lane/strict-d-2026-12-16`; its remote tip must be the sha the chair last read from this seat.
 2. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, the seating message in the twenty-first chair's `seats/`, the
    start file and START-STRICT-PASS.txt, and X-7 onward of CHAIR-HANDOFF-TWENTY-FIRST.md.
-3. The build is pushed (its sha in the chair's close line). Next only on the chair's word: the held rows (D31, D58,
-   D63, D79, D93 to D95, D99) each built on its ruling alone, and any ruling of Part 4's rows.
+3. The build and the chair's rulings of 08:59 UTC are pushed. NEXT: when the chair sends the seventh merge's sha,
+   merge it in (that sha alone), then build D35 to D41 with D91 and D105 as TABLE.md Part 4b says: Create's terrain
+   options (`src/components/ConfigurationPanel.jsx`) and the Gallery's `TERRAIN_LABELS` in sentence case, in ONE
+   commit, `tests/design/galleryFilterNames.census.test.jsx` green, only printed words moving (no stored value).

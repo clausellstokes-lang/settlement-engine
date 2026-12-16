@@ -106,7 +106,7 @@ describe('GalleryHubPage', () => {
     render(<GalleryHubPage routeHub={{ facet: 'tier', value: 'town' }} />);
     await screen.findByText('Thornwick');
     fireEvent.click(screen.getByRole('button', { name: /^like/i }));
-    expect(await screen.findByText('Sign in to like public settlements.')).toBeTruthy();
+    expect(await screen.findByText('Sign in to like.')).toBeTruthy(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D100
     expect(mocks.galleryApi.toggleGalleryVote).not.toHaveBeenCalled();
   });
 

@@ -58,7 +58,7 @@ export const GALLERY_HUBS = Object.freeze([
     path: `/gallery/terrain/${kind}`,
     title: `${terrainWord(kind)} settlements`,
     link: terrainWord(kind),
-    blurb: `Public D&D settlements raised on ${kind.replace(/_/g, ' ')} terrain: browse, react, and import them into your own campaign.`,
+    blurb: `D&D settlements on ${terrainWord(kind).toLowerCase()} terrain, shared by their DMs.`,
     query: Object.freeze({ filters: Object.freeze({ terrain: Object.freeze([kind]) }) }),
   })),
   ...TIER_OPTIONS.map(tier => Object.freeze({
@@ -66,7 +66,7 @@ export const GALLERY_HUBS = Object.freeze([
     path: `/gallery/tier/${tier}`,
     title: TIER_PLURALS[tier] || `${cap(tier)} settlements`,
     link: TIER_LABELS[tier] || cap(tier),
-    blurb: `Every public ${(TIER_LABELS[tier] || tier).toLowerCase()} in the gallery: settlements of ${(TIER_LABELS[tier] || tier).toLowerCase()} scale, shared by their DMs.`,
+    blurb: `D&D settlements of ${(TIER_LABELS[tier] || tier).toLowerCase()} size, shared by their DMs.`,
     query: Object.freeze({ filters: Object.freeze({ tier: Object.freeze([tier]) }) }),
   })),
   Object.freeze({
@@ -74,7 +74,7 @@ export const GALLERY_HUBS = Object.freeze([
     path: '/gallery/at-war',
     title: 'Settlements at war',
     link: 'Settlements at war',
-    blurb: 'Public settlements published from campaigns whose realms are at war: sieges underway, trade wars flipped.',
+    blurb: 'D&D settlements whose campaign was at war when they were shared.',
     query: Object.freeze({ filters: Object.freeze({ atWar: true }) }),
   }),
 ]);

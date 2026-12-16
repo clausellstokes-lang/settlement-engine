@@ -19,7 +19,7 @@ the source, each row naming its file. The maps' side and the Campaigns tab stand
 
 ## Counts
 
-- ROWS: 109. KEPT 53, REWRITTEN 33, GONE 3, HELD 8, ANOTHER'S 10 (printed on this surface by a file or key another
+- ROWS: 109. KEPT 54, REWRITTEN 44, GONE 3, HELD 0, ANOTHER'S 6 (after the chair's rulings of 08:59 UTC, Part 4b; at the table's push: KEPT 47, REWRITTEN 39, HELD 8, ANOTHER'S 10) (printed on this surface by a file or key another
   surface owns: listed, not changed), UNREACHED 2 (D108, D109: the maps' side behind its closed door, and two files no
   page mounts; untested, left as they stand).
 - THE APP'S OWN WORDS on the surface as a reader reaches it (the list signed out with six listings, its states, and the
@@ -76,7 +76,7 @@ unreached and untested (left as it stands, its reason in the row).
 | D28 | phone, the fold's button | A | Filters | K | Filters | Names what it opens. |
 | D29 | fold head, signed in (source) | L | Yours | K | Yours | The reader is "you" (T-48 3 (a)). |
 | D30 | tick, signed in (source) | L | My settlements only | RW | Only yours | The reader's W10: under "Yours" the reader is "you", not "my"; "settlements" is said by the page. |
-| D31 | tick, signed in (source) | L | My unlisted only | H | Only unlisted | Names who can see a share ("unlisted"): held (seating (v)). The draft: under "Yours", "your" is said by the head (C 7; the second pen). |
+| D31 | tick, signed in (source) | L | My unlisted only | RW | Only unlisted | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT (the draft). |
 | D32 | fold head | L | Size | K | Size | The one list's word (T-49 4 (b)). |
 | D33 | ticks under Size | L | Thorpe, Hamlet, Village, Town, City, Metropolis | X | (unchanged) | `TIER_LABELS` in `src/components/new/design.js`, Create's and the site's; already the one list's words. |
 | D34 | fold head | L | Terrain | K | Terrain | Exact. |
@@ -108,12 +108,12 @@ unreached and untested (left as it stands, its reason in the row).
 | D55 | applied line, head | L | Filters: | K | Filters: | Names the values after it. |
 | D56 | applied line, its button | A | Clear all | RW | Clear filters | It clears the filters and not the search or the sort (its comment; `clearFilters`): "all" claimed more than it does (C 9). The key `gallery.clearFilters`, today's word for this act. |
 | D57 | applied line's button, spoken name at a phone | A | Clear all 1 active filters | G | (the printed word: Clear filters) | Said a second time, and wrong for one ("1 active filters"); the spoken name is the printed word. |
-| D58 | count line | S | 6 public settlements | H | 6 settlements | "public" says who can see a share: held. The draft: the Gallery lists shared settlements alone, so "public" says the page again. |
+| D58 | count line | S | 6 public settlements | RW | 6 settlements (1 settlement) | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT (the draft). |
 | D59 | count line, while the list loads | S | Loading settlements... | RW | Loading settlements… | Names what is fetched (T-48 2 (c)); one form of the ellipsis, the collection page's (D97, D102; the second pen). |
 | D60 | count line, failed read | S | (empty) | K | (empty) | A failed read has no count (the file's own guard). |
 | D61 | the list's failed read | E | The gallery could not be loaded. Try again. | RW | The Gallery could not be loaded. | "Try again" is the button beside it (C 7, said twice); the place's capital as D10. |
 | D62 | its button | A | Try again | K | Try again | The one list's word (T-49 4 (g)). |
-| D63 | empty Gallery | S | No public dossiers yet. | H | No settlements shared yet. | "public" names who can see: held. Draft: "dossier" is the machinery's word for the page (T-49 4 (b)); the reader's W5; "have been" struck by the second pen. |
+| D63 | empty Gallery | S | No public dossiers yet. | RW | No settlements yet. | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT: not the draft, which is false while an unlisted share exists and none is listed. |
 | D64 | its dismiss | A | Dismiss | K | Dismiss | Ruled for this page (T-45 point 2 (d)). |
 | D65 | its dismiss, spoken name and hover note | A | Dismiss the gallery invitation | K | Dismiss the gallery invitation | Ruled "unchanged by one letter" (T-45 point 2 (d)); its matter ("invitation" names the store, not the line) goes to the chair (Part 4). |
 | D66 | a search or filters that find nothing | S | No settlements match your filters. | RW | No settlements match. | Untrue when a search alone finds nothing (`isFiltered` is filters OR search); the shorter line is exactly true (T-48 3 (j); unit file (d)). |
@@ -121,7 +121,7 @@ unreached and untested (left as it stands, its reason in the row).
 | D68 | while more listings load | S | Loading more settlements... | G | (none) | Said three times at once: the count line (D59) and the button (D70) say it (C 7). The live region is the count line. |
 | D69 | at the foot | A | Load more | K | Load more | Names its act. |
 | D70 | the same button, while it loads | S | Loading... | RW | Loading… | Tells the reader the press took, on the control pressed; the ellipsis as D59. |
-| D71 | a like pressed signed out (`useGalleryPageState.js` 442) | R | Sign in to like public settlements. | X | (unchanged) | GALLERY VISITOR 1's (unit (44), the like's error lines), printed on its page too. The chair: "public" is a held word; draft "Sign in to like settlements." |
+| D71 | a like pressed signed out (`useGalleryPageState.js` 442) | R | Sign in to like public settlements. | RW | Sign in to like. | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT: one ruling over both pages; the hook's literal kept equal to the key. |
 | D72 | a like the server refuses (source, 457) | E | Your like could not be saved. | X | (unchanged) | As D71. |
 
 ### A card (`src/components/gallery/GalleryListCard.jsx`, `galleryUtils.js`, `GalleryImage.jsx`)
@@ -129,12 +129,12 @@ unreached and untested (left as it stands, its reason in the row).
 | # | where | kind | as it stands | verdict | as it will stand | reason |
 |---|---|---|---|---|---|---|
 | D73 | picture, spoken name | A | Open Dunham | K | Open {name} | "Open" (T-49 4 (f)); names its settlement (unit file (e)). |
-| D74 | picture, alt (the size's painting) | L | A painting of a typical town, not of Dunham itself. | X | (unchanged) | `gallery.stockImageAlt`, printed on the visitor's page too ("More by", `GalleryMoreByCreator.jsx`). |
+| D74 | picture, alt (the size's painting) | L | A painting of a typical town, not of Dunham itself. | RW | A painting of a typical town, not of Dunham. | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT (`gallery.stockImageAlt`, wherever it prints). |
 | D75 | picture, alt (the maker's own) | L | {the maker's alt}, else {name}, else Settlement image | K | (unchanged) | The maker's words, else the name. |
 | D76 | name, a button | A | {name} (no name: Untitled settlement) | K | (unchanged) | The settlement's own; `gallery.untitled` is the site's one word for a nameless one, printed on the visitor's page too. |
 | D77 | quiet line | L | Town · River Valley · 900 pop. | K | Town · River Valley · 900 pop. | The terrain as its tick prints it (D38, kept by its guard); "pop." is the settlement page's own one form, which the card and the visitor's head print alike (`tests/design/galleryCountWords.test.jsx`). |
 | D78 | marks | L | Curated | K | Curated | |
-| D79 | marks | L | Unlisted | H | Unlisted | Says who can see a share: held, kept as it stands. |
+| D79 | marks | L | Unlisted | K | Unlisted | RULED by the chair at 08:59 UTC on 2026-12-16: kept. |
 | D80 | tags line | L | {government} · {magic} magic · {stability} · {resource} · {tags} | K | (unchanged) | The settlement's own facts and the maker's tags. |
 | D81 | Readers say | L | Readers say "{phrase}" | X | (unchanged) | GALLERY VISITOR 1's (seating (xiii)). |
 | D82 | like, spoken name | A | Like (3 likes) / Remove like (3 likes) | RW | Like Dunham (3 likes) / Remove like from Dunham (3 likes) | A control on a card names its settlement (unit file (e)); six read alike today. The word "Like" is the owner's and stands. |
@@ -149,18 +149,18 @@ unreached and untested (left as it stands, its reason in the row).
 
 | # | where | kind | as it stands | verdict | as it will stand | reason |
 |---|---|---|---|---|---|---|
-| D89 | link above the title | A | Back to gallery | X | (unchanged) | `gallery.backToList`, printed on the visitor's page too: the same act's word on both (C 8). The capital ("the Gallery") to the chair (Part 4). |
+| D89 | link above the title | A | Back to gallery | RW | Back to the Gallery | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT (`gallery.backToList`, wherever it prints, the visitor's page included). |
 | D90 | h1 and browser tab: a size | L | Town Settlements (each size) | RW | Towns; Thorpes, Hamlets, Villages, Cities, Metropolises | "Settlements" is held by the size's word (C 7, an adjective the noun holds); sentence case (W7). The tab: "Towns · SettlementForge". |
 | D91 | h1 and browser tab: a terrain | L | Riverside Settlements (each terrain: Plains, Hills, Forest, Riverside, Coastal, Mountain, Desert) | RW | River valley settlements; Plains, Rolling hills, Forest, Coastal, Mountain, Desert settlements | One word for one thing: the terrain as its tick prints it (D35 to D41, the part before " / "); sentence case. |
 | D92 | h1 and browser tab: at war | L | Settlements at War | RW | Settlements at war | Sentence case (unit file (a)). |
-| D93 | the size line under the title, each size | L | Every public town in the gallery: settlements of town scale, shared by their DMs. | H | (none) | "public" names who can see: held. Draft: the line says its heading ("Towns") again (C 7; the second pen); a search page reads the line as the description: Part 4. |
-| D94 | the line under the title, each terrain | L | Public D&D settlements raised on riverside terrain: browse, react, and import them into your own campaign. | H | (none) | Held as D93. Draft: it says its heading again, and its list of acts is instruction on a working page (COMMON 15). |
-| D95 | the line under the title, at war | L | Public settlements published from campaigns whose realms are at war: sieges underway, trade wars flipped. | H | Settlements whose campaign was at war when they were shared. | Held as D93. Draft proved: the mark is taken when a settlement is shared, from its campaign's war (`ShareToGallery.jsx` 209 to 220; `src/lib/gallery.js` 1109); "sieges underway, trade wars flipped" is not what the filter holds (C 9). The heading does not say when, so the line earns its place. |
+| D93 | the size line under the title, each size | L | Every public town in the gallery: settlements of town scale, shared by their DMs. | RW | D&D settlements of town size, shared by their DMs. | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT: the line stays, since a search page reads it as the description (`setGalleryHubMeta`); "public" and the second saying go. |
+| D94 | the line under the title, each terrain | L | Public D&D settlements raised on riverside terrain: browse, react, and import them into your own campaign. | RW | D&D settlements on river valley terrain, shared by their DMs. | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT: the terrain as its tick prints it, in lower case; "public" and the list of acts go. |
+| D95 | the line under the title, at war | L | Public settlements published from campaigns whose realms are at war: sieges underway, trade wars flipped. | RW | D&D settlements whose campaign was at war when they were shared. | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT. |
 | D96 | count | S | 6 settlements (1 settlement) | K | (unchanged) | |
 | D97 | while it loads | S | Opening the settlement archive… | K | Opening the settlement archive… | Names the step in the site's voice (T-48 2 (c); the witnessed-wait ratchet's own example). |
 | D98 | failed read | E | The gallery could not be loaded. | RW | The Gallery could not be loaded. | As D61. `errors.galleryLoadFail`, this page alone. It offers no act: Part 4 (a word pass adds no control). |
-| D99 | empty | S | No public settlements here yet. Share one to found this collection. | H | No settlements here yet. | "public" names who can see: held. Draft: the second sentence asks for a share the page has no control for (the reader's C4 and S1); the reader's offered control is a share, which opens only on a settlement's page. |
-| D100 | a like pressed signed out | R | Sign in to like public settlements. | X | (unchanged) | `errors.signInToVote`, the same line as D71; kept equal to it. |
+| D99 | empty | S | No public settlements here yet. Share one to found this collection. | RW | No settlements here yet. | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT (the draft). |
+| D100 | a like pressed signed out | R | Sign in to like public settlements. | RW | Sign in to like. | RULED by the chair at 08:59 UTC on 2026-12-16 and BUILT (`errors.signInToVote`, wherever it prints). |
 | D101 | a like refused | E | Your like could not be saved. | X | (unchanged) | `errors.voteSaveFail`, equal to D72. |
 | D102 | Load more / Loading… | A, S | Load more / Loading… | K | (unchanged) | As D69, D70. |
 | D103 | the links' spoken group name | L | More gallery collections | RW | More collections | The spoken name as the printed head (D104); "gallery" earns nothing here. |
@@ -239,6 +239,13 @@ No size and no ink is changed by this seat (seating (vii)).
 - D74: "itself" earns nothing (the second pen); a key the visitor's page prints too.
 - D93, D94: with them struck, a collection page's description for a search page (`setGalleryHubMeta`, which reads
   the line) would be empty; held with them.
+
+## Part 4b: the chair's rulings of 08:59 UTC on 2026-12-16
+
+Built: D31, D58, D63 (the chair's own line), D71, D74, D89, D93, D94, D95, D99, D100. Kept: D79, and D6, D33, D45,
+D76, D81, D65 as they stand. D98, D109: named to the owner after release. D108: not the pass's. D35 to D41 with D91 and
+D105: one ruling over Create and the Gallery, sentence case, built AFTER the seventh merge is taken in (its sha comes
+from the chair), Create's options and the Gallery's `TERRAIN_LABELS` in one commit, the census holding them equal.
 
 ## Part 5: the second pen
 

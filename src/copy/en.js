@@ -985,13 +985,13 @@ export const en = Object.freeze({
   gallery: {
     // The tier's stock painting stands in for a settlement that has no picture of its own
     // (§934.32): the alt says so, so a reader is never told the painting IS the place.
-    stockImageAlt: 'A painting of a typical {tier}, not of {name} itself.',
+    stockImageAlt: 'A painting of a typical {tier}, not of {name}.',
     eyebrow:      'From the community',
     pageTitle:    'Gallery',
     pageSubtitle: 'Settlements other DMs have shared. Click a tile to read its dossier.',
     forgeYourOwn: 'Forge your own',
     untitled:     'Untitled settlement',
-    emptyTitle:   'No public dossiers yet.',
+    emptyTitle:   'No settlements yet.',
     emptyBody:    'A shared dossier gets its own page that anyone can find.',
     emptyFilteredBody: 'No settlements match.',
     clearFilters: 'Clear filters',
@@ -1000,7 +1000,7 @@ export const en = Object.freeze({
     loadError:    'The Gallery could not be loaded.',
     // The recovery beside that line: re-runs the reader's current query.
     retry:        'Try again',
-    backToList:   'Back to gallery',
+    backToList:   'Back to the Gallery',
     // What hiding does, said once on every screen where a share's eyes are set (the share veil's bar, the
     // fourteenth chair's record; adopted by the sixteenth chair, the owner's veto on wordings standing).
     hidingIsNotProtection: 'Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.',
@@ -1121,7 +1121,7 @@ export const en = Object.freeze({
     // their components so the ratchet keeps shrinking toward zero.
     reportSendFail: 'Report could not be sent.',
     galleryLoadFail: 'The Gallery could not be loaded.',
-    signInToVote:   'Sign in to like public settlements.',
+    signInToVote:   'Sign in to like.',
     voteSaveFail:   'Your like could not be saved.',
     pdfExportFail:  'PDF export failed: {detail}',
     // T3 (error-copy burn-down): the last raw component error literals routed

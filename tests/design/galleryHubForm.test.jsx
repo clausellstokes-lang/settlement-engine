@@ -92,7 +92,7 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
   test('the hub empty, failed and not found stand in the notice\'s form, their words unchanged', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
     const empty = render(<GalleryHubPage routeHub={{ facet: 'tier', value: 'town' }} />);
-    const line = await screen.findByText('No public settlements here yet. Share one to found this collection.');
+    const line = await screen.findByText('No settlements here yet.'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D99
     expect(line.closest('.sg-notice')).toBeTruthy();
     empty.unmount();
 

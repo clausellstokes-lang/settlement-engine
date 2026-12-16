@@ -196,7 +196,7 @@ describe('Tier 7.14 migration coverage', () => {
     expect(t('gallery.pageSubtitle')).toContain('Settlements other DMs have shared');
     expect(t('gallery.forgeYourOwn')).toBe('Forge your own');
     expect(t('gallery.untitled')).toBe('Untitled settlement');
-    expect(t('gallery.backToList')).toBe('Back to gallery');
+    expect(t('gallery.backToList')).toBe('Back to the Gallery'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC)
   });
 
   it('exposes all narrative-drift modal strings', () => {

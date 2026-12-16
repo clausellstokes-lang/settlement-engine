@@ -41,7 +41,7 @@ const SURFACE = [
 const surfaceRows = () => SURFACE.filter(([key]) => !galleryFilterWithheld(key));
 const YOURS = [
   ['mine', 'Only yours'],
-  ['unlistedMine', 'My unlisted only'],
+  ['unlistedMine', 'Only unlisted'],
 ];
 
 /** A fold that opens on load only when it holds an applied value; after that it is the visitor's. */

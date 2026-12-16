@@ -55,7 +55,7 @@ describe('the Gallery\'s collections name each size by the one reader', () => {
       expect(hub.title, hub.id).toBe(PLURAL[word]); // RE-AIMED (STRICT D, D90): was `${word} Settlements`
       expect(hub.link, hub.id).toBe(word);
       expect(hub.blurb, hub.id).toBe(
-        `Every public ${word.toLowerCase()} in the gallery: settlements of ${word.toLowerCase()} scale, shared by their DMs.`,
+        `D&D settlements of ${word.toLowerCase()} size, shared by their DMs.`, // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D93
       );
     }
     const thorpe = tierHubs.find((h) => h.id === 'tier-thorp');

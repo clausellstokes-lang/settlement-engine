@@ -106,7 +106,7 @@ function shownFilterValues() {
 }
 
 async function settle() {
-  await waitFor(() => expect(screen.getByText(/2 public settlements/)).toBeTruthy());
+  await waitFor(() => expect(screen.getByText(/2 settlements/)).toBeTruthy());
 }
 
 /** A filter value by its printed name, whichever control draws it (a chip at the base, a tick box at the tip). */
@@ -147,7 +147,7 @@ describe('THE COMPOSITION: the list stands in the grammar', () => {
       expect(root.querySelector('#gallery-search')).not.toBeNull();
       expect(within(root).getByRole('group', { name: 'Gallery view' })).toBeTruthy();
       const status = root.querySelector('[role="status"][aria-live="polite"]');
-      expect(status?.textContent).toBe('2 public settlements');
+      expect(status?.textContent).toBe('2 settlements'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D58
     });
   }
 });

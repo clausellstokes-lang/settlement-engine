@@ -11,7 +11,7 @@ import { chromeFontSize } from '../../design/proseScale.js';
  * Maps and Campaigns tabs pass their own noun + the server-honored sort catalog
  * (MAP_SORT_OPTIONS) so the SAME single aria-live count region and control
  * layout serve every tab. `noun` is the singular ('settlement' | 'map' |
- * 'campaign'); `countQualifier` is the count adjective ('public' for the
+ * 'campaign'); `countQualifier` is the count adjective (none for the
  * community feed, 'shared' for the maps/campaigns feeds).
  */
 /**
@@ -19,8 +19,8 @@ import { chromeFontSize } from '../../design/proseScale.js';
  * own line in the site grammar, `GalleryCountLine`): empty while a read has failed, "Loading <nouns>..." while one
  * runs, else "N <qualifier> <noun(s)>".
  */
-export function countWords({ error = false, loading = false, total = 0, noun = 'settlement', countQualifier = 'public' }) {
-  return error ? '' : loading ? `Loading ${noun}s\u2026` : `${total ?? 0} ${countQualifier} ${noun}${total === 1 ? '' : 's'}`;
+export function countWords({ error = false, loading = false, total = 0, noun = 'settlement', countQualifier = '' }) {
+  return error ? '' : loading ? `Loading ${noun}s\u2026` : [total ?? 0, countQualifier, `${noun}${total === 1 ? '' : 's'}`].filter(w => w !== '').join(' ');
 }
 
 /** The line beside a search box that "Only yours" turns off (STRICT D, D26: the tick named by the word it prints). */
@@ -68,7 +68,8 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, disabled =
 }
 
 /** The Settlements list's count line in the site grammar: the one polite live region, the focus target after Retry. */
-export function GalleryCountLine({ total, loading, error = false, countRef = null, noun = 'settlement', countQualifier = 'public' }) {
+// The Settlements list counts with no qualifier (the chair's ruling of D58): the Gallery lists shared settlements alone.
+export function GalleryCountLine({ total, loading, error = false, countRef = null, noun = 'settlement', countQualifier = '' }) {
   return (
     <p ref={countRef} tabIndex={-1} className="gx-count" role="status" aria-live="polite">
       {countWords({ error, loading, total, noun, countQualifier })}
@@ -80,7 +81,7 @@ export default function GalleryTopbar({
   search, setSearch, sort, setSort, total, loading, disabled = false,
   sortOptions = GALLERY_SORT_OPTIONS,
   noun = 'settlement',
-  countQualifier = 'public',
+  countQualifier = '',
   // A failed list read has NO count to report (see the strip below), and
   // countRef lets the list hand focus to this strip when the control the reader
   // pressed unmounts under them. Both default off, so the Maps and Campaigns

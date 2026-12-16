@@ -156,7 +156,7 @@ function GalleryHubContent({ hub }) {
         {loading && items.length === 0 && <div className="sg-notice"><p>Opening the settlement archive…</p></div>}
         {error && <div className="sg-notice"><p role="alert">{error}</p></div>}
         {!loading && !error && items.length === 0 && (
-          <div className="sg-notice"><p>No public settlements here yet. Share one to found this collection.</p></div>
+          <div className="sg-notice"><p>No settlements here yet.</p></div>
         )}
 
         {/* Mounted only when it holds something, so an empty hub's notice meets the rule below and its own hairline
