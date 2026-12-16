@@ -22,9 +22,16 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
 - R1b, ORDERED by the chair at 09:25 UTC BEFORE R2 (the owner's words of about 09:11 UTC: top liked comments pool to the top,
   the maker pins one comment, the comments load as the reader scrolls): the list takes an order, "top" (likes, ties newest,
   then id) or "newest"; the maker pins one live top-level comment, first in both orders; keyset pages of 20 top comments, each
-  with its first 20 replies and its reply count; a comment's further replies 20 at a time. IN WORK: its cases PUSHED RED
-  first (21 red in the security suite, 2 in the client's: the window-of-100 case REPLACED by a paging case, the column and
-  grant cases re-aimed to the new columns and functions); the build follows in the next push. Words for R2, drafted, held to
+  with its first 20 replies and its reply count; a comment's further replies 20 at a time. BUILT: its cases PUSHED RED first
+  at `ee4a27b192945997aa2ffce3cbdc2d7ba1c3c327` (21 red in the security suite, 2 in the client's: the window-of-100 case
+  REPLACED by a paging case, the column and grant cases re-aimed to the new columns and functions); the build in the push
+  after it. Security suite 70 of 70, client 7 of 7. PLANTS: 18 of the build (order, ties, replies' order, the pin first,
+  pin by anyone, pin a hidden comment, pin without moving, shown pinned while hidden, unpin by anyone, both cursors, a page
+  of 21, the pin on every page, 25 replies, the replies' count and page of the unshown, the replies' page of a removed or a
+  private comment, the last two planted with the shared `_gallery_comment_shown` hold that also holds them), each red; the
+  R1 plants rerun on the rebuilt reader, all red (three re-aimed to its new lines); 3 client plants red (one each after two
+  cases were tightened). 221's sha256 `b09a3c76428ad6c337f0036b6ec0135a1badff7ea6cdb1bf03d476698b0ba874` equal after every
+  plant. 221 now also stands on 218 (the likes). Words for R2, drafted, held to
   the chair's ruling: "Top", "Newest", "Pinned", "Pin", "Unpin", "Show more comments", "Show more replies".
 - R2, THE PAGE HALF: NOT BEGUN. It waits on GALLERY VISITOR 1's Community tab: the chair sends the commit to merge by
   message. Its visible lines are drafted and sent to the chair BEFORE they are built.
@@ -88,8 +95,30 @@ base.
   `list_my_gallery_comment_notices(integer)`, `get_my_gallery_comment_notice_unread_count()`,
   `mark_gallery_comment_notice_read(uuid)`, `clear_gallery_comment_notice(uuid)`), each by the grant 221 states, and its
   header's note. Counts: NOBODY +3, USER +6; SIGNED_IN_ONLY unchanged (4).
+- `tests/security/functionGrantClasses.js`, R1b: + 2 ANYONE (`list_gallery_comments(uuid,text,integer,timestamp with time
+  zone,uuid)`, `list_gallery_comment_replies(uuid,timestamp with time zone,uuid)`), + 2 USER (`pin_gallery_comment(uuid)`,
+  `unpin_gallery_comment(uuid)`), each by the grant 221 states; the 172 row `list_gallery_comments(uuid)` kept ANYONE; and its
+  header's note.
 
 ## CHOICES MADE, FOR STRIKING
+R1b (16 to 24):
+16. `list_gallery_comments(uuid)` (172's signature) stays, as the default first page ("top"): the register matches every chain,
+    and chains before 221 hold that signature. The paged reader is `list_gallery_comments(uuid, text, integer, timestamptz,
+    uuid)`, its order REQUIRED so a one-argument call always means the default.
+17. Until R2, today's page (`fetchGalleryComments`) asks for "newest" and so shows its first 20 top comments with their first
+    20 replies each (before R1b, 100 with every reply); R2 adds "Show more comments" and "Show more replies".
+18. The pin is a column on the comment (`pinned_at`), one a settlement by a unique index, top-level only by a check. A pinned
+    comment that is hidden keeps its pin unshown and is shown pinned again if the hide is lifted; one its author removes is
+    never shown. Pin and unpin refuse with the comment's own "Comment is not available"; no rate limit (the maker alone).
+19. Unpinning a comment that is not pinned does nothing and refuses nothing (the maker's own settlement).
+20. The pin stands beside the page's 20, on the first page only, and is never met in the stream.
+21. "Top" counts a comment's likes live at each page. A like given or taken between two pages may move a comment across
+    the cursor (so the client drops an id it has already shown, in R2); comments that ARRIVE between pages make no repeat
+    and no gap (the cases' walk).
+22. A tombstone carries no likes (0), as 218's read gives it none, so it sorts as 0 in "top".
+23. The reply count is of the replies that stand (none under a removed comment), as the page shows them.
+24. A replies' page takes a top comment's id only; given a reply's id it is empty.
+R1:
 
 1. The notices stand in their own table, read only through their own functions, not inside the site's messages; R2 shows
    both in Messages under one unread badge (the client adds the two counts).
@@ -121,18 +150,23 @@ base.
 
 ## WORDS A VISITOR WILL READ
 
-None added or changed in R1.
+None added or changed in R1 or R1b. DRAFTED FOR R2 (the chair's list of 09:25 UTC, held to its ruling): "Top", "Newest",
+"Pinned", "Pin", "Unpin", "Show more comments", "Show more replies".
 
 ## RESUME PLAN (a successor on another account starts here alone)
 
 1. `git fetch origin lane/community-replies-2026-12-16` and check out its tip; `npm ci`. Read COMMON-TWENTIETH,
    COMMON-TWENTY-FIRST and this lane's seating message in `docs/chair/2026-12-15/twenty-first/seats/` on the record
    branch `lane/chair-2026-11-08`, then the chair's file for entries naming COMMUNITY REPLIES.
-2. R1 is done. Re-run `npx vitest run tests/security/galleryCommentReplies.pglite.test.js tests/lib/galleryCommentReplies.test.js`
-   (52 and 5 green) before building on it.
+2. R1 and R1b are done. Re-run `npx vitest run tests/security/galleryCommentReplies.pglite.test.js tests/lib/galleryCommentReplies.test.js`
+   (70 and 7 green) before building on it.
 3. R2 waits on the chair's message naming GALLERY VISITOR 1's Community tab commit. Then: merge it; draft every new visible
    line (Reply, the open reply line, the @ list, the MAKER mark, the count, the phone's order, the notices in Messages) and
    send the drafts to the chair BEFORE building; build on the fast track for the look; the comment likes on replies follow
    `GALLERY_COMMENT_VOTES_ON` unchanged. Yours: the comment box, the comment list, the replies, the @ list, the notices,
    Messages' new kind. Not yours: any composer of a shared settlement, any reader of the stored settlement, the share panel,
-   the sign-in pop-up, the Community tab's frame.
+   the sign-in pop-up, the Community tab's frame, the From the maker list (GALLERY VISITOR 1's), the share settings, the
+   paper's look. R2 also builds the order words and the pin (drawn and shown to the chair BEFORE they are built), the paging
+   ("Show more comments", "Show more replies"; the client functions `fetchGalleryCommentPage`, `fetchGalleryCommentReplies`,
+   `pinGalleryComment`, `unpinGalleryComment` stand), and offers no order while `GALLERY_COMMENT_VOTES_ON` is false (asks
+   "newest").

@@ -103,6 +103,9 @@ describe('gallery comment replies: the client', () => {
       target_settlement_id: 's1', p_order: 'newest', p_after_likes: 1, p_after_created_at: '2026-12-02T00:00:19Z', p_after_id: 'c19',
     });
     expect(second.nextAfter).toBeNull();
+    // the pin is not counted in the page: a pin and 19 top comments is a short page
+    supabase.rpc.mockResolvedValueOnce({ data: rows.slice(0, 20), error: null });
+    expect((await fetchGalleryCommentPage('s1')).nextAfter).toBeNull();
     await expect(fetchGalleryCommentPage('s1', { order: 'loudest' })).rejects.toThrow();
   });
 
@@ -116,6 +119,8 @@ describe('gallery comment replies: the client', () => {
     });
     expect(more.replies).toHaveLength(20);
     expect(more.nextAfter).toEqual({ createdAt: '2026-12-02T00:00:19Z', id: 'r19' });
+    supabase.rpc.mockResolvedValueOnce({ data: [rep(0)], error: null });
+    expect((await fetchGalleryCommentReplies('c1', more.nextAfter)).nextAfter).toBeNull();
     supabase.rpc.mockResolvedValueOnce({ data: null, error: null });
     await pinGalleryComment('c1');
     expect(supabase.rpc).toHaveBeenLastCalledWith('pin_gallery_comment', { target_comment_id: 'c1' });

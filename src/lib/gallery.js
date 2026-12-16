@@ -661,7 +661,7 @@ export async function fetchGalleryReactionState(settlementId) {
 
 export async function fetchGalleryComments(settlementId) {
   if (!isConfigured || !settlementId) return [];
-  const { data, error } = await supabase.rpc('list_gallery_comments', { target_settlement_id: settlementId });
+  const { data, error } = await supabase.rpc('list_gallery_comments', { target_settlement_id: settlementId, p_order: 'newest' });
   if (error) {
     console.error('[gallery] comments failed:', error);
     return [];

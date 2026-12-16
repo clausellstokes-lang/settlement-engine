@@ -122,3 +122,87 @@ export async function clearGalleryCommentNotice(noticeId) {
   const { error } = await client.rpc('clear_gallery_comment_notice', { p_notice_id: id });
   if (error) throw error;
 }
+
+// ── R1b: the order, the pages and the pin (the chair's order of 09:25 UTC on 2026-12-16) ──────────────────────────────
+export const GALLERY_COMMENT_ORDERS = Object.freeze(['top', 'newest']);
+export const GALLERY_COMMENT_PAGE_SIZE = 20;
+
+function count(value) {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 0 ? n : 0;
+}
+
+/** One row of a comment page or a replies page, in the comment client's shape, with the order's fields. */
+export function normalizeGalleryCommentRow(row) {
+  return {
+    id: row.id,
+    moderated: !!row.moderated,
+    body: String(row.body || ''),
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    canDelete: !!row.can_delete,
+    authorLabel: row.author_label || (row.moderated ? '' : 'A DM'),
+    replyToId: row.reply_to_id || null,
+    threadId: row.thread_id || null,
+    isMaker: !row.moderated && row.is_maker === true,
+    isPinned: !row.moderated && row.is_pinned === true,
+    likeCount: count(row.like_count),
+    replyCount: row.reply_to_id ? null : count(row.reply_count),
+  };
+}
+
+/**
+ * One page of a settlement's comments: the pinned comment first (first page only), then up to 20 top comments after `after`,
+ * each followed by its first replies. `nextAfter` is the cursor of the page's last unpinned top comment, or null when the page
+ * was short (no more to load).
+ */
+export async function fetchGalleryCommentPage(settlementId, { order = 'top', after = null } = {}) {
+  if (!GALLERY_COMMENT_ORDERS.includes(order)) throw new Error('Unknown order');
+  if (!isConfigured || !settlementId) return { comments: [], nextAfter: null };
+  const { data, error } = await supabase.rpc('list_gallery_comments', {
+    target_settlement_id: settlementId,
+    p_order: order,
+    p_after_likes: after ? after.likeCount : null,
+    p_after_created_at: after ? after.createdAt : null,
+    p_after_id: after ? after.id : null,
+  });
+  if (error) throw new Error(error.message || 'Comment failed');
+  const comments = rows(data).map(normalizeGalleryCommentRow);
+  const stream = comments.filter((c) => c.replyToId === null && !c.isPinned);
+  const last = stream.at(-1);
+  const nextAfter = stream.length >= GALLERY_COMMENT_PAGE_SIZE && last
+    ? { likeCount: last.likeCount, createdAt: last.createdAt, id: last.id }
+    : null;
+  return { comments, nextAfter };
+}
+
+/** A comment's further replies, 20 at a time, oldest first, after the last reply shown. */
+export async function fetchGalleryCommentReplies(commentId, after = null) {
+  if (!isConfigured || !commentId) return { replies: [], nextAfter: null };
+  const { data, error } = await supabase.rpc('list_gallery_comment_replies', {
+    target_comment_id: commentId,
+    p_after_created_at: after ? after.createdAt : null,
+    p_after_id: after ? after.id : null,
+  });
+  if (error) throw new Error(error.message || 'Comment failed');
+  const replies = rows(data).map(normalizeGalleryCommentRow);
+  const last = replies.at(-1);
+  return {
+    replies,
+    nextAfter: replies.length >= GALLERY_COMMENT_PAGE_SIZE && last ? { createdAt: last.createdAt, id: last.id } : null,
+  };
+}
+
+/** The maker pins one of their settlement's comments (the server checks who and which). */
+export async function pinGalleryComment(commentId) {
+  if (!isConfigured) throw new Error('Supabase not configured');
+  const { error } = await supabase.rpc('pin_gallery_comment', { target_comment_id: commentId });
+  if (error) throw new Error(error.message || 'Comment failed');
+}
+
+/** The maker takes the pin off. */
+export async function unpinGalleryComment(commentId) {
+  if (!isConfigured) throw new Error('Supabase not configured');
+  const { error } = await supabase.rpc('unpin_gallery_comment', { target_comment_id: commentId });
+  if (error) throw new Error(error.message || 'Comment failed');
+}

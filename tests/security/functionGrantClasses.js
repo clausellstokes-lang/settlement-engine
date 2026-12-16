@@ -57,6 +57,11 @@
  * get_my_gallery_comment_notice_unread_count(), mark_gallery_comment_notice_read(uuid) and clear_gallery_comment_notice(uuid)
  * USER (221 revokes each from public and anon and grants it to authenticated by name; a caller with no sign-in is refused
  * by the writers and gets nothing from the readers, as toggle_gallery_comment_vote does). NOBODY +3, USER +6.
+ * COMMUNITY REPLIES 1, R1b (2026-12-16), by hand, by the grants 221 states: list_gallery_comments takes the order and the
+ * cursor: (uuid,text,integer,timestamp with time zone,uuid) ANYONE (granted to anon and authenticated by name), and its 172
+ * row (uuid) stays ANYONE, 221 keeping that signature as the default first page; list_gallery_comment_replies(uuid,timestamp with time zone,uuid) ANYONE likewise (an open page reads
+ * a comment's further replies); pin_gallery_comment(uuid) and unpin_gallery_comment(uuid) USER (revoked from public and anon,
+ * granted to authenticated by name; the maker alone, checked inside). ANYONE +2, USER +2.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -349,7 +354,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "list_featured_maps()": 'ANYONE',
   "list_founder_seats_public()": 'ANYONE',
   "list_gallery_comment_mention_names(uuid)": 'USER',
+  "list_gallery_comment_replies(uuid,timestamp with time zone,uuid)": 'ANYONE',
   "list_gallery_comments(uuid)": 'ANYONE',
+  "list_gallery_comments(uuid,text,integer,timestamp with time zone,uuid)": 'ANYONE',
   "list_gallery_dossiers(integer,integer,text,text,jsonb,boolean)": 'ANYONE',
   "list_gallery_maps(integer,integer,text,text,jsonb)": 'ANYONE',
   "list_gallery_more_by_creator(text,integer)": 'ANYONE',
@@ -384,6 +391,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "page_operator_message_recipients(uuid,uuid,timestamp with time zone,uuid,integer)": 'SERVER',
   "persist_world_pulse_advance(uuid,jsonb,jsonb,bigint)": 'USER',
   "pick_recovery_question(text)": 'SERVER',
+  "pin_gallery_comment(uuid)": 'USER',
   "post_ticket_reply(uuid,uuid,text,text)": 'SERVER',
   "process_account_deletions(uuid,integer,integer)": 'SERVER',
   "profile_has_premium_access(uuid)": 'ANYONE',
@@ -517,6 +525,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "transfer_case_open(smallint,uuid,text,text)": 'SERVER',
   "transfer_case_regress_awaiting_payment(text)": 'SERVER',
   "transfer_case_reverse(uuid,text)": 'SERVER',
+  "unpin_gallery_comment(uuid)": 'USER',
   "unpublish_map(uuid)": 'USER',
   "unpublish_settlement(uuid)": 'ANYONE',
   "unsubscribe_via_token(uuid,text)": 'SERVER',

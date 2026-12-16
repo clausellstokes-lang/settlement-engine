@@ -25,28 +25,41 @@
 -- POSTURE
 --   • gallery_comment_notices is a deny-all wall (RLS on, no rule, no client grant), as operator_messages (194): every read and
 --     write goes through the SECURITY DEFINER functions below, each pinned to `public, pg_temp`.
---   • gallery_comments keeps 213 PART 2's posture: no client rule writes it; the two new columns are written only by the writer.
---   • list_gallery_comments keeps every column of 172 and its tombstone; it gains reply_to_id, thread_id and is_maker (the maker's
---     own live comment, with the maker's consent). Its window of 100
---     counts top comments; their replies come with them, oldest first, at most 500.
+--   • gallery_comments keeps 213 PART 2's posture: no client rule writes it; the three new columns are written only by the
+--     writers and the pin.
+--   • list_gallery_comments keeps every column of 172 and its tombstone; it gains reply_to_id, thread_id, is_maker (the maker's
+--     own live comment, with the maker's consent), is_pinned, like_count and reply_count.
+--   • R1b (the owner's words of about 09:11 UTC on 2026-12-16; the chair's order of 09:25 UTC): THE ORDER, "top" (likes in 218's
+--     table, most first; ties newest first; then id) or "newest" (newest first; then id); replies under their comment, oldest
+--     first, in both. THE PIN: the settlement's maker pins one live top-level comment of that settlement (pinning another moves
+--     it), shown first in both orders; a hidden or removed comment is never shown pinned; a reply is never pinned. THE PAGES: no
+--     fixed window; 20 top-level comments a page by a keyset cursor (no offset), each with its first 20 replies and its reply
+--     count; list_gallery_comment_replies gives a comment's further replies 20 at a time, oldest first. Comments that arrive
+--     between pages make no repeat and no gap.
 --
 -- OPERATOR
 --   • NOT APPLIED BY ANY SEAT. The owner applies it by his own hands (`supabase db push`), AFTER 220, and after 125, 169, 172 and
---     195 (the counter, the hide, the tombstone and the civility guard), on which it stands.
+--     195 and 218 (the counter, the hide, the tombstone, the civility guard and the likes), on which it stands.
 --   • Additive; idempotent (if-not-exists / drop-if-exists + create).
--- @rollback: drop function public.clear_gallery_comment_notice(uuid);
+-- @rollback: drop function public.unpin_gallery_comment(uuid);
+--     drop function public.pin_gallery_comment(uuid);
+--     drop function public.list_gallery_comment_replies(uuid, timestamptz, uuid);
+--     drop function public.list_gallery_comments(uuid);
+--     drop function public.list_gallery_comments(uuid, text, integer, timestamptz, uuid);
+--     drop function public.clear_gallery_comment_notice(uuid);
 --     drop function public.mark_gallery_comment_notice_read(uuid);
 --     drop function public.get_my_gallery_comment_notice_unread_count();
 --     drop function public.list_my_gallery_comment_notices(integer);
 --     drop function public.list_gallery_comment_mention_names(uuid);
 --     drop function public.reply_gallery_comment(uuid, text);
---     restore add_gallery_comment to its 195 body and list_gallery_comments to its 172 body;
+--     restore add_gallery_comment to its 195 body and recreate list_gallery_comments(uuid) with its 172 body;
 --     drop function public._gallery_comment_notify(uuid);
 --     drop function public._gallery_comment_nameable(uuid);
 --     drop function public._gallery_comment_shown(uuid);
 --     drop table public.gallery_comment_notices;
---     alter table public.gallery_comments drop constraint gallery_comments_reply_pair,
---       drop column thread_id, drop column reply_to_id;
+--     drop index public.idx_gallery_comments_one_pin;
+--     alter table public.gallery_comments drop constraint gallery_comments_pin_top_only,
+--       drop constraint gallery_comments_reply_pair, drop column pinned_at, drop column thread_id, drop column reply_to_id;
 --     (the replies' rows stay as top comments only if their two columns are dropped: delete them first to keep threads whole.)
 -- ────────────────────────────────────────────────────────────────────────────
 
@@ -63,6 +76,21 @@ alter table public.gallery_comments
 create index if not exists idx_gallery_comments_reply_to
   on public.gallery_comments(reply_to_id)
   where reply_to_id is not null;
+
+-- R1b THE PIN: when the maker pinned a comment. A reply is never pinned; one pin a settlement.
+alter table public.gallery_comments
+  add column if not exists pinned_at timestamptz;
+alter table public.gallery_comments drop constraint if exists gallery_comments_pin_top_only;
+alter table public.gallery_comments
+  add constraint gallery_comments_pin_top_only check (pinned_at is null or reply_to_id is null);
+create unique index if not exists idx_gallery_comments_one_pin
+  on public.gallery_comments(settlement_id)
+  where pinned_at is not null;
+
+-- R1b THE PAGES: a thread's replies in their order.
+create index if not exists idx_gallery_comments_thread_created
+  on public.gallery_comments(thread_id, created_at, id)
+  where thread_id is not null;
 
 -- ── 2. The notices: who, which comment, what kind, when read. No words. ─────────
 create table if not exists public.gallery_comment_notices (
@@ -315,8 +343,144 @@ grant execute on function public.reply_gallery_comment(uuid, text) to authentica
 comment on function public.reply_gallery_comment(uuid, text) is
   'Reply to a live comment shown on a public settlement (COMMUNITY REPLIES 1). One level: the reply is stored under its thread''s top comment and records the comment it answers. Every gate of a comment (sign-in, active account, the shared 20/h gallery_comment counter, length, civility). Notifies the answered comment''s author and the nameable accounts it @names.';
 
--- ── 8. list_gallery_comments: 172's reader, with the threads ───────────────────
+-- ── 8. list_gallery_comments: 172's reader, with the threads, the order, the pin and the pages ─────────────
+-- A page: the pinned comment first (on the first page only), then 20 top-level comments after the cursor in the order, each
+-- followed by its first 20 replies, oldest first. The cursor is the last unpinned top-level row of the page before: its
+-- like_count (for "top"), created_at and id, given whole or not at all. The pinned comment is never met in the stream.
 drop function if exists public.list_gallery_comments(uuid);
+drop function if exists public.list_gallery_comments(uuid, text, integer, timestamptz, uuid);
+create or replace function public.list_gallery_comments(
+  target_settlement_id uuid,
+  p_order text,
+  p_after_likes integer default null,
+  p_after_created_at timestamptz default null,
+  p_after_id uuid default null
+)
+returns table (
+  id uuid,
+  body text,
+  created_at timestamptz,
+  updated_at timestamptz,
+  can_delete boolean,
+  author_label text,
+  moderated boolean,
+  reply_to_id uuid,
+  thread_id uuid,
+  is_maker boolean,
+  is_pinned boolean,
+  like_count integer,
+  reply_count integer
+)
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+#variable_conflict use_column
+declare
+  v_first boolean;
+begin
+  if p_order is null or p_order not in ('top', 'newest') then
+    raise exception 'Unknown order';
+  end if;
+  if p_order = 'top' then
+    if not ((p_after_likes is null and p_after_created_at is null and p_after_id is null)
+         or (p_after_likes is not null and p_after_created_at is not null and p_after_id is not null)) then
+      raise exception 'Incomplete cursor';
+    end if;
+  elsif (p_after_created_at is null) <> (p_after_id is null) then
+    raise exception 'Incomplete cursor';
+  end if;
+  v_first := p_after_id is null;
+
+  return query
+  with tops as (
+    select
+      c.id,
+      c.created_at,
+      (c.pinned_at is not null and c.hidden_at is null) as pinned,
+      -- A tombstone carries no likes (218's read gives it none).
+      case when c.hidden_at is not null then 0
+           else (select count(*)::integer from public.gallery_comment_votes v where v.comment_id = c.id) end as likes
+    from public.gallery_comments c
+    join public.settlements s on s.id = c.settlement_id
+    where c.settlement_id = target_settlement_id
+      and c.reply_to_id is null
+      and c.deleted_at is null          -- author-deleted stays hidden (no tombstone)
+      and s.is_public = true
+  ),
+  stream as (
+    select t.id, t.likes,
+           row_number() over (
+             order by case when p_order = 'top' then t.likes else 0 end desc, t.created_at desc, t.id desc
+           ) as rnk
+    from tops t
+    where not t.pinned
+      and (v_first
+           or (p_order = 'top' and (t.likes, t.created_at, t.id) < (p_after_likes, p_after_created_at, p_after_id))
+           or (p_order = 'newest' and (t.created_at, t.id) < (p_after_created_at, p_after_id)))
+  ),
+  page as (
+    select t.id, t.likes, 0::bigint as rnk from tops t where t.pinned and v_first
+    union all
+    select st.id, st.likes, st.rnk from stream st where st.rnk <= 20
+  ),
+  -- Each page comment's replies that stand (G3: none under a comment its author removed), oldest first.
+  thread as (
+    select r.id, r.thread_id,
+           row_number() over (partition by r.thread_id order by r.created_at, r.id) as rn,
+           count(*) over (partition by r.thread_id) as total
+    from public.gallery_comments r
+    join page p on p.id = r.thread_id
+    where r.deleted_at is null
+      and public._gallery_comment_shown(r.id)
+  ),
+  picked as (
+    select p.id, p.rnk, 0 as part, p.likes,
+           coalesce((select max(th.total) from thread th where th.thread_id = p.id), 0)::integer as replies
+    from page p
+    union all
+    select th.id, p.rnk, 1 as part, null::integer, null::integer
+    from thread th
+    join page p on p.id = th.thread_id
+    where th.rn <= 20
+  )
+  select
+    c.id,
+    -- A moderation-removed comment NEVER sends its body to the client.
+    case when c.hidden_at is not null then null else c.body end,
+    c.created_at,
+    c.updated_at,
+    -- A tombstone is nobody's to delete; a live comment stays owner-deletable.
+    case when c.hidden_at is not null then false else (auth.uid() = c.user_id) end,
+    -- No author identity leaks from a tombstone.
+    case
+      when c.hidden_at is not null then null
+      else coalesce(ap.external_name, case when c.user_id = s.user_id then 'Creator' else 'A DM' end)
+    end,
+    (c.hidden_at is not null),
+    c.reply_to_id,
+    c.thread_id,
+    -- The maker's own live comment, only with the maker's consent to be shown as such (195); never a tombstone's.
+    (c.hidden_at is null and c.user_id = s.user_id and coalesce(ap.public_identity_opt_in, false)),
+    -- Shown pinned only while live (a hidden or removed comment never is).
+    (c.pinned_at is not null and c.hidden_at is null and c.reply_to_id is null),
+    case when pk.part = 0 then pk.likes
+         when c.hidden_at is not null then 0
+         else (select count(*)::integer from public.gallery_comment_votes v where v.comment_id = c.id) end,
+    pk.replies
+  from picked pk
+  join public.gallery_comments c on c.id = pk.id
+  join public.settlements s on s.id = c.settlement_id
+  left join public.profiles ap on ap.id = c.user_id
+  order by pk.rnk, pk.part, c.created_at, c.id;
+end;
+$$;
+revoke execute on function public.list_gallery_comments(uuid, text, integer, timestamptz, uuid) from public;
+grant execute on function public.list_gallery_comments(uuid, text, integer, timestamptz, uuid) to authenticated, anon;
+
+-- The one-argument reader of 172 stands as the default: the first page, "top". (The order is required above, so a call with one
+-- argument always means this one.)
 create or replace function public.list_gallery_comments(target_settlement_id uuid)
 returns table (
   id uuid,
@@ -328,77 +492,167 @@ returns table (
   moderated boolean,
   reply_to_id uuid,
   thread_id uuid,
-  is_maker boolean
+  is_maker boolean,
+  is_pinned boolean,
+  like_count integer,
+  reply_count integer
 )
 language sql
 stable
 security definer
 set search_path = public, pg_temp
 as $$
-  with recursive tops as (
-    select c.id
-    from public.gallery_comments c
-    join public.settlements s on s.id = c.settlement_id
-    where c.settlement_id = target_settlement_id
-      and c.reply_to_id is null
-      and c.deleted_at is null          -- author-deleted stays hidden (no tombstone)
-      and s.is_public = true
-    order by c.created_at desc, c.id desc
-    limit 100
-  ),
-  -- Down from the shown top comments: a reply stands only under a comment that stands (G3).
-  shown(id) as (
-    select t.id from tops t
-    union all
-    select r.id
-    from public.gallery_comments r
-    join shown on r.reply_to_id = shown.id
-    where r.deleted_at is null
-  ),
-  -- Oldest first, so a reply kept always has the comment it answers kept before it.
-  replies as (
-    select r.id
-    from public.gallery_comments r
-    join shown on shown.id = r.id
-    where r.reply_to_id is not null
-    order by r.created_at, r.id
-    limit 500
-  ),
-  picked as (
-    select t.id from tops t
-    union all
-    select r.id from replies r
-  )
-  select
-    c.id,
-    -- A moderation-removed comment NEVER sends its body to the client.
-    case when c.hidden_at is not null then null else c.body end as body,
-    c.created_at,
-    c.updated_at,
-    -- A tombstone is nobody's to delete; a live comment stays owner-deletable.
-    case when c.hidden_at is not null then false else (auth.uid() = c.user_id) end as can_delete,
-    -- No author identity leaks from a tombstone.
-    case
-      when c.hidden_at is not null then null
-      else coalesce(ap.external_name, case when c.user_id = s.user_id then 'Creator' else 'A DM' end)
-    end as author_label,
-    (c.hidden_at is not null) as moderated,
-    c.reply_to_id,
-    c.thread_id,
-    -- The maker's own live comment, only with the maker's consent to be shown as such (195); never a tombstone's.
-    (c.hidden_at is null and c.user_id = s.user_id and coalesce(ap.public_identity_opt_in, false)) as is_maker
-  from picked p
-  join public.gallery_comments c on c.id = p.id
-  join public.gallery_comments top on top.id = coalesce(c.thread_id, c.id)
-  join public.settlements s on s.id = c.settlement_id
-  left join public.profiles ap on ap.id = c.user_id
-  order by top.created_at desc, top.id desc, (c.reply_to_id is not null), c.created_at, c.id;
+  select * from public.list_gallery_comments(target_settlement_id, 'top', null, null, null);
 $$;
 revoke execute on function public.list_gallery_comments(uuid) from public;
 grant execute on function public.list_gallery_comments(uuid) to authenticated, anon;
 
-comment on function public.list_gallery_comments(uuid) is
-  'Reader list for gallery comments and their replies. The newest 100 top comments, each followed by its thread oldest first (at most 500 replies). Author-deleted (deleted_at) rows are omitted with every reply under them; moderation-removed (hidden_at) rows are TOMBSTONES (moderated=true, body/author nulled) and the replies under them stand. is_maker marks the maker''s live comments. The hidden body never reaches the client.';
+comment on function public.list_gallery_comments(uuid, text, integer, timestamptz, uuid) is
+  'Reader list for gallery comments and their replies, a page at a time. Order "top" (likes, ties newest, then id) or "newest"; the maker''s pinned live comment first on the first page; 20 top comments after a keyset cursor, each followed by its first 20 replies oldest first, with like_count and reply_count. Author-deleted (deleted_at) rows are omitted with every reply under them; moderation-removed (hidden_at) rows are TOMBSTONES (body/author nulled, no likes, never pinned). is_maker marks the maker''s live comments, with the maker''s consent. The hidden body never reaches the client.';
+
+-- ── 8b. list_gallery_comment_replies: a comment's further replies, 20 at a time ─────────────────────────
+-- Of a top-level comment that stands (not removed by its author) on a public settlement: its replies that stand, oldest first,
+-- after a cursor (the last reply already shown: its created_at and id, whole or not at all).
+create or replace function public.list_gallery_comment_replies(
+  target_comment_id uuid,
+  p_after_created_at timestamptz default null,
+  p_after_id uuid default null
+)
+returns table (
+  id uuid,
+  body text,
+  created_at timestamptz,
+  updated_at timestamptz,
+  can_delete boolean,
+  author_label text,
+  moderated boolean,
+  reply_to_id uuid,
+  thread_id uuid,
+  is_maker boolean,
+  is_pinned boolean,
+  like_count integer,
+  reply_count integer
+)
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+#variable_conflict use_column
+begin
+  if (p_after_created_at is null) <> (p_after_id is null) then
+    raise exception 'Incomplete cursor';
+  end if;
+
+  return query
+  select
+    c.id,
+    case when c.hidden_at is not null then null else c.body end,
+    c.created_at,
+    c.updated_at,
+    case when c.hidden_at is not null then false else (auth.uid() = c.user_id) end,
+    case
+      when c.hidden_at is not null then null
+      else coalesce(ap.external_name, case when c.user_id = s.user_id then 'Creator' else 'A DM' end)
+    end,
+    (c.hidden_at is not null),
+    c.reply_to_id,
+    c.thread_id,
+    (c.hidden_at is null and c.user_id = s.user_id and coalesce(ap.public_identity_opt_in, false)),
+    false,
+    case when c.hidden_at is not null then 0
+         else (select count(*)::integer from public.gallery_comment_votes v where v.comment_id = c.id) end,
+    null::integer
+  from public.gallery_comments c
+  join public.gallery_comments top on top.id = c.thread_id
+  join public.settlements s on s.id = c.settlement_id
+  left join public.profiles ap on ap.id = c.user_id
+  where c.thread_id = target_comment_id
+    and top.reply_to_id is null
+    and top.deleted_at is null
+    and s.is_public = true
+    and c.deleted_at is null
+    and public._gallery_comment_shown(c.id)
+    and (p_after_id is null or (c.created_at, c.id) > (p_after_created_at, p_after_id))
+  order by c.created_at, c.id
+  limit 20;
+end;
+$$;
+revoke execute on function public.list_gallery_comment_replies(uuid, timestamptz, uuid) from public;
+grant execute on function public.list_gallery_comment_replies(uuid, timestamptz, uuid) to authenticated, anon;
+
+-- ── 8c. pin_gallery_comment / unpin_gallery_comment: the maker's one pin ──────────────────────────────
+-- Only the settlement's owner, signed in with an active account; only a live top-level comment shown on that settlement.
+-- Pinning another moves the pin. Every refusal is the comment's own "Comment is not available".
+create or replace function public.pin_gallery_comment(target_comment_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_settlement uuid;
+begin
+  if auth.uid() is null then
+    raise exception 'not authenticated';
+  end if;
+  if not public.account_is_active(auth.uid()) then
+    raise exception 'account is not active';
+  end if;
+
+  select c.settlement_id into v_settlement
+    from public.gallery_comments c
+    join public.settlements s on s.id = c.settlement_id
+    where c.id = target_comment_id
+      and c.reply_to_id is null
+      and c.deleted_at is null
+      and c.hidden_at is null
+      and s.is_public = true
+      and s.user_id = auth.uid();
+  if not found then
+    raise exception 'Comment is not available';
+  end if;
+
+  update public.gallery_comments
+    set pinned_at = null
+    where settlement_id = v_settlement and pinned_at is not null and id <> target_comment_id;
+  update public.gallery_comments
+    set pinned_at = now()
+    where id = target_comment_id;
+end;
+$$;
+
+revoke execute on function public.pin_gallery_comment(uuid) from public, anon;
+grant execute on function public.pin_gallery_comment(uuid) to authenticated;
+
+create or replace function public.unpin_gallery_comment(target_comment_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'not authenticated';
+  end if;
+  if not public.account_is_active(auth.uid()) then
+    raise exception 'account is not active';
+  end if;
+
+  update public.gallery_comments c
+    set pinned_at = null
+    from public.settlements s
+    where c.id = target_comment_id
+      and s.id = c.settlement_id
+      and s.user_id = auth.uid();
+  if not found then
+    raise exception 'Comment is not available';
+  end if;
+end;
+$$;
+
+revoke execute on function public.unpin_gallery_comment(uuid) from public, anon;
+grant execute on function public.unpin_gallery_comment(uuid) to authenticated;
 
 -- ── 9. list_gallery_comment_mention_names: the @ list ──────────────────────────
 -- By public name only, the nameable of a public settlement, the caller left out. Signed-in readers only.
