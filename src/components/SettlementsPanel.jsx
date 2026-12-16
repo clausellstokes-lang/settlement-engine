@@ -22,6 +22,7 @@ import {
 } from '../domain/relationships/canonicalRelationship.js';
 import { buildInterSettlementNPCs } from '../domain/relationships/neighbourBackLink.js';
 import { useLibraryBulkSelect } from '../hooks/useLibraryBulkSelect.js';
+import useIsMobile from '../hooks/useIsMobile.js';
 import { useLibraryLiveWorld } from '../hooks/useLibraryLiveWorld.js';
 import LibraryToolbar, { applyLibraryFilters as _applyLibraryFilters } from './library/LibraryToolbar.jsx';
 import SettlementDetail from './SettlementDetail';
@@ -57,6 +58,7 @@ import UnassignedLedger from './settlements/UnassignedLedger.jsx';
 // ── Main Panel ──────────────────────────────────────────────────────────────
 
 export default function SettlementsPanel({ onNavigate, routeId }) {
+  const mobile = useIsMobile(); // the title's phone size (LINK REACH 1, unit (34))
   const updateConfig = useStore(s => s.updateConfig);
   const setInstitutionToggles = useStore(s => s.setInstitutionToggles);
   const setCategoryToggles = useStore(s => s.setCategoryToggles);
@@ -786,6 +788,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           own creation task. */}
       <PageHeader
         title="Library"
+        titleStyle={{ fontFamily: "'Lora', Georgia, serif", fontSize: mobile ? FS['28'] : FS['32'], lineHeight: 1.2 }}
         actions={<Button variant="primary" size="md" icon={<Plus size={16}/>} onClick={() => onNavigate?.('generate')}>New settlement</Button>}
       />
 

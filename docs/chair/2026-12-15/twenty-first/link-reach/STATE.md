@@ -85,6 +85,24 @@ nothing), 3 passed. THE CLIP: `docs/chair/2026-12-15/twenty-first/link-reach/blo
 by 900, about 11 s: the pointer on Create's gold "Forge a town", on the sepia "Designer mode", then on the black chosen "Show
 keys" of the Compendium's operations page, pressed in the clip).
 
+### CURES LOOK B 1's TIP MERGED IN; UNIT (34), THE SHEETS' TITLES IN ONE FACE (moved to this seat by the chair, 04:12 UTC)
+
+`lane/cures-look-b-2026-12-16` at `e1abaa9a23db1c650801c4cd87f3303d31188017` merged in (a merge): one conflict, both seats'
+sections at the foot of `a11y.css`, each kept whole (this seat's first, CURES LOOK B 1's (18) after). Census and wave proof
+8 of 8 green after it.
+
+(34) MEASURED at 1,440 and 390, signed in (a stand-in session, `settlement_mock_auth`), every sheet page's `main h1`: Pricing,
+the Gallery, the Account, the Compendium, About, the Guide, the Roadmap, Terms, Privacy already Lora 700, 32 px at the desk,
+28 px at the phone (the grammar's `.sg h1`). TWO DIFFERED, both cured at their own call sites:
+
+| page | old | new |
+|---|---|---|
+| Create (`HomeHero.jsx`, signed out and signed in) | Crimson Text 600, 32 px signed out / 28 px signed in, at both widths | Lora 700, 32 px desk, 28 px phone (its inline face taken off: the grammar's `.sg h1`) |
+| the Library (`SettlementsPanel.jsx`) | Crimson Text 700, 28 px at both widths | Lora 700, 32 px desk, 28 px phone (`PageHeader`'s new optional `titleStyle`, passed by the Library alone) |
+
+The Realm draws no `main h1` (not a sheet page; not touched). The landing, a settlement's page, the visitor's page, the header,
+the pop-up, the share panel and the map: not touched.
+
 ### CHOICES MADE, FOR STRIKING
 
 1. Inline colour outweighed by `!important` on the hover and focus lines alone (the rest state untouched).
@@ -120,6 +138,11 @@ keys" of the Compendium's operations page, pressed in the clip).
     blot and a wide one.
 16. The settle is the reach falling over 0.6 s with the phase held; the rise on arrival 0.6 s too.
 17. The clip's black blot is the Compendium's "Show keys" pressed: the one chosen blot found on a page reached signed in.
+
+18. (34) Create's title takes the grammar's `.sg h1` by carrying no face of its own (it stands inside `.sg` on Create,
+    signed in and out); its phone size then turns at the grammar's 600 px, as Pricing's does.
+19. (34) The Library's title is set through a new optional `titleStyle` on the shared `PageHeader` (default unchanged for its
+    nine other callers, a map dialog among them); its phone size turns at the house's 640 px phone flag.
 
 ### TO FIX AFTERWARDS
 
