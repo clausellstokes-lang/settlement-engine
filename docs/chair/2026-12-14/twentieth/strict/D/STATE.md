@@ -36,6 +36,17 @@ Seat: STRICT D 1, seated 2026-12-16 by the twenty-first chair (session_019yED1Q8
    without "itself" (D74). WAITING: the terrain words over Create and the Gallery (D35 to D41), on the seventh merge's
    sha from the chair.
 
+5. THE CHAIR'S MESSAGE OF 09:25 UTC: d78d1303 and b830323c ACCEPTED for the eighth merge. THE SEVENTH MERGE
+   (`lane/fifth-join-2026-12-13` at `828f1782537257e76503406fe31445884ffd9e7e`) merged in at
+   `929a06a7a1250fb803808531d09f1a33181dd757`: no conflict, git's own merge. THEN, at
+   `fdb50553a67617cabad388ab88816341fee29952`, D35 to D41 with D91 and D105 in one commit: Create's terrain options
+   (`src/components/ConfigurationPanel.jsx`, as the seventh merge left them) and the Gallery's `TERRAIN_LABELS` in
+   sentence case ("Plains / farmland", "Forest / woodland", "Rolling hills", "River valley", "Desert / arid"); option
+   values unchanged. RED FIRST: the Gallery's side alone reds the census, 1 of 2; both sides green it. By name after:
+   Create's two censuses, the section search, the Gallery's pins, the hubs, the walker: 205 green, 4 skipped.
+   "Unlisted" words (D31 and any other) are no longer this seat's: another builder carries the owner's new Public /
+   Private link model; they stand as built.
+
 ## CHOICES MADE, FOR STRIKING
 - D58: the default qualifier of `countWords` and of the strips' `countQualifier` is now none, so no strip says
   "public" unless a caller passes it; the strip's own look test still passes "public" itself and is unchanged.
@@ -81,6 +92,13 @@ Seat: STRICT D 1, seated 2026-12-16 by the twenty-first chair (session_019yED1Q8
   `e2e/phone-horizontal-overflow.spec.js` the hub's back link 'Back to gallery' to 'Back to the Gallery' (not run here:
   a wide browser file).
 
+- Upon the terrain words: `tests/components/createBasicCensus.expected.json` (10 strings) and
+  `tests/components/createAdvancedCensus.expected.json` (20 strings): "Plains / Farmland", "Forest / Woodland",
+  "Rolling Hills", "River Valley", "Desert / Arid" to "Plains / farmland", "Forest / woodland", "Rolling hills", "River
+  valley", "Desert / arid", nothing else. `tests/design/galleryListGuards.test.jsx` the filter 'River Valley' and the
+  quiet line 'Town · River Valley · 141 pop.' to 'River valley'; `tests/design/galleryListingForm.test.jsx` the quiet
+  line likewise. The census itself moved no pin (it reads Create's file).
+
 ## SIGNED BY THE SEAT (N-96)
 - The choice under (b): D35 to D41 kept at build by their guard rather than the guard re-aimed (the cheaper and the
   only one the rules allow).
@@ -113,7 +131,5 @@ Seat: STRICT D 1, seated 2026-12-16 by the twenty-first chair (session_019yED1Q8
 1. Check out `lane/strict-d-2026-12-16`; its remote tip must be the sha the chair last read from this seat.
 2. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, the seating message in the twenty-first chair's `seats/`, the
    start file and START-STRICT-PASS.txt, and X-7 onward of CHAIR-HANDOFF-TWENTY-FIRST.md.
-3. The build and the chair's rulings of 08:59 UTC are pushed. NEXT: when the chair sends the seventh merge's sha,
-   merge it in (that sha alone), then build D35 to D41 with D91 and D105 as TABLE.md Part 4b says: Create's terrain
-   options (`src/components/ConfigurationPanel.jsx`) and the Gallery's `TERRAIN_LABELS` in sentence case, in ONE
-   commit, `tests/design/galleryFilterNames.census.test.jsx` green, only printed words moving (no stored value).
+3. ALL RULED WORK IS BUILT AND PUSHED; THE SEAT HOLDS for the chair's next word (tip: this file's last commit on the
+   lane). Nothing of this surface waits but what the chair sends; "unlisted" lines are another builder's.
