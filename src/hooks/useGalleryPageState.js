@@ -439,7 +439,7 @@ export function useGalleryPageState(routeSlug = null) {
 
   const voteOn = useCallback(async (item) => {
     if (!auth?.user) {
-      setActionError('Sign in to vote on public settlements.');
+      setActionError('Sign in to like public settlements.');
       setActionNotice(null);
       return;
     }
@@ -454,7 +454,7 @@ export function useGalleryPageState(routeSlug = null) {
         ? { ...current, netVotes: result.netVotes, voteState: { netVotes: result.netVotes, voted: result.voted } }
         : current);
     } catch (err) {
-      setActionError(err?.message || 'Vote could not be saved.');
+      setActionError(err?.message || 'Your like could not be saved.');
     } finally {
       setVoteBusyId(null);
     }

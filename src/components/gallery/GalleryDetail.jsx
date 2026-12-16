@@ -12,6 +12,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { clampAliveness } from '../../lib/galleryAliveness.js';
 import { settlementCardImage } from '../../domain/display/tierStockImage.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
+import InkMark from '../primitives/InkMark.jsx';
 import Button from '../primitives/Button.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
@@ -196,11 +197,11 @@ export default function GalleryDetail({
         : { id: 'gv-forge', words: t('gallery.forgeYourOwn'), onAction: () => onNavigate?.('generate') };
   const votes = Math.max(0, Number(dossier.netVotes) || 0);
   const voted = !!dossier.voteState?.voted;
-  const voteName = signedIn ? (voted ? 'Remove upvote' : 'Upvote') : 'Sign in to vote';
+  const voteName = signedIn ? (voted ? 'Remove like' : 'Like') : 'Sign in to like';
   const visit = {
     acts: [
       first,
-      { id: 'gv-vote', words: <>Vote<span className="gv-vote" aria-hidden="true">{'\u25B4'}</span></>, state: String(votes), pressed: voted,
+      { id: 'gv-vote', words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
         disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn },
       { id: 'gv-copy', words: 'Copy link', state: shared ? 'Link copied' : null, onAction: onShare },
       { id: 'gv-made', node: (

@@ -18,7 +18,7 @@
  * EACH CONTROL THE RULING MOVES OR RENAMES, named: the first card is gone ("Back to gallery" with it; its name, line of facts,
  * tags, description, buttons and reactions leave the top); the picture is the page's ground (a picture of the record, the same
  * address the card drew); the bar carries the living world's figure and the day it was shared; the box's "Jump to" ends with
- * "Comments" and the count; its "Actions" hold Import (or "Forge your own" where the maker allows no copy), "Vote" with its up
+ * "Comments" and the count; its "Actions" hold Import (or "Forge your own" where the maker allows no copy), "Like" (was "Vote") with its
  * arrow and count, "Copy link" (today's "Share", which only copies the address), "How it was made" (today's strip over the
  * dossier) and "Report"; under the dossier one sheet holds "From the maker", the description, the tags, the reactions, the views
  * and the comments, with "Sign in to comment" beside the title for a signed-out reader. A press that needs an account, signed
@@ -177,7 +177,11 @@ describe('each control the ruling moves or renames', () => {
 
   test('signed in on a plan, the actions in order: Import, Vote, Copy link, How it was made, Report apart', async () => {
     const c = await page(SIGNED_IN);
-    expect(actionWords(c)).toEqual(['Import', 'Vote▴', 'Copy link', 'How it was made', 'Report']);
+    expect(actionWords(c)).toEqual(['Import', 'Like', 'Copy link', 'How it was made', 'Report']);
+    // the like's mark (the owner's word of 2026-12-16: a thumbs-up outline, the up arrow being the fold's): the shared ink mark, unspoken
+    const mark = [...box(c).querySelectorAll('.lk-dr__actions .lk-act__words')].find((w) => w.textContent === 'Like').querySelector('.sf-ink-mark.sf-ink-mark--thumb');
+    expect(mark).not.toBeNull();
+    expect(mark.getAttribute('aria-hidden')).toBe('true');
     expect(box(c).querySelector('.lk-dr__act--apart').textContent).toContain('Report');
     expect(within(box(c)).getByText('23')).toBeTruthy();
   });
@@ -189,12 +193,12 @@ describe('each control the ruling moves or renames', () => {
 
   test('once voted the arrow line is pressed', async () => {
     const c = await page(SIGNED_IN, { ...FIXTURE, voteState: { voted: true } });
-    const vote = [...box(c).querySelectorAll('.lk-act__press')].find((b) => b.textContent.startsWith('Vote'));
+    const vote = [...box(c).querySelectorAll('.lk-act__press')].find((b) => b.textContent.startsWith('Like'));
     expect(vote.getAttribute('aria-pressed')).toBe('true');
   });
 
   test('signed out, Import, Vote and Report open the sign-in pop-up that exists', async () => {
-    for (const words of ['Import', 'Vote▴', 'Report']) {
+    for (const words of ['Import', 'Like', 'Report']) {
       const c = await page(SIGNED_OUT);
       const press = [...box(c).querySelectorAll('.lk-act__press')].find((b) => b.textContent === words);
       await act(async () => { fireEvent.click(press); });

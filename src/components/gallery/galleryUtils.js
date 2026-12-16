@@ -128,7 +128,7 @@ export function populationLabel(value) {
 
 export function voteCountLabel(value) {
   const n = Math.max(0, Number(value) || 0);
-  return `${n} ${n === 1 ? 'vote' : 'votes'}`;
+  return `${n} ${n === 1 ? 'like' : 'likes'}`;
 }
 
 export function fallbackInitial(name) {

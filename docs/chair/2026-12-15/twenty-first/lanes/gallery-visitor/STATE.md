@@ -210,7 +210,14 @@ the cure (31 of 53), green after (53 of 53); `tests/security/galleryCommentVotes
   the default-grants cases).
 - (c) THE THUMBS-UP: see the STOP sent to the chair (the icons-off gate and its shrink-only roster of direct importers).
 - (c) RULED (the chair's message of 04:03 UTC): the thumb is one shared mask in the line's ink, drawn first by CURES LOOK B 1;
-  this lane merges its sha when the chair sends it and uses it on the Actions vote line and each comment's like. WAITING.
+  this lane merges its sha when the chair sends it and uses it on the Actions vote line and each comment's like. BUILT (the
+  chair's message of 04:52 UTC): `src/components/primitives/InkMark.jsx` and `src/styles/inkMark.css` taken byte for byte from
+  `lane/cures-look-b-2026-12-16` at `62ef6a096509ad076a4dad5c4f8d8d3993618e2f` as their own commit (that lane not merged); the
+  thumbs-up outline (`<InkMark kind="thumb" />`) is the like's mark on the Actions vote line and on each comment's up vote
+  (behind its switch, off), in place of the up triangle; name, count, press and chosen state unchanged (the voted gold reaches
+  the mark through currentColor). The cases re-aimed, old beside new: the guarantee's "Vote▴" became "Vote" with the shared
+  mark's class and aria-hidden pinned on the line; the switch's "▴3" and "▴1" became "3" and "1" with the mark pinned.
+  `tests/lint/lucideTotality.test.js` green.
 - (d) THE HEADROOM: BUILT. The page's own clear band above the dark bar is taken out: the bar begins in main's own room, as a
   settlement's page begins its own (main's padding, the header's hang and 24 px at the desk: the style guide's about 74 px at 1440
   by 900). NOT MEASURED IN A BROWSER: read from the code (App.jsx's main, which both pages share under the dossier's sheet).
@@ -228,17 +235,110 @@ in all four cases" (nothing between the two sheets; Import, Forge your own, Impo
 sign-in pop-up). TO FIX AFTERWARDS again: `tests/lint/launchPillHostWrap.walker.test.js` (this file's count of launch-pill hosts
 goes back to 0). The fourth merge takes this lane at `eccc917a` with V4 in it; this removal joins the merge after.
 
+## TWO LOOK UNITS (the chair's message of 05:00 UTC on 2026-12-16), fast track, each its own commit and push
+
+- (40) THE COMMENT'S "Report": BUILT. "Report" and the author's "Delete" leave their own line and stand at the right end of the
+  comment's name-and-date line, in the date's ink (`--oc-ink-body`, the date's `BODY`, #4A3B22), at 14 px; at a phone their press
+  is 44 px tall by its padding. The comment's up vote (behind its switch, off) keeps its own foot line. CHOICES MADE, FOR STRIKING:
+  23. the comment's own words raised from 12 px to 14 px, the floor for pressed words, so the press beside them is never larger
+  (the order's "never larger than the comment's own words"); 24. at a phone the press's height by equal padding above and below.
+- (40) PUSHED at `f81005b6e9f8a0ff232cedd35680a2a7df1fdee4`.
+- (41) THE SIX REACTIONS: BUILT (`gallery/GalleryReactionChips.jsx`, the interactive row alone; the cards' digest untouched).
+  At rest each wears the kit's WASH blot, a given reaction the black CHOSEN blot, by the inks `Button` names for them
+  (`--oc-btn-blotwash` / `--oc-btn-blotwashink`, `--oc-btn-blotchosen` / `--oc-btn-blotchosenink`), drawn by the blot sheet's
+  own class `sf-blot`; no green `success` ink. The count beside the label in the blot's own words' ink: 5.21 to 1 on the wash,
+  far above on the black. The words at 14 px at the desk and the phone; the row's wrap and gap unchanged; the press, its spoken
+  name, its pressed state and the signed-out path through the hook unchanged. CHOICES MADE, FOR STRIKING: 25. the count in the
+  words' own ink (was the page's gold); 26. the words at 14 px (were the button's small size, 11 px at the desk).
+
+## (43) THE VISITOR PAGE'S HEADROOM AT THE DESK (the chair's message of 05:17 UTC on 2026-12-16)
+
+BUILT BY (d) AT `fe4ebcf40463ceeaf38ff42bb245b81ec67660ad`, MEASURED NOW IN A BROWSER: the chair's 280 px was the page's own band,
+which (d) took out; the fourth merge took this lane at `eccc917a`, before (d). The page sets no room of its own: the dark bar
+begins in main's own top padding, the ONE expression a settlement's page uses (`src/App.jsx`, main's `paddingTop`, read as 82 px
+at the desk), so the two cannot drift. No code changes in this unit. Measured by a scratch Playwright case (not committed) through
+the proof harness (`e2e/support/pageProof.js`: a saved town at `/settlements/proof-save-1`, the shared Gallery page at
+`/gallery/dunham` on the configured server), header strip's foot 40.8 px on every page:
+
+| page | 1440 by 900: dark bar's top | 1280 by 720: dark bar's top |
+|---|---|---|
+| a saved town (the measure) | 123.8 px | 123.8 px |
+| the shared Gallery page, OLD (`eccc917a`, the fourth merge's) | 337.8 px | 298.2 px |
+| the shared Gallery page, NEW (this lane's tip) | 123.8 px | 123.8 px |
+
+Pictures, old beside new, with the saved town beside them: `pictures-43/` beside this file (`old-shared-*.jpg`,
+`new-shared-*.jpg`, `old-saved-*.jpg`, `new-saved-*.jpg`, at 1440x900 and 1280x720). The picture stays the page's background,
+in the band above the paper and down both sides; the phone as (d) left it. SEEN IN THE NEW PICTURE, NOT IN THIS UNIT'S ORDER
+(named to the chair): at 1440 by 900 the lower sheet's head reads as a straight edge with square ends (about y 797), where V1's
+paper should dissolve. When the fifth merge's sha comes: merge it, measure again, and keep ONE expression if `--sf-page-room`
+reaches this page (this page adds none of its own).
+
+## THE CHAIR'S MESSAGE OF 05:22 UTC ON 2026-12-16: the merge of the listing's mark, then (44) and (45)
+
+- MERGED: `lane/cures-look-b-2026-12-16` at `09f4667ae5ee3210599b6e21025d4be7cb5388b8` (a merge). One meeting, in
+  `organic/dossierRail.css`, where each side only added rules at the file's end: both kept, this lane's then that lane's. This
+  lane's cases green on the merged tree (43 of 43: the guarantee, the switch, the box's guard).
+- (44) "LIKE" FOR THE VOTE, BUILT. Words, old beside new (keys, function names, data fields and server calls unchanged; nothing
+  under `supabase/` or `tests/security/`):
+
+| where | old | new |
+|---|---|---|
+| the visitor page's Actions line (`GalleryDetail.jsx`) | "Vote" | "Like" |
+| spoken names: the Actions line, each comment's up vote, the listing's mark (`GalleryListCard.jsx`), `VoteButton.jsx` | "Upvote", "Remove upvote", "Sign in to vote" | "Like", "Remove like", "Sign in to like" |
+| the count's words (`galleryUtils.js` `voteCountLabel`) | "1 vote", "N votes" | "1 like", "N likes" |
+| the landing's count (`copy/landing.js`, key `votes` in place) | "{n} votes" | "{n} likes" |
+| the sort's label (`lib/gallery.js`, key `top_voted` kept) | "Top voted" | "Most liked" |
+| `errors.signInToVote` (`copy/en.js`) and `useGalleryPageState.js`'s same line | "Sign in to vote on public settlements." | "Sign in to like public settlements." |
+| `errors.voteSaveFail`, `useGalleryPageState.js`, `GalleryComments.jsx` (two) | "Vote could not be saved." | "Your like could not be saved." |
+| `lib/gallery.js`'s vote error | "Vote failed" | "Your like could not be saved." |
+
+  PINS MOVED WITH THEIR WORDS, old beside new: `tests/components/galleryPage.test.jsx` (the sort's mock "Top voted" to "Most
+  liked"; "Upvote (4 votes)" to "Like (4 likes)"; titles "Upvote", "Remove upvote" to "Like", "Remove like");
+  `tests/components/gallery/galleryHubPage.test.jsx` (/upvote/i to /^like/i; the sign-in line); `tests/design/galleryCardVote.test.jsx`
+  ("Upvote (14 votes)", "Upvote", "Remove upvote (1 vote)", "Remove upvote" to "Like (14 likes)", "Like", "Remove like (1 like)",
+  "Remove like"); `tests/design/galleryListGuards.test.jsx` (the spoken-name pattern); `tests/design/galleryCountWords.test.jsx`
+  ("1 votes", "1 vote", "0 votes", /Upvote/ to "1 likes", "1 like", "0 likes", /^Like/); `tests/design/galleryCardCountWord.test.jsx`
+  ("Upvote (1 vote)" to "Like (1 like)"); `tests/ui/galleryVisitorGuarantee.test.jsx` ("Vote" to "Like" in four places).
+  TO FIX AFTERWARDS, red on the merged tree BEFORE (44) as well, not this lane's: `tests/design/galleryListGuards.test.jsx` (15:
+  "frame ... today's ground, field for field") and `tests/ui/homeLanding.test.jsx` (1: "desk: the closer's tier cards ...").
+  `galleryPage.test.jsx` (2) and `galleryCountWords.test.jsx` (1) stay on this lane's list as before (the old card's controls).
+- (44) PUSHED at `594462abd02d09befd93f25d85af1db6517df92c` (the merge of the listing's mark under it).
+- (45) PUSHED at `db275d6ac4bbf54128a09c4c1cfa882bfed46bd2`.
+- (45) THE GALLERY'S FACE WITHOUT "Forge your own": BUILT. The gold button at the head of `/gallery` (`GalleryPage.jsx`'s
+  `GalleryHead`, `gallery.forgeYourOwn`) is gone; the head keeps its title and its tabs as they stand. The empty list's own
+  invitation (`GalleryList.jsx`, shown only where no settlement is listed and no filter is set) and the visitor page's Actions
+  line where the maker allows no copy keep theirs. PIN RE-AIMED, old beside new: `tests/components/galleryPage.test.jsx`
+  "carries the shared page identity: header, forge CTA, and the tab switch" (asserted the button) became "... header, no forge
+  CTA, and the tab switch" (asserts no button named "Forge your own" on a listed gallery). CHOICE MADE, FOR STRIKING: 27. the
+  empty list's own "Forge your own" kept (it is not the head's gold button the order names).
+
+## (46) THE LOWER SHEET'S HEAD DISSOLVES (the chair's message of 05:29 UTC on 2026-12-16)
+
+BUILT (`gallery/galleryVisit.css` alone). THE CAUSE: V1 drew the lower sheet with the dossier card's paper image, whose top is
+cut straight by design (the dark bar covers it on the card), so this sheet's head was a straight edge with square ends. THE CURE,
+by the page's own edge and no shape of its own: the sheet's sides and foot take the card's paper exactly as the card does (no
+head band, the sides from the box's top, `--wash-paper-sides`); its head is the same paper's own FOOT band, mirrored above it (a
+copy of the card's paper in `::before`, the same image, slices and bands, turned over and clipped to its foot band), so the head
+and its two ends dissolve as the foot and its ends do. Nothing else of the sheet moves. Pictures, old beside new, scrolled to the
+sheet, at 1440 by 900, 1280 by 720 and 390 by 844: `pictures-46/` beside this file (`old-sheet-head-*.jpg`,
+`new-sheet-head-*.jpg`). Seen: at 1440 the straight head and its square ends are gone, the head dissolving into the picture as
+the foot does; at 390 the faint straight band above the sheet is gone. CHOICES MADE, FOR STRIKING: 28. the head is the paper's
+own foot mirrored (tried first and set aside: the bookmarks box's outline on every side, which drew a tight torn edge unlike the
+upper sheet's soft one); 29. the gap of V1 (`--wash-db`) kept, so the upper sheet's foot and this head meet with the picture
+just showing between them.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
-STANDING, by the chair's message of 01:41 UTC on 2026-12-16: units 1 and 2 and the look cures V1 to V4 are READ AND ACCEPTED
-(V1 `ad58b35a77bc3d1e681b369a43c2df50ad0a42e4`, V2 `c123074e7709b8aa139215b4f247807d95cbbd20`, V3
-`57d24740bbcc96dc3aaa2a7fdcd3740507946216`, V4 `c51acd582929e1675815bb7aa07006dc93c0b989`); choices 1 to 20 stand, the owner's to
-strike; the four look units are joined in the next merge after the third (which took this lane at
-`305530ec1b2d014873ae719cdf9cdc2e4a1a652a`). NOTHING MORE IS ORDERED: HOLD, MERGE NOTHING IN.
+REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
+AND ACCEPTED by the chair: units 1 and 2; V1 to V3 (V4 struck by the owner, its removal at `7a6532de`); the security cure at
+`eccc917a` (in the fourth merge, `495d06e1`); (d) the headroom at `fe4ebcf4` and V4's removal (the fifth merge); the like's mark
+at `aee3b1b2`, (40) at `f81005b6` and (41) at `350b1502` (the sixth merge). Choices 1 to 17 and 21 to 26 stand, the owner's to
+strike (18 to 20 went with V4).
 
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
-2. Wait for the chair's message. Build only what it orders, one unit and one push each, on this lane's tip.
-3. Migration 218 is applied by the owner's hands alone; `GALLERY_COMMENT_VOTES_ON` stays `false` until he says it stands.
+2. Nothing is ordered. Build only what a chair's message orders, one unit and one push each, on this lane's tip.
+3. On the owner's list, his alone: migration 218 applied by his hands before the deploy, once merged; only then
+   `GALLERY_COMMENT_VOTES_ON` (src/config/galleryCommentVotes.js) turned to `true` by its one line.
 4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair,
    the full sha COPIED from `git rev-parse HEAD`, never retyped; end the turn after each push.

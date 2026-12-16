@@ -44,10 +44,24 @@
   background: var(--sem-page-bg); color: var(--oc-ink-body, #4A3B22);
   display: grid; gap: 1.25rem;
 }
+/* (46, the chair's message of 05:29 UTC on 2026-12-16): the dossier's paper image has no head of its own (its top is cut straight
+   where the dark bar covers it), so on this sheet it drew a straight head with square ends. The sheet takes the dossier card's
+   paper on its sides and foot exactly as the card does (styles/siteWash.css, section 6: no head band, its sides beginning at the
+   box's top, `--wash-paper-sides`), and for its HEAD the same paper's own FOOT, mirrored above it: a copy of the card's paper
+   (`::before`, the same image, slices and bands), turned over and shown only where its foot band lies, so the head and its two
+   ends dissolve as the foot and its ends do. No shape of its own. */
 .page-wash[data-sheet="dossier"] .gv-sheet {
   margin-top: var(--wash-db);
+  position: relative; isolation: isolate;
   border: 0 solid transparent;
-  border-image: var(--wash-paper) var(--wash-paper-slice) / var(--wash-paper-band) / var(--wash-dt) var(--wash-dr) var(--wash-db) var(--wash-dl) round;
+  border-image: var(--wash-paper) var(--wash-paper-slice) / 0 var(--wash-paper-sides) / 0 var(--wash-dr) var(--wash-db) var(--wash-dl) round;
+}
+.page-wash[data-sheet="dossier"] .gv-sheet::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 0 solid transparent;
+  border-image: var(--wash-paper) var(--wash-paper-slice) / var(--wash-paper-band) / var(--wash-paper-reach) round;
+  clip-path: inset(100% calc(0px - var(--wash-dr)) calc(0px - var(--wash-db)) calc(0px - var(--wash-dl)));
+  transform: scaleY(-1);
 }
 .gv-sheet__title { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.5rem; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
 .gv-sheet__words { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; }
@@ -73,7 +87,12 @@
 .gv-comments__list { list-style: none; margin: 0; padding: 0; }
 .gv-comment { padding: 0.9rem 0; }
 .gv-comment + .gv-comment { border-top: 1px solid var(--oc-ink-hairline, #C8B89A); }
-.gv-comment__acts { position: relative; display: flex; gap: 1rem; justify-content: flex-end; }
+.gv-comment__acts { position: relative; display: flex; gap: 1rem; margin-left: auto; align-self: center; }
+/* (40, the chair's message of 05:00 UTC on 2026-12-16) "Report" and "Delete" at the name-and-date line's right end, in the date's
+   ink, at 14 px, the floor for pressed words; at a phone their press stands 44 px tall by its padding, never by a larger word. */
+.gv-comment__acts .lk-act__press { font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+@media (max-width: 600px) { .gv-comment__acts .lk-act__press { padding-block: calc((44px - 1.35em) / 2); } }
+.gv-comment__foot { display: flex; }
 
 /* A COMMENT'S UP VOTE (unit 2, behind its switch): the arrow and the count at the start of the comment's foot; once voted the
    arrow in the page's gold and the count bold. */

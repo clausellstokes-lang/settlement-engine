@@ -6,6 +6,7 @@ import { REACTION_LABELS, REACTION_VOCAB } from '../../data/galleryReactionVocab
 import { formatNumber, human, populationLabel, shareGalleryDossier, TERRAIN_LABELS, voteCountLabel } from './galleryUtils.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
+import InkMark from '../primitives/InkMark.jsx';
 import GalleryImage from './GalleryImage.jsx';
 
 /**
@@ -94,13 +95,14 @@ const NO_BOX = {
 
 /**
  * The vote control: VoteButton's behaviour to the letter (its pressed state, its spoken name and title, its
- * handler, its disabled state, its 44 px target), with no box (SITE-PAGE GALLERY 12). It prints the small up-pointing
- * triangle and the count as a figure (X-4 point 2 (j), SITE-PAGE GALLERY 11 unit (e)); the voted state told by weight,
- * a rule and the triangle in the page's own gold (`.gx-vote[aria-pressed="true"]`).
+ * handler, its disabled state, its 44 px target), with no box (SITE-PAGE GALLERY 12). It prints the
+ * mark and the count as a figure (X-4 point 2 (j), SITE-PAGE GALLERY 11 unit (e)), the mark now the thumbs-up (CURES
+ * LOOK B 1, unit (32)); the voted state told by weight, a rule and the mark in the page's own gold
+ * (`.gx-vote[aria-pressed="true"]`).
  */
 function ListVoteButton({ count = 0, voted = false, disabled = false, onClick }) {
   const votes = Math.max(0, Number(count) || 0);
-  const label = voted ? 'Remove upvote' : 'Upvote';
+  const label = voted ? 'Remove like' : 'Like';
   return (
     <Button
       type="button"
@@ -117,7 +119,10 @@ function ListVoteButton({ count = 0, voted = false, disabled = false, onClick })
         onClick?.();
       }}
     >
-      <span className="gx-vote-mark" aria-hidden="true">▴</span>
+      {/* THE LIKE'S MARK (CURES LOOK B 1, unit (32); the owner's words of 2026-12-16, "Change the likes to thumbs up
+          because the up arrow is also used for collapse" and "just an outline of a thumbs up"): the site's own ink mark,
+          the outline thumb, at the count's size and in its ink (the voted gold reaches it through currentColor). */}
+      <InkMark kind="thumb" className="gx-vote-mark" />
       <span className="gx-vote-n">{votes}</span>
     </Button>
   );
