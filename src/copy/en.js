@@ -565,7 +565,6 @@ export const en = Object.freeze({
   // ── Pricing ───────────────────────────────────────────────────────────────
   pricing: {
     pageTitle:    'Pricing',
-    pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
     tiers: {
       heading:     'Plans',
       wanderer: {
@@ -664,7 +663,6 @@ export const en = Object.freeze({
     // storage/saves line stays present but as a SECONDARY bullet. The
     // Wanderer variant explicitly states full-size generation is free.
     variant: {
-      pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
       tiers: {
         wanderer: {
           tagline:  'For a DM trying it out.',
@@ -677,7 +675,7 @@ export const en = Object.freeze({
           ],
         },
         cartographer: {
-          tagline:  'Generate a town in seconds, then run the region for years.',
+          tagline:  'Forge a settlement, then run the region for years.',
           features: [
             'Advance time and the region runs for years',
             'Wars that resolve themselves: sieges, coalitions, conquest',

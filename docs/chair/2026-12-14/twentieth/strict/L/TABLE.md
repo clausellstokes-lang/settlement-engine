@@ -104,7 +104,7 @@ The verdict column is the count's authority.
 | P5 | the plans' page, opening line (`pricing.pageSubtitle` and `pricing.variant.pageSubtitle`) | "Generate a town in seconds. Then run the region for years." | GONE, its element with it | (none, no empty element) |
 | P20 | Cartographer's line (`pricing.variant.tiers.cartographer.tagline`) | "Generate a town in seconds, then run the region for years." | REWRITTEN | "Forge a settlement, then run the region for years." (its under-development mark kept; `closedLines.js` follows) |
 
-`tests/lint/appVoice.register.json` loses the two lines' entries and gains none.
+`tests/lint/appVoice.register.json` loses the two lines' entries (three rows: the subtitle's in `en.js`, counted twice, and the tagline's in `en.js` and in `closedLines.js`) and gains none. BUILT: see STATE.
 
 ## Second pen
 

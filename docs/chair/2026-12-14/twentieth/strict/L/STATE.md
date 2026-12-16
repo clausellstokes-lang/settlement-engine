@@ -5,7 +5,7 @@ Lane: `lane/strict-l-2026-12-16`, made at `a22f00d47ab828099adefa4de806af634cf12
 equal at seating. The unit file is point 5 of the seating message (to stand on the record as
 `docs/chair/2026-12-15/twenty-first/prompts/START-STRICT-L-1.txt`).
 
-## STATUS at 09:43 UTC on 2026-12-16: THE TABLE PUSHED; THE BUILD NEXT
+## STATUS at 09:44 UTC on 2026-12-16: PART ONE AND PART TWO BUILT
 
 The STOP of 09:06 UTC (the mails' second copy in `supabase/functions/send-email/index.ts`, no test holding the two
 equal, four lines already differing) was RULED by the chair by message at 09:23 UTC: (1) a parity case, red first on
@@ -49,19 +49,48 @@ TO FIX AFTERWARDS (reds not this seat's, read on this lane's base tree): `tests/
 `src/components/primitives/BottomSheet.jsx`), so its later steps did not run in that gate; `npm run validate:edge` run
 alone after it: green (82 files).
 
-SIGNED BY THE SEAT (N-96): none. The parity case is a new case, not a moved pin.
+PART TWO BUILT (STRICT B 1's rows 5 and 20, ruled by the owner by name; no "STRUCK: PART TWO" on the record or by
+message at 09:40 UTC):
+- P5, the plans' page's opening line, flag off and on: "Generate a town in seconds. Then run the region for years." /
+  GONE, with its paragraph and its under-development mark (`src/components/PricingPage.jsx`: the `<p className="sg-deck">`,
+  the `pageSubtitle` it read, and the two imports only it used). The page's head holds its title alone. Keys deleted,
+  read by nothing since: `pricing.pageSubtitle`, `pricing.variant.pageSubtitle` (`src/copy/en.js`, in place).
+- P20, Cartographer's line, flag on (`pricing.variant.tiers.cartographer.tagline`): "Generate a town in seconds, then
+  run the region for years." / "Forge a settlement, then run the region for years." Its mark kept:
+  `src/components/pricing/closedLines.js` keys the new words.
+- `tests/lint/appVoice.register.json`: three entries out (the two lines' own: `closedLines.js` 1, `en.js` the subtitle 2,
+  `en.js` the tagline 1), none in.
+RED FIRST: the four moved pins were run red on the uncured source (3 files, 4 tests), then cured.
+
+SIGNED BY THE SEAT (N-96), each a pin moved with its line or a count moved by exactly this unit's change:
+- `tests/components/sellingDoors.test.jsx`: the marked lines' list, "Generate a town in seconds, then run the region
+  for years." / "Forge a settlement, then run the region for years." (P20).
+- `tests/components/sellingDoorsPricingPage.test.jsx`: "the subtitle ends with the two words" (door closed) and "the
+  subtitle reads with no mark" (door open) / "the page's head holds its title alone" in both states (P5); the service
+  line's pins unchanged.
+- `tests/copy/pricingP9.test.js`: "the variant page subtitle is the simulation thesis" / "the simulation thesis is
+  Cartographer's line, and the page has no subtitle in either form" (P5, P20).
+- `tests/ui/pricingPageVariant.test.jsx`: flag off, "run the region for years" (the subtitle) / the head reads "Pricing"
+  alone; flag on, "run the region for years" / "forge a settlement, then run the region for years".
+- `tests/helpers/doorSites/selling.js`: the row for `src/components/PricingPage.jsx` ("the price page's subtitle")
+  out: the file no longer mounts a mark or asks the registry, and the walker's other case still binds it the moment
+  it does again. FOR THE CHAIR TO CONFIRM: this shrinks a register; it lets no line off its mark.
+- `tests/lint/negativeAssertionAnchor.walker.test.js`: `tests/copy/pricingP9.test.js` ceiling 8 / 7 (the moved case
+  had one un-anchored negative; the ratchet asks the row lowered).
+- The parity case of part one is a new case, not a moved pin.
+
+TO FIX AFTERWARDS, added at part two (red on the base `a22f00d47a` too, read in a worktree of it):
+`tests/components/doorSites.walker.test.js` ("every file under src/ that asks the registry ... is in a table":
+`src/lib/aboutMapping.js`, `src/lib/underDevelopmentOperations.js`).
 
 ## RESUME PLAN (for a successor on another account)
 
-1. `git fetch origin lane/strict-l-2026-12-16` and stand at its tip; `npm ci`.
-2. The STOP is ruled (above). Fetch the record (`lane/chair-2026-11-08`) and read the end of
-   `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` for newer entries naming this seat.
-3. `TABLE.md` stands; if its second pen section is empty, run it (section G). Then build: the parity case red first
-   (one commit), then the cure (rows REWRITTEN and GONE, the hosted copy equal); see the table and below. The table, every line of all eight mails (subject and text, each
-   placeholder filled and empty), per `docs/chair/2026-12-14/twentieth/prompts/START-STRICT-PASS.txt` sections B to
-   H; the held kinds (money, credits, a plan, consent, what is kept of an account, a Founder's promise) drafted, never
-   built. Push it, one line to the chair, then build the rest of part one, then part two (STRICT B 1's rows 5 and 20,
-   on this lane), unless the chair has sent "STRUCK: PART TWO".
-4. Gates: the hook's own; `tests/lib/emailTemplates.test.js`, `tests/lib/retentionWarningEmail.test.js`,
-   `tests/edgeFunctions/retentionWarningPlaceholders.contract.test.js`, `tests/config/tierFacts.contract.test.js` by
-   name; `tests/lint/appVoice.walker.test.js`; `npm run check:tail` once before the build's push.
+The unit is BUILT: part one and part two stand on this lane's tip. What is left is the chair's, not a builder's:
+1. `git fetch origin lane/strict-l-2026-12-16`, stand at its tip, `npm ci`; read the end of
+   `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on `lane/chair-2026-11-08` for entries naming
+   STRICT L 1.
+2. A HELD row of `TABLE.md` is built only on the chair's ruling of that row by name: the line and its pins
+   (`tests/lib/emailTemplates.test.js` pins rows 4, 19, 22, 26) moved in one commit, in BOTH copies (the parity case
+   holds them equal), the placeholders unchanged.
+3. Gates: the hook's own; the named tests of this file; `tests/lint/appVoice.walker.test.js`; `npm run check:tail`
+   (it stops at `validate:packets` on the base, not this seat's).

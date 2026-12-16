@@ -29,7 +29,7 @@ export const CLOSED_LINES = Object.freeze({
   'The living pantheon: deities contest converts and rise': D1,
   'A chronicle that writes itself': D1,
   // The pitch lines that say the realm runs (the variant's taglines; pricingPitch.*).
-  'Generate a town in seconds, then run the region for years.': D1,
+  'Forge a settlement, then run the region for years.': D1,
   'The whole living simulation. By invitation.': D1,
   'When you’re ready for a campaign instead of an evening: advance time and watch the region run.': D1,
   'For DMs running living regions. A place in the credits.': D1,

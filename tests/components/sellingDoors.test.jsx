@@ -86,7 +86,7 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
     cleanup();
     render(<Plan simulationVariant />);
     expect(markedLines()).toEqual([
-      'Generate a town in seconds, then run the region for years.',
+      'Forge a settlement, then run the region for years.',
       'Wars that resolve themselves: sieges, coalitions, conquest',
       'The living pantheon: deities contest converts and rise',
       'A chronicle that writes itself',

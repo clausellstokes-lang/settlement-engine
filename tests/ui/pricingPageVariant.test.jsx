@@ -45,13 +45,14 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 describe('PricingPage — A/B copy variant', () => {
-  it('flag OFF renders the default tier framing under the unified subtitle', async () => {
+  it('flag OFF renders the default tier framing under the page\'s title alone', async () => {
     setFlagOverride('pricingSimulationCopy', false); // explicit — the default is now ON
     const PricingPage = (await import('../../src/components/PricingPage.jsx')).default;
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const text = container.textContent.toLowerCase();
-    // Both flag states now lead with the one simulation-led subtitle.
-    expect(text).toContain('run the region for years');
+    // MOVED (STRICT L 1, part two; the owner's ruling of 2026-12-16): the page's subtitle is gone in both flag
+    // states, so the page's head holds its title alone.
+    expect(container.querySelector('header.sg-head').textContent).toBe('Pricing');
     // Flag OFF keeps the default tier feature framing. RE-CAST (SITE-PAGE PRICING 4, 2026-12-08):
     // the default card's "Unlimited saves" is now the ladder's "Library saves" cell, which prints
     // under both flags and so tells them apart no more; the default framing is read from a default
@@ -66,15 +67,15 @@ describe('PricingPage — A/B copy variant', () => {
     expect(text).not.toContain('narrative credits every month');
   });
 
-  it('flag ON renders the simulation-led subtitle + features', async () => {
+  it('flag ON renders the simulation-led line + features', async () => {
     // useFlag reads flag() live (localStorage) at render time, so flipping the
     // override before render is enough — no module reset needed.
     setFlagOverride('pricingSimulationCopy', true);
     const PricingPage = (await import('../../src/components/PricingPage.jsx')).default;
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const text = container.textContent;
-    // The simulation-led subtitle.
-    expect(text.toLowerCase()).toContain('run the region for years');
+    // The simulation-led line, Cartographer's (the subtitle is gone: STRICT L 1, part two).
+    expect(text.toLowerCase()).toContain('forge a settlement, then run the region for years');
     // The Cartographer feature list names the simulation.
     expect(text.toLowerCase()).toMatch(/advance time|war layer|pantheon|self-ending/);
   });
