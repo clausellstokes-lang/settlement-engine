@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ThumbsUp } from 'lucide-react';
 import { t } from '../../copy/index.js';
 import { TIER_LABELS } from '../new/design.js';
 import { clampAliveness } from '../../lib/galleryAliveness.js';
@@ -94,9 +95,10 @@ const NO_BOX = {
 
 /**
  * The vote control: VoteButton's behaviour to the letter (its pressed state, its spoken name and title, its
- * handler, its disabled state, its 44 px target), with no box (SITE-PAGE GALLERY 12). It prints the small up-pointing
- * triangle and the count as a figure (X-4 point 2 (j), SITE-PAGE GALLERY 11 unit (e)); the voted state told by weight,
- * a rule and the triangle in the page's own gold (`.gx-vote[aria-pressed="true"]`).
+ * handler, its disabled state, its 44 px target), with no box (SITE-PAGE GALLERY 12). It prints the
+ * mark and the count as a figure (X-4 point 2 (j), SITE-PAGE GALLERY 11 unit (e)), the mark now the thumbs-up (CURES
+ * LOOK B 1, unit (32)); the voted state told by weight, a rule and the mark in the page's own gold
+ * (`.gx-vote[aria-pressed="true"]`).
  */
 function ListVoteButton({ count = 0, voted = false, disabled = false, onClick }) {
   const votes = Math.max(0, Number(count) || 0);
@@ -117,7 +119,9 @@ function ListVoteButton({ count = 0, voted = false, disabled = false, onClick })
         onClick?.();
       }}
     >
-      <span className="gx-vote-mark" aria-hidden="true">▴</span>
+      {/* THE LIKE'S MARK (CURES LOOK B 1, unit (32); the owner's word of 2026-12-16, "Change the likes to thumbs up
+          because the up arrow is also used for collapse"): the site's own thumbs-up at the count's size, in its ink. */}
+      <ThumbsUp className="gx-vote-mark" aria-hidden="true" focusable="false" size="1em" strokeWidth={2.25} />
       <span className="gx-vote-n">{votes}</span>
     </Button>
   );
