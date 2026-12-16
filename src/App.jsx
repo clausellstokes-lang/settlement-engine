@@ -714,7 +714,10 @@ export default function App() {
                     // it is no longer earning its width, and the widest label (COMPENDIUM, ten
                     // characters in a fifth of a 391px page) needs every pixel of the cell
                     // before the ellipsis below takes it. Dropped on the phone only.
-                    letterSpacing: isMobile ? 'normal' : '0.02em', textTransform: 'uppercase',
+                    // THE HEADER'S LETTER CASE (CURES LOOK 1, unit (8); X-8 point 6 (8)): the words as the header and the
+                    // route table write them ("Create", "Library"), no capitals set by style. The recorded widths of
+                    // tests/lint/phoneBarOrder.walker.test.js were taken in capitals, which are wider: an upper bound.
+                    letterSpacing: isMobile ? 'normal' : '0.02em',
                   }}
                 >
                   <span style={{ lineHeight: 1, maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</span>
