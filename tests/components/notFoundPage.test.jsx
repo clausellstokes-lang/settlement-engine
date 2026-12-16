@@ -24,7 +24,7 @@ describe('the page', () => {
   test('its title, its one line and one gold main button, "Go to Home", in the reading sheet', () => {
     const { container } = render(<NotFoundPage />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Page not found');
-    expect(container.textContent).toContain('The page you\'re looking for can\'t be found. Check the address and try again.');
+    expect(container.textContent).toContain('The page you’re looking for can’t be found. Check the address and try again.');
     const buttons = screen.getAllByRole('button');
     expect(buttons).toHaveLength(1);
     expect(buttons[0].textContent).toBe('Go to Home');
