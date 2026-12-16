@@ -338,8 +338,8 @@ touches run on the base first (a scratch worktree at `0aa137fb`).
 
 | unit | what | state |
 |---|---|---|
-| (27) | the Crisis sub-tab drawn exactly as its siblings: no ground, no blot, no red word, their weight, their underline when chosen | BUILT (this push) |
-| (28) | "Rumors & News" loses its purple launch tone, drawn as every other tab | not begun |
+| (27) | the Crisis sub-tab drawn exactly as its siblings: no ground, no blot, no red word, their weight, their underline when chosen | BUILT `e871c611b762fd2561b88c69e21bd7c15ddd2b0a` |
+| (28) | "Rumors & News" loses its purple launch tone, drawn as every other tab | BUILT (this push) |
 | (29) | War and Faith hidden behind one switch file each, `src/config/` | not begun |
 | (30) | the dossier's bookmark off the window's edge, a margin out of its own width | not begun |
 | (31) | the Account's AI model choice to the head of Data, its own Save | waits for the third merge |
@@ -360,6 +360,15 @@ The phone's shared `MobileTabStrip` still paints a crisis tone inline, but no se
 alone do, which carry no crisis): untouched. Ran by name: `organicIndexTabs`, `organicDevices`, `crisisTab`: 40 of 40 (one pin
 re-aimed, signed below); `lookChromeIndexTabs`, `dossierPhoneFloorAllViews`, `dossierDeviceCeilings`, `dossierWordsHold`: their
 8 red alike on the base.
+
+## UNIT (28)
+
+`src/components/OutputContainer.jsx`: the `rumors` entry of the page's tabs is registered without `launchTone(teasers.rumors)`, so
+it carries no `tone` and the kit draws no `is-launch` on it: no purple ground, no gold, no shimmer, at the desk and on a phone.
+Its presence (always registered), its label and its content (RumorsTab, its own teaser inside) unchanged. The teaser hook still
+reads the rumors' teaser (unused by the strip now); War and Faith keep their tone. Ran by name, with the change in:
+`campaignPartsReadThePage` (security, run, not touched: green), `lookChromeIndexTabs`, `dossierWordsHold`,
+`dossierPhoneFloorAllViews`, `dossierDeviceCeilings`, `tierViewerRender`: the reds those of the base alone.
 
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 2)
 
@@ -384,8 +393,7 @@ re-aimed, signed below); `lookChromeIndexTabs`, `dossierPhoneFloorAllViews`, `do
    2's), the seating message of CURES LOOK 2 (record `lane/chair-2026-11-08`, `docs/chair/2026-12-15/twenty-first/seats/`), its
    start chain (`prompts/START-CURES-LOOK-1.txt`, `orders/ORDER-0107-CURES-LOOK-1.txt`), COMMON-TWENTIETH and COMMON-TWENTY-FIRST,
    then the chair's file `CHAIR-HANDOFF-TWENTY-FIRST.md` from X-7 on, and every entry newer than X-9 naming this lane.
-2. BUILT: CURES LOOK 1's units (see its table) and CURES LOOK 2's units marked BUILT above. NEXT, IN ORDER: (28) the Rumors tab's
-   launch tone dropped in `src/components/OutputContainer.jsx` (the `rumors` entry without `launchTone`); (29) the switch file
+2. BUILT: CURES LOOK 1's units (see its table) and CURES LOOK 2's units marked BUILT above. NEXT, IN ORDER: (29) the switch file
    `src/config/dossierWorldTabs.js` (`WAR_TAB_SHOWN`, `FAITH_TAB_SHOWN`, false) and the two registrations in OutputContainer
    gated on them; KNOWN: it reds `tests/security/campaignPartsReadThePage.test.jsx` ("the maker's own page (the control): ...
    the War tab print as today"), a pin under `tests/security/`: a STOP by its label, sent to the chair, not re-aimed; (30) the
