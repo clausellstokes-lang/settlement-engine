@@ -26,6 +26,7 @@ took the lane at `09f4667ae5ee3210599b6e21025d4be7cb5388b8` and its order: (36)'
 | (35) | the Library's "New settlement" and visitor "Sign in" | NOT THIS SEAT'S (moved to LINK REACH 1 at 04:12 UTC). Built here at `75b53f177974858fc48a558b20b47b7f492033e1`, its push stopped in the hook (never on the remote), REVERTED in this push |
 | (ink) | the shared ink mark for the like, alone (the chair's orders of 04:03 point (3) and 04:28 UTC) | BUILT (this push): `src/styles/inkMark.css` (the thumb's shape on :root as `--ink-mark-thumb`, a mask; `.sf-ink-mark` 1em, filled with currentColor; `.sf-ink-mark--thumb`) and `src/components/primitives/InkMark.jsx` (one empty span, aria-hidden, importing the sheet); used nowhere yet. First pushed filled at `e4577edff1a8de6cbc2a322866248aa3602e9f63`; THE OWNER'S WORD OF ABOUT 04:41 UTC (the chair's 04:44 message) makes it an OUTLINE: in this push the mask is lucide's thumbs-up path (ISC, kept as the mask's data, not imported), stroked 2.25 on 24, round ends and joins, inside empty. Seen at 16 px in the body ink and in gold |
 | (36) | (X-10 point 1 (s); the chair's 03:43 and 03:47 messages) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; desk one row of six, phone two rows of three; a visitor's one size plain. ADD (03:47): Designer mode's chips (`crChipStyle`, `src/components/generate/crChip.js`; `ChangeModeBar.jsx`, `ConfigurationPanel.jsx`) take the kit's chosen blot and plain words | THE SIZES BUILT `09f4667a`; THE CHIPS BUILT by CURES LOOK B 2 (this push) |
+| (36)(g) | (the chair's 05:27 UTC message, the owner's word of about 05:26 UTC over (36)(d)) a signed-out visitor's one size, Town, wears the same black blot as a member's chosen size | BUILT by CURES LOOK B 2 (this push) |
 
 ## UNIT (26)
 
@@ -190,6 +191,17 @@ old at `09f4667a`, right new): `docs/chair/2026-12-15/twenty-first/cures-look-b/
 `36-chips-390-advanced-old-new.webp`. Ran by name the 22 files that read these components: every red red on the base
 alike (TO FIX AFTERWARDS 9), but two of (26)'s that this push cures (SIGNED 8).
 
+## UNIT (36)(g), THE VISITOR'S SIZE IN BLACK (CURES LOOK B 2)
+
+`src/components/HomeHero.jsx`: `GaugeStation` loses its `blot` prop (the `blot={!isAnon}` that kept a visitor's one
+size plain goes), so a visitor's Town, chosen by default, wears the kit's black blot behind its name and its figure as a
+member's chosen size does. A station alone in its row (`alone`, `sizes.length === 1`) is as wide as its words
+(`flex: 0 0 auto`, `max-content`): without it the desk's `1 1 0` stretched the lone blot across the whole row. The
+size's attribute, its pressed state (true), its keys, "Forge a town" and the visitor's cap unchanged. Its words on the
+blot: `#FBF5E6` on `#1B1408`, 16.8 to 1, measured in the e2e build. No pin held the visitor's size plain, so none is
+re-aimed. SEEN signed out, old (`36baf305`) beside new: `pictures/36g-visitor-size-1440-old-new.webp` and
+`pictures/36g-visitor-size-390-old-new.webp`, the blot whole at both. The 5 gauge files by name green.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -290,7 +302,8 @@ alike (TO FIX AFTERWARDS 9), but two of (26)'s that this push cures (SIGNED 8).
 2. Fast-forward to this branch's remote tip; `npm ci`. For a look in a browser: `npx vite --mode e2e --port 5173`, a
    stand-in member by `localStorage.settlement_mock_auth` (see `e2e/create-search-echo.spec.js`); launch the
    container's browser by `executablePath` (`/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` here).
-3. DONE: every unit of the table above that reads BUILT or KEPT, the last (36)'s chips (this push, CURES LOOK B 2).
+3. DONE: every unit of the table above that reads BUILT or KEPT, the last (36)(g), the visitor's size (this push,
+   CURES LOOK B 2), after (36)'s chips at `36baf3053157edc4ce5ea7eec251a0f1068f2396`.
    (34) and (35) are LINK REACH 1's: never build them here.
 4. NEXT: nothing ordered. Say so in one line to the chair (session_019yED1Q88q87QZZumdG6rAK) and wait for its next
    unit by message; before any new unit fetch the record and read the chair's entries newer than the seating that name
