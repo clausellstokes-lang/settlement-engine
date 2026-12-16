@@ -302,7 +302,14 @@ reaches this page (this page adds none of its own).
   TO FIX AFTERWARDS, red on the merged tree BEFORE (44) as well, not this lane's: `tests/design/galleryListGuards.test.jsx` (15:
   "frame ... today's ground, field for field") and `tests/ui/homeLanding.test.jsx` (1: "desk: the closer's tier cards ...").
   `galleryPage.test.jsx` (2) and `galleryCountWords.test.jsx` (1) stay on this lane's list as before (the old card's controls).
-- (45) THE GALLERY'S FACE WITHOUT "Forge your own": NOT STARTED.
+- (44) PUSHED at `594462abd02d09befd93f25d85af1db6517df92c` (the merge of the listing's mark under it).
+- (45) THE GALLERY'S FACE WITHOUT "Forge your own": BUILT. The gold button at the head of `/gallery` (`GalleryPage.jsx`'s
+  `GalleryHead`, `gallery.forgeYourOwn`) is gone; the head keeps its title and its tabs as they stand. The empty list's own
+  invitation (`GalleryList.jsx`, shown only where no settlement is listed and no filter is set) and the visitor page's Actions
+  line where the maker allows no copy keep theirs. PIN RE-AIMED, old beside new: `tests/components/galleryPage.test.jsx`
+  "carries the shared page identity: header, forge CTA, and the tab switch" (asserted the button) became "... header, no forge
+  CTA, and the tab switch" (asserts no button named "Forge your own" on a listed gallery). CHOICE MADE, FOR STRIKING: 27. the
+  empty list's own "Forge your own" kept (it is not the head's gold button the order names).
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 

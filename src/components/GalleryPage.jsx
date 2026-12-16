@@ -27,20 +27,16 @@ import '../styles/galleryPage.css';
 /**
  * The page's head in the site grammar (device 2, `.sg-head`; the page's own `galleryPage.css` sets the row): the
  * title at the left (the kicker "From the community" is cut: the chair's ruling Q2; the line under the title is cut by
- * the join's words, plain rest 1 unit 3), the page's one gold action at the right. The words are today's
- * (`gallery.*`); "Forge your own" goes to Create as it did.
+ * the join's words, plain rest 1 unit 3). The words are today's (`gallery.*`). THE HEAD CARRIES NO "Forge your own" (the owner's
+ * word of about 05:21 UTC on 2026-12-16, "Also remove the forge your own in the gallery page"; GALLERY VISITOR 1, unit (45)): the
+ * head is its title, and the tabs under it, as they stand.
  */
-function GalleryHead({ onNavigate }) {
+function GalleryHead() {
   return (
     <div className="gx-headrow">
       <header className="sg-head">
         <h1>{tr('gallery.pageTitle')}</h1>
       </header>
-      <p className="sg-actions">
-        <Button variant="primary" onClick={() => onNavigate?.('generate')}>
-          {tr('gallery.forgeYourOwn')}
-        </Button>
-      </p>
     </div>
   );
 }
@@ -208,7 +204,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
   return (
     <div className="sg">
       <div className="sg-sheet">
-        <GalleryHead onNavigate={onNavigate} />
+        <GalleryHead />
         <GalleryTabs value={tab} onChange={setTab} />
         {/* Resilience: the browsing list + the maps/campaigns grids render
             server-projected community payloads. A throw in any degrades to a

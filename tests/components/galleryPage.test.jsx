@@ -116,8 +116,9 @@ describe('GalleryPage', () => {
   // RESTORATION #10 — the shared Page frame + PageHeader identity and the
   // Segmented view switch were dropped at the composite (the tabs went
   // identity-less). This pins that the index carries the page title, the
-  // secondary "Forge your own" CTA, and the labelled 3-tab switch.
-  test('carries the shared page identity: header, forge CTA, and the tab switch', async () => {
+  // labelled 3-tab switch. RE-AIMED (GALLERY VISITOR 1, unit (45); the owner's word of 2026-12-16, "Also remove the forge
+  // your own in the gallery page"): the head carries NO "Forge your own"; was: it carried one.
+  test('carries the shared page identity: header, no forge CTA, and the tab switch', async () => {
     // A non-empty gallery so the empty-state's own forge invitation stays hidden
     // and the ONE forge CTA on screen is the shared page header's (the identity
     // under test). A duplicate here would mean GalleryList kept its old header.
@@ -131,7 +132,7 @@ describe('GalleryPage', () => {
     await screen.findByText('Xtown');
     // Exactly one page title (the shared PageHeader), not two.
     expect(screen.getByRole('heading', { name: 'Gallery' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /forge your own/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /forge your own/i })).toBeNull();
 
     const group = screen.getByRole('group', { name: 'Gallery view' });
     expect(group).toBeTruthy();
