@@ -1,0 +1,27 @@
+ORDER BY MESSAGE TO CURES LOOK 3, AS SENT at 10:18 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 3, 10:18 UTC on 2026-12-16. ADDED TO UNIT (27): THE
+SCREEN'S WORDS, RULED BY ME ON THE OWNER'S QUESTION OF ABOUT 10:16 UTC (shown to him old beside new). Words are not
+fast track: build exactly these, each pin moved with its line and listed, and show me every line old and new. Use the
+house's typographic apostrophe in en.js.
+(w1) The fresh signed-out line under the button, replacing "No account needed. Your draft stays in this browser.", the
+   free-today subline and its "Pricing" link: "No account needed: {n} {settlement|settlements} a day, kept in this
+   browser." {n} is the daily cap of full forges, read from the counter's own cap, never typed. The noun inflects from
+   the registry's two forms, as today.
+(w2) After the first forge, when only re-forges are left (today's sublineRerolls, "Forge again: {rerolls} left
+   today"): "{rerolls} more {forge|forges} today, kept in this browser."
+(w3) "Every size opens when you sign in." becomes "Sign in to choose any size.", with "Sign in" a link in the sentence
+   that opens the house's sign-in pop-up (the hero's onSignIn), wearing the hover sign every link has.
+(w4) "Founding settlements" becomes "Sample settlements" wherever it is printed: Create's cards, the landing's strip,
+   and their aria-labels. "Founding Worlds", where the code still names it, is not printed and stays.
+(w5) The header's "SIGN IN" is printed as "Sign in" on every page. If the capitals are the plaque's style, change that
+   style alone.
+(w6) The block a visitor sees at the day's cap (your choice (1) keeps the title a plain heading there): "You've forged
+   today's free towns." becomes "That's all for today."; "Sign in (free) to unlock {clause}." becomes "Sign in to
+   unlock {clause}.", the clause derived as today; the sentence "Keep any dossier's PDF for {price}, or export freely
+   with Cartographer." leaves this block; the button "Create free account" becomes "Create account", same press.
+(w7) Report only, build nothing for it: after the first forge, does the draft's re-forge control show how many
+   re-forges are left? Tell me where that control stands and what it prints. I rule it from your answer.
+Your choices (1) and (2) of 10:09 stand, for the owner to strike. Say in your next line that you hold this message.

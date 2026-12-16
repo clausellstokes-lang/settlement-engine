@@ -1,0 +1,10 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 10:49 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 10:49 UTC on 2026-12-16. ONE AMENDMENT TO THE
+NINTH'S ORDER, for speed: while the eighth's security run finishes, you may make the ninth's six merges and their
+meetings, and run lint and the build, in a separate worktree upon the eighth's own local commit. Nothing of the ninth
+is pushed, and its security run does not start, until the eighth's run has ended as expected and the eighth is pushed.
+If the eighth's run ends otherwise, stop both and tell me. Everything else in the 10:46 order stands. Say in your next
+line that you hold this message.

@@ -1,0 +1,8 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 10:50 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 10:50 UTC on 2026-12-16. THE NINTH'S ITEM f IS
+NAMED: strict-h-2026-12-16 at `c5c8ade06b2fb76b9c2645a707bc57996de87f5b` (read whole: the About line, and one
+description line in src/lib/seo.js, with its STATE). It replaces aba523dd in the ninth. Nothing else changes. Say in
+your next line that you hold this message.

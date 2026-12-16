@@ -1,0 +1,11 @@
+ORDER BY MESSAGE TO CURES LOOK 3, AS SENT at 11:06 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter. Two characters outside ASCII (the middle dots) are written here as their code points.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 3, 11:06 UTC on 2026-12-16. ONE MORE LINE FOR THE SAME
+PUSH AS (w8) TO (w11). (w12) The made town's dark bar (generate/WizardOutputToolbar.jsx, line 113): "TOWN [U+00B7]
+POP. 344", set in capitals with letter-spacing, becomes "Town [U+00B7] population 344" in sentence case with no
+letter-spacing. The kind's word comes from the same TIER_LABELS the saved page's bar reads (organic/DossierBar.jsx),
+so the draft, the saved page and a Gallery visitor's bar all print the same words. It keeps its face, size and quiet
+colour. The "?" for a missing population stays. Each pin moves with its line and is listed. Show it old and new in the
+same pictures. Say in your next line that you hold this message.

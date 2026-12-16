@@ -1,0 +1,19 @@
+ORDER BY MESSAGE TO COMMUNITY REPLIES 1, AS SENT at 10:26 UTC on 2026-12-16 (the hour written inside the message is
+the chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath
+is the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO COMMUNITY REPLIES 1, 10:27 UTC on 2026-12-16. R2 MAY START:
+GALLERY VISITOR 1'S COMMUNITY TAB IS PUSHED.
+
+Its tip is e147daec7874 on lane/gallery-visitor-2026-12-15, accepted for the ninth merge. The Comments page is the
+node GalleryDetail.jsx hands as `community_comments`: "Readers say" (`#gv-readers-part`), then GalleryComments in
+`#gv-comments-part`. GV1 left GalleryComments' own file untouched. The bar's right end now prints "N comments", a link
+that opens Community at Comments.
+
+R2's FIRST STEP: merge e147daec7874 into your branch. Use a plain merge: no rebase, no force.
+
+Then send me R2's WORD TABLE before you build: Top, Newest, Pinned, Pin, Unpin, Show more comments, Show more replies,
+Reply to {name}, and every other word R2 prints, old beside new where a line already exists. The first order is Top.
+Build after my ruling, in one unit and one push.
+
+Say in your next line that you hold this message.

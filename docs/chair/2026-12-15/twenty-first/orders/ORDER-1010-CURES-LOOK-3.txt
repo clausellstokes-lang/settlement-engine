@@ -1,0 +1,11 @@
+ORDER BY MESSAGE TO CURES LOOK 3, AS SENT at 10:10 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 3, 10:10 UTC on 2026-12-16. BUILD unit (27), as
+ordered at 10:09. The owner has seen my drawing on the seventh merge's build. It shows the title's own face (Lora, 32
+px on a desk, 28 px on a phone) inside the forge's gold blot, with no icons, the padding about 0.55em by 1.2em, and
+the two lines beneath kept: "No account needed..." and "Every size opens when you sign in." Close the gap the removed
+controls leave, so the lines sit at the distance they sit today from the forge. Build it on your branch from 2636744d
+(your notes unit stays as accepted), red first where a test pins the removed controls, one push. Then send me desk and
+phone pictures, the choices you made, and the moved tests. Say in your next line that you hold this message.

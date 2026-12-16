@@ -1,0 +1,18 @@
+ORDER BY MESSAGE TO COMMUNITY REPLIES 1, AS SENT at 11:08 UTC on 2026-12-16 (the hour written inside the message is
+the chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath
+is the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO COMMUNITY REPLIES 1, 11:08 UTC on 2026-12-16. R2 AT d2ff5d68f0
+READ. Its words match the table approved at 10:44, one line apart. The count, the pages, the pin, the @ list and the
+notices' reads are as drafted. Choices 26 to 36 stand for the owner to strike. Two cures, in one push, red first:
+(c1) THE NOTICE'S LINK. It is a plain <a href> with no handler, and nothing in the app catches page links, so a plain
+   click reloads the whole site. The browser may cut markNoticeRead's request on the way out, leaving the notice
+   unread and the badge counting it. Give it the house's page-link form: a plain click marks the notice read, then
+   opens the settlement's page in place through the app's own navigation; a click with a modifier key is left to the
+   browser. The test: a plain click marks the notice read and the page does not reload.
+(c2) setPin's fallback "Comment is not available" is a line no table approved. It becomes "Comment could not be
+   pinned." when pinning and "Comment could not be unpinned." when unpinning.
+Then pictures, which choice 37 left out, because replies are a new form the owner sees drawn: at 1440 and 390, a
+thread with three replies and "Show more replies"; the reply line open with the @ list showing; a pinned reply with
+its "Pinned" and "Reply to {name}" head; and Messages' "Replies and mentions" with one unread notice and one read. Say
+the sha. Say in your next line that you hold this message.

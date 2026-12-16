@@ -3142,3 +3142,213 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     OWNER'S LIST, in order: the lawyer's reading; migrations 195 if not applied, 218, 219, 220, 221 and 222 by his
     hands before the deploy, then the comment likes' switch turned on; the deploy of hosted functions (the mails' new
     words go live only then); last, PR 75. (6) The week's meter: the owner told at 93, every builder stopped at 97.
+
+- **X-16 THE EIGHTH MERGE PUSHED AND ACCEPTED; THE NINTH MERGE ORDERED, SIX PIECES READ AND ACCEPTED: COMMUNITY WITH
+  THE MAKER'S OWN VIEW, REPLIES' SERVER, SIGNED-OUT CREATE'S GOLD TITLE, THE MAILS, THE COMPENDIUM AND THE ABOUT PAGE
+  (written 11:14 UTC on 2026-12-16).**
+  - 1. HIS WORDS SINCE X-15, each answered at once and in plain words.
+    - (a) At 10:07 UTC he typed: "Actually for anonymous users, remove both buttons if town and forge a town. Turn
+      that larger title with its font "Forge a settlement"into a larger button with gold ink button.  It's still just
+      a town with all random but it simplifies everything for that state" and "You also should update guide now and
+      the compendium keeping to the [the maker] rules with all of our latest changes". The chair drew signed-out
+      Create on the merged site, today beside the drawing, and showed it to him at 10:10 UTC: the title is the button,
+      in the gold blot and the title's own face, and "Town" and "Forge a town" are gone; it is built by CURES LOOK 3
+      (point 2 (f)). The Guide and the Compendium were each read against the latest site in a table first, then ruled
+      row by row (point 2 (d) and (e)). The chair also told him that the engine items of his list (N-145) start after
+      the week's meter resets.
+    - (b) At 10:15 UTC, stopping the chair's work, with the drawing's phone sheet, he typed: "So tell me honestly how
+      would [the maker] redraft the text for this page:" The chair answered old beside new, and ruled the screen's
+      words to CURES LOOK 3 at 10:18 UTC: (w1) under the button, "No account needed: {n} {settlement|settlements} a
+      day, kept in this browser.", {n} read from the counter's own cap, in place of "No account needed. Your draft
+      stays in this browser.", the free-today line and its Pricing link; (w2) after the first forge, "{rerolls} more
+      {forge|forges} today, kept in this browser."; (w3) "Sign in to choose any size.", its "Sign in" a link that
+      opens the sign-in pop-up; (w4) "Founding settlements" printed as "Sample settlements" wherever it is printed;
+      (w5) the header's "SIGN IN" printed as "Sign in" on every page; (w6) at the day's cap, "That's all for today."
+      and "Sign in to unlock {clause}.", the sentence on a dossier's PDF and Cartographer gone from that block, and
+      "Create free account" as "Create account"; (w7) a report, nothing built: whether the draft's re-forge control
+      shows how many are left.
+    - (c) At 10:19 UTC he typed: "If i stopped you on something please continue" The chair answered that nothing was
+      left stopped, and carried on.
+    - (d) At 10:20 UTC he typed: "There was one line somewhere in I think the about or guide or somewhere where we
+      basically claim this whole work is a bus factor of one. Remove that. I only want affirmative declarations on the
+      site nothing that belittles us." The chair answered: the About page's closing band opened "One person built
+      SettlementForge, and built it to be checked."; the chair's own search found no other line of that kind; ordered
+      to STRICT H 1 at 10:24 UTC (point 2 (g)).
+    - (e) At 10:30 UTC, stopping the chair's work, he typed: "So now with all of this how would you comprehensively
+      describe the sites branding style holistically?" The chair answered in chat: a DM's working manuscript, a
+      painted and theatrical frame around a plain inked sheet on which every fact has a cause; two materials, paper
+      and ink, with crisp ink rules and filled blots alone; colour by role (gold the one main action, the black blot
+      what is chosen, sepia what is quiet, the launch purple the one deliberate outsider); one title face; marks with
+      one meaning each; the pass's plain and affirmative voice; and, by its own measure, the seams still open (a
+      second serif still named in style files, unmeasured since the seventh merge, and the pages the pass has yet to
+      reach).
+  - 2. WHAT THE CHAIR READ AND RULED SINCE X-15, each by message; the orders that may stand in this record are in
+    `orders/` (point 7).
+    - (a) STRICT L 1: its part two read whole and accepted at 10:01 UTC at `4afe7ac292249e462aab085255c4292fba34fcaa`,
+      with one line re-ruled: the Cartographer plan's line on the prices' page is "For a DM running a region for
+      years.", its mark kept; the operator alert's sign-off "SettlementForge ops"; its held rows built as ruled at
+      09:41 and 09:42 UTC. ACCEPTED FOR THE NINTH MERGE at 10:07 UTC at `ea09eb3f3ac8fa4d3a9f1f648ea8f36dbec11547`.
+    - (b) COMMUNITY REPLIES 1 (security class): R1b with the maker's pin on any comment, a reply included, read whole
+      and ACCEPTED FOR THE NINTH MERGE at 10:03 UTC at `28540689af090f53fd4b9862c26eb55ae57fffc0` (its tip `3706763e`
+      adds its STATE alone); its choices 16 to 25 stand for the owner. R2 may start upon GALLERY VISITOR 1's Community
+      (10:27 UTC): Community merged plainly into its lane at `f7b4801365666850cdde842562df0a6f9c5d471c`, then R2's
+      words in a table before it builds, Top the first order. Its R2 word table APPROVED AS DRAFTED at 10:44 UTC, with
+      its two touches outside the table (the maker's mark on the comments of a page the maker owns; the unread count
+      counting the notices); R2 building, one unit, one push.
+    - (c) GALLERY VISITOR 1 (security class by guarantee): (53), Community, read whole and ACCEPTED FOR THE NINTH
+      MERGE at 10:27 UTC at `e147daec787483604f2c7bdb96d13e24a6da6124`: Community is the dossier's last main tab on a
+      listed Gallery settlement's page alone, its pages Description, Comments ("Readers say", then the comments) and
+      From the maker (the Gallery's own cards, printing no maker's name), each handed only with something to show; the
+      maker's public name with its letter circle (the picture comes with (54)) at the right end of the dark bar, only
+      where the maker chose to show a public name; "N comments" on the bar opens Community at Comments; migration 220
+      serves the one public name under that choice and nothing else, its security cases red first. One move of a pin
+      in a security file signed by the chair (a byte-equal read sets aside one name field more). Its choices 40 to 45
+      stand for the owner. (54), the maker's picture, next. (54), the maker's picture, ruled at 10:43 UTC by message
+      alone; it comes as a new migration, 223, joining with or after 222. (55), the maker's own Community tab in the
+      Library (Description, edited in place by the share panel's own editor, unchanged, and saved at once as ruled at
+      08:35 UTC; Comments, with "Readers say" where the maker picks nothing), READ WHOLE AND ACCEPTED FOR THE NINTH
+      MERGE at 10:46 UTC at `15e3d5aa06ef6cfb2560c10005b5c60c7bdf55a5`; its choices 46 to 48 stand for the owner.
+    - (d) STRICT E 2: part 7 of its table, the Compendium read against the merged site, at `04eff1238073`; its seven
+      rows and three labels built at `e572cc43`, read whole and ACCEPTED FOR THE NINTH MERGE at 10:28 UTC, with one
+      more spelling at `fbe0dee4922f7f35e94f666a5d1e821755fa1a63`. Rows 169 and 170 stay: each is a name among a set
+      named alike. Row 174, the operations' labels and descriptions in plain words, comes as a table first. Part 8,
+      that table, RULED at 10:37 UTC as drafted but two rows: row 197 is "Keep an older campaign's custom content",
+      row 201 "Makes one checked change to a piece of custom content: a new version, an archive or a restore. Earlier
+      versions are kept."; built at `562e7392ca2f69c755fbda8cb8e20c9ccc53804f`, read line by line and ACCEPTED FOR THE
+      NINTH MERGE at 10:47 UTC.
+    - (e) STRICT I 1: its second table, the Guide read against the latest changes (24 rows), ruled row by row at 10:19
+      UTC; among them: "Use the bookmark to go to any section. "Top" goes back to the tabs."; "Community / On a
+      Gallery settlement: its description, its comments and more settlements by its maker."; "To share a saved
+      settlement, open "Actions" on its page and press "Share". Once it is shared, press "Edit share" to change it.";
+      "Like / On a Gallery settlement, open "Actions" and press "Like"."; "Readers say / On a Gallery settlement, the
+      phrases its readers picked most. Signed in, you can pick one." Rows 9, 12, 14 and 23 wait for the share
+      settings' and the comments' words; row 18 is held. Phase B builds each row only once the merged tree prints
+      every word it quotes.
+    - (f) CURES LOOK 3: the notes' unit ACCEPTED FOR THE NINTH MERGE at 09:57 UTC at
+      `2636744d60a283b0bf5f832ec7a49d5b99896228`, as look work on the fast track; unit (27), signed-out Create's title
+      as its one gold button, prepared at 10:09 UTC and ordered at 10:10 UTC once its drawing was shown, with the
+      screen's words of point 1 (b); its two choices stand for the owner: at the day's cap the title stays a plain
+      heading and the cap's block stands; while forging, the button keeps its words beside the busy mark. Unit (27)'s
+      look built at `fa3b4845b04a561f340a39288f54065d40452319`, read whole with its moved tests (each follows the
+      removed controls and stays anchored) and ACCEPTED FOR THE NINTH MERGE at 10:47 UTC; the words (w1) to (w7) come
+      next, with one fault named to cure: at a phone's width the line under the title wrapped with a gap about twice
+      its own height.
+    - (g) STRICT H 1: the About page's one line, ordered at 10:24 UTC on the owner's word: "One person built
+      SettlementForge, and built it to be checked." becomes "SettlementForge is built to be checked.", the rest of its
+      paragraph as it stands; with a sweep of every printed line for any other that belittles the work, each reported
+      for the chair's ruling and none built. Built at `aba523dd57100e3ae6c6d373563a6e8d0efe03ab`, read whole (that one
+      line and its STATE) and ACCEPTED FOR THE NINTH MERGE at 10:44 UTC. Its sweep reported four lines: the retired
+      route's one frame description, ruled at 10:44 UTC to "Why you can trust SettlementForge: a world simulator built
+      to be checked.", built at `c5c8ade06b2fb76b9c2645a707bc57996de87f5b`, read whole and ACCEPTED at 10:50 UTC,
+      named in the ninth merge in place of `aba523dd`; the legal pages' draft note, a held line that stays until the
+      owner's lawyer has read those pages; two others that stay as they are.
+    - (h) SHARE MODEL 1 (security class by guarantee): the share settings' drawing shown to the owner at 09:56 UTC,
+      then its first unit ordered by message alone; that unit, S1 (migration 222 and its guarantees), read whole at
+      10:35 UTC: NOT YET ACCEPTED; one cure ordered by message alone. At 10:44 UTC, by message alone: leave on four of
+      its test fixtures with conditions, and one addition to the cure, measured first. Its second push, the cure, at
+      `bd6db1ae74`, read whole and ACCEPTED at 11:10 UTC; the 10:44 word stands as sent. Next: the fixtures and the
+      addition in one push, then its table of the share settings' words, then S2 upon cured S1 with the ninth merge
+      in.
+    - (i) TO FIX AFTERWARDS, added since X-15, none of them a security case: the doorSites walker on aboutMapping.js
+      and underDevelopmentOperations.js; negativeAssertionAnchor's NEW list; anti-vacuity Rule 2 on
+      simulationRailReadsThePage; createFirstScreen.guards (12), surveyorInterpretApplyPanel (1) and
+      createModeAsksBeforeDiscard (1), each red on its lane's base.
+    - (j) SLIPS: the chair's message to COMMUNITY REPLIES 1 at 10:03 UTC first named a full sha the chair had not
+      read; it was corrected by message at once.
+    - (k) CURES LOOK 3: unit (27)'s words (w1) to (w6) built at `6c4ca7d709` and ACCEPTED at 11:05 UTC, read whole:
+      the five source files, the copy file's three hunks and every moved assertion. The phone's line gap went with the
+      Pricing link and is accepted as cured. (w7) RULED: no count on "Forge again". ADDED, words, each pin moved with
+      its line: (w8) the count of forges left is the gate's own count (measured first: after Start over a forge spends
+      the full allowance again, so the re-forges' count can overstate what the gate allows); (w9) at the day's cap the
+      bold "Sign in" is a link that opens the sign-in pop-up, and the note "Sign in to choose any size." is not shown
+      there; (w10) the plans' teaser beneath the cap loses its two "Sign in (free)" buttons and its heading becomes
+      "Plans", nothing else of it changing; (w11) the draft's refusal at the day's limit reads "That's all for today.
+      Sign in to keep forging and to reach {sizes}."; (w12, 11:06 UTC) the made town's dark bar prints the kind and
+      "population N" in sentence case, from the same labels as the saved page's bar.
+    - (l) GALLERY VISITOR 1 (security class by guarantee): the bar's one facts line (ordered at 09:32 UTC) built at
+      `8df047d821` and ACCEPTED at 11:06 UTC, read whole; choice 49 for the owner to strike. The made town's bar went
+      to CURES LOOK 3 (w12). Next: no Notes tab on a shared page (09:35 UTC), then (54).
+    - (m) COMMUNITY REPLIES 1 (security class): R2, replies, names, the order, the pin and the pages on the page and
+      the notices in Messages, at `d2ff5d68f0`, read at 11:08 UTC: its words match the table approved at 10:44 UTC but
+      for one fallback line. NOT YET ACCEPTED: two cures, red first: the notice's link in the house's page-link form,
+      so opening it marks it read without reloading the site; the pin's fallback becomes "Comment could not be
+      pinned." or "Comment could not be unpinned.". Then pictures of the replies for the owner, as a new form.
+  - 3. THE EIGHTH MERGE, ordered at 09:45 UTC (X-15 point 4), made by FIFTH JOIN 15 with its five merges (STRICT J 1,
+    STRICT G 2, STRICT D 1, STRICT I 1, STRICT L 1), lint without errors and the build green, the copy's errors block
+    met line by line, the voice register falling from 16 rows to 11: PUSHED by FIFTH JOIN 15 at 11:08 UTC at
+    `903a632d492afbd8ad89d719c424bb52285a719e` (its last merge commit `5d9167828e5e`), read by name and ACCEPTED at
+    11:09 UTC: the five tips ordered in its history and nothing past them; the mail function's changed lines all
+    inside its templates, each as accepted; under the sign-in folder the signed lines alone; its one security run
+    (09:51 to 11:02 UTC, one worker, 2,933 of 2,936) with the join's own two cases red and no other. Its sha went to
+    CURES LOOK B 3, which merges it; the other builders take the ninth. Its pages went to the owner at 11:14 UTC, from
+    its own build: words alone moved.
+  - 4. THE NINTH MERGE, ORDERED at 10:46 UTC to FIFTH JOIN 15, to start once the eighth is pushed, each at its exact
+    sha and nothing past it, all six read and accepted: STRICT L 1 at `ea09eb3f3ac8fa4d3a9f1f648ea8f36dbec11547`;
+    COMMUNITY REPLIES 1 at `f7b4801365666850cdde842562df0a6f9c5d471c` (security class; R1b with migration 221 and its
+    cases, and GALLERY VISITOR 1's (53) merged plainly); GALLERY VISITOR 1 at
+    `15e3d5aa06ef6cfb2560c10005b5c60c7bdf55a5` (security class by guarantee; migration 220 and its cases, (53) and
+    (55)); STRICT E 2 at `562e7392ca2f69c755fbda8cb8e20c9ccc53804f`; CURES LOOK 3 at
+    `fa3b4845b04a561f340a39288f54065d40452319` (the notes and unit (27)'s look); STRICT H 1 at
+    `c5c8ade06b2fb76b9c2645a707bc57996de87f5b` (named at 10:50 UTC in place of `aba523dd`). At 10:49 UTC the merger
+    was let prepare the ninth in a separate worktree upon the eighth's own commit while the eighth's run ends; nothing
+    of the ninth is pushed, and its run does not start, before the eighth is pushed. Meetings named in advance: the
+    copy file line by line, the voice register only falling, the Compendium's generated file regenerated and never
+    merged by hand, and the migrations ending at 221. Not in it: SHARE MODEL 1, whose first unit was under its cure.
+    STARTED at 11:09 UTC by the chair's word, upon the eighth's push. The tips pushed since the ninth's order
+    (COMMUNITY REPLIES 1 `d2ff5d68f0`, GALLERY VISITOR 1 `8df047d821`, CURES LOOK 3 `6c4ca7d709`) wait for the tenth.
+  - 5. SEATED SINCE X-15: CURES LOOK B 3 at 10:56 UTC, successor of CURES LOOK B 2 on `lane/cures-look-b-2026-12-16`
+    at `462dffc4236fbbe1ac3f372524ce92fc53517cb9`. WHY: the chair photographed every smaller page of the seventh
+    merge, signed out, at 1440 and 390, and found four outside the house look: the sign-in pop-up with its three
+    pages, the purchase's result page, the DM Screen with no settlement open, and three lines of What this is under
+    the words' floor. Its units: (57), (58) and (59) on the fast track; (56), the sign-in family's look, a RULED
+    EXCEPTION to the fast track's freeze of the sign-in pop-up, look alone (no word, no element, name, role, handler
+    or order changes; the human check and every sign-in path as they are), its pictures first as the owner's drawing,
+    its diff read whole before it joins. WORKING: FIFTH JOIN 15 (the ninth merge, started at 11:09 UTC); GALLERY
+    VISITOR 1 (no Notes tab on a shared page, then (54)); COMMUNITY REPLIES 1 (R2's two cures and its pictures); SHARE
+    MODEL 1 (its fixtures and the addition, then its word table); CURES LOOK 3 ((w8) to (w12)); CURES LOOK B 3 (the
+    eighth merged, then (57) to (59), then (56)). Holding, accepted for the ninth merge: STRICT L 1 and STRICT H 1.
+    Holding for Phase B after the ninth merge: STRICT I 1 and STRICT E 2. Idle, their work in the eighth merge: STRICT
+    D 1, STRICT G 2 and STRICT J 1.
+  - 6. THE TIPS, each read by name:
+
+| seat | lane | tip read by name at 11:14 UTC |
+|---|---|---|
+| FIFTH JOIN 15 (the eighth merge, pushed and accepted; the ninth started at 11:09 UTC) | `lane/fifth-join-2026-12-13` | `903a632d492afbd8ad89d719c424bb52285a719e` |
+| GALLERY VISITOR 1 (security class by guarantee; (53) and (55) in the ninth merge; the bar's facts line accepted; no Notes on a shared page, then (54)) | `lane/gallery-visitor-2026-12-15` | `8df047d82137025ed853206eea3769d4bf52040a` |
+| COMMUNITY REPLIES 1 (security class; R1b in the ninth merge; R2 read, two cures and its pictures ordered) | `lane/community-replies-2026-12-16` | `d2ff5d68f01fdc20c9d758f7595ed056dfedf727` |
+| SHARE MODEL 1 (security class by guarantee; S1's cure accepted; its fixtures and the addition next) | `lane/share-model-2026-12-16` | `bd6db1ae74a604d26d100893b87eb01ffef55aaa` |
+| STRICT L 1 (the mails; accepted for the ninth merge) | `lane/strict-l-2026-12-16` | `ea09eb3f3ac8fa4d3a9f1f648ea8f36dbec11547` |
+| CURES LOOK 3 (the notes and signed-out Create's look in the ninth merge; its words accepted; (w8) to (w12) next) | `lane/cures-look-2026-12-16` | `6c4ca7d70966f6de0765c8bd5d084dd0aa9bf0db` |
+| STRICT E 2 (the Compendium; parts 7 and 8 accepted for the ninth merge; Phase B after it) | `lane/strict-e-2026-12-16` | `562e7392ca2f69c755fbda8cb8e20c9ccc53804f` |
+| STRICT I 1 (the Guide; its table ruled, Phase B after the ninth merge) | `lane/strict-i-2026-12-16` | `2da0ff78facb4d7c93f6526a46ad66acc8727a09` |
+| STRICT H 1 (About; its two lines accepted for the ninth merge; done) | `lane/strict-h-2026-12-16` | `5ead334a4e89f7968787155826947154a78849eb` |
+| STRICT D 1 (the Gallery's words; in the eighth) | `lane/strict-d-2026-12-16` | `eef5604af2b63beb4934c549eebf706260713bf4` |
+| STRICT G 2 (the Account and the sign-in; security class; in the eighth) | `lane/strict-g-2026-12-16` | `a5a35c3b69fd9ce604acbaf7ee08d9265f5aac74` |
+| STRICT J 1 (the shell; in the eighth) | `lane/strict-j-2026-12-16` | `c263309d1082c4e15c6030364dee242b47e38b5a` |
+| STRICT C 1 (Create; in the seventh at 5d3c48b4) | `lane/strict-c-2026-12-16` | `5d3c48b4e40be31a1b42b6172c62d74658b67c9f` |
+| STRICT K 1 (in the seventh at d4f5dad7) | `lane/strict-k-2026-12-16` | `d4f5dad77638401b7b38a5b2ea0dd2a97c60da57` |
+| STRICT F 1 (the Library; in the seventh at dff3331c) | `lane/strict-f-2026-12-16` | `dff3331cc7fedb9d62e665eb18b2e9653a94a417` |
+| CURES LOOK B 3 (seated 10:56 UTC, successor of B 2 at 462dffc4; the pages outside the house look; (57) to (59) pushed, to be read; (56) next) | `lane/cures-look-b-2026-12-16` | `a2d03dad5953519d861ecc119ad21b954cc0d6fd` |
+
+  - 7. ORDERS FILED SINCE X-15, letter for letter: `ORDER-0956-CURES-LOOK-3.txt`, `ORDER-1001-STRICT-L-1.txt`,
+    `ORDER-1006-STRICT-L-1.txt`, `ORDER-1008-CURES-LOOK-3.txt`, `ORDER-1008-STRICT-E-2.txt`,
+    `ORDER-1008-STRICT-I-1.txt`, `ORDER-1010-CURES-LOOK-3.txt`, `ORDER-1014-STRICT-E-2.txt`,
+    `ORDER-1018-CURES-LOOK-3.txt`, `ORDER-1018-STRICT-I-1.txt`, `ORDER-1024-STRICT-H-1.txt`,
+    `ORDER-1026-COMMUNITY-REPLIES-1.txt`, `ORDER-1028-STRICT-E-2.txt`, `ORDER-1036-STRICT-E-2.txt`,
+    `ORDER-1044-COMMUNITY-REPLIES-1.txt`, `ORDER-1044-STRICT-H-1.txt`, `ORDER-1047-CURES-LOOK-3.txt`,
+    `ORDER-1047-FIFTH-JOIN-15.txt`, `ORDER-1047-STRICT-E-2.txt`, `ORDER-1049-FIFTH-JOIN-15.txt`,
+    `ORDER-1050-FIFTH-JOIN-15.txt`, `ORDER-1050-STRICT-H-1.txt`, `ORDER-1105-CURES-LOOK-3.txt`,
+    `ORDER-1106-CURES-LOOK-3.txt`, `ORDER-1108-COMMUNITY-REPLIES-1.txt`, `ORDER-1108-CURES-LOOK-B-3.txt`,
+    `ORDER-1108-FIFTH-JOIN-15.txt`. The rulings on the Account, on the sign-in's family, on the purchase, on held
+    rows, on security-class acceptances, on the visitor page's guarantee and on the share model are by message alone
+    and stand in no pushed file.
+  - 8. WHAT IS OWED: (1) THE EIGHTH MERGE: done (point 3). (2) READ WHOLE BEFORE JOINING: GALLERY VISITOR 1's shared
+    page without Notes and its (54); SHARE MODEL 1's fixtures and addition; CURES LOOK 3's (w8) to (w12); COMMUNITY
+    REPLIES 1's R2 cures and its pictures; CURES LOOK B 3's (57) to (59), then (56) with its pictures first. (3) THE
+    NINTH MERGE of point 4: read by name once pushed, its sha to every builder working, its pages to the owner. (4)
+    THE WORDS NEXT: SHARE MODEL 1's table of the share settings' words; STRICT E 2's Phase B; STRICT I 1's Phase B (B1
+    after the ninth merge; B2 after the share settings' and the comments' words are ruled and merged). (5) THE OWNER'S
+    LIST, in order: the lawyer's reading; migrations 195 if not applied, 218, 219, 220, 221 and 222 by his hands
+    before the deploy, then the comment likes' switch turned on; the deploy of hosted functions (the mails' new words
+    go live only then); last, PR 75. (6) The week's meter: the owner told at 93, every builder stopped at 97; the
+    engine items of N-145 after it resets.

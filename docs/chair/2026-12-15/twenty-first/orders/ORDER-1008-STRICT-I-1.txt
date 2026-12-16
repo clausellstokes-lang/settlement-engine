@@ -1,0 +1,40 @@
+ORDER BY MESSAGE TO STRICT I 1, AS SENT at 10:08 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter, but for one word: the owner's name for the product whose writing is studied is written [the maker]'s, as the message itself orders for the record. Two characters outside ASCII (the fold marks) are written here as their code points in
+brackets.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT I 1, 10:09 UTC on 2026-12-16. A NEW UNIT FOR THE GUIDE, ON
+THE OWNER'S WORD OF ABOUT 10:07 UTC: "You also should update guide now and the compendium keeping to [the maker]'s rules
+with all of our latest changes". (In the record write "[the maker]'s rules".)
+
+PHASE A, NOW: A TABLE, NO SOURCE CHANGE. Read the Guide whole against the eighth merge's tree
+(lane/fifth-join-2026-12-13 once it moves past 828f1782; until then 828f1782) and against the owner's rulings below,
+and list every Guide line that our changes make WRONG, MISSING or STALE: old beside new, each new line by the same
+rules as your first pass, each with the control or page it names. Changes to weigh (some are built and merged, some
+are ruled and still being built; mark each row MERGED or COMING):
+1. Create, signed out: the title "Forge a settlement" becomes the one gold button; the size control and "Forge a town"
+   leave that state (ruled 10:07; COMING). Your first-steps line and the guide controls' quote of the forge move with
+   it.
+2. Create, signed in: "Forge a {tier}" and "Designer mode" on one row; the line "Set the details yourself." gone.
+3. A settlement's page: the bookmark (Top, the section links, Actions; Top and Actions fold, open [U+25BE], folded
+   [U+25B4]); Actions holds Save to library, Share, and once shared Edit share; the main tabs in a three-sided box,
+   the chosen sub tab a black blot; the War and Faith tabs hidden; Crisis drawn like the rest; Rumors not purple.
+4. The Library in the new look, its "New settlement" and "Sign in" buttons gone.
+5. The Gallery: listings two across with no boxes; Like (an outline thumbs-up, the net count only); no "Forge your
+   own"; no living-world figure; the reader-voted phrases ("Readers say"); the card's Summary.
+6. A listed settlement's page: the cover painting is the page's background; the dark bar carries shared, views, and
+   the maker's name and picture when the maker consents; Actions holds Import, Like, Report; the last main tab is
+   Community: Description, Comments, From the maker (empty ones hidden); comments sort Top or Newest, the maker pins
+   one comment or reply, one level of replies with @names, likes on comments, notices in Messages.
+7. Sharing: one Share panel, Edit share once shared; Public or Private link, one at a time; Summary (160 characters,
+   on the card) and Description (up to 4,000, in Community); switching never deletes comments or likes.
+8. Notes: Campaign Context up to 4,000 characters, DM Notes up to 100,000, the fields grow with their text; a shared
+   page shows no Notes tab (a Chronicle tab only when it has entries).
+9. The Account: model preferences under Data.
+10. Every button an ink blot; one hover sign on every link and button.
+HELD: any Guide line of the five held kinds, above all one that says what a shared or private page shows, withholds or
+protects, or anything about money, goes in the table MARKED HELD and is built only after I rule that very line. Say
+nothing of how anything is protected.
+
+PHASE B, LATER: build only on my word, after the merges that hold the controls the new lines name, so the guide
+controls' check stays honest. Send me the table when done. Say in your next line that you hold this message.

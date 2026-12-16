@@ -1,0 +1,37 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 10:47 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 10:46 UTC on 2026-12-16. THE NINTH MERGE, ordered
+now, to start only once the eighth is pushed and you have sent me its sha. Upon the eighth's tip, merge in this order,
+each at its exact sha and nothing past it. All six are read and accepted.
+- a. strict-l-2026-12-16 at `ea09eb3f3ac8fa4d3a9f1f648ea8f36dbec11547` (the mails' words, part two, and the plans'
+  page). It touches one guarded file, supabase/functions/send-email/index.ts, and only the words of its TEMPLATES;
+  that is SIGNED.
+- b. community-replies-2026-12-16 at `f7b4801365666850cdde842562df0a6f9c5d471c` (SECURITY CLASS, read whole: R1b with
+  migration 221, and GALLERY VISITOR 1 at e147daec merged plainly).
+- c. gallery-visitor-2026-12-15 at `15e3d5aa06ef6cfb2560c10005b5c60c7bdf55a5` (SECURITY CLASS, read whole: (53) with
+  migration 220 and its new security cases; the hiddenPowerAnyCase change is SIGNED; (55) the maker's Community tab in
+  the Library). It shares e147daec with b.
+- d. strict-e-2026-12-16 at `562e7392ca2f69c755fbda8cb8e20c9ccc53804f` (the Compendium's words, parts 7 and 8).
+- e. cures-look-2026-12-16 at `fa3b4845b04a561f340a39288f54065d40452319` (the notes unit and unit (27), signed-out
+  Create's title as the one gold button).
+- f. strict-h-2026-12-16 at `aba523dd57100e3ae6c6d373563a6e8d0efe03ab` (the About line), or a later sha of that branch
+  if I name one before you start.
+
+MEETINGS NAMED IN ADVANCE:
+(1) src/copy/en.js: take each clashing line from the side that changed it against the merge base. If two sides changed
+   the same line, stop and send me both.
+(2) tests/lint/appVoice.register.json: an entry stays only while its text is still printed in the merged tree; the
+   register only falls. Say the count after.
+(3) src/domain/compendium/generated/compendiumData.generated.js: never merged by hand. Regenerate it with
+   scripts/generate-compendium-data.mjs from the merged sources, and say that the regenerated file equals the
+   committed one.
+(4) Migrations: the merged tree holds 220 and 221 and nothing past 221.
+
+NOT IN IT: share-model (its first unit is under a cure); anything past the six shas above.
+Then run lint, the build, and the one security run with one worker on the merged tree before the push. I expect only
+the join's own two cases red, and the new cases of b and c green. A security case that is green in the join and red on
+the merged tree stops the merge, and no such tree is pushed anywhere. Reds outside tests/security go on TO FIX
+AFTERWARDS. Push by the explicit refspec. Write STATE with each meeting, and send me one line with the sha.
+Say in your next line that you hold this message.

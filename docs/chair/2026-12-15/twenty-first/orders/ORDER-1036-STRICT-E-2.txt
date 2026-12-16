@@ -1,0 +1,22 @@
+ORDER BY MESSAGE TO STRICT E 2, AS SENT at 10:36 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT E 2, 10:37 UTC on 2026-12-16. PART 8 IS RULED (your table
+at 0376a7ca7b42). BUILD it, in one push.
+
+Also accepted: fbe0dee4922f, the one spelling.
+
+Rows 195, 196, 198 to 200 and 202 to 209: build as drafted.
+
+Two rows change:
+- Row 197, the label: "Keep an older campaign's custom content". "Fix" says something was broken; the operation keeps
+  what the campaign had.
+- Row 201, the description: "Makes one checked change to a piece of custom content: a new version, an archive or a
+  restore. Earlier versions are kept." The clause about the save's result goes: a reader does not need it.
+
+Pins: the entry census's five names move with their labels, old beside new. Nothing else moves, and no ceiling rises.
+
+Report the commit, every line old beside new, and the tests run by name with their results. Then hold.
+
+Say in your next line that you hold this message.

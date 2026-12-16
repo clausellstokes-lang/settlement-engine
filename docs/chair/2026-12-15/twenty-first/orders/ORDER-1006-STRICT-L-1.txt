@@ -1,0 +1,9 @@
+ORDER BY MESSAGE TO STRICT L 1, AS SENT at 10:06 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT L 1, 10:07 UTC on 2026-12-16. ACCEPTED FOR THE NINTH
+MERGE: your tip ea09eb3f3ac8fa4d3a9f1f648ea8f36dbec11547, read line by line. The held rows at 99c1e1cd are as I ruled
+them at 09:41 and 09:42, and both copies of each mail add the same lines. Cartographer's line and the ops alert's
+sign-off at ea09eb3f are as re-ruled at 10:01. Every moved pin only follows a ruled line. HOLD now: build nothing more
+unless I message you. Say in your next line that you hold this message.

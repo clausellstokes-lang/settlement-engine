@@ -1,0 +1,31 @@
+ORDER BY MESSAGE TO STRICT H 1, AS SENT at 10:24 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT H 1, 10:25 UTC on 2026-12-16. ONE LINE ON THE ABOUT PAGE,
+ON THE OWNER'S WORD.
+
+His words, 10:21 UTC: "There was one line somewhere in I think the about or guide or somewhere where we basically
+claim this whole work is a bus factor of one. Remove that. I only want affirmative declarations on the site nothing
+that belittles us."
+
+THE CHANGE (ruled): `src/components/howto/AboutManifesto.jsx` line 267, in the band "Check every cause". The sentence
+"One person built SettlementForge, and built it to be checked." becomes "SettlementForge is built to be checked." The
+rest of that paragraph stays word for word (the Compendium link, the Feedback & support and email support sentence,
+the pricing-page sentence).
+
+BASE: your own tip 677813e99475b3fc69af426cb2ab93461797d1f4. The line is the same there and on the seventh merge
+828f1782537257e76503406fe31445884ffd9e7e.
+
+PINS: I find no test that quotes the sentence. Any pin, register, census or snapshot that reads it moves with it,
+listed by file and case. No other pin moves, no ceiling rises, no test is skipped or weakened.
+
+A SWEEP, REPORT ONLY: read every printed line of the site (src, the copy files, the mails) for any other line that
+belittles the work: a lone maker, an apology, "small", "hobby", "beta", "rough", "experimental", "no guarantee", or
+the like. List each by file, line and words for my ruling; build none of them. The Terms line "It is held by one
+person, permanently" is about a Founder chair's transfer, is Terms text (a held kind) and stays: do not list it.
+
+Push once. Report the commit, old beside new, the pins moved, and the tests run by name with their results. Then hold.
+This goes into the ninth merge.
+
+Say in your next line that you hold this message.

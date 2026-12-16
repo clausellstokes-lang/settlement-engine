@@ -1,0 +1,8 @@
+ORDER BY MESSAGE TO STRICT E 2, AS SENT at 10:47 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT E 2, 10:47 UTC on 2026-12-16. ACCEPTED: part 8 at
+562e7392ca2f69c755fbda8cb8e20c9ccc53804f, read line by line, built as ruled (rows 197 and 201 exactly, the census and
+grammar counts moved with their lines). It is named in the ninth merge. Hold now; your Phase B order follows the
+ninth's sha. Say in your next line that you hold this message.

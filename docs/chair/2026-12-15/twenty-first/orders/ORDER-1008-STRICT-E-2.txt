@@ -1,0 +1,27 @@
+ORDER BY MESSAGE TO STRICT E 2, AS SENT at 10:08 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter, but for one word: the owner's name for the product whose writing is studied is written [the maker]'s, as the message itself orders for the record.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT E 2, 10:09 UTC on 2026-12-16. A NEW UNIT FOR THE
+COMPENDIUM, ON THE OWNER'S WORD OF ABOUT 10:07 UTC: "You also should update guide now and the compendium keeping to
+[the maker]'s rules with all of our latest changes". (In the record write "[the maker]'s rules".)
+
+PHASE A, NOW: A TABLE, NO SOURCE CHANGE. Read the Compendium whole against the eighth merge's tree
+(lane/fifth-join-2026-12-13 once it moves past 828f1782; until then 828f1782) and list every Compendium line that our
+changes make WRONG, MISSING or STALE: old beside new, each new line by the same rules as your first pass, marked
+MERGED or COMING. The changes most likely to touch it:
+1. The War and Faith tabs of a settlement's page are hidden (not ready): an entry that sends a reader to those tabs,
+   or says a settlement shows them, is stale.
+2. Rumors are being reworked (domestic rumors); Rumors is no longer purple. Describe nothing not yet built.
+3. Crisis is drawn like the rest of the page.
+4. The Gallery's living-world figure is gone; Like (thumbs-up, net count) replaces votes; reader-voted phrases
+   ("Readers say") replace the maker's own tags.
+5. A listed settlement's page has a last main tab, Community (Description, Comments, From the maker).
+6. Sharing: Public or Private link, one at a time; Summary and Description.
+7. Notes grow with their text (Campaign Context 4,000 characters, DM Notes 100,000); a shared page shows no Notes tab.
+Anything else in the Compendium that the merged site no longer matches, find it and list it.
+HELD: any line of the five held kinds, above all one that says what a shared or private page shows, withholds or
+protects, or anything about money, goes in the table MARKED HELD and is built only after I rule that very line.
+
+PHASE B, LATER: build only on my word, after the merges that hold what the new lines name. Send me the table when
+done. Say in your next line that you hold this message.

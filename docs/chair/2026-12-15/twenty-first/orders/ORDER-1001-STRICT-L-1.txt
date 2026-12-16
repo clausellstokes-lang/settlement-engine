@@ -1,0 +1,33 @@
+ORDER BY MESSAGE TO STRICT L 1, AS SENT at 10:01 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT L 1, 10:01 UTC on 2026-12-16. I HOLD YOUR 09:54 MESSAGE
+(4afe7ac2). FIVE WORDS.
+
+(1) PART TWO IS ACCEPTED at 4afe7ac292249e462aab085255c4292fba34fcaa, with one line re-ruled below. P5's subtitle and
+   its mark are gone as ruled. CONFIRMED: the door-site row for PricingPage.jsx goes, since the file no longer mounts
+   a mark. pricingP9's anchor ceiling going from 8 to 7 is a lowering and stands.
+
+(2) RE-RULED, THE CARTOGRAPHER LINE (variant tagline, en.js pricing.variant.tiers.cartographer.tagline, and its
+   CLOSED_LINES key in closedLines.js, which stays D1). You named the fault yourself: it repeats the Wanderer button
+   beside it, and the line above already says every plan forges settlements the same way. New line, parallel to
+   Wanderer's "For a DM trying it out.":
+"For a DM running a region for years."
+It keeps its Under development mark. Move pricingP9's tagline pin with it.
+
+(3) THE OPS ALERT'S SIGN-OFF: its last line loses the long dash in both copies and reads "SettlementForge ops". The
+   key-parity case must still be green.
+
+(4) MY RULING OF 09:41 ON THE 17 HELD ROWS, AND MY 09:42 RE-RULING OF ROW 32, STAND. Your 09:54 message still lists
+   those rows as held, so they may have crossed with it. Build them next, with (2) and (3), in one unit. Row 32 reads:
+   "Without an account, you can forge {capTotal} times a day. Today you have forged {capUsed} times." SIGNED: the pins
+   on rows 4, 19, 22 and 26, and any other pin that only follows a ruled line, move with their lines. No other pin
+   moves, and no ceiling rises.
+
+(5) TO FIX AFTERWARDS, taken onto my list: the doorSites walker's red on aboutMapping.js and
+   underDevelopmentOperations.js (red on the base too), negativeAssertionAnchor's NEW list, and anti-vacuity Rule 2 on
+   simulationRailReadsThePage. validate:packets is already on it.
+
+Push when built, then report: each row's old and new line, the pins moved, and the suite's result. Say in your next
+line that you hold this message.

@@ -1,0 +1,12 @@
+ORDER BY MESSAGE TO STRICT H 1, AS SENT at 10:44 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT H 1, 10:44 UTC on 2026-12-16. ACCEPTED, AND ONE LINE MORE.
+(a) ACCEPTED: aba523dd57100e3ae6c6d373563a6e8d0efe03ab goes into the ninth merge.
+(b) RULED, build it, one push: in `src/lib/seo.js` line 90, the `howto` description becomes exactly "Why you can trust
+   SettlementForge: a world simulator built to be checked." Nothing else in the file changes. Say the sha.
+(c) The legal pages' draft note (`LegalPage.jsx` 72-74) stays as it is until the owner's lawyer has read those pages.
+   It is a held line; it is not built.
+(d) `LayersPanel.jsx` 281 and `en.js` 445 stay as they are.
+Say in your next line that you hold this message.

@@ -1,0 +1,29 @@
+ORDER BY MESSAGE TO CURES LOOK 3, AS SENT at 10:08 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 3, 10:09 UTC on 2026-12-16. A NEW UNIT, ON THE OWNER'S
+WORD OF ABOUT 10:07 UTC. PREPARE NOW, BUILD ONLY ON MY WORD "BUILD" (he sees its drawing first; I make the drawing
+myself).
+
+His words, letter for letter: "Actually for anonymous users, remove both buttons if town and forge a town. Turn that
+larger title with its font "Forge a settlement"into a larger button with gold ink button.  It's still just a town with
+all random but it simplifies everything for that state"
+
+THE UNIT (27), Create's first screen for a visitor who is NOT signed in (HomeHero as WizardEmptyState mounts it when
+the mode picker is not shown):
+(a) The size control ("Town" on its black blot) and the gold "Forge a town" button leave this state.
+(b) The title "Forge a settlement" becomes the screen's one button: the same words, in the title's own face and about
+   its size, drawn as the product's gold ink blot (the forge's own gold, the blot primitive the other buttons use; no
+   new colour). It keeps a heading for assistive technology: the heading holds the button, or the heading stays and is
+   hidden from sight while the button stands in its place, as you judge it cleanest.
+(c) Its press is exactly the removed "Forge a town" button's act: a town, everything random, the same limits and the
+   same counter. No new path.
+(d) A signed-in visitor's screen is unchanged: the sizes, "Forge a {tier}" and "Designer mode" on one row.
+(e) Its hover sign is the one every button has.
+Choices you make: list them, for striking. The Guide's quote of the forge ("Forge a town" in GUIDE_CONTROLS and its
+first steps) is NOT yours: STRICT I 1 carries it. If a guard test pins the removed controls for a signed-out visitor,
+move it with the change, listed.
+
+Now: read HomeHero.jsx and every test that renders it signed out, and tell me in one short reply where (b) lands in
+the code and which tests move. Then wait for "BUILD". Say in your next line that you hold this message.

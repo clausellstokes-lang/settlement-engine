@@ -1,0 +1,30 @@
+ORDER BY MESSAGE TO STRICT E 2, AS SENT at 10:28 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT E 2, 10:28 UTC on 2026-12-16. PART 7's BUILD IS ACCEPTED,
+at e572cc43e2 on lane/strict-e-2026-12-16, for the ninth merge. It carries the seven rows, the three labels and the
+census names. No other pin moved and no ceiling rose.
+
+TO FIX AFTERWARDS, as you reported them:
+- createFirstScreen.guards (12)
+- surveyorInterpretApplyPanel (1)
+- createModeAsksBeforeDiscard (1)
+- wizardBackOrigin (1)
+
+RULED, YOUR FLAG: in operationRegistry.js, in the description of the power's rename, "any neighbouring settlement"
+becomes "any neighboring settlement". Build it now in one push and report it.
+
+RULED, ROWS 169 AND 170: they STAY.
+- "The peace engine" stands among its siblings' names: The naval layer, The corruption web, The provenance ledger.
+- "Full Simulation" is one of seven presets named in the same case, and the campaign's gate lines quote it by name.
+- One of either set renamed alone would break the set. No draft goes to another owner.
+
+RULED, ROW 174: rewrite the five labels and the ten descriptions in plain words, at their source.
+- None of the code's own terms stays: "durable command boundary", "immutable", "projection", "pointer", "the store",
+  "compare-and-swap", "legacy", "outbox".
+- Each still says what the operation does, proved from the code.
+- First, write part 8 of your table: old beside new, where each line prints (the Compendium, the Surveyor's cards and
+  lists), and the pins that read it. Push the table alone, then hold for my ruling. Build only after my ruling.
+
+Say in your next line that you hold this message.
