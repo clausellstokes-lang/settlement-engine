@@ -37,6 +37,10 @@ function installMatchMedia(matches) {
 }
 async function loadOutput() {
   vi.resetModules();
+  // The veil's module evaluated whole before the page mounts (CURES REDS 2, unit 4): the World group's press loads several
+  // lazy tabs at once, and under the unit runner a second import of a module still evaluating for the first reads its
+  // exports half made (`VEIL_MODES` undefined in ManageGallery.jsx). A bundle evaluates it once; so does this harness now.
+  await import('../../src/domain/display/galleryVeil.js');
   return (await import('../../src/components/OutputContainer.jsx')).default;
 }
 const crisisTown = () => generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] }, null, { seed: 'crisis-tab-pair', customContent: {} });

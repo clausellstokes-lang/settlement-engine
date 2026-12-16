@@ -50,11 +50,13 @@ describe('the account\'s "Sign out" is a quiet control as wide as its words, in 
     const out = screen.getByRole('button', { name: 'Sign out' });
     expect(out.textContent.trim()).toBe('Sign out');
     expect(out.style.width, 'as wide as its words, not the page').not.toBe('100%');
-    expect(out.style.getPropertyValue('--sf-btn-bg'), 'the instrument\'s own paper').toBe('var(--oc-btn-fill)');
+    // RE-AIMED (CURES REDS 2, unit 4): LOOK BUTTONS 1 U3 draws the shared Button's quiet face as the sepia ink blot (the
+    // owner's words of 2026-12-15, "ink blotches that also act as organic button throughout"); still no red, no bar.
+    expect(out.style.getPropertyValue('--sf-btn-bg'), 'the quiet face\'s sepia ink').toBe('var(--oc-btn-blotsepia)');
     expect(out.style.getPropertyValue('--sf-btn-bg'), 'not the deletion\'s ground').not.toBe(asDrawn(RED_BG));
     expect(out.style.color, 'not the deletion\'s red').not.toBe(asDrawn(RED));
-    expect(out.style.color, 'the plain ink').toBe('var(--oc-btn-ink)');
-    expect(out.style.border, 'the instrument\'s hairline, not the red edge').toContain('var(--oc-btn-border)');
+    expect(out.style.color, 'the sepia ink\'s words').toBe('var(--oc-btn-blotsepiaink)');
+    expect(out.style.border, 'the sepia ink\'s edge, not the red edge').toContain('var(--oc-btn-blotsepia)');
     const panel = screen.getByRole('region', { name: 'Profile' });
     expect(panel.compareDocumentPosition(out) & Node.DOCUMENT_POSITION_FOLLOWING, 'at the page\'s foot, after the panel').toBeTruthy();
     fireEvent.click(out);

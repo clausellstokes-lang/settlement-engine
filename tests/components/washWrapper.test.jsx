@@ -130,8 +130,9 @@ describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
     // not name, so it is this row's example of today's ground.
     ['compendium', '/compendium/custom', ['parchment-bg', 'page-painted', 'scrim-dark'], { section: 'custom' }],
     // was signin (SITE-PAGE SIGNIN 2 lists it, 2026-12-08); moved, as the recipe's step 7 says, to a view no lane lists:
-    // the generation flow, which never takes the wash.
-    ['generate', '/create', ['parchment-bg', 'page-bg']],
+    // the generation flow; and moved again (CURES REDS 2, unit 4), the merges having put every page of Create on the wash
+    // (VIEW_GROUNDS `generate`, its four pages): the DM Screen, which no lane lists.
+    ['screen', '/screen', ['parchment-bg', 'page-bg']],
   ]) {
     for (const isMobile of [false, true]) {
       test(`${view} (${isMobile ? 'phone' : 'desk'}): no wash class, no wash attribute, main keeps its padding`, () => {

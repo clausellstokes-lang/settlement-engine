@@ -1,4 +1,11 @@
-# CURES REDS 1: STATE (kept current at every push)
+# CURES REDS: STATE (kept current at every push; CURES REDS 1, then CURES REDS 2)
+
+CURES REDS 2 (session_019yED1Pi21ErhuExct7ku4g) succeeded CURES REDS 1 by the chair's seating message of 2026-12-16, at the
+lane's tip `5eab98c7db3e7fb54a72feb395b308bba8d8b209`, read by name and equal; its start file is CURES REDS 1's, with
+`prompts/START-SUCCESSOR.txt` (sha256 matched). The chair's words since CURES REDS 1's seating: units 1 to 3 ACCEPTED; unit 4's
+first part ACCEPTED, the fold pair ruled as the kit draws it (open the down triangle, folded the up one); the editor halo's A2a
+and A2b SIGNED BY THE CHAIR on a condition (below); `bookmarks-one-spot` (2) and the three `dossier-ground` cases stay under TO
+FIX AFTERWARDS; the share flag's first read stays named and left.
 
 Seat: CURES REDS 1, a builder of the TWENTY-FIRST chair (session_019yED1Q88q87QZZumdG6rAK). Session:
 session_019yED1Se5hWiEwowuEKJDvj. Seated 2026-12-16 at about 00:58 UTC by message (no start file on the record yet;
@@ -112,16 +119,67 @@ the hand-edited mark in the facts); `lookPanelsFoldMarks` the faith's fold (no c
 test's mock); `lookPatternGuard` x2; `lookSiteHome` 1; `lookSiteHomePopulation` 1; `lookSiteSignOut` 1; `arrowHeader` (unit) 1 and
 `washWrapper` x2 (Create now on the wash: the cases pin Create on today's ground). Lint is green at every push (the hook).
 
+### UNIT 4, SECOND PART (CURES REDS 2). BUILT
+
+Run first on the tip `5eab98c7`, the twelve files by name: the same 20 reds as the base figures. Then:
+
+| case | cause | what was done |
+|---|---|---|
+| `editorHalo` A2a, A2b | the two OPENED sheet captures predate LOOK PANELS 6 (`b79df9b67`) and 7 (`6e3a262eb`) | RE-RECORDED by the chair's signing: the token diff of stored against drawn, below, holds LOOK PANELS' lines and no other; the closed captures and the button's stored corner untouched |
+| `lookPanelsPageHead` x3, edit mode | T-51 point 1 (i) (DRAFT ACTIONS 6 unit 2b) draws the head strip in neither mode | RE-AIMED: edit mode draws no strip and no way back of its own and never leaves by itself; the strip's words ("Saved", "Raw", "Edited · 2") read in the dark bar's line of facts, where DRAFT ACTIONS 4 and 5 put them |
+| `lookPanelsPageHead`, the bar's edited mark | DRAFT ACTIONS 4 unit 3 named the bar's prop `editedCount` | RE-AIMED to the prop's name |
+| `lookPanelsFoldMarks`, the faith's fold | LOOK WORLD B 1 rebuilt Faith in the kit: the fold is the kit's small fold, its mark drawn by the sheet | RE-AIMED: the small fold's pair read from the sheet equals the section heads' pair; no mark printed in its words; folded at rest, open after its press |
+| `lookPanelsEditStack`, the polish | FRAME WORDS 1 renamed the verb "Narrate with AI" (ruled words) | RE-AIMED to the ruled words (N-96 (a)) |
+| `lookSiteGallery`, the filter's chips | the merges joined SITE-PAGE GALLERY's filter (device 9: folds of tick boxes, no chips, no count pill), kept by the joining (X-7 point 5 (a)) | RE-AIMED: the chosen value told by its tick; no fill, pill, shadow or rounded box; a press toggles; the fold holding a chosen value open |
+| `lookChromeIndexTabs` (4) x3 | the World group's press loads several lazy tabs at once; under the unit runner a second import of a module still evaluating reads it half made (`VEIL_MODES` undefined in `ManageGallery.jsx`); no import cycle exists (traced) | THE HARNESS loads `galleryVeil.js` whole before the page mounts, as a bundle does; no assertion moved |
+| `lookSiteHomePopulation` | the merge took the landing lane's square label over LOOK SITE 4's plain one | CURED IN THE PAGE (`home/LandingArtifacts.jsx`): LOOK SITE 4's plain capitals label restored, at 14 px (the landing's own floor, `homeLanding` "nothing under 14 px", which the 11 px form would break) |
+| `lookSiteSignOut` | LOOK BUTTONS 1 U3 draws the quiet face as the sepia ink blot (the owner's words of 2026-12-15) | RE-AIMED to the sepia blot's ink, words and edge; still no red and no bar |
+| `lookSiteHome`, every head prints | SITE-PAGE LANDING prints a two-sentence head one sentence a line | RE-AIMED: each head's words read whole from the level-2 headings |
+| `arrowHeader` (f), main reserves the hang | the made settlement stands on the dossier's wash (VIEW_GROUNDS `generate.settlement`) | RE-AIMED to the DM Screen, a view no lane lists, on today's ground |
+| `washWrapper` generate x2 | every page of Create stands on the wash | RE-AIMED by the file's own recipe (step 7) to the DM Screen, a view no lane lists; its classes measured |
+
+THE A2 PROOF (the chair's condition): the stored opened capture against the drawn sheet, split at each `; ` and each tag, for
+each of the gallery's and the library's sheet, the same six differences and no other: the sheet's top edge (a colour and two
+8 px corners out, the root's hairline in); the sheet's shadow out; the head's rule, band and two corners out, the root's
+hairline in; the title's ink, the close's ink and the glyph's ink each a root ink; the glyph "×" the word "Close". The first
+five are LOOK PANELS 6 (`b79df9b67`), the last LOOK PANELS 7 (`6e3a262eb`). Nothing else differed.
+
+RUNS: the twelve files and `homeLanding` by name, 161 of 165 green, the four reds below; eslint on every changed file clean.
+
+LEFT RED, EACH NAMED (TO FIX AFTERWARDS):
+- `lookSiteHome` "no shadow and no rounded box on the whole page", and `homeLanding` "the closer's tier cards and its marker are
+  the base's drawing" (red on the base too, not in its table): TWO RULINGS COLLIDE, FOR THE CHAIR. The landing lane pins the
+  closer's marker and tier cards as the base's drawing (round, the dot's shadow, 8 px corners) by the owner's veto of
+  2026-12-09; LOOK SITE 1 unit 4 struck them by the owner's order of 2026-12-14 ("the road's round points stay round, without
+  their shadow"). Either pin goes green only by the other going red; nothing changed.
+- `lookPatternGuard` x2 (the table of states: what a shared page shows under "Reveal DM content"): of the composers of a shared
+  page, outside this seat's reach by its start file; the reds withhold more than the case expects, never less. Not read further.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. UNIT 2, the bar's inset written as `clamp(1rem, 4%, 2.5rem)` (the kit page's own clamp with a percentage in place of cqi), not
    by a container on the bar's parent. Look: the name moves right to the search line (32 px at 1440, 8 px at 390).
 2. UNIT 2, the frame panel's case reads Plot Hooks as its tab with no list.
-3. UNIT 4, the fold marks' direction read as the kit draws it (above).
+3. UNIT 4, the fold marks' direction read as the kit draws it (above). (Ruled since: the kit's pair stands.)
+4. UNIT 4 (CURES REDS 2), `lookChromeIndexTabs`: the cure is in the harness (the veil's module loaded whole before the mount),
+   not in the page, the page being right in a bundle; the other road (an import moved in `ManageGallery.jsx`) is a file of the
+   share panel, out of reach.
+5. UNIT 4 (CURES REDS 2), `lookSiteGallery`: the filter case re-aimed to the tick boxes; the count beside a facet's head,
+   drawn no more, is not asked for (the applied line prints the chosen values).
+6. UNIT 4 (CURES REDS 2), the population label at 14 px, not LOOK SITE 4's 11 px, so that both lanes' pins hold.
+7. UNIT 4 (CURES REDS 2), the DM Screen as the example of today's ground in `arrowHeader` and `washWrapper`.
+8. UNIT 4 (CURES REDS 2), `lookPanelsPageHead`: "the way back still goes back" re-aimed to "the page draws no way back of its
+   own and never leaves by itself" (the site's Library is the way back, which the case cannot mount).
+
+## SIGNED BY THE SEAT (N-96)
+
+1. `tests/components/primitives/editorHalo.test.jsx`, CAPTURE `sheetGallery.opened` and `sheetLibrary.opened`: each one line,
+   six token kinds each (the A2 PROOF above), by LOOK PANELS 6 and 7; signed by the chair's word, recorded here as it ordered.
+2. `tests/components/lookPanelsEditStack.test.jsx`: the polish's name "Polish with AI" to "Narrate with AI" (FRAME WORDS 1).
 
 ## FOR THE OWNER'S SIGNING
 
-1. `tests/components/primitives/editorHalo` CAPTURE `sheetGallery.opened` and `sheetLibrary.opened` (unit 4, above).
+1. (Signed by the chair since; re-recorded under its condition: SIGNED BY THE SEAT, 1.)
 
 ## KEPT FOR THE CHAIR'S READING, NOT BUILT
 
@@ -134,14 +192,15 @@ test's mock); `lookPatternGuard` x2; `lookSiteHome` 1; `lookSiteHomePopulation` 
 1. Full clone, `npm ci`. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, the seating message in `seats/` (or
    `prompts/START-CURES-REDS-1.txt`) and the chair's file X-7 onward on `lane/chair-2026-11-08`, then this file. Fetch this lane by
    name; its tip is the last push named below the units.
-2. The base reds above are this lane's base figures (N-96 (d)). Units (1) to (3) are BUILT and pushed; unit (4) is PART BUILT.
-3. NEXT, in order: unit (4)'s NOT REACHED list (each file run by name first: some may have moved with the third merge); then
-   (5) the kill list (`tests/design/deepCraftKillList.test.js`: borderRadius, boxShadow, rgbaLiterals, tintedCallouts over their
-   ceilings on the base; take shadows and the like away where the paper and the blots stand, never raise a ceiling) and
-   `dossierDeviceCeilings` x2; (6) the two first-paint budgets (by what loads first, never by a budget's edit); (7) the second
-   merge's own list (a test of the buttons' lane pinning the landing hero's second button: re-aimed, the button stays out; the wash
-   generator's own check run on the tree, a difference cured in the generator's input). Each unit pushed alone by
-   `git push origin HEAD:refs/heads/lane/cures-reds-2026-12-16`; one line to the chair with the full sha.
+2. The base reds above are this lane's base figures (N-96 (d)). Units (1) to (4) are BUILT and pushed (unit 4 in two parts, the
+   second by CURES REDS 2); its four reds left are named under UNIT 4, SECOND PART, LEFT RED.
+3. NEXT, in order: (5) the kill list (`tests/design/deepCraftKillList.test.js`: borderRadius, boxShadow, rgbaLiterals,
+   tintedCallouts over their ceilings on the base; take shadows and the like away where the paper and the blots stand, never
+   raise a ceiling) and `dossierDeviceCeilings` x2; (6) the two first-paint budgets (by what loads first, never by a budget's
+   edit); (7) the second merge's own list (a test of the buttons' lane pinning the landing hero's second button: re-aimed, the
+   button stays out; the wash generator's own check run on the tree, a difference cured in the generator's input). Each unit
+   run by name first on the tip, pushed alone by `git push origin HEAD:refs/heads/lane/cures-reds-2026-12-16`; one line to the
+   chair with the full sha.
 4. THE THIRD MERGE: when the chair sends its sha, merge it into this lane (a merge, never a rebase), run the gates, push.
 5. Browser cases: a scratch config (never committed; this seat kept it at `node_modules/.pw-scratch.config.mjs` so that
    `@playwright/test` resolves) importing `playwright.config.js`, `testDir` the repository's `e2e`, workers 1, trace, video and

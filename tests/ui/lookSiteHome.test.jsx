@@ -55,8 +55,12 @@ describe('Home keeps the look\'s laws', () => {
     const { container } = render(<HomeLanding isMobile={false} signedIn={false} onNavigate={() => {}} onSignIn={() => {}} />);
     await screen.findByText(landing.closer.h2, {}, { timeout: 15_000 });
     await screen.findByText('Town 3', {}, { timeout: 5_000 });
+    // RE-AIMED (CURES REDS 2, unit 4): SITE-PAGE LANDING prints a head of two sentences one sentence a line (its
+    // `sentenceLines`), so a head's words are read whole from the heading, not from one text node.
+    const heads = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     for (const h2 of [landing.forge.h2, landing.voice.h2, landing.realm.h2, landing.commons.h2, landing.closer.h2]) {
-      expect(screen.getAllByText(h2).length).toBeGreaterThan(0);
+      const words = new RegExp(`^${h2.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace('{size}', '\\S+')}$`);
+      expect(heads.some((t) => words.test(t)), h2).toBe(true);
     }
 
     const shadows = []; const rounded = [];
