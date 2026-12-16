@@ -1073,6 +1073,15 @@ TESTS RE-AIMED, ROW BY ROW (old beside new), none loosened, skipped or removed:
 Red on the tenth merge alike, unchanged: `dossierRailLive` "MOUNTED BY THE PAGE ALONE" and `sectionListLive` "R8" (a file of the
 merge imports the list or the rail besides the page).
 
+## CLOSE (CURES LOOK 4)
+
+CLOSED AT ITS LINE (its own estimate, near 300,000), 2026-12-16 about 18:12 UTC, at the tip that carries this file. ACCEPTED BY THE
+CHAIR: (h1) (a) to (h); the floor test's re-aim (`14254b9c0`); the Surveyor off Home (`5b0927ccb`) and its hairline (`f8de1cc5d`); (i)
+(`dfc506ab9`); (j) (`4bd66b064`); the tenth merge merged (`cc63b2599`); (k) (`4d9c168f8`, accepted at 18:07 UTC for the twelfth merge,
+HOLD there). NOT BEGUN: (l), below (the chair's message of 18:11 UTC). CHOICES MADE: 1 to 19, below, 16 ruled (the digit). Scratch (a
+vite server in `--mode e2e` on 5173, a base worktree, a scratch playwright config pointing at `/opt/pw-browsers/chromium`, the picture
+scripts) is lost with this session and not needed.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -1175,6 +1184,17 @@ merge imports the list or the rail besides the page).
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
+2f. THE NEXT UNIT, (l), NOT BEGUN (the chair's message of 18:11 UTC on 2026-12-16 to CURES LOOK 4, by the owner's word at 18:03 UTC,
+   "the phone set your password also needs to be redesigned" / "and confirm email"). THE BRIEF IS NOT FOUND 1's, WORD FOR WORD: fetch
+   `lane/not-found-2026-12-16` at `0ba7bbceec068` and read the section "UNIT (n6), ORDERED AND NOT BEGUN" of
+   `docs/chair/2026-12-15/twenty-first/not-found/STATE.md`; build it on THIS lane on top of `4d9c168f85650a29a41efa28563c9317a6c2b888`
+   (the tenth merge, merged here, carries the not-found family's look to match). IN SHORT (the chair's words): SetNewPasswordPage.jsx,
+   VerifyEmailPage.jsx and ConfirmEmailPage.jsx in the new look at phone and desk; THE SIGN-IN POP-UP DOES NOT MOVE BY A PIXEL (those
+   pages share SignInSheet.jsx, sheetControls.jsx and authUI.jsx with it: scope the look to the three pages, picture the pop-up before
+   and after); NO WORD CHANGES (propose any to the chair old beside new, do not build); STYLE AND MARKUP ONLY (no line reading the
+   link, the recovery session, the password, the confirmation or a redirect changes; no test loosened, skipped or removed); every
+   state pictured at 320, 390 and desk, before and after. Push, send the chair the sha with the picture list; it joins a merge only
+   after the chair has read it whole and the owner has seen it. Line to the chair: session_019yED1Q88q87QZZumdG6rAK.
 2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; the floor re-aim, the Surveyor's leaving, unit (i), unit (j), the tenth merge (merged) and unit (k) BUILT; NEXT: whatever the chair rules (the eleventh merge takes (j) and (k)) (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
