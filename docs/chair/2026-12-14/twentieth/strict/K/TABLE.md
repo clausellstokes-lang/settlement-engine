@@ -55,14 +55,14 @@ Reasons cite T-48 point 3 "(a)", "(f)", "(j)"; T-49 point 3 "3x" and point 4 "4x
 |---|---|
 | Lines in the table (part 1) | 166 |
 | KEPT | 41 |
-| REWRITTEN | 92 (one of them, row 160, with one part HELD and kept as it stands) |
+| REWRITTEN | 92 (one of them, row 160, with its visibility part kept as it stands) |
 | GONE | 5 (rows 11, 55, 65, 75, 143) |
-| HELD | 28 (rows 8, 25, 26, 40, 44, 45, 46, 70, 72, 84, 96, 97, 98, 101 to 111, 131 to 134), and row 160's one part |
+| HELD | 28 (rows 8, 25, 26, 40, 44, 45, 46, 70, 72, 84, 96, 97, 98, 101 to 111, 131 to 134), each BUILT AS RULED by the chair, by message, its line as built in its row; row 160's visibility KEPT as it stands as ruled |
 | ANOTHER'S OR SHARED, KEPT (printed by a file or key not mine) | 6 (rows 15, 18, 21, 112, 113, 115) |
 | UNREACHABLE, KEPT FOR THE RECORD | 3 (rows 117, 120, 121); rows 88, 114 and 125 are reached only in tests or past a disabled control |
 
 THE APP'S OWN WORDS ON THE SURFACE (part 1, each line once, a hole such as {name} not counted, the HELD rows as they
-stand): 994 before, 965 after, counted from the table's two columns by a script (part 5).
+stand before and as built after): 994 before, 930 after, counted from the table's two columns by a script (part 5).
 
 ## Part 1: the lines
 
@@ -77,7 +77,7 @@ stand): 994 before, 965 after, counted from the table's two columns by a script 
 | 5 | the notes' label | L | Your campaign notes | REWRITTEN | Campaign notes | (a): no "Your" where the field is plainly the reader's |
 | 6 | the notes' field, spoken name | L | Your campaign notes | REWRITTEN | Campaign notes | the spoken name is the label |
 | 7 | read the notes | A | Read the notes | KEPT | Read the notes | tested: names the act; "the" kept, it says which notes |
-| 8 | choose a file for the notes | A | Upload a file | HELD | draft: Choose a file | (iv): the file is read on the device (`FileReader`, `CampaignImportPanel.jsx:159-165`) and nothing is sent; "Upload" says it is sent |
+| 8 | choose a file for the notes | A | Upload a file | HELD, BUILT AS RULED | Choose a file | (iv): the file is read on the device (`FileReader`, `CampaignImportPanel.jsx:159-165`) and nothing is sent; "Upload" says it is sent |
 | 9 | add events without notes | A | Add events by hand | KEPT | Add events by hand | tested |
 | 10 | the export file's sub-heading | L | SettlementForge export | REWRITTEN | Export file | P6: the Account's own name for the file; a label is the name of a thing (the pen) |
 | 11 | its line | NONE | Compare its structured settlements with this campaign before anything is created or attached. | GONE | (none) | C7: the control says the act (row 12); "nothing ... until" is row 3's promise a second time (E12) |
@@ -99,8 +99,8 @@ stand): 994 before, 965 after, counted from the table's two columns by a script 
 | 22 | the time's label | L | At tick | REWRITTEN | Weeks from the start | P1: "tick" the machinery's (iii); the field holds weeks from 0, so "Week" would be untrue |
 | 23 | its field, spoken name | L | At which tick | REWRITTEN | Weeks from the start | P1; the spoken name is the label |
 | 24 | a row the notes' reader was unsure of | S | unsure, set it yourself | REWRITTEN | Unsure: set it yourself | 3c sentence case; the words tested and kept |
-| 25 | the words' label | P | Your words (kept verbatim, shown in the chronicle, does not change the mechanics) | HELD | draft: Your words. Kept as written and shown in the chronicle; they change nothing in play. | (iv): what an import keeps of a person's notes (the pen's words) |
-| 26 | the words' field, spoken name | P | Your words for this event, kept verbatim | HELD | draft: Your words | (iv), as row 25 |
+| 25 | the words' label | P | Your words (kept verbatim, shown in the chronicle, does not change the mechanics) | HELD, BUILT AS RULED | Your words. Kept as written and shown in the chronicle; they change nothing in play. | (iv): what an import keeps of a person's notes (the pen's words) |
+| 26 | the words' field, spoken name | P | Your words for this event, kept verbatim | HELD, BUILT AS RULED | Your words for this event | (iv), as row 25 |
 | 27 | the words' field, its example | L | What the table remembers… | KEPT | as it stands | tested: an example, under a label that stays (3g) |
 | 28 | the settlements' label | L | Which settlements | KEPT | Which settlements | tested |
 | 29 | a settlement's box, spoken name | L | {name} | KEPT | {name} | the town's name |
@@ -119,13 +119,13 @@ stand): 994 before, 965 after, counted from the table's two columns by a script 
 |---|---|---|---|---|---|---|
 | 38 | back, every step | A | Back | KEPT | Back | tested |
 | 39 | heading | L | Reconcile a SettlementForge export | REWRITTEN | Add settlements from an export file | 3i: the heading is the control's word (row 12) |
-| 40 | its line | P | The file is reviewed locally first; nothing is created, replaced, or attached on upload. | HELD | draft: The file is read on this device. | (iv): what is kept on the device and what is sent; the promise of row 3 stands in the dialog's head through every step, so it is not said again (the pen) |
+| 40 | its line | P | The file is reviewed locally first; nothing is created, replaced, or attached on upload. | HELD, BUILT AS RULED | The file is read on this device. | (iv): what is kept on the device and what is sent; the promise of row 3 stands in the dialog's head through every step, so it is not said again (the pen) |
 | 41 | choose the file | A | Choose SettlementForge export | REWRITTEN | Choose an export file | P6 |
 | 42 | its wait | S | Reading export… | REWRITTEN | Reading the file… | one name for the file (P6) |
 | 43 | the file field, spoken name | L | SettlementForge export file | REWRITTEN | Export file | P6 |
-| 44 | the limit | P | Structured SettlementForge JSON only, up to {n} MB. Campaign prose is never turned into events or facts. | HELD | draft: An export file, up to {n} MB. Campaign notes in it do not become events. | (iv): what an import drops of a person's notes; "JSON" the machinery's (iii); "export file" one name (the pen) |
-| 45 | a restored session's notice | P | {n} saved decision(s) restored from private recovery. | HELD | draft: {n} earlier choice(s) restored from this device. | (iv): what is kept on the device |
-| 46 | its tail | P | The saved receipt belongs to an older membership plan, so it was not attached. | HELD | draft: The saved result is for other choices, so it is not shown. | (iv), as row 45 (the pen's words) |
+| 44 | the limit | P | Structured SettlementForge JSON only, up to {n} MB. Campaign prose is never turned into events or facts. | HELD, BUILT AS RULED | An export file, up to {n} MB. Campaign notes in it do not become events or facts. | (iv): what an import drops of a person's notes; "JSON" the machinery's (iii); "export file" one name (the pen) |
+| 45 | a restored session's notice | P | {n} saved decision(s) restored from private recovery. | HELD, BUILT AS RULED | {n} earlier choice(s) restored from this device. | (iv): what is kept on the device |
+| 46 | its tail | P | The saved receipt belongs to an older membership plan, so it was not attached. | HELD, BUILT AS RULED | The saved result is for other choices, so it is not shown. | (iv), as row 45 (the pen's words) |
 
 ### The export file's step: the campaign in the file
 
@@ -159,9 +159,9 @@ stand): 994 before, 965 after, counted from the table's two columns by a script 
 | 67 | a note, two saved matches | S | More than one existing save claims the same source identity. | REWRITTEN | More than one saved settlement matches this one. | 4b: "save" out as a name of a thing |
 | 68 | a note, two names alike | S | Several existing saves share this name; choose a target explicitly. | REWRITTEN | Several saved settlements share this name. Choose one. | 4b; C7 |
 | 69 | a note, the name alone | S | The name matches, but a name alone does not prove identity. | REWRITTEN | Only the name matches. Check it is the same settlement. | C8: the short common words; one act |
-| 70 | a note of what is not applied, prefix | P | Not applied: {message} | HELD | draft: Not added: {object} (each message of rows 102 to 111 cut to its object) | (iv): what an import drops; one fact once (the pen) |
+| 70 | a note of what is not applied, prefix | P | Not applied: {message} | HELD, BUILT AS RULED | Not added: {message} (each message its object alone, rows 102 to 111) | (iv): what an import drops; one fact once (the pen) |
 | 71 | nothing readable | S | No readable settlement records were found. | REWRITTEN | No settlements could be read from the file. | C8: "records" the maker's word; the voice active |
-| 72 | the list of what is not applied | P | {n} item(s) not applied | HELD | draft: {n} item(s) not added | (iv), as row 70 |
+| 72 | the list of what is not applied | P | {n} item(s) not applied | HELD, BUILT AS RULED | {n} item(s) not added; each item in the list reads "Not added: {message}" | (iv), as row 70 |
 | 73 | to the preview | A | Preview exact changes | REWRITTEN | Preview changes | C7: "exact" presses |
 
 ### The export file's step: the preview
@@ -178,7 +178,7 @@ stand): 994 before, 965 after, counted from the table's two columns by a script 
 | 81 | a figure's label | L | Already in this campaign | KEPT | as it stands | tested |
 | 82 | a figure's label | L | Skipped | KEPT | Skipped | the option's word (row 63) |
 | 83 | a figure's label | L | Deferred | REWRITTEN | Decided later | 4: the option's word (row 64) |
-| 84 | a figure's label | P | Relationships deferred | HELD | draft: Links to other settlements not added | (iv): what an import drops |
+| 84 | a figure's label | P | Relationships deferred | HELD, BUILT AS RULED | Links to other settlements not added | (iv): what an import drops |
 | 85 | the moves' heading | L | Exclusive membership changes | REWRITTEN | Moving from other campaigns | C8: the maker's words; says what happens |
 | 86 | the moves' list, spoken name | L | Campaign memberships to remove | REWRITTEN | Moving from other campaigns | the spoken name is the heading |
 | 87 | a move | S | {name} will leave {campaigns} and belong only to this campaign. | KEPT | as it stands | tested: exact |
@@ -195,27 +195,27 @@ stand): 994 before, 965 after, counted from the table's two columns by a script 
 | 93 | heading, all done | S | Reconciliation applied | REWRITTEN | Changes applied | C8 |
 | 94 | heading, some failed | S | Reconciliation needs attention | REWRITTEN | Some changes were not applied or could not be checked | C8; C9: a change whose outcome is unknown may have been applied (row 100's case), so the line says both (the pen) |
 | 95 | the count | S | {a} of {n} changes completed. | REWRITTEN | {a} of {n} changes applied. | 4: one verb with rows 90 and 93 |
-| 96 | the device's record | P | A bounded private recovery record is saved on this device. It contains decisions and redacted command receipts, not the uploaded settlement content. Reopening still requires the same export file. | HELD | draft: Your choices are kept on this device, without the file's settlements. To open them again, choose the same file. | (iv): what is kept on the device |
-| 97 | the account's record | P | Durable journal: {a} applied, {u} unresolved, {f} found. | HELD | draft: On your account: {a} applied, {u} unconfirmed. | (iv), P9; "unconfirmed" row 100's word (the pen) |
-| 98 | the account's record, unread | P | The durable journal could not be checked. No command was retried. | HELD | draft: The changes on your account could not be checked. Nothing was tried again. | (iv), P9 (the pen's words) |
+| 96 | the device's record | P | A bounded private recovery record is saved on this device. It contains decisions and redacted command receipts, not the uploaded settlement content. Reopening still requires the same export file. | HELD, BUILT AS RULED | Your choices and their results are kept on this device, but not the file's settlements. To open them again, choose the same file. | (iv): what is kept on the device |
+| 97 | the account's record | P | Durable journal: {a} applied, {u} unresolved, {f} found. | HELD, BUILT AS RULED | On your account: {a} applied, {u} unconfirmed, {f} recorded. | (iv), P9; "unconfirmed" row 100's word (the pen) |
+| 98 | the account's record, unread | P | The durable journal could not be checked. No command was retried. | HELD, BUILT AS RULED | The changes on your account could not be checked. Nothing was tried again. | (iv), P9 (the pen's words) |
 | 99 | try the failed again | A | Retry {n} known failure(s) | REWRITTEN | Try again | 4g "Try again" and no other form; the count stands in row 95 |
 | 100 | check the unknown | A | Check {n} durable outcome(s) | REWRITTEN | Check {n} unconfirmed change(s) | C8: a change whose outcome the app could not read back (`failure.needsReconciliation`) |
-| 101 | the device's file | P | Download private recovery receipt | HELD | draft: Download your choices | (iv) |
+| 101 | the device's file | P | Download private recovery receipt | HELD, BUILT AS RULED | Download your choices | (iv) |
 
 ### What the export file's step drops, from `src/lib/importReconciliationAdmission.js` (each printed after row 70 or in row 72's list)
 
 | # | Where | Kind | As it stands | Verdict | As it will stand | Reason |
 |---|---|---|---|---|---|---|
-| 102 | a campaign record unreadable (`:49`) | P | This source campaign is not an object and cannot be reconciled. | HELD | draft: A campaign in the file could not be read. | (iv); "object" the machinery's |
-| 103 | a campaign with no list (`:80`) | P | This source campaign has no readable settlement membership list. | HELD | draft: A campaign in the file lists no settlements that can be read. | (iv) |
-| 104 | members with no id (`:91`) | P | {n} source campaign member reference(s) is/are missing a usable identifier. | HELD | draft: Not added: {n} of its settlements, which could not be read. | (iv) (the pen) |
-| 105 | links not applied (`:343`) | P | {n} source relationship reference(s) is/are preserved in the source but not applied by this slice. | HELD | draft: Not added: {n} link(s) to other settlements. | (iv); "slice" the machinery's |
-| 106 | the campaign state (`:354`) | P | Per-save campaign state is not imported; a created settlement starts as a draft. | HELD | draft: Not added: its campaign progress. A new settlement starts as a draft. | (iv) |
-| 107 | the AI's words (`:366`) | P | AI overlay data is not copied across this reconciliation boundary. | HELD | draft: Not added: its AI narration. | (iv); 4c names the AI's act "narrate" |
-| 108 | its history (`:381`) | P | Historical snapshots remain in the source export and are not replayed. | HELD | draft: Not added: its earlier versions. | (iv) |
-| 109 | the campaign's own parts (`:404`) | P | {Map state / Regional graph state / Campaign chronicle state / World simulation state} remains in the source and is not applied by the settlement reconciliation slice. | HELD | draft: Not added: the campaign's {map / links / chronicle / world}. | (iv); "slice", "simulation state" the machinery's |
-| 110 | the custom content's records (`:536`, `:544`) | P | This import carries no content archive, so the source account's custom-content provenance (living-content roster) could not be re-addressed. It was removed. | HELD | draft: Not added: its custom content. | (iv) |
-| 111 | a member missing (`:674`) | P | The source campaign references settlement "{id}", but its record is absent from the export. | HELD | draft: Not added: a settlement the campaign lists that is not in the file. | (iv); an id printed (C8) |
+| 102 | a campaign record unreadable (`:49`) | P | This source campaign is not an object and cannot be reconciled. | HELD, BUILT AS RULED | Not added: a campaign in the file, which could not be read. | (iv); "object" the machinery's |
+| 103 | a campaign with no list (`:80`) | P | This source campaign has no readable settlement membership list. | HELD, BUILT AS RULED | Not added: a campaign in the file, which lists no settlements that can be read. | (iv) |
+| 104 | members with no id (`:91`) | P | {n} source campaign member reference(s) is/are missing a usable identifier. | HELD, BUILT AS RULED | Not added: {n} of its settlements, which could not be read. | (iv) (the pen) |
+| 105 | links not applied (`:343`) | P | {n} source relationship reference(s) is/are preserved in the source but not applied by this slice. | HELD, BUILT AS RULED | Not added: {n} link(s) to other settlements. | (iv); "slice" the machinery's |
+| 106 | the campaign state (`:354`) | P | Per-save campaign state is not imported; a created settlement starts as a draft. | HELD, BUILT AS RULED | Not added: its campaign progress. A new settlement starts as a draft. | (iv) |
+| 107 | the AI's words (`:366`) | P | AI overlay data is not copied across this reconciliation boundary. | HELD, BUILT AS RULED | Not added: its AI narration. | (iv); 4c names the AI's act "narrate" |
+| 108 | its history (`:381`) | P | Historical snapshots remain in the source export and are not replayed. | HELD, BUILT AS RULED | Not added: its earlier versions. | (iv) |
+| 109 | the campaign's own parts (`:404`) | P | {Map state / Regional graph state / Campaign chronicle state / World simulation state} remains in the source and is not applied by the settlement reconciliation slice. | HELD, BUILT AS RULED | Not added: the campaign's {map / links / chronicle / world}. | (iv); "slice", "simulation state" the machinery's |
+| 110 | the custom content's records (`:536`, `:544`) | P | This import carries no content archive, so the source account's custom-content provenance (living-content roster) could not be re-addressed. It was removed. | HELD, BUILT AS RULED | Not added: the record of which custom content it uses. | (iv) |
+| 111 | a member missing (`:674`) | P | The source campaign references settlement "{id}", but its record is absent from the export. | HELD, BUILT AS RULED | Not added: a settlement the campaign lists that is not in the file. | (iv); an id printed (C8) |
 | 112 | a settlement the Account's reader refused (`:699`, `prepared.reason`) | P | (the Account import's reason) | KEPT | as it stands | ANOTHER'S: written by the Account's reader, not `importReconciliation*` |
 
 ### The errors of the export file's step (my keys in `src/copy/en.js`, and the lib's)
@@ -240,10 +240,10 @@ stand): 994 before, 965 after, counted from the table's two columns by a script 
 | 128 | no writer, the lib (`:321`) | E | No reconciliation command adapter is available; no changes were applied. | REWRITTEN | These changes cannot be applied. Nothing was changed. | (iii); row 88's words (the pen) |
 | 129 | apply failed (`errors.importApplyFail`) | E | The reconciliation could not be applied. | REWRITTEN | The changes could not be applied. Try again. | (j), 4g |
 | 130 | apply stopped (`errors.importCommandFail`) | E | The reconciliation stopped before it returned a command receipt. | REWRITTEN | The changes stopped before they could be confirmed. | (iii), C9: says what is known and claims nothing of a second press (the pen); no act offered, since whether a second press is safe could not be proved in this sitting |
-| 131 | the device's file failed (`errors.importRecoveryFail`) | P | This browser could not prepare the private recovery receipt. | HELD | draft: Your choices could not be saved as a file. | (iv) |
-| 132 | a stored receipt broken (`importReconciliationExecution.js:330`, `:361`) | P | The supplied recovery receipt is malformed. | HELD | draft: The saved choices could not be read. | (iv) |
-| 133 | a stored receipt of another session (`:347`) | P | The supplied recovery receipt belongs to a different import session. | HELD | draft: The saved choices are for another file. | (iv) |
-| 134 | a stored session broken (`importReconciliationSession.js:476`) | P | This reconciliation session is malformed or unsupported. | HELD | draft: The saved choices could not be read. | (iv) |
+| 131 | the device's file failed (`errors.importRecoveryFail`) | P | This browser could not prepare the private recovery receipt. | HELD, BUILT AS RULED | Your choices could not be saved as a file. | (iv) |
+| 132 | a stored receipt broken (`importReconciliationExecution.js:330`, `:361`) | P | The supplied recovery receipt is malformed. | HELD, BUILT AS RULED | The saved choices could not be read. | (iv) |
+| 133 | a stored receipt of another session (`:347`) | P | The supplied recovery receipt belongs to a different import session. | HELD, BUILT AS RULED | The saved choices are from another import. | (iv) |
+| 134 | a stored session broken (`importReconciliationSession.js:476`) | P | This reconciliation session is malformed or unsupported. | HELD, BUILT AS RULED | The saved choices could not be read. | (iv) |
 
 ### The regional system in a campaign folder (RegionalGraphSummary.jsx)
 
@@ -279,7 +279,7 @@ stand): 994 before, 965 after, counted from the table's two columns by a script 
 | 157 | a change | S | {from} -> {to}; {kind} · {kind of change} · {n}% · {state} · ready in {d} · wave {w} | REWRITTEN | {from} → {to}; {kind} · {kind of change} · severity {n}% · {state} · ready in {d} week(s) · {w} step(s) from the cause | P1, P5: "wave" the machinery's; "severity" as rows 148, 156; the state in row 153's words (the pen) |
 | 158 | its controls | A | Apply / Ignore / Resolve / Show or Hide (spoken: Apply regional impact or Impact is delayed / Ignore regional impact / Resolve applied regional impact / Show causal details, Hide causal details) | REWRITTEN | Apply / Ignore / Resolve / Details (spoken: Apply change or Delayed / Ignore change / Resolve change / Show details, Hide details) | P4; "Details" the printed word in both states, its pressed state told by `aria-pressed` |
 | 159 | its details, the event | L | SOURCE EVENT: {type}; {event id} | REWRITTEN | CAUSE: {type} | C8: an id is the machinery's and goes; "Cause" the short word |
-| 160 | its details, the link | L | CHANNEL: {kind}; {s}% strength · {c}% confidence · {visibility} | REWRITTEN, ONE PART HELD | LINK: {kind}; {c}% likely · {s}% strong · {visibility} | P3; row 145's figures in row 145's order (the pen); the visibility ("public", "gm", "hidden") says who can see the link: HELD, kept as it stands, draft "Seen by: everyone / the DM / no one" (the pen) |
+| 160 | its details, the link | L | CHANNEL: {kind}; {s}% strength · {c}% confidence · {visibility} | REWRITTEN, ITS VISIBILITY KEPT AS RULED | LINK: {kind}; {c}% likely · {s}% strong · {visibility} | P3; row 145's figures in row 145's order (the pen); the visibility ("public", "gm", "hidden") says who can see the link: HELD, kept as it stands, draft "Seen by: everyone / the DM / no one" (the pen) |
 | 161 | its details, the condition | L | TARGET CONDITION: {archetype}; {condition id} | REWRITTEN | CONDITION: {archetype} | C7, C8: the id goes |
 | 162 | its details, the path | L | PATH: {id} -> {id} ...; from {impact id} / wave {w} / direct | REWRITTEN | PATH: {name} → {name} ...; {w} step(s) from the cause / direct | P5: the names stand where the ids stood; the id goes |
 | 163 | its details, the reason | S | {explanation} | KEPT | as it stands | the link's own sentence, written by the region's domain |
@@ -321,8 +321,15 @@ unit J's and the look's, listed here and not changed.
 
 ## Part 3: held, another's, and not built
 
-HELD (point 5 (iv)), DRAFTED, NEVER BUILT, each for the chair's ruling BY NAME: rows 8, 25, 26, 40, 44, 45, 46, 70, 72,
-84, 96, 97, 98, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 131, 132, 133, 134, and row 160's visibility.
+HELD (point 5 (iv)): rows 8, 25, 26, 40, 44, 45, 46, 70, 72, 84, 96, 97, 98, 101 to 111, 131 to 134, ruled by the chair
+by message and built as ruled (each row's line as built); row 160's visibility kept as it stands.
+
+HOW THE NOT-ADDED LINES READ AS BUILT: each message of rows 102 to 111 is its object alone, and every place that prints
+one puts "Not added: " before it once: under a settlement's choice (row 70) and in the list of all items (row 72). So
+each line reads as its row's "As it will stand". Rows 102, 103, 104, 109 and 111 belong to the campaign, not to a
+settlement, and print in the list alone. ROW 110 FOR THE CHAIR: the two records it drops (the content's provenance and
+its roster) now read one sentence, so a settlement that carried both shows "Not added: the record of which custom
+content it uses." twice.
 
 ANOTHER'S OR SHARED, NOT TOUCHED: row 15 (`errors.saveFailed`, Create's too; its "Try once more." is not T-49 4 (g)'s
 "Try again", FOR THE CHAIR with the key's owner); row 113 (`errors.importUnreadable` and `errors.importTooLarge`, the
@@ -365,5 +372,5 @@ sent to the chair in part 3).
 ## Part 5: the count of the app's words
 
 Counted by a script over part 1: each line's words with every hole (`{...}`) struck; a KEPT row counts its line twice
-over, a GONE row nothing after, a HELD row as it stands on both sides. 994 before, 965 after. A row whose line stands
+over, a GONE row nothing after, a HELD row as it stood before and as built after. 994 before, 930 after. A row whose line stands
 only in the code (a template's plural) is counted in its written form.

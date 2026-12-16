@@ -159,9 +159,9 @@ export default function StructuredCampaignReconciliation({
           recovery,
         );
         nextSession = restored.session;
-        notice = `${restored.restoredProposalIds.length} saved decision${
+        notice = `${restored.restoredProposalIds.length} earlier choice${
           restored.restoredProposalIds.length === 1 ? '' : 's'
-        } restored from private recovery.`;
+        } restored from this device.`;
         const summary = reconciliationDecisionSummary(nextSession);
         if (summary.undecided === 0 && recovery.reviewedDrafts.length > 0) {
           const preview = previewImportReconciliation(nextSession);
@@ -175,7 +175,7 @@ export default function StructuredCampaignReconciliation({
               nextReceipt = recovery.receipt;
               nextPhase = 'result';
             } else if (recovery.receipt) {
-              notice += ' The saved receipt belongs to an older membership plan, so it was not attached.';
+              notice += ' The saved result is for other choices, so it is not shown.';
             }
           }
         }
@@ -379,8 +379,7 @@ export default function StructuredCampaignReconciliation({
               fontSize: proseFontSize(FS.xs, mobile),
               lineHeight: 1.5,
             }}>
-              The file is reviewed locally first; nothing is created, replaced, or attached
-              on upload.
+              The file is read on this device.
             </p>
           </div>
           <Button
@@ -401,8 +400,7 @@ export default function StructuredCampaignReconciliation({
             style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }}
           />
           <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile) }}>
-            Structured SettlementForge JSON only, up to {MAX_IMPORT_MEGABYTES} MB.
-            Campaign prose is never turned into events or facts.
+            An export file, up to {MAX_IMPORT_MEGABYTES} MB. Campaign notes in it do not become events or facts.
           </p>
         </>
       )}
@@ -468,11 +466,11 @@ export default function StructuredCampaignReconciliation({
             <details style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
               <summary>
                 {session.unsupported.length} item
-                {session.unsupported.length === 1 ? '' : 's'} not applied
+                {session.unsupported.length === 1 ? '' : 's'} not added
               </summary>
               <ul>
                 {session.unsupported.map(issue => (
-                  <li key={issue.issueId}>{issue.message}</li>
+                  <li key={issue.issueId}>Not added: {issue.message}</li>
                 ))}
               </ul>
             </details>
@@ -541,9 +539,8 @@ export default function StructuredCampaignReconciliation({
           </p>
           {session && ownerId && (
             <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile) }}>
-              A bounded private recovery record is saved on this device. It contains
-              decisions and redacted command receipts, not the uploaded settlement
-              content. Reopening still requires the same export file.
+              Your choices and their results are kept on this device, but not the file&apos;s
+              settlements. To open them again, choose the same file.
             </p>
           )}
           {journalSummary && !journalSummary.unavailable && (
@@ -553,9 +550,9 @@ export default function StructuredCampaignReconciliation({
               fontFamily: sans,
               fontSize: proseFontSize(FS.xs, mobile),
             }}>
-              Durable journal: {journalSummary.applied} applied,
-              {' '}{journalSummary.unresolved} unresolved,
-              {' '}{journalSummary.found} found.
+              On your account: {journalSummary.applied} applied,
+              {' '}{journalSummary.unresolved} unconfirmed,
+              {' '}{journalSummary.found} recorded.
             </p>
           )}
           {journalSummary?.unavailable && (
@@ -565,7 +562,7 @@ export default function StructuredCampaignReconciliation({
               fontFamily: sans,
               fontSize: proseFontSize(FS.xs, mobile),
             }}>
-              The durable journal could not be checked. No command was retried.
+              The changes on your account could not be checked. Nothing was tried again.
             </p>
           )}
           {retryableFailures > 0 && (
@@ -599,7 +596,7 @@ export default function StructuredCampaignReconciliation({
               disabled={busy}
               onClick={downloadRecoveryReceipt}
             >
-              Download private recovery receipt
+              Download your choices
             </Button>
           )}
         </>

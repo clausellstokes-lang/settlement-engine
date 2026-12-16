@@ -1152,7 +1152,7 @@ export const en = Object.freeze({
     importDecisionsOpen: 'Make a choice for every settlement before previewing.',
     importApplyFail:     'The changes could not be applied. Try again.',
     importCommandFail:   'The changes stopped before they could be confirmed.',
-    importRecoveryFail:  'This browser could not prepare the private recovery receipt.',
+    importRecoveryFail:  'Your choices could not be saved as a file.',
     deleteConfirmPhrase: 'Type {phrase} to confirm.',
     seatCodeSent:        'A confirmation code was sent to your email.',
     seatSoldBack:        'Your seat has been sold back. Your payout will follow.',

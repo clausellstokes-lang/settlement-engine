@@ -58,7 +58,7 @@ afterEach(() => {
 
 // STRICT K 1 (2026-12-16): the dialog's words moved by the strict pass's table
 // (docs/chair/2026-12-14/twentieth/strict/K/TABLE.md); each pin moved with its string, none deleted. The HELD
-// lines ("file is reviewed locally first", the device's record) stand as they were and keep their pins.
+// lines, built on the chair's ruling of 07:05 UTC, moved their pins the same way.
 describe('CampaignImportPanel', () => {
   test('is an accessible modal dialog with a clear, plain-language intro', async () => {
     installMatchMedia(false);
@@ -130,7 +130,7 @@ describe('CampaignImportPanel', () => {
     fireEvent.click(screen.getByRole('button', {
       name: 'Add settlements',
     }));
-    expect(await screen.findByText(/file is reviewed locally first/i)).toBeTruthy();
+    expect(await screen.findByText(/^The file is read on this device\.$/)).toBeTruthy();
 
     const file = new File([JSON.stringify({
       version: ACCOUNT_EXPORT_VERSION,
@@ -191,7 +191,7 @@ describe('CampaignImportPanel', () => {
     fireEvent.click(screen.getByRole('button', {
       name: 'Add settlements',
     }));
-    await screen.findByText(/file is reviewed locally first/i);
+    await screen.findByText(/^The file is read on this device\.$/);
     const file = new File([JSON.stringify({
       version: ACCOUNT_EXPORT_VERSION,
       settlements: [{
@@ -271,7 +271,7 @@ describe('CampaignImportPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Apply changes$/ }));
 
     expect(await screen.findByText(/^Some changes were not applied or could not be checked$/)).toBeTruthy();
-    expect(screen.getByText(/bounded private recovery record/i)).toBeTruthy();
+    expect(screen.getByText(/Your choices and their results are kept on this device/i)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', {
       name: /Check 1 unconfirmed change/i,
     }));

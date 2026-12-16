@@ -10,8 +10,8 @@ the seating message stands in `docs/chair/2026-12-15/twenty-first/seats/` on the
 
 1. THE TABLE: `TABLE.md` beside this file, 166 rows, second pen answered (part 4). Pushed alone first at
    `6b5d70527e01aad195cef40d1b708a83832d2639`; the chair told by message.
-2. THE BUILD: every KEPT, REWRITTEN and GONE row, in one commit after the table's. HELD rows (28, and row 160's
-   visibility) are drafted only and wait for the chair's ruling by name.
+2. THE BUILD: every KEPT, REWRITTEN and GONE row at `d32da082a4752a0ae018db7230de0c358bd74905`. Then the 28 HELD rows,
+   ruled by the chair by message, built as ruled in the next commit; row 160's visibility kept as it stands.
 
 ## Base figures (run once on the base, by name, 2026-12-16 06:50 UTC)
 
@@ -42,7 +42,13 @@ AFTERWARDS. After the build it holds exactly those two reds; my files' rows matc
 | regionalGraphSummaryDiscoverToggle.test.jsx | button name 'Discover'; title 'Hide discovered channels' / 'Discover regional channels' | name /^(?:Suggest links|Hide suggestions)$/; its text 'Hide suggestions' / 'Suggest links'; no title |
 | regionalGraphSummaryNoAdvance.test.jsx | button /Delayed: matures in 2 ticks/; text /· matures in 2 ticks/ | 'Delayed: ready in 2 weeks'; /· ready in 2 weeks/; and no "tick" or "advance the realm" |
 
-The HELD lines keep their pins as they stand (/file is reviewed locally first/i, /bounded private recovery record/i).
+THE HELD ROWS, built as ruled (their lines in `TABLE.md`), moved these pins in their own commit:
+
+| file | old | new |
+|---|---|---|
+| campaignImportPanel.test.jsx | /file is reviewed locally first/i (x2) | /^The file is read on this device\.$/ |
+| campaignImportPanel.test.jsx | /bounded private recovery record/i | /Your choices and their results are kept on this device/i |
+| tests/lib/importReconciliation.test.js | the two dropped custom-content records told apart by their messages (/living-content roster/, /custom-content provenance/), and every message /carries no content archive/ | every message /^the record of which custom content it uses\.$/; the two told apart by their issue ids' record index (0 provenance, 1 roster), each pushed only when its own field is present. PLANTED: the roster's report taken out, the case red (1 against 2); restored, sha256 equal. Not weakened: the count of 2, the unique ids and the persisted entry's two absences stand above it. |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -74,8 +80,9 @@ regenerated exact baseline cannot make an executed +1 leak green", red on the ba
 
 1. `git fetch origin lane/strict-k-2026-12-16` and stand at its tip; read COMMON (twentieth and twenty-first), the
    seating message in `docs/chair/2026-12-15/twenty-first/seats/`, the start files, then this file and `TABLE.md`.
-2. If the build's commit is on the lane: the unit is built; what is left is the chair's ruling of the HELD rows. Build
-   each HELD row only on its ruling by name, moving its pin in the same commit (the two HELD pins above).
+2. If the HELD rows' commit is on the lane (the table's rows read "HELD, BUILT AS RULED"): the unit is whole; send the
+   close line. If only the build's commit is: the HELD rows' lines as built stand in `TABLE.md`; build them, moving the
+   pins listed above.
 3. If only the table's commit is on the lane: build every non-HELD row of `TABLE.md` (its "As it will stand"), move the
    pins listed above, re-address `.prose-numerics-baseline.json` for the two regional files, run the named tests and
    `npm run check:tail`, push by `git push origin HEAD:refs/heads/lane/strict-k-2026-12-16`.

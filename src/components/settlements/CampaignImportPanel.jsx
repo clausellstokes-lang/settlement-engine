@@ -89,8 +89,10 @@ function ReviewRow({ row, settlements, onPatch, onConfirm, onSkip }) {
         )}
       </div>
 
-      <span style={descStyle(mobile)}>Your words (kept verbatim, shown in the chronicle, does not change the mechanics)</span>
-      <textarea aria-label="Your words for this event, kept verbatim" value={row.flavor} rows={2}
+      <span style={descStyle(mobile)}>
+        Your words. <span style={{ fontWeight: 400 }}>Kept as written and shown in the chronicle; they change nothing in play.</span>
+      </span>
+      <textarea aria-label="Your words for this event" value={row.flavor} rows={2}
         onChange={e => onPatch({ flavor: e.target.value })}
         placeholder="What the table remembers…"
         style={{ ...fieldStyle(mobile), resize: 'vertical', fontFamily: serif_, fontSize: FS.sm }} />
@@ -215,7 +217,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
                   Read the notes
                 </Button>
                 <Button variant="secondary" size="sm" icon={<Upload size={12} />} onClick={() => fileRef.current?.click()}>
-                  Upload a file
+                  Choose a file
                 </Button>
                 <input ref={fileRef} type="file" accept=".txt,.md,text/plain,text/markdown" onChange={onFile}
                   style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }} aria-hidden="true" tabIndex={-1} />

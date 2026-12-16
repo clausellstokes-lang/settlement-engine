@@ -20,6 +20,7 @@ import {
 } from '../../src/lib/importReconciliation.js';
 import { MAX_IMPORT_BYTES } from '../../src/lib/accountImport.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { reconciliationIssueId, reconciliationProposalId } from '../../src/lib/importReconciliationShared.js';
 // ⭐ THE LIT PRODUCT'S OWN MINT, so the arm at the foot of this file drives a
 // world this build really makes rather than a hand-built shape. The pipeline is
 // synchronous and the roster payload sits behind a lazy seam, so the create
@@ -587,9 +588,15 @@ describe('DEF-3 — reconciliation drops what it cannot re-address', () => {
     expect(reported.map(issue => issue.scope)).toEqual(['settlements[0]', 'settlements[0]']);
     expect(reported.every(issue => issue.sourceName === 'Ashford')).toBe(true);
     expect(new Set(reported.map(issue => issue.issueId)).size).toBe(2);
-    expect(reported.every(issue => /carries no content archive/.test(issue.message))).toBe(true);
-    expect(reported.some(issue => /living-content roster/.test(issue.message))).toBe(true);
-    expect(reported.some(issue => /custom-content provenance/.test(issue.message))).toBe(true);
+    expect(reported.every(issue => /^the record of which custom content it uses\.$/.test(issue.message))).toBe(true);
+    // STRICT K 1 (2026-12-16, the chair's ruling of 07:05 UTC, row 110): both records now read one sentence, so
+    // which record each issue reports is pinned by its id's record index (provenance is dropped first, the roster
+    // second, `dropReconciledSettlementContentRecords`), and each is pushed only when its own field was present.
+    expect(reported.map(issue => issue.issueId)).toEqual([0, 1].map(recordIndex => reconciliationIssueId(
+      reconciliationProposalId(session.source.checksum, 0),
+      'settlement-content-record',
+      recordIndex,
+    )));
   });
 
   // ⭐⭐ THE ARM THIS BOUNDARY DID NOT HAVE, AND THE MARKER IT DID NOT STRIP

@@ -327,7 +327,7 @@ export async function applyImportReconciliation(session, options = {}) {
     return {
       ok: false,
       code: 'prior_receipt_invalid',
-      error: 'The supplied recovery receipt is malformed.',
+      error: 'The saved choices could not be read.',
       value: current,
     };
   }
@@ -344,7 +344,7 @@ export async function applyImportReconciliation(session, options = {}) {
     return {
       ok: false,
       code: 'prior_receipt_mismatch',
-      error: 'The supplied recovery receipt belongs to a different import session.',
+      error: 'The saved choices are from another import.',
       value: current,
     };
   }
@@ -358,7 +358,7 @@ export async function applyImportReconciliation(session, options = {}) {
       return {
         ok: false,
         code: 'prior_receipt_invalid',
-        error: 'The supplied recovery receipt is malformed.',
+        error: 'The saved choices could not be read.',
         value: current,
       };
     }

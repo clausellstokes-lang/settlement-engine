@@ -139,7 +139,7 @@ export function ImportProposalRow({
           fontSize: proseFontSize(FS.xxs, mobile),
           lineHeight: 1.45,
         }}>
-          Not applied: {issue.message}
+          Not added: {issue.message}
         </p>
       ))}
     </li>
@@ -157,7 +157,7 @@ export function ImportPreviewFacts({ preview }) {
     ['Already in this campaign', preview.effects.membershipsAlreadyPresent],
     ['Skipped', preview.effects.skipped],
     ['Decided later', preview.effects.deferred],
-    ['Relationships deferred', preview.effects.relationshipsDeferred],
+    ['Links to other settlements not added', preview.effects.relationshipsDeferred],
   ];
   return (
     <dl style={{
