@@ -63,7 +63,7 @@ describe('AccountRecoveryQuestionsSection: not-set status', () => {
     authGetSecurityQuestionIds.mockResolvedValue([]);
     render(<AccountRecoveryQuestionsSection />);
 
-    await screen.findByText('You have not set any recovery questions yet.');
+    await screen.findByText('No recovery questions set.');
     expect(screen.queryByText(/Set up account recovery questions/i)).toBeNull();
     expect(screen.getByText('Set questions')).toBeTruthy();
   });

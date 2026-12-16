@@ -202,7 +202,7 @@ export const en = Object.freeze({
   // ── Auth modal ────────────────────────────────────────────────────────────
   auth: {
     modalTitle: 'Sign in',
-    signupSubtitle: 'A free {tier} account saves your work and opens every size.',
+    signupSubtitle: 'A free account saves your settlements and opens every size.',
     discord: {
       label:       'Continue with Discord',
     },
@@ -229,6 +229,7 @@ export const en = Object.freeze({
     },
     button: {
       working:        'Working...',
+      sending:        'Sending…',
       emailLink:      'Email me a sign-in link',
       createAcct:     'Create account',
       signIn:         'Sign in',
@@ -243,8 +244,8 @@ export const en = Object.freeze({
     // register, no contractions (auth/security copy).
     recovery: {
       lookupCta:     'Continue',
-      noAccount:     'We could not find an account for that email address. Check the spelling, or create a new account.',
-      noQuestion:    'This account does not have a security question set, so it cannot be recovered this way. Try an email sign-in link instead.',
+      noAccount:     'No account was found for that email. Check the spelling, or create an account.',
+      noQuestion:    'This account has no security question, so it cannot be reset this way. Sign in with an email link instead.',
       questionProse: 'Answer your security question to confirm this account is yours.',
       answerLabel:   'Answer',
       verifyCta:     'Check answer',
@@ -265,9 +266,10 @@ export const en = Object.freeze({
       submit:       'Set password',
       // SITE-PAGE SIGNIN 9 (the owner, 2026-12-09): the page now ends the reset link's session and goes to the sign-in.
       success:      'Password set.',
-      signInNotice: 'Your password is set. Sign in with your new password.',
-      failed:       'We could not set your password. The reset link may have expired. Request a new one.',
+      signInNotice: 'Password set. Sign in with the new one.',
+      failed:       'Your password was not set. The reset link may have expired: send a new one.',
       requestLink:  'Send a reset link',
+      checking:     'Checking the reset link…',
     },
     // Magic-link "check your inbox" close. {email} is interpolated; the link
     // window is a scannable spec, so a digit is acceptable there.
@@ -282,7 +284,7 @@ export const en = Object.freeze({
       title:      'Confirm your email',
       confirming: 'Confirming your email…',
       confirmed:  'Email confirmed.',
-      expired:    'This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link.',
+      expired:    'This link did not confirm your email. It may have expired or already been used.',
       continue:   'Go to Create',
       goSignIn:   'Sign in',
     },
@@ -292,7 +294,7 @@ export const en = Object.freeze({
     // contractions (auth/security copy).
     security: {
       heading:     'Security questions',
-      prose:       'One of these is asked if you lose your password.',
+      prose:       'One of these is asked if you forget your password.',
       question1:   'First question',
       question2:   'Second question',
       answer1:      'First answer',
@@ -310,9 +312,9 @@ export const en = Object.freeze({
       // recovery questions here. Formal register, no contractions.
       account: {
         heading:     'Recovery questions',
-        prose:       'Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.',
+        prose:       'If you forget your password, you answer one of these two, chosen at random, to show the account is yours.',
         statusSet:    'Your recovery questions are set.',
-        statusNotSet: 'You have not set any recovery questions yet.',
+        statusNotSet: 'No recovery questions set.',
         // RULED-8 RQ2: the read failed, so the page does not know whether questions are set.
         statusLoadFailed: 'Your recovery questions did not load. Reload the page to try again.',
         currentLabel: 'Current questions',
@@ -322,7 +324,7 @@ export const en = Object.freeze({
         save:        'Save questions',
         saving:      'Saving',
         saved:       'Your recovery questions are saved.',
-        saveError:   'We could not save your recovery questions. Please try again.',
+        saveError:   'Your recovery questions were not saved. Try again.',
       },
     },
     // Minimal email-confirmation landing page. The confirmation link lands here,
@@ -330,10 +332,10 @@ export const en = Object.freeze({
     // This page just confirms the click and invites the user to close the tab.
     confirm: {
       title:       'Email confirmed',
-      confirming:  'Confirming…',
+      confirming:  'Confirming your email…',
       confirmed:   'Email confirmed. You can close this tab. Your original window is signing you in.',
       closeTab:    'Close this tab',
-      failed:      'We could not confirm this link. It may have expired. Return to sign in and request a new one.',
+      failed:      'This link did not confirm your email. It may have expired or already been used.',
       goSignIn:    'Sign in',
     },
     placeholder: {
@@ -342,7 +344,7 @@ export const en = Object.freeze({
       confirmPassword: 'Confirm password',
     },
     rememberMe: 'Remember me on this device',
-    localMode:  'Running in local mode. No backend configured.',
+    localMode:  'Sign-in is off here.',
     error: {
       generic:    'Something went wrong. Try again.',
       invalid:    'That email or password did not work.',
@@ -359,10 +361,10 @@ export const en = Object.freeze({
       passwordMismatch: 'Those passwords do not match.',
       passwordRequired: 'Enter a new password to continue.',
       emailRequired:    'Enter your email address to continue.',
-      signInFailed:     'Sign-in failed. Try again.',
-      signUpFailed:     'Creating the account failed. Try again.',
+      signInFailed:     'Sign-in did not complete. Try again.',
+      signUpFailed:     'The account was not created. Try again.',
       resetFailed:      'Sending the reset link failed. Try again.',
-      magicLinkFailed:  'Sending the sign-in link failed. Try again.',
+      magicLinkFailed:  'The sign-in link was not sent. Try again.',
       oauthFailed:      'The sign-in did not complete. Try again.',
     },
     legal: 'By continuing you agree to the Terms and Privacy Policy.',
@@ -960,8 +962,8 @@ export const en = Object.freeze({
     // Referral card (107). The founder variant swaps the reward: a free month
     // is worthless against a lifetime seat, so founders earn credits instead.
     referralLabel:         'Refer a friend',
-    referralBody:          'Share your account ID. When someone subscribes for the first time and names it, you each get a reward: a free month of Cartographer, or 10 credits for a founder.',
-    referralBodyFounder:   'Share your account ID. When someone subscribes for the first time and names it, you get 10 credits.',
+    referralBody:          'Give your account ID to a friend. When they first subscribe and name it, you each get a free month of Cartographer; a Founder gets 10 credits.',
+    referralBodyFounder:   'Give your account ID to a friend. When they first subscribe and name it, you get 10 credits.',
     referralCopy:          'Copy account ID',
     referralCopied:        'Copied',
     referralNoId:          'Your account ID did not load. Reload the page.',
@@ -972,10 +974,10 @@ export const en = Object.freeze({
     redeemApply:           'Apply',
     redeemChecking:        'Checking the code…',
     redeemValid:           'Code accepted. Choose a purchase to use it.',
-    redeemAlreadyUsed:     'That code has already been redeemed on this account.',
+    redeemAlreadyUsed:     'This account has used that code.',
     redeemInvalid:         'That code is not valid.',
-    redeemCheckFailed:     'The code could not be checked. Try once more.',
-    redeemUnavailable:     'Codes cannot be checked in this environment.',
+    redeemCheckFailed:     'The code was not checked. Try again.',
+    redeemUnavailable:     'Codes cannot be checked here.',
     redeemChoosePurchase:  'Choose a purchase',
   },
 
@@ -1100,7 +1102,7 @@ export const en = Object.freeze({
     realmSlots:        'There aren’t enough free save slots for a realm this size. Clear a few, then try again.',
     realmBuild:        'The realm didn’t come together this time. Try once more.',
     mapExport:         'The map could not be exported. Try again.',
-    prefSave:          'That preference didn’t save. Try once more.',
+    prefSave:          'That preference was not saved. Try again.',
     galleryCollection: 'This gallery collection could not be shown.',
     galleryDossier:    'This gallery dossier could not be shown.',
     galleryView:       'The gallery could not be shown.',
@@ -1150,9 +1152,9 @@ export const en = Object.freeze({
     importRecoveryFail:  'Your choices could not be saved as a file.',
     deleteConfirmPhrase: 'Type {phrase} to confirm.',
     seatCodeSent:        'A confirmation code was sent to your email.',
-    seatSoldBack:        'Your seat has been sold back. Your payout will follow.',
-    buybackStartFail:    'The buyback could not be started.',
-    buybackFail:         'The buyback could not be completed.',
+    seatSoldBack:        'Your chair has been sold back. Your payout follows.',
+    buybackStartFail:    'The buyback did not start. Try again.',
+    buybackFail:         'The buyback did not finish. Try again.',
     pwEnterBoth:         'Enter your current and new password.',
     pwTooShort:          'Your new password must be at least 8 characters.',
     pwMismatch:          'The new passwords do not match.',
@@ -1175,7 +1177,7 @@ export const en = Object.freeze({
     // surface can. Each carries a mistake path in the same breath, because false
     // positives are support tickets, not an appeals court. The guard rejects a
     // string, never a person, and the copy has to sound like that is true.
-    civilityName:        'That name can’t be used here. If you think this is wrong, write to Customer Support.',
+    civilityName:        'That name cannot be used. If this is wrong, write to Support.',
     civilityComment:     'That comment can’t be posted. Think this is wrong? Feedback & support.',
     civilityShareText:   'Some of that wording can’t be published. Think this is wrong? Feedback & support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a
@@ -1186,7 +1188,7 @@ export const en = Object.freeze({
     avatarReadFail:      'Could not read that image.',
     avatarUploadSignIn:  'You must be signed in to upload a profile image.',
     avatarSaveFail:      'Could not save your profile image.',
-    avatarUploadFail:    'Upload failed.',
+    avatarUploadFail:    'The image did not upload. Try again.',
     avatarRemoveSignIn:  'You must be signed in to change your profile image.',
     avatarRemoveFail:    'Could not remove your profile image.',
     notesSaveFail:       'Those notes could not be saved. Your text is still here. Try again.',
@@ -1730,28 +1732,28 @@ export const en = Object.freeze({
   // for. Edit freely; the keys are stable.
   accountFaq: {
     creditGrant: {
-      q: 'How does the free first Narrative work?',
-      a: "Every account gets one free Narrative, which refines a saved settlement into prose. After that, AI actions spend credits. Each action shows its current price before you run it, and faster models cost less. Buy more from the Subscription panel.",
+      q: 'How does the free first narration work?',
+      a: "Every account gets one free narration of a saved settlement. After that, each Surveyor task spends credits and shows its price before you run it. Buy credits in Subscription.",
     },
     cancelAnytime: {
       q: 'Can I cancel my subscription?',
-      a: 'Yes. Open Account and use Manage subscription in the Subscription panel; it opens your Stripe portal. Cancellation takes effect at the end of your current billing period; you keep access until then.',
+      a: 'Yes. Press “Manage subscription” in Subscription. Cancellation takes effect at the end of the billing period; you keep your plan until then.',
     },
     refundWindow: {
-      q: 'Do you offer refunds?',
-      a: 'If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support on your Account page with your Stripe receipt. Other refunds and cancellations follow the Terms and any rights required by applicable law.',
+      q: 'Can I get a refund?',
+      a: 'If you were charged twice, charged in error, or did not receive what you bought, write to Support with your receipt. Other refunds follow the Terms and the law.',
     },
     founderLifetime: {
       q: 'What is a Founder chair?',
-      a: 'A place in the credits and the paid Cartographer tier’s features, with no renewal. The Founders’ Hall holds {seats} chairs. They are given by invitation and are not for sale. You can ask for one by letter in the Hall.',
+      a: 'A place in the credits and Cartographer’s features, with no renewal. The Founders’ Hall holds {seats} chairs, given by invitation. Ask for one by letter in the Hall.',
     },
     galleryPrivacy: {
       q: 'Is my settlement private when I save it?',
-      a: 'Yes. A saved settlement is private until you share it. To share one, use Share in its header, or Export to gallery in a live dossier’s action band.',
+      a: 'Yes. A saved settlement is private until you share it: press “Share” on its page.',
     },
     aiOrSim: {
       q: "Does SettlementForge use AI to write my settlement?",
-      a: 'The structural layer (population, powers, supply chains, hooks) is a deterministic simulator. Optional Narrative Refinement spends credits to turn the simulated settlement into prose. You can keep the settlement as simulated and skip the AI entirely.',
+      a: 'Not unless you narrate it. A settlement’s population, powers, supply chains, and hooks are worked out without AI. Narrating is optional, spends credits, and writes the prose with AI.',
     },
   },
 

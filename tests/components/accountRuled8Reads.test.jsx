@@ -81,7 +81,7 @@ describe('AR6: the auto-reload settings that did not load', () => {
     autoReload.settings.mockRejectedValue(new Error('offline'));
     autoReload.status.mockResolvedValue({ thisMonthSpentCents: 0, openAttempt: null });
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    expect(await screen.findByText('Your auto-reload settings did not load. Reload the page to try again.')).toBeTruthy();
+    expect(await screen.findByText('Your auto-reload settings did not load. Reload the page.')).toBeTruthy();
     expect(screen.queryByLabelText('Enable auto-reload')).toBeNull();
     expect(screen.queryByText('Loading…')).toBeNull();
   });

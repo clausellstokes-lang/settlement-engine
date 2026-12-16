@@ -150,7 +150,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       setPwOpen(false);
     } catch (e) {
       // Generic by construction — the service already sanitized this.
-      setPwError(e?.message || 'Could not update your password. Please try again.');
+      setPwError(e?.message || 'Your password was not changed. Try again.');
     } finally {
       setPwBusy(false);
     }
@@ -167,7 +167,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       // Anti-enumeration doesn't apply here: the user is authenticated and the
       // address is their own, so a failure is a genuine one (network, outage,
       // rate limit). Surface it with a retry cue rather than a false "sent".
-      setResetError(e?.message || 'Could not send the reset email. Please try again.');
+      setResetError(e?.message || 'The reset link was not sent. Try again.');
     } finally {
       setResetBusy(false);
     }
@@ -184,7 +184,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       const list = await authService.getIdentities();
       setIdentities(Array.isArray(list) ? list : []);
     } catch (e) {
-      setIdentityError(e?.message || 'Could not link this provider.');
+      setIdentityError(e?.message || 'This sign-in method was not linked. Try again.');
     } finally {
       setIdentityBusy(null);
     }
@@ -198,7 +198,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       const list = await authService.getIdentities();
       setIdentities(Array.isArray(list) ? list : []);
     } catch (e) {
-      setIdentityError(e?.message || 'Could not unlink this provider.');
+      setIdentityError(e?.message || 'This sign-in method was not unlinked. Try again.');
     } finally {
       setIdentityBusy(null);
     }
@@ -226,7 +226,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
           <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
             Password
           </div>
-          {pwDone && <div style={{ marginTop: SP.sm }}><OkBanner>Your password has been updated.</OkBanner></div>}
+          {pwDone && <div style={{ marginTop: SP.sm }}><OkBanner>Password changed.</OkBanner></div>}
           {resetError && <div style={{ marginTop: SP.sm }}><ErrorBanner>{resetError}</ErrorBanner></div>}
           {!pwOpen ? (
             <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', marginTop: SP.sm }}>
@@ -234,7 +234,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                 Change password
               </Button>
               <Button variant="ghost" size="md" busy={resetBusy} onClick={handleResetEmail}>
-                {resetSent ? 'Reset email sent' : 'Email me a reset link'}
+                {resetSent ? 'Reset link sent' : 'Email me a reset link'}
               </Button>
             </div>
           ) : (
@@ -297,12 +297,12 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                           disabled={onlyOneIdentity}
                           onClick={() => handleUnlink(linked)}
                         >
-                          Unlink
+                          Unlink {label}
                         </Button>
                       </>
                     ) : (
                       <Button variant="secondary" size="md" busy={busy} onClick={() => handleLink(provider)}>
-                        Link
+                        Link {label}
                       </Button>
                     )}
                   </div>
@@ -331,8 +331,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                   : null}
               </div>
               <div style={{ fontSize: FS['14'], color: BODY, marginTop: 2, lineHeight: 1.45 }}>
-                Your account allows one active session at a time. Signing in on another device
-                signs this one out.
+                One device at a time: signing in on another signs this one out.
               </div>
             </div>
             <Button variant="secondary" size="md" busy={globalBusy} onClick={handleSignOutEverywhere}>
