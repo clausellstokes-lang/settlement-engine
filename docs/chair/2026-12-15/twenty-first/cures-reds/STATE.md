@@ -171,6 +171,48 @@ city's Relationships now nought).
 RUNS: both files green; eslint clean. OPTIONAL FOLLOW-UP, NOT BUILT: `--dark-bar-shadow` in `styles/siteWash.css` (lines 154 and
 222) has no reader now; another lane's sheet, left.
 
+## UNIT 6: THE TWO FIRST-PAINT BUDGETS. MEASURED; STOPPED FOR THE CHAIR (CURES REDS 2)
+
+THE MEASURE, on the tip `6a0949b4` (one `npm run build`, then `VERIFY_DIST=1` on `tests/build/vendorPdfLazy.test.js` and
+`tests/build/firstPaintNonJs.test.js` by name; a second build with the config's own `ANALYZE=1` for the module map):
+
+| budget | figure | over |
+|---|---|---|
+| first-paint closure, raw (1,175,492) | 1,311,509 | +136,017 |
+| gzip (373,999) | 412,513 | +38,514 |
+| Brotli (313,994) | 345,438 | +31,444 |
+| render-blocking CSS (19,800) | 22,702 | +2,902 |
+
+By chunk: index 498,864; engine-core 347,044; data 240,790; vendor-react 193,176; vendor-state 17,046; kernel 5,648;
+content-identity 5,362; vendor-icons 3,579. The closure is FIRST PAINT 2's end (1,307,589, 2026-12-14) plus about 4 KB:
+it stood 48 KB over before merge 15 (1,223,357) and its `data` grew by the supply's tables then (JOIN CURES 5: +64,556 raw),
+the rise LISTED FOR THE JOIN'S ONE SIGNING and never signed (X-7 point 2 (k): carried by name, signed by no one).
+
+WHY STOPPED (the start file's cure, "by what loads first", meets kept stop (2)): THE BYTES RIDE THE STORE AT BOOT. The static
+chains, read from the module map: `main.jsx -> store/index.js -> store/settlementSlice.js -> domain/events/
+canonRelationshipLinkage.js -> domain/region/graph.js -> region/deriveRegionalState.js`, and `store/settlementSlice.js ->
+store/settlementGenerateAction.js -> lib/structuralFingerprint.js -> domain/supply/listEntryGoods.js -> data/supplyGoods.js`.
+FIRST PAINT 2 found the same (its NAMED, NOT BUILT: "the region's code rides the first page while the Realm's door is shut")
+and did not cut: the helpers read the tables at once, "a cut would make a path wait". A cut here makes a store action and the
+generate action's fingerprint wait on a chunk: engine-side, where births run, not the surface the fast track covers.
+
+THE CSS HALF, MEASURED, NOT BUILT: the sheet is `index.css`, `a11y.css`, `organic.css`, `organicVars.css`. About 6 KB of
+`organic.css`'s source (the families `oc-arrival`, `oc-surface`, `oc-rule`, `oc-prose`, `oc-colophon`, `oc-dropcap`,
+`oc-register`, `oc-margin-note`, `oc-cartouche`, `oc-grain` and the motion classes but `oc-m-press` and `oc-m-warmdim`) is
+printed by no module of the first page; moved into a sheet that the kit's lazy modules import (`organic/Manuscript.jsx`,
+`Register.jsx`, `Rule.jsx`, `Ornament.jsx`, `HouseColophon.jsx`), it would likely clear the 2,902 B. Not built: two map
+files (`map/WorldPulsePanel.jsx`, `map/AdvanceReport.jsx`, the map being tabled), the shell's `primitives/Toast.jsx` and
+`design/organic/motion.js` (class names built at run time) print some of those families, so a move must leave theirs or
+touch the map; for the chair to order with the JS half or apart.
+
+## UNIT 7: THE SECOND MERGE'S OWN LIST. BUILT (nothing to change) (CURES REDS 2)
+
+- THE HERO'S SECOND BUTTON: no test or browser case pins it (every spec and test searched by its names); `homeLanding`
+  already reads it gone (its re-aims of rows M1, M2 and ruled line 4); the buttons' lane's two commits that drew it
+  (`23d4f4716`, `82fa94b8d`) touched no test. Nothing to re-aim.
+- THE WASH GENERATOR'S OWN CHECK on this tree: `node scripts/generate-wash-outlines.mjs --check` exit 0, "12 outline(s) are the
+  generator's own"; `tests/build/washOutlines.test.js` 49 of 49. Nothing to cure.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. UNIT 2, the bar's inset written as `clamp(1rem, 4%, 2.5rem)` (the kit page's own clamp with a percentage in place of cqi), not
@@ -184,11 +226,12 @@ RUNS: both files green; eslint clean. OPTIONAL FOLLOW-UP, NOT BUILT: `--dark-bar
    drawn no more, is not asked for (the applied line prints the chosen values).
 6. UNIT 4 (CURES REDS 2), the population label at 14 px, not LOOK SITE 4's 11 px, so that both lanes' pins hold.
 7. UNIT 4 (CURES REDS 2), the DM Screen as the example of today's ground in `arrowHeader` and `washWrapper`.
+8. UNIT 4 (CURES REDS 2), `lookPanelsPageHead`: "the way back still goes back" re-aimed to "the page draws no way back of its
+   own and never leaves by itself" (the site's Library is the way back, which the case cannot mount).
 9. UNIT 5, which two shadows: the dark bar's and the welcome-back card's (both on the paper, neither of the map, the share
    panel or a paid dialog); the dossier's ladder dialog (a purchase) and the help popover (the map's toolbar shares it) left.
 10. UNIT 5, the device counter's anchor re-aimed to a drawing of the devices, not removed.
-8. UNIT 4 (CURES REDS 2), `lookPanelsPageHead`: "the way back still goes back" re-aimed to "the page draws no way back of its
-   own and never leaves by itself" (the site's Library is the way back, which the case cannot mount).
+
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -217,7 +260,8 @@ RUNS: both files green; eslint clean. OPTIONAL FOLLOW-UP, NOT BUILT: `--dark-bar
    name; its tip is the last push named below the units.
 2. The base reds above are this lane's base figures (N-96 (d)). Units (1) to (4) are BUILT and pushed (unit 4 in two parts, the
    second by CURES REDS 2); its four reds left are named under UNIT 4, SECOND PART, LEFT RED.
-3. NEXT, in order: (5) is BUILT; (6) the two first-paint budgets (by what loads first, never by a budget's
+3. NEXT: (5) and (7) are BUILT; (6) is STOPPED FOR THE CHAIR (its section above): build it only as the chair's ruling
+   says, by the record (`CHAIR-HANDOFF-TWENTY-FIRST.md`, an X entry naming CURES REDS) or its message. As it stood: (6) the two first-paint budgets (by what loads first, never by a budget's
    edit); (7) the second merge's own list (a test of the buttons' lane pinning the landing hero's second button: re-aimed, the
    button stays out; the wash generator's own check run on the tree, a difference cured in the generator's input). Each unit
    run by name first on the tip, pushed alone by `git push origin HEAD:refs/heads/lane/cures-reds-2026-12-16`; one line to the
