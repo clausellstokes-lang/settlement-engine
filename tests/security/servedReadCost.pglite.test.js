@@ -33,15 +33,29 @@ let db;
 let k = 0;
 async function publish(owner, hides, slug) {
   const id = `00000000-0000-0000-0000-${String(910_000_000_000 + k).padStart(12, '0')}`;
+  // 222 (one way at a time): stored shared in the Gallery; its players' link `${slug}-link` is taken for each link read (onLink)
   await db.query(`insert into public.settlements(id, user_id, name, tier, data, is_public, public_slug, unlisted_slug, visibility, published_at)
-    values ($1, $2, $3, 'town', $4::jsonb, true, $5, $6, 'unlisted', $7)`,
-  [id, owner, `Town ${k}`, JSON.stringify(record(k, hides)), slug, `${slug}-link`, new Date(Date.UTC(2026, 0, 1, 0, k)).toISOString()]);
+    values ($1, $2, $3, 'town', $4::jsonb, true, $5, null, 'public', $6)`,
+  [id, owner, `Town ${k}`, JSON.stringify(record(k, hides)), slug, new Date(Date.UTC(2026, 0, 1, 0, k)).toISOString()]);
   k += 1;
 }
 
 const CALLS = `select coalesce(sum(calls) filter (where funcname = '_gallery_mask_text'), 0)::int as mask,
   coalesce(sum(calls) filter (where funcname = '_gallery_hidden_power_names'), 0)::int as names
   from pg_stat_xact_user_functions`;
+
+/**
+ * The same stored row on its players' link for `fn` (222: a row is shared one way at a time), then back in the Gallery. The
+ * moves stand outside each measured read's own transaction, so no count of a read includes them.
+ * @param {string} link `${slug}-link` @param {() => Promise<any>} fn
+ */
+async function onLink(link, fn) {
+  const slug = link.replace(/-link$/, '');
+  await db.query(`update public.settlements set is_public = false, unlisted_slug = $2, visibility = 'unlisted' where public_slug = $1`, [slug, link]);
+  try { return await fn(); } finally {
+    await db.query(`update public.settlements set unlisted_slug = null, visibility = 'public', is_public = true where public_slug = $1`, [slug]);
+  }
+}
 
 /** One read in its own transaction as `role`: its rows, and the mask's and the names helper's calls during it. */
 async function read(role, sql, args = [], uid = OWNER) {
@@ -80,7 +94,7 @@ describe('servedReadCost — the served veil masks the rows a read serves (217, 
       expect(dossier.rows).toEqual([{ terrain: 'hills' }]);
       expect({ role, mask: dossier.mask }).toEqual({ role, mask: 0 });
       expect(dossier.names, role).toBeLessThanOrEqual(1); // the record's own root pass reads its names once
-      const link = await read(role, 'select public.get_unlisted_dossier($1) as d', ['plain-0-link']);
+      const link = await onLink('plain-0-link', () => read(role, 'select public.get_unlisted_dossier($1) as d', ['plain-0-link']));
       expect(link.rows[0].d.dossier.config.terrainType).toBe('hills');
       expect({ role, mask: link.mask }).toEqual({ role, mask: 0 });
     }
@@ -88,8 +102,8 @@ describe('servedReadCost — the served veil masks the rows a read serves (217, 
 
   it('F8: the link computes its served record once a read: a record that hides nothing, and one that hides a power', async () => {
     for (const role of ROLES) {
-      const plain = await read(role, 'select public.get_unlisted_dossier($1) as d', ['plain-0-link']);
-      const hiding = await read(role, 'select public.get_unlisted_dossier($1) as d', ['hiding-0-link']);
+      const plain = await onLink('plain-0-link', () => read(role, 'select public.get_unlisted_dossier($1) as d', ['plain-0-link']));
+      const hiding = await onLink('hiding-0-link', () => read(role, 'select public.get_unlisted_dossier($1) as d', ['hiding-0-link']));
       expect(hiding.rows[0].d.dossier.config.terrainType).toBe(MASKED);
       expect({ role, mask: plain.mask }).toEqual({ role, mask: 0 });
       expect(plain.names, `${role}: the plain record's names`).toBeLessThanOrEqual(4);
@@ -148,7 +162,7 @@ describe('servedReadCost — the served veil masks the rows a read serves (217, 
     try {
       await db.query('update public.settlements set gallery_member_overrides = $2::jsonb where public_slug = any($1)', [slugs, JSON.stringify(ov)]);
       for (const role of ROLES) {
-        for (const slug of slugs) {
+        for (const slug of slugs) await onLink(`${slug}-link`, async () => {
           await db.exec('begin');
           try {
             await db.exec(`select set_config('test.uid', '${role === 'authenticated' ? OWNER : ''}', true)`);
@@ -160,7 +174,7 @@ describe('servedReadCost — the served veil masks the rows a read serves (217, 
           } finally {
             await db.exec('commit');
           }
-        }
+        });
       }
     } finally {
       for (const r of was) await db.query('update public.settlements set gallery_member_overrides = $2::jsonb where public_slug = $1', [r.public_slug, r.o === null ? null : JSON.stringify(r.o)]);
