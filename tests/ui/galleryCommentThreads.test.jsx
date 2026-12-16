@@ -87,6 +87,9 @@ describe('R2: the threads, the order, the pin and the pages on the page', () => 
     fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
     const line = screen.getByPlaceholderText('Add a reply');
     expect(line.value).toBe('@Ann_Writes ');
+    // the line takes the keyboard with its caret after the @name, so what is typed follows it (seen in the pictures of 11:15 UTC)
+    expect(document.activeElement).toBe(line);
+    expect(line.selectionStart).toBe(line.value.length);
     fireEvent.change(line, { target: { value: '@Ann_Writes agreed' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Post reply' })); });
     expect(replyToGalleryComment).toHaveBeenCalledWith('c1', '@Ann_Writes agreed');
@@ -169,5 +172,15 @@ describe('R2: the threads, the order, the pin and the pages on the page', () => 
     const foot = v.container.querySelector('.gv-comment__foot');
     const words = [...foot.querySelectorAll('button')].map((b) => b.textContent);
     expect(words.slice(-2)).toEqual(['Reply', 'Report']);
+  });
+
+  test('(c2) a pin or an unpin that fails says so in its own words', async () => {
+    pinGalleryComment.mockRejectedValueOnce(new Error(''));
+    unpinGalleryComment.mockRejectedValueOnce(new Error(''));
+    await mount([row('c1'), row('c2', { isPinned: true })], { isMaker: true });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Pin' })); });
+    expect(screen.getByRole('alert').textContent).toBe('Comment could not be pinned.');
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Unpin' })); });
+    expect(screen.getByRole('alert').textContent).toBe('Comment could not be unpinned.');
   });
 });

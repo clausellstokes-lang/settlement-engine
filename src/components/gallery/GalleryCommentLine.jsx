@@ -19,8 +19,13 @@ export default function GalleryCommentLine({ value, onChange, dossierId, placeho
   const [active, setActive] = useState(0);
   const askedRef = useRef(false);
   const lineRef = useRef(null);
-  // A reply line takes the keyboard when the reader's own press of Reply opens it.
-  useEffect(() => { if (focusOnOpen) lineRef.current?.focus(); }, [focusOnOpen]);
+  // A reply line takes the keyboard when the reader's own press of Reply opens it, its caret after the @name it starts with.
+  useEffect(() => {
+    const line = lineRef.current;
+    if (!focusOnOpen || !line) return;
+    line.focus();
+    line.setSelectionRange(line.value.length, line.value.length);
+  }, [focusOnOpen]);
   const listId = useId();
 
   const offered = typing && Array.isArray(names)

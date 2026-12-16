@@ -1,7 +1,11 @@
 import { BODY, FS, GOLD_SOFT, INK, SECOND, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { viewToPath } from '../../lib/routes.js';
+import { navigate } from '../../hooks/useRoute.js';
 import { useOperatorMessages } from './OperatorMessagesProvider.jsx';
+
+/** A click the house's page links take for themselves: the main button, no modifier key (LegalRibbonRow's rule). */
+const plainClick = (e) => !(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
 
 function noticeDate(value) {
   const date = value ? new Date(value) : null;
@@ -19,7 +23,8 @@ export function noticeLine(notice) {
 /**
  * GalleryCommentNoticeList (COMMUNITY REPLIES 1, R2; the chair's ruling (f) of 08:35 UTC on 2026-12-16): Messages' second list,
  * under the site's messages, headed "Replies and mentions": a reply to your comment, or your @name, each a row on the paper under a
- * hairline, the unread row on its ground, its line a link to the settlement's page (opening it marks it read), its first words
+ * hairline, the unread row on its ground, its line a link to the settlement's page in the house's page-link form (a plain click
+ * marks the notice read, then opens the page in place through the app's own navigation; a modified click is the browser's), its first words
  * under it, and "Clear". A notice carries only what the settlement's page shows every reader (migration 221). With no notices,
  * nothing is drawn.
  */
@@ -41,7 +46,12 @@ export default function GalleryCommentNoticeList() {
                 <span style={{ color: BODY, fontSize: FS['14'] }}>{noticeDate(notice.createdAt)}</span>
                 {unread && <span style={{ color: SECOND, fontSize: FS['14'], fontWeight: 800 }}>Unread</span>}
               </span>
-              <a href={viewToPath('gallery', { slug: notice.settlementSlug })} onClick={() => { markNoticeRead(notice.id).catch(() => {}); }}
+              <a href={viewToPath('gallery', { slug: notice.settlementSlug })}
+                onClick={(e) => {
+                  if (!plainClick(e)) return;
+                  e.preventDefault();
+                  markNoticeRead(notice.id).catch(() => {}).finally(() => navigate('gallery', { params: { slug: notice.settlementSlug } }));
+                }}
                 style={{ color: INK, fontSize: FS['14'], fontWeight: unread ? 800 : 600, overflowWrap: 'anywhere' }}>
                 {noticeLine(notice)}
               </a>

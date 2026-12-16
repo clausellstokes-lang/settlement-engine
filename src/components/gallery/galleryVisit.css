@@ -92,6 +92,7 @@
 .gv-comment--reply { padding: 0.6rem 0; }
 .gv-comment__more { padding: 0.3rem 0 0; }
 .gv-comments__more { padding-top: 0.3rem; }
+.gv-comment__more .lk-act__press, .gv-comments__more .lk-act__press { font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
 .gv-comments__write--reply { margin-top: 0.6rem; }
 /* (c) THE MAKER'S MARK: a small gold uppercase word beside the maker's name */
 .gv-comment__maker { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em;

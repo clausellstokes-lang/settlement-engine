@@ -16,11 +16,13 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
+const navigate = vi.hoisted(() => vi.fn());
+vi.mock('../../src/hooks/useRoute.js', async (importOriginal) => ({ ...(await importOriginal()), navigate }));
 
 import OperatorMessagesProvider, { useOperatorMessages } from '../../src/components/account/OperatorMessagesProvider.jsx';
 import AccountMessagesSection from '../../src/components/account/AccountMessagesSection.jsx';
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); navigate.mockReset(); });
 
 const service = () => ({
   listMyOperatorMessages: vi.fn().mockResolvedValue([]),
@@ -73,7 +75,6 @@ describe('R2: the notices in Messages', () => {
     const ns = noticeService(1);
     render(<OperatorMessagesProvider service={service()} noticeService={ns}><CountProbe /><AccountMessagesSection /></OperatorMessagesProvider>);
     const link = (await screen.findByText('BenOfTheHill replied to your comment on Harrowmere')).closest('a');
-    link.addEventListener('click', (e) => e.preventDefault());
     await act(async () => { fireEvent.click(link); });
     expect(ns.markGalleryCommentNoticeRead).toHaveBeenCalledWith('n1');
     await waitFor(() => expect(screen.getByLabelText('Unread probe').textContent).toBe('2'));
@@ -88,5 +89,23 @@ describe('R2: the notices in Messages', () => {
     render(<OperatorMessagesProvider service={service()} noticeService={none}><AccountMessagesSection /></OperatorMessagesProvider>);
     await screen.findByText('You have no messages from SettlementForge.');
     expect(screen.queryByRole('heading', { name: 'Replies and mentions' })).toBeNull();
+  });
+
+  it('(c1) the house\'s page link: a plain click marks the notice read and opens the page in place, no reload; a modified click is the browser\'s', async () => {
+    const ns = noticeService(1);
+    render(<OperatorMessagesProvider service={service()} noticeService={ns}><AccountMessagesSection /></OperatorMessagesProvider>);
+    const link = (await screen.findByText('BenOfTheHill replied to your comment on Harrowmere')).closest('a');
+    let followed = true;
+    await act(async () => { followed = fireEvent.click(link); });
+    expect(followed).toBe(false); // the default (a whole-site reload) is held
+    expect(ns.markGalleryCommentNoticeRead).toHaveBeenCalledWith('n1');
+    await waitFor(() => expect(navigate).toHaveBeenCalledWith('gallery', { params: { slug: 'harrowmere-x1' } }));
+    expect(ns.markGalleryCommentNoticeRead.mock.invocationCallOrder[0]).toBeLessThan(navigate.mock.invocationCallOrder[0]);
+    navigate.mockClear();
+    const other = screen.getByText('A DM mentioned you on Elsewhere').closest('a');
+    let followedMeta = false;
+    await act(async () => { followedMeta = fireEvent.click(other, { metaKey: true }); });
+    expect(followedMeta).toBe(true);
+    expect(navigate).not.toHaveBeenCalled();
   });
 });

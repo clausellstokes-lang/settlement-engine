@@ -306,7 +306,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       if (on) await pinGalleryComment(comment.id); else await unpinGalleryComment(comment.id);
       await loadFirst();
     } catch (err) {
-      setError(err?.message || 'Comment is not available');
+      setError(err?.message || (on ? 'Comment could not be pinned.' : 'Comment could not be unpinned.'));
     } finally {
       setBusy(false);
     }

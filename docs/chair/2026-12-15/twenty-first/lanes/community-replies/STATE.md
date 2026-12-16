@@ -69,6 +69,18 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
   loaded, MAKER on every comment, Report before Reply on a phone, the first order "newest", an @ list of any name, two badges,
   Clear clearing the wrong notice), each red; every planted file's sha256 equal after. The wider gallery, comment and messages
   suites (75 files, 468 cases): the same three reds as on the base, nothing more (`galleryPage` two, the kebab report one).
+- R2 READ by the chair at 11:08 UTC (d2ff5d68f0); choices 26 to 36 stand for the owner. TWO CURES ORDERED, built in one push,
+  red first: (c1) the notice's link takes the house's page-link form (a plain click is held, marks the notice read, then opens
+  the settlement's page in place by the app's `navigate`; a click with a modifier key is the browser's); (c2) a failed pin says
+  "Comment could not be pinned.", a failed unpin "Comment could not be unpinned." (no unapproved fallback). 2 cases red, then
+  green; 4 plants each red. THE PICTURES the chair asked for, at 1440 and 390, in `pictures-r2/` beside this file: a thread
+  with three replies and "Show more replies", the pinned reply's head ("Pinned", "Reply to {name}") (`comments-*`); the reply
+  line open with the @ list (`reply-line-*`); Messages' "Replies and mentions", one unread and one read (`messages-*`). Drawn
+  from a scratch harness outside the repository (the real components, fixed rows, the site's sheets). THE PICTURES FOUND TWO
+  FAULTS, both cured in this push: the reply line took the keyboard with its caret BEFORE its @name, so typing went in front
+  of it (a case added red first: the caret stands after the @name); "Show more replies" printed larger than the other actions
+  (now 14 px in the body ink, as the foot's actions). Seen and not changed: the open @ list lies over "Post reply" and "Cancel"
+  until a name is chosen or Escape is pressed.
 
 ## R1: WHAT IS BUILT
 
@@ -154,7 +166,7 @@ R2 (26 to 37):
     The maker's Pin stands after Reply in the foot.
 36. `fetchGalleryComments` (gallery.js) takes the order and the cursor and reads through `fetchGalleryCommentPage`; a row with no
     `replyToId` is a top comment (older callers and tests give none).
-37. No pictures were drawn for this push: the look is on the fast track; the chair may ask for them.
+37. WITHDRAWN at the chair's order of 11:08 UTC: the pictures are drawn (`pictures-r2/`).
 R1b (16 to 25):
 16. `list_gallery_comments(uuid)` (172's signature) stays, as the default first page ("top"): the register matches every chain,
     and chains before 221 hold that signature. The paged reader is `list_gallery_comments(uuid, text, integer, timestamptz,
@@ -220,8 +232,8 @@ mentioned you on {settlement}", "Clear" ("Unread" existing). The Comments headin
    branch `lane/chair-2026-11-08`, then the chair's file for entries naming COMMUNITY REPLIES.
 2. R1 and R1b are done. Re-run `npx vitest run tests/security/galleryCommentReplies.pglite.test.js tests/lib/galleryCommentReplies.test.js`
    (74 and 7 green) before building on it.
-3. R1, R1b and R2 are built and pushed. Re-run, by name, `tests/ui/galleryCommentThreads.test.jsx` (13) and
-   `tests/ui/galleryCommentNotices.test.jsx` (5). Next: the chair's reading of R2 and any cure it orders; nothing else is
+3. R1, R1b and R2 and its two cures are built and pushed. Re-run, by name, `tests/ui/galleryCommentThreads.test.jsx` (14)
+   and `tests/ui/galleryCommentNotices.test.jsx` (6). Next: the chair's reading of R2 and any cure it orders; nothing else is
    open. Yours: the comment box, the comment list, the replies, the @ list, the notices, Messages' new kind. Not yours: any
    composer of a shared settlement, any reader of the stored settlement, the share panel, the sign-in pop-up, the Community
    tab's frame, the From the maker list (GALLERY VISITOR 1's), the share settings, the paper's look.
