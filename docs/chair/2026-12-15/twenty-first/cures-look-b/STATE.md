@@ -309,6 +309,10 @@ went red by the change and are re-aimed (SIGNED 9 to 13); every other red is red
 13. (47) `tests/components/createAdvancedCensus.expected.json`: the folded mark of Create's heads, old `▲` (1374
    places), new `▴`, by one substitution of that glyph alone, not by a new recording; `createAdvancedCensus.test.jsx`
    green on it, which shows the substitution exact. Named to the chair, who may rule it the owner's instead.
+   SIGNED BY THE CHAIR, 9 to 13, by its message of 06:41 UTC on 2026-12-16 (13 included); the two vote marks of TO FIX
+   13 left to GALLERY VISITOR 1. Nothing more ordered then: hold for faults from the sixth merge's pictures. The tip
+   for the seventh merge is `e4af71c0a5824323acea36dfdaedc926c702d377` (the chair's message quoted a mistyped sha of
+   this seat's, corrected by message).
 
 ## TO FIX AFTERWARDS
 
