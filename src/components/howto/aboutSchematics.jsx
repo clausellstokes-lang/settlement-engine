@@ -40,7 +40,7 @@ export function WholeLoopSchematic() {
       <path d={`M ${xs[n - 1]} ${cy} C ${xs[n - 1] + 30} ${cy + 64}, ${xs[0] - 30} ${cy + 64}, ${xs[0]} ${cy}`}
         fill="none" stroke={GOLD} strokeWidth="1.5" strokeDasharray="1 5" strokeLinecap="round" />
       <text x={(xs[0] + xs[n - 1]) / 2} y={cy + 74} textAnchor="middle"
-        fontFamily={sans} fontSize="11" fill={SEC} fontStyle="italic">
+        fontFamily={sans} fontSize="12" fill={SEC} fontStyle="italic">
         play sets the next conditions
       </text>
       {LOOP.map((label, i) => (
@@ -77,7 +77,7 @@ export function TickDiagram() {
       aria-label="One step: your conditions go in, and the same start always forges the same settlement."
       style={{ maxWidth: '100%', height: 'auto', display: 'block' }}>
       {/* inputs (left) */}
-      <text x="86" y="40" textAnchor="middle" fontFamily={sans} fontSize="11" fill={SEC}
+      <text x="86" y="40" textAnchor="middle" fontFamily={sans} fontSize="12" fill={SEC}
         letterSpacing="0.08em" style={{ textTransform: 'uppercase' }}>in</text>
       {['start', 'conditions', 'before'].map((t, i) => (
         <g key={t}>
@@ -105,7 +105,7 @@ export function TickDiagram() {
       <line x1="418" y1="115" x2="540" y2="115" stroke={INK} strokeWidth="1.25" />
       <path d="M 532 111 L 540 115 L 532 119" fill="none" stroke={INK} strokeWidth="1.2"
         strokeLinejoin="round" strokeLinecap="round" />
-      <text x="612" y="40" textAnchor="middle" fontFamily={sans} fontSize="11" fill={SEC}
+      <text x="612" y="40" textAnchor="middle" fontFamily={sans} fontSize="12" fill={SEC}
         letterSpacing="0.08em" style={{ textTransform: 'uppercase' }}>the record</text>
       <rect x="548" y="66" width="150" height="98" rx="4" fill="#FFFDF8" stroke={INK} strokeWidth="1.5" />
       {[0, 1, 2, 3].map((i) => (

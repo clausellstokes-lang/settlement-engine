@@ -236,6 +236,14 @@ export const VIEW_GROUNDS = Object.freeze({
     hub: Object.freeze({ wash: 'gallery', width: 'working' }),
     frame: DOSSIER,
   }) }),
+  // CURES LOOK B 3, units (57) and (58): the purchase's result page (every state it has) and the DM screen with no
+  // settlement open stand on the house's reading sheet. Each borrows an outline the list already holds (no new outline
+  // generated): the purchase Create's, whose painting it shows; the screen the Library's, where its one line sends the
+  // reader. The screen with a settlement open (`settlement`) keeps today's ground.
+  'dossier-success': Object.freeze({ wash: 'create', width: 'reading' }),
+  screen: Object.freeze({ pages: Object.freeze({
+    empty: Object.freeze({ wash: 'library', width: 'reading' }),
+  }) }),
 });
 
 const DEFAULT_BG = 'create';
@@ -335,6 +343,7 @@ export function resolveViewBackground(
  *   generate:   `settlement` (a settlement in the store: the wait and a made settlement); `basic`, `advanced` (the
  *               mode's form); `first` (no mode: the first screen). A mode the UI cannot reach (`custom`) names no page.
  *   settlements: `settlement` (params.id: a saved settlement's page); `list` (the Library's shelf).
+ *   screen:     `settlement` (a settlement in the store: the DM screen's tools); `empty` (no settlement open).
  * @param {{ view?: string, params?: object|null, search?: string, wizardMode?: string|null, settlement?: any }} args
  * @returns {string|null}
  */
@@ -354,6 +363,7 @@ export function viewPage({ view, params = null, search = '', wizardMode = null, 
     if (p.section) return p.section === 'custom' ? 'custom' : 'section';
     return p.entry ? 'entry' : 'hub';
   }
+  if (view === 'screen') return settlement ? 'settlement' : 'empty';
   return null;
 }
 

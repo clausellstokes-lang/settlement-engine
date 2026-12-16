@@ -1,4 +1,4 @@
-# CURES LOOK B 1 AND 2: STATE
+# CURES LOOK B 1, 2 AND 3: STATE
 
 Seat: CURES LOOK B 1, a builder seat of the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK).
 Lane: `lane/cures-look-b-2026-12-16`, made at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (THE THIRD MERGE, the tip of
@@ -9,6 +9,11 @@ track (X-7 point 2 (c) to (i)): no red-first proof, no plant, no walker run for 
 and (24) say; every press does what it does today save where (26) and (24) say.
 SUCCEEDED by CURES LOOK B 2 (seated about 05:00 UTC on 2026-12-16, its seating message in `seats/` on the record), which
 took the lane at `09f4667ae5ee3210599b6e21025d4be7cb5388b8` and its order: (36)'s chips, then one line to the chair.
+SUCCEEDED by CURES LOOK B 3 (seated about 10:45 UTC on 2026-12-16 in session_019yED1PP2FCHPe7Fg5WnwMk; its seating
+message in `seats/` on the record), which took the lane at `462dffc4236fbbe1ac3f372524ce92fc53517cb9` and its order, in
+this order: (a) merge the seventh merge `828f1782` and then the eighth the moment its sha comes; (57), (58), (59) on the
+fast track in one push; then (56), the sign-in family in the house look, a RULED EXCEPTION read whole by the chair
+before it joins, only after the eighth is merged, its pictures sent to the chair by message before its push.
 
 ## UNITS
 
@@ -28,6 +33,12 @@ took the lane at `09f4667ae5ee3210599b6e21025d4be7cb5388b8` and its order: (36)'
 | (36) | (X-10 point 1 (s); the chair's 03:43 and 03:47 messages) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; desk one row of six, phone two rows of three; a visitor's one size plain. ADD (03:47): Designer mode's chips (`crChipStyle`, `src/components/generate/crChip.js`; `ChangeModeBar.jsx`, `ConfigurationPanel.jsx`) take the kit's chosen blot and plain words | THE SIZES BUILT `09f4667a`; THE CHIPS BUILT by CURES LOOK B 2 (this push) |
 | (36)(g) | (the chair's 05:27 UTC message, the owner's word of about 05:26 UTC over (36)(d)) a signed-out visitor's one size, Town, wears the same black blot as a member's chosen size | BUILT by CURES LOOK B 2 (this push) |
 | (47) | (the chair's 05:39 UTC message; the owner's word of about 05:38 UTC) every triangle on the site follows the fold rule: folded ▴, open ▾, and a triangle marks a fold and nothing else | BUILT by CURES LOOK B 2 (this push) |
+| (a) | THE SEVENTH MERGE `828f1782537257e76503406fe31445884ffd9e7e` merged into the lane (a merge, clean, no conflict) | DONE `39c80aa0c587a0bc5f7612b137a5a990aa8df8c5` (CURES LOOK B 3), pushed |
+| (57) | the purchase's result page (`/checkout/success`, every state) on the house's sheet; its actions blots, the main one gold; its title in the sheets' face; no word, link or order of lines changed | BUILT (CURES LOOK B 3, this push) |
+| (58) | the DM screen with no settlement open (`/screen`) on the house's sheet, the title in the sheets' face; no word changed | BUILT (CURES LOOK B 3, this push) |
+| (59) | What this is: the three printed lines under 12 px raised to the floor, size only | BUILT (CURES LOOK B 3, this push) |
+| (a') | THE EIGHTH MERGE, the moment its sha comes | NOT YET: no sha received |
+| (56) | the sign-in family in the house look (a ruled exception, not on the fast track) | NOT BUILT: waits on the eighth merge |
 
 ## UNIT (26)
 
@@ -238,6 +249,38 @@ build, old (`44e0c2f5`) beside new: `pictures/47a-jumpto-390-old-new.webp` (a se
 (Create's open category head, signed in). Ran by name the 180 files that touch these glyphs or these components: four
 went red by the change and are re-aimed (SIGNED 9 to 13); every other red is red on the base alike (TO FIX AFTERWARDS 11).
 
+## UNITS (57), (58), (59) (CURES LOOK B 3, the fast track, one push)
+
+BASE: the lane at `39c80aa0` (the seventh merge merged in). Pictures, old (`39c80aa0`) beside new, each from this
+seat's own e2e build (`npx vite --mode e2e`), signed out, at 1440 and 390 (`pictures/` beside this file):
+`57-failed-*`, `57-checking-*`, `57-retryable-*`, `57-verified-*` (the four states; the three past the first were reached
+in the browser by standing in the verify call's answer, never by a real purchase), `58-screen-empty-*`,
+`59-loop-*` and `59-tick-*` (the two drawings of What this is, cut to their plates), each `-1440-old-new.webp` and
+`-390-old-new.webp`.
+
+(57) `src/components/SingleDossierSuccessPage.jsx`: every state (could not be confirmed, not confirmed yet, confirming,
+ready) stands in one `Sheet`, the grammar's root and reading sheet (`.sg` > `.sg-sheet.sg-sheet--reading`), on the wash
+its view is now listed for (`src/config/pageBackgrounds.js` VIEW_GROUNDS `'dossier-success'`: outline `create`, the
+reading width). The square white box, its edge and its gradient go; the titles take the sheets' face by `.sg h1` and
+`.sg h2` (Lora 32 and 22 bold at the desk, 28 at a phone; they were Crimson Text 24 to 28); "Email support", the one
+main action of its state and a link still (`<a href=mailto>`), is the grammar's gold blot (`.sg-btn--main`, as the
+Founders' letter draws its link) in the main button's gold on paper (`--oc-btn-blotgold`, unit (18)); "Download PDF",
+"Try again", "Forge a settlement", "Create a free account" and "Forge another" were the shared Button already and are
+drawn by it as before (one gold per view: "Create a free account" is the `gold` variant, which the shared Button draws
+sepia). The sign-up part's white card goes: it stands on the paper under a hairline. The green square tile under the
+check goes: the check is a mark in the success ink. Words, links, handlers, the human check and the order of lines
+unchanged.
+
+(58) `src/components/screen/DmScreen.jsx`: with no settlement open the page returns the grammar's reading sheet on the
+wash (VIEW_GROUNDS `screen.empty`, outline `library`; `viewPage` names the screen's two pages, `empty` and
+`settlement`): `h1` "DM Screen" in the sheet's head, `h3` "No settlement open" (the card's own heading level) and the one
+line with its link, unchanged. With a settlement open the page is today's, byte for byte in its drawing (the view
+control, the grid, the panels); the `settlement &&` guards inside it fall away because that branch now draws only then.
+
+(59) `src/components/howto/aboutSchematics.jsx`: the three labels measured at 11 px in this seat's build (by every text
+node's computed size under `main`, at 1440 and 390: "play sets the next conditions", "in", "the record"), each a
+label, not reading or pressed words, raised to 12. Nothing else measured under 12 on the page.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -267,6 +310,16 @@ went red by the change and are re-aimed (SIGNED 9 to 13); every other red is red
 14. (36) the chosen blot is drawn on the station's own button by the kit's classes and custom properties (the shared
     Button's own-look rule would refuse the station's class); 8 px gaps; the blot's room 4 px by 8 px inside each
     station; at the desk the stations take their words' width, not equal shares.
+
+15. (57) the page's lines stand at the sheet's start, as the house's other sheets stand, where the box centred them.
+16. (57) the wash's outline is Create's (`create`), whose painting the page already shows; no new outline generated.
+17. (57) "Email support" in the deeper gold on paper through the grammar's own blot class, its link kept a link (the
+    shared Button draws only a `button`; turning the link into one would change its element).
+18. (57) the green square tile under the ready state's check goes; the check is kept, 32 px, in the success green.
+19. (57) the retry state's "email support" link loses its own gold ink and takes the house's link ink (the body's ink,
+    underlined); the italic line under "Your dossier is ready" moves from Crimson Text to Lora italic.
+20. (58) the wash's outline is the Library's (`library`), where its one line sends the reader; no new outline.
+21. (58) the sheet is the reading width (666 px), the screen's empty state being one title and one line.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -314,6 +367,15 @@ went red by the change and are re-aimed (SIGNED 9 to 13); every other red is red
    for the seventh merge is `e4af71c0a5824323acea36dfdaedc926c702d377` (the chair's message quoted a mistyped sha of
    this seat's, corrected by message).
 
+14. (58) `tests/copy/wordsBuildC.pins.test.js` RULED-7 D5: the needle that holds "No settlement open" standing, old
+   `'<Card title="No settlement open">'`, new `'<h3>No settlement open</h3>'`. Cause: the words leave the card for the
+   sheet (58); the words themselves unchanged.
+15. (58) `tests/components/washWrapper.test.jsx`: the row of today's ground, old `['screen', '/screen', ['parchment-bg',
+   'page-bg']]` (no settlement), new the same with a settlement open (`{ settlement: { name: 'Ash' } }`, the row's
+   store); the table reads a row's store. Cause: the screen with no settlement now stands on the wash (58).
+16. (58) `tests/config/viewPages.test.js` ADDRESS_OF: one row added, `screen: { empty: '/screen null/false',
+   settlement: '/screen null/true' }`. Cause: the screen now names two pages (58).
+
 ## TO FIX AFTERWARDS
 
 1. Red on the base `eafdbfab` and on this lane alike (12): `tests/components/createFirstScreen.guards.test.jsx`, the
@@ -359,6 +421,15 @@ went red by the change and are re-aimed (SIGNED 9 to 13); every other red is red
    outline replaces in the sixth merge. Named to the chair, untouched. The census re-run on the joined tree finds nothing
    else new; (47)'s re-aimed tests and (36)'s gauge and chips tests green on it but the known timeout (TO FIX 11).
 
+14. Red on `39c80aa0` (the seventh merge merged in) and on this lane alike, met in (57) to (59)'s run:
+   `tests/copy/wordsBuildC.pins.test.js` RULED-4 DS4 (1), `tests/components/lookSiteFiveSteps.test.jsx` (2),
+   `tests/ui/aboutManifesto.test.jsx` (1), `tests/components/doorsCuresAboutCausal.test.jsx` (2),
+   `tests/components/doorsGuideAboutManifesto.test.jsx` (2). Not this seat's.
+15. (58), seen and not ordered: the empty screen's one line is 13 px in the muted ink (`FS.sm`), under the 14 px floor
+   for reading words; and (57)'s small lines (the record, the receipt line) likewise. Size only, if the chair orders it.
+16. (57) and (58), seen: at a phone the sheet runs to the footer (the page's wrapper is the screen's height), as the
+   sign-in family's pages do; the order of (56) cures that family's height, and the same cure would fit these.
+
 ## RESUME PLAN (for a successor on another account)
 
 1. Read the seating message (`docs/chair/2026-12-15/twenty-first/seats/` on `lane/chair-2026-11-08`), COMMON-TWENTIETH,
@@ -366,12 +437,20 @@ went red by the change and are re-aimed (SIGNED 9 to 13); every other red is red
 2. Fast-forward to this branch's remote tip; `npm ci`. For a look in a browser: `npx vite --mode e2e --port 5173`, a
    stand-in member by `localStorage.settlement_mock_auth` (see `e2e/create-search-echo.spec.js`); launch the
    container's browser by `executablePath` (`/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` here).
-3. DONE: every unit of the table above that reads BUILT or KEPT, the last (47), the fold rule (this push, CURES LOOK
-   B 2), after (36)'s chips at `36baf3053157edc4ce5ea7eec251a0f1068f2396` (accepted) and (36)(g) at
-   `44e0c2f54a8fe4251dfde4277f2c12b66d54124d`; then THE FIFTH MERGE `e2410d99dbb0910b61603e7bc9a3ba617e631f51` merged in
-   (a merge, clean), at the chair's 06:17 UTC order.
-   (34) and (35) are LINK REACH 1's: never build them here.
-4. NEXT: nothing ordered. Say so in one line to the chair (session_019yED1Q88q87QZZumdG6rAK) and wait for its next
-   unit by message; before any new unit fetch the record and read the chair's entries newer than the seating that name
-   this seat or this lane. Push each unit alone by `git push origin HEAD:refs/heads/lane/cures-look-b-2026-12-16`;
-   then one line to the chair.
+3. DONE: every unit of the table above that reads BUILT, KEPT or DONE. (34) and (35) are LINK REACH 1's: never build
+   them here.
+4. NEXT, by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') merge THE EIGHTH MERGE the
+   moment the chair sends its sha (a merge, never a rebase), run the touched files, push. THEN (56), THE SIGN-IN FAMILY
+   IN THE HOUSE LOOK, a ruled exception, not the fast track, read whole by the chair before it joins: the sign-in pop-up
+   (`src/components/auth/AuthPanel.jsx`, `authUI.jsx`; opened by `/signin`, `/register`, `/reset-password` and every
+   Sign in) and the pages `/set-new-password`, `/verify-email`, `/confirm-email` (`SignInSheet.jsx`,
+   `sheetControls.jsx`, `src/styles/signinSheet.css`): every action the shared Button as a blot (one gold), the fields
+   the house's underlines, Sign in / Create account the house's sub tabs (chosen the black blot), titles in Lora, the
+   pop-up's head and Close as the house's other dialogs draw theirs, each sheet only as tall as its matter. NO WORD, no
+   element's kind, label, accessible name, role, handler, order or focus order changes; `CaptchaGate`, every sign-in
+   path, every message and every auth test's meaning unchanged; a test moves only where it pins a drawing, each listed
+   old beside new; nothing under `supabase/` or `tests/security/`. BEFORE ITS PUSH: pictures old beside new at 1440
+   and 390 of the pop-up in each mode and of the three pages, sent to the chair by message with their paths; then push.
+   Push each by `git push origin HEAD:refs/heads/lane/cures-look-b-2026-12-16`, never a pull request; then one line to
+   the chair (session_019yED1Q88q87QZZumdG6rAK). Before each unit fetch the record and read the chair's entries newer
+   than the seating (X-15 and after in `CHAIR-HANDOFF-TWENTY-FIRST.md`).
