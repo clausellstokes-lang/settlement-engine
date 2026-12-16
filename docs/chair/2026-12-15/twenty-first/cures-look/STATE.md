@@ -24,7 +24,7 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | BUILT `94ed8495d0dd740f8d9547d7cf05a6e928bae92c` |
 | (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | BUILT `80f4fca94fe2f4b7c606d74f366f03e26b6fd4ba` |
 | (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | BUILT `a4111c703a919abc1b91c240d39471edf9d990eb` |
-| (22) | (the chair's messages of 02:19, 02:24 and 02:33 UTC) item 1: at 390 the floating arrow lies over no words; item 2: the walk of the 13 pages at 1440 and 390 for any square left, each drawn as its variant's blot; 1b: the Surveyor's door as a slim AI-ink bookmark with its label down the tab | item 1 BUILT `6225ad22c11a16b8984d8a3bf609c66e3c26bc21`, amended `b49ea5c8f1fc47ae76411584860c62f44d0bb4f4` (accepted and signed, 02:48 UTC); item 2 and 1b BUILT (this push) |
+| (22) | (the chair's messages of 02:19, 02:24 and 02:33 UTC) item 1: at 390 the floating arrow lies over no words; item 2: the walk of the 13 pages at 1440 and 390 for any square left, each drawn as its variant's blot; 1b: the Surveyor's door as a slim AI-ink bookmark with its label down the tab | item 1 BUILT `6225ad22c11a16b8984d8a3bf609c66e3c26bc21`, amended `b49ea5c8f1fc47ae76411584860c62f44d0bb4f4` (accepted and signed, 02:48 UTC); item 2 and 1b BUILT `f80dcd871fa31d118ef13e241cc93fc23f14e5ed` (accepted 02:56 UTC); the fields BUILT `6de013df5936eb832c7807888ebd88702a8309d7` |
 | (21) | (the chair's message of 02:18 UTC) the 23 reds of (12) re-aimed to the ruled floor exactly, each old beside new under SIGNED BY THE SEAT; a case needing more than the floor's change is listed and stopped on | not begun |
 | (17) | Pricing's plans table: both columns draw the right column's check mark | BUILT `8c5796542dc08fbc18eb47f0d572b3f70f8e4886` |
 
@@ -318,13 +318,21 @@ unchanged. Ran by name: the eight files naming the door (`surveyorDoor`, `survey
 
 None.
 
+## CLOSE
+
+CLOSED AT THE SEAT'S LINE (its own estimate, 300,000), 2026-12-16 about 03:03 UTC, at the tip that carries this file. Every
+unit built here was pushed and reported; the chair accepted (5), (6), (8) to (17), (22) item 1 amended (its re-aim signed) and
+(22) item 2 and 1b; the fields (02:54 ruling) pushed at `6de013df` and reported. NOT BUILT: (21), and the Account's three held
+parts. Scratch tools (the vite server, the walk scripts) are lost with this session and are not needed to read anything here.
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole, the seating message (record:
    `seats/` or `prompts/START-CURES-LOOK-1.txt` under `docs/chair/2026-12-15/twenty-first/` on `lane/chair-2026-11-08`), the
    order `orders/ORDER-0107-CURES-LOOK-1.txt`, COMMON-TWENTIETH and COMMON-TWENTY-FIRST, then the chair's file from X-7 on
    (and every entry newer than X-9 that names this seat).
-2. BUILT AND PUSHED: (5), (6), (8) to (17), and (22) whole (item 1 amended, item 2, 1b). NEXT: (21) (the 23 reds of (12),
+2. BUILT AND PUSHED: (5), (6), (8) to (17), and (22) whole (item 1 amended, item 2, 1b, the fields). THE CHAIR'S ORDER OF
+   02:56 UTC: the fields (done), then (21), then the Account's parts after the third merge. NEXT: (21) (the 23 reds of (12),
    TO FIX AFTERWARDS item 6, each re-aimed to the ruled floor exactly, 14 for a pressed word and 12 for another needed word;
    a markup capture retaken only where the floor's size is its one change; each old beside new under SIGNED BY THE SEAT; a
    case needing more than the floor's change is listed and stopped on). (18) to (20) are another builder's. HELD until ACCOUNT
