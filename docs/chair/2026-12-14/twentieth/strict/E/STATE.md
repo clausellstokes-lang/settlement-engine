@@ -167,7 +167,15 @@ its reproducibility line), `tests/ui/createModeAsksBeforeDiscard.test.jsx` (1), 
 ### The chair's rulings of 10:28 UTC
 Part 7's build ACCEPTED at `e572cc43` for the ninth merge. Rows 169 and 170 STAY (each name one of a set). Row 174: part 8
 of the table first (old beside new, where each line prints, the pins), pushed alone; BUILD ONLY AFTER THE CHAIR RULES IT.
-PART 8 WRITTEN (rows 195 to 209) and pushed; holding for the ruling.
+PART 8 WRITTEN (rows 195 to 209) and pushed at `0376a7ca`; RULED at 10:37 UTC (197 "Keep an older campaign's custom
+content"; 201 without the save's clause; the rest as drafted) and BUILT in `src/store/operationRegistry.js`, the
+catalogue regenerated, the sitemap unchanged. PINS MOVED: the entry census's five names, old beside new as part 8 has
+them (197 with the ruled word). FOUND AND MOVED WITH THE LABELS, each proved, FOR THE CHAIR'S READING (the chair named
+only the census): `compendiumGrammar` Operations search "settlement" 38 to 39 (row 199's label holds "settlement"); A
+to Z "trade" 41 to 42 (row 199's label leaves P for S, which holds "Set trade-good choices"); A to Z "the" 111 to 109
+(P, now Plague of Beasts and Patron, holds no "the" and hides whole, minus 3; S gains one). No ceiling. TESTS by name
+(36 files: the 22 that read the registry, the Surveyor's, the catalogue's readers, the app-voice walker): green but
+`surveyorInterpretApplyPanel` (1) and `crisisTripleSync` (1), both red on the lane's tip before (listed).
 
 ## RESUME PLAN (for a successor on another account; E 2's, current at each push)
 1. `git fetch origin lane/strict-e-2026-12-16` and stand at its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the
