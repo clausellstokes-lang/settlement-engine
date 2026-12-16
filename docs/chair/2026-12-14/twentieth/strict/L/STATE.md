@@ -5,7 +5,7 @@ Lane: `lane/strict-l-2026-12-16`, made at `a22f00d47ab828099adefa4de806af634cf12
 equal at seating. The unit file is point 5 of the seating message (to stand on the record as
 `docs/chair/2026-12-15/twenty-first/prompts/START-STRICT-L-1.txt`).
 
-## STATUS at 10:01 UTC on 2026-12-16: BUILT WHOLE, THE CHAIR'S RULINGS OF 09:41, 09:42 AND 10:01 UTC INCLUDED
+## STATUS at 11:19 UTC on 2026-12-16: BUILT WHOLE; ACCEPTED FOR THE NINTH MERGE AT ea09eb3f; ROW 32 RE-RULED AT 11:19 UTC
 in both copies, the parity case green. Old / new:
 - welcome: "The free plan holds three saves. Cartographer has unlimited saves." / "A free account keeps three saved
   settlements. Cartographer keeps any number."; "Narrative refinement (the optional prose layer) costs credits per
@@ -105,6 +105,12 @@ the anchor ceiling's lowering standing):
 - The ops alert's sign-off, both copies: "[long dash] SettlementForge ops" / "SettlementForge ops". No mail now holds a
   long dash.
 The pictures below show P20 as it stood before this re-ruling.
+
+RE-RULED AT 11:19 UTC (the chair, by message, after the owner's word that a signed-out visitor gets one forge a day):
+- cap_warning, row 32, both copies: "Without an account, you can forge {capTotal} times a day. Today you have forged
+  {capUsed} times." / "You have reached today's limit without an account." The two placeholders are no longer printed
+  by this mail; the hosted function's rules for them stay, as the client still sends the counters. No test read the
+  counters in this mail, so no pin moved; the parity case holds the two copies equal.
 
 PICTURES (section I, for the chair's look): `pricing-1440.jpg` and `pricing-390.jpg` beside this file, the plans'
 page at this lane's tip, signed out, default flags: the head holds "Pricing" alone; Cartographer's line reads "Forge a
