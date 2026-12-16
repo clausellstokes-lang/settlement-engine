@@ -40,8 +40,8 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (a') | THE EIGHTH MERGE `903a632d492afbd8ad89d719c424bb52285a719e` (the chair's message of 11:09 UTC), merged into the lane (clean; the one file both sides changed, `tests/copy/wordsBuildC.pins.test.js`, changed on different rows) | DONE `bb888d6c2` (CURES LOOK B 3), pushed with this STATE |
 | (56) | the sign-in family in the house look (a ruled exception, not on the fast track) | STRUCK by the owner ("The sign in pop up is good as it is"; the chair's message of 11:18 UTC). Its edits, never committed, were undone; nothing of the pop-up or its pages changed |
 | (60) | THE FOUNDERS' HALL REDESIGNED IN THE HOUSE LOOK (the chair's 11:18 UTC message; the owner: "The founders hall needs to be redesigned"); no word changes | BUILT (this push), pictures sent to the chair first |
-| (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | NEXT |
-| (62) | the Account's picture a circle (the upload and the letter standing in for it) | NOT BUILT |
+| (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | BUILT (this push) |
+| (62) | the Account's picture a circle (the upload and the letter standing in for it) | NEXT |
 | (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | NOT BUILT |
 
 ## UNIT (26)
@@ -298,6 +298,13 @@ the rules between the sections. No word, link, handler, order or purchase line c
 new, signed out and signed in with the letter open: `pictures/60-founders-signed-out-1440-old-new.webp`, `-390-`,
 `pictures/60-founders-signed-in-1440-old-new.webp`, `-390-`.
 
+## UNIT (61), THE LIBRARY'S UPGRADE BEFORE LAUNCH (CURES LOOK B 3)
+
+`src/components/settlements/SaveQuotaMeter.jsx`: while purchases are closed (`purchasesOpen()`, lib/launchGate.js) the
+free meter's "Upgrade" (the launch skin with its "Available at launch" mark) is not drawn; once purchases open it stands
+as before, live, without the mark. The room line ("Room for 3 more saved settlements on Wanderer.") and its bar are
+untouched. Pictures: `pictures/61-library-1440-old-new.webp`, `-390-` (signed in, free, no saves).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -341,6 +348,9 @@ new, signed out and signed in with the letter open: `pictures/60-founders-signed
 22. (60) the wash's outline is the First Hundred's (`first-hundred`), the Hall's sister roll; no new outline generated.
 23. (60) a staff founder's ring becomes a 3 px rule at the row's start (no boxes), the role still written and spoken.
 24. (60) the letter's fields keep their room (five rows) and their resize handle; only the box becomes a rule.
+
+25. (61) the Upgrade is hidden only while purchases are closed (the only state in which it wore the launch mark); after
+    launch it returns, as the order's words name the purple control with its mark.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -403,6 +413,14 @@ new, signed out and signed in with the letter open: `pictures/60-founders-signed
    no wash)" (`.sg.sg-hall .sg-sheet` is `background: var(--sem-page-bg)`), new "its paper is the wash: no sheet of its
    own" (no such rule). Cause: the Hall stands on the wash (60).
 
+19. (61) `tests/components/launchLock.libraryHeaderLanding.test.jsx`: old "SaveQuotaMeter: the free-tier Upgrade is
+   disabled with the pill, and a click does not route" (the locked button found, clicked, no route), new "... is not
+   shown before launch (no purchase control, no pill)" (no Upgrade, no button, no "Available at launch", no route).
+20. (61) `tests/components/sellingDoors.test.jsx` row 30: old "... the meter, its words and Upgrade stay" (an Upgrade
+   button found), new "... the meter and its words stay; no Upgrade before launch" (none found).
+21. (61) `tests/lint/launchPillHostWrap.walker.test.js` WRAPS: the row `SaveQuotaMeter.jsx: 1` taken out (the file hosts
+   no pill now). The walker's one other difference, `GalleryDetail.jsx`, is red on the base alike (TO FIX 18).
+
 ## TO FIX AFTERWARDS
 
 1. Red on the base `eafdbfab` and on this lane alike (12): `tests/components/createFirstScreen.guards.test.jsx`, the
@@ -459,6 +477,9 @@ new, signed out and signed in with the letter open: `pictures/60-founders-signed
 
 17. A SLIP OF THIS SEAT'S: its message of about 11:10 UTC named (57) to (59)'s tip by a mistyped full sha; corrected by
    message at once: the tip was `a2d03dad5953519d861ecc119ad21b954cc0d6fd`.
+
+18. Red on `4566bd4c` and on this lane alike: `tests/lint/launchPillHostWrap.walker.test.js` WRAPS, the tree finds no
+   wrapping host in `src/components/gallery/GalleryDetail.jsx` where the table counts one. Not this seat's.
 
 ## RESUME PLAN (for a successor on another account)
 
