@@ -1,0 +1,123 @@
+SEATING MESSAGE: SHARE MODEL 1, a builder (SECURITY CLASS) seat of the TWENTY-FIRST chair of the settlement-engine
+program (repository clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (X-1 stands there). WHERE
+   THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: your branch `lane/share-model-2026-12-16` does NOT exist yet: `git ls-remote origin
+   refs/heads/lane/share-model-2026-12-16` returned nothing, read at seating. You make it at
+   `828f1782537257e76503406fe31445884ffd9e7e`, the tip of `lane/fifth-join-2026-12-13` read by name at seating: THE
+   SEVENTH MERGE, pushed, clean, checked letter for letter. If your checkout stands anywhere else, stop and say so.
+2. YOUR BRANCH: `lane/share-model-2026-12-16`, and no other. You are its one writer. Push only by the explicit refspec
+   `git push origin HEAD:refs/heads/lane/share-model-2026-12-16`, from the repository's own checkout, where the hook
+   runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is newer. Never
+   master, never a forced push, never --no-verify, never an equal head. Your session's default instructions may name
+   another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `d07e8a000c992b3c6c99e5786cb4df9989e9d6e3`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, in this chair's own folder on the same record,
+   `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`: five changes to how the first is read, which say what
+   point 0 says and bind the same way.
+4. YOUR START FILE IS POINT 5 OF THIS MESSAGE, WHOLE: no file on the record holds it yet. The chair writes it to its
+   record letter for letter within the hour, as `docs/chair/2026-12-15/twenty-first/prompts/START-SHARE-MODEL-1.txt`;
+   when it stands there it adds nothing to this message.
+5. NEWER THAN YOUR START FILE: THE OWNER'S WORDS, about 09:11 UTC on 2026-12-16, in the chair's chat, letter for
+   letter: "Okay so give an appropriate character limit and enforcement for the description of settlements for gallery
+   so that no matter what the whole description can be viewed. Anything lengthier can exist in the Notes / DM notes in
+   the notes tab if the DM allows it to be viewed." and "When a settlement is stated, the share link in the bookmark
+   needs to change to edit share abd it brings the user back to the share configuration." and "Player view and private
+   link are the same thing. Public and player/private are mutually exclusive." And at about 09:27 UTC: "Switching
+   between public and private should not delete comments or likes  just hide the community tab and likes from the
+   private view until it's publicly shared again." THE CHAIR'S RULING, shown to him at about 09:20 and 09:27 UTC,
+   unstruck so far: (a) ONE WAY AT A TIME. A saved settlement is shared in exactly one way, or not at all: Public
+   (listed in the Gallery) or by a Private link (today's unlisted link, which opens the players' page). Choosing one
+   ends the other. The server never holds both. (b) ONE NAME. "private link" everywhere the site prints today's
+   "unlisted" words: the share settings, the help pages, the Gallery's own "Only unlisted" under "Yours", and every
+   other place you find. No page says a settlement can be both. (c) SWITCHING. From Private link to Public: the
+   private link opens the public page, so players' bookmarks still work. From Public to Private link: the Gallery
+   address stops working (it shows what a settlement no longer shared shows today), never leads to the players' page,
+   and the private link it had before comes back. Stop sharing: neither address opens it. (d) NOTHING IS DELETED. No
+   share change deletes a comment, a reply, a like, a comment's like, a reader's phrase, a pin or a view count. While
+   a settlement is not Public none of them is shown anywhere (the private link's page shows no Community tab and no
+   likes; the Gallery does not list it), the server refuses every new one, and notices about its comments leave
+   Messages. Made Public again, all of it returns as it was. (e) TWO DESCRIPTIONS, Public only. "Summary": at most 160
+   visible characters, shown whole on the Gallery card; the card's cut moves from three lines to four (the chair
+   measured 160 characters at four lines on a computer's card, 320 px wide, and on a phone's, 350 px), so a Summary is
+   never cut. "Description": at most 4,000 visible characters, shown whole in the Community tab's Description, under
+   the Summary. Each field counts as it is typed and stops at its limit, as today's editor does; the server refuses
+   longer text by the same visible count (markup does not count) on every path that writes it. A database holding
+   longer text today must still take the migration: enforce on write, never fail on rows already there. Which of the
+   two keeps today's column is your choice, named. (f) "EDIT SHARE". On a saved settlement that is shared either way,
+   the Actions line "Share" reads "Edit share" and opens the same share settings with the current choices in place.
+   Not shared, it stays "Share" with today's hint. A just-saved draft's own "Share" line is unchanged. (g) WHAT SHOWS
+   UNDER WHICH CHOICE. Each field and switch that changes only the public page shows only under Public (the Gallery
+   title, the two descriptions, the picture and its words, the tags, "Reveal DM-private content", "Allow others to
+   import this settlement"); each that changes only the players' page shows only under Private link. No switch's
+   effect changes. Where the code does not tell you plainly which page a switch changes, STOP and name it. (h) THE
+   NOTES STAY PRIVATE. DM Notes and Campaign Context are never shown to readers, as today; nothing of yours changes
+   that. (i) THE WORDS, ruled by the chair, exactly (a held kind: what a share shows): the choice "Public", under it
+   "Listed in the Gallery. Anyone can find it."; the choice "Private link", under it "For your players. Not listed;
+   anyone with the link can open it."; while a private link exists and Public is chosen: "Your private link will open
+   the public page."; while Public and Private link is chosen: "It leaves the Gallery. Its Gallery address stops
+   working."; "Stop sharing", under it "Only you can open it until you share it again."; "Summary", under it "Shown
+   whole on its Gallery card."; "Description", under it "Shown in its Community tab."; the Actions line "Edit share"
+   with the hint "Change how it's shared, or stop sharing." Every other new or changed visible line: draft it and send
+   it to the chair before you build it. Words are not fast track. THE WORK, IN THREE PARTS. (S0) A DRAWING FIRST, NOW:
+   the share settings in each state (not shared; Public; Private link; each switch from one to the other; Stop
+   sharing) and the Actions line "Edit share", at 1440 and 390 px wide, taken from your own build of a working copy
+   that you do NOT push. Push only the pictures, under docs/chair/2026-12-15/twenty-first/lanes/share-model/drawing/,
+   report, and STOP for the chair's word: the owner sees the drawing before anything is built. (S1) THE DATABASE HALF,
+   RED FIRST, after the chair's word: one new migration file numbered 222 (220 and 221 are other builders'); the
+   library functions; a new file under tests/security with pglite cases, red first, for these guarantees: G1, one way
+   at a time; G2, the Gallery address never leads to the players' page, before or after any switch; G3, after Stop
+   sharing neither address opens it; G4, the private link of a Public settlement opens the public page and nothing
+   more; G5, no share change deletes anything named in (d); G6, while not Public every read of (d)'s things serves
+   none of them and every write of them is refused; G7, the two limits by visible count on every write path; G8, what
+   the public page and the players' page each serve is unchanged field for field, apart from the two descriptions. A
+   function that 220 (GALLERY VISITOR 1's lane) or 221 (COMMUNITY REPLIES 1's lane) also redefines: read both lanes by
+   name, and STOP and name it before you redefine it; the chair sequences them. (S2) THE PAGE HALF, after S1 is
+   accepted: the share settings, the Actions line, the card's four lines, the new name everywhere, and the Community
+   Description's Summary then Description, built upon the merge and GALLERY VISITOR 1's Community commit that the
+   chair names by message. THE FREEZE ON THE SHARE SETTINGS IS LIFTED FOR YOU ALONE, by the owner's words above and
+   for these lines only: ShareToGallery.jsx and what it mounts, the Actions line, and the reads and writes of the
+   share's state and of the two descriptions. Every other line of them stays as it is, the choices of what the
+   players' page holds back included; a change you need there: STOP. NOT YOURS: what any page shows beyond (d) and
+   (e); the sign-in pop-up; the Community tab's frame and its comments (GALLERY VISITOR 1's and COMMUNITY REPLIES
+   1's); the map folder; any line about money. THE OWNER APPLIES 222 HIMSELF, after 220 and 221: you apply nothing to
+   any hosted database and do not run the supabase command. THE FAST TRACK binds the look alone: the owner's words of
+   22:34 UTC on 2026-12-15, "Speed it up. Do one merge for all of it" and "This is not the engine. This is the
+   surface. Why are you being so strict. Fast track it all and then we can fix it afterwards." It does not reach your
+   guarantees, your migration or your words: those are read whole by the chair before they join. Report each push with
+   its commits, its files, its red-first proof, and CHOICES MADE, FOR STRIKING.
+6. BESIDE YOU: On branches of their own, none of them yours: the join (`lane/fifth-join-2026-12-13`: THE SEVENTH
+   MERGE, your base, stands at its tip; the eighth follows upon it); GALLERY VISITOR 1
+   (`lane/gallery-visitor-2026-12-15`: the visitor's page of a Gallery settlement, its Community tab and From the
+   maker, migration 220); COMMUNITY REPLIES 1 (`lane/community-replies-2026-12-16`: replies, the comments' order and
+   pin, migration 221); and units of the word pass, one surface each, on lanes named
+   `lane/strict-<letter>-2026-12-16`: D the Gallery, G the Account with the sign-in family, I the Guide, L the site's
+   mails. Every other lane of the program waits on the owner's order or is closed. None writes to your lane. You write
+   to none and message none but the chair.
+6b. BY GUARANTEE (SECURITY CLASS): your rows are on the record by a label and a word, and nothing of where. This
+message carries no particular of any find. A message with particulars goes into no file, and a pushed file says WHAT
+is guaranteed, never HOW a reader could see a withheld thing.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

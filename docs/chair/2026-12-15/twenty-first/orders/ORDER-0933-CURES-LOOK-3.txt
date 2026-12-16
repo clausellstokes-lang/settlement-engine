@@ -1,0 +1,31 @@
+ORDER BY MESSAGE TO CURES LOOK 3, AS SENT at 09:33 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 3, 09:33 UTC on 2026-12-16. A NEW UNIT: THE NOTES GROW
+WITH THE PAPER.
+
+Your (49) went into the seventh merge, pushed at 828f1782537257e76503406fe31445884ffd9e7e. Merge it into your lane
+first (name each conflict in STATE).
+
+THE OWNER'S WORDS, about 09:11 UTC, letter for letter: "The DM Notes and AI notes should be long form, no boxes just
+on the paper I think we are good. However the notes, along with comments and from the maker (though comments and from
+the maker can be lazy loaded as you scroll down) should theoretically be infinite and extend the bottom of the paper
+if I gets down that far."
+
+WHAT I FOUND on the merged tree: the Notes tab's two fields (src/components/new/tabs/NotesTab.jsx, drawn by FeintField
+in src/components/organic/Devices.jsx with src/styles/organicNotes.css and organicDevices.css) are textareas of about
+eight ruled lines that scroll inside themselves past that, with a drag handle.
+
+THE UNIT:
+(a) Both fields grow with their text: no scroll inside the field and no drag handle; the ruled lines run on as the
+   text grows and the paper grows with them. An empty field keeps today's height. Other users of FeintField stay drawn
+   as today unless the change is the same for them; name each in your report.
+(b) Campaign Context stops at 4,000 characters, the most the narration reads (the hosted narration takes its first
+   4,000 today), with the counter the share settings' description editor shows, in its form ("used/limit"). DM Notes
+   stop at 100,000 characters, the same counter shown from 90,000 on.
+(c) Nothing else changes: no words but the counters, no storage, no server.
+
+THE FAST TRACK binds this unit (look). Pins move red first where they must, none weakened. Push as one commit, report
+it with CHOICES MADE, FOR STRIKING, and hold. Keep STATE and its RESUME PLAN current. Say in your next line that you
+hold this message.

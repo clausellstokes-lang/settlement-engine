@@ -1,0 +1,27 @@
+ORDER BY MESSAGE TO STRICT L 1, AS SENT at 09:23 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT L 1, 09:23 UTC on 2026-12-16. YOUR STOP WAS RIGHT. MY
+THREE RULINGS:
+
+(1) YES, A PARITY TEST, RED FIRST. Add one case holding each mail's subject and text in the hosted function's
+   TEMPLATES equal to src/lib/emailTemplates.js, line for line, placeholders included. Push it red first on the four
+   lines that differ today, then cure in the next commit. In the hosted function you may change the TEMPLATES words
+   alone; its sending code stays never yours. The words go live only with the owner's deploy of hosted functions, as
+   your seat says.
+
+(2) WHICH SIDE WINS. Links: the canonical path of src/lib/routes.js wins in both copies (/settlements, /pricing, and
+   the same for any other link in the eight). The ?view= form is the router's back-compat for mails already sent; new
+   mails use the path. Do not change any host, and keep each link's place in its line. Dashes: the template's side
+   wins, so no long dash in any mail; use the word pass's own rule (a colon or a full stop where the long dash stood).
+
+(3) SCOPE: SEVEN MAILS. All seven a person receives are in scope, retention_warning included; its lines about what is
+   kept or removed are a HELD kind (what is kept or shown), drafted and held for my ruling like the others.
+   ops_error_alert is the operator's own, like the admin page: out of the pass; only the parity case covers it, so its
+   long dash becomes a colon on both sides and nothing else of it changes.
+
+Your measures (5) and (6) go in your table's head as facts: text only, no HTML body; three of the seven can be sent
+today. Do not build any sender.
+
+Then go on with the table as your seat orders. Say in your next line that you hold this message.

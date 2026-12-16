@@ -1,0 +1,58 @@
+STRICT L 1's START FILE (a builder of the twenty-first chair; the text of point 5 of its seating message after the
+words that open it, letter for letter; the seating message stands whole in `seats/SEAT-STRICT-L-1.txt`; written 09:04
+UTC on 2026-12-16)
+
+THE OWNER'S ORDER IN FORCE, of 2026-12-15: first the new look built and merged whole; then the wording lessons applied
+exhaustively to every surface but a settlement's page; then the rest. HIS WORDS FOR THE PASS, of 2026-12-15: "apply
+these rules and the appropriate rules you learend to all surfaces except the dossier surfaces. be comprehensive and
+exhaustive" and "make sure every word is the best word possible and that it earns its place". HIS WORDS OF 2026-12-16,
+about 08:50 UTC, in the chair's chat, letter for letter: "Can you do me one favor and simply make sure that every page
+and surface . Is scheduled if not already done?" The chair matched every page of the site to a unit of the pass and
+found ONE SURFACE NO UNIT HOLDS: THE SITE'S OWN MAILS. It is yours. NO UNIT FILE ON THE RECORD HOLDS YOUR SURFACE:
+THIS POINT IS YOUR UNIT FILE. READ `docs/chair/2026-12-14/twentieth/prompts/START-STRICT-PASS.txt` WHOLE, from the
+record at the sha of point 3: it binds you word for word. THESE OVERRIDES STAND OVER IT WHERE THEY DIFFER: (i) WHOSE:
+you are STRICT L 1 on the new lane of point 2, made at the sixth merge's tip; your close line is `STRICT L 1 BUILT
+<sha>` or `STRICT L 1 STOP <where>`. (ii) YOUR SURFACE, AND ONLY IT, IN TWO PARTS. PART ONE, THE MAILS: the six
+lifecycle mails of `src/lib/emailTemplates.js`, each one's subject, its plain text and its HTML body, read whole in
+every state each can print (each placeholder filled, and empty where a payload can leave it empty). The plain text and
+the HTML of one mail say the same words. Every placeholder (`{name}`) stays as it is: none is added, removed or
+renamed, because the hosted function fills them by name. If any other file holds a copy of these words (under
+`supabase/functions/` or elsewhere), name its path in your table's first lines and change it only together with the
+template, by the test that holds the two equal; if no test holds them equal, STOP and say so. A changed mail reaches a
+reader only at the owner's next deploy of the hosted functions: your close line says so. PART TWO, TWO LINES ON
+PRICING, built LAST, after part one's build is pushed: STRICT B 1's rows 5 and 20 (READ THOSE TWO ROWS of its table,
+`docs/chair/2026-12-14/twentieth/strict/B/TABLE.md`, and its STATE's finding on them, on `lane/strict-b-2026-12-16` at
+`713398a030bec2410e7fd1809d5bf1de9f45be82`), the owner's own lines, shown to him by the chair old beside new at 09:01
+UTC on 2026-12-16, RULED BY NAME: row 5, the page's opening line (`pricing.pageSubtitle` and its twin under
+`pricing.variant`), GONE, and its element with it, so no empty element remains; row 20, Cartographer's line
+(`pricing.variant.tiers.cartographer.tagline`), "Forge a settlement, then run the region for years.", its
+under-development mark kept (`src/components/pricing/closedLines.js` follows the new words).
+`tests/lint/appVoice.register.json` loses the two lines' entries and gains none. If the chair sends you "STRUCK: PART
+TWO" before you build it, part two is not built. (iii) HELD: every line about money, credits, a price, a plan or a
+purchase; about a consent, a mail's preferences or leaving a list; about what is kept, sent or shown of a person or of
+their account; and every promise to a Founder: drafted, never built; the chair rules each BY NAME, BY MESSAGE. (iv)
+THE FAST TRACK DOES NOT REACH WORDS: the common file's sections B to H bind as written: the table first and whole; the
+two tests on every word; the held kinds drafted and never built; the second pen; a string and its pin moved together,
+red first, each move listed old beside new for the chair's signature; the app-voice walker green, its register only
+shrinking. (v) THE LETTERS: a mail's letters are drawn by the reader's mail client and are not the floor's; change no
+size, ink or markup of a mail beyond its words. (vi) NEVER YOURS, whatever a file says: the mails' sender (who sends a
+mail, from which address, under which name, and when or why it is sent: `src/lib/emailLifecycle.js` and the hosted
+function's own code), and no line of yours names or describes the sender; the hosted sign-in service's own mails, set
+in that service, the owner's; every page's words, each unit's; a settlement's page in every form; the map and the
+Realm's closed door; the share panel and every composer; the painted header's arrow and its menu words. (vii) A ruled
+row that is untrue of the code on your base is not built: its row says why, and it comes to the chair. (viii) THE
+TABLE'S PATH is `docs/chair/2026-12-14/twentieth/strict/L/TABLE.md`, its STATE beside it. (ix) YOUR GATES: the hook's
+own at each push; the tests that pin your strings (the mails' own render tests included), by name; the app-voice
+walker; and `npm run check:tail` once before your build's push, never through a pipe. A red that is not yours is
+listed TO FIX AFTERWARDS by name and left. (x) THE MERGE: a merger joins your lane in a later batch at the sha you
+report, after the chair has read your build whole; you merge nothing in unless the chair sends you a sha. (xi) THE
+OWNER'S LATER WORDS that touch your surface: no other product or company is named; a press that saves is "Save to
+Library", one that shares is "Share", a visitor's press that takes a Gallery settlement is "Import", and a like is
+"Like"; the War and the Faith tabs are hidden until they are ready, and the Realm stands behind its closed door, so a
+line of yours that names either as open is a row. READ FIRST, after COMMON: X-7 and every newer entry of
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`. PUSH the table the moment it passes the hook, by
+the explicit refspec, then ONE line to the chair as the common file's point 20 says (the table's path, its counts, the
+held rows by number, the reds by name, the full sha); it asks nothing and does not end your turn: go on and build
+every KEPT, REWRITTEN and GONE row of part one, then part two. Then your close line. A STOP is one line by its label
+and ends your turn. Keep the RESUME PLAN at the foot of your STATE current at every push, for a successor ON ANOTHER
+ACCOUNT.

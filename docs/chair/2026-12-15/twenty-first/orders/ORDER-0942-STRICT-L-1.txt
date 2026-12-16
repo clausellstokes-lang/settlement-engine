@@ -1,0 +1,15 @@
+ORDER BY MESSAGE TO STRICT L 1, AS SENT at 09:42 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT L 1, 09:47 UTC on 2026-12-16. PART ONE (e2408b01) IS READ
+WHOLE AND ACCEPTED, WITH ONE LINE CHANGED.
+
+Row 32 is re-ruled. The site never uses "forges" as a noun; a reader takes "a forge" for a smithy. The line becomes
+two sentences: "Without an account, you can forge {capTotal} times a day. Today you have forged {capUsed} times." Both
+placeholders stay, the count is still of each forge (forging again included), and no line repeats the subject. Move
+its pin with it.
+
+Everything else in part one stands as built: the export line, "Hello there," on the open path, the canonical links and
+the hosted copy's colons. Build this change with the held rows of my 09:41 message, then part two last. Say in your
+next line that you hold this.

@@ -2976,3 +2976,169 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     order: the lawyer's reading; migrations 195 if not applied, 218, 219, 220 and 221 by his hands before the deploy,
     then the comment likes' switch turned on; the deploy of hosted functions; last, PR 75. (6) The week's meter: the
     owner told at 93, every builder stopped at 97.
+
+- **X-15 THE SEVENTH MERGE ACCEPTED; THE EIGHTH ORDERED (THE SHELL, THE ACCOUNT, THE GALLERY, THE GUIDE AND THE MAILS
+  IN WORDS); THE OWNER'S SHARE SETTINGS, SUMMARY AND DESCRIPTION, COMMENT ORDER AND PIN RULED; STRICT L 1 AND SHARE
+  MODEL 1 SEATED (written 09:51 UTC on 2026-12-16).**
+  - 1. HIS WORDS SINCE X-14, each answered at once and in plain words.
+    - (a) At 08:33 UTC he stopped the chair's work with no words; the chair carried on.
+    - (b) At about 08:49 UTC he typed: "Also how is the [the maker] pass coming along?" and "Why dont we change maker
+      to Founder?" The chair answered: eleven of the pass's twelve pages were written and the Gallery's was being
+      written; and on "Founder", keep "Maker". On this site a Founder already holds a chair in the Founders' Hall and
+      is listed in the credits, so a FOUNDER mark on a comment would read as that rank, and a Founder commenting on
+      another DM's town would look like its owner; "Maker" also matches the tab "From the maker". It would change only
+      if the Hall stopped using the name. He has not struck it: "Maker" stands.
+    - (c) At about 08:54 UTC, stopping the chair's work, he typed: "What have the [the maker] pass uncovered?", "And
+      have you put it to every single surface on the site? Can you do me one favor and simply make sure that every
+      page and surface . Is scheduled if not already done?" and "Lastly as the visuals are all coming together, what
+      are your thoughts so far on it all holistically as an experience as designed?" The chair answered: the pass's
+      most serious finds are lines that promise what the site does not do (one sign-in page's advice that the site
+      cannot follow, by message alone; a Gallery collection's promise of sieges and trade wars it does not hold; an
+      empty collection's request to share, on a page with no share control; the Guide's names for Library buttons the
+      Library no longer prints; and the chair's own slip on the credits line); then one thing under two names,
+      padding, and two Gallery files no page shows. Every page address is matched to a builder; a settlement's own
+      page is out of the pass by his order. The chair's view of the whole followed in plain words.
+    - (d) At about 09:04 UTC he typed: "Abd the [the maker] pass is the research on how [the maker] uses language
+      applied to our site correct?" The chair answered yes: the twentieth chair's study of how [the maker] writes for
+      its products, applied to every page; and one part not from that study: each builder checks every line against
+      the code, which is what caught the false promises.
+    - (e) At about 09:09 UTC he typed: "Okay so give an appropriate character limit and enforcement for the
+      description of settlements for gallery so that no matter what the whole description can be viewed. Anything
+      lengthier can exist in the Notes / DM notes in the notes tab if the DM allows it to be viewed. When a settlement
+      is stated, the share link in the bookmark needs to change to edit share abd it brings the user back to the share
+      configuration. Player view and private link are the same thing. Public and player/private are mutually
+      exclusive. The DM Notes and AI notes should be long form, no boxes just on the paper I think we are good.
+      However the notes, along with comments and from the maker (though comments and from the maker can be lazy loaded
+      as you scroll down) should theoretically be infinite and extend the bottom of the paper if I gets down that far.
+      For comments, top liked comments pool to the top (generally emulating [a video site]'s system), and the user can
+      pin one comment to the top at a time. The from the maker are organized by the most liked and viewed (some
+      combination) from that maker." The chair answered at 09:21 UTC, each his to strike: (1) the card's description
+      becomes a SUMMARY of at most 160 characters, measured on the real Gallery (three lines hold about 126 at the
+      desk; 160 fill four lines on the desk and on a phone), the card's cut moved to four lines so it never cuts, the
+      field counting down and the server refusing more; (2) the notes cannot carry the longer text, because DM Notes
+      and Campaign Context are never shown to readers, by design; a separate DESCRIPTION of up to 4,000 characters,
+      shown whole in Community's Description tab; (3) "Edit share" once a settlement is shared, reopening the same
+      settings with their choices; (4) PUBLIC or a PRIVATE LINK, one at a time, "unlisted link" becoming "private
+      link" wherever it is printed; a switch to Public makes the old private link open the public page; a switch to
+      Private makes the public address stop working; the cost, that one settlement cannot be both, is accepted for
+      release, a copy command being an optional follow-up after it; (5) the notes are lines on the paper already, but
+      each field scrolled inside itself past about eight lines: the fields and the paper grow with the text; Campaign
+      Context is counted to 4,000, all that the narration reads, and DM Notes to 100,000; (6) comments and From the
+      maker load twenty more as the reader nears the end, a "Show more" line kept for keyboards and readers; (7)
+      comments "Top" by default, "Newest" beside it, and the maker pins one, first in both orders; (8) From the maker
+      ordered by likes and views together, a like counting as twenty views, ties to the newest, the open settlement
+      left out, Public ones only.
+    - (f) At 09:27 UTC, stopping the chair's work, he typed: "Switching between public and private should not delete
+      comments or likes  just hide the community tab and likes from the private view until it's publicly shared
+      again." The chair answered yes: a switch deletes nothing, and all of it returns when the settlement is Public
+      again; ruled by message alone to SHARE MODEL 1 and COMMUNITY REPLIES 1. At 09:28 UTC he stopped a call with no
+      words; the chair carried on.
+    - (g) At 09:33 UTC, stopping the chair's work, quoting the chair's line "Only top-level comments can be pinned;
+      replies stay oldest first under their comment.", he typed: "The maker can pin any comments their document:";
+      quoting the chair's recommendation of the Summary and the Description (point (e) (2)), he typed: "Do that:"; and
+      he typed: "And to confirm, then in public share, the notes tab itself is never shown?" and "And to clarify, the
+      public and private shared dossiers, if one change is made to one, both are equally affected correct? That is an
+      important piece." The chair answered: its line is struck, and the maker may pin any comment, a reply included
+      (to COMMUNITY REPLIES 1 at 09:35 UTC, by message alone); the Summary and the Description are his order (to SHARE
+      MODEL 1); his last two questions were answered in chat and ruled by message alone to GALLERY VISITOR 1 and SHARE
+      MODEL 1. At 09:35 UTC he stopped a call with no words; the chair carried on.
+  - 2. WHAT THE CHAIR READ AND RULED SINCE X-14, each by message; the orders that may stand in this record are in
+    `orders/` (point 7).
+    - (a) STRICT G 2 (security class): its build at `9bf9a70d` read whole at 08:48 UTC ahead of its report, and one
+      held line found false against the code, the chair's own slip of 07:04 UTC, re-ruled by message alone and named
+      to the owner; `9ebfe311` accepted at 08:59 UTC and `51dbe5d0` at 09:25 UTC, each read whole; its tip `a5a35c3b`
+      adds its STATE alone. In the eighth merge.
+    - (b) STRICT D 1: its held rows ruled at 08:59 UTC by message; its build at `d78d1303` read whole and accepted at
+      09:07 UTC; its held rows built at `b830323c`, read whole and accepted at 09:10 UTC (the visitor's guarantee test
+      keeps its absence pin meaningful, re-aimed with the words); upon the seventh merge, the terrain words in
+      sentence case on Create and on the Gallery together at `fdb50553`, read whole and accepted at 09:40 UTC. In the
+      eighth merge at `eef5604a`.
+    - (c) STRICT I 1: at `e7823d42` the Guide quotes the controls as the merged tree prints them, its register emptied
+      and its ceiling lowered from 10 to 0; at `c7f1bca4` the Guide's first steps name Create's controls in the state
+      each describes (signed out, "Forge a town"; signed in, a size or "Designer mode"; in the designer, "Size",
+      "Trade route" and "Terrain", then "Forge a settlement"), and the Guide's contents rows stand one to a line,
+      which cures two of the seventh merge's faults (point 3). Both read whole and accepted. In the eighth merge at
+      `c7f1bca4`.
+    - (d) STRICT L 1: seated at 09:03 UTC (point 5); its stop ruled at 09:23 UTC (one parity case holds the mails' two
+      copies equal; links on the canonical paths; seven mails in the pass; the operator's alert out of it but for one
+      colon); its table of 49 rows pushed at `9c39f56d`; its 17 held rows ruled at 09:41 UTC by message alone; its
+      part one at `e2408b01` read whole and accepted at 09:42 UTC with one row re-ruled, row 32: "Without an account,
+      you can forge {capTotal} times a day. Today you have forged {capUsed} times." (a reader takes "forges" as a noun
+      for smithies). In the eighth merge at `104b649c`.
+    - (e) COMMUNITY REPLIES 1 (security class): R1 read whole at 09:08 UTC; one cure ordered by message alone and
+      accepted at `dcca39d9` at 09:25 UTC; R1b (the comments' order, the maker's pin, pages of twenty) ordered at
+      09:25 UTC and built at `f1d8f5ef`; it is read whole once the owner's word of 09:33 UTC (point 1 (g)) is built in
+      it. Not in the eighth merge.
+    - (f) GALLERY VISITOR 1 (security class by guarantee): From the maker's order (point 1 (e) (8)) ordered at 09:25
+      UTC, and a change to the tabs of a shared settlement's page at 09:35 UTC, both by message alone. Its Community
+      tab is being built.
+    - (g) CURES LOOK 3: the notes' unit (point 1 (e) (5)) ordered at 09:33 UTC.
+    - (h) TO FIX AFTERWARDS, added since X-14, none of them a security case: errorCopyBaseline (the single dossier's
+      success page); the seventh merge's wordsBuildC RULED-4 DS4 pin; the reds STRICT I 1 met on the merged tree that
+      are not its own (doorsCuresAboutCausal, doorsGuideAboutManifesto, deepCraftKillList, phoneChromeFloor.census,
+      rawButtonBaseline, sourceCitationIntegrity.walker); and, when the low-credits mail's sender is built, it passes
+      the live catalogue's costs.
+    - (i) OPTIONAL FOLLOW-UPS after release, not built because the owner did not ask for them: a server cap on the
+      notes; a copy command, so that one settlement can be both a Gallery showcase and a players' page.
+    - (j) SLIPS: the chair's line of 09:21 UTC that only top-level comments can be pinned, struck by the owner at
+      09:33 UTC; the message to STRICT L 1 sent at 09:42 UTC was labelled 09:47 UTC and corrected by message at once.
+  - 3. THE SEVENTH MERGE: PUSHED by FIFTH JOIN 15 at about 09:19 UTC at `828f1782537257e76503406fe31445884ffd9e7e`,
+    read by name and ACCEPTED at 09:22 UTC: the ten tips ordered in its history and nothing past them; under the
+    guarded folders migration 219 and its case alone; under the sign-in folder the three ruled word lines alone; its
+    one security run with the join's own two cases red and no other. Its sha went to every builder working. The chair
+    built it and sent the owner its pages, faults first: (1) the Guide's Create steps were stale; (2) the Guide's
+    contents list wrapped (both cured by STRICT I 1, point 2 (c)); (3) the facts line in the dark bar of a Gallery
+    settlement's page (to GALLERY VISITOR 1); (4) the comments still under the sheet until Community lands.
+  - 4. THE EIGHTH MERGE ORDERED at 09:45 UTC upon the seventh, each at its exact sha and nothing past it: STRICT J 1
+    at `c263309d1082c4e15c6030364dee242b47e38b5a`; STRICT G 2 at `a5a35c3b69fd9ce604acbaf7ee08d9265f5aac74` (security
+    class; its three ruled word lines under the sign-in folder signed); STRICT D 1 at
+    `eef5604af2b63beb4934c549eebf706260713bf4`; STRICT I 1 at `c7f1bca4a814328beec63d0a293a43de92fab169`; STRICT L 1
+    at `104b649c6a3c40e3e6e424bad7ba2de7b7b52dd6` (the words of one hosted function's mail templates, signed). Its
+    meetings were found in advance by a merge in memory and named in the order: one errors block of the copy, where
+    each line was changed by one side only; the privacy note's words with the look's size; the voice register, which
+    only falls. THE EIGHTH MERGE is with FIFTH JOIN 15 at this entry's writing; once pushed it is read by name first,
+    its history holding the five tips ordered and nothing past them, then its sha goes to every builder working.
+  - 5. SEATED SINCE X-14: STRICT L 1 at 09:03 UTC on `lane/strict-l-2026-12-16` upon the sixth merge: the site's own
+    mails in both copies, then STRICT B 1's rows 5 and 20 by the owner's name; its start file is
+    `prompts/START-STRICT-L-1.txt`. SHARE MODEL 1 at 09:33 UTC on `lane/share-model-2026-12-16` upon the seventh
+    merge, SECURITY CLASS BY GUARANTEE: the share settings as point 1 (e) to (g) rule them, its drawing shown to the
+    owner before it builds, its database half red first (one new migration file, 222, which the owner applies after
+    221); its start file is `prompts/START-SHARE-MODEL-1.txt`. WORKING: FIFTH JOIN 15 (the eighth merge); GALLERY
+    VISITOR 1 (Community); COMMUNITY REPLIES 1 (the pin of any comment, then its page half); SHARE MODEL 1 (its
+    drawing); STRICT L 1 (its held rows, then part two); CURES LOOK 3 (the notes). Idle, their work in the eighth
+    merge: STRICT D 1, STRICT G 2, STRICT I 1 and STRICT J 1.
+  - 6. THE TIPS, each read by name:
+
+| seat | lane | tip read by name at 09:51 UTC |
+|---|---|---|
+| FIFTH JOIN 15 (the eighth merge, ordered at 09:45 UTC) | `lane/fifth-join-2026-12-13` | `828f1782537257e76503406fe31445884ffd9e7e` |
+| GALLERY VISITOR 1 (security class; Community, From the maker's order, its tabs' change) | `lane/gallery-visitor-2026-12-15` | `3b84bdd999c18fe308bcf24b5e0d135c5e39bd11` |
+| COMMUNITY REPLIES 1 (security class; R1b built, the pin of any comment owed) | `lane/community-replies-2026-12-16` | `31595f936f9c866d611cbfc8fc50daa7b35f3ab4` |
+| SHARE MODEL 1 (security class; seated 09:33 UTC; its drawing first) | `lane/share-model-2026-12-16` | `dd5146587387f8901cc4f8b7423e9b81ee23c55e` |
+| STRICT L 1 (the mails; seated 09:03 UTC; part one in the eighth) | `lane/strict-l-2026-12-16` | `76cf1f31474457dbb5ed83d25feaef701477b43d` |
+| STRICT D 1 (the Gallery's words; in the eighth) | `lane/strict-d-2026-12-16` | `eef5604af2b63beb4934c549eebf706260713bf4` |
+| STRICT G 2 (the Account and the sign-in; security class; in the eighth) | `lane/strict-g-2026-12-16` | `a5a35c3b69fd9ce604acbaf7ee08d9265f5aac74` |
+| STRICT I 1 (the Guide; in the eighth) | `lane/strict-i-2026-12-16` | `c7f1bca4a814328beec63d0a293a43de92fab169` |
+| STRICT J 1 (the shell; in the eighth) | `lane/strict-j-2026-12-16` | `c263309d1082c4e15c6030364dee242b47e38b5a` |
+| CURES LOOK 3 (the notes' unit) | `lane/cures-look-2026-12-16` | `2636744d60a283b0bf5f832ec7a49d5b99896228` |
+| STRICT C 1 (Create; in the seventh at 5d3c48b4) | `lane/strict-c-2026-12-16` | `5d3c48b4e40be31a1b42b6172c62d74658b67c9f` |
+| STRICT H 1 (About; in the seventh at 677813e9) | `lane/strict-h-2026-12-16` | `677813e99475b3fc69af426cb2ab93461797d1f4` |
+| STRICT K 1 (in the seventh at d4f5dad7) | `lane/strict-k-2026-12-16` | `d4f5dad77638401b7b38a5b2ea0dd2a97c60da57` |
+| STRICT F 1 (the Library; in the seventh at dff3331c) | `lane/strict-f-2026-12-16` | `dff3331cc7fedb9d62e665eb18b2e9653a94a417` |
+| STRICT E 2 (the Compendium; in the seventh at 74b77879) | `lane/strict-e-2026-12-16` | `74b77879f25dbd84271506eeb1a74308aef0cd9c` |
+| CURES LOOK B 2 (in the seventh at 462dffc4) | `lane/cures-look-b-2026-12-16` | `462dffc4236fbbe1ac3f372524ce92fc53517cb9` |
+
+  - 7. ORDERS FILED SINCE X-14, letter for letter: `ORDER-0922-FIFTH-JOIN-15.txt`, `ORDER-0923-STRICT-L-1.txt`,
+    `ORDER-0924-STRICT-D-1.txt`, `ORDER-0924-STRICT-I-1.txt`, `ORDER-0930-STRICT-I-1.txt`,
+    `ORDER-0933-CURES-LOOK-3.txt`, `ORDER-0942-STRICT-L-1-B.txt`, `ORDER-0942-STRICT-L-1.txt`,
+    `ORDER-0945-FIFTH-JOIN-15.txt`. The rulings on the Account, on the sign-in's family, on the purchase, on held
+    rows, on security-class acceptances, on the visitor page's guarantee and on the share model are by message alone
+    and stand in no pushed file.
+  - 8. WHAT IS OWED: (1) THE EIGHTH MERGE, once pushed: read by name, its history holding the five tips ordered and
+    nothing past them; its sha to every builder working; its pages to the owner, faults first, numbered. (2) SHARE
+    MODEL 1's drawing, to the owner before it builds. (3) READ WHOLE BEFORE JOINING: COMMUNITY REPLIES 1's R1b with
+    the owner's word of 09:33 UTC built in it; GALLERY VISITOR 1's Community, From the maker's order and its tabs'
+    change; CURES LOOK 3's notes; STRICT L 1's held rows and its part two. (4) THE NINTH MERGE of those. (5) THE
+    OWNER'S LIST, in order: the lawyer's reading; migrations 195 if not applied, 218, 219, 220, 221 and 222 by his
+    hands before the deploy, then the comment likes' switch turned on; the deploy of hosted functions (the mails' new
+    words go live only then); last, PR 75. (6) The week's meter: the owner told at 93, every builder stopped at 97.

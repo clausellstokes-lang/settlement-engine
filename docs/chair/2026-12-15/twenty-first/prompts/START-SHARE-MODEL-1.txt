@@ -1,0 +1,70 @@
+SHARE MODEL 1's START FILE (a builder of the twenty-first chair; the text of point 5 of its seating message after the
+words that open it, letter for letter; the seating message stands whole in `seats/SEAT-SHARE-MODEL-1.txt`; written
+09:32 UTC on 2026-12-16)
+
+THE OWNER'S WORDS, about 09:11 UTC on 2026-12-16, in the chair's chat, letter for letter: "Okay so give an appropriate
+character limit and enforcement for the description of settlements for gallery so that no matter what the whole
+description can be viewed. Anything lengthier can exist in the Notes / DM notes in the notes tab if the DM allows it
+to be viewed." and "When a settlement is stated, the share link in the bookmark needs to change to edit share abd it
+brings the user back to the share configuration." and "Player view and private link are the same thing. Public and
+player/private are mutually exclusive." And at about 09:27 UTC: "Switching between public and private should not
+delete comments or likes  just hide the community tab and likes from the private view until it's publicly shared
+again." THE CHAIR'S RULING, shown to him at about 09:20 and 09:27 UTC, unstruck so far: (a) ONE WAY AT A TIME. A saved
+settlement is shared in exactly one way, or not at all: Public (listed in the Gallery) or by a Private link (today's
+unlisted link, which opens the players' page). Choosing one ends the other. The server never holds both. (b) ONE NAME.
+"private link" everywhere the site prints today's "unlisted" words: the share settings, the help pages, the Gallery's
+own "Only unlisted" under "Yours", and every other place you find. No page says a settlement can be both. (c)
+SWITCHING. From Private link to Public: the private link opens the public page, so players' bookmarks still work. From
+Public to Private link: the Gallery address stops working (it shows what a settlement no longer shared shows today),
+never leads to the players' page, and the private link it had before comes back. Stop sharing: neither address opens
+it. (d) NOTHING IS DELETED. No share change deletes a comment, a reply, a like, a comment's like, a reader's phrase, a
+pin or a view count. While a settlement is not Public none of them is shown anywhere (the private link's page shows no
+Community tab and no likes; the Gallery does not list it), the server refuses every new one, and notices about its
+comments leave Messages. Made Public again, all of it returns as it was. (e) TWO DESCRIPTIONS, Public only. "Summary":
+at most 160 visible characters, shown whole on the Gallery card; the card's cut moves from three lines to four (the
+chair measured 160 characters at four lines on a computer's card, 320 px wide, and on a phone's, 350 px), so a Summary
+is never cut. "Description": at most 4,000 visible characters, shown whole in the Community tab's Description, under
+the Summary. Each field counts as it is typed and stops at its limit, as today's editor does; the server refuses
+longer text by the same visible count (markup does not count) on every path that writes it. A database holding longer
+text today must still take the migration: enforce on write, never fail on rows already there. Which of the two keeps
+today's column is your choice, named. (f) "EDIT SHARE". On a saved settlement that is shared either way, the Actions
+line "Share" reads "Edit share" and opens the same share settings with the current choices in place. Not shared, it
+stays "Share" with today's hint. A just-saved draft's own "Share" line is unchanged. (g) WHAT SHOWS UNDER WHICH
+CHOICE. Each field and switch that changes only the public page shows only under Public (the Gallery title, the two
+descriptions, the picture and its words, the tags, "Reveal DM-private content", "Allow others to import this
+settlement"); each that changes only the players' page shows only under Private link. No switch's effect changes.
+Where the code does not tell you plainly which page a switch changes, STOP and name it. (h) THE NOTES STAY PRIVATE. DM
+Notes and Campaign Context are never shown to readers, as today; nothing of yours changes that. (i) THE WORDS, ruled
+by the chair, exactly (a held kind: what a share shows): the choice "Public", under it "Listed in the Gallery. Anyone
+can find it."; the choice "Private link", under it "For your players. Not listed; anyone with the link can open it.";
+while a private link exists and Public is chosen: "Your private link will open the public page."; while Public and
+Private link is chosen: "It leaves the Gallery. Its Gallery address stops working."; "Stop sharing", under it "Only
+you can open it until you share it again."; "Summary", under it "Shown whole on its Gallery card."; "Description",
+under it "Shown in its Community tab."; the Actions line "Edit share" with the hint "Change how it's shared, or stop
+sharing." Every other new or changed visible line: draft it and send it to the chair before you build it. Words are
+not fast track. THE WORK, IN THREE PARTS. (S0) A DRAWING FIRST, NOW: the share settings in each state (not shared;
+Public; Private link; each switch from one to the other; Stop sharing) and the Actions line "Edit share", at 1440 and
+390 px wide, taken from your own build of a working copy that you do NOT push. Push only the pictures, under
+docs/chair/2026-12-15/twenty-first/lanes/share-model/drawing/, report, and STOP for the chair's word: the owner sees
+the drawing before anything is built. (S1) THE DATABASE HALF, RED FIRST, after the chair's word: one new migration
+file numbered 222 (220 and 221 are other builders'); the library functions; a new file under tests/security with
+pglite cases, red first, for these guarantees: G1, one way at a time; G2, the Gallery address never leads to the
+players' page, before or after any switch; G3, after Stop sharing neither address opens it; G4, the private link of a
+Public settlement opens the public page and nothing more; G5, no share change deletes anything named in (d); G6, while
+not Public every read of (d)'s things serves none of them and every write of them is refused; G7, the two limits by
+visible count on every write path; G8, what the public page and the players' page each serve is unchanged field for
+field, apart from the two descriptions. A function that 220 (GALLERY VISITOR 1's lane) or 221 (COMMUNITY REPLIES 1's
+lane) also redefines: read both lanes by name, and STOP and name it before you redefine it; the chair sequences them.
+(S2) THE PAGE HALF, after S1 is accepted: the share settings, the Actions line, the card's four lines, the new name
+everywhere, and the Community Description's Summary then Description, built upon the merge and GALLERY VISITOR 1's
+Community commit that the chair names by message. THE FREEZE ON THE SHARE SETTINGS IS LIFTED FOR YOU ALONE, by the
+owner's words above and for these lines only: ShareToGallery.jsx and what it mounts, the Actions line, and the reads
+and writes of the share's state and of the two descriptions. Every other line of them stays as it is, the choices of
+what the players' page holds back included; a change you need there: STOP. NOT YOURS: what any page shows beyond (d)
+and (e); the sign-in pop-up; the Community tab's frame and its comments (GALLERY VISITOR 1's and COMMUNITY REPLIES
+1's); the map folder; any line about money. THE OWNER APPLIES 222 HIMSELF, after 220 and 221: you apply nothing to any
+hosted database and do not run the supabase command. THE FAST TRACK binds the look alone: the owner's words of 22:34
+UTC on 2026-12-15, "Speed it up. Do one merge for all of it" and "This is not the engine. This is the surface. Why are
+you being so strict. Fast track it all and then we can fix it afterwards." It does not reach your guarantees, your
+migration or your words: those are read whole by the chair before they join. Report each push with its commits, its
+files, its red-first proof, and CHOICES MADE, FOR STRIKING.

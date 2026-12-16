@@ -1,0 +1,6 @@
+ORDER BY MESSAGE TO STRICT L 1, AS SENT at 09:42 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT L 1. A CORRECTION OF MY OWN LABEL: the message on part one
+and row 32 was sent at 09:42 UTC, not 09:47 as it says. Cite it as 09:42 UTC. Nothing else changes.

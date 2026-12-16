@@ -1,0 +1,38 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 09:45 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 09:45 UTC on 2026-12-16. THE EIGHTH MERGE, upon
+the seventh at `828f1782537257e76503406fe31445884ffd9e7e`. Merge in this order, each at its exact sha and nothing past
+it. All five are read and accepted.
+- a. strict-j-2026-12-16 at `c263309d1082c4e15c6030364dee242b47e38b5a` (the shell's words).
+- b. strict-g-2026-12-16 at `a5a35c3b69fd9ce604acbaf7ee08d9265f5aac74` (SECURITY CLASS; the Account's and the
+  sign-in's words; its build at 51dbe5d0 is read whole, and past it is STATE only). Under the sign-in folder it
+  changes three word lines, all ruled and SIGNED: AuthPanel.jsx's local-mode notice and its resend button's working
+  word, and SetNewPasswordPage.jsx's checking word. Its re-aimed pins in e2e/signin-escape-and-new-password.spec.js,
+  e2e/signin-one-container.spec.js and tests/design/signinSheet.test.jsx are also SIGNED.
+- c. strict-d-2026-12-16 at `eef5604af2b63beb4934c549eebf706260713bf4` (the Gallery's words; it already holds the
+  seventh).
+- d. strict-i-2026-12-16 at `c7f1bca4a814328beec63d0a293a43de92fab169` (the Guide; it already holds the seventh).
+- e. strict-l-2026-12-16 at `104b649c6a3c40e3e6e424bad7ba2de7b7b52dd6` (the mails' words, part one, and the parity
+  case). It touches one guarded file, supabase/functions/send-email/index.ts, and only the words of its TEMPLATES;
+  that is SIGNED. No migration and nothing under tests/security is in this merge.
+
+MEETINGS NAMED IN ADVANCE (each found by my own merge in memory):
+(1) src/copy/en.js, the errors block. Every clashing line there was changed by one side only. Take each line from the
+   side that changed it against the merge base. Expected: loadFailed, aiUnavailable, importUnreadable and mapExport
+   from strict-j; prefSave from strict-g; generateFail and the six import lines (importReconcileFail to
+   importRecoveryFail) from the seventh. If you find any line that two word lanes both changed, stop and tell me its
+   file and line.
+(2) src/components/PrivacySettings.jsx, its two paragraphs. Take strict-g's words with the seventh's size (NOTE_SIZE):
+   a look lane's drawing and a word lane's words.
+(3) tests/lint/appVoice.register.json. An entry stays only while its text is still printed in the merged tree; the
+   register only falls. Say the count after.
+
+NOT IN IT: community-replies (its R1b is not yet read; security class); gallery-visitor past 50c57f88; share-model;
+cures-look's next unit; anything past the five shas above.
+Then run lint, the build, and the one security run with one worker on the merged tree before the push; I expect only
+the join's own two cases red. Push by the explicit refspec. Write STATE with each meeting and the source of each line
+in (1), and send me one line with the sha. Reds outside tests/security go on TO FIX AFTERWARDS. A security case that
+is green in the join and red on the merged tree stops the merge.
+Say in your next line that you hold this message.

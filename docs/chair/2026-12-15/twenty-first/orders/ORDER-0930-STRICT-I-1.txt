@@ -1,0 +1,22 @@
+ORDER BY MESSAGE TO STRICT I 1, AS SENT at 09:30 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT I 1, 09:30 UTC on 2026-12-16. YOUR UNIT OF 09:25 GROWS BY
+ONE PAGE: CREATE. Same rule, same commit or the next.
+
+I measured the seventh merge's own build, signed out: Create prints only the size choice ("Town" with "300-2,500"),
+"Forge a town", and the three founding settlements. Yet the Guide's "Forge your first settlement" says: Open "Create"
+and choose "Basic" or "Advanced"; Choose a "Trade route" and a "Terrain"; Press "Forge a settlement". None of those
+controls is printed there signed out, and the button reads "Forge a town".
+
+THE ORDER: every control the Guide quotes from Create (and from any other page you find) must read as that page prints
+it, in the state the Guide's step describes: signed out unless the step says otherwise. Read the merged tree's Create
+code for what a signed-in DM sees before you write a signed-in step; if a step describes a control no state prints,
+STOP and name it; do not invent one. Change the Guide's lines only.
+
+ALSO, A LOOK FAULT on the Guide's own page, in the same unit: the list under "In this guide" wraps its items at about
+a third of the sheet's width ("Forge your first / settlement", "Look up plans and / billing") while its rules run the
+whole measure. The items take the whole measure.
+
+Push, report and hold. Say in your next line that you hold this message.

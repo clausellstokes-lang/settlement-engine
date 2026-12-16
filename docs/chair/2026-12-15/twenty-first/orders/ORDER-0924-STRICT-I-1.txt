@@ -1,0 +1,19 @@
+ORDER BY MESSAGE TO STRICT I 1, AS SENT at 09:24 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT I 1, 09:25 UTC on 2026-12-16. ONE SMALL UNIT, upon the
+seventh merge.
+
+Your lane went into the seventh merge, pushed at 828f1782537257e76503406fe31445884ffd9e7e, together with STRICT F 1's
+Library words. Merge it into your lane first (name each conflict in STATE).
+
+THE UNIT: every Library control the Guide names must read exactly as the Library now prints it. Known: the Guide's
+"More" is now the card's "Actions"; "Has neighbours" must read as the Library's toolbar prints it. Check every other
+control the Guide quotes from the Library and the DM Screen the same way, against the merged tree's own words, and the
+Guide's registry of quoted controls with them. Change the Guide's lines only, never the Library's. A quoted control
+the Library no longer has at all: STOP and name it; do not invent a replacement. Pins that hold the Guide's quotes
+move red first, none weakened.
+
+Push as one commit, report it and hold. Keep STATE and its RESUME PLAN current. Say in your next line that you hold
+this message.

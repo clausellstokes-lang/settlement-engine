@@ -1,0 +1,20 @@
+ORDER BY MESSAGE TO STRICT D 1, AS SENT at 09:24 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT D 1, 09:25 UTC on 2026-12-16.
+
+(A) ACCEPTED: d78d1303 and b830323c, read whole, as ruled at 08:59. They go into the eighth merge.
+
+(B) BUILD NOW. The seventh merge is pushed at 828f1782537257e76503406fe31445884ffd9e7e. Merge it into your lane first
+(name each conflict and how you resolved it in STATE; the seventh changed Create's ConfigurationPanel.jsx by STRICT
+C's pass, so build on its words). Then D35 to D41, D91 and D105 in ONE commit: Create's terrain options and the
+Gallery's TERRAIN_LABELS in sentence case together, held equal by tests/design/galleryFilterNames.census.test.jsx
+(move its pins red first where they must move, none weakened).
+
+(C) ONE LINE LEAVES YOUR HANDS. The owner has just ruled that a settlement is either Public (in the Gallery) or shared
+by a Private link, never both, and that the private link is the players' page. Every "unlisted" word on the site, your
+D31 "Only unlisted" included, changes with that model by another builder. Do not touch those lines again; leave them
+as built.
+
+Report the commit and hold. Keep STATE and its RESUME PLAN current. Say in your next line that you hold this message.
