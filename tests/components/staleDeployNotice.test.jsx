@@ -69,4 +69,25 @@ describe('StaleDeployNotice', () => {
     expect(/from ['"][./]*copy\//.test(source), 'StaleDeployNotice imports src/copy').toBe(false);
     expect(source.includes('lib/staleDeploy.js'), 'the import scan read the real notice source').toBe(true);
   });
+
+  // NOT FOUND 1, unit (n5): a strip of paper in the same place, its top torn by the site's own seeded mask, "Reload" a
+  // sepia blot (the page under it keeps its one gold); every press, its event and its flag as before (above).
+  it('is a strip of paper whose Reload is the sepia blot', () => {
+    render(<StaleDeployNotice isShown={() => true} />);
+    const strip = screen.getByRole('alert');
+    expect(strip.className).toBe('sf-stale-strip');
+    expect(strip.style.position).toBe('fixed');
+    expect(strip.style.bottom).toBe('0px');
+    expect(strip.style.background).toContain('--sem-page-bg');
+    const reload = screen.getByRole('button', { name: STALE_DEPLOY_COPY.reload });
+    expect(reload.style.getPropertyValue('--blot-ink')).toBe('var(--oc-btn-blotsepia)');
+  });
+
+  it('its torn top is the generator\'s own strip mask, letter for letter (never a new hand-made edge)', async () => {
+    const { outline } = await import('../../scripts/generate-wash-outlines.mjs');
+    const generated = outline('about').css.match(/--wash-strip: url\("[^"]+"\);/)[0];
+    const sheet = readFileSync(join(process.cwd(), 'src/styles/staleDeployNotice.css'), 'utf8');
+    expect(sheet).toContain(generated);
+    expect(sheet).toMatch(/\.sf-stale-strip::before\s*\{[^}]*mask: var\(--wash-strip\)/s);
+  });
 });
