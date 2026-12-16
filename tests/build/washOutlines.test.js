@@ -106,11 +106,14 @@ describe('the dossier\'s paper is drawn at a fixed size', () => {
       // the head band's end to the foot band's start (the ring's slices, one pixel deeper than the bands)
       // ONE SHEET, ONE OUTLINE (DOSSIER GROUND 6): the image's top slice is the head band and the sheet's top band (`top`
       // rows more), which the paper's image keeps clear and the dark's (`--wash-dark`) holds alone
-      // (THE DARK'S WANDERING FOOT, DOSSIER GROUND 7 unit C2: at the desk the paper's sides begin `below` rows lower, under
-      // the dark's foot's band, and the image is as many rows taller; the noise's tile stays where it was)
+      // (THE DARK'S WANDERING FOOT, DOSSIER GROUND 7 unit C2, and THE JOINT, DOSSIER GROUND 9 unit C3, ONE LAYER PAINTS THE
+      // PAPER: at the desk the ring's top slice ends `above` rows higher, at the dark's foot's band's top, and the image is as
+      // many rows shorter; its corners are kept from the image's first row (the outline's own head band, so the card's sides
+      // come in from its own top under the dark), the core cut out from the first row; the noise's tile stays where it was)
       const top = p.dt + SETTINGS.dossier.top;
-      const cut = top + (face === 'desk' ? SETTINGS.dossier.darkFoot.below : 0);
-      const x0 = l + 1, y0 = top, q = w - (l + 1) - (r + 1), pp = h - cut - (p.db + 1);
+      const desk = face === 'desk';
+      const pt = top - (desk ? SETTINGS.dossier.darkFoot.above : 0), cut = desk ? 0 : top;
+      const x0 = l + 1, y0 = top, q = w - (l + 1) - (r + 1), pp = h - pt - (p.db + 1);
       expect(q).toBeGreaterThan(0);
       expect(pp).toBeGreaterThan(0);
       const t = /<feTurbulence [^>]*>/.exec(s)?.[0] || '';
@@ -125,12 +128,13 @@ describe('the dossier\'s paper is drawn at a fixed size', () => {
   it('the ring takes the top slice (the head band, the sheet\'s top band and the dark\'s foot) from the corners: the slice carries it, the reach none; the dark takes its own slice, its head band as its reach and its foot at its own px', () => {
     const css = readFileSync(join(OUT_DIR, 'wash-dossier.css'), 'utf8');
     const p = o.params, t = p.dt + SETTINGS.dossier.top;
-    // THE DARK'S WANDERING FOOT (DOSSIER GROUND 7, unit C2): at the desk the paper's sides begin `below` rows under the
-    // sheet's top band; the dark's image ends there, its top slice stretched over the bar and its foot's band (`above` +
-    // `below` rows) its own bottom slice, drawn at its own px
+    // THE DARK'S WANDERING FOOT (DOSSIER GROUND 7, unit C2) AND THE JOINT (DOSSIER GROUND 9, unit C3): at the desk the paper's
+    // top slice ends at the dark's foot's band's top (`above` rows over the sheet's top band), drawn at its own px from the
+    // card's top; the dark's image ends `below` rows under the sheet's top band, its top slice (as deep as the paper's) stretched
+    // over the bar and its foot's band (`above` + `below` rows) its own bottom slice, drawn at its own px
     const { above: A, below: B } = SETTINGS.dossier.darkFoot;
-    expect(css).toContain(`--wash-paper-slice: ${t + B} ${p.dr + 1} ${p.db + 1} ${p.dl + 1};`);
-    expect(css).toContain(`--wash-paper-band: ${t + B}px ${p.dr + 1}px ${p.db + 1}px ${p.dl + 1}px;`);
+    expect(css).toContain(`--wash-paper-slice: ${t - A} ${p.dr + 1} ${p.db + 1} ${p.dl + 1};`);
+    expect(css).toContain(`--wash-paper-band: ${t - A}px ${p.dr + 1}px ${p.db + 1}px ${p.dl + 1}px;`);
     expect(css).toContain(`--wash-paper-reach: 0 ${p.dr}px ${p.db}px ${p.dl}px;`);
     expect(css).toContain(`--wash-paper-sides: ${p.dr + 1}px ${p.db + 1}px ${p.dl + 1}px; --wash-dark-band: calc(100% - ${A + B}px) ${p.dr + 1}px ${A + B}px ${p.dl + 1}px; --wash-dark-reach: ${p.dt}px ${p.dr}px 0 ${p.dl}px;`);
     expect(css).toContain(`--wash-dark-slice: ${t - A} ${p.dr + 1} ${A + B} ${p.dl + 1}; --wash-dark-below: ${B}px;`);

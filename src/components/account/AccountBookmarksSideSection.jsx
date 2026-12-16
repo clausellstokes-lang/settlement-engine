@@ -19,15 +19,15 @@ export default function AccountBookmarksSideSection() {
   return (
     <Section title="Dossier bookmarks">
       <fieldset style={{ border: 0, margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
-        <legend style={{ fontSize: FS.sm, color: BODY, lineHeight: 1.5, padding: 0, marginBottom: SP.sm }}>The list of sections, and your actions, beside a settlement&apos;s page.</legend>
+        <legend style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5, padding: 0, marginBottom: SP.sm }}>The list of sections, and your actions, beside a settlement&apos;s page.</legend>
         {CHOICES.map(([value, words]) => (
-          <label key={value} htmlFor={`${name}-${value}`} style={{ display: 'inline-flex', alignItems: 'center', gap: SP.sm, minHeight: 44, cursor: 'pointer', fontSize: FS.md, color: INK }}>
+          <label key={value} htmlFor={`${name}-${value}`} style={{ display: 'inline-flex', alignItems: 'center', gap: SP.sm, minHeight: 44, cursor: 'pointer', fontSize: FS['14'], color: INK }}>
             <input type="radio" id={`${name}-${value}`} aria-label={words} name={name} value={value} checked={side === value} onChange={() => setSide(value)}
               style={{ accentColor: GOLD, width: 18, height: 18, cursor: 'pointer', margin: 0 }} />
             {words}
           </label>
         ))}
-        <p style={{ fontSize: FS.xs, color: MUTED, margin: 0, lineHeight: 1.5 }}>Kept on this device.</p>
+        <p style={{ fontSize: FS['14'], color: MUTED, margin: 0, lineHeight: 1.5 }}>Kept on this device.</p>
       </fieldset>
     </Section>
   );

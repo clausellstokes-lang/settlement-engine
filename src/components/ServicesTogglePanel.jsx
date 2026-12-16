@@ -262,7 +262,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
                       <span className="cr-goods-strong">{forcedCount} forced</span>
                     </>}
                     <span>{svcEntries.length}</span>
-                    <span>{isOpen ? '▲' : '▼'}</span>
+                    <span>{isOpen ? '▼' : '▲'}</span>
                   </Button>
                   {isOpen && (
                     <div>

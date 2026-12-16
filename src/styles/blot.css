@@ -20,6 +20,7 @@
       position: relative;
       isolation: isolate;
       --blot-line: transparent;
+      --blot-fill: transparent; /* a hand-written button draws its fill through it (U7) */
       --blot-ground-layer: linear-gradient(transparent, transparent);
     }
     /* the family, at one class's weight, so the tight and the phone's rules below outrank it */
@@ -53,7 +54,11 @@
     }
     /* B6: tight for a blot beside a blot (a row of actions), and at a phone's width; there a button as wide as its
        container reaches nothing past it at its sides (the kit's row stacks its buttons full width there) */
-    :is(.sf-blot, .sg-btn):has(+ :is(.sf-blot, .sg-btn)), :is(.sf-blot, .sg-btn) + :is(.sf-blot, .sg-btn) {
+    /* two rules, so that a browser without :has() still tightens the second of two neighbours */
+    :is(.sf-blot, .sg-btn) + :is(.sf-blot, .sg-btn) {
+      --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-tight);
+    }
+    :is(.sf-blot, .sg-btn):has(+ :is(.sf-blot, .sg-btn)) {
       --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-tight);
     }
     @media (max-width: 600px) {

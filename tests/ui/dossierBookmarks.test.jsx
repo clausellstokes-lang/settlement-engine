@@ -97,7 +97,7 @@ describe('(a), (b), (c), (g): THE SHEETS', () => {
   // and fits above the footer strip's top (e2e/bookmarks-one-spot.spec.js holds it on the page).
   test('(b) AS SHORT AS WHAT IT HOLDS, (c) FROZEN: the pin stands at the sheet\'s start, the box as tall as what it holds, pinned under the dark bar\'s foot (else the site\'s header) to the sheet\'s foot', () => {
     expect(DESK).toMatch(/\.lk-dr-pin \{[^}]*align-self: start;[^}]*--_bm-rest: var\(--lk-bm-rest, var\(--lk-bm-top, var\(--lk-sl-dock\)\)\); --_bm-floor: var\(--sf-footer-inset, 0px\);[^}]*position: sticky; top: var\(--_bm-rest\);/);
-    expect(DESK).toMatch(/--_bm-spot: clamp\(max\(var\(--lk-bm-top, var\(--lk-sl-dock\)\), var\(--lk-bm-card, 0px\)\), 100vh - var\(--_bm-floor\) - var\(--lk-bm-h, 0px\), var\(--lk-bm-at, var\(--_bm-rest\)\)\);/); // the spot at the bar's foot (X-2 point 3 (b); S2)
+    expect(DESK).toMatch(/--_bm-spot: clamp\(max\(var\(--lk-bm-top, var\(--lk-sl-dock\)\), var\(--lk-bm-card, 0px\), min\(var\(--lk-bm-clear, 0px\), var\(--lk-bm-at, var\(--_bm-rest\)\), 100vh - var\(--_bm-floor\) - var\(--lk-bm-least, 100vh\)\)\), 100vh - var\(--_bm-floor\) - var\(--lk-bm-h, 0px\), var\(--lk-bm-at, var\(--_bm-rest\)\)\);/); // the spot at the bar's foot (X-2 point 3 (b); S2), never lifted into the dark's foot band (CURES LOOK 1, unit (10))
     expect(DESK).toMatch(/\.lk-dr \{[^}]*max-height: calc\(100vh - var\(--_bm-floor\) - var\(--_bm-spot\)\);/);
     expect(DESK).not.toMatch(/\.lk-dr \{[^}]*height: 100%/);
   });
@@ -124,7 +124,9 @@ describe('THE CARD\'S CLIP (T-24 point 2 (c)) AND ITS LINE', () => {
     const line = CARD_SRC.split('\n').find((l) => /className="[^"]*\blk-dossier-card\b/.test(l));
     expect(line, 'the card carries the class').toBeTruthy();
     // RE-AIMED AT THE GROUND'S MEETING (DOSSIER GROUND 4): the ground's own paper is the page's token since DOSSIER GROUND 2 (T-37 point 4 (a)).
-    expect(line).toMatch(/className="dossier-ground lk-dossier-card" style=\{\{ background: 'var\(--sem-page-bg\)',/);
+    // RE-AIMED BY DOSSIER GROUND 9 (unit C3) at the line as DOSSIER GROUND 6 unit B left it: the card's read of the dark bar's height
+    // (`ref={handSheetDark}`, ONE SHEET, ONE OUTLINE) stands between the class and the style.
+    expect(line).toMatch(/className="dossier-ground lk-dossier-card" ref=\{handSheetDark\} style=\{\{ background: 'var\(--sem-page-bg\)',/);
     expect(line.slice(0, line.indexOf('}}>'))).not.toMatch(/overflow|border:/);
     expect(RAIL_CSS).not.toMatch(/\.lk-dossier-card \{[^}]*(background|border)/);
   });

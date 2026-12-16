@@ -39,9 +39,13 @@
  * reversible, never a big bang.
  */
 
+import { useContext } from 'react';
 import { useIconsOn } from './IconsContext.js';
+import { IconBlotContext } from './IconBlotContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { FS } from '../theme.js';
+
+export { IconBlotContext };
 
 const TONES = {
   // THE OC INSTRUMENT BASE FACE (organic craft §2): quiet machined parchment,
@@ -142,6 +146,7 @@ export default function IconButton({
   // never render an empty box, even mounted inside the map's Provider). With no
   // `glyph`, this is false and the render below is the pre-LU-2 behaviour.
   const iconsOn = useIconsOn();
+  const blotOptIn = useContext(IconBlotContext);
   if (!iconsOn) {
     const floor = isMobile ? Math.max(s.box, 44) : s.box;
     return (
@@ -152,7 +157,9 @@ export default function IconButton({
         aria-label={label || 'button'}
         title={label || ''}
         aria-pressed={pressed === undefined ? undefined : !!pressed}
-        className={`oc-m-press sf-btn ${className}`.trim()}
+        // LOOK BUTTONS 2 (the chair, 23:22 UTC): with the opt-in (IconBlotContext), the word form carries
+        // `sf-wordlink`, the class the link's hover sign names; the sign-in pop-up and the map opt out
+        className={`oc-m-press sf-btn${blotOptIn ? ' sf-wordlink' : ''} ${className}`.trim()}
         style={{
           display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
           minWidth: floor, minHeight: floor, padding: '0 4px',

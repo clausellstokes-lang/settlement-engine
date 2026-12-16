@@ -40,7 +40,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import ImageCropper from '../gallery/ImageCropper.jsx';
 import Button from '../primitives/Button.jsx';
-import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
 // Every user-facing failure below speaks through the copy register, not through a
@@ -52,8 +51,6 @@ import {
 } from '../../lib/avatarUpload.js';
 import { AVATAR_RUNGS } from '../../lib/publicIdentity.js';
 import { BORDER, CARD_ALT, MUTED, RED, SECOND, SP, FS, sans } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 /**
  * The crop hands back a LOSSLESS PNG square; the rungs are then encoded to WebP
@@ -63,9 +60,7 @@ import { chromeFontSize } from '../../design/proseScale.js';
 const CROP_INTERMEDIATE_TYPE = 'image/png';
 
 export default function AccountIdentitySection() {
-  const mobile = useIsMobile();
   const avatarUrl = useStore((s) => s.auth?.avatarUrl || '');
-  const displayName = useStore((s) => s.auth?.displayName || '');
   const setAvatarUrl = useStore((s) => s.setAvatarUrl);
 
   const inputRef = useRef(null);
@@ -185,7 +180,6 @@ export default function AccountIdentitySection() {
   // PublicAvatar renders nothing without consent, the preview passes optedIn:true
   // explicitly — this is the user looking at their own identity, not a public
   // surface publishing it.
-  const previewIdentity = { displayName, imageUrl: avatarUrl, optedIn: true };
 
   if (editUrl) {
     return (
@@ -214,10 +208,7 @@ export default function AccountIdentitySection() {
       <FieldLabel>Profile image</FieldLabel>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.lg, flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: SP.md }}>
-          <PublicAvatar identity={previewIdentity} rung="standard" size={72} ring="plain" eager />
-          <PublicAvatar identity={previewIdentity} rung="micro" ring="plain" eager />
-        </div>
+        {/* one square initial tile on the Account, the profile's own (AccountProfileSection.jsx). */}
         <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
           <Button
             variant="ghost" size="sm"
@@ -236,7 +227,7 @@ export default function AccountIdentitySection() {
         </div>
       </div>
 
-      <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
+      <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans }}>
         {/* "512 pixels square" rather than "512×512": the × form reads as a MULTIPLIER
             in prose, which is the exact shape the prose-numerics ratchet refuses, and
             the humanized sentence carries the same requirement in plainer words. The
@@ -247,7 +238,7 @@ export default function AccountIdentitySection() {
       </span>
 
       {!avatarUrl && (
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
+        <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans }}>
           Without an image you keep your initial.
         </span>
       )}
@@ -261,7 +252,7 @@ export default function AccountIdentitySection() {
       />
 
       {/* ID7 (ruled by message): the switch and its sentence are cut; the column and every stored value stay. */}
-      <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, marginTop: SP.xs }}>
+      <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans, marginTop: SP.xs }}>
         Your public name appears on what you publish to the Gallery. Your image is shown only on this page.
       </span>
     </div>
@@ -269,20 +260,18 @@ export default function AccountIdentitySection() {
 }
 
 function FieldLabel({ children }) {
-  const mobile = useIsMobile();
   return (
-    <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND, fontFamily: sans }}>
+    <span style={{ fontSize: FS['14'], fontWeight: 700, color: SECOND, fontFamily: sans }}>
       {children}
     </span>
   );
 }
 
 function ErrorLine({ text }) {
-  const mobile = useIsMobile();
   return (
     <span role="alert" style={{
       display: 'inline-flex', alignItems: 'center', gap: 4,
-      color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile),
+      color: RED, fontFamily: sans, fontSize: FS['14'],
       border: `1px solid ${BORDER}`, background: CARD_ALT, padding: `4px ${SP.sm}px`,
     }}>
       {text}

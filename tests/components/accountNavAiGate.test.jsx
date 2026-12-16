@@ -31,7 +31,8 @@ describe('AccountNav — AI & keys row gate', () => {
 
   it('keeps Messages present and gives its shared count an accessible label', () => {
     render(<AccountNav section="profile" setSection={() => {}} showAiKeys={false} unreadCount={3} />);
-    const messages = screen.getByRole('button', { name: 'Messages, 3 unread messages' });
+    // ACCOUNT SHEET 1: the menu's entries are links; the name and the badge are today's.
+    const messages = screen.getByRole('link', { name: 'Messages, 3 unread messages' });
     expect(messages.querySelector('[data-operator-unread-badge="true"]')).toBeTruthy();
   });
 });

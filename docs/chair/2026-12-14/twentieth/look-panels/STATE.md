@@ -76,6 +76,51 @@ figures taken from LOOK PANELS 7 and 6 by name (N-96 (d)): lint and design whole
 - FOR THE CHAIR, NOT BUILT: on the same form the Available Services houses' heads (`ServicesTogglePanel.jsx` line 265)
   and Trade's two lists' heads (`TradeDynamicsPanel.jsx` line 79) keep the old large pair (open "▲", shut "▼"); now
   they stand beside category heads that print the reverse. Turning them moves the census by their 766 characters.
+- PUSHED `5edf5de2dd24596ef04d3f52a486d9cd8d36169f`; sent to the chair with the question above.
+
+### P8-3, THE LIBRARY'S CAMPAIGN FOLDER HEAD ON A PHONE (`settlements/CampaignFolder.jsx`, the head alone)
+
+- MEASURED IN A BROWSER FIRST (Chromium, the scratch config; a folder holding one settlement; "The Reach" and "The
+  Grand Duchy of the Westmarch Highlands"): at 390 by 844 and at 360 by 780 the head stood on THREE lines, the fold's
+  control, the folder's mark and the name on the first (the name's least width 60 per cent of the row), the count "1
+  settlement" ALONE on the second, the actions ("Books and export", "Rename", "Delete") on the third; the head 141 px
+  tall. Every control 44 px tall (widths 48 to 131). At 1,440 by 900 one line, 53 px.
+- BUILT, THE SMALLEST CURE: the name's phone-only least width (`minWidth: isMobile ? '60%' : undefined`) is gone, so the
+  name keeps its own least width (its longest word) and the count stays on the first line beside it; the actions wrap to
+  the second. Nothing else of the head moved (no button's box, fill or edge; no word; the comment above the head says
+  the new order). After: two lines at 390 and 360, short and long name; the head 117 px (short) and 124 px (long, the
+  name wrapping inside its own column, no word broken); every control as before (60, 131, 57 and 48 wide, 44 tall). AT
+  1,440 NOTHING MOVED: the head's measure and its picture BYTE-EQUAL before and after, both names.
+- Guard `e2e/library-folder-head.spec.js` (5 cases, Chromium): red 4 of 5 at `5edf5de2` (three lines at each phone
+  case; 1,440 green), green 5 of 5 after; plant (the 60 per cent put back) reddened 4, out, `CampaignFolder.jsx` sha256
+  equal (`bd3bf271877d2df599b0bef2e4280f63223540795378ef4a5089f174d7751fb4`).
+- NAMED, 18 files (391 cases): every test naming `CampaignFolder` (two security cases among them,
+  `playerBookWithholdsMakersWords` and `playerFilesAtRest`), with the anchor walker, the raw colour budget and the kill
+  list: red `negativeAssertionAnchor.walker` 1 (the same five offenders, none of this lane's new files) and
+  `playerFilesAtRest` (f) 1, each the base's own (P8-1). The browser case `e2e/library-phone-controls.spec.js` green 2
+  of 2. No line under the security folder changed; no ceiling moved.
+- FOR THE CHAIR, NOT BUILT (outside the head): with the long folder name the page's scroll width reads 455 px at 390 and
+  at 360 (the short name: none); what stands past the edge is the folder table's hidden column heads ("Health",
+  "Actions", drawn for screen readers alone) and their cells. Named here, not cured.
+- THE DEVICES' COUNTER: the Library is not in its walk; not run again for P8-3.
+- PUSHED `86cd1a87802dc38b9bc1e2b3a8309e53c153a555`; sent to the chair.
+
+### P8-4, THE PICTURES (the new form only, for the seat's own eye; taken at `86cd1a87`, Chromium, a mock member)
+
+Taken by a scratch case (never committed) and LOOKED AT; none is pushed (none is for the owner: the chair takes his on
+its own build).
+
+| surface | width | what the picture shows |
+|---|---|---|
+| Create, Advanced, Institutions open, its first category opened | 1,440 | the section's head with the small open mark "▾"; the open category "Adventuring" with the large "▼" at the right end of its line, its houses under it on the paper, each ruled off by a hairline; the folded "Crafts" and "Criminal" with the large "▲". Right as ruled. |
+| the Library, one campaign folder and one loose settlement | 390 | the folder head on two lines (the fold's word "Collapse", the folder's mark, "The Reach", "1 settlement"; then "Books and export ▴", "Rename", "Delete"); the folder's card under it with the health mark and its "?" in the new form; the loose list's group label "UNASSIGNED (1)". |
+| the Library, the folder head alone, short and long name, before and after | 390 and 360 | before: three lines; after: two lines, the long name wrapping inside its column; at 1,440 byte-equal before and after (P8-3). |
+| the landing | 390 and 1,440 | `/` draws the landing for a mock member; Home's two badges (the state's and the population's) are not drawn there and were not reached. |
+
+NOT REACHED BY A PICTURE: the phone sheet's "Close" (P7-a), the share's panel (P7-c), the faith's fold (P7-b) and the
+Account's questions (the disclosure's default form): each needs a made settlement or a page the scratch case did not
+open; each is held by its own guard (`lookPanelsBottomSheet`, `lookPanelsSharePanel`, `lookPanelsFoldMarks`,
+`lookPanelsDisclosure`).
 
 ## LOOK PANELS 7 (the successor, seated at about 18:20 UTC on 2026-12-15, by the twenty-first chair)
 
@@ -1187,12 +1232,54 @@ taken again after the cure; counts of each character before and after; equal len
 out); the pins `sectionSearch.test.jsx` (the institutions' open read), `createFormFrame.test.jsx` (the open heads'
 mark), `e2e/create-search-echo.spec.js` (the institutions' open and shut reads) moved in the same commit, old beside
 new. The services' and the trade lists' heads keep their pair (not ruled).
-(3) THE FAULT AT 390 on `settlements/CampaignFolder.jsx`'s head: measure at 390 by 844 and 360 with a short and a long
+(3) DONE (P8-3). THE FAULT AT 390 on `settlements/CampaignFolder.jsx`'s head: measure at 390 by 844 and 360 with a short and a long
 folder name in a browser first; the smallest cure in that head alone (at most two lines, no control under 44 px, no word
 cut, 1,440 unmoved, measured before and after), red first.
-(4) THE PICTURES (the new form only, for the seat's own eye; this STATE's table in words).
+(4) DONE (P8-4). THE PICTURES (the new form only, for the seat's own eye; this STATE's table in words).
 (5) THE CLOSE: `tests/lint` and `tests/design` whole once (beside 71 of 3,904, messages compared one for one); the first
 paint by the script beside 1,308,819 / 411,654 / 344,576; this RESUME PLAN.
 Browser cases run through a scratch config at the repository's root, never committed (`pw.scratch.config.mjs`: the
 e2e folder, one worker, chromium with `executablePath: '/opt/pw-browsers/chromium'`, traces off, the dev server
 `npm run dev -- --mode e2e` on 5173).
+
+### THE CLOSE OF LOOK PANELS 8 (by the chair's message of 23:19 UTC on 2026-12-15: stop and close now; X-7 points 2 (c) to (i))
+
+- PUSHED AND ACCEPTED BY THE CHAIR: P8-2 `5edf5de2dd24596ef04d3f52a486d9cd8d36169f` (Create's category heads take the
+  large pair); P8-3 `86cd1a87802dc38b9bc1e2b3a8309e53c153a555` (the Library's campaign folder head on two lines). STATE
+  commits: P8-1 `9aafd1e4`, P8-4 `863d98c9` (the pictures had already been taken and recorded in words when the chair's
+  stop came; none pushed), and this one.
+- THE CLOSE'S RUN, STOPPED BY THE RULING: `tests/lint` and `tests/design` whole at `863d98c9` counted 71 failed of 3,904
+  (35 files; three of them fail as files with no failed case, one being `ledgerCitationIntegrity`, which needs a local
+  branch this container lacks). The run at `580978f9` for comparing name by name is NOT READ, as ruled; no comparison is
+  claimed. THE FIRST PAINT: NOT MEASURED (the figures stand as LOOK PANELS 6 listed them for the one signing).
+- NOT BUILT, BY NAME: THE TWO HEADS ON CREATE'S FORM, the Available Services houses' heads (`ServicesTogglePanel.jsx`
+  line 265) and Trade's two lists' heads (`TradeDynamicsPanel.jsx` line 79). THE RULING AS IT STANDS (the chair, 23:19
+  UTC): the ruled pair of marks, DOWN-POINTING WHEN OPEN, UP-POINTING WHEN FOLDED, at the right end of the head; the
+  stored census `createAdvancedCensus.expected.json` moves by the marks alone (766 "▼" characters stand in it for these
+  heads at `86cd1a87`), SIGNED IN ADVANCE. Pins to move with it (read, not changed): `sectionSearch.test.jsx` line 440
+  (`tradeLists`) and line 795 (`trade`), each `endsWith('▲')` read as open; the services heads are read by aria-label and
+  aria-expanded; `e2e/create-search-echo.spec.js` line 109 (trade's open read). Prove the census as P8-2 did (a scratch
+  dump by `tests/helpers/createCensus.js`, byte-equal at the old source, taken again after).
+- NAMED, NOT CURED: with a long folder name the Library's page reads 455 px wide at 390 and 360 (the folder table's
+  screen-reader-only column heads), as P8-3 lists.
+- THE FOUR CHOICES OF LOOK PANELS 7 STILL UNRULED (for the chair to strike): P7-a's word "Close" in the cross's own span
+  (not the shared door's underlined verb); P7-c's inks chosen per element; P7-c keeping the panel's icons; the two
+  Library folds guarded by a read of their source, not a mount.
+
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 8
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/createAdvancedCensus.expected.json` | "▼" 1,374, "▲" 0 | "▼" 766, "▲" 608 | P8-2, signed by the chair's ruling: the swapped marks alone (proof in P8-2) |
+| `tests/components/sectionSearch.test.jsx` line 314 | `endsWith('▲')` | `endsWith('▼')` | P8-2: the institutions' open read |
+| `tests/components/createFormFrame.test.jsx` line 442 | `endsWith('▲')` | `endsWith('▼')` | P8-2: the open heads' mark |
+| `e2e/create-search-echo.spec.js` lines 108, 221 | `endsWith('▲')`; `/▼$/` | `endsWith('▼')`; `/▲$/` | P8-2: the institutions' open and shut reads |
+
+RESUME PLAN AFTER LOOK PANELS 8 (a successor on another account, holding none of this account's sessions, starts here
+alone): read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md on `lane/chair-2026-11-08`, X-7 and every newer entry of
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` naming this lane, then THE CLOSE OF LOOK PANELS 8
+above. LOOK PANELS 8 IS CLOSED; units (1) to (4) of its order are DONE and (5) is closed by the chair's ruling. What is
+left, only as the chair orders it: THE TWO HEADS above (their ruling stands as written; red first; the census by the
+marks alone); the four unruled choices above wait on the chair. The look's fast track (X-7): no wide batch beside the
+base at a close, and no red outside the security folder holds a push. Push by `git push origin
+HEAD:refs/heads/lane/look-panels-2026-12-14`; no pull request; never forced, never --no-verify.

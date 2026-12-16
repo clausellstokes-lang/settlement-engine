@@ -88,7 +88,8 @@ function barsOver(frame) {
   }
   return [];
 }
-/** THE SPOT'S OFFSET BELOW THE DARK BAR'S FOOT, in px (X-2 point 3 (b) (iii)): ONE NAMED VALUE, changed by a later order in this line. */
+/** THE SPOT'S OFFSET, in px (X-2 point 3 (b) (iii)): ONE NAMED VALUE. Since unit C3 (DOSSIER GROUND 8) the spot is read from the
+ *  search line (the box's first rule on the search line's rule, below), and this is the offset from that line. */
 export const BM_SPOT_OFFSET = 0;
 /**
  * THE BOX'S WIDTH (the chair's ruling of 20:17 UTC on 2026-12-15 on S3): the width its lines need, up to this many rem, wherever the
@@ -111,7 +112,7 @@ function placeUnderBar(frame, rail) {
   // height are handed to the sheet, which holds the box there from the first pixel of scroll (dossierRail.css). Where it does not fit
   // and holds no list to scroll, its body scrolls inside it.
   const column = frame.querySelector('.lk-sl-column');
-  if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w']) frame.style.removeProperty(p); return; }
+  if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w', '--lk-bm-clear', '--lk-bm-least']) frame.style.removeProperty(p); return; }
   const rest = column.getBoundingClientRect().top + window.scrollY;
   const card = frame.closest('.lk-dossier-card'); // the card clips the box: it never stands above the card's own top
   const cardTop = card ? card.getBoundingClientRect().top + window.scrollY : 0;
@@ -129,7 +130,24 @@ function placeUnderBar(frame, rail) {
     bar.style.position = was;
     return foot;
   });
-  if (feet.length) frame.style.setProperty('--lk-bm-at', `${Math.max(...feet) + BM_SPOT_OFFSET}px`);
+  // THE BOX'S FIRST LINE ON THE SEARCH LINE'S LINE (unit C3, DOSSIER GROUND 8): where the card holds the search line, the spot is
+  // the search input's lower rule as it stands at scroll 0, less the box's head line to the middle of its own rule (the open
+  // head line's own height, the same open or hidden: its least height and its one pixel of rule); else the bar's foot
+  const card0 = frame.closest('.dossier-ground') || frame.closest('.lk-dossier-card');
+  const input = card0 && card0.querySelector('[role="search"] input');
+  const sum = rail.querySelector(':scope > details > summary');
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const headRule = sum && sum.parentElement.open ? sum.getBoundingClientRect().bottom - rail.getBoundingClientRect().top - (parseFloat(getComputedStyle(sum).borderBottomWidth) || 0) / 2 : 2.75 * rem + 0.5;
+  const line = input && input.offsetParent ? input.getBoundingClientRect().bottom + window.scrollY - (parseFloat(getComputedStyle(input).borderBottomWidth) || 0) / 2 - headRule : null;
+  // THE DARK'S FOOT BAND IS NEVER UNDER THE BOX (CURES LOOK 1, unit (10); the joint's one red, X-8 point 4 (d)): a box too long for
+  // its spot is lifted by the one spot's rule no higher than the end of the dark's foot band (the bar's foot and the band's
+  // `--wash-dark-below`), and its list scrolls inside it from there
+  if (feet.length) {
+    const below = parseFloat(getComputedStyle(frame).getPropertyValue('--wash-dark-below')) || 0;
+    frame.style.setProperty('--lk-bm-clear', `${Math.max(...feet) + below}px`);
+  } else frame.style.removeProperty('--lk-bm-clear');
+  if (line !== null) frame.style.setProperty('--lk-bm-at', `${line + BM_SPOT_OFFSET}px`);
+  else if (feet.length) frame.style.setProperty('--lk-bm-at', `${Math.max(...feet) + BM_SPOT_OFFSET}px`);
   else frame.style.removeProperty('--lk-bm-at');
   // THE BOX'S WIDTH, before its height is read: the margin on the box's own side of the sheet, between the least width and the most.
   const sheet = frame.closest('.lk-sheet-place') ?? frame.closest('.lk-dossier-card');
@@ -143,8 +161,14 @@ function placeUnderBar(frame, rail) {
   }
   rail.style.maxHeight = 'none';
   const whole = rail.offsetHeight;
+  const listEl = rail.querySelector('.lk-sl-list');
+  const listH = listEl ? listEl.offsetHeight : 0;
   rail.style.maxHeight = '';
   frame.style.setProperty('--lk-bm-h', `${whole}px`);
+  // the box's least height under the band (unit (10)): all of it but its list, and three of the list's lines; where even that does
+  // not fit under the band (a short window), the one spot's rule lifts it as before
+  const least = whole - listH + Math.min(listH, 4.5 * rem);
+  frame.style.setProperty('--lk-bm-least', `${least}px`);
   rail.toggleAttribute('data-scrolls', !rail.querySelector('.lk-sl-list') && whole > (parseFloat(getComputedStyle(rail).maxHeight) || Infinity) + 0.5);
 }
 
@@ -297,7 +321,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     window.addEventListener('resize', measure);
     document.addEventListener('animationend', measure, true); // an arrival's lay-down moves the tab by transform, which no size shows
     const frame = frameEl.current;
-    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w']) frame?.style.removeProperty(p); };
+    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w', '--lk-bm-clear', '--lk-bm-least']) frame?.style.removeProperty(p); };
   }, [measure]);
   // THE RIGHT SIDE'S ROOM (line (j)): the panel ends short of the window's lower right corner (the scroll buttons, the card of
   // next steps) wherever its top stands, so the part hands the sheet that top as the page scrolls.
@@ -342,8 +366,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
     </div>
   );
   const more = has ? (
-    <details className="lk-dr-row__more" ref={moreEl}>
-      <summary className="lk-dr-row__ctl">{ACTIONS}</summary>
+    <details className="lk-dr-row__more lk-secfold" ref={moreEl}>
+      <summary className="lk-dr-row__ctl lk-secfold__summary">{ACTIONS}</summary>
       <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}>
         {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" />}
       </div>

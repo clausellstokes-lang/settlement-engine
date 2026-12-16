@@ -131,10 +131,13 @@ export function AiOverlayViolations({ violations, onDismiss }) {
             onClick={onDismiss}
             aria-label="Dismiss"
             title="Dismiss this notice. Violations will resurface if the AI overlay regenerates."
+            className="sf-blot"
+            // THE INK BLOTS (U7): the dismiss mark is a small oxblood blot, its words the oxblood's
             style={{
-              background: 'none', border: `1px solid ${COLORS.hardBdr}`,
+              '--blot-ink': 'var(--oc-btn-blotred)',
+              background: 'var(--blot-fill, var(--oc-btn-blotred))', border: '1px solid var(--blot-line, var(--oc-btn-blotred))',
               cursor: 'pointer',
-              fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: COLORS.hardText,
+              fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: 'var(--oc-btn-blotredink)',
               padding: '2px 7px',
             }}
           >

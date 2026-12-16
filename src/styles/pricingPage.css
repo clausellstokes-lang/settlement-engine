@@ -79,3 +79,21 @@
 .sg .pr-also { margin: 0; padding-left: 1.1em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body); }
 .sg .pr-also li { margin: 0 0 var(--space-1, 4px); }
 .sg .pr-riders { max-width: 28.75rem; }
+
+/* G. TWO COLUMNS AT EVERY WIDTH (the owner's word of 2026-12-15, ruled by the chair at 22:49 UTC: "move capabilities
+   above wanderer and cartogrphaer so that it remains two columns"): each capability's name stands on its own line
+   above its two answers, and the empty left column and its heading go from sight. LAYOUT ALONE: the table's elements,
+   scopes and words stay, so each answer is still heard with its capability and its plan; the heading of the first
+   column stays in the table for a screen reader, out of sight. Rows are laid out as grids at every width (the phone
+   form E already did so). */
+.sg .pr-plans, .sg .pr-plans thead, .sg .pr-plans tbody { display: block; width: 100%; }
+.sg .pr-plans tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-6, 24px);
+  align-items: baseline; border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg .pr-plans th, .sg .pr-plans td { display: block; min-width: 0; border-bottom: 0; padding-right: 0; }
+.sg .pr-plans thead th:first-child { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; }
+.sg .pr-plans tr > .pr-label { display: none; }
+.sg .pr-plans tbody tr > th { grid-column: 1 / -1; padding-bottom: 0; }
+.sg .pr-plans tbody tr > td { padding-top: var(--space-2, 8px); }
+.sg .pr-plans tr > .pr-act-label { padding: 0; }
+.sg .pr-plans .sg-group th, .sg .pr-plans .pr-note td { grid-column: 1 / -1; }

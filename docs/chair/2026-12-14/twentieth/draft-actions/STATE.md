@@ -6,12 +6,31 @@ Seat: DRAFT ACTIONS 8, a builder under the TWENTY-FIRST chair (session `session_
 `docs/chair/2026-12-15/twenty-first/seats/` on the record): DRAFT ACTIONS 7's RESUME PLAN point 3, whole and in its order, under the
 chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-DRAFT-ACTIONS-7.txt`; the phone's menu proved with (0).
 
-## WHERE THE LANE STANDS (DRAFT ACTIONS 8)
-- (0) THE ACTION LINE DRAWN AS A SECTION LINK: BUILT, pushed at `b3480b578814d3dd5f456e622a939ae7da0e468a` (below). (i) S4 "Change
-  settings": BUILT, pushed at `85ed87a0d106795074b8185d890a6f1c8fcd7af5`, mended at `bea3f6e1dbf10577b8bc8780f4eee6a40f4189e4`
-  (below). (ii-a) "Export dossier": BUILT, pushed at `8f64109c376acc3ab8912c303c21257189ebffa8` (below). (ii) THE TWO REDS:
-  `draft-bar-pin` RETIRED, `frameFloatingPanel` A STOP NAMING ITS FILE (below). THE REST OF S4: TRIED, NOT GREEN, LEFT OUT OF EVERY
-  PUSH, THEN BUILT on the chair's word of 22:20 UTC (the bar; "THE REST OF S4, THE BAR" below); "Share" STOPPED on its condition. (iii) the close: see the RESUME PLAN (DRAFT ACTIONS 8's) at the end of this seat's record.
+## WHERE THE LANE STANDS (DRAFT ACTIONS 8): CLOSED AT 22:50 UTC, BEFORE THE CHAIR'S CLOCK STOP OF 23:15, at `5530586a683d9f013016035a29b7efc54c182baa`
+## and the close commit above it (`OLD-NEW.md` and this file alone). Nothing local and unpushed.
+- BUILT AND PUSHED, IN ORDER: (0) the action line as a section link `b3480b57`; (i) "Change settings" `85ed87a0`, mended `bea3f6e1`;
+  (ii-a) "Export dossier" `8f64109c`; (ii) `draft-bar-pin` retired, `frameFloatingPanel` measured (not this lane's, the chair's ruling)
+  `c590ad8d`; THE REST OF S4, the bar (no "Back", the name first) `30c54bc1`; "Share" as ruled `d102d281`; the sigil right of the name
+  (fast track) `5530586a`; the close (`OLD-NEW.md` brought to what stands, rows 14 to 25).
+- NOTHING OF THE SEAT'S ORDER REMAINS. Open with the chair: nothing. The chair takes the bar's tip into the one merge (its message of
+  22:38 UTC).
+
+| unit | state |
+|---|---|
+| (0) the action line as a section link, the phone's menu | BUILT |
+| (i) "Change settings" (A) | BUILT |
+| (ii-a) "Export dossier" | BUILT |
+| (ii) the two reds | `draft-bar-pin` RETIRED; `frameFloatingPanel` NOT THIS LANE'S (ruled) |
+| S4, the bar: no "Back", the name first | BUILT |
+| S4, "Share" | BUILT |
+| the sigil right of the name (fast track) | BUILT |
+| (iii) the close: `OLD-NEW.md` | BUILT |
+
+CHOICES FOR THE CHAIR TO STRIKE: the action line's underline on the keyboard's focus (KEPT by the chair at 21:52); "Change settings"
+and "Share" drawn by `ActionLine` in `DraftActions.jsx` (no export added to the bar's file); `?share=open` stripped from the address on
+reading (one press); the import of `shareOnArrival.js` set on line 24 beside its neighbour's to keep `SettlementDetail.jsx` at 751
+lines; `arrow-header`'s re-aimed case logs where the name stands against the feather's hang and asserts the paint alone; the sigil's
+place and size (fast track, its own list above).
 
 ## (ii) THE TWO REDS (DRAFT ACTIONS 6's plan point 3 (d); X-1 point 3 (e); 21:57 to 22:05 UTC)
 - `tests/ui/frameFloatingPanel.test.jsx`: MEASURED FIRST. Here (`8f64109c`): 8 of 8. On a scratch merge of `8f64109c` into
@@ -173,6 +192,58 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
   "the bar keeps Back and the name alone" -> "the bar keeps the name alone, with no control" (buttons 1 -> 0).
   `e2e/dossier-bookmarks-box.spec.js` 390: the bar found by its sticky box in `.lk-sheet-place` (was by Back's title).
 
+## THE OWNER'S FAST TRACK (the chair's message of 22:38 UTC: "Speed it up. Do one merge for all of it"; look-only work without
+## red first, plant or walker run; every look choice listed for striking)
+- THE BAR at `30c54bc1` goes into the one merge as it stands (the chair's word). "Share" (not fast-tracked) was already built as
+  ruled, at `d102d281`.
+- THE SIGIL RIGHT OF THE NAME (its point 4): BUILT, fast track. `generate/WizardOutputToolbar.jsx`: the saved bar's own seal
+  (`organic/DossierBar.jsx`'s `emblem(name, { mode: 'field', size: 38 })`, imported from `design/organic/ornament/compose.js`), drawn
+  from the name the bar already holds, in a row with the name (`data-draft-seal`, `aria-hidden`). MEASURED (a made draft): at 1,440
+  the name 232 to 329, the seal at 341 (38 by 38), both centred on 153.8; at 390 the name 20 to 105, the seal at 117, centred on
+  104.1. RUN: `wizardOutputToolbar`, `createWorkflowRail` unit green; browser `draft-bar-name-first`, `draft-verbs-box` 11 of 11.
+
+## CHOICES MADE, FOR STRIKING (fast track)
+- The sigil 0.75rem after the name (the saved bar's measure), 38 px, centred on the name's line; the name alone gives way (ellipsis)
+  where the line is short, the sigil never. The 38 px sigil makes the name's row taller than the name alone (the bar grows by the
+  difference), as the saved bar's does.
+- The emblem module is now imported by the bar's file (the wizard's chunk); first paint is not measured (fast track).
+
+## TO FIX AFTERWARDS
+- None from the sigil.
+- THE CHAIR'S FIND (its message of 22:41 UTC; "Share" accepted whole at `d102d281`): `SettlementDetail.jsx`'s share flag takes its
+  first value from `shareAskedOnArrival()` (`settlementDetail/shareOnArrival.js`), which also strips the address. Where the first
+  render runs twice (React's development double render), the second read finds the address already stripped and the panel stays
+  shut. A cure to weigh afterwards: read the ask without stripping in the initializer, and strip it in an effect once the page
+  stands. Not built.
+
+## "SHARE" AS RULED AT 22:17 UTC: BUILT (22:28 to 22:36 UTC)
+- THE CHAIR'S RULING (its message of 22:17, its label): the line is drawn where (a) signed in, (b) `activeSaveId` set, (c) the store's
+  row of that id, IF THE LIST HOLDS ONE, active by `isSaveActive`; an unlisted row does not keep it away; nothing added to the store
+  or to any request. THE PARAM does no more than one press of the saved page's own "Share" control.
+- BUILT. `organic/DraftActions.jsx`: the line "Share" after the save's line (`data-draft-action="share"`) on that condition, this
+  part's own copy (nothing imported from the card or `nextSteps.js`), drawn by `ActionLine` with the saved page's hint "List it in the
+  Gallery, or make a link for your players."; its press `navigate('settlements', { params: { id }, search: SHARE_ON_ARRIVAL })`.
+  `settlementDetail/shareOnArrival.js` (NEW, 24 lines): `shareAskedOnArrival()` reads `?share=open` once and takes it out of the
+  address at once (`history.replaceState`, no new entry), so it is one press, never two. `SettlementDetail.jsx`: `shareOpen`'s
+  initial value is that read (line 189 in place) and its import stands on line 24 beside its neighbour's, so the file keeps its 751
+  lines. THE GATE IS THE PAGE'S OWN: the page offers its "Share" control only where it has a save id (`openShare={saveId ? ...}`,
+  and edit mode's `if (v.saveId)`), and draws its panel only where `saveId && shareOpen`; the param sets the flag alone, so where
+  the control is not offered it opens nothing. Nothing of `ShareToGallery.jsx`, the panel, its gate or any composer is touched.
+- RED FIRST: `e2e/draft-share-line.spec.js` (new; 1,440; a free maker): (1) no "Share" before the save; after it "Share" right after
+  "Saved to Library", its "?" words; pressed, `/settlements/<id>` with the share panel open, one; the param gone from the address; a
+  reload opens no panel. (2) the saved page by its own address: no panel. (3) `/settlements/no-such-save?share=open` (a page that
+  offers no "Share"): no "Share" and no panel. RED on `30c54bc1`: (1) (no "Share" line); GREEN 3 of 3. THE PLANT (the ask left in the
+  address): (1) red ("the param taken out of the address"); out, `shareOnArrival.js` sha256 equal. (3) is a negative case that
+  passes on the base as well: the tree offers no saved page of this reader without its "Share", so the gate is proved by reading
+  (above) and by (3).
+- RUNS: unit, every test file naming `DraftActions`, `SettlementDetail` or `settlementDetail/`, with the walkers `deepCraftKillList`,
+  `organicInk`, `organicRules`, `organicVars`, `rawButtonBaseline`, `rawColorLiteral`, `uiA11yContract.walker`, `sizeBaseline`,
+  `appVoice.walker`, `guidanceRegistry.walker` (62 files): 517 passed, 2 red, the kill list's (79 / 77, 61 / 59, unmoved). Lint 0.
+- WORDS A READER NOW SEES (old beside new): a just-saved draft's actions: nothing -> "Share", "?" -> "List it in the Gallery, or make
+  a link for your players." (the saved page's own words).
+- A FIND, NOT THIS LANE'S (the chair's word): after a save from the box the store's `savedSettlements` does not hold the new row until
+  the list is read again.
+
 ## "SHARE", MEASURED AND STOPPED (22:06 to 22:09 UTC; nothing of it pushed): a measure that refutes the plan (COMMON 16, (8))
 - THE CHAIR'S WORD OF 21:52 UTC (read 22:06): (0) and (i) with its mend accepted; the choice (the underline on the keyboard's focus)
   KEPT; a section link's own focus sign is the links' sign builder's, not this lane's; the allowance stops builders about 23:30 UTC.
@@ -200,8 +271,10 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
    settings" as ruled (A) (`85ed87a0`, mended `bea3f6e1`); (ii-a) "Export dossier" (`8f64109c`); (ii) `draft-bar-pin` retired and
    `frameFloatingPanel` measured (`c590ad8d`).
 3. NEXT, IN ORDER, each pushed alone with one line to the chair holding the full sha:
-   (a) THE REST OF S4: THE BAR IS BUILT (above, "THE REST OF S4, THE BAR"); what follows is kept as its record. NEXT is "Share",
-       as the chair answers question (3) below. The build is written out above ("THE REST OF S4, TRIED AND LEFT OUT"): in
+   NOTHING OF THIS ORDER REMAINS (all of (a) to (c) below is BUILT, kept as their record). A SUCCESSOR's next unit is the chair's
+   newest entry naming DRAFT ACTIONS; the one named in advance: once the card of next steps' removal stands in the join, remove
+   `generate/draftActionsLead.js` and its hosts (`organic/DraftActions.jsx`'s lead, X-5 point 9 (h)), and the TO FIX AFTERWARDS list.
+   (a) THE REST OF S4: THE BAR IS BUILT (above, "THE REST OF S4, THE BAR") and "SHARE" IS BUILT (above, "SHARE" AS RULED). The build is written out above ("THE REST OF S4, TRIED AND LEFT OUT"): in
        `generate/WizardOutputToolbar.jsx` take out "Back", `QUIET_VERB`, `QUIET_WORD`, `MUTED` and `PARCH` from the import, the prop
        `handleBack`; add `paddingLeft: '0.5rem'` after the `maxWidth, marginLeft: 'auto', ...` line (KEEP THE HUNK AWAY FROM THE BAR'S
        `background` LINE: the ground's builder holds that declaration; DOSSIER GROUND 9's lane is not merged here); in

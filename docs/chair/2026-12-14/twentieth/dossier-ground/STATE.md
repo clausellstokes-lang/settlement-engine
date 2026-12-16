@@ -2,6 +2,70 @@
 
 Each successor writes its part first; the earlier seats' parts stand below, unchanged, as their record.
 
+## DOSSIER GROUND 10
+
+Brief: the seating message of the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`), two units on the fast track
+(X-7, points 2 (c) to (i)): C3 (the joint), then THE LINK'S SIGN. Start file sha256 `53f5e946...6647f2`, matched; the lane's tip
+read by name `bbb8f2a4731be0354152aff9e2ed2f28825899fb`, equal to the seating message.
+
+### UNIT 1, C3: PUSHED BY DOSSIER GROUND 9 AFTER ITS CLOSE (`bfffa504`); THIS SEAT'S OWN C3 DROPPED (the chair, 23:11 UTC)
+
+This seat applied the same patch and ran the generator (its tree equal to `bfffa504` in code); its push was refused (the lane had
+moved), and by the chair's word its commit was dropped and the branch stood at `bfffa504`. Not cured tonight (the chair). LOOKED AT once, 1,440 and 390 by 844, a made draft and a saved page (scratch pictures, not
+pushed): the dark's foot is a torn cloud onto the paper on both faces, no straight line; the box (left side) stands under the
+dark's foot, clear of it; the phone faces read as before. By name: `washOutlines`, `dossierBookmarks` green.
+
+### UNIT 2, THE LINK'S SIGN: ONE RULE at the end of `src/styles/a11y.css` (the global floor, imported once from main.jsx)
+
+`:where(a[href], [role="link"])`, not inside the header's painted menu (`[data-sf-arrow-header]`) nor the sign-in sheet
+(`.sg-signin-sheet`): under `@media (hover: hover)` on `:hover`, and on `:focus-visible`: `color`, a `-webkit-text-stroke` of
+0.025em and an underline at 0.15em, all in `--sf-link-ink`; a 120 ms fade on colour (reduced motion: the floor's own 1 ms rule).
+`--sf-link-ink` is `--oc-ink-deepest`, and the paper's pale (`--sem-page-bg`) on the dark grounds `.oc-field`, `.lk-db` (the
+dossier's dark bar) and the footer ribbon (`[data-testid="legal-ribbon-row"]`). LOOKED AT 1,440 with the pointer on a link: the
+landing (footer "Terms": pale, bolder), a settlement page (the rail's "Systems health": inked, underlined), Create, the Library.
+
+### UNIT 3 (the chair's order of 23:18 UTC), THE SAME SIGN ON THE CONTROLS DRAWN AS WORDS ALONE, in the same rule of `a11y.css`
+
+ADDED, by class: `.sg-linkbtn`; `.lk-verb` (not `.lk-verb--launch`, not `:disabled`; its words' span `.lk-verb__text`, which holds
+its underline at rest, takes the ink); `.lk-houses-verb`; `.lk-chrome-clear` (the search's clear word); `.sf-wordlink` (the chair, 23:22 UTC: the shared icon button's word form, added by another lane; in no file of this tree yet). The box's section links
+and its "top" link (`SectionList.jsx`) are plain `<a href>`: reached by the first rule. THE POP-UP left out by its hook
+(`[aria-labelledby="auth-modal-title"]`) in every selector, beside the mail-link pages' sheet (`.sg-signin-sheet`).
+LEFT OUT from the one search (no ground, no border): `.lk-ledger-filter` (a filter tab, its own bar); `.sheet-fold-head`,
+`.cr-goods-head` (fold heads, whole rows); `.lk-pill__press` (the drawn "?"); `.lk-tabs__tab--act` (a tab); `.lk-verb__hint`
+(not a control). No `.jsx` changed.
+LOOKED AT 1,440, a made draft: the rail's "How it was made" inked, bolder, underlined, width 101.11 before and after; the bar's
+"Back" pale and underlined, width 44.00 before and after. By name: the set of unit 2, green.
+
+### CHOICES MADE, FOR STRIKING
+
+- The rule's home is `a11y.css` (the global floor that already holds the focus ring and the links' target floor); no file
+  named "kit" exists.
+- The stroke 0.025em (a hair at 16 px); the underline offset 0.15em (the site grammar's own); fade 120 ms.
+- The dark grounds named by hand: `.oc-field`, `.lk-db`, the footer ribbon. Any other dark ground gets the dark ink.
+- The share panel (`ShareToGallery.jsx`) carries no class to exclude it by: the rule reaches its links, if any (not touched).
+
+### TO FIX AFTERWARDS
+
+- C3 (a): the saved page at 1,440, box at the RIGHT, a list too long for the spot: lifted to 208 by T-51, its first line inside
+  the dark's foot band ((ii) 75, (v) a row at 208). Not cured (the chair, 23:11 UTC: not tonight). Cure to try: the outer kill on its own
+  earlier ramp WITH a horizontal fade into the card's edge.
+- C3 steps owed, none run: (b) the 1,920 runs and the left-side runs; (c) the base red-first run of the joint case on
+  `f440710a`; (d) the first paint's three figures; (e) the pictures (both faces, 1,440 and 1,920, pale and dark, rest and 300);
+  (f) the 12 px outset at the corners above the bar, by eye. `e2e/dossier-bar-box-joint.spec.js` not run this seat.
+- LINKS THE ONE RULE DOES NOT REACH: (1) a link whose colour is set inline (`style={{ color }}`, the footer's five): its
+  colour does not change, the stroke and underline do; (2) word controls with no class or a class not in the list (unit 3's
+  LEFT OUT above, and any found later); the made draft's dark bar is not named as a dark ground (its "Back" read pale on the
+  look, so it carries its own colour); (3) the header's painted menu (excluded by ruling); (4) any link on a dark ground not named above (it inks dark);
+  (5) links inside the sign-in sheet (excluded by ruling). No look test run for the rule beyond the by-name set.
+
+### RESUME PLAN (DOSSIER GROUND 10; a successor on another account starts here alone)
+
+1. Fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the chair's file X-1 onward (X-7: the fast
+   track), then this file.
+2. UNIT 3 (word controls) PUSHED with this file. C3 is PUSHED (`bfffa504`, DOSSIER GROUND 9; `C3-WIP.patch` beside this file is already in the tree: do not apply it). THE
+   LINK'S SIGN is PUSHED.
+3. Next: TO FIX AFTERWARDS above, in order, as the chair names.
+
 ## DOSSIER GROUND 9
 
 Brief: the seating message of the twenty-first chair (`seats/SEAT-DOSSIER-GROUND-9.txt` beside the others on the record):
@@ -32,16 +96,81 @@ it (DOSSIER GROUND 6 unit A, DRAFT ACTIONS 7): `arrow-header` x2; G1's fault on 
 x2; this lane's dark foot as the frame holds it: `dossier-sheet-head` (b) x4 (42 against 2); the page's measures
 (`presence control`): `dossier-ground` x9. Nothing re-aimed in this unit.
 
+### C3: THE JOINT ON THE MERGED TREE, BUILT NEARLY WHOLE, NOT PUSHED AS CODE (DOSSIER GROUND 9 at its line, 22:58 UTC); THE WORK IN `C3-WIP.patch` BESIDE THIS FILE (it replaces DOSSIER GROUND 8's; applies cleanly on `f440710a`)
+
+ON THE MERGED TREE WITH DOSSIER GROUND 8's PATCH, BEFORE ANY NEW CURE: (i) to (iv) GREEN in all 8 cases; (v) RED in 6 of 8, the
+seam: one straight row at the dark's band's top beyond the sheet (made y 182, saved y 202), the dark painting, and once the pale.
+THE CURE IN THE PATCH (ONE LAYER PAINTS THE PAPER, as ruled):
+- the generator: with a wandering foot the dark's image carries the dark alone (no paper rect, no seam fade; `seam` dropped from
+  `darkFoot`); the inward turn of the ends under the foot by ONE ramp for both halves (`w`, from the band's top to the foot), so the
+  dark's end is never cut along the card's edge (the patch's `z` mask cut it straight there, hidden till now by the paper in the
+  image); the paper's desk image keeps its corners from row 0 (the outline's own head band), the core cut from row 0. THE THREE
+  EXPORTS BYTE-EQUAL: `svg(p)` hashes of the three sets equal to the base after every change (point (8)).
+- `siteWash.css` (desk): the card's paper `border-image-width: var(--wash-paper-band)` (its top corners drawn once from the card's
+  top, the sides repeated below) and `border-image-outset: 12px` at the top (so the paper is as wide as the dark from the bar's first
+  rows: T-52 point 2 (ab), the sheet-head case's (b)); a made draft's card `margin-top: -lift; padding-top: lift`.
+- `OutputContainer.jsx`: THE SAME READ extended (ruling (2)): where the bar stands before the card's arrival (a made draft) the card
+  is handed `--sheet-bar-lift`, the bar's top above where the card stands without it, read in the page's layout (`offsetTop` chain:
+  the arrival's entrance transform moved a `getBoundingClientRect` read to 64 against 78), past the card's own margin, so it holds
+  once applied and re-reads as the bar's content grows. A CHOICE (16 (b)): ruling (4) forbids editing a file that composes a shared
+  page, ruling (2) names this file's read; the added branch runs only where the bar stands outside the card (a made draft alone).
+- `DossierRail.jsx`: DOSSIER GROUND 8's spot read (iii), unchanged.
+FIGURES (1,440 and 1,920, both faces, the merged tree against the cure): the sheet's first word, the search line, its input and the
+tabs EQUAL to the tenth (made 381.8/384.2, 201.8, 208.2, 256.4; saved 400.4/402.8, 220.4, 226.8, 275); the box's line by (iii) alone
+(made 200.8 to 202.8, saved 210.4 to 221.4; a shared page 604.4 to 645, look alone); a made draft's card top 200.8 to 122.8 (the bar's
+top), its words unmoved. THE PHONE at 390 by 844, both faces, pale and dark: PIXEL-IDENTICAL. A SHARED PAGE at 1,440 (picture): the old
+seam's line gone, the joint holds. FIRST PAINT (3): the lift is set at the first DOM mutation that holds the card (78 px), before
+any paint. A WRAPPING NAME: saved, the bar 129.8 tall, the card under it; a made draft's name never wraps (one line, `nowrap`,
+ellipsis), forced to wrap for the proof: the lift re-read 94, the card's top on the bar's top within 0.2 px.
+PLANTS (each restored byte for byte, sha256 shown equal): the dark carrying paper again, RED (ii) 160; the card's sides from the old
+start, RED (v) rows 125/127; the made card not lifted, RED (v) top 200.8 and a row at 201; the inward fade removed, RED sheet-head (b)
+(the dark past the paper's line); the paper's corners cut at the slice top, RED (v) row 238; the read by `getBoundingClientRect`, RED
+(v) top 136.8; `flow-root` on the arrival, GREEN, so taken out (the read corrects the margin's collapse itself).
+THE CASE `e2e/dossier-bar-box-joint.spec.js` (in the patch), formed since DOSSIER GROUND 8 (16 (b), for the chair to strike): (iii)
+read where the box fits whole at the spot, else (a long list over the right side's 11.5rem floor) the box whole above its floor, by
+T-51's own rule; (v) also across the sheet from the foot to the search input, and at the card's top beyond the sheet (bar's top -2
+to +6); (v) on a made draft the card's top on the bar's top within 1 px.
+RE-AIMED IN THE PATCH (signed N-96): `tests/build/washOutlines.test.js` the desk's slice top (`t + below` to `t - above`), the core cut
+from row 0, the ring's paper slice and band (`t + B` to `t - A`; the dark's slice value unchanged); `tests/ui/dossierBookmarks.test.jsx`
+'the card's line' (now carries `ref={handSheetDark}`), GREEN; `e2e/dossier-sheet-head.spec.js` (b)'s join line (`bB + BELOW` to the
+card's top plus its ring's top width), GREEN at 1,440 on all three faces; `e2e/bookmarks-one-spot.spec.js` 'one spot' REPLACED by
+(iii)'s form (old: the box's top on the bar's foot), still red first at the folds' `summary` (BOX FOLDS 1's form, not mine).
+NOT DONE: (a) ONE RED LEFT: the joint's saved page at 1,440, the box at the RIGHT, with a list too long for the spot: lifted to 208
+by T-51, its first line inside the dark's foot band: (ii) 75, (v) a row at 208. The patch's earlier `z` ramp (the outer kill from 32
+rows over the foot) kept it clear but cut the dark straight at the card's edge. A cure to try: the outer kill on its own earlier ramp
+WITH a horizontal fade into the card's edge (no step at `box.x`). (b) the 1,920 runs and the left-side runs after the last two
+changes (the band's ramp, the 12 px outset); (c) the base red-first run of the final case on `f440710a`; (d) the first paint's three
+figures before and after (a build each; `tools/firstpaint`-style: index.html's module, modulepreloads and stylesheets and their static
+closure, each file raw / gzip -9 / Brotli q11); (e) the pictures before the push (both faces, 1,440 and 1,920, pale and dark, rest and
+300); (f) the 12 px outset looked at by eye at the corners above the bar (a halo at the card's edge, if any). FOR THE CHAIR: the dark's
+top slice, stretched over the bar, shows faint one-row ridges every 1.5 px beyond the sheet (they stand on the base, C2's form; no
+paper under the dark now shows them over a few more rows); the right side's 11.5rem floor serves corner buttons NEXT STEPS 2 removed.
+
+### C3 PUSHED AS CODE BY THE CHAIR'S WORD (its messages of 22:38 and 22:49 UTC: the owner's "Fast track it all and then we can fix it afterwards"), 23:05 UTC
+
+The patch above applied whole, the generator run (its check OK, the three `svg(p)` hashes equal), committed with the code. Under
+the fast track no further plant or red-first run.
+CHOICES MADE, FOR STRIKING: the read extended in `OutputContainer.jsx` (rulings (2) and (4)); the paper's 12 px top outset; (iii) read
+only where the box fits at the spot; the case's two added rows of (v) and its made card's top; `flow-root` left out.
+TO FIX AFTERWARDS: (1) `e2e/dossier-bar-box-joint.spec.js` saved at 1,440, the box at the right with a long list (lifted by T-51
+into the dark's foot band): (ii) 75, (v) a row at 208; the cure to try is in NOT DONE (a) above. (2) The 1,920 and left-side runs
+after the last two changes not rerun. (3) The base red-first run, the first paint's three figures and the pictures not made. (4) The
+12 px outset not looked at by eye above the bar's corners. (5) `e2e/bookmarks-one-spot.spec.js` 'one spot' red first at BOX FOLDS
+1's two `summary` heads (not this lane's form). THE LINK'S SIGN (the chair's unit of 22:49 UTC): NOT BUILT, this seat's context at
+its line; it waits for a successor.
+
 ### RESUME PLAN (DOSSIER GROUND 9; a successor on another account starts here alone)
 
 1. Fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, `seats/SEAT-DOSSIER-GROUND-9.txt` (its point 5
    holds C3's ruling in full: THE SEAM, ONE LAYER PAINTS THE PAPER, conditions (1) to (8)), `prompts/START-SUCCESSOR.txt`, the
    chair's file X-1 onward, then this file.
-2. (M) PUSHED (the merge commit `7a1de8c1`, then this file). Do not merge again.
-3. C3 on this tree: `git apply --3way docs/chair/2026-12-14/twentieth/dossier-ground/C3-WIP.patch` (applies cleanly here), then
-   `node scripts/generate-wash-outlines.mjs`; run `e2e/dossier-bar-box-joint.spec.js`, say which of (i) to (v) are red and why,
-   then build the seam's ruled form, then the replacements and signings of DOSSIER GROUND 8's RESUME PLAN point 3.
-4. Then G4, then DOSSIER GROUND 5's RESUME PLAN point 3. The scratch config is DOSSIER GROUND 7's RESUME PLAN point 4.
+2. (M) PUSHED (the merge commit `7a1de8c1`). Do not merge again.
+3. C3 IS PUSHED AS CODE (the patch is history). Fix the list TO FIX AFTERWARDS the fast way (the chair's 22:38 UTC message: no
+   plant, no red first for look-only work; choices listed for striking). The base hashes of point (8) are in (M) above.
+4. THE LINK'S SIGN (the chair's 22:49 UTC unit, ruled: one rule in the kit's base sheet, hover-capable pointers and keyboard focus,
+   full ink of its ground, a hair-wide stroke of that colour, an underline at the links' offset, a short fade, none under reduced
+   motion; not the header's painted menu, buttons, the sign-in pop-up or the share panel; no word): unbuilt, if the chair still orders it.
+5. Then G4, then DOSSIER GROUND 5's RESUME PLAN point 3. The scratch config is DOSSIER GROUND 7's RESUME PLAN point 4.
 
 ## DOSSIER GROUND 8
 

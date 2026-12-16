@@ -243,12 +243,15 @@ function RevertChip({ originalValue, onClick }) {
       type="button"
       onClick={onClick}
       title={originalValue ? `Revert to: "${truncate(originalValue, 60)}"` : 'Revert to generated value'}
+      className="sf-blot"
+      // THE INK BLOTS (U7): the revert mark is a small sepia blot, its words the sepia's
       style={{
         marginLeft: 6,
-        background: 'none',
-        border: `1px solid ${COLORS.editedBdr}`,
+        '--blot-ink': 'var(--oc-btn-blotsepia)',
+        background: 'var(--blot-fill, var(--oc-btn-blotsepia))',
+        border: '1px solid var(--blot-line, var(--oc-btn-blotsepia))',
         padding: '0 5px',
-        color: COLORS.edited,
+        color: 'var(--oc-btn-blotsepiaink)',
         fontSize: chromeFontSize(FS.micro, mobile),
         fontWeight: 700,
         cursor: 'pointer',

@@ -3,7 +3,8 @@
  * "the bookmark is not staying in its relative position on the page when scrolling. It should."). The spot is where the box opens
  * today at scroll 0, level with the first line of the tab's content; it holds from the first pixel of scroll on.
  * (1) At 1,440 by 900 and 1,920 by 1,080, on a made draft and on a saved page: the open box's top edge, and the ribbon's when the box
- *     is hidden, equal within 1 px at depths 0, 60, 120, 240, 520 and 1,400 (the browser holds a depth past the page's end at its end).
+ *     is hidden, equal within 1 px at depths 0, 60, 120, 240, 520 and 1,400 (the browser holds a depth past the page's end at its end);
+ *     at rest the box's first rule on the search line's rule within 1 px (DOSSIER GROUND 9, unit C3 (iii)).
  * (2) ON A SHORT WINDOW the box sits just high enough to fit whole between the header's foot (and the foot of any dark bar pinned
  *     under it) and the footer strip's top, at one spot over the scroll short of the page-end fade; where even that does not fit, its
  *     own list scrolls inside it, its actions stay whole, and the page gains no second scroll bar. Every control of the box is the
@@ -78,6 +79,10 @@ function read() {
     y: Math.round(window.scrollY), room: document.documentElement.scrollHeight - window.innerHeight,
     top: a.top, bottom: a.bottom, ribbon: s.top, column: document.querySelector('.lk-sl-column').getBoundingClientRect().top,
     foot: Math.max(...[...document.querySelectorAll('[data-dark-bar]')].map((b) => b.getBoundingClientRect().bottom)),
+    // the box's first rule (its first head line's lower border) and the search line's (the search input's lower border), each at
+    // its middle (DOSSIER GROUND 9, unit C3 (iii))
+    boxRule: s.bottom - (parseFloat(getComputedStyle(aside.querySelector('summary')).borderBottomWidth) || 0) / 2,
+    searchRule: (() => { const i = document.querySelector('[role="search"] input'); return i ? i.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(i).borderBottomWidth) || 0) / 2 : null; })(),
     ceiling, floor, buried,
     scrolls: scroller.scrollHeight > scroller.clientHeight + 1, hasList: !!list,
     actionsBottom: actions ? actions.getBoundingClientRect().bottom : null,
@@ -91,9 +96,12 @@ async function oneSpotFaults(page, label) {
   await scrollTo(page, 0);
   await settle(page);
   const rest = await page.evaluate(read);
-  // the spot's top edge is the dark bar's foot as the bar stands at scroll 0 (the owner's words of 2026-12-15, X-2 point 3 (b); DRAFT
-  // ACTIONS 6, S2: replaced from the tab's first line); the offset below the foot is the part's one named value, 0 today
-  if (Math.abs(rest.top - rest.foot) > 1) faults.push(`${label}: at rest the box's top ${rest.top.toFixed(1)}, the bar's foot ${rest.foot.toFixed(1)}`);
+  // THE SPOT (REPLACED BY DOSSIER GROUND 9, unit C3 (iii), the twenty-first chair's ruling C3; signed N-96): the box's first line
+  // stands on the search line's own line, its first rule on the search line's rule within 1 px, at rest, on both faces (the part's
+  // one named offset, 0 today, is from that line). It replaced: the box's top on the dark bar's foot (X-2 point 3 (b); DRAFT
+  // ACTIONS 6, S2).
+  if (rest.searchRule === null) faults.push(`${label}: no search line`);
+  else if (Math.abs(rest.boxRule - rest.searchRule) > 1) faults.push(`${label}: at rest the box's first rule ${rest.boxRule.toFixed(1)}, the search line's ${rest.searchRule.toFixed(1)}`);
   for (const y of DEPTHS) {
     await scrollTo(page, y);
     const m = await page.evaluate(read);

@@ -731,6 +731,69 @@ not a new element; (4) a description's own paragraphs carry no margin inside the
 kit's own reading width (no override); (6) the placeholder is the plate's ring alone, empty, with no lines under it;
 (7) the description is cut after three lines in the serif (the order's figure) where it was two in Nunito.
 
+### AFTER THE PUSH: THE CHAIR'S MESSAGES OF 22:23 AND 22:49 UTC (the owner's "fast track", look-only work)
+
+22:23 UTC: the eight points ACCEPTED, the seven choices STAND, the two pins and the manifest row SIGNED; the branch
+named at b4e49850ab6b to the site pages' merger. 22:49 UTC: the owner's words "Speed it up. Do one merge for all of
+it" and "Fast track it all and then we can fix it afterwards": for look-only work no red first, no plant, no walker
+run; choices listed under CHOICES MADE, FOR STRIKING; a look test red that the hook does not demand listed under TO
+FIX AFTERWARDS and left; nothing deleted, skipped or weakened; nothing under the security folder, the database's
+folder or the Gallery's reader. Two units:
+UNIT A (22:47 UTC): BUILT. On one column (900 px and under, where the list is one column) the listings stand 32 px
+apart (`--space-7`; was 48). The desk's 48 by 32 unchanged.
+UNIT A PUSHED at 949913f3d0dd2fcba16b8b012abee94ff7c042f8.
+UNIT B (22:49 to 22:52 UTC), THE PRICES' PAGE, THE PLANS' TABLE IN TWO COLUMNS (the owner's "move capabilities above
+wanderer and cartogrphaer so that it remains two columns"): BUILT AS A SHEET ALONE. THE PLACE: the page the owner saw is
+the join's (SITE-PAGE PRICING's form: `src/components/pricing/PricingBands.jsx`, `ComparisonTable`, and
+`src/styles/pricingPage.css`); on this lane the pricing files are the old ones, and taking the join's JSX here would
+drag in its copy, config and the shared button. So this lane ADDS `src/styles/pricingPage.css`: THE JOIN'S FILE TO THE
+BYTE (equal on the join and on `lane/site-page-pricing-2026-12-08`) WITH ONE SECTION, G, APPENDED. Nothing on this lane
+imports it, so this lane's build is untouched; FOR THE MERGER: an add/add meeting in that one file, this lane's side
+taken whole (the join's lines and section G). No JSX, no word, price, mark or button touched.
+SECTION G: at every width each row of the plan table is a grid of the two plan columns; a capability's row header
+spans both and stands on its own line above its two answers; the empty label cells are not drawn; the first column's
+heading stays in the table for a screen reader, out of sight (clipped, as `.sg-vh` is); the group heads and the
+realm's note span both columns. The phone form E already laid rows as grids: G makes the same form the desk's.
+MEASURED in a real browser on a worktree of the join at c337fb94d with the sheet applied (port 5180, the container's
+chromium): at 1,440 and 390 two columns under WANDERER and CARTOGRAPHER, every capability above its answers, no
+sideways scroll (0 at both); the accessibility tree keeps the table: three column heads ("Capability" out of sight,
+"Wanderer", "Cartographer"), each ladder row a row header and two cells, the buttons' row its "Action" header, the
+"Under development" marks and "Available at launch" where they stood. In the join's tree, the four files that read the
+sheet or the table (`publicChromeFloor.census`, `launchLock.pricing`, `pricingGround`, `siteGrammarSheet`): 52 passed,
+2 skipped. Pictures for the seat's own eye (not pushed), looked at: as said.
+CHOICES MADE, FOR STRIKING: (B1) a sheet alone, no JSX (the table's elements and scopes as they are); (B2) the first
+column's heading kept for a screen reader, out of sight, rather than removed, so each answer is still heard with its
+plan by its column; (B3) the two plan columns equal halves at every width, 24 px apart (the phone's were 104 and 108 px
+beside the label); (B4) the file added whole on this lane rather than the join's JSX taken.
+TO FIX AFTERWARDS: none found.
+
+
+### THE CHAIR'S MESSAGE OF 00:27 UTC ON 2026-12-16: THE COLUMNS RULED, AND UNIT C
+
+THE COLUMNS, RULED: two across beside the filters, as built at c9190021ad38 (the owner may strike it; until then it
+stands, unchanged). UNIT B (c9190021ad38) was pushed and named.
+UNIT C (00:28 to 00:40 UTC; look only, under the fast track), two faults the owner saw on the first merged copy:
+(a) THE FILTERS' FOLD MARKS stood against their words. CAUSE: the page's head rule and the kit's
+    `.sg .sg-filters summary { display: list-item }` weigh the same, and on the merged build the kit's sheet loaded last,
+    so the head was a list item and the mark ran on after its word. BUILT: the page's three rules written as
+    `.sg .sg-filters details > summary` (and its marker and `::after`), one step weightier than the kit's, so the head is
+    a row with the mark at its right end whatever the load order; the pair as ruled (folded '▴', open '▾').
+(b) AT 390, "Forge your own" at the head was the line's width (the grammar's phone `.sg-actions` stretches its items).
+    BUILT: on the phone the head's actions align to the start (`.sg .gx-headrow .sg-actions`), so the control takes its
+    words' width with its own padding. No button's own form touched.
+PROOF: `e2e/gallery-fold-head.spec.js` (new; configured server, stub listings): (a) at 1,440 and 390 with the kit's
+summary rule injected LAST (the merged copy's order): every visible fold head a flex row, space-between, its mark drawn,
+more than 12 px between the word and the mark, the pair by state; (b) at 390 the control under three quarters of its
+line. RED ON THE PARENT 3 of 3 ("the head is a row"; "the control is drawn the line's width"); green 3 of 3 after;
+`gallery-listing-form` 5 of 5 after.
+PIN RE-AIMED (N-96 (a)): `tests/design/galleryFoldMark.test.jsx`, its three selectors `.sg .sg-filters summary...` ->
+`.sg .sg-filters details > summary...` (the same rules, weightier). By name after (`galleryFoldMark`,
+`galleryListingForm`, `siteGrammarSheet`, `galleryListGuards`, `galleryPage`): 82 passed, 2 skipped.
+CHOICES MADE, FOR STRIKING: (C1) the cure by weight (`details > summary`), not by moving the sheets' load order;
+(C2) at 390 the head's action at the line's start (left), its words' width; (C3) the browser case injects the kit's
+rule last to stand for the merged copy, rather than building the merged tree.
+TO FIX AFTERWARDS: none found. NO WORD, HANDLER OR FIELD MOVED.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -814,3 +877,11 @@ kit's own reading width (no override); (6) the placeholder is the plate's ring a
    one settlement and its comments (X entry 9 (c): the next seat, after the Gallery's tip stands in group D); the word
    pass; `GalleryCard.jsx`, left with no caller. THIS LANE MERGES NO JOIN: FIFTH JOIN D 2 takes the push when the chair
    names it.
+13. AFTER THE CHAIR'S MESSAGE OF 22:49 UTC (the owner's fast track): UNIT A (one column's gap 32 px) PUSHED at
+   949913f3d0dd; UNIT B (the plans' table in two columns, `src/styles/pricingPage.css` added with section G) PUSHED with
+   this STATE. NOTHING MORE ORDERED: a successor reads the chair's X entries newer than 22:52 UTC and builds only what
+   names this lane. Still the owner's: two columns of listings beside the filters, or three with the filters above.
+14. THE CHAIR'S MESSAGE OF 00:27 UTC ON 2026-12-16: the columns RULED two across (unchanged); UNIT C (the folds' marks
+   at the head's right end on any load order; "Forge your own" its words' width at 390) BUILT AND PUSHED with this
+   STATE. NOTHING MORE ORDERED: a successor reads the chair's X entries newer than 00:40 UTC on 2026-12-16 and builds
+   only what names this lane, from this lane's tip, merging nothing in.

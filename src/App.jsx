@@ -44,7 +44,7 @@ import FeatureErrorBoundary from './components/FeatureErrorBoundary.jsx';
 import Button from './components/primitives/Button.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
-import IconButton from './components/primitives/IconButton.jsx';
+import IconButton, { IconBlotContext } from './components/primitives/IconButton.jsx';
 // The route→component registry + shared Loading live in AppViews (extracted so
 // the shell stays legible; the view table has one home).
 import { AppViews, Loading } from './AppViews.jsx';
@@ -714,7 +714,10 @@ export default function App() {
                     // it is no longer earning its width, and the widest label (COMPENDIUM, ten
                     // characters in a fifth of a 391px page) needs every pixel of the cell
                     // before the ellipsis below takes it. Dropped on the phone only.
-                    letterSpacing: isMobile ? 'normal' : '0.02em', textTransform: 'uppercase',
+                    // THE HEADER'S LETTER CASE (CURES LOOK 1, unit (8); X-8 point 6 (8)): the words as the header and the
+                    // route table write them ("Create", "Library"), no capitals set by style. The recorded widths of
+                    // tests/lint/phoneBarOrder.walker.test.js were taken in capitals, which are wider: an upper bound.
+                    letterSpacing: isMobile ? 'normal' : '0.02em',
                   }}
                 >
                   <span style={{ lineHeight: 1, maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</span>
@@ -873,10 +876,10 @@ export default function App() {
           the AccountMenu's actions, an already-authed open is a no-op. */}
       {(authModalOpen || SIGNIN_ADDRESS_MODE[view]) && authTier === 'anon' && (
         <Suspense fallback={null}>
-          <AuthModal
+          <IconBlotContext.Provider value={false}><AuthModal
             onClose={() => setAuthModalOpen(false)}
             address={SIGNIN_ADDRESS_MODE[view] ? view : null}
-          />
+          /></IconBlotContext.Provider>
         </Suspense>
       )}
 

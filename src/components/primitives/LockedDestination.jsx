@@ -171,9 +171,12 @@ export default function LockedDestination({
           type="button"
           onClick={handleCta}
           disabled={!purchasesAreOpen}
+          className="sf-blot"
           style={{
             padding: '10px 18px',
-            background: SLATE, color: swatch.white,
+            // THE INK BLOTS (LOOK BUTTONS 1, U7): the AI colour kept, a blot once the late sheet arrives
+            '--blot-ink': SLATE,
+            background: `var(--blot-fill, ${SLATE})`, color: swatch.white,
             border: 'none',
             fontSize: FS.md, fontWeight: 700, fontFamily: sans,
             cursor: 'pointer',

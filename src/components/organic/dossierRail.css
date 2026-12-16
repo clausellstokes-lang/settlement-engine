@@ -29,6 +29,13 @@
   text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
 }
 .lk-dr-row__ctl::-webkit-details-marker { display: none; }
+/* ITS MARK AT THE LINE'S RIGHT END (CURES LOOK 1, unit (6); X-8 point 6 (6)): the control is the kit's section fold by its two
+   classes (organic/DossierRail.jsx), so the ruled pair stands after the word as it stands everywhere else (organicDevices.css,
+   `.lk-secfold__summary::after`, never copied here): open the down-pointing triangle, folded the up-pointing one. The fold's own
+   rule and room are taken off; a room of 1.25rem parts the control from the "Jump to" field, whose own mark stands at the
+   field's right end and no longer reads as a mark before "Actions". */
+.lk-dr-row__more.lk-secfold { padding: 0 0 0 1.25rem; border: 0; }
+.lk-dr-row__ctl::after { margin-left: 0.35em; font-weight: 400; }
 .lk-dr-row__menu {
   position: absolute; right: 0; top: 3rem; z-index: 3; box-sizing: border-box; width: min(18rem, calc(100cqi - 2rem)); padding: 0.5rem 0.9rem;
   background-color: var(--_ground); border: 1px solid var(--_hairline);
@@ -77,7 +84,7 @@
     .lk-dr-pin {
       display: block; grid-area: 1 / 1; justify-self: start; align-self: start; width: 0; height: 0;
       --_bm-rest: var(--lk-bm-rest, var(--lk-bm-top, var(--lk-sl-dock))); --_bm-floor: var(--sf-footer-inset, 0px);
-      --_bm-spot: clamp(max(var(--lk-bm-top, var(--lk-sl-dock)), var(--lk-bm-card, 0px)), 100vh - var(--_bm-floor) - var(--lk-bm-h, 0px), var(--lk-bm-at, var(--_bm-rest)));
+      --_bm-spot: clamp(max(var(--lk-bm-top, var(--lk-sl-dock)), var(--lk-bm-card, 0px), min(var(--lk-bm-clear, 0px), var(--lk-bm-at, var(--_bm-rest)), 100vh - var(--_bm-floor) - var(--lk-bm-least, 100vh))), 100vh - var(--_bm-floor) - var(--lk-bm-h, 0px), var(--lk-bm-at, var(--_bm-rest)));
       position: sticky; top: var(--_bm-rest); z-index: 2;
     }
     .lk-dr[data-scrolls] > .lk-dr__body { overflow-y: auto; }

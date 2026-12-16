@@ -22,10 +22,8 @@ import FounderCreditToggle from './FounderCreditToggle.jsx';
 import FounderChairBio from './FounderChairBio.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import AccountIdentitySection from './AccountIdentitySection.jsx';
-import { GOLD, INK, MUTED, SECOND, BORDER, CARD, SLATE_DEEP, sans, serif_, SP, FS, swatch } from '../theme.js';
+import { GOLD, INK, SECOND, BORDER, CARD, SLATE_DEEP, sans, serif_, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 // A role the badge does not know renders NO badge. It used to fall back to the
 // Admin badge, so the support desk (T9) read "Admin" on its own profile.
@@ -39,7 +37,6 @@ const ROLE_BADGES = {
 };
 
 function RoleBadge({ role }) {
-  const mobile = useIsMobile();
   const c = Object.prototype.hasOwnProperty.call(ROLE_BADGES, role) ? ROLE_BADGES[role] : null;
   if (!c) return null;
   return (
@@ -48,7 +45,7 @@ function RoleBadge({ role }) {
       padding: '3px 10px',
       background: c.bg, color: c.color,
       border: c.rule ? `1px solid ${c.rule}` : undefined,
-      fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700,
+      fontSize: FS['14'], fontWeight: 700,
       textTransform: 'uppercase', letterSpacing: '0.04em',
     }}>
       {c.label}
@@ -65,7 +62,6 @@ export default function AccountProfileSection({
   profileError, profileSaving, profileSaved,
   handleSaveProfilePreferences,
 }) {
-  const mobile = useIsMobile();
   return (
     <Section title="Profile">
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: SP.lg }}>
@@ -86,6 +82,7 @@ export default function AccountProfileSection({
           size={56}
           ring="none"
           eager
+          square
         />
 
         <div style={{ flex: 1 }}>
@@ -149,11 +146,11 @@ export default function AccountProfileSection({
               is non-accusatory and never echoes the matched word: checkCivility
               does not return it, so this surface could not echo it if it tried. */}
           {nameError && (
-            <div role="alert" style={{ marginTop: SP.xs, fontSize: chromeFontSize(FS.xs, mobile), color: swatch.danger, fontFamily: sans }}>
+            <div role="alert" style={{ marginTop: SP.xs, fontSize: FS['14'], color: swatch.danger, fontFamily: sans }}>
               {nameError}
             </div>
           )}
-          <div style={{ fontSize: FS.sm, color: MUTED }}>{auth.user.email}</div>
+          {/* the account's address is printed once on the page, in the page's head (AccountPage.jsx). */}
           <div style={{ marginTop: SP.sm, display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap' }}>
             <RoleBadge role={auth.role} />
             <FounderBadge size="md" />
@@ -163,7 +160,7 @@ export default function AccountProfileSection({
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, marginTop: SP.lg }}>
         {profileError && (
-          <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, border: '1px solid #e8b0b0', fontSize: FS.sm, color: swatch.danger }}>
+          <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, border: '1px solid #e8b0b0', fontSize: FS['14'], color: swatch.danger }}>
             {profileError}
           </div>
         )}
@@ -177,13 +174,13 @@ export default function AccountProfileSection({
             a stale draft string there would have clobbered a freshly uploaded
             image on the next save. */}
         <AccountIdentitySection />
-        <label htmlFor="account-model-preference" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND }}>
+        <label htmlFor="account-model-preference" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
           <span>AI model preference</span>
           <select
             id="account-model-preference"
             value={modelPreference}
             onChange={e => setModelPreference(e.target.value)}
-            style={{ padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS.sm, fontFamily: sans, color: INK, background: CARD }}
+            style={{ padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS['14'], fontFamily: sans, color: INK, background: CARD }}
           >
             {AI_MODEL_OPTIONS.map(option => (
               <option key={option.key} value={option.key}>{option.label}</option>

@@ -197,6 +197,78 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
 - STILL OWED, IN THIS ORDER, each pushed alone: 21:55 (B) the launch skin on every reachable route, with the parent
   opening the context where judged fragile; 21:40 (5) the neighbours' rule as two rules. Then stop. The branch is named
   to the copy's merger when (R3) and (B) are read.
+- THE CHAIR'S MESSAGE OF 22:38 UTC (the owner: "Speed it up ... Fast track it all and then we can fix it afterwards"):
+  the branch goes into the copy at its tip; THE FAST TRACK for look-only work (no red first, no plant, no walker per
+  unit; choices listed for striking; look reds not demanded by the hook listed, never deleted, skipped or weakened);
+  U7 GIVEN; the clock stop at 23:15 UTC.
+- 21:40 (5) DONE: the neighbours' rule in `blot.css` is two rules (`a + b`, then `a:has(+ b)`), so a browser without
+  :has() still tightens the second of two neighbours.
+- U7, THE HAND-WRITTEN BUTTONS, BEGUN (the fast way). THE MECHANISM for a raw `<button>`: the class `sf-blot`, its ink
+  in `--blot-ink`, its fill drawn through `var(--blot-fill, <ink>)` and its line through `var(--blot-line, <ink>)`; the
+  late sheet sets `--blot-fill` and `--blot-line` transparent (one line added to `blot.css`). Where the sheet never
+  arrives the button is today's box in its ink. COUNT BEFORE: 58 raw `<button>` in 43 files; 46 shared Buttons that
+  bring their own background or border (the census). Read one by one at U7: of the 58 raw, the clear square actions
+  were 3 (the rest are rows, cards and tiles pressable whole, tabs, text links, the pills, the primitives' own close
+  and fold marks, or forbidden files), DONE: `StaleNarrativeModal.jsx:118` (Regenerate, the gold),
+  `StaleNarrativeModal.jsx:141` (Continue, sepia, its words sepia's), `primitives/LockedDestination.jsx:170` (the AI
+  slate kept), `primitives/CategorySelect.jsx:62,63` ("Add" and "Cancel" of the add row, line-only actions: sepia, its
+  words; three local colour constants left unused by it removed). COUNT AFTER: 53 raw buttons not drawn as blots, 5
+  drawn. LEFT, BY FOLDER (each to read and, where it is
+  a square action, to draw by the mechanism above):
+  - src/components (root): `ChroniclePanel.jsx:376`, `EntityPicker.jsx:247`, `PipelineRail.jsx:87` (rows, likely stay);
+    `PurchaseModal.jsx:230,328` (purchase: a pack tile and a text link); `PrivacySettings.jsx:46` (a switch, stays);
+    `HomeHero.jsx:83` (the gauge stations, own sheet); `TradeDynamicsPanel.jsx:69` (a head).
+  - account/: `AccountSubscriptionSection.jsx:252` (a plan tile wearing the launch ground: read with care).
+  - compendium/, gallery/, generate/, new/, settlement/, settlementDetail/: rows, cards and tabs in the census list;
+    `generate/ModeSelector.jsx:54` already wears `sg-btn sg-btn--plain` (drawn by U5) when plain.
+  - primitives/: `ActionRail.jsx:77,114`, `AiOverlayViolations.jsx:129` (a line-only small button),
+    `RegenerationDeltaCard.jsx:119,132` (verbs).
+  - THE 46 SHARED BUTTONS WITH A LOOK OF THEIR OWN (list in the scratch census, rebuilt by its tool): most are text-like
+    (background none, border none) and stay; the square ones to draw: `pricing/PricingMomentCard.jsx:193` (an accent
+    fill), `InstitutionalGrid.jsx:67`, `account/AccountTickets.jsx:236`, `account/AccountMessagesSection.jsx:100`, the
+    map's (`map/*`: the Realm's, left), `compendium/CustomContent.jsx:523`, `compendium/CustomContentEditor.jsx:112,176`.
+  - LEFT AS THEY STAND BY THE CHAIR'S WORD: the sign-in pop-up and its handler, the share panel and what it mounts, the
+    Realm map's boxed icon buttons.
+- U7 CONTINUED BY LOOK BUTTONS 2 (seated 22:49 UTC; the chair's X-7 fast track; tip read at ab76e757):
+  DRAWN: `pricing/PricingMomentCard.jsx:193` (its accent fill, line and white words taken out of `style`: the shared
+  gold blot, or the launch skin's blot while locked); `compendium/CustomContentEditor.jsx` ChoicePills and
+  BooleanToggle (their accent border, tint and words taken out of `style`: the shared pick rule draws them, the chosen
+  one a black blot, the others plain words); `primitives/ActionRail.jsx` ActionRow (every rail action not the launch
+  teaser: `sf-blot sf-blot--full`, its tone's ink through `--blot-fill` and `--blot-line`; the launch teaser left as it
+  stands); `primitives/AiOverlayViolations.jsx` the dismiss mark (an oxblood blot).
+  READ AND LEFT (rows, cards, tabs, links): `InstitutionalGrid.jsx:67` (a dashed fold row), `account/AccountTickets.jsx:236`
+  and `account/AccountMessagesSection.jsx:100` (list rows), `compendium/CustomContent.jsx:523` (the seed list's rows),
+  `PurchaseModal.jsx:230` and `account/AccountSubscriptionSection.jsx:252` (pack tiles, cards), `PurchaseModal.jsx:328`
+  (a text link), `primitives/ActionRail.jsx:77` (text), `primitives/RegenerationDeltaCard.jsx:119,132` (underlined
+  verbs), `primitives/AiOverlayViolations.jsx:118` ("Show"/"Hide", text).
+- U7, LOOK BUTTONS 2's SECOND PUSH: DRAWN `HomeLanding.jsx:167` (the dark hero's sign-in or Library: a blot of the
+  hero's cream wash, `--sf-btn-bg` and `--blot-ink` through `style`, its own border colours given up), `instant/
+  InstantWorldEntry.jsx:228` (the instant world's main action: its gradient, white words and borderless box given up,
+  the shared gold blot), `primitives/EditableText.jsx:242` (the revert mark ↺: a small sepia blot).
+  READ AND LEFT: every other raw `<button>` of the census (rows, cards, tiles, tabs, segments, text links, close
+  marks of the dialogs and sheets, the privacy switch, the mode cards, the successor rows); the 17 drawn by role or
+  class (links, dropzones, scrims, rows); the `lk-*` devices (verbs are words); `dev/DevFlagPanel.jsx:90` (the
+  developer's own panel); `map/*` (the Realm's). FOR THE CHAIR: `primitives/IconButton.jsx` (the shared boxed icon
+  button, square in its default, primary, active and danger tones) is NOT drawn: the sign-in pop-up (`AuthModal.jsx`,
+  `auth/authUI.jsx`, `auth/sheetControls.jsx`) uses it, and the seating message keeps that pop-up untouched; drawing
+  it needs either the chair's word that the pop-up's close mark may change, or an opt-out written in the pop-up.
+  NOT MINE, SEEN: `tests/lib/instantWorld/mundaneRealmAcceptance.test.js` red (institutions and services counts, the
+  engine's census; no file of this lane).
+- CHOICES MADE, FOR STRIKING (the fast track), LOOK BUTTONS 2 (second push): the landing hero's sign-in is the shared
+  sepia blot with its words (was cream words on a cream wash of 0.1 with a cream line; a translucent wash tried first
+  reddened G1 on / at both widths, since over the photograph its words do not lie on one ink, and was taken back); the instant world's main action takes the gold
+  blot's ink words (was white on a gold gradient); the revert mark is sepia (was the edited purple).
+- CHOICES MADE, FOR STRIKING (the fast track), LOOK BUTTONS 2: the moment card's main action loses the card's accent
+  (slate on an upgrade) and is the main gold in both moments; the accent stays on the card's rule and eyebrow. The
+  custom-content toggles lose their field's accent (success, magic, danger) for the shared black-and-plain pick rule.
+  The rail's secondary tone moves from the card fill with the hairline to the sepia ink and its words; its primary keeps
+  GOLD_DEEP with CARD words. The violations notice's ✕ is an oxblood blot with the oxblood's words (was a red hairline).
+- CHOICES MADE, FOR STRIKING (the fast track): Continue in the stale narrative dialog takes the sepia's words (ink-900)
+  where it had SECOND (ink-800); its line was the hairline BORDER and is now the sepia. The locked destination's slate
+  keeps its white words (5.27:1 on slate-500) rather than the paper's. CategorySelect's "Add" (was gold words and line)
+  and "Cancel" (was muted words, hairline) are both the sepia action.
+- TO FIX AFTERWARDS (look reds the hook does not demand): none new. The kill-list's three reds (boxShadow 53 > 49,
+  rgba 143 and tinted 142 under their ceilings of 148) stand identical at the cut (read at 8a78c5af).
 - THE UNITS THE SEATING MESSAGE ORDERS ARE BUILT (U1 to U6, U3b, U8). U7 (the hand-written buttons) WAITS FOR THE
   CHAIR'S WORD; nothing of it is touched. THE SEAT STOPS HERE.
 
@@ -229,12 +301,53 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
 
 See the census lists in `CENSUS.md` beside this file.
 
+- U7 BY LOOK BUTTONS 2, THE BROWSER PROOF AND THE COUNT (23:02 UTC, a fresh `vite build` into scratch, `vite preview`,
+  the two committed specs through a scratch config at the container's Chromium): 21 of 21 passed, THE LAUNCH SKIN'S
+  PIXEL CASE AMONG THEM. COUNT AFTER (the census tool, Babel over `src/**/*.{js,jsx}`): raw `<button>` 58, drawn as
+  blots 9 (5 at the seat's start by LOOK BUTTONS 1's count); shared Buttons bringing a background or border of their
+  own, not ghost: 28, every one now a row, card, tab, verb device, the developer's panel or the Realm's.
+
+- U7'S LAST ITEM ENDED AS THIS (the chair's reading of 612810cd at 23:22 UTC, and its order): the shared icon button
+  draws no square outside the map (where icons are off it returns early as an underlined word), so it takes no blot;
+  the blot path 612810cd added to its icon branch never ran (dead code: below the early return icons are always on) and
+  is REMOVED, the icon branch emitting exactly what it emitted before. Its word form carries the one class
+  `sf-wordlink` (for the link's hover sign, which another builder lays on by that class), except in the sign-in pop-up
+  and on the map, where the opt-in is off; with the opt-in off the word form emits exactly what it emitted. The context
+  and its three mount lines stand. THE SEAT'S OWN FAULT, SAID PLAINLY: the measure below proved the pop-up and the map
+  carried no blot, and never checked that a blot was drawn anywhere else.
+- (SUPERSEDED BY THE LINE ABOVE) U7'S LAST ITEM, `primitives/IconButton.jsx`, BY THE CHAIR'S WORD OF 23:11 UTC (three conditions), ONE COMMIT: an
+  OPT-IN, `IconBlotContext` (`primitives/IconBlotContext.js`, default false; with it absent the IconButton emits exactly
+  what it emitted: no class, attribute, style or variable added). The app opts in at its root (`main.jsx`, around
+  `<App />`); `App.jsx` opts out around the sign-in pop-up's mount, `AppViews.jsx` around the Realm map's mount (and
+  the IconButton never draws a blot where the map's icons are on). Tones: default the sepia, primary its own
+  #a0762a with white, active (and pressed) the chosen black, danger the oxblood, each with its words; ghost and inverse
+  stay. No file under `components/auth` or `components/map` changed. HOW (b) IS KNOWN: on a fresh build in the
+  container's Chromium at 1,440, the pop-up opened at `/signin`: its every button (the Close mark, Show password, the
+  pop-up's actions) carries no `sf-blot` class and no blot variable in its style, its ground, edge, radius, shadow and
+  size as computed (the Close mark: transparent, 0 px edge, 3 px radius, no shadow, 42 by 36); `/realm`: 10 buttons
+  of the class `sf-btn`, none a blot, none with a blot variable (NOT PROVED: the map's workspace with a signed-in
+  account, since that view needs the mock sign-in). The two look specs: 21 of 21, the launch skin's case among them.
+  The IconButton's own tests, the tap floor, contrast and the lucide totality: 131 green.
+
 ## RESUME PLAN (for a successor on another account, starting alone)
+
+0. NEWEST (LOOK BUTTONS 2, 23:25 UTC): U7 IS DONE. Its last item ended as the line "U7'S LAST ITEM ENDED AS THIS"
+   says: the icon button's word form carries `sf-wordlink` under the opt-in, and no blot (the commit after 612810cd,
+   which the chair reads before it is merged). Nothing of U7 is left. HISTORY: U7 WAS DONE BUT ONE ITEM, by folder as listed under "U7 CONTINUED" and "SECOND
+   PUSH" above. LEFT: `primitives/IconButton.jsx` (the shared boxed icon button), held for the chair's word because the
+   sign-in pop-up uses it. If the chair rules it drawable: in its main branch, for the tones default, primary, active
+   and danger, add the class `sf-blot`, set `--blot-ink` to the tone's border colour, its fill through
+   `var(--blot-fill, <bg>)` (it rides `--sf-btn-bg`, so set that to `var(--blot-fill, <bg>)`) and its line through
+   `var(--blot-line, <border>)`; ghost and onColor stay. Then the two specs again (21 green, the launch case must stay
+   green) and the census count.
 
 1. Read the seating message (`seats/SEAT-LOOK-BUTTONS-1.txt` on the chair's record), both COMMON files, the chair's
    file from X-4, and this STATE. Fetch this branch; its tip must be the last sha this file's push line names.
 2. `npm ci`; the base figures above are yours (N-96 (d)); run only the files you touch.
-3. Every ordered unit is DONE; U7 waits for the chair's word (the hand-written buttons, `CENSUS.md`). The browser
+3. Every ordered unit is DONE but U7, which the chair GAVE at 22:38 UTC and which is BEGUN: continue it from the list
+   "U7 ... LEFT, BY FOLDER" above, by the mechanism written there, the fast way (no red first; one count before and
+   after; choices listed for striking). An AI control keeps its AI colour; no word moves; the launch skin's pixel case
+   (`e2e/look-buttons-guarantees.spec.js`) must stay green, or stop. The browser
    cases run through a scratch config pointing the runner at `/opt/pw-browsers/chromium` and a `vite preview` of a
    fresh build (port of your choosing); never commit that config. The old plan of U2 and U3 below is history.
    Next unit, when the chair orders one: the first not marked DONE above. U2: `scripts/generate-blot-outlines.mjs` (imports `svg`, `fnv`, `ease`

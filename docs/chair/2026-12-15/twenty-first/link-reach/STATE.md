@@ -1,0 +1,95 @@
+# LINK REACH: STATE (lane `lane/link-reach-2026-12-16`)
+
+Each successor writes its part first; the earlier seats' parts stand below, unchanged, as their record.
+
+## LINK REACH 1
+
+Brief: the seating message of the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`), point 5: THE LINK'S SIGN
+WHERE IT DOES NOT YET REACH, three units on the fast track (X-7 points 2 (c) to (i); X-8 points 2 (c) and (d)). Base: THE SECOND
+MERGE, `bb487ca572c72aee94e1f5663254fab17a45013c` (the tip of `lane/fifth-join-2026-12-13`, read by name at seating), equal letter
+for letter; the lane made there. No word changes; every press does what it did.
+
+### UNIT 1, THE NOT REACHED LIST MADE REACHED BY THE SAME RULE
+
+In a section of its own at the foot of `src/styles/a11y.css`, headed LINK REACH 1 (the rule above it, DOSSIER GROUND 10's, not
+changed by a line), and one attribute in `src/components/primitives/Button.jsx`:
+
+- (a) INLINE COLOUR OUTWEIGHED: on hover (where a pointer hovers) and on the keyboard's focus alone, the ink, the stroke, the
+  underline and its offset are `!important`, so a colour or `text-decoration: none` set inline (the footer's links, the
+  primitive's own inline colour) gives way. `LegalRibbonRow.jsx` is not changed.
+- (b) GHOST BUTTONS DRAWN AS WORDS: `Button.jsx` marks `data-sf-words` on a ghost, or an unchosen option, whose caller's style
+  draws no ground and no edge at both sides, whose words hold a letter, off the map (icons on there). Reached so: the Gallery
+  listing's name and its "Copy link" (`GalleryListCard.jsx`), the Gallery's "Settlements" / "Maps" / "Campaigns" view switch,
+  the footer's "Feedback & support", the Library's signed-out "Close", every other ghost of the kind, by the one attribute.
+  Such a control takes no ground under the pointer (`.sf-btn[data-sf-words]:hover`): the sign is its one sign.
+- (c) BY CLASS, where drawn as words: `.lk-act__press` (the draft's action lines: "Save to Library", "Forge again", "How it
+  was made", "Start over"), `.lk-secfold__summary` (the sections' fold heads and the box's "Jump to" / "Actions"),
+  `.sheet-fold-head`, `.cr-goods-head`, `.sg-filters summary` and `.gx-phonefilters > summary` (the Gallery's filter heads),
+  `.lk-ledger-filter`, `.lk-tabs__sub.lk-tabs__tab--act` (not `.is-crisis`, not `.is-launch`), `.sf-gauge-station` (Create's
+  size gauge). Their inner words' spans (`.lk-act__words`, `.sheet-fold-title`, `.sheet-fold-mark`, the station's lines) take
+  the ink with them.
+- (d) DARK GROUND: the made draft's dark bar (`[data-dark-bar]`) takes the pale ink.
+
+### UNIT 2, THE PRESSED STATE
+
+A CHOSEN control (`aria-pressed="true"`, `aria-current` other than `false`, `aria-selected="true"`) keeps its own colour under
+the pointer and on focus and takes the stroke and the underline alone, drawn in its own colour (`currentColor`). In this
+section: the colour lines carry `:not()` of the three chosen states; and where the rule above (DOSSIER GROUND 10's, which
+outweighs a chosen colour by its weight, not changed here by a line) reaches a chosen control, that control's
+`--sf-link-ink` is set to its own chosen colour, so the rule above paints it its own colour: `.lk-verb[aria-pressed='true']`
+(`--_ink`), `.lk-db__choice .lk-verb[aria-pressed='true']` (`--lk-db-gold`), `.lk-sl-list a[aria-current]` (`--_ink`). Unit
+1 pushed at `3c463c0517e1f20ab40c91db970ecaf0f8a2e570`.
+
+### UNIT 3, THE CENSUS
+
+`e2e/link-sign-census.spec.js`, three cases, chromium at 1,440: the landing, Create and the Library signed out (one case);
+a made draft (a signed-in free maker's instant draft); the Gallery's first screen (the configured server, :5174, its backend
+stubbed by `stubGalleryBackend`). Every clickable word is hovered alone and judged: it takes the stroke and the underline
+and, unless chosen, the ink of its ground, which must stand at least 3 to 1 on that ground; a chosen one keeps its colour; a
+blot, a boxed button, a chip or a switch must NOT take the stroke; the header's painted menu and the pop-up are left out.
+Presence control per page: at least one word took the sign. RED ON THE BASE (before unit 1): every page red, some forty misses read (the
+footer's links, the ghosts, the fold heads, the action lines, the Gallery's names and filters). GREEN at unit 2's tip, run here
+through a scratch config pointing at the container's own browser, traces off: 3 passed (52 s). Unit 2 pushed at
+`75d32e3ebf34be85e5bdd74aa780fcfe822f7788`.
+
+### CHOICES MADE, FOR STRIKING
+
+1. Inline colour outweighed by `!important` on the hover and focus lines alone (the rest state untouched).
+2. The hook for a primitive drawn as words is one attribute, `data-sf-words`, set by `Button.jsx` itself (not a class: a class
+   would turn off the primitive's own blot look, which reads "a class means a look of its own").
+3. A ghost whose words hold no letter (the help "?" mark, a vote's arrow and figure) is not marked: not a clickable word.
+4. A caller's style is a box when it brings a background, a `border`, or both a left and a right edge; an edge above or below
+   alone (the Gallery's chosen view's underline) is a rule, not a box.
+5. Off the map: no ghost is marked where the icons are on (the Realm map's subtree), so nothing there moves.
+6. A ghost drawn as words loses the house's 8% hover fill (its one sign is the link's). The footer's page links keep that fill,
+   as their own comment chose it (`LegalRibbonRow.jsx`); the sign stands on it.
+7. The stroke is drawn in `currentColor` in this section (so on a control whose words sit in an inner span, the stroke takes
+   that span's ink).
+8. The Gallery's filter heads draw their fold mark as text (`::after`); the underline runs under the mark too.
+9. The pills' press (`.lk-pill__press`) is NOT reached: its "?" is drawn in a ring (a box), not as words. The tabs' groups
+   (`.lk-tabs__group`) are NOT reached: tabs drawn as tabs.
+10. The dark grounds: the draft's dark bar added; no other dark ground was found on the five pages (unit 3 checks the ink
+    against its ground).
+
+11. The chosen states named by hand for the rule above (three); a chosen control the rule above reaches and that is not
+    named takes the link's ink from it under the pointer (none found on the five pages: unit 3 checks it).
+12. The census's own measures: a clickable word is any `a[href]`, button, summary or element with a link, button, tab,
+    switch, menu item or option role, visible, whose words hold a letter; a box is a ground or an edge at both sides; a tab is
+    drawn as a tab where its list's chosen tab is a box; the ink is judged against the first opaque ground behind the word
+    (at least 3 to 1), and not judged where a picture lies behind it first; a word another layer covers at its centre is not
+    hovered.
+
+### TO FIX AFTERWARDS
+
+- Red on the base and still red, not this lane's: `tests/components/arrowHeader.test.jsx` (1),
+  `tests/components/phoneChromeFloor.census.test.js` (3), `tests/components/primitives/editorHalo.test.jsx` (2), run by name
+  in a worktree at the base.
+
+### RESUME PLAN (a successor on another account starts here alone)
+
+1. Fetch `lane/link-reach-2026-12-16` by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the chair's file
+   `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` X-7 onward, the seating message in `seats/`, then this file.
+2. Units 1, 2 and 3 pushed (the census spec
+   `e2e/link-sign-census.spec.js`).
+3. Then wait for THE THIRD MERGE's sha by message from the chair: merge it (never rebase), run the census and the by-name set,
+   push; the census then reaches the Library, the Account and the visitor's page too.
