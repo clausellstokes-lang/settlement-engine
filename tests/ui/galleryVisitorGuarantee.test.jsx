@@ -18,7 +18,7 @@
  * EACH CONTROL THE RULING MOVES OR RENAMES, named: the first card is gone ("Back to gallery" with it; its name, line of facts,
  * tags, description, buttons and reactions leave the top); the picture is the page's ground (a picture of the record, the same
  * address the card drew); the bar carries the living world's figure and the day it was shared; the box's "Jump to" ends with
- * "Comments" and the count; its "Actions" hold Import (or "Forge your own" where the maker allows no copy), "Like" (was "Vote") with its
+ * "Comments" and the count; its "Actions" hold Import where the maker allows a copy (no first line where not: (45)(b)), "Like" (was "Vote") with its
  * arrow and count, "Copy link" (today's "Share", which only copies the address), "How it was made" (today's strip over the
  * dossier) and "Report"; under the dossier one sheet holds "From the maker", the description, the tags, the reactions, the views
  * and the comments, with "Sign in to comment" beside the title for a signed-out reader. A press that needs an account, signed
@@ -154,10 +154,10 @@ describe('each control the ruling moves or renames', () => {
     expect(c.container.querySelector('img')).toBeNull();
   });
 
-  test('the bar carries the living world\'s figure, and at its right end the day it was shared and the count of views', async () => {
+  test('the bar carries no living world\'s figure (51), and at its right end the day it was shared and the count of views', async () => {
     const c = await page(SIGNED_OUT);
     const bar = c.container.querySelector('[data-dark-bar]');
-    expect(bar.textContent).toContain('Living world 61');
+    expect(bar.textContent).not.toContain('Living world'); // RE-AIMED (51), the owner's word of 2026-12-16: was toContain('Living world 61')
     const end = [...bar.querySelectorAll('.lk-db__end > span:not(.lk-db__dot)')].map((s) => s.textContent);
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views beside the day, in the same letters
     expect(end).toEqual(['shared Mar 4, 2026', '4.3k views']);
@@ -168,11 +168,31 @@ describe('each control the ruling moves or renames', () => {
     for (const d of bar.querySelectorAll('.lk-db__dot')) expect(d.getAttribute('aria-hidden')).toBe('true');
   });
 
-  test('"Jump to" ends with "Comments" and the count; "Top" first', async () => {
+  // RE-AIMED (50) (c), the chair's choice for striking: was "ends with Comments and the count" ("Comments (7)").
+  test('"Jump to" ends with "Comments", a link to the comments\' head in the section links\' own form; "Top" first', async () => {
     const c = await page(SIGNED_OUT);
-    const links = [...box(c).querySelectorAll('.lk-sl-list a')].map((a) => [a.textContent, a.getAttribute('href')]);
+    const anchors = [...box(c).querySelectorAll('.lk-sl-list a')];
+    const links = anchors.map((a) => [a.textContent, a.getAttribute('href')]);
     expect(links[0][0]).toBe('Top');
-    expect(links.at(-1)).toEqual(['Comments (7)', '#gallery-comments']);
+    expect(links.at(-1)).toEqual(['Comments', '#gallery-comments']);
+    // the same form as the other section links: an entry of the list's own <ol>, a plain link
+    expect(anchors.at(-1).closest('ol')).toBe(anchors[1].closest('ol'));
+    expect(anchors.at(-1).className).toBe(anchors[1].className);
+    expect(c.container.querySelector('#gallery-comments')).not.toBeNull();
+  });
+
+  test('(50) (b) the box\'s column holds the lower sheet: "From the maker", "Readers say" and the comments stand beside the box', async () => {
+    const c = await page(SIGNED_IN);
+    const sheet = c.container.querySelector('.gv-sheet');
+    const column = sheet.parentElement;
+    expect(column.classList.contains('lk-sl-column')).toBe(true);
+    // after the tab's page, outside it, in the same column; the box stands in the same sheet as that column
+    expect(sheet.previousElementSibling.querySelector('h2.lk-sechead__text')).not.toBeNull();
+    expect(column.parentElement.querySelector(':scope > .lk-dr-pin > aside.lk-dr')).toBe(box(c));
+    for (const sel of ['.gv-sheet__title', '.gv-readers', '#gallery-comments']) expect(column.querySelector(sel)).not.toBeNull();
+    // the page draws the lower sheet once, and nowhere outside the box's column
+    expect(c.container.querySelectorAll('.gv-sheet').length).toBe(1);
+    expect(c.container.querySelector('.gv-body > .gv-sheet')).toBeNull();
   });
 
   test('signed in on a plan, the actions in order: Import, Vote, Copy link, How it was made, Report apart', async () => {
@@ -186,9 +206,15 @@ describe('each control the ruling moves or renames', () => {
     expect(within(box(c)).getByText('23')).toBeTruthy();
   });
 
-  test('where the maker allows no copy the first line is "Forge your own"', async () => {
-    const c = await page(SIGNED_IN, { ...FIXTURE, importable: false });
-    expect(actionWords(c)[0]).toBe('Forge your own');
+  // RE-AIMED (45)(b), the owner's word of about 05:40 UTC on 2026-12-16 ("No:" to the visitor page keeping its own "Forge your
+  // own"): was "where the maker allows no copy the first line is Forge your own".
+  test('where the maker allows no copy there is no first line: the actions begin with Like, and none is "Forge your own"', async () => {
+    for (const auth of [SIGNED_IN, SIGNED_OUT]) {
+      const c = await page(auth, { ...FIXTURE, importable: false });
+      expect(actionWords(c)).toEqual(['Like', 'Copy link', 'How it was made', 'Report']);
+      expect(c.container.textContent).not.toMatch(/forge your own/i);
+      cleanup();
+    }
   });
 
   test('once voted the arrow line is pressed', async () => {
@@ -219,17 +245,16 @@ describe('each control the ruling moves or renames', () => {
   });
 
   test('V4 STRUCK BY THE OWNER (the chair\'s message of 03:49 UTC on 2026-12-16): no button at the settlement sheet\'s foot; the first Actions line carries its control in all four cases', async () => {
-    // nothing stands between the settlement's sheet and the lower sheet
+    // nothing stands between the settlement's page and the lower sheet (RE-AIMED (50): both in the box's column, the sheet right
+    // after the tab's page; was: the two sheets as siblings in the page's body)
     let c = await page(SIGNED_IN);
     expect(c.container.querySelector('.gv-make')).toBeNull();
-    const order = [...c.container.querySelector('.gv-body').children].map((el) => el.className || el.tagName.toLowerCase());
-    expect(order[order.indexOf('gv-sheet') - 1]).toBe('section');
-    expect(c.container.querySelector('.gv-body > section + .gv-sheet')).not.toBeNull();
+    expect(c.container.querySelector('.lk-sl-column > .gv-sheet').previousElementSibling.querySelector('h2.lk-sechead__text')).not.toBeNull();
     // the four cases of the first line, each in the box
     expect(actionWords(c)[0]).toBe('Import');
     cleanup();
     c = await page(SIGNED_IN, { ...FIXTURE, importable: false });
-    expect(actionWords(c)[0]).toBe('Forge your own');
+    expect(actionWords(c)[0]).toBe('Like'); // (45)(b): where the maker allows no copy, no first line (was "Forge your own")
     cleanup();
     c = await page({ ...SIGNED_IN, tier: 'free' });
     expect(actionWords(c)[0]).toBe('Import (premium)');
@@ -239,6 +264,32 @@ describe('each control the ruling moves or renames', () => {
     const press = [...box(c).querySelectorAll('.lk-act__press')].find((x) => x.textContent === 'Import');
     await act(async () => { fireEvent.click(press); });
     expect(useStore.getState().authModalOpen).toBe(true);
+  });
+
+  test('(48) "Readers say" stands above the comments; the row of six phrases under "From the maker" is gone', async () => {
+    const c = await page(SIGNED_OUT);
+    const sheet = c.container.querySelector('.gv-sheet');
+    const readers = sheet.querySelector('.gv-readers');
+    expect(readers.querySelector('h2').textContent).toBe('Readers say');
+    expect(readers.nextElementSibling.id).toBe('gallery-comments');
+    expect(readers.querySelector('.gv-readers__line').textContent).toBe('No picks yet.');
+    expect(within(sheet).queryByRole('button', { name: /^React: / })).toBeNull();
+    expect(within(readers).getByRole('button', { name: 'Sign in to add yours' })).toBeTruthy();
+  });
+
+  test('(51) no Gallery view and no visitor\'s page prints "Living world"', async () => {
+    for (const auth of [SIGNED_OUT, SIGNED_IN]) {
+      const c = await page(auth);
+      expect(c.container.textContent).not.toMatch(/Living world/i);
+      expect(c.container.querySelector('[aria-label^="Aliveness"]')).toBeNull();
+      cleanup();
+    }
+    // every view the Gallery draws, by its source: no file under components/gallery, nor the Gallery's page, prints the words
+    const { readdirSync, readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const dir = join(process.cwd(), 'src/components/gallery');
+    const files = [...readdirSync(dir).filter((f) => /\.jsx?$/.test(f)).map((f) => join(dir, f)), join(process.cwd(), 'src/components/GalleryPage.jsx')];
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/Living world|AlivenessBadge/);
   });
 
   test('signed in, the comments offer one line to write on and "Post comment"', async () => {

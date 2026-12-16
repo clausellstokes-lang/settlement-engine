@@ -261,8 +261,8 @@ export const landing = {
     // in the strip carries its own 'Open' button (commons.open, below).
     // The row's button names its row (the strict pass, unit A, row E7: up to six would read alike).
     open: 'Open {name}',
-    // The Gallery's own vote words (gallery/galleryUtils.js voteCountLabel): one word for one thing (row E5); the word is
-    // "like" (GALLERY VISITOR 1, (44): "Like" for the vote, everywhere the site names it to a reader).
+    // The Gallery's own like words (gallery/galleryUtils.js voteCountLabel): one word for one thing (row E5; "Like" for the
+    // vote by the owner's word of 2026-12-16, GALLERY VISITOR 1 (44)).
     votes: '{n} likes',
     voteOne: '1 like',
     // ⛔ THE DECORATIVE CARDS ARE DELETED (2026-09-18, owner order "impliment every
