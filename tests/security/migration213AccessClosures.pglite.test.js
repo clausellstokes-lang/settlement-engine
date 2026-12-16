@@ -69,8 +69,19 @@ async function seed(db) {
     create unique index if not exists storage_objects_bucket_name on storage.objects (bucket_id, name);
   `);
   for (const b of BUCKETS) {
-    await db.query('insert into storage.objects (bucket_id, name, owner) values ($1, $2, $3)', [b, `${AUTHOR}/cover.jpg`, AUTHOR]);
+    await db.query('insert into storage.objects (bucket_id, name, owner) values ($1, $2, $3)', [b, `${await ownFolder(db, b)}/cover.jpg`, AUTHOR]);
   }
+}
+
+/**
+ * The author's own folder in a bucket. RE-AIMED BY 223 (GALLERY VISITOR 1, unit (54); signed by the twenty-first chair at 11:45 UTC
+ * on 2026-12-16, its (2), the avatars arm alone): on a chain that carries 223, the avatars bucket's own folder is the author's own
+ * avatar key (was: the author's account id, in every bucket); the other two buckets keep the account id.
+ */
+async function ownFolder(db, bucket) {
+  if (bucket !== 'avatars') return AUTHOR;
+  const has = (await db.query("select 1 from information_schema.columns where table_schema = 'public' and table_name = 'profiles' and column_name = 'avatar_key'")).rows.length > 0;
+  return has ? (await db.query('select avatar_key::text as k from public.profiles where id = $1', [AUTHOR])).rows[0].k : AUTHOR;
 }
 
 /** Run `sql` as `role` (with `uid` as auth.uid()), and say what happened: { rows, count } or { error }. */
@@ -390,6 +401,9 @@ describe('4. storage.objects: the read rules of the three image buckets', () => 
   const visible = async (db, role, uid) =>
     (await as(db, role, uid, 'select bucket_id, name from storage.objects order by bucket_id, name')).rows;
   const authorFiles = BUCKETS.map((b) => ({ bucket_id: b, name: `${AUTHOR}/cover.jpg` })).sort((a, b) => a.bucket_id.localeCompare(b.bucket_id));
+  // (54), signed at 11:45 (2): on the whole chain the author's avatars file stands in the author's own key folder
+  const ownFilesAfter = async () => (await Promise.all(BUCKETS.map(async (b) => ({ bucket_id: b, name: `${await ownFolder(after.db, b)}/cover.jpg` }))))
+    .sort((a, b) => a.bucket_id.localeCompare(b.bucket_id));
   it("before 213: a visitor and another signed-in user each read the author's files in all three buckets", async () => {
     expect(await visible(before.db, 'anon', null)).toEqual(authorFiles);
     expect(await visible(before.db, 'authenticated', OTHER)).toEqual(authorFiles);
@@ -404,22 +418,28 @@ describe('4. storage.objects: the read rules of the three image buckets', () => 
     expect(rules.length).toBe(3);
     for (const b of BUCKETS) {
       const rule = rules.find((r) => r.qual.includes(`'${b}'`));
-      expect(rule?.qual).toMatch(/foldername\(name\)\)\[1\] = \(auth\.uid\(\)\)::text/);
+      // RE-AIMED BY 223, the avatars arm alone (signed at 11:45 (2)): its folder is the caller's own avatar key (was: auth.uid())
+      if (b === 'avatars') expect(rule?.qual).toMatch(/foldername\(name\)\)\[1\] = \( SELECT \(p\.avatar_key\)::text AS avatar_key\s+FROM profiles p\s+WHERE \(p\.id = auth\.uid\(\)\)\)/);
+      else expect(rule?.qual).toMatch(/foldername\(name\)\)\[1\] = \(auth\.uid\(\)\)::text/);
+      expect(rule?.qual).not.toMatch(/ OR /i); // anchored: the rule is found and its own folder test asserted on the line above
     }
   });
   it('after 213: the owner reads, uploads, replaces (upsert) and removes in their own folder, in all three buckets', async () => {
-    expect(await visible(after.db, 'authenticated', AUTHOR)).toEqual(authorFiles);
+    // RE-AIMED BY 223, the avatars arm alone (signed at 11:45 (2)): the owner's object names are in the owner's own avatar key
+    // folder (was: `${AUTHOR}/...` in every bucket); every assertion kept
+    expect(await visible(after.db, 'authenticated', AUTHOR)).toEqual(await ownFilesAfter());
     for (const b of BUCKETS) {
+      const mine = `${await ownFolder(after.db, b)}/new.jpg`;
       const up = await as(after.db, 'authenticated', AUTHOR,
-        'insert into storage.objects (bucket_id, name, owner) values ($1, $2, $3)', [b, `${AUTHOR}/new.jpg`, AUTHOR]);
+        'insert into storage.objects (bucket_id, name, owner) values ($1, $2, $3)', [b, mine, AUTHOR]);
       expect(up).toMatchObject({ count: 1 });
       const upsert = await as(after.db, 'authenticated', AUTHOR,
         `insert into storage.objects (bucket_id, name, owner, metadata) values ($1, $2, $3, '{"v":2}'::jsonb)
-         on conflict (bucket_id, name) do update set metadata = excluded.metadata, updated_at = now()`, [b, `${AUTHOR}/new.jpg`, AUTHOR]);
+         on conflict (bucket_id, name) do update set metadata = excluded.metadata, updated_at = now()`, [b, mine, AUTHOR]);
       expect(upsert).toMatchObject({ count: 1 });
       const removed = await as(after.db, 'authenticated', AUTHOR,
-        'delete from storage.objects where bucket_id = $1 and name = $2 returning name', [b, `${AUTHOR}/new.jpg`]);
-      expect(removed.rows).toEqual([{ name: `${AUTHOR}/new.jpg` }]);
+        'delete from storage.objects where bucket_id = $1 and name = $2 returning name', [b, mine]);
+      expect(removed.rows).toEqual([{ name: mine }]);
     }
   });
   it("after 213: a signed-in user still cannot write into another user's folder", async () => {

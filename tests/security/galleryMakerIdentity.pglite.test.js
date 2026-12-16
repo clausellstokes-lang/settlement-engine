@@ -177,6 +177,29 @@ describe('(54) the maker\'s picture: the key, the bucket\'s rules, the listed re
     expect(await keyOf(A)).toBe(keyA);
   });
 
+  // THE KEY'S ONE WRITER (the chair's ruling of 11:45 UTC, its (1)): the database's own default, when the account's own profile row
+  // is made (handle_new_user, 075, a definer trigger: no execute is granted to anyone); nothing writes it after.
+  it('the key\'s one writer: (a) only the account\'s own row, made once; (c) a caller with no account writes none', async () => {
+    const C = '00000000-0000-0000-0000-0000000223c3';
+    await hq('insert into auth.users (id, email) values ($1, $2)', [C, 'c3@example.test']);
+    const [{ k: keyC }] = await hq('select avatar_key::text as k from public.profiles where id = $1', [C]);
+    expect(keyC).toMatch(/^[0-9a-f-]{36}$/);
+    expect([keyC === keyA, keyC === keyB, await keyOf(A) === keyA, await keyOf(B) === keyB]).toEqual([false, false, true, true]);
+    // (c) a visitor (no account) and another account write no profile's key
+    expect(await tryWrite(null, `update public.profiles set avatar_key = gen_random_uuid() where id = '${A}'`)).toBe('refused');
+    expect(await as(B, async () => { try { return (await hq(`update public.profiles set avatar_key = gen_random_uuid() where id = '${A}' returning id`)).length; } catch { return 0; } })).toBe(0);
+    expect(await keyOf(A)).toBe(keyA);
+    // the writer is a TRIGGER function (it returns trigger): it carries the hosted default execute grant, as every trigger function
+    // does (the standing check leaves trigger functions out), but no visitor or account can call it: a call is refused
+    const [{ rt }] = await hq("select prorettype::regtype::text as rt from pg_proc where oid = 'public.handle_new_user()'::regprocedure");
+    expect(rt).toBe('trigger');
+    for (const uid of [null, B]) {
+      expect(await as(uid, async () => { try { await hq('select public.handle_new_user()'); return 'called'; } catch { return 'refused'; } })).toBe('refused');
+    }
+  });
+
+  // (b) AN OBJECT NAME ONLY IN THE CALLER'S OWN KEY: an owner's upload outside its own key (its account id's folder, another key) is
+  // refused (the case below, its second and third lines)
   it('the bucket: an account writes, replaces, lists and sweeps under its own key alone', async () => {
     const own = `${keyA}/${HASH}.webp`;
     expect(await tryWrite(A, `insert into storage.objects (bucket_id, name) values ('avatars', '${own}')`), lastRefusal).toBe('ok');

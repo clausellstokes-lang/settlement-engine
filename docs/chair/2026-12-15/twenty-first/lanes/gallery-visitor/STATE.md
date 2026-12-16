@@ -570,10 +570,23 @@ the platform's own table grant on storage.objects, which the harness models as a
 (f) OTHER READS OF AN AVATAR ADDRESS: none. No function serves `avatar_url`; the Account's own pages read their own row.
 PICTURES (`pictures-54/`, 8): the bar at 1440 and 390, signed out, with a picture (`picture-`), a name and no picture (`named-`,
 the letter circle), and no name (`noname-`, no picture though one is stored); the Account's line (`account-line-`).
-HELD, NOT PUSHED (a STOP by label, the chair's word awaited): three security pins red with 223: profileColumnGrants (the new
-column needs its class), migration213AccessClosures section 4 (its avatars arm reads 213's uid rule on the whole chain) and
-migrationSequenceAll (223 stands before 221 and 222 on this lane). hiddenPowerAnyCase sets aside `maker_avatar` beside
-`maker_name` (the 07:34 order's (d), the second of its two keys).
+THE THREE PINS, SIGNED AT 11:45 UTC, OLD BESIDE NEW:
+(1) `tests/security/profileColumnGrants.pglite.test.js`: NEW row `avatar_key: 'SERVER'`, its comment naming its one writer (the
+database's own default, when handle_new_user (075) makes the account's own profile row; nothing writes it after). Named cases in
+galleryMakerIdentity: "the key's one writer: (a) only the account's own row, made once; (c) a caller with no account writes none"
+(a new account's key is its own and no other key moves; a visitor and another account write no key; the writer is a trigger
+function: it carries the hosted default execute grant as every trigger function does, and a call by a visitor or an account is
+refused); (b) "the bucket: ..." (an upload under the account id's folder or another key is refused, its second and third lines).
+(2) `tests/security/migration213AccessClosures.pglite.test.js` section 4, the avatars arm alone: the author's avatars file and the
+owner's upload, replace and remove names are in the author's own key folder on the whole chain (was `${AUTHOR}/...`); the read
+rule's shape for avatars is the own-key test (was auth.uid()); every assertion kept, one added (no OR); the planted-file case and the
+other two buckets unchanged.
+(3) `tests/security/migrationSequenceAll.pglite.test.js` "gapless": LEFT RED on this lane as ruled (223 before 221 and 222).
+hiddenPowerAnyCase sets aside `maker_avatar` beside `maker_name` (the 07:34 order's (d), its second key).
+NOTE 50 ACCEPTED (11:45 (4)), to the owner as a choice.
+GATES: the security folder by name, 3 red of 2954: migrationSequenceAll gapless (left red as ruled), and the join's own two
+(houseDescReadCensus pinned total, playerFilesAtRest (f)); galleryMakerIdentity 14 of 14; migration213AccessClosures and
+profileColumnGrants 57 of 57.
 NOTE FOR STRIKING: 50. the database cannot know this project's own host: a Supabase storage host is required, only the object's
 name is served, and the visitor's page builds the address from its own project (no outside host reaches it).
 
