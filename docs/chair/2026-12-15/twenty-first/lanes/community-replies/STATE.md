@@ -46,7 +46,12 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
   "Reply to {name}" above a pinned reply.
 - R1b AND THE PIN OF ANY COMMENT OR REPLY ACCEPTED by the chair at 10:03 UTC for the ninth merge, read whole from dcca39d9
   to 28540689af09; the two pushes (red, then build) stand, history not rewritten; choices (16) to (25) stand for the owner.
-- R2, THE PAGE HALF: NOT BEGUN. ADDED at 10:03 UTC: the page's first order is "top" (the owner's word: Top by default, Newest
+- R2 STEP 1 DONE (the chair's message of 10:27 UTC): GALLERY VISITOR 1's Community tab merged at `e147daec787483604f2c7bdb96d13e24a6da6124`
+  by a plain merge (`749076ede`): two meetings, `src/copy/landing.js` (a source comment, both sides GALLERY VISITOR 1's, its
+  newer wording kept) and `src/lib/gallery.js` at 801 code lines merged (ceiling 800: `fetchGalleryComments` now maps through
+  221's `normalizeGalleryCommentRow`, a superset of its fields). R2's word table goes to the chair BEFORE the build; the build
+  is one unit and one push after the ruling.
+- R2, THE PAGE HALF: NOT BUILT. ADDED at 10:03 UTC: the page's first order is "top" (the owner's word: Top by default, Newest
   the other); the interim "newest" in `fetchGalleryComments` goes with R2. The held words go to the chair in R2's table
   before R2 is built. It waits on GALLERY VISITOR 1's Community tab: the chair sends the commit to merge by
   message. Its visible lines are drafted and sent to the chair BEFORE they are built.
