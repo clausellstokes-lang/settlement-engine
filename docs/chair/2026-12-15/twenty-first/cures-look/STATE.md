@@ -24,7 +24,7 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | BUILT `94ed8495d0dd740f8d9547d7cf05a6e928bae92c` |
 | (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | BUILT `80f4fca94fe2f4b7c606d74f366f03e26b6fd4ba` |
 | (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | BUILT `a4111c703a919abc1b91c240d39471edf9d990eb` |
-| (22) | (the chair's messages of 02:19, 02:24 and 02:33 UTC) item 1: at 390 the floating arrow lies over no words; item 2: the walk of the 13 pages at 1440 and 390 for any square left, each drawn as its variant's blot; 1b: the Surveyor's door as a slim AI-ink bookmark with its label down the tab | item 1 BUILT (this push); item 2 and 1b not begun |
+| (22) | (the chair's messages of 02:19, 02:24 and 02:33 UTC) item 1: at 390 the floating arrow lies over no words; item 2: the walk of the 13 pages at 1440 and 390 for any square left, each drawn as its variant's blot; 1b: the Surveyor's door as a slim AI-ink bookmark with its label down the tab | item 1 BUILT `6225ad22c11a16b8984d8a3bf609c66e3c26bc21`, amended (this push); item 2 and 1b not begun |
 | (21) | (the chair's message of 02:18 UTC) the 23 reds of (12) re-aimed to the ruled floor exactly, each old beside new under SIGNED BY THE SEAT; a case needing more than the floor's change is listed and stopped on | not begun |
 | (17) | Pricing's plans table: both columns draw the right column's check mark | BUILT `8c5796542dc08fbc18eb47f0d572b3f70f8e4886` |
 
@@ -194,6 +194,12 @@ not drawn on a phone (it held the up arrow alone there). The desk is unchanged. 
 (the five words need 275 px with their padding at 360). App.jsx keeps under its 600-line ceiling (the seat written on one
 line). Ran by name: `phoneBarOrder.walker`, `bottomAnchoredChrome.walker`, `navFlowArrows`, `publicChromeFloor.census`: 50 of
 53, the three red the ones (12) listed (for (21)).
+AMENDED BY THE CHAIR'S WORD OF 02:41 UTC (item 1 accepted in its form; (17) accepted): the seat is mounted at all times on a
+phone, so no seat moves when the arrow comes and goes; the arrow fades within its own room (opacity and visibility, 0.2s),
+hidden from sight, press and reading order while it does not show; under reduced motion the site's own rule (`a11y.css`)
+collapses the fade. Measured at 390 and 360, at rest and scrolled: every seat's place and width equal in both states, none
+cut; the arrow hidden at rest, shown after a scroll. `phoneBarOrder.walker`, `bottomAnchoredChrome.walker`, `navFlowArrows`
+run again.
 
 ## CHOICES MADE, FOR STRIKING
 
