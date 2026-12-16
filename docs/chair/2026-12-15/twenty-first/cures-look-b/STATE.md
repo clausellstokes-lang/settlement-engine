@@ -20,8 +20,8 @@ and (24) say; every press does what it does today save where (26) and (24) say.
 | (24) | the cartographer card removed completely; each moment it served met | BUILT `e1abaa9a23db1c650801c4cd87f3303d31188017` |
 | (33) | the paper's headroom on first load at the desk, by a settlement page's own room | BUILT `ef8c76362befe990bd9e56d208e740d73218acb3` |
 | (32) | the like's mark a thumbs-up on the Gallery's listings | BUILT `c694484b73727ab658af4ba83c2fb3e4d6d4d281` |
-| (34) | the sheets' titles in Lora, as Pricing's and the Gallery's | BUILT (this push) |
-| (35) | (the chair's X-10 point 1 (p), by message) the Library's "New settlement" goes in every state, its signed-out "Sign in" goes; the line and "Upgrade" stay; the browser case that pressed the Library's "Sign in" re-aimed to the header's, read by the chair before it joins | not begun |
+| (34) | the sheets' titles in Lora, as Pricing's and the Gallery's | BUILT `e5e3a8e54c10a9ea57e7abde51a73347bb8997b2` |
+| (35) | (the chair's X-10 point 1 (p), by message) the Library's "New settlement" goes in every state, its signed-out "Sign in" goes; the line and "Upgrade" stay; the browser case that pressed the Library's "Sign in" re-aimed to the header's, read by the chair before it joins | BUILT (this push) |
 | (36) | (X-10 point 1 (s), by message) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; one row of six at the desk, two of three on a phone; a visitor's one size plain; Designer mode's chips take the chosen blot | not begun |
 
 ## UNIT (26)
@@ -172,6 +172,26 @@ Ran by name: `guideGrammar`, `publicChromeFloor.census`, `aboutSplit`, `createFi
 `tierFacts.contract`, `wordsBuildC.pins`, and twelve that render the Library or `PageHeader`: 429 of 432; the 3 red
 are red on the base (`phoneChromeFloor.census`, TO FIX AFTERWARDS 8).
 
+## UNIT (35)
+
+THE CHAIR'S ORDER (X-10 point 1 (p), by message; the owner's word of 2026-12-16 on a picture of the Library signed out:
+"Remove the new settlement and sign in buttons because that's redundant with create page and the sign in button at the
+very top on the arrow"). `src/components/SettlementsPanel.jsx`: the page head's "New settlement" (its one occurrence,
+in every state) is gone, with the `Plus` icon it alone used, the meter's sign-in opener and the store read it alone
+used. `src/components/settlements/SaveQuotaMeter.jsx`: a visitor's "Sign in" is gone (the `onSignIn` prop with it);
+the line "Sign in free to save up to 3 settlements." stays word for word and as plain words (no control); a free
+member's "Upgrade" with its launch tag stays; a premium member's line stays.
+THE BROWSER CASE OF THE SIGN-IN FAMILY, RE-AIMED (for the chair's reading before it joins): `e2e/signin-one-container.spec.js`,
+`SIGNIN 15 P7 G3`: old, it pressed the meter's "Sign in" on the Library; new, it holds that the meter carries no
+"Sign in" and presses the header's own "Sign In" (`.parchment-bg > header`, as `e2e/create-first-screen.spec.js`
+already does), then holds the same road: the pop-up in sign in over the Library, the address unchanged, the Library
+standing after Close, and a password sign-in leaving the reader in the Library. Run in this container through a
+scratch config (the container's browser, traces off, never committed): 3 of 3 pass, at 1440, at 390 and the sign-in.
+Not a line of the pop-up, its handler or the header was touched.
+Ran by name: `launchLock.libraryHeaderLanding`, `sellingDoors`, `saveQuotaMeter`, `libraryLivingSurface`,
+`launchPillHostWrap.walker`, `premiumGateSingleSource`, `phantomQuota`, `wordsBuildC.pins`, `signinRoadsInPlace` and
+the twelve that render the Library: 430 of 430 after the two re-aims below.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -197,9 +217,10 @@ are red on the base (`phoneChromeFloor.census`, TO FIX AFTERWARDS 8).
 12. (33) THE MEASURE: a settlement page's room itself (82 px under the strip's foot at 1440, its own expression handed
     as `--sf-page-room`), not the chair's 74; the paper's top edge (where its fade begins) stands where the dark bar's
     top stands. From 601 px to 1023 px the same expression holds (the hang there is the compact arrow's).
+13. (32) the thumbs-up's stroke is 2.25 (a touch heavier than lucide's 2, to hold at 14 to 16 px beside a bold figure).
 14. (34) the titles take the sheet's rule whole, so with the face come its ink (`--oc-ink-deepest`), its leading
     (1.2) and its weight (700, where Create's was 600); the signed-out hero's slight negative tracking goes with it.
-13. (32) the thumbs-up's stroke is 2.25 (a touch heavier than lucide's 2, to hold at 14 to 16 px beside a bold figure).
+15. (35) "plain" read as plain words, no control: the line's own bold "Sign in free" kept as it stood.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -219,6 +240,11 @@ are red on the base (`phoneChromeFloor.census`, TO FIX AFTERWARDS 8).
    the control's text "▴14"), new `the thumbs-up and "14", no word` (the mark an svg of lucide's thumbs-up, hidden; the
    control's text "14"); `tests/components/galleryPage.test.jsx`, the vote's text, old `'▴4'`, new `'4'`. Cause: the
    owner's word (32).
+6. (35) the visitor's meter: `tests/components/launchLock.libraryHeaderLanding.test.jsx`, old `SaveQuotaMeter: the anon
+   Sign in is not a purchase and stays live` (pressed it), new `SaveQuotaMeter: a visitor's meter holds no control (its
+   "Sign in" gone), its line stays`; `tests/components/saveQuotaMeter.test.jsx`, old `anon → ... Sign in CTA` (pressed
+   it), new `anon → ... no control` (no button in the meter). Cause: the owner's word (35). The browser case's re-aim
+   (above) is NOT signed here: the chair reads it.
 
 ## TO FIX AFTERWARDS
 
