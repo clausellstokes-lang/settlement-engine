@@ -9,6 +9,7 @@ import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
 import Section from './AccountSection.jsx';
 import { useOperatorMessages } from './OperatorMessagesProvider.jsx';
+import GalleryCommentNoticeList from './GalleryCommentNoticeList.jsx';
 
 function formatMessageDate(value) {
   if (!value) return 'Date unavailable';
@@ -131,6 +132,8 @@ export default function AccountMessagesSection({ onReply }) {
             )}
           </div>
         )}
+        {/* COMMUNITY REPLIES 1, R2: the replies to your comments and your @names, under the site's messages */}
+        {!selected && <GalleryCommentNoticeList />}
       </div>
     </Section>
   );

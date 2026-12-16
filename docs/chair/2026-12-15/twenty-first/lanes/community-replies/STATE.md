@@ -51,10 +51,24 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
   newer wording kept) and `src/lib/gallery.js` at 801 code lines merged (ceiling 800: `fetchGalleryComments` now maps through
   221's `normalizeGalleryCommentRow`, a superset of its fields). R2's word table goes to the chair BEFORE the build; the build
   is one unit and one push after the ruling.
-- R2, THE PAGE HALF: NOT BUILT. ADDED at 10:03 UTC: the page's first order is "top" (the owner's word: Top by default, Newest
-  the other); the interim "newest" in `fetchGalleryComments` goes with R2. The held words go to the chair in R2's table
-  before R2 is built. It waits on GALLERY VISITOR 1's Community tab: the chair sends the commit to merge by
-  message. Its visible lines are drafted and sent to the chair BEFORE they are built.
+- R2, THE PAGE HALF: BUILT in one unit and one push after the chair's approval of 10:44 UTC (the word table as drafted; the two
+  touches outside this lane's files). Upon the merge of GALLERY VISITOR 1's Community tab. What a reader sees: on every comment
+  and reply "Reply" (with the maker's "Pin"/"Unpin"); a ruled reply line under the one answered, starting with its @name (none
+  for "A DM" or "Creator"), "Post reply", "Cancel"; typing @ offers the page's names (`GalleryCommentLine.jsx`), the one under
+  the keyboard in the kit's black blot; replies indented under their comment by a thin ink rule, a list named "Replies to
+  {name}"; "MAKER" in small gold capitals beside the maker's name (the server's consented `is_maker`); "Pinned" above the pinned
+  comment, and above a pinned reply "Pinned" and "Reply to {name}", the reply also in its thread; "Show more comments" and "Show
+  more replies"; "Top"/"Newest" only while likes are on (the first order "top" always); the heading's count is the stored count
+  (comments and replies), moved by the reader's own posts and deletes; on a phone, Like, Reply, (Pin,) Report, (Delete) under
+  the words. In Messages, under the site's messages, "Replies and mentions": each notice's line ("{name} replied to your comment
+  on {settlement}" / "{name} mentioned you on {settlement}") a link to the settlement's page (opening marks it read), its first
+  words, "Unread", "Clear"; the account badge counts the site's messages and the notices together.
+  RED FIRST: `tests/ui/galleryCommentThreads.test.jsx` (13) and `tests/ui/galleryCommentNotices.test.jsx` (5), 16 red on the
+  merged tree before the build (the two "nothing drawn" guards green on both, as they must be); green after. 12 plants on the
+  page half (no @name in a reply, "A DM" named, Pin to every reader, the pinned reply out of its thread, the count of the
+  loaded, MAKER on every comment, Report before Reply on a phone, the first order "newest", an @ list of any name, two badges,
+  Clear clearing the wrong notice), each red; every planted file's sha256 equal after. The wider gallery, comment and messages
+  suites (75 files, 468 cases): the same three reds as on the base, nothing more (`galleryPage` two, the kebab report one).
 
 ## R1: WHAT IS BUILT
 
@@ -121,7 +135,27 @@ base.
   header's note.
 
 ## CHOICES MADE, FOR STRIKING
-R1b (16 to 24):
+R2 (26 to 37):
+26. After a reply is posted, its thread is read again from its start (the new reply is its newest); after a comment is posted,
+    deleted, pinned or unpinned, the list is read again from its first page (pages loaded beyond it are dropped).
+27. The count is the stored count read once a settlement (what the bar prints), plus or minus the reader's own posts, replies
+    and deletes; with no stored count, the rows loaded.
+28. A reply line opened from the pinned reply's head row opens under the head; from its thread row, under that row.
+29. "Creator" (the maker shown with no public name) is never written as an @name, as "A DM" is not.
+30. The @ list offers at most eight names, those starting with what is typed (any letter case), read once a line on the first @.
+31. The order words are two action lines beside the heading, the chosen one in the deepest ink and bold.
+32. A notice's link is the settlement's own page (`/gallery/<slug>`, the site's route builder); it opens the page, not its
+    Comments tab (the tab has no address of its own).
+33. A notice row shows its date as a site message's row does; a notice that fails to load leaves the site's messages and their
+    count as they were and shows no error of its own.
+34. The notices are read with the site's messages (on the section's open, on the window's focus) and are not paged (the
+    server's newest 50).
+35. On the desk "Report" and "Delete" stay at the name line's right end ((40)); on a phone they follow Reply under the words.
+    The maker's Pin stands after Reply in the foot.
+36. `fetchGalleryComments` (gallery.js) takes the order and the cursor and reads through `fetchGalleryCommentPage`; a row with no
+    `replyToId` is a top comment (older callers and tests give none).
+37. No pictures were drawn for this push: the look is on the fast track; the chair may ask for them.
+R1b (16 to 25):
 16. `list_gallery_comments(uuid)` (172's signature) stays, as the default first page ("top"): the register matches every chain,
     and chains before 221 hold that signature. The paged reader is `list_gallery_comments(uuid, text, integer, timestamptz,
     uuid)`, its order REQUIRED so a one-argument call always means the default.
@@ -173,8 +207,11 @@ R1:
 
 ## WORDS A VISITOR WILL READ
 
-None added or changed in R1 or R1b. DRAFTED FOR R2 (the chair's list of 09:25 UTC, held to its ruling): "Top", "Newest",
-"Pinned", "Pin", "Unpin", "Show more comments", "Show more replies", "Reply to {name}" (above a pinned reply).
+None added or changed in R1 or R1b. R2 adds, every one approved by the chair at 10:44 UTC as drafted and no existing line
+changed: "Top", "Newest" (only while likes are on); "Pinned"; "Reply to {name}"; "Reply"; "Pin", "Unpin" (the maker); "MAKER";
+"Add a reply", "Post reply" ("Cancel" existing); "Show more comments", "Show more replies"; the spoken names "People you can
+mention" and "Replies to {name}"; in Messages "Replies and mentions", "{name} replied to your comment on {settlement}", "{name}
+mentioned you on {settlement}", "Clear" ("Unread" existing). The Comments heading's count now counts replies.
 
 ## RESUME PLAN (a successor on another account starts here alone)
 
@@ -183,13 +220,8 @@ None added or changed in R1 or R1b. DRAFTED FOR R2 (the chair's list of 09:25 UT
    branch `lane/chair-2026-11-08`, then the chair's file for entries naming COMMUNITY REPLIES.
 2. R1 and R1b are done. Re-run `npx vitest run tests/security/galleryCommentReplies.pglite.test.js tests/lib/galleryCommentReplies.test.js`
    (74 and 7 green) before building on it.
-3. R2 waits on the chair's message naming GALLERY VISITOR 1's Community tab commit. Then: merge it; draft every new visible
-   line (Reply, the open reply line, the @ list, the MAKER mark, the count, the phone's order, the notices in Messages) and
-   send the drafts to the chair BEFORE building; build on the fast track for the look; the comment likes on replies follow
-   `GALLERY_COMMENT_VOTES_ON` unchanged. Yours: the comment box, the comment list, the replies, the @ list, the notices,
-   Messages' new kind. Not yours: any composer of a shared settlement, any reader of the stored settlement, the share panel,
-   the sign-in pop-up, the Community tab's frame, the From the maker list (GALLERY VISITOR 1's), the share settings, the
-   paper's look. R2 also builds the order words and the pin (drawn and shown to the chair BEFORE they are built), the paging
-   ("Show more comments", "Show more replies"; the client functions `fetchGalleryCommentPage`, `fetchGalleryCommentReplies`,
-   `pinGalleryComment`, `unpinGalleryComment` stand), and offers no order while `GALLERY_COMMENT_VOTES_ON` is false (asks
-   "newest").
+3. R1, R1b and R2 are built and pushed. Re-run, by name, `tests/ui/galleryCommentThreads.test.jsx` (13) and
+   `tests/ui/galleryCommentNotices.test.jsx` (5). Next: the chair's reading of R2 and any cure it orders; nothing else is
+   open. Yours: the comment box, the comment list, the replies, the @ list, the notices, Messages' new kind. Not yours: any
+   composer of a shared settlement, any reader of the stored settlement, the share panel, the sign-in pop-up, the Community
+   tab's frame, the From the maker list (GALLERY VISITOR 1's), the share settings, the paper's look.

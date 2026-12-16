@@ -24,7 +24,7 @@ import { AGE_BAND_IDS } from '../domain/ageBands.js';
 import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrain.js';
 import { clampAliveness } from './galleryAliveness.js';
 import { listedMakerOf } from './publicIdentity.js';
-import { normalizeGalleryCommentRow } from './galleryCommentReplies.js';
+import { fetchGalleryCommentPage } from './galleryCommentReplies.js';
 
 const LIST_PAGE_SIZE = 24;
 const DEFAULT_SORT = 'relevant';
@@ -662,15 +662,15 @@ export async function fetchGalleryReactionState(settlementId) {
   return sanitizeReactionState(Array.isArray(data) ? data : []);
 }
 
-export async function fetchGalleryComments(settlementId) {
+// One page of a settlement's comments in an order, after a cursor (221; galleryCommentReplies.js holds the page's one shape).
+export async function fetchGalleryComments(settlementId, { order = 'top', after = null } = {}) {
   if (!isConfigured || !settlementId) return [];
-  const { data, error } = await supabase.rpc('list_gallery_comments', { target_settlement_id: settlementId, p_order: 'newest' });
-  if (error) {
+  try {
+    return (await fetchGalleryCommentPage(settlementId, { order, after })).comments;
+  } catch (error) {
     console.error('[gallery] comments failed:', error);
     return [];
   }
-  // The comment row's one shape (221's reader, in galleryCommentReplies.js): a tombstone (172) carries no body or author.
-  return (data || []).map(normalizeGalleryCommentRow);
 }
 
 export async function addGalleryComment(settlementId, body) {

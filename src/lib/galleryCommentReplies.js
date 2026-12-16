@@ -170,12 +170,16 @@ export async function fetchGalleryCommentPage(settlementId, { order = 'top', aft
   });
   if (error) throw new Error(error.message || 'Comment failed');
   const comments = rows(data).map(normalizeGalleryCommentRow);
-  const stream = comments.filter((c) => c.replyToId === null && !c.isPinned);
+  return { comments, nextAfter: commentPageCursor(comments) };
+}
+
+/** The cursor after a page of comment rows: its last unpinned top comment, or null when the page was short (no more to load). */
+export function commentPageCursor(comments) {
+  const stream = (Array.isArray(comments) ? comments : []).filter((c) => !c.replyToId && !c.isPinned);
   const last = stream.at(-1);
-  const nextAfter = stream.length >= GALLERY_COMMENT_PAGE_SIZE && last
+  return stream.length >= GALLERY_COMMENT_PAGE_SIZE && last
     ? { likeCount: last.likeCount, createdAt: last.createdAt, id: last.id }
     : null;
-  return { comments, nextAfter };
 }
 
 /** A comment's further replies, 20 at a time, oldest first, after the last reply shown. */
