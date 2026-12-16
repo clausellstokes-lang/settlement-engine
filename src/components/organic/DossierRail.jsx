@@ -348,8 +348,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
     </div>
   );
   const more = has ? (
-    <details className="lk-dr-row__more" ref={moreEl}>
-      <summary className="lk-dr-row__ctl">{ACTIONS}</summary>
+    <details className="lk-dr-row__more lk-secfold" ref={moreEl}>
+      <summary className="lk-dr-row__ctl lk-secfold__summary">{ACTIONS}</summary>
       <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}>
         {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" />}
       </div>
