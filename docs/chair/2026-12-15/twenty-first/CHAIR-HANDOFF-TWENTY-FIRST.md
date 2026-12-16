@@ -3352,3 +3352,170 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     before the deploy, then the comment likes' switch turned on; the deploy of hosted functions (the mails' new words
     go live only then); last, PR 75. (6) The week's meter: the owner told at 93, every builder stopped at 97; the
     engine items of N-145 after it resets.
+
+- **X-17 THE NINTH MERGE STOPPED ON ONE LINE, RULED LATE AND RESUMED; THE OWNER'S WORDS OF 11:16 TO 11:37 UTC BUILT OR
+  ORDERED: ONE FORGE A DAY WITHOUT AN ACCOUNT, THE LIBRARY'S UPGRADE AND THE DM SCREEN HIDDEN FOR RELEASE, CIRCLED
+  PICTURES, THE FOUNDERS' HALL ON THE HOUSE LOOK, THE SINGLE DOSSIER'S BUTTON HIDDEN, THE PAPER ENDING WITH ITS TEXT
+  (written 11:51 UTC on 2026-12-16).**
+  - 1. HIS WORDS SINCE X-16, each answered at once and in plain words.
+    - (a) At 11:16 UTC, with a picture of the chair's signed-in sheet (the Account, Create, the DM Screen, the
+      Library), he typed: "Hide the purple upgrade from library. / Make the avatar circular for both account and
+      gallery dossier. / The sign in pop up is good as it is. Considering that it needs to be the most familiar system
+      and it works as a nice mental transition to our custom branding system / The founders hall needs to be
+      redesigned however / What is the point of the DMs screen it's empty. / The second image needs to be amended
+      because since anonymous no longer says forge a town they don't know they were limited to a town unless they were
+      observant. / Also I'm sticking to this. One roll per anonymous per day. Not two rerolls. If they want more they
+      need to make an account... it's what [a peer product] does." The chair answered point by point at once: the
+      Library's purple Upgrade hidden; both pictures circles; the sign-in pop-up left as it is (unit (56) struck); the
+      Founders' Hall redesigned with its words unchanged, its pictures first; the DM Screen is an at-the-table view,
+      empty because no settlement was open, reached only from one line of the Guide and doing what "Open Tonight"
+      already does, so the chair's call, his to strike, is to hide it for release; signed-out Create's line becomes
+      "No account needed: 1 town a day, kept in this browser."; one forge a day without an account, its second forge
+      refused and answered by "Sign in to forge again", and the daily-limit mail saying so.
+    - (b) At 11:31 UTC he typed: "Also hide the buy this dossier button". The chair answered at once: hidden
+      everywhere it shows by one switch, off for release, its code kept; a visitor without an account can then no
+      longer buy a PDF, while a free account still can through "Export dossier" on a saved town's page, and
+      Cartographer exports freely; the two lines on Pricing that would stop being true change (point 2 (e)); his to
+      strike if he wants the purchase gone whole.
+    - (c) At 11:37 UTC, with the Founders' Hall picture, he typed: "The bottom paper seems default stretched to the
+      bottom. Can you look at every surface on the side and make sure height is determined by text". The chair
+      answered that the cause is site-wide (the page's main area grows to fill the window, so on any short page the
+      paper runs on to the footer) and ordered the cure for every page on the wash, measured page by page (point 2
+      (f)).
+  - 2. THE ORDERS OF 11:18 TO 11:40 UTC (the Account's, the sign-in family's and the purchase's orders kept privately,
+    as ruled).
+    - (a) CURES LOOK B 3: (56) STRUCK at his word; nothing of it built, its uncommitted edits undone; the pop-up and
+      its pages guarded again. (60) the Founders' Hall in the house look, no word changed, its pictures first as the
+      drawing. (61) the Library's purple "Upgrade" not shown; the room line and its bar stay. (62) the Account's
+      picture a circle. (63) the DM Screen hidden for release: its address leads to the Library, the Guide's one line
+      naming it goes, its code stays.
+    - (b) CURES LOOK 3: (a1) one forge a day without an account (the reroll cap 0), red first, the second forge
+      refused by "Forge again" and by "Start over" alike; (a2) the line under the button "No account needed: {n}
+      {town|towns} a day, kept in this browser."; (a3) the "more forges today" line and its keys go, and (w8) is
+      withdrawn; (a4) signed out, after the day's forge, the Actions line reads "Sign in to forge again" and opens the
+      sign-in pop-up, its (?) note "One forge a day without an account."; (a5) the forging wizard's comment brought
+      true. (w9), (w10) and (w12) stand; (w11) stays.
+    - (c) STRICT L 1: the daily-limit mail's line "You have reached today's limit without an account." in the hosted
+      template and its client twin; the payload's rules unchanged.
+    - (d) GALLERY VISITOR 1: the maker's picture, and the letter standing in for it, a circle on a Gallery
+      settlement's page.
+    - (e) CURES LOOK B 3, (64), at 11:32 UTC: "Buy this dossier" not shown for release, by one switch, its code and
+      its own tests kept; the two lines on Pricing it would make untrue are changed as ruled by message, and like
+      every line about money they are read whole before they join; any other line of that kind is listed for ruling,
+      not changed.
+    - (f) CURES LOOK B 3, (65), at 11:40 UTC: on every page on the wash the paper ends with its text and dissolves as
+      its top and sides do, the painting showing between it and the footer, which still stands at the window's foot on
+      a short page; a made town's page and a Gallery settlement's page untouched; every wash page measured at 1440 and
+      390, before and after, and a page whose paper still overruns its text is a stop. Its order of work: (60a), (65),
+      (64).
+    - (g) FIFTH JOIN 15, at 11:33 UTC: THE NINTH MERGE HAD STOPPED AT 11:08 UTC at its first merge on one line two
+      word builders both changed (the pitch's tagline in the copy, the closed lines' key and the selling doors' pin);
+      the chair read that stop late, at 11:33 UTC, and ruled: STRICT L's "For a DM running a region for years." in all
+      three places, parallel to its two neighbours. Twenty-five minutes of the merger were lost to the late read.
+    - (h) GALLERY VISITOR 1, at 11:34 UTC (its stop of 11:14 UTC, read late, both items ruled by message): (1) the
+      shared page's Chronicle in place of Notes may be pushed, one security case's tab name re-aimed from "Notes" to
+      "Chronicle" as SIGNED, every assertion kept; (2) "From the maker" is paged by a new public read in its own
+      migration after 223, serving no maker's name and no row that is not listed, red first, its grant's row added.
+      The owner's checklist gains that migration.
+    - (i) CURES LOOK 3, at 11:45 UTC (its stop of 11:40 UTC): SIGNED, the draft's Actions admitted to the refusal
+      walker's list of readers that only choose what to show, with the reason it proposed, as the Home page's hero is
+      already; the gate stays the one place that refuses a forge, and a test shows it refusing on a road that does not
+      pass through the draft. Its words come in one push, read whole before they join.
+    - (j) GALLERY VISITOR 1, at 11:45 UTC (its stop of 11:43 UTC on the maker's picture): three security cases ruled
+      by message, every assertion kept, the migration's number kept; its own order of work, crossing that ruling,
+      stands (11:48 UTC): the Chronicle, the picture, the circle, then From the maker.
+  - 3. READ AND ACCEPTED (11:22 to 11:50 UTC).
+    - (a) CURES LOOK B 3 at `a2d03dad5953519d861ecc119ad21b954cc0d6fd`: (57) the purchase's result page on the house's
+      sheet in every state, (58) the DM Screen's empty state on the sheet (moot once (63) hides the screen), (59) What
+      this is: three labels raised from 11 to 12 px. ACCEPTED on the fast track. At `87bcb3696d88` it merged the
+      eighth merge. At `4566bd4cc03f`: (60) the Founders' Hall on the wash, its two fields underlines, a staff
+      founder's ring a rule at the row's start. ACCEPTED at 11:25 UTC with one cure, (60a), striking its choice 24:
+      the letter's two fields start at two rows and grow with their text, as the notes field does, with no resize
+      handle.
+    - (b) COMMUNITY REPLIES 1 at `33f258e8d9`: (c1) a notice's link in the house's page-link form; (c2) the pin's own
+      failure words, "Comment could not be pinned." and "Comment could not be unpinned."; and two finds of its own
+      pictures, cured (the caret now stands after the @name; "Show more replies" at 14 px). ACCEPTED at 11:24 UTC.
+      Three look cures ordered: (c3) the @ list's chosen name in the kit's black blot, not on a square; (c4) a notice
+      opens its settlement's page at once, its mark-read call alongside, not before; (c5) no tinted square under an
+      unread row in Messages, in both lists, the row marked by its bold line and "Unread".
+    - (c) STRICT L 1 at `0963022f67ec`: the daily-limit mail's line in both copies, read whole; the subject and every
+      other line unchanged; no test read the counters. ACCEPTED; it joins in the tenth merge. (The chair's message
+      labelled it 11:26 UTC; it was sent at 11:24 UTC, the minute its filed copy carries.)
+    - (d) SHARE MODEL 1 at `153dfb1f8d21`, read whole: G10, a settlement an admin has taken down is read through no
+      road and shared again by no switch, measured first (red on two cases) and cured; both take-down paths end the
+      listing in the same write, so the guard never refuses the take-down itself. The four fixtures re-aimed, every
+      assertion kept. ACCEPTED. ITS STOP, RULED at 11:26 UTC: leave for the six callers on exactly the four's terms; a
+      case still red after its read is re-aimed is a stop by message, and nothing else is cured.
+    - (e) CURES LOOK B 3 at `7427f5564ca9`: (61) the Library's Upgrade not drawn while purchases are closed, the room
+      line and its bar unchanged; its choice 25 (the Upgrade returns once purchases open) goes to the owner. At
+      `eea5a93d7cd6`: (62) the Account's picture and its letter a circle. At `a8819d742679`: (63) the DM Screen's
+      address leads to the Library and the Guide's row naming it went; its route and code stay. Each ACCEPTED on the
+      fast track.
+    - (f) COMMUNITY REPLIES 1 at `a354de8a2f7b`: (c3) to (c5), with pictures. ACCEPTED; it holds for the tenth merge.
+    - (g) CURES LOOK B 3 at `144c0e301f5c`: (60a) the Founders' Hall letter's two fields start at two rows and grow
+      with their text, with no handle. ACCEPTED at 11:50 UTC. Its pictures showed an older fault, the footer's torn
+      edge lying over the letter's last button at 1440; it is added to (65): nothing of a sheet sits under the
+      footer's edge on any page, measured page by page.
+    - (h) GALLERY VISITOR 1 at `bb91aad1c138`, read whole: a shared page shows no Notes; Chronicle stands in its place
+      only while the chronicle has entries; the owner's own page keeps Notes; the one security case changed by its
+      tab's word alone, checked. ACCEPTED at 11:50 UTC; it holds for the tenth merge.
+  - 4. PICTURES SHOWN TO HIM.
+    - (a) At about 11:24 UTC: the replies as built (a thread with a pinned reply, the @ list open, Messages with one
+      unread notice), the builder's drawing from the real parts with sample rows, faults first ((c3) to (c5)) and four
+      choices for his striking (replies one level deep with "Show more replies" after three; the maker may pin a
+      reply; the open @ list covers "Post reply" and "Cancel"; a commenter with no public name shows as "A DM" and is
+      not offered).
+    - (b) At about 11:27 UTC: the Founders' Hall old beside new, its one fault (the fields, (60a)) and two choices
+      (the painting is the First Hundred's; a staff founder's row marked by a rule at its start).
+  - 5. THE NINTH MERGE (X-16 point 4): ordered at 10:46 UTC; it STOPPED at 11:08 UTC at its first merge on one line
+    two word builders both changed (point 2 (g)), was ruled at 11:33 UTC and resumed with the six tips ordered and
+    nothing past them; at this entry's writing it is not yet pushed. Once pushed it is read by name first, then its
+    sha goes to every builder working and its pages and the builders' choices to the owner. WORKING: FIFTH JOIN 15
+    (the ninth merge); GALLERY VISITOR 1 ((54), the circle, then From the maker's read); SHARE MODEL 1 (the six
+    callers, then its word table, then S2); CURES LOOK 3 (its one push of signed-out Create's words and one forge a
+    day); CURES LOOK B 3 ((65), then (64)). Holding, accepted for the tenth merge: COMMUNITY REPLIES 1 and STRICT L 1.
+    Holding for their next words: STRICT I 1 (B1 on the ninth merge) and STRICT E 2 (a read-only check on the tenth).
+    Done: STRICT H 1. Idle, their work in the eighth merge: STRICT D 1, STRICT G 2 and STRICT J 1.
+  - 6. THE TIPS, each read by name:
+
+| seat | lane | tip read by name at 11:51 UTC |
+|---|---|---|
+| FIFTH JOIN 15 (the ninth merge; stopped at 11:08 UTC on one line, ruled at 11:33 UTC, resumed; not yet pushed at this entry's writing) | `lane/fifth-join-2026-12-13` | `903a632d492afbd8ad89d719c424bb52285a719e` |
+| GALLERY VISITOR 1 (security class by guarantee; the shared page's Chronicle accepted; (54) with three security cases ruled at 11:45 UTC, then the circle, then From the maker's read) | `lane/gallery-visitor-2026-12-15` | `bb91aad1c13821b927ed1195f0d85023b18fa674` |
+| COMMUNITY REPLIES 1 (security class; its cures and (c3) to (c5) accepted; holds for the tenth merge) | `lane/community-replies-2026-12-16` | `a354de8a2f7b067fd4474813abfbaedd2f93e893` |
+| SHARE MODEL 1 (security class by guarantee; its third push accepted; the six callers next, then its word table, then S2) | `lane/share-model-2026-12-16` | `153dfb1f8d21e47a35e7fd0a5e95b43eb03468c7` |
+| STRICT L 1 (the mails; the daily-limit line accepted; holds for the tenth merge) | `lane/strict-l-2026-12-16` | `0963022f67ec7473e706a69aaf045f798fc5a654` |
+| CURES LOOK 3 (signed-out Create: one forge a day and (w9) to (w12) built; the walker's row signed at 11:45 UTC; one push next) | `lane/cures-look-2026-12-16` | `6c4ca7d70966f6de0765c8bd5d084dd0aa9bf0db` |
+| CURES LOOK B 3 ((57) to (63) and (60a) accepted; (65), then (64)) | `lane/cures-look-b-2026-12-16` | `144c0e301f5cda3dd71132f98345de136fc184b9` |
+| STRICT E 2 (the Compendium; its read-only check on the tenth merge) | `lane/strict-e-2026-12-16` | `562e7392ca2f69c755fbda8cb8e20c9ccc53804f` |
+| STRICT I 1 (the Guide; B1 on the ninth merge, B2 after the tenth) | `lane/strict-i-2026-12-16` | `2da0ff78facb4d7c93f6526a46ad66acc8727a09` |
+| STRICT H 1 (About; done) | `lane/strict-h-2026-12-16` | `5ead334a4e89f7968787155826947154a78849eb` |
+| STRICT D 1 (the Gallery's words; in the eighth) | `lane/strict-d-2026-12-16` | `eef5604af2b63beb4934c549eebf706260713bf4` |
+| STRICT G 2 (the Account and the sign-in; security class; in the eighth) | `lane/strict-g-2026-12-16` | `a5a35c3b69fd9ce604acbaf7ee08d9265f5aac74` |
+| STRICT J 1 (the shell; in the eighth) | `lane/strict-j-2026-12-16` | `c263309d1082c4e15c6030364dee242b47e38b5a` |
+| STRICT C 1 (Create; in the seventh at 5d3c48b4) | `lane/strict-c-2026-12-16` | `5d3c48b4e40be31a1b42b6172c62d74658b67c9f` |
+| STRICT K 1 (in the seventh at d4f5dad7) | `lane/strict-k-2026-12-16` | `d4f5dad77638401b7b38a5b2ea0dd2a97c60da57` |
+| STRICT F 1 (the Library; in the seventh at dff3331c) | `lane/strict-f-2026-12-16` | `dff3331cc7fedb9d62e665eb18b2e9653a94a417` |
+
+  - 7. ORDERS FILED SINCE X-16, letter for letter: `ORDER-1118-CURES-LOOK-3.txt`, `ORDER-1118-STRICT-L-1.txt`,
+    `ORDER-1124-STRICT-L-1.txt`, `ORDER-1132-COMMUNITY-REPLIES-1.txt`, `ORDER-1133-FIFTH-JOIN-15.txt`,
+    `ORDER-1140-CURES-LOOK-B-3.txt`, `ORDER-1145-CURES-LOOK-3.txt`, `ORDER-1148-GALLERY-VISITOR-1.txt`. The rulings on
+    the Account, on the sign-in's family, on the purchase, on held rows, on security-class acceptances, on the visitor
+    page's guarantee and on the share model are by message alone and stand in no pushed file. SEVEN PRINTED TIMES WERE
+    OFF THEIR SENDING by a minute or two: STRICT L 1's printed 11:26, sent 11:24 UTC; COMMUNITY REPLIES 1's printed
+    11:35, sent 11:33 UTC; CURES LOOK B 3's printed 11:39, sent 11:40 UTC; CURES LOOK 3's and GALLERY VISITOR 1's
+    printed 11:46, sent 11:45 UTC; CURES LOOK B 3's and GALLERY VISITOR 1's printed 11:49, sent 11:50 UTC. Each file
+    is named by its sending minute, which governs. THE CHAIR READ TWENTY QUEUED MESSAGES LATE, at 11:33 UTC: the
+    merger's stop waited 25 minutes and GALLERY VISITOR 1's 20. A chair reads its queued messages the moment it is
+    told they wait.
+  - 8. WHAT IS OWED: (1) THE NINTH MERGE: read by name once pushed, its sha to every builder working, its pages and
+    the builders' choices to the owner. (2) READ WHOLE BEFORE JOINING: CURES LOOK 3's one push (one forge a day
+    without an account, the words of (w9) to (w12), the walker's row); GALLERY VISITOR 1's (54) with its three
+    security cases, the circle and From the maker's read; SHARE MODEL 1's six callers, then its word table, then S2;
+    CURES LOOK B 3's (65) with its measures, then (64) with its lines about money. (3) THE TENTH MERGE once those are
+    read, then ONE CURES BUILDER for the reds carried by name under TO FIX AFTERWARDS. (4) THE WORDS NEXT: STRICT I
+    1's B1 on the ninth merge, its first row moved to B2 and re-ruled for one forge a day; STRICT E 2's read-only
+    check of the Compendium on the tenth. (5) THE OWNER'S LIST, in order: the lawyer's reading; migrations 195 if not
+    applied, 218, 219, 220, 221, 222, 223 and 224 by his hands before the deploy, then the comment likes' switch
+    turned on; the deploy of hosted functions (the mails' new words go live only then); last, PR 75. (6) The week's
+    meter: the owner told at 93, every builder stopped at 97; the engine items of N-145 after it resets.

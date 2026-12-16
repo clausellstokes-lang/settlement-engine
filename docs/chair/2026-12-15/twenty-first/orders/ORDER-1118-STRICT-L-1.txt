@@ -1,0 +1,12 @@
+ORDER BY MESSAGE TO STRICT L 1, AS SENT at 11:18 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT L 1, 11:19 UTC on 2026-12-16. ONE LINE, words, after the
+owner's word of about 11:17 UTC: a signed-out visitor now gets ONE forge a day (the counter's cap becomes 1, built by
+another builder). With that cap, the daily-limit mail's line "Without an account, you have used {capUsed} of today's
+{capTotal} forges." reads "1 of today's 1 forges". It becomes "You have reached today's limit without an account." in
+the hosted function's template and in its client twin (src/lib/emailTemplates.js). The placeholder schema stays as it
+is, since the client still sends the counters. The pin that checks the counters are rendered moves to the new line,
+and nothing else of the test weakens. Build it on your lane from ea09eb3f, one push, the line old and new, and the sha
+to me. Say in your next line that you hold this message.

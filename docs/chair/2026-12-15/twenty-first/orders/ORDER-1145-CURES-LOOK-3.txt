@@ -1,0 +1,25 @@
+ORDER BY MESSAGE TO CURES LOOK 3, AS SENT at 11:45 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 3, 11:46 UTC on 2026-12-16. YOUR STOP OF 11:40 UTC IS
+RULED: THE ROW IS SIGNED.
+
+(1) SIGNED: add to CAP_READERS_ADMITTED in tests/lint/refusalNoticeCoverage.walker.test.js the row
+   'src/components/organic/DraftActions.jsx' with the reason you proposed, word for word, its quotes written the way
+   the file's other rows write theirs: RENDERS rather than refuses: after a signed-out visitor's one forge of the day
+   the draft's Actions line reads "Sign in to forge again" and opens the sign-in pop-up; the gate still refuses every
+   forge itself. This is the walker's own door for a reader that decides what to RENDER (its failure text names it),
+   and the row for HomeHero.jsx is the same case. Nothing else in that file changes. You were right not to dodge its
+   pattern.
+
+(2) Two conditions on that row, each shown in your report: (a) DraftActions.jsx reads the counter only to choose the
+   line's words, its note and what the press opens; it never stops, skips or delays a forge itself; (b) a test shows a
+   signed-out forge past the day's one is still refused by the gate on a road that does not pass through the draft's
+   Actions (your (a4) test or one named case).
+
+(3) Then run, and push ONE commit with the pictures and your full report: the words of (a2), (a4)'s note, and (w9) to
+   (w12) quoted as printed, old beside new, for my reading whole before they join (words are not fast track); unit
+   reds against the base 6c4ca7d7, by name; CHOICES MADE, FOR STRIKING.
+
+Say in your next line that you hold this ruling.

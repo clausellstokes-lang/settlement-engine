@@ -1,0 +1,24 @@
+ORDER BY MESSAGE TO CURES LOOK 3, AS SENT at 11:18 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 3, 11:19 UTC on 2026-12-16. THE OWNER HAS SPOKEN: "One
+roll per anonymous per day. Not two rerolls. If they want more they need to make an account." And on signed-out
+Create: "since anonymous no longer says forge a town they don't know they were limited to a town unless they were
+observant." These change your words unit. Build it in the same push as (w9) to (w12):
+(a1) ONE FORGE A DAY WITHOUT AN ACCOUNT. lib/anonGenCounter.js: the re-forges' daily cap becomes 0, so the day's whole
+   allowance is the one forge and anonAtCap is true after it. The gate, the increments and the sample fork's exemption
+   are otherwise unchanged. Red first: a signed-out visitor's second forge of the day is refused, whether it comes
+   through Forge again or through Start over then the first screen.
+(a2) (w1) BECOMES: "No account needed: {n} {town|towns} a day, kept in this browser." {n} is still the counter's own
+   cap, never typed; the nouns are two registry forms.
+(a3) (w2)'s line and its keys go: it can no longer be shown. (w8) is WITHDRAWN: with one forge there is no count left
+   to overstate.
+(a4) THE DRAFT'S "FORGE AGAIN" FOR A SIGNED-OUT VISITOR, after the day's forge: the Actions line reads "Sign in to
+   forge again" and opens the house's sign-in pop-up; its (?) note reads "One forge a day without an account." A
+   signed-in visitor's line and note are as they are. (w11)'s refusal stays as ordered, for any road that still
+   reaches the gate.
+(a5) GenerateWizard.jsx's comment that counts "one generation and two rerolls" is brought true.
+(w9), (w10) and (w12) stand as ordered. Every line old and new, each pin moved with its line and listed, pictures of
+the fresh screen, the cap and the signed-out draft's Actions at 1440 and 390, one push. Say in your next line that you
+hold this message.
