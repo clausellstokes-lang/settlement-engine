@@ -82,6 +82,30 @@ Run by name on the merged tree: the guard 8 of 8; the 33 Guide test files and th
 same on a clean worktree at 828f1782 (the About pages' words, not mine), the last three red on my base: TO FIX
 AFTERWARDS.
 
+## Create's controls by state, and the index's width (the chair's message of 09:30 UTC)
+Read in the merged tree's code: signed out, Create's first screen prints the one size and the hero's button "Forge a
+town" (`HomeHero.jsx`, `hero.v2.ctaTemplate` "Forge a {tier}" with the town); signed in, every size, its "Forge a
+<size>", and "Designer mode" beside it (`WizardEmptyState.jsx`), which opens the form with its "Basic" and
+"Advanced" switch (`ChangeModeBar.jsx`), "Size", "Trade route", "Terrain" and "Forge a settlement". No step names a
+control no state prints; nothing to stop. Old beside new:
+- step 1: Open "Create" and choose "Basic" or "Advanced". / to: Open "Create" and press "Forge a town". Without an
+  account, every settlement is a Town. (the old step 2's limit joined to it)
+- step 2: Choose a "Size". Without an account, every settlement is a Town. / to: Signed in, choose any size first, or
+  press "Designer mode" to set the details yourself.
+- steps 3 and 4: Choose a "Trade route" and a "Terrain". / Press "Forge a settlement". / to one step: In the designer,
+  choose a "Size", a "Trade route" and a "Terrain", then press "Forge a settlement".
+- Shape a settlement, its first paragraph: In "Advanced", the "Priorities" ... / to: Signed in, press "Designer mode"
+  on "Create", then "Advanced". There the "Priorities" ...
+- The guard: "Basic" leaves its registry (no longer quoted); "Advanced" now names the form's switch
+  (`ChangeModeBar.jsx`); "Designer mode" added; "Forge a town" added as a word built from a template (the template
+  printed by `src/copy/en.js`, its fill the signed-out size, read from `ANON_SIZES` by a case of its own); plant (the
+  fill "city") red 2 of 9, taken out, sha256 equal; 9 of 9.
+- Pin moved: `tests/components/howToInversion.test.jsx`, the first step's anchor "and choose" to "and press" (red
+  first).
+- THE LOOK: the index's rows were a grid of 11rem and a column the second line left empty; each row is now its link
+  alone across the measure (`src/styles/guidePage.css`, the Guide's own sheet), one line each at 1,440 (552 px) and at
+  390 (350 px). `tests/design/siteGrammarSheet.test.js` green.
+
 ## For the chair
 - HELD rows 34, 98 and 111: ruled by message, and built as ruled (34: the price read from `SINGLE_DOSSIER_PRICE`; 98:
   one sentence first, "Share" quoted, then the panel's sentences word for word; 111: the quotation marks alone).
