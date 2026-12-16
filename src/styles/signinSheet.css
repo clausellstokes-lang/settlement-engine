@@ -99,3 +99,18 @@
    already sets the panel's margins (it is the dialog's frame), so the root's page padding is zeroed there, at the
    desk and on a phone */
 .sg.sg-signin-modal { padding: 0; }
+
+/* ================================================================== CURES LOOK 5 (unit (l), the owner's word of 2026-12-16,
+   "the phone set your password also needs to be redesigned" / "and confirm email"). THE THREE PAGES A MAIL LEADS TO (New
+   password, Verify email, Email confirmed) take the page not found's look; every rule is under `.sg-signin-sheet`, which
+   SignInSheet alone draws and no form of the pop-up does, so the pop-up does not move. One-message pages: their words and
+   their buttons stand together in the centre, each button at its own width. */
+/* the head room: the reading sheet's own, as the page not found has it (the pop-up's first-screen rule above, padding-top
+   0, does not hold here); a phone keeps the wash's own first line */
+@media (min-width: 601px) { .sg .sg-sheet.sg-signin-sheet.sg-signin-sheet { padding-top: var(--space-8); } }
+/* a field is an underline (siteGrammar.css, unit (22) item 2): one rule beneath, no box and no ground; its size, its press
+   area and its focus outline kept */
+.sg .sg-signin-sheet .sg-signin-input { border: 0; border-bottom: 1px solid var(--oc-btn-border); background: transparent; padding-left: 0; }
+/* the actions: centred together, each at its own width, at the desk and on a phone (where the grammar stretches them) */
+.sg .sg-signin-sheet .sg-actions { justify-content: center; margin-top: var(--space-2); }
+@media (max-width: 600px) { .sg .sg-signin-sheet .sg-actions { align-items: center; } }

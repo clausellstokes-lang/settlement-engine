@@ -35,7 +35,8 @@ import { viewToPath } from '../../lib/routes.js';
 import { supabase, isConfigured, hasActiveRecoveryFlow, consumeRecoveryFlow } from '../../lib/supabase.js';
 import { t } from '../../copy/index.js';
 import { FooterLink } from './authUI.jsx';
-import { SheetInput as Input, SheetButton, SheetAlert as Alert } from './sheetControls.jsx';
+import { SheetInput as Input, SheetAlert as Alert } from './sheetControls.jsx';
+import Button from '../primitives/Button.jsx';
 import SignInSheet from './SignInSheet.jsx';
 import { notePasswordSet } from './passwordSetNotice.js';
 
@@ -126,8 +127,10 @@ export default function SetNewPasswordPage() {
 
   return (
     // THE SITE GRAMMAR'S SHEET (SITE-PAGE SIGNIN 5, the plate Sign in took, 2026-12-08): SignInSheet in AuthPageShell's
-    // place, no deck (the plain surface's S14), each control by its twin in sheetControls.jsx (the gold action SheetButton;
-    // the ghost "request a new link" SheetButton's ghost, as AuthPanel pairs it). Words, fields, order, presses as before.
+    // place, no deck (the plain surface's S14). THE NEW LOOK (CURES LOOK 5, unit (l), the owner's word of 2026-12-16): the
+    // fields are underlines and their "Show" a quiet word (SheetInput's `quiet`, which the pop-up never passes); the
+    // actions are the house Button as the page not found has it, each at its own width in the centre (`.sg-actions`):
+    // the gold blot for "Set password", the sepia blot for "request a new link". Words, fields, order, presses as before.
     <SignInSheet
       title={t('auth.setNew.title')}
       footer={
@@ -156,6 +159,7 @@ export default function SetNewPasswordPage() {
             value={password}
             onChange={setPassword}
             onKeyDown={onEnter}
+            quiet
           />
           <Input
             type="password"
@@ -163,10 +167,13 @@ export default function SetNewPasswordPage() {
             value={confirm}
             onChange={setConfirm}
             onKeyDown={onEnter}
+            quiet
           />
-          <SheetButton onClick={handleSubmit} disabled={loading}>
-            {loading ? t('auth.button.working') : t('auth.setNew.submit')}
-          </SheetButton>
+          <p className="sg-actions">
+            <Button variant="primary" size="lg" onClick={handleSubmit} disabled={loading}>
+              {loading ? t('auth.button.working') : t('auth.setNew.submit')}
+            </Button>
+          </p>
         </div>
       )}
 
@@ -179,9 +186,11 @@ export default function SetNewPasswordPage() {
           <p className="sg-signin-prose">
             {t('auth.setNew.requestProse')}
           </p>
-          <SheetButton variant="ghost" onClick={() => navigate('reset-password')}>
-            {t('auth.setNew.requestLink')}
-          </SheetButton>
+          <p className="sg-actions">
+            <Button variant="secondary" size="lg" onClick={() => navigate('reset-password')}>
+              {t('auth.setNew.requestLink')}
+            </Button>
+          </p>
         </div>
       )}
     </SignInSheet>

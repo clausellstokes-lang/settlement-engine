@@ -231,7 +231,8 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
     const page = <div className="lk-page"><Heads n={3} /></div>;
-    const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onExport: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
+    // RE-AIMED (CURES LOOK 4, unit (k)): the action handed is Share (was Export, now hidden while exports wait for launch)
+    const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onShare: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
     expect(withActions.querySelectorAll('nav.lk-sl-list, select').length).toBe(0);
     expect(withActions.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'the rail and the row').toBe(2);
     cleanup();
@@ -323,7 +324,8 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
   test('R5 · IN THE RAIL (LOOK FRAME 6, unit R1): the row holds one control "Actions" at its right where actions stand, and "Jump to" at its left', async () => {
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
-    const { container } = await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onExport: () => {} }} settlement={{ name: 'Dunham' }}><div className="lk-page"><Heads n={4} /></div></Rail>);
+    // RE-AIMED (CURES LOOK 4, unit (k)): the action handed is Share (was Export, now hidden while exports wait for launch)
+    const { container } = await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onShare: () => {} }} settlement={{ name: 'Dunham' }}><div className="lk-page"><Heads n={4} /></div></Rail>);
     const row = container.querySelector('.lk-sl-jump');
     expect(row.querySelector('.lk-sl-jump__label').textContent).toBe(JUMP_LABEL);
     expect(row.lastElementChild.matches('details') && row.lastElementChild.querySelector('summary').textContent).toBe('Actions');

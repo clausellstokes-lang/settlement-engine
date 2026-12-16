@@ -60,11 +60,13 @@ function device(stored = null) {
 const Page = ({ n }) => <div className="lk-page">{Array.from({ length: n }, (_, i) => <section key={i}><SectionHead id={`bm-head-${i}`}>{`Head ${'abcdef'[i]}`}</SectionHead></section>)}</div>;
 /** The rail in the dossier's card (its border 1px, as the card's sheet draws it), as the maker's page hands it or a reader's page does;
  * `bar`: the dossier's dark bar pinned above the frame at the header's foot (41), carrying the one hook (organic/DossierBar.jsx). */
+// RE-AIMED (CURES LOOK 4, unit (k)): the owner's page is handed Share too, a line that stands while Export and Edit wait for launch
+// (hidden now); was Export and Edit alone.
 const inCard = ({ owner = true, n = 5, bar = false } = {}) => (
   <div className="lk-dossier-card" style={{ borderTopWidth: '1px', borderLeftWidth: '1px', borderStyle: 'solid' }}>
     {bar && <div data-dark-bar="" style={{ position: 'sticky', top: '41px' }} />}
     <DossierRail name="Hand" settlement={{ name: 'Dunham', tier: 'town', population: 2400, config: {} }}
-      save={owner ? { id: 'bm-save', name: 'Dunham', aiData: {} } : null} handlers={owner ? { onExport: vi.fn(), onEdit: vi.fn() } : null}><Page n={n} /></DossierRail>
+      save={owner ? { id: 'bm-save', name: 'Dunham', aiData: {} } : null} handlers={owner ? { onExport: vi.fn(), onEdit: vi.fn(), onShare: vi.fn() } : null}><Page n={n} /></DossierRail>
   </div>
 );
 async function mount(el) {
