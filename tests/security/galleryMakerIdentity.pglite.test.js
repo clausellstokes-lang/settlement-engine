@@ -322,8 +322,10 @@ describe('(224) "From the maker", paged', () => {
     for (const [i, voters] of [[3, 2], [7, 1], [11, 6], [20, 1]]) for (let v = 0; v < voters; v += 1) await gq('insert into public.gallery_votes (settlement_id, user_id) values ($1, $2)', [sid(i), VOTER(v)]);
     await mk(100, { isPublic: false }); // unlisted
     await mk(101, { isPublic: false, link: 'fm-link-101' }); // a players' link alone
-    await mk(102); await gq('update public.settlements set admin_deleted_at = now() where id = $1', [sid(102)]); // taken down
-    await mk(103, { isPublic: false }); await gq('update public.settlements set moderation_banned_at = now() where id = $1', [sid(103)]); // banned
+    // each in the product's own order: shared first, then taken down or banned by the write the admin's own road makes
+    // (053's take-down: the flag and unpublished; 171's ban: the flag, unpublished and no link)
+    await mk(102); await gq('update public.settlements set admin_deleted_at = now(), is_public = false where id = $1', [sid(102)]); // taken down
+    await mk(103); await gq("update public.settlements set moderation_banned_at = now(), is_public = false, is_featured = false, is_curated = false, unlisted_slug = null, visibility = 'public' where id = $1", [sid(103)]); // banned
     await mk(104, { owner: OTHER_MAKER, views: 999 }); // another maker's
   }, PGLITE_BOOT_TIMEOUT_MS);
 
