@@ -164,48 +164,40 @@ Public is `is_public`; Private link is not Public with `unlisted_slug`; not shar
 
 ## RESUME PLAN (a successor on another account starts here alone)
 
-1. Fetch `lane/share-model-2026-12-16` (its tip is this push's merge) and the record; read COMMON (twentieth and twenty-first),
-   the seating message in `seats/`, this file, `WORD-TABLE.md`, and the chair's entries naming SHARE MODEL newer than 13:18 UTC.
-   Your messages go to the chair's session alone. Run `shareOneWay` by name once to confirm the tree (105 of 105 with the four
-   named above).
-2. S2, in this order, each step pushed with this plan current:
-   (a) BUILT by SHARE MODEL 2 at `d53dc31412f4` (above). THE WORDS COMMIT FIRST, its sha to the chair, read whole by it before the rest joins. Every displayed apostrophe is
-       U+2019 (write the character itself). The words are `WORD-TABLE.md` as offered, EXCEPT what the chair changed at 13:18 UTC:
-       - row 17: "Can’t share yet: {count} consistency {issues} to resolve: {details}";
-       - row 20: "Share the AI-narrated version" (row 21's lead "instead of the settlement as simulated." stays with it);
-       - row 10: first sentence GONE; the second becomes "Your email stays private."; the third (the event chronicle) KEPT;
-       - row 12: GONE (the bar's line says it);
-       - row 18: "The page will show your AI-narrated dossier. Readers see the narrated prose; DM-private content (secrets,
-         hooks, notes) is still removed.";
-       - row 19: "The page shows the settlement as simulated. Your AI {kinds} prose stays private and is not included.";
-       - row 21: "instead of the settlement as simulated. Readers see your narrated prose; DM-private content is removed
-         unless you enable the option below." (its last sentence GONE);
-       - rows 22, 23, 38, 44, 48, 56: KEPT word for word;
-       - row 35: first sentence GONE; second "It stays the same until you make a new link, and it shows the settlement as it
-         changes."; third GONE; fourth KEPT word for word;
-       - row 40: "Live: the Gallery page follows every save." / "Snapshot: the Gallery page shows the last copy taken.";
-       - the Actions hint "Change how it’s shared, or stop sharing."; row 43 "Choose what’s hidden".
-       NOT YOURS: rows 58 to 60 (the Guide, `HowToUse.jsx`): STRICT I 1 builds them; do not touch that file.
-       YOURS: rows 61 and 62 (the Gallery's sidebar and card) and 63 and 64 (the Account's shares, "Private link", "End the
-       private link to {name}?", the same label for maps' links).
-       A sentence and its pinning test move in one commit (N-96 (c)).
-   (b) BUILT by SHARE MODEL 2 at `9efff2d5b7c7` (above). The panel: three choices (Public, Private link, Stop sharing only while shared), the ruled notes on a switch, the apply
-       button ("Share", "Save", "Switch to Public", "Switch to private link", "Stop sharing"), the Summary (plain text, 160,
-       counted as typed, stops at its limit) and the Description (today's editor, 4,000). Under Public only: title, Summary,
-       Description, cover image and its description, tags, Reveal DM-private content, Allow import, per-member visibility,
-       Snapshot or Live. Under Private link only: Copy link, "New link", Update open pages live. Under both: the narrated switch
-       and "Hidden from readers" with its "Choose what’s hidden". Only the chosen option's controls are drawn. Writes:
-       Public by `publish_settlement`; Private link by `share_settlement_unlisted` (it ends Public itself); Stop sharing by
-       `stop_sharing_settlement`; never the old remove path (`useGalleryShareControls :: handleRemove` clears the hides, the
-       import switch and the mode: G8, G9). The Summary saved with the other details (`gallery_summary`); read on the card and
-       the page by `get_gallery_summaries`.
-   (c) The look (the chair, 09:56 point 3): the panel on paper of its own, no word on the painting; every field an underline;
-       the chosen option marked by the black blot as Create marks its chosen size; Snapshot or Live two words, the chosen in
-       the black blot; field names in sentence case with their hint lines under them.
-   (d) The Actions line "Edit share" when shared either way (`editModeVerbs.jsx`, `NextActionRail.jsx`, fed by
-       `is_public || unlisted_slug` from `SettlementDetail.jsx`); a just-saved draft's "Share" unchanged.
-   (e) A unit of its own, listed with its pins: the Gallery cards read the Summary (`get_gallery_summaries`), the card's cut
-       from three lines to four; Community's Description page (GALLERY VISITOR 1's, merged) keeps reading the Description.
-   (f) The client's private-link page: a link answered by `get_private_link_target` opens the public page.
-3. The drawing's scratch build (S0) is a reference only: it is not the ruled form.
+SHARE MODEL 2 CLOSED at its context line (COMMON point 11) after S2 (a) and (b). The lane's tip is this push.
 
+1. Fetch `lane/share-model-2026-12-16` by name and the record (`lane/chair-2026-11-08`); read COMMON (twentieth and
+   twenty-first), your seating message, this file, `WORD-TABLE.md`, and the chair's entries naming SHARE MODEL newer than
+   14:15 UTC on 2026-12-16 in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`. Messages go to the chair's
+   session alone. `npm ci`; then run by name `shareSettingsPanel`, `shareSettingsWords`, `gallerySummaryPatch`,
+   `partyLinkShareDialog`, `shareToGalleryReloadSeed`, `shareToGalleryHeldCopy` (all green at this tip). The base's reds are
+   listed above under SHARE MODEL 2; a red not in that list is yours to explain before you build.
+2. OPEN WITH THE CHAIR at this close: its reading of the words commit `d53dc31412f4` and of the panel `9efff2d5b7c7`; its word
+   on choice 7 (four lines not in the table) and on the choices 1 to 16 above. A ruling there is built before (c).
+3. S2, what remains, IN THIS ORDER, each its own commit, pushed by the explicit refspec with this plan current:
+   (c) THE LOOK (the chair's message of 09:56 UTC point 3, as SHARE MODEL 1 recorded it): the panel on paper of its own, no
+       word on the painting; every field an underline; the chosen option marked by the black blot as Create marks its chosen
+       size; Snapshot or Live two words, the chosen in the black blot; field names in sentence case with their hint lines
+       under them. WHERE: `src/components/ShareToGallery.jsx` (`Field` draws the name in capitals today and its `hint`
+       line; `textFieldStyle` is a boxed field; `choices` is the radio group; the Summary's textarea and its count);
+       `src/components/gallery/ManageGallery.jsx` (`GalleryModeToggle` is the `Segmented` primitive today; `GalleryModeRow`).
+       Create's chosen size: `src/components/HomeHero.jsx` (`CHOSEN_INK = 'var(--oc-btn-blotchosen)'`, the kit's chosen
+       blot, `styles/blot.css`). Tests that pin the look: `tests/components/lookPanelsSharePanel.test.jsx` (no fill, no edge
+       on the options and the details body); tests find Snapshot and Live as buttons with `aria-pressed` (keep both).
+       Pictures at 1440 and 390 px from your own build, for the chair (the drawing in `drawing/` is a reference only).
+   (d) THE ACTIONS LINE: "Edit share" with the hint "Change how it’s shared, or stop sharing." when the saved settlement is
+       shared either way (the words stand in `src/copy/shareSettings.js` as `editShare`, `editShareHint`); not shared, "Share"
+       and today's hint; a just-saved draft's "Share" unchanged. WHERE: `src/components/organic/editModeVerbs.jsx` (the act
+       `edit-share`), `src/components/settlement/NextActionRail.jsx` (about line 280), fed by
+       `is_public || unlisted_slug` of the saved entry (`liveSaveEntry` in `src/components/SettlementDetail.jsx`). Do not
+       change `DraftActions.jsx :: SHARE_HINT` (the draft's line). Pinned today by `tests/ui/editModeVerbsInTheBox.test.jsx`.
+   (e) THE SUMMARY ON THE CARD, a unit listed with its pins: the Gallery cards read the Summary by `get_gallery_summaries`
+       (222: `p_slugs text[]`, at most 200 a call, answers `public_slug, gallery_summary` for Public settlements); a lib read
+       beside `fetchPublicGallery` in `src/lib/gallery.js`; the card's cut from three lines to four
+       (`src/components/gallery/GalleryCard.jsx`, `GalleryListCard.jsx`); Community's Description keeps reading the Description.
+   (f) THE PARKED LINK OPENS THE PUBLIC PAGE: on the players' page (`fetchPartyLinkDossier` in `src/lib/gallery.js`, called
+       from `src/hooks/useGalleryPageState.js`), a link that serves no players' page is asked
+       of `get_private_link_target(p_slug)`; a public slug answered opens `/gallery?slug=<that slug>`; nothing answered shows
+       what a settlement no longer shared shows today.
+4. Every displayed apostrophe U+2019. A sentence and its pin move in one commit. A meeting inside tests/security or supabase:
+   STOP and name it. 222 is accepted: change nothing in it.
