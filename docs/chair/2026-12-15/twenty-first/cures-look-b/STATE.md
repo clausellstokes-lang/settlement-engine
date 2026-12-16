@@ -13,9 +13,9 @@ and (24) say; every press does what it does today save where (26) and (24) say.
 | unit | what | state |
 |---|---|---|
 | (26) | Create's first screen signed in: "Forge a town" and "Designer mode" on one row; "Set the details yourself." and the rules between them gone | BUILT `a706b5eb95fea8aa6d1282f23c3595f93087e96b` |
-| (18) | the main button's gold on paper `#AE8222`, today's gold on a painting or the dark | BUILT (this push) |
+| (18) | the main button's gold on paper `#AE8222`, today's gold on a painting or the dark | BUILT `49b3999a642b4e5fe3d0f05b6f916a95ff4a4c44` |
 | (19) | the phone bottom bar's chevron after "Create": its purpose found; kept or gone | KEPT, nothing built (a chair's ruling names it; below) |
-| (20) | the phone's section tabs: a fade at an edge with tabs beyond it | not begun |
+| (20) | the phone's section tabs: a fade at an edge with tabs beyond it | BUILT (this push) |
 | (23) | the phone's actions menu on a settlement's page: 44 px rhythm, the paper laid over the text | not begun |
 | (24) | the cartographer card removed completely; each moment it served met | not begun |
 | (33) | the paper's headroom on first load at the desk, by a settlement page's own room | not begun |
@@ -62,6 +62,18 @@ and the mobile mark SURVIVES (chair ruling)": the bottom bar keeps its chevron. 
 nothing built. Pinned by `tests/components/navFlowArrows.test.jsx`. Whether that ruling still holds now that the
 painted arrow header (which draws no flow mark) has replaced the nav it was given for is the chair's to say.
 
+## UNIT (20)
+
+`src/components/organic/Devices.jsx`, `IndexTabs`: on the live sub-tab row ("Dossier tabs") a layout effect marks the
+row itself, `data-more-start` when tabs lie past its left edge and `data-more-end` when they lie past its right,
+re-read on the row's scroll and its resize (a `ResizeObserver`, or the window's resize where none). Written to the
+row directly: no state, no render. `src/styles/organicDevices.css`, this seat's section at its foot: a marked edge
+fades into the paper over 2.5rem by a mask (one gradient per case, both edges when both are marked); an unmarked edge
+stands sharp. No tab's word, order, role or keyboard order moved. SEEN in the e2e build at 390 on a made town: Summary
+(fits) no fade; Systems at rest the right edge only; scrolled 80 px both; at its end the left only.
+Ran by name the 16 files that read the tabs: 105 of 115 pass; the 10 red are red on the base
+(`rawButtonBaseline` 1, `lookChromeIndexTabs` 3, `dossierPhoneFloorAllViews` 2, `deepCraftKillList` 4).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -72,6 +84,8 @@ painted arrow header (which draws no flow mark) has replaced the nav it was give
 4. (18) the rule lives in the global floor's sheet (`src/styles/a11y.css`, eager), so no ground paints the wrong gold
    before a late sheet arrives.
 5. (19) kept, on the 2026-08-02 chair's ruling (above).
+6. (20) the fade is 2.5rem (40 px) wide, a straight linear mask from full ink to none; it fades the words, the chosen
+   underline and the paper's own ground alike (a mask, never a painted strip, so it reads as the paper on any ground).
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -100,6 +114,8 @@ painted arrow header (which draws no flow mark) has replaced the nav it was give
    `sovereigntyLightingContract`, `dossierStateProseProjection`, `espionageDormancyFence`, `generatorGoldenMaster`,
    `voiceMechanics`, `dossierPhoneFloorAllViews`, `dossierProseManifest`, `powerEconomyFreshness`,
    `generationForkCensus`, `siteCoherenceRatchet`. Not this seat's.
+3. Red on the base and on this lane alike, met in (20)'s run: `tests/lint/rawButtonBaseline.test.js` (1),
+   `tests/ui/lookChromeIndexTabs.test.jsx` (3). Not this seat's.
 
 ## RESUME PLAN (for a successor on another account)
 
