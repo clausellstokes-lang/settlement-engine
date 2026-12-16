@@ -13,6 +13,10 @@
  *   (5) what a press and a key do: a group's press opens its first tab, a tab's press opens it, an arrow moves to the next.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
+// CURES LOOK 2, unit (29) (the chair's ruling of 04:03 UTC on 2026-12-16): this file needs the War and Faith tabs, so it turns their
+// switches on for its own run (src/config/dossierWorldTabs.js ships both off); nothing else of the file changes.
+vi.mock('../../src/config/dossierWorldTabs.js', async () => (await import('../helpers/worldTabsSwitch.jsx')).SWITCHES_MODULE);
+import { worldTabsHiddenCase } from '../helpers/worldTabsSwitch.jsx';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const mocks = vi.hoisted(() => ({
@@ -37,6 +41,10 @@ function installMatchMedia(matches) {
 }
 async function loadOutput() {
   vi.resetModules();
+  // The veil's module evaluated whole before the page mounts (CURES REDS 2, unit 4): the World group's press loads several
+  // lazy tabs at once, and under the unit runner a second import of a module still evaluating for the first reads its
+  // exports half made (`VEIL_MODES` undefined in ManageGallery.jsx). A bundle evaluates it once; so does this harness now.
+  await import('../../src/domain/display/galleryVeil.js');
   return (await import('../../src/components/OutputContainer.jsx')).default;
 }
 const crisisTown = () => generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] }, null, { seed: 'crisis-tab-pair', customContent: {} });
@@ -141,3 +149,6 @@ describe.each(FACES)('the index of tabs on $name', (face) => {
     await panel('resources');
   });
 });
+
+// CURES LOOK 2, unit (29): with its two switches off, a settlement's page registers neither the War nor the Faith tab.
+test('with the War and Faith switches off, the page registers neither tab (CURES LOOK 2, unit (29))', () => worldTabsHiddenCase());

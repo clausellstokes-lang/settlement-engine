@@ -377,10 +377,12 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       });
     }
     await expect(page.locator('aside.lk-dr')).toHaveCount(1);
-    /** Create's dark bar, found by its sticky box (it draws no "Back" since DRAFT ACTIONS 8's S4: never by the hook the cure adds), and the card. */
+    /** Create's dark bar and the card. RE-AIMED BY CURES REDS 1 (X-7 point 2 (k), the precedent; the one merge's merge 3: the bar
+     * stands in flow, the ground's form by the owner's word, and is no longer sticky): the bar is found by its hook `[data-dark-bar]`
+     * in the sheet's place, as this file's 390 case finds it since DRAFT ACTIONS 8. */
     const read = () => page.evaluate(() => {
       const box = (el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width }; };
-      const bar = [...document.querySelectorAll('.lk-sheet-place > div')].find((d) => getComputedStyle(d).position === 'sticky') ?? null;
+      const bar = document.querySelector('.lk-sheet-place [data-dark-bar]');
       return { bar: bar ? box(bar) : null, card: box(document.querySelector('.lk-dossier-card')), aside: box(document.querySelector('aside.lk-dr')), column: box(document.querySelector('.lk-sl-column')) };
     });
     const faults = [];

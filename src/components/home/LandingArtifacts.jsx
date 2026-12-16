@@ -34,6 +34,7 @@
 // (measured: the forge button's Hammer cost +324 B against a sub-100 B margin).
 // That rule still holds for anyone tempted to add one; the icons-off gate is
 // now the first reason not to, and this cost is the second.
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import { tx } from '../../copy/index.js';
@@ -231,7 +232,9 @@ export function MiniDossierCard({ onNavigate }) {
           </span>
           <span style={{ display: 'inline-flex', gap: SP.sm, alignItems: 'center' }}>
             <StateLabel kind="draft" />
-            <span style={squareLabel}>{tl('brief.population', { n: town.population })}</span>
+            {/* The population is the kit's capitals label, never a box (LOOK SITE 4, find (b); its form restored over the merge's
+                square label by CURES REDS 2); its words are unchanged. */}
+            <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{tl('brief.population', { n: town.population })}</span>
           </span>
         </div>
         <div style={{ display: 'flex', gap: 2, marginTop: SP.md, borderBottom: `1px solid ${BORDER}` }}>

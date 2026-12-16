@@ -6,6 +6,7 @@
  * organic.css under .oc-* classes reading the var(--oc-*) tokens, so a component
  * carries no raw colours/sizes and field mode is a single class swap upstream.
  */
+import '../../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURES REDS 2, unit 6)
 
 /**
  * Surface — the organic root. Establishes the role vars and, when field, swaps the

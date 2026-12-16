@@ -6,6 +6,7 @@
  * its own surface, not a mode listed here.
  */
 
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { GOLD, GOLD_BG, INK, MUTED, SECOND, BORDER2, CARD, serif_, SP, FS, ELEV } from '../theme.js';
 import { backgroundImageUrl, MODE_BACKGROUNDS } from '../../config/pageBackgrounds.js';
 

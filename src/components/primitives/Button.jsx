@@ -2,9 +2,9 @@ import { Children, isValidElement } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useIconsOn } from './IconsContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { chromeFontSize, PRESSED_FLOOR } from '../../design/proseScale.js';
 import {
-  AMBER, AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG, FS,
+  AMBER, AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG,
   GOLD, GOLD_SOFT, GOLD_TXT, GREEN, GREEN_BG, INK, RED, RED_BG, R, SECOND, SP,
   SLATE, SLATE_BG, SLATE_DEEP, sans, swatch, launchSkin,
 } from '../theme.js';
@@ -145,10 +145,12 @@ const ownLook = (className, style) => className !== ''
 // A caller's style that draws a ground or an edge at both sides (LINK REACH 1): the control is a box, not words. A rule
 // above or below alone (a chosen view's underline) is not a box.
 const shown = (v) => v !== undefined && v !== 0 && v !== '0' && !/^(none|0|0px)$|transparent/.test(String(v).trim());
-const boxedBy = (style) => !!style && (Object.keys(style).some((k) => /^background/.test(k))
+const boxedBy = (style) => !!style && (Object.entries(style).some(([k, v]) => /^background/.test(k) && shown(v))
   || shown(style.border) || (shown(style.borderLeft) && shown(style.borderRight)));
-// Words: a child that is text holding a letter (a mark such as "?" or a figure alone is not words).
-const saysWords = (children) => Children.toArray(children).some((c) => (typeof c === 'string' || typeof c === 'number') && /[A-Za-z]/.test(String(c)));
+// Words: a child that is text holding a letter, or an element whose own children are (a mark such as "?" or a figure alone
+// is not words).
+const saysWords = (children) => Children.toArray(children).some((c) => ((typeof c === 'string' || typeof c === 'number')
+  ? /[A-Za-z]/.test(String(c)) : isValidElement(c) && typeof c.type === 'string' && saysWords(/** @type {any} */ (c.props).children)));
 // THE LATE SHEET (the chair's ruling on the cost, option (d)): the shapes and the rules that draw a blot are asked for
 // when the page's script starts, by this module itself, and never block the first paint. Where it never arrives the
 // plain box stays: the fallback, not an error.
@@ -174,9 +176,11 @@ function carriesLaunchPill(children) {
 // `fontSize:` in the style below — the only place the viewport flag is bound.
 const SIZES = {
   // phone-floor: floored at the read below.
-  sm: { fontSize: FS.xs, padding: `${SP.xs}px ${SP.sm}px`, icon: 12, minHeight: 32 },
-  md: { fontSize: FS.sm, padding: `${SP.sm}px ${SP.md}px`, icon: 14, minHeight: 40 },
-  lg: { fontSize: FS.md, padding: `${SP.md}px ${SP.lg}px`, icon: 16, minHeight: 44 },
+  // THE WORDS' FLOOR (CURES LOOK 1, unit (12); the chair's ruling: a word that is pressed stands at 14 px or more, at 1440 and
+  // at 390): each size's words at 14 (they stood at 11, 12 and 13).
+  sm: { fontSize: PRESSED_FLOOR, padding: `${SP.xs}px ${SP.sm}px`, icon: 12, minHeight: 32 },
+  md: { fontSize: PRESSED_FLOOR, padding: `${SP.sm}px ${SP.md}px`, icon: 14, minHeight: 40 },
+  lg: { fontSize: PRESSED_FLOOR, padding: `${SP.md}px ${SP.lg}px`, icon: 16, minHeight: 44 },
 };
 
 export default function Button({

@@ -7,6 +7,10 @@
  * The ruling: the thirteenth chair's 127-2 (2026-11-30). Its twin for the players' page: cultureTrueGrid.players.test.jsx.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
+// CURES LOOK 2, unit (29) (the chair's ruling of 04:03 UTC on 2026-12-16): this file needs the War and Faith tabs, so it turns their
+// switches on for its own run (src/config/dossierWorldTabs.js ships both off); nothing else of the file changes.
+vi.mock('../../src/config/dossierWorldTabs.js', async () => (await import('../helpers/worldTabsSwitch.jsx')).SWITCHES_MODULE);
+import { worldTabsHiddenCase } from '../helpers/worldTabsSwitch.jsx';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { storeFor, walkDossier } from './pageCensusWalk.shared.mjs';
 import { ALLOWANCES, ALLOWANCE_CEILING, ARM_B_ROWS as ROWS, ARM_B_WORD_RE, GRID, judgePage, printLinesOf, rowConfig, splitFaithViews, warFaithDeskVariants } from './cultureTrueGrid.shared.mjs';
@@ -84,3 +88,6 @@ describe('127 arm B, the owner\'s page: no frozen word prints in the grid (a cul
     expect(ALLOWANCES.filter((a) => a.pages.includes('owner') && !used.has(a.id)).map((a) => a.id)).toEqual([]);
   });
 });
+
+// CURES LOOK 2, unit (29): with its two switches off, a settlement's page registers neither the War nor the Faith tab.
+test('with the War and Faith switches off, the page registers neither tab (CURES LOOK 2, unit (29))', () => worldTabsHiddenCase((town) => { mocks.store = storeFor(town, vi.fn); }));

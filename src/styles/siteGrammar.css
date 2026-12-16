@@ -273,3 +273,19 @@
 /* ------------------------------------------------------------------ rhythm --------- */
 .sg .sg-block { margin: 0 0 var(--space-8); }
 .sg .sg-block:last-child { margin-bottom: 0; }
+
+/* ------------------------------------------------------------------ CURES LOOK 1 --- */
+/* THE WORDS' FLOOR (unit (12); the twenty-first chair's ruling: a word that is pressed stands at 14 px or more, at 1440 and at
+   390). A filter's heading is pressed (it opens its fold): at a phone it keeps the desk's 14 px, where the label voice above
+   sets 12. */
+@media (max-width: 600px) {
+  .sg .sg-filters summary { font-size: 14px; }
+}
+/* A FIELD IS AN UNDERLINE (unit (22) item 2; the chair's ruling of 02:54 UTC on 2026-12-16): a text field or a select that drew
+   a box on four sides draws one rule beneath, as the dossier's own "Search this dossier" and "Jump to" do; no box and no white
+   ground; its words, its size, its press area (44 px) and its focus outline (above) kept; the rule the boundary's own 3:1 ink.
+   The grammar's select, the Gallery's search and the Compendium's search. (The doubled class outranks each page's own sheet,
+   whichever loads last.) */
+.sg.sg .sg-field select, .sg.sg .gx-input, .sg.sg .cx-search {
+  border: 0; border-bottom: 1px solid var(--oc-btn-border); background-color: transparent; padding-left: 0;
+}

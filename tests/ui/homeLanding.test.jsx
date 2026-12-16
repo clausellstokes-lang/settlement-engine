@@ -126,6 +126,10 @@ describe('HomeLanding — scrollable landing', () => {
       const pills = screen.getAllByText(pill).filter((el) => el.closest('[aria-hidden="true"]'));
       expect(pills, `waypoint pill missing: ${pill}`).toHaveLength(1);
     }
+    // The strict pass, unit A, row D2: the Realm's door's mark is heard, not hidden with the road's marker.
+    const realmMarks = document.querySelectorAll('#realm [data-under-development-mark]');
+    expect(realmMarks.length).toBeGreaterThan(0);
+    for (const mark of realmMarks) expect(mark.closest('[aria-hidden="true"]')).toBeNull();
     expect(screen.queryByText('The voice')).toBeNull();
     expect(screen.queryByText('The commons')).toBeNull();
     // anchored: the loop immediately above asserts all FIVE surviving pills are present,
@@ -463,7 +467,7 @@ describe('HomeLanding — scrollable landing', () => {
     galleryRows.items = [
       { slug: 'ashford-9f2',    name: 'Ashford-on-Vell', tier: 'town',    population: 1840, netVotes: 12, imageUrl: '' },
       { slug: 'harrowgate-3a1', name: 'Harrowgate',      tier: 'city',    population: 9200, netVotes: 7,  imageUrl: '' },
-      { slug: 'pellmoor-77c',   name: 'Pellmoor',        tier: 'village', population: 610,  netVotes: 3,  imageUrl: '' },
+      { slug: 'pellmoor-77c',   name: 'Pellmoor',        tier: 'village', population: 610,  netVotes: 1,  imageUrl: '' },
     ];
     renderLanding();
     await screen.findByText(landing.commons.h2);
@@ -473,7 +477,15 @@ describe('HomeLanding — scrollable landing', () => {
     }
     // Each real row carries its vote count (registry copy) and a REAL route out.
     expect(screen.getByText(tl('commons.votes', { n: 12 }))).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: landing.commons.open })).toHaveLength(3);
+    // The strict pass, unit A: one vote reads as the Gallery prints it (row E5); the figure carries its
+    // label (row E6); each row's button names its row (row E7).
+    expect(screen.getByText('1 vote')).toBeTruthy();
+    expect(screen.queryByText('1 votes')).toBeNull();
+    expect(screen.getByText('Population 1,840')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /^Open / })).toHaveLength(3);
+    for (const row of galleryRows.items) {
+      expect(screen.getByRole('button', { name: `Open ${row.name}` })).toBeTruthy();
+    }
     // ...and the curated trio yields to them: the samples are the FALLBACK, not a
     // permanent strip. (queryByRole returns null, so this negative carries its own
     // liveness — the three row names above are asserted present on the same render.)
@@ -644,7 +656,12 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
     expect(offenders).toEqual([]);
   });
   // The base's own values (6fbd84e61), as the landing lane measured them at 1440 by 900 (SITE-PAGE LANDING 6, unit 1).
-  test("desk: the closer's tier cards and its marker are the base's drawing", async () => {
+  // RE-AIMED (CURES REDS 2, the chair's ruling of 02:56 UTC on 2026-12-16, for its signature): the owner's order of
+  // 2026-12-14 (LOOK SITE 1 unit 4) is newer than his veto of 2026-12-09, which struck the paper plates on the closer and
+  // kept no shadow or rounded corner for their own sake. Was: the dot's shadow `0 1px 3px rgba(27,20,8,0.08)`, the label's
+  // corner 999px, each card's corner 8px. Now: the dot round without its shadow; no rounded box and no shadow; and still
+  // no paper plate on the closer (the cards' own translucent grounds and edges).
+  test("desk: the closer's tier cards and its marker: the base's drawing, round points without shadow, no rounded box", async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     const closer = container.querySelector('#closer');
@@ -652,13 +669,13 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
     expect(segment.style.background).toBe('linear-gradient(rgba(244, 234, 208, 0), rgba(244, 234, 208, 0.55))');
     expect(dot.style.border).toBe('2px solid rgba(251, 245, 230, 0.9)');
     expect(dot.style.borderRadius).toBe('999px');
-    expect(dot.style.boxShadow).toBe('0 1px 3px rgba(27,20,8,0.08)');
+    expect(dot.style.boxShadow || 'none', 'the road\'s point without its shadow').toBe('none');
     const pill = row.firstElementChild;
     expect(pill.textContent).toBe(tl('closer.waypoint'));
     expect(pill.style.color).toBe('rgba(244, 234, 208, 0.85)');
     expect(pill.style.background).toBe('transparent');
     expect(pill.style.border).toBe('1px solid rgba(244, 234, 208, 0.35)');
-    expect(pill.style.borderRadius).toBe('999px');
+    expect(['', '0', '0px'], 'the label is no rounded box').toContain(pill.style.borderRadius);
     // The strict pass (ruled lines 37 to 39): only Wanderer carries a word beside its name ("Free"); Cartographer's
     // "Premium" and Surveyor's "AI" are gone. Was: a badge on each of the three.
     const CARDS = {
@@ -675,7 +692,8 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
       const want = CARDS[name.textContent];
       expect(card.style.background, name.textContent).toBe(want.bg);
       expect(card.style.border, name.textContent).toBe(want.edge);
-      expect(card.style.borderRadius, name.textContent).toBe('8px');
+      expect(['', '0', '0px'], `${name.textContent}: no rounded box`).toContain(card.style.borderRadius);
+      expect(card.style.boxShadow || 'none', `${name.textContent}: no shadow`).toBe('none');
       expect(name.style.color, name.textContent).toBe('rgb(251, 245, 230)');
       if (want.badge) expect(head.children[1].firstElementChild.lastElementChild.style.color, name.textContent).toBe(want.badge);
       else expect(head.children, name.textContent).toHaveLength(1);
