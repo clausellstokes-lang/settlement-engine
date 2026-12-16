@@ -36,8 +36,13 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
 - R1b CHANGED by the owner's word of about 09:34 UTC ("The maker can pin any comments their document:"), the chair's message
   of 09:35 UTC: the maker pins ANY live comment or reply shown on their settlement, one at a time across both; a pinned reply
   comes first in both orders headed by the name it answers as the page shows it ("A DM" where it shows none) and keeps its
-  place in its thread. IN WORK: its cases pushed RED first (5 red: the pinned reply, its "A DM" head, one pin across both, a
-  hidden or removed pinned reply never shown pinned, the reader's new column); the build follows. Draft word for R2, held:
+  place in its thread. BUILT at `6df1e2b30`: its cases pushed RED first at `31595f936` (5 red: the pinned reply, its "A DM"
+  head, one pin across both, a hidden or removed pinned reply never shown pinned, the reader's new column; the client's 1
+  red), then the build: the pin takes any live comment or reply shown on the settlement (the top-only check is gone); the
+  first page is headed by a pinned reply's own row (`is_pinned`, and `answering_label`: the answered one's name as the page
+  shows it, "A DM" for a tombstone or no name), the same reply unmarked in its thread. 74 of 74, client 7 of 7. PLANTS: 7
+  new, each red; the R1b plants rerun (one re-aimed), red but the known double-held pair, which red planted together; 221's
+  sha256 `c0b50f06cd3cf548e48c77d392c16376f9a8dd2188c81ab5db0c348b45fe0b43` equal after every plant. Draft word for R2, held:
   "Reply to {name}" above a pinned reply.
 - R2, THE PAGE HALF: NOT BEGUN. It waits on GALLERY VISITOR 1's Community tab: the chair sends the commit to merge by
   message. Its visible lines are drafted and sent to the chair BEFORE they are built.
@@ -113,7 +118,8 @@ R1b (16 to 24):
     uuid)`, its order REQUIRED so a one-argument call always means the default.
 17. Until R2, today's page (`fetchGalleryComments`) asks for "newest" and so shows its first 20 top comments with their first
     20 replies each (before R1b, 100 with every reply); R2 adds "Show more comments" and "Show more replies".
-18. The pin is a column on the comment (`pinned_at`), one a settlement by a unique index, top-level only by a check. A pinned
+18. The pin is a column on the comment (`pinned_at`), one a settlement by a unique index (top-level only until the owner's
+    word of 09:34 UTC; the check is gone). A pinned
     comment that is hidden keeps its pin unshown and is shown pinned again if the hide is lifted; one its author removes is
     never shown. Pin and unpin refuse with the comment's own "Comment is not available"; no rate limit (the maker alone).
 19. Unpinning a comment that is not pinned does nothing and refuses nothing (the maker's own settlement).
@@ -124,6 +130,8 @@ R1b (16 to 24):
 22. A tombstone carries no likes (0), as 218's read gives it none, so it sorts as 0 in "top".
 23. The reply count is of the replies that stand (none under a removed comment), as the page shows them.
 24. A replies' page takes a top comment's id only; given a reply's id it is empty.
+25. A pinned reply is the page's head row ONLY on the first page and in addition to its thread's row; only the head row says
+    `is_pinned`. A pinned reply whose answered comment is a tombstone is headed "A DM".
 R1:
 
 1. The notices stand in their own table, read only through their own functions, not inside the site's messages; R2 shows
@@ -157,7 +165,7 @@ R1:
 ## WORDS A VISITOR WILL READ
 
 None added or changed in R1 or R1b. DRAFTED FOR R2 (the chair's list of 09:25 UTC, held to its ruling): "Top", "Newest",
-"Pinned", "Pin", "Unpin", "Show more comments", "Show more replies".
+"Pinned", "Pin", "Unpin", "Show more comments", "Show more replies", "Reply to {name}" (above a pinned reply).
 
 ## RESUME PLAN (a successor on another account starts here alone)
 
@@ -165,7 +173,7 @@ None added or changed in R1 or R1b. DRAFTED FOR R2 (the chair's list of 09:25 UT
    COMMON-TWENTY-FIRST and this lane's seating message in `docs/chair/2026-12-15/twenty-first/seats/` on the record
    branch `lane/chair-2026-11-08`, then the chair's file for entries naming COMMUNITY REPLIES.
 2. R1 and R1b are done. Re-run `npx vitest run tests/security/galleryCommentReplies.pglite.test.js tests/lib/galleryCommentReplies.test.js`
-   (70 and 7 green) before building on it.
+   (74 and 7 green) before building on it.
 3. R2 waits on the chair's message naming GALLERY VISITOR 1's Community tab commit. Then: merge it; draft every new visible
    line (Reply, the open reply line, the @ list, the MAKER mark, the count, the phone's order, the notices in Messages) and
    send the drafts to the chair BEFORE building; build on the fast track for the look; the comment likes on replies follow
