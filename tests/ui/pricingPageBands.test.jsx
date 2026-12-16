@@ -267,7 +267,12 @@ describe('PricingPage — the five-band drift contract', () => {
     const group = row.closest('tbody').querySelector('tr.sg-group th').textContent;
     expect(group, 'the row stands in the AI group').toBe(tp('band4.areas').ai);
     const cells = [...row.querySelectorAll('td')].map((td) => td.textContent);
-    expect(cells).toEqual([tp('band4.notIncluded'), String(TIERS.cartographer.monthlyCredits)]);
+    // Row 61, RULED (the chair, 04:12 UTC on 2026-12-16): the missing cell shows a hyphen, hidden from a screen reader,
+    // and speaks "Not included" from a visually hidden span; its meaning is unchanged.
+    expect(cells).toEqual([`-${tp('band4.notIncluded')}`, String(TIERS.cartographer.monthlyCredits)]);
+    const missing = row.querySelector('td');
+    expect(missing.querySelector('.pr-none[aria-hidden="true"]').textContent).toBe('-');
+    expect(missing.querySelector('.sg-vh').textContent).toBe(tp('band4.notIncluded'));
     // anchored: the row was found and its cells read live above; no ladder row carries its figure
     expect(ENTITLEMENT_LADDER.flatMap((g) => g.rows).some((r) => r.cartographer === TIERS.cartographer.monthlyCredits),
       'the row is the page\'s, not a ladder row').toBe(false);

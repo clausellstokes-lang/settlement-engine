@@ -67,6 +67,11 @@ function Tick() {
   return <><span className="sg-tick" aria-hidden="true" /><span className="sg-vh">{tp('band4.included')}</span></>;
 }
 
+/** A plan's missing cell: the quiet mark, a hyphen (never a long dash), and its words spoken alone. */
+function NotIncluded() {
+  return <><span className="pr-none" aria-hidden="true">-</span><span className="sg-vh">{tp('band4.notIncluded')}</span></>;
+}
+
 /**
  * One plan's button in the action row (what TierCard drew, unchanged in what it does). `gold`: the one
  * gold action of the page (Subscribe while purchases are open; Start free while they are closed).
@@ -129,7 +134,9 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
     const text = cell(v);
     return (
       <td key={key} className="pr-fig">
-        {text === null ? <Tick /> : text}
+        {/* Row 61, RULED (the chair, 04:12 UTC on 2026-12-16): a plan's missing cell prints no words, only a hyphen in the
+            secondary ink, its meaning "Not included" for a screen reader alone. */}
+        {text === null ? <Tick /> : v === false ? <NotIncluded /> : text}
         {lockedCell(text) && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
       </td>
     );
