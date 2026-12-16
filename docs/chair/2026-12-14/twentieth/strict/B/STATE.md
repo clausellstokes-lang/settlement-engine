@@ -1,4 +1,4 @@
-STRICT B 1 <the held rows built as the chair ruled them at 05:35 UTC; pushed> | lane `lane/strict-b-2026-12-16`, made at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (THE THIRD MERGE, the tip of `lane/fifth-join-2026-12-13`).
+STRICT B 1 CLOSED <by the chair's message of 06:17 UTC: the build `fdeac8dbdf54eb5400b4fcbc3fd3211869bdac0a` goes into the sixth merge as it stands> | lane `lane/strict-b-2026-12-16`, made at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (THE THIRD MERGE, the tip of `lane/fifth-join-2026-12-13`).
 
 # STRICT B 1: STATE
 
@@ -154,6 +154,7 @@ EM-D0c in `BottomSheet.jsx`), which stops `npm run check` on the base.
 1. Read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the seating message in `seats/`, the unit's file and START-STRICT-PASS
    on the record, and the chair's entries after X-9 that name STRICT B.
 2. `git fetch origin lane/strict-b-2026-12-16`; the tip holds the build. `npm ci`.
-3. WHAT IS LEFT is the chair's: the held rows are ruled and built (unit 5); rows 5 and 20 wait for the owner. Build a held row only on the ruling of that line by name, its
+3. THE SEAT IS CLOSED (the chair, 06:17 UTC on 2026-12-16); its build joins the sixth merge at `fdeac8dbd`. WHAT IS LEFT:
+   rows 5 and 20, the owner's to word; a successor builds them only on a ruling of those lines by name, on this lane. Build a held row only on the ruling of that line by name, its
    pins moved in the same commit (grep the tests for the old string), the gates as in unit 2, pushed by
    `git push origin HEAD:refs/heads/lane/strict-b-2026-12-16`, one line to the chair.
