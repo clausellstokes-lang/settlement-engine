@@ -13,8 +13,8 @@ the words are not fast track: each unit's words in a commit of their own whose s
 |---|---|---|
 | (n1) | the page not found: the address kept as typed, a page of its own; the notice over Create, its mount and its two keys go | BUILT `c2f575509667934c3a8392a8dd4923f68b5ad5b2` (code `b61e0cd37`, WORDS `79a9faa33925043d3e45389030dc00a5416c6ae9`) |
 | (n2) | an unknown Gallery collection shows (n1)'s page, "Browse the Gallery" to /gallery | BUILT `81c15954245c655433fcbf78c1cd368104d6340d` (code `90bf8cc2e`, WORDS `5eb0dd38170335e127de621ad682d1ac8fa32191`) |
-| (n3) | the bare address goes to /home for everyone | BUILT (code `9d8324e72b7a1c8020ec9f1b15bfd668336f52ca`; no words) |
-| (n4) | the two screens when a page fails to draw | not begun |
+| (n3) | the bare address goes to /home for everyone | BUILT `ae2b83f22fa14c5f219a8f610bf9a7ee6fbebbec` (code `9d8324e72`; no words) |
+| (n4) | the two screens when a page fails to draw | BUILT (code `052baa43945d6c18124ac2b756b4ad420a4a9cf2`, WORDS `3b7ed7eb66dba1f6bc2682286bf31034dc569c14`) |
 | (n5) | the update notice, a strip of paper; "Dismiss" becomes "Not now" | not begun |
 
 ## UNIT (n1)
@@ -99,6 +99,40 @@ the words are not fast track: each unit's words in a commit of their own whose s
   launchLock.libraryHeaderLanding, navFlowArrows, routeErrorTitleContract, realmPhoneNotice, routes. Red, not this
   lane's: phoneChromeFloor.census (below).
 
+## UNIT (n4)
+
+- `src/components/PageFailed.jsx` (new, eager; it imports only the shared Button and the words). (i) without
+  `ground`: `.sg` > `.sg-sheet.sg-sheet--reading` > `.sg-head` h1, the line in `.sg-prose`, Button `primary` "Reload"
+  (window.location.reload) and Button `secondary` "Try again" (the boundary's `retry`) in `.sg-actions`; on mount it
+  tells App (`onShown`) and asks for `styles/siteGrammar.css`, `styles/siteWash.css` and `styles/wash/wash-about.css`
+  by dynamic import (best effort). (ii) with `ground`: `.root-error-boundary`, the paper ground
+  `var(--sem-page-bg, #FBF5E6)` over the whole screen, the sheet's box and type as inline values, one gold "Reload".
+- `src/App.jsx`: the route boundary's fallback is `<PageFailed onRetry={retry} onShown={setRouteFailed}>` with
+  `<RouteErrorTitle view={view} />` inside, unchanged; a state `routeFailed` makes the wrapper's ground About's
+  (`resolveViewBackground` with the view `not-found`) while the sheet shows. `src/App.jsx` at 575 effective lines.
+- `src/main.jsx`: the root boundary renders `<PageFailed ground>` with the dev build's stack as its child, as before.
+  `src/index.css`: the old box rule (red border, tint, corner, monospace) goes; the stack's rule stays.
+- `tests/components/lookSiteRouteErrorBox.test.js` (the box's old look, a rubric rule at the left) goes, replaced by
+  `tests/components/pageFailed.test.jsx` (5 cases: both screens, both mounts, the words).
+- MEASURED. (i) `/pricing` with the Pricing page's chunk refused: at 1440 and 768 the sheet's top 184 (the page not
+  found's), width 666; at 390 top 98, width 390; About's painting and paper; title "This page could not be shown ·
+  SettlementForge"; Reload `--blot-ink` `#AE8222`, Try again `#A08060`. (ii) `/about/what-this-is` with the header's
+  module made to throw: the paper ground, no header; the sheet's top 135 at 1440 and 768 (width 666), 127 at 390
+  (width 358); one button, Reload.
+- BUDGETS, on a production build of this tree beside one of the base `903a632d4` (both RED ON THE BASE, the carried
+  reds of X-7 point 2 (k); no ceiling edited): the first-paint static closure 1,312,279 to 1,313,183 B raw (+904),
+  412,828 to 413,125 B gzip (+297), 345,913 to 346,089 B Brotli (+176); render-blocking CSS 21,807 to 21,648 B (-159).
+  The same six cases of `tests/build/vendorPdfLazy.test.js` and `tests/build/firstPaintNonJs.test.js` red on both.
+- Tests by name, green: pageFailed, appShellResilience, routeErrorTitleContract, mainStrictMode, featureErrorBoundary,
+  notFoundPage.
+
+### WORDS OF (n4), old beside new (commit `3b7ed7eb6`)
+
+| screen | old | new |
+|---|---|---|
+| (i) the route's | This page could not be shown. / (no line) / Reload / Try again | This page could not be shown. / Reload the page to try again. / Reload / Try again |
+| (ii) the whole site's | This page could not be shown. / Reload the page to try again. / (no button) | This page could not be shown. / Reload the page to try again. / Reload |
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (n1) The page is a view of the shell (`not-found`), not a route: it has no path, so no table the sitemap or the
@@ -116,6 +150,11 @@ the words are not fast track: each unit's words in a commit of their own whose s
 7. (n2) The tab names "Page not found" (the page's own heading), as (n1)'s does.
 8. (n3) The wait for a stored session at the bare root goes with the member redirect: a member is sent to /home at
    once instead of after the session restores (no flash of Create first).
+9. (n4) (i) A failed page stands on About's painting and paper outline (as the drawing), not on its own: the failed
+   page's own wash sheet is in its chunk, which is often what failed, and without it there is no paper at all
+   (measured: Pricing's veiled painting, no paper).
+10. (n4) (i) The heading is the page's h1 (today an unstyled div), at the grammar's 36 px.
+11. (n4) (ii) The sheet stands 15 percent of the screen's height below its top; its heading 28 to 36 px by width.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -139,6 +178,9 @@ the words are not fast track: each unit's words in a commit of their own whose s
    RED ON THE BASE `903a632d4` as well, measured in a scratch worktree; not this lane's.
 5. (n3) `src/components/HomeLanding.jsx`'s header comment still says members are sent to /create.
 
+6. (n4) (i) If the grammar's or the wash's style sheet cannot load (a stale deploy whose chunks are gone), the sheet
+   stands unstyled on the veiled painting: the words and the presses still stand, the paper does not.
+
 ## NAME MEETINGS FOR THE JOINER
 
 - `src/copy/en.js`: this lane adds the block `notFound` (before "Narrative drift modal") and removes
@@ -146,6 +188,7 @@ the words are not fast track: each unit's words in a commit of their own whose s
 - `src/App.jsx`, `src/AppViews.jsx`: CURES LOOK B 3 and CURES LOOK 4 may touch them. This lane: the route's view, the
   canonical effect, `routeSettled`; AppViews' not-found mount.
 - `src/components/gallery/GalleryHubPage.jsx` (unit (n2)): GALLERY VISITOR 1.
+- `src/main.jsx`, `src/index.css` (unit (n4)): the root boundary's screen and its old rule.
 
 ## RESUME PLAN
 
