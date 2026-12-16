@@ -4,12 +4,13 @@
  *
  * ONE SCREEN, TWO PLACES.
  * (i) The route's boundary in App.jsx: the page failed and the shell stands. The reading sheet in About's grammar
- *     (`.sg` > `.sg-sheet.sg-sheet--reading` > `.sg-head`), below the header strip with the room every sheet page has,
- *     its gold "Reload" and its sepia "Try again" (`onRetry`). App lays it on About's painting and paper outline while
- *     it shows (`onShown`), as the page not found; the grammar's and the wash's sheets are asked for here, since the
- *     failed page's own chunk (which would have brought them) may be what failed. If they cannot load either, the words
- *     and the buttons still stand on the veiled painting.
- * (ii) The root boundary in main.jsx (`ground`): the app around it failed. The same words, set as (i) on the plain
+ *     (`.sg` > `.sg-sheet.sg-sheet--reading` > `.sg-head`), below the header strip with the room every sheet page has:
+ *     its heading, then its gold "Reload" and its sepia "Try again" (`onRetry`); no second line (the chair's ruling of
+ *     13:11 UTC on 2026-12-16). App lays it on About's painting and paper outline while it shows (`onShown`), as the
+ *     page not found; the grammar's and the wash's sheets are asked for here, since the failed page's own chunk (which
+ *     would have brought them) may be what failed. If they cannot load either, the heading and the buttons still stand
+ *     on the veiled painting.
+ * (ii) The root boundary in main.jsx (`ground`): the app around it failed. The same heading, set as (i) on the plain
  *     paper ground, without painting or header, with the one gold "Reload". ITS LOOK DEPENDS ON NOTHING THE FAILED APP
  *     WOULD HAVE MOUNTED: no sheet is asked for; its box, type and room are written here, the reading sheet's measures
  *     (styles/siteGrammar.css, sections 0 to 2) copied as values.
@@ -30,7 +31,7 @@ const SHEET = {
   textAlign: 'left',
 };
 const HEAD = {
-  margin: '0 0 var(--space-4, 16px)', color: 'var(--oc-ink-deepest, #1B1408)',
+  margin: '0 0 var(--space-6, 24px)', color: 'var(--oc-ink-deepest, #1B1408)',
   fontFamily: "'Lora', Georgia, serif", fontSize: 'clamp(28px, 4vw, 36px)', fontWeight: 700, lineHeight: 1.2,
 };
 
@@ -67,7 +68,6 @@ export default function PageFailed({ onRetry, onShown, ground = false, reload, c
       <div role="alert" data-page-failed="" className="sg">
         <div className="sg-sheet sg-sheet--reading">
           <div className="sg-head"><h1>{PAGE_FAILED_COPY.heading}</h1></div>
-          <div className="sg-prose"><p>{PAGE_FAILED_COPY.line}</p></div>
           <p className="sg-actions"><Presses reload={reload} onRetry={onRetry} /></p>
           {children}
         </div>
@@ -83,7 +83,6 @@ export default function PageFailed({ onRetry, onShown, ground = false, reload, c
     >
       <div style={SHEET}>
         <h1 style={HEAD}>{PAGE_FAILED_COPY.heading}</h1>
-        <p style={{ margin: '0 0 var(--space-6, 24px)' }}>{PAGE_FAILED_COPY.line}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--space-4, 16px)' }}>
           <Presses reload={reload} />
         </div>
