@@ -1430,3 +1430,230 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     Every builder holds a clock stop of 23:15 UTC: its tip by message, its RESUME PLAN current at the foot of its
     STATE. The one joiner pushes when its run ends. A seat of this account cannot be reached from another; the next
     chair starts from `PICK-UP-HERE.md`.
+
+- **X-8 THE ONE MERGE IS PUSHED; THE SECOND MERGE IS ORDERED TO A FRESH JOINER; FOUR NEW SEATS UPON THE ONE MERGE'S
+  TIP; THE LINK'S SIGN, THE HAND-WRITTEN BUTTONS AND THE PRICES' TABLE ARE BUILT; TWO SEATS CLOSED BY ORDER (written
+  00:01 UTC on 2026-12-16).**
+  - 1. HIS WORDS SINCE X-7 POINT 1 (d): one. At about 23:41 UTC on 2026-12-15 he switched this session to another
+    model with his own hand and typed: "Continue with [the model he named] max". The chair goes on upon it (point 12).
+    He typed nothing else between 22:34 UTC and this entry.
+  - 2. WHAT THE CHAIR RULED SINCE X-7, each by message, letter for letter in `orders/` (point 7), each told to him in
+    plain words.
+    - (a) THE PRICES' PLANS TABLE IN TWO COLUMNS (his word of X-5 point 1 (f)). Ordered at 22:46 UTC to the Gallery's
+      builder, which stood idle. LAYOUT ALONE: each capability on a line of its own above its two answers. No word, no
+      price and no promise moves. The page's points of wording wait for the word pass, and its money lines for the
+      chair's ruling to the letter.
+    - (b) THE GALLERY'S ONE-COLUMN GAP between listings: 32 px (X-7 point 2 (j)). Ordered with (a).
+    - (c) THE LINK'S SIGN, THE FAST WAY (his word of X-5 point 1 (k): "every single link on the website without
+      exception"). ONE RULE for the whole site, on hover where a pointer hovers and on the keyboard's focus: the link
+      takes the full ink of its ground, a hair-wide stroke of that colour that leaves its width unchanged, and an
+      underline at the links' own offset; a short fade; none under reduced motion. NOT REACHED, BY RULING: the
+      header's painted menu (the painting is the owner's); the sign-in pop-up; the sheet of the pages a mail leads to.
+      No word moves. No file of the share panel changes; its links are reached by the one rule, which changes no line
+      and no message of it. Ordered to DOSSIER GROUND 9 at 22:47 UTC, which closed without it; given to DOSSIER GROUND
+      10 as its second unit (point 3).
+    - (d) THE CHAIR'S MEASURE OF (c) AS BUILT, on its own build that holds the buttons' lane, the rule laid into the
+      page and every link hovered, at 1440, on five pages: each page holds six or seven true links; five are the
+      footer's, where the sign is the stroke alone, their colour and underline being set inline; one other link
+      changed. THE FIND: nearly every clickable word of the site is a button drawn as words, and the rule did not
+      reach those. RULED AT 23:18 UTC, AS UNIT 3: the same sign on the controls drawn as words alone (the site
+      grammar's link button; the frame's verbs, on the paper and on the dark bar; the houses' verbs; the box's section
+      links and its "top" link; what one search of the style sheets finds), never on a blot, a boxed button, a chip, a
+      switch or a tab drawn as a tab; and the pop-up left out by a hook its root already carries, no file of it
+      touched (the rule as first built left out the mail pages' sheet alone).
+    - (e) THE SHARED ICON BUTTON. LOOK BUTTONS 2 asked at 23:05 UTC whether it may be drawn as a blot everywhere, the
+      sign-in pop-up's close mark included. RULED AT 23:10 UTC: yes, on three conditions: no file of the pop-up or of
+      the map changes by a line; inside both, each icon button renders exactly as before; one commit of its own, read
+      by the chair before it is merged. BUILT at `612810cdce6920b8128becc8f8fc1b82d913af99` as an opt-in by context,
+      on at the app's root, off around the pop-up's mount and around the map's. THE CHAIR'S READING, line by line: the
+      conditions hold, AND THE BLOT IS NEVER DRAWN. The part draws a square only where icons are on, which is the map
+      alone; everywhere else it draws a word; the new path stood below the word form's early return and could not be
+      reached. RULED AT 23:20 UTC: the dead path removed; the opt-in kept; the word form, where the opt-in is on,
+      carries one class so that the sign of (d) reaches it; inside the pop-up and on the map nothing is added. BUILT
+      SO at `8a75f6c3dd15148a2a3e6102dd09b15889b402b0`, read by the chair line by line against the tree before both
+      commits, and ACCEPTED: the icon branch as it was; the word form carries the one class under the opt-in; no file
+      of the pop-up, the map or the share panel changed. By the seat's report, on a fresh build: the class present on
+      the Gallery's page, absent in the open pop-up and on the map's page. LOOK BUTTONS 2 CLOSED there.
+    - (f) LOOK PANELS 8 CLOSED BY ORDER at 23:18 UTC. It stood in a wide run beside the base, which the fast track
+      drops. The two heads of X-7 (Create's Services houses' heads, Trade's two list heads) are NOT BUILT and stand
+      listed for its successor with the ruling as it is: the ruled pair of marks, the stored census moved by the marks
+      alone, signed in advance. CLOSED at `e2315d03f74cb643765165cd4f9fd264d44bd33a`: above the Library's folder head
+      of X-7 point 4 (d) it holds commits of its STATE alone (read by the chair: one file), its RESUME PLAN at the
+      foot.
+    - (g) THE SECOND MERGE: point 5 (b).
+  - 3. SEATED SINCE X-7. LOOK BUTTONS 2 at 22:49 UTC on `lane/look-buttons-2026-12-15` at
+    `ab76e757ad66db6565a60c2112a72928f7153508`, successor of LOOK BUTTONS 1, which closed at its line: U7, the
+    hand-written buttons. DOSSIER GROUND 10 at 23:04 UTC on `lane/dossier-ground-2026-12-14` at
+    `bbb8f2a4731be0354152aff9e2ed2f28825899fb`, successor of DOSSIER GROUND 9, which closed at its line: the joint
+    from the patch its predecessor left, then the link's sign. FIFTH JOIN 15 (SECURITY CLASS, a joiner) at 23:33 UTC
+    on `lane/fifth-join-2026-12-13` at `c337fb94d573bf344fbcbc988f3695a321d1f8ab`, the tip before the one merge's
+    push: successor of FIFTH JOIN 14, whose context had grown long; it merges nothing and pushes nothing until a
+    message of the chair names its base by full sha, so that the lane has one writer at every minute (8 (c)); then it
+    makes the second merge (5 (b)) and closes. THEN, UPON THE ONE MERGE'S PUSHED TIP, FOUR NEW SEATS at 23:52 to 23:53
+    UTC, each from a drawing the owner saw and did not strike, each told to merge the second merge into its lane when
+    the chair names its tip: LIBRARY SHEET 1 (`lane/library-sheet-2026-12-15`: the Library's sheet, X-5 point 2 (i)
+    and X-7 point 2 (a)); GALLERY VISITOR 1 (SECURITY CLASS, `lane/gallery-visitor-2026-12-15`: the visitor's page of
+    a Gallery settlement, X-4 point 2 (i) to (k) and X-5 point 2 (a) and (b); the comment's vote a second unit, its
+    migration written and never applied by a seat, its switch off until the owner applies it); ACCOUNT SHEET 1
+    (SECURITY CLASS, `lane/account-sheet-2026-12-15`: the Account's look, X-5 point 2 (e), its points by message alone
+    and in no file); CREATE FOLDS 1 (`lane/create-folds-2026-12-15`: Create's Services' and Trade's heads, X-7 point 2
+    (k)). THIRTY-FOUR SEATINGS SINCE X-1.
+  - 4. BUILT OR CLOSED SINCE X-7, each as its seat said it and, where the chair read it, as the chair read it.
+    - (a) DRAFT ACTIONS 8, CLOSED at `9573312ad89d952b82ea130ae82da3effc9270c4`. Above the "Share" line of X-7 point 4
+      (b): the seal right of the town's name on a made draft's bar at `5530586a683d9f013016035a29b7efc54c182baa` (the
+      saved bar's own seal, from the name the bar holds; look-only, not read before its merge); the close; the chair's
+      find on the share flag's first read, listed under TO FIX AFTERWARDS.
+    - (b) SITE-PAGE GALLERY 12. Unit A at `949913f3d0dd2fcba16b8b012abee94ff7c042f8`: one line of the Gallery's style
+      sheet. Unit B at `c9190021ad388d934af30b57bf4a5cbaef6ebc71`: the prices' plans table in two columns, a style
+      sheet alone, the join's own file with one section added at its foot; by its report the table stays a table to a
+      reader's aid. READ BY THE CHAIR: three files, none under the security folder, the database's folder or the
+      Gallery's reader. ACCEPTED. For the joiner: the prices' style sheet is added on both sides.
+    - (c) LOOK BUTTONS 1 CLOSED at its line at `ab76e757ad66db6565a60c2112a72928f7153508`. LOOK BUTTONS 2, U7 in three
+      pushes: `943db67373da2e4aa88ea0b119ce9b6f192f6e5a` (the moment card, the custom-content toggles, the rail's
+      actions, the notice's dismiss); `23d4f47160fe20e527a4a115b60d59f3792d66cf` (the landing hero's second action,
+      the instant world's main action, the revert mark); `82fa94b8dcb02b14ec4b165935ec2296f9adf09c` (the hero's second
+      action as the plain sepia blot; the browser proof and the count). By its report the two look specs stand 21 of
+      21 on a fresh build, the launch skin's pixel case among them. Then the icon button of 2 (e).
+    - (d) DOSSIER GROUND 9 CLOSED at its line at `bbb8f2a4731be0354152aff9e2ed2f28825899fb` (its STATE, and the joint
+      kept as a patch), THEN PUSHED THE JOINT AS CODE after its close at `bfffa5041bdd67c35b23be1155d400450523ecc5`
+      (point 8 (c)): one layer paints the paper; on a made draft the card begins at the bar's top, under the bar, and
+      gives the same length back as room inside it, so its words do not move; the box's first line stands on the
+      search line's line. ONE RED LEFT, LISTED: on a saved page at 1440, the box at the right and its list too long
+      for the spot, the box's first line stands inside the dark's foot band. NOT RUN: the checks at 1920 and of the
+      left box. DOSSIER GROUND 10: THE LINK'S SIGN at `0a9e7149bf122eec0e6fd675356dc86c2acc45db`, one rule at the foot
+      of the global floor's style sheet (2 (c) and (d)). THE SIGN ON THE CONTROLS DRAWN AS WORDS at
+      `8ad91be47a649966c688df3d463f8714d3add354` and the shared icon button's class added to the same rule at
+      `068eb941d02dc1e26b00405d117f8e6161f96bd0`, the lane's tip: one rule, one style sheet, and STATE. By its report:
+      on a made draft the rail's word control takes the ink and the underline with its width unchanged; the bar's
+      "Back" takes the pale ink on the dark; the box's section links were links already and are reached. LISTED BY THE
+      SEAT AS NOT REACHED, FOR THE NEXT CHAIR: links that carry their colour inline (the footer's five take the weight
+      alone); ghost buttons drawn as words that carry no class (the Gallery listing's name and its "Copy link"); the
+      ledger's filter, the sheets' fold heads, the goods' head, the pills' press and the tabs' act control; dark
+      grounds the rule does not name; the header's painted menu and the sign-in pop-up, both left out by ruling. FOR
+      AFTERWARDS: the rule outweighs a pressed state's colour while the pointer is over it. The seat was told to close
+      at 23:33 UTC. It closed at `d04432960c5b2512401a995240a6240b40372c3e`: its STATE alone above the tip named to
+      the joiner (read by the chair: one file).
+    - (e) LOOK PANELS 8: 2 (f).
+  - 5. THE JOIN.
+    - (a) THE ONE MERGE (X-7 point 5 (c) to (e)). PUSHED by FIFTH JOIN 14 at 23:50 UTC at
+      `485cf28e978ad089b517fd3aa19ac9a6a4096063`, read by name by the chair: the seven lanes of X-7 point 5 (c), each
+      at the sha named there. ITS ONE SECURITY RUN, one worker, the folder whole and by name, on the merged tree
+      before the push: 2,894 of 2,897, the join's own two alone, with the same messages, as the joiner reports it. No
+      red outside the security folder stopped it; its STATE lists each under TO FIX AFTERWARDS. The run took 65
+      minutes, not the fifty-five the chair had counted on. FIFTH JOIN 14 was told at 23:51 UTC that it writes nothing
+      more. ITS MESSAGE OF 23:51 UTC: the chair's message of 22:41 UTC reached it only then, after the push, so the
+      two newer tips that message named were left for the second merge, `lane/draft-actions-2026-12-15` at
+      `d102d281c1748d5783f480f8c816114afa23258d` and `lane/look-panels-2026-12-14` at
+      `86cd1a87802dc38b9bc1e2b3a8309e53c153a555`; the chair read each as an ancestor of the sha of (b) for its lane.
+      Its STATE at the tip ends at batch five: the fast track's section was not written to it, by the chair's order
+      that it run nothing after the push. Its message lists the seven merge commits and what is TO FIX AFTERWARDS,
+      which point 9 (c) takes whole: the Gallery list's guards (15, ruled to fix after); the box's browser case that
+      seeks a sticky bar that no longer exists; the draft toolbar's file-header comment, which still speaks of Back;
+      the editor halo's pinned markup on the buttons' side, unread on the merged tree; three named design reds (the
+      panels' page head, one faith case of the fold marks, one width case of the sign-in shell's look); the kill
+      list's box-shadow count over its ceiling. Lint, design, browser cases, the kill list and first paint were not
+      run on the merged tree; they are owed there. THE SIGN-IN SHELL'S RED IS READ FIRST: the sign-in pop-up changes
+      by no line, so its cure is on the side that reached it, and no ceiling is raised for any of them.
+    - (b) THE SECOND MERGE, of what the seats pushed after the one merge's fetch. ORDERED to FIFTH JOIN 15 (point 3),
+      which answered READY at 23:34 UTC and was given its base, the one merge's pushed tip, at 23:51 UTC. ONE BATCH,
+      IN THIS ORDER, EACH AT THE SHA NAMED AND AT NO OTHER: (1) `lane/draft-actions-2026-12-15` at
+      `9573312ad89d952b82ea130ae82da3effc9270c4`; (2) `lane/site-page-gallery-2026-12-08` at
+      `c9190021ad388d934af30b57bf4a5cbaef6ebc71` (the prices' style sheet is added on both sides: the lane's side is
+      taken, then compared with the join's); (3) `lane/look-panels-2026-12-14` at
+      `e2315d03f74cb643765165cd4f9fd264d44bd33a`; (4) `lane/look-buttons-2026-12-15` at
+      `8a75f6c3dd15148a2a3e6102dd09b15889b402b0`; (5) `lane/dossier-ground-2026-12-14` at
+      `068eb941d02dc1e26b00405d117f8e6161f96bd0`. THEN ONE SECURITY RUN, THEN ITS PUSH. NOT PUSHED WHEN THIS ENTRY WAS
+      WRITTEN: its run takes more than an hour. Its seating message, in `seats/`, is the order word for word.
+    - (c) FOR A SUCCESSOR. READ `lane/fifth-join-2026-12-13` BY NAME. A tip whose history holds the five shas of (b)
+      is the second merge, pushed: the look as built stands in it whole, and the joiner's STATE at that tip names the
+      run's figure and each meeting. A tip that stands at the one merge's `485cf28e978ad089b517fd3aa19ac9a6a4096063`,
+      or past it by STATE alone: the second merge was not pushed; seat ONE joiner on that tip with (b) as its order,
+      under the fast track.
+  - 6. THE CHAIR'S OWN BUILD. The chair builds the one merge's pushed tip itself, plain and against the stand-in
+    backend, and photographs eight real pages at 1440 and at 390 for the owner (the landing, the prices' top and its
+    plans table, Create, a made draft's top and its lower part, the Library, the Gallery's first screen), each looked
+    at before it is shown, its faults named first. Built at 23:52 UTC, photographed at 23:57 UTC, shown to him at
+    about 23:59 UTC with its faults named first: (1) the prices' plans table still reads as three columns, and at 390
+    its heads and its columns do not line up: the fix is in the second merge; (2) the Library's old sheet: its seat
+    began at 23:52 UTC; (3) the seal and the "Share" line on a made draft are not in it: both are in the second merge;
+    (4) two of the three samples share one painting: the paintings are his. RULED BY THE CHAIR FOR THE CURES SEAT,
+    LOOK ALONE, HIS TO STRIKE: (5) the launch button's "Available at launch" loses its pale box, its words and the
+    skin kept; (6) the Gallery filters' fold mark, and the phone's mark before "Actions", go to the line's right end,
+    as the ruled pair stands everywhere else; (7) at 390 the Gallery's main button takes its words' width, not the
+    page's; (8) the phone's bottom bar takes the header's letter case (a ruling owed since X-6); (9) at 390 the made
+    draft's dark bar takes the blotched edge it has at 1440.
+  - 7. THE ORDERS BY MESSAGE since X-7, each letter for letter in `orders/` under the minute of its sending:
+    `ORDER-2246-SITE-PAGE-GALLERY-12.txt`, `ORDER-2247-DOSSIER-GROUND-9.txt`, `ORDER-2247-LOOK-BUTTONS-1.txt`,
+    `ORDER-2310-LOOK-BUTTONS-2.txt`, `ORDER-2311-DOSSIER-GROUND-10.txt`, `ORDER-2318-DOSSIER-GROUND-10.txt`,
+    `ORDER-2318-LOOK-PANELS-8.txt`, `ORDER-2320-DOSSIER-GROUND-10.txt`, `ORDER-2320-LOOK-BUTTONS-2.txt`,
+    `ORDER-2333-DOSSIER-GROUND-10.txt`, `ORDER-2351-FIFTH-JOIN-14.txt`, `ORDER-2351-FIFTH-JOIN-15.txt`.
+  - 8. THE CHAIR'S OWN ERRORS SINCE X-7 (rule 18).
+    - (a) Messages labelled ahead of their sending, again: three labelled 22:49, sent 22:46 to 22:47; one labelled
+      23:11, sent 23:10; one labelled 23:19, sent 23:18; two labelled 23:22, sent 23:20. From 23:33 UTC on, the clock
+      was read in the step before each label. Each is filed under the minute of its sending.
+    - (b) The amendment of 22:40 UTC to the one merge came after its merges were made (X-7 point 5 (d)): the "Share"
+      line and the Library's folder head are not in it and go into the second merge.
+    - (c) TWO WRITERS ON ONE LANE FOR SEVEN MINUTES. The chair seated DOSSIER GROUND 10 at 23:04 UTC while its own
+      message of 22:47 UTC still stood queued for the closed DOSSIER GROUND 9, which woke on it and pushed the joint
+      at 23:08 UTC, the hook passing. The successor had applied the same patch; its push was refused as no fast
+      forward, as it must be; by the chair's word of 23:11 UTC it dropped its commit and stands on its predecessor's.
+      No line was lost and nothing was forced. THE RULE FOR THE NEXT CHAIR: before a successor is seated, its
+      predecessor is told in one line that it writes nothing more, or no message of the chair's stands queued for it.
+    - (d) The chair told the owner at about 23:01 UTC that the square icon buttons stay as they are; at 23:10 UTC it
+      ruled otherwise on a builder's question; its own reading at 23:20 UTC showed that there was no square to turn (2
+      (e)). Told to him in plain words each time.
+    - (e) The chair's forecast of the allowance's end, told to the owner at about 22:27 UTC, was too early; corrected
+      to him at 22:48 UTC. Its figures are in the private hand-over.
+    - (f) LOOK PANELS 8 ran a wide batch for forty minutes after the fast track was ruled: the chair's messages of
+      22:37 and 22:40 UTC joined its running turn and did not stop it; the chair looked at 23:18 UTC and stopped it
+      then. A message that must stop a seat is sent to interrupt.
+    - (g) The chair's message of 22:41 UTC to FIFTH JOIN 14 joined its running turn and reached it only at 23:51 UTC,
+      after its push (5 (a)). Nothing was lost: both tips it named stand inside the shas of the second merge, read by
+      the chair. The lesson of (f) again.
+  - 9. OWED, IN ORDER.
+    - (a) THE SECOND MERGE PUSHED (5 (b) and (c)); pages from the joined tree shown to the owner after each merge (6).
+    - (b) SEATED (point 3): the Library's sheet; the visitor's page of a Gallery settlement and its comments on the
+      paper; the Account's look; Create's two kinds of fold head. TO BE SEATED ON THE SECOND MERGE'S TIP: what the
+      link's rule lists as not reached (4 (d)), and ONE CURES SEAT (c). Each new seat's lane is merged into the join
+      when its unit is pushed, by one joiner, under the fast track.
+    - (c) AFTERWARDS, ONE CURES SEAT ON THE JOINED TREE, from the lists TO FIX AFTERWARDS in the joiner's STATE and in
+      each lane's STATE: X-7 point 9 (c) whole, and with it the joint's one red and its checks not run (4 (d)), the
+      joiner's list of 5 (a), and the five look cures the chair ruled in point 6.
+    - (d) TO THE OWNER FROM THE CHAIR'S OWN HAND: X-7 point 9 (d) stands whole. With it: pages from the joined tree
+      after each merge, promised to him when the one merge was ordered.
+    - (e) THE RULINGS OWED of X-6 point 9 (e) stand, less those ruled since. Under the fast track a look choice among
+      them is the seat's own, listed for striking. With them: the owner's choice of the Gallery's columns (X-7 point 2
+      (j)), and his word on the main button's gold (X-7 point 2 (l)).
+    - (f) THEN THE WORD PASS, page by page, the held kinds ruled to the letter first; THEN the rest of N-145 in his
+      priority order.
+  - 10. THE TIPS, each read by name in the step that wrote this entry.
+
+| seat | lane | tip read by name at 00:01 UTC |
+|---|---|---|
+| FIFTH JOIN 15 (the one merge; the second merge running upon it, not pushed) | `lane/fifth-join-2026-12-13` | `485cf28e978ad089b517fd3aa19ac9a6a4096063` |
+| FIFTH JOIN C 2 (stood down) | `lane/fifth-join-c-2026-12-15` | `ee4c3f110338b9d0ae430f5c2822ec1edf6cb8a1` |
+| FIFTH JOIN D 2 (stood down) | `lane/fifth-join-d-2026-12-15` | `144395b4169ddc9d46d1400fbaad56ddda4d2e50` |
+| DRAFT ACTIONS 8 (closed) | `lane/draft-actions-2026-12-15` | `9573312ad89d952b82ea130ae82da3effc9270c4` |
+| LOOK BUTTONS 2 (closed) | `lane/look-buttons-2026-12-15` | `8a75f6c3dd15148a2a3e6102dd09b15889b402b0` |
+| DOSSIER GROUND 10 (closed by order; its STATE alone above the sha of 5 (b)) | `lane/dossier-ground-2026-12-14` | `d04432960c5b2512401a995240a6240b40372c3e` |
+| LOOK PANELS 8 (closed by order; the two heads not built) | `lane/look-panels-2026-12-14` | `e2315d03f74cb643765165cd4f9fd264d44bd33a` |
+| SITE-PAGE GALLERY 12 (two units built; idle) | `lane/site-page-gallery-2026-12-08` | `c9190021ad388d934af30b57bf4a5cbaef6ebc71` |
+| BOX FOLDS 1 (built) | `lane/box-folds-2026-12-15` | `0407b579b48a4bf012d430d19ab70f81981ce662` |
+| NEXT STEPS 2 (built) | `lane/next-steps-2026-12-15` | `64e93ac632c4b852d154db4c260c4693707707ad` |
+| FRAME WORDS 1 (built) | `lane/frame-words-2026-12-15` | `f93b55df335c5be83b5d71ef1ef26d57b4908368` |
+| SITE-PAGE LANDING 11 (built) | `lane/site-page-landing-2026-12-08` | `2e41988b243b81c2c393e6f1ba611820b3358aec` |
+| SITE-PAGE CREATE FIRST 9 (built) | `lane/site-page-create-first-2026-12-08` | `86772da5ce707e445702546133aed3b2ae39d46a` |
+| SITE-PAGE COMPENDIUM (as it stood) | `lane/site-page-compendium-2026-12-08` | `ad70e15f3e000e04296266fb4c9dba9b9825e7f3` |
+| LIBRARY SHEET 1 (seated 23:52 UTC) | `lane/library-sheet-2026-12-15` | not yet made |
+| GALLERY VISITOR 1 (seated 23:52 UTC) | `lane/gallery-visitor-2026-12-15` | not yet made |
+| ACCOUNT SHEET 1 (seated 23:53 UTC) | `lane/account-sheet-2026-12-15` | not yet made |
+| CREATE FOLDS 1 (seated 23:53 UTC) | `lane/create-folds-2026-12-15` | not yet made |
+
+  - 11. WHAT THE CHAIR CHANGED THAT IT DID NOT MAKE: nothing. In its own scratch clone it made trial merges and
+    builds, never pushed. It archived no session and changed no setting of the environment.
+  - 12. THE STOP. The chair goes on. At the owner's word its session runs since 23:42 UTC on another model, whose use
+    is counted apart from the allowance that stood near its end; the figures are in the private hand-over. It reads
+    the second merge when it lands, names its tip to the four new seats, seats the link's reach and one cures seat on
+    that tip, and shows the owner pages from the joined tree. If the allowance ends first: every seat pushes what
+    passes and leaves its RESUME PLAN current; the one joiner pushes when its run ends; a seat of this account cannot
+    be reached from another; the next chair starts from `PICK-UP-HERE.md`.

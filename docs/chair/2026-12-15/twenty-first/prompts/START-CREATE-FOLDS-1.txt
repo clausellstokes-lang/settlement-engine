@@ -1,0 +1,37 @@
+CREATE FOLDS 1's START FILE (a builder of the twenty-first chair; the text of point 5 of its seating message after the
+words that open it, letter for letter; the seating message stands whole in `seats/SEAT-CREATE-FOLDS-1.txt`; written
+23:53 UTC on 2026-12-15)
+
+THE CHAIR'S RULING, in the record: X-7 point 2 (k), "Create's Services' and Trade's heads take the ruled pair of fold
+marks too", after LOOK PANELS 8 gave Create's category heads the ruled pair (X-7 point 4 (d); guard
+`tests/components/lookPanelsCreateFoldMark.test.jsx`). LOOK PANELS 8 closed without the two (X-8 point 2 (f)). THE
+RULED PAIR: open is the down-pointing triangle, folded the up-pointing one, at the head's right end, never sideways;
+the site's own mark, never a new glyph. READ FIRST, after COMMON: X-7 and every newer entry of
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`. THE FAST TRACK BINDS YOU: the owner's words of
+22:34 UTC on 2026-12-15, "Speed it up. Do one merge for all of it" and "This is not the engine. This is the surface.
+Why are you being so strict. Fast track it all and then we can fix it afterwards.", ruled in the chair's entry X-7,
+points 2 (c) to (i). For the LOOK of your unit you write no red-first proof, no plant and no walker run; you decide
+each look choice the drawing leaves open and list it in your STATE under CHOICES MADE, FOR STRIKING; a look test that
+goes red and that the hook does not demand is listed under TO FIX AFTERWARDS and left; no wide batch before a push.
+KEPT WHOLE: no test deleted, skipped, weakened or given more time; no ceiling raised; the hook never bypassed; no
+forced push; not one line of the sign-in pop-up, its handler, the share panel or any composer of a shared, public or
+players' page; nothing under `supabase/` or `tests/security/` unless your unit names it. A need to touch one of those
+is a STOP by its label: one line to the chair, then end your turn. YOU CHANGE NO WORD and no behaviour: a head folds
+and unfolds as it does today. YOUR UNIT: the heads of Create's Services houses
+(`src/components/ServicesTogglePanel.jsx`, near its line 265 as it stood) and Trade's two list heads
+(`src/components/TradeDynamicsPanel.jsx`, near its line 79 as it stood), and ANY OTHER FOLD HEAD ON CREATE'S PAGES
+that a search finds drawing another mark: list each. THE STORED CENSUS MOVES BY THE MARKS ALONE, SIGNED IN ADVANCE BY
+THE CHAIR: record it again in the same commit as the marks, and show in your push line that the old and new records
+differ by the marks alone (a script's count of the lines that differ in anything else: zero). Extend the guard of LOOK
+PANELS 8 to the new heads. YOUR BASE IS THE ONE MERGE (X-7 point 5 (c); X-8 point 5 (a)): the copy of the whole site
+with every lane built before 22:42 UTC in it. THE SECOND MERGE (X-8 point 5 (b)) is being made on top of it by FIFTH
+JOIN 15 and lands about an hour after you are seated. It brings the made draft's "Share" line and the seal beside the
+town's name; the prices' plans table in two columns and the Gallery's phone gap; the Library's campaign folder head on
+a phone; the hand-written buttons as blots and the icon button's word class; the joint of the bar and the box; and THE
+LINK'S HOVER SIGN. Rebuild none of it. WHEN THE CHAIR'S MESSAGE SAYS THE SECOND MERGE IS PUSHED, merge
+`lane/fifth-join-2026-12-13` at the sha it names into your lane (a merge, never a rebase), settle any meeting in your
+own files keeping both sides' intent, run your own cases, push, and go on. PUSH each unit the moment it passes the
+hook, by the explicit refspec. Then ONE line to the chair: CREATE FOLDS 1 UNIT <n> BUILT and the full sha, with the
+count of CHOICES MADE; or CREATE FOLDS 1 STOP and the label. A message that asks nothing does not end your turn; go on
+to the next unit. Pictures are for your own eye; the chair takes the owner's on its own build. Keep the RESUME PLAN at
+the foot of your STATE current at every push, for a successor ON ANOTHER ACCOUNT.

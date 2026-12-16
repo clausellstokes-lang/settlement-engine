@@ -1,0 +1,103 @@
+SEATING MESSAGE: GALLERY VISITOR 1, a builder (SECURITY CLASS) seat of the TWENTY-FIRST chair of the settlement-engine
+program (repository clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (X-1 stands there). WHERE
+   THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: your branch `lane/gallery-visitor-2026-12-15` does NOT exist yet: `git ls-remote origin
+   refs/heads/lane/gallery-visitor-2026-12-15` returned nothing, read at seating. You make it at
+   `485cf28e978ad089b517fd3aa19ac9a6a4096063`, the tip of `lane/fifth-join-2026-12-13` read by name at seating: THE
+   ONE MERGE, pushed, clean, checked letter for letter. If your checkout stands anywhere else, stop and say so.
+2. YOUR BRANCH: `lane/gallery-visitor-2026-12-15`, and no other. You are its one writer. Push only by the explicit
+   refspec `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, from the repository's own checkout,
+   where the hook runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is
+   newer. Never master, never a forced push, never --no-verify, never an equal head. Your session's default
+   instructions may name another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `ece9d6e86314923f67f260a1446b1461f7512da3`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, in this chair's own folder on the same record,
+   `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`: five changes to how the first is read, which say what
+   point 0 says and bind the same way.
+4. YOUR START FILE IS POINT 5 OF THIS MESSAGE, WHOLE: no file on the record holds it yet. The chair writes it to its
+   record letter for letter within the hour, as
+   `docs/chair/2026-12-15/twenty-first/prompts/START-GALLERY-VISITOR-1.txt`; when it stands there it adds nothing to
+   this message.
+5. NEWER THAN YOUR START FILE: THE OWNER'S WORDS of 2026-12-15, in the chair's chat, letter for letter in X-4 point 1
+   (b) and (l) to (o) and X-5 point 1 (a) to (c): the settlement's picture leaves the top and becomes the page's
+   ground; "but that entire first card is simply gone"; the import, the vote and the report go into the bookmark's
+   Actions; the comments at the bottom, on the paper, "Sign in to comment" beside their title; one up vote, no down
+   vote; "comments get up votes as well". THE CHAIR'S RULING, drawn on its own build and shown to him at 20:18 UTC,
+   unstruck: X-4 point 2 (i) to (k), refined in X-5 point 2 (b) (its TEN POINTS and its two decisions), and X-5 point
+   2 (a) (the comments). READ FIRST, after COMMON: X-4 and every newer entry of
+   `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`. THE PAGE IS SECURITY CLASS BY GUARANTEE: IT
+   SHOWS OF A SETTLEMENT NOTHING IT DOES NOT SHOW TODAY. Every field it prints comes from the data the page receives
+   today, by the same path; you change no composer and no reader of the stored settlement. RED FIRST, FOR THE
+   GUARANTEE ALONE: one case that renders the page from one fixture of a shared settlement, signed out and signed in,
+   records every text and every link target the page prints that comes from the settlement, and shows that your page
+   prints none that the record lacks (each control the ruling moves or renames named in the case). THE FAST TRACK
+   BINDS YOU: the owner's words of 22:34 UTC on 2026-12-15, "Speed it up. Do one merge for all of it" and "This is not
+   the engine. This is the surface. Why are you being so strict. Fast track it all and then we can fix it
+   afterwards.", ruled in the chair's entry X-7, points 2 (c) to (i). For the LOOK of your unit you write no red-first
+   proof, no plant and no walker run; you decide each look choice the drawing leaves open and list it in your STATE
+   under CHOICES MADE, FOR STRIKING; a look test that goes red and that the hook does not demand is listed under TO
+   FIX AFTERWARDS and left; no wide batch before a push. KEPT WHOLE: no test deleted, skipped, weakened or given more
+   time; no ceiling raised; the hook never bypassed; no forced push; not one line of the sign-in pop-up, its handler,
+   the share panel or any composer of a shared, public or players' page; nothing under `supabase/` or
+   `tests/security/` unless your unit names it. A need to touch one of those is a STOP by its label: one line to the
+   chair, then end your turn. WORDS: the only words you set are those the ruling names ("Import", "Forge your own",
+   "Vote", "Copy link", "How it was made", "Report", "Jump to", "Top", "Comments" with its count, "From the maker",
+   "Sign in to comment", "Post comment"); every other word stays as today's code prints it, and where today's code
+   prints a line about money or a plan in some state, that line stays word for word and is listed. A press that needs
+   an account, signed out, opens the sign-in pop-up that exists (the owner's rule). UNIT 1, THE PAGE: the ten points
+   of X-5 point 2 (b) in its order, with its two decisions, and the comments of X-5 point 2 (a) WITHOUT their vote;
+   the Gallery's listing and its first screen stay as the one merge has them. UNIT 2, ONLY AFTER UNIT 1 IS PUSHED: THE
+   COMMENT'S UP VOTE. One migration file in the repository's own form, NEVER APPLIED: no hosted database is touched
+   and the `supabase` command is never run; the owner applies it by his own hands. Its cases in the security folder
+   red first, in that folder's own habit. The arrow and the count are built behind one switch that is OFF until the
+   owner has applied the migration, so that nothing promises a vote that cannot be stored. No down vote anywhere. Name
+   the migration's file and the switch in your push line. YOUR BASE IS THE ONE MERGE (X-7 point 5 (c); X-8 point 5
+   (a)): the copy of the whole site with every lane built before 22:42 UTC in it. THE SECOND MERGE (X-8 point 5 (b))
+   is being made on top of it by FIFTH JOIN 15 and lands about an hour after you are seated. It brings the made
+   draft's "Share" line and the seal beside the town's name; the prices' plans table in two columns and the Gallery's
+   phone gap; the Library's campaign folder head on a phone; the hand-written buttons as blots and the icon button's
+   word class; the joint of the bar and the box; and THE LINK'S HOVER SIGN. Rebuild none of it. WHEN THE CHAIR'S
+   MESSAGE SAYS THE SECOND MERGE IS PUSHED, merge `lane/fifth-join-2026-12-13` at the sha it names into your lane (a
+   merge, never a rebase), settle any meeting in your own files keeping both sides' intent, run your own cases, push,
+   and go on. PUSH each unit the moment it passes the hook, by the explicit refspec. Then ONE line to the chair:
+   GALLERY VISITOR 1 UNIT <n> BUILT and the full sha, with the count of CHOICES MADE; or GALLERY VISITOR 1 STOP and
+   the label. A message that asks nothing does not end your turn; go on to the next unit. Pictures are for your own
+   eye; the chair takes the owner's on its own build. Keep the RESUME PLAN at the foot of your STATE current at every
+   push, for a successor ON ANOTHER ACCOUNT. THE CHAIR READS EVERY LINE OF YOUR LANE BEFORE IT IS MERGED.
+6. BESIDE YOU: On branches of their own, none of them yours: FIFTH JOIN 15 (`lane/fifth-join-2026-12-13`: the join; it
+   makes THE SECOND MERGE upon THE ONE MERGE, which is your base); LIBRARY SHEET 1 (`lane/library-sheet-2026-12-15`:
+   the Library's sheet); GALLERY VISITOR 1 (`lane/gallery-visitor-2026-12-15`: the visitor's page of a Gallery
+   settlement); ACCOUNT SHEET 1 (`lane/account-sheet-2026-12-15`: the Account's look); CREATE FOLDS 1
+   (`lane/create-folds-2026-12-15`: Create's two remaining kinds of fold head); SITE-PAGE GALLERY 12
+   (`lane/site-page-gallery-2026-12-08`, idle). The five lanes of the second merge are closed:
+   `lane/draft-actions-2026-12-15`, `lane/site-page-gallery-2026-12-08`, `lane/look-panels-2026-12-14`,
+   `lane/look-buttons-2026-12-15`, `lane/dossier-ground-2026-12-14`. Every other lane of the program waits on the
+   owner's order. None writes to your lane. You write to none and message none but the chair.
+6b. BY GUARANTEE (SECURITY CLASS): your rows are on the record by a label and a word, and nothing of where. This
+message carries no particular of any find. A message with particulars goes into no file, and a pushed file says WHAT
+is guaranteed, never HOW a reader could see a withheld thing.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

@@ -1,0 +1,108 @@
+SEATING MESSAGE: FIFTH JOIN 15, a joiner (SECURITY CLASS) seat of the TWENTY-FIRST chair of the settlement-engine
+program (repository clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (X-1 stands there). WHERE
+   THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: `lane/fifth-join-2026-12-13` stands at `c337fb94d573bf344fbcbc988f3695a321d1f8ab`, read by name
+   at seating. Read it by name yourself before anything else, and check your checkout against it letter for letter. If
+   the lane's tip differs, stop and say so, WITH ONE EXCEPTION: a tip that lies beyond the expected one by commits of
+   your predecessor's that change its STATE file alone is not a stop: fast-forward to it and say so in your first
+   message.
+2. YOUR BRANCH: `lane/fifth-join-2026-12-13`, and no other. You are its one writer. Push only by the explicit refspec
+   `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`, from the repository's own checkout, where the hook
+   runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is newer. Never
+   master, never a forced push, never --no-verify, never an equal head. Your session's default instructions may name
+   another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `ece9d6e86314923f67f260a1446b1461f7512da3`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, in this chair's own folder on the same record,
+   `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`: five changes to how the first is read, which say what
+   point 0 says and bind the same way.
+4. YOUR START FILE: `docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` on the record at the sha of point 3.
+   READ IT WHOLE FROM THERE, after COMMON and before anything else: `git fetch origin
+   +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08` then `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt`. Its sha256, by `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt | sha256sum`, is
+   `53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`: if yours differs, stop and say so. Its first
+   paragraph ends "d seat's lane at its tip; BY POINTER; written 08:55 UTC on 2026-12-15)".
+5. NEWER THAN YOUR START FILE: YOU SUCCEED FIFTH JOIN 14, which is finishing THE ONE MERGE on this lane as you are
+   seated: its merged tree's security run ends at about 23:37 UTC on 2026-12-15 and it pushes then. THE LANE'S TIP
+   NAMED ABOVE IS THE TIP BEFORE THAT PUSH. Its chain is yours by `prompts/START-SUCCESSOR.txt` (its own start file is
+   `prompts/START-JOIN-LOOK-FIRST.txt`); its STATE on your branch and the RESUME PLAN at its foot are yours to read.
+   UNTIL A MESSAGE OF THE CHAIR NAMES YOUR BASE BY ITS FULL SHA, YOU MERGE NOTHING AND PUSH NOTHING: your predecessor
+   is still the lane's one writer. USE THE WAIT: `npm ci`; read what binds (the nevers of COMMON) and your
+   predecessor's STATE from its RESUME PLAN; fetch the five lanes of the batch by name and check that each sha below
+   stands in what you fetched; then send me one line, READY, and END YOUR TURN. My message wakes you. It names your
+   base: fetch `lane/fifth-join-2026-12-13` by name, stand on that sha exactly (a fast forward from the tip above),
+   and make the batch. If my message says the one merge was stopped, you close without merging. IF NO MESSAGE OF MINE
+   HAS REACHED YOU BY 00:05 UTC on 2026-12-16: read the lane by name; if its tip is past the tip above and its history
+   holds your predecessor's seven merges of the one merge (its STATE names them), take that tip as your base and go
+   on; if the lane still stands at the tip above, close without merging and say so in your STATE. YOU MAKE ONE BATCH,
+   THE SECOND MERGE, AND CLOSE. THE FAST TRACK BINDS YOU: the owner's words of 22:34 UTC on 2026-12-15, "Speed it up.
+   Do one merge for all of it" and "This is not the engine. This is the surface. Why are you being so strict. Fast
+   track it all and then we can fix it afterwards.", ruled in the chair's entry X-7, points 2 (c) to (i), on the
+   record. WHERE YOUR START FILE, COMMON OR AN EARLIER ENTRY ASKS MORE OF A JOINER FOR LOOK-ONLY WORK, X-7 AMENDS IT:
+   no group levels; no wide unit batch, design batch, lint batch or browser batch before the push; no red outside the
+   security folder stops a merge or the push; none is cured at the merge; each is listed once in your STATE under TO
+   FIX AFTERWARDS (your predecessor's list stands: add to it, do not make it again). KEPT, WHOLE: ONE run of the
+   security folder, whole and by name, ONE worker, on the merged tree BEFORE its push (N-141 point 1 (b)): a security
+   case that is green on your base and red on the merged tree stops the push, whoever's file it is, and no such tree
+   is pushed anywhere; the result to expect is the join's own two alone, as your predecessor's STATE names them with
+   its figure. NO TEST CHANGED, SKIPPED OR GIVEN MORE TIME; no ceiling raised; the hook never bypassed; never a forced
+   push. You merge and read: you write no cure, take no picture and move no word. THE BATCH, IN THIS ORDER, EACH AT
+   THE SHA NAMED AND AT NO OTHER, each read by name by the chair at 23:28 UTC on 2026-12-15: (1)
+   `lane/draft-actions-2026-12-15` at `9573312ad89d952b82ea130ae82da3effc9270c4` ("Share" on a just-saved draft, read
+   and accepted by the chair; the seal beside the town's name on a draft's bar; the close). Your predecessor merged
+   this lane at an earlier sha and lists the files that met (the toolbar and its test, two browser cases): settle them
+   again as its STATE words them. (2) `lane/site-page-gallery-2026-12-08` at
+   `c9190021ad388d934af30b57bf4a5cbaef6ebc71` (the Gallery's one-column gap; the prices' plans table in two columns, a
+   style sheet alone). `src/styles/pricingPage.css` IS ADDED ON BOTH SIDES: the lane's file is the join's file as it
+   stood, plus one section at its foot. Take the lane's side, then compare it with the join's side: if the join's side
+   holds a line the lane's side lacks, keep both (the join's lines, then the lane's last section at the foot). (3)
+   `lane/look-panels-2026-12-14` at `e2315d03f74cb643765165cd4f9fd264d44bd33a` (the Library's campaign folder head on
+   a phone, read and accepted by the chair; above it commits of STATE alone, read). (4) `lane/look-buttons-2026-12-15`
+   at `8a75f6c3dd15148a2a3e6102dd09b15889b402b0` (the hand-written buttons as blots; the shared icon button's word
+   form carries one class for the link's sign, by an opt-in that is off around the sign-in pop-up's mount and the
+   map's: read by the chair line by line and accepted; no file of the pop-up, the map or the share panel changed). (5)
+   `lane/dossier-ground-2026-12-14` at `068eb941d02dc1e26b00405d117f8e6161f96bd0` (the joint of the bar and the box;
+   the link's sign on every link and on the controls drawn as words, one rule of one style sheet, read by the chair;
+   the sign-in pop-up left out of it). WHERE TWO LANES MEET ON ONE LINE: keep both sides' intent; where both cannot
+   stand, the lane merged later keeps its look; list each meeting in STATE in one line. A MEETING UNDER THE SECURITY
+   FOLDER OR THE DATABASE'S FOLDER: that merge is abandoned, nothing of that lane is pushed, it is named to the chair
+   by its label alone, and the batch goes on without it. THEN THE ONE SECURITY RUN. Push the moment it is read. Send
+   ONE line: SECOND MERGE PUSHED and the full sha, with the run's figure; or SECOND MERGE STOPPED and the label. Then
+   make the RESUME PLAN current for a successor ON ANOTHER ACCOUNT, which holds none of this account's sessions or
+   messages, and END YOUR TURN. DO NOT SPEND YOUR FIRST MINUTES READING WIDELY: read what binds (the nevers of
+   COMMON), your predecessor's STATE from its RESUME PLAN, and merge. End your turn after each message you send me, so
+   that mine reach you.
+6. BESIDE YOU: On branches of their own, none of them yours, every one closed or idle: LOOK BUTTONS 2
+   (`lane/look-buttons-2026-12-15`); DOSSIER GROUND 10 (`lane/dossier-ground-2026-12-14`); LOOK PANELS 8
+   (`lane/look-panels-2026-12-14`); SITE-PAGE GALLERY 12 (`lane/site-page-gallery-2026-12-08`); DRAFT ACTIONS 8
+   (`lane/draft-actions-2026-12-15`). ON YOUR OWN LANE, UNTIL THE CHAIR'S MESSAGE: FIFTH JOIN 14, its one writer. The
+   two group joiners are stood down: nothing is merged on `lane/fifth-join-c-2026-12-15` or
+   `lane/fifth-join-d-2026-12-15` any more. Every other lane of the program waits on the owner's order. None writes to
+   your lane. You write to none and message none but the chair.
+6b. BY GUARANTEE (SECURITY CLASS): your rows are on the record by a label and a word, and nothing of where. This
+message carries no particular of any find. A message with particulars goes into no file, and a pushed file says WHAT
+is guaranteed, never HOW a reader could see a withheld thing.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE OF A JOINER (T-52 point 2 (aq) and point 4 (a)): YOU END YOUR TURN AFTER EACH BATCH'S PUSH LINE AND
+   AFTER EACH STOP, since a message of the chair's reaches you only when your turn ends, and the next tips come by
+   message. Where your start file's (a) says to go on in the same turn after a push, this point is the newer. While a
+   long run goes in the background, keep your turn with foreground waits of under ten minutes (COMMON point 14).
+9. Say in one line, in your first message, that you hold this seating message, and in a second that your start file's
+   sha256 matched.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

@@ -1,0 +1,41 @@
+ORDER BY MESSAGE TO DOSSIER GROUND 10, AS SENT at 23:18 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DOSSIER GROUND 10, 23:18 UTC on 2026-12-15. THE LINK'S SIGN AT
+0a9e7149bf122eec0e6fd675356dc86c2acc45db IS TAKEN. ONE MORE UNIT ON IT, THE FAST WAY, BEFORE YOUR CLOCK STOP OF 23:50
+UTC.
+
+WHAT I MEASURED on a real build that holds the buttons' lane, your rule laid in, every link hovered, at 1440, on the
+landing, the prices' page, Create, the Library and the Gallery: each page holds six or seven true links in all; five
+of them are the footer's, where the sign is the stroke alone (their colour and underline are set inline); the rule
+changed one other link. So the rule is right and reaches almost nothing a visitor reads as a link: nearly every
+clickable word of the site is a button drawn as words. The owner's words were "every single link on the website
+without exception".
+
+UNIT 3: THE SAME SIGN ON THE CONTROLS DRAWN AS WORDS ALONE (no ground, no edge), whatever their element. Add them to
+the same rule in a11y.css, same ink variable, same stroke, same underline, same fade, on hover where a pointer hovers
+and on the keyboard's focus:
+(1) the site grammar's link button, .sg-linkbtn;
+(2) the frame's verbs, .lk-verb, on the paper and on the dark bar (NOT .lk-verb--launch, which is a drawn button, and
+   not a disabled one);
+(3) .lk-houses-verb;
+(4) the box's section links and its "top" link (SectionList.jsx: whatever class the entries' own controls carry);
+(5) any other class you find by ONE search of the style sheets for a control with no ground and no border that prints
+   words (a tab, a "Copy link", a "Show more"): add each that is plainly a word link; leave out anything that is a
+   blot, a boxed button, a chip, a switch or a tab drawn as a tab. List what you added and what you left out, by
+   class, in STATE.
+A control that already underlines at rest keeps its underline and takes the ink and the stroke. The width of no
+control changes. No word moves. No .jsx file changes unless a control carries no class at all; then leave it and list
+it.
+
+ONE CORRECTION TO THE RULE AS BUILT: :not(.sg-signin-sheet *) leaves out the sheet of the three pages a mail leads to,
+not the sign-in pop-up. The pop-up's root already carries aria-labelledby="auth-modal-title" (AuthModal.jsx, which you
+do not touch): leave the pop-up out by that hook as well, in every selector of the rule.
+
+LEFT AS BUILT, mine to tell the owner: the header's painted menu is not reached; the share panel's links are reached
+(no file of it changed).
+
+Push as one commit when the hook passes, send me its full sha in one line, RESUME PLAN current, end your turn. If it
+is not done by 23:50 UTC, push nothing half-made: list it under TO FIX AFTERWARDS and close. Say in your first line
+that you hold this order.

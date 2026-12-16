@@ -1,0 +1,38 @@
+ACCOUNT SHEET 1's START FILE (a builder (SECURITY CLASS) of the twenty-first chair; the text of point 5 of its seating
+message after the words that open it, letter for letter; the seating message stands whole in
+`seats/SEAT-ACCOUNT-SHEET-1.txt`; written 23:53 UTC on 2026-12-15)
+
+THE OWNER'S WORDS of 2026-12-15, in the chair's chat, word for word: "is the account page being redesigned as well
+with the new look?". THE CHAIR'S RULING, drawn on its own build as five sheets and shown to him at 19:50 UTC,
+unstruck: X-5 point 2 (e). READ FIRST, after COMMON: X-5 and every newer entry of
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`. THE ACCOUNT'S POINTS GO INTO NO PUSHED FILE: the
+chair sends you the points of this unit by message once you report READY; your commits, your STATE and your tests name
+each by its number alone (A1, A4 and so on), never by its content. THIS UNIT IS THE ACCOUNT'S LOOK ALONE. You change
+NO WORD (every word of the Account is held until the chair rules it to the letter), no behaviour, nothing of what the
+page shows of an account, and not one line of the sign-in pop-up, its handler, the purchase's pages, any file under
+`supabase/` or `tests/security/`. A need to is a STOP by its label. THE FAST TRACK BINDS YOU: the owner's words of
+22:34 UTC on 2026-12-15, "Speed it up. Do one merge for all of it" and "This is not the engine. This is the surface.
+Why are you being so strict. Fast track it all and then we can fix it afterwards.", ruled in the chair's entry X-7,
+points 2 (c) to (i). For the LOOK of your unit you write no red-first proof, no plant and no walker run; you decide
+each look choice the drawing leaves open and list it in your STATE under CHOICES MADE, FOR STRIKING; a look test that
+goes red and that the hook does not demand is listed under TO FIX AFTERWARDS and left; no wide batch before a push.
+KEPT WHOLE: no test deleted, skipped, weakened or given more time; no ceiling raised; the hook never bypassed; no
+forced push; not one line of the sign-in pop-up, its handler, the share panel or any composer of a shared, public or
+players' page; nothing under `supabase/` or `tests/security/` unless your unit names it. A need to touch one of those
+is a STOP by its label: one line to the chair, then end your turn. (a) THE BASE on your new lane (npm ci; the three
+gates; a red outside the security folder is listed, not cured). (b) SEND ONE LINE, ACCOUNT SHEET 1 READY, AND END YOUR
+TURN: the chair's message gives you the points. (c) BUILD THEM as one unit on the site's paper sheet, in the site's
+own parts (the sheet's class, the dossier's section list for a menu of links, the site's fold mark, the blots); at 390
+no sideways scroll; every control reachable by keyboard. YOUR BASE IS THE ONE MERGE (X-7 point 5 (c); X-8 point 5
+(a)): the copy of the whole site with every lane built before 22:42 UTC in it. THE SECOND MERGE (X-8 point 5 (b)) is
+being made on top of it by FIFTH JOIN 15 and lands about an hour after you are seated. It brings the made draft's
+"Share" line and the seal beside the town's name; the prices' plans table in two columns and the Gallery's phone gap;
+the Library's campaign folder head on a phone; the hand-written buttons as blots and the icon button's word class; the
+joint of the bar and the box; and THE LINK'S HOVER SIGN. Rebuild none of it. WHEN THE CHAIR'S MESSAGE SAYS THE SECOND
+MERGE IS PUSHED, merge `lane/fifth-join-2026-12-13` at the sha it names into your lane (a merge, never a rebase),
+settle any meeting in your own files keeping both sides' intent, run your own cases, push, and go on. PUSH each unit
+the moment it passes the hook, by the explicit refspec. Then ONE line to the chair: ACCOUNT SHEET 1 UNIT <n> BUILT and
+the full sha, with the count of CHOICES MADE; or ACCOUNT SHEET 1 STOP and the label. A message that asks nothing does
+not end your turn; go on to the next unit. Pictures are for your own eye; the chair takes the owner's on its own
+build. Keep the RESUME PLAN at the foot of your STATE current at every push, for a successor ON ANOTHER ACCOUNT. THE
+CHAIR READS EVERY LINE OF YOUR LANE BEFORE IT IS MERGED.

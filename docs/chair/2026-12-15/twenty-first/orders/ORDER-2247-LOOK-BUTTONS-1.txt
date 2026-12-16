@@ -1,0 +1,10 @@
+ORDER BY MESSAGE TO LOOK BUTTONS 1, AS SENT at 22:47 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LOOK BUTTONS 1, 22:49 UTC on 2026-12-15. YOUR CLOCK STOP MOVES
+FROM 23:15 TO 23:40 UTC: the allowance runs slower than I feared, and U7 is the largest piece left of the owner's word
+on the buttons. Your branch at afbb424d054afc7cbb5c6b5b6dbaf9b6ad9a94c0 is in the one merge, whose security run is
+going. What you push by 23:40 goes into one more merge after it. Push every 15 minutes or so, so that a cut loses
+little. At 23:40 UTC: push what passes the hook, RESUME PLAN current (what of U7 is done, by folder, and what is
+left), your tip in one line, end your turn. No answer is needed.

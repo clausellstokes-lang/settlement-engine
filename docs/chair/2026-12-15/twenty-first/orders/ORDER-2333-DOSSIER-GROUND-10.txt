@@ -1,0 +1,11 @@
+ORDER BY MESSAGE TO DOSSIER GROUND 10, AS SENT at 23:33 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DOSSIER GROUND 10, 23:33 UTC on 2026-12-15. YOU CLOSE. I read
+your lane to 068eb941d02dc1e26b00405d117f8e6161f96bd0 (the joint of the bar and the box; the link's sign; the sign on
+the controls drawn as words; the one class added): accepted, and it goes into the second merge at that sha. You write
+nothing more on your lane. If your RESUME PLAN at that tip is not current for a successor ON ANOTHER ACCOUNT (what the
+rule does not reach, as you listed it; C3's one red and its unrun checks; the rule's weight over a pressed state),
+make it current in STATE alone, push that one commit, and send me the tip in one line; if it is current, send me one
+line saying so. Then end your turn. This asks nothing else.

@@ -1,4 +1,4 @@
-# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 22:44 UTC on 2026-12-15)
+# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 00:01 UTC on 2026-12-15)
 
 The next chair starts from this file if this session ends before the work does. Nothing below is a coding assignment
 by itself; the next chair rules on each step.
@@ -21,19 +21,21 @@ by itself; the next chair rules on each step.
    skin's buttons are blots too; THE TWO VOICES STAND (the header and the paintings are not toned down, the sheets not
    stripped further); the Gallery's first screen draws its listings as Create's Founding Worlds entries are drawn,
    with no boxes.
-6. WHERE THE WORK STANDS IS X-7, READ WITH X-6 AND X-5. X-7's points 2 (c) to (i) are THE FAST TRACK, the owner's word
-   of 22:34 UTC on 2026-12-15 for look-only work: it binds the next chair and every seat. X-7's point 5 is THE ONE
-   MERGE of all that was built: FIRST read `lane/fifth-join-2026-12-13` by name. A tip past
-   `c337fb94d573bf344fbcbc988f3695a321d1f8ab` that holds the seven lanes of X-7 point 5 (c) is that merge, pushed; if
-   the lane still stands there, seat one joiner with that point as its order. X-7's point 10 is the table of tips, its
-   point 4 what each seat built and what the chair read, its point 9 what is owed, in order. Each lane's STATE holds
-   its RESUME PLAN at its foot.
-7. BEFORE A SEAT BUILDS A NEW FORM THE OWNER SEES ITS DRAWING. Drawn, shown and NOT YET SEATED at X-7: the link's
-   sign; the Library's sheet; the visitor's page of a Gallery settlement with its comments on the paper; the Account's
-   sheet; the prices' table in two columns; the main button three ways (X-7 point 2 (l)). UNDER THE FAST TRACK the
-   first five are seated at once, five seats at a time, each from its drawing. Owed to him as drawings from the
-   chair's own hand: the after-save card's removal; the sign-in pop-up after the pass. He strikes by number; what he
-   does not strike is built.
+6. WHERE THE WORK STANDS IS X-8, READ WITH X-7, X-6 AND X-5. X-7's points 2 (c) to (i) are THE FAST TRACK, the owner's
+   word of 22:34 UTC on 2026-12-15 for look-only work: it binds the next chair and every seat. X-8's point 5 is THE
+   JOIN: THE ONE MERGE of X-7, pushed at `485cf28e978ad089b517fd3aa19ac9a6a4096063`, and THE SECOND MERGE of what the
+   seats pushed after it, ordered to one joiner as five lanes at five shas. FIRST read `lane/fifth-join-2026-12-13` by
+   name. A tip whose history holds the five shas of X-8 point 5 (b) is the second merge, pushed: the look as built
+   stands in it whole. A tip that stands at `485cf28e978ad089b517fd3aa19ac9a6a4096063`, or past it by STATE alone:
+   seat one joiner on it with X-8 point 5 (b) as its order. X-8's point 10 is the table of tips, its point 4 what each
+   seat built and what the chair read, its point 9 what is owed, in order. Each lane's STATE holds its RESUME PLAN at
+   its foot.
+7. BEFORE A SEAT BUILDS A NEW FORM THE OWNER SEES ITS DRAWING. BUILT SINCE X-7, each from its drawing: the link's
+   sign; the prices' table in two columns. SEATED IN X-8 (point 3), each from its drawing: the Library's sheet; the
+   visitor's page of a Gallery settlement with its comments on the paper; the Account's look; Create's two kinds of
+   fold head. Drawn and NOT ordered: the main button three ways (X-7 point 2 (l)): his word is owed. Owed to him from
+   the chair's own hand: pages from the joined tree after each merge; the after-save card's removal; the sign-in
+   pop-up after the pass. He strikes by number; what he does not strike is built.
 8. THE CHAIR READS FIRST ONLY A SECURITY-CLASS LANE AND ANY LINE THAT OPENS THE SHARE PANEL (X-7 point 2 (e)); every
    other look-only tip is named to the joiner unread and read afterwards. ONE security run on each merged tree before
    its push stands (X-7 point 2 (h)). THE JOINED TREE CARRIES ITS REDS BY NAME UNDER 'TO FIX AFTERWARDS' (X-7 point 9

@@ -1,0 +1,48 @@
+GALLERY VISITOR 1's START FILE (a builder (SECURITY CLASS) of the twenty-first chair; the text of point 5 of its
+seating message after the words that open it, letter for letter; the seating message stands whole in
+`seats/SEAT-GALLERY-VISITOR-1.txt`; written 23:52 UTC on 2026-12-15)
+
+THE OWNER'S WORDS of 2026-12-15, in the chair's chat, letter for letter in X-4 point 1 (b) and (l) to (o) and X-5
+point 1 (a) to (c): the settlement's picture leaves the top and becomes the page's ground; "but that entire first card
+is simply gone"; the import, the vote and the report go into the bookmark's Actions; the comments at the bottom, on
+the paper, "Sign in to comment" beside their title; one up vote, no down vote; "comments get up votes as well". THE
+CHAIR'S RULING, drawn on its own build and shown to him at 20:18 UTC, unstruck: X-4 point 2 (i) to (k), refined in X-5
+point 2 (b) (its TEN POINTS and its two decisions), and X-5 point 2 (a) (the comments). READ FIRST, after COMMON: X-4
+and every newer entry of `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`. THE PAGE IS SECURITY
+CLASS BY GUARANTEE: IT SHOWS OF A SETTLEMENT NOTHING IT DOES NOT SHOW TODAY. Every field it prints comes from the data
+the page receives today, by the same path; you change no composer and no reader of the stored settlement. RED FIRST,
+FOR THE GUARANTEE ALONE: one case that renders the page from one fixture of a shared settlement, signed out and signed
+in, records every text and every link target the page prints that comes from the settlement, and shows that your page
+prints none that the record lacks (each control the ruling moves or renames named in the case). THE FAST TRACK BINDS
+YOU: the owner's words of 22:34 UTC on 2026-12-15, "Speed it up. Do one merge for all of it" and "This is not the
+engine. This is the surface. Why are you being so strict. Fast track it all and then we can fix it afterwards.", ruled
+in the chair's entry X-7, points 2 (c) to (i). For the LOOK of your unit you write no red-first proof, no plant and no
+walker run; you decide each look choice the drawing leaves open and list it in your STATE under CHOICES MADE, FOR
+STRIKING; a look test that goes red and that the hook does not demand is listed under TO FIX AFTERWARDS and left; no
+wide batch before a push. KEPT WHOLE: no test deleted, skipped, weakened or given more time; no ceiling raised; the
+hook never bypassed; no forced push; not one line of the sign-in pop-up, its handler, the share panel or any composer
+of a shared, public or players' page; nothing under `supabase/` or `tests/security/` unless your unit names it. A need
+to touch one of those is a STOP by its label: one line to the chair, then end your turn. WORDS: the only words you set
+are those the ruling names ("Import", "Forge your own", "Vote", "Copy link", "How it was made", "Report", "Jump to",
+"Top", "Comments" with its count, "From the maker", "Sign in to comment", "Post comment"); every other word stays as
+today's code prints it, and where today's code prints a line about money or a plan in some state, that line stays word
+for word and is listed. A press that needs an account, signed out, opens the sign-in pop-up that exists (the owner's
+rule). UNIT 1, THE PAGE: the ten points of X-5 point 2 (b) in its order, with its two decisions, and the comments of
+X-5 point 2 (a) WITHOUT their vote; the Gallery's listing and its first screen stay as the one merge has them. UNIT 2,
+ONLY AFTER UNIT 1 IS PUSHED: THE COMMENT'S UP VOTE. One migration file in the repository's own form, NEVER APPLIED: no
+hosted database is touched and the `supabase` command is never run; the owner applies it by his own hands. Its cases
+in the security folder red first, in that folder's own habit. The arrow and the count are built behind one switch that
+is OFF until the owner has applied the migration, so that nothing promises a vote that cannot be stored. No down vote
+anywhere. Name the migration's file and the switch in your push line. YOUR BASE IS THE ONE MERGE (X-7 point 5 (c); X-8
+point 5 (a)): the copy of the whole site with every lane built before 22:42 UTC in it. THE SECOND MERGE (X-8 point 5
+(b)) is being made on top of it by FIFTH JOIN 15 and lands about an hour after you are seated. It brings the made
+draft's "Share" line and the seal beside the town's name; the prices' plans table in two columns and the Gallery's
+phone gap; the Library's campaign folder head on a phone; the hand-written buttons as blots and the icon button's word
+class; the joint of the bar and the box; and THE LINK'S HOVER SIGN. Rebuild none of it. WHEN THE CHAIR'S MESSAGE SAYS
+THE SECOND MERGE IS PUSHED, merge `lane/fifth-join-2026-12-13` at the sha it names into your lane (a merge, never a
+rebase), settle any meeting in your own files keeping both sides' intent, run your own cases, push, and go on. PUSH
+each unit the moment it passes the hook, by the explicit refspec. Then ONE line to the chair: GALLERY VISITOR 1 UNIT
+<n> BUILT and the full sha, with the count of CHOICES MADE; or GALLERY VISITOR 1 STOP and the label. A message that
+asks nothing does not end your turn; go on to the next unit. Pictures are for your own eye; the chair takes the
+owner's on its own build. Keep the RESUME PLAN at the foot of your STATE current at every push, for a successor ON
+ANOTHER ACCOUNT. THE CHAIR READS EVERY LINE OF YOUR LANE BEFORE IT IS MERGED.

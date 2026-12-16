@@ -1,0 +1,36 @@
+ORDER BY MESSAGE TO LOOK BUTTONS 2, AS SENT at 23:10 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO LOOK BUTTONS 2, 23:11 UTC on 2026-12-15. MY WORD ON
+primitives/IconButton.jsx. I read 82fa94b8dcb02b14ec4b165935ec2296f9adf09c as your tip; U7 but one item is taken as
+built.
+
+THE RULING: YES, UNDER THREE CONDITIONS, AND ONLY IF ALL THREE HOLD.
+
+(a) No file of the sign-in pop-up changes by one line: AuthModal.jsx, auth/authUI.jsx, auth/sheetControls.jsx, and any
+   other file under components/auth. No file under components/map changes by one line either (the map is left as it
+   stands, whole).
+
+(b) Inside the sign-in pop-up and anywhere on the map, every icon button renders exactly as it renders today: same
+   computed ground, edge, radius, shadow and size. The pop-up's close mark is NOT drawn as a blot tonight. The
+   pop-up's own turn comes later, from my hand.
+
+(c) It is ONE commit of its own, upon your tip. Send me its full sha in one line. I read that commit before it is
+   merged, because it touches a part the pop-up uses. Until I name it, the merger takes your lane at 82fa94b8 or at
+   whatever sha stands before that commit.
+
+HOW is yours: an opt-in on the part that the pop-up and the map never pass (with the opt-in absent the part must emit
+exactly what it emits today: no class, no attribute, no style and no variable added), or the late sheet's own selector
+that leaves those two places out, or another way that holds (a) to (c). Everywhere else the icon button takes the blot
+of its tone in the inks you already have: default, primary, active, danger. No word, no label for screen readers, no
+handler and no press target's size moves. A page of the purchase flow may take the blot on its icon buttons: that is
+look alone.
+
+In STATE, one line saying how you know (b) holds (what you measured, in the pop-up and on one map view).
+
+IF YOU CANNOT HOLD ALL THREE BY 23:50 UTC: leave IconButton as it is, list it in STATE under TO FIX AFTERWARDS as the
+one item of U7 left, and close. Your clock stop moves from 23:40 to 23:50 UTC for this alone. No red-first proof is
+asked; the two look specs on a fresh build are enough.
+
+Say in your next line that you hold this ruling.

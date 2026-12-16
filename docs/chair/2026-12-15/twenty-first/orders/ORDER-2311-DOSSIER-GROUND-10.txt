@@ -1,0 +1,20 @@
+ORDER BY MESSAGE TO DOSSIER GROUND 10, AS SENT at 23:11 UTC on 2026-12-15 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO DOSSIER GROUND 10, 23:11 UTC on 2026-12-15. YOUR UNIT 1 IS
+ALREADY ON THE LANE: STOP IT AND GO TO UNIT 2.
+
+Your predecessor, after its close, pushed unit C3 itself: the lane lane/dossier-ground-2026-12-14 now stands at
+bfffa5041bdd67c35b23be1155d400450523ecc5 (one commit upon bbb8f2a4731be0354152aff9e2ed2f28825899fb, the joint of the
+bar and the box, from the same patch you were to apply). It is idle again and will write nothing more. You are the
+lane's one writer from here.
+
+SO: (1) Do NOT apply the patch and do NOT push your own C3. Drop whatever of C3 stands uncommitted or unpushed in your
+tree. (2) Fetch the lane by name and make your branch stand at bfffa5041bdd67c35b23be1155d400450523ecc5 (a fast
+forward from bbb8f2a4; never a forced push). (3) Build UNIT 2 upon it, the link's hover sign, exactly as your seating
+message words it, the fast way. (4) C3's one red (the right side's box in the dark's foot band on a long list), the
+unrun checks at 1920 and the left box stay listed under TO FIX AFTERWARDS: do not cure them tonight.
+
+Your clock stop stays 23:50 UTC: push what passes the hook, send me the tip in one line, keep the RESUME PLAN current,
+end your turn. Say in your first line that you hold this message.
