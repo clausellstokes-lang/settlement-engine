@@ -1,0 +1,29 @@
+ORDER BY MESSAGE TO GALLERY VISITOR 1, AS SENT at 07:14 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO GALLERY VISITOR 1, 07:14 UTC on 2026-12-16. A SECOND NEW UNIT,
+(51), after (50) on the same branch. THE LIVING-WORLD FIGURE GOES. The owner's words: "Also remove the living world #
+from each gallery view and settlement view. It does nothing for actual users".
+
+(a) The visitor's page: the dark bar's facts lose "Living world N" (GalleryDetail.jsx, `barVisit.facts`). The terrain
+   stays.
+(b) The listing card: its marks line loses "Living world N" (GalleryListCard.jsx). "Curated" and "Unlisted" stay, and
+   where neither stands the line goes.
+(c) The Gallery's campaigns tab: the campaign row loses its badge (GalleryCampaigns.jsx, `AlivenessBadge`). World age
+   and the count of settlements stay.
+(d) A CHOICE OF MINE, shown to the owner for striking: the collection "The Most Alive Worlds" (src/lib/galleryHubs.js,
+   `/gallery/most-alive`) goes, and with it any sort or link that ranks by that same figure. A ranking by a figure the
+   reader no longer sees means nothing to them. Its address then gets the Gallery's own handling of an unknown
+   collection. A route list, sitemap or page description that names it goes too.
+(e) Anything this leaves mounted nowhere (`AlivenessBadge.jsx`, and `GalleryCard.jsx` if nothing mounts it) may go
+   with it. Name what went.
+
+WHAT STAYS: the figure's computing and storing (src/lib/galleryAliveness.js, src/lib/gallery.js, and the share panel,
+which stays untouched), so no call and no read changes. Nothing else a visitor is shown changes. This removal is the
+owner's order, of a figure everyone could see; it opens nothing.
+
+TESTS: re-aim each test that pinned the figure (the card's line in case (6) becomes "Curated"), old beside new in your
+report. Add a case that no Gallery view and no visitor's page prints "Living world". None weakened otherwise, none
+skipped, no ceiling raised. Report the commits, the files and CHOICES MADE, FOR STRIKING. Say in your next line that
+you hold this order.

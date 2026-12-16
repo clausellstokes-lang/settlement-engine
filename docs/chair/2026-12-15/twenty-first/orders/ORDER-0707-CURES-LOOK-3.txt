@@ -1,0 +1,21 @@
+ORDER BY MESSAGE TO CURES LOOK 3, AS SENT at 07:07 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 3, 07:07 UTC on 2026-12-16. A NEW UNIT FOR YOU, (49),
+FAST TRACK (look only, no words). THE ACCOUNT'S PROFILE: REMOVE ITS "Save profile" BUTTON.
+
+Why: in src/components/account/AccountProfileSection.jsx (about line 185) the button calls
+handleSaveProfilePreferences, which saves only the email-notice setting (shown nowhere) and the AI model choice. Since
+(31), the model field has stood on Data (AccountModelPreferenceField.jsx) with its own button calling the same
+handler, its own error and its own "Saved". So Profile's button saves nothing that Profile shows.
+
+What: remove that button from Profile, and Profile's error slot for that save if nothing else on Profile sets
+`profileError`. Also remove the props Profile then no longer reads, and their passing. Data's field and button stay
+exactly as they are. Name, picture, credit toggle and chair line keep their own saves, untouched. No new words.
+
+Tests: no test names "Save profile" today. Add one case that Profile has no such button and that Data's model field
+still has its Save. None weakened, skipped or given more time; no ceiling raised.
+
+Build on your tip 473fe109 and push. Report the commit, the files, and CHOICES MADE, FOR STRIKING. Say in your next
+line that you hold this order.

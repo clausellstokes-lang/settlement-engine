@@ -1,0 +1,11 @@
+ORDER BY MESSAGE TO STRICT E 2, AS SENT at 07:17 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT E 2, 07:17 UTC on 2026-12-16. Part 6 received. SIGNED, A
+MOVE OF PINS BY ONE CATALOGUE ENTRY: the stale catalogue regenerated, and with it compendiumEntryCensus 476 to 477,
+the sitemap's count, and the three compendiumGrammar counts (Mechanical 59 to 60, undo 78 to 79, A-Z war 23 to 24).
+Move each only after you have proved the move is that one entry (setBookmarksSide) and nothing else, and list each old
+beside new in STATE. No ceiling is raised by it. SIGNED as well: the Size and region page-words pin, 2,160 to 2,135, a
+count going down. Rows 169, 170 and 174 stay another's and as they stand. Go on building, then report your close line
+with the full sha.

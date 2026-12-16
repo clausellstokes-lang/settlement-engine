@@ -1,0 +1,32 @@
+ORDER BY MESSAGE TO GALLERY VISITOR 1, AS SENT at 07:12 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO GALLERY VISITOR 1, 07:12 UTC on 2026-12-16. A NEW UNIT, (50), on
+the owner's picture of the visitor's page at the desk, signed out and scrolled to the comments. His words: "The random
+border? Also even in the comments the bookmark should still be there".
+
+(a) THE BORDER. Between the settlement's sheet and the lower sheet a hard-edged box shows: a straight line across the
+   lower sheet's top, straight upright edges at its two top corners, and the ground inside them a lighter tint than
+   outside. Your (46) head (the turned-over foot band in `::before`) and the sheet's own ground (`background:
+   var(--sem-page-bg)` over its box) meet there. CURE: the lower sheet's four edges dissolve into the ground as the
+   settlement's sheet's sides and foot do, with no straight line, no square corner and no band of another tint
+   anywhere between or around the two sheets. The means are yours. Prove it with pictures at 1440 wide, at 1000 wide
+   and at 390, signed out and signed in, with a maker's picture as the ground and without one. Look at each before you
+   send it.
+
+(b) THE BOOKMARK. At the desk, the box (its fold marks, Jump to and Actions) stays in view as the reader goes on
+   through "From the maker", "Readers say" and the comments, down to the page's foot, and stops above the footer. It
+   no longer scrolls away with the settlement's sheet. On the phone, the box does through the comments what it already
+   does on the sheet. One way: render the lower sheet inside the column the box is pinned in, through a slot only your
+   page fills, so no other page that mounts the same dossier view changes. Nothing the box shows changes, and nothing
+   any page shows changes.
+
+(c) A CHOICE OF MINE, shown to the owner for striking: Jump to ends with "Comments", a link to the comments' head, in
+   the same form as the other section links.
+
+SECURITY CLASS BY GUARANTEE, as before: no condition on what a visitor is shown, no call and no read changes; no file
+under supabase/ or tests/security/ changes; the share panel and the composers stay untouched. TESTS: add cases for
+(b), that the box's column holds the comments, and for (c). None weakened, skipped or given more time; no ceiling
+raised. Build on b2fde185 and push. Report the commit, the files, the pictures' paths, and CHOICES MADE, FOR STRIKING.
+Say in your next line that you hold this order.

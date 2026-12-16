@@ -2800,3 +2800,179 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     2's standing reds, each named in its STATE; the phone chrome's floor census (3); About's operations count case;
     Create and the Compendium disagreeing on the threat of two archetypes; a sample page's own copy of two old plan
     lines; and the unit, design and browser batches not run on the merged trees.
+
+- **X-14 THE SIXTH MERGE ACCEPTED; THE SEVENTH IN ITS SECURITY RUN; THE OWNER'S COMMUNITY TAB, ITS MAKER'S VIEW AND
+  REPLIES WITH @NAMES DRAWN AND ORDERED; STRICT J 1 ACCEPTED; STRICT G 2, STRICT D 1 AND COMMUNITY REPLIES 1 SEATED
+  (written 08:41 UTC on 2026-12-16).**
+  - 1. HIS WORDS SINCE X-13, each answered at once and in plain words.
+    - (a) At about 07:11 UTC, stopping the chair's wait for the sixth merge, on his own picture of the lower sheet of
+      a Gallery settlement's visitor page at the desk, he typed: "See the error here: The random border? Also even in
+      the comments the bookmark should still be there". The chair answered: he is right on both. RULED AS (50) to
+      GALLERY VISITOR 1 at 07:12 UTC: the lower sheet's head fades into the ground on every side as the settlement's
+      sheet does, and the bookmark stays in view through the lower sheet and its comments; the chair's addition, for
+      striking: "Comments" is the last link of "Jump to". The lower sheet itself was replaced by Community at 07:48
+      UTC (point (e)).
+    - (b) At about 07:13 UTC he typed: "Also remove the living world # from each gallery view and settlement view. It
+      does nothing for actual users". RULED AS HIS ORDER, (51) to GALLERY VISITOR 1 at 07:14 UTC: the figure leaves
+      the listing card, the dark bar of a Gallery settlement's page and the Gallery's campaigns tab; the chair's
+      addition, for striking: the collection that ranks settlements by that figure goes too. The figure is still
+      worked out behind the share panel, which stays untouched.
+    - (c) At about 07:14 UTC he typed: "Get back to it". The chair went back to the sixth merge. At 07:18 UTC he
+      stopped a wait with no words; the chair carried on.
+    - (d) At about 07:20 UTC he typed: "The next thing, on the from the maker piece, the maker's public name and their
+      avatar (which they can upload in accounts) should be shown. In addition, the from the maker section, what do you
+      think about making it a second black bar like the top of the dossier?" The chair answered yes to both and drew
+      it on the fifth merge (four pictures, sent at about 07:33 UTC, four faults numbered), and told him the two
+      things the change carries: a line on the Account about the maker's picture changes (a held line, the chair's
+      draft, his to strike), and a database change of his. RULED AS (52) to GALLERY VISITOR 1 at 07:34 UTC, BY MESSAGE
+      ALONE; STRICT G 1 told to leave that Account line alone.
+    - (e) At about 07:45 UTC, stopping the chair's work, he typed: "Carful because it's fade is overlapping with the
+      bookmark." and "Let's actually Rethink the comment section. Okay so. Let's add (only for public share gallery
+      views) a new major tab that I'm calling it community. It will have three subtabs 1. The full description the DM
+      wrote and can adjust in the share configurations, of the settlement 2. Comments with the tag vote system 3. From
+      the maker which will show links to other settlements made public by the user. With this I would also move the
+      maker's avatar to the top right empty space of the black bar of the dossier with their public name. This gets
+      rid of our comment section underneath the dossier. What do you think?" The chair answered: yes, better than a
+      second sheet under the dossier, whose own edges caused every fault he had caught there; with four changes for
+      striking: the comment count in the dark bar beside the shared date and the views, as a link that opens Community
+      on Comments; Community at the far right of the tab row, a little apart; the first sub tab named "Description",
+      the share panel's own word; no empty sub tab (with no description Community opens on Comments; with no other
+      listed settlement of the maker there is no "From the maker"; Readers say heads Comments). Community stands only
+      on a settlement listed in the Gallery: link-only shares and players' pages do not get it. GALLERY VISITOR 1 was
+      held at 07:48 UTC on the lower sheet and the second dark bar; (52)'s guarantee stands.
+    - (f) At about 07:56 UTC, quoting the chair's second change ("Put Community at the far right of the tab row, a
+      little apart. A town has a community too, so next to People or Traditions the word would read as one of the
+      town's own tabs."), he typed: "To this, no it's just the right most". STRUCK: Community is the last tab of the
+      row, with no gap.
+    - (g) THE COMMUNITY DRAWING, on the chair's stand-in build of the sixth merge with the Gallery's newest pieces,
+      sent at about 08:08 UTC, faults first: the stand-in picture; the five main tabs scroll sideways on a phone with
+      a fade; the comment likes wait on his switch; the drawing's "Jump to" reads Top. Choices for striking: "by"
+      before the maker's name; "N comments" in the bar as a link to Comments; From the maker as up to six cards in the
+      face's style; Readers say at the head of Comments; the bookmark's list follows the sub tab. THE CHAIR'S OWN
+      CORRECTION, said to him at once: "From the maker" needs no database change, since a read of a maker's other
+      listed settlements already stands; the only database change is the picture's.
+    - (h) ONE CHOICE PUT TO HIM BY MESSAGE at about 08:14 UTC, on what two reads of a listed settlement give: this
+      record holds that it was put to him and none of its particulars. Nothing is built on it until he answers.
+    - (i) At about 08:21 UTC, stopping the chair's work, he typed: "The community tab will also appear in the Users
+      library view once shared and the user can edit the description freely from there as well that will show on the
+      next authorized update to the shared pages. Also people can respond to comments as well and to specific users
+      with an @users type thing so make that a thing. What are your thoughts?" The chair answered yes to both, with
+      two adjustments. In the maker's own Library view, once listed, Community stands without "From the maker", and
+      the maker edits the description there. On timing it pushed back: the description goes live when the maker saves
+      it in the share panel today and is not part of the copy the snapshot refresh updates; the chair keeps that, so
+      the maker's Save is the authorization; if he wants every public change held for one deliberate update, both
+      editors hold the text and say so. Replies go one level deep; typing @ offers only the people in that
+      settlement's comments and its maker, by public name; a commenter shown as "A DM" can be answered but not named;
+      a reply or an @ shows in Messages; replies get Like and Report; the chair's addition: a small mark beside the
+      maker's name. The chair drew both on its stand-in build and sent four pictures at 08:35 UTC, faults first (the
+      header signed out with the signed-in parts drawn by hand; the comment line, the reply line and the @ list drawn
+      by hand; Readers say without the signed-in picker; the maker's view drawn on an unsaved town; the @ list's blot
+      clipping a letter) and choices (a) to (g) for striking: one level, threads indented with a thin ink rule; @
+      offers only that settlement's commenters and its maker, by the public name the page shows; the MAKER mark; the
+      count counts replies; on a phone, Like, Reply and Report under the words; in the maker's view Description and
+      Comments only, today's editor's eight controls in ink with no box, Save a quiet word with the line "Readers see
+      the change as soon as you save." beside it (held, the chair's draft, built only once proved true against the
+      code); the maker gets no new power over others' comments. RULED AS (55) to GALLERY VISITOR 1 at 08:35 UTC, and
+      COMMUNITY REPLIES 1 seated at 08:36 UTC (point 4). At 08:33 UTC he stopped the chair with no words; it carried
+      on.
+  - 2. WHAT THE CHAIR READ AND RULED SINCE X-13, each by message; the orders that may stand in this record are in
+    `orders/` (point 6).
+    - (a) GALLERY VISITOR 1: (48) READERS SAY at `b2fde18539c1fc296d3552499becf4ad797c4c3f` READ WHOLE AND ACCEPTED at
+      07:07 UTC, its new security file signed and migration 219 added to the owner's list; (50) at `2c13e9be` and (51)
+      at `50c57f8832880c5b7ba2a8733e0086b1550b7d6f` ACCEPTED at 07:37 UTC, its choices standing; (52) at 07:34 UTC and
+      its hold at 07:48 UTC; THE COMMUNITY TAB, (53), with the name half of (52), ordered at 08:11 UTC, the picture
+      half ruled as its own unit (54) after it, and a form of the visitor page's that the tab makes needless reverted
+      with its guarantee case re-aimed; its stop of 08:17 UTC ruled by message; (55) at 08:35 UTC: the maker's
+      Community tab in the Library, the share panel's own editor and save unchanged, red first for the guarantee, (53)
+      pushed before (55) begins. All by message alone, the page being security class by guarantee.
+    - (b) STRICT G 1: its held rows ruled at 07:04 UTC by message alone; its build
+      `053681239f262f51927a3db10ab431512d1a6353` read and accepted; at its line at 07:28 UTC its tip was `7b5415ba`,
+      and STRICT G 2 took its place (point 4). STRICT G 2's rulings of 07:53 and 08:23 UTC by message alone: the pins
+      of the sign-in pop-up's words SIGNED; the rest by label alone.
+    - (b2) STRICT H 1: its three fixes at `677813e99475b3fc69af426cb2ab93461797d1f4` READ WHOLE AND ACCEPTED at 07:08
+      UTC: the dates struck from the page, its ledger and its test; the two Realm marks; its comments citing rows
+      alone. It holds there; it joins the seventh merge.
+    - (c) STRICT K 1: 28 held rows ruled at 07:05 UTC by message alone; its build read whole at `ce6349b2` and
+      accepted save one row whose two lines were the same, made distinct at `d4f5dad77638401b7b38a5b2ea0dd2a97c60da57`
+      (07:23 UTC).
+    - (d) STRICT C 1: ACCEPTED at `7dd85b1aa39a16fee714807005f95d35913b0a28` (07:07 UTC, the fifth merged in) and at
+      `5d3c48b4e40be31a1b42b6172c62d74658b67c9f` (07:17 UTC), its register moved from 20 rows to 17, signed.
+    - (e) CURES LOOK 3: (49), the Account Profile's "Save profile" button removed, ACCEPTED at
+      `79c78429218aa3b659d84ac55198a86d2ed262c5` at 07:17 UTC.
+    - (f) STRICT E 2: its catalogue regenerated and its census pins moved by its one new entry, SIGNED at 07:17 UTC;
+      its page-words pin moved down, SIGNED; ACCEPTED at `74b77879f25dbd84271506eeb1a74308aef0cd9c` at 07:53 UTC.
+    - (g) STRICT F 1: built at `dff3331cc7fedb9d62e665eb18b2e9653a94a417` upon the fifth merge with three more rows;
+      three pin moves SIGNED; one row not built, being a when and not a word; ACCEPTED for the seventh merge. Its note
+      on the Guide's quoted Library controls is owed to STRICT I 1 (point 7).
+    - (h) STRICT J 1: its whole build from the fifth merge to `2a4e0474` READ WHOLE at 08:13 UTC, every source line as
+      ruled and every pin moved with its words; its last row ruled at 08:11 UTC by message alone and built at
+      `c263309d10`; ACCEPTED for the eighth merge at 08:20 UTC.
+    - (i) TO FIX AFTERWARDS, added since X-13, none of them a security case: proseNumerics, two over its ceiling on
+      the base by others' moves; wizardBackOrigin's null origin; the sovereignty lighting contract's walker (two);
+      validate:packets (two packets); the launch pill's host wrap on the visitor page; STRICT G's build tests under
+      verify:dist; STRICT J's list (validate:packets, the ratchet's sentinel, verify:dist's first-paint budgets and
+      outlines, the arrow header's (f) and (g), Create's first screen guards, voiceMechanics); aboutManifesto; and the
+      seventh merge's two: one pin of the third word build red on the merged tree outside its meetings, and the unit,
+      design and browser batches not run.
+    - (j) SLIPS: the message on STRICT J 1's last row, sent at 08:11 UTC, is labelled 08:12 UTC; the order of the
+      seventh merge, sent at 07:54 UTC, is labelled 07:53 UTC. The first line of each filed order gives the sending's
+      minute.
+  - 3. THE SIXTH MERGE: PUSHED by FIFTH JOIN 15 at about 07:39 UTC at `a22f00d47ab828099adefa4de806af634cf121b8`, read
+    by name and ACCEPTED at 07:54 UTC: its one security run had the join's own two cases red and no other. The chair
+    built it and sent the owner its pages at about 08:14 UTC with five faults numbered: the living-world figure, (51),
+    in the seventh; the visitor's "Forge your own", GALLERY VISITOR 1's, in the seventh; the lower sheet, replaced by
+    Community; the paper's height on two pages, in the seventh; the phone's "Jump to" mark, CURES LOOK B 2's (47), in
+    the seventh. THE SEVENTH MERGE, ordered at 07:54 UTC, ten pieces: GALLERY VISITOR 1 at
+    `50c57f8832880c5b7ba2a8733e0086b1550b7d6f`, STRICT C 1 at `5d3c48b4`, STRICT H 1 at
+    `677813e99475b3fc69af426cb2ab93461797d1f4`, STRICT I 1 at `ef02e6f3ee204cfc7be7e9f11849f194f0106054`, CURES LOOK B
+    2 at `462dffc4236fbbe1ac3f372524ce92fc53517cb9`, CURES LOOK 3 at `79c78429`, STRICT K 1 at `d4f5dad7`, STRICT F 1
+    at `dff3331c`, STRICT E 2 at `74b77879`, STRICT G 1 at `18c2c098a858316a375543ea0b35c4b352ce56ff`. THE SEVENTH
+    MERGE is in its one security run at this entry's writing, begun at about 08:01 UTC, its lint and build passed on
+    the merged tree; once pushed it is read by name first, its history holding the ten tips ordered and nothing past
+    them, then its sha goes to every builder working.
+  - 4. SEATED SINCE X-13: STRICT G 2 at 07:41 UTC on `lane/strict-g-2026-12-16` at `7b5415ba`, STRICT G 1's successor,
+    SECURITY CLASS BY GUARANTEE, the Account and the sign-in's family, its rows by message; STRICT D 1 at 08:19 UTC on
+    `lane/strict-d-2026-12-16`, new, upon the sixth merge with GALLERY VISITOR 1 at `50c57f88` merged first, the
+    Gallery's words (its face, its filters, its cards, its empty search, its maps side; not the visitor's page, not
+    Community); COMMUNITY REPLIES 1 at 08:36 UTC on `lane/community-replies-2026-12-16`, new, upon the sixth merge,
+    SECURITY CLASS BY GUARANTEE: replies, @names and their notices in Messages, its database half first and red first
+    (one new migration file, 221, which the owner applies after 220), its page half once GALLERY VISITOR 1's Community
+    tab is pushed; its start file is `prompts/START-COMMUNITY-REPLIES-1.txt`, point 5 of its seating message letter
+    for letter. WORKING: FIFTH JOIN 15 (the seventh merge); GALLERY VISITOR 1 ((53), then (55), then (54)); STRICT G 2
+    (its rulings of 08:23 UTC); STRICT D 1 (the Gallery's words); COMMUNITY REPLIES 1 (its database half). Idle, their
+    work accepted and waiting on a merge: STRICT C 1, STRICT H 1, STRICT I 1, STRICT K 1, STRICT F 1, STRICT E 2,
+    STRICT J 1, CURES LOOK 3 and CURES LOOK B 2.
+  - 5. THE TIPS, each read by name:
+
+| seat | lane | tip read by name at 08:41 UTC |
+|---|---|---|
+| FIFTH JOIN 15 (the seventh merge, in its security run) | `lane/fifth-join-2026-12-13` | `a22f00d47ab828099adefa4de806af634cf121b8` |
+| GALLERY VISITOR 1 (security class; (53) Community, then (55), then (54)) | `lane/gallery-visitor-2026-12-15` | `3b84bdd999c18fe308bcf24b5e0d135c5e39bd11` |
+| COMMUNITY REPLIES 1 (security class; seated 08:36 UTC; its database half) | `lane/community-replies-2026-12-16` | not yet made |
+| STRICT D 1 (the Gallery's words; seated 08:19 UTC) | `lane/strict-d-2026-12-16` | `eb59700b97dc39a096bd619dcf7e82a154e1a576` |
+| STRICT G 2 (the Account and the sign-in; security class; seated 07:41 UTC) | `lane/strict-g-2026-12-16` | `9bf9a70dca0c53d23c05ddbf234a7ddb31eab10d` |
+| STRICT J 1 (the shell; accepted for the eighth merge at c263309d) | `lane/strict-j-2026-12-16` | `c263309d1082c4e15c6030364dee242b47e38b5a` |
+| STRICT C 1 (Create; in the seventh at 5d3c48b4) | `lane/strict-c-2026-12-16` | `5d3c48b4e40be31a1b42b6172c62d74658b67c9f` |
+| STRICT H 1 (About; in the seventh at 677813e9) | `lane/strict-h-2026-12-16` | `677813e99475b3fc69af426cb2ab93461797d1f4` |
+| STRICT I 1 (the Guide; in the seventh at ef02e6f3; one small unit owed) | `lane/strict-i-2026-12-16` | `ef02e6f3ee204cfc7be7e9f11849f194f0106054` |
+| STRICT K 1 (in the seventh at d4f5dad7) | `lane/strict-k-2026-12-16` | `d4f5dad77638401b7b38a5b2ea0dd2a97c60da57` |
+| STRICT F 1 (the Library; in the seventh at dff3331c) | `lane/strict-f-2026-12-16` | `dff3331cc7fedb9d62e665eb18b2e9653a94a417` |
+| STRICT E 2 (the Compendium; in the seventh at 74b77879) | `lane/strict-e-2026-12-16` | `74b77879f25dbd84271506eeb1a74308aef0cd9c` |
+| CURES LOOK B 2 (in the seventh at 462dffc4) | `lane/cures-look-b-2026-12-16` | `462dffc4236fbbe1ac3f372524ce92fc53517cb9` |
+| CURES LOOK 3 (in the seventh at 79c78429) | `lane/cures-look-2026-12-16` | `79c78429218aa3b659d84ac55198a86d2ed262c5` |
+
+  - 6. ORDERS FILED SINCE X-13, letter for letter: `ORDER-0707-CURES-LOOK-3.txt`, `ORDER-0707-STRICT-C-1.txt`,
+    `ORDER-0708-STRICT-H-1.txt`, `ORDER-0712-GALLERY-VISITOR-1.txt`, `ORDER-0714-GALLERY-VISITOR-1.txt`,
+    `ORDER-0717-CURES-LOOK-3.txt`, `ORDER-0717-STRICT-C-1.txt`, `ORDER-0717-STRICT-E-2.txt`,
+    `ORDER-0718-STRICT-K-1.txt`, `ORDER-0754-FIFTH-JOIN-15.txt`. The rulings on the Account, on the sign-in's family,
+    on the purchase, on held rows and on the visitor page's guarantee are by message alone and stand in no pushed
+    file.
+  - 7. WHAT IS OWED: (1) THE SEVENTH MERGE, once pushed: read by name, its history holding the ten tips ordered and
+    nothing past them; its sha to every builder working; the chair builds it and sends the owner its pages, faults
+    first, numbered. (2) STRICT I 1's small unit upon the seventh: every Library control the Guide quotes printed by
+    the Library as it now reads. (3) READ WHOLE BEFORE JOINING: STRICT G 2's build; STRICT D 1's build; GALLERY
+    VISITOR 1's (53), (55) and (54); COMMUNITY REPLIES 1's two halves. (4) THE EIGHTH MERGE: STRICT J 1 at
+    `c263309d10`, STRICT G 2's build, STRICT D 1's build, GALLERY VISITOR 1's (53) and (55). (5) THE OWNER'S LIST, in
+    order: the lawyer's reading; migrations 195 if not applied, 218, 219, 220 and 221 by his hands before the deploy,
+    then the comment likes' switch turned on; the deploy of hosted functions; last, PR 75. (6) The week's meter: the
+    owner told at 93, every builder stopped at 97.

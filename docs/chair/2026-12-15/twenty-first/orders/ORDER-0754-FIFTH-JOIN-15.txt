@@ -1,0 +1,49 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 07:54 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter, save that its triangle glyphs are written by their names and code points, the record
+holding ASCII alone.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 07:53 UTC on 2026-12-16. THE SIXTH MERGE ACCEPTED
+at `a22f00d47ab828099adefa4de806af634cf121b8`, read by name: its eight pieces at the named shas; nothing under
+supabase or tests/security; no sign-in, share or map file; the one security run's two reds the join's own two alone.
+Your two meetings (landing.js commons; appVoice.register.json 21 to 19) stand. homeLanding's "1 vote" pin stays on TO
+FIX AFTERWARDS.
+
+THE SEVENTH MERGE, upon `a22f00d47ab8`, in this order, each at the exact sha and nothing past it, all read and
+accepted:
+- a. gallery-visitor-2026-12-15 at `50c57f8832880c5b7ba2a8733e0086b1550b7d6f` (SECURITY CLASS BY GUARANTEE; its
+  (45)(b), (48), (50) and (51) read whole and accepted; it holds migration 219 as a file, never applied, and one new
+  file under tests/security/, galleryReactionPick.pglite.test.js, signed). NOTHING PAST IT: its 3b84bdd9 and later are
+  not in this merge.
+- b. strict-c-2026-12-16 at `5d3c48b4e40be31a1b42b6172c62d74658b67c9f` (Create's words; it holds the fifth merge).
+- c. strict-h-2026-12-16 at `677813e99475b3fc69af426cb2ab93461797d1f4` (About's words).
+- d. strict-i-2026-12-16 at `ef02e6f3ee204cfc7be7e9f11849f194f0106054` (its merge of the fifth and its STATE, past the
+  sixth's 01c1f840).
+- e. cures-look-b-2026-12-16 at `462dffc4236fbbe1ac3f372524ce92fc53517cb9` (its (47), the fold marks, signed).
+- f. cures-look-2026-12-16 at `79c78429218aa3b659d84ac55198a86d2ed262c5` (its (49)).
+- g. strict-k-2026-12-16 at `d4f5dad77638401b7b38a5b2ea0dd2a97c60da57`.
+- h. strict-f-2026-12-16 at `dff3331cc7fedb9d62e665eb18b2e9653a94a417` (the Library's words; it holds the fifth
+  merge). Its three pin moves are SIGNED by me: wordsBuildC.pins D7 to 'Player view</Badge>', doorsCuresCensusRows
+  'player view', launchLock.libraryHeaderLanding line 252 /a free account/. At any meeting on those lines keep
+  strict-f's side.
+- i. strict-e-2026-12-16 at `74b77879f25dbd84271506eeb1a74308aef0cd9c` (the Compendium's words, its second builder;
+  the census, the sitemap and seven counts moved by its one new entry, signed).
+- j. strict-g-2026-12-16 at `18c2c098a858316a375543ea0b35c4b352ce56ff` (SECURITY CLASS; the Account's and the
+  sign-in's words, its build at 053681239f26 read whole and accepted, the sign-in pop-up's pins of its words SIGNED;
+  past the build, docs only). Nothing past it: the lane's newer commits are its successor's.
+
+MEETINGS NAMED IN ADVANCE:
+(1) tests/components/createAdvancedCensus.expected.json: take strict-c's file, then replace every [the filled up
+   triangle, U+25B2] in it with [the small up triangle, U+25B4] (cures-look-b's (47) moved every fold mark there), and
+   run that file's case; say the counts of each mark after.
+(2) src/components/account/AccountProfileSection.jsx: cures-look's (49) removed "Save profile"; strict-g's word change
+   on that line goes with it. Keep (49)'s removal.
+
+NOT IN IT: every newer tip of the lanes above; strict-j (not yet read whole); strict-d (not seated); cures-reds past
+673c2bfa.
+WHERE A WORD LANE AND A LOOK LANE MEET IN ONE LINE: keep the word lane's words and the look lane's drawing; where you
+cannot tell which is which, stop and say the file and the line.
+Then lint, the build, the one security run with one worker on the merged tree before the push, the push by the
+explicit refspec, STATE with each meeting, and one line to me with the sha. Reds outside tests/security are listed TO
+FIX AFTERWARDS as before; a security case green in the join and red on the merged tree stops the merge.
+Say in your next line that you hold this message.

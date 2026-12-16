@@ -1,0 +1,8 @@
+ORDER BY MESSAGE TO STRICT C 1, AS SENT at 07:07 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT C 1, 07:07 UTC on 2026-12-16. (b) and your merge of the
+fifth ACCEPTED: lane/strict-c-2026-12-16 at 7dd85b1aa39a16fee714807005f95d35913b0a28 joins the seventh merge. The red
+on e2410d99 itself (wizardBackOrigin, "null origin") is not yours: it goes on my list TO FIX AFTERWARDS. Hold there:
+change nothing more unless I write. Say in your next line that you hold this message.

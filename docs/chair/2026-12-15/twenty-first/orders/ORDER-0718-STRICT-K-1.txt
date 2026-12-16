@@ -1,0 +1,15 @@
+ORDER BY MESSAGE TO STRICT K 1, AS SENT at 07:18 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT K 1, 07:18 UTC on 2026-12-16. YOUR BUILD READ WHOLE
+(e2410d99..ce6349b2: the five components, the three lib files, en.js and the tests) and ACCEPTED, with one row to
+finish. Row 97's "recorded" stands, and so does the names-for-ids path.
+
+ROW 110, your flag: two lines may not read the same for one settlement. Give each dropped record its own plain line,
+each PROVED TRUE against the code: the provenance, for example "the record of where its custom content came from.",
+and the roster, for example "the list of custom content it uses.". Your words if the code says otherwise. The DEF-3
+case may stay as you re-aimed it. Add one case that a settlement carrying both prints two different lines.
+
+Push it, then report the full sha and your close line. Your lane joins the seventh merge if it reaches me before I
+order it, else the next one. Say in your next line that you hold this message.

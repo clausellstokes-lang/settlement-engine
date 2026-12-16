@@ -1,0 +1,10 @@
+ORDER BY MESSAGE TO STRICT C 1, AS SENT at 07:17 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT C 1, 07:17 UTC on 2026-12-16. (d) READ WHOLE AND ACCEPTED
+at 5d3c48b4e40be31a1b42b6172c62d74658b67c9f: the deck gone under both flags, the variant tagline with its mark, the
+four tests re-aimed to the deck's absence. SIGNED: tests/lint/appVoice.register.json, rows 20 to 17 and lines 21 to 17
+(the three "Generate a town in seconds" rows gone with their lines); its CEILING constants stand. The seventh merge
+takes 5d3c48b4, not 7dd85b1a. sovereigntyLightingContract (2, red on e2410d99 itself) goes on my list TO FIX
+AFTERWARDS. Hold there: change nothing more unless I write.

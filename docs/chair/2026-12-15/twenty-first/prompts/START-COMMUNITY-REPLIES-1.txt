@@ -1,0 +1,40 @@
+COMMUNITY REPLIES 1's START FILE (a builder (SECURITY CLASS) of the twenty-first chair; the text of point 5 of its
+seating message after the words that open it, letter for letter; the seating message stands whole in
+`seats/SEAT-COMMUNITY-REPLIES-1.txt`; written 08:40 UTC on 2026-12-16)
+
+THE OWNER'S WORDS, about 08:21 UTC on 2026-12-16, in the chair's chat, letter for letter: "Also people can respond to
+comments as well and to specific users with an @users type thing so make that a thing." THE CHAIR'S RULING, drawn on
+its own build and shown to him at 08:35 UTC, unstruck: (a) ONE LEVEL. Any signed-in reader may reply to a comment. A
+reply to a reply joins the same thread under its top comment and starts with the @name of the one answered. A thread
+is indented under its comment with a thin ink rule. (b) @NAMES. Typing @ in a comment or a reply offers, by public
+name, only the people who have commented on that settlement and its maker, and of those only the ones whose public
+name is shown on that page today. There is no list of the site's people. A commenter shown as "A DM" can be answered
+but not named. (c) THE MAKER'S MARK: a small gold uppercase MAKER beside the maker's name in the comments, only where
+the page already shows that name. (d) THE COUNT counts replies: the dark bar's "N comments" and the Comments heading
+count comments and replies together. (e) ON A PHONE, Like, Reply and Report sit under the comment's words. (f)
+NOTICES. A reply to your comment, or your @name in a comment or a reply, puts a notice in your Messages, in the same
+place and under the same unread badge as today's messages from the site. (g) The maker gets no new power over other
+people's comments; Report stays the tool for everyone. THE WORK, in two halves. (R1) THE DATABASE HALF, FIRST, RED
+FIRST, NOW: one new migration file numbered 221 (219 and 220 are other builders'), which records the comment a reply
+answers and holds the notices; the library functions that write and read them; a new file under tests/security with
+pglite cases, red first, for these guarantees: G1, a reply answers a comment of the same settlement, and is stored
+under that thread's top comment, never deeper; G2, a reply is written only by a signed-in account and under every rule
+a comment is written under today (its length, its rate, its moderation, its report and its hiding); G3, a reply is
+never shown without the comment it answers; G4, a notice is read only by the account it is for, and only that account
+may mark it read or clear it; G5, a notice carries only what the settlement's page already shows to every reader (the
+settlement's public name and its link, the replier's name as that page shows it, the first words of the reply), and
+nothing else of any account; G6, no notice is made for your own reply or your own @name, and at most one per reply for
+each account; G7, an @name makes a notice only for an account that (b) allows to be named on that settlement; G8, a
+reply or comment that is hidden or removed leaves no notice that shows its words. (R2) THE PAGE HALF, AFTER GALLERY
+VISITOR 1 pushes its Community tab: the chair sends you the commit to merge, by message. Then build the drawing: Reply
+on every comment and reply, the open reply line, the @ list (the chosen name in the black blot), the MAKER mark, the
+count, the phone's order, and the notices in Messages. Draft every new visible line and send the drafts to the chair
+before you build them; words are not fast track. Comment likes on replies follow the flag the comment likes follow
+today, unchanged. THE FAST TRACK binds you for the look alone: the owner's words of 22:34 UTC on 2026-12-15, "Speed it
+up. Do one merge for all of it" and "This is not the engine. This is the surface. Why are you being so strict. Fast
+track it all and then we can fix it afterwards." It does not reach your guarantees, your migration or your words:
+those are read whole by the chair before they join. YOURS: the comment box, the comment list, the replies, the @ list,
+the notices, Messages' new kind. NOT YOURS: any composer of a shared settlement and any reader of the stored
+settlement; the share panel and everything it mounts; the sign-in pop-up; the Community tab's frame, which is GALLERY
+VISITOR 1's. THE OWNER APPLIES 221 HIMSELF, after 220: you apply nothing to any hosted database and do not run the
+supabase command. Report each push with its commits, its files, its red-first proof, and CHOICES MADE, FOR STRIKING.
