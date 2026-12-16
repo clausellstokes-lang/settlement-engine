@@ -95,6 +95,10 @@ describe('gallery comment replies: the client', () => {
       target_settlement_id: 's1', p_order: 'top', p_after_likes: null, p_after_created_at: null, p_after_id: null,
     });
     expect(first.comments[0]).toMatchObject({ id: 'p', isPinned: true, likeCount: 0, replyCount: 0 });
+    expect(first.comments[0].answeringLabel).toBeNull();
+    const head = { ...rows[0], id: 'pr', reply_to_id: 'c0', thread_id: 'c0', answering_label: 'BenOfTheHill', reply_count: null };
+    supabase.rpc.mockResolvedValueOnce({ data: [head], error: null });
+    expect((await fetchGalleryCommentPage('s1')).comments[0]).toMatchObject({ id: 'pr', isPinned: true, answeringLabel: 'BenOfTheHill' });
     expect(first.comments.at(-1)).toMatchObject({ id: 'r1', replyToId: 'c0', threadId: 'c0', replyCount: null });
     expect(first.nextAfter).toEqual({ likeCount: 1, createdAt: '2026-12-02T00:00:19Z', id: 'c19' });
     supabase.rpc.mockResolvedValueOnce({ data: [top('c20', 0, '2026-12-01')], error: null });

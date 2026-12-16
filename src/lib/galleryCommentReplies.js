@@ -148,6 +148,8 @@ export function normalizeGalleryCommentRow(row) {
     isPinned: !row.moderated && row.is_pinned === true,
     likeCount: count(row.like_count),
     replyCount: row.reply_to_id ? null : count(row.reply_count),
+    // A pinned reply's head: the name it answers as the page shows it (null on every other row).
+    answeringLabel: typeof row.answering_label === 'string' && row.answering_label ? row.answering_label : null,
   };
 }
 

@@ -31,8 +31,10 @@
 --     own live comment, with the maker's consent), is_pinned, like_count and reply_count.
 --   • R1b (the owner's words of about 09:11 UTC on 2026-12-16; the chair's order of 09:25 UTC): THE ORDER, "top" (likes in 218's
 --     table, most first; ties newest first; then id) or "newest" (newest first; then id); replies under their comment, oldest
---     first, in both. THE PIN: the settlement's maker pins one live top-level comment of that settlement (pinning another moves
---     it), shown first in both orders; a hidden or removed comment is never shown pinned; a reply is never pinned. THE PAGES: no
+--     first, in both. THE PIN: the settlement's maker pins one live comment or reply shown on that settlement (pinning another
+--     moves it; the owner's word of about 09:34 UTC), shown first in both orders; a pinned reply is headed by the name it
+--     answers as the page shows it (answering_label) and keeps its place in its thread; a hidden or removed comment is never
+--     shown pinned. THE PAGES: no
 --     fixed window; 20 top-level comments a page by a keyset cursor (no offset), each with its first 20 replies and its reply
 --     count; list_gallery_comment_replies gives a comment's further replies 20 at a time, oldest first. Comments that arrive
 --     between pages make no repeat and no gap.
@@ -58,8 +60,7 @@
 --     drop function public._gallery_comment_shown(uuid);
 --     drop table public.gallery_comment_notices;
 --     drop index public.idx_gallery_comments_one_pin;
---     alter table public.gallery_comments drop constraint gallery_comments_pin_top_only,
---       drop constraint gallery_comments_reply_pair, drop column pinned_at, drop column thread_id, drop column reply_to_id;
+--     alter table public.gallery_comments drop constraint gallery_comments_reply_pair, drop column pinned_at, drop column thread_id, drop column reply_to_id;
 --     (the replies' rows stay as top comments only if their two columns are dropped: delete them first to keep threads whole.)
 -- ────────────────────────────────────────────────────────────────────────────
 
@@ -77,12 +78,9 @@ create index if not exists idx_gallery_comments_reply_to
   on public.gallery_comments(reply_to_id)
   where reply_to_id is not null;
 
--- R1b THE PIN: when the maker pinned a comment. A reply is never pinned; one pin a settlement.
+-- R1b THE PIN: when the maker pinned a comment or a reply. One pin a settlement.
 alter table public.gallery_comments
   add column if not exists pinned_at timestamptz;
-alter table public.gallery_comments drop constraint if exists gallery_comments_pin_top_only;
-alter table public.gallery_comments
-  add constraint gallery_comments_pin_top_only check (pinned_at is null or reply_to_id is null);
 create unique index if not exists idx_gallery_comments_one_pin
   on public.gallery_comments(settlement_id)
   where pinned_at is not null;
@@ -369,7 +367,8 @@ returns table (
   is_maker boolean,
   is_pinned boolean,
   like_count integer,
-  reply_count integer
+  reply_count integer,
+  answering_label text
 )
 language plpgsql
 stable
@@ -425,6 +424,20 @@ begin
     union all
     select st.id, st.likes, st.rnk from stream st where st.rnk <= 20
   ),
+  -- A pinned REPLY heads the first page on its own (its thread, wherever it falls, keeps it in place too).
+  pinned_reply as (
+    select c.id
+    from public.gallery_comments c
+    join public.settlements s on s.id = c.settlement_id
+    where v_first
+      and c.settlement_id = target_settlement_id
+      and c.reply_to_id is not null
+      and c.pinned_at is not null
+      and c.hidden_at is null
+      and c.deleted_at is null
+      and s.is_public = true
+      and public._gallery_comment_shown(c.id)
+  ),
   -- Each page comment's replies that stand (G3: none under a comment its author removed), oldest first.
   thread as (
     select r.id, r.thread_id,
@@ -444,6 +457,9 @@ begin
     from thread th
     join page p on p.id = th.thread_id
     where th.rn <= 20
+    union all
+    select pr.id, 0::bigint, -1 as part, null::integer, null::integer
+    from pinned_reply pr
   )
   select
     c.id,
@@ -463,16 +479,25 @@ begin
     c.thread_id,
     -- The maker's own live comment, only with the maker's consent to be shown as such (195); never a tombstone's.
     (c.hidden_at is null and c.user_id = s.user_id and coalesce(ap.public_identity_opt_in, false)),
-    -- Shown pinned only while live (a hidden or removed comment never is).
-    (c.pinned_at is not null and c.hidden_at is null and c.reply_to_id is null),
+    -- Shown pinned only at the page's head and only while live: the pinned top comment, or the pinned reply's head row (its
+    -- place in its thread is not marked again).
+    (pk.part = -1 or (pk.part = 0 and c.pinned_at is not null and c.hidden_at is null)),
     case when pk.part = 0 then pk.likes
          when c.hidden_at is not null then 0
          else (select count(*)::integer from public.gallery_comment_votes v where v.comment_id = c.id) end,
-    pk.replies
+    pk.replies,
+    -- The pinned reply's head: the name of the one it answers as the page shows it ("A DM" where the page shows no name: a
+    -- tombstone shows none).
+    case when pk.part = -1 then
+      case when a.hidden_at is not null then 'A DM'
+           else coalesce(aap.external_name, case when a.user_id = s.user_id then 'Creator' else 'A DM' end) end
+    end
   from picked pk
   join public.gallery_comments c on c.id = pk.id
   join public.settlements s on s.id = c.settlement_id
   left join public.profiles ap on ap.id = c.user_id
+  left join public.gallery_comments a on a.id = c.reply_to_id
+  left join public.profiles aap on aap.id = a.user_id
   order by pk.rnk, pk.part, c.created_at, c.id;
 end;
 $$;
@@ -495,7 +520,8 @@ returns table (
   is_maker boolean,
   is_pinned boolean,
   like_count integer,
-  reply_count integer
+  reply_count integer,
+  answering_label text
 )
 language sql
 stable
@@ -531,7 +557,8 @@ returns table (
   is_maker boolean,
   is_pinned boolean,
   like_count integer,
-  reply_count integer
+  reply_count integer,
+  answering_label text
 )
 language plpgsql
 stable
@@ -562,7 +589,8 @@ begin
     false,
     case when c.hidden_at is not null then 0
          else (select count(*)::integer from public.gallery_comment_votes v where v.comment_id = c.id) end,
-    null::integer
+    null::integer,
+    null::text
   from public.gallery_comments c
   join public.gallery_comments top on top.id = c.thread_id
   join public.settlements s on s.id = c.settlement_id
@@ -582,7 +610,7 @@ revoke execute on function public.list_gallery_comment_replies(uuid, timestamptz
 grant execute on function public.list_gallery_comment_replies(uuid, timestamptz, uuid) to authenticated, anon;
 
 -- ── 8c. pin_gallery_comment / unpin_gallery_comment: the maker's one pin ──────────────────────────────
--- Only the settlement's owner, signed in with an active account; only a live top-level comment shown on that settlement.
+-- Only the settlement's owner, signed in with an active account; only a live comment or reply shown on that settlement.
 -- Pinning another moves the pin. Every refusal is the comment's own "Comment is not available".
 create or replace function public.pin_gallery_comment(target_comment_id uuid)
 returns void
@@ -604,12 +632,11 @@ begin
     from public.gallery_comments c
     join public.settlements s on s.id = c.settlement_id
     where c.id = target_comment_id
-      and c.reply_to_id is null
       and c.deleted_at is null
       and c.hidden_at is null
       and s.is_public = true
       and s.user_id = auth.uid();
-  if not found then
+  if not found or not public._gallery_comment_shown(target_comment_id) then
     raise exception 'Comment is not available';
   end if;
 
