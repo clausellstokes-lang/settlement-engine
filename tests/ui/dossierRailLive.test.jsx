@@ -425,7 +425,16 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     expect(kit).toMatch(/\.lk-secfold__summary::after \{ content: '▴'; font-family: var\(--_sans\); font-size: var\(--lk-t5\); color: var\(--_ink-secondary\); \}/);
     expect(kit).toMatch(/\.lk-secfold\[open\] > \.lk-secfold__summary::after \{ content: '▾'; \}/);
     // anchored: the two lines above prove the kit's rule stands
-    expect(rules).not.toMatch(/[\s;{]content:/);
+    // RE-AIMED to F2's stated aim, no glyph of the box's own (CURES LOOK B 3, unit (66); signed by the twenty-first chair at
+    // 13:01 UTC on 2026-12-16): a `content` whose value is anything but an empty string ('' or "") fails (a quoted character,
+    // an escaped one, attr(), counter(), url()); the empty content of the menu's halo layer passes. CONTROL below.
+    const GLYPH_CONTENT = /[\s;{]content:(?!\s*(?:''|"")\s*[;}])/;
+    expect(rules).not.toMatch(GLYPH_CONTENT);
+    expect('.x::after { content: \'▾\'; }', 'control: a quoted glyph fails').toMatch(GLYPH_CONTENT);
+    expect('.x::after { content: "\\25BE"; }', 'control: an escaped glyph fails').toMatch(GLYPH_CONTENT);
+    expect('.x::after { content: attr(data-mark); }', 'control: attr() fails').toMatch(GLYPH_CONTENT);
+    expect('.x::before { content: \'\'; }', 'control: an empty content passes').not.toMatch(GLYPH_CONTENT);
+    expect('.x::before { content:\'\'; z-index: -1; }', 'control: an empty content passes, unspaced').not.toMatch(GLYPH_CONTENT);
     expect(rules).not.toMatch(/[▸▹►▶◂◃◄◀▾▴▼▲]/);
     expect(rules).toMatch(/\.lk-dr__head > summary::after \{ margin-left: auto; \}/);
   });
