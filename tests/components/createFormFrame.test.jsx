@@ -67,9 +67,9 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         // the owner's name (2026-12-09, "Do it"): the crumb "Create" is named "Back to Create" (its word and act kept);
         // the visible words "Designer mode", plain text and not a control, stand between it and the two modes and name
         // their group (aria-labelledby), where the group was "Generation mode" by an aria-label alone
-        const crumb = modes.querySelector('button[aria-label="Back to Create"]');
-        expect(crumb, 'the crumb is named "Back to Create"').not.toBeNull();
-        expect(crumb.textContent).toBe('Create');
+        const crumb = modes.querySelector('button[aria-label="Back to Forge"]');
+        expect(crumb, 'the crumb is named "Back to Forge"').not.toBeNull();
+        expect(crumb.textContent).toBe('Forge');
         expect(modes.querySelector('[aria-label="Create, change mode"]')).toBeNull();
         const group = modes.querySelector('[role="group"]');
         expect(group.hasAttribute('aria-label'), 'the group is named by the visible words, not a hidden label').toBe(false);
@@ -79,7 +79,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         expect(named.closest('button, a, input, select, [role="button"], [tabindex]'), 'the words are not a control').toBeNull();
         expect(named.parentElement).toBe(modes);
         expect([...modes.children].map((c) => c.textContent))
-          .toEqual(['Create', '\u00b7', 'Designer mode', 'BasicAdvanced']);
+          .toEqual(['Forge', '\u00b7', 'Designer mode', 'BasicAdvanced']);
         expect([...group.querySelectorAll('button')].map((b) => [b.textContent, b.getAttribute('aria-pressed')]))
           .toEqual([['Basic', String(mode === 'basic')], ['Advanced', String(mode === 'advanced')]]);
         // the head: one h1, the grammar's, with its deck

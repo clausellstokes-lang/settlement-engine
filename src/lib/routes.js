@@ -15,9 +15,9 @@
  *      emails and shared links (e.g. /?view=settlements). Highest
  *      precedence so an old link always lands where it used to, then the
  *      hook silently upgrades the URL to the canonical path.
- *   2. Exact path match (/create, /settlements, …).
+ *   2. Exact path match (/forge, /settlements, …); a renamed path (/create) lands on its new one.
  *   3. Param path match (/settlements/:id).
- *   4. Root "/" → default view (/create).
+ *   4. Root "/" → default view (/forge).
  *   5. Unknown path → default view, notFound:true. App keeps the address as typed and shows the page not found
  *      (NOT_FOUND_VIEW below; NOT FOUND 1, unit (n1), the owner's word of 2026-12-16).
  */
@@ -51,8 +51,8 @@ const NOT_FOUND_TITLE = 'Page not found';
 //           adding/relabelling/reordering a nav tab is a one-place edit here
 //           instead of a parallel array that can silently drift.
 export const ROUTES = Object.freeze([
-  { view: 'generate',              path: '/create',                title: 'Forge a settlement',            nav: { label: 'Create',     order: 20 } },
-  // The Welcome front door: a hero over the same generation flow as /create.
+  { view: 'generate',              path: '/forge',                 title: 'Forge a settlement',            nav: { label: 'Forge',      order: 20 } },
+  // The Welcome front door: a hero over the same generation flow as /forge.
   // A bare root visit ('/') canonicalizes here for everyone, signed in or not (NOT
   // FOUND 1, unit (n3), the owner's word of 2026-12-16), via App's front-door
   // effect (it rewrites only '/', not deep links).
@@ -211,6 +211,15 @@ const LEGACY_VIEW_ALIASES = Object.freeze({
   map: 'realm',
 });
 
+// Old PATHS that have since been renamed map here (old → new canonical path). An old
+// link resolves to the new path's view with `legacy: true`, so App's canonical-URL
+// upgrade rewrites the address to the new path (its query kept). "Create" became
+// "Forge" by the owner's word (2026-12-16: "so the url should also be /forge instead
+// of /create"); /create still lands.
+const LEGACY_PATH_ALIASES = Object.freeze({
+  '/create': '/forge',
+});
+
 // ── Fast lookups (built once) ───────────────────────────────────────────────
 const VIEW_TO_ROUTE = Object.freeze(
   ROUTES.reduce((acc, r) => { acc[r.view] = r; return acc; }, /** @type {Record<string, typeof ROUTES[number]>} */ ({})),
@@ -312,7 +321,7 @@ function normalizeLegacyView(v) {
 
 /**
  * view (+ optional params) → canonical path string. Unknown views fall
- * back to the default (/create) rather than producing a broken URL.
+ * back to the default (/forge) rather than producing a broken URL.
  */
 export function viewToPath(view, params) {
   if (params && params.slug && view === 'gallery') {
@@ -347,7 +356,7 @@ export function viewToPath(view, params) {
 export function resolveLocation(location) {
   let url;
   try {
-    // Base host lets us parse a bare path like "/create?x=1#h".
+    // Base host lets us parse a bare path like "/forge?x=1#h".
     url = new URL(String(location ?? '/'), 'http://localhost');
   } catch {
     return { view: DEFAULT_VIEW, params: {}, notFound: true };
@@ -376,6 +385,9 @@ export function resolveLocation(location) {
   if (path === '') path = '/';
 
   if (path === '/') return { view: DEFAULT_VIEW, params: {} };
+
+  const renamed = LEGACY_PATH_ALIASES[path];
+  if (renamed && PATH_TO_ROUTE[renamed]) return { view: PATH_TO_ROUTE[renamed].view, params: {}, legacy: true };
 
   const exact = PATH_TO_ROUTE[path];
   if (exact) {

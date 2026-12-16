@@ -269,7 +269,7 @@ export const en = Object.freeze({
       confirming: 'Confirming your email…',
       confirmed:  'Email confirmed.',
       expired:    'This link did not confirm your email. It may have expired or already been used.',
-      continue:   'Go to Create',
+      continue:   'Go to Forge',
       goSignIn:   'Sign in',
     },
     // Security questions, captured at sign-up (email/password accounts only).

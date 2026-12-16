@@ -37,16 +37,16 @@ export function ChangeModeBar({ mode, onChangeMode }) {
   return (
     <div className="cr-modes">
       {/* Breadcrumb root: the back affordance is reframed as a clickable
-          "Create" crumb. Its handler is unchanged (onChangeMode(null)); the
+          "Forge" crumb. Its handler is unchanged (onChangeMode(null)); the
           aria-label keeps the back semantics for screen readers. */}
       <Button
         variant="ghost"
         size="md"
         onClick={() => onChangeMode(null)}
-        aria-label="Back to Create"
+        aria-label="Back to Forge"
         style={{ padding: 0, color: INK, fontWeight: 600 }}
       >
-        Create
+        Forge
       </Button>
       <span>·</span>
       <span id={nameId}>Designer mode</span>

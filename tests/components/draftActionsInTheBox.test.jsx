@@ -178,7 +178,7 @@ describe('THE DARK BAR\'S THREE VERBS IN THE BOX (the chair\'s T-37 point 2 (b),
     expect(drawn.slice(-3)).toEqual([
       { words: 'How it was made', help: null, disabled: false, line: true },
       { words: 'Forge again', help: 'The same settings, a new draft. The current draft is discarded.', disabled: false, line: true },
-      { words: 'Start over', help: 'Back to the start of Create. The current draft is discarded.', disabled: false, line: true },
+      { words: 'Start over', help: 'Back to the start of Forge. The current draft is discarded.', disabled: false, line: true },
     ]);
     // the draft is the active saved settlement (`activeSaveId` 'save-1'): its save is not offered again (the chair's message of 17:09)
     expect(drawn[0].words, 'the save stays first').toBe('Saved to Library');

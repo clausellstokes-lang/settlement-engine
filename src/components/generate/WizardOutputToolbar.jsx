@@ -57,7 +57,7 @@ export function ForgeAgain({ handleGenerate, generating = false, as: Control = B
  */
 export function NewDraft({ handleNewSettlement, as: Control = Button }) {
   return (
-    <Control variant="secondary" size="md" onClick={() => handleNewSettlement()} title="Back to the start of Create. The current draft is discarded.">
+    <Control variant="secondary" size="md" onClick={() => handleNewSettlement()} title="Back to the start of Forge. The current draft is discarded.">
       Start over
     </Control>
   );

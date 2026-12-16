@@ -302,10 +302,12 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   // STRICT E 2 moved them by its table's row 77, the threat's note ("The regional threat, set when a settlement is
   // forged. It has three arms (heartland, frontier, plagued)." became "Chosen in Create under Regional Threat, or
   // rolled when a settlement is forged."): 2,135 characters (old 2,160 and 6ced15a7...; listed in the lane's STATE for the signing).
-  it('prints the words the pass ruled, to the character (2,135 characters)', () => {
+  // STRICT L 1, unit (F) ("Create" becomes "Forge", the owner's word): "Chosen in Create" became "Chosen in Forge":
+  // 2,134 characters (old 2,135 and 8ba4ccc8...; listed in the lane's STATE for the signing).
+  it('prints the words the pass ruled, to the character (2,134 characters)', () => {
     const t = entry().querySelector('[data-compendium-filter-root]').textContent;
-    expect(t.length).toBe(2135);
-    expect(createHash('sha256').update(t).digest('hex')).toBe('8ba4ccc8ae3f5e536a7469a9b62a8b0e306863ff2a15090c0502a0660e912bd1');
+    expect(t.length).toBe(2134);
+    expect(createHash('sha256').update(t).digest('hex')).toBe('a14d731fbedd32ef0560003da6ff7ff73071db2baca9e447f1e98526c0d0c33d');
   });
 
   it('no element of the page\'s own carries an inline size, stripe, corner, shadow, fill or colour (one colour for the tiers)', () => {

@@ -122,7 +122,7 @@ describe('(a) the painted regions follow NAV', () => {
   });
 
   it('the painted words are the NAV labels, left to right', () => {
-    expect(NAV.map((n) => n.label)).toEqual(['Create', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
+    expect(NAV.map((n) => n.label)).toEqual(['Forge', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
   });
 });
 
@@ -389,7 +389,7 @@ describe('(c2) the six sections are equal between their red bindings, and grow t
     expect(waterLevel(EQUAL_EXTRA * 6 / PARTS)).toBeCloseTo(SECTION_W_MAX, 9);
   });
 
-  it('pins the water-fill at named widths: 1300 lifts Create, Library, Realm and About to 81.1; 1340 leaves only Compendium above, 89.2', () => {
+  it('pins the water-fill at named widths: 1300 lifts Forge, Library, Realm and About to 81.1; 1340 leaves only Compendium above, 89.2', () => {
     const at = (cw) => sectionWidths(layoutArrow({ clientWidth: cw, full: true })).map((v) => Number(v.toFixed(1)));
     expect(at(1300)).toEqual([81.1, 81.1, 81.1, 96.0, 87.0, 81.1]);
     expect(at(1340)).toEqual([89.2, 89.2, 89.2, 96.0, 89.2, 89.2]);
@@ -509,7 +509,7 @@ describe('(e) the hit rectangles', () => {
     expect(failures).toEqual([]);
   });
 
-  it('pins the floor widths at 1009: Create about 57 px, home about 242 px', () => {
+  it('pins the floor widths at 1009: Forge about 57 px, home about 242 px', () => {
     const { hits } = layoutArrow({ clientWidth: 1009, full: true });
     expect(hits.nav.generate.w).toBeCloseTo(121 * (1009 / 2133), 9);
     expect(hits.home.w).toBeCloseTo(512 * (1009 / 2133), 9);

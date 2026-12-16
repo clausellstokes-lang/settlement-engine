@@ -62,7 +62,7 @@ export function TiersTab({ _search='' }) {
       {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
     <h2 className="cx-sec" id="threat">Monster threat</h2>
-    <div className="sg-prose cx-note"><p>Chosen in Create under Regional Threat, or rolled when a settlement is forged.</p></div>
+    <div className="sg-prose cx-note"><p>Chosen in Forge under Regional Threat, or rolled when a settlement is forged.</p></div>
     <dl className="sg-fields cx-side">
       {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>

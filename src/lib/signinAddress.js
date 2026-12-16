@@ -20,10 +20,10 @@
 import { guardForView, isSafeNextPath, resolveLocation, routeLabelForView } from './routes.js';
 import { REFUSAL_REASONS, refusalOf } from './refusalReasons.js';
 
-/** Where a sign-in made at the address goes: its `next`, or /create (an unsafe `next` is refused by navigatePath). */
+/** Where a sign-in made at the address goes: its `next`, or /forge (an unsafe `next` is refused by navigatePath). */
 export function signInNext() {
-  if (typeof window === 'undefined') return '/create';
-  return new URLSearchParams(window.location.search).get('next') || '/create';
+  if (typeof window === 'undefined') return '/forge';
+  return new URLSearchParams(window.location.search).get('next') || '/forge';
 }
 
 /**

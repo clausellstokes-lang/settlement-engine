@@ -178,7 +178,7 @@ beforeEach(() => {
   H.narrow = null;
   H.storeState = makeState();
   setClientWidth(WIDTH);
-  window.history.replaceState(null, '', '/create');
+  window.history.replaceState(null, '', '/forge');
 });
 
 afterEach(() => {
@@ -419,7 +419,7 @@ describe('(e) the two-tone ring, and the hover glow', () => {
 
   test('NEGATIVE CONTROL: a mouse focus (no :focus-visible) draws no inner band', () => {
     const { container } = render(<App />);
-    const create = navButtons(container).find((b) => b.textContent === 'Create');
+    const create = navButtons(container).find((b) => b.textContent === 'Forge');
     const original = Element.prototype.matches;
     vi.spyOn(Element.prototype, 'matches').mockImplementation(function matches(sel) {
       return sel === ':focus-visible' ? false : original.call(this, sel);
@@ -521,7 +521,7 @@ describe('(g) the breakpoint arms', () => {
     const seats = [...bottomBar(container).querySelectorAll('button')].map((b) => b.textContent.trim());
     expect(seats).toEqual(barNav(false).map((item) => item.label));
     expect(seats, 'the tablet keeps the Realm and every seat')
-      .toEqual(['Create', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
+      .toEqual(['Forge', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
     const main = container.querySelector('main#main-content');
     expect([main.style.paddingRight, main.style.paddingBottom, main.style.paddingLeft]).toEqual(['24px', '16px', '24px']);
     expect(main.style.paddingTop).toBe(`calc(${ARROW_HANG} + 16px)`);

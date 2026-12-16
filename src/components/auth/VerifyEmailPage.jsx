@@ -31,7 +31,7 @@ export default function VerifyEmailPage() {
   // drop them into the app. Replace (not push) so Back doesn't loop here.
   useEffect(() => {
     if (!confirmed) return undefined;
-    const id = setTimeout(() => navigatePath('/create', { replace: true }), 1600);
+    const id = setTimeout(() => navigatePath('/forge', { replace: true }), 1600);
     return () => clearTimeout(id);
   }, [confirmed]);
 
@@ -52,7 +52,7 @@ export default function VerifyEmailPage() {
             <Alert type="success">
               {t('auth.verify.confirmed')}
             </Alert>
-            <Button onClick={() => navigatePath('/create', { replace: true })}>
+            <Button onClick={() => navigatePath('/forge', { replace: true })}>
               {t('auth.verify.continue')}
             </Button>
           </>

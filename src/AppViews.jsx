@@ -136,7 +136,7 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
     // E-48 point 8 (b)): that mail lands here carrying the reset link's own session, and the client's recovery latch
     // (lib/supabase.js, in memory only) is the one signal New password trusts; with it set, the reader goes on there.
     if (view === 'reset-password' && hasActiveRecoveryFlow()) { navigatePath('/set-new-password', { replace: true }); return; }
-    navigatePath(new URLSearchParams(window.location.search).get('next') || '/create', { replace: true });
+    navigatePath(new URLSearchParams(window.location.search).get('next') || '/forge', { replace: true });
   }, [view, authTier, authLoading]);
   return (
     <>
