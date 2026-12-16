@@ -1,6 +1,6 @@
 import { powerNameHeldBy } from '../domain/powerNameHeld.js';
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { FolderPlus } from 'lucide-react';
+import { FolderPlus, Plus } from 'lucide-react';
 
 import { track, EVENTS } from '../lib/analytics.js';
 import { useFunnelEvent } from '../hooks/useFunnelEvent.js';
@@ -61,6 +61,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const setInstitutionToggles = useStore(s => s.setInstitutionToggles);
   const setCategoryToggles = useStore(s => s.setCategoryToggles);
   const setGoodsToggles = useStore(s => s.setGoodsToggles);
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   const setServiceToggles = useStore(s => s.setServiceToggles);
   const setSettlement = useStore(s => s.setSettlement);
   const setLoadedFromSave = useStore(s => s.setLoadedFromSave);
@@ -787,9 +788,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       <PageHeader
         sheet
         title="Library"
+        actions={<Button variant="primary" size="md" icon={<Plus size={16}/>} onClick={() => onNavigate?.('generate')}>New settlement</Button>}
       />
-      {/* "New settlement" is gone in every state (the owner's word of 2026-12-16, X-10 point 1 (p); CURES LOOK B 1, unit
-          (35)): Create, in the header and the phone's menu, is the way to a new settlement. */}
 
       {/* Save-quota meter + funnel header (W4a) — COUNT limit, never a size cap.
           The cap (max) is the store's maxSaves() (free floor 3, premium ∞) — read,
@@ -797,7 +797,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           Tight to the header above (one funnel cluster); the loose content
           break lives on the toolbar/list region below, not here. */}
       <SaveQuotaMeter tier={authTier} used={activeSlotsUsed} max={maxSaves}
-        onUpgrade={() => onNavigate?.('pricing')} />
+        onUpgrade={() => onNavigate?.('pricing')} onSignIn={() => setAuthModalOpen(true)} />
 
       {/* Library toolbar (search + sort + Filters▾ + Select). The loose break
           (SP.xl) lives here: the toolbar opens the GM's own content region, so

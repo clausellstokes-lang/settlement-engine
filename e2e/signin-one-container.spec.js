@@ -539,19 +539,13 @@ test('SIGNIN 14 P6: /reset-password, the sent step\'s "Back to sign in" shows th
 // (tests/components/signinRoadsInPlace.test.jsx).
 const pathOf = (page) => new URL(page.url()).pathname;
 
-// RE-AIMED (CURES LOOK B 1, unit (35); the owner's word of 2026-12-16, X-10 point 1 (p)): the Library's own "Sign in" is gone
-// and the header's "Sign In" is the visitor's way in from the Library; the road it must keep is the same: the pop-up over the
-// Library in sign in, the address unchanged, the Library standing when it closes. The meter holds no "Sign in" now.
-const barSignIn = (page) => page.locator('.parchment-bg > header').getByRole('button', { name: 'Sign In', exact: true });
-test.describe('SIGNIN 15 P7 G3: from the Library the header\'s "Sign In" opens the pop-up over the Library', () => {
+test.describe('SIGNIN 15 P7 G3: the Library\'s "Sign in" opens the pop-up over the Library', () => {
   for (const [W, H] of WIDTHS) {
     test(`at ${W}: the pop-up in sign in over the Library, the address unchanged; closed, the Library stays`, async ({ page }) => {
       await page.setViewportSize({ width: W, height: H }); await wireSession(page);
       await page.goto('/settlements');
       const meter = page.getByTestId('save-quota-meter');
-      await expect(meter, 'the Library is drawn').toBeVisible();
-      await expect(meter.getByRole('button', { name: 'Sign in', exact: true }), 'the meter\'s own "Sign in" is gone').toHaveCount(0);
-      await barSignIn(page).click();
+      await meter.getByRole('button', { name: 'Sign in', exact: true }).click();
       const d = page.getByRole('dialog');
       await expect(d, 'the pop-up opens').toBeVisible();
       expect(pathOf(page), 'the address stays the Library\'s').toBe('/settlements');
@@ -568,8 +562,7 @@ test.describe('SIGNIN 15 P7 G3: from the Library the header\'s "Sign In" opens t
   test('a password sign-in made in that pop-up leaves the reader in the Library, signed in', async ({ page }) => {
     await wireSession(page);
     await page.goto('/settlements');
-    await expect(page.getByTestId('save-quota-meter'), 'the Library is drawn').toBeVisible();
-    await barSignIn(page).click();
+    await page.getByTestId('save-quota-meter').getByRole('button', { name: 'Sign in', exact: true }).click();
     const d = page.getByRole('dialog');
     await d.locator('input[type=email]').fill(EMAIL);
     await d.locator('input[type=password]').fill('not-a-password');

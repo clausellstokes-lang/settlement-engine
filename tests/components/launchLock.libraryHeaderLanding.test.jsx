@@ -245,13 +245,13 @@ describe('closed (the default build): every purchase control here is locked and 
     expect(onUpgrade).not.toHaveBeenCalled();
   });
 
-  // RE-AIMED (CURES LOOK B 1, unit (35); the owner's word of 2026-12-16, X-10 point 1 (p)): the meter's anon "Sign in" is
-  // gone (the header's own sign-in is the way in); the meter holds no control at all for a visitor, so nothing of it is
-  // a purchase, and its line stays.
-  test('SaveQuotaMeter: a visitor\'s meter holds no control (its "Sign in" gone), its line stays', () => {
-    render(<SaveQuotaMeter tier="anon" used={0} max={0} />);
-    expect(screen.getByTestId('quota-label').textContent).toMatch(/^Sign in free to save up to \d+ settlements\.$/);
-    expect(screen.queryAllByRole('button')).toHaveLength(0);
+  test('SaveQuotaMeter: the anon Sign in is not a purchase and stays live', () => {
+    const onSignIn = vi.fn();
+    render(<SaveQuotaMeter tier="anon" used={0} max={0} onSignIn={onSignIn} />);
+    const signIn = screen.getByText('Sign in', { selector: 'button' });
+    expectLive(signIn, 'Sign in');
+    fireEvent.click(signIn);
+    expect(onSignIn).toHaveBeenCalledTimes(1);
   });
 
   test('SettlementCard: the recovery "Upgrade" on a frozen row is disabled with the pill', () => {
