@@ -253,15 +253,16 @@ goes back to 0). The fourth merge takes this lane at `eccc917a` with V4 in it; t
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
-STANDING, by the chair's message of 01:41 UTC on 2026-12-16: units 1 and 2 and the look cures V1 to V4 are READ AND ACCEPTED
-(V1 `ad58b35a77bc3d1e681b369a43c2df50ad0a42e4`, V2 `c123074e7709b8aa139215b4f247807d95cbbd20`, V3
-`57d24740bbcc96dc3aaa2a7fdcd3740507946216`, V4 `c51acd582929e1675815bb7aa07006dc93c0b989`); choices 1 to 20 stand, the owner's to
-strike; the four look units are joined in the next merge after the third (which took this lane at
-`305530ec1b2d014873ae719cdf9cdc2e4a1a652a`). NOTHING MORE IS ORDERED: HOLD, MERGE NOTHING IN.
+CLOSED by the chair's message of 05:10 UTC on 2026-12-16: "Your order holds nothing more." Every unit of this lane is READ WHOLE
+AND ACCEPTED by the chair: units 1 and 2; V1 to V3 (V4 struck by the owner, its removal at `7a6532de`); the security cure at
+`eccc917a` (in the fourth merge, `495d06e1`); (d) the headroom at `fe4ebcf4` and V4's removal (the fifth merge); the like's mark
+at `aee3b1b2`, (40) at `f81005b6` and (41) at `350b1502` (the sixth merge). Choices 1 to 17 and 21 to 26 stand, the owner's to
+strike (18 to 20 went with V4).
 
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
-2. Wait for the chair's message. Build only what it orders, one unit and one push each, on this lane's tip.
-3. Migration 218 is applied by the owner's hands alone; `GALLERY_COMMENT_VOTES_ON` stays `false` until he says it stands.
+2. Nothing is ordered. Build only what a chair's message orders, one unit and one push each, on this lane's tip.
+3. On the owner's list, his alone: migration 218 applied by his hands before the deploy, once merged; only then
+   `GALLERY_COMMENT_VOTES_ON` (src/config/galleryCommentVotes.js) turned to `true` by its one line.
 4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair,
    the full sha COPIED from `git rev-parse HEAD`, never retyped; end the turn after each push.
