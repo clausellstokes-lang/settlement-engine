@@ -24,7 +24,7 @@ import { useStore } from '../store/index.js';
 import { t } from '../copy/index.js';
 import { SIGNIN_ADDRESS_MODE, viewToPath } from '../lib/routes.js';
 import {
-  anonAtCap, anonFullRemaining, anonRerollRemaining,
+  anonAtCap, DEFAULT_DAILY_FULL_CAP,
 } from '../lib/anonGenCounter.js';
 import { Funnel } from '../lib/analytics.js';
 import WelcomeBackCard from './home/WelcomeBackCard.jsx';
@@ -38,7 +38,7 @@ import { recoverFromChunkError } from '../lib/staleDeploy.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { GOLD, INK, BODY, BORDER, sans, serif_, SP, FS, LANDING_MAX } from './theme.js';
 import {
-  ANON_SIZES, SIZE_LADDER, SINGLE_DOSSIER_PRICE, signInUnlocksClause,
+  ANON_SIZES, SIZE_LADDER, signInUnlocksClause,
 } from '../config/tierFacts.js';
 import { TIER_ORDER, POPULATION_RANGES } from '../data/constants.js';
 
@@ -82,6 +82,12 @@ function popFigure(size) {
 // UTC on 2026-12-16, over the chair's earlier plain words: "just have town with the black ink button around it"). The size's
 // attribute, its pressed state and its keys are as they were.
 const CHOSEN_INK = 'var(--oc-btn-blotchosen)';
+/** THE TITLE AS THE FORGE (unit (27)): the heading's own face and weight carried into the button at the title's own size
+ *  (32 px at the desk, 28 at a phone's width, as the site grammar's `.sg h1`), its room about 0.55em by 1.2em; it may wrap on
+ *  a narrow phone. No ground or edge here, so the shared Button keeps its gold blot. */
+const TITLE_FORGE_DESK = Object.freeze({ fontFamily: 'inherit', fontWeight: 'inherit', lineHeight: 1.2,
+  padding: '0.55em 1.2em', whiteSpace: 'normal', fontSize: FS['32'] });
+const TITLE_FORGE_PHONE = Object.freeze({ ...TITLE_FORGE_DESK, fontSize: FS['28'] });
 const CHOSEN_WORDS = 'var(--oc-btn-blotchosenink)';
 function GaugeStation({ value, label, active, onClick, onHover, alone = false }) {
   // Bound HERE rather than threaded from HomeHero: the station is a real component
@@ -207,23 +213,35 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
     setStageLive(true);
   };
   const atCap = anonAtCap();
-  // THE FREE-TODAY LINE READS THE TWO BUCKETS SEPARATELY (lib/anonGenCounter.js:
-  // 1 full generation + 2 rerolls, never 3 interchangeable runs). The line used
-  // to render the SUM against the sum cap — '3 of 3 free today' to a visitor who
-  // had one settlement coming — which the first generation then contradicted.
-  // Both readers already existed on the counter; nothing about its semantics or
-  // its increments moves here, and the analytics events are untouched.
-  const fullLeft = anonFullRemaining();
-  const rerollsLeft = anonRerollRemaining();
-  // Both nouns inflect off their own live count, from the registry's two forms
-  // (copy/index.js t() has no plural helper). Neither number is spelled into a
-  // sentence, so raising either cap can never render "2 free settlement today".
-  const settlements = t(fullLeft === 1 ? 'hero.v2.settlementOne' : 'hero.v2.settlementMany');
-  const rerollWord = t(rerollsLeft === 1 ? 'hero.v2.rerollOne' : 'hero.v2.rerollMany');
-  const freeTodayLine = fullLeft > 0
-    ? t(rerollsLeft === 0 ? 'hero.v2.sublineNoRerolls' : 'hero.v2.subline',
-      { full: fullLeft, rerolls: rerollsLeft, settlements, rerollWord })
-    : t('hero.v2.sublineRerolls', { rerolls: rerollsLeft });
+  // THE ONE FREE LINE (CURES LOOK 3, unit (27); the chair's words of 10:18 and 11:19 UTC on 2026-12-16): the day's allowance,
+  // its number the counter's own cap of full forges (never typed) and its noun from the registry's two town forms. One forge
+  // a day without an account (a1): after it the day is spent and the cap's block stands here, so no count of what is left
+  // is ever printed.
+  const freeTodayLine = t('hero.ctaSubline', { n: DEFAULT_DAILY_FULL_CAP,
+    towns: t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany') });
+  // The note's "Sign in" is a link inside its sentence: the sentence is split round the link's place.
+  const [noteBefore, noteAfter] = t('hero.note', { signin: '\u0000' }).split('\u0000');
+  // "Sign in" as a link (w3, w9): the sign-in page's address; a plain click opens the house's sign-in pop-up (the hero's onSignIn)
+  // in place, a click with a modifier key is the browser's. A link, so it wears the link's sign. On a phone it takes the touch
+  // floor (44 px) by its own room above and below, which an inline element's line does not count, so the sentence's lines keep
+  // their spacing where it wraps. One element, drawn in the note and, at the day's cap, in the unlock sentence.
+  const signInLink = (
+    <a
+      href={viewToPath('signin')}
+      onClick={(e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (typeof onSignIn !== 'function') return;
+        e.preventDefault();
+        onSignIn();
+      }}
+      style={{
+        color: 'inherit', textDecoration: 'underline',
+        ...(mobile ? { paddingBlock: 'calc((44px - 1em) / 2)', paddingInline: '1px' } : null),
+      }}
+    >
+      {t('hero.noteSignin')}
+    </a>
+  );
 
   // Tier 8.8 — fire HOMEPAGE_VIEW once per session when the hero
   // mounts. Funnel.homepageView() handles the once-per-session guard
@@ -326,10 +344,31 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
         // Two-voice hero (GA — heroV2 promoted + inlined). One line as H1 (RULED-1 C1,
         // 2026-12-08): the contrast with other generators and the italic deck were cut;
         // the line says what the town is.
+        // THE TITLE IS THE ONE BUTTON (CURES LOOK 3, unit (27); the owner's word of about 10:07 UTC on 2026-12-16: "for
+        // anonymous users, remove both buttons ... Turn that larger title ... into a larger button with gold ink button.
+        // It's still just a town with all random"): the heading holds the forge's own gold blot (the shared Button's
+        // primary, no class of its own so the blot is kept), in the title's own face and size, no icon; its press is the
+        // removed "Forge a town"'s, handleBegin. At the day's cap the forge refuses, so the title stays plain words there.
         <>
-          <h1>
-            {t('hero.v2.headline')}
-          </h1>
+          {atCap ? (
+            <h1>
+              {t('hero.v2.headline')}
+            </h1>
+          ) : (
+            <h1 style={{ marginBottom: 0 }}>
+              <Button
+                type="button"
+                variant="primary"
+                size="lg"
+                onClick={handleBegin}
+                disabled={generating}
+                busy={generating}
+                style={mobile ? TITLE_FORGE_PHONE : TITLE_FORGE_DESK}
+              >
+                {t('hero.v2.headline')}
+              </Button>
+            </h1>
+          )}
         </>
       ) : (
         // No eyebrow on the signed-in hero. WelcomeBackCard (when it mounts
@@ -378,7 +417,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
           .sf-gauge-backdrop { animation: none; opacity: 0.13; }
         }
       `}</style>
-      <div style={{ position: 'relative', marginTop: SP.xl }}>
+      {!isAnon && <div style={{ position: 'relative', marginTop: SP.xl }}>
         {/* The tier's evolution still, faint behind the strip. Rendered ONLY
             after first interaction (stageLive) so first paint fetches nothing;
             keyed by pickedSize so each pick re-mounts and fades the new age in
@@ -415,10 +454,12 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
             />
           ))}
         </div>
-      </div>
+      </div>}
 
       {/* ── Primary CTA ──────────────────────────────────────────────── */}
-      <div style={{ marginTop: SP.xl }}>
+      {/* A signed-out visitor's forge is the title above (unit (27)): the lines beneath stand at the distance they stood from
+          the removed button. */}
+      <div style={{ marginTop: isAnon && !atCap ? 0 : SP.xl }}>
         {isAnon && atCap ? (
           // Reframe the anon cap as an unlock, not a wall. Plain centered block
           // (no inner card — the section is already a bordered parchment surface,
@@ -448,9 +489,10 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
                     carrying it, so the sentence can never promise what the gate
                     refuses. "to customize" is the wizard's own options (§934.34), NOT
                     the Compendium's custom content, which stays premium. */}
-                <b>Sign in (free)</b> to unlock {signInUnlocksClause()}. Keep any
-                dossier&apos;s PDF for {SINGLE_DOSSIER_PRICE}, or export freely with
-                Cartographer.
+                {/* THE CHAIR'S WORDS OF 10:18 UTC on 2026-12-16 (unit (27)): "Sign in" without "(free)", and the price's
+                    sentence leaves this block. */}
+                {/* (w9, 11:05 UTC): its "Sign in" a link in the note's form, bold as before. */}
+                <b>{signInLink}</b> to unlock {signInUnlocksClause()}.
               </div>
               <Button
                 type="button"
@@ -459,10 +501,10 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
                 onClick={() => setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register)}
                 style={{ marginTop: SP.md }}
               >
-                Create free account
+                Create account
               </Button>
             </div>
-            <AnonTierTeaser onSignIn={onSignIn} />
+            <AnonTierTeaser />
           </>
         ) : (
           <>
@@ -470,7 +512,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
               display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center',
               gap: SP.md,
             } : { display: 'contents' }}>
-            <Button
+            {!isAnon && <Button
               type="button"
               variant="primary"
               size="lg"
@@ -480,12 +522,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
               icon={<Sparkles size={18} />}
               trailingIcon={!generating ? <ArrowRight size={16} /> : null}
             >
-              {generating
-                ? 'Forging…'
-                : isAnon
-                  ? t('hero.v2.ctaTemplate', { tier: t(`generate.sizes.${pickedSize}`).toLowerCase() })
-                  : `Forge a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}`}
-            </Button>
+              {generating ? 'Forging…' : `Forge a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}`}
+            </Button>}
             {beside}
             </div>
             {/* Plain-language failure surface (P10). The Deep Craft clerk's-note
@@ -511,34 +549,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
                 margin: `${SP.sm}px auto 0`, fontSize: FS['14'], color: BODY,
                 fontStyle: 'italic',
               }}>
-                {t('hero.ctaSubline')}
-                {' '}
-                <span style={{ opacity: 0.7 }}>
-                  ({freeTodayLine})
-                </span>
-                {/* THE MONEY ROW (the chair's ruling of 2026-12-15): one link to the prices' page, by the site's
-                    own name for it; it promises nothing. The house's page link: the page's address, a plain
-                    click navigates in place, a click with a modifier key is left to the browser. On a phone it
-                    takes the footer's page link's touch floor (44 px), as every control of this screen does. */}
-                {' '}
-                <a
-                  href={viewToPath('pricing')}
-                  onClick={(e) => {
-                    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                    if (typeof onNavigate !== 'function') return;
-                    e.preventDefault();
-                    onNavigate('pricing');
-                  }}
-                  style={{
-                    color: 'inherit', textDecoration: 'underline',
-                    ...(mobile ? {
-                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                      minHeight: 44, minWidth: 44, padding: `0 ${SP.xs}px`,
-                    } : null),
-                  }}
-                >
-                  {t('footer.pricing')}
-                </a>
+                {freeTodayLine}
               </p>
             )}
           </>
@@ -546,12 +557,15 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
       </div>
 
       {/* ── Footnote (anon only) ─────────────────────────────────────── */}
-      {isAnon && (
+      {/* Not at the day's cap (w9): there the unlock sentence carries the link. */}
+      {isAnon && !atCap && (
         <p style={{
           margin: `${SP.lg}px auto 0`, maxWidth: 480,
           fontSize: FS['14'], color: BODY, lineHeight: 1.5,
         }}>
-          {t('hero.note')}
+          {noteBefore}
+          {signInLink}
+          {noteAfter}
         </p>
       )}
 

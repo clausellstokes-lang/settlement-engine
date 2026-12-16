@@ -17,7 +17,7 @@
 // Neighbour-system relationship types. `effect` is the generation-time
 // influence; `color` is the display swatch the Neighbour tab paints.
 export const REL_TYPES = [
-  { id:'trade_partner',label:'Trade Partner',color:'#1a5a28',effect:'Exports shift toward what the neighbour imports. Supply chains partially share. Complements rather than competes.' },
+  { id:'trade_partner',label:'Trade Partner',color:'#1a5a28',effect:'Exports shift toward what the neighbor imports. Supply chains partially share. Complements rather than competes.' },
   { id:'allied',       label:'Allied',       color:'#1a3a7a',effect:'Military and economic cooperation. Elevated garrison institutions and shared defense logic on both sides.' },
   { id:'patron',       label:'Patron',       color:'#4a1a6a',effect:'The settlement being forged is client-dependent. Economy shaped by patron demands. Fewer autonomous institutions.' },
   { id:'client',       label:'Client',       color:'#6a3a1a',effect:'Production biased toward what the patron needs. Trade dependency embedded in exports.' },

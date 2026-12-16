@@ -431,7 +431,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
-      <SectionList name={name} names={names} rail={rail} more={more} tail={visit?.tail ?? null} after={visit?.after ?? null}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={more} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few}>{children}</SectionList>
       {owner && (
         <ConfirmDialog
           open={confirmRegen}

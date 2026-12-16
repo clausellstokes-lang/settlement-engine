@@ -18,6 +18,7 @@ import { useNextActionRailHandlers } from './useNextActionRailHandlers.js';
 import ExportUnlockDialog from '../dossier/ExportUnlockDialog.jsx';
 import { useStore } from '../../store/index.js';
 import { MUTED, PAGE_MAX } from '../theme';
+import { makerCommunityPages } from '../gallery/MakerCommunity.jsx';
 
 // Lazy exactly as in SettlementDetail: the PDF-dragging OutputContainer loads only
 // when its surface renders, never on first paint (tests/build/vendorPdfLazy.test.js).
@@ -31,6 +32,8 @@ export default function SettlementDossierHero({
   toggleEditMode, openExportSheet, onRenameSettlement,
   // Owner order (2026-07-22) — the header verbs relocate into the Actions rail:
   openSessionMode, exportImage, openShare, galleryPublished = false, exportAllowed = false, editVerbs = null,
+  // (55): the live saved row, whose listing gives the maker's own Community tab
+  listing = null,
 }) {
   // NextActionRail inputs — reuse existing selectors; no new store fields.
   const canonize = useStore(s => s.canonize);
@@ -45,6 +48,7 @@ export default function SettlementDossierHero({
   // editing / canonize (pinned in nextActionRailNarrateGate.test.jsx).
   const canNarrate = !!saveId && authTier != null && authTier !== 'anon';
   const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
+  const auth = useStore(s => s.auth);
   const [confirmCanonizeOpen, setConfirmCanonizeOpen] = useState(false);
   // The free-tier export-unlock popup (owner order 2026-07-22) — the rail's Export
   // rung opens it for a non-entitled owner; entitled owners open the variant sheet.
@@ -59,6 +63,7 @@ export default function SettlementDossierHero({
   });
 
   if (!settlement) return null;
+  const community = editMode ? null : makerCommunityPages({ save: listing, saveId, auth });
 
   // THE FRAME'S SWITCH (LOOK FRAME 8, the nineteenth chair, 2026-12-14): the dossier's own rail (organic/DossierRail.jsx,
   // mounted by OutputContainer round the tab's page) carries the actions in read mode and edit mode's two paid verbs in
@@ -66,6 +71,8 @@ export default function SettlementDossierHero({
   const rail = saveId ? {
     save: detail.saveData || detail, handlers: railHandlers, simulated, canEdit, galleryPublished, editMode,
     editVerbs: editMode ? editVerbs : null, // the head strip's verbs in edit mode (organic/editModeVerbs.jsx)
+    // (55, GALLERY VISITOR 1): a listed settlement's own Community tab, Description and Comments (gallery/MakerCommunity.jsx)
+    ...(community ? { visit: { community } } : null),
   } : null;
   const body = (
     <div style={{ marginBottom: 12 }}>

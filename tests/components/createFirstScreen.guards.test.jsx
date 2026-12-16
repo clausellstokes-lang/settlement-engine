@@ -293,12 +293,12 @@ describe('the first screen stands on the paper: one root of the grammar, and no 
       const root = container.firstElementChild;
       expect(root.classList.contains('sg'), 'the one child is the grammar\'s root').toBe(true);
       expect(root.querySelectorAll('.sg').length, 'no second root inside the first').toBe(0);
-      const strip = root.querySelector('section[aria-label="Founding settlements"]');
+      const strip = root.querySelector('section[aria-label="Sample settlements"]');
       expect(strip, 'the first screen draws the sample towns').toBeTruthy();
       expect(container.querySelector('[data-testid="founding-worlds-plate"]'), 'the old component is on the first screen').toBeNull();
       expect(root.querySelector('[role="note"]'), 'the note of an interrupted save is drawn').toBeTruthy();
       const { visited, boxes } = boxesOverWords(root);
-      const must = ['A save was interrupted', 'Restore', 'Discard', 'Forge a town', 'Founding settlements',
+      const must = ['A save was interrupted', 'Restore', 'Discard', 'Forge a town', 'Sample settlements',
         ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Open ${s.name}`])];
       // "Set the details yourself." is no longer printed (the owner struck it, 2026-12-16; CURES LOOK B 1 unit (26)).
       if (who === MEMBER) must.push('Designer mode');

@@ -523,7 +523,13 @@ first (a scratch worktree at `d854a3c7`).
 | 2c | the privacy block's notes to 14 px, size only | BUILT `987784946a5bcd8dabdaf46ac6545243fdd92647` |
 | (42) | the bookmark's "Jump to" list: whole lines only, its foot fading when more lies below | BUILT `04cc949f31220279b2a2e2384e25c2b2a18e426e` |
 | 2d | (the chair's order of 05:51 UTC) the privacy block's five titles to 14 px, size only | BUILT `473fe109e960dcbf060964af358fb7a6eb62391d` |
-| (49) | (the chair's order of 07:07 UTC) the Account's Profile without its "Save profile" | BUILT (this push) |
+| (49) | (the chair's order of 07:07 UTC) the Account's Profile without its "Save profile" | BUILT `79c78429218aa3b659d84ac55198a86d2ed262c5` (accepted 07:17 UTC) |
+| merge | THE SEVENTH MERGE `828f1782537257e76503406fe31445884ffd9e7e` into the lane | a fast-forward: no conflict |
+| notes | (the chair's order of 09:33 UTC) the notes grow with the paper; their limits and counters | BUILT `2636744d60a283b0bf5f832ec7a49d5b99896228` (accepted 09:57 UTC for the ninth merge, both choices standing) |
+| (27) | (the chair's orders of 10:09 and 10:10 UTC, BUILD) Create's first screen signed out: the title the one gold button; no size, no "Forge a town" | BUILT `fa3b4845b04a561f340a39288f54065d40452319` |
+| (27) words | (the chair's words of 10:18 UTC, w1 to w6; w7 a report) | BUILT `6c4ca7d70966f6de0765c8bd5d084dd0aa9bf0db` (accepted 11:05 UTC) |
+| (27) w9 to w12, a1 to a5 | (the chair's words of 11:05, 11:06 and 11:19 UTC; the STOP of 11:40 ruled at 11:46) | BUILT `ff0613f421610ad1248a59b9a5f06a4f68353b4b` (accepted 12:07 UTC); its refusal pictures retaken `1feb3a23cb90272907ccbd46477d298ab059b0f5` (accepted 12:18 UTC) |
+| (h1) | (the chair's order of 12:18 UTC) Home's lower part in the house look, (a) to (h), one commit per point | NOT BEGUN: this seat closed at its line; ORDER WHOLE IN THE RESUME PLAN, point 2e |
 | (37)(g) | (the chair's order of 05:19 UTC) after (37) no sub tab shows the hover sign on a dark ground; a launch-ground tab shows it in its own light ink | BUILT `904b1d8753284e87c12fd54fd900d4e30c3a10ee` |
 
 ## UNIT (37)
@@ -666,6 +672,192 @@ control), and Data's model field stands with its "Save" after it. RAN BY NAME, t
 `deepCraftKillList` 4). ONE COUNT MOVED BY THIS UNIT, NOT RE-PINNED: `deepCraftKillList` tintedCallouts 138 to 137 (Profile's tinted
 error box gone), its ceiling 148 already unequal on the base (CURES LOOK 2's note); for whoever lowers those ceilings.
 
+## THE SEVENTH MERGE, AND THE NOTES GROW WITH THE PAPER
+
+THE MERGE: `git merge --no-edit 828f1782` (the chair's message of 09:33 UTC): the lane's tip `79c78429` stood under the seventh merge,
+so the merge was a fast-forward; NO CONFLICT. The packages unchanged.
+THE ORDER (the chair's message of 09:33 UTC on 2026-12-16; the owner's words of about 09:11 UTC: "The DM Notes and AI notes should
+be long form, no boxes just on the paper ... the notes ... should theoretically be infinite and extend the bottom of the paper").
+(a) `src/components/organic/Devices.jsx`, `FeintField`: a new `grow` prop (default off): the field's height is set to its text's
+(never under its rows), again at each change of its value and of the window's width; `src/styles/organicNotes.css`: the grow form
+(`.lk-feint--grow`) has no scroll inside it and no drag handle (`overflow: hidden; resize: none`); its feint rules run on as it grows,
+and the page with it. `NotesTab.jsx` hands `grow` to both fields. THE OTHER USER OF FeintField, the look's Notes sample
+(`samples/look/LookNotes.jsx`), hands no `grow` and is drawn as before. (b) `maxLength` on the field (also new, default none):
+Campaign Context 4,000 (`AI_GUIDANCE_MAX`, the hosted narration's own slice, `generate-narrative` `.slice(0, 4000)`), its counter
+always shown; DM Notes 100,000 (`DM_NOTES_MAX`), the counter from 90,000 (`DM_NOTES_COUNT_FROM`). The counter is the description
+editor's form, `used/limit` (`GalleryDescriptionEditor.jsx`), in a polite live region as there; drawn as one small line at the
+field's right foot, the sans at `--lk-t5` (12 px at 390, 12.5 at 1440), the page's quiet ink (slate in the AI's block). (c) No word
+but the counters; nothing stored, sent or read changes; a stored note longer than its limit is kept as it is (the limit stops typing).
+MEASURED on a saved page (the e2e mode, the repository's saved record) at 1440 and 390: each field empty 224 px tall, as today's
+eight rows; with 30 lines of text 840 px at 1440 and 1,680 px at 390, its scroll height equal to its height (nothing inside to
+scroll), no drag handle, the page longer by as much; the counter "0/4000", then "1850/4000"; DM Notes show none. Pictures (the
+sections with 30 lines, unfocused): `pictures/notes-DMNotes-1440.png`, `pictures/notes-AINotes-1440.png`,
+`pictures/notes-DMNotes-390.png`, `pictures/notes-AINotes-390.png`.
+RED FIRST: three cases added to `tests/components/notesTabLook.test.jsx` (both fields in the grow form; Campaign Context's limit and
+counter; DM Notes' limit and the counter's threshold), red on the merged base (3 of 10), green after (10 of 10). RAN BY NAME: the 27
+files naming `Devices.jsx`, the notes' sheet or the tab, with `presumptionClasses.walker`: every red red on the base `828f1782` case
+for case (`organicSamples` 1, `errorCopyBaseline` 2 with the same failure, `chartProportionCensus.walker` 2,
+`presumptionClasses.walker` 2), and `lookChromeIndexTabs` (5) red once under the load of a wide run, green alone and on the base.
+
+## UNIT (27), CREATE'S FIRST SCREEN SIGNED OUT
+
+THE ORDER (the chair's messages of 10:09 and 10:10 UTC on 2026-12-16; the owner's words of about 10:07 UTC: "Actually for anonymous
+users, remove both buttons if town and forge a town. Turn that larger title with its font "Forge a settlement"into a larger button
+with gold ink button. It's still just a town with all random but it simplifies everything for that state"; the chair's drawing seen
+by the owner). BUILT in `src/components/HomeHero.jsx` alone, for a visitor not signed in and not at the day's cap: the page's one
+heading (`h1`) holds the shared Button (variant primary: the forge's gold blot, no class of its own so the blot stays; no icon), its
+words the title's key (`hero.v2.headline`, "Forge a settlement"), in the title's face and weight (inherited: Lora, bold) at the
+title's size (`FS['32']` at the desk, `FS['28']` at a phone, as `.sg h1`), its room 0.55em by 1.2em, allowed to wrap; its press is
+`handleBegin`, the removed button's own act (a town, everything random, the same cap and counter; busy while forging). The size
+button ("Town", its blot) with the stage still that hung on it, and the gold "Forge a town", are not drawn for that visitor; the
+error and refusal notice, "No account needed..." with its Pricing link and "Every size opens when you sign in." stay, at the
+distance they stood from the forge (8 px and 16 px, measured before and after). At the cap the title is plain words and the cap's
+block stands as before. Signed in: unchanged (the sizes, "Forge a {tier}" and "Designer mode" on one row).
+MEASURED in the e2e mode at 1440 and 390: before, the title 32 / 28 px words, the Town size, the "Forge a town" button (Nunito 14 px);
+after, the title button Lora 32 px (364 by 76) at 1440 and 28 px (319 by 66, one line) at 390, the subline 8 px under it and the note
+16 px under that, no page wider than its window; its press made a draft town and counted one free settlement
+(`sf.anon.gens` full 1). Pictures: `pictures/u27-before-1440.png`, `pictures/u27-before-390.png`, `pictures/u27-after-1440.png`,
+`pictures/u27-after-390.png`.
+THE TESTS THAT MOVE (red first on the base `52acdb4c`, 2 of 11): `tests/ui/homeHeroAnonGauge.test.jsx` case 1 (one Town size pressed, the
+"Forge a town" button) now: no size and no "Forge a town"; the heading holds the one gold button "Forge a settlement", no icon, and
+its press asks for a town; `tests/ui/homeHeroStageBackdrop.test.jsx`: the still after a pick proven signed in; one case added, a
+signed-out first screen has no size and no still. E2E, signed out: `flow-a-generate-save-export` (its three cases of the one Town
+size become two: no size and no "Forge a town"; the heading holds the gold "Forge a settlement"; four presses of the Town size
+before the forge dropped; the cap's re-render by the app's own navigation away and back, a reload running the suite's storage reset),
+`flow-b-auth-credits-ai` (the same re-render; one press of the Town size dropped; its signed-in live forge unchanged),
+`signin-one-container` (after a generation: no size pressed first), `blot-hover-wave` (the gold blot it hovers is now the title,
+"Forge a settlement"), `performance/generator-performance` (its three samples of a press, once on the Town size, now on the hero's
+own words "Every size opens when you sign in.", which changes nothing; the count of sizes now 0). RAN in the container's browser
+(a scratch config, never committed): `flow-a` and `blot-hover-wave` 13 of 15, the 2 red the base's alike ("eyebrow / title /
+subtitle", a line cut on 2026-12-08) or cured here (the cap's re-render); `signin-one-container`'s three forge cases 3 of 3 (on the
+configured server); `flow-b` and the rest of `signin-one-container` red alike on the base in this container (108 for 108, they need
+services it lacks); `generator-performance` NOT RUN (it needs the production build's server). UNIT, by name: the 26 files rendering
+the hero with the census guards: every red red on the base case for case (`phoneChromeFloor.census` 3, `deepCraftKillList` 1,
+`presumptionClasses.walker` 2, `rawButtonBaseline` 2); `createFirstFloor` (the sizes must be FS tokens) green after the title's size
+was named by token; the copy guards (`localeParity`, `landingClaimsParity`) green. LEFT: the copy key `hero.v2.ctaTemplate` ("Forge a
+{tier}") is read by nothing now; it stays (words are the word pass's).
+
+## UNIT (27), THE SCREEN'S WORDS (w1 to w7)
+
+THE ORDER: the chair's message of 10:18 UTC on 2026-12-16 (ruled on the owner's question of about 10:16 UTC, shown to him old beside
+new); it reached this seat after (27)'s push and is built on it. Words are not fast track: every line below, old beside new. The
+house's typographic apostrophe in `en.js`.
+(w1) Create's first screen, signed out, fresh (`src/copy/en.js` `hero.ctaSubline`; `HomeHero.jsx`): OLD "No account needed. Your
+draft stays in this browser. (1 free settlement today, plus 2 rerolls) Pricing" (three keys and a link). NEW "No account needed: 1
+settlement a day, kept in this browser." ({n} is `DEFAULT_DAILY_FULL_CAP`, the counter's own cap of full forges; the noun from
+`hero.v2.settlementOne`/`settlementMany` by that number). The "Pricing" link leaves the line. Keys gone with their lines:
+`hero.v2.subline`, `hero.v2.sublineNoRerolls`, `hero.v2.rerollOne`, `hero.v2.rerollMany`.
+(w2) Signed out, the full forge spent, re-forges left (`hero.v2.sublineRerolls`): OLD "(Forge again: 2 left today)" after the first
+line. NEW "2 more forges today, kept in this browser." / "1 more forge today, kept in this browser." (new keys `hero.v2.forgeOne`
+"forge", `hero.v2.forgeMany` "forges"), alone in the line.
+(w3) The note (`hero.note`, new `hero.noteSignin`): OLD "Every size opens when you sign in." NEW "Sign in to choose any size.", its
+"Sign in" a link (`<a href="/signin">`, a plain click calls the hero's `onSignIn`, the sign-in pop-up; a click with a modifier key
+the browser's; 44 px touch floor on a phone, as the removed Pricing link had), wearing the link's sign by the house's rule. Shown
+fresh, with re-forges left and at the cap.
+(w4) "Founding settlements" OLD, "Sample settlements" NEW: Create's cards' heading and both their aria-labels
+(`generate/FoundingWorldsCards.jsx`), the landing's strip heading and aria-label (`generate/FoundingWorlds.jsx`, its landing face).
+"Founding Worlds" and "Founding worlds" of the unmounted non-landing face stay (not printed).
+(w5) The header's plaque, signed out (`AccountMenu.jsx`): OLD "SIGN IN" (the text "Sign In" set in capitals by the slip's style), its
+name "Sign In". NEW "Sign in", the slip's capitals taken off for that slip alone (the signed-in name already had none), and its name
+"Sign in", so the name is the printed word letter for letter (§934.26's rule, pinned by `accountMenuRows`), on every page.
+(w6) At the day's cap (signed out; the title stays plain words there, choice (1) of 10:09): OLD "You’ve forged today’s free towns." NEW
+"That’s all for today." (`hero.anonCap.spent`); OLD "Sign in (free) to unlock {clause}. Keep any dossier’s PDF for $2.99, or export
+freely with Cartographer." NEW "Sign in to unlock {clause}." (the clause derived as before; "Sign in" bold as "Sign in (free)" was;
+the price's sentence gone from this block); OLD button "Create free account" NEW "Create account" (same press, create account).
+SEEN, NOT CHANGED (not among the ruled lines): the teaser beneath at the cap (`AnonTierTeaser.jsx`, "What a free account unlocks")
+still prints two buttons "Sign in (free)"; the registry twins `hero.anonCap.signin`/`unlockTpl` and `hero.capUnlock.*` (not
+rendered by this block) and `hero.v2.ctaTemplate` (now read by nothing) stay.
+(w7) REPORT ONLY: after the first forge, the draft's re-forge control is "Forge again" (`generate/WizardOutputToolbar.jsx`
+`ForgeAgain`), drawn by the bookmark's Actions as a plain line (`organic/DraftActions.jsx`, at the desk in the box beside the sheet,
+on a phone in the docked row's "Actions" menu); it prints "Forge again" ("Forging…" while running) and its title "The same settings,
+a new draft. The current draft is discarded."; IT SHOWS NO COUNT of the re-forges left. The count is printed only on Create's first
+screen (w2), which the visitor sees after "New Draft"/"Start over".
+MEASURED in the e2e mode at 1440 and 390: fresh, re-forges left (1) and at the cap, each line as above; the header's slip "Sign in";
+the note's "Sign in" opens the pop-up over Create (the address unchanged); the landing's strip heading "Sample settlements" (1440).
+Pictures: `pictures/u27w-fresh-1440.png`, `pictures/u27w-fresh-390.png` (the header and the screen), `pictures/u27w-cap-1440.png`,
+`pictures/u27w-cap-390.png`.
+PINS MOVED WITH THEIR LINES (signed by the seat, N-96 (a) and (c)): `homeHeroAnonGauge` (the free line's five cases become four of the
+new lines and one of the note's link; the cap case reads "Sign in to unlock", no "(free)", no price, "Create account");
+`homeHeroPricingLink` (the money row's case becomes: no link in the free line, no Pricing link in the hero, the note's "Sign in" the
+one link, plain click in place, modified click the browser's; a member: no link); `signInUnlocks` (the spent line names no size, the
+anonymous one included: its "names the anon sizes" loop re-aimed to "names none"); `accountMenuRows` (4 places: "Sign in", its name,
+no capitals) and `arrowHeader` (3: "Sign in"); `createFirstScreen.guards` (2) and `homeLanding` (5): "Sample settlements". THE COUNTER'S
+CAP IN 13 MOCKS: each test's mock of `lib/anonGenCounter.js` that renders the hero gains `DEFAULT_DAILY_FULL_CAP: 1` (the module's own
+value), or the mock throws on the hero's new read: `dossierRegenerateRefusal`, `silentRefusalSurfaces`, `refusalSaysItOnce`,
+`createFirstGaugeAlternates`, `homeHeroEngineRefusal`, `homeHeroStaleDeploy`, `homeHeroStageBackdrop`, `homeHeroGaugeOneRow`,
+`wizard.smoke`, `homeHeroInstantOrigin`, `generateWizard.smoke`, `homeHeroAnonGauge`, `homeHeroPricingLink`. E2E: `arrow-header` (2:
+the header's names, the plate found by "Sign in"), `create-first-screen` (the plate "Sign in"), `engine-remote-flagged` (the region
+"Sample settlements"), `signin-one-container` (3: "Create account"), `flow-a` and `flow-b` (the cap's button by "Create (free )?account"),
+`generator-performance` (its samples on the free line, as the note now holds a link).
+RAN: unit, the 73 files naming these lines or the counter: 1,105 of 1,167 run (35 skipped by their files), the 27 red EQUAL to (27)'s
+tip `fa3b4845` case for case. E2E here: `flow-a`, `blot-hover-wave`, `arrow-header`, `create-first-screen` 32 passed, 4 skipped, 4 red
+all red alike on `fa3b4845` (flow-a's subtitle case; arrow-header's Compendium return; create-first-screen's member gauge at 390 and
+360); `signin-one-container`'s three cap and forge cases 3 of 3 (configured server). NOT RUN here: `engine-remote-flagged` (the
+flagged server) and `generator-performance` (the production server).
+
+## UNIT (27), w9 TO w12 AND a1 TO a5 (ONE FORGE A DAY WITHOUT AN ACCOUNT)
+
+THE ORDERS: the chair's messages of 11:05 (w8 to w11), 11:06 (w12) and 11:19 UTC on 2026-12-16 (the owner's words: "One roll per
+anonymous per day. Not two rerolls. If they want more they need to make an account."; "since anonymous no longer says forge a
+town they don't know they were limited to a town unless they were observant"); (w7) ruled at 11:05: no count on "Forge again".
+(w8) WAS MEASURED (a forge, "Start over", a forge from the first screen: the counter read full 2, re-forge 0; the line said "2 more
+forges today" while the gate allowed 1), BUILT red first, then WITHDRAWN at 11:19 (a3) with the line it cured. THE STOP of 11:40 UTC
+(a row that lets a file off a guard) RULED at 11:46: the row is signed.
+EVERY LINE, OLD BESIDE NEW, AS PRINTED:
+(a1) `src/lib/anonGenCounter.js`: `DEFAULT_DAILY_REROLL_CAP` OLD 2, NEW 0; the combined cap the gate reads is therefore 1, so the gate
+(`anonAtCap`, store/settlementGenerateAction.js, unchanged) closes after the day's one forge by either road; the increments, the
+sample fork's exemption and the stored row's shape unchanged.
+(a2) Create's first screen, signed out, fresh: OLD "No account needed: 1 settlement a day, kept in this browser." NEW "No account
+needed: 1 town a day, kept in this browser." ({n} the counter's own cap; nouns `hero.v2.townOne` "town", `hero.v2.townMany` "towns").
+(a3) OLD (after the full forge) "2 more forges today, kept in this browser." NEW not shown (after the day's forge the cap block
+stands); keys `hero.v2.sublineRerolls`, `forgeOne`, `forgeMany`, `settlementOne`, `settlementMany` removed.
+(a4) The draft's Actions line for a signed-out visitor after the day's forge (`organic/DraftActions.jsx`): OLD "Forge again", its
+note "The same settings, a new draft. The current draft is discarded." NEW "Sign in to forge again", its note "One forge a day
+without an account.", a press opens the sign-in pop-up (the draft's `onSignIn`). Signed in, or before the day's forge, unchanged.
+(a5) `GenerateWizard.jsx`'s comment "After one generation and two rerolls the toolbar's ..." brought true (one forge without an account).
+(w9) At the cap: OLD "**Sign in** to unlock {clause}." (bold words) NEW the same words, "Sign in" a bold link (`/signin`, a plain click
+opens the sign-in pop-up, a modified click the browser's, a 44 px target on a phone by its own room above and below, so the
+sentence's lines keep their spacing); the note "Sign in to choose any size." is not shown at the cap.
+(w10) The teaser beneath the cap (`AnonTierTeaser.jsx`): OLD heading "WHAT A FREE ACCOUNT UNLOCKS" NEW "PLANS" (the same style's
+capitals); OLD two buttons "Sign in (free)" NEW none; its tiers, prices, lines and "Under development" unchanged.
+(w11) The draft's refusal at the day's limit (`refusals.dailyCap.body`): OLD "Today’s free settlements are spent. Sign in, free, to
+keep forging and to reach {sizes}." NEW "That’s all for today. Sign in to keep forging and to reach {sizes}."; rubric "Free
+settlements" unchanged.
+(w12) The made town's dark bar (`generate/WizardOutputToolbar.jsx`): OLD "TOWN · POP. 2,193" (capitals, spaced 0.08em) NEW "Town ·
+population 550" (the kind's word from the saved bar's `TIER_LABELS`, sentence case, no spacing; face, size, quiet ink and the "?"
+for a missing population kept).
+THE ROW, SIGNED AT 11:46 UTC (`tests/lint/refusalNoticeCoverage.walker.test.js`, `CAP_READERS_ADMITTED`): 'src/components/organic/
+DraftActions.jsx': "RENDERS rather than refuses: after a signed-out visitor's one forge of the day the draft's Actions line reads
+"Sign in to forge again" and opens the sign-in pop-up; the gate still refuses every forge itself." ITS TWO CONDITIONS: (a)
+DraftActions reads the counter only to choose the line's words, its note and what the press opens (`daySpent`, one expression; the
+forge's own handler is not touched, and the line never stops, skips or delays a forge: the gate in the store refuses); (b)
+`tests/store/anonOneForgeADay.test.js` calls the store's own generation action directly, after the day's forge, with no settlement on
+screen ("Start over" then the first screen) and with one (a re-forge): each returns nothing, records `dailyCap`, spends nothing;
+neither road passes through the draft's Actions. RED FIRST on `6c4ca7d7`: 2 of 2 red (two re-forges were allowed there).
+RED FIRST, THE OTHERS: the counter's new describe (2 of 2 red on 6c4ca7d7); `draftForgeAgainSignedOut` (its first case red against the
+old DraftActions, swapped in and restored, sha256 equal); (w8)'s case red before its cure (withdrawn since).
+MEASURED in the e2e mode at 1440 and 390: fresh, the line above; the cap's block, "PLANS" and no teaser button; right after the day's
+forge the draft's Actions read "Save to Library | Buy this dossier | How it was made | Sign in to forge again | Start over"; the bar
+"Town · population 550" (new) against "TOWN · POP. 2,193" (old, the base). Pictures: `pictures/u27w-fresh-1440.png`, `-390`,
+`u27w-cap-1440.png`, `-390`, `u27w-draftactions-1440.png`, `-390`, `u27w-bar-new-1440.png`, `-390`, `u27w-bar-old-1440.png`, `-390`,
+`u27w-refusal-1440.png`, `-390` (RETAKEN at 12:1x UTC from the tip `ff0613f42`, by the chair's check of 12:07: the draft's bar reads "Town · population 422" over the refusal; the first pictures were taken before (w12) was built. The road: a draft open with "Forge again" (a new day) while another tab spends the day's forge; the press reaches the gate, which refuses).
+THE CHAIR'S CHECK OF 12:07 UTC, (2): `samples/look/registry.jsx` (the draft face's "Pop. {n}") and `samples/look/LookOverview.jsx` ("pop.") are the look's proving samples alone: no live module imports them (the app's one entry, `index.html`, loads nothing of `organic/samples/`; OutputContainer.jsx names them in a comment only); they are read by tests and the docs' tools. NOT CHANGED.
+PINS MOVED WITH THEIR LINES (signed by the seat): `anonGenCounter` (5 cases: the defaults 1 and 0; the bucket mechanics held with an
+explicit re-forge cap of 2 and a combined cap of 3), `homeHeroAnonGauge` (the free line's cases: "1 town a day"; the re-forge and
+(w8) cases gone with their line; the cap case: the bold link, the note absent), `homeHeroPricingLink` (the line's words),
+`invitationOnlyTiers.census` (the teaser keeps its plans and carries no button), `dossierRegenerateRefusal` and
+`silentRefusalSurfaces` (the refusal's words); e2e `flow-a`, `flow-b`, `flow-c`, `flow-d`, `engine-remote-flagged` (the made town's
+line matched as "Town · population N" too). NEW: `anonCapWords` (w10, w11), `draftForgeAgainSignedOut` (a4), `anonOneForgeADay`
+(a1, condition (b)).
+RAN: unit, 173 files (those naming these lines, the counter, the bar, the draft's Actions, the walker): 2,448 of 2,533 run (35
+skipped by their files), the 50 red EQUAL to `6c4ca7d7` case for case: `createFirstScreen.guards` 14, `npcAuthoringScope` 16,
+`domainAnyCastBaseline` 4, `phoneChromeFloor.census` 3, `docs/enforcement-claims` 2, `presumptionClasses.walker` 2,
+`rawButtonBaseline` 2, `arrowHeader` 1, `pdfCureRoutes3` 1, `sectionRerollBoundary` 1, `wordsBuildC.pins` 1, `deepCraftKillList` 1,
+`launchPillHostWrap.walker` 1, `generatorGoldenMaster` 1. E2E here: `flow-a`, `flow-d`, `blot-hover-wave`, `create-first-screen` 18
+passed, 5 red all red alike on `6c4ca7d7` (flow-a's subtitle case, create-first-screen's member gauge at 390 and 360, flow-d's two
+export cases); `signin-one-container`'s cap and forge cases 3 of 3 (configured server). Not run here: `engine-remote-flagged`,
+`generator-performance`, `flow-c` (their servers).
+
 ## TO FIX AFTERWARDS (CURES LOOK 3)
 
 1. `tests/ui/lookChromeIndexTabs.test.jsx` (3), `organicSamples` (1), `lookPanelsEditStack` (1), `lookPanelsFoldMarks` (1),
@@ -679,9 +871,242 @@ error box gone), its ceiling 148 already unequal on the base (CURES LOOK 2's not
 ## CLOSE (CURES LOOK 3)
 
 CLOSED 2026-12-16 about 06:05 UTC, with every ordered unit built and pushed, at the tip that carries this file. BUILT: (37)
-`a040fc65f`, 2c `987784946`, (42) `04cc949f3`, (37)(g) `904b1d875`; after the close, 2d (the chair's 05:51 UTC order) and (49) (07:07 UTC). NOT BUILT: none ordered. CHOICES MADE: 7 (above). SIGNED BY THE
+`a040fc65f`, 2c `987784946`, (42) `04cc949f3`, (37)(g) `904b1d875`; after the close, 2d (the chair's 05:51 UTC order), (49) (07:07 UTC), the seventh merge and the notes' unit (09:33 UTC). NOT BUILT: none ordered. CHOICES MADE: 7 (above). SIGNED BY THE
 SEAT: none. FOR THE OWNER'S SIGNING: none. Scratch (two vite servers in the e2e mode, the stand-in reader, three scratch
 worktrees outside the repository, the measuring scripts) is not committed and not needed.
+
+8. (notes) The counter is always shown on Campaign Context (its limit is low) and only from 90,000 on DM Notes, as ordered; it stands
+   at the field's right foot in the quiet ink, digits plain as the description editor prints them ("90000/100000", no separator).
+9. (notes) The field grows by script (its height set to its text's), not by the newer style rule that sizes a field to its content,
+   which not every browser of the house draws; it fits again when the window's width changes.
+
+10. (27) At the day's cap the title is plain words (the forge refuses there), not a button that does nothing.
+11. (27) While forging the title keeps its words and shows the house's busy mark; it does not read "Forging...".
+12. (27) The heading holds the button (one heading, its name the button's words), rather than a hidden heading beside it.
+13. (27) The title's size follows the house's phone flag (under 640 px), where the site grammar's `.sg h1` turns at 600 px: between
+    600 and 640 px wide the button's words stand at 28 px, where a plain title would stand at 32.
+14. (27) The performance guard's three presses fall on the hero's own words beneath the title (no control there now changes nothing).
+
+15. (27 words) The header's plate is NAMED "Sign in" as it prints, not kept "Sign In": §934.26 pins the name to the printed word.
+16. (27 words) The note's "Sign in" is an `<a>` to `/signin` whose plain click opens the pop-up in place (the removed Pricing link's
+    form), not a button drawn as words.
+17. (27 words) The cap's "Sign in" stays bold as "Sign in (free)" was.
+18. (27 words) The cap's count {n} is the counter's constant, so the hero's tests' mocks of the counter carry it (13 files).
+
+19. (a4) The draft's line decides by `anon && !generating && anonAtCap()` at each render, so it turns the moment the forge ends.
+20. (w9) The link's 44 px target on a phone is room above and below the inline words (`calc((44px - 1em) / 2)`, 1px at the sides),
+    not a box, so the sentence's line spacing stays even (the 390 gap the chair found came from the box form).
+21. (w12) The bar's kind word falls back to the engine's own word, then "Settlement", where TIER_LABELS has no entry.
+
+## CLOSE (CURES LOOK 3)
+
+CLOSED AT ITS LINE (its own estimate, 300,000), 2026-12-16 about 12:20 UTC, at the tip that carries this file. BUILT, PUSHED AND
+ACCEPTED: (37) `a040fc65f`, 2c `987784946`, (42) `04cc949f3`, (37)(g) `904b1d875`, 2d `473fe109e`, (49) `79c784292`, the seventh merge
+(a fast-forward to `828f1782`), the notes `2636744d6`, (27) `fa3b4845b`, its words `6c4ca7d70`, w9 to w12 with a1 to a5 `ff0613f42`,
+the refusal's pictures `1feb3a23c`. NOT BEGUN: (h1) (the chair's order of 12:18 UTC), in the RESUME PLAN, 2e. CHOICES MADE: 1 to 21
+above, all standing unless the chair or the owner struck them. Scratch (vite servers, a scratch playwright config pointing at
+`/opt/pw-browsers/chromium`, measuring scripts, base worktrees) is lost with this session and not needed.
+
+# CURES LOOK 4 (the successor, seated 2026-12-16 about 12:25 UTC at `e85f8b2ce100e6d02c10bf02be5119598282936a`)
+
+Seated by the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK) for (h1), Home's lower part in the house look, the chair's order
+of 12:18 UTC (RESUME PLAN 2e, letter for letter), one commit per point (a) to (h). The chair's drawing: record branch
+`lane/chair-2026-11-08`, `docs/chair/2026-12-15/twenty-first/drawings/home-h1/` (where it and the order differ, the order wins).
+PICTURES: `pictures/h1-<scene>-<width>-<tag>.jpg`, scenes forge, voice, realm, commons, closer; widths 1440 and 768 (900 tall, the
+scene's section whole); tag `old` is the lane's tip at seating (`e85f8b2`), each later tag the point it shows (`a`, `b`, ...).
+
+## UNIT (h1)(a), ONE SHEET PER CREAM SCENE
+
+BUILT. Home has its own outline, `home`, in WASH_NAMES (`src/config/pageBackgrounds.js`; no view's ground), written by the outline
+generator to `src/styles/wash/wash-home.css` (seed 25187, sides 100/90, head 62, foot 93, the final settings every page takes). The
+lower part's root carries `page-wash` and `data-wash="home"` (none of siteWash.css's rules reach it: they need a `main`, an `.sg`, a
+footer child, a painted ground or a dossier sheet), so its four cream scenes read the outline's mask. Each scene's content (the forge;
+the voice; the Realm, its weeks, map and chronicle together; the commons) stands on ONE `.sf-home-sheet` (siteLate.css, its section
+CURES LOOK 4): the page's paper (`--sem-page-bg`) dissolving along the mask across the outline's bands outside the sheet's box; the
+scene's veil stays around it. Inside the sheets: the forge's and the Realm's text plates lose their paper and line; the sample town's
+card, the weeks' card, the map and chronicle card and the two voice cards lose their paper and frame (the narrated card's violet frame
+with them); the sample's two people and the chronicle's three entries stand between hairlines (#C8B89A), not boxed; the Realm clock
+on the map loses its plate; a published row's card on the commons (three or more published towns) loses its paper and line.
+Pictures: `h1-{forge,voice,realm,commons}-{1440,768}-a.jpg` beside `-old`. No page widens (scrollWidth 1440 and 768).
+LEFT FOR THEIR POINTS: the sample's Draft label, tabs and name ((b)); the dummy buttons ((c)); every chip and the map's pin labels
+((d)); the voice's two labels and the hairline between the texts ((e)); the founding settlements' cards ((f), through the landing's
+face only).
+
+## UNIT (h1)(b), THE SAMPLE TOWN A MINIATURE OF A SETTLEMENT'S PAGE
+
+BUILT. MiniDossierCard: a dark name bar (`--oc-ink-deepest`, #1B1408) with a torn foot; the name in Lora in `--oc-field-entry`
+(#D9B566); the size and terrain line under it and the population at its right in spaced capitals in `--oc-btn-blotwash` (#E6DBC6);
+no Draft label; the tabs' chosen one a three-sided box (`--oc-ink-strong`) standing on the row's rule, on the paper. The people stand
+between hairlines since (a). Rules in siteLate.css, CURES LOOK 4's section. Pictures: `h1-forge-{1440,768}-b.jpg`.
+
+## UNIT (h1)(c), THE SAMPLES' DUMMY BUTTONS GO
+
+BUILT. The sample town's "Save to Library" with its note "Free account", and the Realm clock's "Advance time", are gone; "Forge this
+exact village" and "Narrate" stay. Copy keys left unused, gone from `src/copy/landing.js`: `brief.saveNote` ('Free account') and
+`realm.clockCta` ('Advance time'). `brief.save` stays: `src/components/organic/samples/look/LookOverview.jsx` still prints it.
+Pictures: `h1-{forge,realm}-{1440,768}-c.jpg`.
+
+## UNIT (h1)(d), CHIPS BECOME WORDS
+
+BUILT. Every chip of the lower part is words in spaced capitals (12 px, weight 700, `--oc-ink-secondary` #6B5340; `LABEL_WORDS` in
+LandingArtifacts.jsx): the weeks, the chronicle's kinds (Faith, Stressor, Crime: one ink now, the tone colours gone), the
+trade-partner and border-incident lines (now two lines, one under the other), the Realm clock's label, the waypoint's Cartographer
+pill. The border incident alone keeps oxblood (`--oc-rubric` #8B2E2E), words with no fill: its relationship line and its pin label
+on the map. Pictures: `h1-realm-{1440,768}-d.jpg`.
+
+## UNIT (h1)(e), THE VOICE
+
+BUILT. The two texts stand side by side on the paper with a hairline (`--oc-ink-hairline` #C8B89A) between them (`.sf-home-voice`,
+siteLate.css); their labels "As forged" and "Narrated" are words in spaced capitals (LABEL_WORDS), no plates; "5 credits" and
+"Narrate" stay. Pictures: `h1-voice-{1440,768}-e.jpg` (the sheet's container rule moved no other scene: the forge's picture
+identical to (c)'s, the Realm's within the film's noise).
+
+## UNIT (h1)(f), THE SAMPLE SETTLEMENTS AS A LISTING ON THE PAPER
+
+BUILT, through FoundingWorlds' `face="landing"` alone (Create's face is byte for byte its old drawing: every change is behind
+`onLanding`; Create's tests read the same reds as the seating tip, below). On the landing: the heading "Sample settlements" is a label
+(12 px spaced capitals, secondary ink) with a hairline under it, no plate; the three listings stand on the paper with hairlines
+between the columns (`.sf-home-listings`, siteLate.css), no frame or fill; their foot strips lose their fill and keep their hairline;
+"Forge your own X" stays sepia. Pictures: `h1-commons-{1440,768}-f.jpg`.
+
+## UNIT (h1)(g), THE CLOSER'S PLANS ON THE DARK
+
+BUILT. The plans stand on the dark with no plate and no frame (Surveyor's purple frame gone); light-gold hairlines
+(`--oc-field-entry` #D9B566) between them, Cartographer's at its left, Surveyor's at its top, keyed on the plan's own properties
+(`accent`, `aiWall`), not its name. "Forge your first settlement" stays the one gold. Pictures: `h1-closer-{1440,768}-g.jpg`.
+
+## UNIT (h1)(h), THE ONE WORD (READ WHOLE BY THE CHAIR BEFORE IT JOINS)
+
+BUILT, its own commit. `forge.ceiling` (src/copy/landing.js), the line under the forge stop's text, shown to a visitor without an
+account:
+- OLD (key and print): "Without an account, a town. With a free account, every size and every dial."
+- NEW KEY: "Without an account, {n} {towns} a day. With a free account, every size and every dial."
+- NEW PRINT: "Without an account, 1 town a day. With a free account, every size and every dial."
+The number is `DEFAULT_DAILY_FULL_CAP` (lib/anonGenCounter.js) and the noun `hero.v2.townOne`/`townMany` (src/copy/en.js), read as
+HomeHero.jsx reads them for `hero.ctaSubline` (`forgeCeiling()`, LandingBelowFold.jsx). Picture: `h1-forge-{1440,768}-h.jpg`.
+
+## THE FLOOR TEST RE-AIMED TO THE RULED FLOOR (the chair's ruling of 12:54 UTC on 2026-12-16)
+
+A RE-AIM TO A RULED FLOOR (X-8: 14 for words to read, 12 for a label), NOT A LOWERED CEILING. `tests/ui/homeLanding.test.jsx`, "desk:
+every inline size on the landing is 14 px or more, a label 12 or more": 14 px for every inline size on the landing except an element
+marked `data-label-words` (every element drawn with the landing's label words: the chips, the clock's label, the voice's two labels,
+the Cartographer mark, the sample settlements' heading on the landing) that is set in capitals at weight 700 or more, which holds 12
+or more; nothing under 12. Anchored on five or more such labels seen. CONTROL in the same block: a plain line at 12 px, a marked label
+at 12 px not in capitals and a marked label at 11 px all fail; a marked label at 12 px in capitals passes. Old: 14 px for every inline
+size. Green.
+
+## THE SURVEYOR LEAVES HOME'S PLAN STRIP (the owner's word of about 12:58 UTC, "Hide surveyor card from the home where it shows plans"; the chair's order of 12:58 UTC, with (h1)(g))
+
+BUILT, the commit after (g)'s and (h)'s (both were pushed before the order reached this seat). The Surveyor's entry in
+`closer.tiers` (src/copy/landing.js) carries `onHome: false`; `TierStrip`'s filter reads it beside `isInvitationOnly` (the tier's own
+property). The strip shows Wanderer and Cartographer, two across at a desk; no word of any tier changed; the entry stays. Pricing
+reads its own data and is unchanged. Tests: `tests/ui/homeLanding.test.jsx` "Home's plan strip shows Wanderer and Cartographer, not
+Surveyor" (red with the flag taken out, the plant reverted and the file's sha256 shown equal); the public-tiers test re-aimed to
+count a tier hidden by `onHome: false` with the invitation-only ones (two public, was three); (g)'s card table loses its Surveyor
+row; CONTROL: `tests/ui/pricingPageBands.test.jsx` "the Surveyor's section stays on Pricing". Picture: `h1-closer-1440-g2.jpg`. AT 390
+NO PICTURE: Home's lower part, the plan strip with it, is not mounted on a phone (ODQ section 934.27), so there is no strip to show.
+OTHER LINES ON HOME, FOR THE CHAIR'S WORD (nothing changed): (1) the closer's link "Compare plans" (`closer.fullPricing`,
+LandingBelowFold.jsx), which leads to Pricing, where more plans than the two stand; (2) the voice's "5 credits" (`voice.credit`) and
+"AI writes the narration. You can remove it at any time." (`voice.aiNote`), which speak of the AI's credits, not of a plan by name.
+
+## (g)'s SURVEYOR HAIRLINE REMOVED (the chair's message of 13:15 UTC)
+
+The chair accepted (g) and (h) at 13:15 UTC and ruled CHOICE 16: THE DIGIT ("1 town a day"), no number-word table. With the Surveyor
+off Home's strip, (g)'s top hairline keyed on `aiWall` had no plan to draw on: it is removed from `TierStrip` (no rule for a plan
+not shown). The strip keeps Cartographer's left hairline alone. (g)'s test table already holds only Wanderer and Cartographer.
+
+## UNIT (i), ABOUT'S DIAGRAM WORDS (the chair's order of 13:25 UTC on 2026-12-16)
+
+The chair accepted the floor re-aim (`14254b9c0`) and the Surveyor's leaving (`5b0927ccb`) at 13:25 UTC; "Compare plans" and the
+voice's credit lines stay. BUILT: About's two schematics (`src/components/howto/aboutSchematics.jsx`, the whole loop and the tick
+diagram) draw every word at 14 in the drawing's own units (`TEXT_FLOOR`): the three at 11 ("play sets the next conditions", "in",
+"the record") and, with them, the drawings' 13s (the station numbers, the three inputs, "one", "step"). No word changed. MEASURED in
+Chromium: no text clipped or overlapping at 1440 or 390. THE SIZE AS SEEN: the drawings scale with their column (`width="100%"`), so 14
+units render at about 12.8 px at 1440 (scale 0.91) and about 6.6 px at 390 (scale 0.47); the 11s rendered at 10 and 5.2. A floor in
+rendered pixels at 390 would need the drawings redrawn for a phone (not ordered; for the chair). Test:
+`tests/ui/aboutSchematicsFloor.test.jsx` (every SVG text of both drawings at 14 or more; red with one text planted back at 11, the
+plant reverted and the file's sha256 shown equal; CONTROL: a text at 11 in the same walk is found). Pictures:
+`i-about-{0,1}-{1440,390}-{old,i}.jpg` (0 the whole loop, 1 the tick diagram).
+
+## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
+
+1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
+   lower part's root.
+2. (a) The sheet is 1,152 px at most (the old 1,080 column and 36 px of paper each side), 32 px of paper above and below its content,
+   and narrows so its bands stay inside the scene at every width (at 768 the content is 506 px, one column, as before).
+3. (a) The waypoint (the road's line, dot and label) stays above the sheet, on the veil, in every scene; the sheet's head band
+   reaches up under the label.
+4. (a) The Realm clock stands on the map with no plate (as drawn); its words are legible there (the map's pale corner).
+5. (a) A published row on the commons keeps its picture, its row of votes, population and "Open", with no paper or line.
+
+6. (b) The torn foot is the footer strip's own generated wandering head (`--wash-strip`, in Home's outline), turned under the bar
+   (34 px, dark joined to the bar), not a new hand-made edge.
+7. (b) The bar's capitals stand at 14 px, weight 700, spacing 0.1em (the landing's desk floor of 14 holds every inline size); the
+   name at 24 px.
+8. (b) The tabs' row rule and the chosen box are `--oc-ink-strong` (#2C2210), as a settlement's page draws its main row.
+
+9. (d) The map's pin label "Border incident" stays at 14 px, weight 800 (not 12/700), oxblood with no fill, so it reads on the map's
+   pale ground without a plate or a shadow; checked in the picture.
+10. (d) The two relationship lines stand one under the other, under the chronicle's last hairline (no rule of their own).
+
+11. (e) Where the sheet is under 700 px wide the two texts stand one under the other, the hairline between them across (a container
+    rule on the sheet); at 1440 and at 768 they stand side by side.
+12. (e) The two labels take (d)'s words (12 px, weight 700, secondary ink), as the drawing shows them; "Narrated" keeps its role.
+
+13. (f) Under 860 px of sheet the three listings stand one under the other, hairlines across (at 768 they do); 20 px of paper each
+    side of a column's hairline, none at the row's two ends.
+14. (f) The heading keeps its `h2` and its test id; only its drawing changes.
+
+15. (g) The hairlines are the lighter gold at full strength, one px; the 16 px gap between the plans stays, so the two lines do not
+    meet (as drawn); the "Set out" label keeps its frame (the order names none; the drawing's is a sketch).
+
+16. (h) THE NUMBER PRINTS AS A DIGIT, "1 town a day", as the hero's own line prints its {n} ("No account needed: 1 town a day,
+    kept in this browser."); the order's sentence reads "one town a day". Spelling it would need a number-word table the copy does
+    not have; the chair's to rule ("1" as the hero, or "one" by a small table beside the key).
+
+17. (i) The diagrams' 13s rise to 14 with the three 11s, so that the ordered test (no text under the chosen size) holds every word
+    of both drawings; all fit.
+
+## SIGNED BY THE SEAT (N-96) (CURES LOOK 4)
+
+1. `tests/design/deepCraftKillList.test.js` rgbaLiterals 123 -> 122: the narrated card's violet frame, `rgba(123,79,207,0.35)`, taken
+   out by (a).
+2. `tests/ui/homeLanding.test.jsx` (the two-column track): the grids are read under the sheet (`#forge > .sf-home-sheet > div`), the
+   same two grids and the same track.
+3. `tests/ui/lookSiteHomePopulation.test.jsx`: the population label's ink re-aimed from the secondary ink to the bar's light ink
+   (`BAR_INK`, #E6DBC6), by (b); its words, no ground, no edge, capitals and weight held as before.
+4. `tests/ui/homeLanding.test.jsx`, "decorative chips stay spans": re-aimed by (c) to "the samples carry no dummy button": the
+   two dummies' words are absent; the fork controls are still real buttons (unchanged).
+5. `tests/ui/homeLanding.test.jsx`, the plain face: its "Advance time" arm re-aimed by (c) to the word's absence; the three "Forge
+   your own" arms unchanged.
+6. `tests/copy/landingProseGrounding.test.js`: the Realm line's word was read through `realm.clockCta`; re-aimed by (c) to the
+   word itself ("Advance time and it answers."), the whole sentence pinned as before.
+
+7. `tests/design/deepCraftKillList.test.js` tintedCallouts 138 -> 131: Home's chip palette (`CHIP`, five lines, and the theme
+   import's line of tinted grounds) taken out by (d); the seventh fall (137 at seating) was already there, and the pin now holds the
+   count.
+
+8. `tests/design/deepCraftKillList.test.js` rgbaLiterals 122 -> 118: the closer's plates and frames, four lines with `rgba(`, taken
+   out by (g).
+9. `tests/ui/homeLanding.test.jsx`, the closer's tier cards: re-aimed by (g) from a plate and frame on each plan to no plate, no
+   frame, and the two hairlines (Cartographer's left, Surveyor's top); names, badge and body inks held as before.
+
+10. `tests/copy/landingClaimsParity.test.js` (the anon size ceiling) and `tests/ui/homeLanding.test.jsx` (three reads of the
+    line): re-aimed by (h) from the raw key to the printed line (`forgeCeiling()`); the parity pin now binds both the counter's cap
+    and the enforced size label in the printed sentence.
+
+## TO FIX AFTERWARDS (CURES LOOK 4)
+
+1. (CURED by (d)'s signed pin, SIGNED 7.) `tests/design/deepCraftKillList.test.js` tintedCallouts: 137 against its pin of 138 at
+   seating.
+2. (CURED by the re-aim of the chair's ruling of 12:54 UTC, below.) `tests/ui/homeLanding.test.jsx`, "desk: every inline size on the landing is 14 px or more": RED BY (d), FOR THE CHAIR'S RULING.
+   The order sets the chips' words at 12 px; this test (site-page landing step 6, 2026-12-08) holds every inline size on the landing
+   at 14 or more at a desk, older than the chair's floor of X-8 (12): a label, a unit, a line of meta at 12 or more. Left red, not
+   re-aimed (a floor lowered is the chair's to rule): old, 14 for every inline size; new, 12 for these labels.
+3. `tests/components/createFirstScreen.guards.test.jsx` (14) and `tests/components/phoneChromeFloor.census.test.js` (3): red on the
+   seating tip `e85f8b2` alike, the same 17 names (run on a base worktree), unchanged by (f).
+4. `tests/lint/proseNumerics.test.js` (2): red on the seating tip alike (line numbers drifted in many files); (a) to (h) move one of
+   its rows, `src/components/home/LandingArtifacts.jsx` `{town.pressure}` (its line), with the rest.
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -698,7 +1123,40 @@ worktrees outside the repository, the measuring scripts) is not committed and no
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED): (37), 2c, (42), (37)(g), 2d and (49) BUILT (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; the floor re-aim, the Surveyor's leaving and unit (i) BUILT; NEXT: HOLD FOR THE TENTH MERGE'S SHA (the chair's order of 13:25 UTC), then whatever the chair rules (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+   of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
+   at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
+   be struck alone:
+   (a) Each cream scene's content (forge; voice; the Realm, its weeks, map and chronicle together; the commons) stands on ONE paper
+   sheet with the house's blotched dissolve. Give Home its own outline the way the pages get theirs (the outline generator, a new
+   name), or list a named choice. The scene's veil stays around the sheet. No card, frame, fill or shadow inside a sheet.
+   (b) The sample town (MiniDossierCard) becomes a miniature of a settlement's page. A dark name bar (#1B1408) with a torn lower edge:
+   the name in Lora in the light gold #D9B566; the size and terrain line under it and the population at its right, in spaced
+   capitals on #E6DBC6. No Draft label. Tabs: the chosen one a three-sided box standing on the row's rule. The people stand between
+   hairlines (#C8B89A), not boxed.
+   (c) The samples' dummy buttons go: "Save to Library" with its note "Free account" (the sample town) and "Advance time" (the Realm
+   sample). Their real buttons stay: "Forge this exact village", "Narrate". Copy keys left unused go; a pin of a removed thing is
+   re-aimed to the new truth and named in your report.
+   (d) Chips become words in spaced capitals (12 px, weight 700, #6B5340): the weeks, the chronicle's kinds, the trade-partner and
+   border-incident lines, the Realm clock's label, the waypoint's Cartographer pill. The border incident alone keeps oxblood
+   (#8B2E2E) words, with no fill. On the map, its pin label stays readable; how is a choice you list.
+   (e) Voice: the two texts side by side on the paper, a hairline between them; "Narrate" stays.
+   (f) Founding settlements: the heading a label with a hairline under it; the three listings on the paper with hairlines between
+   the columns; their foot strips lose their fill; "Forge your own X" stays sepia. FoundingWorlds.jsx is shared with Create: change
+   it only through a prop or class the landing passes, never Create's look; if that cannot be done, STOP.
+   (g) The closer: the plans on the dark with no frames, light-gold hairlines between them (Cartographer's left, Surveyor's top);
+   Surveyor's purple frame goes; "Forge your first settlement" stays the one gold.
+   (h) ONE WORD, its own commit: forge.ceiling becomes "Without an account, one town a day. With a free account, every size and every
+   dial." The number comes from the same source as the hero's ctaSubline ({n} {towns}), never a literal. Words are read whole by me
+   before they join.
+   MEASURES: each scene at 1440 and 768, old beside new, pictures in your folder. The phone is unchanged (the lower part is not mounted
+   on a phone, by the owner's order of ODQ section 934.27). List CHOICES MADE, FOR STRIKING. Fast track: look work needs no red-first
+   proof. STOP on a security file, a share-panel line, or Create's look."
+   NOTES FOR WHOEVER BUILDS IT: (f)'s strip name on the landing is now "Sample settlements" (unit (27) w4); Home's lower part is
+   `src/components/home/LandingBelowFold.jsx` and its parts (`home/HomeSampleDossier.jsx` and the cards it mounts); the outline
+   generator is `scripts/generate-wash-outlines.mjs` (its `SETTINGS`, run with `--check` by `tests/build/`); "one town a day" reads
+   `DEFAULT_DAILY_FULL_CAP` (`lib/anonGenCounter.js`) and the nouns `hero.v2.townOne`/`townMany` (src/copy/en.js), as HomeHero.jsx does.
+2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED, HOLDING by the chair's word of 09:57 UTC; change nothing until the chair writes): (37), 2c, (42), (37)(g), 2d, (49), the notes' unit, (27), its words and w9 to w12 with a1 to a5 BUILT, the seventh merge merged (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
    bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
    MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
    say so and build nothing; else the list's visible height holds whole lines only and its foot fades into the paper when more lies

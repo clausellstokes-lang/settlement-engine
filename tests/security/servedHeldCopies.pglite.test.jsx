@@ -107,7 +107,7 @@ beforeAll(async () => {
   served = await servedRoads(db);
   H.rpc = async (fn, args) => {
     if (fn === 'get_gallery_dossier') return { data: await served.anon(() => served.q('select * from public.get_gallery_dossier($1)', [args.dossier_slug])), error: null };
-    if (fn === 'get_unlisted_dossier') return { data: (await served.anon(() => served.q('select public.get_unlisted_dossier($1) as d', [args.p_slug])))[0]?.d ?? null, error: null };
+    if (fn === 'get_unlisted_dossier') return { data: (await served.onLink(args.p_slug, () => served.anon(() => served.q('select public.get_unlisted_dossier($1) as d', [args.p_slug]))))[0]?.d ?? null, error: null };
     return { data: null, error: null };
   };
   CASES = caseSet();
@@ -119,7 +119,7 @@ async function serve(rec, { news = [], overrides = null, narrated } = {}) {
   const slug = r.gallery.public_slug;
   if (overrides) await served.q('update public.settlements set gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
-  const link = await served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d);
+  const link = await served.onLink(`${slug}-link`, () => served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
   const pages = [await fetchPublicDossier(slug), await fetchPartyLinkDossier(`${slug}-link`)];
   return { slug, id: gallery.id, gallery, link, pages };
 }

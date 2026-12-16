@@ -773,7 +773,7 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     const field = c.querySelector('input.cx-search');
     const before = {
       canon: 10, macro: 14, event: 6, undo: 79, 'can be undone': 17, // STRICT E 2, signed: undo 78 to 79 by op-setbookmarksside's "Cannot be undone"; // STRICT E row 120: every row now says whether it can be undone
-      save: 20, receipt: 0, applyevent: 0, the: 61, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 38, /* 37 to 38, the same entry ("a settlement's page") */
+      save: 20, receipt: 0, applyevent: 0, the: 61, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 39, /* 37 to 38, the same entry ("a settlement's page"); 38 to 39, part 8 row 199's label "Save an edit to the open settlement" */
     };
     const check = (want, q) => {
       const root = c.querySelector('[data-compendium-filter-root]');
@@ -905,8 +905,9 @@ describe('the A to Z section on the Institutions page\'s pattern', () => {
   });
 
   it('under a search, keeps or hides each letter whole, as the page did before its rebuild', () => {
-    const before = { war: 24, trade: 41, // STRICT E 2, signed: war 23 to 24, op-setbookmarksside under C beside "Cold War"
-      fire: 6, village: 1, the: 111, zzz: 0 }; // the: 110 to 111, the same entry ("Choose the side ...")
+    const before = { war: 24, trade: 42, // trade 41 to 42: part 8 row 199's label moves from P to S, beside "Set trade-good choices"
+      // STRICT E 2, signed: war 23 to 24, op-setbookmarksside under C beside "Cold War"
+      fire: 6, village: 1, the: 109, zzz: 0 }; // the: 110 to 111, the same entry ("Choose the side ..."); 111 to 109, part 8 row 199: P (Plague of Beasts, Patron) holds no "the" once "Persist ..." leaves it and hides whole (-3), S gains "Save an edit ..." (+1)
     const c = page();
     const field = c.querySelector('input.cx-search');
     for (const [q, n] of Object.entries(before)) {

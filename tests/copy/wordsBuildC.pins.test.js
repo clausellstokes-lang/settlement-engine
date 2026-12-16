@@ -25,8 +25,10 @@ export const ROWS = [
   ['RULED-9', 'RB2', 'src/App.jsx', 'Reload to pull the latest, or try again.', null], // cut by STRICT J 1, row 38 (the unit's file (b))
   ['RULED-9', 'FE1', 'src/components/FeatureErrorBoundary.jsx', "'This page would not open.'", "'This could not be shown.'"],
   ['RULED-9', 'FE2', 'src/components/FeatureErrorBoundary.jsx', 'The rest of the realm stands. Try again, or turn elsewhere.', null],
-  ['RULED-9', 'RT1', 'src/main.jsx', '<h2>Render Error</h2>', '<h2>This page could not be shown.</h2>'],
-  ['RULED-9', 'RT3', 'src/main.jsx', '<h2>This page could not be shown.</h2>\n          <pre>', '<p>Reload the page to try again.</p>'],
+  // RE-AIMED (NOT FOUND 1, unit (n4); the chair's ruling of 13:11 UTC on 2026-12-16): the root card's words live in
+  // components/pageFailedCopy.js; the heading without its full stop, and the second line cut.
+  ['RULED-9', 'RT1', 'src/components/pageFailedCopy.js', '<h2>Render Error</h2>', "heading: 'This page could not be shown',"],
+  ['RULED-9', 'RT3', 'src/components/pageFailedCopy.js', 'Reload the page to try again.', null],
   ['RULED-9', 'LD2', 'src/components/primitives/AvailableAtLaunchDialog.jsx', 'your settlement is saved and will be ready', "'Exports open at launch. Your saved work stays in your Library.'"],
   ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'What is not saved yet is kept only\n        while this page is open.'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1; STRICT J 1, row 53 (the chair, 04:17 UTC)
   ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving your changes to the cloud…'", "'Saving your changes…'"],
@@ -116,7 +118,7 @@ export const ROWS = [
   ['BY-MESSAGE', 'P13', 'src/components/PrivacySettings.jsx', 'anonymous, aggregate market research', 'desc="Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared. Off by default."'],
   ['BY-MESSAGE', 'EP7', 'src/lib/emailPreferences.js', "label: 'Referral rewards'", null],
   ['BY-MESSAGE', 'EP9', 'src/components/account/AccountEmailPreferencesSection.jsx', 'are always sent and are not affected by these settings', 'Mail about your account is sent whatever these settings say.'],
-  ['BY-MESSAGE', 'ID7', 'src/components/account/AccountIdentitySection.jsx', 'Show my name and image publicly', 'Your public name appears on what you publish to the Gallery. Your image is shown only on this page.'],
+  ['BY-MESSAGE', 'ID7', 'src/components/account/AccountIdentitySection.jsx', 'Show my name and image publicly', 'Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.'], // (54), the chair's (52)(e): was 'Your public name appears on what you publish to the Gallery. Your image is shown only on this page.'
   ['BY-MESSAGE', 'TK9', 'src/components/account/AccountTickets.jsx', "{creating ? 'Creating…' : 'Create ticket'}\n          </Button>\n        </div>", 'The ticket records your browser and system.'],
   // C17 and B6 (ruled by message): the Library's delete confirms. The export sentence stays: a free account can export
   // a copy today (Account, Data and privacy, "Export data").

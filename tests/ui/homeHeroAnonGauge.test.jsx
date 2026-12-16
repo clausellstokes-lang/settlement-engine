@@ -35,6 +35,7 @@ vi.mock('../../src/components/AnonTierTeaser.jsx', () => ({ default: () => null 
 // (vi.hoisted, because the factory runs before the module body's consts).
 const anonLeft = vi.hoisted(() => ({ full: 1, reroll: 2 }));
 vi.mock('../../src/lib/anonGenCounter.js', () => ({
+  DEFAULT_DAILY_FULL_CAP: 1, // the counter's own cap, read by the hero's free line since CURES LOOK 3, unit (27)
   // At cap is DERIVED from the same two buckets, exactly as the real module
   // derives it (both spent), so the at-cap arm below cannot disagree with the
   // counting arms above about what state the reader is in.
@@ -70,23 +71,27 @@ describe('HomeHero — the anon gauge law', () => {
   afterEach(cleanup);
 
   // ⛔ THE ANONYMOUS HERO FORGES A TOWN (the owner, 2026-10-30: "if you don't sign in the
-  // only option, you have is a town"). One fixed station where the gauge was, and none of
-  // the per-size extras that only meant something while there was a choice.
-  it('anonymous: one fixed station, Town, and the forge asks for a town', async () => {
+  // only option, you have is a town"). MOVED BY CURES LOOK 3, unit (27) (the owner's word of about 10:07 UTC on 2026-12-16:
+  // "for anonymous users, remove both buttons ... Turn that larger title ... into a larger button with gold ink"): no size
+  // button and no "Forge a town"; the title is the one button, the gold blot inside the page's one heading, and its press
+  // asks for a town as the removed button did.
+  it('anonymous: no size, no "Forge a town"; the title is the gold button and it asks for a town', async () => {
     storeState.auth = { tier: 'anon', displayName: null };
     storeState.updateConfig = vi.fn();
     storeState.generateSettlement = vi.fn(async () => null);
     const { container } = render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
-    const values = sizeValues(container);
-    expect(values).toEqual(['town']);
-    expect(container.querySelector('[data-settlement-size="town"]').getAttribute('aria-pressed')).toBe('true');
-    // anchored: the Town station is proven on this render above.
-    expect(screen.queryByText(t('generate.sizeHint.town')), 'a per-size hint still renders').toBeNull();
-    const cta = screen.getByRole('button', {
-      name: t('hero.v2.ctaTemplate', { tier: t('generate.sizes.town').toLowerCase() }),
-    });
+    const heading = screen.getByRole('heading', { level: 1, name: t('hero.v2.headline') });
+    const cta = screen.getByRole('button', { name: t('hero.v2.headline') });
+    // anchored: the heading and its button are proven on this render, so the absences below are real.
+    expect(heading.contains(cta)).toBe(true);
+    expect(cta.classList.contains('sf-blot')).toBe(true);
+    expect(cta.querySelector('svg'), 'the title button draws no icon').toBeNull();
+    expect(sizeValues(container)).toEqual([]);
+    expect(screen.queryByRole('button', { name: /^Forge a town/ })).toBeNull();
+    expect(screen.getAllByRole('button').filter((b) => /^Forge a /.test(b.textContent))).toHaveLength(1);
     fireEvent.click(cta);
     await waitFor(() => expect(storeState.updateConfig).toHaveBeenCalledWith({ settType: 'town' }));
+    expect(storeState.generateSettlement).toHaveBeenCalledTimes(1);
   });
 
   it('signed-in: renders the full six-station ladder (thorp → metropolis)', () => {
@@ -111,51 +116,43 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
 
   // The line is read straight off the rendered node, so every arm below is the
   // sentence a visitor actually gets, not a registry lookup agreeing with itself.
+  // RE-AIMED BY CURES LOOK 3, unit (27) (the chair's words of 10:18 UTC on 2026-12-16): the free line is one sentence, the
+  // paragraph under the title; fresh, it names the day's allowance by the counter's OWN CAP (here mocked at 1), not by what
+  // is left; once the full run is spent, the re-forges left, their noun inflected.
   const renderedLine = (container) => {
-    const hit = [...container.querySelectorAll('span')]
+    const hit = [...container.querySelectorAll('p')]
       .map((el) => el.textContent)
-      .find((txt) => /^\(.*\)$/.test(txt || ''));
+      .find((txt) => /kept in this browser\.$/.test(txt || ''));
     return hit || '';
   };
 
-  it('a fresh visitor is told one settlement and two rerolls, never "3 of 3"', () => {
+  // RE-AIMED AGAIN BY CURES LOOK 3, unit (27) a2 and a3 (the chair's words of 11:19 UTC on 2026-12-16; the owner: one forge a day
+  // without an account): the line names towns, and the line that counted re-forges left (with its cases) is gone: after the
+  // day's forge the cap's block stands in its place.
+  it('a fresh visitor is told the day\'s allowance, never "3 of 3"', () => {
     const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('(1 free settlement today, plus 2 rerolls)');
+    expect(renderedLine(container)).toBe('No account needed: 1 town a day, kept in this browser.');
     // ⛔ THE DEFECT: the sum of the two caps, rendered as one interchangeable
     // allowance. Anchored by the live assertion above, which reads the same node.
     expect(screen.queryByText(/3 of 3 free today/)).toBeNull();
   });
 
-  it('one reroll left reads in the singular', () => {
-    anonLeft.reroll = 1;
-    const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('(1 free settlement today, plus 1 reroll)');
-  });
-
-  // ⛔ THE CAP-RAISE GUARD. The first cut hardcoded the singular noun and the
-  // reroll count into the sentence, so raising DEFAULT_DAILY_FULL_CAP would have
-  // rendered "2 free settlement today" on the funnel's hottest line. Both nouns now
-  // inflect off their own live count, which is what this arm holds: a bucket count
-  // this product has never shipped, rendering correctly anyway.
-  it('a raised full cap inflects BOTH nouns, never "2 free settlement"', () => {
+  it('the number is the counter\'s cap, not what is left of it', () => {
     anonLeft.full = 2;
     anonLeft.reroll = 1;
     const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('(2 free settlements today, plus 1 reroll)');
+    expect(renderedLine(container)).toBe('No account needed: 1 town a day, kept in this browser.');
   });
 
-  it('no rerolls left drops the clause rather than saying "0 rerolls"', () => {
-    anonLeft.reroll = 0;
-    const { container } = renderAnon();
-    expect(renderedLine(container)).toBe('(1 free settlement today)');
-  });
-
-  it('the full run spent, rerolls left: the line switches to the rerolls', () => {
-    anonLeft.full = 0;
-    anonLeft.reroll = 2;
-    const { container } = renderAnon();
-    expect(renderedLine(container)).toBe(`(${t('hero.v2.sublineRerolls', { rerolls: 2 })})`);
-    expect(screen.queryByText(/free settlement today/)).toBeNull();
+  it('the note: "Sign in" is a link inside "Sign in to choose any size." and opens the sign-in pop-up', () => {
+    storeState.auth = { tier: 'anon', displayName: null };
+    const onSignIn = vi.fn();
+    render(<HomeHero onSignIn={onSignIn} onNavigate={() => {}} />);
+    const link = screen.getByRole('link', { name: 'Sign in' });
+    expect(link.closest('p').textContent).toBe('Sign in to choose any size.');
+    expect(link.getAttribute('href')).toBe('/signin');
+    fireEvent.click(link, { button: 0 });
+    expect(onSignIn).toHaveBeenCalledTimes(1);
   });
 
   // ⛔ BOTH BUCKETS SPENT: the at-cap unlock block renders, and it named the sizes
@@ -182,7 +179,17 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
     // is a sign-in unlock too, so the sentence is composed from THREE facts rather than
     // two. This arm reads the composition, not a copy of the words.
     expect(signInUnlocksClause(), 'the clause lost the customize promise').toContain('to customize');
-    expect(text).toContain(`to unlock ${signInUnlocksClause()}.`);
+    expect(text).toContain(`Sign in to unlock ${signInUnlocksClause()}.`);
+    // the chair's words of 10:18 UTC (unit (27)): no "(free)", no price sentence here, the button "Create account"
+    expect(text).not.toContain('Sign in (free) to unlock');
+    expect(text).not.toMatch(/Keep any dossier/);
+    expect(screen.getByRole('button', { name: 'Create account' })).toBeTruthy();
+    // (w9, the chair's words of 11:05 UTC): the sentence's "Sign in" is the link, bold, and the note is not shown at the cap.
+    const link = screen.getByRole('link', { name: 'Sign in' });
+    expect(link.getAttribute('href')).toBe('/signin');
+    expect(link.parentElement.tagName).toBe('B');
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(text).not.toContain('to choose any size');
     // anchored: the spent line and the unlock sentence are both asserted PRESENT on this same render above, so a block that failed to render reds there first
     expect(text).not.toMatch(/thorp through metropolis/);
     // …and the sizes the reader already spent are not sold back to them.

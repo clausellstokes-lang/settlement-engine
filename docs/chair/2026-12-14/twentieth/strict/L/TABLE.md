@@ -31,11 +31,15 @@ FACTS, ruled into this head:
   client's sender would fill a missing date with "soon", which the hosted function refuses.
 - A changed mail reaches a reader only at the owner's next deploy of the hosted functions.
 
+RULED (the chair, by message at 09:41 and 09:42 UTC on 2026-12-16): every held row of the mails, and row 32 again.
+The rulings of 09:41 UTC are on the drafts at `9c39f56d`, before the second pen; where a pen's answer below differs
+from a ruled row, the ruled row stands. The 09:42 UTC message keeps row 31 ("Hello there,") as built.
+
 COUNTS. 49 rows over the seven mails and the operator's alert (every subject, greeting, sentence, link and sign-off,
-and the mails' markup; a sentence wrapped over several source lines is one row). KEPT 23, REWRITTEN 8, GONE 1, HELD
-17 (16 held kinds, drafted and unbuilt; row 49, the operator's alert, out of the pass). Part two's two lines are
+and the mails' markup; a sentence wrapped over several source lines is one row). KEPT 23, REWRITTEN 23, GONE 2, HELD 1
+(row 49, the operator's alert, out of the pass; every held kind ruled and built). Part two's two lines are
 counted apart (P5, P20). The app's own words in the seven mails (subject and text, a placeholder counted as one word,
-links and sign-offs included, the bullet's mark not): BEFORE 249, AFTER THE BUILD 246 (the held rows unbuilt).
+links and sign-offs included, the bullet's mark not): BEFORE 249, AFTER THE BUILD 229 (every ruled row built).
 
 KINDS: a label, an action, a state, an error with its remedy, a promise, one reason beside a request (COMMON point 15
 with T-48 point 2 (b)); FORM is a mail's own frame (a greeting that carries a placeholder, the sign-off the tests pin,
@@ -48,8 +52,8 @@ a link), kept by the placeholder rule of the seating message and by one form acr
 | 1 | welcome, subject | label | "Welcome to SettlementForge" | REWRITTEN | "Your SettlementForge account is ready" | T-48 (a): no "Welcome to". The subject now says what row 3 said, so row 3 goes. True: the mail is sent on the account's first sign-in. "ready" over "live": the reader's word |
 | 2 | welcome, greeting | FORM | "Hello {displayName}," | KEPT | same | Carries `{displayName}`, which stays. Empty: "Hello there,". Tested: "Hello" is the shortest greeting; struck, the mail opens on a bullet |
 | 3 | welcome, line 1 | state | "Your SettlementForge account is live." | GONE | (none) | Says the subject again (C 7; T-48 (a) nothing said twice) |
-| 4 | welcome, bullet 1 | promise (a plan) | "• The free plan holds three saves. Cartographer has unlimited saves." | HELD | DRAFT: "• A free account keeps 3 saved settlements. Cartographer keeps any number." | A plan's line (held kind iii). The one list: "saves" as a thing is out (b); "a free account" (c). Pinned by `emailTemplates.test.js` ('welcome email states the free plan's saves'); the pin moves with the line on the ruling |
-| 5 | welcome, bullet 2 | promise (credits) | "• Narrative refinement (the optional prose layer) costs credits per pass. Cartographer subscriptions include a monthly allowance; credit packs top you up." | HELD | DRAFT: "• Narration is optional and costs credits. Cartographer includes credits each month, and credit packs add more." | Credits (held kind iii). The one list (c): the Surveyor, a task, credits; out "narrative refinement", "pass", the parenthesis (the machinery's layer). NOT PROVEN: the catalogue gives Cartographer 30 credits a month (`src/config/pricing.js`), but the grant is minted elsewhere; the chair rules whether the monthly claim stands |
+| 4 | welcome, bullet 1 | promise (a plan) | "• The free plan holds three saves. Cartographer has unlimited saves." | REWRITTEN | "• A free account keeps three saved settlements. Cartographer keeps any number." | ruled by the chair's message of 09:41 UTC |
+| 5 | welcome, bullet 2 | promise (credits) | "• Narrative refinement (the optional prose layer) costs credits per pass. Cartographer subscriptions include a monthly allowance; credit packs top you up." | REWRITTEN | "• The Surveyor's tasks cost credits. Cartographer includes credits each month, and packs add more." | ruled by the chair's message of 09:41 UTC |
 | 6 | welcome, sign-off | FORM | "SettlementForge" | KEPT | same | Who writes; pinned (every text carries it) |
 | 7 | welcome, link | action (destination) | "https://settlementforge.com" | KEPT | same | The mail's one way onward; a bare address is the mail's own form of a link |
 | 8 | save_confirmation, subject | state | "Saved: {settlementName}" | KEPT | same | State, the object named, two words before it. Pinned ('Saved: Bramblefen'). Empty: "Saved: Untitled settlement" |
@@ -61,39 +65,39 @@ a link), kept by the placeholder rule of the seating message and by one form acr
 | 14 | export_confirmation, greeting | FORM | "Hello {displayName}," | KEPT | same | As row 2 |
 | 15 | export_confirmation, line 1 | state | "Your {settlementName} ({tier}) dossier export is ready." | REWRITTEN | "{settlementName} ({tier}) is exported as a dossier." | "export is ready" promises a thing waiting somewhere, and the mail gives no place: the export downloads in the browser (C 9, no claim wider than the code). "export" as a noun made from the verb (C 8). The line stays because it alone carries `{tier}`. Says the subject again in part: kept for the placeholder rule, which wins |
 | 16 | export_confirmation, sign-off | FORM | "SettlementForge" | KEPT | same | As row 6 |
-| 17 | credit_low, subject | state (credits) | "Narrative credits running low" | HELD | DRAFT: "Your credits are low" | Credits. One list (c): "narrative credits" out. A state in the present (C 8) |
+| 17 | credit_low, subject | state (credits) | "Narrative credits running low" | REWRITTEN | "Your credits are low" | ruled by the chair's message of 09:41 UTC |
 | 18 | credit_low, greeting | FORM | "Hello {displayName}," | KEPT | same | As row 2 |
-| 19 | credit_low, line 1 | state (credits) | "Your narrative credit balance has dropped to {balance}. Each narrative refinement pass costs {narrativeCost} credits; each daily-life pass costs {dailyLifeCost}." | HELD | DRAFT: "Credits left: {balance}. Each narration costs {narrativeCost} credits; narrating its daily life costs {dailyLifeCost}." | Credits and prices. One list (c): "narrate", out "narrative refinement pass". Pinned ('balance has dropped to 4', 'costs 3 credits', /narrative refinement/i); the pins move with the line on the ruling. NOT PROVEN: the costs the sender passes (3 and 4 by default) against the catalogue's |
-| 20 | credit_low, line 2 | action (a purchase) | "Top up here:" | HELD | DRAFT: "Buy credits:" | A purchase. "here" points at the link (C 7); the verb names the act and its object |
+| 19 | credit_low, line 1 | state (credits) | "Your narrative credit balance has dropped to {balance}. Each narrative refinement pass costs {narrativeCost} credits; each daily-life pass costs {dailyLifeCost}." | REWRITTEN | "You have {balance} credits left. Narrating a settlement costs {narrativeCost} credits; its daily life costs {dailyLifeCost}." | ruled by the chair's message of 09:41 UTC |
+| 20 | credit_low, line 2 | action (a purchase) | "Top up here:" | REWRITTEN | "Buy credits:" | ruled by the chair's message of 09:41 UTC |
 | 21 | credit_low, link | action (destination) | "https://settlementforge.com/pricing" | REWRITTEN | same (hosted copy: `/?view=pricing` becomes `/pricing`) | Ruled (2) |
-| 22 | credit_low, line 3 | promise (credits) | "Reminder: settlements themselves never use credits; only the optional narrative refinement layer does." | HELD | DRAFT: "Forging a settlement never costs credits." | Credits. "Reminder:" is a mark outside the three allowed (T-48 (h)); the second half says the first again; "layer" is the machinery's. The test /narrative refinement/i reads this mail, and moves on the ruling |
+| 22 | credit_low, line 3 | promise (credits) | "Reminder: settlements themselves never use credits; only the optional narrative refinement layer does." | REWRITTEN | "Forging a settlement never costs credits." | ruled by the chair's message of 09:41 UTC |
 | 23 | credit_low, sign-off | FORM | "SettlementForge" | KEPT | same | As row 6 |
-| 24 | founder_thank_you, subject | label (a Founder) | "Welcome, Founder" | HELD | DRAFT: "You hold a Founder chair" | The Founder mail is a promise to a Founder (held kind iii). "Welcome," is the T-48 (a) opener; the one list (c): a Founder holds a "chair" |
+| 24 | founder_thank_you, subject | label (a Founder) | "Welcome, Founder" | REWRITTEN | "Your Founder chair" | ruled by the chair's message of 09:41 UTC |
 | 25 | founder_thank_you, greeting | FORM | "Hello {displayName}," | KEPT | same | As row 2 |
-| 26 | founder_thank_you, line 1 | promise (a Founder) | "You are one of the first 30 supporters." (from `FOUNDER_SEAT_CAP`) | HELD | DRAFT: "You hold one of the 30 Founder chairs." | A Founder's promise. One list (c). Pinned on both sides ('first 30 supporters'); the pin moves on the ruling and keeps reading the cap from `FOUNDER_SEAT_CAP` |
-| 27 | founder_thank_you, line 2 | promise (a Founder) | "Your Founder Lifetime seat is permanent: Cartographer-tier access, unlimited saves, all current and future expansion packs." | HELD | DRAFT: "The chair is yours for life: everything in Cartographer and every expansion pack, now and later." | A Founder's promise. One list (c): "seat" and "tier" out, "saves" out (b). Hosted copy: its long dash becomes this colon by the parity ruling (2), no word moved |
-| 28 | founder_thank_you, line 3 | promise (a Founder) | "You also get the Founder badge on every dossier you publish." | HELD | DRAFT: "Every dossier you share carries the Founder badge." | A Founder's promise. "also" only links (C 7). "publish": the owner's word for that press is "Share" (seating (xi)). NOT PROVEN: where the badge shows; the chair rules the claim |
+| 26 | founder_thank_you, line 1 | promise (a Founder) | "You are one of the first 30 supporters." (from `FOUNDER_SEAT_CAP`) | REWRITTEN | "You hold one of the 30 Founder chairs." (from `FOUNDER_SEAT_CAP`) | ruled by the chair's message of 09:41 UTC |
+| 27 | founder_thank_you, line 2 | promise (a Founder) | "Your Founder Lifetime seat is permanent: Cartographer-tier access, unlimited saves, all current and future expansion packs." | REWRITTEN | "The chair is permanent: everything in Cartographer, any number of saved settlements, and every expansion pack, now and later." | ruled by the chair's message of 09:41 UTC |
+| 28 | founder_thank_you, line 3 | promise (a Founder) | "You also get the Founder badge on every dossier you publish." | GONE | (none) | ruled by the chair's message of 09:41 UTC |
 | 29 | founder_thank_you, sign-off | FORM | "SettlementForge" | KEPT | same | As row 6 |
 | 30 | cap_warning, subject | state | "Daily limit reached" | KEPT | same | State, three words, exact. Tested: no word strikes without loss |
 | 31 | cap_warning, greeting | FORM | "Hello," | REWRITTEN | "Hello there," | No name is known on the open path. "Hello there," is the form the other six print when no name is known (the senders' fallback), so one form across the seven (C 8); the second pen's mark 10 |
-| 32 | cap_warning, line 1 | state | "You have reached today's limit without an account ({capUsed} of {capTotal})." | REWRITTEN | "Without an account, you have used {capUsed} of today's {capTotal} forges." | Said the subject again ("reached ... limit"); the rewrite names the act ("Forge", one list (a)) and the count in figures. The counter counts each forge, a forge again included, by the local day (`src/lib/anonGenCounter.js`), so the line counts forges and not settlements (the second pen's mark 11). Both counters are required, so the line never prints empty |
+| 32 | cap_warning, line 1 | state | "You have reached today's limit without an account ({capUsed} of {capTotal})." | REWRITTEN | "You have reached today's limit without an account." | re-ruled by the chair's message of 11:19 UTC (a signed-out visitor gets one forge a day, so the counts read "1 of 1"); the template no longer prints `{capUsed}` or `{capTotal}`, the hosted function's placeholder rules for them unchanged, as the client still sends them |
 | 33 | cap_warning, line 2 | state | "The limit resets at midnight, your local time." | KEPT | same | True: the counter keys on the reader's local date. Each word tested: "your local time" is the fact a reader needs |
-| 34 | cap_warning, line 3 | one reason beside a request | "A free account has no daily limit." | KEPT | same | The one reason beside the request of row 35 (T-48 point 2 (b)). NOT PROVEN from the code this seat may read: no daily limit for a free account is found in the client's plan facts, and the hosted limits are not read. A plan's line, so a held kind: unchanged here, and the chair rules whether it stands (the second pen's mark 12) |
+| 34 | cap_warning, line 3 | one reason beside a request | "A free account has no daily limit." | KEPT | same | KEPT, ruled by the chair's message of 09:41 UTC |
 | 35 | cap_warning, line 4 | action | "Sign in: https://settlementforge.com/?view=signin" | REWRITTEN | "Sign in: https://settlementforge.com/signin" | Ruled (2): the canonical path, in both copies. "Sign in" is the one list's pair (d); the sign-in sheet at that address also creates an account (`SIGNIN_ADDRESS_MODE`, `src/lib/routes.js`), so the act meets the reason of row 34 (the second pen's mark 13, kept) |
 | 36 | cap_warning, sign-off | FORM | "SettlementForge" | KEPT | same | As row 6 |
-| 37 | retention_warning, subject | state (what is kept) | "Your retained settlements expire soon" | HELD | DRAFT: "Some of your saved settlements will be deleted soon" | What is kept of an account (held kind iii). "retained", "expire" are the machinery's; "delete" destroys (one list (f)); "soon" is a forecast the body makes exact |
+| 37 | retention_warning, subject | state (what is kept) | "Your retained settlements expire soon" | REWRITTEN | "Some of your saved settlements will be deleted" | ruled by the chair's message of 09:41 UTC |
 | 38 | retention_warning, greeting | FORM | "Hello {displayName}," | KEPT | same | As row 2. On the sweep's path always "Hello there," |
-| 39 | retention_warning, line 1 | state (what is kept; a plan) | "Your account has returned to the free tier, so settlements beyond your free slots are held in read-only retention." | HELD | DRAFT: "Your account is back on the free plan; settlements over its limit can be read but not changed." | Held. One list: "tier" out (c), "slot" out (b) |
-| 40 | retention_warning, line 2 | promise (what is removed) | "They will be permanently removed after {retentionUntil} unless you act." | HELD | DRAFT: "They will be deleted after {retentionUntil} unless you keep them:" (row 41 then goes) | Held. "permanently removed" is "deleted" (one list (f)); "unless you act" says what the next lines say |
-| 41 | retention_warning, line 3 | FORM (a lead) | "To keep them, you can:" | HELD | DRAFT: "To keep them:" | Held with its list. "you can" softens (C 7) |
-| 42 | retention_warning, bullet 1 | action (what is kept) | "• Reactivate or export a retained settlement from your library:" | HELD | DRAFT: "• Reactivate or export them in your Library:" | Held. "Library" with its capital, as the site prints it. NOT PROVEN: what "Reactivate" does on the page today; the chair rules |
+| 39 | retention_warning, line 1 | state (what is kept; a plan) | "Your account has returned to the free tier, so settlements beyond your free slots are held in read-only retention." | REWRITTEN | "Your account is back on the free plan, which keeps three saved settlements; the others can be read but not changed." | ruled by the chair's message of 09:41 UTC |
+| 40 | retention_warning, line 2 | promise (what is removed) | "They will be permanently removed after {retentionUntil} unless you act." | REWRITTEN | "They will be deleted after {retentionUntil}." | ruled by the chair's message of 09:41 UTC |
+| 41 | retention_warning, line 3 | FORM (a lead) | "To keep them, you can:" | REWRITTEN | "To keep them:" | ruled by the chair's message of 09:41 UTC |
+| 42 | retention_warning, bullet 1 | action (what is kept) | "• Reactivate or export a retained settlement from your library:" | REWRITTEN | "• In your Library, export them, or reactivate one if fewer than three are active:" | ruled by the chair's message of 09:41 UTC |
 | 43 | retention_warning, link 1 | action (destination) | "https://settlementforge.com/settlements" | KEPT | same | Already canonical in both |
-| 44 | retention_warning, bullet 2 | action (a purchase) | "• Resubscribe to restore full access to every retained settlement:" | HELD | DRAFT: "• Subscribe again to keep them all:" | Money (held). "full access" and "retained" are the machinery's frame |
+| 44 | retention_warning, bullet 2 | action (a purchase) | "• Resubscribe to restore full access to every retained settlement:" | REWRITTEN | "• Subscribe to Cartographer again to keep them all:" | ruled by the chair's message of 09:41 UTC |
 | 45 | retention_warning, link 2 | action (destination) | "https://settlementforge.com/pricing" | KEPT | same | Already canonical in both |
 | 46 | retention_warning, sign-off | FORM | "SettlementForge" | KEPT | same | As row 6 |
 | 47 | all seven, the bullet's mark | FORM | "  •" with its indent | KEPT | same | Markup of a plain-text mail (seating (v)): unchanged |
 | 48 | all seven, blank lines | FORM | the empty lines between parts | KEPT | same, but row 3's blank line goes with it | Markup (seating (v)); row 3's line and the blank under it leave together so no double gap remains |
-| 49 | ops_error_alert | (out of the pass) | the operator's alert | HELD (out of scope) | Hosted copy: "signature(s) [long dash] over" becomes "signature(s): over", as the template prints it; nothing else | Ruled (3): the operator's own, like the admin page |
+| 49 | ops_error_alert | (out of the pass) | the operator's alert | HELD (out of scope) | Hosted copy: "signature(s) [long dash] over" becomes "signature(s): over", as the template prints it; its sign-off loses its long dash in both copies ("SettlementForge ops", ruled by the chair's message of 10:01 UTC) | Ruled (3): the operator's own, like the admin page |
 
 The verdict column is the count's authority.
 
@@ -102,9 +106,9 @@ The verdict column is the count's authority.
 | # | Where | As it stands | Verdict | As it will stand |
 |---|---|---|---|---|
 | P5 | the plans' page, opening line (`pricing.pageSubtitle` and `pricing.variant.pageSubtitle`) | "Generate a town in seconds. Then run the region for years." | GONE, its element with it | (none, no empty element) |
-| P20 | Cartographer's line (`pricing.variant.tiers.cartographer.tagline`) | "Generate a town in seconds, then run the region for years." | REWRITTEN | "Forge a settlement, then run the region for years." (its under-development mark kept; `closedLines.js` follows) |
+| P20 | Cartographer's line (`pricing.variant.tiers.cartographer.tagline`) | "Generate a town in seconds, then run the region for years." | REWRITTEN | "For a DM running a region for years." (re-ruled by the chair's message of 10:01 UTC; its under-development mark kept; `closedLines.js` follows) |
 
-`tests/lint/appVoice.register.json` loses the two lines' entries and gains none.
+`tests/lint/appVoice.register.json` loses the two lines' entries (three rows: the subtitle's in `en.js`, counted twice, and the tagline's in `en.js` and in `closedLines.js`) and gains none. BUILT: see STATE.
 
 ## Second pen
 

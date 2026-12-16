@@ -55,7 +55,7 @@ function primaryCta(scope) {
   return scope.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first();
 }
 function dossierMeta(page, tier = '(thorp|hamlet|village|town|city|capital|metropolis)') {
-  return page.locator('main').getByText(new RegExp(`\\b${tier}\\b\\s*·\\s*pop\\.?\\s*\\d`, 'i')).first();
+  return page.locator('main').getByText(new RegExp(`\\b${tier}\\b\\s*·\\s*(pop\\.?|population)\\s*\\d`, 'i')).first();
 }
 async function waitForDossier(page, tier) {
   await page.keyboard.press('Escape').catch(() => {});
@@ -128,7 +128,7 @@ test.describe('the flagged client (VITE_ENGINE_REMOTE=true) against the real eng
     }, MOCK_FREE_AUTH);
     const replies = await serveFunction(page);
     await page.goto('/create');
-    const worlds = page.getByRole('region', { name: 'Founding settlements' });
+    const worlds = page.getByRole('region', { name: 'Sample settlements' });
     const visit = worlds.getByRole('button', { name: /^Visit /i }).first();
     await expect(visit).toBeVisible({ timeout: 15_000 });
     await visit.click();

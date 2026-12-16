@@ -4,6 +4,10 @@ import { supabase } from '../../lib/supabase.js';
 import {
   addGalleryComment, deleteGalleryComment, fetchGalleryComments, } from '../../lib/gallery.js';
 import {
+  commentPageCursor, fetchGalleryCommentReplies, pinGalleryComment, replyToGalleryComment, unpinGalleryComment,
+} from '../../lib/galleryCommentReplies.js';
+import GalleryCommentLine from './GalleryCommentLine.jsx';
+import {
   BODY, BORDER, CARD, CARD_ALT, FS, INK, MUTED, RED, RED_BG, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { checkCivility } from '../../lib/civility.js';
@@ -76,40 +80,91 @@ function CommentActions({ comment, canReport, onDelete, onReport, onSignIn }) {
   );
 }
 
+/** A label the page prints that is a public name, so a reply may start with it (not "A DM", not "Creator"). */
+const NAMEABLE = /^[A-Za-z0-9_]{3,24}$/;
+const nameable = (label) => typeof label === 'string' && NAMEABLE.test(label) && label !== 'Creator';
+/** The name a thread or a pinned reply is headed by: a tombstone shows none, so "A DM". */
+const shownName = (comment) => (comment.moderated || !comment.authorLabel ? 'A DM' : comment.authorLabel);
+const byId = (rows) => {
+  const seen = new Set();
+  return rows.filter((r) => (seen.has(r.id) ? false : (seen.add(r.id), true)));
+};
+
 /**
  * THE COMMENTS ON THE PAPER (GALLERY VISITOR 1; the owner's words of 2026-12-15, "comments have no text box, they are just on the
  * paper" and "if they are not signed in, there should be a sign in to comment next to the section title"; X-5 point 2 (a)): no box
  * round the list or round a comment, a hairline between two comments; signed out, "Sign in to comment" beside the title opens the
  * sign-in pop-up that exists; signed in, one ruled line to write on and "Post comment". `id` is the section's address (the box's
- * last "Jump to" entry points at it); `onSignIn` is the host's press that opens the sign-in pop-up. What a comment prints is what it
- * printed.
+ * last "Jump to" entry points at it); `onSignIn` is the host's press that opens the sign-in pop-up.
+ *
+ * REPLIES, @NAMES, THE ORDER, THE PIN AND THE PAGES (COMMUNITY REPLIES 1, R2; the owner's words of 2026-12-16 and the chair's
+ * ruling of 08:35 UTC, its orders of 09:25, 09:35 and 10:03 UTC, the word table approved at 10:44 UTC; migration 221 holds every
+ * rule): ONE LEVEL, each comment's replies indented under it by a thin ink rule, oldest first; "Reply" on every comment and reply
+ * opens a ruled line under it that starts with the @name of the one answered (none for "A DM"); typing @ offers the page's names
+ * (GalleryCommentLine). The order is "Top" first ("Newest" the other), offered only while likes are on. The maker (`isMaker`, the
+ * host's own knowledge; the server checks again) may "Pin" one comment or reply: it stands first, headed "Pinned" (a reply also
+ * "Reply to {name}") and keeps its place in its thread. 20 comments a page, "Show more comments" at the list's foot; each with its
+ * first 20 replies, "Show more replies" at a thread's foot. The heading counts comments and replies together, from the stored
+ * count. On a phone, Like, Reply and Report stand under the words.
  */
-export default function GalleryComments({ dossier, auth, onCountChange, id = undefined, onSignIn = null }) {
+export default function GalleryComments({ dossier, auth, onCountChange, id = undefined, onSignIn = null, isMaker = false }) {
   const mobile = useIsMobile();
   const signIn = () => onSignIn?.();
   const dossierId = dossier?.id || null;
-  const [comments, setComments] = useState([]);
+  const [order, setOrder] = useState('top');
+  const [tops, setTops] = useState([]);
+  const [pinnedReply, setPinnedReply] = useState(null);
+  const [threads, setThreads] = useState({});
+  const [threadCounts, setThreadCounts] = useState({});
+  const [nextAfter, setNextAfter] = useState(null);
+  const [moreBusy, setMoreBusy] = useState(false);
   const [commentText, setCommentText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [commentsLoading, setCommentsLoading] = useState(() => !!dossierId);
   const [loadError, setLoadError] = useState(null);
+  const [replyOpen, setReplyOpen] = useState(null);
+  const [replyText, setReplyText] = useState('');
   // Which comment's inline delete-confirmation is open. A one-click danger
   // button on an irreversible action is the exact case DeleteConfirmation guards
   // everywhere else in the app (P10 / P11 cross-surface consistency).
   const [confirmingId, setConfirmingId] = useState(null);
 
-  const applyRows = useCallback((rows) => {
-    setComments(rows);
-    onCountChange?.(rows.length);
-  }, [onCountChange]);
+  // THE COUNT (the chair's ruling (d)): comments and replies together. The stored count the bar prints is read once a settlement
+  // and moved by this reader's own posts and deletes; with none stored, what is loaded.
+  const storedOf = (d) => (d?.commentCount == null || !Number.isFinite(Number(d.commentCount)) ? null : Number(d.commentCount));
+  const [base, setBase] = useState(() => ({ id: dossierId, n: storedOf(dossier) }));
+  const [delta, setDelta] = useState(0);
+  if (base.id !== dossierId) { setBase({ id: dossierId, n: storedOf(dossier) }); setDelta(0); }
+  const loadedCount = tops.length + Object.values(threads).reduce((n, list) => n + list.length, 0);
+  const count = base.n == null ? loadedCount : Math.max(0, base.n + delta);
+  useEffect(() => { onCountChange?.(count); }, [count, onCountChange]);
 
-  const reload = useCallback(async () => {
+  const ingest = useCallback((rows, append) => {
+    const newTops = rows.filter((r) => !r.replyToId);
+    const newReplies = rows.filter((r) => !!r.replyToId && !r.isPinned);
+    const head = rows.find((r) => !!r.replyToId && r.isPinned) || null;
+    if (!append) setPinnedReply(head);
+    setTops((prev) => byId(append ? [...prev, ...newTops] : newTops));
+    setThreadCounts((prev) => {
+      const next = append ? { ...prev } : {};
+      for (const t of newTops) next[t.id] = Number(t.replyCount) || 0;
+      return next;
+    });
+    setThreads((prev) => {
+      const next = append ? { ...prev } : {};
+      for (const r of newReplies) next[r.threadId] = byId([...(next[r.threadId] || []), r]);
+      return next;
+    });
+  }, []);
+
+  const loadFirst = useCallback(async () => {
     if (!dossierId) return;
-    const rows = await fetchGalleryComments(dossierId);
+    const rows = await fetchGalleryComments(dossierId, { order, after: null });
     setLoadError(null);
-    applyRows(rows);
-  }, [applyRows, dossierId]);
+    setNextAfter(commentPageCursor(rows));
+    ingest(rows, false);
+  }, [dossierId, ingest, order]);
 
   useEffect(() => {
     let cancelled = false;
@@ -117,18 +172,57 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     // eslint-disable-next-line react-hooks/set-state-in-effect -- dossier identity begins a new request
     setCommentsLoading(true);
     setLoadError(null);
-    fetchGalleryComments(dossierId)
-      .then(rows => {
-        if (!cancelled) applyRows(rows);
+    fetchGalleryComments(dossierId, { order, after: null })
+      .then((rows) => {
+        if (cancelled) return;
+        setNextAfter(commentPageCursor(rows));
+        ingest(rows, false);
       })
-      .catch(err => {
+      .catch((err) => {
         if (!cancelled) setLoadError(err?.message || 'Comments could not be loaded.');
       })
       .finally(() => {
         if (!cancelled) setCommentsLoading(false);
       });
     return () => { cancelled = true; };
-  }, [applyRows, dossierId]);
+  }, [dossierId, ingest, order]);
+
+  const showMoreComments = async () => {
+    if (!nextAfter || moreBusy) return;
+    setMoreBusy(true);
+    try {
+      const rows = await fetchGalleryComments(dossierId, { order, after: nextAfter });
+      setNextAfter(commentPageCursor(rows));
+      ingest(rows, true);
+    } finally {
+      setMoreBusy(false);
+    }
+  };
+
+  const showMoreReplies = async (threadId) => {
+    const shown = threads[threadId] || [];
+    const last = shown.at(-1);
+    try {
+      const { replies } = await fetchGalleryCommentReplies(threadId, last ? { createdAt: last.createdAt, id: last.id } : null);
+      setThreads((prev) => ({ ...prev, [threadId]: byId([...(prev[threadId] || []), ...replies]) }));
+    } catch (err) {
+      setError(err?.message || 'Comments could not be loaded.');
+    }
+  };
+
+  // A thread read again from its start once the reader replies in it (the new reply is its newest).
+  const reloadThread = async (threadId) => {
+    let after = null;
+    let all = [];
+    for (let i = 0; i < 50; i += 1) {
+      const { replies, nextAfter: more } = await fetchGalleryCommentReplies(threadId, after);
+      all = byId([...all, ...replies]);
+      if (!more) break;
+      after = more;
+    }
+    setThreads((prev) => ({ ...prev, [threadId]: all }));
+    setThreadCounts((prev) => ({ ...prev, [threadId]: Math.max(all.length, (prev[threadId] || 0) + 1) }));
+  };
 
   const submit = async () => {
     if (!auth?.user || !commentText.trim() || busy) return;
@@ -151,7 +245,37 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     try {
       await addGalleryComment(dossierId, commentText);
       setCommentText('');
-      await reload();
+      setDelta((d) => d + 1);
+      await loadFirst();
+    } catch (err) {
+      setError(err?.message || 'Comment could not be posted.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const openReply = (comment, place) => {
+    if (!auth?.user) { signIn(); return; }
+    setReplyOpen({ key: `${place}:${comment.id}`, id: comment.id, threadId: comment.threadId || comment.id });
+    setReplyText(!comment.moderated && nameable(comment.authorLabel) ? `@${comment.authorLabel} ` : '');
+    setError(null);
+  };
+
+  const submitReply = async () => {
+    if (!auth?.user || !replyOpen || !replyText.trim() || busy) return;
+    if (checkCivility(replyText).blocked) {
+      setError(t('errors.civilityComment'));
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      await replyToGalleryComment(replyOpen.id, replyText);
+      const threadId = replyOpen.threadId;
+      setReplyOpen(null);
+      setReplyText('');
+      setDelta((d) => d + 1);
+      await reloadThread(threadId);
     } catch (err) {
       setError(err?.message || 'Comment could not be posted.');
     } finally {
@@ -165,7 +289,8 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     try {
       await deleteGalleryComment(commentId);
       setConfirmingId(null);
-      await reload();
+      setDelta((d) => d - 1);
+      await loadFirst();
     } catch (err) {
       setError(err?.message || 'Comment could not be deleted.');
     } finally {
@@ -173,9 +298,24 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     }
   };
 
+  const setPin = async (comment, on) => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      if (on) await pinGalleryComment(comment.id); else await unpinGalleryComment(comment.id);
+      await loadFirst();
+    } catch (err) {
+      setError(err?.message || (on ? 'Comment could not be pinned.' : 'Comment could not be unpinned.'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   // A COMMENT'S UP VOTE (unit 2), behind its one switch (config/galleryCommentVotes.js): while it is off nothing is read, written
   // or drawn. One up arrow and its count on each live comment; a second press takes the vote back; no down vote. Signed out, the
-  // press opens the sign-in pop-up. Called inline, as the report below is (gallery.js is at its line cap).
+  // press opens the sign-in pop-up. Called inline, as the report below is (gallery.js is at its line cap). A reply's like follows
+  // the same switch, unchanged.
   const [votes, setVotes] = useState({});
   const [voteBusy, setVoteBusy] = useState(null);
   const signedInId = auth?.user?.id ?? null;
@@ -224,24 +364,96 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     if (rErr) throw new Error(rErr.message || 'Report failed');
   }, []);
 
+  const replyLine = (key) => (replyOpen?.key === key ? (
+    <div className="gv-comments__write gv-comments__write--reply">
+      <GalleryCommentLine value={replyText} onChange={setReplyText} dossierId={dossierId} placeholder="Add a reply" focusOnOpen />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <Button variant="primary" size="md" onClick={submitReply} busy={busy} disabled={busy || !replyText.trim()}>Post reply</Button>
+        <Button variant="secondary" size="md" onClick={() => { setReplyOpen(null); setReplyText(''); }} disabled={busy}>Cancel</Button>
+      </div>
+    </div>
+  ) : null);
+
+  const renderComment = (comment, place) => {
+    if (comment.moderated) {
+      // Moderation TOMBSTONE (172): stays in place; the original body + author
+      // never reach the client. Distinct from an author delete (which is hidden).
+      return (
+        <article aria-label="Removed comment">
+          <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm, fontStyle: 'italic' }}>
+            This comment was removed by moderation.
+          </p>
+        </article>
+      );
+    }
+    const actions = confirmingId !== comment.id && (
+      <CommentActions comment={comment} canReport={!!auth?.user} onDelete={setConfirmingId} onReport={reportComment} onSignIn={signIn} />
+    );
+    const headed = place === 'head' || (comment.isPinned && !comment.replyToId);
+    return (
+      <article style={{ display: 'grid', gap: 6 }}>
+        {headed && (
+          <p className="gv-comment__pinned">
+            <span>Pinned</span>
+            {place === 'head' && <span className="gv-comment__answering">{`Reply to ${comment.answeringLabel || 'A DM'}`}</span>}
+          </p>
+        )}
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+          <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
+            {comment.authorLabel}
+          </span>
+          {comment.isMaker && <span className="gv-comment__maker">MAKER</span>}
+          {/* Date is read-content (a reader parses it), so BODY (AA), not the
+              chrome-only MUTED; de-emphasized by weight, not a sub-AA hue. */}
+          <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600 }}>
+            {formatDate(comment.createdAt)}
+          </span>
+          {/* (40) "Report" and the author's "Delete" at the right end of the name-and-date line, in the date's ink (at the desk) */}
+          {!mobile && actions}
+        </div>
+        {/* (40) the comment's own words at the floor for pressed words (14 px), so no press beside them is larger */}
+        <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
+          {comment.body}
+        </p>
+        {/* Like and Reply under the words (the maker's Pin beside them); on a phone, Report and Delete follow (the ruling (e)) */}
+        <div className="gv-comment__foot">
+          {voteOf(comment)}
+          <ActionLine words="Reply" onClick={() => openReply(comment, place)} />
+          {isMaker && auth?.user && (
+            <ActionLine words={comment.isPinned ? 'Unpin' : 'Pin'} disabled={busy} onClick={() => setPin(comment, !comment.isPinned)} />
+          )}
+          {mobile && actions}
+        </div>
+        {comment.canDelete && confirmingId === comment.id && (
+          <DeleteConfirmation
+            entityName="this comment"
+            details="This permanently removes the comment from the public discussion."
+            onConfirm={() => remove(comment.id)}
+            onCancel={() => setConfirmingId(null)}
+          />
+        )}
+      </article>
+    );
+  };
+
+  const empty = tops.length === 0 && !pinnedReply;
+
   return (
     <section id={id} className="gv-comments" aria-labelledby={id ? `${id}-title` : undefined}>
       <div className="gv-comments__head">
         <h2 id={id ? `${id}-title` : undefined} className="gv-comments__title">Comments</h2>
-        <span className="gv-comments__count">{comments.length}</span>
+        <span className="gv-comments__count">{count}</span>
+        {GALLERY_COMMENT_VOTES_ON && (
+          <span className="gv-comments__order">
+            <ActionLine words="Top" aria-pressed={order === 'top'} onClick={() => setOrder('top')} />
+            <ActionLine words="Newest" aria-pressed={order === 'newest'} onClick={() => setOrder('newest')} />
+          </span>
+        )}
         {!auth?.user && onSignIn && <ActionLine words="Sign in to comment" onClick={signIn} />}
       </div>
       {auth?.user && (
         <div className="gv-comments__write">
-          <textarea
-            className="gv-comments__line"
-            value={commentText}
-            onChange={event => setCommentText(event.target.value)}
-            rows={1}
-            maxLength={2000}
-            placeholder="Add a public comment"
-            aria-label="Add a public comment"
-          />
+          <GalleryCommentLine value={commentText} onChange={setCommentText} dossierId={dossierId} placeholder="Add a public comment" />
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <Button
               variant="primary"
@@ -279,60 +491,49 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
           Loading comments…
         </div>
       )}
-      {!commentsLoading && !loadError && (comments.length === 0 ? (
+      {!commentsLoading && !loadError && (empty ? (
         <p className="gv-comments__empty">No comments yet.</p>
       ) : (
-        <ol className="gv-comments__list">
-          {comments.map(comment => (comment.moderated ? (
-            // Moderation TOMBSTONE (172): stays in place; the original body + author
-            // never reach the client. Distinct from an author delete (which is hidden).
-            <li key={comment.id} className="gv-comment">
-              <article aria-label="Removed comment">
-                <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm, fontStyle: 'italic' }}>
-                  This comment was removed by moderation.
-                </p>
-              </article>
-            </li>
-          ) : (
-            <li key={comment.id} className="gv-comment">
-              <article style={{ display: 'grid', gap: 6 }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-                  <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
-                    {comment.authorLabel}
-                  </span>
-                  {/* Date is read-content (a reader parses it), so BODY (AA), not the
-                      chrome-only MUTED; de-emphasized by weight, not a sub-AA hue. */}
-                  <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600 }}>
-                    {formatDate(comment.createdAt)}
-                  </span>
-                  {/* (40) "Report" and the author's "Delete" at the right end of the name-and-date line, in the date's ink */}
-                  {confirmingId !== comment.id && (
-                    <CommentActions
-                      comment={comment}
-                      canReport={!!auth?.user}
-                      onDelete={setConfirmingId}
-                      onReport={reportComment}
-                      onSignIn={signIn}
-                    />
+        <>
+          <ol className="gv-comments__list">
+            {pinnedReply && (
+              <li key={`head:${pinnedReply.id}`} className="gv-comment gv-comment--pinned">
+                {renderComment(pinnedReply, 'head')}
+                {replyLine(`head:${pinnedReply.id}`)}
+              </li>
+            )}
+            {tops.map((top) => {
+              const replies = threads[top.id] || [];
+              const more = replies.length < (threadCounts[top.id] || 0);
+              return (
+                <li key={top.id} className="gv-comment">
+                  {renderComment(top, 'row')}
+                  {replyLine(`row:${top.id}`)}
+                  {(replies.length > 0 || more) && (
+                    <ol className="gv-comment__replies" aria-label={`Replies to ${shownName(top)}`}>
+                      {replies.map((r) => (
+                        <li key={r.id} className="gv-comment gv-comment--reply">
+                          {renderComment(r, 'row')}
+                          {replyLine(`row:${r.id}`)}
+                        </li>
+                      ))}
+                      {more && (
+                        <li className="gv-comment__more">
+                          <ActionLine words="Show more replies" onClick={() => showMoreReplies(top.id)} />
+                        </li>
+                      )}
+                    </ol>
                   )}
-                </div>
-                {/* (40) the comment's own words at the floor for pressed words (14 px), so no press beside them is larger */}
-                <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
-                  {comment.body}
-                </p>
-                {voteOf(comment) && <div className="gv-comment__foot">{voteOf(comment)}</div>}
-                {comment.canDelete && confirmingId === comment.id && (
-                  <DeleteConfirmation
-                    entityName="this comment"
-                    details="This permanently removes the comment from the public discussion."
-                    onConfirm={() => remove(comment.id)}
-                    onCancel={() => setConfirmingId(null)}
-                  />
-                )}
-              </article>
-            </li>
-          )))}
-        </ol>
+                </li>
+              );
+            })}
+          </ol>
+          {nextAfter && (
+            <div className="gv-comments__more">
+              <ActionLine words="Show more comments" disabled={moreBusy} onClick={showMoreComments} />
+            </div>
+          )}
+        </>
       ))}
     </section>
   );

@@ -39,7 +39,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { landing } from '../../src/copy/landing.js';
 import { ANON_MAX_SIZE_LABEL } from '../../src/config/tierFacts.js';
-import LandingBelowFold from '../../src/components/home/LandingBelowFold.jsx';
+import LandingBelowFold, { forgeCeiling } from '../../src/components/home/LandingBelowFold.jsx';
+import { DEFAULT_DAILY_FULL_CAP } from '../../src/lib/anonGenCounter.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const has = (rel) => existsSync(join(ROOT, rel));
@@ -72,8 +73,11 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     // its identity — the hand-written size IS the enforced label — in the true phrase.
     // RE-WORDED (the strict pass, unit A, ruled line 11): "Without an account, a town. With a free account, every size
     // and every dial." The pin keeps its identity: the size it names is the enforced label, in the reader's case.
-    expect(landing.forge.ceiling).toContain(`Without an account, a ${ANON_MAX_SIZE_LABEL.toLowerCase()}.`);
-    expect(landing.forge.ceiling).not.toContain('up to'); // anchored: the enforced label matched in this same string just above
+    // RE-AIMED (CURES LOOK 4, (h1)(h), the chair's words of 12:18 UTC on 2026-12-16): "Without an account, one town a day. With a
+    // free account, every size and every dial." The line as printed names the counter's cap of full forges and the enforced size
+    // label, both read here from their sources, never typed.
+    expect(forgeCeiling()).toBe(`Without an account, ${DEFAULT_DAILY_FULL_CAP} ${ANON_MAX_SIZE_LABEL.toLowerCase()} a day. With a free account, every size and every dial.`);
+    expect(landing.forge.ceiling).not.toMatch(/\b1\b|\bone\b/); // the number is never typed in the key; the line above reads it filled
   });
 
   it('the anon size ceiling is actually RENDERED in §01 Forge, not merely stored (§363.1)', () => {
@@ -94,7 +98,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(html.replace(/<[^>]+>/g, ''), 'ANCHOR: §01 Forge did not render — the arm below would be vacuous').toContain(landing.forge.h2);
     expect(html, 'ANCHOR: §01 Forge body did not render').toContain(landing.forge.body);
     // The disclosure itself, in the bytes an anonymous visitor receives.
-    expect(html, 'the anon size ceiling is not rendered on the landing (§363.1 / §320.3)').toContain(landing.forge.ceiling);
+    expect(html, 'the anon size ceiling is not rendered on the landing (§363.1 / §320.3)').toContain(forgeCeiling());
   });
 
   it('the tier numeric facts stay CONFIG-INTERPOLATED, never hand-typed', () => {

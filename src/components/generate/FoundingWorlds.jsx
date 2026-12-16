@@ -45,6 +45,12 @@ const SAMPLE_PLATE_IMAGE_H = 120;
 
 // `face`: 'create' (the default, /create to the pixel) or 'landing'. On the landing each "Visit"
 // button takes the plain face, so its screen holds one gold action (site-page landing step 4, 2026-12-08).
+// The landing's heading as a label (CURES LOOK 4, (h1)(f)): spaced capitals, 12 px, weight 700, the secondary ink.
+const LANDING_LABEL = {
+  margin: 0, color: 'var(--oc-ink-secondary)', fontFamily: sans, fontSize: FS.sm, fontWeight: 700,
+  letterSpacing: '0.1em', textTransform: 'uppercase',
+};
+
 export default function FoundingWorlds({ onNavigate, face = 'create' }) {
   const onLanding = face === 'landing';
   // On the landing the pale notes take the house's secondary ink (site-page landing step 5).
@@ -59,7 +65,8 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
 
   // The strip's name on the landing is the one list's word for the thing (the strict pass, unit A, ruled line 31);
   // /create keeps its own until that page's unit rules it.
-  const stripName = onLanding ? 'Founding settlements' : 'Founding Worlds';
+  // 'Sample settlements' since the chair's words of 10:18 UTC on 2026-12-16 (CURES LOOK 3, unit (27)).
+  const stripName = onLanding ? 'Sample settlements' : 'Founding Worlds';
 
   return (
     <section aria-label={onLanding ? stripName : 'Founding worlds'}
@@ -69,18 +76,26 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
           the title and 5.1–7.3:1 for the lead over a busy texture. The card-header surface
           with the cards' own hairline; the cards below keep their own borders.
           @enforced-by tests/components/createHeadersOnPlates.test.jsx */}
-      <div data-testid="founding-worlds-plate" style={{ background: CARD_HDR, border: `1px solid ${BORDER}`, padding: `${SP.sm}px ${SP.md}px`, marginBottom: SP.md }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.xs }}>
-          <h2 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 900 }}>{stripName}</h2>
+      {/* ON THE LANDING (CURES LOOK 4, (h1)(f); the landing's face alone, /create unchanged): the heading is a label with a
+          hairline under it, on the scene's sheet, no plate. */}
+      <div data-testid="founding-worlds-plate" style={onLanding
+        ? { borderBottom: '1px solid var(--oc-ink-hairline)', padding: `0 0 ${SP.sm}px`, marginBottom: SP.lg }
+        : { background: CARD_HDR, border: `1px solid ${BORDER}`, padding: `${SP.sm}px ${SP.md}px`, marginBottom: SP.md }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: onLanding ? 0 : SP.xs }}>
+          <h2 data-label-words={onLanding ? '' : undefined} style={onLanding ? LANDING_LABEL : { margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 900 }}>{stripName}</h2>
         </div>
       </div>
       {/* The refusal sits directly under the lead-in, above the cards the reader
           clicked, announced as well as shown (role=alert inside the notice). */}
       <RefusalNotice refusal={refusal} style={{ marginBottom: SP.md }} />
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: SP.md }}>
+      {/* On the landing the three listings stand on the paper, hairlines between the columns (`.sf-home-listings`, siteLate.css). */}
+      <div className={onLanding ? 'sf-home-listings' : undefined}
+        style={onLanding ? null : { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: SP.md }}>
         {SAMPLE_SETTLEMENTS.map((sample) => (
           <article key={sample.id}
-            style={{ border: `1px solid ${BORDER}`, background: CARD_ALT, padding: SP.md, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+            style={onLanding
+              ? { display: 'flex', flexDirection: 'column', gap: SP.sm }
+              : { border: `1px solid ${BORDER}`, background: CARD_ALT, padding: SP.md, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
             {tierStockImage(sample.tier) && (
               <img
                 src={tierStockImage(sample.tier)}
@@ -105,7 +120,8 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
               {sample.tags.map((tag) => <li key={tag}>{tag}</li>)}
             </ul>
             <div style={{ flex: 1 }} />
-            <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, background: CARD }}>
+            {/* The foot strip: its fill only on /create; on the landing the hairline above it alone. */}
+            <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, ...(onLanding ? null : { background: CARD }) }}>
               <Button variant={onLanding ? 'secondary' : 'primary'} size="sm" style={deskType || undefined} busy={busyId === sample.id} onClick={forkSample(sample)}>
                 {/* THE CONTROL NAMES ITS ACT (the chair's ruling on the strict pass's unit A, row 33, 2026-12-15): it
                     forges a new draft from the sample's settings under the presser's own seed, named as the sample. One

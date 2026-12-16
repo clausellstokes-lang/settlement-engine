@@ -44,6 +44,8 @@ vi.mock('../../src/components/OutputContainer.jsx', async () => {
         {p.hideHeader ? null : <DossierBar settlement={p.settlement} readOnly={p.readOnly} saveId={p.saveId ?? null} playerView={p.playerView} visit={p.barVisit} />}
         <DossierRail name="Overview" settlement={p.settlement} {...(p.rail || {})}>
           <div>{['Alpha', 'Beta', 'Gamma', 'Delta'].map((w) => <h2 key={w} className="lk-sechead__text" id={`s-${w}`}>{w}</h2>)}</div>
+          {/* (53): the Community tab's pages the host hands, each as the real dossier draws it when chosen */}
+          {(p.rail?.visit?.community || []).map((c) => <section key={c.id} data-community={c.id}>{c.node}</section>)}
         </DossierRail>
       </div>
     );
@@ -52,6 +54,7 @@ vi.mock('../../src/components/OutputContainer.jsx', async () => {
 });
 
 import { useStore } from '../../src/store/index.js';
+import { listedMakerOf } from '../../src/lib/publicIdentity.js';
 
 const FIXTURE = Object.freeze({
   id: 'zqid-0001', slug: 'zqslug-town', name: 'Zqtitle Listing',
@@ -154,45 +157,110 @@ describe('each control the ruling moves or renames', () => {
     expect(c.container.querySelector('img')).toBeNull();
   });
 
-  test('the bar carries no living world\'s figure (51), and at its right end the day it was shared and the count of views', async () => {
+  test('the bar carries no living world\'s figure (51), and at its right end the day it was shared, the count of views and (53) the count of comments', async () => {
     const c = await page(SIGNED_OUT);
     const bar = c.container.querySelector('[data-dark-bar]');
     expect(bar.textContent).not.toContain('Living world'); // RE-AIMED (51), the owner's word of 2026-12-16: was toContain('Living world 61')
-    const end = [...bar.querySelectorAll('.lk-db__end > span:not(.lk-db__dot)')].map((s) => s.textContent);
+    const end = [...bar.querySelectorAll('.lk-db__end > :not(.lk-db__dot)')].map((s) => s.textContent);
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views beside the day, in the same letters
-    expect(end).toEqual(['shared Mar 4, 2026', '4.3k views']);
+    // RE-AIMED (53), the chair's order of 08:11 UTC on 2026-12-16: was ['shared Mar 4, 2026', '4.3k views']; "N comments" after them
+    expect(end).toEqual(['Shared Mar 4, 2026', '4.3k views', '7 comments']); // RE-AIMED (the chair's order of 09:32 UTC): was 'shared', now sentence case
     // V3: a dot between every two facts and between the day and the count, a mark of the bar's own, never spoken
-    expect(bar.querySelector('.lk-db__end').textContent).toBe('shared Mar 4, 2026\u00B74.3k views');
+    expect(bar.querySelector('.lk-db__end').textContent).toBe('Shared Mar 4, 2026\u00B74.3k views\u00B77 comments');
+    // (53): "N comments" is a link (singular for one)
+    expect(bar.querySelector('.lk-db__end > a.lk-db__endlink').textContent).toBe('7 comments');
     const facts = [...bar.querySelector('.lk-db__facts').children].map((el) => (el.classList.contains('lk-db__dot') ? '.' : el.textContent));
     for (let i = 2; i < facts.length; i += 2) expect(facts[i], facts.join('|')).toBe('.');
     for (const d of bar.querySelectorAll('.lk-db__dot')) expect(d.getAttribute('aria-hidden')).toBe('true');
   });
 
-  // RE-AIMED (50) (c), the chair's choice for striking: was "ends with Comments and the count" ("Comments (7)").
-  test('"Jump to" ends with "Comments", a link to the comments\' head in the section links\' own form; "Top" first', async () => {
-    const c = await page(SIGNED_OUT);
-    const anchors = [...box(c).querySelectorAll('.lk-sl-list a')];
-    const links = anchors.map((a) => [a.textContent, a.getAttribute('href')]);
-    expect(links[0][0]).toBe('Top');
-    expect(links.at(-1)).toEqual(['Comments', '#gallery-comments']);
-    // the same form as the other section links: an entry of the list's own <ol>, a plain link
-    expect(anchors.at(-1).closest('ol')).toBe(anchors[1].closest('ol'));
-    expect(anchors.at(-1).className).toBe(anchors[1].className);
-    expect(c.container.querySelector('#gallery-comments')).not.toBeNull();
+  test('(09:32) one facts line in one face and one case, in the sheet\'s words: the kind, the population, the road, the terrain, then the war\'s words', async () => {
+    const T = { ...FIXTURE.settlement, config: { ...FIXTURE.settlement.config, terrainType: 'hills', monsterThreat: 'plagued' } };
+    const c = await page(SIGNED_OUT, { ...FIXTURE, settlement: T });
+    const facts = c.container.querySelector('[data-dark-bar] .lk-db__facts');
+    const words = [...facts.children].filter((el) => !el.classList.contains('lk-db__dot')).map((el) => el.textContent.replace(/\u00A0?\s?\u00B7$/, '').trim());
+    expect(words).toEqual(['Town', 'population 1,234', 'River', 'Hills', 'Plagued']);
+    expect(facts.querySelectorAll('.lk-word').length).toBe(0); // no clerk's word on a visitor's bar: one face, one case
+    expect(facts.textContent).not.toMatch(/route/i); // anchored: the road's word "River" is asserted on the line above
   });
 
-  test('(50) (b) the box\'s column holds the lower sheet: "From the maker", "Readers say" and the comments stand beside the box', async () => {
-    const c = await page(SIGNED_IN);
-    const sheet = c.container.querySelector('.gv-sheet');
-    const column = sheet.parentElement;
-    expect(column.classList.contains('lk-sl-column')).toBe(true);
-    // after the tab's page, outside it, in the same column; the box stands in the same sheet as that column
-    expect(sheet.previousElementSibling.querySelector('h2.lk-sechead__text')).not.toBeNull();
-    expect(column.parentElement.querySelector(':scope > .lk-dr-pin > aside.lk-dr')).toBe(box(c));
-    for (const sel of ['.gv-sheet__title', '.gv-readers', '#gallery-comments']) expect(column.querySelector(sel)).not.toBeNull();
-    // the page draws the lower sheet once, and nowhere outside the box's column
-    expect(c.container.querySelectorAll('.gv-sheet').length).toBe(1);
-    expect(c.container.querySelector('.gv-body > .gv-sheet')).toBeNull();
+  test('(53) the maker at the bar\'s right end: "by", the public name, then the picture in its gold ring (its letter circle until a picture may be shown)', async () => {
+    const maker = listedMakerOf('Zqmaker Name');
+    const c = await page(SIGNED_OUT, { ...FIXTURE, maker });
+    const line = c.container.querySelector('[data-dark-bar] .lk-db__side > .lk-db__maker');
+    expect(line.textContent).toBe('byZqmaker NameZ');
+    expect(line.querySelector('.lk-db__makername').textContent).toBe('Zqmaker Name');
+    const circle = line.querySelector('[data-testid="public-avatar-letter"]');
+    expect(circle.getAttribute('aria-hidden')).toBe('true');
+    expect(circle.style.boxShadow).toContain('#c8a44a'); // PublicAvatar's gold ring
+    expect(line.querySelector('img')).toBeNull();
+    // the facts line beneath it, at the same right end
+    expect(line.nextElementSibling.classList.contains('lk-db__end')).toBe(true);
+    // the one new thing the page prints of the listing is the maker's public name
+    expect(found(c.container).filter((p) => !BEFORE.out.includes(p))).toEqual([]);
+  });
+
+  test('(54) a maker with a picture: the picture in its gold ring after the name, its words the name', async () => {
+    const maker = listedMakerOf('Zqmaker Name', 'https://zqproject.supabase.co/storage/v1/object/public/avatars/7f2c1b9e-4d3a-4c8e-9b1a-0e5d6f7a8b9c/0123456789abcdef.webp');
+    const c = await page(SIGNED_OUT, { ...FIXTURE, maker });
+    const img = c.container.querySelector('[data-dark-bar] .lk-db__maker img[data-testid="public-avatar-image"]');
+    expect(img.getAttribute('alt')).toContain('Zqmaker Name');
+    expect(img.getAttribute('src')).toMatch(/^https:\/\/zqproject\.supabase\.co\/storage\/v1\/object\/public\/avatars\/7f2c1b9e-[0-9a-f-]+\/0123456789abcdef(-32)?\.webp$/);
+    expect(img.previousElementSibling.textContent).toBe('Zqmaker Name');
+  });
+
+  // RE-AIMED (53), the chair's order of 08:11 UTC on 2026-12-16 (1): (52)'s case at the maker's new place in the top dark bar
+  test('(52) no name shows for a maker who has not opted in: the maker\'s place is empty and the facts line stands alone', async () => {
+    for (const maker of [null, undefined, listedMakerOf(null), { displayName: '', imageUrl: '', optedIn: false }]) {
+      const c = await page(SIGNED_OUT, { ...FIXTURE, maker });
+      const bar = c.container.querySelector('[data-dark-bar]');
+      expect(bar.querySelector('.lk-db__maker')).toBeNull();
+      expect(bar.querySelector('.lk-db__side')).toBeNull();
+      expect(bar.querySelector('[data-testid^="public-avatar"]')).toBeNull();
+      expect(bar.textContent).not.toMatch(/\bby\b/); // anchored: the bar is present and its facts line asserted present below
+      expect(bar.querySelector(':scope > .lk-db__end')).not.toBeNull();
+      cleanup();
+    }
+  });
+
+  // RE-AIMED (53), the chair's order of 08:11 UTC on 2026-12-16: was '"Jump to" ends with "Comments"' ((50) (c)) and '(50) (b) the
+  // box's column holds the lower sheet'. The lower sheet and the list's "Comments" tail are gone; the comments are the dossier's own.
+  test('(53) no lower sheet and no "Comments" tail: the Community tab\'s pages are handed to the dossier, in order', async () => {
+    const c = await page(SIGNED_IN, { ...FIXTURE, moreByCreator: [{ slug: 'zq-other', name: 'Zqother Town', tier: 'village' }] });
+    const links = [...box(c).querySelectorAll('.lk-sl-list a')].map((a) => [a.textContent, a.getAttribute('href')]);
+    expect(links[0][0]).toBe('Top');
+    expect(links.map(([w]) => w)).not.toContain('Comments'); // anchored: the list is live: its first entry "Top" is asserted on the line above
+    expect(c.container.querySelector('.gv-sheet')).toBeNull();
+    const visit = handed.at(-1).rail.visit;
+    expect(visit.tail ?? null).toBeNull();
+    expect(visit.after ?? null).toBeNull();
+    expect(visit.community.map((p) => [p.id, p.label])).toEqual([
+      ['community_description', 'Description'], ['community_comments', 'Comments'], ['community_maker', 'From the maker']]);
+  });
+
+  test('(53) a Community page with nothing to show is not handed: no description, no Description; no other settlements, no From the maker', async () => {
+    const c = await page(SIGNED_OUT, { ...FIXTURE, description: '' });
+    expect(handed.at(-1).rail.visit.community.map((p) => p.id)).toEqual(['community_comments']);
+    expect(c.container.textContent).not.toContain('zqtagone'); // anchored: the page drew: its Community pages are asserted on the line above
+    cleanup(); handed.length = 0;
+    await page(SIGNED_OUT);
+    expect(handed.at(-1).rail.visit.community.map((p) => p.id)).toEqual(['community_description', 'community_comments']);
+  });
+
+  test('(53) "From the maker": the Gallery\'s own cards, one for each other listed settlement, printing no maker\'s name', async () => {
+    const others = [{ slug: 'zq-a', name: 'Zqother A', tier: 'village', authorName: 'Zqhidden Name' }, { slug: 'zq-b', name: 'Zqother B', tier: 'town' }];
+    const c = await page(SIGNED_OUT, { ...FIXTURE, moreByCreator: others });
+    const maker = c.container.querySelector('[data-community="community_maker"]');
+    expect(maker.querySelector('h2.lk-sechead__text').textContent).toBe('From the maker');
+    expect([...maker.querySelectorAll('ul.sg-cards > li.gx-card h3')].map((h) => h.textContent)).toEqual(['Zqother A', 'Zqother B']);
+    expect(maker.textContent).not.toContain('Zqhidden Name'); // anchored: the cards drew: their names are asserted on the line above
+  });
+
+  test('(53) the Comments page: "Readers say" and the comments, each a part the list names', async () => {
+    const c = await page(SIGNED_OUT);
+    const pageOf = c.container.querySelector('[data-community="community_comments"]');
+    expect([...pageOf.querySelectorAll('[data-lk-mark]')].map((el) => el.getAttribute('data-lk-mark'))).toEqual(['Readers say', 'Comments']);
+    expect(pageOf.querySelector('#gallery-comments')).not.toBeNull();
   });
 
   test('signed in on a plan, the actions in order: Import, Vote, Copy link, How it was made, Report apart', async () => {
@@ -233,13 +301,15 @@ describe('each control the ruling moves or renames', () => {
     }
   });
 
-  test('one sheet under the dossier: "From the maker", the description, then the comments; the views are on the bar', async () => {
+  // RE-AIMED (53): was 'one sheet under the dossier: "From the maker", the description, then the comments'
+  test('(53) the Description page: the maker\'s description and its tags; the Comments page: the comments; the views are on the bar', async () => {
     const c = await page(SIGNED_OUT);
-    const sheet = c.container.querySelector('.gv-sheet');
-    expect(sheet.querySelector('h2').textContent).toBe('From the maker');
+    const sheet = c.container.querySelector('[data-community="community_description"]');
+    expect(sheet.querySelector('h2').textContent).toBe('Description');
     expect(sheet.textContent).toContain('Zqdesc maker words');
+    expect(sheet.textContent).toContain('zqtagone');
     expect(sheet.textContent).not.toContain('views'); // V2: the count of views stands on the bar
-    const comments = sheet.querySelector('#gallery-comments');
+    const comments = c.container.querySelector('[data-community="community_comments"] #gallery-comments');
     expect(comments).not.toBeNull();
     expect(within(comments).getByRole('button', { name: 'Sign in to comment' })).toBeTruthy();
   });
@@ -249,7 +319,7 @@ describe('each control the ruling moves or renames', () => {
     // after the tab's page; was: the two sheets as siblings in the page's body)
     let c = await page(SIGNED_IN);
     expect(c.container.querySelector('.gv-make')).toBeNull();
-    expect(c.container.querySelector('.lk-sl-column > .gv-sheet').previousElementSibling.querySelector('h2.lk-sechead__text')).not.toBeNull();
+    expect(c.container.querySelector('.gv-sheet')).toBeNull(); // RE-AIMED (53): no lower sheet (was: the sheet right after the tab's page)
     // the four cases of the first line, each in the box
     expect(actionWords(c)[0]).toBe('Import');
     cleanup();
@@ -268,10 +338,10 @@ describe('each control the ruling moves or renames', () => {
 
   test('(48) "Readers say" stands above the comments; the row of six phrases under "From the maker" is gone', async () => {
     const c = await page(SIGNED_OUT);
-    const sheet = c.container.querySelector('.gv-sheet');
+    const sheet = c.container.querySelector('[data-community="community_comments"]'); // RE-AIMED (53): was '.gv-sheet'
     const readers = sheet.querySelector('.gv-readers');
     expect(readers.querySelector('h2').textContent).toBe('Readers say');
-    expect(readers.nextElementSibling.id).toBe('gallery-comments');
+    expect(readers.parentElement.nextElementSibling.querySelector(':scope > #gallery-comments')).not.toBeNull(); // RE-AIMED (53): each in its part
     expect(readers.querySelector('.gv-readers__line').textContent).toBe('No picks yet.');
     expect(within(sheet).queryByRole('button', { name: /^React: / })).toBeNull();
     expect(within(readers).getByRole('button', { name: 'Sign in to add yours' })).toBeTruthy();

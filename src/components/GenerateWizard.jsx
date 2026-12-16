@@ -538,8 +538,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           />
 
           {/* ⛔ THE FOURTH REGENERATE WAS A DEAD CLICK (REVIEW-P F3, ODQ §934.24(c)).
-              After one generation and two rerolls the toolbar's "↻ Regenerate draft"
-              left the town unchanged, recorded `dailyCap` on the store, and rendered
+              After the day's allowance (since 2026-12-16 one forge without an account, CURES LOOK 3,
+              unit (27) a5) a press of the draft's forge again left the town unchanged, recorded `dailyCap` on the store, and rendered
               NOTHING — no role=alert anywhere on the page, the button still enabled.
               The dossier branch was the one generation surface with no notice at all.
               It is mounted HERE, under the sticky bar that carries the button and

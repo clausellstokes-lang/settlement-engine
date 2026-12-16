@@ -133,11 +133,12 @@ describe('THE SENTENCES THAT NAME THEM', () => {
     const tpl = en.hero.anonCap.unlockTpl;
     expect(tpl, 'the registry twin lost its interpolation').toContain('{sizes}');
     expect(/city and metropolis/.test(tpl), 'the registry twin still types the list').toBe(false);
-    // The anonymous set the `spent` line names is the SAME set the derivation subtracts,
-    // so the two halves of the same screen agree by construction.
+    // RE-AIMED BY CURES LOOK 3, unit (27) (the chair's words of 10:18 UTC on 2026-12-16): the spent line, "That’s all for
+    // today.", names no size at all, so it can claim none the visitor did not have, the anonymous one included.
+    expect(en.hero.anonCap.spent).toBe('That’s all for today.');
     for (const key of ANON_SIZES) {
-      expect(en.hero.anonCap.spent.toLowerCase(), `the spent line does not name ${key}`)
-        .toContain(SIZE_LABEL[key].toLowerCase());
+      expect(en.hero.anonCap.spent.toLowerCase(), `the spent line names ${key}`)
+        .not.toContain(SIZE_LABEL[key].toLowerCase());
     }
     // …and it names NOTHING an anonymous visitor did not have: Town only since 2026-10-30.
     // The headline twins render the same moment, so they are held to the same rule.

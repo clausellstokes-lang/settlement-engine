@@ -10,10 +10,9 @@
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import { MiniDossierCard } from '../../src/components/home/LandingArtifacts.jsx';
+import { MiniDossierCard, BAR_INK } from '../../src/components/home/LandingArtifacts.jsx';
 import { tl } from '../../src/copy/landing.js';
 import { fixture } from '../../src/components/home/landingFixture.js';
-import { SECOND } from '../../src/components/theme.js';
 
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(), Funnel: {}, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
@@ -36,6 +35,7 @@ describe('the brief\'s population is the kit\'s plain label', () => {
     expect(st.padding, 'no padding').toBe('');
     expect(st.textTransform).toBe('uppercase');
     expect(st.fontWeight).toBe('700');
-    expect(st.color, 'the secondary ink').toBe(asDrawn(SECOND));
+    // RE-AIMED by CURES LOOK 4 (h1)(b): the label stands on the miniature's dark name bar, in the bar's light ink (#E6DBC6).
+    expect(st.color, 'the bar\'s light ink').toBe(asDrawn(BAR_INK));
   });
 });

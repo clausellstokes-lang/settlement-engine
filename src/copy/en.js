@@ -72,38 +72,22 @@ export const en = Object.freeze({
     // draft is persisted device-locally while nobody is signed in, so a refresh or
     // a later visit in the same browser finds it (store/persistProjection.js). The
     // sibling `note` below carries the sign-in step, so this line does not have to.
-    ctaSubline: 'No account needed. Your draft stays in this browser.',
-    note:       'Every size opens when you sign in.',
+    // THE SCREEN'S WORDS RULED BY THE CHAIR ON THE OWNER'S QUESTION (CURES LOOK 3, unit (27), 10:18 UTC on 2026-12-16): the fresh
+    // line names the day's allowance ({n}, the counter's own cap of full forges, never typed; the noun from v2's two town forms); the
+    // note's {signin} is drawn as a link that opens the sign-in pop-up (HomeHero splits the sentence round it).
+    ctaSubline: 'No account needed: {n} {towns} a day, kept in this browser.',
+    note:       '{signin} to choose any size.',
+    noteSignin: 'Sign in',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
       headline:     'Forge a settlement',
       ctaTemplate:  'Forge a {tier}',
-      // ⛔ THE ANON ALLOWANCE IS TWO BUCKETS, NOT THREE INTERCHANGEABLE RUNS.
-      // lib/anonGenCounter.js splits it into DEFAULT_DAILY_FULL_CAP (1 full
-      // generation) + DEFAULT_DAILY_REROLL_CAP (2 rerolls of it), and
-      // DEFAULT_DAILY_CAP is only their SUM, kept for legacy call sites. The one
-      // line that rendered it said '{remaining} of {cap} free today', so a
-      // first-time visitor was told '3 of 3 free today' and then hit the wall
-      // after one settlement. Three states, three sentences, each counting down
-      // from the live counter; the at-cap copy (hero.anonCap.*) takes over when
-      // both buckets are spent.
-      //
-      // ⛔ BOTH NOUNS INFLECT, AND NEITHER COUNT IS SPELLED IN THE STRING. The
-      // first cut hardcoded the singular ('{full} free settlement today') and the
-      // reroll count ('plus 1 reroll'), so raising DEFAULT_DAILY_FULL_CAP to 2
-      // would have rendered "2 free settlement today" — a cap change silently
-      // producing broken copy on the funnel's hottest line. The registry has no
-      // plural helper (copy/index.js t() does {token} interpolation and nothing
-      // else), so the two nouns are two forms each, chosen by the caller and
-      // interpolated: the words stay in the registry where a translator can reach
-      // them, and no number is written into a sentence.
-      subline:          '{full} free {settlements} today, plus {rerolls} {rerollWord}',
-      sublineNoRerolls: '{full} free {settlements} today',
-      sublineRerolls:   'Forge again: {rerolls} left today',
-      settlementOne:    'settlement',
-      settlementMany:   'settlements',
-      rerollOne:        'reroll',
-      rerollMany:       'rerolls',
+      // ⛔ THE ALLOWANCE IS SAID BY THE COUNTER'S OWN CAP, NEVER TYPED. Since 2026-12-16 a visitor without an account forges
+      // one town a day (the owner; CURES LOOK 3, unit (27) a1 and a2): `hero.ctaSubline` names it with the counter's cap of
+      // full forges ({n}) and the town's two forms below, chosen by the caller, so a cap that moves never renders "2 town".
+      // The line that counted re-forges left (and its keys) went with the re-forges.
+      townOne:          'town',
+      townMany:         'towns',
     },
     // ── Anonymous cap framed as an unlock ───────────────────────────────
     // ⛔ THE UNLOCK NAMED SIZES THE READER ALREADY HAD, AND THEN TOO FEW. The first
@@ -127,7 +111,7 @@ export const en = Object.freeze({
     // template carries a {signin} placeholder where that bold span renders.
     anonCap: {
       signin:    'Sign in (free)',
-      spent:     'You’ve forged today’s free towns.',
+      spent:     'That’s all for today.',
       // ⛔ THE SIZES ARE INTERPOLATED, NEVER TYPED (the owner, 2026-09-19). This twin
       // said "city and metropolis" and so did the sentence that renders (HomeHero) —
       // both owed the reader a THORPE as well, since the anonymous sizes are the three
@@ -394,7 +378,7 @@ export const en = Object.freeze({
   refusals: {
     dailyCap: {
       rubric: 'Free settlements',
-      body:   'Today’s free settlements are spent. Sign in with a free account to keep forging and to reach {sizes}.',
+      body:   'That’s all for today. Sign in with a free account to keep forging and to reach {sizes}.',
     },
     // ⛔ "THIS ACCOUNT" WAS SAID TO A VISITOR WITH NO ACCOUNT (REVIEW-P F13). The
     // 2026-09-20 anonymous walk forked the Black Crag sample and was told "A City is
@@ -525,13 +509,6 @@ export const en = Object.freeze({
     authRequired: {
       rubric: 'Sign in to continue',
       body:   'The {page} page needs an account.',
-    },
-    // ⛔ A DEAD LINK LOOKED LIKE IT WORKED (REVIEW-P F11). The address is quoted back
-    // because it is the only fact the reader can act on: it tells them whether they
-    // mistyped it or whether the link they followed has rotted.
-    pageNotFound: {
-      rubric: 'No such page',
-      body:   'There is no page at {path}.',
     },
     // ── THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2; a block of its own, so it can
     // be struck whole). The engine service refuses an account that is not active with its own
@@ -677,7 +654,7 @@ export const en = Object.freeze({
           ],
         },
         cartographer: {
-          tagline:  'Forge a settlement, then run the region for years.',
+          tagline:  'For a DM running a region for years.',
           features: [
             'Advance time and the region runs for years',
             'Wars that resolve themselves: sieges, coalitions, conquest',
@@ -1004,6 +981,16 @@ export const en = Object.freeze({
     // What hiding does, said once on every screen where a share's eyes are set (the share veil's bar, the
     // fourteenth chair's record; adopted by the sixteenth chair, the owner's veto on wordings standing).
     hidingIsNotProtection: 'Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.',
+  },
+
+  // ── The page not found (NOT FOUND 1, units (n1) and (n2); the owner's word of 2026-12-16, which replaces the
+  //    small notice over Create). Set letter for letter by the twenty-first chair; the owner's to strike.
+  //    components/NotFoundPage.jsx: the title, the line, and its gold button's words for each of its doors. ──
+  notFound: {
+    title:     'Page not found',
+    body:      'The page you’re looking for can’t be found. Check the address and try again.',
+    toHome:    'Go to Home',
+    toGallery: 'Browse the Gallery',
   },
 
   // ── Narrative drift modal — RETIRED. Its consumer (NarrativeDriftModal,

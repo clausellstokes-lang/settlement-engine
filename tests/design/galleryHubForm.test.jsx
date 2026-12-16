@@ -26,7 +26,7 @@ import { en } from '../../src/copy/en.js';
 const mocks = vi.hoisted(() => ({
   galleryApi: { fetchPublicGallery: vi.fn(), toggleGalleryVote: vi.fn() },
   seo: { setGalleryHubMeta: vi.fn() },
-  nav: { navigate: vi.fn() },
+  nav: { navigate: vi.fn(), navigatePath: vi.fn() },
   storeState: { auth: null },
 }));
 vi.mock('../../src/lib/gallery.js', async (importOriginal) => ({ ...(await importOriginal()), ...mocks.galleryApi }));
@@ -104,9 +104,9 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
     failed.unmount();
 
     render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'lava_fields' }} />);
-    const none = screen.getByText('This collection does not exist.'); // RE-AIMED (STRICT D, D106)
-    expect(none.closest('.sg > .sg-sheet .sg-notice')).toBeTruthy();
-    expect(screen.getByText('Go to the Gallery').closest('.sg-notice')).toBeTruthy(); // RE-AIMED (STRICT D, D107)
+    const none = screen.getByRole('heading', { level: 1, name: 'Page not found' }); // RE-AIMED (NOT FOUND 1, n2): the site's page not found
+    expect(none.closest('.sg > .sg-sheet.sg-sheet--reading > .sg-head')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Browse the Gallery' }).closest('.sg-actions')).toBeTruthy(); // RE-AIMED (NOT FOUND 1, n2)
   });
 
   test('the hub\'s own file sets no size, colour or spacing inline, and mounts no old card', () => {

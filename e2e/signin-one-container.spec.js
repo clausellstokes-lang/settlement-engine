@@ -698,14 +698,14 @@ async function atCap(page) {
   await wireSession(page); await seedCap(page);
   await page.goto(CREATE_PAGE);
   const hero = page.getByLabel('Make a settlement');
-  await expect(hero.getByRole('button', { name: 'Create free account', exact: true }), 'the cap\'s offer stands').toBeVisible({ timeout: 15000 });
+  await expect(hero.getByRole('button', { name: 'Create account', exact: true }), 'the cap\'s offer stands').toBeVisible({ timeout: 15000 });
   return hero;
 }
 async function afterGeneration(page) {
   await wireSession(page);
   await page.goto(CREATE_PAGE);
   const hero = page.getByLabel('Make a settlement');
-  await hero.locator('[data-settlement-size="town"]').click();
+  // signed out, the title is the forge (CURES LOOK 3, unit (27)): no size to press first
   await hero.getByRole('button', { name: /^Forge|^Begin|town/i }).last().click();
   // THE SAVE IS A LINE IN THE BOX'S ACTIONS since DRAFT ACTIONS 7's S3 (X-4 point 2 (c)): signed out it reads "Save to Library", as
   // the signed-in save reads; at a phone the box is the docked row's "Actions" menu
@@ -734,10 +734,10 @@ async function headerSignInAfterClose(page) {
 }
 
 test.describe('SIGNIN 16 E-32 point 3: a button whose words promise a new account opens create account', () => {
-  test('"Create free account" at the cap, at 1440: the pop-up over Create in create account; after a close the header opens sign in', async ({ page }) => {
+  test('"Create account" at the cap, at 1440: the pop-up over Create in create account; after a close the header opens sign in', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const hero = await atCap(page);
-    await hero.getByRole('button', { name: 'Create free account', exact: true }).click();
+    await hero.getByRole('button', { name: 'Create account', exact: true }).click();
     await inForm(page, CREATE);
     await headerSignInAfterClose(page);
   });

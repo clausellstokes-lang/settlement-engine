@@ -42,7 +42,7 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
   const body = (
     <>
       <div className="sg-head">
-        <h2>Founding settlements</h2>
+        <h2>Sample settlements</h2>
       </div>
       {/* The refusal sits under the lead, above the cards the reader clicked, announced as well as shown. */}
       <RefusalNotice refusal={refusal} style={{ marginBottom: 'var(--space-6)' }} />
@@ -82,9 +82,9 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
   // stands in the page's one `.sg` root and its sheet), it has no sheet of paper of its own, and each town is a column
   // on the paper with no fill and no frame (`sg-fw-col`, src/styles/foundingWorldsCards.css). Any other mount keeps
   // its root, its sheet and its cards.
-  if (onPaper) return <section aria-label="Founding settlements" className="sg-fw-paper">{body}</section>;
+  if (onPaper) return <section aria-label="Sample settlements" className="sg-fw-paper">{body}</section>;
   return (
-    <section aria-label="Founding settlements" className="sg sg-fw">
+    <section aria-label="Sample settlements" className="sg sg-fw">
       <div className="sg-sheet sg-fw-sheet" style={{ background: CARD }}>
         {body}
       </div>

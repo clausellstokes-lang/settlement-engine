@@ -99,6 +99,7 @@ export const PAGE_BACKGROUNDS = Object.freeze({
   'about-what-this-is': 'about',
   'about-guide':      'about',
   howto:              'about',      // retired pre-split About page (redirects)
+  'not-found':        'about',      // the page not found stands on About's painting (NOT FOUND 1, unit (n1))
   gallery:            'gallery',
   pricing:            'pricing',
   account:            'account',
@@ -135,6 +136,7 @@ export const CLEAN_VIEWS = Object.freeze(new Set([
   'about-what-this-is',  // About — What this Is
   'about-guide',         // About — Practical Guide
   'howto',        // retired pre-split About page (one pre-redirect frame)
+  'not-found',    // the page not found, on About's painting (NOT FOUND 1, unit (n1))
   'terms',        // legal — flat reading surfaces
   'privacy',
   'refunds',
@@ -159,6 +161,7 @@ export const SCRIM_PROFILES = Object.freeze({
   'about-what-this-is': 'calm',   // about.jpg — light calm region
   'about-guide':        'calm',
   howto:       'calm',   // about.jpg       — light calm region
+  'not-found': 'calm',   // about.jpg, as About (NOT FOUND 1, unit (n1))
   terms:       'calm',   // legal pages share the About painting family
   privacy:     'calm',
   refunds:     'calm',
@@ -174,8 +177,9 @@ export const SCRIM_PROFILES = Object.freeze({
  * WASH_NAMES is the ONE list of outline names: scripts/generate-wash-outlines.mjs writes
  * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
  * A page lane adds its own name here with its page, then runs the generator.
+ * `home` is no view's ground: Home's lower part lays each cream scene on one sheet of paper cut by it (CURES LOOK 4, (h1)(a)).
  */
-export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'dossier', 'pricing', 'compendium', 'gallery', 'library', 'account']);
+export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'dossier', 'pricing', 'compendium', 'gallery', 'library', 'account', 'home']);
 
 /** The widths of a sheet: the grammar's reading 666 px box and working 1040 px box, and `dossier`, a settlement's page,
  *  whose paper is the dossier's own and whose box is its host's (styles/siteWash.css, section 6). */
@@ -203,6 +207,8 @@ export const VIEW_GROUNDS = Object.freeze({
   // house's paper over its painting, as its sister roll stands, under that roll's outline (no new outline generated).
   founders: Object.freeze({ wash: 'first-hundred', width: 'reading' }),
   'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }),
+  // The page not found (NOT FOUND 1, unit (n1)): About's paper outline at the reading width.
+  'not-found': Object.freeze({ wash: 'about', width: 'reading' }),
   roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }),
   'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }),
   // Create's pages, BY THEIR PAGES (site-ground STATE, "HOW A VIEW LISTS ITS PAGES" item 7): the two forms, `basic`

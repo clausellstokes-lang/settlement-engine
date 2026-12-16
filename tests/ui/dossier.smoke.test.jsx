@@ -297,3 +297,46 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
     expect(none.textContent).toBe('Nothing in this dossier matches "tithe ledger".');
   });
 });
+
+/**
+ * A SHARED PAGE SHOWS NO "NOTES" (GALLERY VISITOR 1; the twenty-first chair's order of 09:35 UTC on 2026-12-16): on a shared page
+ * (read only, no save: the Gallery's page and the private link's alike) the "Notes" tab is not shown; "Chronicle" stands in its
+ * place only while the chronicle has entries, holding what the Chronicle shows; the owner's own page keeps "Notes".
+ */
+describe('a shared page: no "Notes"; "Chronicle" only with entries', () => {
+  afterEach(cleanup);
+  const TOWN = { id: 's-shared', name: 'Ashford', tier: 'town', population: 900, npcs: [], institutions: [] };
+  const ENTRY = { id: 'evt-1', appliedAt: '2026-02-03T00:00:00Z', narrativeSummary: 'A tremor damaged the granary.', event: { id: 'evt-1', type: 'natural_disaster', cause: 'world_event' } };
+  const groupsOf = (container) => [...container.querySelectorAll('[role="tablist"][aria-label="Dossier sections"] [role="tab"]')].map((t) => t.textContent);
+
+  test('a shared page with no chronicle: neither "Notes" nor "Chronicle"', async () => {
+    const { default: OutputContainer } = await import('../../src/components/OutputContainer.jsx');
+    for (const playerView of [true, false]) {
+      const { container, findByRole } = render(<OutputContainer settlement={TOWN} readOnly playerView={playerView} publicChronicle={[]} />);
+      await findByRole('searchbox', { name: 'Search this dossier' }, { timeout: 15000 });
+      const groups = groupsOf(container);
+      expect(groups.slice(0, 3)).toEqual(['Summary', 'Systems', 'World']);
+      expect(groups).not.toContain('Notes'); // anchored: the strip's first three are asserted on the line above
+      expect(groups).not.toContain('Chronicle'); // anchored: the strip's first three are asserted above
+      cleanup();
+    }
+  });
+
+  test('a shared page with a chronicle: "Chronicle" in Notes\' place, holding the Chronicle', async () => {
+    const { default: OutputContainer } = await import('../../src/components/OutputContainer.jsx');
+    const { container, findByRole } = render(<OutputContainer settlement={TOWN} readOnly playerView publicChronicle={[ENTRY]} />);
+    await findByRole('searchbox', { name: 'Search this dossier' }, { timeout: 15000 });
+    expect(groupsOf(container)).toEqual(['Summary', 'Systems', 'World', 'Chronicle']);
+    fireEvent.click(container.querySelector('#sf-group-chronicle'));
+    await waitFor(() => expect(container.querySelector('#sf-panel-chronicle')).toBeTruthy());
+    expect(container.querySelector('#sf-panel-chronicle').textContent).toContain('A tremor damaged the granary.');
+  });
+
+  test('the owner\'s own page keeps "Notes"', async () => {
+    const { default: OutputContainer } = await import('../../src/components/OutputContainer.jsx');
+    const { container, findByRole } = render(<OutputContainer settlement={TOWN} readOnly saveId="save-1" />);
+    await findByRole('searchbox', { name: 'Search this dossier' }, { timeout: 15000 });
+    expect(groupsOf(container)).toContain('Notes');
+    expect(groupsOf(container)).not.toContain('Chronicle'); // anchored: "Notes" is asserted present on the line above
+  });
+});
