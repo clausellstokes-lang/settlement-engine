@@ -15,9 +15,9 @@ such row marked "source". Kinds: COMMON point 15 with T-48 point 2 (b): LABEL, A
 or NONE (selling, whose homes are the landing and this page). Reasons cite START-STRICT-PASS by section (C 7 the first
 test, C 8 the second, C 9, D, E 12) and the chair's file by entry (T-48 3 (a) to (l); T-49 3 to 7; one list = T-49 4).
 
-THE COUNT (part one), AS BUILT: 217 rows, 216 lines and one pointer (row 179). KEPT 92 (of which 5 are another's
+THE COUNT (part one), AS BUILT: 217 rows, 216 lines and one pointer (row 179). KEPT 93 (of which 5 are another's
 keys, drafted for their owner and not built: rows 18, 22, 34, 40, 41; 5 are unreached: rows 47 to 51; 2 are another's
-file: rows 178, 217); REWRITTEN 35 (row 61 by the chair's ruling of 04:12 UTC); GONE 4; HELD 85 (each drafted and built only on the chair's ruling of that line by
+file: rows 178, 217); REWRITTEN 34 (row 61 by the chair's ruling of 04:12 UTC); GONE 4; HELD 85 (each drafted and built only on the chair's ruling of that line by
 name; row 165 is RULED ALREADY (T-49 7 (b)) and built; rows 5 and 20 are LEFT TO THE OWNER by N-96 point 6 and N-105
 point 6 (d); rows 209 to 216 are another's file). AS PUSHED FIRST at `99025a55d`: kept 91, rewritten 35, gone 7, held
 83; the moves since are the second pen's (part five) and rows 5, 20 (found held while moving their pins).
@@ -76,7 +76,7 @@ full-page capture).
 | 36 | Cartographer's column line, flag on | NONE (selling) | "The living pantheon: deities contest converts and rise" | KEPT | (the same) | Tested: "contest" is the exact verb (gods compete, some lose); the theme stays (C 10) |
 | 37 | Cartographer's column line, flag on | LABEL | "Campaigns" | KEPT | (the same) | The name of the thing, read alone |
 | 38 | Cartographer's column line, flag on | NONE (selling) | "A chronicle that writes itself" | KEPT | (the same) | Tested: the Chronicle is the theme's word (C 10); every word carries the claim |
-| 39 | Cartographer's column line, flag on and off (`variant…features[6]`, `tiers…features[4]`) | NONE (selling) | "Import settlements from the Gallery" | REWRITTEN | "Copy settlements from the Gallery" | One list (f): "Copy" brings a settlement into the Library |
+| 39 | Cartographer's column line, flag on and off (`variant…features[6]`, `tiers…features[4]`) | NONE (selling) | "Import settlements from the Gallery" | KEPT | (the same) | RULED BY THE CHAIR at 05:11 UTC on 2026-12-16: "Import" is the owner's word for taking a Gallery settlement (his order of 2026-12-15; the visitor's page, the Gallery's map and campaign presses); built as "Copy" at `448845b6b` and put back |
 | 40 | Cartographer's column, flag off (`tiers.cartographer.features[1]`) | NONE (selling) | "Campaigns: link settlements into one living world" | KEPT (another's key) | DRAFT for its owner: "Campaigns: link settlements into one Realm" | The teaser prints it; "world" is out (one list (b)) |
 | 41 | Cartographer's column, flag off (`tiers.cartographer.features[2]`) | NONE (selling) | "The self-ending war layer + the living pantheon" | KEPT (another's key) | DRAFT for its owner: "Wars that resolve themselves, and a living pantheon" | The teaser prints it; "layer" and "+" |
 | 42 | Marks beside rows 35, 36, 38 (and 40, 41 flag off) | STATE | "Under development" | KEPT | (the same) | The doors (COMMON 10) |
@@ -343,7 +343,7 @@ lanes'), and CURES LOOK 2 holds THE WORDS' FLOOR across the site (seating (iii))
 |---|---|---|
 | W1 said twice | NOT MET | CURED where not held: rows 17, 43 to 46, 100, 118, 93; rows 5 and 20 HELD for the owner. The money doubles (expiry, the task price, the discount, the refund) are HELD with their drafts keeping each once (rows 107, 119, 122, 139, 149, 151, 153) |
 | W2 filler | PARTLY | CURED: rows 3, 141. HELD: "Pay for the thing, own the thing." (102). "The price is the price." is not printed on this base |
-| W5 one word | NOT MET | CURED: rows 12, 13, 26, 39, 58, 62, 67, 70, 72, 91, 146. "Generate any size" is no longer printed; "Generate" stays only in rows 5 and 20, HELD for the owner |
+| W5 one word | NOT MET | CURED: rows 12, 13, 26, 58, 62, 67, 70, 72, 91, 146. "Generate any size" is no longer printed; "Generate" stays only in rows 5 and 20, HELD for the owner |
 | W6 machinery | PARTLY | CURED: rows 12, 31, 35, 53, 72. HELD: rows 7, 120, 122, 140, 153 |
 | W8 unprovable claim | PARTLY | HELD for the owner: rows 5, 20 |
 | W9 not needed now | PARTLY | CURED: row 93. HELD: row 7 |

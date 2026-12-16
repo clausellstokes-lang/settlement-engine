@@ -121,7 +121,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(tierByName('Cartographer').body).toBe('Unlimited saved settlements and exports. Copy from the Gallery. The Realm:');
     expect(listed('cartographer')).toMatch(/unlimited saves/);
     expect(listed('cartographer')).toMatch(/unlimited pdf and json export/);
-    expect(listed('cartographer')).toMatch(/copy settlements from the gallery/);
+    expect(listed('cartographer')).toMatch(/import settlements from the gallery/);
     const { pricingPage } = await import('../../src/copy/pricingPage.js');
     const surveyor = Object.values(pricingPage.band2.surveyor).join(' | ');
     expect(tierByName('Surveyor').body).toBe('AI tasks, paid by the credit, with Cartographer. Bring your own key.');

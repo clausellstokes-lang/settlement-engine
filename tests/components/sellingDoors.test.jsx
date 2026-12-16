@@ -82,7 +82,7 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
     expect(markedLines()).toEqual([
       'The self-ending war layer + the living pantheon',
     ]);
-    expect(screen.getByText('Copy settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
+    expect(screen.getByText('Import settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
     cleanup();
     render(<Plan simulationVariant />);
     expect(markedLines()).toEqual([

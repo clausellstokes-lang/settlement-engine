@@ -1,4 +1,4 @@
-STRICT B 1 <the build and row 61 pushed; the close line sent> | lane `lane/strict-b-2026-12-16`, made at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (THE THIRD MERGE, the tip of `lane/fifth-join-2026-12-13`).
+STRICT B 1 <the build accepted by the chair; row 39 put back and pushed> | lane `lane/strict-b-2026-12-16`, made at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (THE THIRD MERGE, the tip of `lane/fifth-join-2026-12-13`).
 
 # STRICT B 1: STATE
 
@@ -72,6 +72,13 @@ visually hidden span. The site's own missing mark (`EMPTY_VALUE`) is a long dash
 "30"]` with the hyphen hidden and the words spoken (red on the cure, green with the move). The 22 files that name the
 cell or the page's styles: green but the kill list's four ceilings, the base's own figures (45, 51, 125, 138).
 Rows 5 and 20 HELD: agreed by the same order.
+
+## UNIT 4: THE CHAIR'S READ (05:11 UTC on 2026-12-16): THE BUILD ACCEPTED, ROW 39 SENT BACK
+
+Row 39 returns to "Import settlements from the Gallery" in both lists (`pricing.tiers.cartographer.features[4]`,
+`pricing.variant.tiers.cartographer.features[6]`): the owner's word for taking a Gallery settlement. Its pins return
+with it: `tests/components/sellingDoors.test.jsx` (the unmarked line) and `tests/copy/landingClaimsParity.test.js`
+(the plans' list). The held rows stay held; the reds go TO FIX AFTERWARDS.
 
 ## SIGNED BY THE SEAT (N-96)
 

@@ -601,7 +601,7 @@ export const en = Object.freeze({
           'Campaigns: link settlements into one living world',
           'The self-ending war layer + the living pantheon',
           'Custom content',
-          'Copy settlements from the Gallery',
+          'Import settlements from the Gallery',
           'Unlimited saves',
           'Unlimited PDF and JSON export of every settlement',
           '30 narrative credits every month, then pay-per-use packs',
@@ -689,7 +689,7 @@ export const en = Object.freeze({
             'Campaigns',
             'A chronicle that writes itself',
             'Custom content',
-            'Copy settlements from the Gallery',
+            'Import settlements from the Gallery',
             'Unlimited saves',   // secondary bullet — storage stays
             'Unlimited PDF and JSON export of every settlement',
             '30 narrative credits every month, then pay-per-use packs',
