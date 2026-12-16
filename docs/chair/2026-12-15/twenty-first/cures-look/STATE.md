@@ -519,8 +519,8 @@ first (a scratch worktree at `d854a3c7`).
 
 | unit | what | state |
 |---|---|---|
-| (37) | the chosen sub tab the kit's black blot; the main row's three-sided box back, evenly spaced at a phone; `.lk-edit-tab` the same blot | BUILT (this push) |
-| 2c | the privacy block's notes to 14 px, size only | not begun |
+| (37) | the chosen sub tab the kit's black blot; the main row's three-sided box back, evenly spaced at a phone; `.lk-edit-tab` the same blot | BUILT `a040fc65f1cf0d464de1488d72f2f20130866fa1` |
+| 2c | the privacy block's notes to 14 px, size only | BUILT (this push) |
 | (42) | the bookmark's "Jump to" list: whole lines only, its foot fading when more lies below | not begun (measure first) |
 
 ## UNIT (37)
@@ -560,6 +560,20 @@ RAN BY NAME, the 28 files that read these sheets or the tabs' classes (`organicI
 `lookPanelsFoldMarks` 1, `galleryFoldMark` 1, `organicSamples` 1, `verbLineTarget` 1). No pin of the old underline existed: none
 re-aimed.
 
+## UNIT 2c
+
+`src/components/PrivacySettings.jsx`: the block's four 11 px lines at the desk (its opening note, each switch's description, the
+Do Not Track note, the sync notice), set by `proseFontSize(FS.xs, mobile)` (11 at the desk, 14 at a phone), now stand at
+`NOTE_SIZE`, the prose floor `PHONE_PROSE_FLOOR` (14), at both widths; the hook that read the phone in the section's own body is
+gone with its last reader (the rows keep theirs). Every word, the switches, their order and their behaviour unchanged; the row's
+`note` line (never passed today) keeps its chrome size. MEASURED on the Account's Data section (the mock) at 1440 and 390: the
+five notes 14 px, the titles 12 px as before, no page wider than its window. Pictures: `pictures/2c-privacy-1440.png`,
+`pictures/2c-privacy-390.png`. RAN BY NAME, the 12 files naming the block or its floors (`privacySettings`,
+`privacyDefaultWordsContract`, `privacyPolicyParity`, `accountDataPrivacySection`, `accountW4d`, `accountPage.smoke`,
+`lookSiteAccount`, `consent`, `wordsBuildC.pins`, `appVoice.walker`, `phoneChromeFloor.census`, `publicChromeFloor.census`): 321
+of 324; the 3 red `phoneChromeFloor.census`'s, red on the base case for case, none naming this file. eslint clean.
+SEEN, NOT CHANGED: each switch's title (12 px, bold, a label at its floor) now stands smaller than its description beneath it.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 3)
 
 1. (37) The phone's main row: `flex: 1 1 auto` (each box its word plus an equal share of the room left), so the words stand evenly
@@ -588,7 +602,7 @@ re-aimed.
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2a. CURES LOOK 3 (seated at `d854a3c7`): (37) BUILT (see its section). NEXT: 2c (the privacy notes, size only), then (42) (the
+2a. CURES LOOK 3 (seated at `d854a3c7`): (37) BUILT, 2c BUILT (see their sections). NEXT: (42) (the
    bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
    MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
    say so and build nothing; else the list's visible height holds whole lines only and its foot fades into the paper when more lies
