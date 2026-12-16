@@ -528,7 +528,7 @@ first (a scratch worktree at `d854a3c7`).
 | notes | (the chair's order of 09:33 UTC) the notes grow with the paper; their limits and counters | BUILT `2636744d60a283b0bf5f832ec7a49d5b99896228` (accepted 09:57 UTC for the ninth merge, both choices standing) |
 | (27) | (the chair's orders of 10:09 and 10:10 UTC, BUILD) Create's first screen signed out: the title the one gold button; no size, no "Forge a town" | BUILT `fa3b4845b04a561f340a39288f54065d40452319` |
 | (27) words | (the chair's words of 10:18 UTC, w1 to w6; w7 a report) | BUILT `6c4ca7d70966f6de0765c8bd5d084dd0aa9bf0db` (accepted 11:05 UTC) |
-| (27) w9 to w12, a1 to a5 | (the chair's words of 11:05, 11:06 and 11:19 UTC; the STOP of 11:40 ruled at 11:46) | BUILT (this push) |
+| (27) w9 to w12, a1 to a5 | (the chair's words of 11:05, 11:06 and 11:19 UTC; the STOP of 11:40 ruled at 11:46) | BUILT `ff0613f421610ad1248a59b9a5f06a4f68353b4b` (accepted 12:07 UTC); its refusal pictures retaken (this push) |
 | (37)(g) | (the chair's order of 05:19 UTC) after (37) no sub tab shows the hover sign on a dark ground; a launch-ground tab shows it in its own light ink | BUILT `904b1d8753284e87c12fd54fd900d4e30c3a10ee` |
 
 ## UNIT (37)
@@ -839,7 +839,8 @@ MEASURED in the e2e mode at 1440 and 390: fresh, the line above; the cap's block
 forge the draft's Actions read "Save to Library | Buy this dossier | How it was made | Sign in to forge again | Start over"; the bar
 "Town · population 550" (new) against "TOWN · POP. 2,193" (old, the base). Pictures: `pictures/u27w-fresh-1440.png`, `-390`,
 `u27w-cap-1440.png`, `-390`, `u27w-draftactions-1440.png`, `-390`, `u27w-bar-new-1440.png`, `-390`, `u27w-bar-old-1440.png`, `-390`,
-`u27w-refusal-1440.png`, `-390` (the refusal's words, taken before a1 by a seeded counter).
+`u27w-refusal-1440.png`, `-390` (RETAKEN at 12:1x UTC from the tip `ff0613f42`, by the chair's check of 12:07: the draft's bar reads "Town · population 422" over the refusal; the first pictures were taken before (w12) was built. The road: a draft open with "Forge again" (a new day) while another tab spends the day's forge; the press reaches the gate, which refuses).
+THE CHAIR'S CHECK OF 12:07 UTC, (2): `samples/look/registry.jsx` (the draft face's "Pop. {n}") and `samples/look/LookOverview.jsx` ("pop.") are the look's proving samples alone: no live module imports them (the app's one entry, `index.html`, loads nothing of `organic/samples/`; OutputContainer.jsx names them in a comment only); they are read by tests and the docs' tools. NOT CHANGED.
 PINS MOVED WITH THEIR LINES (signed by the seat): `anonGenCounter` (5 cases: the defaults 1 and 0; the bucket mechanics held with an
 explicit re-forge cap of 2 and a combined cap of 3), `homeHeroAnonGauge` (the free line's cases: "1 town a day"; the re-forge and
 (w8) cases gone with their line; the cap case: the bold link, the note absent), `homeHeroPricingLink` (the line's words),
