@@ -253,6 +253,18 @@ in step; measured after the merge), FIRST PAINT 2's named cut (the region's code
 boot path) for the owner's list; the render-blocking CSS 22,742 against 19,800; `tests/build/washOutlines.test.js` "phone:
 the noise is stitched..." red on the merged tree (the third merge's, not this seat's); `createFirstScreen.guards` 12 red.
 
+## THE CHAIR'S UNITS OF 04:03 UTC ON 2026-12-16 (CURES REDS 2): (1) the phone's wash-outline red; (2) the render-blocking CSS
+under its budget, by moving rules out of the first paint; (3) the fourth merge when its sha comes, its reds outside the
+security folder cured or listed; (4) after CURES LOOK B 1's (26) and (36) join, the 12 reds of `createFirstScreen.guards`.
+
+### (1) THE PHONE'S WASH-OUTLINE RED. BUILT
+
+`tests/build/washOutlines.test.js` "phone: the noise is stitched...": the generator (`scripts/generate-wash-outlines.mjs`)
+gives the phone the desk's wandering foot since CURES LOOK 1 unit (9) (`86830e160`, the chair's X-8 point 6 (9), in the
+third merge): the phone's paper's sides begin `above` (9) rows higher and its core is cut from the image's first row, as the
+desk's. The case still computed the phone by the old drawing (the noise 586 tall, the cut from row 117). RE-AIMED to the
+generator's recipe on both faces (the noise 595 tall, the cut from row 0); the generator's own `--check` green; 55 of 55.
+
 ## UNIT 7: THE SECOND MERGE'S OWN LIST. BUILT (nothing to change) (CURES REDS 2)
 
 - THE HERO'S SECOND BUTTON: no test or browser case pins it (every spec and test searched by its names); `homeLanding`
