@@ -4,7 +4,7 @@ import { supabase } from '../../lib/supabase.js';
 import {
   addGalleryComment, deleteGalleryComment, fetchGalleryComments, } from '../../lib/gallery.js';
 import {
-  BODY, BORDER, CARD, CARD_ALT, FS, INK, MUTED, RED, RED_BG, SP, sans, serif_ } from '../theme.js';
+  BODY, BORDER, CARD, CARD_ALT, FS, INK, MUTED, RED, RED_BG, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { checkCivility } from '../../lib/civility.js';
 import { t } from '../../copy/index.js';
@@ -12,17 +12,17 @@ import DeleteConfirmation from '../DeleteConfirmation.jsx';
 import { formatDate, REPORT_REASON_OPTIONS } from './galleryUtils.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { ActionLine } from '../organic/ActionLine.jsx';
+import './galleryVisit.css';
 
 /**
- * CommentActions — the single per-comment overflow (kebab ⋮) menu that folds the
- * Report affordance (any signed-in reader) and the author's own Delete into one
- * consistent control (owner UI spec, Amendment 2a). E-I keyboard rules: the
- * trigger is a real button with an accessible name + aria-haspopup/expanded;
- * Escape and outside-click close it; the items are keyboard-reachable buttons.
+ * CommentActions: AT EACH COMMENT'S END (GALLERY VISITOR 1; the twenty-first chair's X-5 point 2 (a)), "Report" as a line, and
+ * the author's own "Delete" beside it; no menu. "Report" opens the same small form as before (its reason, its notes, "Send
+ * report"); for a signed-out reader its press opens the sign-in pop-up that exists (the owner's rule for an action that needs an
+ * account). E-I keyboard rules hold: each is a real button with its name; Escape closes the form.
  */
-function CommentActions({ comment, canReport, onDelete, onReport }) {
+function CommentActions({ comment, canReport, onDelete, onReport, onSignIn }) {
   const mobile = useIsMobile();
-  const [open, setOpen] = useState(false);
   const [reporting, setReporting] = useState(false);
   const [reason, setReason] = useState('unsafe_content');
   const [body, setBody] = useState('');
@@ -32,16 +32,13 @@ function CommentActions({ comment, canReport, onDelete, onReport }) {
   const reasonId = useId();
 
   useEffect(() => {
-    if (!open) return undefined;
-    const onDoc = (e) => { if (rootRef.current && !rootRef.current.contains(e.target)) setOpen(false); };
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
-    document.addEventListener('mousedown', onDoc);
+    if (!reporting) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setReporting(false); };
     document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('mousedown', onDoc); document.removeEventListener('keydown', onKey); };
-  }, [open]);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [reporting]);
 
-  if (!canReport && !comment.canDelete) return null;
-
+  if (!canReport && !onSignIn && !comment.canDelete) return null;
   const field = { border: `1px solid ${BORDER}`, background: CARD_ALT, color: INK, fontFamily: sans, fontSize: FS.sm, padding: '6px 8px' };
 
   const submitReport = async (e) => {
@@ -54,38 +51,9 @@ function CommentActions({ comment, canReport, onDelete, onReport }) {
   };
 
   return (
-    <div ref={rootRef} style={{ marginLeft: 'auto', position: 'relative' }}>
-      {/* Glyph trigger (no lucide import — a new eager icon would breach the
-          razor-thin first-paint closure budget). Button keeps a11y + focus ring. */}
-      <Button
-        variant="ghost"
-        size="sm"
-        aria-label="Comment options"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        onClick={() => { setOpen(o => !o); setReporting(false); }}
-        style={{ minHeight: 44, minWidth: 44, color: MUTED, fontSize: FS.lg, lineHeight: 1, padding: 0 }}
-      >
-        <span aria-hidden="true">⋮</span>
-      </Button>
-      {open && (
-        <div role="menu" aria-label="Comment options" style={{ position: 'absolute', right: 0, top: '100%', zIndex: 5, background: CARD, border: `1px solid ${BORDER}`, minWidth: 150, display: 'grid' }}>
-          {canReport && (
-            <Button variant="ghost" size="sm" role="menuitem" fullWidth
-              style={{ justifyContent: 'flex-start' }}
-              onClick={() => { setOpen(false); setReporting(true); }}>
-              Report
-            </Button>
-          )}
-          {comment.canDelete && (
-            <Button variant="ghost" size="sm" role="menuitem" fullWidth
-              style={{ justifyContent: 'flex-start', color: RED }}
-              onClick={() => { setOpen(false); onDelete(comment.id); }}>
-              Delete
-            </Button>
-          )}
-        </div>
-      )}
+    <div ref={rootRef} className="gv-comment__acts">
+      {(canReport || onSignIn) && <ActionLine words="Report" onClick={() => (canReport ? setReporting((r) => !r) : onSignIn())} aria-expanded={canReport ? reporting : undefined} />}
+      {comment.canDelete && <ActionLine words="Delete" className="gv-comment__delete" onClick={() => { setReporting(false); onDelete(comment.id); }} />}
       {reporting && (
         <form onSubmit={submitReport} style={{ position: 'absolute', right: 0, top: '100%', zIndex: 6, background: CARD, border: `1px solid ${BORDER}`, padding: SP.sm, width: 260, display: 'grid', gap: SP.sm }}>
           {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
@@ -106,8 +74,17 @@ function CommentActions({ comment, canReport, onDelete, onReport }) {
   );
 }
 
-export default function GalleryComments({ dossier, auth, onCountChange }) {
+/**
+ * THE COMMENTS ON THE PAPER (GALLERY VISITOR 1; the owner's words of 2026-12-15, "comments have no text box, they are just on the
+ * paper" and "if they are not signed in, there should be a sign in to comment next to the section title"; X-5 point 2 (a)): no box
+ * round the list or round a comment, a hairline between two comments; signed out, "Sign in to comment" beside the title opens the
+ * sign-in pop-up that exists; signed in, one ruled line to write on and "Post comment". `id` is the section's address (the box's
+ * last "Jump to" entry points at it); `onSignIn` is the host's press that opens the sign-in pop-up. What a comment prints is what it
+ * printed.
+ */
+export default function GalleryComments({ dossier, auth, onCountChange, id = undefined, onSignIn = null }) {
   const mobile = useIsMobile();
+  const signIn = () => onSignIn?.();
   const dossierId = dossier?.id || null;
   const [comments, setComments] = useState([]);
   const [commentText, setCommentText] = useState('');
@@ -204,36 +181,22 @@ export default function GalleryComments({ dossier, auth, onCountChange }) {
   }, []);
 
   return (
-    <section style={{ display: 'grid', gap: SP.md }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <h2 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.xl, fontWeight: 700 }}>
-          Comments
-        </h2>
-        <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850 }}>
-          {comments.length}
-        </span>
+    <section id={id} className="gv-comments" aria-labelledby={id ? `${id}-title` : undefined}>
+      <div className="gv-comments__head">
+        <h2 id={id ? `${id}-title` : undefined} className="gv-comments__title">Comments</h2>
+        <span className="gv-comments__count">{comments.length}</span>
+        {!auth?.user && onSignIn && <ActionLine words="Sign in to comment" onClick={signIn} />}
       </div>
-      {auth?.user ? (
-        <div style={{ display: 'grid', gap: 8 }}>
+      {auth?.user && (
+        <div className="gv-comments__write">
           <textarea
+            className="gv-comments__line"
             value={commentText}
             onChange={event => setCommentText(event.target.value)}
-            rows={4}
+            rows={1}
             maxLength={2000}
             placeholder="Add a public comment"
             aria-label="Add a public comment"
-            style={{
-              width: '100%',
-              boxSizing: 'border-box',
-              resize: 'vertical',
-              border: `1px solid ${BORDER}`,
-              background: CARD,
-              color: INK,
-              fontFamily: sans,
-              fontSize: FS.sm,
-              lineHeight: 1.5,
-              padding: SP.sm,
-            }}
           />
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <Button
@@ -249,10 +212,6 @@ export default function GalleryComments({ dossier, auth, onCountChange }) {
               {commentText.length}/2000
             </span>
           </div>
-        </div>
-      ) : (
-        <div style={{ border: `1px dashed ${BORDER}`, padding: SP.md, color: BODY, fontFamily: sans, fontSize: FS.sm, background: CARD_ALT }}>
-          Sign in to comment.
         </div>
       )}
       {(error || loadError) && (
@@ -276,53 +235,58 @@ export default function GalleryComments({ dossier, auth, onCountChange }) {
           Loading comments…
         </div>
       )}
-      <div style={{ display: 'grid', gap: 8 }}>
-        {!commentsLoading && !loadError && (comments.length === 0 ? (
-          <div style={{ border: `1px dashed ${BORDER}`, padding: SP.md, color: BODY, fontFamily: sans, fontSize: FS.sm, background: CARD_ALT }}>
-            No comments yet.
-          </div>
-        ) : comments.map(comment => (comment.moderated ? (
-          // Moderation TOMBSTONE (172): stays in place; the original body + author
-          // never reach the client. Distinct from an author delete (which is hidden).
-          <article key={comment.id} aria-label="Removed comment" style={{ border: `1px dashed ${BORDER}`, background: CARD_ALT, padding: SP.md }}>
-            <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm, fontStyle: 'italic' }}>
-              This comment was removed by moderation.
-            </p>
-          </article>
-        ) : (
-          <article key={comment.id} style={{ border: `1px solid ${BORDER}`, background: CARD, padding: SP.md, display: 'grid', gap: 6 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
-                {comment.authorLabel}
-              </span>
-              {/* Date is read-content (a reader parses it), so BODY (AA), not the
-                  chrome-only MUTED; de-emphasized by weight, not a sub-AA hue. */}
-              <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600 }}>
-                {formatDate(comment.createdAt)}
-              </span>
-              {confirmingId !== comment.id && (
-                <CommentActions
-                  comment={comment}
-                  canReport={!!auth?.user}
-                  onDelete={setConfirmingId}
-                  onReport={reportComment}
-                />
-              )}
-            </div>
-            <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
-              {comment.body}
-            </p>
-            {comment.canDelete && confirmingId === comment.id && (
-              <DeleteConfirmation
-                entityName="this comment"
-                details="This permanently removes the comment from the public discussion."
-                onConfirm={() => remove(comment.id)}
-                onCancel={() => setConfirmingId(null)}
-              />
-            )}
-          </article>
-        ))))}
-      </div>
+      {!commentsLoading && !loadError && (comments.length === 0 ? (
+        <p className="gv-comments__empty">No comments yet.</p>
+      ) : (
+        <ol className="gv-comments__list">
+          {comments.map(comment => (comment.moderated ? (
+            // Moderation TOMBSTONE (172): stays in place; the original body + author
+            // never reach the client. Distinct from an author delete (which is hidden).
+            <li key={comment.id} className="gv-comment">
+              <article aria-label="Removed comment">
+                <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm, fontStyle: 'italic' }}>
+                  This comment was removed by moderation.
+                </p>
+              </article>
+            </li>
+          ) : (
+            <li key={comment.id} className="gv-comment">
+              <article style={{ display: 'grid', gap: 6 }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+                  <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
+                    {comment.authorLabel}
+                  </span>
+                  {/* Date is read-content (a reader parses it), so BODY (AA), not the
+                      chrome-only MUTED; de-emphasized by weight, not a sub-AA hue. */}
+                  <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600 }}>
+                    {formatDate(comment.createdAt)}
+                  </span>
+                </div>
+                <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
+                  {comment.body}
+                </p>
+                {confirmingId !== comment.id && (
+                  <CommentActions
+                    comment={comment}
+                    canReport={!!auth?.user}
+                    onDelete={setConfirmingId}
+                    onReport={reportComment}
+                    onSignIn={signIn}
+                  />
+                )}
+                {comment.canDelete && confirmingId === comment.id && (
+                  <DeleteConfirmation
+                    entityName="this comment"
+                    details="This permanently removes the comment from the public discussion."
+                    onConfirm={() => remove(comment.id)}
+                    onCancel={() => setConfirmingId(null)}
+                  />
+                )}
+              </article>
+            </li>
+          )))}
+        </ol>
+      ))}
     </section>
   );
 }

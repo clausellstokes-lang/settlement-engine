@@ -39,11 +39,15 @@ import './dossierBar.css';
  * narrative's state where no choice of view is drawn, and the count of hand edits where there are any; and (T-51 point 1 (i); DRAFT
  * ACTIONS 5) the phase's status chip, the chip alone, handed whole by the host as `chip`. The progress of a narration and
  * edit mode's paid verbs are the rail's, never the bar's (E-70 point 4 (b) (iii)): it draws neither.
+ * A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1; X-5 point 2 (b), point 3): its host hands `visit`, the listing's own facts the
+ * card over the dossier printed before the card went: `name` (the listing's title, printed in place of the town's name), `facts`
+ * (words after the bar's own, such as the living world's figure) and `end` (the day it was shared, at the bar's right end).
+ * Every other host hands none, and the bar is as it was.
  */
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
   allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,
   aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,
-  narrated = null, editedCount = 0, chip = null }) {
+  narrated = null, editedCount = 0, chip = null, visit = null }) {
   const threat = settlement.config?.monsterThreat;
   const route = settlement.config?.tradeRouteAccess;
   const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');
@@ -67,7 +71,7 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
       provenance={{ kind: 'rename-settlement', entityId: saveId || 'unsaved' }}
       onCommit={commitRename}
     />
-  ) : settlement.name;
+  ) : (visit?.name || settlement.name);
   const named = nameEditable || hostTitle !== settlement.name;
   const seal = <span className="lk-db__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: 38 }) }} />;
   // THE NAME FIRST ON THE DARK, THE SEAL AT ITS RIGHT (the owner's words of 2026-12-15; X-2 point 3 (a)): where no name is printed
@@ -102,8 +106,10 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {band && editedCount > 0 && (
             <span title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.">{`Edited · ${editedCount}`}</span>
           )}
+          {visit?.facts?.map((f) => <span key={f}>{f}</span>)}
         </div>
       </div>
+      {visit?.end && <span className="lk-db__end">{visit.end}</span>}
     </div>
   );
 }

@@ -1,0 +1,140 @@
+# GALLERY VISITOR 1: STATE (lane `lane/gallery-visitor-2026-12-15`)
+
+Seat: GALLERY VISITOR 1, a builder (SECURITY CLASS) of the twenty-first chair (session session_019yED1Q88q87QZZumdG6rAK).
+Base: THE ONE MERGE, `485cf28e978ad089b517fd3aa19ac9a6a4096063` (the tip of `lane/fifth-join-2026-12-13` read by name at
+seating). The seating message is the start file (`docs/chair/2026-12-15/twenty-first/prompts/START-GALLERY-VISITOR-1.txt` on the
+chair's record once the chair writes it). Rulings: X-4 point 2 (i) to (k); X-5 point 2 (a) and (b); X-7 point 2 (c) to (i).
+
+## UNIT 1, THE PAGE: BUILT
+
+The visitor's page of a Gallery settlement (`src/components/gallery/GalleryDetail.jsx`) in the ten points of X-5 point 2 (b)
+and the comments of X-5 point 2 (a), without their vote.
+
+1. The first card is gone whole, with "Back to gallery" and the "How it was made" strip over the dossier (the strip is not drawn
+   on this page alone; every other host of the dossier draws it as before).
+2. The settlement's picture is the page's ground: the picture the card drew, by the same precedence (the maker's own, else the
+   tier's), a clear band of it above the dark bar and a veil of the paper under the dossier (`gallery/galleryVisit.css`).
+3. The dark bar carries the name (the listing's title, as the card's title read), the seal, the bar's own facts, then the terrain
+   and "Living world N", with "shared <day>" at its right end.
+4. The count of views is not on the bar: it is on the lower sheet, under the reactions.
+5. The box: "Jump to" with "Top" first and "Comments (N)" last; "Actions": Import, Vote with its up arrow and count, Copy link,
+   How it was made, and Report a little apart.
+6. Where the maker allowed no copy the first line reads "Forge your own".
+7. Once voted the arrow stands in the page's gold and the count goes bold.
+8. Under the dossier, after a gap of the ground, one sheet: "From the maker", the description, the tags, the reactions, the
+   views, then the comments, then "more by this creator" as before.
+9. and 10. The comments straight on the paper: no box round the list or a comment, a hairline between two; signed out, "Sign in
+   to comment" beside the title "Comments" and its count, its press opening the sign-in pop-up that exists; signed in, one ruled
+   line to write on and "Post comment"; "Report" at each comment's end.
+The two decisions: "Share" becomes "Copy link" (it only copies the address); the box staying in reach all the way down is NOT
+built (see TO FIX AFTERWARDS).
+
+A press that needs an account, signed out (Import, Vote, Report, Report on a comment, Sign in to comment), opens the sign-in
+pop-up by the store's own `setAuthModalOpen(true)`, the call every other page makes. Not one line of the pop-up, its handler,
+the share panel, the Gallery's reader, the sign-in guards of `useGalleryPageState.js` or any part of the stored settlement is
+changed.
+
+### THE GUARANTEE (SECURITY CLASS), RED FIRST
+
+`tests/ui/galleryVisitorGuarantee.test.jsx`: one fixture of a shared settlement, rendered signed out and signed in; every text,
+spoken name, title, alt, link target and picture the page prints is read and the leaves of the record found there recorded. The
+set stands inside the set the page printed on the base (measured by the case itself on `485cf28e`, written in the case). The
+body is handed the same record by the same path (the settlement object itself, the player view unless the maker shared the DM's
+view, the chronicle the record carries). Each control the ruling moves or renames is named in the case.
+- RED ON THE BASE: 12 of 13 cases red (the path case is green on the base, as it must be).
+- GREEN ON THE CURE: 13 of 13.
+- PLANT: one leaf of the record the old page never printed, put on the lower sheet: both guarantee arms red naming it; taken out,
+  the file's sha256 equal.
+- ONE FACT NEWLY SEEN BY A SIGNED-OUT READER, BY THE CHAIR'S RULING X-4 POINT 2 (i): where the maker allowed a copy, the first
+  line reads "Import" for a signed-out reader too (its press opens the sign-in pop-up). Before, a signed-out reader saw "Forge
+  your own" there, and any signed-in reader saw the import. No field of the settlement is printed by it. FOR THE CHAIR TO
+  CONFIRM OR STRIKE.
+
+### FILES
+
+- `src/components/gallery/GalleryDetail.jsx` (the page), `src/components/gallery/galleryVisit.css` (new: the ground, the sheet,
+  the comments), `src/components/gallery/GalleryComments.jsx` (on the paper; `id` and `onSignIn` from the host; no store read),
+  `src/components/gallery/GalleryReportDialog.jsx` (`trigger`: a host may draw the press; the dialog is the same).
+- Pass-throughs, each a default that leaves every other host as it was: `src/components/PublicDossierView.jsx` (`rail`,
+  `barVisit` handed to OutputContainer), `src/components/OutputContainer.jsx` (`barVisit` to the bar; the strip not drawn where
+  `rail.visit` is handed; no line added), `src/components/organic/DossierBar.jsx` (`visit`: name, facts, end),
+  `src/components/organic/DossierRail.jsx` (`visit`: acts, tail; a line's `state`, `quiet`, `label`, `apart`, pressed class),
+  `src/components/organic/SectionList.jsx` (`tail`: one entry after the page's own, in the list and the phone's select),
+  `organic/dossierBar.css`, `organic/dossierRail.css` (a few rules each).
+- Tests: `tests/ui/galleryVisitorGuarantee.test.jsx` (new).
+
+## WORDS (old beside new; X-7 keeps words out of the fast track: only the ruling's words are set)
+
+| where | old | new |
+|---|---|---|
+| the share control | "Share" / "Link copied" | "Copy link" / "Link copied" (the line's state) |
+| the vote | "23 votes" on a button (spoken "Upvote (23 votes)") | "Vote" with its arrow, "23" (spoken name unchanged) |
+| the comments' count | "7 comments" beside the vote | "Comments (7)" in "Jump to"; the count beside the title as before |
+| signed out, the comments | "Sign in to comment." in a dashed box | "Sign in to comment" beside the title, a press |
+| the lower sheet's head | (none) | "From the maker" |
+| the comment's report | "Comment options" menu holding "Report", "Delete" | "Report", "Delete" at the comment's end |
+| "Back to gallery" | printed over the card | not printed |
+| the import waiting for launch | "Import (premium)" with the pill "Available at launch" | "Import (premium)" with "At launch" (the box's state) |
+LINES OF MONEY OR A PLAN, kept word for word and listed: "Import (premium)"; "Cartographer can import settlements." (the button's
+title, now behind the line's "?"). Every other word is today's: "Import", "Imported", "Forge your own", "How it was made",
+"Report", "Top", "Post comment", "Add a public comment", "No comments yet.", "No public creator description was added.", "N
+views", "Living world N", "shared <day>".
+
+## CHOICES MADE, FOR STRIKING (11)
+
+1. The ground: the picture fixed behind the window, covering it, centred at 30% of its height; the clear band 5 to 13rem (22% of
+   the window's height), 6rem on a phone; the veil from clear at 9rem to the paper at 55% by 26rem and 72% at the foot.
+2. The bar prints the listing's title in place of the town's name (the card's title read so); the terrain and "Living world N"
+   as plain facts after the bar's own (the card's boxed badge is not drawn); "shared <day>" in the bar's quiet ink at its right.
+   The card's population word and its tag chips are not on the bar (the bar has its own population figure).
+3. "Import" for a signed-out reader where the maker allowed a copy (X-4 point 2 (i); the guarantee's one new fact, above).
+4. "Imported" is a quiet line; the buttons' titles become the lines' "?" marks where they said more than the words ("Clone the
+   public-safe version into your library"; "Cartographer can import settlements."); "Share this dossier" and "Report settlement"
+   titles are not carried.
+5. The vote's arrow is the site's small up triangle in the quiet ink, the page's gold (`--color-gold-500`) once voted, the count
+   bold once voted.
+6. "Link copied" stands as the line's state for 1.6 s, as the button's word did.
+7. "How it was made" is the drawer's own press drawn as a line; the drawer is unchanged.
+8. "Report" stands 0.7rem below the line above it.
+9. "Comments (N)" ends the list only where the list stands (four heads or more); the phone's "Jump to" select ends with it too; a
+   pick brings the comments into view and moves focus to them.
+10. The lower sheet: the tags as one quiet line joined by a middle dot; the views a quiet line; a hairline before the comments;
+    "more by this creator" at its end; the owner's "Your gallery listing" card and the status lines stay above the dossier.
+11. The comments: the write field one ruled row, resizable, "N/2000" kept; "Report" for a signed-out reader too (its press opens
+    the sign-in pop-up; before, a signed-out reader had no report on a comment); "Delete" beside it for the author.
+
+## SIGNED BY THE SEAT (N-96)
+
+- `tests/ui/dossierBarLive.test.jsx`, the part's signature list: `... 'chip']` to `... 'chip', 'visit']`; the one prop this unit adds.
+- `tests/ui/dossierRailLive.test.jsx`, the part's signature list: `... 'draft']` to `... 'draft', 'visit']`; the one prop this unit adds.
+
+## TO FIX AFTERWARDS (reds the hook does not demand; X-7 point 2 (f), (g)). Each was green on the base.
+
+- `tests/ui/galleryDetailRestore.test.jsx` "offers a forge your own next-step": looks for a button named so (now a line in the
+  box, which its stubs do not draw).
+- `tests/ui/galleryCommentsTombstone.test.jsx` "a signed-in reader can report a comment via the kebab menu": the menu is gone.
+- `tests/components/galleryPage.test.jsx` (two cases): "Back to gallery" and the old card's controls.
+- `tests/ui/partyLinkView.test.jsx` "control: the listed dossier page keeps its gallery chrome": looks for the old vote's test id.
+- `tests/design/galleryCountWords.test.jsx` "the public frame ... its vote box says 0 votes": the vote box is a line now.
+- `tests/components/launchLock.upsells.test.jsx` GalleryDetail's "Import (premium)" pill: the line prints "At launch".
+- `tests/lint/launchPillHostWrap.walker.test.js` WRAPS: GalleryDetail's one wrapping host is gone (1 to 0).
+- `tests/lib/terrainReaderRouting.test.jsx` (two cases): the terrain moved from the card's line to the bar.
+- NOT BUILT: the box staying in reach all the way down (X-5 point 2 (b), second decision): the box is pinned inside the dossier's
+  card and ends with it; reaching the comments' sheet needs the box's pin to span the page, a change of `dossierRail.css`'s pin.
+- NOT LOOKED AT IN A BROWSER: the page was not drawn by this seat (pictures are the chair's).
+
+## UNIT 2, THE COMMENT'S UP VOTE: NOT STARTED
+
+## RESUME PLAN (for a successor on another account, who holds none of this session)
+
+1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
+   COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
+2. UNIT 1 is pushed (its sha in the chair's line). If the chair's message says the SECOND MERGE is pushed, merge
+   `lane/fifth-join-2026-12-13` at the sha it names (a merge, never a rebase); where it meets this lane's files keep both sides'
+   intent; run `tests/ui/galleryVisitorGuarantee.test.jsx`; push by the explicit refspec.
+3. UNIT 2: one migration file under `supabase/migrations/` in the repository's own form (a comment's up vote: a table keyed by
+   comment and voter, one row a vote, no direction, its row-level rules, and the comment's read returning its count and whether
+   the reader voted), NEVER APPLIED, the `supabase` command never run; its cases in `tests/security/` red first in that folder's
+   habit; the arrow and the count on each comment built behind one switch that is OFF until the owner applies the migration. Name
+   the file and the switch in the push line.
+4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair.

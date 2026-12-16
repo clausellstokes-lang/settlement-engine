@@ -56,6 +56,9 @@ import './dossierRail.css';
  * page alike. A VISITOR'S PAGE (no save and no made draft) folds the same way and reads and writes no key. ON THE PHONE the rail is the docked row and draws no fold: the part knows it by its own
  * container (its sheet's container query hides the rail there; the part reads that, never the window), and then the key is
  * neither read nor written.
+ * A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1; X-5 point 2 (b), points 5 to 7): its host hands `visit`, the visitor's own lines
+ * (`acts`, drawn as every action is, by the same `Verbs`; one may stand a little apart, `apart`; a pressed one carries the line's
+ * pressed form) and the entry the list ends with (`tail`, organic/SectionList.jsx). The visitor's page still remembers nothing.
  */
 
 const ACTIONS = 'Actions';
@@ -178,11 +181,11 @@ function Verbs({ acts, place }) {
         const launch = !!a.launch || lockedForLaunch(a);
         const line = {
           id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: a.onAction, words: a.words,
-          hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : null, running: !!a.busy, launch,
-          disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed,
+          hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
+          disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
         };
         return (
-          <li key={a.id} className={a.busy ? 'lk-dr__act lk-dr__act--busy' : 'lk-dr__act'}>
+          <li key={a.id} className={['lk-dr__act', a.busy && 'lk-dr__act--busy', a.apart && 'lk-dr__act--apart', a.pressed && 'lk-dr__act--on'].filter(Boolean).join(' ')}>
             {a.node ?? (a.gate ? <LaunchGatedExport block><GatedLine {...line} /></LaunchGatedExport> : <ActionLine {...line} />)}
           </li>
         );
@@ -199,7 +202,7 @@ function Verbs({ acts, place }) {
  * `isConfigured`, `getCost`) and what the host handed the head strip's verbs (`editVerbs`, organic/editModeVerbs.jsx); on a made
  * draft's page, what Create hands its draft's controls (`draft`).
  */
-export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, draft = null }) {
+export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, draft = null, visit = null }) {
   // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
   const phase      = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
@@ -255,6 +258,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
       return { id: it.id, words: it.label, onAction: it.onClick, main: i === first, disabled: !!it.disabled, busy,
         hint: busy && displayProgress ? displayProgress : (it.hint ?? null), gate: !!it.exportGate };
     });
+  } else if (visit?.acts) {
+    acts = visit.acts;
   }
 
   // A MADE DRAFT'S PAGE: the draft's own three controls are the actions.
@@ -347,7 +352,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
-      <SectionList name={name} names={names} rail={rail} more={more}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={more} tail={visit?.tail ?? null}>{children}</SectionList>
       {owner && (
         <ConfirmDialog
           open={confirmRegen}

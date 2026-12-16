@@ -1,0 +1,216 @@
+/** @vitest-environment jsdom */
+/**
+ * tests/ui/galleryVisitorGuarantee.test.jsx: THE VISITOR'S PAGE OF A GALLERY SETTLEMENT SHOWS OF A SETTLEMENT NOTHING IT DID
+ * NOT SHOW BEFORE (GALLERY VISITOR 1, unit 1; the twenty-first chair's X-4 point 2 (i) to (k), refined in X-5 point 2 (a) and
+ * (b); SECURITY CLASS BY GUARANTEE).
+ *
+ * ONE FIXTURE of a shared settlement, every leaf of it a word no other part of the app prints. The page (GalleryDetail, the real
+ * public renderer PublicDossierView under it) is rendered signed out and signed in; every text, spoken name, title and alt it
+ * prints and every link target and picture it points at is read, and each leaf of the record found there is recorded. The
+ * recorded set must stand inside the set the page printed BEFORE this unit (measured on its base, the one merge
+ * `485cf28e978ad089b517fd3aa19ac9a6a4096063`, and written below): the new page prints no fact of the record the old one did not.
+ *
+ * The dossier's body is the real OutputContainer's, which this unit does not change: here it is a stand-in that draws the two
+ * parts this unit hands more to (the dark bar, organic/DossierBar.jsx, and the box, organic/DossierRail.jsx, each the real part)
+ * round a stand-in page, and the case holds that the body is handed the same record by the same path (the settlement object
+ * itself, the player view unless the maker shared the DM's view, the chronicle the record carries).
+ *
+ * EACH CONTROL THE RULING MOVES OR RENAMES, named: the first card is gone ("Back to gallery" with it; its name, line of facts,
+ * tags, description, buttons and reactions leave the top); the picture is the page's ground (a picture of the record, the same
+ * address the card drew); the bar carries the living world's figure and the day it was shared; the box's "Jump to" ends with
+ * "Comments" and the count; its "Actions" hold Import (or "Forge your own" where the maker allows no copy), "Vote" with its up
+ * arrow and count, "Copy link" (today's "Share", which only copies the address), "How it was made" (today's strip over the
+ * dossier) and "Report"; under the dossier one sheet holds "From the maker", the description, the tags, the reactions, the views
+ * and the comments, with "Sign in to comment" beside the title for a signed-out reader. A press that needs an account, signed
+ * out, opens the sign-in pop-up that exists.
+ */
+import React, { act } from 'react';
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { cleanup, render, fireEvent, screen, within } from '@testing-library/react';
+
+vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
+vi.mock('../../src/lib/seoDossier.js', () => ({ setSharedDossierMeta: () => {} }));
+vi.mock('../../src/lib/gallery.js', async (orig) => ({ ...(await orig()), fetchGalleryComments: async () => [] }));
+
+/** What the real OutputContainer is handed, kept for the path's case. */
+const handed = [];
+vi.mock('../../src/components/OutputContainer.jsx', async () => {
+  const DossierBar = (await import('../../src/components/organic/DossierBar.jsx')).default;
+  const DossierRail = (await import('../../src/components/organic/DossierRail.jsx')).default;
+  const Stand = (p) => {
+    handed.push(p);
+    return (
+      <div className="lk-dossier-card">
+        {p.hideHeader ? null : <DossierBar settlement={p.settlement} readOnly={p.readOnly} saveId={p.saveId ?? null} playerView={p.playerView} visit={p.barVisit} />}
+        <DossierRail name="Overview" settlement={p.settlement} {...(p.rail || {})}>
+          <div>{['Alpha', 'Beta', 'Gamma', 'Delta'].map((w) => <h2 key={w} className="lk-sechead__text" id={`s-${w}`}>{w}</h2>)}</div>
+        </DossierRail>
+      </div>
+    );
+  };
+  return { default: Stand };
+});
+
+import { useStore } from '../../src/store/index.js';
+
+const FIXTURE = Object.freeze({
+  id: 'zqid-0001', slug: 'zqslug-town', name: 'Zqtitle Listing',
+  tier: 'town', unlisted: false, importable: true, shareDm: false,
+  tags: ['zqtagone'], description: '<p>Zqdesc maker words</p>',
+  imageUrl: 'https://img.test/zqpicture.png', imageAlt: 'Zqalt picture',
+  publishedAt: '2026-03-04T12:00:00Z', viewCount: 4321, commentCount: 7, netVotes: 23, aliveness: 61,
+  voteState: { voted: false }, reactionState: {}, moreByCreator: [], chronicle: null,
+  settlement: { name: 'Zqsettle', tier: 'town', population: 1234, config: { tradeRouteAccess: 'river' }, terrainType: 'zqterrain' },
+});
+
+/** Every leaf of the record, as the page could print it. */
+function leaves(o, path = '', out = []) {
+  if (o == null) return out;
+  if (typeof o === 'object') { for (const [k, v] of Object.entries(o)) leaves(v, path ? `${path}.${k}` : k, out); return out; }
+  if (typeof o === 'string' && o.length >= 3) out.push([path, o.replace(/<[^>]+>/g, '')]);
+  if (typeof o === 'number' && o >= 10) out.push([path, String(o)]);
+  return out;
+}
+
+/** What the page prints: its text, every spoken name, title and alt, and every link target and picture it points at. */
+function printed(root) {
+  const parts = [root.textContent || ''];
+  for (const el of root.querySelectorAll('*')) {
+    for (const a of ['aria-label', 'title', 'alt', 'href', 'src', 'placeholder', 'value']) { const v = el.getAttribute(a); if (v) parts.push(v); }
+    const bg = el.style?.backgroundImage; if (bg) parts.push(bg);
+  }
+  return parts.join('\n');
+}
+/** The record's leaves as the page formats them (a day, a count of views, a population). */
+const FORMED = [['publishedAt (formed)', 'Mar 4, 2026'], ['publishedAt (formed long)', 'March 4, 2026'], ['viewCount (formed)', '4.3k'], ['settlement.population (formed)', '1,234']];
+const found = (root) => [...leaves(FIXTURE), ...FORMED].filter(([, v]) => printed(root).includes(v)).map(([p]) => p).sort();
+
+/**
+ * MEASURED ON THE BASE (`485cf28e`), by this case's own `found` over the page as it stood: the leaves of the record the page
+ * printed, signed out and signed in.
+ */
+const BEFORE = {
+  out: ['aliveness', 'description', 'imageAlt', 'imageUrl', 'name', 'netVotes', 'publishedAt (formed)', 'settlement.name', 'settlement.population (formed)', 'tags.0', 'viewCount (formed)'],
+  in: ['aliveness', 'description', 'imageAlt', 'imageUrl', 'name', 'netVotes', 'publishedAt (formed)', 'settlement.name', 'settlement.population (formed)', 'tags.0', 'viewCount (formed)'],
+};
+
+let GalleryDetail = null;
+beforeAll(async () => {
+  if (!window.matchMedia) window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  window.HTMLElement.prototype.scrollIntoView = function () {};
+  GalleryDetail = (await import('../../src/components/gallery/GalleryDetail.jsx')).default;
+});
+afterEach(() => { cleanup(); handed.length = 0; useStore.setState({ authModalOpen: false }); });
+
+const SIGNED_IN = { user: { id: 'zq-reader' }, tier: 'premium', role: null };
+const SIGNED_OUT = { user: null, tier: 'anon' };
+async function page(auth, dossier = FIXTURE, more = {}) {
+  let v;
+  await act(async () => {
+    v = render(<GalleryDetail dossier={dossier} auth={auth} onVote={vi.fn()} onReact={vi.fn()} onReport={vi.fn(async () => true)} onImport={vi.fn()}
+      onNavigate={vi.fn()} onOpen={vi.fn()} onBack={vi.fn()} {...more} />);
+  });
+  await screen.findByRole('heading', { name: 'Alpha' });
+  await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
+  return v;
+}
+const box = (c) => c.container.querySelector('aside.lk-dr');
+const actionWords = (c) => [...box(c).querySelectorAll('.lk-dr__actions .lk-act__words')].map((el) => el.textContent);
+
+describe('the visitor\'s page shows of a settlement nothing it did not show', () => {
+  for (const [face, auth] of [['out', SIGNED_OUT], ['in', SIGNED_IN]]) {
+    test(`signed ${face}: every leaf of the record it prints, it printed before`, async () => {
+      const c = await page(auth);
+      const now = found(c.container);
+      expect(now.filter((p) => !BEFORE[face].includes(p))).toEqual([]);
+    });
+  }
+
+  test('the body is handed the same record by the same path', async () => {
+    await page(SIGNED_OUT);
+    const p = handed.at(-1);
+    expect(p.settlement).toBe(FIXTURE.settlement);
+    expect(p.readOnly).toBe(true);
+    expect(p.playerView).toBe(true);
+    expect(p.publicChronicle).toBe(FIXTURE.chronicle);
+    expect(p.saveId ?? null).toBe(null);
+  });
+});
+
+describe('each control the ruling moves or renames', () => {
+  test('the first card is gone: no "Back to gallery", no title over the dossier but the bar\'s', async () => {
+    const c = await page(SIGNED_OUT);
+    expect(screen.queryByText(/back to gallery/i)).toBeNull();
+    expect(c.container.querySelector('.gallery-detail-hero')).toBeNull();
+    expect(c.container.querySelectorAll('h1').length).toBe(0);
+  });
+
+  test('the picture is the page\'s ground, the same address the card drew', async () => {
+    const c = await page(SIGNED_OUT);
+    const ground = c.container.querySelector('.gv-ground');
+    expect(ground).not.toBeNull();
+    expect(ground.getAttribute('aria-hidden')).toBe('true');
+    expect(ground.style.backgroundImage).toContain(FIXTURE.imageUrl);
+    expect(c.container.querySelector('img')).toBeNull();
+  });
+
+  test('the bar carries the living world\'s figure and the day it was shared', async () => {
+    const c = await page(SIGNED_OUT);
+    const bar = c.container.querySelector('[data-dark-bar]');
+    expect(bar.textContent).toContain('Living world 61');
+    expect(bar.querySelector('.lk-db__end').textContent).toMatch(/^shared Mar 4, 2026$/);
+  });
+
+  test('"Jump to" ends with "Comments" and the count; "Top" first', async () => {
+    const c = await page(SIGNED_OUT);
+    const links = [...box(c).querySelectorAll('.lk-sl-list a')].map((a) => [a.textContent, a.getAttribute('href')]);
+    expect(links[0][0]).toBe('Top');
+    expect(links.at(-1)).toEqual(['Comments (7)', '#gallery-comments']);
+  });
+
+  test('signed in on a plan, the actions in order: Import, Vote, Copy link, How it was made, Report apart', async () => {
+    const c = await page(SIGNED_IN);
+    expect(actionWords(c)).toEqual(['Import', 'Vote▴', 'Copy link', 'How it was made', 'Report']);
+    expect(box(c).querySelector('.lk-dr__act--apart').textContent).toContain('Report');
+    expect(within(box(c)).getByText('23')).toBeTruthy();
+  });
+
+  test('where the maker allows no copy the first line is "Forge your own"', async () => {
+    const c = await page(SIGNED_IN, { ...FIXTURE, importable: false });
+    expect(actionWords(c)[0]).toBe('Forge your own');
+  });
+
+  test('once voted the arrow line is pressed', async () => {
+    const c = await page(SIGNED_IN, { ...FIXTURE, voteState: { voted: true } });
+    const vote = [...box(c).querySelectorAll('.lk-act__press')].find((b) => b.textContent.startsWith('Vote'));
+    expect(vote.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  test('signed out, Import, Vote and Report open the sign-in pop-up that exists', async () => {
+    for (const words of ['Import', 'Vote▴', 'Report']) {
+      const c = await page(SIGNED_OUT);
+      const press = [...box(c).querySelectorAll('.lk-act__press')].find((b) => b.textContent === words);
+      await act(async () => { fireEvent.click(press); });
+      expect(useStore.getState().authModalOpen).toBe(true);
+      cleanup(); useStore.setState({ authModalOpen: false });
+    }
+  });
+
+  test('one sheet under the dossier: "From the maker", the description, the views, then the comments', async () => {
+    const c = await page(SIGNED_OUT);
+    const sheet = c.container.querySelector('.gv-sheet');
+    expect(sheet.querySelector('h2').textContent).toBe('From the maker');
+    expect(sheet.textContent).toContain('Zqdesc maker words');
+    expect(sheet.textContent).toContain('4.3k views');
+    const comments = sheet.querySelector('#gallery-comments');
+    expect(comments).not.toBeNull();
+    expect(within(comments).getByRole('button', { name: 'Sign in to comment' })).toBeTruthy();
+  });
+
+  test('signed in, the comments offer one line to write on and "Post comment"', async () => {
+    const c = await page(SIGNED_IN);
+    const comments = c.container.querySelector('#gallery-comments');
+    expect(within(comments).getByRole('button', { name: 'Post comment' })).toBeTruthy();
+    expect(within(comments).queryByText(/sign in to comment/i)).toBeNull();
+  });
+});

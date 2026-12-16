@@ -171,3 +171,10 @@
 @media print {
   .lk-dr, .lk-dr-row__more { display: none !important; }
 }
+
+/* A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1): "Report" a little apart from the lines above it; the vote's up arrow in the
+   quiet ink, and once pressed in the page's gold with its count in bold. */
+.lk-dr__act--apart { margin-top: 0.7rem; }
+.gv-vote { margin-left: 0.3rem; font-size: 0.85em; opacity: 0.7; }
+.lk-dr__act--on .gv-vote { color: var(--color-gold-500); opacity: 1; }
+.lk-dr__act--on .lk-act__state { font-weight: 800; }
