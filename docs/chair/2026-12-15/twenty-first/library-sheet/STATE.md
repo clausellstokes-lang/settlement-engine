@@ -72,17 +72,34 @@ sideways, no svg drawn. The label words and the spoken names are unchanged. No s
 13. The search line takes the house ring by `:focus-within` on its line (today's field drew no ring at all).
 14. The sort boxes and the drop-downs stay as they are (fields are not redrawn).
 
-## TO FIX AFTERWARDS (look pins of the old boxes, red and left, X-7 point 2 (g); no test touched)
+## UNIT 3: THE LOOK PINS RE-AIMED AT THE SHEET (the chair's message of 00:09 UTC on 2026-12-16)
 
-Run by name on the unit's tip, the Library's own 33 files: 11 cases red in 4 files, 562 green.
-- `tests/components/lookSiteLibraryList.test.jsx`, "the Library's toolbar stands square on its three faces" (3): pins
-  the search box's border.
-- `tests/components/lookSiteLibraryFinds.test.jsx`, the search field on the paper's token (3) and "Open is the kit's
-  word" (1): pin the search box's ground and the separate "Open".
-- `tests/components/lookSiteLibrarySample.test.jsx`, the sample card's hairline kept (3): pins the card's frame.
-- `tests/components/libraryLedgerPhone.test.jsx`, "the row keeps its Open control" (1): pins the separate "Open".
+Eleven cases were red at unit 1. Ten are re-aimed at the sheet as built, each case marked in its file with the ruling it
+follows; none deleted, skipped or weakened (each still pins the frame's absence and the hairline it keeps, and the name
+link's ink, underline, weight and press). The four files, run by name at this unit's tip: 21 green, 1 red (below).
+- `tests/components/lookSiteLibrarySample.test.jsx` (3 cases, X-5 point 2 (i), point 32): the sample card has no
+  stripe, no frame and no ground; its one edge is the hairline above it.
+- `tests/components/lookSiteLibraryList.test.jsx`, "the toolbar stands square" (3 cases, X-5 point 2 (i), point 28):
+  no box round the search; its hairline kept as the line under it. The sort box's pin is unchanged.
+- `tests/components/lookSiteLibraryFinds.test.jsx`, the search field (3 cases, point 28): no ground of its own (the
+  sheet's paper shows), no box, the hairline under it. "Open is the kit's word" (1 case, X-5 point 2 (i), point 27, and
+  X-7 point 2 (a)): the control spoken "Open Greenhollow" prints the name inside the row's heading, with no ground, no
+  edge, the page's ink, underlined in the hairline, the heading's size above "More", and its press calls the open
+  handler once; no separate "Open" stands in the row.
+
+## TO FIX AFTERWARDS (red and left, X-7 point 2 (g); no test touched for it)
+
+- `tests/components/libraryLedgerPhone.test.jsx`, "the row keeps its Open control, and the ledger drops to two data
+  columns": its "Open" check now passes; it fails later on `expect(text).toContain('town')`, because the row prints the
+  size's word "Town" (`TIER_LABELS`, the one reader of a size's word, already on the base at `485cf28e` and not touched
+  by this lane). A pin of a word, not of the sheet: not re-aimed here; for the cures seat or the word pass.
 Not run (no wide batch before a push): the e2e specs; `e2e/library-phone-controls.spec.js` reads `tr h3` and
 `[data-card-actions] button`, both kept.
+
+## AN ERROR OF THIS SEAT
+
+Unit 2's one line to the chair carried a wrong full sha (typed, not read); corrected by message at once with the sha
+read from the remote, `78f137353c55bc95da7fa5ad5359184f1d8b390f`.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -97,8 +114,7 @@ None. No ceiling, golden or stored shape moved.
 1. `git fetch origin lane/library-sheet-2026-12-15` and stand at its tip; read this file, the seating message in the
    chair's `seats/` folder (`docs/chair/2026-12-15/twenty-first/` on `lane/chair-2026-11-08`), COMMON-TWENTIETH,
    COMMON-TWENTY-FIRST and the chair's entries X-5 and newer.
-2. UNITS 1 AND 2 are pushed; UNIT 3 (the eleven look pins re-aimed at the sheet, the chair's message of 00:09
-   UTC) follows. NEXT: when the chair's message names THE SECOND MERGE pushed on `lane/fifth-join-2026-12-13`,
+2. UNITS 1, 2 AND 3 are pushed. NEXT: when the chair's message names THE SECOND MERGE pushed on `lane/fifth-join-2026-12-13`,
    `git merge` that sha (a merge, never a rebase). Expect meetings in `CampaignFolder.jsx` (the second merge brings the
    folder head on a phone) and in `Button.jsx`/`IconButton.jsx` users (the hand-written buttons as blots, the icon
    button's word class) and the link's hover sign: keep both sides' intent (the head's phone form from the merge; this
