@@ -154,11 +154,13 @@ describe('each control the ruling moves or renames', () => {
     expect(c.container.querySelector('img')).toBeNull();
   });
 
-  test('the bar carries the living world\'s figure and the day it was shared', async () => {
+  test('the bar carries the living world\'s figure, and at its right end the day it was shared and the count of views', async () => {
     const c = await page(SIGNED_OUT);
     const bar = c.container.querySelector('[data-dark-bar]');
     expect(bar.textContent).toContain('Living world 61');
-    expect(bar.querySelector('.lk-db__end').textContent).toMatch(/^shared Mar 4, 2026$/);
+    const end = [...bar.querySelectorAll('.lk-db__end > span')].map((s) => s.textContent);
+    // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views beside the day, in the same letters
+    expect(end).toEqual(['shared Mar 4, 2026', '4.3k views']);
   });
 
   test('"Jump to" ends with "Comments" and the count; "Top" first', async () => {
@@ -196,12 +198,12 @@ describe('each control the ruling moves or renames', () => {
     }
   });
 
-  test('one sheet under the dossier: "From the maker", the description, the views, then the comments', async () => {
+  test('one sheet under the dossier: "From the maker", the description, then the comments; the views are on the bar', async () => {
     const c = await page(SIGNED_OUT);
     const sheet = c.container.querySelector('.gv-sheet');
     expect(sheet.querySelector('h2').textContent).toBe('From the maker');
     expect(sheet.textContent).toContain('Zqdesc maker words');
-    expect(sheet.textContent).toContain('4.3k views');
+    expect(sheet.textContent).not.toContain('views'); // V2: the count of views stands on the bar
     const comments = sheet.querySelector('#gallery-comments');
     expect(comments).not.toBeNull();
     expect(within(comments).getByRole('button', { name: 'Sign in to comment' })).toBeTruthy();

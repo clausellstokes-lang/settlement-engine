@@ -164,7 +164,11 @@ nothing in. Fast track for the look; the guarantee stands whole; no word changes
   CHOICES MADE, FOR STRIKING: 14. the sheet's head dissolves by the wash's own head band (`--wash-dt`, 34 px at the desk, 27 on
   a phone) where the card's head stands hard under the bar; 15. the gap of the ground between the two sheets is the card's foot
   band (`--wash-db`, 129 px at the desk, 103 on a phone), so the settlement's paper has dissolved where this sheet's begins.
-- V2, the view count on the bar beside the date: NOT STARTED.
+- V1 PUSHED at `ad58b35a77bc3d1e681b369a43c2df50ad0a42e4`.
+- V2, THE VIEW COUNT ON THE BAR: BUILT. "N views" leaves the lower sheet and stands at the bar's right end after "shared <day>",
+  in the same letters (one `lk-db__end`, its two words parted by the facts' own gap); the same field (`viewCount`), the same
+  words, the same number form. The guarantee case re-aimed: the bar's end reads both words; the sheet holds no count of views.
+  CHOICE MADE, FOR STRIKING: 16. the date first, the count after it.
 - V3, a dot between every two facts on the bar; the date and the count lined up with the facts at 390: NOT STARTED.
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)

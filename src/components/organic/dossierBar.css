@@ -35,7 +35,7 @@
 .lk-db .lk-verb { color: var(--lk-db-ink); }
 .lk-db .lk-verb__text { text-decoration-color: var(--lk-db-quiet); }
 .lk-db__id--wide { flex: 1 1 auto; }
-.lk-db__end { flex: none; align-self: center; margin-left: 1.2rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); } /* a Gallery visitor's page: the day it was shared */
+.lk-db__end { flex: none; align-self: center; margin-left: 1.2rem; display: inline-flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); } /* a Gallery visitor's page: the day it was shared and the count of views */
 .lk-db__nameline { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.2rem; }
 .lk-db__name + .lk-db__seal { margin-left: -0.45rem; } /* the seal 0.75rem after the name (the line's gap less 0.45rem) */
 .lk-db__choice { margin: -0.7rem 0 -0.7rem auto; display: inline-flex; align-items: center; gap: 1rem; }

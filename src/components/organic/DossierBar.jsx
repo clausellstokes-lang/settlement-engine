@@ -41,7 +41,8 @@ import './dossierBar.css';
  * edit mode's paid verbs are the rail's, never the bar's (E-70 point 4 (b) (iii)): it draws neither.
  * A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1; X-5 point 2 (b), point 3): its host hands `visit`, the listing's own facts the
  * card over the dossier printed before the card went: `name` (the listing's title, printed in place of the town's name), `facts`
- * (words after the bar's own, such as the living world's figure) and `end` (the day it was shared, at the bar's right end).
+ * (words after the bar's own, such as the living world's figure) and `end` (at the bar's right end, one word or several in the same
+ * letters: the day it was shared and the count of views).
  * Every other host hands none, and the bar is as it was.
  */
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
@@ -109,7 +110,9 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {visit?.facts?.map((f) => <span key={f}>{f}</span>)}
         </div>
       </div>
-      {visit?.end && <span className="lk-db__end">{visit.end}</span>}
+      {[].concat(visit?.end ?? []).filter(Boolean).length > 0 && (
+        <span className="lk-db__end">{[].concat(visit.end).filter(Boolean).map((e) => <span key={e}>{e}</span>)}</span>
+      )}
     </div>
   );
 }

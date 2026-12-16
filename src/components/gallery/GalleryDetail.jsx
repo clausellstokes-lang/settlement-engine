@@ -154,13 +154,15 @@ export default function GalleryDetail({
   }
 
   // THE BAR'S VISITOR FACTS (X-5 point 2 (b), point 3): what the card over the dossier printed of the listing, now on the dark bar:
-  // the listing's title, the terrain, the living world's figure, and the day it was shared at its right end. THE ONE terrain read
+  // the listing's title, the terrain, the living world's figure, and at its right end the day it was shared and the count of views. THE ONE terrain read
   // (domain/resolveTerrain.js), as the card's line read it.
   const living = clampAliveness(dossier.aliveness);
   const barVisit = {
     name: dossier.name || dossier.settlement?.name || t('gallery.untitled'),
     facts: [resolveSettlementTerrain(dossier.settlement), living === null ? null : `Living world ${living}`].filter(Boolean),
-    end: dossier.publishedAt ? `shared ${formatDate(dossier.publishedAt)}` : null,
+    // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views stands beside the day it was shared, in its letters:
+    // the count the lower sheet printed, from the same field, in the same words.
+    end: [dossier.publishedAt ? `shared ${formatDate(dossier.publishedAt)}` : null, `${formatNumber(dossier.viewCount)} views`].filter(Boolean),
   };
 
   // Importing another DM's settlement is a premium feature (parity with map
@@ -292,7 +294,6 @@ export default function GalleryDetail({
             busyKey={reactionBusyKey}
             onReact={key => onReact?.(dossier, key)}
           />
-          <p className="gv-sheet__quiet">{formatNumber(dossier.viewCount)} views</p>
           <hr className="gv-sheet__rule" />
           <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} />
           <GalleryMoreByCreator items={dossier.moreByCreator || []} onOpen={onOpen} />
