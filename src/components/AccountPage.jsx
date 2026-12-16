@@ -261,7 +261,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       setProfileSaved(true);
       setTimeout(() => setProfileSaved(false), 1800);
     } catch (e) {
-      setProfileError(e.message || 'Your profile was not saved. Try again.');
+      setProfileError(e.message || 'Your changes could not be saved. Try again.');
     } finally {
       setProfileSaving(false);
     }

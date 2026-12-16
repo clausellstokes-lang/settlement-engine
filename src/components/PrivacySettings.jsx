@@ -180,7 +180,7 @@ export default function PrivacySettings({ bare = false }) {
 
       <Row
         id="essential" title="Product analytics"
-        desc="Cookieless, pseudonymous usage events: which features are used and where new users get stuck."
+        desc="Cookieless, pseudonymous usage events: which features are used and where people get stuck."
         on={consent.essential} disabled={dnt}
         onToggle={update}
       />

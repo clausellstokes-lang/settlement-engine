@@ -1,4 +1,4 @@
-STRICT G 2 WORKING (the held rows built as ruled; the read's rows read; the build waits on the chair's signature of the pop-up's pins before its push: RESUME PLAN) | lane `lane/strict-g-2026-12-16`, made at `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (THE FIFTH MERGE, the tip of `lane/fifth-join-2026-12-13`); STRICT G 2 seated at `18c2c098a858316a375543ea0b35c4b352ce56ff`.
+STRICT G 2 BUILT (the held rows built as ruled; the read's rows read; the chair's rulings of 08:23 built; see the tip of this lane) | lane `lane/strict-g-2026-12-16`, made at `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (THE FIFTH MERGE, the tip of `lane/fifth-join-2026-12-13`); STRICT G 2 seated at `18c2c098a858316a375543ea0b35c4b352ce56ff`.
 
 # STRICT G 1: STATE
 
@@ -111,19 +111,29 @@ smaller), so no figure rises by it. `test:ratchet`, a whole-suite run, not run (
 TO FIX AFTERWARDS, by name, none this unit's: the 13 base reds above; `validate:packets` DA-A4 and EM-D0c; STRICT G 1's
 list (its browser reds and `verify:dist`'s nine build tests).
 
+UNIT 3, THE CHAIR'S SIGNATURE AND RULINGS OF 08:23 UTC: the pop-up's three pins SIGNED; `ce9a51c3` pushed at once
+(the hook passing). Then built (TABLE part six): row 149 GONE (the element, its condition, its mark, the census row SB3:
+`tests/helpers/doorSites/selling.js` 11 rows to 10, nothing else moved); row 128 re-ruled ("Your changes could not be
+saved. Try again."); R17 "33% off" in `src/config/pricing.js` (that one label), its pin added red first; R29 built
+(`src/lib/analytics.js` lines 105 to 121 send to every consenting account). R35 not built (unit J's key). R39 STAYS: no
+call in `src/` sends a new confirmation link, so its remedy is not shown true; the same holds of row 52's line as built,
+named to the chair.
+
+SIGNED BY THE SEAT (N-96): `tests/helpers/doorSites/selling.js`, 11 rows to 10, the SB3 row, its line taken out by the
+chair's ruling of 08:23.
+
+GATES of unit 3: the named tests, 92 files: 14 red, the same 14 red on the base (unit 2's 13 and `doorSites.walker`'s
+"every file that asks the registry is in a table", which names `src/lib/aboutMapping.js` and
+`src/lib/underDevelopmentOperations.js`, neither this unit's). Security tests by name, one worker
+(`feeSchedule`, `profileColumnGrants`, `emailPreferences`, `aiSurfaceSourceScan`, `accountShareEnd`): 76 of 76.
+
 ## RESUME PLAN (for a successor on another account, which holds none of this session)
 
-1. Fetch this lane by name (tip `560e92ae` or a later commit of STRICT G 2's) and the record; read COMMON-TWENTIETH,
-   COMMON-TWENTY-FIRST, the seating message in `seats/`, the two start files, and every chair entry newer than X-13
-   that names STRICT G.
-2. IF THE BUILD IS NOT YET PUSHED (the remote tip is `18c2c098`): it waits on the chair's signature of the pop-up's
-   pins (TABLE part four, marked P), asked by message at the commit of this STATE. On the signature, push by
-   `git push origin HEAD:refs/heads/lane/strict-g-2026-12-16` and close with `STRICT G 2 BUILT <sha>`. If the chair
-   strikes a pin, move the string and its pin back together, rerun the named tests, then push.
-3. THE CHAIR'S ANSWERS STILL OWED (by message): row 149 (gone needs an element and a census row taken out); the held
-   drafts of the read's rows R16, R17, R24, R26, R27, R29, R35, R39 (another's files for R17 and R35). Build a ruled
-   row as unit 1 did: exact replacements, words alone, pins moved in the same commit and listed in the table.
-4. Files: as unit 1's list; no file under `supabase/` or `tests/security/`; `config/pricing.js` and
-   `lib/refusalReasons.js` and `refusals.*` keys are another's: ask the chair first.
-5. Gates: the hook at each push; the 79 named files (the list: every test naming a changed file, by name); the app voice
-   walker; the four security tests by name, one worker; `npm run check:tail` once.
+1. Fetch this lane by name; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the seating message in `seats/`, the two start
+   files, and every chair entry newer than X-13 that names STRICT G.
+2. The unit is BUILT and pushed; its close line is sent. What remains is the chair's: row 52's and R39's remedy (no
+   resend of the confirmation mail exists in `src/`); the FORM rows of the table's parts two and five, for the look's
+   builders; J's key for R35. A further unit reaches a successor only by the chair's message.
+3. Gates for any further unit: the hook at each push; the 92 named files by name (every test naming a changed file);
+   the app voice walker; the five security tests by name, one worker; `npm run check:tail` once (it stops on the
+   base's `validate:packets`: run its later steps by name).

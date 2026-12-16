@@ -15,8 +15,6 @@ import { GOLD, INK, MUTED, SECOND, CARD, sans, serif_, SP, FS, swatch, AMBER, la
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
-import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
-import { DOOR } from '../../lib/underDevelopment.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { useFounderTileEligible } from '../../hooks/useFounderTileEligible.js';
 // P116 / X-8 — Founder Lifetime tile, audience-gated to worldbuilder
@@ -93,15 +91,6 @@ export default function AccountSubscriptionSection({
               {isElevated ? t('account.fullAccess') : getTierDisplayName(auth.tier)}
             </div>
           </div>
-          {!isElevated && auth.tier !== 'premium' && (
-            <div className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>
-              {/* SB3 (the seventeenth chair's ruling T-35): two sentences, the mark (W-146) ending
-                  the one that names only closed things while either of its doors is closed. */}
-              <b style={{ color: swatch['#7C3AED'] }}>Cartographer unlocks:</b> unlimited saves and unlimited
-              PDF/JSON export. It also unlocks neighbours and custom content.
-              <UnderDevelopmentMark doors={[DOOR.REALM, DOOR.CUSTOM_CONTENT]} />
-            </div>
-          )}
         </div>
 
         {/* The credits' row: the free-narration note when the balance is 0 and the free narration is unused.

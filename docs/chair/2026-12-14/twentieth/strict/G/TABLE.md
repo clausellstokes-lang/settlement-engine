@@ -199,7 +199,7 @@ THE CHAIR'S RULING OF 07:04 UTC ON THE HELD ROWS (by message, after the build's 
 | 125 | Field label | LABEL | "AI model preference" | REWRITTEN | "AI model" | C 7: "preference" is what a choice is; the label names the thing |
 | 126 | The options (`AI_MODEL_OPTIONS`, `config/pricing.js`) | LABEL | (the model names) | HELD, RULED: BUILD | (the helper's row under AI provider and keys: override (x)) | Pointer; RULED 07:04 (a): the draft stands; built with the other rows |
 | 127 | Save, and its states | ACTION / STATE | "Save" / "Saving..." / "Saved" | REWRITTEN | "Save" / "Saving…" / "Saved" | Tested; second pen: one ellipsis character |
-| 128 | Save's error (the parent's) | ERROR | "Your profile was not saved. Try again." | HELD, RULED: BUILD | DRAFT: "The AI model was not saved. Try again." | D. Here the press saves the model, not a profile; RULED 07:04 (a): the draft stands; built with the other rows |
+| 128 | Save's error (the parent's) | ERROR | "Your profile was not saved. Try again." | HELD, RULED: BUILT (G 2) AS RE-RULED | DRAFT: "The AI model was not saved. Try again." | D. Here the press saves the model, not a profile; RULED 07:04 (a): the draft stands; built with the other rows; RE-RULED 08:23: one wording true of both saves, "Your changes could not be saved. Try again." (row 94 reads it too) |
 
 ### Messages (`account/AccountMessagesSection.jsx`, `account/OperatorMessagesProvider.jsx`)
 
@@ -237,7 +237,7 @@ THE CHAIR'S RULING OF 07:04 UTC ON THE HELD ROWS (by message, after the build's 
 | 146 | Row label (`account.cardCurrentTier`) | LABEL | "Current tier" | REWRITTEN | "Plan" | One list (c): "plan", never "tier"; C 7 "Current" adds nothing on one's own account. Pins: `tests/copy/copy.test.js`, `tests/copy/wordsBuildC.pins.test.js` |
 | 147 | Row value, elevated (`account.fullAccess`) | STATE | "Full access" | KEPT | (the same) | Tested: staff state, exact |
 | 148 | Row value | STATE | the plan's name (`getTierDisplayName`) | KEPT | (the same) | Theme names (C 10) |
-| 149 | Upgrade note, free plan | NONE (selling) | "Cartographer unlocks: unlimited saves and unlimited PDF/JSON export. It also unlocks neighbours and custom content." + closed mark | HELD, RULED: GONE | DRAFT: GONE | D: a plan's money line. Selling outside the landing and the plans' page (COMMON 15; E 12); "saves" out (one list (b)); British "neighbours" (one list (h)); both doors marked closed; RULED 07:04 (e): gone as drafted; the section's own button goes to the plans |
+| 149 | Upgrade note, free plan | NONE (selling) | "Cartographer unlocks: unlimited saves and unlimited PDF/JSON export. It also unlocks neighbours and custom content." + closed mark | HELD, RULED: GONE, BUILT (G 2) | DRAFT: GONE | D: a plan's money line. Selling outside the landing and the plans' page (COMMON 15; E 12); "saves" out (one list (b)); British "neighbours" (one list (h)); both doors marked closed; RULED 07:04 (e): gone as drafted; the section's own button goes to the plans; 08:23: the element, its condition, its mark and the census row SB3 taken out (part four) |
 | 150 | Row label (`account.cardCredits`) | LABEL | "Narrative credits" | REWRITTEN | "Credits" | One list (c): out "narrative credits". Pins: `tests/copy/copy.test.js`, `tests/copy/wordsBuildC.pins.test.js`, `tests/components/accountRuled8Reads.test.jsx` (check: it may read the Terms' line, `termsRefundsSection.test.jsx` and `pins/legal-terms.txt` are the Terms' own text, not this key) |
 | 151 | Credits value, elevated | STATE | "∞" | KEPT | (the same) | Tested |
 | 152 | Note, balance 0 and free narration unused | PROMISE | "Your first narration is free." | HELD, RULED: BUILT (G 2) | DRAFT: "Your first narration is free." (kept) | D: money promise; RULED 07:04 (a): the draft stands; built with the other rows |
@@ -654,7 +654,7 @@ built, for the chair's ruling by message.
 | R14 | Subscription W11 | the referral line of 26 words | DONE | (row 167 as built: no sentence over 21 words) | |
 | R15 | Subscription C1 | "Apply" | KEPT | (the same) | The press checks the code ("Checking the code…", "Code accepted. Choose a purchase to use it."); it is spent at a purchase, so "Redeem" would claim more than happens (C 9) |
 | R16 | Subscription C3 | the pack's words "17% off · 60 credits · $9.99 · $0.17 each" | HELD | DRAFT: KEPT | A money line: the price beside the control (E 13). The pack's figures are `config/pricing.js`'s |
-| R17 | Subscription M6 | "34% off" | HELD, ANOTHER'S FILE | DRAFT: "33% off" | $19.99 for 150 against $4.99 for 25 is 33.3% off; the label stands in `config/pricing.js` (another's); for the chair |
+| R17 | Subscription M6 | "34% off" | HELD, RULED 08:23: BUILT | DRAFT: "33% off" | $19.99 for 150 against $4.99 for 25 is 33.3% off; the label stands in `config/pricing.js` (another's); for the chair |
 | R18 | Subscription S1 | "No purchases yet." | DONE | "No purchases." (row 179) | The read's added sentence speaks of the page (COMMON 15): not built |
 | R19 | Subscription C4, C5, O7, M1, M3, M5, R1, R2 | (weights, the arrow, a move, sizes, a renewal line, a link where none stands, inks) | FORM | (part two) | M3 and M5 are money lines as well: for the chair |
 | R20 | Messages R1 | "Retry" at 11 px | FORM | (part two) | The section's button reads "Try again" on this lane |
@@ -666,20 +666,40 @@ built, for the chair's ruling by message.
 | R26 | Data W5 | "Remove all your saved settlements…"; "asks for your account to be closed" | DONE / HELD | "Delete every saved settlement…" (row 236); DRAFT: "closed" KEPT | Row 244: saved work is not deleted by the request, so "deleted" would widen the claim (C 9) |
 | R27 | Data W6 | "Download JSON"; "as JSON"; "seeds", "pseudonymous id" | KEPT / HELD | "Download JSON" KEPT; the research switch's line HELD, DRAFT: KEPT | The button names what is downloaded, and what a game master's tools read; "seeds" and "id" stand in a consent (row 254), ruled at 07:04 |
 | R28 | Data W9 | "AI-prose research: This switch is off and controls nothing." | FORM / HELD | (part two) | Takes out an element and a consent's switch |
-| R29 | Data W10 | "…where new users get stuck." | HELD | DRAFT: "Cookieless, pseudonymous usage events: which features are used and where people get stuck." | A consent; "new users" is the maker's word (C 8) |
+| R29 | Data W10 | "…where new users get stuck." | HELD, RULED 08:23: BUILT | DRAFT: "Cookieless, pseudonymous usage events: which features are used and where people get stuck." | A consent; "new users" is the maker's word (C 8); the events go to every account that consents: `src/lib/analytics.js` lines 105 to 121 (`track`) gate on Do Not Track and consent alone, no account's age |
 | R30 | Data C4, C5, O7, R1 | (weights, words beside switches where none stand, a move, sizes) | FORM | (part two) | |
 | R31 | Preferences W1 | "Email preferences did not load. Press Retry." | DONE | "Email preferences did not load." (row 326) | |
 | R32 | Preferences W5 | "Other mails about your account…" | DONE | "Mail about your account is sent whatever these settings say." (row 331) | |
 | R33 | Preferences O5 | "Dossier bookmarks" | KEPT | (the same) | Row 141: the one list's word; the read's name is not the menu's |
 | R34 | Preferences O6, O7 | the tab's title "Email preferences · Account" over two blocks | FORM | (part two) | The title is the section's printed heading by its contract (`accountSectionTitleContract.test.jsx`); "Preferences" needs a heading over both blocks |
-| R35 | Signed-out sheet W1, W9 | "Sign in to continue" over "Sign in below, and the {page} page opens." | HELD, ANOTHER'S KEYS | DRAFT: rubric KEPT; body "Sign in, and the {page} page opens." | `refusals.authRequired`, unit J's (row 31); "below" speaks of the screen |
+| R35 | Signed-out sheet W1, W9 | "Sign in to continue" over "Sign in below, and the {page} page opens." | HELD, RULED 08:23: NOT BUILT | DRAFT: rubric KEPT; body "Sign in, and the {page} page opens." | `refusals.authRequired`, unit J's (row 31); "below" speaks of the screen; the key is unit J's, and J's row 95 stands |
 | R36 | Signed-out sheet and the pop-up W2, W5, W7, C6 | "Welcome back"; "Sign In"; "Create Account"; "Forgot password?" | DONE | "Sign in"; "Sign in"; "Create account"; "Reset password" | Unit 2's rows 4, 8, 18 |
 | R37 | Register W2, W5, W8 | "A free Wanderer account saves your work and opens every size." | DONE | "A free account saves your settlements and opens every size." (row 9) | W8 fell by the chair's (e): every size opens |
 | R38 | Reset C1 | "Continue" | KEPT | (the same) | Row 34: the press looks the email up and the next step asks a question; no link is sent by it, so "Email me a reset link" would be false (C 9) |
-| R39 | Verify-email W5, S3 | "This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link." | HELD | DRAFT: "This link did not confirm your email. It may have expired: sign in and send a new one." | One wording with `/confirm-email` (row 52 as built), one act |
+| R39 | Verify-email W5, S3 | "This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link." | HELD, RULED 08:23: STAYS | DRAFT: "This link did not confirm your email. It may have expired: sign in and send a new one." | One wording with `/confirm-email` (row 52 as built), one act; not built: no call in `src/` sends a new confirmation link (no resend of the sign-up mail; `auth/AuthPanel.jsx` line 87 answers an unconfirmed sign-in with the check-your-inbox line), so the draft's remedy is not shown true. The same holds of row 52's line as built: for the chair |
 | R40 | Confirm-email W3 | "We could not confirm this link…" | DONE | (row 52 as built) | |
 | R41 | Verify-email and confirm-email O5 | the heading "Confirm your email" over the error | FORM | (part two) | The heading serves every state of the page; a word for the error alone needs a condition |
 | R42 | Every page: C4, R1, R3; set-new-password W5; reset O2, R3 | (weights, sizes, inks, labels tied to fields, where the name links, a new line) | FORM | (part two) | |
 
 PART TWO'S ADDITIONS (FORM, NOT THIS UNIT'S), by the read: R1, R6, R7, R10, R19, R20, R23, R28, R30, R34, R41, R42 above;
 none built. HELD FOR THE CHAIR: R16, R17, R24, R26, R27, R29, R35, R39 (drafts above; nothing built).
+
+
+## PART SIX: THE CHAIR'S RULINGS OF 08:23 UTC, BUILT (STRICT G 2)
+
+- ROW 149, GONE: the element, its condition (a reader neither elevated nor on Cartographer) and its closed-doors mark
+  taken out of `AccountSubscriptionSection.jsx`, with the two imports that only it used; the census row SB3 taken out
+  of `tests/helpers/doorSites/selling.js` (11 rows to 10; nothing else in the census moves). `doorsCuresCensusRows`'s
+  SB3 cases re-aimed to the line's absence in all four states of the doors, anchored on the plan's row.
+- ROW 128: "Your changes could not be saved. Try again." (`AccountPage.jsx`, the one fallback both saves print).
+- R17: the 150 pack's label "33% off" (`src/config/pricing.js`, that one label); a pin added, red first:
+  `tests/config/pricing.test.js`, the label and the discount it states.
+- R29: "…where people get stuck." (`PrivacySettings.jsx`).
+- R35 not built (unit J's key); R39 stays (no remedy shown true); R16, R24, R26, R27 kept.
+
+| Test | Old | New |
+|---|---|---|
+| `tests/components/doorsCuresCensusRows.test.jsx` | SB3: the line's two sentences and its one mark, in four states of the doors | SB3: no such line and no mark, in the same four states, the plan's row present |
+| `tests/helpers/doorSites/selling.js` | 11 rows, SB3 among them | 10 rows |
+| `tests/copy/wordsBuildC.pins.test.js` | E1 "Your profile was not saved. Try again." | "Your changes could not be saved. Try again." |
+| `tests/config/pricing.test.js` | (no pin of the label) | the 150 pack reads "33% off", and its price per credit against the 25 pack's is 33 percent off, rounded down |
