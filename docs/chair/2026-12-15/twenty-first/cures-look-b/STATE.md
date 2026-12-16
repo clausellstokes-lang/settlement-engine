@@ -41,8 +41,8 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (56) | the sign-in family in the house look (a ruled exception, not on the fast track) | STRUCK by the owner ("The sign in pop up is good as it is"; the chair's message of 11:18 UTC). Its edits, never committed, were undone; nothing of the pop-up or its pages changed |
 | (60) | THE FOUNDERS' HALL REDESIGNED IN THE HOUSE LOOK (the chair's 11:18 UTC message; the owner: "The founders hall needs to be redesigned"); no word changes | BUILT (this push), pictures sent to the chair first |
 | (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | BUILT (this push) |
-| (62) | the Account's picture a circle (the upload and the letter standing in for it) | NEXT |
-| (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | NOT BUILT |
+| (62) | the Account's picture a circle (the upload and the letter standing in for it) | BUILT (this push) |
+| (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | NEXT |
 
 ## UNIT (26)
 
@@ -304,6 +304,14 @@ new, signed out and signed in with the letter open: `pictures/60-founders-signed
 free meter's "Upgrade" (the launch skin with its "Available at launch" mark) is not drawn; once purchases open it stands
 as before, live, without the mark. The room line ("Room for 3 more saved settlements on Wanderer.") and its bar are
 untouched. Pictures: `pictures/61-library-1440-old-new.webp`, `-390-` (signed in, free, no saves).
+
+## UNIT (62), THE ACCOUNT'S PICTURE A CIRCLE (CURES LOOK B 3)
+
+`src/components/account/AccountProfileSection.jsx`: the Profile's avatar no longer passes `square` to the shared
+`PublicAvatar`, which draws its own circle for the uploaded picture and for the letter standing in for it (the gallery's
+and every other surface's form). Nothing of the upload, its words or its handlers changed; a comment in
+`AccountIdentitySection.jsx` says circle. `PublicAvatar`'s `square` option is now used by no caller (kept, not removed).
+Pictures: `pictures/62-account-profile-1440-old-new.webp`, `-390-` (signed in, no upload: the letter).
 
 ## CHOICES MADE, FOR STRIKING
 
