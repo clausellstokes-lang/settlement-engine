@@ -16,8 +16,8 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (5) | Pricing: the launch button's "Available at launch" loses its pale box; small light letters under "Subscribe" | BUILT `90a55c8a879fc0c542a85568160d5baf2bdd5397` |
 | (6) | the phone's mark before "Actions" to the line's right end, the ruled pair | BUILT `8ccc8ffdec07764a8477a9cde445295c0a4ffce8` |
 | (8) | the phone's bottom bar takes the header's letter case | BUILT `47ab01491571849b875e680a40c30c05f974c2bd` |
-| (9) | at 390 the made draft's dark bar takes the blotched edge it has at 1440 | BUILT (this push) |
-| (10) | the joint's one red (saved page at 1440, the right box's first line inside the dark's foot band); its checks at 1920 and of the left box | not begun |
+| (9) | at 390 the made draft's dark bar takes the blotched edge it has at 1440 | BUILT `86830e1604382de6955384ac3358c831f18977d2` |
+| (10) | the joint's one red (saved page at 1440, the right box's first line inside the dark's foot band); its checks at 1920 and of the left box | BUILT (this push) |
 | (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | not begun |
 | (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | not begun |
 | (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | not begun |
@@ -68,6 +68,22 @@ under `min-width: 601px`). The desk's rules are the same rules: nothing moves at
 same foot (the same generated image). Ran by name: `washOutlines`, `washWrapper`, `siteGrammarSheet`, `arrowHeader`: 110
 of 113 run; the three red of `washWrapper` (2) and `arrowHeader` (1) are red alike on the base; ONE NEW RED, listed below.
 
+## UNIT (10)
+
+THE CHECKS NOT RUN, RUN (`e2e/dossier-bar-box-joint.spec.js`, whole, by the scratch config on the container's browser): at
+1440 and 1920, made and saved, the box at the left and at the right: 8 of 8 green, before the cure and after it. No case of
+that run met a list too long for its spot (each town's list fit), so the red was MEASURED BY HAND: a saved page, the box
+at the right, at 1440 by 600 (a list too long for its spot): the box was lifted by the one spot's rule up into the bar, its
+first line under the dark. CURE (`organic/DossierRail.jsx`, `organic/dossierRail.css`): the part hands two more lengths
+beside the others, `--lk-bm-clear` (the dark's foot band's end: the bar's foot and `--wash-dark-below`) and `--lk-bm-least`
+(the box's height but its list, and three of the list's lines); the spot's least is no higher than the band's end wherever
+the box's least form fits under it, and there the list scrolls inside the box (the sheet's own scrolling list). On a
+window too short for even that (360 px tall) the one spot's rule lifts it as before (T-51 point 1 (g) (viii)). At 1440 by
+900 with a long list the box now stands at its spot under the band, its list scrolling. Ran: the joint's spec 8 of 8;
+`e2e/bookmarks-one-spot.spec.js` 1 of 3, its two red the base's own, the same 36 faults on the base (a worktree at
+`8ccc8ffde` on a second server) and here; `dossierBookmarks`, `dossierRailLive`, `dossierBookmarksSide` 42 of 42 (one pin
+re-aimed, signed below).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -80,10 +96,16 @@ of 113 run; the three red of `washWrapper` (2) and `arrowHeader` (1) are red ali
 4. (8) The tablet's 0.02em letter spacing on the bar is kept as it is (it was set for capitals; it is the tablet's alone).
 5. (9) The phone takes the desk's figures whole (foot band 9 px above, 23 below, ends 32, room 10 px between the bar and the
    search row), not figures of its own; and a saved page's bar at 390 takes it as a made draft's does.
+6. (10) The box's least form under the band keeps three lines of its list (4.5rem); below that the old lift stands. On a
+   window of 600 px tall the box is still lifted (its least form does not fit under the band at the right side's floor of
+   11.5rem); at 900 it is not.
 
 ## SIGNED BY THE SEAT (N-96)
 
-None.
+1. (10) `tests/ui/dossierBookmarks.test.jsx` line 100, the pin of the spot's rule: old `clamp(max(var(--lk-bm-top,
+   var(--lk-sl-dock)), var(--lk-bm-card, 0px)), ...)`, new the same with a third term `min(var(--lk-bm-clear, 0px),
+   var(--lk-bm-at, var(--_bm-rest)), 100vh - var(--_bm-floor) - var(--lk-bm-least, 100vh))`; the cause: the rule this unit
+   changes, pinned letter for letter as before (no looser).
 
 ## TO FIX AFTERWARDS
 
@@ -97,6 +119,9 @@ None.
    three faces; not run here; by its words it will red at 390 under unit (9) and wants the same re-aim.
 4. `tests/components/washWrapper.test.jsx` (two "generate" cases) and `tests/components/arrowHeader.test.jsx` (the hang
    case): red on the base alike.
+5. `e2e/bookmarks-one-spot.spec.js`: "one spot at 1,440 by 900 and 1,920 by 1,080" (its locator `aside.lk-dr summary` now
+   meets the box's two head lines of BOX FOLDS 1: a strict-mode red) and "a short window" (36 faults at 1440 by 360: the
+   actions' foot past the box's, a second scroll inside it): both red on the base alike.
 
 ## FOR THE OWNER'S SIGNING
 

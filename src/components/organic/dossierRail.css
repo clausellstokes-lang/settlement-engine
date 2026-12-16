@@ -84,7 +84,7 @@
     .lk-dr-pin {
       display: block; grid-area: 1 / 1; justify-self: start; align-self: start; width: 0; height: 0;
       --_bm-rest: var(--lk-bm-rest, var(--lk-bm-top, var(--lk-sl-dock))); --_bm-floor: var(--sf-footer-inset, 0px);
-      --_bm-spot: clamp(max(var(--lk-bm-top, var(--lk-sl-dock)), var(--lk-bm-card, 0px)), 100vh - var(--_bm-floor) - var(--lk-bm-h, 0px), var(--lk-bm-at, var(--_bm-rest)));
+      --_bm-spot: clamp(max(var(--lk-bm-top, var(--lk-sl-dock)), var(--lk-bm-card, 0px), min(var(--lk-bm-clear, 0px), var(--lk-bm-at, var(--_bm-rest)), 100vh - var(--_bm-floor) - var(--lk-bm-least, 100vh))), 100vh - var(--_bm-floor) - var(--lk-bm-h, 0px), var(--lk-bm-at, var(--_bm-rest)));
       position: sticky; top: var(--_bm-rest); z-index: 2;
     }
     .lk-dr[data-scrolls] > .lk-dr__body { overflow-y: auto; }
