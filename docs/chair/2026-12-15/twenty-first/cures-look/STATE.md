@@ -345,7 +345,7 @@ touches run on the base first (a scratch worktree at `0aa137fb`).
 | merge | THE THIRD MERGE `eafdbfab9d96666a04d208396e4716a8e28afa3b` merged into the lane (a merge) | MADE `5ebb8e4f3` (pushed) |
 | (31) | the Account's AI model choice to the head of Data, its own Save (SECURITY-CLASS PAGE: the chair reads it whole before it joins) | BUILT `e13dd0b1b8bb57e3a1c064b66e5fb45a3262a591` |
 | held | the Account's tabs at 390 to 14 px, its chosen tab a blot, its model choice an underline field | STAND (measured; nothing to build): see below |
-| (21) | the 23 reds of (12), re-aimed to the ruled floor | not begun |
+| (21) | the 23 reds of (12), re-aimed to the ruled floor | BUILT (this push): 23 of 23 green |
 
 ## UNIT (27)
 
@@ -434,6 +434,15 @@ THE FLOOR, RE-WALKED (the (12) walk's rule) on the Account's seven sections and 
 its notes and switches' lines at 11 px, body text under the floor's 14): NOT RAISED, since order (31) holds that nothing of Data's
 consent changes; sent to the chair.
 
+## UNIT (21)
+
+THE 23 PINS OF (12) (CURES LOOK 1's TO FIX AFTERWARDS item 6), each re-aimed to the ruled floor exactly (14 for a pressed word, 12
+for another needed word), each old beside new under SIGNED BY THE SEAT. A markup capture was taken again ONLY where, with every
+`font-size` masked on both sides, the render equals the old capture byte for byte (checked by a scratch test, never committed).
+RAN on the merged tree, the six files: 84 of 89; THE FIVE RED ARE NOT OF THE 23: `phoneChromeFloor.census`'s three base reds
+(CURES LOOK 1's item 1) and `editorHalo` A2a and A2b, whose opened sheet differs from its capture by MORE THAN THE FLOOR (the
+sheet's frame, its inks as the site's tokens, its close "×" now "Close": another lane's redraw), so by the order NOT re-aimed: listed.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 2)
 
 1. (27) The crisis tab, chosen, is underlined as its siblings are, and its words take the siblings' ink; nothing of red remains on
@@ -453,7 +462,27 @@ consent changes; sent to the chair.
    (`.lk-tabs__tab--act.sf-btn:hover:not(:disabled) { background-color: transparent; }`) stands; the cause: the rule this unit takes
    out by the owner's word, re-aimed to what replaces it (no looser: it pins both the absence and the hover fill kept off).
 
+2. (21) `tests/components/helpPopoverName.test.jsx` (16 cases): old, the base capture compared with one normalized token (the
+   Button's corner); new, a second named token on the base side only, the mark's `font-size: 11px; font-weight: 800; cursor:
+   pointer;` read at 14 px (the pressed floor, the shared Button's small size since (12)), and the last describe asserts positively
+   that the drawn mark carries 14 px and not 11; the stored base unchanged.
+3. (21) `tests/components/publicChromeFloor.census.test.js` (3): "DESKTOP IS UNTOUCHED": old `chromeFontSize(px, false) === px`; new
+   `=== Math.max(px, DESK_CHROME_FLOOR)` (prose's identity kept); the roster's `src/App.jsx` row: old chrome 1, new 0 (the bottom
+   bar's one site now a plain 14 px since (12)); the liveness floor: old `>= 10`, new `>= 9`, by that one site and no other.
+4. (21) `tests/components/phoneChromeFloor.census.test.js` (1): the RULINGS row `src/components/primitives/Button.jsx` (count 1)
+   deleted, its last ruling cured by (12) (a ruling deleted tightens the guard).
+5. (21) `tests/components/dossierPhoneProse.test.jsx` (1): old the desk chip `toBe(10)`; new `toBe(Math.max(10, DESK_CHROME_FLOOR))`
+   and `toBe(12)`.
+6. (21) `tests/components/createFormFrame.disclosureDefault.base.json` (1 case): the Disclosure's default render taken again, shut
+   and open; its one change the floor (the mark 11 to 12 px, the hint 10 to 12 px), every other byte equal (sizes masked).
+7. (21) `tests/components/primitives/editorHalo.test.jsx` A1 (1): the popup's capture taken again; its one change the floor (its
+   title 9 to 12 px, its body 10 to 12 px), every other byte equal (sizes masked); its note names the move.
+
 ## TO FIX AFTERWARDS (CURES LOOK 2)
+
+00. `tests/components/primitives/editorHalo.test.jsx` A2a and A2b: the two sheets' opened captures differ by more than the floor
+   (the sheet redrawn in the new look); for whoever owns that redraw (CURES REDS 2), not re-aimed here. Under the floor and not of
+   the 23, seen while re-aiming: the help popover's own body (11 px) and link (10 px) in `HelpPopover.jsx`.
 
 0. The Data section's privacy block (`PrivacySettings.jsx`) at 11 px: under the floor, held by order (31)'s "nothing of consent
    changes" until the chair rules.
@@ -475,7 +504,7 @@ consent changes; sent to the chair.
    third merge (THE CHAIR'S MESSAGE OF 03:26 UTC: pushed at `eafdbfab9d96666a04d208396e4716a8e28afa3b` on
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
-   NEXT IS (21).
+   (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
 3. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
    `--no-verify`. After each push one line to the chair (session_019yED1Q88q87QZZumdG6rAK): CURES LOOK 2 UNIT <n> BUILT <sha>,
    with the count of CHOICES MADE; or CURES LOOK 2 STOP and the label. Scratch tools (a vite server in `--mode e2e`, Playwright

@@ -32,7 +32,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import { proseFontSize, PHONE_CHROME_FLOOR, PHONE_PROSE_FLOOR } from '../../src/design/proseScale.js';
+import { proseFontSize, DESK_CHROME_FLOOR, PHONE_CHROME_FLOOR, PHONE_PROSE_FLOOR } from '../../src/design/proseScale.js';
 
 function installMatchMedia(matches) {
   window.matchMedia = vi.fn((query) => ({
@@ -129,12 +129,15 @@ describe('the NPC card', () => {
       .toBeLessThan(PHONE_PROSE_FLOOR);
   });
 
-  it('keeps its own 10px step on a desktop — the floors are a phone rule', async () => {
+  // Re-aimed (CURES LOOK 2, unit (21)): the words' floor of the chair's (12) holds a chrome label at 12 px at the desk as well
+  // (proseScale.js DESK_CHROME_FLOOR), so the chip's own 10 px step reads at that floor, and at no more.
+  it('keeps its own 10px step on a desktop, raised to the desk\'s chrome floor and no further', async () => {
     installMatchMedia(false);
     const { container } = await renderCard();
     const chip = secretChip(container);
     expect(chip, 'the Secret label chip should still render').toBeTruthy();
-    expect(px(chip)).toBe(10);
+    expect(px(chip)).toBe(Math.max(10, DESK_CHROME_FLOOR));
+    expect(px(chip)).toBe(12);
   });
 });
 
