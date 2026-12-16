@@ -18,13 +18,15 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (8) | the phone's bottom bar takes the header's letter case | BUILT `47ab01491571849b875e680a40c30c05f974c2bd` |
 | (9) | at 390 the made draft's dark bar takes the blotched edge it has at 1440 | BUILT `86830e1604382de6955384ac3358c831f18977d2` |
 | (10) | the joint's one red (saved page at 1440, the right box's first line inside the dark's foot band); its checks at 1920 and of the left box | BUILT `7c251ded72da55f644c1a074b876bb7a6008a46b` |
-| (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | BUILT (this push) |
-| (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | not begun |
-| (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | not begun |
-| (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | not begun |
-| (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | not begun |
-| (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | not begun |
-| (17) | Pricing's plans table: both columns draw the right column's check mark | not begun |
+| (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | BUILT `741a47f8e0a92d37ad00800c431808ab2a428186` |
+| (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | BUILT `34141509f099c790a40243c424a6dc25fb39e079` (the Account's tabs held for the third merge) |
+| (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | BUILT `98b5e2226d033ec93c3ff26d15882baf3133e3c5` |
+| (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | BUILT `94ed8495d0dd740f8d9547d7cf05a6e928bae92c` |
+| (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | BUILT `80f4fca94fe2f4b7c606d74f366f03e26b6fd4ba` |
+| (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | BUILT `a4111c703a919abc1b91c240d39471edf9d990eb` |
+| (22) | (the chair's messages of 02:19, 02:24 and 02:33 UTC) item 1: at 390 the floating arrow lies over no words; item 2: the walk of the 13 pages at 1440 and 390 for any square left, each drawn as its variant's blot; 1b: the Surveyor's door as a slim AI-ink bookmark with its label down the tab | item 1 BUILT `6225ad22c11a16b8984d8a3bf609c66e3c26bc21`, amended `b49ea5c8f1fc47ae76411584860c62f44d0bb4f4` (accepted and signed, 02:48 UTC); item 2 and 1b BUILT `f80dcd871fa31d118ef13e241cc93fc23f14e5ed` (accepted 02:56 UTC); the fields BUILT `6de013df5936eb832c7807888ebd88702a8309d7` |
+| (21) | (the chair's message of 02:18 UTC) the 23 reds of (12) re-aimed to the ruled floor exactly, each old beside new under SIGNED BY THE SEAT; a case needing more than the floor's change is listed and stopped on | not begun |
+| (17) | Pricing's plans table: both columns draw the right column's check mark | BUILT `8c5796542dc08fbc18eb47f0d572b3f70f8e4886` |
 
 ## UNIT (5)
 
@@ -100,6 +102,138 @@ Ran by name: the twelve unit files that name either part (the two security cases
 the two red the base's own (`libraryLedgerPhone`, the row's capitalised word, X-9 point 2 (a); `playerFilesAtRest` (f), the
 census naming `src/domain/briefs/composers.js`).
 
+## UNIT (12)
+
+MEASURED FIRST (a scratch walk, Chromium, every visible word's computed size; the painted header, pictures and the words
+hidden for screen readers left out; a word inside a button, a link, a tab, a summary or a select counted as pressed): 13 pages
+(`/`, `/create`, a made draft, `/settlements`, `/compendium`, `/about`, `/about/guide`, `/account`, `/pricing`, `/gallery`,
+`/founders`, `/roadmap`, `/terms`) at 1440 and at 390, signed in by the mock: 384 words under the floor before, 53 after.
+EVERY PLACE RAISED:
+1. `src/design/proseScale.js` `chromeFontSize`: a desk floor of 12 (`DESK_CHROME_FLOOR`) beside the phone's: every size the
+   helper carries (1,152 call sites) stands at 12 or more at the desk (it was the identity there: 10 and 11 px labels on the
+   Library's samples and quota line, the Account's field notes, the launch pill, the roadmap's chips, and the rest it carries).
+   New `PRESSED_FLOOR = 14` exported beside it.
+2. `src/components/primitives/Button.jsx` SIZES: the words of `sm`, `md` and `lg` at 14 (they were 11, 12 and 13): every
+   shared button of the site, Create's small buttons among them (11 px, the chair's first named).
+3. `src/components/footer/LegalRibbonRow.jsx`: the footer's links at 14 (12).
+4. `src/App.jsx`: the phone's bottom bar seats at 14 (12 at a phone, 10 between 640 and 1024); measured at 390 and 360: no
+   seat ellipsises.
+5. The dossier kit's pressed lines at the house's UI-large step (`--oc-type-uiL`, the kit's `--lk-t4`: 14 px at a phone, 15 at
+   the desk; they stood at the label step, 12 and 12.5): `styles/organicDevices.css` `.lk-verb` and `.lk-verb--act`;
+   `organic/dossierRail.css` the box's head lines' words (`.lk-dr__label`), the phone row's "Actions" (`.lk-dr-row__ctl`),
+   the box's section links (`.lk-dr .lk-sl-list a`) and the action lines in the box and in the row's menu (`.lk-act__press`
+   there): the section list's and the action line's own sheets are unchanged, so each still draws as the other.
+6. `src/styles/siteGrammar.css`, a section of this seat's own at its foot: a filter's heading at a phone keeps 14 px (the
+   label voice set 12): the Gallery's filter heads.
+LEFT UNDER THE FLOOR, BY NAME: the launch pill's "Available at launch" inside a locked button (12: a state, not the pressed
+word); the labels "Jump to" and "AI model preference" (12: labels, at their floor); the dev-only "flags" button; THE ACCOUNT'S
+SECTION TABS AT 390 (12: held until the third merge brings ACCOUNT SHEET 1's sheet into this lane). Ran by name: every unit
+file that reads one of the changed parts (61 files, 729 cases): against the base worktree 25 cases newly red, cured since in
+two (`organicDevices`: the kit's sheet now reads only its five sizes; `sectionListLive`: the list's own sheet is unchanged,
+the box's links raised from the rail's sheet); THE 23 LEFT are listed under TO FIX AFTERWARDS.
+
+## UNIT (13)
+
+MEASURED at 390 and 360 (the Library seeded as `e2e/library-folder-head.spec.js` seeds it: a folder of a long name holding one
+settlement, and one loose settlement): after unit (11) the page no longer widened, but both ledgers stood wider than their
+scroll wrappers (456 in 316, 421 in 334): the row's last columns, "Health" cut at "Stra" and the actions with the "Actions"
+head, stood off the screen. CAUSE: the row's name and its campaign line (`settlements/SettlementCard.jsx`) were unbreakable
+(`nowrap`, the campaign line also unshrinkable), 282 px in a phone's cell. CURE: at a phone both wrap (`whiteSpace: normal`,
+the campaign line may shrink); at the desk as before. AFTER: 316 in 316 and 316 in 334 at 390; 286 in 286 and 289 in 304 at
+360; every column on the screen. WITH IT, A CONSEQUENCE OF UNIT (12) CURED HERE: the row's "Open" set its own size inline at
+12 px (below the floor, and after (12) under "More" at 14, where its pin holds it a size above): it takes the scale's next
+step, 15 (`FS.lg`). Ran by name: the 24 unit files naming `SettlementCard` and `libraryLedgerPhone`: 461 of 467, the six
+red the base's own (`deepCraftKillList` 4, its ceilings, red alike on the base; `libraryLedgerPhone`, X-9 point 2 (a);
+`lookSiteLibraryFinds` "a size above More", red after (12) and cured here).
+
+## UNIT (14)
+
+`src/styles/organicDevices.css`, the kit's crisis sub-tab: the blot the site's buttons draw (`styles/blot.css`: the ink as
+the element's own layer under its words, masked by the generated outline), drawn by the kit's sheet on `.lk-tabs__sub.is-crisis`
+in the bar's dark (`--lk-bar-ground`, the square's own colour), its tight outline (`--blot-tight-2`, `--blot-tight-rx`); its
+red word, weight, padding and place unchanged; no class added (the tab's markup is pinned letter for letter by two tests).
+Until the blot's late sheet has arrived, and wherever masks or colours do not allow it, the patch has no outline and no reach:
+today's square. The sub-tabs' row scrolls sideways, so it clips above and below: the patch keeps to the tab's height and
+wanders at its ends. On a hover the patch stays the ground (the square's hover ground is laid aside in the same block; its
+pinned rule stands and still serves where no mask is). Seen at 1440 and at 390 on a crisis town. Ran by name:
+`organicIndexTabs`, `organicDevices`, `crisisTab`: 40 of 40.
+
+## UNIT (15)
+
+`src/styles/organicDevices.css`: the chosen main tab (`.lk-tabs__group.is-on`) has no box (its edge and its ground laid
+aside, on hover too) and takes the sub-row's own mark of a chosen tab, a 2 px underline in the rubric, standing on the
+groups' rule; its words the page's ink. At 390 "SUMMARY" no longer runs out of a box into "SYSTEMS" (seen). No markup moved
+(the class pins hold). Ran by name: `organicIndexTabs`, `organicDevices`: 32 of 32.
+
+## UNIT (16)
+
+`src/App.jsx`, the scroll buttons' stack at the window's lower right (up, and at the desk down): each a shared Button that
+brought its own box (a translucent dark fill, a gold edge, a rounded corner, a shadow, a blur), which kept it out of the blot.
+Those are laid aside; the button keeps its 44 by 44, its gold arrow and its place, and hands the shared blot the site's black
+(`--oc-btn-blotchosen`, the chosen reading's ink, the bar's dark) as its ink and its fallback fill, in the tight outline. Seen
+on Pricing at 1440 (both) and at 390 (up alone). No unit test reads these buttons.
+
+## UNIT (17)
+
+MEASURED at 1440 and 390: both columns draw one tick (the site grammar's `.sg-tick`, the same rule, the same size); the left
+column's leaned past its own left edge (its rotation and its nudge) and the table's scroll wrapper cut it off there, so it read
+as another mark. CURE: `src/styles/pricingPage.css`, a section of this seat's own at its foot: the plans table's ticks take a
+small room before them (0.2em), the same in both columns; each now draws whole, as the right column's did (seen at both
+widths). Ran by name: `launchLock.pricing`, `pricingGround`, `siteGrammarSheet`: 40 of 40 run (2 skipped by the file itself).
+
+## UNIT (22), ITEM 1
+
+THE CHAIR'S MESSAGES SINCE SEATING, HELD: 01:07 (units 14 to 17), 01:18 ((16) added: at 390 the floating arrow lies over no
+words; (18), (19)), 02:05 ((20)), 02:18 ((12) accepted; (21)), 02:19 ((22)), 02:24 ((22) 1b), 02:28 ((18) to (20) GIVEN TO
+ANOTHER BUILDER, none begun here), 02:33 ((13) to (16) accepted; (22) item 1 is (16)'s phone addition). THE ORDER NOW: (22)
+item 1, item 2, 1b; then (21).
+MEASURED at 390 on Pricing, scrolled: the floating back-to-top blot stood at the right over the page's words (a phone has no
+margin). CURE (`src/App.jsx`): on a phone, while the arrow shows, it is the bottom bar's last seat, 44 px wide, its gold arrow
+on the bar's dark, its words ("Scroll to top", "Back to top") and its press the floating arrow's own; the floating stack is
+not drawn on a phone (it held the up arrow alone there). The desk is unchanged. Measured: at 390 and 360 six seats, none cut
+(the five words need 275 px with their padding at 360). App.jsx keeps under its 600-line ceiling (the seat written on one
+line). Ran by name: `phoneBarOrder.walker`, `bottomAnchoredChrome.walker`, `navFlowArrows`, `publicChromeFloor.census`: 50 of
+53, the three red the ones (12) listed (for (21)).
+AMENDED BY THE CHAIR'S WORD OF 02:41 UTC (item 1 accepted in its form; (17) accepted): the seat is mounted at all times on a
+phone, so no seat moves when the arrow comes and goes; the arrow fades within its own room (opacity and visibility, 0.2s),
+hidden from sight, press and reading order while it does not show; under reduced motion the site's own rule (`a11y.css`)
+collapses the fade. Measured at 390 and 360, at rest and scrolled: every seat's place and width equal in both states, none
+cut; the arrow hidden at rest, shown after a scroll. `phoneBarOrder.walker`, `bottomAnchoredChrome.walker` green; `navFlowArrows`
+15 of 15 after its two counts were re-aimed (signed below).
+
+## UNIT (22), ITEM 2 AND 1b
+
+ITEM 2, THE WALK (a scratch walk, Chromium, the 13 pages of the (12) census at 1440 and 390, signed in by the mock): every
+button, link, tab, summary and select outside the painted header, the dialogs, the phone bar, the dossier's tabs and the
+footer, that draws a filled ground behind its words or a visible edge on four sides and no blot. FOUND, AND NOTHING REDRAWN:
+the skip link ("Skip to content", seen only under the keyboard's focus: kept); the dev-only "flags" button (not the
+product's); two select fields (the Account's model preference, the Gallery's sort: fields, not buttons: kept); THE ACCOUNT'S
+CHOSEN SECTION TAB ("Profile", a filled ground at 1440 and an edge at 390): held with the Account's tab sizes until ACCOUNT
+SHEET 1's sheet is in this lane, then drawn as its variant's blot. No other square stands on those pages on this tree.
+THE CHAIR'S LINES OF 02:52 UTC (the phone's Actions menu on a settlement's page and the upgrade cards after a save,
+`pricing/PricingMomentCard.jsx` and its locked button, are ANOTHER BUILDER'S: the walk met neither on its pages, nothing
+changed there) AND 02:54 UTC (A FIELD IS NOT A BUTTON: an underline, not a blot), HELD. THE FIELDS' WALK (inputs, selects
+and text areas on the same 13 pages, both widths): four drew a box on four sides. OLD BESIDE NEW, all in a section of this
+seat's own at the foot of `src/styles/siteGrammar.css` (a doubled class, so each page's own sheet is outranked whatever its
+order): the grammar's select (`siteGrammar.css` line 210, `.sg .sg-field select`: the Gallery's sort), the Gallery's search
+(`galleryPage.css` line 8, `.gx-input`) and the Compendium's search (`compendiumPage.css` line 21, `.cx-search`): OLD a box
+of 1 px on four sides in the boundary's ink on the page's white ground; NEW one rule beneath in the same ink, no box, no
+ground, the words at the field's left edge as the dossier's search sets them; words, 16 px size, 44 px height and focus
+outline kept (measured at 1440 and 390). HELD for the third merge: the Account's model choice (`account-model-preference`, a
+select boxed on four sides). Ran by name: the eight files that read these sheets: 148 of 165 run, the 17 red all red before
+this change (the base's or (12)'s listed pins).
+1b, THE SURVEYOR'S DOOR, OLD BESIDE NEW. OLD: at the desk, signed in (seen with the mock's admin), a pale AI-register box 44 by
+32 with a slate edge, a rounded right side and a shadow, no word at rest, its label a flag shown on hover. NEW
+(`surveyor/SurveyorDoor.jsx`, the Button's style at the desk only; `src/index.css`, a block under the phone's Form B): no box
+of the Button's (no ground, no edge, no corner, no shadow); 44 px wide and as tall as its label (150 px measured), which is
+written down the tab at rest, foot to head, in the flag's small capitals, in the AI blot's word ink; the hover flag gone (the
+words are shown); its ground the site's blot in its AI ink (`--oc-btn-blotai`), the tight outline, its window side carried
+past the edge so the bookmark stands straight there and wanders on its free side; until the blot's sheet arrives, a plain
+AI-ink tab; under forced colours no patch. Same place, same rules of showing, same label key, same press. The phone's Form B
+unchanged. Ran by name: the eight files naming the door (`surveyorDoor`, `surveyorDoorPress`, `doorsWorksSurveyor`,
+`surveyorProposalCard`, `uiA11yContract.walker`, `bottomAnchoredChrome.walker`, `surveyorPanelsLazy`, `doorRouter`): 115 of
+115 run.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -115,6 +249,29 @@ census naming `src/domain/briefs/composers.js`).
 6. (10) The box's least form under the band keeps three lines of its list (4.5rem); below that the old lift stands. On a
    window of 600 px tall the box is still lifted (its least form does not fit under the band at the right side's floor of
    11.5rem); at 900 it is not.
+7. (12) The floor for pressed words is met by 14 exactly (not the next step of the scale), except the dossier kit's lines,
+   which take the kit's own UI-large step (14 at a phone, 15 at the desk) so the kit keeps its five sizes.
+8. (12) The desk floor of 12 is laid in the one helper (`chromeFontSize`), so it reaches every size routed through it,
+   admin's pages included, not page by page.
+9. (12) A section list standing without the box, and an action line outside the box and the row's menu, keep the label size
+   (their own sheets are unchanged; both pins hold that the one is drawn as the other).
+10. (13) At a phone a long name and its campaign wrap onto more lines; nothing is cut with an ellipsis.
+11. (13) "Open" at 15 px, the step above "More" (14), by the pin's own rule.
+12. (14) The crisis blot takes the tight outline (the sub-tabs stand in a row, as tight blots do), the first of its family
+    (`--blot-tight-2`), with no reach above or below (its row clips there).
+13. (15) The chosen main tab's underline spans the tab's whole width, as the sub-row's does.
+14. (16) The black is the chosen reading's ink (`--oc-btn-blotchosen`, #1B1408); the arrow stays gold; the tight outline, so
+    the blot stays small; before the blot's sheet arrives the plain box keeps the shared button's sepia edge.
+15. (17) The ticks of both columns move 0.2em to the right (the same in each), rather than the wrapper giving up its clip.
+16. (22) item 1: "the page gives it room or it stands clear": it stands clear, as the phone bar's last seat while it shows,
+    rather than a gutter kept free down every phone page (52 px of reading width lost) or the arrow hidden while it covers text.
+17. (22) item 2: the skip link and the form's select fields are not pressable buttons in the owner's sense and keep their
+    edges; the dev-only "flags" button is not the product's.
+18. (22) 1b, OLD BESIDE NEW (as the chair asked, under this list): old, an empty pale square 44 by 32 with the label a hover
+    flag; new, a slim AI-ink blot bookmark 44 wide, the label down the tab foot to head at rest, no flag. The words' ink is the
+    AI blot's own word ink; the blot is the tight outline, straight at the window's edge.
+19. (22) fields: the underline is the boundary's 3:1 ink (`--oc-btn-border`), and a field's words start at its left edge (no
+    inset), as the dossier's search; the three rules stand in the grammar's foot, not in each page's sheet.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -122,6 +279,10 @@ census naming `src/domain/briefs/composers.js`).
    var(--lk-sl-dock)), var(--lk-bm-card, 0px)), ...)`, new the same with a third term `min(var(--lk-bm-clear, 0px),
    var(--lk-bm-at, var(--_bm-rest)), 100vh - var(--_bm-floor) - var(--lk-bm-least, 100vh))`; the cause: the rule this unit
    changes, pinned letter for letter as before (no looser).
+2. (22) item 1 amended: `tests/components/navFlowArrows.test.jsx`, two presence controls that counted the phone bar's buttons as
+   its five seats (lines about 313 and 366): old `nav[aria-label="Primary"] button` counted 5; new the same selector less the
+   arrow (`:not([aria-label="Scroll to top"])`) still counted exactly 5, and one assertion added that the arrow's seat stands
+   last; the cause: the seat this unit keeps mounted (N-96 (a), the row the change adds). `navFlowArrows` 15 of 15.
 
 ## TO FIX AFTERWARDS
 
@@ -141,17 +302,53 @@ census naming `src/domain/briefs/composers.js`).
 5. `e2e/bookmarks-one-spot.spec.js`: "one spot at 1,440 by 900 and 1,920 by 1,080" (its locator `aside.lk-dr summary` now
    meets the box's two head lines of BOX FOLDS 1: a strict-mode red) and "a short window" (36 faults at 1440 by 360: the
    actions' foot past the box's, a second scroll inside it): both red on the base alike.
+6. (12) NEW REDS, each a pin of the old size or of the old rule, none run by the hook: `helpPopoverName` 16 (the help
+   popover's markup byte for byte, closed and open: its button's words now 14); `publicChromeFloor.census` 3 ("DESKTOP IS
+   UNTOUCHED: both helpers are the identity above the breakpoint", the roster's exact baselines, the walk's liveness);
+   `phoneChromeFloor.census` 1 (its rulings' register); `dossierPhoneProse` 1 ("keeps its own 10px step on a desktop, the
+   floors are a phone rule"); `createFormFrame` 1 (Disclosure without `sheet` byte for byte); `primitives/editorHalo` A1 (the
+   desktop popup byte-identical to its capture). Each wants its pin re-aimed to the ruled floor (the chair's (12)).
+7. (12) The Account's section tabs at 390 stand at 12: raised after the third merge is merged into this lane.
+8. `tests/ui/verbLineTarget.test.js` (4) (`src/styles/organicChrome.css`): red on the base alike.
+9. (13) `settlements/SettlementCard.jsx` will meet LIBRARY SHEET 1's sheet in the third merge (its rows: the name the link,
+   "Open" gone): this lane's lines there are the two `whiteSpace` at a phone and "Open"'s size, which goes with "Open".
+10. `tests/design/deepCraftKillList.test.js`: four ceilings red on the base alike.
 
 ## FOR THE OWNER'S SIGNING
 
 None.
 
+## CLOSE
+
+CLOSED AT THE SEAT'S LINE (its own estimate, 300,000), 2026-12-16 about 03:03 UTC, at the tip that carries this file. Every
+unit built here was pushed and reported; the chair accepted (5), (6), (8) to (17), (22) item 1 amended (its re-aim signed) and
+(22) item 2 and 1b; the fields (02:54 ruling) pushed at `6de013df` and reported. NOT BUILT: (21), and the Account's three held
+parts. Scratch tools (the vite server, the walk scripts) are lost with this session and are not needed to read anything here.
+
 ## RESUME PLAN (for a successor on another account)
 
-1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file, the seating message (record,
-   `seats/` or `prompts/START-CURES-LOOK-1.txt`), COMMON-TWENTIETH and COMMON-TWENTY-FIRST, then the chair's file
-   from X-7 on.
-2. The first unit marked "not begun" above is next; each is pushed alone by
-   `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`, then one line to the chair.
-3. When the chair names THE THIRD MERGE's sha: merge it into this lane (a merge, never a rebase), run the tests the
-   units touched, push.
+1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole, the seating message (record:
+   `seats/` or `prompts/START-CURES-LOOK-1.txt` under `docs/chair/2026-12-15/twenty-first/` on `lane/chair-2026-11-08`), the
+   order `orders/ORDER-0107-CURES-LOOK-1.txt`, COMMON-TWENTIETH and COMMON-TWENTY-FIRST, then the chair's file from X-7 on
+   (and every entry newer than X-9 that names this seat).
+2. BUILT AND PUSHED: (5), (6), (8) to (17), and (22) whole (item 1 amended, item 2, 1b, the fields). THE CHAIR'S ORDER OF
+   02:56 UTC: the fields (done), then (21), then the Account's parts after the third merge. NEXT: (21) (the 23 reds of (12),
+   TO FIX AFTERWARDS item 6, each re-aimed to the ruled floor exactly, 14 for a pressed word and 12 for another needed word;
+   a markup capture retaken only where the floor's size is its one change; each old beside new under SIGNED BY THE SEAT; a
+   case needing more than the floor's change is listed and stopped on). (18) to (20) are another builder's. HELD until ACCOUNT
+   SHEET 1's sheet is in this lane: (12)'s Account section tabs at 390, (22) item 2's Account chosen tab (its blot) and the
+   Account's model choice (an underline field). End
+   the turn after each push.
+3. WHEN THE CHAIR NAMES THE THIRD MERGE'S SHA (by message; the join `lane/fifth-join-2026-12-13` stood at the second merge
+   `bb487ca5` at 02:23 UTC): `git fetch origin lane/fifth-join-2026-12-13`, check its tip is that sha, then `git merge --no-edit
+   <sha>` (a merge, never a rebase). EXPECTED MEETINGS: `settlements/CampaignFolder.jsx` and `settlements/UnassignedLedger.jsx`
+   (this lane: each scroll wrapper's `position: relative`, unit (11)); `settlements/SettlementCard.jsx` (this lane: the name's
+   and the campaign line's `whiteSpace` at a phone, "Open"'s size, unit (13); LIBRARY SHEET 1 removes "Open": take its row and
+   carry the two phone `whiteSpace` lines onto whatever holds the name and the campaign); `src/styles/galleryPage.css` is not
+   touched here; the pricing sheet and the site grammar have this seat's section at their foot. Then re-run the Library walk
+   (no phone page wider than its window; both tables inside their wrappers at 390 and 360) and the floor census on the
+   Library, the Account and the visitor's page of a Gallery settlement, raise the Account's tabs (and any new place under the
+   floor) as unit (12) did, run the tests the units touched, push, one line to the chair.
+4. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
+   `--no-verify`. The scratch tools (a vite server in `--mode e2e` on 5173; Playwright scripts against it; a scratch config with
+   `executablePath: '/opt/pw-browsers/chromium'`, traces off, for a spec) are not committed and must be made again.

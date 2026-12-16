@@ -84,6 +84,10 @@ export function proseFontSize(desktopSize, mobile) {
 
 /** The smallest a CHROME line may render below the mobile breakpoint (px), on any route. */
 export const PHONE_CHROME_FLOOR = 12;
+/** The smallest a CHROME line may render at the desk (px): the same floor (CURES LOOK 1, unit (12)). */
+export const DESK_CHROME_FLOOR = 12;
+/** The smallest a PRESSED word may render, at every width (px): a button's, a link's, a tab's (CURES LOOK 1, unit (12)). */
+export const PRESSED_FLOOR = 14;
 
 /**
  * A chrome size for the width the reader is actually at — the sibling of
@@ -102,6 +106,8 @@ export const PHONE_CHROME_FLOOR = 12;
  * @returns {number} the size to render at now
  */
 export function chromeFontSize(desktopSize, mobile) {
-  if (!mobile) return desktopSize;
+  // THE WORDS' FLOOR AT THE DESK TOO (CURES LOOK 1, unit (12); the twenty-first chair's ruling: any word a reader needs, a label,
+  // a unit, a line of meta, at 12 px or more at 1440 and at 390): the phone's floor holds at every width.
+  if (!mobile) return desktopSize < DESK_CHROME_FLOOR ? DESK_CHROME_FLOOR : desktopSize;
   return desktopSize < PHONE_CHROME_FLOOR ? PHONE_CHROME_FLOOR : desktopSize;
 }

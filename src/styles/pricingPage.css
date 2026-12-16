@@ -97,3 +97,9 @@
 .sg .pr-plans tbody tr > td { padding-top: var(--space-2, 8px); }
 .sg .pr-plans tr > .pr-act-label { padding: 0; }
 .sg .pr-plans .sg-group th, .sg .pr-plans .pr-note td { grid-column: 1 / -1; }
+
+/* ------------------------------------------------------------------ CURES LOOK 1 --- */
+/* ONE TICK IN BOTH COLUMNS (unit (17); the chair's order of 01:07 UTC on 2026-12-16): the drawn tick leans past its own left edge
+   (its rotation and its nudge), and in the left column the table's scroll wrapper cut that off; a small room before it, the same
+   in both columns, lets each draw whole, as the right column's did. */
+.sg .pr-plans .sg-tick { margin-left: 0.2em; }

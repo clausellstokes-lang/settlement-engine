@@ -19,13 +19,16 @@
 .lk-dr__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .lk-dr__act { display: flex; flex-direction: column; max-width: 100%; min-width: 0; justify-content: center; }
 .lk-dr-row__menu .lk-act__press, .lk-dr-row__menu .lk-act__press.sf-btn { padding-block: 0; line-height: 2.75rem; }
+/* THE WORDS' FLOOR (CURES LOOK 1, unit (12)): an action's line is a pressed word, at the house's UI-large step (14 px at a phone, 15
+   at the desk), in the row's menu here and in the box beside its links (below); the line's own sheet (actionLine.css) is unchanged. */
+.lk-dr-row__menu .lk-act__press, .lk-dr-row__menu .lk-act__press.sf-btn { font-size: var(--oc-type-uiL); }
 
 /* NARROWER THAN 60rem: THE DOCKED ROW (the list's own row). "Jump to" at its left; at its right one control, "Actions", a word,
    which opens every verb. With no list the row holds "Actions" alone, at its right. */
 .lk-dr-row__more { position: relative; flex: none; margin-left: auto; }
 .lk-dr-row__ctl {
   list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem;
-  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
+  font-family: var(--_sans); font-size: var(--oc-type-uiL); font-weight: 700; color: var(--_ink-strong);
   text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
 }
 .lk-dr-row__ctl::-webkit-details-marker { display: none; }
@@ -102,11 +105,14 @@
     .lk-dr__head > summary { display: flex; align-items: center; gap: 0.75rem; }
     .lk-dr__head > summary::after { margin-left: auto; }
     .lk-dr > .lk-dr__head[open] > summary { border-bottom: 1px solid var(--_hairline); }
-    .lk-dr__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
+    .lk-dr__label { font-family: var(--_sans); font-size: var(--oc-type-uiL); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
     /* THE BODY: the list, which scrolls inside itself where the list and the actions do not both fit; one hairline; the actions,
        which stay whole. */
     .lk-dr__body { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
     .lk-dr .lk-sl-list { display: block; flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: var(--lk-dr-pad) 0; }
+    /* THE WORDS' FLOOR (CURES LOOK 1, unit (12)): the box's links and its action lines are pressed words, at the house's UI-large step (14 px at a phone,
+       15 at the desk); the list's own sheet keeps the label size where the list stands without the box */
+    .lk-dr .lk-sl-list a, .lk-dr .lk-act__press, .lk-dr .lk-act__press.sf-btn { font-size: var(--oc-type-uiL); }
     .lk-dr__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-dr-pad) 0 1rem; }
     .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
     .lk-dr__actions > .lk-dr__head > summary { min-height: 1.5rem; margin: 0 0 0.25rem; }
