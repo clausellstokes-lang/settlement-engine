@@ -26,7 +26,7 @@ import { fontFamily, radius } from '../../design/tokens.js';
 import {
   INK, SECOND, BODY, GOLD, GOLD_TXT,
   PARCH, PARCH_100, BORDER, CARD,
-  FS, SP, ELEV, sans, serif_,
+  FS, SP, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
@@ -132,7 +132,7 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
       <div style={{
         width: 11, height: 11, background: GOLD,
         border: dark ? '2px solid rgba(251,245,230,0.9)' : `2px solid ${CARD}`,
-        ...(dark ? { borderRadius: radius.button, boxShadow: ELEV[1] } : null),
+        ...(dark ? { borderRadius: radius.button } : null), // the road's points round, without their shadow (LOOK SITE 1 unit 4; the chair's ruling of 02:56 UTC on 2026-12-16)
         margin: `${SP.sm}px 0`,
       }} />
       {/* The stop's label and its gold mark are words in spaced capitals, never pills (LOOK SITE 1, unit 4). */}
@@ -140,8 +140,8 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
         <span style={{
           fontFamily: MONO, fontSize: FS['14'], letterSpacing: '0.12em', textTransform: 'uppercase',
           ...(dark
-            ? { color: 'rgba(244,234,208,0.85)', background: 'transparent', border: '1px solid rgba(244,234,208,0.35)', borderRadius: radius.button }
-            : { color: BODY, background: CARD, border: `1px solid ${BORDER}` }),
+            ? { color: 'rgba(244,234,208,0.85)', background: 'transparent', border: '1px solid rgba(244,234,208,0.35)' }
+            : { color: BODY }), // a word, not a plate (LOOK SITE 1 unit 4; restored over the merge, the chair's ruling of 02:56 UTC)
           padding: '4px 14px', whiteSpace: 'nowrap', lineHeight: 1.4,
         }}>
           {pill}

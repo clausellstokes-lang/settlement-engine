@@ -147,13 +147,25 @@ five are LOOK PANELS 6 (`b79df9b67`), the last LOOK PANELS 7 (`6e3a262eb`). Noth
 RUNS: the twelve files and `homeLanding` by name, 161 of 165 green, the four reds below; eslint on every changed file clean.
 
 LEFT RED, EACH NAMED (TO FIX AFTERWARDS):
-- `lookSiteHome` "no shadow and no rounded box on the whole page", and `homeLanding` "the closer's tier cards and its marker are
+- (RULED AND CURED since, below: the Home collision.) `lookSiteHome` "no shadow and no rounded box on the whole page", and `homeLanding` "the closer's tier cards and its marker are
   the base's drawing" (red on the base too, not in its table): TWO RULINGS COLLIDE, FOR THE CHAIR. The landing lane pins the
   closer's marker and tier cards as the base's drawing (round, the dot's shadow, 8 px corners) by the owner's veto of
   2026-12-09; LOOK SITE 1 unit 4 struck them by the owner's order of 2026-12-14 ("the road's round points stay round, without
   their shadow"). Either pin goes green only by the other going red; nothing changed.
 - `lookPatternGuard` x2 (the table of states: what a shared page shows under "Reveal DM content"): of the composers of a shared
   page, outside this seat's reach by its start file; the reds withhold more than the case expects, never less. Not read further.
+
+### UNIT 4, THE HOME COLLISION, RULED (the chair's message of 02:56 UTC on 2026-12-16; units 4 and 5 ACCEPTED at 02:56 and 02:57)
+
+THE RULING: the owner's order of 2026-12-14 (LOOK SITE 1 unit 4) is newer than his veto of 2026-12-09, which struck the paper
+plates on the closer only; `lookSiteHome` is the truth. BUILT, in the page (`home/LandingBelowFold.jsx`): the closer's
+marker round without its shadow; the closer's label without its rounded corner (its edge kept); the four stops' labels plain
+words (their paper ground and edge out, the landing's ink and 14 px kept). RE-AIMED FOR THE CHAIR'S SIGNATURE
+(`tests/ui/homeLanding.test.jsx`, the closer's arm), OLD BESIDE NEW: the dot's shadow `0 1px 3px rgba(27,20,8,0.08)` -> none;
+the label's corner 999px -> none; each tier card's corner 8px -> none, and no shadow; the cards' own grounds and edges (no
+paper plate) pinned as before. The kill list locks the falls: borderRadius 45 -> 44, boxShadow 49 -> 48. RUNS: every Home
+and landing test by name, 86 of 86, and the kill list, green; eslint clean. FOUND, NOT MINE: `createFirstScreen.guards` 12 red
+on the tip before this change too (Create's first screen against the ground's table): TO FIX AFTERWARDS.
 
 ## UNIT 5: THE KILL LIST AND THE DEVICE CEILINGS. BUILT (CURES REDS 2)
 

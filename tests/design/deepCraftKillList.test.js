@@ -318,7 +318,9 @@ const CEILINGS = Object.freeze({
   // merges' own falls (a ceiling only ever falls). boxShadow stood at 51, two over: the draft's dark bar (the head of the sheet,
   // in flow; WizardOutputToolbar.jsx) and the welcome-back card on Home (WelcomeBackCard.jsx) left their lifts, the two
   // rgba inks with them; boxShadow holds 49. Nothing lifted, rounded or tinted added.
-  borderRadius: 45,     // the rounded-card tell — plates are rule-framed, not rounded
+  // LOWERED AGAIN BY CURES REDS 2 (the chair's ruling of 02:56 UTC on 2026-12-16, Home's collision): the landing closer's
+  // marker left its shadow and its label its rounded corner; borderRadius 45->44, boxShadow 49->48. Nothing added.
+  borderRadius: 44,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
                         // journey cards, chips, pills, labels and tier strip squared; win locked)
                         // (75->58, LOOK SITE 1 unit 4, 2026-12-15: Home's demonstrations, seventeen corners struck in
@@ -330,7 +332,7 @@ const CEILINGS = Object.freeze({
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
-  boxShadow: 49,        // print has no z-axis — depth is ink, never elevation
+  boxShadow: 48,        // print has no z-axis — depth is ink, never elevation
                         // (59->49, LOOK SITE 1 unit 4, 2026-12-15: eleven shadows struck on Home's demonstrations; the
                         // base stood at 60, one over its ceiling, from another lane; win locked)
                         // (59->48, SITE-PAGE LANDING 3 step 3: the landing's plates lost their lifts)
