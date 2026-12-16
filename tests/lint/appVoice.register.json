@@ -30,13 +30,6 @@
       "keeps": "the research setting's consent stands as written (START-PLAIN-REST-1 ruling (e))"
     },
     {
-      "rule": "app-we",
-      "file": "src/components/PurchaseModal.jsx",
-      "text": "{…} Save my card for automatic credit reloads. When your balance runs low we'll top it back up to your target and charge this card. Off by default. Manage or cancel anytime from your account.",
-      "count": 1,
-      "keeps": "a promise about a person's data or money stands as written (START-PLAIN-REST-1 ruling (e))"
-    },
-    {
       "rule": "machinery",
       "file": "src/components/account/AccountAiKeysSection.jsx",
       "text": "Add your own provider key, and Surveyor’s AI requests run on your provider account. Your key is stored encrypted and read only on the server. It is not shown again after you save it.",

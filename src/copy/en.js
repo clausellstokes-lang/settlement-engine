@@ -564,20 +564,15 @@ export const en = Object.freeze({
 
   // ── Pricing ───────────────────────────────────────────────────────────────
   pricing: {
-    eyebrow:      'Plans',
     pageTitle:    'Pricing',
     pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
-    // W-DOC reconcile: "only the Narrative Layer" was a stale claim once the
-    // Surveyor workshop shipped — evolved to the schema-wall promise (every AI
-    // feature reads and proposes; only the deterministic engine writes canon).
-    antiAi:       'Settlements are simulated from constraints. Every optional AI feature reads and proposes, and none writes canon.',
     tiers: {
-      heading:     'Subscription tiers',
+      heading:     'Plans',
       wanderer: {
         name:        'Wanderer',
         priceLabel:  'Free',
         tagline:     'For the curious DM trying things out.',
-        cta:         'Start free',
+        cta:         'Forge a settlement',
         // Size is FREE: a free account generates ANY size up to metropolis
         // (anon visitors cap at town — signing up is what unlocks full size).
         features: [
@@ -654,9 +649,9 @@ export const en = Object.freeze({
     },
     creditPacks: {
       heading:  'Narrative Credit Packs',
-      subhead:  'A settlement’s narration costs five credits, or two on a fast model. Buy in bulk for a deeper discount. Credits bought in a pack do not expire.',
+      subhead:  'A settlement’s narration costs 5 credits, or 2 on a fast model. Larger packs cost less per credit.',
       pack:     '{credits} credits',
-      perEach:  '{price}/ea',
+      perEach:  '{price}',
       best:     'Best value',
       value:    'Most popular',
     },
@@ -672,11 +667,11 @@ export const en = Object.freeze({
       pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
       tiers: {
         wanderer: {
-          tagline:  'Forge any size from thorpe to metropolis, free. See if a campaign takes root.',
+          tagline:  'For a DM trying it out.',
           features: [
             'Forge any size, from thorpe to metropolis, free',
             '3 saved settlements',
-            'Share your settlements to the community Gallery',
+            'Share settlements to the Gallery',
             'Keep any dossier’s PDF for $2.99, yours to re-download',
             'Pay-per-use narrative refinement (credit packs)',
           ],
@@ -685,7 +680,7 @@ export const en = Object.freeze({
           tagline:  'Generate a town in seconds, then run the region for years.',
           features: [
             'Advance time and the region runs for years',
-            'The self-ending war layer: sieges, coalitions, conquest',
+            'Wars that resolve themselves: sieges, coalitions, conquest',
             'The living pantheon: deities contest converts and rise',
             'Campaigns',
             'A chronicle that writes itself',
@@ -1062,30 +1057,30 @@ export const en = Object.freeze({
 
   // ── Purchase modal (credit packs + single dossier) ──────────────────────
   purchase: {
-    title:             'Buy more credits',
+    title:             'Buy credits',
     subtitle:          'Purchased credits never expire and apply to every narrative refinement feature (monthly Cartographer credits reset each cycle).',
-    packsHeading:      'Narrative Credit Packs (Volume Discounts)',
+    packsHeading:      'Credit packs',
     bestLabel:         'Best value',
     valueLabel:        'Most popular',
     perCreditTemplate: '{price}/credit',
-    failureMessage:    'Checkout could not start. Try once more.',
+    failureMessage:    'Checkout could not start. Try again.',
     // Redeem-code disclosure (107). The code is advisory input; create-checkout
     // re-validates and reserves it, and a code that does not fit comes back as
     // a non-fatal notice while the purchase proceeds at the regular price.
-    haveCode:          'Have a code?',
+    haveCode:          'Add a code',
     codeLabel:         'Redeem code',
     codePlaceholder:   'SFC-XXXXXXXXXXXX',
-    codeAttached:      'This code rides along at checkout. If it does not fit the purchase, checkout continues at the regular price.',
+    codeAttached:      'Checkout applies the code. If it does not apply, checkout charges the regular price.',
     // Referral intent field (107). A rejection is a note, never a blocker.
     referredByLabel:       'Referred by someone? Their account ID',
     referredByPlaceholder: 'SF-XXXXXXX',
     referredByRecord:      'Record referral',
-    referredByRecording:   'Recording...',
+    referredByRecording:   'Recording…',
     referralRecorded:      'Referral recorded. The reward follows your first payment.',
-    referralSelf:          'That is your own account ID, so the referral was not recorded.',
-    referralUnknown:       'That account ID was not recognized, so the referral was not recorded.',
+    referralSelf:          'That is your own account ID. The referral was not recorded.',
+    referralUnknown:       'No account has that ID. The referral was not recorded.',
     referralAlready:       'A referral is already recorded on this account.',
-    referralCap:           'That account has reached its referral limit, so the referral was not recorded.',
+    referralCap:           'That account has reached its referral limit. The referral was not recorded.',
     referralInactive:      'Referrals need an active account, so this one was not recorded.',
     referralFailed:        'The referral could not be recorded. Checkout is unaffected.',
   },
@@ -1496,13 +1491,13 @@ export const en = Object.freeze({
   pricingPitch: {
     wanderer: {
       lineNew:          'Forge any size, free. Find out if it works for you.',
-      lineIntermediate: 'Any size, free. See if a session a week calls for more.',
-      lineWorldbuilder: 'Try the simulator, full size. Three saves is enough to see if the coherence holds.',
+      lineIntermediate: 'For a DM trying a session a week.',
+      lineWorldbuilder: 'For a worldbuilder trying it out.',
     },
     cartographer: {
       lineNew:          'When you’re ready for a campaign instead of an evening: advance time and watch the region run.',
-      lineIntermediate: 'For DMs running a town a week. Advance time, link a campaign, let the chronicle write itself.',
-      lineWorldbuilder: 'The worldbuilder’s tier: the war layer, the pantheon, campaigns, and the chronicle.',
+      lineIntermediate: 'For a DM who runs a town a week.',
+      lineWorldbuilder: 'For a worldbuilder linking settlements into campaigns.',
     },
     founder: {
       lineNew:          'For DMs who already know they’ll build campaigns. A chair is asked for, not bought.',

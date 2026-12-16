@@ -14,10 +14,10 @@
  * pricing.* keys where the old cards already own them. Numbers: config only.
  */
 
-import { getActiveAiCosts, getTierDisplayName, TIERS } from '../../config/pricing.js';
+import { getActiveAiCosts, getActivePacks, getTierDisplayName, TIERS } from '../../config/pricing.js';
 import { resolveLiveStandardCost } from '../../config/livePricing.js';
 import {
-  getCreditAnchor, approxDollarsForCredits, SURVEYOR_SURFACE, } from '../../config/pricingDisplay.js';
+  approxDollarsForCredits, SURVEYOR_SURFACE, } from '../../config/pricingDisplay.js';
 import { ENTITLEMENT_LADDER, RETENTION_MONTHS } from '../../config/entitlementLadder.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { FOUNDER_SEAT_CAP } from '../../lib/founderSeats.js';
@@ -67,6 +67,11 @@ function Tick() {
   return <><span className="sg-tick" aria-hidden="true" /><span className="sg-vh">{tp('band4.included')}</span></>;
 }
 
+/** A plan's missing cell: the quiet mark, a hyphen (never a long dash), and its words spoken alone. */
+function NotIncluded() {
+  return <><span className="pr-none" aria-hidden="true">-</span><span className="sg-vh">{tp('band4.notIncluded')}</span></>;
+}
+
 /**
  * One plan's button in the action row (what TierCard drew, unchanged in what it does). `gold`: the one
  * gold action of the page (Subscribe while purchases are open; Start free while they are closed).
@@ -75,6 +80,8 @@ function Tick() {
  * `isConfigured`: this file's import of it is retired (packet MB-4).
  */
 function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
+  // A reader's own plan is a state, not a control (the strict pass, unit B, row 27: the readers' C1 and R2).
+  if (cta.kind === 'current') return <p className="pr-terms">{cta.label}</p>;
   // THE LAUNCH GATE (lib/launchGate.js), narrowed to the CHECKOUT action: only a 'purchase' CTA
   // (Cartographer's Subscribe) is closed until launch; 'manage', 'current' and 'navigate' stay live.
   const launchLocked = !purchasesOpen() && cta.kind === 'purchase';
@@ -89,7 +96,7 @@ function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
       style={{ minHeight: 44, ...(launchLocked ? { flexWrap: 'wrap' } : null) }}
       aria-disabled={notConfigured || undefined}
     >
-      {loading ? 'Redirecting…' : cta.label}
+      {loading ? 'Opening checkout…' : cta.label}
       {/* CURES LOOK 1, unit (5) (X-8 point 6 (5)): no pale box; the words on a line of their own under the label,
           small light letters on the purple. The launch skin is otherwise unchanged. */}
       {launchLocked && (
@@ -127,7 +134,9 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
     const text = cell(v);
     return (
       <td key={key} className="pr-fig">
-        {text === null ? <Tick /> : text}
+        {/* Row 61, RULED (the chair, 04:12 UTC on 2026-12-16): a plan's missing cell prints no words, only a hyphen in the
+            secondary ink, its meaning "Not included" for a screen reader alone. */}
+        {text === null ? <Tick /> : v === false ? <NotIncluded /> : text}
         {lockedCell(text) && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
       </td>
     );
@@ -157,7 +166,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
                 <td key={tier.key}>
                   <PlanTagline tierKey={tier.key} audienceLine={audienceLine} simulationVariant={simulationVariant} />
                   <span className="pr-price">{label}</span>
-                  {sub && <> <span className="pr-per">{sub}</span></>}
+                  {sub && <> <span className="pr-per">{tier.billing === 'monthly' ? tp('band4.period') : sub}</span></>}
                 </td>
               );
             })}
@@ -223,14 +232,13 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
 // The Founder Charter's section. ⛔ THIS SECTION SELLS NOTHING (DESIGN_FOUNDERS_HALL §1/§5, ODQ §118):
 // a chair is given, not sold; the CTA only navigates (PricingPage never hands it a 'purchase' cta).
 // `isPrimaryCta` is still ACCEPTED (callers pass it) and is explicitly unread (MB-4).
-export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _isPrimaryCta, onVisitHall }) {
+export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _isPrimaryCta }) {
   const seats = FOUNDER_SEAT_CAP;
   return (
     <section className="sg-block" aria-labelledby="founder-charter-name">
       <h3 id="founder-charter-name">{tp('band2.charter.name')}</h3>
       <div className="sg-prose">
         <p>{tp('band2.charter.lead', { seats })}</p>
-        <p>{tp('band2.charter.sustainability', { seats })} {tp('band2.charter.capNote', { seats })}</p>
         <p>
           {typeof founderSeatsRemaining === 'number'
             ? tp('band2.charter.chairsHeld', { held: seats - founderSeatsRemaining, seats })
@@ -238,11 +246,9 @@ export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _
         </p>
       </div>
       <p className="sg-actions pr-gap">
+        {/* One button to the Hall (the strict pass, unit B, row 99): a second to the same place went. */}
         <Button type="button" onClick={cta.onCta} variant="secondary" size="lg" style={{ minHeight: 44 }}>
           {cta.label}
-        </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={onVisitHall}>
-          Visit the Founders&rsquo; Hall &rarr;
         </Button>
       </p>
     </section>
@@ -256,7 +262,6 @@ export function SurveyorBand({ livePricing = null }) {
     <section className="sg-block" aria-labelledby="tier-surveyor-name">
       <hr className="sg-rule" />
       <h2 id="tier-surveyor-name">{tp('band2.surveyor.name')}</h2>
-      <p className="sg-label pr-ai">{tp('band2.surveyor.badge')}</p>
       <div className="sg-prose">
         <p>{tp('band2.surveyor.lead')}</p>
         <p>{tp('band2.surveyor.byok')}</p>
@@ -270,7 +275,8 @@ export function SurveyorBand({ livePricing = null }) {
 // SURVEYOR_SURFACE.taskCosts (PROVISIONAL, owner-queued) + the active narrative schedule; the ≈$
 // derives from the starter-pack anchor. A ruled table.
 export function TaskMenu({ livePricing = null }) {
-  const anchor = getCreditAnchor();
+  // The pack whose price per credit the dollar figures use (`approxDollarsForCredits`): the starter pack.
+  const starterPack = Object.values(getActivePacks()).find((p) => p.tier === 'starter') || Object.values(getActivePacks())[0];
   const narrativeCosts = Object.fromEntries(
     Object.keys(getActiveAiCosts()).map((feature) => [
       feature,
@@ -320,8 +326,7 @@ export function TaskMenu({ livePricing = null }) {
         </table>
       </div>
       <div className="sg-prose pr-after">
-        {anchor && <p>{tp('band3.taskMenu.anchor', { perCredit: anchor.perCreditLabel })}</p>}
-        <p>{tp('band3.taskMenu.estimate')}</p>
+        {starterPack && <p>{tp('band3.taskMenu.estimate', { credits: starterPack.credits })}</p>}
       </div>
       <h3 className="pr-h3-gap">{tp('band3.taskMenu.workedHeading')}</h3>
       <div className="sg-prose">
