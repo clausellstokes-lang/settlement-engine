@@ -94,22 +94,6 @@ const EditModeShell = lazy(() => import('./components/edit/EditModeShell.jsx'));
 // the divider is the same ink as the edge above it and the raw-colour budget is unmoved.
 const BAR_RULE = '1px solid rgba(160,118,42,0.25)';
 
-// Is there a persisted Supabase session token on this device? A member returning
-// to the bare root should wait for their session to restore (so they aren't
-// flashed the marketing landing before being routed to /create); a logged-out
-// visitor with no token can be routed immediately. supabase-js stores its token
-// under `sb-<project-ref>-auth-token`, so we scan for that shape rather than
-// depend on a client export.
-function hasStoredSession() {
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith('sb-') && k.includes('-auth-token')) return true;
-    }
-  } catch { /* private mode → treat as no stored session */ }
-  return false;
-}
-
 // ⛔ THE ERROR BOX TITLES THE TAB (P30, the sixteenth chair's site-defects lane A,
 // 2026-12-06). When the route's boundary shows its box the tab kept the route's own
 // title, as if the page were there. The box names itself by its own heading through
@@ -193,16 +177,13 @@ export default function App() {
   const editorMode = useStore(s => s.userPrefs?.editorMode);
 
   // ── Bare-root front door ──────────────────────────────────────────────────
-  // The bare root (settlementforge.com) canonicalizes for EVERYONE, but not to
-  // the same place: logged-out visitors go to /home (the marketing Welcome), and
-  // signed-in members go straight to /create (their workspace) — decision 7's
-  // member-redirect, so a returning member never lands on marketing. Deep links
-  // elsewhere are respected; only the bare root is rewritten. The guard waits for
-  // a stored session to restore so a member never flashes the landing first.
+  // THE BARE ROOT GOES TO /home FOR EVERYONE (NOT FOUND 1, unit (n3)), by the owner's word of 2026-12-16 at about
+  // 12:01 UTC: "Oh and can you make it do that [the site's bare address] redirects to /home". It replaces decision 7's
+  // member redirect, which sent a signed-in member to /create, and with it the wait for a stored session to restore,
+  // which existed only to choose between the two. Deep links elsewhere are respected; only the bare root is
+  // rewritten. The effect still re-runs on the auth signals, so the checkout return's deferral below lets go once its
+  // handler has consumed the query.
   useEffect(() => {
-    // No stored token at all ⇒ definitely logged out ⇒ route immediately (no wait,
-    // no landing-then-app flash). Otherwise wait for the saved session to restore.
-    if (hasStoredSession() && authLoading) return;
     try {
       // Defer the bare-root redirect while a Stripe checkout return is in flight.
       // The return URL is the bare origin '/?checkout=success&session_id=…', and
@@ -213,7 +194,7 @@ export default function App() {
       // params, after which a later run of this effect redirects normally.
       if (window.location.search.includes('checkout=')) return;
       if (window.location.pathname === '/' || window.location.pathname === '') {
-        replacePath(authTier === 'anon' ? '/home' : '/create');
+        replacePath('/home');
       }
     } catch { /* private mode → fall through to the default */ }
   }, [authLoading, authTier, view]);

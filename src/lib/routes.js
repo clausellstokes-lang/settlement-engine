@@ -53,8 +53,8 @@ const NOT_FOUND_TITLE = 'Page not found';
 export const ROUTES = Object.freeze([
   { view: 'generate',              path: '/create',                title: 'Forge a settlement',            nav: { label: 'Create',     order: 20 } },
   // The Welcome front door: a hero over the same generation flow as /create.
-  // A bare root visit ('/') canonicalizes here for logged-out visitors (the
-  // marketing CTAs); signed-in members are sent to /create — via App's front-door
+  // A bare root visit ('/') canonicalizes here for everyone, signed in or not (NOT
+  // FOUND 1, unit (n3), the owner's word of 2026-12-16), via App's front-door
   // effect (it rewrites only '/', not deep links).
   //
   // NO `nav` BLOCK: OWNER DIRECTIVE, 2026-08-03 (lane FL), and still true of the

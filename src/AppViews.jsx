@@ -145,8 +145,8 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
       {view === NOT_FOUND_VIEW && <NotFoundPage />}
       {view === 'generate'    && <GenerateWizard isMobile={isMobile} onSignIn={() => setAuthModalOpen(true)} onNavigate={setView} />}
       {/* Home is the Welcome landing. A bare root visit ('/') canonicalizes here
-          for logged-out visitors (the front-door effect in App); members are sent
-          to /create instead. The page adapts its CTAs by auth state. */}
+          for everyone (the front-door effect in App; NOT FOUND 1, unit (n3)). The page
+          adapts its CTAs by auth state. */}
       {/* THE THREE SIGN-IN ADDRESSES DRAW THE LANDING (SITE-PAGE SIGNIN 12, step 3): App opens the sign-in pop-up over it
           in the address's form (lib/routes.js SIGNIN_ADDRESS_MODE). Written in the table's own row shape, so every one of
           the three still resolves a page. */}
