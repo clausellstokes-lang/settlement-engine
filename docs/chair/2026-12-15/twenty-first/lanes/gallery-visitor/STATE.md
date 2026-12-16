@@ -211,6 +211,16 @@ the cure (31 of 53), green after (53 of 53); `tests/security/galleryCommentVotes
 - (c) THE THUMBS-UP: see the STOP sent to the chair (the icons-off gate and its shrink-only roster of direct importers).
 - (d) THE HEADROOM: NOT STARTED.
 
+## V4 STRUCK BY THE OWNER (the chair's message of 03:49 UTC on 2026-12-16: his words "Don't do this:")
+
+REMOVED: the gold blot at the settlement sheet's foot and its rule in `gallery/galleryVisit.css`; choices 18 to 20 go with it.
+The first Actions line stands as it was, in all four of its cases. The V4 case of `tests/ui/galleryVisitorGuarantee.test.jsx`
+RE-AIMED, not deleted: old "V4: one gold blot under the settlement's sheet carries the box's first line: its words, its state,
+its press"; new "V4 STRUCK BY THE OWNER ...: no button at the settlement sheet's foot; the first Actions line carries its control
+in all four cases" (nothing between the two sheets; Import, Forge your own, Import (premium), and Import signed out opening the
+sign-in pop-up). TO FIX AFTERWARDS again: `tests/lint/launchPillHostWrap.walker.test.js` (this file's count of launch-pill hosts
+goes back to 0). The fourth merge takes this lane at `eccc917a` with V4 in it; this removal joins the merge after.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 STANDING, by the chair's message of 01:41 UTC on 2026-12-16: units 1 and 2 and the look cures V1 to V4 are READ AND ACCEPTED

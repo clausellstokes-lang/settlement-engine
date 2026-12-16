@@ -214,24 +214,27 @@ describe('each control the ruling moves or renames', () => {
     expect(within(comments).getByRole('button', { name: 'Sign in to comment' })).toBeTruthy();
   });
 
-  test('V4: one gold blot under the settlement\'s sheet carries the box\'s first line: its words, its state, its press', async () => {
-    const blot = (c) => c.container.querySelector('.gv-make button');
-    let c = await page(SIGNED_IN, { ...FIXTURE, importable: false });
-    expect(c.container.querySelectorAll('.gv-make button').length).toBe(1);
-    expect(blot(c).textContent).toBe('Forge your own');
-    expect(blot(c).textContent).toBe(actionWords(c)[0]);
-    cleanup();
-    c = await page(SIGNED_IN);
-    expect(blot(c).textContent).toBe('Import');
-    cleanup();
-    // signed out, where the line opens the sign-in pop-up, so does the blot
-    c = await page(SIGNED_OUT);
-    expect(blot(c).textContent).toBe('Import');
-    await act(async () => { fireEvent.click(blot(c)); });
-    expect(useStore.getState().authModalOpen).toBe(true);
-    // the blot stands between the settlement's sheet and the lower sheet
+  test('V4 STRUCK BY THE OWNER (the chair\'s message of 03:49 UTC on 2026-12-16): no button at the settlement sheet\'s foot; the first Actions line carries its control in all four cases', async () => {
+    // nothing stands between the settlement's sheet and the lower sheet
+    let c = await page(SIGNED_IN);
+    expect(c.container.querySelector('.gv-make')).toBeNull();
     const order = [...c.container.querySelector('.gv-body').children].map((el) => el.className || el.tagName.toLowerCase());
-    expect(order.indexOf('gv-make')).toBe(order.indexOf('gv-sheet') - 1);
+    expect(order[order.indexOf('gv-sheet') - 1]).toBe('section');
+    expect(c.container.querySelector('.gv-body > section + .gv-sheet')).not.toBeNull();
+    // the four cases of the first line, each in the box
+    expect(actionWords(c)[0]).toBe('Import');
+    cleanup();
+    c = await page(SIGNED_IN, { ...FIXTURE, importable: false });
+    expect(actionWords(c)[0]).toBe('Forge your own');
+    cleanup();
+    c = await page({ ...SIGNED_IN, tier: 'free' });
+    expect(actionWords(c)[0]).toBe('Import (premium)');
+    cleanup();
+    c = await page(SIGNED_OUT);
+    expect(actionWords(c)[0]).toBe('Import');
+    const press = [...box(c).querySelectorAll('.lk-act__press')].find((x) => x.textContent === 'Import');
+    await act(async () => { fireEvent.click(press); });
+    expect(useStore.getState().authModalOpen).toBe(true);
   });
 
   test('signed in, the comments offer one line to write on and "Post comment"', async () => {

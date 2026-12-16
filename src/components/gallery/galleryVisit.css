@@ -27,9 +27,6 @@
 .gv-band { height: clamp(5rem, 22vh, 13rem); }
 @media (max-width: 640px) { .gv-band { height: 6rem; } }
 
-/* V4: the one gold blot at the foot of the settlement's sheet, centred on the paper's foot band, above the lower sheet. */
-.gv-make { display: flex; justify-content: center; margin-top: 1.5rem; }
-
 /* THE LOWER SHEET (V1, the chair's order of 01:07 UTC on 2026-12-16): a sheet of its own, of the same paper the settlement's
    sheet stands on, below it. Its ground is the card's own token (`--sem-page-bg`, OutputContainer.jsx); on the dossier's wash its
    edge is the card's own paper image (styles/siteWash.css, section 6: `--wash-paper`, its slice and bands), outset past its box
