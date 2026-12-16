@@ -1028,6 +1028,19 @@ rendered pixels at 390 would need the drawings redrawn for a phone (not ordered;
 plant reverted and the file's sha256 shown equal; CONTROL: a text at 11 in the same walk is found). Pictures:
 `i-about-{0,1}-{1440,390}-{old,i}.jpg` (0 the whole loop, 1 the tick diagram).
 
+## UNIT (j), ABOUT'S SCHEMATICS AT A PHONE'S OWN PROPORTIONS (the chair's order of 13:31 UTC on 2026-12-16)
+
+The chair accepted (i) for the desk at 13:31 UTC. BUILT: each schematic (`src/components/howto/aboutSchematics.jsx`) carries its desk
+drawing, unchanged, and a phone drawing of the same pieces stacked top to bottom on a viewBox 300 wide (`PHONE_W`): the loop's five
+stations down a spine, each label at its disc's right, the gold return arc on the left, "play sets the next conditions" under it;
+the tick diagram's IN with its three boxes, the arrow down, the step, the arrow down, THE RECORD. Same words, inks and strokes; every
+word at 14 units. `src/styles/aboutPage.css` (CURES LOOK 4's section, under `.sg`, no `!important`) shows the phone drawing at 600 px
+and under, the desk's above; the drawings' own `display` moved from their inline style to that rule. MEASURED ON THE SCREEN:
+`e2e/about-schematics-phone.spec.js` (run here through a scratch config at the container's chromium, not committed): at 390 both
+shown drawings are the phone's and every word renders at 14 CSS px or more (about 16 px: the column 342 px over 300); CONTROL: the desk
+drawing forced into place at 390 renders its words under 14; at 1440 the desk drawings are shown. Pictures:
+`i-about-{0,1}-390-{i,j}.jpg` (old beside new) and `i-about-{0,1}-1440-j.jpg` (unchanged).
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -1066,6 +1079,11 @@ plant reverted and the file's sha256 shown equal; CONTROL: a text at 11 in the s
 
 17. (i) The diagrams' 13s rise to 14 with the three 11s, so that the ordered test (no text under the chosen size) holds every word
     of both drawings; all fit.
+
+18. (j) The phone drawing takes over at 600 px and under (About's own phone line in aboutPage.css), not at the width where the desk's
+    words fall under 14 (the desk drawing renders them at about 12.8 px even at 1440, as accepted).
+19. (j) In the stacked loop the labels stand at their discs' right and the return arc runs down the left; the caption stands under
+    the last station.
 
 ## SIGNED BY THE SEAT (N-96) (CURES LOOK 4)
 
@@ -1107,6 +1125,8 @@ plant reverted and the file's sha256 shown equal; CONTROL: a text at 11 in the s
    seating tip `e85f8b2` alike, the same 17 names (run on a base worktree), unchanged by (f).
 4. `tests/lint/proseNumerics.test.js` (2): red on the seating tip alike (line numbers drifted in many files); (a) to (h) move one of
    its rows, `src/components/home/LandingArtifacts.jsx` `{town.pressure}` (its line), with the rest.
+5. `tests/components/lookSiteFiveSteps.test.jsx` (2): it finds the plates by captions the word pass has since changed ("The simulator
+   derives the dossier; ..."), so it reds on the seating tip alike; unchanged by (j).
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -1123,7 +1143,7 @@ plant reverted and the file's sha256 shown equal; CONTROL: a text at 11 in the s
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; the floor re-aim, the Surveyor's leaving and unit (i) BUILT; NEXT: HOLD FOR THE TENTH MERGE'S SHA (the chair's order of 13:25 UTC), then whatever the chair rules (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; the floor re-aim, the Surveyor's leaving, unit (i) and unit (j) BUILT; NEXT: HOLD FOR THE TENTH MERGE'S SHA (the chair's order of 13:25 UTC), then whatever the chair rules (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:
