@@ -19,7 +19,7 @@ export default function AccountModelPreferenceField({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
       <label htmlFor="account-model-preference" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
-        <span>AI model preference</span>
+        <span>AI model</span>
         <select
           id="account-model-preference"
           value={modelPreference}
@@ -37,7 +37,7 @@ export default function AccountModelPreferenceField({
         </div>
       )}
       <Button variant="secondary" size="md" onClick={handleSaveProfilePreferences} busy={profileSaving} style={{ alignSelf: 'flex-start' }}>
-        {profileSaving ? 'Saving...' : profileSaved ? 'Saved' : 'Save'}
+        {profileSaving ? 'Saving…' : profileSaved ? 'Saved' : 'Save'}
       </Button>
     </div>
   );

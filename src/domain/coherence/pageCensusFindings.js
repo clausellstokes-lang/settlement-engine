@@ -308,7 +308,7 @@ export function pageCensusFindings(settlement, views) {
     return origin && by && FOUNDER.test(origin) && !/^was founded as/.test(origin) && founderKind(origin) !== founderKind(by) ? [`Origin: ${origin}`, `Founded by: ${by}`] : null;
   });
   run('P7b', () => {
-    const first = OV[OV.indexOf('Settlement Origin▲') + 1] || '';
+    const first = OV[OV.findIndex((l) => /^Settlement Origin[▲▼▴▾]$/.test(l)) + 1] || ''; // the fold's mark, either pair (CURES LOOK B 2, (47))
     return /wharf/.test(first) && /trading port|maritime hub|naval base|natural harbour|shipwright/.test(origin) ? [first, `Origin: ${origin}`] : null;
   });
   run('P8any', () => {
@@ -322,7 +322,7 @@ export function pageCensusFindings(settlement, views) {
   run('P9', () => {
     const at = D.indexOf('Beasts & Monsters');
     if (at < 0) return null;
-    const rating = (D[at + 1] || '').replace(/[▲▼]/g, ''); const text = D[at + 2] || ''; const p = beast.find((x) => x.re.test(text));
+    const rating = (D[at + 1] || '').replace(/[▲▼▴▾]/g, ''); const text = D[at + 2] || ''; const p = beast.find((x) => x.re.test(text));
     return p && /settled/.test(p.key) && /Critical|Weak/.test(rating) ? [`Beasts & Monsters: ${rating}`, `[${p.key}] ${text}`] : null;
   });
   run('P10', () => {

@@ -81,8 +81,8 @@ describe('W4d — Security section wires the auth methods', () => {
     render(<AccountSecuritySection auth={{ user: { email: 'x@y.z' } }} onSignOut={vi.fn()} />);
 
     await waitFor(() => expect(authMock.getIdentities).toHaveBeenCalled());
-    expect(screen.getByText('Login and security')).toBeTruthy();
-    expect(screen.getByText('Linked accounts')).toBeTruthy();
+    expect(screen.getByText('Security')).toBeTruthy();
+    expect(screen.getByText('Sign-in methods')).toBeTruthy();
     // M-9e (§7.4): the sign-out-everywhere control now lives in the "Active session"
     // panel (device + signed-in-at), with the "Sign out all" button relocated beside it
     // (asserted by the next test). The standalone "Sign out everywhere" heading is gone.
@@ -106,7 +106,7 @@ describe('W4d — Security section wires the auth methods', () => {
     fireEvent.change(screen.getByLabelText('Current password'), { target: { value: 'oldpass12' } });
     fireEvent.change(screen.getByLabelText('New password'), { target: { value: 'newpass12' } });
     fireEvent.change(screen.getByLabelText('Confirm new password'), { target: { value: 'newpass12' } });
-    fireEvent.click(screen.getByRole('button', { name: /update password/i }));
+    fireEvent.click(screen.getByRole('button', { name: /save password/i }));
 
     await waitFor(() => expect(authMock.changePassword).toHaveBeenCalledWith({
       currentPassword: 'oldpass12', newPassword: 'newpass12',
@@ -133,11 +133,11 @@ describe('W4d — Data & Privacy export + import wiring', () => {
     const { rerender } = render(
       <AccountDataPrivacySection auth={{ user: {}, tier: 'free' }} onImport={vi.fn()} canSave={false} maxSaves={0} />
     );
-    expect(screen.getByLabelText('Choose an export file to import').disabled).toBe(true);
+    expect(screen.getByLabelText('Choose export file').disabled).toBe(true);
     expect(screen.getByText('Sign in to import settlements.')).toBeTruthy();
 
     rerender(<AccountDataPrivacySection auth={{ user: {}, tier: 'free' }} onImport={vi.fn()} canSave maxSaves={3} />);
-    expect(screen.getByLabelText('Choose an export file to import').disabled).toBe(false);
+    expect(screen.getByLabelText('Choose export file').disabled).toBe(false);
   });
 
   test('choosing a file → confirm invokes onImport', async () => {
@@ -152,7 +152,7 @@ describe('W4d — Data & Privacy export + import wiring', () => {
         canSave maxSaves={3} settlementCount={0} campaignCount={0}
       />
     );
-    const input = screen.getByLabelText('Choose an export file to import');
+    const input = screen.getByLabelText('Choose export file');
     const file = new File(['{"version":1,"settlements":[],"campaigns":[]}'], 'export.json', { type: 'application/json' });
     // jsdom File may lack a usable text(); stub it so handleImportFile resolves.
     Object.defineProperty(file, 'text', { value: () => Promise.resolve('{"version":1,"settlements":[],"campaigns":[]}') });

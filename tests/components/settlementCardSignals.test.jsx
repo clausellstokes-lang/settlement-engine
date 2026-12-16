@@ -153,7 +153,7 @@ describe('SettlementCard — AUDIT-2.2 frozen-card read-only export', () => {
 describe('SettlementCard — the menu offers no Advance Time (owner, 2026-11-10)', () => {
   it('standalone card: the menu keeps Add-to-campaign and offers no advance', () => {
     render(<SettlementCard s={peacefulSave} {...baseProps} currentCampaignId={null} campaigns={[{ id: 'c1', name: 'Camp One' }]} />);
-    fireEvent.click(screen.getByLabelText('More actions'));
+    fireEvent.click(screen.getByLabelText(/^Actions for /));
     expect(screen.getByText('Add to Camp One')).toBeTruthy();
     expect(screen.queryByText('Advance Time')).toBeNull();
     expect(screen.queryByText(/advance its world/i)).toBeNull();
@@ -161,7 +161,7 @@ describe('SettlementCard — the menu offers no Advance Time (owner, 2026-11-10)
 
   it('campaign card: the menu keeps Remove-from-campaign and offers no advance', () => {
     render(<SettlementCard s={peacefulSave} {...baseProps} currentCampaignId="camp-1" />);
-    fireEvent.click(screen.getByLabelText('More actions'));
+    fireEvent.click(screen.getByLabelText(/^Actions for /));
     expect(screen.getByText('Remove from campaign')).toBeTruthy();
     expect(screen.queryByText('Advance Time')).toBeNull();
   });

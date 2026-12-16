@@ -70,10 +70,10 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
 
     render(<AccountAiKeysSection />);
 
-    // paste a key and Save & verify
+    // paste a key and Save and verify
     const input = await screen.findByPlaceholderText('sk-ant-…');
     fireEvent.change(input, { target: { value: 'sk-ant-test' } });
-    fireEvent.click(screen.getByRole('button', { name: /save & verify/i }));
+    fireEvent.click(screen.getByRole('button', { name: /save and verify/i }));
 
     await waitFor(() => expect(api.setByokKey).toHaveBeenCalledWith('anthropic', 'sk-ant-test'));
     expect(api.verifyByokKey).toHaveBeenCalled();
@@ -92,7 +92,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     fireEvent.change(input, { target: { value: 'oops' } });
     expect(screen.getByText(/looks off/)).toBeTruthy();
     // still enabled — the hint never blocks saving
-    expect(screen.getByRole('button', { name: /save & verify/i }).disabled).toBe(false);
+    expect(screen.getByRole('button', { name: /save and verify/i }).disabled).toBe(false);
   });
 
   it('a persisted invalid key shows the invalid status + last-verified stamp', async () => {
@@ -110,7 +110,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     render(<AccountAiKeysSection />);
 
     // set a daily token cap and save (first of the four "uncapped" fields = daily tokens)
-    const dailyTok = (await screen.findAllByPlaceholderText('uncapped'))[0];
+    const dailyTok = (await screen.findAllByPlaceholderText('No cap'))[0];
     fireEvent.change(dailyTok, { target: { value: '5000' } });
     fireEvent.click(screen.getByRole('button', { name: /save caps/i }));
     await waitFor(() => expect(api.setSurveyorSettings).toHaveBeenCalled());
@@ -145,7 +145,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     api.status = healthyRow();
     render(<AccountAiKeysSection />);
     await waitFor(() => screen.getByText(/Model capability/));
-    const button = screen.getByRole('button', { name: /run the capability check/i });
+    const button = screen.getByRole('button', { name: /run the check/i });
     expect(button.disabled).toBe(false);
     expect(screen.getByText(/has not run a capability check yet/i)).toBeTruthy();
     // the honest boundary: no credits, but the provider does charge
@@ -161,7 +161,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
       return { ok: true, tier: 'journeyman', passes: 2, model: 'claude-haiku-4-5', tasks: [] };
     });
     render(<AccountAiKeysSection />);
-    fireEvent.click(await screen.findByRole('button', { name: /run the capability check/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /run the check/i }));
 
     await waitFor(() => expect(api.probeByokKey).toHaveBeenCalledWith('anthropic'));
     await waitFor(() => screen.getByText('Journeyman'));
@@ -175,7 +175,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     api.status = [{ provider: 'anthropic', has_key: true, health: 'unverified', last_verified_at: null, last_checked_at: null, last_error_class: null }];
     render(<AccountAiKeysSection />);
     await waitFor(() => screen.getByText(/Model capability/));
-    expect(screen.getByRole('button', { name: /run the capability check/i }).disabled).toBe(true);
+    expect(screen.getByRole('button', { name: /run the check/i }).disabled).toBe(true);
     expect(screen.getByText(/Verify this key first/i)).toBeTruthy();
   });
 
@@ -186,7 +186,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
       message: 'Your provider key is out of credit, so nothing was charged.',
     }));
     render(<AccountAiKeysSection />);
-    fireEvent.click(await screen.findByRole('button', { name: /run the capability check/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /run the check/i }));
     await waitFor(() => screen.getByText(/out of credit, so nothing was charged/i));
     expect(screen.queryByText('Journeyman')).toBeNull();
     expect(screen.queryByText('Scout')).toBeNull();

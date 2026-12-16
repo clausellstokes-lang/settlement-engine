@@ -165,7 +165,7 @@ describe('SettlementsPanel — single delete neighbour cleanup', () => {
     const deleteToggle = await screen.findByLabelText('Delete Brackwater');
     await act(async () => { fireEvent.click(deleteToggle); });
 
-    const confirm = await screen.findByText('Yes, delete permanently');
+    const confirm = await screen.findByRole('button', { name: 'Delete', exact: true });
     await act(async () => { fireEvent.click(confirm); });
 
     // The delete persisted exactly one batch.
@@ -202,9 +202,9 @@ describe('SettlementsPanel — single delete neighbour cleanup', () => {
     render(<SettlementsPanel onNavigate={() => {}} />);
     expect(await screen.findByText('Brackwater')).toBeTruthy();
     fireEvent.click(screen.getByLabelText('Delete Brackwater'));
-    fireEvent.click(await screen.findByText('Yes, delete permanently'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete', exact: true }));
 
-    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/Library:/));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/^That change could not be saved\. The Library is back as it was\.$/));
     expect(screen.getByText('Brackwater')).toBeTruthy();
     expect(storeState.removeSavedSettlement).not.toHaveBeenCalled();
   });
@@ -255,7 +255,7 @@ describe('SettlementsPanel — single delete neighbour cleanup', () => {
     render(<SettlementsPanel onNavigate={() => {}} />);
     expect(await screen.findByText('Renamed target')).toBeTruthy();
     fireEvent.click(screen.getByLabelText('Delete Renamed target'));
-    fireEvent.click(await screen.findByText('Yes, delete permanently'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete', exact: true }));
 
     await waitFor(() => expect(savesService.mutateBatch).toHaveBeenCalledTimes(1));
     expect(savesService.mutateBatch.mock.calls[0][0].updates[0].settlement.neighbourNetwork).toEqual([]);
@@ -273,7 +273,7 @@ describe('SettlementsPanel — single delete neighbour cleanup', () => {
     render(<SettlementsPanel onNavigate={() => {}} />);
     expect(await screen.findByText('Brackwater')).toBeTruthy();
     fireEvent.click(screen.getByLabelText('Delete Brackwater'));
-    fireEvent.click(await screen.findByText('Yes, delete permanently'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete', exact: true }));
     await waitFor(() => expect(savesService.mutateBatch).toHaveBeenCalledTimes(1));
     const session = savesService.mutateBatch.mock.calls[0][1];
     expect(session.expectedOwnerId).toBe('u1');
@@ -308,7 +308,7 @@ describe('SettlementsPanel — single delete neighbour cleanup', () => {
     render(<SettlementsPanel onNavigate={() => {}} />);
     expect(await screen.findByText('Brackwater')).toBeTruthy();
     fireEvent.click(screen.getByLabelText('Delete Brackwater'));
-    fireEvent.click(await screen.findByText('Yes, delete permanently'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete', exact: true }));
     await waitFor(() => expect(savesService.mutateBatch).toHaveBeenCalledTimes(1));
 
     storeState.auth.user = { id: 'u2' };

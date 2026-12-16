@@ -138,6 +138,36 @@ THE ONE SECURITY RUN at `28cf5749c23b`: `tests/security` whole, by name (235 fil
 TO FIX AFTERWARDS (the sixth merge's additions): (10) `tests/ui/homeLanding.test.jsx` pins the literal "1 vote" (one
 case red at merge 1's meeting; the word is "1 like" now); (11) unit, design and browser batches not run (X-7).
 
+## THE SEVENTH MERGE (the chair's order of 07:53 UTC on 2026-12-16): made upon `a22f00d47ab828099adefa4de806af634cf121b8`
+
+Each lane read by name first: every tip equal to the sha named but the visitor's (its tip `3b84bdd9`, past the sha
+named, not taken, as the order said).
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 1 | `lane/gallery-visitor-2026-12-15` (SECURITY CLASS) | `50c57f8832880c5b7ba2a8733e0086b1550b7d6f` | `768cc1912e` | ONE: `src/copy/landing.js`, a comment alone over the same words (`'{n} likes'`, `'1 like'`): the lane's comment. Under the guarded paths exactly the two named: migration 219 (a file, never applied) and `galleryReactionPick.pglite.test.js` |
+| 2 | `lane/strict-c-2026-12-16` (Create's words) | `5d3c48b4e40be31a1b42b6172c62d74658b67c9f` | `ea25a60135` | THREE, each side's own changed lines kept: `ConfigurationPanel.jsx` (WORD and LOOK: Create's words "May be chosen at random", "Not included", "Included" on the look's drawing, `resChip('random')` and the `sf-blot` keys); `en.js` pricing (the plans' words took out `eyebrow` and `antiAi`, Create's took out `pageSubtitle`: all three out; the Wanderer's tagline Create's "For a DM trying it out.", its cta the plans' "Forge a settlement"); `tests/components/sellingDoors` (Create's tagline line, the plans' wars line; 23 of 23 green) |
+| 3 | `lane/strict-h-2026-12-16` (About's words) | `677813e99475b3fc69af426cb2ab93461797d1f4` | `6337515426` | ONE: `src/lib/seo.js`, two adjacent word lines, each side's own: `about-what-this-is` About's, `about-guide` the Guide's |
+| 4 | `lane/strict-i-2026-12-16` | `ef02e6f3ee204cfc7be7e9f11849f194f0106054` | `7d8d62a4bc` | NONE |
+| 5 | `lane/cures-look-b-2026-12-16` | `462dffc4236fbbe1ac3f372524ce92fc53517cb9` | `c5add524a9` | ONE, named in advance (1): `createAdvancedCensus.expected.json`: strict-c's file, every "▲" made "▴". Marks after: ▲ 0, ▴ 1,390, ▾ 24, ▼ 0 (equal to the lane's own side); its case 2 passed, 2 skipped |
+| 6 | `lane/cures-look-2026-12-16` | `79c78429218aa3b659d84ac55198a86d2ed262c5` | `17936f2532` | NONE |
+| 7 | `lane/strict-k-2026-12-16` | `d4f5dad77638401b7b38a5b2ea0dd2a97c60da57` | `cdb3b1319a` | NONE |
+| 8 | `lane/strict-f-2026-12-16` (the Library's words) | `dff3331cc7fedb9d62e665eb18b2e9653a94a417` | `068ec13991` | NONE (its three signed pin moves stand) |
+| 9 | `lane/strict-e-2026-12-16` (the Compendium's words) | `74b77879f25dbd84271506eeb1a74308aef0cd9c` | `98fa714437` | NONE |
+| 10 | `lane/strict-g-2026-12-16` (SECURITY CLASS) | `18c2c098a858316a375543ea0b35c4b352ce56ff` | `2899976bc6ce` | THREE. `AccountProfileSection.jsx`, named in advance (2): (49)'s removal of "Save profile" kept. `PrivacySettings.jsx` (WORD and LOOK): the look's size with "Privacy and analytics". `wordsBuildC.pins`: the Account's comment with the Library's three signed pins. The sign-in pop-up: three word lines of its build `053681239f` (accepted), no other |
+
+The batch's diff from `a22f00d47ab8`: under `supabase` and `tests/security` the two named files alone; under
+`src/components/auth` the three ruled word lines alone; nothing under `src/components/map/`. `npm run lint` 0 errors;
+`npm run build` exit 0.
+
+THE ONE SECURITY RUN at `2899976bc6ce`: `tests/security` whole, by name (236 files, the reaction pick's case new),
+`--maxWorkers=1`, 08:01 to 09:08 UTC: 233 green, 1 skipped, 2 red; 2,933 of 2,936: THE JOIN'S OWN TWO ALONE
+(`houseDescReadCensus` 1, `playerFilesAtRest` 1).
+
+TO FIX AFTERWARDS (the seventh merge's additions): (12) `tests/copy/wordsBuildC.pins` RULED-4 DS4
+(`CampaignImportPanel.jsx`) red on the merged tree, outside the meeting's lines; (13) unit, design and browser batches
+not run (X-7).
+
 ## RESUME PLAN (FIFTH JOIN 15; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. A full clone, `npm ci`. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md, the start file and the chair's file
@@ -147,6 +177,8 @@ case red at merge 1's meeting; the word is "1 like" now); (11) unit, design and 
    with its security run read (the join's own two alone). The visitor's first tree `305530ec1b2d` is pushed nowhere.
    THE FIFTH MERGE (seven merges, above) pushed with lint and the build green and its security run read.
    THE SIXTH MERGE (eight lanes, above) pushed the same way.
+   THE SEVENTH MERGE (ten lanes, above) pushed the same way. Migrations 218 and 219 stand in the join as files, never
+   applied: the owner's hands alone.
    Migration 218 stands in the join and is applied by the owner's hands alone.
 3. NEXT: only what the chair names by message, by the same method: each lane read by name, merged at the sha named;
    the batch's diff checked for `supabase`, `tests/security`, the sign-in pop-up, the share panel and its composers and

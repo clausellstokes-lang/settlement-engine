@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 /**
- * accountNavAiGate.test.jsx — the "AI & keys" row is Surveyor-gated.
+ * accountNavAiGate.test.jsx — the "AI provider and keys" row is Surveyor-gated.
  *
  * Owner ruling 2026-07-19: the BYOK surface renders only for the Surveyor-
  * entitled; the nav row is hidden entirely otherwise (no lock-tease). AccountPage
@@ -15,15 +15,15 @@ import AccountNav from '../../src/components/account/AccountNav.jsx';
 
 afterEach(cleanup);
 
-describe('AccountNav — AI & keys row gate', () => {
-  it('shows the AI & keys row when entitled', () => {
+describe('AccountNav — AI provider and keys row gate', () => {
+  it('shows the AI provider and keys row when entitled', () => {
     render(<AccountNav section="profile" setSection={() => {}} showAiKeys />);
-    expect(screen.getByText('AI & keys')).toBeTruthy();
+    expect(screen.getByText('AI provider and keys')).toBeTruthy();
   });
 
-  it('hides the AI & keys row when not entitled', () => {
+  it('hides the AI provider and keys row when not entitled', () => {
     render(<AccountNav section="profile" setSection={() => {}} showAiKeys={false} />);
-    expect(screen.queryByText('AI & keys')).toBeNull();
+    expect(screen.queryByText('AI provider and keys')).toBeNull();
     // the other rows are unaffected
     expect(screen.getByText('Profile')).toBeTruthy();
     expect(screen.getByText('Subscription')).toBeTruthy();
@@ -48,19 +48,19 @@ describe('AccountNav — the admin row for staff and the support desk (T9)', () 
     const row = screen.getByRole('button', { name: /support console/i });
     row.click();
     expect(onNavigateAdmin).toHaveBeenCalledTimes(1);
-    expect(screen.queryByText('Developer Admin Panel')).toBeNull();
+    expect(screen.queryByText('Developer admin panel')).toBeNull();
   });
 
-  it('staff keep the Developer Admin Panel row', () => {
+  it('staff keep the Developer admin panel row', () => {
     render(<AccountNav section="profile" setSection={() => {}} isElevated onNavigateAdmin={() => {}} />);
-    expect(screen.getByText('Developer Admin Panel')).toBeTruthy();
+    expect(screen.getByText('Developer admin panel')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /support console/i })).toBeNull();
   });
 
   it('a plain member gets no admin row', () => {
     render(<AccountNav section="profile" setSection={() => {}} onNavigateAdmin={() => {}} />);
     expect(screen.getByText('Profile')).toBeTruthy();
-    expect(screen.queryByText('Developer Admin Panel')).toBeNull();
+    expect(screen.queryByText('Developer admin panel')).toBeNull();
     expect(screen.queryByRole('button', { name: /support console/i })).toBeNull();
   });
 });

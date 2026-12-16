@@ -27,10 +27,12 @@ import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 const INITIAL = useStore.getState();
 afterEach(() => { cleanup(); useStore.setState(INITIAL, true); });
 
-const FOLDED = '▲'; // the large up-pointing triangle
-const OPENED = '▼'; // the large down-pointing triangle
+// CURES LOOK B 2, (47) (the chair's order of 05:39 UTC on 2026-12-16, newer than the 19:11 ruling above): the site's one
+// pair, not the large filled one.
+const FOLDED = '▴'; // the small up-pointing triangle
+const OPENED = '▾'; // the small down-pointing triangle
 
-describe('Create\'s category heads: the large pair, folded up and open down', () => {
+describe('Create\'s category heads: the site\'s pair, folded up and open down', () => {
   test('every category head under Institutions: folded shows the up-pointing mark, open the down-pointing one', () => {
     useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', auth: { ...INITIAL.auth, tier: 'premium', role: 'user', user: { id: 'u1' } } }, true);
     const { container } = render(<GenerateWizard isMobile={false} />);

@@ -299,10 +299,13 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   // back reads the base's 2,142 and its sha256 e39a4a66... exactly).
   // STRICT E 1 (the strict pass, 2026-12-16) moved the page's words by its table's rows 73, 75, 76, 79 and 80: 2,160
   // characters, the pin moved with its strings (old 2,149 and d750cfe1...; listed in the lane's STATE for the signing).
-  it('prints the words the pass ruled, to the character (2,160 characters)', () => {
+  // STRICT E 2 moved them by its table's row 77, the threat's note ("The regional threat, set when a settlement is
+  // forged. It has three arms (heartland, frontier, plagued)." became "Chosen in Create under Regional Threat, or
+  // rolled when a settlement is forged."): 2,135 characters (old 2,160 and 6ced15a7...; listed in the lane's STATE for the signing).
+  it('prints the words the pass ruled, to the character (2,135 characters)', () => {
     const t = entry().querySelector('[data-compendium-filter-root]').textContent;
-    expect(t.length).toBe(2160);
-    expect(createHash('sha256').update(t).digest('hex')).toBe('6ced15a7e51f947d23632f734331a7d1f3d6d69d9296fd58f3a609c4909d1ca4');
+    expect(t.length).toBe(2135);
+    expect(createHash('sha256').update(t).digest('hex')).toBe('8ba4ccc8ae3f5e536a7469a9b62a8b0e306863ff2a15090c0502a0660e912bd1');
   });
 
   it('no element of the page\'s own carries an inline size, stripe, corner, shadow, fill or colour (one colour for the tiers)', () => {
@@ -641,11 +644,15 @@ describe('the Calamity section on the Institutions page\'s pattern', () => {
     expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
     heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
-    expect(pairs(heads[0])).toEqual(CAL.flavors.map((f) => [f.title, f.key]));
+    // STRICT E 2 (part 6): a kind's row names the terrains that draw it, no longer its key in code type (old [title, key]).
+    expect(pairs(heads[0])).toEqual(CAL.flavors.map((f) => [f.title, `The kind for ${CAL.terrainMap.filter((t) => t.type === f.key).map((t) => t.terrain).join(' and ')}.`]));
+    expect(pairs(heads[0])).toEqual([['Great Flood', 'The kind for riverside.'], ['Great Fire', 'The kind for forest and plains.'], ['Great Quake', 'The kind for mountain and hills.'], ['Great Storm', 'The kind for coastal and desert.']]);
     expect(rowsUnder(heads[0]).map((li) => li.id)).toEqual(CAL.flavors.map((f) => `calamity-${f.key}`));
     expect(heads[1].parentElement.querySelector(':scope > p').textContent).toMatch(/^Scale multiplies the deaths and the exodus a calamity brings/);
     expect(pairs(heads[1])).toEqual(CAL.severityBands.map((b) => [b.key, `Scale ×${b.scale} · rebuild cap ${b.kFactor}`]));
-    expect(pairs(heads[2])).toEqual(CAL.terrainMap.map((t) => [t.terrain, t.type]));
+    // STRICT E 2 (part 6): a terrain's row names its kind by the kind's name, not its key (old [terrain, key]).
+    expect(pairs(heads[2])).toEqual(CAL.terrainMap.map((t) => [t.terrain, CAL.flavors.find((f) => f.key === t.type).title]));
+    expect(pairs(heads[2])[0]).toEqual(['riverside', 'Great Flood']);
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
@@ -706,8 +713,8 @@ describe('the Neighbours section on the Institutions page\'s pattern', () => {
     const before = {
       trade: ['Trade Partner', 'Client'], military: ['Allied', 'Cold War', 'Hostile'], npc: ['NPC Contacts', 'Bidirectional Cascade'],
       conflict: ['Cold War', 'Hostile', 'Cross-Settlement Conflicts', 'Delink Cleanup'],
-      both: ['Allied', 'Cold War', 'NPC Contacts', 'Delink Cleanup'], the: ['Trade Partner', 'Patron', 'Client', 'Rival'],
-      settlement: ['Patron', 'NPC Contacts', 'Cross-Settlement Conflicts', 'Delink Cleanup'], 'war ': [], cold: ['Cold War'],
+      both: ['Allied', 'Cold War', 'NPC Contacts', 'Delink Cleanup'], the: ['Trade Partner', 'Patron', 'Client', 'Rival', 'Neutral', 'Cross-Settlement Conflicts'], // STRICT E 2: the two lines it rewrote now hold "the" (old: the first four)
+      settlement: ['Patron', 'Neutral', 'NPC Contacts', 'Cross-Settlement Conflicts', 'Delink Cleanup'], // STRICT E 2: Neutral's rewritten line holds "settlement" 'war ': [], cold: ['Cold War'],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');
@@ -742,7 +749,7 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelectorAll('[id="operations"]')).toHaveLength(1);
     expect(root.querySelector('.cx-lead p').textContent).toBe(`${OPS.length} operations`);
-    expect([...root.querySelectorAll('.cx-filters button')].map((b) => b.textContent)).toEqual(['All', 'Canon (5)', 'Macro (14)', 'Mechanical (59)', 'Show keys']);
+    expect([...root.querySelectorAll('.cx-filters button')].map((b) => b.textContent)).toEqual(['All', 'Canon (5)', 'Macro (14)', 'Mechanical (60)', 'Show keys']); // STRICT E 2, signed by the chair 07:17 UTC: 59 to 60, the one regenerated entry op-setbookmarksside (mechanical)
     const ix = root.querySelector('nav.sg-index');
     expect(ix.getAttribute('aria-label')).toBe('Operations by class');
     const heads = [...root.querySelectorAll('section > h2')];
@@ -765,8 +772,8 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     const c = page();
     const field = c.querySelector('input.cx-search');
     const before = {
-      canon: 10, macro: 14, event: 6, undo: 78, 'can be undone': 17, // STRICT E row 120: every row now says whether it can be undone
-      save: 20, receipt: 0, applyevent: 0, the: 60, settlement: 37,
+      canon: 10, macro: 14, event: 6, undo: 79, 'can be undone': 17, // STRICT E 2, signed: undo 78 to 79 by op-setbookmarksside's "Cannot be undone"; // STRICT E row 120: every row now says whether it can be undone
+      save: 20, receipt: 0, applyevent: 0, the: 61, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 38, /* 37 to 38, the same entry ("a settlement's page") */
     };
     const check = (want, q) => {
       const root = c.querySelector('[data-compendium-filter-root]');
@@ -781,7 +788,7 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     for (const [q, want] of Object.entries(before)) { fireEvent.change(field, { target: { value: q } }); check(want, q); }
     fireEvent.change(field, { target: { value: '' } });
     fireEvent.click([...c.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
-    for (const [q, want] of Object.entries({ event: 7, save: 46, receipt: 78, applyevent: ['op-applyevent', 'op-applyeventbatch'] })) {
+    for (const [q, want] of Object.entries({ event: 7, save: 46, receipt: 79 /* STRICT E 2: 78 to 79, op-setbookmarksside's row prints its keys */, applyevent: ['op-applyevent', 'op-applyeventbatch'] })) {
       fireEvent.change(field, { target: { value: q } }); check(want, `keys shown, ${q}`);
     }
   });
@@ -898,7 +905,8 @@ describe('the A to Z section on the Institutions page\'s pattern', () => {
   });
 
   it('under a search, keeps or hides each letter whole, as the page did before its rebuild', () => {
-    const before = { war: 23, trade: 41, fire: 6, village: 1, the: 110, zzz: 0 };
+    const before = { war: 24, trade: 41, // STRICT E 2, signed: war 23 to 24, op-setbookmarksside under C beside "Cold War"
+      fire: 6, village: 1, the: 111, zzz: 0 }; // the: 110 to 111, the same entry ("Choose the side ...")
     const c = page();
     const field = c.querySelector('input.cx-search');
     for (const [q, n] of Object.entries(before)) {
@@ -959,7 +967,8 @@ describe('unit 5: the sections\' field draws no magnifier; a named entry with an
       return to;
     };
     expect(await follow('living-world', 'Momentum', CD.presets.find((p) => p.id === 'realistic_regional').label)).toBe('#preset-realistic-regional');
-    expect(await follow('calamity', 'riverside', 'flood')).toBe('#calamity-flood');
+    // STRICT E 2 (part 6): the link's text is the kind's name, no longer its key (old 'flood').
+    expect(await follow('calamity', 'riverside', 'Great Flood')).toBe('#calamity-flood');
     expect(await follow('institutions', 'Market square', 'Weekly market')).toBe('#inst-weekly-market');
   });
 

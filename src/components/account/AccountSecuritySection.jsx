@@ -24,7 +24,7 @@ import {
   INK, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
 
-const PROVIDER_LABELS = { google: 'Google', discord: 'Discord', email: 'Email & password' };
+const PROVIDER_LABELS = { google: 'Google', discord: 'Discord', email: 'Email and password' };
 const LINKABLE = [
   { provider: 'google', label: 'Google' },
   { provider: 'discord', label: 'Discord' },
@@ -218,7 +218,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
   const onlyOneIdentity = (identities || []).length <= 1;
 
   return (
-    <Section title="Login and security">
+    <Section title="Security">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl }}>
 
         {/* ── Password ──────────────────────────────────────────────────── */}
@@ -234,7 +234,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                 Change password
               </Button>
               <Button variant="ghost" size="md" busy={resetBusy} onClick={handleResetEmail}>
-                {resetSent ? 'Reset email sent' : 'Reset via email instead'}
+                {resetSent ? 'Reset email sent' : 'Email me a reset link'}
               </Button>
             </div>
           ) : (
@@ -257,7 +257,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               />
               <div style={{ display: 'flex', gap: SP.sm }}>
                 <Button variant="primary" size="md" busy={pwBusy} onClick={handleChangePassword}>
-                  Update password
+                  Save password
                 </Button>
                 <Button variant="ghost" size="md" disabled={pwBusy} onClick={() => { setPwOpen(false); setPwError(null); setCurrentPw(''); setNewPw(''); setConfirmPw(''); }}>
                   Cancel
@@ -270,10 +270,10 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
         {/* ── Linked accounts ───────────────────────────────────────────── */}
         <div>
           <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
-            Linked accounts
+            Sign-in methods
           </div>
           <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-            You must keep at least one method connected.
+            Keep at least one sign-in method linked.
           </p>
           {identityError && <div style={{ marginBottom: SP.sm }}><ErrorBanner>{identityError}</ErrorBanner></div>}
 
@@ -290,7 +290,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                     {linked ? (
                       <>
                         <span style={{ fontSize: FS['14'], color: swatch.success, fontWeight: 700 }}>
-                          Connected
+                          Linked
                         </span>
                         <Button
                           variant="ghost" size="md" busy={busy}
@@ -310,7 +310,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               })}
               {connectedProviders.has('email') && (
                 <div style={{ fontSize: FS['14'], color: BODY, marginTop: SP.xs }}>
-                  {PROVIDER_LABELS.email} is connected.
+                  {PROVIDER_LABELS.email} is linked.
                 </div>
               )}
             </div>

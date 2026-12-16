@@ -34,9 +34,9 @@ const SIGN_IN_HREF = `/signin?next=${encodeURIComponent('/founders')}`;
 
 /** Why a band-failed answer was refused, said plainly and without moralizing. */
 function refusal(reason) {
-  if (reason === 'empty') return 'Please answer both prompts.';
-  if (reason === 'short') return 'A line or two more, please.';
-  if (reason === 'long') return `Please keep this under ${HALL_LETTER_MAX} characters.`;
+  if (reason === 'empty') return 'Answer both questions.';
+  if (reason === 'short') return 'Write a line or two more.';
+  if (reason === 'long') return `Keep this under ${HALL_LETTER_MAX} characters.`;
   if (reason === 'blocked') return 'That wording can’t be used here. Think this is wrong? Feedback & support.';
   return null;
 }
@@ -80,7 +80,7 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
     setSendError(null);
     const res = await onSubmit({ userId, email: auth?.user?.email || '', answers });
     setSending(false);
-    if (res?.ok) { setSent(true); setWriting(false); } else setSendError(res?.error || 'Your letter could not be sent.');
+    if (res?.ok) { setSent(true); setWriting(false); } else setSendError(res?.error || 'Your letter was not sent. Try again.');
   };
 
   // COMPOSED IN THE SITE GRAMMAR (SITE-PAGE FOUNDERS 2): a section under the grammar's rule, its heading
@@ -97,15 +97,15 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
       </div>
 
       {sent ? (
-        <div className="sg-prose"><p>Your letter is in.</p></div>
+        <div className="sg-prose"><p>Letter sent.</p></div>
       ) : !userId ? (
         <div className="sg-actions">
-          <a href={SIGN_IN_HREF} className="sg-btn sg-btn--main">Sign in to write a letter</a>
+          <a href={SIGN_IN_HREF} className="sg-btn sg-btn--main">Sign in</a>
         </div>
       ) : standing && standing.state === 'open' ? (
-        <div className="sg-prose"><p>Your letter is already in hand.</p></div>
+        <div className="sg-prose"><p>Your letter is waiting for an answer.</p></div>
       ) : standing && standing.state === 'cooling' ? (
-        <div className="sg-prose"><p>You may write again in {standing.daysLeft} days.</p></div>
+        <div className="sg-prose"><p>You may write again in {standing.daysLeft} {standing.daysLeft === 1 ? 'day' : 'days'}.</p></div>
       ) : !writing ? (
         <div className="sg-actions">
           <Button variant="primary" size="lg" onClick={() => setWriting(true)}>

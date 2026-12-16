@@ -59,8 +59,8 @@ describe('SB4: the credits card footer', () => {
     await waitFor(() => expect(profileRead).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
     // The credits card's own label is the anchor: the card rendered, and its footer's selling did not.
-    expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Narrative credits');
-    expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Narrative credits');
+    expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Credits');
+    expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Credits');
     expect(screen.queryByText(CLAUSE)).toBeNull();
   });
 
@@ -70,8 +70,8 @@ describe('SB4: the credits card footer', () => {
     await waitFor(() => expect(profileRead).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
     // The credits card's own label is the anchor: the card rendered, and its footer's selling did not.
-    expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Narrative credits');
-    expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Narrative credits');
+    expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Credits');
+    expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Credits');
     expect(screen.queryByText(CLAUSE)).toBeNull();
   });
 });

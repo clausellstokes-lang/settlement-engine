@@ -57,7 +57,7 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     expect(await screen.findByRole('dialog')).toBeTruthy();
     expect(screen.getByText('Feedback & support')).toBeTruthy();
     // anchored: the dialog and its heading are proven above; the lead's matter stands in the Guide (ruling n).
-    expect(screen.getByLabelText(/your feedback/i)).toBeTruthy();
+    expect(screen.getByLabelText('Message')).toBeTruthy();
     expect(screen.queryByText('Tell us what you found, or ask a question.')).toBeNull();
   });
 
@@ -65,7 +65,7 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     render(<FeedbackWidget />);
     openPanel();
     await screen.findByRole('dialog');
-    expect(screen.getByLabelText(/your email address/i)).toBeTruthy();
+    expect(screen.getByLabelText('Email')).toBeTruthy();
     expect(screen.queryByText(/Sent with your account/)).toBeNull();
   });
 
@@ -77,16 +77,16 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     // The disclosure microcopy (same voice as the settlement-reference line).
     expect(screen.getByText("Sent with your account's ID and email address.")).toBeTruthy();
     // No email field — the account email is used implicitly.
-    expect(screen.queryByLabelText(/your email address/i)).toBeNull();
+    expect(screen.queryByLabelText('Email')).toBeNull();
     // Submit and confirm the payload carries the account's unique id.
-    fireEvent.change(screen.getByLabelText(/your feedback/i), { target: { value: 'Great tool' } });
-    fireEvent.click(screen.getByRole('button', { name: /send feedback/i }));
+    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Great tool' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
     await waitFor(() => expect(mocks.insert).toHaveBeenCalledTimes(1));
     expect(mocks.insert.mock.calls[0][0]).toMatchObject({
       user_id: 'acct-123',
       email: 'keeper@example.com',
     });
-    expect(await screen.findByText('Your note was sent.')).toBeTruthy();
+    expect(await screen.findByText('Message sent.')).toBeTruthy();
   });
 
   // RULED-9 FW3's condition: the sent line follows only a write that did not fail.
@@ -96,10 +96,10 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     render(<FeedbackWidget />);
     openPanel();
     await screen.findByRole('dialog');
-    fireEvent.change(screen.getByLabelText(/your feedback/i), { target: { value: 'Great tool' } });
-    fireEvent.click(screen.getByRole('button', { name: /send feedback/i }));
-    expect(await screen.findByText('Could not send your feedback. Please try again.')).toBeTruthy();
-    expect(screen.queryByText('Your note was sent.')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Great tool' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    expect(await screen.findByText('Message not sent. Try again.')).toBeTruthy();
+    expect(screen.queryByText('Message sent.')).toBeNull();
     expect(mocks.insert).not.toHaveBeenCalled();
   });
 });

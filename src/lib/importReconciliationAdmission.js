@@ -46,7 +46,7 @@ function sourceCampaignChoice(rawCampaign, index, checksum) {
         issueId: reconciliationIssueId(`source:${checksum}`, 'campaign-record', index),
         scope: `campaigns[${index}]`,
         code: 'campaign_record_invalid',
-        message: 'This source campaign is not an object and cannot be reconciled.',
+        message: 'a campaign in the file, which could not be read.',
       },
     };
   }
@@ -66,7 +66,7 @@ function sourceCampaignChoice(rawCampaign, index, checksum) {
       )}`,
       sourceIndex: index,
       sourceId,
-      name: cleanText(rawCampaign.name) || `Source campaign ${index + 1}`,
+      name: cleanText(rawCampaign.name) || `Campaign ${index + 1}`,
       settlementIds,
     },
     unsupported: (
@@ -77,7 +77,7 @@ function sourceCampaignChoice(rawCampaign, index, checksum) {
           issueId: reconciliationIssueId(`source:${checksum}`, 'campaign-members', index),
           scope: `campaigns[${index}].settlementIds`,
           code: 'campaign_members_invalid',
-          message: 'This source campaign has no readable settlement membership list.',
+          message: 'a campaign in the file, which lists no settlements that can be read.',
         }
       : invalidMemberCount > 0
         ? {
@@ -88,9 +88,7 @@ function sourceCampaignChoice(rawCampaign, index, checksum) {
             ),
             scope: `campaigns[${index}].settlementIds`,
             code: 'campaign_member_identifiers_invalid',
-            message: `${invalidMemberCount} source campaign member reference${
-              invalidMemberCount === 1 ? ' is' : 's are'
-            } missing a usable identifier.`,
+            message: `${invalidMemberCount} of its settlements, which could not be read.`,
           }
         : null,
   };
@@ -118,7 +116,7 @@ export function ingestSettlementForgeExport(text, meta = {}) {
       diagnostic: reconciliationDiagnostic(
         'rejected',
         'source_too_large',
-        'This export is too large to reconcile safely.',
+        'That file is too large to import.',
       ),
     };
   }
@@ -177,7 +175,7 @@ export function ingestSettlementForgeExport(text, meta = {}) {
       diagnostic: reconciliationDiagnostic(
         'rejected',
         'source_json_boundary_invalid',
-        'This export contains a structure that cannot be reconciled safely.',
+        'That file could not be read. Try downloading a fresh export.',
       ),
     };
   }
@@ -209,8 +207,8 @@ function selectedSourceCampaign(ingest, sourceCampaignId) {
     return {
       ok: false,
       error: campaigns.length > 1
-        ? 'Choose which source campaign to reconcile.'
-        : 'The selected source campaign is unavailable.',
+        ? 'Choose a campaign from the file.'
+        : 'That campaign is not in the file. Choose another.',
       code: 'source_campaign_required',
     };
   }
@@ -295,7 +293,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       compatibility: 'ambiguous',
       code: 'duplicate_source_identity',
-      message: `${duplicateSourceIdCount} source records share this stable save ID; review each one explicitly.`,
+      message: `${duplicateSourceIdCount} settlements in the file are marked as the same settlement. Choose for each.`,
       candidateIds: candidates.map(candidate => candidate.candidateId),
       resolution: null,
     });
@@ -306,7 +304,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       compatibility: 'ambiguous',
       code: 'multiple_stable_matches',
-      message: 'More than one existing save claims the same source identity.',
+      message: 'More than one saved settlement matches this one.',
       candidateIds: exact.map(candidate => candidate.candidateId),
       resolution: null,
     });
@@ -316,7 +314,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       compatibility: 'ambiguous',
       code: 'multiple_name_matches',
-      message: 'Several existing saves share this name; choose a target explicitly.',
+      message: 'Several saved settlements share this name. Choose one.',
       candidateIds: byName.map(candidate => candidate.candidateId),
       resolution: null,
     });
@@ -326,7 +324,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       compatibility: 'review_required',
       code: 'name_match_is_not_identity',
-      message: 'The name matches, but a name alone does not prove identity.',
+      message: 'Only the name matches. Check it is the same settlement.',
       candidateIds: [byName[0].candidateId],
       resolution: null,
     });
@@ -340,9 +338,9 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       scope: 'settlement.relationships',
       code: 'relationships_deferred',
-      message: `${relationships} source relationship reference${
-        relationships === 1 ? ' is' : 's are'
-      } preserved in the source but not applied by this slice.`,
+      message: `${relationships} link${
+        relationships === 1 ? '' : 's'
+      } to other settlements.`,
     });
   }
   if (rawEntry?.campaignState != null) {
@@ -351,7 +349,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       scope: 'settlement.campaignState',
       code: 'campaign_state_reset_to_draft',
-      message: 'Per-save campaign state is not imported; a created settlement starts as a draft.',
+      message: 'its campaign progress. A new settlement starts as a draft.',
     });
   }
   if (
@@ -363,7 +361,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       scope: 'settlement.aiData',
       code: 'ai_overlay_not_imported',
-      message: 'AI overlay data is not copied across this reconciliation boundary.',
+      message: 'its AI narration.',
     });
   }
   if (
@@ -378,7 +376,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       scope: 'settlement.versionHistory',
       code: 'version_history_not_imported',
-      message: 'Historical snapshots remain in the source export and are not replayed.',
+      message: 'its earlier versions.',
     });
   }
   return { conflicts, unsupported };
@@ -390,10 +388,10 @@ function selectedCampaignMechanics(ingest, selected) {
   if (!isRecord(raw)) return [];
   const unsupported = [];
   const fields = [
-    ['mapState', 'campaign_map_not_imported', 'Map state'],
-    ['regionalGraph', 'regional_graph_not_imported', 'Regional graph state'],
-    ['wizardNews', 'campaign_chronicle_not_imported', 'Campaign chronicle state'],
-    ['worldState', 'world_state_not_imported', 'World simulation state'],
+    ['mapState', 'campaign_map_not_imported', 'map'],
+    ['regionalGraph', 'regional_graph_not_imported', 'links'],
+    ['wizardNews', 'campaign_chronicle_not_imported', 'chronicle'],
+    ['worldState', 'world_state_not_imported', 'world'],
   ];
   for (const [field, code, label] of fields) {
     if (raw[field] == null) continue;
@@ -401,7 +399,7 @@ function selectedCampaignMechanics(ingest, selected) {
       issueId: reconciliationIssueId(`campaign:${selected.choiceId}`, field),
       scope: `campaign.${field}`,
       code,
-      message: `${label} remains in the source and is not applied by the settlement reconciliation slice.`,
+      message: `the campaign's ${label}.`,
     });
   }
   return unsupported;
@@ -532,16 +530,14 @@ function dropReconciledSettlementContentRecords(entry) {
   if (Object.hasOwn(settlement, 'customContentProvenance')) {
     delete settlement.customContentProvenance;
     dropped.push(
-      'This import carries no content archive, so the source account\'s '
-      + 'custom-content provenance could not be re-addressed. It was removed.',
+      'the record of which custom content appears in it.',
     );
   }
 
   if (Object.hasOwn(settlement, 'customContentRoster')) {
     delete settlement.customContentRoster;
     dropped.push(
-      'This import carries no content archive, so the source account\'s '
-      + 'living-content roster could not be re-addressed. It was removed.',
+      'the list of custom content in play when it was forged.',
     );
   }
 
@@ -671,7 +667,7 @@ export async function admitExistingCampaignImport(ingest, options) {
         ),
         scope: 'campaign.settlementIds',
         code: 'source_campaign_member_missing',
-        message: `The source campaign references settlement "${memberId}", but its record is absent from the export.`,
+        message: 'a settlement the campaign lists that is not in the file.',
       });
     }
   }

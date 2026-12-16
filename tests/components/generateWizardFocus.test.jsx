@@ -110,7 +110,7 @@ describe('GenerateWizard — Phase 6 layered Create flow', () => {
     useStore.__set({ generateSettlement, clearLoadedFromSave });
 
     render(<GenerateWizard isMobile={false} />);
-    const button = screen.getByRole('button', { name: 'Forge a draft' });
+    const button = screen.getByRole('button', { name: 'Forge a settlement' });
     fireEvent.click(button);
     fireEvent.click(button);
 
@@ -136,10 +136,10 @@ describe('GenerateWizard — Phase 6 layered Create flow', () => {
     });
 
     render(<GenerateWizard isMobile={false} />);
-    const button = screen.getByRole('button', { name: 'Forge a draft' });
+    const button = screen.getByRole('button', { name: 'Forge a settlement' });
     fireEvent.click(button);
 
-    expect((await screen.findByRole('alert')).textContent).toMatch(/That settlement could not be made\. Try again\./);
+    expect((await screen.findByRole('alert')).textContent).toMatch(/That settlement could not be forged\. Try again\./);
     expect(clearLoadedFromSave).not.toHaveBeenCalled();
     expect(button.disabled).toBe(false);
     consoleError.mockRestore();

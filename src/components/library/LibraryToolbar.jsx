@@ -219,6 +219,13 @@ export default function LibraryToolbar({
   // canonOnly/draftOnly are surfaced on the front-line All|Drafts|Canon segment,
   // so they no longer count toward the disclosure's hidden-filter badge.
   const withheld = withheldFilterKeys();
+  // THE SEARCH'S LABEL (STRICT F 1, rows 34 to 37; T-49 point 3 (g)): a visible label that stays when the field is typed
+  // in, in the kit's small capitals; it is the field's spoken name. The placeholder keeps the count, the minimal face's only
+  // statement of it (U23, U50), and its face's reach.
+  const searchLabelId = mobile ? 'library-search-label-mobile' : 'library-search-label';
+  const searchLabel = (
+    <span id={searchLabelId} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', flexBasis: '100%' }}>Search</span>
+  );
   const activeFilterCount = Object.entries(filters || {})
     .filter(([k, v]) => k !== 'canonOnly' && k !== 'draftOnly' && !withheld.has(k) && !!v).length;
 
@@ -228,10 +235,10 @@ export default function LibraryToolbar({
   const phaseSegment = (
     <Segmented
       size="sm"
-      ariaLabel="Filter settlements by phase"
+      ariaLabel="Filter by status"
       options={[
         { id: 'all', label: 'All' },
-        { id: 'drafts', label: 'Drafts' },
+        { id: 'drafts', label: 'Saved' },
         { id: 'canon', label: 'Canon' },
       ]}
       value={phaseValue}
@@ -246,7 +253,7 @@ export default function LibraryToolbar({
     <>
       <Button size="sm" variant={filters?.hasPendingEdits ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasPendingEdits} onClick={() => toggleFilter('hasPendingEdits')}>Pending edits</Button>
       {/* Structure */}
-      <Button size="sm" variant={filters?.hasNeighbours ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')}>Has neighbours</Button>
+      <Button size="sm" variant={filters?.hasNeighbours ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')}>Has neighbors</Button>
       {/* Living world */}
       {!withheld.has('atWar') && <Button size="sm" variant={filters?.atWar ? 'danger' : 'secondary'} aria-pressed={!!filters?.atWar} onClick={() => toggleFilter('atWar')} title="Show settlements under siege or besieging a neighbour.">At war</Button>}
       {!withheld.has('hasDeity') && <Button size="sm" variant={filters?.hasDeity ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasDeity} onClick={() => toggleFilter('hasDeity')} title="Show settlements with a patron deity.">Has deity</Button>}
@@ -276,9 +283,10 @@ export default function LibraryToolbar({
     return (
       <div style={{
         padding: `${SP.sm}px 0`,
-        display: 'flex', alignItems: 'center', gap: SP.xs,
+        display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap',
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
       }}>
+        {searchLabel}
         <div className="lib-search" style={{
           flex: 1, minWidth: 0, minHeight: 44, boxSizing: 'border-box',
           display: 'flex', alignItems: 'center', gap: SP.xs, padding: '8px 2px',
@@ -289,8 +297,8 @@ export default function LibraryToolbar({
             className="sf-library-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search settlements, NPCs, and powers"
-            placeholder={`Search ${totalCount} settlement${totalCount === 1 ? '' : 's'}…`}
+            aria-labelledby={searchLabelId}
+            placeholder={`${totalCount} settlement${totalCount === 1 ? '' : 's'}…`}
             style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
           />
           {query && (
@@ -317,6 +325,7 @@ export default function LibraryToolbar({
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
       }}>
         {/* Search — full width on its own line so the input isn't squeezed. */}
+        {searchLabel}
         <div className="lib-search" style={{
           minHeight: 44, boxSizing: 'border-box',
           display: 'flex', alignItems: 'center', gap: SP.xs,
@@ -328,8 +337,8 @@ export default function LibraryToolbar({
             className="sf-library-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search settlements, NPCs, and powers"
-            placeholder={`Search ${totalCount} settlement${totalCount === 1 ? '' : 's'}…`}
+            aria-labelledby={searchLabelId}
+            placeholder={`${totalCount} settlement${totalCount === 1 ? '' : 's'}…`}
             style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
           />
           {query && (
@@ -366,14 +375,14 @@ export default function LibraryToolbar({
               secondary filters; the phase lens is shown but not counted (matches
               the desktop badge rule). */}
           <BottomSheet
-            title="Filter settlements"
+            title="Filters"
             triggerLabel="Filters"
             count={activeFilterCount}
             triggerVariant={activeFilterCount > 0 ? 'gold' : 'secondary'}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, fontFamily: sans, fontSize: FS.sm, color: INK }}>
               <div>
-                <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: SP.xs }}>Phase</div>
+                <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: SP.xs }}>Status</div>
                 {phaseSegment}
               </div>
               <div
@@ -420,6 +429,7 @@ export default function LibraryToolbar({
       fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
     }}>
       {/* Search */}
+      {searchLabel}
       <div className="lib-search" style={{
         flex: 1, minWidth: 180, minHeight: 44, boxSizing: 'border-box',
         display: 'flex', alignItems: 'center', gap: SP.xs,
@@ -431,8 +441,8 @@ export default function LibraryToolbar({
           className="sf-library-search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          aria-label="Search settlements, NPCs, and powers"
-          placeholder={`Search ${totalCount} settlement${totalCount === 1 ? '' : 's'}, NPCs and powers…`}
+          aria-labelledby={searchLabelId}
+          placeholder={`${totalCount} settlement${totalCount === 1 ? '' : 's'}, NPCs and powers…`}
           style={{
             flex: 1, border: 'none', outline: 'none',
             background: 'transparent', fontFamily: sans,
@@ -477,10 +487,10 @@ export default function LibraryToolbar({
           disclosure below. */}
       <Segmented
         size="sm"
-        ariaLabel="Filter settlements by phase"
+        ariaLabel="Filter by status"
         options={[
           { id: 'all', label: 'All' },
-          { id: 'drafts', label: 'Drafts' },
+          { id: 'drafts', label: 'Saved' },
           { id: 'canon', label: 'Canon' },
         ]}
         value={phaseValue}

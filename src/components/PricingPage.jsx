@@ -45,8 +45,6 @@ import '../styles/pricingPage.css';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the page's subtitle
 // ("…Then run the region for years.") and the service line ("…your realm keeps living…")
 // say the Realm runs, so each wears the two words at its end while the Realm's door is closed.
-import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
-import { DOOR } from '../lib/underDevelopment.js';
 
 import Button from './primitives/Button.jsx';
 import RedeemCodeField from './purchase/RedeemCodeField.jsx';
@@ -111,9 +109,6 @@ export default function PricingPage({ onNavigate }) {
   // full size" copy stands. The storage/saves line stays a secondary bullet
   // either way.
   const simulationVariant = useFlag('pricingSimulationCopy');
-  const pageSubtitle = simulationVariant
-    ? t('pricing.variant.pageSubtitle')
-    : t('pricing.pageSubtitle');
 
   // Audience-led pricing pitch. The same tier gets a
   // different lead line depending on the current reader's archetype.
@@ -269,7 +264,6 @@ export default function PricingPage({ onNavigate }) {
       <div className="sg-sheet pr">
         <header className="sg-head">
           <h1>{t('pricing.pageTitle')}</h1>
-          <p className="sg-deck">{pageSubtitle}<UnderDevelopmentMark doors={DOOR.REALM} /></p>
         </header>
 
 

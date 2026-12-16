@@ -21,7 +21,7 @@ const D2 = Object.freeze([DOOR.CUSTOM_CONTENT]);
 export const CLOSED_LINES = Object.freeze({
   // The tier bullets (pricing.tiers.cartographer.features).
   'Advance time and run the region for years': D1,
-  'The self-ending war layer + the living pantheon': D1,
+  'Wars that resolve themselves, and a living pantheon': D1,
   'Custom content': D2,
   // The simulation-led variant's bullets (pricing.variant.tiers.cartographer.features).
   'Advance time and the region runs for years': D1,
@@ -29,7 +29,7 @@ export const CLOSED_LINES = Object.freeze({
   'The living pantheon: deities contest converts and rise': D1,
   'A chronicle that writes itself': D1,
   // The pitch lines that say the realm runs (the variant's taglines; pricingPitch.*).
-  'Generate a town in seconds, then run the region for years.': D1,
+  'Forge a settlement, then run the region for years.': D1,
   'The whole living simulation. By invitation.': D1,
   'When you’re ready for a campaign instead of an evening: advance time and watch the region run.': D1,
   'For DMs running living regions. A place in the credits.': D1,

@@ -72,7 +72,7 @@ export const VIEW_DESCRIPTIONS = {
   // described the product in the abstract instead of saying what it offers. It
   // gets the landing's own promise: free, no account, tonight.
   home:       'Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed.',
-  generate:   'Forge a living tabletop-RPG settlement: economy, factions, NPCs, institutions and history, ready for the table.',
+  generate:   'Forge a settlement for your tabletop RPG: its economy, factions, NPCs, institutions and history.',
   // SB4: description copy is kept at SERP length (~120-160 chars — Google
   // truncates past ~160) AND byte-lean: seo.js is first-paint EAGER and the
   // closure budget has only a few hundred bytes of headroom. Trim, never pad.
@@ -85,19 +85,19 @@ export const VIEW_DESCRIPTIONS = {
   // THE ABOUT SPLIT: the trust page keeps the old /how-to description (it kept
   // the content); the Practical Guide gets its own, task-shaped one. `howto`
   // stays keyed for the retired route's one pre-redirect frame.
-  'about-what-this-is': 'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
+  'about-what-this-is': 'What SettlementForge is: settlements forged from the conditions you set, where every fact has a cause.',
   'about-guide': doorClosed(DOOR.REALM) ? 'How to forge, keep and share settlements in SettlementForge.' : 'How to forge, keep and share settlements in SettlementForge, from a first settlement to the living world.',
   howto:      'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
   gallery:    doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
-  founders:   "The Founders' Hall: thirty chairs, given by invitation, to the people who carried SettlementForge before it could carry itself.",
-  terms:      'The SettlementForge terms of service: your account, acceptable use, subscriptions, cancellation, and refunds.',
-  privacy:    'The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-in, and how to request deletion.',
+  founders:   "The Founders' Hall: thirty chairs, given by invitation.",
+  terms:      'The SettlementForge terms of service: your account, acceptable use, plans, cancellation and refunds.',
+  privacy:    'The SettlementForge privacy policy: what is collected, the research data sent only if you opt in, and how to ask for deletion.',
   // /refunds is a back-compat alias that renders the Terms "Refunds and
   // cancellation" section — kept so a shared /refunds link still unfurls with an
   // accurate refund-policy description, even though the URL is noindex (below).
-  refunds:    'The SettlementForge refund policy: how credit refunds on failed generations, subscription cancellation, and PDF entitlements work.',
+  refunds:    'The SettlementForge refund policy: refunds of credits for a failed forge, how to cancel a plan, and what a PDF purchase includes.',
   // SB4 (SEO bar 14): the public content routes below previously fell back to
   // DEFAULT_DESCRIPTION, so sharing /roadmap unfurled with the
   // whole-product tagline. Copy is receipt-true to each page's actual content.
@@ -105,8 +105,8 @@ export const VIEW_DESCRIPTIONS = {
   // every-indexable-route-has-its-own-description pin in prerenderRoutes.test.js.
   // `world` is DELIBERATELY absent: the seed-post family is noindex (below) and
   // its scraper-facing card is built by api/_metaShell.js from the decoded code.
-  roadmap:    'The public SettlementForge roadmap: what is available, what is being built, and what is being explored.',
-  'first-hundred': 'The First Hundred: an honor roll of the first hundred people to make a home in SettlementForge, distinct from the Founder seats.',
+  roadmap:    'The SettlementForge roadmap: what is available, what is under development and what is being explored.',
+  'first-hundred': 'The First Hundred: a roll of thanks to the first hundred members of SettlementForge.',
 };
 
 // Private / app / transient routes that must never index. Mirrors robots.txt.

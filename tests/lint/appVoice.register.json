@@ -4,7 +4,7 @@
     {
       "rule": "app-we",
       "file": "src/components/FeedbackWidget.jsx",
-      "text": "This note will include a reference to the settlement you are viewing, so we can find it.",
+      "text": "This note includes a reference to the settlement you are viewing, so we can find it.",
       "count": 1,
       "keeps": "a promise about a person's data or money stands as written (START-PLAIN-REST-1 ruling (e))"
     },
@@ -65,13 +65,6 @@
       "keeps": "a line only staff read is not built (START-PLAIN-REST-1 ruling (f))"
     },
     {
-      "rule": "old-verb",
-      "file": "src/components/pricing/closedLines.js",
-      "text": "Generate a town in seconds, then run the region for years.",
-      "count": 1,
-      "keeps": "selling's home: the line N-96 point 6 left to the owner stands (N-105 point 6 (d))"
-    },
-    {
       "rule": "app-we",
       "file": "src/copy/en.js",
       "text": "We could not find an account for that email address. Check the spelling, or create a new account.",
@@ -100,25 +93,11 @@
       "keeps": "the sign-in's sentences keep their meaning and are not the last plain seat's (N-96 point 6; START-PLAIN-LAST-1, NOT YOURS AT ALL)"
     },
     {
-      "rule": "old-verb",
-      "file": "src/copy/en.js",
-      "text": "Generate a town in seconds. Then run the region for years.",
-      "count": 2,
-      "keeps": "selling's home: the line N-96 point 6 left to the owner stands (N-105 point 6 (d))"
-    },
-    {
       "rule": "app-we",
       "file": "src/copy/en.js",
       "text": "One-time payment. We’ll generate, export, and email you a full PDF. No account needed.",
       "count": 1,
       "keeps": "a promise about a person's data or money stands as written (START-PLAIN-REST-1 ruling (e)); the purchase card's promise"
-    },
-    {
-      "rule": "old-verb",
-      "file": "src/copy/en.js",
-      "text": "Generate a town in seconds, then run the region for years.",
-      "count": 1,
-      "keeps": "selling's home: the line N-96 point 6 left to the owner stands (N-105 point 6 (d))"
     },
     {
       "rule": "app-we",

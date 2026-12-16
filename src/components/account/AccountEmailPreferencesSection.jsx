@@ -155,7 +155,7 @@ export default function AccountEmailPreferencesSection() {
             {visibleError}
             {visiblePrefs === null && (
               <Button variant="secondary" size="sm" onClick={retryLoad} style={{ marginLeft: SP.sm }}>
-                Retry
+                Try again
               </Button>
             )}
           </div>

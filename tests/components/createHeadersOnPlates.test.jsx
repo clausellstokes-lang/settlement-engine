@@ -157,10 +157,10 @@ describe('the configuration before generation: no bare text on the painting', ()
     // anchored: the walk reached the headers this rule is about.
     for (const must of [
       'Forge a settlement',
-      'Character', 'Archetype',
-      'Foundations', 'size, route, culture: the essentials',
-      'Institutions, services and trade', 'force or forbid specifics', 'Nothing forced or forbidden',
-      'Place in Region', 'Your settings',
+      'Archetype',
+      'Foundations',
+      'Institutions, services and trade', 'Nothing forced or excluded',
+      'Place in region', 'Your choices',
     ]) {
       expect(visited, `the render never drew "${must}"`).toContain(must);
     }
@@ -177,9 +177,9 @@ describe('the configuration before generation: no bare text on the painting', ()
       const { visited, bare } = bareTexts(container.firstElementChild, 'basic');
       for (const must of [
         'Forge a settlement',
-        'Character', 'Archetype',
-        'Foundations', 'size, route, culture: the essentials',
-        'Settlement Name (optional)', 'Size', 'Cultural tradition', 'Generated themes', 'Forge a draft',
+        'Archetype',
+        'Foundations',
+        'Name', 'Size', 'Cultural tradition', 'Themes', 'Forge a settlement',
       ]) {
         expect(visited, `the render never drew "${must}"`).toContain(must);
       }

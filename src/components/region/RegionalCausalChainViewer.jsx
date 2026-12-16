@@ -10,8 +10,29 @@ function human(value) {
   return String(value || 'unknown').replace(/_/g, ' ');
 }
 
+/** A change's state in the reader's word: a queued change is "waiting". */
+function stateWord(status) {
+  return status === 'queued' ? 'waiting' : human(status);
+}
+
 function optionLabel(value) {
-  return value === 'all' ? 'All' : human(value);
+  const word = value === 'all' ? 'All' : stateWord(value);
+  return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
+/** "1 week", "2 weeks": a delay in the campaign's weeks (a tick is one week). */
+function weeksPhrase(count) {
+  return `${count} ${count === 1 ? 'week' : 'weeks'}`;
+}
+
+/** " · 2 steps from the cause" after a change that travelled past its first settlement, else nothing. */
+function stepsTail(count) {
+  return count > 0 ? ` · ${stepsPhrase(count)}` : '';
+}
+
+/** "1 step from the cause": how far a change travelled past its first settlement. */
+function stepsPhrase(count) {
+  return `${count} ${count === 1 ? 'step' : 'steps'} from the cause`;
 }
 
 function statusWeight(status) {
@@ -71,7 +92,7 @@ export default function RegionalCausalChainViewer({
     const sources = [...new Map(rows.map(row => [row.sourceId, row.sourceName])).entries()]
       .filter(([id]) => id)
       .sort((a, b) => String(a[1]).localeCompare(String(b[1])));
-    return { rows, types, sources };
+    return { rows, types, sources, names: nodeNames };
   }, [campaign]);
 
   const filteredRows = model.rows.filter(row => {
@@ -94,19 +115,19 @@ export default function RegionalCausalChainViewer({
         flexWrap: 'wrap',
       }}>
         <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: INK, fontWeight: 800, fontFamily: sans }}>
-          Causal chains
+          All changes
         </span>
-        <select aria-label="Filter by status" value={statusFilter} onChange={e => setStatusFilter(e.target.value)} style={selectStyle(mobile)}>
+        <select aria-label="Filter by state" value={statusFilter} onChange={e => setStatusFilter(e.target.value)} style={selectStyle(mobile)}>
           {['all', 'queued', 'applied', 'resolved', 'ignored', 'expired'].map(value => (
             <option key={value} value={value}>{optionLabel(value)}</option>
           ))}
         </select>
-        <select aria-label="Filter by channel" value={typeFilter} onChange={e => setTypeFilter(e.target.value)} style={selectStyle(mobile)}>
-          <option value="all">All channels</option>
+        <select aria-label="Filter by kind" value={typeFilter} onChange={e => setTypeFilter(e.target.value)} style={selectStyle(mobile)}>
+          <option value="all">All kinds</option>
           {model.types.map(type => <option key={type} value={type}>{human(type)}</option>)}
         </select>
-        <select aria-label="Filter by source" value={sourceFilter} onChange={e => setSourceFilter(e.target.value)} style={selectStyle(mobile)}>
-          <option value="all">All sources</option>
+        <select aria-label="Filter by settlement" value={sourceFilter} onChange={e => setSourceFilter(e.target.value)} style={selectStyle(mobile)}>
+          <option value="all">All settlements</option>
           {model.sources.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </select>
         <label htmlFor="regional-causal-chain-severity" style={{ display: 'flex', alignItems: 'center', gap: 5, marginLeft: 'auto', fontSize: chromeFontSize(FS.micro, mobile), color: MUTED, fontFamily: sans }}>
@@ -142,12 +163,12 @@ export default function RegionalCausalChainViewer({
             >
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: BODY, fontWeight: 800, fontFamily: sans, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {row.sourceName}{' -> '}{row.targetName}
+                  {row.sourceName}{' → '}{row.targetName}
                 </div>
                 <div style={{ fontSize: chromeFontSize(FS.micro, mobile), color: SECOND, fontFamily: sans, lineHeight: 1.35 }}>
-                  {human(row.channelType)} · {human(row.impact.kind)} · {Math.round((row.impact.severity || 0) * 100)}% · {row.impact.status}
-                  {row.impact.delayTicks > 0 ? ` · ready in ${row.impact.delayTicks}` : ''}
-                  {row.impact.waveDepth > 0 ? ` · wave ${row.impact.waveDepth}` : ''}
+                  {human(row.channelType)} · {human(row.impact.kind)} · severity {Math.round((row.impact.severity || 0) * 100)}% · {stateWord(row.impact.status)}
+                  {row.impact.delayTicks > 0 ? ` · ready in ${weeksPhrase(row.impact.delayTicks)}` : ''}
+                  {stepsTail(row.impact.waveDepth)}
                 </div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -155,7 +176,7 @@ export default function RegionalCausalChainViewer({
                   <>
                     <IconButton
                       glyph="✓"
-                      label={available ? 'Apply regional impact' : 'Impact is delayed'}
+                      label={available ? 'Apply change' : 'Delayed'}
                       word={available ? undefined : 'Delayed'}
                       tone="primary"
                       size="sm"
@@ -164,7 +185,7 @@ export default function RegionalCausalChainViewer({
                     />
                     <IconButton
                       glyph="⊘"
-                      label="Ignore regional impact"
+                      label="Ignore change"
                       size="sm"
                       onClick={() => onIgnoreImpact?.(campaign.id, row.impact.id)}
                     />
@@ -173,14 +194,15 @@ export default function RegionalCausalChainViewer({
                 {row.impact.status === 'applied' && (
                   <IconButton
                     glyph="↶"
-                    label="Resolve applied regional impact"
+                    label="Resolve change"
                     size="sm"
                     onClick={() => onResolveImpact?.(campaign.id, row.impact.id)}
                   />
                 )}
                 <IconButton
                   glyph={expandedImpactId === row.impact.id ? '⌄' : '›'}
-                  label={expandedImpactId === row.impact.id ? 'Hide causal details' : 'Show causal details'}
+                  word="Details"
+                  label={expandedImpactId === row.impact.id ? 'Hide details' : 'Show details'}
                   size="sm"
                   pressed={expandedImpactId === row.impact.id}
                   onClick={() => setExpandedImpactId(expandedImpactId === row.impact.id ? null : row.impact.id)}
@@ -197,24 +219,22 @@ export default function RegionalCausalChainViewer({
                   background: GOLD_BG,
                 }}>
                   <DetailBlock
-                    label="Source event"
-                    value={row.event?.sourceEvent?.type || row.impact.sourceChange?.kind || row.impact.kind}
-                    meta={row.event?.sourceEvent?.id || row.event?.id || row.impact.sourceChange?.source || null}
+                    label="Cause"
+                    value={human(row.event?.sourceEvent?.type || row.impact.sourceChange?.kind || row.impact.kind)}
                   />
                   <DetailBlock
-                    label="Channel"
+                    label="Link"
                     value={human(row.channelType)}
-                    meta={row.channel ? `${Math.round((row.channel.strength || 0) * 100)}% strength · ${Math.round((row.channel.confidence || 0) * 100)}% confidence · ${row.channel.visibility}` : row.impact.channelId}
+                    meta={row.channel ? `${Math.round((row.channel.confidence || 0) * 100)}% likely · ${Math.round((row.channel.strength || 0) * 100)}% strong · ${row.channel.visibility}` : null}
                   />
                   <DetailBlock
-                    label="Target condition"
+                    label="Condition"
                     value={human(row.condition.archetype)}
-                    meta={row.condition.id}
                   />
                   <DetailBlock
                     label="Path"
-                    value={(row.impact.pathSettlementIds || [row.impact.sourceSettlementId, row.impact.targetSettlementId]).filter(Boolean).join(' -> ')}
-                    meta={row.impact.sourceImpactId ? `from ${row.impact.sourceImpactId}` : row.impact.waveDepth > 0 ? `wave ${row.impact.waveDepth}` : 'direct'}
+                    value={(row.impact.pathSettlementIds || [row.impact.sourceSettlementId, row.impact.targetSettlementId]).filter(Boolean).map(id => model.names.get(String(id)) || id).join(' → ')}
+                    meta={row.impact.waveDepth > 0 ? stepsPhrase(row.impact.waveDepth) : 'direct'}
                   />
                   {row.impact.explanation && (
                     <div style={{
@@ -234,12 +254,12 @@ export default function RegionalCausalChainViewer({
         })}
         {filteredRows.length > 8 && (
           <div style={{ padding: '6px 8px', fontSize: chromeFontSize(FS.micro, mobile), color: MUTED, fontFamily: sans }}>
-            +{filteredRows.length - 8} more matching chains
+            {filteredRows.length - 8} more
           </div>
         )}
         {!filteredRows.length && (
           <div style={{ padding: '8px', fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontFamily: sans }}>
-            No regional chains match these filters.
+            No changes match these filters.
           </div>
         )}
       </div>

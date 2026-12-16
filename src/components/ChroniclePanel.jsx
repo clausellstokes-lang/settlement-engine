@@ -395,7 +395,7 @@ export default function ChroniclePanel({ entries }) {
             {fullCount} full{summaryCount > 0 ? ` · ${summaryCount} summary` : ''}
           </span>
         )}
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>{open ? '\u25b2' : '\u25bc'}</span>
+        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>{open ? '▾' : '▴'}</span>
       </button>
 
       {open && (

@@ -46,7 +46,7 @@ describe('Create controls — meaning before numeric precision', () => {
       />,
     );
 
-    expect(container.textContent).toMatch(/Settlement Stress/);
+    expect(container.textContent).toMatch(/Stress/);
     expect(container.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Random');
     expect(container.textContent).not.toMatch(/40%|chance/i);
     expect(container.textContent).not.toMatch(/Settlement conditions decide|may have none/); // anchored: the region prints its label and its pressed Random switch above
@@ -67,7 +67,7 @@ describe('Create controls — meaning before numeric precision', () => {
       />,
     );
 
-    expect(container.textContent).toMatch(/Nearby Resources/);
+    expect(container.textContent).toMatch(/Nearby resources/);
     expect(container.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Random');
     expect(container.textContent).not.toMatch(/% chance|% depleted/);
     expect(container.textContent).not.toMatch(/Some may begin depleted|pressure rising as settlement size grows/); // anchored: the region prints its label and its pressed Random switch above

@@ -32,9 +32,9 @@
  ],
  "tab": [
   "input 0 Search institutions, services and goods",
-  "button 0 ▴InstitutionsForce or forbid",
-  "button 0 ▴Available ServicesGuarantee or forbid",
-  "button 0 ▴Trade DynamicsExports & imports"
+  "button 0 ▴Institutions",
+  "button 0 ▴Services",
+  "button 0 ▴Exports and imports"
  ],
  "scrollY": 0
 }
