@@ -24,8 +24,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 const REGISTER = JSON.parse(read('tests/lint/guideControls.register.json'));
 
-/** THE CEILING: the register's rows at its first push. It only falls, and is 0 at the join. */
-const CEILING = 10;
+/** THE CEILING: the register's rows. It only falls: 10 at its first push, 0 since the seventh merge (the join). */
+const CEILING = 0;
 
 /** The file that prints the Compendium's section names (its tiles and its pages' heads). */
 const COMPENDIUM_FILE = 'src/components/CompendiumPanel.jsx';

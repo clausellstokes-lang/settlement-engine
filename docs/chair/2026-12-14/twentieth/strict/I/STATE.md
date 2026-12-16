@@ -64,6 +64,24 @@ guard against its printing file on the merged tree: NONE MOVED, no register row 
 files: red only `phoneChromeFloor.census` (3), `rawButtonBaseline` (2), `sourceCitationIntegrity.walker` (2), none
 mine; `deepCraftKillList` green after the merge.
 
+## The seventh merge and the Library's words (the chair's message of 09:25 UTC)
+`828f1782537257e76503406fe31445884ffd9e7e` merged into the lane: a fast-forward, NO CONFLICT. Every quoted control
+checked by the guard against its printing file on the merged tree; five had moved and moved with it, old beside new
+(the guard red on each first; its registry keys moved with them; no Library line changed):
+- "Has neighbours" to "Has neighbors" (`LibraryToolbar.jsx`, STRICT F 1)
+- "More" to "Actions" (`SettlementCard.jsx`, the card's menu, STRICT F 1)
+- "Import" to "Import notes" (`CampaignFolder.jsx`, the folder's menu item, STRICT F 1); its line "reads notes you
+  paste or upload" to "reads what you paste or upload" (notes said once)
+- "Save & verify" to "Save and verify" (`AccountAiKeysSection.jsx`, STRICT G 1: not the Library, the same kind of move)
+- "Settlement stress" to "Stress" (`ConfigurationPanel.jsx`, STRICT C 1's word as it joined)
+No quoted control is gone; nothing named to stop. The DM Screen: the Guide quotes none of its controls.
+THE REGISTER IS EMPTY: STRICT C's and STRICT E's ten words all stand in their files; its ceiling 10 to 0.
+Run by name on the merged tree: the guard 8 of 8; the 33 Guide test files and the Library filters' pin: red only
+`doorsCuresAboutCausal` (2), `doorsGuideAboutManifesto` (2), `wordsBuildC.pins` (1), `deepCraftKillList` (1),
+`phoneChromeFloor.census` (3), `rawButtonBaseline` (2), `sourceCitationIntegrity.walker` (2); the first four red the
+same on a clean worktree at 828f1782 (the About pages' words, not mine), the last three red on my base: TO FIX
+AFTERWARDS.
+
 ## For the chair
 - HELD rows 34, 98 and 111: ruled by message, and built as ruled (34: the price read from `SINGLE_DOSSIER_PRICE`; 98:
   one sentence first, "Share" quoted, then the panel's sentences word for word; 111: the quotation marks alone).
@@ -93,5 +111,5 @@ mine; `deepCraftKillList` green after the merge.
    (`grep -rlE "HowToUse|howto/|about/guide|aboutMapping" tests`), the app-voice walker, then `npm run check:tail` once.
 3. Push by `git push origin HEAD:refs/heads/lane/strict-i-2026-12-16`, the hook's gates; then the close line
    `STRICT I 1 BUILT <sha>` to the chair.
-4. The fifth merge is in (above). At each later merge: rerun the guard and take out every register row whose word now
-   stands in its file (the register is empty at the join).
+4. The seventh merge is in (above) and the register is empty. At each later merge: rerun the guard; a quoted word its
+   file no longer prints is moved to the word it prints, never invented; one that is gone is a STOP to the chair.
