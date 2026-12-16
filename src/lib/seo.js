@@ -22,7 +22,7 @@
  * follow the house voice (no em dash) even though the voiceMechanics guard does
  * not scan this file.
  */
-import { titleForView, viewToPath } from './routes.js';
+import { NOT_FOUND_VIEW, titleForView, viewToPath } from './routes.js';
 import { DOOR, doorClosed } from './underDevelopment.js';
 
 export const ORIGIN = 'https://settlementforge.com';
@@ -246,7 +246,7 @@ export function setSocialImage(image, alt) {
  * single source of truth for both; the prerender pins verify the two agree.
  * @param {string} view
  * @param {{ slug?: string, id?: string }} [params]
- * @returns {{ title: string, description: string, canonical: string,
+ * @returns {{ title: string, description: string, canonical: string|null,
  *   ogType: string, image: string, imageAlt: string, isGalleryItem: boolean,
  *   noindex: boolean, jsonLd: object }}
  */
@@ -254,7 +254,8 @@ export function headForView(view, params) {
   const title = titleForView(view);
   const description = VIEW_DESCRIPTIONS[view] || DEFAULT_DESCRIPTION;
   const path = view === 'home' ? '/' : (viewToPath(view, params) || '/');
-  const canonical = ORIGIN + path;
+  // THE PAGE NOT FOUND names no canonical (NOT FOUND 1, unit (n1)): any canonical would point elsewhere.
+  const canonical = view === NOT_FOUND_VIEW ? null : ORIGIN + path;
   const isGalleryItem = view === 'gallery' && !!(params && params.slug);
   // The dynamic per-settlement card for a shared dossier, else the site-default.
   const image = isGalleryItem ? galleryCardImage(params.slug) : OG_IMAGE_DEFAULT;
@@ -266,7 +267,7 @@ export function headForView(view, params) {
     image,
     imageAlt: OG_IMAGE_ALT_DEFAULT,
     isGalleryItem,
-    noindex: NOINDEX_VIEWS.has(view),
+    noindex: NOINDEX_VIEWS.has(view) || view === NOT_FOUND_VIEW,
     jsonLd: siteGraph(),
   };
 }
@@ -332,9 +333,14 @@ export function applyDocumentHead(view, params) {
 
   // Site-level bits — always correct regardless of route kind.
   upsertMeta('property', 'og:site_name', SITE_NAME);
-  upsertMeta('property', 'og:url', h.canonical);
   upsertMeta('name', 'twitter:card', 'summary_large_image');
-  upsertCanonical(h.canonical);
+  if (h.canonical) {
+    upsertMeta('property', 'og:url', h.canonical);
+    upsertCanonical(h.canonical);
+  } else {
+    document.head.querySelector('meta[property="og:url"]')?.remove();
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+  }
   setRobotsNoindex(h.noindex);
 
   // Site-level structured data on every route (it describes the site, not the
