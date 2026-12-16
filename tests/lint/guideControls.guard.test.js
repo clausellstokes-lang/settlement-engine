@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { GUIDE_CONTROLS, COMPENDIUM_TABS } from '../../src/components/HowToUse.jsx';
+import { t } from '../../src/copy/index.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
@@ -35,12 +36,14 @@ function quotedWords(src) {
   return [...src.matchAll(/<Q>([^<{}]+)<\/Q>/g)].map((m) => m[1].replace(/&amp;/g, '&').trim());
 }
 
-/** A word built from a template (`{ file, template, fill }`): the template is printed by its file, and filled it reads the word. */
-const filled = (e) => e.template.replace(/\{(\w+)\}/g, (_, k) => e.fill[k]);
-/** The file a word's entry names, whether a plain path or a template's entry. */
-const fileOf = (e) => (typeof e === 'string' ? e : Array.isArray(e) ? e : e?.file);
-/** Every file an entry names (a word printed on more than one page names each, and each must print it). */
-const filesOf = (e) => [].concat(fileOf(e));
+/**
+ * An entry names one source or several, each of which must print the word: a path (the word a literal of that file), or
+ * `{ file, key }` (that file renders the copy key `t('<key>')`, and the key reads the word: the chair's order of 14:42 UTC on
+ * 2026-12-16, after a template's string stood in the copy file while no page read it any more).
+ */
+const sourcesOf = (e) => [].concat(e);
+const fileOf = (e) => sourcesOf(e).map((x) => (typeof x === 'string' ? x : x.file));
+const rendersKey = (src, key) => new RegExp(`\\bt\\(\\s*['"\`]${key.replace(/\./g, '\\.')}['"\`]`).test(src);
 
 /** Is `word` printed by the source `src`: a string literal of it, or JSX text that is exactly it. */
 function prints(src, word) {
@@ -55,7 +58,7 @@ const QUOTED = quotedWords(guideSrc);
 const CUSTOM_LINK = guideSrc.match(/href="\/compendium\?mode=custom">([^<]+)<\/a>/)?.[1];
 const NAMED = [
   ...new Set(QUOTED).values(),
-].map((word) => ({ word, file: fileOf(GUIDE_CONTROLS[word]), entry: GUIDE_CONTROLS[word] }))
+].map((word) => ({ word, entry: GUIDE_CONTROLS[word], file: GUIDE_CONTROLS[word] && fileOf(GUIDE_CONTROLS[word])[0] }))
   .concat(COMPENDIUM_TABS.map(([, word]) => ({ word, file: COMPENDIUM_FILE })))
   .concat(CUSTOM_LINK ? [{ word: CUSTOM_LINK, file: COMPENDIUM_FILE }] : []);
 const registered = (word, file) => REGISTER.rows.find((r) => r.word === word && r.file === file);
@@ -72,11 +75,12 @@ describe('the Guide names every control exactly as its page prints it', () => {
     expect(missing, 'quoted in the Guide with no printing file named').toEqual([]);
   });
 
-  test('a word built from a template fills with the size the signed-out hero forges', async () => {
-    const { t } = await import('../../src/copy/index.js');
-    const { ANON_SIZES } = await import('../../src/config/tierFacts.js');
-    const e = GUIDE_CONTROLS['Forge a town'];
-    expect(e.fill.tier).toBe(t(`generate.sizes.${ANON_SIZES[ANON_SIZES.length - 1]}`).toLowerCase());
+  test('THE FIRST STEP\'S BUTTON IS THE SIGNED-OUT BUTTON: its quoted word is the word that button renders', () => {
+    const step = guideSrc.match(/<Step>Open <Q>Create<\/Q> and press <Q>([^<]+)<\/Q>/);
+    expect(step, 'the first step names the signed-out forge').toBeTruthy();
+    const hero = read('src/components/HomeHero.jsx');
+    expect(rendersKey(hero, 'hero.v2.headline'), 'the signed-out title button renders hero.v2.headline').toBe(true);
+    expect(step[1]).toBe(t('hero.v2.headline'));
   });
 
   test('every key of GUIDE_CONTROLS is quoted by the Guide (no stale key)', () => {
@@ -86,8 +90,10 @@ describe('the Guide names every control exactly as its page prints it', () => {
 
   test('each word is printed by its file, or stands in the register with its lane', () => {
     const wrong = NAMED.filter(({ word, file, entry }) => {
-      if (entry && typeof entry === 'object' && !Array.isArray(entry)) return !(prints(read(file), entry.template) && filled(entry) === word);
-      return filesOf(file).some((f) => !prints(read(f), word) && !registered(word, f));
+      if (!entry) return !prints(read(file), word) && !registered(word, file);
+      return sourcesOf(entry).some((x) => (typeof x === 'string'
+        ? !prints(read(x), word) && !registered(word, x)
+        : !(rendersKey(read(x.file), x.key) && t(x.key) === word)));
     })
       .map(({ word, file }) => `${word} (${file})`);
     expect(wrong, 'a word the Guide names that its file does not print').toEqual([]);
@@ -114,6 +120,8 @@ describe('the register: shrink-only, empty at the join', () => {
   test('the check itself: a word its file prints passes, a word it does not print fails (in memory)', () => {
     expect(prints("{ label: 'Export PDF' }", 'Export PDF')).toBe(true);
     expect(prints('<b>Save &amp; verify</b>', 'Save & verify')).toBe(true);
+    expect(rendersKey("{t('hero.v2.headline')}", 'hero.v2.headline')).toBe(true);
+    expect(rendersKey("{t('hero.v2.headlineX')}", 'hero.v2.headline')).toBe(false);
     expect(prints("{ label: 'Export PDFs' }", 'Export PDF')).toBe(false);
     expect(prints('<b>Trade Route</b>', 'Trade route')).toBe(false);
   });
