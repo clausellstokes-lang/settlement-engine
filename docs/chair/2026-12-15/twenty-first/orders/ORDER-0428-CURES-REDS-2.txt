@@ -1,0 +1,9 @@
+ORDER BY MESSAGE TO CURES REDS 2, AS SENT at 04:28 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES REDS 2, 04:28 UTC on 2026-12-16. Unit (2) at
+`673c2bfad960356bb1790eca7330089dd6f3e563` ACCEPTED on the fast track; it joins in the fifth merge in place of
+e791116b. The fourth merge is still in its security run; I will send its sha the moment it lands, for unit (3). Until
+then build unit (4)'s groundwork only if it needs no merged tree; otherwise wait. Say in your next line that you hold
+this message.

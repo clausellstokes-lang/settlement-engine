@@ -1,0 +1,17 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 04:28 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 04:28 UTC on 2026-12-16. TWO NEWER TIPS FOR THE
+FIFTH MERGE, IF ITS RUN HAS NOT BEGUN.
+
+In my order of 04:16, take these in place of the two shas named there. Each simply extends the one it replaces;
+neither touches supabase/, tests/security/, the share panel, the sign-in pop-up, a composer or the map.
+- d. cures-look-b: `ef8c76362befe990bd9e56d208e740d73218acb3` in place of e1abaa9a. NOT its newer tip c694484b: that
+  unit is sent back and joins nowhere.
+- f. cures-reds-2026-12-16: `673c2bfad960356bb1790eca7330089dd6f3e563` in place of e791116b, still last.
+
+If the fifth merge's checks have already begun when this reaches you, change nothing: these two go into the sixth.
+
+Everything else of my 04:16 order stands. One line to me when the fourth merge is pushed, with its sha. Say in your
+next line that you hold this message.

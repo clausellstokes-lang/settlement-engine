@@ -1,0 +1,19 @@
+ORDER BY MESSAGE TO CURES LOOK B 1, AS SENT at 04:34 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK B 1, 04:36 UTC on 2026-12-16. STOP: (34) AND (35) ARE
+NOT YOURS.
+
+My message of 04:12 UTC moved (34) and (35) to LINK REACH 1, and it has built (34) at
+`0afe6cf68b8766df451a2afc12421b209b5d25b1`. Your (34) at `e5e3a8e54c10a9ea57e7abde51a73347bb8997b2` touches the same
+three files and joins nowhere. DO NOT BUILD (35).
+
+In this order:
+(a) Revert e5e3a8e5 with `git revert` (a new commit; no history rewritten, no forced push) and push it, so your tip no
+   longer carries it.
+(b) Then my order of 04:28 UTC: the shared ink mark for the like, alone, pushed, its sha to me in one line.
+(c) Then (32) redone upon it, replacing the stroked thumb, as that order says.
+(d) Then (36).
+
+Say in your next line that you hold this message and my two of 04:28 and 04:32 UTC.

@@ -1,0 +1,16 @@
+ORDER BY MESSAGE TO CURES LOOK 2, AS SENT at 04:08 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 2, 04:08 UTC on 2026-12-16. ONE ADD TO (37), from my
+sketch of it on my own build of the third merge (a style override, shown to the owner).
+(i) THE BLOT'S SIZE. Draw the ink exactly as tall as the tab's 2.75rem press box, with no reach above or below it, and
+   reaching past the box only at the sides, by the kit's tight reach (`--blot-tight-rx`). Use the kit's tight outline
+   family, because the tab stands in a row of words. Two reasons. The kit's full reach above the box touches the main
+   row's rule and makes a heavy patch. A blot shorter than the box leaves the letters on its fading edge.
+(ii) THE CLIP. The row's sideways scroll box clipped any reach above or below the box at the desk as well as on a
+   phone, so (c) applies at every width. With (i), nothing reaches past the top or bottom; check that the side reach
+   of the first and last tabs is not cut either.
+(iii) Every letter of the chosen tab sits on full ink: check 4.5:1 under each letter, at 1440 and 390, for the longest
+   sub tab's name in each group.
+Say in your next line that you hold this message.

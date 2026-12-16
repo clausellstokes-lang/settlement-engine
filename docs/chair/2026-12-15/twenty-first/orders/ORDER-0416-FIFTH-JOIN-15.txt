@@ -1,0 +1,28 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 04:16 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 04:16 UTC on 2026-12-16. THE FIFTH MERGE, ORDERED
+NOW SO ITS MERGING OVERLAPS THE FOURTH'S RUN. Do not disturb the fourth merge's security run.
+
+(1) NOW, while that run goes: in a SECOND worktree, on a branch from your fourth merge's local commit, merge these six
+   tips by name and sha, in this order, git work only. Merge and resolve the meetings; run no test, build or lint
+   while the fourth's run is going.
+  a. `lane/gallery-visitor-2026-12-15` at `fe4ebcf40463ceeaf38ff42bb245b81ec67660ad` (security class, read whole by
+  the chair; its database and security files are byte-identical to the fourth's piece).
+  b. `lane/strict-a-2026-12-16` at `636dd96ff289b2af6cd6db26fa61a4f8971afc45` (words, read by the chair).
+  c. `lane/cures-look-2026-12-16` at `7eff06b97405eca0c50b6155509c246254873592`.
+  d. `lane/cures-look-b-2026-12-16` at `e1abaa9a23db1c650801c4cd87f3303d31188017`.
+  e. `lane/link-reach-2026-12-16` at `cd9d321c872d2fd82d7bea6e947351ed14bf14b6`.
+  f. `lane/cures-reds-2026-12-16` at `e791116b14c54b464f420d36e8bafbd66abe189d`, last.
+  None of the six changes anything under `supabase/` or `tests/security/` beyond what the fourth already holds. If any
+  meeting falls in those folders, or in the visitor page's own files beyond its lane's own lines, STOP for my word.
+  Look meetings: take the later word, and list each.
+(2) WHEN THE FOURTH IS PUSHED: bring its pushed tip into the second worktree's branch (if it is unchanged it is
+   already the parent). Then run lint, the build and ONE security run (one worker) on the fifth's tree. Reds outside
+   the security folder go on TO FIX AFTERWARDS and stop nothing. A security case that is green in the join and red on
+   the merged tree stops the merge, as ruled. Push by the explicit refspec to `lane/fifth-join-2026-12-13`, never
+   forced, and send me the sha in one line.
+(3) If the fourth's run fails and the fourth must change, redo (1) on its new commit.
+
+Say in your next line that you hold this order.

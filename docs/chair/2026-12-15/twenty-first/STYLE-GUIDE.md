@@ -4,7 +4,8 @@ Kept by the twenty-first chair. Written 03:23 UTC on 2026-12-16 from the site as
 third merge, measured that night, with what is already ordered marked ORDERED. Every line is the owner's to strike. Where
 this guide and a later entry of the chair's (`CHAIR-HANDOFF-TWENTY-FIRST.md`) differ, the entry governs. A settlement's
 page is the reference for every other page. A builder's look choice is measured against this guide and listed in its
-STATE under CHOICES MADE, FOR STRIKING.
+STATE under CHOICES MADE, FOR STRIKING. Amended at 04:40 UTC on 2026-12-16 (X-11): the LIKES line, which named an icon
+set's thumbs-up and so contradicted the chair's later order; and two new lines under Controls, TABS and LINES AND BLOTS.
 
 ## 1. The idea
 
@@ -96,8 +97,13 @@ Red is never decoration: the Crisis tab is drawn as its siblings are (ORDERED). 
 - FOLDS: a triangle at the right end of the head: pointing down while open, pointing up while folded. An up-pointing
   triangle means a fold and nothing else.
 - HINTS: a (?) beside the item, never a hint line beneath it.
-- LIKES: the thumbs-up of the site's own icon set and a net count; no downvote (ORDERED on the Gallery's listings and
-  on the visitor's page of a Gallery settlement).
+- LIKES: a thumbs-up drawn as the site's own ink mark, one shared mask filled with the line's own ink and hidden from
+  screen readers, never an icon set's glyph and never an emoji; a net count; no downvote (ORDERED on the Gallery's
+  listings and on the visitor's page of a Gallery settlement).
+- TABS, on a settlement's page: the main row's chosen tab stands in its three-sided box of lines; the chosen sub tab is
+  the black blot, with no underline (ORDERED, the owner's word of 2026-12-16).
+- LINES AND BLOTS: lines stay crisp ink rules (a tab's box, a field's underline, the hairlines); only filled things are
+  blots (a button, a chosen option, the chosen sub tab). The owner's word of 2026-12-16.
 - THE BOOKMARK, on a settlement's page: Jump to, with Top first, and Actions; each folds.
 
 ## 9. Words

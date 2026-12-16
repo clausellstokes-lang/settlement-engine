@@ -1,0 +1,10 @@
+ORDER BY MESSAGE TO STRICT B 1, AS SENT at 04:12 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT B 1, 04:12 UTC on 2026-12-16. ROW 61 RULED. The owner's
+two columns stand. A cell where a plan lacks a row prints no words: show the site's own quiet mark for a missing
+value, the one its other tables already print (if it has none, a hyphen in the secondary ink; never a long dash). Keep
+the words "Not included" for screen readers only (visually hidden), so the cell's meaning is unchanged. No price and
+no promise changes. Rows 5 and 20 moving to HELD: agreed. Go on building. Say in your next line that you hold this
+message.
