@@ -44,6 +44,9 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (64) | "Buy this dossier" hidden for release, its code kept (the chair's message of 11:32 UTC, the owner's word of about 11:31 UTC); two Pricing lines ruled | BUILT (this push); its two Pricing lines to be read whole by the chair before they join |
 | (65) | THE PAPER ENDS WITH ITS TEXT on every wash page (the chair's message of 11:39 UTC, the owner's word of about 11:37 UTC); nothing of the sheet under the footer's edge (11:49 UTC) | BUILT (this push). (64) was pushed before these orders reached this seat; the chair's order of work ((65) before (64)) was not met in time |
 | (66) | no letter of the page shows through the phone's open Actions menu; its blotched edge stays (the chair's order of 12:12 UTC) | BUILT `f92cec23`, ACCEPTED by the chair at 12:50 UTC; its one red law RE-AIMED as the chair signed at 13:01 UTC (SIGNED 25) |
+| (a'') | THE TENTH MERGE `bee38c692d10f8d1583fa44f755318dc8404be5c` (the chair's message of 17:57 UTC) merged into the lane (clean; this lane's tip was already in it) | DONE (this push) |
+| (cp) | THE CONSISTENCY PASS'S REMAINDER (the chair's message of 17:57 UTC): (1) the back-to-top pair a blot in the house's hand; (2) every page at 390: no sideways scroll, the words' floors, the made town's headroom | BUILT (this push); one shared mark for the chair's ruling (TO FIX 22) |
+| (al) | ALIGNMENT BY KIND (the chair's message of 18:10 UTC, the owner's word of 18:10 UTC), after merging NOT FOUND 1 at `0ba7bbce` (clean) | BUILT (pictures pushed first, then the code) |
 | (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | BUILT (this push) |
 | (62) | the Account's picture a circle (the upload and the letter standing in for it) | BUILT (this push) |
 | (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | BUILT (this push) |
@@ -354,6 +357,93 @@ deepest ink at 13%, a little larger than the paper and 4 px lower, whose own fad
 press moves. At 1440 there is no row menu (the actions stand in the box beside the page), so its picture shows the page as
 it is. Pictures, a made draft signed out, the menu open: `pictures/66-menu-open-390-old-new.webp`, `-768-`, `-1440-`.
 
+## THE CONSISTENCY PASS'S REMAINDER (CURES LOOK B 3; the chair's message of 17:57 UTC), on the tenth merge
+
+(1) THE BACK-TO-TOP PAIR (`src/App.jsx`, the fixed stack at the right edge at the desk: "Scroll to top" and "Scroll to
+bottom"): they were CURES LOOK 1's small black blots in the tight outline, which at 44 px read as dark squares; now each
+is the shared Button's own ordinary action, the sepia ink in the house's calm outline, its arrow in the ink's paired words,
+its hover the house's wave; no ink, outline or colour of their own. Picture: `pictures/cp-back-to-top-1440-old-new.webp`
+(About, scrolled).
+
+(2) EVERY PAGE AT 390 x 844, by name (measured on the merged tree by a script that reads every visible word's computed
+size, the page's sideways overflow, and the paper's start below the header strip beside a made town's dark bar):
+NO PAGE SCROLLS SIDEWAYS: the landing, Create signed out and in, the Library signed in and out, the Gallery, Pricing, About,
+the Guide, the Compendium's hub, a section and an entry, the Account's seven sections, the Founders' Hall, the First
+Hundred, the Roadmap, Terms, Privacy, Refunds, the page-not-found, a made town (the Gallery's own not-found page left to
+NOT FOUND 1, as ordered; not measured here).
+THE HEADROOM: a made town's dark bar starts 50 px below the header strip's foot; every page on the wash started its paper's
+fade 26 px below it (the phone's fixed band). CURED: at a phone the paper starts by the same variable as the made town's
+room (`--sf-page-room`, `src/styles/siteWash.css`, this seat's section), 50 px on every wash page after; the sheet moves down
+with it (the desk took the same variable in CURES LOOK B 1's (33)).
+THE WORDS' FLOORS: CURED, the Library's reading lines at a phone, by the house's `proseFontSize` (size only): the empty
+shelf's line ("Save a settlement you forge, or forge your own from a sample." / the visitor's) 12 to 14 px
+(`settlements/SampleDashboard.jsx`) and each sample's description 12.5 to 14 px (`settlements/SampleCard.jsx`). PASSING:
+each sample's facts line and the meter's line, labels at 12; the made town's "Jump to", a field's label at 12. NOT THIS
+SEAT'S, FOR THE CHAIR: the shared launch mark "Available at launch", 12 px inside the purchase buttons on Pricing (4) and on
+the Account's Subscription (6), a pressed word under 14 (TO FIX 22); the painted header's plate ("Sign in" 10 px, a
+member's name 8.5 px), the owner's theatrical voice; the e2e build's own "flags" button, which no release build draws.
+Pictures: `pictures/cp-library-390-old-new.webp`, `pictures/cp-pricing-390-old-new.webp`.
+
+(3) THE HEADER'S NAME PLATE (the chair's message of 17:58 UTC: "Wande..." on every page but Create, at 390, signed in as
+"Wanderer"). WHY IT DIFFERS BY PAGE: the plate fits the name to its slip on mount and again when `document.fonts.ready`
+resolves (`src/components/AccountMenu.jsx`); on a page that uses the slip's bold face nowhere else, `ready` can resolve
+before that face has begun to load, so the fit is taken in the wider fallback and ends the name early, and nothing fitted it
+again; Create's own controls load the face first. And the slip left no slack: at 390 its room was 41 px and "Wanderer" stood
+at 39.5 px only after stepping down from 9.5 to 8.5 px. Not reproduced in this container's Chromium (iPhone 14 emulation,
+the faces local and delayed); the chair's phone measures it. CURED, no word changed: the fit runs again whenever a face
+finishes loading (`loadingdone`), and the name's room inside the slip's rule is 1 px a side (was 3), 45 px at 390, where
+"Wanderer" stands whole at the slip's full 9.5 px. A longer name still steps down and then ends in "...". Pictures:
+`pictures/cp-name-plate_settlements-390-old-new.webp`, `_create`, `_pricing`.
+
+(3b) THE PLATE'S NEW FORM, DRAWN AND NOT BUILT ON THE LANE (the chair's correction of 18:08 UTC: the plate's words never
+under 12 px; signed in, the member's circle where the name does not stand whole at 12). The drawing, from this seat's tree,
+is `pictures/cp-plate-drawing-320-390-1440.webp`: signed out, signed in with an initial, with a picture (at 1440 the name
+stands whole, so the name shows), and a long name at the desk. MEASURED, THE CHAIR'S STOP: at 320 the painted slip is 40 x
+10.1 px and "Sign in" at 12 px needs about 41 x 12, so it cannot stand there at 12 (it stays at the slip's 10 px in the
+drawing); at 390 the slip is 48.8 x 12.4 and it stands at 12; at 1024 and 1440 likewise. A name at 12 needs 55.8 px for
+"Wanderer": the slip's room is 36 (320), 45 (390), 64 (1024), 81 (1440). The code (`AccountMenu.jsx`, `App.jsx` handing the
+avatar's address) waits in the tree for the owner's word; nothing of it is pushed.
+
+(3c) THE PLATE'S NEW FORM, BUILT (the chair's order of 18:08 UTC and his ruling of 18:26 UTC, on the owner's sight of the
+drawing; the precursor of 77321c5d, the refit on `loadingdone` and the 1 px room, kept). `src/components/AccountMenu.jsx`:
+the plate's words at 12 px at every width. Signed in, the name is measured in the slip at 12 px: where it stands whole it is
+shown; where it does not, the member's circle (`PublicAvatar`, the Account's own: the picture, or the initial; a gold ring),
+centred on the slip and sized to the painted band, stands in its place, the slip laid out unseen beneath it so the measure
+holds; the control, its spoken name ("Account menu, <name>"), its menu and the unread badge unchanged. Signed out (THE
+CHAIR'S RULING (u), the owner's to strike), "Sign in" is measured the same way; where it does not stand at 12 px the same
+circle holds the house's outline person (a new ink mark, `--ink-mark-person` in `src/styles/inkMark.css`, lucide's
+user-round kept as the mask's own data, never imported; `InkMark kind="person"`), pressing exactly as "Sign in" and named
+"Sign in". "SIGN IN" FIRST STANDS AT 12 PX AT 380 PX WIDE (scanned 320 to 1100 in 2 px steps; the circle below it, the words
+from 380 up). `src/App.jsx` hands the plate the Account's avatar address. Pictures at 320, 360, 375, 390, 1024 and 1440:
+`pictures/cp-plate-built-six-widths.webp` (signed out; with an initial; with a picture; a long name at 1440).
+SIGNED BY THE SEAT, two pins of the old plate re-aimed in `tests/components/accountMenuRows.test.jsx`: (i) "on a PHONE the
+Sign In target is the padded plate ...": old, the slip read as the control's first child; new, the slip found by its own
+box (the circle may stand first); every other assertion unchanged. (ii) old "a name wider than the slip steps its type down
+before any ellipsis, and a name that fits keeps the full size" (9 px, 10 px, the 8 px floor with an ellipsis); new "a name
+that fits the slip at 12 px is shown at 12 px; one that does not gives its place to the member's circle; never under 12 px"
+(8 letters: the circle, the name hidden, the spoken name whole; 5 letters: 12 px, no circle; 14 letters: the circle).
+
+(4) THE LIBRARY'S HEALTH MARK (signed in, 390): the "?" beside the health word (here "Strained") is the shared glossary
+mark (`src/components/guidance/SurveyorGlossary.jsx`), 0.72 of its word: 8.64 px beside the 12 px word. CURED: `max(0.72em,
+12px)`, the same mark never under the 12 px label floor, wherever it stands; the row is not crowded (its word and mark
+widen by about 2 px). Picture: `pictures/cp-library-health-mark-390-old-new.webp` (at twice the pixels, to read the mark).
+
+## ALIGNMENT BY KIND (CURES LOOK B 3; the chair's rule of 18:10 UTC), on NOT FOUND 1 at `0ba7bbce` merged in
+
+THE RULE: (A) a page that is read starts its words and buttons at the sheet's left, each button its own width; (B) a page that
+is one moment with one thing to do centres its words and buttons together, each button its own width. WHAT CHANGED, style
+only, no word: `src/styles/siteGrammar.css`, this seat's section at its foot: at a phone the action row (`.sg-actions`) keeps
+its buttons at their own width at the row's start (it stretched them across the sheet: Compare's "Forge this exact
+settlement", the Founders' Hall, the First Hundred, the page not found), the blot's reach its own; the page not found and the
+Gallery's (`[data-not-found]`), a Gallery settlement that does not open (`.gv-gone`, styled from this sheet, its file
+untouched) and a page that failed (`[data-page-failed]`) set to (B), centred. `src/components/PageFailed.jsx`, the
+whole-site failure on the plain ground, to (B). `src/components/SingleDossierSuccessPage.jsx`, the purchase's result, every
+state, to (B) (its lines, record block and buttons centred). NOT TOUCHED: a settlement's page, the visitor's page, the
+sign-in pop-up; the password pages are CURES LOOK 4's unit (l). Pictures, old (`bbeeb057`) beside new, at 390 and 1440:
+`pictures/al-not-found-*`, `al-gallery-not-open-*`, `al-page-failed-*` (the route's failure, its page's chunk refused in the
+browser), `al-purchase-result-*`, `al-first-hundred-*`, `al-founders-*` (signed in, "Request a chair"), `al-compare-*`. The
+run of the 31 files that touch them reds nothing that is not red on `bbeeb057` alike.
+
 ## UNIT (61), THE LIBRARY'S UPGRADE BEFORE LAUNCH (CURES LOOK B 3)
 
 `src/components/settlements/SaveQuotaMeter.jsx`: while purchases are closed (`purchasesOpen()`, lib/launchGate.js) the
@@ -491,6 +581,9 @@ beside the save; unchanged), `pictures/64-saved-read-free-*` (read mode: "Export
     dissolving outward; none above (the row's rule stays).
 29. (66) the shadow: the same outline in the deepest ink at 13%, 0.15 to 0.4rem larger than the paper and 4 px lower, in
     place of the 22% drop shadow, which a ground under the paper would have cast as a square.
+
+30. (cp) the back-to-top pair takes the ordinary action's sepia, not the black (the house's sign of a chosen option).
+31. (cp) the Library's reading lines lifted at a phone only (the order measured 390); at the desk they stand at 12 and 12.5.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -647,6 +740,10 @@ beside the save; unchanged), `pictures/64-saved-read-free-*` (read mode: "Export
    stay; the three reachable "Keep any dossier’s PDF for $2.99" lines stay, true while a free account buys through "Export
    dossier"). (65): the sticky desk footer is left as it is, by the same ruling.
 
+22. (cp), FOR THE CHAIR'S RULING: the shared launch mark (`primitives/AvailableAtLaunchPill.jsx`), "Available at launch",
+   12 px inside every launch-locked purchase button (Pricing's packs and plans, the Account's Subscription): a pressed word
+   under the 14 px floor. Lifting the shared mark moves every locked button's height across the site; not built.
+
 ## RESUME PLAN (for a successor on another account)
 
 1. Read the seating message (`docs/chair/2026-12-15/twenty-first/seats/` on `lane/chair-2026-11-08`), COMMON-TWENTIETH,
@@ -657,9 +754,9 @@ beside the save; unchanged), `pictures/64-saved-read-free-*` (read mode: "Export
 3. DONE: every unit of the table above that reads BUILT, KEPT or DONE. (34) and (35) are LINK REACH 1's: never build
    them here.
 4. (56) IS STRUCK (the chair, 11:18 UTC): build nothing of it; the sign-in pop-up and its pages are guarded again. NEXT:
-   (57) to (66) and (60a) are BUILT, pushed and accepted; (56) struck. NEXT: HOLD FOR THE TENTH MERGE'S SHA (the chair,
-   13:01 UTC); merge it plainly when it comes (stop and say so if a line both sides changed meets), run the touched files,
-   push. No other unit is ordered. WHAT FOLLOWS IS STRUCK HISTORY: by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') THE EIGHTH MERGE is merged
+   (57) to (66) and (60a) are BUILT, pushed and accepted; (56) struck. THE TENTH MERGE (`bee38c69`) is merged and the
+   consistency pass's remainder built on it (this push); its one open item is TO FIX 22, for the chair's ruling. NEXT: hold
+   for the chair's reading and its next unit; a later merge's sha is merged plainly when it comes. WHAT FOLLOWS IS STRUCK HISTORY: by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') THE EIGHTH MERGE is merged
    (`bb888d6c2`); a NINTH merge, when the chair sends its sha, is merged the same way. NOW (56), THE SIGN-IN FAMILY
    IN THE HOUSE LOOK, a ruled exception, not the fast track, read whole by the chair before it joins: the sign-in pop-up
    (`src/components/auth/AuthPanel.jsx`, `authUI.jsx`; opened by `/signin`, `/register`, `/reset-password` and every

@@ -63,7 +63,9 @@ const CAPTCHA_TOKEN_DEADLINE_MS = 4000;
 function Sheet({ children }) {
   return (
     <div className="sg">
-      <div className="sg-sheet sg-sheet--reading" style={{ fontFamily: sans, color: INK }}>{children}</div>
+      {/* ONE MOMENT, ONE THING TO DO (the consistency pass, rule (B), the chair's 18:10 UTC): words and buttons centred together,
+          each button its own width. */}
+      <div className="sg-sheet sg-sheet--reading" style={{ fontFamily: sans, color: INK, textAlign: 'center' }}>{children}</div>
     </div>
   );
 }
@@ -267,7 +269,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         </h1>
         {/* The page prints its own line by state, never an error's raw text (the strict pass, unit B, rows 186, 190). */}
         <p style={{
-          margin: `${SP.sm}px 0 0`, maxWidth: 420,
+          margin: `${SP.sm}px auto 0`, maxWidth: 420,
           fontSize: FS.md, color: BODY, lineHeight: 1.55,
         }}>
           Send support the session ID from your payment receipt.
@@ -308,7 +310,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           Try again
         </Button>
         </div>
-        <p style={{ margin: `${SP.md}px 0 0`, maxWidth: 420, fontSize: proseFontSize(FS.xs, mobile), color: MUTED }}>
+        <p style={{ margin: `${SP.md}px auto 0`, maxWidth: 420, fontSize: proseFontSize(FS.xs, mobile), color: MUTED }}>
           If this keeps failing, <a href={supportMailto('Single dossier recovery')} style={{ fontWeight: 600 }}>email support</a>.
         </p>
       </Sheet>
@@ -341,7 +343,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         Your dossier is ready
       </h1>
       <p style={{
-        margin: `${SP.sm}px 0 0`, maxWidth: 460,
+        margin: `${SP.sm}px auto 0`, maxWidth: 460,
         fontFamily: "'Lora', Georgia, serif", fontStyle: 'italic',
         fontSize: FS.lg, color: BODY, lineHeight: 1.55,
       }}>
@@ -351,7 +353,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
 
       {/* Download actions */}
       <div style={{
-        display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: SP.sm,
+        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.sm,
         marginTop: SP.xl,
       }}>
         <Button
@@ -377,7 +379,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         {/* The ruled record block — the receipt artifact: item · price · date,
             framed by rules (no box). The price stays config-fed. */}
         <div style={{
-          margin: `${SP.md}px 0 0`, width: '100%', maxWidth: 340,
+          margin: `${SP.md}px auto 0`, width: '100%', maxWidth: 340,
           borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}`,
           padding: `${SP.sm}px 0`, textAlign: 'left',
           display: 'grid', gap: 4, fontFamily: sans,
@@ -391,7 +393,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           </div>
         </div>
         <p style={{
-          margin: `${SP.sm}px 0 0`, maxWidth: 420,
+          margin: `${SP.sm}px auto 0`, maxWidth: 420,
           fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.55,
         }}>
           Receipt sent to the email you entered at checkout.
@@ -407,14 +409,14 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           Save the settlements you forge
         </h2>
         <p style={{
-          margin: `${SP.sm}px 0 0`, maxWidth: 440,
+          margin: `${SP.sm}px auto 0`, maxWidth: 440,
           fontSize: FS.sm, color: BODY, lineHeight: 1.5,
         }}>
           A free account keeps {FREE_SAVE_LIMIT} saved settlements and your settings on
           every device. No card is needed.
         </p>
         <div style={{
-          marginTop: SP.md, display: 'flex', gap: SP.sm, justifyContent: 'flex-start', flexWrap: 'wrap',
+          marginTop: SP.md, display: 'flex', gap: SP.sm, justifyContent: 'center', flexWrap: 'wrap',
         }}>
           <Button
             variant="gold"
