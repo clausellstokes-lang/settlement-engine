@@ -17,20 +17,40 @@ overrides (i) to (ix) stand over both files. The chair's entries read at seating
    SITE-PAGE LANDING 10 and 11 left them; none is untrue of the page. Nothing under 14 px at 1,440; at 390 the shared
    button at 13 px; one quiet line under 4.5 to 1 (the hero's free line at 390, 4.31). Figures in `TABLE.md`.
 2. THE TABLE, whole: `TABLE.md` beside this file (77 rows; 5 rewritten, 3 held).
-3. THE SECOND PEN: set at the table's push; its marks and the answers go in `TABLE.md` before the build.
-4. THE BUILD: not yet made.
+3. THE TABLE PUSHED at `8c54546c22fb99526d90fbc9bae4ad420421fc39`; the chair sent one line.
+4. THE SECOND PEN read it before the build: 22 marks, 3 taken (all into held drafts), each answered in `TABLE.md`.
+5. THE BUILD: the five rewritten rows, built in one commit with their pins (below).
 
 ## THE BUILD'S MOVES, OLD BESIDE NEW (for the owner's veto)
 
-(Filled at the build's push.)
+| Row | Where | Old | New | File |
+|---|---|---|---|---|
+| C10 | The narrate refusal's head (nothing forged) | "Nothing to narrate yet" | "No settlement to narrate" | `src/copy/en.js` (`refusals.narrateNeedsTown`, raised by the landing alone) |
+| D2 | The Realm stop's door mark | "Under development", printed, hidden from speech | the same words, printed and heard; the road's line, dot and labels stay hidden | `src/components/home/LandingBelowFold.jsx` (`Waypoint`) |
+| E5 | A published row's votes (three or more rows; not reached today) | "1 votes"; a figure below 0 as it is | "1 vote"; "{n} votes"; no lower than 0, as the Gallery prints it | `src/copy/landing.js` (`commons.voteOne`), `LandingBelowFold.jsx` |
+| E6 | A published row's population | "1840" | "Population 1,840" | `LandingBelowFold.jsx` (the key `brief.population`) |
+| E7 | A published row's button | "Open" | "Open Ashford-on-Vell" | `src/copy/landing.js` (`commons.open`) |
+
+## PINS MOVED WITH THEIR STRINGS (for the one signing)
+
+| Test | Old | New |
+|---|---|---|
+| `tests/ui/homeLanding.test.jsx`, "three or more real published rows" | three buttons named `landing.commons.open` ("Open"); Pellmoor's 3 votes | three named `/^Open /`, each "Open {row name}"; Pellmoor's 1 vote read as "1 vote" and never "1 votes"; "Population 1,840" |
+| `tests/ui/homeLanding.test.jsx`, "visible waypoints stay contiguous" | (no assertion of the mark's speech) | ADDED: every door mark in `#realm` stands outside any `aria-hidden` |
+| `tests/components/sellingDoors.test.jsx`, rows 40/41 | the mark's hidden marker's text starts "The RealmCartographer" | RE-AIMED: the mark is outside any `aria-hidden`, and its label row's text starts "The RealmCartographer" |
 
 ## SIGNED BY THE SEAT (N-96)
 
-(Filled at the build's push.)
+- `tests/ui/homeLanding.test.jsx`: one input of the published-rows case, Pellmoor's net votes 3 to 1, so the case reads
+  the singular; the cause: row E5.
+- `tests/components/sellingDoors.test.jsx`: one finder re-aimed from the hidden marker to the label row, the line it
+  reads unchanged; the cause: row D2.
 
-## TO FIX AFTERWARDS (reds that are not this seat's)
+## TO FIX AFTERWARDS (reds that are not this seat's, red on the base `eafdbfab` too)
 
-(Filled from the gates.)
+- `tests/ui/homeLanding.test.jsx`, "desk: the closer's tier cards and its marker are the base's drawing": the card's
+  corner reads '' where the case wants '8px'.
+- `tests/lint/presumedThings.walker.test.js`: four cases (ARM 1 twice, ARM 3 twice).
 
 ## FOR THE CHAIR
 

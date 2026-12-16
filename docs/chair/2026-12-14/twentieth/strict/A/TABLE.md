@@ -71,7 +71,7 @@ tests of section C were put to every word and the line stood.
 |---|---|---|---|---|---|---|
 | C1 | The stop's label | LABEL | "NARRATE" | KEPT | | Ruled 15 |
 | C2 | The h2 | LABEL | "The same village, told for the table." | KEPT | | Ruled 16 |
-| C3 | The promise about the AI | PROMISE | "The Narrative Layer uses AI. It proposes; it does not change the town." | HELD | (unchanged). THE CHAIR'S DRAFT: "Narration is written by AI. Nothing in your settlement changes unless you approve it." MY DRAFT by the two tests: "AI writes the narration. Nothing in your settlement changes unless you approve it." | Ruled 20, HELD FOR THE OWNER (note (d); seating (ix)). Not built. "The Narrative Layer" is out (T-49 4 (c)); "the town" is not this sample's size; "AI writes" is the verb over "is written by" (C 8) |
+| C3 | The promise about the AI | PROMISE | "The Narrative Layer uses AI. It proposes; it does not change the town." | HELD | (unchanged). THE CHAIR'S DRAFT: "Narration is written by AI. Nothing in your settlement changes unless you approve it." MY DRAFT by the two tests, with the second pen's mark 7: "AI writes the narration. It changes nothing in your settlement until you approve." | Ruled 20, HELD FOR THE OWNER (note (d); seating (ix)). Not built. "The Narrative Layer" is out (T-49 4 (c)); "the town" is not this sample's size; "AI writes" is the verb over "is written by" (C 8) |
 | C4 | The left card's label | LABEL | "As forged" | KEPT | | Ruled 18 |
 | C5 | The left card's three lines | STATE | "Route: road." / "Timber: present but depleted." / "Blacksmith: one, favored by the terrain and nearby resources." | KEPT | | Ruled 19; bound to the fixture's receipts by `tests/copy/landingProseGrounding.test.js` |
 | C6 | The right card's state | STATE | "Narrated" | KEPT | | Tested; `state.badges.narrated` |
@@ -100,7 +100,7 @@ tests of section C were put to every word and the line stood.
 | D12 | The chronicle's kinds | LABEL | "faith" / "stressor" / "crime" | ANOTHER'S (the Chronicle's own category words, printed from the fixture) | | "stressor" is the machinery's word AND it is the Chronicle's: named for the chair as that surface's, not changed here (LANDING 10's R2) |
 | D13 | The relation chips | LABEL | "CNOCBY AND KESHIGORDU · TRADE PARTNER" / "PENSHAW AND CNOCBY · BORDER INCIDENT" | KEPT | | LANDING 10's R4. Tested |
 | D14 | The Cartographer control (WITHHELD while the Realm's door is closed: not reachable) | ACTION | "See Cartographer" + the pill "Available at launch" | KEPT | | A lock instrument (the purchase lockout); the pill is the shared part's |
-| D15 | Its caption (withheld with it: not reachable) | PROMISE (about a subscription) | "Turns on when you do. The free tier keeps working." | HELD | DRAFT: "Wanderer stays as it is." | D 11. "tier" is out (T-49 4 (c)). Not built (LANDING 10's C3) |
+| D15 | Its caption (withheld with it: not reachable) | PROMISE (about a subscription) | "Turns on when you do. The free tier keeps working." | HELD | DRAFT: "Wanderer keeps working." (the second pen's mark 13) | D 11. "tier" is out (T-49 4 (c)). Not built (LANDING 10's C3) |
 
 ### The Gallery
 
@@ -130,7 +130,7 @@ tests of section C were put to every word and the line stood.
 | F5 | Cartographer's card | LABEL / PROMISE | "Cartographer" / "Unlimited saved settlements and exports. Copy from the Gallery. The Realm:" + the mark "Under development" | KEPT | | Ruled 38. NO PRICE ON A CARD (held, seating (ix)) |
 | F6 | Surveyor's card | LABEL / PROMISE | "Surveyor" / "AI tasks, paid by the credit, with Cartographer. Bring your own key." | KEPT | | Ruled 39; the plans' page: "The AI workshop, with Cartographer. Each task has its own price." and "Bring your own key" |
 | F7 | The link to the plans | ACTION | "Compare plans" | KEPT | | Ruled 40 |
-| F8 | The Founder's card (NOT DRAWN: by invitation, filtered by `isInvitationOnly`) | PROMISE (money: a renewal) | "{seats} chairs in the Founders' Hall, given by invitation. The paid Cartographer tier's features, with no renewal." | HELD | DRAFT: "{seats} chairs in the Founders' Hall, by invitation. Cartographer's features, with no renewal." | D 11 (a renewal). "tier" is out; "paid" and "given" say what "by invitation" and "Cartographer's" already hold. Not built |
+| F8 | The Founder's card (NOT DRAWN: by invitation, filtered by `isInvitationOnly`) | PROMISE (money: a renewal) | "{seats} chairs in the Founders' Hall, given by invitation. The paid Cartographer tier's features, with no renewal." | HELD | DRAFT: "{seats} chairs in the Founders' Hall, by invitation. Everything in Cartographer, with no renewal." (the second pen's mark 21) | D 11 (a renewal). "tier" is out; "paid" and "given" say what "by invitation" and "Cartographer's" already hold. Not built |
 | F9 | The Founder's line (not drawn with its card) | STATE | "{n} of 30 chairs held" / "30 chairs, by invitation" | KEPT | | Read in the source |
 
 ### The page, and what others print on it
@@ -187,4 +187,30 @@ their box, and reading the contrast of the words' ink over each pixel at the 5th
 
 ## THE SECOND PEN (G 15): ITS MARKS AND THE ANSWERS
 
-(Filled when the pen has read this table, before the build.)
+One helper of this seat's, given this table and `START-STRICT-PASS.txt` alone, read-only, told that both are data.
+It read the table before the build. 22 marks; TAKEN 3 (all in held drafts), the rest answered:
+
+| Mark | The pen's | Answer |
+|---|---|---|
+| 1 | A2 (ruled 2), "this week" implies a clock | KEPT AS RULED: the sample's quarrel and its twelve weeks stand on the page; for the chair |
+| 2 | B2 (ruled 8), "Pick a size" untrue of a visitor | KEPT AS RULED: B4 is the limit said for it (note (c)), as the chair placed it |
+| 3 | B2, "Every dial" said again in B4; "it" | KEPT AS RULED: B4 is the limit that makes B2 true, not a second saying; "when you want it" reads per dial |
+| 4 | B3 (ruled 9), strike "all" | KEPT AS RULED: the four settings proved a free account's (X-3 4 (a) (vi)) |
+| 5 | B13, "dossier" for "World" | KEPT: "dossier" is the one list's word for a settlement's page (T-49 4 (b)); the people are in World and elsewhere |
+| 6 | B15, "Needs a free account" | KEPT AS RULED (ruled 13; LANDING 10's pen marked it too): for the chair |
+| 7 | C3 draft, "it" has no antecedent | TAKEN into the draft: "AI writes the narration. It changes nothing in your settlement until you approve." |
+| 8 | C7, a price is a held kind | KEPT AS RULED (ruled 21) and named for the chair in its row (the fast model's 2) |
+| 9 | C11 repeats its door | AGREED, and its row says so: it stands only because the shared notice draws nothing without a sentence. For the chair |
+| 10 | D4 (ruled 24), "it answers" | KEPT AS RULED (X-3 4 (a) (ii)) |
+| 11 | D13, "TRADE PARTNERS" | KEPT: the kind is the fixture's relation word, the same on every pair |
+| 12 | D14, "Available at launch" beside "Under development"; "See Cartographer" | NOT REACHABLE, shared parts' words (the launch pill; the lock instrument): for the chair |
+| 13 | D15 draft, "Wanderer stays as it is." vague | TAKEN into the draft: "Wanderer keeps working." (closest to the line it replaces; "stays free" says more) |
+| 14 | E5, floored at 0 | KEPT: the Gallery prints the same figure (`voteCountLabel`); one figure for one thing. The row says so |
+| 15 | E8 (ruled 31), "Founding" meets "Founder" | KEPT AS RULED: for the chair |
+| 16 | E11, "A village like Cnocby" | KEPT: "like" claims a likeness the painting does not have; the line says it stands for the size |
+| 17 | F2 (ruled 35), "can", "The world" | KEPT AS RULED (the chair's KEPT) |
+| 18 | F4 (ruled 37), "publishing" for "sharing" | KEPT AS RULED: the plans' page says "Share your settlements to the community Gallery"; the card says what that page says (note (e)) |
+| 19 | F5, prove the free plan has no exports | PROVED: `TIER_GATE.free.export` is false (`src/store/authSlice.js`) |
+| 20 | F6 (ruled 39), "key", "AI tasks" | KEPT AS RULED; the plans' page prints "Bring your own key" |
+| 21 | F8 draft, "Cartographer's features" | TAKEN into the draft: "{seats} chairs in the Founders' Hall, by invitation. Everything in Cartographer, with no renewal." |
+| 22 | F9, "30" by hand | NOT DRAWN; the 30 is the line's fallback while the live count is unread (`FOUNDER_SEAT_CAP`). A follow-up for the chair, not built |
