@@ -988,7 +988,7 @@ export const en = Object.freeze({
   //    components/NotFoundPage.jsx: the title, the line, and its gold button's words for each of its doors. ──
   notFound: {
     title:     'Page not found',
-    body:      'The page you\'re looking for can\'t be found. Check the address and try again.',
+    body:      'The page you’re looking for can’t be found. Check the address and try again.',
     toHome:    'Go to Home',
     toGallery: 'Browse the Gallery',
   },

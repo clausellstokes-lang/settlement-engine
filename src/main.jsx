@@ -18,6 +18,7 @@ import { returnVisitBand, stampVisit } from './lib/session.js';
 import { reportError, installGlobalErrorHandlers } from './lib/errorReporter.js';
 import OperatorMessagesProvider from './components/account/OperatorMessagesProvider.jsx';
 import StaleDeployNotice from './components/StaleDeployNotice.jsx';
+import PageFailed from './components/PageFailed.jsx';
 import { installStaleDeployRecovery } from './lib/staleDeploy.js';
 
 // Emit design tokens as CSS custom properties on :root so stylesheets and
@@ -162,13 +163,13 @@ export class ErrorBoundary extends Component {
   render() {
     const { error } = this.state;
     if (error) {
+      // THE WHOLE-SITE SCREEN (NOT FOUND 1, unit (n4) (ii)): the reading sheet on the plain paper ground, its two lines
+      // and one gold "Reload" (components/PageFailed.jsx), drawn from nothing the failed app would have mounted.
       return (
-        <div className="root-error-boundary">
-          <h2>This page could not be shown.</h2>
-          <p>Reload the page to try again.</p>
+        <PageFailed ground>
           {/* RULED-9 RT2: a production build prints the two ruled lines only. */}
           {import.meta.env.DEV && <pre>{error.stack || error.message}</pre>}
-        </div>
+        </PageFailed>
       );
     }
     return this.props.children;

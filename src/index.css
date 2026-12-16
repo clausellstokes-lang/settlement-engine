@@ -191,16 +191,11 @@ button {
 /* The last-resort render fallback belongs to the global shell, so its visual
    contract lives here rather than as an inline object in main.jsx. It remains
    readable even if token emission fails during boot. */
-.root-error-boundary {
-  margin: 16px;
-  padding: 24px;
-  border: 2px solid var(--sem-destructive, #8b1a1a);
-  border-radius: 8px;
-  background: var(--sem-destructive-bg, #fdf4f4);
-  font-family: monospace;
-}
+/* The whole-site screen (NOT FOUND 1, unit (n4) (ii)): its ground and sheet are components/PageFailed.jsx's own;
+   only the dev build's stack is set here. */
 .root-error-boundary pre {
   white-space: pre-wrap;
+  font-family: monospace;
   font-size: 12px;
 }
 

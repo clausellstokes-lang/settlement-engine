@@ -118,6 +118,35 @@ describe('GalleryHubPage', () => {
     expect(mocks.galleryApi.fetchPublicGallery).not.toHaveBeenCalled();
   });
 
+  // NOT FOUND 1, unit (n2), the chair's X-18 point 1 (g): the unknown collection's head says what the page not found's
+  // says while it shows (lib/seo.js, the head's one writer): noindex and no canonical; a known collection's is its own.
+  test('an unknown hub\'s head: noindex and no canonical while it shows, its own head back when it goes', async () => {
+    const { applyDocumentHead } = await import('../../../src/lib/seo.js');
+    const routeHub = { facet: 'terrain', value: 'lava_fields' };
+    applyDocumentHead('gallery', { hub: routeHub }); // App's head for the route, as the shell applies it
+    const canonical = () => document.head.querySelector('link[rel="canonical"]');
+    const robots = () => document.head.querySelector('meta[name="robots"]').getAttribute('content');
+    expect(canonical()).not.toBeNull();
+    const { unmount } = render(<GalleryHubPage routeHub={routeHub} />);
+    expect(canonical()).toBeNull();
+    expect(robots()).toBe('noindex, nofollow');
+    expect(document.head.querySelector('meta[property="og:url"]')).toBeNull();
+    unmount();
+    expect(canonical().getAttribute('href')).toBe('https://settlementforge.com/gallery/terrain/lava_fields');
+    expect(robots()).toBe('noai, noimageai');
+  });
+
+  test('CONTROL: a known hub keeps its own head, indexable with its canonical', async () => {
+    mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
+    const { applyDocumentHead } = await import('../../../src/lib/seo.js');
+    const routeHub = { facet: 'tier', value: 'town' };
+    applyDocumentHead('gallery', { hub: routeHub });
+    render(<GalleryHubPage routeHub={routeHub} />);
+    await screen.findByText('No settlements here yet.');
+    expect(document.head.querySelector('link[rel="canonical"]').getAttribute('href')).toBe('https://settlementforge.com/gallery/tier/town');
+    expect(document.head.querySelector('meta[name="robots"]').getAttribute('content')).toBe('noai, noimageai');
+  });
+
   test('pagination state is isolated when client navigation switches to a sibling hub', async () => {
     const forestPageTwo = { ...TILE, id: 'settlement-2', slug: 'pinewatch', name: 'Pinewatch' };
     const coastalTile = {

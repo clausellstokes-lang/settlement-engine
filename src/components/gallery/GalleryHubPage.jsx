@@ -26,13 +26,14 @@
  * tests/design/galleryHubForm.test.jsx.
  *
  * AN UNKNOWN COLLECTION (NOT FOUND 1, unit (n2); the owner's word of 2026-12-16): the site's page not found
- * (components/NotFoundPage.jsx), its one gold button "Browse the Gallery" to /gallery, and its title in the tab.
+ * (components/NotFoundPage.jsx), its one gold button "Browse the Gallery" to /gallery, and its head (the title,
+ * robots noindex, no canonical) as the page not found's.
  */
 import { useEffect, useState, useCallback } from 'react';
 import { GALLERY_HUBS, resolveHub } from '../../lib/galleryHubs.js';
 import { fetchPublicGallery, toggleGalleryVote } from '../../lib/gallery.js';
 import { setGalleryHubMeta } from '../../lib/seoDossier.js';
-import { setViewStateTitle } from '../../lib/seo.js';
+import { setViewStateNotFound, setViewStateTitle } from '../../lib/seo.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { t } from '../../copy/index.js';
 import { useStore } from '../../store/index.js';
@@ -71,11 +72,13 @@ function GalleryHubContent({ hub }) {
     if (hub) setGalleryHubMeta(hub);
   }, [hub]);
 
-  // An unknown collection names the page it shows in the tab, and gives the title back when it goes (lib/seo.js).
+  // An unknown collection's head says what the page not found's says while it shows (lib/seo.js, the head's one
+  // writer; the chair's X-18 point 1 (g)): its title, robots noindex, no canonical. Both given back when it goes.
   useEffect(() => {
     if (hub) return undefined;
     setViewStateTitle('gallery', t('notFound.title'));
-    return () => setViewStateTitle('gallery', null);
+    setViewStateNotFound('gallery', true);
+    return () => { setViewStateTitle('gallery', null); setViewStateNotFound('gallery', false); };
   }, [hub]);
 
   useEffect(() => {

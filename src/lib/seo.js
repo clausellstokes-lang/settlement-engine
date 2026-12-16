@@ -281,6 +281,23 @@ export function headForView(view, params) {
 // The page clears it on unmount. tests/ui/checkoutTitleContract.test.jsx.
 const stateTitles = new Map();
 let headView = null;
+let headParams;
+
+// A PAGE THAT SHOWS THE PAGE NOT FOUND (NOT FOUND 1, unit (n2); the chair's X-18 point 1 (g)): a view whose address
+// names nothing it has (the Gallery's unknown collection) says what the page not found says in its head while it shows
+// it: robots noindex, no canonical, no og:url. The page names its state here and clears it on unmount, as a title.
+const stateNotFound = new Set();
+
+/**
+ * Name the page's state as "not found" (`false` gives the route's own head back).
+ * @param {string} view the route view the page renders for
+ * @param {boolean} notFound
+ */
+export function setViewStateNotFound(view, notFound) {
+  if (notFound) stateNotFound.add(view);
+  else stateNotFound.delete(view);
+  if (view === headView) applyDocumentHead(headView, headParams);
+}
 
 function applyTitle(title) {
   document.title = title;
@@ -305,6 +322,8 @@ export function applyDocumentHead(view, params) {
   if (typeof document === 'undefined') return;
   const h = headForView(view, params);
   headView = view;
+  headParams = params;
+  if (stateNotFound.has(view)) { h.canonical = null; h.noindex = true; }
   if (stateTitles.has(view)) h.title = `${stateTitles.get(view)} · ${SITE_NAME}`;
 
   // A per-entry Compendium route (/compendium/<id>) carries its OWN title / OG /
