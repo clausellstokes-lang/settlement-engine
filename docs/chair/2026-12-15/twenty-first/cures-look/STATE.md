@@ -23,8 +23,8 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | BUILT `98b5e2226d033ec93c3ff26d15882baf3133e3c5` |
 | (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | BUILT `94ed8495d0dd740f8d9547d7cf05a6e928bae92c` |
 | (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | BUILT `80f4fca94fe2f4b7c606d74f366f03e26b6fd4ba` |
-| (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | BUILT (this push) |
-| (17) | Pricing's plans table: both columns draw the right column's check mark | not begun |
+| (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | BUILT `a4111c703a919abc1b91c240d39471edf9d990eb` |
+| (17) | Pricing's plans table: both columns draw the right column's check mark | BUILT (this push) |
 
 ## UNIT (5)
 
@@ -171,6 +171,14 @@ Those are laid aside; the button keeps its 44 by 44, its gold arrow and its plac
 (`--oc-btn-blotchosen`, the chosen reading's ink, the bar's dark) as its ink and its fallback fill, in the tight outline. Seen
 on Pricing at 1440 (both) and at 390 (up alone). No unit test reads these buttons.
 
+## UNIT (17)
+
+MEASURED at 1440 and 390: both columns draw one tick (the site grammar's `.sg-tick`, the same rule, the same size); the left
+column's leaned past its own left edge (its rotation and its nudge) and the table's scroll wrapper cut it off there, so it read
+as another mark. CURE: `src/styles/pricingPage.css`, a section of this seat's own at its foot: the plans table's ticks take a
+small room before them (0.2em), the same in both columns; each now draws whole, as the right column's did (seen at both
+widths). Ran by name: `launchLock.pricing`, `pricingGround`, `siteGrammarSheet`: 40 of 40 run (2 skipped by the file itself).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -199,6 +207,7 @@ on Pricing at 1440 (both) and at 390 (up alone). No unit test reads these button
 13. (15) The chosen main tab's underline spans the tab's whole width, as the sub-row's does.
 14. (16) The black is the chosen reading's ink (`--oc-btn-blotchosen`, #1B1408); the arrow stays gold; the tight outline, so
     the blot stays small; before the blot's sheet arrives the plain box keeps the shared button's sepia edge.
+15. (17) The ticks of both columns move 0.2em to the right (the same in each), rather than the wrapper giving up its clip.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -243,10 +252,22 @@ None.
 
 ## RESUME PLAN (for a successor on another account)
 
-1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file, the seating message (record,
-   `seats/` or `prompts/START-CURES-LOOK-1.txt`), COMMON-TWENTIETH and COMMON-TWENTY-FIRST, then the chair's file
-   from X-7 on.
-2. The first unit marked "not begun" above is next; each is pushed alone by
-   `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`, then one line to the chair.
-3. When the chair names THE THIRD MERGE's sha: merge it into this lane (a merge, never a rebase), run the tests the
-   units touched, push.
+1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole, the seating message (record:
+   `seats/` or `prompts/START-CURES-LOOK-1.txt` under `docs/chair/2026-12-15/twenty-first/` on `lane/chair-2026-11-08`), the
+   order `orders/ORDER-0107-CURES-LOOK-1.txt`, COMMON-TWENTIETH and COMMON-TWENTY-FIRST, then the chair's file from X-7 on
+   (and every entry newer than X-9 that names this seat).
+2. EVERY UNIT ORDERED IS BUILT AND PUSHED: (5), (6), (8) to (17) (the table above). ONE PART HELD: unit (12)'s Account section
+   tabs at 390 (12 px), held until ACCOUNT SHEET 1's sheet is in this lane.
+3. WHEN THE CHAIR NAMES THE THIRD MERGE'S SHA (by message; the join `lane/fifth-join-2026-12-13` stood at the second merge
+   `bb487ca5` at 02:23 UTC): `git fetch origin lane/fifth-join-2026-12-13`, check its tip is that sha, then `git merge --no-edit
+   <sha>` (a merge, never a rebase). EXPECTED MEETINGS: `settlements/CampaignFolder.jsx` and `settlements/UnassignedLedger.jsx`
+   (this lane: each scroll wrapper's `position: relative`, unit (11)); `settlements/SettlementCard.jsx` (this lane: the name's
+   and the campaign line's `whiteSpace` at a phone, "Open"'s size, unit (13); LIBRARY SHEET 1 removes "Open": take its row and
+   carry the two phone `whiteSpace` lines onto whatever holds the name and the campaign); `src/styles/galleryPage.css` is not
+   touched here; the pricing sheet and the site grammar have this seat's section at their foot. Then re-run the Library walk
+   (no phone page wider than its window; both tables inside their wrappers at 390 and 360) and the floor census on the
+   Library, the Account and the visitor's page of a Gallery settlement, raise the Account's tabs (and any new place under the
+   floor) as unit (12) did, run the tests the units touched, push, one line to the chair.
+4. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
+   `--no-verify`. The scratch tools (a vite server in `--mode e2e` on 5173; Playwright scripts against it; a scratch config with
+   `executablePath: '/opt/pw-browsers/chromium'`, traces off, for a spec) are not committed and must be made again.
