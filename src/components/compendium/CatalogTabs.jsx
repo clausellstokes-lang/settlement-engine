@@ -62,7 +62,7 @@ export function TiersTab({ _search='' }) {
       {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
     <h2 className="cx-sec" id="threat">Monster threat</h2>
-    <div className="sg-prose cx-note"><p>The regional threat, set when a settlement is forged. It has three arms (heartland, frontier, plagued).</p></div>
+    <div className="sg-prose cx-note"><p>Chosen in Create under Regional Threat, or rolled when a settlement is forged.</p></div>
     <dl className="sg-fields cx-side">
       {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
@@ -357,7 +357,7 @@ export function StressTab({ search='' }) {
 // printed text; a class's head and lead shown when a row shows or they hold the string.
 const NEIGHBOUR_LEAD = "Before a settlement is forged, each neighbor's relationship shapes its economy, the weight of its powers, and which institutions it is likely to hold.";
 const CROSS_HEAD = 'Between linked settlements';
-const CROSS_SYSTEMS = [['NPC Contacts','Named NPCs from both settlements paired by category and relationship type.'],['Cross-Settlement Conflicts','Mechanically-derived disputes: market contests, border incursions, intelligence operations.'],['Bidirectional Cascade','Renaming an NPC or power propagates to all linked partner records.'],['Delink Cleanup','Removing a link removes all cross-settlement contacts and conflicts from both settlements.']];
+const CROSS_SYSTEMS = [['NPC Contacts','Named NPCs from both settlements paired by category and relationship type.'],['Cross-Settlement Conflicts','Disputes drawn from the two settlements and their relationship: market contests, border incursions, intelligence operations.'],['Bidirectional Cascade','Renaming an NPC or power propagates to all linked partner records.'],['Delink Cleanup','Removing a link removes all cross-settlement contacts and conflicts from both settlements.']];
 export function NeighbourTab({ search='' }) {
   const q = String(search || '').trim().toLowerCase();
   const holds = (text) => !q || text.toLowerCase().includes(q);
