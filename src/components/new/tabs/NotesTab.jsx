@@ -29,6 +29,16 @@ import { SectionHead, FeintField, Verb } from '../../organic/Devices.jsx';
  * not-yet-saved settlement shows a "save first" hint instead of silently
  * dropping the text or freezing the textbox.
  */
+/** THE NOTES' LIMITS (CURES LOOK 3; the chair's order of 09:33 UTC on 2026-12-16): Campaign Context stops at the most the narration
+ *  reads (the hosted narration takes its first 4,000 characters), its counter always shown; DM Notes stop at 100,000, the counter
+ *  shown from 90,000 on. The counter is the description editor's form, "used/limit" (GalleryDescriptionEditor.jsx). */
+export const AI_GUIDANCE_MAX = 4000;
+export const DM_NOTES_MAX = 100000;
+export const DM_NOTES_COUNT_FROM = 90000;
+function Count({ used, limit }) {
+  return <p className="lk-notes-count" aria-live="polite">{used}/{limit}</p>;
+}
+
 export default function NotesTab({ saveId, notes, section }) {
   const updateDossierNotes = useStore(s => s.updateDossierNotes);
   const notesSourceKey = `${notes?.dmNotes || ''}|${notes?.aiGuidance || ''}`;
@@ -96,7 +106,10 @@ export default function NotesTab({ saveId, notes, section }) {
             value={dmNotes}
             onChange={e => setDmNotes(e.target.value)}
             placeholder="Private prep, table rulings, secrets, reminders."
+            grow
+            maxLength={DM_NOTES_MAX}
           />
+          {dmNotes.length >= DM_NOTES_COUNT_FROM && <Count used={dmNotes.length} limit={DM_NOTES_MAX} />}
         </section>
       )}
 
@@ -109,7 +122,10 @@ export default function NotesTab({ saveId, notes, section }) {
             value={aiGuidance}
             onChange={e => setAiGuidance(e.target.value)}
             placeholder="How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the party a debt..."
+            grow
+            maxLength={AI_GUIDANCE_MAX}
           />
+          <Count used={aiGuidance.length} limit={AI_GUIDANCE_MAX} />
           <div className="lk-prose lk-detail lk-notes-text">
             <p>
               Woven into AI narration as campaign flavor; settlement facts win where they conflict. It may appear in generated prose, including shared narration if you publish it; otherwise it stays DM-private. You confirm it before each AI run, and DM Notes are never included.

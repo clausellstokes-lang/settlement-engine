@@ -514,11 +514,22 @@ export function Quotation({ lines }) {
 /**
  * THE FEINT FIELD: a writing field on feint rules (in slate inside an `lk-slate` block), its hint as the placeholder.
  * Handed a `value` and an `onChange` (LOOK NOTES C 1, T-24 point 5 (a), additive) it is the caller's controlled field;
- * handed neither, it is drawn exactly as before.
+ * handed neither, it is drawn exactly as before. Handed `grow` (CURES LOOK 3, the owner's words of 2026-12-16: the notes "should
+ * theoretically be infinite and extend the bottom of the paper") it grows with its text: no scroll inside it and no drag handle,
+ * its height its text's, never less than its rows; handed `maxLength`, it stops there. Without them, as before.
  */
-export function FeintField({ className = '', labelledBy, placeholder, rows = 8, value, onChange }) {
-  return <textarea className={cx('lk-feint', className)} aria-labelledby={labelledBy} placeholder={placeholder} rows={rows}
-    value={value} onChange={onChange} />;
+export function FeintField({ className = '', labelledBy, placeholder, rows = 8, value, onChange, grow = false, maxLength }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!grow || !el) return undefined;
+    const fit = () => { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [grow, value]);
+  return <textarea ref={ref} className={cx('lk-feint', grow && 'lk-feint--grow', className)} aria-labelledby={labelledBy}
+    placeholder={placeholder} rows={rows} value={value} onChange={onChange} maxLength={maxLength} />;
 }
 
 /**

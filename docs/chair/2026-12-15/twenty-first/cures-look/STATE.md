@@ -523,7 +523,9 @@ first (a scratch worktree at `d854a3c7`).
 | 2c | the privacy block's notes to 14 px, size only | BUILT `987784946a5bcd8dabdaf46ac6545243fdd92647` |
 | (42) | the bookmark's "Jump to" list: whole lines only, its foot fading when more lies below | BUILT `04cc949f31220279b2a2e2384e25c2b2a18e426e` |
 | 2d | (the chair's order of 05:51 UTC) the privacy block's five titles to 14 px, size only | BUILT `473fe109e960dcbf060964af358fb7a6eb62391d` |
-| (49) | (the chair's order of 07:07 UTC) the Account's Profile without its "Save profile" | BUILT (this push) |
+| (49) | (the chair's order of 07:07 UTC) the Account's Profile without its "Save profile" | BUILT `79c78429218aa3b659d84ac55198a86d2ed262c5` (accepted 07:17 UTC) |
+| merge | THE SEVENTH MERGE `828f1782537257e76503406fe31445884ffd9e7e` into the lane | a fast-forward: no conflict |
+| notes | (the chair's order of 09:33 UTC) the notes grow with the paper; their limits and counters | BUILT (this push) |
 | (37)(g) | (the chair's order of 05:19 UTC) after (37) no sub tab shows the hover sign on a dark ground; a launch-ground tab shows it in its own light ink | BUILT `904b1d8753284e87c12fd54fd900d4e30c3a10ee` |
 
 ## UNIT (37)
@@ -666,6 +668,33 @@ control), and Data's model field stands with its "Save" after it. RAN BY NAME, t
 `deepCraftKillList` 4). ONE COUNT MOVED BY THIS UNIT, NOT RE-PINNED: `deepCraftKillList` tintedCallouts 138 to 137 (Profile's tinted
 error box gone), its ceiling 148 already unequal on the base (CURES LOOK 2's note); for whoever lowers those ceilings.
 
+## THE SEVENTH MERGE, AND THE NOTES GROW WITH THE PAPER
+
+THE MERGE: `git merge --no-edit 828f1782` (the chair's message of 09:33 UTC): the lane's tip `79c78429` stood under the seventh merge,
+so the merge was a fast-forward; NO CONFLICT. The packages unchanged.
+THE ORDER (the chair's message of 09:33 UTC on 2026-12-16; the owner's words of about 09:11 UTC: "The DM Notes and AI notes should
+be long form, no boxes just on the paper ... the notes ... should theoretically be infinite and extend the bottom of the paper").
+(a) `src/components/organic/Devices.jsx`, `FeintField`: a new `grow` prop (default off): the field's height is set to its text's
+(never under its rows), again at each change of its value and of the window's width; `src/styles/organicNotes.css`: the grow form
+(`.lk-feint--grow`) has no scroll inside it and no drag handle (`overflow: hidden; resize: none`); its feint rules run on as it grows,
+and the page with it. `NotesTab.jsx` hands `grow` to both fields. THE OTHER USER OF FeintField, the look's Notes sample
+(`samples/look/LookNotes.jsx`), hands no `grow` and is drawn as before. (b) `maxLength` on the field (also new, default none):
+Campaign Context 4,000 (`AI_GUIDANCE_MAX`, the hosted narration's own slice, `generate-narrative` `.slice(0, 4000)`), its counter
+always shown; DM Notes 100,000 (`DM_NOTES_MAX`), the counter from 90,000 (`DM_NOTES_COUNT_FROM`). The counter is the description
+editor's form, `used/limit` (`GalleryDescriptionEditor.jsx`), in a polite live region as there; drawn as one small line at the
+field's right foot, the sans at `--lk-t5` (12 px at 390, 12.5 at 1440), the page's quiet ink (slate in the AI's block). (c) No word
+but the counters; nothing stored, sent or read changes; a stored note longer than its limit is kept as it is (the limit stops typing).
+MEASURED on a saved page (the e2e mode, the repository's saved record) at 1440 and 390: each field empty 224 px tall, as today's
+eight rows; with 30 lines of text 840 px at 1440 and 1,680 px at 390, its scroll height equal to its height (nothing inside to
+scroll), no drag handle, the page longer by as much; the counter "0/4000", then "1850/4000"; DM Notes show none. Pictures (the
+sections with 30 lines, unfocused): `pictures/notes-DMNotes-1440.png`, `pictures/notes-AINotes-1440.png`,
+`pictures/notes-DMNotes-390.png`, `pictures/notes-AINotes-390.png`.
+RED FIRST: three cases added to `tests/components/notesTabLook.test.jsx` (both fields in the grow form; Campaign Context's limit and
+counter; DM Notes' limit and the counter's threshold), red on the merged base (3 of 10), green after (10 of 10). RAN BY NAME: the 27
+files naming `Devices.jsx`, the notes' sheet or the tab, with `presumptionClasses.walker`: every red red on the base `828f1782` case
+for case (`organicSamples` 1, `errorCopyBaseline` 2 with the same failure, `chartProportionCensus.walker` 2,
+`presumptionClasses.walker` 2), and `lookChromeIndexTabs` (5) red once under the load of a wide run, green alone and on the base.
+
 ## TO FIX AFTERWARDS (CURES LOOK 3)
 
 1. `tests/ui/lookChromeIndexTabs.test.jsx` (3), `organicSamples` (1), `lookPanelsEditStack` (1), `lookPanelsFoldMarks` (1),
@@ -679,9 +708,14 @@ error box gone), its ceiling 148 already unequal on the base (CURES LOOK 2's not
 ## CLOSE (CURES LOOK 3)
 
 CLOSED 2026-12-16 about 06:05 UTC, with every ordered unit built and pushed, at the tip that carries this file. BUILT: (37)
-`a040fc65f`, 2c `987784946`, (42) `04cc949f3`, (37)(g) `904b1d875`; after the close, 2d (the chair's 05:51 UTC order) and (49) (07:07 UTC). NOT BUILT: none ordered. CHOICES MADE: 7 (above). SIGNED BY THE
+`a040fc65f`, 2c `987784946`, (42) `04cc949f3`, (37)(g) `904b1d875`; after the close, 2d (the chair's 05:51 UTC order), (49) (07:07 UTC), the seventh merge and the notes' unit (09:33 UTC). NOT BUILT: none ordered. CHOICES MADE: 7 (above). SIGNED BY THE
 SEAT: none. FOR THE OWNER'S SIGNING: none. Scratch (two vite servers in the e2e mode, the stand-in reader, three scratch
 worktrees outside the repository, the measuring scripts) is not committed and not needed.
+
+8. (notes) The counter is always shown on Campaign Context (its limit is low) and only from 90,000 on DM Notes, as ordered; it stands
+   at the field's right foot in the quiet ink, digits plain as the description editor prints them ("90000/100000", no separator).
+9. (notes) The field grows by script (its height set to its text's), not by the newer style rule that sizes a field to its content,
+   which not every browser of the house draws; it fits again when the window's width changes.
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -698,7 +732,7 @@ worktrees outside the repository, the measuring scripts) is not committed and no
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED): (37), 2c, (42), (37)(g), 2d and (49) BUILT (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
+2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED, HOLDING): (37), 2c, (42), (37)(g), 2d, (49) and the notes' unit BUILT, the seventh merge merged (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
    bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
    MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
    say so and build nothing; else the list's visible height holds whole lines only and its foot fades into the paper when more lies
