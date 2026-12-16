@@ -23,6 +23,10 @@ Of the 63 test files that pin the Compendium (and the app-voice walker), six wer
 `tests/copy/voiceMechanics.test.js` (2), `tests/lint/negativeAssertionAnchor.walker.test.js`,
 `tests/lint/observedShapeReaders.walker.test.js` (6), `tests/security/houseDescReadCensus.test.js` (the census's
 pinned total). `tests/lint/appVoice.walker.test.js` green on the base.
+`npm run check:tail` (once, before the build's push, at b00f9aa0d9ced9934e26abd62041b5600216e052): exit 1 at its third
+step, `validate:packets`, on files this lane never touched (`DA-A4` symbols missing from
+`src/components/settlement/VersionsTab.jsx`; `EM-D0c` from `src/components/primitives/BottomSheet.jsx`): TO FIX
+AFTERWARDS, not mine; the gate stops there, so its later steps were not reached by this run.
 
 ## For the chair
 - Part 4 of the table: the custom content forms behind the shut door, not built (COMMON 16 (b)).
@@ -61,7 +65,7 @@ pinned total). `tests/lint/appVoice.walker.test.js` green on the base.
 ## RESUME PLAN (for a successor on another account)
 1. `git fetch origin lane/strict-e-2026-12-16` and stand at its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the
    start file, START-STRICT-PASS, and the chair's file X-10 and newer.
-2. If the build is not yet pushed: build every REWRITTEN and GONE row of TABLE.md in the files it names
+2. The build is pushed (see Done). If it were not: build every REWRITTEN and GONE row of TABLE.md in the files it names
    (`src/components/CompendiumPanel.jsx`, `src/components/compendium/{CatalogTabs,CatalogHubs,RegistryHubs,
    CompendiumDashboard,CompendiumGlobalSearch}.jsx`, `src/lib/seoCompendium.js`, `src/domain/compendium/searchIndex.js`,
    `src/styles/compendiumPage.css` for the fields' visible labels), moving each pin with its string; run the 63 test
