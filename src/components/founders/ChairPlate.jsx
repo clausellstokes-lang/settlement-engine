@@ -70,10 +70,10 @@ export default function ChairPlate({ chair, onOpen }) {
   ].filter(Boolean).join(' · ');
 
   return (
-    // THE RING IS A BAND OF INK, NOT A SHADOW: a staff founder's row sits inside a
-    // real 3px band of the role hue (the chair's question Q2, its default: the band
-    // stays), the row's control on the paper inside it.
-    <li style={ringTone ? { padding: 3, background: ringTone } : undefined}>
+    // THE RING IS A RULE OF INK, NOT A SHADOW: a staff founder's row carries a crisp 3px
+    // rule of the role hue at its start (CURES LOOK B 3, unit (60), the house look: no
+    // boxes; it was a band round the row), the row's control on the paper beside it.
+    <li style={ringTone ? { borderLeft: `3px solid ${ringTone}` } : undefined}>
       <Button
         variant="ghost"
         size="lg"

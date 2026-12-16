@@ -15,6 +15,10 @@
 import React, { act } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/react';
+// THE SWITCH (CURES LOOK B 3, unit (64); config/buyThisDossier.js is OFF for release): ON by default here, so every case
+// below holds the control's behaviour as before; the case marked "SWITCH OFF" turns it off and asserts no line is left.
+const SW = vi.hoisted(() => ({ on: true }));
+vi.mock('../../src/config/buyThisDossier.js', () => ({ get BUY_THIS_DOSSIER_ON() { return SW.on; } }));
 vi.mock('../../src/lib/supabase.js', async () => (await import('../ui/lookPatternGuard.js')).supabaseStub());
 const SAVE = vi.hoisted(() => ({ pending: null, calls: 0 }));
 vi.mock('../../src/lib/saves.js', () => ({
@@ -228,6 +232,21 @@ describe('THE PURCHASE CONTROL\'S WAITING LINE IN THE BOX (the chair\'s T-39 poi
     expect(line.querySelector('.lk-pill__tip').textContent).toBe(AT_CAP);
     expect(line.querySelector('.lk-act__press').disabled, 'its press is the same act').toBe(false);
     expect(textOf(container.querySelector('.lk-dr__actions'))).not.toContain(WAITING);
+  });
+});
+
+describe('SWITCH OFF (unit (64), "Buy this dossier" hidden for release)', () => {
+  test('the draft\'s Actions keep no line for the purchase: a visitor, and a signed-in free maker at the save limit', async () => {
+    SW.on = false;
+    try {
+      for (const k of [{ tier: 'anon', canSave: false }, { tier: 'free', canSave: false }]) {
+        setStore(k);
+        const { container } = await mount(railOf(k, draftOf(k)));
+        expect(container.querySelector('[data-draft-action="save"]'), 'the Actions are drawn').toBeTruthy();
+        expect(container.querySelector('[data-draft-action="buy"]')).toBeNull();
+        cleanup();
+      }
+    } finally { SW.on = true; }
   });
 });
 

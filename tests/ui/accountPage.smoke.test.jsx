@@ -93,7 +93,7 @@ describe('AccountPage — decomposition smoke', () => {
     const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
     render(<AccountPage routeSection="messages" onNavigateAdmin={() => {}} />);
     expect(screen.getAllByText('Messages').length).toBeGreaterThan(1);
-    expect(screen.getByText(/no messages from SettlementForge/i)).toBeTruthy();
+    expect(screen.getByText('No messages.')).toBeTruthy();
   });
 
   // CURES LOOK 3, unit (49) (the chair's order of 07:07 UTC on 2026-12-16): Profile has no "Save profile" (it saved only the AI
@@ -138,7 +138,7 @@ describe('AccountPage — decomposition smoke', () => {
       </OperatorMessagesProvider>,
     );
     expect((await screen.findByLabelText(/subject/i)).value).toBe('Re: Route-linked concern');
-    expect(screen.getByRole('status').textContent).toBe('This ticket is linked to a direct message from SettlementForge.');
+    expect(screen.getByRole('status').textContent).toBe('This ticket is about a message from SettlementForge.');
   });
 });
 

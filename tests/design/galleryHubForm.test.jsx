@@ -26,7 +26,7 @@ import { en } from '../../src/copy/en.js';
 const mocks = vi.hoisted(() => ({
   galleryApi: { fetchPublicGallery: vi.fn(), toggleGalleryVote: vi.fn() },
   seo: { setGalleryHubMeta: vi.fn() },
-  nav: { navigate: vi.fn() },
+  nav: { navigate: vi.fn(), navigatePath: vi.fn() },
   storeState: { auth: null },
 }));
 vi.mock('../../src/lib/gallery.js', async (importOriginal) => ({ ...(await importOriginal()), ...mocks.galleryApi }));
@@ -58,7 +58,7 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
     expect(back[0].tagName, 'a plain link').toBe('A');
     expect(back[0].getAttribute('href')).toBe('/gallery');
     const h1 = sheet.querySelector('.sg-head h1');
-    expect(h1.textContent).toBe('Forest Settlements');
+    expect(h1.textContent).toBe('Forest settlements'); // RE-AIMED (STRICT D, D91)
     expect(back[0].compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING, 'the link stands above the title').toBeTruthy();
     expect(sheet.querySelectorAll('h1')).toHaveLength(1);
     expect(sheet.querySelector('.sg-head .sg-deck').textContent).toMatch(/forest terrain/i);
@@ -82,7 +82,7 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
   test('"More collections": a rubric head over a ruled list of links, P2\'s words standing', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
     render(<GalleryHubPage routeHub={{ facet: 'tier', value: 'town' }} />);
-    const mesh = await screen.findByRole('navigation', { name: /more gallery collections/i });
+    const mesh = await screen.findByRole('navigation', { name: /^more collections$/i });
     expect(mesh.querySelector('.sg-roll-group').textContent).toBe('More collections');
     const links = mesh.querySelectorAll('ul.sg-roll > li > a[href^="/gallery/"]');
     expect(links).toHaveLength(13); // RE-AIMED (51), the owner's word of 2026-12-16: was 14; the most-alive collection is gone
@@ -92,7 +92,7 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
   test('the hub empty, failed and not found stand in the notice\'s form, their words unchanged', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
     const empty = render(<GalleryHubPage routeHub={{ facet: 'tier', value: 'town' }} />);
-    const line = await screen.findByText('No public settlements here yet. Share one to found this collection.');
+    const line = await screen.findByText('No settlements here yet.'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D99
     expect(line.closest('.sg-notice')).toBeTruthy();
     empty.unmount();
 
@@ -104,9 +104,9 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
     failed.unmount();
 
     render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'lava_fields' }} />);
-    const none = screen.getByText('That gallery collection does not exist.');
-    expect(none.closest('.sg > .sg-sheet .sg-notice')).toBeTruthy();
-    expect(screen.getByText('Browse the full gallery').closest('.sg-notice')).toBeTruthy();
+    const none = screen.getByRole('heading', { level: 1, name: 'Page not found' }); // RE-AIMED (NOT FOUND 1, n2): the site's page not found
+    expect(none.closest('.sg > .sg-sheet.sg-sheet--reading > .sg-head')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Browse the Gallery' }).closest('.sg-actions')).toBeTruthy(); // RE-AIMED (NOT FOUND 1, n2)
   });
 
   test('the hub\'s own file sets no size, colour or spacing inline, and mounts no old card', () => {

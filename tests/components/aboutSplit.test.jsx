@@ -733,11 +733,14 @@ describe('About split — the trust pages the About family opens', () => {
     expect(hrefs).not.toContain('/bounty');  // anchored: the registry link is asserted present in the same list just above
   });
 
-  it('the Practical Guide links the DM Screen and names canon in the living-world section', async () => {
+  // RE-AIMED (CURES LOOK B 3, unit (63); the chair's ruling of 11:18 UTC on 2026-12-16): the DM Screen is hidden for release,
+  // its address leading to the Library (lib/routes.js redirectForView), so the Guide no longer links it.
+  it('the Practical Guide links no hidden DM Screen and names canon in the living-world section', async () => {
     const { container } = await renderGuide();
     expect(container.textContent.length, 'the guide rendered almost nothing').toBeGreaterThan(400);
     const hrefs = [...container.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
-    expect(hrefs, 'the DM Screen has no door from the guide').toContain('/screen');
+    expect(hrefs.length, 'the guide rendered no links at all').toBeGreaterThan(0);
+    expect(hrefs, 'the guide links the hidden DM Screen').not.toContain('/screen');  // anchored: the guide's links are asserted present just above
 
     // The guide described the Realm, the chronicle and advancing time without ever
     // naming the act that puts a settlement there. The sentence lives in the

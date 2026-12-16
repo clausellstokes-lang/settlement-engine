@@ -47,7 +47,7 @@ const LEGACY_PACKS = Object.freeze({
 const NEW_PACKS = Object.freeze({
   credits_25:  { key: 'credits_25',  name: '25 Narrative Credits',  price: '$4.99',  credits: 25,  perCredit: '$0.20', discount: null,      tier: 'starter' },
   credits_60:  { key: 'credits_60',  name: '60 Narrative Credits',  price: '$9.99',  credits: 60,  perCredit: '$0.17', discount: '17% off', tier: 'value'   },
-  credits_150: { key: 'credits_150', name: '150 Narrative Credits', price: '$19.99', credits: 150, perCredit: '$0.13', discount: '34% off', tier: 'best'    },
+  credits_150: { key: 'credits_150', name: '150 Narrative Credits', price: '$19.99', credits: 150, perCredit: '$0.13', discount: '33% off', tier: 'best'    },
 });
 
 // ── AI feature cost schedules ─────────────────────────────────────────────

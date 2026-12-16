@@ -250,7 +250,7 @@ export default function AccountMenu({
     ? padTarget(layout.hits.plate, 44, layout.width)
     : { ...layout.hits.plate, h: Math.max(layout.hits.plate.h, 40) };
   const slip = layout.hits.slip;
-  const name = displayName || (isElevated ? 'Developer' : 'Account');
+  const name = displayName || 'Account';
   const nameMax = slipFont(layout.s);
   const nameRef = useRef(null);
   const [nameSize, setNameSize] = useState(nameMax);
@@ -447,8 +447,8 @@ export default function AccountMenu({
           />
           <MenuRow
             icon={<CreditCard size={15} />}
-            label="Manage subscription & credits"
-            ariaLabel={`Manage subscription & credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} remaining`}
+            label="Plan & credits"
+            ariaLabel={`Plan & credits, ${creditBalance} left`}
             trailing={<span data-sf-credit-balance="" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{creditBalance} {creditBalance === 1 ? 'credit' : 'credits'}</span>}
             onClick={choose(onManageSubscription)}
           />
@@ -458,7 +458,7 @@ export default function AccountMenu({
             </MenuRow>
           )}
           {isElevated && (
-            <MenuRow label="Developer Admin Panel" onClick={choose(onAdmin)} />
+            <MenuRow label="Admin panel" onClick={choose(onAdmin)} />
           )}
         </div>
       )}

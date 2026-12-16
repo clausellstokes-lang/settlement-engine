@@ -82,7 +82,9 @@ import { DOOR } from '../../src/lib/underDevelopment.js';
 const SLUG = 'k3v9q2xa7mzp';
 const WORDS = 'Under development';
 const NEW_LINE = 'This link is not available. If it led to a shared map or campaign, those are under development.';
-const OLD_LINE = 'This settlement is not available.';
+// RE-AIMED (GALLERY VISITOR 1, (56), WORDS, the chair's order of 12:38 UTC on 2026-12-16): the base's line for a link that opens
+// nothing, with both share doors open, is the not-open page's title (was 'This settlement is not available.'), with U+2019 (13:01 UTC)
+const OLD_LINE = 'This settlement isn\u2019t available';
 const SHARE_READ = 'get_unlisted_map';
 
 /** The server's answers for one kind of link at SLUG. */
@@ -147,7 +149,9 @@ async function expectWithheld(answers) {
   expect(slugRequests()).toEqual(['get_gallery_dossier', 'get_unlisted_dossier']);
   expect(doorPanel()).toBeNull();
   expect(screen.queryByText(WORDS)).toBeNull();
-  expect(screen.queryByText(OLD_LINE)).toBeNull();
+  // RE-AIMED (GALLERY VISITOR 1, (56), WORDS; the chair's ruling of 13:05 UTC): the not-open page's title stands on every road, the
+  // ruled sentence under it (was: queryByText(OLD_LINE) toBeNull with the doors closed)
+  expect(screen.getByText(OLD_LINE).tagName).toBe('H1');
   expect(H.mounted.player).toBe(0);
   expect(screen.queryByText(/The Ashen March|The Salt Coast/)).toBeNull();
 }

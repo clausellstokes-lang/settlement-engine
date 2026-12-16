@@ -426,3 +426,22 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
   mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
 }
+/* GALLERY VISITOR 1, unit (53): A ROW OF FIVE MAIN TABS (a listed Gallery settlement's page, its "Community" last) does not shrink
+   its tabs at a phone: it keeps their own size and spacing and scrolls sideways, fading at the edge that holds more, as the
+   sub-tabs' row does. A row of four is as it was. */
+@media (max-width: 40rem) {
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { overflow-x: auto; scrollbar-width: none; }
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) > .lk-tabs__group { flex: none; padding: 0 0.9rem; letter-spacing: 0.06em; }
+  .lk-tabs__groups[data-more-end] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .lk-tabs__groups[data-more-start] {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  }
+  .lk-tabs__groups[data-more-start][data-more-end] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  }
+}

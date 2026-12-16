@@ -122,7 +122,7 @@ const mainOf = (container) => container.querySelector('main#main-content');
 const PADS = ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'];
 
 describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
-  for (const [view, path, classes, params] of [
+  for (const [view, path, classes, params, state] of [
     // The calm painted example is `account` (no lane lists it): Pricing stands on the wash (SITE-PAGE PRICING, the
     // recipe's step 7: a page lane moves its view out of this table to a view no lane lists).
     // and moved again (CURES REDS 2, at the third merge): ACCOUNT SHEET 1 put the account on its own wash (VIEW_GROUNDS
@@ -134,12 +134,15 @@ describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
     // was signin (SITE-PAGE SIGNIN 2 lists it, 2026-12-08); moved, as the recipe's step 7 says, to a view no lane lists:
     // the generation flow; and moved again (CURES REDS 2, unit 4), the merges having put every page of Create on the wash
     // (VIEW_GROUNDS `generate`, its four pages): the DM Screen, which no lane lists.
-    ['screen', '/screen', ['parchment-bg', 'page-bg']],
+    // And re-aimed (CURES LOOK B 3, unit (58)): the screen with no settlement open stands on the wash (VIEW_GROUNDS
+    // `screen.empty`); the screen with a settlement open is the page that keeps today's ground.
+    ['screen', '/screen', ['parchment-bg', 'page-bg'], undefined, { settlement: { name: 'Ash' } }],
   ]) {
     for (const isMobile of [false, true]) {
       test(`${view} (${isMobile ? 'phone' : 'desk'}): no wash class, no wash attribute, main keeps its padding`, () => {
         H.route = { view, params: params || {}, legacy: false, notFound: false };
         H.isMobile = isMobile;
+        if (state) H.storeState = makeState(state);
         window.history.replaceState(null, '', path);
         const { container } = render(<App />);
         const w = wrapperOf(container);

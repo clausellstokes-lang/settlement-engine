@@ -43,6 +43,19 @@ export async function servedRoads(db) {
   let n = 0;
 
   /**
+   * 222 (one way at a time): the row of `served-N` on its players' link `served-N-link` for `fn`, then back in the Gallery,
+   * where `roads` leaves it. The same stored town is read on every road.
+   * @param {string} link @param {() => Promise<any>} fn
+   */
+  async function onLink(link, fn) {
+    const slug = link.replace(/-link$/, '');
+    await q(`update public.settlements set is_public = false, unlisted_slug = $2, visibility = 'unlisted' where public_slug = $1`, [slug, link]);
+    try { return await fn(); } finally {
+      await q(`update public.settlements set unlisted_slug = null, visibility = 'public', is_public = true where public_slug = $1`, [slug]);
+    }
+  }
+
+  /**
    * Write one row (the owner's record, its campaign's event log) and read it back on the three roads, as anon.
    * @param {any} owner  the owner's record (`settlement`)
    * @param {any[]} [eventLog]  the campaign's event log
@@ -55,10 +68,12 @@ export async function servedRoads(db) {
     const id = `00000000-0000-0000-0000-${String(217_000_000_000 + n).padStart(12, '0')}`;
     const slug = `served-${n}`;
     const state = { phase: 'canon', canonizedAt: CANONIZED_AT, eventLog };
+    // 222 (one way at a time): the row is shared in the Gallery, read on the Gallery and map roads, then the same row is
+    // read on its players' link (onLink) and left in the Gallery; each road reads the same stored town.
     await q(`insert into public.settlements(id, user_id, name, tier, data, campaign_state, is_public, public_slug, gallery_share_dm, unlisted_slug, visibility)
-      values ($1, $2, $3, $4, $5::jsonb, $6::jsonb, true, $7, false, $8, 'unlisted')`,
+      values ($1, $2, $3, $4, $5::jsonb, $6::jsonb, true, $7, false, null, 'public')`,
     [id, SERVED_OWNER, typeof owner?.name === 'string' && owner.name ? owner.name : 'Served', typeof owner?.tier === 'string' ? owner.tier : 'town',
-      JSON.stringify(owner), JSON.stringify(state), slug, `${slug}-link`]);
+      JSON.stringify(owner), JSON.stringify(state), slug]);
     if (narrated !== undefined) {
       await q('update public.settlements set ai_data = $2::jsonb, gallery_share_narrated = true where id = $1', [id, JSON.stringify({ aiSettlement: narrated })]);
     }
@@ -66,7 +81,7 @@ export async function servedRoads(db) {
       values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, $3)`, [SERVED_OWNER, JSON.stringify({ campaign: { settlementIds: [id] } }), `${slug}-map`]);
     const gallery = await anon(async () => (await q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
     const map = await anon(async () => (await q('select public.get_gallery_map($1) as out', [`${slug}-map`]))[0].out);
-    const link = await anon(async () => (await q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d);
+    const link = await onLink(`${slug}-link`, () => anon(async () => (await q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
     if (!gallery) throw new Error(`the gallery read served no row for ${slug}`);
     return { gallery, member: (map?.members || []).find((/** @type {any} */ m) => m.old_id === id) || null, link };
   }
@@ -80,7 +95,7 @@ export async function servedRoads(db) {
     return atRestDossier(gallery);
   }
 
-  return { db, q, anon, roads, atRest };
+  return { db, q, anon, roads, atRest, onLink };
 }
 
 /**

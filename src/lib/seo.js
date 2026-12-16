@@ -22,7 +22,7 @@
  * follow the house voice (no em dash) even though the voiceMechanics guard does
  * not scan this file.
  */
-import { titleForView, viewToPath } from './routes.js';
+import { NOT_FOUND_VIEW, titleForView, viewToPath } from './routes.js';
 import { DOOR, doorClosed } from './underDevelopment.js';
 
 export const ORIGIN = 'https://settlementforge.com';
@@ -87,7 +87,7 @@ export const VIEW_DESCRIPTIONS = {
   // stays keyed for the retired route's one pre-redirect frame.
   'about-what-this-is': 'What SettlementForge is: settlements forged from the conditions you set, where every fact has a cause.',
   'about-guide': doorClosed(DOOR.REALM) ? 'How to forge, keep and share settlements in SettlementForge.' : 'How to forge, keep and share settlements in SettlementForge, from a first settlement to the living world.',
-  howto:      'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
+  howto:      'Why you can trust SettlementForge: a world simulator built to be checked.',
   gallery:    doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
@@ -246,7 +246,7 @@ export function setSocialImage(image, alt) {
  * single source of truth for both; the prerender pins verify the two agree.
  * @param {string} view
  * @param {{ slug?: string, id?: string }} [params]
- * @returns {{ title: string, description: string, canonical: string,
+ * @returns {{ title: string, description: string, canonical: string|null,
  *   ogType: string, image: string, imageAlt: string, isGalleryItem: boolean,
  *   noindex: boolean, jsonLd: object }}
  */
@@ -254,7 +254,8 @@ export function headForView(view, params) {
   const title = titleForView(view);
   const description = VIEW_DESCRIPTIONS[view] || DEFAULT_DESCRIPTION;
   const path = view === 'home' ? '/' : (viewToPath(view, params) || '/');
-  const canonical = ORIGIN + path;
+  // THE PAGE NOT FOUND names no canonical (NOT FOUND 1, unit (n1)): any canonical would point elsewhere.
+  const canonical = view === NOT_FOUND_VIEW ? null : ORIGIN + path;
   const isGalleryItem = view === 'gallery' && !!(params && params.slug);
   // The dynamic per-settlement card for a shared dossier, else the site-default.
   const image = isGalleryItem ? galleryCardImage(params.slug) : OG_IMAGE_DEFAULT;
@@ -266,7 +267,7 @@ export function headForView(view, params) {
     image,
     imageAlt: OG_IMAGE_ALT_DEFAULT,
     isGalleryItem,
-    noindex: NOINDEX_VIEWS.has(view),
+    noindex: NOINDEX_VIEWS.has(view) || view === NOT_FOUND_VIEW,
     jsonLd: siteGraph(),
   };
 }
@@ -280,6 +281,23 @@ export function headForView(view, params) {
 // The page clears it on unmount. tests/ui/checkoutTitleContract.test.jsx.
 const stateTitles = new Map();
 let headView = null;
+let headParams;
+
+// A PAGE THAT SHOWS THE PAGE NOT FOUND (NOT FOUND 1, unit (n2); the chair's X-18 point 1 (g)): a view whose address
+// names nothing it has (the Gallery's unknown collection) says what the page not found says in its head while it shows
+// it: robots noindex, no canonical, no og:url. The page names its state here and clears it on unmount, as a title.
+const stateNotFound = new Set();
+
+/**
+ * Name the page's state as "not found" (`false` gives the route's own head back).
+ * @param {string} view the route view the page renders for
+ * @param {boolean} notFound
+ */
+export function setViewStateNotFound(view, notFound) {
+  if (notFound) stateNotFound.add(view);
+  else stateNotFound.delete(view);
+  if (view === headView) applyDocumentHead(headView, headParams);
+}
 
 function applyTitle(title) {
   document.title = title;
@@ -304,6 +322,8 @@ export function applyDocumentHead(view, params) {
   if (typeof document === 'undefined') return;
   const h = headForView(view, params);
   headView = view;
+  headParams = params;
+  if (stateNotFound.has(view)) { h.canonical = null; h.noindex = true; }
   if (stateTitles.has(view)) h.title = `${stateTitles.get(view)} · ${SITE_NAME}`;
 
   // A per-entry Compendium route (/compendium/<id>) carries its OWN title / OG /
@@ -332,9 +352,14 @@ export function applyDocumentHead(view, params) {
 
   // Site-level bits — always correct regardless of route kind.
   upsertMeta('property', 'og:site_name', SITE_NAME);
-  upsertMeta('property', 'og:url', h.canonical);
   upsertMeta('name', 'twitter:card', 'summary_large_image');
-  upsertCanonical(h.canonical);
+  if (h.canonical) {
+    upsertMeta('property', 'og:url', h.canonical);
+    upsertCanonical(h.canonical);
+  } else {
+    document.head.querySelector('meta[property="og:url"]')?.remove();
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+  }
   setRobotsNoindex(h.noindex);
 
   // Site-level structured data on every route (it describes the site, not the

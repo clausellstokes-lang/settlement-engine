@@ -87,7 +87,7 @@ beforeAll(async () => {
   await served.q("update public.profiles set tier = 'premium' where id = $1", [READER]);
   H.rpc = async (fn, args) => {
     if (fn === 'get_gallery_dossier') return { data: await served.anon(() => served.q('select * from public.get_gallery_dossier($1)', [args.dossier_slug])), error: null };
-    if (fn === 'get_unlisted_dossier') return { data: (await served.anon(() => served.q('select public.get_unlisted_dossier($1) as d', [args.p_slug])))[0]?.d ?? null, error: null };
+    if (fn === 'get_unlisted_dossier') return { data: (await served.onLink(args.p_slug, () => served.anon(() => served.q('select public.get_unlisted_dossier($1) as d', [args.p_slug]))))[0]?.d ?? null, error: null };
     return { data: null, error: null };
   };
 }, PGLITE_BOOT_TIMEOUT_MS);
@@ -101,7 +101,7 @@ async function serve(rec, overrides, { narrated, raw, dm } = {}) {
   if (dm) await served.q('update public.settlements set gallery_share_dm = true where public_slug = $1', [slug]); // the maker's Reveal DM switch
   await served.q('update public.settlements set gallery_importable = true, gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
-  const link = await served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d);
+  const link = await served.onLink(`${slug}-link`, () => served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
   const row = (await served.q('select gallery_member_overrides as o from public.settlements where public_slug = $1', [slug]))[0].o;
   const pages = [await fetchPublicDossier(slug), await fetchPartyLinkDossier(`${slug}-link`)];
   await chain.exec('set role authenticated'); await chain.exec(`set test.uid = '${READER}'`);

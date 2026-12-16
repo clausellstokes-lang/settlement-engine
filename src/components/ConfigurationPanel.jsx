@@ -357,13 +357,13 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
         <div className={F}><Lbl topic="terrain">Terrain</Lbl>
           <Sel ariaLabel="Terrain" value={config.terrainOverride||'auto'} onChange={e=>updateConfig({terrainOverride:e.target.value})}>
             <option value="auto">From the trade route</option>
-            <option value="plains">Plains / Farmland</option>
-            <option value="forest">Forest / Woodland</option>
-            <option value="hills">Rolling Hills</option>
-            <option value="riverside">River Valley</option>
+            <option value="plains">Plains / farmland</option>
+            <option value="forest">Forest / woodland</option>
+            <option value="hills">Rolling hills</option>
+            <option value="riverside">River valley</option>
             <option value="coastal">Coastal</option>
             <option value="mountain">Mountain</option>
-            <option value="desert">Desert / Arid</option>
+            <option value="desert">Desert / arid</option>
           </Sel>
         </div>
       </Cells>

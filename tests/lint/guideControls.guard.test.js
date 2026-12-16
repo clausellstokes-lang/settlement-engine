@@ -24,8 +24,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 const REGISTER = JSON.parse(read('tests/lint/guideControls.register.json'));
 
-/** THE CEILING: the register's rows at its first push. It only falls, and is 0 at the join. */
-const CEILING = 10;
+/** THE CEILING: the register's rows. It only falls: 10 at its first push, 0 since the seventh merge (the join). */
+const CEILING = 0;
 
 /** The file that prints the Compendium's section names (its tiles and its pages' heads). */
 const COMPENDIUM_FILE = 'src/components/CompendiumPanel.jsx';
@@ -34,6 +34,13 @@ const COMPENDIUM_FILE = 'src/components/CompendiumPanel.jsx';
 function quotedWords(src) {
   return [...src.matchAll(/<Q>([^<{}]+)<\/Q>/g)].map((m) => m[1].replace(/&amp;/g, '&').trim());
 }
+
+/** A word built from a template (`{ file, template, fill }`): the template is printed by its file, and filled it reads the word. */
+const filled = (e) => e.template.replace(/\{(\w+)\}/g, (_, k) => e.fill[k]);
+/** The file a word's entry names, whether a plain path or a template's entry. */
+const fileOf = (e) => (typeof e === 'string' ? e : Array.isArray(e) ? e : e?.file);
+/** Every file an entry names (a word printed on more than one page names each, and each must print it). */
+const filesOf = (e) => [].concat(fileOf(e));
 
 /** Is `word` printed by the source `src`: a string literal of it, or JSX text that is exactly it. */
 function prints(src, word) {
@@ -48,7 +55,7 @@ const QUOTED = quotedWords(guideSrc);
 const CUSTOM_LINK = guideSrc.match(/href="\/compendium\?mode=custom">([^<]+)<\/a>/)?.[1];
 const NAMED = [
   ...new Set(QUOTED).values(),
-].map((word) => ({ word, file: GUIDE_CONTROLS[word] }))
+].map((word) => ({ word, file: fileOf(GUIDE_CONTROLS[word]), entry: GUIDE_CONTROLS[word] }))
   .concat(COMPENDIUM_TABS.map(([, word]) => ({ word, file: COMPENDIUM_FILE })))
   .concat(CUSTOM_LINK ? [{ word: CUSTOM_LINK, file: COMPENDIUM_FILE }] : []);
 const registered = (word, file) => REGISTER.rows.find((r) => r.word === word && r.file === file);
@@ -65,13 +72,23 @@ describe('the Guide names every control exactly as its page prints it', () => {
     expect(missing, 'quoted in the Guide with no printing file named').toEqual([]);
   });
 
+  test('a word built from a template fills with the size the signed-out hero forges', async () => {
+    const { t } = await import('../../src/copy/index.js');
+    const { ANON_SIZES } = await import('../../src/config/tierFacts.js');
+    const e = GUIDE_CONTROLS['Forge a town'];
+    expect(e.fill.tier).toBe(t(`generate.sizes.${ANON_SIZES[ANON_SIZES.length - 1]}`).toLowerCase());
+  });
+
   test('every key of GUIDE_CONTROLS is quoted by the Guide (no stale key)', () => {
     const stale = Object.keys(GUIDE_CONTROLS).filter((w) => !QUOTED.includes(w));
     expect(stale, 'named in GUIDE_CONTROLS and quoted nowhere').toEqual([]);
   });
 
   test('each word is printed by its file, or stands in the register with its lane', () => {
-    const wrong = NAMED.filter(({ word, file }) => !prints(read(file), word) && !registered(word, file))
+    const wrong = NAMED.filter(({ word, file, entry }) => {
+      if (entry && typeof entry === 'object' && !Array.isArray(entry)) return !(prints(read(file), entry.template) && filled(entry) === word);
+      return filesOf(file).some((f) => !prints(read(f), word) && !registered(word, f));
+    })
       .map(({ word, file }) => `${word} (${file})`);
     expect(wrong, 'a word the Guide names that its file does not print').toEqual([]);
   });

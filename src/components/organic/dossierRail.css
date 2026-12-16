@@ -218,3 +218,47 @@
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
+
+/* ── CURES LOOK B 3 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (66) NO LETTER OF THE PAGE SHOWS THROUGH AN OPEN MENU (the chair's order of 12:12 UTC on 2026-12-16). The menu's paper
+   dissolves at its edge (CURES LOOK B 1's (23), above), and a dissolving edge over text let the text show through it. The
+   menu is now a ground of the page's own paper tone (`--_ground`, the colour of the paper it lies on, so it is not seen as a
+   shape): opaque under the whole list (but its top 2 px, where the menu hangs on the row's foot rule, which stays drawn), and
+   a room of it past the list at the sides and the foot that dissolves outward through a plain mask, so that no straight
+   line cuts the text beyond it. On it the blotched paper stands as before; its soft shadow is drawn from the same outline
+   (the same two generated masks) in the same deepest ink, at 13% (the drop shadow's 22% spread over its blur), a little
+   larger than the paper and 4 px lower, so that the outline's own fade makes the halo the drop shadow made. The blotched edge
+   stays; no word, line, mark or press moves. */
+.lk-dr-row__menu {
+  --_room: 1rem;
+  filter: none;
+  isolation: isolate;
+  margin-right: calc(0px - var(--_room));
+  width: calc(min(18rem, calc(100cqi - 2rem)) + 2 * var(--_room));
+  padding: 0 var(--_room) calc(var(--_room) + 0.25rem);
+  background: linear-gradient(to bottom, transparent 2px, var(--_ground) 2px);
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--_room), black calc(100% - var(--_room)), transparent),
+    linear-gradient(to bottom, black calc(100% - var(--_room)), transparent);
+  mask-image: linear-gradient(to right, transparent, black var(--_room), black calc(100% - var(--_room)), transparent),
+    linear-gradient(to bottom, black calc(100% - var(--_room)), transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+@container lkdr (max-width: 29.99rem) {
+  .lk-dr-row__menu { margin: 0 calc(0px - var(--_room)); width: auto; }
+}
+.lk-dr-row__menu::before {
+  content: '';
+  position: absolute;
+  top: calc(4px - 0.15rem);
+  bottom: calc(var(--_room) + 0.25rem - 0.4rem - 4px);
+  left: calc(var(--_room) - 0.25rem);
+  right: calc(var(--_room) - 0.25rem);
+  z-index: -1;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--oc-ink-deepest) 13%, transparent);
+  -webkit-mask-image: var(--wash-box-l), var(--wash-box-r);
+  mask-image: var(--wash-box-l), var(--wash-box-r);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}

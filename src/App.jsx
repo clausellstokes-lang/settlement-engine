@@ -29,7 +29,7 @@ import { useStore } from './store/index.js';
 import { initOutbox } from './store/campaignSliceShared.js';
 import { useRoute, navigate, replacePath } from './hooks/useRoute.js';
 import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
-import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
+import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
   GOLD, GOLD_BG, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
@@ -42,6 +42,7 @@ import { FULL_MIN_VIEWPORT } from './components/nav/arrowGeometry.js';
 import LegalRibbonRow from './components/footer/LegalRibbonRow.jsx';
 import FeatureErrorBoundary from './components/FeatureErrorBoundary.jsx';
 import Button from './components/primitives/Button.jsx';
+import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
 import IconButton, { IconBlotContext } from './components/primitives/IconButton.jsx';
@@ -94,28 +95,12 @@ const EditModeShell = lazy(() => import('./components/edit/EditModeShell.jsx'));
 // the divider is the same ink as the edge above it and the raw-colour budget is unmoved.
 const BAR_RULE = '1px solid rgba(160,118,42,0.25)';
 
-// Is there a persisted Supabase session token on this device? A member returning
-// to the bare root should wait for their session to restore (so they aren't
-// flashed the marketing landing before being routed to /create); a logged-out
-// visitor with no token can be routed immediately. supabase-js stores its token
-// under `sb-<project-ref>-auth-token`, so we scan for that shape rather than
-// depend on a client export.
-function hasStoredSession() {
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith('sb-') && k.includes('-auth-token')) return true;
-    }
-  } catch { /* private mode → treat as no stored session */ }
-  return false;
-}
-
 // ⛔ THE ERROR BOX TITLES THE TAB (P30, the sixteenth chair's site-defects lane A,
 // 2026-12-06). When the route's boundary shows its box the tab kept the route's own
 // title, as if the page were there. The box names itself by its own heading through
 // lib/seo.js setViewStateTitle, and gives the title back when it goes;
 // tests/components/routeErrorTitleContract.test.jsx.
-const ROUTE_ERROR_HEADING = 'This page couldn’t be loaded';
+const ROUTE_ERROR_HEADING = 'This page could not be shown';
 function RouteErrorTitle({ view }) {
   useEffect(() => { setViewStateTitle(view, ROUTE_ERROR_HEADING); return () => setViewStateTitle(view, null); }, [view]);
   return null;
@@ -129,9 +114,13 @@ export default function App() {
   // Path-based routing. `useRoute` resolves window.location → { view, … } and
   // re-renders on Back/Forward + programmatic navigation. `setView` aliases the
   // imperative navigator so existing setView(viewId) call sites keep working —
-  // they just push a path now. `legacy`/`notFound` drive the URL-upgrade effect
-  // below; `params` carries route segments (e.g. /settlements/:id).
-  const { view, params, legacy, notFound } = useRoute();
+  // they just push a path now. `legacy` drives the URL-upgrade effect below;
+  // `params` carries route segments (e.g. /settlements/:id).
+  // THE PAGE NOT FOUND (NOT FOUND 1, unit (n1); the owner's word of 2026-12-16): an address the router has no page for
+  // keeps its address and is the view NOT_FOUND_VIEW to the whole shell (its page, its head, its painting; no place lit).
+  const route = useRoute();
+  const { params, legacy, notFound } = route;
+  const view = notFound ? NOT_FOUND_VIEW : route.view;
   const setView = navigate;
   // A11y: move focus to <main> on every view change so keyboard / screen-reader
   // users aren't stranded at the top of the DOM after navigating (WCAG 2.4.3).
@@ -142,6 +131,8 @@ export default function App() {
   // variables; it pins only where the full arrow shows (the bottom bar holds the edge below).
   const { footerRef } = useChromeInsets(!narrow);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  // A FAILED PAGE STANDS ON ABOUT'S GROUND (NOT FOUND 1, unit (n4) (i)): set while the route's boundary shows its sheet.
+  const [routeFailed, setRouteFailed] = useState(false);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
   // Auth-modal visibility lives on the store's uiSlice (restoration #16) so the
   // signup/unlock PricingMomentCard can open sign-in, not the buy-credits wall.
@@ -189,16 +180,13 @@ export default function App() {
   const editorMode = useStore(s => s.userPrefs?.editorMode);
 
   // ── Bare-root front door ──────────────────────────────────────────────────
-  // The bare root (settlementforge.com) canonicalizes for EVERYONE, but not to
-  // the same place: logged-out visitors go to /home (the marketing Welcome), and
-  // signed-in members go straight to /create (their workspace) — decision 7's
-  // member-redirect, so a returning member never lands on marketing. Deep links
-  // elsewhere are respected; only the bare root is rewritten. The guard waits for
-  // a stored session to restore so a member never flashes the landing first.
+  // THE BARE ROOT GOES TO /home FOR EVERYONE (NOT FOUND 1, unit (n3)), by the owner's word of 2026-12-16 at about
+  // 12:01 UTC: "Oh and can you make it do that [the site's bare address] redirects to /home". It replaces decision 7's
+  // member redirect, which sent a signed-in member to /create, and with it the wait for a stored session to restore,
+  // which existed only to choose between the two. Deep links elsewhere are respected; only the bare root is
+  // rewritten. The effect still re-runs on the auth signals, so the checkout return's deferral below lets go once its
+  // handler has consumed the query.
   useEffect(() => {
-    // No stored token at all ⇒ definitely logged out ⇒ route immediately (no wait,
-    // no landing-then-app flash). Otherwise wait for the saved session to restore.
-    if (hasStoredSession() && authLoading) return;
     try {
       // Defer the bare-root redirect while a Stripe checkout return is in flight.
       // The return URL is the bare origin '/?checkout=success&session_id=…', and
@@ -209,7 +197,7 @@ export default function App() {
       // params, after which a later run of this effect redirects normally.
       if (window.location.search.includes('checkout=')) return;
       if (window.location.pathname === '/' || window.location.pathname === '') {
-        replacePath(authTier === 'anon' ? '/home' : '/create');
+        replacePath('/home');
       }
     } catch { /* private mode → fall through to the default */ }
   }, [authLoading, authTier, view]);
@@ -292,22 +280,26 @@ export default function App() {
           // from the ?checkout=success URL alone). checkCheckoutResult() already
           // consumed the URL params, so a remount can never double-fire.
           stripeLib.trackCheckoutSuccess(result.product);
+          // STRICT J 1 (the chair's ruling of 05:36 UTC on 2026-12-16): a founder's chair is given, never bought, so no
+          // purchase lands on a founder's line and none is printed.
           const msg = result.product === 'premium'
-            ? 'Cartographer activated.'
+            ? 'You are on Cartographer.'
             : result.product === 'founder_lifetime'
-              ? 'Welcome aboard, Founder.'
+              ? null
               : 'Credits added.';
-          setCheckoutToast({ text: msg, persistent: false });
-          setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
+          if (msg) {
+            setCheckoutToast({ text: msg, persistent: false });
+            setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
+          }
         } else if (outcome.outcome === OUTCOME.PROCESSING) {
           const ref = (result.sessionId || '').slice(0, 12);
           setCheckoutToast({
-            text: `Payment received. Your purchase is still processing. Reload the page later${ref ? ` (ref ${ref})` : ''}.`,
+            text: `Payment received; the purchase is not confirmed yet. Reload later${ref ? ` (ref ${ref})` : ''}.`,
             persistent: true,
           });
         } else {
           setCheckoutToast({
-            text: 'We couldn’t confirm this purchase. If you were charged, contact support with your Stripe receipt.',
+            text: 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through “Feedback & support”.',
             persistent: true,
           });
         }
@@ -320,7 +312,7 @@ export default function App() {
         if (!cancelled && restorable?.settlement && !useStore.getState().settlement) {
           useStore.getState().setSettlement(restorable.settlement);
           navigate('generate', { replace: true });
-          setCheckoutToast({ text: 'Restored the dossier you were about to buy.', persistent: false });
+          setCheckoutToast({ text: 'The settlement you were about to buy is back.', persistent: false });
           setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 5000);
         }
       }
@@ -439,14 +431,14 @@ export default function App() {
   }, [view]);
 
   // ── Canonical-URL upgrade ──────────────────────────────────────────────────
-  // Silently rewrite legacy ?view= links and unknown paths to their canonical
-  // path (replaceState, no scroll). Non-view query params (gallery slug, flag
+  // Silently rewrite legacy ?view= links to their canonical path (replaceState,
+  // no scroll); an unknown path keeps its address as typed (NOT FOUND 1, unit (n1)). Non-view query params (gallery slug, flag
   // overrides) are preserved. The bare root ('/') is DELIBERATELY left to the
   // front-door effect above, which owns it — so which rewrite wins is not a
   // function of effect declaration order.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (!legacy && !notFound) return;
+    if (!legacy) return;
     const sp = new URLSearchParams(window.location.search);
     sp.delete('view');
     const preserved = sp.toString();
@@ -454,7 +446,7 @@ export default function App() {
     if (canonical !== window.location.pathname + window.location.search) {
       replacePath(canonical);
     }
-  }, [view, legacy, notFound]);
+  }, [view, legacy]);
 
   // ── Document head (title + description + canonical + OG + robots) ───────────
   // Per-route refinement over the static index.html defaults. Compendium keeps
@@ -473,7 +465,7 @@ export default function App() {
   // `viewToPath` is the router's own mapping, so no second notion of routing is
   // invented here; a directly-loaded route agrees from its very first render and
   // is never delayed.
-  const routeSettled = typeof location === 'undefined' || location.pathname.startsWith(viewToPath(view));
+  const routeSettled = typeof location === 'undefined' || notFound || location.pathname.startsWith(viewToPath(view));
 
   // ── Active-view background preload ─────────────────────────────────────────
   // The .page-bg painting is a fixed CSS background, so the browser only
@@ -592,7 +584,7 @@ export default function App() {
 
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
-  const pageBg = resolveViewBackground({ view: SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
+  const pageBg = resolveViewBackground({ view: routeFailed ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
 
   return (
     <>
@@ -779,24 +771,11 @@ export default function App() {
             kind="react.render.route"
             resetKeys={[view]}
             fallback={(error, retry) => (
-              <div
-                role="alert"
-                style={{ margin: SP.md, padding: `${SP.xs}px ${SP.md}px`, borderLeft: '2px solid var(--oc-rubric)', color: 'var(--oc-rubric)', fontSize: FS.sm, fontFamily: sans }}
-              >
+              // THE SHEET OF A PAGE THAT FAILED (NOT FOUND 1, unit (n4) (i)): the reading sheet below the header strip, its
+              // gold Reload and its sepia Try again (components/PageFailed.jsx); each press and the tab's title as before.
+              <PageFailed onRetry={retry} onShown={setRouteFailed}>
                 <RouteErrorTitle view={view} />
-                <div style={{ fontWeight: 700, marginBottom: SP.xs }}>{ROUTE_ERROR_HEADING}.</div>
-                <div style={{ marginBottom: SP.sm, color: swatch.mutedBrown }}>
-                  Reload the page, or try again.
-                </div>
-                <div style={{ display: 'flex', gap: SP.sm }}>
-                  <Button variant="danger" size="sm" onClick={() => window.location.reload()} style={{ minHeight: 44 }}>
-                    Reload
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={retry} style={{ minHeight: 44 }}>
-                    Try again
-                  </Button>
-                </div>
-              </div>
+              </PageFailed>
             )}
           >
             <Suspense fallback={<Loading />}>

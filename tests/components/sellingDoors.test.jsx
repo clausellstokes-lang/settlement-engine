@@ -86,7 +86,7 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
     cleanup();
     render(<Plan simulationVariant />);
     expect(markedLines()).toEqual([
-      'Forge a settlement, then run the region for years.',
+      'For a DM running a region for years.',
       'Wars that resolve themselves: sieges, coalitions, conquest',
       'The living pantheon: deities contest converts and rise',
       'A chronicle that writes itself',
@@ -193,7 +193,8 @@ describe("row 34 — the visitor's teaser (AnonTierTeaser.jsx)", () => {
 });
 
 describe('row 30 — the save meter (SaveQuotaMeter.jsx)', () => {
-  test('either door closed: the simulation pitch is withheld; the meter, its words and Upgrade stay', () => {
+  // RE-AIMED (CURES LOOK B 3, unit (61)): the meter and its words stay; Upgrade, before launch, is not drawn at all.
+  test('either door closed: the simulation pitch is withheld; the meter and its words stay; no Upgrade before launch', () => {
     for (const open of [null, [DOOR.REALM], [DOOR.CUSTOM_CONTENT]]) {
       H.open = open;
       const onUpgrade = vi.fn();
@@ -202,7 +203,7 @@ describe('row 30 — the save meter (SaveQuotaMeter.jsx)', () => {
       expect(screen.queryByText(PREMIUM_PITCH)).toBeNull();
       expect(screen.getByTestId('quota-bar')).toBeTruthy();
       expect(screen.getByTestId('quota-label').textContent).toMatch(/No room for more saved settlements/);
-      expect(screen.getByRole('button', { name: /Upgrade/ })).toBeTruthy();
+      expect(screen.queryByRole('button', { name: /Upgrade/ })).toBeNull();
       cleanup();
     }
   });

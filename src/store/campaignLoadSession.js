@@ -10,7 +10,7 @@ import {
 } from './campaignSliceShared.js';
 
 export const CAMPAIGN_ADMISSION_ERROR_CODE = 'campaign_admission_unavailable';
-export const CAMPAIGN_ADMISSION_ERROR_MESSAGE = 'Your campaigns could not be loaded. Press Retry.';
+export const CAMPAIGN_ADMISSION_ERROR_MESSAGE = 'Your campaigns could not be loaded. Check your connection, then try again.';
 
 const loadCampaignHydration = () => import('./campaignHydration.js');
 

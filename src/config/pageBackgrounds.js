@@ -99,6 +99,7 @@ export const PAGE_BACKGROUNDS = Object.freeze({
   'about-what-this-is': 'about',
   'about-guide':      'about',
   howto:              'about',      // retired pre-split About page (redirects)
+  'not-found':        'about',      // the page not found stands on About's painting (NOT FOUND 1, unit (n1))
   gallery:            'gallery',
   pricing:            'pricing',
   account:            'account',
@@ -135,6 +136,7 @@ export const CLEAN_VIEWS = Object.freeze(new Set([
   'about-what-this-is',  // About — What this Is
   'about-guide',         // About — Practical Guide
   'howto',        // retired pre-split About page (one pre-redirect frame)
+  'not-found',    // the page not found, on About's painting (NOT FOUND 1, unit (n1))
   'terms',        // legal — flat reading surfaces
   'privacy',
   'refunds',
@@ -159,6 +161,7 @@ export const SCRIM_PROFILES = Object.freeze({
   'about-what-this-is': 'calm',   // about.jpg — light calm region
   'about-guide':        'calm',
   howto:       'calm',   // about.jpg       — light calm region
+  'not-found': 'calm',   // about.jpg, as About (NOT FOUND 1, unit (n1))
   terms:       'calm',   // legal pages share the About painting family
   privacy:     'calm',
   refunds:     'calm',
@@ -200,7 +203,12 @@ export const VIEW_GROUNDS = Object.freeze({
   'verify-email': Object.freeze({ wash: 'signin', width: 'reading' }),
   'confirm-email': Object.freeze({ wash: 'signin', width: 'reading' }),
   'first-hundred': Object.freeze({ wash: 'first-hundred', width: 'reading' }),
+  // The Founders' Hall (CURES LOOK B 3, unit (60), the owner's word "The founders hall needs to be redesigned"): on the
+  // house's paper over its painting, as its sister roll stands, under that roll's outline (no new outline generated).
+  founders: Object.freeze({ wash: 'first-hundred', width: 'reading' }),
   'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }),
+  // The page not found (NOT FOUND 1, unit (n1)): About's paper outline at the reading width.
+  'not-found': Object.freeze({ wash: 'about', width: 'reading' }),
   roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }),
   'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }),
   // Create's pages, BY THEIR PAGES (site-ground STATE, "HOW A VIEW LISTS ITS PAGES" item 7): the two forms, `basic`
@@ -236,6 +244,14 @@ export const VIEW_GROUNDS = Object.freeze({
     list: Object.freeze({ wash: 'gallery', width: 'working' }),
     hub: Object.freeze({ wash: 'gallery', width: 'working' }),
     frame: DOSSIER,
+  }) }),
+  // CURES LOOK B 3, units (57) and (58): the purchase's result page (every state it has) and the DM screen with no
+  // settlement open stand on the house's reading sheet. Each borrows an outline the list already holds (no new outline
+  // generated): the purchase Create's, whose painting it shows; the screen the Library's, where its one line sends the
+  // reader. The screen with a settlement open (`settlement`) keeps today's ground.
+  'dossier-success': Object.freeze({ wash: 'create', width: 'reading' }),
+  screen: Object.freeze({ pages: Object.freeze({
+    empty: Object.freeze({ wash: 'library', width: 'reading' }),
   }) }),
 });
 
@@ -336,6 +352,7 @@ export function resolveViewBackground(
  *   generate:   `settlement` (a settlement in the store: the wait and a made settlement); `basic`, `advanced` (the
  *               mode's form); `first` (no mode: the first screen). A mode the UI cannot reach (`custom`) names no page.
  *   settlements: `settlement` (params.id: a saved settlement's page); `list` (the Library's shelf).
+ *   screen:     `settlement` (a settlement in the store: the DM screen's tools); `empty` (no settlement open).
  * @param {{ view?: string, params?: object|null, search?: string, wizardMode?: string|null, settlement?: any }} args
  * @returns {string|null}
  */
@@ -355,6 +372,7 @@ export function viewPage({ view, params = null, search = '', wizardMode = null, 
     if (p.section) return p.section === 'custom' ? 'custom' : 'section';
     return p.entry ? 'entry' : 'hub';
   }
+  if (view === 'screen') return settlement ? 'settlement' : 'empty';
   return null;
 }
 

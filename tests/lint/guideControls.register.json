@@ -1,15 +1,4 @@
 {
-  "note": "THE GUIDE'S CONTROLS REGISTER (tests/lint/guideControls.guard.test.js; STRICT I 1, 2026-12-16; T-49 point 3 (j), point 10 (g)): shrink-only and empty at the join. Each row is a word the Guide names that another lane prints and this tree does not yet, with that lane. A row leaves when its lane joins and the word stands in its file.",
-  "rows": [
-    { "word": "Trade route", "file": "src/components/ConfigurationPanel.jsx", "lane": "lane/strict-c-2026-12-16" },
-    { "word": "Forge a settlement", "file": "src/components/GenerateWizard.jsx", "lane": "lane/strict-c-2026-12-16" },
-    { "word": "Nearby resources", "file": "src/components/ConfigurationPanel.jsx", "lane": "lane/strict-c-2026-12-16" },
-    { "word": "Settlement stress", "file": "src/components/ConfigurationPanel.jsx", "lane": "lane/strict-c-2026-12-16" },
-    { "word": "Size and region", "file": "src/components/CompendiumPanel.jsx", "lane": "lane/strict-e-2026-12-16" },
-    { "word": "Magic and religion", "file": "src/components/CompendiumPanel.jsx", "lane": "lane/strict-e-2026-12-16" },
-    { "word": "Living world", "file": "src/components/CompendiumPanel.jsx", "lane": "lane/strict-e-2026-12-16" },
-    { "word": "Stress and stability", "file": "src/components/CompendiumPanel.jsx", "lane": "lane/strict-e-2026-12-16" },
-    { "word": "Neighbors", "file": "src/components/CompendiumPanel.jsx", "lane": "lane/strict-e-2026-12-16" },
-    { "word": "Custom content", "file": "src/components/CompendiumPanel.jsx", "lane": "lane/strict-e-2026-12-16" }
-  ]
+  "note": "THE GUIDE'S CONTROLS REGISTER (tests/lint/guideControls.guard.test.js; STRICT I 1, 2026-12-16; T-49 point 3 (j), point 10 (g)): shrink-only and empty at the join. Each row is a word the Guide names that another lane prints and this tree does not yet, with that lane. A row leaves when its lane joins and the word stands in its file. EMPTY since the seventh merge (828f1782): every word it held is printed by its file.",
+  "rows": []
 }

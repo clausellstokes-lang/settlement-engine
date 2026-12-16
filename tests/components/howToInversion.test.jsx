@@ -29,7 +29,7 @@ function expandHandbook(container) {
 }
 
 const STEPS_ANCHOR = 'Forge your first settlement';
-const FIRST_STEP = 'and choose';
+const FIRST_STEP = 'and press'; // STRICT I 1, the chair's order of 09:30 UTC: the signed-out first step
 // The About-Pricing reconciliation hoisted the living-world thesis ("It generates
 // a town in seconds, then it runs the region for years.") into the single
 // PageHeader subtitle, so that sentence now renders ABOVE the steps. The concept

@@ -22,7 +22,6 @@
  */
 
 import Button from '../primitives/Button.jsx';
-import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { GOLD, GOLD_BG, INK, BODY, GOLD_TXT, FS, sans, swatch } from '../theme.js';
 import { getTierDisplayName } from '../../config/pricing.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
@@ -58,8 +57,8 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
   const mobile = useIsMobile();
   const isPremium = tier === 'premium' || max === Infinity;
   const isAnon = tier === 'anon';
-  // Pre-launch lockout (lib/launchGate.js): Upgrade is a purchase control, so it
-  // renders disabled and wears the pill until purchases open. Sign in stays live.
+  // Pre-launch lockout (lib/launchGate.js): Upgrade is a purchase control; until purchases open it is not shown
+  // (CURES LOOK B 3, unit (61)).
   const purchasesAreOpen = purchasesOpen();
   // The pitch sells the Realm (advance time) and custom content (your own gods): it is
   // WITHHELD while either door is closed. The meter, its quota words and Upgrade stay:
@@ -151,10 +150,14 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
           }}>
             {PREMIUM_PITCH}
           </span>}
-          <Button variant="gold" size="sm" disabled={!purchasesAreOpen} onClick={() => onUpgrade?.()} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
-            Upgrade
-            {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-          </Button>
+          {/* NOT SHOWN BEFORE LAUNCH (CURES LOOK B 3, unit (61); the chair's order of 11:18 UTC on 2026-12-16): while purchases
+              are closed the Upgrade wore the launch skin and its "Available at launch" mark; it is not drawn then. The room
+              line and its bar above stay. Once purchases open it stands as before. */}
+          {purchasesAreOpen && (
+            <Button variant="gold" size="sm" onClick={() => onUpgrade?.()}>
+              Upgrade
+            </Button>
+          )}
         </div>
       ) : null}
     </div>

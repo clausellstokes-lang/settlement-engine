@@ -157,11 +157,23 @@ async function boot(through) {
   await q("update public.profiles set tier = 'premium' where id = $1", [OWNER]); // four saves and a map
   // the hosted default privileges grant a signed-in user the table; row level security decides the rows (the replay grants none)
   await q('grant select on public.settlements to authenticated');
+  // 222 (one way at a time): each row is stored shared in the Gallery (or not shared); a row with a players' link moves to
+  // that link for each read of the link road and back after it (onLink), so every road reads the same stored town.
+  const linked = new Map();
   for (const [id, slug, data, state, shareDm, link] of ROWS) {
     await q(`insert into public.settlements(id, user_id, name, tier, data, campaign_state, is_public, public_slug, gallery_share_dm, unlisted_slug, visibility)
-      values ($1, $2, $3, 'town', $4::jsonb, $5::jsonb, $6::text is not null, $6, $7, $8, case when $8::text is null then 'public' else 'unlisted' end)`,
-    [id, OWNER, data.name || 'T', JSON.stringify(data), state === null ? null : JSON.stringify(state), slug, shareDm, link]);
+      values ($1, $2, $3, 'town', $4::jsonb, $5::jsonb, $6::text is not null, $6, $7, null, 'public')`,
+    [id, OWNER, data.name || 'T', JSON.stringify(data), state === null ? null : JSON.stringify(state), slug, shareDm]);
+    if (link) linked.set(link, { id, listed: slug !== null });
   }
+  const onLink = async (slug, fn) => {
+    const row = linked.get(slug);
+    if (!row) return fn();
+    await q(`update public.settlements set is_public = false, unlisted_slug = $2, visibility = 'unlisted' where id = $1`, [row.id, slug]);
+    try { return await fn(); } finally {
+      await q(`update public.settlements set unlisted_slug = null, visibility = 'public', is_public = $2 where id = $1`, [row.id, row.listed]);
+    }
+  };
   await q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
     values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, 'lm-map')`, [OWNER, JSON.stringify({ campaign: { settlementIds: MEMBERS } })]);
   const as = async (role, uid, fn) => {
@@ -173,8 +185,8 @@ async function boot(through) {
   const dossier = (slug) => anon(async () => (await q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
   const map = () => anon(async () => (await q("select public.get_gallery_map('lm-map') as out"))[0].out);
   const member = async (id) => (await map()).members.find((m) => m.old_id === id);
-  const link = (slug) => anon(async () => (await q('select public.get_unlisted_dossier($1) as d', [slug]))[0].d);
-  return { db, q, as, anon, dossier, map, member, link };
+  const link = (slug) => onLink(slug, () => anon(async () => (await q('select public.get_unlisted_dossier($1) as d', [slug]))[0].d));
+  return { db, q, as, anon, dossier, map, member, link, onLink };
 }
 
 /** A served answer less what each boot mints at its own insert: the two times and the author's minted name. */
@@ -247,7 +259,7 @@ describe('216 on the whole chain', () => {
       const served = await w.link('lm-hidden-link');
       expect(Object.keys(served).sort()).toEqual(['author_name', 'dossier', 'gallery_member_overrides', 'gallery_share_dm', 'id', 'is_owner', 'live', 'name', 'slug', 'tier', 'unlisted']);
       expectPresentThenAbsent(JSON.stringify(HID_LOG), JSON.stringify(served), HIDDEN[0]);
-      const v = await w.anon(async () => (await w.q("select public.get_unlisted_dossier_version('lm-hidden-link') as v"))[0].v);
+      const v = await w.onLink('lm-hidden-link', () => w.anon(async () => (await w.q("select public.get_unlisted_dossier_version('lm-hidden-link') as v"))[0].v));
       expect(v).toBeNull(); // the switch is off: one opaque value or null, never text
       const cols = (await w.q("select pg_get_function_result('public.import_gallery_dossier(text)'::regprocedure) as r"))[0].r;
       expect(cols).toBe('TABLE(id uuid, name text, tier text, data jsonb)');

@@ -152,7 +152,7 @@ export default function AuthPanel({
     try {
       const result = await authOAuth(provider);
       if (result?.mock) {
-        setMessage(`OAuth (${provider}) is mocked in local mode. No real sign-in occurred.`);
+        setMessage(`Sign-in with ${provider} is off here.`);
       }
       // Real mode: Supabase has navigated away; nothing more to do.
     } catch (e) {
@@ -239,7 +239,7 @@ export default function AuthPanel({
         </Alert>
         <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.xs }, 'sg-signin-ways')}>
           <PlainButton full onClick={handleMagicLink} disabled={loading}>
-            {loading ? t('auth.button.working') : t('auth.button.resend')}
+            {loading ? t('auth.button.sending') : t('auth.button.resend')}
           </PlainButton>
           <PlainButton full onClick={() => { setMagicSent(false); setError(null); }}>
             {t('auth.button.differentEmail')}

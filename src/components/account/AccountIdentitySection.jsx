@@ -208,7 +208,7 @@ export default function AccountIdentitySection() {
       <FieldLabel>Profile image</FieldLabel>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.lg, flexWrap: 'wrap' }}>
-        {/* one square initial tile on the Account, the profile's own (AccountProfileSection.jsx). */}
+        {/* one initial circle on the Account, the profile's own (AccountProfileSection.jsx). */}
         <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
           <Button
             variant="ghost" size="sm"
@@ -239,7 +239,7 @@ export default function AccountIdentitySection() {
 
       {!avatarUrl && (
         <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans }}>
-          Without an image you keep your initial.
+          Without an image, your initial shows.
         </span>
       )}
 
@@ -253,7 +253,7 @@ export default function AccountIdentitySection() {
 
       {/* ID7 (ruled by message): the switch and its sentence are cut; the column and every stored value stay. */}
       <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans, marginTop: SP.xs }}>
-        Your public name appears on what you publish to the Gallery. Your image is shown only on this page.
+        Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.
       </span>
     </div>
   );

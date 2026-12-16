@@ -132,7 +132,7 @@ describe('/verify-email stands on the grammar, each phase (red before its rebuil
     // [the phase, the auth state that draws it, the words that anchor it]
     ['confirming', { loading: true, tier: 'anon', user: null }, 'Confirming your email…'],
     ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Email confirmed.'],
-    ['expired', { loading: false, tier: 'anon', user: null }, 'This confirmation link is invalid or has expired.'],
+    ['expired', { loading: false, tier: 'anon', user: null }, 'This link did not confirm your email. It may have expired or already been used.'],
   ];
   const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
 
@@ -172,10 +172,10 @@ describe('/verify-email stands on the grammar, each phase (red before its rebuil
 describe('/confirm-email stands on the grammar, each phase (red before its rebuild, green after)', () => {
   const PHASES = [
     // [the phase, the auth state that draws it, its h1, the words that anchor it]
-    ['confirming', { loading: true, tier: 'anon', user: null }, 'Confirm your email', 'Confirming…'],
+    ['confirming', { loading: true, tier: 'anon', user: null }, 'Confirm your email', 'Confirming your email…'],
     ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Email confirmed',
       'Email confirmed. You can close this tab.'],
-    ['failed', { loading: false, tier: 'anon', user: null }, 'Confirm your email', 'We could not confirm this link.'],
+    ['failed', { loading: false, tier: 'anon', user: null }, 'Confirm your email', 'This link did not confirm your email. It may have expired or already been used.'],
   ];
   const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
 

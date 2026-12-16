@@ -27,7 +27,7 @@ describe('AccountTickets — unconfigured (null supabase)', () => {
     fireEvent.change(screen.getByLabelText(/describe your issue/i), { target: { value: 'There' } });
     fireEvent.click(screen.getByRole('button', { name: /create ticket/i }));
 
-    await screen.findByText(/unavailable in this environment/i);
+    await screen.findByText('Support tickets cannot be opened here.');
     // The raw null-deref message must NOT reach the banner.
     expect(screen.queryByText(/Cannot read properties of null/i)).toBeNull();
   });

@@ -18,7 +18,8 @@
  *   2. Exact path match (/create, /settlements, …).
  *   3. Param path match (/settlements/:id).
  *   4. Root "/" → default view (/create).
- *   5. Unknown path → default view, notFound:true (hook rewrites to /create).
+ *   5. Unknown path → default view, notFound:true. App keeps the address as typed and shows the page not found
+ *      (NOT_FOUND_VIEW below; NOT FOUND 1, unit (n1), the owner's word of 2026-12-16).
  */
 
 import {
@@ -28,6 +29,14 @@ import { COMPENDIUM_SECTION_SLUGS } from './compendiumSections.js';
 
 const SITE_NAME = 'SettlementForge';
 const DEFAULT_VIEW = 'generate';
+
+/**
+ * THE PAGE NOT FOUND (NOT FOUND 1, unit (n1); the owner's word of 2026-12-16). Not a route: no address names it, so it is
+ * in no table the sitemap or the prerender reads. App shows it in place of the default view whenever resolveLocation
+ * says `notFound`, and keeps the address as typed. Its title is the page's own heading, "Page not found".
+ */
+export const NOT_FOUND_VIEW = 'not-found';
+const NOT_FOUND_TITLE = 'Page not found';
 
 // ── The canonical table ─────────────────────────────────────────────────────
 // `view`  — internal id used by App's render switch + nav arrays.
@@ -44,8 +53,8 @@ const DEFAULT_VIEW = 'generate';
 export const ROUTES = Object.freeze([
   { view: 'generate',              path: '/create',                title: 'Forge a settlement',            nav: { label: 'Create',     order: 20 } },
   // The Welcome front door: a hero over the same generation flow as /create.
-  // A bare root visit ('/') canonicalizes here for logged-out visitors (the
-  // marketing CTAs); signed-in members are sent to /create — via App's front-door
+  // A bare root visit ('/') canonicalizes here for everyone, signed in or not (NOT
+  // FOUND 1, unit (n3), the owner's word of 2026-12-16), via App's front-door
   // effect (it rewrites only '/', not deep links).
   //
   // NO `nav` BLOCK: OWNER DIRECTIVE, 2026-08-03 (lane FL), and still true of the
@@ -396,6 +405,7 @@ export function resolveLocation(location) {
  * does the landing, whose title is the site's name alone (X-3 4 (a) (iii), 2026-12-15).
  */
 export function titleForView(view) {
+  if (view === NOT_FOUND_VIEW) return `${NOT_FOUND_TITLE} · ${SITE_NAME}`;
   const r = VIEW_TO_ROUTE[view];
   if (!r || r.title === SITE_NAME) return SITE_NAME;
   return `${r.title} · ${SITE_NAME}`;
@@ -457,6 +467,9 @@ export function allowsFloatingFeedback(view) {
  *   - covenant  → the retired Portability Covenant; the Privacy page states export
  *                 and deletion (RULED-4 1.2).
  *   - bounty    → the retired Contradiction Bounty; About's close carries its line.
+ *   - screen    → the DM Screen is HIDDEN FOR RELEASE (CURES LOOK B 3, unit (63); the chair's ruling of 11:18 UTC on
+ *                 2026-12-16 on the owner's question, his to strike): its address leads to the Library, where its one
+ *                 line sent the reader. Its route entry and its code stay, so lifting this line restores it.
  *
  * @param {string} view              the resolved view id
  * @param {string} [search]          the current location.search (for `howto`)
@@ -470,6 +483,7 @@ export function redirectForView(view, search = '') {
   if (view.startsWith('compare')) return destinationForLegacyTab('compare');
   if (view === 'covenant') return { view: 'privacy', hash: '' };
   if (view === 'bounty') return { view: ABOUT_WHAT_VIEW, hash: '' };
+  if (view === 'screen') return { view: 'settlements', hash: '' };
   return null;
 }
 

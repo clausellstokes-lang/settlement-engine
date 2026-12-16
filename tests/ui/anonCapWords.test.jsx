@@ -4,7 +4,7 @@
  * words of 11:05 UTC on 2026-12-16, shown to the owner old beside new).
  * (w10) The teaser beneath the cap's block is headed "Plans" (it shows a paid plan too) and carries no button: "Create account"
  * above is the action and the unlock sentence's "Sign in" the link. Its tiers, prices and lines stand as before.
- * (w11) The draft's refusal at the day's limit says "That’s all for today. Sign in to keep forging and to reach {sizes}.", its
+ * (w11) The draft's refusal at the day's limit says "That’s all for today. Sign in with a free account to keep forging and to reach {sizes}.", its
  * rubric unchanged.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -27,7 +27,7 @@ describe('the teaser beneath the cap (w10)', () => {
 
 describe('the draft\'s refusal at the day\'s limit (w11)', () => {
   it('says the new words, its rubric unchanged', () => {
-    expect(en.refusals.dailyCap.body).toBe('That’s all for today. Sign in to keep forging and to reach {sizes}.');
+    expect(en.refusals.dailyCap.body).toBe('That’s all for today. Sign in with a free account to keep forging and to reach {sizes}.');
     expect(en.refusals.dailyCap.rubric).toBe('Free settlements');
   });
 });

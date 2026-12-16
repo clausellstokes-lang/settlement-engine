@@ -147,6 +147,36 @@ green, its register unchanged.
   them (the campaign's rules dialog). Row 174: the operations' labels print in the Surveyor's cards (unit K's surface).
 - Row 157 and row 164 WERE UNTRUE and now say what is true (the chain's collapse; a neutral neighbor's rare power).
 
+### PHASE A of the chair's unit of 10:09 UTC (the Compendium against the merged site): TABLE part 7, rows 179 to 194
+Read on `828f1782`; no source changed. PHASE B waits for the chair's word: build rows 182, 186 to 189, 191 and 192 at
+their sources, regenerate, run the catalogue's tests by name; then the close line.
+
+### PHASE B of part 7, BUILT on the chair's word of 10:15 UTC
+Rows 182, 186 to 189, 191, 192 as drafted, and the three labels the chair made this seat's: "Import a Gallery
+settlement", "Clear a neighbor", "Named travelers on the roads" (sources `src/store/operationRegistry.js` :130, :458,
+`scripts/generate-compendium-data.mjs` :121, and the files rows 186 to 192 name); the catalogue regenerated; the sitemap
+unchanged (no address moved). "a gallery-imported entry" kept, as ruled. PINS MOVED: `tests/ui/compendiumEntryCensus.base.json`,
+the three entries' names (old "Named travellers on the roads", "Import a gallery settlement", "Clear a neighbour"; new as
+above); no other pin read these lines; no ceiling moved. THE FLAG, RULED at 10:28 UTC and BUILT: the power's rename
+description, "any neighbouring settlement" to "any neighboring settlement" (`operationRegistry.js`); no pin read it.
+TESTS by name, 122 files (the catalogue's readers, the Surveyor's tests, the app-voice walker): every red is a base
+red; four files red on the lane's tip before this change and not mine, TO FIX AFTERWARDS:
+`tests/components/createFirstScreen.guards.test.jsx` (12), `tests/components/surveyorInterpretApplyPanel.test.jsx` (1,
+its reproducibility line), `tests/ui/createModeAsksBeforeDiscard.test.jsx` (1), `tests/ui/wizardBackOrigin.test.jsx` (1).
+
+### The chair's rulings of 10:28 UTC
+Part 7's build ACCEPTED at `e572cc43` for the ninth merge. Rows 169 and 170 STAY (each name one of a set). Row 174: part 8
+of the table first (old beside new, where each line prints, the pins), pushed alone; BUILD ONLY AFTER THE CHAIR RULES IT.
+PART 8 WRITTEN (rows 195 to 209) and pushed at `0376a7ca`; RULED at 10:37 UTC (197 "Keep an older campaign's custom
+content"; 201 without the save's clause; the rest as drafted) and BUILT in `src/store/operationRegistry.js`, the
+catalogue regenerated, the sitemap unchanged. PINS MOVED: the entry census's five names, old beside new as part 8 has
+them (197 with the ruled word). FOUND AND MOVED WITH THE LABELS, each proved, FOR THE CHAIR'S READING (the chair named
+only the census): `compendiumGrammar` Operations search "settlement" 38 to 39 (row 199's label holds "settlement"); A
+to Z "trade" 41 to 42 (row 199's label leaves P for S, which holds "Set trade-good choices"); A to Z "the" 111 to 109
+(P, now Plague of Beasts and Patron, holds no "the" and hides whole, minus 3; S gains one). No ceiling. TESTS by name
+(36 files: the 22 that read the registry, the Surveyor's, the catalogue's readers, the app-voice walker): green but
+`surveyorInterpretApplyPanel` (1) and `crisisTripleSync` (1), both red on the lane's tip before (listed).
+
 ## RESUME PLAN (for a successor on another account; E 2's, current at each push)
 1. `git fetch origin lane/strict-e-2026-12-16` and stand at its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the
    start file, START-STRICT-PASS, E 2's seating message (`seats/` beside COMMON-TWENTY-FIRST), and the chair's file X-7
@@ -157,5 +187,5 @@ green, its register unchanged.
    compendium/(catalogData|bandLadders|CatalogTabs|CatalogHubs)|operationRegistry|CompendiumPanel" tests`) and
    `tests/lint/appVoice.walker.test.js`; only the reds listed above may stay red; `npm run check:tail` once; push by
    the explicit refspec; one close line to the chair.
-3. If it is pushed (E 2 closed with "STRICT E 2 BUILT <sha>"): read the chair's file for a ruling on rows 169, 170, 174 and on the stale operation's pins; build
+3. PHASE B (part 7): BUILT (above). 4. Otherwise read the chair's file for a ruling on rows 169, 170, 174 and on the stale operation's pins; build
    only what a ruling orders.

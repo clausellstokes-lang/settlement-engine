@@ -1,8 +1,8 @@
 /*
  * gallery/galleryVisit.css: THE VISITOR'S PAGE OF A GALLERY SETTLEMENT (GALLERY VISITOR 1; the owner's words of 2026-12-15 and
  * the twenty-first chair's X-4 point 2 (i) to (k), refined in X-5 point 2 (a) and (b)). The settlement's picture is the page's
- * ground, a clear band of it above the dark bar and a veil of the paper under the dossier; under the dossier, after a gap of the
- * ground, one sheet holds "From the maker" and the comments, straight on the paper.
+ * ground, a clear band of it above the dark bar and a veil of the paper under the dossier; the maker's description, the comments
+ * and the maker's other settlements are the dossier's last tab, "Community" (unit (53)).
  */
 
 .gv-page { position: relative; isolation: isolate; min-height: 100vh; }
@@ -33,19 +33,22 @@
    above the dark bar, so the bar begins where a settlement's page begins its own, in main's own room (about 74 px under the header
    strip's foot at 1440 by 900): the band of the picture above the paper is that room. */
 
-/* THE LOWER SHEET (unit (50), the chair's order of 07:12 UTC on 2026-12-16; V1 and (46) before it): it stands in the column the
-   box stands beside, after the tab's page, INSIDE the dossier's card, so its ground is the card's own paper, whose sides and foot
-   dissolve into the picture as the settlement's do: no edge, no box, no band of another tint of its own. Parted from the tab's
-   page by room alone, no line. Where the dossier cannot draw (no settlement) it stands in the page's body on the page's paper. */
-.gv-sheet {
-  margin-top: 4rem; padding: 0 0 1rem;
-  background: transparent; color: var(--oc-ink-body, #4A3B22);
-  display: grid; gap: 1.25rem;
-}
-.gv-sheet__title { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.5rem; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
-.gv-sheet__words { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; }
-.gv-sheet__quiet { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--oc-ink-secondary, #6B5340); }
-.gv-sheet__rule { border: 0; border-top: 1px solid var(--oc-ink-hairline, #C8B89A); margin: 0.5rem 0; }
+/* THE COMMUNITY TAB'S PAGES (unit (53), the chair's order of 08:11 UTC on 2026-12-16): each stands in the dossier's own column as
+   every tab's page does, straight on the card's paper, its words on the column's text edge. */
+.gv-community { display: grid; gap: 1.25rem; padding-bottom: 2rem; }
+.gv-community__words { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; }
+.gv-community__quiet { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-ink-secondary, #6B5340); }
+.gv-community [data-lk-mark] { scroll-margin-top: 6rem; }
+/* the bar's "N comments" brings the index of tabs to the window's head, below the site's header */
+.gv-page .lk-tabs { scroll-margin-top: 6rem; }
+/* (55) THE MAKER'S DESCRIPTION IN THE LIBRARY: the share panel's own editor, its Save a quiet word press under it */
+.gv-maker-desc__save { display: flex; justify-content: flex-end; }
+
+/* "From the maker": the Gallery's own cards, two across at the desk, one at a phone */
+.gv-community .sg.gv-cards { padding: 0; background: transparent; }
+.gv-community .gv-cards .sg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-7); }
+@media (max-width: 900px) { .gv-community .gv-cards .sg-cards { grid-template-columns: 1fr; gap: var(--space-7); } }
+.gv-community .gv-more { margin: 0; display: flex; justify-content: center; }
 
 /* THE COMMENTS, STRAIGHT ON THE PAPER: no box round the list or a comment; a hairline between two comments. */
 .gv-comments { display: grid; gap: 0.9rem; scroll-margin-top: 6rem; }
@@ -80,7 +83,74 @@
 .gv-comment__vote--on .lk-act__words { color: var(--color-gold-500); opacity: 1; }
 .gv-comment__vote--on .lk-act__state { font-weight: 800; }
 
+/* REPLIES, @NAMES, THE ORDER, THE PIN AND THE PAGES (COMMUNITY REPLIES 1, R2; the chair's ruling of 08:35 UTC on 2026-12-16, (a)
+   to (e), and its orders of 09:25 to 10:44 UTC). Like, Reply and the maker's Pin under the words, at the comment's foot; on a phone
+   Report and Delete follow them there. The vote keeps its first place in the foot. */
+.gv-comment__foot { flex-wrap: wrap; align-items: baseline; gap: 0 1rem; }
+.gv-comment__foot .gv-comment__vote { margin-right: 0; }
+.gv-comment__foot > .lk-act .lk-act__press, .gv-comment__foot .gv-comment__acts .lk-act__press { font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+@media (max-width: 600px) { .gv-comment__foot .lk-act__press { padding-block: calc((44px - 1.35em) / 2); } }
+.gv-comment__foot .gv-comment__acts { margin-left: 0; }
+/* (a) ONE LEVEL: a comment's replies indented under it by a thin ink rule */
+.gv-comment__replies { list-style: none; margin: 0.4rem 0 0; padding: 0 0 0 1rem; border-left: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.gv-comment--reply { padding: 0.6rem 0; }
+.gv-comment__more { padding: 0.3rem 0 0; }
+.gv-comments__more { padding-top: 0.3rem; }
+.gv-comment__more .lk-act__press, .gv-comments__more .lk-act__press { font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+.gv-comments__write--reply { margin-top: 0.6rem; }
+/* (c) THE MAKER'S MARK: a small gold uppercase word beside the maker's name */
+.gv-comment__maker { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--color-gold-500); }
+/* THE PIN: "Pinned" (and a pinned reply's "Reply to {name}") above the comment, in the quiet ink */
+.gv-comment__pinned { display: flex; gap: 0.6rem; margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.8rem; font-weight: 800;
+  color: var(--oc-ink-secondary, #6B5340); }
+.gv-comment__answering { font-weight: 600; }
+.gv-comments__order { display: inline-flex; gap: 0.8rem; }
+.gv-comments__order [aria-pressed="true"] .lk-act__words { font-weight: 900; color: var(--oc-ink-deepest, #1B1408); }
+/* (b) THE @ LIST: names alone, on the paper under the line; the name under the keyboard in the kit's black blot */
+.gv-mention-host { position: relative; }
+.gv-mention { position: absolute; left: 0; top: 100%; z-index: 6; display: grid; min-width: 12rem; padding: 0.3rem;
+  background: var(--oc-page-ground, #fbf5e6); border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.gv-mention__name { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body, #4A3B22);
+  cursor: pointer; }
+/* (c3, the chair's order of 11:24 UTC): the chosen name in the kit's black blot exactly as the chosen sub tab draws it
+   (organicDevices.css `.lk-tabs__sub.is-on`): a plain box of the chosen ink until masks apply, then the same tight outline. */
+.gv-mention__name--on { font-weight: 700; color: var(--oc-btn-blotchosenink); background-color: var(--oc-btn-blotchosen); }
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    .gv-mention__name--on { position: relative; isolation: isolate; background-color: transparent; }
+    .gv-mention__name--on::before {
+      content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--oc-btn-blotchosen);
+      inset: 0 calc(0px - var(--blot-tight-rx, 0px));
+      -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+    }
+  }
+}
+@media (forced-colors: active) { .gv-mention__name--on { outline: 1px solid CanvasText; } }
+
 /* "READERS SAY" (unit (48), the chair's message of 06:36 UTC on 2026-12-16): the comments' head form above them; its one line of
    the top three picks at the 14 px floor in the body's ink; "Add yours" unfolds the six phrases under it, wrapping. */
 .gv-readers__line { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
 .gv-readers__picks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* (56) A SETTLEMENT THAT DOES NOT OPEN: the paper sheet on the Gallery's own painting, its height by its text; its title and the
+   two presses, the same on every road. */
+.sg.gv-gone { min-height: 0; }
+/* THE SITE'S PAPER (the chair's ruling of 13:05 UTC, choice 53 struck): the paper in the page tone, opaque over the sheet's box and
+   dissolving through the Gallery's own generated outline (styles/wash/wash-gallery.css :: --wash-mask) across the bands round it,
+   as styles/siteWash.css draws the paper on every page that stands on a painting; its height by its text. */
+.gv-gone__wash { position: relative; isolation: isolate; max-width: var(--sg-sheet-read); margin: calc(var(--wash-dt) + var(--space-6)) auto calc(var(--wash-db) + var(--space-6)); }
+.gv-gone__wash::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  top: calc(0px - var(--wash-dt)); bottom: calc(0px - var(--wash-db)); left: calc(0px - var(--wash-dl)); right: calc(0px - var(--wash-dr));
+  background: var(--sem-page-bg);
+  -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+          mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+  will-change: transform;
+}
+.sg.gv-gone .gv-gone__sheet { max-width: none; background: transparent; }
+.gv-gone__ground::after { background: color-mix(in srgb, var(--oc-page-ground, #fbf5e6) 35%, transparent); }
+.sg .gv-gone__title, .gv-gone__title { margin: 0 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.75rem; line-height: 1.25; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+.sg .gv-gone__line, .gv-gone__line { margin: calc(0px - var(--space-3)) 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; color: var(--oc-ink-body, #4A3B22); }
+.gv-gone__acts { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }

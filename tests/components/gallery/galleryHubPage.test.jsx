@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => ({
     toggleGalleryVote: vi.fn(),
   },
   seo: { setGalleryHubMeta: vi.fn() },
-  nav: { navigate: vi.fn() },
+  nav: { navigate: vi.fn(), navigatePath: vi.fn() },
   storeState: { auth: null }, // ANON by default.
 }));
 
@@ -65,7 +65,7 @@ describe('GalleryHubPage', () => {
     render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'forest' }} />);
 
     expect(await screen.findByText('Thornwick')).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'Forest Settlements' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Forest settlements' })).toBeTruthy(); // RE-AIMED (STRICT D, D91): was 'Forest Settlements'
     expect(screen.getByText(/forest terrain/i)).toBeTruthy();
     // The locked query: terrain filter, curated INCLUDED.
     expect(mocks.galleryApi.fetchPublicGallery).toHaveBeenCalledWith(
@@ -76,15 +76,15 @@ describe('GalleryHubPage', () => {
       }),
     );
     // The crawl mesh: sibling hubs as REAL anchors (crawlable hrefs).
-    const mesh = screen.getByRole('navigation', { name: /more gallery collections/i });
+    const mesh = screen.getByRole('navigation', { name: /^more collections$/i });
     expect(mesh.querySelectorAll('a[href^="/gallery/"]').length).toBe(13); // 14 − self (RE-AIMED (51), the owner's word of 2026-12-16: was 14, 15 − self)
     // The mesh's links print the value alone (the chair's ruling of P2, SITE-PAGE GALLERY 9): "Town", not
     // "Town Settlements"; the two named collections keep their names; the hub's own title is not changed (above).
     const words = [...mesh.querySelectorAll('a')].map(a => a.textContent.trim());
     expect(words).toContain('Town');
-    expect(words).toContain('Settlements at War');
+    expect(words).toContain('Settlements at war'); // RE-AIMED (STRICT D, D105): was 'Settlements at War'
     expect(words).not.toContain('The Most Alive Worlds'); // RE-AIMED (51), the owner's word of 2026-12-16: the collection is gone
-    expect(words.filter(w => / Settlements$/.test(w))).toEqual([]);
+    expect(words.filter(w => / [Ss]ettlements$/.test(w) && w !== 'Settlements at war')).toEqual([]); // RE-AIMED (STRICT D, D105)
     // The head upgrade fired with this hub.
     expect(mocks.seo.setGalleryHubMeta).toHaveBeenCalledWith(
       expect.objectContaining({ path: '/gallery/terrain/forest' }),
@@ -96,7 +96,7 @@ describe('GalleryHubPage', () => {
   test('the old most-alive address reaches the unknown collection\'s notice and asks for no listing', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
     render(<GalleryHubPage routeHub={{ facet: 'most-alive' }} />);
-    expect(await screen.findByText('That gallery collection does not exist.')).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Page not found' })).toBeTruthy(); // RE-AIMED (NOT FOUND 1, n2): was 'This collection does not exist.'
     expect(screen.queryByRole('heading', { name: 'The Most Alive Worlds' })).toBeNull();
     expect(mocks.galleryApi.fetchPublicGallery).not.toHaveBeenCalledWith(expect.objectContaining({ sort: 'most_alive' }));
   });
@@ -106,16 +106,45 @@ describe('GalleryHubPage', () => {
     render(<GalleryHubPage routeHub={{ facet: 'tier', value: 'town' }} />);
     await screen.findByText('Thornwick');
     fireEvent.click(screen.getByRole('button', { name: /^like/i }));
-    expect(await screen.findByText('Sign in to like public settlements.')).toBeTruthy();
+    expect(await screen.findByText('Sign in to like.')).toBeTruthy(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D100
     expect(mocks.galleryApi.toggleGalleryVote).not.toHaveBeenCalled();
   });
 
   test('an unknown hub renders the in-page not-found with a way back', () => {
     render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'lava_fields' }} />);
-    expect(screen.getByText(/does not exist/i)).toBeTruthy();
-    fireEvent.click(screen.getByText('Browse the full gallery'));
-    expect(mocks.nav.navigate).toHaveBeenCalledWith('gallery');
+    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeTruthy(); // RE-AIMED (NOT FOUND 1, n2): the site's page not found
+    fireEvent.click(screen.getByRole('button', { name: 'Browse the Gallery' })); // RE-AIMED (NOT FOUND 1, n2): was 'Go to the Gallery'
+    expect(mocks.nav.navigatePath).toHaveBeenCalledWith('/gallery'); // RE-AIMED (NOT FOUND 1, n2): the page takes an address
     expect(mocks.galleryApi.fetchPublicGallery).not.toHaveBeenCalled();
+  });
+
+  // NOT FOUND 1, unit (n2), the chair's X-18 point 1 (g): the unknown collection's head says what the page not found's
+  // says while it shows (lib/seo.js, the head's one writer): noindex and no canonical; a known collection's is its own.
+  test('an unknown hub\'s head: noindex and no canonical while it shows, its own head back when it goes', async () => {
+    const { applyDocumentHead } = await import('../../../src/lib/seo.js');
+    const routeHub = { facet: 'terrain', value: 'lava_fields' };
+    applyDocumentHead('gallery', { hub: routeHub }); // App's head for the route, as the shell applies it
+    const canonical = () => document.head.querySelector('link[rel="canonical"]');
+    const robots = () => document.head.querySelector('meta[name="robots"]').getAttribute('content');
+    expect(canonical()).not.toBeNull();
+    const { unmount } = render(<GalleryHubPage routeHub={routeHub} />);
+    expect(canonical()).toBeNull();
+    expect(robots()).toBe('noindex, nofollow');
+    expect(document.head.querySelector('meta[property="og:url"]')).toBeNull();
+    unmount();
+    expect(canonical().getAttribute('href')).toBe('https://settlementforge.com/gallery/terrain/lava_fields');
+    expect(robots()).toBe('noai, noimageai');
+  });
+
+  test('CONTROL: a known hub keeps its own head, indexable with its canonical', async () => {
+    mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
+    const { applyDocumentHead } = await import('../../../src/lib/seo.js');
+    const routeHub = { facet: 'tier', value: 'town' };
+    applyDocumentHead('gallery', { hub: routeHub });
+    render(<GalleryHubPage routeHub={routeHub} />);
+    await screen.findByText('No settlements here yet.');
+    expect(document.head.querySelector('link[rel="canonical"]').getAttribute('href')).toBe('https://settlementforge.com/gallery/tier/town');
+    expect(document.head.querySelector('meta[name="robots"]').getAttribute('content')).toBe('noai, noimageai');
   });
 
   test('pagination state is isolated when client navigation switches to a sibling hub', async () => {

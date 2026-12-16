@@ -79,7 +79,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
     // P9 (2026-12-06): the row said "It's on by default; you can turn it off here at
     // any time." beside a switch that v3 draws off; this line pinned those words. It
     // now reads the default as stored (tests/ui/privacyDefaultWordsContract.test.jsx).
-    expect(screen.getByText(/you can turn it on here at any time/i)).toBeTruthy();
+    expect(screen.getByText(/It is off until you turn it on\./i)).toBeTruthy();
   });
 
   // RE-POINTED for consent model v3 (§359.6): research is person-adjacent, so it
@@ -124,7 +124,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
     fireEvent.click(screen.getByRole('switch', { name: /Generator research/i }));
 
     const notice = await screen.findByRole('status');
-    expect(notice.textContent).toMatch(/your account could not be reached/i);
+    expect(notice.textContent).toMatch(/your account was not reached/i);
     // The toggle stays where the user put it, and so does the stored record.
     // RE-POINTED (v3): the first click is now a GRANT, so "where the user put it" is ON.
     expect(screen.getByRole('switch', { name: /Generator research/i })
@@ -172,7 +172,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
       session: { session_id: 'login-2', access_token: 'token-new-login' },
     };
     view.rerender(<PrivacySettings />);
-    expect((await screen.findByRole('status')).textContent).toMatch(/your account could not be reached/i);
+    expect((await screen.findByRole('status')).textContent).toMatch(/your account was not reached/i);
     release({ ok: true });
   });
 

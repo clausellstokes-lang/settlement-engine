@@ -236,12 +236,14 @@ describe('closed (the default build): every purchase control here is locked and 
     expect(purchasesOpen()).toBe(false);
   });
 
-  test('SaveQuotaMeter: the free-tier Upgrade is disabled with the pill, and a click does not route', () => {
+  // RE-AIMED (CURES LOOK B 3, unit (61); the chair's order of 11:18 UTC on 2026-12-16): before launch the free meter's
+  // Upgrade is not drawn at all, so no purchase is reachable from it, locked or live, and no launch pill stands there.
+  test('SaveQuotaMeter: the free-tier Upgrade is not shown before launch (no purchase control, no pill)', () => {
     const onUpgrade = vi.fn();
     render(<SaveQuotaMeter tier="free" used={3} max={3} onUpgrade={onUpgrade} />);
-    const upgrade = screen.getByText('Upgrade', { selector: 'button' });
-    expectLocked(upgrade);
-    fireEvent.click(upgrade);
+    expect(screen.queryByText('Upgrade', { selector: 'button' })).toBeNull();
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    expect(screen.queryByText(/Available at launch/i)).toBeNull();
     expect(onUpgrade).not.toHaveBeenCalled();
   });
 

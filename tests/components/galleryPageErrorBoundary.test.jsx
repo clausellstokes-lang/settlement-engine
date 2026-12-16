@@ -74,7 +74,7 @@ describe('GalleryPage — feature error boundary wiring', () => {
     render(<GalleryPage onNavigate={() => {}} />);
     const alert = screen.getByRole('alert');
     expect(alert).toBeTruthy();
-    expect(alert.textContent).toContain('The gallery could not');
+    expect(alert.textContent).toContain('The Gallery could not' /* RE-AIMED (STRICT D, D10) */);
   });
 
   test('a throwing detail panel degrades to the recoverable fallback', () => {

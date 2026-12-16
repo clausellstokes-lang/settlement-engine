@@ -67,6 +67,8 @@ const COLUMN_CLASSES = Object.freeze({
     featured_order: 'SERVER',
     visibility: 'OWNER',
     unlisted_slug: 'OWNER',
+    parked_unlisted_slug: 'OWNER', // 222 (SHARE MODEL 1): a Public settlement's players' link, parked; the owner's, as unlisted_slug is
+    gallery_summary: 'OWNER', // 222 (SHARE MODEL 1): the Gallery card's Summary
     moderation_banned_at: 'SERVER',
     moderation_banned_by: 'SERVER',
     moderation_ban_reason: 'SERVER',
