@@ -247,7 +247,7 @@ export default function GalleryDetail({
           onPick={(key) => onReact?.(dossier, key)} onSignIn={signIn} />
       </div>
       <div id="gv-comments-part" data-lk-mark="Comments">
-        <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} />
+        <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} isMaker={!!ownedSave} />
       </div>
     </Surface>
   );

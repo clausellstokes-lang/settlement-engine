@@ -7,6 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useStore } from '../../store/index.js';
 import { authSessionIdentity } from '../../lib/authSessionFence.js';
 import * as operatorMessagesService from '../../lib/operatorMessages.js';
+import * as galleryCommentNoticeService from '../../lib/galleryCommentReplies.js';
 
 const PAGE_SIZE = operatorMessagesService.OPERATOR_MESSAGE_PAGE_SIZE || 100;
 
@@ -20,6 +21,9 @@ const EMPTY_VALUE = Object.freeze({
   refresh: async () => [],
   loadMore: async () => [],
   markRead: async () => false,
+  notices: Object.freeze([]),
+  markNoticeRead: async () => false,
+  clearNotice: async () => false,
 });
 
 const OperatorMessagesContext = createContext(EMPTY_VALUE);
@@ -34,7 +38,13 @@ function currentAuthKey() {
   return { ownerId, sessionKey: authSessionIdentity(auth) || ownerId };
 }
 
-export default function OperatorMessagesProvider({ children, service = operatorMessagesService }) {
+/**
+ * THE NOTICES (COMMUNITY REPLIES 1, R2; the chair's ruling (f) of 08:35 UTC on 2026-12-16): a reply to your comment, or your @name,
+ * is a notice in Messages, in the same place and under the same unread badge as the site's messages. They are read beside the
+ * site's messages (migration 221's own readers, the caller's own notices only), never through them: a notice that fails to load
+ * leaves the site's messages and their count as they are. `unreadCount` is the two counts together.
+ */
+export default function OperatorMessagesProvider({ children, service = operatorMessagesService, noticeService = galleryCommentNoticeService }) {
   const auth = useStore(state => state.auth);
   const ownerId = auth?.user?.id || null;
   const authLoading = auth?.loading === true;
@@ -68,6 +78,28 @@ export default function OperatorMessagesProvider({ children, service = operatorM
   });
   const snapshotRef = useRef(snapshot);
   snapshotRef.current = snapshot;
+  const [noticeSnap, setNoticeSnap] = useState({ ownerId: null, sessionKey: null, list: [], unread: 0 });
+  const noticeRequestRef = useRef(0);
+
+  const refreshNotices = useCallback(async () => {
+    const requestOwner = ownerId;
+    const requestSessionKey = sessionKey;
+    if (!requestOwner || authLoading) return;
+    const requestId = ++noticeRequestRef.current;
+    const [list, unread] = await Promise.all([
+      noticeService.listMyGalleryCommentNotices(),
+      noticeService.getMyGalleryCommentNoticeUnreadCount(),
+    ]).catch(() => [[], 0]);
+    const current = currentAuthKey();
+    if (noticeRequestRef.current !== requestId || current.ownerId !== requestOwner
+      || current.sessionKey !== requestSessionKey) return;
+    setNoticeSnap({
+      ownerId: requestOwner,
+      sessionKey: requestSessionKey,
+      list: Array.isArray(list) ? list : [],
+      unread: Number.isInteger(unread) && unread >= 0 ? unread : 0,
+    });
+  }, [authLoading, noticeService, ownerId, sessionKey]);
 
   const refresh = useCallback(async () => {
     const requestOwner = ownerId;
@@ -75,6 +107,7 @@ export default function OperatorMessagesProvider({ children, service = operatorM
     if (!requestOwner || authLoading) {
       return [];
     }
+    refreshNotices();
     const existing = refreshFlightRef.current;
     if (existing?.ownerId === requestOwner && existing?.sessionKey === requestSessionKey) {
       return existing.promise;
@@ -147,12 +180,14 @@ export default function OperatorMessagesProvider({ children, service = operatorM
       }
     })();
     return flight.promise;
-  }, [authLoading, ownerId, service, sessionKey]);
+  }, [authLoading, ownerId, refreshNotices, service, sessionKey]);
 
   useEffect(() => {
     // Invalidate first so a previous owner's response and rendered rows cannot
     // survive even one completed effect cycle after a sign-out/account switch.
     if (!ownerId || authLoading) {
+      noticeRequestRef.current += 1;
+      setNoticeSnap({ ownerId: null, sessionKey: null, list: [], unread: 0 });
       setSnapshot({
         ownerId: null,
         sessionKey: null,
@@ -318,9 +353,38 @@ export default function OperatorMessagesProvider({ children, service = operatorM
     return flight.promise;
   }, [ownerId, service, sessionKey, visibleMessages]);
 
+  const noticesMatch = noticeSnap.ownerId === ownerId && noticeSnap.sessionKey === sessionKey;
+  const visibleNotices = useMemo(() => (noticesMatch ? noticeSnap.list : []), [noticeSnap.list, noticesMatch]);
+  const visibleNoticeUnread = noticesMatch ? noticeSnap.unread : 0;
+
+  const markNoticeRead = useCallback(async (noticeId) => {
+    const target = visibleNotices.find(n => n.id === noticeId);
+    if (!target || target.readAt) return false;
+    const requestOwner = ownerId;
+    const readAt = await noticeService.markGalleryCommentNoticeRead(noticeId);
+    setNoticeSnap(current => (current.ownerId !== requestOwner ? current : {
+      ...current,
+      list: current.list.map(n => (n.id === noticeId && !n.readAt ? Object.freeze({ ...n, readAt: readAt || new Date().toISOString() }) : n)),
+      unread: current.list.some(n => n.id === noticeId && !n.readAt) ? Math.max(0, current.unread - 1) : current.unread,
+    }));
+    return true;
+  }, [noticeService, ownerId, visibleNotices]);
+
+  const clearNotice = useCallback(async (noticeId) => {
+    if (!visibleNotices.some(n => n.id === noticeId)) return false;
+    const requestOwner = ownerId;
+    await noticeService.clearGalleryCommentNotice(noticeId);
+    setNoticeSnap(current => (current.ownerId !== requestOwner ? current : {
+      ...current,
+      list: current.list.filter(n => n.id !== noticeId),
+      unread: current.list.some(n => n.id === noticeId && !n.readAt) ? Math.max(0, current.unread - 1) : current.unread,
+    }));
+    return true;
+  }, [noticeService, ownerId, visibleNotices]);
+
   const value = useMemo(() => ({
     messages: visibleMessages,
-    unreadCount: visibleUnreadCount,
+    unreadCount: visibleUnreadCount + visibleNoticeUnread,
     loading: visibleLoading,
     loadingMore: visibleLoadingMore,
     hasMore: visibleHasMore,
@@ -328,8 +392,11 @@ export default function OperatorMessagesProvider({ children, service = operatorM
     refresh,
     loadMore,
     markRead,
-  }), [loadMore, markRead, refresh, visibleError, visibleHasMore, visibleLoading,
-    visibleLoadingMore, visibleMessages, visibleUnreadCount]);
+    notices: visibleNotices,
+    markNoticeRead,
+    clearNotice,
+  }), [clearNotice, loadMore, markNoticeRead, markRead, refresh, visibleError, visibleHasMore, visibleLoading,
+    visibleLoadingMore, visibleMessages, visibleNoticeUnread, visibleNotices, visibleUnreadCount]);
 
   return <OperatorMessagesContext.Provider value={value}>{children}</OperatorMessagesContext.Provider>;
 }

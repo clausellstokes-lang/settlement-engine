@@ -82,6 +82,52 @@
 .gv-comment__vote--on .lk-act__words { color: var(--color-gold-500); opacity: 1; }
 .gv-comment__vote--on .lk-act__state { font-weight: 800; }
 
+/* REPLIES, @NAMES, THE ORDER, THE PIN AND THE PAGES (COMMUNITY REPLIES 1, R2; the chair's ruling of 08:35 UTC on 2026-12-16, (a)
+   to (e), and its orders of 09:25 to 10:44 UTC). Like, Reply and the maker's Pin under the words, at the comment's foot; on a phone
+   Report and Delete follow them there. The vote keeps its first place in the foot. */
+.gv-comment__foot { flex-wrap: wrap; align-items: baseline; gap: 0 1rem; }
+.gv-comment__foot .gv-comment__vote { margin-right: 0; }
+.gv-comment__foot > .lk-act .lk-act__press, .gv-comment__foot .gv-comment__acts .lk-act__press { font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+@media (max-width: 600px) { .gv-comment__foot .lk-act__press { padding-block: calc((44px - 1.35em) / 2); } }
+.gv-comment__foot .gv-comment__acts { margin-left: 0; }
+/* (a) ONE LEVEL: a comment's replies indented under it by a thin ink rule */
+.gv-comment__replies { list-style: none; margin: 0.4rem 0 0; padding: 0 0 0 1rem; border-left: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.gv-comment--reply { padding: 0.6rem 0; }
+.gv-comment__more { padding: 0.3rem 0 0; }
+.gv-comments__more { padding-top: 0.3rem; }
+.gv-comment__more .lk-act__press, .gv-comments__more .lk-act__press { font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+.gv-comments__write--reply { margin-top: 0.6rem; }
+/* (c) THE MAKER'S MARK: a small gold uppercase word beside the maker's name */
+.gv-comment__maker { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--color-gold-500); }
+/* THE PIN: "Pinned" (and a pinned reply's "Reply to {name}") above the comment, in the quiet ink */
+.gv-comment__pinned { display: flex; gap: 0.6rem; margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.8rem; font-weight: 800;
+  color: var(--oc-ink-secondary, #6B5340); }
+.gv-comment__answering { font-weight: 600; }
+.gv-comments__order { display: inline-flex; gap: 0.8rem; }
+.gv-comments__order [aria-pressed="true"] .lk-act__words { font-weight: 900; color: var(--oc-ink-deepest, #1B1408); }
+/* (b) THE @ LIST: names alone, on the paper under the line; the name under the keyboard in the kit's black blot */
+.gv-mention-host { position: relative; }
+.gv-mention { position: absolute; left: 0; top: 100%; z-index: 6; display: grid; min-width: 12rem; padding: 0.3rem;
+  background: var(--oc-page-ground, #fbf5e6); border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.gv-mention__name { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body, #4A3B22);
+  cursor: pointer; }
+/* (c3, the chair's order of 11:24 UTC): the chosen name in the kit's black blot exactly as the chosen sub tab draws it
+   (organicDevices.css `.lk-tabs__sub.is-on`): a plain box of the chosen ink until masks apply, then the same tight outline. */
+.gv-mention__name--on { font-weight: 700; color: var(--oc-btn-blotchosenink); background-color: var(--oc-btn-blotchosen); }
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    .gv-mention__name--on { position: relative; isolation: isolate; background-color: transparent; }
+    .gv-mention__name--on::before {
+      content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--oc-btn-blotchosen);
+      inset: 0 calc(0px - var(--blot-tight-rx, 0px));
+      -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+    }
+  }
+}
+@media (forced-colors: active) { .gv-mention__name--on { outline: 1px solid CanvasText; } }
+
 /* "READERS SAY" (unit (48), the chair's message of 06:36 UTC on 2026-12-16): the comments' head form above them; its one line of
    the top three picks at the 14 px floor in the body's ink; "Add yours" unfolds the six phrases under it, wrapping. */
 .gv-readers__line { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
