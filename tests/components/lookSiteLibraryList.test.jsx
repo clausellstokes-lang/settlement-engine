@@ -66,7 +66,10 @@ describe('the Library\'s toolbar stands square on its three faces', () => {
       const { container } = render(<LibraryToolbar {...toolbarProps(overrides)} />);
       expect(rounded(container).map((el) => el.outerHTML.slice(0, 80))).toEqual([]);
       const search = screen.getByRole('searchbox', { name: 'Search settlements, NPCs, and powers' });
-      expect(search.parentElement.style.border, 'the search box keeps its hairline').toContain('1px');
+      // RE-AIMED BY LIBRARY SHEET 1 (unit 3; X-5 point 2 (i), point 28: search a ruled line to write on): the box went;
+      // its hairline is kept as the line under the field, and nothing rounds it.
+      expect(search.parentElement.style.border, 'no box round the search').toBe('');
+      expect(search.parentElement.style.borderBottom, 'the search line keeps its hairline').toContain('1px');
       if (!overrides.minimal) {
         const sort = screen.getByRole('combobox');
         expect(sort.closest('label').style.border, 'the sort box keeps its hairline').toContain('1px');

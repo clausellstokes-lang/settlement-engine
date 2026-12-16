@@ -73,15 +73,21 @@ describe('a saved settlement\'s row: "Open" is the kit\'s word, the first the he
     setViewportWidth(1024);
     const p = props();
     row(save('draft'), p);
+    // RE-AIMED BY LIBRARY SHEET 1 (unit 3; X-5 point 2 (i), point 27: a settlement's name is the link that opens it,
+    // and the separate "Open" goes; X-7 point 2 (a)): the control spoken "Open Greenhollow" now prints the name, drawn
+    // as the kit's word was, its weight the heading's; no separate "Open" stands in the row.
     const open = screen.getByRole('button', { name: 'Open Greenhollow' });
-    expect(open.textContent.trim()).toBe('Open');
+    expect(open.textContent.trim()).toBe('Greenhollow');
+    expect(open.closest('h3'), 'the name link stands in the row\'s heading').toBeTruthy();
+    expect(screen.queryByText('Open'), 'no separate "Open"').toBeNull();
     expect(open.style.getPropertyValue('--sf-btn-bg'), 'no ground').toBe('transparent');
     expect(open.style.border, 'no drawn edge').toContain('transparent');
     expect(open.style.color, 'the page\'s ink').toBe(asDrawn(INK));
     expect(open.style.textDecorationLine || open.style.textDecoration, 'the kit\'s word is underlined').toContain('underline');
     expect(open.style.textDecorationColor, 'in the hairline').toBe(asDrawn(BORDER));
     const more = screen.getByRole('button', { name: 'More actions' });
-    expect(px(open.style.fontSize), 'the first the heavier').toBeGreaterThan(px(more.style.fontSize));
+    expect(open.style.fontSize, 'the name takes its heading\'s size').toBe('inherit');
+    expect(px(open.closest('h3').style.fontSize), 'the first the heavier').toBeGreaterThan(px(more.style.fontSize));
     fireEvent.click(open);
     expect(p.onView).toHaveBeenCalledTimes(1);
   });
@@ -115,8 +121,12 @@ describe('the Library\'s search field stands on the paper\'s token, on its three
       render(<LibraryToolbar query="" setQuery={vi.fn()} sort="recent" setSort={vi.fn()} filters={{}} setFilters={vi.fn()}
         totalCount={6} visibleCount={6} selectMode={false} onToggleSelectMode={vi.fn()} {...overrides} />);
       const box = screen.getByRole('searchbox', { name: 'Search settlements, NPCs, and powers' }).parentElement;
-      expect(box.style.background, 'the paper\'s token').toBe(asDrawn(PARCH));
-      expect(box.style.border, 'its hairline kept').toContain('1px');
+      // RE-AIMED BY LIBRARY SHEET 1 (unit 3; X-5 point 2 (i), point 28: search a ruled line to write on): the field
+      // stands on the sheet's own paper (no ground of its own, so the paper's token shows through) and its hairline is
+      // kept as the line under it, no box round it.
+      expect(box.style.background, 'the sheet\'s own paper').toBe('');
+      expect(box.style.border, 'no box').toBe('');
+      expect(box.style.borderBottom, 'its hairline kept, as the line under it').toContain('1px');
     });
   }
 });

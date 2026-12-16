@@ -1,4 +1,4 @@
-import { SECOND, BORDER, sans, FS, SP, PARCH } from '../theme.js';
+import { SECOND, BORDER, sans, FS, SP } from '../theme.js';
 import { SettlementCard } from './SettlementCard.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -46,7 +46,9 @@ export default function UnassignedLedger({
           rules live on the cells (SettlementCard). overflow-x-in-container is the
           sanctioned narrow behaviour for a table. Flat rule-framed card (no radius,
           no shadow) per the deep-craft ledger idiom. */}
-      <div style={{ overflowX:'auto', background:PARCH, border:`1px solid ${BORDER}`, padding:SP.sm }}>
+      {/* THE LIBRARY'S SHEET (LIBRARY SHEET 1, L3): the register stands on the paper, no frame and no ground; a
+          hairline between rows (the cells' own rule) and under the heads. */}
+      <div style={{ overflowX:'auto' }}>
         <table style={{ width:'100%', borderCollapse:'collapse' }}>
           <caption style={SR_ONLY}>Saved settlements</caption>
           <thead>

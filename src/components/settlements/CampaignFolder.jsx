@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, lazy, Suspense } from 'react';
-import {ChevronDown, ChevronRight, Edit3, Check, X, Map as MapIcon, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
+import {ChevronDown, ChevronUp, Edit3, Check, X, Map as MapIcon, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
 
 // Campaign PDF export pulls in jsPDF (~200KB) plus the campaign layout.
 // Lazy-load on user action so the Settlements first paint stays light —
@@ -17,7 +17,7 @@ const generateWorldBook = (campaign, saves, ...rest) =>
 // V-17 THE CAMPAIGN IMPORT — the paste/upload → review → commit surface. Lazy so
 // its schema wall + review UI stay off the Settlements first paint.
 const CampaignImportPanel = lazy(() => import('./CampaignImportPanel.jsx'));
-import { GOLD, INK, MUTED, SECOND, BORDER, CARD, RED, RED_BG, sans, serif_, FS, PROSE_MAX, swatch } from '../theme.js';
+import { GOLD, INK, MUTED, SECOND, BORDER, CARD, RED, RED_BG, sans, serif_, FS } from '../theme.js';
 import { isCampaignActive } from '../../lib/campaigns.js';
 import { useStore } from '../../store/index.js';
 import { resolveFaithUnlocked } from '../settlementDetail/resolveExportSeam.js';
@@ -194,8 +194,8 @@ export function CampaignFolder({
       : null;
     return (
       <div style={{
-        display:'flex', alignItems:'center', gap:8, padding:'12px 14px',
-        background:swatch['#EEE9DF'], border:'1px solid #c9c0b2',
+        display:'flex', alignItems:'center', gap:8, padding:'12px 0',
+        borderTop:`1px solid ${BORDER}`,
         opacity:0.72, color:MUTED, fontFamily:sans,
       }}>
         <FolderOpen size={14}/>
@@ -214,23 +214,24 @@ export function CampaignFolder({
   // rounded explicitly to match the parent so the cream background doesn't
   // poke outside the rounded outer border.
   return (
-    <div style={{ background:'rgba(255,251,245,0.96)', border:`1px solid ${BORDER}` }}>
+    // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L9): the folder stands on the paper, no frame and no ground; its head is a
+    // line of the register between two hairlines, and it folds by the site's mark at the head's right end.
+    <div>
       {/* Campaign header. On mobile the row wraps (flexWrap) so the campaign name
           isn't crushed by the trailing controls (Books and export / Rename /
-          Delete): the fold's control, the folder's mark, the name and the count
-          stand on the first line (the name wraps within its own column, never
-          inside a word) and the control cluster reflows below it, two lines in
-          all (LOOK PANELS 8; the name's 60% least width put the count on a line
-          of its own). Desktop keeps the single non-wrapping row. */}
-      <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap: isMobile ? 'wrap' : undefined, padding:'10px 12px', background:swatch['#F5EDE0'], borderBottom: collapsed ? 'none' : `1px solid ${BORDER}`, borderTopLeftRadius:8, borderTopRightRadius:8, borderBottomLeftRadius: collapsed ? 8 : 0, borderBottomRightRadius: collapsed ? 8 : 0 }}>
-        <IconButton Icon={collapsed ? ChevronRight : ChevronDown} label={collapsed ? 'Expand campaign' : 'Collapse campaign'} onClick={() => toggleCollapsed(campaign.id)} tone="ghost" size="md"/>
+          Delete): the folder's mark, the name and the count stand on the first
+          line (the name wraps within its own column, never inside a word), the
+          control cluster reflows below it, and the fold's control stands at the
+          head's right end (LOOK PANELS 8's phone purpose; LIBRARY SHEET 1's row).
+          Desktop keeps the single non-wrapping row. */}
+      <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap: isMobile ? 'wrap' : undefined, padding:'10px 0', borderTop:`1px solid ${BORDER}`, borderBottom:`1px solid ${BORDER}` }}>
         <FolderOpen size={14} color={GOLD}/>
         {editing ? (
           <div style={{ flex:1, display:'flex', alignItems:'center', gap:4 }}>
             <input value={editDraft} onChange={e => setEditDraft(e.target.value)} aria-label="Campaign name"
               onKeyDown={e => { if (e.key === 'Enter') { onRenameCampaign(campaign.id, editDraft); setEditing(false); } if (e.key === 'Escape') setEditing(false); }}
               // eslint-disable-next-line jsx-a11y/no-autofocus -- inline rename field appears on user action; focus lets them type the new name immediately
-              style={{ flex:1, padding:'2px 6px', border:`1px solid ${GOLD}`, fontSize:FS.sm, fontFamily:sans, outline:'none' }} autoFocus/>
+              style={{ flex:1, padding:'2px 2px', border:'none', borderBottom:`1px solid ${GOLD}`, background:'transparent', fontSize:FS.sm, fontFamily:sans, outline:'none' }} autoFocus/>
             <IconButton Icon={Check} label="Save name" onClick={() => { onRenameCampaign(campaign.id, editDraft); setEditing(false); }} tone="ghost" size="sm"/>
             <IconButton Icon={X} label="Cancel rename" onClick={() => setEditing(false)} tone="danger" size="sm"/>
           </div>
@@ -298,6 +299,13 @@ export function CampaignFolder({
             <IconButton Icon={X} label="Delete campaign" onClick={() => setConfirmDelete(!confirmDelete)} tone="danger" size="sm" pressed={confirmDelete}/>
           </div>
         )}
+        {/* THE FOLD (L9): the same control, its word and its spoken name as before, at the head's right end with the
+            site's mark after its word (open: the down-pointing triangle; folded: the up-pointing one). */}
+        <span style={{ marginLeft:'auto', display:'inline-flex' }}>
+          <IconButton Icon={collapsed ? ChevronUp : ChevronDown} label={collapsed ? 'Expand campaign' : 'Collapse campaign'}
+            word={`${collapsed ? 'Expand' : 'Collapse'} ${collapsed ? '▴' : '▾'}`} aria-expanded={!collapsed}
+            onClick={() => toggleCollapsed(campaign.id)} tone="ghost" size="md"/>
+        </span>
       </div>
 
       {/* Export error — inline alert so a failed export is never silent. One alert
@@ -355,7 +363,8 @@ export function CampaignFolder({
               No settlements in this campaign yet.
             </div>
           ) : (
-          <div style={{ overflowX:'auto', maxWidth:PROSE_MAX }}>
+          // L3: the folder's register spans the sheet as the unassigned one does, so its hairlines meet the same edge.
+          <div style={{ overflowX:'auto' }}>
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
               <caption style={SR_ONLY}>Settlements in {realmNameOf(campaign)}</caption>
               {/* Column heads are stated for screen readers but kept visually

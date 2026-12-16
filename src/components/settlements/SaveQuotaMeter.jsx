@@ -68,7 +68,8 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
         // Borderless tinted strip — demoted so this monetization frame doesn't
         // add to the list's box-soup or out-rank the page header above it.
         display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap',
-        padding: '7px 12px', background: swatch['#FBF5E6'],
+        // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L7): a quiet line under the head, on the paper, no ground of its own.
+        padding: '2px 0',
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
       }}
     >
