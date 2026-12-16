@@ -30,9 +30,15 @@ changed by a line), and one attribute in `src/components/primitives/Button.jsx`:
   the ink with them.
 - (d) DARK GROUND: the made draft's dark bar (`[data-dark-bar]`) takes the pale ink.
 
-### UNIT 2, THE PRESSED STATE (pushed after unit 1)
+### UNIT 2, THE PRESSED STATE
 
-Not yet built at this push.
+A CHOSEN control (`aria-pressed="true"`, `aria-current` other than `false`, `aria-selected="true"`) keeps its own colour under
+the pointer and on focus and takes the stroke and the underline alone, drawn in its own colour (`currentColor`). In this
+section: the colour lines carry `:not()` of the three chosen states; and where the rule above (DOSSIER GROUND 10's, which
+outweighs a chosen colour by its weight, not changed here by a line) reaches a chosen control, that control's
+`--sf-link-ink` is set to its own chosen colour, so the rule above paints it its own colour: `.lk-verb[aria-pressed='true']`
+(`--_ink`), `.lk-db__choice .lk-verb[aria-pressed='true']` (`--lk-db-gold`), `.lk-sl-list a[aria-current]` (`--_ink`). Unit
+1 pushed at `3c463c0517e1f20ab40c91db970ecaf0f8a2e570`.
 
 ### UNIT 3, THE CENSUS (pushed after unit 2)
 
@@ -54,6 +60,8 @@ Not yet built at this push.
 8. The Gallery's filter heads draw their fold mark as text (`::after`); the underline runs under the mark too.
 9. The pills' press (`.lk-pill__press`) is NOT reached: its "?" is drawn in a ring (a box), not as words. The tabs' groups
    (`.lk-tabs__group`) are NOT reached: tabs drawn as tabs.
+11. The chosen states named by hand for the rule above (three); a chosen control the rule above reaches and that is not
+    named takes the link's ink from it under the pointer (none found on the five pages: unit 3 checks it).
 10. The dark grounds: the draft's dark bar added; no other dark ground was found on the five pages (unit 3 checks the ink
     against its ground).
 
@@ -67,7 +75,7 @@ Not yet built at this push.
 
 1. Fetch `lane/link-reach-2026-12-16` by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the chair's file
    `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` X-7 onward, the seating message in `seats/`, then this file.
-2. Unit 1 pushed with this file. Next: unit 2 (the pressed state), then unit 3 (the census spec
+2. Units 1 and 2 pushed. Next: unit 3 (the census spec
    `e2e/link-sign-census.spec.js`), each pushed alone.
 3. Then wait for THE THIRD MERGE's sha by message from the chair: merge it (never rebase), run the census and the by-name set,
    push; the census then reaches the Library, the Account and the visitor's page too.
