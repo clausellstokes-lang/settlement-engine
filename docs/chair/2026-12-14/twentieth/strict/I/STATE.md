@@ -58,6 +58,12 @@ lowered), `tests/components/phoneChromeFloor.census.test.js` (4), `tests/lint/ra
 `tests/lint/sourceCitationIntegrity.walker.test.js` (2). `tests/lint/appVoice.walker.test.js` green on the base and on
 my tree.
 
+## The fifth merge (the chair's message of 06:17 UTC)
+`e2410d99dbb0910b61603e7bc9a3ba617e631f51` merged into the lane, no conflict. Every quoted control checked by the
+guard against its printing file on the merged tree: NONE MOVED, no register row landed (8 of 8). The Guide's 33 test
+files: red only `phoneChromeFloor.census` (3), `rawButtonBaseline` (2), `sourceCitationIntegrity.walker` (2), none
+mine; `deepCraftKillList` green after the merge.
+
 ## For the chair
 - HELD rows 34, 98 and 111: ruled by message, and built as ruled (34: the price read from `SINGLE_DOSSIER_PRICE`; 98:
   one sentence first, "Share" quoted, then the panel's sentences word for word; 111: the quotation marks alone).
@@ -87,5 +93,5 @@ my tree.
    (`grep -rlE "HowToUse|howto/|about/guide|aboutMapping" tests`), the app-voice walker, then `npm run check:tail` once.
 3. Push by `git push origin HEAD:refs/heads/lane/strict-i-2026-12-16`, the hook's gates; then the close line
    `STRICT I 1 BUILT <sha>` to the chair.
-4. When the chair sends the fifth merge's sha: merge it into the lane before building further, rerun the guard, and take
-   out every register row whose word now stands in its file.
+4. The fifth merge is in (above). At each later merge: rerun the guard and take out every register row whose word now
+   stands in its file (the register is empty at the join).
