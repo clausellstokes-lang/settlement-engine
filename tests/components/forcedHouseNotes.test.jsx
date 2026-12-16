@@ -40,7 +40,7 @@ describe('FORCED-A (2) in the configuration: what a required house\'s settings d
 
   it('(ii) MAGIC OFF decides a magic house: said; magic on, not said; a Shipyard whose sea access is left to chance, not said', () => {
     expect(forcedHouseNotesOf({ toggles: REQUIRE, tier: 'city', config: MAGIC_OFF }))
-      .toEqual([{ name: WIZ, kind: 'noMagic', line: "Wizard's tower: this world has no working magic, it will not be placed." }]);
+      .toEqual([{ name: WIZ, kind: 'noMagic', line: "Wizard's tower: magic does not work here, so it will not be placed." }]);
     expect(forcedHouseNotesOf({ toggles: REQUIRE, tier: 'city', config: MAGIC_ON })).toEqual([]);
     const shipyard = { 'city::Economy::Shipyard': { allow: true, require: true, forceExclude: false } };
     expect(forcedHouseNotesOf({ toggles: shipyard, tier: 'city', config: { ...MAGIC_OFF, tradeRouteAccess: 'random_trade' } })).toEqual([]);
@@ -50,7 +50,7 @@ describe('FORCED-A (2) in the configuration: what a required house\'s settings d
   it('THE PICKER prints the note under its help line; the conflict removed, it prints none', () => {
     useStore.setState({ config: { ...useStore.getState().config, ...MAGIC_OFF }, institutionToggles: { ...REQUIRE }, categoryToggles: {} });
     const a = render(<InstitutionalGrid />);
-    expect(a.getByTestId('institutions-force-notes').textContent).toBe("Wizard's tower: this world has no working magic, it will not be placed.");
+    expect(a.getByTestId('institutions-force-notes').textContent).toBe("Wizard's tower: magic does not work here, so it will not be placed.");
     cleanup();
     useStore.setState({ config: { ...useStore.getState().config, ...MAGIC_ON }, institutionToggles: { ...REQUIRE, ...EXCLUDE_ALL } });
     const b = render(<InstitutionalGrid />);

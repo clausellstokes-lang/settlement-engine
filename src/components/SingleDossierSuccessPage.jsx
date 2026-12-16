@@ -29,6 +29,7 @@ import {
   clearPendingDossier,
 } from '../lib/pendingDossier.js';
 import { verifySingleDossierPurchase } from '../lib/stripe.js';
+import { useStore } from '../store/index.js';
 import { SINGLE_DOSSIER } from '../config/pricing.js';
 import { FREE_SAVE_LIMIT } from '../config/tierFacts.js';
 import { supportMailto } from '../copy/support.js';
@@ -74,6 +75,7 @@ function resolveReturn() {
 export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }) {
   // Resolved once on mount — the URL params are stable for this landing.
   const mobile = useIsMobile();
+  const isSignedIn = useStore((st) => Boolean(st.auth?.user?.id));
   const [ret] = useState(resolveReturn);
   const { sessionId, token } = ret;
 
@@ -187,7 +189,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
       await generateSettlementPDF(settlement, { isAnonymous: false });
     } catch (e) {
       console.error('[SingleDossierSuccess] PDF generation failed:', e);
-      setDownloadError(e.message || 'Could not generate the PDF.');
+      setDownloadError('The PDF could not be made. Try again.');
     } finally {
       setDownloading(false);
     }
@@ -215,8 +217,8 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
   // THE TAB SAYS WHAT THE PAGE SAYS (P6, 2026-12-06): it read "Purchase Complete"
   // over "We couldn’t verify this dossier". Each state's own heading is its title.
   const stateTitle = {
-    failed: 'This dossier could not be verified',
-    retryable: 'Still confirming your purchase',
+    failed: 'This purchase could not be confirmed',
+    retryable: 'The payment is not confirmed yet',
     checking: 'Confirming your purchase',
     verified: 'Your dossier is ready',
   }[verification.status];
@@ -251,14 +253,14 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         <h1 style={{
           margin: `${SP.md}px 0 0`, fontFamily: serif_, fontSize: FS.xxl, color: INK,
         }}>
-          This dossier could not be verified
+          This purchase could not be confirmed
         </h1>
+        {/* The page prints its own line by state, never an error's raw text (the strict pass, unit B, rows 186, 190). */}
         <p style={{
           margin: `${SP.sm}px auto 0`, maxWidth: 420,
           fontSize: FS.md, color: BODY, lineHeight: 1.55,
         }}>
-          {verification.error || 'This device no longer has the original settlement checkout details.'}
-          {' '}Check your payment receipt for the session ID and send it to support.
+          Send support the session ID from your payment receipt.
         </p>
         <a
           href={supportMailto('Single dossier recovery')}
@@ -274,6 +276,14 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         >
           Email support
         </a>
+        {/* The way back (the strict pass, unit B, row 192): the Library for a reader signed in, Create for a visitor. */}
+        <p style={{ margin: `${SP.md}px 0 0` }}>
+          {isSignedIn ? (
+            <a href="/settlements" style={{ color: INK, fontWeight: 700, fontFamily: sans, fontSize: FS.md }}>Go to Library</a>
+          ) : (
+            <Button variant="secondary" size="md" onClick={handleGenerateAnother}>Forge a settlement</Button>
+          )}
+        </p>
       </div>
     );
   }
@@ -289,25 +299,21 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
       }}>
         <AlertCircle size={32} color={GOLD} style={{ margin: '0 auto' }} />
         <h1 style={{ margin: `${SP.md}px 0 0`, fontFamily: serif_, fontSize: FS.xxl, color: INK }}>
-          Still confirming your purchase
+          The payment is not confirmed yet
         </h1>
-        <p style={{
-          margin: `${SP.sm}px auto ${SP.lg}px`, maxWidth: 420,
-          fontSize: FS.md, color: BODY, lineHeight: 1.55,
-        }}>
-          {verification.error || 'The payment could not be confirmed yet.'}
-        </p>
+        <div style={{ marginTop: SP.lg }}>
         <Button variant="primary" size="lg" icon={<RefreshCw size={16} />} onClick={retryVerify}>
           Try again
         </Button>
+        </div>
         <p style={{ margin: `${SP.md}px auto 0`, maxWidth: 420, fontSize: proseFontSize(FS.xs, mobile), color: MUTED }}>
-          Still stuck? <a href={supportMailto('Single dossier recovery')} style={{ color: GOLD, fontWeight: 600 }}>Email support</a>.
+          If this keeps failing, <a href={supportMailto('Single dossier recovery')} style={{ color: GOLD, fontWeight: 600 }}>email support</a>.
         </p>
       </div>
     );
   }
 
-  const settlementName = settlement?.name || 'your settlement';
+  const settlementName = settlement?.name || 'Your settlement';
 
   if (verification.status === 'checking') {
     return (
@@ -317,7 +323,6 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         fontFamily: sans, color: INK, textAlign: 'center',
       }}>
         <h1 style={{ margin: 0, fontFamily: serif_, fontSize: FS.xxl }}>Confirming your purchase</h1>
-        <p style={{ margin: `${SP.sm}px 0 0`, color: BODY }}>Checking the payment.</p>
         {/* Wave-D human verification (INERT until activated). Managed/invisible;
             mints a best-effort token for the verify call and releases the M11
             initial-verify gate. This is post-payment, so the server never blocks
@@ -358,8 +363,8 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         fontFamily: serif_, fontStyle: 'italic',
         fontSize: FS.lg, color: BODY, lineHeight: 1.55,
       }}>
-        Thank you. <strong style={{ fontStyle: 'normal' }}>{settlementName}</strong>{' '}
-        is yours. The download should begin automatically.
+        <strong style={{ fontStyle: 'normal' }}>{settlementName}</strong>{' '}
+        is yours, and its PDF is downloading.
       </p>
 
       {/* Download actions */}
@@ -396,7 +401,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           display: 'grid', gap: 4, fontFamily: sans,
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm }}>
-            <span style={{ fontSize: FS.sm, color: BODY }}>Single dossier</span>
+            <span style={{ fontSize: FS.sm, color: BODY }}>The settlement bundle</span>
             <span style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>{SINGLE_DOSSIER.priceLabel}</span>
           </div>
           <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
@@ -419,14 +424,14 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         <h2 style={{
           margin: 0, fontFamily: serif_, fontSize: FS.xl, color: INK,
         }}>
-          Want to keep building?
+          Save the settlements you forge
         </h2>
         <p style={{
           margin: `${SP.sm}px auto 0`, maxWidth: 440,
           fontSize: FS.sm, color: BODY, lineHeight: 1.5,
         }}>
-          A free Wanderer account saves {FREE_SAVE_LIMIT} dossiers and remembers
-          your settings across devices. No card required.
+          A free account keeps {FREE_SAVE_LIMIT} saved settlements and your settings on
+          every device. No card is needed.
         </p>
         <div style={{
           marginTop: SP.md, display: 'flex', gap: SP.sm, justifyContent: 'center', flexWrap: 'wrap',

@@ -118,7 +118,7 @@ export function revealFold(el) {
 export const REBUILT_SECTIONS = {
   institutions: { reading: true, deck: 'Every institution a settlement can hold, and what selects it.' },
   tiers: { reading: true },
-  economy: { reading: true, deck: 'How prosperity is produced, traded, and stressed.' },
+  economy: { reading: true, deck: 'How prosperity is made, traded, and stressed.' },
   powers: { reading: true },
   'magic-and-religion': { reading: true },
   stress: { reading: true },

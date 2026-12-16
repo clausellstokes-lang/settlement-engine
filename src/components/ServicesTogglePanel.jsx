@@ -28,7 +28,7 @@ function ServiceCard({ svcName, def, toggled, onCycle, categoryLabel }) {
   const isExcluded = forceExclude;
   const _isAllowed  = !isForced && !isExcluded;
 
-  const labelText  = isForced ? '● Forced' : isExcluded ? '✕ Excluded' : '○ Allow';
+  const labelText  = isForced ? '◆ Forced' : isExcluded ? '✕ Excluded' : '○ Allow';
   const cls = `svc-card-row ${isForced ? 'cr-good cr-good--forced' : isExcluded ? 'cr-good cr-good--excluded' : 'cr-good'}`;
 
   return (

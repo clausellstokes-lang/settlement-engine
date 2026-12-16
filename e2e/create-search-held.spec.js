@@ -31,7 +31,7 @@ import { test, expect } from '@playwright/test';
 const FIELD = 'Search institutions, services and goods';
 const SECTION = 'section[aria-labelledby="cr-constraints"]';
 const REST_PIN = new URL('./fixtures/createSearchHeldRest.json', import.meta.url);
-const PHONE_NOTICE = 'Open on a wider screen to force or forbid.';
+const PHONE_NOTICE = 'Open on a wider screen to force or exclude.';
 
 const MEMBER = {
   user: { id: 'mock-search-held-e2e', email: 'held@example.test', user_metadata: {} },
@@ -91,7 +91,7 @@ const headerBottom = (page) => page.evaluate(() => document.querySelector('heade
 async function openLongFold(page) {
   await page.locator(`${SECTION} [data-section-id="services"] button[aria-expanded]`).first().click();
   await settle(page);
-  await page.locator(`${SECTION} [data-section-id="services"]`).getByRole('button', { name: /Expand All/ }).first().click();
+  await page.locator(`${SECTION} [data-section-id="services"]`).getByRole('button', { name: /Expand all/ }).first().click();
   await settle(page);
 }
 

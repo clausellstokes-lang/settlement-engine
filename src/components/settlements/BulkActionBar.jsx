@@ -107,7 +107,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
                   Print has no z-axis; the drop shadow and its rgba went with it. */}
               {moveOpen && !disabled && (
                 <div role="menu" style={{ position: 'absolute', left: 0, top: '100%', marginTop: 4, zIndex: 20, background: CARD, border: `1px solid ${BORDER_STRONG}`, minWidth: 160, padding: 4 }}>
-                  {campaigns.length === 0 && <div style={{ padding: '5px 8px', fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>No campaigns yet. Make one with New campaign.</div>}
+                  {campaigns.length === 0 && <div style={{ padding: '5px 8px', fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>No campaigns. Make one with New campaign.</div>}
                   {campaigns.map(c => (
                     // No minHeight override: menu items inherit Button's sm floor so
                     // these (the only path to bulk add-to-campaign) aren't the
@@ -150,7 +150,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
           {/* Before launch, the launch teaser for every non-staff account (X-53). */}
           <LaunchGatedExport>
             <Button variant="secondary" size="sm" disabled={disabled} icon={<Download size={12} />} onClick={bulk.exportBulk}>
-              Export JSON
+              Export
             </Button>
           </LaunchGatedExport>
         </ActionGroup>
@@ -188,7 +188,8 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
       {bulk.deleteConfirm && (
         <DeleteConfirmation
           entityName={`${selectedCount} settlement${selectedCount === 1 ? '' : 's'}`}
-          details={`This deletes ${selectedCount} settlement${selectedCount === 1 ? ' and its' : 's and their'} neighbour links. This cannot be undone. Export a copy first if you want one.`}
+          details={selectedCount === 1 ? 'Its neighbor links go with it. This cannot be undone.' : 'Their neighbor links go with them. This cannot be undone.'}
+          quoted={false} confirmLabel="Delete" cancelLabel="Keep"
           onConfirm={bulk.confirmDelete}
           onCancel={() => bulk.setDeleteConfirm(false)}
         />

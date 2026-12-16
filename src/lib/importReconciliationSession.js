@@ -473,7 +473,7 @@ export function admitReconciliationSession(value) {
     return {
       ok: false,
       code,
-      error: 'This reconciliation session is malformed or unsupported.',
+      error: 'The saved choices could not be read.',
       diagnostic: reconciliationDiagnostic(
         'rejected',
         code,

@@ -149,7 +149,6 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
   const updateConfig = useStore(s => s.updateConfig);
   const setWizardMode = useStore(s => s.setWizardMode);
   const authTier = useStore(s => s.auth.tier);
-  const displayName = useStore(s => s.auth.displayName);
   // The cap's "Create free account" asks the pop-up for create account (E-32 point 3), at the button.
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   // P115 / X-9 — the WelcomeBackCard "Open" CTA selects a saved
@@ -339,15 +338,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
         // points. Dropping it lets the hero H1 be the unambiguous squint winner.
         <>
           <h1>
-            Welcome back{displayName ? `, ${displayName}` : ''}.
+            {t('hero.v2.headline')}
           </h1>
-          <p style={{
-            margin: `${SP.sm}px auto 0`, maxWidth: 480,
-            fontFamily: serif_, fontStyle: 'italic',
-            fontSize: FS['14'], color: BODY, lineHeight: 1.55,
-          }}>
-            Pick a size and forge a settlement, from thorpe to metropolis.
-          </p>
         </>
       )}
 

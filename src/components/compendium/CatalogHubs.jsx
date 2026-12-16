@@ -27,7 +27,7 @@ import { SectionIndex, RollRow, NamedEntry, classAnchor } from './CompendiumRoll
 // shown are the rows the page showed before its rebuild: each row by its own printed text (its label and value, as
 // the browser joined them), as the panel's in-place filter kept or hid each row; a head and its note shown when a row
 // shows or they hold the string.
-const SEVERITY_NOTE = 'Scale multiplies the deaths and exodus a calamity rolls; k-factor caps how far the settlement can rebuild afterward. The moderate band is exactly 1 and 1, so a forced strike is identical to a natural one.';
+const SEVERITY_NOTE = 'Scale multiplies the deaths and the exodus a calamity brings; the rebuild cap sets how far the settlement can recover afterward. The moderate band is exactly 1 and 1, so a calamity you force strikes as a natural one does.';
 export function CalamityHub({ search = '' }) {
   const { calamity } = CD;
   const q = String(search || '').trim().toLowerCase();
@@ -35,20 +35,21 @@ export function CalamityHub({ search = '' }) {
   const open = !!q;
   // A terrain's flavour a link to that flavour's row; a type no flavour bears stays words.
   const flavourAddress = (k) => (calamity.flavors.some((f) => f.key === k) ? `calamity-${slug(k)}` : null);
-  const severity = (b) => <>scale ×{b.scale} · k-factor {b.kFactor}</>;
+  // STRICT E 2 (row of part 6): a kind's row names the terrains that draw it, not its key in code type.
+  const drawnBy = (k) => `The kind for ${calamity.terrainMap.filter((t) => t.type === k).map((t) => t.terrain).join(' and ')}.`;
+  const severity = (b) => <>Scale ×{b.scale} · rebuild cap {b.kFactor}</>;
   const classes = [
-    { head: 'Flavours', rows: calamity.flavors.filter((f) => holds(`${f.title}${f.key}`)).map((f) => ({ key: f.key, id: `calamity-${slug(f.key)}`, name: f.title, body: <code>{f.key}</code> })) },
-    { head: 'Severity bands', note: SEVERITY_NOTE, rows: calamity.severityBands.filter((b) => holds([b.key, 'scale ×', b.scale, ' · k-factor ', b.kFactor].join(''))).map((b) => ({ key: b.key, name: b.key, body: severity(b) })) },
-    { head: 'Terrain chooses the flavour', rows: calamity.terrainMap.filter((t) => holds(`${t.terrain}${t.type}`)).map((t) => ({ key: t.terrain, name: t.terrain, body: <NamedEntry to={flavourAddress(t.type)}>{t.type}</NamedEntry> })) },
+    { head: 'Kinds', rows: calamity.flavors.filter((f) => holds(`${f.title}${f.key}`)).map((f) => ({ key: f.key, id: `calamity-${slug(f.key)}`, name: f.title, body: drawnBy(f.key) })) },
+    { head: 'Severity bands', note: SEVERITY_NOTE, rows: calamity.severityBands.filter((b) => holds([b.key, 'Scale ×', b.scale, ' · rebuild cap ', b.kFactor].join(''))).map((b) => ({ key: b.key, name: b.key, body: severity(b) })) },
+    { head: 'Kind by terrain', rows: calamity.terrainMap.filter((t) => holds(`${t.terrain}${t.type}`)).map((t) => ({ key: t.terrain, name: t.terrain, body: <NamedEntry to={flavourAddress(t.type)}>{calamity.flavors.find((f) => f.key === t.type)?.title || t.type}</NamedEntry> })) },
   ].map((k) => ({ ...k, id: classAnchor(k.head) })).filter((k) => k.rows.length || holds(`${k.head}${k.note || ''}`));
   return (
     <>
       <div id="calamity" className="cx-anchor" />
       <div className="sg-prose cx-note">
         <p>
-          There is one calamity mechanic: the Great Calamity. Its <em>type</em> is cosmetic flavour
-          chosen from the terrain; the mechanics are the same underneath. A flood and a fire differ in
-          the telling, not in the maths.
+          Every calamity is the Great Calamity. Its kind comes from the terrain and changes only the
+          telling: a flood and a fire strike alike.
         </p>
       </div>
       <SectionIndex label="Calamity by class" items={classes.map((k) => ({ id: k.id, word: k.head, count: k.rows.length }))} />

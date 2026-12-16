@@ -66,7 +66,7 @@ describe('closedLines: the map follows the copy', () => {
     expect(Object.keys(CLOSED_LINES).filter((line) => !rendered.includes(line))).toEqual([]);
   });
   test('every rendered selling line that names a closed thing is keyed', () => {
-    const CLOSED = /advance time|war layer|pantheon|chronicle|custom content|living (simulation|regions)|run the region|region run/i;
+    const CLOSED = /advance time|war layer|wars that resolve|pantheon|chronicle|custom content|living (simulation|regions)|run the region|region run/i;
     expect(rendered.filter((line) => CLOSED.test(line) && !CLOSED_LINES[line])).toEqual([]);
   });
 });
@@ -80,14 +80,14 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
   test('door closed: every closed bullet and pitch line wears the mark; the open ones do not', () => {
     render(<Plan />);
     expect(markedLines()).toEqual([
-      'The self-ending war layer + the living pantheon',
+      'Wars that resolve themselves, and a living pantheon',
     ]);
     expect(screen.getByText('Import settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
     cleanup();
     render(<Plan simulationVariant />);
     expect(markedLines()).toEqual([
-      'Generate a town in seconds, then run the region for years.',
-      'The self-ending war layer: sieges, coalitions, conquest',
+      'Forge a settlement, then run the region for years.',
+      'Wars that resolve themselves: sieges, coalitions, conquest',
       'The living pantheon: deities contest converts and rise',
       'A chronicle that writes itself',
     ]);
@@ -134,8 +134,8 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
   // sentence the Realm's door used to withhold, in every state of the doors, so the answer is one text everywhere and
   // CLOSED_FAQ_SENTENCES holds none (its mechanism kept for the next sentence that says a closed thing runs).
   const FILLED = (s) => s.replace('{freeSaves}', String(FREE_SAVE_LIMIT)).replace('{retentionMonths}', String(RETENTION_MONTHS));
-  const TODAY = FILLED('When a subscription ends, every save is frozen, and you can reactivate up to {freeSaves} of them. The rest can be exported for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.');
-  const Q = 'What happens to my worlds if I cancel?';
+  const TODAY = FILLED('Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are removed. A settlement whose PDF you bought is kept.');
+  const Q = 'What happens to my settlements if I cancel?';
   const answerOf = (q) => [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent === q)?.querySelector('p');
   /** Every other answer, as the copy fills it: the cure touches none of them. */
   const othersRead = () => {
@@ -155,7 +155,7 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
     render(<PricingFaq />);
     expect(answerOf(Q).textContent).toBe(TODAY);
     // A sentence naming the living simulation that came back into this answer with the Realm closed reds here.
-    expectAbsentWithAnchor(answerOf(Q).textContent, 'living simulation', 'then removed.', 'the FAQ answer, Realm closed');
+    expectAbsentWithAnchor(answerOf(Q).textContent, 'living simulation', 'then are removed.', 'the FAQ answer, Realm closed');
     expect(marks()).toEqual([]);
     othersRead();
   });
@@ -182,7 +182,7 @@ describe("row 34 — the visitor's teaser (AnonTierTeaser.jsx)", () => {
     render(<AnonTierTeaser onSignIn={() => {}} />);
     expect(markedLines().map((l) => l.replace(/^·\s*/, ''))).toEqual([
       'Advance time and run the region for years',
-      'The self-ending war layer + the living pantheon',
+      'Wars that resolve themselves, and a living pantheon',
     ]);
   });
   test('doors opened by the double: no mark', () => {
@@ -201,7 +201,7 @@ describe('row 30 — the save meter (SaveQuotaMeter.jsx)', () => {
       expect(screen.queryByTestId('premium-pitch')).toBeNull();
       expect(screen.queryByText(PREMIUM_PITCH)).toBeNull();
       expect(screen.getByTestId('quota-bar')).toBeTruthy();
-      expect(screen.getByTestId('quota-label').textContent).toMatch(/0 of 3 saves/);
+      expect(screen.getByTestId('quota-label').textContent).toMatch(/No room for more saved settlements/);
       expect(screen.getByRole('button', { name: /Upgrade/ })).toBeTruthy();
       cleanup();
     }
@@ -218,15 +218,15 @@ describe("the save meter's Cartographer line (SaveQuotaMeter.jsx)", () => {
     for (const open of [null, [DOOR.CUSTOM_CONTENT]]) {
       H.open = open;
       render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
-      expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saves');
-      expectAbsentWithAnchor(document.body.textContent, 'living world', 'Unlimited saves', 'the meter, Realm closed');
+      expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saved settlements');
+      expectAbsentWithAnchor(document.body.textContent, 'living world', 'Unlimited saved settlements', 'the meter, Realm closed');
       cleanup();
     }
   });
   test("the Realm's door opened by the double: the clause returns", () => {
     H.open = [DOOR.REALM];
     render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
-    expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saves · the living world is unlocked.');
+    expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saved settlements · the living world is unlocked.');
   });
 });
 
@@ -296,12 +296,12 @@ describe("row 39 — the price page's search description (seo.js)", () => {
   test('door closed: the clause that sells the Realm is withheld', async () => {
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Forge and save settlements free, or unlock AI narration.');
+    expect(VIEW_DESCRIPTIONS.pricing).toBe("Plans and prices: forge and save settlements free; Cartographer and the Surveyor's AI tasks are paid.");
   });
   test('door opened by the double: the description as it read', async () => {
     H.open = [DOOR.REALM];
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Forge and save settlements free, or unlock the Realm, AI narration, and cross-settlement simulation.');
+    expect(VIEW_DESCRIPTIONS.pricing).toBe('Plans and prices: forge and save settlements free; Cartographer, the Realm and AI tasks are paid.');
   });
 });

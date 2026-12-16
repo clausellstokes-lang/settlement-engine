@@ -13,6 +13,7 @@ import '../../styles/siteGrammar.css';
 import '../../styles/interruptedSaveNote.css';
 import { CARD } from '../theme.js';
 import Button from '../primitives/Button.jsx';
+import { SIZE_LABEL } from '../../config/tierFacts.js';
 
 export default function InterruptedSaveNote({ draft, onRestore, onDiscard, onPaper = false }) {
   if (!draft) return null;
@@ -20,7 +21,7 @@ export default function InterruptedSaveNote({ draft, onRestore, onDiscard, onPap
     <div role="note" className={onPaper ? 'sg-save-paper' : 'sg-save-note'} style={onPaper ? undefined : { background: CARD }}>
       <p className="sg-save-rubric">A save was interrupted</p>
       <p className="sg-save-body">
-        Your unsaved {draft.tier && draft.tier !== 'unknown' ? `${draft.tier} ` : ''}
+        Your unsaved {SIZE_LABEL[draft.tier] ? `${SIZE_LABEL[draft.tier].toLowerCase()} ` : ''}
         {draft.name && draft.name !== 'Untitled Settlement' ? `"${draft.name}"` : 'settlement'} is still here.
       </p>
       <div className="sg-actions">

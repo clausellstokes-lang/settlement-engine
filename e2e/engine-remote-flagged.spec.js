@@ -128,7 +128,7 @@ test.describe('the flagged client (VITE_ENGINE_REMOTE=true) against the real eng
     }, MOCK_FREE_AUTH);
     const replies = await serveFunction(page);
     await page.goto('/create');
-    const worlds = page.getByRole('region', { name: 'Founding worlds' });
+    const worlds = page.getByRole('region', { name: 'Founding settlements' });
     const visit = worlds.getByRole('button', { name: /^Visit /i }).first();
     await expect(visit).toBeVisible({ timeout: 15_000 });
     await visit.click();

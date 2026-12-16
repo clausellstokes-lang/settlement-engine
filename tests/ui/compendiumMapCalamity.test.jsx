@@ -21,10 +21,10 @@ import { CalamityHub } from '../../src/components/compendium/CatalogHubs.jsx';
 afterEach(cleanup);
 
 describe('compendium calamity (Wave K)', () => {
-  test('the Calamity hub explains scale and k-factor', () => {
+  test('the Calamity hub explains scale and the rebuild cap', () => {
     const { container: calC } = render(<CalamityHub />);
     const calText = (calC.textContent || '').toLowerCase();
     expect(calText.includes('scale multiplies')).toBe(true);
-    expect(calText.includes('k-factor')).toBe(true);
+    expect(calText.includes('rebuild cap')).toBe(true);
   });
 });

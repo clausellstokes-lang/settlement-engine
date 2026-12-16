@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react';
 import { t } from '../../copy/index.js';
 import { TIER_LABELS } from '../new/design.js';
-import { clampAliveness } from '../../lib/galleryAliveness.js';
-import { REACTION_LABELS, REACTION_VOCAB } from '../../data/galleryReactionVocab.js';
+import { REACTION_VOCAB } from '../../data/galleryReactionVocab.js';
 import { formatNumber, human, populationLabel, shareGalleryDossier, TERRAIN_LABELS, voteCountLabel } from './galleryUtils.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
@@ -32,15 +31,15 @@ function counted(value, one, many) {
   return `${figure} ${figure === '1' ? one : many}`;
 }
 
-// The card's digest of reactions: the same top three the card printed (GalleryReactionChips' summary).
-const SUMMARY_LIMIT = 3;
-function topReactions(counts) {
-  return Object.entries(counts || {})
-    .filter(([key, n]) => REACTION_LABELS[key] && Number(n) > 0)
-    .sort((a, b) => (b[1] - a[1]) || (
-      REACTION_VOCAB.findIndex(r => r.key === a[0]) - REACTION_VOCAB.findIndex(r => r.key === b[0])
-    ))
-    .slice(0, SUMMARY_LIMIT);
+// READERS SAY ON THE CARD (GALLERY VISITOR 1, unit (48); the owner's word of 2026-12-16, "the top one gets on that view in the
+// gallery"; the chair's message of 06:36 UTC, (d)): ONE line naming the phrase most readers picked, in the site's own quotation
+// marks, no count; only once at least READERS_SAY_LEAST readers picked it; a tie goes to the phrase first in the vocabulary.
+export const READERS_SAY_LEAST = 3;
+function readersSay(counts) {
+  const top = REACTION_VOCAB
+    .map((r, i) => ({ label: r.label, i, n: Math.max(0, Number(counts?.[r.key]) || 0) }))
+    .sort((a, b) => (b.n - a.n) || (a.i - b.i))[0];
+  return top && top.n >= READERS_SAY_LEAST ? top.label : null;
 }
 
 // A control inside the card that must read as the card's type, not the button's: the primitive as drawn, its face
@@ -102,7 +101,7 @@ const NO_BOX = {
  */
 function ListVoteButton({ count = 0, voted = false, disabled = false, onClick }) {
   const votes = Math.max(0, Number(count) || 0);
-  const label = voted ? 'Remove upvote' : 'Upvote';
+  const label = voted ? 'Remove like' : 'Like';
   return (
     <Button
       type="button"
@@ -154,8 +153,7 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
     item.primaryResource,
     ...(item.tags || []),
   ].filter(Boolean).slice(0, 5);
-  const aliveness = clampAliveness(item.aliveness);
-  const reactions = topReactions(item.reactions);
+  const said = readersSay(item.reactions);
   return (
     <li className="gx-card">
       <figure className="sg-plate">
@@ -175,21 +173,17 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
         {item.description && (
           <div className="sf-rich gx-desc" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
         )}
-        {(item.curated || item.unlisted || aliveness !== null) && (
+        {/* the marks: "Curated" and "Unlisted"; the living world's figure is not printed (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51)) */}
+        {(item.curated || item.unlisted) && (
           <p className="gx-line">
             {[
               item.curated ? <span key="c">Curated</span> : null,
               item.unlisted ? <span key="u">Unlisted</span> : null,
-              aliveness !== null ? <span key="a" aria-label={`Aliveness ${aliveness} out of 100`}>Living world {aliveness}</span> : null,
             ].filter(Boolean).map((mark, i) => <span key={i}>{i > 0 ? SEP : ''}{mark}</span>)}
           </p>
         )}
         {tags.length > 0 && <p className="gx-line gx-cap">{tags.map(tag => human(tag)).join(SEP)}</p>}
-        {reactions.length > 0 && (
-          <p className="gx-line" aria-label="Reader reactions">
-            {reactions.map(([key, n], i) => <span key={key}>{i > 0 ? SEP : ''}{REACTION_LABELS[key]} {n}</span>)}
-          </p>
-        )}
+        {said && <p className="gx-line">{`Readers say \u201C${said}\u201D`}</p>}
         <div className="gx-line gx-foot">
           <ListVoteButton count={item.netVotes} voted={item.voted} disabled={voting} onClick={() => onVote(item)} />
           <span>{counted(item.viewCount, 'view', 'views')}</span>

@@ -153,7 +153,7 @@ export const landing = {
     // feature" claim to the SCHEMA-WALL promise: every AI feature reads and
     // proposes; only the deterministic engine writes canon (structural, not
     // policy). The promise is true of the Narrative Layer and every AI surface.
-    aiNote: 'The Narrative Layer uses AI. It proposes; it does not change the town.',
+    aiNote: 'AI writes the narration. You can remove it at any time.',
     rawTag: 'As forged',
     // The left card's three facts in plain words (ruled line 19), each one of voice.receipts in the fixture, in its
     // order: the route, the timber, the blacksmith. tests/copy/landingProseGrounding.test.js walks each against it.
@@ -261,9 +261,10 @@ export const landing = {
     // in the strip carries its own 'Open' button (commons.open, below).
     // The row's button names its row (the strict pass, unit A, row E7: up to six would read alike).
     open: 'Open {name}',
-    // The Gallery's own vote words (gallery/galleryUtils.js voteCountLabel): one word for one thing (row E5).
-    votes: '{n} votes',
-    voteOne: '1 vote',
+    // The Gallery's own like words (gallery/galleryUtils.js voteCountLabel): one word for one thing (row E5; "Like" for the
+    // vote by the owner's word of 2026-12-16, GALLERY VISITOR 1 (44)).
+    votes: '{n} likes',
+    voteOne: '1 like',
     // ⛔ THE DECORATIVE CARDS ARE DELETED (2026-09-18, owner order "impliment every
     // fix"). Six invented towns with invented authors — a 'City' of 412 people among
     // them — backfilled every unfilled slot, each labelled ' (placeholder)' beside its

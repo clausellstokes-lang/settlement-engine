@@ -53,10 +53,9 @@ afterEach(() => { cleanup(); });
 describe("row 36 — the price page's subtitle and service line (PricingPage.jsx)", () => {
   test("the Realm's door closed: each line ends with the two words", () => {
     render(<PricingPage onNavigate={() => {}} />);
-    const subtitle = lineOf(t('pricing.pageSubtitle'));
+    // The deck is GONE (STRICT B row 5, the chair's ruling of 06:52 UTC 2026-12-16): no subtitle to mark.
+    expect(document.querySelector('.sg-deck')).toBeNull();
     const service = lineOf(tp('band2.serviceLine'));
-    expect(subtitle.textContent).toBe(`${t('pricing.pageSubtitle')}${WORDS}`);
-    expect(subtitle.lastElementChild?.hasAttribute('data-under-development-mark')).toBe(true);
     expect(service.textContent).toBe(`${tp('band2.serviceLine')}${WORDS}`);
     expect(service.lastElementChild?.hasAttribute('data-under-development-mark')).toBe(true);
   });
@@ -64,9 +63,8 @@ describe("row 36 — the price page's subtitle and service line (PricingPage.jsx
   test("the Realm's door opened by the double: no mark, both lines as they read", () => {
     H.open = [DOOR.REALM];
     render(<PricingPage onNavigate={() => {}} />);
-    expect(lineOf(t('pricing.pageSubtitle')).textContent).toBe(t('pricing.pageSubtitle'));
+    expect(document.querySelector('.sg-deck')).toBeNull();
     expect(lineOf(tp('band2.serviceLine')).textContent).toBe(tp('band2.serviceLine'));
-    expect(lineOf(t('pricing.pageSubtitle')).querySelector('[data-under-development-mark]')).toBeNull();
     expect(lineOf(tp('band2.serviceLine')).querySelector('[data-under-development-mark]')).toBeNull();
   });
 });

@@ -185,7 +185,7 @@ const FIVE = () => [
 
 /** The search box, whose placeholder states BOTH the count and which face is rendered. */
 const searchBox = () => /** @type {HTMLInputElement} */ (
-  screen.getByLabelText('Search settlements, NPCs, and powers'));
+  screen.getByLabelText('Search'));
 
 /** The Select toggle — the full face's independent second witness; null on the minimal one. */
 const selectToggle = () => screen.queryByRole('button', { name: 'Select' });
@@ -197,10 +197,10 @@ const selectToggle = () => screen.queryByRole('button', { name: 'Select' });
  */
 function recoverySentence() {
   const heading = screen.queryByRole('heading',
-    { name: 'No settlements match your search or filters' });
+    { name: 'No settlements match' });
   if (!heading) return null;
   const text = heading.parentElement?.textContent || '';
-  return (text.match(/see all \d+ saved settlements?/) || [text])[0];
+  return (text.match(/\d+ saved settlements? (is|are) hidden/) || [text])[0];
 }
 
 /** Render the panel over one library and wait out the loading skeleton. */
@@ -238,9 +238,9 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     // AND WHAT STANDS IN ITS PLACE: the first-run face an empty library has always got.
     // Read off the shelf this library IS empty — the same reading EM-F1b already made of
     // the quota, where a phantom is the estate's row and not the user's.
-    expect(screen.getByText('Start from a sample'),
+    expect(screen.getByText('Samples'),
       'the empty library greets the keeper instead of accusing their filters').toBeTruthy();
-    expect(screen.queryByLabelText('Search settlements, NPCs, and powers'),
+    expect(screen.queryByLabelText('Search'),
       'and no toolbar offers to search a shelf with nothing on it').toBe(null);
   });
 
@@ -265,7 +265,7 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     // of any filter can produce.
     expect(recoverySentence(),
       'the offer names what clearing the filters would actually put back on the shelf')
-      .toBe('see all 5 saved settlements');
+      .toBe('5 saved settlements are hidden');
   });
 
   test('U50-3: the minimal face keys on the shelf, so a phantom cannot draw the full toolbar over a small library', async () => {
@@ -289,7 +289,7 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     // full six-control face was being drawn for a four-town shelf.
     expect(searchBox().placeholder,
       'the minimal face, keyed on the four settlements the GM can actually reach')
-      .toBe('Search 4 settlements…');
+      .toBe('4 settlements…');
     expect(selectToggle(),
       'and the minimal face ships no Select toggle at all — the second witness to the face')
       .toBe(null);
@@ -305,12 +305,12 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     // THE THRESHOLD VALUE IS THE OWNER'S. Five saves is the full face, as it has been
     // since the legibility wave — this unit moved the COUNT that is compared, never the 5.
     expect(searchBox().placeholder, 'five saves still draws the full face')
-      .toBe('Search 5 settlements, NPCs and powers…');
+      .toBe('5 settlements, NPCs and powers…');
     expect(selectToggle(), 'with its Select toggle').toBeTruthy();
 
     fireEvent.change(searchBox(), { target: { value: 'zzzz' } });
     expect(recoverySentence(), 'and the recovery sentence counts the whole library')
-      .toBe('see all 5 saved settlements');
+      .toBe('5 saved settlements are hidden');
 
     cleanup();
     storeState = baseStore();
@@ -319,7 +319,7 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     // AND THE OTHER SIDE OF THE SAME THRESHOLD: four saves is the minimal face, which is
     // what proves U50-3 measured the COUNT rather than a moved boundary.
     expect(searchBox().placeholder, 'four saves is still the minimal face')
-      .toBe('Search 4 settlements…');
+      .toBe('4 settlements…');
     expect(selectToggle(), 'which ships no Select toggle').toBe(null);
   });
 });

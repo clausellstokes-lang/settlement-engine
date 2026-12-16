@@ -13,6 +13,7 @@
 
 import { ClerkNote, ClerkNoteStrong } from './ClerkNote.jsx';
 import IconButton from '../primitives/IconButton.jsx';
+import { SIZE_LABEL } from '../../config/tierFacts.js';
 
 export function WizardLoadedBanners({
   loadedFromSave,
@@ -24,25 +25,25 @@ export function WizardLoadedBanners({
     <>
       {loadedFromSave && (
         <ClerkNote
-          rubric="Config loaded"
+          rubric="Choices loaded"
           actions={
-            <IconButton glyph="×" label="Clear loaded config" tone="ghost" size="md" onClick={clearLoadedFromSave} />
+            <IconButton glyph="×" label="Clear loaded choices" tone="ghost" size="md" onClick={clearLoadedFromSave} />
           }
         >
           <ClerkNoteStrong>{loadedFromSave.name}</ClerkNoteStrong>
-          {loadedFromSave.tier ? <>{' · '}{loadedFromSave.tier}</> : null}
+          {loadedFromSave.tier ? <>{' · '}{SIZE_LABEL[loadedFromSave.tier] || loadedFromSave.tier}</> : null}
         </ClerkNote>
       )}
 
       {importedNeighbour && (
         <ClerkNote
-          rubric="Neighbour active"
+          rubric="Neighbor active"
           actions={
-            <IconButton glyph="×" label="Clear neighbour" tone="ghost" size="md" onClick={clearNeighbour} />
+            <IconButton glyph="×" label="Clear neighbor" tone="ghost" size="md" onClick={clearNeighbour} />
           }
         >
           <ClerkNoteStrong>{importedNeighbour.name}</ClerkNoteStrong>
-          {importedNeighbour.tier ? <>{' · '}{importedNeighbour.tier}</> : null}
+          {importedNeighbour.tier ? <>{' · '}{SIZE_LABEL[importedNeighbour.tier] || importedNeighbour.tier}</> : null}
         </ClerkNote>
       )}
     </>

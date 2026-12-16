@@ -117,6 +117,58 @@ READS THIS RE-AIM BEFORE IT JOINS (sent whole by message). `src/components/auth/
 name the meter or the Library, 844 passed; the three browser cases, 3 passed at 1,440 and 390; the census's Library cases,
 2 passed.
 
+### UNIT (38), THE LANDING HERO'S TWO PLACES UNDER THE WORDS' FLOOR (the chair's order of 04:46 UTC; found by STRICT A 1)
+
+MEASURED (Chromium, the landing signed out, computed): the hero's button word "Forge your first settlement" 14 px at 1,440
+but 13 px at 390 and at 360 (the shared button's `lg` size; the landing passed its 14 px at the desk alone); the free line
+"Free. No account needed." in the paper's pale at 70% (`rgba(251,245,230,0.7)`), 14 px bold. ITS GROUND, read from the pixels
+behind the line with the line made transparent, reduced motion: lightest pixel `rgb(88,79,63)` at 1,440 and `rgb(89,79,64)`
+at 390. Contrast of the line's ink on that lightest pixel (WCAG): 4.60 at 70% by this seat's measure (STRICT A read 4.31 by
+its own).
+
+| place | old | new |
+|---|---|---|
+| the hero's button word, 390 and 360 | 13 px | 14 px (the landing's `DESK_TYPE` passed at every width; the words, the button and its press unchanged) |
+| the free line's ink, 1,440 and 390 | pale at 70%: 4.60 to 1 on its lightest ground | pale at 88% (the hero's own sub-line ink): 6.19 to 1 at 1,440, 6.16 at 390, on its lightest ground |
+
+Its words and size unchanged. PICTURES: `landing-hero-38-1440.jpg` and `landing-hero-38-390.jpg` beside this file. RUN: the 65
+unit files that name the landing, 62 passed; the two red (`tests/ui/homeLanding.test.jsx`, `tests/ui/lookSiteHome.test.jsx`)
+are red on the lane's tip without this change, run alone there.
+
+### UNIT (38)(b) AND (c), WIDENED (the chair's order of 04:46 UTC; found by STRICT E 1 on the Compendium)
+
+MEASURED ON THE FOURTH MERGE (`495d06e12`, the tip of `lane/fifth-join-2026-12-13`, in a scratch worktree, its own dev server,
+signed in by the stand-in session), every visible shared button with words in `main` and the page header's kicker, at 1,440,
+390 and 360: `/compendium`, `/compendium/custom`, `/compendium/operations`, `/terms`, `/settlements`, `/create`.
+
+(38)(b) THE SHARED SMALL BUTTON: ALREADY CURED THERE, NOT BUILT HERE. On the fourth merge every such button prints at 14 px
+at all three widths (CURES LOOK 1's unit (12), `PRESSED_FLOOR`, set `sm`, `md` and `lg` to 14 in `Button.jsx`), and no page
+scrolls sideways at 390 or 360. This lane does not yet hold that merge (its `sm` reads 11 px at the desk): building it here
+would be the same change twice. When the chair sends the merge's sha, it joins this lane by the merge.
+
+(38)(c) THE PAGE HEADER'S KICKER: its size already 12 px on the fourth merge at every width (unit (12)'s desk floor in
+`chromeFontSize`); its INK cured here: `PageHeader.jsx`'s kicker from the gold (`GOLD_DEEP`, `rgb(140,111,50)`), 4.18 to 1 on
+the paper `rgb(247,240,228)`, to the body's ink (`BODY`, `rgb(74,59,34)`), 9.56 to 1, the ink the site's other kickers
+("LEGAL", "RULES AND DATA REFERENCE") already wear. The kicker of every Compendium section page and of the operator console.
+PICTURES, `/compendium/custom`, the fourth merge before and the same with this change after: `kicker-38c-before-1440.jpg`,
+`kicker-38c-before-390.jpg`, `kicker-38c-after-1440.jpg`, `kicker-38c-after-390.jpg` beside this file. RUN: the 13 unit files
+that name the page header, 11 passed; the two red are red on the base (`phoneChromeFloor.census`, `aboutManifesto`).
+
+### UNIT (39), THE CRISIS AND RUMORS TABS TAKE THE SIGN (the chair's order of 05:02 UTC)
+
+`src/styles/a11y.css`, this seat's section: `:not(.is-crisis):not(.is-launch)` taken off `.lk-tabs__sub.lk-tabs__tab--act` in
+all five places it stood (the transition, the hover's ink, the hover's stroke and underline, the focus's ink, the focus's
+stroke and underline), and nothing else. No pin asserted the old exclusion (no test reads `a11y.css` for it; the five unit
+files that name `is-crisis` or `is-launch` ran: 58 passed, 4 red in `tests/ui/lookChromeIndexTabs.test.jsx`, red on this
+lane's tip without the change). MEASURED at 1,440 on a made draft that carries a Crisis tab (the third forged): at rest
+`rgb(226,90,79)`, no stroke, no underline; under the pointer the ink `rgb(27,20,8)`, a 0.375 px stroke, an underline, as on
+Overview (Overview chosen: its own ink kept, the stroke and the underline). ON THIS LANE the Crisis tab still stands on the
+dark bar's ground (the owner's orders that draw it as its siblings are on `lane/cures-look-2026-12-16`, not yet merged
+here), so under the pointer the dark ink stands on that dark ground; where it is drawn as its siblings the sign reads as on
+any tab. No picture kept: this lane's would show the ground that is going. FOR THE CHAIR: a LAUNCH sub-tab (`is-launch`)
+still keeps its launch ground on every tree read (`lane/cures-look-2026-12-16` at `d854a3c7c` among them), so the sign now
+puts the paper's dark ink on that ground under the pointer.
+
 ### CHOICES MADE, FOR STRIKING
 
 1. Inline colour outweighed by `!important` on the hover and focus lines alone (the rest state untouched).
@@ -161,10 +213,22 @@ name the meter or the Library, 844 passed; the three browser cases, 3 passed at 
 20. (35) The meter's `onSignIn` prop is taken out with the button (and the Library's one call of it), not left unread.
 21. (35) The browser case's title now names the header's "Sign in" (its cases' names unchanged).
 
+22. (38) The free line takes 88%, the ink the hero's sub-line already wears, not the least alpha that passes (about 72%):
+    one ink for the hero's two quiet lines, and a margin over any measure of its painted ground.
+23. (38) The button's word is raised by the landing's own style at its call site (14 px at every width), not by changing
+    the shared button's `lg` size.
+
+24. (38)(c) The kicker takes the body's ink, not a deeper gold: the site's other kickers already wear it.
+25. (38)(b) Not rebuilt in this lane: the fourth merge already holds it (unit (12)); measured there instead.
+
+26. (39) Removed in all five rules exactly as ordered, the launch exclusion with it, though the launch tab keeps a ground.
+
 ### TO FIX AFTERWARDS
 
 - `tests/components/createFormFrame.test.jsx`: one case timed out at 20 s inside a batch of thirty files; alone, 33 of 33
   pass on this tip.
+- A launch sub-tab (`is-launch`) keeps its launch ground; since (39) the sign's dark ink lands on it under the pointer.
+- `tests/ui/homeLanding.test.jsx` (1) and `tests/ui/lookSiteHome.test.jsx` (1): red on the lane before (38), not this lane's.
 - Red on the base and still red, not this lane's: `tests/components/arrowHeader.test.jsx` (1),
   `tests/components/phoneChromeFloor.census.test.js` (3), `tests/components/primitives/editorHalo.test.jsx` (2), run by name
   in a worktree at the base.
@@ -173,7 +237,12 @@ name the meter or the Library, 844 passed; the three browser cases, 3 passed at 
 
 1. Fetch `lane/link-reach-2026-12-16` by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the chair's file
    `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` X-7 onward, the seating message in `seats/`, then this file.
-2. Units 1, 2 and 3 pushed (the census spec
-   `e2e/link-sign-census.spec.js`).
-3. THE THIRD MERGE is merged in (`eafdbfab`) and its pages are in the census. Next: whatever the chair sends; on a further
-   merge, merge it in (never rebase), run the census and the by-name set, push.
+2. CLOSED by the chair at 05:10 UTC on 2026-12-16 ("Your order holds nothing more"). Every unit pushed and accepted: 1, 2, 3
+   (the census `e2e/link-sign-census.spec.js`), the third merge's pages, the Library's road, the blot's hover wave
+   (`e2e/blot-hover-wave.spec.js`), (34), (35) (its sign-in re-aim read by the chair), (38), (38)(c), (39). (38)(b) was found
+   already cured on the fourth merge (`495d06e12fc2e5ebfe31d9e8d95f475a71c91dfd`), which this lane does not hold.
+3. Open for whoever the chair names: the launch sub-tab under the sign (TO FIX AFTERWARDS); the chair's acceptance of (39)
+   names eight places, this seat removed the exclusion where it stood, five rules, the selector gone from all of them.
+4. Running the browser cases here: a scratch Playwright config pointing at `/opt/pw-browsers/chromium`, traces off, the three
+   dev servers (`npm run dev -- --mode e2e` on 5173; 5174 with the mock Supabase variables; 5175 the flagged client) started
+   by hand. The Library's road is `/settlements`.

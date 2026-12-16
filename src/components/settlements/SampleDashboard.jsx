@@ -1,4 +1,4 @@
-import { MUTED, SECOND, sans, FS } from '../theme.js';
+import { MUTED, SECOND, INK, sans, serif_, FS } from '../theme.js';
 import { SAMPLE_SETTLEMENTS } from '../../data/sampleSettlements.js';
 import { SampleCard } from './SampleCard.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -20,21 +20,26 @@ export function SampleDashboard({ onFork, forkingId, tier }) {
       {/* THE NOTE LEFT THE EMPTY LIBRARY (the chair's N-136 point 2 (f); COMMON point 15, the
           plain surface): the empty Library is its label, its one line and its samples, and
           prints no note in a keeper's voice (tests/components/emptyLibraryNoNote.test.jsx). */}
+      {/* THE EMPTY PAGE (STRICT F 1, rows 22 to 25; T-48 point 3 (f)): a short title that names what is absent, one
+          sentence of how things come to be there, then the samples under their label. */}
+      <h2 style={{ margin: '0 0 6px', textAlign: 'center', fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK }}>
+        No saved settlements
+      </h2>
+      <p style={{
+        margin: '0 auto 14px', maxWidth: 460,
+        fontSize: FS.sm, color: SECOND, lineHeight: 1.5,
+        textAlign: 'center', fontFamily: sans,
+      }}>
+        {isAnon ? 'Forge your own from a sample.' : 'Save a settlement you forge, or forge your own from a sample.'}
+      </p>
       <div style={{
         fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: MUTED,
         textTransform: 'uppercase', letterSpacing: '0.06em',
         marginBottom: 10,
         textAlign: 'center',
       }}>
-        Start from a sample
+        Samples
       </div>
-      <p style={{
-        margin: '0 auto 14px', maxWidth: 460,
-        fontSize: FS.sm, color: SECOND, lineHeight: 1.5,
-        textAlign: 'center', fontFamily: sans,
-      }}>
-        Three samples you can fork into {isAnon ? 'a draft' : 'your own saves'}.
-      </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {SAMPLE_SETTLEMENTS.map(sample => (
           <SampleCard

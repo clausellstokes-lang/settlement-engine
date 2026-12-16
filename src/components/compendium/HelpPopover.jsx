@@ -21,7 +21,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { FS, ELEV, PARCH_100, INK, BODY, GOLD, GOLD_DEEP, sans, serif_ } from '../theme.js';
+import { FS, ELEV, PARCH_100, INK, BODY, GOLD, GOLD_DEEP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { flag } from '../../lib/flags.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
@@ -115,13 +115,7 @@ export default function HelpPopover({ topic, label = 'Help', name }) {
           }} />
           {registered ? (
             <>
-              <div style={{
-                color: GOLD_DEEP,
-                fontFamily: serif_,
-                fontWeight: 600, fontSize: FS.md, marginBottom: 4,
-              }}>
-                {title}
-              </div>
+              {/* No title: a note does not say its field's name again (STRICT C, row N2). */}
               <div style={{ color: INK }}>{body}</div>
               <a
                 href={anchor ? `/compendium#${anchor}` : '/compendium'}
@@ -131,7 +125,7 @@ export default function HelpPopover({ topic, label = 'Help', name }) {
                   textDecoration: 'underline',
                 }}
               >
-                Read full reference →
+                Go to the Compendium
               </a>
             </>
           ) : (
@@ -147,7 +141,7 @@ export default function HelpPopover({ topic, label = 'Help', name }) {
                   textDecoration: 'underline',
                 }}
               >
-                Open Compendium →
+                Go to the Compendium
               </a>
             </>
           )}

@@ -30,7 +30,9 @@ vi.mock('../../src/store/index.js', () => {
 
 import HowToUse from '../../src/components/HowToUse.jsx';
 
-const DM_CLOSED = 'At-the-table view of whatever you have open: the dossier at a glance and the session ledger, with a player-safe face you can turn around. Open the DM Screen.';
+// STRICT I 1 (2026-12-16): the reachable row's words moved with the strict pass (its table, row 71); the opened row is behind the
+// shut door and stands as it was.
+const DM_CLOSED = 'The open settlement at a glance for play, with its session ledger and a face you can show players. Open the DM Screen.';
 const DM_TODAY = 'At-the-table view of whatever you have open: the Chronicler’s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. Open the DM Screen.';
 
 /** The line beside the Reference's "DM Screen" label. */
@@ -45,7 +47,7 @@ describe('(a) row 1: the Guide\'s row for the DM Screen', () => {
     const row = dmRow(container);
     expect(row.textContent).toBe(DM_CLOSED);
     expect(row.querySelector('a[href="/screen"]').textContent).toBe('Open the DM Screen');
-    for (const closed of ['letter', 'auspice']) expectAbsentWithAnchor(row.textContent.toLowerCase(), closed, 'the session ledger', 'the DM Screen row');
+    for (const closed of ['letter', 'auspice']) expectAbsentWithAnchor(row.textContent.toLowerCase(), closed, 'session ledger', 'the DM Screen row');
   });
 
   test('the Realm opened by the helper: today\'s row, to the character', () => {

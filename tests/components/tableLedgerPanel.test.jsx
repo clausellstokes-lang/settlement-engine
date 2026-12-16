@@ -156,10 +156,10 @@ describe('TableLedgerPanel — the four economy verbs offer only actionable targ
     STORE = storeFor(settlement);
     render(<TableLedgerPanel />);
     pickKind('structure-harm');
-    expect(screen.queryByRole('group', { name: 'Magnitude' })).toBeTruthy();
+    expect(screen.queryByRole('group', { name: 'How much' })).toBeTruthy();
     for (const kind of ['structure-restored', 'supply-loss', 'supply-restored']) {
       pickKind(kind);
-      expect(screen.queryByRole('group', { name: 'Magnitude' }), kind).toBeNull();
+      expect(screen.queryByRole('group', { name: 'How much' }), kind).toBeNull();
     }
   });
 

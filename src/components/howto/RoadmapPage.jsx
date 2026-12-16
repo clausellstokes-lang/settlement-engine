@@ -82,8 +82,7 @@ export default function RoadmapPage({ onNavigate }) {
     <div className="sg">
       <div className="sg-sheet sg-sheet--reading">
         <div className="sg-head">
-          <div className="sg-kicker">Roadmap</div>
-          <h1>Where the world is going</h1>
+          <h1>Roadmap</h1>
         </div>
 
         {groups.map(({ status, entries }) => (

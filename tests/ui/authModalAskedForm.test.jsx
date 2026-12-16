@@ -35,21 +35,21 @@ describe('SIGNIN 15 P7 G14: the form asked for, held beside the open flag', () =
   test('the pop-up opened with the form asked for shows it; with none it shows sign in', () => {
     useStore.getState().setAuthModalOpen(true, 'signup');
     render(<AuthModal onClose={() => {}} />);
-    expect(heading()).toBe('Create your account');
+    expect(heading()).toBe('Create account');
     cleanup();
     useStore.getState().setAuthModalOpen(false);
     useStore.getState().setAuthModalOpen(true);
     render(<AuthModal onClose={() => {}} />);
-    expect(heading()).toBe('Welcome back');
+    expect(heading()).toBe('Sign in');
   });
 
   test('(c) an address still shows its own form, whatever was asked for', () => {
     useStore.getState().setAuthModalOpen(true, 'signup');
     render(<AuthModal onClose={() => {}} address="reset-password" />);
-    expect(heading()).toBe('Reset your password');
+    expect(heading()).toBe('Reset password');
     cleanup();
     render(<AuthModal onClose={() => {}} address="signin" />);
-    expect(heading()).toBe('Welcome back');
+    expect(heading()).toBe('Sign in');
   });
 
   test('E-32 (i): while a person is signed in an opening sets nothing (no flag, no form); a close still clears', () => {

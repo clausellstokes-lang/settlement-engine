@@ -25,7 +25,7 @@ describe('the custom population has no ceiling', () => {
       });
     });
     const { getByLabelText } = render(<ConfigurationPanel />);
-    const input = getByLabelText('Custom Population');
+    const input = getByLabelText('Population');
     expect(input.getAttribute('min')).toBe('10');
     expect(input.hasAttribute('max')).toBe(false);
   });

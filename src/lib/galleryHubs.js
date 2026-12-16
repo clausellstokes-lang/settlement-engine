@@ -9,7 +9,8 @@
  *   • terrain kinds  — /gallery/terrain/:kind   (TERRAIN_OPTIONS, 7)
  *   • tiers          — /gallery/tier/:tier      (TIER_OPTIONS, 6)
  *   • at war         — /gallery/at-war          (the gallery_facet_at_war facet)
- *   • most alive     — /gallery/most-alive      (the 'most_alive' sort, 148)
+ *   (the 'most alive' collection, /gallery/most-alive, is gone: it ranked by the living world's figure, which no Gallery view
+ *   prints (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51)); its address keeps its route and reaches the hub page's unknown-collection notice)
  * = 15 hubs. The option arrays are imported from the CANONICAL vocabulary
  * module (components/gallery/galleryUtils.js — zero-import, node-safe), so a
  * facet vocabulary change reshapes the hub set automatically.
@@ -60,13 +61,6 @@ export const GALLERY_HUBS = Object.freeze([
     title: 'Settlements at War',
     blurb: 'Public settlements published from campaigns whose realms are at war: sieges underway, trade wars flipped.',
     query: Object.freeze({ filters: Object.freeze({ atWar: true }) }),
-  }),
-  Object.freeze({
-    id: 'most-alive',
-    path: '/gallery/most-alive',
-    title: 'The Most Alive Worlds',
-    blurb: 'Settlements from the most deeply simulated campaigns: ranked by lived world-time and pulse history, not clicks.',
-    query: Object.freeze({ sort: 'most_alive' }),
   }),
 ]);
 

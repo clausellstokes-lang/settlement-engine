@@ -220,7 +220,7 @@ const phantomRow = (seed, name, n) => {
 
 /** The search box, whose placeholder is the minimal face's ONLY statement of the count. */
 const searchBox = () => /** @type {HTMLInputElement} */ (
-  screen.getByLabelText('Search settlements, NPCs, and powers'));
+  screen.getByLabelText('Search'));
 
 /**
  * The full face's count sentence, found by its SHAPE rather than its value — the toolbar
@@ -274,7 +274,7 @@ describe('U23 — the shelf\'s count sees only what the shelf shows', () => {
     // to offer to search a settlement that is not on the shelf and cannot be put there.
     expect(searchBox().placeholder,
       'the toolbar counts the settlements the GM can actually reach')
-      .toBe('Search 3 settlements…');
+      .toBe('3 settlements…');
   });
 
   test('C2: five real saves and one phantom — the full face reads "5 settlements", not "5 of 6"', async () => {

@@ -44,9 +44,8 @@ export default function AboutWhatThisIs() {
     <div className="sg">
       <div className="sg-sheet sg-sheet--reading">
         <div className="sg-head">
-          <div className="sg-kicker">What this is</div>
-          <h1>A settlement that remembers what your players did to it.</h1>
-          <p className="sg-deck">A deterministic world simulator, and how it works.</p>
+          <div className="sg-kicker">About</div>
+          <h1>A settlement where every fact has a cause.</h1>
         </div>
         <AboutManifesto />
         <CompareSection />

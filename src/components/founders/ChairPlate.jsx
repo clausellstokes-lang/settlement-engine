@@ -63,7 +63,7 @@ export default function ChairPlate({ chair, onOpen }) {
   // The accessible name says everything the plate says visually, in the order a
   // listener needs it: which chair, who holds it, what they are, when they sat.
   const spoken = [
-    `Seat ${numeral}`,
+    `Chair ${numeral}`,
     named ? chair.displayName : 'held',
     ringLabel,
     seated,
@@ -82,7 +82,7 @@ export default function ChairPlate({ chair, onOpen }) {
         style={ringTone ? { ...ROW_CONTROL, padding: `${SP.sm}px ${SP.md}px`, '--sf-btn-bg': 'var(--sem-page-bg)' } : ROW_CONTROL}
       >
         <span className="sg-hall-chair">
-          <span className="sg-hall-seat">Seat {numeral}</span>
+          <span className="sg-hall-seat">Chair {numeral}</span>
           <span className={named ? 'sg-hall-name' : 'sg-hall-name sg-hall-name--held'}>
             {named ? chair.displayName : 'This chair is held'}
           </span>

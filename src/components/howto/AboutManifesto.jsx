@@ -106,40 +106,37 @@ export default function AboutManifesto() {
             (owner placement: the About page opens under the maker's seal). */}
         <div style={{ marginBottom: 18 }}><HouseColophon size={56} /></div>
         <p>
-          You set the conditions (terrain, trade, the pressures a region is under) and the simulator
-          derives a settlement that fits them: its institutions, its economy, its power
-          structure, the secrets its people carry.
+          You set the conditions: the terrain, the trade, the pressures on the region. A settlement
+          is forged to fit them, with its institutions, its economy, who holds power and the secrets
+          its people keep.
         </p>
       </Band>
-      <Plate bare caption="The simulator derives the dossier; the dossier draws the maps; the AI narrates from that state and never writes to it; play sets the constraints for the next turn.">
+      <Plate bare caption="Your conditions forge the dossier; the dossier draws the maps; AI writes the narration from it; play sets the next conditions.">
         <WholeLoopSchematic />
       </Plate>
 
       {/* ── BAND 2 · THE PHILOSOPHY LADDER ─────────────────────────────────── */}
-      <Band id={anchorFor('premise')} title="The premise">
+      <Band id={anchorFor('premise')} title="Built from causes">
         <p>
-          Ask a table what happened after they burned the granary. In most worlds, nothing:
-          the fire was a scene, and the scene is over. Here, the mill has no grain to turn, so
-          flour is scarce, so bread prices climb next season, so the garrison that ate on credit
-          starts to grumble. Nobody scripted that chain. It fell out of the same supply web that
-          built the settlement in the first place.
+          Ask a table what happened after they burned the granary. In most games, nothing:
+          the fire was a scene, and the scene is over. Here the mill has no grain, so flour is
+          scarce, so bread prices climb next season, so the garrison that ate on credit starts to
+          grumble. Nobody wrote that chain. It falls out of the same supply web that built the
+          settlement.
         </p>
         <p>
-          That is <strong>constraint-driven worldbuilding</strong>. You
-          constrain what is possible, and the settlement that comes out satisfies every constraint
-          at once. It is meaningfully
-          different from rolling on a table or picking from a list,
-          and it is why the coherence holds up when players push on it.
+          The settlement meets every condition you set at once, so it holds together when players
+          push on it.
         </p>
         <p>
-          When a settlement lacks what a player is looking for, the gap is part of the world. A
-          frontier settlement has no one to lift a curse because no institution here provides one. So the
-          party asks who would know someone who does, how far they would have to travel, and what it
-          would cost to bring that help here.
+          When a settlement lacks what a player looks for, the gap is part of the settlement. A frontier
+          settlement has no one to lift a curse, because no institution there provides one. So the
+          party asks who knows someone who does, how far they must travel, and what that help would
+          cost.
         </p>
         <p>
-          Sometimes what comes out is not what you pictured. You imagined a cathedral town; the
-          constraints gave you a garrison and a black market. Ask why the church never reached this
+          Sometimes what comes out is not what you pictured. You imagined a cathedral town; your
+          conditions gave you a garrison and a black market. Ask why the church never reached this
           far, and what fills the space where it did not.
         </p>
       </Band>
@@ -153,143 +150,125 @@ export default function AboutManifesto() {
           ABOUT-CURRENT-2026-11-10.md). */}
       <Band id={anchorFor('table')} title="A canvas to build on and a world to explore">
         <p>
-          Homebrew rarely dies for want of ideas. It dies of bookkeeping. A world of thirty settlements
-          needs an economy, a cast of people with reasons and a history for each, all of it
-          remembered a year later when the party doubles back. Here that work is done and kept true.
-          You set the frame: the terrain, the trade, the pressures, what the settlement cares about. A whole
-          settlement stands inside it, and from then on it is yours. Name it. Regenerate the draft if
-          it does not fit. Keep your own notes beside it. With Cartographer, rename anyone in it, add
-          your own institutions and gods, and link your towns as neighbours.
+          Homebrew rarely dies for want of ideas. It dies of bookkeeping. Thirty settlements need an
+          economy, people with reasons and a history for each, all remembered when the party doubles
+          back a year later. Every settlement you forge is yours. Name it. Forge again if it does not
+          fit. Keep your own notes beside it. With Cartographer, rename anyone in it, add your own
+          institutions and gods, and link your settlements as neighbors.
           {/* The custom content page is closed (lib/underDevelopment.js): the mark at the sentence's end. */}
           <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />
         </p>
         <p>
-          It is also somewhere to go. A city here is quarter after quarter of working institutions, the
-          mill, the forge, the church, the watch, and each has a named person in it who wants
-          something. Ask where the smith&rsquo;s iron comes from and there is an answer. Ask who holds
-          power and who stands against them and there is an answer to that too. Whichever way your
-          players push, there is already something there, so you can say yes without checking your
-          notes for a contradiction.
+          It is also somewhere to go. A city here is quarter after quarter of working institutions: the
+          mill, the forge, the church, the watch, each with a named person who wants something. Ask
+          where the smith&rsquo;s iron comes from, or who holds power and who opposes them, and there
+          is an answer. Whichever way your players push, something is already there, so you can say
+          yes without checking your notes.
         </p>
         <p>
-          Hand them the town itself. A private link opens the players&rsquo; own page: the town as a
-          visitor would know it, its trade, its services, who governs, the faces worth knowing. Your
-          secrets are left out, and so is anything you choose to hide. They read it between sessions
-          and arrive with plans. The link stays the same for the life of the town.
+          Hand them the settlement itself. A private link opens the players&rsquo; page: the
+          settlement as a visitor knows it, its trade, its services, who governs, the faces worth
+          knowing. Your secrets are left out, and so is anything you choose to hide. The link stays
+          the same for the life of the settlement.
         </p>
       </Band>
 
       {/* ── BAND 4 · THE MECHANISM (tick diagram BEFORE the text) ──────────── */}
-      <Band id={anchorFor('mechanism')} title="One tick, in dependency order">
-        <Plate caption="A seed, your constraints and the prior state feed one deterministic tick.">
+      <Band id={anchorFor('mechanism')} title="How a settlement is forged">
+        <Plate caption="Your conditions and what came before go in; the same start always forges the same settlement.">
           <TickDiagram />
         </Plate>
         <p>
-          The landing page&rsquo;s settlement, {CD.meta.demoWorld.name}, is forged from a fixed
-          seed, and a test fails the build if it comes out different.
-        </p>
-        <p>
-          The <A href="/compendium?tab=operations">operation registry</A> lists all{' '}
-          {shownOperations(CD.operations.entries).length} operations the simulator can perform, each with its class and whether it
+          The Compendium&rsquo;s <A href="/compendium?tab=operations">Operations</A> lists all{' '}
+          {shownOperations(CD.operations.entries).length}, each with its class and whether it
           can be undone.
         </p>
         <p>
-          The simulation moves world-level state: economies, institutions, the powers and who holds
-          them. It kills no named character: that story is yours to tell.
+          As time passes, economies, institutions and who holds power change. No named character
+          dies of it: that story is yours to tell.
+          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
+          <UnderDevelopmentMark doors={DOOR.REALM} />
         </p>
-        <p>
-          The town map is drawn from the same settlement as the dossier.
-        </p>
-        <Mechanism title="The inputs">
-          Your slider
-          values, trade route, terrain, stress conditions, forced or excluded institutions, and
-          neighbour relationships are all constraints, and the simulator finds the most internally
-          coherent settlement that satisfies all of them at once. Change one constraint and you get
-          a systematically different settlement.
+        <Mechanism title="What you set">
+          Your priorities, trade route, terrain, stresses, the institutions you force or exclude and
+          your neighbors are all conditions. Change one and you get a different settlement.
         </Mechanism>
-        <Mechanism title="Sliders shift probability; supply chains create fragility">
-          The five priority sliders don&rsquo;t guarantee institutions. They shift their probability
-          and interact, so a high-Religion, low-Magic settlement tips toward heresy suppression. Production
-          is sequential: a tannery needs hides, a leatherworker needs tanned leather, an armorer needs
-          both leather and metal. Break one link and the downstream chain fails.
+        <Mechanism title="Priorities and supply chains">
+          The five priorities make an institution more or less likely; they guarantee none. They also
+          interact, so high Religion with low Magic tips a settlement toward heresy suppression.
+          Production runs in a chain: a tannery needs hides, a leatherworker needs leather, an armorer
+          needs leather and metal. Break one link and everything after it fails.
         </Mechanism>
         <Mechanism title="Magic can stand in for a broken supply chain">
-          A high-magic settlement gains arcane institutions, and its magic also buffers against
-          material shortfall. Arcane supply can substitute for missing infrastructure, so a settlement with
-          no farmland and no road access can still hold together on magic alone. Lower the magic and
-          that same settlement tips into a viability warning. The dossier&rsquo;s viability view shows which
-          supply chains are real and which are being propped up by magic or trade.
+          A high-magic settlement gains arcane institutions, and its magic makes up for shortages. A
+          settlement with no farmland and no road can hold together on magic alone. Lower the magic and
+          the same settlement shows a viability warning. The dossier shows which supply chains are real
+          and which are propped up by magic or trade.
         </Mechanism>
-        <Mechanism title="Prosperity is an output">
-          You don&rsquo;t set how prosperous a settlement is. It falls out of export volume and value, the
-          number of income sources, trade access, how complete the supply chains are, the safety
-          profile, and the stresses in play. A comfortable-looking settlement can rest on a fragile
-          base, and the viability view names exactly which of those factors are holding the number up
-          and which are absent, so the decline is one you can see coming.
+        <Mechanism title="Prosperity is earned, not set">
+          It comes from exports and their value, the number of income sources, trade access, how
+          complete the supply chains are, safety, and the stresses in play. A comfortable settlement
+          can rest on a fragile base. The dossier names which of these hold its prosperity up and which
+          are missing, so you can see a decline coming.
         </Mechanism>
-        <Mechanism title="Stresses compound into new conditions">
-          Two stresses together make a third, named thing. Famine in a politically fractured settlement
-          becomes food distribution contested by powers, which changes who is hoarding, which bloc
-          controls the grain, and where the danger sits. The dossier names the compound condition
-          beside its parts.
+        <Mechanism title="Two stresses make a third">
+          Famine in a divided settlement becomes a fight among its powers over food, which changes who
+          hoards, who controls the grain and where the danger sits. The dossier names the combined
+          stress beside its two parts.
         </Mechanism>
-        <Mechanism title="Who your neighbour is changes the economy">
-          A settlement is shaped by its neighbour before its own institutions are even chosen. A trade
-          partner skews production toward complementary exports; a rival suppresses them; a patron
-          leaves the settlement partly dependent on what the patron demands. Two identical configurations
-          become two different economies depending on who sits next door.
+        <Mechanism title="Your neighbor changes the economy">
+          A neighbor shapes a settlement before its institutions are chosen. A trade partner turns
+          production toward exports that complement the partner&rsquo;s; a rival suppresses them; a patron leaves
+          the settlement partly dependent on its demands. Otherwise identical conditions make two
+          different economies, depending on who is next door.
         </Mechanism>
-        <Mechanism title="Legitimacy and the ruling power">
-          A power’s raw strength comes from its institutions and priorities, but effective power bends to how legitimate the governing authority is. When governance falters, the ruling power weakens and criminal strength grows to fill the gap. So every economic or military swing shifts who holds the settlement, through its legitimacy.
+        <Mechanism title="Legitimacy bends power">
+          A power&rsquo;s strength comes from its institutions and priorities, but it bends to how
+          legitimate the government is. When the government falters, the ruling power weakens and crime
+          grows to fill the gap. So every swing in the economy or the army shifts the balance of who
+          holds the settlement.
         </Mechanism>
-        <Mechanism title="The causal variables">
-          Once a campaign advances, {CD.causal.variableCount} live causal variables sit under every
-          settlement (food security, public legitimacy, defense readiness, criminal opportunity,
-          and the rest) each with a score, a band ({CD.causal.bands.join(' / ')}), and named
-          contributors. Above them ride {CD.pressures.count} pressures: the directional strain on
-          the settlement, each carrying its own reasons, so &ldquo;high external threat&rdquo; always names
-          the deployment or the famine driving it. Advance time and they shift together: a war drains
-          economic capacity, which lowers the settlement&rsquo;s strength, which feeds the drive back
-          toward peace. That loop is why the war layer ends its own wars.
+        <Mechanism title="What changes as time passes">
+          Once a campaign moves forward, every settlement carries {CD.causal.variableCount} measures,
+          such as food security, public legitimacy, defense readiness and criminal opportunity. Each
+          has a score, a band ({CD.causal.bands.join(' / ')}) and the causes behind it. Over them stand{' '}
+          {CD.pressures.count} pressures, each with its reasons, so &ldquo;high external threat&rdquo;
+          always names the army or the famine behind it. As time passes they move together: a war
+          drains the economy, which weakens the settlement, which pushes it back toward peace. That is
+          why wars end on their own.
           {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
           <UnderDevelopmentMark doors={DOOR.REALM} />
         </Mechanism>
-        <Mechanism title="Every change carries a why-trace">
-          Each tick writes a before-and-after diff over the causal variables, with the reasons the
-          dossier shows beside every delta.
+        <Mechanism title="Every change has its reason">
+          Each time a campaign moves forward, it records what changed in those measures, and
+          the dossier shows the reason beside each change.
+          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
+          <UnderDevelopmentMark doors={DOOR.REALM} />
         </Mechanism>
       </Band>
 
       {/* ── BAND 5 · THE AI SECTION ────────────────────────────────────────── */}
       <Band id={anchorFor('ai')} title="Where the AI fits">
+        {/* The strict pass, unit H, rows 41 to 43, ruled by the chair. */}
         <p>
-          The optional features here use generative AI.
-        </p>
-        {/* What stood in a slate-striped, tinted box is one paragraph of the prose, in place. */}
-        <p>
-            The AI works in three stages, and each stage has exactly one job. An analyst
-            <strong> reads </strong>
-            the simulated state: the facts the simulator already derived. A compiler
-            <strong> proposes </strong>
-            table-ready prose or a plan, grounded in those facts. And only the deterministic simulator
-            <strong> writes </strong>
-            to canon, through the same named operations everything else uses.
+          AI writes the narration. You can remove it at any time.
         </p>
         <p>
-          Because the brief the AI works from is coherent, the fiction it produces stays consistent
-          across many queries. Everything it needs is in the brief.
+          The Surveyor answers from the settlement&rsquo;s own facts.
+        </p>
+        <p>
+          The AI writes from the settlement&rsquo;s own dossier.
         </p>
       </Band>
 
       {/* ── BAND 6 · THE CLOSE ─────────────────────────────────────────────── */}
-      <Band id={anchorFor('close')} title="Examine it thoroughly">
+      <Band id={anchorFor('close')} title="Check every cause">
         <p>
-          This is a tool built by one person for people who take their worlds seriously, and it is
-          built to be inspected. Open the <A href="/compendium">Compendium</A> and read the catalogs
-          the simulator renders from its own registries. If a fact in a settlement has no cause you can
-          follow, send what you were looking at through Feedback &amp; support or to{' '}
-          <A href={supportMailto('A fact with no cause')}>the support inbox</A>. The terms of a
-          purchase are on the <A href="/pricing">pricing page</A>.
+          One person built SettlementForge, and built it to be checked. The{' '}
+          <A href="/compendium">Compendium</A> lists what a settlement is forged from. If a fact
+          in a settlement has no cause you can follow, send what you were looking at through Feedback
+          &amp; support, or <A href={supportMailto('A fact with no cause')}>email support</A>. The terms
+          of a purchase are on the <A href="/pricing">pricing page</A>.
         </p>
         <ForgeExactDemo />
         {/* The promised credits roll — dormant until a founder opts in (170). */}

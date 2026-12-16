@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
     reportGalleryDossier: vi.fn(),
     GALLERY_SORT_OPTIONS: [
       ['relevant', 'Most relevant'],
-      ['top_voted', 'Top voted'],
+      ['top_voted', 'Most liked'],
     ],
   },
   storeState: {
@@ -103,7 +103,7 @@ describe('GalleryPage', () => {
     // (SITE-PAGE GALLERY 11 unit (e), X-4 point 2 (j)): the card prints the up triangle and the figure; what it counts
     // is in its spoken name, unchanged.
     // the like's mark is the thumbs-up, drawn (CURES LOOK B 1, unit (32)): the figure alone is text
-    expect(screen.getByRole('button', { name: 'Upvote (4 votes)' }).textContent).toBe('4');
+    expect(screen.getByRole('button', { name: 'Like (4 likes)' }).textContent).toBe('4');
 
     fireEvent.click(screen.getByText('Bramblefen'));
     await waitFor(() => {
@@ -116,8 +116,9 @@ describe('GalleryPage', () => {
   // RESTORATION #10 — the shared Page frame + PageHeader identity and the
   // Segmented view switch were dropped at the composite (the tabs went
   // identity-less). This pins that the index carries the page title, the
-  // secondary "Forge your own" CTA, and the labelled 3-tab switch.
-  test('carries the shared page identity: header, forge CTA, and the tab switch', async () => {
+  // labelled 3-tab switch. RE-AIMED (GALLERY VISITOR 1, unit (45); the owner's word of 2026-12-16, "Also remove the forge
+  // your own in the gallery page"): the head carries NO "Forge your own"; was: it carried one.
+  test('carries the shared page identity: header, no forge CTA, and the tab switch', async () => {
     // A non-empty gallery so the empty-state's own forge invitation stays hidden
     // and the ONE forge CTA on screen is the shared page header's (the identity
     // under test). A duplicate here would mean GalleryList kept its old header.
@@ -131,7 +132,7 @@ describe('GalleryPage', () => {
     await screen.findByText('Xtown');
     // Exactly one page title (the shared PageHeader), not two.
     expect(screen.getByRole('heading', { name: 'Gallery' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /forge your own/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /forge your own/i })).toBeNull();
 
     const group = screen.getByRole('group', { name: 'Gallery view' });
     expect(group).toBeTruthy();
@@ -194,10 +195,10 @@ describe('GalleryPage', () => {
     render(<GalleryPage />);
 
     await screen.findByText('Bramblefen');
-    fireEvent.click(screen.getByTitle('Upvote'));
+    fireEvent.click(screen.getByTitle('Like'));
     await waitFor(() => {
       expect(mocks.galleryApi.toggleGalleryVote).toHaveBeenCalledWith('settlement-1');
-      expect(screen.getByTitle('Remove upvote')).toBeTruthy();
+      expect(screen.getByTitle('Remove like')).toBeTruthy();
     });
   });
 

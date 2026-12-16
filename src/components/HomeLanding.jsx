@@ -43,7 +43,8 @@ import { tl } from '../copy/landing.js';
 // the only first-paint work on the landing surface (spec §8).
 const LandingBelowFold = lazy(() => import('./home/LandingBelowFold.jsx'));
 
-// Desk type (site-page landing step 6, 2026-12-08): nothing under 14 px at desk width; the phone keeps its sizes.
+// Desk type (site-page landing step 6, 2026-12-08): nothing under 14 px at desk width. The hero's button word takes it at a
+// phone's width too (LINK REACH 1, unit (38): the words' floor, 14 px for a pressed word at 390 and 360).
 const DESK_TYPE = { fontSize: FS['14'] };
 
 // C2 THE FILM RULING: the hero sits over STILL-0, the desk (the growth film's
@@ -128,7 +129,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             {tl('hero.sub')}
           </p>
           <div style={{ display: 'flex', gap: SP.md, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Button variant="primary" size="lg" onClick={() => onNavigate('generate')} style={isMobile ? undefined : DESK_TYPE}>
+            <Button variant="primary" size="lg" onClick={() => onNavigate('generate')} style={DESK_TYPE}>
               {tl(signedIn ? 'hero.ctaMember' : 'hero.cta')}
             </Button>
             {/* THE STRICT PASS, ruled line 4 and part two's row M2: the hero's second button is gone for both
@@ -138,7 +139,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           {/* A member has an account: the free line is not drawn for one (T-45 point 2 (d)). The pointer to
               prices that stood beside it left with ruled line 5; the closer's "Compare plans" goes there. */}
           {!signedIn && (
-            <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
+            <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: 'rgba(251,245,230,0.88)' }}>
               {tl('hero.reassure')}
             </div>
           )}

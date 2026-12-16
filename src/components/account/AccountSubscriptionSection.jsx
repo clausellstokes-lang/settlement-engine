@@ -172,7 +172,7 @@ export default function AccountSubscriptionSection({
             onClick={handleManageBilling}
             disabled={portalBusy || !isConfigured}
           >
-            {portalBusy ? 'Opening portal...' : 'Manage subscription'}
+            {portalBusy ? 'Opening billing…' : 'Manage subscription'}
           </Button>
         </div>
       )}
@@ -235,7 +235,7 @@ export default function AccountSubscriptionSection({
                   <span style={{ fontSize: FS.lg, fontWeight: 700, ...(purchasesAreOpen ? { color: INK } : launchSkin.shimmer) }}>{p.credits}</span>
                   <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>credits</span>
                   <span style={{ fontSize: FS['14'], fontWeight: 700, color: purchasesAreOpen ? accent : launchSkin.ink }}>{p.price}</span>
-                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>{purchasing === key ? 'Redirecting...' : p.perCredit + '/ea'}</span>
+                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>{purchasing === key ? 'Opening checkout…' : p.perCredit + '/ea'}</span>
                   {/* The pill wraps inside the tile with narrower side padding, so three
                       tiles still share a 375px phone row; narrower screens wrap the row. */}
                   {!purchasesAreOpen && (

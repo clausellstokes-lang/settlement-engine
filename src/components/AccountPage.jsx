@@ -78,10 +78,10 @@ function rowsTheScrubMoved(beforeRows, afterRows) {
 // tests/ui/accountSectionTitleContract.test.jsx holds each one to its printed heading.
 const SECTION_HEADINGS = {
   profile: 'Profile',
-  security: 'Login and security',
+  security: 'Security',
   subscription: t('account.subscriptionHeading'),
   messages: 'Messages',
-  support: 'Customer Support',
+  support: 'Support',
   data: 'Data and privacy',
   preferences: 'Email preferences',
   ai: 'AI provider and keys',
@@ -417,7 +417,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     security: 'Security',
     subscription: 'Subscription',
     messages: 'Messages',
-    support: 'Customer Support',
+    support: 'Support',
     data: 'Data and privacy',
     preferences: 'Preferences',
     ai: 'AI provider and keys',
@@ -434,8 +434,6 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           nameInput={nameInput} setNameInput={setNameInput}
           nameSaving={nameSaving} handleSaveName={handleSaveName}
           nameError={nameError}
-          profileError={profileError} profileSaving={profileSaving} profileSaved={profileSaved}
-          handleSaveProfilePreferences={handleSaveProfilePreferences}
         />
       )}
 

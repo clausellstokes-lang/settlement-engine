@@ -102,7 +102,7 @@ function shownFilterValues() {
   const all = [...document.querySelectorAll('input[type="checkbox"], button[aria-pressed]')];
   return all.filter(el => !el.closest('[aria-label="Gallery view"]')
     && !el.closest('details:not([open])')
-    && !/^(Upvote|Remove upvote|Sign in to vote)/.test(el.getAttribute('aria-label') || ''));
+    && !/^(Like|Remove like|Sign in to like)/.test(el.getAttribute('aria-label') || ''));
 }
 
 async function settle() {

@@ -32,98 +32,98 @@
    },
    {
     "kind": "button",
-    "name": "Merchants' Haven",
-    "text": "Merchants' Haven",
+    "name": "Merchants' haven",
+    "text": "Merchants' haven",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Trade Crossroads",
-    "text": "Trade Crossroads",
+    "name": "Trade crossroads",
+    "text": "Trade crossroads",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Mining Colony",
-    "text": "Mining Colony",
+    "name": "Mining colony",
+    "text": "Mining colony",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Military Fortress",
-    "text": "Military Fortress",
+    "name": "Military fortress",
+    "text": "Military fortress",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Frontier Outpost",
-    "text": "Frontier Outpost",
+    "name": "Frontier outpost",
+    "text": "Frontier outpost",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Besieged Holdout",
-    "text": "Besieged Holdout",
+    "name": "Besieged holdout",
+    "text": "Besieged holdout",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Embattled: Creature Threat",
-    "text": "Embattled: Creature Threat",
+    "name": "Beset by creatures",
+    "text": "Beset by creatures",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Devout Community",
-    "text": "Devout Community",
+    "name": "Devout community",
+    "text": "Devout community",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Holy Sanctuary",
-    "text": "Holy Sanctuary",
+    "name": "Holy sanctuary",
+    "text": "Holy sanctuary",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Crusader Chapter",
-    "text": "Crusader Chapter",
+    "name": "Crusader chapter",
+    "text": "Crusader chapter",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Mage City",
-    "text": "Mage City",
+    "name": "Mage city",
+    "text": "Mage city",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Arcane Academy",
-    "text": "Arcane Academy",
+    "name": "Arcane academy",
+    "text": "Arcane academy",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Monster Hunters' Lodge",
-    "text": "Monster Hunters' Lodge",
+    "name": "Monster hunters' lodge",
+    "text": "Monster hunters' lodge",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Lawless Frontier",
-    "text": "Lawless Frontier",
+    "name": "Lawless frontier",
+    "text": "Lawless frontier",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Criminal Haven",
-    "text": "Criminal Haven",
+    "name": "Criminal haven",
+    "text": "Criminal haven",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Safe Province Capital",
-    "text": "Safe Province Capital",
+    "name": "Safe province capital",
+    "text": "Safe province capital",
     "pressed": "false"
    },
    {
@@ -179,7 +179,7 @@
    },
    {
     "kind": "input:text",
-    "name": "Settlement Name (optional)",
+    "name": "Name",
     "value": "",
     "placeholder": "Random name",
     "maxLength": 25
@@ -207,13 +207,13 @@
    },
    {
     "kind": "button",
-    "name": "Help: Trade Route",
+    "name": "Help: Trade route",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Trade Route",
+    "name": "Trade route",
     "options": [
      "Random",
      "Road",
@@ -221,7 +221,7 @@
      "Port",
      "Crossroads",
      "Isolated",
-     "Mountain Pass"
+     "Mountain pass"
     ],
     "value": "Random"
    },
@@ -235,7 +235,7 @@
     "kind": "select",
     "name": "Terrain",
     "options": [
-     "Auto (from route)",
+     "From the trade route",
      "Plains / Farmland",
      "Forest / Woodland",
      "Rolling Hills",
@@ -244,7 +244,7 @@
      "Mountain",
      "Desert / Arid"
     ],
-    "value": "Auto (from route)"
+    "value": "From the trade route"
    },
    {
     "kind": "button",
@@ -274,7 +274,7 @@
    },
    {
     "kind": "select",
-    "name": "Generated themes",
+    "name": "Themes",
     "options": [
      "Heroic",
      "Grounded",
@@ -282,12 +282,6 @@
      "Custom boundaries"
     ],
     "value": "Grounded"
-   },
-   {
-    "kind": "button",
-    "name": "Help: Age",
-    "text": "?",
-    "expanded": "false"
    },
    {
     "kind": "select",
@@ -301,40 +295,40 @@
    },
    {
     "kind": "button",
-    "name": "Help: Regional Threat",
+    "name": "Help: Regional threat",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Regional Threat",
+    "name": "Regional threat",
     "options": [
      "Random",
-     "Safe Heartland",
-     "Active Frontier",
-     "Embattled Region"
+     "Safe heartland",
+     "Active frontier",
+     "Embattled region"
     ],
     "value": "Random"
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the World?",
+    "name": "Help: Magic in the world?",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Magic in the World",
+    "name": "Magic in the world",
     "options": [
-     "Yes. Magic exists",
-     "No. Historical mode"
+     "Yes",
+     "No"
     ],
-    "value": "Yes. Magic exists"
+    "value": "Yes"
    },
    {
     "kind": "button",
-    "name": "▴Fine-tune: resources and stressOptional",
-    "text": "▴Fine-tune: resources and stressOptional",
+    "name": "▴Resources and stress",
+    "text": "▴Resources and stress",
     "expanded": "false"
    },
    {
@@ -351,26 +345,26 @@
    },
    {
     "kind": "button",
-    "name": "▴InstitutionsForce or forbid",
-    "text": "▴InstitutionsForce or forbid",
+    "name": "▴Institutions",
+    "text": "▴Institutions",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "▴Available ServicesGuarantee or forbid",
-    "text": "▴Available ServicesGuarantee or forbid",
+    "name": "▴Services",
+    "text": "▴Services",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "▴Trade DynamicsExports & imports",
-    "text": "▴Trade DynamicsExports & imports",
+    "name": "▴Exports and imports",
+    "text": "▴Exports and imports",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Forge a draft",
-    "text": "Forge a draft"
+    "name": "Forge a settlement",
+    "text": "Forge a settlement"
    }
   ],
   "opened": [
@@ -405,98 +399,98 @@
    },
    {
     "kind": "button",
-    "name": "Merchants' Haven",
-    "text": "Merchants' Haven",
+    "name": "Merchants' haven",
+    "text": "Merchants' haven",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Trade Crossroads",
-    "text": "Trade Crossroads",
+    "name": "Trade crossroads",
+    "text": "Trade crossroads",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Mining Colony",
-    "text": "Mining Colony",
+    "name": "Mining colony",
+    "text": "Mining colony",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Military Fortress",
-    "text": "Military Fortress",
+    "name": "Military fortress",
+    "text": "Military fortress",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Frontier Outpost",
-    "text": "Frontier Outpost",
+    "name": "Frontier outpost",
+    "text": "Frontier outpost",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Besieged Holdout",
-    "text": "Besieged Holdout",
+    "name": "Besieged holdout",
+    "text": "Besieged holdout",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Embattled: Creature Threat",
-    "text": "Embattled: Creature Threat",
+    "name": "Beset by creatures",
+    "text": "Beset by creatures",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Devout Community",
-    "text": "Devout Community",
+    "name": "Devout community",
+    "text": "Devout community",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Holy Sanctuary",
-    "text": "Holy Sanctuary",
+    "name": "Holy sanctuary",
+    "text": "Holy sanctuary",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Crusader Chapter",
-    "text": "Crusader Chapter",
+    "name": "Crusader chapter",
+    "text": "Crusader chapter",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Mage City",
-    "text": "Mage City",
+    "name": "Mage city",
+    "text": "Mage city",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Arcane Academy",
-    "text": "Arcane Academy",
+    "name": "Arcane academy",
+    "text": "Arcane academy",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Monster Hunters' Lodge",
-    "text": "Monster Hunters' Lodge",
+    "name": "Monster hunters' lodge",
+    "text": "Monster hunters' lodge",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Lawless Frontier",
-    "text": "Lawless Frontier",
+    "name": "Lawless frontier",
+    "text": "Lawless frontier",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Criminal Haven",
-    "text": "Criminal Haven",
+    "name": "Criminal haven",
+    "text": "Criminal haven",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Safe Province Capital",
-    "text": "Safe Province Capital",
+    "name": "Safe province capital",
+    "text": "Safe province capital",
     "pressed": "false"
    },
    {
@@ -552,7 +546,7 @@
    },
    {
     "kind": "input:text",
-    "name": "Settlement Name (optional)",
+    "name": "Name",
     "value": "",
     "placeholder": "Random name",
     "maxLength": 25
@@ -580,13 +574,13 @@
    },
    {
     "kind": "button",
-    "name": "Help: Trade Route",
+    "name": "Help: Trade route",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Trade Route",
+    "name": "Trade route",
     "options": [
      "Random",
      "Road",
@@ -594,7 +588,7 @@
      "Port",
      "Crossroads",
      "Isolated",
-     "Mountain Pass"
+     "Mountain pass"
     ],
     "value": "Random"
    },
@@ -608,7 +602,7 @@
     "kind": "select",
     "name": "Terrain",
     "options": [
-     "Auto (from route)",
+     "From the trade route",
      "Plains / Farmland",
      "Forest / Woodland",
      "Rolling Hills",
@@ -617,7 +611,7 @@
      "Mountain",
      "Desert / Arid"
     ],
-    "value": "Auto (from route)"
+    "value": "From the trade route"
    },
    {
     "kind": "button",
@@ -647,7 +641,7 @@
    },
    {
     "kind": "select",
-    "name": "Generated themes",
+    "name": "Themes",
     "options": [
      "Heroic",
      "Grounded",
@@ -655,12 +649,6 @@
      "Custom boundaries"
     ],
     "value": "Grounded"
-   },
-   {
-    "kind": "button",
-    "name": "Help: Age",
-    "text": "?",
-    "expanded": "false"
    },
    {
     "kind": "select",
@@ -674,40 +662,40 @@
    },
    {
     "kind": "button",
-    "name": "Help: Regional Threat",
+    "name": "Help: Regional threat",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Regional Threat",
+    "name": "Regional threat",
     "options": [
      "Random",
-     "Safe Heartland",
-     "Active Frontier",
-     "Embattled Region"
+     "Safe heartland",
+     "Active frontier",
+     "Embattled region"
     ],
     "value": "Random"
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the World?",
+    "name": "Help: Magic in the world?",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Magic in the World",
+    "name": "Magic in the world",
     "options": [
-     "Yes. Magic exists",
-     "No. Historical mode"
+     "Yes",
+     "No"
     ],
-    "value": "Yes. Magic exists"
+    "value": "Yes"
    },
    {
     "kind": "button",
-    "name": "▾Fine-tune: resources and stress",
-    "text": "▾Fine-tune: resources and stress",
+    "name": "▾Resources and stress",
+    "text": "▾Resources and stress",
     "expanded": "true"
    },
    {
@@ -940,28 +928,28 @@
    },
    {
     "kind": "button",
-    "name": "Force All",
-    "text": "Force All"
+    "name": "Force all",
+    "text": "Force all"
    },
    {
     "kind": "button",
-    "name": "Reset",
-    "text": "Reset"
+    "name": "Clear",
+    "text": "Clear"
    },
    {
     "kind": "button",
-    "name": "Exclude All",
-    "text": "Exclude All"
+    "name": "Exclude all",
+    "text": "Exclude all"
    },
    {
     "kind": "button",
-    "name": "Expand All",
-    "text": "Expand All"
+    "name": "Expand all",
+    "text": "Expand all"
    },
    {
     "kind": "button",
-    "name": "Collapse All",
-    "text": "Collapse All"
+    "name": "Collapse all",
+    "text": "Collapse all"
    },
    {
     "kind": "button",
@@ -1049,34 +1037,34 @@
    },
    {
     "kind": "button",
-    "name": "▾Available Services",
-    "text": "▾Available Services",
+    "name": "▾Services",
+    "text": "▾Services",
     "expanded": "true"
    },
    {
     "kind": "button",
-    "name": "Force All",
-    "text": "Force All"
+    "name": "Force all",
+    "text": "Force all"
    },
    {
     "kind": "button",
-    "name": "Reset",
-    "text": "Reset"
+    "name": "Clear",
+    "text": "Clear"
    },
    {
     "kind": "button",
-    "name": "Exclude All",
-    "text": "Exclude All"
+    "name": "Exclude all",
+    "text": "Exclude all"
    },
    {
     "kind": "button",
-    "name": "Expand All",
-    "text": "Expand All"
+    "name": "Expand all",
+    "text": "Expand all"
    },
    {
     "kind": "button",
-    "name": "Collapse All",
-    "text": "Collapse All"
+    "name": "Collapse all",
+    "text": "Collapse all"
    },
    {
     "kind": "button",
@@ -2688,34 +2676,34 @@
    },
    {
     "kind": "button",
-    "name": "▾Trade Dynamics",
-    "text": "▾Trade Dynamics",
+    "name": "▾Exports and imports",
+    "text": "▾Exports and imports",
     "expanded": "true"
    },
    {
     "kind": "button",
-    "name": "Force All",
-    "text": "Force All"
+    "name": "Force all",
+    "text": "Force all"
    },
    {
     "kind": "button",
-    "name": "Reset",
-    "text": "Reset"
+    "name": "Clear",
+    "text": "Clear"
    },
    {
     "kind": "button",
-    "name": "Exclude All",
-    "text": "Exclude All"
+    "name": "Exclude all",
+    "text": "Exclude all"
    },
    {
     "kind": "button",
-    "name": "Expand All",
-    "text": "Expand All"
+    "name": "Expand all",
+    "text": "Expand all"
    },
    {
     "kind": "button",
-    "name": "Collapse All",
-    "text": "Collapse All"
+    "name": "Collapse all",
+    "text": "Collapse all"
    },
    {
     "kind": "button",
@@ -2737,20 +2725,20 @@
    },
    {
     "kind": "button",
-    "name": "Export Goods57 allowed▴",
-    "text": "Export Goods57 allowed▴",
+    "name": "Exports57 allowed▴",
+    "text": "Exports57 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Import Goods57 allowed▴",
-    "text": "Import Goods57 allowed▴",
+    "name": "Imports57 allowed▴",
+    "text": "Imports57 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Forge a draft",
-    "text": "Forge a draft"
+    "name": "Forge a settlement",
+    "text": "Forge a settlement"
    }
   ],
   "requests": [
@@ -2765,7 +2753,7 @@
     }
    },
    {
-    "act": "button Merchants' Haven pressed",
+    "act": "button Merchants' haven pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 82,
@@ -2776,7 +2764,7 @@
     }
    },
    {
-    "act": "button Trade Crossroads pressed",
+    "act": "button Trade crossroads pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 85,
@@ -2787,7 +2775,7 @@
     }
    },
    {
-    "act": "button Mining Colony pressed",
+    "act": "button Mining colony pressed",
     "request": {
      "monsterThreat": "frontier",
      "priorityEconomy": 68,
@@ -2798,7 +2786,7 @@
     }
    },
    {
-    "act": "button Military Fortress pressed",
+    "act": "button Military fortress pressed",
     "request": {
      "monsterThreat": "frontier",
      "priorityEconomy": 28,
@@ -2809,7 +2797,7 @@
     }
    },
    {
-    "act": "button Frontier Outpost pressed",
+    "act": "button Frontier outpost pressed",
     "request": {
      "monsterThreat": "frontier",
      "priorityEconomy": 35,
@@ -2820,7 +2808,7 @@
     }
    },
    {
-    "act": "button Besieged Holdout pressed",
+    "act": "button Besieged holdout pressed",
     "request": {
      "monsterThreat": "plagued",
      "priorityEconomy": 25,
@@ -2831,7 +2819,7 @@
     }
    },
    {
-    "act": "button Embattled: Creature Threat pressed",
+    "act": "button Beset by creatures pressed",
     "request": {
      "monsterThreat": "plagued",
      "priorityEconomy": 22,
@@ -2842,7 +2830,7 @@
     }
    },
    {
-    "act": "button Devout Community pressed",
+    "act": "button Devout community pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 38,
@@ -2853,7 +2841,7 @@
     }
    },
    {
-    "act": "button Holy Sanctuary pressed",
+    "act": "button Holy sanctuary pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 35,
@@ -2864,7 +2852,7 @@
     }
    },
    {
-    "act": "button Crusader Chapter pressed",
+    "act": "button Crusader chapter pressed",
     "request": {
      "monsterThreat": "frontier",
      "priorityEconomy": 32,
@@ -2875,7 +2863,7 @@
     }
    },
    {
-    "act": "button Mage City pressed",
+    "act": "button Mage city pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 62,
@@ -2886,7 +2874,7 @@
     }
    },
    {
-    "act": "button Arcane Academy pressed",
+    "act": "button Arcane academy pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 52,
@@ -2897,7 +2885,7 @@
     }
    },
    {
-    "act": "button Monster Hunters' Lodge pressed",
+    "act": "button Monster hunters' lodge pressed",
     "request": {
      "monsterThreat": "plagued",
      "priorityEconomy": 42,
@@ -2908,7 +2896,7 @@
     }
    },
    {
-    "act": "button Lawless Frontier pressed",
+    "act": "button Lawless frontier pressed",
     "request": {
      "monsterThreat": "frontier",
      "priorityEconomy": 42,
@@ -2919,7 +2907,7 @@
     }
    },
    {
-    "act": "button Criminal Haven pressed",
+    "act": "button Criminal haven pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 72,
@@ -2930,7 +2918,7 @@
     }
    },
    {
-    "act": "button Safe Province Capital pressed",
+    "act": "button Safe province capital pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 68,
@@ -3005,7 +2993,7 @@
     }
    },
    {
-    "act": "input:text Settlement Name (optional) = typed",
+    "act": "input:text Name = typed",
     "request": {
      "customName": "Ashford"
     }
@@ -3091,13 +3079,13 @@
     }
    },
    {
-    "act": "select Trade Route = Mountain Pass",
+    "act": "select Trade Route = Mountain pass",
     "request": {
      "tradeRouteAccess": "mountain_pass"
     }
    },
    {
-    "act": "select Terrain = Auto (from route)",
+    "act": "select Terrain = From the trade route",
     "request": {
      "terrainOverride": "auto"
     }
@@ -3221,23 +3209,23 @@
     }
    },
    {
-    "act": "select Generated themes = Heroic",
+    "act": "select Themes = Heroic",
     "request": {
      "contentProfile": "heroic"
     }
    },
    {
-    "act": "select Generated themes = Grounded",
+    "act": "select Themes = Grounded",
     "request": {}
    },
    {
-    "act": "select Generated themes = Grim",
+    "act": "select Themes = Grim",
     "request": {
      "contentProfile": "grim"
     }
    },
    {
-    "act": "select Generated themes = Custom boundaries",
+    "act": "select Themes = Custom boundaries",
     "request": {
      "contentProfile": "custom",
      "contentBoundaries": {
@@ -3269,36 +3257,36 @@
     "request": {}
    },
    {
-    "act": "select Regional Threat = Safe Heartland",
+    "act": "select Regional Threat = Safe heartland",
     "request": {
      "monsterThreat": "heartland"
     }
    },
    {
-    "act": "select Regional Threat = Active Frontier",
+    "act": "select Regional Threat = Active frontier",
     "request": {
      "monsterThreat": "frontier"
     }
    },
    {
-    "act": "select Regional Threat = Embattled Region",
+    "act": "select Regional Threat = Embattled region",
     "request": {
      "monsterThreat": "plagued"
     }
    },
    {
-    "act": "select Magic in the World = Yes. Magic exists",
+    "act": "select Magic in the world = Yes",
     "request": {}
    },
    {
-    "act": "select Magic in the World = No. Historical mode",
+    "act": "select Magic in the world = No",
     "request": {
      "priorityMagic": 0,
      "magicExists": false
     }
    },
    {
-    "act": "button ▾Fine-tune: resources and stress pressed",
+    "act": "button ▾Resources and stress pressed",
     "request": {}
    },
    {
@@ -3492,7 +3480,7 @@
     "request": {}
    },
    {
-    "act": "button Force All pressed",
+    "act": "button Force all pressed",
     "request": {
      "institutionToggles.all::Economy::Communal root cellar": {
       "allow": true,
@@ -4651,7 +4639,7 @@
     "request": {}
    },
    {
-    "act": "button Exclude All pressed",
+    "act": "button Exclude all pressed",
     "request": {
      "institutionToggles.all::Economy::Communal root cellar": {
       "allow": false,
@@ -5806,11 +5794,11 @@
     }
    },
    {
-    "act": "button Expand All pressed",
+    "act": "button Expand all pressed",
     "request": {}
    },
    {
-    "act": "button Collapse All pressed",
+    "act": "button Collapse all pressed",
     "request": {}
    },
    {
@@ -8646,11 +8634,11 @@
     }
    },
    {
-    "act": "button ▾Available Services pressed",
+    "act": "button ▾Services pressed",
     "request": {}
    },
    {
-    "act": "button Force All pressed",
+    "act": "button Force all pressed",
     "request": {
      "servicesToggles.Subsistence farming_service_Surplus sale": {
       "allow": true,
@@ -13029,7 +13017,7 @@
     "request": {}
    },
    {
-    "act": "button Exclude All pressed",
+    "act": "button Exclude all pressed",
     "request": {
      "servicesToggles.Subsistence farming_service_Surplus sale": {
       "allow": false,
@@ -17404,11 +17392,11 @@
     }
    },
    {
-    "act": "button Expand All pressed",
+    "act": "button Expand all pressed",
     "request": {}
    },
    {
-    "act": "button Collapse All pressed",
+    "act": "button Collapse all pressed",
     "request": {}
    },
    {
@@ -26164,11 +26152,11 @@
     }
    },
    {
-    "act": "button ▾Trade Dynamics pressed",
+    "act": "button ▾Exports and imports pressed",
     "request": {}
    },
    {
-    "act": "button Force All pressed",
+    "act": "button Force all pressed",
     "request": {
      "goodsToggles.thorp_good_Eggs": {
       "allow": true,
@@ -26462,7 +26450,7 @@
     "request": {}
    },
    {
-    "act": "button Exclude All pressed",
+    "act": "button Exclude all pressed",
     "request": {
      "goodsToggles.thorp_good_Eggs": {
       "allow": false,
@@ -26752,11 +26740,11 @@
     }
    },
    {
-    "act": "button Expand All pressed",
+    "act": "button Expand all pressed",
     "request": {}
    },
    {
-    "act": "button Collapse All pressed",
+    "act": "button Collapse all pressed",
     "request": {}
    },
    {
@@ -26772,7 +26760,7 @@
     "request": {}
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Advanced weapons and armorManufacturedneeds Specialized metalworkersProfessional pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Advanced weapons and armorManufacturedneeds Specialized metalworkersProfessional pressed",
     "request": {
      "goodsToggles.city_good_Advanced weapons and armor": {
       "allow": true,
@@ -26782,7 +26770,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Agricultural surplusAgriculturalGrain, wheat, barley in quantity○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Agricultural surplusAgriculturalGrain, wheat, barley in quantity○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Agricultural surplus": {
       "allow": true,
@@ -26792,7 +26780,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Ale (barrel)Processedneeds BrewerBarrel ale from the village brewer○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Ale (barrel)Processedneeds BrewerBarrel ale from the village brewer○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Ale (barrel)": {
       "allow": true,
@@ -26802,7 +26790,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Ale (wholesale)Processedneeds BreweryCommercial ale in barrel from the town brew pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Ale (wholesale)Processedneeds BreweryCommercial ale in barrel from the town brew pressed",
     "request": {
      "goodsToggles.town_good_Ale (wholesale)": {
       "allow": true,
@@ -26812,7 +26800,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Architectural servicesServiceneeds Craft guilds (100-150+)Cathedral design, fort pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Architectural servicesServiceneeds Craft guilds (100-150+)Cathedral design, fort pressed",
     "request": {
      "goodsToggles.metropolis_good_Architectural services": {
       "allow": true,
@@ -26822,7 +26810,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Baked goodsProcessedneeds Bakers (5-15)Bread, pastries for market○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Baked goodsProcessedneeds Bakers (5-15)Bread, pastries for market○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Baked goods": {
       "allow": true,
@@ -26832,7 +26820,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Barrels and containersManufacturedneeds Craft guilds (5-15)Wooden casks for stor pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Barrels and containersManufacturedneeds Craft guilds (5-15)Wooden casks for stor pressed",
     "request": {
      "goodsToggles.town_good_Barrels and containers": {
       "allow": true,
@@ -26842,7 +26830,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Basic metalworkManufacturedneeds BlacksmithHorseshoes, nails, simple tools○ Allo pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Basic metalworkManufacturedneeds BlacksmithHorseshoes, nails, simple tools○ Allo pressed",
     "request": {
      "goodsToggles.village_good_Basic metalwork": {
       "allow": true,
@@ -26852,7 +26840,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Books and manuscriptsLuxuryneeds Craft guilds (30-80)Hand-copied texts, illumina pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Books and manuscriptsLuxuryneeds Craft guilds (30-80)Hand-copied texts, illumina pressed",
     "request": {
      "goodsToggles.city_good_Books and manuscripts": {
       "allow": true,
@@ -26862,7 +26850,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Candles and soapManufacturedneeds ChandlerTallow and beeswax candles, lye soap○  pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Candles and soapManufacturedneeds ChandlerTallow and beeswax candles, lye soap○  pressed",
     "request": {
      "goodsToggles.town_good_Candles and soap": {
       "allow": true,
@@ -26872,7 +26860,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] CharcoalRaw Materialneeds Charcoal burnerKiln-fired fuel for smithing and heatin pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] CharcoalRaw Materialneeds Charcoal burnerKiln-fired fuel for smithing and heatin pressed",
     "request": {
      "goodsToggles.hamlet_good_Charcoal": {
       "allow": true,
@@ -26882,7 +26870,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Dairy productsProcessedCheese, butter, milk○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Dairy productsProcessedCheese, butter, milk○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Dairy products": {
       "allow": true,
@@ -26892,7 +26880,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Dyed clothManufacturedneeds Craft guilds (30-80)Colored fabrics, specialty dyes○ pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Dyed clothManufacturedneeds Craft guilds (30-80)Colored fabrics, specialty dyes○ pressed",
     "request": {
      "goodsToggles.city_good_Dyed cloth": {
       "allow": true,
@@ -26902,7 +26890,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Educational servicesServiceneeds Academy of magicUniversity degrees, advanced tr pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Educational servicesServiceneeds Academy of magicUniversity degrees, advanced tr pressed",
     "request": {
      "goodsToggles.metropolis_good_Educational services": {
       "allow": true,
@@ -26912,7 +26900,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] EggsAgriculturalFresh eggs from household chickens○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] EggsAgriculturalFresh eggs from household chickens○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Eggs": {
       "allow": true,
@@ -26922,7 +26910,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Eggs and dairyProcessedRegular production for market○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Eggs and dairyProcessedRegular production for market○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Eggs and dairy": {
       "allow": true,
@@ -26932,7 +26920,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Enslaved personsCaptives trafficked on through slave markets and holding network pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Enslaved personsCaptives trafficked on through slave markets and holding network pressed",
     "request": {
      "goodsToggles.town_good_Enslaved persons": {
       "allow": true,
@@ -26942,7 +26930,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare items, masterwork crafts○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare items, masterwork crafts○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Extreme luxury goods": {
       "allow": true,
@@ -26952,7 +26940,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Financial servicesServiceneeds Banking housesLetters of credit, money changing○  pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Financial servicesServiceneeds Banking housesLetters of credit, money changing○  pressed",
     "request": {
      "goodsToggles.city_good_Financial services": {
       "allow": true,
@@ -26962,7 +26950,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Fine metalwork and jewelryLuxuryneeds Specialized metalworkersPrecious metal goo pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Fine metalwork and jewelryLuxuryneeds Specialized metalworkersPrecious metal goo pressed",
     "request": {
      "goodsToggles.city_good_Fine metalwork and jewelry": {
       "allow": true,
@@ -26972,7 +26960,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Fine textilesLuxuryneeds Craft guilds (30-80)Silk, velvet, high-quality woolens○ pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Fine textilesLuxuryneeds Craft guilds (30-80)Silk, velvet, high-quality woolens○ pressed",
     "request": {
      "goodsToggles.city_good_Fine textiles": {
       "allow": true,
@@ -26982,7 +26970,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Finished garmentsManufacturedneeds Tailor's guildReady-made and bespoke clothing pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Finished garmentsManufacturedneeds Tailor's guildReady-made and bespoke clothing pressed",
     "request": {
      "goodsToggles.town_good_Finished garments": {
       "allow": true,
@@ -26992,7 +26980,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Foraged goodsAgriculturalMushrooms, berries, herbs○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Foraged goodsAgriculturalMushrooms, berries, herbs○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Foraged goods": {
       "allow": true,
@@ -27002,7 +26990,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Fresh fishProcessedneeds Fisher's landingCatch of the day from local waters○ All pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Fresh fishProcessedneeds Fisher's landingCatch of the day from local waters○ All pressed",
     "request": {
      "goodsToggles.hamlet_good_Fresh fish": {
       "allow": true,
@@ -27012,7 +27000,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Fresh milk and dairyProcessedneeds Dairy farmerMilk, butter, soft cheese from ca pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Fresh milk and dairyProcessedneeds Dairy farmerMilk, butter, soft cheese from ca pressed",
     "request": {
      "goodsToggles.village_good_Fresh milk and dairy": {
       "allow": true,
@@ -27022,7 +27010,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Game meatProcessedneeds Hunter's lodgeVenison, boar, rabbit from local hunters○  pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Game meatProcessedneeds Hunter's lodgeVenison, boar, rabbit from local hunters○  pressed",
     "request": {
      "goodsToggles.hamlet_good_Game meat": {
       "allow": true,
@@ -27032,7 +27020,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] GlasswareManufacturedneeds GlassblowerBottles, flasks, and window glass○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] GlasswareManufacturedneeds GlassblowerBottles, flasks, and window glass○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Glassware": {
       "allow": true,
@@ -27042,7 +27030,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, oats beyond subsistence needs○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, oats beyond subsistence needs○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Grain surplus": {
       "allow": true,
@@ -27052,7 +27040,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Guild-manufactured goodsManufacturedneeds Craft guilds (5-15)Cloth, leather good pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Guild-manufactured goodsManufacturedneeds Craft guilds (5-15)Cloth, leather good pressed",
     "request": {
      "goodsToggles.town_good_Guild-manufactured goods": {
       "allow": true,
@@ -27062,7 +27050,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] High art and cultureServiceTheater, music, commissioned art○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] High art and cultureServiceTheater, music, commissioned art○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_High art and culture": {
       "allow": true,
@@ -27072,7 +27060,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Honey and beeswaxProcessedLocal beekeeping products○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Honey and beeswaxProcessedLocal beekeeping products○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Honey and beeswax": {
       "allow": true,
@@ -27082,7 +27070,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] International banking servicesServiceneeds Banking districtLetters of credit, in pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] International banking servicesServiceneeds Banking districtLetters of credit, in pressed",
     "request": {
      "goodsToggles.metropolis_good_International banking services": {
       "allow": true,
@@ -27092,7 +27080,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Leather goodsManufacturedneeds TannersTanned hides, leather products○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Leather goodsManufacturedneeds TannersTanned hides, leather products○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Leather goods": {
       "allow": true,
@@ -27102,7 +27090,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Legal servicesServiceneeds Multiple courthousesContracts, court access, legal ex pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Legal servicesServiceneeds Multiple courthousesContracts, court access, legal ex pressed",
     "request": {
      "goodsToggles.city_good_Legal services": {
       "allow": true,
@@ -27112,7 +27100,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] LivestockAgriculturalCattle, sheep, pigs for sale○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] LivestockAgriculturalCattle, sheep, pigs for sale○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Livestock": {
       "allow": true,
@@ -27122,7 +27110,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryHigh-quality crafted items○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryHigh-quality crafted items○ Allow pressed",
     "request": {
      "goodsToggles.city_good_Luxury manufactured goods": {
       "allow": true,
@@ -27132,7 +27120,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Malted barleyRaw Materialneeds MaltsterSprouted barley for brewing○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Malted barleyRaw Materialneeds MaltsterSprouted barley for brewing○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Malted barley": {
       "allow": true,
@@ -27142,7 +27130,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Master-crafted weaponsLuxuryneeds Specialized metalworkersLegendary quality arms pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Master-crafted weaponsLuxuryneeds Specialized metalworkersLegendary quality arms pressed",
     "request": {
      "goodsToggles.metropolis_good_Master-crafted weapons": {
       "allow": true,
@@ -27152,7 +27140,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Milled flourProcessedneeds MillGround grain for bread-making○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Milled flourProcessedneeds MillGround grain for bread-making○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Milled flour": {
       "allow": true,
@@ -27162,7 +27150,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Milled timberRaw Materialneeds SawmillPlanks and beams to dimension○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Milled timberRaw Materialneeds SawmillPlanks and beams to dimension○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Milled timber": {
       "allow": true,
@@ -27172,7 +27160,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Peat fuelRaw Materialneeds Peat cutterDried peat blocks for domestic fuel○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Peat fuelRaw Materialneeds Peat cutterDried peat blocks for domestic fuel○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Peat fuel": {
       "allow": true,
@@ -27182,7 +27170,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Political influenceServiceAccess to power, legal frameworks○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Political influenceServiceAccess to power, legal frameworks○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Political influence": {
       "allow": true,
@@ -27192,7 +27180,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Pottery and ceramicsManufacturedneeds PotterDomestic pottery from local clay○ Al pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Pottery and ceramicsManufacturedneeds PotterDomestic pottery from local clay○ Al pressed",
     "request": {
      "goodsToggles.village_good_Pottery and ceramics": {
       "allow": true,
@@ -27202,7 +27190,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Preserved foodsProcessedSalted meats, pickled vegetables○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Preserved foodsProcessedSalted meats, pickled vegetables○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Preserved foods": {
       "allow": true,
@@ -27212,7 +27200,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Printing servicesServiceMass-produced texts○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Printing servicesServiceMass-produced texts○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Printing services": {
       "allow": true,
@@ -27222,7 +27210,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Processed textilesManufacturedneeds Weavers/Textile workersWoven cloth, finished pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Processed textilesManufacturedneeds Weavers/Textile workersWoven cloth, finished pressed",
     "request": {
      "goodsToggles.town_good_Processed textiles": {
       "allow": true,
@@ -27232,7 +27220,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildGuild-certified footwear pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildGuild-certified footwear pressed",
     "request": {
      "goodsToggles.town_good_Quality boots and shoes": {
       "allow": true,
@@ -27242,7 +27230,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Quality tools and weaponsManufacturedneeds Blacksmiths (3-10)Well-crafted implem pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Quality tools and weaponsManufacturedneeds Blacksmiths (3-10)Well-crafted implem pressed",
     "request": {
      "goodsToggles.town_good_Quality tools and weapons": {
       "allow": true,
@@ -27252,7 +27240,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Rare spices and dyesLuxuryImported exotic materials○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Rare spices and dyesLuxuryImported exotic materials○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Rare spices and dyes": {
       "allow": true,
@@ -27262,7 +27250,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Raw woolRaw MaterialUnprocessed wool from sheep○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Raw woolRaw MaterialUnprocessed wool from sheep○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Raw wool": {
       "allow": true,
@@ -27272,7 +27260,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialBulk unprocessed animal products○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialBulk unprocessed animal products○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Raw wool and hides": {
       "allow": true,
@@ -27282,7 +27270,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Refined iron ingotsRaw Materialneeds SmelterSmelted iron ready for the smith○ Al pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Refined iron ingotsRaw Materialneeds SmelterSmelted iron ready for the smith○ Al pressed",
     "request": {
      "goodsToggles.town_good_Refined iron ingots": {
       "allow": true,
@@ -27292,7 +27280,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Rope and cordageManufacturedneeds Craft guilds (5-15)Essential for shipping and  pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Rope and cordageManufacturedneeds Craft guilds (5-15)Essential for shipping and  pressed",
     "request": {
      "goodsToggles.town_good_Rope and cordage": {
       "allow": true,
@@ -27302,7 +27290,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Salted fishProcessedneeds FishmongerSalt-cured fish for travel and winter○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Salted fishProcessedneeds FishmongerSalt-cured fish for travel and winter○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Salted fish": {
       "allow": true,
@@ -27312,7 +27300,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Small gameAgriculturalRabbits, fowl from local hunting○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Small gameAgriculturalRabbits, fowl from local hunting○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Small game": {
       "allow": true,
@@ -27322,7 +27310,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Specialized guild craftsManufacturedneeds Craft guilds (30-80)50+ specialization pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Specialized guild craftsManufacturedneeds Craft guilds (30-80)50+ specialization pressed",
     "request": {
      "goodsToggles.city_good_Specialized guild crafts": {
       "allow": true,
@@ -27332,7 +27320,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Tanned leatherRaw Materialneeds TanneryOak-bark processed hides○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Tanned leatherRaw Materialneeds TanneryOak-bark processed hides○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Tanned leather": {
       "allow": true,
@@ -27342,7 +27330,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Advanced weapons and armorManufacturedneeds Specialized metalworkersProfessional pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Advanced weapons and armorManufacturedneeds Specialized metalworkersProfessional pressed",
     "request": {
      "goodsToggles.city_good_Advanced weapons and armor": {
       "allow": true,
@@ -27352,7 +27340,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Agricultural surplusAgriculturalGrain, wheat, barley in quantity○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Agricultural surplusAgriculturalGrain, wheat, barley in quantity○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Agricultural surplus": {
       "allow": true,
@@ -27362,7 +27350,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Ale (barrel)Processedneeds BrewerBarrel ale from the village brewer○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Ale (barrel)Processedneeds BrewerBarrel ale from the village brewer○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Ale (barrel)": {
       "allow": true,
@@ -27372,7 +27360,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Ale (wholesale)Processedneeds BreweryCommercial ale in barrel from the town brew pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Ale (wholesale)Processedneeds BreweryCommercial ale in barrel from the town brew pressed",
     "request": {
      "goodsToggles.town_good_Ale (wholesale)": {
       "allow": true,
@@ -27382,7 +27370,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Architectural servicesServiceneeds Craft guilds (100-150+)Cathedral design, fort pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Architectural servicesServiceneeds Craft guilds (100-150+)Cathedral design, fort pressed",
     "request": {
      "goodsToggles.metropolis_good_Architectural services": {
       "allow": true,
@@ -27392,7 +27380,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Baked goodsProcessedneeds Bakers (5-15)Bread, pastries for market○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Baked goodsProcessedneeds Bakers (5-15)Bread, pastries for market○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Baked goods": {
       "allow": true,
@@ -27402,7 +27390,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Barrels and containersManufacturedneeds Craft guilds (5-15)Wooden casks for stor pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Barrels and containersManufacturedneeds Craft guilds (5-15)Wooden casks for stor pressed",
     "request": {
      "goodsToggles.town_good_Barrels and containers": {
       "allow": true,
@@ -27412,7 +27400,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Basic metalworkManufacturedneeds BlacksmithHorseshoes, nails, simple tools○ Allo pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Basic metalworkManufacturedneeds BlacksmithHorseshoes, nails, simple tools○ Allo pressed",
     "request": {
      "goodsToggles.village_good_Basic metalwork": {
       "allow": true,
@@ -27422,7 +27410,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Books and manuscriptsLuxuryneeds Craft guilds (30-80)Hand-copied texts, illumina pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Books and manuscriptsLuxuryneeds Craft guilds (30-80)Hand-copied texts, illumina pressed",
     "request": {
      "goodsToggles.city_good_Books and manuscripts": {
       "allow": true,
@@ -27432,7 +27420,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Candles and soapManufacturedneeds ChandlerTallow and beeswax candles, lye soap○  pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Candles and soapManufacturedneeds ChandlerTallow and beeswax candles, lye soap○  pressed",
     "request": {
      "goodsToggles.town_good_Candles and soap": {
       "allow": true,
@@ -27442,7 +27430,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] CharcoalRaw Materialneeds Charcoal burnerKiln-fired fuel for smithing and heatin pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] CharcoalRaw Materialneeds Charcoal burnerKiln-fired fuel for smithing and heatin pressed",
     "request": {
      "goodsToggles.hamlet_good_Charcoal": {
       "allow": true,
@@ -27452,7 +27440,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Dairy productsProcessedCheese, butter, milk○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Dairy productsProcessedCheese, butter, milk○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Dairy products": {
       "allow": true,
@@ -27462,7 +27450,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Dyed clothManufacturedneeds Craft guilds (30-80)Colored fabrics, specialty dyes○ pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Dyed clothManufacturedneeds Craft guilds (30-80)Colored fabrics, specialty dyes○ pressed",
     "request": {
      "goodsToggles.city_good_Dyed cloth": {
       "allow": true,
@@ -27472,7 +27460,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Educational servicesServiceneeds Academy of magicUniversity degrees, advanced tr pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Educational servicesServiceneeds Academy of magicUniversity degrees, advanced tr pressed",
     "request": {
      "goodsToggles.metropolis_good_Educational services": {
       "allow": true,
@@ -27482,7 +27470,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] EggsAgriculturalFresh eggs from household chickens○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] EggsAgriculturalFresh eggs from household chickens○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Eggs": {
       "allow": true,
@@ -27492,7 +27480,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Eggs and dairyProcessedRegular production for market○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Eggs and dairyProcessedRegular production for market○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Eggs and dairy": {
       "allow": true,
@@ -27502,7 +27490,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Enslaved personsCaptives trafficked on through slave markets and holding network pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Enslaved personsCaptives trafficked on through slave markets and holding network pressed",
     "request": {
      "goodsToggles.town_good_Enslaved persons": {
       "allow": true,
@@ -27512,7 +27500,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare items, masterwork crafts○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare items, masterwork crafts○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Extreme luxury goods": {
       "allow": true,
@@ -27522,7 +27510,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Financial servicesServiceneeds Banking housesLetters of credit, money changing○  pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Financial servicesServiceneeds Banking housesLetters of credit, money changing○  pressed",
     "request": {
      "goodsToggles.city_good_Financial services": {
       "allow": true,
@@ -27532,7 +27520,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Fine metalwork and jewelryLuxuryneeds Specialized metalworkersPrecious metal goo pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Fine metalwork and jewelryLuxuryneeds Specialized metalworkersPrecious metal goo pressed",
     "request": {
      "goodsToggles.city_good_Fine metalwork and jewelry": {
       "allow": true,
@@ -27542,7 +27530,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Fine textilesLuxuryneeds Craft guilds (30-80)Silk, velvet, high-quality woolens○ pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Fine textilesLuxuryneeds Craft guilds (30-80)Silk, velvet, high-quality woolens○ pressed",
     "request": {
      "goodsToggles.city_good_Fine textiles": {
       "allow": true,
@@ -27552,7 +27540,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Finished garmentsManufacturedneeds Tailor's guildReady-made and bespoke clothing pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Finished garmentsManufacturedneeds Tailor's guildReady-made and bespoke clothing pressed",
     "request": {
      "goodsToggles.town_good_Finished garments": {
       "allow": true,
@@ -27562,7 +27550,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Foraged goodsAgriculturalMushrooms, berries, herbs○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Foraged goodsAgriculturalMushrooms, berries, herbs○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Foraged goods": {
       "allow": true,
@@ -27572,7 +27560,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Fresh fishProcessedneeds Fisher's landingCatch of the day from local waters○ All pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Fresh fishProcessedneeds Fisher's landingCatch of the day from local waters○ All pressed",
     "request": {
      "goodsToggles.hamlet_good_Fresh fish": {
       "allow": true,
@@ -27582,7 +27570,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Fresh milk and dairyProcessedneeds Dairy farmerMilk, butter, soft cheese from ca pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Fresh milk and dairyProcessedneeds Dairy farmerMilk, butter, soft cheese from ca pressed",
     "request": {
      "goodsToggles.village_good_Fresh milk and dairy": {
       "allow": true,
@@ -27592,7 +27580,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Game meatProcessedneeds Hunter's lodgeVenison, boar, rabbit from local hunters○  pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Game meatProcessedneeds Hunter's lodgeVenison, boar, rabbit from local hunters○  pressed",
     "request": {
      "goodsToggles.hamlet_good_Game meat": {
       "allow": true,
@@ -27602,7 +27590,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] GlasswareManufacturedneeds GlassblowerBottles, flasks, and window glass○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] GlasswareManufacturedneeds GlassblowerBottles, flasks, and window glass○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Glassware": {
       "allow": true,
@@ -27612,7 +27600,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, oats beyond subsistence needs○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, oats beyond subsistence needs○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Grain surplus": {
       "allow": true,
@@ -27622,7 +27610,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Guild-manufactured goodsManufacturedneeds Craft guilds (5-15)Cloth, leather good pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Guild-manufactured goodsManufacturedneeds Craft guilds (5-15)Cloth, leather good pressed",
     "request": {
      "goodsToggles.town_good_Guild-manufactured goods": {
       "allow": true,
@@ -27632,7 +27620,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] High art and cultureServiceTheater, music, commissioned art○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] High art and cultureServiceTheater, music, commissioned art○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_High art and culture": {
       "allow": true,
@@ -27642,7 +27630,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Honey and beeswaxProcessedLocal beekeeping products○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Honey and beeswaxProcessedLocal beekeeping products○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Honey and beeswax": {
       "allow": true,
@@ -27652,7 +27640,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] International banking servicesServiceneeds Banking districtLetters of credit, in pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] International banking servicesServiceneeds Banking districtLetters of credit, in pressed",
     "request": {
      "goodsToggles.metropolis_good_International banking services": {
       "allow": true,
@@ -27662,7 +27650,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Leather goodsManufacturedneeds TannersTanned hides, leather products○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Leather goodsManufacturedneeds TannersTanned hides, leather products○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Leather goods": {
       "allow": true,
@@ -27672,7 +27660,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Legal servicesServiceneeds Multiple courthousesContracts, court access, legal ex pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Legal servicesServiceneeds Multiple courthousesContracts, court access, legal ex pressed",
     "request": {
      "goodsToggles.city_good_Legal services": {
       "allow": true,
@@ -27682,7 +27670,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] LivestockAgriculturalCattle, sheep, pigs for sale○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] LivestockAgriculturalCattle, sheep, pigs for sale○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Livestock": {
       "allow": true,
@@ -27692,7 +27680,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryHigh-quality crafted items○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryHigh-quality crafted items○ Allow pressed",
     "request": {
      "goodsToggles.city_good_Luxury manufactured goods": {
       "allow": true,
@@ -27702,7 +27690,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Malted barleyRaw Materialneeds MaltsterSprouted barley for brewing○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Malted barleyRaw Materialneeds MaltsterSprouted barley for brewing○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Malted barley": {
       "allow": true,
@@ -27712,7 +27700,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Master-crafted weaponsLuxuryneeds Specialized metalworkersLegendary quality arms pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Master-crafted weaponsLuxuryneeds Specialized metalworkersLegendary quality arms pressed",
     "request": {
      "goodsToggles.metropolis_good_Master-crafted weapons": {
       "allow": true,
@@ -27722,7 +27710,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Milled flourProcessedneeds MillGround grain for bread-making○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Milled flourProcessedneeds MillGround grain for bread-making○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Milled flour": {
       "allow": true,
@@ -27732,7 +27720,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Milled timberRaw Materialneeds SawmillPlanks and beams to dimension○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Milled timberRaw Materialneeds SawmillPlanks and beams to dimension○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Milled timber": {
       "allow": true,
@@ -27742,7 +27730,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Peat fuelRaw Materialneeds Peat cutterDried peat blocks for domestic fuel○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Peat fuelRaw Materialneeds Peat cutterDried peat blocks for domestic fuel○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Peat fuel": {
       "allow": true,
@@ -27752,7 +27740,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Political influenceServiceAccess to power, legal frameworks○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Political influenceServiceAccess to power, legal frameworks○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Political influence": {
       "allow": true,
@@ -27762,7 +27750,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Pottery and ceramicsManufacturedneeds PotterDomestic pottery from local clay○ Al pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Pottery and ceramicsManufacturedneeds PotterDomestic pottery from local clay○ Al pressed",
     "request": {
      "goodsToggles.village_good_Pottery and ceramics": {
       "allow": true,
@@ -27772,7 +27760,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Preserved foodsProcessedSalted meats, pickled vegetables○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Preserved foodsProcessedSalted meats, pickled vegetables○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Preserved foods": {
       "allow": true,
@@ -27782,7 +27770,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Printing servicesServiceMass-produced texts○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Printing servicesServiceMass-produced texts○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Printing services": {
       "allow": true,
@@ -27792,7 +27780,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Processed textilesManufacturedneeds Weavers/Textile workersWoven cloth, finished pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Processed textilesManufacturedneeds Weavers/Textile workersWoven cloth, finished pressed",
     "request": {
      "goodsToggles.town_good_Processed textiles": {
       "allow": true,
@@ -27802,7 +27790,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildGuild-certified footwear pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildGuild-certified footwear pressed",
     "request": {
      "goodsToggles.town_good_Quality boots and shoes": {
       "allow": true,
@@ -27812,7 +27800,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Quality tools and weaponsManufacturedneeds Blacksmiths (3-10)Well-crafted implem pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Quality tools and weaponsManufacturedneeds Blacksmiths (3-10)Well-crafted implem pressed",
     "request": {
      "goodsToggles.town_good_Quality tools and weapons": {
       "allow": true,
@@ -27822,7 +27810,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Rare spices and dyesLuxuryImported exotic materials○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Rare spices and dyesLuxuryImported exotic materials○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Rare spices and dyes": {
       "allow": true,
@@ -27832,7 +27820,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Raw woolRaw MaterialUnprocessed wool from sheep○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Raw woolRaw MaterialUnprocessed wool from sheep○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Raw wool": {
       "allow": true,
@@ -27842,7 +27830,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialBulk unprocessed animal products○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialBulk unprocessed animal products○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Raw wool and hides": {
       "allow": true,
@@ -27852,7 +27840,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Refined iron ingotsRaw Materialneeds SmelterSmelted iron ready for the smith○ Al pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Refined iron ingotsRaw Materialneeds SmelterSmelted iron ready for the smith○ Al pressed",
     "request": {
      "goodsToggles.town_good_Refined iron ingots": {
       "allow": true,
@@ -27862,7 +27850,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Rope and cordageManufacturedneeds Craft guilds (5-15)Essential for shipping and  pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Rope and cordageManufacturedneeds Craft guilds (5-15)Essential for shipping and  pressed",
     "request": {
      "goodsToggles.town_good_Rope and cordage": {
       "allow": true,
@@ -27872,7 +27860,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Salted fishProcessedneeds FishmongerSalt-cured fish for travel and winter○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Salted fishProcessedneeds FishmongerSalt-cured fish for travel and winter○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Salted fish": {
       "allow": true,
@@ -27882,7 +27870,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Small gameAgriculturalRabbits, fowl from local hunting○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Small gameAgriculturalRabbits, fowl from local hunting○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Small game": {
       "allow": true,
@@ -27892,7 +27880,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Specialized guild craftsManufacturedneeds Craft guilds (30-80)50+ specialization pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Specialized guild craftsManufacturedneeds Craft guilds (30-80)50+ specialization pressed",
     "request": {
      "goodsToggles.city_good_Specialized guild crafts": {
       "allow": true,
@@ -27902,7 +27890,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Tanned leatherRaw Materialneeds TanneryOak-bark processed hides○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Tanned leatherRaw Materialneeds TanneryOak-bark processed hides○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Tanned leather": {
       "allow": true,
@@ -27912,7 +27900,7 @@
     }
    },
    {
-    "act": "button Forge a draft pressed",
+    "act": "button Forge a settlement pressed",
     "request": {},
     "forged": 1
    }
@@ -27951,98 +27939,98 @@
    },
    {
     "kind": "button",
-    "name": "Merchants' Haven",
-    "text": "Merchants' Haven",
+    "name": "Merchants' haven",
+    "text": "Merchants' haven",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Trade Crossroads",
-    "text": "Trade Crossroads",
+    "name": "Trade crossroads",
+    "text": "Trade crossroads",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Mining Colony",
-    "text": "Mining Colony",
+    "name": "Mining colony",
+    "text": "Mining colony",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Military Fortress",
-    "text": "Military Fortress",
+    "name": "Military fortress",
+    "text": "Military fortress",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Frontier Outpost",
-    "text": "Frontier Outpost",
+    "name": "Frontier outpost",
+    "text": "Frontier outpost",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Besieged Holdout",
-    "text": "Besieged Holdout",
+    "name": "Besieged holdout",
+    "text": "Besieged holdout",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Embattled: Creature Threat",
-    "text": "Embattled: Creature Threat",
+    "name": "Beset by creatures",
+    "text": "Beset by creatures",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Devout Community",
-    "text": "Devout Community",
+    "name": "Devout community",
+    "text": "Devout community",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Holy Sanctuary",
-    "text": "Holy Sanctuary",
+    "name": "Holy sanctuary",
+    "text": "Holy sanctuary",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Crusader Chapter",
-    "text": "Crusader Chapter",
+    "name": "Crusader chapter",
+    "text": "Crusader chapter",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Mage City",
-    "text": "Mage City",
+    "name": "Mage city",
+    "text": "Mage city",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Arcane Academy",
-    "text": "Arcane Academy",
+    "name": "Arcane academy",
+    "text": "Arcane academy",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Monster Hunters' Lodge",
-    "text": "Monster Hunters' Lodge",
+    "name": "Monster hunters' lodge",
+    "text": "Monster hunters' lodge",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Lawless Frontier",
-    "text": "Lawless Frontier",
+    "name": "Lawless frontier",
+    "text": "Lawless frontier",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Criminal Haven",
-    "text": "Criminal Haven",
+    "name": "Criminal haven",
+    "text": "Criminal haven",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Safe Province Capital",
-    "text": "Safe Province Capital",
+    "name": "Safe province capital",
+    "text": "Safe province capital",
     "pressed": "false"
    },
    {
@@ -28098,7 +28086,7 @@
    },
    {
     "kind": "input:text",
-    "name": "Settlement Name (optional)",
+    "name": "Name",
     "value": "",
     "placeholder": "Random name",
     "maxLength": 25
@@ -28126,13 +28114,13 @@
    },
    {
     "kind": "button",
-    "name": "Help: Trade Route",
+    "name": "Help: Trade route",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Trade Route",
+    "name": "Trade route",
     "options": [
      "Random",
      "Road",
@@ -28140,7 +28128,7 @@
      "Port",
      "Crossroads",
      "Isolated",
-     "Mountain Pass"
+     "Mountain pass"
     ],
     "value": "Random"
    },
@@ -28154,7 +28142,7 @@
     "kind": "select",
     "name": "Terrain",
     "options": [
-     "Auto (from route)",
+     "From the trade route",
      "Plains / Farmland",
      "Forest / Woodland",
      "Rolling Hills",
@@ -28163,7 +28151,7 @@
      "Mountain",
      "Desert / Arid"
     ],
-    "value": "Auto (from route)"
+    "value": "From the trade route"
    },
    {
     "kind": "button",
@@ -28193,7 +28181,7 @@
    },
    {
     "kind": "select",
-    "name": "Generated themes",
+    "name": "Themes",
     "options": [
      "Heroic",
      "Grounded",
@@ -28201,12 +28189,6 @@
      "Custom boundaries"
     ],
     "value": "Grounded"
-   },
-   {
-    "kind": "button",
-    "name": "Help: Age",
-    "text": "?",
-    "expanded": "false"
    },
    {
     "kind": "select",
@@ -28220,40 +28202,40 @@
    },
    {
     "kind": "button",
-    "name": "Help: Regional Threat",
+    "name": "Help: Regional threat",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Regional Threat",
+    "name": "Regional threat",
     "options": [
      "Random",
-     "Safe Heartland",
-     "Active Frontier",
-     "Embattled Region"
+     "Safe heartland",
+     "Active frontier",
+     "Embattled region"
     ],
     "value": "Random"
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the World?",
+    "name": "Help: Magic in the world?",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Magic in the World",
+    "name": "Magic in the world",
     "options": [
-     "Yes. Magic exists",
-     "No. Historical mode"
+     "Yes",
+     "No"
     ],
-    "value": "Yes. Magic exists"
+    "value": "Yes"
    },
    {
     "kind": "button",
-    "name": "▴Fine-tune: resources and stressOptional",
-    "text": "▴Fine-tune: resources and stressOptional",
+    "name": "▴Resources and stress",
+    "text": "▴Resources and stress",
     "expanded": "false"
    },
    {
@@ -28270,34 +28252,34 @@
    },
    {
     "kind": "button",
-    "name": "▴InstitutionsForce or forbid",
-    "text": "▴InstitutionsForce or forbid",
+    "name": "▴Institutions",
+    "text": "▴Institutions",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "▴Available ServicesGuarantee or forbid",
-    "text": "▴Available ServicesGuarantee or forbid",
+    "name": "▴Services",
+    "text": "▴Services",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "▴Trade DynamicsExports & imports",
-    "text": "▴Trade DynamicsExports & imports",
+    "name": "▴Exports and imports",
+    "text": "▴Exports and imports",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Campaign / regionUnassigned (keep it standalone)No campaigns yet. Create one in the Library, then return here.",
+    "name": "CampaignNoneNo campaigns yet. Create one in the Library.",
     "options": [
-     "Unassigned (keep it standalone)"
+     "None"
     ],
-    "value": "Unassigned (keep it standalone)"
+    "value": "None"
    },
    {
     "kind": "button",
-    "name": "Forge a draft",
-    "text": "Forge a draft"
+    "name": "Forge a settlement",
+    "text": "Forge a settlement"
    }
   ],
   "opened": [
@@ -28332,98 +28314,98 @@
    },
    {
     "kind": "button",
-    "name": "Merchants' Haven",
-    "text": "Merchants' Haven",
+    "name": "Merchants' haven",
+    "text": "Merchants' haven",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Trade Crossroads",
-    "text": "Trade Crossroads",
+    "name": "Trade crossroads",
+    "text": "Trade crossroads",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Mining Colony",
-    "text": "Mining Colony",
+    "name": "Mining colony",
+    "text": "Mining colony",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Military Fortress",
-    "text": "Military Fortress",
+    "name": "Military fortress",
+    "text": "Military fortress",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Frontier Outpost",
-    "text": "Frontier Outpost",
+    "name": "Frontier outpost",
+    "text": "Frontier outpost",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Besieged Holdout",
-    "text": "Besieged Holdout",
+    "name": "Besieged holdout",
+    "text": "Besieged holdout",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Embattled: Creature Threat",
-    "text": "Embattled: Creature Threat",
+    "name": "Beset by creatures",
+    "text": "Beset by creatures",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Devout Community",
-    "text": "Devout Community",
+    "name": "Devout community",
+    "text": "Devout community",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Holy Sanctuary",
-    "text": "Holy Sanctuary",
+    "name": "Holy sanctuary",
+    "text": "Holy sanctuary",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Crusader Chapter",
-    "text": "Crusader Chapter",
+    "name": "Crusader chapter",
+    "text": "Crusader chapter",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Mage City",
-    "text": "Mage City",
+    "name": "Mage city",
+    "text": "Mage city",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Arcane Academy",
-    "text": "Arcane Academy",
+    "name": "Arcane academy",
+    "text": "Arcane academy",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Monster Hunters' Lodge",
-    "text": "Monster Hunters' Lodge",
+    "name": "Monster hunters' lodge",
+    "text": "Monster hunters' lodge",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Lawless Frontier",
-    "text": "Lawless Frontier",
+    "name": "Lawless frontier",
+    "text": "Lawless frontier",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Criminal Haven",
-    "text": "Criminal Haven",
+    "name": "Criminal haven",
+    "text": "Criminal haven",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Safe Province Capital",
-    "text": "Safe Province Capital",
+    "name": "Safe province capital",
+    "text": "Safe province capital",
     "pressed": "false"
    },
    {
@@ -28479,7 +28461,7 @@
    },
    {
     "kind": "input:text",
-    "name": "Settlement Name (optional)",
+    "name": "Name",
     "value": "",
     "placeholder": "Random name",
     "maxLength": 25
@@ -28507,13 +28489,13 @@
    },
    {
     "kind": "button",
-    "name": "Help: Trade Route",
+    "name": "Help: Trade route",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Trade Route",
+    "name": "Trade route",
     "options": [
      "Random",
      "Road",
@@ -28521,7 +28503,7 @@
      "Port",
      "Crossroads",
      "Isolated",
-     "Mountain Pass"
+     "Mountain pass"
     ],
     "value": "Random"
    },
@@ -28535,7 +28517,7 @@
     "kind": "select",
     "name": "Terrain",
     "options": [
-     "Auto (from route)",
+     "From the trade route",
      "Plains / Farmland",
      "Forest / Woodland",
      "Rolling Hills",
@@ -28544,7 +28526,7 @@
      "Mountain",
      "Desert / Arid"
     ],
-    "value": "Auto (from route)"
+    "value": "From the trade route"
    },
    {
     "kind": "button",
@@ -28574,7 +28556,7 @@
    },
    {
     "kind": "select",
-    "name": "Generated themes",
+    "name": "Themes",
     "options": [
      "Heroic",
      "Grounded",
@@ -28582,12 +28564,6 @@
      "Custom boundaries"
     ],
     "value": "Grounded"
-   },
-   {
-    "kind": "button",
-    "name": "Help: Age",
-    "text": "?",
-    "expanded": "false"
    },
    {
     "kind": "select",
@@ -28601,40 +28577,40 @@
    },
    {
     "kind": "button",
-    "name": "Help: Regional Threat",
+    "name": "Help: Regional threat",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Regional Threat",
+    "name": "Regional threat",
     "options": [
      "Random",
-     "Safe Heartland",
-     "Active Frontier",
-     "Embattled Region"
+     "Safe heartland",
+     "Active frontier",
+     "Embattled region"
     ],
     "value": "Random"
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the World?",
+    "name": "Help: Magic in the world?",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Magic in the World",
+    "name": "Magic in the world",
     "options": [
-     "Yes. Magic exists",
-     "No. Historical mode"
+     "Yes",
+     "No"
     ],
-    "value": "Yes. Magic exists"
+    "value": "Yes"
    },
    {
     "kind": "button",
-    "name": "▾Fine-tune: resources and stress",
-    "text": "▾Fine-tune: resources and stress",
+    "name": "▾Resources and stress",
+    "text": "▾Resources and stress",
     "expanded": "true"
    },
    {
@@ -28867,28 +28843,28 @@
    },
    {
     "kind": "button",
-    "name": "Force All",
-    "text": "Force All"
+    "name": "Force all",
+    "text": "Force all"
    },
    {
     "kind": "button",
-    "name": "Reset",
-    "text": "Reset"
+    "name": "Clear",
+    "text": "Clear"
    },
    {
     "kind": "button",
-    "name": "Exclude All",
-    "text": "Exclude All"
+    "name": "Exclude all",
+    "text": "Exclude all"
    },
    {
     "kind": "button",
-    "name": "Expand All",
-    "text": "Expand All"
+    "name": "Expand all",
+    "text": "Expand all"
    },
    {
     "kind": "button",
-    "name": "Collapse All",
-    "text": "Collapse All"
+    "name": "Collapse all",
+    "text": "Collapse all"
    },
    {
     "kind": "button",
@@ -28976,34 +28952,34 @@
    },
    {
     "kind": "button",
-    "name": "▾Available Services",
-    "text": "▾Available Services",
+    "name": "▾Services",
+    "text": "▾Services",
     "expanded": "true"
    },
    {
     "kind": "button",
-    "name": "Force All",
-    "text": "Force All"
+    "name": "Force all",
+    "text": "Force all"
    },
    {
     "kind": "button",
-    "name": "Reset",
-    "text": "Reset"
+    "name": "Clear",
+    "text": "Clear"
    },
    {
     "kind": "button",
-    "name": "Exclude All",
-    "text": "Exclude All"
+    "name": "Exclude all",
+    "text": "Exclude all"
    },
    {
     "kind": "button",
-    "name": "Expand All",
-    "text": "Expand All"
+    "name": "Expand all",
+    "text": "Expand all"
    },
    {
     "kind": "button",
-    "name": "Collapse All",
-    "text": "Collapse All"
+    "name": "Collapse all",
+    "text": "Collapse all"
    },
    {
     "kind": "button",
@@ -30615,34 +30591,34 @@
    },
    {
     "kind": "button",
-    "name": "▾Trade Dynamics",
-    "text": "▾Trade Dynamics",
+    "name": "▾Exports and imports",
+    "text": "▾Exports and imports",
     "expanded": "true"
    },
    {
     "kind": "button",
-    "name": "Force All",
-    "text": "Force All"
+    "name": "Force all",
+    "text": "Force all"
    },
    {
     "kind": "button",
-    "name": "Reset",
-    "text": "Reset"
+    "name": "Clear",
+    "text": "Clear"
    },
    {
     "kind": "button",
-    "name": "Exclude All",
-    "text": "Exclude All"
+    "name": "Exclude all",
+    "text": "Exclude all"
    },
    {
     "kind": "button",
-    "name": "Expand All",
-    "text": "Expand All"
+    "name": "Expand all",
+    "text": "Expand all"
    },
    {
     "kind": "button",
-    "name": "Collapse All",
-    "text": "Collapse All"
+    "name": "Collapse all",
+    "text": "Collapse all"
    },
    {
     "kind": "button",
@@ -30664,28 +30640,28 @@
    },
    {
     "kind": "button",
-    "name": "Export Goods57 allowed▴",
-    "text": "Export Goods57 allowed▴",
+    "name": "Exports57 allowed▴",
+    "text": "Exports57 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Import Goods57 allowed▴",
-    "text": "Import Goods57 allowed▴",
+    "name": "Imports57 allowed▴",
+    "text": "Imports57 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Campaign / regionUnassigned (keep it standalone)No campaigns yet. Create one in the Library, then return here.",
+    "name": "CampaignNoneNo campaigns yet. Create one in the Library.",
     "options": [
-     "Unassigned (keep it standalone)"
+     "None"
     ],
-    "value": "Unassigned (keep it standalone)"
+    "value": "None"
    },
    {
     "kind": "button",
-    "name": "Forge a draft",
-    "text": "Forge a draft"
+    "name": "Forge a settlement",
+    "text": "Forge a settlement"
    }
   ],
   "requests": [
@@ -30700,7 +30676,7 @@
     }
    },
    {
-    "act": "button Merchants' Haven pressed",
+    "act": "button Merchants' haven pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 82,
@@ -30711,7 +30687,7 @@
     }
    },
    {
-    "act": "button Trade Crossroads pressed",
+    "act": "button Trade crossroads pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 85,
@@ -30722,7 +30698,7 @@
     }
    },
    {
-    "act": "button Mining Colony pressed",
+    "act": "button Mining colony pressed",
     "request": {
      "monsterThreat": "frontier",
      "priorityEconomy": 68,
@@ -30733,7 +30709,7 @@
     }
    },
    {
-    "act": "button Military Fortress pressed",
+    "act": "button Military fortress pressed",
     "request": {
      "monsterThreat": "frontier",
      "priorityEconomy": 28,
@@ -30744,7 +30720,7 @@
     }
    },
    {
-    "act": "button Frontier Outpost pressed",
+    "act": "button Frontier outpost pressed",
     "request": {
      "monsterThreat": "frontier",
      "priorityEconomy": 35,
@@ -30755,7 +30731,7 @@
     }
    },
    {
-    "act": "button Besieged Holdout pressed",
+    "act": "button Besieged holdout pressed",
     "request": {
      "monsterThreat": "plagued",
      "priorityEconomy": 25,
@@ -30766,7 +30742,7 @@
     }
    },
    {
-    "act": "button Embattled: Creature Threat pressed",
+    "act": "button Beset by creatures pressed",
     "request": {
      "monsterThreat": "plagued",
      "priorityEconomy": 22,
@@ -30777,7 +30753,7 @@
     }
    },
    {
-    "act": "button Devout Community pressed",
+    "act": "button Devout community pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 38,
@@ -30788,7 +30764,7 @@
     }
    },
    {
-    "act": "button Holy Sanctuary pressed",
+    "act": "button Holy sanctuary pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 35,
@@ -30799,7 +30775,7 @@
     }
    },
    {
-    "act": "button Crusader Chapter pressed",
+    "act": "button Crusader chapter pressed",
     "request": {
      "monsterThreat": "frontier",
      "priorityEconomy": 32,
@@ -30810,7 +30786,7 @@
     }
    },
    {
-    "act": "button Mage City pressed",
+    "act": "button Mage city pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 62,
@@ -30821,7 +30797,7 @@
     }
    },
    {
-    "act": "button Arcane Academy pressed",
+    "act": "button Arcane academy pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 52,
@@ -30832,7 +30808,7 @@
     }
    },
    {
-    "act": "button Monster Hunters' Lodge pressed",
+    "act": "button Monster hunters' lodge pressed",
     "request": {
      "monsterThreat": "plagued",
      "priorityEconomy": 42,
@@ -30843,7 +30819,7 @@
     }
    },
    {
-    "act": "button Lawless Frontier pressed",
+    "act": "button Lawless frontier pressed",
     "request": {
      "monsterThreat": "frontier",
      "priorityEconomy": 42,
@@ -30854,7 +30830,7 @@
     }
    },
    {
-    "act": "button Criminal Haven pressed",
+    "act": "button Criminal haven pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 72,
@@ -30865,7 +30841,7 @@
     }
    },
    {
-    "act": "button Safe Province Capital pressed",
+    "act": "button Safe province capital pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 68,
@@ -30940,7 +30916,7 @@
     }
    },
    {
-    "act": "input:text Settlement Name (optional) = typed",
+    "act": "input:text Name = typed",
     "request": {
      "customName": "Ashford"
     }
@@ -31026,13 +31002,13 @@
     }
    },
    {
-    "act": "select Trade Route = Mountain Pass",
+    "act": "select Trade Route = Mountain pass",
     "request": {
      "tradeRouteAccess": "mountain_pass"
     }
    },
    {
-    "act": "select Terrain = Auto (from route)",
+    "act": "select Terrain = From the trade route",
     "request": {
      "terrainOverride": "auto"
     }
@@ -31156,23 +31132,23 @@
     }
    },
    {
-    "act": "select Generated themes = Heroic",
+    "act": "select Themes = Heroic",
     "request": {
      "contentProfile": "heroic"
     }
    },
    {
-    "act": "select Generated themes = Grounded",
+    "act": "select Themes = Grounded",
     "request": {}
    },
    {
-    "act": "select Generated themes = Grim",
+    "act": "select Themes = Grim",
     "request": {
      "contentProfile": "grim"
     }
    },
    {
-    "act": "select Generated themes = Custom boundaries",
+    "act": "select Themes = Custom boundaries",
     "request": {
      "contentProfile": "custom",
      "contentBoundaries": {
@@ -31204,36 +31180,36 @@
     "request": {}
    },
    {
-    "act": "select Regional Threat = Safe Heartland",
+    "act": "select Regional Threat = Safe heartland",
     "request": {
      "monsterThreat": "heartland"
     }
    },
    {
-    "act": "select Regional Threat = Active Frontier",
+    "act": "select Regional Threat = Active frontier",
     "request": {
      "monsterThreat": "frontier"
     }
    },
    {
-    "act": "select Regional Threat = Embattled Region",
+    "act": "select Regional Threat = Embattled region",
     "request": {
      "monsterThreat": "plagued"
     }
    },
    {
-    "act": "select Magic in the World = Yes. Magic exists",
+    "act": "select Magic in the world = Yes",
     "request": {}
    },
    {
-    "act": "select Magic in the World = No. Historical mode",
+    "act": "select Magic in the world = No",
     "request": {
      "priorityMagic": 0,
      "magicExists": false
     }
    },
    {
-    "act": "button ▾Fine-tune: resources and stress pressed",
+    "act": "button ▾Resources and stress pressed",
     "request": {}
    },
    {
@@ -31427,7 +31403,7 @@
     "request": {}
    },
    {
-    "act": "button Force All pressed",
+    "act": "button Force all pressed",
     "request": {
      "institutionToggles.all::Economy::Communal root cellar": {
       "allow": true,
@@ -32586,7 +32562,7 @@
     "request": {}
    },
    {
-    "act": "button Exclude All pressed",
+    "act": "button Exclude all pressed",
     "request": {
      "institutionToggles.all::Economy::Communal root cellar": {
       "allow": false,
@@ -33741,11 +33717,11 @@
     }
    },
    {
-    "act": "button Expand All pressed",
+    "act": "button Expand all pressed",
     "request": {}
    },
    {
-    "act": "button Collapse All pressed",
+    "act": "button Collapse all pressed",
     "request": {}
    },
    {
@@ -36581,11 +36557,11 @@
     }
    },
    {
-    "act": "button ▾Available Services pressed",
+    "act": "button ▾Services pressed",
     "request": {}
    },
    {
-    "act": "button Force All pressed",
+    "act": "button Force all pressed",
     "request": {
      "servicesToggles.Subsistence farming_service_Surplus sale": {
       "allow": true,
@@ -40964,7 +40940,7 @@
     "request": {}
    },
    {
-    "act": "button Exclude All pressed",
+    "act": "button Exclude all pressed",
     "request": {
      "servicesToggles.Subsistence farming_service_Surplus sale": {
       "allow": false,
@@ -45339,11 +45315,11 @@
     }
    },
    {
-    "act": "button Expand All pressed",
+    "act": "button Expand all pressed",
     "request": {}
    },
    {
-    "act": "button Collapse All pressed",
+    "act": "button Collapse all pressed",
     "request": {}
    },
    {
@@ -54099,11 +54075,11 @@
     }
    },
    {
-    "act": "button ▾Trade Dynamics pressed",
+    "act": "button ▾Exports and imports pressed",
     "request": {}
    },
    {
-    "act": "button Force All pressed",
+    "act": "button Force all pressed",
     "request": {
      "goodsToggles.thorp_good_Eggs": {
       "allow": true,
@@ -54397,7 +54373,7 @@
     "request": {}
    },
    {
-    "act": "button Exclude All pressed",
+    "act": "button Exclude all pressed",
     "request": {
      "goodsToggles.thorp_good_Eggs": {
       "allow": false,
@@ -54687,11 +54663,11 @@
     }
    },
    {
-    "act": "button Expand All pressed",
+    "act": "button Expand all pressed",
     "request": {}
    },
    {
-    "act": "button Collapse All pressed",
+    "act": "button Collapse all pressed",
     "request": {}
    },
    {
@@ -54707,7 +54683,7 @@
     "request": {}
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Advanced weapons and armorManufacturedneeds Specialized metalworkersProfessional pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Advanced weapons and armorManufacturedneeds Specialized metalworkersProfessional pressed",
     "request": {
      "goodsToggles.city_good_Advanced weapons and armor": {
       "allow": true,
@@ -54717,7 +54693,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Agricultural surplusAgriculturalGrain, wheat, barley in quantity○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Agricultural surplusAgriculturalGrain, wheat, barley in quantity○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Agricultural surplus": {
       "allow": true,
@@ -54727,7 +54703,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Ale (barrel)Processedneeds BrewerBarrel ale from the village brewer○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Ale (barrel)Processedneeds BrewerBarrel ale from the village brewer○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Ale (barrel)": {
       "allow": true,
@@ -54737,7 +54713,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Ale (wholesale)Processedneeds BreweryCommercial ale in barrel from the town brew pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Ale (wholesale)Processedneeds BreweryCommercial ale in barrel from the town brew pressed",
     "request": {
      "goodsToggles.town_good_Ale (wholesale)": {
       "allow": true,
@@ -54747,7 +54723,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Architectural servicesServiceneeds Craft guilds (100-150+)Cathedral design, fort pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Architectural servicesServiceneeds Craft guilds (100-150+)Cathedral design, fort pressed",
     "request": {
      "goodsToggles.metropolis_good_Architectural services": {
       "allow": true,
@@ -54757,7 +54733,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Baked goodsProcessedneeds Bakers (5-15)Bread, pastries for market○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Baked goodsProcessedneeds Bakers (5-15)Bread, pastries for market○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Baked goods": {
       "allow": true,
@@ -54767,7 +54743,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Barrels and containersManufacturedneeds Craft guilds (5-15)Wooden casks for stor pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Barrels and containersManufacturedneeds Craft guilds (5-15)Wooden casks for stor pressed",
     "request": {
      "goodsToggles.town_good_Barrels and containers": {
       "allow": true,
@@ -54777,7 +54753,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Basic metalworkManufacturedneeds BlacksmithHorseshoes, nails, simple tools○ Allo pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Basic metalworkManufacturedneeds BlacksmithHorseshoes, nails, simple tools○ Allo pressed",
     "request": {
      "goodsToggles.village_good_Basic metalwork": {
       "allow": true,
@@ -54787,7 +54763,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Books and manuscriptsLuxuryneeds Craft guilds (30-80)Hand-copied texts, illumina pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Books and manuscriptsLuxuryneeds Craft guilds (30-80)Hand-copied texts, illumina pressed",
     "request": {
      "goodsToggles.city_good_Books and manuscripts": {
       "allow": true,
@@ -54797,7 +54773,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Candles and soapManufacturedneeds ChandlerTallow and beeswax candles, lye soap○  pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Candles and soapManufacturedneeds ChandlerTallow and beeswax candles, lye soap○  pressed",
     "request": {
      "goodsToggles.town_good_Candles and soap": {
       "allow": true,
@@ -54807,7 +54783,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] CharcoalRaw Materialneeds Charcoal burnerKiln-fired fuel for smithing and heatin pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] CharcoalRaw Materialneeds Charcoal burnerKiln-fired fuel for smithing and heatin pressed",
     "request": {
      "goodsToggles.hamlet_good_Charcoal": {
       "allow": true,
@@ -54817,7 +54793,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Dairy productsProcessedCheese, butter, milk○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Dairy productsProcessedCheese, butter, milk○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Dairy products": {
       "allow": true,
@@ -54827,7 +54803,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Dyed clothManufacturedneeds Craft guilds (30-80)Colored fabrics, specialty dyes○ pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Dyed clothManufacturedneeds Craft guilds (30-80)Colored fabrics, specialty dyes○ pressed",
     "request": {
      "goodsToggles.city_good_Dyed cloth": {
       "allow": true,
@@ -54837,7 +54813,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Educational servicesServiceneeds Academy of magicUniversity degrees, advanced tr pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Educational servicesServiceneeds Academy of magicUniversity degrees, advanced tr pressed",
     "request": {
      "goodsToggles.metropolis_good_Educational services": {
       "allow": true,
@@ -54847,7 +54823,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] EggsAgriculturalFresh eggs from household chickens○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] EggsAgriculturalFresh eggs from household chickens○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Eggs": {
       "allow": true,
@@ -54857,7 +54833,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Eggs and dairyProcessedRegular production for market○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Eggs and dairyProcessedRegular production for market○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Eggs and dairy": {
       "allow": true,
@@ -54867,7 +54843,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Enslaved personsCaptives trafficked on through slave markets and holding network pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Enslaved personsCaptives trafficked on through slave markets and holding network pressed",
     "request": {
      "goodsToggles.town_good_Enslaved persons": {
       "allow": true,
@@ -54877,7 +54853,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare items, masterwork crafts○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare items, masterwork crafts○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Extreme luxury goods": {
       "allow": true,
@@ -54887,7 +54863,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Financial servicesServiceneeds Banking housesLetters of credit, money changing○  pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Financial servicesServiceneeds Banking housesLetters of credit, money changing○  pressed",
     "request": {
      "goodsToggles.city_good_Financial services": {
       "allow": true,
@@ -54897,7 +54873,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Fine metalwork and jewelryLuxuryneeds Specialized metalworkersPrecious metal goo pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Fine metalwork and jewelryLuxuryneeds Specialized metalworkersPrecious metal goo pressed",
     "request": {
      "goodsToggles.city_good_Fine metalwork and jewelry": {
       "allow": true,
@@ -54907,7 +54883,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Fine textilesLuxuryneeds Craft guilds (30-80)Silk, velvet, high-quality woolens○ pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Fine textilesLuxuryneeds Craft guilds (30-80)Silk, velvet, high-quality woolens○ pressed",
     "request": {
      "goodsToggles.city_good_Fine textiles": {
       "allow": true,
@@ -54917,7 +54893,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Finished garmentsManufacturedneeds Tailor's guildReady-made and bespoke clothing pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Finished garmentsManufacturedneeds Tailor's guildReady-made and bespoke clothing pressed",
     "request": {
      "goodsToggles.town_good_Finished garments": {
       "allow": true,
@@ -54927,7 +54903,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Foraged goodsAgriculturalMushrooms, berries, herbs○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Foraged goodsAgriculturalMushrooms, berries, herbs○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Foraged goods": {
       "allow": true,
@@ -54937,7 +54913,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Fresh fishProcessedneeds Fisher's landingCatch of the day from local waters○ All pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Fresh fishProcessedneeds Fisher's landingCatch of the day from local waters○ All pressed",
     "request": {
      "goodsToggles.hamlet_good_Fresh fish": {
       "allow": true,
@@ -54947,7 +54923,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Fresh milk and dairyProcessedneeds Dairy farmerMilk, butter, soft cheese from ca pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Fresh milk and dairyProcessedneeds Dairy farmerMilk, butter, soft cheese from ca pressed",
     "request": {
      "goodsToggles.village_good_Fresh milk and dairy": {
       "allow": true,
@@ -54957,7 +54933,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Game meatProcessedneeds Hunter's lodgeVenison, boar, rabbit from local hunters○  pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Game meatProcessedneeds Hunter's lodgeVenison, boar, rabbit from local hunters○  pressed",
     "request": {
      "goodsToggles.hamlet_good_Game meat": {
       "allow": true,
@@ -54967,7 +54943,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] GlasswareManufacturedneeds GlassblowerBottles, flasks, and window glass○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] GlasswareManufacturedneeds GlassblowerBottles, flasks, and window glass○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Glassware": {
       "allow": true,
@@ -54977,7 +54953,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, oats beyond subsistence needs○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, oats beyond subsistence needs○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Grain surplus": {
       "allow": true,
@@ -54987,7 +54963,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Guild-manufactured goodsManufacturedneeds Craft guilds (5-15)Cloth, leather good pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Guild-manufactured goodsManufacturedneeds Craft guilds (5-15)Cloth, leather good pressed",
     "request": {
      "goodsToggles.town_good_Guild-manufactured goods": {
       "allow": true,
@@ -54997,7 +54973,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] High art and cultureServiceTheater, music, commissioned art○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] High art and cultureServiceTheater, music, commissioned art○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_High art and culture": {
       "allow": true,
@@ -55007,7 +54983,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Honey and beeswaxProcessedLocal beekeeping products○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Honey and beeswaxProcessedLocal beekeeping products○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Honey and beeswax": {
       "allow": true,
@@ -55017,7 +54993,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] International banking servicesServiceneeds Banking districtLetters of credit, in pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] International banking servicesServiceneeds Banking districtLetters of credit, in pressed",
     "request": {
      "goodsToggles.metropolis_good_International banking services": {
       "allow": true,
@@ -55027,7 +55003,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Leather goodsManufacturedneeds TannersTanned hides, leather products○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Leather goodsManufacturedneeds TannersTanned hides, leather products○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Leather goods": {
       "allow": true,
@@ -55037,7 +55013,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Legal servicesServiceneeds Multiple courthousesContracts, court access, legal ex pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Legal servicesServiceneeds Multiple courthousesContracts, court access, legal ex pressed",
     "request": {
      "goodsToggles.city_good_Legal services": {
       "allow": true,
@@ -55047,7 +55023,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] LivestockAgriculturalCattle, sheep, pigs for sale○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] LivestockAgriculturalCattle, sheep, pigs for sale○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Livestock": {
       "allow": true,
@@ -55057,7 +55033,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryHigh-quality crafted items○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryHigh-quality crafted items○ Allow pressed",
     "request": {
      "goodsToggles.city_good_Luxury manufactured goods": {
       "allow": true,
@@ -55067,7 +55043,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Malted barleyRaw Materialneeds MaltsterSprouted barley for brewing○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Malted barleyRaw Materialneeds MaltsterSprouted barley for brewing○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Malted barley": {
       "allow": true,
@@ -55077,7 +55053,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Master-crafted weaponsLuxuryneeds Specialized metalworkersLegendary quality arms pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Master-crafted weaponsLuxuryneeds Specialized metalworkersLegendary quality arms pressed",
     "request": {
      "goodsToggles.metropolis_good_Master-crafted weapons": {
       "allow": true,
@@ -55087,7 +55063,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Milled flourProcessedneeds MillGround grain for bread-making○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Milled flourProcessedneeds MillGround grain for bread-making○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Milled flour": {
       "allow": true,
@@ -55097,7 +55073,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Milled timberRaw Materialneeds SawmillPlanks and beams to dimension○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Milled timberRaw Materialneeds SawmillPlanks and beams to dimension○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Milled timber": {
       "allow": true,
@@ -55107,7 +55083,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Peat fuelRaw Materialneeds Peat cutterDried peat blocks for domestic fuel○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Peat fuelRaw Materialneeds Peat cutterDried peat blocks for domestic fuel○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Peat fuel": {
       "allow": true,
@@ -55117,7 +55093,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Political influenceServiceAccess to power, legal frameworks○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Political influenceServiceAccess to power, legal frameworks○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Political influence": {
       "allow": true,
@@ -55127,7 +55103,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Pottery and ceramicsManufacturedneeds PotterDomestic pottery from local clay○ Al pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Pottery and ceramicsManufacturedneeds PotterDomestic pottery from local clay○ Al pressed",
     "request": {
      "goodsToggles.village_good_Pottery and ceramics": {
       "allow": true,
@@ -55137,7 +55113,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Preserved foodsProcessedSalted meats, pickled vegetables○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Preserved foodsProcessedSalted meats, pickled vegetables○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Preserved foods": {
       "allow": true,
@@ -55147,7 +55123,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Printing servicesServiceMass-produced texts○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Printing servicesServiceMass-produced texts○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Printing services": {
       "allow": true,
@@ -55157,7 +55133,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Processed textilesManufacturedneeds Weavers/Textile workersWoven cloth, finished pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Processed textilesManufacturedneeds Weavers/Textile workersWoven cloth, finished pressed",
     "request": {
      "goodsToggles.town_good_Processed textiles": {
       "allow": true,
@@ -55167,7 +55143,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildGuild-certified footwear pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildGuild-certified footwear pressed",
     "request": {
      "goodsToggles.town_good_Quality boots and shoes": {
       "allow": true,
@@ -55177,7 +55153,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Quality tools and weaponsManufacturedneeds Blacksmiths (3-10)Well-crafted implem pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Quality tools and weaponsManufacturedneeds Blacksmiths (3-10)Well-crafted implem pressed",
     "request": {
      "goodsToggles.town_good_Quality tools and weapons": {
       "allow": true,
@@ -55187,7 +55163,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Rare spices and dyesLuxuryImported exotic materials○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Rare spices and dyesLuxuryImported exotic materials○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Rare spices and dyes": {
       "allow": true,
@@ -55197,7 +55173,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Raw woolRaw MaterialUnprocessed wool from sheep○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Raw woolRaw MaterialUnprocessed wool from sheep○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Raw wool": {
       "allow": true,
@@ -55207,7 +55183,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialBulk unprocessed animal products○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialBulk unprocessed animal products○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Raw wool and hides": {
       "allow": true,
@@ -55217,7 +55193,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Refined iron ingotsRaw Materialneeds SmelterSmelted iron ready for the smith○ Al pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Refined iron ingotsRaw Materialneeds SmelterSmelted iron ready for the smith○ Al pressed",
     "request": {
      "goodsToggles.town_good_Refined iron ingots": {
       "allow": true,
@@ -55227,7 +55203,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Rope and cordageManufacturedneeds Craft guilds (5-15)Essential for shipping and  pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Rope and cordageManufacturedneeds Craft guilds (5-15)Essential for shipping and  pressed",
     "request": {
      "goodsToggles.town_good_Rope and cordage": {
       "allow": true,
@@ -55237,7 +55213,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Salted fishProcessedneeds FishmongerSalt-cured fish for travel and winter○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Salted fishProcessedneeds FishmongerSalt-cured fish for travel and winter○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Salted fish": {
       "allow": true,
@@ -55247,7 +55223,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Small gameAgriculturalRabbits, fowl from local hunting○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Small gameAgriculturalRabbits, fowl from local hunting○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Small game": {
       "allow": true,
@@ -55257,7 +55233,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Specialized guild craftsManufacturedneeds Craft guilds (30-80)50+ specialization pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Specialized guild craftsManufacturedneeds Craft guilds (30-80)50+ specialization pressed",
     "request": {
      "goodsToggles.city_good_Specialized guild crafts": {
       "allow": true,
@@ -55267,7 +55243,7 @@
     }
    },
    {
-    "act": "button Export Goods57 allowed▴ > div[role=button] Tanned leatherRaw Materialneeds TanneryOak-bark processed hides○ Allow pressed",
+    "act": "button Exports57 allowed▴ > div[role=button] Tanned leatherRaw Materialneeds TanneryOak-bark processed hides○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Tanned leather": {
       "allow": true,
@@ -55277,7 +55253,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Advanced weapons and armorManufacturedneeds Specialized metalworkersProfessional pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Advanced weapons and armorManufacturedneeds Specialized metalworkersProfessional pressed",
     "request": {
      "goodsToggles.city_good_Advanced weapons and armor": {
       "allow": true,
@@ -55287,7 +55263,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Agricultural surplusAgriculturalGrain, wheat, barley in quantity○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Agricultural surplusAgriculturalGrain, wheat, barley in quantity○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Agricultural surplus": {
       "allow": true,
@@ -55297,7 +55273,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Ale (barrel)Processedneeds BrewerBarrel ale from the village brewer○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Ale (barrel)Processedneeds BrewerBarrel ale from the village brewer○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Ale (barrel)": {
       "allow": true,
@@ -55307,7 +55283,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Ale (wholesale)Processedneeds BreweryCommercial ale in barrel from the town brew pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Ale (wholesale)Processedneeds BreweryCommercial ale in barrel from the town brew pressed",
     "request": {
      "goodsToggles.town_good_Ale (wholesale)": {
       "allow": true,
@@ -55317,7 +55293,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Architectural servicesServiceneeds Craft guilds (100-150+)Cathedral design, fort pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Architectural servicesServiceneeds Craft guilds (100-150+)Cathedral design, fort pressed",
     "request": {
      "goodsToggles.metropolis_good_Architectural services": {
       "allow": true,
@@ -55327,7 +55303,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Baked goodsProcessedneeds Bakers (5-15)Bread, pastries for market○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Baked goodsProcessedneeds Bakers (5-15)Bread, pastries for market○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Baked goods": {
       "allow": true,
@@ -55337,7 +55313,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Barrels and containersManufacturedneeds Craft guilds (5-15)Wooden casks for stor pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Barrels and containersManufacturedneeds Craft guilds (5-15)Wooden casks for stor pressed",
     "request": {
      "goodsToggles.town_good_Barrels and containers": {
       "allow": true,
@@ -55347,7 +55323,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Basic metalworkManufacturedneeds BlacksmithHorseshoes, nails, simple tools○ Allo pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Basic metalworkManufacturedneeds BlacksmithHorseshoes, nails, simple tools○ Allo pressed",
     "request": {
      "goodsToggles.village_good_Basic metalwork": {
       "allow": true,
@@ -55357,7 +55333,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Books and manuscriptsLuxuryneeds Craft guilds (30-80)Hand-copied texts, illumina pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Books and manuscriptsLuxuryneeds Craft guilds (30-80)Hand-copied texts, illumina pressed",
     "request": {
      "goodsToggles.city_good_Books and manuscripts": {
       "allow": true,
@@ -55367,7 +55343,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Candles and soapManufacturedneeds ChandlerTallow and beeswax candles, lye soap○  pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Candles and soapManufacturedneeds ChandlerTallow and beeswax candles, lye soap○  pressed",
     "request": {
      "goodsToggles.town_good_Candles and soap": {
       "allow": true,
@@ -55377,7 +55353,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] CharcoalRaw Materialneeds Charcoal burnerKiln-fired fuel for smithing and heatin pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] CharcoalRaw Materialneeds Charcoal burnerKiln-fired fuel for smithing and heatin pressed",
     "request": {
      "goodsToggles.hamlet_good_Charcoal": {
       "allow": true,
@@ -55387,7 +55363,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Dairy productsProcessedCheese, butter, milk○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Dairy productsProcessedCheese, butter, milk○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Dairy products": {
       "allow": true,
@@ -55397,7 +55373,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Dyed clothManufacturedneeds Craft guilds (30-80)Colored fabrics, specialty dyes○ pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Dyed clothManufacturedneeds Craft guilds (30-80)Colored fabrics, specialty dyes○ pressed",
     "request": {
      "goodsToggles.city_good_Dyed cloth": {
       "allow": true,
@@ -55407,7 +55383,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Educational servicesServiceneeds Academy of magicUniversity degrees, advanced tr pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Educational servicesServiceneeds Academy of magicUniversity degrees, advanced tr pressed",
     "request": {
      "goodsToggles.metropolis_good_Educational services": {
       "allow": true,
@@ -55417,7 +55393,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] EggsAgriculturalFresh eggs from household chickens○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] EggsAgriculturalFresh eggs from household chickens○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Eggs": {
       "allow": true,
@@ -55427,7 +55403,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Eggs and dairyProcessedRegular production for market○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Eggs and dairyProcessedRegular production for market○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Eggs and dairy": {
       "allow": true,
@@ -55437,7 +55413,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Enslaved personsCaptives trafficked on through slave markets and holding network pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Enslaved personsCaptives trafficked on through slave markets and holding network pressed",
     "request": {
      "goodsToggles.town_good_Enslaved persons": {
       "allow": true,
@@ -55447,7 +55423,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare items, masterwork crafts○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare items, masterwork crafts○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Extreme luxury goods": {
       "allow": true,
@@ -55457,7 +55433,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Financial servicesServiceneeds Banking housesLetters of credit, money changing○  pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Financial servicesServiceneeds Banking housesLetters of credit, money changing○  pressed",
     "request": {
      "goodsToggles.city_good_Financial services": {
       "allow": true,
@@ -55467,7 +55443,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Fine metalwork and jewelryLuxuryneeds Specialized metalworkersPrecious metal goo pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Fine metalwork and jewelryLuxuryneeds Specialized metalworkersPrecious metal goo pressed",
     "request": {
      "goodsToggles.city_good_Fine metalwork and jewelry": {
       "allow": true,
@@ -55477,7 +55453,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Fine textilesLuxuryneeds Craft guilds (30-80)Silk, velvet, high-quality woolens○ pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Fine textilesLuxuryneeds Craft guilds (30-80)Silk, velvet, high-quality woolens○ pressed",
     "request": {
      "goodsToggles.city_good_Fine textiles": {
       "allow": true,
@@ -55487,7 +55463,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Finished garmentsManufacturedneeds Tailor's guildReady-made and bespoke clothing pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Finished garmentsManufacturedneeds Tailor's guildReady-made and bespoke clothing pressed",
     "request": {
      "goodsToggles.town_good_Finished garments": {
       "allow": true,
@@ -55497,7 +55473,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Foraged goodsAgriculturalMushrooms, berries, herbs○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Foraged goodsAgriculturalMushrooms, berries, herbs○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Foraged goods": {
       "allow": true,
@@ -55507,7 +55483,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Fresh fishProcessedneeds Fisher's landingCatch of the day from local waters○ All pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Fresh fishProcessedneeds Fisher's landingCatch of the day from local waters○ All pressed",
     "request": {
      "goodsToggles.hamlet_good_Fresh fish": {
       "allow": true,
@@ -55517,7 +55493,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Fresh milk and dairyProcessedneeds Dairy farmerMilk, butter, soft cheese from ca pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Fresh milk and dairyProcessedneeds Dairy farmerMilk, butter, soft cheese from ca pressed",
     "request": {
      "goodsToggles.village_good_Fresh milk and dairy": {
       "allow": true,
@@ -55527,7 +55503,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Game meatProcessedneeds Hunter's lodgeVenison, boar, rabbit from local hunters○  pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Game meatProcessedneeds Hunter's lodgeVenison, boar, rabbit from local hunters○  pressed",
     "request": {
      "goodsToggles.hamlet_good_Game meat": {
       "allow": true,
@@ -55537,7 +55513,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] GlasswareManufacturedneeds GlassblowerBottles, flasks, and window glass○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] GlasswareManufacturedneeds GlassblowerBottles, flasks, and window glass○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Glassware": {
       "allow": true,
@@ -55547,7 +55523,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, oats beyond subsistence needs○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, oats beyond subsistence needs○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Grain surplus": {
       "allow": true,
@@ -55557,7 +55533,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Guild-manufactured goodsManufacturedneeds Craft guilds (5-15)Cloth, leather good pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Guild-manufactured goodsManufacturedneeds Craft guilds (5-15)Cloth, leather good pressed",
     "request": {
      "goodsToggles.town_good_Guild-manufactured goods": {
       "allow": true,
@@ -55567,7 +55543,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] High art and cultureServiceTheater, music, commissioned art○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] High art and cultureServiceTheater, music, commissioned art○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_High art and culture": {
       "allow": true,
@@ -55577,7 +55553,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Honey and beeswaxProcessedLocal beekeeping products○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Honey and beeswaxProcessedLocal beekeeping products○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Honey and beeswax": {
       "allow": true,
@@ -55587,7 +55563,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] International banking servicesServiceneeds Banking districtLetters of credit, in pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] International banking servicesServiceneeds Banking districtLetters of credit, in pressed",
     "request": {
      "goodsToggles.metropolis_good_International banking services": {
       "allow": true,
@@ -55597,7 +55573,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Leather goodsManufacturedneeds TannersTanned hides, leather products○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Leather goodsManufacturedneeds TannersTanned hides, leather products○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Leather goods": {
       "allow": true,
@@ -55607,7 +55583,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Legal servicesServiceneeds Multiple courthousesContracts, court access, legal ex pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Legal servicesServiceneeds Multiple courthousesContracts, court access, legal ex pressed",
     "request": {
      "goodsToggles.city_good_Legal services": {
       "allow": true,
@@ -55617,7 +55593,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] LivestockAgriculturalCattle, sheep, pigs for sale○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] LivestockAgriculturalCattle, sheep, pigs for sale○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Livestock": {
       "allow": true,
@@ -55627,7 +55603,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryHigh-quality crafted items○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryHigh-quality crafted items○ Allow pressed",
     "request": {
      "goodsToggles.city_good_Luxury manufactured goods": {
       "allow": true,
@@ -55637,7 +55613,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Malted barleyRaw Materialneeds MaltsterSprouted barley for brewing○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Malted barleyRaw Materialneeds MaltsterSprouted barley for brewing○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Malted barley": {
       "allow": true,
@@ -55647,7 +55623,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Master-crafted weaponsLuxuryneeds Specialized metalworkersLegendary quality arms pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Master-crafted weaponsLuxuryneeds Specialized metalworkersLegendary quality arms pressed",
     "request": {
      "goodsToggles.metropolis_good_Master-crafted weapons": {
       "allow": true,
@@ -55657,7 +55633,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Milled flourProcessedneeds MillGround grain for bread-making○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Milled flourProcessedneeds MillGround grain for bread-making○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Milled flour": {
       "allow": true,
@@ -55667,7 +55643,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Milled timberRaw Materialneeds SawmillPlanks and beams to dimension○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Milled timberRaw Materialneeds SawmillPlanks and beams to dimension○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Milled timber": {
       "allow": true,
@@ -55677,7 +55653,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Peat fuelRaw Materialneeds Peat cutterDried peat blocks for domestic fuel○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Peat fuelRaw Materialneeds Peat cutterDried peat blocks for domestic fuel○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Peat fuel": {
       "allow": true,
@@ -55687,7 +55663,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Political influenceServiceAccess to power, legal frameworks○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Political influenceServiceAccess to power, legal frameworks○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Political influence": {
       "allow": true,
@@ -55697,7 +55673,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Pottery and ceramicsManufacturedneeds PotterDomestic pottery from local clay○ Al pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Pottery and ceramicsManufacturedneeds PotterDomestic pottery from local clay○ Al pressed",
     "request": {
      "goodsToggles.village_good_Pottery and ceramics": {
       "allow": true,
@@ -55707,7 +55683,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Preserved foodsProcessedSalted meats, pickled vegetables○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Preserved foodsProcessedSalted meats, pickled vegetables○ Allow pressed",
     "request": {
      "goodsToggles.town_good_Preserved foods": {
       "allow": true,
@@ -55717,7 +55693,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Printing servicesServiceMass-produced texts○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Printing servicesServiceMass-produced texts○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Printing services": {
       "allow": true,
@@ -55727,7 +55703,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Processed textilesManufacturedneeds Weavers/Textile workersWoven cloth, finished pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Processed textilesManufacturedneeds Weavers/Textile workersWoven cloth, finished pressed",
     "request": {
      "goodsToggles.town_good_Processed textiles": {
       "allow": true,
@@ -55737,7 +55713,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildGuild-certified footwear pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildGuild-certified footwear pressed",
     "request": {
      "goodsToggles.town_good_Quality boots and shoes": {
       "allow": true,
@@ -55747,7 +55723,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Quality tools and weaponsManufacturedneeds Blacksmiths (3-10)Well-crafted implem pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Quality tools and weaponsManufacturedneeds Blacksmiths (3-10)Well-crafted implem pressed",
     "request": {
      "goodsToggles.town_good_Quality tools and weapons": {
       "allow": true,
@@ -55757,7 +55733,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Rare spices and dyesLuxuryImported exotic materials○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Rare spices and dyesLuxuryImported exotic materials○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Rare spices and dyes": {
       "allow": true,
@@ -55767,7 +55743,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Raw woolRaw MaterialUnprocessed wool from sheep○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Raw woolRaw MaterialUnprocessed wool from sheep○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Raw wool": {
       "allow": true,
@@ -55777,7 +55753,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialBulk unprocessed animal products○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialBulk unprocessed animal products○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Raw wool and hides": {
       "allow": true,
@@ -55787,7 +55763,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Refined iron ingotsRaw Materialneeds SmelterSmelted iron ready for the smith○ Al pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Refined iron ingotsRaw Materialneeds SmelterSmelted iron ready for the smith○ Al pressed",
     "request": {
      "goodsToggles.town_good_Refined iron ingots": {
       "allow": true,
@@ -55797,7 +55773,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Rope and cordageManufacturedneeds Craft guilds (5-15)Essential for shipping and  pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Rope and cordageManufacturedneeds Craft guilds (5-15)Essential for shipping and  pressed",
     "request": {
      "goodsToggles.town_good_Rope and cordage": {
       "allow": true,
@@ -55807,7 +55783,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Salted fishProcessedneeds FishmongerSalt-cured fish for travel and winter○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Salted fishProcessedneeds FishmongerSalt-cured fish for travel and winter○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Salted fish": {
       "allow": true,
@@ -55817,7 +55793,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Small gameAgriculturalRabbits, fowl from local hunting○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Small gameAgriculturalRabbits, fowl from local hunting○ Allow pressed",
     "request": {
      "goodsToggles.thorp_good_Small game": {
       "allow": true,
@@ -55827,7 +55803,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Specialized guild craftsManufacturedneeds Craft guilds (30-80)50+ specialization pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Specialized guild craftsManufacturedneeds Craft guilds (30-80)50+ specialization pressed",
     "request": {
      "goodsToggles.city_good_Specialized guild crafts": {
       "allow": true,
@@ -55837,7 +55813,7 @@
     }
    },
    {
-    "act": "button Import Goods57 allowed▴ > div[role=button] Tanned leatherRaw Materialneeds TanneryOak-bark processed hides○ Allow pressed",
+    "act": "button Imports57 allowed▴ > div[role=button] Tanned leatherRaw Materialneeds TanneryOak-bark processed hides○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Tanned leather": {
       "allow": true,
@@ -55853,7 +55829,7 @@
     }
    },
    {
-    "act": "button Forge a draft pressed",
+    "act": "button Forge a settlement pressed",
     "request": {},
     "forged": 1
    }

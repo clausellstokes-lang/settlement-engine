@@ -52,7 +52,7 @@ describe('THE ONE BLOCK IN "Preferences"', () => {
     let c;
     await act(async () => { c = render(<AccountBookmarksSideSection />).container; });
     expect(c.querySelector('h2, h3').textContent).toBe('Dossier bookmarks');
-    expect(c.textContent).toContain('The list of sections, and your actions, beside a settlement\'s page.');
+    expect(c.querySelector('legend').textContent).toBe('Side');
     expect(c.textContent).toContain('Kept on this device.');
     const radios = [...c.querySelectorAll('input[type="radio"]')];
     expect(radios.map((r) => r.parentElement.textContent)).toEqual(['Left side', 'Right side']);

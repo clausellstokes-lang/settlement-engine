@@ -9,16 +9,16 @@ import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { clampAliveness } from '../../lib/galleryAliveness.js';
 import { settlementCardImage } from '../../domain/display/tierStockImage.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
+import InkMark from '../primitives/InkMark.jsx';
 import Button from '../primitives/Button.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
 import ShareToGallery from '../ShareToGallery.jsx';
 import GalleryComments from './GalleryComments.jsx';
 import GalleryMoreByCreator from './GalleryMoreByCreator.jsx';
-import GalleryReactionChips from './GalleryReactionChips.jsx';
+import ReadersSay from './ReadersSay.jsx';
 import GalleryReportDialog from './GalleryReportDialog.jsx';
 import './galleryVisit.css';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
@@ -154,12 +154,12 @@ export default function GalleryDetail({
   }
 
   // THE BAR'S VISITOR FACTS (X-5 point 2 (b), point 3): what the card over the dossier printed of the listing, now on the dark bar:
-  // the listing's title, the terrain, the living world's figure, and at its right end the day it was shared and the count of views. THE ONE terrain read
+  // the listing's title, the terrain, and at its right end the day it was shared and the count of views. THE ONE terrain read
   // (domain/resolveTerrain.js), as the card's line read it.
-  const living = clampAliveness(dossier.aliveness);
   const barVisit = {
     name: dossier.name || dossier.settlement?.name || t('gallery.untitled'),
-    facts: [resolveSettlementTerrain(dossier.settlement), living === null ? null : `Living world ${living}`].filter(Boolean),
+    // the living world's figure is not printed (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51))
+    facts: [resolveSettlementTerrain(dossier.settlement)].filter(Boolean),
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views stands beside the day it was shared, in its letters:
     // the count the lower sheet printed, from the same field, in the same words.
     end: [dossier.publishedAt ? `shared ${formatDate(dossier.publishedAt)}` : null, `${formatNumber(dossier.viewCount)} views`].filter(Boolean),
@@ -183,7 +183,7 @@ export default function GalleryDetail({
   const signIn = () => setAuthModalOpen?.(true);
 
   // THE BOX'S ACTIONS (X-5 point 2 (b), points 5 to 7, and its two decisions), in this order: Import (where the maker allows a
-  // copy; else "Forge your own"), Vote with its up arrow and count, Copy link, How it was made, and Report a little apart.
+  // copy), Like with its mark and count, Copy link, How it was made, and Report a little apart.
   const first = importEligible && isPremium
     ? { id: 'gv-import', words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
       quiet: !!imported, hint: imported ? null : 'Clone the public-safe version into your library' }
@@ -192,15 +192,16 @@ export default function GalleryDetail({
         hint: 'Cartographer can import settlements.' }
       : dossier.importable && !signedIn && !ownedSave
         ? { id: 'gv-import', words: 'Import', onAction: signIn }
-        // No import path: the highest-intent page is never a dead-end (P9).
-        : { id: 'gv-forge', words: t('gallery.forgeYourOwn'), onAction: () => onNavigate?.('generate') };
+        // No import path, NO FIRST LINE: the owner's word of about 05:40 UTC on 2026-12-16 ("No:" to this page keeping a "Forge
+        // your own" of its own; GALLERY VISITOR 1, (45)(b)). The list begins with Like.
+        : null;
   const votes = Math.max(0, Number(dossier.netVotes) || 0);
   const voted = !!dossier.voteState?.voted;
-  const voteName = signedIn ? (voted ? 'Remove upvote' : 'Upvote') : 'Sign in to vote';
+  const voteName = signedIn ? (voted ? 'Remove like' : 'Like') : 'Sign in to like';
   const visit = {
     acts: [
-      first,
-      { id: 'gv-vote', words: <>Vote<span className="gv-vote" aria-hidden="true">{'\u25B4'}</span></>, state: String(votes), pressed: voted,
+      ...(first ? [first] : []),
+      { id: 'gv-vote', words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
         disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn },
       { id: 'gv-copy', words: 'Copy link', state: shared ? 'Link copied' : null, onAction: onShare },
       { id: 'gv-made', node: (
@@ -213,10 +214,37 @@ export default function GalleryDetail({
           trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />
       ) : <ActionLine words="Report" onClick={signIn} /> },
     ],
-    tail: { href: `#${COMMENTS_ID}`, words: `Comments (${Math.max(0, Number(dossier.commentCount) || 0)})` },
+    // (50) (c), the chair's choice for striking: the list's last entry "Comments", in the section links' own form (was "Comments (N)").
+    tail: { href: `#${COMMENTS_ID}`, words: 'Comments' },
   };
   // THE GROUND (X-5 point 2 (b), point 2): the picture the card drew, by the same precedence (the maker's own, else the tier's).
   const ground = settlementCardImage(dossier.imageUrl, dossier.tier);
+
+  // THE LOWER SHEET (X-5 point 2 (b), point 8; (48)): "From the maker" with the description and the tags, then "Readers say" and
+  // the comments (X-5 point 2 (a)). UNIT (50) (the owner's word of 2026-12-16, "even in the comments the bookmark should still be
+  // there"): it is handed to the box (`visit.after`) and drawn in the column the box stands beside, after the tab's page, so the
+  // box stays in view down to the comments' end; no other page that mounts the dossier hands it anything.
+  const lowerSheet = (
+    <div className="gv-sheet">
+      <h2 className="gv-sheet__title">From the maker</h2>
+      {dossier.description ? (
+        <div className="sf-rich gv-sheet__words" dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }} />
+      ) : (
+        <p className="gv-sheet__words" style={{ color: MUTED, fontStyle: 'italic' }}>
+          No public creator description was added.
+        </p>
+      )}
+      {dossier.tags?.length > 0 && <p className="gv-sheet__quiet" style={{ textTransform: 'capitalize' }}>{dossier.tags.map(human).join(' \u00B7 ')}</p>}
+      <hr className="gv-sheet__rule" />
+      {/* (48) READERS SAY above the comments, in their head form: the six phrases picked by readers, one pick an account; the
+          maker picks nothing. The press is the same call the row of six made (the hook's `onReact`). */}
+      <ReadersSay state={dossier.reactionState} signedIn={signedIn} isMaker={!!ownedSave} itemId={dossier.id} busyKey={reactionBusyKey}
+        onPick={(key) => onReact?.(dossier, key)} onSignIn={signIn} />
+      <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} />
+      <GalleryMoreByCreator items={dossier.moreByCreator || []} onOpen={onOpen} />
+    </div>
+  );
+  visit.after = lowerSheet;
 
   return (
     <div className="gv-page">
@@ -271,32 +299,9 @@ export default function GalleryDetail({
             <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit }} barVisit={barVisit} />
           </React.Suspense>
         </section>
-        {/* THE LOWER SHEET (X-5 point 2 (b), point 8): after a gap of the ground, "From the maker" with the description, the tags,
-            the reactions and the views, then the comments (X-5 point 2 (a)). */}
-        <div className="gv-sheet">
-          <h2 className="gv-sheet__title">From the maker</h2>
-          {dossier.description ? (
-            <div className="sf-rich gv-sheet__words" dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }} />
-          ) : (
-            <p className="gv-sheet__words" style={{ color: MUTED, fontStyle: 'italic' }}>
-              No public creator description was added.
-            </p>
-          )}
-          {dossier.tags?.length > 0 && <p className="gv-sheet__quiet" style={{ textTransform: 'capitalize' }}>{dossier.tags.map(human).join(' \u00B7 ')}</p>}
-          {/* Structured reactions (GALLERY-2 phase 2) — the six fixed phrases.
-              Rendered for everyone (anon included, counts visible); the press
-              itself routes through the hook's sign-in guard — caps bind
-              actions, never rendering. */}
-          <GalleryReactionChips
-            state={dossier.reactionState}
-            itemId={dossier.id}
-            busyKey={reactionBusyKey}
-            onReact={key => onReact?.(dossier, key)}
-          />
-          <hr className="gv-sheet__rule" />
-          <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} />
-          <GalleryMoreByCreator items={dossier.moreByCreator || []} onOpen={onOpen} />
-        </div>
+        {/* THE LOWER SHEET stands in the box's own column (unit (50)) where the dossier draws; outside it only where the dossier
+            cannot draw (no settlement), so that the comments are never lost. */}
+        {!dossier.settlement && lowerSheet}
       </div>
     </div>
   );

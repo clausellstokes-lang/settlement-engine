@@ -44,7 +44,7 @@ describe('the card counts one as one', () => {
 
   it('the vote\'s count keeps its own word for one (voteCountLabel, untouched)', () => {
     const { container } = card({ netVotes: 1 });
-    expect(container.querySelector('.gx-vote').getAttribute('aria-label')).toBe('Upvote (1 vote)');
+    expect(container.querySelector('.gx-vote').getAttribute('aria-label')).toBe('Like (1 like)');
   });
 
   it('a hub draws this same card', () => {

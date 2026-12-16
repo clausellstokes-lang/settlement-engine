@@ -83,7 +83,7 @@ const WRAPS = Object.freeze({
   'src/components/settlement/eventComposer/EventComposerDeityField.jsx': 1,
   'src/components/settlementDetail/SettlementDetailActions.jsx': 1,
   'src/components/settlements/SaveQuotaMeter.jsx': 1,
-  'src/components/settlements/SettlementCard.jsx': 2,
+  'src/components/settlements/SettlementCard.jsx': 1,
 });
 
 /** Button sites that cannot wrap, each deliberately. */

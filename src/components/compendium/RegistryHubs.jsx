@@ -20,15 +20,17 @@ import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 const KLASS_MEANING = {
-  canon: 'writes to your world’s canon',
-  macro: 'orchestrates a batch of changes as one intent',
-  mechanical: 'moves store or view state without touching canon',
+  canon: 'changes your canon',
+  macro: 'makes a batch of changes as one act',
+  mechanical: 'changes what is stored or shown, never canon',
 };
 const SCOPE_MEANING = {
-  save: 'one settlement record',
-  campaign: 'a linked campaign world',
-  global: 'account-wide state',
+  save: 'one settlement',
+  campaign: 'one campaign',
+  global: 'your whole account',
 };
+// A class's word as a heading or a control prints it: sentence case (T-49 point 3 (c)); the data keeps its key.
+const klassWord = (k) => k.charAt(0).toUpperCase() + k.slice(1);
 
 // ── THE OPERATION REGISTRY (public) ──────────────────────────────────────────
 // H9 — KEYS BEHIND A TOGGLE (the chair's ruling on the owner's "apply your suggestions"):
@@ -56,7 +58,7 @@ function ShowKeysToggle({ on, onChange }) {
 const opPrinted = (o, keys) => [
   o.label, o.klass, keys ? o.opType : '', o.description,
   keys ? `scope: ${o.targetScope}` : '', keys ? (o.receiptRef ? `receipt: ${o.receiptRef}` : 'no receipt') : '',
-  o.undoToken ? 'reversible' : 'one-way',
+  o.undoToken ? 'Can be undone' : 'Cannot be undone',
 ].join('');
 export function OperationsHub({ search = '' }) {
   // WHILE A DOOR IS SHUT ITS OPERATIONS DO NOT PRINT (N-122 point 5 (b)): the rows, the count and the class counts
@@ -80,25 +82,23 @@ export function OperationsHub({ search = '' }) {
     <div id="operations" className="cx-anchor" />
     <div className="sg-prose cx-note">
       <p>
-        Every operation: the complete list of ways your world can change, each with its class and
+        Every change that can be made to your settlements, campaigns, and account, with its class and
         whether it can be undone.
       </p>
     </div>
     <div className="sg-prose cx-note">
       <p>
-        The AI works in three stages: an analyst
-        <strong> reads </strong> the state, a compiler
-        <strong> proposes </strong> a plan or prose, and only these operations
-        <strong> write</strong>. Read, propose, write.
+        The Surveyor reads a settlement or campaign and proposes a plan or prose; only these
+        operations change it.
       </p>
     </div>
     <div className="sg-prose cx-lead">
-      <p><strong>{ops.count}</strong> operations · {ops.exemptCount} pure-UI actions exempt</p>
+      <p><strong>{ops.count}</strong> operations</p>
     </div>
     <div className="cx-filters">
       {filters.map((f) => (
         <Button key={f} onClick={() => setKlass(f)} variant={klass === f ? 'primary' : 'ghost'} size="sm" aria-pressed={klass === f}>
-          {f === 'all' ? 'All' : f}{f !== 'all' && ` (${ops.byKlass[f] || 0})`}
+          {f === 'all' ? 'All' : klassWord(f)}{f !== 'all' && ` (${ops.byKlass[f] || 0})`}
         </Button>
       ))}
     </div>
@@ -106,17 +106,17 @@ export function OperationsHub({ search = '' }) {
         so the words cannot go undefined. */}
     <div className="sg-prose cx-note">
       {['canon', 'macro', 'mechanical'].map((k) => (
-        <p key={k}><strong>{k}</strong> {KLASS_MEANING[k]}.</p>
+        <p key={k}><strong>{klassWord(k)}</strong> {KLASS_MEANING[k]}.</p>
       ))}
       <p>
-        scope: save = {SCOPE_MEANING.save} · campaign = {SCOPE_MEANING.campaign} · global = {SCOPE_MEANING.global}.
+        Scope: save = {SCOPE_MEANING.save} · campaign = {SCOPE_MEANING.campaign} · global = {SCOPE_MEANING.global}.
       </p>
     </div>
     <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
-    <SectionIndex label="Operations by class" items={classes.map((k) => ({ id: k.id, word: k.word, count: k.rows.length }))} />
+    <SectionIndex label="Operations by class" items={classes.map((k) => ({ id: k.id, word: klassWord(k.word), count: k.rows.length }))} />
     {classes.map((k) => (
       <section key={k.id}>
-        <h2 id={k.id}>{k.word}</h2>
+        <h2 id={k.id}>{klassWord(k.word)}</h2>
         <ul className="cx-roll">
           {k.rows.map((o) => (
             <RollRow key={o.opType} id={`op-${slug(o.opType)}`} name={o.label} open={open}>
@@ -124,7 +124,7 @@ export function OperationsHub({ search = '' }) {
               {showKeys && <p data-key=""><code>{o.opType}</code></p>}
               {showKeys && <p data-key="">scope: {o.targetScope}</p>}
               {showKeys && <p data-key="">{o.receiptRef ? `receipt: ${o.receiptRef}` : 'no receipt'}</p>}
-              <p>{o.undoToken ? 'reversible' : 'one-way'}</p>
+              <p>{o.undoToken ? 'Can be undone' : 'Cannot be undone'}</p>
             </RollRow>))}
         </ul>
       </section>))}
@@ -140,18 +140,20 @@ export function OperationsHub({ search = '' }) {
 // preset, a remnant and a goal each by the text its card or row printed (joined as the browser joined it, the key in it
 // when shown); the pressures all or none, by the text of their block (its card and every pressure), as the panel's
 // in-place filter kept or hid that block whole.
-const causalTitle = (n) => `The causal substrate: ${n} variables`;
-const causalBody = (n, bands) => `Beneath every settlement sit ${n} live causal variables, each with a score, a band (${bands.join(' / ')}), and named contributors. They are the shared state every other system reads from. Advance time and they shift together.`;
-const pressTitle = (n) => `Pressures: ${n} axes`;
-const pressBody = (n) => `Above the variables ride ${n} pressures, scored 0\u20131: the directional strain on the settlement, each carrying its own reasons. Pressures turn a static state into a settlement about to do something.`;
+const causalTitle = (n) => `The ${n} measures`;
+const causalBody = (n, bands) => `Beneath every settlement sit ${n} measures, each with a score, a band (${bands.join(' / ')}), and the named causes that move it. Every other system reads them. As time advances they shift together.`;
+const pressTitle = (n) => `The ${n} pressures`;
+const pressBody = (n) => `Above the measures sit ${n} pressures, each scored from 0 to 1 with its own reasons: the strains that push a settlement to act.`;
 const SYSTEMS_HEAD = 'The endgame systems';
 const SYSTEMS_NOTE = 'A system runs when a preset\'s rules switch it on.';
-const presetsHead = (n) => `The ${n} simulation presets`;
+const presetsHead = (n) => `The ${n} presets`;
 const LIFECYCLE_HEAD = 'Birth and death';
 const GOALS_HEAD = 'NPC goals';
-const litLine = (s) => (s.dormant ? 'dormant: lit by no preset' : `lit in: ${s.presets.join(', ')}`);
+const litLine = (s) => (s.dormant ? 'Runs in no preset' : `Runs in: ${s.presets.map(presetLabel).join(', ')}`);
 const presetName = (p) => `${p.label}${p.isDefault ? ' · default' : ''}`;
-const presetLine = (p) => `intensity: ${p.intensity} · autonomy: ${p.autonomyLabel} · ${p.lights.length === 0 ? 'no endgame systems' : `lights ${p.lights.length}`}`;
+const presetLine = (p) => `Intensity ${p.intensity} · autonomy ${p.autonomyLabel} · ${p.lights.length === 0 ? 'no endgame systems' : `${p.lights.length} endgame systems`}`;
+// A preset named by its key (a system's "Runs in") prints the preset's own name.
+const presetLabel = (k) => (CD.presets.find((p) => p.id === k) || {}).label || k;
 function KeyLine({ on, children }) {
   return on ? <p data-key=""><code>{children}</code></p> : null;
 }
@@ -176,7 +178,8 @@ export function SystemsHub({ search = '' }) {
   const showGoals = goals.length > 0 || holds(`${GOALS_HEAD}${CD.npcGoals.note}`);
   const causalId = classAnchor(causalTitle(causal.variableCount));
   const presetKeys = new Set(presets.map((p) => p.id));
-  const presetAddress = (k) => (presetKeys.has(k) ? `preset-${slug(k)}` : null);
+  const presetIdByLabel = new Map(presets.map((p) => [p.label, p.id]));
+  const presetAddress = (name) => { const k = presetIdByLabel.get(name) || name; return presetKeys.has(k) ? `preset-${slug(k)}` : null; };
   return <>
     <div id="living-world" className="cx-anchor" />
     <div className="sg-prose cx-note">
@@ -184,12 +187,12 @@ export function SystemsHub({ search = '' }) {
         {/* The living world runs on the closed Realm (lib/underDevelopment.js): the mark at the sentence's end. */}
         A settlement is forged; the living world then runs its region for years.
         <UnderDevelopmentMark doors={DOOR.REALM} />{' '}
-        These systems wake once a campaign advances. Each is opt-in and off by default. A
-        non-campaign save stays byte-identical.
+        These systems start once a campaign advances, and each is off until a campaign&apos;s preset
+        switches it on. The living world never changes a settlement outside a campaign.
       </p>
     </div>
     <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
-    <SectionIndex label="Living World by class" items={[
+    <SectionIndex label="Living world by class" items={[
       ...(showCausal ? [{ id: causalId, word: causalTitle(causal.variableCount), count: vars.length }] : []),
       ...(press.length ? [{ id: 'pressures', word: pressTitle(pressures.count), count: press.length }] : []),
       ...(showSystems ? [{ id: 'systems', word: SYSTEMS_HEAD, count: sys.length }] : []),
@@ -228,7 +231,7 @@ export function SystemsHub({ search = '' }) {
               <RollRow key={x.id} id={`system-${slug(x.id)}`} name={x.label} open={open}>
                 <p>{x.blurb}</p><KeyLine on={showKeys}>{x.flag}</KeyLine>
                 {/* Each preset it is lit in a link to that preset's row (`litLine`'s words, the search's text). */}
-                <p>{x.dormant ? litLine(x) : <>lit in: <NamedList names={x.presets} addressOf={presetAddress} /></>}</p>
+                <p>{x.dormant ? litLine(x) : <>Runs in: <NamedList names={x.presets.map(presetLabel)} addressOf={presetAddress} /></>}</p>
               </RollRow>))}
           </ul>)}
       </section>)}

@@ -62,10 +62,10 @@ describe('Compendium — dashboard + registry hubs', () => {
     expect(text).toContain('applyEvent');            // a real canon op renders
     expect(text.toLowerCase()).toContain('reads');    // the S-stage story
     expect(text.toLowerCase()).toContain('proposes');
-    expect(text.toLowerCase()).toContain('writes');
+    expect(text.toLowerCase()).toContain('only these operations change it');
     expect(text).toContain(String(OPS_SHOWN));
     // The by-class tally is present.
-    for (const k of Object.keys(CD.operations.byKlass)) expect(text).toContain(k);
+    for (const k of Object.keys(CD.operations.byKlass)) expect(text.toLowerCase()).toContain(k);
   });
 
   it('the Living World hub renders the REAL 16 vars / 9 pressures (drift killed)', async () => {
@@ -103,7 +103,7 @@ describe('Compendium — dashboard + registry hubs', () => {
     expect(cal.container.textContent).toContain(CD.calamity.flavors[0].title);
     cal.unmount();
     const az = await renderSection('a-z');
-    expect(az.container.textContent.toLowerCase()).toContain('alphabetical');
+    expect(az.container.textContent.toLowerCase()).toContain('entries');
     // The A–Z index carries no Lens rows: every link lands on a live section page.
     const azPaths = [...az.container.querySelectorAll('#az a')].map((a) => new URL(a.getAttribute('href'), 'http://x').pathname);
     expectAbsentWithAnchor(azPaths, '/compendium/lenses', '/compendium/calamity', 'A–Z index destinations');
@@ -139,7 +139,7 @@ describe('Compendium — dashboard + registry hubs', () => {
         // The landing (the owner, 2026-11-10: it replaced the Overview tab): its grid
         // is on screen and no section page is.
         expect(container.querySelector('nav[aria-label="Compendium sections"]'), `${id} renders the landing grid`).not.toBeNull();
-        expect(document.title, `${id} panel head`).toBe('The SettlementForge Compendium');
+        expect(document.title, `${id} panel head`).toBe('SettlementForge Compendium');
         // The dead address is REPLACED, and what it resolves to now carries no entry.
         expect(here(), `${id} address`).toBe('/compendium');
         const replaced = resolveLocation(here());

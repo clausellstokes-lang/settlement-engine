@@ -41,11 +41,10 @@ import '../styles/siteGrammar.css';
 import '../styles/siteWash.css';
 import '../styles/wash/wash-pricing.css';
 import '../styles/pricingPage.css';
+
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the page's subtitle
 // ("…Then run the region for years.") and the service line ("…your realm keeps living…")
 // say the Realm runs, so each wears the two words at its end while the Realm's door is closed.
-import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
-import { DOOR } from '../lib/underDevelopment.js';
 
 import Button from './primitives/Button.jsx';
 import RedeemCodeField from './purchase/RedeemCodeField.jsx';
@@ -110,9 +109,6 @@ export default function PricingPage({ onNavigate }) {
   // full size" copy stands. The storage/saves line stays a secondary bullet
   // either way.
   const simulationVariant = useFlag('pricingSimulationCopy');
-  const pageSubtitle = simulationVariant
-    ? t('pricing.variant.pageSubtitle')
-    : t('pricing.pageSubtitle');
 
   // Audience-led pricing pitch. The same tier gets a
   // different lead line depending on the current reader's archetype.
@@ -167,7 +163,7 @@ export default function PricingPage({ onNavigate }) {
       // P11 — keep the raw Stripe/network text out of the UI (console only);
       // surface a domain-language message the reader can act on (P10).
       console.error('Checkout failed:', e);
-      setCheckoutError(t('purchase.failureMessage'));
+      setCheckoutError(tp('band1.checkoutFailed'));
       setLoading(null);
     }
   }
@@ -180,7 +176,7 @@ export default function PricingPage({ onNavigate }) {
       await startCustomerPortal();
     } catch (e) {
       console.error('Billing portal failed:', e);
-      setCheckoutError(t('purchase.failureMessage'));
+      setCheckoutError(tp('band1.checkoutFailed'));
       setLoading(null);
     }
   }
@@ -222,8 +218,10 @@ export default function PricingPage({ onNavigate }) {
       // link. The letterbox is not rendered inline here on purpose — that would
       // drag components/founders/ and lib/foundersHall.js into the pricing
       // chunk, and the Hall is deliberately lazy (J-TC22-4).
+      // A Founder's button names where it goes (the strict pass, unit B, row 98): a state on a live control named no
+      // act. Its kind is unchanged: the charter's button draws the same for 'current' and 'navigate'.
       return {
-        label: isFounder ? 'Founder active' : t('pricing.tiers.founder.cta'),
+        label: isFounder ? 'Go to the Founders’ Hall' : t('pricing.tiers.founder.cta'),
         onCta: () => onNavigate?.('founders'),
         kind: isFounder ? 'current' : 'navigate',
       };
@@ -265,13 +263,9 @@ export default function PricingPage({ onNavigate }) {
     <div className="sg">
       <div className="sg-sheet pr">
         <header className="sg-head">
-          <div className="sg-kicker">{t('pricing.eyebrow')}</div>
           <h1>{t('pricing.pageTitle')}</h1>
-          <p className="sg-deck">{pageSubtitle}<UnderDevelopmentMark doors={DOOR.REALM} /></p>
         </header>
 
-        {/* The "simulates, not generates" claim: the page's lead, in the reading serif. */}
-        <div className="sg-prose sg-block pr-lead"><p>{t('pricing.antiAi')}</p></div>
 
         {checkoutError && (
           // One state, one way onward: the failure in the notice, its retry beneath (P10).
@@ -318,7 +312,6 @@ export default function PricingPage({ onNavigate }) {
           founderSeatsRemaining={founderSeatsRemaining}
           cta={ctaFor(TIERS.founder)}
           isPrimaryCta={pricingPrimaryKey === 'founder'}
-          onVisitHall={() => onNavigate?.('founders')}
         />
 
         {/* THE ONE-TIME LANE: the $2.99 bundle, then the packs. */}

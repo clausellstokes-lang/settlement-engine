@@ -49,9 +49,9 @@ export const ACCOUNT_SECTIONS = [
   { id: 'subscription', label: 'Subscription' },
   { id: 'messages', label: 'Messages' },
   { id: 'support', label: 'Support' },
-  { id: 'data', label: 'Data' },
+  { id: 'data', label: 'Data and privacy' },
   { id: 'preferences', label: 'Preferences' },
-  { id: 'ai', label: 'AI & keys' },
+  { id: 'ai', label: 'AI provider and keys' },
 ];
 
 /** The shared button's quiet form drawn as a line of the list: no inset, at the left, in the list's own weight. */
@@ -113,7 +113,7 @@ export default function AccountNav({
           <Button variant="ghost" size="md" fullWidth className="acct-nav__plain" style={PLAIN} onClick={onNavigateAdmin}>
             {isMobile ? 'Admin' : (
               <>
-                <span className="acct-nav__name">{supportDesk ? 'Support console' : 'Developer Admin Panel'}</span>
+                <span className="acct-nav__name">{supportDesk ? 'Support console' : 'Developer admin panel'}</span>
                 <span className="acct-nav__line">
                   {supportDesk
                     ? 'Work the support queue, look up accounts, and read the usage dashboards'

@@ -119,13 +119,13 @@ const ENDGAME_SYSTEMS = [
   { id: 'traditions',         label: 'Living traditions',                flag: 'traditionsEnabled',
     blurb: 'Gives every settlement recurring observances with a durable origin, an accountable keeper, and outcomes shaped by the local economy. Traditions can flourish, fail, migrate, or be imposed without losing their history.' },
   { id: 'roads',              label: 'Named travellers on the roads',    flag: 'roadsEnabled',
-    blurb: 'Lets named NPCs travel for diplomacy, trade, dominion, and observance across a canonized realm. Journeys take time and can lead to capture, ransom, rescue, or return, but the engine never resolves a traveller\'s life.' },
+    blurb: 'Lets named NPCs travel for diplomacy, trade, dominion, and observance across a canonized realm. Journeys take time and can lead to capture, ransom, rescue, or return, but the roads alone never end a traveler\'s life.' },
   // NOTE: the live gate for the calamity system is the real rules key
   // `disastersEnabled` (set true in dramatic_campaign + full_simulation). The
   // curated label `calamityEnabled` was NOT a real key, so the preset-membership
   // scan wrongly reported The Great Calamity as dormant. Corrected to the real key.
   { id: 'calamity',           label: 'The Great Calamity',              flag: 'disastersEnabled',
-    blurb: 'A rare seeded disaster can strike a settlement, knocking out a few of its non-essential institutions and killing a bounded share of its people. The aftermath, from severed supply chains to exodus and unrest, emerges from the other systems rather than being scripted.' },
+    blurb: 'A rare disaster can strike a settlement, knocking out a few of its non-essential institutions and killing a bounded share of its people. The aftermath, from severed supply chains to exodus and unrest, emerges from the other systems rather than being scripted.' },
 ];
 
 // ── Living-World vocabulary copy (authored here, drift-checked below) ──────────
@@ -199,7 +199,7 @@ const CULTURE_VALUES = [
   { id: 'mesoamerican', label: 'Mesoamerican' }, { id: 'south_asian', label: 'South Asian' },
   { id: 'steppe', label: 'Steppe' }, { id: 'greek', label: 'Greek' },
 ];
-const CULTURE_NOTE = 'Culture shapes flavour more than math: the names of settlements and NPCs, the adjectives on traditions, the demand profile, and which gods a world tends to seed at the start. Mixed is the default, with no single culture. This is distinct from the culture-distance the living world derives to measure how alike two settlements behave.';
+const CULTURE_NOTE = 'Culture shapes flavor more than math: the names of settlements and NPCs, the adjectives on traditions, the demand profile, and which gods a world tends to start with. Mixed is the default, with no single culture. This is distinct from the living world\'s measure of how alike two settlements behave.';
 
 // Preset copy (Wave E): the four quiet presets read identically ("lights no endgame
 // systems") with no basis to choose among them. A per-preset one-liner + the humanized
@@ -212,7 +212,7 @@ const PRESET_SUMMARIES = {
   static_campaign:    'Nothing moves without you. The world waits on your every decision.',
   narrative_campaign: 'A quiet stage that proposes changes but waits for your approval.',
   living_realm:       'A fully alive realm that runs the region on its own.',
-  full_simulation:    'Everything on. The most complete and demanding simulation.',
+  full_simulation:    'Everything on. The most demanding preset.',
 };
 // Humanized reading of the politicalAutonomy axis (how much the world acts on its own).
 const AUTONOMY_LABELS = {
@@ -488,7 +488,7 @@ export function buildCompendiumDataObject() {
     // effect string carrying its own name. Rank appends its authority lift (never re-typed).
     faith: {
       authorship: 'Deities enter a world only through custom-content authoring; there is no premade roster. You author a god on the four axes below, and the living pantheon does the rest as the faith spreads.',
-      temperNote: 'Temperament is not a dial you set. The engine derives it from the alignment and law axes: evil and chaos push a god warlike, good and law push it peacelike.',
+      temperNote: 'Temperament is not a dial you set. It follows from the alignment and law axes: evil and chaos push a god warlike, good and law push it peacelike.',
       axes: [
         { id: 'alignment', label: 'Alignment', lines: [
           DEITY_AXIS_EFFECTS.alignment.good.effect,

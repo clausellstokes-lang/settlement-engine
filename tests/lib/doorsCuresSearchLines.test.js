@@ -22,13 +22,13 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
 const { DOOR } = await import('../../src/lib/underDevelopment.js');
 
 const OPEN = {
-  guide: 'How to use SettlementForge, from a first town to the living world, with a reference and the common questions.',
+  guide: 'How to forge, keep and share settlements in SettlementForge, from a first settlement to the living world.',
   gallery: 'Browse settlements and realms shared by the SettlementForge community.',
   fallback: 'Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running.',
   server: 'Browse living settlements and realms shared by the SettlementForge community.',
 };
 const CLOSED = {
-  guide: 'How to use SettlementForge from a first town on, with a reference and the common questions.',
+  guide: 'How to forge, keep and share settlements in SettlementForge.',
   gallery: 'Browse settlements shared by the SettlementForge community.',
   fallback: 'Living tabletop-RPG settlements with economies, factions, NPCs and history.',
 };

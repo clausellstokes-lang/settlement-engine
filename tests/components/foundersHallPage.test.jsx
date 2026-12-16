@@ -57,7 +57,7 @@ describe('the pre-launch Hall (fail-closed, and still complete)', () => {
   test('with no backend it renders the covenant and an honest counter, not an error', async () => {
     await renderHall([]);
     expect(screen.getByRole('heading', { name: /The Founders’ Hall/ })).toBeTruthy();
-    expect(screen.getByText(`${HALL_CHAIR_COUNT} chairs stand ready`)).toBeTruthy();
+    expect(screen.getByText(`0 of ${HALL_CHAIR_COUNT} chairs held`)).toBeTruthy();
     // One name for one covenant (P36, 2026-12-06): this pinned the Hall's third "covenant".
     expect(screen.getByRole('heading', { name: 'The Founders’ Covenant' })).toBeTruthy();
   });
@@ -77,9 +77,11 @@ describe('the pre-launch Hall (fail-closed, and still complete)', () => {
     expect(document.body.textContent).not.toMatch(/chairs stand ready|chairs held/);  // anchored: the counter is asserted present on an empty answer in the arm above this one's sibling
   });
 
-  test('with an empty answer from the server: the empty line prints', async () => {
+  // RE-AIMED (the strict pass, unit H, rows 58 and 60): the empty answer prints the one count, said once.
+  test('with an empty answer from the server: the count prints, and no second line says it again', async () => {
     await renderHall([]);
-    expect(screen.getByText('No chair has been taken yet.')).toBeTruthy();
+    expect(screen.getByText(`0 of ${HALL_CHAIR_COUNT} chairs held`)).toBeTruthy();
+    expect(document.body.textContent).not.toContain('No chair has been taken yet');
   });
 
   test('ZERO UNFILLED CHAIRS reach the DOM — no vacant pedestals, ever', async () => {
@@ -129,7 +131,7 @@ describe('the cross-link to the First Hundred (2026-09-18)', () => {
 
     // /first-hundred already linked HERE and the Hall said nothing back, so the
     // honor roll had no inbound link anywhere outside lib/routes.js.
-    const link = screen.getByRole('link', { name: /Read the roll/ });
+    const link = screen.getByRole('link', { name: 'The First Hundred' });
     expect(link.getAttribute('href')).toBe('/first-hundred');
     fireEvent.click(link);
     expect(onNavigate).toHaveBeenCalledWith('first-hundred');
@@ -159,7 +161,7 @@ describe('THE DISPLAY LAW, in the DOM', () => {
     expect(names[2]).toContain('delphine');
     expect(names[3]).toContain('Élodie');
     // The numeral-only chair comes last and is presented as held, never as empty.
-    expect(names[4]).toContain('Seat III');
+    expect(names[4]).toContain('Chair III');
     expect(names[4]).toContain('This chair is held');
   });
 
@@ -170,7 +172,7 @@ describe('THE DISPLAY LAW, in the DOM', () => {
     const rows = screen.getAllByRole('listitem');
     expect(rows).toHaveLength(5);
     expect(rows[0].closest('ul').className).toBe('sg-roll');
-    expect(rows.map((r) => /Seat [IVXL]+/.test(r.textContent))).toEqual([true, true, true, true, true]);
+    expect(rows.map((r) => /Chair [IVXL]+/.test(r.textContent))).toEqual([true, true, true, true, true]);
     expect(screen.queryAllByRole('row')).toHaveLength(0);
     expect(screen.queryByText('The roll, as a table')).toBeNull();
   });
@@ -179,10 +181,10 @@ describe('THE DISPLAY LAW, in the DOM', () => {
 describe('CONSENT (§6) — a numeral-only chair is an honor, not a gap', () => {
   test('no name renders without its opt-in, and the plate still reads as held', async () => {
     await renderHall([chair(17, null, { seatedAt: '2026-05-01' })]);
-    const plate = screen.getByRole('button', { name: /Seat XVII/ });
-    expect(plate.textContent).toContain('Seat XVII');
+    const plate = screen.getByRole('button', { name: /Chair XVII/ });
+    expect(plate.textContent).toContain('Chair XVII');
     expect(plate.textContent).toContain('This chair is held');
-    expect(plate.textContent).toContain('Seated MMXXVI');
+    expect(plate.textContent).toContain('Since MMXXVI');
     expect(screen.getByText('1 of 30 chairs held')).toBeTruthy();
   });
 });
@@ -262,7 +264,7 @@ describe('THE BIO DRAWER (§2) — keyboard-reachable by construction', () => {
     render(<ChairDrawer chair={chair(17, null, { seatedAt: '2026-01-01' })} onClose={() => {}} />);
     const drawer = screen.getByRole('dialog');
     expect(drawer.textContent).toContain('has not written a line');
-    expect(drawer.textContent).toContain('Seat XVII');
+    expect(drawer.textContent).toContain('Chair XVII');
   });
 });
 
@@ -278,7 +280,7 @@ describe('THE PRESENCE LAW (§5b) — both arms, one ledger fixture', () => {
 
   test('held == thirty ⇒ the Request control is ABSENT (not disabled) and the full-hall line stands in its place', async () => {
     await renderHall(fill(30));
-    expect(screen.getByText(/The Hall is full: 30 chairs, 30 names\./)).toBeTruthy();
+    expect(screen.getByText(/The Hall is full: all 30 chairs are held\./)).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Request a chair' })).toBeNull();
     // ABSENT, not disabled: there is no control to be found in any state.
     const controls = screen.queryAllByRole('button', { name: /Request a chair|Sign in to write/ });
@@ -290,7 +292,7 @@ describe('THE PRESENCE LAW (§5b) — both arms, one ledger fixture', () => {
 describe('THE LETTERBOX (§5b) — a letter, never a purchase', () => {
   test('an anonymous visitor is asked to sign in first, and returns to the Hall', async () => {
     await renderHall([]);
-    const link = screen.getByRole('link', { name: /Sign in to write a letter/ });
+    const link = screen.getByRole('link', { name: 'Sign in' });
     expect(link.getAttribute('href')).toBe('/signin?next=%2Ffounders');
   });
 
@@ -298,7 +300,7 @@ describe('THE LETTERBOX (§5b) — a letter, never a purchase', () => {
     storeRef.current = { auth: { user: { id: 'u1', email: 'a@b.c' } }, isFounder: () => false };
     await renderHall([]);
     fireEvent.click(screen.getByRole('button', { name: 'Request a chair' }));
-    expect(screen.getByLabelText('Why do you wish to be a founder?')).toBeTruthy();
+    expect(screen.getByLabelText('Why do you want to be a founder?')).toBeTruthy();
     expect(screen.getByLabelText('What would holding a chair mean to you?')).toBeTruthy();
     // THE FORM IS THE FILTER: it must not smell like an influencer application,
     // even though chairs will often go to prominent DMs.
@@ -307,7 +309,7 @@ describe('THE LETTERBOX (§5b) — a letter, never a purchase', () => {
       expect(text.includes(smell), `the letter asks for "${smell}"`).toBe(false);
     }
     // Non-vacuity: the letter's own words ARE in the text this pin searched.
-    expect(text).toContain('why do you wish to be a founder');
+    expect(text).toContain('why do you want to be a founder');
   });
 
   test('a band-failed answer is refused politely, and nothing is sent', async () => {
@@ -339,7 +341,7 @@ describe('THE LETTERBOX (§5b) — a letter, never a purchase', () => {
         onLoadStanding={async () => ({ canWrite: false, state: 'open', since: null, daysLeft: null })}
       />,
     );
-    await waitFor(() => expect(screen.getByText('Your letter is already in hand.')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Your letter is waiting for an answer.')).toBeTruthy());
     expect(screen.queryByRole('button', { name: 'Request a chair' })).toBeNull();
   });
 

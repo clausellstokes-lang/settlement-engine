@@ -53,7 +53,7 @@ export default function PlaceInRegionCard() {
   // @enforced-by tests/components/createFormFrame.test.jsx
   const heading = (
     <h2 id="cr-place" className="cr-h2-hint">
-      Place in Region
+      Place in region
       <span className="cr-h2-note">premium</span>
     </h2>
   );
@@ -91,22 +91,22 @@ export default function PlaceInRegionCard() {
     <section data-testid="place-in-region-card" className="cr-section" aria-labelledby="cr-place">
       {heading}
       <p className="sg-help-line">
-        Optional. Choose where this settlement is born and who its people pray to. You can change both later.
+        Choose where this settlement is born and who its people pray to. Both can change later.
       </p>
 
       <div className="cr-grid">
         <label htmlFor="place-campaign" className="sg-field">
-          <span className="sg-field-label">Campaign / region</span>
+          <span className="sg-field-label">Campaign</span>
           <select
             id="place-campaign"
             value={targetId}
             onChange={e => updateConfig({ targetCampaignId: e.target.value || null })}
           >
-            <option value="">Unassigned (keep it standalone)</option>
+            <option value="">None</option>
             {campaigns.map(c => <option key={c.id} value={c.id}>{realmNameOf(c)}</option>)}
           </select>
           {campaigns.length === 0 && (
-            <span className="sg-help-line">No campaigns yet. Create one in the Library, then return here.</span>
+            <span className="sg-help-line">No campaigns yet. Create one in the Library.</span>
           )}
         </label>
 

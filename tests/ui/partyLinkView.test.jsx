@@ -21,7 +21,6 @@ vi.mock('../../src/components/gallery/GalleryImage.jsx', () => ({ default: () =>
 vi.mock('../../src/components/gallery/GalleryReactionChips.jsx', () => ({ default: () => <div data-testid="reactions" /> }));
 vi.mock('../../src/components/gallery/GalleryReportDialog.jsx', () => ({ default: () => <button type="button">Report</button> }));
 vi.mock('../../src/components/gallery/VoteButton.jsx', () => ({ default: () => <div data-testid="vote" /> }));
-vi.mock('../../src/components/gallery/AlivenessBadge.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/ShareToGallery.jsx', () => ({ default: () => <div data-testid="share-to-gallery" /> }));
 
 const state = { savedSettlements: [] };
