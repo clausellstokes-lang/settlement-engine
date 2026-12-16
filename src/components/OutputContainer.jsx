@@ -149,6 +149,8 @@ export const TAB_GROUPS = Object.freeze({
 // COMMUNITY (GALLERY VISITOR 1, unit (53); the owner's design of 2026-12-16): a LISTED Gallery settlement's page alone, the last
 // group, after Notes. Not a group of the dossier's own: its tabs are the host's pages (`rail.visit.community`), and the group
 // stands only where a host hands them; no other page hands any.
+// A SHARED PAGE'S CHRONICLE (the chair's order of 09:35 UTC on 2026-12-16): the main tab that stands in Notes' place there.
+const CHRONICLE_GROUP = Object.freeze({ label: 'Chronicle', tabs: Object.freeze(['chronicle']) });
 const COMMUNITY_GROUP = Object.freeze({ label: 'Community', tabs: Object.freeze(['community_description', 'community_comments', 'community_maker']) });
 
 const TABS = [
@@ -522,8 +524,17 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // action band, not as a reading tab, so the strip carries no meta entry.
   // THE COMMUNITY TAB'S PAGES (GALLERY VISITOR 1, unit (53)): handed by a listed Gallery settlement's host alone.
   const communityTabs = (rail?.visit?.community || []).filter((c) => c && COMMUNITY_GROUP.tabs.includes(c.id));
-  const tabGroups = communityTabs.length ? { ...TAB_GROUPS, community: COMMUNITY_GROUP } : TAB_GROUPS;
+  // A SHARED PAGE SHOWS NO "NOTES" (the chair's order of 09:35 UTC on 2026-12-16): on the Gallery's page and the private link's
+  // alike, "Chronicle" stands in Notes' place, and only while the chronicle has entries; the owner's own pages keep Notes.
+  const sharedChronicle = publicDossier && Array.isArray(chronicle) && chronicle.length > 0;
+  const tabGroups = {};
+  for (const [gid, group] of Object.entries(TAB_GROUPS)) {
+    if (publicDossier && gid === 'notes') { if (sharedChronicle) tabGroups.chronicle = CHRONICLE_GROUP; continue; }
+    tabGroups[gid] = group;
+  }
+  if (communityTabs.length) tabGroups.community = COMMUNITY_GROUP;
   const baseTabs = TABS.filter(t => {
+    if (publicDossier && t.id === 'chronicle' && !sharedChronicle) return false; // a shared page's empty chronicle: no tab (09:35)
     // Notes (DM/AI) are owner-private prep: hidden from the public player
     // view, but shown on saved settlements even though the dossier prose is
     // readOnly (editability is keyed on saveId inside NotesTab, not readOnly).

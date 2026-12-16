@@ -164,14 +164,24 @@ describe('each control the ruling moves or renames', () => {
     const end = [...bar.querySelectorAll('.lk-db__end > :not(.lk-db__dot)')].map((s) => s.textContent);
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views beside the day, in the same letters
     // RE-AIMED (53), the chair's order of 08:11 UTC on 2026-12-16: was ['shared Mar 4, 2026', '4.3k views']; "N comments" after them
-    expect(end).toEqual(['shared Mar 4, 2026', '4.3k views', '7 comments']);
+    expect(end).toEqual(['Shared Mar 4, 2026', '4.3k views', '7 comments']); // RE-AIMED (the chair's order of 09:32 UTC): was 'shared', now sentence case
     // V3: a dot between every two facts and between the day and the count, a mark of the bar's own, never spoken
-    expect(bar.querySelector('.lk-db__end').textContent).toBe('shared Mar 4, 2026\u00B74.3k views\u00B77 comments');
+    expect(bar.querySelector('.lk-db__end').textContent).toBe('Shared Mar 4, 2026\u00B74.3k views\u00B77 comments');
     // (53): "N comments" is a link (singular for one)
     expect(bar.querySelector('.lk-db__end > a.lk-db__endlink').textContent).toBe('7 comments');
     const facts = [...bar.querySelector('.lk-db__facts').children].map((el) => (el.classList.contains('lk-db__dot') ? '.' : el.textContent));
     for (let i = 2; i < facts.length; i += 2) expect(facts[i], facts.join('|')).toBe('.');
     for (const d of bar.querySelectorAll('.lk-db__dot')) expect(d.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  test('(09:32) one facts line in one face and one case, in the sheet\'s words: the kind, the population, the road, the terrain, then the war\'s words', async () => {
+    const T = { ...FIXTURE.settlement, config: { ...FIXTURE.settlement.config, terrainType: 'hills', monsterThreat: 'plagued' } };
+    const c = await page(SIGNED_OUT, { ...FIXTURE, settlement: T });
+    const facts = c.container.querySelector('[data-dark-bar] .lk-db__facts');
+    const words = [...facts.children].filter((el) => !el.classList.contains('lk-db__dot')).map((el) => el.textContent.replace(/\u00A0?\s?\u00B7$/, '').trim());
+    expect(words).toEqual(['Town', 'population 1,234', 'River', 'Hills', 'Plagued']);
+    expect(facts.querySelectorAll('.lk-word').length).toBe(0); // no clerk's word on a visitor's bar: one face, one case
+    expect(facts.textContent).not.toMatch(/route/i); // anchored: the road's word "River" is asserted on the line above
   });
 
   test('(53) the maker at the bar\'s right end: "by", the public name, then the picture in its gold ring (its letter circle until a picture may be shown)', async () => {

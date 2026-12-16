@@ -81,6 +81,8 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
   const seen = { pop: settlement.population != null, threat: !!threat && !isCalmThreat(threat) };
   const dot = (on, key = undefined) => (visit && on ? <span key={key} className="lk-db__dot" aria-hidden="true">{'\u00B7'}</span> : null);
   const ends = [].concat(visit?.end ?? []).filter(Boolean);
+  // the sheet's case: the first letter up, the rest as written
+  const sheetWord = (w) => { const s = String(w ?? ''); return s ? s[0].toUpperCase() + s.slice(1).toLowerCase() : s; };
   // the right end's line: the day, the count of views and, as the host hands it, the count of comments, which opens them (unit (53))
   const endLine = (
     <span className="lk-db__end">{ends.map((e, i) => {
@@ -114,11 +116,14 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           <span className="lk-db__tier">{TIER_LABELS[settlement.tier] || settlement.tier}<span aria-hidden="true">{' ·'}</span></span>
           {settlement.population != null && <span>{'population ' + formatCount(settlement.population)}</span>}
           {dot(route && seen.pop)}
-          {route && <span>{displayLabel('tradeRouteAccess', route)}</span>}
-          {dot(seen.threat && (seen.pop || route))}
-          {seen.threat && <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>}
-          {dot(stressObj && (seen.pop || route || seen.threat))}
-          {stressObj && <ClerksWord>{stressObj.label}</ClerksWord>}
+          {/* A GALLERY VISITOR'S BAR (the chair's order of 09:32 UTC on 2026-12-16): one line in one face and one case, in the sheet's
+              own words: the road as the sheet names it, then the host's facts (the terrain), then the war's words, in the line's case */}
+          {route && <span>{visit ? sheetWord(route.replace(/_/g, ' ')) : displayLabel('tradeRouteAccess', route)}</span>}
+          {visit && visit.facts?.map((f, i) => [dot(i > 0 || seen.pop || route, `d-${f}`), <span key={f}>{f}</span>])}
+          {dot(seen.threat && (seen.pop || route || (visit && visit.facts?.length > 0)))}
+          {seen.threat && (visit ? <span>{sheetWord(threatDisplay(threat)?.label || threat)}</span> : <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>)}
+          {dot(stressObj && (seen.pop || route || seen.threat || (visit && visit.facts?.length > 0)))}
+          {stressObj && (visit ? <span>{sheetWord(stressObj.label)}</span> : <ClerksWord>{stressObj.label}</ClerksWord>)}
           {band && !choice && narrated != null && (
             <span title={narrated ? 'Narrative added' : 'No narrative'}>{t(`state.badges.${narrated ? 'narrated' : 'raw'}`)}</span>
           )}
@@ -126,7 +131,6 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {band && editedCount > 0 && (
             <span title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.">{`Edited · ${editedCount}`}</span>
           )}
-          {visit?.facts?.map((f, i) => [dot(i > 0 || seen.pop || route || seen.threat || stressObj, `d-${f}`), <span key={f}>{f}</span>])}
         </div>
       </div>
       {visit?.maker ? (
