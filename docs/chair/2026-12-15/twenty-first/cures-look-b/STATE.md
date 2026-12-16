@@ -394,6 +394,15 @@ finishes loading (`loadingdone`), and the name's room inside the slip's rule is 
 "Wanderer" stands whole at the slip's full 9.5 px. A longer name still steps down and then ends in "...". Pictures:
 `pictures/cp-name-plate_settlements-390-old-new.webp`, `_create`, `_pricing`.
 
+(3b) THE PLATE'S NEW FORM, DRAWN AND NOT BUILT ON THE LANE (the chair's correction of 18:08 UTC: the plate's words never
+under 12 px; signed in, the member's circle where the name does not stand whole at 12). The drawing, from this seat's tree,
+is `pictures/cp-plate-drawing-320-390-1440.webp`: signed out, signed in with an initial, with a picture (at 1440 the name
+stands whole, so the name shows), and a long name at the desk. MEASURED, THE CHAIR'S STOP: at 320 the painted slip is 40 x
+10.1 px and "Sign in" at 12 px needs about 41 x 12, so it cannot stand there at 12 (it stays at the slip's 10 px in the
+drawing); at 390 the slip is 48.8 x 12.4 and it stands at 12; at 1024 and 1440 likewise. A name at 12 needs 55.8 px for
+"Wanderer": the slip's room is 36 (320), 45 (390), 64 (1024), 81 (1440). The code (`AccountMenu.jsx`, `App.jsx` handing the
+avatar's address) waits in the tree for the owner's word; nothing of it is pushed.
+
 (4) THE LIBRARY'S HEALTH MARK (signed in, 390): the "?" beside the health word (here "Strained") is the shared glossary
 mark (`src/components/guidance/SurveyorGlossary.jsx`), 0.72 of its word: 8.64 px beside the 12 px word. CURED: `max(0.72em,
 12px)`, the same mark never under the 12 px label floor, wherever it stands; the row is not crowded (its word and mark
