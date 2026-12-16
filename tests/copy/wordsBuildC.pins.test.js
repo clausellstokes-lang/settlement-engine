@@ -69,7 +69,8 @@ export const ROWS = [
   ['RULED-7', 'V6', 'src/components/settlements/SampleDashboard.jsx', 'Or roll your own', 'Start from a sample\n'],
   ['RULED-7', 'V7', 'src/components/settlements/SampleDashboard.jsx', 'hand-picked seeds', "Three samples you can fork into {isAnon ? 'a draft' : 'your own saves'}."],
   // RULED-4 section 5 (the Account page's head, errors and Data), T-1, DS4.
-  ['RULED-4', 'A1', 'src/components/AccountPage.jsx', 'eyebrow="Your account"', '<PageHeader title="Account" subtitle={auth.user.email} />'],
+  // Re-aimed by ACCOUNT SHEET 1 (the page on the grammar's sheet): the same title and the same line, in the grammar's head.
+  ['RULED-4', 'A1', 'src/components/AccountPage.jsx', 'eyebrow="Your account"', '          <h1>Account</h1>\n          <p className="sg-deck">{auth.user.email}</p>'],
   ['RULED-4', 'E1', 'src/components/AccountPage.jsx', "'Profile update failed'", "'Your profile was not saved. Try again.'"],
   ['RULED-4', 'E2', 'src/components/AccountPage.jsx', "'Billing portal failed'", "'The billing page did not open. Try again, or write to Customer Support.'"],
   ['RULED-4', 'D4', 'src/components/account/AccountDataPrivacySection.jsx', 'never overwriting unrelated work', 'Imported records are added to this account. Nothing you have is overwritten.'],
@@ -187,7 +188,8 @@ export const ROWS = [
   ['RULED-8', 'AK15', 'src/components/account/AccountAiKeysSection.jsx', "'Something went wrong.'", "'That did not finish. Try again.'"],
   ['RULED-8', 'AU2', 'src/components/account/AiUsageDashboard.jsx', "'Could not load usage.'", "'Your usage did not load. Reload the page.'"],
   ['RULED-8', 'AU3', 'src/components/account/AiUsageDashboard.jsx', 'No provider exposes a live balance', 'Costs are <strong>estimates</strong> from a price table. Your provider’s console shows what you\n        were charged.'],
-  ['RULED-8', 'SO1', 'src/components/AccountPage.jsx', '          Sign Out\n', '          Sign out\n'],
+  // Re-aimed by ACCOUNT SHEET 1 (the control moved to the menu's foot): the same words, in the menu's file.
+  ['RULED-8', 'SO1', 'src/components/account/AccountNav.jsx', '          Sign Out\n', '            Sign out\n'],
   ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', "preferences: 'Product Preferences',", "preferences: 'Email preferences',"],
   ['RULED-8', 'AK1', 'src/components/AccountPage.jsx', "ai: 'AI provider & keys',", "ai: 'AI provider and keys',\n};"],
   // RULED-10: one verb and one name (this lane's rows, section 8).

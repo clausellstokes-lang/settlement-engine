@@ -46,9 +46,10 @@ const RINGS = Object.freeze({
  * @param {number} [props.size]  render box in px; defaults to the rung's own size
  * @param {'none'|'plain'|'gold'} [props.ring]
  * @param {boolean} [props.eager]  opt OUT of lazy loading (above-the-fold use)
+ * @param {boolean} [props.square]  no rounded corner (the Account's own tile alone); unset, the circle
  */
 export default function PublicAvatar({
-  identity, rung = 'standard', size, ring = 'plain', eager = false,
+  identity, rung = 'standard', size, ring = 'plain', eager = false, square = false,
 }) {
   // Consent off (or no identity at all) ⇒ render nothing. See the header.
   if (!identity?.optedIn) return null;
@@ -62,7 +63,8 @@ export default function PublicAvatar({
     width: box,
     height: box,
     flexShrink: 0,
-    borderRadius: '50%',
+    // `square` (ACCOUNT SHEET 1; the Account's own tile alone): no corner rounded. Unset, the circle as before.
+    borderRadius: square ? 0 : '50%',
     overflow: 'hidden',
     display: 'block',
     position: 'relative',

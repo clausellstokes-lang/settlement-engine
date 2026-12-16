@@ -136,11 +136,11 @@ describe('AccountPage — the profile role badge (T9)', () => {
     try {
       const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
       render(<AccountPage onNavigateAdmin={() => {}} />);
-      // The email line and the badge row share the identity column (the page
-      // header repeats the email in a <p>; the profile's own line is a <div>).
-      const line = screen.getAllByText('tester@example.com').find((n) => n.tagName === 'DIV');
-      expect(line, 'the profile identity column rendered').toBeTruthy();
-      return line.parentElement;
+      // The name row and the badge row share the identity column. Re-aimed by ACCOUNT SHEET 1 (the address is
+      // printed once, in the page's head): the column is found from its name row's "Edit" control.
+      const edit = screen.queryByRole('button', { name: 'Edit name' });
+      expect(edit, 'the profile identity column rendered').toBeTruthy();
+      return edit.parentElement.parentElement;
     } finally {
       storeState.auth.role = prior;
     }
@@ -154,7 +154,7 @@ describe('AccountPage — the profile role badge (T9)', () => {
 
   test('an unknown role renders no badge, never Admin', async () => {
     const column = await badgeRowFor('owner');
-    expect(within(column).getAllByText('tester@example.com').length).toBeGreaterThan(0);
+    expect(within(column).getByRole('button', { name: 'Edit name' })).toBeTruthy();
     expect(within(column).queryByText('Admin')).toBeNull();
     expect(within(column).queryByText('Owner')).toBeNull();
   });

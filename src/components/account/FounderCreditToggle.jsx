@@ -15,11 +15,8 @@ import { useCallback, useEffect, useId, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
 import { MUTED, SECOND, SP, FS, sans } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 export default function FounderCreditToggle() {
-  const mobile = useIsMobile();
   const isFounder = useStore((s) => s.isFounder?.() ?? false);
   const [listed, setListed] = useState(null); // null = unknown, bool = known
   const [available, setAvailable] = useState(true); // false ⇒ column/RPC undeployed
@@ -62,13 +59,13 @@ export default function FounderCreditToggle() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-      <label htmlFor={cbId} style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontSize: FS.sm, color: SECOND, fontWeight: 700, fontFamily: sans }}>
+      <label htmlFor={cbId} style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontSize: FS['14'], color: SECOND, fontWeight: 700, fontFamily: sans }}>
         <input id={cbId} type="checkbox" checked={listed} disabled={saving}
           aria-label="List my name in the founders credits"
           onChange={(e) => onChange(e.target.checked)} />
         List my name in the founders credits
       </label>
-      <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, paddingLeft: 24 }}>
+      <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans, paddingLeft: 24 }}>
         Your public gallery name appears in the credits on the About page.
       </span>
     </div>
