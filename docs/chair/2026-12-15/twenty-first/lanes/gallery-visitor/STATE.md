@@ -153,6 +153,20 @@ maker allows a copy STANDS as built; (2) the two prop lists that name `visit` (t
 - CHOICES MADE, FOR STRIKING (2 more, 13 in all): 12. the switch a code constant, not a registry flag (above); 13. the arrow and
   count at the left of the comment's foot, "Report" and "Delete" at its right.
 
+## THE CHAIR'S THREE LOOK CURES (its order of 01:07 UTC on 2026-12-16), one unit each, built on this lane's tip
+
+The third merge takes this lane at `305530ec1b2d014873ae719cdf9cdc2e4a1a652a`; these units are joined in a later merge. Merge
+nothing in. Fast track for the look; the guarantee stands whole; no word changes.
+
+- V1, THE LOWER SHEET ON THE PAPER: BUILT. The sheet's ground is the dossier card's own token (`--sem-page-bg`, was the near-white
+  `--oc-page-ground`); on the dossier's wash its edge is the card's own paper image (`--wash-paper` with its slice and bands,
+  styles/siteWash.css section 6), outset past its box on every side. No line, no square corner, no white ground.
+  CHOICES MADE, FOR STRIKING: 14. the sheet's head dissolves by the wash's own head band (`--wash-dt`, 34 px at the desk, 27 on
+  a phone) where the card's head stands hard under the bar; 15. the gap of the ground between the two sheets is the card's foot
+  band (`--wash-db`, 129 px at the desk, 103 on a phone), so the settlement's paper has dissolved where this sheet's begins.
+- V2, the view count on the bar beside the date: NOT STARTED.
+- V3, a dot between every two facts on the bar; the date and the count lined up with the facts at 390: NOT STARTED.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
@@ -162,4 +176,6 @@ maker allows a copy STANDS as built; (2) the two prop lists that name `visit` (t
    intent; run `tests/ui/galleryVisitorGuarantee.test.jsx`; push by the explicit refspec.
 3. UNIT 2 is built (see above); its push line names the migration and the switch. Nothing of either is applied or turned on
    by a seat: the owner applies the migration, then sets `GALLERY_COMMENT_VOTES_ON` to `true`.
-4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair.
+4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair,
+   the full sha COPIED from `git rev-parse HEAD`, never retyped; end the turn after each push (the chair's order of 01:07 UTC).
+5. Build V2 then V3 (above), one unit and one push each.

@@ -27,11 +27,21 @@
 .gv-band { height: clamp(5rem, 22vh, 13rem); }
 @media (max-width: 640px) { .gv-band { height: 6rem; } }
 
-/* THE LOWER SHEET: the paper of the dossier's own sheet, after a gap of the ground. */
+/* THE LOWER SHEET (V1, the chair's order of 01:07 UTC on 2026-12-16): a sheet of its own, of the same paper the settlement's
+   sheet stands on, below it. Its ground is the card's own token (`--sem-page-bg`, OutputContainer.jsx); on the dossier's wash its
+   edge is the card's own paper image (styles/siteWash.css, section 6: `--wash-paper`, its slice and bands), outset past its box
+   on every side, its head dissolving by the wash's own head band (`--wash-dt`) where the card's head stands hard under the bar.
+   No line, no square corner, no white ground. The gap of the ground between the two sheets is the card's foot band
+   (`--wash-db`): the settlement's paper has dissolved by the time this sheet's begins. */
 .gv-sheet {
   margin-top: 2.5rem; padding: 2rem clamp(1rem, 4vw, 3rem) 2.5rem;
-  background: var(--oc-page-ground, #fbf5e6); color: var(--oc-ink-body, #4A3B22);
+  background: var(--sem-page-bg); color: var(--oc-ink-body, #4A3B22);
   display: grid; gap: 1.25rem;
+}
+.page-wash[data-sheet="dossier"] .gv-sheet {
+  margin-top: var(--wash-db);
+  border: 0 solid transparent;
+  border-image: var(--wash-paper) var(--wash-paper-slice) / var(--wash-paper-band) / var(--wash-dt) var(--wash-dr) var(--wash-db) var(--wash-dl) round;
 }
 .gv-sheet__title { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.5rem; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
 .gv-sheet__words { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; }
