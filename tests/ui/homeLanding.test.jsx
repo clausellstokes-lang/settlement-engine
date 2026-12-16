@@ -479,8 +479,8 @@ describe('HomeLanding — scrollable landing', () => {
     expect(screen.getByText(tl('commons.votes', { n: 12 }))).toBeTruthy();
     // The strict pass, unit A: one vote reads as the Gallery prints it (row E5); the figure carries its
     // label (row E6); each row's button names its row (row E7).
-    expect(screen.getByText('1 vote')).toBeTruthy();
-    expect(screen.queryByText('1 votes')).toBeNull();
+    expect(screen.getByText('1 like')).toBeTruthy();
+    expect(screen.queryByText('1 likes')).toBeNull();
     expect(screen.getByText('Population 1,840')).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /^Open / })).toHaveLength(3);
     for (const row of galleryRows.items) {

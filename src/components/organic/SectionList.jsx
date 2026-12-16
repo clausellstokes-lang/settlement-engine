@@ -35,6 +35,8 @@ import './sectionList.css';
  *  THE LAST ENTRY OUTSIDE THE PAGE (GALLERY VISITOR 1; X-5 point 2 (b), point 5): a host may hand `tail`, one entry after the
  *     page's own (`{ href, words }`, an address outside the tab's page, such as a Gallery settlement's comments); a pick brings
  *     it into view. It is never the current entry and counts toward no rule of four.
+ *  WHAT FOLLOWS THE PAGE IN ITS COLUMN (GALLERY VISITOR 1, unit (50)): a host may hand `after`, drawn in the column after the
+ *     tab's page and outside it, so that the rail stands beside it as it does beside the page (a Gallery settlement's lower sheet).
  */
 
 /** The label of the select (the sample's words, on the owner's veto list since DOSSIER-LOOK 6). */
@@ -123,7 +125,7 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
  * right, whose presence makes the rail and the row stand though no list does (R9).
  * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, tail = null, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
@@ -312,7 +314,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
             {more}
           </div>
         )}
-        <div className="lk-sl-column" ref={pageRef}>{children}</div>
+        <div className="lk-sl-column" ref={pageRef}>{children}{after}</div>
       </div>
     </Surface>
   );

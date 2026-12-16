@@ -24,7 +24,6 @@ import { useState, useEffect, useCallback } from 'react';
 import { useStore } from '../../store';
 import { t } from '../../copy/index.js';
 import { fetchGalleryMaps, fetchGalleryMap } from '../../lib/gallery.js';
-import AlivenessBadge from './AlivenessBadge.jsx';
 import CampaignWorldView from './CampaignWorldView.jsx';
 import { heldDigest, heldNames, memberNamesOf } from './CampaignStatePanel.jsx';
 import Button from '../primitives/Button.jsx';
@@ -282,7 +281,6 @@ export default function GalleryCampaigns({ onNavigate }) {
                       {m.member_count} settlement{m.member_count === 1 ? '' : 's'}
                     </span>
                   )}
-                  <AlivenessBadge score={m.aliveness} />
                 </div>
                 {m.description && <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: SECOND, lineHeight: 1.4, maxHeight: 54, overflow: 'hidden' }}>{m.description}</div>}
                 {Array.isArray(m.tags) && m.tags.length > 0 && (

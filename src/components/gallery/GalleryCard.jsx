@@ -19,7 +19,6 @@ import {
 } from '../theme.js';
 import { formatDate, formatNumber, human, populationLabel, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
-import AlivenessBadge from './AlivenessBadge.jsx';
 import Button from '../primitives/Button.jsx';
 import GalleryImage from './GalleryImage.jsx';
 import { GalleryReactionSummary } from './GalleryReactionChips.jsx';
@@ -168,8 +167,6 @@ export default function GalleryCard({ item, onOpen, onVote, voting }) {
           <span>{meta.map((part, i) => (
             <span key={part}>{i > 0 ? ' / ' : ''}<span style={part === populationLabel(item.population) ? { textTransform: 'none' } : undefined}>{part}</span></span>
           ))}</span>
-          {/* Aliveness (GALLERY-2 phase 2) — renders nothing when un-stamped. */}
-          <AlivenessBadge score={item.aliveness} />
         </div>
         {item.description && (
           <div

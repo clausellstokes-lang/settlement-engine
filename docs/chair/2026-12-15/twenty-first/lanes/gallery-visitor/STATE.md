@@ -327,6 +327,136 @@ own foot mirrored (tried first and set aside: the bookmarks box's outline on eve
 upper sheet's soft one); 29. the gap of V1 (`--wash-db`) kept, so the upper sheet's foot and this head meet with the picture
 just showing between them.
 
+## (45)(b) NO "Forge your own" ON THE VISITOR PAGE OR THE GALLERY'S EMPTY STATE (the chair's order of 05:44 UTC on 2026-12-16)
+
+(45) at `db275d6a` and (46) at `40ea6f2d` ACCEPTED. BUILT, by the owner's word of about 05:40 UTC ("No:" to the visitor page
+keeping its own copy) and of about 05:21 UTC ("Also remove the forge your own in the gallery page"):
+- (a) `GalleryDetail.jsx`: where the maker allows no copy there is NO first line; the actions begin with Like. The three Import
+  cases unchanged, words and presses. The comment cites his word in place of "never a dead-end (P9)".
+- (b) `GalleryList.jsx`: the empty state's unfiltered "Forge your own" removed; where filtered, "Clear filters" stays; with no
+  filter the action row is not drawn.
+- (c) Not touched: the key `gallery.forgeYourOwn` in `src/copy/en.js`; `PublicDossierView.jsx`; Create's samples; the cover.
+- (d) PINS, RED FIRST (each re-aimed before the cure; the two guarantee cases red on the tree before it, green after):
+  `tests/ui/galleryVisitorGuarantee.test.jsx` "where the maker allows no copy the first line is Forge your own" became "where the
+  maker allows no copy there is no first line: the actions begin with Like, and none is Forge your own" (signed in and out: Like,
+  Copy link, How it was made, Report); its struck-V4 case's no-copy line "Forge your own" became "Like"; the head comment's line.
+  `tests/ui/galleryDetailRestore.test.jsx` "offers a forge your own next-step when the viewer cannot import" became "offers no
+  forge your own when the viewer cannot import" (NOT red before the cure: its stubs draw no box, so the old button was already
+  gone there; the re-aim keeps it from asserting a removed line). `e2e/gallery-fold-head.spec.js` (b) "at 390: Forge your own at
+  the head takes its words' width, not the line's" became "at 390: the head carries no Forge your own" (the head's button went in
+  (45); this pin was missed there and is moved now; green in a browser on the configured server). The Import cases' pins
+  unchanged. `tests/components/galleryFilterParity.test.jsx` names "Forge your own" only as the label it hands the shared empty
+  state itself, not the Gallery's: unchanged.
+- (e) THE SECURITY FOLDER, one worker, on this tree before the push: 235 files, 2,916 cases: 2 red, 2,913 green, 1 skipped; the
+  two reds the join's own (`houseDescReadCensus` pinned total; `playerFilesAtRest` (f)), red on the base as well. No case green on
+  the base is red here.
+
+## THE FIFTH MERGE TAKEN IN; (43) MEASURED ON IT (the chair's message of 06:17 UTC on 2026-12-16)
+
+- MERGED `lane/fifth-join-2026-12-13` at `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (a merge). Two meetings: `organic/dossierRail.css`
+  (a blank line); `src/copy/landing.js`, where the fifth's strict pass named the row's button ("Open {name}") and added `voteOne`
+  beside this lane's (44): kept the fifth's form with (44)'s words, `votes: '{n} likes'`, `voteOne: '1 like'`; its pin in
+  `tests/ui/homeLanding.test.jsx` moved with the word ("1 vote" to "1 like", "1 votes" to "1 likes"). This lane's cases green on
+  the merged tree (81 of 81: the guarantee, the switch, the landing, the votes' security cases).
+- (43) ON THE FIFTH: the shared Gallery page's dark bar begins at 123.8 px at 1440 by 900 and at 1280 by 720, equal to a saved
+  town's (header strip's foot 40.8 px). ONE EXPRESSION: `--sf-page-room` (App.jsx) is handed from the same expression as main's
+  padding and is read only by pages off the dossier's sheet (styles/siteWash.css); this page stands on the dossier's sheet, sets
+  no room of its own, and takes main's padding (82 px), the same figure the variable holds. Nothing to change.
+
+## (48) READERS SAY (the chair's message of 06:36 UTC on 2026-12-16; the owner's words of about 06:00 and 06:24 UTC)
+
+BUILT, SECURITY CLASS BY GUARANTEE. THE MIGRATION: `supabase/migrations/219_gallery_reaction_one_pick.sql`, NEVER APPLIED (no
+hosted database touched, no `supabase` command run; the owner applies it before the deploy):
+- each account's NEWEST row on a settlement kept and the rest removed (ties on one instant by the phrase's key); the table's key
+  becomes (settlement_id, user_id), one pick per account per settlement;
+- `toggle_gallery_reaction(uuid, text)` restated with the same signature, return shape and grants (revoked from public, granted to
+  authenticated), every check it held (sign-in; active account ahead of the shared velocity counter; the bounded vocabulary; 120 an
+  hour under the reactions' own key; the public wall) and one more: the settlement's maker refused. A pick sets the one row; another
+  phrase moves it; one's own pick pressed again takes it off. `get_gallery_reaction_state` and the tiles' reader not changed: their
+  shapes stand, they count picks. 213 PART 2 stands (no end-user write rule). The velocity refusal's words lose 145's long dash ("You
+  are reacting too quickly. Please slow down and try again shortly."): no long dash in a pushed file.
+- `@rollback:` in its head.
+THE SECURITY CASES, FOR THE CHAIR'S SIGNATURE (tests/security, old beside new): NEW FILE `tests/security/galleryReactionPick.pglite.test.js`
+(old: none; new: 17 cases over the real SQL of 145, 125 and the whole of 219: the removal keeps the newest; one row per account,
+even against a direct insert; a pick, a move, a take-off; counts are readers; THE MAKER REFUSED; signed-out refused; banned refused
+ahead of the counter; the vocabulary's wall and CHECK; the public wall; 120 an hour; the state's shape; the migration's text: same
+signature and grants, no end-user rule, the state read and the tiles' reader untouched). No existing file under `tests/security`
+changed. RED FIRST: with 219 absent its presence case red, the rest skipped; GREEN with it, 17 of 17. PLANT: the maker's check taken
+out of the toggle: the maker's case red; put back, the file's sha256 equal. THE CHAIN WITH 219: `migrationSequenceAll`,
+`hostedDefaultGrants` (the toggle's signature unchanged, no new function: no register row), `galleryReactions` (145's own cases),
+the search-path pin, the rollback discipline, the timeout ratchet, the reference integrity: 117 of 117.
+THE PAGE (`gallery/ReadersSay.jsx`, new; `gallery/GalleryDetail.jsx`; `gallery/galleryVisit.css`): the row of six under "From the
+maker" goes; above Comments, in their head form, "Readers say"; "Add yours" (signed in, not the maker), "Sign in to add yours"
+(signed out; the sign-in pop-up by the host's press), nothing for the maker (the viewer whose save is this listing); one line of the
+top three picks with counts, parted by the middle dot, fewer where fewer, "No picks yet." where none; "Add yours" unfolds the six
+phrases, the reader's own pick the chosen option's black blot (`Button`'s own pressed-option form), at the 14 px floor. The press is
+the hook's same call the row made. Its cases: `tests/ui/readersSay.test.jsx` (5) and one in the guarantee file (its place, the row
+gone). THE CARD (`gallery/GalleryListCard.jsx`): the line of reactions becomes `Readers say “<phrase>”`, the phrase most
+readers picked, no count, from 3 picks, ties by the vocabulary's order. PIN RE-AIMED, old beside new:
+`tests/design/galleryListingForm.test.jsx` (6) "the marks, the tags and the reactions" expecting "Well made 2" (its fixture 2 picks)
+became "... and Readers say" expecting "Readers say “Well made”" (its fixture 3 picks); a new case there for below three,
+the tie, and no count.
+WORDS SET (the chair's): "Readers say", "Add yours", "Sign in to add yours", "No picks yet.", the card's `Readers say “...”`.
+CHOICES MADE, FOR STRIKING: 30. the maker known on the page as the viewer whose own save is this listing (the page's existing
+`ownedSave`); the server refuses any other maker's press; 31. "Add yours" folds the six away again on a second press; 32. the
+velocity refusal's dash; 33. the older interactive row component (`GalleryReactionChips`' default export) is left in its file,
+unmounted, with its card digest export still used by `GalleryCard.jsx`.
+
+## (50) THE BORDER AND THE BOOKMARK THROUGH THE COMMENTS (the chair's order of 07:12 UTC on 2026-12-16; the owner's words "The
+random border? Also even in the comments the bookmark should still be there")
+
+(48) ACCEPTED at `b2fde185`; `tests/security/galleryReactionPick.pglite.test.js` SIGNED. BUILT ON `b2fde185`:
+- (b) THE BOOKMARK: the lower sheet ("From the maker", "Readers say", the comments, more by the maker) is handed to the box
+  (`visit.after`, `gallery/GalleryDetail.jsx`) and drawn in the column the box stands beside, after the tab's page and outside it
+  (`organic/DossierRail.jsx` hands `after` to `organic/SectionList.jsx`, which draws it in `.lk-sl-column`). No other page that
+  mounts the dossier hands it anything, so none changes. At the desk the box stays in view down to the comments' end and stops
+  with the card above the footer; at 1000 and on the phone the docked "Jump to" row stays at the head through the comments. Where
+  the dossier cannot draw (no settlement) the lower sheet stands in the page's body as before, so the comments are never lost.
+- (a) THE BORDER: inside the card the lower sheet stands on the card's own paper, whose sides and foot dissolve into the picture as
+  the settlement's do; its own edge of V1 and (46) (the border image, the turned foot band, its own ground) is gone; parted from
+  the tab's page by room alone. No straight line, square corner or band of another tint between or around them.
+- (c) "Jump to" ends with "Comments" (was "Comments (N)"), an entry of the list's own form, its address the comments' head.
+- WHAT A VISITOR IS SHOWN: the same, in the same words, by the same reads and calls; nothing under `supabase/` or `tests/security/`.
+- CASES: `tests/ui/galleryVisitorGuarantee.test.jsx`: NEW "(50) (b) the box's column holds the lower sheet" (the sheet in
+  `.lk-sl-column` after the tab's page, the box in the same sheet, drawn once, never in the page's body); RE-AIMED, old beside new:
+  "Jump to ends with Comments and the count" ("Comments (7)") became "... ends with Comments, a link to the comments' head in the
+  section links' own form" (its entry in the list's own list, the same form as the page's entries); the struck-V4 case's "nothing
+  between the sheets" (siblings in the page's body) became "the sheet right after the tab's page in the box's column". 41 of 41 with
+  `tests/ui/readersSay.test.jsx` and `tests/ui/sectionListLive.test.jsx`.
+- PICTURES, each looked at: `pictures-50/` beside this file, `<out|in>-<maker|stock>-<1440|1000|390>-<top|sheet|comments>.jpg` (signed
+  out and in; the maker's picture and the tier's stock picture as the ground; at rest, at the lower sheet's head, at the comments),
+  taken on the configured server through the proof harness with a scratch case (not committed). Facts read there: at 1440 the box
+  in view at the comments (its top at 215 px); at 1000 and 390 the docked row in view.
+- CHOICES MADE, FOR STRIKING: 34. the lower sheet inside the card on the card's paper, parted by 4rem of room, no line (V1's
+  separate sheet and its gap of picture go); 35. the dossier-less page keeps the lower sheet in its body; 36. "Comments" with no
+  count in "Jump to" (the chair's choice (c)). SEEN, NOT THIS UNIT'S: the box's lower right corner meets the sheet with a short
+  straight edge (the box's own form).
+
+## (51) THE LIVING-WORLD FIGURE GOES (the chair's order of 07:14 UTC on 2026-12-16; the owner's words "Also remove the living
+world # from each gallery view and settlement view. It does nothing for actual users")
+
+BUILT. (a) the visitor page's bar: "Living world N" out of its facts, the terrain stays (`gallery/GalleryDetail.jsx`); (b) the listing
+card's marks line: out, "Curated" and "Unlisted" stay, no line where neither stands (`gallery/GalleryListCard.jsx`); (c) the
+campaigns tab's row: its badge out, world age and the count of settlements stay (`gallery/GalleryCampaigns.jsx`); the old card,
+mounted by no page, loses its badge too (`gallery/GalleryCard.jsx`, kept: two test files import it). (d) THE CHAIR'S CHOICE: the
+collection "The Most Alive Worlds" out of `src/lib/galleryHubs.js`, its sort "Most alive" out of the sort list (`src/lib/gallery.js`,
+the list alone), its entry out of `public/sitemap.xml`; its address keeps its route (`src/lib/routes.js` unchanged) and reaches the
+hub page's own unknown-collection notice ("That gallery collection does not exist."). (e) GONE: `gallery/AlivenessBadge.jsx`
+(mounted nowhere now), and the four test files' mocks of it. KEPT: the figure's computing and storing (`src/lib/galleryAliveness.js`,
+`src/lib/gallery.js`'s reads and writes, the share panel untouched); no call and no read changes.
+PINS, old beside new: `tests/ui/galleryVisitorGuarantee.test.jsx` the bar "toContain Living world 61" became "not.toContain Living
+world", and a NEW case "(51) no Gallery view and no visitor's page prints Living world" (the page signed out and in; and every file
+under components/gallery and the Gallery's page, by its source); `tests/design/galleryListingForm.test.jsx` (6) "Curated · Living world
+62" became "Curated"; `tests/components/gallery/galleryCampaignsTab.test.jsx` the card's anatomy "aliveness" (the badge's label) became
+its absence; `tests/components/gallery/galleryHubPage.test.jsx` the mesh's 14 links (15 less self) became 13, its "The Most Alive
+Worlds" became absent, and "the most-alive hub locks the most_alive sort" became "the old most-alive address reaches the unknown
+collection's notice and asks for no listing"; `tests/lib/galleryHubs.test.js` "+ the two boolean hubs (15)" became "+ the one, at-war
+(14)", the hub's sort pin out, and "/gallery/most-alive is a HUB" became "a hub address that names no hub"; `tests/build/sitemap.test.js`
+15 hubs became 14; `tests/design/galleryHubForm.test.jsx` 14 links became 13. The four mocks of the deleted badge removed
+(`launchLock.upsells`, `galleryDetailRestore`, `partyLinkView`, `terrainReaderRouting`): nothing to mock.
+CHOICES MADE, FOR STRIKING: 37. the old unmounted card keeps its file without the badge (deleting it would delete two test files);
+38. the old address keeps its route so it reaches the unknown-collection notice rather than a missing settlement.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
@@ -338,7 +468,7 @@ strike (18 to 20 went with V4).
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
 2. Nothing is ordered. Build only what a chair's message orders, one unit and one push each, on this lane's tip.
-3. On the owner's list, his alone: migration 218 applied by his hands before the deploy, once merged; only then
+3. On the owner's list, his alone: migrations 218 and 219 applied by his hands before the deploy, once merged; only then
    `GALLERY_COMMENT_VOTES_ON` (src/config/galleryCommentVotes.js) turned to `true` by its one line.
 4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair,
    the full sha COPIED from `git rev-parse HEAD`, never retyped; end the turn after each push.

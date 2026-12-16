@@ -32,7 +32,6 @@ export const GALLERY_SORT_OPTIONS = Object.freeze([
   // GALLERY-2 phase 2 (migration 148): the publish-time aliveness snapshot —
   // worlds with the most lived simulation first; un-stamped shares fall back
   // to relevance order (server-side nulls-last).
-  ['most_alive', 'Most alive'],
   ['top_voted', 'Most liked'],
   ['most_viewed', 'Most viewed'],
   ['most_commented', 'Most discussed'],

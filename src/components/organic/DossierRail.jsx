@@ -58,7 +58,8 @@ import './dossierRail.css';
  * neither read nor written.
  * A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1; X-5 point 2 (b), points 5 to 7): its host hands `visit`, the visitor's own lines
  * (`acts`, drawn as every action is, by the same `Verbs`; one may stand a little apart, `apart`; a pressed one carries the line's
- * pressed form) and the entry the list ends with (`tail`, organic/SectionList.jsx). The visitor's page still remembers nothing.
+ * pressed form), the entry the list ends with (`tail`, organic/SectionList.jsx) and what follows the tab's page in the column the
+ * rail stands beside (`after`: the page's lower sheet, unit (50)). The visitor's page still remembers nothing.
  */
 
 const ACTIONS = 'Actions';
@@ -430,7 +431,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
-      <SectionList name={name} names={names} rail={rail} more={more} tail={visit?.tail ?? null}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={more} tail={visit?.tail ?? null} after={visit?.after ?? null}>{children}</SectionList>
       {owner && (
         <ConfirmDialog
           open={confirmRegen}

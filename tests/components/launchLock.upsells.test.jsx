@@ -62,7 +62,6 @@ vi.mock('../../src/components/gallery/GalleryImage.jsx', () => ({ default: () =>
 vi.mock('../../src/components/gallery/GalleryReactionChips.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/gallery/GalleryReportDialog.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/gallery/VoteButton.jsx', () => ({ default: () => null }));
-vi.mock('../../src/components/gallery/AlivenessBadge.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/ShareToGallery.jsx', () => ({ default: () => null }));
 
 import { purchasesOpen } from '../../src/lib/launchGate.js';
