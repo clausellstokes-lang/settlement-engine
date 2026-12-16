@@ -345,3 +345,12 @@
   color: var(--oc-ink-secondary);
 }
 .sf-home-mini-tabs > span.is-on { color: var(--oc-ink-deepest); border-color: var(--oc-ink-strong); background: var(--sem-page-bg); }
+/* (h1)(e) THE VOICE: the two texts side by side on the paper, a hairline between them; one under the other, the hairline between
+   them, where the sheet is too narrow for two. */
+.sf-home-sheet { container-type: inline-size; }
+.sf-home-voice { display: grid; grid-template-columns: 1fr 1fr; }
+.sf-home-voice > * + * { border-left: 1px solid var(--oc-ink-hairline); }
+@container (max-width: 700px) {
+  .sf-home-voice { grid-template-columns: 1fr; }
+  .sf-home-voice > * + * { border-left: 0; border-top: 1px solid var(--oc-ink-hairline); }
+}

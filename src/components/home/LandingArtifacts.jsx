@@ -318,14 +318,12 @@ export function VoiceCards() {
   // The left card prints the three facts in plain words (ruled line 19); each is one of fixture.voice.receipts.
   const facts = tl('voice.asForged') || [];
   return (
-    <div style={{
-      maxWidth: 960, margin: `${SP.xl}px auto 0`, display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 18, alignItems: 'stretch',
-    }}>
+    // THE TWO TEXTS SIDE BY SIDE ON THE PAPER, A HAIRLINE BETWEEN THEM (CURES LOOK 4, (h1)(e)): `.sf-home-voice`, siteLate.css.
+    <div className="sf-home-voice" style={{ maxWidth: 960, margin: `${SP.xl}px auto 0` }}>
       {/* AS FORGED: the fixture's own facts, in plain words. One label ("As forged"), ruled line 18. */}
       <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
-          <span style={{ ...squareLabel, padding: '3px 8px', letterSpacing: '0.04em' }}>{tl('voice.rawTag')}</span>
+          <span style={LABEL_WORDS}>{tl('voice.rawTag')}</span>
         </div>
         <div style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.75, color: BODY, flex: 1 }}>
           {facts.map((line) => <div key={line}>{line}</div>)}
@@ -576,21 +574,14 @@ const TAG_LEFTWARD = Object.freeze({ right: -10 });
 // the legacy settlement map. The realm-map preview (realmMapPreview above) is a
 // DIFFERENT surface and stays.
 
-// Site-page landing step 3 (2026-12-08): the journey's labels are square plates in a
-// hairline frame. The shared StateBadge and Badge draw a rounded tinted pill and take no
-// style, so the landing sets the same words, the same role and the same names here, square.
-const squareLabel = {
-  display: 'inline-flex', alignItems: 'center', fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
-  color: BODY, background: CARD, border: `1px solid ${BORDER}`, padding: `${SP.xs}px ${SP.sm}px`,
-};
+// The journey's labels were square plates (site-page landing step 3); on the sheet they are words (CURES LOOK 4, (h1)(e)).
 // The word names the state; its ink is the label's own (no second channel: the look's law, T-42 point 4 (b)).
 // No hover note and no second spoken name: the shared notes said the word again in the machinery's terms
 // ("Narrative refinement layer is present."), so the label is its word alone (the strict pass, part two, row S1).
 function StateLabel({ kind }) {
   const label = tx('state.badges')?.[kind] || kind;
   return (
-    <span role="status" style={{
-      ...squareLabel, padding: '3px 8px', letterSpacing: '0.04em',
-    }}>{label}</span>
+    // Words in spaced capitals on the sheet, no plate (CURES LOOK 4, (h1)(e)).
+    <span role="status" style={LABEL_WORDS}>{label}</span>
   );
 }

@@ -954,6 +954,13 @@ trade-partner and border-incident lines (now two lines, one under the other), th
 pill. The border incident alone keeps oxblood (`--oc-rubric` #8B2E2E), words with no fill: its relationship line and its pin label
 on the map. Pictures: `h1-realm-{1440,768}-d.jpg`.
 
+## UNIT (h1)(e), THE VOICE
+
+BUILT. The two texts stand side by side on the paper with a hairline (`--oc-ink-hairline` #C8B89A) between them (`.sf-home-voice`,
+siteLate.css); their labels "As forged" and "Narrated" are words in spaced capitals (LABEL_WORDS), no plates; "5 credits" and
+"Narrate" stay. Pictures: `h1-voice-{1440,768}-e.jpg` (the sheet's container rule moved no other scene: the forge's picture
+identical to (c)'s, the Realm's within the film's noise).
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -974,6 +981,10 @@ on the map. Pictures: `h1-realm-{1440,768}-d.jpg`.
 9. (d) The map's pin label "Border incident" stays at 14 px, weight 800 (not 12/700), oxblood with no fill, so it reads on the map's
    pale ground without a plate or a shadow; checked in the picture.
 10. (d) The two relationship lines stand one under the other, under the chronicle's last hairline (no rule of their own).
+
+11. (e) Where the sheet is under 700 px wide the two texts stand one under the other, the hairline between them across (a container
+    rule on the sheet); at 1440 and at 768 they stand side by side.
+12. (e) The two labels take (d)'s words (12 px, weight 700, secondary ink), as the drawing shows them; "Narrated" keeps its role.
 
 ## SIGNED BY THE SEAT (N-96) (CURES LOOK 4)
 
@@ -1018,7 +1029,7 @@ on the map. Pictures: `h1-realm-{1440,768}-d.jpg`.
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (d) BUILT; NEXT (e), then (f) to (h) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (e) BUILT; NEXT (f), then (g) and (h) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:
