@@ -141,6 +141,7 @@ export default function App() {
 
   const authTier = useStore(s => s.auth.tier);
   const displayName = useStore(s => s.auth.displayName);
+  const avatarUrl = useStore(s => s.auth.avatarUrl);
   const authUserId = useStore(s => s.auth.user?.id || null);
   const authLoading = useStore(s => s.auth.loading);
   const isElevated = useStore(s => s.isElevated());
@@ -623,7 +624,7 @@ export default function App() {
           onNavClick={handleNavClick}
           onHome={() => setView('home')}
           account={{
-            isAnon: authTier === 'anon', displayName, isElevated, creditBalance,
+            isAnon: authTier === 'anon', displayName, avatarUrl, isElevated, creditBalance,
             showUpgrade: authTier === 'free', upgradeLocked: !purchasesOpen(),
             onSignIn: () => setAuthModalOpen(true),
             onAccount: () => setView('account'), onMessages: () => navigate('account', { search: '?section=messages' }),

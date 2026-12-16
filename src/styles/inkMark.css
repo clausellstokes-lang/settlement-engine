@@ -22,3 +22,10 @@
           mask: var(--ink-mark-shape) center / contain no-repeat;
 }
 .sf-ink-mark--thumb { --ink-mark-shape: var(--ink-mark-thumb); }
+/* THE OUTLINE PERSON (CURES LOOK B 3; the chair's ruling (u) of 18:26 UTC on 2026-12-16): the signed-out plate's circle where
+   "Sign in" does not stand at 12 px. Strokes only, its inside empty, 2.25 on a 24 box, round ends and joins; lucide's
+   user-round (ISC licence, the package the site already ships), kept as the mask's own data, never imported. */
+:root {
+  --ink-mark-person: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='5'/%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3C/svg%3E");
+}
+.sf-ink-mark--person { --ink-mark-shape: var(--ink-mark-person); }

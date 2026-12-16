@@ -404,6 +404,25 @@ drawing); at 390 the slip is 48.8 x 12.4 and it stands at 12; at 1024 and 1440 l
 "Wanderer": the slip's room is 36 (320), 45 (390), 64 (1024), 81 (1440). The code (`AccountMenu.jsx`, `App.jsx` handing the
 avatar's address) waits in the tree for the owner's word; nothing of it is pushed.
 
+(3c) THE PLATE'S NEW FORM, BUILT (the chair's order of 18:08 UTC and his ruling of 18:26 UTC, on the owner's sight of the
+drawing; the precursor of 77321c5d, the refit on `loadingdone` and the 1 px room, kept). `src/components/AccountMenu.jsx`:
+the plate's words at 12 px at every width. Signed in, the name is measured in the slip at 12 px: where it stands whole it is
+shown; where it does not, the member's circle (`PublicAvatar`, the Account's own: the picture, or the initial; a gold ring),
+centred on the slip and sized to the painted band, stands in its place, the slip laid out unseen beneath it so the measure
+holds; the control, its spoken name ("Account menu, <name>"), its menu and the unread badge unchanged. Signed out (THE
+CHAIR'S RULING (u), the owner's to strike), "Sign in" is measured the same way; where it does not stand at 12 px the same
+circle holds the house's outline person (a new ink mark, `--ink-mark-person` in `src/styles/inkMark.css`, lucide's
+user-round kept as the mask's own data, never imported; `InkMark kind="person"`), pressing exactly as "Sign in" and named
+"Sign in". "SIGN IN" FIRST STANDS AT 12 PX AT 380 PX WIDE (scanned 320 to 1100 in 2 px steps; the circle below it, the words
+from 380 up). `src/App.jsx` hands the plate the Account's avatar address. Pictures at 320, 360, 375, 390, 1024 and 1440:
+`pictures/cp-plate-built-six-widths.webp` (signed out; with an initial; with a picture; a long name at 1440).
+SIGNED BY THE SEAT, two pins of the old plate re-aimed in `tests/components/accountMenuRows.test.jsx`: (i) "on a PHONE the
+Sign In target is the padded plate ...": old, the slip read as the control's first child; new, the slip found by its own
+box (the circle may stand first); every other assertion unchanged. (ii) old "a name wider than the slip steps its type down
+before any ellipsis, and a name that fits keeps the full size" (9 px, 10 px, the 8 px floor with an ellipsis); new "a name
+that fits the slip at 12 px is shown at 12 px; one that does not gives its place to the member's circle; never under 12 px"
+(8 letters: the circle, the name hidden, the spoken name whole; 5 letters: 12 px, no circle; 14 letters: the circle).
+
 (4) THE LIBRARY'S HEALTH MARK (signed in, 390): the "?" beside the health word (here "Strained") is the shared glossary
 mark (`src/components/guidance/SurveyorGlossary.jsx`), 0.72 of its word: 8.64 px beside the 12 px word. CURED: `max(0.72em,
 12px)`, the same mark never under the 12 px label floor, wherever it stands; the row is not crowded (its word and mark

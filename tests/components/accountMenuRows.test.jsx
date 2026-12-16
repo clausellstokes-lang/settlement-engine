@@ -111,7 +111,11 @@ describe('(a) and (b) the plate and its names', () => {
     expect(Number.parseFloat(box.style.height)).toBe(44);
     // The PAINTED slip keeps the painting's own box inside that target — the control grew,
     // the painting did not.
-    const slip = screen.getByRole('button', { name: 'Sign in' }).firstElementChild;
+    // RE-AIMED (CURES LOOK B 3, the plate's words at 12 px, the chair's 18:26 UTC): where "Sign in" does not stand at 12 px the
+    // circle stands before the slip, so the slip is found by its own box, not as the control's first child.
+    const signInButton = screen.getByRole('button', { name: 'Sign in' });
+    const slip = [...signInButton.children].find((c) => c.style.width === `${phone.hits.slip.w}px`);
+    expect(slip, 'the painted slip is drawn').toBeTruthy();
     expect(slip.style.width).toBe(`${phone.hits.slip.w}px`);
     expect(slip.style.pointerEvents).toBe('none');
     unmount();
@@ -377,23 +381,30 @@ describe('(g) the slip shows the signed-in name, readable', () => {
     expect(signIn.textContent).toBe('Sign in');
   });
 
-  test('a name wider than the slip steps its type down before any ellipsis, and a name that fits keeps the full size', () => {
+  // RE-AIMED (CURES LOOK B 3; the chair's order of 18:08 UTC and his ruling of 18:26 UTC, on the owner's sight of the drawing):
+  // the plate's words never stand under 12 px. A name that stands whole at 12 px in the slip is shown at 12 px; one that does not
+  // (measured) gives its place to the member's circle, the name kept in the plate's spoken name. It was: the name stepped down to
+  // 9 px, then to the 8 px floor with an ellipsis.
+  test('a name that fits the slip at 12 px is shown at 12 px; one that does not gives its place to the member\'s circle; never under 12 px', () => {
     const phone = layoutArrow({ clientWidth: 390, full: false });
     const restore = fakeLayout(41);
     try {
-      // 8 letters: 8 x 0.55 x 10 = 44 px at the phone's 10 px, over 41; 9.0 px fits (40).
+      // 8 letters: 8 x 0.55 x 12 = 53 px at 12 px, over 41: the circle, the name hidden, the spoken name whole.
       const eight = renderPlate({ layout: phone, displayName: 'Wanderer' });
-      expect(nameSpan(eight.plate).style.fontSize).toBe('9px');
+      expect(eight.container.querySelector('[data-sf-plate-circle]'), 'the member\'s circle').toBeTruthy();
+      expect(nameSpan(eight.plate).style.fontSize).toBe('12px');
+      expect(nameSpan(eight.plate).parentElement.style.visibility).toBe('hidden');
+      expect(eight.plate.getAttribute('aria-label')).toBe('Account menu, Wanderer');
       cleanup();
-      // 5 letters fit at full size.
+      // 5 letters: 33 px at 12 px, under 41: the name at 12 px, no circle.
       const five = renderPlate({ layout: phone, displayName: 'Aldra' });
-      expect(nameSpan(five.plate).style.fontSize).toBe('10px');
+      expect(nameSpan(five.plate).style.fontSize).toBe('12px');
+      expect(five.container.querySelector('[data-sf-plate-circle]')).toBeNull();
       cleanup();
-      // 14 letters stop at the floor and take the ellipsis there.
+      // 14 letters: the circle, never an ellipsis under the floor.
       const fourteen = renderPlate({ layout: phone, displayName: 'Aldric Thornby' });
-      const name = nameSpan(fourteen.plate);
-      expect(name.style.fontSize).toBe(`${SLIP_FLOOR}px`);
-      expect(name.style.textOverflow).toBe('ellipsis');
+      expect(fourteen.container.querySelector('[data-sf-plate-circle]')).toBeTruthy();
+      expect(parseFloat(nameSpan(fourteen.plate).style.fontSize)).toBeGreaterThanOrEqual(12);
       expect(SLIP_FLOOR).toBe(8);
     } finally {
       restore();
