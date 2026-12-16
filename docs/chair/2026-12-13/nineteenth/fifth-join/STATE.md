@@ -1,5 +1,49 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 15: STATE (kept current at every push; FIFTH JOIN 14's and earlier sections below are left as they were)
+
+Seat: FIFTH JOIN 15, a joiner (SECURITY CLASS) of the TWENTY-FIRST chair (session_019yED1Q88q87QZZumdG6rAK). Session:
+session_019yED1S7RDmo11QEfmYjyzJ. Seated 2026-12-15 at the lane's tip `c337fb94d573bf344fbcbc988f3695a321d1f8ab`
+(checkout equal); start file `prompts/START-SUCCESSOR.txt` on the record at `ece9d6e86314`, sha256 `53f5e946...47f2`,
+matched. Under X-7 (the fast track): one batch, the second merge, then close. This seat merges and reads; it writes no
+cure, takes no picture and moves no word. FIFTH JOIN 14's one merge (seven merges, `6884344e6d` to `485cf28e97`) is on
+the lane; its STATE section for that merge was not written before its close, so its list TO FIX AFTERWARDS stands only
+in its seven merge commits' messages (merge 3: the dossier bookmarks box's sticky finder, named for afterwards).
+
+## THE SECOND MERGE (the chair's message of 23:51 UTC on 2026-12-15): made upon `485cf28e978ad089b517fd3aa19ac9a6a4096063`
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 1 | `lane/draft-actions-2026-12-15` | `9573312ad89d952b82ea130ae82da3effc9270c4` | `2f267e8ab71b` | NONE (git's own merge; the toolbar and `SettlementDetail.jsx` auto-merged upon the one merge's settlement of merge 3) |
+| 2 | `lane/site-page-gallery-2026-12-08` | `c9190021ad388d934af30b57bf4a5cbaef6ebc71` | `5e0b80fc2d1a` | ONE: `src/styles/pricingPage.css` added on both sides; the lane's side taken (the join's 81 lines equal, plus its section G at the foot; the join's side holds no line the lane's lacks) |
+| 3 | `lane/look-panels-2026-12-14` | `e2315d03f74cb643765165cd4f9fd264d44bd33a` | `d30f5f24280a` | NONE |
+| 4 | `lane/look-buttons-2026-12-15` | `8a75f6c3dd15148a2a3e6102dd09b15889b402b0` | `32ef6a10e75c` | ONE: `src/components/HomeLanding.jsx`, the hero's second button: the lane restyles it as the sepia blot, the join's strict pass took it (and the price pointer) out for both faces; both kept: the button stays out, the lane's import line (PARCH_100 out) kept; eslint clean |
+| 5 | `lane/dossier-ground-2026-12-14` | `068eb941d02dc1e26b00405d117f8e6161f96bd0` | `204c65862979` | NONE (`DossierRail.jsx` auto-merged) |
+
+No file under `tests/security` or `supabase` changed by the batch (`git diff --stat 485cf28e97 204c658629` on both: empty).
+
+THE ONE SECURITY RUN at `204c65862979` (X-7 point 2 (h), N-141 point 1 (b)): `tests/security` whole, by name (234 files),
+`--maxWorkers=1`, 23:53 to 00:44 UTC: 231 green, 1 skipped, 2 red; 2,894 of 2,897: THE JOIN'S OWN TWO ALONE
+(`houseDescReadCensus` 1, `playerFilesAtRest` 1), as FIFTH JOIN 14 read them. No other run made (X-7 point 2 (f)).
+
+## TO FIX AFTERWARDS (FIFTH JOIN 15's additions; none cured at the merge)
+
+1. `HomeLanding.jsx`: the buttons' lane's blot form of the hero's second button has no line to stand on (the button is
+   out by the strict pass); any test of that lane pinning the hero's sepia blot reads against a button that is gone.
+2. `scripts/generate-wash-outlines.mjs` and `wash-dossier.css` come from the ground's lane; the generator's own check
+   was not run on the merged tree.
+3. Lint, design, unit and browser batches not run on the merged tree (X-7): their reds are unread.
+
+## RESUME PLAN (FIFTH JOIN 15; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. A full clone, `npm ci`. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md, the start file and the chair's file
+   `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` (X-7 and after) on `lane/chair-2026-11-08`.
+2. THE SECOND MERGE IS MADE, ITS SECURITY RUN READ (the join's own two alone) AND PUSHED; this seat is CLOSED after it.
+3. NEXT: only what the chair names by message, by the same method: each tip at the sha named; one security run of
+   `tests/security` whole by name, `--maxWorkers=1`, on the merged tree before its push (about 52 minutes; expect the
+   join's own two alone); push by `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull
+   request; one line to the chair; end the turn.
+
 # FIFTH JOIN 14: STATE (kept current at every push; FIFTH JOIN 13's and earlier sections below are left as they were)
 
 `git rev-parse HEAD` at seating: 64fc48d885c345e955cee83d72843a43071b5edc, equal letter for letter to the lane read by name.
