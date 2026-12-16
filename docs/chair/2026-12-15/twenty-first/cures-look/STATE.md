@@ -961,6 +961,14 @@ siteLate.css); their labels "As forged" and "Narrated" are words in spaced capit
 "Narrate" stay. Pictures: `h1-voice-{1440,768}-e.jpg` (the sheet's container rule moved no other scene: the forge's picture
 identical to (c)'s, the Realm's within the film's noise).
 
+## UNIT (h1)(f), THE SAMPLE SETTLEMENTS AS A LISTING ON THE PAPER
+
+BUILT, through FoundingWorlds' `face="landing"` alone (Create's face is byte for byte its old drawing: every change is behind
+`onLanding`; Create's tests read the same reds as the seating tip, below). On the landing: the heading "Sample settlements" is a label
+(12 px spaced capitals, secondary ink) with a hairline under it, no plate; the three listings stand on the paper with hairlines
+between the columns (`.sf-home-listings`, siteLate.css), no frame or fill; their foot strips lose their fill and keep their hairline;
+"Forge your own X" stays sepia. Pictures: `h1-commons-{1440,768}-f.jpg`.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -985,6 +993,10 @@ identical to (c)'s, the Realm's within the film's noise).
 11. (e) Where the sheet is under 700 px wide the two texts stand one under the other, the hairline between them across (a container
     rule on the sheet); at 1440 and at 768 they stand side by side.
 12. (e) The two labels take (d)'s words (12 px, weight 700, secondary ink), as the drawing shows them; "Narrated" keeps its role.
+
+13. (f) Under 860 px of sheet the three listings stand one under the other, hairlines across (at 768 they do); 20 px of paper each
+    side of a column's hairline, none at the row's two ends.
+14. (f) The heading keeps its `h2` and its test id; only its drawing changes.
 
 ## SIGNED BY THE SEAT (N-96) (CURES LOOK 4)
 
@@ -1013,6 +1025,8 @@ identical to (c)'s, the Realm's within the film's noise).
    The order sets the chips' words at 12 px; this test (site-page landing step 6, 2026-12-08) holds every inline size on the landing
    at 14 or more at a desk, older than the chair's floor of X-8 (12): a label, a unit, a line of meta at 12 or more. Left red, not
    re-aimed (a floor lowered is the chair's to rule): old, 14 for every inline size; new, 12 for these labels.
+3. `tests/components/createFirstScreen.guards.test.jsx` (14) and `tests/components/phoneChromeFloor.census.test.js` (3): red on the
+   seating tip `e85f8b2` alike, the same 17 names (run on a base worktree), unchanged by (f).
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -1029,7 +1043,7 @@ identical to (c)'s, the Realm's within the film's noise).
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (e) BUILT; NEXT (f), then (g) and (h) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (f) BUILT; NEXT (g), then (h) (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:
