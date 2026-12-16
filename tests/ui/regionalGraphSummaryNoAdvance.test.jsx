@@ -53,13 +53,16 @@ describe('RegionalGraphSummary — no independent advance (owner, 2026-11-10)', 
     render(<RegionalGraphSummary campaign={campaignWithDelayedImpact()} settlementCount={2} />);
     // The keep-side: the delayed impact's own row and its two verbs.
     expect(screen.getByText(/Beta · trade disruption/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Delayed: matures in 2 ticks/ })).toBeTruthy();
+    // STRICT K 1 (2026-12-16): a tick is one week of the campaign's time, and the Realm's door is shut, so the delay
+    // reads in weeks and points nowhere. The pins move with the words.
+    expect(screen.getByRole('button', { name: 'Delayed: ready in 2 weeks' })).toBeTruthy();
     // The negative, by the removed controls' own anchors (their labels and titles).
     expect(screen.queryByRole('button', { name: '+1' })).toBeNull();
     expect(screen.queryByRole('button', { name: '+3' })).toBeNull();
     expect(screen.queryByTitle(/Advance regional impacts/)).toBeNull();
     // The maturing note keeps its sentence, minus the pointer to the removed controls.
-    expect(screen.getByText(/· matures in 2 ticks/)).toBeTruthy();
+    expect(screen.getByText(/· ready in 2 weeks/)).toBeTruthy();
+    expect(screen.queryByText(/tick|advance the realm/i)).toBeNull();
     expect(screen.queryByText(/advance above to apply/)).toBeNull();
   });
 });

@@ -56,15 +56,18 @@ afterEach(() => {
   storeState.executeImportReconciliationDraft = undefined;
 });
 
+// STRICT K 1 (2026-12-16): the dialog's words moved by the strict pass's table
+// (docs/chair/2026-12-14/twentieth/strict/K/TABLE.md); each pin moved with its string, none deleted. The HELD
+// lines ("file is reviewed locally first", the device's record) stand as they were and keep their pins.
 describe('CampaignImportPanel', () => {
   test('is an accessible modal dialog with a clear, plain-language intro', async () => {
     installMatchMedia(false);
     const Panel = await loadPanel();
     render(<Panel campaign={campaign} settlements={settlements} onClose={() => {}} />);
-    const dialog = screen.getByRole('dialog', { name: /bring your campaign/i });
+    const dialog = screen.getByRole('dialog', { name: 'Import notes' });
     expect(dialog).toBeTruthy();
     // Clarity clause: the intro states plainly that nothing writes until confirmed.
-    expect(screen.getByText(/Nothing is written until you say so/i)).toBeTruthy();
+    expect(screen.getByText(/Nothing changes until you say so/i)).toBeTruthy();
   });
 
   test('the confirmation gate: commit is disabled until an event is confirmed, then commits source:table records', async () => {
@@ -74,7 +77,7 @@ describe('CampaignImportPanel', () => {
     render(<Panel campaign={campaign} settlements={settlements} onClose={() => {}} />);
 
     // Paste one note and read it.
-    fireEvent.change(screen.getByLabelText(/Your campaign notes/i), { target: { value: 'A famine struck Ashford.' } });
+    fireEvent.change(screen.getByLabelText(/^Campaign notes$/), { target: { value: 'A famine struck Ashford.' } });
     fireEvent.click(screen.getByRole('button', { name: /Read the notes/i }));
 
     // Review step: one row, commit disabled (nothing confirmed yet).
@@ -97,7 +100,7 @@ describe('CampaignImportPanel', () => {
     expect(records[0].tick).toBe(20);
 
     // Done step confirms the outcome in plain, world-flavored language.
-    expect(screen.getByText(/joined your chronicle/i)).toBeTruthy();
+    expect(screen.getByText(/added to the chronicle, marked as from your table/i)).toBeTruthy();
   });
 
   test('the fully-manual path: "add events by hand" opens review with a blank row', async () => {
@@ -125,7 +128,7 @@ describe('CampaignImportPanel', () => {
     );
 
     fireEvent.click(screen.getByRole('button', {
-      name: /reconcile a SettlementForge export/i,
+      name: 'Add settlements',
     }));
     expect(await screen.findByText(/file is reviewed locally first/i)).toBeTruthy();
 
@@ -147,13 +150,13 @@ describe('CampaignImportPanel', () => {
       ],
       campaigns: [],
     })], 'old-campaign.json', { type: 'application/json' });
-    fireEvent.change(screen.getByLabelText(/SettlementForge export file/i), {
+    fireEvent.change(screen.getByLabelText(/^Export file$/), {
       target: { files: [file] },
     });
 
-    const ashfordDecision = await screen.findByLabelText(/Decision for Ashford/i);
-    const bellweatherDecision = screen.getByLabelText(/Decision for Bellweather/i);
-    const previewButton = screen.getByRole('button', { name: /Preview exact changes/i });
+    const ashfordDecision = await screen.findByLabelText(/Choice for Ashford/i);
+    const bellweatherDecision = screen.getByLabelText(/Choice for Bellweather/i);
+    const previewButton = screen.getByRole('button', { name: /^Preview changes$/ });
     expect(previewButton.disabled).toBe(true);
 
     fireEvent.change(ashfordDecision, { target: { value: 'create' } });
@@ -161,13 +164,14 @@ describe('CampaignImportPanel', () => {
       /Use Bellweather/i.test(option.textContent)
     ));
     fireEvent.change(bellweatherDecision, { target: { value: matchOption.value } });
-    expect(screen.getByRole('button', { name: /Preview exact changes/i }).disabled)
+    expect(screen.getByRole('button', { name: /^Preview changes$/ }).disabled)
       .toBe(false);
 
-    fireEvent.click(screen.getByRole('button', { name: /Preview exact changes/i }));
-    expect(screen.getByText(/No changes have been written yet/i)).toBeTruthy();
-    expect(screen.getByText(/Applying a reconciliation is not available/i)).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Apply this reconciliation/i }).disabled)
+    fireEvent.click(screen.getByRole('button', { name: /^Preview changes$/ }));
+    expect(screen.queryByText(/No changes have been written yet/i)).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Changes to apply' })).toBeTruthy();
+    expect(screen.getByText(/These changes cannot be applied\./i)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Apply changes$/ }).disabled)
       .toBe(true);
     expect(importTableEvents).not.toHaveBeenCalled();
   });
@@ -185,7 +189,7 @@ describe('CampaignImportPanel', () => {
     render(<Panel campaign={campaign} settlements={settlements} onClose={() => {}} />);
 
     fireEvent.click(screen.getByRole('button', {
-      name: /reconcile a SettlementForge export/i,
+      name: 'Add settlements',
     }));
     await screen.findByText(/file is reviewed locally first/i);
     const file = new File([JSON.stringify({
@@ -198,18 +202,18 @@ describe('CampaignImportPanel', () => {
       }],
       campaigns: [],
     })], 'one-settlement.json', { type: 'application/json' });
-    fireEvent.change(screen.getByLabelText(/SettlementForge export file/i), {
+    fireEvent.change(screen.getByLabelText(/^Export file$/), {
       target: { files: [file] },
     });
 
-    fireEvent.change(await screen.findByLabelText(/Decision for New Harbor/i), {
+    fireEvent.change(await screen.findByLabelText(/Choice for New Harbor/i), {
       target: { value: 'create' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /Preview exact changes/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Apply this reconciliation/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Preview changes$/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Apply changes$/ }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Reconciliation applied/i)).toBeTruthy();
+      expect(screen.getByText(/^Changes applied$/)).toBeTruthy();
     });
     expect(storeState.executeImportReconciliationDraft).toHaveBeenCalledTimes(1);
     expect(storeState.executeImportReconciliationDraft.mock.calls[0][0]).toMatchObject({
@@ -245,7 +249,7 @@ describe('CampaignImportPanel', () => {
     const Panel = await loadPanel();
     render(<Panel campaign={campaign} settlements={settlements} onClose={() => {}} />);
     fireEvent.click(screen.getByRole('button', {
-      name: /reconcile a SettlementForge export/i,
+      name: 'Add settlements',
     }));
     const file = new File([JSON.stringify({
       version: ACCOUNT_EXPORT_VERSION,
@@ -257,22 +261,22 @@ describe('CampaignImportPanel', () => {
       }],
       campaigns: [],
     })], 'unknown-outcome.json', { type: 'application/json' });
-    fireEvent.change(await screen.findByLabelText(/SettlementForge export file/i), {
+    fireEvent.change(await screen.findByLabelText(/^Export file$/), {
       target: { files: [file] },
     });
-    fireEvent.change(await screen.findByLabelText(/Decision for Unknown Harbor/i), {
+    fireEvent.change(await screen.findByLabelText(/Choice for Unknown Harbor/i), {
       target: { value: 'create' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /Preview exact changes/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Apply this reconciliation/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Preview changes$/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Apply changes$/ }));
 
-    expect(await screen.findByText(/Reconciliation needs attention/i)).toBeTruthy();
+    expect(await screen.findByText(/^Some changes were not applied or could not be checked$/)).toBeTruthy();
     expect(screen.getByText(/bounded private recovery record/i)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', {
-      name: /Check 1 durable outcome/i,
+      name: /Check 1 unconfirmed change/i,
     }));
     await waitFor(() => {
-      expect(screen.getByText(/Reconciliation applied/i)).toBeTruthy();
+      expect(screen.getByText(/^Changes applied$/)).toBeTruthy();
     });
     expect(storeState.executeImportReconciliationDraft).toHaveBeenCalledTimes(2);
     expect(storeState.executeImportReconciliationDraft.mock.calls[1][1])

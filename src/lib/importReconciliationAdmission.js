@@ -66,7 +66,7 @@ function sourceCampaignChoice(rawCampaign, index, checksum) {
       )}`,
       sourceIndex: index,
       sourceId,
-      name: cleanText(rawCampaign.name) || `Source campaign ${index + 1}`,
+      name: cleanText(rawCampaign.name) || `Campaign ${index + 1}`,
       settlementIds,
     },
     unsupported: (
@@ -118,7 +118,7 @@ export function ingestSettlementForgeExport(text, meta = {}) {
       diagnostic: reconciliationDiagnostic(
         'rejected',
         'source_too_large',
-        'This export is too large to reconcile safely.',
+        'That file is too large to import.',
       ),
     };
   }
@@ -177,7 +177,7 @@ export function ingestSettlementForgeExport(text, meta = {}) {
       diagnostic: reconciliationDiagnostic(
         'rejected',
         'source_json_boundary_invalid',
-        'This export contains a structure that cannot be reconciled safely.',
+        'That file could not be read. Try downloading a fresh export.',
       ),
     };
   }
@@ -209,8 +209,8 @@ function selectedSourceCampaign(ingest, sourceCampaignId) {
     return {
       ok: false,
       error: campaigns.length > 1
-        ? 'Choose which source campaign to reconcile.'
-        : 'The selected source campaign is unavailable.',
+        ? 'Choose a campaign from the file.'
+        : 'That campaign is not in the file. Choose another.',
       code: 'source_campaign_required',
     };
   }
@@ -295,7 +295,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       compatibility: 'ambiguous',
       code: 'duplicate_source_identity',
-      message: `${duplicateSourceIdCount} source records share this stable save ID; review each one explicitly.`,
+      message: `${duplicateSourceIdCount} settlements in the file are marked as the same settlement. Choose for each.`,
       candidateIds: candidates.map(candidate => candidate.candidateId),
       resolution: null,
     });
@@ -306,7 +306,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       compatibility: 'ambiguous',
       code: 'multiple_stable_matches',
-      message: 'More than one existing save claims the same source identity.',
+      message: 'More than one saved settlement matches this one.',
       candidateIds: exact.map(candidate => candidate.candidateId),
       resolution: null,
     });
@@ -316,7 +316,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       compatibility: 'ambiguous',
       code: 'multiple_name_matches',
-      message: 'Several existing saves share this name; choose a target explicitly.',
+      message: 'Several saved settlements share this name. Choose one.',
       candidateIds: byName.map(candidate => candidate.candidateId),
       resolution: null,
     });
@@ -326,7 +326,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       compatibility: 'review_required',
       code: 'name_match_is_not_identity',
-      message: 'The name matches, but a name alone does not prove identity.',
+      message: 'Only the name matches. Check it is the same settlement.',
       candidateIds: [byName[0].candidateId],
       resolution: null,
     });

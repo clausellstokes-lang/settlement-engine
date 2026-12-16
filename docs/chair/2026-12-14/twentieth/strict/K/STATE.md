@@ -8,7 +8,8 @@ the seating message stands in `docs/chair/2026-12-15/twenty-first/seats/` on the
 
 ## Where it stands
 
-1. THE TABLE: `TABLE.md` beside this file, 166 rows, second pen answered (part 4). Pushed alone first.
+1. THE TABLE: `TABLE.md` beside this file, 166 rows, second pen answered (part 4). Pushed alone first at
+   `6b5d70527e01aad195cef40d1b708a83832d2639`; the chair told by message.
 2. THE BUILD: every KEPT, REWRITTEN and GONE row, in one commit after the table's. HELD rows (28, and row 160's
    visibility) are drafted only and wait for the chair's ruling by name.
 
@@ -60,6 +61,11 @@ The HELD lines keep their pins as they stand (/file is reviewed locally first/i,
 None: no size, no ink, no golden, no stored figure.
 
 ## TO FIX AFTERWARDS (reds not mine)
+
+`npm run check:tail` (07:01 UTC, on the build's tree): stops at its third step, `validate:packets`, on
+`src/components/settlement/VersionsTab.jsx` (DA-A4) and `src/components/primitives/BottomSheet.jsx` (EM-D0c), files not
+mine; the same stop STRICT A 1 found on its base (X-11 point 2 (f)). The steps after it were not reached by that run;
+the push hook's own gates ran on the push.
 
 `tests/lint/proseNumerics.test.js`: "path + line + category + snippet debt exactly matches the committed baseline" and "a
 regenerated exact baseline cannot make an executed +1 leak green", red on the base.
