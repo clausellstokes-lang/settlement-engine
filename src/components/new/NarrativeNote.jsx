@@ -44,7 +44,7 @@ export function NarrativeNote({ note }) {
         <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: swatch['#5A6E82'], textTransform: 'uppercase', letterSpacing: '0.07em', flex: 1 }}>
           Narrative Layer
         </span>
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: swatch['#5A6E82'] }}>{open ? '▲' : '▼'}</span>
+        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: swatch['#5A6E82'] }}>{open ? '▾' : '▴'}</span>
       </button>
 
       {/* Body */}

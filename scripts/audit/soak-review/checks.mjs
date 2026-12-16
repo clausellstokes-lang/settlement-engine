@@ -295,7 +295,7 @@ export function crimePatternRows(tab) {
   /** @type {Array<{ type: string, desc: string }>} */
   const rows = [];
   for (const line of tab.slice(at + CRIME_PATTERNS_HEADING.length).split('\n').map((x) => x.trim()).filter(Boolean)) {
-    if (DS_DEF4_DENIAL.test(line) || /[▲▼]$/.test(line)) break;
+    if (DS_DEF4_DENIAL.test(line) || /[▲▼▴▾]$/.test(line)) break;
     if (!CLOSES_SENTENCE.test(line)) rows.push({ type: line, desc: '' });
     else if (rows.length) rows[rows.length - 1].desc += `${rows[rows.length - 1].desc ? ' ' : ''}${line}`;
   }

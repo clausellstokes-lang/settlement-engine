@@ -76,7 +76,7 @@ function SectionHeader({ label, forced, allowed, _total, isOpen, onToggle }) {
         <span>{allowed} allowed</span>
         <span className="cr-goods-strong">{forced} forced</span>
       </>}
-      <span>{isOpen ? '▼' : '▲'}</span>
+      <span>{isOpen ? '▾' : '▴'}</span>
     </button>
   );
 }

@@ -47,7 +47,7 @@ export function NeighbourLinkCard({link,settlement,styleFor}) {
           </div>
           {link.sharedHistory&&<p style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag3,margin:'4px 0 0',lineHeight:1.4}}>{link.sharedHistory}</p>}
         </div>
-        <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED,flexShrink:0}}>{open?'▲':'▼'}</span>
+        <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED,flexShrink:0}}>{open?'▾':'▴'}</span>
       </button>
       {open&&<div style={{padding:'12px 14px',background:swatch['#FAF8F4'],borderTop:`1px solid ${st.border}`}}>
         {link.cause&&<div style={{marginBottom:10}}>
@@ -61,11 +61,11 @@ export function NeighbourLinkCard({link,settlement,styleFor}) {
         {(link.tensions?.length>0||link.opportunities?.length>0)&&<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:10,marginBottom:10}}>
           {link.tensions?.length>0&&<div style={{background:swatch['#FAF8F4'],border:'1px solid #e8c0c0',padding:'8px 10px'}}>
             <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:swatch.danger,marginBottom:5}}>Tensions</div>
-            {link.tensions.map((t,i)=><div key={i} style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag2,marginBottom:3,lineHeight:1.4}}>▸ <MentionText text={t} selfId={neighbourId}/></div>)}
+            {link.tensions.map((t,i)=><div key={i} style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag2,marginBottom:3,lineHeight:1.4}}>• <MentionText text={t} selfId={neighbourId}/></div>)}
           </div>}
           {link.opportunities?.length>0&&<div style={{background:swatch['#FAF8F4'],border:'1px solid #a8d8b0',padding:'8px 10px'}}>
             <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:swatch.success,marginBottom:5}}>Opportunities</div>
-            {link.opportunities.map((o,i)=><div key={i} style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag,marginBottom:3,lineHeight:1.4}}>▸ <MentionText text={o} selfId={neighbourId}/></div>)}
+            {link.opportunities.map((o,i)=><div key={i} style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag,marginBottom:3,lineHeight:1.4}}>• <MentionText text={o} selfId={neighbourId}/></div>)}
           </div>}
         </div>}
         {link.npcConnections?.length>0&&<div>
