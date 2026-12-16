@@ -18,8 +18,8 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (8) | the phone's bottom bar takes the header's letter case | BUILT `47ab01491571849b875e680a40c30c05f974c2bd` |
 | (9) | at 390 the made draft's dark bar takes the blotched edge it has at 1440 | BUILT `86830e1604382de6955384ac3358c831f18977d2` |
 | (10) | the joint's one red (saved page at 1440, the right box's first line inside the dark's foot band); its checks at 1920 and of the left box | BUILT `7c251ded72da55f644c1a074b876bb7a6008a46b` |
-| (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | BUILT (this push) |
-| (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | not begun |
+| (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | BUILT `741a47f8e0a92d37ad00800c431808ab2a428186` |
+| (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | BUILT (this push; the Account's tabs held for the third merge) |
 | (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | not begun |
 | (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | not begun |
 | (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | not begun |
@@ -100,6 +100,36 @@ Ran by name: the twelve unit files that name either part (the two security cases
 the two red the base's own (`libraryLedgerPhone`, the row's capitalised word, X-9 point 2 (a); `playerFilesAtRest` (f), the
 census naming `src/domain/briefs/composers.js`).
 
+## UNIT (12)
+
+MEASURED FIRST (a scratch walk, Chromium, every visible word's computed size; the painted header, pictures and the words
+hidden for screen readers left out; a word inside a button, a link, a tab, a summary or a select counted as pressed): 13 pages
+(`/`, `/create`, a made draft, `/settlements`, `/compendium`, `/about`, `/about/guide`, `/account`, `/pricing`, `/gallery`,
+`/founders`, `/roadmap`, `/terms`) at 1440 and at 390, signed in by the mock: 384 words under the floor before, 53 after.
+EVERY PLACE RAISED:
+1. `src/design/proseScale.js` `chromeFontSize`: a desk floor of 12 (`DESK_CHROME_FLOOR`) beside the phone's: every size the
+   helper carries (1,152 call sites) stands at 12 or more at the desk (it was the identity there: 10 and 11 px labels on the
+   Library's samples and quota line, the Account's field notes, the launch pill, the roadmap's chips, and the rest it carries).
+   New `PRESSED_FLOOR = 14` exported beside it.
+2. `src/components/primitives/Button.jsx` SIZES: the words of `sm`, `md` and `lg` at 14 (they were 11, 12 and 13): every
+   shared button of the site, Create's small buttons among them (11 px, the chair's first named).
+3. `src/components/footer/LegalRibbonRow.jsx`: the footer's links at 14 (12).
+4. `src/App.jsx`: the phone's bottom bar seats at 14 (12 at a phone, 10 between 640 and 1024); measured at 390 and 360: no
+   seat ellipsises.
+5. The dossier kit's pressed lines at the house's UI-large step (`--oc-type-uiL`, the kit's `--lk-t4`: 14 px at a phone, 15 at
+   the desk; they stood at the label step, 12 and 12.5): `styles/organicDevices.css` `.lk-verb` and `.lk-verb--act`;
+   `organic/dossierRail.css` the box's head lines' words (`.lk-dr__label`), the phone row's "Actions" (`.lk-dr-row__ctl`),
+   the box's section links (`.lk-dr .lk-sl-list a`) and the action lines in the box and in the row's menu (`.lk-act__press`
+   there): the section list's and the action line's own sheets are unchanged, so each still draws as the other.
+6. `src/styles/siteGrammar.css`, a section of this seat's own at its foot: a filter's heading at a phone keeps 14 px (the
+   label voice set 12): the Gallery's filter heads.
+LEFT UNDER THE FLOOR, BY NAME: the launch pill's "Available at launch" inside a locked button (12: a state, not the pressed
+word); the labels "Jump to" and "AI model preference" (12: labels, at their floor); the dev-only "flags" button; THE ACCOUNT'S
+SECTION TABS AT 390 (12: held until the third merge brings ACCOUNT SHEET 1's sheet into this lane). Ran by name: every unit
+file that reads one of the changed parts (61 files, 729 cases): against the base worktree 25 cases newly red, cured since in
+two (`organicDevices`: the kit's sheet now reads only its five sizes; `sectionListLive`: the list's own sheet is unchanged,
+the box's links raised from the rail's sheet); THE 23 LEFT are listed under TO FIX AFTERWARDS.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -115,6 +145,12 @@ census naming `src/domain/briefs/composers.js`).
 6. (10) The box's least form under the band keeps three lines of its list (4.5rem); below that the old lift stands. On a
    window of 600 px tall the box is still lifted (its least form does not fit under the band at the right side's floor of
    11.5rem); at 900 it is not.
+7. (12) The floor for pressed words is met by 14 exactly (not the next step of the scale), except the dossier kit's lines,
+   which take the kit's own UI-large step (14 at a phone, 15 at the desk) so the kit keeps its five sizes.
+8. (12) The desk floor of 12 is laid in the one helper (`chromeFontSize`), so it reaches every size routed through it,
+   admin's pages included, not page by page.
+9. (12) A section list standing without the box, and an action line outside the box and the row's menu, keep the label size
+   (their own sheets are unchanged; both pins hold that the one is drawn as the other).
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -141,6 +177,14 @@ census naming `src/domain/briefs/composers.js`).
 5. `e2e/bookmarks-one-spot.spec.js`: "one spot at 1,440 by 900 and 1,920 by 1,080" (its locator `aside.lk-dr summary` now
    meets the box's two head lines of BOX FOLDS 1: a strict-mode red) and "a short window" (36 faults at 1440 by 360: the
    actions' foot past the box's, a second scroll inside it): both red on the base alike.
+6. (12) NEW REDS, each a pin of the old size or of the old rule, none run by the hook: `helpPopoverName` 16 (the help
+   popover's markup byte for byte, closed and open: its button's words now 14); `publicChromeFloor.census` 3 ("DESKTOP IS
+   UNTOUCHED: both helpers are the identity above the breakpoint", the roster's exact baselines, the walk's liveness);
+   `phoneChromeFloor.census` 1 (its rulings' register); `dossierPhoneProse` 1 ("keeps its own 10px step on a desktop, the
+   floors are a phone rule"); `createFormFrame` 1 (Disclosure without `sheet` byte for byte); `primitives/editorHalo` A1 (the
+   desktop popup byte-identical to its capture). Each wants its pin re-aimed to the ruled floor (the chair's (12)).
+7. (12) The Account's section tabs at 390 stand at 12: raised after the third merge is merged into this lane.
+8. `tests/ui/verbLineTarget.test.js` (4) (`src/styles/organicChrome.css`): red on the base alike.
 
 ## FOR THE OWNER'S SIGNING
 

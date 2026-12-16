@@ -22,7 +22,7 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { X } from 'lucide-react';
 import useIsMobile from './hooks/useIsMobile';
-import { chromeFontSize } from './design/proseScale.js';
+import { PRESSED_FLOOR } from './design/proseScale.js';
 import useCustomContentCloudSync from './hooks/useCustomContentCloudSync.js';
 import useChromeInsets from './hooks/useChromeInsets.js';
 import { useStore } from './store/index.js';
@@ -708,7 +708,8 @@ export default function App() {
                     // The floor law (design/proseScale.js) had only ever been applied inside
                     // the dossier. Desktop is untouched: chromeFontSize is the identity above
                     // the breakpoint.
-                    fontSize: chromeFontSize(FS.xxs, isMobile), fontWeight: active ? 700 : 500,
+                    // THE WORDS' FLOOR (CURES LOOK 1, unit (12)): a seat is a pressed word, at 14 px (it stood at 12 on a phone, 10 above it).
+                    fontSize: PRESSED_FLOOR, fontWeight: active ? 700 : 500,
                     fontFamily: sans,
                     // The 0.02em tracking exists to open up 10px capitals. At the 12px floor
                     // it is no longer earning its width, and the widest label (COMPENDIUM, ten

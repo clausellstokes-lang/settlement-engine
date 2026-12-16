@@ -273,3 +273,11 @@
 /* ------------------------------------------------------------------ rhythm --------- */
 .sg .sg-block { margin: 0 0 var(--space-8); }
 .sg .sg-block:last-child { margin-bottom: 0; }
+
+/* ------------------------------------------------------------------ CURES LOOK 1 --- */
+/* THE WORDS' FLOOR (unit (12); the twenty-first chair's ruling: a word that is pressed stands at 14 px or more, at 1440 and at
+   390). A filter's heading is pressed (it opens its fold): at a phone it keeps the desk's 14 px, where the label voice above
+   sets 12. */
+@media (max-width: 600px) {
+  .sg .sg-filters summary { font-size: 14px; }
+}
