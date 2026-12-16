@@ -82,7 +82,9 @@ import { DOOR } from '../../src/lib/underDevelopment.js';
 const SLUG = 'k3v9q2xa7mzp';
 const WORDS = 'Under development';
 const NEW_LINE = 'This link is not available. If it led to a shared map or campaign, those are under development.';
-const OLD_LINE = 'This settlement is not available.';
+// RE-AIMED (GALLERY VISITOR 1, (56), WORDS, the chair's order of 12:38 UTC on 2026-12-16): the base's line for a link that opens
+// nothing, with both share doors open, is the not-open page's title (was 'This settlement is not available.')
+const OLD_LINE = "This settlement isn't available";
 const SHARE_READ = 'get_unlisted_map';
 
 /** The server's answers for one kind of link at SLUG. */

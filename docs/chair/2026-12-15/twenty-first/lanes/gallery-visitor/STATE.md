@@ -647,6 +647,8 @@ and the two presses (was the one "Back to gallery"). NEW `tests/ui/galleryNotOpe
 the document's title, the Gallery's painting and no settlement's, no word of an error; the doors-closed line on the same sheet).
 ALSO, its own commit: (55)'s fix: a players' page that opened and whose link stops resolving keeps today's line for that state
 (`tests/hooks/partyLiveRefresh.test.jsx` was red on `d39c5d12`, green now).
+PIN, its own WORDS commit after: `tests/components/doorsCuresShareLink.test.jsx` OLD_LINE (both doors open, a link that opens nothing)
+became "This settlement isn't available" (was 'This settlement is not available.').
 PICTURES (`pictures-56/`): a miss and a refused read at 1440 and 390, signed out; both show the doors-closed line today.
 CHOICES MADE, FOR STRIKING: 53. the sheet's paper is the page's own tone, a plain sheet; 54. "Try again" reloads the page.
 
