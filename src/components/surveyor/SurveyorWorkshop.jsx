@@ -48,6 +48,7 @@
  * stage's controls.
  */
 
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { Suspense, useCallback, useState } from 'react';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { INK, MUTED, BORDER, CARD, BODY, sans, SP, FS, FOOTER_INSET, BOTTOM_NAV_H, aboveFooter, aboveBottomNav } from '../theme.js';

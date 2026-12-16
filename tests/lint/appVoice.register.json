@@ -37,13 +37,6 @@
       "keeps": "a promise about a person's data or money stands as written (START-PLAIN-REST-1 ruling (e))"
     },
     {
-      "rule": "old-verb",
-      "file": "src/components/about/CompareSection.jsx",
-      "text": "Kanka is excellent at organizing and cross-linking the lore you already have. It does not generate settlements, and it does not run time forward. Use SettlementForge to",
-      "count": 1,
-      "keeps": "another product's act, not the app's: a word in another sense is not a row (N-105 point 6 (h))"
-    },
-    {
       "rule": "machinery",
       "file": "src/components/account/AccountAiKeysSection.jsx",
       "text": "Add your own provider key, and Surveyor’s AI requests run on your provider account. Your key is stored encrypted and read only on the server. It is not shown again after you save it.",

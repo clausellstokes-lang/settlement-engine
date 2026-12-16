@@ -21,7 +21,8 @@ import { inkBiteFrameSvg, GRAIN_TILES, MATERIAL_GRAMMAR } from '../../src/design
 
 const ROOT = process.cwd();
 const TEX_DIR = resolve(ROOT, 'public', 'textures');
-const ORGANIC_CSS = resolve(ROOT, 'src', 'styles', 'organic.css');
+// The grain's rules moved with the kit's sheet (CURES REDS 2, unit 6: organicKit.css, loaded with the kit).
+const ORGANIC_CSS = resolve(ROOT, 'src', 'styles', 'organicKit.css');
 
 // Measured 2026-07-18 at bake: light 3,132 B · dim 2,887 B. Ceiling = measured
 // + ~30% headroom for a legitimate re-bake; a 10× tile fails loudly.
@@ -40,7 +41,7 @@ describe('the material layer', () => {
   it('organic.css references exactly the committed tile paths', () => {
     const css = readFileSync(ORGANIC_CSS, 'utf-8');
     for (const rel of Object.values(GRAIN_TILES)) {
-      expect(css, `organic.css must reference ${rel}`).toContain(`url('${rel}')`);
+      expect(css, `organicKit.css must reference ${rel}`).toContain(`url('${rel}')`);
     }
   });
 

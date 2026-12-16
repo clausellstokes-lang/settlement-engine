@@ -57,6 +57,7 @@ import Button from '../primitives/Button.jsx';
 import { t } from '../../copy/footer.js';
 import { barNav, viewToPath } from '../../lib/routes.js';
 import { FOOTER_LINKS_ATTR, FS, PARCH_100, SP, sans } from '../theme.js';
+import { PRESSED_FLOOR } from '../../design/proseScale.js';
 
 const SEP = 'rgba(244,234,208,0.4)';
 
@@ -112,7 +113,8 @@ export function footerLinks(isMobile) {
 
 /** The shared link register — ghost buttons in the footer's parchment tone. */
 const linkStyle = (isMobile) => ({
-  color: PARCH_100, fontFamily: sans, fontSize: FS.sm, fontWeight: 500,
+  // THE WORDS' FLOOR (CURES LOOK 1, unit (12)): a pressed word at 14 px (it stood at 12)
+  color: PARCH_100, fontFamily: sans, fontSize: PRESSED_FLOOR, fontWeight: 500,
   letterSpacing: '0.04em', minHeight: isMobile ? 44 : undefined,
 });
 

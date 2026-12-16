@@ -114,6 +114,14 @@ describe('ON EVERY FACE (the four faces of the page)', () => {
   for (const [face, open] of [['THE MAKER\'S PLAYER VIEW', () => readerPage(false)], ['A SHARED PAGE', () => readerPage(true)], ['A SIGNED-OUT VISITOR\'S DRAFT', draftPage]]) {
     test(`${face}: a tab that prints no list and a page that hands no action draw no panel; the column alone in the sheet`, async () => {
       const c = await open();
+      // RE-AIMED BY CURES REDS 1 (T-21 point 3 (c): LOOK SUMMARY 1 rebuilt the Overview to the look's sample, five section heads,
+      // so the opening tab now prints a list): the case reads a tab that prints none, Plot Hooks; what it asserts is unchanged.
+      const plain = [...c.querySelectorAll('[role="tab"]')].find((t) => t.textContent === 'Plot Hooks');
+      expect(plain, 'the tab that prints no list').toBeTruthy();
+      await act(async () => { fireEvent.click(plain); });
+      await waitFor(() => expect(plain.getAttribute('aria-selected')).toBe('true'));
+      await waitFor(() => expect(c.querySelector('#overview-place'), 'the Overview\'s page has left').toBeNull());
+      await act(async () => {});
       const sheet = c.querySelector('.lk-dr-frame .lk-sl-sheet');
       expect(sheet, 'the frame stands').not.toBeNull();
       expect([...sheet.children].map((e) => e.className)).toEqual(['lk-sl-column']);

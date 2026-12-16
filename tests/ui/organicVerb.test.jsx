@@ -157,7 +157,9 @@ describe('the kit\'s verb (unit K2)', () => {
       const types = (x.replace(/\[[^\]]*\]/g, '').match(/(?:^|[\s>+~])[a-z][\w-]*|::[\w-]+/gi) || []).length;
       return ids * 1e6 + cls * 1e3 + types;
     };
-    const app = readFileSync(resolve(process.cwd(), 'src/styles/organic.css'), 'utf-8');
+    // organic.css, then the kit's own sheet that carries the prose link rule since CURES REDS 2, unit 6 (organicKit.css).
+    const app = readFileSync(resolve(process.cwd(), 'src/styles/organic.css'), 'utf-8')
+      + readFileSync(resolve(process.cwd(), 'src/styles/organicKit.css'), 'utf-8');
     const rules = [...rulesOf(app), ...rulesOf(css)].map((r, order) => ({ ...r, order, line: lineOf(r.body) })).filter((r) => r.line);
     const drawn = (el) => {
       let best = el.tagName === 'A' && el.hasAttribute('href') ? { w: -1, order: -1, line: 'underline' } : { w: -1, order: -1, line: 'none' };

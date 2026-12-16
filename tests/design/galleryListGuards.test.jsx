@@ -229,6 +229,17 @@ describe("THE GROUND: the list and its hubs stand on the wash; every other page 
       });
       continue;
     }
+    // RE-AIMED BY CURES REDS 1 (X-7 point 5 (a): the one merge joined the public frame on the dossier's wash, and the joining
+    // stands): a frame of the view stands on the wash named dossier on the dossier's sheet, the first seven fields today's, as the
+    // hubs are pinned above; every other page of the view still on today's ground, field for field.
+    if (page === 'frame') {
+      test(`frame ${key}: the dossier's ground (the wash named dossier on the dossier's sheet)`, () => {
+        const r = resolveViewBackground(argsOf(key));
+        expect([r.ground, r.washName, r.width]).toEqual(['wash', 'dossier', 'dossier']);
+        expect(FIELDS.slice(0, 7).map((f) => r[f])).toEqual(TODAY[key].slice(0, 7));
+      });
+      continue;
+    }
     test(`${page} ${key}: today's ground, field for field`, () => {
       const r = resolveViewBackground(argsOf(key));
       expect(FIELDS.map((f) => r[f])).toEqual(TODAY[key]);

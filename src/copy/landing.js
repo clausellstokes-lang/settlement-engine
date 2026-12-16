@@ -259,8 +259,12 @@ export const landing = {
     // ⛔ The section ask ('Browse the gallery') is DELETED with the other two. The
     // gallery is still one click from this very section: every real published row
     // in the strip carries its own 'Open' button (commons.open, below).
-    open: 'Open',
+    // The row's button names its row (the strict pass, unit A, row E7: up to six would read alike).
+    open: 'Open {name}',
+    // The Gallery's own like words (gallery/galleryUtils.js voteCountLabel): one word for one thing (row E5; "Like" for the
+    // vote by the owner's word of 2026-12-16, GALLERY VISITOR 1 (44)).
     votes: '{n} likes',
+    voteOne: '1 like',
     // ⛔ THE DECORATIVE CARDS ARE DELETED (2026-09-18, owner order "impliment every
     // fix"). Six invented towns with invented authors — a 'City' of 412 people among
     // them — backfilled every unfilled slot, each labelled ' (placeholder)' beside its

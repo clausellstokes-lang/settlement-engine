@@ -4,7 +4,7 @@
  * "Library" control, in the header, is the way back, present at 1,440 and 390 (proved FIRST, and pressed). The town's name is the first
  * thing on the dark, its left edge on the search line's left edge (at 1,440 and 1,920, where the search line stands); the seal follows
  * the name on its line, at its right, about 0.75rem off; the line of facts under the name with the phase's chip in it. A signed-in free
- * maker's saved town. Positive controls: the bar holds the town's name; the facts hold the chip "Draft".
+ * maker's saved town. Positive controls: the bar holds the town's name; the facts hold the chip "Saved".
  */
 import { test, expect } from '@playwright/test';
 
@@ -78,7 +78,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1920, height: 108
     }
 
     // THE LINE OF FACTS UNDER THE NAME, THE PHASE'S CHIP IN IT
-    await expect(bar.locator('.lk-db__facts').getByText('Draft', { exact: true }), 'positive control: the chip in the facts').toBeVisible();
+    // RE-AIMED BY CURES REDS 1: the phase's chip prints the lifecycle's own label, "Saved" on a saved town, never "Draft" (the panels'
+    // page head, T-43 point 6 (c), as tests/components/lookPanelsPageHead.test.jsx holds it)
+    await expect(bar.locator('.lk-db__facts').getByText('Saved', { exact: true }), 'positive control: the chip in the facts').toBeVisible();
 
     // THE SITE'S "Library" PRESSED REACHES THE LIST
     await site.click();

@@ -12,6 +12,7 @@
  * View carries; the session's screen hands "kit", the new look's form: no edged box and no stripe, the kit's eyebrow and
  * hairline (its few rules in styles/organicEditStack.css, which that screen loads). Every word is the same in both.
  */
+import '../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURES REDS 2, unit 6)
 import { FS } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
