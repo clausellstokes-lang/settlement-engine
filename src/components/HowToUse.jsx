@@ -409,17 +409,14 @@ function Reference() {
   const sections = [
     // ABOUT-CURRENT A2 (2026-11-10): the seats RENDER from the route table's NAV (the
     // header's own labels, in its own order), so this list cannot drift from the header.
-    // DM Screen is not a seat and follows them (it has no other inbound link, V-18).
+    // (The DM Screen followed them; its row went with unit (63), the screen hidden for release.)
     { heading: 'Find each page', rows: [
       // The Realm's line names the closed world map (lib/underDevelopment.js): the mark at its end.
       ...NAV.map((n) => [n.label, n.id === 'realm'
         ? <>{NAV_DESCRIPTIONS[n.id]}<UnderDevelopmentMark doors={DOOR.REALM} /></>
         : NAV_DESCRIPTIONS[n.id]]),
-      // THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (b), row 1): while the Realm is closed the
-      // screen withholds the letter and the Auspice, so the row leaves both out; opened, the row is as before.
-      ['DM Screen', doorClosed(DOOR.REALM)
-        ? <>The open settlement at a glance for play, with its session ledger and a face you can show players. <a href="/screen">Open the DM Screen</a>.</>
-        : <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
+      // THE DM SCREEN'S ROW WENT (CURES LOOK B 3, unit (63)): the screen is hidden for release (lib/routes.js
+      // redirectForView), so the Guide no longer names it or links to it.
       ['Feedback & support', 'Send the team a note or a question, from the footer.'],
     ]},
     ...DOSSIER_TAB_SECTIONS.map((s, i) => (i === 0 ? { ...s, lead: 'Read a dossier' } : s)),

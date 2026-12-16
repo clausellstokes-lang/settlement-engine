@@ -42,7 +42,7 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (60) | THE FOUNDERS' HALL REDESIGNED IN THE HOUSE LOOK (the chair's 11:18 UTC message; the owner: "The founders hall needs to be redesigned"); no word changes | BUILT (this push), pictures sent to the chair first |
 | (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | BUILT (this push) |
 | (62) | the Account's picture a circle (the upload and the letter standing in for it) | BUILT (this push) |
-| (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | NEXT |
+| (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | BUILT (this push) |
 
 ## UNIT (26)
 
@@ -313,6 +313,18 @@ and every other surface's form). Nothing of the upload, its words or its handler
 `AccountIdentitySection.jsx` says circle. `PublicAvatar`'s `square` option is now used by no caller (kept, not removed).
 Pictures: `pictures/62-account-profile-1440-old-new.webp`, `-390-` (signed in, no upload: the letter).
 
+## UNIT (63), THE DM SCREEN HIDDEN FOR RELEASE (CURES LOOK B 3; the chair's ruling, the owner's to strike)
+
+`src/lib/routes.js` `redirectForView`: `screen` leads to `settlements` (the Library), replacing the address, as the site's
+other closed addresses lead elsewhere (App's redirect effect performs it). The route entry, `DmScreen.jsx` and its
+ground (58) stay; taking the one line out restores the screen. `src/components/HowToUse.jsx`: the Guide's Reference row
+for it goes. THE CUT LINE, old beside new (the Guide, "Find each page"): old, label "DM Screen" with "The open settlement
+at a glance for play, with its session ledger and a face you can show players. Open the DM Screen." (the link to
+`/screen`; with the Realm opened, the longer line with the Letter and the Auspice); new, no row. Pinned:
+`tests/components/doorsCuresGuide.test.jsx` (re-aimed: no row and no link, the Realm closed or opened; `/screen` leads to
+the Library; the route entry stays) and `tests/components/aboutSplit.test.jsx` (re-aimed). Pictures:
+`pictures/63-screen-address-1440-old-new.webp`, `-390-` (the address, signed in), `pictures/63-guide-find-each-page-1440-old-new.webp`, `-390-`.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -429,6 +441,13 @@ Pictures: `pictures/62-account-profile-1440-old-new.webp`, `-390-` (signed in, n
 21. (61) `tests/lint/launchPillHostWrap.walker.test.js` WRAPS: the row `SaveQuotaMeter.jsx: 1` taken out (the file hosts
    no pill now). The walker's one other difference, `GalleryDetail.jsx`, is red on the base alike (TO FIX 18).
 
+22. (63) `tests/components/doorsCuresGuide.test.jsx` (a): old "the Guide's row for the DM Screen" (the row's line read
+   whole, its link to `/screen`, with the Realm closed and opened), new "the DM Screen is hidden for release" (no "DM
+   Screen" label, no link to `/screen`, no "Open the DM Screen", the neighbouring Feedback row present; `redirectForView
+   ('screen')` is the Library; the route entry stays). Cause: the chair's ruling (63).
+23. (63) `tests/components/aboutSplit.test.jsx`: old "the Practical Guide links the DM Screen ..." (`/screen` among the
+   Guide's links), new "... links no hidden DM Screen ..." (not among them, the links' presence anchored). Cause: (63).
+
 ## TO FIX AFTERWARDS
 
 1. Red on the base `eafdbfab` and on this lane alike (12): `tests/components/createFirstScreen.guards.test.jsx`, the
@@ -489,6 +508,11 @@ Pictures: `pictures/62-account-profile-1440-old-new.webp`, `-390-` (signed in, n
 18. Red on `4566bd4c` and on this lane alike: `tests/lint/launchPillHostWrap.walker.test.js` WRAPS, the tree finds no
    wrapping host in `src/components/gallery/GalleryDetail.jsx` where the table counts one. Not this seat's.
 
+19. Red on `eea5a93d` and on this lane alike, met in (63)'s run: `tests/components/arrowHeader.test.jsx` (2),
+   `tests/components/phoneChromeFloor.census.test.js` (3), `tests/lint/sourceCitationIntegrity` arms (2), the raw-button
+   baseline (2), a register's only-shrinks (1), `tests/design/deepCraftKillList.test.js` tintedCallouts (137 under its
+   138: the ceiling is the owner's to lower). Not this seat's.
+
 ## RESUME PLAN (for a successor on another account)
 
 1. Read the seating message (`docs/chair/2026-12-15/twenty-first/seats/` on `lane/chair-2026-11-08`), COMMON-TWENTIETH,
@@ -499,8 +523,8 @@ Pictures: `pictures/62-account-profile-1440-old-new.webp`, `-390-` (signed in, n
 3. DONE: every unit of the table above that reads BUILT, KEPT or DONE. (34) and (35) are LINK REACH 1's: never build
    them here.
 4. (56) IS STRUCK (the chair, 11:18 UTC): build nothing of it; the sign-in pop-up and its pages are guarded again. NEXT:
-   (61), (62), (63) of the chair's 11:18 UTC message, each its own push on the fast track, pictures at 1440 and 390, pins
-   moved and listed. WHAT FOLLOWS IS STRUCK HISTORY: by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') THE EIGHTH MERGE is merged
+   (60) to (63) of the chair's 11:18 UTC message are BUILT and pushed. Nothing further ordered: say so in one line to the
+   chair and wait; a NINTH merge, when its sha comes, is merged plainly. WHAT FOLLOWS IS STRUCK HISTORY: by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') THE EIGHTH MERGE is merged
    (`bb888d6c2`); a NINTH merge, when the chair sends its sha, is merged the same way. NOW (56), THE SIGN-IN FAMILY
    IN THE HOUSE LOOK, a ruled exception, not the fast track, read whole by the chair before it joins: the sign-in pop-up
    (`src/components/auth/AuthPanel.jsx`, `authUI.jsx`; opened by `/signin`, `/register`, `/reset-password` and every

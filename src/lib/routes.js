@@ -457,6 +457,9 @@ export function allowsFloatingFeedback(view) {
  *   - covenant  → the retired Portability Covenant; the Privacy page states export
  *                 and deletion (RULED-4 1.2).
  *   - bounty    → the retired Contradiction Bounty; About's close carries its line.
+ *   - screen    → the DM Screen is HIDDEN FOR RELEASE (CURES LOOK B 3, unit (63); the chair's ruling of 11:18 UTC on
+ *                 2026-12-16 on the owner's question, his to strike): its address leads to the Library, where its one
+ *                 line sent the reader. Its route entry and its code stay, so lifting this line restores it.
  *
  * @param {string} view              the resolved view id
  * @param {string} [search]          the current location.search (for `howto`)
@@ -470,6 +473,7 @@ export function redirectForView(view, search = '') {
   if (view.startsWith('compare')) return destinationForLegacyTab('compare');
   if (view === 'covenant') return { view: 'privacy', hash: '' };
   if (view === 'bounty') return { view: ABOUT_WHAT_VIEW, hash: '' };
+  if (view === 'screen') return { view: 'settlements', hash: '' };
   return null;
 }
 
