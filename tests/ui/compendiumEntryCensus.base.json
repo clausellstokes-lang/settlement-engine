@@ -406,7 +406,7 @@
   },
   {
    "id": "system-roads",
-   "term": "Named travellers on the roads",
+   "term": "Named travelers on the roads",
    "section": "living-world"
   },
   {
@@ -656,7 +656,7 @@
   },
   {
    "id": "op-importgallerysettlement",
-   "term": "Import a gallery settlement",
+   "term": "Import a Gallery settlement",
    "section": "operations"
   },
   {
@@ -1296,7 +1296,7 @@
   },
   {
    "id": "op-clearneighbour",
-   "term": "Clear a neighbour",
+   "term": "Clear a neighbor",
    "section": "operations"
   },
   {

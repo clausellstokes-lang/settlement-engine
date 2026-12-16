@@ -151,6 +151,19 @@ green, its register unchanged.
 Read on `828f1782`; no source changed. PHASE B waits for the chair's word: build rows 182, 186 to 189, 191 and 192 at
 their sources, regenerate, run the catalogue's tests by name; then the close line.
 
+### PHASE B of part 7, BUILT on the chair's word of 10:15 UTC
+Rows 182, 186 to 189, 191, 192 as drafted, and the three labels the chair made this seat's: "Import a Gallery
+settlement", "Clear a neighbor", "Named travelers on the roads" (sources `src/store/operationRegistry.js` :130, :458,
+`scripts/generate-compendium-data.mjs` :121, and the files rows 186 to 192 name); the catalogue regenerated; the sitemap
+unchanged (no address moved). "a gallery-imported entry" kept, as ruled. PINS MOVED: `tests/ui/compendiumEntryCensus.base.json`,
+the three entries' names (old "Named travellers on the roads", "Import a gallery settlement", "Clear a neighbour"; new as
+above); no other pin read these lines; no ceiling moved. FLAGGED, NOT BUILT (not in the ruling): one more British
+spelling in the operations, "any neighbouring settlement" (the power's rename description in `operationRegistry.js`).
+TESTS by name, 122 files (the catalogue's readers, the Surveyor's tests, the app-voice walker): every red is a base
+red; four files red on the lane's tip before this change and not mine, TO FIX AFTERWARDS:
+`tests/components/createFirstScreen.guards.test.jsx` (12), `tests/components/surveyorInterpretApplyPanel.test.jsx` (1,
+its reproducibility line), `tests/ui/createModeAsksBeforeDiscard.test.jsx` (1), `tests/ui/wizardBackOrigin.test.jsx` (1).
+
 ## RESUME PLAN (for a successor on another account; E 2's, current at each push)
 1. `git fetch origin lane/strict-e-2026-12-16` and stand at its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the
    start file, START-STRICT-PASS, E 2's seating message (`seats/` beside COMMON-TWENTY-FIRST), and the chair's file X-7
@@ -161,6 +174,5 @@ their sources, regenerate, run the catalogue's tests by name; then the close lin
    compendium/(catalogData|bandLadders|CatalogTabs|CatalogHubs)|operationRegistry|CompendiumPanel" tests`) and
    `tests/lint/appVoice.walker.test.js`; only the reds listed above may stay red; `npm run check:tail` once; push by
    the explicit refspec; one close line to the chair.
-3. PHASE B (part 7): only on the chair's word, build part 7's rows marked "to build", merging first the merge the
-   chair names. 4. Otherwise read the chair's file for a ruling on rows 169, 170, 174 and on the stale operation's pins; build
+3. PHASE B (part 7): BUILT (above). 4. Otherwise read the chair's file for a ruling on rows 169, 170, 174 and on the stale operation's pins; build
    only what a ruling orders.
