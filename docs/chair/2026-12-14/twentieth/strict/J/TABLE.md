@@ -269,8 +269,8 @@ text at 4.5 to 1 on its ground. Every place below the floor, for CURES LOOK 2, w
 | Header, the sign-in slip, 1,440 | 12 px | 15.2 to 1 | (meets, as a label) |
 | Header, the signed-in name | steps down to 8 px (`SLIP_FLOOR` = `FS.nano`) for a long name | 15.2 to 1 | size: under 12 |
 | Account menu rows | 12 px (`FS.sm`) | INK on white | (labels; meet) |
-| Bottom bar seats, 390 | 12 px | PARCH_100 on the dark bar | (labels; meet) |
-| Footer links | 12 px | PARCH_100 on the dark strip | (labels; meet) |
+| Bottom bar seats, 390 | 12 px (14 after the fifth merge) | PARCH_100 on the dark bar | (labels; meet) |
+| Footer links | 12 px (14 after the fifth merge) | PARCH_100 on the dark strip | (labels; meet) |
 | Footer, "© 2026 SettlementForge." and "Simulated from constraints." | 12 px | PARCH_100 on the dark strip | size: sentences under 14 |
 | Footer separators "\|" | 12 px | PARCH_100 at 40 percent, about 3.4 to 1 | ink (a mark, hidden from readers) |
 | Skip link | 16 px | white on the gold `rgb(160,118,42)`, 4.10 to 1 | ink: under 4.5 |
@@ -328,3 +328,12 @@ two lines are ruled, RULED-9 RT2); row 11 (the code prints a true plural; "(s)" 
 account"; "with a free account" is the one list's 4 (c)); row 72 "not kept" (the random size is drawn and then
 refused: what the code does, so "not forged" is not proven); row 65 (a label names its thing); row 52 (the banner is
 an alert whose words are read first, and every other close of the shell is "Dismiss").
+
+## PART SIX: AFTER THE FIFTH MERGE (merged into this lane at `e2410d99`, by the chair's order of 06:17 UTC)
+
+Every control this table quotes prints as quoted after the merge, with three changes that are not this unit's: (a)
+THE PRICING MOMENTS' CARD IS MOUNTED BY NOTHING (CURES LOOK B 1, unit (24), the owner's word): rows 122 to 134 are
+unreached; their keys stay, printed by nothing, and the walker's five held rows for them stand until the chair rules
+the keys out. (b) On a phone the bar's last seat is the up arrow (CURES LOOK 1, unit (22)): "↑", hover "Back to top",
+spoken "Scroll to top", the owner's control (row 34). (c) THE WORDS' FLOOR reached the footer's links and the bar's
+seats: both now 14 px (part two's rows for them read 14).

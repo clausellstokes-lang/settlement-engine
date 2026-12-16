@@ -7,6 +7,8 @@ overrides (i) to (ix) over both. Its text stands in `docs/chair/2026-12-15/twent
 
 ## WHERE THE UNIT STANDS
 
+0. THE FIFTH MERGE (`e2410d99`) merged in by the chair's order of 06:17 UTC (`orders/ORDER-0617-STRICT-J-1.txt`), after the build's first push; clean, no collision. The table's part six says what it changed on this surface. The chair's rulings of the held rows (04:17 and 05:35 UTC) were sent by message alone and have not reached this seat at this writing: no held row is built.
+
 1. THE TABLE: `TABLE.md` beside this file: 137 rows (62 kept, 31 rewritten, 2 gone, 32 held, 9 not mine, 1 not
    built), the letters' floor measured (part two), the read's rows answered (part three), the guard (part four), the
    second pen's 24 marks answered (part five).
@@ -76,6 +78,7 @@ FAILING FILES THAT TOUCH THIS UNIT'S STRINGS OR FILES were run on the base and o
 the base pass on the build.
 
 - `tests/components/arrowHeader.test.jsx` (f) "main reserves the hang on every view but the landing".
+- `tests/components/arrowHeader.test.jsx` (g) "a five-seat bar": the fifth merge put the up arrow in the phone's bar as a sixth seat (CURES LOOK 1, unit (22)); the case counts five. The merge's, not this unit's.
 - `tests/components/createFirstScreen.guards.test.jsx`: 12 cases.
 - `tests/copy/voiceMechanics.test.js`: 2 cases (the look's sample pages, `organic/samples/look/*`, bang marks).
 
