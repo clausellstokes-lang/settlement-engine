@@ -214,6 +214,26 @@ describe('each control the ruling moves or renames', () => {
     expect(within(comments).getByRole('button', { name: 'Sign in to comment' })).toBeTruthy();
   });
 
+  test('V4: one gold blot under the settlement\'s sheet carries the box\'s first line: its words, its state, its press', async () => {
+    const blot = (c) => c.container.querySelector('.gv-make button');
+    let c = await page(SIGNED_IN, { ...FIXTURE, importable: false });
+    expect(c.container.querySelectorAll('.gv-make button').length).toBe(1);
+    expect(blot(c).textContent).toBe('Forge your own');
+    expect(blot(c).textContent).toBe(actionWords(c)[0]);
+    cleanup();
+    c = await page(SIGNED_IN);
+    expect(blot(c).textContent).toBe('Import');
+    cleanup();
+    // signed out, where the line opens the sign-in pop-up, so does the blot
+    c = await page(SIGNED_OUT);
+    expect(blot(c).textContent).toBe('Import');
+    await act(async () => { fireEvent.click(blot(c)); });
+    expect(useStore.getState().authModalOpen).toBe(true);
+    // the blot stands between the settlement's sheet and the lower sheet
+    const order = [...c.container.querySelector('.gv-body').children].map((el) => el.className || el.tagName.toLowerCase());
+    expect(order.indexOf('gv-make')).toBe(order.indexOf('gv-sheet') - 1);
+  });
+
   test('signed in, the comments offer one line to write on and "Post comment"', async () => {
     const c = await page(SIGNED_IN);
     const comments = c.container.querySelector('#gallery-comments');

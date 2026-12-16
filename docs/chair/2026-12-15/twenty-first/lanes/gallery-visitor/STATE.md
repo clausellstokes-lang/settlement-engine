@@ -175,7 +175,16 @@ nothing in. Fast track for the look; the guarantee stands whole; no word changes
   spoken; the bar's sheet allows no drawn content); the day and the count lose the left margin this lane had given them, so at
   390, on a line of their own, they begin at the facts' left edge (the row's gap parts them at the desk). The guarantee case
   reads the dots. CHOICE MADE, FOR STRIKING: 17. the dots on a Gallery visitor's bar alone; every other bar as it was.
-- V4, ONE GOLD BLOT AT THE SETTLEMENT SHEET'S FOOT (the chair's message of 01:18 UTC): NOT STARTED.
+- V3 PUSHED at `57d24740bbcc96dc3aaa2a7fdcd3740507946216`.
+- V4, ONE GOLD BLOT AT THE SETTLEMENT SHEET'S FOOT (the chair's message of 01:18 UTC): BUILT. The site's main button (`Button`
+  variant `primary`, the gold blot) carrying the box's first Actions line whole (`first` in GalleryDetail.jsx): "Forge your own",
+  "Import", "Imported" or "Import (premium)", its handler, its busy and disabled state, its hint as the title the page's button
+  had; signed out, where the line opens the sign-in pop-up, so does the blot (the same call). The line stays in the box. The
+  guarantee case holds it (words equal to the line's in each state; the signed-out press; its place). Nothing new read or shown.
+  CHOICES MADE, FOR STRIKING: 18. the blot centred, 1.5rem under the settlement's sheet, on the paper's foot band; 19. the large
+  size; 20. waiting for launch it wears the site's launch pill ("Available at launch"), as the page's own button did on the base,
+  where the box's line prints "At launch" (this also returns `tests/lint/launchPillHostWrap.walker.test.js`'s count for this file
+  to its base figure, 1).
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 

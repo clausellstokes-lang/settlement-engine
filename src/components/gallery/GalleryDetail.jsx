@@ -13,6 +13,7 @@ import { clampAliveness } from '../../lib/galleryAliveness.js';
 import { settlementCardImage } from '../../domain/display/tierStockImage.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import Button from '../primitives/Button.jsx';
+import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
 import ShareToGallery from '../ShareToGallery.jsx';
@@ -272,6 +273,17 @@ export default function GalleryDetail({
             <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit }} barVisit={barVisit} />
           </React.Suspense>
         </section>
+        {/* V4 (the chair's message of 01:18 UTC on 2026-12-16): at the foot of the settlement's sheet ONE gold ink blot, the site's
+            main button, carrying the SAME control as the box's first Actions line (`first`, above): its words, its handler, its
+            state, shown wherever that line is; signed out, where the line opens the sign-in pop-up, so does this, by the same
+            call. The line stays in the box. Waiting for launch it wears the site's own launch pill, as the page's button did. */}
+        <div className="gv-make">
+          <Button variant="primary" size="lg" onClick={first.onAction} busy={!!first.busy} disabled={!!first.disabled || !!first.busy}
+            title={typeof first.hint === 'string' ? first.hint : undefined} style={first.launch ? { flexWrap: 'wrap' } : undefined}>
+            {first.words}
+            {first.launch && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+          </Button>
+        </div>
         {/* THE LOWER SHEET (X-5 point 2 (b), point 8): after a gap of the ground, "From the maker" with the description, the tags,
             the reactions and the views, then the comments (X-5 point 2 (a)). */}
         <div className="gv-sheet">
