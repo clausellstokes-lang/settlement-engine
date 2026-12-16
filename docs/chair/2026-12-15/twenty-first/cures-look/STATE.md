@@ -343,8 +343,8 @@ touches run on the base first (a scratch worktree at `0aa137fb`).
 | (29) | War and Faith hidden behind one switch file each, `src/config/` | STOPPED (sent 03:36 UTC): `tests/security/campaignPartsReadThePage.test.jsx`, "the maker's own page (the control): ... the War tab print as today"; built, not committed |
 | (30) | the dossier's bookmark off the window's edge, a margin out of its own width | BUILT `0d31ea1a3de08219e5b3f8c377f5203ce586063e` |
 | merge | THE THIRD MERGE `eafdbfab9d96666a04d208396e4716a8e28afa3b` merged into the lane (a merge) | MADE `5ebb8e4f3` (pushed) |
-| (31) | the Account's AI model choice to the head of Data, its own Save (SECURITY-CLASS PAGE: the chair reads it whole before it joins) | BUILT (this push) |
-| held | the Account's tabs at 390 to 14 px, its chosen tab a blot, its model choice an underline field | wait for the third merge |
+| (31) | the Account's AI model choice to the head of Data, its own Save (SECURITY-CLASS PAGE: the chair reads it whole before it joins) | BUILT `e13dd0b1b8bb57e3a1c064b66e5fb45a3262a591` |
+| held | the Account's tabs at 390 to 14 px, its chosen tab a blot, its model choice an underline field | STAND (measured; nothing to build): see below |
 | (21) | the 23 reds of (12), re-aimed to the ruled floor | not begun |
 
 ## UNIT (27)
@@ -423,6 +423,17 @@ Data's import, export, take-down, deletion and consent. Seen at 1440 and 390 on 
 page wider than its window. Ran by name: the 14 files naming the Account's sections and the 4 walkers that read `components/account`: 382 of 382;
 `deepCraftKillList`, `rawColorLiteral`: the four red `deepCraftKillList`'s ceilings, their counts equal to the lane's tip before this unit (45, 51, 125, 138).
 
+## THE ACCOUNT'S THREE HELD PARTS, MEASURED AFTER THE THIRD MERGE
+
+ACCOUNT SHEET 1's sheet (`src/styles/accountSheet.css`) replaced the Account's tabs with a list of links (`.acct-nav`). MEASURED at
+1440 and 390 on the mock: every entry 15 px at both widths (the floor 14 for a pressed word: met); the chosen entry ("Profile")
+has no ground and no edge, marked by its weight (700) alone: no square stands, so no blot is owed (a chosen line of a list, as the
+dossier's box marks its own). The model choice is an underline field since unit (31). NOTHING BUILT for the three.
+THE FLOOR, RE-WALKED (the (12) walk's rule) on the Account's seven sections and the Library at 1440 and 390: under the floor only
+"Available at launch" (12 px, a state, left by name in (12)) and THE DATA SECTION'S PRIVACY BLOCK (`src/components/PrivacySettings.jsx`,
+its notes and switches' lines at 11 px, body text under the floor's 14): NOT RAISED, since order (31) holds that nothing of Data's
+consent changes; sent to the chair.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 2)
 
 1. (27) The crisis tab, chosen, is underlined as its siblings are, and its words take the siblings' ink; nothing of red remains on
@@ -444,6 +455,9 @@ page wider than its window. Ran by name: the 14 files naming the Account's secti
 
 ## TO FIX AFTERWARDS (CURES LOOK 2)
 
+0. The Data section's privacy block (`PrivacySettings.jsx`) at 11 px: under the floor, held by order (31)'s "nothing of consent
+   changes" until the chair rules.
+
 1. `tests/ui/lookChromeIndexTabs.test.jsx` (4) on three faces, `dossierPhoneFloorAllViews` (2), `dossierDeviceCeilings` (2),
    `dossierWordsHold` (1): red on the base `0aa137fb` alike, unchanged by (27).
 
@@ -460,7 +474,8 @@ page wider than its window. Ran by name: the 14 files naming the Account's secti
    bookmark's margin: BUILT; then (31) and the Account's three held parts with the
    third merge (THE CHAIR'S MESSAGE OF 03:26 UTC: pushed at `eafdbfab9d96666a04d208396e4716a8e28afa3b` on
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
-   the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6).
+   the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
+   NEXT IS (21).
 3. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
    `--no-verify`. After each push one line to the chair (session_019yED1Q88q87QZZumdG6rAK): CURES LOOK 2 UNIT <n> BUILT <sha>,
    with the count of CHOICES MADE; or CURES LOOK 2 STOP and the label. Scratch tools (a vite server in `--mode e2e`, Playwright
