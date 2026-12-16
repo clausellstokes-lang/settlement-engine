@@ -399,8 +399,177 @@ the surface's among them are the ones to cure. FIRST, this lane's own: `tests/co
   - `tests/store/personRenameHeldForms.test.js` (20 tests | 1 failed)
 
 
-THE RED CASES BY NAME (the same partial run; file > describe > case, as the runner names them; a long name is cut by no one):
-
+THE RED CASES BY NAME (the same partial run, read from the runner's lines under each red file; file > case, as the runner names them; a long name is cut by no one):
+  - tests/lint/sovereigntyLightingContract.walker.test.js > ⛔ THE EACH-FAMILY PARK DEBT ONLY SHRINKS — and the false reformat reds here
+  - tests/lint/sovereigntyLightingContract.walker.test.js > THE CENSUS IS AN ASSERTION, NOT A SENTENCE — every stated figure is executed
+  - tests/lint/testRatchet.test.js > ⚠ an OWNER-GATED row leaves the census only against a NAMED GRANT
+  - tests/lint/proseWiringCensus.walker.test.js > one table, and the join between them is total
+  - tests/lint/proseWiringCensus.walker.test.js > the tiers name the block, the field, the reading function and the COUNT
+  - tests/lint/proseWiringCensus.walker.test.js > ⭐ NOT ONE RELATION ROW JOINS TWO FIELDS A DESK READS, and that is the car's finding
+  - tests/lint/proseWiringCensus.walker.test.js > the draft over the SHIPPED endpoints and read paths, with its evidence and its debt
+  - tests/lint/proseWiringCensus.walker.test.js > ⭐ THE RECORD-SERVICE LISTS ARE THE SHIPPED ROSTER'S OWN WORDS, re-measured here
+  - tests/lint/proseWiringCensus.walker.test.js > the 'stateOrgan' column names the rows a captured town can move, and only those
+  - tests/lint/proseWiringCensus.walker.test.js > ⭐ THE DRY READ: both modes, and the one that writes is not among them
+  - tests/lint/proseWiringCensus.walker.test.js > the committed census is byte-identical to a fresh build, and the stamp is live
+  - tests/lint/proseWiringCensus.walker.test.js > the COMMITTED census carries the column, and it agrees with the module
+  - tests/data/dossierStateProseProjection.contract.test.js > is not stale against the two authored annexes
+  - tests/data/dossierStateProseProjection.contract.test.js > MUTANT: the sha interlock refuses a census taken over a composer that has since moved
+  - tests/data/dossierStateProseProjection.contract.test.js > ⭐ recomputes every pin from the leaves themselves — a pin is a measurement, not a promise
+  - tests/data/dossierStateProseProjection.contract.test.js > MUTANT: a mechanism that moves without its row moving reds naming the mechanism
+  - tests/property/espionageDormancyFence.test.js > THE DRIVEN GOLDEN: 360 settlements at this tip hash to the PRE-COUPLING corpus
+  - tests/lint/observedShapeReaders.walker.test.js > the producers ran and the corpus is not empty
+  - tests/lint/observedShapeReaders.walker.test.js > SHRINK-ONLY: no file exceeds its frozen ceiling, and no row has vanished
+  - tests/lint/observedShapeReaders.walker.test.js > THE ERASURE GUARD: no frozen row has vanished from the DETECTOR while its read still stands
+  - tests/lint/observedShapeReaders.walker.test.js > THE LIVE ESTATE INSTANCE: a freshly re-minted baseline has NO drift at all
+  - tests/lint/observedShapeReaders.walker.test.js > A1/A7: schema-7 filters narrow ordinary noise while explained writers stay banked live
+  - tests/lint/observedShapeReaders.walker.test.js > the UNREVIEWED-UI cohort is ENFORCED, banked, and exactly its measured size
+  - tests/lint/proseComposed.walker.test.js > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+  - tests/property/generatorGoldenMaster.test.js > every config produces byte-identical output to the golden master
+  - tests/domain/voices/voicePlan.test.js > a line marked, at the LINE, with a card word its house does not hold is refused there; the whole group marked, the kind's line or no liar
+  - tests/lint/tuningRegister.walker.test.js > every measured table has a declared row
+  - tests/lint/tuningRegister.walker.test.js > the measured tree matches the committed inventory exactly
+  - tests/lint/tuningRegister.walker.test.js > no file carries more bare decimals than the inventory banked
+  - tests/lint/tuningRegister.walker.test.js > no file carries more unregistered named constants than the inventory banked
+  - tests/lint/tuningRegister.walker.test.js > the six ceilings never rise
+  - tests/lint/tuningRegister.walker.test.js > units are all-or-none per table
+  - tests/domain/townCartographyCalibration.test.js > every sampled row reproduces its manifest record exactly
+  - tests/domain/townCartographyCalibration.test.js > LIVE: each tier's argmax row re-measures at ZERO stacked buildings, and matches its record
+  - tests/scripts/implementationPackets.test.js > discharges a row whose subject an authorized ruling removed, and refuses an uncited retirement
+  - tests/lint/samenessHideable.walker.test.js > TOTALITY: every pool-shaped table a draw site reads is reached by corpusPools or on the hand list
+  - tests/lint/writerReach.walker.test.js > the frozen shapesDigest EQUALS the in-process digest of corpus.shapes — two executions of one builder are one corpus by bit, not by count
+  - tests/lint/writerReach.walker.test.js > the surfaceReach grammar round-trips: parse(format(reach)) equals reach for every LIT identity
+  - tests/lint/writerReach.walker.test.js > the producers ran and the write population is not empty
+  - tests/lint/writerReach.walker.test.js > every DARK identity is REGISTERED or BANKED — the shrink-only comparison is clean
+  - tests/lint/writerReach.walker.test.js > the banked cohort is exact — a member now LIT or no longer written is stale, never silently spent
+  - tests/lint/writerReach.walker.test.js > THE MUTANT REDS: a synthetic written key on a judged shape with no reader is DARK, unregistered, ceiling 0
+  - tests/lint/writerReach.walker.test.js > THE SWAP MUTANT: a new dark identity at constant count reds with its identity named
+  - tests/lint/writerReach.walker.test.js > THE GROWTH LAW IS EXECUTED: a live-derived register is green and ONE planted dark identity reds
+  - tests/lint/writerReach.walker.test.js > the lit arm changes no draw: the walker corpus is byte-identical beside the lit one, and the dials are passed on the arm’s own configs
+  - tests/domain/worldFactRederive.test.js > A7 — THE GOLDENS CANNOT SEE ANY OF IT: both fixtures are byte-identical and a no-layer re-derivation is still the committed golden
+  - tests/generators/generationForkCensus.test.js > A1 — the instrument reaches the generator graph: mints split 4 direct / 106 via fork, no golden moves, 493 draws unpinned and 0 pinned
+  - tests/generators/generationForkCensus.test.js > A4 — both landing triples re-executed: the six varies rows, the sixteen disagreements, and zero differing landing paths
+  - tests/lint/proseNumerics.test.js > path + line + category + snippet debt exactly matches the committed baseline
+  - tests/lint/proseNumerics.test.js > a regenerated exact baseline cannot make an executed +1 leak green
+  - tests/build/generationWorkerLazy.test.js > the generation worker bundle stays under its measured ceiling (monotone-down; WORKER_BUNDLE_CEILING_BYTES)
+  - tests/components/dossierPhoneFloorAllViews.test.jsx > every line in every tab clears its floor (prose 14px, chrome 12px) at phone width
+  - tests/components/dossierPhoneFloorAllViews.test.jsx > desktop is untouched — the SAME walk, pinned to DESKTOP_BASELINE
+  - tests/copy/voiceMechanics.test.js > per-file JSX debt exactly matches the baseline (grew ⇒ rewrite; fell ⇒ bank the win)
+  - tests/copy/voiceMechanics.test.js > total JSX debt never grows past its committed budget
+  - tests/components/phoneChromeFloor.census.test.js > the walk is live: it derived routes, parsed their trees, and found sub-floor sizes to judge
+  - tests/components/phoneChromeFloor.census.test.js > each surface matches its registry row, and an owned surface may only shrink
+  - tests/components/phoneChromeFloor.census.test.js > every written ruling is registered, with its reason and its count
+  - tests/components/phoneChromeFloor.census.test.js > no line the rendered walk would call PROSE sits on the chrome helper
+  - tests/property/dossierProseManifest.test.js > ⭐⭐ THE DRIFT CORPUS CARRIES FOUR SEEDS, and the tally is derived rather than described
+  - tests/property/dossierProseManifest.test.js > ⭐ THE DRIFT ARM: no row added, no row removed, no row moved
+  - tests/property/dossierProseManifest.test.js > ⭐ THE MIXED-POOL AUDIENCE ARM: the two faces differ only where a pool is mixed
+  - tests/lint/negativeAssertionAnchor.walker.test.js > no NEW un-anchored negative assertion anywhere in the test corpus
+  - tests/lint/proseFamilyContract.walker.test.js > A1 reconstructs the exact four-family AO-0 corpus twice from one build
+  - tests/lint/proseFamilyContract.walker.test.js > A3 freezes all 58 identities counts bytes digest and movement polarities
+  - tests/lint/proseFamilyContract.walker.test.js > A5 closes twelve pulse-history records and pins overlapping headline aliases
+  - tests/property/editCorpusRatchet.test.js > A3 no merged object mixes a taken leaf with a settled leaf outside a declared consistency group
+  - tests/property/editCorpusRatchet.test.js > A4 the town keeps its invariants, the layer channel escalates nothing, and the config channel is named
+  - tests/property/editCorpusRatchet.test.js > A7 the honesty figures are re-measured and the ride-along has its first population in the chain
+  - tests/property/editCorpusRatchet.test.js > A8 the family declared instruments hold at this seam
+  - tests/lint/presumedThings.walker.test.js > ⛔ every source literal that names a thing declares it, or has its row
+  - tests/lint/presumedThings.walker.test.js > ⛔ no stale row: a cured line leaves the register in its own commit
+  - tests/lint/presumedThings.walker.test.js > ⛔ no strip without its row: a new unwrap of a pool, in a shape the ban names, is red (draw it through a door)
+  - tests/lint/presumedThings.walker.test.js > ⛔ no stale strip row, and every row names one of the two reasons (or a ruled after-base reason of the register)
+  - tests/lint/domainAnyCastBaseline.test.js > no file exceeds its baseline (new files get 0) — fix the types, do not widen
+  - tests/lint/domainAnyCastBaseline.test.js > baseline exactly matches the tree (airtight against any drift mode)
+  - tests/lint/domainAnyCastBaseline.test.js > ⛔ no UNDECLARED file exceeds its baseline (the ledger is the only widening path)
+  - tests/lint/domainAnyCastBaseline.test.js > ⛔ every LIVE declared row is refused against the LIVE register
+  - tests/generators/hookThemeDraws.test.js > pin:no-hook-is-lost — the count the DM sees is byte-for-byte what it was
+  - tests/domain/editWorldFactResources.test.js > A2 — THE NO-EDIT PATH IS UNMOVED: a dormant re-derivation is byte-identical to the PRE-CHANGE step's own output
+  - tests/domain/editWorldFactResources.test.js > A6 — THE MARK IS NOT THE ECHO: the step's own resolved write-back, handed back in as a generation input, resolves exactly as before
+  - tests/domain/mergeLadderHeldKeys.test.js > A2 · the escalation census by channel: the layer channel is silent and the config channel EXHAUSTS
+  - tests/domain/mergeLadderHeldKeys.test.js > A3 · the mirror: the two counted rows equal the merged record, and no other character moves
+  - tests/domain/mergeLadderHeldKeys.test.js > A5 · THE PROMISE: the repairs sub-path is never read and never written by the restatement
+  - tests/domain/mergeLadderHeldKeys.test.js > A6 · where no rung fires the merged record IS the post-pass pipeline, byte for byte
+  - tests/generators/faultsNeed.test.js > the towns: v1 refused and v6 admitted where the list holds a need; the same facts with the list empty, v1 and not v6
+  - tests/lint/chartProportionCensus.walker.test.js > ARM 1b — the census is non-trivial and every row is well-formed
+  - tests/lint/chartProportionCensus.walker.test.js > ARM 4 — a derived run comes through a leaf that reads the figure’s own field
+  - tests/lib/instantWorld/mundaneRealmAcceptance.test.js > the recorded census figures are the ones the harness actually produces
+  - tests/property/dmLayerGoldenIsolation.test.js > A7 — THE ISOLATION PROPERTY: a dormant layer is the committed golden on EVERY corpus row, and a one-root layer moves that root
+  - tests/docs/enforcement-claims.test.js > every completeness claim carries an @enforced-by tag with ≥1 target
+  - tests/docs/enforcement-claims.test.js > the banked naked-claim debt is frozen PER CLAIM — a seventh cannot hide inside it
+  - tests/lint/siteCoherenceRatchet.test.js > C1 — the live row set equals the frozen baseline in both directions
+  - tests/domain/settlementQuickGuide.test.js > names the seat of government in place of "the hall" when the roster has a seat building (X-43, the owner 2026-11-02)
+  - tests/domain/faultsBirth.test.js > FR21 (3): on a river the fishing grounds a landing proves give fish and no salt; on the sea they give salt
+  - tests/joins/crisisTripleSync.test.js > the twin actions are referenced only by their definitions and the directive consumer
+  - tests/components/crisisStoppedRows.test.jsx > S5, the keep pairs: a row whose house the input reaches prints unmarked, and a town with no such gap prints no line of it
+  - tests/components/crisisStoppedRows.test.jsx > S8, the houses added: each takes its crisis's mark in a census town under that crisis
+  - tests/docs/deployRunbookFreshness.test.js > names the current migration head file
+  - tests/architecture/powerKindNameReads.test.js > every file that reads a power's name by a regex or a name table is listed, at its count
+  - tests/generators/bar8Scenes.test.js > bar0-metropolis-calm-rand-29: a prosperous metropolis whose food band is pressured
+  - tests/components/createFirstScreen.guards.test.jsx > a visitor: the hero's station and its action, and the three "Visit <name>" (five: the trailing "Sign in" is cut)
+  - tests/components/createFirstScreen.guards.test.jsx > anon: "Visit Cnocby" forks that sample's identity, configuration and seed, then navigates
+  - tests/components/createFirstScreen.guards.test.jsx > anon: "Visit Mossgate" forks that sample's identity, configuration and seed, then navigates
+  - tests/components/createFirstScreen.guards.test.jsx > anon: "Visit Black Crag" forks that sample's identity, configuration and seed, then navigates
+  - tests/components/createFirstScreen.guards.test.jsx > free: "Visit Cnocby" forks that sample's identity, configuration and seed, then navigates
+  - tests/components/createFirstScreen.guards.test.jsx > free: "Visit Mossgate" forks that sample's identity, configuration and seed, then navigates
+  - tests/components/createFirstScreen.guards.test.jsx > free: "Visit Black Crag" forks that sample's identity, configuration and seed, then navigates
+  - tests/components/createFirstScreen.guards.test.jsx > a refusal (no town made) never navigates
+  - tests/components/createFirstScreen.guards.test.jsx > a throw never navigates
+  - tests/components/createFirstScreen.guards.test.jsx > idle
+  - tests/components/createFirstScreen.guards.test.jsx > with a refusal raised on this surface
+  - tests/components/createFirstScreen.guards.test.jsx > the product's own table lists 'first' by its pages, on the outline 'create' at the working width, and not 'settlement'
+  - tests/components/createFormFrame.test.jsx > Disclosure without 'sheet' is today's, byte for byte
+  - tests/generators/bar4ScenePresumption.test.js > REACHABLE (MU1): every twin of the trades at work prints where its original is drawn and the town's state refuses it
+  - tests/generators/pipelinePinnedMode.test.js > A1 — the null change: no pins and pins {} leave the golden corpus byte-identical
+  - tests/generators/pipelinePinnedMode.test.js > A2 — the lift moves nothing: the golden corpus, the draw count and the one-stream shape
+  - tests/generators/pipelinePinnedMode.test.js > A5 — EM-R1b: a supplied transient chooser is still handed back, and the unpinned path is inert
+  - tests/generators/tailNarrativeRows.test.js > the founder and the Origin row agree; the founder that could not be is gone or its row moved (every row)
+  - tests/architecture/layerBoundaries.test.js > dependency-cycle set equals the checked-in baseline (shrink-only)
+  - tests/generators/powerEconomyFreshness.test.js > A4 — the golden is unmoved by construction, and a held bag does move it
+  - tests/generators/powerEconomyFreshness.test.js > A5 — no new stream, no new draw, and the later mint disappears
+  - tests/components/handlerNotCrossed.test.jsx > Uaxachuitz, the view: neither leader handles the other's agents; The Black Circle keeps its "led by"; own people still handle
+  - tests/components/handlerNotCrossed.test.jsx > Uaxachuitz, the owner's page: no crossed "handled by"; the front reads whole
+  - tests/design/organicHousesTowns.test.jsx > each tab and twin prints from each frozen state what it prints from a fresh birth of the same seed
+  - tests/design/organicHousesTowns.test.jsx > field by field, for every field the stored players' state keeps
+  - tests/design/organicSamples.test.js > each committed fixture is byte-identical to a fresh SSR render (drift guard)
+  - tests/pdf/restoredSubsections.test.js > every backed house prints its powers, keyed by the display name the chapter prints
+  - tests/generators/bar8People.test.js > THE POSITIVE: the line is still dealt where the power holds four (r2r-hamlet-8)
+  - tests/design/organicPeopleTowns.test.jsx > each tab and twin prints from each frozen state what it prints from a fresh birth of the same seed
+  - tests/design/organicPeopleTowns.test.jsx > field by field, for every field the stored players' state keeps
+  - tests/generators/bar4RecordHouseInput.test.js > the detector reads zero in every census town where it fired at c4ac1ef84a
+  - tests/generators/bar4RecordHouseInput.test.js > KEEP: the gap line the record now asks for prints, and the mark has its line
+  - tests/components/arrowHeader.test.jsx > phone: the compact arrow, no painted nav, a five-seat bar, and 44 px home and plate targets
+  - tests/components/publicChromeFloor.census.test.js > the walk is live: every roster file exists, parsed, and gave the walk work
+  - tests/components/publicChromeFloor.census.test.js > the roster baselines are exact in both directions
+  - tests/components/publicChromeFloor.census.test.js > DESKTOP IS UNTOUCHED: both helpers are the identity above the breakpoint
+  - tests/lint/proseDrawnAnchors.walker.test.js > no NEW file carries a literal state-prose anchor, and no frozen row grows
+  - tests/lint/contractTestAntiVacuity.walker.test.js > Rule 2 — no exhaustive claim is backed by a local literal in a non-deriving file
+  - tests/lint/seedLoopTotality.walker.test.js > no NEW bare seed loop anywhere in the test corpus
+  - tests/build/engineBundleReplay.test.js > every golden-corpus config: the committed bundle's settlement JSON equals the in-process pipeline's, byte for byte
+  - tests/build/engineBundleReplay.test.js > the espionage fence's 360-settlement driven corpus: bundle equals in-process byte for byte, and its hash meets the fence constant (known-stale rule)
+  - tests/build/engineBundleReplay.test.js > the engine-generate birth: for the three service cases, the bundle's stamped birth equals the in-process birth under the STORE's runtime
+  - tests/generators/pipelinePinnedChoosers.test.js > A1 — the null change: an unpinned run and pins {} leave the golden corpus byte-identical
+  - tests/generators/pipelinePinnedChoosers.test.js > A6 — the pin bag is never written through, and the uncloned control keeps that honest
+  - tests/generators/x46NpcBand.test.js > sixty seeds (ten a tier) generate byte-identically to the dark digests captured at the window tip (2026-11-04)
+  - tests/generators/institutionBudgetPromise.test.js > every one of sixty seeds is byte-identical with the density factor forced to 1.0
+  - tests/lint/factLayers.walker.test.js > READERS: every file reads exactly its banked LINES (by content, each with its reason), and no file reads outside the register
+  - tests/generators/rosterFinalUnderHeldRoster.test.js > A1 — inert with no pins: the golden corpus and the coherence tail are byte-unmoved
+  - tests/joins/supplyGoods.test.js > no file under src imports the table but src/data/supplyRecipes.js and files under src/domain/supply/
+  - tests/lint/proseCorpusBytes.test.js > RAW is EXACT: above fails, below demands the row be lowered
+  - tests/lint/proseCorpusBytes.test.js > GZIP sits inside the 1 % band around its committed figure
+  - tests/generators/nameHeldThroughAssembly.test.js > A1 — EM-R4: inert with no pins: the golden corpus and an empty bag leave every byte where it was
+  - tests/lint/styleShorthandLonghand.walker.test.js > the walk is live: it parsed the tree and found co-occurrences to judge
+  - tests/store/personRenameHeldForms.test.js > C dp-hamlet-8: a person renamed "Petrov" (another man's later mention), then renamed again: Vasili Petrov's later mention never moves
+  - tests/domain/display/tensionCause.test.js > each is reborn with payCut on the owner record, and its crime_wave sentence is the same on plain toPublicSafe
+  - tests/components/primitives/editorHalo.test.jsx > A1 the desktop popup is byte-identical to its pre-change capture when the prop is absent
+  - tests/components/primitives/editorHalo.test.jsx > A2a the phone sheet is byte-identical for the gallery consumer, closed and opened, when the prop is absent
+  - tests/components/primitives/editorHalo.test.jsx > A2b the phone sheet is byte-identical for the library consumer, closed and opened, when the prop is absent
+  - tests/domain/recordMerge.test.js > A3 · absent is a value, and nothing is merged by position
+  - tests/domain/recordMerge.test.js > A4 · keyed by the declared key: a permuted collection joins by name and the order arm is counted
+  - tests/generators/people/goalSentencesOnceInTown.test.js > (p) hamlet: every sentence printed twice is held by an 'exhausted' card, and the count is at most 0
+  - tests/generators/people/goalSentencesOnceInTown.test.js > (p) village: every sentence printed twice is held by an 'exhausted' card, and the count is at most 0
+  - tests/generators/people/goalSentencesOnceInTown.test.js > (p) town: every sentence printed twice is held by an 'exhausted' card, and the count is at most 0
+  - tests/generators/people/goalSentencesOnceInTown.test.js > (p) city: every sentence printed twice is held by an 'exhausted' card, and the count is at most 1
+  - tests/generators/people/goalSentencesOnceInTown.test.js > (p) metropolis: every sentence printed twice is held by an 'exhausted' card, and the count is at most 2
+  - tests/generators/people/goalSentencesOnceInTown.test.js > (u) over the six sizes: read on at least 264 of the 300 towns, at most 20 set aside on a withholding land, and exactly 18 by D-4's pass
+  - tests/generators/people/goalSentencesOnceInTown.test.js > (u) D-4's set-aside bites (the U-ARM ruling's planted cases, on the towns just born)
+  - tests/property/heraldKnowledgeDeskGolden.test.js > THE REFILE MOVES NO CONTENT BYTE, AND EXACTLY THE DECLARED ITEMS CHANGE DESK
+  - tests/domain/crisisRenameCascade.test.js > the criminal service label is NOT a handle: where it names a house, its own institution is a different house
 
 ## UNIT 7: THE SECOND MERGE'S OWN LIST. BUILT (nothing to change) (CURES REDS 2)
 
