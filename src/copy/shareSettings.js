@@ -45,6 +45,7 @@ export const SHARE_SETTINGS = Object.freeze({
   saveFailed: 'Could not save. Try again.',
   linkFailed: 'Could not make the private link. Try again.',
   stopFailed: 'Could not stop sharing. Try again.',
+  newLinkFailed: 'Could not make a new link. Try again.',
   summaryTooLong: 'The summary is over 160 characters.',
   descriptionTooLong: 'The description is over 4,000 characters.',
 });

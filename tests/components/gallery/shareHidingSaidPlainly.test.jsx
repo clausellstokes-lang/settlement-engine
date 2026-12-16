@@ -61,7 +61,7 @@ describe('the dossier\'s share screen: Curate for visitors', () => {
       settlement={town} galleryTags={['town']} galleryMemberOverrides={writeShareVeil({}, [])} />);
     // SHARE MODEL, S2 (b): a Public share draws "Hidden from readers" at once ("Manage gallery" is gone).
     fireEvent.click(screen.getByRole('button', { name: /^choose what’s hidden$/i }));
-    const region = screen.getByRole('region', { name: 'Curate for visitors' });
+    const region = screen.getByRole('region', { name: 'Choose what’s hidden' });
     expect(timesPrinted()).toBe(1);
     const holder = [...region.querySelectorAll('p, span, div')].find((el) => el.textContent === SENTENCE);
     expect(holder, 'the sentence is its own plain text, inside the curate screen').toBeTruthy();

@@ -55,7 +55,7 @@ describe('the place where a DM shares a dossier to the Gallery says the page is 
     // SHARE MODEL, the words (row 10, ruled at 13:18 UTC on 2026-12-16): the first sentence gone, the second shortened.
     expect(text).toContain('Your email stays private.');
     expect(text).not.toContain('Public dossiers appear in the gallery.');
-    expect(text).toContain('publicly visible on the gallery page');
+    expect(text).toContain('publicly visible on the Gallery page');
   });
 
   test('not yet canon: the dialog says the dossier is shared publicly', () => {

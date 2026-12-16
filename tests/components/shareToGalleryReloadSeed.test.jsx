@@ -275,7 +275,7 @@ describe('ShareToGallery — Export to gallery, then Manage gallery (W2-VEIL-B)'
     expect(manage.textContent).toContain("Thieves' guild chapter: hidden whole (by default)");
     const before = Number(/Hidden from readers \((\d+)\)/.exec(manage.textContent)[1]);
     fireEvent.click(screen.getByRole('button', { name: /^choose what’s hidden$/i }));
-    const curate = screen.getByRole('region', { name: 'Curate for visitors' });
+    const curate = screen.getByRole('region', { name: 'Choose what’s hidden' });
     expect(curate.textContent).toContain(`${before} items hidden`);
     const eye = screen.getByRole('button', { name: 'Show The Plot Hooks tab' });
     expect(eye.getAttribute('data-affordance-slot')).toBe('eye');

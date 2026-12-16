@@ -26,6 +26,12 @@ Seated 2026-12-16 by the twenty-first chair (security class). Base `828f17825372
   written with the details. Red first: `shareSettingsPanel` and `gallerySummaryPatch`, 10 red of 17 on the base; two plants
   (the old remove path in Stop sharing; the Description cut at 4,000), each red on its case, taken out, sha256 equal.
   Every share test by name: 140 of 140. No new red by name in the wider set against the base.
+- ACCEPTED BY THE CHAIR: the words (13:45 UTC) and the panel (14:05 UTC), choices 1 to 16 accepted. THE CHAIR'S CORRECTION
+  (13:45 and 14:05), BUILT in the commit after `c1dd4f03`: "on the Gallery page" in row 10's kept sentence; CurateMode's
+  heading "Choose what’s hidden" and its rows "Hidden from readers, by default / by you"; "Could not make a new link. Try
+  again."; "At the 4,000-character limit. Trimmed to fit."; row 21 under Private link ends "DM-private content is removed."
+  with no "unless..."; row 18 under Public with Reveal DM-private content on ends "Readers see the narrated prose."
+  Pins with controls in `shareSettingsPanel`; a plant of both held lines red on both, taken out, sha256 equal.
 - Reds of the base tree, measured at `7616e702` in a scratch worktree and unchanged by this lane (not this seat's):
   `phoneChromeFloor.census` (3), `wordsBuildC.pins` (RULED-4 DS4, `CampaignImportPanel.jsx`), `galleryPage` (2),
   `voiceMechanics` (2), `errorCopyBaseline` (2, the same two files), `oneList.walker`, `presumedThings.walker` (4),
@@ -172,8 +178,9 @@ SHARE MODEL 2 CLOSED at its context line (COMMON point 11) after S2 (a) and (b).
    session alone. `npm ci`; then run by name `shareSettingsPanel`, `shareSettingsWords`, `gallerySummaryPatch`,
    `partyLinkShareDialog`, `shareToGalleryReloadSeed`, `shareToGalleryHeldCopy` (all green at this tip). The base's reds are
    listed above under SHARE MODEL 2; a red not in that list is yours to explain before you build.
-2. OPEN WITH THE CHAIR at this close: its reading of the words commit `d53dc31412f4` and of the panel `9efff2d5b7c7`; its word
-   on choice 7 (four lines not in the table) and on the choices 1 to 16 above. A ruling there is built before (c).
+2. The words, the panel and the chair's correction are accepted and built. The chair's order (14:05 UTC): (c), (d), (e), (f)
+   in that order, each pushed with this plan current; (f), the private-link page: send its sha at once and build nothing past
+   it until the chair has read it. Do not touch `HowToUse.jsx` (STRICT I 1 holds the Guide's "Manage gallery").
 3. S2, what remains, IN THIS ORDER, each its own commit, pushed by the explicit refspec with this plan current:
    (c) THE LOOK (the chair's message of 09:56 UTC point 3, as SHARE MODEL 1 recorded it): the panel on paper of its own, no
        word on the painting; every field an underline; the chosen option marked by the black blot as Create marks its chosen

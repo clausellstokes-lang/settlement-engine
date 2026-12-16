@@ -172,7 +172,7 @@ async function curateDoneAfterTick({ savedShareDm, held, tick }) {
   const box = screen.getByRole('checkbox', { name: /reveal dm-private content/i });
   if (tick !== undefined && box.checked !== tick) fireEvent.click(box);
   fireEvent.click(screen.getByRole('button', { name: /^choose what’s hidden$/i }));
-  const region = await screen.findByRole('region', { name: /curate for visitors/i });
+  const region = await screen.findByRole('region', { name: /choose what’s hidden/i });
   fireEvent.click(within(region).getByRole('button', { name: /^done$/i }));
   await waitFor(() => expect(galleryRef.updateCalls).toHaveLength(1));
   return galleryRef.updateCalls[0].metadata;

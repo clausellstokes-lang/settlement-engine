@@ -1,5 +1,5 @@
 /**
- * CurateMode.jsx — "Curate for visitors" (RULINGS-CROSS X-21 (e), X-21b, X-21e; W2-VEIL-B).
+ * CurateMode.jsx — "Choose what’s hidden" (RULINGS-CROSS X-21 (e), X-21b, X-21e; W2-VEIL-B).
  *
  * The dossier redrawn as a visitor sees it, section by section in the dossier's tab order:
  * each section's groupings, its field-class master switches ("Secrets: hidden for
@@ -27,7 +27,7 @@ import { t } from '../../copy/index.js';
 
 /** The words an eye's state reads as. */
 function stateWords(hidden, defaultHidden) {
-  if (hidden) return defaultHidden ? 'Hidden from visitors, by default' : 'Hidden from visitors, by you';
+  if (hidden) return defaultHidden ? 'Hidden from readers, by default' : 'Hidden from readers, by you';
   return defaultHidden ? 'Shown, by you' : '';
 }
 
@@ -133,12 +133,12 @@ export default function CurateMode({ payload, deltas, onDone, onCancel }) {
   const toggle = (address) => setDraft(d => toggleVeilDelta(d, address, model.defaults));
 
   return (
-    <div role="region" aria-label="Curate for visitors" style={{
+    <div role="region" aria-label="Choose what’s hidden" style={{
       width: '100%', display: 'grid', gap: SP.sm, padding: SP.sm,
       border: `1px solid ${BORDER2}`, background: CARD_ALT, marginTop: SP.xs,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-        <strong style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.sm, mobile) }}>Curate for visitors</strong>
+        <strong style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.sm, mobile) }}>Choose what’s hidden</strong>
         <span aria-live="polite" style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
           {model.count === 1 ? '1 item hidden' : `${model.count} items hidden`}
         </span>

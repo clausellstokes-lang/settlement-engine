@@ -27,7 +27,7 @@ vi.mock('../../src/lib/gallery.js', () => Object.assign(gallery, {
   stopSharingSettlement: vi.fn(async () => {}),
 }));
 
-afterEach(() => { cleanup(); vi.clearAllMocks(); });
+afterEach(() => { cleanup(); vi.clearAllMocks(); storeState.savedSettlements = []; });
 
 const SETTLEMENT = { name: 'Saltmoor', tier: 'town', npcs: [] };
 const CANON = { phase: 'canon', eventLog: [], locks: {} };
@@ -127,5 +127,58 @@ describe('each way by its own write, never the old remove path', () => {
     choose('Public');
     fireEvent.click(applyButton('Share'));
     expect(await screen.findByRole('alert')).toHaveProperty('textContent', ' The summary is over 160 characters.');
+  });
+});
+
+describe('the narrated lines say only what is true (the chair, 14:05 UTC)', () => {
+  const ROW21_PUBLIC = 'Readers see your narrated prose; DM-private content is removed unless you enable the option below.';
+  const ROW21_LINK = 'Readers see your narrated prose; DM-private content is removed.';
+  const ROW18 = 'The page will show your AI-narrated dossier. Readers see the narrated prose; DM-private content (secrets, hooks, notes) is still removed.';
+  const ROW18_DM = 'The page will show your AI-narrated dossier. Readers see the narrated prose.';
+  const narrated = async (props) => {
+    storeState.savedSettlements = [{ id: 's1', aiData: { aiSettlement: { name: 'Saltmoor' } } }];
+    return mount({ galleryShareNarrated: true, ...props });
+  };
+  const text = () => document.body.textContent.replace(/\s+/g, ' ');
+
+  test('row 21: under Public it points to the option below; under Private link it does not (control: Public)', async () => {
+    await narrated({ isPublic: false, unlistedSlug: 'u'.repeat(42) });
+    expect(text()).toContain(ROW21_LINK);
+    expect(text()).not.toContain('unless you enable the option below');
+    choose('Public');
+    expect(text()).toContain(ROW21_PUBLIC);
+  });
+
+  test('row 18: with Reveal DM-private content on under Public, the removal clause goes (control: off, and Private link)', async () => {
+    await narrated({ isPublic: true, publicSlug: 'saltmoor', galleryShareDm: false });
+    expect(text()).toContain(ROW18);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Reveal DM-private content' }));
+    expect(text()).toContain(ROW18_DM);
+    expect(text()).not.toContain('(secrets, hooks, notes) is still removed');
+    choose('Private link');
+    expect(text()).toContain(ROW18);
+  });
+});
+
+describe('the five words of the chair\'s 13:45 message', () => {
+  test('the Gallery page; the rotate error; the curate heading and rows; the editor\'s limit line', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = (f) => readFileSync(`${process.cwd()}/${f}`, 'utf8');
+    expect(src('src/components/ShareToGallery.jsx')).toContain('is publicly visible on the Gallery page.');
+    expect(src('src/components/ShareToGallery.jsx')).not.toContain('on the gallery page');
+    const { SHARE_SETTINGS } = await import('../../src/copy/shareSettings.js');
+    expect(SHARE_SETTINGS.newLinkFailed).toBe('Could not make a new link. Try again.');
+    const curate = src('src/components/gallery/CurateMode.jsx');
+    expect(curate).toContain('>Choose what’s hidden</strong>');
+    expect(curate).toContain("'Hidden from readers, by default' : 'Hidden from readers, by you'");
+    expect(curate).not.toContain('Curate for visitors<');
+    expect(src('src/components/GalleryDescriptionEditor.jsx')).toContain("At the {maxLength.toLocaleString('en-US')}-character limit. Trimmed to fit.");
+  });
+
+  test('a failed new link reads as the page\'s own line', async () => {
+    gallery.rotateSettlementUnlistedSlug.mockRejectedValueOnce(new Error('boom'));
+    await mount({ isPublic: false, unlistedSlug: 'u'.repeat(42) });
+    fireEvent.click(screen.getByRole('button', { name: /^new link$/i }));
+    expect((await screen.findByRole('alert')).textContent).toContain('Could not make a new link. Try again.');
   });
 });
