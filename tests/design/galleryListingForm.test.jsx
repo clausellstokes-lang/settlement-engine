@@ -34,7 +34,7 @@ const rules = (css, sel) => {
 const FULL = {
   slug: 'dunham', name: 'Dunham', tier: 'town', terrain: 'riverside', population: 141, netVotes: 3,
   description: '<p>A market town on the ford.</p>', curated: true, aliveness: 62,
-  governmentType: 'council', tags: ['trade'], reactions: { finely_wrought: 2 },
+  governmentType: 'council', tags: ['trade'], reactions: { finely_wrought: 3 },
 };
 const card = (item) => render(
   <ul className="sg"><GalleryListCard item={item} onOpen={() => {}} onVote={() => {}} voting={false} /></ul>,
@@ -82,10 +82,12 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
     expect(rules(PAGE, '.sg .gx-desc')).toMatch(/line-height: 1\.5/);
   });
 
-  it('(6) under the prose, the marks, the tags and the reactions, each parted by " · ", in the quiet ink at 14 px', () => {
+  // RE-AIMED (GALLERY VISITOR 1, unit (48), "Readers say"; the owner's word of 2026-12-16): was "the reactions" line "Well made 2"
+  // (the fixture's 2 picks); now ONE line naming the phrase most readers picked, in the site's quotation marks, no count, from 3.
+  it('(6) under the prose, the marks, the tags and "Readers say", each parted by " · ", in the quiet ink at 14 px', () => {
     const { container } = card(FULL);
     const lines = [...container.querySelectorAll('.gx-desc ~ p.gx-line')].map((p) => p.textContent);
-    expect(lines).toEqual(['Curated · Living world 62', 'council · trade', 'Well made 2']);
+    expect(lines).toEqual(['Curated · Living world 62', 'council · trade', 'Readers say \u201CWell made\u201D']);
     expect(rules(PAGE, '.sg .gx-line')).toMatch(/font-size: 14px/);
     expect(rules(PAGE, '.sg .gx-line')).toMatch(/color: var\(--oc-ink-secondary\)/);
   });
@@ -107,6 +109,15 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
 
   it('(8) the list: rows parted wider than columns, by the kit\'s steps', () => {
     expect(rules(PAGE, '.sg .gx-results .sg-cards')).toMatch(/gap: var\(--space-8\) var\(--space-7\)/);
+  });
+
+  it('(48) "Readers say": no line below three picks; a tie goes to the phrase first in the vocabulary; no count', () => {
+    const say = (reactions) => [...card({ ...FULL, reactions }).container.querySelectorAll('p.gx-line')].map((p) => p.textContent).filter((t) => t.startsWith('Readers say'));
+    expect(say({ finely_wrought: 2, map_speaks: 2 })).toEqual([]);
+    cleanup();
+    expect(say({ map_speaks: 4, finely_wrought: 4, worth_walking: 1 })).toEqual(['Readers say \u201CWell made\u201D']);
+    cleanup();
+    expect(say({ true_to_life: 9 })).toEqual(['Readers say \u201CBelievable\u201D']);
   });
 
   it('a listing with no description, tags, marks or reactions draws no empty line', () => {

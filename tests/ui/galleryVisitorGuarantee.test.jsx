@@ -247,6 +247,17 @@ describe('each control the ruling moves or renames', () => {
     expect(useStore.getState().authModalOpen).toBe(true);
   });
 
+  test('(48) "Readers say" stands above the comments; the row of six phrases under "From the maker" is gone', async () => {
+    const c = await page(SIGNED_OUT);
+    const sheet = c.container.querySelector('.gv-sheet');
+    const readers = sheet.querySelector('.gv-readers');
+    expect(readers.querySelector('h2').textContent).toBe('Readers say');
+    expect(readers.nextElementSibling.id).toBe('gallery-comments');
+    expect(readers.querySelector('.gv-readers__line').textContent).toBe('No picks yet.');
+    expect(within(sheet).queryByRole('button', { name: /^React: / })).toBeNull();
+    expect(within(readers).getByRole('button', { name: 'Sign in to add yours' })).toBeTruthy();
+  });
+
   test('signed in, the comments offer one line to write on and "Post comment"', async () => {
     const c = await page(SIGNED_IN);
     const comments = c.container.querySelector('#gallery-comments');

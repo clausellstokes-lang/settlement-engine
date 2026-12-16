@@ -363,6 +363,45 @@ keeping its own copy) and of about 05:21 UTC ("Also remove the forge your own in
   padding and is read only by pages off the dossier's sheet (styles/siteWash.css); this page stands on the dossier's sheet, sets
   no room of its own, and takes main's padding (82 px), the same figure the variable holds. Nothing to change.
 
+## (48) READERS SAY (the chair's message of 06:36 UTC on 2026-12-16; the owner's words of about 06:00 and 06:24 UTC)
+
+BUILT, SECURITY CLASS BY GUARANTEE. THE MIGRATION: `supabase/migrations/219_gallery_reaction_one_pick.sql`, NEVER APPLIED (no
+hosted database touched, no `supabase` command run; the owner applies it before the deploy):
+- each account's NEWEST row on a settlement kept and the rest removed (ties on one instant by the phrase's key); the table's key
+  becomes (settlement_id, user_id), one pick per account per settlement;
+- `toggle_gallery_reaction(uuid, text)` restated with the same signature, return shape and grants (revoked from public, granted to
+  authenticated), every check it held (sign-in; active account ahead of the shared velocity counter; the bounded vocabulary; 120 an
+  hour under the reactions' own key; the public wall) and one more: the settlement's maker refused. A pick sets the one row; another
+  phrase moves it; one's own pick pressed again takes it off. `get_gallery_reaction_state` and the tiles' reader not changed: their
+  shapes stand, they count picks. 213 PART 2 stands (no end-user write rule). The velocity refusal's words lose 145's long dash ("You
+  are reacting too quickly. Please slow down and try again shortly."): no long dash in a pushed file.
+- `@rollback:` in its head.
+THE SECURITY CASES, FOR THE CHAIR'S SIGNATURE (tests/security, old beside new): NEW FILE `tests/security/galleryReactionPick.pglite.test.js`
+(old: none; new: 17 cases over the real SQL of 145, 125 and the whole of 219: the removal keeps the newest; one row per account,
+even against a direct insert; a pick, a move, a take-off; counts are readers; THE MAKER REFUSED; signed-out refused; banned refused
+ahead of the counter; the vocabulary's wall and CHECK; the public wall; 120 an hour; the state's shape; the migration's text: same
+signature and grants, no end-user rule, the state read and the tiles' reader untouched). No existing file under `tests/security`
+changed. RED FIRST: with 219 absent its presence case red, the rest skipped; GREEN with it, 17 of 17. PLANT: the maker's check taken
+out of the toggle: the maker's case red; put back, the file's sha256 equal. THE CHAIN WITH 219: `migrationSequenceAll`,
+`hostedDefaultGrants` (the toggle's signature unchanged, no new function: no register row), `galleryReactions` (145's own cases),
+the search-path pin, the rollback discipline, the timeout ratchet, the reference integrity: 117 of 117.
+THE PAGE (`gallery/ReadersSay.jsx`, new; `gallery/GalleryDetail.jsx`; `gallery/galleryVisit.css`): the row of six under "From the
+maker" goes; above Comments, in their head form, "Readers say"; "Add yours" (signed in, not the maker), "Sign in to add yours"
+(signed out; the sign-in pop-up by the host's press), nothing for the maker (the viewer whose save is this listing); one line of the
+top three picks with counts, parted by the middle dot, fewer where fewer, "No picks yet." where none; "Add yours" unfolds the six
+phrases, the reader's own pick the chosen option's black blot (`Button`'s own pressed-option form), at the 14 px floor. The press is
+the hook's same call the row made. Its cases: `tests/ui/readersSay.test.jsx` (5) and one in the guarantee file (its place, the row
+gone). THE CARD (`gallery/GalleryListCard.jsx`): the line of reactions becomes `Readers say “<phrase>”`, the phrase most
+readers picked, no count, from 3 picks, ties by the vocabulary's order. PIN RE-AIMED, old beside new:
+`tests/design/galleryListingForm.test.jsx` (6) "the marks, the tags and the reactions" expecting "Well made 2" (its fixture 2 picks)
+became "... and Readers say" expecting "Readers say “Well made”" (its fixture 3 picks); a new case there for below three,
+the tie, and no count.
+WORDS SET (the chair's): "Readers say", "Add yours", "Sign in to add yours", "No picks yet.", the card's `Readers say “...”`.
+CHOICES MADE, FOR STRIKING: 30. the maker known on the page as the viewer whose own save is this listing (the page's existing
+`ownedSave`); the server refuses any other maker's press; 31. "Add yours" folds the six away again on a second press; 32. the
+velocity refusal's dash; 33. the older interactive row component (`GalleryReactionChips`' default export) is left in its file,
+unmounted, with its card digest export still used by `GalleryCard.jsx`.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
@@ -374,7 +413,7 @@ strike (18 to 20 went with V4).
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
 2. Nothing is ordered. Build only what a chair's message orders, one unit and one push each, on this lane's tip.
-3. On the owner's list, his alone: migration 218 applied by his hands before the deploy, once merged; only then
+3. On the owner's list, his alone: migrations 218 and 219 applied by his hands before the deploy, once merged; only then
    `GALLERY_COMMENT_VOTES_ON` (src/config/galleryCommentVotes.js) turned to `true` by its one line.
 4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair,
    the full sha COPIED from `git rev-parse HEAD`, never retyped; end the turn after each push.

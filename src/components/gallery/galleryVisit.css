@@ -100,3 +100,8 @@
 .gv-comment__vote .lk-act__words { opacity: 0.7; }
 .gv-comment__vote--on .lk-act__words { color: var(--color-gold-500); opacity: 1; }
 .gv-comment__vote--on .lk-act__state { font-weight: 800; }
+
+/* "READERS SAY" (unit (48), the chair's message of 06:36 UTC on 2026-12-16): the comments' head form above them; its one line of
+   the top three picks at the 14 px floor in the body's ink; "Add yours" unfolds the six phrases under it, wrapping. */
+.gv-readers__line { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
+.gv-readers__picks { display: flex; flex-wrap: wrap; gap: 0.5rem; }

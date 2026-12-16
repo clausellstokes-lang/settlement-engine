@@ -19,7 +19,7 @@ import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
 import ShareToGallery from '../ShareToGallery.jsx';
 import GalleryComments from './GalleryComments.jsx';
 import GalleryMoreByCreator from './GalleryMoreByCreator.jsx';
-import GalleryReactionChips from './GalleryReactionChips.jsx';
+import ReadersSay from './ReadersSay.jsx';
 import GalleryReportDialog from './GalleryReportDialog.jsx';
 import './galleryVisit.css';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
@@ -285,17 +285,11 @@ export default function GalleryDetail({
             </p>
           )}
           {dossier.tags?.length > 0 && <p className="gv-sheet__quiet" style={{ textTransform: 'capitalize' }}>{dossier.tags.map(human).join(' \u00B7 ')}</p>}
-          {/* Structured reactions (GALLERY-2 phase 2) — the six fixed phrases.
-              Rendered for everyone (anon included, counts visible); the press
-              itself routes through the hook's sign-in guard — caps bind
-              actions, never rendering. */}
-          <GalleryReactionChips
-            state={dossier.reactionState}
-            itemId={dossier.id}
-            busyKey={reactionBusyKey}
-            onReact={key => onReact?.(dossier, key)}
-          />
           <hr className="gv-sheet__rule" />
+          {/* (48) READERS SAY above the comments, in their head form: the six phrases picked by readers, one pick an account; the
+              maker picks nothing. The press is the same call the row of six made (the hook's `onReact`). */}
+          <ReadersSay state={dossier.reactionState} signedIn={signedIn} isMaker={!!ownedSave} itemId={dossier.id} busyKey={reactionBusyKey}
+            onPick={(key) => onReact?.(dossier, key)} onSignIn={signIn} />
           <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} />
           <GalleryMoreByCreator items={dossier.moreByCreator || []} onOpen={onOpen} />
         </div>
