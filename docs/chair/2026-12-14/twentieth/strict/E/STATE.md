@@ -147,6 +147,10 @@ green, its register unchanged.
   them (the campaign's rules dialog). Row 174: the operations' labels print in the Surveyor's cards (unit K's surface).
 - Row 157 and row 164 WERE UNTRUE and now say what is true (the chain's collapse; a neutral neighbor's rare power).
 
+### PHASE A of the chair's unit of 10:09 UTC (the Compendium against the merged site): TABLE part 7, rows 179 to 194
+Read on `828f1782`; no source changed. PHASE B waits for the chair's word: build rows 182, 186 to 189, 191 and 192 at
+their sources, regenerate, run the catalogue's tests by name; then the close line.
+
 ## RESUME PLAN (for a successor on another account; E 2's, current at each push)
 1. `git fetch origin lane/strict-e-2026-12-16` and stand at its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the
    start file, START-STRICT-PASS, E 2's seating message (`seats/` beside COMMON-TWENTY-FIRST), and the chair's file X-7
@@ -157,5 +161,6 @@ green, its register unchanged.
    compendium/(catalogData|bandLadders|CatalogTabs|CatalogHubs)|operationRegistry|CompendiumPanel" tests`) and
    `tests/lint/appVoice.walker.test.js`; only the reds listed above may stay red; `npm run check:tail` once; push by
    the explicit refspec; one close line to the chair.
-3. If it is pushed (E 2 closed with "STRICT E 2 BUILT <sha>"): read the chair's file for a ruling on rows 169, 170, 174 and on the stale operation's pins; build
+3. PHASE B (part 7): only on the chair's word, build part 7's rows marked "to build", merging first the merge the
+   chair names. 4. Otherwise read the chair's file for a ruling on rows 169, 170, 174 and on the stale operation's pins; build
    only what a ruling orders.

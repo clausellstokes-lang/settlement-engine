@@ -403,3 +403,38 @@ made. 18 (173): no surface prints a separate mark for an automatic ruling (no "e
 `src/`); "without asking" is already the line's own next clause. 20 (169's draft): the system's own line begins "When
 a war ends"; a draft only, for its owner. 21 and 22 (174's drafts): drafts only, each to be proved before any build, as
 the row says.
+
+## Part 7: the Compendium against the merged site (STRICT E 2, PHASE A; a table, no source changed)
+
+The chair's unit of 10:09 UTC on 2026-12-16, on the owner's word ("update ... the compendium keeping to [the maker]'s
+rules with all of our latest changes"). Read whole on the merged tree `828f1782537257e76503406fe31445884ffd9e7e` (the
+tip of `lane/fifth-join-2026-12-13` at 10:12 UTC; it holds this lane's build `74b77879`): every frame file of
+`/compendium`, the catalogue `compendiumData.generated.js` (regenerated there and found FRESH: no operation missing)
+and the strings it is made from. PHASE B (the build) waits for the chair's word.
+
+THE FINDING: the Compendium documents the catalogue, not a settlement's page, so the seven changes the chair named
+reach almost none of its lines. Each is answered by its own row (179 to 185). The lines our rules still find wrong
+are the catalogue's British spellings and one name's case (186 to 194).
+
+| # | where and source | the change | the line as it stands | verdict | the line as it will stand | reason |
+|---|---|---|---|---|---|---|
+| 179 | the whole Compendium | 1: War and Faith tabs hidden (MERGED) | (no line sends a reader to either tab or says a settlement shows them) | NO CHANGE | (none) | "Faith" on Magic and religion is that page's own head over the deity axes (`CatalogTabs.jsx` :255), not the settlement's tab; the living world's war systems are the Realm's, behind its marked closed door (`RegistryHubs.jsx` :187). |
+| 180 | the whole Compendium | 2: Rumors reworked, no longer purple (COMING) | (no line names the Rumors tab or its color) | NO CHANGE | (none) | "Monsters are rumor." (`CatalogTabs.jsx` :41) is the plain word for the threat. "Information statecraft" and "News pays for distance" describe living-world systems, not the tab. Nothing describes the domestic rumors, which are not built. |
+| 181 | Stress, each stress's "At the table:" line | 3: Crisis drawn like the rest (MERGED) | (catalogue text; no line names how Crisis is drawn) | NO CHANGE | (none) | Look only; no word of the Compendium depends on it. |
+| 182 | Operations, "Import a gallery settlement" (`src/store/operationRegistry.js`), its description | 4: the Gallery (MERGED) | Imports a settlement shared in the gallery into a campaign as a new save, recording the gallery import. | REWRITTEN (to build on the chair's word) | Imports a settlement shared in the Gallery into a campaign as a new save, recording the import. | C10: the Gallery is the site's own name; "the gallery import" says "import" twice. The LABEL ("Import a gallery settlement") prints in the Surveyor's cards: another's (unit K), drafted "Import a Gallery settlement". No line names votes, the living-world figure, tags or "Readers say": nothing stale, nothing missing. "Import account data" says "recording a gallery-imported entry": TRUE of the code (its record kind is `GALLERY_IMPORTED`, `operationRegistry.js` :146), KEPT, flagged to the chair as odd. "Import a gallery map with its campaign": the map, tabled. |
+| 183 | the whole Compendium | 5: Community, the last main tab (COMING) | (no line names a settlement's main tabs) | NO CHANGE | (none) | Nothing missing: the Compendium does not list a settlement page's tabs. |
+| 184 | the whole Compendium | 6: Public or Private link; Summary and Description (COMING) | (no line on sharing) | NO CHANGE, no HELD line | (none) | No line says what a shared or private page shows, withholds or protects. Nothing to hold. |
+| 185 | the whole Compendium | 7: Notes grow; no Notes tab on a shared page (MERGED) | (no line on Notes) | NO CHANGE | (none) | Nothing stale or missing. Economy's "Chain Status" still says a chain's status is "shown as a chip on the dossier": still true, the Economics tab draws the chips (`src/components/new/tabs/EconomicsTab.jsx`). |
+| 186 | Living world, variable "Social cohesion" (`scripts/generate-compendium-data.mjs`) | the rules: American spelling (C8) | ...the everyday confidence that neighbours and institutions will hold. ... | REWRITTEN (to build) | ...the everyday confidence that neighbors and institutions will hold. ... | C8 one spelling, the American. |
+| 187 | Living world, pressure "Hostility" (`generate-compendium-data.mjs`) | C8 | External strain from hostile neighbours and threats pressing on the settlement. ... | REWRITTEN (to build) | External strain from hostile neighbors and threats pressing on the settlement. ... | C8 |
+| 188 | Operations, "Clear a neighbour" (`operationRegistry.js` :458), its description | C8, C7 | Removes a settlement's neighbour link data. | REWRITTEN (to build) | Removes a settlement's link to its neighbor. | C8; "data" is the machinery's (C7). The claim is the same. The LABEL "Clear a neighbour" prints in the Surveyor's cards: another's (unit K), drafted "Clear a neighbor". |
+| 189 | Neighbors, "Trade Partner" (`src/domain/compendium/catalogData.js`) | C8 | Exports shift toward what the neighbour imports. ... | REWRITTEN (to build) | Exports shift toward what the neighbor imports. ... | C8 |
+| 190 | Living world, system "Named travellers on the roads" (its label) | C8 | Named travellers on the roads | STAYS: ANOTHER'S | (unchanged) | The campaign's rules dialog prints the same label (as rows 169, 170). Drafted "Named travelers on the roads". |
+| 191 | Powers, public standing "Approved" (`src/domain/compendium/bandLadders.js` :182) | C8 | ...with a modest edge in the ruling power's favour. | REWRITTEN (to build) | ...with a modest edge in the ruling power's favor. | C8 |
+| 192 | the generator's catalogue lines (`generate-compendium-data.mjs`): a power's move ("toward the side it favours"), the strength of the powers ("organised powers"), the commitment system ("modelling sunk cost"), a loyalty's lure ("Lured with rank and honour."), the Labor faction ("Workers, labourers, and their organizations.") | C8 | favours / organised / modelling / honour / labourers | REWRITTEN (to build) | favors / organized / modeling / honor / laborers | C8, each word alone; no claim moves. |
+| 193 | the operations' labels and the other surfaces' words that carry "neighbour" or "gallery" | | | NOT MINE | | Printed by the Surveyor and the rules dialog as well; listed for their seats (rows 182, 188, 190). |
+| 194 | the address `/compendium/neighbours` | | | KEPT | | An address, as E 1's part 5 mark 40: kept so links stand. |
+
+Counts: 16 rows; to build on the chair's word, 7 (182, 186 to 189, 191, 192); NO CHANGE 7 (179 to 181, 183 to 185, and
+194 kept); another's 2 (190, 193, with the labels drafted in 182 and 188); HELD 0. No row depends on a change still
+COMING: rows 182 to 192 are true of the merged tree as it stands.
