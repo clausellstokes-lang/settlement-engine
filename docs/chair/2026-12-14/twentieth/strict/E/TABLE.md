@@ -18,10 +18,10 @@ the catalogue lines where the reader would meet the machinery's words, for the c
 |---|---|
 | Lines in the table (part 1) | 153 |
 | KEPT | 49 |
-| REWRITTEN | 99 |
+| REWRITTEN | 100 |
 | GONE | 3 |
 | HELD | 0 |
-| ANOTHER'S (printed by a file not mine) | 2 (rows 72, 153) |
+| ANOTHER'S (printed by a file not mine) | 1 (row 153) |
 | UNREACHABLE (behind the shut door, part 4) | listed by file, not built |
 
 The app's own words on the surface (part 1's lines, each counted once, a line printed per row counted once, the heads
@@ -38,7 +38,7 @@ C 8 "C8", and the reader's row by its test (W5, W7, R3, ...).
 | # | Where | Kind | As it stands | Verdict | As it will stand | Reason |
 |---|---|---|---|---|---|---|
 | 1 | tab's title | L | The SettlementForge Compendium | REWRITTEN | SettlementForge Compendium | C7: "The" adds nothing to a name |
-| 2 | description | L | Every catalog a settlement is simulated from: tiers, institutions, archetypes, the operations, calamity, and the Living World systems. | REWRITTEN | Every list a settlement is forged from, and how it runs. | 3e, 4a, 4b: "simulated", "tiers" are the machinery's; "size" is the one word |
+| 2 | description | L | Every catalog a settlement is simulated from: tiers, institutions, archetypes, the operations, calamity, and the Living World systems. | REWRITTEN | Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, stresses, and calamities. | 3e, 4a, 4b; the chair's ruling of 04:46 UTC on row 72 (a search result's line names the concrete things, under 160 characters): the same line here, one page, one description |
 | 3 | head, kicker | L | Rules and data reference | GONE | (none) | C7: a Compendium is a reference; the deck says what it holds; "data" is the maker's word |
 | 4 | head, h1 | L | Compendium | KEPT | Compendium | tested: the theme's name (C10) |
 | 5 | head, deck | L | How the simulator builds and runs a settlement. | REWRITTEN | How a settlement is forged, what it is made of, and how it runs. | 3e: "simulator"; 4a: the act is "forge" |
@@ -118,7 +118,7 @@ C 8 "C8", and the reader's row by its test (W5, W7, R3, ...).
 | 69 | a-z, title | L | A–Z index: SettlementForge Compendium | KEPT | A–Z index: SettlementForge Compendium | tested; the page's heading |
 | 70 | a-z, description | L | Every named Compendium entry in one alphabetical index: archetypes, operations, systems, and more, each a stable deep-link. | REWRITTEN | Every Compendium entry in one alphabetical index, each a link to its page. | 3e "stable deep-link" |
 | 71 | custom, title | L | My Custom Content: SettlementForge Compendium | REWRITTEN | Custom content: SettlementForge Compendium | row 31 |
-| 72 | custom, description (`VIEW_DESCRIPTIONS.compendium` in `src/lib/seo.js`) | L | The SettlementForge compendium: settlement tiers, trade, power and faction archetypes, religion, stress, and the institution catalog. | ANOTHER'S | (unchanged here) | `seo.js` is the site's shared head file (unit J's); my draft: row 2's line. To the chair |
+| 72 | custom, description (`VIEW_DESCRIPTIONS.compendium` in `src/lib/seo.js`) | L | The SettlementForge compendium: settlement tiers, trade, power and faction archetypes, religion, stress, and the institution catalog. | REWRITTEN | Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, stresses, and calamities. | RULED MINE by the chair (04:46 UTC): that one key alone, in place; the concrete things in plain words, 113 characters, no word of the machinery |
 
 ### Size and region (`/compendium/tiers`)
 

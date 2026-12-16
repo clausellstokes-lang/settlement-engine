@@ -30,7 +30,6 @@ AFTERWARDS, not mine; the gate stops there, so its later steps were not reached 
 
 ## For the chair
 - Part 4 of the table: the custom content forms behind the shut door, not built (COMMON 16 (b)).
-- Row 72: `VIEW_DESCRIPTIONS.compendium` in `src/lib/seo.js` is the shared head file's, drafted only.
 - Part 3: the catalogue's lines that speak the machinery, unchanged.
 - The address `/compendium/neighbours` keeps its British spelling (an address, not a line).
 
@@ -56,6 +55,12 @@ AFTERWARDS, not mine; the gate stops there, so its later steps were not reached 
 
 ## Optional follow-ups (named, not built)
 - A section page's search that finds nothing shows nothing (row 44): a line there would be new behaviour.
+
+## The chair's rulings on the table (message of 04:46 UTC on 2026-12-16)
+(1) Row 72 mine, the one key `VIEW_DESCRIPTIONS.compendium` in `src/lib/seo.js`: BUILT, 113 characters. Row 2 (the
+landing's own description, the same page) given the same line (N-96 (b), the cheaper honest reading: one page, one
+description). (2) Part 2 goes to a look seat. (3) Part 3 not changed in this pass. (4) Part 4 not built. (5) The R1
+rows and the six base reds as listed.
 
 ## For the chair, added at the build
 - Row 77 drafted, not built (the guard `compendiumMonsterThreat` pins the three keys in the note).
