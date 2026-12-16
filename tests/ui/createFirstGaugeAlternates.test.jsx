@@ -30,7 +30,6 @@ const storeState = {
 vi.mock('../../src/store/index.js', () => ({ useStore: (selector) => selector(storeState) }));
 
 import HomeHero from '../../src/components/HomeHero.jsx';
-import { GOLD_DEEP } from '../../src/components/theme.js';
 
 const stationsOf = (container) => [...container.querySelectorAll('[data-settlement-size]')];
 const leaderOf = (station) => station.querySelector('span[aria-hidden="true"]');
@@ -38,24 +37,22 @@ const leaderOf = (station) => station.querySelector('span[aria-hidden="true"]');
 describe('the six-station gauge at phone width: the names alternate on two lines', () => {
   afterEach(() => { cleanup(); phone.on = true; });
 
-  it('every second station drops its name below a gold hairline leader; the others stay on the rule', () => {
+  // RE-AIMED (CURES LOOK B 1, unit (36); the owner's word of 2026-12-16): the rule, its marks and the alternating names
+  // with their leaders are gone; at phone width the six stand in two rows of three, and the chosen size wears the kit's
+  // black blot while the others are plain words.
+  it('two rows of three: no mark, no leader; each station a third of the row; the chosen one the kit\'s black blot', () => {
     const { container } = render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
     const stations = stationsOf(container);
     expect(stations.map((s) => s.dataset.settlementSize)).toEqual(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
-    const probe = document.createElement('div');
-    probe.style.borderLeft = `1px solid ${GOLD_DEEP}`;
-    stations.forEach((s, i) => {
-      const lower = i % 2 === 1;
-      expect(s.querySelector('svg').style.margin, `${s.dataset.settlementSize}: the mark's distance to its name`)
-        .toBe(lower ? '-7px auto 46px' : '-7px auto 4px');
-      const leader = leaderOf(s);
-      if (lower) {
-        expect(leader, `${s.dataset.settlementSize} has no leader`).toBeTruthy();
-        expect(leader.style.borderLeft).toBe(probe.style.borderLeft);
-      } else {
-        expect(leader, `${s.dataset.settlementSize} has a leader on the upper line`).toBeNull();
-      }
+    stations.forEach((s) => {
+      expect(s.querySelector('svg'), `${s.dataset.settlementSize}: no mark on a rule`).toBeNull();
+      expect(leaderOf(s), `${s.dataset.settlementSize}: no leader`).toBeNull();
+      expect(s.style.flex, 'a third of the row less its two gaps').toMatch(/^0 0 calc\(/);
+      const chosen = s.getAttribute('aria-pressed') === 'true';
+      expect(s.classList.contains('sf-blot'), `${s.dataset.settlementSize}: a blot only when chosen`).toBe(chosen);
+      if (chosen) expect(s.style.getPropertyValue('--blot-ink')).toBe('var(--oc-btn-blotchosen)');
     });
+    expect(stations.filter((s) => s.getAttribute('aria-pressed') === 'true').map((s) => s.dataset.settlementSize)).toEqual(['town']);
   });
 
   it('neither a name nor a figure wraps, and a station claims no width of its own text', () => {
@@ -75,8 +72,11 @@ describe('the six-station gauge at phone width: the names alternate on two lines
     expect(stations).toHaveLength(6);
     for (const s of stations) {
       expect(leaderOf(s)).toBeNull();
-      expect(s.querySelector('svg').style.margin).toBe('-7px auto 4px');
-      expect(s.style.minWidth).toBe('76px');
+      // RE-AIMED (unit (36)): no mark at the desk either; one row of six, each as wide as its words, no figure wrapping
+      expect(s.querySelector('svg')).toBeNull();
+      expect(s.style.minWidth).toBe('max-content');
+      const [, figure] = s.querySelectorAll(':scope > div');
+      expect(figure.style.whiteSpace).toBe('nowrap');
     }
   });
 });

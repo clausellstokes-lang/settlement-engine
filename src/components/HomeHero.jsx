@@ -36,7 +36,7 @@ import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
 import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
 import { recoverFromChunkError } from '../lib/staleDeploy.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { GOLD, INK, BODY, BORDER, sans, serif_, SP, FS, GOLD_DEEP, LANDING_MAX } from './theme.js';
+import { GOLD, INK, BODY, BORDER, sans, serif_, SP, FS, LANDING_MAX } from './theme.js';
 import {
   ANON_SIZES, SIZE_LADDER, SINGLE_DOSSIER_PRICE, signInUnlocksClause,
 } from '../config/tierFacts.js';
@@ -73,11 +73,21 @@ function popFigure(size) {
   return isTop ? `${fmt(r.min)}+` : `${fmt(r.min)}–${fmt(r.max)}`;
 }
 
-function GaugeStation({ value, label, active, onClick, onHover, lower = false }) {
+// THE SIZES AS INK ON THE PAPER (CURES LOOK B 1, unit (36); the owner's word of 2026-12-16, X-10 point 1 (s): "remove the
+// line, make appropriate spacing adjustments and when you click the space on one of the options, it gets a black ink
+// button on it as the chosen option"). No rule through the sizes, no dots, no double rule above them: the chosen size
+// wears the kit's chosen blot (the black of `--oc-btn-blotchosen`, its words the paper's, the late sheet's patch,
+// styles/blot.css) behind its name and its figure; every other size is plain words at full ink with the link's hover
+// sign (`.sf-gauge-station`, a11y.css). `blot` is false for a visitor's one size: plain words, no blot. The size's
+// attribute, its pressed state and its keys are as they were.
+const CHOSEN_INK = 'var(--oc-btn-blotchosen)';
+const CHOSEN_WORDS = 'var(--oc-btn-blotchosenink)';
+function GaugeStation({ value, label, active, onClick, onHover, blot = true }) {
   // Bound HERE rather than threaded from HomeHero: the station is a real component
   // and the hook fans into the one shared matchMedia store, so a sixth station costs
   // no listener.
   const mobile = useIsMobile();
+  const inked = active && blot;
   return (
     <button
       type="button"
@@ -85,60 +95,35 @@ function GaugeStation({ value, label, active, onClick, onHover, lower = false })
       onClick={() => onClick(value)}
       onMouseEnter={() => onHover?.(value)}
       aria-pressed={active}
-      className="sf-gauge-station oc-m-inkdarken oc-m-press"
+      className={`sf-gauge-station oc-m-inkdarken oc-m-press${inked ? ' sf-btn sf-blot' : ''}`}
       style={{
-        // ⛔ SIX ON ONE ROW AT PHONE WIDTH (P17, measured 2026-12-06: at 390 the group is
-        // 324 px and six 76 px floors plus padding asked 504, so City and Metropolis
-        // wrapped under Thorpe). On a phone a station claims only its content's own
-        // minimum (`auto`: no word is ever cut) and the group's gap keeps the names apart;
-        // the desktop station is unchanged.
-        // AT PHONE WIDTH THE NAMES ALTERNATE (SITE-PAGE CREATE FIRST, unit F; the accepted sample's first-in.css):
-        // a station takes no width of its own text (0, its overflow shown), every second name stands on a lower
-        // line with a hairline leader in the rule's gold-700, so each name has two stations' width, as figures
-        // alternate on a scale rule; neither the name nor the figure wraps. Desktop is unchanged.
-        flex: '1 1 0', minWidth: mobile ? 0 : 76, overflow: mobile ? 'visible' : undefined,
-        padding: `0 ${mobile ? 0 : SP.xs}px ${SP.sm}px`,
-        background: 'transparent', border: 'none',
+        // One row of six at the desk, no figure wrapping; two rows of three on a phone (the group wraps).
+        flex: mobile ? '0 0 calc((100% - 2 * 8px) / 3)' : '1 1 0', minWidth: mobile ? 0 : 'max-content',
+        boxSizing: 'border-box', minHeight: 44,
+        padding: `${SP.xs}px ${SP.sm}px`,
+        background: 'transparent', border: '1px solid transparent',
         cursor: 'pointer',
         textAlign: 'center', fontFamily: sans,
+        color: inked ? CHOSEN_WORDS : INK,
+        ...(inked ? {
+          border: `1px solid var(--blot-line, ${CHOSEN_INK})`,
+          '--sf-btn-bg': CHOSEN_INK,
+          backgroundColor: 'var(--blot-fill, var(--sf-btn-bg))',
+          '--blot-ink': CHOSEN_INK,
+        } : null),
       }}
     >
-      {/* The station marker sits ON the rule (pulled up over the strip's
-          drawn border). Filled = chosen; open = available. */}
-      <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" focusable="false"
-        style={{ display: 'block', margin: mobile && lower ? '-7px auto 46px' : '-7px auto 4px' }}>
-        <circle cx="6.5" cy="6.5" r={active ? 5 : 3.5}
-          fill={active ? INK : '#FBF5E6'}
-          stroke={active ? INK : GOLD_DEEP}
-          strokeWidth={active ? 1 : 1.5} />
-      </svg>
-      {/* AT PHONE WIDTH EVERY WORD STANDS CLEAR (SITE-PAGE CREATE FIRST 9, unit (e)): a name or a band wider than its
-          station overflows evenly about the station's own mark (a centred flex row; a block's centred text overflowed
-          to the right alone, onto the next station's drop line), and the lower line stands 8 px lower, so its names
-          clear the upper line's bands by 4 px. Desk is unchanged. */}
       <div style={{
         fontFamily: serif_, fontSize: FS['14'], fontWeight: active ? 700 : 500,
-        color: active ? INK : BODY, lineHeight: 1.2,
-        position: mobile && lower ? 'relative' : undefined, whiteSpace: mobile ? 'nowrap' : undefined,
-        ...(mobile ? { display: 'flex', justifyContent: 'center' } : null),
+        color: 'inherit', lineHeight: 1.2, whiteSpace: 'nowrap',
       }}>
-        {mobile && lower && (
-          <span aria-hidden="true" style={{
-            position: 'absolute', left: '50%', top: -44, height: 38,
-            borderLeft: `1px solid ${GOLD_DEEP}`,
-          }} />
-        )}
         {label}
       </div>
       <div style={{
         // The station's population band ("20–100") is the figure the reader compares
-        // the sizes BY, and it drew at 10px on a phone. Chrome, not prose: it is a
-        // figure under a label, and raising it to the prose step would flatten it into
-        // the station name above it.
-        fontSize: FS['14'], color: BODY, marginTop: 1,
-        fontVariantNumeric: 'oldstyle-nums', letterSpacing: '0.01em', whiteSpace: mobile ? 'nowrap' : undefined,
-        ...(mobile ? { display: 'flex', justifyContent: 'center' } : null),
-        opacity: active ? 1 : 0.8,
+        // the sizes BY. Chrome, not prose: it is a figure under a label.
+        fontSize: FS['14'], color: 'inherit', marginTop: 1,
+        fontVariantNumeric: 'oldstyle-nums', letterSpacing: '0.01em', whiteSpace: 'nowrap',
       }}>
         {popFigure(value)}
       </div>
@@ -367,13 +352,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
         </>
       )}
 
-      {/* ── The double rule — the desk header closes, the instrument begins.
-          (Rule grammar: double = total/finality; pure CSS, zero JS.) */}
-      <div aria-hidden="true" style={{
-        maxWidth: 520, margin: `${SP.xl}px auto 0`, height: 5,
-        borderTop: `1px solid ${INK}`, borderBottom: `2px solid ${INK}`,
-        opacity: 0.55,
-      }} />
+      {/* The double rule that stood above the sizes is gone (CURES LOOK B 1, unit (36)). */}
 
       {/* ── THE GAUGE ─────────────────────────────────────────────────
           One scale-rule strip. Anon renders ONE fixed station, Town (the
@@ -429,16 +408,14 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
           aria-label={t('generate.gauge.label')}
           style={{
             position: 'relative', zIndex: 1,
-            display: 'flex', alignItems: 'flex-start',
-            borderTop: `1px solid ${GOLD_DEEP}`,
-            paddingTop: 0, flexWrap: 'wrap',
-            columnGap: mobile ? SP.xs : undefined,
+            display: 'flex', alignItems: 'stretch', justifyContent: 'center',
+            flexWrap: 'wrap', gap: `${SP.sm}px 8px`,
           }}
         >
-          {sizes.map((size, i) => (
+          {sizes.map((size) => (
             <GaugeStation
               key={size}
-              lower={i % 2 === 1}
+              blot={!isAnon}
               value={size}
               label={t(`generate.sizes.${size}`)}
               active={pickedSize === size}

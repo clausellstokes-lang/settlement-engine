@@ -23,7 +23,7 @@ and (24) say; every press does what it does today save where (26) and (24) say.
 | (34) | the sheets' titles in Lora | NOT THIS SEAT'S: moved to LINK REACH 1 by the chair's message of 04:12 UTC (which reached this seat only at 04:36). Built here at `e5e3a8e54c10a9ea57e7abde51a73347bb8997b2`, REVERTED at the tip of this push by the chair's order of 04:36 UTC |
 | (35) | the Library's "New settlement" and visitor "Sign in" | NOT THIS SEAT'S (moved to LINK REACH 1 at 04:12 UTC). Built here at `75b53f177974858fc48a558b20b47b7f492033e1`, its push stopped in the hook (never on the remote), REVERTED in this push |
 | (ink) | the shared ink mark for the like, alone (the chair's orders of 04:03 point (3) and 04:28 UTC) | BUILT (this push): `src/styles/inkMark.css` (the thumb's shape on :root as `--ink-mark-thumb`, a mask; `.sf-ink-mark` 1em, filled with currentColor; `.sf-ink-mark--thumb`) and `src/components/primitives/InkMark.jsx` (one empty span, aria-hidden, importing the sheet); used nowhere yet. First pushed filled at `e4577edff1a8de6cbc2a322866248aa3602e9f63`; THE OWNER'S WORD OF ABOUT 04:41 UTC (the chair's 04:44 message) makes it an OUTLINE: in this push the mask is lucide's thumbs-up path (ISC, kept as the mask's data, not imported), stroked 2.25 on 24, round ends and joins, inside empty. Seen at 16 px in the body ink and in gold |
-| (36) | (X-10 point 1 (s), by message) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; one row of six at the desk, two of three on a phone; a visitor's one size plain; Designer mode's chips take the chosen blot | not begun |
+| (36) | (X-10 point 1 (s); the chair's 03:43 and 03:47 messages) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; desk one row of six, phone two rows of three; a visitor's one size plain. ADD (03:47): Designer mode's chips (`crChipStyle`, `src/components/generate/crChip.js`; `ChangeModeBar.jsx`, `ConfigurationPanel.jsx`) take the kit's chosen blot and plain words | THE SIZES BUILT (this push); THE CHIPS NOT BEGUN |
 
 ## UNIT (26)
 
@@ -152,6 +152,21 @@ Ran by name: `galleryPage`, `galleryCardVote`, `galleryHubForm`, `galleryListGua
 `galleryCardCountWord`, `galleryFoldMark`: 62 of 78; the 16 red are red on the base (TO FIX AFTERWARDS 7). Not seen in
 a browser: the e2e build's local data holds no Gallery listing.
 
+## UNIT (36), THE SIZES
+
+`src/components/HomeHero.jsx`: `GaugeStation` draws no mark on a rule and no leader; the strip has no rule and the
+double rule above it is gone. The chosen station (a member's) takes the kit's chosen blot by the shared classes
+(`sf-btn sf-blot`, the late sheet `styles/blot.css` drawing its patch) and the kit's black (`--blot-ink` and the fill
+`var(--oc-btn-blotchosen)`, its words `var(--oc-btn-blotchosenink)`), behind its name and figure together; every other
+station is plain words in the page's ink (`INK`, not greyed) with the hover sign it already had (`.sf-gauge-station`,
+a11y.css). A visitor's one station (`blot` false) is plain words. Desk: one row of six, each station as wide as its
+words (`max-content`), none wrapping ("2,000–15,000" on one line). Phone: two rows of three, each a third of the row
+less two 8 px gaps. The words keep 14 px. `data-settlement-size`, `aria-pressed`, the press and the keys unchanged.
+SEEN in the e2e build signed in (stand-in): at 1440 the six on one row, Town in the black blot, its words the paper's;
+at 390 two rows of three, each 111 px. Signed out: Town alone, plain, no blot.
+Ran by name the ten files that read the gauge: the 3 cases of the old layout re-aimed (SIGNED BY THE SEAT 6); the 2
+left red are red on the base (`chartProportionCensus.walker`, TO FIX AFTERWARDS 8).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -178,6 +193,9 @@ a browser: the e2e build's local data holds no Gallery listing.
     as `--sf-page-room`), not the chair's 74; the paper's top edge (where its fade begins) stands where the dark bar's
     top stands. From 601 px to 1023 px the same expression holds (the hang there is the compact arrow's).
 13. (32) the outline's stroke is 2.25 on its 24 box (the chair's figure), round ends and joins.
+14. (36) the chosen blot is drawn on the station's own button by the kit's classes and custom properties (the shared
+    Button's own-look rule would refuse the station's class); 8 px gaps; the blot's room 4 px by 8 px inside each
+    station; at the desk the stations take their words' width, not equal shares.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -197,6 +215,11 @@ a browser: the e2e build's local data holds no Gallery listing.
    the control's text "▴14"), new `the thumbs-up and "14", no word` (the mark an empty span of the shared classes `sf-ink-mark
    sf-ink-mark--thumb`, aria-hidden; the control's text "14"); `tests/components/galleryPage.test.jsx`, the vote's text, old `'▴4'`, new `'4'`. Cause: the
    owner's word (32).
+6. (36) the gauge's old layout: `tests/ui/createFirstGaugeAlternates.test.jsx`, old `every second station drops its name
+   below a gold hairline leader` (marks and leaders), new `two rows of three: no mark, no leader; each station a third of
+   the row; the chosen one the kit's black blot`; its CONTROL, old `svg` margin and `minWidth 76px`, new no mark,
+   `max-content`, the figure `nowrap`; `tests/ui/homeHeroGaugeOneRow.test.jsx` CONTROL, old `76 px stations`, new `as
+   wide as its words` (`max-content`). Cause: the owner's word (36).
 
 ## TO FIX AFTERWARDS
 
@@ -220,6 +243,9 @@ a browser: the e2e build's local data holds no Gallery listing.
    paper's phone slices). Not this seat's.
 7. Red on the base and on this lane alike, met in (32)'s run: `tests/design/galleryListGuards.test.jsx` (15, the
    visitor page's frames), `tests/design/galleryFoldMark.test.jsx` (1). Not this seat's.
+8. Red on the base and on this lane alike, met in (36)'s run: `tests/lint/chartProportionCensus.walker.test.js` (2).
+   Not this seat's. The browser case `e2e/create-first-screen.spec.js` "A MEMBER'S GAUGE ON A PHONE KEEPS EVERY WORD
+   CLEAR" measured the gone drop lines: not run here, likely to need a re-aim to the two rows (the hook does not run it).
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -227,9 +253,12 @@ a browser: the e2e build's local data holds no Gallery listing.
    COMMON-TWENTY-FIRST, the STYLE GUIDE, and X-7 onward of `CHAIR-HANDOFF-TWENTY-FIRST.md` there.
 2. Fast-forward to this branch's remote tip; `npm ci`. For a look in a browser: `npx vite --mode e2e --port 5173`, a
    stand-in member by `localStorage.settlement_mock_auth` (see `e2e/create-search-echo.spec.js`).
-3. THE CHAIR'S ORDER OF 04:36 UTC: (a) revert (34) [done in this push]; (b) the shared ink mark for the like, alone, by
-   its order of 04:28 UTC [done]; (c) (32) redone upon it, replacing the stroked thumb; (d) (36). All eight of the chair's messages from 03:43 to 04:33 UTC are now held (read at 04:39). (36) is half built and NOT COMMITTED: its patch was in this
-   session's scratch only (Create's sizes: rule, dots and double rule gone; the chosen size the kit's black blot by the
-   classes `sf-btn sf-blot` and `--blot-ink: var(--oc-btn-blotchosen)`; others plain words; desk one row of six, phone two
-   rows of three; a visitor's one size no blot). A successor rebuilds it from X-10 point 1 (s). Push each alone by
-   `git push origin HEAD:refs/heads/lane/cures-look-b-2026-12-16`; then one line to the chair.
+3. DONE: (a) the revert of (34) and (35); (b) the outline ink mark `62ef6a09` (the owner's word of 04:41 UTC made it an
+   outline, the chair's 04:44 message); (c) (32) redone `89aaad90`; (d) (36)'s sizes (this push). NOT DONE AND NEXT:
+   (36)'s chips, the chair's 03:47 add: Designer mode's chips (`crChipStyle` in `src/components/generate/crChip.js`,
+   used by the mode chips in `ChangeModeBar.jsx` and the "Random" chips and chosen stresses and resources in
+   `ConfigurationPanel.jsx`) paint their chosen state in their own near-black with a square 1 px outline: the chosen one
+   takes the kit's chosen blot and black, the unchosen the kit's plain words, as the sizes; tests that pin them re-aimed,
+   never weakened. (34) and (35) are LINK REACH 1's: never build them here. Push each alone by
+   `git push origin HEAD:refs/heads/lane/cures-look-b-2026-12-16`; then one line to the chair
+   (session_019yED1Q88q87QZZumdG6rAK).
