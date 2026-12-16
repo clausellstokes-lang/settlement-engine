@@ -111,9 +111,12 @@ merge: it touches none of these files.
 
 ## RESUME PLAN (for a successor on another account, which holds none of this session)
 
-1. `git fetch origin lane/strict-h-2026-12-16` and check out its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST,
-   START-STRICT-PASS, STRICT-H-ABOUT and the chair's entries newer than X-12 on `lane/chair-2026-11-08`.
-2. Read this STATE and TABLE.md. Take up "Not yet done" at its first open step. The table's "As it will stand" column
-   is the build, row by row; HELD rows wait for the chair's ruling by name.
-3. Measure: `npx vite --port 5199`, then a Playwright script over the pages at 1,440 and 390 (the method of part 2:
-   every text run's computed size, an SVG's scaled by its width, and its ink on the first opaque ground).
+THE UNIT IS DONE. The chair accepted `c5c8ade06b2fb76b9c2645a707bc57996de87f5b` at 10:50 UTC on 2026-12-16; it is
+named in the ninth merge. HOLD: change nothing unless the chair writes.
+
+1. `git fetch origin lane/strict-h-2026-12-16` and check out its tip; it must read `c5c8ade0...` or a later commit
+   the chair ordered. Read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, START-STRICT-PASS, STRICT-H-ABOUT and the chair's
+   entries newer than X-12 on `lane/chair-2026-11-08`.
+2. Read this STATE and TABLE.md. Every row is built or ruled; rows 143 to 147 wait for the owner's lawyer.
+3. A further unit comes only by the chair's message. To measure a page: `npx vitest` for the pins by name;
+   `npx vite --port 5199` and a Playwright script at 1,440 and 390 for sizes and inks.
