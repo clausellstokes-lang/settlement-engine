@@ -74,11 +74,11 @@ export function WizardOutputToolbar({
         display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap',
         padding: `${SP.md}px ${SP.lg}px`,
         // THE GROUND FADES ON A SETTLEMENT'S PAGE (DOSSIER GROUND 5; T-49 point 9 (a)): the bar's ground is
-        // `--dark-bar-ground`, painted here and cast with its shadow unless the page's sheet lays both aside
-        // (`--dark-bar-paint`, `--dark-bar-shadow`) and draws the ground past the box, faded (styles/siteWash.css, 6).
+        // `--dark-bar-ground`, painted here unless the page's sheet lays it aside (`--dark-bar-paint`) and draws the ground
+        // past the box, faded (styles/siteWash.css, 6). No shadow: the bar is the head of the sheet, in flow, not a lift
+        // over it (CURES REDS 2, unit 5; the kill list's count of shadows).
         '--dark-bar-ground': BAR_GROUND,
         background: `var(--dark-bar-paint, ${BAR_GROUND})`,
-        boxShadow: 'var(--dark-bar-shadow, 0 2px 8px rgba(0,0,0,0.25))',
         // Cap the toolbar to the dossier's column and centre it so on wide screens
         // its edges align to the PAGE_MAX dossier below instead of overhanging full
         // <main> width. Applied to the toolbar's OWN box, with no wrapper.

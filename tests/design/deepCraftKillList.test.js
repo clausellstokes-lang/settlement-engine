@@ -313,7 +313,12 @@ const CEILINGS = Object.freeze({
   // the merged tree gives borderRadius 47, boxShadow 50, rgbaLiterals 144, tintedCallouts 151. The one over each of the
   // first two is the join's own (its tip 78 and 60 against 77 and 59): a ceiling never rises at a merge, so borderRadius
   // takes the measure less that one (46) and boxShadow stays 49; the last two fall to the tree's figures.
-  borderRadius: 46,     // the rounded-card tell — plates are rule-framed, not rounded
+  // LOWERED BY CURES REDS 2 (unit 5, 2026-12-16), measured by this walk on the lane's tree (the second merge and CURES REDS'
+  // units 1 to 4): borderRadius 46->45, rgbaLiterals 141->134, tintedCallouts 148->140, each the tree's figure after the
+  // merges' own falls (a ceiling only ever falls). boxShadow stood at 51, two over: the draft's dark bar (the head of the sheet,
+  // in flow; WizardOutputToolbar.jsx) and the welcome-back card on Home (WelcomeBackCard.jsx) left their lifts, the two
+  // rgba inks with them; boxShadow holds 49. Nothing lifted, rounded or tinted added.
+  borderRadius: 45,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
                         // journey cards, chips, pills, labels and tier strip squared; win locked)
                         // (75->58, LOOK SITE 1 unit 4, 2026-12-15: Home's demonstrations, seventeen corners struck in
@@ -347,7 +352,7 @@ const CEILINGS = Object.freeze({
   // two, row M2): the member's "Library" button in the hero left, its fill and its edge with it.
   // MEASURED AT FIFTH JOIN D 2's GROUP D MERGE 7 (the landing at 371316b3089c upon the look's site lane's 144): the
   // merged tree gives 141, the landing's three falls and the look-site lane's six together; set to the measure.
-  rgbaLiterals: 141,    // off-palette translucent washes; ink tones come from the ramp
+  rgbaLiterals: 134,    // off-palette translucent washes; ink tones come from the ramp
                         // (154->152, LOOK SITE 1 unit 4, 2026-12-15: a stop's label on Home left its wash and border; win locked)
                         // (156->154, LOOK SITE 1 unit 2, 2026-12-15: the Library sample card's "Sample" pill
                         // left its gold wash and gold border for the kit's capitals label; win locked)
@@ -360,7 +365,7 @@ const CEILINGS = Object.freeze({
   // LOWERED BY LOOK PANELS 5 (2026-12-15): tintedCallouts 156->148. The shared badge's tinted grounds (SLATE_BG,
   // AMBER_BG, GREEN_BG, RED_BG, BLUE_BG, GOLD_BG; the walk counts lines: two of its import, six of its tones) left for
   // the page's inks.
-  tintedCallouts: 148,  // the tinted callout box: replaced by rubric-headed clerk's notes
+  tintedCallouts: 140,  // the tinted callout box: replaced by rubric-headed clerk's notes
                         // (158->155 at the merge of the join into SITE-PAGE PRICING's lane, 2026-12-15: the
                         // merged tree's measured count; the lane's three and the join's two struck, none added)
                         // (156 landing / 155 pricing -> 153 at FIFTH JOIN D 1's group D merge 3, 2026-12-15:

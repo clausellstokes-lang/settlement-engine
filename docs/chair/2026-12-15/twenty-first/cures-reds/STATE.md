@@ -155,6 +155,22 @@ LEFT RED, EACH NAMED (TO FIX AFTERWARDS):
 - `lookPatternGuard` x2 (the table of states: what a shared page shows under "Reveal DM content"): of the composers of a shared
   page, outside this seat's reach by its start file; the reds withhold more than the case expects, never less. Not read further.
 
+## UNIT 5: THE KILL LIST AND THE DEVICE CEILINGS. BUILT (CURES REDS 2)
+
+Run first on the tip `1fa104ed`: `deepCraftKillList` 4 red (borderRadius 45 under 46, boxShadow 51 over 49, rgbaLiterals 136
+under 141, tintedCallouts 140 under 148); `dossierDeviceCeilings` 2 red (84 cells FELL, none ROSE; the anchor's box on the
+city's Relationships now nought).
+
+| case | what was done |
+|---|---|
+| boxShadow 51 over 49 | TWO SHADOWS STRUCK where the paper stands: the draft's dark bar (`generate/WizardOutputToolbar.jsx`: the head of the sheet in flow; every page it stands on already laid the shadow aside, only print drew it) and the welcome-back card on Home (`home/WelcomeBackCard.jsx`: Home draws no shadow). 49, the ceiling, unchanged. Their two rgba inks went with them. |
+| borderRadius, rgbaLiterals, tintedCallouts under their ceilings | LOWERED to the tree's measure, 46 to 45, 141 to 134, 148 to 140 (the merges' own falls and the two rgba above) |
+| `dossierDeviceCeilings` 84 cells fell | BANKED by the test's own switch (`DOSSIER_CEILINGS_RECORD=1`), no cell rising: every cell's boxes, stripes, pills and bars at nought, sizes fewer |
+| its anchor (boxes on the city's Relationships) | RE-AIMED: no live tab draws a device now, so the counter is shown not blind on a drawing of one of each device read by the same `devicesOf` ([1, 1, 1, 1, 1]); the tab still mounted and counted |
+
+RUNS: both files green; eslint clean. OPTIONAL FOLLOW-UP, NOT BUILT: `--dark-bar-shadow` in `styles/siteWash.css` (lines 154 and
+222) has no reader now; another lane's sheet, left.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. UNIT 2, the bar's inset written as `clamp(1rem, 4%, 2.5rem)` (the kit page's own clamp with a percentage in place of cqi), not
@@ -168,6 +184,9 @@ LEFT RED, EACH NAMED (TO FIX AFTERWARDS):
    drawn no more, is not asked for (the applied line prints the chosen values).
 6. UNIT 4 (CURES REDS 2), the population label at 14 px, not LOOK SITE 4's 11 px, so that both lanes' pins hold.
 7. UNIT 4 (CURES REDS 2), the DM Screen as the example of today's ground in `arrowHeader` and `washWrapper`.
+9. UNIT 5, which two shadows: the dark bar's and the welcome-back card's (both on the paper, neither of the map, the share
+   panel or a paid dialog); the dossier's ladder dialog (a purchase) and the help popover (the map's toolbar shares it) left.
+10. UNIT 5, the device counter's anchor re-aimed to a drawing of the devices, not removed.
 8. UNIT 4 (CURES REDS 2), `lookPanelsPageHead`: "the way back still goes back" re-aimed to "the page draws no way back of its
    own and never leaves by itself" (the site's Library is the way back, which the case cannot mount).
 
@@ -176,6 +195,10 @@ LEFT RED, EACH NAMED (TO FIX AFTERWARDS):
 1. `tests/components/primitives/editorHalo.test.jsx`, CAPTURE `sheetGallery.opened` and `sheetLibrary.opened`: each one line,
    six token kinds each (the A2 PROOF above), by LOOK PANELS 6 and 7; signed by the chair's word, recorded here as it ordered.
 2. `tests/components/lookPanelsEditStack.test.jsx`: the polish's name "Polish with AI" to "Narrate with AI" (FRAME WORDS 1).
+3. `tests/design/deepCraftKillList.test.js`: borderRadius 46 to 45, rgbaLiterals 141 to 134, tintedCallouts 148 to 140 (falls
+   only; the merges' falls and this unit's two struck shadows' inks).
+4. `tests/design/dossierDeviceCeilings.base.json`: 84 cells banked lower by the test's own switch, none higher (the new look's
+   tabs draw no box, stripe, pill or bar). A stored record; falls only; FOR THE CHAIR TO STRIKE if a record is not the seat's.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -194,9 +217,7 @@ LEFT RED, EACH NAMED (TO FIX AFTERWARDS):
    name; its tip is the last push named below the units.
 2. The base reds above are this lane's base figures (N-96 (d)). Units (1) to (4) are BUILT and pushed (unit 4 in two parts, the
    second by CURES REDS 2); its four reds left are named under UNIT 4, SECOND PART, LEFT RED.
-3. NEXT, in order: (5) the kill list (`tests/design/deepCraftKillList.test.js`: borderRadius, boxShadow, rgbaLiterals,
-   tintedCallouts over their ceilings on the base; take shadows and the like away where the paper and the blots stand, never
-   raise a ceiling) and `dossierDeviceCeilings` x2; (6) the two first-paint budgets (by what loads first, never by a budget's
+3. NEXT, in order: (5) is BUILT; (6) the two first-paint budgets (by what loads first, never by a budget's
    edit); (7) the second merge's own list (a test of the buttons' lane pinning the landing hero's second button: re-aimed, the
    button stays out; the wash generator's own check run on the tree, a difference cured in the generator's input). Each unit
    run by name first on the tip, pushed alone by `git push origin HEAD:refs/heads/lane/cures-reds-2026-12-16`; one line to the
