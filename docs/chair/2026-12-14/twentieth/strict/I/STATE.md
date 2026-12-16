@@ -106,6 +106,10 @@ control no state prints; nothing to stop. Old beside new:
   alone across the measure (`src/styles/guidePage.css`, the Guide's own sheet), one line each at 1,440 (552 px) and at
   390 (350 px). `tests/design/siteGrammarSheet.test.js` green.
 
+## Phase A of the latest changes (the chair's message of 10:09 UTC, on the owner's word of about 10:07 UTC)
+`TABLE-2.md` (this folder): 24 rows, 5 wrong, 4 stale, 9 missing, 5 checked, 1 no line; 6 HELD; 9 MERGED, 15 COMING.
+NO SOURCE CHANGE. Phase B is built only on the chair's word, after the merges that print the new quoted words.
+
 ## For the chair
 - HELD rows 34, 98 and 111: ruled by message, and built as ruled (34: the price read from `SINGLE_DOSSIER_PRICE`; 98:
   one sentence first, "Share" quoted, then the panel's sentences word for word; 111: the quotation marks alone).
@@ -135,5 +139,6 @@ control no state prints; nothing to stop. Old beside new:
    (`grep -rlE "HowToUse|howto/|about/guide|aboutMapping" tests`), the app-voice walker, then `npm run check:tail` once.
 3. Push by `git push origin HEAD:refs/heads/lane/strict-i-2026-12-16`, the hook's gates; then the close line
    `STRICT I 1 BUILT <sha>` to the chair.
-4. The seventh merge is in (above) and the register is empty. At each later merge: rerun the guard; a quoted word its
+4. PHASE B (TABLE-2.md) waits for the chair's word; build its rows only once their files print their words, each new
+   word into `GUIDE_CONTROLS`, the HELD rows only as the chair rules them. The seventh merge is in (above) and the register is empty. At each later merge: rerun the guard; a quoted word its
    file no longer prints is moved to the word it prints, never invented; one that is gone is a STOP to the chair.
