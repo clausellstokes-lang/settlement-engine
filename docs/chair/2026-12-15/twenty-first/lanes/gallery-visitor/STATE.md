@@ -200,6 +200,34 @@ the cure (31 of 53), green after (53 of 53); `tests/security/galleryCommentVotes
   two reds are the join's own: `tests/security/houseDescReadCensus.test.js` (its pinned total) and
   `tests/security/playerFilesAtRest.test.js` (f) (its census), each red on the one merge's base `485cf28e` as well.
 
+## THE CHAIR'S MESSAGE OF 03:26 UTC ON 2026-12-16
+
+- THE CURE ACCEPTED at `eccc917abbe4818c45e1da4e1e3680ec2dad7030`; the register's two rows and the re-aimed votes case SIGNED BY
+  THE CHAIR; the lane at that sha joins THE FOURTH MERGE.
+- (b) THE THIRD MERGE (`lane/fifth-join-2026-12-13` at `eafdbfab9d96666a04d208396e4716a8e28afa3b`) MERGED IN, no meeting; the
+  files both sides touched (`OutputContainer.jsx`, `organic/DossierRail.jsx`, `organic/dossierRail.css`) keep this lane's lines;
+  this lane's cases green on the merged tree (132 of 132: the guarantee, the switch, the bar's and the box's guards, the votes and
+  the default-grants cases).
+- (c) THE THUMBS-UP: see the STOP sent to the chair (the icons-off gate and its shrink-only roster of direct importers).
+- (c) RULED (the chair's message of 04:03 UTC): the thumb is one shared mask in the line's ink, drawn first by CURES LOOK B 1;
+  this lane merges its sha when the chair sends it and uses it on the Actions vote line and each comment's like. WAITING.
+- (d) THE HEADROOM: BUILT. The page's own clear band above the dark bar is taken out: the bar begins in main's own room, as a
+  settlement's page begins its own (main's padding, the header's hang and 24 px at the desk: the style guide's about 74 px at 1440
+  by 900). NOT MEASURED IN A BROWSER: read from the code (App.jsx's main, which both pages share under the dossier's sheet).
+  With it, the style guide's phone rule: at a phone the picture rests at the page's head, sized to the screen's width, dissolving
+  into the paper, never pinned to the screen. CHOICES MADE, FOR STRIKING: 21. no room of the page's own above the bar (the bar
+  where a settlement page's stands); 22. at a phone the picture 75vw tall, clear for its top 35%, then dissolving to the paper.
+
+## V4 STRUCK BY THE OWNER (the chair's message of 03:49 UTC on 2026-12-16: his words "Don't do this:")
+
+REMOVED: the gold blot at the settlement sheet's foot and its rule in `gallery/galleryVisit.css`; choices 18 to 20 go with it.
+The first Actions line stands as it was, in all four of its cases. The V4 case of `tests/ui/galleryVisitorGuarantee.test.jsx`
+RE-AIMED, not deleted: old "V4: one gold blot under the settlement's sheet carries the box's first line: its words, its state,
+its press"; new "V4 STRUCK BY THE OWNER ...: no button at the settlement sheet's foot; the first Actions line carries its control
+in all four cases" (nothing between the two sheets; Import, Forge your own, Import (premium), and Import signed out opening the
+sign-in pop-up). TO FIX AFTERWARDS again: `tests/lint/launchPillHostWrap.walker.test.js` (this file's count of launch-pill hosts
+goes back to 0). The fourth merge takes this lane at `eccc917a` with V4 in it; this removal joins the merge after.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 STANDING, by the chair's message of 01:41 UTC on 2026-12-16: units 1 and 2 and the look cures V1 to V4 are READ AND ACCEPTED

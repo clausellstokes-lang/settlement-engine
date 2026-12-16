@@ -325,30 +325,196 @@ unit built here was pushed and reported; the chair accepted (5), (6), (8) to (17
 (22) item 2 and 1b; the fields (02:54 ruling) pushed at `6de013df` and reported. NOT BUILT: (21), and the Account's three held
 parts. Scratch tools (the vite server, the walk scripts) are lost with this session and are not needed to read anything here.
 
+# CURES LOOK 2 (the successor, seated 2026-12-16 about 03:12 UTC)
+
+Seat: CURES LOOK 2, a builder seat of the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK), CURES LOOK 1's successor on this
+lane, seated at `0aa137fbe26ab5dcf740a12d9dd0300f2cee71e0` (read by name, equal). Its seating message stands in `seats/` on the
+record (`SEAT-CURES-LOOK-2.txt` when the chair files it); its point 5 (e) holds the owner's orders (27) to (31) of about 03:03 UTC
+on 2026-12-16. ORDER: (27), (28), (29), (30); then, with the third merge in this lane, (31) and the Account's three held parts;
+then (21). The fast track binds (X-7 point 2 (c) to (i)). Base figures taken from CURES LOOK 1 (N-96 (d)); the files a unit
+touches run on the base first (a scratch worktree at `0aa137fb`).
+
+## UNITS (CURES LOOK 2)
+
+| unit | what | state |
+|---|---|---|
+| (27) | the Crisis sub-tab drawn exactly as its siblings: no ground, no blot, no red word, their weight, their underline when chosen | BUILT `e871c611b762fd2561b88c69e21bd7c15ddd2b0a` |
+| (28) | "Rumors & News" loses its purple launch tone, drawn as every other tab | BUILT `1b6693c7fb33c07f62a603533baa0e4a6f19d34c` |
+| (29) | War and Faith hidden behind one switch file each, `src/config/` | BUILT (this push), by the chair's ruling of 04:03 UTC on its STOP; the security file's diff sent for the chair's reading before it joins |
+| (30) | the dossier's bookmark off the window's edge, a margin out of its own width | BUILT `0d31ea1a3de08219e5b3f8c377f5203ce586063e` |
+| merge | THE THIRD MERGE `eafdbfab9d96666a04d208396e4716a8e28afa3b` merged into the lane (a merge) | MADE `5ebb8e4f3` (pushed) |
+| (31) | the Account's AI model choice to the head of Data, its own Save (SECURITY-CLASS PAGE: the chair reads it whole before it joins) | BUILT `e13dd0b1b8bb57e3a1c064b66e5fb45a3262a591` |
+| held | the Account's tabs at 390 to 14 px, its chosen tab a blot, its model choice an underline field | STAND (measured; nothing to build): see below |
+| (37) | (the chair's order of 04:03 and 04:08 UTC, the owner's word of 04:00 UTC) the dossier's chosen sub tab marked by the kit's black blot, not an underline | not begun |
+| (21) | the 23 reds of (12), re-aimed to the ruled floor | BUILT `7eff06b97405eca0c50b6155509c246254873592`: 23 of 23 green |
+
+## UNIT (27)
+
+`src/styles/organicDevices.css`: the three crisis rules taken out whole: the square's hover ground
+(`.lk-tabs__sub.is-crisis.sf-btn:hover`), the older ground (`.lk-tabs__sub.is-crisis { background: var(--lk-bar-ground); color:
+var(--lk-crisis-red); padding: 0 0.7rem; font-weight: 800; }`) and unit (14)'s blot block ("THE CRISIS TAB IS A BLACK INK BLOT").
+In their place one comment. The tab keeps its class `is-crisis` on the markup (pinned by three tests), which now draws nothing:
+the sub-tab's own rules give it the siblings' ink, weight (700), size and no padding; chosen, `.lk-tabs__sub.is-on` gives it their
+2 px rubric underline; the house's hover fill is kept off it by the tabs' own rule (`.lk-tabs__tab--act.sf-btn:hover`). A
+settlement's page draws its tabs by the kit's `IndexTabs` at the desk and on a phone alike, so the phone is cured by the same
+rule. When it shows is unchanged (OutputContainer's `hasCrisisTab`). The token `--lk-crisis-red` (sample sheet) is left, unread.
+The phone's shared `MobileTabStrip` still paints a crisis tone inline, but no settlement's page mounts it (the Account's tabs
+alone do, which carry no crisis): untouched. Ran by name: `organicIndexTabs`, `organicDevices`, `crisisTab`: 40 of 40 (one pin
+re-aimed, signed below); `lookChromeIndexTabs`, `dossierPhoneFloorAllViews`, `dossierDeviceCeilings`, `dossierWordsHold`: their
+8 red alike on the base.
+
+## UNIT (28)
+
+`src/components/OutputContainer.jsx`: the `rumors` entry of the page's tabs is registered without `launchTone(teasers.rumors)`, so
+it carries no `tone` and the kit draws no `is-launch` on it: no purple ground, no gold, no shimmer, at the desk and on a phone.
+Its presence (always registered), its label and its content (RumorsTab, its own teaser inside) unchanged. The teaser hook still
+reads the rumors' teaser (unused by the strip now); War and Faith keep their tone. Ran by name, with the change in:
+`campaignPartsReadThePage` (security, run, not touched: green), `lookChromeIndexTabs`, `dossierWordsHold`,
+`dossierPhoneFloorAllViews`, `dossierDeviceCeilings`, `tierViewerRender`: the reds those of the base alone.
+
+## UNIT (29)
+
+STOPPED at 03:36 UTC on `tests/security/campaignPartsReadThePage.test.jsx`; THE CHAIR'S WORD OF 04:03 UTC: go on, no test weakened;
+every test that needs the War or the Faith tab turns the switch on for its own run, and gains one case showing the tabs absent with
+the switch off; the security control changes only by the switch turned on. BUILT: `src/config/dossierWorldTabs.js` (`WAR_TAB_SHOWN =
+false`, `FAITH_TAB_SHOWN = false`, its comment quoting the owner); `src/components/OutputContainer.jsx` imports them and registers
+War (`...(WAR_TAB_SHOWN ? [war] : [])`) and Faith (`...(FAITH_TAB_SHOWN && hasFaithTab ? [faith] : [])`) only while on. Every nav,
+Jump to, search and link of the page reads the registered tabs, so none reaches either; a link naming one falls back as an unknown
+tab does. Their files, data and the engine unchanged. THE TESTS: a sweep of the 114 files that mount a settlement's page, with the
+switches off, against the lane's tip `7eff06b9`: new reds in five files alone (`cultureTrueGrid.owner` 27, `pageCensus.walker` 1,
+`tierViewerRender` 1, `lookChromeIndexTabs` 1, the security control 1). Those five, and three whose old reds walk every routed tab
+(`dossierDeviceCeilings`, `dossierPhoneFloorAllViews`, `dossierWordsHold`), each take ONE `vi.mock` of the switches' module that turns
+both on for the file's run, from a new helper `tests/helpers/worldTabsSwitch.jsx` (the switches read from the global object, so a
+file that resets its modules reads the same values), and ONE new case, `worldTabsHiddenCase`: with the switches on the page carries
+War and Faith (its control), with them off neither, and World keeps its other tabs. Three files that mock the store hand the case
+the store their own cases give. No assertion removed, loosened or re-aimed; no time added. AFTER: the eight files' reds EQUAL the
+tip's case for case (16, all old), the eight new cases green, run alone as well. `lookChromeIndexTabs` (4) on three faces stays red
+for its own old reasons (TO FIX AFTERWARDS item 1).
+
+## UNIT (30)
+
+MEASURED at 1280, 1440 and 1920 by 900 on a made draft, the box at the left and at the right: at 1280 and 1440 the box stood 216 px
+wide from the sheet's edge (224 px of margin) and its blotched paper (`--wash-box-dl` 32 px, `--wash-box-dr` 29 px, past the box)
+ran past the window's edge: no painting between. At 1920 the margin is 360 and the box stood 144 px off the edge already. CURE
+(`src/components/organic/DossierRail.jsx`, where the part hands the box's width `--lk-bm-w`): the width is the margin (or the
+least) less the box's painted spill on its window side and a new named room `BM_EDGE_GAP_REM` (0.5 rem), capped at the most (13.5
+rem) as before. AFTER: at 1280 and 1440 the box 184 px at the left (187 at the right), its box 40 px off the left edge (37 off the
+right), its paper's blotched edge 8 px clear of the window with the painting through its wandering; at 1920 unchanged (216). The
+sheet and its column do not move (column 225 to 1215 at 1440, before and after); the box's top, its folds and its marks
+unchanged; the phone (no side rail) unchanged. Ran by name: the eight files naming the rail: 103 of 106, the three red
+`frameFloatingPanel`'s, red on the base (CURES LOOK 1, unit (6)).
+
+## THE THIRD MERGE, MERGED
+
+`git merge --no-edit eafdbfab` (the chair's message of 03:26 UTC). ONE COLLISION, as CURES LOOK 1's plan foresaw:
+`src/components/settlements/SettlementCard.jsx`: LIBRARY SHEET 1's row taken (the name is the link that opens it; "Open" gone, with
+it this lane's size for "Open"), and this lane's phone wrap carried onto the name's heading and its link (`whiteSpace: mobile ?
+'normal' : 'nowrap'`); the campaign line's phone wrap and the two wrappers' `position: relative` (units (11), (13)) merged without
+a meeting. Ran by name: the 30 unit files naming the Library's row, folder or ledger, and `organicIndexTabs`, `dossierBookmarks`,
+`dossierRailLive`: 546 of 552, the six red recorded before (`deepCraftKillList` 4, `libraryLedgerPhone`, `lookPanelsFoldMarks`'s
+faith case).
+
+## UNIT (31)
+
+THE ACCOUNT IS A SECURITY-CLASS PAGE; this unit is pushed alone. `src/components/account/AccountProfileSection.jsx`: the "AI model
+preference" label and select taken out, with its two props and its import of the options; "Save profile" stays and saves what it
+saved (the same handler, whose payload still carries the model preference from the same draft). `src/components/AccountPage.jsx`:
+the two model props no longer handed to Profile; handed to Data instead, with `profileError`, `profileSaving`, `profileSaved` and
+`handleSaveProfilePreferences`, exactly as Profile receives them. `src/components/account/AccountDataPrivacySection.jsx` mounts, at the head
+of the section's column (above Import), a NEW presentational file `src/components/account/AccountModelPreferenceField.jsx` (no state,
+no store, no call of its own; its own file because the section stands at its 600-line ceiling, which is not raised): the same label, the same select (`account-model-preference`, the same options, the same
+draft setter) drawn as an underline field (no box, one rule beneath in `--oc-btn-border`, no ground, words at the left edge), and
+beneath it a button (`secondary`, the sepia ordinary action) calling the same handler: "Save", "Saving...", "Saved" (the profile's
+states; "Save" the one new word, ruled by the chair). A failed save prints the handler's own message beneath the field, in the
+section's own error line (`role="alert"`, the danger ink, no tinted box). The field shows only where Data is handed the setter
+(the Account page alone mounts it). NOT CHANGED: the payload, the store's update, every other writer, `AccountIdentitySection.jsx`,
+Data's import, export, take-down, deletion and consent. Seen at 1440 and 390 on the mock: the field on Data, none on Profile, no
+page wider than its window. Ran by name: the 14 files naming the Account's sections and the 4 walkers that read `components/account`: 382 of 382;
+`deepCraftKillList`, `rawColorLiteral`: the four red `deepCraftKillList`'s ceilings, their counts equal to the lane's tip before this unit (45, 51, 125, 138).
+
+## THE ACCOUNT'S THREE HELD PARTS, MEASURED AFTER THE THIRD MERGE
+
+ACCOUNT SHEET 1's sheet (`src/styles/accountSheet.css`) replaced the Account's tabs with a list of links (`.acct-nav`). MEASURED at
+1440 and 390 on the mock: every entry 15 px at both widths (the floor 14 for a pressed word: met); the chosen entry ("Profile")
+has no ground and no edge, marked by its weight (700) alone: no square stands, so no blot is owed (a chosen line of a list, as the
+dossier's box marks its own). The model choice is an underline field since unit (31). NOTHING BUILT for the three.
+THE FLOOR, RE-WALKED (the (12) walk's rule) on the Account's seven sections and the Library at 1440 and 390: under the floor only
+"Available at launch" (12 px, a state, left by name in (12)) and THE DATA SECTION'S PRIVACY BLOCK (`src/components/PrivacySettings.jsx`,
+its notes and switches' lines at 11 px, body text under the floor's 14): NOT RAISED, since order (31) holds that nothing of Data's
+consent changes; sent to the chair.
+
+## UNIT (21)
+
+THE 23 PINS OF (12) (CURES LOOK 1's TO FIX AFTERWARDS item 6), each re-aimed to the ruled floor exactly (14 for a pressed word, 12
+for another needed word), each old beside new under SIGNED BY THE SEAT. A markup capture was taken again ONLY where, with every
+`font-size` masked on both sides, the render equals the old capture byte for byte (checked by a scratch test, never committed).
+RAN on the merged tree, the six files: 84 of 89; THE FIVE RED ARE NOT OF THE 23: `phoneChromeFloor.census`'s three base reds
+(CURES LOOK 1's item 1) and `editorHalo` A2a and A2b, whose opened sheet differs from its capture by MORE THAN THE FLOOR (the
+sheet's frame, its inks as the site's tokens, its close "×" now "Close": another lane's redraw), so by the order NOT re-aimed: listed.
+
+## CHOICES MADE, FOR STRIKING (CURES LOOK 2)
+
+1. (27) The crisis tab, chosen, is underlined as its siblings are, and its words take the siblings' ink; nothing of red remains on
+   it, idle or chosen.
+2. (30) The margin is the box's painted spill (32 px at the left, 29 at the right) and 0.5 rem more, so the paper's blotched edge
+   stands 8 px clear of the window and the painting shows through its wandering: a hint, not a gap. Where it is taken, the box may
+   stand under its least width (184 px against 192), its longest lines wrapping, rather than the sheet's column narrowing.
+3. (31) The Data section's Save is the sepia ordinary button (`secondary`), not the gold (the style guide: one gold per view;
+   Profile's "Save profile" keeps its own). The field stands above Import, before the section's first block.
+4. (31) A failed save is told beside the button that was pressed: the handler's message, unchanged, printed in Data in Data's own
+   plain error line (Profile's tinted box would add a callout to a ceiling); Profile still prints it in its own box.
+
+## SIGNED BY THE SEAT (N-96) (CURES LOOK 2)
+
+1. (27) `tests/ui/organicIndexTabs.test.jsx`, case (7): old `expect(css).toMatch(/\.lk-tabs__sub\.is-crisis\.sf-btn:hover...
+   background-color: var(--lk-bar-ground)/)`; new: no rule of the sheet names `.is-crisis`, and the tabs' own hover rule
+   (`.lk-tabs__tab--act.sf-btn:hover:not(:disabled) { background-color: transparent; }`) stands; the cause: the rule this unit takes
+   out by the owner's word, re-aimed to what replaces it (no looser: it pins both the absence and the hover fill kept off).
+
+2. (21) `tests/components/helpPopoverName.test.jsx` (16 cases): old, the base capture compared with one normalized token (the
+   Button's corner); new, a second named token on the base side only, the mark's `font-size: 11px; font-weight: 800; cursor:
+   pointer;` read at 14 px (the pressed floor, the shared Button's small size since (12)), and the last describe asserts positively
+   that the drawn mark carries 14 px and not 11; the stored base unchanged.
+3. (21) `tests/components/publicChromeFloor.census.test.js` (3): "DESKTOP IS UNTOUCHED": old `chromeFontSize(px, false) === px`; new
+   `=== Math.max(px, DESK_CHROME_FLOOR)` (prose's identity kept); the roster's `src/App.jsx` row: old chrome 1, new 0 (the bottom
+   bar's one site now a plain 14 px since (12)); the liveness floor: old `>= 10`, new `>= 9`, by that one site and no other.
+4. (21) `tests/components/phoneChromeFloor.census.test.js` (1): the RULINGS row `src/components/primitives/Button.jsx` (count 1)
+   deleted, its last ruling cured by (12) (a ruling deleted tightens the guard).
+5. (21) `tests/components/dossierPhoneProse.test.jsx` (1): old the desk chip `toBe(10)`; new `toBe(Math.max(10, DESK_CHROME_FLOOR))`
+   and `toBe(12)`.
+6. (21) `tests/components/createFormFrame.disclosureDefault.base.json` (1 case): the Disclosure's default render taken again, shut
+   and open; its one change the floor (the mark 11 to 12 px, the hint 10 to 12 px), every other byte equal (sizes masked).
+7. (21) `tests/components/primitives/editorHalo.test.jsx` A1 (1): the popup's capture taken again; its one change the floor (its
+   title 9 to 12 px, its body 10 to 12 px), every other byte equal (sizes masked); its note names the move.
+
+## TO FIX AFTERWARDS (CURES LOOK 2)
+
+00. `tests/components/primitives/editorHalo.test.jsx` A2a and A2b: the two sheets' opened captures differ by more than the floor
+   (the sheet redrawn in the new look); for whoever owns that redraw (CURES REDS 2), not re-aimed here. Under the floor and not of
+   the 23, seen while re-aiming: the help popover's own body (11 px) and link (10 px) in `HelpPopover.jsx`.
+
+0. The Data section's privacy block (`PrivacySettings.jsx`) at 11 px: under the floor, held by order (31)'s "nothing of consent
+   changes" until the chair rules.
+
+1. `tests/ui/lookChromeIndexTabs.test.jsx` (4) on three faces, `dossierPhoneFloorAllViews` (2), `dossierDeviceCeilings` (2),
+   `dossierWordsHold` (1): red on the base `0aa137fb` alike, unchanged by (27).
+
 ## RESUME PLAN (for a successor on another account)
 
-1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole, the seating message (record:
-   `seats/` or `prompts/START-CURES-LOOK-1.txt` under `docs/chair/2026-12-15/twenty-first/` on `lane/chair-2026-11-08`), the
-   order `orders/ORDER-0107-CURES-LOOK-1.txt`, COMMON-TWENTIETH and COMMON-TWENTY-FIRST, then the chair's file from X-7 on
-   (and every entry newer than X-9 that names this seat).
-2. BUILT AND PUSHED: (5), (6), (8) to (17), and (22) whole (item 1 amended, item 2, 1b, the fields). THE CHAIR'S ORDER OF
-   02:56 UTC: the fields (done), then (21), then the Account's parts after the third merge. NEXT: (21) (the 23 reds of (12),
-   TO FIX AFTERWARDS item 6, each re-aimed to the ruled floor exactly, 14 for a pressed word and 12 for another needed word;
-   a markup capture retaken only where the floor's size is its one change; each old beside new under SIGNED BY THE SEAT; a
-   case needing more than the floor's change is listed and stopped on). (18) to (20) are another builder's. HELD until ACCOUNT
-   SHEET 1's sheet is in this lane: (12)'s Account section tabs at 390, (22) item 2's Account chosen tab (its blot) and the
-   Account's model choice (an underline field). End
-   the turn after each push.
-3. WHEN THE CHAIR NAMES THE THIRD MERGE'S SHA (by message; the join `lane/fifth-join-2026-12-13` stood at the second merge
-   `bb487ca5` at 02:23 UTC): `git fetch origin lane/fifth-join-2026-12-13`, check its tip is that sha, then `git merge --no-edit
-   <sha>` (a merge, never a rebase). EXPECTED MEETINGS: `settlements/CampaignFolder.jsx` and `settlements/UnassignedLedger.jsx`
-   (this lane: each scroll wrapper's `position: relative`, unit (11)); `settlements/SettlementCard.jsx` (this lane: the name's
-   and the campaign line's `whiteSpace` at a phone, "Open"'s size, unit (13); LIBRARY SHEET 1 removes "Open": take its row and
-   carry the two phone `whiteSpace` lines onto whatever holds the name and the campaign); `src/styles/galleryPage.css` is not
-   touched here; the pricing sheet and the site grammar have this seat's section at their foot. Then re-run the Library walk
-   (no phone page wider than its window; both tables inside their wrappers at 390 and 360) and the floor census on the
-   Library, the Account and the visitor's page of a Gallery settlement, raise the Account's tabs (and any new place under the
-   floor) as unit (12) did, run the tests the units touched, push, one line to the chair.
-4. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
-   `--no-verify`. The scratch tools (a vite server in `--mode e2e` on 5173; Playwright scripts against it; a scratch config with
-   `executablePath: '/opt/pw-browsers/chromium'`, traces off, for a spec) are not committed and must be made again.
+1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole (CURES LOOK 1's part, then CURES LOOK
+   2's), the seating message of CURES LOOK 2 (record `lane/chair-2026-11-08`, `docs/chair/2026-12-15/twenty-first/seats/`), its
+   start chain (`prompts/START-CURES-LOOK-1.txt`, `orders/ORDER-0107-CURES-LOOK-1.txt`), COMMON-TWENTIETH and COMMON-TWENTY-FIRST,
+   then the chair's file `CHAIR-HANDOFF-TWENTY-FIRST.md` from X-7 on, and every entry newer than X-9 naming this lane.
+2. BUILT: CURES LOOK 1's units (see its table) and CURES LOOK 2's units marked BUILT above. NEXT: (37) (the chair's order of 04:03 UTC with its add of 04:08), then whatever the chair rules. (29) BUILT: the switch file
+   `src/config/dossierWorldTabs.js` (`WAR_TAB_SHOWN`, `FAITH_TAB_SHOWN`, false) and the two registrations in OutputContainer
+   gated on them; KNOWN: it reds `tests/security/campaignPartsReadThePage.test.jsx` ("the maker's own page (the control): ...
+   the War tab print as today"), a pin under `tests/security/`: a STOP by its label, sent to the chair, not re-aimed; (30) the
+   bookmark's margin: BUILT; then (31) and the Account's three held parts with the
+   third merge (THE CHAIR'S MESSAGE OF 03:26 UTC: pushed at `eafdbfab9d96666a04d208396e4716a8e28afa3b` on
+   `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
+   the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
+   (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
+3. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
+   `--no-verify`. After each push one line to the chair (session_019yED1Q88q87QZZumdG6rAK): CURES LOOK 2 UNIT <n> BUILT <sha>,
+   with the count of CHOICES MADE; or CURES LOOK 2 STOP and the label. Scratch tools (a vite server in `--mode e2e`, Playwright
+   with `executablePath: '/opt/pw-browsers/chromium'`) are not committed and must be made again.

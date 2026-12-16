@@ -550,7 +550,9 @@ describe('(f) the injected rules: exported spellings, injected once, out of the 
     expect(/scroll-padding-bottom\s*:/.test(css)).toBe(false);
     expect(/scroll-margin\s*:/.test(css)).toBe(false);
     expect(/@media\s+print/.test(css)).toBe(false);
-    expect(css).toMatch(/\.sf-landing-hero\s*\{[^}]*min-height:\s*86vh/);
+    // the phones' 86vh stays a rule of the landing's own (CURES REDS 2: it left this sheet with the landing's welcome rules
+    // for src/styles/siteLate.css, loaded with the lazy landing; still never composed from the footer's variables)
+    expect(readFileSync(join(ROOT, 'src/styles/siteLate.css'), 'utf8')).toMatch(/\.sf-landing-hero\s*\{[^}]*min-height:\s*86vh/);
   });
 });
 

@@ -16,7 +16,7 @@
  *               "Unlimited saves" stays.
  *
  * Pure presentational. Receives the resolved counts/tier + an onUpgrade callback
- * (routes to the canonical premium-value surface) and an onSignIn callback. No
+ * (routes to the canonical premium-value surface). No
  * store reads, no rng. The cap (`max`) is passed in by the parent from the store's
  * maxSaves() — the free floor of 3 is never hardcoded here.
  */
@@ -42,10 +42,9 @@ export const PREMIUM_PITCH = 'Unlock the simulation: advance time, run campaigns
  *   used: number,
  *   max: number,
  *   onUpgrade?: () => void,
- *   onSignIn?: () => void,
  * }} props
  */
-export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn }) {
+export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
   const mobile = useIsMobile();
   const isPremium = tier === 'premium' || max === Infinity;
   const isAnon = tier === 'anon';
@@ -127,12 +126,10 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
         </div>
       )}
 
-      {/* Funnel CTA — anon signs in; free upgrades. The pitch names the SIMULATION. */}
-      {isAnon ? (
-        <Button variant="gold" size="sm" onClick={() => onSignIn?.()}>
-          Sign in
-        </Button>
-      ) : !isPremium ? (
+      {/* Funnel CTA: free upgrades. The pitch names the SIMULATION. A visitor with no account is shown the line above
+          alone: the Library's own "Sign in" went by the owner's word of 2026-12-16 (LINK REACH 1, unit (35)), the
+          header's SIGN IN standing at the top at every width. */}
+      {!isAnon && !isPremium ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           {!pitchWithheld && <span data-testid="premium-pitch" style={{
             // Tint-only token-pill (no border): a bordered chip inside the

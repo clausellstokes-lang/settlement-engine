@@ -126,6 +126,10 @@ describe('HomeLanding — scrollable landing', () => {
       const pills = screen.getAllByText(pill).filter((el) => el.closest('[aria-hidden="true"]'));
       expect(pills, `waypoint pill missing: ${pill}`).toHaveLength(1);
     }
+    // The strict pass, unit A, row D2: the Realm's door's mark is heard, not hidden with the road's marker.
+    const realmMarks = document.querySelectorAll('#realm [data-under-development-mark]');
+    expect(realmMarks.length).toBeGreaterThan(0);
+    for (const mark of realmMarks) expect(mark.closest('[aria-hidden="true"]')).toBeNull();
     expect(screen.queryByText('The voice')).toBeNull();
     expect(screen.queryByText('The commons')).toBeNull();
     // anchored: the loop immediately above asserts all FIVE surviving pills are present,
@@ -463,7 +467,7 @@ describe('HomeLanding — scrollable landing', () => {
     galleryRows.items = [
       { slug: 'ashford-9f2',    name: 'Ashford-on-Vell', tier: 'town',    population: 1840, netVotes: 12, imageUrl: '' },
       { slug: 'harrowgate-3a1', name: 'Harrowgate',      tier: 'city',    population: 9200, netVotes: 7,  imageUrl: '' },
-      { slug: 'pellmoor-77c',   name: 'Pellmoor',        tier: 'village', population: 610,  netVotes: 3,  imageUrl: '' },
+      { slug: 'pellmoor-77c',   name: 'Pellmoor',        tier: 'village', population: 610,  netVotes: 1,  imageUrl: '' },
     ];
     renderLanding();
     await screen.findByText(landing.commons.h2);
@@ -473,7 +477,15 @@ describe('HomeLanding — scrollable landing', () => {
     }
     // Each real row carries its vote count (registry copy) and a REAL route out.
     expect(screen.getByText(tl('commons.votes', { n: 12 }))).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: landing.commons.open })).toHaveLength(3);
+    // The strict pass, unit A: one vote reads as the Gallery prints it (row E5); the figure carries its
+    // label (row E6); each row's button names its row (row E7).
+    expect(screen.getByText('1 vote')).toBeTruthy();
+    expect(screen.queryByText('1 votes')).toBeNull();
+    expect(screen.getByText('Population 1,840')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /^Open / })).toHaveLength(3);
+    for (const row of galleryRows.items) {
+      expect(screen.getByRole('button', { name: `Open ${row.name}` })).toBeTruthy();
+    }
     // ...and the curated trio yields to them: the samples are the FALLBACK, not a
     // permanent strip. (queryByRole returns null, so this negative carries its own
     // liveness — the three row names above are asserted present on the same render.)
@@ -697,7 +709,8 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
 describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-12-08)', () => {
   // A Button carries its fill in --sf-btn-bg (the class paints it); a span carries it inline.
   const fill = (el) => el.style.getPropertyValue('--sf-btn-bg') || el.style.background;
-  const goldFilled = (el) => /^(#C9A24C|rgb\(201, 162, 76\))$/i.test(fill(el));
+  // the main action's ink by its token (CURES LOOK B 1, unit (18): today's gold on the landing's painting and dark scene)
+  const goldFilled = (el) => /^(#C9A24C|rgb\(201, 162, 76\)|var\(--oc-btn-blotgold\))$/i.test(fill(el));
   test('desk, signed out: the gold fill is on the two "Forge your first settlement" buttons and nothing else', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });

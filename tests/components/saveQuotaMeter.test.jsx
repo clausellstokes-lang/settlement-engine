@@ -52,9 +52,10 @@ describe('SaveQuotaMeter — tier states', () => {
   // the account is FREE, and it holds a bounded number of settlements. The
   // number is the DERIVED free-tier cap, never a hand-typed digit — `max` is 0
   // for anon, so the promise cannot be read off this viewer's own quota.
-  it('anon → a free account and the derived save cap, no meter, Sign in CTA', () => {
-    const onSignIn = vi.fn();
-    render(<SaveQuotaMeter tier="anon" used={0} max={0} onSignIn={onSignIn} />);
+  // RE-AIMED (LINK REACH 1, unit (35); the owner's word of 2026-12-16): the meter's own "Sign in" button went (the header's
+  // SIGN IN stands at the top at every width); the line stays word for word and stays plain text, no control in the meter.
+  it('anon → a free account and the derived save cap, no meter, no control of its own (the line plain text)', () => {
+    render(<SaveQuotaMeter tier="anon" used={0} max={0} />);
     const label = screen.getByTestId('quota-label').textContent || '';
     expect(label).toMatch(/Sign in free/i);
     expect(label).toContain(`save up to ${FREE_SAVE_LIMIT} settlements`);
@@ -63,8 +64,9 @@ describe('SaveQuotaMeter — tier states', () => {
     // anchored: the two assertions above prove the label is the live anon line AND already carries the free cap, so a missing 0 cannot mean a vanished label
     expect(label).not.toMatch(/\b0\b/);
     expect(screen.queryByTestId('quota-bar')).toBeNull();
-    fireEvent.click(screen.getByText('Sign in'));
-    expect(onSignIn).toHaveBeenCalled();
+    expect(screen.queryAllByRole('button'), 'no button in the anon meter').toHaveLength(0);
+    expect(screen.queryAllByRole('link'), 'the line is not made a link').toHaveLength(0);
+    expect(screen.getByTestId('save-quota-meter').querySelectorAll('button, a, [role=button], [role=link]')).toHaveLength(0);
   });
 
   it('free → Upgrade CTA routes to the premium-value surface', () => {

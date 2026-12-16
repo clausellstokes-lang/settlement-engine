@@ -217,6 +217,76 @@ files (`map/WorldPulsePanel.jsx`, `map/AdvanceReport.jsx`, the map being tabled)
 `design/organic/motion.js` (class names built at run time) print some of those families, so a move must leave theirs or
 touch the map; for the chair to order with the JS half or apart.
 
+### UNIT 6, AS RULED (the chair's message of 03:26 UTC on 2026-12-16)
+
+THE RULING: the script overage is neither cut nor signed: TO FIX AFTERWARDS (below), the chair carries it to the owner's list;
+no ceiling raised, no cut in the engine's store or generate path. THE STYLE HALF BUILT NOW.
+
+THE THIRD MERGE FIRST (the ruling's (c)): `eafdbfab9d96` merged into the lane (`c6fd7182e`), one collision
+(`tests/ui/lookSiteSignOut.test.jsx`, taken whole from the merged side: ACCOUNT SHEET 1 moved "Sign out" into its menu); on
+the merged tree `washWrapper`'s calm painted example moved from `account` (now on its own wash) to `admin`, and the kill list
+banked the merged lanes' falls (rgbaLiterals 134 -> 123, tintedCallouts 140 -> 138).
+
+THE STYLE HALF, BUILT: the rules of `organic.css` that no module of the first page prints moved whole and in their order to
+`src/styles/organicKit.css`, imported by each lazy module that prints one of them. FAMILIES MOVED: `oc-surface` (the role vars
+and `oc-field`), `oc-prose`, `oc-display`, `oc-eyebrow`, `oc-ink*`, `oc-rubric`, `oc-entry`, `oc-register`, `oc-margin-note`,
+`oc-dropcap`, `oc-dropcap-prose`, `oc-rule`, `oc-ornament`, `oc-cartouche`, `oc-colophon`, `oc-grain`. STAYED in `organic.css`:
+the motion grammar (every `oc-m-*`, which the map's two files, Toast and `motion.js` print), the arrival (`GenerateWizard.jsx`;
+the reduced-motion block reads it) and reduced motion. IMPORTERS: `organic/Manuscript.jsx`, `Register.jsx`, `Rule.jsx`,
+`Ornament.jsx`, `HouseColophon.jsx`, `TonightSheet.jsx`, `session/SessionMode.jsx`, `organic/samples/look/LookOverview.jsx`
+(the other samples print through Manuscript or Register). No prerendered page prints a moved class (the built HTML searched).
+THE FIGURE: render-blocking CSS 28,361 B on the merged tree (the third merge brought about 5.7 KB) -> 22,742 B; the kit's
+sheet 5,620 B, loaded with the kit. Still 2,942 over the 19,800 budget: TO FIX AFTERWARDS. THE PICTURES (desk 1440 x 900 and
+phone 390 x 844, reduced motion, the built preview, before = the merged tree): nine routes (/, /create, /gallery,
+/settlements, /compendium, /pricing, /about/guide, /account, /terms) EQUAL TO THE PIXEL, 18 of 18 (a phone /create difference
+of 8 pixels was shown noise: two takes of one build differ by it, and the retake equals the before). The made dossier
+(Create, "Visit Cnocby": a fresh town each press, so no pixel compare) compared by computed style: every class set present in
+both builds draws the same, every moved `oc-*` class among them; the two sets that differ (`lk-entry`, one `lk-verb`) are of
+the unchanged kit sheet and of content only one town printed. RE-AIMED, each to read the rules where they stand:
+`organicMaterial` (the grain's tiles in `organicKit.css`), `organicVerb` (the prose link rule read from both sheets in order),
+`organicSamples` (the sheet read back as one by splicing the kit at the cut: byte-equal to the old `organic.css`, proved, so
+no fixture moves). RUNS: every test that reads the sheets or prints the families (68 files) red only where the tip was red
+before the change (22, the same cases); eslint clean.
+
+TO FIX AFTERWARDS (unit 6 and the merge): the first-paint SCRIPT closure 1,312,088 raw (budget 1,175,492; gzip and Brotli over
+in step; measured after the merge), FIRST PAINT 2's named cut (the region's code and the supply's tables leaving the store's
+boot path) for the owner's list; the render-blocking CSS 22,742 against 19,800; `tests/build/washOutlines.test.js` "phone:
+the noise is stitched..." red on the merged tree (the third merge's, not this seat's); `createFirstScreen.guards` 12 red.
+
+## THE CHAIR'S UNITS OF 04:03 UTC ON 2026-12-16 (CURES REDS 2): (1) the phone's wash-outline red; (2) the render-blocking CSS
+under its budget, by moving rules out of the first paint; (3) the fourth merge when its sha comes, its reds outside the
+security folder cured or listed; (4) after CURES LOOK B 1's (26) and (36) join, the 12 reds of `createFirstScreen.guards`.
+
+### (1) THE PHONE'S WASH-OUTLINE RED. BUILT
+
+`tests/build/washOutlines.test.js` "phone: the noise is stitched...": the generator (`scripts/generate-wash-outlines.mjs`)
+gives the phone the desk's wandering foot since CURES LOOK 1 unit (9) (`86830e160`, the chair's X-8 point 6 (9), in the
+third merge): the phone's paper's sides begin `above` (9) rows higher and its core is cut from the image's first row, as the
+desk's. The case still computed the phone by the old drawing (the noise 586 tall, the cut from row 117). RE-AIMED to the
+generator's recipe on both faces (the noise 595 tall, the cut from row 0); the generator's own `--check` green; 55 of 55.
+
+### (2) THE RENDER-BLOCKING CSS UNDER ITS BUDGET. BUILT: 22,742 -> 19,762 B (budget 19,800)
+
+THE CAUSE OF THE REST: the third merge's 5.7 KB is LINK REACH 1's section of `styles/a11y.css` (the link's sign), another
+seat's section of a shared sheet: not touched. THE METHOD, unit 6's: rules of `src/index.css` that no module of the first page
+prints and no prerendered page prints (the built HTML searched for each) moved whole and in their order to
+`src/styles/siteLate.css`, imported by the lazy modules that print them. MOVED: the landing's scrollable welcome (the hero and
+closer scene scrims, the cream, the cue and its keyframes, the journey's legs, the brief's fade; `.hero-dark` stays, a
+first-page module prints it), Create's mode card, the readability helpers and the proof pair, the one door and the small-cap
+line, and `.tab-strip`'s scrollbar and `.output-tab-btn` (printed by no module today: moved, not deleted). IMPORTERS:
+`HomeLanding.jsx`, `home/LandingBelowFold.jsx`, `home/LandingArtifacts.jsx`, `generate/ModeSelector.jsx`,
+`gallery/GalleryTopbar.jsx`, `AiAnalystPanel.jsx`, `InterviewPanel.jsx`, `surveyor/SurveyorDoor.jsx`,
+`surveyor/SurveyorWorkshop.jsx`, `surveyor/surveyorPanelKit.jsx` (`SurveyorTextIntentShell.jsx`, guarded by an exact
+allowlist of its imports, takes none: its one importer, the door, carries the sheet). THE CASCADE: the door's tab carries a
+class of its own, so the shared Button never draws it as a blot (no tie with `blot.css`); `surveyorChat.css` outranks the
+base door rule by doubled selectors in any order. THE PICTURES (the same nine routes, desk and phone, the built preview,
+against the merged tree's): EQUAL TO THE PIXEL, 18 of 18. The door is drawn for a signed-in member alone, so no picture shows
+it (no account is signed in, by COMMON point 1); its rules moved unchanged. RE-AIMED, each to read the rule where it stands:
+`pinnedFooter` (the phones' 86vh of the landing hero in `siteLate.css`), `surveyorDoorPress` (the door's `translate`).
+`tests/build/firstPaintNonJs.test.js` 8 of 8 with `VERIFY_DIST=1`. RUNS: every test that names a printer or a moved class (51
+files) red only where the tip was red before the change (`createFirstScreen.guards` 12, `phoneChromeFloor` 3, `proseNumerics`
+2, `landingFixtureFreshness` 2); eslint clean.
+
 ## UNIT 7: THE SECOND MERGE'S OWN LIST. BUILT (nothing to change) (CURES REDS 2)
 
 - THE HERO'S SECOND BUTTON: no test or browser case pins it (every spec and test searched by its names); `homeLanding`
@@ -272,7 +342,8 @@ touch the map; for the chair to order with the JS half or apart.
    name; its tip is the last push named below the units.
 2. The base reds above are this lane's base figures (N-96 (d)). Units (1) to (4) are BUILT and pushed (unit 4 in two parts, the
    second by CURES REDS 2); its four reds left are named under UNIT 4, SECOND PART, LEFT RED.
-3. NEXT: (5) and (7) are BUILT; (6) is STOPPED FOR THE CHAIR (its section above): build it only as the chair's ruling
+3. NEXT: units 1 to 7 are BUILT or RULED (6: the style half built, the script half ruled TO FIX AFTERWARDS). Nothing of
+   the start file is left; a further unit comes by the chair's message or an X entry. Formerly: (6) was STOPPED FOR THE CHAIR (its section above): build it only as the chair's ruling
    says, by the record (`CHAIR-HANDOFF-TWENTY-FIRST.md`, an X entry naming CURES REDS) or its message. As it stood: (6) the two first-paint budgets (by what loads first, never by a budget's
    edit); (7) the second merge's own list (a test of the buttons' lane pinning the landing hero's second button: re-aimed, the
    button stays out; the wash generator's own check run on the tree, a difference cured in the generator's input). Each unit
