@@ -19,7 +19,28 @@ overrides (i) to (ix) stand over both files. The chair's entries read at seating
 2. THE TABLE, whole: `TABLE.md` beside this file (77 rows; 5 rewritten, 3 held).
 3. THE TABLE PUSHED at `8c54546c22fb99526d90fbc9bae4ad420421fc39`; the chair sent one line.
 4. THE SECOND PEN read it before the build: 22 marks, 3 taken (all into held drafts), each answered in `TABLE.md`.
-5. THE BUILD: the five rewritten rows, built in one commit with their pins (below).
+5. THE BUILD: the five rewritten rows, built in one commit with their pins (below), pushed at
+   `96ccfef0d`.
+6. THE COMPARE SECTION (the chair's order of 03:43 UTC, by the owner's word, filed as `orders/ORDER-0343-STRICT-A-1.txt`
+   on the record): About's "How SettlementForge compares" names no peer; each rung is the kind of tool it compares.
+   It reached this seat through the record after the landing's build was made: the order said FIRST, and this seat's
+   slip is that it read the record for newer entries only after its build (seating point 8 asks it before each unit).
+   NOT FAST TRACK: the chair reads it whole before it joins.
+
+## THE COMPARE SECTION, OLD BESIDE NEW (`src/components/about/CompareSection.jsx`; the peers' names left out here)
+
+| Place | Old | New |
+|---|---|---|
+| First rung's head | "[a peer's name] and map-first tools" | "Map-first tools" |
+| First rung's paragraph | "[The peer] is a first-class map and hex editor, and it will populate a city with NPCs and shops as it draws. What it does not do is move time forward or tell you why the place is the way it is. Draw the world there, then ..." | "A map-first tool is a fine map and hex editor, and some will fill a city with NPCs and shops as they draw. Most do not move time forward or tell you why the place is the way it is. Draw the world there, then ..." (the rest word for word) |
+| Second rung's head | "[a peer's name] and campaign wikis" | "Campaign wikis" |
+| Second rung's paragraph | "[The peer] is excellent at organizing and cross-linking the lore you already have. It does not generate settlements, and it does not run time forward. Use SettlementForge to forge coherent settlements and export the brief, then store and interlink them in [the peer] as your living campaign bible." | "A campaign wiki is excellent at organizing and cross-linking the lore you already have. It does not build settlements for you, and it does not run time forward. Use SettlementForge to forge coherent settlements and export the brief, then store and interlink them in your wiki as your living campaign bible." |
+| The section's heading | "How SettlementForge compares" | (unchanged) |
+
+No line of ours there is a held kind. The voice register's row for the second paragraph left with its line (the
+register only shrinks: 1 row and 1 line fewer). Pins kept: "history inside its settlements" and
+"<strong>forge</strong>" (`tests/copy/wordsBuildC.pins.test.js`). Out of scope and unchanged, as ordered: the old
+addresses' entries in `src/lib/routes.js` and `src/lib/seo.js`.
 
 ## THE BUILD'S MOVES, OLD BESIDE NEW (for the owner's veto)
 
