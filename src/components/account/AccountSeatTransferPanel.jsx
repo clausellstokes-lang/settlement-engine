@@ -22,8 +22,6 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { INK, BODY, MUTED, SECOND, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import { t } from '../../copy/index.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { proseFontSize } from '../../design/proseScale.js';
 
 const INCOMING_ACTIONABLE = ['initiated', 'nominee_verified', 'awaiting_payment'];
 const OUTGOING_LIVE = ['initiated', 'nominee_verified', 'awaiting_payment', 'cooling'];
@@ -35,7 +33,7 @@ function Row({ label, children }) {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: SP.md,
       minHeight: 44, padding: `${SP.sm}px 0`, borderBottom: `1px solid ${BORDER}`,
     }}>
-      <span style={{ fontSize: FS.sm, color: INK, fontWeight: 600 }}>{label}</span>
+      <span style={{ fontSize: FS['14'], color: INK, fontWeight: 600 }}>{label}</span>
       <span style={{ flexShrink: 0 }}>{children}</span>
     </div>
   );
@@ -44,7 +42,7 @@ function Row({ label, children }) {
 const textInputStyle = {
   width: 220, minHeight: 44, boxSizing: 'border-box',
   padding: `${SP.sm}px ${SP.sm}px`, border: `1px solid ${BORDER}`,
-  background: 'transparent', color: INK, fontFamily: sans, fontSize: FS.sm,
+  background: 'transparent', color: INK, fontFamily: sans, fontSize: FS['14'],
 };
 const codeInputStyle = { ...textInputStyle, width: 140, letterSpacing: '0.3em', textAlign: 'center' };
 
@@ -64,7 +62,6 @@ export function noteAria(tone) {
 }
 
 function Note({ children, tone = 'muted' }) {
-  const mobile = useIsMobile();
   const color = tone === 'danger' ? swatch.danger : tone === 'success' ? swatch.success : MUTED;
   const accent = tone === 'danger' ? swatch.danger : SECOND;
   const aria = noteAria(tone);
@@ -72,7 +69,7 @@ function Note({ children, tone = 'muted' }) {
     <div
       role={aria.role}
       aria-live={aria['aria-live']}
-      style={{ paddingLeft: SP.md, borderLeft: `3px solid ${accent}`, fontSize: proseFontSize(FS.xs, mobile), color, marginTop: SP.sm, lineHeight: 1.55 }}
+      style={{ paddingLeft: SP.md, borderLeft: `3px solid ${accent}`, fontSize: FS['14'], color, marginTop: SP.sm, lineHeight: 1.55 }}
     >
       {children}
     </div>
@@ -163,8 +160,8 @@ function BuybackAffordance({ onDone }) {
 
   return (
     <div style={{ marginTop: SP.xl }}>
-      <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>Sell your seat back</div>
-      <p style={{ fontSize: FS.sm, color: BODY, lineHeight: 1.6, margin: `${SP.xs}px 0 ${SP.sm}px` }}>
+      <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Sell your seat back</div>
+      <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.6, margin: `${SP.xs}px 0 ${SP.sm}px` }}>
         You can sell your Founder seat back to SettlementForge at any time. The seat returns
         to the pool and you receive the standing buyback amount at the payout form you elect.
       </p>
@@ -284,7 +281,7 @@ export default function AccountSeatTransferPanel({ auth }) {
           {/* ── Incoming: a nominee with a pending invitation ── */}
           {incoming && (
             <div>
-              <p style={{ fontSize: FS.sm, color: BODY, lineHeight: 1.6, margin: `0 0 ${SP.sm}px` }}>
+              <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.6, margin: `0 0 ${SP.sm}px` }}>
                 You have been offered Founder seat #{incoming.seat_id} for $99, through the
                 official transfer process.
               </p>
@@ -380,7 +377,7 @@ export default function AccountSeatTransferPanel({ auth }) {
           {/* ── Outgoing: a founder with no live case → the initiate flow ── */}
           {!incoming && !outgoing && isFounder && (
             <div>
-              <p style={{ fontSize: FS.sm, color: BODY, lineHeight: 1.6, margin: `0 0 ${SP.sm}px` }}>
+              <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.6, margin: `0 0 ${SP.sm}px` }}>
                 Transfer your Founder seat to another person through the official process:
                 a fixed $99 price ($49.50 to you), a 72-hour review period, and verification
                 of both parties. This does not move your account, credits, or worlds.

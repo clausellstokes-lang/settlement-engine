@@ -4,13 +4,11 @@
  * HTML. Opening a detail, not merely visiting this section, marks it read.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { BODY, BORDER, CARD_HDR, GOLD_SOFT, GOLD_TXT, INK, SECOND, SP, FS, swatch } from '../theme.js';
+import { BODY, BORDER, CARD_HDR, GOLD_SOFT, GOLD_TXT, INK, SECOND, SP, FS } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
 import Section from './AccountSection.jsx';
 import { useOperatorMessages } from './OperatorMessagesProvider.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 function formatMessageDate(value) {
   if (!value) return 'Date unavailable';
@@ -30,7 +28,6 @@ function senderRoleLabel(senderRole) {
 }
 
 export default function AccountMessagesSection({ onReply }) {
-  const mobile = useIsMobile();
   const { messages, loading, loadingMore, hasMore, error, refresh, loadMore, markRead } = useOperatorMessages();
   const [selectedId, setSelectedId] = useState(null);
   const selected = useMemo(
@@ -51,7 +48,7 @@ export default function AccountMessagesSection({ onReply }) {
     <Section title="Messages">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
         {error && (
-          <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', color: BODY, fontSize: FS.sm }}>
+          <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', color: BODY, fontSize: FS['14'] }}>
             <span style={{ flex: 1 }}>{error}</span>
             <Button variant="secondary" size="sm" onClick={refresh}>Retry</Button>
           </div>
@@ -67,15 +64,15 @@ export default function AccountMessagesSection({ onReply }) {
                 <Pill bg={selected.messageClass === 'announcement' ? GOLD_SOFT : CARD_HDR} color={selected.messageClass === 'announcement' ? GOLD_TXT : BODY}>
                   {classLabel(selected.messageClass)}
                 </Pill>
-                <span style={{ color: BODY, fontSize: chromeFontSize(FS.xs, mobile) }}>{formatMessageDate(selected.createdAt || selected.deliveredAt)}</span>
+                <span style={{ color: BODY, fontSize: FS['14'] }}>{formatMessageDate(selected.createdAt || selected.deliveredAt)}</span>
               </div>
-              <div style={{ color: SECOND, fontSize: chromeFontSize(FS.xs, mobile), marginBottom: SP.xs }}>
+              <div style={{ color: SECOND, fontSize: FS['14'], marginBottom: SP.xs }}>
                 SettlementForge, {senderRoleLabel(selected.senderRole)}
               </div>
               <h3 id={`operator-message-${selected.id}`} style={{ color: INK, fontSize: FS.xl, margin: `0 0 ${SP.md}px` }}>
                 {selected.subject}
               </h3>
-              <div style={{ color: INK, fontSize: FS.md, lineHeight: 1.65, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+              <div style={{ color: INK, fontSize: FS['14'], lineHeight: 1.65, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
                 {selected.body}
               </div>
             </div>
@@ -86,9 +83,9 @@ export default function AccountMessagesSection({ onReply }) {
             )}
           </article>
         ) : loading && messages.length === 0 ? (
-          <div role="status" style={{ color: BODY, fontSize: FS.sm, padding: `${SP.md}px 0` }}>Opening your messages…</div>
+          <div role="status" style={{ color: BODY, fontSize: FS['14'], padding: `${SP.md}px 0` }}>Opening your messages…</div>
         ) : messages.length === 0 && !error ? (
-          <div style={{ color: SECOND, fontSize: FS.sm, lineHeight: 1.5 }}>
+          <div style={{ color: SECOND, fontSize: FS['14'], lineHeight: 1.5 }}>
             You have no messages from SettlementForge.
           </div>
         ) : (
@@ -106,8 +103,9 @@ export default function AccountMessagesSection({ onReply }) {
                   onClick={() => openMessage(message)}
                   style={{
                     justifyContent: 'flex-start', textAlign: 'left', whiteSpace: 'normal',
-                    border: `1px solid ${BORDER}`, background: unread ? GOLD_SOFT : swatch.white,
-                    padding: `${SP.md}px`,
+                    // ACCOUNT SHEET 1: a row on the paper under a hairline, no box; an unread row keeps its ground.
+                    border: 0, borderTop: '1px solid var(--oc-ink-hairline)', background: unread ? GOLD_SOFT : 'transparent',
+                    padding: `${SP.md}px ${unread ? SP.md : 0}px`,
                   }}
                 >
                   <span style={{ display: 'flex', flex: 1, minWidth: 0, flexDirection: 'column', gap: SP.xs }}>
@@ -115,10 +113,10 @@ export default function AccountMessagesSection({ onReply }) {
                       <Pill bg={message.messageClass === 'announcement' ? GOLD_SOFT : CARD_HDR} color={message.messageClass === 'announcement' ? GOLD_TXT : BODY}>
                         {classLabel(message.messageClass)}
                       </Pill>
-                      <span style={{ color: BODY, fontSize: chromeFontSize(FS.xs, mobile) }}>{formatMessageDate(message.createdAt || message.deliveredAt)}</span>
-                      {unread && <span style={{ color: SECOND, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800 }}>Unread</span>}
+                      <span style={{ color: BODY, fontSize: FS['14'] }}>{formatMessageDate(message.createdAt || message.deliveredAt)}</span>
+                      {unread && <span style={{ color: SECOND, fontSize: FS['14'], fontWeight: 800 }}>Unread</span>}
                     </span>
-                    <span style={{ color: INK, fontSize: FS.md, fontWeight: unread ? 800 : 600, overflowWrap: 'anywhere' }}>
+                    <span style={{ color: INK, fontSize: FS['14'], fontWeight: unread ? 800 : 600, overflowWrap: 'anywhere' }}>
                       {message.subject}
                     </span>
                   </span>

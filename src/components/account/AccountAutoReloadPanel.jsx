@@ -15,8 +15,6 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { INK, BODY, MUTED, SECOND, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import { AUTO_RELOAD_DEFAULTS, AUTO_RELOAD_LIMITS } from '../../lib/autoReloadClient.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 const clampInt = (v, min, max, dflt) => {
   const n = parseInt(v, 10);
@@ -34,16 +32,15 @@ function Row({ label, htmlFor, children }) {
       htmlFor={htmlFor}
       style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: SP.md, padding: `${SP.sm}px 0`, borderBottom: `1px solid ${BORDER}`, cursor: 'pointer' }}
     >
-      <span style={{ fontSize: FS.sm, color: INK, fontWeight: 600 }}>{label}</span>
+      <span style={{ fontSize: FS['14'], color: INK, fontWeight: 600 }}>{label}</span>
       <span style={{ flexShrink: 0 }}>{children}</span>
     </Wrapper>
   );
 }
 
-const numInputStyle = { width: 84, padding: `${SP.xs}px ${SP.sm}px`, border: `1px solid ${BORDER}`, background: 'transparent', color: INK, fontFamily: sans, fontSize: FS.sm, textAlign: 'right' };
+const numInputStyle = { width: 84, padding: `${SP.xs}px ${SP.sm}px`, border: `1px solid ${BORDER}`, background: 'transparent', color: INK, fontFamily: sans, fontSize: FS['14'], textAlign: 'right' };
 
 export default function AccountAutoReloadPanel({ auth }) {
-  const mobile = useIsMobile();
   const signedIn = Boolean(auth?.user?.id);
   // THE LAUNCH GATE (lib/launchGate.js), ONE-WAY: enabling auto-reload authorises future
   // card charges, so it stays locked with the pill until launch; but turning an existing
@@ -116,14 +113,14 @@ export default function AccountAutoReloadPanel({ auth }) {
   return (
     <Section title="Automatic credit reload">
       {loadFailed ? (
-        <div role="status" style={{ fontSize: FS.sm, color: MUTED, padding: `${SP.sm}px 0` }}>
+        <div role="status" style={{ fontSize: FS['14'], color: MUTED, padding: `${SP.sm}px 0` }}>
           Your auto-reload settings did not load. Reload the page to try again.
         </div>
       ) : form === null ? (
-        <div style={{ fontSize: FS.sm, color: MUTED, padding: `${SP.sm}px 0` }}>Loading…</div>
+        <div style={{ fontSize: FS['14'], color: MUTED, padding: `${SP.sm}px 0` }}>Loading…</div>
       ) : (
         <div>
-          <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5, margin: `0 0 ${SP.sm}px` }}>
+          <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5, margin: `0 0 ${SP.sm}px` }}>
             When your balance falls below the threshold, it is topped up to your target and your saved
             card is charged. Off by default. To save or change a card, buy a credit pack with
             &ldquo;Save my card&rdquo; checked.
@@ -162,7 +159,7 @@ export default function AccountAutoReloadPanel({ auth }) {
               style={numInputStyle} />
           </Row>
 
-          <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, marginTop: SP.sm, lineHeight: 1.6 }}>
+          <div style={{ fontSize: FS['14'], color: MUTED, marginTop: SP.sm, lineHeight: 1.6 }}>
             <div>This month so far: ${(status.thisMonthSpentCents / 100).toFixed(2)} of ${form.capDollars}.00</div>
             {status.openAttempt && (
               <div style={{ paddingLeft: SP.md, borderLeft: `3px solid ${status.openAttempt.state === 'requires_action' ? swatch.danger : SECOND}`, marginTop: SP.xs }}>
@@ -174,7 +171,7 @@ export default function AccountAutoReloadPanel({ auth }) {
           </div>
 
           {error && (
-            <div role="alert" style={{ paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}`, fontSize: FS.sm, color: swatch.danger, marginTop: SP.sm, lineHeight: 1.5 }}>
+            <div role="alert" style={{ paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}`, fontSize: FS['14'], color: swatch.danger, marginTop: SP.sm, lineHeight: 1.5 }}>
               {error}
             </div>
           )}
@@ -185,7 +182,7 @@ export default function AccountAutoReloadPanel({ auth }) {
               {saving ? 'Saving…' : 'Save auto-reload'}
               {saveLocked && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
             </Button>
-            {saved && <span role="status" style={{ fontSize: chromeFontSize(FS.xs, mobile), color: swatch.success }}>Saved.</span>}
+            {saved && <span role="status" style={{ fontSize: FS['14'], color: swatch.success }}>Saved.</span>}
           </div>
         </div>
       )}
