@@ -430,7 +430,6 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       {section === 'profile' && (
         <AccountProfileSection
           auth={auth}
-          modelPreference={modelPreference} setModelPreference={setModelPreference}
           editingName={editingName} setEditingName={setEditingName}
           nameInput={nameInput} setNameInput={setNameInput}
           nameSaving={nameSaving} handleSaveName={handleSaveName}
@@ -507,6 +506,9 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           onImport={importAccountData}
           canSave={canSave}
           maxSaves={maxSaves}
+          modelPreference={modelPreference} setModelPreference={setModelPreference}
+          profileError={profileError} profileSaving={profileSaving} profileSaved={profileSaved}
+          handleSaveProfilePreferences={handleSaveProfilePreferences}
         />
       )}
 

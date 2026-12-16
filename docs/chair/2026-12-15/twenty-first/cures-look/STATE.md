@@ -342,8 +342,8 @@ touches run on the base first (a scratch worktree at `0aa137fb`).
 | (28) | "Rumors & News" loses its purple launch tone, drawn as every other tab | BUILT `1b6693c7fb33c07f62a603533baa0e4a6f19d34c` |
 | (29) | War and Faith hidden behind one switch file each, `src/config/` | STOPPED (sent 03:36 UTC): `tests/security/campaignPartsReadThePage.test.jsx`, "the maker's own page (the control): ... the War tab print as today"; built, not committed |
 | (30) | the dossier's bookmark off the window's edge, a margin out of its own width | BUILT `0d31ea1a3de08219e5b3f8c377f5203ce586063e` |
-| merge | THE THIRD MERGE `eafdbfab9d96666a04d208396e4716a8e28afa3b` merged into the lane (a merge) | MADE (this push) |
-| (31) | the Account's AI model choice to the head of Data, its own Save | waits for the third merge |
+| merge | THE THIRD MERGE `eafdbfab9d96666a04d208396e4716a8e28afa3b` merged into the lane (a merge) | MADE `5ebb8e4f3` (pushed) |
+| (31) | the Account's AI model choice to the head of Data, its own Save (SECURITY-CLASS PAGE: the chair reads it whole before it joins) | BUILT (this push) |
 | held | the Account's tabs at 390 to 14 px, its chosen tab a blot, its model choice an underline field | wait for the third merge |
 | (21) | the 23 reds of (12), re-aimed to the ruled floor | not begun |
 
@@ -405,6 +405,24 @@ a meeting. Ran by name: the 30 unit files naming the Library's row, folder or le
 `dossierRailLive`: 546 of 552, the six red recorded before (`deepCraftKillList` 4, `libraryLedgerPhone`, `lookPanelsFoldMarks`'s
 faith case).
 
+## UNIT (31)
+
+THE ACCOUNT IS A SECURITY-CLASS PAGE; this unit is pushed alone. `src/components/account/AccountProfileSection.jsx`: the "AI model
+preference" label and select taken out, with its two props and its import of the options; "Save profile" stays and saves what it
+saved (the same handler, whose payload still carries the model preference from the same draft). `src/components/AccountPage.jsx`:
+the two model props no longer handed to Profile; handed to Data instead, with `profileError`, `profileSaving`, `profileSaved` and
+`handleSaveProfilePreferences`, exactly as Profile receives them. `src/components/account/AccountDataPrivacySection.jsx` mounts, at the head
+of the section's column (above Import), a NEW presentational file `src/components/account/AccountModelPreferenceField.jsx` (no state,
+no store, no call of its own; its own file because the section stands at its 600-line ceiling, which is not raised): the same label, the same select (`account-model-preference`, the same options, the same
+draft setter) drawn as an underline field (no box, one rule beneath in `--oc-btn-border`, no ground, words at the left edge), and
+beneath it a button (`secondary`, the sepia ordinary action) calling the same handler: "Save", "Saving...", "Saved" (the profile's
+states; "Save" the one new word, ruled by the chair). A failed save prints the handler's own message beneath the field, in the
+section's own error line (`role="alert"`, the danger ink, no tinted box). The field shows only where Data is handed the setter
+(the Account page alone mounts it). NOT CHANGED: the payload, the store's update, every other writer, `AccountIdentitySection.jsx`,
+Data's import, export, take-down, deletion and consent. Seen at 1440 and 390 on the mock: the field on Data, none on Profile, no
+page wider than its window. Ran by name: the 14 files naming the Account's sections and the 4 walkers that read `components/account`: 382 of 382;
+`deepCraftKillList`, `rawColorLiteral`: the four red `deepCraftKillList`'s ceilings, their counts equal to the lane's tip before this unit (45, 51, 125, 138).
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 2)
 
 1. (27) The crisis tab, chosen, is underlined as its siblings are, and its words take the siblings' ink; nothing of red remains on
@@ -412,6 +430,10 @@ faith case).
 2. (30) The margin is the box's painted spill (32 px at the left, 29 at the right) and 0.5 rem more, so the paper's blotched edge
    stands 8 px clear of the window and the painting shows through its wandering: a hint, not a gap. Where it is taken, the box may
    stand under its least width (184 px against 192), its longest lines wrapping, rather than the sheet's column narrowing.
+3. (31) The Data section's Save is the sepia ordinary button (`secondary`), not the gold (the style guide: one gold per view;
+   Profile's "Save profile" keeps its own). The field stands above Import, before the section's first block.
+4. (31) A failed save is told beside the button that was pressed: the handler's message, unchanged, printed in Data in Data's own
+   plain error line (Profile's tinted box would add a callout to a ceiling); Profile still prints it in its own box.
 
 ## SIGNED BY THE SEAT (N-96) (CURES LOOK 2)
 
