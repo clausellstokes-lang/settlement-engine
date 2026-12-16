@@ -48,7 +48,7 @@ THE HELD ROWS, built as ruled (their lines in `TABLE.md`), moved these pins in t
 |---|---|---|
 | campaignImportPanel.test.jsx | /file is reviewed locally first/i (x2) | /^The file is read on this device\.$/ |
 | campaignImportPanel.test.jsx | /bounded private recovery record/i | /Your choices and their results are kept on this device/i |
-| tests/lib/importReconciliation.test.js | the two dropped custom-content records told apart by their messages (/living-content roster/, /custom-content provenance/), and every message /carries no content archive/ | every message /^the record of which custom content it uses\.$/; the two told apart by their issue ids' record index (0 provenance, 1 roster), each pushed only when its own field is present. PLANTED: the roster's report taken out, the case red (1 against 2); restored, sha256 equal. Not weakened: the count of 2, the unique ids and the persisted entry's two absences stand above it. |
+| tests/lib/importReconciliation.test.js | the two dropped custom-content records told apart by their messages (/living-content roster/, /custom-content provenance/), and every message /carries no content archive/ | the two messages pinned in order, 'the record of which custom content appears in it.' and 'the list of custom content in play when it was forged.', and two different (row 110's last form); the two also told apart by their issue ids' record index (0 provenance, 1 roster), each pushed only when its own field is present. PLANTED: the roster's report taken out, the case red (1 against 2); restored, sha256 equal. A second plant gave both one sentence: red; restored, sha256 equal. Not weakened: the count of 2, the unique ids and the persisted entry's two absences stand above it. |
 
 ## SIGNED BY THE SEAT (N-96)
 

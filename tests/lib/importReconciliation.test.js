@@ -588,9 +588,14 @@ describe('DEF-3 — reconciliation drops what it cannot re-address', () => {
     expect(reported.map(issue => issue.scope)).toEqual(['settlements[0]', 'settlements[0]']);
     expect(reported.every(issue => issue.sourceName === 'Ashford')).toBe(true);
     expect(new Set(reported.map(issue => issue.issueId)).size).toBe(2);
-    expect(reported.every(issue => /^the record of which custom content it uses\.$/.test(issue.message))).toBe(true);
-    // STRICT K 1 (2026-12-16, the chair's ruling of 07:05 UTC, row 110): both records now read one sentence, so
-    // which record each issue reports is pinned by its id's record index (provenance is dropped first, the roster
+    // STRICT K 1 (the chair's word of 07:18 UTC): a settlement carrying both records prints two DIFFERENT lines,
+    // each its own record's: what appears in it (provenance), what was in play at the forge (roster).
+    expect(reported.map(issue => issue.message)).toEqual([
+      'the record of which custom content appears in it.',
+      'the list of custom content in play when it was forged.',
+    ]);
+    expect(new Set(reported.map(issue => issue.message)).size).toBe(2);
+    // STRICT K 1 (2026-12-16): which record each issue reports is also pinned by its id's record index (provenance is dropped first, the roster
     // second, `dropReconciledSettlementContentRecords`), and each is pushed only when its own field was present.
     expect(reported.map(issue => issue.issueId)).toEqual([0, 1].map(recordIndex => reconciliationIssueId(
       reconciliationProposalId(session.source.checksum, 0),

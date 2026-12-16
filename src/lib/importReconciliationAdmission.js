@@ -530,14 +530,14 @@ function dropReconciledSettlementContentRecords(entry) {
   if (Object.hasOwn(settlement, 'customContentProvenance')) {
     delete settlement.customContentProvenance;
     dropped.push(
-      'the record of which custom content it uses.',
+      'the record of which custom content appears in it.',
     );
   }
 
   if (Object.hasOwn(settlement, 'customContentRoster')) {
     delete settlement.customContentRoster;
     dropped.push(
-      'the record of which custom content it uses.',
+      'the list of custom content in play when it was forged.',
     );
   }
 

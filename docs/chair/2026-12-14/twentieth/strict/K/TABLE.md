@@ -214,7 +214,7 @@ stand before and as built after): 994 before, 930 after, counted from the table'
 | 107 | the AI's words (`:366`) | P | AI overlay data is not copied across this reconciliation boundary. | HELD, BUILT AS RULED | Not added: its AI narration. | (iv); 4c names the AI's act "narrate" |
 | 108 | its history (`:381`) | P | Historical snapshots remain in the source export and are not replayed. | HELD, BUILT AS RULED | Not added: its earlier versions. | (iv) |
 | 109 | the campaign's own parts (`:404`) | P | {Map state / Regional graph state / Campaign chronicle state / World simulation state} remains in the source and is not applied by the settlement reconciliation slice. | HELD, BUILT AS RULED | Not added: the campaign's {map / links / chronicle / world}. | (iv); "slice", "simulation state" the machinery's |
-| 110 | the custom content's records (`:536`, `:544`) | P | This import carries no content archive, so the source account's custom-content provenance (living-content roster) could not be re-addressed. It was removed. | HELD, BUILT AS RULED | Not added: the record of which custom content it uses. | (iv) |
+| 110 | the custom content's records (`:536`, `:544`) | P | This import carries no content archive, so the source account's custom-content provenance (living-content roster) could not be re-addressed. It was removed. | HELD, BUILT AS RULED | Not added: the record of which custom content appears in it. / Not added: the list of custom content in play when it was forged. | (iv) |
 | 111 | a member missing (`:674`) | P | The source campaign references settlement "{id}", but its record is absent from the export. | HELD, BUILT AS RULED | Not added: a settlement the campaign lists that is not in the file. | (iv); an id printed (C8) |
 | 112 | a settlement the Account's reader refused (`:699`, `prepared.reason`) | P | (the Account import's reason) | KEPT | as it stands | ANOTHER'S: written by the Account's reader, not `importReconciliation*` |
 
@@ -327,9 +327,9 @@ by message and built as ruled (each row's line as built); row 160's visibility k
 HOW THE NOT-ADDED LINES READ AS BUILT: each message of rows 102 to 111 is its object alone, and every place that prints
 one puts "Not added: " before it once: under a settlement's choice (row 70) and in the list of all items (row 72). So
 each line reads as its row's "As it will stand". Rows 102, 103, 104, 109 and 111 belong to the campaign, not to a
-settlement, and print in the list alone. ROW 110 FOR THE CHAIR: the two records it drops (the content's provenance and
-its roster) now read one sentence, so a settlement that carried both shows "Not added: the record of which custom
-content it uses." twice.
+settlement, and print in the list alone. ROW 110: its two dropped records print two lines, each proved against the code: the provenance is minted from the
+custom content that materialized in the settlement (`src/generators/generateSettlementPipeline.js:161-164`), the roster from
+the custom content in play at the forge (`:196-201`).
 
 ANOTHER'S OR SHARED, NOT TOUCHED: row 15 (`errors.saveFailed`, Create's too; its "Try once more." is not T-49 4 (g)'s
 "Try again", FOR THE CHAIR with the key's owner); row 113 (`errors.importUnreadable` and `errors.importTooLarge`, the
