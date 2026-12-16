@@ -1,0 +1,38 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 00:55 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 00:55 UTC on 2026-12-16. THE THIRD MERGE, UNDER
+THE FAST TRACK (X-7 point 2 (c) to (i)), BY THE SAME METHOD AS YOUR SECOND. Your seat is not closed: this is the next
+batch your RESUME PLAN's step 3 awaits.
+
+1. YOUR SECOND MERGE AT bb487ca572c72aee94e1f5663254fab17a45013c IS READ AND ACCEPTED: the five shas in its history,
+   no database or security file in its diff, your run the join's own two alone. Your three TO FIX AFTERWARDS go to the
+   cures builders.
+
+2. UPON bb487ca572c72aee94e1f5663254fab17a45013c, MERGE IN THIS ORDER, each at the sha named (read each lane by name
+   first; if a tip differs from the sha named, merge the sha named and tell me the tip):
+   (1) `lane/library-sheet-2026-12-15` at f2725ec66d983af668ad1df490e8990b77e3daef;
+   (2) `lane/create-folds-2026-12-15` at 2b39ca5b04405f6d674dc71805df857f5856ee5a;
+   (3) `lane/site-page-gallery-2026-12-08` at 6f6c4feba1607dbeb40bb32a60fb58c38a565912;
+   (4) `lane/gallery-visitor-2026-12-15` at 305530ec1b2d014873ae719cdf9cdc2e4a1a652a (SECURITY CLASS; read whole by
+      the chair);
+   (5) `lane/account-sheet-2026-12-15` at 376cf7a2bbe5af64aab0c2ee37f87d21effab3ee (SECURITY CLASS; read whole by the
+      chair).
+
+3. THIS BATCH ADDS TWO FILES UNDER THE GUARDED PATHS, both by (4) and both read by me:
+   `supabase/migrations/218_gallery_comment_votes.sql` and `tests/security/galleryCommentVotes.pglite.test.js`. ANY
+   OTHER file under `supabase/` or `tests/security/` in the batch's diff: STOP and tell me before any push. The
+   migration is applied by the owner's hands alone: you run no database command.
+
+4. A COLLISION: resolve as you did (each side's lines kept where both can stand; record it in your STATE's table).
+   Where the two sides' purposes cannot both stand, or a resolution would change a file of the sign-in pop-up, of the
+   share panel or its composers, or under `src/components/map/`: STOP and tell me, with the file and the two purposes.
+
+5. ONE SECURITY RUN on the merged tree before the push, as before (`tests/security` whole by name, one worker); it now
+   holds the new case file. Expect the join's own two alone. Any other red: STOP, no push.
+
+6. Push by the explicit refspec, never forced, no pull request; one line to me with the full sha (copied, not retyped)
+   and the run's figure; your STATE's section written; end your turn.
+
+Say in your first line that you hold this order.

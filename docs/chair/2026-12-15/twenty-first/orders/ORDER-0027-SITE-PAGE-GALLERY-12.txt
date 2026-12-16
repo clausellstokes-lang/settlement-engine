@@ -1,0 +1,26 @@
+ORDER BY MESSAGE TO SITE-PAGE GALLERY 12, AS SENT at 00:27 UTC on 2026-12-16 (the hour written inside the message is
+the chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath
+is the message, letter for letter, save one ellipsis character written here as three dots.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO SITE-PAGE GALLERY 12, 00:27 UTC on 2026-12-16. YOUR OPEN CHOICE
+IS RULED, AND ONE MORE UNIT.
+
+1. THE COLUMNS, RULED: TWO ACROSS BESIDE THE FILTERS, AS YOU BUILT THEM at c9190021ad388d934af30b57bf4a5cbaef6ebc71.
+   The owner saw both and may strike it; until he does, it stands. Change nothing of it.
+
+2. UNIT C (look only, under the fast track of X-7; you change no word, no handler, no field a listing shows): two
+   faults the owner saw on the first merged copy.
+   (a) THE FILTERS' FOLD MARKS stand stuck to their words (a head reads "SIZE" with the mark touching it). Each fold
+      head's mark goes to the head line's RIGHT END, and the marks are THE RULED PAIR: open is the down-pointing
+      triangle, folded the up-pointing one; never sideways.
+   (b) AT 390 PX, "Forge your own" at the Gallery's head is drawn wider than its words. It takes its words' width
+      (with the blot's own padding), not the line's.
+   Proof: one browser case at 1440 and 390 for (a) (the mark's right edge within a few px of the head's right edge,
+   and the pair by state) and one at 390 for (b) (the control's width under the line's). List each look choice under
+   CHOICES MADE, FOR STRIKING.
+
+3. BUILD ON YOUR OWN LANE FROM ITS TIP (c9190021..., which the second merge carries); do not merge anything in. Push
+   the unit the moment it passes the hook, by the explicit refspec, and send me SITE-PAGE GALLERY 12 UNIT C BUILT with
+   the full sha. End your turn after the push.
+
+Say in your first line that you hold this message.

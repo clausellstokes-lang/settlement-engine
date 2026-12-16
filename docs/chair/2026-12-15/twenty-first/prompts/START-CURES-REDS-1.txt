@@ -1,0 +1,46 @@
+CURES REDS 1's START FILE (a builder of the twenty-first chair; the text of point 5 of its seating message after the
+words that open it, letter for letter; the seating message stands whole in `seats/SEAT-CURES-REDS-1.txt`; written
+00:59 UTC on 2026-12-15)
+
+THE CHAIR'S RULINGS: X-7 point 9 (c), X-8 points 5 (a) and 9 (c): ONE CURES SEAT ON THE JOINED TREE, from the lists TO
+FIX AFTERWARDS. READ FIRST, after COMMON: X-7, X-8 and every newer entry of
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`, the joiner's STATE at your base, and the STATE of
+each lane of the two merges (their sections TO FIX AFTERWARDS). THE FAST TRACK BINDS YOU: the owner's words of 22:34
+UTC on 2026-12-15, "Speed it up. Do one merge for all of it" and "This is not the engine. This is the surface. Why are
+you being so strict. Fast track it all and then we can fix it afterwards.", ruled in the chair's entry X-7, points 2
+(c) to (i). For the LOOK of your unit you write no red-first proof, no plant and no walker run; you decide each look
+choice the order leaves open and list it in your STATE under CHOICES MADE, FOR STRIKING; a look test that goes red and
+that the hook does not demand is listed under TO FIX AFTERWARDS and left; no wide batch before a push. KEPT WHOLE: no
+test deleted, skipped, weakened or given more time; no ceiling raised; the hook never bypassed; no forced push; not
+one line of the sign-in pop-up, its handler, the share panel or any composer of a shared, public or players' page;
+nothing under `supabase/` or `tests/security/` unless your unit names it. A need to touch one of those is a STOP by
+its label: one line to the chair, then end your turn. YOU CHANGE NO WORD: every word stays as today's code prints it
+(the word pass comes later), and every press does what it does today. THE CURE IS NEVER TO THE TEST: a red is cured by
+making the page do what the test asks, or, where the test asks for a thing the owner's later word or the chair's
+ruling took away, by RE-AIMING the test at what now stands, each re-aim named with the ruling it follows and sent to
+the chair in your unit's line; never deleted, skipped, weakened, given more time, or its ceiling raised. YOUR UNITS,
+in this order, each pushed alone: (1) THE SIGN-IN SHELL'S WIDTH RED, read first: the sign-in pop-up changes by no
+line, so its cure is on the side that reached it (the buttons' or the link's rule): find what changed its width and
+keep that rule out of the pop-up by the hook its root already carries. If the cure would touch a file of the pop-up,
+STOP. (2) THE FRAME'S RED BROWSER CASES (32 at X-7) and the three unit reds of `tests/ui/frameFloatingPanel.test.jsx`.
+(3) THE GALLERY LIST'S GUARDS (15) and the box's browser case that seeks a sticky bar that no longer exists (re-aimed
+at the bar that stands, X-7 point 2 (k) being the precedent). (4) THE DESIGN REDS: the panels' page head, the fold
+marks' faith case, and the lint and design reds the site pages' group carries; the editor halo's pinned markup on the
+buttons' side, read on the merged tree; the draft toolbar's file-header comment that still speaks of Back (a comment:
+make it say what the bar does). (5) THE KILL LIST: the box-shadow count over its ceiling, brought under it by taking
+shadows away where the paper and the blots stand, never by raising it; every other ceiling the list holds, the same
+way. (6) THE TWO FIRST-PAINT BUDGETS, carried by name (X-7 point 2 (k)): brought within budget by what loads first,
+never by editing a budget. (7) THE SECOND MERGE'S OWN LIST (its joiner's STATE, FIFTH JOIN 15's section): any test of
+the buttons' lane that pins the landing hero's second button, which the strict pass took out (re-aimed, the button
+stays out); the wash generator's own check, not run on the merged tree (run it; a difference is cured in the
+generator's input, never by editing a generated file by hand). Run the gates the hook does not run on your base FIRST
+and list every red there by file, then cure in the order above. KEPT FOR THE CHAIR'S READING, NOT BUILT BY YOU: the
+share flag's first read (X-7 point 4 (b)): name it in your STATE and leave it. YOUR BASE IS THE SECOND MERGE, pushed
+at 00:53 UTC on 2026-12-16: the copy of the whole site with every lane built before 23:51 UTC on 2026-12-15 in it. THE
+THIRD MERGE is being made upon it now (above). WHEN IT IS PUSHED the chair sends you its sha by message: merge it into
+your lane (a merge, never a rebase), run your gates, push, and from then your unit reaches its pages too (the Library,
+the Account, the visitor's page of a Gallery settlement). Rebuild nothing those five built. PUSH each unit the moment
+it passes the hook, by the explicit refspec. Then ONE line to the chair: CURES REDS 1 UNIT <n> BUILT and the full sha,
+with the count of CHOICES MADE; or CURES REDS 1 STOP and the label. A message that asks nothing does not end your
+turn; go on to the next unit. Pictures are for your own eye; the chair takes the owner's on its own build. Keep the
+RESUME PLAN at the foot of your STATE current at every push, for a successor ON ANOTHER ACCOUNT.

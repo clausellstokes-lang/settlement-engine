@@ -1,0 +1,20 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 00:57 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 00:57 UTC on 2026-12-16. TWO COLLISIONS OF YOUR
+THIRD MERGE, RULED BEFORE YOU MEET THEM (my trial merge in my own scratch copy met them; your resolution is the one
+that binds, and these are its rulings):
+
+(a) MERGE (1), `src/components/settlements/CampaignFolder.jsx`, the campaign head's comment and its row: TAKE THE
+   LIBRARY'S SIDE (its row: no ground, a hairline above and below, `padding:'10px 0'`, and NO fold control at the
+   row's start: the Library moved that control to the head's right end in the ruled pair, and its side no longer
+   imports `ChevronRight`, so the join's line would not build). Keep LOOK PANELS 8's phone purpose in the comment's
+   words: the folder's mark, the name and the count on the first line, the name wrapping within its own column, never
+   inside a word, the controls reflowing below, the fold's control at the head's right end. If a phone case of LOOK
+   PANELS 8 then reads red, list it TO FIX AFTERWARDS; it does not stop the merge.
+
+(b) MERGE (5), `src/config/pageBackgrounds.js`, `WASH_NAMES`: BOTH. The list holds `'library'` and `'account'`, in
+   that order, after `'gallery'`.
+
+Nothing else of your order changes. No reply is needed beyond your report.

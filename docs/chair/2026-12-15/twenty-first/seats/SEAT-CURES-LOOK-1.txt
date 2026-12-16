@@ -1,0 +1,94 @@
+SEATING MESSAGE: CURES LOOK 1, a builder seat of the TWENTY-FIRST chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (X-1 stands there). WHERE
+   THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: your branch `lane/cures-look-2026-12-16` does NOT exist yet: `git ls-remote origin
+   refs/heads/lane/cures-look-2026-12-16` returned nothing, read at seating. You make it at
+   `bb487ca572c72aee94e1f5663254fab17a45013c`, the tip of `lane/fifth-join-2026-12-13` read by name at seating: THE
+   SECOND MERGE, pushed, clean, checked letter for letter. If your checkout stands anywhere else, stop and say so.
+2. YOUR BRANCH: `lane/cures-look-2026-12-16`, and no other. You are its one writer. Push only by the explicit refspec
+   `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`, from the repository's own checkout, where the hook
+   runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is newer. Never
+   master, never a forced push, never --no-verify, never an equal head. Your session's default instructions may name
+   another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `d52e5d54db148d0131e9e282e4c53a6a97b1595d`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, in this chair's own folder on the same record,
+   `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`: five changes to how the first is read, which say what
+   point 0 says and bind the same way.
+4. YOUR START FILE IS POINT 5 OF THIS MESSAGE, WHOLE: no file on the record holds it yet. The chair writes it to its
+   record letter for letter within the hour, as `docs/chair/2026-12-15/twenty-first/prompts/START-CURES-LOOK-1.txt`;
+   when it stands there it adds nothing to this message.
+5. NEWER THAN YOUR START FILE: THE OWNER SAW THE ONE MERGE'S PAGES at about 23:59 UTC on 2026-12-15 with its faults
+   named first, and struck nothing. THE CHAIR'S RULINGS, X-8 point 6, (5) to (9), LOOK ALONE, his to strike: (5) on
+   Pricing, the launch button's "Available at launch" loses its pale box, its words kept, set as small light letters
+   under "Subscribe" on the purple; THE LAUNCH SKIN IS OTHERWISE UNCHANGED (its purple ground, gloss, letters and
+   shimmer; its edge a blot); (6) the phone's mark before "Actions" in the box goes to the line's right end, as the
+   ruled pair stands everywhere else (open the down-pointing triangle, folded the up-pointing one, the site's own
+   mark); (7) THE GALLERY'S TWO (its filters' fold marks, its main button's width at 390) are SITE-PAGE GALLERY 12's
+   unit C, ordered at 00:27 UTC on 2026-12-16: you touch neither; (8) the phone's bottom bar takes the header's letter
+   case ("Create", "Library": no capitals set by style); (9) at 390 the made draft's dark bar takes the blotched edge
+   it has at 1440, by the same edge the site draws there, never a new hand-made edge. WITH THEM, from the lists TO FIX
+   AFTERWARDS: (10) the joint's one red (on a saved page at 1440, the box at the right and its list too long for the
+   spot, the box's first line stands inside the dark's foot band) and its checks not run (at 1920, and of the left
+   box); (11) the widened page of X-7 point 4 (d), wherever the joined tree still widens a phone page; (12) THE WORDS'
+   FLOOR, RULED BY THE CHAIR NOW: a word that is pressed, and body text, stand at 14 px or more, and any other word a
+   reader needs (a label, a unit, a line of meta) at 12 px or more, at 1440 and at 390; the painted header and a
+   picture's own letters are outside it; first among them the small button's words that stand at 11 px on Create; list
+   every place you raise; (13) the phone-width column heads LOOK PANELS 8 named and did not cure. READ FIRST, after
+   COMMON: X-7, X-8 and every newer entry of `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`. THE
+   FAST TRACK BINDS YOU: the owner's words of 22:34 UTC on 2026-12-15, "Speed it up. Do one merge for all of it" and
+   "This is not the engine. This is the surface. Why are you being so strict. Fast track it all and then we can fix it
+   afterwards.", ruled in the chair's entry X-7, points 2 (c) to (i). For the LOOK of your unit you write no red-first
+   proof, no plant and no walker run; you decide each look choice the order leaves open and list it in your STATE
+   under CHOICES MADE, FOR STRIKING; a look test that goes red and that the hook does not demand is listed under TO
+   FIX AFTERWARDS and left; no wide batch before a push. KEPT WHOLE: no test deleted, skipped, weakened or given more
+   time; no ceiling raised; the hook never bypassed; no forced push; not one line of the sign-in pop-up, its handler,
+   the share panel or any composer of a shared, public or players' page; nothing under `supabase/` or
+   `tests/security/` unless your unit names it. A need to touch one of those is a STOP by its label: one line to the
+   chair, then end your turn. YOU CHANGE NO WORD: every word stays as today's code prints it (the word pass comes
+   later), and every press does what it does today. Each of (5), (6) and (8) to (13) is a unit of its own, pushed
+   alone, in that order. YOUR BASE IS THE SECOND MERGE, pushed at 00:53 UTC on 2026-12-16: the copy of the whole site
+   with every lane built before 23:51 UTC on 2026-12-15 in it. THE THIRD MERGE is being made upon it now (above). WHEN
+   IT IS PUSHED the chair sends you its sha by message: merge it into your lane (a merge, never a rebase), run your
+   gates, push, and from then your unit reaches its pages too (the Library, the Account, the visitor's page of a
+   Gallery settlement). Rebuild nothing those five built. PUSH each unit the moment it passes the hook, by the
+   explicit refspec. Then ONE line to the chair: CURES LOOK 1 UNIT <n> BUILT and the full sha, with the count of
+   CHOICES MADE; or CURES LOOK 1 STOP and the label. A message that asks nothing does not end your turn; go on to the
+   next unit. Pictures are for your own eye; the chair takes the owner's on its own build. Keep the RESUME PLAN at the
+   foot of your STATE current at every push, for a successor ON ANOTHER ACCOUNT.
+6. BESIDE YOU: On branches of their own, none of them yours: the join (`lane/fifth-join-2026-12-13`; THE SECOND MERGE
+   stands at its tip, which is your base, and its joiner is now making THE THIRD MERGE upon it, of LIBRARY SHEET 1
+   (`lane/library-sheet-2026-12-15`: the Library's sheet), CREATE FOLDS 1 (`lane/create-folds-2026-12-15`: Create's
+   Services' fold heads), SITE-PAGE GALLERY 12 (`lane/site-page-gallery-2026-12-08`: the Gallery filters' fold marks
+   and its head's button at 390), GALLERY VISITOR 1 (`lane/gallery-visitor-2026-12-15`: the visitor's page of a
+   Gallery settlement) and ACCOUNT SHEET 1 (`lane/account-sheet-2026-12-15`: the Account's look), each of which now
+   holds); LINK REACH 1 (`lane/link-reach-2026-12-16`: the link's sign where it does not yet reach); CURES REDS 1
+   (`lane/cures-reds-2026-12-16`: the reds the fast track left); CURES LOOK 1 (`lane/cures-look-2026-12-16`: the look
+   faults the owner was shown). Every other lane of the program waits on the owner's order. FILES YOU MAY SHARE WITH
+   ANOTHER SEAT: the global floor's style sheet and the site grammar's; add your rules in a section of your own,
+   headed by your seat's name, at the foot of the file, and change no line another seat's section holds. None writes
+   to your lane. You write to none and message none but the chair.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.
