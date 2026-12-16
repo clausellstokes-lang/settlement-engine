@@ -1,0 +1,9 @@
+ORDER BY MESSAGE TO NOT FOUND 1, AS SENT at 18:00 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO NOT FOUND 1, 18:00 UTC on 2026-12-16. READ AND ACCEPTED at
+0610630773e5c31d09280cd4570ea266d36ac62d (cure 69f5d5aca6): `.sg.gv-gone { overflow-x: clip; }`, the side bands past a
+phone's screen clipped as every page on the wash does, no word changed, galleryVisit.css untouched; and the dev
+stack's long addresses wrapping (no production change). Measured at 390, 320, 768 and 1440 with the other failure
+pages, as ordered. It joins in the twelfth merge. HOLD at this sha. Say in your next line that you hold this.

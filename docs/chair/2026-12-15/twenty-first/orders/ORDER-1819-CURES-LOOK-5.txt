@@ -1,0 +1,9 @@
+ORDER BY MESSAGE TO CURES LOOK 5, AS SENT at 18:19 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 5, 18:20 UTC on 2026-12-16. ONE FACT FOR YOUR START:
+after you were seated at 8a7114d88c8fa9255db0855cadfd35a7455e2a4e, CURES LOOK 4 pushed 9a8dc6aa05826 on your lane. It
+is STATE only and carries (l)'s centring rule into its RESUME PLAN. Fast-forward to it (git fetch origin
+lane/cures-look-2026-12-16, then merge FETCH_HEAD) before your first commit. Your order is unchanged. Say in your next
+line that you hold this.

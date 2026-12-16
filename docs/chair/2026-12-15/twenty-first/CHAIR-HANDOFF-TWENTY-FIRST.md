@@ -3891,3 +3891,322 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     uncommitted trial merge on the tenth confirms the overlaps' shapes first. (3) SHARE MODEL 3, seated by the next
     chair from `137a765bf626` for (c) to (f), each read whole. (4) At the allowance's line, every builder stopped and
     the hand-over written.
+
+- **X-21 THE ELEVENTH MERGE ACCEPTED AT `1e090c083885`; THE TWELFTH ORDERED; CREATE BECOMES FORGE; THE OWNER'S RULINGS
+  ON THE VEIL IN PLACE, THE ONE SWITCH AND THE SHARE PANEL; THE STOP PREPARED (written 19:03 UTC on 2026-12-16).**
+  - 1. HIS WORDS SINCE X-20 (his last before them, about 14:27 UTC, is X-20's), letter for letter:
+    - 15:41 UTC: "How would you judge the design quality?"
+    - 15:44 UTC: "How could we get it to a 10?"
+    - About 16:48 UTC: "what's our progress?"
+    - About 16:49 UTC: "can you give me a screenshot of the share controls?"
+    - About 17:02 UTC: "why do you think that is busy? the share configurations. it seems standard to me"
+    - About 17:20 UTC: "but the share configuration should have the veil option that hides lines, sentences,
+      paragraphs, cards, sections, and whole tabs. I would like for that to happen in a way where appropriate, there
+      is a the outline of an open eye that appears when when share is clicked or edit share next to all available
+      options. Once clicked the eye shows a closed variation. The closed ones do not show on the shared view. In the
+      DMs view, when share is closed, everything is still shown but the closed eye persists next to whatever it in
+      relationship with so the DM knows that is what is hidden in the shared view." / "What are your thoughts? I think
+      this ties into the veil"
+    - About 17:37 UTC, quoting the chair's choice on the private things: "yes but a toggle specifically for that." /
+      "how that toggle will work is that if toggled on, all of the secrets, goals, and other private items are closed,
+      if any one of them is clicked individually open, the toggle goes to off. if all of them are clicked hidden, the
+      toggle goes to on. If only partial are clicked hidden and the toggle is turned on, all of them are hidden
+      again."
+    - About 17:38 UTC: "repalce the slash eye with the closed eye"
+    - About 17:39 UTC: ""Hide private details" to "Hide secrets""
+    - About 17:39 UTC: "none of this:" / ""9 of 12 hidden"" / "no numbers like this"
+    - About 17:41 UTC: "remove this:" / "image description from share. no need for it"
+    - About 17:43 UTC: "tags are voted on remember, and the filter options are automatically applied with generation."
+      / "in the actions of the bookmark, hide narrate with AI (5 Credits) and Export Dossier (at launch) right now its
+      just busy noise"
+    - About 17:47 UTC: "didn't we change Create to Forge?"
+    - About 17:49 UTC: "so the url should also be /forge instead of /create"
+    - 18:03 UTC: "the phone set your password also needs to be redesigned" / "and confirm email"
+    - 18:10 UTC: "Also some pages have the buttons and text alignment to the left and some central. its fine as long
+      as there is some consistency on which ones are which"
+    - About 18:42 UTC: "at [a level of the week's allowance, kept privately] save everything and prepare it for
+      another account to take over"
+    Said to him, in plain words:
+    - (a) At about 15:43 UTC, in answer to his first: about 7 of 10 against the best consumer sites, on the ninth
+      merge; the idea a 9 and the execution 6 to 7, about 8 once the tenth's cures land; what holds it back: pages at
+      different stages, the older serif left on a new account's empty Library and on the Account's name, the gold main
+      button passing with little margin, the share settings' density, the phone less cared for than the desk.
+      RECOMMENDED, his to strike: after the tenth, no new forms until one builder's consistency pass is done.
+    - (b) At about 15:50 UTC, in answer to his second, eight steps in order of payoff, RECOMMENDED and not yet
+      ordered, his to strike: the consistency pass; a settlement read like a well-set book, drawn for him first; fast
+      and steady on a mid-range phone; every state designed; one motion language; a site that works for everyone; the
+      look carried to link cards, mails, the printed settlement and the icon; one name for one thing and the paintings
+      as one artist's set, his call. The first four if time runs short; the second is the crux.
+    - (c) At 16:16 UTC, that the tenth merge stopped a second time through the chair's own ruling (leaving the share
+      settings' change out left a gap in the numbering of the database changes, which a safety test forbids), that it
+      is being made with that change back in and the Gallery test fix, and that it is now expected about 17:35 UTC.
+    - (d) At about 16:50 UTC, in answer to his third: about nine-tenths of the redesign on the copy once the tenth
+      lands; what the tenth brings; what follows it (the eleventh merge, the share settings' remaining parts for the
+      next chair, the consistency pass, the Guide's sharing entry and the leftover reds); the engine's items wait, as
+      before; his own end steps.
+    - (e) In answer to his fourth: first the share settings as they stand on the copy (the ninth merge); then, at
+      about 16:58 UTC, the new panel in four pictures taken on the share builder's branch at `137a765bf626`, said to
+      be not on the copy yet and to join in the eleventh. Faults first: the panel lies on the bare painting; its lines
+      run the page's whole width; lower down it runs under the bookmark, which hides the Snapshot and Live switch;
+      with Public chosen it fills the first screen; the chosen choice shows the browser's own mark and the fields are
+      boxes; the old lines on what a share shows are still there, held for him. The Gallery tags box explained as
+      plain facts filled in from the town, apart from the readers' phrases. RECOMMENDED, his to strike: the panel on a
+      paper sheet of its own at the settlement's width, beside the bookmark, drawn for him first; the image
+      description shown only once a cover image is chosen, and the tags and switches folded under one "More" line; the
+      held lines brought to him as one list, old beside new. Written into the next share builder's brief.
+    - (f) At about 17:03 UTC, in answer to his fifth: he is right that the fields are the usual set for publishing;
+      what looked busy was the unbuilt look and the bottom four rows of long small print, which are held lines for his
+      ruling. WITHDRAWN: the fold under "More" and the fault that Public fills the first screen. CORRECTED BY NAME:
+      the chair's 15:43 word on the share settings' density meant the panel on the copy today, which the new one
+      mostly cures. KEPT: the look, the bookmark covering the Snapshot and Live switch, and the image description
+      shown only once a cover image is chosen. The next share builder's brief amended to match.
+    - (g) At about 17:24 UTC, in answer to his sixth: it is the veil, which the site has as "Choose what's hidden" in
+      the share settings once a settlement is shared, on a separate copy of the dossier with a word for a toggle.
+      AGREED: eyes in place on the real dossier, the eye for the word, closed eyes kept on the maker's own page
+      afterwards, and eyes on whole sections and tabs. RECOMMENDED, his to strike: no eye on single sentences inside
+      written prose, which is rewritten when the settlement changes; names never hidden, as the veil already rules,
+      with the house exception kept; secrets and the other private things starting closed in place of the long reveal
+      checkbox; Notes never shared; "Preview as reader" kept; a closed eye meaning the thing is never sent to the
+      reader's page, read whole as security-class work. A new form: drawn for him first, and built by the next chair's
+      own builder after the share settings' look.
+    - (h) At about 17:38 UTC, in answer to his seventh: agreed, the standard select-all. RECOMMENDED, his to strike:
+      turning the toggle off by hand opens them all; a count beside it when only some are hidden; it stands in the
+      share panel where the reveal checkbox stands, starts on and keeps in step with the eyes; its words are his,
+      "Hide private details" suggested. Also said: the tenth merge pushed and checked by name, its pictures to follow.
+    - (i) At about 17:40 UTC, in answer to his eighth and ninth: the veil shows a hidden thing with the closed eye,
+      never the slashed one; the one slashed eye on the site, on the Realm map's switches, waits with the map's work,
+      his to strike; the toggle reads "Hide secrets", as he ruled.
+    - (j) At about 17:40 UTC, in answer to his tenth: STRUCK, no count beside the toggle; the count shown today beside
+      "Choose what's hidden" goes too when the eyes replace it.
+    - (k) At about 17:41 UTC, in answer to his eleventh: agreed; the cover, now the page's background, is skipped by
+      screen readers, and the settlement's name describes it where it stands for the settlement; to the next share
+      builder, whose brief is amended.
+    - (l) At about 17:45 UTC, in answer to his twelfth: the Gallery tags box leaves the share settings, the filters
+      set from the settlement by themselves and only from what readers can see; "Edit dossier" hidden too, his to
+      strike. CORRECTED BY NAME at about 17:46 UTC: hidden for good, "Export dossier" and "Narrate with AI" would
+      leave Pricing selling the settlement bundle and the credit packs with no way to use them; so all three are
+      hidden only while they cannot be used and return by themselves when purchases are switched on; keeping them
+      hidden after launch would take the bundle and the packs off Pricing, his call.
+    - (m) At about 17:49 UTC, in answer to his thirteenth: yes; he asked on 2026-12-15 for the header's "Create" to be
+      repainted as "Forge" and was told yes; it was never built and fell out of the notes handed to this chair, which
+      did not carry it: SAID PLAINLY AS THE CHAIR'S MISS. The thickened "Forge" of that day, cut from his own
+      painting, shown to him again (the header painting unchanged since 2026-09-17); once he keeps it, the page is
+      named "Forge" everywhere in one sweep and /create stays; until then the Compendium keeps "Create".
+    - (n) At about 17:50 UTC, in answer to his fourteenth: agreed; /create forwards to /forge so no old link breaks;
+      the "Forge" header taken as kept; the rename built as one piece right after the eleventh.
+    - (o) At 18:03 UTC, his fifteenth and sixteenth, "the phone set your password also needs to be redesigned" / "and
+      confirm email": my choice that those pages keep the pop-up's square buttons is struck; the three pages take the
+      new look on phone and desk, their words unchanged and the sign-in pop-up untouched, shown to him old beside new
+      before they merge.
+    - (p) At 18:10 UTC, his seventeenth, on pages aligned some left and some centered, "its fine as long as there is
+      some consistency on which ones are which": the rule given to him, left for every page that is read with buttons
+      their own width and never stretched, centered for the pages that are one moment with one thing to do; ordered to
+      the consistency pass's builder, pictures before the push.
+    - (q) At about 18:26 UTC: the header's name plate drawn by CURES LOOK B 3 (on its branch at `d568c17ddaa4`, not
+      built yet), shown to him: the member's circle where the name does not fit at 12 px, the name where it does.
+      Fault first: at 320 px signed out "Sign in" cannot stand at 12 px in the painted plate. CHOICE (u), his to
+      strike: there, the same circle with an outline person, pressing as "Sign in" does; struck, "Sign in" at 10 px at
+      those widths alone.
+    - (r) At about 18:35 UTC: the set-a-new-password, verify-email and email-confirmed pages in the new look, old
+      beside new, on CURES LOOK 5's branch, said to be on the builder's copy and to join in the twelfth merge; one
+      fault, "Go to Create" there until the rename joins in the same merge; no choice.
+    - (s) At about 18:36 UTC: alignment by kind, old beside new at phone and desk, on CURES LOOK B 3's branch at
+      `adcec2491aff` (pictures before its code): the pages that are read stay left with each button its own width
+      (Compare, the Founders' Hall and the First Hundred no longer stretch theirs on a phone); the one-moment pages
+      centred (the page not found, the settlement that is not available, the page that could not be shown, the
+      purchase's result). No fault; the test-only control in the corner named as never shown to visitors.
+    - (t) At about 18:47 UTC, in answer to his last: work goes on until the account's week reaches his level; then
+      every builder is stopped, the record pushed and the hand-over for the next account sent, the hand-over being
+      kept current until then so that the switch is quick.
+    - (u) At about 18:49 UTC: the name plate as built, at six widths, on CURES LOOK B 3's branch at `6911705d9dd9`, to
+      join in the twelfth merge. CORRECTED BY NAME: the chair's 18:26 word that the circle replaces "Sign in" at 320
+      px "and a little above"; measured, "Sign in" stands at 12 px only from 380 px, so 360 and 375 px phones show the
+      circle too; choice (u) stands, his to strike.
+    - (v) At about 19:00 UTC: the Guide's sharing entry waits for the share settings' third builder, since his rulings
+      remove two of the panel's fields (point 2 (y)).
+    - (w) At about 19:02 UTC: the eleventh merge pushed and checked, the share settings' new panel and About's phone
+      drawing now on the combined site; the twelfth ordered (Forge, the pages a mail leads to, the name plate,
+      alignment by kind).
+  - 2. THE ORDERS OF 15:30 TO 19:01 UTC (the security-class acceptances and the share model's rulings kept privately,
+    as ruled).
+    - (a) 16:16 UTC, FIFTH JOIN 15: its second stop RULED, by message alone. The tenth made again without
+      share-model's merge failed the migration-sequence suite's gapless check, migrations 223 and 224 standing without
+      222: the chair's own 15:00 ruling was at fault, having left 222 out without checking the chain. The tenth is
+      made on the merger's earlier tree with share-model's S1 (migration 222) as merge 10, then gallery-visitor at
+      `904ae8985ec8` as merge 13, the cure of the (224) suite's setup; the 15:00 ruling's (c) is lifted for that tree
+      alone; one security run, the (224) and migration-sequence suites green, red only on the join's own two by label.
+    - (b) 17:41 UTC, FIFTH JOIN 15: the tenth ACCEPTED at `bee38c692d10`; THE ELEVENTH ordered by message alone (kept
+      privately, as ruled), its two branches named by label, upon a trial merge by the chair, uncommitted and clean.
+    - (c) 17:41 UTC, STRICT E 2: its read-only check, on the tenth, now.
+    - (d) 17:41 UTC, STRICT I 1: rows 1 and 25 and the Guide's first step, on the tenth; B2 after the eleventh.
+    - (e) 17:46 UTC, CURES LOOK 4: (k), the bookmark's actions that cannot be used yet hidden and returning by
+      themselves when they can; no words and nothing on Pricing changed.
+    - (f) 17:46 UTC, FIFTH JOIN 15: its question on the eleventh answered by message alone (kept privately, as ruled);
+      the chair's own wording in the order corrected by name; push on a clean run.
+    - (g) 17:46 UTC, STRICT E 2: its finding ACCEPTED (the Compendium printed the threat names in Title Case where
+      Create now prints them in sentence case; its guard test caught it) and its proposal ruled: every place takes
+      Create's words letter for letter ("Regional threat", "Safe heartland", "Active frontier", "Embattled region"),
+      the pins moved row by row, none loosened.
+    - (h) About 17:50 UTC, the chair: the header's painted "Forge" pushed on `lane/forge-strip-2026-12-16` at
+      `56e99bbcc711`, one commit on the tenth, the owner's painting's own letters.
+    - (i) About 17:50 UTC, STRICT L 1: (F), "Create" becomes "Forge": the address /forge with /create forwarding, the
+      menu's label, every link and every word naming the page, each word old beside new to the chair before its push;
+      the share settings and the visitor's page left for the chair's word.
+    - (j) About 17:51 UTC, CURES LOOK B 3: the consistency pass's remainder (the back-to-top control as a blot; every
+      page at 390 px by name). NOT FOUND 1: the Gallery's not-found page scrolling sideways on a phone. STRICT I 1:
+      the Guide's first step names the button as printed and the page as "Forge". STRICT L 1: the Guide's first step
+      left to STRICT I 1.
+    - (k) 17:51 UTC, STRICT I 1: its first step accepted; the page's name "Forge" proposed to the chair before its
+      push; then the Guide's 12 reds in 6 files, each named, the Guide's own cured, none loosened; B2 after.
+    - (l) 17:58, from the tenth's phone pictures: to CURES LOOK B 3, the header's name plate cut to five letters on
+      every page but Forge, and one mark under the 12 px floor on the signed-in Library; to GALLERY VISITOR 1, the
+      visitor page's four main tabs squeezed at 390 px (style only).
+    - (m) 17:57, to STRICT I 1: its Forge drafts accepted as words, to be built on the merge carrying STRICT L 1's
+      (F); the Guide's reds to start now.
+    - (n) 18:01, to GALLERY VISITOR 1, on its measured stop (four tab words at 14 px are wider than the card at 320
+      px): at 390 px and wider the spacing cure as it measured; at 360 px and under the main tabs' letters at 12 px,
+      the label floor, so Community stays in view and set apart (a sideways-scrolling row refused, as it would hide
+      Community); the same rule where the row is shared with the maker's own page.
+    - (o) 18:05, to STRICT L 1 (kept privately for its held line): its rename's words signed after reading every one
+      (the menu label, the Guide's quote key and designer line, the hover note, the spoken name and crumb, one held
+      line by the owner's own ruling (kept privately, as ruled), the crawl link, and a phone label's recorded width
+      that falls); where its lines meet two accepted units, it merges them and writes the ruled lines: the Guide's
+      first step and the Compendium's note, the pins recomputed from the merged text. A line on the map left as it
+      stands. STRICT I 1 and STRICT E 2 told that their units join through it.
+    - (p) 18:08, to CURES LOOK B 3: "Available at launch" inside a purchase button ruled a label, at the 12 px label
+      floor, standing; my own order of 17:58 to fit an 8-letter name on the header's plate CORRECTED by name, as it
+      would have needed letters below the floor; instead the plate's words never below 12 px, and where a name does
+      not fit, the member's circle in its place, drawn first and shown to the owner before it is built.
+    - (q) 18:04 and 18:11, the password and email-confirmation pages in the new look by the owner's word (kept
+      privately for the sign-in family, as ruled): first to NOT FOUND 1, which stood at its context line and left the
+      unit written as a brief on its STATE; moved to CURES LOOK 4 as its unit (l); CURES LOOK 4 too stood at its
+      context line and closed at `8a7114d88c8f` (its (k) accepted), so CURES LOOK 5 was seated at 18:15 on its lane
+      for (l).
+    - (r) 18:19, to CURES LOOK B 3: its report of 18:17 crossed the chair's corrections of 18:07 and 18:10;
+      `77321c5d1d13` accepted as it stands (point 3); the plate's floor form drawn first, then the alignment unit.
+    - (s) 18:20, to CURES LOOK 5: its lane moved after its seating (CURES LOOK 4's STATE at `9a8dc6aa0582`, carrying
+      the centring rule); fast-forward before its first commit.
+    - (t) 18:21, to STRICT L 1: (F) accepted (point 3); one pin signed; it holds.
+    - (u) 18:26, to CURES LOOK B 3: its precursor kept; the drawing shown to the owner, so build it; signed out where
+      "Sign in" does not fit at 12 px, the circle with an outline person (choice (u)); pictures at six widths before
+      its push; then the alignment unit.
+    - (v) 18:35, to CURES LOOK 5 (kept privately for the sign-in family, as ruled): its unit accepted for the twelfth;
+      where it meets the rename, its structure with the new path; it holds.
+    - (w) 18:36, to CURES LOOK B 3: its alignment pictures read and shown; push its code; then the plate as ordered;
+      the twelfth merge takes what is accepted shortly after 19:00 UTC.
+    - (x) 18:49, to CURES LOOK B 3: alignment and the plate accepted for the twelfth; one stale comment line put on TO
+      FIX AFTERWARDS; it holds.
+    - (y) 18:59, ruled with no message sent: STRICT I 1's B2, the Guide's sharing entry, waits for SHARE MODEL 3 and
+      not for the eleventh merge, since the owner's rulings of 17:41 to 17:43 remove two of the panel's fields; an
+      entry written against the eleventh's panel would describe fields about to go.
+    - (z) 19:01 UTC, FIFTH JOIN 15: the eleventh ACCEPTED at `1e090c083885` (point 5), and THE TWELFTH ordered by
+      message alone (kept privately, as ruled, one of its pages being of the sign-in family): its five branches at
+      their exact tips as point 8 (1) names them, read by name first; its one meeting ruled; one security run; and the
+      stop: if the chair sends STOP before that run ends, nothing of the twelfth is pushed and its STATE says how far
+      it got, for a successor on another account.
+  - 3. READ AND ACCEPTED (15:30 to 19:01 UTC): THE TENTH MERGE at `bee38c692d10f8d1583fa44f755318dc8404be5c`, checked
+    by name: its thirteen merges; migrations 218 to 224 the same bytes as on their branches and gapless; NOT FOUND 1's
+    pages as on its branch; the daily-limit line present; no skip marker added to any test since the ninth; its
+    security run red only on the join's own two, by label. STRICT I 1 at `5860624f5cb2` (the Guide's first step: "Open
+    "Create" and press "Forge a settlement". Without an account, you get 1 town a day, kept in this browser.", each
+    word from the page's sources; its guard; row 25 kept), the page's name in it to become "Forge" by a later push.
+    STRICT E 2 at `7a91c4a561db` (the Compendium's threat names in Create's sentence case letter for letter, in the
+    Tiers rows, the note, the search index and six Powers conditions; its pins moved row by row, the conditions' check
+    made tighter; the catalogue fresh; 166 of 166), to join in the twelfth. NOT FOUND 1 at `0610630773e5` (the
+    Gallery's settlement that does not open no longer scrolls sideways on a phone: a style line clipping the paper's
+    side bands past the screen, as every page on the wash does; no word changed), to join in the twelfth. STRICT I 1's
+    classing of the Guide's twelve reds at `396833d26ebc` (none the Guide's own; each named by file, case, cause and
+    merge, and carried by name to the list TO FIX AFTERWARDS). CURES LOOK 4's (k) at `4d9c168f8565` (on the maker's
+    own page, the bookmark's actions that would say "At launch" and "Narrate with AI" hidden while they cannot be
+    used, each back unchanged when its switch turns on; no word changed; eight pins re-aimed, none loosened), to join
+    in the twelfth. CURES LOOK B 3 at `4b74bfdefc3d` (the back-to-top pair as the house's sepia blot; every page at
+    390 px named, none scrolling sideways; the phone's headroom the same 50 px as a made town's page everywhere; the
+    Library's reading lines to 14 px at a phone; no word changed), to join in the twelfth. GALLERY VISITOR 1 at
+    `925e620f597a` (the visitor page's four main tabs fit a phone with the box's room and Community apart: style only;
+    12 px letters under 390 px as measured; the maker's own listed page, with five tabs, keeping its sideways row), to
+    join in the twelfth.
+    - CURES LOOK B 3 at `77321c5d1d13` (18:19): the Library's "?" raised to the label floor everywhere it stands, and
+      the header plate refits whenever a face finishes loading (the cause of the name differing by page). Accepted for
+      the twelfth, the plate's 1 px room as an interim; the plate's floor form is drawn first.
+    - STRICT L 1 at `116c9d6ca9b0` (18:21): unit (F), "Create" becomes "Forge" (the page at /forge, /create landing on
+      it by the app's own alias, every word naming the page), merged over STRICT I 1 at `396833d26ebc` and STRICT E 2
+      at `7a91c4a561db`; the Guide's first step and the Compendium's threat note as merged; one pin signed (the
+      Compendium's tier-village page, 2,134 characters). It carries both word lanes into the twelfth merge. Two timing
+      cases of the Forge form go on TO FIX AFTERWARDS; no ceiling raised.
+    - CURES LOOK 5 at `71b7252c547f` (18:35): the three pages a mail leads to in the new look (underlined fields, blot
+      buttons at their own width, centred), every rule scoped to the page so the sign-in pop-up does not move (its
+      pictures before and after byte-identical at three widths), no word changed; read whole and accepted, seen by the
+      owner. Two reds it found already red on the tenth go on TO FIX AFTERWARDS by name: a page test looking for words
+      the pass changed, and one browser clause that the owner's alignment rule overrules, to be re-aimed to the rule,
+      never loosened.
+    - CURES LOOK B 3 at `9ebd0947e99c` (18:40): alignment by kind as pictured (point 1 (s)), style only in three
+      files; accepted for the twelfth.
+    - CURES LOOK B 3 at `6911705d9dd9` (18:49): the header's name plate in its new form, built from the drawing he
+      saw: never under 12 px; the member's circle (picture or initial) where the name does not stand whole at 12 px;
+      signed out, the outline person's circle below 380 px (choice (u)); two pins re-aimed to the floor rule, not
+      loosened. Accepted for the twelfth.
+  - 4. PICTURES SHOWN TO HIM:
+    - The share settings: as they stand on the ninth merge, and the new panel in four pictures on the share builder's
+      branch at `137a765bf626`, said to be not on the copy yet (point 1 (e)).
+    - The thickened "Forge" in the header, old above new, two pictures made on 2026-12-15 from letters cut out of his
+      own painting (point 1 (m)).
+    - Every page on the tenth merge at desk width, three sheets, faults first: the Gallery's not-found page scrolling
+      sideways on a phone; the back-to-top control a hard dark square; the Guide's first step naming the old button.
+    - Every page on the tenth merge on a phone at 390 px, first screen, three sheets, faults first: the visitor page's
+      four main tabs squeezed; the header's name plate cut to five letters on every page but Forge; one mark under the
+      12 px floor on the signed-in Library; and one choice put to him, the password and email-confirmation pages
+      keeping the sign-in pop-up's square buttons as part of the sign-in family he kept.
+    - The header's name plate as drawn (point 1 (q)), on the builder's branch at `d568c17ddaa4`, said to be a drawing
+      not yet on the copy.
+    - The three pages a mail leads to, old beside new at desk and phone (point 1 (r)), on the builder's branch.
+    - Alignment by kind, seven pages old beside new at phone and desk (point 1 (s)), on the builder's branch.
+    - The name plate as built, at 320, 360, 375, 390, 1024 and 1440 px (point 1 (u)), on the builder's branch.
+  - 5. THE ELEVENTH MERGE at `1e090c0838853ba19d1c1e0cea9e343f9937f1d6`, ACCEPTED at 19:01 UTC, read by name: two
+    merges upon the tenth, share-model at `137a765bf626` (the share settings' page half, its words and its panel each
+    read whole first, by message alone) and cures-look at `4bd66b0649a1` (About's two diagrams stacked on a phone,
+    every word at 14 px or more); nothing past their tips but the merger's state; no file of supabase/ or
+    tests/security/ changed since the tenth; migrations 218 to 224 the same and gapless; no skip marker or timeout
+    added; the daily-limit line present; lint and build clean; the register walker green; the Compendium regenerated
+    equal. Its one security run (one worker, 17:45 to 18:55 UTC) was red only on the join's own two, by label, and the
+    maker-identity suite whose setup stopped the tenth's first making stood green with 222 in place. It is not
+    pictured on the combined site: the owner saw both pieces on their builders' branches (X-20 and point 4).
+  - 6. THE TIPS, each read by name:
+
+| seat | lane | tip read by name at 19:03 UTC |
+|---|---|---|
+| FIFTH JOIN 15 (the merger; the eleventh accepted at 1e090c083885; the twelfth ordered at 19:01) | `lane/fifth-join-2026-12-13` | `1e090c0838853ba19d1c1e0cea9e343f9937f1d6` |
+| GALLERY VISITOR 1 (security class by guarantee; the tab row at a phone accepted at 925e620f for the twelfth; holds) | `lane/gallery-visitor-2026-12-15` | `925e620f597a56ce2dc6079b32ba2abd5d3d9e16` |
+| COMMUNITY REPLIES 1 (security class; merged in the tenth; holds) | `lane/community-replies-2026-12-16` | `a354de8a2f7b067fd4474813abfbaedd2f93e893` |
+| SHARE MODEL 2 (security class by guarantee; closed; its panel merged in the eleventh; SHARE MODEL 3 written, for the next chair to seat after a drawing) | `lane/share-model-2026-12-16` | `137a765bf626fc03bd145a43cf24f51473d1b9e2` |
+| STRICT L 1 (the mails, then "Create" becomes "Forge", accepted at 116c9d6c for the twelfth with the Guide's and the Compendium's lanes inside it; holds) | `lane/strict-l-2026-12-16` | `116c9d6ca9b017d0554a042cc2c5108ecd5bbcb2` |
+| CURES LOOK 5 (the three pages a mail leads to, accepted at 71b7252c for the twelfth; holds; CURES LOOK 4 closed at its line before it) | `lane/cures-look-2026-12-16` | `71b7252c547f7650ba45bc8692efc2f63f369d04` |
+| CURES LOOK B 3 (the consistency pass: alignment and the header's name plate in its new form accepted at 6911705d for the twelfth; holds) | `lane/cures-look-b-2026-12-16` | `6911705d9dd9075ba045f20b001c8b2d4b5179c6` |
+| NOT FOUND 1 (closed at its line; its pages in the tenth, its phone cure in the twelfth) | `lane/not-found-2026-12-16` | `0ba7bbceec06e95d6f400079b8306709abb05598` |
+| STRICT E 2 (the Compendium; joins through STRICT L 1; holds) | `lane/strict-e-2026-12-16` | `7a91c4a561dbf7c23a0498245a86a26bc6eef257` |
+| STRICT I 1 (the Guide; joins through STRICT L 1; its sharing entry, B2, waits for SHARE MODEL 3) | `lane/strict-i-2026-12-16` | `3493f94c88810f2234929e5beda1b115dfa4f733` |
+
+  - 7. ORDERS FILED SINCE X-20, letter for letter: `ORDER-1741-STRICT-E-2.txt`, `ORDER-1741-STRICT-I-1.txt`,
+    `ORDER-1745-CURES-LOOK-4.txt`, `ORDER-1745-STRICT-E-2.txt`, `ORDER-1749-STRICT-L-1.txt`,
+    `ORDER-1751-CURES-LOOK-B-3.txt`, `ORDER-1751-NOT-FOUND-1.txt`, `ORDER-1751-STRICT-I-1.txt`,
+    `ORDER-1751-STRICT-L-1.txt`, `ORDER-1752-STRICT-E-2.txt`, `ORDER-1752-STRICT-I-1.txt`,
+    `ORDER-1757-STRICT-I-1.txt`, `ORDER-1758-CURES-LOOK-B-3.txt`, `ORDER-1800-NOT-FOUND-1.txt`,
+    `ORDER-1801-STRICT-I-1.txt`, `ORDER-1805-STRICT-E-2.txt`, `ORDER-1805-STRICT-I-1.txt`,
+    `ORDER-1806-CURES-LOOK-4.txt`, `ORDER-1807-CURES-LOOK-B-3.txt`, `ORDER-1809-NOT-FOUND-1.txt`,
+    `ORDER-1819-CURES-LOOK-5.txt`, `ORDER-1819-CURES-LOOK-B-3.txt`, `ORDER-1821-STRICT-L-1.txt`,
+    `ORDER-1826-CURES-LOOK-B-3.txt`, `ORDER-1836-CURES-LOOK-B-3.txt`, `ORDER-1849-CURES-LOOK-B-3.txt`. The rulings on
+    security-class acceptances and on the share model are by message alone and stand in no pushed file.
+  - 8. WHAT IS OWED, in order: (1) THE TWELFTH MERGE (ordered at 19:01 UTC; its state at the stop is in the private
+    hand-over and in the merger's STATE), upon the eleventh, each branch at its exact sha and nothing past it:
+    strict-l at `116c9d6ca9b0` (the rename, with the Guide's and the Compendium's lanes inside it), not-found at
+    `0ba7bbceec06`, cures-look at `71b7252c547f` (the bookmark's Actions that cannot be used yet hidden, and the three
+    pages a mail leads to), cures-look-b at `6911705d9dd9` (the phone pass, the Library's mark, the plate's refit,
+    alignment by kind and the name plate in its new form), gallery-visitor at `925e620f597a` (the visitor page's tab
+    row at a phone); its one meeting ruled (the verify page's press takes cures-look's structure with the new path);
+    then its pages pictured on the joined copy, the three pages a mail leads to checked centred at 390 px. (2) The
+    header's name plate in its new form (CURES LOOK B 3), built from the drawing shown to him, choice (u) standing
+    unless he strikes it; it joins the merge after the twelfth. (3) The Guide's second half (STRICT I 1's B2), the
+    share settings' words being joined in the eleventh. (4) SHARE MODEL 3, the share settings on their own sheet
+    beside the bookmark (choices (g) and (i)), drawing first; then the veil in place, by its own security-class
+    builder, drawing first (point 1 (g) to (j)). (5) ONE builder for the list TO FIX AFTERWARDS, each red by name,
+    none loosened, no ceiling raised. (6) His list of eight (N-145) in his priority order, then his own steps, PR 75
+    last.

@@ -1,0 +1,13 @@
+ORDER BY MESSAGE TO STRICT I 1, AS SENT at 17:57 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT I 1, 17:57 UTC on 2026-12-16. (1) Your Forge drafts in
+TABLE-2 part 9 at f36b76c8f5b7852e696438dcb0d387e8e8fa2bb0 are ACCEPTED as words: step 1 'Open "Forge" and press
+"Forge a settlement".', the designer line '... on "Forge" ...', the labels still read from NAV, the guard's key and
+its first-step pin to "Forge", the act's words unchanged. You are right to wait: build them only on the merge that
+carries STRICT L 1's (F); I will name that merge and its sha to you. (2) DO NOT HOLD MEANWHILE: start now, on the
+tenth as you stand, the unit I ordered at 17:52, the Guide's 12 reds in 6 files: each by file and case, what made it
+red and since which merge; cure those that are the Guide's own (a pin moved row by row to the words the page now
+prints, old beside new; none loosened, skipped or removed); a red whose cure belongs to another file, name it and
+leave it. Push with your RESUME PLAN current and send me the sha. Say in your next line that you hold this.

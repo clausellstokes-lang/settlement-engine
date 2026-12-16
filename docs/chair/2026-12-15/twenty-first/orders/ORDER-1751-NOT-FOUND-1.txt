@@ -1,0 +1,10 @@
+ORDER BY MESSAGE TO NOT FOUND 1, AS SENT at 17:51 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO NOT FOUND 1, 17:57 UTC on 2026-12-16. THE TENTH MERGE is pushed
+and accepted at bee38c692d10f8d1583fa44f755318dc8404be5c; your e69720d2 is in it. ONE CURE: on a phone (390 px wide),
+the Gallery's not-found page (/gallery/no-such-town, "This settlement isn't available") scrolls sideways; it is the
+only page on the tenth that does. Find what is wider than the screen and cure it without changing a word; check the
+same page at 320 px and the other not-found and failure pages at 390 px. Work on a merge of the tenth into your
+branch, push with your RESUME PLAN current, and send me the sha. Say in your next line that you hold this message.

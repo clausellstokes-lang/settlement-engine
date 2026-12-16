@@ -1,0 +1,29 @@
+ORDER BY MESSAGE TO STRICT L 1, AS SENT at 17:49 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT L 1, 17:51 UTC on 2026-12-16. THE TENTH MERGE is pushed
+and accepted at bee38c692d10f8d1583fa44f755318dc8404be5c; your 0963022f is in it as merge 3.
+
+YOUR NEXT UNIT, (F), "CREATE" BECOMES "FORGE", BY THE OWNER'S WORD (2026-12-15, "can't you repaint it to forge";
+2026-12-16, "didn't we change Create to Forge?" and "so the url should also be /forge instead of /create"):
+1. Merge the tenth into your branch, then lane/forge-strip-2026-12-16 at 56e99bbcc71131c102379251128f44a703679018: the
+   chair's one commit, the header's painted "Create" replaced by "Forge" cut from the owner's own painting
+   (public/brand/arrow/arrow-strip.webp, same size). Take it as it is; do not redraw it.
+2. The page's address becomes /forge: src/lib/routes.js's path, and the menu's label 'Create' becomes 'Forge'. /create
+   forwards to /forge in the app's own router, so an old link still lands; touch no hosting file (those are the
+   owner's). Check that the header's first word still leads to the page and that arrowGeometry.js's places for the
+   words still fit.
+3. Every link in src, the mails and the sitemap that goes to /create goes to /forge.
+4. Every word that NAMES THE PAGE "Create" becomes "Forge" (the Guide, the Compendium, About, Pricing, the mails,
+   labels read by screen readers). Words for the act stay ("create an account" and the like). The page's title "Forge
+   a settlement" stays. EVERY WORD YOU CHANGE comes to me old beside new by message, file and line, before your push;
+   words are not fast-tracked.
+5. A test that pins /create or the word "Create" is updated row by row, never loosened, skipped or removed; regenerate
+   the Compendium and show it fresh.
+NOT YOURS: ShareToGallery.jsx, and the visitor's page of a Gallery settlement (security class). If a /create link or a
+"Create" that names the page stands in either, list it by file and line and leave it for my word. STRICT E 2 is
+changing the Compendium's threat names in the same files; where your line meets its line (for instance "Chosen in
+Create under Regional Threat"), make your change and the merge will take both ("Chosen in Forge under Regional
+threat").
+Push with your RESUME PLAN current and send me the sha. Say in your next line that you hold this message.

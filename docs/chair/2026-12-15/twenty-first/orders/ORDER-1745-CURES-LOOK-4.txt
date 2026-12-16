@@ -1,0 +1,17 @@
+ORDER BY MESSAGE TO CURES LOOK 4, AS SENT at 17:45 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 4, 17:46 UTC on 2026-12-16. THE TENTH MERGE is pushed
+and accepted at bee38c692d10f8d1583fa44f755318dc8404be5c; your (j) at 4bd66b0649a1 joins in the eleventh, now ordered.
+YOUR NEXT UNIT, (k), BY THE OWNER'S WORD at about 17:43 UTC ("in the actions of the bookmark, hide narrate with AI (5
+Credits) and Export Dossier (at launch) right now its just busy noise"), as the chair has ruled it: on a settlement's
+page, in the bookmark's Actions, an action that cannot be used yet is HIDDEN, not shown with a hint: "Edit dossier"
+and "Export dossier" while they would say "At launch", and "Narrate with AI" while purchases are not switched on. Each
+comes back by itself, unchanged, the moment the switch that now makes it say "At launch" (or that turns purchases on)
+is turned on: find that switch and key the hiding to it; add no new switch of your own. Change NO words, and nothing
+on Pricing (its bundle line points at "Export dossier" and must be true once purchases are on). The visitor's page of
+a Gallery settlement is not yours and is untouched. A test that pins the actions list is updated to the new state row
+by row, never loosened, skipped or removed; show me old beside new for each pinned row you change. Work on a merge of
+the tenth into your branch (the tenth already holds your dfc506ab; your (j) is on top), push (k) with your RESUME PLAN
+current, and send me its sha. Say in your next line that you hold this message.
