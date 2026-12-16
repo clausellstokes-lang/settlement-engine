@@ -932,6 +932,13 @@ LEFT FOR THEIR POINTS: the sample's Draft label, tabs and name ((b)); the dummy 
 ((d)); the voice's two labels and the hairline between the texts ((e)); the founding settlements' cards ((f), through the landing's
 face only).
 
+## UNIT (h1)(b), THE SAMPLE TOWN A MINIATURE OF A SETTLEMENT'S PAGE
+
+BUILT. MiniDossierCard: a dark name bar (`--oc-ink-deepest`, #1B1408) with a torn foot; the name in Lora in `--oc-field-entry`
+(#D9B566); the size and terrain line under it and the population at its right in spaced capitals in `--oc-btn-blotwash` (#E6DBC6);
+no Draft label; the tabs' chosen one a three-sided box (`--oc-ink-strong`) standing on the row's rule, on the paper. The people stand
+between hairlines since (a). Rules in siteLate.css, CURES LOOK 4's section. Pictures: `h1-forge-{1440,768}-b.jpg`.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -943,12 +950,20 @@ face only).
 4. (a) The Realm clock stands on the map with no plate (as drawn); its words are legible there (the map's pale corner).
 5. (a) A published row on the commons keeps its picture, its row of votes, population and "Open", with no paper or line.
 
+6. (b) The torn foot is the footer strip's own generated wandering head (`--wash-strip`, in Home's outline), turned under the bar
+   (34 px, dark joined to the bar), not a new hand-made edge.
+7. (b) The bar's capitals stand at 14 px, weight 700, spacing 0.1em (the landing's desk floor of 14 holds every inline size); the
+   name at 24 px.
+8. (b) The tabs' row rule and the chosen box are `--oc-ink-strong` (#2C2210), as a settlement's page draws its main row.
+
 ## SIGNED BY THE SEAT (N-96) (CURES LOOK 4)
 
 1. `tests/design/deepCraftKillList.test.js` rgbaLiterals 123 -> 122: the narrated card's violet frame, `rgba(123,79,207,0.35)`, taken
    out by (a).
 2. `tests/ui/homeLanding.test.jsx` (the two-column track): the grids are read under the sheet (`#forge > .sf-home-sheet > div`), the
    same two grids and the same track.
+3. `tests/ui/lookSiteHomePopulation.test.jsx`: the population label's ink re-aimed from the secondary ink to the bar's light ink
+   (`BAR_INK`, #E6DBC6), by (b); its words, no ground, no edge, capitals and weight held as before.
 
 ## TO FIX AFTERWARDS (CURES LOOK 4)
 
@@ -970,7 +985,7 @@ face only).
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) BUILT; NEXT (b), then (c) to (h) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) and (b) BUILT; NEXT (c), then (d) to (h) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:

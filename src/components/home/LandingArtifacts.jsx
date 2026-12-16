@@ -221,35 +221,29 @@ function ForgeExactButton({ onNavigate }) {
 }
 
 // ── 02 · Brief — the mini dossier, frozen real engine output ────────────────
+// The bar's spaced capitals (CURES LOOK 4, (h1)(b)): the size and terrain line and the population, on the dark.
+export const BAR_INK = 'var(--oc-btn-blotwash)'; // #E6DBC6
+const BAR_CAPS = { fontFamily: sans, fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: BAR_INK };
 export function MiniDossierCard({ onNavigate }) {
   const tabs = tl('brief.tabs') || [];
   const town = fixture.town;
   return (
     <div>
-      <div>
-        <div style={{ ...eyebrowGold, letterSpacing: '0.12em', marginBottom: 6 }}>
-          {town.eyebrow}
+      {/* A MINIATURE OF A SETTLEMENT'S PAGE (CURES LOOK 4, (h1)(b)): the dark name bar with its torn foot (the footer strip's
+          own wandering edge, turned under the bar: siteLate.css), the name in the lighter gold, the size and terrain line under
+          it and the population at its right in spaced capitals; no Draft label. The tabs: the chosen one a three-sided box
+          standing on the row's rule. */}
+      <div className="sf-home-mini-bar">
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: SP.md, flexWrap: 'wrap' }}>
+          <span className="sf-home-mini-name">{town.name}</span>
+          <span style={BAR_CAPS}>{tl('brief.population', { n: town.population })}</span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: SP.md, flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: serif_, fontSize: FS['26'], fontWeight: 600, color: INK }}>
-            {town.name}
-          </span>
-          <span style={{ display: 'inline-flex', gap: SP.sm, alignItems: 'center' }}>
-            <StateLabel kind="draft" />
-            {/* The population is the kit's capitals label, never a box (LOOK SITE 4, find (b); its form restored over the merge's
-                square label by CURES REDS 2); its words are unchanged. */}
-            <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{tl('brief.population', { n: town.population })}</span>
-          </span>
-        </div>
-        <div style={{ display: 'flex', gap: 2, marginTop: SP.md, borderBottom: `1px solid ${BORDER}` }}>
-          {tabs.map((tab, i) => (
-            <span key={tab} style={{
-              fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase',
-              color: i === 0 ? INK : NOTE_INK, padding: '8px 12px',
-              borderBottom: `2px solid ${i === 0 ? GOLD : 'transparent'}`,
-            }}>{tab}</span>
-          ))}
-        </div>
+        <div style={BAR_CAPS}>{town.eyebrow}</div>
+      </div>
+      <div className="sf-home-mini-tabs">
+        {tabs.map((tab, i) => (
+          <span key={tab} className={i === 0 ? 'is-on' : undefined}>{tab}</span>
+        ))}
       </div>
       <div style={{ paddingTop: 16 }}>
         <p style={{ margin: '0 0 6px', fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.6, color: BODY }}>
