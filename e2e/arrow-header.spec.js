@@ -195,7 +195,16 @@ test.describe('desktop (Chromium)', () => {
       const painted = paintedAt(x, y);
       const hit = document.elementFromPoint(x, y);
       const main = document.querySelector('main#main-content');
-      const firstContent = main.firstElementChild.getBoundingClientRect();
+      // RE-AIMED BY CURES REDS 1 (the wash, src/styles/siteWash.css section 2: under the wash App.jsx gives main no padding and
+      // the paper's head band lies under the header strip by design, the sheet holding its own room): the content is main's first
+      // line of words, read by its drawn box, not main's first box.
+      const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+      let firstContent = main.firstElementChild.getBoundingClientRect();
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (!n.nodeValue.trim()) continue;
+        const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect();
+        if (b.width > 0 && b.height > 0) { firstContent = b; break; }
+      }
       return {
         paintedIsArrow: !!painted && !!painted.closest('.sf-arrow-hang'),
         paintedTag: painted && painted.tagName,

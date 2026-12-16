@@ -513,7 +513,7 @@ export const en = Object.freeze({
     // credits plate beside the button already carries the price and the reader's
     // problem here is that there is no dossier to read.
     narrateNeedsTown: {
-      rubric: 'Nothing to narrate yet',
+      rubric: 'No settlement to narrate',
       body:   'Forge a settlement first.',
     },
     // ⛔ THE DESTINATION WAS KEPT AND THE REASON DROPPED (REVIEW-P F10). `{page}` is the

@@ -96,8 +96,16 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
       if (m.under.length) faults.push(`${at} open: under the bookmarks: ${m.under.join('; ')}`);
       // (c) at the page's top the panel stands at the dark bar's foot (the owner's words of 2026-12-15, X-2 point 3 (b); DRAFT ACTIONS 6,
       // S2: replaced from the column's first line)
-      const foot = await page.evaluate(() => Math.max(...[...document.querySelectorAll('[data-dark-bar]')].map((b) => b.getBoundingClientRect().bottom)));
-      if (Math.abs(m.rail.top - foot) > 1) faults.push(`${at} top: the panel ${m.rail.top}, the bar's foot ${foot}`);
+      // RE-AIMED BY CURES REDS 1 (DOSSIER GROUND 9, unit C3 (iii), the twenty-first chair's ruling C3, as e2e/bookmarks-one-spot.spec.js
+      // reads it): the box's first rule stands on the search line's rule within 1 px at rest; it replaced the dark bar's foot.
+      const rules = await page.evaluate(() => {
+        const sum = document.querySelector('aside.lk-dr > details > summary');
+        const i = document.querySelector('[role="search"] input');
+        const mid = (el) => el.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(el).borderBottomWidth) || 0) / 2;
+        return { box: mid(sum), search: i ? mid(i) : null };
+      });
+      if (rules.search === null) faults.push(`${at} top: no search line`);
+      else if (Math.abs(rules.box - rules.search) > 1) faults.push(`${at} top: the box's first rule ${rules.box.toFixed(1)}, the search line's ${rules.search.toFixed(1)}`);
       // (c) frozen: scrolled to two depths of the dossier past where the panel meets the site's header, it stands there
       const meet = m.column.top - m.dock;
       const last = Math.min(m.column.top + m.column.height - m.rail.height - m.dock, await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight));

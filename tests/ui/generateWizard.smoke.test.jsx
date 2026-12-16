@@ -52,8 +52,10 @@ vi.mock('../../src/lib/saves.js', () => ({
 // Stub HomeHero — it drags in WelcomeBackCard / AnonTierTeaser and a
 // pile of its own store selectors. The extraction under test is the four
 // generate/* sub-components, so keep the empty-state surface focused.
+// The stub draws what the screen hands the hero to stand beside its forge (`beside`: "Designer mode", unit (26) of
+// CURES LOOK B 1, the owner's order of 2026-12-16), so the way to the form is still drawn here.
 vi.mock('../../src/components/HomeHero.jsx', () => ({
-  default: () => null,
+  default: ({ beside = null }) => beside,
 }));
 
 // Store mock. A mutable singleton drives every selector; subscribe and

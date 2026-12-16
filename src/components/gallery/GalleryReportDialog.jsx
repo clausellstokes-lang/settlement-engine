@@ -19,7 +19,11 @@ import { REPORT_REASON_OPTIONS } from './galleryUtils.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
-export default function GalleryReportDialog({ dossier, auth, disabled, onReport, label = 'settlement' }) {
+/**
+ * `trigger` (GALLERY VISITOR 1): a host that draws the press itself (the Gallery settlement's box draws it as an action line) hands
+ * a function given `{ onClick, disabled }`; without one the press is the button below, as it was. The dialog is the same either way.
+ */
+export default function GalleryReportDialog({ dossier, auth, disabled, onReport, label = 'settlement', trigger = null }) {
   const mobile = useIsMobile();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('unsafe_content');
@@ -65,15 +69,17 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
 
   return (
     <>
-      <Button
-        variant="secondary"
-        size="sm"
-        onClick={requestOpen}
-        disabled={disabled}
-        title={`Report ${label}`}
-      >
-        Report
-      </Button>
+      {trigger ? trigger({ onClick: requestOpen, disabled }) : (
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={requestOpen}
+          disabled={disabled}
+          title={`Report ${label}`}
+        >
+          Report
+        </Button>
+      )}
       {open && (
         <div
           role="presentation"

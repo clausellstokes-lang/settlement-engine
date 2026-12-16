@@ -56,6 +56,9 @@ import './dossierRail.css';
  * page alike. A VISITOR'S PAGE (no save and no made draft) folds the same way and reads and writes no key. ON THE PHONE the rail is the docked row and draws no fold: the part knows it by its own
  * container (its sheet's container query hides the rail there; the part reads that, never the window), and then the key is
  * neither read nor written.
+ * A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1; X-5 point 2 (b), points 5 to 7): its host hands `visit`, the visitor's own lines
+ * (`acts`, drawn as every action is, by the same `Verbs`; one may stand a little apart, `apart`; a pressed one carries the line's
+ * pressed form) and the entry the list ends with (`tail`, organic/SectionList.jsx). The visitor's page still remembers nothing.
  */
 
 const ACTIONS = 'Actions';
@@ -94,6 +97,13 @@ export const BM_SPOT_OFFSET = 0;
  * width (dossierRail.css `--lk-bm-box`, 12rem). The sheet's own place and width do not change.
  */
 export const BM_BOX_MOST_REM = 13.5;
+/**
+ * THE BOOKMARK OFF THE WINDOW'S EDGE (CURES LOOK 2, unit (30); the owner's word of 2026-12-16: "the bookmark to the left should not
+ * be to the edge of the screen (or the right if it's set that way. We want some margins to show a hint of the background behind
+ * between its edge and the edge of the screen"): the box's painted edge (its blotched paper past its box, `--wash-box-dl` or
+ * `--wash-box-dr`) stands this many rem off the window's edge, the room taken out of the box's own width, never the sheet's.
+ */
+export const BM_EDGE_GAP_REM = 0.5;
 
 function placeUnderBar(frame, rail) {
   if (!frame) return;
@@ -153,8 +163,10 @@ function placeUnderBar(frame, rail) {
     const given = getComputedStyle(rail).getPropertyValue('--lk-bm-box').trim();
     const least = (parseFloat(given) || 12) * (given.endsWith('px') ? 1 : rem);
     const s = sheet.getBoundingClientRect();
-    const margin = frame.classList.contains('lk-dr-frame--right') ? document.documentElement.clientWidth - s.right : s.left;
-    frame.style.setProperty('--lk-bm-w', `${Math.min(BM_BOX_MOST_REM * rem, Math.max(least, margin))}px`);
+    const right = frame.classList.contains('lk-dr-frame--right');
+    const margin = right ? document.documentElement.clientWidth - s.right : s.left;
+    const spill = parseFloat(getComputedStyle(rail).getPropertyValue(right ? '--wash-box-dr' : '--wash-box-dl')) || 0;
+    frame.style.setProperty('--lk-bm-w', `${Math.min(BM_BOX_MOST_REM * rem, Math.max(least, margin) - spill - BM_EDGE_GAP_REM * rem)}px`);
   }
   rail.style.maxHeight = 'none';
   const whole = rail.offsetHeight;
@@ -202,11 +214,11 @@ function Verbs({ acts, place }) {
         const launch = !!a.launch || lockedForLaunch(a);
         const line = {
           id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: a.onAction, words: a.words,
-          hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : null, running: !!a.busy, launch,
-          disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed,
+          hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
+          disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
         };
         return (
-          <li key={a.id} className={a.busy ? 'lk-dr__act lk-dr__act--busy' : 'lk-dr__act'}>
+          <li key={a.id} className={['lk-dr__act', a.busy && 'lk-dr__act--busy', a.apart && 'lk-dr__act--apart', a.pressed && 'lk-dr__act--on'].filter(Boolean).join(' ')}>
             {a.node ?? (a.gate ? <LaunchGatedExport block><GatedLine {...line} /></LaunchGatedExport> : <ActionLine {...line} />)}
           </li>
         );
@@ -223,7 +235,7 @@ function Verbs({ acts, place }) {
  * `isConfigured`, `getCost`) and what the host handed the head strip's verbs (`editVerbs`, organic/editModeVerbs.jsx); on a made
  * draft's page, what Create hands its draft's controls (`draft`).
  */
-export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, draft = null }) {
+export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, draft = null, visit = null }) {
   // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
   const phase      = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
@@ -279,6 +291,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
       return { id: it.id, words: it.label, onAction: it.onClick, main: i === first, disabled: !!it.disabled, busy,
         hint: busy && displayProgress ? displayProgress : (it.hint ?? null), gate: !!it.exportGate };
     });
+  } else if (visit?.acts) {
+    acts = visit.acts;
   }
 
   // A MADE DRAFT'S PAGE: the draft's own three controls are the actions.
@@ -371,7 +385,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
-      <SectionList name={name} names={names} rail={rail} more={more}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={more} tail={visit?.tail ?? null}>{children}</SectionList>
       {owner && (
         <ConfirmDialog
           open={confirmRegen}

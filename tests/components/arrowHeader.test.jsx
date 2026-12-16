@@ -457,10 +457,11 @@ describe('(f) THE ONE WRITER: the painted lengths', () => {
   });
 
   test('main reserves the hang on every view but the landing, which pulls its hero up under the header', () => {
-    // The example view is the made settlement (the dossier's view: Create with a settlement in
-    // hand), a state that keeps today's ground for good; Create's first screen stands on the
-    // wash, which owns the room around the page (styles/siteWash.css), so main has no padding there.
-    H.storeState = makeState({ settlement: MADE });
+    // The example view is the DM Screen, a view no lane lists, on today's ground (RE-AIMED by CURES REDS 2, unit 4: it was
+    // the made settlement, until DOSSIER GROUND put every page that shows a dossier on the dossier's wash, VIEW_GROUNDS
+    // `generate.settlement`); a page on the wash owns the room around it (styles/siteWash.css), so main has no padding there.
+    H.route = { view: 'screen', params: {}, legacy: false, notFound: false };
+    window.history.replaceState(null, '', '/screen');
     const view = render(<App />);
     expect(view.container.querySelector('.parchment-bg').classList.contains('page-wash'), 'the example stands on today\'s ground').toBe(false);
     const main = view.container.querySelector('main#main-content');
