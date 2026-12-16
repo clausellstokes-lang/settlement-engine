@@ -974,7 +974,7 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
       // 3. A gallery hub.
       await page.goto('/gallery/at-war');
       await check('a gallery hub');
-      await tapBack('a gallery hub', 'Back to gallery');
+      await tapBack('a gallery hub', 'Back to the Gallery'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D89
       // 4. A settlement just made.
       await page.goto('/create');
       await rest();

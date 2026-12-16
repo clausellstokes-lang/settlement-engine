@@ -25,7 +25,7 @@ for (const width of [1440, 390]) {
       await stubGalleryBackend(page, {});
       await page.goto(path);
       await expect(page.locator('.gx-card .gx-foot').first()).toBeVisible({ timeout: 15_000 });
-      await expect(page.getByRole('button', { name: 'Copy link' }).first()).toBeVisible();
+      await expect(page.getByRole('button', { name: /^Share / }).first()).toBeVisible(); // RE-AIMED (STRICT D, D87): 'Share {name}', was 'Copy link'
       const feet = await page.$$eval('.gx-card .gx-foot', (all) => all.map((foot) => {
         const kids = [...foot.children].map((k) => k.getBoundingClientRect());
         const vote = kids[0];
@@ -40,7 +40,7 @@ for (const width of [1440, 390]) {
       }));
       expect(feet.length).toBeGreaterThan(0);
       for (const foot of feet) {
-        expect(foot.words).toBe('Copy link');
+        expect(foot.words).toBe('Share'); // RE-AIMED (STRICT D, D87): was 'Copy link'
         expect(foot.offLine, 'a control of the foot stands off the vote\'s line').toBe(0);
         expect(foot.overflow, 'the foot runs past its card').toBeLessThanOrEqual(0);
         expect(foot.broken, 'a control of the foot breaks over two lines').toEqual([]);

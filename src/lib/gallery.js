@@ -34,12 +34,12 @@ export const GALLERY_SORT_OPTIONS = Object.freeze([
   // to relevance order (server-side nulls-last).
   ['top_voted', 'Most liked'],
   ['most_viewed', 'Most viewed'],
-  ['most_commented', 'Most discussed'],
+  ['most_commented', 'Most commented'],
   ['newest', 'Newest'],
   ['recently_updated', 'Recently updated'],
   ['population_desc', 'Population: high to low'],
   ['population_asc', 'Population: low to high'],
-  ['name_asc', 'A-Z'],
+  ['name_asc', 'Name: A to Z'],
 ]);
 
 // IN-list facets the public feed accepts. governmentType + stability were

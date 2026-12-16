@@ -985,20 +985,22 @@ export const en = Object.freeze({
   gallery: {
     // The tier's stock painting stands in for a settlement that has no picture of its own
     // (§934.32): the alt says so, so a reader is never told the painting IS the place.
-    stockImageAlt: 'A painting of a typical {tier}, not of {name} itself.',
+    stockImageAlt: 'A painting of a typical {tier}, not of {name}.',
     eyebrow:      'From the community',
     pageTitle:    'Gallery',
     pageSubtitle: 'Settlements other DMs have shared. Click a tile to read its dossier.',
     forgeYourOwn: 'Forge your own',
     untitled:     'Untitled settlement',
-    emptyTitle:   'No public dossiers yet.',
+    emptyTitle:   'No settlements yet.',
     emptyBody:    'A shared dossier gets its own page that anyone can find.',
-    emptyFilteredBody: 'No settlements match your filters.',
+    emptyFilteredBody: 'No settlements match.',
     clearFilters: 'Clear filters',
-    loadError:    'The gallery could not be loaded. Try again.',
+    // A search or filters that find nothing: the one act clears both (GalleryList), named by its result (STRICT D, D67).
+    showAll:      'Show all settlements',
+    loadError:    'The Gallery could not be loaded.',
     // The recovery beside that line: re-runs the reader's current query.
     retry:        'Try again',
-    backToList:   'Back to gallery',
+    backToList:   'Back to the Gallery',
     // What hiding does, said once on every screen where a share's eyes are set (the share veil's bar, the
     // fourteenth chair's record; adopted by the sixteenth chair, the owner's veto on wordings standing).
     hidingIsNotProtection: 'Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.',
@@ -1103,9 +1105,9 @@ export const en = Object.freeze({
     realmBuild:        'The realm didn’t come together this time. Try once more.',
     mapExport:         'The map could not be exported. Try again.',
     prefSave:          'That preference was not saved. Try again.',
-    galleryCollection: 'This gallery collection could not be shown.',
+    galleryCollection: 'This collection could not be shown.',
     galleryDossier:    'This gallery dossier could not be shown.',
-    galleryView:       'The gallery could not be shown.',
+    galleryView:       'The Gallery could not be shown.',
     // Fold seams (quintuple fold): literals migrated off components so the
     // error-copy ratchet (tests/lint/errorCopyBaseline.test.js) stays honest.
     chronicleFail:      'The chronicler set down the pen before this entry was ready. Try once more.',
@@ -1118,8 +1120,8 @@ export const en = Object.freeze({
     // SB5 (error-copy burn-down): gallery + draft-export literals migrated off
     // their components so the ratchet keeps shrinking toward zero.
     reportSendFail: 'Report could not be sent.',
-    galleryLoadFail: 'The gallery could not be loaded.',
-    signInToVote:   'Sign in to like public settlements.',
+    galleryLoadFail: 'The Gallery could not be loaded.',
+    signInToVote:   'Sign in to like.',
     voteSaveFail:   'Your like could not be saved.',
     pdfExportFail:  'PDF export failed: {detail}',
     // T3 (error-copy burn-down): the last raw component error literals routed
