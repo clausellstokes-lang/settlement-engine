@@ -120,14 +120,15 @@ const monoTag = { fontFamily: MONO, fontSize: FS['14'], color: NOTE_INK };
 /** The sample's own size word, as the size ladder spells it ("village"): ruled lines 14 and 16 name it. */
 export const SAMPLE_SIZE_WORD = String(SIZE_LABEL[fixture.town.tier] || fixture.town.tier).toLowerCase();
 
-// A band label as WORDS (CURES LOOK 4, (h1)(d)): spaced capitals at 12 px, weight 700, in the secondary ink (#6B5340), with no
+// A band label as WORDS (CURES LOOK 4, (h1)(d); every element drawn with it carries `data-label-words`, the mark the landing's
+// floor test reads: 12 px for a label, 14 for every other line, the chair's floor of X-8): spaced capitals at 12 px, weight 700, in the secondary ink (#6B5340), with no
 // fill and no frame. The border incident alone keeps the rubric's oxblood (#8B2E2E), its words only (`rubric`).
 export const LABEL_WORDS = {
   fontFamily: sans, fontSize: FS.sm, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
   color: 'var(--oc-ink-secondary)', whiteSpace: 'nowrap',
 };
 export function Chip({ rubric = false, children, style }) {
-  return <span style={{ ...LABEL_WORDS, ...(rubric ? { color: 'var(--oc-rubric)' } : null), ...style }}>{children}</span>;
+  return <span data-label-words="" style={{ ...LABEL_WORDS, ...(rubric ? { color: 'var(--oc-rubric)' } : null), ...style }}>{children}</span>;
 }
 
 // ── The one interactive artifact control: Forge this exact town ─────────────
@@ -323,7 +324,7 @@ export function VoiceCards() {
       {/* AS FORGED: the fixture's own facts, in plain words. One label ("As forged"), ruled line 18. */}
       <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
-          <span style={LABEL_WORDS}>{tl('voice.rawTag')}</span>
+          <span data-label-words="" style={LABEL_WORDS}>{tl('voice.rawTag')}</span>
         </div>
         <div style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.75, color: BODY, flex: 1 }}>
           {facts.map((line) => <div key={line}>{line}</div>)}
@@ -439,7 +440,7 @@ export function RealmMapCard() {
         backgroundImage: realmMapPreview(), backgroundSize: 'cover', backgroundPosition: 'center',
       }}>
         <div style={{ position: 'absolute', top: 14, left: 14, padding: '12px 16px' }}>
-          <div style={{ ...LABEL_WORDS, marginBottom: 2 }}>
+          <div data-label-words="" style={{ ...LABEL_WORDS, marginBottom: 2 }}>
             {tl('realm.clockLabel')}
           </div>
           {/* Its dummy "Advance time" left it (CURES LOOK 4, (h1)(c)). */}
@@ -582,6 +583,6 @@ function StateLabel({ kind }) {
   const label = tx('state.badges')?.[kind] || kind;
   return (
     // Words in spaced capitals on the sheet, no plate (CURES LOOK 4, (h1)(e)).
-    <span role="status" style={LABEL_WORDS}>{label}</span>
+    <span role="status" data-label-words="" style={LABEL_WORDS}>{label}</span>
   );
 }

@@ -38,8 +38,9 @@ import { NAV } from '../../src/lib/routes.js';
 import { landing, tl } from '../../src/copy/landing.js';
 import { fixture } from '../../src/components/home/landingFixture.js';
 import { SAMPLE_SIZE_WORD } from '../../src/components/home/LandingArtifacts.jsx';
+import { forgeCeiling } from '../../src/components/home/LandingBelowFold.jsx';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
-import { BOTTOM_NAV_H, FOOTER_INSET } from '../../src/components/theme.js';
+import { BOTTOM_NAV_H, FOOTER_INSET, FS } from '../../src/components/theme.js';
 
 // Analytics is fire-and-forget (landing_funnel_used via the SM-5-pattern lazy
 // helper — lib/landingFunnelAnalytics.js imports track + EVENTS from this
@@ -194,7 +195,7 @@ describe('HomeLanding — scrollable landing', () => {
   test('the anon ceiling string appears exactly once on the landing (§363.1)', async () => {
     renderLanding();
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 }); // page settled
-    expect(screen.queryAllByText(landing.forge.ceiling)).toHaveLength(1);
+    expect(screen.queryAllByText(forgeCeiling())).toHaveLength(1);
   });
 
   // RE-AIMED by CURES LOOK 4 (h1)(c): the samples' dummy buttons ("Save to Library" with "Free account", "Advance time") are gone,
@@ -380,18 +381,34 @@ describe('HomeLanding — scrollable landing', () => {
   // listing it, keyed on the tier's own `invitationOnly` flag rather than on the
   // spelling 'Founder' — the same flag lane 31's `isInvitationOnly` predicate
   // reads, so a second invitation-only tier is covered the day it is added.
+  // THE OWNER'S WORD OF ABOUT 12:58 UTC ON 2026-12-16, "Hide surveyor card from the home where it shows plans" (the chair's order
+  // of 12:58 UTC to CURES LOOK 4): Home's plan strip names Wanderer and Cartographer, two across, and not Surveyor; the Surveyor's
+  // entry stays in the registry, hidden by its own flag. Pricing keeps its Surveyor section (the control, in
+  // tests/ui/pricingPageBands.test.jsx, "the Surveyor's section stays on Pricing").
+  test("Home's plan strip shows Wanderer and Cartographer, not Surveyor", async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const closer = container.querySelector('#closer');
+    const names = [...closer.querySelectorAll('span')].map((el) => el.textContent);
+    expect(names).toContain('Wanderer');
+    expect(names).toContain('Cartographer');
+    expectAbsentWithAnchor(names, 'Surveyor', 'Wanderer', 'Home\'s plan strip');
+    expect(landing.closer.tiers.find((t) => t.name === 'Surveyor')?.onHome).toBe(false);
+  });
   test('the closer strip lists public tiers only', async () => {
     renderLanding();
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
 
     const all = landing.closer.tiers;
-    const publicTiers = all.filter((tier) => !tier.invitationOnly);
-    const invited = all.filter((tier) => tier.invitationOnly);
+    // RE-AIMED (the owner's word of about 12:58 UTC on 2026-12-16, "Hide surveyor card from the home where it shows plans"; CURES
+    // LOOK 4): a tier marked `onHome: false` leaves Home's strip as an invitation-only one does, by its own property.
+    const publicTiers = all.filter((tier) => !tier.invitationOnly && tier.onHome !== false);
+    const invited = all.filter((tier) => tier.invitationOnly || tier.onHome === false);
     // ANTI-VACUITY, BOTH WAYS: the registry must still carry an invitation-only
     // tier (or this test proves nothing) and must still carry public ones (or the
     // strip rendering nothing would pass).
     expect(invited.length, 'no invitation-only tier remains — this pin has no subject').toBeGreaterThanOrEqual(1);
-    expect(publicTiers.length, 'the closer strip has no public tiers left').toBeGreaterThanOrEqual(3);
+    expect(publicTiers.length, 'the closer strip has no public tiers left').toBeGreaterThanOrEqual(2);
 
     // getAllByText, not getByText: 'Cartographer' is ALSO the realm section's
     // gold waypoint pill (landing.realm.waypointPill), so the tier name is
@@ -677,10 +694,13 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
     expect(['', '0', '0px'], 'the label is no rounded box').toContain(pill.style.borderRadius);
     // The strict pass (ruled lines 37 to 39): only Wanderer carries a word beside its name ("Free"); Cartographer's
     // "Premium" and Surveyor's "AI" are gone. Was: a badge on each of the three.
+    // RE-AIMED by CURES LOOK 4 (h1)(g): the plans stand on the dark with no plate and no frame (Surveyor's purple frame gone);
+    // light-gold hairlines between them, Cartographer's at its left, Surveyor's at its top. Was: a translucent plate and a
+    // frame on each (Wanderer's pale, Cartographer's gold, Surveyor's purple).
+    const GOLD_LINE = '1px solid var(--oc-field-entry)';
     const CARDS = {
-      Wanderer: { bg: 'rgba(251, 245, 230, 0.08)', edge: '1px solid rgba(244, 234, 208, 0.25)', badge: 'rgba(244, 234, 208, 0.7)' },
-      Cartographer: { bg: 'rgba(251, 245, 230, 0.08)', edge: '1px solid rgba(224, 192, 128, 0.55)', badge: null },
-      Surveyor: { bg: 'rgba(123, 79, 207, 0.1)', edge: '1px solid rgba(123, 79, 207, 0.5)', badge: null },
+      Wanderer: { left: '', top: '', badge: 'rgba(244, 234, 208, 0.7)' },
+      Cartographer: { left: GOLD_LINE, top: '', badge: null },
     };
     const names = (tl('closer.tiers') || []).map((t) => t.name);
     const cards = [...closer.querySelectorAll('div')].filter((d) => names.includes(d.firstElementChild?.firstElementChild?.textContent));
@@ -689,8 +709,10 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
       const [head, body] = card.children;
       const name = head.firstElementChild;
       const want = CARDS[name.textContent];
-      expect(card.style.background, name.textContent).toBe(want.bg);
-      expect(card.style.border, name.textContent).toBe(want.edge);
+      expect(card.style.background, `${name.textContent}: no plate`).toBe('');
+      expect(card.style.border, `${name.textContent}: no frame`).toBe('');
+      expect(card.style.borderLeft, name.textContent).toBe(want.left);
+      expect(card.style.borderTop, name.textContent).toBe(want.top);
       expect(['', '0', '0px'], `${name.textContent}: no rounded box`).toContain(card.style.borderRadius);
       expect(card.style.boxShadow || 'none', `${name.textContent}: no shadow`).toBe('none');
       expect(name.style.color, name.textContent).toBe('rgb(251, 245, 230)');
@@ -742,13 +764,33 @@ describe('HomeLanding: nothing under 14 px at a desk, nothing under 12 on the ph
   const px = (el) => { const m = /^([\d.]+)px$/.exec(el.style.fontSize || ''); return m ? Number(m[1]) : null; };
   // A door's mark keeps the face its lane built (the doors' marks stay): its own wrapper is not the landing's type.
   const isMarkWrapper = (el) => el.matches('[data-under-development-mark]') || (el.children.length === 1 && el.firstElementChild.matches('[data-under-development-mark]'));
-  test('desk: every inline size on the landing is 14 px or more', async () => {
+  // RE-AIMED TO THE RULED FLOOR (the chair's ruling of 12:54 UTC on 2026-12-16 to CURES LOOK 4, the floor of X-8): 14 px for every
+  // inline size on the landing, EXCEPT a label drawn with the landing's label words (marked `data-label-words`, set in spaced
+  // capitals at weight 700 or more), which holds 12 px or more; nothing is under 12. A running line at 12 px still fails (the
+  // control below). Was: 14 px for every inline size.
+  const isLabel = (el) => el.matches('[data-label-words]') && el.style.textTransform === 'uppercase' && Number(el.style.fontWeight) >= 700;
+  const underFloor = (el) => px(el) !== null && !isMarkWrapper(el) && (px(el) < 12 || (px(el) < 14 && !isLabel(el)));
+  test('desk: every inline size on the landing is 14 px or more, a label 12 or more', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
-    const small = [...container.querySelectorAll('*')].filter((el) => px(el) !== null && px(el) < 14 && !isMarkWrapper(el))
+    const small = [...container.querySelectorAll('*')].filter(underFloor)
       .map((el) => `${el.style.fontSize} "${el.textContent.slice(0, 30)}"`);
     expect(small).toEqual([]);
+    // anchored: the labels were seen, so the exception is live on this render
+    expect([...container.querySelectorAll('[data-label-words]')].filter(isLabel).length).toBeGreaterThanOrEqual(5);
+  });
+  test('desk, the control: a plain line at 12 px fails the floor; a marked label at 12 px that is not in capitals fails it too', () => {
+    const { container } = render(
+      <div>
+        <span data-probe="plain" style={{ fontSize: FS.sm, fontWeight: 700, textTransform: 'uppercase' }}>a running line</span>
+        <span data-probe="lower" data-label-words="" style={{ fontSize: FS.sm, fontWeight: 700 }}>a label in lower case</span>
+        <span data-probe="label" data-label-words="" style={{ fontSize: FS.sm, fontWeight: 700, textTransform: 'uppercase' }}>a label</span>
+        <span data-probe="tiny" data-label-words="" style={{ fontSize: FS.xs, fontWeight: 700, textTransform: 'uppercase' }}>a tiny label</span>
+      </div>,
+    );
+    const flagged = [...container.querySelectorAll('[data-probe]')].filter(underFloor).map((el) => el.dataset.probe);
+    expect(flagged).toEqual(['plain', 'lower', 'tiny']);
   });
   test('phone: the first screen keeps its sizes, none under 12', () => {
     const { container } = renderLanding({ isMobile: true });
@@ -914,7 +956,7 @@ describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the 
       // anchored: the hero's first button is drawn on the same render, in the member's words (part two, row M1).
       expect(within(container.querySelector('.sf-landing-hero')).getByRole('button', { name: landing.hero.ctaMember })).toBeTruthy();
       // The visitor's limit is not drawn for a member (part two, row M3), nor the closer's "first".
-      expect(container.textContent).not.toContain(landing.forge.ceiling);
+      expect(container.textContent).not.toContain(forgeCeiling());
       expect(container.textContent).not.toContain(landing.hero.cta);
       expect(within(container.querySelector('.sf-landing-hero')).queryByText(/pricing/i)).toBeNull();
     });
@@ -922,7 +964,7 @@ describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the 
       const { container } = renderLanding({ signedIn: false, isMobile });
       expect(screen.getByText(landing.hero.reassure)).toBeTruthy();
       if (isMobile) return;
-      expect(await screen.findByText(landing.forge.ceiling, {}, { timeout: 10_000 })).toBeTruthy();
+      expect(await screen.findByText(forgeCeiling(), {}, { timeout: 10_000 })).toBeTruthy();
       expect(landing.forge.micro).toBeUndefined();
       expect(container.textContent.match(/No account needed/g)).toHaveLength(1);
     });

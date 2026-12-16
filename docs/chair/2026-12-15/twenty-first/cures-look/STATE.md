@@ -961,6 +961,73 @@ siteLate.css); their labels "As forged" and "Narrated" are words in spaced capit
 "Narrate" stay. Pictures: `h1-voice-{1440,768}-e.jpg` (the sheet's container rule moved no other scene: the forge's picture
 identical to (c)'s, the Realm's within the film's noise).
 
+## UNIT (h1)(f), THE SAMPLE SETTLEMENTS AS A LISTING ON THE PAPER
+
+BUILT, through FoundingWorlds' `face="landing"` alone (Create's face is byte for byte its old drawing: every change is behind
+`onLanding`; Create's tests read the same reds as the seating tip, below). On the landing: the heading "Sample settlements" is a label
+(12 px spaced capitals, secondary ink) with a hairline under it, no plate; the three listings stand on the paper with hairlines
+between the columns (`.sf-home-listings`, siteLate.css), no frame or fill; their foot strips lose their fill and keep their hairline;
+"Forge your own X" stays sepia. Pictures: `h1-commons-{1440,768}-f.jpg`.
+
+## UNIT (h1)(g), THE CLOSER'S PLANS ON THE DARK
+
+BUILT. The plans stand on the dark with no plate and no frame (Surveyor's purple frame gone); light-gold hairlines
+(`--oc-field-entry` #D9B566) between them, Cartographer's at its left, Surveyor's at its top, keyed on the plan's own properties
+(`accent`, `aiWall`), not its name. "Forge your first settlement" stays the one gold. Pictures: `h1-closer-{1440,768}-g.jpg`.
+
+## UNIT (h1)(h), THE ONE WORD (READ WHOLE BY THE CHAIR BEFORE IT JOINS)
+
+BUILT, its own commit. `forge.ceiling` (src/copy/landing.js), the line under the forge stop's text, shown to a visitor without an
+account:
+- OLD (key and print): "Without an account, a town. With a free account, every size and every dial."
+- NEW KEY: "Without an account, {n} {towns} a day. With a free account, every size and every dial."
+- NEW PRINT: "Without an account, 1 town a day. With a free account, every size and every dial."
+The number is `DEFAULT_DAILY_FULL_CAP` (lib/anonGenCounter.js) and the noun `hero.v2.townOne`/`townMany` (src/copy/en.js), read as
+HomeHero.jsx reads them for `hero.ctaSubline` (`forgeCeiling()`, LandingBelowFold.jsx). Picture: `h1-forge-{1440,768}-h.jpg`.
+
+## THE FLOOR TEST RE-AIMED TO THE RULED FLOOR (the chair's ruling of 12:54 UTC on 2026-12-16)
+
+A RE-AIM TO A RULED FLOOR (X-8: 14 for words to read, 12 for a label), NOT A LOWERED CEILING. `tests/ui/homeLanding.test.jsx`, "desk:
+every inline size on the landing is 14 px or more, a label 12 or more": 14 px for every inline size on the landing except an element
+marked `data-label-words` (every element drawn with the landing's label words: the chips, the clock's label, the voice's two labels,
+the Cartographer mark, the sample settlements' heading on the landing) that is set in capitals at weight 700 or more, which holds 12
+or more; nothing under 12. Anchored on five or more such labels seen. CONTROL in the same block: a plain line at 12 px, a marked label
+at 12 px not in capitals and a marked label at 11 px all fail; a marked label at 12 px in capitals passes. Old: 14 px for every inline
+size. Green.
+
+## THE SURVEYOR LEAVES HOME'S PLAN STRIP (the owner's word of about 12:58 UTC, "Hide surveyor card from the home where it shows plans"; the chair's order of 12:58 UTC, with (h1)(g))
+
+BUILT, the commit after (g)'s and (h)'s (both were pushed before the order reached this seat). The Surveyor's entry in
+`closer.tiers` (src/copy/landing.js) carries `onHome: false`; `TierStrip`'s filter reads it beside `isInvitationOnly` (the tier's own
+property). The strip shows Wanderer and Cartographer, two across at a desk; no word of any tier changed; the entry stays. Pricing
+reads its own data and is unchanged. Tests: `tests/ui/homeLanding.test.jsx` "Home's plan strip shows Wanderer and Cartographer, not
+Surveyor" (red with the flag taken out, the plant reverted and the file's sha256 shown equal); the public-tiers test re-aimed to
+count a tier hidden by `onHome: false` with the invitation-only ones (two public, was three); (g)'s card table loses its Surveyor
+row; CONTROL: `tests/ui/pricingPageBands.test.jsx` "the Surveyor's section stays on Pricing". Picture: `h1-closer-1440-g2.jpg`. AT 390
+NO PICTURE: Home's lower part, the plan strip with it, is not mounted on a phone (ODQ section 934.27), so there is no strip to show.
+OTHER LINES ON HOME, FOR THE CHAIR'S WORD (nothing changed): (1) the closer's link "Compare plans" (`closer.fullPricing`,
+LandingBelowFold.jsx), which leads to Pricing, where more plans than the two stand; (2) the voice's "5 credits" (`voice.credit`) and
+"AI writes the narration. You can remove it at any time." (`voice.aiNote`), which speak of the AI's credits, not of a plan by name.
+
+## (g)'s SURVEYOR HAIRLINE REMOVED (the chair's message of 13:15 UTC)
+
+The chair accepted (g) and (h) at 13:15 UTC and ruled CHOICE 16: THE DIGIT ("1 town a day"), no number-word table. With the Surveyor
+off Home's strip, (g)'s top hairline keyed on `aiWall` had no plan to draw on: it is removed from `TierStrip` (no rule for a plan
+not shown). The strip keeps Cartographer's left hairline alone. (g)'s test table already holds only Wanderer and Cartographer.
+
+## UNIT (i), ABOUT'S DIAGRAM WORDS (the chair's order of 13:25 UTC on 2026-12-16)
+
+The chair accepted the floor re-aim (`14254b9c0`) and the Surveyor's leaving (`5b0927ccb`) at 13:25 UTC; "Compare plans" and the
+voice's credit lines stay. BUILT: About's two schematics (`src/components/howto/aboutSchematics.jsx`, the whole loop and the tick
+diagram) draw every word at 14 in the drawing's own units (`TEXT_FLOOR`): the three at 11 ("play sets the next conditions", "in",
+"the record") and, with them, the drawings' 13s (the station numbers, the three inputs, "one", "step"). No word changed. MEASURED in
+Chromium: no text clipped or overlapping at 1440 or 390. THE SIZE AS SEEN: the drawings scale with their column (`width="100%"`), so 14
+units render at about 12.8 px at 1440 (scale 0.91) and about 6.6 px at 390 (scale 0.47); the 11s rendered at 10 and 5.2. A floor in
+rendered pixels at 390 would need the drawings redrawn for a phone (not ordered; for the chair). Test:
+`tests/ui/aboutSchematicsFloor.test.jsx` (every SVG text of both drawings at 14 or more; red with one text planted back at 11, the
+plant reverted and the file's sha256 shown equal; CONTROL: a text at 11 in the same walk is found). Pictures:
+`i-about-{0,1}-{1440,390}-{old,i}.jpg` (0 the whole loop, 1 the tick diagram).
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -986,6 +1053,20 @@ identical to (c)'s, the Realm's within the film's noise).
     rule on the sheet); at 1440 and at 768 they stand side by side.
 12. (e) The two labels take (d)'s words (12 px, weight 700, secondary ink), as the drawing shows them; "Narrated" keeps its role.
 
+13. (f) Under 860 px of sheet the three listings stand one under the other, hairlines across (at 768 they do); 20 px of paper each
+    side of a column's hairline, none at the row's two ends.
+14. (f) The heading keeps its `h2` and its test id; only its drawing changes.
+
+15. (g) The hairlines are the lighter gold at full strength, one px; the 16 px gap between the plans stays, so the two lines do not
+    meet (as drawn); the "Set out" label keeps its frame (the order names none; the drawing's is a sketch).
+
+16. (h) THE NUMBER PRINTS AS A DIGIT, "1 town a day", as the hero's own line prints its {n} ("No account needed: 1 town a day,
+    kept in this browser."); the order's sentence reads "one town a day". Spelling it would need a number-word table the copy does
+    not have; the chair's to rule ("1" as the hero, or "one" by a small table beside the key).
+
+17. (i) The diagrams' 13s rise to 14 with the three 11s, so that the ordered test (no text under the chosen size) holds every word
+    of both drawings; all fit.
+
 ## SIGNED BY THE SEAT (N-96) (CURES LOOK 4)
 
 1. `tests/design/deepCraftKillList.test.js` rgbaLiterals 123 -> 122: the narrated card's violet frame, `rgba(123,79,207,0.35)`, taken
@@ -1005,14 +1086,27 @@ identical to (c)'s, the Realm's within the film's noise).
    import's line of tinted grounds) taken out by (d); the seventh fall (137 at seating) was already there, and the pin now holds the
    count.
 
+8. `tests/design/deepCraftKillList.test.js` rgbaLiterals 122 -> 118: the closer's plates and frames, four lines with `rgba(`, taken
+   out by (g).
+9. `tests/ui/homeLanding.test.jsx`, the closer's tier cards: re-aimed by (g) from a plate and frame on each plan to no plate, no
+   frame, and the two hairlines (Cartographer's left, Surveyor's top); names, badge and body inks held as before.
+
+10. `tests/copy/landingClaimsParity.test.js` (the anon size ceiling) and `tests/ui/homeLanding.test.jsx` (three reads of the
+    line): re-aimed by (h) from the raw key to the printed line (`forgeCeiling()`); the parity pin now binds both the counter's cap
+    and the enforced size label in the printed sentence.
+
 ## TO FIX AFTERWARDS (CURES LOOK 4)
 
 1. (CURED by (d)'s signed pin, SIGNED 7.) `tests/design/deepCraftKillList.test.js` tintedCallouts: 137 against its pin of 138 at
    seating.
-2. `tests/ui/homeLanding.test.jsx`, "desk: every inline size on the landing is 14 px or more": RED BY (d), FOR THE CHAIR'S RULING.
+2. (CURED by the re-aim of the chair's ruling of 12:54 UTC, below.) `tests/ui/homeLanding.test.jsx`, "desk: every inline size on the landing is 14 px or more": RED BY (d), FOR THE CHAIR'S RULING.
    The order sets the chips' words at 12 px; this test (site-page landing step 6, 2026-12-08) holds every inline size on the landing
    at 14 or more at a desk, older than the chair's floor of X-8 (12): a label, a unit, a line of meta at 12 or more. Left red, not
    re-aimed (a floor lowered is the chair's to rule): old, 14 for every inline size; new, 12 for these labels.
+3. `tests/components/createFirstScreen.guards.test.jsx` (14) and `tests/components/phoneChromeFloor.census.test.js` (3): red on the
+   seating tip `e85f8b2` alike, the same 17 names (run on a base worktree), unchanged by (f).
+4. `tests/lint/proseNumerics.test.js` (2): red on the seating tip alike (line numbers drifted in many files); (a) to (h) move one of
+   its rows, `src/components/home/LandingArtifacts.jsx` `{town.pressure}` (its line), with the rest.
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -1029,7 +1123,7 @@ identical to (c)'s, the Realm's within the film's noise).
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (e) BUILT; NEXT (f), then (g) and (h) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; the floor re-aim, the Surveyor's leaving and unit (i) BUILT; NEXT: HOLD FOR THE TENTH MERGE'S SHA (the chair's order of 13:25 UTC), then whatever the chair rules (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:

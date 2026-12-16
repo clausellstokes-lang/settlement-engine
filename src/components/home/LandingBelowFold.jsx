@@ -32,6 +32,8 @@ import {
   FS, SP, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
+import { t } from '../../copy/index.js';
+import { DEFAULT_DAILY_FULL_CAP } from '../../lib/anonGenCounter.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
 // the Realm and custom content, so it wears the two words while either door is closed, and its
 // "See Cartographer" control and its caption are withheld while the Realm's door is closed.
@@ -153,7 +155,7 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
         </span>
         {goldPill && (
           // The Cartographer mark is words, no pill (CURES LOOK 4, (h1)(d)): spaced capitals, 12 px, weight 700, the secondary ink.
-          <span aria-hidden="true" style={{
+          <span aria-hidden="true" data-label-words="" style={{
             fontFamily: sans, fontSize: FS.sm, fontWeight: 700, letterSpacing: '0.1em',
             textTransform: 'uppercase', color: 'var(--oc-ink-secondary)',
             padding: '4px 0', whiteSpace: 'nowrap', lineHeight: 1.4,
@@ -171,6 +173,18 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
       </div>
     </div>
   );
+}
+
+/**
+ * The forge stop's limit (CURES LOOK 4, (h1)(h), the chair's words of 12:18 UTC on 2026-12-16): the day's allowance by the
+ * same source as the hero's free line (`hero.ctaSubline`), its number the counter's own cap of full forges (never typed) and
+ * its noun the registry's two town forms.
+ */
+export function forgeCeiling() {
+  return tl('forge.ceiling', {
+    n: DEFAULT_DAILY_FULL_CAP,
+    towns: t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany'),
+  });
 }
 
 // Section wrappers ------------------------------------------------------------
@@ -501,7 +515,9 @@ function TierStrip() {
   // config/pricing.js's `isInvitationOnly` (car 06d04c7c4), which composed in with the
   // consist — so the strip and the pricing page now read ONE predicate rather than two
   // spellings of the same question, which is what the inline copy was a placeholder for.
-  const tiers = (tl('closer.tiers') || []).filter((tier) => !isInvitationOnly(tier));
+  // A tier marked `onHome: false` (the Surveyor, by the owner's word of 2026-12-16) is not shown here either: the TIER'S OWN
+  // property again, never its spelling. Pricing keeps it.
+  const tiers = (tl('closer.tiers') || []).filter((tier) => !isInvitationOnly(tier) && tier.onHome !== false);
   return (
     <div style={{
       // Owner order (2026-07-22): a TWO-BY-TWO grid (Wanderer + Cartographer on
@@ -515,14 +531,10 @@ function TierStrip() {
     }}>
       {tiers.map((tier) => (
         <div key={tier.name} style={{
-          // The base's drawing (6fbd84e61), restored: the owner struck the paper plates on the
-          // closer on 2026-12-09. The type keeps its rebuilt sizes (nothing under 14 px at a desk).
-          background: tier.aiWall ? 'rgba(123,79,207,0.10)' : 'rgba(251,245,230,0.08)',
-          // Surveyor is walled in the violet AI channel (ruling #3); Cartographer
-          // keeps the gold accent; the rest read as quiet parchment.
-          border: tier.aiWall ? '1px solid rgba(123,79,207,0.5)'
-            : tier.accent ? '1px solid rgba(224,192,128,0.55)'
-            : '1px solid rgba(244,234,208,0.25)',
+          // ON THE DARK WITH NO FRAMES (CURES LOOK 4, (h1)(g)): no plate and no frame; a light-gold hairline between the two
+          // plans shown, Cartographer's (the accent) at its left. (The Surveyor's top hairline left with its plan, hidden from
+          // Home by the owner's word of 2026-12-16: no rule is drawn for a plan not shown.) The type keeps its rebuilt sizes.
+          ...(tier.accent ? { borderLeft: '1px solid var(--oc-field-entry)' } : null),
           padding: '18px 20px',
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>
@@ -609,7 +621,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
                 visitor's, said before it is met; a member never meets it, so it is not drawn for one (part two, M3). */}
             {signedIn ? null : (
               <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
-                {tl('forge.ceiling')}
+                {forgeCeiling()}
               </p>
             )}
           </div>

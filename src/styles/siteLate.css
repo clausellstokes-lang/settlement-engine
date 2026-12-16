@@ -354,3 +354,16 @@
   .sf-home-voice { grid-template-columns: 1fr; }
   .sf-home-voice > * + * { border-left: 0; border-top: 1px solid var(--oc-ink-hairline); }
 }
+/* (h1)(f) THE SAMPLE SETTLEMENTS ON THE LANDING (FoundingWorlds' landing face alone; /create untouched): the three listings on the
+   paper, a hairline between the columns; one under the other, the hairline across, where the sheet is too narrow for three. */
+.sf-home-listings { display: grid; grid-template-columns: repeat(3, 1fr); }
+.sf-home-listings > * { padding: 0 var(--space-5); }
+.sf-home-listings > :first-child { padding-left: 0; }
+.sf-home-listings > :last-child { padding-right: 0; }
+.sf-home-listings > * + * { border-left: 1px solid var(--oc-ink-hairline); }
+@container (max-width: 860px) {
+  .sf-home-listings { grid-template-columns: 1fr; }
+  .sf-home-listings > * { padding: var(--space-5) 0; }
+  .sf-home-listings > :first-child { padding-top: 0; }
+  .sf-home-listings > * + * { border-left: 0; border-top: 1px solid var(--oc-ink-hairline); }
+}
