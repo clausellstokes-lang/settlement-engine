@@ -16,11 +16,13 @@ and (24) say; every press does what it does today save where (26) and (24) say.
 | (18) | the main button's gold on paper `#AE8222`, today's gold on a painting or the dark | BUILT `49b3999a642b4e5fe3d0f05b6f916a95ff4a4c44` |
 | (19) | the phone bottom bar's chevron after "Create": its purpose found; kept or gone | KEPT, nothing built (a chair's ruling names it; below) |
 | (20) | the phone's section tabs: a fade at an edge with tabs beyond it | BUILT `7391205464e9b0331e0771e01e899fa89ff38aa3` |
-| (23) | the phone's actions menu on a settlement's page: 44 px rhythm, the paper laid over the text | BUILT (this push); its rhythm measured already 44 px |
-| (24) | the cartographer card removed completely; each moment it served met | not begun |
+| (23) | the phone's actions menu on a settlement's page: 44 px rhythm, the paper laid over the text | BUILT `8ddec4ba5d8d66cc047c0d090129d69883649bb7`; its rhythm measured already 44 px |
+| (24) | the cartographer card removed completely; each moment it served met | BUILT (this push) |
 | (33) | the paper's headroom on first load at the desk, by a settlement page's own room | not begun |
 | (32) | the like's mark a thumbs-up on the Gallery's listings | not begun |
 | (34) | the sheets' titles in Lora, as Pricing's and the Gallery's | not begun |
+| (35) | (the chair's X-10 point 1 (p), by message) the Library's "New settlement" goes in every state, its signed-out "Sign in" goes; the line and "Upgrade" stay; the browser case that pressed the Library's "Sign in" re-aimed to the header's, read by the chair before it joins | not begun |
+| (36) | (X-10 point 1 (s), by message) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; one row of six at the desk, two of three on a phone; a visitor's one size plain; Designer mode's chips take the chosen blot | not begun |
 
 ## UNIT (26)
 
@@ -89,6 +91,33 @@ inside, so no word stands in the fade; the menu casts a drop shadow from that sh
 by `color-mix`, no raw colour). Seen at 390 on a saved page. No word, mark, press or order moved.
 Ran by name: `draftActionsInTheBox`, `editModeVerbsInTheBox`, `dossierRailLive`: 54 of 54.
 
+## UNIT (24)
+
+`src/App.jsx`: the one mount of `components/pricing/PricingMomentCard.jsx` (and its lazy import) is gone; a comment
+stands in its place. Nothing else moves: every trigger still runs (the moment library still marks its cooldown), and
+every research capture fires as before (the save's `captureFingerprint('saved', ...)` and the generation spine's save
+milestone in `store/saveMoments.js` never depended on the card; the card's own two events, clicked and dismissed, had
+no moment to fire on once unshown). SEEN in the e2e build, signed in (stand-in): a first save shows the save line "Saved
+to Library" and no card. THE MOMENTS THE CARD SERVED, each and how it is met now:
+
+| moment | fired by | a limit or a sign-in? | met now by |
+|---|---|---|---|
+| first_save | a member's first save | no (a fact of the tier) | the save's own line "Saved to Library"; the Library's quota meter |
+| third_save | a free member's third of 3 saves | the Library now full | the save's own line at the next save, `errors.libraryFull` ("The Library is full. Delete a saved settlement or change your plan."); the Library's quota meter |
+| regen_burst | the fifth regeneration of a session | no; and not while the Realm's door is closed (today) | nothing owed |
+| first_pdf_export | a first export | no (after a success) | nothing owed |
+| map_clicked | a free member pressing the Realm | no; and not while the Realm's door is closed (today) | nothing owed |
+| war_layer_curiosity, pantheon_preview | a locked reach in the living world's gates and the faith panel | a tier gate | the same press opens the purchase dialog directly (`setPurchaseModalOpen`), as before |
+| map_realm_teaser | the instant world's locked reach; the map's (tabled, untouched) | a tier gate | the same press opens the purchase dialog directly, as before |
+| first_advance_attempt | the Realm's locked gate | a tier gate; the Realm's door is closed today | the gate's own controls (its "Sign in" for a visitor), as before |
+| anon_cap_hit, welcome_credit, weekly_user, founder_eligible | no caller in the tree | | nothing owed; a visitor's spent day is told by Create's own cap block (`hero.anonCap.spent`, "Create free account") and the refusal line |
+
+The moments `first_canonize`, `first_ai_use` and `first_canon_export` never showed the card (their opener is the
+purchase dialog itself) and are untouched. NO MOMENT IS LEFT WITHOUT NOTICE OR A WAY ON: no stop.
+Ran by name: `viewPageGround`, `pinnedFooter`, `landingFooterMigration`, `appShellResilience`, `washWrapper`,
+`arrowHeader`, `pricingMomentRouting`, `launchLock.pricing`, `bottomAnchoredChrome.walker`, `launchPillHostWrap.walker`:
+125 of 130; the 5 red are red on the base (`washWrapper` 4, `arrowHeader` 1).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -107,6 +136,10 @@ Ran by name: `draftActionsInTheBox`, `editModeVerbsInTheBox`, `dossierRailLive`:
 9. (23) the shadow: 0 4px 10px, the deepest ink at 22%. The style guide's "never a shadow" yields to the order's own
    "a soft shadow" here.
 10. (23) the paper's inner room 1.75rem by 1.9rem (the menu grows by about 40 px in height).
+11. (24) THE SMALLEST CHANGE: the mount alone. The component file, the store's `activePricingMoment` with its setter, and
+    the moment library stay: a dozen callers hand the setter to the library as its opener and two test files render the
+    card itself, so taking them out would delete tests. The field is still written and now read by nothing: a named
+    follow-up (TO FIX AFTERWARDS 4), not built.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -137,6 +170,10 @@ Ran by name: `draftActionsInTheBox`, `editModeVerbsInTheBox`, `dossierRailLive`:
    `generationForkCensus`, `siteCoherenceRatchet`. Not this seat's.
 3. Red on the base and on this lane alike, met in (20)'s run: `tests/lint/rawButtonBaseline.test.js` (1),
    `tests/ui/lookChromeIndexTabs.test.jsx` (3). Not this seat's.
+4. (24) the store's `activePricingMoment` is written by the moments and read by no mounted part: to retire with the
+   component file and its two test files when the chair rules the card's code gone, not only unshown.
+5. Red on the base and on this lane alike, met in (24)'s run: `tests/components/washWrapper.test.jsx` (4),
+   `tests/components/arrowHeader.test.jsx` (1). Not this seat's.
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -144,5 +181,6 @@ Ran by name: `draftActionsInTheBox`, `editModeVerbsInTheBox`, `dossierRailLive`:
    COMMON-TWENTY-FIRST, the STYLE GUIDE, and X-7 onward of `CHAIR-HANDOFF-TWENTY-FIRST.md` there.
 2. Fast-forward to this branch's remote tip; `npm ci`. For a look in a browser: `npx vite --mode e2e --port 5173`, a
    stand-in member by `localStorage.settlement_mock_auth` (see `e2e/create-search-echo.spec.js`).
-3. Next unit: the first row of the table above whose state is "not begun", in the table's order. Push each alone by
+3. Next unit: the first row of the table above whose state is "not begun", in the table's order ((33), (32), (34), then
+   (35) and (36), which the chair sent by message after the seating: X-10 point 1 (p) and (s) on the record). Push each alone by
    `git push origin HEAD:refs/heads/lane/cures-look-b-2026-12-16`; then one line to the chair.
