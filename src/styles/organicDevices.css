@@ -290,6 +290,27 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-page .lk-tabs__sub { text-decoration: none; }
 .lk-tabs__sub.is-on { color: var(--_ink); border-bottom-color: var(--_rubric); }
 .lk-tabs__sub.is-crisis { background: var(--lk-bar-ground); color: var(--lk-crisis-red); padding: 0 0.7rem; font-weight: 800; }
+/* THE CRISIS TAB IS A BLACK INK BLOT (CURES LOOK 1, unit (14); the chair's order of 01:07 UTC on 2026-12-16, from the owner's order
+   that every square button be an ink blot): the blot the site's buttons draw (styles/blot.css), its tight outline
+   (`--blot-tight-*`, styles/blot/blot-outlines.css), in the bar's dark, its red word and its place kept. The patch is the tab's
+   own layer under its words; the tab's square ground is laid aside. Until the blot's late sheet has arrived, and wherever it
+   never does (no mask, or forced colours), the patch has no outline and no reach: it is today's square, to the pixel. */
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    .lk-tabs__sub.is-crisis { position: relative; isolation: isolate; background: transparent; }
+    .lk-tabs__sub.is-crisis::before {
+      content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--lk-bar-ground);
+      inset: calc(0px - var(--_cr-ry, 0px)) calc(0px - var(--blot-tight-rx, 0px));
+      --_cr-ry: var(--blot-tight-ry, 0px);
+      -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+    }
+    /* the sub-tabs' row scrolls sideways (below) and so clips above and below it: the patch keeps to the tab's height there and
+       wanders at its two ends; on a hover the patch stays the tab's ground (the square's own hover ground is laid aside) */
+    .lk-tabs__subs > .lk-tabs__sub.is-crisis::before { --_cr-ry: 0px; }
+    .lk-tabs__sub.is-crisis.sf-btn:hover:not(:disabled) { background-color: transparent; }
+  }
+}
 .lk-tabs__sub.is-launch { background: var(--lk-launch-ground); color: var(--lk-launch-ink); padding: 0 0.7rem; }
 
 /* ── 14 · The rating and its two measures ─────────────────────────────────── */

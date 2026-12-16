@@ -20,8 +20,8 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (10) | the joint's one red (saved page at 1440, the right box's first line inside the dark's foot band); its checks at 1920 and of the left box | BUILT `7c251ded72da55f644c1a074b876bb7a6008a46b` |
 | (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | BUILT `741a47f8e0a92d37ad00800c431808ab2a428186` |
 | (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | BUILT `34141509f099c790a40243c424a6dc25fb39e079` (the Account's tabs held for the third merge) |
-| (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | BUILT (this push) |
-| (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | not begun |
+| (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | BUILT `98b5e2226d033ec93c3ff26d15882baf3133e3c5` |
+| (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | BUILT (this push) |
 | (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | not begun |
 | (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | not begun |
 | (17) | Pricing's plans table: both columns draw the right column's check mark | not begun |
@@ -144,6 +144,18 @@ step, 15 (`FS.lg`). Ran by name: the 24 unit files naming `SettlementCard` and `
 red the base's own (`deepCraftKillList` 4, its ceilings, red alike on the base; `libraryLedgerPhone`, X-9 point 2 (a);
 `lookSiteLibraryFinds` "a size above More", red after (12) and cured here).
 
+## UNIT (14)
+
+`src/styles/organicDevices.css`, the kit's crisis sub-tab: the blot the site's buttons draw (`styles/blot.css`: the ink as
+the element's own layer under its words, masked by the generated outline), drawn by the kit's sheet on `.lk-tabs__sub.is-crisis`
+in the bar's dark (`--lk-bar-ground`, the square's own colour), its tight outline (`--blot-tight-2`, `--blot-tight-rx`); its
+red word, weight, padding and place unchanged; no class added (the tab's markup is pinned letter for letter by two tests).
+Until the blot's late sheet has arrived, and wherever masks or colours do not allow it, the patch has no outline and no reach:
+today's square. The sub-tabs' row scrolls sideways, so it clips above and below: the patch keeps to the tab's height and
+wanders at its ends. On a hover the patch stays the ground (the square's hover ground is laid aside in the same block; its
+pinned rule stands and still serves where no mask is). Seen at 1440 and at 390 on a crisis town. Ran by name:
+`organicIndexTabs`, `organicDevices`, `crisisTab`: 40 of 40.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -167,6 +179,8 @@ red the base's own (`deepCraftKillList` 4, its ceilings, red alike on the base; 
    (their own sheets are unchanged; both pins hold that the one is drawn as the other).
 10. (13) At a phone a long name and its campaign wrap onto more lines; nothing is cut with an ellipsis.
 11. (13) "Open" at 15 px, the step above "More" (14), by the pin's own rule.
+12. (14) The crisis blot takes the tight outline (the sub-tabs stand in a row, as tight blots do), the first of its family
+    (`--blot-tight-2`), with no reach above or below (its row clips there).
 
 ## SIGNED BY THE SEAT (N-96)
 
