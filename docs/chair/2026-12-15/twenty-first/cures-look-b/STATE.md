@@ -43,6 +43,7 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (60a) | (the chair's cure of 11:25 UTC, striking CHOICE 24) the letter's two fields start at two rows and grow with their text as the house's notes field grows; no resize handle | BUILT (this push) |
 | (64) | "Buy this dossier" hidden for release, its code kept (the chair's message of 11:32 UTC, the owner's word of about 11:31 UTC); two Pricing lines ruled | BUILT (this push); its two Pricing lines to be read whole by the chair before they join |
 | (65) | THE PAPER ENDS WITH ITS TEXT on every wash page (the chair's message of 11:39 UTC, the owner's word of about 11:37 UTC); nothing of the sheet under the footer's edge (11:49 UTC) | BUILT (this push). (64) was pushed before these orders reached this seat; the chair's order of work ((65) before (64)) was not met in time |
+| (66) | no letter of the page shows through the phone's open Actions menu; its blotched edge stays (the chair's order of 12:12 UTC) | BUILT (this push); one law of the rail's sheet red, for the chair's ruling (TO FIX 20) |
 | (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | BUILT (this push) |
 | (62) | the Account's picture a circle (the upload and the letter standing in for it) | BUILT (this push) |
 | (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | BUILT (this push) |
@@ -341,6 +342,18 @@ new. Pictures, old (`bda52a6e`) beside new: `pictures/65-purchase-result-1440-ol
 `65-account-profile-1440-*`, `65-first-hundred-1440-*`, `65-library-saves-1440-*`, and at 390 `65-purchase-result-390-*`,
 `65-gallery-390-*` (unchanged, by the choice above).
 
+## UNIT (66), NOTHING SHOWS THROUGH THE OPEN MENU (CURES LOOK B 3; the chair's order of 12:12 UTC)
+
+`src/components/organic/dossierRail.css`, this seat's section at its foot, the menu's own style only. The menu
+(`.lk-dr-row__menu`) becomes a ground of the page's own paper tone: opaque under the whole list (its top 2 px left clear, so
+the row's foot rule it hangs on stays drawn), with a room of 1rem past the list at the sides and the foot that dissolves
+outward through a plain mask (no straight line cuts the text beyond it); the list keeps its place (the room is taken by a
+negative margin and padding of the same size). On it the blotched paper (CURES LOOK B 1's (23)) stands unchanged; the drop
+shadow (a filter, which saw the paper's own alpha) gives way to a layer drawn from the same two generated outlines in the
+deepest ink at 13%, a little larger than the paper and 4 px lower, whose own fade makes the halo. No word, line, mark or
+press moves. At 1440 there is no row menu (the actions stand in the box beside the page), so its picture shows the page as
+it is. Pictures, a made draft signed out, the menu open: `pictures/66-menu-open-390-old-new.webp`, `-768-`, `-1440-`.
+
 ## UNIT (61), THE LIBRARY'S UPGRADE BEFORE LAUNCH (CURES LOOK B 3)
 
 `src/components/settlements/SaveQuotaMeter.jsx`: while purchases are closed (`purchasesOpen()`, lib/launchGate.js) the
@@ -473,6 +486,11 @@ beside the save; unchanged), `pictures/64-saved-read-free-*` (read mode: "Export
 
 26. (65) the mechanism: the paper on the sheet's grammar root at the desk, the route's floor untouched.
 27. (65) the phone: the paper's tone runs on to the footer, as today (the faint seam of the alternative named above).
+
+28. (66) the underlay is the page's own paper tone, so it is not seen as a shape; its room is 1rem at the sides and the foot,
+    dissolving outward; none above (the row's rule stays).
+29. (66) the shadow: the same outline in the deepest ink at 13%, 0.15 to 0.4rem larger than the paper and 4 px lower, in
+    place of the 22% drop shadow, which a ground under the paper would have cast as a square.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -617,6 +635,13 @@ beside the save; unchanged), `pictures/64-saved-read-free-*` (read mode: "Export
    `tests/components/phoneChromeFloor.census.test.js` (3), `tests/lint/sourceCitationIntegrity` arms (2), the raw-button
    baseline (2), a register's only-shrinks (1), `tests/design/deepCraftKillList.test.js` tintedCallouts (137 under its
    138: the ceiling is the owner's to lower). Not this seat's.
+
+20. (66), FOR THE CHAIR'S RULING: `tests/ui/dossierRailLive.test.jsx`, the case "F2: THE MARK IS THE KIT'S, SHARED AND NOT
+   COPIED ...", reads the rail's sheet for any `content:` (its aim: the box's sheet draws no glyph of its
+   own). The menu's shadow layer is a pseudo-element with an empty `content: ''`, which draws no glyph. Two honest ways: the
+   chair signs the law's re-aim to a glyph (`content:` with a character in it), or strikes the shadow layer (the menu then
+   has no halo, its blotch unseen on the paper ground). Red on this lane only; the hook does not run it. Two other laws of the
+   same sheet (no `box-shadow`, no `translateY`) were met by building without them.
 
 ## RESUME PLAN (for a successor on another account)
 
