@@ -521,7 +521,8 @@ first (a scratch worktree at `d854a3c7`).
 |---|---|---|
 | (37) | the chosen sub tab the kit's black blot; the main row's three-sided box back, evenly spaced at a phone; `.lk-edit-tab` the same blot | BUILT `a040fc65f1cf0d464de1488d72f2f20130866fa1` |
 | 2c | the privacy block's notes to 14 px, size only | BUILT `987784946a5bcd8dabdaf46ac6545243fdd92647` |
-| (42) | the bookmark's "Jump to" list: whole lines only, its foot fading when more lies below | BUILT (this push) |
+| (42) | the bookmark's "Jump to" list: whole lines only, its foot fading when more lies below | BUILT `04cc949f31220279b2a2e2384e25c2b2a18e426e` |
+| (37)(g) | (the chair's order of 05:19 UTC) after (37) no sub tab shows the hover sign on a dark ground; a launch-ground tab shows it in its own light ink | BUILT (this push) |
 
 ## UNIT (37)
 
@@ -601,6 +602,22 @@ Scrolled to its end the list loses `data-more` (no fade) and takes it again on t
 RAN BY NAME, the 9 files naming the bookmark or its list and `organicDevices`: 130 of 136; THE 6 RED are red on the base
 `d854a3c7` case for case (`frameFloatingPanel` 3, `powerTabSwitch` 3). eslint clean.
 
+## UNIT (37)(g)
+
+THE ORDER (`orders/ORDER-0519-CURES-LOOK-3.txt` on the record): LINK REACH 1's (39) at `03eb8fad8df40b158a6ec6060721d817a920859f`
+(joins in the sixth merge) brings the link's hover sign (a11y.css: the words and their underline in `--sf-link-ink`, the page's dark
+ink by default) to every sub tab, the launch tabs included. CURE, the tabs' own sheet (`src/styles/organicDevices.css`, beside
+`.lk-tabs__sub.is-launch`): a launch tab sets `--sf-link-ink` to its own light ink (`--lk-launch-ink`), so its sign is drawn in
+that ink; a11y.css not touched. The chosen tab (the black blot) needs nothing: (39)'s colour rule passes a chosen tab by, and its
+underline and stroke take the tab's own light words.
+MEASURED on a scratch tree, never committed or pushed (this lane with (39) merged and War and Faith switched on for that run alone),
+at 1440 on a crisis town, every sub tab of the four groups hovered in turn: the chosen tab of each group (Overview, Institutions,
+NPCs, DM Notes) light words and sign on the black, 16.78:1; Crisis, Rumors & News and every other tab the dark ink on the paper,
+16.12:1; War and Faith their gold ink and sign on the purple ground, 6.23 to 8.29:1 by the ground's own pixels (without this rule
+the page's dark ink there: 1.13 to 1.50:1). RAN BY NAME: `organicIndexTabs`, `organicDevices`, `crisisTab`, `lookChromeIndexTabs`,
+`organicSamples`: the reds the base's (`lookChromeIndexTabs` 3, `organicSamples` 1); one more case of `lookChromeIndexTabs` ((5),
+the desk's presses) red once under a concurrent run and green run alone.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 3)
 
 1. (37) The phone's main row: `flex: 1 1 auto` (each box its word plus an equal share of the room left), so the words stand evenly
@@ -633,7 +650,7 @@ RAN BY NAME, the 9 files naming the bookmark or its list and `organicDevices`: 1
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2a. CURES LOOK 3 (seated at `d854a3c7`): (37) BUILT, 2c BUILT, (42) BUILT (see their sections). NEXT: whatever the chair rules; nothing else is ordered. WAS: (42) (the
+2a. CURES LOOK 3 (seated at `d854a3c7`): (37) BUILT, 2c BUILT, (42) BUILT, (37)(g) BUILT (see their sections). NEXT: whatever the chair rules; nothing else is ordered. WAS: (42) (the
    bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
    MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
    say so and build nothing; else the list's visible height holds whole lines only and its foot fades into the paper when more lies

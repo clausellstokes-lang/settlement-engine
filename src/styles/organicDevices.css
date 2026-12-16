@@ -319,6 +319,9 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
    crisis so that it is no longer a black box with red coloring but consistent with the rest"): no ground, no blot, no red word,
    their weight; chosen, it takes their underline (`.lk-tabs__sub.is-on`). Its class `is-crisis` stays on the markup and draws nothing. */
 .lk-tabs__sub.is-launch { background: var(--lk-launch-ground); color: var(--lk-launch-ink); padding: 0 0.7rem; }
+/* NO HOVER SIGN ON A DARK GROUND (CURES LOOK 3, unit (37)(g); the chair's order of 05:19 UTC on 2026-12-16): a tab that keeps the
+   launch ground (War, Faith, when their switch is on) takes the link's sign in its own light ink, never the page's dark. */
+.lk-tabs__sub.is-launch { --sf-link-ink: var(--lk-launch-ink); }
 
 /* ── 14 · The rating and its two measures ─────────────────────────────────── */
 .lk-rating { display: inline-flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
