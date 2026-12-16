@@ -340,7 +340,7 @@ touches run on the base first (a scratch worktree at `0aa137fb`).
 |---|---|---|
 | (27) | the Crisis sub-tab drawn exactly as its siblings: no ground, no blot, no red word, their weight, their underline when chosen | BUILT `e871c611b762fd2561b88c69e21bd7c15ddd2b0a` |
 | (28) | "Rumors & News" loses its purple launch tone, drawn as every other tab | BUILT `1b6693c7fb33c07f62a603533baa0e4a6f19d34c` |
-| (29) | War and Faith hidden behind one switch file each, `src/config/` | BUILT (this push), by the chair's ruling of 04:03 UTC on its STOP; the security file's diff sent for the chair's reading before it joins |
+| (29) | War and Faith hidden behind one switch file each, `src/config/` | BUILT `33c9f498e7233efc26feb7a2c2b1ac946349a868`, by the chair's ruling of 04:03 UTC on its STOP; the security file's diff sent for the chair's reading before it joins |
 | (30) | the dossier's bookmark off the window's edge, a margin out of its own width | BUILT `0d31ea1a3de08219e5b3f8c377f5203ce586063e` |
 | merge | THE THIRD MERGE `eafdbfab9d96666a04d208396e4716a8e28afa3b` merged into the lane (a merge) | MADE `5ebb8e4f3` (pushed) |
 | (31) | the Account's AI model choice to the head of Data, its own Save (SECURITY-CLASS PAGE: the chair reads it whole before it joins) | BUILT `e13dd0b1b8bb57e3a1c064b66e5fb45a3262a591` |
@@ -499,6 +499,13 @@ sheet's frame, its inks as the site's tokens, its close "×" now "Close": anothe
 1. `tests/ui/lookChromeIndexTabs.test.jsx` (4) on three faces, `dossierPhoneFloorAllViews` (2), `dossierDeviceCeilings` (2),
    `dossierWordsHold` (1): red on the base `0aa137fb` alike, unchanged by (27).
 
+## CLOSE (CURES LOOK 2)
+
+CLOSED AT THE SEAT'S LINE (its own estimate, 300,000), 2026-12-16 about 04:45 UTC, at the tip that carries this file. BUILT AND
+PUSHED: (27), (28), (29), (30), the third merge merged, (31), the Account's held parts measured as standing, (21). NOT BUILT: (37).
+Sent to the chair and not yet ruled: the Data section's privacy block under the floor (held by (31)); the Crisis tab's missing link
+sign (below). Scratch (a vite server, the walk scripts, a base worktree) is lost with this session and is not needed.
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole (CURES LOOK 1's part, then CURES LOOK
@@ -514,6 +521,26 @@ sheet's frame, its inks as the site's tokens, its close "×" now "Close": anothe
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
+2b. (37), THE NEXT UNIT, WHOLE ORDER: the chair's messages of 04:03 and 04:08 UTC on 2026-12-16 to CURES LOOK 2 (filed on the
+   record under `orders/` by the minute, else ask the chair for their text). IN SHORT: the dossier's sub row (`.lk-tabs__sub`, live
+   tabs and static links, `src/components/organic/Devices.jsx` IndexTabs, rules in `src/styles/organicDevices.css` about lines
+   276 to 300 and 358 to 363) marks its chosen tab (`.is-on`) not by the rubric underline but by the kit's black blot (the mask and
+   inks of `src/styles/blot.css`: ink `--oc-btn-blotchosen` #1B1408, words `--oc-btn-blotchosenink` #FBF5E6), in the TIGHT family
+   (`--blot-tight-2`, `--blot-tight-rx` 8px), exactly the tab's 2.75rem tall with no reach above or below, past the box at the sides
+   by `--blot-tight-rx` alone; every sub tab the same inner padding, chosen or not, and the row's gap (1.3rem; 1rem at a phone)
+   shrunk so no word moves; the press target 2.75rem; at 390 and 360 the row still scrolls and brings the chosen tab into view; the
+   row's scroll box (`.lk-tabs__subs { overflow-x: auto }`) must not cut the first and last tabs' side reach (at every width);
+   CURES LOOK B 1's (20) fades that row's edges on a phone: stay off its lines. The main row keeps (15)'s underline. Crisis and
+   Rumors take the same blot when chosen. The same mark on `.lk-edit-tab` (`src/styles/organicEditStack.css` line 35, a neighbour
+   link's editor) and on `src/components/primitives/MobileTabStrip.jsx` (the Account's phone strip, inline styles); any other
+   underlined chosen row is listed, not changed. Check 4.5:1 under every letter of the chosen tab at 1440 and 390 for the longest
+   sub tab in each group (the tight mask fades over its outer 14 to 15 px top and bottom: measure, and if letters fall on the fade
+   say so). The link sign and hover wave stay on every tab: NOTE, `src/styles/a11y.css` lines 211 to 231 exclude
+   `.lk-tabs__sub.lk-tabs__tab--act:not(.is-crisis):not(.is-launch)` from the link sign and wave, so since (27) the Crisis tab, drawn
+   as its siblings, still carries neither; a11y.css is the link lane's rules: list it for the chair, do not edit. Re-aim any pin of
+   the old underline (`organicIndexTabs`, `organicDevices`, `lookChromeIndexTabs`). Pictures at 1440 and 390: Overview chosen,
+   Plot Hooks chosen, a crisis town (`generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })`)
+   with Crisis chosen. Push, one line to the chair, CHOICES MADE in STATE.
 3. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
    `--no-verify`. After each push one line to the chair (session_019yED1Q88q87QZZumdG6rAK): CURES LOOK 2 UNIT <n> BUILT <sha>,
    with the count of CHOICES MADE; or CURES LOOK 2 STOP and the label. Scratch tools (a vite server in `--mode e2e`, Playwright
