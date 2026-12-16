@@ -43,7 +43,11 @@ TESTS, by name, green at the build: `tests/lib/emailTemplates.test.js` (the pari
 
 TO FIX AFTERWARDS (reds not this seat's, read on this lane's base tree): `tests/lint/negativeAssertionAnchor.walker.test.js`
 ("no NEW un-anchored negative assertion", 31 rows, none in a file of this seat);
-`tests/lint/contractTestAntiVacuity.walker.test.js` (Rule 2, `tests/security/simulationRailReadsThePage.test.jsx`).
+`tests/lint/contractTestAntiVacuity.walker.test.js` (Rule 2, `tests/security/simulationRailReadsThePage.test.jsx`);
+`npm run check:tail` stops at its third step, `validate:packets` (four required symbols missing: DA-A4 in
+`src/components/settlement/VersionsTab.jsx` twice, DOM-3 in `src/copy/pricingPage.js`, EM-D0c in
+`src/components/primitives/BottomSheet.jsx`), so its later steps did not run in that gate; `npm run validate:edge` run
+alone after it: green (82 files).
 
 SIGNED BY THE SEAT (N-96): none. The parity case is a new case, not a moved pin.
 
