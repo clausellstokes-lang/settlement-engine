@@ -39,11 +39,14 @@ import { authSessionIdentity, captureAuthSessionFence, isAuthSessionFenceCurrent
 import { useStore } from '../store/index.js';
 import { GOLD, INK, BODY, MUTED, BORDER, CARD, sans, serif_, FS, SP } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize, PHONE_PROSE_FLOOR } from '../design/proseScale.js';
+import { chromeFontSize, PHONE_PROSE_FLOOR, PRESSED_FLOOR } from '../design/proseScale.js';
 
 // THE NOTES STAND AT THE WORDS' FLOOR FOR BODY TEXT, 14 PX, AT THE DESK AS ON A PHONE (CURES LOOK 3; the chair's ruling of
 // 04:10 UTC on 2026-12-16): size only, every word, control and behaviour unchanged.
 const NOTE_SIZE = PHONE_PROSE_FLOOR;
+// EACH TITLE IS ITS SWITCH'S NAME, AT THE FLOOR FOR A PRESSED WORD, 14 PX (CURES LOOK 3, unit 2d; the chair's ruling of 05:51 UTC on
+// 2026-12-16), so no title stands smaller than its note: size only, weight and ink kept.
+const TITLE_SIZE = PRESSED_FLOOR;
 
 function Toggle({ on, disabled, onClick, label }) {
   return (
@@ -77,7 +80,7 @@ function Row({ id, title, desc, on, disabled, note, onToggle }) {
   return (
     <div style={{ display: 'flex', gap: SP.md, alignItems: 'flex-start', padding: `${SP.md}px 0` }}>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK, fontFamily: sans }}>{title}</div>
+        <div style={{ fontSize: TITLE_SIZE, fontWeight: 700, color: INK, fontFamily: sans }}>{title}</div>
         <div style={{ fontSize: NOTE_SIZE, color: BODY, marginTop: 2, lineHeight: 1.45, fontFamily: sans }}>{desc}</div>
         {note && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginTop: 2, fontStyle: 'italic' }}>{note}</div>}
       </div>
@@ -161,7 +164,7 @@ export default function PrivacySettings({ bare = false }) {
         // headers ("Export my data" / "Delete content") in
         // AccountDataPrivacySection so the embedded instance reads as one more
         // sub-group, not a second concentric card (P5 anti-box-soup).
-        <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK, fontFamily: sans }}>
+        <div style={{ fontSize: TITLE_SIZE, fontWeight: 700, color: INK, fontFamily: sans }}>
           Privacy &amp; analytics
         </div>
       ) : (

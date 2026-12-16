@@ -522,6 +522,7 @@ first (a scratch worktree at `d854a3c7`).
 | (37) | the chosen sub tab the kit's black blot; the main row's three-sided box back, evenly spaced at a phone; `.lk-edit-tab` the same blot | BUILT `a040fc65f1cf0d464de1488d72f2f20130866fa1` |
 | 2c | the privacy block's notes to 14 px, size only | BUILT `987784946a5bcd8dabdaf46ac6545243fdd92647` |
 | (42) | the bookmark's "Jump to" list: whole lines only, its foot fading when more lies below | BUILT `04cc949f31220279b2a2e2384e25c2b2a18e426e` |
+| 2d | (the chair's order of 05:51 UTC) the privacy block's five titles to 14 px, size only | BUILT (this push) |
 | (37)(g) | (the chair's order of 05:19 UTC) after (37) no sub tab shows the hover sign on a dark ground; a launch-ground tab shows it in its own light ink | BUILT `904b1d8753284e87c12fd54fd900d4e30c3a10ee` |
 
 ## UNIT (37)
@@ -635,6 +636,18 @@ the desk's presses) red once under a concurrent run and green run alone.
    is never given up for the fade, so where the room is short the fade is short (0.7 px on the saved page at 1280).
 7. (42) The fade is lifted while the keyboard's focus is within the list, so a focused entry at the foot is never faded.
 
+## UNIT 2d
+
+THE CHAIR'S MESSAGES OF 05:19, 05:32 AND 05:51 UTC reached this seat after its close and are held: (37) accepted at 05:32; 2c accepted
+at 05:51; (37)(g) was owed before (42) and was built after it (`904b1d875`); 2d ordered at 05:51. `src/components/PrivacySettings.jsx`:
+the five titles that stood at 12 px (`FS.sm`), the block's own "Privacy & analytics" and each switch's name ("Product analytics",
+"Generator research", "Market research", "AI-prose research"), now stand at `TITLE_SIZE`, the floor for a pressed word
+`PRESSED_FLOOR` (14), at both widths; weight 700 and ink kept, so no title stands smaller than its note. Every word, switch and
+behaviour unchanged. MEASURED on the Account's Data section (the mock) at 1440 and 390: titles and notes 14 px, no page wider than
+its window. Pictures OLD `pictures/2c-privacy-1440.png`, `pictures/2c-privacy-390.png`; NEW `pictures/2d-privacy-1440.png`,
+`pictures/2d-privacy-390.png`. RAN BY NAME the 12 files of 2c: 321 of 324, the 3 red `phoneChromeFloor.census`'s, the base's.
+TO FIX AFTERWARDS item 4 (2c's titles) is cured here.
+
 ## TO FIX AFTERWARDS (CURES LOOK 3)
 
 1. `tests/ui/lookChromeIndexTabs.test.jsx` (3), `organicSamples` (1), `lookPanelsEditStack` (1), `lookPanelsFoldMarks` (1),
@@ -643,12 +656,12 @@ the desk's presses) red once under a concurrent run and green run alone.
 2. FOR THE FIFTH OR SIXTH MERGE'S JOINER: a scratch merge of the fourth merge with this lane met ONE CONFLICT, in
    `tests/components/primitives/editorHalo.test.jsx` (CURES LOOK 2's (21) re-aim against the fourth merge's own change); left there.
 3. NOT SEEN IN A BROWSER: (37)(f)'s `.lk-edit-tab` (behind "Edit dossier", closed at launch).
-4. SEEN, NOT CHANGED (2c): each privacy switch's title (12 px) stands smaller than its note (14 px).
+4. (2c's titles under their notes: CURED by 2d.)
 
 ## CLOSE (CURES LOOK 3)
 
 CLOSED 2026-12-16 about 06:05 UTC, with every ordered unit built and pushed, at the tip that carries this file. BUILT: (37)
-`a040fc65f`, 2c `987784946`, (42) `04cc949f3`, (37)(g) `904b1d875`. NOT BUILT: none ordered. CHOICES MADE: 7 (above). SIGNED BY THE
+`a040fc65f`, 2c `987784946`, (42) `04cc949f3`, (37)(g) `904b1d875`; after the close, 2d (the chair's 05:51 UTC order). NOT BUILT: none ordered. CHOICES MADE: 7 (above). SIGNED BY THE
 SEAT: none. FOR THE OWNER'S SIGNING: none. Scratch (two vite servers in the e2e mode, the stand-in reader, three scratch
 worktrees outside the repository, the measuring scripts) is not committed and not needed.
 
@@ -667,7 +680,7 @@ worktrees outside the repository, the measuring scripts) is not committed and no
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED): (37), 2c, (42) and (37)(g) BUILT (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
+2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED): (37), 2c, (42), (37)(g) and 2d BUILT (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
    bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
    MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
    say so and build nothing; else the list's visible height holds whole lines only and its foot fades into the paper when more lies
