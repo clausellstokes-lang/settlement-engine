@@ -273,7 +273,12 @@ export default function AccountMenu({
     };
     fit();
     document.fonts?.ready.then(fit);
-    return () => { live = false; };
+    // THE NAME WHOLE ON EVERY PAGE (CURES LOOK B 3, the chair's order of 17:58 UTC on 2026-12-16): `ready` can resolve before the
+    // slip's bold face has begun to load (a page that uses it nowhere else), so the fit above is taken in the wider fallback and
+    // ends the name early; fit again whenever a face finishes loading.
+    const fonts = typeof document !== 'undefined' ? document.fonts : null;
+    fonts?.addEventListener?.('loadingdone', fit);
+    return () => { live = false; fonts?.removeEventListener?.('loadingdone', fit); };
   }, [name, nameMax, slip.w, isAnon]);
   // Status reads in the slip's RULE, never in a wash: slate for elevated accounts, green
   // for members, the house gold text step when signed out (tests/design/contrast.test.js).
@@ -282,7 +287,9 @@ export default function AccountMenu({
   const slipStyle = {
     position: 'absolute', pointerEvents: 'none', boxSizing: 'border-box',
     left: px(slip.x - plate.x), top: px(slip.y - plate.y), width: px(slip.w), height: px(slip.h),
-    display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 3px',
+    // the name's room inside the slip's rule: 1 px a side (was 3), so an eight-letter name stands whole at 390 with room to
+    // spare in any face (CURES LOOK B 3, the chair's order of 17:58 UTC; at 390 the 3 px left none)
+    display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 1px',
     background: PARCH_100, border: `1px solid ${rule}`,
     color: INK, fontFamily: sans, fontWeight: 700, fontSize: slipFont(layout.s), lineHeight: 1,
     letterSpacing: layout.s >= 0.4 ? '0.04em' : '0.02em', textTransform: 'uppercase', whiteSpace: 'nowrap',

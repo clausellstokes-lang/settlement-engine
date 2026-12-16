@@ -134,7 +134,9 @@ export default function SurveyorGlossary({ id, children, style }) {
         }}
       >
         {label}
-        <span aria-hidden="true" style={{ fontSize: '0.72em', color: GOLD, verticalAlign: 'super', marginLeft: 2, fontWeight: 800 }}>?</span>
+        {/* THE MARK AT THE LABEL FLOOR (CURES LOOK B 3, the chair's order of 17:58 UTC on 2026-12-16): 0.72 of its word, never
+            under 12 px (beside a 12 px word, as the Library's health word at a phone, it stood at 8.6 px). */}
+        <span aria-hidden="true" style={{ fontSize: 'max(0.72em, 12px)', color: GOLD, verticalAlign: 'super', marginLeft: 2, fontWeight: 800 }}>?</span>
       </Button>
       <GlossaryCard open={open} entry={entry} onClose={() => setOpen(false)} />
     </>

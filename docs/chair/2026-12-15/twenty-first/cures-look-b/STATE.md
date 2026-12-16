@@ -383,6 +383,22 @@ the Account's Subscription (6), a pressed word under 14 (TO FIX 22); the painted
 member's name 8.5 px), the owner's theatrical voice; the e2e build's own "flags" button, which no release build draws.
 Pictures: `pictures/cp-library-390-old-new.webp`, `pictures/cp-pricing-390-old-new.webp`.
 
+(3) THE HEADER'S NAME PLATE (the chair's message of 17:58 UTC: "Wande..." on every page but Create, at 390, signed in as
+"Wanderer"). WHY IT DIFFERS BY PAGE: the plate fits the name to its slip on mount and again when `document.fonts.ready`
+resolves (`src/components/AccountMenu.jsx`); on a page that uses the slip's bold face nowhere else, `ready` can resolve
+before that face has begun to load, so the fit is taken in the wider fallback and ends the name early, and nothing fitted it
+again; Create's own controls load the face first. And the slip left no slack: at 390 its room was 41 px and "Wanderer" stood
+at 39.5 px only after stepping down from 9.5 to 8.5 px. Not reproduced in this container's Chromium (iPhone 14 emulation,
+the faces local and delayed); the chair's phone measures it. CURED, no word changed: the fit runs again whenever a face
+finishes loading (`loadingdone`), and the name's room inside the slip's rule is 1 px a side (was 3), 45 px at 390, where
+"Wanderer" stands whole at the slip's full 9.5 px. A longer name still steps down and then ends in "...". Pictures:
+`pictures/cp-name-plate_settlements-390-old-new.webp`, `_create`, `_pricing`.
+
+(4) THE LIBRARY'S HEALTH MARK (signed in, 390): the "?" beside the health word (here "Strained") is the shared glossary
+mark (`src/components/guidance/SurveyorGlossary.jsx`), 0.72 of its word: 8.64 px beside the 12 px word. CURED: `max(0.72em,
+12px)`, the same mark never under the 12 px label floor, wherever it stands; the row is not crowded (its word and mark
+widen by about 2 px). Picture: `pictures/cp-library-health-mark-390-old-new.webp` (at twice the pixels, to read the mark).
+
 ## UNIT (61), THE LIBRARY'S UPGRADE BEFORE LAUNCH (CURES LOOK B 3)
 
 `src/components/settlements/SaveQuotaMeter.jsx`: while purchases are closed (`purchasesOpen()`, lib/launchGate.js) the
