@@ -330,8 +330,9 @@ export function useGalleryPageState(routeSlug = null) {
     }
     if (dossierRequestGenRef.current !== requestGen || openSlugRef.current !== slug) return;
     if (!next) {
+      // a players' page that opened and whose link no longer resolves: today's line for that state, as it stood
       setDossier(null);
-      setDossierError(notOpenLine());
+      setDossierError(NOT_AVAILABLE);
       return;
     }
     if (ownsPartyLink(next, useStore.getState().auth?.user?.id, useStore.getState().savedSettlements)) {
