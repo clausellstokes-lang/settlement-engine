@@ -237,7 +237,12 @@ puts the paper's dark ink on that ground under the pointer.
 
 1. Fetch `lane/link-reach-2026-12-16` by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the chair's file
    `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` X-7 onward, the seating message in `seats/`, then this file.
-2. Units 1, 2 and 3 pushed (the census spec
-   `e2e/link-sign-census.spec.js`).
-3. THE THIRD MERGE is merged in (`eafdbfab`) and its pages are in the census. Next: whatever the chair sends; on a further
-   merge, merge it in (never rebase), run the census and the by-name set, push.
+2. CLOSED by the chair at 05:10 UTC on 2026-12-16 ("Your order holds nothing more"). Every unit pushed and accepted: 1, 2, 3
+   (the census `e2e/link-sign-census.spec.js`), the third merge's pages, the Library's road, the blot's hover wave
+   (`e2e/blot-hover-wave.spec.js`), (34), (35) (its sign-in re-aim read by the chair), (38), (38)(c), (39). (38)(b) was found
+   already cured on the fourth merge (`495d06e12fc2e5ebfe31d9e8d95f475a71c91dfd`), which this lane does not hold.
+3. Open for whoever the chair names: the launch sub-tab under the sign (TO FIX AFTERWARDS); the chair's acceptance of (39)
+   names eight places, this seat removed the exclusion where it stood, five rules, the selector gone from all of them.
+4. Running the browser cases here: a scratch Playwright config pointing at `/opt/pw-browsers/chromium`, traces off, the three
+   dev servers (`npm run dev -- --mode e2e` on 5173; 5174 with the mock Supabase variables; 5175 the flagged client) started
+   by hand. The Library's road is `/settlements`.
