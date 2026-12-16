@@ -123,7 +123,32 @@ views", "Living world N", "shared <day>".
   card and ends with it; reaching the comments' sheet needs the box's pin to span the page, a change of `dossierRail.css`'s pin.
 - NOT LOOKED AT IN A BROWSER: the page was not drawn by this seat (pictures are the chair's).
 
-## UNIT 2, THE COMMENT'S UP VOTE: NOT STARTED
+## UNIT 1 PUSHED at `3d3b80d51501221d81932883b6681c2ae48cfa13`; the chair told in one line.
+
+## UNIT 2, THE COMMENT'S UP VOTE: BUILT, BEHIND ITS SWITCH, OFF
+
+- THE MIGRATION: `supabase/migrations/218_gallery_comment_votes.sql`, in the form of 145 (the reactions): a table
+  `gallery_comment_votes` keyed by comment and voter (one row a vote; no direction anywhere); RLS on, select-own, insert only by
+  the voter on an active account for a LIVE comment (not author-deleted, not moderation-hidden) of a PUBLIC settlement,
+  delete-own; `toggle_gallery_comment_vote(uuid)` (signed in, active account checked ahead of the shared velocity counter,
+  120 an hour under its own key, the live-comment wall, returns the count and whether the caller voted; authenticated only);
+  `get_gallery_comment_votes(uuid)` (each live comment's count and the caller's own vote, naming no voter; anon-safe; nothing for
+  a hidden or deleted comment or a private settlement). `list_gallery_comments` (172) is NOT changed. NEVER APPLIED: no hosted
+  database touched, the `supabase` command never run. The owner applies it by his own hands. `@rollback:` in its head.
+- ITS CASES, in the security folder's habit (pglite over the real SQL): `tests/security/galleryCommentVotes.pglite.test.js`,
+  16 cases. RED FIRST: with the file absent, its presence case red and the other fifteen skipped. GREEN: 16 of 16. PLANT: the
+  hidden-comment wall taken out of the toggle: the live-comment case red; put back, the file's sha256 equal.
+- THE SWITCH: `GALLERY_COMMENT_VOTES_ON` in `src/config/galleryCommentVotes.js`, `false`. A constant of the code, NOT a flag of
+  the flag registry: a registry flag can be turned on by an address parameter and is kept in a new browser key, which would both
+  promise a vote that cannot be stored and add a stored setting. While it is off no comment draws an arrow or a count and no vote
+  is read or written. The owner turns it on by that one line after the migration.
+- THE ARROW AND THE COUNT (`gallery/GalleryComments.jsx`, `gallery/galleryVisit.css`): at the start of each live comment's foot,
+  the site's small up triangle and the count; once voted the arrow in the page's gold and the count bold; a second press takes it
+  back; signed out the press opens the sign-in pop-up; a tombstone carries none. Spoken names are the Gallery vote's own words
+  ("Upvote (N votes)", "Remove upvote", "Sign in to vote"); a failure prints "Vote could not be saved." (the Gallery vote's own).
+  Its case: `tests/ui/galleryCommentVotesSwitch.test.jsx` (off draws and calls nothing; on, signed in and signed out).
+- CHOICES MADE, FOR STRIKING (2 more, 13 in all): 12. the switch a code constant, not a registry flag (above); 13. the arrow and
+  count at the left of the comment's foot, "Report" and "Delete" at its right.
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
@@ -132,9 +157,6 @@ views", "Living world N", "shared <day>".
 2. UNIT 1 is pushed (its sha in the chair's line). If the chair's message says the SECOND MERGE is pushed, merge
    `lane/fifth-join-2026-12-13` at the sha it names (a merge, never a rebase); where it meets this lane's files keep both sides'
    intent; run `tests/ui/galleryVisitorGuarantee.test.jsx`; push by the explicit refspec.
-3. UNIT 2: one migration file under `supabase/migrations/` in the repository's own form (a comment's up vote: a table keyed by
-   comment and voter, one row a vote, no direction, its row-level rules, and the comment's read returning its count and whether
-   the reader voted), NEVER APPLIED, the `supabase` command never run; its cases in `tests/security/` red first in that folder's
-   habit; the arrow and the count on each comment built behind one switch that is OFF until the owner applies the migration. Name
-   the file and the switch in the push line.
+3. UNIT 2 is built (see above); its push line names the migration and the switch. Nothing of either is applied or turned on
+   by a seat: the owner applies the migration, then sets `GALLERY_COMMENT_VOTES_ON` to `true`.
 4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair.

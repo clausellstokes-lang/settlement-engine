@@ -58,3 +58,10 @@
 .gv-comment { padding: 0.9rem 0; }
 .gv-comment + .gv-comment { border-top: 1px solid var(--oc-ink-hairline, #C8B89A); }
 .gv-comment__acts { position: relative; display: flex; gap: 1rem; justify-content: flex-end; }
+
+/* A COMMENT'S UP VOTE (unit 2, behind its switch): the arrow and the count at the start of the comment's foot; once voted the
+   arrow in the page's gold and the count bold. */
+.gv-comment__vote { margin-right: auto; }
+.gv-comment__vote .lk-act__words { opacity: 0.7; }
+.gv-comment__vote--on .lk-act__words { color: var(--color-gold-500); opacity: 1; }
+.gv-comment__vote--on .lk-act__state { font-weight: 800; }

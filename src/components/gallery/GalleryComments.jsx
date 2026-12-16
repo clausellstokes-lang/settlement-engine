@@ -9,7 +9,8 @@ import Button from '../primitives/Button.jsx';
 import { checkCivility } from '../../lib/civility.js';
 import { t } from '../../copy/index.js';
 import DeleteConfirmation from '../DeleteConfirmation.jsx';
-import { formatDate, REPORT_REASON_OPTIONS } from './galleryUtils.js';
+import { formatDate, REPORT_REASON_OPTIONS, voteCountLabel } from './galleryUtils.js';
+import { GALLERY_COMMENT_VOTES_ON } from '../../config/galleryCommentVotes.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
@@ -21,7 +22,7 @@ import './galleryVisit.css';
  * report"); for a signed-out reader its press opens the sign-in pop-up that exists (the owner's rule for an action that needs an
  * account). E-I keyboard rules hold: each is a real button with its name; Escape closes the form.
  */
-function CommentActions({ comment, canReport, onDelete, onReport, onSignIn }) {
+function CommentActions({ comment, canReport, onDelete, onReport, onSignIn, vote = null }) {
   const mobile = useIsMobile();
   const [reporting, setReporting] = useState(false);
   const [reason, setReason] = useState('unsafe_content');
@@ -38,7 +39,7 @@ function CommentActions({ comment, canReport, onDelete, onReport, onSignIn }) {
     return () => document.removeEventListener('keydown', onKey);
   }, [reporting]);
 
-  if (!canReport && !onSignIn && !comment.canDelete) return null;
+  if (!vote && !canReport && !onSignIn && !comment.canDelete) return null;
   const field = { border: `1px solid ${BORDER}`, background: CARD_ALT, color: INK, fontFamily: sans, fontSize: FS.sm, padding: '6px 8px' };
 
   const submitReport = async (e) => {
@@ -52,6 +53,7 @@ function CommentActions({ comment, canReport, onDelete, onReport, onSignIn }) {
 
   return (
     <div ref={rootRef} className="gv-comment__acts">
+      {vote}
       {(canReport || onSignIn) && <ActionLine words="Report" onClick={() => (canReport ? setReporting((r) => !r) : onSignIn())} aria-expanded={canReport ? reporting : undefined} />}
       {comment.canDelete && <ActionLine words="Delete" className="gv-comment__delete" onClick={() => { setReporting(false); onDelete(comment.id); }} />}
       {reporting && (
@@ -171,6 +173,48 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     }
   };
 
+  // A COMMENT'S UP VOTE (unit 2), behind its one switch (config/galleryCommentVotes.js): while it is off nothing is read, written
+  // or drawn. One up arrow and its count on each live comment; a second press takes the vote back; no down vote. Signed out, the
+  // press opens the sign-in pop-up. Called inline, as the report below is (gallery.js is at its line cap).
+  const [votes, setVotes] = useState({});
+  const [voteBusy, setVoteBusy] = useState(null);
+  const signedInId = auth?.user?.id ?? null;
+  useEffect(() => {
+    if (!GALLERY_COMMENT_VOTES_ON || !dossierId) return () => {};
+    let cancelled = false;
+    supabase.rpc('get_gallery_comment_votes', { target_settlement_id: dossierId }).then(({ data, error: vErr }) => {
+      if (cancelled || vErr) return;
+      setVotes(Object.fromEntries((data || []).map(r => [r.comment_id, { count: Number(r.vote_count) || 0, voted: !!r.voted }])));
+    });
+    return () => { cancelled = true; };
+  }, [dossierId, signedInId]);
+  const voteOn = async (commentId) => {
+    if (!auth?.user) { onSignIn?.(); return; }
+    if (voteBusy) return;
+    setVoteBusy(commentId);
+    try {
+      const { data, error: vErr } = await supabase.rpc('toggle_gallery_comment_vote', { target_comment_id: commentId });
+      if (vErr) throw new Error(vErr.message || 'Vote could not be saved.');
+      const row = Array.isArray(data) ? data[0] : data;
+      setVotes(v => ({ ...v, [commentId]: { count: Number(row?.vote_count) || 0, voted: !!row?.voted } }));
+    } catch (err) {
+      setError(err?.message || 'Vote could not be saved.');
+    } finally {
+      setVoteBusy(null);
+    }
+  };
+  const voteOf = (comment) => {
+    if (!GALLERY_COMMENT_VOTES_ON) return null;
+    const v = votes[comment.id] || { count: 0, voted: false };
+    const name = auth?.user ? (v.voted ? 'Remove upvote' : 'Upvote') : 'Sign in to vote';
+    return (
+      <span className={v.voted ? 'gv-comment__vote gv-comment__vote--on' : 'gv-comment__vote'}>
+        <ActionLine words={<span aria-hidden="true">{'\u25B4'}</span>} state={String(v.count)} aria-pressed={v.voted}
+          aria-label={`${name} (${voteCountLabel(v.count)})`} disabled={voteBusy === comment.id} onClick={() => voteOn(comment.id)} />
+      </span>
+    );
+  };
+
   // Report a comment to the moderation queue (169 RPC, called inline — gallery.js
   // is at its line cap). Throws on failure so the kebab's report form surfaces it.
   const reportComment = useCallback(async (commentId, reason, body) => {
@@ -272,6 +316,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
                     onDelete={setConfirmingId}
                     onReport={reportComment}
                     onSignIn={signIn}
+                    vote={voteOf(comment)}
                   />
                 )}
                 {comment.canDelete && confirmingId === comment.id && (
