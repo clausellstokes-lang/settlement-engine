@@ -113,6 +113,15 @@ export default function PurchaseModal({ onClose }) {
     key: pack.key,
     tier: pack.tier,
   }));
+  // NO SAVING IS TYPED BY HAND (T-49 point 7 (b), the strict pass, unit B, row 165): a pack's saving is worked here
+  // from the two prices the dialog prints, its own and the smallest pack's, per credit, and rounded down.
+  const starterPack = PRODUCTS[creditPacks[0]?.key];
+  const savingOf = (p) => {
+    if (!starterPack || !p || p === starterPack) return null;
+    const perCredit = (x) => Number(String(x.price).replace(/[^0-9.]/g, '')) / x.credits;
+    const pct = Math.floor((1 - perCredit(p) / perCredit(starterPack)) * 100);
+    return pct > 0 ? `${pct}% off` : null;
+  };
 
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- backdrop click-to-close; keyboard dismissal (Escape) is handled by useDialogFocusTrap.
@@ -169,7 +178,7 @@ export default function PurchaseModal({ onClose }) {
             border: `1px solid ${GOLD}33`,
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
           }}>
-            <span style={{ fontSize: FS.sm, color: SECOND, fontFamily: sans }}>Current Balance</span>
+            <span style={{ fontSize: FS.sm, color: SECOND, fontFamily: sans }}>Balance</span>
             <span style={{ fontSize: FS.xl, fontWeight: 700, color: GOLD, fontFamily: sans }}>
               {isElevated ? '\u221E Unlimited' : `${creditBalance} credits`}
             </span>
@@ -221,6 +230,7 @@ export default function PurchaseModal({ onClose }) {
             {creditPacks.map(({ key, tier }) => {
               const p = PRODUCTS[key];
               if (!p) return null;
+              const saving = savingOf(p);
               const isBest = tier === 'best';
               const isValue = tier === 'value';
               const borderColor = isBest ? '#2a7a2a' : isValue ? GOLD : BORDER;
@@ -247,14 +257,14 @@ export default function PurchaseModal({ onClose }) {
                   }}
                 >
                   {/* Discount badge */}
-                  {p.discount && (
+                  {saving && (
                     <div style={{
                       position: 'absolute', top: -10, right: -4,
                       padding: '2px 8px',
                       background: accentColor, color: swatch.white,
                       fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, letterSpacing: '0.02em',
                     }}>
-                      {p.discount}
+                      {saving}
                     </div>
                   )}
 

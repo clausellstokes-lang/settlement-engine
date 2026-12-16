@@ -41,6 +41,7 @@ import '../styles/siteGrammar.css';
 import '../styles/siteWash.css';
 import '../styles/wash/wash-pricing.css';
 import '../styles/pricingPage.css';
+
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the page's subtitle
 // ("…Then run the region for years.") and the service line ("…your realm keeps living…")
 // say the Realm runs, so each wears the two words at its end while the Realm's door is closed.
@@ -222,8 +223,10 @@ export default function PricingPage({ onNavigate }) {
       // link. The letterbox is not rendered inline here on purpose — that would
       // drag components/founders/ and lib/foundersHall.js into the pricing
       // chunk, and the Hall is deliberately lazy (J-TC22-4).
+      // A Founder's button names where it goes (the strict pass, unit B, row 98): a state on a live control named no
+      // act. Its kind is unchanged: the charter's button draws the same for 'current' and 'navigate'.
       return {
-        label: isFounder ? 'Founder active' : t('pricing.tiers.founder.cta'),
+        label: isFounder ? 'Go to the Founders’ Hall' : t('pricing.tiers.founder.cta'),
         onCta: () => onNavigate?.('founders'),
         kind: isFounder ? 'current' : 'navigate',
       };
@@ -265,7 +268,6 @@ export default function PricingPage({ onNavigate }) {
     <div className="sg">
       <div className="sg-sheet pr">
         <header className="sg-head">
-          <div className="sg-kicker">{t('pricing.eyebrow')}</div>
           <h1>{t('pricing.pageTitle')}</h1>
           <p className="sg-deck">{pageSubtitle}<UnderDevelopmentMark doors={DOOR.REALM} /></p>
         </header>
@@ -318,7 +320,6 @@ export default function PricingPage({ onNavigate }) {
           founderSeatsRemaining={founderSeatsRemaining}
           cta={ctaFor(TIERS.founder)}
           isPrimaryCta={pricingPrimaryKey === 'founder'}
-          onVisitHall={() => onNavigate?.('founders')}
         />
 
         {/* THE ONE-TIME LANE: the $2.99 bundle, then the packs. */}

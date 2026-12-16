@@ -15,13 +15,17 @@ such row marked "source". Kinds: COMMON point 15 with T-48 point 2 (b): LABEL, A
 or NONE (selling, whose homes are the landing and this page). Reasons cite START-STRICT-PASS by section (C 7 the first
 test, C 8 the second, C 9, D, E 12) and the chair's file by entry (T-48 3 (a) to (l); T-49 3 to 7; one list = T-49 4).
 
-THE COUNT (part one): 217 rows, 216 lines and one pointer (row 179). KEPT 91 (of which 5 are another's keys, drafted
-for their owner and not built: rows 18, 22, 34, 40, 41; 5 are unreached: rows 47 to 51; 2 are another's file: rows
-178, 217); REWRITTEN 35; GONE 7; HELD 83 (each drafted and built only on the chair's ruling of that line by name; of
-them row 165 is RULED ALREADY (T-49 7 (b)) and built, and rows 209 to 216 are another's file).
+THE COUNT (part one), AS BUILT: 217 rows, 216 lines and one pointer (row 179). KEPT 93 (of which 5 are another's
+keys, drafted for their owner and not built: rows 18, 22, 34, 40, 41; 5 are unreached: rows 47 to 51; 2 are another's
+file: rows 178, 217); REWRITTEN 34; GONE 4; HELD 85 (each drafted and built only on the chair's ruling of that line by
+name; row 165 is RULED ALREADY (T-49 7 (b)) and built; rows 5 and 20 are LEFT TO THE OWNER by N-96 point 6 and N-105
+point 6 (d); rows 209 to 216 are another's file). AS PUSHED FIRST at `99025a55d`: kept 91, rewritten 35, gone 7, held
+83; the moves since are the second pen's (part five) and rows 5, 20 (found held while moving their pins).
 THE APP'S OWN WORDS on `/pricing`, signed out at 1,440, flag on, payments not configured (every text node of the
 page's sheet and every spoken name, the header and the footer left out; the page prints no settlement's prose):
-BEFORE 885; AFTER: in STATE at the build.
+BEFORE 885; AFTER 841. PICTURES for the chair's look (I 19): `pricing-1440.jpg`, `pricing-390.jpg` beside this file,
+the built page signed out (the dark band across the middle of the tall picture is the fixed footer, caught by the
+full-page capture).
 
 ## PART ONE: EVERY LINE
 
@@ -33,8 +37,8 @@ BEFORE 885; AFTER: in STATE at the build.
 | 2 | The page's description (`seo.js`, this page's entry) | PROMISE (what is free, what is paid) | "SettlementForge pricing. Forge and save settlements free, or unlock AI narration." | HELD | DRAFT: "Plans and prices: forge and save settlements free; Cartographer and the Surveyor's AI tasks are paid." | D: a price claim. "unlock" sells; the Surveyor and its tasks are the one list's words (T-49 4 (c)) |
 | 3 | The kicker over the h1 | LABEL | "Plans" | GONE | (none) | C 7: the h1 says it; the reader's W2; the lane's ruled (d) |
 | 4 | The h1 | LABEL | "Pricing" | KEPT | (the same) | Tested: the page's name, as its tab |
-| 5 | The deck (flag on and off print the same words) | NONE (selling) | "Generate a town in seconds. Then run the region for years." | GONE | (none) | C 7: said again by the Cartographer's line (W1); "Generate" is out (one list (a)); "in seconds" cannot be checked on the page (W8); the second half is under development; E 12: a line on a first screen before the plans (O1) |
-| 6 | The deck's mark | STATE | "Under development" | GONE | (none) | Goes with its line (row 5) |
+| 5 | The deck (flag on and off print the same words) | NONE (selling) | "Generate a town in seconds. Then run the region for years." | HELD | DRAFT: GONE | LEFT TO THE OWNER (N-96 point 6; N-105 point 6 (d), as `appVoice.register.json` records it). The draft's reasons: said again by row 20 (W1); "Generate" is out (one list (a)); "in seconds" cannot be checked on the page (W8); E 12 (O1) |
+| 6 | The deck's mark | STATE | "Under development" | KEPT | (the same) | The doors; goes only with its line |
 | 7 | The lead, first screen | PROMISE (the AI's) | "Settlements are simulated from constraints. Every optional AI feature reads and proposes, and none writes canon." | HELD | DRAFT: under the Surveyor's heading, once: "Every AI task reads and proposes; none writes canon." | The AI promise is held for the owner (T-49 6 (a)); E 12 a paragraph on a first screen (O1, W9); "simulated from constraints" is the machinery's (W6) |
 | 8 | Checkout's notice, its label (source) | ERROR | "Checkout" | HELD | DRAFT: (the same) | D: a purchase's message |
 | 9 | Checkout's notice (source) | ERROR | "Checkout could not start. Try once more." | HELD | DRAFT: "Checkout could not start." | D. C 7: the button under it says "Try again" |
@@ -53,8 +57,8 @@ BEFORE 885; AFTER: in STATE at the build.
 | 17 | Wanderer's line, flag on (`pricing.variant.tiers.wanderer.tagline`) | NONE (selling) | "Forge any size from thorpe to metropolis, free. See if a campaign takes root." | REWRITTEN | "For a DM trying it out." | C 7: "any size" is the table's first row; "free" is the price under it; the second sentence is an idiom. What stays is who the plan is for, which no row says (M2) |
 | 18 | Wanderer's line, flag off (`pricing.tiers.wanderer.tagline`) | NONE (selling) | "For the curious DM trying things out." | KEPT (another's key) | DRAFT for its owner: "For a DM trying it out." | The key is also printed by the visitor's teaser on Create (`AnonTierTeaser.jsx`), not this surface; listed in part three |
 | 19 | Wanderer's price | PROMISE | "Free" | HELD | DRAFT: (the same) | D; T-48 3 (c): "Free" where its price would stand |
-| 20 | Cartographer's line, flag on (`pricing.variant.tiers.cartographer.tagline`) | NONE (selling) | "Generate a town in seconds, then run the region for years." | REWRITTEN | "For a DM running a campaign." | C 7: the deck said it (row 5); "Generate" out; "in seconds" unprovable here; the rest under development. The new line says who the plan is for and names nothing closed |
-| 21 | Row 20's mark | STATE | "Under development" | GONE | (none) | The new line names no closed thing |
+| 20 | Cartographer's line, flag on (`pricing.variant.tiers.cartographer.tagline`) | NONE (selling) | "Generate a town in seconds, then run the region for years." | HELD | DRAFT: "Forge a settlement, then run the region for years." (its mark kept) | LEFT TO THE OWNER, as row 5. The draft keeps the line's lead, the simulation, which `pricingP9` pins as a product decision and which carries the plan's difference (M2); out "Generate" and the unprovable "in seconds" |
+| 21 | Row 20's mark | STATE | "Under development" | KEPT | (the same) | The doors |
 | 22 | Cartographer's line, flag off (`pricing.tiers.cartographer.tagline`) | NONE (selling) | "For the DM running a campaign." | KEPT (another's key) | DRAFT for its owner: "For a DM running a campaign." | As row 18 |
 | 23 | Cartographer's price | PROMISE | "$5.99" | HELD | DRAFT: (the same) | D; T-48 3 (c): the largest figure |
 | 24 | Its period | PROMISE | "per month" | HELD | DRAFT: "a month" | D. C 8: the short common word |
@@ -76,10 +80,10 @@ BEFORE 885; AFTER: in STATE at the build.
 | 40 | Cartographer's column, flag off (`tiers.cartographer.features[1]`) | NONE (selling) | "Campaigns: link settlements into one living world" | KEPT (another's key) | DRAFT for its owner: "Campaigns: link settlements into one Realm" | The teaser prints it; "world" is out (one list (b)) |
 | 41 | Cartographer's column, flag off (`tiers.cartographer.features[2]`) | NONE (selling) | "The self-ending war layer + the living pantheon" | KEPT (another's key) | DRAFT for its owner: "Wars that resolve themselves, and a living pantheon" | The teaser prints it; "layer" and "+" |
 | 42 | Marks beside rows 35, 36, 38 (and 40, 41 flag off) | STATE | "Under development" | KEPT | (the same) | The doors (COMMON 10) |
-| 43 | Wanderer's line for a reader of the middle kind (`pricingPitch.wanderer.lineIntermediate`, source) | NONE (selling) | "Any size, free. See if a session a week calls for more." | REWRITTEN | "For a DM with a session a week." | C 7: "Any size" and "free" are the table's; the second sentence is an idiom |
+| 43 | Wanderer's line for a reader of the middle kind (`pricingPitch.wanderer.lineIntermediate`, source) | NONE (selling) | "Any size, free. See if a session a week calls for more." | REWRITTEN | "For a DM trying a session a week." | C 7: "Any size" and "free" are the table's; the second sentence is an idiom. Second pen: "trying" keeps the old line's "see if" (C 9) |
 | 44 | Wanderer's line for a worldbuilder (`…lineWorldbuilder`, source) | NONE (selling) | "Try the simulator, full size. Three saves is enough to see if the coherence holds." | REWRITTEN | "For a worldbuilder trying it out." | "simulator" the machinery's; "saves" as a name is out (one list (b)); the count is the table's |
 | 45 | Cartographer's line, the middle kind (source) | NONE (selling) | "For DMs running a town a week. Advance time, link a campaign, let the chronicle write itself." | REWRITTEN | "For a DM who runs a town a week." | C 7: the rest is the column's lines again; it named closed things |
-| 46 | Cartographer's line, a worldbuilder (source) | NONE (selling) | "The worldbuilder’s tier: the war layer, the pantheon, campaigns, and the chronicle." | REWRITTEN | "For a worldbuilder running a campaign." | "tier" out; the list is the column's again |
+| 46 | Cartographer's line, a worldbuilder (source) | NONE (selling) | "The worldbuilder’s tier: the war layer, the pantheon, campaigns, and the chronicle." | REWRITTEN | "For a worldbuilder linking settlements into campaigns." | "tier" out; the closed things are the column's lines again. Second pen: names the open thing the old list held (campaigns), no new claim |
 | 47 | `pricingPitch.wanderer.lineNew` | NONE | "Forge any size, free. Find out if it works for you." | KEPT (unreached) | (the same) | Source: the page sets no audience line for a new reader; printed nowhere |
 | 48 | `pricingPitch.cartographer.lineNew` | NONE | "When you’re ready for a campaign instead of an evening: advance time and watch the region run." | KEPT (unreached) | (the same) | As row 47 |
 | 49 | `pricingPitch.founder.lineNew` | NONE | "For DMs who already know they’ll build campaigns. A chair is asked for, not bought." | KEPT (unreached) | (the same) | Source: the Founder has no column; printed nowhere |
@@ -89,14 +93,14 @@ BEFORE 885; AFTER: in STATE at the build.
 | 53 | Group head | LABEL | "Simulator" | REWRITTEN | "Realm" | COMMON 15: the machinery's name; its rows are the living Realm and its map chains; the theme's word (C 10) |
 | 54 | Group head | LABEL | "Exports" | KEPT | (the same) | Tested |
 | 55 | Group head | LABEL | "AI" | KEPT | (the same) | Reads alone; the Surveyor is named in its row |
-| 56 | Row | LABEL | "Every settlement size" | KEPT | (the same) | One list (b) "size" |
+| 56 | Row | LABEL | "Every settlement size" | REWRITTEN | "Every size" | C 7: the group's head says "Settlements" (second pen) |
 | 57 | The tick's spoken word (each ticked cell) | LABEL | "Included" | KEPT | (the same) | The key in words (the grammar's device 5) |
 | 58 | Row | LABEL | "Library saves" | REWRITTEN | "Saved settlements" | One list (b): "saved settlement"; "saves" as a name is out |
 | 59 | Row 58's cells | STATE | "3" / "Unlimited" | KEPT | (the same) | A figure as a figure |
 | 60 | Row | LABEL | "Custom gods, guilds, and goods" | KEPT | (the same) | Tested; the mark stays |
 | 61 | The cells of a plan that lacks a row | STATE | "Not included" | KEPT | (the same) | E 12 and the reader's M2 ask no grid of lacks; the two columns are the owner's look (X-7). Left with this reason; to the chair |
-| 62 | Row | LABEL | "Gallery viewing" | REWRITTEN | "The Gallery" | C 8: a label is the name of a thing, not a noun made from a verb |
-| 63 | Row under "Realm" | NONE (selling) | "Set a realm to living, and when you come back after a week or a season the time has passed: wars resolved, prices moved, chronicles written." | REWRITTEN | "Set a realm to living. When you come back, the time has passed: wars resolved, prices moved, chronicles written." | T-48 3 (a): 27 words; the reader's W11 cure. "after a week or a season" adds no fact the rest lacks. Still exactly the claim `livingWorldClaim` pins |
+| 62 | Row | LABEL | "Gallery viewing" | KEPT | (the same) | Second pen: "The Gallery" would claim all of it for Wanderer, though copying is Cartographer's (C 9). "viewing" is the exact limit |
+| 63 | Row under "Realm" | NONE (selling) | "Set a realm to living, and when you come back after a week or a season the time has passed: wars resolved, prices moved, chronicles written." | REWRITTEN | "Set a realm to living. When you come back, time has passed: wars resolved, prices moved, chronicles written." | T-48 3 (a): 27 words; the reader's W11 cure; "the time" refers to nothing once the span goes (second pen). Still the claim `livingWorldClaim` pins: no server |
 | 64 | Row 63's mark | STATE | "Under development" | KEPT | (the same) | The doors |
 | 65 | Row | LABEL | "The living Realm (advance time, neighbours)" | REWRITTEN | "The living Realm (advance time, neighbors)" | One list (h): the American spelling |
 | 66 | Row | LABEL | "Map chains" | KEPT | (the same) | Names a part of the map, which the pass does not reach (A 2) |
@@ -170,14 +174,14 @@ BEFORE 885; AFTER: in STATE at the build.
 
 | # | Where | Kind | As it stands | Verdict | As it will stand | Reason |
 |---|---|---|---|---|---|---|
-| 117 | Heading (h2) | LABEL | "Surveyor" | REWRITTEN | "Surveyor: AI tasks" | O5: a heading reads alone (the reader's cure) |
+| 117 | Heading (h2) | LABEL | "Surveyor" | REWRITTEN | "Surveyor AI tasks" | O5: a heading reads alone; one form with row 72 (second pen) |
 | 118 | Small label under it | LABEL | "AI" | GONE | (none) | C 7: the heading says it now |
 | 119 | Line | PROMISE | "The AI workshop, with Cartographer. Each task has its own price." | HELD | DRAFT: "Comes with Cartographer." | D. "workshop" adds nothing; the price is the menu's (W1) |
 | 120 | Line | PROMISE | "Bring your own key: connect your own Anthropic key and the Surveyor’s tasks run on it, billed to you by Anthropic. Each task still costs its credits." | HELD | DRAFT: "Bring your own key: with your own Anthropic key, Anthropic bills you for the AI, and each task still costs its credits." | D: who bills |
 | 121 | Heading (h3) | LABEL | "The task menu" | KEPT | (the same) | Tested; the page's anchor |
 | 122 | Line | PROMISE | "Every AI task has a set price in credits, however many passes it takes." | HELD | DRAFT: "Each task has a set price in credits." | D. "passes" is the machinery's (W6) |
 | 123 | Column heads | LABEL | "Task" / "Credits" | KEPT | (the same) | Tested |
-| 124 | Column head | LABEL | "Estimate" | REWRITTEN | "Dollar estimate" | C 8: says what is estimated |
+| 124 | Column head | LABEL | "Estimate" | REWRITTEN | "Dollars" | C 8: says what the cells are; their "≈" says it is an estimate (second pen) |
 | 125 | Task | LABEL | "Ask the analyst" | KEPT | (the same) | Names a task as a settlement's page offers it (A 2); not proven letter for letter against each panel: listed |
 | 126 | Task | LABEL | "Compose a prose brief" | KEPT | (the same) | As row 125 |
 | 127 | Task | LABEL | "Interpret a session" | KEPT | (the same) | As row 125 |
@@ -337,22 +341,46 @@ lanes'), and CURES LOOK 2 holds THE WORDS' FLOOR across the site (seating (iii))
 
 | Test | Verdict read | Answer |
 |---|---|---|
-| W1 said twice | NOT MET | CURED where not held: rows 5, 17, 20, 43 to 46, 100, 118, 93. The money doubles (expiry, the task price, the discount, the refund) are HELD with their drafts keeping each once (rows 107, 119, 122, 139, 149, 151, 153) |
-| W2 filler | PARTLY | CURED: rows 3, 141. HELD: "Pay for the thing, own the thing." (102), "The price is the price." is not on this lane |
-| W5 one word | NOT MET | CURED: rows 12, 13, 26, 39, 58, 62, 67, 70, 72, 91, 146. "Forge a settlement" and "Generate any size" (C6): "Generate" no longer printed (rows 5, 20) |
+| W1 said twice | NOT MET | CURED where not held: rows 17, 43 to 46, 100, 118, 93; rows 5 and 20 HELD for the owner. The money doubles (expiry, the task price, the discount, the refund) are HELD with their drafts keeping each once (rows 107, 119, 122, 139, 149, 151, 153) |
+| W2 filler | PARTLY | CURED: rows 3, 141. HELD: "Pay for the thing, own the thing." (102). "The price is the price." is not printed on this base |
+| W5 one word | NOT MET | CURED: rows 12, 13, 26, 39, 58, 62, 67, 70, 72, 91, 146. "Generate any size" is no longer printed; "Generate" stays only in rows 5 and 20, HELD for the owner |
 | W6 machinery | PARTLY | CURED: rows 12, 31, 35, 53, 72. HELD: rows 7, 120, 122, 140, 153 |
-| W8 unprovable claim | PARTLY | CURED: rows 5, 20 |
+| W8 unprovable claim | PARTLY | HELD for the owner: rows 5, 20 |
 | W9 not needed now | PARTLY | CURED: row 93. HELD: row 7 |
 | W11 short sentences | PARTLY | CURED: row 63 |
 | C1 names its act | PARTLY / NOT MET | CURED: rows 27, 98, 75. HELD: row 113 (the packs' buttons) |
 | C4 one chief act | PARTLY | LEFT: one gold button at a time is built (the chair's 7 (a)); "Forge a settlement" and "Subscribe" stand side by side because the plans' columns are the owner's look |
 | C5 a picture alone | PARTLY | LEFT: no control of this lane is a picture alone on the base (the floating scroll controls and the "?" are kept by ruling, T-49 3 (f)) |
-| C6 the same act, the same word | PARTLY | CURED: rows 5, 20, 26 |
-| O1 leads with the thing | PARTLY | CURED: rows 3, 5. HELD: row 7 |
+| C6 the same act, the same word | PARTLY | CURED: row 26. HELD for the owner: rows 5, 20 |
+| O1 leads with the thing | PARTLY | CURED: row 3. HELD: rows 5, 7 |
 | O5 reads alone | PARTLY | CURED: rows 91, 117. "Request a chair" (97) reads alone as the act the Hall takes |
 | O7 one point | PARTLY | LEFT: the Realm's row 63 stays as the one sentence that says what "living" means, shortened |
-| M2 the plan's difference | NOT MET | CURED: rows 17, 20 (who each plan is for). LEFT: row 61, the "Not included" cells, the owner's look |
+| M2 the plan's difference | NOT MET | CURED: rows 17, 43 to 46 (who each plan is for); row 20 HELD for the owner. LEFT: row 61, the "Not included" cells, the owner's look |
 | M5 the terms at hand | PARTLY | LEFT: the dialog links the Terms, the Refunds and the Privacy; the plans' page's footer holds Terms and Privacy; a refunds link beside the buy buttons is a new line on a money control: HELD for the chair |
 | R1 small text | PARTLY | MEASURED, part two; no size changed (seating (iii)) |
 | R2 pressable looks | PARTLY / NOT MET | CURED: row 27. The closed Subscribe's skin is the launch skin (the look's), not this pass's |
 | O6 where and the way back (after a purchase) | PARTLY | HELD: row 192 |
+
+## PART FIVE: THE SECOND PEN'S MARKS ANSWERED (G 15; one read-only reader given this table and START-STRICT-PASS alone)
+
+TAKEN: row 62 ("The Gallery" claimed all of it for Wanderer: kept "Gallery viewing"); 43 ("trying" keeps "see if");
+46 (no new claim); 63 ("time has passed"); 56 ("Every size"); 124 ("Dollars"); 117 (one form with row 72).
+KEPT, each with its reason:
+- 61 "Not included": the owner's two-column look; to the chair (as the row says).
+- 76 "Redeem code" for "Code": "Code" alone reads as the referral's too, which stands under it.
+- 97 "Request a chair": the Hall's own word for its letter; row 151's draft follows it on the ruling.
+- 36 "deities", "and rise": the pantheon's line names the gods' contest as the Realm's door's sentence does; closed.
+- 38 "A chronicle": a chronicle of a realm, not the Chronicle page; lower case is exact.
+- 47 to 51: printed nowhere; their keys are read by the audience code and by `sellingDoors`; deleting them is beyond
+  the pass.
+- 104 "You buy it from the settlement's dossier.": C 9, the reader needs it to act (no buy button stands here).
+- 160, 161, 116, 163: no visitor reaches them (staff, or a build with no payment service).
+- 96: the passive keeps the subject (chairs) first, beside the count it stands in for.
+- 65, 67, 101, 121: names of things; the article is part of the name where the page names one bundle and one menu.
+- 207 "Forge another": the settlement is the page's subject; the object adds nothing.
+- 198 "Preparing PDF…": a wait that names its step; row 199's draft follows it on the ruling.
+- 82 "Record referral": the referral is recorded, not added to anything.
+- 98: a Founder's state is lost from this button; the Founder holds the chair and the Hall says so.
+- 13 caption "Plans": a table's own name for a screen reader, not a second line on the screen.
+HELD DRAFTS: the pen's word marks on rows 2, 74, 78, 120, 147, 149, 153, 169, 173, 177, 190, 192, 205 are carried
+to the chair's ruling of those rows, unbuilt.

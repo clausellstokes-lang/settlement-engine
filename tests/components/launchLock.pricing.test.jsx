@@ -107,12 +107,12 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     const cta = screen.getByRole('button', { name: /^Subscribe/ });
     expect(cta.disabled, 'a visitor can still start a subscription checkout before launch').toBe(true);
     expect(within(cta).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
-    // Nothing is in flight: the label is its own, not the checkout's "Redirecting".
-    expect(screen.queryByText(/Redirecting/i)).toBeNull();
-    // CONTROL: the navigate-only Wanderer CTA takes no money, so it is live under
-    // its exact label (no pill words in its name).
-    const wanderer = screen.getByRole('button', { name: /^Current plan$/ });
-    expect(wanderer.disabled).toBe(false);
+    // Nothing is in flight: the label is its own, not the checkout's "Opening checkout…".
+    expect(screen.queryByText(/Opening checkout/i)).toBeNull();
+    // CONTROL: the reader's own plan (Wanderer) takes no money, so it wears no pill: since the strict pass
+    // (unit B, row 27) it is a state, printed whole as its words and drawn as no control at all.
+    expect(screen.getByText(/^Current plan$/).tagName).toBe('P');
+    expect(screen.queryByRole('button', { name: /Current plan/ })).toBeNull();
   });
 
   test('every credit pack tile is disabled and wears the pill', () => {

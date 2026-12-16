@@ -90,8 +90,8 @@ describe('PricingPage — the anti-double-subscribe hydration gate (LD-6 item 2)
     const cta = screen.getByRole('button', { name: SUBSCRIBE });
     expect(cta.disabled, 'a tier-unknown visitor can still start a subscription checkout').toBe(true);
     // The label must NOT be swapped to the in-flight-checkout wording: nothing is
-    // redirecting, and a lying label is its own defect.
-    expect(screen.queryByText(/Redirecting/i)).toBeNull();
+    // opening checkout, and a lying label is its own defect.
+    expect(screen.queryByText(/Opening checkout/i)).toBeNull();
   });
 
   it('HYDRATING: "Manage subscription" is never shown to a reader not yet known to be paid', () => {
@@ -103,8 +103,10 @@ describe('PricingPage — the anti-double-subscribe hydration gate (LD-6 item 2)
     renderWithAuth({ tier: 'free', loading: true });
     // Wanderer's CTA only routes to the generator; blocking it would buy nothing
     // and cost a reader their first click.
-    const wanderer = screen.getByRole('button', { name: /^Current plan$/ });
-    expect(wanderer.disabled).toBe(false);
+    // Since the strict pass (unit B, row 27) a reader's own plan is a state, not a control: the gate has
+    // no button of Wanderer's to reach, and the state prints whole.
+    expect(screen.getByText(/^Current plan$/).tagName).toBe('P');
+    expect(screen.queryByRole('button', { name: /Current plan/ })).toBeNull();
   });
 
   it('HYDRATED + free: the Subscribe CTA is live (unchanged)', () => {

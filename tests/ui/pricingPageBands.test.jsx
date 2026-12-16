@@ -115,7 +115,7 @@ describe('PricingPage — the five-band drift contract', () => {
     const text = container.textContent;
     const months = getFounderBreakEvenMonths();
     expect(months).toBe(Math.ceil(TIERS.founder.priceCents / TIERS.cartographer.priceCents));
-    expect(text).toContain(tp('band2.charter.sustainability', { seats: 30 }));
+    expect(text).toContain(tp('band2.charter.capNote', { seats: 30 }));
     // ⛔ EACH FACT ONCE, INSIDE THE BAND. It stated the cap three times and the
     // invitation twice within five rendered lines, the counter's unavailable-count
     // fallback being a verbatim repeat of the lead's second clause. Scoped to the
@@ -125,7 +125,7 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(charter, 'the charter band did not render').toBeTruthy();
     expect(charter.textContent.match(/30 chairs/g) || [], 'the chair cap is stated more than once in the band').toHaveLength(1);
     expect(charter.textContent.match(/by invitation/g) || [], 'the invitation is stated more than once in the band').toHaveLength(1);
-    // anchored: the line above asserts this same rendered text CONTAINS the charter sustainability sentence, so the page is proven rendered
+    // anchored: the line above asserts this same rendered text CONTAINS the charter's cap note, so the page is proven rendered
     expect(text).not.toContain(`$${TIERS.founder.priceCents / 100}`);
     // The failure policy renders verbatim (the verified-refund promise).
     expect(text).toContain(tp('band3.taskMenu.failurePolicy'));
@@ -242,6 +242,11 @@ describe('PricingPage — the five-band drift contract', () => {
     cells.forEach((td, i) => {
       const plan = heads[i].id;
       expect(plan, 'each plan\'s head carries its name\'s id').toMatch(/^tier-.+-name$/);
+      // The reader's own plan prints its state in the button's place, and no control (the strict pass, unit B, row 27).
+      if (td.children[0].matches('p.pr-terms') && td.children[0].textContent === 'Current plan') {
+        expect(td.querySelectorAll('button, a, input, select').length, `${plan}: a state is no control`).toBe(0);
+        return;
+      }
       expect(td.children[0].tagName, `${plan}: the action cell holds the CTA`).toBe('BUTTON');
       expect(td.querySelectorAll('button, a, input, select').length, `${plan}: the button is alone in its cell`).toBe(1);
       [...td.children].slice(1).forEach((el) => {

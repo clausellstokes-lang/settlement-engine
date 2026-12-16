@@ -75,6 +75,8 @@ function Tick() {
  * `isConfigured`: this file's import of it is retired (packet MB-4).
  */
 function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
+  // A reader's own plan is a state, not a control (the strict pass, unit B, row 27: the readers' C1 and R2).
+  if (cta.kind === 'current') return <p className="pr-terms">{cta.label}</p>;
   // THE LAUNCH GATE (lib/launchGate.js), narrowed to the CHECKOUT action: only a 'purchase' CTA
   // (Cartographer's Subscribe) is closed until launch; 'manage', 'current' and 'navigate' stay live.
   const launchLocked = !purchasesOpen() && cta.kind === 'purchase';
@@ -89,7 +91,7 @@ function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
       style={{ minHeight: 44, ...(launchLocked ? { flexWrap: 'wrap' } : null) }}
       aria-disabled={notConfigured || undefined}
     >
-      {loading ? 'Redirecting…' : cta.label}
+      {loading ? 'Opening checkout…' : cta.label}
       {/* CURES LOOK 1, unit (5) (X-8 point 6 (5)): no pale box; the words on a line of their own under the label,
           small light letters on the purple. The launch skin is otherwise unchanged. */}
       {launchLocked && (
@@ -223,14 +225,14 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
 // The Founder Charter's section. ⛔ THIS SECTION SELLS NOTHING (DESIGN_FOUNDERS_HALL §1/§5, ODQ §118):
 // a chair is given, not sold; the CTA only navigates (PricingPage never hands it a 'purchase' cta).
 // `isPrimaryCta` is still ACCEPTED (callers pass it) and is explicitly unread (MB-4).
-export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _isPrimaryCta, onVisitHall }) {
+export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _isPrimaryCta }) {
   const seats = FOUNDER_SEAT_CAP;
   return (
     <section className="sg-block" aria-labelledby="founder-charter-name">
       <h3 id="founder-charter-name">{tp('band2.charter.name')}</h3>
       <div className="sg-prose">
         <p>{tp('band2.charter.lead', { seats })}</p>
-        <p>{tp('band2.charter.sustainability', { seats })} {tp('band2.charter.capNote', { seats })}</p>
+        <p>{tp('band2.charter.capNote', { seats })}</p>
         <p>
           {typeof founderSeatsRemaining === 'number'
             ? tp('band2.charter.chairsHeld', { held: seats - founderSeatsRemaining, seats })
@@ -238,11 +240,9 @@ export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _
         </p>
       </div>
       <p className="sg-actions pr-gap">
+        {/* One button to the Hall (the strict pass, unit B, row 99): a second to the same place went. */}
         <Button type="button" onClick={cta.onCta} variant="secondary" size="lg" style={{ minHeight: 44 }}>
           {cta.label}
-        </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={onVisitHall}>
-          Visit the Founders&rsquo; Hall &rarr;
         </Button>
       </p>
     </section>
@@ -256,7 +256,6 @@ export function SurveyorBand({ livePricing = null }) {
     <section className="sg-block" aria-labelledby="tier-surveyor-name">
       <hr className="sg-rule" />
       <h2 id="tier-surveyor-name">{tp('band2.surveyor.name')}</h2>
-      <p className="sg-label pr-ai">{tp('band2.surveyor.badge')}</p>
       <div className="sg-prose">
         <p>{tp('band2.surveyor.lead')}</p>
         <p>{tp('band2.surveyor.byok')}</p>

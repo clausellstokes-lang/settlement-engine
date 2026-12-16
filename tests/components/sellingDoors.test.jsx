@@ -66,7 +66,7 @@ describe('closedLines: the map follows the copy', () => {
     expect(Object.keys(CLOSED_LINES).filter((line) => !rendered.includes(line))).toEqual([]);
   });
   test('every rendered selling line that names a closed thing is keyed', () => {
-    const CLOSED = /advance time|war layer|pantheon|chronicle|custom content|living (simulation|regions)|run the region|region run/i;
+    const CLOSED = /advance time|war layer|wars that resolve|pantheon|chronicle|custom content|living (simulation|regions)|run the region|region run/i;
     expect(rendered.filter((line) => CLOSED.test(line) && !CLOSED_LINES[line])).toEqual([]);
   });
 });
@@ -82,12 +82,12 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
     expect(markedLines()).toEqual([
       'The self-ending war layer + the living pantheon',
     ]);
-    expect(screen.getByText('Import settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
+    expect(screen.getByText('Copy settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
     cleanup();
     render(<Plan simulationVariant />);
     expect(markedLines()).toEqual([
       'Generate a town in seconds, then run the region for years.',
-      'The self-ending war layer: sieges, coalitions, conquest',
+      'Wars that resolve themselves: sieges, coalitions, conquest',
       'The living pantheon: deities contest converts and rise',
       'A chronicle that writes itself',
     ]);
@@ -135,7 +135,7 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
   // CLOSED_FAQ_SENTENCES holds none (its mechanism kept for the next sentence that says a closed thing runs).
   const FILLED = (s) => s.replace('{freeSaves}', String(FREE_SAVE_LIMIT)).replace('{retentionMonths}', String(RETENTION_MONTHS));
   const TODAY = FILLED('When a subscription ends, every save is frozen, and you can reactivate up to {freeSaves} of them. The rest can be exported for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.');
-  const Q = 'What happens to my worlds if I cancel?';
+  const Q = 'What happens to my settlements if I cancel?';
   const answerOf = (q) => [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent === q)?.querySelector('p');
   /** Every other answer, as the copy fills it: the cure touches none of them. */
   const othersRead = () => {

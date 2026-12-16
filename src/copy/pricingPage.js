@@ -30,10 +30,9 @@ export const pricingPage = {
     // What the fee buys, as the code runs it (P10, 2026-12-06): a living realm is
     // caught up in the browser when it is opened again, by whole weeks; no server
     // advances a world (tests/copy/livingWorldClaim.test.js).
-    serviceLine: 'Set a realm to living, and when you come back after a week or a season the time has passed: wars resolved, prices moved, chronicles written.',
+    serviceLine: 'Set a realm to living. When you come back, time has passed: wars resolved, prices moved, chronicles written.',
     surveyor: {
-      name: 'Surveyor',
-      badge: 'AI',
+      name: 'Surveyor AI tasks',
       lead: 'The AI workshop, with Cartographer. Each task has its own price.',
       body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a set price. It proposes and never writes canon.',
       byok: 'Bring your own key: connect your own Anthropic key and the Surveyor’s tasks run on it, billed to you by Anthropic. Each task still costs its credits.',
@@ -57,9 +56,8 @@ export const pricingPage = {
       // states the cap and the invitation; the sustainability line makes its own
       // point; the fallback says what it is actually for, which is that the live
       // count could not be read.
-      name: 'The Founder Charter',
+      name: 'Founder chairs',
       lead: 'The paid Cartographer tier’s features, with no renewal. {seats} chairs, given by invitation.',
-      sustainability: 'The Hall is a place in the credits, not a revenue lane.',
       capNote: 'The chairs are not for sale.',
       chairsHeld: '{held} of {seats} chairs held.',
       chairsFallback: 'Chairs held are counted in the Hall.',
@@ -69,7 +67,7 @@ export const pricingPage = {
 
   // ── Band 3 — the one-time lane ────────────────────────────────────────────
   band3: {
-    heading: 'One-time purchases, no subscription required',
+    heading: 'One-time purchases',
     // The $2.99 bundle LEADS the lane (the mourned a-la-carte pattern).
     bundle: {
       name: 'The settlement bundle',
@@ -81,14 +79,14 @@ export const pricingPage = {
     packs: {
       heading: 'Credit packs',
       // The packs table's column heads (the sample's; `buy` for a screen reader only).
-      heads: { pack: 'Pack', each: 'Each', buy: 'Buy' },
+      heads: { pack: 'Pack', each: 'Per credit', buy: 'Buy' },
       note: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
     },
     taskMenu: {
       heading: 'The task menu',
       intro: 'Every AI task has a set price in credits, however many passes it takes.',
       // The task menu's column heads (the sample's): each task's credits and its dollar estimate in a cell of its own.
-      heads: { task: 'Task', credits: 'Credits', estimate: 'Estimate' },
+      heads: { task: 'Task', credits: 'Credits', estimate: 'Dollars' },
       // Task display names, keyed by the config's task keys (SURVEYOR_AI_COSTS
       // + the narrative schedule). Names only — costs interpolate from config.
       tasks: {
@@ -113,7 +111,7 @@ export const pricingPage = {
       // refundPolicy.ts): a failed task refunds automatically. Partial-success
       // nuance carried in the FAQ, not silently dropped.
       failurePolicy: 'A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you.',
-      workedHeading: 'What a month actually costs',
+      workedHeading: 'What a month costs',
       worked: [
         { persona: 'A weekly-table DM', formula: 'interpret ×4 + brief ×2', tasks: [['interpret', 4], ['brief', 2]] },
         { persona: 'A worldbuilder between campaigns', formula: 'constructSettlement ×2 + analysis ×4', tasks: [['constructSettlement', 2], ['analysis', 4]] },
@@ -124,14 +122,14 @@ export const pricingPage = {
 
   // ── Band 4 — the comparison table ─────────────────────────────────────────
   band4: {
-    heading: 'What each plan includes',
-    engineNote: 'Every tier runs the same simulator.',
+    heading: 'Plans',
+    engineNote: 'Every plan forges settlements the same way.',
     // The plan table's head: its first column's word; each plan's own head is the plan's name
     // (config/pricing.js), printed once. `action` heads the buttons' row for a screen reader only.
     columns: { feature: 'Capability', action: 'Action' },
     areas: {
       'world-generation': 'Settlements',
-      'simulation':       'Simulator',
+      'simulation':       'Realm',
       // The group key stays 'maps-exports' (the ladder's area id); only the WORDS move.
       // Its eight settlement-map rows left at §725/§726 and the export bundle is all
       // that remains, so a heading reading 'Maps & exports' would advertise a map the
@@ -141,20 +139,20 @@ export const pricingPage = {
       'ai':               'AI',
     },
     rows: {
-      'every-size':       'Every settlement size',
-      'saves':            'Library saves',
+      'every-size':       'Every size',
+      'saves':            'Saved settlements',
       'custom-content':   'Custom gods, guilds, and goods',
       'gallery-viewing':  'Gallery viewing',
       'same-engine':      'The full simulator',
-      'living-realm':     'The living Realm (advance time, neighbours)',
+      'living-realm':     'The living Realm (advance time, neighbors)',
       'map-chains':       'Map chains',
       'interiors':        'Building interiors',
-      'export-bundle':    'The settlement export bundle',
-      'surveyor-stages':  'The Surveyor AI stages',
+      'export-bundle':    'The settlement bundle',
+      'surveyor-stages':  'Surveyor AI tasks',
     },
     // The page's own row in the AI group (the sixteenth chair's third pass, order 11): NOT a ladder
     // row; its figure is config/pricing.js TIERS.cartographer.monthlyCredits.
-    narrativeCreditsRow: 'Narrative credits every month',
+    narrativeCreditsRow: 'Credits every month',
     // Under the subscribing plan's button: the Terms' own two halves (TermsPage, Cartographer subscription).
     billing: 'Billed monthly. Cancel at any time; access continues to the end of the period paid for.',
     included: 'Included',
@@ -174,7 +172,7 @@ export const pricingPage = {
     heading: 'Questions',
     items: [
       {
-        q: 'What happens to my worlds if I cancel?',
+        q: 'What happens to my settlements if I cancel?',
         // The honest data-longevity answer (migration 023's actual semantics):
         // over-cap saves get a retention window, not silent survival.
         a: 'When a subscription ends, every save is frozen, and you can reactivate up to {freeSaves} of them. The rest can be exported for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.',
