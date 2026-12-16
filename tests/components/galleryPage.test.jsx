@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
     reportGalleryDossier: vi.fn(),
     GALLERY_SORT_OPTIONS: [
       ['relevant', 'Most relevant'],
-      ['top_voted', 'Top voted'],
+      ['top_voted', 'Most liked'],
     ],
   },
   storeState: {
@@ -103,7 +103,7 @@ describe('GalleryPage', () => {
     // (SITE-PAGE GALLERY 11 unit (e), X-4 point 2 (j)): the card prints the up triangle and the figure; what it counts
     // is in its spoken name, unchanged.
     // the like's mark is the thumbs-up, drawn (CURES LOOK B 1, unit (32)): the figure alone is text
-    expect(screen.getByRole('button', { name: 'Upvote (4 votes)' }).textContent).toBe('4');
+    expect(screen.getByRole('button', { name: 'Like (4 likes)' }).textContent).toBe('4');
 
     fireEvent.click(screen.getByText('Bramblefen'));
     await waitFor(() => {
@@ -194,10 +194,10 @@ describe('GalleryPage', () => {
     render(<GalleryPage />);
 
     await screen.findByText('Bramblefen');
-    fireEvent.click(screen.getByTitle('Upvote'));
+    fireEvent.click(screen.getByTitle('Like'));
     await waitFor(() => {
       expect(mocks.galleryApi.toggleGalleryVote).toHaveBeenCalledWith('settlement-1');
-      expect(screen.getByTitle('Remove upvote')).toBeTruthy();
+      expect(screen.getByTitle('Remove like')).toBeTruthy();
     });
   });
 

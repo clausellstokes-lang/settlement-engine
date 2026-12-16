@@ -102,7 +102,7 @@ const NO_BOX = {
  */
 function ListVoteButton({ count = 0, voted = false, disabled = false, onClick }) {
   const votes = Math.max(0, Number(count) || 0);
-  const label = voted ? 'Remove upvote' : 'Upvote';
+  const label = voted ? 'Remove like' : 'Like';
   return (
     <Button
       type="button"

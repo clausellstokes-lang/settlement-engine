@@ -273,6 +273,37 @@ in the band above the paper and down both sides; the phone as (d) left it. SEEN 
 paper should dissolve. When the fifth merge's sha comes: merge it, measure again, and keep ONE expression if `--sf-page-room`
 reaches this page (this page adds none of its own).
 
+## THE CHAIR'S MESSAGE OF 05:22 UTC ON 2026-12-16: the merge of the listing's mark, then (44) and (45)
+
+- MERGED: `lane/cures-look-b-2026-12-16` at `09f4667ae5ee3210599b6e21025d4be7cb5388b8` (a merge). One meeting, in
+  `organic/dossierRail.css`, where each side only added rules at the file's end: both kept, this lane's then that lane's. This
+  lane's cases green on the merged tree (43 of 43: the guarantee, the switch, the box's guard).
+- (44) "LIKE" FOR THE VOTE, BUILT. Words, old beside new (keys, function names, data fields and server calls unchanged; nothing
+  under `supabase/` or `tests/security/`):
+
+| where | old | new |
+|---|---|---|
+| the visitor page's Actions line (`GalleryDetail.jsx`) | "Vote" | "Like" |
+| spoken names: the Actions line, each comment's up vote, the listing's mark (`GalleryListCard.jsx`), `VoteButton.jsx` | "Upvote", "Remove upvote", "Sign in to vote" | "Like", "Remove like", "Sign in to like" |
+| the count's words (`galleryUtils.js` `voteCountLabel`) | "1 vote", "N votes" | "1 like", "N likes" |
+| the landing's count (`copy/landing.js`, key `votes` in place) | "{n} votes" | "{n} likes" |
+| the sort's label (`lib/gallery.js`, key `top_voted` kept) | "Top voted" | "Most liked" |
+| `errors.signInToVote` (`copy/en.js`) and `useGalleryPageState.js`'s same line | "Sign in to vote on public settlements." | "Sign in to like public settlements." |
+| `errors.voteSaveFail`, `useGalleryPageState.js`, `GalleryComments.jsx` (two) | "Vote could not be saved." | "Your like could not be saved." |
+| `lib/gallery.js`'s vote error | "Vote failed" | "Your like could not be saved." |
+
+  PINS MOVED WITH THEIR WORDS, old beside new: `tests/components/galleryPage.test.jsx` (the sort's mock "Top voted" to "Most
+  liked"; "Upvote (4 votes)" to "Like (4 likes)"; titles "Upvote", "Remove upvote" to "Like", "Remove like");
+  `tests/components/gallery/galleryHubPage.test.jsx` (/upvote/i to /^like/i; the sign-in line); `tests/design/galleryCardVote.test.jsx`
+  ("Upvote (14 votes)", "Upvote", "Remove upvote (1 vote)", "Remove upvote" to "Like (14 likes)", "Like", "Remove like (1 like)",
+  "Remove like"); `tests/design/galleryListGuards.test.jsx` (the spoken-name pattern); `tests/design/galleryCountWords.test.jsx`
+  ("1 votes", "1 vote", "0 votes", /Upvote/ to "1 likes", "1 like", "0 likes", /^Like/); `tests/design/galleryCardCountWord.test.jsx`
+  ("Upvote (1 vote)" to "Like (1 like)"); `tests/ui/galleryVisitorGuarantee.test.jsx` ("Vote" to "Like" in four places).
+  TO FIX AFTERWARDS, red on the merged tree BEFORE (44) as well, not this lane's: `tests/design/galleryListGuards.test.jsx` (15:
+  "frame ... today's ground, field for field") and `tests/ui/homeLanding.test.jsx` (1: "desk: the closer's tier cards ...").
+  `galleryPage.test.jsx` (2) and `galleryCountWords.test.jsx` (1) stay on this lane's list as before (the old card's controls).
+- (45) THE GALLERY'S FACE WITHOUT "Forge your own": NOT STARTED.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE

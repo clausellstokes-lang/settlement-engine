@@ -194,11 +194,11 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     setVoteBusy(commentId);
     try {
       const { data, error: vErr } = await supabase.rpc('toggle_gallery_comment_vote', { target_comment_id: commentId });
-      if (vErr) throw new Error(vErr.message || 'Vote could not be saved.');
+      if (vErr) throw new Error(vErr.message || 'Your like could not be saved.');
       const row = Array.isArray(data) ? data[0] : data;
       setVotes(v => ({ ...v, [commentId]: { count: Number(row?.vote_count) || 0, voted: !!row?.voted } }));
     } catch (err) {
-      setError(err?.message || 'Vote could not be saved.');
+      setError(err?.message || 'Your like could not be saved.');
     } finally {
       setVoteBusy(null);
     }
@@ -206,7 +206,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
   const voteOf = (comment) => {
     if (!GALLERY_COMMENT_VOTES_ON) return null;
     const v = votes[comment.id] || { count: 0, voted: false };
-    const name = auth?.user ? (v.voted ? 'Remove upvote' : 'Upvote') : 'Sign in to vote';
+    const name = auth?.user ? (v.voted ? 'Remove like' : 'Like') : 'Sign in to like';
     return (
       <span className={v.voted ? 'gv-comment__vote gv-comment__vote--on' : 'gv-comment__vote'}>
         <ActionLine words={<InkMark kind="thumb" />} state={String(v.count)} aria-pressed={v.voted}

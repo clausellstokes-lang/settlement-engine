@@ -104,8 +104,8 @@ describe('GalleryHubPage', () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [TILE], total: 1, hasMore: false });
     render(<GalleryHubPage routeHub={{ facet: 'tier', value: 'town' }} />);
     await screen.findByText('Thornwick');
-    fireEvent.click(screen.getByRole('button', { name: /upvote/i }));
-    expect(await screen.findByText('Sign in to vote on public settlements.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /^like/i }));
+    expect(await screen.findByText('Sign in to like public settlements.')).toBeTruthy();
     expect(mocks.galleryApi.toggleGalleryVote).not.toHaveBeenCalled();
   });
 

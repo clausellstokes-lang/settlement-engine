@@ -260,7 +260,7 @@ export const landing = {
     // gallery is still one click from this very section: every real published row
     // in the strip carries its own 'Open' button (commons.open, below).
     open: 'Open',
-    votes: '{n} votes',
+    votes: '{n} likes',
     // ⛔ THE DECORATIVE CARDS ARE DELETED (2026-09-18, owner order "impliment every
     // fix"). Six invented towns with invented authors — a 'City' of 412 people among
     // them — backfilled every unfilled slot, each labelled ' (placeholder)' beside its

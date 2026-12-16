@@ -1124,8 +1124,8 @@ export const en = Object.freeze({
     // their components so the ratchet keeps shrinking toward zero.
     reportSendFail: 'Report could not be sent.',
     galleryLoadFail: 'The gallery could not be loaded.',
-    signInToVote:   'Sign in to vote on public settlements.',
-    voteSaveFail:   'Vote could not be saved.',
+    signInToVote:   'Sign in to like public settlements.',
+    voteSaveFail:   'Your like could not be saved.',
     pdfExportFail:  'PDF export failed: {detail}',
     // T3 (error-copy burn-down): the last raw component error literals routed
     // through the register so every failure speaks in one voice and the i18n

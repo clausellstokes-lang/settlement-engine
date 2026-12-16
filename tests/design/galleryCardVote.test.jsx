@@ -65,13 +65,13 @@ describe('what the control was, it still is (the values on the parent)', () => {
 
   it('its spoken names and its title', () => {
     let { container } = card({ netVotes: 14 });
-    expect(vote(container).getAttribute('aria-label')).toBe('Upvote (14 votes)');
-    expect(vote(container).getAttribute('title')).toBe('Upvote');
+    expect(vote(container).getAttribute('aria-label')).toBe('Like (14 likes)');
+    expect(vote(container).getAttribute('title')).toBe('Like');
     expect(vote(container).getAttribute('aria-pressed')).toBe('false');
     cleanup();
     ({ container } = card({ netVotes: 1, voted: true }));
-    expect(vote(container).getAttribute('aria-label')).toBe('Remove upvote (1 vote)');
-    expect(vote(container).getAttribute('title')).toBe('Remove upvote');
+    expect(vote(container).getAttribute('aria-label')).toBe('Remove like (1 like)');
+    expect(vote(container).getAttribute('title')).toBe('Remove like');
   });
 
   it('its handler, its disabled state and its touch height', () => {

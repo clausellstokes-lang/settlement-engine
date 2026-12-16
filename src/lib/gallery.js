@@ -33,7 +33,7 @@ export const GALLERY_SORT_OPTIONS = Object.freeze([
   // worlds with the most lived simulation first; un-stamped shares fall back
   // to relevance order (server-side nulls-last).
   ['most_alive', 'Most alive'],
-  ['top_voted', 'Top voted'],
+  ['top_voted', 'Most liked'],
   ['most_viewed', 'Most viewed'],
   ['most_commented', 'Most discussed'],
   ['newest', 'Newest'],
@@ -587,7 +587,7 @@ export async function fetchMoreByCreator(slug, limit = 6) {
 export async function toggleGalleryVote(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { data, error } = await supabase.rpc('toggle_gallery_vote', { target_settlement_id: settlementId });
-  if (error) throw new Error(error.message || 'Vote failed');
+  if (error) throw new Error(error.message || 'Your like could not be saved.');
   try { track(EVENTS.GALLERY_ENGAGEMENT, { action: 'vote' }); } catch { /* never affects vote */ }
   const row = Array.isArray(data) ? data[0] : data;
   return { netVotes: Math.max(0, Number(row?.net_votes) || 0), voted: !!row?.voted };
