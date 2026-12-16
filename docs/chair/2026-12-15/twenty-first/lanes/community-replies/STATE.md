@@ -33,6 +33,12 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
   cases were tightened). 221's sha256 `b09a3c76428ad6c337f0036b6ec0135a1badff7ea6cdb1bf03d476698b0ba874` equal after every
   plant. 221 now also stands on 218 (the likes). Words for R2, drafted, held to
   the chair's ruling: "Top", "Newest", "Pinned", "Pin", "Unpin", "Show more comments", "Show more replies".
+- R1b CHANGED by the owner's word of about 09:34 UTC ("The maker can pin any comments their document:"), the chair's message
+  of 09:35 UTC: the maker pins ANY live comment or reply shown on their settlement, one at a time across both; a pinned reply
+  comes first in both orders headed by the name it answers as the page shows it ("A DM" where it shows none) and keeps its
+  place in its thread. IN WORK: its cases pushed RED first (5 red: the pinned reply, its "A DM" head, one pin across both, a
+  hidden or removed pinned reply never shown pinned, the reader's new column); the build follows. Draft word for R2, held:
+  "Reply to {name}" above a pinned reply.
 - R2, THE PAGE HALF: NOT BEGUN. It waits on GALLERY VISITOR 1's Community tab: the chair sends the commit to merge by
   message. Its visible lines are drafted and sent to the chair BEFORE they are built.
 

@@ -697,7 +697,7 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
     });
   });
 
-  describe('R1b THE PIN: the maker pins one live top-level comment of their settlement, shown first in both orders', () => {
+  describe('R1b THE PIN: the maker pins one live comment or reply of their settlement, shown first in both orders', () => {
     it('the pinned comment comes first in both orders, once, marked', async () => {
       const [c1, c2, c3] = await seedTops(3);
       await like(c3, 2);
@@ -732,16 +732,72 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
       expect((await one(`select count(*)::int as n from public.gallery_comments where pinned_at is not null`)).n).toBe(0);
     });
 
-    it('a reply is refused; a hidden or removed comment is refused', async () => {
+    it('a reply pinned (the owner\'s word of about 09:34 UTC): first in both orders, headed by the name it answers, still in its thread', async () => {
+      const [c1, c2] = await seedTops(2);
+      await like(c2, 3);
+      const r1 = await reply(ANN, c1, 'a reply to Ben');
+      await pin(MAKER, r1);
+      for (const order of ['top', 'newest']) {
+        const rows = await page(order);
+        expect(rows[0]).toMatchObject({ id: r1, is_pinned: true, reply_to_id: c1, answering_label: 'BenOfTheHill' });
+        const inThread = rows.slice(1);
+        expect(inThread.filter((x) => x.id === r1)).toEqual([expect.objectContaining({ id: r1, is_pinned: false, answering_label: null })]);
+        const c1At = inThread.findIndex((x) => x.id === c1);
+        expect(inThread[c1At + 1].id).toBe(r1);
+        expect(rows.filter((x) => x.is_pinned)).toHaveLength(1);
+      }
+    });
+
+    it('a pinned reply is headed "A DM" where the page shows no name for the one it answers, and so under a tombstone', async () => {
+      const [c1] = await seedTops(1, TOWN, NONAME);
+      const r1 = await reply(ANN, c1, 'to the nameless');
+      await pin(MAKER, r1);
+      expect((await page('top'))[0]).toMatchObject({ id: r1, answering_label: 'A DM' });
+      const [c2] = await seedTops(1);
+      const r2 = await reply(ANN, c2, 'to a comment soon hidden');
+      await pin(MAKER, r2);
+      await hide(c2);
+      expect((await page('top'))[0]).toMatchObject({ id: r2, is_pinned: true, answering_label: 'A DM' });
+      expect(JSON.stringify(await page('top'))).not.toContain('BenOfTheHill');
+    });
+
+    it('one pin at a time across comments and replies together', async () => {
+      const [c1, c2] = await seedTops(2);
+      const r1 = await reply(ANN, c1, 'a reply');
+      await pin(MAKER, c2);
+      await pin(MAKER, r1);
+      expect((await q(`select id from public.gallery_comments where pinned_at is not null`)).rows.map((x) => x.id)).toEqual([r1]);
+      await pin(MAKER, c1);
+      expect((await q(`select id from public.gallery_comments where pinned_at is not null`)).rows.map((x) => x.id)).toEqual([c1]);
+      expect((await page('newest')).filter((x) => x.is_pinned).map((x) => x.id)).toEqual([c1]);
+    });
+
+    it('a hidden or removed comment or reply is refused, and a reply under a removed comment', async () => {
       const [c1, c2, c3] = await seedTops(3);
-      const r = await reply(ANN, c1, 'a reply');
-      await expect(pin(MAKER, r)).rejects.toThrow();
+      const r1 = await reply(ANN, c1, 'a reply');
+      const r2 = await reply(BEN, r1, 'under it');
       await hide(c2);
       await expect(pin(MAKER, c2)).rejects.toThrow();
       await q(`update public.gallery_comments set deleted_at = now() where id = '${c3}'`);
       await expect(pin(MAKER, c3)).rejects.toThrow();
+      await remove(ANN, r1);
+      await expect(pin(MAKER, r1)).rejects.toThrow();
+      await expect(pin(MAKER, r2)).rejects.toThrow();
       await pin(MAKER, c1); // the positive control: the live top comment pins
       expect((await q(`select id from public.gallery_comments where pinned_at is not null`)).rows.map((x) => x.id)).toEqual([c1]);
+    });
+
+    it('a pinned reply that is hidden, or whose comment is removed, is never shown pinned', async () => {
+      const [c1, c2] = await seedTops(2);
+      const r1 = await reply(ANN, c1, 'a reply');
+      await pin(MAKER, r1);
+      await hide(r1);
+      expect((await page('top')).filter((x) => x.is_pinned)).toEqual([]);
+      await q(`select public.set_gallery_comment_hidden('${r1}', false, null, null)`);
+      expect((await page('top'))[0]).toMatchObject({ id: r1, is_pinned: true });
+      await remove(BEN, c1);
+      expect((await page('top')).filter((x) => x.is_pinned)).toEqual([]);
+      expect(c2).toBeTruthy();
     });
 
     it('one pin at a time: pinning another moves the pin', async () => {
@@ -861,7 +917,7 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
     it('a comment\'s list keeps its columns of today beside the new ones', async () => {
       await comment(ANN, 'A fine town.');
       const [x] = await list();
-      expect(Object.keys(x).sort()).toEqual(['author_label', 'body', 'can_delete', 'created_at', 'id', 'is_maker', 'is_pinned',
+      expect(Object.keys(x).sort()).toEqual(['answering_label', 'author_label', 'body', 'can_delete', 'created_at', 'id', 'is_maker', 'is_pinned',
         'like_count', 'moderated', 'reply_count', 'reply_to_id', 'thread_id', 'updated_at'].sort());
     });
   });
