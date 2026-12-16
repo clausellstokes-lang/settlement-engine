@@ -242,7 +242,14 @@ goes back to 0). The fourth merge takes this lane at `eccc917a` with V4 in it; t
   is 44 px tall by its padding. The comment's up vote (behind its switch, off) keeps its own foot line. CHOICES MADE, FOR STRIKING:
   23. the comment's own words raised from 12 px to 14 px, the floor for pressed words, so the press beside them is never larger
   (the order's "never larger than the comment's own words"); 24. at a phone the press's height by equal padding above and below.
-- (41) THE SIX REACTIONS: NOT STARTED.
+- (40) PUSHED at `f81005b6e9f8a0ff232cedd35680a2a7df1fdee4`.
+- (41) THE SIX REACTIONS: BUILT (`gallery/GalleryReactionChips.jsx`, the interactive row alone; the cards' digest untouched).
+  At rest each wears the kit's WASH blot, a given reaction the black CHOSEN blot, by the inks `Button` names for them
+  (`--oc-btn-blotwash` / `--oc-btn-blotwashink`, `--oc-btn-blotchosen` / `--oc-btn-blotchosenink`), drawn by the blot sheet's
+  own class `sf-blot`; no green `success` ink. The count beside the label in the blot's own words' ink: 5.21 to 1 on the wash,
+  far above on the black. The words at 14 px at the desk and the phone; the row's wrap and gap unchanged; the press, its spoken
+  name, its pressed state and the signed-out path through the hook unchanged. CHOICES MADE, FOR STRIKING: 25. the count in the
+  words' own ink (was the page's gold); 26. the words at 14 px (were the button's small size, 11 px at the desk).
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
