@@ -1,4 +1,4 @@
-# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 19:03 UTC on 2026-12-16)
+# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 22:12 UTC on 2026-12-16)
 
 The next chair starts from this file if this session ends before the work does. Nothing below is a coding assignment
 by itself; the next chair rules on each step.
@@ -21,10 +21,10 @@ by itself; the next chair rules on each step.
    skin's buttons are blots too; THE TWO VOICES STAND (the header and the paintings are not toned down, the sheets not
    stripped further); the Gallery's first screen draws its listings as Create's Founding Worlds entries are drawn,
    with no boxes.
-6. WHERE THE WORK STANDS IS X-21, READ WITH X-20, X-19, X-18, X-17, X-16, X-15, X-14, X-13, X-12, X-11, X-10, X-9, X-8
-   AND X-7. X-7's points 2 (c) to (i) are THE FAST TRACK, the owner's word of 22:34 UTC on 2026-12-15 for look-only
-   work: it binds the next chair and every builder; words are not on it, and each word build is read whole before it
-   joins. THE JOIN: THE ONE MERGE at `485cf28e978ad089b517fd3aa19ac9a6a4096063` (X-8), THE SECOND MERGE at
+6. WHERE THE WORK STANDS IS X-22, READ WITH X-21, X-20, X-19, X-18, X-17, X-16, X-15, X-14, X-13, X-12, X-11, X-10,
+   X-9, X-8 AND X-7. X-7's points 2 (c) to (i) are THE FAST TRACK, the owner's word of 22:34 UTC on 2026-12-15 for
+   look-only work: it binds the next chair and every builder; words are not on it, and each word build is read whole
+   before it joins. THE JOIN: THE ONE MERGE at `485cf28e978ad089b517fd3aa19ac9a6a4096063` (X-8), THE SECOND MERGE at
    `bb487ca572c72aee94e1f5663254fab17a45013c` (X-9 point 3), THE THIRD MERGE at
    `eafdbfab9d96666a04d208396e4716a8e28afa3b` (X-10 point 3), THE FOURTH MERGE at
    `495d06e12fc2e5ebfe31d9e8d95f475a71c91dfd` (X-12 point 2 (a)), THE FIFTH MERGE at
@@ -35,12 +35,13 @@ by itself; the next chair rules on each step.
    `6dcff43aab6f363d059e4f1f43eeda53231f1f86` (X-18 point 5); THE TENTH MERGE at
    `bee38c692d10f8d1583fa44f755318dc8404be5c` (X-21 point 3); THE ELEVENTH MERGE at
    `1e090c0838853ba19d1c1e0cea9e343f9937f1d6` (X-21 point 5); THE TWELFTH MERGE ordered at 19:01 UTC on 2026-12-16
-   (X-21 point 8). FIRST read `lane/fifth-join-2026-12-13` by name: a tip whose history holds
-   `a5a35c3b69fd9ce604acbaf7ee08d9265f5aac74` and `104b649c6a3c40e3e6e424bad7ba2de7b7b52dd6` is the eighth merge or
-   later; one that holds `828f1782537257e76503406fe31445884ffd9e7e` without them is the seventh. Send each newly
-   pushed merge's sha to every builder working. X-21's point 6 is the table of tips, its points 2 and 3 what the chair
-   ordered, read and accepted, its point 8 what is owed, in order. Each lane's STATE holds its RESUME PLAN at its
-   foot.
+   (X-21 point 8; its state at the stop is X-22 point 3). FIRST read `lane/fifth-join-2026-12-13` by name: a tip whose
+   history holds `a5a35c3b69fd9ce604acbaf7ee08d9265f5aac74` and `104b649c6a3c40e3e6e424bad7ba2de7b7b52dd6` is the
+   eighth merge or later; one that holds `828f1782537257e76503406fe31445884ffd9e7e` without them is the seventh. Send
+   each newly pushed merge's sha to every builder working. X-21's point 6 is the table of tips, its points 2 and 3
+   what the chair ordered, read and accepted, its point 8 what is owed, in order. Each lane's STATE holds its RESUME
+   PLAN at its foot. EDIT MODE (X-22 points 1 and 2) supersedes SHARE MODEL 3's brief: one security-class builder,
+   after the owner sees the phone drawing.
 7. BEFORE A BUILDER BUILDS A NEW FORM THE OWNER SEES ITS DRAWING. BUILT SINCE X-7, each from its drawing: the link's
    sign; the prices' table in two columns; the Library's sheet; the visitor's page of a Gallery settlement with its
    comments on the paper and their up vote behind a switch that ships off; the Account's look; Create's two kinds of
@@ -72,7 +73,8 @@ by itself; the next chair rules on each step.
    pages centred (point 1 (p) and (s)); the bookmark's Actions that cannot be used yet hidden until they can (point 1
    (l)). HIS WORD, NOT YET BUILT, DRAWING FIRST: the share settings' veil in place, open and closed eyes on the real
    settlement page and one "Hide secrets" switch with no count (point 1 (g) to (j)), by its own builder after the
-   share settings' look. He strikes by number; what he does not strike is built.
+   share settings' look. He strikes by number; what he does not strike is built. DRAWN AT DESK AND SENT: EDIT MODE and
+   the Community tab's Sharing (X-22 point 2 (e)); its phone drawing comes first.
 8. THE CHAIR READS FIRST ONLY A SECURITY-CLASS LANE AND ANY LINE THAT OPENS THE SHARE PANEL (X-7 point 2 (e)); every
    other look-only tip is named to the joiner unread and read afterwards. ONE security run on each merged tree before
    its push stands (X-7 point 2 (h)). THE JOINED TREE CARRIES ITS REDS BY NAME UNDER 'TO FIX AFTERWARDS' (X-7 point 9

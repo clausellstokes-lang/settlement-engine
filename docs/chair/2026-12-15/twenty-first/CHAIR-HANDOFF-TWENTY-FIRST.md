@@ -4210,3 +4210,228 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     builder, drawing first (point 1 (g) to (j)). (5) ONE builder for the list TO FIX AFTERWARDS, each red by name,
     none loosened, no ceiling raised. (6) His list of eight (N-145) in his priority order, then his own steps, PR 75
     last.
+
+- **X-22 EDIT MODE: THE OWNER'S RETHINK OF SHARING, TAKEN AND DRAWN; THE TWELFTH MERGE ACCEPTED; THE STOP (written
+  22:12 UTC on 2026-12-16).**
+  - 1. HIS WORDS SINCE X-21 (his last before them, about 18:42 UTC, is X-21's), letter for letter:
+    - 19:42 UTC: "so let's rethink the share button and share page. Let's change Description of the Community Tab to
+      Share Configurations another appropriate name. So here is basically where we retain the description, summary
+      etc., but now we also add in all of the other configuration elements of the share screen here to. keeping it
+      part of the dossier." / "We remove the share button, and now i will add and change a rule, we are bringing in
+      Edit to free users. But only of two kinds. Users can click the outline of a quill (it would be next to the eye).
+      In this regard, users can directly edit dossiers' language to their liking. Edit mode also includes selecting
+      which things to hide from the dossier." / "The quill will have to be clicked on to allow writing in that section
+      only one quill can be opened at a time. The quill of what is edited persists after saving or leaving edit mode.
+      It is to be said that leaving edit mode happens by changing to a differnt page or by clicking the Edit link in
+      the bookmark again. anything done in edit mode is instnatly saved on the DM's view. But it only shows on the
+      shared public or private link by pressing and update button." / "What are your thoughts?"
+    - About 19:48 UTC, two messages, each quoting the chair's answer: "No: Keep a Share line in the bookmark. I'd keep
+      one "Share" line that jumps to Sharing. It's a shortcut, not a second panel. Sharing is how towns reach the
+      Gallery, and the last sub tab of the last tab is easy to miss. Strike this and it goes." / "to this: no
+      everything is editable. but editing a dossier this way makes it ineligable for simulator work but teh simulator
+      isn't built yet so we are not going to bring this to attention yet. But this was always one future feature /
+      alternative:" (the chair's words on a words-only quill) "To this, only in the sharing tab:" (the chair's words
+      on the Update press)
+    - About 19:49 UTC, quoting the chair's word on pricing: "this is free everything else is still paid, because they
+      will be paying for the simulator, the ability to import, custom content, the mapmaker, etc etc."
+    - About 19:53 UTC: "Hide Secrets is stil lpart of the share tab"
+    - About 20:08 UTC: "remove the store original setting options. once they click that it is free form from that
+      moment on"
+    - About 20:09 UTC, with the drawing of Sharing: "also can we get a better quill image, it just looks like a
+      feather and i'm not sure it would be recognized easily enough." / "next:" / "the public link should be side by
+      side the private link option and the faded black area is to close to the black text underneath it"
+    - About 20:11 UTC: "hide secrets should be a Yes or No black Button option side by side" / "and hide the import
+      option both in share and in the gallery views because that is for launch and not available yet."
+    - About 20:17 UTC: "the Update Share Page at the Bottom should first just be "Share" and turn into update or have
+      a remove option right next to it. Next, URLs for the links which under the Public and private link options, it
+      should give the URL. Its the public URL that is open if on public, then it would swap to the Private URL (which
+      is different to the public) if private is chosen. with a double box next to the URL for quick copying. The pages
+      become accessible mutually exclusive to each other."
+    - About 20:19 UTC: "the quill doesn't need the drop down arrow. but it should turn into a black button when
+      selected on what to allow to be editable."
+    - About 20:20 UTC, four messages: "Public should be default chosen when entering into the sharing subtab." / "Oh
+      the sections aren't collapsable anymore" / "and I want the options to be "Public / Private " you can refine the
+      spacing but i want them closer together" / "No need to make anything Canon before sharing the dossier now." /
+      "for right now."
+    - About 20:22 UTC: "hide secrets should have a short description [the maker] style"
+    - About 20:26 UTC: "regarding bold italic, etc. replace them with their icons"
+    - About 20:27 UTC: "above public and private should be a "who can see this" or whatever is more appropraite"
+    - About 20:28 UTC: "and when clicking those edit icon, short ink blob of course"
+    - About 20:29 and 20:30 UTC: "so in the dossier in the edit mode, they should be able to edit alost any card's
+      text" / with his picture of a town's Overview: "because in this image, for the top card, i can't see an edit
+      mode:"
+    - 20:47 UTC: "so what do you think about the share page now?"
+    - About 20:52 UTC: "Hide all secrets"
+    - About 20:53 UTC: "the description below shoudl include an 'all' or an 'every'"
+    - About 20:56 UTC: "in the user view, no need to show more from the maker. that is for the gallery view"
+    - About 20:58 UTC: "when editting anything in the dossier, give them access to all of the edit options (same as we
+      have for the description in share) but limit the fonts only to what we would use in teh dossier and teh sizes as
+      well to what's appropriate"
+    - About 21:09 UTC: "and colors"
+    - About 21:14 UTC, with a picture of the drawing: "in this image the bold blotch is to close to the italicize so
+      make surey they are all appropriately spaced. just a little bit more"
+    - About 21:21 UTC: "the one thing i don't like is that the dropdown for the font, body and color creates straight
+      lined boxes which break the immersion. lets just brainstorm alternatives to keep those boxes out of the way. if
+      this is the best solution i'll deal but what are your htoughts?"
+    - About 21:24 UTC: "last thing, when exiting edit mode, the eye and the quill should be to the immediate write of
+      teh text rather than all the way to the right side of the document. what do you think about that?"
+    - About 21:26 UTC: "can we make the edit line smaller so that on desktop its all on one line? what are your
+      thoughts?"
+    - About 21:33 UTC: "so with this, i think i'm mostly done with teh design aspects of everything. what do you think
+      of the website holistically as designed now?"
+    - About 21:35 UTC: "where are we at in terms of joins?"
+    - About 21:40 UTC: "so with all of this, how runnable would a generate settlement be and how do you expect a DM
+      would use the website based on product and design?"
+    - About 22:10 UTC: "we are at [a level of the week's allowance, kept privately]"
+  - 2. WHAT THE CHAIR DID WITH THEM:
+    - (a) About 19:44: answered his rethink yes, with five changes, each his to strike: the sub tab named "Sharing"
+      (readers still see "Description" there); Community on the maker's own page from the first save; one "Share" line
+      kept in the bookmark; the quill limited to words, with "Restore original"; "Update shared page" in the bookmark
+      when changes are unpublished, and in Sharing. The crux named to him: pricing.
+    - (b) About 19:49, his corrections TAKEN: NO Share line in the bookmark (Sharing is reached through Community; the
+      bookmark's "Edit share" line of his 09:09 order goes with it). EVERYTHING IS EDITABLE, names, numbers and ties
+      included; nothing about the simulator is shown or said; the save quietly records which sections were edited;
+      "Restore original" on each edited section kept by the chair, then STRUCK by him (point 2 (g)). "Update shared
+      page" ONLY in Sharing; the Live/Snapshot switch retires, and the line he reserved on the private link comes to
+      him old beside new.
+    - (c) About 19:49, CONFIRMED: Edit mode (the quill, the eyes, "Hide secrets") is free; everything else stays paid.
+      Pricing's rows on editing change with it: a promise about money, its exact words to him.
+    - (d) About 19:53: "Hide secrets" stays in Sharing.
+    - (e) 19:58: EDIT MODE DRAWN AT DESK and sent to him (a drawing, not a build, on the eleventh merge's local copy):
+      the eye and the quill at the right end of each heading; the quill as an ink outline, a black blot while writing,
+      gold once edited (the "Restore original" it showed is struck, point 2 (g)); the writing field as an underline;
+      eyes on tabs (none on Notes or Community); the bookmark's "Edit" line as the black blot while on; the Community
+      tab's Sharing with the share settings in one column and the gold "Update shared page" last. With it, three of
+      his reserved lines old beside new (the private link's line; Pricing's note on first marking a town Canon; the
+      import hint). The phone drawing is the next chair's, before any build.
+    - (f) SHARE MODEL 3's brief is SUPERSEDED: one EDIT MODE builder, security class, seated by the next chair after
+      the owner sees the phone drawing. The Guide's sharing entry waits for it.
+    - (g) About 20:08: "Restore original" STRUCK. Once the quill is pressed, that section is free form from then on;
+      the original words are not kept; the save keeps only the mark of which sections were edited.
+    - (h) About 20:13: REDRAWN and sent: the quill as a nib over the line it writes (a custom outline mark; the bare
+      feather read as a feather), Public and Private link side by side with room under the black blot, "Hide secrets"
+      as Yes / No side by side, and IMPORT HIDDEN UNTIL LAUNCH, in Sharing and on a Gallery settlement's page (a
+      change to the visitor's page, so the next chair builds it with Edit mode and reads it whole before it joins).
+    - (i) About 20:25 and 20:32: REDRAWN AND SENT with these words: the bottom press reads "Share" until the first
+      share, then "Update shared page" with "Stop sharing" (the panel's existing word) beside it; a label "Who can see
+      this" (his words) over "Public" and "Private", close together; Public chosen when Sharing opens on a town never
+      shared (today the panel starts with no choice), a shared town opening on its current way; only the chosen one's
+      hint under them (its words unchanged); then the chosen link's address with a copy mark, the public address on
+      Public and the private link's different address on Private, none before the first share, the two never open at
+      once (as ruled at 09:09). NO CANON BEFORE SHARING, FOR NOW (his word): a public share no longer waits for the
+      town to be marked Canon, and the line "Mark Canon before sharing the dossier publicly." goes; the check stays in
+      the code, unused, so it can return; a private link never needed it. The Description's formatting buttons show
+      their icons (that toolbar alone; the shared icon button prints its word outside the Realm map since 4bf8a5df44),
+      each keeping its word as its name and tooltip, a pressed one on a short black blot. In Edit mode the sections'
+      fold marks hide; the heading still folds its section, and a press on the quill or an eye never folds it; the
+      pressed quill is the black blot. ALMOST ANY CARD'S TEXT IS EDITABLE: every card with words gets its own quill
+      beside its eye, lined up with the sections' tools, the top card (name, facts, culture, the line in quotes)
+      included. Two choices his to strike: (a) no eye on the top card (a town's name and facts always show); (b) no
+      quill on score bars, charts or the map, and where a changed word sits beside a bar, that row's bar hides, so the
+      page never contradicts itself.
+    - (j) About 20:25: a description for "Hide secrets", A HELD LINE (it says what a share leaves out), shown to him
+      for his approval: "Keeps secrets off the shared page. To show one, open its eye." It ships only when the build
+      makes it true (a closed eye is never sent), checked in the builder's security reading.
+    - (k) At about 20:50, asked what the chair thought of the share page: close, its structure right (one column of
+      underlined fields in the dossier's voice, ordered as the decision runs, the address where you choose, one press
+      whose words follow the state), with four changes, drawn and sent, his to strike: (1) the "Per-member visibility"
+      row goes ("member" there means a person in the town; each person's eye now does that row's job in place, and two
+      controls for one decision can disagree); (2) the switch moves up, right under the link's address; (3) with
+      Private chosen, the Gallery's own fields fold away (Summary, Description, cover image; a private link's page
+      shows only the title, the maker's name, the dossier and Report), nothing typed lost, and the title field reads
+      "Title" there; (4) the Summary two lines that grow, the Description a real writing area. Offered as a held line,
+      his to approve: a status line above the press, "Your shared page is up to date." / "You have changes your shared
+      page doesn't show yet."
+    - (l) About 20:52 and 20:53, HIS WORDS FOR THE SWITCH: its label "Hide all secrets" (Yes / No), and its line
+      "Keeps every secret off the shared page. To show one, open its eye." (the line of point 2 (j), now worded by
+      him). It ships only when the build makes it true: every kind of secret the switch covers is never sent, each
+      kind checked in the builder's security reading.
+    - (m) About 20:56, TAKEN: on the maker's own page, Community has two sub tabs, Sharing and Comments; "From the
+      maker" shows only on the town's page in the Gallery.
+    - (n) About 20:58, TAKEN: an open quill shows the Description's toolbar above its text, plus Font and Size limited
+      to the dossier's own: Font "Lora" or "Nunito" (its reading and label faces), Size "Small", "Body" or "Large"
+      (the dossier's own fluid sizes, never under 14 px; the town name's size stays out), named by word because the
+      sizes follow the screen. This replaces the chair's earlier word that edited text is plain: formatted edits pass
+      the same cleaner as the Description, fonts and sizes are a fixed set and never free styles, and links follow the
+      Description's rules; the Edit mode builder's security reading covers it.
+    - (o) About 21:06 and 21:08, DRAWN AND SHOWN (drawings, labelled so): the open quill on a card at desk and on a
+      phone, and the Sharing sub tab on a phone (Public, Private, never shared). What the build takes from them: on a
+      phone a card's eye and quill float at the right of its first line and its words wrap around them; the Font field
+      shows the face under the cursor; a card's marks line up with its section's; the private link's address is
+      shortened with an ellipsis so its copy mark always shows; the Description's eight icons fit one row at 390 px;
+      on Private the title field reads "Title".
+    - (p) About 21:09, TAKEN: a Color menu beside Font and Size, holding only the dossier's own inks, each shown in
+      its own ink: Ink (the default), Sepia, Red (the small labels' red) and Slate, each above the 4.5:1 floor on the
+      paper. Gold is left out: on the paper it reads below that floor, so it stays with buttons and the bar. Colours
+      are a fixed set, never free styles, in the same cleaner as the Description.
+    - (q) About 21:14, TAKEN for both toolbars (the open quill's and the Description's in Sharing): every icon in the
+      same box with 10 px between icons, and a pressed one's blot no wider than its box, so it clears its neighbours;
+      on a phone all eight icons fit one row at 390 px.
+    - (r) About 21:21, RECOMMENDED (his to strike): no menus. Font, Size and Color sit in the toolbar itself as
+      presses, like every choice on the site: two "Aa" (one in each face), three "A" (Small, Body, Large, each at its
+      size) and four ink dots; the chosen font and size wear the black blot and the chosen dot an ink ring; each keeps
+      its name for screen readers and as a tooltip. Each choice shows what it does, takes one press, and nothing
+      floats over the words being styled. Fallback: menus drawn as a torn scrap of paper with the blot's soft edge.
+      The count decides it: past about five choices of a kind, a menu wins.
+    - (s) About 21:24, AGREED with one limit, his to strike: out of Edit mode only hidden or edited things keep a mark
+      (a closed eye; a gold quill), placed right after their words like a footnote mark and wrapping with the text on
+      a phone; in Edit mode the eye and quill stay in the right-hand column, where every heading and card has them to
+      press and they do not move as the words change length. The marks' names for screen readers say what readers
+      cannot see, so they are held words and come to him before they ship.
+    - (t) About 21:26, TAKEN without smaller icons: at desk the toolbar runs its natural length past the text's width
+      instead of stopping at it, so it sits on one line; inside each group the choices sit 8 px apart and the groups
+      10 px apart, so a pressed blot never touches its neighbour. On a phone the eight icons fill the first row and
+      Font, Size and Color the second.
+    - (u) About 21:33, his question answered in chat: as designed, about a 9 (one set of rules now covers every page);
+      as built today, 7 to 8, an estimate until every page is photographed again. Still to watch: the first minutes in
+      a long town, execution to the pixel, press areas on a phone, and the weight and motion of the paintings and
+      blots on a mid-range phone.
+    - (v) About 21:35, his question on the merges answered in chat: twelve merges hold all of this week's page work.
+      Built but not merged: house names, the rumours' chain, lifting a false rumour to players (three stops open), and
+      two older pieces on names and counts not yet read. Not built: Edit mode with Sharing, the veil's named limits,
+      the two cultures. Carried: the items TO FIX AFTERWARDS, and the unit, design and browser runs not yet made on
+      the twelfth's tree.
+    - (w) About 21:40, his question on how runnable a forged town is and how a DM would use the site, answered in
+      chat: runnable for an evening in town after about five minutes on its Overview (an estimate from the drawn
+      towns' Overviews; no town was read end to end this session), thinner until the rumours' chain and house names
+      merge. At the table: Session mode, the phone view, search and Jump to; while Export is hidden the table copy is
+      a screen. Expected use: prep at a desk (forge, read, keep or reroll, rewrite and hide in Edit mode, save), the
+      table, a private link for players, the Gallery for browsing. The closing read should include an end to end read
+      of fresh towns of every size by his bar of coherence. Fault found and put on TO FIX AFTERWARDS: Session mode, on
+      for everyone, still shows a Faith section and, when the realm is at war, a War section, both of which the town's
+      page hides by his word; Session mode is to obey the same two switches.
+  - 3. THE TWELFTH MERGE: ACCEPTED at 20:50 UTC at `3dec08d4758393696e4a9768750d8d9b81c29c67`, read by name: five
+    merges upon the eleventh, each at the sha the order of 19:01 named (strict-l `116c9d6ca9b0`, "Create" becomes
+    "Forge" with the header strip; not-found `0ba7bbceec06`; cures-look `71b7252c547f`, the bookmark's actions and the
+    pages a mail leads to; cures-look-b `6911705d9dd9`, alignment by kind and the name plate; gallery-visitor
+    `925e620f597a`, the four main tabs on a phone), the five tips its ancestors in order and nothing past them but the
+    merger's STATE; no file under supabase or tests/security changed; migrations 001 to 224 unbroken; no skip, only,
+    todo or timeout added; no ceiling, golden or pin changed; its one meeting settled to cures-look's structure with
+    the new address; its one security run (tests/security whole, one worker, 19:28 to 20:41 UTC) red on the join's own
+    two alone (`houseDescReadCensus` 1, `playerFilesAtRest` 1); lint 0, build exit 0. TO FIX AFTERWARDS gains (18) to
+    (20), as its STATE lists them. The merger was told to hold: no thirteenth merge is ordered.
+    - At 19:28 a look fault the merger found on the pages a mail leads to was ruled onto TO FIX AFTERWARDS (the order
+      is private, as every order on the sign-in family is).
+  - 4. THE STOP: At about 22:10 UTC on 16 December the owner said the week's allowance stood at [a level of the week's
+    allowance, kept privately], the level he set at 18:42, and the chair stopped as he had ordered. At about 22:12 the
+    merger was told to push nothing more and to hold, writing its plan for a successor at its branch's tip only if
+    none stood there. The other builders were already holding, each with its plan for a successor at its branch's tip,
+    and were not woken. Nothing was seated after the twelfth merge. The newest accepted merge is the twelfth, at
+    `3dec08d4758393696e4a9768750d8d9b81c29c67`. The next account takes over from the files the chair gave the owner,
+    which are private.
+  - 5. TIPS:
+
+| seat | lane | tip read by name at 22:12 UTC |
+|---|---|---|
+| FIFTH JOIN 15 (the merger; the eleventh accepted at 1e090c083885; the twelfth ordered at 19:01) | `lane/fifth-join-2026-12-13` | `3dec08d4758393696e4a9768750d8d9b81c29c67` |
+| GALLERY VISITOR 1 (security class by guarantee; the tab row at a phone accepted at 925e620f for the twelfth; holds) | `lane/gallery-visitor-2026-12-15` | `925e620f597a56ce2dc6079b32ba2abd5d3d9e16` |
+| COMMUNITY REPLIES 1 (security class; merged in the tenth; holds) | `lane/community-replies-2026-12-16` | `a354de8a2f7b067fd4474813abfbaedd2f93e893` |
+| SHARE MODEL 2 (security class by guarantee; closed; its panel merged in the eleventh; SHARE MODEL 3 written, for the next chair to seat after a drawing) | `lane/share-model-2026-12-16` | `137a765bf626fc03bd145a43cf24f51473d1b9e2` |
+| STRICT L 1 (the mails, then "Create" becomes "Forge", accepted at 116c9d6c for the twelfth with the Guide's and the Compendium's lanes inside it; holds) | `lane/strict-l-2026-12-16` | `116c9d6ca9b017d0554a042cc2c5108ecd5bbcb2` |
+| CURES LOOK 5 (the three pages a mail leads to, accepted at 71b7252c for the twelfth; holds; CURES LOOK 4 closed at its line before it) | `lane/cures-look-2026-12-16` | `71b7252c547f7650ba45bc8692efc2f63f369d04` |
+| CURES LOOK B 3 (the consistency pass: alignment and the header's name plate in its new form accepted at 6911705d for the twelfth; holds) | `lane/cures-look-b-2026-12-16` | `6911705d9dd9075ba045f20b001c8b2d4b5179c6` |
+| NOT FOUND 1 (closed at its line; its pages in the tenth, its phone cure in the twelfth) | `lane/not-found-2026-12-16` | `0ba7bbceec06e95d6f400079b8306709abb05598` |
+| STRICT E 2 (the Compendium; joins through STRICT L 1; holds) | `lane/strict-e-2026-12-16` | `7a91c4a561dbf7c23a0498245a86a26bc6eef257` |
+| STRICT I 1 (the Guide; joins through STRICT L 1; its sharing entry, B2, waits for SHARE MODEL 3) | `lane/strict-i-2026-12-16` | `3493f94c88810f2234929e5beda1b115dfa4f733` |
+
+  - 6. Orders, seats and start files filed on this record since X-21: 
