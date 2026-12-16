@@ -667,6 +667,22 @@ admin's own road makes. Every case and every assertion unchanged. 224's function
 it lists only settlements listed in the Gallery, never one on a private link alone, never one taken down. Proved twice: 19 of 19
 at this lane's tip, and 19 of 19 on a scratch merge of the tip with lane/share-model at `137a765b` (pushed nowhere).
 
+## THE FOUR MAIN TABS AT A PHONE (the chair's orders of 17:58 and 18:01 UTC on 2026-12-16, its ruling (A)), on the tenth
+
+This lane fast-forwarded to the tenth merge (`bee38c69`), which held its tip. BUILT, style only (`src/styles/organicDevices.css`,
+the kit's index of tabs, shared by every page that draws it, the maker's own page in the Library included;
+`src/components/gallery/galleryVisit.css`): a row of four main tabs at a phone reaches the card's own width, letter spacing 0,
+5 px of room a side inside each box, no gap but the row's spare room shared between the tabs, Community 8 px apart; under 390 px
+the letters at the label floor (`--lk-t5`, 12 px at a phone); at 360 px and under the visitor page's sides narrow to 4 px so the
+card holds the four. The desk is unchanged. MEASURED: every tab inside the card with its room at 390, 375, 360 and 320 (5 to 6 px a
+side; Community 8 to 9 px apart). NOT RULED: the 12 px reach up to 389 px (the ruling said 360 and under; at 375 four 14 px words do
+not fit the card); and the maker's own LISTED page carries five main tabs (Notes stays for the owner), which do not fit a phone even
+at 12 px: that row keeps its sideways scroll and fade, the chosen tab brought into view. The maker's unlisted page (four) takes
+the rule and fits.
+PICTURES (`pictures-tabs/`): before and after at 320, 360, 390 and the desk, the row at rest and with Community chosen.
+GATES: the kit's tests green; the phone-floor walks red as on the tree before (their own pins).
+CHOICES MADE, FOR STRIKING: 55. the 12 px letters from 389 px down; 56. the visitor page's 4 px sides at 360 px and under.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
@@ -677,7 +693,7 @@ strike (18 to 20 went with V4).
 
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
-2. NEXT: HOLD (the chair's message of 13:15 UTC on 2026-12-16). Every ordered unit is built, pushed and accepted: (53), (54) with
+2. NEXT: HOLD after the tabs' cure (the chair's message of 13:15 UTC on 2026-12-16, then 17:58 and 18:01). Every ordered unit is built, pushed and accepted: (53), (54) with
    migration 223, (55) the Library's Community, the seventh merge, the bar's facts line, the Chronicle tab, From the maker with
    migration 224, the not-open outcome (its (55)) and its page (56). The branch at `b5ce6b24` is the one the eleventh merge takes,
    after the tenth. Build only what a chair's message orders, one unit and one push each, on this lane's tip.
