@@ -200,6 +200,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Top': 'src/components/organic/SectionList.jsx',
   'Import': 'src/components/gallery/GalleryDetail.jsx',
   'Like': 'src/components/gallery/GalleryDetail.jsx',
+  'Add yours': 'src/components/gallery/ReadersSay.jsx',
   'AI model': 'src/components/account/AccountModelPreferenceField.jsx',
   'Save': 'src/components/account/AccountModelPreferenceField.jsx',
   'Canonize': 'src/components/settlements/SettlementCard.jsx',
@@ -337,7 +338,7 @@ function CompendiumLink({ tab, label, desc }) {
 // EXPORTED FOR ITS TOTALITY PIN (tests/components/aboutCurrent.test.jsx): every NAV
 // seat has a line and no line names a seat the header does not have.
 export const NAV_DESCRIPTIONS = Object.freeze({
-  generate: 'Forge a settlement in Basic or Advanced.',
+  generate: 'Forge a settlement. Signed in, choose Basic or Advanced.', // TABLE-2 row 26, ruled 13:15 UTC
   settlements: 'Your saved settlements. With Cartographer, group them into campaigns, link them as neighbors, edit, rename and export without limit.',
   // The chair's ruling S4 (2026-11-10): the Realm hub (World Map + Pulse + Chronicle + Pantheon), held by routes.js.
   realm: 'The world map, with the region\'s Pulse, Chronicle and Pantheon beside it.',
@@ -451,6 +452,8 @@ function Reference() {
       ['Reports', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Report</Q>. Beside a comment, press <Q>Report</Q>. It sends your reason and any notes for review.</>],
       ['Import', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Import</Q> to copy it into your {LIBRARY}.</>],
       ['Like', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Like</Q>.</>],
+      // TABLE-2 row 16, ruled at 13:15 UTC (ReadersSay.jsx: "Add yours" for a signed-in reader who is not the maker).
+      ['Readers say', <>On a Gallery settlement, the phrases its readers picked most. Signed in, press <Q>Add yours</Q> to pick.</>],
       ['Export PDF', 'A printable dossier: a cover, an index, a relationship diagram, NPC cards and an economic appendix.'],
       // PLAIN REST 1 (ruling n): the matter of the session view's own footer hint ("Press Esc ...") stands here instead.
       ['Session mode', <>Among a saved settlement&rsquo;s actions, <Q>Session mode</Q> shows its dossier for play. Esc leaves it.</>],

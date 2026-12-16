@@ -130,3 +130,10 @@ point 4): none says it; three touch it, each for the chair's ruling, none built.
 | 25 | No account is needed until you save. (the first section's opening) | read beside step 1 it can read as unbounded forging signed out | KEEP once row 1 lands: step 1 then states the limit, and the line stays true (saving is the first act that needs an account) |
 | 26 | Create / Forge a settlement in Basic or Advanced. (Find each page) | "Basic" and "Advanced" are signed in alone; signed out, one town a day | Create / Forge a settlement. Signed in, choose Basic or Advanced. |
 | 27 | Forced institutions stay, and excluded ones stay out, when the settlement is forged again. | the designer is signed in alone; no signed-out reroll is implied | KEEP (checked) |
+
+## Part 6: the chair's rulings of 13:15 UTC
+
+B1 at `1b7e966d` accepted. Row 16 RULED and BUILT: "Readers say / On a Gallery settlement, the phrases its readers
+picked most. Signed in, press "Add yours" to pick." ("Add yours" joins the guard, printed by `ReadersSay.jsx`). Row 26
+RULED and BUILT: "Create / Forge a settlement. Signed in, choose Basic or Advanced." Rows 25 and 27: KEEP. Rows 1 and 25
+go with B2 once the tenth merge is in the lane.
