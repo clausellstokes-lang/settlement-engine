@@ -100,12 +100,20 @@ describe('R2: the notices in Messages', () => {
     expect(followed).toBe(false); // the default (a whole-site reload) is held
     expect(ns.markGalleryCommentNoticeRead).toHaveBeenCalledWith('n1');
     await waitFor(() => expect(navigate).toHaveBeenCalledWith('gallery', { params: { slug: 'harrowmere-x1' } }));
-    expect(ns.markGalleryCommentNoticeRead.mock.invocationCallOrder[0]).toBeLessThan(navigate.mock.invocationCallOrder[0]);
     navigate.mockClear();
     const other = screen.getByText('A DM mentioned you on Elsewhere').closest('a');
     let followedMeta = false;
     await act(async () => { followedMeta = fireEvent.click(other, { metaKey: true }); });
     expect(followedMeta).toBe(true);
     expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('(c4) a plain click opens the page at once, the mark-read call sent alongside: a call that has not answered holds nothing', async () => {
+    const ns = { ...noticeService(1), markGalleryCommentNoticeRead: vi.fn(() => new Promise(() => {})) };
+    render(<OperatorMessagesProvider service={service()} noticeService={ns}><AccountMessagesSection /></OperatorMessagesProvider>);
+    const link = (await screen.findByText('BenOfTheHill replied to your comment on Harrowmere')).closest('a');
+    fireEvent.click(link);
+    expect(navigate).toHaveBeenCalledWith('gallery', { params: { slug: 'harrowmere-x1' } });
+    expect(ns.markGalleryCommentNoticeRead).toHaveBeenCalledWith('n1');
   });
 });

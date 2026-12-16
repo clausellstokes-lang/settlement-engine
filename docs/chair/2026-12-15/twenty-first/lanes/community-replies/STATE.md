@@ -81,6 +81,16 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
   of it (a case added red first: the caret stands after the @name); "Show more replies" printed larger than the other actions
   (now 14 px in the body ink, as the foot's actions). Seen and not changed: the open @ list lies over "Post reply" and "Cancel"
   until a name is chosen or Escape is pressed.
+- THE CHAIR ACCEPTED those cures at 11:24 UTC (33f258e8) and ORDERED THREE LOOK CURES, fast track, one push: (c3) the @ list's
+  chosen name in the kit's black blot exactly as the chosen sub tab draws it (the same chosen ink, the same tight outline
+  `--blot-tight-2`; each name as wide as its words and as tall as the sub tab's 2.75rem press, so the outline holds the white
+  word: drawn on a full-width row it left the name half on the pale ground, seen in the first picture and cured before the
+  push); (c4) a notice's plain click opens the page AT ONCE by `navigate` and sends the mark-read call alongside (one case red
+  first: the page opens while the call has not answered; a plant putting the call first reds it); (c5) an unread row in BOTH
+  Messages lists ("Messages from SettlementForge" in `AccountMessagesSection.jsx` and "Replies and mentions") has no ground of
+  its own: its bold line and "Unread" mark it, on the paper under its hairline as a read row; no word changed. Pictures at
+  1440 and 390 in `pictures-r2/` as `reply-line-*-c3c5.jpg` and `messages-*-c3c5.jpg`. Then HOLD for the tenth merge; nothing
+  else is ordered.
 
 ## R1: WHAT IS BUILT
 
@@ -233,7 +243,7 @@ mentioned you on {settlement}", "Clear" ("Unread" existing). The Comments headin
 2. R1 and R1b are done. Re-run `npx vitest run tests/security/galleryCommentReplies.pglite.test.js tests/lib/galleryCommentReplies.test.js`
    (74 and 7 green) before building on it.
 3. R1, R1b and R2 and its two cures are built and pushed. Re-run, by name, `tests/ui/galleryCommentThreads.test.jsx` (14)
-   and `tests/ui/galleryCommentNotices.test.jsx` (6). Next: the chair's reading of R2 and any cure it orders; nothing else is
+   and `tests/ui/galleryCommentNotices.test.jsx` (7). The lane HOLDS for the tenth merge (the chair's order of 11:24 UTC). Next: the chair's reading of R2 and any cure it orders; nothing else is
    open. Yours: the comment box, the comment list, the replies, the @ list, the notices, Messages' new kind. Not yours: any
    composer of a shared settlement, any reader of the stored settlement, the share panel, the sign-in pop-up, the Community
    tab's frame, the From the maker list (GALLERY VISITOR 1's), the share settings, the paper's look.

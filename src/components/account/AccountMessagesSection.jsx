@@ -104,9 +104,10 @@ export default function AccountMessagesSection({ onReply }) {
                   onClick={() => openMessage(message)}
                   style={{
                     justifyContent: 'flex-start', textAlign: 'left', whiteSpace: 'normal',
-                    // ACCOUNT SHEET 1: a row on the paper under a hairline, no box; an unread row keeps its ground.
-                    border: 0, borderTop: '1px solid var(--oc-ink-hairline)', background: unread ? GOLD_SOFT : 'transparent',
-                    padding: `${SP.md}px ${unread ? SP.md : 0}px`,
+                    // ACCOUNT SHEET 1: a row on the paper under a hairline, no box. (c5) of COMMUNITY REPLIES 1 (the chair's order of
+                    // 11:24 UTC on 2026-12-16): an unread row has no ground of its own; its bold line and "Unread" mark it.
+                    border: 0, borderTop: '1px solid var(--oc-ink-hairline)', background: 'transparent',
+                    padding: `${SP.md}px 0`,
                   }}
                 >
                   <span style={{ display: 'flex', flex: 1, minWidth: 0, flexDirection: 'column', gap: SP.xs }}>

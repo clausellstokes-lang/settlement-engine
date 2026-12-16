@@ -1,4 +1,4 @@
-import { BODY, FS, GOLD_SOFT, INK, SECOND, SP } from '../theme.js';
+import { BODY, FS, INK, SECOND, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { viewToPath } from '../../lib/routes.js';
 import { navigate } from '../../hooks/useRoute.js';
@@ -23,8 +23,9 @@ export function noticeLine(notice) {
 /**
  * GalleryCommentNoticeList (COMMUNITY REPLIES 1, R2; the chair's ruling (f) of 08:35 UTC on 2026-12-16): Messages' second list,
  * under the site's messages, headed "Replies and mentions": a reply to your comment, or your @name, each a row on the paper under a
- * hairline, the unread row on its ground, its line a link to the settlement's page in the house's page-link form (a plain click
- * marks the notice read, then opens the page in place through the app's own navigation; a modified click is the browser's), its first words
+ * hairline, an unread row marked by its bold line and the word "Unread" on the paper as a read row is (c5), its line a link to the settlement's page in the house's page-link form (a plain click
+ * opens the page at once in place through the app's own navigation and sends the mark-read call alongside, so a slow call
+ * holds nothing; a modified click is the browser's), its first words
  * under it, and "Clear". A notice carries only what the settlement's page shows every reader (migration 221). With no notices,
  * nothing is drawn.
  */
@@ -39,7 +40,7 @@ export default function GalleryCommentNoticeList() {
         return (
           <div key={notice.id} style={{
             display: 'flex', alignItems: 'flex-start', gap: SP.sm, borderTop: '1px solid var(--oc-ink-hairline)',
-            background: unread ? GOLD_SOFT : 'transparent', padding: `${SP.md}px ${unread ? SP.md : 0}px`,
+            background: 'transparent', padding: `${SP.md}px 0`,
           }}>
             <div style={{ display: 'flex', flex: 1, minWidth: 0, flexDirection: 'column', gap: SP.xs }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
@@ -50,7 +51,8 @@ export default function GalleryCommentNoticeList() {
                 onClick={(e) => {
                   if (!plainClick(e)) return;
                   e.preventDefault();
-                  markNoticeRead(notice.id).catch(() => {}).finally(() => navigate('gallery', { params: { slug: notice.settlementSlug } }));
+                  navigate('gallery', { params: { slug: notice.settlementSlug } });
+                  markNoticeRead(notice.id).catch(() => {});
                 }}
                 style={{ color: INK, fontSize: FS['14'], fontWeight: unread ? 800 : 600, overflowWrap: 'anywhere' }}>
                 {noticeLine(notice)}
