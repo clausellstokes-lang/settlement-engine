@@ -38,7 +38,7 @@ export default function FoundersRoll() {
         The founders
       </h3>
       <p style={{ margin: `${SP.xs}px 0 ${SP.md}px`, fontFamily: serif_, fontSize: FS.sm, color: MUTED, fontStyle: 'italic' }}>
-        With gratitude to the founders who backed the earliest maps.
+        With thanks.
       </p>
       <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: `${SP.xs}px ${SP.lg}px` }}>
         {names.map((n, i) => (

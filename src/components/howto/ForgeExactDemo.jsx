@@ -70,10 +70,10 @@ export default function ForgeExactDemo() {
   // stripe and the box are gone. It renders inside About's close section (`.sg-prose`).
   return (
     <>
-      <h3>See it for yourself</h3>
+      <h3>The same settlement every time</h3>
       <p>
-        This forges <strong>{fixture.town.name}</strong>, the exact settlement
-        the landing page shows, every time.
+        <strong>{fixture.town.name}</strong>, the settlement on the landing page, comes out the
+        same each time it is forged.
       </p>
       <div className="sg-actions">
         <Button variant="secondary" size="md" busy={forging} onClick={forge}>
