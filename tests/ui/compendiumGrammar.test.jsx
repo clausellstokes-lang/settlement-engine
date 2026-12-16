@@ -285,7 +285,7 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     // a label longer than the phone's label column stays above its value
     expect([...lists[2].children].every((d) => d.classList.contains('cx-long'))).toBe(true);
     expect([...lists[2].querySelectorAll(':scope > div > dt')].map((d) => d.textContent))
-      .toEqual(['Safe Heartland', 'Active Frontier', 'Embattled Region']);
+      .toEqual(['Safe heartland', 'Active frontier', 'Embattled region']); // STRICT E 2 (ruled 17:46 UTC): Create's words (old Title Case)
     expect([...lists[3].querySelectorAll(':scope > div > dt')].map((d) => d.textContent)).toEqual(CD.terrain.map((t) => t.id.charAt(0).toUpperCase() + t.id.slice(1)));
     expect([...lists[3].querySelectorAll(':scope > div > dd')].map((d) => d.textContent)).toEqual(CD.terrain.map((t) => t.reading));
     for (const id of ['tiers', 'trade-routes', 'threat', 'terrain', ...CD.tiers.map((t) => `tier-${t.id}`)]) {
@@ -302,10 +302,12 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   // STRICT E 2 moved them by its table's row 77, the threat's note ("The regional threat, set when a settlement is
   // forged. It has three arms (heartland, frontier, plagued)." became "Chosen in Create under Regional Threat, or
   // rolled when a settlement is forged."): 2,135 characters (old 2,160 and 6ced15a7...; listed in the lane's STATE for the signing).
+  // STRICT E 2 (ruled 17:46 UTC): the threat's three rows and the note take Create's sentence case; the length stays
+  // 2,135, the sha moves (old 8ba4ccc8..., new a7bb0dd2...).
   it('prints the words the pass ruled, to the character (2,135 characters)', () => {
     const t = entry().querySelector('[data-compendium-filter-root]').textContent;
     expect(t.length).toBe(2135);
-    expect(createHash('sha256').update(t).digest('hex')).toBe('8ba4ccc8ae3f5e536a7469a9b62a8b0e306863ff2a15090c0502a0660e912bd1');
+    expect(createHash('sha256').update(t).digest('hex')).toBe('a7bb0dd242bba0941031de1b449278ca59778cc5754b53348b81a9d9e017f8af');
   });
 
   it('no element of the page\'s own carries an inline size, stripe, corner, shadow, fill or colour (one colour for the tiers)', () => {

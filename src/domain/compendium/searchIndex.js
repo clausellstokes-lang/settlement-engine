@@ -98,12 +98,12 @@ const ROUTE_ENTRIES = [
 }));
 
 // The engine's canonical monster-threat vocabulary is heartland/frontier/plagued
-// (config display names Safe Heartland / Active Frontier / Embattled Region). The old
+// (config display names Safe heartland / Active frontier / Embattled region). The old
 // 'Safe'/'Dangerous' were phantom rungs; keep them only as search keywords.
 const THREAT_ENTRIES = [
-  ['Safe Heartland', 'heartland safe monsters rumor civilian institutions'],
-  ['Active Frontier', 'frontier active managed threat walls garrison patrols'],
-  ['Embattled Region', 'plagued embattled dangerous monster plague crisis siege-like militia war'],
+  ['Safe heartland', 'heartland safe monsters rumor civilian institutions'],
+  ['Active frontier', 'frontier active managed threat walls garrison patrols'],
+  ['Embattled region', 'plagued embattled dangerous monster plague crisis siege-like militia war'],
 ].map(([term, kw]) => ({
   id: `threat-${slug(term)}`, term, category: 'Monster threat', tab: 'tiers', anchor: 'threat', keywords: kw,
 }));

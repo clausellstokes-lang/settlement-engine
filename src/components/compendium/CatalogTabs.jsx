@@ -38,7 +38,7 @@ const TIER_META = {
   metropolis: { desc:'15+ institutions. All systems active. Complex power dynamics.' },
 };
 const TRADE_ROUTES = [['Road','Standard land access. Moderate trade volume.'],['Crossroads','Multiple road intersections. Higher institution diversity.'],['Port','Sea or river access. Maritime exports, fishing, naval institutions.'],['River','Inland waterway. Cheaper bulk movement. Mill and granary likely.'],['Mountain Pass','Strategic chokepoint. Toll and garrison institutions likely.'],['Isolated','No trade route. Subsistence by necessity.']];
-const THREATS = [['Safe Heartland','Monsters are rumor. Civilian institutions dominate and the militia is law enforcement.'],['Active Frontier','A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.'],['Embattled Region','Active war or monster pressure. The militia is the most important institution, and crisis conditions hold.']];
+const THREATS = [['Safe heartland','Monsters are rumor. Civilian institutions dominate and the militia is law enforcement.'],['Active frontier','A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.'],['Embattled region','Active war or monster pressure. The militia is the most important institution, and crisis conditions hold.']];
 
 // The Tiers & Routes page in the sample's `entry-new.html` (SITE-PAGE COMPENDIUM 5): each list a field list of the
 // grammar (`dl.sg-fields`, `cx-side`: at 390 a short label beside its value, a long one (`cx-long`) above it), the
@@ -62,7 +62,7 @@ export function TiersTab({ _search='' }) {
       {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
     <h2 className="cx-sec" id="threat">Monster threat</h2>
-    <div className="sg-prose cx-note"><p>Chosen in Create under Regional Threat, or rolled when a settlement is forged.</p></div>
+    <div className="sg-prose cx-note"><p>Chosen in Create under Regional threat, or rolled when a settlement is forged.</p></div>
     <dl className="sg-fields cx-side">
       {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
