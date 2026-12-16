@@ -18,6 +18,9 @@
  *   G7 an @name makes a notice only for an account that may be named on that settlement.
  *   G8 a reply or comment that is hidden or removed leaves no notice that shows its words.
  *
+ * THE MAKER'S CONSENT (the chair's cure of 09:08 UTC on 2026-12-16): a person is shown as a settlement's maker only when their
+ *   profiles.public_identity_opt_in (195) is true. Without it the maker is nameable only as any commenter is, and never marked.
+ *
  * LIMITATION (as galleryCommentVotes): pglite runs single-connection as superuser, so the table's deny-all wall is pinned by the
  * catalogue (RLS on, no rule, no client grant) and by the migration's text, not by role-switching execution.
  */
@@ -116,7 +119,10 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
       create or replace function public.civility_blocked(p_text text) returns boolean language sql stable as $fn$
         select position('RUDEWORD' in coalesce(p_text, '')) > 0
       $fn$;
-      create table public.profiles (id uuid primary key references auth.users(id) on delete cascade, external_name text, email text);
+      create table public.profiles (
+        id uuid primary key references auth.users(id) on delete cascade, external_name text, email text,
+        public_identity_opt_in boolean not null default false
+      );
       create table public.settlements (
         id uuid primary key, user_id uuid not null, is_public boolean not null default false,
         name text not null default '', gallery_title text, public_slug text, data jsonb not null default '{}'::jsonb
@@ -154,6 +160,8 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
         ('${MAKER}', 'QuietCartographer418', 'maker@example.test'), ('${ANN}', 'Ann_Writes', 'ann@example.test'),
         ('${BEN}', 'BenOfTheHill', 'ben@example.test'), ('${NONAME}', null, 'noname@example.test'),
         ('${STRANGER}', 'Stranger_Danger', 'stranger@example.test');
+      -- 195's consent: the maker has given it here; the maker's consent block below takes it away.
+      update public.profiles set public_identity_opt_in = true where id = '${MAKER}';
       insert into public.settlements (id, user_id, is_public, name, gallery_title, public_slug, data) values
         ('${TOWN}', '${MAKER}', true, 'private working name', 'Harrowmere', 'harrowmere-x1', '{"secret":"the maker''s notes"}'),
         ('${OTHER_TOWN}', '${MAKER}', true, 'Elsewhere', null, 'elsewhere-x2', '{}'),
@@ -574,6 +582,55 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
     it('no notice anywhere holds words: the table keeps only who, which comment and what kind', async () => {
       const cols = (await q(`select column_name from information_schema.columns where table_schema = 'public' and table_name = 'gallery_comment_notices' order by column_name`)).rows.map((r) => r.column_name);
       expect(cols).toEqual(['comment_id', 'created_at', 'id', 'kind', 'read_at', 'recipient_id']);
+    });
+  });
+
+  describe('THE MAKER\'S CONSENT: a person is shown as the maker only with profiles.public_identity_opt_in', () => {
+    const consent = (v) => q(`update public.profiles set public_identity_opt_in = ${v} where id = '${MAKER}'`);
+    const mentionNames = async (uid) => {
+      await asUser(uid);
+      return (await q(`select * from public.list_gallery_comment_mention_names('${TOWN}')`)).rows.map((r) => r.name);
+    };
+
+    it('without the consent, the @ list omits a maker who has not commented, and holds them once they have', async () => {
+      await consent(false);
+      await comment(BEN, 'Hello.');
+      expect(await mentionNames(ANN)).toEqual(['BenOfTheHill']);
+      await comment(MAKER, 'Welcome.');
+      expect(await mentionNames(ANN)).toEqual(['BenOfTheHill', 'QuietCartographer418']);
+    });
+
+    it('without the consent, an @name of a maker who has not commented tells nobody', async () => {
+      await consent(false);
+      await comment(ANN, 'Hi @QuietCartographer418.');
+      expect(await rawNotices()).toEqual([]);
+    });
+
+    it('with the consent, the @ list holds the maker, commented or not', async () => {
+      await consent(true);
+      expect(await mentionNames(ANN)).toEqual(['QuietCartographer418']);
+    });
+
+    it('is_maker is false without the consent and true with it', async () => {
+      await consent(false);
+      const top = await comment(MAKER, 'Welcome.');
+      expect((await list()).find((x) => x.id === top).is_maker).toBe(false);
+      await consent(true);
+      expect((await list()).find((x) => x.id === top).is_maker).toBe(true);
+    });
+
+    it('a withdrawn consent takes the maker out of the @ list and the mark at once', async () => {
+      await consent(true);
+      const top = await comment(ANN, 'A fine town.');
+      expect(await mentionNames(ANN)).toEqual(['QuietCartographer418']);
+      const r = await reply(MAKER, top, 'Thank you.');
+      expect((await list()).find((x) => x.id === r).is_maker).toBe(true);
+      await q(`select public.set_gallery_comment_hidden('${r}', true, 'test', null)`);
+      await consent(false);
+      expect(await mentionNames(ANN)).toEqual([]);
+      await q(`select public.set_gallery_comment_hidden('${r}', false, null, null)`);
+      expect((await list()).find((x) => x.id === r).is_maker).toBe(false);
+      expect(await mentionNames(ANN)).toEqual(['QuietCartographer418']);
     });
   });
 

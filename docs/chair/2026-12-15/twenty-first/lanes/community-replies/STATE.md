@@ -10,6 +10,14 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
 - R1, THE DATABASE HALF: BUILT AND PUSHED at `14d5b578388cfc8836981a2d9d19e4590350e9ab` (the hook's three lane gates
   passed: the type ratchet 167 of 167, the strict domain 1113 of 1113, the linter). Migration 221, its library, its tests,
   red first. Reported to the chair by message.
+- THE CHAIR'S CURE OF 09:08 UTC (THE MAKER'S CONSENT), BUILT in the next push: a person is shown as a settlement's maker only
+  when their `profiles.public_identity_opt_in` (195) is true. The @ list and an @name's notice reach a maker without a comment
+  only with it; `is_maker` is true only with it; without it the maker is nameable only as any commenter is. RED FIRST: five
+  cases (four red against 221 as pushed at `14d5b578`, the fifth, "with the consent", green on both as it must be), green
+  with the cure; 20 plants (the 18 again, the MAKER anchor re-aimed to the cured line, and the two consent checks each taken
+  out) each red; 221's sha256 `46cf91cd33325fb8a726e2074ef5b257ca6344f3b15e67628858e8c2ed7fd4bc` before and after. The
+  security suite stands at 52 cases. The chair's other rulings: R1 otherwise stands as built; the base's reds go TO FIX
+  AFTERWARDS; the count and the waves go on the owner's checklist with 218 to 221.
 - R2, THE PAGE HALF: NOT BEGUN. It waits on GALLERY VISITOR 1's Community tab: the chair sends the commit to merge by
   message. Its visible lines are drafted and sent to the chair BEFORE they are built.
 
@@ -20,7 +28,7 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
 | `supabase/migrations/221_gallery_comment_replies.sql` | NEW. The comment a reply answers and its thread's top (two columns on `gallery_comments`, both or neither); the notices table (a deny-all wall: RLS on, no rule, no client grant); `reply_gallery_comment`; `add_gallery_comment` re-made (195's body whole, then its notices); `list_gallery_comments` re-made (172's columns and tombstone, with the threads and the maker's mark); the @ list; the caller's own notices (list, unread count, mark read, clear); three helpers no client role executes. |
 | `src/lib/galleryCommentReplies.js` | NEW. The client of 221: the reply, the @ list, the notices. |
 | `src/lib/gallery.js` | One line: a comment's row carries `replyToId`, `threadId`, `isMaker` (never on a tombstone). |
-| `tests/security/galleryCommentReplies.pglite.test.js` | NEW. 47 cases on the REAL 221 run whole (twice: idempotent), upon the real 125 counter, 169 report and hide, 059 delete. |
+| `tests/security/galleryCommentReplies.pglite.test.js` | NEW. 52 cases (47, then the consent's 5) on the REAL 221 run whole (twice: idempotent), upon the real 125 counter, 169 report and hide, 059 delete. |
 | `tests/lib/galleryCommentReplies.test.js` | NEW. 5 cases on the client. |
 | `tests/security/functionGrantClasses.js` | 9 rows by the grants 221 states (signed below). |
 
@@ -37,7 +45,7 @@ reply leaves no notice that shows its words. Plus the MAKER mark (never on a tom
 ## RED FIRST, AND THE PLANTS
 
 - On the base: the security suite RED (the presence case fails, 46 held); the client suite RED (its module missing).
-- With 221: security 47 of 47, client 5 of 5 with `tests/lib/gallery.test.js` (55 of 55 together).
+- With 221 as first pushed: security 47 of 47, client 5 of 5 with `tests/lib/gallery.test.js` (55 of 55 together).
 - 18 plants in 221, each reds the security suite, one guarantee at least each (G1 1, G2 3, G3 2, G4 3, G5 2, G6 2, G7 2, G8 2,
   the MAKER mark 1); run again on 221 as pushed, all 18 red; its sha256
   `543166f99d68ca9c3e372b54349ac2298d4e91b04700c8e7b274e37b1a16838d` before and after.
@@ -82,8 +90,9 @@ base.
 3. A reply to a reply tells the one answered, not the thread's top author.
 4. A hidden comment cannot be answered; the replies already under it stand under its tombstone. A comment its author
    removed takes every reply under it off the page (their rows are kept, as a removed comment's are).
-5. The maker may be named on their settlement whenever they have a public name, commented or not: the page's own record
-   already carries the maker's public name. Others may be named once a live comment of theirs stands on the page.
+5. STRUCK BY THE CHAIR (09:08 UTC), now as its cure reads: the maker may be named without a comment only with their consent
+   to be shown (`public_identity_opt_in`) and a public name; otherwise as any commenter, once a live comment of theirs
+   stands on the page.
 6. At most ten accounts are told of @names in one comment, in the order first named.
 7. "The first words": the first 140 characters.
 8. The page's window: the newest 100 top comments, each with its replies oldest first, at most 500 replies in all.
@@ -112,7 +121,7 @@ None added or changed in R1.
    COMMON-TWENTY-FIRST and this lane's seating message in `docs/chair/2026-12-15/twenty-first/seats/` on the record
    branch `lane/chair-2026-11-08`, then the chair's file for entries naming COMMUNITY REPLIES.
 2. R1 is done. Re-run `npx vitest run tests/security/galleryCommentReplies.pglite.test.js tests/lib/galleryCommentReplies.test.js`
-   (47 and 5 green) before building on it.
+   (52 and 5 green) before building on it.
 3. R2 waits on the chair's message naming GALLERY VISITOR 1's Community tab commit. Then: merge it; draft every new visible
    line (Reply, the open reply line, the @ list, the MAKER mark, the count, the phone's order, the notices in Messages) and
    send the drafts to the chair BEFORE building; build on the fast track for the look; the comment likes on replies follow

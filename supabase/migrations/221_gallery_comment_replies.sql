@@ -13,7 +13,10 @@
 --     its author removed takes every reply under it off the page. A comment hidden by moderation stays in place as its
 --     tombstone (172), so the replies under it stand.
 --   • @NAMES. An @name in a comment or a reply makes a notice only for an account that may be named on that settlement: its maker
---     and those who have a live comment shown on it, and of those only the ones with a public name. "A DM" is no name.
+--     (with the maker's consent, below) and those who have a live comment shown on it, and of those only the ones with a public
+--     name. "A DM" is no name.
+--   • THE MAKER'S CONSENT. A person is shown as a settlement's maker only when their profiles.public_identity_opt_in (195) is
+--     true: only then is the maker nameable without a comment, and only then does the maker's comment carry is_maker.
 --   • NOTICES. A reply makes a notice for the author of the comment it answers; an @name makes one for the account named. Never
 --     for the writer themself; at most one a comment for each account. The table keeps only who, which comment, what kind and
 --     when read: the words are read live through the reader, which shows only a live comment of a public settlement, so a hidden
@@ -24,7 +27,7 @@
 --     write goes through the SECURITY DEFINER functions below, each pinned to `public, pg_temp`.
 --   • gallery_comments keeps 213 PART 2's posture: no client rule writes it; the two new columns are written only by the writer.
 --   • list_gallery_comments keeps every column of 172 and its tombstone; it gains reply_to_id, thread_id and is_maker (the maker's
---     own live comment; the maker's public name is already served by get_gallery_dossier's author_name). Its window of 100
+--     own live comment, with the maker's consent). Its window of 100
 --     counts top comments; their replies come with them, oldest first, at most 500.
 --
 -- OPERATOR
@@ -108,8 +111,9 @@ $$;
 revoke all on function public._gallery_comment_shown(uuid) from public, anon, authenticated;
 
 -- ── 4. _gallery_comment_nameable: who may be named on a settlement ──────────────
--- Its maker, and every account with a live comment shown on it; of those only the ones with a public name (what the page prints).
--- Read by the definers below only.
+-- Its maker, when the maker has given 195's consent to be shown (profiles.public_identity_opt_in), and every account with a
+-- live comment shown on it; of those only the ones with a public name (what the page prints). A maker without the consent is
+-- nameable only as any commenter is. Read by the definers below only.
 create or replace function public._gallery_comment_nameable(target_settlement_id uuid)
 returns table (user_id uuid, name text)
 language sql
@@ -121,6 +125,7 @@ as $$
   join public.profiles ap on ap.id = s.user_id
   where s.id = target_settlement_id
     and s.is_public = true
+    and ap.public_identity_opt_in is true
     and ap.external_name is not null
   union
   select c.user_id, ap.external_name
@@ -380,8 +385,8 @@ as $$
     (c.hidden_at is not null) as moderated,
     c.reply_to_id,
     c.thread_id,
-    -- The maker's own live comment; never a tombstone's.
-    (c.hidden_at is null and c.user_id = s.user_id) as is_maker
+    -- The maker's own live comment, only with the maker's consent to be shown as such (195); never a tombstone's.
+    (c.hidden_at is null and c.user_id = s.user_id and coalesce(ap.public_identity_opt_in, false)) as is_maker
   from picked p
   join public.gallery_comments c on c.id = p.id
   join public.gallery_comments top on top.id = coalesce(c.thread_id, c.id)
