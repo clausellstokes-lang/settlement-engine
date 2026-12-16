@@ -14,6 +14,10 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/react';
+// THE SWITCH (CURES LOOK B 3, unit (64); config/buyThisDossier.js is OFF for release): ON by default here, so every case
+// below holds the control's behaviour as before; the case marked "SWITCH OFF" turns it off and asserts no line is left.
+const SW = vi.hoisted(() => ({ on: true }));
+vi.mock('../../src/config/buyThisDossier.js', () => ({ get BUY_THIS_DOSSIER_ON() { return SW.on; } }));
 import { editModeActs } from '../../src/components/organic/editModeVerbs.jsx';
 
 const ROOT = process.cwd();
@@ -71,6 +75,15 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
     expect(buy?.node?.type?.name).toBe('BuyThisDossier');
     expect(buy.node.props).toMatchObject({ saveId: 'save-1', settlement: { name: 'Dunham' } });
     expect(buy.node.props.as?.name).toBe('BoxVerb');
+  });
+  test('SWITCH OFF (unit (64), hidden for release): export not allowed, no "edit-buy" line is pushed and no export line in its place', () => {
+    SW.on = false;
+    try {
+      const acts = editModeActs(base({ exportAllowed: false }), []);
+      expect(acts.length, 'the strip\'s other verbs stand').toBeGreaterThan(0);
+      expect(acts.find((a) => a.id === 'edit-buy')).toBeUndefined();
+      expect(acts.find((a) => a.id === 'edit-export')).toBeUndefined();
+    } finally { SW.on = true; }
   });
   test('THE EDIT TOGGLE\'S OWN GATE: no right to edit before launch, "Edit dossier" locked with the launch note; after launch it opens the pricing', () => {
     const locked = editModeActs(base({ canEdit: false }), [])[0];

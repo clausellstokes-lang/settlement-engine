@@ -193,9 +193,11 @@ describe('src/styles/foundersHall.css: the Hall\'s rules of its own, under the g
     expect(breaches(css, '.sg')).toEqual([]);
     for (const r of readRules(css)) for (const sel of r.selectors) expect(sel.startsWith('.sg.sg-hall'), sel).toBe(true);
   });
-  it('its paper is the page tone, flat (the Hall takes no wash)', () => {
+  // RE-AIMED (CURES LOOK B 3, unit (60)): the Hall stands on the wash (VIEW_GROUNDS `founders`), which is its paper; the
+  // square sheet of its own goes.
+  it('its paper is the wash: no sheet of its own', () => {
     const sheet = readRules(readFileSync(HALL_SHEET, 'utf8')).find((r) => r.selectors.includes('.sg.sg-hall .sg-sheet'));
-    expect(sheet?.decls).toEqual([{ prop: 'background', value: 'var(--sem-page-bg)' }]);
+    expect(sheet).toBeUndefined();
   });
 });
 

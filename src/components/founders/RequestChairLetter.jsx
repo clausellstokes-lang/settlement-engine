@@ -23,7 +23,7 @@
  * SIGNED-IN REQUIRED — an honor needs a bearer. An anonymous visitor sees the
  * control and is asked to sign in first, on a real link that returns to the Hall.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import {
   HALL_LETTER_PROMPTS, HALL_LETTER_MAX,
@@ -57,6 +57,22 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [sendError, setSendError] = useState(null);
+  // THE LETTER'S FIELDS GROW WITH THEIR TEXT (CURES LOOK B 3, unit (60a); the chair's cure of 11:25 UTC on 2026-12-16): each
+  // starts at two rows and grows as the house's notes field grows (organic/Devices.jsx FeintField `grow`, CURES LOOK 3: its
+  // height set to its text's on each change and on a resize), with no scroll inside it and no drag handle
+  // (styles/foundersHall.css).
+  const fieldRefs = useRef({});
+  useLayoutEffect(() => {
+    if (!writing) return undefined;
+    const fit = () => {
+      for (const el of Object.values(fieldRefs.current)) {
+        if (el) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; }
+      }
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [writing, answers]);
 
   useEffect(() => {
     let alive = true;
@@ -120,13 +136,14 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
               {p.help && <span className="sg-help-line">{p.help}</span>}
               <textarea
                 id={`sf-hall-letter-${p.key}`}
+                ref={(el) => { fieldRefs.current[p.key] = el; }}
                 // The <label htmlFor> above already binds this control; the
                 // explicit aria-label is here because the id is a template
                 // literal the a11y linter cannot resolve statically, and a
                 // control the linter cannot prove is labelled is one nobody can
                 // prove is labelled.
                 aria-label={p.label}
-                rows={5}
+                rows={2}
                 value={answers[p.key] || ''}
                 onChange={(e) => setAnswers((a) => ({ ...a, [p.key]: e.target.value }))}
                 className={errors[p.key] ? 'is-refused' : undefined}

@@ -79,8 +79,9 @@ export default function AccountProfileSection({
           size={56}
           ring="none"
           eager
-          square
         />
+        {/* THE PICTURE IS A CIRCLE (CURES LOOK B 3, unit (62); the chair's order of 11:18 UTC on 2026-12-16): the uploaded
+            picture and the letter standing in for it take the shared avatar's own circle (the `square` tile went). */}
 
         <div style={{ flex: 1 }}>
           {/* Display name */}

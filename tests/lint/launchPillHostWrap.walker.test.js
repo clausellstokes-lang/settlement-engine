@@ -82,7 +82,8 @@ const WRAPS = Object.freeze({
   'src/components/settlement/DeityAssignmentPanel.jsx': 2,
   'src/components/settlement/eventComposer/EventComposerDeityField.jsx': 1,
   'src/components/settlementDetail/SettlementDetailActions.jsx': 1,
-  'src/components/settlements/SaveQuotaMeter.jsx': 1,
+  // 'src/components/settlements/SaveQuotaMeter.jsx' LEFT (CURES LOOK B 3, unit (61)): its Upgrade is not drawn before
+  // launch, so it hosts no pill to wrap.
   'src/components/settlements/SettlementCard.jsx': 1,
 });
 

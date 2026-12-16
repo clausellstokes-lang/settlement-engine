@@ -35,6 +35,9 @@ import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import { proseFontSize } from '../../design/proseScale.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+import '../../styles/siteGrammar.css';
+import '../../styles/siteWash.css';
+import '../../styles/wash/wash-library.css';
 
 // THE EMPTY TABLE'S SENTENCE, KEPT WHOLE (site defects B, the sixteenth chair's ruling on
 // P28's walker red): the sentence is one literal, so tests/lint/presumedThings.walker.test.js
@@ -92,15 +95,18 @@ export default function DmScreen() {
   // D10, D11, D12), the grid closes over them, and no door is drawn inside this page.
   const realmOpen = !doorClosed(DOOR.REALM);
 
-  return (
-    <Page>
-      <PageHeader
-        title="DM Screen"
-        actions={settlement ? <Segmented options={AUDIENCE_OPTIONS} value={audience} onChange={setAudience} ariaLabel="View" /> : null}
-      />
-
-      {!settlement && (
-        <Card title="No settlement open">
+  // NO SETTLEMENT OPEN (CURES LOOK B 3, unit (58)): the title and the one line stand on the house's reading sheet (the
+  // wash its page is listed for, config/pageBackgrounds.js VIEW_GROUNDS `screen.empty`), the title in the sheets' face
+  // (`.sg h1`), the line's head an h3 as the card drew it. No word, link or press changes; with no settlement the
+  // header's control of views was not drawn, and is not.
+  if (!settlement) {
+    return (
+      <div className="sg">
+        <div className="sg-sheet sg-sheet--reading">
+          <div className="sg-head">
+            <h1>DM Screen</h1>
+          </div>
+          <h3>No settlement open</h3>
           {/* ONE LINK (site defects B, P28, 2026-12-06): the card named the library and gave
               no way there. "the Library" is the link, no word added, in the paragraph's own
               ink and underlined; a plain click navigates in place. */}
@@ -119,29 +125,36 @@ export default function DmScreen() {
             </a>
             {EMPTY_AFTER}
           </p>
-        </Card>
-      )}
-
-      {settlement && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: SP.lg, alignItems: 'start' }}>
-          <DossierSummary view={view} audience={audience} />
-
-          {/* Letter slot — V-B's Chronicler's Letter (fold-pass-2 mount). Shown on
-              both faces through its audience projection; renders null with no active
-              campaign. The panel carries its own header, so the Card supplies only
-              the frame + kicker (no dup title). */}
-          {realmOpen && (
-            <Card kicker="Session prep">
-              <ChroniclersLetterPanel campaign={activeCampaign} audience={audience} />
-            </Card>
-          )}
-
-          {/* DM-only tools. The player face never renders these. */}
-          {isDm && realmOpen && <AuspicePanel campaign={activeCampaign} />}
-          {isDm && <TableLedgerPanel />}
-          {isDm && realmOpen && <TemperamentPicker />}
         </div>
-      )}
+      </div>
+    );
+  }
+
+  return (
+    <Page>
+      <PageHeader
+        title="DM Screen"
+        actions={<Segmented options={AUDIENCE_OPTIONS} value={audience} onChange={setAudience} ariaLabel="View" />}
+      />
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: SP.lg, alignItems: 'start' }}>
+        <DossierSummary view={view} audience={audience} />
+
+        {/* Letter slot — V-B's Chronicler's Letter (fold-pass-2 mount). Shown on
+            both faces through its audience projection; renders null with no active
+            campaign. The panel carries its own header, so the Card supplies only
+            the frame + kicker (no dup title). */}
+        {realmOpen && (
+          <Card kicker="Session prep">
+            <ChroniclersLetterPanel campaign={activeCampaign} audience={audience} />
+          </Card>
+        )}
+
+        {/* DM-only tools. The player face never renders these. */}
+        {isDm && realmOpen && <AuspicePanel campaign={activeCampaign} />}
+        {isDm && <TableLedgerPanel />}
+        {isDm && realmOpen && <TemperamentPicker />}
+      </div>
     </Page>
   );
 }

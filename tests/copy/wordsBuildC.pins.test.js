@@ -60,7 +60,7 @@ export const ROWS = [
   ['RULED-7', 'F11', 'src/components/settlements/CampaignFolder.jsx', 'They will become unassigned, not deleted.', "in your Library, unassigned. The rest of the campaign is deleted with it${campaign.mapState ? ', its saved map included' : ''}. This cannot be undone."],
   ['RULED-7', 'D1', 'src/components/screen/DmScreen.jsx', 'eyebrow="At the table"', 'title="DM Screen"'],
   ['RULED-7', 'D3', 'src/components/screen/DmScreen.jsx', 'the two faces of the table', 'title="DM Screen"'],
-  ['RULED-7', 'D5', 'src/components/screen/DmScreen.jsx', 'Nothing on the table yet', '<Card title="No settlement open">'],
+  ['RULED-7', 'D5', 'src/components/screen/DmScreen.jsx', 'Nothing on the table yet', '<h3>No settlement open</h3>'],
   ['RULED-7', 'D6', 'src/components/screen/DmScreen.jsx', 'to set the table: its dossier', "'Open a settlement from the Library.'"],
   ['RULED-7', 'D7', 'src/components/screen/DmScreen.jsx', "'What the table sees' : 'At a glance'", 'Player view</Badge>'],
   ['RULED-7', 'V2', 'src/components/settlements/SaveQuotaMeter.jsx', 'and keep them across sessions', 'Save up to {FREE_SAVE_LIMIT} settlements with'],

@@ -208,7 +208,7 @@ export default function AccountIdentitySection() {
       <FieldLabel>Profile image</FieldLabel>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.lg, flexWrap: 'wrap' }}>
-        {/* one square initial tile on the Account, the profile's own (AccountProfileSection.jsx). */}
+        {/* one initial circle on the Account, the profile's own (AccountProfileSection.jsx). */}
         <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
           <Button
             variant="ghost" size="sm"

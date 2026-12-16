@@ -38,6 +38,8 @@
  * @param {{ onNavigate?: (view: string) => void }} props
  */
 import '../../styles/siteGrammar.css';
+import '../../styles/siteWash.css';
+import '../../styles/wash/wash-first-hundred.css';
 import '../../styles/foundersHall.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useStore } from '../../store/index.js';

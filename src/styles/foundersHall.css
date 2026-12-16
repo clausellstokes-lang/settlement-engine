@@ -16,8 +16,9 @@
       it), the role word of a staff founder, and the seated line as the row's figure.
    4. THE LETTER. The letter's fields at the grammar's measures; its box flat and square. */
 
-/* 1. THE PAPER */
-.sg.sg-hall .sg-sheet { background: var(--sem-page-bg); }
+/* 1. THE PAPER. In the house look (CURES LOOK B 3, unit (60)) the Hall stands on the wash as the house's other pages do
+   (VIEW_GROUNDS `founders`, its sister roll's outline): the wash is its paper, dissolving into the painting at every edge,
+   with the headroom of a made town's page; the square sheet of its own that stood here goes. */
 
 /* The house seal at the head, over the kicker (the shared HouseDevice draws its own size). */
 .sg.sg-hall .sg-head > img { display: block; margin: 0 0 var(--space-2); }
@@ -72,10 +73,14 @@
   font-size: 16px;
   line-height: 1.5;
   color: var(--oc-ink-strong);
-  background: var(--sem-page-bg);
-  border: 1px solid var(--oc-btn-border);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--oc-btn-border);   /* A FIELD IS AN UNDERLINE (unit (60)): one rule beneath, no box */
   border-radius: 0;
-  resize: vertical;
+  padding-left: 0;
+  padding-right: 0;
+  resize: none;       /* (60a) it grows with its text, as the notes field does: no drag handle, no scroll inside it */
+  overflow: hidden;
 }
-.sg.sg-hall .sg-hall-letter textarea.is-refused { border-color: var(--oc-rubric); }
+.sg.sg-hall .sg-hall-letter textarea.is-refused { border-bottom-color: var(--oc-rubric); }
 .sg.sg-hall .sg-hall-refusal { color: var(--oc-rubric); }

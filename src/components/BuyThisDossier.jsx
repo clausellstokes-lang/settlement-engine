@@ -25,6 +25,7 @@
  * paid download; it only forgoes the later auto-upgrade.
  */
 
+import { BUY_THIS_DOSSIER_ON } from '../config/buyThisDossier.js';
 import { useEffect, useState, useId } from 'react';
 import { Download, Save } from 'lucide-react';
 import { useStore } from '../store/index.js';
@@ -62,6 +63,16 @@ export function resolveExportAccess({ tier, canExportFreely, saveId, entitled })
 }
 
 /**
+ * HIDDEN FOR RELEASE (CURES LOOK B 3, unit (64); config/buyThisDossier.js): while the switch is off the control draws
+ * nothing at all, wherever it is mounted; on, it is the control below, unchanged.
+ * @param {Parameters<typeof BuyThisDossierControl>[0]} props
+ */
+export default function BuyThisDossier(props) {
+  if (!BUY_THIS_DOSSIER_ON) return null;
+  return <BuyThisDossierControl {...props} />;
+}
+
+/**
  * @param {object} props
  * @param {object} props.settlement                    — the in-memory or saved settlement.
  * @param {string|null} [props.saveId]                 — the SAVED settlement id, or null for a draft.
@@ -72,7 +83,7 @@ export function resolveExportAccess({ tier, canExportFreely, saveId, entitled })
  * @param {import('react').ElementType} [props.as]      : the control it draws with, its one prop of form (the house button by
  *   default; the dossier's bookmarks hand their own, organic/DraftActions.jsx): what it does, gates and says is the same with either.
  */
-export default function BuyThisDossier({ settlement, saveId = null, onSignIn, onSaveFirst, onNavigate, size = 'sm', as: Control = Button, besideTheSave = false }) {
+function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirst, onNavigate, size = 'sm', as: Control = Button, besideTheSave = false }) {
   const mobile = useIsMobile();
   const tier = useStore(s => s.auth?.tier);
   const canExportFreely = useStore(s => (typeof s.isElevated === 'function' && s.isElevated())
