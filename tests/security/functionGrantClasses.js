@@ -50,6 +50,13 @@
  * get_gallery_comment_votes(uuid) ANYONE (granted to authenticated and anon by name: an open page reads a comment's count) and
  * toggle_gallery_comment_vote(uuid) USER (granted to authenticated by name; it refuses a caller with no sign-in itself, as
  * toggle_gallery_reaction does). ANYONE +1, USER +1.
+ * COMMUNITY REPLIES 1 (2026-12-16), by hand, by the grants migration 221 states: _gallery_comment_shown(uuid),
+ * _gallery_comment_nameable(uuid) and _gallery_comment_notify(uuid) NOBODY (each revoked from public, anon and authenticated;
+ * they run only inside the SECURITY DEFINER comment writers and readers); reply_gallery_comment(uuid,text),
+ * list_gallery_comment_mention_names(uuid), list_my_gallery_comment_notices(integer),
+ * get_my_gallery_comment_notice_unread_count(), mark_gallery_comment_notice_read(uuid) and clear_gallery_comment_notice(uuid)
+ * USER (221 revokes each from public and anon and grants it to authenticated by name; a caller with no sign-in is refused
+ * by the writers and gets nothing from the readers, as toggle_gallery_comment_vote does). NOBODY +3, USER +6.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -110,6 +117,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_carry_tie_role(jsonb,jsonb,text)": 'NOBODY',
   "_gallery_chronicle_entry(jsonb)": 'NOBODY',
   "_gallery_chronicle_json(jsonb)": 'NOBODY',
+  "_gallery_comment_nameable(uuid)": 'NOBODY',
+  "_gallery_comment_notify(uuid)": 'NOBODY',
+  "_gallery_comment_shown(uuid)": 'NOBODY',
   "_gallery_hidden_power_names(jsonb)": 'NOBODY',
   "_gallery_mask_forms(text[])": 'NOBODY',
   "_gallery_mask_strings(jsonb,text[])": 'NOBODY',
@@ -250,6 +260,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "cleanup_recovery_rate_limits(integer)": 'SERVER',
   "cleanup_token_buckets(integer)": 'SERVER',
   "cleanup_user_action_rate_limits(integer)": 'SERVER',
+  "clear_gallery_comment_notice(uuid)": 'USER',
   "clear_recovery_lockout(uuid)": 'SERVER',
   "clear_recovery_lockout_by_email(text)": 'SERVER',
   "compare_and_swap_campaign_content_binding(uuid,text,text,uuid,text,jsonb,jsonb)": 'USER',
@@ -299,6 +310,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "get_gallery_reaction_state(uuid)": 'ANYONE',
   "get_gallery_vote_state(uuid)": 'ANYONE',
   "get_my_email_preferences()": 'USER',
+  "get_my_gallery_comment_notice_unread_count()": 'USER',
   "get_my_operator_message(uuid)": 'USER',
   "get_my_operator_service_export()": 'USER',
   "get_my_operator_unread_count()": 'USER',
@@ -336,11 +348,13 @@ export const FUNCTION_CLASSES = Object.freeze({
   "list_featured_dossiers()": 'ANYONE',
   "list_featured_maps()": 'ANYONE',
   "list_founder_seats_public()": 'ANYONE',
+  "list_gallery_comment_mention_names(uuid)": 'USER',
   "list_gallery_comments(uuid)": 'ANYONE',
   "list_gallery_dossiers(integer,integer,text,text,jsonb,boolean)": 'ANYONE',
   "list_gallery_maps(integer,integer,text,text,jsonb)": 'ANYONE',
   "list_gallery_more_by_creator(text,integer)": 'ANYONE',
   "list_gallery_reports(text,integer)": 'USER',
+  "list_my_gallery_comment_notices(integer)": 'USER',
   "list_my_gallery_dossiers()": 'USER',
   "list_my_operator_messages(integer,timestamp with time zone,uuid)": 'USER',
   "list_my_tickets()": 'USER',
@@ -354,6 +368,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "load_sim_metrics(jsonb)": 'SERVER',
   "mark_account_deletion_auth_revoked(uuid,uuid)": 'SERVER',
   "mark_application_command_reconcile(uuid,text,text,text)": 'NOBODY',
+  "mark_gallery_comment_notice_read(uuid)": 'USER',
   "mark_low_balance_notified(uuid,text)": 'SERVER',
   "mark_operator_message_read(uuid)": 'USER',
   "market_k_min_campaigns()": 'SERVER',
@@ -398,6 +413,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "release_payment_refund_obligation_lease(text,uuid,text,integer)": 'SERVER',
   "release_stripe_webhook_event(text,uuid)": 'SERVER',
   "renew_operator_message_delivery_job_lease(uuid,uuid,integer)": 'SERVER',
+  "reply_gallery_comment(uuid,text)": 'USER',
   "report_ai_usage(date,date)": 'SERVER',
   "report_application_command_health(integer)": 'SERVER',
   "report_channel_funnel(date,date)": 'SERVER',

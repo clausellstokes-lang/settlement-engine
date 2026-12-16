@@ -675,6 +675,8 @@ export async function fetchGalleryComments(settlementId) {
     updatedAt: row.updated_at,
     canDelete: !!row.can_delete,
     authorLabel: row.author_label || (row.moderated ? '' : 'A DM'),
+    // 221: a reply names the comment it answers and its thread's top; the maker's mark never on a tombstone.
+    replyToId: row.reply_to_id || null, threadId: row.thread_id || null, isMaker: !row.moderated && row.is_maker === true,
   }));
 }
 

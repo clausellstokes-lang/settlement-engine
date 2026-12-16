@@ -1,0 +1,118 @@
+# COMMUNITY REPLIES 1: STATE (lane `lane/community-replies-2026-12-16`)
+
+Seat: COMMUNITY REPLIES 1, a builder (SECURITY CLASS) seat of the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK).
+Seated 2026-12-16 about 08:36 UTC. Base: `a22f00d47ab828099adefa4de806af634cf121b8` (THE SIXTH MERGE, the tip of
+`lane/fifth-join-2026-12-13`), read equal at seating. Brief: the seating message, point 5 (the owner's words of about 08:21
+UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; the owner applies 221 himself, after 220.
+
+## WHERE IT STANDS (written 2026-12-16 08:53 UTC)
+
+- R1, THE DATABASE HALF: BUILT, this push. Migration 221, its library, its tests, red first.
+- R2, THE PAGE HALF: NOT BEGUN. It waits on GALLERY VISITOR 1's Community tab: the chair sends the commit to merge by
+  message. Its visible lines are drafted and sent to the chair BEFORE they are built.
+
+## R1: WHAT IS BUILT
+
+| File | What |
+|---|---|
+| `supabase/migrations/221_gallery_comment_replies.sql` | NEW. The comment a reply answers and its thread's top (two columns on `gallery_comments`, both or neither); the notices table (a deny-all wall: RLS on, no rule, no client grant); `reply_gallery_comment`; `add_gallery_comment` re-made (195's body whole, then its notices); `list_gallery_comments` re-made (172's columns and tombstone, with the threads and the maker's mark); the @ list; the caller's own notices (list, unread count, mark read, clear); three helpers no client role executes. |
+| `src/lib/galleryCommentReplies.js` | NEW. The client of 221: the reply, the @ list, the notices. |
+| `src/lib/gallery.js` | One line: a comment's row carries `replyToId`, `threadId`, `isMaker` (never on a tombstone). |
+| `tests/security/galleryCommentReplies.pglite.test.js` | NEW. 47 cases on the REAL 221 run whole (twice: idempotent), upon the real 125 counter, 169 report and hide, 059 delete. |
+| `tests/lib/galleryCommentReplies.test.js` | NEW. 5 cases on the client. |
+| `tests/security/functionGrantClasses.js` | 9 rows by the grants 221 states (signed below). |
+
+## THE GUARANTEES, EACH HELD BY ITS BLOCK OF THE SECURITY SUITE
+
+G1 a reply answers a comment of the same settlement, stored under its thread's top comment, never deeper. G2 a reply is
+written only by a signed-in account, under every rule of a comment (length, the SHARED 20-an-hour counter, the civility
+guard, report, hiding, the author's delete). G3 a reply is never shown without the comment it answers. G4 a notice is read,
+marked read and cleared only by its account. G5 a notice carries only the settlement's public name and link, the writer's
+name as the page prints it and the first words. G6 no notice for your own reply or @name; one a comment for each account.
+G7 an @name makes a notice only for an account that may be named on that settlement. G8 a hidden or removed comment or
+reply leaves no notice that shows its words. Plus the MAKER mark (never on a tombstone) and the reader's columns.
+
+## RED FIRST, AND THE PLANTS
+
+- On the base: the security suite RED (the presence case fails, 46 held); the client suite RED (its module missing).
+- With 221: security 47 of 47, client 5 of 5 with `tests/lib/gallery.test.js` (55 of 55 together).
+- 18 plants in 221, each reds the security suite, one guarantee at least each (G1 1, G2 3, G3 2, G4 3, G5 2, G6 2, G7 2, G8 2,
+  the MAKER mark 1); 221's sha256 `fdafc2cd07c872e223782655150b53d0095004670a7027b80c84198716b092de` before and after.
+- 3 plants in the client (the mark on a tombstone, an open notice kind, an @ list of any string), each red; each file's sha256
+  equal after.
+
+## THE GUARDS THAT READ EVERY MIGRATION, ON THE BASE AND ON THIS TREE (by name)
+
+Green on both: hostedDefaultGrants (53, with the 9 rows), migrationSearchPathPin, migrationGrantPosturePin, actionVelocity
+(it reads `add_gallery_comment`'s own body for its gates: 221 keeps them in it), galleryCommentModeration,
+migration213AccessClosures, moneyRpcNetCurrentGuards, migrationRollbackDiscipline (221 carries `-- @rollback:`),
+migrationRefIntegrity, galleryCommentVotes, civilityGuard, tests/lib/gallery.
+
+RED ON THE BASE AND STILL RED, NOT REPAIRED (not this lane's): `tests/docs/docCounts.test.js` (ARCHITECTURE.md's migration
+count), `tests/ops/migrationRehearsal.test.js` (218 stands outside its waves), `tests/lint/netCurrentExtractorAnchor.walker`
+(two other lanes' files), and three UI cases: `tests/components/galleryPage.test.jsx` (two: the detail page opens, a
+signed-in report) and `tests/ui/galleryCommentsTombstone.test.jsx` (the report through the kebab menu); the same three on the
+base.
+
+## FOR THE OWNER'S SIGNING (figures this lane does not sign)
+
+| Where | Old | New | Held by |
+|---|---|---|---|
+| `ARCHITECTURE.md` "migrations/** (N)" | 217 (the base already has 218 files) | the count when 219 and 220 join, 221 included | `tests/docs/docCounts.test.js` |
+| `scripts/ops/migrationRehearsalCore.mjs` repository head and its waves | 217, pending 96 | 221 with 218 to 221 in waves, pending 100 | `tests/ops/migrationRehearsal.test.js` |
+| The owner's list of migrations to apply | through 220 | 221 after 220 | the owner's hand |
+
+## SIGNED BY THE SEAT (N-96)
+
+- `tests/security/functionGrantClasses.js`: + 3 NOBODY (`_gallery_comment_shown(uuid)`, `_gallery_comment_nameable(uuid)`,
+  `_gallery_comment_notify(uuid)`), + 6 USER (`reply_gallery_comment(uuid,text)`, `list_gallery_comment_mention_names(uuid)`,
+  `list_my_gallery_comment_notices(integer)`, `get_my_gallery_comment_notice_unread_count()`,
+  `mark_gallery_comment_notice_read(uuid)`, `clear_gallery_comment_notice(uuid)`), each by the grant 221 states, and its
+  header's note. Counts: NOBODY +3, USER +6; SIGNED_IN_ONLY unchanged (4).
+
+## CHOICES MADE, FOR STRIKING
+
+1. The notices stand in their own table, read only through their own functions, not inside the site's messages; R2 shows
+   both in Messages under one unread badge (the client adds the two counts).
+2. A notice keeps no words: they are read live, so a notice whose comment is hidden, removed, off the page, or whose
+   settlement is no longer public, is neither listed nor counted (if a hide is lifted, it shows again).
+3. A reply to a reply tells the one answered, not the thread's top author.
+4. A hidden comment cannot be answered; the replies already under it stand under its tombstone. A comment its author
+   removed takes every reply under it off the page (their rows are kept, as a removed comment's are).
+5. The maker may be named on their settlement whenever they have a public name, commented or not: the page's own record
+   already carries the maker's public name. Others may be named once a live comment of theirs stands on the page.
+6. At most ten accounts are told of @names in one comment, in the order first named.
+7. "The first words": the first 140 characters.
+8. The page's window: the newest 100 top comments, each with its replies oldest first, at most 500 replies in all.
+9. The @ list leaves out the caller; a signed-out reader gets none.
+10. `add_gallery_comment` is now also revoked from visitors by name (it already refused them inside).
+11. A comment's row deleted outright (an account's deletion) takes the replies under it (a reply is never shown without
+    what it answers).
+12. The stored comment count (the dark bar's) already counts replies, as (d) asks; it also counts a reply under a comment
+    its author removed, which the page does not show. Not changed here (it lives in the 217 tile reader): an optional
+    follow-up.
+13. No new server words: a reply's refusals are a comment's ("Comment cannot be empty", "Comment is too long", the
+    civility line, the rate line, 169's "Comment is not available"). The rate line keeps its long dash, written as
+    `chr(8212)` so the pushed file holds none.
+14. A notice is marked read or cleared one at a time; no "mark all" (not in the ruling).
+15. Developer-facing guard strings in the client (never printed by a page today): "Messages require a page limit from 1 to
+    100." is new; "Messages are unavailable in this environment.", "Messages returned an invalid unread count." and "A
+    message id is required." are the site's messages client's own.
+
+## WORDS A VISITOR WILL READ
+
+None added or changed in R1.
+
+## RESUME PLAN (a successor on another account starts here alone)
+
+1. `git fetch origin lane/community-replies-2026-12-16` and check out its tip; `npm ci`. Read COMMON-TWENTIETH,
+   COMMON-TWENTY-FIRST and this lane's seating message in `docs/chair/2026-12-15/twenty-first/seats/` on the record
+   branch `lane/chair-2026-11-08`, then the chair's file for entries naming COMMUNITY REPLIES.
+2. R1 is done. Re-run `npx vitest run tests/security/galleryCommentReplies.pglite.test.js tests/lib/galleryCommentReplies.test.js`
+   (47 and 5 green) before building on it.
+3. R2 waits on the chair's message naming GALLERY VISITOR 1's Community tab commit. Then: merge it; draft every new visible
+   line (Reply, the open reply line, the @ list, the MAKER mark, the count, the phone's order, the notices in Messages) and
+   send the drafts to the chair BEFORE building; build on the fast track for the look; the comment likes on replies follow
+   `GALLERY_COMMENT_VOTES_ON` unchanged. Yours: the comment box, the comment list, the replies, the @ list, the notices,
+   Messages' new kind. Not yours: any composer of a shared settlement, any reader of the stored settlement, the share panel,
+   the sign-in pop-up, the Community tab's frame.
