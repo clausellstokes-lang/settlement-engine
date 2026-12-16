@@ -11,8 +11,8 @@ the words are not fast track: each unit's words in a commit of their own whose s
 
 | unit | what | state |
 |---|---|---|
-| (n1) | the page not found: the address kept as typed, a page of its own; the notice over Create, its mount and its two keys go | BUILT (code `b61e0cd37`, WORDS `79a9faa33`) |
-| (n2) | an unknown Gallery collection shows (n1)'s page, "Browse the Gallery" to /gallery | not begun |
+| (n1) | the page not found: the address kept as typed, a page of its own; the notice over Create, its mount and its two keys go | BUILT `c2f575509667934c3a8392a8dd4923f68b5ad5b2` (code `b61e0cd37`, WORDS `79a9faa33925043d3e45389030dc00a5416c6ae9`) |
+| (n2) | an unknown Gallery collection shows (n1)'s page, "Browse the Gallery" to /gallery | BUILT (code `90bf8cc2e`, WORDS `5eb0dd38170335e127de621ad682d1ac8fa32191`; tip in the chair's message) |
 | (n3) | the bare address goes to /home for everyone | not begun |
 | (n4) | the two screens when a page fails to draw | not begun |
 | (n5) | the update notice, a strip of paper; "Dismiss" becomes "Not now" | not begun |
@@ -54,6 +54,29 @@ the words are not fast track: each unit's words in a commit of their own whose s
 | `refusals.pageNotFound.rubric` | No such page | (gone) |
 | `refusals.pageNotFound.body` | There is no page at {path}. | (gone) |
 
+## UNIT (n2)
+
+- `src/components/gallery/GalleryHubPage.jsx`: for a collection the site does not have (`resolveHub` gives none) it
+  returns `<NotFoundPage action={t('notFound.toGallery')} to="/gallery" />`, and an effect names "Page not found" in
+  the tab through `setViewStateTitle('gallery', ...)`, given back when it goes. Nothing else of the hub page moves.
+- Re-aimed: `tests/components/gallery/galleryHubPage.test.jsx` (two cases) and `tests/design/galleryHubForm.test.jsx`
+  (one case) from the notice's line and button to the page's heading and its button; their `useRoute` mocks gain
+  `navigatePath`.
+- MEASURED (`/gallery/terrain/lava_fields`, signed out): at 1440 and 768 the sheet's top 191, width 666 (the reading
+  sheet inside the Gallery's working-width paper); at 390 top 103, width 390. Title "Page not found ·
+  SettlementForge"; one button "Browse the Gallery", `--blot-ink` `#AE8222`; the header lights Gallery.
+- Tests by name, green: galleryHubPage, galleryHubForm, notFoundPage.
+- NAME MEETING: GALLERY VISITOR 1's lane changed the old line to "That gallery collection does not exist."; the joiner
+  resolves the meeting to this lane's page (the line and its button are gone here).
+
+### WORDS OF (n2), old beside new (commit `5eb0dd381`)
+
+| where | old | new |
+|---|---|---|
+| `notFound.toGallery` (`src/copy/en.js`) | (none) | Browse the Gallery |
+| `GalleryHubPage.jsx`, a literal | This collection does not exist. | (gone; the page's title and line) |
+| `GalleryHubPage.jsx`, a literal | Go to the Gallery | (gone; "Browse the Gallery") |
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (n1) The page is a view of the shell (`not-found`), not a route: it has no path, so no table the sitemap or the
@@ -66,6 +89,9 @@ the words are not fast track: each unit's words in a commit of their own whose s
 4. (n1) The line stands in `.sg-prose` (16 px body), the button in `.sg-actions` under it; no kicker over the title.
 5. (n1) The apostrophes are the straight one, as the order says. MEASURED: of the lines of `src/copy/en.js` whose words
    hold an apostrophe, 40 write the curly one and 2 the straight one; the order's parenthesis was followed.
+6. (n2) The page stands on the Gallery's own painting and working-width paper, and the header lights Gallery: the view
+   is the Gallery's; the sheet inside is the reading sheet.
+7. (n2) The tab names "Page not found" (the page's own heading), as (n1)'s does.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -80,6 +106,9 @@ the words are not fast track: each unit's words in a commit of their own whose s
    scratch worktree; not this lane's.
 2. (n1) The sheet's height: the page sets none; at a tall window the paper runs to the footer as About's does. Unit (65)
    of CURES LOOK B 3 is the rule and reaches this page in a merge.
+
+3. (n2) The unknown collection's head stays indexable with a canonical to its own address (the Gallery view's head);
+   (n1)'s noindex and no canonical are not given to it.
 
 ## NAME MEETINGS FOR THE JOINER
 
