@@ -295,6 +295,12 @@ lane's tip): (a) the first screen's census counts one control more than the guar
 markup mismatch: a re-recording is a kept stop (a golden), owed the chair's word before any change; (d) the ground's table
 lists `settlement` under Create's pages (VIEW_GROUNDS `generate.settlement`, DOSSIER GROUND), which the guard says it must
 not. Nothing changed for (4).
+THE CHAIR'S WORD OF 04:36 UTC ON (c): SIGNED ON CONDITIONS. Re-record each of the two snapshots only once (26) and (36) are
+merged into this lane, and only if each diff shows nothing but the owner's ordered changes to Create's first screen: forge and
+Designer mode on one row, the line "Set the details yourself." and the rules between them gone ((26)); the size rail's chosen
+option the black blot, its line gone ((36)). Any other change in a snapshot's diff is a STOP (send its words). Each snapshot's
+diff, old beside new, goes into this STATE. (a), (b) and (d) are cured in the code or by re-aiming a case to the ordered
+markup, never by deleting, skipping or weakening one.
 
 ## UNIT 7: THE SECOND MERGE'S OWN LIST. BUILT (nothing to change) (CURES REDS 2)
 
