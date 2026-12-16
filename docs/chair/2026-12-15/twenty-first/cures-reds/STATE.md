@@ -81,6 +81,15 @@ RUNS after the cure: the four spec files `saved-bar-name-first`, `arrow-header`,
 23 passed, 4 skipped; `draft-verbs-box` the box cases 3 of 3 and `bookmarks-one-spot` (1) green; `frameFloatingPanel` 8 of 8 (run
 three times), `dossierBarLive` green; eslint on the changed files clean.
 
+## UNIT 3: THE GALLERY LIST'S GUARDS AND THE BOX'S BAR CASE. BUILT
+
+| case | cause | what was done |
+|---|---|---|
+| `tests/design/galleryListGuards` x15 (the frame's keys) | the one merge joined the public frame on the dossier's wash (X-7 point 5 (a): the joining stands) | RE-AIMED: a frame of the view pins the wash named dossier on the dossier's sheet, its first seven fields today's, as the hubs are pinned |
+| `e2e/dossier-bookmarks-box` a made draft on Create | the bar stands in flow (the ground's form) and is no longer sticky | RE-AIMED (X-7 point 2 (k), the precedent): the bar found by `[data-dark-bar]` in the sheet's place, as the file's 390 case finds it |
+
+RUNS: `galleryListGuards` green; the box's case green (1 of 1); eslint clean.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. UNIT 2, the bar's inset written as `clamp(1rem, 4%, 2.5rem)` (the kit page's own clamp with a percentage in place of cqi), not
@@ -92,7 +101,7 @@ three times), `dossierBarLive` green; eslint on the changed files clean.
 1. Full clone, `npm ci`. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, the seating message in `seats/` (or
    `prompts/START-CURES-REDS-1.txt`) and the chair's file X-7 onward on `lane/chair-2026-11-08`, then this file.
 2. The base reds above are this lane's base figures (N-96 (d)).
-3. Units (1) and (2) are BUILT and pushed. Next: units (3) to (7) in the seating's order, each pushed alone by
+3. Units (1) to (3) are BUILT and pushed. Next: units (4) to (7) in the seating's order, each pushed alone by
    `git push origin HEAD:refs/heads/lane/cures-reds-2026-12-16`.
 4. Browser cases: a scratch config outside the tree importing `playwright.config.js`, `testDir` the repository's
    `e2e`, workers 1, trace off, `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, the first two web
