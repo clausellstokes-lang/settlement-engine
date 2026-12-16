@@ -5,42 +5,24 @@ Lane: `lane/strict-l-2026-12-16`, made at `a22f00d47ab828099adefa4de806af634cf12
 equal at seating. The unit file is point 5 of the seating message (to stand on the record as
 `docs/chair/2026-12-15/twenty-first/prompts/START-STRICT-L-1.txt`).
 
-## STATUS at 09:06 UTC on 2026-12-16: STOP, before the table
+## STATUS at 09:43 UTC on 2026-12-16: THE TABLE PUSHED; THE BUILD NEXT
 
-The seating message, part one: "If any other file holds a copy of these words (under `supabase/functions/` or
-elsewhere), name its path in your table's first lines and change it only together with the template, by the test that
-holds the two equal; if no test holds them equal, STOP and say so." The measure (COMMON point 4, measure first):
+The STOP of 09:06 UTC (the mails' second copy in `supabase/functions/send-email/index.ts`, no test holding the two
+equal, four lines already differing) was RULED by the chair by message at 09:23 UTC: (1) a parity case, red first on
+the four lines, then the cure, the hosted file's `TEMPLATES` words alone changing; (2) links take the canonical path of
+`src/lib/routes.js` in both copies, and no long dash in any mail (a colon where it stood); (3) seven mails in scope,
+`ops_error_alert` out of the pass but under the parity case. The measure's facts stand in the table's head.
 
-1. A SECOND COPY EXISTS: `supabase/functions/send-email/index.ts`, its `TEMPLATES` (lines 56 to 186 on the base). It is
-   the copy the hosted function actually sends; `src/lib/emailTemplates.js` is read by tests and by nothing that
-   mails.
-2. NO TEST HOLDS THE TWO EQUAL. `tests/lib/emailTemplates.test.js` checks the keys only, by regex, and the Founder
-   count ("first 30 supporters") on both sides. `tests/edgeFunctions/retentionWarningPlaceholders.contract.test.js`
-   checks the retention mail's placeholder names on both sides. `tests/config/tierFacts.contract.test.js` names the
-   parity scan and checks no mail word. No other test reads the edge copy's words.
-3. THE TWO COPIES ALREADY DIFFER, read line by line on the base (four lines): `save_confirmation`'s Library link
-   (`/settlements` here, `/?view=settlements` there); `credit_low`'s plans link (`/pricing` here, `/?view=pricing`
-   there); `founder_thank_you`'s "permanent: Cartographer-tier" (a long dash there); `ops_error_alert`'s
-   "signature(s): over" (a long dash there).
-4. EIGHT TEMPLATES, NOT SIX: welcome, save_confirmation, export_confirmation, credit_low, founder_thank_you,
-   cap_warning, retention_warning, ops_error_alert. The file's own head still says six.
-5. NO HTML BODY EXISTS: every template's `html` is `null` here, and the edge copy has no html field; the send passes
-   subject and text alone. "The plain text and the HTML say the same words" is met vacuously.
-6. WHAT CAN BE SENT TODAY (read from the edge function, not changed): `cap_warning` on the open path; `welcome` alone
-   on the signed-in path (`SESSION_TEMPLATES`); `retention_warning` on the nightly sweep's path. The other five names
-   are refused on the signed-in path until their senders are built.
-
-Nothing is changed. The table is not made. What the chair must rule: whether a parity test (the edge copy's subject
-and text equal to the template's, line for line) is mine to add, red first on the four lines of item 3, and which
-side's links and dashes win; or another way.
+`TABLE.md` beside this file: 49 rows; KEPT 26, REWRITTEN 5, GONE 1, HELD 17 (16 held kinds drafted, unbuilt; one out
+of the pass). Part two's two lines apart.
 
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/strict-l-2026-12-16` and stand at its tip; `npm ci`.
-2. Fetch the record (`lane/chair-2026-11-08`) and read the end of
-   `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` for the ruling on this STOP. Without it, build
-   nothing.
-3. On the ruling: make `TABLE.md` beside this file, every line of all eight mails (subject and text, each
+2. The STOP is ruled (above). Fetch the record (`lane/chair-2026-11-08`) and read the end of
+   `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` for newer entries naming this seat.
+3. `TABLE.md` stands; if its second pen section is empty, run it (section G). Then build: the parity case red first
+   (one commit), then the cure (rows REWRITTEN and GONE, the hosted copy equal); see the table and below. The table, every line of all eight mails (subject and text, each
    placeholder filled and empty), per `docs/chair/2026-12-14/twentieth/prompts/START-STRICT-PASS.txt` sections B to
    H; the held kinds (money, credits, a plan, consent, what is kept of an account, a Founder's promise) drafted, never
    built. Push it, one line to the chair, then build the rest of part one, then part two (STRICT B 1's rows 5 and 20,
