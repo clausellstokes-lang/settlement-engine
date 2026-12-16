@@ -502,7 +502,7 @@ sheet's frame, its inks as the site's tokens, its close "×" now "Close": anothe
 ## CLOSE (CURES LOOK 2)
 
 CLOSED AT THE SEAT'S LINE (its own estimate, 300,000), 2026-12-16 about 04:45 UTC, at the tip that carries this file. BUILT AND
-PUSHED: (27), (28), (29), (30), the third merge merged, (31), the Account's held parts measured as standing, (21). NOT BUILT: (37).
+PUSHED: (27), (28), (29), (30), the third merge merged, (31), the Account's held parts measured as standing, (21). NOT BUILT: (37), and the privacy notes' unit ruled at 04:10 UTC (RESUME PLAN 2b to 2d).
 Sent to the chair and not yet ruled: the Data section's privacy block under the floor (held by (31)); the Crisis tab's missing link
 sign (below). Scratch (a vite server, the walk scripts, a base worktree) is lost with this session and is not needed.
 
@@ -541,6 +541,20 @@ sign (below). Scratch (a vite server, the walk scripts, a base worktree) is lost
    the old underline (`organicIndexTabs`, `organicDevices`, `lookChromeIndexTabs`). Pictures at 1440 and 390: Overview chosen,
    Plot Hooks chosen, a crisis town (`generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })`)
    with Crisis chosen. Push, one line to the chair, CHOICES MADE in STATE.
+   AMENDED BY THE CHAIR'S MESSAGE OF 04:10 UTC (the owner's word of about 04:09 UTC, "So I want the three sides tab borders for the
+   main tabs and the blotch for the sub tabs"), arrived after this seat's close: (37)(d) IS REPLACED: the MAIN row keeps its
+   three-sided box; the chosen main tab is drawn as before unit (15) (its box on three sides joined to the row's rule, on the ground,
+   its hover as before), and (15)'s underline on the main row goes: undo (15)'s main-row rule (`.lk-tabs__group.is-on` in
+   `organicDevices.css`) within (37) on this tree, never touching a merge; KEEP (15)'s phone cure: at 390 and 360 every main tab's
+   word ("SUMMARY" first) stays inside its box and does not run into the next tab (choose how, list it in CHOICES MADE). (37)(f): the
+   Account's list (ACCOUNT SHEET 1's, marked by weight) is LEFT AS IT STANDS; (f) covers only rows that still underline their
+   choice (`.lk-edit-tab`; `MobileTabStrip` only where it still underlines).
+2c. AFTER (37), ITS OWN SMALL UNIT, RULED BY THE CHAIR AT 04:10 UTC: the Data section's privacy block notes
+   (`src/components/PrivacySettings.jsx`, its 11 px lines) go to 14 px, every word unchanged, the block's controls, their order and
+   their behaviour untouched: size only.
+2d. ACCEPTED BY THE CHAIR SINCE: (31) at 04:10 UTC (fifth merge); (21)'s two retaken captures SIGNED at 04:17 UTC, editorHalo A2a
+   and A2b to TO FIX AFTERWARDS as another lane's redraw (fifth merge); (29) at 04:46 UTC, read whole with its security diff (sixth
+   merge), the two constants kept.
 3. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
    `--no-verify`. After each push one line to the chair (session_019yED1Q88q87QZZumdG6rAK): CURES LOOK 2 UNIT <n> BUILT <sha>,
    with the count of CHOICES MADE; or CURES LOOK 2 STOP and the label. Scratch tools (a vite server in `--mode e2e`, Playwright
