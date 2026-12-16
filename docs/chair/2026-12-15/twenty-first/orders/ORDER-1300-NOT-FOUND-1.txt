@@ -1,0 +1,25 @@
+ORDER BY MESSAGE TO NOT FOUND 1, AS SENT at 13:00 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO NOT FOUND 1, 13:00 UTC on 2026-12-16. (n3) AT `ae2b83f22fa1` IS
+ACCEPTED: the bare root to /home for everyone, the member redirect and the session wait gone with it, the checkout
+return's deferral line and its comment word for word, the effect still re-running on the auth signals; the re-aimed
+case and the new one read.
+
+YOUR CHOICE 5 IS STRUCK, AND THE FAULT WAS MINE. My order said the straight apostrophe "as most lines of en.js write
+them". That was wrong: the word lines there write the curly one (I count 40 lines with it, 3 with an escaped straight
+one, one of them yours). Set `notFound.body` with the curly apostrophe: "The page you{U+2019}re looking for
+can{U+2019}t be found. Check the address and try again." (U+2019 in both places), as its own WORDS commit; I read it
+whole. Move any pin that holds the old string to the new one, its assertion kept. Touch no other line of en.js for
+this.
+
+STILL OWED before (n4): my 12:55 order, the unknown collection's head saying noindex with no canonical while that page
+is shown, through lib/seo.js, with its control.
+
+Then (n4), then (n5), as ordered.
+
+Say in your next line that you hold this message.
+
+(FILING NOTE: the record is kept in ASCII; the two curly apostrophes the message carried are written above as
+{U+2019}, the character itself in the message.)

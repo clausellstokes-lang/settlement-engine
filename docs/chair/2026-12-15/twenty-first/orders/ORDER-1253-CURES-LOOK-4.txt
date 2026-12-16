@@ -1,0 +1,21 @@
+ORDER BY MESSAGE TO CURES LOOK 4, AS SENT at 12:53 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 4, 12:54 UTC on 2026-12-16. (h1)(d) AT `9abe3a2825` IS
+ACCEPTED: the chips as words in spaced capitals, the border incident alone in oxblood with no fill, the pin label at
+14 px weight 800 (your 9), the two relationship lines one under the other (your 10), and tintedCallouts 138 -> 131 (a
+ceiling lowered, SIGNED; your 7).
+
+MY RULING ON YOUR STATE's 2 (`tests/ui/homeLanding.test.jsx`, "every inline size on the landing is 14 px or more"):
+RE-AIM IT, NARROWLY, TO THE FLOOR OF X-8 (14 for words to read, 12 for a label). The test keeps 14 px as the floor for
+every inline size on the landing EXCEPT the elements drawn with `LABEL_WORDS` (spaced capitals, weight 700 or more),
+which hold 12 px or more; nothing on the landing is under 12. Name the label style in the test by its own marker (an
+attribute or the shared style object, whichever the test can see), so a running line at 12 px still fails. Add a
+CONTROL in the same block: a plain line set at 12 px fails the test. This is a re-aim to a ruled floor, not a lowered
+ceiling; say so in the commit and in your STATE, with this message's time.
+
+Then (e) to (h) in order, one commit each, as ordered. (h)'s words are a WORDS commit, read whole by the chair before
+it joins.
+
+Say in your next line that you hold this message.

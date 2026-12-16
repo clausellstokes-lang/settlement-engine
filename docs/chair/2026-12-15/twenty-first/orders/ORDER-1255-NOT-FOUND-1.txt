@@ -1,0 +1,21 @@
+ORDER BY MESSAGE TO NOT FOUND 1, AS SENT at 12:55 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO NOT FOUND 1, 12:55 UTC on 2026-12-16. (n2) AT `81c15954245c` IS
+ACCEPTED, its WORDS commit `5eb0dd3817` read whole: "Browse the Gallery" as given, the two old literals gone with the
+notice. Your choices 6 and 7 stand.
+
+YOUR CHOICE 3 IS STRUCK. An unknown collection shows the same page as (n1), so its head says the same: noindex and no
+canonical, as (n1)'s does, for as long as that page is shown; the Gallery's own head comes back when it goes. Do it
+through the head's one writer (lib/seo.js), the way the title is given back, not by a second writer. Add one case
+beside your title case: an unknown collection's head says noindex and has no canonical; a known collection's head has
+neither change (the control). Fold it into (n2) as one more commit before (n3), and say it in your STATE.
+
+THE NAME MEETING you noted (GALLERY VISITOR 1's line "That gallery collection does not exist.") will be resolved to
+your page in the merge that joins you both; you change nothing for it.
+
+Then (n3) to (n5) in order. In (n3) the checkout's return deferral stays word for word; a change to that line is a
+STOP.
+
+Say in your next line that you hold this message.

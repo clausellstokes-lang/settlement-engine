@@ -1,0 +1,42 @@
+ORDER BY MESSAGE TO CURES LOOK 3, AS SENT at 12:18 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 3, 12:18 UTC on 2026-12-16.
+
+1. ACCEPTED: your retake at 1feb3a23cb90 (the refusal's pictures show w12's bar words) and your answer on the look
+   samples (registry.jsx and LookOverview.jsx are proving samples with no live importer: NOT CHANGED stands).
+
+2. NEXT UNIT, (h1): HOME'S LOWER PART IN THE HOUSE LOOK. The owner's order of about 12:01 UTC: "the home's cards need
+   to have the thematic redesign as well if they don't". Every card there is still boxed. My drawing went to him at
+   12:17 UTC; he strikes. Build at once, on your tip, one commit per point so that any point can be struck alone:
+(a) Each cream scene's content (forge; voice; the Realm, its weeks, map and chronicle together; the commons) stands on
+   ONE paper sheet with the house's blotched dissolve. Give Home its own outline the way the pages get theirs (the
+   outline generator, a new name), or list a named choice. The scene's veil stays around the sheet. No card, frame,
+   fill or shadow inside a sheet.
+(b) The sample town (MiniDossierCard) becomes a miniature of a settlement's page. A dark name bar (#1B1408) with a
+   torn lower edge: the name in Lora in the light gold #D9B566; the size and terrain line under it and the population
+   at its right, in spaced capitals on #E6DBC6. No Draft label. Tabs: the chosen one a three-sided box standing on the
+   row's rule. The people stand between hairlines (#C8B89A), not boxed.
+(c) The samples' dummy buttons go: "Save to Library" with its note "Free account" (the sample town) and "Advance time"
+   (the Realm sample). Their real buttons stay: "Forge this exact village", "Narrate". Copy keys left unused go; a pin
+   of a removed thing is re-aimed to the new truth and named in your report.
+(d) Chips become words in spaced capitals (12 px, weight 700, #6B5340): the weeks, the chronicle's kinds, the
+   trade-partner and border-incident lines, the Realm clock's label, the waypoint's Cartographer pill. The border
+   incident alone keeps oxblood (#8B2E2E) words, with no fill. On the map, its pin label stays readable; how is a
+   choice you list.
+(e) Voice: the two texts side by side on the paper, a hairline between them; "Narrate" stays.
+(f) Founding settlements: the heading a label with a hairline under it; the three listings on the paper with hairlines
+   between the columns; their foot strips lose their fill; "Forge your own X" stays sepia. FoundingWorlds.jsx is
+   shared with Create: change it only through a prop or class the landing passes, never Create's look; if that cannot
+   be done, STOP.
+(g) The closer: the plans on the dark with no frames, light-gold hairlines between them (Cartographer's left,
+   Surveyor's top); Surveyor's purple frame goes; "Forge your first settlement" stays the one gold.
+(h) ONE WORD, its own commit: forge.ceiling becomes "Without an account, one town a day. With a free account, every
+   size and every dial." The number comes from the same source as the hero's ctaSubline ({n} {towns}), never a
+   literal. Words are read whole by me before they join.
+MEASURES: each scene at 1440 and 768, old beside new, pictures in your folder. The phone is unchanged (the lower part
+is not mounted on a phone, by the owner's order of ODQ section 934.27). List CHOICES MADE, FOR STRIKING. Fast track:
+look work needs no red-first proof. STOP on a security file, a share-panel line, or Create's look.
+
+Say in your next line that you hold this message.

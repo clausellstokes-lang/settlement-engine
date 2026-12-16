@@ -1,0 +1,23 @@
+ORDER BY MESSAGE TO STRICT I 1, AS SENT at 13:03 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT I 1, 13:03 UTC on 2026-12-16. THE NINTH MERGE IS
+`6dcff43aab6f363d059e4f1f43eeda53231f1f86` on `lane/fifth-join-2026-12-13`. PHASE B1 IS ORDERED ON IT.
+
+1. Merge the ninth into your lane (a plain merge; a conflict is a STOP by message).
+2. Build TABLE-2's B1 rows (3, 4, 7, 8, 10, 11, 13, 16, 19 to 21) exactly as part 4 rules them. Build a row only where
+   the ninth prints every word it quotes. A row whose words the ninth does not print yet waits, named in your STATE
+   with the file that will print them.
+3. ROW 1 RE-RULED, on the owner's word of about 11:17 UTC that a visitor without an account gets one forge a day:
+   'Open "Create" and press "Forge a settlement". Without an account, you can forge one town a day.' It moves to B2.
+   Build it only once the merged tree's signed-out Create prints that limit (CURES LOOK 3's work, coming in the tenth
+   merge).
+4. Search the Guide whole for any other line that says or implies more than one forge a day without an account (a
+   reroll, "Forge again" signed out, a count of forges). Add each to TABLE-2 as a new row, old beside new, for my
+   ruling, pushed with B1. Build none of them before I rule.
+5. Move each red pin with its string, never deleting one. Run the 32 Guide test files and the guard by name, the
+   app-voice walker, then `npm run check:tail` once. Push by the explicit refspec; one close line `STRICT I 1 B1
+   <sha>`.
+
+Say in your next line that you hold this message.

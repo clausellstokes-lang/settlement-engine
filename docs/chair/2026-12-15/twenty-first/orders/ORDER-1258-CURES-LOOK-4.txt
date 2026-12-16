@@ -1,0 +1,25 @@
+ORDER BY MESSAGE TO CURES LOOK 4, AS SENT at 12:58 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 4, 12:58 UTC on 2026-12-16. THE OWNER'S WORD, typed at
+about 12:58 UTC, letter for letter: "Hide surveyor card from the home where it shows plans".
+
+ORDERED, FOLDED INTO (h1)(g) (the closer's plans without frames), in the same commit or the one after it:
+1. Home's plan strip (`TierStrip` in src/components/home/LandingBelowFold.jsx) no longer shows the Surveyor card. It
+   shows Wanderer and Cartographer: two across at a desk, one under the other on a phone. The Founder stays out as it
+   is.
+2. Hide it by a property of the tier itself, as the strip's own rule asks ("the TIER'S OWN property, never the
+   spelling"): a flag on the Surveyor entry of `closer.tiers` in src/copy/landing.js that says it is not shown on
+   Home, read by the strip's filter beside `isInvitationOnly`. No word of any tier changes; the entry stays in the
+   file.
+3. Pricing does not change: its Surveyor section stays as it is. Only Home's strip.
+4. A test: Home's plan strip names Wanderer and Cartographer and not Surveyor; the CONTROL, Pricing still shows its
+   Surveyor section.
+5. If any other line on Home names the Surveyor or speaks of more plans than the two now shown, change nothing: list
+   it in your STATE, old line and where, for my word.
+6. A picture of the plans at 1440 and 390 beside your (g) pictures.
+
+Your queue is otherwise as it was: the floor test's re-aim, then (e), (f), (g) with this, (h).
+
+Say in your next line that you hold this message.

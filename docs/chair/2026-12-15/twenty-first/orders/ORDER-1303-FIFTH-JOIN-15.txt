@@ -1,0 +1,50 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 13:03 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 13:03 UTC on 2026-12-16. THE NINTH MERGE at
+`6dcff43aab6f363d059e4f1f43eeda53231f1f86` is read by name and ACCEPTED. THE TENTH MERGE, ordered now: upon the
+ninth's tip, merge in this order, each at its exact sha and nothing past it. All six are read and accepted.
+- a. community-replies-2026-12-16 at `a354de8a2f7b067fd4474813abfbaedd2f93e893` (SECURITY CLASS, read whole: R2,
+  replies one level deep, @names, the order, the pin and the notices in Messages, with its two rounds of cures).
+- b. gallery-visitor-2026-12-15 at `bb91aad1c13821b927ed1195f0d85023b18fa674` (SECURITY CLASS, read whole: the
+  visitor's bar in one facts line; no "Notes" on a shared page, "Chronicle" in its place only with entries). NOT past
+  it: its next commit holds migration 223, which joins only together with SHARE MODEL 1's 222.
+- c. strict-l-2026-12-16 at `0963022f67ec7473e706a69aaf045f798fc5a654` (the mails: the daily-limit line). It touches
+  the guarded supabase/functions/send-email/index.ts and src/lib/emailTemplates.js, the words of one line alone; that
+  is SIGNED.
+- d. cures-look-b-2026-12-16 at `f92cec23f2e67b240b4539805bc0ccbaac8cf481` (Founders' Hall on the house look, (57) to
+  (63) and (60a), "Buy this dossier" hidden (64), the paper ending with its text (65), the phone's open Actions menu
+  on an opaque ground (66)).
+- e. cures-look-2026-12-16 at `8e0d7919b87943f0e00433d418609fae0be3b98b` (CURES LOOK 3's signed-out Create: one forge
+  a day without an account, the refusal and (w9) to (w12), read whole; CURES LOOK 4's Home (h1)(a) to (h1)(e)). Its
+  one known red, `tests/ui/homeLanding.test.jsx` "every inline size on the landing is 14 px or more", is re-aimed by
+  its builder's next commit, after this sha: carry it on TO FIX AFTERWARDS by name.
+- f. not-found-2026-12-16 at `ae2b83f22fa14c5f219a8f610bf9a7ee6fbebbec` (NOT FOUND 1's (n1), a page of its own for an
+  address the site has no page for; (n2), an unknown Gallery collection shows that page; (n3), the bare address to
+  /home for everyone, the checkout return's deferral word for word; both WORDS commits read whole).
+MEETINGS NAMED IN ADVANCE:
+(1) src/copy/en.js and src/copy/landing.js: take each clashing line from the side that changed it against the merge
+   base. If two sides changed the same line, stop and send me both.
+(2) Style sheets (siteLate.css, siteWash.css, the site grammar's): each seat's rules stand in its own headed section
+   at the foot; keep every section whole, in merge order.
+(3) tests/lint/appVoice.register.json: an entry stays only while its text is still printed in the merged tree; the
+   register only falls. Say the count after.
+(4) src/domain/compendium/generated/compendiumData.generated.js: never merged by hand; regenerate it from the merged
+   sources and say that the regenerated file equals the committed one.
+(5) GalleryDetail.jsx and the Gallery's hooks, where a and b meet: keep both sides' behaviour; if one line was changed
+   by both, stop and send me both.
+(6) Migrations: the merged tree holds 218 to 221 and nothing past 221.
+(7) src/components/gallery/GalleryHubPage.jsx, where b and f meet: b changed the unknown collection's line to "That
+   gallery collection does not exist."; f replaced that whole notice, its line and its button, with the page not
+   found. Take f's: the line and its button go, the page stays. Its tests follow f's.
+(8) src/App.jsx, src/lib/routes.js and src/lib/seo.js, where f meets the others: keep both sides' behaviour; if one
+   line was changed by two sides, stop and send me both.
+NOT IN IT: share-model, strict-i, strict-e, anything past the six shas above.
+Then lint, the build, and the one security run with one worker on the merged tree before the push. I expect only the
+join's own two cases red, and a's and b's cases green. A security case that is green in the join and red on the merged
+tree stops the merge, and no such tree is pushed anywhere. Reds outside tests/security go on TO FIX AFTERWARDS. Push
+by the explicit refspec. Write STATE with each meeting, and send me one line with the sha.
+THE WEEK'S METER: the stop is expected at about 15:00 to 15:30 UTC. If it comes while the tenth is unpushed, abandon
+the half-made merge, push nothing of it, say your tip, and leave the RESUME PLAN with this order whole.
+Say in your next line that you hold this message.

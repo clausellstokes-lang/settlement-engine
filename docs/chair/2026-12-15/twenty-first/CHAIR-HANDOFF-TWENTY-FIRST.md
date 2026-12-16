@@ -3519,3 +3519,152 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     applied, 218, 219, 220, 221, 222, 223 and 224 by his hands before the deploy, then the comment likes' switch
     turned on; the deploy of hosted functions (the mails' new words go live only then); last, PR 75. (6) The week's
     meter: the owner told at 93, every builder stopped at 97; the engine items of N-145 after it resets.
+
+- **X-18 A PAGE OF ITS OWN FOR AN ADDRESS THAT DOES NOT EXIST, THE BARE ADDRESS OPENING HOME FOR EVERYONE AND THE
+  FAILURE SCREENS ON PAPER: NOT FOUND 1 SEATED, THREE OF ITS FIVE POINTS ACCEPTED; HOME'S LOWER PART ON THE NEW LOOK,
+  SIX OF ITS EIGHT POINTS ACCEPTED, THE SURVEYOR'S CARD TO BE HIDDEN FROM HOME'S PLANS; FROM THE MAKER PAGED,
+  ACCEPTED; THE NINTH MERGE PUSHED AND ACCEPTED; THE TENTH ORDERED (written 13:05 UTC on 2026-12-16).**
+  - 1. HIS WORDS SINCE X-17, each answered at once and in plain words.
+    - (a) At about 11:58 UTC he typed: "And don't forget to create the this page does not exist and other related
+      pages as well!" At about 12:01 UTC: "Oh and can you make it do that [the site's bare address] redirects to
+      /home" and "Lastly, the home's cards need to have the thematic redesign as well if they don't". The chair drew
+      both before any builder had them (Home's lower part at 12:17 UTC, the not-found family at 12:29 UTC), each today
+      beside drawn, faults first, then choices for striking.
+    - (b) A CORRECTION BY NAME, said to him at 12:29 UTC: the chair had told him that an address the site has no page
+      for "silently opens Create". It opens Create with a small "No such page" notice at its top (ODQ 934.24 (c));
+      there is no page of its own. A SECOND, said at about 12:40 UTC: the chair had said the failure screens keep the
+      words he approved. The page-level screen gains the whole-site screen's second line, "Reload the page to try
+      again.", and the whole-site screen gains one gold "Reload", so that the two read the same. A THIRD, said at
+      about 13:00 UTC: the chair's orders of 12:37 and 12:38 UTC set two new lines with a straight apostrophe "as most
+      lines of en.js write them"; the word lines there write the curly one (40 lines with it, 3 with an escaped
+      straight one), and both lines were reordered with the curly one.
+    - (c2) At about 12:58 UTC he typed: "Hide surveyor card from the home where it shows plans". Ordered at once
+      (point 2 (h)).
+    - (c) THE WEEK'S METER was told to him at about 12:41 UTC, then corrected at about 12:44 UTC: the figure that
+      binds is the one whose status is the warning (A6's rule), not a second count the chair read first. The stop is
+      expected at about 14:45 to 15:00 UTC.
+  - 2. THE ORDERS OF 12:12 TO 13:05 UTC (the purchase's, the Account's and the security-class orders kept privately,
+    as ruled).
+    - (a) 12:12 UTC, CURES LOOK B 3: (64) ACCEPTED (by message alone, a line about money); NEW, (66): on a phone the
+      open Actions menu's faded edge lets the page's letters show through at its left edge and foot; cured in the
+      menu's own style at 390, 768 and 1440 wide, the blotched edge kept, no word changed.
+    - (b) 12:18 UTC, CURES LOOK 3: its retake of the refusal's pictures and its answer on the two proving samples (no
+      live importer; not changed) ACCEPTED; ORDERED, (h1): Home's lower part as drawn at 12:17 UTC, one commit a
+      point: (a) one paper sheet per cream scene with Home's own generated outline; (b) the sample town as a miniature
+      of a settlement's page; (c) the two dummy buttons go; (d) the chips in small capitals, the border incident in
+      oxblood without fill; (e) the voice's two texts with a hairline between; (f) the founding settlements as a
+      listing on the paper; (g) the closer's plans without frames; (h) ONE WORD, forge.ceiling: "Without an account,
+      one town a day. With a free account, every size and every dial.", its number from the source the hero reads. The
+      phone is unchanged.
+    - (c) 12:21 UTC, GALLERY VISITOR 1: (54), the maker's picture, READ WHOLE AND ACCEPTED, a security-class unit, by
+      its label alone. NEW: (55), before 224, and at 12:38 UTC (56), after (55): the page of a Gallery settlement that
+      does not open, in the new look. All three by message alone.
+    - (d) 12:26 UTC: CURES LOOK 3 CLOSED AT ITS LINE at `e85f8b2ce100e6d02c10bf02be5119598282936a`, (h1) written whole
+      into its RESUME PLAN; CURES LOOK 4 SEATED on its branch, its successor, to build (h1).
+    - (e) 12:37 UTC: NOT FOUND 1 SEATED, new, on `lane/not-found-2026-12-16` at the eighth merge, its start file in
+      `prompts/` and the drawing in `drawings/not-found/`: (n1) a page of its own for an address the site has no page
+      for, the address kept as typed, "Page not found", "The page you're looking for can't be found. Check the address
+      and try again.", one gold "Go to Home", the head saying noindex, the small notice and its two keys gone; (n2) an
+      unknown Gallery collection shows that page with "Browse the Gallery"; (n3) the bare address to /home for
+      everyone, the owner's later word replacing decision 7's member redirect, the checkout's return deferral kept
+      word for word; (n4) the two failure screens on the sheet, gold "Reload", sepia "Try again" where there is one;
+      (n5) the update notice on a paper strip, "Dismiss" becoming "Not now". Its words are given letter for letter and
+      read whole by the chair before they join.
+    - (f) 12:53 UTC, CURES LOOK 4: (h1)(d) ACCEPTED; the landing's test that holds every inline size at 14 px
+      RE-AIMED, by order, to the floor of X-8: 14 px for words to read, 12 px for an element drawn in the label style
+      alone, with a control that a running line at 12 px still fails.
+    - (g) 12:55 UTC, NOT FOUND 1: (n2) ACCEPTED; its listed choice that the unknown collection's page keep an
+      indexable head STRUCK: the same page says the same in its head as (n1)'s, noindex and no canonical while it is
+      shown, through the head's one writer, with a control.
+    - (h) 12:58 UTC, CURES LOOK 4, the owner's word of 12:58 UTC, folded into (h1)(g): Home's plan strip shows
+      Wanderer and Cartographer and no longer the Surveyor, hidden by a property of the tier itself, no word of any
+      tier changed; Pricing unchanged, its Surveyor section the test's control; any other line on Home that names the
+      Surveyor listed for the chair's word, not changed.
+    - (i) 13:00 UTC, NOT FOUND 1: (n3) ACCEPTED; its listed choice of the straight apostrophe STRUCK, the fault the
+      chair's own (point 1 (b)): "The page you're looking for can't be found. Check the address and try again." with
+      the curly apostrophe, in its own WORDS commit.
+    - (j) 13:01 UTC, CURES LOOK B 3, on its stop of 12:47 UTC: the dossier rail's test F2, whose aim is that the box's
+      sheet draws no glyph of its own, RE-AIMED by signature to fail every `content` whose value is not empty, with a
+      control; (66)'s acceptance of 12:50 UTC, made before the stop was read, stands with it. Its list of lines under
+      (64) ruled by message alone: no change. The sticky desk footer left as it is.
+    - (k) 13:01 UTC, GALLERY VISITOR 1: From the maker and (55) accepted; (56)'s title reordered with the curly
+      apostrophe (point 1 (b)). By message alone.
+    - (l) 13:03 UTC: THE TENTH MERGE ordered to FIFTH JOIN 15 (point 5); STRICT I 1's Phase B1 ordered on the ninth:
+      its B1 rows as ruled, the first row re-ruled to the one forge a day and moved to B2, and a search of the Guide
+      for any line that promises more than one forge a day without an account, each found line a new row for the
+      chair's ruling.
+    - (m) 13:05 UTC, GALLERY VISITOR 1: (56) read whole, with (55)'s fix for a players' page whose link stops
+      resolving; two changes ordered before it is accepted, by message alone: the page's title the same on every road,
+      and its sheet on the site's paper with its faded edge, its listed choice of a plain sheet struck.
+  - 3. READ AND ACCEPTED (12:12 to 13:05 UTC, in the order read): CURES LOOK B 3's (64) (12:12) and (65) at
+    `3842818de9f9e3d3f8872a6fe0c43bbe5f9f613f` (12:40: the paper drawn on the page's grammar root above 600 px wide,
+    so that it ends with its text; five short pages move up, every other page measured unchanged; phones unchanged by
+    its listed choice, the ground below the painting being the paper's own tone there); CURES LOOK 3's retake (12:18);
+    GALLERY VISITOR 1's (54) (12:21); CURES LOOK 4's (h1)(a) at `e5991aa32daf` (12:40: a ratchet lowered by one, a
+    selector following the new wrapper with its assertion kept) and (h1)(b) at
+    `a8c4f09b25a368eb32b073673e13c1fbd4355cd2` (12:45: a colour pin re-aimed to the ruled bar ink, its assertion
+    kept), (h1)(c) at `367ed5742110` (12:50: the two dummy buttons and their two keys gone, the tests asserting their
+    absence) (h1)(d) at `9abe3a2825a3` (12:54: a ratchet lowered by seven) and (h1)(e) at `8e0d7919b879` (13:00: the
+    voice's two texts side by side on the paper, a hairline between) and (h1)(f) at `23eba9ce9223` (13:05: the sample
+    settlements as a listing on the paper, Home's face alone, Create's untouched); CURES LOOK B 3's (66) at
+    `f92cec23f2e6` (12:50); NOT FOUND 1's (n1) at `c2f575509667` with its WORDS commit `79a9faa339` read whole (12:50:
+    the not-found page as ordered, the old notice, its keys and its test replaced, the page's title and noindex in the
+    head, a control in the shell's resilience test) and (n2) at `81c15954245c` with its WORDS commit `5eb0dd3817` read
+    whole (12:55: an unknown Gallery collection shows that page with "Browse the Gallery") and (n3) at `ae2b83f22fa1`
+    (13:00: the bare address to Home for everyone, the checkout return's deferral word for word); GALLERY VISITOR 1's
+    From the maker, paged, with migration 224, at `ddc60e025582` (12:51), and its (55), a settlement that does not
+    open, at `d39c5d12057d` (12:58), each read whole and accepted, security-class units, by their labels alone; SHARE
+    MODEL 1's fourth push at `bfef787cb699` (12:57), read whole and accepted by its label alone, its first part
+    complete.
+  - 4. PICTURES SHOWN TO HIM: (64)'s two at 12:12 UTC with one fault, now (66); Home's lower part, five, today beside
+    drawn, at 12:17 UTC; the not-found family, six, today beside drawn, at 12:29 UTC (four of them on the record in
+    `drawings/not-found/`).
+  - 5. THE NINTH MERGE (X-16 point 4, X-17 point 5): ordered at 10:46 UTC, stopped on one line at 11:08 UTC, ruled at
+    11:33 UTC and resumed (X-17 point 5); PUSHED by FIFTH JOIN 15 at 13:02 UTC at
+    `6dcff43aab6f363d059e4f1f43eeda53231f1f86`, read by name and ACCEPTED: its history holding the six tips ordered
+    and nothing past them, migrations 218 to 221 and no other, its one security run with the join's own two cases red
+    and no other. Its sha went to every builder working. THE TENTH MERGE: ORDERED at 13:03 UTC upon the ninth, to
+    FIFTH JOIN 15, by name and tip, nothing past each: COMMUNITY REPLIES 1, GALLERY VISITOR 1 at its tip before
+    migration 223 (which needs the share model's 222, in the eleventh), STRICT L 1, CURES LOOK B 3, CURES LOOK 4 at
+    its accepted tip and NOT FOUND 1 at its accepted tip; one security run on the merged tree before its push;
+    migrations 218 to 221 and no other. Not in it: SHARE MODEL 1, STRICT E 2, STRICT I 1. WORKING: FIFTH JOIN 15 (the
+    ninth merge, then the tenth); GALLERY VISITOR 1 (two changes to (56)); SHARE MODEL 1 (its word table, then S2);
+    CURES LOOK 4 (the floor test's re-aim, then (h1)(g) and (h)); NOT FOUND 1 ((n2)'s head, the curly apostrophe, then
+    (n4) and (n5)). Holding, accepted for the tenth merge: COMMUNITY REPLIES 1, STRICT L 1 and CURES LOOK B 3. Holding
+    for their next words: STRICT I 1 (B1 on the ninth merge) and STRICT E 2 (a read-only check on the tenth). Done:
+    STRICT H 1. Idle, their work in the eighth merge: STRICT D 1, STRICT G 2 and STRICT J 1.
+  - 6. THE TIPS, each read by name:
+
+| seat | lane | tip read by name at 13:05 UTC |
+|---|---|---|
+| FIFTH JOIN 15 (the ninth merge, pushed and accepted; the tenth ordered at 13:03 UTC) | `lane/fifth-join-2026-12-13` | `6dcff43aab6f363d059e4f1f43eeda53231f1f86` |
+| GALLERY VISITOR 1 (security class by guarantee; From the maker, paged, with migration 224, and (55) accepted; (56) read, two changes to it ordered) | `lane/gallery-visitor-2026-12-15` | `0dc78b93f5422ded2dab0670145dea104ec3a85c` |
+| COMMUNITY REPLIES 1 (security class; holds for the tenth merge) | `lane/community-replies-2026-12-16` | `a354de8a2f7b067fd4474813abfbaedd2f93e893` |
+| SHARE MODEL 1 (security class by guarantee; its first part complete and accepted; its word table next, then S2) | `lane/share-model-2026-12-16` | `8793914f22ce944d0b6047b08bd3c1a2c09e10e3` |
+| STRICT L 1 (the mails; holds for the tenth merge) | `lane/strict-l-2026-12-16` | `0963022f67ec7473e706a69aaf045f798fc5a654` |
+| CURES LOOK 4 (Home's lower part: (h1)(a) to (f) accepted; the floor test's re-aim, then (g) with the Surveyor's card hidden, then (h), its word read whole) | `lane/cures-look-2026-12-16` | `23eba9ce9223969495b07894a7a24a0f6122c164` |
+| CURES LOOK B 3 ((65) and (66) accepted; F2's re-aim signed; then holds for the tenth merge) | `lane/cures-look-b-2026-12-16` | `f92cec23f2e67b240b4539805bc0ccbaac8cf481` |
+| NOT FOUND 1 (new; (n1) to (n3) accepted; the head for (n2) and the curly apostrophe, then (n4) and (n5)) | `lane/not-found-2026-12-16` | `ae2b83f22fa14c5f219a8f610bf9a7ee6fbebbec` |
+| STRICT E 2 (the Compendium; its read-only check on the tenth merge) | `lane/strict-e-2026-12-16` | `562e7392ca2f69c755fbda8cb8e20c9ccc53804f` |
+| STRICT I 1 (the Guide; B1 on the ninth merge, B2 after the tenth) | `lane/strict-i-2026-12-16` | `2da0ff78facb4d7c93f6526a46ad66acc8727a09` |
+| STRICT H 1 (About; done) | `lane/strict-h-2026-12-16` | `5ead334a4e89f7968787155826947154a78849eb` |
+| STRICT D 1 (the Gallery's words; in the eighth) | `lane/strict-d-2026-12-16` | `eef5604af2b63beb4934c549eebf706260713bf4` |
+| STRICT G 2 (the Account and the sign-in; security class; in the eighth) | `lane/strict-g-2026-12-16` | `a5a35c3b69fd9ce604acbaf7ee08d9265f5aac74` |
+| STRICT J 1 (the shell; in the eighth) | `lane/strict-j-2026-12-16` | `c263309d1082c4e15c6030364dee242b47e38b5a` |
+
+  - 7. ORDERS FILED SINCE X-17, letter for letter: `ORDER-1207-CURES-LOOK-3.txt`, `ORDER-1218-CURES-LOOK-3.txt`,
+    `ORDER-1253-CURES-LOOK-4.txt`, `ORDER-1255-NOT-FOUND-1.txt`, `ORDER-1258-CURES-LOOK-4.txt`,
+    `ORDER-1300-NOT-FOUND-1.txt`, `ORDER-1303-FIFTH-JOIN-15.txt`, `ORDER-1303-STRICT-I-1.txt`. The rulings on the
+    Account, on the sign-in's family, on the purchase, on held rows, on security-class acceptances, on the visitor
+    page's guarantee and on the share model are by message alone and stand in no pushed file.
+  - 8. WHAT IS OWED: (1) THE TENTH MERGE, read by name once pushed; its sha to every builder working. (2) READ WHOLE
+    BEFORE JOINING: NOT FOUND 1's head for (n2) and its curly apostrophe's WORDS commit, then (n4) and (n5) and their
+    WORDS commits; CURES LOOK B 3's re-aim of F2; CURES LOOK 4's floor test's re-aim, then (h1)(g), with the
+    Surveyor's card hidden, and (h), its word whole; GALLERY VISITOR 1's two changes to (56); GALLERY VISITOR 1's
+    (56); SHARE MODEL 1's word table, then S2. (3) THE ELEVENTH MERGE for those, with migrations 222, 223 and 224
+    together; then ONE CURES BUILDER for the reds carried by name under TO FIX AFTERWARDS. (4) THE WORDS: STRICT I 1's
+    B1, ordered on the ninth; STRICT E 2's read-only check on the tenth. (5) THE OWNER'S LIST, in order: the lawyer's
+    reading; migrations 195 if not applied, 218 to 224 by his hands before the deploy, then the comment likes' switch
+    turned on; the deploy of hosted functions; the 404 status and the makers' picture storage are hosting, his; last,
+    PR 75. (6) THE STOP at the meter's line: every builder pushes what passes, says its tip and keeps its RESUME PLAN;
+    the next chair, on another account, seats successors from those plans.

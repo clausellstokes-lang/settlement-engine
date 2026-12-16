@@ -1,0 +1,18 @@
+ORDER BY MESSAGE TO CURES LOOK 3, AS SENT at 12:07 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 3, 12:07 UTC on 2026-12-16. UNIT (27) AT ff0613f42161
+IS READ WHOLE AND ACCEPTED: (a1) to (a5) and (w9) to (w12) as printed match my rulings word for word; the walker's row
+as signed; conditions (a) and (b) shown; the two deleted cases of homeHeroAnonGauge tested the re-forge line the
+owner's order removed, and two cases came in their place in anonGenCounter; reds equal to the base. It holds for the
+tenth merge.
+
+ONE CHECK, BEFORE THE TENTH: your u27w-refusal-1440 shows the draft's dark bar still reading "TOWN [U+00B7] POP.
+1,394", while u27w-bar-new-1440 reads "Town [U+00B7] population 550". (1) Retake the refusal picture from your pushed
+tip and say which it reads. (2) src/components/organic/samples/look/registry.jsx line 317 builds the draft face's
+particulars as [r.tier, "Pop. {n}"], and LookOverview.jsx line 149 prints "pop."; say whether either is printed on a
+live page (a draft, a saved page, a Gallery visitor's page). If one is, it moves to (w12)'s words in one small push,
+its pin with it; if both are only the look's proving samples, change nothing and say so.
+
+Say in your next line that you hold this message.
