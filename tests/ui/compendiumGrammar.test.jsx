@@ -285,7 +285,7 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     // a label longer than the phone's label column stays above its value
     expect([...lists[2].children].every((d) => d.classList.contains('cx-long'))).toBe(true);
     expect([...lists[2].querySelectorAll(':scope > div > dt')].map((d) => d.textContent))
-      .toEqual(['Safe Heartland', 'Active Frontier', 'Embattled Region']);
+      .toEqual(['Safe heartland', 'Active frontier', 'Embattled region']); // STRICT E 2 (ruled 17:46 UTC): Create's words (old Title Case)
     expect([...lists[3].querySelectorAll(':scope > div > dt')].map((d) => d.textContent)).toEqual(CD.terrain.map((t) => t.id.charAt(0).toUpperCase() + t.id.slice(1)));
     expect([...lists[3].querySelectorAll(':scope > div > dd')].map((d) => d.textContent)).toEqual(CD.terrain.map((t) => t.reading));
     for (const id of ['tiers', 'trade-routes', 'threat', 'terrain', ...CD.tiers.map((t) => `tier-${t.id}`)]) {
@@ -302,10 +302,15 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   // STRICT E 2 moved them by its table's row 77, the threat's note ("The regional threat, set when a settlement is
   // forged. It has three arms (heartland, frontier, plagued)." became "Chosen in Create under Regional Threat, or
   // rolled when a settlement is forged."): 2,135 characters (old 2,160 and 6ced15a7...; listed in the lane's STATE for the signing).
-  it('prints the words the pass ruled, to the character (2,135 characters)', () => {
+  // STRICT E 2 (ruled 17:46 UTC): the threat's three rows and the note take Create's sentence case; the length stays
+  // 2,135, the sha moves (old 8ba4ccc8..., new a7bb0dd2...).
+  // STRICT L 1, unit (F) ("Create" becomes "Forge", the owner's word), merged over STRICT E 2: "Chosen in Create under
+  // Regional threat" became "Chosen in Forge under Regional threat": 2,134 characters (old 2,135 and a7bb0dd2...;
+  // recomputed from the merged text, sent to the chair for the signing).
+  it('prints the words the pass ruled, to the character (2,134 characters)', () => {
     const t = entry().querySelector('[data-compendium-filter-root]').textContent;
-    expect(t.length).toBe(2135);
-    expect(createHash('sha256').update(t).digest('hex')).toBe('8ba4ccc8ae3f5e536a7469a9b62a8b0e306863ff2a15090c0502a0660e912bd1');
+    expect(t.length).toBe(2134);
+    expect(createHash('sha256').update(t).digest('hex')).toBe('20c63e48e452fc3455274fd08ce46fc94e8dfdc00ac996db6a96540d5efc143a');
   });
 
   it('no element of the page\'s own carries an inline size, stripe, corner, shadow, fill or colour (one colour for the tiers)', () => {

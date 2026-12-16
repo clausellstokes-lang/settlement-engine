@@ -390,7 +390,7 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-12-06, SITE-DEFECTS B (the sixteenth chair's ruling): the first-visit teaching cards' file
   // (dossier/FirstDossierCallouts.jsx, row T) left the tree with its one `chromeFontSize(FS.micro, mobile)` site:
   // `floored` -1 on the three, 625 -> 624, 870 -> 869, 670 -> 669; `bare` unmoved; re-measured by this census.
-  '/create':                { roots: 1, files: 162, floored: 624, ruled: 5, bare: 97, owner: 'lane 28 — the create page + the tier picker' },
+  '/forge':                 { roots: 1, files: 162, floored: 624, ruled: 5, bare: 97, owner: 'lane 28 — the create page + the tier picker' },
   // /home ruled 4 -> 2 (SITE-PAGE LANDING 3, 2026-12-08): the landing stopped drawing the shared StateBadge and Badge.
   // /home floored 8 -> 7 (the same seat, step 6): the hero's scroll cue (desk only) is set at 14, no longer floored.
   '/home':                  { roots: 1, files: 19, floored: 7, ruled: 2, bare: 19, owner: 'lane 28 — the landing' },

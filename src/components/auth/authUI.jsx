@@ -347,7 +347,7 @@ export function AuthPageShell({ title, subtitle, children, footer }) {
           routes render full-bleed (App suppresses the persistent nav on these
           surfaces), so without a home affordance here the only exits would be the
           browser Back button and the inter-mode footer links. The wordmark is a
-          real anchor to /create (crawlable, middle-click-friendly) whose onClick
+          real anchor to /forge (crawlable, middle-click-friendly) whose onClick
           preventDefaults into the SPA navigator — the same pattern the footer
           FooterLinks use. */}
       <div style={{

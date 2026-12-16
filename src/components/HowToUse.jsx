@@ -36,7 +36,8 @@
  */
 import { ANCHOR_OFFSET } from './theme.js';
 import { Fragment } from 'react';
-import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE } from '../config/tierFacts.js';
+import { SINGLE_DOSSIER_PRICE } from '../config/tierFacts.js';
+import { DEFAULT_DAILY_FULL_CAP } from '../lib/anonGenCounter.js';
 import { useFlag } from '../lib/flags.js';
 import LivingWorldTab from './howto/LivingWorldTab.jsx';
 import { anchorFor, publishedUnitsForView, isPublished, ABOUT_GUIDE_VIEW, ABOUT_UNITS } from '../lib/aboutMapping.js';
@@ -166,15 +167,15 @@ function Q({ children }) {
  * join (`tests/lint/guideControls.register.json`); the register only shrinks and is empty at the join.
  */
 export const GUIDE_CONTROLS = Object.freeze({
-  'Create': 'src/lib/routes.js',
+  'Forge': 'src/lib/routes.js',
   'Advanced': 'src/components/generate/ChangeModeBar.jsx',
-  // Built from a template: the hero's button for a signed-out visitor, whose one size is a town (`HomeHero.jsx`).
-  'Forge a town': { file: 'src/copy/en.js', template: 'Forge a {tier}', fill: { tier: 'town' } },
   'Designer mode': 'src/components/generate/WizardEmptyState.jsx',
   'Size': 'src/components/ConfigurationPanel.jsx',
   'Trade route': 'src/components/ConfigurationPanel.jsx',
   'Terrain': 'src/components/ConfigurationPanel.jsx',
-  'Forge a settlement': 'src/components/GenerateWizard.jsx',
+  // Two buttons print it: the designer's (`GenerateWizard.jsx`), and the signed-out title button, which renders its copy key
+  // (`HomeHero.jsx`, `t('hero.v2.headline')`): the guard reads both (the chair's order of 14:42 UTC on 2026-12-16).
+  'Forge a settlement': ['src/components/GenerateWizard.jsx', { file: 'src/components/HomeHero.jsx', key: 'hero.v2.headline' }],
   'Overview': 'src/components/OutputContainer.jsx',
   'NPCs': 'src/components/OutputContainer.jsx',
   'Power': 'src/components/OutputContainer.jsx',
@@ -224,7 +225,9 @@ function QuickStart() {
       <ol className="guide-steps">
       {/* STRICT I 1, the chair's order of 09:30 UTC on 2026-12-16: each step names the controls of the state it
           describes; signed out unless the step says otherwise (GenerateWizard.jsx, HomeHero.jsx, WizardEmptyState.jsx). */}
-      <Step>Open <Q>Create</Q> and press <Q>Forge a town</Q>. Without an account, every settlement is a {ANON_MAX_SIZE_LABEL}.</Step>
+      {/* TABLE-2 row 1 (re-ruled 13:03 UTC) and the chair's order of 14:42 UTC: the button's word as the signed-out page prints it,
+          the day's cap and its noun from the sources Forge's own line reads (`anonGenCounter.js`, `hero.v2.townOne/Many`). */}
+      <Step>Open <Q>Forge</Q> and press <Q>Forge a settlement</Q>. Without an account, you get {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, kept in this browser.</Step>
       <Step>Signed in, choose any size first, or press <Q>Designer mode</Q> to set the details yourself.</Step>
       <Step>In the designer, choose a <Q>Size</Q>, a <Q>Trade route</Q> and a <Q>Terrain</Q>, then press <Q>Forge a settlement</Q>.</Step>
       <Step>Before the session, read the <Q>Overview</Q>, <Q>NPCs</Q> and <Q>Power</Q> tabs.</Step>
@@ -244,7 +247,7 @@ function PowerUser() {
       <div className="guide-group">
         <SubHead>Set what the settlement cares about</SubHead>
         <p>
-          Signed in, press <Q>Designer mode</Q> on <Q>Create</Q>, then <Q>Advanced</Q>. There the <Q>Priorities</Q> (Economy, Military, Magic, Religion and Criminal) make institutions of
+          Signed in, press <Q>Designer mode</Q> on <Q>Forge</Q>, then <Q>Advanced</Q>. There the <Q>Priorities</Q> (Economy, Military, Magic, Religion and Criminal) make institutions of
           that kind more likely. Raising one slider does not move the others.
           High Religion with low Magic triggers heresy suppression.
           High Criminal with low Military enables shadow governance.

@@ -177,15 +177,25 @@ to Z "trade" 41 to 42 (row 199's label leaves P for S, which holds "Set trade-go
 (36 files: the 22 that read the registry, the Surveyor's, the catalogue's readers, the app-voice walker): green but
 `surveyorInterpretApplyPanel` (1) and `crisisTripleSync` (1), both red on the lane's tip before (listed).
 
+### The read-only check on the tenth merge, and its finding BUILT (the chair's rulings of 17:43 and 17:46 UTC)
+CHECKED on `bee38c692d10f8d1583fa44f755318dc8404be5c`: my three builds in it; the catalogue fresh; one red, a true
+finding: Create now prints "Regional threat" and the arms "Safe heartland", "Active frontier", "Embattled region"
+(`ConfigurationPanel.jsx` :461 to :466). RULED AND BUILT on a merge of the tenth into this lane (`73dec6fc`): Create's
+words letter for letter in the Tiers page's three rows and its note (`CatalogTabs.jsx` :41, :65), the search index's
+three entries (`searchIndex.js` :104 to :106) and the six Powers conditions (`catalogData.js`); the catalogue
+regenerated (freshness green); the sitemap unchanged. PINS MOVED, old beside new: `compendiumMonsterThreat`
+DISPLAY_NAMES (Title Case to Create's sentence case; the note's line; a new check that the note names the control as
+Create prints it; the conditions' threat words now matched without regard to case, so no capital slips past);
+the census's three threat names; `compendiumGrammar` the threat rows' names (:288) and the Size and region page-words
+sha (`8ba4ccc8...` to `a7bb0dd2...`, the length 2,135 unchanged). TESTS by name, 25 files: 166 of 166 green.
+
 ## RESUME PLAN (for a successor on another account; E 2's, current at each push)
 1. `git fetch origin lane/strict-e-2026-12-16` and stand at its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the
    start file, START-STRICT-PASS, E 2's seating message (`seats/` beside COMMON-TWENTY-FIRST), and the chair's file X-7
-   and newer.
-2. If the build of part 6 is not pushed (no commit "strict e 2: build" above `c951ff84`): make the edits part 6 lists,
-   in the files it names; `npm run gen:compendium-data`; move the pins as part 6 lists; run by name every test file
-   that reads the catalogue or the touched files (`grep -rlE "compendiumData\.generated|generate-compendium-data|
-   compendium/(catalogData|bandLadders|CatalogTabs|CatalogHubs)|operationRegistry|CompendiumPanel" tests`) and
-   `tests/lint/appVoice.walker.test.js`; only the reds listed above may stay red; `npm run check:tail` once; push by
-   the explicit refspec; one close line to the chair.
-3. PHASE B (part 7): BUILT (above). 4. Otherwise read the chair's file for a ruling on rows 169, 170, 174 and on the stale operation's pins; build
-   only what a ruling orders.
+   and newer, the orders `orders/ORDER-*-STRICT-E-2.txt` above all.
+2. Every unit ordered to this seat is BUILT and pushed: part 6, part 7, the spelling, part 8, and the threat names
+   (above). The lane holds the tenth merge. No unit is open.
+3. Read the chair's file for any newer order naming this seat; build only what an order names, on a merge of the
+   merge it names, moving each pin with its string and listing it old beside new; run the Compendium's tests by name
+   (`ls tests/ui/compendium*.test.jsx tests/components/compendium*.test.jsx`, the freshness, census, sitemap and
+   app-voice tests); push by the explicit refspec; one line to the chair.

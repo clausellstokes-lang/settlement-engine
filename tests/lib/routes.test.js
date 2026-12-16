@@ -55,7 +55,7 @@ describe('routes — view ↔ path round-trip', () => {
   });
 
   it('exposes the expected public paths', () => {
-    expect(viewToPath('generate')).toBe('/create');
+    expect(viewToPath('generate')).toBe('/forge');
     expect(viewToPath('settlements')).toBe('/settlements');
     expect(viewToPath('map')).toBe('/map');
     // UX Phase 4 — the Realm hub.
@@ -67,8 +67,8 @@ describe('routes — view ↔ path round-trip', () => {
     expect(viewToPath('dossier-success')).toBe('/checkout/success');
   });
 
-  it('falls back to /create for an unknown view', () => {
-    expect(viewToPath('does-not-exist')).toBe('/create');
+  it('falls back to /forge for an unknown view', () => {
+    expect(viewToPath('does-not-exist')).toBe('/forge');
   });
 });
 
@@ -148,7 +148,14 @@ describe('routes — legacy ?view= back-compat', () => {
 
   it('flags legacy resolutions so the hook can upgrade the URL', () => {
     expect(resolveLocation('/?view=gallery').legacy).toBe(true);
-    expect(resolveLocation('/create').legacy).toBeFalsy();
+    expect(resolveLocation('/forge').legacy).toBeFalsy();
+  });
+
+  // "Create" became "Forge" (the owner, 2026-12-16): the old address lands on the page and is upgraded to /forge.
+  it('forwards the old /create address to the Forge page, flagged legacy so the hook rewrites it', () => {
+    expect(resolveLocation('/create')).toEqual({ view: 'generate', params: {}, legacy: true });
+    expect(resolveLocation('/create/?x=1')).toEqual({ view: 'generate', params: {}, legacy: true });
+    expect(viewToPath(resolveLocation('/create').view)).toBe('/forge');
   });
 
   it('preserves the gallery slug as a param', () => {

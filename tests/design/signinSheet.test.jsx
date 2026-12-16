@@ -448,7 +448,7 @@ describe("the family's actions at the grammar's floor of 14 px (red before SIGNI
     const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
     try {
       for (const [phase, auth, verifyAnchor, confirmAnchor] of [
-        ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Go to Create', 'Close this tab'],
+        ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Go to Forge', 'Close this tab'],
         ['not confirmed', { loading: false, tier: 'anon', user: null }, 'Sign in', 'Sign in'],
       ]) {
         at(auth);

@@ -150,3 +150,29 @@ chair names it); no other word of the entry changes:
 | An unlisted link is for your players. | A private link is for your players. |
 | It stays the same for as long as this settlement exists, and it always shows your latest changes. | It stays the same until you make a new link, and it shows the settlement as it changes. (held, ruled) |
 | A settlement can be listed in the gallery and have an unlisted link at the same time. | GONE |
+
+## Part 8: rows 1 and 25 on the tenth merge (`bee38c69`; the chair's messages of 14:42 and 17:43 UTC)
+
+Row 1 BUILT, the Guide's first step, each word from the source the signed-out page reads: Open "Create" and press
+"Forge a settlement". Without an account, you get 1 town a day, kept in this browser. ("Forge a settlement" is what the
+signed-out title button renders, `t('hero.v2.headline')` in `HomeHero.jsx`; "1" is `DEFAULT_DAILY_FULL_CAP` of
+`anonGenCounter.js`, and "town" `hero.v2.townOne`, the sources `hero.ctaSubline` reads.) Row 25 KEPT as ruled: "No
+account is needed until you save." The guard's "Forge a town" entry, which checked a template string no page reads any
+more, is gone; an entry may name a copy key its file renders, and one pin reds if the step's word and the signed-out
+button's word ever differ (plant: the step back to "Forge a town", red 3 of 9, out, sha256 equal).
+
+## Part 9: the page "Create" renamed "Forge" (the owner's ruling; the chair's message of 17:57 UTC)
+
+STRICT L 1's unit (F) renames the page; the Guide's first section is mine. Drafted, NOT BUILT: on this lane's tree the
+header still prints "Create" (`src/lib/routes.js`), and a quoted word joins the guard only once its file prints it (the
+register's ceiling is 0 and does not rise). Built on the merge that carries STRICT L 1's (F), the chair naming it.
+
+| where | as it stands | as it will stand |
+|---|---|---|
+| Forge your first settlement, step 1 | Open "Create" and press "Forge a settlement". | Open "Forge" and press "Forge a settlement". |
+| Shape a settlement, its first line | Signed in, press "Designer mode" on "Create", then "Advanced". | Signed in, press "Designer mode" on "Forge", then "Advanced". |
+| Find each page, the row's label | Create | (follows the header's own label: the row reads it from `NAV`) |
+| the guard | "Create" printed by `src/lib/routes.js`; its first-step pin reads `Open "Create"` | "Forge" printed by `src/lib/routes.js`; the pin reads `Open "Forge"` |
+
+The act's words stay: "Forge a settlement", "Forge your first settlement". Point (1) of the same message, the step's
+button as the page prints it, stands built at `5860624f` (part 8).

@@ -49,7 +49,7 @@ describe('routes NAV is the single source of truth (finding #4)', () => {
     // retirement, so if a future edit puts Welcome back in the ribbon it must red
     // HERE first. See the directive note on the `home` ROUTES entry.
     expect(NAV.map(n => ({ id: n.id, label: n.label }))).toEqual([
-      { id: 'generate',    label: 'Create' },
+      { id: 'generate',    label: 'Forge' },
       { id: 'settlements', label: 'Library' },
       { id: 'realm',       label: 'Realm' },
       { id: 'compendium',  label: 'Compendium' },

@@ -21,7 +21,7 @@
  *
  * ZERO new servers, ZERO eager bytes: this runs at build time and only WRITES
  * static files Vercel already serves. Vercel checks the filesystem BEFORE the
- * afterFiles rewrites, so /create serves dist/create/index.html ahead of the SPA
+ * afterFiles rewrites, so /forge serves dist/forge/index.html ahead of the SPA
  * catch-all (/((?!.*\.).*) -> /index.html) — the prerendered head wins for
  * scrapers while real browsers still get the SPA.
  *
@@ -102,7 +102,7 @@ function upsertJsonLd(html, id, obj) {
 // public surface (the SPA's link graph is JS-only; the sitemap + this cover it).
 const NAV_LINKS = [
   ['/', 'Home'],
-  ['/create', 'Create a settlement'],
+  ['/forge', 'Forge a settlement'],
   ['/compendium', 'Compendium'],
   ['/pricing', 'Pricing'],
   ['/gallery', 'Gallery'],

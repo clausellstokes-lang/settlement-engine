@@ -49,7 +49,7 @@ const THEME = readFileSync(join(ROOT, 'src/components/theme.js'), 'utf8');
 const APP_CODE = APP.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^[^\n'"`]*\/\/.*$/gm, '');
 
 /** The owner's words, as the bar must read them at phone width. */
-const PHONE_BAR_LABELS = ['Create', 'Library', 'Compendium', 'Gallery', 'About'];
+const PHONE_BAR_LABELS = ['Forge', 'Library', 'Compendium', 'Gallery', 'About'];
 
 describe('THE PHONE BAR — one order, derived from the painting', () => {
   test('the walk is live: the table, the painting and the bar are all present', () => {
@@ -87,7 +87,7 @@ describe('THE PHONE BAR — one order, derived from the painting', () => {
     // the SAME order the phone reads a subset of — which is what makes it one order.
     expect(barNav(false).map((item) => item.id)).toEqual(Object.keys(NAV_HIT));
     expect(barNav(false).map((item) => item.label))
-      .toEqual(['Create', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
+      .toEqual(['Forge', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
   });
 
   test('SIGN IN is filtered by construction, not by a list', () => {
@@ -161,7 +161,7 @@ describe('THE PHONE BAR — one order, derived from the painting', () => {
     // the first cell whose predecessor does not feed it opens the reference pages.
     const seatOf = (items) => items.findIndex((item, i) => i > 0 && NAV_FLOW[items[i - 1].id] !== item.id);
     const phone = barNav(true);
-    expect(seatOf(phone), 'the hairline is not after Create · Library').toBe(2);
+    expect(seatOf(phone), 'the hairline is not after Forge · Library').toBe(2);
     expect(phone[seatOf(phone)].label, 'the reference pages do not begin at Compendium').toBe('Compendium');
     // The source really uses that derivation, and gates it on the phone flag.
     expect(APP_CODE).toMatch(/referenceFrom\s*=\s*mobileNav\.findIndex/);
@@ -206,8 +206,11 @@ describe('THE PHONE BAR — one order, derived from the painting', () => {
    */
   describe('the five seats hold their five words at 375', () => {
     /** Chromium at 375x812, 12 px, uppercase, tracking `normal` (REVIEW-P walk4-phone §G). */
+    // STRICT L 1, unit (F): "Create" became "Forge" (the owner's word). FORGE measured in Chromium at 375x812, mobile
+    // user agent, the bar's own face (Nunito 500), 12 px, uppercase, tracking normal: 39.27 px, rounded 39; the same
+    // probe reads the other four as recorded (Create 45, Library 49.47, Compendium 81.75, Gallery 52.61, About 42.03).
     const MEASURED_LABEL_PX = Object.freeze({
-      Create: 45, Library: 49, Compendium: 82, Gallery: 53, About: 42,
+      Forge: 39, Library: 49, Compendium: 82, Gallery: 53, About: 42,
     });
     /** App.jsx's seat padding: `padding: ${SP.sm + 2}px 2px` — 2 px each side. */
     const SEAT_SIDE_PAD = 2;

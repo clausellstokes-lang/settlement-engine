@@ -158,7 +158,7 @@ beforeEach(() => {
   H.isMobile = false;
   H.narrow = null;
   H.storeState = makeState();
-  window.history.replaceState(null, '', '/create');
+  window.history.replaceState(null, '', '/forge');
 });
 
 afterEach(() => {
@@ -167,7 +167,7 @@ afterEach(() => {
 });
 
 describe('the flow declaration is nav metadata, owned by routes.js', () => {
-  test('NAV_FLOW names Create → Library → Realm and nothing else', () => {
+  test('NAV_FLOW names Forge → Library → Realm and nothing else', () => {
     expect(NAV_FLOW).toEqual({ generate: 'settlements', settlements: 'realm' });
   });
 
@@ -189,7 +189,7 @@ describe('the painted header (1024 px and up): the words are the nav, and no flo
     // and not about a header that failed to render its regions.
     const labels = [...container.querySelectorAll('header nav button')].map((b) => b.textContent.trim());
     expect(labels).toEqual(NAV.map((n) => n.label));
-    expect(labels.slice(0, 3)).toEqual(['Create', 'Library', 'Realm']);
+    expect(labels.slice(0, 3)).toEqual(['Forge', 'Library', 'Realm']);
     expect(container.querySelector('header nav').getAttribute('aria-label')).toBe('Primary');
 
     // The retired ribbon's journey marks left with it (the fletched band and the seam
@@ -220,7 +220,7 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
 
   test('the surviving chevron hangs off the tab that FEEDS, not the one that receives', () => {
     render(<App />);
-    expect(screen.getByTestId('nav-flow-generate-settlements').closest('button').textContent.trim()).toBe('Create');
+    expect(screen.getByTestId('nav-flow-generate-settlements').closest('button').textContent.trim()).toBe('Forge');
   });
 
   test('the chevron is decorative — aria-hidden, no focus stop, no pointer surface', () => {
@@ -254,7 +254,7 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
     expect(onActive).not.toBe(onResting);
   });
 
-  test('the TABLET bar draws the whole core flow: Create → Library → Realm, and nothing past it', () => {
+  test('the TABLET bar draws the whole core flow: Forge → Library → Realm, and nothing past it', () => {
     // 640 to 1023 px: the painted words have left the header but the Realm is still a
     // destination (§934.26: "it can be viewed on a tablet"), so the flow reads whole.
     H.isMobile = false;
@@ -267,8 +267,8 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
     const labels = [...container.querySelectorAll('button')]
       .filter((b) => !b.closest('nav[aria-label="Footer"]'))
       .map((b) => b.textContent.trim())
-      .filter((txt) => ['Create', 'Library', 'Gallery', 'Compendium', 'About', 'Realm'].includes(txt));
-    expect(labels).toEqual(['Create', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
+      .filter((txt) => ['Forge', 'Library', 'Gallery', 'Compendium', 'About', 'Realm'].includes(txt));
+    expect(labels).toEqual(['Forge', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
 
     // Both flow chevrons draw — the saved settlement's journey reads whole.
     expect(screen.getByTestId('nav-flow-generate-settlements')).toBeTruthy();
@@ -288,8 +288,8 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
     const labels = [...container.querySelectorAll('button')]
       .filter((b) => !b.closest('nav[aria-label="Footer"]'))
       .map((b) => b.textContent.trim())
-      .filter((txt) => ['Create', 'Library', 'Gallery', 'Compendium', 'About', 'Realm'].includes(txt));
-    expect(labels).toEqual(['Create', 'Library', 'Compendium', 'Gallery', 'About']);
+      .filter((txt) => ['Forge', 'Library', 'Gallery', 'Compendium', 'About', 'Realm'].includes(txt));
+    expect(labels).toEqual(['Forge', 'Library', 'Compendium', 'Gallery', 'About']);
 
     // ⭐ THE GUARD IS THE POINT. NAV_FLOW still says Library feeds Realm; Realm is simply
     // not the cell rendered next here, so the chevron that would teach a false step is
