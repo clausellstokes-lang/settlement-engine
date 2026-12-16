@@ -7,6 +7,7 @@ import { isConfigured } from '../lib/supabase.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
 import useLaunchTones from './dossier/useLaunchTones.js';
+import { WAR_TAB_SHOWN, FAITH_TAB_SHOWN } from '../config/dossierWorldTabs.js';
 import { useLiveAiCostResolver } from '../hooks/useLivePricing.js';
 import { navigate } from '../hooks/useRoute.js';
 import DossierSessionNotices from './dossier/DossierSessionNotices.jsx';
@@ -554,8 +555,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // X-7a (the owner, 2026-10-30): WAR is always registered; with no live war picture the
     // tab itself shows its launch teaser (BUILD-T3, WarTab :: warTabHasContent). X-7c
     // withdrew the strip resolver that would have hidden it.
-    { id:'war', label:'War', ...launchTone(teasers.war) },
-    ...(hasFaithTab ? [{ id:'faith', label:'Faith', ...launchTone(teasers.faith) }] : []),
+    // CURES LOOK 2, unit (29): both held off the page while their switches (config/dossierWorldTabs.js) are false.
+    ...(WAR_TAB_SHOWN ? [{ id:'war', label:'War', ...launchTone(teasers.war) }] : []),
+    ...(FAITH_TAB_SHOWN && hasFaithTab ? [{ id:'faith', label:'Faith', ...launchTone(teasers.faith) }] : []),
     // Guidance (DM Compass) — the AI-narrated layer; only present once narration
     // produced it.
     ...(!playerView && hasDMCompass ? [{ id:'dm_compass', label:'Guidance' }] : []),

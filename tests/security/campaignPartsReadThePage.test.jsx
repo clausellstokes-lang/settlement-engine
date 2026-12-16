@@ -8,6 +8,10 @@
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+// CURES LOOK 2, unit (29) (the chair's ruling of 04:03 UTC on 2026-12-16): this file needs the War and Faith tabs, so it turns their
+// switches on for its own run (src/config/dossierWorldTabs.js ships both off); nothing else of the file changes.
+vi.mock('../../src/config/dossierWorldTabs.js', async () => (await import('../helpers/worldTabsSwitch.jsx')).SWITCHES_MODULE);
+import { worldTabsHiddenCase } from '../helpers/worldTabsSwitch.jsx';
 vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
 vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
@@ -115,3 +119,6 @@ describe('the steadings, the Economics, Rumors & News and War tabs and their tea
     expect(trading, 'the live trade flow').toContain('Live trade flow');
   }, 900000);
 });
+
+// CURES LOOK 2, unit (29): with its two switches off, a settlement's page registers neither the War nor the Faith tab.
+test('with the War and Faith switches off, the page registers neither tab (CURES LOOK 2, unit (29))', () => worldTabsHiddenCase());
