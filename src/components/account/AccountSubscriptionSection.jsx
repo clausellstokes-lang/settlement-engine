@@ -136,7 +136,7 @@ export default function AccountSubscriptionSection({
           {!isElevated && maxSaves !== Infinity && activeSaves >= maxSaves - 1 && (
             <div className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>
               <b style={{ color: AMBER }}>
-                {activeSaves >= maxSaves ? 'Saves full.' : 'One save left.'}
+                {activeSaves >= maxSaves ? 'Library full.' : 'Room for one more.'}
               </b>{' '}
               {/* "cloud sync" struck (TIER-PARITY-FIX V6's rule, routed to SW-9): free saves are server
                   rows too (migrations 014/024/033), so sync is no Cartographer difference. */}
@@ -235,7 +235,7 @@ export default function AccountSubscriptionSection({
                   <span style={{ fontSize: FS.lg, fontWeight: 700, ...(purchasesAreOpen ? { color: INK } : launchSkin.shimmer) }}>{p.credits}</span>
                   <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>credits</span>
                   <span style={{ fontSize: FS['14'], fontWeight: 700, color: purchasesAreOpen ? accent : launchSkin.ink }}>{p.price}</span>
-                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>{purchasing === key ? 'Opening checkout…' : p.perCredit + '/ea'}</span>
+                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>{purchasing === key ? 'Opening checkout…' : p.perCredit + ' each'}</span>
                   {/* The pill wraps inside the tile with narrower side padding, so three
                       tiles still share a 375px phone row; narrower screens wrap the row. */}
                   {!purchasesAreOpen && (

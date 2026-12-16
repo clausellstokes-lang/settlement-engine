@@ -76,7 +76,7 @@ describe('AccountSecuritySection — reset via email', () => {
 
     fireEvent.click(screen.getByText('Email me a reset link'));
     await waitFor(() => expect(resetPassword).toHaveBeenCalledWith('me@example.test'));
-    await screen.findByText('Reset email sent');
+    await screen.findByText('Reset link sent');
   });
 
   it('surfaces a genuine failure instead of a false "sent" (own authenticated account)', async () => {
@@ -86,7 +86,7 @@ describe('AccountSecuritySection — reset via email', () => {
     fireEvent.click(screen.getByText('Email me a reset link'));
     // The genuine error is shown; the button label must NOT flip to the success copy.
     await screen.findByText('Network down');
-    expect(screen.queryByText('Reset email sent')).toBeNull();
+    expect(screen.queryByText('Reset link sent')).toBeNull();
   });
 });
 

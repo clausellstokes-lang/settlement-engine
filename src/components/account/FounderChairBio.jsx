@@ -36,7 +36,7 @@ import { MUTED, SECOND, INK, BORDER, CARD, SP, FS, sans, serif_ } from '../theme
 function refusal(reason) {
   if (reason === 'short') return `Write at least ${HALL_BIO_MIN} characters.`;
   if (reason === 'long') return `Keep this under ${HALL_BIO_MAX} characters.`;
-  if (reason === 'blocked') return 'That wording can’t be used here. If you think this is wrong, write to Customer Support.';
+  if (reason === 'blocked') return 'That wording cannot be used. If this is wrong, write to Support.';
   return null;
 }
 

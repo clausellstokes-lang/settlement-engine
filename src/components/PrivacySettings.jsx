@@ -167,9 +167,9 @@ export default function PrivacySettings({ bare = false }) {
         </h3>
       )}
       <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5, fontFamily: sans }}>
-        Usage and settlement <em>structure</em> help improve the generator. Your own campaign text
-        and notes are not collected for this. Research is off by default and pseudonymous; you can
-        change it at any time.
+        Usage and the <em>structure</em> of settlements improve the generator. Your campaign text and
+        notes are not collected. Research is pseudonymous and off until you turn it on; turn it off at
+        any time.
       </p>
 
       {dnt && (
@@ -180,13 +180,13 @@ export default function PrivacySettings({ bare = false }) {
 
       <Row
         id="essential" title="Product analytics"
-        desc="Cookieless, pseudonymous usage events that show us which features land and where new users get stuck."
+        desc="Cookieless, pseudonymous usage events: which features are used and where new users get stuck."
         on={consent.essential} disabled={dnt}
         onToggle={update}
       />
       <Row
         id="research" title="Generator research"
-        desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonymous id, to make generation better. It does not copy the names or text you write. It is off by default; you can turn it on here at any time."
+        desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonymous id, to make generation better. It does not copy the names or text you write. It is off until you turn it on."
         on={consent.research} disabled={dnt}
         onToggle={update}
       />
@@ -205,8 +205,8 @@ export default function PrivacySettings({ bare = false }) {
 
       {syncError && (
         <p role="status" style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 0`, lineHeight: 1.45, fontFamily: sans }}>
-          Saved on this device, but your account could not be reached, so your other
-          devices still have the old setting. It will save next time you change it here.
+          Saved on this device only: your account was not reached. It saves to your account the next
+          time you change it.
         </p>
       )}
     </section>

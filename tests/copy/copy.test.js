@@ -234,8 +234,8 @@ describe('Tier 7.14 migration coverage', () => {
     expect(t('auth.placeholder.email')).toBe('Email');
     expect(t('auth.placeholder.password')).toBe('Password');
     // Subtitle + checkbox (the sign-in's own subtitle left with the plain surface's S2):
-    expect(t('auth.signupSubtitle', { tier: 'Wanderer' })).toBe('A free Wanderer account saves your work and opens every size.');
+    expect(t('auth.signupSubtitle', { tier: 'Wanderer' })).toBe('A free account saves your settlements and opens every size.');
     expect(t('auth.rememberMe')).toBe('Remember me on this device');
-    expect(t('auth.localMode')).toContain('local mode');
+    expect(t('auth.localMode')).toBe('Sign-in is off here.');
   });
 });

@@ -10,12 +10,12 @@ export const ACCOUNT_SHARES = Object.freeze({
   kindMap: 'Map',
   kindCampaign: 'Campaign',
   /** The states: listed in the gallery, or shared by a party link. */
-  stateListed: 'In the gallery',
+  stateListed: 'In the Gallery',
   stateLinked: 'Party link',
   /** A map with no title. */
   untitled: 'Untitled map',
   /** The controls, one per share. */
-  removeControl: 'Remove from the gallery',
+  removeControl: 'Remove from the Gallery',
   endControl: 'End link',
   /** The line under each confirm question. */
   confirmNote: 'It cannot be shared again while sharing is under development.',
@@ -26,19 +26,19 @@ export const ACCOUNT_SHARES = Object.freeze({
   /** A call running. */
   working: 'Working…',
   /** Said once done, in a polite live region. */
-  removed: 'Removed from the gallery.',
+  removed: 'Removed from the Gallery.',
   ended: 'Link ended.',
   /** A failed call (never the server's own message). */
-  removeFailed: 'Could not remove it. Try again.',
-  endFailed: 'Could not end the link. Try again.',
+  removeFailed: 'It was not removed. Try again.',
+  endFailed: 'The link was not ended. Try again.',
   /** The list could not be read. */
-  loadFailed: 'Could not load your shared maps.',
+  loadFailed: 'Your shared maps did not load.',
   retry: 'Try again',
 });
 
 /** The confirm question for ending a gallery listing. */
 export function removeQuestion(name) {
-  return `Remove ${name} from the gallery?`;
+  return `Remove ${name} from the Gallery?`;
 }
 
 /** The confirm question for ending a party link. */

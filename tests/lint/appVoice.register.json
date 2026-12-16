@@ -11,14 +11,7 @@
     {
       "rule": "machinery",
       "file": "src/components/PrivacySettings.jsx",
-      "text": "help improve the generator. Your own campaign text and notes are not collected for this. Research is off by default and pseudonymous; you can change it at any time.",
-      "count": 1,
-      "keeps": "the research setting's consent stands as written (START-PLAIN-REST-1 ruling (e))"
-    },
-    {
-      "rule": "app-we",
-      "file": "src/components/PrivacySettings.jsx",
-      "text": "Cookieless, pseudonymous usage events that show us which features land and where new users get stuck.",
+      "text": "of settlements improve the generator. Your campaign text and notes are not collected. Research is pseudonymous and off until you turn it on; turn it off at any time.",
       "count": 1,
       "keeps": "the research setting's consent stands as written (START-PLAIN-REST-1 ruling (e))"
     },
@@ -39,7 +32,7 @@
     {
       "rule": "machinery",
       "file": "src/components/account/AccountAiKeysSection.jsx",
-      "text": "Add your own provider key, and Surveyor’s AI requests run on your provider account. Your key is stored encrypted and read only on the server. It is not shown again after you save it.",
+      "text": "Add your own provider key, and the Surveyor’s tasks run on your provider account. Your key is stored encrypted, read only on the server, and not shown again.",
       "count": 1,
       "keeps": "a promise about a person's data or money stands as written (START-PLAIN-REST-1 ruling (e))"
     },
@@ -77,34 +70,6 @@
       "text": "Generate a town in seconds, then run the region for years.",
       "count": 1,
       "keeps": "selling's home: the line N-96 point 6 left to the owner stands (N-105 point 6 (d))"
-    },
-    {
-      "rule": "app-we",
-      "file": "src/copy/en.js",
-      "text": "We could not find an account for that email address. Check the spelling, or create a new account.",
-      "count": 1,
-      "keeps": "the sign-in's sentences keep their meaning and are not the last plain seat's (N-96 point 6; START-PLAIN-LAST-1, NOT YOURS AT ALL)"
-    },
-    {
-      "rule": "app-we",
-      "file": "src/copy/en.js",
-      "text": "We could not set your password. The reset link may have expired. Request a new one.",
-      "count": 1,
-      "keeps": "the sign-in's sentences keep their meaning and are not the last plain seat's (N-96 point 6; START-PLAIN-LAST-1, NOT YOURS AT ALL)"
-    },
-    {
-      "rule": "app-we",
-      "file": "src/copy/en.js",
-      "text": "We could not save your recovery questions. Please try again.",
-      "count": 1,
-      "keeps": "the sign-in's sentences keep their meaning and are not the last plain seat's (N-96 point 6; START-PLAIN-LAST-1, NOT YOURS AT ALL)"
-    },
-    {
-      "rule": "app-we",
-      "file": "src/copy/en.js",
-      "text": "We could not confirm this link. It may have expired. Return to sign in and request a new one.",
-      "count": 1,
-      "keeps": "the sign-in's sentences keep their meaning and are not the last plain seat's (N-96 point 6; START-PLAIN-LAST-1, NOT YOURS AT ALL)"
     },
     {
       "rule": "old-verb",

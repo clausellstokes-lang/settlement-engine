@@ -167,7 +167,7 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
       await d.locator('[role=status]').first().waitFor();
       await page.evaluate(() => document.querySelectorAll('[role=dialog] [role=status]').forEach((n) => n.remove()));
     }
-    const line = d.locator('[role=status]', { hasText: 'Your password is set. Sign in with your new password.' });
+    const line = d.locator('[role=status]', { hasText: 'Password set. Sign in with the new one.' });
     await expect(line, 'the line in the sign-in pop-up, in a polite status region').toBeVisible();
     await expect(d.locator('#auth-modal-title'), 'the pop-up in sign in').toHaveText('Sign in');
     await expect(d.locator('input[type=email]').first()).toBeVisible();
@@ -186,7 +186,7 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
     await wire(page, { put: PLANT === 'accept' ? 'ok' : 'refuse' });
     await page.goto(RECOVERY);
     await setPassword(page);
-    await expect(page.locator('main#main-content [role=alert]', { hasText: 'We could not set your password. The reset link may have expired. Request a new one.' })).toBeVisible({ timeout: 3000 });
+    await expect(page.locator('main#main-content [role=alert]', { hasText: 'Your password was not set. The reset link may have expired: send a new one.' })).toBeVisible({ timeout: 3000 });
     await page.waitForTimeout(2500);
     expect(new URL(page.url()).pathname).toBe('/set-new-password');
     await expect(page.locator('main#main-content').getByRole('button', { name: 'Set password', exact: true })).toBeEnabled();

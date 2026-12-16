@@ -405,7 +405,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   if (!auth.user) {
     return (
       <div style={{ textAlign: 'center', padding: '60px 20px', color: MUTED, fontFamily: sans }}>
-        <p style={{ fontSize: FS.lg }}>Sign in to access your account settings.</p>
+        <p style={{ fontSize: FS.lg }}>Sign in to see your account.</p>
       </div>
     );
   }

@@ -835,7 +835,7 @@ test.describe('SIGNIN 17 unit 1: the Account page\'s reset mail is asked for a n
     await expect(main.locator('[role=status]', { hasText: 'Password set.' })).toBeVisible({ timeout: 3000 });
     await expect.poll(() => pathOf(page), { timeout: 5000 }).toBe('/signin');
     const d = page.getByRole('dialog');
-    await expect(d.locator('[role=status]', { hasText: 'Your password is set. Sign in with your new password.' })).toBeVisible();
+    await expect(d.locator('[role=status]', { hasText: 'Password set. Sign in with the new one.' })).toBeVisible();
     await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
     await SIGN_IN.form(d);
     expect(await page.evaluate(() => Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k))), 'no session of the reset link is left').toBe(false);
