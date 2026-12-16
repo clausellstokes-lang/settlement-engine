@@ -17,6 +17,11 @@ import { GOLD, INK, SECOND as SEC, BORDER as BOR, serif_, sans } from '../theme.
 // back to the engine — the return arc is the whole point.
 const LOOP = ['Forge', 'Dossier', 'Maps', 'AI', 'Play'];
 
+/** Every word the two schematics draw stands at 14 in the drawing's own units (CURES LOOK 4, unit (i); the chair's order of 13:25
+ *  UTC on 2026-12-16): the three that stood at 11 ("play sets the next conditions", "in", "the record") and the 13s with them.
+ *  @enforced-by tests/ui/aboutSchematicsFloor.test.jsx */
+export const TEXT_FLOOR = 14;
+
 /**
  * The whole-loop schematic — engine → dossier → maps → AI → play, and play back to
  * engine. One flowing engraved line, five plate-labelled stations, gold only on the
@@ -40,7 +45,7 @@ export function WholeLoopSchematic() {
       <path d={`M ${xs[n - 1]} ${cy} C ${xs[n - 1] + 30} ${cy + 64}, ${xs[0] - 30} ${cy + 64}, ${xs[0]} ${cy}`}
         fill="none" stroke={GOLD} strokeWidth="1.5" strokeDasharray="1 5" strokeLinecap="round" />
       <text x={(xs[0] + xs[n - 1]) / 2} y={cy + 74} textAnchor="middle"
-        fontFamily={sans} fontSize="11" fill={SEC} fontStyle="italic">
+        fontFamily={sans} fontSize={TEXT_FLOOR} fill={SEC} fontStyle="italic">
         play sets the next conditions
       </text>
       {LOOP.map((label, i) => (
@@ -54,9 +59,9 @@ export function WholeLoopSchematic() {
           <circle cx={xs[i]} cy={cy} r="21" fill="#FFFDF8" stroke={INK} strokeWidth="1.5" />
           <circle cx={xs[i]} cy={cy} r="16" fill="none" stroke={BOR} strokeWidth="0.75" />
           <text x={xs[i]} y={cy - 34} textAnchor="middle"
-            fontFamily={serif_} fontSize="14" fontWeight="600" fill={INK}>{label}</text>
+            fontFamily={serif_} fontSize={TEXT_FLOOR} fontWeight="600" fill={INK}>{label}</text>
           <text x={xs[i]} y={cy + 5} textAnchor="middle"
-            fontFamily={serif_} fontSize="13" fontWeight="700" fill={GOLD}>{i + 1}</text>
+            fontFamily={serif_} fontSize={TEXT_FLOOR} fontWeight="700" fill={GOLD}>{i + 1}</text>
         </g>
       ))}
     </svg>
@@ -77,13 +82,13 @@ export function TickDiagram() {
       aria-label="One step: your conditions go in, and the same start always forges the same settlement."
       style={{ maxWidth: '100%', height: 'auto', display: 'block' }}>
       {/* inputs (left) */}
-      <text x="86" y="40" textAnchor="middle" fontFamily={sans} fontSize="11" fill={SEC}
+      <text x="86" y="40" textAnchor="middle" fontFamily={sans} fontSize={TEXT_FLOOR} fill={SEC}
         letterSpacing="0.08em" style={{ textTransform: 'uppercase' }}>in</text>
       {['start', 'conditions', 'before'].map((t, i) => (
         <g key={t}>
           <rect x="20" y={60 + i * 46} width="132" height="34" rx="4"
             fill="#FFFDF8" stroke={INK} strokeWidth="1.25" />
-          <text x="86" y={82 + i * 46} textAnchor="middle" fontFamily={serif_} fontSize="13" fill={INK}>{t}</text>
+          <text x="86" y={82 + i * 46} textAnchor="middle" fontFamily={serif_} fontSize={TEXT_FLOOR} fill={INK}>{t}</text>
           <line x1="152" y1={77 + i * 46} x2="270" y2="115" stroke={INK} strokeWidth="1" />
         </g>
       ))}
@@ -99,13 +104,13 @@ export function TickDiagram() {
             x2={360 + r2 * Math.cos(rad)} y2={115 + r2 * Math.sin(rad)} stroke={INK} strokeWidth="0.75" />
         );
       })}
-      <text x="360" y="110" textAnchor="middle" fontFamily={serif_} fontSize="13" fontWeight="600" fill={INK}>one</text>
-      <text x="360" y="126" textAnchor="middle" fontFamily={serif_} fontSize="13" fontWeight="600" fill={INK}>step</text>
+      <text x="360" y="110" textAnchor="middle" fontFamily={serif_} fontSize={TEXT_FLOOR} fontWeight="600" fill={INK}>one</text>
+      <text x="360" y="126" textAnchor="middle" fontFamily={serif_} fontSize={TEXT_FLOOR} fontWeight="600" fill={INK}>step</text>
       {/* output → ledger (right) */}
       <line x1="418" y1="115" x2="540" y2="115" stroke={INK} strokeWidth="1.25" />
       <path d="M 532 111 L 540 115 L 532 119" fill="none" stroke={INK} strokeWidth="1.2"
         strokeLinejoin="round" strokeLinecap="round" />
-      <text x="612" y="40" textAnchor="middle" fontFamily={sans} fontSize="11" fill={SEC}
+      <text x="612" y="40" textAnchor="middle" fontFamily={sans} fontSize={TEXT_FLOOR} fill={SEC}
         letterSpacing="0.08em" style={{ textTransform: 'uppercase' }}>the record</text>
       <rect x="548" y="66" width="150" height="98" rx="4" fill="#FFFDF8" stroke={INK} strokeWidth="1.5" />
       {[0, 1, 2, 3].map((i) => (

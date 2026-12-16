@@ -1015,6 +1015,19 @@ The chair accepted (g) and (h) at 13:15 UTC and ruled CHOICE 16: THE DIGIT ("1 t
 off Home's strip, (g)'s top hairline keyed on `aiWall` had no plan to draw on: it is removed from `TierStrip` (no rule for a plan
 not shown). The strip keeps Cartographer's left hairline alone. (g)'s test table already holds only Wanderer and Cartographer.
 
+## UNIT (i), ABOUT'S DIAGRAM WORDS (the chair's order of 13:25 UTC on 2026-12-16)
+
+The chair accepted the floor re-aim (`14254b9c0`) and the Surveyor's leaving (`5b0927ccb`) at 13:25 UTC; "Compare plans" and the
+voice's credit lines stay. BUILT: About's two schematics (`src/components/howto/aboutSchematics.jsx`, the whole loop and the tick
+diagram) draw every word at 14 in the drawing's own units (`TEXT_FLOOR`): the three at 11 ("play sets the next conditions", "in",
+"the record") and, with them, the drawings' 13s (the station numbers, the three inputs, "one", "step"). No word changed. MEASURED in
+Chromium: no text clipped or overlapping at 1440 or 390. THE SIZE AS SEEN: the drawings scale with their column (`width="100%"`), so 14
+units render at about 12.8 px at 1440 (scale 0.91) and about 6.6 px at 390 (scale 0.47); the 11s rendered at 10 and 5.2. A floor in
+rendered pixels at 390 would need the drawings redrawn for a phone (not ordered; for the chair). Test:
+`tests/ui/aboutSchematicsFloor.test.jsx` (every SVG text of both drawings at 14 or more; red with one text planted back at 11, the
+plant reverted and the file's sha256 shown equal; CONTROL: a text at 11 in the same walk is found). Pictures:
+`i-about-{0,1}-{1440,390}-{old,i}.jpg` (0 the whole loop, 1 the tick diagram).
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -1050,6 +1063,9 @@ not shown). The strip keeps Cartographer's left hairline alone. (g)'s test table
 16. (h) THE NUMBER PRINTS AS A DIGIT, "1 town a day", as the hero's own line prints its {n} ("No account needed: 1 town a day,
     kept in this browser."); the order's sentence reads "one town a day". Spelling it would need a number-word table the copy does
     not have; the chair's to rule ("1" as the hero, or "one" by a small table beside the key).
+
+17. (i) The diagrams' 13s rise to 14 with the three 11s, so that the ordered test (no text under the chosen size) holds every word
+    of both drawings; all fit.
 
 ## SIGNED BY THE SEAT (N-96) (CURES LOOK 4)
 
@@ -1107,7 +1123,7 @@ not shown). The strip keeps Cartographer's left hairline alone. (g)'s test table
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; the floor re-aim and the Surveyor's leaving BUILT; NEXT whatever the chair rules, else close (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; the floor re-aim, the Surveyor's leaving and unit (i) BUILT; NEXT: HOLD FOR THE TENTH MERGE'S SHA (the chair's order of 13:25 UTC), then whatever the chair rules (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:
