@@ -277,3 +277,33 @@
 /* Tab strip hide scrollbar */
 .tab-strip::-webkit-scrollbar { display: none; }
 .output-tab-btn { -webkit-tap-highlight-color: transparent; }
+
+/* ── CURES LOOK 4 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (h1)(a) HOME'S SCENES ON ONE SHEET (the owner's order of about 12:01 UTC on 2026-12-16, "the home's cards need to have
+   the thematic redesign as well"; the twenty-first chair's order of 12:18 UTC). Each cream scene of Home's lower part
+   (the forge, the voice, the Realm, the commons) lays its content on ONE sheet of the page's paper (`--sem-page-bg`),
+   dissolving into the scene's veil along Home's own outline (`home`, generated: src/styles/wash/wash-home.css, read on
+   the lower part's root as a wash page reads its own). The scene's veil stays around the sheet; inside a sheet no card,
+   frame, fill or shadow. The sheet narrows so that its bands stay inside the scene at every width. */
+.sf-home-sheet {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: min(1152px, calc(100% + 48px - var(--wash-dl) - var(--wash-dr)));
+  margin: 20px auto 0;
+  padding: 32px 36px;
+}
+.sf-home-sheet::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: calc(0px - var(--wash-dt)) calc(0px - var(--wash-dr)) calc(0px - var(--wash-db)) calc(0px - var(--wash-dl));
+  background: var(--sem-page-bg);
+  -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+          mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+}
+@media print {
+  .sf-home-sheet::before { content: none; }
+}

@@ -354,7 +354,7 @@ const CEILINGS = Object.freeze({
   // two, row M2): the member's "Library" button in the hero left, its fill and its edge with it.
   // MEASURED AT FIFTH JOIN D 2's GROUP D MERGE 7 (the landing at 371316b3089c upon the look's site lane's 144): the
   // merged tree gives 141, the landing's three falls and the look-site lane's six together; set to the measure.
-  rgbaLiterals: 123,   // 134->123 at CURES REDS 2's merge of the third merge (the merged lanes' falls; banked)    // off-palette translucent washes; ink tones come from the ramp
+  rgbaLiterals: 122,   // 134->123 at CURES REDS 2's merge of the third merge (the merged lanes' falls; banked); 123->122 by CURES LOOK 4 (h1)(a), the narrated card's violet frame    // off-palette translucent washes; ink tones come from the ramp
                         // (154->152, LOOK SITE 1 unit 4, 2026-12-15: a stop's label on Home left its wash and border; win locked)
                         // (156->154, LOOK SITE 1 unit 2, 2026-12-15: the Library sample card's "Sample" pill
                         // left its gold wash and gold border for the kit's capitals label; win locked)

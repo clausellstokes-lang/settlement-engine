@@ -174,8 +174,9 @@ export const SCRIM_PROFILES = Object.freeze({
  * WASH_NAMES is the ONE list of outline names: scripts/generate-wash-outlines.mjs writes
  * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
  * A page lane adds its own name here with its page, then runs the generator.
+ * `home` is no view's ground: Home's lower part lays each cream scene on one sheet of paper cut by it (CURES LOOK 4, (h1)(a)).
  */
-export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'dossier', 'pricing', 'compendium', 'gallery', 'library', 'account']);
+export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'dossier', 'pricing', 'compendium', 'gallery', 'library', 'account', 'home']);
 
 /** The widths of a sheet: the grammar's reading 666 px box and working 1040 px box, and `dossier`, a settlement's page,
  *  whose paper is the dossier's own and whose box is its host's (styles/siteWash.css, section 6). */

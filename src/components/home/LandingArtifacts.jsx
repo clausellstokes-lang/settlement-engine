@@ -42,7 +42,7 @@ import { tx } from '../../copy/index.js';
 import { fontFamily, radius } from '../../design/tokens.js';
 import {
   INK, SECOND, BODY, GOLD, GOLD_DEEP, GOLD_TXT,
-  PARCH, PARCH_100, BORDER, CARD, CARD_ALT,
+  PARCH, PARCH_100, BORDER, CARD,
   SLATE, SLATE_BG, SLATE_DEEP, RED, RED_BG, GREEN, GREEN_BG, AMBER, AMBER_BG, AMBER_DEEP,
   FS, SP, sans, serif_,
 } from '../theme.js';
@@ -118,7 +118,11 @@ const CHIP = {
 };
 const dotColor = { danger: RED, success: GREEN, gold: GOLD, warning: AMBER };
 
-export const cardStyle = { background: CARD, border: `1px solid ${BORDER}` };
+// THE SCENE'S ONE SHEET (CURES LOOK 4, (h1)(a)): these artifacts stand on their scene's sheet of paper (LandingBelowFold,
+// `.sf-home-sheet`), so none draws a card, a frame, a fill or a shadow of its own; a list's rows stand between hairlines.
+const HAIRLINE = `1px solid ${BORDER}`;
+/** A row of a list on the sheet: a hairline above it, and below the last. */
+const hairRow = (last) => ({ borderTop: HAIRLINE, ...(last ? { borderBottom: HAIRLINE } : null), padding: '10px 0' });
 const eyebrowGold = { fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: GOLD_DEEP };
 // The pale notes on the cards' paper: the house's secondary ink (#6B5340), not MUTED (step 5).
 const NOTE_INK = 'var(--oc-ink-secondary)';
@@ -221,8 +225,8 @@ export function MiniDossierCard({ onNavigate }) {
   const tabs = tl('brief.tabs') || [];
   const town = fixture.town;
   return (
-    <div style={{ ...cardStyle, overflow: 'hidden' }}>
-      <div style={{ padding: '18px 22px 0' }}>
+    <div>
+      <div>
         <div style={{ ...eyebrowGold, letterSpacing: '0.12em', marginBottom: 6 }}>
           {town.eyebrow}
         </div>
@@ -247,7 +251,7 @@ export function MiniDossierCard({ onNavigate }) {
           ))}
         </div>
       </div>
-      <div style={{ padding: '16px 22px 20px' }}>
+      <div style={{ paddingTop: 16 }}>
         <p style={{ margin: '0 0 6px', fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.6, color: BODY }}>
           {town.prose}
         </p>
@@ -256,9 +260,9 @@ export function MiniDossierCard({ onNavigate }) {
         <p className="sf-landing-prose-fade" style={{ margin: '0 0 14px', fontFamily: serif_, fontStyle: 'italic', fontSize: FS.lg, lineHeight: 1.6, color: SECOND }}>
           {town.pressure}
         </p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
           {town.hooks.map((hook, i) => (
-            <div key={i} style={{ background: CARD_ALT, border: `1px solid ${BORDER}`, padding: '10px 13px' }}>
+            <div key={i} style={hairRow(i === town.hooks.length - 1)}>
               {/* The machinery's tag beside the kind ("derived · npcs") is gone (ruled line 12). */}
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: SP.sm, marginBottom: 3 }}>
                 <span style={{
@@ -352,7 +356,7 @@ export function VoiceCards() {
       gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 18, alignItems: 'stretch',
     }}>
       {/* AS FORGED: the fixture's own facts, in plain words. One label ("As forged"), ruled line 18. */}
-      <div style={{ background: CARD, border: `1px solid ${BORDER}`, padding: '18px 20px', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
           <span style={{ ...squareLabel, padding: '3px 8px', letterSpacing: '0.04em' }}>{tl('voice.rawTag')}</span>
         </div>
@@ -360,9 +364,9 @@ export function VoiceCards() {
           {facts.map((line) => <div key={line}>{line}</div>)}
         </div>
       </div>
-      {/* NARRATED — the one violet border on the page (§3.2/§7). Stock prose,
-          owner-sanctioned, grounded exclusively in the receipts at left. */}
-      <div style={{ background: CARD, border: '1px solid rgba(123,79,207,0.35)', padding: '18px 20px' }}>
+      {/* NARRATED: stock prose, owner-sanctioned, grounded exclusively in the receipts at left. On the sheet, no frame
+          (its violet border left with the cards, CURES LOOK 4 (h1)(a)). */}
+      <div style={{ padding: '18px 20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
           <StateLabel kind="narrated" />
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: MONO, fontSize: FS['14'], color: SLATE_DEEP }}>
@@ -412,7 +416,7 @@ export function AdvanceTimeCard() {
     else chapters.push({ season: entry.season, entries: [entry] });
   }
   return (
-    <div style={{ ...cardStyle, padding: '20px 22px' }}>
+    <div>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: SP.sm, marginBottom: SP.md }}>
         <span style={eyebrowGold}>{tl('realm.whyTraceTitle', { week: fixture.weeks })}</span>
         <span style={monoTag}>{chapters[0]?.season}</span>
@@ -461,7 +465,7 @@ export function RealmMapCard() {
   const fallbackPos = [{ top: '52%', left: '38%' }, { top: '22%', left: '60%' }, { top: '70%', left: '64%' }];
   return (
     <div style={{
-      ...cardStyle, maxWidth: 1080, margin: `${SP.xl + SP.md}px auto 0`, overflow: 'hidden',
+      maxWidth: 1080, margin: `${SP.xl + SP.md}px auto 0`, overflow: 'hidden',
       display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
     }}>
       {/* Map half */}
@@ -469,10 +473,7 @@ export function RealmMapCard() {
         position: 'relative', minHeight: 320, overflow: 'hidden',
         backgroundImage: realmMapPreview(), backgroundSize: 'cover', backgroundPosition: 'center',
       }}>
-        <div style={{
-          position: 'absolute', top: 14, left: 14, background: CARD,
-          border: `1px solid ${BORDER}`, padding: '12px 16px',
-        }}>
+        <div style={{ position: 'absolute', top: 14, left: 14, padding: '12px 16px' }}>
           <div style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: NOTE_INK, marginBottom: 2 }}>
             {tl('realm.clockLabel')}
           </div>
@@ -535,9 +536,9 @@ export function RealmMapCard() {
         <p style={{ margin: `0 0 ${SP.md}px`, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK, lineHeight: 1.5 }}>
           {tl('realm.regionLine')}
         </p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
           {chronicle.map((entry, i) => (
-            <div key={i} style={{ background: CARD_ALT, border: `1px solid ${BORDER}`, padding: '10px 13px' }}>
+            <div key={i} style={hairRow(i === chronicle.length - 1)}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 3 }}>
                 <Chip tone={entry.tone} style={{ borderColor: 'transparent' }}>{entry.kind}</Chip>
                 <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>{entry.week}</span>

@@ -184,7 +184,7 @@ describe('HomeLanding — scrollable landing', () => {
     }
     const closer = container.querySelector('#closer');
     expect(renderedStyle(closer).maskImage).toBeUndefined();
-    const grids = [...container.querySelectorAll('#forge > div, #realm > div')].filter((el) => /380px/.test(el.style.gridTemplateColumns));
+    const grids = [...container.querySelectorAll('#forge > .sf-home-sheet > div, #realm > .sf-home-sheet > div')].filter((el) => /380px/.test(el.style.gridTemplateColumns));
     expect(grids.length).toBe(2);
     for (const grid of grids) {
       expect(grid.style.gridTemplateColumns).toBe('repeat(auto-fit, minmax(min(380px, 100%), 1fr))');

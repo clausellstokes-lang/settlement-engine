@@ -907,6 +907,54 @@ the refusal's pictures `1feb3a23c`. NOT BEGUN: (h1) (the chair's order of 12:18 
 above, all standing unless the chair or the owner struck them. Scratch (vite servers, a scratch playwright config pointing at
 `/opt/pw-browsers/chromium`, measuring scripts, base worktrees) is lost with this session and not needed.
 
+# CURES LOOK 4 (the successor, seated 2026-12-16 about 12:25 UTC at `e85f8b2ce100e6d02c10bf02be5119598282936a`)
+
+Seated by the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK) for (h1), Home's lower part in the house look, the chair's order
+of 12:18 UTC (RESUME PLAN 2e, letter for letter), one commit per point (a) to (h). The chair's drawing: record branch
+`lane/chair-2026-11-08`, `docs/chair/2026-12-15/twenty-first/drawings/home-h1/` (where it and the order differ, the order wins).
+PICTURES: `pictures/h1-<scene>-<width>-<tag>.jpg`, scenes forge, voice, realm, commons, closer; widths 1440 and 768 (900 tall, the
+scene's section whole); tag `old` is the lane's tip at seating (`e85f8b2`), each later tag the point it shows (`a`, `b`, ...).
+
+## UNIT (h1)(a), ONE SHEET PER CREAM SCENE
+
+BUILT. Home has its own outline, `home`, in WASH_NAMES (`src/config/pageBackgrounds.js`; no view's ground), written by the outline
+generator to `src/styles/wash/wash-home.css` (seed 25187, sides 100/90, head 62, foot 93, the final settings every page takes). The
+lower part's root carries `page-wash` and `data-wash="home"` (none of siteWash.css's rules reach it: they need a `main`, an `.sg`, a
+footer child, a painted ground or a dossier sheet), so its four cream scenes read the outline's mask. Each scene's content (the forge;
+the voice; the Realm, its weeks, map and chronicle together; the commons) stands on ONE `.sf-home-sheet` (siteLate.css, its section
+CURES LOOK 4): the page's paper (`--sem-page-bg`) dissolving along the mask across the outline's bands outside the sheet's box; the
+scene's veil stays around it. Inside the sheets: the forge's and the Realm's text plates lose their paper and line; the sample town's
+card, the weeks' card, the map and chronicle card and the two voice cards lose their paper and frame (the narrated card's violet frame
+with them); the sample's two people and the chronicle's three entries stand between hairlines (#C8B89A), not boxed; the Realm clock
+on the map loses its plate; a published row's card on the commons (three or more published towns) loses its paper and line.
+Pictures: `h1-{forge,voice,realm,commons}-{1440,768}-a.jpg` beside `-old`. No page widens (scrollWidth 1440 and 768).
+LEFT FOR THEIR POINTS: the sample's Draft label, tabs and name ((b)); the dummy buttons ((c)); every chip and the map's pin labels
+((d)); the voice's two labels and the hairline between the texts ((e)); the founding settlements' cards ((f), through the landing's
+face only).
+
+## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
+
+1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
+   lower part's root.
+2. (a) The sheet is 1,152 px at most (the old 1,080 column and 36 px of paper each side), 32 px of paper above and below its content,
+   and narrows so its bands stay inside the scene at every width (at 768 the content is 506 px, one column, as before).
+3. (a) The waypoint (the road's line, dot and label) stays above the sheet, on the veil, in every scene; the sheet's head band
+   reaches up under the label.
+4. (a) The Realm clock stands on the map with no plate (as drawn); its words are legible there (the map's pale corner).
+5. (a) A published row on the commons keeps its picture, its row of votes, population and "Open", with no paper or line.
+
+## SIGNED BY THE SEAT (N-96) (CURES LOOK 4)
+
+1. `tests/design/deepCraftKillList.test.js` rgbaLiterals 123 -> 122: the narrated card's violet frame, `rgba(123,79,207,0.35)`, taken
+   out by (a).
+2. `tests/ui/homeLanding.test.jsx` (the two-column track): the grids are read under the sheet (`#forge > .sf-home-sheet > div`), the
+   same two grids and the same track.
+
+## TO FIX AFTERWARDS (CURES LOOK 4)
+
+1. `tests/design/deepCraftKillList.test.js` tintedCallouts: 137 against its pin of 138, red on the seating tip alike (no line of this
+   lane's diff names a tinted token).
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole (CURES LOOK 1's part, then CURES LOOK
@@ -922,7 +970,7 @@ above, all standing unless the chair or the owner struck them. Scratch (vite ser
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE NEXT UNIT, (h1), NOT BEGUN. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) BUILT; NEXT (b), then (c) to (h) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:
