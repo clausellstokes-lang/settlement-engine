@@ -61,7 +61,7 @@ import {
   PHONE_CHROME_FLOOR, SUB_FLOOR_KEYS, SUB_PROSE_KEYS, censusOfSource, emptyCensus,
   proseFloorCensusOfSource,
 } from './phoneFloorCensus.shared.mjs';
-import { PHONE_PROSE_FLOOR, chromeFontSize, proseFontSize } from '../../src/design/proseScale.js';
+import { DESK_CHROME_FLOOR, PHONE_PROSE_FLOOR, chromeFontSize, proseFontSize } from '../../src/design/proseScale.js';
 import { legacy } from '../../src/design/tokens.js';
 import { layoutArrow, padTarget, slipFont } from '../../src/components/nav/arrowGeometry.js';
 
@@ -78,7 +78,9 @@ const ROOT = process.cwd();
 const ROSTER = Object.freeze({
   'src/App.jsx': {
     surface: "the phone's bottom bar — the WHOLE of the primary nav below 1024px, where the painted words leave the header",
-    chrome: 1, prose: 0, ruled: 0,
+    // 1 → 0 (CURES LOOK 2, unit (21)): the words' floor of the chair's (12) set the bar's seats at 14 px, a pressed word's floor,
+    // as a plain size; the one site no longer passes through the chrome helper.
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/HomeHero.jsx': {
     surface: 'the /create hero: the tier gauge (station labels + population bands) and the at-cap unlock block',
@@ -303,7 +305,8 @@ describe('THE PHONE FLOORS ON THE PUBLIC CHROME — the bottom nav and /create',
     expect(
       CENSUS.chrome.length + CENSUS.prose.length + CENSUS.bare.length + CENSUS.ruled.length,
       'the walk judged no sub-floor sizes at all — the `fontSize` shape it looks for has changed',
-    ).toBeGreaterThanOrEqual(10);
+    // 10 → 9 (CURES LOOK 2, unit (21)): the one site the words' floor took out of the bottom bar's row (above), no other.
+    ).toBeGreaterThanOrEqual(9);
   });
 
   test('every sub-floor size on these surfaces passes through a helper or carries a ruling', () => {
@@ -355,13 +358,15 @@ describe('THE PHONE FLOORS ON THE PUBLIC CHROME — the bottom nav and /create',
     ).toEqual(expected);
   });
 
-  test('DESKTOP IS UNTOUCHED: both helpers are the identity above the breakpoint', () => {
+  test('DESKTOP IS UNTOUCHED: both helpers are the identity above the breakpoint, but for the words\' floor', () => {
     // The order the cure was taken under is "every chrome label >= 12px and prose >= 14px
     // on the phone; the desktop sizes unchanged". This is the second half, and it is a
     // property of the helpers rather than of any one call site — so it holds for every
     // site in the roster at once, including the ones added tomorrow.
     for (const [key, px] of Object.entries(legacy.FS)) {
-      expect(chromeFontSize(px, false), `chromeFontSize moved FS.${key} on desktop`).toBe(px);
+      // THE WORDS' FLOOR (the twenty-first chair's (12), CURES LOOK 1; re-aimed by CURES LOOK 2, unit (21)): at the desk a chrome
+      // size stands at 12 px or more, and every size at or above the floor is untouched.
+      expect(chromeFontSize(px, false), `chromeFontSize moved FS.${key} on desktop`).toBe(Math.max(px, DESK_CHROME_FLOOR));
       expect(proseFontSize(px, false), `proseFontSize moved FS.${key} on desktop`).toBe(px);
       // …and on a phone neither may LOWER a size: they are floors, never caps.
       expect(chromeFontSize(px, true)).toBeGreaterThanOrEqual(Math.min(px, PHONE_CHROME_FLOOR));

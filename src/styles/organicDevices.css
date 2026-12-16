@@ -268,7 +268,6 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 }
 .lk-tabs__tab--act.sf-btn:hover:not(:disabled) { background-color: transparent; }
 .lk-tabs__group.is-on.sf-btn:hover:not(:disabled) { background-color: transparent; }
-.lk-tabs__sub.is-crisis.sf-btn:hover:not(:disabled) { background-color: var(--lk-bar-ground); }
 /* The house's target floor (a11y.css: 24 px on anything with a tabIndex) outranks a tab's own size; a tab is already
    2.75rem high, so the tab's own sizes are held, as an anchor's are. */
 .lk-tabs .lk-tabs__group.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 0; }
@@ -292,28 +291,9 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 }
 .lk-page .lk-tabs__sub { text-decoration: none; }
 .lk-tabs__sub.is-on { color: var(--_ink); border-bottom-color: var(--_rubric); }
-.lk-tabs__sub.is-crisis { background: var(--lk-bar-ground); color: var(--lk-crisis-red); padding: 0 0.7rem; font-weight: 800; }
-/* THE CRISIS TAB IS A BLACK INK BLOT (CURES LOOK 1, unit (14); the chair's order of 01:07 UTC on 2026-12-16, from the owner's order
-   that every square button be an ink blot): the blot the site's buttons draw (styles/blot.css), its tight outline
-   (`--blot-tight-*`, styles/blot/blot-outlines.css), in the bar's dark, its red word and its place kept. The patch is the tab's
-   own layer under its words; the tab's square ground is laid aside. Until the blot's late sheet has arrived, and wherever it
-   never does (no mask, or forced colours), the patch has no outline and no reach: it is today's square, to the pixel. */
-@supports ((mask-image: none) or (-webkit-mask-image: none)) {
-  @media not (forced-colors: active) {
-    .lk-tabs__sub.is-crisis { position: relative; isolation: isolate; background: transparent; }
-    .lk-tabs__sub.is-crisis::before {
-      content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--lk-bar-ground);
-      inset: calc(0px - var(--_cr-ry, 0px)) calc(0px - var(--blot-tight-rx, 0px));
-      --_cr-ry: var(--blot-tight-ry, 0px);
-      -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
-      mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
-    }
-    /* the sub-tabs' row scrolls sideways (below) and so clips above and below it: the patch keeps to the tab's height there and
-       wanders at its two ends; on a hover the patch stays the tab's ground (the square's own hover ground is laid aside) */
-    .lk-tabs__subs > .lk-tabs__sub.is-crisis::before { --_cr-ry: 0px; }
-    .lk-tabs__sub.is-crisis.sf-btn:hover:not(:disabled) { background-color: transparent; }
-  }
-}
+/* THE CRISIS TAB IS DRAWN AS ITS SIBLINGS (CURES LOOK 2, unit (27); the owner's word of about 03:03 UTC on 2026-12-16: "change
+   crisis so that it is no longer a black box with red coloring but consistent with the rest"): no ground, no blot, no red word,
+   their weight; chosen, it takes their underline (`.lk-tabs__sub.is-on`). Its class `is-crisis` stays on the markup and draws nothing. */
 .lk-tabs__sub.is-launch { background: var(--lk-launch-ground); color: var(--lk-launch-ink); padding: 0 0.7rem; }
 
 /* ── 14 · The rating and its two measures ─────────────────────────────────── */
