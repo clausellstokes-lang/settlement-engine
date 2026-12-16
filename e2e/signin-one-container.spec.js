@@ -698,7 +698,7 @@ async function atCap(page) {
   await wireSession(page); await seedCap(page);
   await page.goto(CREATE_PAGE);
   const hero = page.getByLabel('Make a settlement');
-  await expect(hero.getByRole('button', { name: 'Create free account', exact: true }), 'the cap\'s offer stands').toBeVisible({ timeout: 15000 });
+  await expect(hero.getByRole('button', { name: 'Create account', exact: true }), 'the cap\'s offer stands').toBeVisible({ timeout: 15000 });
   return hero;
 }
 async function afterGeneration(page) {
@@ -734,10 +734,10 @@ async function headerSignInAfterClose(page) {
 }
 
 test.describe('SIGNIN 16 E-32 point 3: a button whose words promise a new account opens create account', () => {
-  test('"Create free account" at the cap, at 1440: the pop-up over Create in create account; after a close the header opens sign in', async ({ page }) => {
+  test('"Create account" at the cap, at 1440: the pop-up over Create in create account; after a close the header opens sign in', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const hero = await atCap(page);
-    await hero.getByRole('button', { name: 'Create free account', exact: true }).click();
+    await hero.getByRole('button', { name: 'Create account', exact: true }).click();
     await inForm(page, CREATE);
     await headerSignInAfterClose(page);
   });

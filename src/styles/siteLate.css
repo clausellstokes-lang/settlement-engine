@@ -277,3 +277,80 @@
 /* Tab strip hide scrollbar */
 .tab-strip::-webkit-scrollbar { display: none; }
 .output-tab-btn { -webkit-tap-highlight-color: transparent; }
+
+/* ── CURES LOOK 4 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (h1)(a) HOME'S SCENES ON ONE SHEET (the owner's order of about 12:01 UTC on 2026-12-16, "the home's cards need to have
+   the thematic redesign as well"; the twenty-first chair's order of 12:18 UTC). Each cream scene of Home's lower part
+   (the forge, the voice, the Realm, the commons) lays its content on ONE sheet of the page's paper (`--sem-page-bg`),
+   dissolving into the scene's veil along Home's own outline (`home`, generated: src/styles/wash/wash-home.css, read on
+   the lower part's root as a wash page reads its own). The scene's veil stays around the sheet; inside a sheet no card,
+   frame, fill or shadow. The sheet narrows so that its bands stay inside the scene at every width. */
+.sf-home-sheet {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: min(1152px, calc(100% + 48px - var(--wash-dl) - var(--wash-dr)));
+  margin: 20px auto 0;
+  padding: 32px 36px;
+}
+.sf-home-sheet::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: calc(0px - var(--wash-dt)) calc(0px - var(--wash-dr)) calc(0px - var(--wash-db)) calc(0px - var(--wash-dl));
+  background: var(--sem-page-bg);
+  -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+          mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+}
+@media print {
+  .sf-home-sheet::before { content: none; }
+}
+/* (h1)(b) THE SAMPLE TOWN, A MINIATURE OF A SETTLEMENT'S PAGE: the dark name bar (#1B1408) and its torn foot, which is the
+   footer strip's own wandering head (`--wash-strip`, generated into Home's outline) turned under the bar, its dark joined to
+   the bar's and dissolving downward; the name in Lora in the lighter gold; the tabs' chosen one a three-sided box standing on
+   the row's rule, as a settlement's page draws its main row. */
+.sf-home-mini-bar {
+  position: relative;
+  background: var(--oc-ink-deepest);
+  padding: 14px 18px 4px;
+  margin-bottom: calc(var(--wash-strip-dt) + 4px);
+}
+.sf-home-mini-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: calc(var(--wash-strip-dt) + 1px);
+  pointer-events: none;
+  background: var(--oc-ink-deepest);
+  transform: scaleY(-1);
+  -webkit-mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+          mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+}
+.sf-home-mini-name { font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--oc-field-entry); }
+.sf-home-mini-tabs { display: flex; gap: 0 4px; border-bottom: 1px solid var(--oc-ink-strong); }
+.sf-home-mini-tabs > span {
+  margin-bottom: -1px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--oc-ink-secondary);
+}
+.sf-home-mini-tabs > span.is-on { color: var(--oc-ink-deepest); border-color: var(--oc-ink-strong); background: var(--sem-page-bg); }
+/* (h1)(e) THE VOICE: the two texts side by side on the paper, a hairline between them; one under the other, the hairline between
+   them, where the sheet is too narrow for two. */
+.sf-home-sheet { container-type: inline-size; }
+.sf-home-voice { display: grid; grid-template-columns: 1fr 1fr; }
+.sf-home-voice > * + * { border-left: 1px solid var(--oc-ink-hairline); }
+@container (max-width: 700px) {
+  .sf-home-voice { grid-template-columns: 1fr; }
+  .sf-home-voice > * + * { border-left: 0; border-top: 1px solid var(--oc-ink-hairline); }
+}

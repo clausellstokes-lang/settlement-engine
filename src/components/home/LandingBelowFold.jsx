@@ -18,6 +18,8 @@
  */
 
 import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
+// Home's own outline (CURES LOOK 4, (h1)(a)): each cream scene's sheet dissolves along it (siteLate.css, its section).
+import '../../styles/wash/wash-home.css';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
@@ -69,7 +71,7 @@ import { isConfigured as galleryBackendConfigured } from '../../lib/supabase.js'
 // single-sourced without making the landing pay for the create page's closure.
 const FoundingWorlds = lazy(() => import('../generate/FoundingWorlds.jsx'));
 import {
-  MiniDossierCard, VoiceCards, VoiceNarrateButton, AdvanceTimeCard, RealmMapCard, SCENE, cardStyle, SAMPLE_SIZE_WORD,
+  MiniDossierCard, VoiceCards, VoiceNarrateButton, AdvanceTimeCard, RealmMapCard, SCENE, SAMPLE_SIZE_WORD,
 } from './LandingArtifacts.jsx';
 import { settlementCardImage, tierStockImage } from '../../domain/display/tierStockImage.js';
 
@@ -78,14 +80,14 @@ const MONO = fontFamily.mono;
 const SECONDARY_INK = 'var(--oc-ink-secondary)';
 const CONTENT_MAX = 1080; // spec §4 content column
 
-// Opaque paper on a photographic hero: the plate that holds text on the painted
-// (01/04) sections so prose never sits on the painting (§5). Site-page landing step 3.
-const PANEL_BG = CARD;
+// THE SCENE'S ONE SHEET (CURES LOOK 4, (h1)(a)): the text stands on the scene's sheet of paper (`.sf-home-sheet`,
+// siteLate.css), never on a plate of its own: no card, frame, fill or shadow inside a sheet.
+const SHEET = 'sf-home-sheet';
 
 // ── Shared style fragments ───────────────────────────────────────────────────
 const h2Style = (isMobile) => ({ margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['26'] : FS['34'], fontWeight: 600, lineHeight: 1.15, color: INK });
 const proseStyle = { margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: FS.xl, lineHeight: 1.65, color: BODY };
-const panelStyle = { background: PANEL_BG, border: `1px solid ${BORDER}`, padding: '28px 30px' };
+const panelStyle = {};
 // ORDER 7 (the chair, on the sample's second pass): each sentence of a two-sentence heading
 // starts its own line, and a sentence that wraps is balanced, so no word stands alone on a
 // last line. Typesetting only: the first part keeps its trailing space, so the heading's text
@@ -150,11 +152,11 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
           {pill}
         </span>
         {goldPill && (
+          // The Cartographer mark is words, no pill (CURES LOOK 4, (h1)(d)): spaced capitals, 12 px, weight 700, the secondary ink.
           <span aria-hidden="true" style={{
-            fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em',
-            textTransform: 'uppercase', color: BODY, background: CARD,
-            border: `1px solid ${BORDER}`, padding: '4px 12px',
-            whiteSpace: 'nowrap', lineHeight: 1.4,
+            fontFamily: sans, fontSize: FS.sm, fontWeight: 700, letterSpacing: '0.1em',
+            textTransform: 'uppercase', color: 'var(--oc-ink-secondary)',
+            padding: '4px 0', whiteSpace: 'nowrap', lineHeight: 1.4,
           }}>
             {goldPill}
           </span>
@@ -388,7 +390,7 @@ function GalleryCards({ onNavigate }) {
       gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18,
     }}>
       {real.map((tile) => (
-        <div key={tile.slug} style={{ ...cardStyle, overflow: 'hidden' }}>
+        <div key={tile.slug} style={{ overflow: 'hidden' }}>
           <div style={{
             position: 'relative', height: 150,
             backgroundImage: `url('${settlementCardImage(tile.imageUrl, tile.tier) || tierStockImage('village')}')`,
@@ -575,7 +577,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
       {/* THE FILM (Slice C2): the fixed travel-and-stop growth film, behind the
           stops (zIndex 0). The stops + legs below sit at zIndex 1 over it. */}
       <WelcomeJourneyBackdrop rootRef={rootRef} />
-      <div ref={rootRef} style={{ position: 'relative', zIndex: 1 }}>
+      {/* `page-wash` and `data-wash` give the scenes' sheets Home's own outline (wash-home.css; no view's ground). */}
+      <div ref={rootRef} className="page-wash" data-wash="home" style={{ position: 'relative', zIndex: 1 }}>
         {/* leg 1 · desk → thorp */}
         <div className="sf-welcome-leg" data-welcome-leg="0" aria-hidden="true" />
         {/* ══ 01 · Forge + the sample draft. Translucent cream
@@ -588,7 +591,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         style={{ ...pad, ...tail }}
       >
         <Waypoint pill={tl('forge.waypoint')} />
-        <div style={twoColGrid(28)}>
+        <div className={SHEET}>
+        <div style={{ ...twoColGrid(28), marginTop: 0 }}>
           <div style={panelStyle}>
             <h2 id="sf-forge-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('forge.h2'), true)}</h2>
             <p style={{ ...proseStyle, marginBottom: SP.xl }}>{tl('forge.body')}</p>
@@ -614,6 +618,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
               drawn-town map sub-block that used to sit below moved into §02, which
               is now "The visual". */}
           <MiniDossierCard onNavigate={onNavigate} />
+        </div>
         </div>
       </section>
 
@@ -643,7 +648,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         style={{ ...pad, ...tail, borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}` }}
       >
         <Waypoint pill={tl('voice.waypoint')} />
-        <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0` }}>
+        <div className={SHEET}>
           <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
             <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2', { size: SAMPLE_SIZE_WORD })}</h2>
             {/* AI disclosure: upfront, deliberately understated (owner). Its words are held for the owner (ruled line 20). */}
@@ -675,7 +680,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         style={{ ...pad, ...tail }}
       >
         <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} markDoors={REALM_STOP_DOORS} />
-        <div style={twoColGrid(28)}>
+        <div className={SHEET}>
+        <div style={{ ...twoColGrid(28), marginTop: 0 }}>
           <div style={panelStyle}>
             <h2 id="sf-realm-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('realm.h2'), true)}</h2>
             {/* The mark stands once, at the waypoint (ruled line 22); the panel's second mark is gone. */}
@@ -707,6 +713,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
           <AdvanceTimeCard />
         </div>
         <RealmMapCard />
+        </div>
       </section>
 
         {/* leg 5 · town → city. With the map artifact folded into §02, this
@@ -717,7 +724,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
       {/* ══ 05 · The commons — translucent cream (item 10) ══ */}
       <section id="commons" aria-labelledby="sf-commons-title" className="sf-landing-scene-cream" style={{ ...pad, ...tail }}>
         <Waypoint pill={tl('commons.waypoint')} />
-        <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0` }}>
+        <div className={SHEET}>
           <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
             <h2 id="sf-commons-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('commons.h2')}</h2>
           </div>

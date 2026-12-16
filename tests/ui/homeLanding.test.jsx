@@ -184,7 +184,7 @@ describe('HomeLanding — scrollable landing', () => {
     }
     const closer = container.querySelector('#closer');
     expect(renderedStyle(closer).maskImage).toBeUndefined();
-    const grids = [...container.querySelectorAll('#forge > div, #realm > div')].filter((el) => /380px/.test(el.style.gridTemplateColumns));
+    const grids = [...container.querySelectorAll('#forge > .sf-home-sheet > div, #realm > .sf-home-sheet > div')].filter((el) => /380px/.test(el.style.gridTemplateColumns));
     expect(grids.length).toBe(2);
     for (const grid of grids) {
       expect(grid.style.gridTemplateColumns).toBe('repeat(auto-fit, minmax(min(380px, 100%), 1fr))');
@@ -197,15 +197,14 @@ describe('HomeLanding — scrollable landing', () => {
     expect(screen.queryAllByText(landing.forge.ceiling)).toHaveLength(1);
   });
 
-  test('decorative chips stay spans; the forge-exact control is a real button', async () => {
+  // RE-AIMED by CURES LOOK 4 (h1)(c): the samples' dummy buttons ("Save to Library" with "Free account", "Advance time") are gone,
+  // so no control-shaped thing on the road does nothing; the real controls stay real buttons.
+  test('the samples carry no dummy button; the forge-exact control is a real button', async () => {
     renderLanding();
-    const save = await screen.findByText(landing.brief.save);
-    const advance = await screen.findByText(landing.realm.clockCta);
-
-    expect(save.closest('button')).toBeNull();
-    expect(save.tagName).toBe('SPAN');
-    expect(advance.closest('button')).toBeNull();
-    expect(advance.tagName).toBe('SPAN');
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    expect(screen.queryByText(landing.brief.save)).toBeNull();
+    expect(screen.queryByText('Free account')).toBeNull();
+    expect(screen.queryByText('Advance time')).toBeNull();
 
     // The commons fallback's fork controls are the OPPOSITE case and belong in
     // the same pin: they are REAL buttons, because they really forge (the Create
@@ -450,7 +449,7 @@ describe('HomeLanding — scrollable landing', () => {
     // which is the defect this arm pins shut. The attribute IS the choice.
     const reserve = screen.getByTestId('commons-awaiting-gallery');
     expect(reserve.getAttribute('data-reserve')).toBe('curated');
-    expect(screen.queryByRole('heading', { name: 'Founding settlements' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Sample settlements' })).toBeNull();
     // The curated strip's own buttons are the one text unique to the strip; a sample's
     // NAME is not (the owner's 2026-10-30 reorder put Cnocby first, and the fixture town
     // is named elsewhere on the landing), so the absence is read on the buttons.
@@ -459,7 +458,7 @@ describe('HomeLanding — scrollable landing', () => {
     // Settled (empty) — now, and only now, the curated strip is reached for.
     release();
     galleryRows.gate = null;
-    expect(await screen.findByRole('heading', { name: 'Founding settlements' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Sample settlements' })).toBeTruthy();
     expect(screen.queryByTestId('commons-awaiting-gallery')).toBeNull();
   });
 
@@ -489,14 +488,14 @@ describe('HomeLanding — scrollable landing', () => {
     // ...and the curated trio yields to them: the samples are the FALLBACK, not a
     // permanent strip. (queryByRole returns null, so this negative carries its own
     // liveness — the three row names above are asserted present on the same render.)
-    expect(screen.queryByRole('heading', { name: 'Founding settlements' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Sample settlements' })).toBeNull();
   });
 
   test('commons fallback renders the curated Founding Worlds, never invented towns', async () => {
     const { container } = renderLanding();
     await screen.findByText(landing.commons.h2);
     // The Create page's own heading + lead-in travel with the strip (one source).
-    expect(await screen.findByRole('heading', { name: 'Founding settlements' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Sample settlements' })).toBeTruthy();
     // jsdom has no Supabase config → fetchPublicGallery resolves empty → fewer
     // than three real rows → the Create page's curated trio renders instead of
     // the deleted decorative cards. Names come from the DATA module, so this is a
@@ -718,15 +717,12 @@ describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-
     const gold = [...container.querySelectorAll('*')].filter((el) => el.textContent.trim() && goldFilled(el));
     expect(gold.map((el) => el.textContent)).toEqual([landing.hero.cta, landing.closer.cta]);
   });
-  test('desk: the three "Forge your own" buttons (was "Visit") and "Advance time" wear the plain face', async () => {
+  test('desk: the three "Forge your own" buttons (was "Visit") wear the plain face ("Advance time" left with (h1)(c))', async () => {
     renderLanding({ isMobile: false });
     const visits = await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
     expect(visits).toHaveLength(3);
     for (const v of visits) expect(v.style.getPropertyValue('--sf-btn-bg')).toBe('var(--oc-btn-blotsepia)'); // THE INK BLOTS (LOOK BUTTONS 1): the plain face is the sepia ink
-    const advance = screen.getByText(landing.realm.clockCta);
-    expect(advance.tagName).toBe('SPAN');
-    expect(advance.style.background).toBe('var(--oc-btn-fill)');
-    expect(advance.style.color).toBe('var(--oc-btn-ink)');
+    expect(screen.queryByText('Advance time')).toBeNull();
   });
 });
 
@@ -958,7 +954,7 @@ describe('HomeLanding: the Gallery\'s copy line stands over the published rows a
   test('the curated strip: no paragraph over it', async () => {
     const { container } = renderLanding();
     // anchored: the curated strip is asserted present on this same render
-    expect(await screen.findByRole('heading', { name: 'Founding settlements' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Sample settlements' })).toBeTruthy();
     const commons = container.querySelector('#commons');
     expect(commons.textContent).not.toContain(line);
     // the strip's own teasers stand inside its own section; nothing of the app's stands between the heading and it

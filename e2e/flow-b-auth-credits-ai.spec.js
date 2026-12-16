@@ -39,7 +39,7 @@ async function waitForDossier(page) {
 function dossierMeta(page) {
   return page
     .locator('main')
-    .getByText(/\b(thorp|hamlet|village|town|city|capital|metropolis)\b\s*·\s*pop\.?\s*\d/i)
+    .getByText(/\b(thorpe?|hamlet|village|town|city|capital|metropolis)\b\s*·\s*(pop\.?|population)\s*\d/i) // the bar's line since CURES LOOK 3, (27) w12: \"Town · population 344\"
     .first();
 }
 
@@ -184,7 +184,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
   test('soft-cap "Sign in to continue" also opens AuthModal', async ({ page }) => {
     await seedAnonCapAndRerender(page);
 
-    const ctaBtn = page.getByRole('button', { name: /Sign in to continue|Create free account/i });
+    const ctaBtn = page.getByRole('button', { name: /Sign in to continue|Create (free )?account/i });
     await expect(ctaBtn).toBeVisible();
     await ctaBtn.click();
     await expect(page.getByText('Sign in to save your work', { exact: false })).toBeVisible();

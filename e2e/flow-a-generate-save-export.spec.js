@@ -40,7 +40,7 @@ async function waitForDossier(page) {
 function dossierMeta(page) {
   return page
     .locator('main')
-    .getByText(/\b(thorp|hamlet|village|town|city|capital|metropolis)\b\s*·\s*pop\.?\s*\d/i)
+    .getByText(/\b(thorpe?|hamlet|village|town|city|capital|metropolis)\b\s*·\s*(pop\.?|population)\s*\d/i) // the bar's line since CURES LOOK 3, (27) w12: \"Town · population 344\"
     .first();
 }
 
@@ -213,7 +213,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
   test('soft cap: after DEFAULT_DAILY_CAP generations, hero swaps to "Sign in to continue"', async ({ page }) => {
     await seedAnonCapAndRerender(page);
 
-    const signInCta = page.getByRole('button', { name: /Sign in to continue|Create free account/i });
+    const signInCta = page.getByRole('button', { name: /Sign in to continue|Create (free )?account/i });
     await expect(signInCta).toBeVisible();
     await expect(page.getByRole('button', { name: /Forge a|Begin a settlement/i })).toHaveCount(0);
   });
