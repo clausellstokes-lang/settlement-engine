@@ -199,6 +199,9 @@ export const VIEW_GROUNDS = Object.freeze({
   'verify-email': Object.freeze({ wash: 'signin', width: 'reading' }),
   'confirm-email': Object.freeze({ wash: 'signin', width: 'reading' }),
   'first-hundred': Object.freeze({ wash: 'first-hundred', width: 'reading' }),
+  // The Founders' Hall (CURES LOOK B 3, unit (60), the owner's word "The founders hall needs to be redesigned"): on the
+  // house's paper over its painting, as its sister roll stands, under that roll's outline (no new outline generated).
+  founders: Object.freeze({ wash: 'first-hundred', width: 'reading' }),
   'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }),
   roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }),
   'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }),

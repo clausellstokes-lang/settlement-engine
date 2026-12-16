@@ -38,7 +38,11 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (58) | the DM screen with no settlement open (`/screen`) on the house's sheet, the title in the sheets' face; no word changed | BUILT (CURES LOOK B 3, this push) |
 | (59) | What this is: the three printed lines under 12 px raised to the floor, size only | BUILT (CURES LOOK B 3, this push) |
 | (a') | THE EIGHTH MERGE `903a632d492afbd8ad89d719c424bb52285a719e` (the chair's message of 11:09 UTC), merged into the lane (clean; the one file both sides changed, `tests/copy/wordsBuildC.pins.test.js`, changed on different rows) | DONE `bb888d6c2` (CURES LOOK B 3), pushed with this STATE |
-| (56) | the sign-in family in the house look (a ruled exception, not on the fast track) | NOT BUILT: next |
+| (56) | the sign-in family in the house look (a ruled exception, not on the fast track) | STRUCK by the owner ("The sign in pop up is good as it is"; the chair's message of 11:18 UTC). Its edits, never committed, were undone; nothing of the pop-up or its pages changed |
+| (60) | THE FOUNDERS' HALL REDESIGNED IN THE HOUSE LOOK (the chair's 11:18 UTC message; the owner: "The founders hall needs to be redesigned"); no word changes | BUILT (this push), pictures sent to the chair first |
+| (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | NEXT |
+| (62) | the Account's picture a circle (the upload and the letter standing in for it) | NOT BUILT |
+| (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | NOT BUILT |
 
 ## UNIT (26)
 
@@ -281,6 +285,19 @@ control, the grid, the panels); the `settlement &&` guards inside it fall away b
 node's computed size under `main`, at 1440 and 390: "play sets the next conditions", "in", "the record"), each a
 label, not reading or pressed words, raised to 12. Nothing else measured under 12 on the page.
 
+## UNIT (60), THE FOUNDERS' HALL IN THE HOUSE LOOK (CURES LOOK B 3)
+
+`src/config/pageBackgrounds.js` VIEW_GROUNDS `founders` (outline `first-hundred`, its sister roll's; the reading width):
+the Hall stands on the wash, its paper dissolving into its painting at every edge, with the headroom of a made town's page
+(CURES LOOK B 1's (33), by the same variable). `src/styles/foundersHall.css`: the square sheet of its own goes; the
+letter's two fields are underlines (one rule beneath in the boundary's 3:1 ink, a refused field's rule in rubric).
+`src/components/founders/ChairPlate.jsx`: a staff founder's row carries a 3 px rule of the role hue at its start, where a
+3 px band boxed the row. Already as the house draws them and unchanged: the titles (`.sg h1`, `.sg h2`, Lora), "Sign in"
+(the grammar's gold blot), "Request a chair" and "Send the letter" (the shared Button's gold), "Not now" (plain words),
+the rules between the sections. No word, link, handler, order or purchase line changed. Pictures, old (`87bcb369`) beside
+new, signed out and signed in with the letter open: `pictures/60-founders-signed-out-1440-old-new.webp`, `-390-`,
+`pictures/60-founders-signed-in-1440-old-new.webp`, `-390-`.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -320,6 +337,10 @@ label, not reading or pressed words, raised to 12. Nothing else measured under 1
     underlined); the italic line under "Your dossier is ready" moves from Crimson Text to Lora italic.
 20. (58) the wash's outline is the Library's (`library`), where its one line sends the reader; no new outline.
 21. (58) the sheet is the reading width (666 px), the screen's empty state being one title and one line.
+
+22. (60) the wash's outline is the First Hundred's (`first-hundred`), the Hall's sister roll; no new outline generated.
+23. (60) a staff founder's ring becomes a 3 px rule at the row's start (no boxes), the role still written and spoken.
+24. (60) the letter's fields keep their room (five rows) and their resize handle; only the box becomes a rule.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -375,6 +396,12 @@ label, not reading or pressed words, raised to 12. Nothing else measured under 1
    store); the table reads a row's store. Cause: the screen with no settlement now stands on the wash (58).
 16. (58) `tests/config/viewPages.test.js` ADDRESS_OF: one row added, `screen: { empty: '/screen null/false',
    settlement: '/screen null/true' }`. Cause: the screen now names two pages (58).
+
+17. (60) `tests/design/foundersHallGrammar.test.jsx`, the ring set aside: old `padding: 3px; background: rgb(...)`, new
+   `border-left: 3px solid rgb(...)`. Cause: the band became a rule (60).
+18. (60) `tests/design/siteGrammarSheet.test.js`, the Hall's paper: old "its paper is the page tone, flat (the Hall takes
+   no wash)" (`.sg.sg-hall .sg-sheet` is `background: var(--sem-page-bg)`), new "its paper is the wash: no sheet of its
+   own" (no such rule). Cause: the Hall stands on the wash (60).
 
 ## TO FIX AFTERWARDS
 
@@ -442,7 +469,9 @@ label, not reading or pressed words, raised to 12. Nothing else measured under 1
    container's browser by `executablePath` (`/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` here).
 3. DONE: every unit of the table above that reads BUILT, KEPT or DONE. (34) and (35) are LINK REACH 1's: never build
    them here.
-4. NEXT, by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') THE EIGHTH MERGE is merged
+4. (56) IS STRUCK (the chair, 11:18 UTC): build nothing of it; the sign-in pop-up and its pages are guarded again. NEXT:
+   (61), (62), (63) of the chair's 11:18 UTC message, each its own push on the fast track, pictures at 1440 and 390, pins
+   moved and listed. WHAT FOLLOWS IS STRUCK HISTORY: by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') THE EIGHTH MERGE is merged
    (`bb888d6c2`); a NINTH merge, when the chair sends its sha, is merged the same way. NOW (56), THE SIGN-IN FAMILY
    IN THE HOUSE LOOK, a ruled exception, not the fast track, read whole by the chair before it joins: the sign-in pop-up
    (`src/components/auth/AuthPanel.jsx`, `authUI.jsx`; opened by `/signin`, `/register`, `/reset-password` and every

@@ -74,8 +74,10 @@ function wordsOutsideDevices(root) {
 }
 
 /** A staff ring's band on its row: padding and the ring's hue, nothing else (Q2's default). */
+// RE-AIMED (CURES LOOK B 3, unit (60), the house look: no boxes): the ring's band round the row became a 3 px rule of
+// the role hue at the row's start.
 const isRingBand = (el) => el.matches('.sg-roll > li')
-  && /^padding: 3px; background: rgb\(\d+, \d+, \d+\);$/.test(el.getAttribute('style'));
+  && /^border-left: 3px solid rgb\(\d+, \d+, \d+\);$/.test(el.getAttribute('style'));
 
 function styledElements(root) {
   return [root, ...root.querySelectorAll('*')]
