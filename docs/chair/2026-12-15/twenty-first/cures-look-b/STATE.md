@@ -46,6 +46,7 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (66) | no letter of the page shows through the phone's open Actions menu; its blotched edge stays (the chair's order of 12:12 UTC) | BUILT `f92cec23`, ACCEPTED by the chair at 12:50 UTC; its one red law RE-AIMED as the chair signed at 13:01 UTC (SIGNED 25) |
 | (a'') | THE TENTH MERGE `bee38c692d10f8d1583fa44f755318dc8404be5c` (the chair's message of 17:57 UTC) merged into the lane (clean; this lane's tip was already in it) | DONE (this push) |
 | (cp) | THE CONSISTENCY PASS'S REMAINDER (the chair's message of 17:57 UTC): (1) the back-to-top pair a blot in the house's hand; (2) every page at 390: no sideways scroll, the words' floors, the made town's headroom | BUILT (this push); one shared mark for the chair's ruling (TO FIX 22) |
+| (al) | ALIGNMENT BY KIND (the chair's message of 18:10 UTC, the owner's word of 18:10 UTC), after merging NOT FOUND 1 at `0ba7bbce` (clean) | BUILT (pictures pushed first, then the code) |
 | (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | BUILT (this push) |
 | (62) | the Account's picture a circle (the upload and the letter standing in for it) | BUILT (this push) |
 | (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | BUILT (this push) |
@@ -407,6 +408,22 @@ avatar's address) waits in the tree for the owner's word; nothing of it is pushe
 mark (`src/components/guidance/SurveyorGlossary.jsx`), 0.72 of its word: 8.64 px beside the 12 px word. CURED: `max(0.72em,
 12px)`, the same mark never under the 12 px label floor, wherever it stands; the row is not crowded (its word and mark
 widen by about 2 px). Picture: `pictures/cp-library-health-mark-390-old-new.webp` (at twice the pixels, to read the mark).
+
+## ALIGNMENT BY KIND (CURES LOOK B 3; the chair's rule of 18:10 UTC), on NOT FOUND 1 at `0ba7bbce` merged in
+
+THE RULE: (A) a page that is read starts its words and buttons at the sheet's left, each button its own width; (B) a page that
+is one moment with one thing to do centres its words and buttons together, each button its own width. WHAT CHANGED, style
+only, no word: `src/styles/siteGrammar.css`, this seat's section at its foot: at a phone the action row (`.sg-actions`) keeps
+its buttons at their own width at the row's start (it stretched them across the sheet: Compare's "Forge this exact
+settlement", the Founders' Hall, the First Hundred, the page not found), the blot's reach its own; the page not found and the
+Gallery's (`[data-not-found]`), a Gallery settlement that does not open (`.gv-gone`, styled from this sheet, its file
+untouched) and a page that failed (`[data-page-failed]`) set to (B), centred. `src/components/PageFailed.jsx`, the
+whole-site failure on the plain ground, to (B). `src/components/SingleDossierSuccessPage.jsx`, the purchase's result, every
+state, to (B) (its lines, record block and buttons centred). NOT TOUCHED: a settlement's page, the visitor's page, the
+sign-in pop-up; the password pages are CURES LOOK 4's unit (l). Pictures, old (`bbeeb057`) beside new, at 390 and 1440:
+`pictures/al-not-found-*`, `al-gallery-not-open-*`, `al-page-failed-*` (the route's failure, its page's chunk refused in the
+browser), `al-purchase-result-*`, `al-first-hundred-*`, `al-founders-*` (signed in, "Request a chair"), `al-compare-*`. The
+run of the 31 files that touch them reds nothing that is not red on `bbeeb057` alike.
 
 ## UNIT (61), THE LIBRARY'S UPGRADE BEFORE LAUNCH (CURES LOOK B 3)
 
