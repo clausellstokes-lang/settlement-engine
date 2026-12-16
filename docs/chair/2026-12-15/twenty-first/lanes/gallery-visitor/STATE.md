@@ -303,6 +303,7 @@ reaches this page (this page adds none of its own).
   "frame ... today's ground, field for field") and `tests/ui/homeLanding.test.jsx` (1: "desk: the closer's tier cards ...").
   `galleryPage.test.jsx` (2) and `galleryCountWords.test.jsx` (1) stay on this lane's list as before (the old card's controls).
 - (44) PUSHED at `594462abd02d09befd93f25d85af1db6517df92c` (the merge of the listing's mark under it).
+- (45) PUSHED at `db275d6ac4bbf54128a09c4c1cfa882bfed46bd2`.
 - (45) THE GALLERY'S FACE WITHOUT "Forge your own": BUILT. The gold button at the head of `/gallery` (`GalleryPage.jsx`'s
   `GalleryHead`, `gallery.forgeYourOwn`) is gone; the head keeps its title and its tabs as they stand. The empty list's own
   invitation (`GalleryList.jsx`, shown only where no settlement is listed and no filter is set) and the visitor page's Actions
@@ -310,6 +311,21 @@ reaches this page (this page adds none of its own).
   "carries the shared page identity: header, forge CTA, and the tab switch" (asserted the button) became "... header, no forge
   CTA, and the tab switch" (asserts no button named "Forge your own" on a listed gallery). CHOICE MADE, FOR STRIKING: 27. the
   empty list's own "Forge your own" kept (it is not the head's gold button the order names).
+
+## (46) THE LOWER SHEET'S HEAD DISSOLVES (the chair's message of 05:29 UTC on 2026-12-16)
+
+BUILT (`gallery/galleryVisit.css` alone). THE CAUSE: V1 drew the lower sheet with the dossier card's paper image, whose top is
+cut straight by design (the dark bar covers it on the card), so this sheet's head was a straight edge with square ends. THE CURE,
+by the page's own edge and no shape of its own: the sheet's sides and foot take the card's paper exactly as the card does (no
+head band, the sides from the box's top, `--wash-paper-sides`); its head is the same paper's own FOOT band, mirrored above it (a
+copy of the card's paper in `::before`, the same image, slices and bands, turned over and clipped to its foot band), so the head
+and its two ends dissolve as the foot and its ends do. Nothing else of the sheet moves. Pictures, old beside new, scrolled to the
+sheet, at 1440 by 900, 1280 by 720 and 390 by 844: `pictures-46/` beside this file (`old-sheet-head-*.jpg`,
+`new-sheet-head-*.jpg`). Seen: at 1440 the straight head and its square ends are gone, the head dissolving into the picture as
+the foot does; at 390 the faint straight band above the sheet is gone. CHOICES MADE, FOR STRIKING: 28. the head is the paper's
+own foot mirrored (tried first and set aside: the bookmarks box's outline on every side, which drew a tight torn edge unlike the
+upper sheet's soft one); 29. the gap of V1 (`--wash-db`) kept, so the upper sheet's foot and this head meet with the picture
+just showing between them.
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
