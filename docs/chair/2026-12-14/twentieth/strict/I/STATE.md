@@ -134,6 +134,25 @@ test files on the tenth's tree: 12 red in 6 files, each a file red on the clean 
 `doorsGuideAboutManifesto`, `phoneChromeFloor.census`, `wordsBuildC.pins`, `rawButtonBaseline`,
 `sourceCitationIntegrity.walker`), none mine.
 
+## The 12 reds in 6 files on the tenth (the chair's message of 17:51 UTC): NONE IS THE GUIDE'S OWN; each named, left
+Measured by name on this lane at the tenth (`5860624f`), against this lane's base `495d06e1` (the fourth merge) and
+clean worktrees at the seventh (`828f1782`) and the ninth (`6dcff43a`).
+- `tests/components/phoneChromeFloor.census.test.js` (3): red since before the fourth merge (red on `495d06e1`). Its
+  liveness case says the walk "judged almost no sub-floor sizes" (1,345 against 2,000): the census's own reading of
+  the source changed shape. Of its 54 moved rows one is the Guide's (`/about/guide` floored 9 to 0, ruled 3 to 0), and
+  it reads 9 to 0 on the untouched base too, so the fall is the walker's, not the page's: lowering the Guide's row
+  would lock a reading the census itself calls dead. The cure is the census's: left.
+- `tests/lint/rawButtonBaseline.test.js` (2): red since before the fourth merge; the files it adds are
+  `SettlementDetail.jsx`, `ServicesTab.jsx` and others; none of the Guide's (the Guide has no raw button). Left.
+- `tests/lint/sourceCitationIntegrity.walker.test.js` (2): red since before the fourth merge. ARM 1's two citations
+  point into `MagicTab.jsx` and `EconomicsTab.jsx` (from `houseNameCallers.scan.test.js` and `economicsTabFlow.test.js`);
+  ARM 2's 81 are dated documents. None into the Guide. Left.
+- `tests/components/doorsCuresAboutCausal.test.jsx` (2) and `tests/components/doorsGuideAboutManifesto.test.jsx` (2):
+  green on `495d06e1`, red on the clean seventh: the About page's paragraph the doors' marks end (`howto/AboutManifesto.jsx`,
+  About's words, unit H's), not the Guide's. Left.
+- `tests/copy/wordsBuildC.pins.test.js` (1), RULED-4 DS4: green on `495d06e1`, red on the clean seventh: the Library's
+  campaign import panel (`CampaignImportPanel.jsx`, STRICT F's surface) no longer holds the ruled line. Left.
+
 ## For the chair
 - HELD rows 34, 98 and 111: ruled by message, and built as ruled (34: the price read from `SINGLE_DOSSIER_PRICE`; 98:
   one sentence first, "Share" quoted, then the panel's sentences word for word; 111: the quotation marks alone).
