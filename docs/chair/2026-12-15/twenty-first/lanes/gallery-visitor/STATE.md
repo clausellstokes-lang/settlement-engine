@@ -125,6 +125,9 @@ views", "Living world N", "shared <day>".
 
 ## UNIT 1 PUSHED at `3d3b80d51501221d81932883b6681c2ae48cfa13`; the chair told in one line.
 
+THE CHAIR'S WORD (by message, 00:22 UTC on 2026-12-16): UNIT 1 READ AND ACCEPTED. RULED: (1) the signed-out "Import" where the
+maker allows a copy STANDS as built; (2) the two prop lists that name `visit` (the bar's and the box's) are SIGNED BY THE CHAIR.
+
 ## UNIT 2, THE COMMENT'S UP VOTE: BUILT, BEHIND ITS SWITCH, OFF
 
 - THE MIGRATION: `supabase/migrations/218_gallery_comment_votes.sql`, in the form of 145 (the reactions): a table
