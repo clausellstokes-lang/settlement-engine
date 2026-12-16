@@ -3,6 +3,8 @@
 Seat: NOT FOUND 1, a builder seat of the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK).
 Lane: `lane/not-found-2026-12-16`, made at `903a632d492afbd8ad89d719c424bb52285a719e` (THE EIGHTH MERGE, the tip of
 `lane/fifth-join-2026-12-13` read by name at seating). Seated 2026-12-16 about 12:30 UTC.
+Accepted by the chair (X-18): (n1) at `c2f575509667`, (n2) at `81c15954245c`, (n3) at `ae2b83f22fa1`. Orders since: X-18
+point 1 (g) (the unknown collection's head as (n1)'s) and (i) (the curly apostrophe), BUILT below; THE NINTH MERGE merged.
 Orders: the seating message's point 5 (to stand at `docs/chair/2026-12-15/twenty-first/prompts/START-NOT-FOUND-1.txt`
 on the record): units (n1) to (n5), each pushed alone, in that order. Fast track for the look (X-7 point 2 (c) to (i));
 the words are not fast track: each unit's words in a commit of their own whose subject begins WORDS.
@@ -77,6 +79,27 @@ the words are not fast track: each unit's words in a commit of their own whose s
 | `GalleryHubPage.jsx`, a literal | This collection does not exist. | (gone; the page's title and line) |
 | `GalleryHubPage.jsx`, a literal | Go to the Gallery | (gone; "Browse the Gallery") |
 
+### (n2)'s HEAD, by the chair's X-18 point 1 (g) (commit `8d6d20ac32f172c1fed11b832df0cf27a48e6f7d`)
+
+- The listed choice that the unknown collection keep an indexable head is STRUCK. `src/lib/seo.js` (the head's one
+  writer) takes `setViewStateNotFound(view, on)`, beside `setViewStateTitle`: while set for the view in the head,
+  `applyDocumentHead` writes robots noindex and removes the canonical and `og:url`; cleared, the route's head returns.
+  `GalleryHubPage.jsx` sets it for an unknown collection and clears it on unmount.
+- Tests: `tests/components/gallery/galleryHubPage.test.jsx`, the unknown collection's head while shown and after it
+  goes, and a CONTROL that a known collection keeps its canonical and stays indexable. Green.
+
+### THE CURLY APOSTROPHE, by the chair's X-18 point 1 (i) (WORDS commit `99f789b89bde3b64ea8320e41fb620cbc7529c70`)
+
+| key | old | new |
+|---|---|---|
+| `notFound.body` | The page you're looking for can't be found. Check the address and try again. (straight) | The page you’re looking for can’t be found. Check the address and try again. (curly) |
+
+## THE NINTH MERGE, MERGED
+
+`6dcff43aab6f363d059e4f1f43eeda53231f1f86` merged into the lane (a merge) at `ffef9550bf86e9b319a2e6379ccf312e554733d3`, without a conflict. After it:
+`npm ci`; by name, green (163 cases): notFoundPage, pageFailed, appShellResilience, galleryHubPage, galleryHubForm,
+routeErrorTitleContract, copy, seo, routes, viewGrounds, staleDeployNotice. The hook's three gates run at the push.
+
 ## UNIT (n3)
 
 - `src/App.jsx`, the front-door effect: `replacePath('/home')` for every tier. The comment above it states the rule
@@ -143,7 +166,7 @@ the words are not fast track: each unit's words in a commit of their own whose s
 3. (n1) The gold main button is the shared Button's `primary` at size `lg` (as the Roadmap's main button): in that
    primitive `primary` is the gold blot and `gold` draws sepia.
 4. (n1) The line stands in `.sg-prose` (16 px body), the button in `.sg-actions` under it; no kicker over the title.
-5. (n1) The apostrophes are the straight one, as the order says. MEASURED: of the lines of `src/copy/en.js` whose words
+5. STRUCK by X-18 point 1 (i), built (the curly one). Was: (n1) The apostrophes are the straight one, as the order says. MEASURED: of the lines of `src/copy/en.js` whose words
    hold an apostrophe, 40 write the curly one and 2 the straight one; the order's parenthesis was followed.
 6. (n2) The page stands on the Gallery's own painting and working-width paper, and the header lights Gallery: the view
    is the Gallery's; the sheet inside is the reading sheet.
@@ -170,8 +193,7 @@ the words are not fast track: each unit's words in a commit of their own whose s
 2. (n1) The sheet's height: the page sets none; at a tall window the paper runs to the footer as About's does. Unit (65)
    of CURES LOOK B 3 is the rule and reaches this page in a merge.
 
-3. (n2) The unknown collection's head stays indexable with a canonical to its own address (the Gallery view's head);
-   (n1)'s noindex and no canonical are not given to it.
+3. (n2) The unknown collection's head: CURED by X-18 point 1 (g), above.
 
 4. `tests/components/phoneChromeFloor.census.test.js`: three cases red ("the walk is live", "each surface matches
    its registry row", "no line the rendered walk would call PROSE": `src/components/settlements/SampleCard.jsx:67`).
