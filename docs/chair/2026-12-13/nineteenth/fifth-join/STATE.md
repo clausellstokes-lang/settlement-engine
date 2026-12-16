@@ -224,7 +224,30 @@ TWO ALONE (`houseDescReadCensus` 1, `playerFilesAtRest` 1); the new cases green.
 
 TO FIX AFTERWARDS (the ninth merge's additions): (15) unit, design and browser batches not run (X-7).
 
-## THE TENTH MERGE, MADE AND STOPPED, PUSHED NOWHERE (the chair's order of 13:03 UTC, its rulings of 13:19 and 13:39 UTC and its list of 13:32 UTC on 2026-12-16): made upon `6dcff43aab6f363d059e4f1f43eeda53231f1f86`
+## THE TENTH MERGE AS PUSHED (the chair's ruling of 16:16 UTC on 2026-12-16): the first making's twelve merges, with merge 13
+
+THE TWO STOPS, FOR HISTORY. (1) The first making's twelve merges (the section below, tip `f0f5cafe81e8950cf3bf5d0570cdb0b34f079f87`)
+read one case file red beyond the join's own two (`galleryMakerIdentity`, its "(224)" suite), green on its lane: stopped,
+pushed nowhere. (2) By the chair's ruling of 15:00 UTC the tenth was made again without share-model (tip `8717a944713d`,
+pushed nowhere): its run read `migrationSequenceAll` red ("the chain is numerically GAPLESS on disk"; 223 and 224 stood
+without 222): stopped again. By the chair's ruling of 16:16 UTC ("(b), with GALLERY VISITOR 1's cure") the tenth is the
+first making's tree with one merge more:
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 1 to 12 | as the first making's table below (share-model `7616e702` as merge 10, gallery-visitor `b887e82e` as merge 11) | | `f0f5cafe81e8` | as recorded below |
+| 13 | `lane/gallery-visitor-2026-12-15` (SECURITY CLASS; the (224) suite's setup cure, two fixture lines and its STATE, read whole and accepted by the chair at 15:10) | `904ae8985ec8246db5e7086fcf992b0ebcf9eb09` | `ad138518df` | NONE |
+| | this seat's STATE-only commit upon the ninth (`994e8b9238`, pushed at 15:00), taken in so the push is a fast forward | | `18cab6e388` | NONE (STATE alone) |
+
+Checks on the tree `18cab6e388`: migrations 218 to 224, each byte for byte as on its branch, the chain gapless;
+`galleryMakerIdentity` and `migrationSequenceAll` alone 27 of 27 green; `appVoice.register.json` 11 rows, walker 4 of 4;
+`compendiumData.generated.js` regenerated EQUAL (sha256 `af50e73d...`); `npm run lint` 0 errors; `npm run build` exit 0.
+
+THE ONE SECURITY RUN at `18cab6e388`: `tests/security` whole, by name (239 files), `--maxWorkers=1`, 16:25 to 17:30 UTC:
+236 green, 1 skipped, 2 red; 3,061 of 3,064: THE JOIN'S OWN TWO ALONE (`houseDescReadCensus` 1, `playerFilesAtRest` 1);
+`galleryMakerIdentity` (its (224) suite with 222 in place) and `migrationSequenceAll` green.
+
+## THE TENTH MERGE, THE FIRST MAKING (the chair's order of 13:03 UTC, its rulings of 13:19 and 13:39 UTC and its list of 13:32 UTC on 2026-12-16): made upon `6dcff43aab6f363d059e4f1f43eeda53231f1f86`
 
 Each lane read by name first; every tip merged at the sha named. Merge 5 stopped at 13:15 on the order's meeting (1)
 and went on after the chair's ruling of 13:19. A security run begun at 13:23 on merges 1 to 6 was killed by the chair's
@@ -280,14 +303,13 @@ browser batches not run (X-7).
    THE EIGHTH MERGE (five word lanes, above) pushed the same way; the mail function's templates changed in the join, the
    function itself deployed by the owner's hands alone.
    THE NINTH MERGE (six lanes, above) pushed the same way; migrations 220 and 221 stand in the join as files, never applied.
-   THE TENTH MERGE IS NOT PUSHED: made (twelve merges, the table above) and STOPPED at its security run (14:57 UTC on
+   THE TENTH MERGE PUSHED (the chair's ruling of 16:16 UTC: the first making's twelve merges, with gallery-visitor's
+   cure as merge 13; the section above), its security run read. FOR HISTORY: the first making was made and STOPPED at its security run (14:57 UTC on
    2026-12-16) by a case red on the merged tree and green on its lane (`galleryMakerIdentity`, the meeting of share-model
-   S1 with gallery-visitor (54) to (56)). The lane stands at the ninth plus this STATE. A SUCCESSOR remakes the tenth
-   only by the chair's message: the chair's orders of 13:03, 13:32 and its rulings of 13:19 (the daily-cap line, "That’s
+   S1 with gallery-visitor (54) to (56)). FOR HISTORY, the first making's orders: the chair's orders of 13:03, 13:32 and its rulings of 13:19 (the daily-cap line, "That’s
    all for today. Sign in with a free account to keep forging and to reach {sizes}.", its pin in
    `tests/ui/anonCapWords` following) and 13:39 (`src/lib/gallery.js`'s two imports) are recorded whole in the table
-   above, with every meeting's resolution; the chair rules what of share-model and gallery-visitor joins, after the
-   stop.
+   above, with every meeting's resolution; migrations 218 to 224 stand in the join as files, never applied: the owner's hands alone.
    Migration 218 stands in the join and is applied by the owner's hands alone.
 3. NEXT: only what the chair names by message, by the same method: each lane read by name, merged at the sha named;
    the batch's diff checked for `supabase`, `tests/security`, the sign-in pop-up, the share panel and its composers and
