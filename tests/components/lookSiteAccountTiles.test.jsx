@@ -25,15 +25,27 @@ const props = {
   handleManageBilling: vi.fn(), purchaseError: null, purchasing: null, handlePurchase: vi.fn(), onNavigatePricing: vi.fn(),
 };
 
-describe('the subscription section\'s three tiles stand on one ground', () => {
-  test('the tier, the credits and the saves: the paper\'s token; their words and figures unchanged', () => {
+// RE-AIMED BY ACCOUNT SHEET 1 (unit 2): the three tiles became one list on the paper, a row each, a hairline between rows.
+// The claim held: the three stand on ONE ground (now the sheet's paper itself: no row draws a ground or a tint of its
+// own), in today's order, their words and figures unchanged.
+describe('the subscription section\'s three rows stand on one ground', () => {
+  test('the tier, the credits and the saves: the sheet\'s paper, one list, in order; their words and figures unchanged', () => {
     render(<AccountSubscriptionSection {...props} auth={{ tier: 'free' }} isElevated={false} />);
-    const tiles = ['account.cardCurrentTier', 'account.cardCredits', 'account.cardSaves'].map((key) => {
+    const rows = ['account.cardCurrentTier', 'account.cardCredits', 'account.cardSaves'].map((key) => {
       const head = screen.getByText(t(key), { exact: true });
       return head.parentElement.parentElement;
     });
-    expect(tiles[1].textContent).toContain('7');
-    expect(tiles[2].textContent).toContain('1 / 3');
-    for (const tile of tiles) expect(tile.style.background, tile.textContent.slice(0, 20)).toBe(asDrawn(PARCH));
+    expect(rows[1].textContent).toContain('7');
+    expect(rows[2].textContent).toContain('1 / 3');
+    const list = rows[0].parentElement;
+    expect(list.className).toBe('acct-list');
+    expect([...list.children]).toEqual(rows);
+    for (const row of rows) {
+      expect(row.className, row.textContent.slice(0, 20)).toBe('acct-list__row');
+      expect(row.style.background, row.textContent.slice(0, 20)).toBe('');
+      expect(row.style.border).toBe('');
+      expect(row.style.background).not.toBe(asDrawn(PARCH));
+    }
+    expect(list.style.background).toBe('');
   });
 });

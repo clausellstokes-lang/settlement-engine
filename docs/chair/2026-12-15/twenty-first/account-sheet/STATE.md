@@ -22,7 +22,8 @@ the purchase's pages (`src/components/purchase/`), `supabase/` or `tests/securit
 
 | unit | points built | points held (not built, by the chair's message) | sha | state |
 |---|---|---|---|---|
-| 1 | A1, A2, A3, A4, A6, A8, A12 | A5, A7, A9, A10, A11, A13, A14, and every word of A6 and A12 | this push | built; hook gates green |
+| 1 | A1, A2, A3, A4, A6, A8, A12 | A5, A7, A9, A10, A11, A13, A14, and every word of A6 and A12 | `873dd9a8b45e438ecd445e766655c10fe7ce58de` | ACCEPTED by the chair (its message of 00:26 UTC) |
+| 2 | the seven look cases of TO FIX AFTERWARDS re-aimed to the sheet as built (the chair's message of 00:26 UTC) | | this push | built; the four files green (8 cases) |
 
 Unit 1's files, by point number alone (what each point is, is in no pushed file):
 - A1: `src/components/AccountPage.jsx`, `src/config/pageBackgrounds.js` (`account` in WASH_NAMES and VIEW_GROUNDS),
@@ -58,18 +59,33 @@ Subscription or Support at either width; Tab reaches every menu entry and Sign o
 7. Support's fold titles are in sentence case (no upper-casing), 15 px; the mark at the right end.
 8. Of the profile's images, the one kept is the first in reading order.
 
+## UNIT 2: THE SEVEN LOOK CASES RE-AIMED (OLD aim to NEW aim)
+
+Each keeps or adds assertions; none skipped, deleted, loosened or given more time; no word and no handler changed.
+
+| case | OLD aim | NEW aim |
+|---|---|---|
+| `accountSectionCard` 1, the default's surface | an opaque, bordered, square card (inline ground, 1 px border, no corner) | no card of its own (no inline ground, border, corner or shadow; class `acct-section`); the sheet draws its hairline above and no ground, corner or shadow; the page imports the Account's wash and stands on `sg-sheet` (the opaque surface) |
+| `accountSectionCard` 2, the default's head | a plain head strip (transparent ground) | the head is the level-2 heading with the grammar's class, no ground; the body in its own class beside it |
+| `accountSectionCard` 3, the feature section | a tinted, ruled head strip on the same card | the feature tone draws exactly what the default draws (equal markup) and no inline style at all |
+| `lookSiteAccount` default | square, no shadow, 1 px border, opaque ground on the card | square, no shadow, class `acct-section`, no ground of its own; the sheet's hairline rule above it; no corner or shadow anywhere in the Account's sheet; heading and body as before |
+| `lookSiteAccount` feature | the same, feature tone | the same, feature tone |
+| `lookSiteAccountTiles` | the three tiles each on the paper's token (`PARCH`) | the three rows in one list, in today's order, each with no ground, border or tint of its own (so on the sheet's paper alone); words and figures as before |
+| `lookSiteSignOut` | quiet secondary face, as wide as its words, red absent, after the panel at the page's foot, signs out | one Sign out; no red ground or ink; no ground of its own; the quiet form's ink; inside the menu's nav after every section's link, in the apart foot block below the menu's hairline; signs out |
+
+ONE CLAIM THE RULED CHANGE ENDS, not carried: "as wide as its words". In the menu's foot the control is a line of the
+list (as wide as the menu's column, not the page); the claim it guarded, no bar across the page, is held by "inside
+the menu's nav". No case broke for any reason other than the ruled change of form.
+
 ## TO FIX AFTERWARDS
 
-- Seven look cases that pin the form this unit replaces, left red: `tests/components/accountSectionCard.test.jsx` (3:
-  the opaque bordered card, the plain header, the feature strip), `tests/components/lookSiteAccount.test.jsx` (2: the
-  card's paper and hairline), `tests/components/lookSiteAccountTiles.test.jsx` (1: the three tiles' ground),
-  `tests/ui/lookSiteSignOut.test.jsx` (1: Sign out after the panel). Each wants re-aiming to the new form.
 - Words under 14 px that this unit's files do not draw: the shared button's own sizes (11 to 13 px; the floor the chair
   has yet to rule site-wide, X-7 point 9 (c)) and the launch pill's words (11 to 12 px).
 - Not taken off their grounds: the credit packs' dark launch skin (the owner's word of 2026-11-01 keeps it); the redeem
   field's tinted block (`src/components/purchase/`, the purchase's pages, not this unit's).
-- One item held for the word pass (detail by message).
-- The old header comment paragraphs in `AccountNav.jsx` describe the earlier form beneath the new note.
+- One item held for the word pass (the chair's message of 00:26 UTC: leave it as it stands).
+- The old header comment paragraphs in `AccountNav.jsx` and in `tests/ui/lookSiteSignOut.test.jsx` describe the earlier
+  form beneath the new note.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -88,7 +104,7 @@ Subscription or Support at either width; Tab reaches every menu entry and Sign o
    of `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`, then the seating message under
    `docs/chair/2026-12-15/twenty-first/seats/` and the start file `prompts/START-ACCOUNT-SHEET-1.txt`.
 2. Fetch this lane by name; its tip must be the sha the chair names. The base figures above stand for that tree.
-3. Unit 1 is BUILT and pushed. The held points wait on the chair's ruling to the letter; their content is in no file:
+3. Unit 1 is BUILT and ACCEPTED; unit 2 (the seven re-aims) is BUILT and pushed. The held points wait on the chair's ruling to the letter; their content is in no file:
    ask the chair by message.
 4. NEXT: when the chair says THE SECOND MERGE is pushed, merge `lane/fifth-join-2026-12-13` at the sha it names (a
    merge, never a rebase), settle meetings keeping both sides (likely meetings: the shared button's word class and the
