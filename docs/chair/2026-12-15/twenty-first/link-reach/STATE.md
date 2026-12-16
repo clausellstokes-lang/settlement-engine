@@ -52,6 +52,14 @@ footer's links, the ghosts, the fold heads, the action lines, the Gallery's name
 through a scratch config pointing at the container's own browser, traces off: 3 passed (52 s). Unit 2 pushed at
 `75d32e3ebf34be85e5bdd74aa780fcfe822f7788`.
 
+### THE THIRD MERGE, MERGED IN, AND ITS PAGES (the chair's message of 03:26 UTC)
+
+The third merge `eafdbfab9d96666a04d208396e4716a8e28afa3b` holds this lane's tip `8d2b777a`: the merge fast-forwarded the lane
+to it. The census gained two cases: the Library and the Account signed in (a free maker), and the visitor's page of a Gallery
+settlement (`/gallery/dunham`, the configured server, the stub's settlement). ONE MISS FOUND AND CURED: the visitor's page's
+vote control ("0 votes", `VoteButton.jsx`, an unchosen option whose words sit in a span with an inline gold): `Button.jsx`
+now reads words through an element's own children, and the ink reaches a marked control's inner span. 5 passed (1.6 min).
+
 ### CHOICES MADE, FOR STRIKING
 
 1. Inline colour outweighed by `!important` on the hover and focus lines alone (the rest state untouched).
@@ -79,8 +87,12 @@ through a scratch config pointing at the container's own browser, traces off: 3 
     (at least 3 to 1), and not judged where a picture lies behind it first; a word another layer covers at its centre is not
     hovered.
 
+13. A control's words are found through nested elements (`<span>words</span>`), not through a component's children.
+
 ### TO FIX AFTERWARDS
 
+- `tests/components/createFormFrame.test.jsx`: one case timed out at 20 s inside a batch of thirty files; alone, 33 of 33
+  pass on this tip.
 - Red on the base and still red, not this lane's: `tests/components/arrowHeader.test.jsx` (1),
   `tests/components/phoneChromeFloor.census.test.js` (3), `tests/components/primitives/editorHalo.test.jsx` (2), run by name
   in a worktree at the base.
@@ -91,5 +103,5 @@ through a scratch config pointing at the container's own browser, traces off: 3 
    `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` X-7 onward, the seating message in `seats/`, then this file.
 2. Units 1, 2 and 3 pushed (the census spec
    `e2e/link-sign-census.spec.js`).
-3. Then wait for THE THIRD MERGE's sha by message from the chair: merge it (never rebase), run the census and the by-name set,
-   push; the census then reaches the Library, the Account and the visitor's page too.
+3. THE THIRD MERGE is merged in (`eafdbfab`) and its pages are in the census. Next: whatever the chair sends; on a further
+   merge, merge it in (never rebase), run the census and the by-name set, push.

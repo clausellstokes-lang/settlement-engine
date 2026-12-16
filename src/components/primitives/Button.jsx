@@ -146,8 +146,10 @@ const ownLook = (className, style) => className !== ''
 const shown = (v) => v !== undefined && v !== 0 && v !== '0' && !/^(none|0|0px)$|transparent/.test(String(v).trim());
 const boxedBy = (style) => !!style && (Object.keys(style).some((k) => /^background/.test(k))
   || shown(style.border) || (shown(style.borderLeft) && shown(style.borderRight)));
-// Words: a child that is text holding a letter (a mark such as "?" or a figure alone is not words).
-const saysWords = (children) => Children.toArray(children).some((c) => (typeof c === 'string' || typeof c === 'number') && /[A-Za-z]/.test(String(c)));
+// Words: a child that is text holding a letter, or an element whose own children are (a mark such as "?" or a figure alone
+// is not words).
+const saysWords = (children) => Children.toArray(children).some((c) => ((typeof c === 'string' || typeof c === 'number')
+  ? /[A-Za-z]/.test(String(c)) : isValidElement(c) && typeof c.type === 'string' && saysWords(/** @type {any} */ (c.props).children)));
 // THE LATE SHEET (the chair's ruling on the cost, option (d)): the shapes and the rules that draw a blot are asked for
 // when the page's script starts, by this module itself, and never block the first paint. Where it never arrives the
 // plain box stays: the fallback, not an error.
