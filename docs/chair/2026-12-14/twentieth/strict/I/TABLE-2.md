@@ -137,3 +137,16 @@ B1 at `1b7e966d` accepted. Row 16 RULED and BUILT: "Readers say / On a Gallery s
 picked most. Signed in, press "Add yours" to pick." ("Add yours" joins the guard, printed by `ReadersSay.jsx`). Row 26
 RULED and BUILT: "Create / Forge a settlement. Signed in, choose Basic or Advanced." Rows 25 and 27: KEEP. Rows 1 and 25
 go with B2 once the tenth merge is in the lane.
+
+## Part 7: the sharing entry for B2 (the chair's message of 13:18 UTC; SHARE MODEL 1's rows 58 to 60)
+
+Ruled word for word, built with B2 only once the merge that carries the share panel's new words is in the lane (the
+chair names it); no other word of the entry changes:
+
+| sentence as it stands | as it will stand |
+|---|---|
+| Public dossiers appear in the gallery. | Public dossiers appear in the Gallery. (held, ruled) |
+| Your name and email stay private. | Your email stays private. (held, ruled) |
+| An unlisted link is for your players. | A private link is for your players. |
+| It stays the same for as long as this settlement exists, and it always shows your latest changes. | It stays the same until you make a new link, and it shows the settlement as it changes. (held, ruled) |
+| A settlement can be listed in the gallery and have an unlisted link at the same time. | GONE |

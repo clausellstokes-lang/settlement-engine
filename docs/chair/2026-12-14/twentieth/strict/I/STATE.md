@@ -155,6 +155,7 @@ and now `src/copy/pricingPage.js` (DOM-3), none mine: TO FIX AFTERWARDS.
 3. Push by `git push origin HEAD:refs/heads/lane/strict-i-2026-12-16`, the hook's gates; then the close line
    `STRICT I 1 BUILT <sha>` to the chair.
 4. B1 is built and accepted (13:15 UTC), rows 16 and 26 with it (TABLE-2 part 6). Rows 3 and 8 wait for their words to print; row 1 waits for the tenth merge; B2 waits for the
-   share panel's and the comments' words; rows 25 and 27 are KEEP; row 1 and row 25 go with B2 once the tenth merge's sha comes. PHASE B (TABLE-2.md) waits for the chair's word; build its rows only once their files print their words, each new
+   share panel's and the comments' words; rows 25 and 27 are KEEP; row 1 and row 25 go with B2 once the tenth merge's sha comes; the sharing entry's five sentences (TABLE-2 part 7) go with
+   B2 once the merge carrying the share panel's new words is named (each sentence must match the panel; aboutCurrent pins it). PHASE B (TABLE-2.md) waits for the chair's word; build its rows only once their files print their words, each new
    word into `GUIDE_CONTROLS`, the HELD rows only as the chair rules them. The seventh merge is in (above) and the register is empty. At each later merge: rerun the guard; a quoted word its
    file no longer prints is moved to the word it prints, never invented; one that is gone is a STOP to the chair.
