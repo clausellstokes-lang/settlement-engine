@@ -402,6 +402,36 @@ CHOICES MADE, FOR STRIKING: 30. the maker known on the page as the viewer whose 
 velocity refusal's dash; 33. the older interactive row component (`GalleryReactionChips`' default export) is left in its file,
 unmounted, with its card digest export still used by `GalleryCard.jsx`.
 
+## (50) THE BORDER AND THE BOOKMARK THROUGH THE COMMENTS (the chair's order of 07:12 UTC on 2026-12-16; the owner's words "The
+random border? Also even in the comments the bookmark should still be there")
+
+(48) ACCEPTED at `b2fde185`; `tests/security/galleryReactionPick.pglite.test.js` SIGNED. BUILT ON `b2fde185`:
+- (b) THE BOOKMARK: the lower sheet ("From the maker", "Readers say", the comments, more by the maker) is handed to the box
+  (`visit.after`, `gallery/GalleryDetail.jsx`) and drawn in the column the box stands beside, after the tab's page and outside it
+  (`organic/DossierRail.jsx` hands `after` to `organic/SectionList.jsx`, which draws it in `.lk-sl-column`). No other page that
+  mounts the dossier hands it anything, so none changes. At the desk the box stays in view down to the comments' end and stops
+  with the card above the footer; at 1000 and on the phone the docked "Jump to" row stays at the head through the comments. Where
+  the dossier cannot draw (no settlement) the lower sheet stands in the page's body as before, so the comments are never lost.
+- (a) THE BORDER: inside the card the lower sheet stands on the card's own paper, whose sides and foot dissolve into the picture as
+  the settlement's do; its own edge of V1 and (46) (the border image, the turned foot band, its own ground) is gone; parted from
+  the tab's page by room alone. No straight line, square corner or band of another tint between or around them.
+- (c) "Jump to" ends with "Comments" (was "Comments (N)"), an entry of the list's own form, its address the comments' head.
+- WHAT A VISITOR IS SHOWN: the same, in the same words, by the same reads and calls; nothing under `supabase/` or `tests/security/`.
+- CASES: `tests/ui/galleryVisitorGuarantee.test.jsx`: NEW "(50) (b) the box's column holds the lower sheet" (the sheet in
+  `.lk-sl-column` after the tab's page, the box in the same sheet, drawn once, never in the page's body); RE-AIMED, old beside new:
+  "Jump to ends with Comments and the count" ("Comments (7)") became "... ends with Comments, a link to the comments' head in the
+  section links' own form" (its entry in the list's own list, the same form as the page's entries); the struck-V4 case's "nothing
+  between the sheets" (siblings in the page's body) became "the sheet right after the tab's page in the box's column". 41 of 41 with
+  `tests/ui/readersSay.test.jsx` and `tests/ui/sectionListLive.test.jsx`.
+- PICTURES, each looked at: `pictures-50/` beside this file, `<out|in>-<maker|stock>-<1440|1000|390>-<top|sheet|comments>.jpg` (signed
+  out and in; the maker's picture and the tier's stock picture as the ground; at rest, at the lower sheet's head, at the comments),
+  taken on the configured server through the proof harness with a scratch case (not committed). Facts read there: at 1440 the box
+  in view at the comments (its top at 215 px); at 1000 and 390 the docked row in view.
+- CHOICES MADE, FOR STRIKING: 34. the lower sheet inside the card on the card's paper, parted by 4rem of room, no line (V1's
+  separate sheet and its gap of picture go); 35. the dossier-less page keeps the lower sheet in its body; 36. "Comments" with no
+  count in "Jump to" (the chair's choice (c)). SEEN, NOT THIS UNIT'S: the box's lower right corner meets the sheet with a short
+  straight edge (the box's own form).
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE

@@ -168,11 +168,31 @@ describe('each control the ruling moves or renames', () => {
     for (const d of bar.querySelectorAll('.lk-db__dot')) expect(d.getAttribute('aria-hidden')).toBe('true');
   });
 
-  test('"Jump to" ends with "Comments" and the count; "Top" first', async () => {
+  // RE-AIMED (50) (c), the chair's choice for striking: was "ends with Comments and the count" ("Comments (7)").
+  test('"Jump to" ends with "Comments", a link to the comments\' head in the section links\' own form; "Top" first', async () => {
     const c = await page(SIGNED_OUT);
-    const links = [...box(c).querySelectorAll('.lk-sl-list a')].map((a) => [a.textContent, a.getAttribute('href')]);
+    const anchors = [...box(c).querySelectorAll('.lk-sl-list a')];
+    const links = anchors.map((a) => [a.textContent, a.getAttribute('href')]);
     expect(links[0][0]).toBe('Top');
-    expect(links.at(-1)).toEqual(['Comments (7)', '#gallery-comments']);
+    expect(links.at(-1)).toEqual(['Comments', '#gallery-comments']);
+    // the same form as the other section links: an entry of the list's own <ol>, a plain link
+    expect(anchors.at(-1).closest('ol')).toBe(anchors[1].closest('ol'));
+    expect(anchors.at(-1).className).toBe(anchors[1].className);
+    expect(c.container.querySelector('#gallery-comments')).not.toBeNull();
+  });
+
+  test('(50) (b) the box\'s column holds the lower sheet: "From the maker", "Readers say" and the comments stand beside the box', async () => {
+    const c = await page(SIGNED_IN);
+    const sheet = c.container.querySelector('.gv-sheet');
+    const column = sheet.parentElement;
+    expect(column.classList.contains('lk-sl-column')).toBe(true);
+    // after the tab's page, outside it, in the same column; the box stands in the same sheet as that column
+    expect(sheet.previousElementSibling.querySelector('h2.lk-sechead__text')).not.toBeNull();
+    expect(column.parentElement.querySelector(':scope > .lk-dr-pin > aside.lk-dr')).toBe(box(c));
+    for (const sel of ['.gv-sheet__title', '.gv-readers', '#gallery-comments']) expect(column.querySelector(sel)).not.toBeNull();
+    // the page draws the lower sheet once, and nowhere outside the box's column
+    expect(c.container.querySelectorAll('.gv-sheet').length).toBe(1);
+    expect(c.container.querySelector('.gv-body > .gv-sheet')).toBeNull();
   });
 
   test('signed in on a plan, the actions in order: Import, Vote, Copy link, How it was made, Report apart', async () => {
@@ -225,12 +245,11 @@ describe('each control the ruling moves or renames', () => {
   });
 
   test('V4 STRUCK BY THE OWNER (the chair\'s message of 03:49 UTC on 2026-12-16): no button at the settlement sheet\'s foot; the first Actions line carries its control in all four cases', async () => {
-    // nothing stands between the settlement's sheet and the lower sheet
+    // nothing stands between the settlement's page and the lower sheet (RE-AIMED (50): both in the box's column, the sheet right
+    // after the tab's page; was: the two sheets as siblings in the page's body)
     let c = await page(SIGNED_IN);
     expect(c.container.querySelector('.gv-make')).toBeNull();
-    const order = [...c.container.querySelector('.gv-body').children].map((el) => el.className || el.tagName.toLowerCase());
-    expect(order[order.indexOf('gv-sheet') - 1]).toBe('section');
-    expect(c.container.querySelector('.gv-body > section + .gv-sheet')).not.toBeNull();
+    expect(c.container.querySelector('.lk-sl-column > .gv-sheet').previousElementSibling.querySelector('h2.lk-sechead__text')).not.toBeNull();
     // the four cases of the first line, each in the box
     expect(actionWords(c)[0]).toBe('Import');
     cleanup();

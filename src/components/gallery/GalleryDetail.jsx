@@ -215,10 +215,37 @@ export default function GalleryDetail({
           trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />
       ) : <ActionLine words="Report" onClick={signIn} /> },
     ],
-    tail: { href: `#${COMMENTS_ID}`, words: `Comments (${Math.max(0, Number(dossier.commentCount) || 0)})` },
+    // (50) (c), the chair's choice for striking: the list's last entry "Comments", in the section links' own form (was "Comments (N)").
+    tail: { href: `#${COMMENTS_ID}`, words: 'Comments' },
   };
   // THE GROUND (X-5 point 2 (b), point 2): the picture the card drew, by the same precedence (the maker's own, else the tier's).
   const ground = settlementCardImage(dossier.imageUrl, dossier.tier);
+
+  // THE LOWER SHEET (X-5 point 2 (b), point 8; (48)): "From the maker" with the description and the tags, then "Readers say" and
+  // the comments (X-5 point 2 (a)). UNIT (50) (the owner's word of 2026-12-16, "even in the comments the bookmark should still be
+  // there"): it is handed to the box (`visit.after`) and drawn in the column the box stands beside, after the tab's page, so the
+  // box stays in view down to the comments' end; no other page that mounts the dossier hands it anything.
+  const lowerSheet = (
+    <div className="gv-sheet">
+      <h2 className="gv-sheet__title">From the maker</h2>
+      {dossier.description ? (
+        <div className="sf-rich gv-sheet__words" dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }} />
+      ) : (
+        <p className="gv-sheet__words" style={{ color: MUTED, fontStyle: 'italic' }}>
+          No public creator description was added.
+        </p>
+      )}
+      {dossier.tags?.length > 0 && <p className="gv-sheet__quiet" style={{ textTransform: 'capitalize' }}>{dossier.tags.map(human).join(' \u00B7 ')}</p>}
+      <hr className="gv-sheet__rule" />
+      {/* (48) READERS SAY above the comments, in their head form: the six phrases picked by readers, one pick an account; the
+          maker picks nothing. The press is the same call the row of six made (the hook's `onReact`). */}
+      <ReadersSay state={dossier.reactionState} signedIn={signedIn} isMaker={!!ownedSave} itemId={dossier.id} busyKey={reactionBusyKey}
+        onPick={(key) => onReact?.(dossier, key)} onSignIn={signIn} />
+      <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} />
+      <GalleryMoreByCreator items={dossier.moreByCreator || []} onOpen={onOpen} />
+    </div>
+  );
+  visit.after = lowerSheet;
 
   return (
     <div className="gv-page">
@@ -273,26 +300,9 @@ export default function GalleryDetail({
             <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit }} barVisit={barVisit} />
           </React.Suspense>
         </section>
-        {/* THE LOWER SHEET (X-5 point 2 (b), point 8): after a gap of the ground, "From the maker" with the description, the tags,
-            the reactions and the views, then the comments (X-5 point 2 (a)). */}
-        <div className="gv-sheet">
-          <h2 className="gv-sheet__title">From the maker</h2>
-          {dossier.description ? (
-            <div className="sf-rich gv-sheet__words" dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }} />
-          ) : (
-            <p className="gv-sheet__words" style={{ color: MUTED, fontStyle: 'italic' }}>
-              No public creator description was added.
-            </p>
-          )}
-          {dossier.tags?.length > 0 && <p className="gv-sheet__quiet" style={{ textTransform: 'capitalize' }}>{dossier.tags.map(human).join(' \u00B7 ')}</p>}
-          <hr className="gv-sheet__rule" />
-          {/* (48) READERS SAY above the comments, in their head form: the six phrases picked by readers, one pick an account; the
-              maker picks nothing. The press is the same call the row of six made (the hook's `onReact`). */}
-          <ReadersSay state={dossier.reactionState} signedIn={signedIn} isMaker={!!ownedSave} itemId={dossier.id} busyKey={reactionBusyKey}
-            onPick={(key) => onReact?.(dossier, key)} onSignIn={signIn} />
-          <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} />
-          <GalleryMoreByCreator items={dossier.moreByCreator || []} onOpen={onOpen} />
-        </div>
+        {/* THE LOWER SHEET stands in the box's own column (unit (50)) where the dossier draws; outside it only where the dossier
+            cannot draw (no settlement), so that the comments are never lost. */}
+        {!dossier.settlement && lowerSheet}
       </div>
     </div>
   );
