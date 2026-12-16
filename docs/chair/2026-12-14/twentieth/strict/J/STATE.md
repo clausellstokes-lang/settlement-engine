@@ -60,7 +60,7 @@ the Realm, the map): `saveFailed`, `libraryFull`, `realm*`, `chronicleFail`, `co
   Developer" to "Account menu"; `tests/ui/sessionEvictedBannerOneSentence.test.jsx` the banner's first two sentences
   to row 53's; `tests/copy/wordsBuildC.pins.test.js` RULED-9 SE1 and PLAIN-REST-1 7 to the new lines;
   `e2e/flow-e-checkout-reconcile.spec.js` "Cartographer activated." to "You are on Cartographer.", the failure and
-  processing lines to theirs.
+  processing lines to theirs; row 116 by the chair at 08:12 UTC: "send support your Stripe receipt." to "send your Stripe receipt through “Feedback & support”." (`src/App.jsx`, the e2e pin with it).
 - `e2e/arrow-header.spec.js` (two places), `e2e/create-first-screen.spec.js`: the header's "Sign In" to "Sign in".
 - CHOICES MADE, FOR STRIKING: the walker passes a row met fewer times than counted (lanes join in any order) and
   reports it; the appVoice walker reds instead. The register's British list is closed and leaves "catalogue" out.

@@ -311,7 +311,7 @@ export default function App() {
           });
         } else {
           setCheckoutToast({
-            text: 'This purchase could not be confirmed. If you were charged, send support your Stripe receipt.',
+            text: 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through “Feedback & support”.',
             persistent: true,
           });
         }

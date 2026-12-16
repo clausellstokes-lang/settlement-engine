@@ -354,7 +354,7 @@ Where the two messages meet (the purchase's return notices, rows 113 to 117), th
 | 95 | the draft | "The {page} page needs an account." |
 | 113, 114, 120 | KEPT | (unchanged) |
 | 115 | 05:36 | "Payment received; the purchase is not confirmed yet. Reload later (ref {ref})." |
-| 116 | 05:36 | "This purchase could not be confirmed. If you were charged, send support your Stripe receipt." |
+| 116 | 08:12 (the 05:36 first sentence, the 04:17 second) | "This purchase could not be confirmed. If you were charged, send your Stripe receipt through “Feedback & support”." |
 | 117 | 05:36 | "The settlement you were about to buy is back." |
 | 118 | unit B's file, left | |
 | new (B's 209) | 05:36 | "Cartographer activated." became "You are on Cartographer." |
