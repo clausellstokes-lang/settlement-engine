@@ -3,6 +3,7 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { ActionLine, textOf } from './ActionLine.jsx';
 import { SaveToLibraryButton } from '../generate/SaveToLibraryButton.jsx';
 import BuyThisDossier from '../BuyThisDossier.jsx';
+import { BUY_THIS_DOSSIER_ON } from '../../config/buyThisDossier.js';
 import ExportDraftButton from '../generate/ExportDraftButton.jsx';
 import { ForgeAgain, NewDraft } from '../generate/WizardOutputToolbar.jsx';
 import { hostDraftActions } from '../generate/draftActionsLead.js';
@@ -126,9 +127,12 @@ export default function DraftActions({ draft, reveal }) {
           <ActionLine words={SHARE} hint={SHARE_HINT} onClick={() => navigate('settlements', { params: { id: shareId }, search: SHARE_ON_ARRIVAL })} />
         </li>
       )}
-      <li className="lk-dr__act lk-dr__act--draft" data-draft-action="buy">
-        <BuyThisDossier settlement={settlement} saveId={saveId} onSignIn={onSignIn} onNavigate={onNavigate} size="lg" as={BoxVerb} besideTheSave />
-      </li>
+      {/* HIDDEN FOR RELEASE (CURES LOOK B 3, unit (64); config/buyThisDossier.js): off, no line is left for it. */}
+      {BUY_THIS_DOSSIER_ON && (
+        <li className="lk-dr__act lk-dr__act--draft" data-draft-action="buy">
+          <BuyThisDossier settlement={settlement} saveId={saveId} onSignIn={onSignIn} onNavigate={onNavigate} size="lg" as={BoxVerb} besideTheSave />
+        </li>
+      )}
       <li className="lk-dr__act lk-dr__act--draft" data-draft-action="export">
         <ExportDraftButton as={BoxVerb} />
       </li>

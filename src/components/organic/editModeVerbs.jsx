@@ -1,4 +1,5 @@
 import BuyThisDossier from '../BuyThisDossier.jsx';
+import { BUY_THIS_DOSSIER_ON } from '../../config/buyThisDossier.js';
 import PhaseBadge from '../settlement/PhaseBadge.jsx';
 import { BoxVerb } from './DraftActions.jsx';
 
@@ -29,9 +30,12 @@ export function editModeActs(v, narrative) {
     acts.push({ id: 'edit-session', words: 'Session mode', onAction: v.onOpenSession,
       hint: 'Shows this dossier for play at the table.' });
   }
-  acts.push(v.exportAllowed
-    ? { id: 'edit-export', words: v.exporting ? 'Building PDF…' : 'Export dossier', onAction: v.onOpenExportSheet, busy: v.exporting, hint: 'Export', gate: true }
-    : { id: 'edit-buy', node: <BuyThisDossier settlement={v.settlement} saveId={v.saveId} as={BoxVerb} /> });
+  // "edit-buy" HIDDEN FOR RELEASE (CURES LOOK B 3, unit (64); config/buyThisDossier.js): off, no line is pushed for it.
+  if (v.exportAllowed) {
+    acts.push({ id: 'edit-export', words: v.exporting ? 'Building PDF…' : 'Export dossier', onAction: v.onOpenExportSheet, busy: v.exporting, hint: 'Export', gate: true });
+  } else if (BUY_THIS_DOSSIER_ON) {
+    acts.push({ id: 'edit-buy', node: <BuyThisDossier settlement={v.settlement} saveId={v.saveId} as={BoxVerb} /> });
+  }
   if (v.saveId) {
     acts.push({ id: 'edit-share', words: 'Share',
       onAction: v.onToggleShare, pressed: !!v.shareOpen, hint: 'List it in the Gallery, or make a link for your players.' });

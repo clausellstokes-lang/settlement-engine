@@ -41,7 +41,7 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (56) | the sign-in family in the house look (a ruled exception, not on the fast track) | STRUCK by the owner ("The sign in pop up is good as it is"; the chair's message of 11:18 UTC). Its edits, never committed, were undone; nothing of the pop-up or its pages changed |
 | (60) | THE FOUNDERS' HALL REDESIGNED IN THE HOUSE LOOK (the chair's 11:18 UTC message; the owner: "The founders hall needs to be redesigned"); no word changes | BUILT (this push), pictures sent to the chair first |
 | (60a) | (the chair's cure of 11:25 UTC, striking CHOICE 24) the letter's two fields start at two rows and grow with their text as the house's notes field grows; no resize handle | BUILT (this push) |
-| (64) | "Buy this dossier" hidden for release, its code kept (the chair's message of 11:32 UTC, the owner's word of about 11:31 UTC) | NEXT |
+| (64) | "Buy this dossier" hidden for release, its code kept (the chair's message of 11:32 UTC, the owner's word of about 11:31 UTC); two Pricing lines ruled | BUILT (this push); its two Pricing lines to be read whole by the chair before they join |
 | (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | BUILT (this push) |
 | (62) | the Account's picture a circle (the upload and the letter standing in for it) | BUILT (this push) |
 | (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | BUILT (this push) |
@@ -337,6 +337,62 @@ at a glance for play, with its session ledger and a face you can show players. O
 the Library; the route entry stays) and `tests/components/aboutSplit.test.jsx` (re-aimed). Pictures:
 `pictures/63-screen-address-1440-old-new.webp`, `-390-` (the address, signed in), `pictures/63-guide-find-each-page-1440-old-new.webp`, `-390-`.
 
+## UNIT (64), "BUY THIS DOSSIER" HIDDEN FOR RELEASE (CURES LOOK B 3; the chair's message of 11:32 UTC)
+
+(i) THE SWITCH: `src/config/buyThisDossier.js`, `BUY_THIS_DOSSIER_ON = false` (a constant, as `galleryCommentVotes.js`).
+`src/components/BuyThisDossier.jsx`: the default export is now a wrapper that draws nothing while the switch is off and
+otherwise the control, unchanged (renamed inside the file `BuyThisDossierControl`; `resolveExportAccess` untouched). The
+mounts that held a line of their own leave none: `organic/DraftActions.jsx` (the `<li data-draft-action="buy">` is not
+drawn) and `organic/editModeVerbs.jsx` (no "edit-buy" act is pushed). The action band (`dossier/DossierActionBand.jsx`) and
+the detail actions (`settlementDetail/SettlementDetailActions.jsx`) mount the control with no line of their own, so they
+draw nothing for it. Untouched: a free account's "Export dossier" on its saved town's page (read mode: NextActionRail's
+export rung, `t('export.primaryCta')` = "Export dossier", which opens the unlock dialog after launch and wears the launch
+mark before it), the checkout, the result page and the Terms. A free account cannot open edit mode before launch ("Edit
+dossier" is locked), so edit mode's absence is held by the unit test, not pictured.
+
+(ii) THE TESTS: the component's own files run with the switch ON by a mock (`buyThisDossierRungAdvance`,
+`buyThisDossierSaveFirst`, `signinPromisesAccount`, `actionsPanelRelocation`); the three files that also hold a mount run
+with a switchable mock, ON by default so every old case stands unchanged, and each gains a SWITCH OFF case asserting the
+line is absent (`tests/ui/editModeVerbsInTheBox.test.jsx`: no "edit-buy" and no export line pushed;
+`tests/components/draftActionsInTheBox.test.jsx`: no `[data-draft-action="buy"]`, a visitor and a free maker at the save
+limit; `tests/components/launchLock.dossier.test.jsx`: the detail actions keep no "Unlock exports", and the control draws
+nothing). None deleted, skipped or loosened. The run of the 41 files that touch it reds nothing that is not red on
+`144c0e30` alike.
+
+(iii) THE TWO PRICING LINES, as the chair ruled them word for word (`src/copy/pricingPage.js` band3.bundle), FOR THE
+CHAIR'S READING BEFORE THEY JOIN:
+  body, old: "No account is needed. With an account, you can download it again while the settlement stays in your Library, on any plan."
+  body, new: "You can download it again while the settlement stays in your Library, on any plan."
+  where, old: "You buy it from the settlement’s dossier."
+  where, new: "You buy it from a saved settlement’s page, with “Export dossier”."
+Confirmed on the merged tree: a saved town's export line prints "Export dossier" for a free account (`src/copy/en.js`
+`export.primaryCta`; seen in `pictures/64-saved-read-free-*`). The file held the typographic apostrophe and no double
+quotation marks; the new line takes the typographic pair “ ” to match.
+
+(iv) OTHER PRINTED LINES THAT SAY THE PURCHASE NEEDS NO ACCOUNT, OR IS BOUGHT FROM A DRAFT OR WITHOUT SAVING, FOR THE
+CHAIR'S RULING, NONE BUILT:
+  1. `src/copy/en.js` `dossierExport.ladder.oneTime.description`, "Pay {price} once and download this dossier now. No
+     account needed." (the ladder's one-time option; the chair named it): unreachable while the switch is off (only the
+     control opens the ladder). No change.
+  2. `src/copy/en.js` `pricing.singleDossier.description`, "One-time payment. We’ll generate, export, and email you a full
+     PDF. No account needed." (the chair named it): printed by nothing. No change.
+  3. `src/components/BuyThisDossier.jsx`, the anonymous caption "One-time, no account needed.": inside the hidden control,
+     unreachable while the switch is off. No change.
+  4. `src/copy/en.js` `hero.capUnlock.sideDoor`, "or keep this one: buy the dossier for $2.99 ↓" (a capped visitor bought
+     the draft below): no printer found on the merged tree (the key is read nowhere). No change.
+  5. `src/copy/en.js` pricing moments `anon_cap_hit.body` ("... Keep any dossier’s PDF for $2.99.") and
+     `first_pdf_export.body` ("Save this settlement and keep its PDF for $2.99, yours to re-download. ..."): shown only by
+     the cartographer card, unmounted since (24). The second is true as it reads. No change.
+  6. Reachable and, by this seat's reading, still true for an account holder, listed only so that the chair can rule:
+     "Keep any dossier’s PDF for $2.99, yours to re-download" (the landing's free tier, `en.js` lines about 583 and 675),
+     "Sign in (free) to reach ... and save your drafts. Keep any dossier’s PDF for $2.99." (`hero.anonCap.unlockTpl`,
+     `en.js` about 136) and "Forge any size, from thorpe to metropolis, and save your work. Keep any dossier’s PDF for
+     {dossierPrice}." (`en.js` about 726). None says no account or a draft; each is bought, now, from a saved page. No change.
+
+Pictures, old (`144c0e30`) beside new: `pictures/64-draft-signed-out-1440-old-new.webp`, `-390-` (the line "Buy this
+dossier / At launch" gone), `pictures/64-draft-free-*` (a free maker with room to save: the control already drew nothing
+beside the save; unchanged), `pictures/64-saved-read-free-*` (read mode: "Export dossier" stands), `pictures/64-pricing-one-time-*`.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -460,6 +516,9 @@ the Library; the route entry stays) and `tests/components/aboutSplit.test.jsx` (
 23. (63) `tests/components/aboutSplit.test.jsx`: old "the Practical Guide links the DM Screen ..." (`/screen` among the
    Guide's links), new "... links no hidden DM Screen ..." (not among them, the links' presence anchored). Cause: (63).
 
+24. (64) the test moves, each listed in UNIT (64) (ii): switch mocks added to seven files, and three SWITCH OFF cases
+   added. No assertion's meaning changed.
+
 ## TO FIX AFTERWARDS
 
 1. Red on the base `eafdbfab` and on this lane alike (12): `tests/components/createFirstScreen.guards.test.jsx`, the
@@ -535,8 +594,8 @@ the Library; the route entry stays) and `tests/components/aboutSplit.test.jsx` (
 3. DONE: every unit of the table above that reads BUILT, KEPT or DONE. (34) and (35) are LINK REACH 1's: never build
    them here.
 4. (56) IS STRUCK (the chair, 11:18 UTC): build nothing of it; the sign-in pop-up and its pages are guarded again. NEXT:
-   (60) to (63) of the chair's 11:18 UTC message are BUILT and pushed. Nothing further ordered: say so in one line to the
-   chair and wait; a NINTH merge, when its sha comes, is merged plainly. WHAT FOLLOWS IS STRUCK HISTORY: by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') THE EIGHTH MERGE is merged
+   (60) to (64) and (60a) are BUILT and pushed. (64)'s two Pricing lines and its list (iv) wait on the chair's reading.
+   Nothing further ordered: say so in one line to the chair and wait; a NINTH merge, when its sha comes, is merged plainly. WHAT FOLLOWS IS STRUCK HISTORY: by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') THE EIGHTH MERGE is merged
    (`bb888d6c2`); a NINTH merge, when the chair sends its sha, is merged the same way. NOW (56), THE SIGN-IN FAMILY
    IN THE HOUSE LOOK, a ruled exception, not the fast track, read whole by the chair before it joins: the sign-in pop-up
    (`src/components/auth/AuthPanel.jsx`, `authUI.jsx`; opened by `/signin`, `/register`, `/reset-password` and every

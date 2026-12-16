@@ -73,8 +73,10 @@ export const pricingPage = {
     bundle: {
       name: 'The settlement bundle',
       lead: '{price} buys one settlement’s dossier as a PDF.',
-      body: 'No account is needed. With an account, you can download it again while the settlement stays in your Library, on any plan.',
-      where: 'You buy it from the settlement’s dossier.',
+      // RULED by the twenty-first chair at 11:32 UTC on 2026-12-16 (CURES LOOK B 3, unit (64)): "Buy this dossier" is hidden for
+      // release, so a visitor without an account can no longer buy; the bundle is bought from a saved settlement's page.
+      body: 'You can download it again while the settlement stays in your Library, on any plan.',
+      where: 'You buy it from a saved settlement’s page, with “Export dossier”.',
       cta: 'Forge a settlement',
     },
     packs: {
