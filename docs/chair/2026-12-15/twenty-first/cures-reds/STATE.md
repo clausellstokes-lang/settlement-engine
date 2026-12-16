@@ -398,6 +398,10 @@ the surface's among them are the ones to cure. FIRST, this lane's own: `tests/co
   - `tests/scripts/implementationPackets.test.js` (21 tests | 1 failed)
   - `tests/store/personRenameHeldForms.test.js` (20 tests | 1 failed)
 
+
+THE RED CASES BY NAME (the same partial run; file > describe > case, as the runner names them; a long name is cut by no one):
+
+
 ## UNIT 7: THE SECOND MERGE'S OWN LIST. BUILT (nothing to change) (CURES REDS 2)
 
 - THE HERO'S SECOND BUTTON: no test or browser case pins it (every spec and test searched by its names); `homeLanding`
