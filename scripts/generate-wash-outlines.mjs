@@ -95,7 +95,7 @@ export const SETTINGS = Object.freeze({
     // BAR (the dark image ends at the band's foot and is drawn as its own bottom slice, never stretched); the two ends
     // wander in bands of `ends` px inside the corner slices, from the card's edge outward (always under fault (1)'s turn:
     // the dark is nowhere wider than the paper); `room` px more between the bar's foot and what follows it
-    // (src/styles/siteWash.css, section 6). The phone reads right as it stands: none of it there.
+    // (src/styles/siteWash.css, section 6). At a phone the same (CURES LOOK 1, unit (9), X-8 point 6 (9)).
     darkFoot: Object.freeze({ above: 9, below: 23, ends: 32, room: 10, noise: 'strip', seed: 'dossier:dark-foot' }),
     cells: Object.freeze({ desk: [2, 2], phone: [1, 2] }) }),
   // THE BOX'S OUTLINE (FIRST SCREEN 4, unit 5; T-34 point 2 (c) and point 5 (g); T-36 point 2): the bookmarks' box beside the
@@ -257,7 +257,10 @@ export function outline(name) {
   // one whole period of the noise, and the bar's head is not moved)
   const deskBox0 = own?.cells ? boxOf(p, p.dl, p.dr, own.cells.desk, own.top) : null;
   const deskBox = deskBox0 && foot ? { ...deskBox0, pt: deskBox0.t - foot.above, h: deskBox0.h - foot.above } : deskBox0;
-  const phoneBox = own?.cells ? boxOf(pp, own.reach, own.reach, own.cells.phone, own.top) : null;
+  // AT A PHONE TOO (CURES LOOK 1, unit (9); the twenty-first chair's X-8 point 6 (9)): the made draft's dark bar takes the edge it
+  // has at the desk, by the same recipe: the wandering foot, its paper's sides begun at the foot band's top, and the turn
+  const phoneBox0 = own?.cells ? boxOf(pp, own.reach, own.reach, own.cells.phone, own.top) : null;
+  const phoneBox = phoneBox0 && foot ? { ...phoneBox0, pt: phoneBox0.t - foot.above, h: phoneBox0.h - foot.above } : phoneBox0;
   const desk = `url("data:image/svg+xml,${encodeURIComponent(svg(p, flood, deskBox))}")`;
   const phone = `url("data:image/svg+xml,${encodeURIComponent(svg(pp, flood, phoneBox))}")`;
   // the sheet's top band, dark (ONE SHEET, ONE OUTLINE): the same outline and noise, its top slice alone
@@ -281,7 +284,7 @@ export function outline(name) {
     + `${sel} {\n  --wash-dl: ${p.dl}px; --wash-dr: ${p.dr}px; --wash-dt: ${p.dt}px; --wash-db: ${p.db}px;\n`
     + `  ${prop}: ${desk};${own?.paper ? `\n  ${ring(p.dl, p.dr, p.db, top(p, deskBox), own.top ? p.dt : null, foot)}` : ''}${darkOf(p, deskBox, true)}${boxes}\n}\n`
     + `@media (max-width: 600px) {\n  ${sel} { ${own?.paper ? `--wash-dl: ${own.reach}px; --wash-dr: ${own.reach}px; ` : ''}--wash-dt: ${pp.dt}px; --wash-db: ${pp.db}px;\n`
-    + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''}${own?.paper ? `\n    ${ring(own.reach, own.reach, pp.db, top(pp, phoneBox), own.top ? pp.dt : null)}` : ''}${darkOf(pp, phoneBox).replace('\n  ', '\n    ')} }\n`
+    + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''}${own?.paper ? `\n    ${ring(own.reach, own.reach, pp.db, top(pp, phoneBox), own.top ? pp.dt : null, foot)}` : ''}${darkOf(pp, phoneBox, true).replace('\n  ', '\n    ')} }\n`
     + `}\n`;
   return { name, params: p, phone: pp, desk, phoneMask: phone, css };
 }
