@@ -1,4 +1,4 @@
-STRICT B 1 <the build accepted by the chair; row 39 put back and pushed> | lane `lane/strict-b-2026-12-16`, made at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (THE THIRD MERGE, the tip of `lane/fifth-join-2026-12-13`).
+STRICT B 1 <the held rows built as the chair ruled them at 05:35 UTC; pushed> | lane `lane/strict-b-2026-12-16`, made at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (THE THIRD MERGE, the tip of `lane/fifth-join-2026-12-13`).
 
 # STRICT B 1: STATE
 
@@ -80,6 +80,52 @@ Row 39 returns to "Import settlements from the Gallery" in both lists (`pricing.
 with it: `tests/components/sellingDoors.test.jsx` (the unmarked line) and `tests/copy/landingClaimsParity.test.js`
 (the plans' list). The held rows stay held; the reds go TO FIX AFTERWARDS.
 
+## UNIT 5: THE HELD ROWS, RULED BY THE CHAIR'S MESSAGE OF 05:35 UTC ON 2026-12-16 (built 05:36Z to 05:50Z)
+
+BUILT AS THE TABLE'S DRAFT: rows 2, 9, 24, 78, 85, 86, 88, 92, 94 (gone), 102, 103, 112, 113, 119, 120, 122, 139
+(gone), 140, 147, 149, 151, 153, 155, 162, 164, 169, 170, 174, 175, 176, 177, 181, 183 (gone), 184, 185 (gone), 186,
+188, 189, 192, 195, 199, 200, 205. BUILT AS THE CHAIR WORDED THEM: 107, 173, 190, 204. GONE BY THE RULING: row 7 (the
+AI line, whole; its key `pricing.antiAi` with it). KEPT AS THEY STAND: the 26 rows the message names. NOT BUILT HERE:
+rows 5, 20 (the owner's); 18, 22, 34, 40, 41 (STRICT C 1's); 178, 209 to 217 (STRICT J 1's).
+
+CHOICES MADE (N-96 (b)), each the cheaper honest reading:
+- Row 24: `pricing.tiers.cartographer.priceSub` is also printed by the teaser on Create, so the plan table prints its
+  own `band4.period` ("a month") for a monthly plan; the shared key is untouched.
+- Row 9 and row 162 differ, and both once read `purchase.failureMessage`: the dialog keeps that key ("Checkout could
+  not start. Try again."), the page reads its own `band1.checkoutFailed` ("Checkout could not start.").
+- Row 140: the pack's size is not typed: "{credits}-credit pack" is filled from the starter pack (`getActivePacks`),
+  the pack the dollar figures' anchor uses.
+- Row 107: its figures stay where the line took them from today, typed in the line ("5", "2"); `FAST_AI_COSTS.narrative`
+  is 2 and the task menu's narration 5.
+- Row 2: `seo.js` is eager, and the first paint is over its budget on the base, so the description's Realm-open form,
+  which no draft named, was written to match and shorter: "Plans and prices: forge and save settlements free;
+  Cartographer, the Realm and AI tasks are paid." Both forms together: 207 characters before, 198 after.
+- Row 192: the Library is reached by a link to `/settlements` (the after-purchase page's caller, `AppViews.jsx`, is
+  not this unit's and passes no Library handler); a visitor gets "Forge a settlement", the page's existing handler.
+- Row 186: the page prints no error's raw text in any state; `verification.error` is kept in the page's state, unread.
+- Row 199: the download's error prints the ruled line whatever the cause (the cause goes to the console as before).
+
+EAGER BYTES: `src/copy/en.js` 116,105 to 115,605; `src/lib/seo.js` 18,804 to 18,796. Both fall.
+
+THE PINS MOVED WITH THEIR STRINGS (old, new):
+| Test | Old | New |
+|---|---|---|
+| `tests/copy/copy.test.js` | `pricing.antiAi` exists, over 40 characters, says "simulated"; `purchase.packsHeading` contains "Narrative Credit Packs" | `pricing.antiAi` absent, anchored on `pageTitle` (as `hero.antiAi`); "Credit packs" exactly |
+| `tests/copy/landingClaimsParity.test.js` | /Each task still costs its credits/ | /each task still costs its credits/ (the sentence now runs on) |
+| `tests/components/buttonLaunchSkin.test.jsx` | the pack button's own text is the price | "Buy for" and the price |
+| `tests/components/founderPurchasePathAbsent.test.jsx` | the page contains the charter's "not for sale" note | the page contains the charter's lead, which says "given by invitation" (asserted) |
+| `tests/components/launchLock.pricing.test.jsx` | a pack's name "25 credits, $4.99, Available at launch"; /^25 credits/; the consent /automatic credit reloads/; the upsell /upgrade to/ | "Buy 25 credits for $4.99, Available at launch"; /^Buy 25 credits/; /automatic reloads/; /subscribe to/ |
+| `tests/components/purchaseModal.test.jsx` | the consent and the upsell, as above | as above |
+| `tests/components/lockedPriceSlots.census.test.js` | `creditPacks.perEach` "{price}/ea" | "{price}" |
+| `tests/ui/checkoutTitleContract.test.jsx` | "This dossier could not be verified" | "This purchase could not be confirmed" |
+| `tests/ui/pricingPageBands.test.jsx` | the starter-rate sentence with its per-credit label; the charter's cap note | the estimate sentence with the starter pack's size; the charter's lead |
+| `tests/components/sellingDoors.test.jsx` | the FAQ's cancel answer, its anchor "then removed."; the two descriptions | the ruled answer, its anchor "then are removed."; the two new descriptions |
+| `tests/lint/appVoice.register.json` | 21 rows, one the dialog's consent ("we'll") | 20 rows: that line is cured (the register shrinks) |
+
+GATES: the 218 test files that name a changed file: every case red only where it is red on the base (the same 22);
+the app-voice walker green; the negative-assertion walker names the same 25 offenders as on the base; lint of the
+changed sources: no error.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - The readings of unit 1: `PurchaseModal.jsx` tabled whole as this surface's, though `/pricing` opens no dialog; the
@@ -108,6 +154,6 @@ EM-D0c in `BottomSheet.jsx`), which stops `npm run check` on the base.
 1. Read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the seating message in `seats/`, the unit's file and START-STRICT-PASS
    on the record, and the chair's entries after X-9 that name STRICT B.
 2. `git fetch origin lane/strict-b-2026-12-16`; the tip holds the build. `npm ci`.
-3. WHAT IS LEFT is the chair's: each HELD row's ruling. Build a held row only on the ruling of that line by name, its
+3. WHAT IS LEFT is the chair's: the held rows are ruled and built (unit 5); rows 5 and 20 wait for the owner. Build a held row only on the ruling of that line by name, its
    pins moved in the same commit (grep the tests for the old string), the gates as in unit 2, pushed by
    `git push origin HEAD:refs/heads/lane/strict-b-2026-12-16`, one line to the chair.

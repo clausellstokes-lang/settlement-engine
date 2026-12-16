@@ -126,7 +126,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     const surveyor = Object.values(pricingPage.band2.surveyor).join(' | ');
     expect(tierByName('Surveyor').body).toBe('AI tasks, paid by the credit, with Cartographer. Bring your own key.');
     expect(surveyor).toMatch(/with Cartographer/);
-    expect(surveyor).toMatch(/Each task still costs its credits/);
+    expect(surveyor).toMatch(/each task still costs its credits/);
     expect(surveyor).toMatch(/Bring your own key/);
     expect(has('src/domain/worldPulse/warDeployment.js'), 'war layer module missing').toBe(true);
     expect(has('tests/domain/warResolveLeadership.test.js'), 'war-resolution suite missing').toBe(true);

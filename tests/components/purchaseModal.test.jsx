@@ -53,7 +53,7 @@ describe('PurchaseModal', () => {
     mocks.storeState.auth.user = { id: 'u1' };
     try {
       render(<PurchaseModal onClose={() => {}} />);
-      const cb = screen.getByRole('checkbox', { name: /save my card for automatic credit reloads/i });
+      const cb = screen.getByRole('checkbox', { name: /save my card for automatic reloads/i });
       expect(cb).toBeTruthy();
       expect(cb.checked).toBe(false);
     } finally {
@@ -81,7 +81,7 @@ describe('PurchaseModal', () => {
     test('HYDRATING: the premium upsell is blocked, under its own label', () => {
       mocks.storeState.auth.loading = true;
       render(<PurchaseModal onClose={() => {}} />);
-      const upsell = screen.getByRole('button', { name: /upgrade to/i });
+      const upsell = screen.getByRole('button', { name: /subscribe to/i });
       expect(upsell.disabled, 'a tier-unknown buyer can still start a second subscription').toBe(true);
       expect(screen.queryByText(/Redirecting/i)).toBeNull();
     });
@@ -100,11 +100,11 @@ describe('PurchaseModal', () => {
     test('NON-VACUITY: auth.loading is the ONLY difference between blocked and live', () => {
       mocks.storeState.auth.loading = true;
       const { unmount } = render(<PurchaseModal onClose={() => {}} />);
-      expect(screen.getByRole('button', { name: /upgrade to/i }).disabled).toBe(true);
+      expect(screen.getByRole('button', { name: /subscribe to/i }).disabled).toBe(true);
       unmount();
       mocks.storeState.auth.loading = false;
       render(<PurchaseModal onClose={() => {}} />);
-      expect(screen.getByRole('button', { name: /upgrade to/i }).disabled).toBe(false);
+      expect(screen.getByRole('button', { name: /subscribe to/i }).disabled).toBe(false);
     });
   });
 });

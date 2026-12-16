@@ -134,7 +134,7 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
   // sentence the Realm's door used to withhold, in every state of the doors, so the answer is one text everywhere and
   // CLOSED_FAQ_SENTENCES holds none (its mechanism kept for the next sentence that says a closed thing runs).
   const FILLED = (s) => s.replace('{freeSaves}', String(FREE_SAVE_LIMIT)).replace('{retentionMonths}', String(RETENTION_MONTHS));
-  const TODAY = FILLED('When a subscription ends, every save is frozen, and you can reactivate up to {freeSaves} of them. The rest can be exported for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.');
+  const TODAY = FILLED('Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are removed. A settlement whose PDF you bought is kept.');
   const Q = 'What happens to my settlements if I cancel?';
   const answerOf = (q) => [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent === q)?.querySelector('p');
   /** Every other answer, as the copy fills it: the cure touches none of them. */
@@ -155,7 +155,7 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
     render(<PricingFaq />);
     expect(answerOf(Q).textContent).toBe(TODAY);
     // A sentence naming the living simulation that came back into this answer with the Realm closed reds here.
-    expectAbsentWithAnchor(answerOf(Q).textContent, 'living simulation', 'then removed.', 'the FAQ answer, Realm closed');
+    expectAbsentWithAnchor(answerOf(Q).textContent, 'living simulation', 'then are removed.', 'the FAQ answer, Realm closed');
     expect(marks()).toEqual([]);
     othersRead();
   });
@@ -293,12 +293,12 @@ describe("row 39 — the price page's search description (seo.js)", () => {
   test('door closed: the clause that sells the Realm is withheld', async () => {
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Forge and save settlements free, or unlock AI narration.');
+    expect(VIEW_DESCRIPTIONS.pricing).toBe("Plans and prices: forge and save settlements free; Cartographer and the Surveyor's AI tasks are paid.");
   });
   test('door opened by the double: the description as it read', async () => {
     H.open = [DOOR.REALM];
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Forge and save settlements free, or unlock the Realm, AI narration, and cross-settlement simulation.');
+    expect(VIEW_DESCRIPTIONS.pricing).toBe('Plans and prices: forge and save settlements free; Cartographer, the Realm and AI tasks are paid.');
   });
 });

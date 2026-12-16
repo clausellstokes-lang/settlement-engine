@@ -384,3 +384,10 @@ KEPT, each with its reason:
 - 13 caption "Plans": a table's own name for a screen reader, not a second line on the screen.
 HELD DRAFTS: the pen's word marks on rows 2, 74, 78, 120, 147, 149, 153, 169, 173, 177, 190, 192, 205 are carried
 to the chair's ruling of those rows, unbuilt.
+
+## PART SIX: THE HELD ROWS RULED (the chair's message of 05:35 UTC on 2026-12-16)
+
+The rulings stand in that message; STATE's unit 5 records what was built. In short: 43 drafts built as they stand
+(of them rows 94, 139, 183, 185 by going); rows 107, 173, 190, 204 built in the chair's words; row 7 gone whole; 26
+rows kept as they stand (row 74 among them, its draft refused); rows 5 and 20 the owner's; rows 18, 22, 34, 40, 41
+ruled to STRICT C 1, and rows 178, 209 to 217 to STRICT J 1.

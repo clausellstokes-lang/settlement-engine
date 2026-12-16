@@ -14,10 +14,10 @@
  * pricing.* keys where the old cards already own them. Numbers: config only.
  */
 
-import { getActiveAiCosts, getTierDisplayName, TIERS } from '../../config/pricing.js';
+import { getActiveAiCosts, getActivePacks, getTierDisplayName, TIERS } from '../../config/pricing.js';
 import { resolveLiveStandardCost } from '../../config/livePricing.js';
 import {
-  getCreditAnchor, approxDollarsForCredits, SURVEYOR_SURFACE, } from '../../config/pricingDisplay.js';
+  approxDollarsForCredits, SURVEYOR_SURFACE, } from '../../config/pricingDisplay.js';
 import { ENTITLEMENT_LADDER, RETENTION_MONTHS } from '../../config/entitlementLadder.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { FOUNDER_SEAT_CAP } from '../../lib/founderSeats.js';
@@ -166,7 +166,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
                 <td key={tier.key}>
                   <PlanTagline tierKey={tier.key} audienceLine={audienceLine} simulationVariant={simulationVariant} />
                   <span className="pr-price">{label}</span>
-                  {sub && <> <span className="pr-per">{sub}</span></>}
+                  {sub && <> <span className="pr-per">{tier.billing === 'monthly' ? tp('band4.period') : sub}</span></>}
                 </td>
               );
             })}
@@ -239,7 +239,6 @@ export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _
       <h3 id="founder-charter-name">{tp('band2.charter.name')}</h3>
       <div className="sg-prose">
         <p>{tp('band2.charter.lead', { seats })}</p>
-        <p>{tp('band2.charter.capNote', { seats })}</p>
         <p>
           {typeof founderSeatsRemaining === 'number'
             ? tp('band2.charter.chairsHeld', { held: seats - founderSeatsRemaining, seats })
@@ -276,7 +275,8 @@ export function SurveyorBand({ livePricing = null }) {
 // SURVEYOR_SURFACE.taskCosts (PROVISIONAL, owner-queued) + the active narrative schedule; the ≈$
 // derives from the starter-pack anchor. A ruled table.
 export function TaskMenu({ livePricing = null }) {
-  const anchor = getCreditAnchor();
+  // The pack whose price per credit the dollar figures use (`approxDollarsForCredits`): the starter pack.
+  const starterPack = Object.values(getActivePacks()).find((p) => p.tier === 'starter') || Object.values(getActivePacks())[0];
   const narrativeCosts = Object.fromEntries(
     Object.keys(getActiveAiCosts()).map((feature) => [
       feature,
@@ -326,8 +326,7 @@ export function TaskMenu({ livePricing = null }) {
         </table>
       </div>
       <div className="sg-prose pr-after">
-        {anchor && <p>{tp('band3.taskMenu.anchor', { perCredit: anchor.perCreditLabel })}</p>}
-        <p>{tp('band3.taskMenu.estimate')}</p>
+        {starterPack && <p>{tp('band3.taskMenu.estimate', { credits: starterPack.credits })}</p>}
       </div>
       <h3 className="pr-h3-gap">{tp('band3.taskMenu.workedHeading')}</h3>
       <div className="sg-prose">

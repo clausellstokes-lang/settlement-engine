@@ -60,7 +60,7 @@ vi.mock('../../src/store/index.js', () => {
 
 import PricingPage from '../../src/components/PricingPage.jsx';
 import {
-  getActiveAiCosts, SINGLE_DOSSIER, TIERS,
+  getActiveAiCosts, getActivePacks, SINGLE_DOSSIER, TIERS,
 } from '../../src/config/pricing.js';
 import {
   getCreditAnchor, approxDollarsForCredits, getFounderBreakEvenMonths,
@@ -95,13 +95,14 @@ describe('PricingPage — the five-band drift contract', () => {
     }
   });
 
-  it('the anchor sentence carries the starter pack per-credit label', () => {
+  // The starter-rate sentence went (the strict pass, unit B, row 139): the packs' table states the price per credit.
+  // The estimate's line now names the pack its dollar figures use, the one the anchor is (row 140).
+  it('the estimate sentence names the starter pack the dollar figures use', () => {
     const { container } = renderPage();
     const anchor = getCreditAnchor();
     expect(anchor).toBeTruthy();
-    expect(container.textContent).toContain(
-      tp('band3.taskMenu.anchor', { perCredit: anchor.perCreditLabel }),
-    );
+    const starter = Object.values(getActivePacks()).find((p) => p.key === anchor.packKey);
+    expect(container.textContent).toContain(tp('band3.taskMenu.estimate', { credits: starter.credits }));
   });
 
   // ⛔ THE CHARTER ARITHMETIC IS GONE (ODQ §118). It priced a chair — "$99 is
@@ -115,7 +116,7 @@ describe('PricingPage — the five-band drift contract', () => {
     const text = container.textContent;
     const months = getFounderBreakEvenMonths();
     expect(months).toBe(Math.ceil(TIERS.founder.priceCents / TIERS.cartographer.priceCents));
-    expect(text).toContain(tp('band2.charter.capNote', { seats: 30 }));
+    expect(text).toContain(tp('band2.charter.lead', { seats: 30 }));
     // ⛔ EACH FACT ONCE, INSIDE THE BAND. It stated the cap three times and the
     // invitation twice within five rendered lines, the counter's unavailable-count
     // fallback being a verbatim repeat of the lead's second clause. Scoped to the
@@ -125,7 +126,7 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(charter, 'the charter band did not render').toBeTruthy();
     expect(charter.textContent.match(/30 chairs/g) || [], 'the chair cap is stated more than once in the band').toHaveLength(1);
     expect(charter.textContent.match(/by invitation/g) || [], 'the invitation is stated more than once in the band').toHaveLength(1);
-    // anchored: the line above asserts this same rendered text CONTAINS the charter's cap note, so the page is proven rendered
+    // anchored: the line above asserts this same rendered text CONTAINS the charter's lead, so the page is proven rendered
     expect(text).not.toContain(`$${TIERS.founder.priceCents / 100}`);
     // The failure policy renders verbatim (the verified-refund promise).
     expect(text).toContain(tp('band3.taskMenu.failurePolicy'));

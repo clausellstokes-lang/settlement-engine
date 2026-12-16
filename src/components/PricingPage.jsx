@@ -168,7 +168,7 @@ export default function PricingPage({ onNavigate }) {
       // P11 — keep the raw Stripe/network text out of the UI (console only);
       // surface a domain-language message the reader can act on (P10).
       console.error('Checkout failed:', e);
-      setCheckoutError(t('purchase.failureMessage'));
+      setCheckoutError(tp('band1.checkoutFailed'));
       setLoading(null);
     }
   }
@@ -181,7 +181,7 @@ export default function PricingPage({ onNavigate }) {
       await startCustomerPortal();
     } catch (e) {
       console.error('Billing portal failed:', e);
-      setCheckoutError(t('purchase.failureMessage'));
+      setCheckoutError(tp('band1.checkoutFailed'));
       setLoading(null);
     }
   }
@@ -272,8 +272,6 @@ export default function PricingPage({ onNavigate }) {
           <p className="sg-deck">{pageSubtitle}<UnderDevelopmentMark doors={DOOR.REALM} /></p>
         </header>
 
-        {/* The "simulates, not generates" claim: the page's lead, in the reading serif. */}
-        <div className="sg-prose sg-block pr-lead"><p>{t('pricing.antiAi')}</p></div>
 
         {checkoutError && (
           // One state, one way onward: the failure in the notice, its retry beneath (P10).

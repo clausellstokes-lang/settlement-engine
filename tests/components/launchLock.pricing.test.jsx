@@ -120,7 +120,7 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     const packs = Object.values(getActivePacks());
     expect(packs.length, 'no active packs: the scan broke').toBeGreaterThan(0);
     for (const pack of packs) {
-      const name = `${t('pricing.creditPacks.pack', { credits: pack.credits })}, ${pack.price}, ${AVAILABLE_AT_LAUNCH}`;
+      const name = `Buy ${t('pricing.creditPacks.pack', { credits: pack.credits })} for ${pack.price}, ${AVAILABLE_AT_LAUNCH}`;
       const tile = screen.getByRole('button', { name });
       expect(tile.disabled, `pack ${pack.key} can still be bought before launch`).toBe(true);
       expect(within(tile).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
@@ -138,7 +138,7 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     // above is a fact about the manage CTA, not about a pill that never renders.
     const firstPack = Object.values(getActivePacks())[0];
     const tile = screen.getByRole('button', {
-      name: new RegExp(`^${escapeRe(t('pricing.creditPacks.pack', { credits: firstPack.credits }))}`),
+      name: new RegExp(`^Buy ${escapeRe(t('pricing.creditPacks.pack', { credits: firstPack.credits }))}`),
     });
     expect(within(tile).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
   });
@@ -243,7 +243,7 @@ describe('launch lock: PurchaseModal', () => {
 
   test('the auto-reload consent checkbox is disabled with the pill beside it', () => {
     render(<PurchaseModal onClose={() => {}} />);
-    const checkbox = screen.getByRole('checkbox', { name: /save my card for automatic credit reloads/i });
+    const checkbox = screen.getByRole('checkbox', { name: /save my card for automatic reloads/i });
     expect(checkbox.disabled, 'a card can still be saved for reloads before launch').toBe(true);
     expect(checkbox.checked).toBe(false);
     const label = checkbox.closest('label');
@@ -253,7 +253,7 @@ describe('launch lock: PurchaseModal', () => {
 
   test('the upgrade-to-Cartographer upsell is disabled and wears the pill', () => {
     render(<PurchaseModal onClose={() => {}} />);
-    const upsell = screen.getByRole('button', { name: /upgrade to/i });
+    const upsell = screen.getByRole('button', { name: /subscribe to/i });
     expect(upsell.disabled, 'a subscription can still be started from the modal before launch').toBe(true);
     expect(within(upsell).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
     fireEvent.click(upsell);

@@ -123,11 +123,10 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     expectAbsentWithAnchor(Object.keys(en.hero), 'antiAi', 'title', 'en.hero copy block');
   });
 
-  it('exposes pricing.antiAi positioning line', () => {
-    const line = t('pricing.antiAi');
-    expect(typeof line).toBe('string');
-    expect(line.length).toBeGreaterThan(40);
-    expect(line.toLowerCase()).toContain('simulated');
+  // The plans' page's AI line went whole (the strict pass, unit B, row 7, ruled by the chair at 05:35 UTC on
+  // 2026-12-16): its claim that every AI task only proposes is untrue of the narration. The key went with it.
+  it('carries no pricing.antiAi key (the plans page prints no AI line until the owner words one)', () => {
+    expectAbsentWithAnchor(Object.keys(en.pricing), 'antiAi', 'pageTitle', 'en.pricing copy block');
   });
 
   it('exposes footer.antiAi positioning line', () => {
@@ -212,7 +211,7 @@ describe('Tier 7.14 migration coverage', () => {
 
   it('exposes all purchase modal strings', () => {
     expect(t('purchase.title')).toBe('Buy credits');
-    expect(t('purchase.packsHeading')).toContain('Narrative Credit Packs');
+    expect(t('purchase.packsHeading')).toBe('Credit packs');
     expect(t('purchase.bestLabel')).toBe('Best value');
     expect(t('purchase.valueLabel')).toBe('Most popular');
   });
