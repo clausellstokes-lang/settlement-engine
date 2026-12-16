@@ -432,6 +432,31 @@ random border? Also even in the comments the bookmark should still be there")
   count in "Jump to" (the chair's choice (c)). SEEN, NOT THIS UNIT'S: the box's lower right corner meets the sheet with a short
   straight edge (the box's own form).
 
+## (51) THE LIVING-WORLD FIGURE GOES (the chair's order of 07:14 UTC on 2026-12-16; the owner's words "Also remove the living
+world # from each gallery view and settlement view. It does nothing for actual users")
+
+BUILT. (a) the visitor page's bar: "Living world N" out of its facts, the terrain stays (`gallery/GalleryDetail.jsx`); (b) the listing
+card's marks line: out, "Curated" and "Unlisted" stay, no line where neither stands (`gallery/GalleryListCard.jsx`); (c) the
+campaigns tab's row: its badge out, world age and the count of settlements stay (`gallery/GalleryCampaigns.jsx`); the old card,
+mounted by no page, loses its badge too (`gallery/GalleryCard.jsx`, kept: two test files import it). (d) THE CHAIR'S CHOICE: the
+collection "The Most Alive Worlds" out of `src/lib/galleryHubs.js`, its sort "Most alive" out of the sort list (`src/lib/gallery.js`,
+the list alone), its entry out of `public/sitemap.xml`; its address keeps its route (`src/lib/routes.js` unchanged) and reaches the
+hub page's own unknown-collection notice ("That gallery collection does not exist."). (e) GONE: `gallery/AlivenessBadge.jsx`
+(mounted nowhere now), and the four test files' mocks of it. KEPT: the figure's computing and storing (`src/lib/galleryAliveness.js`,
+`src/lib/gallery.js`'s reads and writes, the share panel untouched); no call and no read changes.
+PINS, old beside new: `tests/ui/galleryVisitorGuarantee.test.jsx` the bar "toContain Living world 61" became "not.toContain Living
+world", and a NEW case "(51) no Gallery view and no visitor's page prints Living world" (the page signed out and in; and every file
+under components/gallery and the Gallery's page, by its source); `tests/design/galleryListingForm.test.jsx` (6) "Curated · Living world
+62" became "Curated"; `tests/components/gallery/galleryCampaignsTab.test.jsx` the card's anatomy "aliveness" (the badge's label) became
+its absence; `tests/components/gallery/galleryHubPage.test.jsx` the mesh's 14 links (15 less self) became 13, its "The Most Alive
+Worlds" became absent, and "the most-alive hub locks the most_alive sort" became "the old most-alive address reaches the unknown
+collection's notice and asks for no listing"; `tests/lib/galleryHubs.test.js` "+ the two boolean hubs (15)" became "+ the one, at-war
+(14)", the hub's sort pin out, and "/gallery/most-alive is a HUB" became "a hub address that names no hub"; `tests/build/sitemap.test.js`
+15 hubs became 14; `tests/design/galleryHubForm.test.jsx` 14 links became 13. The four mocks of the deleted badge removed
+(`launchLock.upsells`, `galleryDetailRestore`, `partyLinkView`, `terrainReaderRouting`): nothing to mock.
+CHOICES MADE, FOR STRIKING: 37. the old unmounted card keeps its file without the badge (deleting it would delete two test files);
+38. the old address keeps its route so it reaches the unknown-collection notice rather than a missing settlement.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE

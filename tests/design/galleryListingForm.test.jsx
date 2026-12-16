@@ -87,7 +87,7 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
   it('(6) under the prose, the marks, the tags and "Readers say", each parted by " · ", in the quiet ink at 14 px', () => {
     const { container } = card(FULL);
     const lines = [...container.querySelectorAll('.gx-desc ~ p.gx-line')].map((p) => p.textContent);
-    expect(lines).toEqual(['Curated · Living world 62', 'council · trade', 'Readers say \u201CWell made\u201D']);
+    expect(lines).toEqual(['Curated', 'council · trade', 'Readers say \u201CWell made\u201D']); // RE-AIMED (51), the owner's word of 2026-12-16: was 'Curated · Living world 62'
     expect(rules(PAGE, '.sg .gx-line')).toMatch(/font-size: 14px/);
     expect(rules(PAGE, '.sg .gx-line')).toMatch(/color: var\(--oc-ink-secondary\)/);
   });

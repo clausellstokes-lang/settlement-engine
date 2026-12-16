@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { t } from '../../copy/index.js';
 import { TIER_LABELS } from '../new/design.js';
-import { clampAliveness } from '../../lib/galleryAliveness.js';
 import { REACTION_VOCAB } from '../../data/galleryReactionVocab.js';
 import { formatNumber, human, populationLabel, shareGalleryDossier, TERRAIN_LABELS, voteCountLabel } from './galleryUtils.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
@@ -154,7 +153,6 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
     item.primaryResource,
     ...(item.tags || []),
   ].filter(Boolean).slice(0, 5);
-  const aliveness = clampAliveness(item.aliveness);
   const said = readersSay(item.reactions);
   return (
     <li className="gx-card">
@@ -175,12 +173,12 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
         {item.description && (
           <div className="sf-rich gx-desc" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
         )}
-        {(item.curated || item.unlisted || aliveness !== null) && (
+        {/* the marks: "Curated" and "Unlisted"; the living world's figure is not printed (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51)) */}
+        {(item.curated || item.unlisted) && (
           <p className="gx-line">
             {[
               item.curated ? <span key="c">Curated</span> : null,
               item.unlisted ? <span key="u">Unlisted</span> : null,
-              aliveness !== null ? <span key="a" aria-label={`Aliveness ${aliveness} out of 100`}>Living world {aliveness}</span> : null,
             ].filter(Boolean).map((mark, i) => <span key={i}>{i > 0 ? SEP : ''}{mark}</span>)}
           </p>
         )}

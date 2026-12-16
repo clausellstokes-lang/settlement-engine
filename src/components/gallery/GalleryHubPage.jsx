@@ -3,7 +3,7 @@
  *
  * One component serves all 15 hubs (src/lib/galleryHubs.js): a crawlable
  * landing page listing the public dossiers matching one high-value facet —
- * terrain kinds, tiers, at-war, most-alive. The listing is the ordinary
+ * terrain kinds, tiers, at-war. The listing is the ordinary
  * list_gallery_dossiers query with the hub's filters/sort LOCKED (curated
  * dossiers included — a hub is a browse surface, not the community feed).
  *

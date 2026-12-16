@@ -154,10 +154,10 @@ describe('each control the ruling moves or renames', () => {
     expect(c.container.querySelector('img')).toBeNull();
   });
 
-  test('the bar carries the living world\'s figure, and at its right end the day it was shared and the count of views', async () => {
+  test('the bar carries no living world\'s figure (51), and at its right end the day it was shared and the count of views', async () => {
     const c = await page(SIGNED_OUT);
     const bar = c.container.querySelector('[data-dark-bar]');
-    expect(bar.textContent).toContain('Living world 61');
+    expect(bar.textContent).not.toContain('Living world'); // RE-AIMED (51), the owner's word of 2026-12-16: was toContain('Living world 61')
     const end = [...bar.querySelectorAll('.lk-db__end > span:not(.lk-db__dot)')].map((s) => s.textContent);
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views beside the day, in the same letters
     expect(end).toEqual(['shared Mar 4, 2026', '4.3k views']);
@@ -275,6 +275,21 @@ describe('each control the ruling moves or renames', () => {
     expect(readers.querySelector('.gv-readers__line').textContent).toBe('No picks yet.');
     expect(within(sheet).queryByRole('button', { name: /^React: / })).toBeNull();
     expect(within(readers).getByRole('button', { name: 'Sign in to add yours' })).toBeTruthy();
+  });
+
+  test('(51) no Gallery view and no visitor\'s page prints "Living world"', async () => {
+    for (const auth of [SIGNED_OUT, SIGNED_IN]) {
+      const c = await page(auth);
+      expect(c.container.textContent).not.toMatch(/Living world/i);
+      expect(c.container.querySelector('[aria-label^="Aliveness"]')).toBeNull();
+      cleanup();
+    }
+    // every view the Gallery draws, by its source: no file under components/gallery, nor the Gallery's page, prints the words
+    const { readdirSync, readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const dir = join(process.cwd(), 'src/components/gallery');
+    const files = [...readdirSync(dir).filter((f) => /\.jsx?$/.test(f)).map((f) => join(dir, f)), join(process.cwd(), 'src/components/GalleryPage.jsx')];
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/Living world|AlivenessBadge/);
   });
 
   test('signed in, the comments offer one line to write on and "Post comment"', async () => {

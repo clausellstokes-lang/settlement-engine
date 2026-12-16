@@ -9,7 +9,6 @@ import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { clampAliveness } from '../../lib/galleryAliveness.js';
 import { settlementCardImage } from '../../domain/display/tierStockImage.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import InkMark from '../primitives/InkMark.jsx';
@@ -155,12 +154,12 @@ export default function GalleryDetail({
   }
 
   // THE BAR'S VISITOR FACTS (X-5 point 2 (b), point 3): what the card over the dossier printed of the listing, now on the dark bar:
-  // the listing's title, the terrain, the living world's figure, and at its right end the day it was shared and the count of views. THE ONE terrain read
+  // the listing's title, the terrain, and at its right end the day it was shared and the count of views. THE ONE terrain read
   // (domain/resolveTerrain.js), as the card's line read it.
-  const living = clampAliveness(dossier.aliveness);
   const barVisit = {
     name: dossier.name || dossier.settlement?.name || t('gallery.untitled'),
-    facts: [resolveSettlementTerrain(dossier.settlement), living === null ? null : `Living world ${living}`].filter(Boolean),
+    // the living world's figure is not printed (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51))
+    facts: [resolveSettlementTerrain(dossier.settlement)].filter(Boolean),
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views stands beside the day it was shared, in its letters:
     // the count the lower sheet printed, from the same field, in the same words.
     end: [dossier.publishedAt ? `shared ${formatDate(dossier.publishedAt)}` : null, `${formatNumber(dossier.viewCount)} views`].filter(Boolean),
