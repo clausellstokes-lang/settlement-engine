@@ -154,6 +154,21 @@ PICTURES, `/compendium/custom`, the fourth merge before and the same with this c
 `kicker-38c-before-390.jpg`, `kicker-38c-after-1440.jpg`, `kicker-38c-after-390.jpg` beside this file. RUN: the 13 unit files
 that name the page header, 11 passed; the two red are red on the base (`phoneChromeFloor.census`, `aboutManifesto`).
 
+### UNIT (39), THE CRISIS AND RUMORS TABS TAKE THE SIGN (the chair's order of 05:02 UTC)
+
+`src/styles/a11y.css`, this seat's section: `:not(.is-crisis):not(.is-launch)` taken off `.lk-tabs__sub.lk-tabs__tab--act` in
+all five places it stood (the transition, the hover's ink, the hover's stroke and underline, the focus's ink, the focus's
+stroke and underline), and nothing else. No pin asserted the old exclusion (no test reads `a11y.css` for it; the five unit
+files that name `is-crisis` or `is-launch` ran: 58 passed, 4 red in `tests/ui/lookChromeIndexTabs.test.jsx`, red on this
+lane's tip without the change). MEASURED at 1,440 on a made draft that carries a Crisis tab (the third forged): at rest
+`rgb(226,90,79)`, no stroke, no underline; under the pointer the ink `rgb(27,20,8)`, a 0.375 px stroke, an underline, as on
+Overview (Overview chosen: its own ink kept, the stroke and the underline). ON THIS LANE the Crisis tab still stands on the
+dark bar's ground (the owner's orders that draw it as its siblings are on `lane/cures-look-2026-12-16`, not yet merged
+here), so under the pointer the dark ink stands on that dark ground; where it is drawn as its siblings the sign reads as on
+any tab. No picture kept: this lane's would show the ground that is going. FOR THE CHAIR: a LAUNCH sub-tab (`is-launch`)
+still keeps its launch ground on every tree read (`lane/cures-look-2026-12-16` at `d854a3c7c` among them), so the sign now
+puts the paper's dark ink on that ground under the pointer.
+
 ### CHOICES MADE, FOR STRIKING
 
 1. Inline colour outweighed by `!important` on the hover and focus lines alone (the rest state untouched).
@@ -206,10 +221,13 @@ that name the page header, 11 passed; the two red are red on the base (`phoneChr
 24. (38)(c) The kicker takes the body's ink, not a deeper gold: the site's other kickers already wear it.
 25. (38)(b) Not rebuilt in this lane: the fourth merge already holds it (unit (12)); measured there instead.
 
+26. (39) Removed in all five rules exactly as ordered, the launch exclusion with it, though the launch tab keeps a ground.
+
 ### TO FIX AFTERWARDS
 
 - `tests/components/createFormFrame.test.jsx`: one case timed out at 20 s inside a batch of thirty files; alone, 33 of 33
   pass on this tip.
+- A launch sub-tab (`is-launch`) keeps its launch ground; since (39) the sign's dark ink lands on it under the pointer.
 - `tests/ui/homeLanding.test.jsx` (1) and `tests/ui/lookSiteHome.test.jsx` (1): red on the lane before (38), not this lane's.
 - Red on the base and still red, not this lane's: `tests/components/arrowHeader.test.jsx` (1),
   `tests/components/phoneChromeFloor.census.test.js` (3), `tests/components/primitives/editorHalo.test.jsx` (2), run by name
