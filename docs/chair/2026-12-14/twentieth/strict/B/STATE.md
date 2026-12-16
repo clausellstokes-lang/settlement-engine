@@ -56,7 +56,12 @@ THE PINS MOVED WITH THEIR STRINGS, old beside new, for the one signing:
 GATES: `npm run check` stops on the base itself at `validate:packets` (DA-A4 and EM-D0c, the same two on `eafdbfab`), so
 its later steps were run by name: below. The named tests (19 files, 180 cases) green; every test that names a changed file (205 files) run on the build
 and on the base: the build's reds are exactly the base's 22 (below), none its own; `appVoice.walker` green, its
-register unchanged; `npm run check:tail` before the push, below.
+register unchanged. `npm run check` stopped on the base's packets (above); its later steps by name: `npm run
+build` exit 0; `npm run verify:dist` exit 1 with EXACTLY the base's reds (the same failing cases on a build of
+`eafdbfab`); `npm run test:ratchet` (a whole-suite run) stopped by the container's 30-minute limit for a background
+run and not restarted (COMMON point 5: whole-directory runs are the joiner's). THE FIRST PAINT, base beside build:
+raw 1,312,043 equal; gzip 412,705 to 412,685; Brotli 345,574 to 345,614. Every file of the entry's closure is byte
+for byte the base's once hashed names are masked: the moves are the names of lazy chunks whose content changed.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -69,10 +74,13 @@ register unchanged; `npm run check:tail` before the push, below.
 ## FOR THE OWNER'S SIGNING
 
 - Rows 5 and 20 (his lines, drafted). Every HELD row's draft (the chair's ruling, row by row).
+- THE FIRST PAINT's Brotli, 345,574 to 345,614 (+40), gzip 412,705 to 412,685 (-20), raw equal; cause: renamed lazy
+  chunks' names in the entry, no content (above); both over the base's budgets already (`vendorPdfLazy`).
 
 ## TO FIX AFTERWARDS (reds not this unit's; each red identically on the base `eafdbfab`)
 
-`tests/components/doorSites.walker.test.js` (two files of `src/lib/` not in a table), `arrowHeader`,
+`verify:dist`'s build reds (`vendorPdfLazy` first-paint budgets, `tableClerkLazy`, `washOutlines`, and the rest of its
+list, the same on the base); `tests/components/doorSites.walker.test.js` (two files of `src/lib/` not in a table), `arrowHeader`,
 `lookPanelsFoldMarks`, `lookPanelsPageHead`, `sectionRerollBoundary`, `washWrapper`, `copy/voiceMechanics`,
 `design/deepCraftKillList` (four ceilings), `joins/crisisTripleSync`, `lint/negativeAssertionAnchor.walker` (the same
 25 offenders on both trees), `lint/rawButtonBaseline`, `lint/sovereigntyLightingContract.walker`; `validate:packets` (DA-A4 in `VersionsTab.jsx`,
