@@ -6,8 +6,16 @@ Seat: STRICT E 1, seated 2026-12-16 by the twenty-first chair (session_019yED1Q8
 `ad15975d3bc18c940e1a0872cb3d8ed0f070b5d4`); sha256 of the start file matched.
 
 ## Done
-1. TABLE.md (this folder): measured on the running page at 1,440 and 390; 151 lines; second pen read and answered
-   (part 5).
+1. TABLE.md (this folder): measured on the running page at 1,440 and 390; second pen read and answered (part 5).
+   Pushed at 39992294ea6f585d166e5451dec6baf9186b7668 and sent to the chair.
+2. THE BUILD: every REWRITTEN and GONE row of TABLE.md built (153 rows: 49 kept, 99 rewritten, 3 gone, 2 another's),
+   in `src/components/CompendiumPanel.jsx`, `src/components/compendium/{CatalogTabs,CatalogHubs,RegistryHubs,
+   CompendiumDashboard,CompendiumGlobalSearch,CompendiumRoll}.jsx`, `src/lib/seoCompendium.js`,
+   `src/domain/compendium/searchIndex.js` (the result categories only) and `src/styles/compendiumPage.css` (one rule:
+   the fields' visible labels, `.cx-field-label`, display and margin only; no size, no ink). Two rows drafted and not
+   built, each in the table: 74 ("pop." is the site's word) and 77 (a guard pins its keys).
+   The 63 test files that pin the Compendium and the app-voice walker: every red is one of the six base reds, their
+   messages identical to the base's.
 
 ## Reds on the base, before any change of mine (TO FIX AFTERWARDS, not mine)
 Of the 63 test files that pin the Compendium (and the app-voice walker), six were red on the base:
@@ -24,12 +32,31 @@ pinned total). `tests/lint/appVoice.walker.test.js` green on the base.
 
 ## SIGNED BY THE SEAT (N-96)
 - The forms behind the shut door listed and not built (the cheaper honest reading).
+- Pins moved with their strings, each in the same commit (old beside new in the diff): `compendiumGlobalSearch`
+  (the field's label, the empty line), `compendiumSearchWords` (the box is read by its visible label; placeholder now
+  empty), `compendiumTierEntryAnchor`, `compendiumTierWord`, `compendiumSearchDrift` (category "Tier" to "Size"),
+  `doorsGuideRegistryHubs` (the living world's lead), `compendiumMapCalamity` ("k-factor" to "rebuild cap"),
+  `seoCompendium` (entry title "<term>: ...", the category in brackets), `catalogTabsRestore` (the empty line),
+  `compendiumHubs`, `compendiumHubNavigation`, `compendiumPanel.smoke`, `compendiumInstitutionSearch`,
+  `compendiumLivingCompletions` and `compendiumGrammar` (headings, notes, labels, "Back to the Compendium").
+- Search pins whose results moved because the words moved (`compendiumGrammar`): Economy "surplus" (the note no
+  longer says it: 3 classes to 2); Operations "undo" (every row now says whether it can be undone: 3 rows to 78) and
+  "reversible: 17" re-aimed to "can be undone: 17"; Living world "axes" to "strains" (the nine pressures), "lit in: 19"
+  to "runs in: 21" (the 19 lit lines and the 2 dormant ones), "dormant: 2" to "no preset: 2"; Calamity "k-factor" to
+  "rebuild cap" (the same three bands); the link followed from "Momentum" is the preset's name, not its key.
 
 ## FOR THE OWNER'S SIGNING
-(none yet)
+- `tests/ui/compendiumGrammar.test.jsx`, the Size and region page's words pinned by length and sha256: old 2,149
+  characters, `d750cfe16df5491f3837a409defd3310238e1afc50c5ffedf7f8ed7baf27badf`; new 2,160,
+  `6ced15a7e51f947d23632f734331a7d1f3d6d69d9296fd58f3a609c4909d1ca4` (rows 73, 75, 76, 79, 80).
 
 ## Optional follow-ups (named, not built)
 - A section page's search that finds nothing shows nothing (row 44): a line there would be new behaviour.
+
+## For the chair, added at the build
+- Row 77 drafted, not built (the guard `compendiumMonsterThreat` pins the three keys in the note).
+- Row 152: the global search's "Exports & Imports" result keeps its word (its id is an address).
+- Row 153: the Guide's link "My Custom Content" (unit of the Guide; door shut).
 
 ## RESUME PLAN (for a successor on another account)
 1. `git fetch origin lane/strict-e-2026-12-16` and stand at its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the

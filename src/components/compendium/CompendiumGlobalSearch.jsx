@@ -112,15 +112,18 @@ export default function CompendiumGlobalSearch({ onSelect }) {
   // In the site grammar (the accepted sample's rule B): the field under the page's head, its clear
   // control inside it, and the drop list a ruled list on the paper under it. Behaviour as before.
   return (
+    <>
+    {/* Its label stands above it and stays while the reader types (T-49 point 3 (g)). */}
+    <span id="cx-global-search-label" className="sg-label cx-field-label">Search the Compendium</span>
     <div ref={ref} className="cx-hubsearch cx-field">
       <input
+        id="cx-global-search"
+        aria-labelledby="cx-global-search-label"
         className="cx-search"
         value={query}
         onChange={(e) => { setQuery(e.target.value); setActive(0); setOpen(true); }}
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
-        placeholder="Search the whole Compendium"
-        aria-label="Search the whole Compendium"
         role="combobox"
         aria-expanded={showDropdown}
         aria-controls="compendium-search-results"
@@ -155,12 +158,13 @@ export default function CompendiumGlobalSearch({ onSelect }) {
       {showEmpty && (
         <div className="cx-drop cx-drop--none">
           <span>
-            No matches for &ldquo;{q}&rdquo;. Try a tier, archetype, institution, neighbour, route, or stress name.
+            No entry matches &ldquo;{q}&rdquo;. Try the name of a size, institution, archetype, trade route, or stress.
           </span>
           {/* Recovery CTA at the point of failure, not just the X up in the input. */}
           <IconButton glyph="×" label="Clear search" tone="ghost" size="sm" onClick={() => { setQuery(''); setActive(0); setOpen(false); }} />
         </div>
       )}
     </div>
+    </>
   );
 }

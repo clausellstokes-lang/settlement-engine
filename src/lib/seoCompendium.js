@@ -49,12 +49,12 @@ export function compendiumEntryHead(entry) {
   // engine's own descriptor keywords ride the prerendered body summary, not the
   // meta description, so a snippet never reads as a keyword list.
   const lead = category
-    ? `${term}, a ${category.toLowerCase()} in the ${COMPENDIUM_SET_NAME}.`
+    ? `${term} (${category}) in the ${COMPENDIUM_SET_NAME}.`
     : `${term} in the ${COMPENDIUM_SET_NAME}.`;
-  const description = `${lead} Every entry renders from the deterministic engine's own registries, so the reference cannot drift from what the simulator does.`;
+  const description = `${lead} Each entry is read from the lists SettlementForge itself uses, so it always matches what SettlementForge does.`;
 
   return {
-    title: `${term} · ${COMPENDIUM_SET_NAME}`,
+    title: `${term}: ${COMPENDIUM_SET_NAME}`,
     description,
     canonical,
     ogType: 'article',
@@ -119,29 +119,29 @@ export function clearCompendiumEntryMeta() {
 // compendium's own route description, so no new copy is written for it.
 /** @type {Readonly<Record<string, { title: string, desc: string }>>} keyed by tab id. */
 export const COMPENDIUM_SECTION_META = Object.freeze({
-  tiers:        { title: 'Settlement tiers & trade routes: SettlementForge Compendium',
-                  desc: 'Reference for thorp through metropolis tiers, trade route effects (road / crossroads / port / river / mountain pass / isolated), and monster threat levels in SettlementForge.' },
-  economy:      { title: 'Economy reference: SettlementForge Compendium',
-                  desc: 'Prosperity, priority bands, trade, supply chains, coherence. The simulator\'s economic model, documented.' },
-  power:        { title: 'Kinds of power: SettlementForge Compendium',
-                  desc: 'Forty-plus settlement archetypes (Merchant Republic, Mage Theocracy, Frontier Outpost, Crusader Synthesis) keyed to slider + threat conditions.' },
-  arcane:       { title: 'Magic & religion reference: SettlementForge Compendium',
-                  desc: 'How magic and religious institutions interact in the simulator: heresy suppression, arcane economy, theocratic governance, sacred goods trade.' },
-  living:       { title: 'Living World reference: SettlementForge Compendium',
-                  desc: 'The systems that wake once a campaign advances: the causal substrate, pressures, the world pulse, the war layer, and the living pantheon. Opt-in, off by default.' },
-  stress:       { title: 'Stress conditions: SettlementForge Compendium',
-                  desc: 'Famine, siege, plague, political fracture, monster pressure: how each stress shifts institutions, powers, and supply chains.' },
-  neighbour:    { title: 'Neighbour System reference: SettlementForge Compendium',
-                  desc: 'Trade partner, ally, patron, client, rival, cold war, hostile. How linked settlements modify each other\'s economy, military, and criminal presence.' },
-  institutions: { title: 'Institutional catalog: SettlementForge Compendium',
-                  desc: 'Every institution the simulator can generate, the conditions that select it, what it implies for the settlement, and how it interacts with others.' },
-  operations:   { title: 'The operation registry: SettlementForge Compendium',
-                  desc: 'Every operation the engine can perform, with its class (canon / macro / mechanical), scope, the receipt it leaves, and whether it can be undone.' },
-  calamity:     { title: 'Calamity reference: SettlementForge Compendium',
-                  desc: 'The one unified calamity mechanic, its cosmetic terrain flavours, and its severity bands. Honest by design: a flood and a fire differ in the telling, not the maths.' },
+  tiers:        { title: 'Size and region: SettlementForge Compendium',
+                  desc: 'Every settlement size from Thorpe to Metropolis, and what the trade route, the monster threat, and the terrain do to a settlement.' },
+  economy:      { title: 'Economy: SettlementForge Compendium',
+                  desc: 'Prosperity, priority bands, supply chains, food, and trade: how a settlement\'s economy works.' },
+  power:        { title: 'Powers: SettlementForge Compendium',
+                  desc: 'Every archetype a settlement\'s powers can take, such as Merchant Republic and Mage Theocracy, what brings each about, and how power changes hands.' },
+  arcane:       { title: 'Magic and religion: SettlementForge Compendium',
+                  desc: 'How magic and religion shape a settlement: the deity axes, magic\'s level and legality, heresy, theocracy, and cultures.' },
+  living:       { title: 'Living world: SettlementForge Compendium',
+                  desc: 'The systems that run a campaign\'s region over the years: its measures, pressures, endgame systems, and presets. Each is off until a campaign\'s preset switches it on.' },
+  stress:       { title: 'Stress and stability: SettlementForge Compendium',
+                  desc: 'Famine, siege, plague, and every other stress, how they compound, and how to read a settlement\'s stability.' },
+  neighbour:    { title: 'Neighbors: SettlementForge Compendium',
+                  desc: 'Trade partner, ally, patron, client, rival, cold war, hostile: how linked settlements shape each other\'s economy, military, and crime.' },
+  institutions: { title: 'Institutions: SettlementForge Compendium',
+                  desc: 'Every institution a settlement can hold, what selects it, what it brings, and how it ties to the others.' },
+  operations:   { title: 'Operations: SettlementForge Compendium',
+                  desc: 'Every change that can be made to your settlements, campaigns, and account, with its class (canon, macro, mechanical), its scope, its receipt, and whether it can be undone.' },
+  calamity:     { title: 'Calamity: SettlementForge Compendium',
+                  desc: 'The Great Calamity, its kinds by terrain, and its severity bands. A flood and a fire differ in the telling, not the effects.' },
   az:           { title: 'A–Z index: SettlementForge Compendium',
-                  desc: 'Every named Compendium entry in one alphabetical index: archetypes, operations, systems, and more, each a stable deep-link.' },
-  custom:       { title: 'My Custom Content: SettlementForge Compendium',
+                  desc: 'Every Compendium entry in one alphabetical index, each a link to its page.' },
+  custom:       { title: 'Custom content: SettlementForge Compendium',
                   desc: VIEW_DESCRIPTIONS.compendium },
 });
 

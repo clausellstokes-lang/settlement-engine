@@ -24,7 +24,7 @@ import { DOOR } from '../../src/lib/underDevelopment.js';
 
 const M = 'Under development';
 const RUNS = 'A settlement is forged; the living world then runs its region for years.';
-const REST = ' These systems wake once a campaign advances. Each is opt-in and off by default. A non-campaign save stays byte-identical.';
+const REST = " These systems start once a campaign advances, and each is off until a campaign's preset switches it on. The living world never changes a settlement outside a campaign.";
 const lead = (c) => [...c.querySelectorAll('p')].find((p) => p.textContent.startsWith(RUNS));
 const marks = (c) => [...c.querySelectorAll('[data-under-development-mark]')];
 

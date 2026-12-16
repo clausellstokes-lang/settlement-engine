@@ -16,16 +16,16 @@ the catalogue lines where the reader would meet the machinery's words, for the c
 
 | | lines |
 |---|---|
-| Lines in the table (part 1) | 151 |
-| KEPT | 46 |
-| REWRITTEN | 101 |
+| Lines in the table (part 1) | 153 |
+| KEPT | 49 |
+| REWRITTEN | 99 |
 | GONE | 3 |
 | HELD | 0 |
-| ANOTHER'S (printed by a file not mine) | 1 (row 72) |
+| ANOTHER'S (printed by a file not mine) | 2 (rows 72, 153) |
 | UNREACHABLE (behind the shut door, part 4) | listed by file, not built |
 
 The app's own words on the surface (part 1's lines, each counted once, a line printed per row counted once, the heads
-included): 1258 before, 1196 after.
+included): 1264 before, 1215 after.
 
 The kinds: L label, A action, S state, E error with its remedy, P promise, R one reason beside a request, NONE.
 The verdict's reason cites T-48 point 3 (a) "(a)", T-49 point 3 "3x" and point 4 "4x", the strict file's C 7 "C7" and
@@ -125,10 +125,10 @@ C 8 "C8", and the reader's row by its test (W5, W7, R3, ...).
 | # | Where | Kind | As it stands | Verdict | As it will stand | Reason |
 |---|---|---|---|---|---|---|
 | 73 | note | L | Tier determines the maximum institution count, population band, and available institution categories. | REWRITTEN | A settlement's size sets its population range, the most institutions it can hold, and which kinds of institution it can have. | 4b "tier" to "size"; C8 the verb |
-| 74 | each size's population | L | <n>–<m> pop. | REWRITTEN | <n>–<m> people | C8: the word over its abbreviation |
+| 74 | each size's population | L | <n>–<m> pop. | KEPT | <n>–<m> pop. | C8 "the same word everywhere": the Gallery and a settlement's page print "pop."; "people" here alone would make two words for one thing |
 | 75 | h2 | L | Trade Route Access | REWRITTEN | Trade routes | 3c; C7 "Access" |
 | 76 | h2 | L | Monster Threat | REWRITTEN | Monster threat | 3c |
-| 77 | note | L | The regional threat, set when a settlement is forged. It has three arms (heartland, frontier, plagued). | REWRITTEN | Set for the region when a settlement is forged. | C7: the three are listed under it; "plagued" is the maker's key, printed nowhere else |
+| 77 | note | L | The regional threat, set when a settlement is forged. It has three arms (heartland, frontier, plagued). | KEPT | (same) | drafted "Set for the region when a settlement is forged." (C7, 3e: the keys are the maker's); NOT BUILT: `tests/ui/compendiumMonsterThreat.test.jsx` guards that this note names the three keys of Create's control, and a guard is never weakened (kept stop 6). To the chair |
 | 78 | h2 | L | Terrain | KEPT | Terrain | tested |
 | 79 | note | L | Terrain steers which resources are nearby, how far a settlement leans on imported food, and which calamity flavour it draws. | REWRITTEN | Terrain shapes which resources lie near, how much food a settlement must import, and which kind of calamity it draws. | 4h "flavour"; C8 |
 | 80 | each terrain's name | L | riverside, coastal, mountain, hills, forest, plains, desert | REWRITTEN | Riverside, Coastal, Mountain, Hills, Forest, Plains, Desert | W7: the frame printed the key; one way of capitals with the rows above |
@@ -223,7 +223,7 @@ C 8 "C8", and the reader's row by its test (W5, W7, R3, ...).
 | 130 | a system's presets | L | lit in: <preset keys> / dormant: lit by no preset | REWRITTEN | Runs in: <preset names> / Runs in no preset | 3e: the frame printed the presets' keys; C8 the note's verb "runs" |
 | 131 | h2 | L | The <7> simulation presets | REWRITTEN | The <7> presets | 3e "simulation" |
 | 132 | a preset's name mark | L | · default | KEPT | · default | tested |
-| 133 | a preset's line | L | intensity: <x> · autonomy: <y> · lights <n> / no endgame systems | REWRITTEN | Intensity <x> · autonomy <y> · <n> endgame systems / No endgame systems | 3c; 3e "lights" |
+| 133 | a preset's line | L | intensity: <x> · autonomy: <y> · lights <n> / no endgame systems | REWRITTEN | Intensity <x> · autonomy <y> · <n> endgame systems / Intensity <x> · autonomy <y> · no endgame systems | 3c; 3e "lights" |
 | 134 | h2 | L | Birth and death / NPC goals | KEPT | (same) | tested |
 | 135 | keys' control | A | Show keys | KEPT | Show keys | H9 |
 
@@ -258,6 +258,8 @@ C 8 "C8", and the reader's row by its test (W5, W7, R3, ...).
 | 149 | kicker | L | Compendium | KEPT | Compendium | tested |
 | 150 | h1 | L | My Custom Content | REWRITTEN | Custom content | row 31 |
 | 151 | the door's mark | S | Under development | KEPT | (same) | the door's own words |
+| 152 | drop list, the Economy result | L | Exports & Imports | KEPT | (same) | the global search's own entry (`searchIndex.js`); its id is an entry's address (`econ-exports-imports`), so it is not renamed to row 83's word here. To the chair |
+| 153 | the Guide's link to the custom content page (door shut: not drawn) | L | My Custom Content | ANOTHER'S | (unchanged here) | the Guide's (`HowToUse.jsx`); when its door opens it must print row 31's "Custom content" (T-49 3 (j)). To the chair |
 
 (Row 96 stands with the A–Z rows, where it belongs.)
 
@@ -303,11 +305,11 @@ leaves it unchanged), 2 (rows 58, 122: a preset switches a system on, as row 129
 account), 4 (row 47: the category in brackets), 6 and 7 (row 73), 8 (row 140: "chance" struck), 9 (row 64), 10 (row
 142), 11 (row 11), 12 (rows 36, 148: "Back to the Compendium"), 13 and 14 (row 84), 15 and 16 (row 106), 17 (row
 127), 18 (row 48), 19 (row 2), 20 (row 5), 21 (row 85), 23 (row 91), 24 (row 56), 25 and 26 (row 109), 27 (row 68),
-28 (row 116), 29 (row 133), 30 (row 54), 31 and 32 (row 60), 33 (row 146), 34 (row 99: the catalogue's stress names
+28 (row 116), 30 (row 54), 31 and 32 (row 60), 33 (row 146), 34 (row 99: the catalogue's stress names
 keep their capitals), 35 (row 141), 36 (row 46: one form of title), 37 (row 70), 39 (row 112).
 KEPT, each with its reason: 5 ("Thorpe"): the reader's word for the size is `SIZE_LABEL`'s "Thorpe", as Create, the
 Gallery and the Guide print it (P38); the catalogue's "thorp" is its key. 22 ("several settings"): an archetype's
 conditions name the size and the route as well as the sliders and the threat, so "sliders and the threat" would be
-narrower than the truth. 38 ("receipt"): the operations' keys print "receipt:" (H9), and the description names what the
+narrower than the truth. 29 (row 133): the second form stands mid-line, after "·", where sentence case gives a small letter. 38 ("receipt"): the operations' keys print "receipt:" (H9), and the description names what the
 keys show. 40 (the address `/compendium/neighbours`): an address is not a line; it is kept so old links stand, and
 listed for the chair as the one British spelling the surface still shows.
