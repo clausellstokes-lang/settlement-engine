@@ -70,9 +70,11 @@ describe('public gallery dossier — Chronicle tab', () => {
   test('player view surfaces the Chronicle with the projected entries', async () => {
     render(<PublicDossierView dossier={dossier()} showHeader={false} />);
 
-    // The Notes group exists for the public viewer (its only sub-tab is the
-    // Chronicle), while the owner-private tabs stay hidden.
-    fireEvent.click(await screen.findByText('Notes'));
+    // RE-AIMED (GALLERY VISITOR 1; the chair's order of 09:35 UTC on 2026-12-16): a shared page shows no "Notes"; its
+    // "Chronicle" stands in Notes' place while the chronicle has entries (was: click the "Notes" group, whose only sub-tab
+    // was the Chronicle). The owner-private tabs stay hidden.
+    fireEvent.click(await screen.findByText('Chronicle'));
+    expect(screen.queryByText('Notes')).toBeNull(); // anchored: the "Chronicle" tab is found and pressed on the line above
 
     // Entering the group auto-selects its first visible sub-tab → Chronicle.
     expect(await screen.findByText('A tremor damaged the granary.')).toBeTruthy();
@@ -98,7 +100,8 @@ describe('public gallery dossier — Chronicle tab', () => {
     // editable, unsavable Campaign Context box to whoever opened the link.
     render(<PublicDossierView dossier={{ ...dossier(), shareDm: true }} showHeader={false} />);
 
-    fireEvent.click(await screen.findByText('Notes'));
+    // RE-AIMED (09:35): was click 'Notes'
+    fireEvent.click(await screen.findByText('Chronicle'));
 
     // Asserted BEFORE the positive control: an ai_notes tab here does not merely
     // sit in the strip, it takes the Notes group's landing slot, so a Chronicle
@@ -111,10 +114,14 @@ describe('public gallery dossier — Chronicle tab', () => {
     expect(await screen.findByText('A tremor damaged the granary.')).toBeTruthy();
   });
 
-  test('an empty chronicle renders the tab with its empty state (no crash)', async () => {
+  // RE-AIMED (09:35): was 'an empty chronicle renders the tab with its empty state (no crash)', clicking "Notes" and finding
+  // "No chronicle yet": a visitor never sees a tab called Notes, nor an empty one.
+  test('an empty chronicle shows neither a "Chronicle" nor a "Notes" tab (no crash)', async () => {
     render(<PublicDossierView dossier={{ ...dossier(), chronicle: [] }} showHeader={false} />);
-    fireEvent.click(await screen.findByText('Notes'));
-    expect(await screen.findByText(/No chronicle yet/)).toBeTruthy();
+    expect(await screen.findByText('Summary')).toBeTruthy();
+    expect(screen.queryByText('Chronicle')).toBeNull(); // anchored: the tab strip is found ("Summary") on the line above
+    expect(screen.queryByText('Notes')).toBeNull(); // anchored: the tab strip is found ("Summary") above
+    expect(screen.queryByText(/No chronicle yet/)).toBeNull(); // anchored: the tab strip is found above
   });
 });
 

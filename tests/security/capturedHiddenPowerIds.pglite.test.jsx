@@ -193,7 +193,7 @@ describe('(d) two hidden powers captured in one tick', () => {
       expect(buildChronicleFeed({ worldLog: dossier.chronicle })).toBeTruthy();
       expect(collectChronicle(null, dossier.settlement, dossier.chronicle)).toBeTruthy();
       render(<PublicDossierView dossier={dossier} showHeader={false} />);
-      fireEvent.click(await screen.findByText('Notes'));
+      fireEvent.click(await screen.findByText('Chronicle'));
       fireEvent.click(await screen.findByText('World'));
       fireEvent.click((await screen.findAllByText('History'))[0]);
       expect((await screen.findAllByText(/The Capture of an unseen interest/, {}, { timeout: 20_000 })).length, 'the History tab prints both captures').toBeGreaterThan(0);

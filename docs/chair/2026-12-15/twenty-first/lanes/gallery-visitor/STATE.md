@@ -542,6 +542,20 @@ PINS: `tests/ui/galleryVisitorGuarantee.test.jsx` the right end 'shared Mar 4, 2
 "(09:32) one facts line ...". PICTURES: `pictures-facts/` (2, 1440 and 390).
 CHOICES MADE, FOR STRIKING: 49. the war's words take the line's sentence case and face ("Plagued", "Under occupation").
 
+## NO "NOTES" ON A SHARED PAGE (the chair's order of 09:35 UTC on 2026-12-16; its re-aim signed at 11:34 UTC)
+
+BUILT (`OutputContainer.jsx`): on a shared page (read only, no save: the Gallery's page and the private link's alike) the "Notes"
+tab is not shown; while the settlement's chronicle has entries, a main tab "Chronicle" stands in its place (before Community where
+Community shows), holding what the Chronicle shows; with no entries there is no such tab. The owner's own pages keep "Notes". Tab
+presence only. `TAB_GROUPS` is unchanged (the group is the page's own, as Community's).
+RED FIRST: `tests/ui/dossier.smoke.test.jsx` three new cases (no Notes and no Chronicle with no entries, signed in or not; Chronicle
+in Notes' place with entries; the owner keeps Notes): two red on `8df047d8`, green now.
+RE-AIMS, OLD BESIDE NEW: `tests/security/capturedHiddenPowerIds.pglite.test.jsx` line 196, the tab pressed 'Notes' became
+'Chronicle' (SIGNED at 11:34; that one word alone); `tests/components/publicChronicleTab.test.jsx`: "player view surfaces the
+Chronicle" and "a shareDm dossier keeps the notes tabs off" press 'Chronicle' (was 'Notes') and the first finds no 'Notes'; "an empty
+chronicle renders the tab with its empty state" became "an empty chronicle shows neither a Chronicle nor a Notes tab".
+GATES: those three files, 28 of 28.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
