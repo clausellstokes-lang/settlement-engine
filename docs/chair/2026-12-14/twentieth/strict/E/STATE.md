@@ -157,12 +157,16 @@ settlement", "Clear a neighbor", "Named travelers on the roads" (sources `src/st
 `scripts/generate-compendium-data.mjs` :121, and the files rows 186 to 192 name); the catalogue regenerated; the sitemap
 unchanged (no address moved). "a gallery-imported entry" kept, as ruled. PINS MOVED: `tests/ui/compendiumEntryCensus.base.json`,
 the three entries' names (old "Named travellers on the roads", "Import a gallery settlement", "Clear a neighbour"; new as
-above); no other pin read these lines; no ceiling moved. FLAGGED, NOT BUILT (not in the ruling): one more British
-spelling in the operations, "any neighbouring settlement" (the power's rename description in `operationRegistry.js`).
+above); no other pin read these lines; no ceiling moved. THE FLAG, RULED at 10:28 UTC and BUILT: the power's rename
+description, "any neighbouring settlement" to "any neighboring settlement" (`operationRegistry.js`); no pin read it.
 TESTS by name, 122 files (the catalogue's readers, the Surveyor's tests, the app-voice walker): every red is a base
 red; four files red on the lane's tip before this change and not mine, TO FIX AFTERWARDS:
 `tests/components/createFirstScreen.guards.test.jsx` (12), `tests/components/surveyorInterpretApplyPanel.test.jsx` (1,
 its reproducibility line), `tests/ui/createModeAsksBeforeDiscard.test.jsx` (1), `tests/ui/wizardBackOrigin.test.jsx` (1).
+
+### The chair's rulings of 10:28 UTC
+Part 7's build ACCEPTED at `e572cc43` for the ninth merge. Rows 169 and 170 STAY (each name one of a set). Row 174: part 8
+of the table first (old beside new, where each line prints, the pins), pushed alone; BUILD ONLY AFTER THE CHAIR RULES IT.
 
 ## RESUME PLAN (for a successor on another account; E 2's, current at each push)
 1. `git fetch origin lane/strict-e-2026-12-16` and stand at its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the
