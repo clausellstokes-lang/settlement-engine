@@ -23,13 +23,10 @@ import { chromeFontSize } from '../../design/proseScale.js';
  * @param {'lg'|'sm'} [props.size='lg']
  * @param {keyof JSX.IntrinsicElements} [props.as='h1']  heading element
  * @param {string} [props.id]                 id for the heading (aria-labelledby targets)
- * @param {boolean} [props.sheet=false]       on a sheet of the new look: the title sets no face, size, weight, ink or
- *                                            leading of its own, so the sheet's own heading rule sets it (Lora, as
- *                                            Pricing's and the Gallery's; CURES LOOK B 1, unit (34)). Off by default.
  */
 export default function PageHeader({
   eyebrow, title, subtitle, actions,
-  size = 'lg', as: Title = 'h1', id, sheet = false,
+  size = 'lg', as: Title = 'h1', id,
 }) {
   const mobile = useIsMobile();
   return (
@@ -47,7 +44,7 @@ export default function PageHeader({
             {eyebrow}
           </div>
         )}
-        <Title id={id} style={sheet ? { margin: 0 } : {
+        <Title id={id} style={{
           margin: 0, fontFamily: serif_,
           fontSize: size === 'lg' ? FS['28'] : FS['22'],
           fontWeight: 700, color: INK, lineHeight: 1.14,
