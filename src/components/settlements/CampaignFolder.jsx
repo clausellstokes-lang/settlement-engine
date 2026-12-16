@@ -276,7 +276,7 @@ export function CampaignFolder({
                     <ExportItem
                       Icon={BookOpen}
                       label="Player book"
-                      desc="safe to hand across the table"
+                      desc="for the players"
                       disabled={settlements.length === 0 || wbBusy}
                       onClick={(e) => { setExportOpen(false); handleWorldBook('player')(e); }} />
                   </LaunchGatedExport>

@@ -17,6 +17,7 @@
  * and decorative chips are plain spans (§3.8); <section aria-labelledby> + h2.
  */
 
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
@@ -124,12 +125,14 @@ const twoColGrid = (gap = 28) => ({ maxWidth: CONTENT_MAX, margin: `${SP.xl}px a
 // square marker on the closer on 2026-12-09; the four stops before it keep theirs.
 function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }} aria-hidden="true">
-      <div style={{
+    // The road's line, its dot and the stop's labels are hidden from speech; the door's mark is not (the strict pass,
+    // unit A, row D2: it is the one line of the stop that says the Realm is closed).
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div aria-hidden="true" style={{
         width: 1, height: 56,
         background: dark ? 'linear-gradient(rgba(244,234,208,0), rgba(244,234,208,0.55))' : BORDER,
       }} />
-      <div style={{
+      <div aria-hidden="true" style={{
         width: 11, height: 11, background: GOLD,
         border: dark ? '2px solid rgba(251,245,230,0.9)' : `2px solid ${CARD}`,
         ...(dark ? { borderRadius: radius.button } : null), // the road's points round, without their shadow (LOOK SITE 1 unit 4; the chair's ruling of 02:56 UTC on 2026-12-16)
@@ -137,7 +140,7 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
       }} />
       {/* The stop's label and its gold mark are words in spaced capitals, never pills (LOOK SITE 1, unit 4). */}
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
-        <span style={{
+        <span aria-hidden="true" style={{
           fontFamily: MONO, fontSize: FS['14'], letterSpacing: '0.12em', textTransform: 'uppercase',
           ...(dark
             ? { color: 'rgba(244,234,208,0.85)', background: 'transparent', border: '1px solid rgba(244,234,208,0.35)' }
@@ -147,7 +150,7 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
           {pill}
         </span>
         {goldPill && (
-          <span style={{
+          <span aria-hidden="true" style={{
             fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em',
             textTransform: 'uppercase', color: BODY, background: CARD,
             border: `1px solid ${BORDER}`, padding: '4px 12px',
@@ -314,6 +317,16 @@ function FoundingWorldsReserve({ testId }) {
 // The copy line's box: the column the heading stands in, the prose's own face.
 const COPY_LINE_STYLE = { ...proseStyle, maxWidth: 640, margin: '0 auto', textAlign: 'center' };
 
+/**
+ * A row's votes in the Gallery's own words and figure (gallery/galleryUtils.js voteCountLabel: no lower than 0,
+ * "1 vote" for one). Not imported: that module would bring the Gallery's culture tables into this chunk.
+ * @param {number | null | undefined} value the row's net votes
+ */
+function voteWords(value) {
+  const n = Math.max(0, Number(value) || 0);
+  return n === 1 ? tl('commons.voteOne') : tl('commons.votes', { n });
+}
+
 function GalleryCards({ onNavigate }) {
   const [tiles, setTiles] = useState(null); // null = the fetch has not settled yet
   useEffect(() => {
@@ -394,14 +407,15 @@ function GalleryCards({ onNavigate }) {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, padding: '7px 14px', minHeight: 52 }}>
             <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECONDARY_INK }}>
-              {tl('commons.votes', { n: tile.netVotes ?? 0 })}
+              {voteWords(tile.netVotes)}
             </span>
+            {/* The figure carries its label, as the sample's card prints it (the strict pass, unit A, row E6). */}
             <span style={{ marginLeft: 'auto', fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>
-              {tile.population ?? ''}
+              {tile.population == null ? '' : tl('brief.population', { n: Number(tile.population).toLocaleString('en-US') })}
             </span>
             {/* Real tile → a real route (§3.8): the gallery detail view. */}
             <Button variant="secondary" size="sm" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('gallery', { params: { slug: tile.slug } })}>
-              {tl('commons.open')}
+              {tl('commons.open', { name: tile.name })}
             </Button>
           </div>
         </div>

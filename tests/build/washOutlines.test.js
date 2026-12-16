@@ -111,8 +111,10 @@ describe('the dossier\'s paper is drawn at a fixed size', () => {
       // many rows shorter; its corners are kept from the image's first row (the outline's own head band, so the card's sides
       // come in from its own top under the dark), the core cut out from the first row; the noise's tile stays where it was)
       const top = p.dt + SETTINGS.dossier.top;
-      const desk = face === 'desk';
-      const pt = top - (desk ? SETTINGS.dossier.darkFoot.above : 0), cut = desk ? 0 : top;
+      // AT A PHONE TOO (CURES LOOK 1, unit (9); X-8 point 6 (9)): the phone's paper's sides begin at the foot band's top as
+      // the desk's do, and its core is cut out from the image's first row as the desk's is (RE-AIMED by CURES REDS 2: the
+      // generator's own recipe since the third merge).
+      const pt = top - SETTINGS.dossier.darkFoot.above, cut = 0;
       const x0 = l + 1, y0 = top, q = w - (l + 1) - (r + 1), pp = h - pt - (p.db + 1);
       expect(q).toBeGreaterThan(0);
       expect(pp).toBeGreaterThan(0);

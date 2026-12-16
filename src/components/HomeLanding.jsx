@@ -33,6 +33,7 @@
  * landing no longer forks on flag('landingV2') — see src/lib/flags.js.)
  */
 
+import '../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { lazy, Suspense, useEffect } from 'react';
 import Button from './primitives/Button.jsx';
 import { PARCH, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';

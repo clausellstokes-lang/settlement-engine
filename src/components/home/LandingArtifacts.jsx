@@ -34,6 +34,7 @@
 // (measured: the forge button's Hammer cost +324 B against a sub-100 B margin).
 // That rule still holds for anyone tempted to add one; the icons-off gate is
 // now the first reason not to, and this cost is the second.
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import { tx } from '../../copy/index.js';

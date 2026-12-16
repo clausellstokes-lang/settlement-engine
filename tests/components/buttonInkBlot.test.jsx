@@ -15,7 +15,6 @@ import { render, cleanup } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Button from '../../src/components/primitives/Button.jsx';
-import { GOLD, INK } from '../../src/components/theme.js';
 
 afterEach(() => cleanup());
 const one = (el) => render(el).container.firstElementChild;
@@ -25,7 +24,9 @@ const SEPIA = ['var(--oc-btn-blotsepia)', 'var(--oc-btn-blotsepiaink)'];
 
 describe('the inks (B2)', () => {
   const cases = [
-    ['primary, the main action: the gold it has', { variant: 'primary' }, [GOLD, INK]],
+    // the main action's ink by its token: the deeper gold on paper, today's gold re-pointed on a painting or the dark
+    // (CURES LOOK B 1, unit (18))
+    ['primary, the main action: the main gold by its token', { variant: 'primary' }, ['var(--oc-btn-blotgold)', 'var(--oc-btn-blotgoldink)']],
     ['secondary, an ordinary action: sepia', { variant: 'secondary' }, SEPIA],
     ['no variant named: secondary, sepia', {}, SEPIA],
     ['gold as an action: sepia', { variant: 'gold' }, SEPIA],

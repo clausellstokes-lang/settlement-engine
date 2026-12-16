@@ -607,7 +607,8 @@ const ROUTE_BASELINE = Object.freeze({
  */
 const RULINGS = Object.freeze({
   'src/components/primitives/Badge.jsx': { count: 2, why: 'the desktop size ladder; floored at the `SIZES[size]` read inside Badge' },
-  'src/components/primitives/Button.jsx': { count: 1, why: 'the desktop size ladder; floored at the `SIZES[size]` read inside Button' },
+  // 'src/components/primitives/Button.jsx' (count 1) deleted, its last ruling cured (CURES LOOK 2, unit (21)): the words' floor of the
+  // chair's (12) set every size of the shared Button at 14 px, so none reads below the floor and none is ruled.
   'src/components/primitives/FounderBadge.jsx': { count: 2, why: 'the desktop size ladder; floored at the `SIZES[size]` read inside FounderBadge' },
   // Lane 28's, and it surfaces here only in the composed tree: it is a CLASS ruling on a
   // chromeFontSize call, which the arm collected for the first time in the car above.

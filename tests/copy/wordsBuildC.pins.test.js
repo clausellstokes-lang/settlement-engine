@@ -62,7 +62,7 @@ export const ROWS = [
   ['RULED-7', 'D3', 'src/components/screen/DmScreen.jsx', 'the two faces of the table', 'title="DM Screen"'],
   ['RULED-7', 'D5', 'src/components/screen/DmScreen.jsx', 'Nothing on the table yet', '<Card title="No settlement open">'],
   ['RULED-7', 'D6', 'src/components/screen/DmScreen.jsx', 'to set the table: its dossier', "'Open a settlement from the Library.'"],
-  ['RULED-7', 'D7', 'src/components/screen/DmScreen.jsx', "'What the table sees' : 'At a glance'", 'Player-safe</Badge>'],
+  ['RULED-7', 'D7', 'src/components/screen/DmScreen.jsx', "'What the table sees' : 'At a glance'", 'Player view</Badge>'],
   ['RULED-7', 'V2', 'src/components/settlements/SaveQuotaMeter.jsx', 'and keep them across sessions', 'Save up to {FREE_SAVE_LIMIT} settlements with'],
   // V5's control left with the note it dismissed (the chair's N-136 point 2 (f)): no ruled line stands; the old one stays out.
   ['RULED-7', 'V5', 'src/components/settlements/SampleDashboard.jsx', 'Dismiss the library note', null],

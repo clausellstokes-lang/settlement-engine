@@ -39,6 +39,7 @@ import PrivacySettings from '../PrivacySettings.jsx';
 import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import Button from '../primitives/Button.jsx';
+import AccountModelPreferenceField from './AccountModelPreferenceField.jsx';
 import { captureSavedSettlementsHydration } from '../../store/savedSettlementsHydration.js';
 import {
   INK, BODY, BORDER, BORDER_STRONG, CARD, sans, SP, FS, swatch,
@@ -85,6 +86,9 @@ export default function AccountDataPrivacySection({
   onImport,
   canSave = false,
   maxSaves = 0,
+  modelPreference, setModelPreference,
+  profileError, profileSaving, profileSaved,
+  handleSaveProfilePreferences,
 }) {
   const customContentOpen = !doorClosed(DOOR.CUSTOM_CONTENT);
   const [exported, setExported] = useState(false);
@@ -405,6 +409,13 @@ export default function AccountDataPrivacySection({
   return (
     <Section title="Data and privacy">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl }}>
+
+        {/* The AI model preference (CURES LOOK 2, unit (31)): its own file, AccountModelPreferenceField.jsx. */}
+        {setModelPreference && (
+          <AccountModelPreferenceField modelPreference={modelPreference} setModelPreference={setModelPreference}
+            profileError={profileError} profileSaving={profileSaving} profileSaved={profileSaved}
+            handleSaveProfilePreferences={handleSaveProfilePreferences} />
+        )}
 
         {/* ── Import ────────────────────────────────────────────────────────
             Bring an export file back in. The file is treated as hostile: the

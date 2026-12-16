@@ -8,6 +8,7 @@
  * chunks — never eager (nothing here is statically imported by a first-paint module).
  */
 
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { t } from '../../copy/index.js';
 import { INK, BODY, MUTED, BORDER, CARD_ALT, GOLD, RED, GREEN, SLATE_DEEP, sans, serif_, SP, FS } from '../theme.js';
 import Badge from '../primitives/Badge.jsx';

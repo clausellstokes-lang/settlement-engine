@@ -26,6 +26,7 @@
  * Styling uses this tree's theme vocabulary only.
  */
 
+import '../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { useMemo, useCallback } from 'react';
 import { useStore } from '../store/index.js';
 import { useRoute } from '../hooks/useRoute.js';

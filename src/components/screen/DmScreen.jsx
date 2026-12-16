@@ -61,7 +61,7 @@ function DossierSummary({ view, audience }) {
   const npcs = Array.isArray(view.npcs) ? view.npcs.length : 0;
   return (
     <Card title="Dossier"
-      actions={audience === 'player' ? <Badge tone="info" size="sm">Player-safe</Badge> : null}>
+      actions={audience === 'player' ? <Badge tone="info" size="sm">Player view</Badge> : null}>
       <div style={{ fontFamily: serif_, fontSize: FS.xl, color: INK, marginBottom: SP.xs }}>{name}</div>
       <div style={{ display: 'flex', gap: SP.md, flexWrap: 'wrap', fontFamily: sans, fontSize: FS.sm, color: BODY }}>
         {tier && <span><strong style={{ color: GOLD_DEEP }}>{tier}</strong></span>}
@@ -71,7 +71,7 @@ function DossierSummary({ view, audience }) {
       </div>
       {audience === 'player' && (
         <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: `${SP.sm}px 0 0` }}>
-          Secrets, DM notes, and covert marks are hidden on this face. Show it to your table.
+          Secrets, DM notes and covert marks are hidden in Player view.
         </p>
       )}
     </Card>

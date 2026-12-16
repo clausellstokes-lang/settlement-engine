@@ -66,7 +66,6 @@ const DevFlagPanel   = lazy(() => import('./components/dev/DevFlagPanel.jsx'));
 const DevEmailBanner = lazy(() => import('./components/dev/DevEmailBanner.jsx'));
 // Active pricing-moment card — inline, not a modal. Renders when a moment fires;
 // cooldown enforced by the moments library so it can't hammer the user.
-const PricingMomentCard = lazy(() => import('./components/pricing/PricingMomentCard.jsx'));
 // Global floating feedback affordance (files a support ticket, tagged with the
 // active generation-id spine). Always mounted, self-gating on `visible`, so lazy
 // keeps its code + icons off the entry's first-paint closure.
@@ -752,6 +751,10 @@ export default function App() {
         <main id="main-content" ref={mainRef} tabIndex={-1} className="app-route-main" style={{
           flex: 1, outline: 'none',
           paddingTop: (view === 'home' || SIGNIN_ADDRESS_MODE[view]) ? `${isMobile ? SP.md : SP.lg}px` : `calc(${ARROW_HANG} + ${isMobile ? SP.md : SP.lg}px)`,
+          // THE PAGE'S HEADROOM (CURES LOOK B 1, unit (33); the owner's word of 2026-12-16): the room a settlement's page
+          // keeps above its dark bar, the same expression as the padding above, handed to the sheet so that a page laying
+          // its paper on a painting starts that paper as far below the header (styles/siteWash.css, this seat's section).
+          '--sf-page-room': `calc(${ARROW_HANG} + ${isMobile ? SP.md : SP.lg}px)`,
           paddingRight: `${isMobile ? SP.md : SP.xxl}px`,
           // ⭐ THE PHONE'S LAST ELEMENT IS REACHABLE (the owner, 2026-09-19: "note how the
           // See Cartographer and the button for instant generate settlements are cut off
@@ -1030,14 +1033,9 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* Active pricing moment card. Renders null when no moment is active.
-          Suppressed on the Pricing view: an upgrade nudge floating over the page
-          that already IS the upgrade surface is redundant chrome. */}
-      {view !== 'pricing' && (
-        <Suspense fallback={null}>
-          <PricingMomentCard />
-        </Suspense>
-      )}
+      {/* THE CARTOGRAPHER CARD IS NOT SHOWN (the owner's word of 2026-12-16, "Remove the cartographer card completely";
+          CURES LOOK B 1, unit (24)): no moment mounts components/pricing/PricingMomentCard.jsx. Each moment's own notice
+          stands where it is (the save's own line when the Library is full, the gate's own purchase dialog). */}
     </>
   );
 }

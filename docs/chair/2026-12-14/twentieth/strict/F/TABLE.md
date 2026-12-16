@@ -164,7 +164,7 @@ Reasons cite T-48 point 3 "(a)", "(f)", "(j)"; T-49 point 3 "3x" and point 4 "4x
 | 97 | the menu, the DM's book | A | World Book / Binding… | REWRITTEN | World book / Binding… | 3c sentence case on a control; W7 |
 | 98 | its note | L | the full record, for the DM | KEPT | the full record, for the DM | tested |
 | 99 | the menu, the players' book | A | Player Book | REWRITTEN | Player book | 3c, W7 |
-| 100 | its note | P | safe to hand across the table | HELD | draft: for the players | D: says what a reader can tell; see row 138 |
+| 100 | its note | P | safe to hand across the table | HELD | RULED by the chair, 06:33 UTC: for the players | built |
 | 101 | the menu, the PDF | A | Campaign PDF / Exporting… | KEPT | as it stands | tested |
 | 102 | its note | L | a printable dossier | KEPT | a printable dossier | tested; the pen offered "a dossier to print": kept, the note tells it from the two books, which print too |
 | 103 | the menu, import | A | Import | REWRITTEN | Import notes | the one list: "Import" is the owner's word for taking a Gallery settlement; this brings campaign notes in (C6, W5) |
@@ -227,9 +227,9 @@ Reasons cite T-48 point 3 "(a)", "(f)", "(j)"; T-49 point 3 "3x" and point 4 "4x
 | 145 | empty, the title | L | Open a settlement | REWRITTEN | No settlement open | F(a), W1: the title names what is absent |
 | 146 | empty, the line | S | Open a settlement from the Library. | KEPT | Open a settlement from the Library. | F(a): how things come to be there; "the Library" is the one control; W1 cured by row 145 |
 | 147 | open, the card's title | L | Dossier | KEPT | Dossier | 4b |
-| 148 | open, the player's mark | P | Player-safe | HELD | draft: Player view | D: says what is protected; the control's word (the pen) |
+| 148 | open, the player's mark | P | Player-safe | HELD | RULED by the chair, 06:33 UTC: Player view | built |
 | 149 | open, the figures | S | {n} souls / {n} institutions / {n} named folk | KEPT | as they stand | tested |
-| 150 | open, the player's line | P | Secrets, DM notes, and covert marks are hidden on this face. Show it to your table. | HELD | draft: Secrets, DM notes and covert marks are hidden in Player view. | D: says what a page withholds; the place kept (the pen) |
+| 150 | open, the player's line | P | Secrets, DM notes, and covert marks are hidden on this face. Show it to your table. | HELD | RULED by the chair, 06:33 UTC: Secrets, DM notes and covert marks are hidden in Player view. | built |
 | 151 | open, the name's fallback | L | This settlement | KEPT | This settlement | tested |
 | 152 | the ledger, its title | L | The Session Ledger | REWRITTEN | Session ledger | 3c sentence case; "The" struck (C7) |
 | 153 | the ledger, its opening line | NONE | Record what happened at your table. Your own words are kept with each entry. | GONE | (none) | C7: the fields say what to record; the promise is the note under the words (row 158) |
@@ -284,7 +284,7 @@ advances, or a patron deity); `RealmStrip.jsx`; `LivingWorldGates.jsx`; the DM S
 beside it; a card's regional counts ("{n} changes queued", "{n} applied", "{n} resolved"); the deletion's refusals for
 a paused or running advance; the ledger's clerk (row 164). Not touched: the Realm's closed door is not mine.
 
-NAMED, NOT BUILT, the chair to rule whose: (1) THE IMPORT OF CAMPAIGN NOTES and ITS RECONCILIATION
+NAMED, NOT BUILT; RULED by the chair, 06:33 UTC: NOT MINE, seated with a new word builder (STRICT K 1), their files left as they are: (1) THE IMPORT OF CAMPAIGN NOTES and ITS RECONCILIATION
 (`CampaignImportPanel.jsx`, `StructuredCampaignReconciliation.jsx` with its parts, and the strings of
 `src/lib/importReconciliation*.js` it passes through), reached by a Cartographer from row 103: about 140 lines, many in
 the machinery's words ("tick", "SettlementForge JSON", "durable journal", "command receipts", "slice"); a plain form of

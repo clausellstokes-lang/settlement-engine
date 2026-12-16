@@ -20,6 +20,11 @@ export const INSTRUMENT = Object.freeze({
   // THE INK BLOTS (LOOK BUTTONS 1; the owner's words of 2026-12-15, the twenty-first chair's B2). A button that drew
   // a square is a patch of its ink fading to the paper; the blot has no line, so its ink carries the boundary
   // (>=3:1 on card and page) and its words read on it (>=4.5:1). The main action keeps `primary` above.
+  // THE MAIN BUTTON ON THE PAPER (CURES LOOK B 1, unit (18); the chair's ruling told to the owner at about 01:17 UTC on
+  // 2026-12-16): a deeper gold, its edge about 3.2:1 against the page where `primary` stands at about 2.2:1. On a
+  // painting or a dark ground the button keeps `primary` (styles/a11y.css, this seat's section re-points the token).
+  blotGold:      '#AE8222',  // the main action on paper (3.21 page FBF5E6, 2.91 card F4EAD0)
+  blotGoldInk:   '#1B1408',  // its words (= ink-900; 5.23:1)
   blotSepia:     '#A08060',  // an ordinary action (3.54 card, 3.36 page)
   blotSepiaInk:  '#1B1408',  // its words (= ink-900; 5.00:1)
   blotRed:       '#8B2E2E',  // a dangerous action: the rubric oxblood (8.06 card, 7.64 page)

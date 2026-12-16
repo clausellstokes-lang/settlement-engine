@@ -404,6 +404,27 @@ export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGrou
     if (t.left < r.left) row.scrollLeft -= r.left - t.left;
     else if (t.right > r.right) row.scrollLeft += Math.min(t.right - r.right, t.left - r.left);
   }, [live, activeTab]);
+  // THE ROW SHOWS WHERE TABS LIE PAST ITS EDGE (CURES LOOK B 1, unit (20)): on the live row, the side with tabs beyond the
+  // edge is marked (`data-more-start`, `data-more-end`) and the sheet fades that edge into the paper; a side with nothing
+  // beyond it is not marked. Look only: written straight to the row, no render, no tab's word, order or role moved.
+  useLayoutEffect(() => {
+    const row = subsRef.current;
+    if (!live || !row) return undefined;
+    const mark = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      const at = Math.abs(row.scrollLeft);
+      row.toggleAttribute('data-more-start', max > 1 && at > 1);
+      row.toggleAttribute('data-more-end', max > 1 && at < max - 1);
+    };
+    mark();
+    row.addEventListener('scroll', mark, { passive: true });
+    const seen = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(mark) : null;
+    if (seen) seen.observe(row); else window.addEventListener('resize', mark);
+    return () => {
+      row.removeEventListener('scroll', mark);
+      if (seen) seen.disconnect(); else window.removeEventListener('resize', mark);
+    };
+  }, [live, tabs.length, activeTab]);
   if (!onGroup && !onTab) {
     return (
       <nav className="lk-tabs" aria-label="Dossier sections">

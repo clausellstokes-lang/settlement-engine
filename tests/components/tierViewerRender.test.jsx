@@ -24,6 +24,10 @@
  * playerView), the public reader (premium, publicDossier).
  */
 import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
+// CURES LOOK 2, unit (29) (the chair's ruling of 04:03 UTC on 2026-12-16): this file needs the War and Faith tabs, so it turns their
+// switches on for its own run (src/config/dossierWorldTabs.js ships both off); nothing else of the file changes.
+vi.mock('../../src/config/dossierWorldTabs.js', async () => (await import('../helpers/worldTabsSwitch.jsx')).SWITCHES_MODULE);
+import { worldTabsHiddenCase } from '../helpers/worldTabsSwitch.jsx';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
@@ -245,3 +249,6 @@ describe('the planted truth: DM truth keys on the view and the data, never the t
     expect(screen.queryByTestId('war-beliefs')).toBeNull();
   });
 });
+
+// CURES LOOK 2, unit (29): with its two switches off, a settlement's page registers neither the War nor the Faith tab.
+it('with the War and Faith switches off, the page registers neither tab (CURES LOOK 2, unit (29))', () => worldTabsHiddenCase((town) => setViewer(VIEWERS.free, { settlement: town })));
