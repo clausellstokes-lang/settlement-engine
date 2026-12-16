@@ -182,6 +182,9 @@ clean worktrees at the seventh (`828f1782`) and the ninth (`6dcff43a`).
    (`grep -rlE "HowToUse|howto/|about/guide|aboutMapping" tests`), the app-voice walker, then `npm run check:tail` once.
 3. Push by `git push origin HEAD:refs/heads/lane/strict-i-2026-12-16`, the hook's gates; then the close line
    `STRICT I 1 BUILT <sha>` to the chair.
+5. THE FORGE RENAME (TABLE-2 part 9) IS NOT THIS LANE'S TO BUILD (the chair, 18:05 UTC): STRICT L 1 merges this lane's
+   `396833d2` into its rename and moves the first step, its pin and its guard row to "Forge". Build nothing for it here;
+   after its merge, rerun the guard on the merged tree.
 4. WHERE PHASE B STANDS (TABLE-2.md): B1 built and accepted (rows 4, 7, 10, 11, 13, 16, 19, 20, 21, 26); rows 1 and 25
    built on the tenth merge (part 8); rows 2, 5, 6, 17, 22, 24, 25, 27 kept; 15 no line; 18 held.
    WAITING, each built only once the merged tree prints its words and the chair names the merge: row 3 ("Save to
