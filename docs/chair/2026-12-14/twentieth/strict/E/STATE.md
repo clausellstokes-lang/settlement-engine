@@ -167,6 +167,7 @@ its reproducibility line), `tests/ui/createModeAsksBeforeDiscard.test.jsx` (1), 
 ### The chair's rulings of 10:28 UTC
 Part 7's build ACCEPTED at `e572cc43` for the ninth merge. Rows 169 and 170 STAY (each name one of a set). Row 174: part 8
 of the table first (old beside new, where each line prints, the pins), pushed alone; BUILD ONLY AFTER THE CHAIR RULES IT.
+PART 8 WRITTEN (rows 195 to 209) and pushed; holding for the ruling.
 
 ## RESUME PLAN (for a successor on another account; E 2's, current at each push)
 1. `git fetch origin lane/strict-e-2026-12-16` and stand at its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the
