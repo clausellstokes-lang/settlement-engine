@@ -84,10 +84,8 @@ const standsAsRail = (el) => !!el && el.isConnected && getComputedStyle(el).disp
  */
 function barsOver(frame) {
   for (let el = frame?.parentElement; el && el !== document.body; el = el.parentElement) {
-    // a bar inside the frame itself (a Gallery settlement's second bar, at its lower sheet's head; GALLERY VISITOR 1, unit (52))
-    // stands beside the box, never over it
-    const bars = [...el.querySelectorAll('[data-dark-bar]')].filter((bar) => !frame.contains(bar));
-    if (bars.length) return bars;
+    const bars = el.querySelectorAll('[data-dark-bar]');
+    if (bars.length) return [...bars];
   }
   return [];
 }
@@ -388,7 +386,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
-      <SectionList name={name} names={names} rail={rail} more={more} tail={visit?.tail ?? null} after={visit?.after ?? null}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={more} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few}>{children}</SectionList>
       {owner && (
         <ConfirmDialog
           open={confirmRegen}

@@ -58,6 +58,15 @@ export function headsIn(page) {
   return [...page.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => ({ id: h.id, words: text(h) }));
 }
 
+/**
+ * A COMMUNITY TAB'S PARTS (GALLERY VISITOR 1, unit (53)): the section heads the page prints and each part that names itself
+ * (`data-lk-mark`, its words), in page order.
+ */
+export function partsIn(page) {
+  return [...page.querySelectorAll('h2.lk-sechead__text[id], [id][data-lk-mark]')]
+    .map((el) => ({ id: el.id, words: el.getAttribute('data-lk-mark') || text(el) }));
+}
+
 /** R9 · the group labels the page prints: every group whose label opens an element that carries an address. */
 export function groupsIn(page) {
   return [...page.querySelectorAll('[id] > h3.lk-group:first-child')].map((g) => ({ id: g.parentElement.id, words: text(g.querySelector('.lk-group__text')) }));
@@ -125,14 +134,15 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
  * right, whose presence makes the rail and the row stand though no list does (R9).
  * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
   const [marked, setMarked] = useState(0);
   const st = useRef({ pick: -1, from: 0, rest: null, ticking: false });
   const selectId = `lk-sl-jump${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
-  const listed = entries.length >= LIST_MIN;
+  // `few` (GALLERY VISITOR 1, unit (53)): a Community tab's page lists its one or two parts (the host's word; no other page hands it)
+  const listed = entries.length >= (few ? 1 : LIST_MIN);
   const stands = listed || !!more;
   const ids = entries.map((e) => e.id);
   const idsRef = useRef(ids);
@@ -143,13 +153,13 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   useLayoutEffect(() => {
     const page = pageRef.current;
     if (!page) return undefined;
-    const read = () => setEntries((was) => { const now = entriesIn(page, names); return same(was, now) ? was : now; });
+    const read = () => setEntries((was) => { const now = few ? partsIn(page) : entriesIn(page, names); return same(was, now) ? was : now; });
     read();
     if (typeof MutationObserver === 'undefined') return undefined;
     const watch = new MutationObserver(read);
     watch.observe(page, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['id', 'class'] });
     return () => watch.disconnect();
-  }, [names]);
+  }, [names, few]);
 
   /** The dock's foot on the screen: the "Jump to" row's foot while it shows, else the dock itself (the site's header), read
    * from what pins the list: the rail round it (the margin's element), or the list itself where it stands alone. */
