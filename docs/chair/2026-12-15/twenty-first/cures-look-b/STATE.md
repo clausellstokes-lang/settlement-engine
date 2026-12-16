@@ -15,8 +15,8 @@ and (24) say; every press does what it does today save where (26) and (24) say.
 | (26) | Create's first screen signed in: "Forge a town" and "Designer mode" on one row; "Set the details yourself." and the rules between them gone | BUILT `a706b5eb95fea8aa6d1282f23c3595f93087e96b` |
 | (18) | the main button's gold on paper `#AE8222`, today's gold on a painting or the dark | BUILT `49b3999a642b4e5fe3d0f05b6f916a95ff4a4c44` |
 | (19) | the phone bottom bar's chevron after "Create": its purpose found; kept or gone | KEPT, nothing built (a chair's ruling names it; below) |
-| (20) | the phone's section tabs: a fade at an edge with tabs beyond it | BUILT (this push) |
-| (23) | the phone's actions menu on a settlement's page: 44 px rhythm, the paper laid over the text | not begun |
+| (20) | the phone's section tabs: a fade at an edge with tabs beyond it | BUILT `7391205464e9b0331e0771e01e899fa89ff38aa3` |
+| (23) | the phone's actions menu on a settlement's page: 44 px rhythm, the paper laid over the text | BUILT (this push); its rhythm measured already 44 px |
 | (24) | the cartographer card removed completely; each moment it served met | not begun |
 | (33) | the paper's headroom on first load at the desk, by a settlement page's own room | not begun |
 | (32) | the like's mark a thumbs-up on the Gallery's listings | not begun |
@@ -74,6 +74,21 @@ stands sharp. No tab's word, order, role or keyboard order moved. SEEN in the e2
 Ran by name the 16 files that read the tabs: 105 of 115 pass; the 10 red are red on the base
 (`rawButtonBaseline` 1, `lookChromeIndexTabs` 3, `dossierPhoneFloorAllViews` 2, `deepCraftKillList` 4).
 
+## UNIT (23)
+
+MEASURED FIRST, in the e2e build at 390, the menu opened from "Actions": on a made draft (6 lines), on the same draft
+after its save, and on a saved settlement's own page (`/settlements/<id>`, 5 lines), every line's box is 44 px tall and
+the next line begins at once (tops 395, 439, 483, 527, 571): the lines already stand 44 px apart, at their touch target,
+with no gap beyond it (`.lk-dr-row__menu .lk-act__press { line-height: 2.75rem }`). The 88 px of the order was not found
+on this base, so THE RHYTHM IS UNCHANGED (it already is what the order sets). THE EDGE, BUILT:
+`src/components/organic/dossierRail.css`, this seat's section at its foot: the menu loses its 1 px square hairline and
+its own ground; its list (`.lk-dr-row__menu > .lk-dr__verbs`, the one child in both forms) takes the list's ground,
+dissolving at all four sides by the dossier ground's own generated desk-box outlines `--wash-box-l` and `--wash-box-r`
+laid as one intersected mask (each gives the fade of three sides; intersected, all four); room of 1.75rem by 1.9rem
+inside, so no word stands in the fade; the menu casts a drop shadow from that shape (0 4px 10px, the deepest ink at 22%,
+by `color-mix`, no raw colour). Seen at 390 on a saved page. No word, mark, press or order moved.
+Ran by name: `draftActionsInTheBox`, `editModeVerbsInTheBox`, `dossierRailLive`: 54 of 54.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -86,6 +101,12 @@ Ran by name the 16 files that read the tabs: 105 of 115 pass; the 10 red are red
 5. (19) kept, on the 2026-08-02 chair's ruling (above).
 6. (20) the fade is 2.5rem (40 px) wide, a straight linear mask from full ink to none; it fades the words, the chosen
    underline and the paper's own ground alike (a mask, never a painted strip, so it reads as the paper on any ground).
+7. (23) the rhythm left as it stands (measured 44 px a line, no gap); the order's 88 px is not on this base.
+8. (23) the edge is the dossier ground's desk-box outlines intersected (no new outline generated); at the fade a trace of
+   the text beneath shows through the dissolving paper, as at any of the site's sheets' edges.
+9. (23) the shadow: 0 4px 10px, the deepest ink at 22%. The style guide's "never a shadow" yields to the order's own
+   "a soft shadow" here.
+10. (23) the paper's inner room 1.75rem by 1.9rem (the menu grows by about 40 px in height).
 
 ## SIGNED BY THE SEAT (N-96)
 
