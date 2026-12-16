@@ -5,7 +5,38 @@ Lane: `lane/strict-l-2026-12-16`, made at `a22f00d47ab828099adefa4de806af634cf12
 equal at seating. The unit file is point 5 of the seating message (to stand on the record as
 `docs/chair/2026-12-15/twenty-first/prompts/START-STRICT-L-1.txt`).
 
-## STATUS at 09:44 UTC on 2026-12-16: PART ONE AND PART TWO BUILT
+## STATUS at 10:00 UTC on 2026-12-16: PART ONE, ITS HELD ROWS AS RULED, AND THE HELD ROWS BUILT AS RULED (the chair, by message at 09:41 UTC; row 32 re-ruled at 09:42 UTC; row 31 kept as built),
+in both copies, the parity case green. Old / new:
+- welcome: "The free plan holds three saves. Cartographer has unlimited saves." / "A free account keeps three saved
+  settlements. Cartographer keeps any number."; "Narrative refinement (the optional prose layer) costs credits per
+  pass. Cartographer subscriptions include a monthly allowance; credit packs top you up." / "The Surveyor's tasks cost
+  credits. Cartographer includes credits each month, and packs add more."
+- credit_low: subject "Narrative credits running low" / "Your credits are low"; "Your narrative credit balance has
+  dropped to {balance}. Each narrative refinement pass costs {narrativeCost} credits; each daily-life pass costs
+  {dailyLifeCost}." / "You have {balance} credits left. Narrating a settlement costs {narrativeCost} credits; its daily
+  life costs {dailyLifeCost}."; "Top up here:" / "Buy credits:"; "Reminder: settlements themselves never use credits;
+  only the optional narrative refinement layer does." / "Forging a settlement never costs credits."
+- founder_thank_you: subject "Welcome, Founder" / "Your Founder chair"; "You are one of the first 30 supporters." / "You
+  hold one of the 30 Founder chairs."; "Your Founder Lifetime seat is permanent: Cartographer-tier access, unlimited
+  saves, all current and future expansion packs." / "The chair is permanent: everything in Cartographer, any number of
+  saved settlements, and every expansion pack, now and later."; "You also get the Founder badge on every dossier you
+  publish." / GONE.
+- cap_warning (row 32, re-ruled): "Without an account, you have used {capUsed} of today's {capTotal} forges." (as built
+  at `e2408b01`) / "Without an account, you can forge {capTotal} times a day. Today you have forged {capUsed} times."
+- retention_warning: subject "Your retained settlements expire soon" / "Some of your saved settlements will be
+  deleted"; "Your account has returned to the free tier, so settlements beyond your free slots are held in read-only
+  retention. They will be permanently removed after {retentionUntil} unless you act." / "Your account is back on the
+  free plan, which keeps three saved settlements; the others can be read but not changed. They will be deleted after
+  {retentionUntil}."; "To keep them, you can:" / "To keep them:"; "Reactivate or export a retained settlement from your
+  library:" / "In your Library, export them, or reactivate one if fewer than three are active:"; "Resubscribe to
+  restore full access to every retained settlement:" / "Subscribe to Cartographer again to keep them all:".
+Words of the seven mails: 249 before, 229 after. No placeholder added, removed or renamed; links unchanged.
+PINS MOVED WITH THEIR RULED LINES (N-96 (a), `tests/lib/emailTemplates.test.js`): the welcome's saves line (row 4); "balance
+has dropped to 4" / "You have 4 credits left." (row 19); /narrative refinement/i / "Narrating a settlement costs" and
+"Forging a settlement never costs credits." (rows 19, 22); "first ${FOUNDER_SEAT_CAP} supporters" / "one of the
+${FOUNDER_SEAT_CAP} Founder chairs", on both sides (row 26). No pin read row 28.
+
+PART TWO BUILT
 
 The STOP of 09:06 UTC (the mails' second copy in `supabase/functions/send-email/index.ts`, no test holding the two
 equal, four lines already differing) was RULED by the chair by message at 09:23 UTC: (1) a parity case, red first on
@@ -40,6 +71,8 @@ TESTS, by name, green at the build: `tests/lib/emailTemplates.test.js` (the pari
 `tests/lib/retentionWarningEmail.test.js`, `tests/edgeFunctions/retentionWarningPlaceholders.contract.test.js`,
 `tests/config/tierFacts.contract.test.js`, `tests/lib/ticketEmailLifecycle.test.js`, `tests/lib/routes.test.js`,
 `tests/lint/appVoice.walker.test.js`: 7 files, 97 tests.
+
+TO FIX AFTERWARDS, ruled by the chair: when credit_low's sender is built, it passes the live catalogue's costs.
 
 TO FIX AFTERWARDS (reds not this seat's, read on this lane's base tree): `tests/lint/negativeAssertionAnchor.walker.test.js`
 ("no NEW un-anchored negative assertion", 31 rows, none in a file of this seat);
@@ -95,8 +128,7 @@ The unit is BUILT: part one and part two stand on this lane's tip. What is left 
 1. `git fetch origin lane/strict-l-2026-12-16`, stand at its tip, `npm ci`; read the end of
    `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on `lane/chair-2026-11-08` for entries naming
    STRICT L 1.
-2. A HELD row of `TABLE.md` is built only on the chair's ruling of that row by name: the line and its pins
-   (`tests/lib/emailTemplates.test.js` pins rows 4, 19, 22, 26) moved in one commit, in BOTH copies (the parity case
-   holds them equal), the placeholders unchanged.
+2. Every held row is ruled and built. A later change to a mail moves it in BOTH copies in one commit (the parity
+   case holds them equal), its pins with it, the placeholders unchanged.
 3. Gates: the hook's own; the named tests of this file; `tests/lint/appVoice.walker.test.js`; `npm run check:tail`
    (it stops at `validate:packets` on the base, not this seat's).

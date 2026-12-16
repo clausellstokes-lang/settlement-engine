@@ -83,7 +83,7 @@ describe('Tier 8.5 — renderTemplate()', () => {
       narrativeCost:  '3',
       dailyLifeCost:  '4',
     });
-    expect(r.text).toContain('balance has dropped to 4');
+    expect(r.text).toContain('You have 4 credits left.');
     expect(r.text).toContain('costs 3 credits');
     expect(r.text).toContain('costs 4');
   });
@@ -115,16 +115,18 @@ describe('Tier 8.5 — missingVariables()', () => {
 });
 
 describe('Tier 8.5 — Voice contract (anti-AI positioning lives in emails too)', () => {
+  // MOVED (STRICT L 1, row 4, ruled by the chair 2026-12-16): the one list's words.
   it('welcome email states the free plan\'s saves, as the hosted list rules it', () => {
     const text = TEMPLATES.welcome.text;
-    expect(text).toContain('The free plan holds three saves. Cartographer has unlimited saves.');
+    expect(text).toContain('A free account keeps three saved settlements. Cartographer keeps any number.');
   });
 
   it('credit_low email reminds the user that settlements are credit-free', () => {
     const text = TEMPLATES.credit_low.text;
-    // Should reinforce the "credits are only for the narrative layer" point,
-    // not let the user think their settlements stop working.
-    expect(text).toMatch(/narrative refinement/i);
+    // Should reinforce that credits pay for narration alone, not let the user
+    // think their settlements stop working. MOVED (STRICT L 1, rows 19 and 22).
+    expect(text).toContain('Narrating a settlement costs');
+    expect(text).toContain('Forging a settlement never costs credits.');
   });
 
   it('no template uses "AI prose" or "AI features" framing', () => {
@@ -194,14 +196,14 @@ describe('Tier 8.5 — Edge function parity (client templates ↔ server templat
   // buyer reads can never diverge from what create-checkout enforces.
   it('client Founder templates cite the canonical seat count, never a stale 500', () => {
     const founderBodies = `${TEMPLATES.welcome.text}\n${TEMPLATES.founder_thank_you.text}`;
-    expect(founderBodies).toContain(`first ${FOUNDER_SEAT_CAP} supporters`);
+    expect(founderBodies).toContain(`one of the ${FOUNDER_SEAT_CAP} Founder chairs`);
     expect(founderBodies).not.toMatch(/\b500\b/);
   });
 
   it('the edge Founder copy matches the client seat count (no stale 500)', () => {
     if (!edgeSource) return;
     // The inlined send-email founder strings must use the same count and drop 500.
-    expect(edgeSource).toMatch(new RegExp(`first ${FOUNDER_SEAT_CAP} supporters`));
+    expect(edgeSource).toMatch(new RegExp(`one of the ${FOUNDER_SEAT_CAP} Founder chairs`));
     expect(edgeSource).not.toMatch(/500 supporters/);
   });
 });
