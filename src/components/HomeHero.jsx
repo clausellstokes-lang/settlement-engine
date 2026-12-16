@@ -146,7 +146,11 @@ function GaugeStation({ value, label, active, onClick, onHover, lower = false })
   );
 }
 
-export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
+// `beside` (CURES LOOK B 1, unit (26), the owner's order of 2026-12-16 on Create's first screen signed in: "Move forge a
+// town and designer mode to the same level remove the set the design yourself and remove the line in between them"): a
+// control drawn on the forge's own row, after it, centred with it; when it is given the hero draws no rule at its foot
+// (the rule between the two buttons goes). Every other caller passes nothing and is drawn as before.
+export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = null }) {
   // ABOVE EVERY EARLY RETURN, once for the component (the phone-floor census asserts
   // the flag is really bound at each site that reads it).
   const mobile = useIsMobile();
@@ -494,6 +498,10 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
           </>
         ) : (
           <>
+            <div style={beside ? {
+              display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center',
+              gap: SP.md,
+            } : { display: 'contents' }}>
             <Button
               type="button"
               variant="primary"
@@ -510,6 +518,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
                   ? t('hero.v2.ctaTemplate', { tier: t(`generate.sizes.${pickedSize}`).toLowerCase() })
                   : `Forge a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}`}
             </Button>
+            {beside}
+            </div>
             {/* Plain-language failure surface (P10). The Deep Craft clerk's-note
                 idiom (no tinted wash, role=alert passed through); the CTA above IS
                 the retry. First-click failures are the most fragile funnel point. */}
@@ -577,12 +587,12 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
         </p>
       )}
 
-      {/* Bottom-edge ornament — subtle ink seal */}
-      <div aria-hidden="true" style={{
+      {/* Bottom-edge ornament — subtle ink seal (none when a control stands beside the forge: unit (26)) */}
+      {!beside && <div aria-hidden="true" style={{
         marginTop: SP.xl,
         height: 1,
         background: `linear-gradient(to right, transparent, ${BORDER}, transparent)`,
-      }} />
+      }} />}
     </section>
     </>
   );

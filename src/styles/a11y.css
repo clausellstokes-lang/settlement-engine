@@ -278,3 +278,9 @@ input[type="radio"],
     }
   }
 }
+
+/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+ * (18) THE MAIN BUTTON'S GOLD: on the paper the main action's blot takes the deeper gold (`--oc-btn-blotgold`,
+ * design/organic/instruments.js); on a painting or a dark ground (the landing's first screen and its dark closing
+ * scene, the dark field, a settlement's dark bar) it keeps today's gold. Its words stay dark on both. */
+.sf-landing-hero, .sf-landing-scene-dark, .oc-field, .lk-db { --oc-btn-blotgold: var(--oc-btn-primary); }

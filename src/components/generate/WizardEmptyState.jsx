@@ -49,15 +49,23 @@ export function WizardEmptyState({
   // a line the join removed for the plain surface stays removed, and the place the lane kept for it goes with it). The control is the product's Button in its plain face (`secondary`, as the note's
   // "Restore" on this screen; a new raw button is barred by the lint): the screen's one gold action stays the forge.
   // @enforced-by tests/components/createFirstOneControl.test.jsx
+  // THE OWNER'S ORDER OF 2026-12-16 (CURES LOOK B 1, unit (26)), on a picture of this screen signed in: "Move forge a
+  // town and designer mode to the same level remove the set the design yourself and remove the line in between them".
+  // ON THE PAPER the button stands on the forge's own row (HomeHero's `beside`), the line is not printed, and neither
+  // the gold rule nor the hero's foot rule is drawn; its word, its press and its act are unchanged. Off the paper (no
+  // caller today) the screen is as it was.
+  const designerButton = (
+    <Button variant="secondary" size="lg" onClick={() => setWizardMode('basic')} style={{ minHeight: 44 }}>
+      Designer mode
+    </Button>
+  );
   const modeSection = (
     <>
-      <p style={{ margin: 0, fontSize: FS['14'], color: onPaper ? 'var(--oc-ink-secondary)' : MUTED }}>
+      <p style={{ margin: 0, fontSize: FS['14'], color: MUTED }}>
         Set the details yourself.
       </p>
       <div style={{ display: 'flex', justifyContent: 'center', padding: `${SP.sm}px 0` }}>
-        <Button variant="secondary" size="lg" onClick={() => setWizardMode('basic')} style={{ minHeight: 44 }}>
-          Designer mode
-        </Button>
+        {designerButton}
       </div>
     </>
   );
@@ -85,11 +93,17 @@ export function WizardEmptyState({
             textAlign: 'center',
           }}
         >
-          <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} bare />
-          {/* The divider — the SAME GOLD as the Generate button (the GOLD token,
-              never a new hex). */}
-          <hr aria-hidden="true" style={{ border: 0, borderTop: `2px solid ${GOLD}`, maxWidth: 480, margin: `${SP.xl}px auto` }} />
-          {modeSection}
+          {onPaper ? (
+            <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} bare beside={designerButton} />
+          ) : (
+            <>
+              <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} bare />
+              {/* The divider — the SAME GOLD as the Generate button (the GOLD token,
+                  never a new hex). */}
+              <hr aria-hidden="true" style={{ border: 0, borderTop: `2px solid ${GOLD}`, maxWidth: 480, margin: `${SP.xl}px auto` }} />
+              {modeSection}
+            </>
+          )}
         </section>
       ) : showHomeHero ? (
         <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} bare={onPaper} />

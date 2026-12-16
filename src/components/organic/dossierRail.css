@@ -178,3 +178,23 @@
 @media print {
   .lk-dr, .lk-dr-row__more { display: none !important; }
 }
+
+/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (23) THE ROW'S MENU, THE PAGE'S PAPER LAID OVER THE TEXT: no thin square edge; the paper is the list's own ground, and it
+   dissolves at every side by the ground's own generated outlines of the desk box (`--wash-box-l` and `--wash-box-r`,
+   styles/wash/wash-dossier.css, never a hand-made edge), the two laid as one mask so that each side's fade is one of
+   theirs; the menu casts a soft shadow from that shape, in the page's deepest ink. The paper's room is wide enough that
+   no word stands in the fade. Each line keeps its 44 px target and stands on the next with no gap beyond it (the rule
+   near this file's head); no word, mark or press moves. */
+.lk-dr-row__menu {
+  background-color: transparent; border: 0; padding: 0;
+  filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--oc-ink-deepest) 22%, transparent));
+}
+.lk-dr-row__menu > .lk-dr__verbs {
+  padding: 1.75rem 1.9rem; background-color: var(--_ground);
+  -webkit-mask-image: var(--wash-box-l), var(--wash-box-r);
+  mask-image: var(--wash-box-l), var(--wash-box-r);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
